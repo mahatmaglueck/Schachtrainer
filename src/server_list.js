@@ -96,7 +96,7 @@ async function srvInit(){
 function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');await loadBots();
  const b=SP.bots.find(x=>x.site==site&&x.name.toLowerCase()==name.toLowerCase());
  if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}
- setView('gegner');oTab('gegner','add');
+ setView('gegner');openPicker('gegner');pkPage(true);
  if(b&&(b.status=='queued'||b.status=='running'))$('bmsg').textContent=`${name} wird gerade gebaut – danach kannst du dich vorbereiten.`;
  else await makeBot(site,name);
  setTimeout(()=>$('addopp').scrollIntoView({behavior:'smooth',block:'center'}),200)})}

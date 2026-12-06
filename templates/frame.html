@@ -441,7 +441,7 @@ body.modal-on{overflow:hidden}
  </div>
  <div id="gegnerbox" data-vw="gegner">
   <div class="seg sub usub"><button data-u="game">Deine Partien</button><button data-u="gegner">Gegner</button></div>
-  <div class="seg tabs gtabs" id="gotabs"><button data-t="list" class="on">Gegner <small class="ocount"></small></button><button data-t="add">Hinzufügen</button></div>
+  <div class="seg tabs gtabs hide" id="gotabs"><button data-t="list" class="on">Gegner <small class="ocount"></small></button><button data-t="add">Hinzufügen</button></div>
   <div id="go-list"><div class="gcard" id="gcur"></div><div id="gtrain" class="tlist"></div><details class="gsec" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details></div>
   <div id="go-add" class="hide"></div>
  </div>
@@ -494,8 +494,9 @@ body.modal-on{overflow:hidden}
 <div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b>💬 Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
 <div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
  <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen">✕</button></div>
- <div class="ced-b"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
- <div class="ced-f"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
+ <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
+ <div class="ced-b hide" id="pkadd"><button class="moreb" id="pkback" style="margin:0 0 10px">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
+ <div class="ced-f" id="pkfoot"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
 </div></div>
 <div id="ced" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cedtitle"><div class="ced">
  <div class="ced-h"><b id="cedtitle">Gegner bearbeiten</b><button class="zbtn" id="cedx" aria-label="Schließen">✕</button></div>
@@ -3202,12 +3203,16 @@ function oppRow(c,ctx,curId){
   `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">✎</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">🗑</button>`:''}</span></div>`;
 }
 const PK={open:false,ctx:'spiel'};
-function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');renderOppList(ctx)}
-function closePicker(){PK.open=false;$('pickw').classList.add('hide');document.body.classList.remove('modal-on')}
+function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');pkPage(false)}
+function pkPage(add){$('pkpick').classList.toggle('hide',add);$('pkfoot').classList.toggle('hide',add);$('pkadd').classList.toggle('hide',!add);
+ $('pktitle').textContent=add?'Spieler nachbauen':PK.ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';
+ if(add){$('pkaddbody').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild();setTimeout(()=>{const n=$('bname');if(n&&window.__SERVER)n.focus()},50)}
+ else{$('addstore').appendChild($('addopp'));renderOppList(PK.ctx)}}
+function closePicker(){PK.open=false;$('pickw').classList.add('hide');document.body.classList.remove('modal-on');$('addstore').appendChild($('addopp'))}
 $('pkx').onclick=closePicker;$('pickw').onclick=e=>{if(e.target.id=='pickw')closePicker()};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&PK.open)closePicker()});
 $('pknew').onclick=()=>{closePicker();openEditor(null)};
-$('pkbot').onclick=()=>{const ctx=PK.ctx;closePicker();if(ctx=='spiel'){oTab('spiel','add');$('so-list').classList.remove('hide');$('so-add').scrollIntoView({behavior:'smooth',block:'start'})}else oTab('gegner','add')};
+$('pkbot').onclick=()=>pkPage(true);$('pkback').onclick=()=>pkPage(false);
 function renderOppList(ctx){
  const all=allOpp();
  document.querySelectorAll('.ocount').forEach(x=>x.textContent=`(${all.filter(c=>!c.bot||c.status=='ready').length})`);
@@ -4159,7 +4164,7 @@ async function srvInit(){
 function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');await loadBots();
  const b=SP.bots.find(x=>x.site==site&&x.name.toLowerCase()==name.toLowerCase());
  if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}
- setView('gegner');oTab('gegner','add');
+ setView('gegner');openPicker('gegner');pkPage(true);
  if(b&&(b.status=='queued'||b.status=='running'))$('bmsg').textContent=`${name} wird gerade gebaut – danach kannst du dich vorbereiten.`;
  else await makeBot(site,name);
  setTimeout(()=>$('addopp').scrollIntoView({behavior:'smooth',block:'center'}),200)})}
