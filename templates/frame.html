@@ -215,7 +215,7 @@ body.zen-on{overflow:hidden}
 .zen.inline .zbbox,.zen.inline .zeval{width:min(calc(100vw - 32px),560px,calc(100dvh - 300px));max-width:min(calc(100vw - 32px),560px,calc(100dvh - 300px))}
 .bwrap .bbox{width:min(100%,calc(100dvh - 300px));margin:0 auto}@media(max-width:780px){.bwrap .bbox{width:100%}}
 .zen.inline .zsheet{position:fixed;z-index:210}
-.zen.plain .zbtns,.zen.plain #zchatb{display:none}.zen.plain .zevalbar i{width:0!important}
+.zen.plain .zbtns{display:none}.zbtns>#zchatb{flex:0 0 56px;font-size:18px}.zbtns>#zchatb.dim{opacity:.5}.gearb{flex:0 0 auto;font-size:18px}.head>.zmenu{right:0;top:52px;z-index:50}.top .seg#sw{margin-left:auto}.zen.plain .zevalbar i{width:0!important}
 .zen.plain #zicon{display:none}.znum:empty{display:none}
 .zplainbtns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.zplainbtns .btn{flex:1;padding:12px;font-size:16px}
 #gmain{max-width:600px;margin:0 auto}
@@ -315,13 +315,13 @@ body.modal-on{overflow:hidden}
 
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
-  <div class="seg" id="sw"><button data-v="lernen">Lernen</button><button data-v="ueben">Üben</button><button data-v="spielen">Spielen</button></div></div>
+  <div class="seg" id="sw"><button data-v="lernen">Lernen</button><button data-v="ueben">Üben</button><button data-v="spielen">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
+<div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zimp">Partien importieren</button><button id="zexp">Partien exportieren</button><button id="zlog">Protokoll &amp; Transparenz</button></div>
 </div>
 
 <div id="gwrap" class="gwrap">
 <div id="zen" class="zen inline plain hide" aria-label="Partieansicht">
- <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen">✕</button><div class="ztitle" id="ztitletx">Partieanalyse</div><button class="zbtn" id="zchatb" aria-label="Mit Claude chatten">💬</button><button class="zbtn" id="zmenub" aria-label="Mehr">⋯</button></div>
- <div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zimp">Partien importieren</button><button id="zexp">Partien exportieren</button><button id="zlog">Protokoll &amp; Transparenz</button></div>
+ <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen">✕</button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
@@ -329,7 +329,7 @@ body.modal-on{overflow:hidden}
  </div>
  <div class="zfoot">
   <div class="ztl"><button class="zarr" id="zprev" aria-label="Zug zurück">‹</button><div class="ztrack" id="ztrack"></div><button class="zarr" id="znext" aria-label="Zug vor">›</button></div>
-  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zbetter">Besser</button><button class="pri" id="zgo">Weiter</button></div>
+  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen">💬</button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b>Frag Claude</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
    <div id="gchat" class="hide">
@@ -4063,7 +4063,8 @@ Z.solve=ls.get('ot-zsolve','0')=='1';
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
- $('zmenub').onclick=()=>$('zmenu').classList.toggle('hide');
+ $('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zmenu').classList.toggle('hide')};
+ document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub'))$('zmenu').classList.add('hide')});
  $('zimp').onclick=()=>gTab('imp');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
  $('zlog').onclick=()=>sheet('zlogsheet');
