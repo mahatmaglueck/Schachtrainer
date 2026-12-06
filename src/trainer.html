@@ -376,7 +376,7 @@ body.modal-on{overflow:hidden}
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div></div>
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">🎲 Zufällig</button></div>
-  <div class="row hide" id="playrow"><button class="btn" id="undo">Zug zurück</button><button class="btn" id="newgame">Neue Partie</button><button class="btn pri" id="playan">Analysieren</button></div>
+  <div class="row hide" id="playrow"><button class="btn" id="undo">Zug zurück</button><button class="btn" id="newgame">Neue Partie</button><button class="btn hide" id="playchat" aria-label="Mit dem Trainer über die Partie sprechen">💬 Trainer</button><button class="btn pri" id="playan">Analysieren</button></div>
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
   <div class="stat" id="stat"></div>
@@ -592,6 +592,7 @@ function curFen(){if(EXTM.includes(mode))return extG().fen().split(' ')[0];if(mo
 function lastMove(){if(EXTM.includes(mode)){const h=extG().history({verbose:true});return h.length?h[h.length-1].from+h[h.length-1].to:null}if(mode=='game'){if(GV.sub=='drill'){const d=GV.drill;return d&&d.solved&&d.u?d.u:null}return GV.i>0?GV.uci[GV.i-1]:null}if(mode=='play'&&game){const h=game.history({verbose:true});return h.length?h[h.length-1].from+h[h.length-1].to:null}return ply>0?line.uci[ply-1]:null}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 function draw(){
+ try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){}
  const B=parse(curFen()),last=lastMove();let targets={};
  if(mode=='game'&&sel)new Chess(gCur()).moves({square:sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
  if(EXTM.includes(mode)&&sel)extG().moves({square:sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
@@ -610,7 +611,7 @@ function draw(){
  else if(mode=='learn'||EXTM.includes(mode))$('stat').textContent='';
  else if(mode=='drill')$('stat').textContent=`Fortschritt ${ply}/${n} · Fehler: ${errs}`;
  else if(game)$('stat').textContent=`Zug ${Math.ceil(game.history().length/2)||0} · ${book?'in der Hauptvariante':'freies Spiel'}`;
- $('undo').disabled=thinking||!game||game.history().length==0;$('newgame').disabled=thinking;
+ $('undo').disabled=thinking||!game||game.history().length==0;$('newgame').disabled=thinking;{const sp=view=='spiel';$('newgame').classList.toggle('hide',sp);$('playchat').classList.toggle('hide',!sp)}
  renderMoves();chap();pop();overlay();$('pgn').value=pgn();
 }
 function renderMoves(){/* Zugliste steckt im Lernkapitel */}
@@ -1156,10 +1157,17 @@ function repVsHim(){
  return`<ul class="replist">${out.join('')}</ul>`;
 }
 /* --- Trainer-Chat --- */
-const TS={msgs:[],busy:false};
-function openTrainer(){$('tsheet').classList.remove('hide');renderTrainer();if(!SAMPLE)return;setTimeout(()=>$('tq').focus(),50)}
+const TS={msgs:[],busy:false,mode:'prep'};
+const tGame=()=>TS.mode=='play'?game:PR.g;
+const tKey=()=>TS.mode=='play'?'play:'+(game?game.fen():''):prepKey(PR.g);
+function openTrainer(m){TS.mode=m=='play'?'play':'prep';$('tsheet').classList.remove('hide');renderTrainer();if(!SAMPLE)return;setTimeout(()=>$('tq').focus(),50)}
 function closeTrainer(){$('tsheet').classList.add('hide')}
+function playCtx(){
+ const c=curChar(),g=game,mv=g&&g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';
+ return `Der Schüler spielt gerade eine Übungspartie gegen ${c.n} (Elo ≈ ${c.elo}). ${c.d||''}\nDer Schüler hat ${side=='w'?'Weiß':'Schwarz'}.\nZugfolge: ${mv}\nStellung (FEN): ${g.fen()}\n${asciiBoard(g.fen())}\nAm Zug: ${g.turn()=='w'?'Weiß':'Schwarz'} (${g.turn()==side?'der Schüler':c.n}).\n`;
+}
 function trainerCtx(){
+ if(TS.mode=='play')return playCtx();
  const c=PR.c,g=PR.g,his=g.turn()==hisCol(),st=bookStats(g,his),P=PR.data&&PR.data.profile,R=P&&P.analysis&&P.analysis.rates;
  const mv=g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';
  let s=`Gegner: ${c.n} (Elo ≈ ${c.elo}). ${P?P.desc:c.d||''}\n`;
@@ -1171,13 +1179,15 @@ function trainerCtx(){
  else s+='Für diese Stellung gibt es keine Daten aus seinen Partien.\n';
  return s;
 }
-const TSYS='Du bist ein freundlicher Schachtrainer und bereitest den Schüler auf einen bestimmten Gegner vor. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Nutze die Statistik des Gegners. Nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Schreib Züge in deutscher Notation (S, L, T, D, K).';
+const TSYS_PLAY='Du bist ein freundlicher Schachtrainer. Der Schüler spielt gerade eine Übungspartie und fragt dich zur aktuellen Stellung. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Erkläre Ideen und Pläne; nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer) und deutsche Zugnotation.';
+const TSYS='Du bist ein freundlicher Schachtrainer und bereitest den Schüler auf einen bestimmten Gegner vor. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Nutze die Statistik des Gegners. Nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Schreib Züge in deutscher Notation (S, L, T, D, K). Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer).';
 async function tAsk(q){
  q=(q||'').trim().slice(0,500);if(!q||!SAMPLE||TS.busy)return;
- const key=prepKey(PR.g),hist=TS.msgs.filter(m=>m.key==key);if(hist.filter(m=>m.role=='user').length>=5){TS.note='Maximal 5 Fragen pro Stellung – zieh weiter oder frag woanders.';renderTrainer();return}
+ if(TS.mode=='play'&&!game)return;
+ const key=tKey(),hist=TS.msgs.filter(m=>m.key==key);if(hist.filter(m=>m.role=='user').length>=5){TS.note='Maximal 5 Fragen pro Stellung – zieh weiter oder frag woanders.';renderTrainer();return}
  TS.msgs.push({role:'user',content:q,key});const ans={role:'assistant',content:'Denke nach …',key,pending:true};TS.msgs.push(ans);TS.busy=true;renderTrainer();
  const h=TS.msgs.filter(m=>m.key==key&&!m.pending).slice(-6);
- const msgs=h.map((m,i)=>({role:m.role,content:m.role=='user'&&i==h.length-1?`${TSYS}\n\n--- Kontext ---\n${trainerCtx()}\n--- Frage ---\n${m.content}`:m.content}));
+ const msgs=h.map((m,i)=>({role:m.role,content:m.role=='user'&&i==h.length-1?`${TS.mode=='play'?TSYS_PLAY:TSYS}\n\n--- Kontext ---\n${trainerCtx()}\n--- Frage ---\n${m.content}`:m.content}));
  GV.toolCalls=0;GV.toolLog=[];const t0=performance.now();
  try{const r=await SAMPLE(msgs,{cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.content=text;renderTrainer()}});
   ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,3).join('')),420);ans.meta=`${((performance.now()-t0)/1000).toFixed(1).replace('.',',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls==1?'':'n'}`;log('Trainer',`Antwort · ${ans.meta}`)}
@@ -1185,9 +1195,9 @@ async function tAsk(q){
  ans.pending=false;TS.busy=false;renderTrainer();
 }
 function renderTrainer(){
- const key=prepKey(PR.g),list=TS.msgs.filter(m=>m.key==key);
- $('tbody').innerHTML=!SAMPLE?'<p class="hint">Der Trainer braucht Claude (auf deinem Server mit API-Schlüssel). Alles andere funktioniert ohne.</p>':
-  (list.length?list.map(m=>`<div class="tm ${m.role}">${esc(m.content)}${m.meta?`<small>${esc(m.meta)}</small>`:''}</div>`).join(''):`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich seine Lieblingsvariante?“ oder „Was ist hier sein typischer Plan?“</p>`)+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
+ const key=tKey(),list=TS.msgs.filter(m=>m.key==key);
+ $('tbody').innerHTML=!SAMPLE?'<p class="hint">Der Trainer braucht eine KI – in der Nextcloud eingerichtet (Verwaltung → Künstliche Intelligenz) oder auf deinem Server mit API-Schlüssel. Alles andere funktioniert ohne.</p>':
+  (list.length?list.map(m=>`<div class="tm ${m.role}">${esc(m.content)}${m.meta?`<small>${esc(m.meta)}</small>`:''}</div>`).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war sein letzter Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich seine Lieblingsvariante?“ oder „Was ist hier sein typischer Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
  TS.note='';$('tq').disabled=$('tsend').disabled=!SAMPLE||TS.busy;$('tbody').scrollTop=1e6;
 }
 $('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$('tq').value='';tAsk(v)};$('tq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('tsend').click()}};
@@ -1462,6 +1472,7 @@ $('playan').onclick=()=>{
  if(GV.cls.length){openZen();return}
  GV.intent='analysis';analyse();
 };
+$('playchat').onclick=()=>openTrainer('play');
 $('newgame').onclick=()=>guard(()=>{reqId++;thinking=false;setMode('play',true)});
 
 /* ---------- Tippen aufs Brett ---------- */
@@ -1536,8 +1547,10 @@ function loadGame(txt){
  if(!san.length)return'Im PGN wurden keine Züge gefunden.';
  Object.assign(GV,{loaded:true,id:hash(fens[0]+san.join(' ')),headers,san,uci,fens,i:0,an:[],cls:[],sub:'review',drill:null,chat:[]});
  GV.srvId=null;GV.op=detectOpening(fens[0],uci,headers);if(GV.op)log('Eröffnung',`${GV.op.line.name} erkannt · ${GV.op.dev===null?'Hauptvariante komplett gespielt':'Theorie verlassen bei Halbzug '+(GV.op.dev+1)}`);
- const me=ls.get('ot-myname','');if(me&&headers.Black===me){GV.my='b';GV.myKnown=true}else if(me&&headers.White===me){GV.my='w';GV.myKnown=true}
- GV.myKnown=false;const cached=ls.get('ot-an-'+GV.id,'');try{GV.cm=JSON.parse(ls.get('ot-cm2-'+GV.id,'{}'))||{}}catch(e){GV.cm={}}if(cached){try{const c=JSON.parse(cached);if(c.an&&c.an.length==fens.length){GV.an=c.an;GV.engineName=c.eng||'';classify()}}catch(e){}}
+ // Eigene Farbe: über bekannte eigene Namen (zuletzt gewählter Name, Lichess-/Chess.com-Konto) erkennen
+ GV.myKnown=false;{const names=[ls.get('ot-myname',''),...(window.__MYNAMES||[])].filter(Boolean).map(x=>x.toLowerCase());
+  const W=(headers.White||'').toLowerCase(),B=(headers.Black||'').toLowerCase();
+  if(B&&names.includes(B)){GV.my='b';GV.myKnown=true}else if(W&&names.includes(W)){GV.my='w';GV.myKnown=true}}const cached=ls.get('ot-an-'+GV.id,'');try{GV.cm=JSON.parse(ls.get('ot-cm2-'+GV.id,'{}'))||{}}catch(e){GV.cm={}}if(cached){try{const c=JSON.parse(cached);if(c.an&&c.an.length==fens.length){GV.an=c.an;GV.engineName=c.eng||'';classify()}}catch(e){}}
  ls.set('ot-lastpgn',t);log('Import',`${san.length} Halbzüge geladen${headers.FEN?' (eigene Startstellung)':''}${GV.an.length?' · gespeicherte Analyse übernommen':''}`);
  return'';
 }
@@ -1780,6 +1793,7 @@ function renderPlain(){
 function zFen(){return Z.fen||GV.fens[Z.i]}
 function zLast(){if(Z.st=='try')return null;if(Z.st=='show'||Z.st=='solved')return Z.u;return Z.i>0?GV.uci[Z.i-1]:null}
 function renderZen(){
+ if(Z.open&&!chatAbort&&!$('zsheet').classList.contains('hide')&&Z.mode!='puzzle'){const i=ctxIdx();if(i!=null&&i!==GV.i){GV.i=i;setTimeout(()=>renderChat(),0)}}
  if(!Z.open)return;
  if(Z.mode=='plain'){renderPlain();return}
  if(!$('zsheet').classList.contains('hide')){GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);renderChat()}
@@ -2049,7 +2063,9 @@ function verifyMoves(text,i){
 }
 let chatAbort=null;
 const MAXQ=3;
-function ctxKey(){return Z.open&&Z.mode=='puzzle'?'p'+P.k:'a'+GV.i}
+// Fragen zählen je Zug (Stellung): beim Weiterklicken in der Analyse gibt es für den nächsten Zug wieder neue Fragen
+function ctxIdx(){return Z.open?(Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k)):GV.i}
+function ctxKey(){return Z.open&&Z.mode=='puzzle'?'p'+P.k:'a'+ctxIdx()}
 const qLeft=()=>MAXQ-GV.chat.filter(m=>m.role=='user'&&m.key==ctxKey()).length;
 async function ask(q){
  q=(q||'').trim();if(!q||!SAMPLE||chatAbort)return;if(qLeft()<=0){renderChat();return}

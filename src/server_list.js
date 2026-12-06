@@ -39,7 +39,7 @@ function renderList(){
   if(row.querySelector('.gl-conf'))return;const c=document.createElement('div');c.className='gl-conf';
   c.innerHTML='<span>Partie löschen?</span><button class="btn">Ja</button><button class="btn">Nein</button>';row.appendChild(c);
   const [y,n]=c.querySelectorAll('button');n.onclick=ev=>{ev.stopPropagation();c.remove()};
-  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}});
+  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;if(ls.get('ot-lastsrv','')==b.dataset.del)ls.set('ot-lastsrv','');loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}});
 }
 async function openSrvGame(id){
  if(GV.busy)return;
@@ -49,12 +49,15 @@ async function openSrvGame(id){
   const err=loadGame(g.pgn);if(err){$('glmsg').textContent=err;return}
   GV.srvId=id;GV.showImport=false;
   if(g.my_color){GV.my=g.my_color;GV.myKnown=true}
-  if(g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||'';classify()}
+  if(g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||''}
+  if(GV.an.length)classify(); // immer mit der richtigen Farbe neu einordnen
+  ls.set('ot-lastsrv',String(id));
   if(g.comments)GV.cm=g.comments;
   if(g.puzzles){P.res=g.puzzles;ls.set('ot-pz-'+GV.id,JSON.stringify(P.res))}
+  if(GV.cls.length){const sm=srvSummary();if(JSON.stringify(sm)!=JSON.stringify(g.summary||null))srvSave({summary:sm})} // ältere, falsch eingeordnete Zusammenfassungen berichtigen
   $('glmsg').textContent='';gRender();window.scrollTo({top:0,behavior:'smooth'});
   log('Partie',`aus der Liste geöffnet (#${id})`);
- }catch(e){$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
+ }catch(e){if(+ls.get('ot-lastsrv','0')==id)ls.set('ot-lastsrv','');$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
 }
 let saveT=null,savePart={};
 function srvSave(part){
@@ -70,7 +73,7 @@ function srvAfterAnalysis(){
  setTimeout(()=>loadList(true),1200);
 }
 async function srvAddCurrent(source){
- try{const pgn=source=='trainer'?$('gpgn').value:$('gpgn').value;const j=await api('api/games',{method:'POST',body:JSON.stringify({pgn,source,my_color:GV.myKnown?GV.my:null})});GV.srvId=j.id;
+ try{const pgn=source=='trainer'?$('gpgn').value:$('gpgn').value;const j=await api('api/games',{method:'POST',body:JSON.stringify({pgn,source,my_color:GV.myKnown?GV.my:null})});GV.srvId=j.id;ls.set('ot-lastsrv',String(j.id));
   const g=await api('api/games/'+j.id);
   if(!GV.an.length&&g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||'';classify();gRender()}
   loadList(true)}
@@ -80,7 +83,10 @@ async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent
 async function srvInit(){
  $('gld').classList.remove('hide');$('gsrvimp').classList.remove('hide');$('gexpsrv').classList.remove('hide');
  try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;
+  window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean);
   if(!j.user.lichess&&!j.user.chesscom)$('glset').classList.remove('hide')}catch(e){}
+ // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen
+ {const last=+ls.get('ot-lastsrv','0');if(last){try{await openSrvGame(last)}catch(e){ls.set('ot-lastsrv','')}}}
  $('glsettings').onclick=()=>$('glset').classList.toggle('hide');
  $('glsave').onclick=async()=>{try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:$('gli').value.trim(),chesscom:$('gcc').value.trim()})});$('glsetmsg').textContent='Gespeichert ✓';setTimeout(()=>$('glset').classList.add('hide'),900)}catch(e){$('glsetmsg').textContent=e.message}};
  $('glimport').onclick=async()=>{if(L.importing)return;L.importing=true;$('glimport').textContent='Importiere …';$('glmsg').textContent='Hole Partien von Lichess und Chess.com …';
