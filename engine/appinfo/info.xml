@@ -28,7 +28,7 @@ The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
 	<bugs>https://github.com/mahatmaglueck/schachtrainer/issues</bugs>
 	<repository type="git">https://github.com/mahatmaglueck/schachtrainer</repository>
 	<dependencies>
-		<nextcloud min-version="30" max-version="34"/>
+		<nextcloud min-version="30" max-version="35"/>
 	</dependencies>
 	<external-app>
 		<docker-install>

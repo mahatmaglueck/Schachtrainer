@@ -31,7 +31,7 @@ The interface is German.
 	<screenshot>https://raw.githubusercontent.com/mahatmaglueck/schachtrainer/main/screenshots/2-gegner.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/mahatmaglueck/schachtrainer/main/screenshots/3-taktik.png</screenshot>
 	<dependencies>
-		<nextcloud min-version="30" max-version="34"/>
+		<nextcloud min-version="30" max-version="35"/>
 	</dependencies>
 	<settings>
 		<admin>OCA\Schachtrainer\Settings\Admin</admin>

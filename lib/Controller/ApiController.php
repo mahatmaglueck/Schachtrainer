@@ -660,7 +660,7 @@ class ApiController extends Controller {
 			return new JSONResponse(['code' => 'bad_request', 'message' => 'messages fehlt'], 400);
 		}
 		if (!$this->aiEnabled()) {
-			return new JSONResponse(['code' => 'unavailable', 'message' => 'Keine KI in dieser Nextcloud eingerichtet.'], 503);
+			return new JSONResponse(['code' => 'unavailable', 'message' => 'In dieser Nextcloud ist keine KI eingerichtet (oder der KI-Trainer ist in den Einstellungen ausgeschaltet).'], 503);
 		}
 		$day = date('Y-m-d');
 		$used = $this->pref('ai_day') === $day ? (int)$this->pref('ai_used', '0') : 0;
@@ -674,11 +674,21 @@ class ApiController extends Controller {
 		try {
 			$task = $this->tasks->runTask(new Task('core:text2text', ['input' => $prompt], Application::APP_ID, $this->uid, 'schachtrainer'));
 			$out = (string)($task->getOutput()['output'] ?? '');
+			$out = trim(preg_replace('#<think>.*?</think>#s', '', $out) ?? $out); // Denk-Modelle (z. B. Qwen3) liefern ihr Nachdenken mit
 			if ($task->getStatus() === Task::STATUS_SUCCESSFUL && $out !== '') {
 				return new JSONResponse(['content' => [['type' => 'text', 'text' => $out]], 'stop_reason' => 'end_turn', 'usage' => new \stdClass(), 'model' => 'nextcloud']);
 			}
 		} catch (\Throwable $e) {
 			$this->logger->warning('Schachtrainer: KI-Anfrage fehlgeschlagen: ' . $e->getMessage(), ['app' => Application::APP_ID]);
+			$m = $e->getMessage() . ' ' . ($e->getPrevious()?->getMessage() ?? '');
+			$why = match (true) {
+				str_contains($m, '402') || str_contains($m, 'billing') || str_contains($m, 'subscription') => 'Der KI-Anbieter verlangt ein Abo bzw. einen aktivierten Tarif.',
+				str_contains($m, '401') || str_contains($m, '403') => 'Der KI-Anbieter lehnt den API-Schlüssel ab.',
+				str_contains($m, '429') => 'Der KI-Anbieter meldet zu viele Anfragen – bitte kurz warten.',
+				str_contains($m, 'timed out') || str_contains($m, 'timeout') || str_contains($m, 'Connection refused') || str_contains($m, 'cURL error') => 'Der KI-Dienst ist nicht erreichbar oder zu langsam (läuft der Rechner?).',
+				default => 'Die KI der Nextcloud hat nicht geantwortet.',
+			};
+			return new JSONResponse(['code' => 'unavailable', 'message' => $why], 502);
 		}
 		return new JSONResponse(['code' => 'unavailable', 'message' => 'Die KI der Nextcloud hat nicht geantwortet.'], 502);
 	}

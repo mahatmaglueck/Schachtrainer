@@ -3064,7 +3064,7 @@ async function tAsk(q){
  GV.toolCalls=0;GV.toolLog=[];const t0=performance.now();
  try{const r=await SAMPLE(msgs,{cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.content=text;renderTrainer()}});
   ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,3).join('')),420);ans.meta=`${((performance.now()-t0)/1000).toFixed(1).replace('.',',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls==1?'':'n'}`;log('Trainer',`Antwort · ${ans.meta}`)}
- catch(e){ans.content=e&&e.code=='rate_limited'?'Tageslimit für Claude erreicht – morgen geht es weiter.':'Der Trainer ist gerade nicht erreichbar.';log('Trainer','Fehler: '+(e&&e.message||e))}
+ catch(e){ans.content=e&&e.code=='rate_limited'?'Tageslimit für den KI-Trainer erreicht – morgen geht es weiter.':'Der Trainer ist gerade nicht erreichbar'+(e&&e.message&&e.message!='Claude-Fehler'?': '+e.message:'.');log('Trainer','Fehler: '+(e&&e.message||e))}
  ans.pending=false;TS.busy=false;renderTrainer();
 }
 function renderTrainer(){
