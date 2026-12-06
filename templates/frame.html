@@ -197,7 +197,7 @@ body.zen-on{overflow:hidden}
 .picksum{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-top:10px}
 .picksum .ps-tx{flex:1;min-width:0}.picksum small{display:block;color:var(--mute);font-size:12px}.picksum b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #manbox h3:first-child{margin-top:14px}
-.gtabs{margin:0 0 16px}.gtabs small{color:var(--mute);font-size:12px}
+.tfl{font-size:13px;color:var(--mute);margin:14px 0 4px}.gtabs{margin:0 0 16px}.gtabs small{color:var(--mute);font-size:12px}
 .gsec{margin-bottom:22px}.gl-h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:4px 0 8px;font-weight:600}
 .gempty{padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--mute);margin-bottom:18px}.gempty b{display:block;color:var(--ink);margin-bottom:4px}.gempty span{font-size:14px}
 .gpk-row{display:flex;gap:10px;align-items:center;padding:9px 4px;border-top:1px solid var(--line);cursor:pointer}.gpk-row:hover{background:var(--acc-soft)}
@@ -273,7 +273,7 @@ body.modal-on{overflow:hidden}
 .tlist{display:flex;flex-direction:column;gap:6px;margin:10px 0 16px}
 .tl{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
 .tl.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.tl .ti{font-size:20px;line-height:1.2}.tl b{display:block}.tl small{display:block;color:var(--mute);line-height:1.35}
-#gsel,#tth{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+#gsel{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 #botbox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:16px}#botbox summary{cursor:pointer;font-weight:600;padding:4px 0}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.pch{padding:6px 10px;font-size:13px;border-radius:999px}.pch.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
 .tsheet{position:fixed;left:0;right:0;bottom:0;z-index:250;background:var(--bg);border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px #0005;max-height:62dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
@@ -3093,12 +3093,12 @@ function renderTac(){
   if(!I.count){h+=`<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>`+
    (I.job.running?`<div class="bprog"><i style="width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`:`<button class="btn pri" id="tload">Aufgaben laden</button>`+(I.job.error?`<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`:''))}
   else{h+=`<p class="tstat"><b>Taktik-Wertung ${I.me.rating}</b> · ${I.me.ok} ohne Hilfe gelöst, ${I.me.help} mit Hilfe, ${I.me.n} insgesamt · ${I.count} Aufgaben auf dem Server</p>`;
-   h+=`<label class="tf">Thema<select id="tth"><option value="">Alle Themen</option>${Object.entries(I.themes).map(([k,v])=>`<option value="${k}"${k==TC.theme?' selected':''}>${esc(v)}</option>`).join('')}</select></label>`;
    h+=`<div class="seg" id="tlv">${['auto',...I.levels].map(l=>`<button data-l="${l}" class="${l==TC.level?'on':''}">${l=='auto'?'Passend':l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`;
+   h+=`<p class="tfl">Thema</p><div class="chips pchips" id="tth">${[['','Alle Themen'],...Object.entries(I.themes)].map(([k,v])=>`<button type="button" class="chip pch${k==TC.theme?' on':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div>`;
    h+=`<p class="hint">„Passend“ wählt Aufgaben nahe deiner Taktik-Wertung. Gelöst ohne Tipp hebt die Wertung, mit Tipp oder Fehlversuch zählt es nicht als gelöst.</p>`}}
  $('tacbody').innerHTML=h;
  if($('tload'))$('tload').onclick=async()=>{try{await api('/api/tactics/load',{method:'POST'})}catch(e){}tacStatus()};
- if($('tth'))$('tth').onchange=()=>{TC.theme=$('tth').value;ls.set('ot-tth',TC.theme);tacNext()};
+ if($('tth'))$('tth').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{TC.theme=b.dataset.t;ls.set('ot-tth',TC.theme);$('tth').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));tacNext()});
  if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
