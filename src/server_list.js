@@ -25,7 +25,7 @@ function rowHTML(g){
 async function loadList(reset){
  if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[]}
  $('glmsg').textContent=reset?'Lade Partien …':'';
- try{const j=await api(`api/games?offset=${L.offset}&limit=20&source=${L.source}`);L.total=j.total;L.rows=L.rows.concat(j.games);L.offset+=j.games.length;$('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Unter „Import“ kannst du PGN-Dateien laden oder deine Lichess- und Chess.com-Partien holen.'}
+ try{const j=await api(`api/games?offset=${L.offset}&limit=20&source=${L.source}`);L.total=j.total;L.rows=L.rows.concat(j.games);L.offset+=j.games.length;$('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Über ⋯ → „Partien importieren“ holst du deine Lichess- und Chess.com-Partien oder lädst PGN-Dateien.'}
  catch(e){$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
  L.busy=false;renderList();
 }

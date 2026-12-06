@@ -310,7 +310,7 @@ body.modal-on{overflow:hidden}
 <div id="gwrap" class="gwrap">
 <div id="zen" class="zen inline plain hide" aria-label="Partieansicht">
  <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen">✕</button><div class="ztitle" id="ztitletx">Partieanalyse</div><button class="zbtn" id="zchatb" aria-label="Mit Claude chatten">💬</button><button class="zbtn" id="zmenub" aria-label="Mehr">⋯</button></div>
- <div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zlog">Protokoll &amp; Transparenz</button></div>
+ <div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zimp">Partien importieren</button><button id="zexp">Partien exportieren</button><button id="zlog">Protokoll &amp; Transparenz</button></div>
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
@@ -339,7 +339,7 @@ body.modal-on{overflow:hidden}
 
 <div id="gmain" class="gmain hide">
  <div class="seg sub usub"><button data-u="game">Deine Partien</button><button data-u="gegner">Gegner</button></div>
- <div class="seg tabs gtabs" id="gtabs"><button data-t="list" class="on">Partien <small id="glcount"></small></button><button data-t="imp">Import</button><button data-t="exp">Export</button></div>
+ <div class="seg tabs gtabs hide" id="gtabs"><button data-t="list" class="on">Partien</button><button data-t="imp">Import</button><button data-t="exp">Export</button></div>
  <div id="gt-list">
   <div id="gready" class="hide">
    <div class="gcard"><div class="gplayers" id="gplayers"></div><div class="hint" id="gmeta"></div></div>
@@ -351,49 +351,16 @@ body.modal-on{overflow:hidden}
    <div class="gstats" id="gstats"></div>
    <div class="row"><button class="btn" id="greanalyse">Neu analysieren</button></div>
   </div>
-  <div id="gempty" class="gcard hide"><div class="gplayers">Keine Partie geöffnet</div><div class="hint">Wähle unten eine Partie aus der Liste – oder füge unter <i>Import</i> eine neue ein.</div></div>
+  <div id="gempty" class="gcard hide"><div class="gplayers">Keine Partie geöffnet</div><div class="hint">Wähle unten eine Partie aus der Liste – oder importiere über <b>⋯</b> oben neben „Partie“.</div></div>
   <div id="gld" class="glist hide">
-   <h3 class="gl-h">Meine Partien</h3>
+   <h3 class="gl-h">Meine Partien <small id="glcount"></small></h3>
    <div class="chips" id="glfilter"><button class="chip on" data-s="">Alle</button><button class="chip" data-s="lichess">Lichess</button><button class="chip" data-s="chesscom">Chess.com</button><button class="chip" data-s="pgn">PGN</button><button class="chip" data-s="trainer">Trainer</button></div>
    <p class="hint" id="glmsg"></p>
    <div id="glrows"></div>
    <button class="btn hide" id="glmore" style="width:100%;margin-top:8px">Mehr laden</button>
   </div>
  </div>
- <div id="gt-imp" class="hide">
-  <div class="gsec">
-   <h3 class="gl-h">PGN einfügen oder Datei laden</h3>
-   <p class="hint">Eine oder mehrere Partien – z. B. aus White Pawn, Take Take Take, Lichess, Chess.com oder Chessnut.</p>
-   <textarea id="gpgn" placeholder="[Event &quot;…&quot;]&#10;1. e4 e5 2. Nf3 …"></textarea>
-   <div class="row"><button class="btn pri" id="gimport">Importieren</button><label class="btn" for="gfile" style="text-align:center;cursor:pointer">PGN-Datei wählen</label><input type="file" id="gfile" accept=".pgn,.txt,text/plain,application/x-chess-pgn" class="hide"></div>
-   <p class="hint err" id="gerr"></p>
-   <p class="hint" id="gimpmsg"></p>
-   <div id="gpick" class="hide"></div>
-  </div>
-  <div class="gsec hide" id="gsrvimp">
-   <h3 class="gl-h">Lichess &amp; Chess.com</h3>
-   <p class="hint">Holt neue Partien deiner Konten automatisch.</p>
-   <div class="row"><button class="btn pri" id="glimport">Partien holen</button><button class="btn" id="glsettings">Konten</button></div>
-   <div id="glset" class="glset hide">
-    <p class="hint" style="margin:0 0 6px">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
-    <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
-    <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
-    <div class="row"><button class="btn pri" id="glsave">Speichern</button><span class="hint" id="glsetmsg"></span></div>
-   </div>
-  </div>
- </div>
- <div id="gt-exp" class="hide">
-  <div class="gsec">
-   <h3 class="gl-h">Aktuelle Partie</h3>
-   <div class="row"><button class="btn pri" id="gexpcur">Als PGN kopieren</button></div>
-   <textarea id="gexptx" class="hide" readonly></textarea>
-   <p class="hint" id="gexpmsg"></p>
-  </div>
-  <div class="gsec hide" id="gexpsrv">
-   <h3 class="gl-h">Alle Partien</h3>
-   <div class="row"><a class="btn" href="api/export.pgn" style="text-align:center;text-decoration:none;color:inherit">Alle als PGN herunterladen</a></div>
-  </div>
- </div>
+
 </div>
 </div>
 
@@ -481,6 +448,45 @@ body.modal-on{overflow:hidden}
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
 <div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b>💬 Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<div id="impw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="imptitle"><div class="ced">
+ <div class="ced-h"><b id="imptitle">Partien importieren</b><button class="zbtn" id="impx" aria-label="Schließen">✕</button></div>
+ <div class="ced-b">
+ <div id="gt-imp">
+  <div class="gsec hide" id="gsrvimp">
+   <h3 class="gl-h">Lichess &amp; Chess.com</h3>
+   <p class="hint">Holt neue Partien deiner Konten automatisch.</p>
+   <div class="row"><button class="btn pri" id="glimport">Partien holen</button><button class="btn" id="glsettings">Konten</button></div>
+   <div id="glset" class="glset hide">
+    <p class="hint" style="margin:0 0 6px">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
+    <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
+    <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
+    <div class="row"><button class="btn pri" id="glsave">Speichern</button><span class="hint" id="glsetmsg"></span></div>
+   </div>
+  </div>
+  <div class="gsec">
+   <h3 class="gl-h">PGN einfügen oder Datei laden</h3>
+   <p class="hint">Eine oder mehrere Partien – z. B. aus White Pawn, Take Take Take, Lichess, Chess.com oder Chessnut.</p>
+   <textarea id="gpgn" placeholder="[Event &quot;…&quot;]&#10;1. e4 e5 2. Nf3 …"></textarea>
+   <div class="row"><button class="btn pri" id="gimport">Importieren</button><label class="btn" for="gfile" style="text-align:center;cursor:pointer">PGN-Datei wählen</label><input type="file" id="gfile" accept=".pgn,.txt,text/plain,application/x-chess-pgn" class="hide"></div>
+   <p class="hint err" id="gerr"></p>
+   <p class="hint" id="gimpmsg"></p>
+   <div id="gpick" class="hide"></div>
+  </div>
+ </div>
+ <div id="gt-exp">
+  <div class="gsec">
+   <h3 class="gl-h">Aktuelle Partie</h3>
+   <div class="row"><button class="btn pri" id="gexpcur">Als PGN kopieren</button></div>
+   <textarea id="gexptx" class="hide" readonly></textarea>
+   <p class="hint" id="gexpmsg"></p>
+  </div>
+  <div class="gsec hide" id="gexpsrv">
+   <h3 class="gl-h">Alle Partien</h3>
+   <div class="row"><a class="btn" href="api/export.pgn" style="text-align:center;text-decoration:none;color:inherit">Alle als PGN herunterladen</a></div>
+  </div>
+ </div>
+ </div>
+</div></div>
 <div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
  <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen">✕</button></div>
  <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
@@ -1762,7 +1768,7 @@ function renderPlain(){
  $('zboard').innerHTML=h;$('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
  num.textContent=has&&Z.i>0?GV.fens[Z.i-1].split(' ')[5]+(GV.fens[Z.i-1].split(' ')[1]=='w'?'.':'…'):'';
- if(!has){lb.textContent='Noch keine Partie geöffnet';tx.innerHTML='Tippe unten auf <b>Import</b>, um eine Partie einzufügen oder eine PGN-Datei zu laden'+(window.__SERVER?' – oder wähle eine Partie aus deiner Liste.':'.')}
+ if(!has){lb.textContent='Noch keine Partie geöffnet';tx.innerHTML='Tippe oben auf <b>⋯ → Partien importieren</b>, um Partien von Lichess oder Chess.com zu holen, eine PGN einzufügen oder eine Datei zu laden'+(window.__SERVER?' – oder wähle eine Partie aus deiner Liste.':'.')}
  else if(!GV.myKnown){lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Welche Farbe hattest du?';tx.innerHTML=`${Z.i>0?'Welche Farbe hattest du? ':''}Dann analysiert Stockfish deine Züge.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
   tx.querySelectorAll('[data-zc]').forEach(b=>b.onclick=()=>{const t=$('gcolor').querySelector(`[data-c=${b.dataset.zc}]`);if(t)t.click()})}
  else if(GV.busy){lb.textContent='Stockfish analysiert …';tx.textContent='Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.'}
@@ -2094,8 +2100,11 @@ function renderChat(streaming){
 
 function zAsk(q){GV.sub='review';if(Z.open&&Z.mode=='puzzle'){GV.i=P.k;if(P.state=='try'&&q)q='(Puzzle-Modus: Ich suche gerade selbst den besten Zug. Verrate die Lösung nicht, gib mir nur einen Denkanstoß.) '+q}else GV.i=Z.open?(Z.st=='view'?Z.i:Z.k):GV.i;ask(q)}
 function gTab(tb){
- $('gtabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t==tb));
- ['list','imp','exp'].forEach(k=>$('gt-'+k).classList.toggle('hide',k!=tb));
+ $('gt-list').classList.remove('hide');$('zmenu').classList.add('hide');
+ if(tb=='list'){$('impw').classList.add('hide');document.body.classList.remove('modal-on');return}
+ $('gt-imp').classList.toggle('hide',tb!='imp');$('gt-exp').classList.toggle('hide',tb!='exp');
+ $('imptitle').textContent=tb=='imp'?'Partien importieren':'Partien exportieren';
+ $('impw').classList.remove('hide');document.body.classList.add('modal-on');
  if(tb=='imp'){$('gerr').textContent='';}
 }
 /* Mehrere Partien in einem PGN trennen (z. B. White-Pawn-Export) */
@@ -2172,6 +2181,7 @@ function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.close
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
  $('zmenub').onclick=()=>$('zmenu').classList.toggle('hide');
+ $('zimp').onclick=()=>gTab('imp');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
  $('zlog').onclick=()=>sheet('zlogsheet');
  document.querySelectorAll('.zclose').forEach(b=>b.onclick=()=>sheet(null));
