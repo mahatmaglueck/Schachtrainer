@@ -420,7 +420,7 @@ body.modal-on{overflow:hidden}
  <div class="seg sub lsub" data-vw="auto man taktik endspiel"><button data-l="open">Eröffnungen</button><button data-l="taktik">Taktik</button><button data-l="endspiel">Endspiele</button></div>
  <div id="spielbox" data-vw="spiel">
   <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="live">Live</button></div>
-  <div id="so-list"><div class="gcard" id="scur"></div><h3 class="gl-h">Favoriten</h3><div id="favs" class="favrow"></div><h3 class="gl-h">Alle Gegner</h3><div class="chips ofilter" id="sofilter"></div><div id="chars" class="olist"></div><div id="so-add" class="hide"></div></div>
+  <div id="so-list"><div class="gcard" id="scur"></div><div id="so-add" class="hide"></div></div>
   <div id="so-live" class="hide">
    <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Üben → Deine Partien → Import</b> zur Analyse in den Trainer.</div></div>
    <a class="livecard" href="https://lichess.org/" target="_blank" rel="noopener"><span class="oav">♞</span><span class="otx"><b>Lichess</b><small>Kostenlos, werbefrei und Open Source. Auf der Startseite unter „Schnelle Partie“ eine Bedenkzeit wählen, z. B. 10+0.</small></span><span class="lgo">↗</span></a>
@@ -431,7 +431,7 @@ body.modal-on{overflow:hidden}
  <div id="gegnerbox" data-vw="gegner">
   <div class="seg sub usub"><button data-u="game">Deine Partien</button><button data-u="gegner">Gegner</button></div>
   <div class="seg tabs gtabs" id="gotabs"><button data-t="list" class="on">Gegner <small class="ocount"></small></button><button data-t="add">Hinzufügen</button></div>
-  <div id="go-list"><div class="gcard" id="gcur"></div><div id="gtrain" class="tlist"></div><details class="gsec" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details><details class="gsec" id="gall"><summary class="gl-h">Alle Gegner <small class="ocount"></small></summary><div class="chips ofilter" id="gofilter"></div><div id="gchars" class="olist"></div></details></div>
+  <div id="go-list"><div class="gcard" id="gcur"></div><div id="gtrain" class="tlist"></div><details class="gsec" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details></div>
   <div id="go-add" class="hide"></div>
  </div>
  <div id="tacbox" data-vw="taktik"><div id="tacbody"></div></div>
@@ -481,6 +481,11 @@ body.modal-on{overflow:hidden}
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
 <div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b>💬 Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
+ <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen">✕</button></div>
+ <div class="ced-b"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
+ <div class="ced-f"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
+</div></div>
 <div id="ced" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cedtitle"><div class="ced">
  <div class="ced-h"><b id="cedtitle">Gegner bearbeiten</b><button class="zbtn" id="cedx" aria-label="Schließen">✕</button></div>
  <div class="ced-b">
@@ -670,6 +675,7 @@ function pop(){
  if(mode=='game')return;
  if(EXTM.includes(mode)){extCard();return}
  if(view=='spiel'){const c=curChar(),h=game?game.history():[],ul=game?game.history({verbose:true}).map(m=>m.from+m.to):[];
+  if(!chosen()){$('otitle').textContent='Spielen';$('oprogtx').textContent='';$('otrack').innerHTML='';$('onum').textContent='';$('olabel').textContent='Gegner wählen';$('oside').textContent='';$('otext').innerHTML='Tipp auf „Gegner wählen“ – dann geht es los.';return}
   $('otitle').textContent=`${c.e} Gegen ${c.n} (≈ ${c.elo})`;$('oprogtx').textContent=h.length?`Zug ${Math.ceil(h.length/2)}`:'';$('otrack').innerHTML='';
   let num='',lb,sd='',tx;
   if(!h.length){lb=`${c.n} · ≈ ${c.elo}`;tx=(SP.say?`${c.e} „${esc(SP.say)}“<br>`:'')+`<small>${esc(c.d)}${side=='w'?' Du hast Weiß und beginnst.':` Du hast Schwarz – ${esc(c.n)} beginnt.`}</small>`}
@@ -698,7 +704,7 @@ function setMode(m,keepSide){
  if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;setTimeout(()=>{busy=false;autoDrill()},600)}return}
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
-  game=new Chess();if(view=='spiel'){book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null)}msg(view=='spiel'?(side=='w'?'Du bist Weiß – du ziehst.':`Du bist Schwarz – ${curChar().n} beginnt.`):side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');draw();if(game.turn()!=side)computer();return}
+  game=new Chess();if(view=='spiel'){book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null)}msg(view=='spiel'?(side=='w'?'Du bist Weiß – du ziehst.':`Du bist Schwarz – ${curChar().n} beginnt.`):side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();return}
  draw();
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
@@ -741,7 +747,7 @@ const CHARS=[
  {id:'kai',e:'⚡',n:'Kai',elo:1500,d:'Taktiker. Sucht scharfe Stellungen mit Chancen für beide Seiten.',ow:['Spanisch','Schottisch','Vierspringerspiel'],ob:['Sizilianisch','Königsindisch','Grünfeld'],bl:.04,ms:1000},
  {id:'vera',e:'♟️',n:'Vera',elo:1900,d:'Positionsspielerin. Sammelt kleine Vorteile und spielt sauber zu Ende.',ow:['Damengambit','Katalanisch','Englisch (1.c4)','Réti (1.Sf3)'],ob:['Nimzo-Indisch','Damenindisch','Caro-Kann','Russisch (Petrow)'],sf:6,ms:800},
  {id:'turm',e:'🏰',n:'Turmalin',elo:2400,d:'Meisterniveau. Spielt fast immer den stärksten Zug.',ow:['Spanisch','Katalanisch'],ob:['Sizilianisch','Nimzo-Indisch','Grünfeld'],sf:20,ms:1500}];
-const SP={c:ls.get('ot-char','ben'),say:'',said:{},bots:[],res:{},poll:null,site:'lichess'};
+const SP={c:ls.get('ot-char',''),say:'',said:{},bots:[],res:{},poll:null,site:'lichess'};
 /* Lösungsquote: grün = ohne Hilfe, gelb = mit Hilfe, rot = nicht gelöst (Durchschnitt) */
 function pzScore(s){if(!s||!s.pz)return null;const done=(s.ok||0)+(s.retry||0)+(s.fail||0);if(done<s.pz)return{done,pz:s.pz,partial:true};
  const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?'#2f7d4f':avg>=0.75?'#d4a017':'#c0392b'}}
@@ -753,30 +759,9 @@ function botChar(b){const p=b.profile||{},fw=(p.fav_w||[]).map(x=>x[0]),fb=(p.fa
   d:p.desc||'',sub:p.elo?`${b.site=='lichess'?'Lichess':'Chess.com'}${p.speed?' '+p.speed:''} · ${p.games} Partien (${p.span||''})`:'',
   fav:[...fw.slice(0,2),...fb.slice(0,2)],ow:[],ob:[]}}
 const allOpp=()=>[...SP.bots.map(botChar).map(mergeChar),...customChars().map(mergeChar),...CHARS.map(mergeChar)];
+const chosen=()=>!!SP.c&&allOpp().some(c=>c.id==SP.c&&(!c.bot||c.status=='ready'));
 const curChar=()=>allOpp().find(c=>c.id==SP.c&&(!c.bot||c.status=='ready'))||mergeChar(CHARS[1]);
 const oppLabel=c=>c.bot?`${c.n}-Bot (≈${c.elo})`:`${c.n} (≈${c.elo})`;
-function renderChars(){
- const opp=allOpp(),cur=curChar();
- const fav=opp.filter(c=>FAVS.has(c.id)&&(!c.bot||c.status=='ready'));
- $('favs').innerHTML=fav.length?fav.map(c=>`<button class="fav${c.id==cur.id?' on':''}" data-c="${c.id}">${c.e} ${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join(''):'<p class="hint">Tippe bei einem Gegner auf ☆, dann erscheint er hier.</p>';
- $('chars').innerHTML=opp.map(c=>{
-  const busy=c.bot&&c.status!='ready',st=FAVS.has(c.id);
-  const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,8);
-  return `<div class="chr${c.id==cur.id?' on':''}${busy?' busy':''}" data-c="${c.id}" role="button" tabindex="0"><span class="ce">${c.e}</span><span style="flex:1;min-width:0;padding-right:22px"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}`+
-   (busy?`<small>${c.status=='error'?'⚠️ '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn" data-rebuild="${c.bot}" style="margin-top:6px">Neu bauen</button></small>`:`<div class="bprog"><i style="width:${c.progress||0}%"></i></div>`}`
-   :`<small>${esc(c.d)}</small>${c.sub?`<small class="cfav">${esc(c.sub)}</small>`:''}<small class="cfav">Mag: ${esc((c.fav||[...c.ow,...c.ob]).slice(0,4).join(', '))}</small>`)+
-   (res.length?`<span class="rres" title="Deine analysierten Partien gegen ${esc(c.n)}">${res.map(chkDot).join('')}</span>`:'')+
-   (c.bot&&!busy?`<small><button class="btn sm" data-prep="${c.id}" style="margin-top:8px">Vorbereiten</button></small>`:'')+`</span>${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">✎</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}">Löschen</button>`:''}</div>`}).join('')+`<button class="moreb" id="newchar">+ Eigenen Gegner anlegen</button>`;
- const pick=id=>guard(()=>{SP.c=id;ls.set('ot-char',SP.c);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})});
- $('favs').querySelectorAll('.fav').forEach(b=>b.onclick=()=>pick(b.dataset.c));
- $('chars').querySelectorAll('.chr').forEach(b=>b.onclick=e=>{if(e.target.closest('button'))return;if(b.classList.contains('busy'))return;pick(b.dataset.c)});
- $('newchar').onclick=()=>openEditor(null);
- $('chars').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));
- $('chars').querySelectorAll('[data-prep]').forEach(b=>b.onclick=()=>guard(()=>{ls.set('ot-gegner',b.dataset.prep);ls.set('ot-usub','gegner');setView('gegner')}));
- $('chars').querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{const id=b.dataset.star;FAVS.has(id)?FAVS.delete(id):FAVS.add(id);ls.set('ot-favs',JSON.stringify([...FAVS]));renderChars()});
- $('chars').querySelectorAll('[data-bdel]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich löschen?';return}try{await api('/api/bots/'+b.dataset.bdel,{method:'DELETE'});FAVS.delete('b'+b.dataset.bdel);ls.set('ot-favs',JSON.stringify([...FAVS]));loadBots()}catch(e){b.textContent=e.message}});
- $('chars').querySelectorAll('[data-rebuild]').forEach(b=>b.onclick=async()=>{const c=SP.bots.find(x=>x.id==+b.dataset.rebuild);if(c)await makeBot(c.site,c.name)});
-}
 async function loadBots(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/bots');SP.bots=j.bots;SP.engines=j.engines}catch(e){$('bmsg').textContent='Bots nicht verfügbar: '+e.message}
@@ -909,7 +894,7 @@ function saveEditor(){
  log('Gegner',`${n} gespeichert`);
 }
 function resetEditor(){const id=SP.edit;if(!id)return;const b=$('ceddel');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent=CUST[id]&&CUST[id].custom?'Wirklich löschen?':'Wirklich zurücksetzen?';return}
- b.dataset.sure='';delete CUST[id];saveCust();if(SP.c==id)SP.c='ben';FAVS.delete(id);ls.set('ot-favs',JSON.stringify([...FAVS]));closeEditor();renderChars()}
+ b.dataset.sure='';delete CUST[id];saveCust();if(SP.c==id){SP.c='';ls.set('ot-char','')}FAVS.delete(id);ls.set('ot-favs',JSON.stringify([...FAVS]));closeEditor();renderChars()}
 
 /* ================= Eröffnungs-Auswahl (Katalog → Weiß-Eröffnungen / Schwarz-Verteidigungen) ================= */
 const LINES=DATA.flatMap(d=>d.lines.map(l=>({l,g:d.label})));
@@ -1315,7 +1300,7 @@ function renderRepList(){
  const clean=REP.filter(r=>m[r.line.name]&&m[r.line.name].clean).length;
  $('ostat').innerHTML=`<b>Repertoire: ${REP.length} Varianten</b> · ${clean} ohne Fehler geschafft · ${DATA.reduce((a,d)=>a+d.lines.length,0)} im Katalog`;
 }
-{const d=$('gall');if(d){d.open=ls.get('ot-gall','0')=='1';d.ontoggle=()=>ls.set('ot-gall',d.open?'1':'0')}}
+
 
 /* ================= Einheitliche Gegnerliste + „Hinzufügen“ (Spielen und Üben → Gegner) ================= */
 const OF={spiel:ls.get('ot-of-spiel','all'),gegner:ls.get('ot-of-gegner','all')};
@@ -1333,34 +1318,46 @@ function oppRow(c,ctx,curId){
   (res.length?`<span class="rres" title="Deine analysierten Partien gegen ${esc(c.n)}">${res.map(chkDot).join('')}</span>`:'')+
   `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">✎</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">🗑</button>`:''}</span></div>`;
 }
+const PK={open:false,ctx:'spiel'};
+function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');renderOppList(ctx)}
+function closePicker(){PK.open=false;$('pickw').classList.add('hide');document.body.classList.remove('modal-on')}
+$('pkx').onclick=closePicker;$('pickw').onclick=e=>{if(e.target.id=='pickw')closePicker()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&PK.open)closePicker()});
+$('pknew').onclick=()=>{closePicker();openEditor(null)};
+$('pkbot').onclick=()=>{const ctx=PK.ctx;closePicker();if(ctx=='spiel'){oTab('spiel','add');$('so-list').classList.remove('hide');$('so-add').scrollIntoView({behavior:'smooth',block:'start'})}else oTab('gegner','add')};
 function renderOppList(ctx){
- const el=$(ctx=='spiel'?'chars':'gchars'),fe=$(ctx=='spiel'?'sofilter':'gofilter'),all=allOpp(),f=OF[ctx];
- const curId=ctx=='spiel'?curChar().id:(PR.c&&PR.c.id);
+ const all=allOpp();
+ document.querySelectorAll('.ocount').forEach(x=>x.textContent=`(${all.filter(c=>!c.bot||c.status=='ready').length})`);
+ if(!PK.open||PK.ctx!=ctx)return;
+ const el=$('pklist'),fe=$('pkfilter'),f=OF[ctx];
+ const curId=ctx=='spiel'?(chosen()?SP.c:null):(PR.c&&PR.c.id);
  fe.innerHTML=OFS.map(([k,t])=>`<button class="chip${k==f?' on':''}" data-f="${k}">${t}</button>`).join('');
  fe.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{OF[ctx]=b.dataset.f;ls.set('ot-of-'+ctx,OF[ctx]);renderOppList(ctx)});
  const list=all.filter(c=>oppFilter(c,f));
  el.innerHTML=list.length?list.map(c=>oppRow(c,ctx,curId)).join(''):`<p class="hint">${f=='fav'?'Noch keine Favoriten – tippe bei einem Gegner auf ☆.':'Keine Gegner in dieser Auswahl.'}</p>`;
- el.innerHTML+=`<button class="moreb" data-addtab="1">+ Gegner hinzufügen</button>`;
- document.querySelectorAll('.ocount').forEach(x=>x.textContent=`(${all.filter(c=>!c.bot||c.status=='ready').length})`);
- const pick=id=>{if(ctx=='spiel')guard(()=>{SP.c=id;ls.set('ot-char',SP.c);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})});else guard(()=>{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})})};
+ const pick=id=>{closePicker();if(ctx=='spiel')guard(()=>{SP.c=id;ls.set('ot-char',SP.c);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})});else guard(()=>{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})})};
  el.querySelectorAll('.chr').forEach(b=>b.onclick=e=>{if(e.target.closest('button'))return;if(b.classList.contains('busy'))return;pick(b.dataset.c)});
- el.querySelector('[data-addtab]').onclick=()=>{if(ctx=='spiel'){oTab('spiel','add');$('so-list').classList.remove('hide');$('so-add').scrollIntoView({behavior:'smooth',block:'start'})}else oTab(ctx,'add')};
  el.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(b.dataset.edit));
- el.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{const id=b.dataset.star;FAVS.has(id)?FAVS.delete(id):FAVS.add(id);ls.set('ot-favs',JSON.stringify([...FAVS]));renderOppList(ctx);if(ctx=='spiel')renderFavs()});
- el.querySelectorAll('[data-bdel]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Löschen?';return}try{await api('/api/bots/'+b.dataset.bdel,{method:'DELETE'});FAVS.delete('b'+b.dataset.bdel);ls.set('ot-favs',JSON.stringify([...FAVS]));loadBots()}catch(e){b.textContent=e.message}});
+ el.querySelectorAll('[data-star]').forEach(b=>b.onclick=()=>{const id=b.dataset.star;FAVS.has(id)?FAVS.delete(id):FAVS.add(id);ls.set('ot-favs',JSON.stringify([...FAVS]));renderOppList(ctx)});
+ el.querySelectorAll('[data-bdel]').forEach(b=>b.onclick=async()=>{if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Löschen?';return}try{await api('/api/bots/'+b.dataset.bdel,{method:'DELETE'});FAVS.delete('b'+b.dataset.bdel);ls.set('ot-favs',JSON.stringify([...FAVS]));if(SP.c=='b'+b.dataset.bdel){SP.c='';ls.set('ot-char','')}loadBots()}catch(e){b.textContent=e.message}});
  el.querySelectorAll('[data-rebuild]').forEach(b=>b.onclick=async()=>{const c=SP.bots.find(x=>x.id==+b.dataset.rebuild);if(c)await makeBot(c.site,c.name)});
 }
 function curCard(c,ctx){
- if(!c)return'<p class="hint">Wähle unten einen Gegner.</p>';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return `<div class="ocur"><span class="oav big">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint">${esc(c.sub||(c.custom?'Eigener Gegner':c.bot?'':'Eingebauter Gegner'))}</div></div>
-  <button class="btn sm" data-go="${ctx=='spiel'?'ueben':'spielen'}">${ctx=='spiel'?'Üben gegen ihn':'Spielen'}</button></div><p class="ocd">${esc(c.d||'')}</p>`+(res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'');
+ if(!c)return`<div class="ocur"><span class="oav big">?</span><div style="flex:1;min-width:0"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
+ const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
+ return `<div class="ocur"><span class="oav big">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint">${esc(c.sub||(c.custom?'Eigener Gegner':c.bot?'':'Eingebauter Gegner'))}</div></div></div><p class="ocd">${esc(c.d||'')}</p>`+
+  (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
+  `<div class="zbtns"><button class="btn pri" data-play="1">${ctx=='spiel'?'Neue Partie':'Spielen'}</button><button class="btn" data-pick="1">Wechseln</button></div>`+
+  (ctx=='spiel'?`<button class="moreb" data-go="ueben">Auf ${esc(c.n)} vorbereiten →</button>`:'');
 }
-function bindCur(el,c){const b=el.querySelector('[data-go]');if(!b)return;b.onclick=()=>guard(()=>{if(b.dataset.go=='ueben'){ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')}else{SP.c=c.id;ls.set('ot-char',c.id);setView('spiel')}})}
-function renderFavs(){const cur=curChar(),fav=allOpp().filter(c=>FAVS.has(c.id)&&(!c.bot||c.status=='ready'));
- $('favs').innerHTML=fav.length?fav.map(c=>`<button class="fav${c.id==cur.id?' on':''}" data-c="${c.id}">${esc(c.e)} ${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join(''):'<p class="hint">Tippe bei einem Gegner auf ☆, dann erscheint er hier.</p>';
- $('favs').querySelectorAll('.fav').forEach(b=>b.onclick=()=>guard(()=>{SP.c=b.dataset.c;ls.set('ot-char',SP.c);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}))}
-function renderChars(){const c=curChar();$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c);renderFavs();renderOppList('spiel');renderBuild()}
-function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');if(PR.c)bindCur($('gcur'),PR.c);renderOppList('gegner');renderTrainList();renderBuild()}
+function bindCur(el,c,ctx){
+ const pk=el.querySelector('[data-pick]');if(pk)pk.onclick=()=>openPicker(ctx);
+ const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);if(ctx=='spiel'){setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else setView('spiel')});
+ const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
+}
+function renderFavs(){}
+function renderChars(){const c=chosen()?curChar():null;$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c,'spiel');renderOppList('spiel');renderBuild()}
+function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');renderOppList('gegner');renderTrainList();renderBuild()}
 function renderBuild(){const b=SP.bots.filter(x=>x.status!='ready');
  $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?'⚠️ '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
@@ -1418,6 +1415,7 @@ function think(fen,ms,cb){
  setTimeout(()=>{try{const r=ENG.best(fen,Math.min(ms,600),3);finish(r,`Computer: berechnet ohne Hintergrundprozess · Tiefe ${r.depth} · ${r.ms} ms`)}catch(e){finish(fallbackMove(fen,'Engine-Fehler'),'Computer: Notfallzug (Engine-Fehler)')}},30);
 }
 function playTap(n){
+ if(view=='spiel'&&!chosen()){openPicker('spiel');return}
  if(!game||thinking||pendingPromo||game.game_over()||game.turn()!=side)return;
  const p=game.get(n);
  if(p&&p.color==side){sel=sel==n?null:n;draw();return}
