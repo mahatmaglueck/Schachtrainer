@@ -19,7 +19,7 @@
 ---
 
 **Schachtrainer** ist ein Schach-Trainingscenter für deine Nextcloud: Eröffnungen, Taktik, Endspiele, Partieanalyse und nachgebaute Gegner von Lichess und Chess.com.]]></description>
-	<version>1.0.0</version>
+	<version>1.0.1</version>
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/schachtrainer">Rene Wolff</author>
 	<namespace>Schachtrainer</namespace>
@@ -37,7 +37,7 @@
 		<docker-install>
 			<registry>ghcr.io</registry>
 			<image>mahatmaglueck/schachtrainer</image>
-			<image-tag>1.0.0</image-tag>
+			<image-tag>1.0.1</image-tag>
 		</docker-install>
 		<routes>
 			<route>

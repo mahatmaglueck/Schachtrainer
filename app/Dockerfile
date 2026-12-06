@@ -8,7 +8,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN mkdir -p /out/bin /out/maia \
     && ( git clone --depth 1 --branch v0.32.1 --recurse-submodules https://github.com/LeelaChessZero/lc0.git /src/lc0 \
          && cd /src/lc0 \
-         && CXXFLAGS=-I/usr/include/eigen3 ./build.sh release -Dblas=true -Dopenblas=true -Dgtest=false --wrap-mode=nodownload \
+         && CXXFLAGS=-I/usr/include/eigen3 ./build.sh release -Dblas=true -Dopenblas=true -Dgtest=false \
          && strip build/release/lc0 && cp build/release/lc0 /out/bin/ ) \
     || echo "WARNUNG: lc0 konnte nicht gebaut werden – Maia-Gegner nicht verfügbar"
 # Maia-Gewichte (menschliche Züge je Elo-Stufe 1100–1900), CSSLab, GPL-3.0
