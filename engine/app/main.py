@@ -25,6 +25,7 @@ import chess.pgn
 
 import bots as B
 import tactics as T
+import engine_api as E
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
@@ -68,17 +69,11 @@ if EXAPP:
     from nc_py_api.ex_app import AppAPIAuthMiddleware, set_handlers
 
     def enabled_handler(enabled: bool, nc: NextcloudApp) -> str:
-        """Menüeintrag in Nextcloud an- bzw. abmelden."""
-        if enabled:
-            nc.ui.resources.set_script("top_menu", "schachtrainer", "js/schachtrainer-main")
-            nc.ui.top_menu.register("schachtrainer", "Schachtrainer", "img/app.svg")
-        else:
-            nc.ui.resources.delete_script("top_menu", "schachtrainer", "js/schachtrainer-main")
-            nc.ui.top_menu.unregister("schachtrainer")
+        """Die Engine hat keine eigene Oberfläche – sie rechnet für die App „Schachtrainer“."""
         return ""
 
     set_handlers(app, enabled_handler)
-    app.add_middleware(AppAPIAuthMiddleware)
+    app.add_middleware(AppAPIAuthMiddleware, disable_for=["engine/v1/*"])  # eigene Schlüssel-Prüfung
 app.add_middleware(SessionMiddleware, secret_key=SECRET_KEY, same_site="lax",
                    https_only=PUBLIC_URL.startswith("https"), max_age=60 * 60 * 24 * 14)
 
@@ -197,6 +192,8 @@ async def logout(request: Request):
 # ---------------- Seite ----------------
 @app.get("/")
 async def index(request: Request):
+    if EXAPP:
+        return JSONResponse({"app": "Schachtrainer Engine", "api": "/engine/v1/info"})
     if not DEV_NO_AUTH and not EXAPP and not request.session.get("user"):
         return RedirectResponse("/login")
     return FileResponse(os.path.join(STATIC, "index.html"), headers={"Cache-Control": "no-cache"})
@@ -799,6 +796,9 @@ async def play_move(request: Request):
     if uci is None:
         raise HTTPException(409, "Partie ist beendet")
     return {"uci": uci, "src": src, "note": note, "ms": int((time.time() - t0) * 1000)}
+
+
+E.setup(app, db, log, {"LICHESS_URL": LICHESS_URL, "CHESSCOM_URL": CHESSCOM_URL, "UA": UA, "BOT_JOBS": BOT_JOBS, "EXAPP": EXAPP})
 
 
 @app.get("/api/engines")

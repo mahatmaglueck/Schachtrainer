@@ -1,0 +1,102 @@
+/* ===== Server-Modus: Meine Partien (Liste, Import, Speichern) ===== */
+const L={offset:0,total:0,source:'',busy:false,rows:[]};
+async function api(path,opt){
+ const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
+ if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.detail||j.message||('Fehler '+r.status));
+ return j;
+}
+const SRC={lichess:'Lichess',chesscom:'Chess.com',pgn:'PGN',trainer:'Trainer'};
+function rowHTML(g){
+ const me=g.my_color,opp=me=='w'?[g.black,g.black_elo]:me=='b'?[g.white,g.white_elo]:null;
+ const title=opp?`gegen ${esc(opp[0]||'?')}${opp[1]?' ('+esc(opp[1])+')':''}`:`${esc(g.white||'Weiß')} – ${esc(g.black||'Schwarz')}`;
+ let res=g.result||'';if(me&&res){res=res=='1/2-1/2'?'Remis':((res=='1-0')==(me=='w')?'Sieg':(res=='*'?'offen':'Niederlage'))}
+ const d=g.played_at?new Date(g.played_at*1000).toLocaleDateString('de-DE'):'';
+ const s=g.summary;let badge='<span class="gl-na">noch nicht analysiert</span>';
+ if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" style="background:${CL[k][1]}">${s[k]} ${sym}</span>`);
+  if(s.book)parts.push(`<span class="gl-b" style="background:#3a7dd6">Theorie Zug ${esc(String(s.book))}</span>`);
+  badge=parts.length?parts.join(''):'<span class="gl-ok">fehlerfrei</span>'}
+ return `<div class="gl-row" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx"><div class="gl-t">${title}</div>
+  <div class="gl-s"><span class="gl-res ${res=='Sieg'?'win':res=='Niederlage'?'loss':''}">${esc(res)}</span> · ${esc(g.opening||'Eröffnung unbekannt')}</div>
+  <div class="gl-s">${esc(d)} · ${esc(SRC[g.source]||g.source)}${g.time_control?' · '+esc(g.time_control):''}</div>
+  <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Partie löschen" data-del="${g.id}">⋯</button></div>`;
+}
+async function loadList(reset){
+ if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[]}
+ $('glmsg').textContent=reset?'Lade Partien …':'';
+ try{const j=await api(`api/games?offset=${L.offset}&limit=20&source=${L.source}`);L.total=j.total;L.rows=L.rows.concat(j.games);L.offset+=j.games.length;$('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Unter „Import“ kannst du PGN-Dateien laden oder deine Lichess- und Chess.com-Partien holen.'}
+ catch(e){$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
+ L.busy=false;renderList();
+}
+function renderList(){
+ $('glcount').textContent=L.total?`(${L.total})`:'';$('gempty').classList.toggle('hide',GV.loaded);
+ $('glrows').innerHTML=L.rows.map(rowHTML).join('');
+ $('glmore').classList.toggle('hide',L.offset>=L.total);
+ $('glrows').querySelectorAll('.gl-prep').forEach(b=>b.onclick=e=>{e.stopPropagation();prepFromList(b.dataset.psite,b.dataset.pname)});
+ $('glrows').querySelectorAll('.gl-row').forEach(r=>r.onclick=e=>{if(e.target.closest('.gl-del')||e.target.closest('.gl-conf'))return;openSrvGame(+r.dataset.id)});
+ $('glrows').querySelectorAll('.gl-del').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.gl-row');
+  if(row.querySelector('.gl-conf'))return;const c=document.createElement('div');c.className='gl-conf';
+  c.innerHTML='<span>Partie löschen?</span><button class="btn">Ja</button><button class="btn">Nein</button>';row.appendChild(c);
+  const [y,n]=c.querySelectorAll('button');n.onclick=ev=>{ev.stopPropagation();c.remove()};
+  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}});
+}
+async function openSrvGame(id){
+ if(GV.busy)return;
+ try{
+  $('glmsg').textContent='Öffne Partie …';
+  const g=await api('api/games/'+id);
+  const err=loadGame(g.pgn);if(err){$('glmsg').textContent=err;return}
+  GV.srvId=id;GV.showImport=false;
+  if(g.my_color){GV.my=g.my_color;GV.myKnown=true}
+  if(g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||'';classify()}
+  if(g.comments)GV.cm=g.comments;
+  if(g.puzzles){P.res=g.puzzles;ls.set('ot-pz-'+GV.id,JSON.stringify(P.res))}
+  $('glmsg').textContent='';gRender();window.scrollTo({top:0,behavior:'smooth'});
+  log('Partie',`aus der Liste geöffnet (#${id})`);
+ }catch(e){$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
+}
+let saveT=null,savePart={};
+function srvSave(part){
+ if(!GV.srvId)return;Object.assign(savePart,part);clearTimeout(saveT);
+ saveT=setTimeout(async()=>{const body=savePart;savePart={};try{await api('api/games/'+GV.srvId,{method:'PUT',body:JSON.stringify(body)})}catch(e){log('Speichern','fehlgeschlagen: '+e.message);msg('Speichern auf dem Server fehlgeschlagen – lokal bleibt alles erhalten.','bad')}},700);
+}
+function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun||0,mist:c.mist||0,inacc:c.inacc||0};
+ {const L=puzzleList(),r=P.res||{};s.pz=L.length;s.ok=L.filter(k=>r[k]=='ok').length;s.retry=L.filter(k=>r[k]=='retry').length;s.fail=L.filter(k=>r[k]=='fail').length}
+ if(GV.op&&GV.op.dev!==null&&myMove(GV.op.dev))s.book=GV.fens[GV.op.dev].split(' ')[5];return s}
+function srvAfterAnalysis(){
+ const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];
+ srvSave({analysis:{an:GV.an,eng:GV.engineName},summary:srvSummary(),thumb:thumb.split(' ')[0]});
+ setTimeout(()=>loadList(true),1200);
+}
+async function srvAddCurrent(source){
+ try{const pgn=source=='trainer'?$('gpgn').value:$('gpgn').value;const j=await api('api/games',{method:'POST',body:JSON.stringify({pgn,source,my_color:GV.myKnown?GV.my:null})});GV.srvId=j.id;
+  const g=await api('api/games/'+j.id);
+  if(!GV.an.length&&g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||'';classify();gRender()}
+  loadList(true)}
+ catch(e){log('Speichern','Partie nicht gespeichert: '+e.message)}
+}
+async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){}}
+async function srvInit(){
+ $('gld').classList.remove('hide');$('gsrvimp').classList.remove('hide');$('gexpsrv').classList.remove('hide');
+ try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;
+  if(!j.user.lichess&&!j.user.chesscom)$('glset').classList.remove('hide')}catch(e){}
+ $('glsettings').onclick=()=>$('glset').classList.toggle('hide');
+ $('glsave').onclick=async()=>{try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:$('gli').value.trim(),chesscom:$('gcc').value.trim()})});$('glsetmsg').textContent='Gespeichert ✓';setTimeout(()=>$('glset').classList.add('hide'),900)}catch(e){$('glsetmsg').textContent=e.message}};
+ $('glimport').onclick=async()=>{if(L.importing)return;L.importing=true;$('glimport').textContent='Importiere …';$('glmsg').textContent='Hole Partien von Lichess und Chess.com …';
+  try{const j=await api('api/import',{method:'POST'});const parts=Object.entries(j.new).map(([k,v])=>`${SRC[k]}: ${v} neu`);const errs=Object.entries(j.errors).map(([k,v])=>`${SRC[k]}: ${v}`);
+   $('glmsg').textContent=[parts.join(' · '),errs.join(' · ')].filter(Boolean).join(' – ')||'Keine neuen Partien.';log('Import',$('glmsg').textContent);await loadList(true);gTab('list');if(errs.length)$('glmsg').textContent=errs.join(' · ')}
+  catch(e){$('glmsg').textContent='Import fehlgeschlagen: '+e.message}
+  L.importing=false;$('glimport').textContent='Partien holen'};
+ $('glmore').onclick=()=>loadList(false);
+ $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
+ loadList(true);
+}
+
+function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');await loadBots();
+ const b=SP.bots.find(x=>x.site==site&&x.name.toLowerCase()==name.toLowerCase());
+ if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}
+ setView('gegner');oTab('gegner','add');
+ if(b&&(b.status=='queued'||b.status=='running'))$('bmsg').textContent=`${name} wird gerade gebaut – danach kannst du dich vorbereiten.`;
+ else await makeBot(site,name);
+ setTimeout(()=>$('addopp').scrollIntoView({behavior:'smooth',block:'center'}),200)})}

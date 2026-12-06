@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>schachtrainer_engine</id>
+	<name>Schachtrainer Engine</name>
+	<summary>Optional engine for the Schachtrainer app: human-like opponents (Maia) and bots built from real players</summary>
+	<description><![CDATA[**Schachtrainer Engine** is the optional computing backend for the **Schachtrainer** app (chess training center, German user interface).
+
+Schachtrainer itself runs on every Nextcloud without Docker – Stockfish runs in the browser. Install this engine additionally (it needs AppAPI with a Docker deploy daemon) to get:
+
+* **Human-like opponents** via Maia (lc0 with the Maia weights)
+* **Bots built from real Lichess or Chess.com players** – their openings from their actual games, their error rate measured with Stockfish
+
+On the same Nextcloud, Schachtrainer finds the engine automatically. The engine can also be **shared with other Nextclouds** (e.g. friends without Docker): enable ENGINE_REMOTE and issue an access key per client (`python3 engine_keys.py add "Name"` in the container). Each key has daily limits. The engine only receives player names and move sequences; results are deleted after they have been fetched (at the latest after 24 hours) – the games stay in the client's Nextcloud.
+
+**External services:** Lichess (lichess.org) and Chess.com (api.chess.com) are contacted when a bot is built.
+
+The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).]]></description>
+	<version>1.0.0</version>
+	<licence>agpl</licence>
+	<author homepage="https://github.com/mahatmaglueck/schachtrainer">Rene Wolff</author>
+	<namespace>Schachtrainer</namespace>
+	<category>games</category>
+	<category>tools</category>
+	<website>https://github.com/mahatmaglueck/schachtrainer</website>
+	<bugs>https://github.com/mahatmaglueck/schachtrainer/issues</bugs>
+	<repository type="git">https://github.com/mahatmaglueck/schachtrainer</repository>
+	<dependencies>
+		<nextcloud min-version="30" max-version="34"/>
+	</dependencies>
+	<external-app>
+		<docker-install>
+			<registry>ghcr.io</registry>
+			<image>mahatmaglueck/schachtrainer-engine</image>
+			<image-tag>1.0.0</image-tag>
+		</docker-install>
+		<routes>
+			<route>
+				<url>engine/v1/.*</url>
+				<verb>GET,POST</verb>
+				<access_level>PUBLIC</access_level>
+				<headers_to_exclude>[]</headers_to_exclude>
+			</route>
+		</routes>
+		<environment-variables>
+			<variable>
+				<name>ENGINE_REMOTE</name>
+				<display-name>Share the engine with other Nextclouds (1 = yes)</display-name>
+				<description>Allows Schachtrainer apps on other Nextclouds to use this engine – only with an access key (engine_keys.py).</description>
+				<default>0</default>
+			</variable>
+			<variable>
+				<name>ENGINE_DAILY_MOVES</name>
+				<display-name>Default daily limit: opponent moves per key</display-name>
+				<default>3000</default>
+			</variable>
+			<variable>
+				<name>ENGINE_DAILY_BUILDS</name>
+				<display-name>Default daily limit: bot builds per key</display-name>
+				<default>3</default>
+			</variable>
+			<variable>
+				<name>CONTACT</name>
+				<display-name>Contact address for Lichess/Chess.com (User-Agent)</display-name>
+				<description>Lichess and Chess.com ask for a contact address for automated requests.</description>
+				<default>admin@example.org</default>
+			</variable>
+		</environment-variables>
+	</external-app>
+</info>

@@ -25,7 +25,7 @@ COPY --from=lc0 /out/maia/ /opt/maia/
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY main.py bots.py tactics.py catalog.json start.sh ./
+COPY main.py bots.py tactics.py engine_api.py engine_keys.py catalog.json start.sh ./
 COPY static ./static
 COPY js ./js
 COPY img ./img

@@ -1,37 +1,59 @@
 # Schachtrainer
 
-Ein Schach-Trainingscenter zum Selbsthosten – und als Nextcloud-App (ExApp). Oberfläche auf Deutsch.
+Ein Schach-Trainingscenter für deine Nextcloud. Oberfläche auf Deutsch.
+*A chess training center for Nextcloud (German user interface).*
 
 * **Lernen:** Eröffnungs-Repertoire und Katalog mit 59 Varianten (Zug für Zug erklärt), Taktik-Aufgaben aus der
   freien Lichess-Puzzle-Datenbank, Grundendspiele gegen Stockfish.
-* **Üben:** eigene Partien importieren (PGN, Lichess, Chess.com), mit Stockfish analysieren, eigene Fehler als Aufgaben lösen.
-  Gegner von Lichess/Chess.com nachbauen und sich auf sie vorbereiten.
-* **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute Spieler (Maia/lc0) oder live auf Lichess/Chess.com.
-* **KI-Trainer (optional):** Nextcloud-KI (Assistant) oder eigener Claude-Schlüssel; Züge werden mit Stockfish geprüft.
+* **Üben:** eigene Partien importieren (PGN, Lichess, Chess.com), mit Stockfish analysieren, eigene Fehler als Aufgaben lösen,
+  sich auf einen bestimmten Gegner vorbereiten.
+* **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute echte Spieler oder live auf Lichess/Chess.com.
+* **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
 
 ![Lernen](screenshots/1-lernen.png)
 
-## Als Nextcloud-App
-Voraussetzung: AppAPI mit Docker-Deploy-Daemon. Installation über den Nextcloud App Store (sobald freigegeben) oder manuell:
-```
-sudo -u www-data php occ app_api:app:register schachtrainer <daemon> --info-xml appinfo/info.xml --wait-finish
-```
-Einstellungen beim Installieren: `AI_PROVIDER` (`nextcloud` | `claude` | `aus`), `ANTHROPIC_API_KEY`, `CONTACT`.
+## Zwei Apps
 
-## Selbst gehostet (Docker Compose, Login über OpenID Connect, z. B. Authentik)
+| App | Was | Voraussetzung |
+|---|---|---|
+| **Schachtrainer** (`schachtrainer`, dieses Verzeichnis) | die ganze Oberfläche; Daten in der Nextcloud-Datenbank, Stockfish läuft im Browser | jede Nextcloud 30–34, **kein Docker** |
+| **Schachtrainer Engine** (`schachtrainer_engine`, Ordner `engine/`) | rechnet zusätzlich: menschlich spielende Gegner (Maia/lc0) und Bots nach echten Lichess-/Chess.com-Spielern | AppAPI mit Docker-Deploy-Daemon – oder ein eigener Server mit Docker |
+
+Die Engine ist optional. Auf derselben Nextcloud findet der Schachtrainer sie automatisch.
+Sie lässt sich auch mit **anderen Nextclouds teilen** – z. B. mit Freunden ohne Docker:
+
+1. Engine-Einstellung `ENGINE_REMOTE=1` setzen.
+2. Je Nextcloud einen Zugangsschlüssel ausstellen (im Container):
+   `python3 engine_keys.py add "Name"` · `list` · `limit NR --moves 5000 --builds 5` · `revoke NR`
+3. In der anderen Nextcloud unter *Verwaltung → Schachtrainer* die Adresse der Engine und den Schlüssel eintragen.
+
+Die Engine erhält dabei nur Spielernamen und Zugfolgen; Ergebnisse werden nach dem Abholen gelöscht (spätestens nach 24 h).
+Jeder Schlüssel hat Tageslimits.
+
+## Engine ohne Nextcloud (eigener Server, Login über OpenID Connect)
+Im Ordner `engine/` – mit derselben Oberfläche, Login z. B. über Authentik:
 ```bash
+cd engine
 cp .env.example .env
 openssl rand -hex 32          # → SECRET_KEY
-nano .env                     # OIDC-Daten, PUBLIC_URL, optional ANTHROPIC_API_KEY
+nano .env                     # OIDC-Daten, PUBLIC_URL, optional ANTHROPIC_API_KEY, ENGINE_REMOTE=1
 mkdir -p data && chown 1000:1000 data
-docker compose up -d --build  # erster Build ca. 10–20 Min. (lc0)
+docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 GB RAM
 ```
-Danach hinter einen Reverse-Proxy mit HTTPS stellen (Port 8000). Redirect-URI im OIDC-Provider: `https://DEINE-DOMAIN/auth/callback`.
 
-Ausgehende Verbindungen: `lichess.org`, `database.lichess.org`, `api.chess.com` (nur bei Import, Bot-Bau, Taktik-Download),
-`api.anthropic.com` (nur mit Claude-Schlüssel); beim Bauen `github.com`, `deb.debian.org`, `pypi.org`.
+## Entwicklung
+* Oberfläche: Quellen in `src/`, bauen mit `python3 src/build.py` (erzeugt `templates/frame.html` und `engine/app/static/index.html`).
+* Taktik-Aufgaben: `python3 tools/make_puzzles.py lichess_db_puzzle.csv.zst` (erledigt der Release-Workflow).
+* Release: Tag `vX.Y.Z` → GitHub Actions baut beide Apps, das Docker-Image (`ghcr.io/mahatmaglueck/schachtrainer-engine`)
+  und veröffentlicht im App Store, wenn die Geheimnisse `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN` hinterlegt sind.
+
+## Datenschutz / externe Dienste
+* Der Browser ruft Lichess (`lichess.org`) und Chess.com (`api.chess.com`) nur beim Import eigener Partien ab.
+* Die Engine ruft Lichess und Chess.com nur beim Bot-Bau ab.
+* KI: nur über den KI-Anbieter, den die Nextcloud-Administration eingerichtet hat.
 
 ## Lizenzen
 * Schachtrainer: **AGPL-3.0-or-later** (`LICENSE`)
-* Stockfish 19 – GPL-3.0 (`app/static/STOCKFISH-LICENSE.txt`), lc0 – GPL-3.0, Maia-Gewichte (CSSLab) – GPL-3.0, chess.js – BSD-2-Clause
+* Stockfish 19 – GPL-3.0 (`js/STOCKFISH-LICENSE.txt`), lc0 – GPL-3.0, Maia-Gewichte (CSSLab) – GPL-3.0,
+  chess.js – BSD-2-Clause (`src/vendor/chess.js.LICENSE`)
 * Taktik-Aufgaben: Lichess-Puzzle-Datenbank (CC0)

@@ -1,75 +1,45 @@
 <?xml version="1.0"?>
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	  xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>schachtrainer</id>
 	<name>Schachtrainer</name>
-	<summary>Chess trainer: openings, tactics, endgames, game analysis and human-like opponents</summary>
-	<description><![CDATA[**Schachtrainer** is a self-hosted chess training center (German user interface).
+	<summary>Chess trainer: openings, tactics, endgames, game analysis and practice opponents</summary>
+	<description><![CDATA[Schachtrainer – a complete chess training center inside your cloud.
 
-* **Learn:** opening repertoire and a catalogue of 59 lines with move-by-move explanations, tactics puzzles from the free Lichess puzzle database (CC0), basic endgames against Stockfish.
-* **Practise:** import your games (PGN, Lichess, Chess.com), analyse them with Stockfish, solve your own mistakes as puzzles.
-* **Opponents:** rebuild real Lichess or Chess.com players as bots – their openings from their actual games, their error rate measured with Stockfish, human-like moves via Maia/lc0. Prepare against them: learn their routine, practise your defence, punish their typical mistakes.
-* **Play:** built-in characters with their own style and sayings, or create your own.
-* **Optional AI trainer:** uses the AI provider configured in your Nextcloud (Assistant / TaskProcessing) or your own Claude API key – all suggested moves are checked by Stockfish.
+- **Learn**: openings with explanations, tactics puzzles (Lichess, CC0), basic endgames
+- **Practise**: import your Lichess and Chess.com games, analyse them with Stockfish (runs in your browser) and train your own mistakes; prepare for a specific opponent
+- **Play**: characters with different strength, style and sayings – or create your own
+- **Optional AI trainer**: chat about your games using the AI provider of your Nextcloud (Assistant); suggested moves are checked by Stockfish
 
-**External services:** Lichess (lichess.org, database.lichess.org) and Chess.com (api.chess.com) are only contacted when you import games, rebuild a player or load the puzzle database. Anthropic (api.anthropic.com) only if an admin configures a Claude API key.
+**External services:** your browser contacts Lichess (lichess.org) and Chess.com (api.chess.com) only when you import games.
 
-**Requirements:** AppAPI with a Docker deploy daemon. The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
+Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAPI, on this or another server) for human-like opponents (Maia) and opponents built from real players.
 
----
-
-**Schachtrainer** ist ein Schach-Trainingscenter für deine Nextcloud: Eröffnungen, Taktik, Endspiele, Partieanalyse und nachgebaute Gegner von Lichess und Chess.com.]]></description>
-	<version>1.0.1</version>
+The interface is German.]]></description>
+	<version>1.0.0</version>
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/schachtrainer">Rene Wolff</author>
 	<namespace>Schachtrainer</namespace>
 	<category>games</category>
+	<category>education</category>
 	<website>https://github.com/mahatmaglueck/schachtrainer</website>
 	<bugs>https://github.com/mahatmaglueck/schachtrainer/issues</bugs>
-	<repository type="git">https://github.com/mahatmaglueck/schachtrainer</repository>
+	<repository>https://github.com/mahatmaglueck/schachtrainer</repository>
 	<screenshot>https://raw.githubusercontent.com/mahatmaglueck/schachtrainer/main/screenshots/1-lernen.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/mahatmaglueck/schachtrainer/main/screenshots/2-gegner.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/mahatmaglueck/schachtrainer/main/screenshots/3-taktik.png</screenshot>
 	<dependencies>
 		<nextcloud min-version="30" max-version="34"/>
 	</dependencies>
-	<external-app>
-		<docker-install>
-			<registry>ghcr.io</registry>
-			<image>mahatmaglueck/schachtrainer</image>
-			<image-tag>1.0.1</image-tag>
-		</docker-install>
-		<routes>
-			<route>
-				<url>.*</url>
-				<verb>GET,POST,PUT,DELETE</verb>
-				<access_level>USER</access_level>
-				<headers_to_exclude>[]</headers_to_exclude>
-			</route>
-		</routes>
-		<environment-variables>
-			<variable>
-				<name>AI_PROVIDER</name>
-				<display-name>KI-Anbieter (nextcloud, claude oder aus)</display-name>
-				<description>nextcloud = KI aus dem Nextcloud Assistant; claude = eigener Anthropic-Schlüssel; aus = ohne KI-Trainer</description>
-				<default>nextcloud</default>
-			</variable>
-			<variable>
-				<name>ANTHROPIC_API_KEY</name>
-				<display-name>Claude API-Schlüssel (nur bei AI_PROVIDER=claude)</display-name>
-				<description>Optional. Wird nur für den Trainer-Chat und Kommentare genutzt.</description>
-			</variable>
-			<variable>
-				<name>CLAUDE_DAILY_LIMIT</name>
-				<display-name>Claude-Anfragen pro Nutzer und Tag</display-name>
-				<default>100</default>
-			</variable>
-			<variable>
-				<name>CONTACT</name>
-				<display-name>Kontakt-Adresse für Lichess/Chess.com (User-Agent)</display-name>
-				<description>Lichess und Chess.com bitten um eine Kontaktmöglichkeit bei automatischen Abrufen.</description>
-				<default>admin@example.org</default>
-			</variable>
-		</environment-variables>
-	</external-app>
+	<settings>
+		<admin>OCA\Schachtrainer\Settings\Admin</admin>
+		<admin-section>OCA\Schachtrainer\Settings\AdminSection</admin-section>
+	</settings>
+	<navigations>
+		<navigation>
+			<name>Schachtrainer</name>
+			<route>schachtrainer.page.index</route>
+			<icon>app.svg</icon>
+		</navigation>
+	</navigations>
 </info>

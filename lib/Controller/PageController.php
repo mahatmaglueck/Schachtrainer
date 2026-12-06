@@ -1,0 +1,76 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Controller;
+
+use OCA\Schachtrainer\AppInfo\Application;
+use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\FrontpageRoute;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
+use OCP\AppFramework\Http\DataDisplayResponse;
+use OCP\AppFramework\Http\ContentSecurityPolicy;
+use OCP\AppFramework\Http\EmptyContentSecurityPolicy;
+use OCP\AppFramework\Http\TemplateResponse;
+use OCP\IRequest;
+use OCP\IURLGenerator;
+use OCP\Util;
+
+class PageController extends Controller {
+	public function __construct(
+		IRequest $request,
+		private IURLGenerator $urls,
+	) {
+		parent::__construct(Application::APP_ID, $request);
+	}
+
+	/** Nextcloud-Seite mit Kopfleiste; der Trainer läuft darin in einem eigenen Rahmen. */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/')]
+	public function index(): TemplateResponse {
+		Util::addStyle(Application::APP_ID, 'main');
+		$r = new TemplateResponse(Application::APP_ID, 'main', [
+			'frame' => $this->urls->linkToRoute('schachtrainer.page.frame'),
+		]);
+		$csp = new ContentSecurityPolicy();
+		$csp->addAllowedFrameDomain("'self'");
+		$r->setContentSecurityPolicy($csp);
+		return $r;
+	}
+
+	/** Die Trainer-Oberfläche (eine Seite). Eigene, enge Sicherheitsregeln (CSP) mit Nonce für die Skripte. */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/frame')]
+	public function frame(): DataDisplayResponse {
+		$nonce = base64_encode(random_bytes(18));
+		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
+		$cfg = json_encode([
+			'rt' => Util::callRegister(),
+			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
+		]);
+		$html = str_replace(['__NONCE__', '__NCCFG__'], [$nonce, $cfg], $html);
+
+		$csp = new EmptyContentSecurityPolicy();
+		$csp->useJsNonce($nonce);
+		$csp->addAllowedScriptDomain("'self'");
+		$csp->allowEvalWasm(true);
+		$csp->allowInlineStyle(true);
+		$csp->addAllowedStyleDomain("'self'");
+		$csp->addAllowedImageDomain("'self'");
+		$csp->addAllowedImageDomain('data:');
+		$csp->addAllowedFontDomain("'self'");
+		$csp->addAllowedWorkerSrcDomain("'self'");
+		$csp->addAllowedWorkerSrcDomain('blob:');
+		foreach (["'self'", 'https://lichess.org', 'https://explorer.lichess.ovh', 'https://api.chess.com'] as $d) {
+			$csp->addAllowedConnectDomain($d);
+		}
+		$csp->addAllowedFrameAncestorDomain("'self'");
+
+		$r = new DataDisplayResponse($html, 200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache']);
+		$r->setContentSecurityPolicy($csp);
+		return $r;
+	}
+}

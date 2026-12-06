@@ -1,0 +1,685 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Controller;
+
+use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Engine;
+use OCA\Schachtrainer\Service\Puzzles;
+use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\FrontpageRoute;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\DataDownloadResponse;
+use OCP\AppFramework\Http\JSONResponse;
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IAppConfig;
+use OCP\IConfig;
+use OCP\IDBConnection;
+use OCP\IRequest;
+use OCP\IUserSession;
+use OCP\TaskProcessing\IManager as TaskManager;
+use OCP\TaskProcessing\Task;
+use Psr\Log\LoggerInterface;
+
+/**
+ * Schnittstelle für die Trainer-Oberfläche. Alle Daten liegen in der Nextcloud-Datenbank, je Benutzer getrennt.
+ * Prüfen und Aufbereiten der Partien (Züge, Endstellung) übernimmt der Browser; hier wird nur gespeichert.
+ */
+class ApiController extends Controller {
+	private const MAX_GAMES = 5000;
+	private const NAME_RE = '/^[A-Za-z0-9_-]{2,30}$/';
+	private const LIST_COLS = ['id', 'source', 'white', 'black', 'white_elo', 'black_elo', 'result', 'played_at', 'time_control', 'opening', 'my_color', 'summary', 'thumb'];
+
+	private string $uid;
+
+	public function __construct(
+		IRequest $request,
+		IUserSession $session,
+		private IDBConnection $db,
+		private IConfig $config,
+		private IAppConfig $appConfig,
+		private Engine $engine,
+		private Puzzles $puzzles,
+		private TaskManager $tasks,
+		private LoggerInterface $logger,
+	) {
+		parent::__construct(Application::APP_ID, $request);
+		$u = $session->getUser();
+		$this->uid = $u ? $u->getUID() : '';
+	}
+
+	private function err(int $code, string $msg): JSONResponse {
+		return new JSONResponse(['detail' => $msg], $code);
+	}
+
+	private function body(int $max = 2_000_000): ?array {
+		$raw = file_get_contents('php://input');
+		if ($raw === false || strlen($raw) > $max) {
+			return null;
+		}
+		$j = json_decode($raw, true);
+		return is_array($j) ? $j : [];
+	}
+
+	private function pref(string $k, string $d = ''): string {
+		return $this->config->getUserValue($this->uid, Application::APP_ID, $k, $d);
+	}
+
+	private function setPref(string $k, string $v): void {
+		$this->config->setUserValue($this->uid, Application::APP_ID, $k, $v);
+	}
+
+	// ---------------- Konto ----------------
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/me')]
+	public function me(): JSONResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*', 'n'))->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		$n = (int)$qb->executeQuery()->fetchOne();
+		$day = date('Y-m-d');
+		$used = $this->pref('ai_day') === $day ? (int)$this->pref('ai_used', '0') : 0;
+		return new JSONResponse([
+			'user' => ['name' => $this->uid, 'lichess' => $this->pref('lichess') ?: null, 'chesscom' => $this->pref('chesscom') ?: null],
+			'games' => $n,
+			'claude' => ['enabled' => $this->aiEnabled(), 'provider' => 'nextcloud', 'limit' => $this->aiLimit(),
+				'used' => $used, 'tokens_in' => 0, 'tokens_out' => 0],
+			'engine' => $this->engine->status(),
+			'nc' => true,
+		]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'PUT', url: '/api/settings')]
+	public function settings(): JSONResponse {
+		$b = $this->body(10000) ?? [];
+		foreach (['lichess', 'chesscom'] as $k) {
+			$v = trim((string)($b[$k] ?? ''));
+			if ($v !== '' && !preg_match(self::NAME_RE, $v)) {
+				return $this->err(400, "Ungültiger Benutzername für $k");
+			}
+			$this->setPref($k, $v);
+		}
+		return new JSONResponse(['ok' => true]);
+	}
+
+	/** Zeitpunkt des letzten Imports je Plattform (der Browser holt nur neuere Partien). */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/imports')]
+	public function imports(): JSONResponse {
+		return new JSONResponse(['lichess' => (int)$this->pref('imp_lichess', '0'), 'chesscom' => (int)$this->pref('imp_chesscom', '0')]);
+	}
+
+	// ---------------- Partien ----------------
+
+	private function myColor(?string $white, ?string $black): ?string {
+		$names = array_filter(array_map('strtolower', [$this->pref('lichess'), $this->pref('chesscom'), $this->uid]));
+		if ($white && in_array(strtolower($white), $names, true)) {
+			return 'w';
+		}
+		if ($black && in_array(strtolower($black), $names, true)) {
+			return 'b';
+		}
+		return null;
+	}
+
+	private function countGames(): int {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*'))->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
+	private function findGame(string $ext): ?int {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from('st_games')
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->andWhere($qb->expr()->eq('ext_id', $qb->createNamedParameter($ext)));
+		$v = $qb->executeQuery()->fetchOne();
+		return $v === false ? null : (int)$v;
+	}
+
+	/** Speichert einen vom Browser geprüften Datensatz. @return array{0:?int,1:string} [id, 'new'|'dup'|'bad'|'full'] */
+	private function storeRecord(array $r): array {
+		$s = fn ($k, $len) => isset($r[$k]) && $r[$k] !== '' && $r[$k] !== null ? mb_substr((string)$r[$k], 0, $len) : null;
+		$pgn = (string)($r['pgn'] ?? '');
+		$ext = $s('ext_id', 160);
+		$src = in_array($r['source'] ?? '', ['lichess', 'chesscom', 'pgn', 'trainer'], true) ? $r['source'] : 'pgn';
+		if ($pgn === '' || strlen($pgn) > 60000 || !$ext) {
+			return [null, 'bad'];
+		}
+		if (($id = $this->findGame($ext)) !== null) {
+			return [$id, 'dup'];
+		}
+		if ($this->countGames() >= self::MAX_GAMES) {
+			return [null, 'full'];
+		}
+		$white = $s('white', 200);
+		$black = $s('black', 200);
+		$my = in_array($r['my_color'] ?? '', ['w', 'b'], true) ? $r['my_color'] : $this->myColor($white, $black);
+		$thumb = $s('thumb', 120);
+		if ($thumb !== null && !preg_match('#^[1-8pnbrqkPNBRQK/]+( |$)#', $thumb)) {
+			$thumb = null;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->insert('st_games')->values([
+			'user_id' => $qb->createNamedParameter($this->uid), 'source' => $qb->createNamedParameter($src),
+			'ext_id' => $qb->createNamedParameter($ext), 'pgn' => $qb->createNamedParameter($pgn),
+			'white' => $qb->createNamedParameter($white), 'black' => $qb->createNamedParameter($black),
+			'white_elo' => $qb->createNamedParameter($s('white_elo', 32)), 'black_elo' => $qb->createNamedParameter($s('black_elo', 32)),
+			'result' => $qb->createNamedParameter($s('result', 32)), 'time_control' => $qb->createNamedParameter($s('time_control', 32)),
+			'opening' => $qb->createNamedParameter($s('opening', 200)),
+			'played_at' => $qb->createNamedParameter((int)($r['played_at'] ?? time()), IQueryBuilder::PARAM_INT),
+			'my_color' => $qb->createNamedParameter($my), 'thumb' => $qb->createNamedParameter($thumb),
+			'created' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
+		]);
+		try {
+			$qb->executeStatement();
+		} catch (\OCP\DB\Exception $e) {
+			if ($e->getReason() === \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				return [$this->findGame($ext), 'dup'];
+			}
+			throw $e;
+		}
+		return [$qb->getLastInsertId(), 'new'];
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/games')]
+	public function listGames(int $offset = 0, int $limit = 30, string $source = ''): JSONResponse {
+		$limit = max(1, min($limit, 100));
+		$where = function (IQueryBuilder $qb) use ($source) {
+			$qb->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+			if (in_array($source, ['lichess', 'chesscom', 'pgn', 'trainer'], true)) {
+				$qb->andWhere($qb->expr()->eq('source', $qb->createNamedParameter($source)));
+			}
+		};
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*'));
+		$where($qb);
+		$total = (int)$qb->executeQuery()->fetchOne();
+		$qb = $this->db->getQueryBuilder();
+		$qb->select(...self::LIST_COLS);
+		$where($qb);
+		$qb->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults($limit)->setFirstResult(max(0, $offset));
+		$rows = $qb->executeQuery()->fetchAll();
+		foreach ($rows as &$g) {
+			$g['id'] = (int)$g['id'];
+			$g['played_at'] = $g['played_at'] === null ? null : (int)$g['played_at'];
+			$g['summary'] = $g['summary'] ? json_decode($g['summary'], true) : null;
+		}
+		return new JSONResponse(['total' => $total, 'games' => $rows]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/games')]
+	public function addGame(): JSONResponse {
+		$b = $this->body(100000);
+		if (!$b || !is_array($b['record'] ?? null)) {
+			return $this->err(400, 'Partie fehlt');
+		}
+		[$id, $st] = $this->storeRecord($b['record']);
+		if ($st === 'full') {
+			return $this->err(409, 'Speicher voll (' . self::MAX_GAMES . ' Partien). Bitte alte Partien löschen.');
+		}
+		if ($st === 'bad') {
+			return $this->err(400, 'Das PGN enthält keine gültige Partie.');
+		}
+		return new JSONResponse(['id' => $id, 'new' => $st === 'new']);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/games/bulk')]
+	public function addBulk(): JSONResponse {
+		$b = $this->body(8_000_000);
+		if ($b === null) {
+			return $this->err(413, 'Datei zu groß');
+		}
+		$recs = is_array($b['records'] ?? null) ? array_slice($b['records'], 0, 1000) : [];
+		$c = ['new' => 0, 'dup' => 0, 'skipped' => (int)($b['skipped'] ?? 0)];
+		$this->db->beginTransaction();
+		try {
+			foreach ($recs as $r) {
+				[, $st] = is_array($r) ? $this->storeRecord($r) : [null, 'bad'];
+				if ($st === 'full') {
+					$this->db->commit();
+					return new JSONResponse(['detail' => 'Speicher voll (' . self::MAX_GAMES . ' Partien).'] + $c, 409);
+				}
+				$c[$st === 'bad' ? 'skipped' : $st]++;
+			}
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
+		$imp = $b['import'] ?? null;
+		if (is_array($imp) && in_array($imp['source'] ?? '', ['lichess', 'chesscom'], true) && (int)($imp['last_ts'] ?? 0) > 0) {
+			$this->setPref('imp_' . $imp['source'], (string)(int)$imp['last_ts']);
+		}
+		return new JSONResponse($c);
+	}
+
+	private function gameRow(int $id): ?array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from('st_games')
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		$r = $qb->executeQuery()->fetch();
+		return $r ?: null;
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/games/{id}', requirements: ['id' => '\d+'])]
+	public function getGame(int $id): JSONResponse {
+		$r = $this->gameRow($id);
+		if (!$r) {
+			return $this->err(404, 'Partie nicht gefunden');
+		}
+		foreach (['analysis', 'comments', 'puzzles', 'summary'] as $k) {
+			$r[$k] = $r[$k] ? json_decode($r[$k], true) : null;
+		}
+		foreach (['id', 'played_at', 'created'] as $k) {
+			$r[$k] = $r[$k] === null ? null : (int)$r[$k];
+		}
+		unset($r['user_id']);
+		return new JSONResponse($r);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'PUT', url: '/api/games/{id}', requirements: ['id' => '\d+'])]
+	public function saveGame(int $id): JSONResponse {
+		$b = $this->body(2_000_000);
+		if ($b === null) {
+			return $this->err(413, 'Daten zu groß');
+		}
+		if (!$this->gameRow($id)) {
+			return $this->err(404, 'Partie nicht gefunden');
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_games');
+		$n = 0;
+		foreach (['analysis', 'comments', 'puzzles', 'summary'] as $k) {
+			if (array_key_exists($k, $b)) {
+				$qb->set($k, $qb->createNamedParameter(json_encode($b[$k], JSON_UNESCAPED_UNICODE)));
+				$n++;
+			}
+		}
+		if (in_array($b['my_color'] ?? '', ['w', 'b'], true)) {
+			$qb->set('my_color', $qb->createNamedParameter($b['my_color']));
+			$n++;
+		}
+		if (is_string($b['thumb'] ?? null) && strlen($b['thumb']) < 120) {
+			$qb->set('thumb', $qb->createNamedParameter($b['thumb']));
+			$n++;
+		}
+		if ($n) {
+			$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+				->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+			$qb->executeStatement();
+		}
+		return new JSONResponse(['ok' => true]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'DELETE', url: '/api/games/{id}', requirements: ['id' => '\d+'])]
+	public function deleteGame(int $id): JSONResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('st_games')
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		$qb->executeStatement();
+		return new JSONResponse(['ok' => true]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/export.pgn')]
+	public function exportPgn(): DataDownloadResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('pgn')->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))->orderBy('played_at');
+		$out = array_map(fn ($p) => trim($p), $qb->executeQuery()->fetchAll(\PDO::FETCH_COLUMN));
+		return new DataDownloadResponse(implode("\n\n", $out) . "\n", 'meine-partien.pgn', 'application/x-chess-pgn');
+	}
+
+	// ---------------- Eigene Gegner (Charaktere) ----------------
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/chars')]
+	public function getChars(): JSONResponse {
+		$j = json_decode($this->pref('chars', '{}'), true);
+		return new JSONResponse(is_array($j) && $j ? $j : new \stdClass());
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'PUT', url: '/api/chars')]
+	public function putChars(): JSONResponse {
+		$b = $this->body(300_000);
+		if ($b === null) {
+			return $this->err(413, 'Zu viele Daten');
+		}
+		if (count($b) > 80) {
+			return $this->err(400, 'Ungültige Daten');
+		}
+		$this->setPref('chars', json_encode($b ?: new \stdClass(), JSON_UNESCAPED_UNICODE));
+		return new JSONResponse(['ok' => true]);
+	}
+
+	// ---------------- Gegner-Bots (über die Engine) ----------------
+
+	private function bots(): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'site', 'name', 'status', 'progress', 'msg', 'job', 'profile', 'created', 'updated')->from('st_bots')
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))->orderBy('created', 'DESC');
+		return $qb->executeQuery()->fetchAll();
+	}
+
+	private function botUpdate(int $id, array $vals): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_bots');
+		$vals['updated'] = time();
+		foreach ($vals as $k => $v) {
+			$qb->set($k, $qb->createNamedParameter($v));
+		}
+		$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$qb->executeStatement();
+	}
+
+	/** Laufende Baus bei der Engine abfragen; fertige Ergebnisse hier speichern (die Engine löscht sie danach). */
+	private function pollBots(array $rows): array {
+		foreach ($rows as &$r) {
+			if (!in_array($r['status'], ['queued', 'running'], true) || !$r['job']) {
+				continue;
+			}
+			[$code, $j] = $this->engine->call('GET', '/engine/v1/build/' . rawurlencode($r['job']) . '?ack=1', null, 60);
+			if ($code === 404) {
+				$vals = ['status' => 'error', 'msg' => 'Auftrag bei der Engine abgelaufen – bitte neu bauen', 'job' => null];
+			} elseif ($code !== 200) {
+				continue;
+			} elseif ($j['status'] === 'ready') {
+				$vals = ['status' => 'ready', 'progress' => 100, 'msg' => 'fertig', 'job' => null,
+					'profile' => json_encode($j['profile'] ?? null, JSON_UNESCAPED_UNICODE), 'book' => json_encode($j['book'] ?? new \stdClass())];
+			} elseif ($j['status'] === 'error') {
+				$vals = ['status' => 'error', 'msg' => mb_substr((string)($j['msg'] ?? 'Fehler'), 0, 250), 'job' => null];
+			} else {
+				$vals = ['status' => $j['status'], 'progress' => (int)($j['progress'] ?? 0), 'msg' => mb_substr((string)($j['msg'] ?? ''), 0, 250)];
+			}
+			$this->botUpdate((int)$r['id'], $vals);
+			$r = array_merge($r, $vals);
+		}
+		return $rows;
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/bots')]
+	public function listBots(): JSONResponse {
+		$rows = $this->pollBots($this->bots());
+		$out = array_map(fn ($r) => ['id' => (int)$r['id'], 'site' => $r['site'], 'name' => $r['name'], 'status' => $r['status'],
+			'progress' => (int)$r['progress'], 'msg' => $r['msg'], 'created' => (int)$r['created'], 'updated' => (int)$r['updated'],
+			'profile' => $r['profile'] ? json_decode($r['profile'], true) : null], $rows);
+		return new JSONResponse(['bots' => $out, 'engines' => $this->engine->status()]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/bots')]
+	public function createBot(): JSONResponse {
+		$b = $this->body(5000) ?? [];
+		$site = $b['site'] ?? '';
+		$name = trim((string)($b['name'] ?? ''));
+		if (!in_array($site, ['lichess', 'chesscom'], true)) {
+			return $this->err(400, 'Plattform fehlt');
+		}
+		if (!preg_match(self::NAME_RE, $name)) {
+			return $this->err(400, 'Ungültiger Spielername');
+		}
+		if (!$this->engine->configured()) {
+			return $this->err(503, 'Für Bots nach echten Spielern braucht es die Schachtrainer Engine. Die Administration kann sie in den Einstellungen verbinden.');
+		}
+		$rows = $this->bots();
+		$same = array_values(array_filter($rows, fn ($r) => $r['site'] === $site && strtolower($r['name']) === strtolower($name)));
+		if ($same && in_array($same[0]['status'], ['queued', 'running'], true)) {
+			return new JSONResponse(['id' => (int)$same[0]['id'], 'status' => $same[0]['status']]);
+		}
+		if (!$same && count($rows) >= 30) {
+			return $this->err(409, 'Höchstens 30 Bots – bitte erst einen löschen.');
+		}
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/build', ['site' => $site, 'name' => $name]);
+		if ($code !== 200) {
+			return $this->err($code === 429 ? 429 : 502, 'Engine: ' . ($j['detail'] ?? 'Fehler ' . $code));
+		}
+		if ($same) {
+			$id = (int)$same[0]['id'];
+			$this->botUpdate($id, ['status' => 'queued', 'progress' => 0, 'msg' => 'Wartet …', 'job' => $j['job']]);
+		} else {
+			$qb = $this->db->getQueryBuilder();
+			$qb->insert('st_bots')->values([
+				'user_id' => $qb->createNamedParameter($this->uid), 'site' => $qb->createNamedParameter($site),
+				'name' => $qb->createNamedParameter($name), 'status' => $qb->createNamedParameter('queued'),
+				'progress' => $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT), 'msg' => $qb->createNamedParameter('Wartet …'),
+				'job' => $qb->createNamedParameter($j['job']), 'created' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
+				'updated' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
+			]);
+			$qb->executeStatement();
+			$id = $qb->getLastInsertId();
+		}
+		return new JSONResponse(['id' => $id, 'status' => 'queued']);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'DELETE', url: '/api/bots/{id}', requirements: ['id' => '\d+'])]
+	public function deleteBot(int $id): JSONResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete('st_bots')
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		$qb->executeStatement();
+		return new JSONResponse(['ok' => true]);
+	}
+
+	private function loadBot(int $id): ?array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('profile', 'book')->from('st_bots')
+			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter('ready')));
+		$r = $qb->executeQuery()->fetch();
+		if (!$r) {
+			return null;
+		}
+		$book = json_decode($r['book'] ?: '{}', true) ?: [];
+		if (!isset($book['me'])) {
+			$book = ['me' => $book, 'opp' => new \stdClass()];
+		}
+		return ['profile' => json_decode($r['profile'], true), 'book' => $book];
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/bots/{id}/prep', requirements: ['id' => '\d+'])]
+	public function botPrep(int $id): JSONResponse {
+		$b = $this->loadBot($id);
+		return $b ? new JSONResponse($b) : $this->err(404, 'Bot nicht gefunden');
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/play/move')]
+	public function playMove(): JSONResponse {
+		$b = $this->body(20000) ?? [];
+		$moves = $b['moves'] ?? [];
+		if (!is_array($moves) || count($moves) > 600) {
+			return $this->err(400, 'Züge ungültig');
+		}
+		foreach ($moves as $m) {
+			if (!is_string($m) || !preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?$/', $m)) {
+				return $this->err(400, 'Züge ungültig');
+			}
+		}
+		$req = ['moves' => $moves];
+		if (!empty($b['bot'])) {
+			$bot = $this->loadBot((int)$b['bot']);
+			if (!$bot) {
+				return $this->err(404, 'Bot nicht gefunden');
+			}
+			$req += $bot;
+		}
+		if (isset($b['elo'])) {
+			$req['elo'] = max(400, min(3000, (int)$b['elo']));
+		}
+		// Ohne Engine rechnet der Browser selbst (Stockfish im Browser) – die Oberfläche fällt automatisch zurück.
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/move', $req, 30);
+		return $code === 200 ? new JSONResponse($j) : $this->err($code, $j['detail'] ?? 'Engine-Fehler');
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/engines')]
+	public function engines(): JSONResponse {
+		return new JSONResponse($this->engine->status());
+	}
+
+	// ---------------- Taktik ----------------
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/tactics/status')]
+	public function tacStatus(): JSONResponse {
+		$cnt = $this->puzzles->ensureLoaded();
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('ok', 'help')->from('st_pres')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		$res = $qb->executeQuery()->fetchAll();
+		$ok = count(array_filter($res, fn ($r) => $r['ok'] && !$r['help']));
+		$help = count(array_filter($res, fn ($r) => $r['ok'] && $r['help']));
+		[$rating] = $this->tacRating();
+		return new JSONResponse(['count' => $cnt, 'job' => ['running' => false, 'progress' => 100, 'msg' => '', 'error' => null],
+			'themes' => Puzzles::THEMES, 'levels' => array_keys(Puzzles::LEVELS),
+			'me' => ['rating' => (int)round($rating), 'n' => count($res), 'ok' => $ok, 'help' => $help]]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/tactics/load')]
+	public function tacLoad(): JSONResponse {
+		$this->puzzles->ensureLoaded();
+		return new JSONResponse(['ok' => true]);
+	}
+
+	private function tacRating(): array {
+		return [(float)$this->pref('tac_rating', '1200'), (int)$this->pref('tac_n', '0')];
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/tactics/next')]
+	public function tacNext(string $theme = '', string $level = 'auto'): JSONResponse {
+		if ($theme !== '' && !isset(Puzzles::THEMES[$theme])) {
+			return $this->err(400, 'Unbekanntes Thema');
+		}
+		[$rating] = $this->tacRating();
+		[$lo, $hi] = Puzzles::LEVELS[$level] ?? [(int)$rating - 150, (int)$rating + 150];
+		$p = $this->puzzles->pick($this->uid, $theme, $lo, $hi);
+		if (!$p && !isset(Puzzles::LEVELS[$level])) {
+			$p = $this->puzzles->pick($this->uid, $theme, $lo - 400, $hi + 400);
+		}
+		if (!$p) {
+			return $this->err(404, 'Keine passende Aufgabe mehr – anderes Thema oder andere Stufe wählen.');
+		}
+		$p['rating'] = (int)$p['rating'];
+		$p['themes_de'] = array_values(array_filter(array_map(fn ($t) => Puzzles::THEMES[$t] ?? null, explode(' ', (string)$p['themes']))));
+		return new JSONResponse($p);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/tactics/result')]
+	public function tacResult(): JSONResponse {
+		$b = $this->body(2000) ?? [];
+		$pid = mb_substr((string)($b['id'] ?? ''), 0, 12);
+		$ok = !empty($b['ok']);
+		$helped = !empty($b['help']);
+		$pr = $this->puzzles->rating($pid);
+		if ($pr === null) {
+			return $this->err(404, 'Aufgabe unbekannt');
+		}
+		[$rating, $n] = $this->tacRating();
+		$qb = $this->db->getQueryBuilder();
+		$qb->insert('st_pres')->values([
+			'user_id' => $qb->createNamedParameter($this->uid), 'pid' => $qb->createNamedParameter($pid),
+			'ok' => $qb->createNamedParameter((int)$ok, IQueryBuilder::PARAM_INT), 'help' => $qb->createNamedParameter((int)$helped, IQueryBuilder::PARAM_INT),
+			'ts' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
+		]);
+		try {
+			$qb->executeStatement();
+		} catch (\OCP\DB\Exception $e) {
+			return new JSONResponse(['rating' => (int)round($rating), 'delta' => 0]); // schon gewertet
+		}
+		$score = $ok && !$helped ? 1.0 : 0.0; // Hilfe zählt nicht als gelöst
+		$exp = 1 / (1 + 10 ** (($pr - $rating) / 400));
+		$new = max(400.0, $rating + ($n < 30 ? 40 : 20) * ($score - $exp));
+		$this->setPref('tac_rating', (string)$new);
+		$this->setPref('tac_n', (string)($n + 1));
+		return new JSONResponse(['rating' => (int)round($new), 'delta' => (int)round($new - $rating)]);
+	}
+
+	// ---------------- KI-Trainer über die KI der Nextcloud ----------------
+
+	private function aiLimit(): int {
+		return $this->appConfig->getValueInt(Application::APP_ID, 'ai_daily_limit', 100);
+	}
+
+	private function aiEnabled(): bool {
+		if ($this->appConfig->getValueString(Application::APP_ID, 'ai', 'on') !== 'on') {
+			return false;
+		}
+		try {
+			return isset($this->tasks->getAvailableTaskTypes(false, $this->uid)['core:text2text']);
+		} catch (\Throwable $e) {
+			return false;
+		}
+	}
+
+	private function flatten(array $msgs, string $system): string {
+		$parts = $system !== '' ? [$system] : [];
+		foreach ($msgs as $m) {
+			$c = $m['content'] ?? '';
+			if (is_array($c)) {
+				$txt = [];
+				foreach ($c as $bl) {
+					if (($bl['type'] ?? '') === 'text') {
+						$txt[] = (string)($bl['text'] ?? '');
+					} elseif (($bl['type'] ?? '') === 'tool_result') {
+						$v = $bl['content'] ?? '';
+						$txt[] = 'Engine-Ergebnis: ' . mb_substr(is_string($v) ? $v : json_encode($v, JSON_UNESCAPED_UNICODE), 0, 1500);
+					}
+				}
+				$c = implode("\n", $txt);
+			}
+			$parts[] = (($m['role'] ?? '') === 'user' ? 'Schüler: ' : 'Trainer: ') . mb_substr((string)$c, 0, 6000);
+		}
+		$parts[] = 'Trainer:';
+		return implode("\n\n", $parts);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/claude')]
+	public function ai(): JSONResponse {
+		$b = $this->body(400_000);
+		$msgs = $b['messages'] ?? null;
+		if (!is_array($msgs) || count($msgs) < 1 || count($msgs) > 30) {
+			return new JSONResponse(['code' => 'bad_request', 'message' => 'messages fehlt'], 400);
+		}
+		if (!$this->aiEnabled()) {
+			return new JSONResponse(['code' => 'unavailable', 'message' => 'Keine KI in dieser Nextcloud eingerichtet.'], 503);
+		}
+		$day = date('Y-m-d');
+		$used = $this->pref('ai_day') === $day ? (int)$this->pref('ai_used', '0') : 0;
+		if ($used >= $this->aiLimit()) {
+			return new JSONResponse(['code' => 'rate_limited', 'message' => 'Tageslimit für den KI-Trainer erreicht.'], 429);
+		}
+		$this->setPref('ai_day', $day);
+		$this->setPref('ai_used', (string)($used + 1));
+		$prompt = "Antworte auf Deutsch, kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n"
+			. mb_substr($this->flatten($msgs, is_string($b['system'] ?? null) ? $b['system'] : ''), -12000);
+		try {
+			$task = $this->tasks->runTask(new Task('core:text2text', ['input' => $prompt], Application::APP_ID, $this->uid, 'schachtrainer'));
+			$out = (string)($task->getOutput()['output'] ?? '');
+			if ($task->getStatus() === Task::STATUS_SUCCESSFUL && $out !== '') {
+				return new JSONResponse(['content' => [['type' => 'text', 'text' => $out]], 'stop_reason' => 'end_turn', 'usage' => new \stdClass(), 'model' => 'nextcloud']);
+			}
+		} catch (\Throwable $e) {
+			$this->logger->warning('Schachtrainer: KI-Anfrage fehlgeschlagen: ' . $e->getMessage(), ['app' => Application::APP_ID]);
+		}
+		return new JSONResponse(['code' => 'unavailable', 'message' => 'Die KI der Nextcloud hat nicht geantwortet.'], 502);
+	}
+}
