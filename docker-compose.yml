@@ -1,0 +1,16 @@
+services:
+  schachtrainer:
+    build: ./app
+    container_name: schachtrainer
+    restart: unless-stopped
+    env_file: .env
+    user: "1000:1000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+    # Optional, falls der Login-Server im LAN über die öffentliche Adresse nicht erreichbar ist (Hairpin-NAT):
+    # extra_hosts:
+    #   - "login.example.org:192.168.1.10"
+    security_opt:
+      - apparmor:unconfined

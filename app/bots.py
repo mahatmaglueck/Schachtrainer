@@ -1,0 +1,601 @@
+"""Gegner-Bots: Spieler von Lichess/Chess.com nachbauen und menschenähnlich spielen lassen.
+
+Bausteine
+- Eröffnungsbaum aus den echten Partien des Spielers (Zughäufigkeit je Stellung)
+- Fehlerprofil aus 25 mit Stockfish analysierten Partien (Ungenauigkeiten, Fehler, Patzer je Spielphase)
+- Spielweise: Maia (menschliche Züge je Elo-Stufe, über lc0) + Stockfish für starke Gegner
+Alles läuft lokal; ohne lc0/Stockfish fällt der Server auf das zurück, was da ist (Fail-safe).
+"""
+import asyncio
+import json
+import math
+import os
+import random
+import re
+import time
+from collections import Counter, defaultdict
+
+import chess
+import chess.engine
+import chess.pgn
+import io
+
+LC0 = os.environ.get("LC0_PATH", "/usr/local/bin/lc0")
+MAIA_DIR = os.environ.get("MAIA_DIR", "/opt/maia")
+STOCKFISH = os.environ.get("STOCKFISH_PATH", "/usr/games/stockfish")
+BOOK_PLIES = 24          # Eröffnungsbaum: die ersten 12 Züge
+ANALYSE_GAMES = int(os.environ.get("BOT_ANALYSE_GAMES", "25"))
+MAX_FETCH = int(os.environ.get("BOT_MAX_GAMES", "500"))
+MIN_GAMES = 150          # aus dem letzten Jahr; reicht das nicht, gehen wir weiter zurück
+ANALYSE_TIME = float(os.environ.get("BOT_ANALYSE_TIME", "0.08"))
+MAIA_BANDS = [1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900]
+# grobe Erfahrungswerte: Anteil Patzer je Zug bei menschlichen Spielern (Lichess-Niveau)
+TYPICAL_BLUNDER = [(800, .09), (1100, .065), (1400, .048), (1700, .035), (2000, .024), (2300, .014), (2600, .008)]
+
+
+def typical_blunder(elo):
+    pts = TYPICAL_BLUNDER
+    if elo <= pts[0][0]:
+        return pts[0][1]
+    for (e1, b1), (e2, b2) in zip(pts, pts[1:]):
+        if elo <= e2:
+            return b1 + (b2 - b1) * (elo - e1) / (e2 - e1)
+    return pts[-1][1]
+
+
+def win_pct(cp):
+    return 50 + 50 * (2 / (1 + math.exp(-0.00368208 * cp)) - 1)
+
+
+def score_cp(score, color):
+    s = score.pov(color)
+    if s.is_mate():
+        m = s.mate()
+        return 10000 - abs(m) * 10 if m > 0 else -10000 + abs(m) * 10
+    return s.score()
+
+
+def book_key(board):
+    return board.epd()
+
+
+# ---------------- lc0 / Maia ----------------
+class Lc0:
+    """Schlanker UCI-Wrapper, damit wir die Zugwahrscheinlichkeiten (Policy) von Maia lesen können."""
+
+    def __init__(self):
+        self.proc = None
+        self.weights = None
+        self.lock = asyncio.Lock()
+
+    def available(self):
+        return os.path.exists(LC0) and os.path.exists(os.path.join(MAIA_DIR, "maia-1500.pb.gz"))
+
+    async def _send(self, cmd):
+        self.proc.stdin.write((cmd + "\n").encode())
+        await self.proc.stdin.drain()
+
+    async def _read_until(self, prefix, timeout=20):
+        lines = []
+        while True:
+            line = await asyncio.wait_for(self.proc.stdout.readline(), timeout)
+            if not line:
+                raise RuntimeError("lc0 beendet")
+            s = line.decode(errors="replace").strip()
+            lines.append(s)
+            if s.startswith(prefix):
+                return lines
+
+    async def _start(self):
+        self.proc = await asyncio.create_subprocess_exec(
+            LC0, "--backend=blas", "--threads=1", stdin=asyncio.subprocess.PIPE,
+            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
+        await self._send("uci")
+        await self._read_until("uciok")
+        await self._send("setoption name VerboseMoveStats value true")
+        self.weights = None
+
+    async def policy(self, band, moves_uci, fen=None):
+        """Liefert [(uci, wahrscheinlichkeit)] für die Stellung nach den Zügen."""
+        async with self.lock:
+            if self.proc is None or self.proc.returncode is not None:
+                await self._start()
+            w = os.path.join(MAIA_DIR, f"maia-{band}.pb.gz")
+            if self.weights != w:
+                await self._send(f"setoption name WeightsFile value {w}")
+                await self._send("isready")
+                await self._read_until("readyok", 60)
+                self.weights = w
+            pos = f"position fen {fen}" if fen else "position startpos"
+            if moves_uci:
+                pos += " moves " + " ".join(moves_uci)
+            await self._send(pos)
+            await self._send("go nodes 1")
+            lines = await self._read_until("bestmove", 30)
+        out = []
+        for s in lines:
+            m = re.match(r"info string (\S+)\s.*\(P:\s*([\d.]+)%\)", s)
+            if m and m.group(1) != "node":
+                out.append((m.group(1), float(m.group(2)) / 100))
+        if not out:
+            best = lines[-1].split()[1]
+            out = [(best, 1.0)]
+        return out
+
+
+LC0_ENGINE = Lc0()
+
+
+class Stock:
+    def __init__(self):
+        self.eng = None
+        self.lock = asyncio.Lock()
+
+    def available(self):
+        return os.path.exists(STOCKFISH)
+
+    async def get(self):
+        if self.eng is None:
+            _, self.eng = await chess.engine.popen_uci(STOCKFISH)
+            await self.eng.configure({"Threads": 1, "Hash": 64})
+        return self.eng
+
+    async def analyse(self, board, t=ANALYSE_TIME, multipv=1):
+        async with self.lock:
+            try:
+                eng = await self.get()
+                lim = chess.engine.Limit(time=t)
+                return await (eng.analyse(board, lim, multipv=multipv) if multipv > 1 else eng.analyse(board, lim))
+            except Exception:
+                self.eng = None
+                raise
+
+    async def best(self, board, t=0.3, elo=None):
+        async with self.lock:
+            try:
+                eng = await self.get()
+                lim = elo is not None and elo < 3000
+                opts = {"UCI_LimitStrength": bool(lim)}
+                if lim:
+                    opts["UCI_Elo"] = int(max(1320, min(3000, elo)))
+                await eng.configure(opts)
+                r = await eng.play(board, chess.engine.Limit(time=t))
+                return r.move.uci() if r.move else None
+            except Exception:
+                self.eng = None
+                raise
+
+
+SF_PLAY = Stock()   # für Züge im Spiel
+SF_JOB = Stock()    # für die Analyse beim Bot-Bau (getrennt, damit Spielen nicht wartet)
+
+
+# ---------------- Partien holen ----------------
+async def fetch_lichess(client, base, ua, name, progress):
+    params = {"max": MAX_FETCH, "pgnInJson": "true", "opening": "true", "clocks": "false", "evals": "false",
+              "perfType": "ultraBullet,bullet,blitz,rapid,classical"}
+    r = await client.get(f"{base}/api/games/user/{name}", params=params,
+                         headers={"Accept": "application/x-ndjson", "User-Agent": ua}, timeout=180)
+    if r.status_code == 404:
+        raise ValueError(f"Lichess-Spieler „{name}“ nicht gefunden")
+    r.raise_for_status()
+    out = []
+    for line in r.text.splitlines():
+        if not line.strip():
+            continue
+        g = json.loads(line)
+        if g.get("variant", "standard") != "standard" or not g.get("pgn"):
+            continue
+        pw, pb = g["players"].get("white", {}), g["players"].get("black", {})
+        wn, bn = (pw.get("user") or {}).get("name", ""), (pb.get("user") or {}).get("name", "")
+        if wn.lower() == name.lower():
+            color, rating, real = "w", pw.get("rating"), wn
+        elif bn.lower() == name.lower():
+            color, rating, real = "b", pb.get("rating"), bn
+        else:
+            continue
+        out.append({"pgn": g["pgn"], "color": color, "rating": rating, "speed": g.get("speed"),
+                    "ts": int(g.get("createdAt", 0) / 1000), "opening": (g.get("opening") or {}).get("name"), "name": real})
+        if len(out) % 50 == 0:
+            progress(min(15, 2 + len(out) // 40), f"{len(out)} Partien geladen …")
+    return out
+
+
+async def fetch_chesscom(client, base, ua, name, progress):
+    h = {"User-Agent": ua}
+    r = await client.get(f"{base}/pub/player/{name.lower()}/games/archives", headers=h, timeout=30)
+    if r.status_code == 404:
+        raise ValueError(f"Chess.com-Spieler „{name}“ nicht gefunden")
+    r.raise_for_status()
+    out, year_ago = [], time.time() - 365 * 86400
+    for url in reversed(r.json().get("archives", [])):
+        mr = await client.get(url, headers=h, timeout=60)
+        if mr.status_code == 429:
+            await asyncio.sleep(5)
+            mr = await client.get(url, headers=h, timeout=60)
+        mr.raise_for_status()
+        for g in sorted(mr.json().get("games", []), key=lambda g: g.get("end_time", 0), reverse=True):
+            if g.get("rules", "chess") != "chess" or not g.get("pgn"):
+                continue
+            w, b = g.get("white", {}), g.get("black", {})
+            if (w.get("username") or "").lower() == name.lower():
+                color, rating, real = "w", w.get("rating"), w.get("username")
+            elif (b.get("username") or "").lower() == name.lower():
+                color, rating, real = "b", b.get("rating"), b.get("username")
+            else:
+                continue
+            op = None
+            mo = re.search(r'\[ECOUrl "[^"]*/openings/([^"]+)"\]', g["pgn"])
+            if mo:
+                op = mo.group(1).replace("-", " ")
+            out.append({"pgn": g["pgn"], "color": color, "rating": rating, "speed": g.get("time_class"),
+                        "ts": g.get("end_time", 0), "opening": op, "name": real})
+        progress(min(15, 2 + len(out) // 40), f"{len(out)} Partien geladen …")
+        oldest = min((x["ts"] for x in out), default=time.time())
+        if len(out) >= MAX_FETCH or (oldest < year_ago and len(out) >= MIN_GAMES):
+            break
+        await asyncio.sleep(0.3)  # höflich bleiben
+    return out[:MAX_FETCH]
+
+
+def select_games(games):
+    """Letztes Jahr; spielt jemand selten, gehen wir weiter zurück (mind. MIN_GAMES, wenn vorhanden)."""
+    games = sorted(games, key=lambda g: g["ts"], reverse=True)
+    year_ago = time.time() - 365 * 86400
+    recent = [g for g in games if g["ts"] >= year_ago]
+    if len(recent) >= MIN_GAMES:
+        return recent, "letztes Jahr"
+    chosen = games[:max(MIN_GAMES, len(recent))]
+    if not chosen:
+        return [], ""
+    span = time.strftime("%m/%Y", time.gmtime(chosen[-1]["ts"]))
+    return chosen, f"seit {span}"
+
+
+def parse(g):
+    try:
+        game = chess.pgn.read_game(io.StringIO(g["pgn"]))
+    except Exception:
+        return None
+    if game is None or game.errors:
+        return None
+    if game.headers.get("SetUp") == "1" or game.headers.get("FEN"):
+        return None
+    return game
+
+
+# ---------------- Profil bauen ----------------
+def game_points(g):
+    """Punkte des nachgebauten Spielers in dieser Partie (1, 0.5, 0) oder None."""
+    game = parse(g)
+    r = game.headers.get("Result", "*") if game else "*"
+    if r == "1/2-1/2":
+        return 0.5
+    if r in ("1-0", "0-1"):
+        return 1.0 if (r == "1-0") == (g["color"] == "w") else 0.0
+    return None
+
+
+def build_book(games):
+    """me: seine Züge je Stellung (Anzahl); opp: Züge seiner Gegner [Anzahl, seine Punkte]."""
+    me, opp = defaultdict(Counter), defaultdict(lambda: defaultdict(lambda: [0, 0.0]))
+    for g in games:
+        game = parse(g)
+        if not game:
+            continue
+        pts = game_points(g)
+        board = game.board()
+        mine = chess.WHITE if g["color"] == "w" else chess.BLACK
+        for i, mv in enumerate(game.mainline_moves()):
+            if i >= BOOK_PLIES:
+                break
+            k = book_key(board)
+            if board.turn == mine:
+                me[k][mv.uci()] += 1
+            elif pts is not None:
+                e = opp[k][mv.uci()]
+                e[0] += 1
+                e[1] += pts
+            board.push(mv)
+    out_me = {k: dict(c.most_common(6)) for k, c in me.items()}
+    out_opp = {}
+    for k, d in opp.items():
+        top = sorted(d.items(), key=lambda kv: -kv[1][0])[:6]
+        out_opp[k] = {u: [v[0], round(v[1], 1)] for u, v in top}
+    return {"me": out_me, "opp": out_opp}
+
+
+CATALOG = []
+try:
+    with open(os.path.join(os.path.dirname(__file__), "catalog.json"), encoding="utf-8") as f:
+        CATALOG = json.load(f)
+except Exception:
+    CATALOG = []
+
+
+def catalog_name(game):
+    """Eröffnung nach dem Katalog der App (deutsche Namen): längste übereinstimmende Zugfolge, mind. 4 Halbzüge."""
+    ucis = [m.uci() for i, m in enumerate(game.mainline_moves()) if i < 24]
+    best, blen = None, 3
+    for l in CATALOG:
+        n = 0
+        for a, b in zip(l["u"], ucis):
+            if a[:4] != b[:4]:
+                break
+            n += 1
+        if n > blen:
+            best, blen = l, n
+    if not best:
+        return None
+    return best["n"] if best["g"] in ("1.e4", "1.d4") else f"{best['g']} – {best['n']}"
+
+
+def opening_stats(games):
+    w, b = Counter(), Counter()
+    for g in games:
+        game = parse(g)
+        op = catalog_name(game) if game and CATALOG else None
+        if not op:
+            op = (g.get("opening") or "").split(":")[0].strip() or "Sonstige"
+        (w if g["color"] == "w" else b)[op] += 1
+    tw, tb = sum(w.values()) or 1, sum(b.values()) or 1
+    return ([[k, round(v / tw * 100)] for k, v in w.most_common(4)],
+            [[k, round(v / tb * 100)] for k, v in b.most_common(4)])
+
+
+def rating_of(games):
+    by = defaultdict(list)
+    for g in games[:80]:
+        if g.get("rating"):
+            by[g.get("speed") or "?"].append(int(g["rating"]))
+    if not by:
+        return 1500, ""
+    speed = max(by, key=lambda s: len(by[s]))
+    vals = sorted(by[speed][:20])
+    return vals[len(vals) // 2], speed
+
+
+def phase_of(board, ply):
+    if ply < 20:
+        return "eroeffnung"
+    minor_major = sum(len(board.pieces(t, c)) for t in (chess.KNIGHT, chess.BISHOP, chess.ROOK, chess.QUEEN)
+                      for c in (chess.WHITE, chess.BLACK))
+    return "endspiel" if minor_major <= 6 else "mittelspiel"
+
+
+async def analyse_games(games, progress, base_pct=20, span_pct=75):
+    """Fehlerquoten und Stil aus den letzten Partien (Stockfish)."""
+    cnt = {p: Counter() for p in ("eroeffnung", "mittelspiel", "endspiel")}
+    style = Counter()
+    examples = []
+    sel = [g for g in games if parse(g)][:ANALYSE_GAMES]
+    for gi, g in enumerate(sel):
+        game = parse(g)
+        board = game.board()
+        me = chess.WHITE if g["color"] == "w" else chess.BLACK
+        moves = list(game.mainline_moves())
+        if len(moves) < 16:
+            continue
+        prev = await SF_JOB.analyse(board)
+        castled = False
+        for i, mv in enumerate(moves):
+            mine = board.turn == me
+            ph = phase_of(board, i)
+            if mine:
+                style["moves"] += 1
+                if board.is_capture(mv):
+                    style["captures"] += 1
+                if board.gives_check(mv):
+                    style["checks"] += 1
+                pc = board.piece_at(mv.from_square)
+                if pc and pc.piece_type == chess.QUEEN and i < 16:
+                    style["early_queen"] += 1
+                if board.is_castling(mv) and not castled:
+                    castled = True
+                    style["castle_n"] += 1
+                    style["castle_ply"] += i
+                    if chess.square_file(mv.to_square) < 4:
+                        style["castle_long"] += 1
+                if pc and pc.piece_type == chess.PAWN and abs(chess.square_rank(mv.to_square) - (0 if me else 7)) >= 4:
+                    style["pawn_push"] += 1
+            best = prev.get("pv", [None])[0] if prev else None
+            before = score_cp(prev["score"], board.turn) if prev else 0
+            san = board.san(mv) if mine else None
+            fen_before = board.fen() if mine else None
+            board.push(mv)
+            cur = await SF_JOB.analyse(board) if not board.is_game_over() else None
+            if mine:
+                after = -score_cp(cur["score"], board.turn) if cur else (10000 if board.is_checkmate() else 0)
+                loss = max(0.0, win_pct(before) - win_pct(after))
+                c = cnt[ph]
+                c["n"] += 1
+                c["cpl"] += min(1000, max(0, before - after))
+                if best is not None and mv == best:
+                    c["best"] += 1
+                if loss >= 20 and cur and cur.get("pv") and not board.is_game_over():
+                    examples.append({"ph": ph, "loss": round(loss), "fen": board.fen(), "before": fen_before, "san": san,
+                                     "best": chess.Board(fen_before).san(best) if best is not None and best in chess.Board(fen_before).legal_moves else None,
+                                     "refute": cur["pv"][0].uci(), "ply": i, "color": g["color"]})
+                if loss >= 30:
+                    c["blun"] += 1
+                elif loss >= 20:
+                    c["mist"] += 1
+                elif loss >= 10:
+                    c["inacc"] += 1
+                if before >= 9000 and after < 9000:
+                    c["mmate"] += 1
+            prev = cur
+        progress(base_pct + int(span_pct * (gi + 1) / len(sel)), f"Analysiere Partie {gi + 1} von {len(sel)} …")
+    phases = {}
+    tot = Counter()
+    for ph, c in cnt.items():
+        n = c["n"] or 1
+        phases[ph] = {"n": c["n"], "inacc": round(c["inacc"] / n, 4), "mist": round(c["mist"] / n, 4),
+                      "blun": round(c["blun"] / n, 4), "acpl": round(c["cpl"] / n), "best": round(c["best"] / n, 3)}
+        tot.update(c)
+    n = tot["n"] or 1
+    m = style["moves"] or 1
+    return {
+        "analysed": len(sel), "moves": tot["n"],
+        "mistakes": sorted(examples, key=lambda x: -x["loss"])[:15],
+        "rates": {"inacc": round(tot["inacc"] / n, 4), "mist": round(tot["mist"] / n, 4), "blun": round(tot["blun"] / n, 4),
+                  "mmate": tot["mmate"], "acpl": round(tot["cpl"] / n), "best": round(tot["best"] / n, 3)},
+        "phases": phases,
+        "style": {"captures": round(style["captures"] / m, 3), "checks": round(style["checks"] / m, 3),
+                  "early_queen": round(style["early_queen"] / max(1, len(sel)), 2),
+                  "castle_ply": round(style["castle_ply"] / style["castle_n"]) if style["castle_n"] else None,
+                  "castle_long": round(style["castle_long"] / style["castle_n"], 2) if style["castle_n"] else None,
+                  "pawn_push": round(style["pawn_push"] / m, 3)},
+    }
+
+
+def describe(p):
+    """Kurzbeschreibung des Charakters aus den Messwerten (deterministisch, ohne KI)."""
+    r, s, ph = p["analysis"]["rates"], p["analysis"]["style"], p["analysis"]["phases"]
+    bits = []
+    if s["captures"] > 0.22:
+        bits.append("tauscht gern ab")
+    elif s["captures"] < 0.14:
+        bits.append("hält Spannung, tauscht ungern")
+    if s["checks"] > 0.07:
+        bits.append("gibt gern Schach")
+    if s["early_queen"] and s["early_queen"] > 0.6:
+        bits.append("holt die Dame früh raus")
+    if s.get("castle_long") and s["castle_long"] > 0.4:
+        bits.append("rochiert oft lang")
+    if s.get("castle_ply") and s["castle_ply"] > 22:
+        bits.append("rochiert spät")
+    worst = max(ph.items(), key=lambda kv: kv[1]["blun"] if kv[1]["n"] >= 30 else -1)
+    name = {"eroeffnung": "in der Eröffnung", "mittelspiel": "im Mittelspiel", "endspiel": "im Endspiel"}[worst[0]]
+    if worst[1]["n"] >= 30 and worst[1]["blun"] > 0:
+        bits.append(f"patzt am ehesten {name}")
+    if r["mmate"]:
+        bits.append("übersieht manchmal Matt")
+    txt = ", ".join(bits) if bits else "spielt unauffällig solide"
+    return txt[0].upper() + txt[1:] + "."
+
+
+async def build_profile(games, progress):
+    games, span = select_games(games)
+    if len(games) < 10:
+        raise ValueError("Zu wenige Partien gefunden (mindestens 10 normale Partien nötig).")
+    progress(17, f"{len(games)} Partien ({span}) – baue Eröffnungsbaum …")
+    book = build_book(games)
+    ow, ob = opening_stats(games)
+    elo, speed = rating_of(games)
+    progress(20, "Analysiere die letzten Partien mit Stockfish …")
+    if SF_JOB.available():
+        an = await analyse_games(games, progress)
+    else:
+        an = {"analysed": 0, "moves": 0, "rates": {"inacc": 0, "mist": 0, "blun": typical_blunder(elo), "mmate": 0,
+              "acpl": 0, "best": 0}, "phases": {}, "style": {"captures": .18, "checks": .05, "early_queen": 0,
+              "castle_ply": None, "castle_long": None, "pawn_push": 0}}
+    p = {"elo": elo, "speed": speed, "games": len(games), "span": span, "fav_w": ow, "fav_b": ob,
+         "book_positions": len(book), "analysis": an, "name": games[0].get("name")}
+    p["desc"] = describe(p) if an["moves"] else "Noch keine Analyse – spielt nach Elo und Eröffnungen."
+    return p, book
+
+
+# ---------------- Zug wählen ----------------
+def band_for(elo):
+    return min(MAIA_BANDS, key=lambda b: abs(b - max(1100, min(1900, elo))))
+
+
+def sample(pol, temp=1.0, exclude=None):
+    items = [(u, p) for u, p in pol if u != exclude and p > 0]
+    if not items:
+        return None
+    ws = [p ** (1 / temp) for _, p in items]
+    s = sum(ws)
+    x, acc = random.random() * s, 0
+    for (u, _), w in zip(items, ws):
+        acc += w
+        if acc >= x:
+            return u
+    return items[-1][0]
+
+
+def style_weight(board, uci, style):
+    try:
+        mv = chess.Move.from_uci(uci)
+    except ValueError:
+        return 1
+    w = 1.0
+    if style:
+        if board.is_capture(mv):
+            w *= max(.75, min(1.4, style.get("captures", .18) / .18))
+        if board.gives_check(mv):
+            w *= max(.75, min(1.4, style.get("checks", .05) / .05))
+    return w
+
+
+async def choose_move(fen, moves, elo, book=None, profile=None):
+    """Zug für einen Gegner: Buch → Maia (+ Fehlerprofil) → Stockfish → Zufall (Fail-safe)."""
+    if moves:
+        board = chess.Board()
+        for u in moves:
+            board.push_uci(u)
+        lfen, lmoves = None, list(moves)
+    else:
+        board = chess.Board(fen) if fen else chess.Board()
+        lfen, lmoves = (fen if fen else None), []
+    legal = [m.uci() for m in board.legal_moves]
+    if not legal:
+        return None, "ende", ""
+    # 1) Eröffnungsbaum des echten Spielers
+    if book:
+        mbook = book.get("me", book) if isinstance(book.get("me"), dict) else book
+        c = mbook.get(book_key(board))
+        if c:
+            tot = sum(c.values())
+            ply = board.ply()
+            if tot >= 2 or ply < 8:
+                u = sample(list((k, v / tot) for k, v in c.items() if k in legal), 1.0)
+                if u:
+                    return u, "buch", f"{round(c[u] / tot * 100)} % seiner Partien"
+    rates = (profile or {}).get("analysis", {}).get("rates", {}) if profile else {}
+    style = (profile or {}).get("analysis", {}).get("style") if profile else None
+    blun = rates.get("blun") if rates.get("blun") is not None and (profile or {}).get("analysis", {}).get("moves", 0) >= 200 else typical_blunder(elo)
+    typ = typical_blunder(elo)
+    # 2) sehr stark → meist Stockfish
+    if elo >= 2000 and SF_PLAY.available():
+        p_sf = min(.85, (elo - 1900) / 600)
+        if random.random() < p_sf:
+            u = await SF_PLAY.best(board, 0.15 + min(.6, (elo - 2000) / 1000))
+            if u:
+                return u, "stockfish", ""
+    # 3) Maia: menschliche Züge auf seiner Stufe
+    if LC0_ENGINE.available():
+        try:
+            pol = await LC0_ENGINE.policy(band_for(elo), lmoves, lfen)
+            pol = [(u, p * style_weight(board, u, style)) for u, p in pol if u in legal]
+            extra = max(0.0, blun - typ) + (max(0.0, typical_blunder(1100) - typ) if elo < 1100 else 0)
+            extra += max(0.0, (1100 - elo) / 2000) if elo < 1100 else 0
+            if random.random() < extra:
+                u = sample(pol, 2.5, exclude=max(pol, key=lambda x: x[1])[0] if pol else None)
+                if u:
+                    return u, "menschlicher Fehler", ""
+            if blun < typ and SF_PLAY.available() and random.random() < min(.5, (typ - blun) / typ):
+                u = await SF_PLAY.best(board, .1)
+                if u:
+                    return u, "stockfish", ""
+            u = sample(pol, 0.8 if elo >= 1500 else 1.0)
+            if u:
+                return u, "maia", ""
+        except Exception:
+            pass
+    # 4) Ohne Maia: Stockfish mit Stärkebegrenzung + menschliche Ausrutscher; sonst Zufall
+    if SF_PLAY.available():
+        try:
+            if random.random() < max(blun, typical_blunder(elo)) + (max(0.0, (1320 - elo) / 1500) if elo < 1320 else 0):
+                return random.choice(legal), "menschlicher Fehler", ""
+            u = await SF_PLAY.best(board, .1, elo)
+            if u:
+                return u, "stockfish", ""
+        except Exception:
+            pass
+    return random.choice(legal), "zufall", ""
+
+
+def engines_status():
+    return {"maia": LC0_ENGINE.available(), "stockfish": SF_PLAY.available()}
