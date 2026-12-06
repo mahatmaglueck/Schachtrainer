@@ -15,7 +15,9 @@
 
 Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAPI, on this or another server) for human-like opponents (Maia) and opponents built from real players.
 
-The interface is German.]]></description>
+The interface is German.
+
+**Why it exists:** Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone: copy it, use it, improve it – and please give your improvements back to the community, just as the AGPL intends. – Rene Wolff, developed with the help of Claude (Anthropic)]]></description>
 	<version>1.0.0</version>
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/schachtrainer">Rene Wolff</author>

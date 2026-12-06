@@ -15,7 +15,9 @@ On the same Nextcloud, Schachtrainer finds the engine automatically. The engine 
 
 **External services:** Lichess (lichess.org) and Chess.com (api.chess.com) are contacted when a bot is built.
 
-The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).]]></description>
+The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
+
+**Why it exists:** Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone: copy it, use it, improve it – and please give your improvements back to the community, just as the AGPL intends. – Rene Wolff, developed with the help of Claude (Anthropic)]]></description>
 	<version>1.0.0</version>
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/schachtrainer">Rene Wolff</author>

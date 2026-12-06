@@ -12,6 +12,21 @@ Ein Schach-Trainingscenter für deine Nextcloud. Oberfläche auf Deutsch.
 
 ![Lernen](screenshots/1-lernen.png)
 
+## Warum es den Schachtrainer gibt
+Ich nutze Nextcloud seit Jahren als Zentrum meines digitalen Alltags – selbst gehostet, frei und ohne Konzern dazwischen.
+Der Schachtrainer ist mein Dankeschön an Nextcloud und an alle, die Open Source möglich machen. Er soll allen gehören:
+Kopiert ihn, nutzt ihn, verbessert ihn. Wer ihn weiterentwickelt, gibt die Verbesserungen bitte wieder an die Gemeinschaft
+zurück – so wie es die AGPL vorsieht.
+
+*Rene Wolff – entwickelt mit Unterstützung von Claude (Anthropic)*
+
+### Why Schachtrainer exists
+For years Nextcloud has been the center of my digital life – self-hosted, free, and without a corporation in between.
+Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone:
+copy it, use it, improve it. If you develop it further, please give your improvements back to the community – just as the AGPL intends.
+
+*Rene Wolff – developed with the help of Claude (Anthropic)*
+
 ## Zwei Apps
 
 | App | Was | Voraussetzung |
