@@ -302,7 +302,9 @@ body.modal-on{overflow:hidden}
 #gmain .usub{margin:4px 0 14px}
 .tlist{display:flex;flex-direction:column;gap:6px;margin:10px 0 16px}
 .tl{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
-.tl.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}.tl .ti{font-size:20px;line-height:1.2}.tl b{display:block}.tl small{display:block;color:var(--mute);line-height:1.35}
+.tl.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.tgrp{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tgh b{display:block;font-size:16px;font-weight:650}.tgh small{color:var(--mute)}
+.tgrp .zbtns .btn.tl{display:block;text-align:center;padding:12px 6px}.tgrp .tgs{display:block;color:var(--mute);margin-top:6px;font-size:12px}.tgx{font-size:12px}.tl .ti{font-size:20px;line-height:1.2}.tl b{display:block}.tl small{display:block;color:var(--mute);line-height:1.35}
 #gsel{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 #botbox{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:16px}#botbox summary{cursor:pointer;font-weight:600;padding:4px 0}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.pch{padding:6px 10px;font-size:13px;border-radius:999px}.pch.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
@@ -2900,15 +2902,16 @@ function hasCol(col){if(!PR.data)return false;const me=PR.data.book.me||{};retur
 function renderTrainList(){
  if(!PR.c){$('gtrain').innerHTML='';return}
  const c=PR.c,s=gstat(),st=k=>s[k]&&s[k].n?`<small>${s[k].ok}/${s[k].n} richtig</small>`:'',ms=(PR.data&&PR.data.profile&&PR.data.profile.analysis&&PR.data.profile.analysis.mistakes)||[];
- const items=[['explore','🔍','Erkunden',`Sein Eröffnungsbaum mit Häufigkeiten`],
-  ...(hasCol('w')?[['quiz:w','🧠','Seine Eröffnungen lernen',`Was spielt ${c.n} als Weiß? Du tippst seinen Zug.`]]:[]),
-  ...(hasCol('b')?[['quiz:b','🧠','Seine Verteidigungen lernen',`Was spielt ${c.n} als Schwarz?`]]:[]),
-  ...(hasCol('w')?[['rep:b','🛡️','Deine Verteidigung üben',`${c.n} eröffnet mit Weiß wie in seinen Partien, du antwortest.`]]:[]),
-  ...(hasCol('b')?[['rep:w','⚔️','Deine Eröffnung üben',`Du eröffnest mit Weiß, ${c.n} verteidigt wie in seinen Partien.`]]:[]),
-  ...(c.bot?[['drill','🎯','Seine Fehler bestrafen',ms.length?`${ms.length} echte Stellungen, in denen er danebenlag`:'Bot neu bauen, um Fehlerstellungen zu sammeln']]:[])];
- const cur=PR.mode=='quiz'?'quiz:'+PR.q.col:PR.mode=='rep'?'rep:'+PR.q.my:PR.mode;
- $('gtrain').innerHTML=items.map(([k,i,t,d])=>`<button class="tl${k==cur?' on':''}" data-t="${k}"><span class="ti">${i}</span><span><b>${t}</b><small>${esc(d)}</small>${st(k)}</span></button>`).join('');
- $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='trainer'){openTrainer();return}if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderTrainList();window.scrollTo({top:0,behavior:'smooth'})});
+ const cur=PR.drill?'drill':PR.mode=='quiz'?'quiz:'+PR.q.col:PR.mode=='rep'?'rep:'+PR.q.my:PR.mode;
+ const sx=(a,b)=>{const t=[s[a]&&s[a].n?`Lernen ${s[a].ok}/${s[a].n}`:'',s[b]&&s[b].n?`Üben ${s[b].ok}/${s[b].n}`:''].filter(Boolean).join(' · ');return t?`<small class="tgs">${t}</small>`:''};
+ const bt=(k,t)=>`<button class="btn tl${k==cur?' on':''}" data-t="${k}">${t}</button>`;
+ const grp=(t,sub,btns,ex)=>`<div class="tgrp"><div class="tgh"><b>${t}</b><small>${esc(sub)}</small></div><div class="zbtns">${btns}</div>${ex||''}</div>`;
+ $('gtrain').innerHTML=
+  (hasCol('w')?grp('Seine Eröffnungen',`${c.n} hat Weiß · du Schwarz`,bt('quiz:w','🧠 Lernen')+bt('rep:b','🛡️ Üben'),sx('quiz:w','rep:b')):'')+
+  (hasCol('b')?grp('Seine Verteidigungen',`${c.n} hat Schwarz · du Weiß`,bt('quiz:b','🧠 Lernen')+bt('rep:w','⚔️ Üben'),sx('quiz:b','rep:w')):'')+
+  (c.bot?grp('Seine Fehler',ms.length?`${ms.length} echte Stellungen, in denen er danebenlag`:'Bot neu bauen, um Fehlerstellungen zu sammeln',bt('drill','🎯 Bestrafen')):'')+
+  `<p class="hint tgx">Lernen: Du tippst, was ${esc(c.n)} spielt. · Üben: Du spielst gegen sein Repertoire.</p>`;
+ $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='trainer'){openTrainer();return}if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
 }
 async function openPrep(id){
  const c=gegnerList().find(x=>x.id==id)||gegnerList()[0];if(!c)return;
@@ -2934,6 +2937,7 @@ function prepArrows(){
  const st=prepStats();if(!st)return[];return st.list.slice(0,4).map(m=>[st.his?'x':'b',m.u.slice(0,4),Math.max(.06,.22*m.p)])}
 function prepCard(){
  const c=PR.c,g=PR.g,h=g.history();if(!c)return;
+ if(CO.chat&&(PR.mode!='explore'||PR.drill||CO.cfen!=g.fen()))coSay('');
  $('otitle').textContent=`${c.e} ${c.n}`;$('oprogtx').textContent=h.length?`Zug ${Math.ceil(h.length/2)}`:'';$('otrack').innerHTML='';
  let num='',lb='',sd='',tx='';
  if(h.length){const i=h.length-1;num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(h[i])}else lb='Startstellung';
@@ -2959,7 +2963,7 @@ function prepTap(n){
  const r=extSel(n);if(r)prepPush(r.u);
 }
 function prepNav(d){if(PR.mode!='explore')return true;if(d<0){const m=PR.g.undo();if(m)PR.redo.push(m)}else{const m=PR.redo.pop();if(m)PR.g.move(m)}sel=null;draw();return true}
-function prepA(){if(PR.drill){drillA();return}if(PR.mode=='quiz')quizA();else if(PR.mode=='rep')repA();else openTrainer()}
+function prepA(){if(PR.drill){drillA();return}if(PR.mode=='quiz')quizA();else if(PR.mode=='rep')repA();else coChat()}
 function prepB(){
  if(PR.drill){drillB();return}
  if(PR.mode=='quiz'){if(PR.q.state=='show'){PR.q.state='wait';quizAdvance(PR.q.shown);return}startQuiz(PR.q.col);return}
@@ -3290,17 +3294,18 @@ function curCard(c,ctx){
  const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
  return `<div class="ocur"><span class="oav big">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint">${esc(c.sub||(c.custom?'Eigener Gegner':c.bot?'':'Eingebauter Gegner'))}</div></div></div><p class="ocd">${esc(c.d||'')}</p>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
-  `<div class="zbtns"><button class="btn pri" data-play="1">${ctx=='spiel'?'Neue Partie':'Spielen'}</button><button class="btn" data-pick="1">Wechseln</button></div>`+
-  (ctx=='spiel'?`<button class="moreb" data-go="ueben">Auf ${esc(c.n)} vorbereiten →</button>`:'');
+  (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-pick="1">Wechseln</button></div><button class="moreb" data-go="ueben">Auf ${esc(c.n)} vorbereiten →</button>`
+  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">🔍 Erkunden</button></div><button class="moreb" data-pick="1">Gegner wechseln</button>`);
 }
 function bindCur(el,c,ctx){
  const pk=el.querySelector('[data-pick]');if(pk)pk.onclick=()=>openPicker(ctx);
  const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);if(ctx=='spiel'){setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else setView('spiel')});
+ const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})};
  const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
 }
 function renderFavs(){}
-function renderChars(){const c=chosen()?curChar():null;$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c,'spiel');{const r=window.__corow||(window.__corow=document.getElementById('corow'));if(r)$('scur').appendChild(r)}renderOppList('spiel');renderBuild()}
-function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');renderOppList('gegner');renderTrainList();renderBuild()}
+function renderChars(){const c=chosen()?curChar():null;$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c,'spiel');coPlace();renderOppList('spiel');renderBuild()}
+function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');coPlace();renderOppList('gegner');renderTrainList();renderBuild()}
 function renderBuild(){const b=SP.bots.filter(x=>x.status!='ready');
  $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?'⚠️ '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
@@ -3436,7 +3441,7 @@ const coachOn=()=>CO.on&&view=='spiel';
 const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
 function coSay(t,kind,btns,o){
- o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&view=='spiel')||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
+ o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&(view=='spiel'||view=='gegner'))||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
  const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
  $('coqline').textContent=o.q?'Du: '+o.q:'';$('coqline').classList.toggle('hide',!o.q);$('coask').classList.toggle('hide',!o.ask||!SAMPLE);CO.chat=!!o.force;
  $('cobtns').innerHTML=(btns||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-cb="${i}">${esc(b.t)}</button>`).join('');
@@ -3445,12 +3450,13 @@ function coSay(t,kind,btns,o){
 function coUi(){
  coMenu();
  const on=coachOn(),c=coach(),my=game&&!game.game_over()&&game.turn()==side&&!thinking&&!CO.busy;
- $('corow').classList.toggle('hide',view!='spiel'||mode!='play');
- $('coon').checked=on;$('colbl').textContent=on?`Trainer: ${c.e} ${c.n}`:'Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!on);
+ const prepV=view=='gegner'&&mode=='prep',r=coPlace();
+ r.classList.toggle('hide',!(prepV||view=='spiel'&&mode=='play'));
+ $('coon').checked=CO.on;$('colbl').textContent=CO.on?`Trainer: ${c.e} ${c.n}`:'Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
  $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').textContent='Tipp'+left;$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
  if(on&&!c.take)$('undo').disabled=true;
- if(!on&&!CO.chat)$('cobub').classList.add('hide');
+ if(!on&&!CO.chat||view=='gegner'&&!CO.chat)$('cobub').classList.add('hide');
 }
 function coPrefetch(){if(!coachOn()||!game||game.game_over()||game.turn()!=side)return;const f=game.fen();if(CO.pre&&CO.pre.fen==f)return;CO.pre={fen:f,p:evalPos(f,400)}}
 const coWin=e=>side=='w'?WC(e):-WC(e);
@@ -3480,18 +3486,20 @@ async function coReview(fb,r){
  if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(coPick(c.pr),'praise');draw();return false}
  coSay('');return false;
 }
+function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
 function coBubHTML(t,kind){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p></div></div>`}
-function tRender(){if(TS.mode=='play')coChatRender();else renderTrainer()}
+function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
  const key=tKey(),l=TS.msgs.filter(m=>m.key==key),a=l[l.length-1],u=l.filter(m=>m.role=='user').pop();if(!a)return;
  coSay(a.content,a.pending?'think':'',[],{force:true,ask:!TS.busy,q:u&&u.content});
 }
 function coChat(q){
- TS.mode='play';
+ TS.mode=view=='gegner'?'prep':'play';CO.cfen=TS.mode=='prep'?PR.g.fen():'';
  if(!SAMPLE){coSay('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.','',[],{force:true});return}
  if(q){tAsk(q);return}
- coSay(coach().ask,'',[],{force:true,ask:true});setTimeout(()=>{try{$('coqin').focus()}catch(e){}},50);
+ const ex=TS.mode=='prep'?[{t:'Erklär mir die Züge',pri:true,f:()=>coChat(`Erklär mir kurz die Idee hinter den Zügen, die gegen ${PR.c.n} hier gespielt werden, und worauf ich achten muss.`)}]:[];
+ coSay(coach().ask,'',ex,{force:true,ask:true});setTimeout(()=>{try{$('coqin').focus()}catch(e){}},50);
 }
 function coClamp(root){(root||document).querySelectorAll('p.clamp').forEach(p=>{
  if(!p.offsetParent)return;let b=p.nextElementSibling;if(!(b&&b.classList.contains('comore')))b=null;
