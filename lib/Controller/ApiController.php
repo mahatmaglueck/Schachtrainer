@@ -612,6 +612,52 @@ class ApiController extends Controller {
 		return new JSONResponse(['rating' => (int)round($new), 'delta' => (int)round($new - $rating)]);
 	}
 
+	// ---------------- Trainer: Leistungsprofil ----------------
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/insights')]
+	public function insights(): JSONResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('source', 'result', 'my_color', 'played_at', 'opening', 'summary', 'time_control')->from('st_games')
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(300);
+		$games = $qb->executeQuery()->fetchAll();
+		foreach ($games as &$g) {
+			$g['played_at'] = $g['played_at'] === null ? null : (int)$g['played_at'];
+			$g['summary'] = $g['summary'] ? json_decode($g['summary'], true) : null;
+		}
+		unset($g);
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('p.ok', 'p.help', 'p.ts', 'z.themes')->from('st_pres', 'p')
+			->leftJoin('p', 'st_puzzles', 'z', $qb->expr()->eq('p.pid', 'z.id'))
+			->where($qb->expr()->eq('p.user_id', $qb->createNamedParameter($this->uid)));
+		$rows = $qb->executeQuery()->fetchAll();
+		$themes = [];
+		$recent = ['n' => 0, 'ok' => 0];
+		$older = ['n' => 0, 'ok' => 0];
+		$cut = time() - 14 * 86400;
+		foreach ($rows as $r) {
+			$solved = (int)$r['ok'] && !(int)$r['help'] ? 1 : 0;
+			if ((int)($r['ts'] ?? 0) >= $cut) {
+				$recent['n']++;
+				$recent['ok'] += $solved;
+			} else {
+				$older['n']++;
+				$older['ok'] += $solved;
+			}
+			foreach (explode(' ', (string)($r['themes'] ?? '')) as $t) {
+				if (!isset(Puzzles::THEMES[$t])) {
+					continue;
+				}
+				$themes[$t] ??= ['name' => Puzzles::THEMES[$t], 'n' => 0, 'ok' => 0];
+				$themes[$t]['n']++;
+				$themes[$t]['ok'] += $solved;
+			}
+		}
+		[$rating] = $this->tacRating();
+		return new JSONResponse(['games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'recent' => $recent, 'older' => $older]]);
+	}
+
 	// ---------------- KI-Trainer über die KI der Nextcloud ----------------
 
 	private function aiLimit(): int {

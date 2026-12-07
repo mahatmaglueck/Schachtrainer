@@ -305,6 +305,13 @@ body.modal-on{overflow:hidden}
 .tl.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .cdet{margin-top:8px;font-size:13px}.cdet summary{cursor:pointer;color:var(--mute)}.cdet h4{margin:8px 0 2px;font-size:13px}.cdet p,.cdet li{font-size:13px}.cdet .ptab{font-size:12px}
 .pgreet{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.pgreet .cobtns{display:flex;gap:6px;flex-wrap:wrap}
+.tview{padding:4px 0 24px;grid-column:1/-1}.tvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}@media(max-width:820px){.tvgrid{grid-template-columns:1fr}}
+.tvnetw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}#tvnet{width:100%;height:auto;display:block}
+#tvnet text{fill:var(--ink);font:600 12px system-ui,sans-serif}#tvnet text.v{fill:var(--mute);font-weight:500;font-size:11px}#tvnet text.lo{fill:var(--mute)}#tvnet .g{fill:none;stroke:var(--line)}#tvnet .ax{cursor:pointer}
+#tvnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:2}#tvnet .pt{fill:var(--ok)}#tvnet .pt.lo{fill:var(--card);stroke:var(--mute);stroke-dasharray:2 2}
+#tvf{margin-bottom:10px}.tvr{display:grid;grid-template-columns:minmax(0,1fr) 34%  32px;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:6px}
+.tvr.go{cursor:pointer}.tvr b{display:block;font-size:14px;font-weight:600}.tvr small{color:var(--mute);font-size:12px}.tvb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.tvb i{display:block;height:100%;background:var(--ok);border-radius:4px}.tvb i.mid{background:#d4a017}.tvb i.low{background:var(--bad)}
+.tvr>span{text-align:right;font-weight:650;font-size:14px}.tvh{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tgrp{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tgh b{display:block;font-size:16px;font-weight:650}.tgh small{color:var(--mute)}
 .tgrp .zbtns .btn.tl{display:block;text-align:center;padding:12px 6px}.tgrp .tgs{display:block;color:var(--mute);margin-top:6px;font-size:12px}.tgx{font-size:12px}.tl .ti{font-size:20px;line-height:1.2}.tl b{display:block}.tl small{display:block;color:var(--mute);line-height:1.35}
 #gsel{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
@@ -349,7 +356,7 @@ body.modal-on{overflow:hidden}
 
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
-  <div class="seg" id="sw"><button data-v="lernen">Lernen</button><button data-v="ueben">Üben</button><button data-v="spielen">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
+  <div class="seg" id="sw"><button data-v="trainer" id="swtr">👵 Trainer</button><button data-v="lernen">Lernen</button><button data-v="ueben">Üben</button><button data-v="spielen">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
 <div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zimp">Partien importieren</button><button id="zexp">Partien exportieren</button><button id="zlog">Protokoll &amp; Transparenz</button><button id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button></div>
 </div>
 
@@ -382,6 +389,13 @@ body.modal-on{overflow:hidden}
  </div>
 </div>
 
+<div id="tview" class="tview hide">
+ <div id="tvhello"></div>
+ <div class="tvgrid">
+  <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p></div>
+  <div><div class="seg sub" id="tvf"><button data-f="open">Eröffnungen</button><button data-f="tac">Taktik</button><button data-f="end">Endspiele</button><button data-f="games">Partien</button></div><div id="tvlist"></div></div>
+ </div>
+</div>
 <div id="gmain" class="gmain hide">
  <div class="seg sub usub"><button data-u="game">Deine Partien</button><button data-u="gegner">Gegner</button></div>
  <div class="seg tabs gtabs hide" id="gtabs"><button data-t="list" class="on">Partien</button><button data-t="imp">Import</button><button data-t="exp">Export</button></div>
@@ -2866,7 +2880,7 @@ function charBook(c){
 }
 
 /* ================= Hauptreiter: Lernen | Üben | Spielen ================= */
-const TABS={lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
+const TABS={trainer:['coach'],lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
 const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'lernen';
 const EXTM=['prep','tactic','endg'];
 function extG(){return mode=='prep'?PR.g:mode=='tactic'?TC.g:mode=='endg'?EG.g:null}
@@ -2874,7 +2888,7 @@ function subSel(){
  document.querySelectorAll('.lsub button').forEach(b=>b.classList.toggle('on',b.dataset.l==(view=='auto'||view=='man'?'open':view)));
  document.querySelectorAll('.usub button').forEach(b=>b.classList.toggle('on',b.dataset.u==view));
 }
-function goTab(t){let v;if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
+function goTab(t){let v;if(t=='trainer')v='coach';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
 document.querySelectorAll('.lsub button').forEach(b=>b.onclick=()=>{let v=b.dataset.l;ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
 document.querySelectorAll('.usub button').forEach(b=>b.onclick=()=>{const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v))});
 function infoBlocks(v){[...$('info').children].forEach(el=>{const vw=(el.dataset.vw||'auto man').split(' ');el.classList.toggle('hide',!vw.includes(v))})}
@@ -3455,31 +3469,31 @@ $('playan').onclick=()=>{
 $('playchat').onclick=()=>coChat();
 /* ---------- Trainer beim Spielen ---------- */
 const COACHES=[
- {id:'gustav',intro:'Also, {n} … soweit ich das erkennen kann:',qz:'Was macht {n} hier? Rat einfach mal.',rp:'Na los, du bist dran.',ask:'Frag ruhig, ich hör zu.',off:'Hm? Ich hör grad nix – die KI der Nextcloud schweigt.',prep:'Ich glaube, gegen {n} wurde hier das hier gespielt:',e:'🕶️',n:'Der blinde Gustav',lv:'Kreisklasse',d:'Sieht nur die ganz groben Patzer – und lobt fast alles.',crit:.45,pd:.15,pp:.9,best:false,hints:99,take:true,lob:95,krit:10,
+ {id:'gustav',rv:'Na, dann schauen wir mal, was ich so erkennen kann.',intro:'Also, {n} … soweit ich das erkennen kann:',qz:'Was macht {n} hier? Rat einfach mal.',rp:'Na los, du bist dran.',ask:'Frag ruhig, ich hör zu.',off:'Hm? Ich hör grad nix – die KI der Nextcloud schweigt.',prep:'Ich glaube, gegen {n} wurde hier das hier gespielt:',e:'🕶️',n:'Der blinde Gustav',lv:'Kreisklasse',d:'Sieht nur die ganz groben Patzer – und lobt fast alles.',crit:.45,pd:.15,pp:.9,best:false,hints:99,take:true,lob:95,krit:10,
   q:'„Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!“',
   pr:['Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!','Bravo! So spielt ein echter Meister!','Wunderbar gezogen – glaube ich jedenfalls!','Oh, das gefällt mir! Weiter so!','Großartig! Da bekommt der Gegner aber Angst.','Sehr schön! Ich bin ganz begeistert.'],
   cr:['Hoppla – selbst ich sehe, dass da was schiefging!','Oh weh, das war wohl nichts. Sogar mir fällt das auf!','Huch! Da hängt doch etwas … das merke sogar ich.'],
   hi:['Ich glaube, ich würde {best} spielen. Ganz sicher bin ich mir aber nie.'],
   end:['Was für eine tolle Partie! Ich bin stolz auf dich.']},
- {id:'erna',intro:'Ich erzähl dir mal was über {n}, Kind.',qz:'Na Kind, was spielt {n} hier wohl? Tipp seinen Lieblingszug.',rp:'Jetzt du, mein Schatz.',ask:'Na, mein Schatz, was möchtest du wissen?',off:'Ach Kind, ich hör dich gerade nicht – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} hast du hier schon mal gespielt, Kind:',e:'👵',n:'Oma Erna',lv:'Kreisliga',d:'Merkt, wenn eine Figur hängt. Lobt herzlich und oft.',crit:.3,pd:.1,pp:.7,best:false,hints:99,take:true,lob:75,krit:30,
+ {id:'erna',rv:'Na Kind, lass uns mal schauen, wo du stehst.',intro:'Ich erzähl dir mal was über {n}, Kind.',qz:'Na Kind, was spielt {n} hier wohl? Tipp seinen Lieblingszug.',rp:'Jetzt du, mein Schatz.',ask:'Na, mein Schatz, was möchtest du wissen?',off:'Ach Kind, ich hör dich gerade nicht – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} hast du hier schon mal gespielt, Kind:',e:'👵',n:'Oma Erna',lv:'Kreisliga',d:'Merkt, wenn eine Figur hängt. Lobt herzlich und oft.',crit:.3,pd:.1,pp:.7,best:false,hints:99,take:true,lob:75,krit:30,
   q:'„Ach Kind, dein Läufer steht ja ganz allein da.“',
   pr:['Fein gemacht, mein Schatz!','Das hast du schön gespielt, Kind.','Siehst du, so geht das! Ich bin stolz auf dich.','Sehr ordentlich – da hätte Opa auch gestaunt.','Gut so! Nimm dir ruhig noch einen Keks.'],
   cr:['Ach Kind, da steht jetzt etwas ganz allein und ungeschützt.','Oje, oje – das kostet dich was. Schau nochmal genau hin.','Na, na, na – das war nicht gut überlegt, mein Schatz.'],
   hi:['Probier doch mal {best}, Kind.'],
   end:['Schön hast du gespielt! Komm bald wieder vorbei.']},
- {id:'theo',intro:'Kurz zu {n}:',qz:'Was spielt {n} hier? Tippe seinen häufigsten Zug.',rp:'Dein Zug.',ask:'Was möchtest du wissen?',off:'Ich komme gerade nicht durch – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} wurde hier gespielt:',e:'🧑‍🏫',n:'Trainer Theo',lv:'Landesliga',d:'Findet echte Fehler, lobt gute Züge. Sachlich und ausgewogen.',crit:.2,pd:.05,pp:.45,best:false,hints:3,take:true,lob:50,krit:50,
+ {id:'theo',rv:'Lass uns ehrlich draufschauen, wo du stehst.',intro:'Kurz zu {n}:',qz:'Was spielt {n} hier? Tippe seinen häufigsten Zug.',rp:'Dein Zug.',ask:'Was möchtest du wissen?',off:'Ich komme gerade nicht durch – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} wurde hier gespielt:',e:'🧑‍🏫',n:'Trainer Theo',lv:'Landesliga',d:'Findet echte Fehler, lobt gute Züge. Sachlich und ausgewogen.',crit:.2,pd:.05,pp:.45,best:false,hints:3,take:true,lob:50,krit:50,
   q:'„Guter Zug. Aber achte auf die Fesselung auf der e-Linie.“',
   pr:['Guter Zug.','Sauber gespielt – genau so.','Richtig erkannt, das ist der Plan.','Stark. Du hast die Stellung verstanden.','Ja, das passt.'],
   cr:['Das war ein Fehler – dein Vorteil schrumpft deutlich.','Hier hast du etwas übersehen. Schau dir die Drohungen an.','Nicht gut. Der Gegner kann das ausnutzen.'],
   hi:['Schau dir {best} an.'],
   end:['Ordentliche Partie. Schau dir die Fehler in der Analyse an.']},
- {id:'fridolin',intro:'Zu {n}, nüchtern betrachtet:',qz:'Nun – welchen Zug bevorzugt {n} hier? Präzise, bitte.',rp:'Ihr Zug. Bitte durchdacht.',ask:'Ja? Eine präzise Frage, bitte.',off:'Bedauerlich: Die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Bemängelt jede Ungenauigkeit. Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
+ {id:'fridolin',rv:'Eine nüchterne Bestandsaufnahme, bitte sehr.',intro:'Zu {n}, nüchtern betrachtet:',qz:'Nun – welchen Zug bevorzugt {n} hier? Präzise, bitte.',rp:'Ihr Zug. Bitte durchdacht.',ask:'Ja? Eine präzise Frage, bitte.',off:'Bedauerlich: Die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Bemängelt jede Ungenauigkeit. Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
   q:'„Hm. Spielbar. Sf3 wäre allerdings präziser gewesen.“',
   pr:['Hm. Korrekt. Ausnahmsweise.','Akzeptabel. Aber ruh dich nicht darauf aus.','Das war der beste Zug. Ich hätte ihn schneller gefunden.','Na also. Geht doch.'],
   cr:['Hm. Spielbar, aber unpräzise.','Ungenau. Das geht besser.','Das kostet dich Vorteil. Unnötig.','Nein, nein, nein. Das war nicht der Zug.'],
   hi:['Na gut, ein Hinweis: {best}. Mehr gibt es nicht.'],
   end:['Viel Licht, mehr Schatten. Analysiere das gründlich.']},
- {id:'irina',intro:'{n}. Kurzanalyse:',qz:'{n} am Zug. Sein Zug?',rp:'Zug.',ask:'Frage.',off:'Keine Verbindung zur KI. Später.',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Prüft jeden Zug auf einen Viertelbauern genau. Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
+ {id:'irina',rv:'Analyse deiner Leistung.',intro:'{n}. Kurzanalyse:',qz:'{n} am Zug. Sein Zug?',rp:'Zug.',ask:'Frage.',off:'Keine Verbindung zur KI. Später.',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Prüft jeden Zug auf einen Viertelbauern genau. Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
   q:'„Schwach. Erneut.“',
   pr:['… Respekt.','Gut.','Das war richtig.'],
   cr:['Schwach.','Ungenau.','Falsch.','Das spielt kein Großmeister.'],
@@ -3537,6 +3551,90 @@ async function coReview(fb,r){
  coSay('');return false;
 }
 function coOnL(){try{return CO.on}catch(e){return false}}
+/* ================= Trainer: Leistungsprofil ================= */
+const TV={data:null,f:ls.get('ot-tvf','open'),sk:null};
+async function tvOpen(){TV.data=null;tvRender();let d={};try{if(window.__SERVER&&typeof api=='function')d=await api('/api/insights')}catch(e){d={err:e.message}}TV.data=d||{};if(view=='coach')tvRender()}
+const tvAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,tvMix=a=>tvAvg(a.filter(x=>x!=null)),tvCl=v=>v==null?null:Math.max(0,Math.min(10,v));
+function tvScore(g){if(!g.my_color||!g.result||g.result=='*')return null;return g.result=='1/2-1/2'?.5:(g.result=='1-0')==(g.my_color=='w')?1:0}
+function tvSkills(){
+ const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),T=D.tac,lm=lmGet(),Rg=egRes(),sk={};
+ const err=s=>(s.blun||0)+(s.mmate||0)+.5*(s.mist||0)+.2*(s.inacc||0);
+ const ph=k=>{const a=per.filter(s=>s.ph&&s.ph[k]&&s.ph[k][3]).map(s=>s.ph[k]);if(!a.length)return null;const e=a.reduce((x,p)=>x+p[0]+.5*p[1]+.2*p[2],0),n=a.reduce((x,p)=>x+p[3],0);return{v:10*Math.exp(-(e/n)*6),n:a.length,rate:e/n}};
+ const po=ph('o'),pm=ph('m'),pe=ph('e'),ac=per.filter(s=>s.acc!=null).map(s=>s.acc);
+ const tried=REP.filter(r=>lm[r.line.name]),clean=tried.filter(r=>lm[r.line.name].clean);
+ const egd=ENDG.filter(e=>Rg[e.id]);
+ sk.open={l:'Eröffnung',v:tvCl(tvMix([po&&po.v,tried.length?10*(clean.length+.4*(tried.length-clean.length))/REP.length:null])),n:(po?po.n:0)+tried.length};
+ sk.mid={l:'Mittelspiel',v:tvCl(pm&&pm.v),n:pm?pm.n:0};
+ sk.end={l:'Endspiel',v:tvCl(tvMix([pe&&pe.v,egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null])),n:(pe?pe.n:0)+egd.length};
+ sk.tac={l:'Taktik',v:T&&T.n>=5?tvCl((T.rating-400)/150):null,n:T?T.n:0};
+ sk.acc={l:'Genauigkeit',v:tvCl(ac.length>=3?tvAvg(ac)/10:per.length?10*Math.exp(-tvAvg(per.map(err))/5):null),n:per.length};
+ const sc=all.map(tvScore).filter(x=>x!=null);sk.res={l:'Ergebnisse',v:sc.length?10*tvAvg(sc.slice(0,20)):null,n:sc.length};
+ const e1=per.slice(0,10).map(err),e2=per.slice(10,20).map(err);sk._trend=e1.length>=5&&e2.length>=5?tvAvg(e2)-tvAvg(e1):null;
+ return sk;
+}
+const TVK=['open','mid','end','tac','acc','res'];
+function tvNet(sk){
+ const R0=105,pt=(i,r)=>{const a=(-90+60*i)*Math.PI/180;return[Math.cos(a)*r,Math.sin(a)*r]},f=x=>x.toFixed(1);
+ let h='';[2,4,6,8,10].forEach(l=>{h+=`<polygon class="g" points="${TVK.map((k,i)=>pt(i,R0*l/10).map(f).join(',')).join(' ')}"/>`});
+ TVK.forEach((k,i)=>{const[x,y]=pt(i,R0);h+=`<line class="g" x1="0" y1="0" x2="${f(x)}" y2="${f(y)}"/>`});
+ h+=`<polygon class="poly" points="${TVK.map((k,i)=>pt(i,R0*(sk[k].v||0)/10).map(f).join(',')).join(' ')}"/>`;
+ TVK.forEach((k,i)=>{const s=sk[k],lo=s.v==null||s.n<3,[x,y]=pt(i,R0*(s.v||0)/10),[lx,ly]=pt(i,R0+26),anc=Math.abs(lx)<5?'middle':lx>0?'start':'end';
+  h+=`<circle class="pt${lo?' lo':''}" cx="${f(x)}" cy="${f(y)}" r="4"/>`;
+  h+=`<g class="ax" data-ax="${k}"><text x="${f(lx)}" y="${f(ly-2)}" text-anchor="${anc}" class="${lo?'lo':''}">${s.l}</text><text class="v" x="${f(lx)}" y="${f(ly+12)}" text-anchor="${anc}">${s.v==null?'noch offen':s.v.toFixed(1).replace('.',',')+' / 10'+(lo?' ?':'')}</text></g>`});
+ $('tvnet').innerHTML=h;
+ $('tvnet').querySelectorAll('[data-ax]').forEach(g=>g.onclick=()=>{const m={open:'open',tac:'tac',end:'end'};tvFilter(m[g.dataset.ax]||'games')});
+ $('tvnote').textContent='Ein Fragezeichen oder graue Schrift heißt: noch zu wenig Daten. Je mehr du analysierst und übst, desto genauer wird das Netz.';
+}
+function tvRow(name,meta,v,go){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';return`<div class="tvr${go?' go':''}"${go?` data-go="${esc(go)}"`:''}><div><b>${esc(name)}</b><small>${meta}</small></div><div class="tvb"><i class="${c}" style="width:${w}%"></i></div><span>${v==null?'–':v.toFixed(1).replace('.',',')}</span></div>`}
+function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
+function tvList(){
+ const D=TV.data||{},all=D.games||[],T=D.tac,f=TV.f;let h='';
+ $('tvf').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==f));
+ if(f=='open'){const lm=lmGet();h+=`<p class="tvh">Dein Repertoire</p>`+REP.map(r=>{const e=lm[r.line.name];return tvRow(r.line.name,`${r.side=='w'?'du Weiß':'du Schwarz'} · ${e?`${e.n}× geübt${e.clean?' · fehlerfrei':''}`:'noch nicht geübt'}`,e?(e.clean?10:5):null,'rep')}).join('');
+  const by={};all.forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
+  const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
+  h+=`<p class="tvh">In deinen Partien</p>`+(top.length?top.map(([k,o])=>tvRow(k,`${o.n} Partie${o.n==1?'':'n'} · ${Math.round(o.s/o.n*100)} % Punkte${o.en?` · ${(o.e/o.en*10).toFixed(1).replace('.',',')} Fehler je 10 Züge`:''}`,10*o.s/o.n,null)).join(''):'<p class="hint">Noch keine importierten Partien mit Eröffnungsnamen.</p>')}
+ else if(f=='tac'){const th=Object.entries((T&&T.themes)||{}).sort((a,b)=>b[1].n-a[1].n);
+  h+=`<p class="tvh">Taktik-Wertung ${T?T.rating:'–'} · ${T?T.n:0} Aufgaben</p>`+(th.length?th.map(([k,o])=>tvRow(o.name,`${o.ok} von ${o.n} ohne Hilfe gelöst`,o.n?10*o.ok/o.n:null,'tac:'+k)).join(''):'<p class="hint">Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.</p>')}
+ else if(f=='end'){const Rg=egRes();h+=`<p class="tvh">Grundendspiele</p>`+ENDG.map(e=>{const r=Rg[e.id];return tvRow(e.t,r?(r.help?'geschafft – mit Hilfe':'geschafft'):'noch nicht geschafft',r?(r.help?6:10):null,'end')}).join('')}
+ else{const per=all.filter(g=>g.summary).map(g=>g.summary),n=per.length,av=k=>n?per.reduce((x,s)=>x+(s[k]||0),0)/n:0;
+  h+=`<p class="tvh">${n} analysierte Partie${n==1?'':'n'}</p>`;
+  const L={o:'Eröffnung (Zug 1–10)',m:'Mittelspiel',e:'Endspiel'};
+  ['o','m','e'].forEach(k=>{const a=per.filter(s=>s.ph&&s.ph[k]&&s.ph[k][3]).map(s=>s.ph[k]);if(!a.length)return;const e=a.reduce((x,p)=>x+p[0]+.5*p[1]+.2*p[2],0),m=a.reduce((x,p)=>x+p[3],0),bl=a.reduce((x,p)=>x+p[0],0);h+=tvRow(L[k],`${(bl/m*10).toFixed(1).replace('.',',')} Patzer je 10 Züge · ${m} Züge`,10*Math.exp(-(e/m)*6),'games')});
+  if(n)h+=tvRow('Pro Partie',`${av('blun').toFixed(1).replace('.',',')} Patzer · ${av('mist').toFixed(1).replace('.',',')} Fehler · ${av('inacc').toFixed(1).replace('.',',')} Ungenauigkeiten · ${av('mmate').toFixed(1).replace('.',',')} verpasste Matts`,10*Math.exp(-tvAvg(per.map(s=>(s.blun||0)+(s.mmate||0)+.5*(s.mist||0)+.2*(s.inacc||0)))/5),'games');
+  const sc=all.map(tvScore).filter(x=>x!=null);if(sc.length)h+=tvRow('Ergebnisse',`letzte ${Math.min(20,sc.length)} Partien: ${Math.round(tvAvg(sc.slice(0,20))*100)} % Punkte`,10*tvAvg(sc.slice(0,20)),null);
+  if(!n)h+='<p class="hint">Noch keine analysierten Partien. Unter Üben → Deine Partien kannst du Partien von Lichess oder Chess.com importieren und analysieren.</p>';
+  else if(!per.some(s=>s.ph))h+='<p class="hint">Für die Aufteilung nach Spielphasen öffne deine Partien einmal unter Üben → Deine Partien – dann werden sie neu ausgewertet.</p>'}
+ $('tvlist').innerHTML=h;
+ $('tvlist').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tvGo(b.dataset.go));
+}
+function tvGo(k){
+ if(k.startsWith('tac:')){const t=k.slice(4);TC.theme=t;ls.set('ot-tth',t);ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
+ if(k=='tac'){ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
+ if(k=='end'){ls.set('ot-lsub','endspiel');guard(()=>setView('endspiel'));return}
+ if(k=='rep'||k=='open'){guard(()=>setView(ls.get('ot-openmode','auto')=='man'?'man':'auto'));return}
+ if(k=='games'){ls.set('ot-usub','game');guard(()=>setView('game'));return}
+ if(k=='spiel'){guard(()=>setView('spiel'));return}
+}
+function tvRender(){
+ const co=coach(),D=TV.data;
+ if(!D){$('tvhello').innerHTML=coBubHTML(esc(co.n+' schaut sich deine Daten an …'),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';return}
+ const sk=TV.sk=tvSkills(),ok=TVK.filter(k=>sk[k].v!=null&&sk[k].n>=3);
+ let t=esc(co.rv)+' ',btn=[];
+ if(ok.length<2){t+='Ich kenne dich noch kaum. Analysiere ein paar deiner Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.';btn=[['games','Partien importieren',1],['tac','Taktik lösen',0]]}
+ else{const so=ok.slice().sort((a,b)=>sk[b].v-sk[a].v),best=so[0],weak=so[so.length-1];
+  t+=`Am stärksten bist du bei <strong>${sk[best].l}</strong> (${sk[best].v.toFixed(1).replace('.',',')}). Am meisten Luft nach oben hast du bei <strong>${sk[weak].l}</strong> (${sk[weak].v.toFixed(1).replace('.',',')}).`;
+  if(sk._trend!=null)t+=sk._trend>.4?' In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!':sk._trend<-.4?' Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.':'';
+  const T=D.tac,th=Object.entries((T&&T.themes)||{}).filter(([k,o])=>o.n>=3).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
+  const rec={open:['open','Deine Eröffnungen üben'],mid:['games','Fehler-Puzzle aus deinen Partien'],acc:['games','Fehler-Puzzle aus deinen Partien'],end:['end','Endspiele üben'],res:['spiel','Eine Partie gegen einen Bot'],tac:th?['tac:'+th[0],`${th[1].name}-Aufgaben üben`]:['tac','Taktik-Aufgaben lösen']}[weak];
+  if(weak=='tac'&&th)t+=` Bei der Taktik hakt es vor allem bei <strong>${esc(th[1].name)}</strong> (${th[1].ok} von ${th[1].n}).`;
+  t+=' Mein Vorschlag:';btn=[[rec[0],rec[1],1]]}
+ $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
+ {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
+ $('tvhello').querySelectorAll('[data-tvgo]').forEach(b=>b.onclick=()=>tvGo(b.dataset.tvgo));
+ tvNet(sk);tvList();
+}
+$('tvf').querySelectorAll('button').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
 function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p>${extra||''}</div></div>`}
 function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
@@ -3581,7 +3679,7 @@ function coPrepHTML(c0,rest,tail){
  if(!CO.on)return`Gegen ${esc(c0.n)} wurde hier gespielt${rest}`+tail;
  const c=coach();return`<div class="cobub" style="margin-left:0"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p></div></div>`;
 }
-function coMenu(){const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?`Dein Trainer: ${c.e} ${c.n}`:'Dein Trainer: aus'}}
+function coMenu(){{const t=document.getElementById('swtr');if(t)t.textContent=coach().e+' Trainer'}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?`Dein Trainer: ${c.e} ${c.n}`:'Dein Trainer: aus'}}
 function coEnd(){
  if(!coachOn()||!CO.stats)return;const s=CO.stats,c=coach(),acc=s.acc.length?Math.round(s.acc.reduce((x,y)=>x+y,0)/s.acc.length):null;
  coSay(`${coPick(c.end)} Bilanz: ${s.blun} Patzer, ${s.mist} Fehler, ${s.inacc} Ungenauigkeiten, ${s.praise}× gelobt${acc!==null?` · Genauigkeit ${acc} %`:''}.`,'',[{t:'Analysieren',pri:true,f:()=>$('playan').click()}]);
@@ -4405,7 +4503,14 @@ function srvSave(part){
 }
 function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun||0,mist:c.mist||0,inacc:c.inacc||0};
  {const L=puzzleList(),r=P.res||{};s.pz=L.length;s.ok=L.filter(k=>r[k]=='ok').length;s.retry=L.filter(k=>r[k]=='retry').length;s.fail=L.filter(k=>r[k]=='fail').length}
- if(GV.op&&GV.op.dev!==null&&myMove(GV.op.dev))s.book=GV.fens[GV.op.dev].split(' ')[5];return s}
+ if(GV.op&&GV.op.dev!==null&&myMove(GV.op.dev))s.book=GV.fens[GV.op.dev].split(' ')[5];
+ try{const ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]},acc=[];
+  const phase=i=>{if(i<20)return'o';const b=GV.fens[i].split(' ')[0];return(b.match(/[qrbnQRBN]/g)||[]).length<=6?'e':'m'};
+  for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
+   if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
+   const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
+  s.ph=ph;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){}
+ return s}
 function srvAfterAnalysis(){
  const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];
  srvSave({analysis:{an:GV.an,eng:GV.engineName},summary:srvSummary(),thumb:thumb.split(' ')[0]});
@@ -4461,14 +4566,15 @@ $('pickedit').onclick=()=>pickOpen(true);
 function setView(v){
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(tab=='lernen')ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);if(tab=='ueben')ls.set('ot-usub',v);
- const gm=v=='game',sp=v=='spiel';
+ const gm=v=='game',sp=v=='spiel',tv=v=='coach';$('tview').classList.toggle('hide',!tv);
  $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['taktik','endspiel'].includes(v));
  $('autobox').classList.add('hide');$('manbox').classList.toggle('hide',v!='man');
  if(v=='man'){$('rep').value='custom';const pk=ls.get('ot-pick','');W=Math.max(0,DATA.findIndex(d=>d.lines.includes(line)));if(pk&&BOOT){const[k,n]=pk.split('|');const wi=DATA.findIndex(d=>d.key==k);if(wi>=0){const l=DATA[wi].lines.find(x=>x.name==n);if(l){W=wi;line=l}}}$('manbox').dataset.init=1}
  else if(v=='auto'&&$('rep').value=='custom')$('rep').value='0';
- $('gmain').classList.toggle('hide',!gm);$('zen').classList.toggle('hide',!gm);if(!gm){Z.open=false;sheet(null)}document.querySelector('.note').classList.toggle('hide',v!='auto'&&v!='man');$('grid').classList.toggle('hide',gm);$('head').classList.toggle('game',gm);$('info').classList.toggle('hide',gm);
+ $('gmain').classList.toggle('hide',!gm);$('zen').classList.toggle('hide',!gm);if(!gm){Z.open=false;sheet(null)}document.querySelector('.note').classList.toggle('hide',v!='auto'&&v!='man');$('grid').classList.toggle('hide',gm||tv);$('head').classList.toggle('game',gm);$('info').classList.toggle('hide',gm||tv);
+ if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;tvOpen();return}
  if(gm){mode='game';reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;prevKey=null;
   ['colrow','drillrow','playrow','promo','confirm'].forEach(id=>$(id).classList.add('hide'));$('nav').classList.remove('hide');
   msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
@@ -4486,7 +4592,7 @@ document.addEventListener('keydown',e=>{if((mode!='learn'&&mode!='game'&&mode!='
 gInit();
 if(window.__SERVER)srvInit();
 {const s0=ls.get('ot-rep','0');if(REP[+s0])$('rep').value=s0}
-setView(['man','game','spiel','gegner','taktik','endspiel'].includes(ls.get('ot-view','auto'))?ls.get('ot-view','auto'):'auto');
+setView(['man','game','spiel','gegner','taktik','endspiel','coach'].includes(ls.get('ot-view','auto'))?ls.get('ot-view','auto'):'auto');
 </script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
