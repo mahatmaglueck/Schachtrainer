@@ -3562,7 +3562,8 @@ function coOnL(){try{return CO.on}catch(e){return false}}
 const TV={data:null,f:ls.get('ot-tvf','open'),sk:null};
 async function tvOpen(){TV.data=null;tvRender();let d={};
  await Promise.all([(async()=>{try{if(window.__SERVER&&typeof api=='function')d=await api('/api/insights')}catch(e){d={err:e.message}}})(),tvRatings()]);
- TV.data=d||{};if(view=='coach')tvRender()}
+ TV.data=d||{};if(view=='coach')tvRender();
+ if(d&&d.srv&&d.srv.sf&&d.srv.needUci&&!TVA.run){await tvUciBackfill();await tvReload();if(view=='coach')tvSync()}}
 async function tvRatings(force){
  try{const c=JSON.parse(ls.get('ot-tvr','null'));if(!force&&c&&Date.now()-c.t<3600e3){TV.rt=c;return}}catch(e){}
  let me=null;try{if(window.__SERVER&&typeof api=='function')me=await api('/api/me')}catch(e){}
@@ -3604,9 +3605,23 @@ async function tvQuick(pgn,my){
   acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,d)*50)-3.1669)))}
  s.ph=ph;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length);return s;
 }
+async function tvUciBackfill(){
+ for(let round=0;round<30&&!TVA.stop;round++){
+  let L=[];try{L=await api('/api/games/pending?limit=100')}catch(e){break}if(!L||!L.length)break;
+  const items=L.map(g=>{try{const c=new Chess();if(!c.load_pgn(g.pgn,{sloppy:true}))return null;const u=c.history({verbose:true}).slice(0,300).map(m=>m.from+m.to+(m.promotion||'')).join(' ');return u?{id:g.id,uci:u}:null}catch(e){return null}}).filter(Boolean);
+  if(!items.length)break;let r=null;try{r=await api('/api/games/uci',{method:'POST',body:JSON.stringify({items})})}catch(e){break}
+  if(!r||!r.saved||L.length<100)break}
+}
+async function tvReload(){try{const d=await api('/api/insights');if(d)TV.data=d}catch(e){}}
 async function tvAnalyzeAll(){
- if(TVA.run||!TV.data)return;const list=(TV.data.games||[]).filter(g=>!g.summary&&g.my_color&&g.id);
- TVA.run=true;TVA.stop=false;TVA.done=0;TVA.tot=list.length;TVA.msg='';tvSync();
+ if(TVA.run||!TV.data)return;const S=TV.data.srv;
+ TVA.run=true;TVA.stop=false;TVA.done=0;TVA.msg='';
+ if(S&&S.sf){TVA.mode='srv';TVA.tot=S.open;tvSync();
+  await tvUciBackfill();await tvReload();TVA.tot=(TV.data.srv||{}).open||0;tvSync();
+  while(!TVA.stop){let r=null;try{r=await api('/api/analyse/step',{method:'POST'})}catch(e){TVA.msg='Server-Auswertung unterbrochen: '+(e.message||e);break}
+   if(!r||!r.done)break;TVA.done+=r.done;await tvReload();tvSync()}
+  TVA.run=false;TVA.msg=TVA.stop?'Angehalten – der Server macht im Hintergrund trotzdem weiter.':'Alle Partien sind ausgewertet.';await tvReload();if(view=='coach')tvRender();else tvSync();return}
+ TVA.mode='web';const list=(TV.data.games||[]).filter(g=>!g.summary&&g.my_color&&g.id);TVA.tot=list.length;tvSync();
  for(const g of list){if(TVA.stop)break;
   try{const r=await api('/api/games/'+g.id);const sm=r&&r.pgn?await tvQuick(r.pgn,g.my_color):null;if(sm&&!TVA.stop){await api('/api/games/'+g.id,{method:'PUT',body:JSON.stringify({summary:sm})});g.summary=sm}}catch(e){}
   TVA.done++;tvSync()}
@@ -3619,14 +3634,20 @@ async function tvResync(){
  await tvRatings(true);let d={};try{d=await api('/api/insights')}catch(e){}TV.data=d||{};if(view=='coach')tvRender();
 }
 function tvSync(){
- const el=$('tvsync');if(!el||!TV.data)return;const all=TV.data.games||[],an=all.filter(g=>g.summary),li=an.filter(g=>g.summary.src=='lichess').length,qk=an.filter(g=>g.summary.src=='quick').length,open=all.filter(g=>!g.summary&&g.my_color).length;
- let h=`<div class="tvsy"><div class="tvsyt"><b>Grundlage:</b> ${an.length} von ${all.length} Partien ausgewertet${an.length?` (${li} mit Lichess-Analyse, ${qk} Schnell-Analyse, ${an.length-li-qk} in der App)`:''}${TV.data.tac&&TV.data.tac.n?` · ${TV.data.tac.n} Taktik-Aufgaben in der App`:''}.</div>`;
- if(TVA.run)h+=`<div class="bprog"><i style="width:${TVA.tot?TVA.done/TVA.tot*100:0}%"></i></div><div class="tvsyb"><small>Stockfish wertet aus: ${TVA.done} von ${TVA.tot} – lass die Seite offen.</small><button class="btn sm" id="tvstop">Stopp</button></div>`;
- else{h+='<div class="tvsyb">';if(TV.rt&&TV.rt.liName&&window.__SERVER)h+=`<button class="btn sm" id="tvresync">Mit Lichess abgleichen</button>`;if(open)h+=`<button class="btn sm" id="tvall">${open} offene Partie${open==1?'':'n'} schnell auswerten</button>`;h+='</div>'}
+ const el=$('tvsync');if(!el||!TV.data)return;const all=TV.data.games||[],S=TV.data.srv||null,an=all.filter(g=>g.summary),cnt=k=>an.filter(g=>g.summary.src==k).length;
+ const li=cnt('lichess'),qk=cnt('quick'),sv=cnt('server'),ap=an.length-li-qk-sv,open=S?S.open:all.filter(g=>!g.summary&&g.my_color).length;
+ const parts=[li&&`${li} Lichess-Analyse`,sv&&`${sv} Server`,qk&&`${qk} Browser`,ap&&`${ap} in der App`].filter(Boolean);
+ let h=`<div class="tvsy"><div class="tvsyt"><b>Grundlage:</b> ${an.length} von ${all.length} Partien ausgewertet${parts.length?` (${parts.join(', ')})`:''}${TV.data.tac&&TV.data.tac.n?` · ${TV.data.tac.n} Taktik-Aufgaben in der App`:''}.</div>`;
+ if(S&&S.sf&&open)h+=`<small class="tvsym">${S.cron=='cron'?`Der Server wertet die restlichen ${open} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.`:`Die restlichen ${open} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.`}</small>`;
+ if(S&&!S.sf)h+=`<small class="tvsym">Auf dem Nextcloud-Server ist noch kein Stockfish installiert – bis dahin rechnet dein Browser (nur solange die Seite offen und vorne ist).</small>`;
+ if(S&&S.noColor)h+=`<small class="tvsym">${S.noColor} Partie${S.noColor==1?'':'n'} ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.</small>`;
+ if(TVA.run)h+=`<div class="bprog"><i style="width:${TVA.tot?Math.min(100,TVA.done/TVA.tot*100):0}%"></i></div><div class="tvsyb"><small>${TVA.mode=='srv'?'Server':'Browser'} wertet aus: ${TVA.done} von ${TVA.tot}${TVA.mode=='srv'?'':' – lass die Seite offen und vorne.'}</small><button class="btn sm" id="tvstop">Stopp</button></div>`;
+ else{h+='<div class="tvsyb">';if(TV.rt&&TV.rt.liName&&window.__SERVER)h+=`<button class="btn sm" id="tvresync">Mit Lichess abgleichen</button>`;if(open)h+=`<button class="btn sm" id="tvall">${open} Partie${open==1?'':'n'} jetzt auswerten</button>`;h+='</div>'}
  if(TVA.msg)h+=`<small class="tvsym">${esc(TVA.msg)}</small>`;
  el.innerHTML=h+'</div>';
  const b1=$('tvresync'),b2=$('tvall'),b3=$('tvstop');if(b1)b1.onclick=tvResync;if(b2)b2.onclick=tvAnalyzeAll;if(b3)b3.onclick=()=>{TVA.stop=true};
 }
+
 const tvAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,tvMix=a=>tvAvg(a.filter(x=>x!=null)),tvCl=v=>v==null?null:Math.max(0,Math.min(10,v));
 function tvScore(g){if(!g.my_color||!g.result||g.result=='*')return null;return g.result=='1/2-1/2'?.5:(g.result=='1-0')==(g.my_color=='w')?1:0}
 function tvSkills(){
@@ -3695,7 +3716,7 @@ function tvRender(){
  if(!D){$('tvhello').innerHTML=coBubHTML(esc(co.n+' schaut sich deine Daten an …'),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';$('tvrate').innerHTML='';$('tvsync').innerHTML='';return}
  const sk=TV.sk=tvSkills(),ok=TVK.filter(k=>sk[k].v!=null&&sk[k].n>=3);
  let t=esc(co.rv)+' ',btn=[];
- if(ok.length<2){t+=(D.games||[]).length?`Du hast ${(D.games||[]).length} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie schnell auswerten – dann sag ich dir genau, wo du stehst.`:'Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.';btn=(D.games||[]).length?[...(TV.rt&&TV.rt.liName&&window.__SERVER?[['sync','Mit Lichess abgleichen',1]]:[]),['quick','Partien schnell auswerten',!(TV.rt&&TV.rt.liName)]]:[['games','Partien importieren',1],['tac','Taktik lösen',0]]}
+ if(ok.length<2){t+=(D.games||[]).length?`Du hast ${(D.games||[]).length} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie schnell auswerten – dann sag ich dir genau, wo du stehst.`:'Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.';btn=(D.games||[]).length?[...(TV.rt&&TV.rt.liName&&window.__SERVER?[['sync','Mit Lichess abgleichen',1]]:[]),['quick','Partien jetzt auswerten',!(TV.rt&&TV.rt.liName)]]:[['games','Partien importieren',1],['tac','Taktik lösen',0]]}
  else{const so=ok.slice().sort((a,b)=>sk[b].v-sk[a].v),best=so[0],weak=so[so.length-1];
   t+=`Am stärksten bist du bei <strong>${sk[best].l}</strong> (${sk[best].v.toFixed(1).replace('.',',')}). Am meisten Luft nach oben hast du bei <strong>${sk[weak].l}</strong> (${sk[weak].v.toFixed(1).replace('.',',')}).`;
   if(sk._trend!=null)t+=sk._trend>.4?' In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!':sk._trend<-.4?' Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.':'';
@@ -4681,7 +4702,8 @@ setView(['man','game','spiel','gegner','taktik','endspiel','coach'].includes(ls.
  function rec(source,ext,pgn,v,meta){const t=tags(pgn);meta=meta||{};
   return {source,ext_id:ext,pgn,thumb:v.thumb,white:meta.white||t.White,black:meta.black||t.Black,
    white_elo:meta.white_elo||t.WhiteElo,black_elo:meta.black_elo||t.BlackElo,result:meta.result||t.Result,
-   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null,summary:meta.summary||null}}
+   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null,summary:meta.summary||null,
+   uci:v.h.slice(0,300).map(m=>m.from+m.to+(m.promotion||'')).join(' ')}}
  // Lichess-Analyse (falls die Partie dort analysiert wurde) in unsere Zusammenfassung übersetzen
  function liSummary(g,myc){
   const P=((g.players||{})[myc=='w'?'white':'black'])||{},A=P.analysis;if(!A||!Array.isArray(g.analysis))return null;

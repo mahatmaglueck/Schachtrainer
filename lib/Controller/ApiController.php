@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Analyser;
 use OCA\Schachtrainer\Service\Engine;
+use OCA\Schachtrainer\Service\Stockfish;
 use OCA\Schachtrainer\Service\Puzzles;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -41,6 +43,7 @@ class ApiController extends Controller {
 		private IAppConfig $appConfig,
 		private Engine $engine,
 		private Puzzles $puzzles,
+		private Analyser $analyser,
 		private TaskManager $tasks,
 		private LoggerInterface $logger,
 	) {
@@ -158,7 +161,7 @@ class ApiController extends Controller {
 				}
 			}
 		}
-		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app'], true)) {
+		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
 			$o['src'] = $s['src'];
 		}
 		return isset($o['blun']) ? $o : null;
@@ -192,6 +195,7 @@ class ApiController extends Controller {
 		$white = $s('white', 200);
 		$black = $s('black', 200);
 		$my = in_array($r['my_color'] ?? '', ['w', 'b'], true) ? $r['my_color'] : $this->myColor($white, $black);
+		$uci = isset($r['uci']) && is_string($r['uci']) && strlen($r['uci']) <= 3000 && preg_match('/^([a-h][1-8][a-h][1-8][qrbn]?)( [a-h][1-8][a-h][1-8][qrbn]?)*$/', $r['uci']) ? $r['uci'] : null;
 		$thumb = $s('thumb', 120);
 		if ($thumb !== null && !preg_match('#^[1-8pnbrqkPNBRQK/]+( |$)#', $thumb)) {
 			$thumb = null;
@@ -207,6 +211,7 @@ class ApiController extends Controller {
 			'played_at' => $qb->createNamedParameter((int)($r['played_at'] ?? time()), IQueryBuilder::PARAM_INT),
 			'my_color' => $qb->createNamedParameter($my), 'thumb' => $qb->createNamedParameter($thumb),
 			'summary' => $qb->createNamedParameter($sum === null ? null : json_encode($sum)),
+			'uci' => $qb->createNamedParameter($uci),
 			'created' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
 		]);
 		try {
@@ -662,8 +667,25 @@ class ApiController extends Controller {
 			$g['id'] = (int)$g['id'];
 			$g['played_at'] = $g['played_at'] === null ? null : (int)$g['played_at'];
 			$g['summary'] = $g['summary'] ? json_decode($g['summary'], true) : null;
+			if (is_array($g['summary']) && isset($g['summary']['err'])) {
+				$g['summary'] = null;
+				$g['bad'] = true;
+			}
 		}
 		unset($g);
+		$cnt = function (callable $f): int {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select($qb->func()->count('*'))->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+			$f($qb);
+			return (int)$qb->executeQuery()->fetchOne();
+		};
+		$srv = [
+			'sf' => Stockfish::available(),
+			'open' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('summary'))->andWhere($q->expr()->isNotNull('my_color'))),
+			'needUci' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('summary'))->andWhere($q->expr()->isNotNull('my_color'))->andWhere($q->expr()->isNull('uci'))),
+			'noColor' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('my_color'))),
+			'cron' => $this->appConfig->getValueString('core', 'backgroundjobs_mode', 'ajax'),
+		];
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('p.ok', 'p.help', 'p.ts', 'z.themes')->from('st_pres', 'p')
 			->leftJoin('p', 'st_puzzles', 'z', $qb->expr()->eq('p.pid', 'z.id'))
@@ -692,7 +714,51 @@ class ApiController extends Controller {
 			}
 		}
 		[$rating] = $this->tacRating();
-		return new JSONResponse(['games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'recent' => $recent, 'older' => $older]]);
+		return new JSONResponse(['srv' => $srv, 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'recent' => $recent, 'older' => $older]]);
+	}
+
+	/** Partien, denen noch die Zugfolge für die Server-Auswertung fehlt (der Browser rechnet sie aus dem PGN). */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/games/pending')]
+	public function pendingGames(int $limit = 100): JSONResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'pgn')->from('st_games')
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->andWhere($qb->expr()->isNull('summary'))->andWhere($qb->expr()->isNotNull('my_color'))->andWhere($qb->expr()->isNull('uci'))
+			->setMaxResults(max(1, min(200, $limit)));
+		$rows = $qb->executeQuery()->fetchAll();
+		return new JSONResponse(array_map(fn ($r) => ['id' => (int)$r['id'], 'pgn' => $r['pgn']], $rows));
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/games/uci')]
+	public function saveUci(): JSONResponse {
+		$b = $this->body(3_000_000) ?? [];
+		$n = 0;
+		foreach (array_slice(is_array($b['items'] ?? null) ? $b['items'] : [], 0, 200) as $it) {
+			$id = (int)($it['id'] ?? 0);
+			$u = (string)($it['uci'] ?? '');
+			if ($id <= 0 || strlen($u) > 3000 || !preg_match('/^([a-h][1-8][a-h][1-8][qrbn]?)( [a-h][1-8][a-h][1-8][qrbn]?)*$/', $u)) {
+				continue;
+			}
+			$qb = $this->db->getQueryBuilder();
+			$qb->update('st_games')->set('uci', $qb->createNamedParameter($u))
+				->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+				->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+			$n += $qb->executeStatement();
+		}
+		return new JSONResponse(['saved' => $n]);
+	}
+
+	/** Eine Partie sofort auswerten (solange die Seite offen ist – zusätzlich zur Hintergrundaufgabe). */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/analyse/step')]
+	public function analyseStep(): JSONResponse {
+		$r = $this->analyser->step($this->uid, 1, 50);
+		if ($r['error'] === 'nosf') {
+			return $this->err(503, 'Auf dem Server ist kein Stockfish installiert.');
+		}
+		return new JSONResponse($r);
 	}
 
 	// ---------------- KI-Trainer über die KI der Nextcloud ----------------

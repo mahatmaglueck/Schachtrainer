@@ -11,7 +11,8 @@
  function rec(source,ext,pgn,v,meta){const t=tags(pgn);meta=meta||{};
   return {source,ext_id:ext,pgn,thumb:v.thumb,white:meta.white||t.White,black:meta.black||t.Black,
    white_elo:meta.white_elo||t.WhiteElo,black_elo:meta.black_elo||t.BlackElo,result:meta.result||t.Result,
-   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null,summary:meta.summary||null}}
+   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null,summary:meta.summary||null,
+   uci:v.h.slice(0,300).map(m=>m.from+m.to+(m.promotion||'')).join(' ')}}
  // Lichess-Analyse (falls die Partie dort analysiert wurde) in unsere Zusammenfassung übersetzen
  function liSummary(g,myc){
   const P=((g.players||{})[myc=='w'?'white':'black'])||{},A=P.analysis;if(!A||!Array.isArray(g.analysis))return null;

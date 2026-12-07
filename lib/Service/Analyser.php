@@ -1,0 +1,154 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Service;
+
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IDBConnection;
+use Psr\Log\LoggerInterface;
+
+/**
+ * Wertet importierte Partien auf dem Server mit Stockfish aus (Fehler je Spielphase, Genauigkeit)
+ * und speichert das Ergebnis als Zusammenfassung – gebraucht vom Trainer-Reiter.
+ */
+class Analyser {
+	public const MOVETIME = 120;
+
+	public function __construct(
+		private IDBConnection $db,
+		private LoggerInterface $logger,
+	) {
+	}
+
+	/** Gewinnchance −1 … 1 aus Sicht von Weiß (wie im Browser). */
+	private static function wc(array $e): float {
+		if ($e['mate'] !== null) {
+			if ($e['mate'] === 0) {
+				return -1.0 * $e['stm'];
+			}
+			return $e['mate'] > 0 ? 1.0 : -1.0;
+		}
+		$c = max(-2000, min(2000, (int)($e['cp'] ?? 0)));
+		return 2 / (1 + exp(-0.00368208 * $c)) - 1;
+	}
+
+	private static function mateFor(?array $e, string $c): bool {
+		return $e !== null && $e['mate'] !== null && $e['mate'] !== 0 && ($c === 'w' ? $e['mate'] > 0 : $e['mate'] < 0);
+	}
+
+	/** @param string[] $uci */
+	public function analyseGame(Stockfish $sf, array $uci, string $my): ?array {
+		$uci = array_slice($uci, 0, 160);
+		$n = count($uci);
+		if ($n < 4) {
+			return null;
+		}
+		$ev = [];
+		for ($i = 0; $i <= $n; $i++) {
+			$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), self::MOVETIME);
+		}
+		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
+		$s = ['blun' => 0, 'mist' => 0, 'inacc' => 0, 'mmate' => 0];
+		$acc = [];
+		$sg = $my === 'w' ? 1 : -1;
+		for ($i = 0; $i < $n; $i++) {
+			if (($i % 2 === 0) !== ($my === 'w')) {
+				continue;
+			}
+			$a = $ev[$i];
+			$b = $ev[$i + 1];
+			if ($a === null || $b === null) {
+				continue;
+			}
+			$k = 'o';
+			if ($i >= 20) {
+				$fen = $sf->fen(array_slice($uci, 0, $i));
+				$board = $fen ? explode(' ', $fen)[0] : '';
+				$k = preg_match_all('/[qrbnQRBN]/', $board) <= 6 ? 'e' : 'm';
+			}
+			$ph[$k][3]++;
+			$d = $sg * (self::wc($a) - self::wc($b));
+			$miss = self::mateFor($a, $my) && !self::mateFor($b, $my) && $b['mate'] !== 0;
+			if ($miss) {
+				$s['mmate']++;
+				$ph[$k][0]++;
+			} elseif ($d >= 0.3) {
+				$s['blun']++;
+				$ph[$k][0]++;
+			} elseif ($d >= 0.2) {
+				$s['mist']++;
+				$ph[$k][1]++;
+			} elseif ($d >= 0.1) {
+				$s['inacc']++;
+				$ph[$k][2]++;
+			}
+			$acc[] = max(0, min(100, 103.1668 * exp(-0.04354 * max(0, $d) * 50) - 3.1669));
+		}
+		$s['ph'] = $ph;
+		if ($acc) {
+			$s['acc'] = (int)round(array_sum($acc) / count($acc));
+		}
+		$s['src'] = 'server';
+		return $s;
+	}
+
+	private function openQuery(): IQueryBuilder {
+		$qb = $this->db->getQueryBuilder();
+		$qb->from('st_games')
+			->where($qb->expr()->isNull('summary'))
+			->andWhere($qb->expr()->isNotNull('my_color'))
+			->andWhere($qb->expr()->isNotNull('uci'));
+		return $qb;
+	}
+
+	/** Benutzer mit offenen, auswertbaren Partien. */
+	public function usersWithWork(int $limit = 20): array {
+		$qb = $this->openQuery();
+		$qb->selectDistinct('user_id')->setMaxResults($limit);
+		return array_column($qb->executeQuery()->fetchAll(), 'user_id');
+	}
+
+	/**
+	 * Wertet Partien eines Benutzers aus, bis $max Partien oder die Zeit erreicht sind.
+	 * @return array{done:int,error:?string}
+	 */
+	public function step(string $uid, int $max, float $seconds): array {
+		if (!Stockfish::available()) {
+			return ['done' => 0, 'error' => 'nosf'];
+		}
+		$end = microtime(true) + $seconds;
+		$qb = $this->openQuery();
+		$qb->select('id', 'uci', 'my_color')->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)))
+			->orderBy('played_at', 'DESC')->setMaxResults($max);
+		$rows = $qb->executeQuery()->fetchAll();
+		if (!$rows) {
+			return ['done' => 0, 'error' => null];
+		}
+		$sf = new Stockfish();
+		if (!$sf->open()) {
+			return ['done' => 0, 'error' => 'nosf'];
+		}
+		$done = 0;
+		try {
+			foreach ($rows as $r) {
+				if (microtime(true) >= $end) {
+					break;
+				}
+				$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
+				$sum = $this->analyseGame($sf, $uci, (string)$r['my_color']) ?? ['err' => 1];
+				$u = $this->db->getQueryBuilder();
+				$u->update('st_games')->set('summary', $u->createNamedParameter(json_encode($sum)))
+					->where($u->expr()->eq('id', $u->createNamedParameter((int)$r['id'], IQueryBuilder::PARAM_INT)))
+					->andWhere($u->expr()->isNull('summary'));
+				$u->executeStatement();
+				$done++;
+			}
+		} catch (\Throwable $e) {
+			$this->logger->warning('Schachtrainer: Auswertung fehlgeschlagen: ' . $e->getMessage(), ['app' => 'schachtrainer']);
+		} finally {
+			$sf->close();
+		}
+		return ['done' => $done, 'error' => null];
+	}
+}

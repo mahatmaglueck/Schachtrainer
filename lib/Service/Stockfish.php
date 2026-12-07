@@ -1,0 +1,150 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Service;
+
+/**
+ * Minimaler UCI-Client für ein lokal installiertes Stockfish (z. B. Debian-Paket „stockfish“).
+ * Wird nur für die Hintergrund-Auswertung von Partien genutzt.
+ */
+class Stockfish {
+	/** @var resource|null */
+	private $proc = null;
+	private array $pipes = [];
+	private string $buf = '';
+
+	public static function binary(): ?string {
+		foreach (['/usr/games/stockfish', '/usr/bin/stockfish', '/usr/local/bin/stockfish'] as $p) {
+			if (@is_executable($p)) {
+				return $p;
+			}
+		}
+		return null;
+	}
+
+	public static function available(): bool {
+		return self::binary() !== null && function_exists('proc_open');
+	}
+
+	public function open(): bool {
+		$bin = self::binary();
+		if ($bin === null || !function_exists('proc_open')) {
+			return false;
+		}
+		$p = @proc_open([$bin], [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $this->pipes);
+		if (!is_resource($p)) {
+			return false;
+		}
+		$this->proc = $p;
+		stream_set_blocking($this->pipes[1], false);
+		$this->send('uci');
+		if ($this->waitFor('uciok', 5) === null) {
+			$this->close();
+			return false;
+		}
+		$this->send('setoption name Threads value 1');
+		$this->send('setoption name Hash value 32');
+		$this->send('isready');
+		return $this->waitFor('readyok', 5) !== null;
+	}
+
+	public function close(): void {
+		if ($this->proc !== null) {
+			@fwrite($this->pipes[0], "quit\n");
+			foreach ($this->pipes as $p) {
+				@fclose($p);
+			}
+			@proc_terminate($this->proc);
+			@proc_close($this->proc);
+			$this->proc = null;
+		}
+	}
+
+	private function send(string $cmd): void {
+		@fwrite($this->pipes[0], $cmd . "\n");
+		@fflush($this->pipes[0]);
+	}
+
+	/** Liest Zeilen, bis eine mit $prefix beginnt. */
+	private function waitFor(string $prefix, float $timeout): ?array {
+		$lines = [];
+		$end = microtime(true) + $timeout;
+		while (true) {
+			while (($p = strpos($this->buf, "\n")) !== false) {
+				$l = rtrim(substr($this->buf, 0, $p));
+				$this->buf = substr($this->buf, $p + 1);
+				$lines[] = $l;
+				if (str_starts_with($l, $prefix)) {
+					return $lines;
+				}
+			}
+			if (microtime(true) >= $end) {
+				return null;
+			}
+			$r = [$this->pipes[1]];
+			$w = null;
+			$e = null;
+			if (@stream_select($r, $w, $e, 0, 50000)) {
+				$d = fread($this->pipes[1], 65536);
+				if ($d === false || ($d === '' && feof($this->pipes[1]))) {
+					return null;
+				}
+				$this->buf .= $d;
+			}
+		}
+	}
+
+	private function position(array $moves): void {
+		$this->send('position startpos' . ($moves ? ' moves ' . implode(' ', $moves) : ''));
+	}
+
+	/** FEN der Stellung nach den Zügen. */
+	public function fen(array $moves): ?string {
+		$this->position($moves);
+		$this->send('d');
+		$ls = $this->waitFor('Checkers', 3);
+		foreach ($ls ?? [] as $l) {
+			if (str_starts_with($l, 'Fen: ')) {
+				return substr($l, 5);
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Bewertung aus Sicht von Weiß: ['cp' => int|null, 'mate' => int|null, 'over' => bool].
+	 * mate = 0 heißt: die Seite am Zug ist matt.
+	 */
+	public function evaluate(array $moves, int $ms): ?array {
+		$this->position($moves);
+		$this->send('go movetime ' . $ms);
+		$ls = $this->waitFor('bestmove', $ms / 1000 + 6);
+		if ($ls === null) {
+			$this->send('stop');
+			$ls = $this->waitFor('bestmove', 3);
+			if ($ls === null) {
+				return null;
+			}
+		}
+		$sign = count($moves) % 2 === 0 ? 1 : -1;
+		$cp = null;
+		$mate = null;
+		foreach ($ls as $l) {
+			if (preg_match('/ score (cp|mate) (-?\d+)/', $l, $m)) {
+				if ($m[1] === 'cp') {
+					$cp = (int)$m[2];
+					$mate = null;
+				} else {
+					$mate = (int)$m[2];
+					$cp = null;
+				}
+			}
+		}
+		$over = str_contains(end($ls), 'bestmove (none)');
+		if ($mate === 0) {
+			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign];
+		}
+		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign];
+	}
+}
