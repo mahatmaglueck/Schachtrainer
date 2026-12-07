@@ -72,4 +72,26 @@
 		<button id="st-save" class="primary">Speichern und prüfen</button>
 		<span id="st-msg"></span>
 	</p>
+
+	<h3>Übersetzungen</h3>
+	<p class="settings-hint">
+		Alle Texte der App stehen in einer Tabelle – eine Zeile je Text, eine Spalte je Sprache. Hier kannst du Übersetzungen
+		für diese Nextcloud verbessern; sie gelten sofort. Bitte schick gute Verbesserungen auch an das Projekt, damit alle etwas davon haben.
+	</p>
+	<p>
+		<label for="st-l10n-lang">Sprache</label>
+		<select id="st-l10n-lang"></select>
+		<input id="st-l10n-q" type="search" placeholder="Suchen …" style="width:14em">
+		<input id="st-l10n-only" type="checkbox" class="checkbox"><label for="st-l10n-only">nur fehlende und geänderte</label>
+	</p>
+	<div id="st-l10n-wrap" style="max-height:60vh;overflow:auto;border:1px solid var(--color-border);border-radius:8px">
+		<table id="st-l10n" style="width:100%;border-collapse:collapse;table-layout:fixed"></table>
+	</div>
+	<p>
+		<button id="st-l10n-save" class="primary">Übersetzungen speichern</button>
+		<button id="st-l10n-csv">Änderungen als CSV herunterladen</button>
+		<a id="st-l10n-gh" class="button" target="_blank" rel="noopener" href="https://github.com/mahatmaglueck/Schachtrainer/issues/new">Verbesserung vorschlagen (GitHub)</a>
+		<span id="st-l10n-msg"></span>
+	</p>
+	<script type="application/json" id="st-l10n-over"><?php print_unescaped(str_replace('</', '<\\/', $_['l10n_overrides'])); ?></script>
 </div>

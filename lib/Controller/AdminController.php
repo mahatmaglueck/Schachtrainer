@@ -25,6 +25,35 @@ class AdminController extends Controller {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
+	/** Übersetzungen dieser Nextcloud verbessern: {lang, items:{key:text}} – leerer Text entfernt die Änderung. */
+	#[FrontpageRoute(verb: 'PUT', url: '/api/admin/l10n')]
+	public function saveL10n(string $lang = '', array $items = []): JSONResponse {
+		if (!preg_match('/^[a-z]{2}$/', $lang) || count($items) > 3000) {
+			return new JSONResponse(['detail' => 'Ungültige Sprache'], 400);
+		}
+		$all = json_decode($this->config->getValueString(Application::APP_ID, 'l10n_overrides', '{}'), true);
+		$all = is_array($all) ? $all : [];
+		$cur = $all[$lang] ?? [];
+		foreach ($items as $k => $v) {
+			if (!is_string($k) || !preg_match('/^[a-zA-Z0-9_.]{2,80}$/', $k) || !is_string($v) || mb_strlen($v) > 2000) {
+				continue;
+			}
+			$v = trim($v);
+			if ($v === '') {
+				unset($cur[$k]);
+			} else {
+				$cur[$k] = $v;
+			}
+		}
+		if ($cur) {
+			$all[$lang] = $cur;
+		} else {
+			unset($all[$lang]);
+		}
+		$this->config->setValueString(Application::APP_ID, 'l10n_overrides', json_encode($all, JSON_UNESCAPED_UNICODE));
+		return new JSONResponse(['ok' => true, 'count' => count($cur)]);
+	}
+
 	#[FrontpageRoute(verb: 'PUT', url: '/api/admin/settings')]
 	public function save(string $engine_url = '', string $engine_key = '', string $ai = 'on', int $ai_daily_limit = 100,
 		string $analysis = 'on', string $sf_path = '', int $analysis_ms = 120, int $analysis_budget = 240): JSONResponse {

@@ -744,6 +744,14 @@ class ApiController extends Controller {
 		return new JSONResponse($r);
 	}
 
+	/** Verbesserte Übersetzungen dieser Nextcloud (von der Verwaltung gepflegt). */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/l10n')]
+	public function l10n(): JSONResponse {
+		$o = json_decode($this->appConfig->getValueString(Application::APP_ID, 'l10n_overrides', '{}'), true);
+		return new JSONResponse(is_array($o) && $o ? $o : new \stdClass());
+	}
+
 	// ---------------- KI-Trainer über die KI der Nextcloud ----------------
 
 	private function aiLimit(): int {

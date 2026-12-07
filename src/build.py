@@ -29,7 +29,28 @@ def wr(path, text):
         f.write(text)
 
 
+# --- Übersetzungstabelle l10n/texts.csv: eine Zeile je Text, eine Spalte je Sprache ---
+import csv
+with open(os.path.join(ROOT, "l10n", "texts.csv"), encoding="utf-8") as f:
+    rows = list(csv.reader(f))
+LANGS = rows[0][1:]
+TEXTS = {}
+ph = re.compile(r"\{(\w+)\}")
+for r in rows[1:]:
+    if not r or not r[0].strip():
+        continue
+    k = r[0].strip()
+    assert k not in TEXTS, "doppelter Schlüssel " + k
+    ref = set(ph.findall(r[1]))
+    for lang, txt in zip(LANGS, r[1:]):
+        if txt and set(ph.findall(txt)) != ref:
+            raise SystemExit(f"Platzhalter passen nicht: {k} ({lang})")
+    TEXTS[k] = {lang: txt for lang, txt in zip(LANGS, r[1:]) if txt}
+L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
+wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
+
 tpl, data = rd("trainer.html"), rd("openings.json")
+tpl = tpl.replace("__L10N__", L10N)
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
 # --- Server-Variante: Speichern, Import und KI über den eigenen Server ---

@@ -21,6 +21,7 @@ class Admin implements ISettings {
 	}
 
 	public function getForm(): TemplateResponse {
+		Util::addScript('schachtrainer', 'l10n-texts');
 		Util::addScript('schachtrainer', 'admin');
 		return new TemplateResponse('schachtrainer', 'admin', [
 			'engine_url' => $this->config->getValueString('schachtrainer', 'engine_url', ''),
@@ -34,6 +35,7 @@ class Admin implements ISettings {
 			'analysis_budget' => $this->analyser->budget(),
 			'an_status' => self::status($this->analyser),
 			'cron' => $this->config->getValueString('core', 'backgroundjobs_mode', 'ajax'),
+			'l10n_overrides' => $this->config->getValueString('schachtrainer', 'l10n_overrides', '{}'),
 		], '');
 	}
 
