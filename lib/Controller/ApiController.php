@@ -670,11 +670,16 @@ class ApiController extends Controller {
 		$this->setPref('ai_day', $day);
 		$this->setPref('ai_used', (string)($used + 1));
 		$prompt = "Antworte auf Deutsch, kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n"
-			. mb_substr($this->flatten($msgs, is_string($b['system'] ?? null) ? $b['system'] : ''), -12000);
+			. mb_substr($this->flatten($msgs, is_string($b['system'] ?? null) ? $b['system'] : ''), -12000)
+			. "\n/no_think"; // Qwen3: ohne langes Nachdenken antworten (andere Modelle ignorieren das)
 		try {
 			$task = $this->tasks->runTask(new Task('core:text2text', ['input' => $prompt], Application::APP_ID, $this->uid, 'schachtrainer'));
 			$out = (string)($task->getOutput()['output'] ?? '');
-			$out = trim(preg_replace('#<think>.*?</think>#s', '', $out) ?? $out); // Denk-Modelle (z. B. Qwen3) liefern ihr Nachdenken mit
+			$raw = $out;
+			$out = trim(preg_replace('#<think>.*?(</think>|$)#s', '', $out) ?? $out); // Denk-Modelle (z. B. Qwen3) liefern ihr Nachdenken mit
+			if ($out === '' && str_contains($raw, '<think>')) {
+				return new JSONResponse(['code' => 'unavailable', 'message' => 'Die KI hat nur nachgedacht und keine Antwort geschrieben.'], 502);
+			}
 			if ($task->getStatus() === Task::STATUS_SUCCESSFUL && $out !== '') {
 				return new JSONResponse(['content' => [['type' => 'text', 'text' => $out]], 'stop_reason' => 'end_turn', 'usage' => new \stdClass(), 'model' => 'nextcloud']);
 			}

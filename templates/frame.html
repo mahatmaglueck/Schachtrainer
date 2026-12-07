@@ -261,6 +261,13 @@ body.zen-on{overflow:hidden}
 .cobub.praise .cotx{background:color-mix(in srgb,var(--ok) 10%,var(--card))}
 .cobub.crit .cotx p::before{content:"Achtung · ";color:var(--bad);font-weight:700}
 .cobub.think{opacity:.7}
+.cotx p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cotx p.clamp.open{display:block}
+.obtx p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.obtx p.clamp.open{display:block}
+.comore{display:block;margin:2px 0 0 auto;border:0;background:none;color:var(--mute);font-size:12px;padding:2px 0;cursor:pointer}
+.coq{display:block;font-size:12px;color:var(--mute);font-style:italic;margin-top:2px}.coq.hide,.coask.hide{display:none}
+.coask{display:flex;gap:6px;margin-top:8px}.coask input{flex:1;min-width:0;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}.coask .btn{flex:none;font-size:14px;padding:7px 12px}
+.cobub.mini{margin:4px 0}.cobub.mini .coav{width:34px;height:34px;font-size:20px}.cobub.mini .cotx p{font-size:14px}
+.cqu{align-self:flex-end;font-size:12px;color:var(--mute);font-style:italic;text-align:right;margin:6px 0 0}
 .cotx .pmv{margin-top:4px}
 .cobtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cobtns:empty{display:none}.cobtns .btn{flex:1 1 auto;font-size:14px;padding:7px 10px}
 .cochk{display:flex;align-items:center;gap:8px;flex:1;font-weight:600;cursor:pointer;min-height:40px}
@@ -354,7 +361,7 @@ body.modal-on{overflow:hidden}
   <div class="ztl"><button class="zarr" id="zprev" aria-label="Zug zurück">‹</button><div class="ztrack" id="ztrack"></div><button class="zarr" id="znext" aria-label="Zug vor">›</button></div>
   <div class="zbtns"><button id="zshow">Zeigen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen">💬</button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
-   <div class="zsh"><b>Frag Claude</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
+   <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
    <div id="gchat" class="hide">
     <div class="gmsgs" id="gmsgs"></div>
     <div class="zchips" id="gquick"><button>Warum war das schlecht?</button><button>Was ist hier der Plan?</button><button>Was droht der Gegner?</button></div>
@@ -405,7 +412,7 @@ body.modal-on{overflow:hidden}
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="legend hide" id="legend"><span><i style="background:#c0392b"></i>greift an / kontrolliert</span><span><i style="background:#2f7d4f"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
   <div class="legend hide" id="glegend"><span><i style="background:#c0392b"></i>dein Zug</span><span><i style="background:#2f7d4f"></i>besser</span></div>
-  <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><p id="cotext"></p><div class="cobtns" id="cobtns"></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
+  <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="ztl" id="nav"><button class="zarr" id="bp" aria-label="Zurück">‹</button><div class="ztrack" id="otrack"></div><button class="zarr" id="bn" aria-label="Weiter">›</button></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div></div>
@@ -482,7 +489,7 @@ body.modal-on{overflow:hidden}
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
-<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b>💬 Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">💬 Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
 <div id="impw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="imptitle"><div class="ced">
  <div class="ced-h"><b id="imptitle">Partien importieren</b><button class="zbtn" id="impx" aria-label="Schließen">✕</button></div>
  <div class="ced-b">
@@ -2600,7 +2607,7 @@ function pop(){
   if(!chosen()){$('otitle').textContent='Spielen';$('oprogtx').textContent='';$('otrack').innerHTML='';$('onum').textContent='';$('olabel').textContent='Gegner wählen';$('oside').textContent='';$('otext').innerHTML='Tipp auf „Gegner wählen“ – dann geht es los.';return}
   $('otitle').textContent=`${c.e} Gegen ${c.n} (≈ ${c.elo})`;$('oprogtx').textContent=h.length?`Zug ${Math.ceil(h.length/2)}`:'';$('otrack').innerHTML='';
   let num='',lb,sd='',tx;
-  const ob=t=>`<div class="obub"><span class="obav">${c.e}</span><div class="obtx"><b>${esc(c.n)}</b><p>${t}</p></div></div>`;
+  const ob=t=>`<div class="obub"><span class="obav">${c.e}</span><div class="obtx"><b>${esc(c.n)}</b><p class="clamp">${t}</p></div></div>`;
   if(!h.length){lb=`${c.n} · ≈ ${c.elo}`;tx=`<small>${esc(c.d)}${side=='w'?' Du hast Weiß und beginnst.':` Du hast Schwarz – ${esc(c.n)} beginnt.`}</small>`+(SP.say?ob(esc(SP.say)):'')}
   else{const i=h.length-1;num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(h[i]);sd=(i%2==0)==(side=='w')?'Du':c.n;const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+(SP.say||thinking?ob((SP.say?esc(SP.say):'')+(thinking?`${SP.say?'<br>':''}<small>überlegt …</small>`:'')):'')}
   $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;return}
@@ -3093,27 +3100,27 @@ function trainerCtx(){
  else s+='Für diese Stellung gibt es keine Daten aus seinen Partien.\n';
  return s;
 }
-const coPersona=()=>{try{if(!coachOn())return'';const c=coach();return ` Sprich dabei in der Rolle von „${c.n}“ (${c.lv}): ${c.d} Typischer Ton: ${c.q}`}catch(e){return''}};
+const coPersona=()=>{try{const c=coach();return ` Sprich dabei in der Rolle von „${c.n}“ (${c.lv}): ${c.d} Typischer Ton: ${c.q}`}catch(e){return''}};
 const TSYS_PLAY='Du bist ein freundlicher Schachtrainer. Der Schüler spielt gerade eine Übungspartie und fragt dich zur aktuellen Stellung. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Erkläre Ideen und Pläne; nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer) und deutsche Zugnotation.';
 const TSYS='Du bist ein freundlicher Schachtrainer und bereitest den Schüler auf einen bestimmten Gegner vor. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Nutze die Statistik des Gegners. Nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Schreib Züge in deutscher Notation (S, L, T, D, K). Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer).';
 async function tAsk(q){
  q=(q||'').trim().slice(0,500);if(!q||!SAMPLE||TS.busy)return;
  if(TS.mode=='play'&&!game)return;
- const key=tKey(),hist=TS.msgs.filter(m=>m.key==key);if(hist.filter(m=>m.role=='user').length>=5){TS.note='Maximal 5 Fragen pro Stellung – zieh weiter oder frag woanders.';renderTrainer();return}
- TS.msgs.push({role:'user',content:q,key});const ans={role:'assistant',content:'Denke nach …',key,pending:true};TS.msgs.push(ans);TS.busy=true;renderTrainer();
+ const key=tKey(),hist=TS.msgs.filter(m=>m.key==key);if(hist.filter(m=>m.role=='user'&&!m.failed).length>=5){TS.note='Genug gefragt für diese Stellung – zieh erst weiter.';tRender();return}
+ const um={role:'user',content:q,key};TS.msgs.push(um);const ans={role:'assistant',content:'Denke nach …',key,pending:true};TS.msgs.push(ans);TS.busy=true;tRender();
  const h=TS.msgs.filter(m=>m.key==key&&!m.pending).slice(-6);
- const msgs=h.map((m,i)=>({role:m.role,content:m.role=='user'&&i==h.length-1?`${TS.mode=='play'?TSYS_PLAY+coPersona():TSYS}\n\n--- Kontext ---\n${trainerCtx()}\n--- Frage ---\n${m.content}`:m.content}));
+ const msgs=h.map((m,i)=>({role:m.role,content:m.role=='user'&&i==h.length-1?`${TS.mode=='play'?TSYS_PLAY:TSYS}${coPersona()}\n\n--- Kontext ---\n${trainerCtx()}\n--- Frage ---\n${m.content}`:m.content}));
  GV.toolCalls=0;GV.toolLog=[];const t0=performance.now();
- try{const r=await SAMPLE(msgs,{cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.content=text;renderTrainer()}});
+ try{const r=await SAMPLE(msgs,{cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.content=text;tRender()}});
   ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,3).join('')),420);ans.meta=`${((performance.now()-t0)/1000).toFixed(1).replace('.',',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls==1?'':'n'}`;log('Trainer',`Antwort · ${ans.meta}`)}
- catch(e){ans.content=e&&e.code=='rate_limited'?'Tageslimit für den KI-Trainer erreicht – morgen geht es weiter.':'Der Trainer ist gerade nicht erreichbar'+(e&&e.message&&e.message!='Claude-Fehler'?': '+e.message:'.');log('Trainer','Fehler: '+(e&&e.message||e))}
- ans.pending=false;TS.busy=false;renderTrainer();
+ catch(e){um.failed=true;ans.failed=true;ans.content=e&&e.code=='rate_limited'?'Für heute ist Schluss mit Fragen – morgen geht es weiter.':coach().off;log('Trainer','Fehler: '+(e&&e.message||e))}
+ ans.pending=false;TS.busy=false;tRender();
 }
 function renderTrainer(){
  const key=tKey(),list=TS.msgs.filter(m=>m.key==key);
  $('tbody').innerHTML=!SAMPLE?'<p class="hint">Der Trainer braucht eine KI – in der Nextcloud eingerichtet (Verwaltung → Künstliche Intelligenz) oder auf deinem Server mit API-Schlüssel. Alles andere funktioniert ohne.</p>':
-  (list.length?list.map(m=>`<div class="tm ${m.role}">${esc(m.content)}${m.meta?`<small>${esc(m.meta)}</small>`:''}</div>`).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war sein letzter Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich seine Lieblingsvariante?“ oder „Was ist hier sein typischer Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
- TS.note='';$('tq').disabled=$('tsend').disabled=!SAMPLE||TS.busy;$('tbody').scrollTop=1e6;
+  (list.length?list.map(m=>m.role=='user'?`<p class="cqu">Du: ${esc(m.content)}</p>`:coBubHTML(esc(m.content),m.pending?'think':'')).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war sein letzter Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich seine Lieblingsvariante?“ oder „Was ist hier sein typischer Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
+ $('ttitle').textContent=`${coach().e} ${coach().n}`;TS.note='';$('tq').disabled=$('tsend').disabled=!SAMPLE||TS.busy;$('tbody').scrollTop=1e6;
 }
 $('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$('tq').value='';tAsk(v)};$('tq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('tsend').click()}};
 
@@ -3390,47 +3397,48 @@ $('playan').onclick=()=>{
  if(GV.cls.length){openZen();return}
  GV.intent='analysis';analyse();
 };
-$('playchat').onclick=()=>openTrainer('play');
+$('playchat').onclick=()=>coChat();
 /* ---------- Trainer beim Spielen ---------- */
 const COACHES=[
- {id:'gustav',prep:'Ich glaube, gegen {n} wurde hier das hier gespielt:',e:'🕶️',n:'Der blinde Gustav',lv:'Kreisklasse',d:'Sieht nur die ganz groben Patzer – und lobt fast alles.',crit:.45,pd:.15,pp:.9,best:false,hints:99,take:true,lob:95,krit:10,
+ {id:'gustav',ask:'Frag ruhig, ich hör zu.',off:'Hm? Ich hör grad nix – die KI der Nextcloud schweigt.',prep:'Ich glaube, gegen {n} wurde hier das hier gespielt:',e:'🕶️',n:'Der blinde Gustav',lv:'Kreisklasse',d:'Sieht nur die ganz groben Patzer – und lobt fast alles.',crit:.45,pd:.15,pp:.9,best:false,hints:99,take:true,lob:95,krit:10,
   q:'„Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!“',
   pr:['Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!','Bravo! So spielt ein echter Meister!','Wunderbar gezogen – glaube ich jedenfalls!','Oh, das gefällt mir! Weiter so!','Großartig! Da bekommt der Gegner aber Angst.','Sehr schön! Ich bin ganz begeistert.'],
   cr:['Hoppla – selbst ich sehe, dass da was schiefging!','Oh weh, das war wohl nichts. Sogar mir fällt das auf!','Huch! Da hängt doch etwas … das merke sogar ich.'],
   hi:['Ich glaube, ich würde {best} spielen. Ganz sicher bin ich mir aber nie.'],
   end:['Was für eine tolle Partie! Ich bin stolz auf dich.']},
- {id:'erna',prep:'Gegen {n} hast du hier schon mal gespielt, Kind:',e:'👵',n:'Oma Erna',lv:'Kreisliga',d:'Merkt, wenn eine Figur hängt. Lobt herzlich und oft.',crit:.3,pd:.1,pp:.7,best:false,hints:99,take:true,lob:75,krit:30,
+ {id:'erna',ask:'Na, mein Schatz, was möchtest du wissen?',off:'Ach Kind, ich hör dich gerade nicht – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} hast du hier schon mal gespielt, Kind:',e:'👵',n:'Oma Erna',lv:'Kreisliga',d:'Merkt, wenn eine Figur hängt. Lobt herzlich und oft.',crit:.3,pd:.1,pp:.7,best:false,hints:99,take:true,lob:75,krit:30,
   q:'„Ach Kind, dein Läufer steht ja ganz allein da.“',
   pr:['Fein gemacht, mein Schatz!','Das hast du schön gespielt, Kind.','Siehst du, so geht das! Ich bin stolz auf dich.','Sehr ordentlich – da hätte Opa auch gestaunt.','Gut so! Nimm dir ruhig noch einen Keks.'],
   cr:['Ach Kind, da steht jetzt etwas ganz allein und ungeschützt.','Oje, oje – das kostet dich was. Schau nochmal genau hin.','Na, na, na – das war nicht gut überlegt, mein Schatz.'],
   hi:['Probier doch mal {best}, Kind.'],
   end:['Schön hast du gespielt! Komm bald wieder vorbei.']},
- {id:'theo',prep:'Gegen {n} wurde hier gespielt:',e:'🧑‍🏫',n:'Trainer Theo',lv:'Landesliga',d:'Findet echte Fehler, lobt gute Züge. Sachlich und ausgewogen.',crit:.2,pd:.05,pp:.45,best:false,hints:3,take:true,lob:50,krit:50,
+ {id:'theo',ask:'Was möchtest du wissen?',off:'Ich komme gerade nicht durch – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} wurde hier gespielt:',e:'🧑‍🏫',n:'Trainer Theo',lv:'Landesliga',d:'Findet echte Fehler, lobt gute Züge. Sachlich und ausgewogen.',crit:.2,pd:.05,pp:.45,best:false,hints:3,take:true,lob:50,krit:50,
   q:'„Guter Zug. Aber achte auf die Fesselung auf der e-Linie.“',
   pr:['Guter Zug.','Sauber gespielt – genau so.','Richtig erkannt, das ist der Plan.','Stark. Du hast die Stellung verstanden.','Ja, das passt.'],
   cr:['Das war ein Fehler – dein Vorteil schrumpft deutlich.','Hier hast du etwas übersehen. Schau dir die Drohungen an.','Nicht gut. Der Gegner kann das ausnutzen.'],
   hi:['Schau dir {best} an.'],
   end:['Ordentliche Partie. Schau dir die Fehler in der Analyse an.']},
- {id:'fridolin',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Bemängelt jede Ungenauigkeit. Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
+ {id:'fridolin',ask:'Ja? Eine präzise Frage, bitte.',off:'Bedauerlich: Die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Bemängelt jede Ungenauigkeit. Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
   q:'„Hm. Spielbar. Sf3 wäre allerdings präziser gewesen.“',
   pr:['Hm. Korrekt. Ausnahmsweise.','Akzeptabel. Aber ruh dich nicht darauf aus.','Das war der beste Zug. Ich hätte ihn schneller gefunden.','Na also. Geht doch.'],
   cr:['Hm. Spielbar, aber unpräzise.','Ungenau. Das geht besser.','Das kostet dich Vorteil. Unnötig.','Nein, nein, nein. Das war nicht der Zug.'],
   hi:['Na gut, ein Hinweis: {best}. Mehr gibt es nicht.'],
   end:['Viel Licht, mehr Schatten. Analysiere das gründlich.']},
- {id:'irina',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Prüft jeden Zug auf einen Viertelbauern genau. Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
+ {id:'irina',ask:'Frage.',off:'Keine Verbindung zur KI. Später.',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Prüft jeden Zug auf einen Viertelbauern genau. Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
   q:'„Schwach. Erneut.“',
   pr:['… Respekt.','Gut.','Das war richtig.'],
   cr:['Schwach.','Ungenau.','Falsch.','Das spielt kein Großmeister.'],
   hi:[],
   end:['Du hast noch viel zu lernen. Morgen wieder.']}];
-const CO={id:ls.get('ot-coach','erna'),on:ls.get('ot-coach-on','1')=='1',pre:null,busy:false,wait:false,used:0,arrows:[],stats:null,gen:0,last:null};
+const CO={chat:false,id:ls.get('ot-coach','erna'),on:ls.get('ot-coach-on','1')=='1',pre:null,busy:false,wait:false,used:0,arrows:[],stats:null,gen:0,last:null};
 const coach=()=>COACHES.find(c=>c.id==CO.id)||COACHES[1];
 const coachOn=()=>CO.on&&view=='spiel';
 const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
-function coSay(t,kind,btns){
- const el=$('cobub');if(!coachOn()||!t){el.classList.add('hide');$('cobtns').innerHTML='';return}
- const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;$('coname').textContent=c.n;$('cotext').textContent=t;
+function coSay(t,kind,btns,o){
+ o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&view=='spiel')||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
+ const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
+ $('coqline').textContent=o.q?'Du: '+o.q:'';$('coqline').classList.toggle('hide',!o.q);$('coask').classList.toggle('hide',!o.ask||!SAMPLE);CO.chat=!!o.force;
  $('cobtns').innerHTML=(btns||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-cb="${i}">${esc(b.t)}</button>`).join('');
  $('cobtns').querySelectorAll('[data-cb]').forEach(x=>x.onclick=()=>btns[+x.dataset.cb].f());
 }
@@ -3442,7 +3450,7 @@ function coUi(){
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
  $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').textContent='Tipp'+left;$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
  if(on&&!c.take)$('undo').disabled=true;
- if(!on)$('cobub').classList.add('hide');
+ if(!on&&!CO.chat)$('cobub').classList.add('hide');
 }
 function coPrefetch(){if(!coachOn()||!game||game.game_over()||game.turn()!=side)return;const f=game.fen();if(CO.pre&&CO.pre.fen==f)return;CO.pre={fen:f,p:evalPos(f,400)}}
 const coWin=e=>side=='w'?WC(e):-WC(e);
@@ -3461,7 +3469,7 @@ async function coReview(fb,r){
   CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;
   const btns=[];
   if(a.best)btns.push({t:'Besserer Zug?',f:()=>{CO.arrows=[['b',a.best],['a',u]];coSay(`Besser war ${bestSan}.`,'crit',btns.filter(x=>x.t!='Besserer Zug?'));draw()}});
-  if(SAMPLE)btns.push({t:'Warum?',f:()=>{openTrainer('play');tAsk(`Warum war mein Zug ${de(r.san)} schlecht${bestSan?` und warum ist ${bestSan} besser`:''}?`)}});
+  if(SAMPLE)btns.push({t:'Warum?',f:()=>{coChat(`Warum war mein Zug ${de(r.san)} schlecht${bestSan?` und warum ist ${bestSan} besser`:''}?`)}});
   if(c.take){
    btns.push({t:'Zurücknehmen',f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}});
    btns.push({t:'Weiterspielen',pri:true,f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}});
@@ -3472,9 +3480,29 @@ async function coReview(fb,r){
  if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(coPick(c.pr),'praise');draw();return false}
  coSay('');return false;
 }
+function coBubHTML(t,kind){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p></div></div>`}
+function tRender(){if(TS.mode=='play')coChatRender();else renderTrainer()}
+function coChatRender(){
+ if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
+ const key=tKey(),l=TS.msgs.filter(m=>m.key==key),a=l[l.length-1],u=l.filter(m=>m.role=='user').pop();if(!a)return;
+ coSay(a.content,a.pending?'think':'',[],{force:true,ask:!TS.busy,q:u&&u.content});
+}
+function coChat(q){
+ TS.mode='play';
+ if(!SAMPLE){coSay('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.','',[],{force:true});return}
+ if(q){tAsk(q);return}
+ coSay(coach().ask,'',[],{force:true,ask:true});setTimeout(()=>{try{$('coqin').focus()}catch(e){}},50);
+}
+function coClamp(root){(root||document).querySelectorAll('p.clamp').forEach(p=>{
+ if(!p.offsetParent)return;let b=p.nextElementSibling;if(!(b&&b.classList.contains('comore')))b=null;
+ const open=p.classList.contains('open'),over=open||p.scrollHeight>p.clientHeight+2;
+ if(over&&!b){b=document.createElement('button');b.type='button';b.className='comore';p.after(b);b.onclick=e=>{e.stopPropagation();p.classList.toggle('open');b.textContent=p.classList.contains('open')?'weniger ▴':'mehr ▾'}}
+ if(b){if(!over)b.remove();else{const t=open?'weniger ▴':'mehr ▾';if(b.textContent!=t)b.textContent=t}}})}
+{const mo=new MutationObserver(()=>{cancelAnimationFrame(mo.r);mo.r=requestAnimationFrame(()=>coClamp())});mo.observe(document.body,{childList:true,subtree:true,characterData:true});addEventListener('resize',()=>coClamp())}
+$('cosend').onclick=()=>{const v=$('coqin').value;$('coqin').value='';if(v.trim())coChat(v)};$('coqin').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('cosend').click()}};
 function coPrepHTML(c0,rest,tail){
  if(!CO.on)return`Gegen ${esc(c0.n)} wurde hier gespielt${rest}`+tail;
- const c=coach();return`<div class="cobub" style="margin-left:0"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p>${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p></div></div>`;
+ const c=coach();return`<div class="cobub" style="margin-left:0"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p></div></div>`;
 }
 function coMenu(){const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?`Dein Trainer: ${c.e} ${c.n}`:'Dein Trainer: aus'}}
 function coEnd(){
@@ -4086,18 +4114,18 @@ const MAXQ=3;
 // Fragen zählen je Zug (Stellung): beim Weiterklicken in der Analyse gibt es für den nächsten Zug wieder neue Fragen
 function ctxIdx(){return Z.open?(Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k)):GV.i}
 function ctxKey(){return Z.open&&Z.mode=='puzzle'?'p'+P.k:'a'+ctxIdx()}
-const qLeft=()=>MAXQ-GV.chat.filter(m=>m.role=='user'&&m.key==ctxKey()).length;
+const qLeft=()=>MAXQ-GV.chat.filter(m=>m.role=='user'&&!m.failed&&m.key==ctxKey()).length;
 async function ask(q){
  q=(q||'').trim();if(!q||!SAMPLE||chatAbort)return;if(qLeft()<=0){renderChat();return}
  if(q.length>600)q=q.slice(0,600);
  const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,where=i>0?'nach '+sanNum(GV.fens[i-1],[GV.san[i-1]]):'Startstellung';
  const key=ctxKey();GV.chat.push({role:'user',content:q,shown:q.replace(/^\(Puzzle-Modus:[^)]*\)\s*/,''),where,key});
  const ctx=gContext(),hist=GV.chat.filter(m=>m.key==key).slice(-6);
- const msgs=hist.map((m,k)=>({role:m.role,content:m.role=='user'&&k==hist.length-1?`${SYS}\n\n--- Partie-Kontext ---\n${ctx}\n--- Frage ---\n${m.content}`:(m.role=='assistant'?m.content.slice(0,400):m.content)}));
+ const msgs=hist.map((m,k)=>({role:m.role,content:m.role=='user'&&k==hist.length-1?`${SYS}${coPersona()}\n\n--- Partie-Kontext ---\n${ctx}\n--- Frage ---\n${m.content}`:(m.role=='assistant'?m.content.slice(0,400):m.content)}));
  const ctxChars=msgs.reduce((s,m)=>s+m.content.length,0);
  const ans={role:'assistant',content:'',shown:'Denke nach …',pending:true,where,key};GV.chat.push(ans);renderChat();
  chatAbort=new AbortController();GV.toolCalls=0;GV.toolLog=[];GV.toolFens=[];const t0=performance.now();let timedOut=false;
- const to=setTimeout(()=>{timedOut=true;chatAbort&&chatAbort.abort()},60000);
+ const to=setTimeout(()=>{timedOut=true;chatAbort&&chatAbort.abort()},180000);
  log('Claude',`Frage gesendet · ${ctxChars} Zeichen Kontext · ${hist.length} Nachrichten`);
  try{
   const r=await SAMPLE(msgs,{signal:chatAbort.signal,cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.shown=text;renderChat(true)}});
@@ -4109,26 +4137,27 @@ async function ask(q){
   log('Claude',`Antwort · ${dt} s · ${GV.toolCalls} Tool-Aufrufe · ${v.bad.length} unbestätigte Züge`);
  }catch(e){
   const code=e&&e.code;
-  if(timedOut||code=='aborted'||(e&&e.name=='AbortError')){ans.content=ans.shown=='Denke nach …'?'':ans.shown;ans.shown=(ans.content||'')+(timedOut?'\n(Abgebrochen: keine Antwort innerhalb von 60 s. Die Engine-Bewertung oben gilt weiter.)':'\n(Abgebrochen.)');log('Claude',timedOut?'Zeitüberschreitung (60 s)':'vom Nutzer abgebrochen')}
-  else{GV.chat.pop();GV.chat.pop();log('Claude',`Fehler: ${code||'unbekannt'}`);
-   if(code=='not_granted'){$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
-   else msg(code=='rate_limited'?'Claude ist gerade ausgelastet – bitte gleich nochmal versuchen.':'Claude konnte nicht antworten. Analyse und Üben funktionieren weiter.','bad');}
+  if(timedOut||code=='aborted'||(e&&e.name=='AbortError')){ans.content=ans.shown=='Denke nach …'?'':ans.shown;ans.shown=(ans.content||'')+(timedOut?' (Ich habe zu lange gebraucht – frag gern nochmal.)':' (Abgebrochen.)');log('Claude',timedOut?'Zeitüberschreitung (60 s)':'vom Nutzer abgebrochen')}
+  else{log('Claude',`Fehler: ${code||'unbekannt'}`);
+   if(code=='not_granted'){GV.chat.pop();GV.chat.pop();$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
+   else{ans.failed=true;GV.chat[GV.chat.length-2].failed=true;ans.content='';ans.shown=code=='rate_limited'?'Gerade ist viel los – frag gleich nochmal.':coach().off}}
  }
  clearTimeout(to);ans.pending=false;chatAbort=null;renderChat();
 }
 function renderChat(streaming){
  const el=$('gmsgs');el.innerHTML='';
  const key=ctxKey(),left=qLeft();
- GV.chat.filter(m=>m.key==key).forEach(m=>{const d=document.createElement('div');d.className='cm '+m.role;
-  if(m.role=='user'){const w=document.createElement('small');w.className='where';w.textContent='Stellung '+m.where;d.appendChild(w)}
-  const p=document.createElement('div');p.textContent=m.shown;d.appendChild(p);
+ $('gtitle').textContent=`${coach().e} ${coach().n}`;
+ GV.chat.filter(m=>m.key==key).forEach(m=>{
+  if(m.role=='user'){const u=document.createElement('p');u.className='cqu';u.textContent='Du ('+m.where+'): '+m.shown;el.appendChild(u);return}
+  const w=document.createElement('div');w.innerHTML=coBubHTML(esc(m.shown),m.pending?'think':'');const d=w.firstChild.querySelector('.cotx');
   if(m.check&&m.check.bad.length){const w=document.createElement('div');w.className='warn';w.textContent='⚠ Nicht bestätigt: '+m.check.bad.join(', ')+' – diese Züge sind in den betrachteten Stellungen nicht legal oder nicht eindeutig. Im Zweifel gilt Stockfish.';d.appendChild(w)}
   if(m.meta){const det=document.createElement('details');det.className='tr';const s=document.createElement('summary');s.textContent=m.meta;det.appendChild(s);(m.trace||[]).forEach(x=>{const l=document.createElement('div');l.textContent=x;det.appendChild(l)});d.appendChild(det)}
-  el.appendChild(d)});
+  el.appendChild(w.firstChild)});
  $('gsend').textContent=chatAbort?'Stopp':'Fragen';
  const lock=left<=0&&!chatAbort;
  if($('gleft'))$('gleft').textContent=left>0?`${left}/${MAXQ} Fragen übrig`:'Limit erreicht';$('gquick').classList.toggle('hide',lock);$('gq').disabled=lock;$('gq').placeholder=lock?'Limit erreicht – weiter zur nächsten Stellung':'Deine Frage …';document.querySelectorAll('#gquick button').forEach(b=>b.disabled=lock||!!chatAbort);$('gsend').disabled=lock;
- if(!el.children.length){const h=document.createElement('div');h.className='hint';h.textContent='Frag mich etwas zu dieser Stellung – ich antworte kurz.';el.appendChild(h)}
+ if(!el.children.length){const h=document.createElement('div');h.className='hint';h.innerHTML=coBubHTML(esc(coach().ask));el.appendChild(h.firstChild)}
  if(!streaming)el.scrollTop=el.scrollHeight;
 }
 
