@@ -297,7 +297,8 @@ body.modal-on{overflow:hidden}
 .tview{padding:4px 0 24px;grid-column:1/-1}.tvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}@media(max-width:820px){.tvgrid{grid-template-columns:1fr}}
 .tvnetw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}#tvnet{width:100%;height:auto;display:block}
 #tvnet text{fill:var(--ink);font:600 12px system-ui,sans-serif}#tvnet text.v{fill:var(--mute);font-weight:500;font-size:11px}#tvnet text.lo{fill:var(--mute)}#tvnet .g{fill:none;stroke:var(--line)}#tvnet .ax{cursor:pointer}
-#tvnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:2}#tvnet .pt{fill:var(--ok)}#tvnet .pt.lo{fill:var(--card);stroke:var(--mute);stroke-dasharray:2 2}
+#tvnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:2}#tvnet .pt{fill:var(--ok)}#tvnet tspan.up{fill:var(--ok)}#tvnet tspan.dn{fill:var(--bad)}.tvkpi{font-size:13px;color:var(--mute);margin-bottom:8px}#tvf button{font-size:13px;padding-left:4px;padding-right:4px}
+#tvnet .pt.lo{fill:var(--card);stroke:var(--mute);stroke-dasharray:2 2}
 #tvf{margin-bottom:10px}.tvrc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:12px}.tvrr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
 .tvsrc{font-size:12px;color:var(--mute);width:72px}.tvch{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);border-radius:10px;padding:4px 9px}.tvch small{color:var(--mute);font-size:12px}.tvch b{font-size:15px}.tvch i{font-style:normal;font-size:11px}.tvch i.up{color:var(--ok)}.tvch i.dn{color:var(--bad)}
 .tvleg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;margin-top:6px}.tvleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}.tvleg small{margin-left:auto;color:var(--mute)}
@@ -389,7 +390,7 @@ body.modal-on{overflow:hidden}
  <div id="tvsync"></div>
  <div class="tvgrid">
   <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p></div>
-  <div><div class="seg sub" id="tvf"><button data-i18n="sub.openings" data-f="open">Eröffnungen</button><button data-i18n="sub.tactics" data-f="tac">Taktik</button><button data-i18n="sub.endgames" data-f="end">Endspiele</button><button data-i18n="tv.f.games" data-f="games">Partien</button></div><div id="tvlist"></div></div>
+  <div><div class="seg sub" id="tvf"><button data-i18n="tv.net.open" data-f="open">Eröffnung</button><button data-i18n="tv.net.mid" data-f="mid">Mittelspiel</button><button data-i18n="tv.net.end" data-f="end">Endspiel</button><button data-i18n="tv.net.tac" data-f="tac">Taktik</button><button data-i18n="tv.net.safe" data-f="safe">Sicherheit</button></div><div id="tvlist"></div></div>
  </div>
 </div>
 <div id="gmain" class="gmain hide">
@@ -1703,9 +1704,9 @@ async function tvRatings(force){
  TV.rt=o;ls.set('ot-tvr',JSON.stringify(o));
 }
 function tvRateHTML(){
- const o=TV.rt;if(!o||(!o.li&&!o.cc))return'';
+ const o=TV.rt,K=TV.sk&&TV.sk.kpi,kp=K?`<div class="tvrr tvkpi">${T('tv.kpi',K)}</div>`:'';if(!o||(!o.li&&!o.cc))return kp?`<div class="tvrc">${kp}</div>`:'';
  const chip=(l,x)=>x?`<span class="tvch"><small>${l}</small><b>${x.r}</b>${x.prog?`<i class="${x.prog>0?'up':'dn'}">${x.prog>0?'▲':'▼'}${Math.abs(x.prog)}</i>`:''}</span>`:'';
- let h='<div class="tvrc">';
+ let h='<div class="tvrc">'+kp;
  if(o.li)h+=`<div class="tvrr"><span class="tvsrc">Lichess</span>${chip(T('tv.r.rapid'),o.li.rapid)}${chip(T('tv.r.blitz'),o.li.blitz)}${chip(T('tv.r.classical'),o.li.classical)}${chip(T('tv.r.puzzle'),o.li.puzzle)}</div>`;
  if(o.cc)h+=`<div class="tvrr"><span class="tvsrc">Chess.com</span>${chip(T('tv.r.rapid'),o.cc.rapid)}${chip(T('tv.r.blitz'),o.cc.blitz)}${chip(T('tv.r.ccpuzzle'),o.cc.puzzle)}</div>`;
  const H=o.li&&o.li.hist;if(H&&H.length){const now=Date.now(),from=now-92*864e5,col={Rapid:'var(--ok)',Blitz:'#3a7dd6',Classical:'#8e6cc9',Puzzles:'#e07b39'},nm={Rapid:T('tv.r.rapid'),Blitz:T('tv.r.blitz'),Classical:T('tv.r.classical'),Puzzles:T('tv.r.puzzle')};
@@ -1776,66 +1777,83 @@ function tvSync(){
 
 const tvAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,tvMix=a=>tvAvg(a.filter(x=>x!=null)),tvCl=v=>v==null?null:Math.max(0,Math.min(10,v));
 function tvScore(g){if(!g.my_color||!g.result||g.result=='*')return null;return g.result=='1/2-1/2'?.5:(g.result=='1-0')==(g.my_color=='w')?1:0}
+/* Ein Maßstab für alle Achsen: gewichtete Fehler je eigenem Zug, 5 ≈ Vereinsspieler um 1500 (Schätzung) */
+const TVREF={ph:.08,tac:.01,safe:.015},TVK=['open','mid','end','tac','safe'];
+const tvSc=(rate,ref)=>rate==null?null:10*Math.pow(2,-rate/ref);
+function tvWin(per){
+ const ph=k=>{const a=per.filter(s=>s.ph&&s.ph[k]&&s.ph[k][3]).map(s=>s.ph[k]);if(!a.length)return null;const n=a.reduce((x,p)=>x+p[3],0);
+  return{n,g:a.length,b:a.reduce((x,p)=>x+p[0],0),m:a.reduce((x,p)=>x+p[1],0),i:a.reduce((x,p)=>x+p[2],0),r:a.reduce((x,p)=>x+p[0]+.5*p[1]+.2*p[2],0)/n}};
+ const mv=per.filter(s=>s.mot&&s.ph),mot={hang:0,mate:0,mated:0,other:0};mv.forEach(s=>{for(const k in mot)mot[k]+=s.mot[k]||0});
+ const moves=mv.reduce((x,s)=>x+['o','m','e'].reduce((y,k)=>y+(s.ph[k]?s.ph[k][3]:0),0),0);
+ const tot=['o','m','e'].map(ph).filter(Boolean),tn=tot.reduce((x,p)=>x+p.n,0);
+ return{o:ph('o'),m:ph('m'),e:ph('e'),mot,motG:mv.length,moves,rate:tn?tot.reduce((x,p)=>x+p.r*p.n,0)/tn:null,g:per.length};
+}
 function tvSkills(){
- const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,lm=lmGet(),Rg=egRes(),sk={};
- const err=s=>(s.blun||0)+(s.mmate||0)+.5*(s.mist||0)+.2*(s.inacc||0);
- const ph=k=>{const a=per.filter(s=>s.ph&&s.ph[k]&&s.ph[k][3]).map(s=>s.ph[k]);if(!a.length)return null;const e=a.reduce((x,p)=>x+p[0]+.5*p[1]+.2*p[2],0),n=a.reduce((x,p)=>x+p[3],0);return{v:10*Math.exp(-(e/n)*6),n:a.length,rate:e/n}};
- const po=ph('o'),pm=ph('m'),pe=ph('e'),ac=per.filter(s=>s.acc!=null).map(s=>s.acc);
- const tried=REP.filter(r=>lm[r.line.name]),clean=tried.filter(r=>lm[r.line.name].clean);
- const egd=ENDG.filter(e=>Rg[e.id]);
- sk.open={l:T('tv.net.open'),v:tvCl(tvMix([po&&po.v,tried.length?10*(clean.length+.4*(tried.length-clean.length))/REP.length:null])),n:(po?po.n:0)+tried.length};
- sk.mid={l:T('tv.net.mid'),v:tvCl(pm&&pm.v),n:pm?pm.n:0};
- sk.end={l:T('tv.net.end'),v:tvCl(tvMix([pe&&pe.v,egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null])),n:(pe?pe.n:0)+egd.length};
- {const rs=[];if(Tc&&Tc.n)rs.push([Tc.rating,Tc.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);sk.tac={l:T('tv.net.tac'),v:tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-400)/150):null,n:tn}}
- sk.acc={l:T('tv.net.acc'),v:tvCl(ac.length>=3?tvAvg(ac)/10:per.length?10*Math.exp(-tvAvg(per.map(err))/5):null),n:per.length};
- const sc=all.map(tvScore).filter(x=>x!=null);sk.res={l:T('tv.net.res'),v:sc.length?10*tvAvg(sc.slice(0,20)):null,n:sc.length};
- const e1=per.slice(0,10).map(err),e2=per.slice(10,20).map(err);sk._trend=e1.length>=5&&e2.length>=5?tvAvg(e2)-tvAvg(e1):null;
+ const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,lm=lmGet(),Rg=egRes();
+ const W=tvWin(per.slice(0,30)),P=per.length>=40?tvWin(per.slice(30,60)):null;
+ const tried=REP.filter(r=>lm[r.line.name]),clean=tried.filter(r=>lm[r.line.name].clean),egd=ENDG.filter(e=>Rg[e.id]);
+ const drill=tried.length?10*(clean.length+.4*(tried.length-clean.length))/REP.length:null,egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
+ const pz=(()=>{const rs=[];if(Tc&&Tc.n)rs.push([Tc.rating,Tc.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);return tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-500)/200):null})();
+ const calc=w=>{const mg=w.motG>=3&&w.moves;return{
+  open:tvCl(tvMix([w.o&&tvSc(w.o.r,TVREF.ph),drill])),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
+  tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}};
+ const cur=calc(W),pre=P?calc(P):null,sk={W,P,pz};
+ const n={open:(W.o?W.o.g:0)+tried.length,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
+ TVK.forEach(k=>{sk[k]={l:T('tv.net.'+k),v:cur[k],n:n[k],d:pre&&cur[k]!=null&&pre[k]!=null?cur[k]-pre[k]:null}});
+ sk._trend=P&&W.rate!=null&&P.rate?(P.rate-W.rate)/P.rate*4:null;
+ const ac=per.slice(0,30).filter(s=>s.acc!=null).map(s=>s.acc),sc=all.map(tvScore).filter(x=>x!=null).slice(0,30);
+ sk.kpi=ac.length>=3||sc.length?{n:Math.max(ac.length,sc.length),a:ac.length?Math.round(tvAvg(ac)):'–',p:sc.length?Math.round(tvAvg(sc)*100):'–'}:null;
  return sk;
 }
-const TVK=['open','mid','end','tac','acc','res'];
 function tvNet(sk){
- const R0=105,pt=(i,r)=>{const a=(-90+60*i)*Math.PI/180;return[Math.cos(a)*r,Math.sin(a)*r]},f=x=>x.toFixed(1);
+ const N=TVK.length,R0=105,pt=(i,r)=>{const a=(-90+360/N*i)*Math.PI/180;return[Math.cos(a)*r,Math.sin(a)*r]},f=x=>x.toFixed(1);
  let h='';[2,4,6,8,10].forEach(l=>{h+=`<polygon class="g" points="${TVK.map((k,i)=>pt(i,R0*l/10).map(f).join(',')).join(' ')}"/>`});
  TVK.forEach((k,i)=>{const[x,y]=pt(i,R0);h+=`<line class="g" x1="0" y1="0" x2="${f(x)}" y2="${f(y)}"/>`});
  h+=`<polygon class="poly" points="${TVK.map((k,i)=>pt(i,R0*(sk[k].v||0)/10).map(f).join(',')).join(' ')}"/>`;
  TVK.forEach((k,i)=>{const s=sk[k],lo=s.v==null||s.n<3,[x,y]=pt(i,R0*(s.v||0)/10),[lx,ly]=pt(i,R0+26),anc=Math.abs(lx)<5?'middle':lx>0?'start':'end';
+  const dl=s.d!=null&&Math.abs(s.d)>=.1?` <tspan class="${s.d>0?'up':'dn'}">${s.d>0?'▲':'▼'}${NF(Math.abs(s.d))}</tspan>`:'';
   h+=`<circle class="pt${lo?' lo':''}" cx="${f(x)}" cy="${f(y)}" r="4"/>`;
-  h+=`<g class="ax" data-ax="${k}"><text x="${f(lx)}" y="${f(ly-2)}" text-anchor="${anc}" class="${lo?'lo':''}">${s.l}</text><text class="v" x="${f(lx)}" y="${f(ly+12)}" text-anchor="${anc}">${s.v==null?T('tv.open'):NF(s.v)+' / 10'+(lo?' ?':'')}</text></g>`});
+  h+=`<g class="ax" data-ax="${k}"><text x="${f(lx)}" y="${f(ly-2)}" text-anchor="${anc}" class="${lo?'lo':''}">${s.l}</text><text class="v" x="${f(lx)}" y="${f(ly+12)}" text-anchor="${anc}">${s.v==null?T('tv.open'):NF(s.v)+' / 10'+(lo?' ?':'')}${dl}</text></g>`});
  $('tvnet').innerHTML=h;
- $('tvnet').querySelectorAll('[data-ax]').forEach(g=>g.onclick=()=>{const m={open:'open',tac:'tac',end:'end'};tvFilter(m[g.dataset.ax]||'games')});
+ $('tvnet').querySelectorAll('[data-ax]').forEach(g=>g.onclick=()=>tvFilter(g.dataset.ax));
  $('tvnote').textContent=T('tv.note');
 }
-/* Welches Taktik-Thema passt? 1. schwächstes Thema der App-Aufgaben, 2. häufigste Fehlerart in deinen Partien, 3. nach Wertung */
-function tvTacPlan(th){
- if(th)return{theme:th[0],why:T('tv.mot.app',{t:`<strong>${esc(tvTheme(th[0],th[1]))}</strong>`,ok:th[1].ok,n:th[1].n})};
- const D=TV.data||{},m={hang:0,mate:0,mated:0,other:0};let games=0;
- (D.games||[]).forEach(g=>{const x=g.summary&&g.summary.mot;if(!x)return;games++;for(const k in m)m[k]+=x[k]||0});
+/* Welches Thema üben? Taktik: eigene Chancen; Sicherheit: eigene Figuren und Drohungen */
+function tvTacPlan(th,which){
+ const sk=TV.sk||tvSkills(),m=(sk.W&&sk.W.mot)||{hang:0,mate:0,mated:0,other:0},games=sk.W?sk.W.motG:0,D=TV.data||{};
  const r=(TV.rt&&TV.rt.li&&TV.rt.li.puzzle&&TV.rt.li.puzzle.r)||(D.tac&&D.tac.n?D.tac.rating:0)||1000;
- const top=Object.keys(m).sort((a,b)=>m[b]-m[a])[0];
- if(games>=3&&m[top]>=2){const map={hang:'hangingPiece',mate:r<1200?'mateIn1':'mateIn2',mated:'defensiveMove',other:'fork'};return{theme:map[top],why:T('tv.mot.'+top,{n:m[top]})}}
+ if(which=='safe'){
+  if(games>=3&&m.hang+m.mated>=2)return m.hang>=m.mated?{theme:'hangingPiece',why:T('tv.mot.hang',{n:m.hang})}:{theme:'defensiveMove',why:T('tv.mot.mated',{n:m.mated})};
+  return{theme:'hangingPiece',why:T('tv.mot.default',{r})}}
+ if(th)return{theme:th[0],why:T('tv.mot.app',{t:`<strong>${esc(tvTheme(th[0],th[1]))}</strong>`,ok:th[1].ok,n:th[1].n})};
+ if(games>=3&&m.mate>=2&&m.mate>=m.other/2)return{theme:r<1200?'mateIn1':'mateIn2',why:T('tv.mot.mate',{n:m.mate})};
+ if(games>=3&&m.other>=2)return{theme:'fork',why:T('tv.mot.other',{n:m.other})};
  return{theme:r<1300?'hangingPiece':r<1700?'fork':'discoveredAttack',why:T('tv.mot.default',{r})};
 }
 function tvTheme(k,o){const t=T('theme.'+k);return t=='theme.'+k?(o&&o.name)||k:t}
 function tvRow(name,meta,v,go){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';return`<div class="tvr${go?' go':''}"${go?` data-go="${esc(go)}"`:''}><div><b>${esc(name)}</b><small>${meta}</small></div><div class="tvb"><i class="${c}" style="width:${w}%"></i></div><span>${v==null?'–':NF(v)}</span></div>`}
 function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
 function tvList(){
- const D=TV.data||{},all=D.games||[],Tc=D.tac,f=TV.f;let h='';
+ const D=TV.data||{},all=D.games||[],Tc=D.tac,f=TVK.includes(TV.f)?TV.f:'open',sk=TV.sk||tvSkills(),W=sk.W,P=sk.P;let h='';
  $('tvf').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==f));
- if(f=='open'){const lm=lmGet();h+=`<p class="tvh">${T('tv.l.rep')}</p>`+REP.map(r=>{const e=lm[r.line.name];return tvRow(r.line.name,`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${e?T('tv.l.practised',{n:e.n})+(e.clean?' · '+T('tv.l.clean'):''):T('tv.l.notyet')}`,e?(e.clean?10:5):null,'rep')}).join('');
-  const by={};all.forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
+ const win=`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`;
+ const phRow=k=>{const w=W[k],p=P&&P[k];if(!w)return'';const v=tvSc(w.r,TVREF.ph),pv=p?tvSc(p.r,TVREF.ph):null;
+  return tvRow(T('tv.l.phase'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:NF(pv)}):''),v,'games')};
+ const motRow=(k,ref)=>{if(!W.motG)return'';const c=W.mot[k],r=W.moves?c/W.moves:0;return tvRow(T('tv.l.mot.'+k),T('tv.l.motmeta',{n:c,r:NF(r*10)}),tvSc(r,ref),null)};
+ if(f=='open'){const lm=lmGet();h+=win+phRow('o');
+  h+=`<p class="tvh">${T('tv.l.rep')}</p>`+REP.map(r=>{const e=lm[r.line.name];return tvRow(r.line.name,`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${e?T('tv.l.practised',{n:e.n})+(e.clean?' · '+T('tv.l.clean'):''):T('tv.l.notyet')}`,e?(e.clean?10:5):null,'rep')}).join('');
+  const by={};all.slice(0,60).forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
   const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
-  h+=`<p class="tvh">${T('tv.l.ingames')}</p>`+(top.length?top.map(([k,o])=>tvRow(k,T('tv.l.gamestat',{n:o.n,p:Math.round(o.s/o.n*100)})+(o.en?' · '+T('tv.l.err10',{e:NF(o.e/o.en*10)}):''),10*o.s/o.n,null)).join(''):`<p class="hint">${T('tv.l.noop')}</p>`)}
- else if(f=='tac'){const th=Object.entries((Tc&&Tc.themes)||{}).sort((a,b)=>b[1].n-a[1].n);
-  h+=`<p class="tvh">${T('tv.l.tachead',{r:Tc?Tc.rating:'–',n:Tc?Tc.n:0})}</p>`+(th.length?th.map(([k,o])=>tvRow(tvTheme(k,o),T('tv.l.solved',{ok:o.ok,n:o.n}),o.n?10*o.ok/o.n:null,'tac:'+k)).join(''):`<p class="hint">${T('tv.l.notac')}</p>`)}
- else if(f=='end'){const Rg=egRes();h+=`<p class="tvh">${T('tv.l.endhead')}</p>`+ENDG.map(e=>{const r=Rg[e.id];return tvRow(e.t,r?(r.help?T('tv.l.donehelp'):T('tv.l.done')):T('tv.l.notdone'),r?(r.help?6:10):null,'end')}).join('')}
- else{const per=all.filter(g=>g.summary).map(g=>g.summary),n=per.length,av=k=>n?per.reduce((x,s)=>x+(s[k]||0),0)/n:0;
-  h+=`<p class="tvh">${T('tv.l.anhead',{n})}</p>`;
-  const L={o:T('tv.l.ph.o'),m:T('tv.net.mid'),e:T('tv.net.end')};
-  ['o','m','e'].forEach(k=>{const a=per.filter(s=>s.ph&&s.ph[k]&&s.ph[k][3]).map(s=>s.ph[k]);if(!a.length)return;const e=a.reduce((x,p)=>x+p[0]+.5*p[1]+.2*p[2],0),m=a.reduce((x,p)=>x+p[3],0),bl=a.reduce((x,p)=>x+p[0],0);h+=tvRow(L[k],T('tv.l.blun10',{b:NF(bl/m*10),m}),10*Math.exp(-(e/m)*6),'games')});
-  if(n)h+=tvRow(T('tv.l.pergame'),T('tv.l.pergamemeta',{b:NF(av('blun')),m:NF(av('mist')),i:NF(av('inacc')),x:NF(av('mmate'))}),10*Math.exp(-tvAvg(per.map(s=>(s.blun||0)+(s.mmate||0)+.5*(s.mist||0)+.2*(s.inacc||0)))/5),'games');
-  const sc=all.map(tvScore).filter(x=>x!=null);if(sc.length)h+=tvRow(T('tv.net.res'),T('tv.l.resmeta',{n:Math.min(20,sc.length),p:Math.round(tvAvg(sc.slice(0,20))*100)}),10*tvAvg(sc.slice(0,20)),null);
-  if(!n)h+=`<p class="hint">${T('tv.l.nogames')}</p>`;
-  else if(!per.some(s=>s.ph))h+=`<p class="hint">${T('tv.l.nophase')}</p>`}
+  h+=`<p class="tvh">${T('tv.l.ingames')}</p>`+(top.length?top.map(([k,o])=>tvRow(k,T('tv.l.gamestat',{n:o.n,p:Math.round(o.s/o.n*100)})+(o.en?' · '+T('tv.l.err10',{e:NF(o.e/o.en*10)}):''),o.en?tvSc(o.e/o.en,TVREF.ph):null,null)).join(''):`<p class="hint">${T('tv.l.noop')}</p>`)}
+ else if(f=='mid'){h+=win+(phRow('m')||`<p class="hint">${T('tv.l.nogames')}</p>`)}
+ else if(f=='end'){const Rg=egRes();h+=win+phRow('e');h+=`<p class="tvh">${T('tv.l.endhead')}</p>`+ENDG.map(e=>{const r=Rg[e.id];return tvRow(e.t,r?(r.help?T('tv.l.donehelp'):T('tv.l.done')):T('tv.l.notdone'),r?(r.help?6:10):null,'end')}).join('')}
+ else if(f=='tac'){h+=win+(W.motG?motRow('mate',TVREF.tac/2)+motRow('other',TVREF.tac/2):`<p class="hint">${T('tv.l.nomot')}</p>`);
+  h+=`<p class="tvh">${T('tv.l.puzrate')}</p>`;const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;
+  if(lp)h+=tvRow('Lichess',T('tv.l.puzmeta',{src:'Lichess',r:lp.r,n:lp.n}),tvCl((lp.r-500)/200),'tac');
+  if(Tc&&Tc.n)h+=tvRow(T('tab.learn')+' → '+T('sub.tactics'),T('tv.l.puzmeta',{src:'App',r:Tc.rating,n:Tc.n}),tvCl((Tc.rating-500)/200),'tac');
+  const th=Object.entries((Tc&&Tc.themes)||{}).sort((a,b)=>b[1].n-a[1].n);
+  h+=`<p class="tvh">${T('tv.l.themes')}</p>`+(th.length?th.map(([k,o])=>tvRow(tvTheme(k,o),T('tv.l.solved',{ok:o.ok,n:o.n}),o.n?10*o.ok/o.n:null,'tac:'+k)).join(''):`<p class="hint">${T('tv.l.notac')}</p>`)}
+ else{h+=win+(W.motG?motRow('hang',TVREF.safe/2)+motRow('mated',TVREF.safe/2)+`<p class="hint">${T('tv.l.safetip')}</p>`:`<p class="hint">${T('tv.l.nomot')}</p>`)}
  $('tvlist').innerHTML=h;
  $('tvlist').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tvGo(b.dataset.go));
 }
@@ -1858,9 +1876,9 @@ function tvRender(){
   t+=T('tv.best',{a:`<strong>${sk[best].l}</strong>`,av:NF(sk[best].v),b:`<strong>${sk[weak].l}</strong>`,bv:NF(sk[weak].v)});
   if(sk._trend!=null)t+=sk._trend>.4?' '+T('tv.trend.up'):sk._trend<-.4?' '+T('tv.trend.down'):'';
   const Tc=D.tac,th=Object.entries((Tc&&Tc.themes)||{}).filter(([k,o])=>o.n>=3).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
-  const tp=tvTacPlan(th);
-  const rec={open:['open',T('tv.rec.open')],mid:['games',T('tv.rec.games')],acc:['games',T('tv.rec.games')],end:['end',T('tv.rec.end')],res:['spiel',T('tv.rec.spiel')],tac:['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})]}[weak];
-  if(weak=='tac')t+=' '+tp.why;
+  const tp=(weak=='tac'||weak=='safe')?tvTacPlan(weak=='tac'?th:null,weak):null;
+  const rec={open:['open',T('tv.rec.open')],mid:['games',T('tv.rec.games')],end:['end',T('tv.rec.end')],tac:tp&&['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})],safe:tp&&['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})]}[weak];
+  if(tp)t+=' '+tp.why;
   t+=' '+T('tv.suggest');btn=[[rec[0],rec[1],1]]}
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
