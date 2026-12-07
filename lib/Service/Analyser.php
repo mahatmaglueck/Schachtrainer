@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Service;
 
 use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IAppConfig;
 use OCP\IDBConnection;
 use Psr\Log\LoggerInterface;
 
@@ -13,12 +14,59 @@ use Psr\Log\LoggerInterface;
  * und speichert das Ergebnis als Zusammenfassung – gebraucht vom Trainer-Reiter.
  */
 class Analyser {
-	public const MOVETIME = 120;
-
 	public function __construct(
 		private IDBConnection $db,
 		private LoggerInterface $logger,
+		private IAppConfig $config,
+		private Engine $engine,
 	) {
+	}
+
+	public function sfPath(): string {
+		return $this->config->getValueString('schachtrainer', 'sf_path', '');
+	}
+
+	public function movetime(): int {
+		return max(50, min(1000, $this->config->getValueInt('schachtrainer', 'analysis_ms', 120)));
+	}
+
+	public function budget(): int {
+		return max(30, min(280, $this->config->getValueInt('schachtrainer', 'analysis_budget', 240)));
+	}
+
+	/** off = abgeschaltet, local = Stockfish auf diesem Server, engine = Schachtrainer Engine, none = nichts da */
+	public function backend(): string {
+		if ($this->config->getValueString('schachtrainer', 'analysis', 'on') !== 'on') {
+			return 'off';
+		}
+		if (Stockfish::available($this->sfPath())) {
+			return 'local';
+		}
+		return $this->engine->configured() ? 'engine' : 'none';
+	}
+
+	/** Nur bekannte Zahlenfelder einer Partie-Zusammenfassung übernehmen. */
+	public static function clean($s): ?array {
+		if (!is_array($s)) {
+			return null;
+		}
+		$o = [];
+		foreach (['blun', 'mist', 'inacc', 'mmate', 'acc', 'acpl', 'pz', 'ok', 'retry', 'fail', 'book'] as $k) {
+			if (isset($s[$k]) && is_numeric($s[$k])) {
+				$o[$k] = max(0, min(10000, (int)$s[$k]));
+			}
+		}
+		if (isset($s['ph']) && is_array($s['ph'])) {
+			foreach (['o', 'm', 'e'] as $k) {
+				if (isset($s['ph'][$k]) && is_array($s['ph'][$k]) && count($s['ph'][$k]) === 4) {
+					$o['ph'][$k] = array_map(fn ($x) => max(0, min(1000, (int)$x)), array_values($s['ph'][$k]));
+				}
+			}
+		}
+		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
+			$o['src'] = $s['src'];
+		}
+		return isset($o['blun']) ? $o : null;
 	}
 
 	/** Gewinnchance −1 … 1 aus Sicht von Weiß (wie im Browser). */
@@ -46,7 +94,7 @@ class Analyser {
 		}
 		$ev = [];
 		for ($i = 0; $i <= $n; $i++) {
-			$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), self::MOVETIME);
+			$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), $this->movetime());
 		}
 		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
 		$s = ['blun' => 0, 'mist' => 0, 'inacc' => 0, 'mmate' => 0];
@@ -114,8 +162,9 @@ class Analyser {
 	 * @return array{done:int,error:?string}
 	 */
 	public function step(string $uid, int $max, float $seconds): array {
-		if (!Stockfish::available()) {
-			return ['done' => 0, 'error' => 'nosf'];
+		$be = $this->backend();
+		if ($be === 'off' || $be === 'none') {
+			return ['done' => 0, 'error' => $be === 'off' ? 'off' : 'nosf'];
 		}
 		$end = microtime(true) + $seconds;
 		$qb = $this->openQuery();
@@ -125,9 +174,12 @@ class Analyser {
 		if (!$rows) {
 			return ['done' => 0, 'error' => null];
 		}
-		$sf = new Stockfish();
-		if (!$sf->open()) {
-			return ['done' => 0, 'error' => 'nosf'];
+		$sf = null;
+		if ($be === 'local') {
+			$sf = new Stockfish($this->sfPath());
+			if (!$sf->open()) {
+				return ['done' => 0, 'error' => 'nosf'];
+			}
 		}
 		$done = 0;
 		try {
@@ -135,8 +187,17 @@ class Analyser {
 				if (microtime(true) >= $end) {
 					break;
 				}
-				$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
-				$sum = $this->analyseGame($sf, $uci, (string)$r['my_color']) ?? ['err' => 1];
+				if ($sf !== null) {
+					$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
+					$sum = $this->analyseGame($sf, $uci, (string)$r['my_color']) ?? ['err' => 1];
+				} else {
+					[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => trim((string)$r['uci']), 'color' => (string)$r['my_color'], 'ms' => $this->movetime()], 150);
+					if ($code === 422 || $code === 400) {
+						$sum = ['err' => 1];
+					} elseif ($code !== 200 || ($sum = self::clean($j)) === null) {
+						return ['done' => $done, 'error' => 'engine'];
+					}
+				}
 				$u = $this->db->getQueryBuilder();
 				$u->update('st_games')->set('summary', $u->createNamedParameter(json_encode($sum)))
 					->where($u->expr()->eq('id', $u->createNamedParameter((int)$r['id'], IQueryBuilder::PARAM_INT)))
@@ -147,7 +208,7 @@ class Analyser {
 		} catch (\Throwable $e) {
 			$this->logger->warning('Schachtrainer: Auswertung fehlgeschlagen: ' . $e->getMessage(), ['app' => 'schachtrainer']);
 		} finally {
-			$sf->close();
+			$sf?->close();
 		}
 		return ['done' => $done, 'error' => null];
 	}

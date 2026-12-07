@@ -13,6 +13,8 @@
 
 **External services:** your browser contacts Lichess (lichess.org) and Chess.com (api.chess.com) only when you import games.
 
+**Background analysis** of your games: install Stockfish on the server (`apt install stockfish`) or use the Schachtrainer Engine; otherwise games are analysed in the browser.
+
 Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAPI, on this or another server) for human-like opponents (Maia) and opponents built from real players.
 
 The interface is German.

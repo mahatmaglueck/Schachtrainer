@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\Service\Analyser;
-use OCA\Schachtrainer\Service\Stockfish;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
 
@@ -20,16 +19,19 @@ class AnalyseGames extends TimedJob {
 	}
 
 	protected function run($argument): void {
-		if (!Stockfish::available()) {
+		if (in_array($this->analyser->backend(), ['off', 'none'], true)) {
 			return;
 		}
-		$end = microtime(true) + 240;
+		$end = microtime(true) + $this->analyser->budget();
 		foreach ($this->analyser->usersWithWork() as $uid) {
 			$left = $end - microtime(true);
 			if ($left < 10) {
 				break;
 			}
-			$this->analyser->step((string)$uid, 100, $left);
+			$r = $this->analyser->step((string)$uid, 100, $left);
+			if ($r['error'] === 'engine') {
+				break;
+			}
 		}
 	}
 }

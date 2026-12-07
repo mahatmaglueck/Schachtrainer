@@ -7,7 +7,6 @@ namespace OCA\Schachtrainer\Controller;
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Analyser;
 use OCA\Schachtrainer\Service\Engine;
-use OCA\Schachtrainer\Service\Stockfish;
 use OCA\Schachtrainer\Service\Puzzles;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -143,28 +142,8 @@ class ApiController extends Controller {
 	}
 
 	/** Speichert einen vom Browser geprüften Datensatz. @return array{0:?int,1:string} [id, 'new'|'dup'|'bad'|'full'] */
-	/** Nur bekannte Zahlenfelder einer Partie-Zusammenfassung übernehmen */
 	private function cleanSummary($s): ?array {
-		if (!is_array($s)) {
-			return null;
-		}
-		$o = [];
-		foreach (['blun', 'mist', 'inacc', 'mmate', 'acc', 'acpl', 'pz', 'ok', 'retry', 'fail', 'book'] as $k) {
-			if (isset($s[$k]) && is_numeric($s[$k])) {
-				$o[$k] = max(0, min(10000, (int)$s[$k]));
-			}
-		}
-		if (isset($s['ph']) && is_array($s['ph'])) {
-			foreach (['o', 'm', 'e'] as $k) {
-				if (isset($s['ph'][$k]) && is_array($s['ph'][$k]) && count($s['ph'][$k]) === 4) {
-					$o['ph'][$k] = array_map(fn ($x) => max(0, min(1000, (int)$x)), array_values($s['ph'][$k]));
-				}
-			}
-		}
-		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
-			$o['src'] = $s['src'];
-		}
-		return isset($o['blun']) ? $o : null;
+		return Analyser::clean($s);
 	}
 
 	private function storeRecord(array $r): array {
@@ -680,7 +659,8 @@ class ApiController extends Controller {
 			return (int)$qb->executeQuery()->fetchOne();
 		};
 		$srv = [
-			'sf' => Stockfish::available(),
+			'backend' => $this->analyser->backend(),
+			'sf' => in_array($this->analyser->backend(), ['local', 'engine'], true),
 			'open' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('summary'))->andWhere($q->expr()->isNotNull('my_color'))),
 			'needUci' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('summary'))->andWhere($q->expr()->isNotNull('my_color'))->andWhere($q->expr()->isNull('uci'))),
 			'noColor' => $cnt(fn ($q) => $q->andWhere($q->expr()->isNull('my_color'))),
@@ -755,8 +735,11 @@ class ApiController extends Controller {
 	#[FrontpageRoute(verb: 'POST', url: '/api/analyse/step')]
 	public function analyseStep(): JSONResponse {
 		$r = $this->analyser->step($this->uid, 1, 50);
-		if ($r['error'] === 'nosf') {
-			return $this->err(503, 'Auf dem Server ist kein Stockfish installiert.');
+		if ($r['error'] === 'nosf' || $r['error'] === 'off') {
+			return $this->err(503, $r['error'] === 'off' ? 'Die Auswertung auf dem Server ist abgeschaltet.' : 'Auf dem Server ist kein Stockfish installiert.');
+		}
+		if ($r['error'] === 'engine' && !$r['done']) {
+			return $this->err(502, 'Die Engine ist nicht erreichbar.');
 		}
 		return new JSONResponse($r);
 	}

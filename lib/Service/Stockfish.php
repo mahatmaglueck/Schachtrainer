@@ -13,8 +13,15 @@ class Stockfish {
 	private $proc = null;
 	private array $pipes = [];
 	private string $buf = '';
+	public string $name = '';
 
-	public static function binary(): ?string {
+	public function __construct(private string $path = '') {
+	}
+
+	public static function binary(string $custom = ''): ?string {
+		if ($custom !== '') {
+			return @is_executable($custom) ? $custom : null;
+		}
 		foreach (['/usr/games/stockfish', '/usr/bin/stockfish', '/usr/local/bin/stockfish'] as $p) {
 			if (@is_executable($p)) {
 				return $p;
@@ -23,12 +30,12 @@ class Stockfish {
 		return null;
 	}
 
-	public static function available(): bool {
-		return self::binary() !== null && function_exists('proc_open');
+	public static function available(string $custom = ''): bool {
+		return self::binary($custom) !== null && function_exists('proc_open');
 	}
 
 	public function open(): bool {
-		$bin = self::binary();
+		$bin = self::binary($this->path);
 		if ($bin === null || !function_exists('proc_open')) {
 			return false;
 		}
@@ -39,9 +46,15 @@ class Stockfish {
 		$this->proc = $p;
 		stream_set_blocking($this->pipes[1], false);
 		$this->send('uci');
-		if ($this->waitFor('uciok', 5) === null) {
+		$ls = $this->waitFor('uciok', 5);
+		if ($ls === null) {
 			$this->close();
 			return false;
+		}
+		foreach ($ls as $l) {
+			if (str_starts_with($l, 'id name ')) {
+				$this->name = substr($l, 8);
+			}
 		}
 		$this->send('setoption name Threads value 1');
 		$this->send('setoption name Hash value 32');

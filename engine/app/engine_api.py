@@ -177,6 +177,25 @@ def setup(app, db, log, cfg):
             raise HTTPException(409, "Partie ist beendet")
         return {"uci": uci, "src": src, "note": note, "ms": int((time.time() - t0) * 1000)}
 
+    @app.post("/engine/v1/analyse")
+    async def e_analyse(request: Request):
+        """Eine Partie auswerten (für die Hintergrund-Auswertung der Nextcloud-App ohne eigenes Stockfish)."""
+        key = auth(request)
+        body = await request.json()
+        uci, color = body.get("uci") or "", body.get("color")
+        if color not in ("w", "b") or not isinstance(uci, str) or len(uci) > 3000 or \
+                not re.fullmatch(r"([a-h][1-8][a-h][1-8][qrbn]?)( [a-h][1-8][a-h][1-8][qrbn]?)*", uci):
+            raise HTTPException(400, "Zugfolge ungültig")
+        try:
+            ms = max(50, min(1000, int(body.get("ms") or 120)))
+        except (TypeError, ValueError):
+            ms = 120
+        count(key, "moves")
+        res = await B.analyse_uci(uci.split(), color, ms / 1000)
+        if res is None:
+            raise HTTPException(422, "Partie nicht auswertbar")
+        return res
+
     @app.post("/engine/v1/build")
     async def e_build(request: Request):
         key = auth(request)

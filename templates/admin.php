@@ -25,6 +25,38 @@
 			placeholder="<?php p($_['has_key'] ? '•••••••• (gespeichert – leer lassen, um ihn zu behalten)' : 'ste_…'); ?>">
 	</p>
 
+	<h3>Partien im Hintergrund auswerten</h3>
+	<p class="settings-hint">
+		Der Trainer-Reiter braucht ausgewertete Partien (Fehler je Spielphase, Genauigkeit). Das übernimmt eine Hintergrundaufgabe
+		mit Stockfish – entweder einem auf diesem Server installierten (Debian/Ubuntu: <code>apt install stockfish</code>)
+		oder, z. B. bei Nextcloud AIO, der Schachtrainer Engine. Ohne beides rechnet nur der Browser, solange die Seite offen ist.
+	</p>
+	<?php $st = $_['an_status']; ?>
+	<p id="st-an-status"><strong><?php
+		if ($st['backend'] === 'local') { p('✓ Stockfish auf diesem Server: ' . ($st['name'] ?: 'gefunden') . ' (' . $st['path'] . ')'); }
+		elseif ($st['backend'] === 'engine') { p('✓ Kein lokales Stockfish – die Schachtrainer Engine wertet aus.'); }
+		elseif ($st['backend'] === 'off') { p('Ausgeschaltet.'); }
+		else { p('✗ Kein Stockfish gefunden und keine Engine eingerichtet' . ($st['proc_open'] ? '' : ' (proc_open ist auf diesem Server gesperrt)') . '.'); }
+	?></strong></p>
+	<?php if ($_['cron'] !== 'cron') { ?>
+		<p class="settings-hint">⚠ Hintergrundaufgaben laufen hier im Modus „<?php p($_['cron']); ?>“ – also nur, wenn jemand die Nextcloud geöffnet hat. Für echte Hintergrund-Auswertung unter „Grundeinstellungen → Hintergrundaufgaben“ <strong>Cron</strong> wählen.</p>
+	<?php } ?>
+	<p>
+		<input id="st-an" type="checkbox" class="checkbox" <?php if ($_['analysis'] === 'on') { print_unescaped('checked'); } ?>>
+		<label for="st-an">Partien im Hintergrund auswerten</label>
+	</p>
+	<p>
+		<label for="st-sf">Pfad zu Stockfish (leer = automatisch suchen)</label><br>
+		<input id="st-sf" type="text" style="width:28em" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">
+	</p>
+	<p>
+		<label for="st-ms">Rechenzeit je Stellung (ms)</label>
+		<input id="st-ms" type="number" min="50" max="1000" style="width:6em" value="<?php p($_['analysis_ms']); ?>">
+		&nbsp; <label for="st-budget">Höchstens Sekunden je Lauf (alle 5 Min.)</label>
+		<input id="st-budget" type="number" min="30" max="280" style="width:6em" value="<?php p($_['analysis_budget']); ?>">
+	</p>
+	<p class="settings-hint">Auf kleinen Servern (z. B. Raspberry Pi) die Sekunden je Lauf senken – dann dauert die Auswertung länger, belastet den Server aber weniger.</p>
+
 	<h3>KI-Trainer</h3>
 	<p class="settings-hint">Der Chat mit dem Trainer nutzt die KI dieser Nextcloud (z. B. Nextcloud Assistant mit einem KI-Anbieter).</p>
 	<p>
@@ -37,7 +69,7 @@
 	</p>
 
 	<p>
-		<button id="st-save" class="primary">Speichern und Engine prüfen</button>
+		<button id="st-save" class="primary">Speichern und prüfen</button>
 		<span id="st-msg"></span>
 	</p>
 </div>

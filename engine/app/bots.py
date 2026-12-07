@@ -363,6 +363,78 @@ def phase_of(board, ply):
     return "endspiel" if minor_major <= 6 else "mittelspiel"
 
 
+async def analyse_uci(moves, color, t=0.12):
+    """Eine Partie (UCI-Züge) aus Sicht von color auswerten – Fehler je Spielphase und Genauigkeit."""
+    me = chess.WHITE if color == "w" else chess.BLACK
+    moves = list(moves)[:160]
+    if len(moves) < 4:
+        return None
+    try:
+        chk = chess.Board()
+        for m in moves:
+            chk.push_uci(m)
+    except ValueError:
+        return None
+
+    async def ev(b):
+        if b.is_checkmate():
+            return ("mate0", None)
+        if b.is_game_over():
+            return ("cp", 0)
+        s = (await SF_JOB.analyse(b, t))["score"].white()
+        return ("mate", s.mate()) if s.is_mate() else ("cp", s.score())
+
+    def wc(e, b):
+        k, v = e
+        if k == "mate0":
+            return -1.0 if b.turn == chess.WHITE else 1.0
+        if k == "mate":
+            return 1.0 if v > 0 else -1.0
+        c = max(-2000, min(2000, v or 0))
+        return 2 / (1 + math.exp(-0.00368208 * c)) - 1
+
+    def mate_for(e):
+        k, v = e
+        return k == "mate" and v not in (None, 0) and (v > 0 if color == "w" else v < 0)
+
+    ph = {"o": [0, 0, 0, 0], "m": [0, 0, 0, 0], "e": [0, 0, 0, 0]}
+    s = {"blun": 0, "mist": 0, "inacc": 0, "mmate": 0}
+    acc = []
+    sg = 1 if color == "w" else -1
+    board = chess.Board()
+    prev = await ev(board)
+    prev_w = wc(prev, board)
+    for i, mv in enumerate(moves):
+        mine = board.turn == me
+        k = {"eroeffnung": "o", "mittelspiel": "m", "endspiel": "e"}[phase_of(board, i)]
+        board.push_uci(mv)
+        cur = await ev(board)
+        cur_w = wc(cur, board)
+        if mine:
+            p = ph[k]
+            p[3] += 1
+            d = sg * (prev_w - cur_w)
+            if mate_for(prev) and not mate_for(cur) and cur[0] != "mate0":
+                s["mmate"] += 1
+                p[0] += 1
+            elif d >= 0.3:
+                s["blun"] += 1
+                p[0] += 1
+            elif d >= 0.2:
+                s["mist"] += 1
+                p[1] += 1
+            elif d >= 0.1:
+                s["inacc"] += 1
+                p[2] += 1
+            acc.append(max(0.0, min(100.0, 103.1668 * math.exp(-0.04354 * max(0.0, d) * 50) - 3.1669)))
+        prev, prev_w = cur, cur_w
+    s["ph"] = ph
+    if acc:
+        s["acc"] = round(sum(acc) / len(acc))
+    s["src"] = "server"
+    return s
+
+
 async def analyse_games(games, progress, base_pct=20, span_pct=75):
     """Fehlerquoten und Stil aus den letzten Partien (Stockfish)."""
     cnt = {p: Counter() for p in ("eroeffnung", "mittelspiel", "endspiel")}
