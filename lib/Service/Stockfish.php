@@ -154,10 +154,12 @@ class Stockfish {
 				}
 			}
 		}
-		$over = str_contains(end($ls), 'bestmove (none)');
+		$last = (string)end($ls);
+		$over = str_contains($last, 'bestmove (none)');
+		$best = preg_match('/^bestmove ([a-h][1-8][a-h][1-8][qrbn]?)/', $last, $bm) ? $bm[1] : null;
 		if ($mate === 0) {
-			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign];
+			return ['cp' => null, 'mate' => 0, 'over' => true, 'stm' => $sign, 'best' => null];
 		}
-		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign];
+		return ['cp' => $cp === null ? null : $cp * $sign, 'mate' => $mate === null ? null : $mate * $sign, 'over' => $over, 'stm' => $sign, 'best' => $best];
 	}
 }

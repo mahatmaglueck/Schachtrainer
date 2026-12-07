@@ -376,12 +376,17 @@ async def analyse_uci(moves, color, t=0.12):
     except ValueError:
         return None
 
+    best = {}
+
     async def ev(b):
         if b.is_checkmate():
             return ("mate0", None)
         if b.is_game_over():
             return ("cp", 0)
-        s = (await SF_JOB.analyse(b, t))["score"].white()
+        info = await SF_JOB.analyse(b, t)
+        if info.get("pv"):
+            best[b.fen()] = info["pv"][0]
+        s = info["score"].white()
         return ("mate", s.mate()) if s.is_mate() else ("cp", s.score())
 
     def wc(e, b):
@@ -393,14 +398,16 @@ async def analyse_uci(moves, color, t=0.12):
         c = max(-2000, min(2000, v or 0))
         return 2 / (1 + math.exp(-0.00368208 * c)) - 1
 
-    def mate_for(e):
+    def mate_for(e, c=color):
         k, v = e
-        return k == "mate" and v not in (None, 0) and (v > 0 if color == "w" else v < 0)
+        return k == "mate" and v not in (None, 0) and (v > 0 if c == "w" else v < 0)
 
     ph = {"o": [0, 0, 0, 0], "m": [0, 0, 0, 0], "e": [0, 0, 0, 0]}
     s = {"blun": 0, "mist": 0, "inacc": 0, "mmate": 0}
+    mot = {"hang": 0, "mate": 0, "mated": 0, "other": 0}
     acc = []
     sg = 1 if color == "w" else -1
+    opp = "b" if color == "w" else "w"
     board = chess.Board()
     prev = await ev(board)
     prev_w = wc(prev, board)
@@ -414,7 +421,17 @@ async def analyse_uci(moves, color, t=0.12):
             p = ph[k]
             p[3] += 1
             d = sg * (prev_w - cur_w)
-            if mate_for(prev) and not mate_for(cur) and cur[0] != "mate0":
+            missed = mate_for(prev) and not mate_for(cur) and cur[0] != "mate0"
+            if missed:
+                mot["mate"] += 1
+            elif d >= 0.2:
+                if mate_for(cur, opp):
+                    mot["mated"] += 1
+                else:
+                    bm = best.get(board.fen())
+                    pc = board.piece_at(bm.to_square) if bm else None
+                    mot["hang" if pc is not None and pc.color == me else "other"] += 1
+            if missed:
                 s["mmate"] += 1
                 p[0] += 1
             elif d >= 0.3:
@@ -429,6 +446,7 @@ async def analyse_uci(moves, color, t=0.12):
             acc.append(max(0.0, min(100.0, 103.1668 * math.exp(-0.04354 * max(0.0, d) * 50) - 3.1669)))
         prev, prev_w = cur, cur_w
     s["ph"] = ph
+    s["mot"] = mot
     if acc:
         s["acc"] = round(sum(acc) / len(acc))
     s["src"] = "server"

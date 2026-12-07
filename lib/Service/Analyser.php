@@ -63,6 +63,11 @@ class Analyser {
 				}
 			}
 		}
+		if (isset($s['mot']) && is_array($s['mot'])) {
+			foreach (['hang', 'mate', 'mated', 'other'] as $k) {
+				$o['mot'][$k] = max(0, min(1000, (int)($s['mot'][$k] ?? 0)));
+			}
+		}
 		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
 			$o['src'] = $s['src'];
 		}
@@ -85,6 +90,28 @@ class Analyser {
 		return $e !== null && $e['mate'] !== null && $e['mate'] !== 0 && ($c === 'w' ? $e['mate'] > 0 : $e['mate'] < 0);
 	}
 
+	/** Figur (Buchstabe wie im FEN) auf einem Feld, z. B. 'e4'. */
+	private static function pieceAt(string $fen, string $sq): ?string {
+		$rows = explode('/', explode(' ', $fen)[0]);
+		$r = 8 - (int)$sq[1];
+		$f = ord($sq[0]) - 97;
+		if (!isset($rows[$r])) {
+			return null;
+		}
+		$c = 0;
+		foreach (str_split($rows[$r]) as $ch) {
+			if (ctype_digit($ch)) {
+				$c += (int)$ch;
+				continue;
+			}
+			if ($c === $f) {
+				return $ch;
+			}
+			$c++;
+		}
+		return null;
+	}
+
 	/** @param string[] $uci */
 	public function analyseGame(Stockfish $sf, array $uci, string $my): ?array {
 		$uci = array_slice($uci, 0, 160);
@@ -98,6 +125,7 @@ class Analyser {
 		}
 		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
 		$s = ['blun' => 0, 'mist' => 0, 'inacc' => 0, 'mmate' => 0];
+		$mot = ['hang' => 0, 'mate' => 0, 'mated' => 0, 'other' => 0];
 		$acc = [];
 		$sg = $my === 'w' ? 1 : -1;
 		for ($i = 0; $i < $n; $i++) {
@@ -119,6 +147,20 @@ class Analyser {
 			$d = $sg * (self::wc($a) - self::wc($b));
 			$miss = self::mateFor($a, $my) && !self::mateFor($b, $my) && $b['mate'] !== 0;
 			if ($miss) {
+				$mot['mate']++;
+			} elseif ($d >= 0.2) {
+				// Welche Art Fehler? Gegner hat Matt – Figur hängt – sonst ein taktischer Schlag
+				$opp = $my === 'w' ? 'b' : 'w';
+				if (self::mateFor($b, $opp)) {
+					$mot['mated']++;
+				} else {
+					$fa = $b['best'] ? $sf->fen(array_slice($uci, 0, $i + 1)) : null;
+					$pc = $fa ? self::pieceAt($fa, substr($b['best'], 2, 2)) : null;
+					$mine = $pc !== null && ($my === 'w' ? ctype_upper($pc) : ctype_lower($pc));
+					$mot[$mine ? 'hang' : 'other']++;
+				}
+			}
+			if ($miss) {
 				$s['mmate']++;
 				$ph[$k][0]++;
 			} elseif ($d >= 0.3) {
@@ -134,6 +176,7 @@ class Analyser {
 			$acc[] = max(0, min(100, 103.1668 * exp(-0.04354 * max(0, $d) * 50) - 3.1669));
 		}
 		$s['ph'] = $ph;
+		$s['mot'] = $mot;
 		if ($acc) {
 			$s['acc'] = (int)round(array_sum($acc) / count($acc));
 		}
@@ -144,7 +187,18 @@ class Analyser {
 	private function openQuery(): IQueryBuilder {
 		$qb = $this->db->getQueryBuilder();
 		$qb->from('st_games')
-			->where($qb->expr()->isNull('summary'))
+			->where($qb->expr()->orX(
+				$qb->expr()->isNull('summary'),
+				// ältere Auswertungen (Server, Lichess) ohne Fehlerarten einmal nachholen
+				$qb->expr()->andX(
+					$qb->expr()->orX(
+						$qb->expr()->like('summary', $qb->createNamedParameter('%"src":"server"%')),
+						$qb->expr()->like('summary', $qb->createNamedParameter('%"src":"lichess"%')),
+					),
+					$qb->expr()->notLike('summary', $qb->createNamedParameter('%"mot":%')),
+					$qb->expr()->isNotNull('uci'),
+				),
+			))
 			->andWhere($qb->expr()->isNotNull('my_color'))
 			->andWhere($qb->expr()->isNotNull('uci'));
 		return $qb;
@@ -200,8 +254,7 @@ class Analyser {
 				}
 				$u = $this->db->getQueryBuilder();
 				$u->update('st_games')->set('summary', $u->createNamedParameter(json_encode($sum)))
-					->where($u->expr()->eq('id', $u->createNamedParameter((int)$r['id'], IQueryBuilder::PARAM_INT)))
-					->andWhere($u->expr()->isNull('summary'));
+					->where($u->expr()->eq('id', $u->createNamedParameter((int)$r['id'], IQueryBuilder::PARAM_INT)));
 				$u->executeStatement();
 				$done++;
 			}
