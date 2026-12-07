@@ -735,6 +735,7 @@ function pop(){
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
  else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
+ if(coOnL()&&tx)tx=coBubHTML(tx,'');
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  // Kopf + Fortschritt + Zeitleiste
  const n=line.san.length,cur=mode=='play'&&game?Math.min(game.history().length,n):ply;
@@ -1327,7 +1328,7 @@ function tacCard(){
  if(TC.state=='off')tx='Taktik-Aufgaben gibt es auf deinem Server.';
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
  if(TC.state=='solved')lb='✓ '+lb;
- $('onum').textContent='';$('olabel').textContent=lb;$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';$('otext').innerHTML=tx;
+ $('onum').textContent='';$('olabel').textContent=lb;$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':''):tx;
  extRow(TC.state=='try'?(TC.hinted?'Lösung':'Tipp'):'Tipp','Nächste Aufgabe');$('prepa').disabled=TC.state!='try';$('prepb').disabled=!window.__SERVER;
 }
 function tacTap(n){
@@ -1367,7 +1368,7 @@ function endArrows(){return EG.arrow?[['b',EG.arrow.slice(0,4)]]:[]}
 function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('otitle').textContent='♜ '+e.t;$('oprogtx').textContent=EG.state=='try'||EG.state=='think'?`Zug ${n}/${e.lim}`:'';$('otrack').innerHTML='';
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
- $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';$('otext').innerHTML=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;
+ $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{const t=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
  extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
 function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;if(ok){const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
@@ -1645,6 +1646,7 @@ async function coReview(fb,r){
  if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(coPick(c.pr),'praise');draw();return false}
  coSay('');return false;
 }
+function coOnL(){try{return CO.on}catch(e){return false}}
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
 function coBubHTML(t,kind){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p></div></div>`}
 function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
@@ -1665,7 +1667,25 @@ function coClamp(root){(root||document).querySelectorAll('p.clamp').forEach(p=>{
  const open=p.classList.contains('open'),over=open||p.scrollHeight>p.clientHeight+2;
  if(over&&!b){b=document.createElement('button');b.type='button';b.className='comore';p.after(b);b.onclick=e=>{e.stopPropagation();p.classList.toggle('open');b.textContent=p.classList.contains('open')?'weniger ▴':'mehr ▾'}}
  if(b){if(!over)b.remove();else{const t=open?'weniger ▴':'mehr ▾';if(b.textContent!=t)b.textContent=t}}})}
-{const mo=new MutationObserver(()=>{cancelAnimationFrame(mo.r);mo.r=requestAnimationFrame(()=>coClamp())});mo.observe(document.body,{childList:true,subtree:true,characterData:true});addEventListener('resize',()=>coClamp())}
+const TYPED=new Map(),NOMO=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function coTypeScan(){if(NOMO)return;const all=[...document.querySelectorAll('.cotx,.obtx')];all.forEach(b=>{
+ if(b.dataset.typing||!b.offsetParent)return;const ps=[...b.querySelectorAll(':scope>p')];if(!ps.length)return;
+ const sig=ps.map(p=>p.textContent).join('|'),host=b.closest('[id]'),key=(host?host.id:'')+':'+all.filter(x=>x.closest('[id]')===host).indexOf(b);
+ const prev=TYPED.get(key);TYPED.set(key,sig);if(prev===sig||!sig.trim())return;
+ if(prev&&prev.length>3&&sig.startsWith(prev))return;coType(b,ps)})}
+function coType(b,ps){
+ b.dataset.typing=1;const extra=[...b.querySelectorAll(':scope>.cobtns,:scope>.coask,:scope>details,:scope>.comore')];extra.forEach(e=>e.style.visibility='hidden');
+ const nodes=[];ps.forEach(p=>{const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())nodes.push([n,n.nodeValue]);p.querySelectorAll('*').forEach(e=>e.style.visibility='hidden')});
+ nodes.forEach(([n])=>n.nodeValue='');
+ const total=nodes.reduce((a,[,t])=>a+t.length,0),dur=Math.min(1300,Math.max(250,total*13)),per=Math.max(1,Math.ceil(total/(dur/16)));
+ let ni=0,ci=0;
+ const done=()=>{nodes.forEach(([n,t])=>n.nodeValue=t);ps.forEach(p=>p.querySelectorAll('*').forEach(e=>e.style.visibility=''));extra.forEach(e=>e.style.visibility='');delete b.dataset.typing;coClamp()};
+ const tick=()=>{if(!b.isConnected||!nodes.every(([n])=>n.isConnected)){done();return}let k=per;
+  while(k>0&&ni<nodes.length){const[n,t]=nodes[ni],take=Math.min(k,t.length-ci);ci+=take;k-=take;n.nodeValue=t.slice(0,ci);let e=n.parentNode;while(e&&!ps.includes(e)){e.style.visibility='';e=e.parentNode}if(ci>=t.length){ni++;ci=0}}
+  if(ni>=nodes.length)done();else setTimeout(tick,16)};
+ tick();
+}
+{const mo=new MutationObserver(()=>{coTypeScan();cancelAnimationFrame(mo.r);mo.r=requestAnimationFrame(()=>coClamp())});mo.observe(document.body,{childList:true,subtree:true,characterData:true});addEventListener('resize',()=>coClamp())}
 $('cosend').onclick=()=>{const v=$('coqin').value;$('coqin').value='';if(v.trim())coChat(v)};$('coqin').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('cosend').click()}};
 function coPrepHTML(c0,rest,tail){
  if(!CO.on)return`Gegen ${esc(c0.n)} wurde hier gespielt${rest}`+tail;
