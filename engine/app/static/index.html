@@ -329,7 +329,7 @@ body.modal-on{overflow:hidden}
 #replist{margin-bottom:16px}
 #gall summary{cursor:pointer;list-style:none}#gall summary::before{content:'▸ '}#gall[open] summary::before{content:'▾ '}
 
-#ttag,#tname,#tstrat,#info>.side,#dch{display:none!important}
+#ttag,#tname,#tstrat,#info>.side,#dch,#names{display:none!important}
 .ocard .oside{display:block;margin-top:8px;font-size:14px;color:var(--mute)}.ocard .oside b{color:var(--ink);font-weight:600}.ocard .ohint{display:block;margin-top:10px;color:var(--mute)}
 .livecard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;text-decoration:none;color:inherit}
 .livecard .otx{flex:1;min-width:0}.livecard b{display:block;font-size:17px}.livecard small{display:block;color:var(--mute);line-height:1.35;margin-top:3px}.livecard .lgo{font-size:22px;color:var(--acc)}
@@ -339,7 +339,7 @@ body.modal-on{overflow:hidden}
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
   <div class="seg" id="sw"><button data-v="lernen">Lernen</button><button data-v="ueben">Üben</button><button data-v="spielen">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
-<div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zimp">Partien importieren</button><button id="zexp">Partien exportieren</button><button id="zlog">Protokoll &amp; Transparenz</button><button id="zcoach">Dein Trainer</button></div>
+<div class="zmenu hide" id="zmenu"><button id="zsolvet">Lösen-Modus</button><button id="zflip">Brett drehen</button><button id="zimp">Partien importieren</button><button id="zexp">Partien exportieren</button><button id="zlog">Protokoll &amp; Transparenz</button><button id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button></div>
 </div>
 
 <div id="gwrap" class="gwrap">
@@ -459,14 +459,7 @@ body.modal-on{overflow:hidden}
   <div class="side"><span class="k">♔ Weiß achtet auf</span><span id="tw"></span></div>
   <div class="side"><span class="k">♚ Schwarz achtet auf</span><span id="tb"></span></div>
   <details id="dch" open><summary>Lernkapitel <small>Zug für Zug</small></summary><div id="chap"></div></details>
-  <details id="dnm"><summary>Woher kommen die Namen?</summary><div class="nm" id="names"></div></details>
-  <details><summary>Export &amp; Optionen</summary>
-   <div class="row" style="margin:0 0 6px"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
-   <p class="hint" id="pgnhint"></p>
-   <div class="row" style="margin:6px 0"><button class="btn" id="study">Lichess-Studie kopieren (4 Kapitel)</button></div>
-   <p class="hint">Lichess: Studie öffnen → „Kapitel hinzufügen“ → Reiter „PGN“ → einfügen. Jede Variante wird ein eigenes Kapitel, mit Erklärungen und Pfeilen.</p>
-   <textarea id="pgn" readonly class="hide"></textarea>
-  </details>
+  <div class="nm" id="names"></div>
  </div>
 </div>
 
@@ -527,6 +520,16 @@ body.modal-on{overflow:hidden}
  <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
  <div class="ced-b hide" id="pkadd"><button class="moreb" id="pkback" style="margin:0 0 10px">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
  <div class="ced-f" id="pkfoot"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
+</div></div>
+<div id="expw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="expwt"><div class="ced">
+ <div class="ced-h"><b id="expwt">Eröffnung exportieren &amp; Optionen</b><button class="zbtn" id="expx" aria-label="Schließen">✕</button></div>
+ <div class="ced-b">
+   <div class="row" style="margin:0 0 6px"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
+   <p class="hint" id="pgnhint"></p>
+   <div class="row" style="margin:6px 0"><button class="btn" id="study">Lichess-Studie kopieren (4 Kapitel)</button></div>
+   <p class="hint">Lichess: Studie öffnen → „Kapitel hinzufügen“ → Reiter „PGN“ → einfügen. Jede Variante wird ein eigenes Kapitel, mit Erklärungen und Pfeilen.</p>
+   <textarea id="pgn" readonly class="hide"></textarea>
+ </div>
 </div></div>
 <div id="coachw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cowtitle"><div class="ced">
  <div class="ced-h"><b id="cowtitle">Trainer wählen</b><button class="zbtn" id="cowx" aria-label="Schließen">✕</button></div>
@@ -2494,7 +2497,6 @@ function info(){renderRepList();
  $('ttag').textContent=d.label+' '+d.name+' → 1…'+de(line.first);
  $('tname').textContent=line.name;$('tstrat').textContent=line.strat;$('tw').textContent=line.w;$('tb').textContent=line.b;
  $('dch').classList.toggle('hide',!line.ch);
- $('dnm').classList.toggle('hide',!line.nm);
  $('names').innerHTML=line.nm?line.nm.map(x=>`<p>${x}</p>`).join(''):'';
 }
 
@@ -2592,6 +2594,7 @@ function overlay(){
 $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0');overlay()};
 
 /* ---------- Popup ---------- */
+const NMV={k:null,on:false};
 function pop(){
  const c=line.ch,i=bookPly()-1;let num='',lb='',sd='',tx='';
  if(mode=='game')return;
@@ -2607,8 +2610,12 @@ function pop(){
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
  else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
- if(coOnL()&&tx)tx=coBubHTML(tx,'');
+ {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
+ if(line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
+ const nmb=line.nm&&(mode=='learn'||i<0)?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
+ if(coOnL()&&tx)tx=coBubHTML(tx,'',nmb);else if(tx)tx+=nmb;
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
+ {const b=$('otext').querySelector('[data-nm]');if(b)b.onclick=e=>{e.stopPropagation();NMV.on=!NMV.on;pop()}}
  // Kopf + Fortschritt + Zeitleiste
  const n=line.san.length,cur=mode=='play'&&game?Math.min(game.history().length,n):ply;
  $('otitle').textContent=line.name;$('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=`${cur}/${n}`;
@@ -3520,7 +3527,7 @@ async function coReview(fb,r){
 }
 function coOnL(){try{return CO.on}catch(e){return false}}
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
-function coBubHTML(t,kind){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p></div></div>`}
+function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p>${extra||''}</div></div>`}
 function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
@@ -3576,6 +3583,7 @@ function renderCoaches(){
 function openCoaches(){renderCoaches();$('coachw').classList.remove('hide');document.body.classList.add('modal-on')}
 function closeCoaches(){$('coachw').classList.add('hide');document.body.classList.remove('modal-on');coUi()}
 $('coon').onchange=e=>{if(e.target.checked){e.target.checked=CO.on;openCoaches()}else{CO.on=false;ls.set('ot-coach-on','0');CO.arrows=[];CO.wait=false;coSay('');draw()}};
+$('zexpo').onclick=()=>{$('zmenu').classList.add('hide');$('expw').classList.remove('hide');document.body.classList.add('modal-on')};$('expx').onclick=()=>{$('expw').classList.add('hide');document.body.classList.remove('modal-on')};$('expw').onclick=e=>{if(e.target.id=='expw')$('expx').click()};
 $('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add('hide');openCoaches()};coMenu();$('cowx').onclick=closeCoaches;$('cowoff').onclick=()=>{CO.on=false;ls.set('ot-coach-on','0');closeCoaches();coSay('');draw();coMenu()};
 $('cohint').onclick=async()=>{const c=coach();if(!game||game.turn()!=side||CO.used>=c.hints)return;CO.used++;coSay(`${c.n} überlegt …`,'think');coUi();const f=game.fen(),e=await evalPos(f,500);if(!game||game.fen()!=f)return;
  if(e&&e.best){CO.arrows=[['b',e.best]];coSay(coPick(c.hi).replace('{best}',de(uciSan(new Chess(f),e.best))),'')}else coSay('Mir fällt gerade nichts ein.','');draw()};
@@ -4304,7 +4312,7 @@ Z.solve=ls.get('ot-zsolve','0')=='1';
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
- $('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zmenu').classList.toggle('hide')};
+ $('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub'))$('zmenu').classList.add('hide')});
  $('zimp').onclick=()=>gTab('imp');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
