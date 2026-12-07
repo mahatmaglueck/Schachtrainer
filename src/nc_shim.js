@@ -11,18 +11,27 @@
  function rec(source,ext,pgn,v,meta){const t=tags(pgn);meta=meta||{};
   return {source,ext_id:ext,pgn,thumb:v.thumb,white:meta.white||t.White,black:meta.black||t.Black,
    white_elo:meta.white_elo||t.WhiteElo,black_elo:meta.black_elo||t.BlackElo,result:meta.result||t.Result,
-   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null}}
+   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null,summary:meta.summary||null}}
+ // Lichess-Analyse (falls die Partie dort analysiert wurde) in unsere Zusammenfassung übersetzen
+ function liSummary(g,myc){
+  const P=((g.players||{})[myc=='w'?'white':'black'])||{},A=P.analysis;if(!A||!Array.isArray(g.analysis))return null;
+  const d=g.division||null,mid=d?(d.middle||1e9):20,end=d?(d.end||1e9):1e9,ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]};
+  g.analysis.forEach((x,i)=>{if((i%2==0)!=(myc=='w'))return;const p=ph[i<mid?'o':i<end?'m':'e'];p[3]++;
+   const j=String((x&&x.judgment&&x.judgment.name)||'').toLowerCase();if(j=='blunder')p[0]++;else if(j=='mistake')p[1]++;else if(j=='inaccuracy')p[2]++});
+  const s={blun:A.blunder||0,mist:A.mistake||0,inacc:A.inaccuracy||0,mmate:0,ph,src:'lichess'};
+  if(A.accuracy!=null)s.acc=Math.round(A.accuracy);if(A.acpl!=null)s.acpl=A.acpl;return s}
  async function send(records,skipped,imp){
-  const out={new:0,dup:0,skipped:skipped||0};
+  const out={new:0,dup:0,upd:0,skipped:skipped||0};
   for(let i=0;i<records.length||i==0;i+=100){
    const part=records.slice(i,i+100),last=i+100>=records.length;
    const j=await base('api/games/bulk',{method:'POST',body:JSON.stringify({records:part,skipped:i==0?out.skipped:0,import:last?imp:null})});
-   out.new+=j.new;out.dup+=j.dup;if(i==0)out.skipped=j.skipped;else out.skipped+=j.skipped;
+   out.new+=j.new;out.dup+=j.dup;out.upd+=j.upd||0;if(i==0)out.skipped=j.skipped;else out.skipped+=j.skipped;
    if(!records.length)break}
   return out}
  // --- Lichess (öffentliche Schnittstelle, direkt aus dem Browser) ---
- async function impLichess(name,since){
-  const p=new URLSearchParams({max:200,pgnInJson:'true',opening:'true',clocks:'false',evals:'false'});
+ async function impLichess(name,since,opt){
+  const p=new URLSearchParams({max:(opt&&opt.max)||200,pgnInJson:'true',opening:'true',clocks:'false',evals:'true',accuracy:'true',division:'true'});
+  if(opt&&opt.analysed)p.set('analysed','true');
   if(since){p.set('since',since+1);p.set('sort','dateAsc')}
   const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(name)}?${p}`,{headers:{Accept:'application/x-ndjson'}});
   if(r.status==404)throw new Error(`Lichess-Benutzer „${name}“ nicht gefunden`);
@@ -33,13 +42,16 @@
    if(!line.trim())continue;let g;try{g=JSON.parse(line)}catch(e){continue}
    if(!['standard','fromPosition'].includes(g.variant||'standard')||!g.pgn)continue;
    const v=check(g.pgn);if(!v){skipped++;continue}
-   const pw=g.players.white||{},pb=g.players.black||{};
-   recs.push(rec('lichess','li:'+g.id,g.pgn,v,{white:(pw.user||{}).name||'Computer',black:(pb.user||{}).name||'Computer',
+   const pw=g.players.white||{},pb=g.players.black||{},ln=name.toLowerCase(),myc=((pw.user||{}).name||'').toLowerCase()==ln?'w':((pb.user||{}).name||'').toLowerCase()==ln?'b':null;
+   recs.push(rec('lichess','li:'+g.id,g.pgn,v,{my_color:myc,summary:myc?liSummary(g,myc):null,white:(pw.user||{}).name||'Computer',black:(pb.user||{}).name||'Computer',
     white_elo:String(pw.rating||''),black_elo:String(pb.rating||''),
     result:g.winner=='white'?'1-0':g.winner=='black'?'0-1':['draw','stalemate'].includes(g.status)?'1/2-1/2':'*',
     played_at:Math.floor((g.createdAt||0)/1000),time_control:g.speed,opening:(g.opening||{}).name}));
    newest=Math.max(newest,g.lastMoveAt||g.createdAt||0)}
+  if(opt&&opt.resync){const o=await send(recs,skipped,null);return{n:recs.length,withAn:recs.filter(r=>r.summary).length,upd:o.upd||0,new:o.new}}
   return (await send(recs,skipped,newest?{source:'lichess',last_ts:newest}:null)).new}
+ // Bereits importierte Lichess-Partien mit ihren Lichess-Analysen ergänzen
+ async function ncResync(){const me=await base('api/me');if(!me.user.lichess)throw new Error('Kein Lichess-Name eingetragen.');return impLichess(me.user.lichess,0,{max:300,analysed:true,resync:true})}
  // --- Chess.com (monatliche Archive) ---
  async function impChesscom(name,since){
   const r=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(name.toLowerCase())}/games/archives`);
@@ -83,6 +95,7 @@
  api=async function(path,opt){
   const p=String(path).replace(/^\//,''),m=((opt&&opt.method)||'GET').toUpperCase();
   if(p=='api/import'&&m=='POST')return ncImport();
+  if(p=='api/import/resync'&&m=='POST')return ncResync();
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
   return base(path,opt)};

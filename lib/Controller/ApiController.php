@@ -140,6 +140,30 @@ class ApiController extends Controller {
 	}
 
 	/** Speichert einen vom Browser geprüften Datensatz. @return array{0:?int,1:string} [id, 'new'|'dup'|'bad'|'full'] */
+	/** Nur bekannte Zahlenfelder einer Partie-Zusammenfassung übernehmen */
+	private function cleanSummary($s): ?array {
+		if (!is_array($s)) {
+			return null;
+		}
+		$o = [];
+		foreach (['blun', 'mist', 'inacc', 'mmate', 'acc', 'acpl', 'pz', 'ok', 'retry', 'fail', 'book'] as $k) {
+			if (isset($s[$k]) && is_numeric($s[$k])) {
+				$o[$k] = max(0, min(10000, (int)$s[$k]));
+			}
+		}
+		if (isset($s['ph']) && is_array($s['ph'])) {
+			foreach (['o', 'm', 'e'] as $k) {
+				if (isset($s['ph'][$k]) && is_array($s['ph'][$k]) && count($s['ph'][$k]) === 4) {
+					$o['ph'][$k] = array_map(fn ($x) => max(0, min(1000, (int)$x)), array_values($s['ph'][$k]));
+				}
+			}
+		}
+		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app'], true)) {
+			$o['src'] = $s['src'];
+		}
+		return isset($o['blun']) ? $o : null;
+	}
+
 	private function storeRecord(array $r): array {
 		$s = fn ($k, $len) => isset($r[$k]) && $r[$k] !== '' && $r[$k] !== null ? mb_substr((string)$r[$k], 0, $len) : null;
 		$pgn = (string)($r['pgn'] ?? '');
@@ -148,7 +172,18 @@ class ApiController extends Controller {
 		if ($pgn === '' || strlen($pgn) > 60000 || !$ext) {
 			return [null, 'bad'];
 		}
+		$sum = $this->cleanSummary($r['summary'] ?? null);
 		if (($id = $this->findGame($ext)) !== null) {
+			if ($sum !== null) {
+				$qb = $this->db->getQueryBuilder();
+				$qb->update('st_games')->set('summary', $qb->createNamedParameter(json_encode($sum)))
+					->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+					->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+					->andWhere($qb->expr()->isNull('summary'));
+				if ($qb->executeStatement() > 0) {
+					return [$id, 'upd'];
+				}
+			}
 			return [$id, 'dup'];
 		}
 		if ($this->countGames() >= self::MAX_GAMES) {
@@ -171,6 +206,7 @@ class ApiController extends Controller {
 			'opening' => $qb->createNamedParameter($s('opening', 200)),
 			'played_at' => $qb->createNamedParameter((int)($r['played_at'] ?? time()), IQueryBuilder::PARAM_INT),
 			'my_color' => $qb->createNamedParameter($my), 'thumb' => $qb->createNamedParameter($thumb),
+			'summary' => $qb->createNamedParameter($sum === null ? null : json_encode($sum)),
 			'created' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
 		]);
 		try {
@@ -236,7 +272,7 @@ class ApiController extends Controller {
 			return $this->err(413, 'Datei zu groß');
 		}
 		$recs = is_array($b['records'] ?? null) ? array_slice($b['records'], 0, 1000) : [];
-		$c = ['new' => 0, 'dup' => 0, 'skipped' => (int)($b['skipped'] ?? 0)];
+		$c = ['new' => 0, 'dup' => 0, 'upd' => 0, 'skipped' => (int)($b['skipped'] ?? 0)];
 		$this->db->beginTransaction();
 		try {
 			foreach ($recs as $r) {
@@ -618,11 +654,12 @@ class ApiController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/api/insights')]
 	public function insights(): JSONResponse {
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('source', 'result', 'my_color', 'played_at', 'opening', 'summary', 'time_control')->from('st_games')
+		$qb->select('id', 'source', 'result', 'my_color', 'played_at', 'opening', 'summary', 'time_control')->from('st_games')
 			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
 			->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(300);
 		$games = $qb->executeQuery()->fetchAll();
 		foreach ($games as &$g) {
+			$g['id'] = (int)$g['id'];
 			$g['played_at'] = $g['played_at'] === null ? null : (int)$g['played_at'];
 			$g['summary'] = $g['summary'] ? json_decode($g['summary'], true) : null;
 		}

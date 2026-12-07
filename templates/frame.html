@@ -309,7 +309,12 @@ body.modal-on{overflow:hidden}
 .tvnetw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}#tvnet{width:100%;height:auto;display:block}
 #tvnet text{fill:var(--ink);font:600 12px system-ui,sans-serif}#tvnet text.v{fill:var(--mute);font-weight:500;font-size:11px}#tvnet text.lo{fill:var(--mute)}#tvnet .g{fill:none;stroke:var(--line)}#tvnet .ax{cursor:pointer}
 #tvnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:2}#tvnet .pt{fill:var(--ok)}#tvnet .pt.lo{fill:var(--card);stroke:var(--mute);stroke-dasharray:2 2}
-#tvf{margin-bottom:10px}.tvr{display:grid;grid-template-columns:minmax(0,1fr) 34%  32px;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:6px}
+#tvf{margin-bottom:10px}.tvrc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:12px}.tvrr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.tvsrc{font-size:12px;color:var(--mute);width:72px}.tvch{display:inline-flex;align-items:baseline;gap:5px;border:1px solid var(--line);border-radius:10px;padding:4px 9px}.tvch small{color:var(--mute);font-size:12px}.tvch b{font-size:15px}.tvch i{font-style:normal;font-size:11px}.tvch i.up{color:var(--ok)}.tvch i.dn{color:var(--bad)}
+.tvleg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px;margin-top:6px}.tvleg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}.tvleg small{margin-left:auto;color:var(--mute)}
+.tvch2{width:100%;height:auto;display:block}.tvch2 text{fill:var(--mute);font:11px system-ui,sans-serif}.tvch2 .gl{stroke:var(--line)}
+.tvsy{margin-top:12px;padding:10px 12px;border:1px dashed var(--line);border-radius:14px}.tvsyt{font-size:13px}.tvsyb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.tvsyb small{flex:1;color:var(--mute)}.tvsym{display:block;margin-top:6px;color:var(--mute)}
+.tvr{display:grid;grid-template-columns:minmax(0,1fr) 34%  32px;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:6px}
 .tvr.go{cursor:pointer}.tvr b{display:block;font-size:14px;font-weight:600}.tvr small{color:var(--mute);font-size:12px}.tvb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.tvb i{display:block;height:100%;background:var(--ok);border-radius:4px}.tvb i.mid{background:#d4a017}.tvb i.low{background:var(--bad)}
 .tvr>span{text-align:right;font-weight:650;font-size:14px}.tvh{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tgrp{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tgh b{display:block;font-size:16px;font-weight:650}.tgh small{color:var(--mute)}
@@ -391,6 +396,8 @@ body.modal-on{overflow:hidden}
 
 <div id="tview" class="tview hide">
  <div id="tvhello"></div>
+ <div id="tvrate"></div>
+ <div id="tvsync"></div>
  <div class="tvgrid">
   <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p></div>
   <div><div class="seg sub" id="tvf"><button data-f="open">Eröffnungen</button><button data-f="tac">Taktik</button><button data-f="end">Endspiele</button><button data-f="games">Partien</button></div><div id="tvlist"></div></div>
@@ -3553,7 +3560,73 @@ async function coReview(fb,r){
 function coOnL(){try{return CO.on}catch(e){return false}}
 /* ================= Trainer: Leistungsprofil ================= */
 const TV={data:null,f:ls.get('ot-tvf','open'),sk:null};
-async function tvOpen(){TV.data=null;tvRender();let d={};try{if(window.__SERVER&&typeof api=='function')d=await api('/api/insights')}catch(e){d={err:e.message}}TV.data=d||{};if(view=='coach')tvRender()}
+async function tvOpen(){TV.data=null;tvRender();let d={};
+ await Promise.all([(async()=>{try{if(window.__SERVER&&typeof api=='function')d=await api('/api/insights')}catch(e){d={err:e.message}}})(),tvRatings()]);
+ TV.data=d||{};if(view=='coach')tvRender()}
+async function tvRatings(force){
+ try{const c=JSON.parse(ls.get('ot-tvr','null'));if(!force&&c&&Date.now()-c.t<3600e3){TV.rt=c;return}}catch(e){}
+ let me=null;try{if(window.__SERVER&&typeof api=='function')me=await api('/api/me')}catch(e){}
+ const u=(me&&me.user)||{},o={t:Date.now(),li:null,cc:null,liName:u.lichess||'',ccName:u.chesscom||''};
+ const J=async url=>{try{const r=await fetch(url);return r.ok?await r.json():null}catch(e){return null}};
+ if(u.lichess){const n=encodeURIComponent(u.lichess),[a,h]=await Promise.all([J('https://lichess.org/api/user/'+n),J('https://lichess.org/api/user/'+n+'/rating-history')]);
+  if(a){const P=a.perfs||{},pk=k=>P[k]&&P[k].games?{r:P[k].rating,n:P[k].games,prog:P[k].prog||0}:null;
+   o.li={rapid:pk('rapid'),blitz:pk('blitz'),classical:pk('classical'),puzzle:pk('puzzle'),hist:(h||[]).filter(x=>['Rapid','Blitz','Classical','Puzzles'].includes(x.name)&&x.points&&x.points.length).map(x=>({n:x.name,p:x.points}))}}}
+ if(u.chesscom){const st=await J('https://api.chess.com/pub/player/'+encodeURIComponent(u.chesscom.toLowerCase())+'/stats');
+  if(st){const g=k=>st[k]&&st[k].last?{r:st[k].last.rating,n:['win','loss','draw'].reduce((x,y)=>x+((st[k].record||{})[y]||0),0)}:null;
+   o.cc={rapid:g('chess_rapid'),blitz:g('chess_blitz'),puzzle:st.tactics&&st.tactics.highest?{r:st.tactics.highest.rating,n:0}:null}}}
+ TV.rt=o;ls.set('ot-tvr',JSON.stringify(o));
+}
+function tvRateHTML(){
+ const o=TV.rt;if(!o||(!o.li&&!o.cc))return'';
+ const chip=(l,x)=>x?`<span class="tvch"><small>${l}</small><b>${x.r}</b>${x.prog?`<i class="${x.prog>0?'up':'dn'}">${x.prog>0?'▲':'▼'}${Math.abs(x.prog)}</i>`:''}</span>`:'';
+ let h='<div class="tvrc">';
+ if(o.li)h+=`<div class="tvrr"><span class="tvsrc">Lichess</span>${chip('Rapid',o.li.rapid)}${chip('Blitz',o.li.blitz)}${chip('Klassisch',o.li.classical)}${chip('Aufgaben',o.li.puzzle)}</div>`;
+ if(o.cc)h+=`<div class="tvrr"><span class="tvsrc">Chess.com</span>${chip('Rapid',o.cc.rapid)}${chip('Blitz',o.cc.blitz)}${chip('Taktik (best)',o.cc.puzzle)}</div>`;
+ const H=o.li&&o.li.hist;if(H&&H.length){const now=Date.now(),from=now-92*864e5,col={Rapid:'var(--ok)',Blitz:'#3a7dd6',Classical:'#8e6cc9',Puzzles:'#e07b39'},nm={Rapid:'Rapid',Blitz:'Blitz',Classical:'Klassisch',Puzzles:'Aufgaben'};
+  const ser=H.map(x=>{const pts=x.p.map(([y,m,d,r])=>[Date.UTC(y,m,d),r]);const before=pts.filter(p=>p[0]<from).pop(),inn=pts.filter(p=>p[0]>=from);const a=(before?[[from,before[1]]]:[]).concat(inn);if(a.length)a.push([now,a[a.length-1][1]]);return{n:x.n,a}}).filter(x=>x.a.length>1);
+  if(ser.length){const all=ser.flatMap(x=>x.a.map(p=>p[1])),lo=Math.floor((Math.min(...all)-30)/50)*50,hi=Math.ceil((Math.max(...all)+30)/50)*50,W=900,Hh=170,X=t=>40+(t-from)/(now-from)*(W-50),Y=r=>Hh-20-(r-lo)/(hi-lo)*(Hh-30);
+   let sv=`<svg class="tvch2" viewBox="0 0 ${W} ${Hh}">`;for(let r=lo;r<=hi;r+=Math.max(50,Math.round((hi-lo)/4/50)*50)){sv+=`<line x1="40" x2="${W-10}" y1="${Y(r)}" y2="${Y(r)}" class="gl"/><text x="34" y="${Y(r)+4}" text-anchor="end">${r}</text>`}
+   [0,1,2,3].forEach(i=>{const t=from+i*(now-from)/3,d=new Date(t);sv+=`<text x="${X(t)}" y="${Hh-4}" text-anchor="middle">${d.getDate()}.${d.getMonth()+1}.</text>`});
+   ser.forEach(x=>{let pth='';x.a.forEach((p,i)=>{const px=X(p[0]).toFixed(1),py=Y(p[1]).toFixed(1);pth+=i?` H${px} V${py}`:`M${px} ${py}`});sv+=`<path d="${pth}" fill="none" stroke="${col[x.n]}" stroke-width="2"${x.n=='Blitz'?' stroke-dasharray="6 4"':x.n=='Puzzles'?' stroke-dasharray="2 3"':''}/>`});
+   sv+='</svg>';h+=`<div class="tvleg">${ser.map(x=>`<span><i style="background:${col[x.n]}"></i>${nm[x.n]} ${x.a[x.a.length-1][1]}</span>`).join('')}<small>letzte 3 Monate</small></div>`+sv}}
+ return h+'</div>';
+}
+const TVA={run:false,done:0,tot:0,stop:false,msg:''};
+async function tvQuick(pgn,my){
+ const c=new Chess();if(!c.load_pgn(pgn,{sloppy:true}))return null;const h=c.history({verbose:true}).slice(0,120);if(h.length<4)return null;
+ const g=new Chess(),fens=[g.fen()];h.forEach(m=>{g.move(m);fens.push(g.fen())});
+ const ev=[];for(const f of fens){if(TVA.stop)return null;ev.push(await evalPos(f,90))}
+ const ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]},acc=[],s={blun:0,mist:0,inacc:0,mmate:0,src:'quick'};
+ for(let i=0;i<h.length;i++){if((i%2==0)!=(my=='w'))continue;const a=ev[i],b=ev[i+1];if(!a||!b||a.src=='keine'||b.src=='keine')continue;
+  const b0=fens[i].split(' ')[0],k=i<20?'o':(b0.match(/[qrbnQRBN]/g)||[]).length<=6?'e':'m',p=ph[k];p[3]++;
+  let d=pov(a,my)-pov(b,my);const miss=isMateFor(a,my)&&!isMateFor(b,my)&&b.mate!==0;
+  if(miss){s.mmate++;p[0]++}else if(d>=.3){s.blun++;p[0]++}else if(d>=.2){s.mist++;p[1]++}else if(d>=.1){s.inacc++;p[2]++}
+  acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,d)*50)-3.1669)))}
+ s.ph=ph;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length);return s;
+}
+async function tvAnalyzeAll(){
+ if(TVA.run||!TV.data)return;const list=(TV.data.games||[]).filter(g=>!g.summary&&g.my_color&&g.id);
+ TVA.run=true;TVA.stop=false;TVA.done=0;TVA.tot=list.length;TVA.msg='';tvSync();
+ for(const g of list){if(TVA.stop)break;
+  try{const r=await api('/api/games/'+g.id);const sm=r&&r.pgn?await tvQuick(r.pgn,g.my_color):null;if(sm&&!TVA.stop){await api('/api/games/'+g.id,{method:'PUT',body:JSON.stringify({summary:sm})});g.summary=sm}}catch(e){}
+  TVA.done++;tvSync()}
+ TVA.run=false;TVA.msg=TVA.stop?'Angehalten – du kannst später weitermachen.':'Fertig ausgewertet.';if(view=='coach')tvRender();else tvSync();
+}
+async function tvResync(){
+ TVA.msg='Hole deine Lichess-Analysen …';tvSync();
+ try{const r=await api('/api/import/resync',{method:'POST'});TVA.msg=`${r.withAn} analysierte Lichess-Partien gefunden, ${r.upd} davon neu übernommen${r.new?`, ${r.new} Partien neu importiert`:''}.`}
+ catch(e){TVA.msg='Abgleich nicht möglich: '+(e.message||e)}
+ await tvRatings(true);let d={};try{d=await api('/api/insights')}catch(e){}TV.data=d||{};if(view=='coach')tvRender();
+}
+function tvSync(){
+ const el=$('tvsync');if(!el||!TV.data)return;const all=TV.data.games||[],an=all.filter(g=>g.summary),li=an.filter(g=>g.summary.src=='lichess').length,qk=an.filter(g=>g.summary.src=='quick').length,open=all.filter(g=>!g.summary&&g.my_color).length;
+ let h=`<div class="tvsy"><div class="tvsyt"><b>Grundlage:</b> ${an.length} von ${all.length} Partien ausgewertet${an.length?` (${li} mit Lichess-Analyse, ${qk} Schnell-Analyse, ${an.length-li-qk} in der App)`:''}${TV.data.tac&&TV.data.tac.n?` · ${TV.data.tac.n} Taktik-Aufgaben in der App`:''}.</div>`;
+ if(TVA.run)h+=`<div class="bprog"><i style="width:${TVA.tot?TVA.done/TVA.tot*100:0}%"></i></div><div class="tvsyb"><small>Stockfish wertet aus: ${TVA.done} von ${TVA.tot} – lass die Seite offen.</small><button class="btn sm" id="tvstop">Stopp</button></div>`;
+ else{h+='<div class="tvsyb">';if(TV.rt&&TV.rt.liName&&window.__SERVER)h+=`<button class="btn sm" id="tvresync">Mit Lichess abgleichen</button>`;if(open)h+=`<button class="btn sm" id="tvall">${open} offene Partie${open==1?'':'n'} schnell auswerten</button>`;h+='</div>'}
+ if(TVA.msg)h+=`<small class="tvsym">${esc(TVA.msg)}</small>`;
+ el.innerHTML=h+'</div>';
+ const b1=$('tvresync'),b2=$('tvall'),b3=$('tvstop');if(b1)b1.onclick=tvResync;if(b2)b2.onclick=tvAnalyzeAll;if(b3)b3.onclick=()=>{TVA.stop=true};
+}
 const tvAvg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,tvMix=a=>tvAvg(a.filter(x=>x!=null)),tvCl=v=>v==null?null:Math.max(0,Math.min(10,v));
 function tvScore(g){if(!g.my_color||!g.result||g.result=='*')return null;return g.result=='1/2-1/2'?.5:(g.result=='1-0')==(g.my_color=='w')?1:0}
 function tvSkills(){
@@ -3566,7 +3639,7 @@ function tvSkills(){
  sk.open={l:'Eröffnung',v:tvCl(tvMix([po&&po.v,tried.length?10*(clean.length+.4*(tried.length-clean.length))/REP.length:null])),n:(po?po.n:0)+tried.length};
  sk.mid={l:'Mittelspiel',v:tvCl(pm&&pm.v),n:pm?pm.n:0};
  sk.end={l:'Endspiel',v:tvCl(tvMix([pe&&pe.v,egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null])),n:(pe?pe.n:0)+egd.length};
- sk.tac={l:'Taktik',v:T&&T.n>=5?tvCl((T.rating-400)/150):null,n:T?T.n:0};
+ {const rs=[];if(T&&T.n)rs.push([T.rating,T.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);sk.tac={l:'Taktik',v:tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-400)/150):null,n:tn}}
  sk.acc={l:'Genauigkeit',v:tvCl(ac.length>=3?tvAvg(ac)/10:per.length?10*Math.exp(-tvAvg(per.map(err))/5):null),n:per.length};
  const sc=all.map(tvScore).filter(x=>x!=null);sk.res={l:'Ergebnisse',v:sc.length?10*tvAvg(sc.slice(0,20)):null,n:sc.length};
  const e1=per.slice(0,10).map(err),e2=per.slice(10,20).map(err);sk._trend=e1.length>=5&&e2.length>=5?tvAvg(e2)-tvAvg(e1):null;
@@ -3609,6 +3682,7 @@ function tvList(){
  $('tvlist').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tvGo(b.dataset.go));
 }
 function tvGo(k){
+ if(k=='sync'){tvResync();return}if(k=='quick'){tvAnalyzeAll();return}
  if(k.startsWith('tac:')){const t=k.slice(4);TC.theme=t;ls.set('ot-tth',t);ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
  if(k=='tac'){ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
  if(k=='end'){ls.set('ot-lsub','endspiel');guard(()=>setView('endspiel'));return}
@@ -3618,10 +3692,10 @@ function tvGo(k){
 }
 function tvRender(){
  const co=coach(),D=TV.data;
- if(!D){$('tvhello').innerHTML=coBubHTML(esc(co.n+' schaut sich deine Daten an …'),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';return}
+ if(!D){$('tvhello').innerHTML=coBubHTML(esc(co.n+' schaut sich deine Daten an …'),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';$('tvrate').innerHTML='';$('tvsync').innerHTML='';return}
  const sk=TV.sk=tvSkills(),ok=TVK.filter(k=>sk[k].v!=null&&sk[k].n>=3);
  let t=esc(co.rv)+' ',btn=[];
- if(ok.length<2){t+='Ich kenne dich noch kaum. Analysiere ein paar deiner Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.';btn=[['games','Partien importieren',1],['tac','Taktik lösen',0]]}
+ if(ok.length<2){t+=(D.games||[]).length?`Du hast ${(D.games||[]).length} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie schnell auswerten – dann sag ich dir genau, wo du stehst.`:'Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.';btn=(D.games||[]).length?[...(TV.rt&&TV.rt.liName&&window.__SERVER?[['sync','Mit Lichess abgleichen',1]]:[]),['quick','Partien schnell auswerten',!(TV.rt&&TV.rt.liName)]]:[['games','Partien importieren',1],['tac','Taktik lösen',0]]}
  else{const so=ok.slice().sort((a,b)=>sk[b].v-sk[a].v),best=so[0],weak=so[so.length-1];
   t+=`Am stärksten bist du bei <strong>${sk[best].l}</strong> (${sk[best].v.toFixed(1).replace('.',',')}). Am meisten Luft nach oben hast du bei <strong>${sk[weak].l}</strong> (${sk[weak].v.toFixed(1).replace('.',',')}).`;
   if(sk._trend!=null)t+=sk._trend>.4?' In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!':sk._trend<-.4?' Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.':'';
@@ -3632,6 +3706,7 @@ function tvRender(){
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
  $('tvhello').querySelectorAll('[data-tvgo]').forEach(b=>b.onclick=()=>tvGo(b.dataset.tvgo));
+ $('tvrate').innerHTML=tvRateHTML();tvSync();
  tvNet(sk);tvList();
 }
 $('tvf').querySelectorAll('button').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
@@ -4606,18 +4681,27 @@ setView(['man','game','spiel','gegner','taktik','endspiel','coach'].includes(ls.
  function rec(source,ext,pgn,v,meta){const t=tags(pgn);meta=meta||{};
   return {source,ext_id:ext,pgn,thumb:v.thumb,white:meta.white||t.White,black:meta.black||t.Black,
    white_elo:meta.white_elo||t.WhiteElo,black_elo:meta.black_elo||t.BlackElo,result:meta.result||t.Result,
-   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null}}
+   played_at:meta.played_at||dateTs(t),time_control:meta.time_control||t.TimeControl,opening:meta.opening||t.Opening,my_color:meta.my_color||null,summary:meta.summary||null}}
+ // Lichess-Analyse (falls die Partie dort analysiert wurde) in unsere Zusammenfassung übersetzen
+ function liSummary(g,myc){
+  const P=((g.players||{})[myc=='w'?'white':'black'])||{},A=P.analysis;if(!A||!Array.isArray(g.analysis))return null;
+  const d=g.division||null,mid=d?(d.middle||1e9):20,end=d?(d.end||1e9):1e9,ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]};
+  g.analysis.forEach((x,i)=>{if((i%2==0)!=(myc=='w'))return;const p=ph[i<mid?'o':i<end?'m':'e'];p[3]++;
+   const j=String((x&&x.judgment&&x.judgment.name)||'').toLowerCase();if(j=='blunder')p[0]++;else if(j=='mistake')p[1]++;else if(j=='inaccuracy')p[2]++});
+  const s={blun:A.blunder||0,mist:A.mistake||0,inacc:A.inaccuracy||0,mmate:0,ph,src:'lichess'};
+  if(A.accuracy!=null)s.acc=Math.round(A.accuracy);if(A.acpl!=null)s.acpl=A.acpl;return s}
  async function send(records,skipped,imp){
-  const out={new:0,dup:0,skipped:skipped||0};
+  const out={new:0,dup:0,upd:0,skipped:skipped||0};
   for(let i=0;i<records.length||i==0;i+=100){
    const part=records.slice(i,i+100),last=i+100>=records.length;
    const j=await base('api/games/bulk',{method:'POST',body:JSON.stringify({records:part,skipped:i==0?out.skipped:0,import:last?imp:null})});
-   out.new+=j.new;out.dup+=j.dup;if(i==0)out.skipped=j.skipped;else out.skipped+=j.skipped;
+   out.new+=j.new;out.dup+=j.dup;out.upd+=j.upd||0;if(i==0)out.skipped=j.skipped;else out.skipped+=j.skipped;
    if(!records.length)break}
   return out}
  // --- Lichess (öffentliche Schnittstelle, direkt aus dem Browser) ---
- async function impLichess(name,since){
-  const p=new URLSearchParams({max:200,pgnInJson:'true',opening:'true',clocks:'false',evals:'false'});
+ async function impLichess(name,since,opt){
+  const p=new URLSearchParams({max:(opt&&opt.max)||200,pgnInJson:'true',opening:'true',clocks:'false',evals:'true',accuracy:'true',division:'true'});
+  if(opt&&opt.analysed)p.set('analysed','true');
   if(since){p.set('since',since+1);p.set('sort','dateAsc')}
   const r=await fetch(`https://lichess.org/api/games/user/${encodeURIComponent(name)}?${p}`,{headers:{Accept:'application/x-ndjson'}});
   if(r.status==404)throw new Error(`Lichess-Benutzer „${name}“ nicht gefunden`);
@@ -4628,13 +4712,16 @@ setView(['man','game','spiel','gegner','taktik','endspiel','coach'].includes(ls.
    if(!line.trim())continue;let g;try{g=JSON.parse(line)}catch(e){continue}
    if(!['standard','fromPosition'].includes(g.variant||'standard')||!g.pgn)continue;
    const v=check(g.pgn);if(!v){skipped++;continue}
-   const pw=g.players.white||{},pb=g.players.black||{};
-   recs.push(rec('lichess','li:'+g.id,g.pgn,v,{white:(pw.user||{}).name||'Computer',black:(pb.user||{}).name||'Computer',
+   const pw=g.players.white||{},pb=g.players.black||{},ln=name.toLowerCase(),myc=((pw.user||{}).name||'').toLowerCase()==ln?'w':((pb.user||{}).name||'').toLowerCase()==ln?'b':null;
+   recs.push(rec('lichess','li:'+g.id,g.pgn,v,{my_color:myc,summary:myc?liSummary(g,myc):null,white:(pw.user||{}).name||'Computer',black:(pb.user||{}).name||'Computer',
     white_elo:String(pw.rating||''),black_elo:String(pb.rating||''),
     result:g.winner=='white'?'1-0':g.winner=='black'?'0-1':['draw','stalemate'].includes(g.status)?'1/2-1/2':'*',
     played_at:Math.floor((g.createdAt||0)/1000),time_control:g.speed,opening:(g.opening||{}).name}));
    newest=Math.max(newest,g.lastMoveAt||g.createdAt||0)}
+  if(opt&&opt.resync){const o=await send(recs,skipped,null);return{n:recs.length,withAn:recs.filter(r=>r.summary).length,upd:o.upd||0,new:o.new}}
   return (await send(recs,skipped,newest?{source:'lichess',last_ts:newest}:null)).new}
+ // Bereits importierte Lichess-Partien mit ihren Lichess-Analysen ergänzen
+ async function ncResync(){const me=await base('api/me');if(!me.user.lichess)throw new Error('Kein Lichess-Name eingetragen.');return impLichess(me.user.lichess,0,{max:300,analysed:true,resync:true})}
  // --- Chess.com (monatliche Archive) ---
  async function impChesscom(name,since){
   const r=await fetch(`https://api.chess.com/pub/player/${encodeURIComponent(name.toLowerCase())}/games/archives`);
@@ -4678,6 +4765,7 @@ setView(['man','game','spiel','gegner','taktik','endspiel','coach'].includes(ls.
  api=async function(path,opt){
   const p=String(path).replace(/^\//,''),m=((opt&&opt.method)||'GET').toUpperCase();
   if(p=='api/import'&&m=='POST')return ncImport();
+  if(p=='api/import/resync'&&m=='POST')return ncResync();
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
   return base(path,opt)};
