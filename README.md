@@ -1,16 +1,44 @@
 # Schachtrainer
 
-Ein Schach-Trainingscenter für deine Nextcloud. Oberfläche auf Deutsch.
-*A chess training center for Nextcloud (German user interface).*
+Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
+*A chess training center for Nextcloud – with a personal coach. German and English, more languages in progress.*
 
+![Trainer](screenshots/1-trainer.png)
+
+* **Trainer:** Skill-Netz aus deinen letzten 30 Partien (Eröffnung, Mittelspiel, Endspiel, Taktik, Sicherheit) mit Trend
+  und einem konkreten Vorschlag, was du als Nächstes üben solltest. Fünf Trainer-Persönlichkeiten – von der lieben
+  Oma Erna bis zur eisernen Irina – kommentieren beim Spielen, jede in ihrem eigenen Ton.
 * **Lernen:** Eröffnungs-Repertoire und Katalog mit 59 Varianten (Zug für Zug erklärt), Taktik-Aufgaben aus der
   freien Lichess-Puzzle-Datenbank, Grundendspiele gegen Stockfish.
-* **Üben:** eigene Partien importieren (PGN, Lichess, Chess.com), mit Stockfish analysieren, eigene Fehler als Aufgaben lösen,
-  sich auf einen bestimmten Gegner vorbereiten.
+* **Üben:** eigene Partien importieren (PGN, Lichess, Chess.com); sie werden im Hintergrund mit Stockfish ausgewertet.
+  **Deine eigenen Fehler üben** – sortiert nach Fehlerart (Figur ungedeckt, Matt übersehen, Drohung übersehen, Taktik übersehen).
+  Sich auf einen bestimmten Gegner vorbereiten.
 * **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute echte Spieler oder live auf Lichess/Chess.com.
 * **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
 
-![Lernen](screenshots/1-lernen.png)
+| | |
+|---|---|
+| ![Skill-Netz](screenshots/2-skill-netz.png) | ![Lernen](screenshots/3-lernen.png) |
+| ![Spielen mit Trainer](screenshots/4-spielen.png) | ![Gegner vorbereiten](screenshots/5-gegner.png) |
+| ![Deine Fehler üben](screenshots/6-deine-fehler.png) | |
+
+*Alle Screenshots mit Beispieldaten.*
+
+## Installation
+1. App aus dem Nextcloud App Store installieren (oder dieses Verzeichnis nach `apps/schachtrainer` kopieren).
+2. Für die **Auswertung im Hintergrund** Stockfish auf dem Server installieren: `apt install stockfish`
+   (Debian/Ubuntu). Ohne Stockfish – z. B. bei Nextcloud AIO – übernimmt die Schachtrainer Engine das, sonst der Browser.
+3. Hintergrundaufgaben auf **Cron** stellen (*Verwaltung → Grundeinstellungen*), damit die Auswertung auch ohne offene Seite läuft.
+4. Unter *Verwaltung → Schachtrainer*: Auswertung, Rechenzeit, Engine, KI-Trainer und Übersetzungen einstellen.
+
+## Sprachen / Übersetzen
+Alle Texte stehen in **einer Tabelle**: [`l10n/texts.csv`](l10n/texts.csv) – eine Zeile je Text, eine Spalte je Sprache
+(Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Chinesisch, Russisch). Eine neue Sprache = eine neue Spalte.
+Admins können Übersetzungen unter *Verwaltung → Schachtrainer → Übersetzungen* direkt verbessern und per Knopf hier
+vorschlagen. Etappe 1 (Menüs, Trainer) ist übersetzt; Lernen, Üben und Spielen folgen.
+
+*All texts live in one table, [`l10n/texts.csv`](l10n/texts.csv) – one row per text, one column per language.
+Improvements are welcome as issues or pull requests.*
 
 ## Warum es den Schachtrainer gibt
 Ich nutze Nextcloud seit Jahren als Zentrum meines digitalen Alltags – selbst gehostet, frei und ohne Konzern dazwischen.
@@ -31,7 +59,7 @@ copy it, use it, improve it. If you develop it further, please give your improve
 
 | App | Was | Voraussetzung |
 |---|---|---|
-| **Schachtrainer** (`schachtrainer`, dieses Verzeichnis) | die ganze Oberfläche; Daten in der Nextcloud-Datenbank, Stockfish läuft im Browser | jede Nextcloud 30–34, **kein Docker** |
+| **Schachtrainer** (`schachtrainer`, dieses Verzeichnis) | die ganze Oberfläche; Daten in der Nextcloud-Datenbank; Stockfish im Browser und – falls installiert – auf dem Server | jede Nextcloud 30–35, **kein Docker** |
 | **Schachtrainer Engine** (`schachtrainer_engine`, Ordner `engine/`) | rechnet zusätzlich: menschlich spielende Gegner (Maia/lc0) und Bots nach echten Lichess-/Chess.com-Spielern | AppAPI mit Docker-Deploy-Daemon – oder ein eigener Server mit Docker |
 
 Die Engine ist optional. Auf derselben Nextcloud findet der Schachtrainer sie automatisch.
@@ -63,7 +91,9 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
   und veröffentlicht im App Store, wenn die Geheimnisse `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN` hinterlegt sind.
 
 ## Datenschutz / externe Dienste
-* Der Browser ruft Lichess (`lichess.org`) und Chess.com (`api.chess.com`) nur beim Import eigener Partien ab.
+* Alle Partien, Auswertungen und Ergebnisse bleiben in der Datenbank deiner Nextcloud.
+* Der Browser ruft Lichess (`lichess.org`) und Chess.com (`api.chess.com`) nur beim Import eigener Partien und für die
+  Anzeige deiner öffentlichen Wertungen ab.
 * Die Engine ruft Lichess und Chess.com nur beim Bot-Bau ab.
 * KI: nur über den KI-Anbieter, den die Nextcloud-Administration eingerichtet hat.
 

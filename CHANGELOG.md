@@ -1,0 +1,20 @@
+# Changelog
+
+## 1.1.0 – 2026-12-07
+### Neu
+- Reiter **Trainer**: Skill-Netz (Eröffnung, Mittelspiel, Endspiel, Taktik, Sicherheit) aus den letzten 30 Partien mit Trend,
+  Kennzahlen (Genauigkeit, Bilanz), Lichess-/Chess.com-Wertungen mit Verlauf und ein konkreter Übungsvorschlag.
+- **Trainer-Persönlichkeiten** (fünf Stufen von Lob bis Kritik) kommentieren beim Spielen, in der Vorbereitung und beim Lernen –
+  einheitlich als Sprechblase, mit Tipp-Effekt und „mehr/weniger“ für lange Texte.
+- **Auswertung im Hintergrund** mit Stockfish auf dem Server (Cron), alternativ über die Schachtrainer Engine;
+  Lichess-Analysen werden beim Import übernommen.
+- **Deine Fehler üben**: Stellungen aus eigenen Partien, sortiert nach Fehlerart.
+- Gegner-Vorbereitung: Begrüßung mit Gegnerprofil, Lernen/Üben je Farbe.
+- **Mehrsprachigkeit** über eine Übersetzungstabelle (`l10n/texts.csv`), Übersetzungen in der Verwaltung verbesserbar.
+- Verwaltung: Einstellungen für die Server-Auswertung (an/aus, Stockfish-Pfad, Rechenzeit) und Übersetzungen.
+
+### Geändert
+- Export & Optionen im Einstellungsmenü, Namensherkunft als Frage an den Trainer.
+
+## 1.0.0
+- Erste Version: Lernen, Üben, Spielen, optionale Engine.

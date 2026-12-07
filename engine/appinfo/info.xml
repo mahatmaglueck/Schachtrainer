@@ -20,13 +20,13 @@ The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
 **Why it exists:** Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone: copy it, use it, improve it – and please give your improvements back to the community, just as the AGPL intends. – Rene Wolff, developed with the help of Claude (Anthropic)]]></description>
 	<version>1.0.0</version>
 	<licence>agpl</licence>
-	<author homepage="https://github.com/mahatmaglueck/schachtrainer">Rene Wolff</author>
+	<author homepage="https://github.com/mahatmaglueck/Schachtrainer">Rene Wolff</author>
 	<namespace>Schachtrainer</namespace>
 	<category>games</category>
 	<category>tools</category>
-	<website>https://github.com/mahatmaglueck/schachtrainer</website>
-	<bugs>https://github.com/mahatmaglueck/schachtrainer/issues</bugs>
-	<repository type="git">https://github.com/mahatmaglueck/schachtrainer</repository>
+	<website>https://github.com/mahatmaglueck/Schachtrainer</website>
+	<bugs>https://github.com/mahatmaglueck/Schachtrainer/issues</bugs>
+	<repository type="git">https://github.com/mahatmaglueck/Schachtrainer</repository>
 	<dependencies>
 		<nextcloud min-version="30" max-version="35"/>
 	</dependencies>
