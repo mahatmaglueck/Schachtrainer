@@ -68,7 +68,18 @@ class Analyser {
 				$o['mot'][$k] = max(0, min(1000, (int)($s['mot'][$k] ?? 0)));
 			}
 		}
-		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
+		if (isset($s['ex']) && is_array($s['ex'])) {
+			$o['ex'] = [];
+			foreach (array_slice($s['ex'], 0, 12) as $e) {
+				$u = '/^[a-h][1-8][a-h][1-8][qrbn]?$/';
+				if (is_array($e) && in_array($e['t'] ?? '', ['hang', 'mate', 'mated', 'other'], true)
+					&& is_string($e['fen'] ?? null) && preg_match('#^[1-8pnbrqkPNBRQK/]+ [wb] [KQkq-]+ [a-h1-8-]+ \d+ \d+$#', $e['fen'])
+					&& preg_match($u, (string)($e['pre'] ?? '')) && preg_match($u, (string)($e['best'] ?? '')) && preg_match($u, (string)($e['mine'] ?? ''))) {
+					$o['ex'][] = ['t' => $e['t'], 'ply' => (int)($e['ply'] ?? 0), 'fen' => $e['fen'], 'pre' => $e['pre'], 'best' => $e['best'], 'mine' => $e['mine'], 'loss' => (int)($e['loss'] ?? 0)];
+				}
+			}
+		}
+				if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
 			$o['src'] = $s['src'];
 		}
 		return isset($o['blun']) ? $o : null;
@@ -126,6 +137,7 @@ class Analyser {
 		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
 		$s = ['blun' => 0, 'mist' => 0, 'inacc' => 0, 'mmate' => 0];
 		$mot = ['hang' => 0, 'mate' => 0, 'mated' => 0, 'other' => 0];
+		$ex = [];
 		$acc = [];
 		$sg = $my === 'w' ? 1 : -1;
 		for ($i = 0; $i < $n; $i++) {
@@ -146,18 +158,29 @@ class Analyser {
 			$ph[$k][3]++;
 			$d = $sg * (self::wc($a) - self::wc($b));
 			$miss = self::mateFor($a, $my) && !self::mateFor($b, $my) && $b['mate'] !== 0;
+			$type = null;
 			if ($miss) {
 				$mot['mate']++;
+				$type = 'mate';
 			} elseif ($d >= 0.2) {
 				// Welche Art Fehler? Gegner hat Matt – Figur hängt – sonst ein taktischer Schlag
 				$opp = $my === 'w' ? 'b' : 'w';
 				if (self::mateFor($b, $opp)) {
 					$mot['mated']++;
+					$type = 'mated';
 				} else {
 					$fa = $b['best'] ? $sf->fen(array_slice($uci, 0, $i + 1)) : null;
 					$pc = $fa ? self::pieceAt($fa, substr($b['best'], 2, 2)) : null;
 					$mine = $pc !== null && ($my === 'w' ? ctype_upper($pc) : ctype_lower($pc));
-					$mot[$mine ? 'hang' : 'other']++;
+					$type = $mine ? 'hang' : 'other';
+					$mot[$type]++;
+				}
+			}
+			// Stellung für „Deine Fehler üben“: vor dem letzten Gegnerzug, Lösung = Gegnerzug + bester Zug
+			if ($type !== null && $i >= 1 && $a['best'] && count($ex) < 12) {
+				$fp = $sf->fen(array_slice($uci, 0, $i - 1));
+				if ($fp) {
+					$ex[] = ['t' => $type, 'ply' => $i, 'fen' => $fp, 'pre' => $uci[$i - 1], 'best' => $a['best'], 'mine' => $uci[$i], 'loss' => (int)round(max(0, $d) * 50)];
 				}
 			}
 			if ($miss) {
@@ -177,6 +200,7 @@ class Analyser {
 		}
 		$s['ph'] = $ph;
 		$s['mot'] = $mot;
+		$s['ex'] = $ex;
 		if ($acc) {
 			$s['acc'] = (int)round(array_sum($acc) / count($acc));
 		}
@@ -195,7 +219,7 @@ class Analyser {
 						$qb->expr()->like('summary', $qb->createNamedParameter('%"src":"server"%')),
 						$qb->expr()->like('summary', $qb->createNamedParameter('%"src":"lichess"%')),
 					),
-					$qb->expr()->notLike('summary', $qb->createNamedParameter('%"mot":%')),
+					$qb->expr()->notLike('summary', $qb->createNamedParameter('%"ex":%')),
 					$qb->expr()->isNotNull('uci'),
 				),
 			))

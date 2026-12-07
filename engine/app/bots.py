@@ -405,6 +405,8 @@ async def analyse_uci(moves, color, t=0.12):
     ph = {"o": [0, 0, 0, 0], "m": [0, 0, 0, 0], "e": [0, 0, 0, 0]}
     s = {"blun": 0, "mist": 0, "inacc": 0, "mmate": 0}
     mot = {"hang": 0, "mate": 0, "mated": 0, "other": 0}
+    ex = []
+    fens = [chess.Board().fen()]
     acc = []
     sg = 1 if color == "w" else -1
     opp = "b" if color == "w" else "w"
@@ -414,7 +416,9 @@ async def analyse_uci(moves, color, t=0.12):
     for i, mv in enumerate(moves):
         mine = board.turn == me
         k = {"eroeffnung": "o", "mittelspiel": "m", "endspiel": "e"}[phase_of(board, i)]
+        best_here = best.get(board.fen())
         board.push_uci(mv)
+        fens.append(board.fen())
         cur = await ev(board)
         cur_w = wc(cur, board)
         if mine:
@@ -422,15 +426,21 @@ async def analyse_uci(moves, color, t=0.12):
             p[3] += 1
             d = sg * (prev_w - cur_w)
             missed = mate_for(prev) and not mate_for(cur) and cur[0] != "mate0"
+            typ = None
             if missed:
-                mot["mate"] += 1
+                typ = "mate"
             elif d >= 0.2:
                 if mate_for(cur, opp):
-                    mot["mated"] += 1
+                    typ = "mated"
                 else:
                     bm = best.get(board.fen())
                     pc = board.piece_at(bm.to_square) if bm else None
-                    mot["hang" if pc is not None and pc.color == me else "other"] += 1
+                    typ = "hang" if pc is not None and pc.color == me else "other"
+            if typ:
+                mot[typ] += 1
+                if i >= 1 and best_here is not None and len(ex) < 12:
+                    ex.append({"t": typ, "ply": i, "fen": fens[i - 1], "pre": moves[i - 1], "best": best_here.uci(),
+                               "mine": mv, "loss": round(max(0.0, d) * 50)})
             if missed:
                 s["mmate"] += 1
                 p[0] += 1
@@ -447,6 +457,7 @@ async def analyse_uci(moves, color, t=0.12):
         prev, prev_w = cur, cur_w
     s["ph"] = ph
     s["mot"] = mot
+    s["ex"] = ex
     if acc:
         s["acc"] = round(sum(acc) / len(acc))
     s["src"] = "server"

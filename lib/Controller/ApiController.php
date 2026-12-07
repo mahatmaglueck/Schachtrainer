@@ -646,6 +646,9 @@ class ApiController extends Controller {
 			$g['id'] = (int)$g['id'];
 			$g['played_at'] = $g['played_at'] === null ? null : (int)$g['played_at'];
 			$g['summary'] = $g['summary'] ? json_decode($g['summary'], true) : null;
+			if (is_array($g['summary'])) {
+				unset($g['summary']['ex']);
+			}
 			if (is_array($g['summary']) && isset($g['summary']['err'])) {
 				$g['summary'] = null;
 				$g['bad'] = true;
@@ -742,6 +745,35 @@ class ApiController extends Controller {
 			return $this->err(502, 'Die Engine ist nicht erreichbar.');
 		}
 		return new JSONResponse($r);
+	}
+
+	/** Eigene Fehler aus den Partien, nach Fehlerart – für „Deine Fehler üben“. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/mistakes')]
+	public function mistakes(string $type = '', int $limit = 40): JSONResponse {
+		if (!in_array($type, ['hang', 'mated', 'mate', 'other'], true)) {
+			return $this->err(400, 'Unbekannte Fehlerart');
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id', 'played_at', 'white', 'black', 'my_color', 'summary')->from('st_games')
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->andWhere($qb->expr()->like('summary', $qb->createNamedParameter('%"ex":%')))
+			->orderBy('played_at', 'DESC')->setMaxResults(200);
+		$out = [];
+		foreach ($qb->executeQuery()->fetchAll() as $g) {
+			$s = json_decode((string)$g['summary'], true);
+			foreach (($s['ex'] ?? []) as $e) {
+				if (($e['t'] ?? '') !== $type || empty($e['fen']) || empty($e['best'])) {
+					continue;
+				}
+				$out[] = $e + ['game' => (int)$g['id'], 'at' => $g['played_at'] === null ? null : (int)$g['played_at'],
+					'opp' => $g['my_color'] === 'w' ? $g['black'] : $g['white']];
+				if (count($out) >= max(1, min(100, $limit))) {
+					break 2;
+				}
+			}
+		}
+		return new JSONResponse($out);
 	}
 
 	/** Verbesserte Übersetzungen dieser Nextcloud (von der Verwaltung gepflegt). */
