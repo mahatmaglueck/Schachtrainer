@@ -424,9 +424,10 @@ body .vnav .vlbl{font-size:13px;font-variant-numeric:tabular-nums}
 body .tacrate{font-size:12.5px}
 .tthd{margin-top:10px;background:var(--surf);border-radius:12px;padding:0 12px}.tthd summary{list-style:none;display:flex;gap:8px;align-items:center;padding:11px 0;cursor:pointer;font-size:14px;color:var(--mute)}.tthd summary::-webkit-details-marker{display:none}.tthd summary b{color:var(--ink);font-weight:600;flex:1}.tthd summary span{color:var(--acc);font-size:13px}.tthd[open] summary span{visibility:hidden}.tthd .chips{padding-bottom:12px}
 /* ===== Zen-Modus: nur Brett, Zugleiste, Kommentar ===== */
+:root{--zenbg:#e9e5de}@media (prefers-color-scheme:dark){:root{--zenbg:#050506}}
 .zenx,.zenmore{display:none}
 body.zenon{overflow:hidden}
-body.zenon .zhost{position:fixed;inset:0;z-index:250;background:var(--bg);overflow:auto;margin:0;max-width:none;padding:calc(max(8px,env(safe-area-inset-top)) + 42px) 12px 28px}
+body.zenon .zhost{position:fixed;inset:0;z-index:250;background:var(--zenbg);overflow:auto;margin:0;max-width:none;padding:calc(max(8px,env(safe-area-inset-top)) + 42px) 12px 28px}
 body.zenon .zhost>*{max-width:560px;margin-left:auto;margin-right:auto}
 body.zenon .zhost .bbox,body.zenon .zhost .zbbox{width:min(100%,calc(100dvh - 250px))!important;max-width:100%!important}
 body.zenon .zhost :is(.otop,.zeval,#legend,#glegend,.ztop,#trace){display:none!important}
@@ -1647,10 +1648,18 @@ const ZEN={on:false,host:null};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
 function zenHost(){const z=$('zen');if(z&&!z.classList.contains('hide')&&z.offsetParent)return z;return document.querySelector('.bwrap')}
 function zenParent(on){try{const a=window.parent&&window.parent!==window&&window.parent.document.getElementById('schachtrainer-app');if(a){a.classList.toggle('st-zen',on);window.parent.document.body.classList.toggle('st-zen-body',on)}}catch(e){}}
-function zenOn(){if(ZEN.on||!zenAllowed())return;const h=zenHost();if(!h)return;ZEN.on=true;ZEN.host=h;h.classList.add('zhost');
+function zenOn(){if(ZEN.on||!zenAllowed())return;const h=zenHost();if(!h)return;const bb=h.querySelector('.bbox,.zbbox'),r0=bb&&bb.getBoundingClientRect();ZEN.on=true;ZEN.host=h;h.classList.add('zhost');
  let m=h.querySelector(':scope>.zenmore');if(!m){m=document.createElement('button');m.type='button';m.className='zenmore';h.appendChild(m);m.onclick=()=>{document.body.classList.toggle('zenbtns');zenMore()}}
- document.body.classList.add('zenon');document.body.classList.remove('zenbtns');zenMore();zenParent(true);$('zmenu').classList.add('hide');window.scrollTo(0,0);zenDone()}
-function zenOff(){if(!ZEN.on)return;ZEN.on=false;document.body.classList.remove('zenon','zenbtns');if(ZEN.host)ZEN.host.classList.remove('zhost');ZEN.host=null;zenParent(false);const x=$('zenx');x.classList.remove('sure');x.textContent='✕';draw()}
+ document.body.classList.add('zenon');document.body.classList.remove('zenbtns');zenMore();zenParent(true);$('zmenu').classList.add('hide');window.scrollTo(0,0);zenDone();zenAnim(h,bb,r0)}
+function zenAnim(h,bb,r0){if(NOMO||!h.animate)return;const ease='cubic-bezier(.2,.8,.2,1)';
+ h.animate([{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:getComputedStyle(h).backgroundColor}],{duration:650,easing:'ease-out'});
+ if(bb&&r0&&r0.width){const r1=bb.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top,sc=r0.width/r1.width;
+  bb.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc})`,transformOrigin:'top left'},{transform:'none',transformOrigin:'top left'}],{duration:620,easing:ease})}
+ let i=0;[...h.children].forEach(el=>{if(el===bb||!el.offsetParent||el.classList.contains('bbox')||el.classList.contains('zbbox'))return;
+  el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,delay:180+i*70,easing:ease,fill:'backwards'});i++});
+ const x=$('zenx');x.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:400,delay:350,easing:ease,fill:'backwards'})}
+function zenOff(){if(!ZEN.on)return;if(!NOMO&&ZEN.host&&ZEN.host.animate&&!ZEN.closing){ZEN.closing=true;const a=ZEN.host.animate([{opacity:1},{opacity:0,transform:'scale(.985)'}],{duration:220,easing:'ease-in'});a.onfinish=()=>{ZEN.closing=false;zenOff2()};return}zenOff2()}
+function zenOff2(){if(!ZEN.on)return;ZEN.on=false;document.body.classList.remove('zenon','zenbtns');if(ZEN.host)ZEN.host.classList.remove('zhost');ZEN.host=null;zenParent(false);const x=$('zenx');x.classList.remove('sure');x.textContent='✕';draw()}
 function zenMore(){if(!ZEN.host)return;const m=ZEN.host.querySelector(':scope>.zenmore');if(m)m.textContent=document.body.classList.contains('zenbtns')?T('zen.less'):T('zen.more')}
 function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_over()||PG.over))||(mode=='tactic'&&(TC.state=='solved'||TC.state=='show'))||(mode=='endg'&&EG.state&&/done|won|lost|end/.test(EG.state))||(mode=='match'&&MT.d&&MT.d.status!='active');
  if(fin&&!document.body.classList.contains('zenbtns')){document.body.classList.add('zenbtns');zenMore()}}
