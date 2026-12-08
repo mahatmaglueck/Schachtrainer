@@ -186,6 +186,9 @@ body.zen-on{overflow:hidden}
 .gl-s{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gl-res{font-weight:600}.gl-res.win{color:var(--ok)}.gl-res.loss{color:var(--bad)}
 .gl-bs{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}.gl-b{color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px}.gl-na,.gl-ok{font-size:12px;color:var(--mute)}.gl-ok{color:var(--ok)}
+.gl-row.sel{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:12px;padding:12px 10px;margin:4px -10px;border-top-color:transparent;box-shadow:0 0 0 2px var(--acc)}.gl-row.sel+.gl-row{border-top-color:transparent}.gl-cur{display:inline-block;background:var(--acc);color:#1b1b1b;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin-bottom:4px}
+.gbig:has(.on) .btn:not(.on){background:transparent;color:var(--ink);border:1px solid var(--line)}.gbig .btn.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent)}
+.gl-menu{position:absolute;right:0;top:34px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:190px;box-shadow:0 6px 24px #0006}.gl-menu button{border:0;background:none;color:inherit;font:inherit;text-align:left;padding:10px 14px;cursor:pointer}.gl-menu button:hover{background:var(--line)}.gl-menu .dang{color:var(--bad)}
 .gl-del{position:absolute;right:0;top:8px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;padding:2px 8px}
 .gl-conf{position:absolute;inset:6px 0;background:var(--card);border:1px solid var(--bad);border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 10px}.gl-conf span{flex:1;font-size:14px}
 .wchips{gap:10px;padding:2px 2px 8px}.wchips .chip{display:flex;flex-direction:column;gap:6px;width:142px;padding:10px}
@@ -407,14 +410,14 @@ body.modal-on{overflow:hidden}
  <div class="seg tabs gtabs hide" id="gtabs"><button data-t="list" class="on">Partien</button><button data-t="imp">Import</button><button data-t="exp">Export</button></div>
  <div id="gt-list">
   <div id="gready" class="hide">
-   <div class="gcard"><div class="gplayers" id="gplayers"></div><div class="hint" id="gmeta"></div></div>
+   <div class="hide"><div id="gplayers"></div><div id="gmeta"></div></div>
    <p class="glabel">Welche Farbe hattest du?</p>
    <div class="seg tabs" id="gcolor" style="margin-top:0"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div>
    <div class="gbig"><button class="btn pri big" id="gstart">Fehleranalyse</button><button class="btn pri big" id="gpuzzle">Fehler-Puzzle</button></div>
    <p class="hint" id="gstarthint"></p>
    <div id="gprog" class="hide"><div class="prog"><i id="gprogbar"></i></div><div class="row" style="margin-top:4px;align-items:center"><div class="stat" id="gprogtx" style="flex:1"></div><button class="btn" id="gstop" style="flex:0 0 auto">Abbrechen</button></div></div>
    <div class="gstats" id="gstats"></div>
-   <div class="row"><button class="btn" id="greanalyse">Neu analysieren</button></div>
+   <button class="hide" id="greanalyse"></button>
   </div>
   <div id="gempty" class="gcard hide"><div class="gplayers">Keine Partie geöffnet</div><div class="hint">Wähle unten eine Partie aus der Liste – oder importiere über <b>⋯</b> oben neben „Partie“.</div></div>
   <div id="gld" class="glist hide">
@@ -4143,13 +4146,12 @@ function gRender(){
  $('gplayers').textContent=`${H.White||'Weiß'}${H.WhiteElo?' ('+H.WhiteElo+')':''} – ${H.Black||'Schwarz'}${H.BlackElo?' ('+H.BlackElo+')':''}`;
  $('gmeta').textContent=[H.Result,GV.op?`Eröffnung: ${GV.op.line.name} – ${GV.op.dev===null?'Hauptvariante bis zum Ende gespielt':'Theorie verlassen in Zug '+GV.fens[GV.op.dev].split(' ')[5]+(myMove(GV.op.dev)?' (von dir)':' (vom Gegner)')}`:H.Opening,`${Math.ceil(GV.san.length/2)} Züge`].filter(Boolean).join(' · ');
  $('gcolor').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==me));
- {const sh=!!me;$('gcolor').classList.toggle('hide',!sh);if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.toggle('hide',!sh);document.querySelector('.gbig').classList.toggle('hide',!sh)}
+ {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');document.querySelector('.gbig').classList.toggle('hide',!sh)}
  const ready=!!GV.cls.length;
  $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
  {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
- $('gstarthint').textContent=!me?'Wähle zuerst deine Farbe.':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
- $('greanalyse').classList.toggle('hide',!ready||GV.busy);
- if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i style="background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
+ $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
+  if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i style="background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
  else $('gstats').innerHTML='';
  zSync();
 }
@@ -4217,7 +4219,7 @@ async function claudeComment(k){
 
 /* ---- Fokus-Modus ---- */
 const Z={open:false,i:0,st:'view',k:null,sel:null,tries:0,fen:null,flip:false,prev:null,msg:''};
-function zSetMode(m){Z.mode=m;$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
+function zSetMode(m){Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;
@@ -4684,7 +4686,7 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
 }
 
 /* ===== Server-Modus: Meine Partien (Liste, Import, Speichern) ===== */
-const L={offset:0,total:0,source:'',busy:false,rows:[]};
+const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
 async function api(path,opt){
  const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
  if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
@@ -4702,13 +4704,14 @@ function rowHTML(g){
  if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" style="background:${CL[k][1]}">${s[k]} ${sym}</span>`);
   if(s.book)parts.push(`<span class="gl-b" style="background:#3a7dd6">Theorie Zug ${esc(String(s.book))}</span>`);
   badge=parts.length?parts.join(''):'<span class="gl-ok">fehlerfrei</span>'}
- return `<div class="gl-row" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx"><div class="gl-t">${title}</div>
+ const sel=GV.loaded&&GV.srvId==g.id,mode=sel&&typeof Z!='undefined'&&Z.open?(Z.mode=='puzzle'?' · Fehler-Puzzle':Z.mode=='analysis'?' · Fehleranalyse':''):'';
+ return `<div class="gl-row${sel?' sel':''}" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx">${sel?`<span class="gl-cur">Ausgewählt${mode}</span>`:''}<div class="gl-t">${title}</div>
   <div class="gl-s"><span class="gl-res ${res=='Sieg'?'win':res=='Niederlage'?'loss':''}">${esc(res)}</span> · ${esc(g.opening||'Eröffnung unbekannt')}</div>
   <div class="gl-s">${esc(d)} · ${esc(SRC[g.source]||g.source)}${g.time_control?' · '+esc(g.time_control):''}</div>
-  <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Partie löschen" data-del="${g.id}">⋯</button></div>`;
+  <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Optionen" data-del="${g.id}">⋯</button></div>`;
 }
 async function loadList(reset){
- if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[]}
+ if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[];L.show=3}
  $('glmsg').textContent=reset?'Lade Partien …':'';
  try{const j=await api(`api/games?offset=${L.offset}&limit=20&source=${L.source}`);L.total=j.total;L.rows=L.rows.concat(j.games);L.offset+=j.games.length;$('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Über ⋯ → „Partien importieren“ holst du deine Lichess- und Chess.com-Partien oder lädst PGN-Dateien.'}
  catch(e){$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
@@ -4716,15 +4719,25 @@ async function loadList(reset){
 }
 function renderList(){
  $('glcount').textContent=L.total?`(${L.total})`:'';$('gempty').classList.toggle('hide',GV.loaded);
- $('glrows').innerHTML=L.rows.map(rowHTML).join('');
- $('glmore').classList.toggle('hide',L.offset>=L.total);
+ let vis=L.rows.slice(0,L.show);const cur=L.rows.find(g=>GV.loaded&&g.id==GV.srvId);if(cur&&!vis.includes(cur))vis=[cur,...vis];
+ $('glrows').innerHTML=vis.map(rowHTML).join('');
+ $('glmore').classList.toggle('hide',L.show>=L.rows.length&&L.offset>=L.total);
  $('glrows').querySelectorAll('.gl-prep').forEach(b=>b.onclick=e=>{e.stopPropagation();prepFromList(b.dataset.psite,b.dataset.pname)});
  $('glrows').querySelectorAll('.gl-row').forEach(r=>r.onclick=e=>{if(e.target.closest('.gl-del')||e.target.closest('.gl-conf'))return;openSrvGame(+r.dataset.id)});
  $('glrows').querySelectorAll('.gl-del').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.gl-row');
-  if(row.querySelector('.gl-conf'))return;const c=document.createElement('div');c.className='gl-conf';
+  const old=document.querySelector('.gl-menu');if(old){const same=old.parentNode==row;old.remove();if(same)return}
+  if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||{};
+  const mn=document.createElement('div');mn.className='gl-menu';
+  mn.innerHTML=(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
+  row.appendChild(mn);mn.onclick=async ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;mn.remove();
+   if(a=='re'||a=='col'){if(GV.srvId!=id||!GV.loaded)await openSrvGame(id);if(GV.srvId!=id)return;
+    if(a=='re')$('greanalyse').click();else{const c=GV.my=='w'?'b':'w';const btn=$('gcolor').querySelector(`[data-c="${c}"]`);if(btn)btn.click();g.my_color=c;renderList()}return}
+   delAsk()};
+  setTimeout(()=>document.addEventListener('click',function cl(){mn.remove();document.removeEventListener('click',cl)}),0);
+  function delAsk(){const c=document.createElement('div');c.className='gl-conf';
   c.innerHTML='<span>Partie löschen?</span><button class="btn">Ja</button><button class="btn">Nein</button>';row.appendChild(c);
   const [y,n]=c.querySelectorAll('button');n.onclick=ev=>{ev.stopPropagation();c.remove()};
-  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;if(ls.get('ot-lastsrv','')==b.dataset.del)ls.set('ot-lastsrv','');loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}});
+  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;if(ls.get('ot-lastsrv','')==b.dataset.del)ls.set('ot-lastsrv','');loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}}});
 }
 async function openSrvGame(id){
  if(GV.busy)return;
@@ -4740,7 +4753,7 @@ async function openSrvGame(id){
   if(g.comments)GV.cm=g.comments;
   if(g.puzzles){P.res=g.puzzles;ls.set('ot-pz-'+GV.id,JSON.stringify(P.res))}
   if(GV.cls.length){const sm=srvSummary();if(JSON.stringify(sm)!=JSON.stringify(g.summary||null))srvSave({summary:sm})} // ältere, falsch eingeordnete Zusammenfassungen berichtigen
-  $('glmsg').textContent='';gRender();window.scrollTo({top:0,behavior:'smooth'});
+  $('glmsg').textContent='';gRender();renderList();window.scrollTo({top:0,behavior:'smooth'});
   log('Partie',`aus der Liste geöffnet (#${id})`);
  }catch(e){if(+ls.get('ot-lastsrv','0')==id)ls.set('ot-lastsrv','');$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
 }
@@ -4786,7 +4799,7 @@ async function srvInit(){
    $('glmsg').textContent=[parts.join(' · '),errs.join(' · ')].filter(Boolean).join(' – ')||'Keine neuen Partien.';log('Import',$('glmsg').textContent);await loadList(true);gTab('list');if(errs.length)$('glmsg').textContent=errs.join(' · ')}
   catch(e){$('glmsg').textContent='Import fehlgeschlagen: '+e.message}
   L.importing=false;$('glimport').textContent='Partien holen'};
- $('glmore').onclick=()=>loadList(false);
+ $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
  loadList(true);
 }
@@ -4796,8 +4809,9 @@ function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');awai
  if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}
  setView('gegner');openPicker('gegner');pkPage(true);
  if(b&&(b.status=='queued'||b.status=='running'))$('bmsg').textContent=`${name} wird gerade gebaut – danach kannst du dich vorbereiten.`;
- else await makeBot(site,name);
- setTimeout(()=>$('addopp').scrollIntoView({behavior:'smooth',block:'center'}),200)})}
+ setTimeout(()=>{if(!(b&&(b.status=='queued'||b.status=='running'))){SP.site=site;$('bsite').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.s==site));$('bname').value=name;
+   $('bmsg').textContent=`Tippe auf „Bot erstellen“: Der Trainer lädt die Partien von ${name} (${site=='chesscom'?'Chess.com':'Lichess'}), analysiert sie und baut daraus deinen Gegner zum Vorbereiten.`;$('bgo').focus()}
+  $('addopp').scrollIntoView({behavior:'smooth',block:'center'})},250)})}
 
 /* ---------- Bedienelemente ---------- */
 const gnav=f=>{if(mode!='game')return false;if(GV.sub!='review'||!GV.loaded)return true;GV.i=Math.max(0,Math.min(GV.san.length,f(GV.i)));gRender();draw();return true};

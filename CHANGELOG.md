@@ -2,6 +2,10 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- Üben → Deine Partien aufgeräumt: Die ausgewählte Partie ist in der Liste hervorgehoben (mit Modus), die Liste zeigt
+  zuerst die letzten 3 Partien („Mehr laden“ für weitere). Farbe tauschen, Neu analysieren und Löschen stehen im ⋯-Menü
+  der Partie. Die Farbabfrage erscheint nur noch, wenn die Farbe nicht erkannt wurde.
+- „Gegner vorbereiten“ trägt den Spielernamen und die Plattform ins Formular „Spieler nachbauen“ ein, statt sofort zu bauen.
 - Auswertungsstand und „Mit Lichess abgleichen“ stehen jetzt in den Einstellungen (⚙ → Auswertung & Lichess-Abgleich) statt auf der Trainer-Seite.
 - **Freunde** (unter Spielen): Fernschach gegen andere Benutzer derselben Nextcloud. Gegner suchen, Farbe wählen,
   herausfordern; Benachrichtigung bei neuer Partie und wenn man am Zug ist; Aufgeben.

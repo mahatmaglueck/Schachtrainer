@@ -1,5 +1,5 @@
 /* ===== Server-Modus: Meine Partien (Liste, Import, Speichern) ===== */
-const L={offset:0,total:0,source:'',busy:false,rows:[]};
+const L={offset:0,total:0,source:'',busy:false,rows:[],show:3};
 async function api(path,opt){
  const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
  if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
@@ -17,13 +17,14 @@ function rowHTML(g){
  if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" style="background:${CL[k][1]}">${s[k]} ${sym}</span>`);
   if(s.book)parts.push(`<span class="gl-b" style="background:#3a7dd6">Theorie Zug ${esc(String(s.book))}</span>`);
   badge=parts.length?parts.join(''):'<span class="gl-ok">fehlerfrei</span>'}
- return `<div class="gl-row" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx"><div class="gl-t">${title}</div>
+ const sel=GV.loaded&&GV.srvId==g.id,mode=sel&&typeof Z!='undefined'&&Z.open?(Z.mode=='puzzle'?' · Fehler-Puzzle':Z.mode=='analysis'?' · Fehleranalyse':''):'';
+ return `<div class="gl-row${sel?' sel':''}" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx">${sel?`<span class="gl-cur">Ausgewählt${mode}</span>`:''}<div class="gl-t">${title}</div>
   <div class="gl-s"><span class="gl-res ${res=='Sieg'?'win':res=='Niederlage'?'loss':''}">${esc(res)}</span> · ${esc(g.opening||'Eröffnung unbekannt')}</div>
   <div class="gl-s">${esc(d)} · ${esc(SRC[g.source]||g.source)}${g.time_control?' · '+esc(g.time_control):''}</div>
-  <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Partie löschen" data-del="${g.id}">⋯</button></div>`;
+  <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Optionen" data-del="${g.id}">⋯</button></div>`;
 }
 async function loadList(reset){
- if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[]}
+ if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[];L.show=3}
  $('glmsg').textContent=reset?'Lade Partien …':'';
  try{const j=await api(`api/games?offset=${L.offset}&limit=20&source=${L.source}`);L.total=j.total;L.rows=L.rows.concat(j.games);L.offset+=j.games.length;$('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Über ⋯ → „Partien importieren“ holst du deine Lichess- und Chess.com-Partien oder lädst PGN-Dateien.'}
  catch(e){$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
@@ -31,15 +32,25 @@ async function loadList(reset){
 }
 function renderList(){
  $('glcount').textContent=L.total?`(${L.total})`:'';$('gempty').classList.toggle('hide',GV.loaded);
- $('glrows').innerHTML=L.rows.map(rowHTML).join('');
- $('glmore').classList.toggle('hide',L.offset>=L.total);
+ let vis=L.rows.slice(0,L.show);const cur=L.rows.find(g=>GV.loaded&&g.id==GV.srvId);if(cur&&!vis.includes(cur))vis=[cur,...vis];
+ $('glrows').innerHTML=vis.map(rowHTML).join('');
+ $('glmore').classList.toggle('hide',L.show>=L.rows.length&&L.offset>=L.total);
  $('glrows').querySelectorAll('.gl-prep').forEach(b=>b.onclick=e=>{e.stopPropagation();prepFromList(b.dataset.psite,b.dataset.pname)});
  $('glrows').querySelectorAll('.gl-row').forEach(r=>r.onclick=e=>{if(e.target.closest('.gl-del')||e.target.closest('.gl-conf'))return;openSrvGame(+r.dataset.id)});
  $('glrows').querySelectorAll('.gl-del').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.gl-row');
-  if(row.querySelector('.gl-conf'))return;const c=document.createElement('div');c.className='gl-conf';
+  const old=document.querySelector('.gl-menu');if(old){const same=old.parentNode==row;old.remove();if(same)return}
+  if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||{};
+  const mn=document.createElement('div');mn.className='gl-menu';
+  mn.innerHTML=(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
+  row.appendChild(mn);mn.onclick=async ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;mn.remove();
+   if(a=='re'||a=='col'){if(GV.srvId!=id||!GV.loaded)await openSrvGame(id);if(GV.srvId!=id)return;
+    if(a=='re')$('greanalyse').click();else{const c=GV.my=='w'?'b':'w';const btn=$('gcolor').querySelector(`[data-c="${c}"]`);if(btn)btn.click();g.my_color=c;renderList()}return}
+   delAsk()};
+  setTimeout(()=>document.addEventListener('click',function cl(){mn.remove();document.removeEventListener('click',cl)}),0);
+  function delAsk(){const c=document.createElement('div');c.className='gl-conf';
   c.innerHTML='<span>Partie löschen?</span><button class="btn">Ja</button><button class="btn">Nein</button>';row.appendChild(c);
   const [y,n]=c.querySelectorAll('button');n.onclick=ev=>{ev.stopPropagation();c.remove()};
-  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;if(ls.get('ot-lastsrv','')==b.dataset.del)ls.set('ot-lastsrv','');loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}});
+  y.onclick=async ev=>{ev.stopPropagation();try{await api('api/games/'+b.dataset.del,{method:'DELETE'});log('Partie','gelöscht');if(GV.srvId==+b.dataset.del)GV.srvId=null;if(ls.get('ot-lastsrv','')==b.dataset.del)ls.set('ot-lastsrv','');loadList(true)}catch(err){c.querySelector('span').textContent=err.message}}}});
 }
 async function openSrvGame(id){
  if(GV.busy)return;
@@ -55,7 +66,7 @@ async function openSrvGame(id){
   if(g.comments)GV.cm=g.comments;
   if(g.puzzles){P.res=g.puzzles;ls.set('ot-pz-'+GV.id,JSON.stringify(P.res))}
   if(GV.cls.length){const sm=srvSummary();if(JSON.stringify(sm)!=JSON.stringify(g.summary||null))srvSave({summary:sm})} // ältere, falsch eingeordnete Zusammenfassungen berichtigen
-  $('glmsg').textContent='';gRender();window.scrollTo({top:0,behavior:'smooth'});
+  $('glmsg').textContent='';gRender();renderList();window.scrollTo({top:0,behavior:'smooth'});
   log('Partie',`aus der Liste geöffnet (#${id})`);
  }catch(e){if(+ls.get('ot-lastsrv','0')==id)ls.set('ot-lastsrv','');$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
 }
@@ -101,7 +112,7 @@ async function srvInit(){
    $('glmsg').textContent=[parts.join(' · '),errs.join(' · ')].filter(Boolean).join(' – ')||'Keine neuen Partien.';log('Import',$('glmsg').textContent);await loadList(true);gTab('list');if(errs.length)$('glmsg').textContent=errs.join(' · ')}
   catch(e){$('glmsg').textContent='Import fehlgeschlagen: '+e.message}
   L.importing=false;$('glimport').textContent='Partien holen'};
- $('glmore').onclick=()=>loadList(false);
+ $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
  loadList(true);
 }
@@ -111,5 +122,6 @@ function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');awai
  if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}
  setView('gegner');openPicker('gegner');pkPage(true);
  if(b&&(b.status=='queued'||b.status=='running'))$('bmsg').textContent=`${name} wird gerade gebaut – danach kannst du dich vorbereiten.`;
- else await makeBot(site,name);
- setTimeout(()=>$('addopp').scrollIntoView({behavior:'smooth',block:'center'}),200)})}
+ setTimeout(()=>{if(!(b&&(b.status=='queued'||b.status=='running'))){SP.site=site;$('bsite').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.s==site));$('bname').value=name;
+   $('bmsg').textContent=`Tippe auf „Bot erstellen“: Der Trainer lädt die Partien von ${name} (${site=='chesscom'?'Chess.com':'Lichess'}), analysiert sie und baut daraus deinen Gegner zum Vorbereiten.`;$('bgo').focus()}
+  $('addopp').scrollIntoView({behavior:'smooth',block:'center'})},250)})}
