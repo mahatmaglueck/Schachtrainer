@@ -285,7 +285,7 @@ body.zen-on{overflow:hidden}
 .cobtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.cobtns:empty{display:none}.cobtns .btn{flex:1 1 auto;font-size:14px;padding:7px 10px}
 .cochk{display:flex;align-items:center;gap:8px;flex:1;font-weight:600;cursor:pointer;min-height:40px}
 .cochk input{width:20px;height:20px;accent-color:var(--acc)}
-#corow{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}#corow .btn{flex:0 0 auto}
+#corow{margin-top:8px;padding-top:0;border-top:0}#corow .cochk{font-size:13px;font-weight:500;color:var(--mute);min-height:30px}#corow .cochk input{width:16px;height:16px}#corow #cochg{flex:0 0 auto;border:0;background:none;color:var(--acc);padding:4px 0;font-size:13px;min-height:0}
 .coc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;cursor:pointer;background:var(--card);width:100%;text-align:left;color:var(--ink);font:inherit}
 .coc.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .coc .ce{font-size:38px;line-height:1;grid-row:span 3}
@@ -317,6 +317,7 @@ body.modal-on{overflow:hidden}
 .tl{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
 .tl.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .cdet{margin-top:8px;font-size:13px}.cdet summary{cursor:pointer;color:var(--mute)}.cdet h4{margin:8px 0 2px;font-size:13px}.cdet p,.cdet li{font-size:13px}.cdet .ptab{font-size:12px}
+.cobub.one .cotx>p{margin:0 0 6px}.cobub.one .pmoves{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.cobub.one .cobtns .btn{padding:7px 10px;font-size:14px;flex:1 1 0}.cobub.one .cdet{margin-top:6px}.coask.pq{margin-top:8px}.pqx{border:0;background:none;color:var(--acc);font:inherit;font-size:13px;padding:6px 0 0;cursor:pointer}
 .pgreet{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.pgreet .cobtns{display:flex;gap:6px;flex-wrap:wrap}
 .tview{padding:4px 0 24px;grid-column:1/-1}.tvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}@media(max-width:820px){.tvgrid{grid-template-columns:1fr}}
 .tvnetw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}#tvnet{width:100%;height:auto;display:block}
@@ -349,7 +350,8 @@ body.modal-on{overflow:hidden}
 .orow .star,.orow .cedit,.orow .bdel{position:static!important;padding:2px 6px}
 .oav{flex:0 0 52px;width:52px;height:52px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px}
 .oav.big{flex-basis:56px;width:56px;height:56px;font-size:30px}
-.ocur{display:flex;gap:12px;align-items:center}.ocd{margin:10px 0 0;color:var(--mute);font-size:14px}.gcard .rres{margin-top:8px;font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.ocur{display:flex;gap:12px;align-items:center}.ocur.sm{gap:10px}.ocur.sm .oav{flex-basis:42px;width:42px;height:42px;font-size:22px;border-radius:10px}.ocur.sm .gplayers{font-size:16px}.oline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.oswap{flex:0 0 36px;height:36px;border:1px solid var(--line);background:none;border-radius:10px;color:var(--ink);font-size:18px;cursor:pointer}
+.tbox{border:1px solid var(--line);border-radius:12px;background:var(--card)}.trow{display:flex;align-items:center;gap:8px;padding:10px 12px}.trow+.trow{border-top:1px solid var(--line)}.trow .tgh{flex:1;min-width:0}.trow .tgh b{font-size:14px;font-weight:600}.trow .tgh small{font-size:12px}.tgb{display:flex;gap:6px}.tgb .btn.tl.sm{padding:6px 10px;font-size:13px;min-height:0;flex:0 0 auto}.ocd{margin:10px 0 0;color:var(--mute);font-size:14px}.gcard .rres{margin-top:8px;font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 .ofilter{margin-bottom:6px}#gprof{margin-top:6px}#gprof summary{cursor:pointer;list-style:none}#gprof summary::before{content:'▸ '}#gprof[open] summary::before{content:'▾ '}
 #addopp .gsec{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}#addopp h4{margin:12px 0 4px;font-size:13px}.bb{padding:6px 0;border-top:1px solid var(--line)}.bb .bprog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:4px}.bb .bprog i{display:block;height:100%;background:var(--acc)}
 
@@ -455,7 +457,7 @@ body.modal-on{overflow:hidden}
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div></div>
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">🎲 Zufällig</button></div>
-  <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">Wechseln</button></div>
+  <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div class="row hide" id="playrow"><button class="btn" id="undo">Zug zurück</button><button class="btn hide" id="cohint">Tipp</button><button class="btn" id="newgame">Neue Partie</button><button class="btn hide" id="playchat" aria-label="Mit dem Trainer über die Partie sprechen">💬 Trainer</button><button class="btn pri" id="playan">Analysieren</button></div>
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
@@ -2960,13 +2962,13 @@ function renderTrainList(){
  if(!PR.c){$('gtrain').innerHTML='';return}
  const c=PR.c,s=gstat(),st=k=>s[k]&&s[k].n?`<small>${s[k].ok}/${s[k].n} richtig</small>`:'',ms=(PR.data&&PR.data.profile&&PR.data.profile.analysis&&PR.data.profile.analysis.mistakes)||[];
  const cur=PR.drill?'drill':PR.mode=='quiz'?'quiz:'+PR.q.col:PR.mode=='rep'?'rep:'+PR.q.my:PR.mode;
- const sx=(a,b)=>{const t=[s[a]&&s[a].n?`Lernen ${s[a].ok}/${s[a].n}`:'',s[b]&&s[b].n?`Üben ${s[b].ok}/${s[b].n}`:''].filter(Boolean).join(' · ');return t?`<small class="tgs">${t}</small>`:''};
- const bt=(k,t)=>`<button class="btn tl${k==cur?' on':''}" data-t="${k}">${t}</button>`;
- const grp=(t,sub,btns,ex)=>`<div class="tgrp"><div class="tgh"><b>${t}</b><small>${esc(sub)}</small></div><div class="zbtns">${btns}</div>${ex||''}</div>`;
+ const sx=(a,b)=>[s[a]&&s[a].n?`Lernen ${s[a].ok}/${s[a].n}`:'',s[b]&&s[b].n?`Üben ${s[b].ok}/${s[b].n}`:''].filter(Boolean).join(' · ');
+ const bt=(k,t)=>`<button class="btn tl sm${k==cur?' on':''}" data-t="${k}">${t}</button>`;
+ const grp=(t,sub,btns,ex)=>`<div class="trow"><div class="tgh"><b>${t}</b><small>${esc(sub)}${ex?' · '+ex:''}</small></div><div class="tgb">${btns}</div></div>`;
  $('gtrain').innerHTML=
-  (hasCol('w')?grp('Seine Eröffnungen',`${c.n} hat Weiß · du Schwarz`,bt('quiz:w','🧠 Lernen')+bt('rep:b','🛡️ Üben'),sx('quiz:w','rep:b')):'')+
-  (hasCol('b')?grp('Seine Verteidigungen',`${c.n} hat Schwarz · du Weiß`,bt('quiz:b','🧠 Lernen')+bt('rep:w','⚔️ Üben'),sx('quiz:b','rep:w')):'')+
-  (c.bot?grp('Seine Fehler',ms.length?`${ms.length} echte Stellungen, in denen er danebenlag`:'Bot neu bauen, um Fehlerstellungen zu sammeln',bt('drill','🎯 Bestrafen')):'')+
+  '<div class="tbox">'+(hasCol('w')?grp('Seine Eröffnungen','er Weiß',bt('quiz:w','Lernen')+bt('rep:b','Üben'),sx('quiz:w','rep:b')):'')+
+  (hasCol('b')?grp('Seine Verteidigungen','er Schwarz',bt('quiz:b','Lernen')+bt('rep:w','Üben'),sx('quiz:b','rep:w')):'')+
+  (c.bot?grp('Seine Fehler',ms.length?`${ms.length} Stellungen`:'Bot neu bauen',bt('drill','Bestrafen')):'')+'</div>'+
   `<p class="hint tgx">Lernen: Du tippst, was ${esc(c.n)} spielt. · Üben: Du spielst gegen sein Repertoire.</p>`;
  $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='trainer'){openTrainer();return}if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
 }
@@ -3015,10 +3017,15 @@ function prepCard(){
   if(!st)tx=his?`Hier hat ${esc(c.n)} keine Partien mehr – ab hier spielt sein Bot nach Gefühl.`:'Dazu gibt es in seinen Partien keine Daten. Zieh selbst auf dem Brett.';
   else if(st.his)tx=`${esc(c.n)} spielt hier${c.bot?` (${st.tot} Partien)`:''}: `+st.list.slice(0,5).map(m=>`<button class="pmv" data-u="${m.u}">${esc(de(uciSan(g,m.u)))} <small>${Math.round(m.p*100)} %</small></button>`).join(' ');
   else tx=coPrepHTML(c,`${c.bot?` (${st.tot} Partien)`:''}: `+st.list.slice(0,5).map(m=>`<button class="pmv" data-u="${m.u}">${esc(de(uciSan(g,m.u)))} <small>${c.bot?`${m.n}× · er holte ${Math.round((m.score||0)*100)} %`:''}</small></button>`).join(' '),'<br><small>Oder zieh selbst auf dem Brett.</small>')}
- if(PR.greet&&PR.data)tx=prepGreet()+tx;
+ if(PR.greet&&PR.data)tx=prepGreet()+(CO.on&&tx&&!/^<p/.test(tx)?`<p class="pmoves">${tx}</p>`:tx);
+ else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
+ if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
+  tx=`<div class="cobub one" style="margin-left:0"><span class="coav">${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${ask}</div></div>`}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  bindGreet();
  $('otext').querySelectorAll('.pmv').forEach(b=>b.onclick=e=>{e.stopPropagation();prepPush(b.dataset.u)});
+ {const qi=$('pqin'),go=()=>{const q=(qi.value||'').trim();if(q)coChat(q)};if(qi){qi.onkeydown=e=>{if(e.key=='Enter')go()};$('pqgo').onclick=go;
+  $('pqx').onclick=()=>coChat(`Erklär mir kurz die Idee hinter den Zügen, die gegen ${PR.c.n} hier gespielt werden, und worauf ich achten muss.`)}}
  extRow('💬 Trainer','Spielen ab hier');
 }
 function prepPush(u){if(mvUci(PR.g,u)){PR.redo=[];sel=null;draw()}}
@@ -3158,7 +3165,7 @@ function prepGreet(){
  const body=`<p class="clamp">${st==1?esc(co.intro.replace('{n}',c.n))+' ':''}${st==1?prepSummary():''}</p>`.replace('<p class="clamp"></p>','')+
   `<p>${q}</p><div class="cobtns">${btns.map(([k,t,pri])=>`<button class="btn${pri?' pri':''}" data-cta="${k}">${t}</button>`).join('')}</div>`+
   (st==1?`<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>`:'');
- return CO.on?`<div class="cobub mini" style="margin-left:0"><span class="coav">${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${body}</div></div>`:`<div class="pgreet">${body}</div>`;
+ return CO.on?body:`<div class="pgreet">${body}</div>`;
 }
 function bindGreet(){
  const el=$('otext');bindRep(el);
@@ -3496,13 +3503,13 @@ function renderOppList(ctx){
 function curCard(c,ctx){
  if(!c)return`<div class="ocur"><span class="oav big">?</span><div style="flex:1;min-width:0"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
  const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return `<div class="ocur"><span class="oav big">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint">${esc(c.sub||(c.custom?'Eigener Gegner':c.bot?'':'Eingebauter Gegner'))}</div></div></div><p class="ocd">${esc(c.d||'')}</p>`+
+ return `<div class="ocur sm"><span class="oav">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
-  (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-pick="1">Wechseln</button></div><button class="moreb" data-go="ueben">Auf ${esc(c.n)} vorbereiten →</button>`
-  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">🔍 Erkunden</button></div><button class="moreb" data-pick="1">Gegner wechseln</button>`);
+  (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-go="ueben">Vorbereiten</button></div>`
+  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">🔍 Erkunden</button></div>`);
 }
 function bindCur(el,c,ctx){
- const pk=el.querySelector('[data-pick]');if(pk)pk.onclick=()=>openPicker(ctx);
+ el.querySelectorAll('[data-pick]').forEach(pk=>pk.onclick=()=>openPicker(ctx));
  const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);if(ctx=='spiel'){setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else setView('spiel')});
  const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})};
  const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
@@ -3938,7 +3945,7 @@ function coType(b,ps){
 $('cosend').onclick=()=>{const v=$('coqin').value;$('coqin').value='';if(v.trim())coChat(v)};$('coqin').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('cosend').click()}};
 function coPrepHTML(c0,rest,tail){
  if(!CO.on)return`Gegen ${esc(c0.n)} wurde hier gespielt${rest}`+tail;
- const c=coach();return`<div class="cobub" style="margin-left:0"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p></div></div>`;
+ const c=coach();return`<p class="pmoves">${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p>`;
 }
 function coMenu(){{const t=document.getElementById('swtr');if(t)t.textContent=coach().e+' '+T('tab.trainer')}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
