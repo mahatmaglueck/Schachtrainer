@@ -2,6 +2,7 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- Einheitlicher Aufbau überall: **Brett → Zugleiste → Sprechblase → Knöpfe** (Lernen, Üben, Spielen, Partie-Analyse).
 - **Zugleiste unter jedem Brett** (⏮ ◀ Zug ▶ ⏭): in Partien gegen Bots, Lernen, Taktik, Endspielen, Gegner-Vorbereitung
   und Fernschach frühere Stellungen ansehen, ohne die Partie zu verändern; Pfeiltasten ← → funktionieren auch.
 - **Spielen gegen Bots:** kompakter Kopf, Status in der Sprechblase des Gegners („● Du bist am Zug“), Knöpfe
