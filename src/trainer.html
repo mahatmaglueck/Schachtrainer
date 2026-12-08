@@ -1664,6 +1664,40 @@ function ckTick(){if(!ckOn()||!CK.run){clearInterval(CK.iv);CK.iv=null;return}
  document.querySelectorAll('#oside [data-ck]').forEach(el=>{const x=el.dataset.ck,l=ckLeft(x);el.lastChild.textContent!==undefined;el.textContent=(x==side?'Du':curChar().n)+' '+ckFmt(l);el.classList.toggle('low',l<20000)})}
 (()=>{const t=$('tcs');const mark=()=>t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==CK.tc));mark();
  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(game&&game.history().length>(side=='b'?1:0))return;CK.tc=b.dataset.t;ls.set('ot-tc',CK.tc);mark();ckReset();draw()})})();
+/* ================= Analysebrett: eigene Varianten mit Stockfish ================= */
+let ZV=null;
+function zVarStartFen(){return Z.mode=='plain'?GV.fens[Z.i]:zFen()}
+function zVarExit(){ZV=null;renderZen()}
+async function zVarEval(){if(!ZV)return;const g=ZV.g,f=g.fen(),me=GV.my;ZV.ev=null;ZV.busy=true;renderZen();let e=null;try{e=await evalPos(f,600)}catch(x){}
+ if(!ZV||ZV.g.fen()!=f)return;ZV.busy=false;ZV.ev=e;renderZen()}
+function zVarTap(n){if(!GV.loaded)return;if(!ZV)ZV={base:Z.i,g:new Chess(zVarStartFen()),sel:null,ev:null,busy:false};
+ const g=ZV.g,p=g.get(n);
+ if(p&&p.color==g.turn()){ZV.sel=ZV.sel==n?null:n;renderZen();return}
+ if(!ZV.sel){if(!g.history().length)ZV=null;return}
+ const legal=g.moves({square:ZV.sel,verbose:true}).filter(m=>m.to==n);if(!legal.length){ZV.sel=null;renderZen();return}
+ g.move({from:ZV.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined});ZV.sel=null;zVarEval()}
+function renderVar(){
+ const g=ZV.g,fen=g.fen(),B=parse(fen.split(' ')[0]),hv=g.history({verbose:true}),lm=hv.length?hv[hv.length-1]:null;let targets={};
+ if(ZV.sel)g.moves({square:ZV.sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
+ let h='';for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,nq=sqn(f,r),p=B[nq],cls=['sq',(f+r)%2?'l':'d'];
+  if(lm&&(lm.from==nq||lm.to==nq))cls.push('last');if(ZV.sel==nq)cls.push('sel');if(targets[nq])cls.push(targets[nq]);
+  h+=`<div class="${cls.join(' ')}" data-s="${nq}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`}
+ const zb=$('zboard');zb.innerHTML=h;zb.querySelectorAll('.sq').forEach(s=>s.onclick=()=>zVarTap(s.dataset.s));try{zAnimate()}catch(e){}
+ // Pfeil: bester Zug in der Stellung
+ const e=ZV.ev,sv=$('zov');
+ if(e&&e.best){const pt=s=>{const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(Z.flip?7-f:f)+.5,(Z.flip?r:7-r)+.5]},[x1,y1]=pt(e.best.slice(0,2)),[x2,y2]=pt(e.best.slice(2,4));
+  sv.innerHTML=`<defs><marker id="zvb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${COL.b}"/></marker></defs><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${COL.b}" stroke-width=".16" stroke-linecap="round" marker-end="url(#zvb)" opacity=".85"/>`}else sv.innerHTML='';
+ if(e){const mine={cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)},v=pov(e,GV.my);$('zevalfill').style.width=((v+1)/2*100)+'%';$('zevaltx').textContent=fmtEval(mine)}
+ // Karte
+ const f0=new Chess(GV.fens[ZV.base]).fen().split(' '),bl=f0[1]=='b',n0=+f0[5]||1;
+ const mv=hv.map((m,i)=>{const n=n0+Math.floor((i+(bl?1:0))/2),w=bl?i%2==1:i%2==0;return(w||i==0?(w?n+'. ':n+'… '):'')+de(m.san)}).join(' ');
+ $('zicon').textContent='';$('zicon').style.background='transparent';$('znum').textContent='';$('zlabel').textContent=T('var.title');$('zev').textContent='';$('zsrc').textContent='';
+ let best='';if(e&&e.best&&!g.game_over()){try{best=de(uciSan(new Chess(fen),e.best))}catch(x){}}
+ const tx=$('ztext');tx.className='ztext';
+ tx.innerHTML=(mv?`<p style="margin:0 0 6px"><b>${esc(mv)}</b></p>`:'')+`<p style="margin:0;color:var(--mute);font-size:14px">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
+  `<div class="zplainbtns"><button class="btn" data-zv="u">${esc(T('var.undo'))}</button><button class="btn pri" data-zv="x">${esc(T('var.back'))}</button></div>`;
+ tx.querySelectorAll('[data-zv]').forEach(b=>b.onclick=()=>{if(b.dataset.zv=='x'){zVarExit();return}$('zprev').click()});
+ zNavLbl()}
 /* ================= Zen-Modus ================= */
 const ZEN={on:false,host:null};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
@@ -2551,10 +2585,10 @@ function closeZen(){
  P.busy=false;sheet(null);if(GV.cls.length&&GV.myKnown)openZen(true);else zPlain();gRender();
 }
 function goMove(k){Z.hinted=false;Z.why=false;Z.hint=null;Z.st='view';Z.k=k;Z.i=k+1;Z.sel=null;Z.tries=0;Z.msg='';Z.fen=null;renderZen();if(isErr(k)||kind(k)=='great')claudeComment(k);if(Z.solve&&Z.mode=='analysis'&&isErr(k))zBetter()}
-function zNavLbl(){$('zfirst').disabled=$('zprev').disabled;$('zlast').disabled=$('znext').disabled;
+function zNavLbl(){if(ZV){$('zprev').disabled=false;$('zfirst').disabled=false;$('znext').disabled=true;$('zlast').disabled=false;$('zvlbl').textContent=T('var.lbl',{n:ZV.g.history().length});return}$('zfirst').disabled=$('zprev').disabled;$('zlast').disabled=$('znext').disabled;
  let t='';if(Z.mode=='puzzle'){const N=(P.list||[]).length;t=N?`Puzzle ${P.n+1} / ${N}`:''}else{const i=Z.i||0;t=i?`${Math.floor((i-1)/2)+1}${(i-1)%2?'…':'.'} ${de(GV.san[i-1]||'')}`:'Start'}
  $('zvlbl').textContent=t}
-function goPos(i){Z.hinted=false;Z.hint=null;i=Math.max(0,Math.min(GV.san.length,i));Z.st='view';Z.i=i;Z.k=i>0?i-1:null;Z.sel=null;Z.msg='';Z.fen=null;renderZen()}
+function goPos(i){ZV=null;Z.hinted=false;Z.hint=null;i=Math.max(0,Math.min(GV.san.length,i));Z.st='view';Z.i=i;Z.k=i>0?i-1:null;Z.sel=null;Z.msg='';Z.fen=null;renderZen()}
 const START_FEN='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 function zPlain(){if(chatAbort)chatAbort.abort();sheet(null);zSetMode('plain');Z.st='view';Z.k=null;Z.fen=null;Z.sel=null;Z.flip=GV.my=='b';Z.i=Math.max(0,Math.min(GV.loaded?GV.san.length:0,Z.i||0));Z.open=view=='game';renderPlain()}
 function zSync(){
@@ -2574,7 +2608,7 @@ function renderPlain(){
   if(last&&(last.slice(0,2)==nq||last.slice(2,4)==nq))cls.push('last');
   h+=`<div class="${cls.join(' ')}" data-s="${nq}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
  }
- $('zboard').innerHTML=h;$('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
+ $('zboard').innerHTML=h;$('zboard').querySelectorAll('.sq').forEach(s=>s.onclick=()=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(s.dataset.s)});$('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
  num.textContent=has&&Z.i>0?GV.fens[Z.i-1].split(' ')[5]+(GV.fens[Z.i-1].split(' ')[1]=='w'?'.':'…'):'';
  if(!has){lb.textContent='Noch keine Partie geöffnet';tx.innerHTML='Tippe oben auf <b>⋯ → Partien importieren</b>, um Partien von Lichess oder Chess.com zu holen, eine PGN einzufügen oder eine Datei zu laden'+(window.__SERVER?' – oder wähle eine Partie aus deiner Liste.':'.')}
@@ -2589,6 +2623,7 @@ function renderPlain(){
 function zFen(){return Z.fen||GV.fens[Z.i]}
 function zLast(){if(Z.st=='try')return null;if(Z.st=='show'||Z.st=='solved')return Z.u;return Z.i>0?GV.uci[Z.i-1]:null}
 function renderZen(){
+ if(ZV&&Z.open&&Z.mode!='puzzle'){renderVar();return}
  if(Z.open&&!chatAbort&&!$('zsheet').classList.contains('hide')&&Z.mode!='puzzle'){const i=ctxIdx();if(i!=null&&i!==GV.i){GV.i=i;setTimeout(()=>renderChat(),0)}}
  if(!Z.open)return;
  if(Z.mode=='plain'){renderPlain();return}
@@ -2681,6 +2716,7 @@ function zBetter(){
  Z.st='try';Z.fen=GV.fens[Z.k];Z.i=Z.k;Z.sel=null;Z.tries=0;Z.hint=null;Z.msg='';Z.msgBad=false;renderZen();
 }
 async function zTap(n){
+ if(Z.st=='view'&&!Z.busy){zVarTap(n);return}
  if(Z.st!='try'||Z.busy)return;
  const g=new Chess(Z.fen),p=g.get(n);
  if(p&&p.color==g.turn()){Z.sel=Z.sel==n?null:n;renderZen();return}
@@ -2987,8 +3023,8 @@ function gInit(){
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;
  $('zgo').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done'){closeZen();return}if(P.state=='try')P.res[P.k]=P.res[P.k]||'fail',savePRes();pNext();return}const nx=nextKey();if(nx===null){goPos(GV.san.length);$('ztext').textContent='Fehleranalyse abgeschlossen – du hast alle wichtigen Momente gesehen.';return}goMove(nx)};
- $('zfirst').onclick=()=>{if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
-$('zprev').onclick=()=>{if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
+ $('zfirst').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
+$('zprev').onclick=()=>{if(ZV){ZV.g.undo();ZV.ev=null;ZV.sel=null;if(!ZV.g.history().length){zVarExit();return}zVarEval();renderZen();return}if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
  $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
  $('zsolvet').onclick=()=>{Z.solve=!Z.solve;ls.set('ot-zsolve',Z.solve?'1':'0');$('zmenu').classList.add('hide');if(Z.mode!='analysis')return;if(!Z.solve&&Z.k!==null&&Z.st!='view')goMove(Z.k);else if(Z.solve&&Z.st=='view'&&isErr(Z.k))zBetter();else renderZen()};
 Z.solve=ls.get('ot-zsolve','0')=='1';

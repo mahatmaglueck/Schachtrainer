@@ -236,3 +236,10 @@ srs.in,wieder in {n} Tagen,again in {n} days,otra vez en {n} días,à revoir dan
 srs.today,heute {n} zur Wiederholung fällig,{n} due for review today,{n} para repasar hoy,{n} à revoir aujourd’hui,{n} para revisar hoje,今天有 {n} 个待复习,сегодня повторить: {n}
 srs.none,heute nichts fällig,nothing due today,nada pendiente hoy,rien à revoir aujourd’hui,nada para hoje,今天无需复习,сегодня повторять нечего
 srs.tom,morgen wieder,again tomorrow,otra vez mañana,à revoir demain,de novo amanhã,明天复习,снова завтра
+var.lbl,Eigene Variante ({n}),Your variation ({n}),Tu variante ({n}),Ta variante ({n}),Sua variante ({n}),自己的变着（{n}）,Свой вариант ({n})
+var.title,Eigene Variante,Your variation,Tu variante,Ta variante,Sua variante,自己的变着,Свой вариант
+var.calc,Stockfish rechnet …,Stockfish is thinking …,Stockfish calcula …,Stockfish calcule …,Stockfish calcula …,Stockfish 计算中…,Stockfish считает …
+var.eval,Bewertung aus deiner Sicht: {v},Evaluation for you: {v},Evaluación para ti: {v},Évaluation pour toi : {v},Avaliação para você: {v},对你的评估：{v},Оценка для тебя: {v}
+var.best,bester Zug: {m},best move: {m},mejor jugada: {m},meilleur coup : {m},melhor lance: {m},最佳着法：{m},лучший ход: {m}
+var.undo,Zug zurück,Undo move,Deshacer,Annuler le coup,Desfazer,悔一步,Отменить ход
+var.back,Zurück zur Partie,Back to the game,Volver a la partida,Retour à la partie,Voltar à partida,回到对局,Назад к партии
