@@ -2,6 +2,11 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Zugleiste unter jedem Brett** (⏮ ◀ Zug ▶ ⏭): in Partien gegen Bots, Lernen, Taktik, Endspielen, Gegner-Vorbereitung
+  und Fernschach frühere Stellungen ansehen, ohne die Partie zu verändern; Pfeiltasten ← → funktionieren auch.
+- **Spielen gegen Bots:** kompakter Kopf, Status in der Sprechblase des Gegners („● Du bist am Zug“), Knöpfe
+  Tipp · Zurücknehmen · Remis anbieten · Aufgeben; nach Partieende Analysieren · Neue Partie. Der Bot nimmt Remis nur an,
+  wenn er nicht besser steht (ab Zug 10). Die Farbwahl erscheint nur noch vor dem ersten Zug.
 - Gegner-Karte verschlankt: kleine Kopfzeile mit ⇄ zum Wechseln, Trainer als kurze Zeile, Eröffnungen und
   Verteidigungen als kompakte Liste. Beim Erkunden spricht der Trainer in **einer** Sprechblase (Steckbrief, Züge, Fragen,
   „Ab hier spielen“); die Knopfreihe „Trainer / Spielen ab hier“ entfällt dort.
