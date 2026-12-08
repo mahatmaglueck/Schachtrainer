@@ -2597,6 +2597,8 @@ const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').
 function moveNow(){
  if(mode=='game'){if(GV.sub=='drill'){const d=GV.drill;return{key:'gd'+GV.id+(d?d.n:''),n:d&&d.solved?1:0,u:d&&d.u?d.u:null}}return{key:'g'+GV.id,n:GV.i,u:null}}
  if(mode=='play'&&game){const h=game.history({verbose:true});return{key:'p'+mode+line.name,n:h.length,u:h.length?h[h.length-1].from+h[h.length-1].to:null}}
+ if(EXTM.includes(mode)){const g=extG();if(g){const seq=g.history({verbose:true}).map(m=>m.from+m.to);
+  return{key:'x'+mode+(mode=='tactic'?(TC.p?TC.p.fen:''):mode=='endg'?EG.i:PR.mode),n:seq.length,u:seq[seq.length-1]||null,seq}}}
  return{key:mode+line.name,n:ply,u:null};
 }
 function animate(B){
@@ -2604,7 +2606,7 @@ function animate(B){
  if(REDUCED||!pv||pv.key!=cur.key)return;
  let from,to;
  if(cur.n==pv.n+1){const u=cur.u||SEQ()[cur.n-1];from=u.slice(0,2);to=u.slice(2,4)}
- else if(cur.n==pv.n-1&&mode!='play'){const u=SEQ()[cur.n];from=u.slice(2,4);to=u.slice(0,2)}
+ else if(cur.n==pv.n-1&&mode!='play'){const u=(pv.seq||SEQ())[cur.n];if(!u)return;from=u.slice(2,4);to=u.slice(0,2)}
  else return;
  const list=[[from,to]],pc=B[to];
  if(pc&&pc.toLowerCase()=='k'&&Math.abs(from.charCodeAt(0)-to.charCodeAt(0))==2){
@@ -2617,7 +2619,7 @@ function animate(B){
   sq.style.overflow='visible';sq.style.zIndex=5;
   p.style.transition='none';p.style.transform=`translate(${(col(f)-col(t))*size}px,${(row(f)-row(t))*size}px)`;
   void p.offsetWidth;
-  p.style.transition='transform .28s cubic-bezier(.25,.8,.25,1)';p.style.transform='translate(0,0)';
+  p.style.transition=`transform ${EXTM.includes(mode)?.45:.28}s cubic-bezier(.25,.8,.25,1)`;p.style.transform='translate(0,0)';
   p.addEventListener('transitionend',()=>{sq.style.overflow='';sq.style.zIndex=''},{once:true});
  });
 }

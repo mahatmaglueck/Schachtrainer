@@ -5,6 +5,7 @@
 - Taktik: Der Trainer zeigt die Lösung **Schritt für Schritt** in seiner Sprechblase (◀ ▶, Zugliste, Pfeiltasten, Abspielen)
   und erklärt jeden Zug.
 - Taktik-Wertung wie bei Lichess kompakt unter dem Kommentar; schlankere Handyansicht.
+- Figuren gleiten in Taktik, Endspielen und Gegner-Vorbereitung sichtbar über das Brett (auch beim Zurückblättern).
 - Fair-Play-Hinweis im Bereich Live.
 
 ### Behoben
