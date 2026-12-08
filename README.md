@@ -90,6 +90,16 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
 * Release: Tag `vX.Y.Z` → GitHub Actions baut beide Apps, das Docker-Image (`ghcr.io/mahatmaglueck/schachtrainer-engine`)
   und veröffentlicht im App Store, wenn die Geheimnisse `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN` hinterlegt sind.
 
+## Fair Play & Daten
+* Der Schachtrainer ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Lichess oder Chess.com.
+* Gespielt wird nur gegen die eigenen Bots. Live-Partien gegen Menschen laufen auf Lichess oder Chess.com selbst;
+  die App verlinkt dorthin und spielt dort nicht mit.
+* Bitte nutze den Trainer nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die
+  Fair-Play-Regeln beider Plattformen. Der Trainer ist für Übung und Nachbereitung gedacht.
+* Daten kommen nur über die offiziellen, öffentlichen Schnittstellen (Lichess-API, Chess.com Published-Data-API),
+  ohne Scraping. Importiert werden die eigenen Partien des Nutzers und seine öffentlichen Wertungen.
+* Namen und Marken gehören ihren Inhabern; sie werden nur genannt, um die Herkunft der Daten anzugeben.
+
 ## Datenschutz / externe Dienste
 * Alle Partien, Auswertungen und Ergebnisse bleiben in der Datenbank deiner Nextcloud.
 * Der Browser ruft Lichess (`lichess.org`) und Chess.com (`api.chess.com`) nur beim Import eigener Partien und für die

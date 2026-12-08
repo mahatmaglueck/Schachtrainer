@@ -81,6 +81,13 @@ textarea{width:100%;height:150px;margin-top:8px;font:12px/1.4 ui-monospace,Menlo
 /* Katalog */
 .cat h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:26px 0 8px;font-weight:600}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tstep{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.tsnav{display:flex;gap:6px;align-items:center}.tsnav button{min-width:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;font:inherit}
+.tsnav button:disabled{opacity:.35;cursor:default}.tsnav span{flex:1;text-align:center;font-size:13px;color:var(--mute)}.tsnav .tsplay{min-width:0}
+.tsx{margin:8px 0;line-height:1.45}.tsl{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.tsl button{flex:0 0 auto;width:auto;margin:0;border:1px solid var(--line);background:transparent;color:inherit;border-radius:7px;padding:3px 8px;cursor:pointer;font:inherit;font-size:13px}
+.tsl button.op{color:var(--mute)}.tsl button.on{background:var(--acc);border-color:var(--acc);color:#1b1b1b;font-weight:600}.tsl i{font-style:normal;font-size:12px;color:var(--mute);margin-left:4px}
+.fairhint{margin-top:12px;font-size:12.5px}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px;cursor:pointer;text-align:left}
 .chip b{display:block}.chip small{color:var(--mute);font-size:12px}
 .chip.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -427,7 +434,7 @@ body.modal-on{overflow:hidden}
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="legend hide" id="legend"><span><i style="background:#c0392b"></i>greift an / kontrolliert</span><span><i style="background:#2f7d4f"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
   <div class="legend hide" id="glegend"><span><i style="background:#c0392b"></i>dein Zug</span><span><i style="background:#2f7d4f"></i>besser</span></div>
-  <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
+  <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><div class="tstep hide" id="tstep"></div><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="ztl" id="nav"><button class="zarr" id="bp" aria-label="Zurück">‹</button><div class="ztrack" id="otrack"></div><button class="zarr" id="bn" aria-label="Weiter">›</button></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div></div>
@@ -450,6 +457,7 @@ body.modal-on{overflow:hidden}
    <a class="livecard" href="https://lichess.org/" target="_blank" rel="noopener"><span class="oav">♞</span><span class="otx"><b>Lichess</b><small>Kostenlos, werbefrei und Open Source. Auf der Startseite unter „Schnelle Partie“ eine Bedenkzeit wählen, z. B. 10+0.</small></span><span class="lgo">↗</span></a>
    <a class="livecard" href="https://www.chess.com/play/online" target="_blank" rel="noopener"><span class="oav">♟</span><span class="otx"><b>Chess.com</b><small>Die größte Schachplattform. Mit einem kostenlosen Konto direkt „Spielen“ wählen.</small></span><span class="lgo">↗</span></a>
    <p class="hint" id="liveacc"></p>
+   <p class="hint fairhint" data-i18n="fair.live">Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.</p>
   </div>
  </div>
  <div id="gegnerbox" data-vw="gegner">
@@ -1016,7 +1024,7 @@ function charBook(c){
 const TABS={trainer:['coach'],lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
 const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'lernen';
 const EXTM=['prep','tactic','endg'];
-function extG(){return mode=='prep'?PR.g:mode=='tactic'?TC.g:mode=='endg'?EG.g:null}
+function extG(){return mode=='prep'?PR.g:mode=='tactic'?(TC.vg||TC.g):mode=='endg'?EG.g:null}
 function subSel(){
  document.querySelectorAll('.lsub button').forEach(b=>b.classList.toggle('on',b.dataset.l==(view=='auto'||view=='man'?'open':view)));
  document.querySelectorAll('.usub button').forEach(b=>b.classList.toggle('on',b.dataset.u==view));
@@ -1032,7 +1040,7 @@ function extEnter(m){mode=m;reqId++;thinking=false;busy=false;game=null;sel=null
  ['colrow','drillrow','playrow','promo','nav'].forEach(x=>$(x).classList.add('hide'));$('confirm').classList.add('hide');msg('');trace('')}
 function extArrows(){return mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
 function extTap(n){if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
-function extCard(){if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
+function extCard(){if(mode!='tactic'&&$('tstep'))$('tstep').classList.add('hide');if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
 function extSel(n){const g=extG(),p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n);if(!mv){sel=null;draw();return null}const u=sel+n+(mv.promotion?'q':'');sel=null;return{u,mv}}
 function weighted(list){const tot=list.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[u,w]of list){r-=w;if(r<=0)return u}return list[0][0]}
 function mvUci(g,u){return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
@@ -1329,7 +1337,7 @@ $('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$
 /* ================= Lernen → Taktik ================= */
 const TC={p:null,g:new Chess(),sol:[],step:0,state:'idle',hinted:false,help:false,msg:'',theme:ls.get('ot-tth',''),level:ls.get('ot-tlv','auto'),info:null,arrow:null};
 async function tacOpen(){
- extEnter('tactic');extRow('Tipp','Nächste Aufgabe');flip=false;draw();
+ extEnter('tactic');extRow('Tipp','Nächste Aufgabe');flip=TC.me=='b';draw();
  if(!window.__SERVER||typeof api!='function'){TC.state='off';draw();renderTac();return}
  if(TC.own){renderTac();tacNext();tacStatus();return}
  await tacStatus();if(TC.info&&TC.info.count&&TC.state!='try')tacNext();
@@ -1357,7 +1365,7 @@ function renderTac(){
  if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
- if(!window.__SERVER)return;TC.state='load';TC.msg='Lade Aufgabe …';TC.arrow=null;hintSq=null;sel=null;draw();
+ if(!window.__SERVER)return;TC.state='load';TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
  if(TC.own){const o=TC.own;
   if(!o.list){try{o.list=await api('/api/mistakes?type='+o.t+'&limit=60')}catch(e){o.list=[]}renderTac()}
   const x=o.list[o.i];if(!x){TC.p=null;TC.state='err';TC.msg=o.list.length?T('own.done',{n:o.list.length}):T('own.none');draw();return}
@@ -1366,7 +1374,7 @@ async function tacNext(){
  try{TC.p=await api(`/api/tactics/next?theme=${encodeURIComponent(TC.theme)}&level=${TC.level}`)}catch(e){TC.state='err';TC.msg=e.message;draw();return}
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.hinted=false;TC.help=false;TC.done=false;
- flip=TC.g.turn()=='w';TC.state='intro';TC.msg='';draw();
+ TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
  setTimeout(()=>{if(mode!='tactic')return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;draw()},700);
 }
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
@@ -1377,7 +1385,7 @@ function tacCard(){
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
  if(TC.state=='solved')lb='✓ '+lb;
  $('onum').textContent='';$('olabel').textContent=lb;$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':''):tx;
- extRow(TC.state=='try'?(TC.hinted?'Lösung':'Tipp'):'Tipp','Nächste Aufgabe');$('prepa').disabled=TC.state!='try';$('prepb').disabled=!window.__SERVER;
+ extRow(TC.state=='try'?(TC.hinted?'Lösung':'Tipp'):'Tipp','Nächste Aufgabe');$('prepa').disabled=TC.state!='try';tacStepUI();$('prepb').disabled=!window.__SERVER;
 }
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return;const want=TC.sol[TC.step];
@@ -1391,15 +1399,42 @@ function tacTap(n){
    TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw()});return}
  TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();
 }
-async function tacDone(ok){TC.state=ok?'solved':'show';TC.done=true;
+async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<b>${esc(best)}</b>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<b>${esc(mine)}</b>`});TC.alt=false;draw();return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});TC.alt=false;draw();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){}
  TC.msg=(ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.')+(rr?` Taktik-Wertung: ${rr.rating}${rr.delta?` (${rr.delta>0?'+':''}${rr.delta})`:''}.`:'');draw();tacStatus()}
 function tacA(){if(TC.state!='try')return;const want=TC.sol[TC.step];
  if(!TC.hinted){TC.hinted=true;hintSq=want.slice(0,2);TC.msg='Tipp: Diese Figur zieht.';draw();return}
- hintSq=null;TC.arrow=null;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
- TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));TC.step=TC.sol.length;tacDone(false).then(()=>{TC.msg=`Lösung: ${sans.join(' ')}. `+TC.msg;draw()})}
+ hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
+ TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));TC.step=TC.sol.length;tacDone(false,s0).then(()=>{TC.msg=`Lösung: ${sans.join(' ')}. `+TC.msg;draw();tacPlay(s0)})}
+/* Lösung Schritt für Schritt nachspielen */
+function tacVClear(){clearTimeout(TC.pt);TC.playing=false;TC.vh=null;TC.vg=null;TC.vi=0;TC.v0=0}
+function tacVInit(from){TC.vh=TC.g.history({verbose:true}).map(m=>({u:m.from+m.to+(m.promotion||''),san:m.san,c:m.color}));TC.v0=from==null?0:from;TC.vi=TC.vh.length;TC.vg=null}
+function tacView(i){const h=TC.vh;if(!h||!TC.p)return;i=Math.max(0,Math.min(h.length,i));TC.vi=i;
+ if(i<h.length){const g=new Chess(TC.p.fen);for(let k=0;k<i;k++)mvUci(g,h[k].u);TC.vg=g;TC.arrow=h[i].u}else{TC.vg=null;TC.arrow=null}
+ hintSq=null;sel=null;draw()}
+function tacStop(){clearTimeout(TC.pt);TC.playing=false}
+function tacPlay(from){const h=TC.vh;if(!h)return;tacStop();TC.playing=true;tacView(from!=null?from:TC.vi>=h.length?0:TC.vi);
+ const tk=()=>{if(mode!='tactic'||TC.vh!==h||!TC.playing)return;if(TC.vi>=h.length){TC.playing=false;tacStepUI();return}tacView(TC.vi+1);TC.pt=setTimeout(tk,1300)};TC.pt=setTimeout(tk,900)}
+function tacStepUI(){const el=$('tstep');if(!el)return;const h=TC.vh;
+ if(mode!='tactic'||!TC.p||!h||!h.length||!(TC.state=='solved'||TC.state=='show')){el.classList.add('hide');return}
+ const i=TC.vi,N=h.length,f=TC.p.fen.split(' '),bl=f[1]=='b',n0=+f[5]||1,col=c=>T(c=='w'?'own.white':'own.black');
+ const num=k=>{const n=n0+Math.floor((k+(bl?1:0))/2);return h[k].c=='w'?n+'.':n+'…'};
+ let x;
+ if(i==0)x=T('tac.st.start',{c:col(bl?'b':'w')})+' '+T('tac.st.arrow');
+ else{const m=h[i-1],sm=`<b>${esc(num(i-1)+' '+de(m.san))}</b>`;
+  x=T(m.c==TC.me?(i-1>=TC.v0&&TC.state=='show'?'tac.st.sol':'tac.st.me'):'tac.st.opp',{m:sm});
+  x+=/#/.test(m.san)?' '+T('tac.st.mate'):/\+/.test(m.san)?' '+T('tac.st.check'):/x/.test(m.san)?' '+T('tac.st.cap'):'';
+  if(i<N)x+=' '+T('tac.st.arrow');else if(TC.p.own){const g=new Chess(TC.p.own.fen);mvUci(g,TC.p.own.pre);x+=' '+T('tac.st.game',{m:`<b>${esc(de(uciSan(g,TC.p.own.mine)))}</b>`})}}
+ el.innerHTML=`<div class="tsnav"><button type="button" data-sv="0" aria-label="${esc(T('tac.st.first'))}">⏮</button><button type="button" data-sv="-" aria-label="${esc(T('tac.st.prev'))}"${i?'':' disabled'}>◀</button><span>${esc(T('tac.st.pos',{i,n:N}))}</span><button type="button" data-sv="+" aria-label="${esc(T('tac.st.next'))}"${i<N?'':' disabled'}>▶</button><button type="button" class="tsplay" data-sv="p">${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}</button></div>`+
+  `<p class="tsx">${x}</p><div class="tsl">`+h.map((m,k)=>`<button type="button" data-sk="${k+1}" class="${k+1==i?'on':''}${m.c==TC.me?'':' op'}">${esc(num(k)+' '+de(m.san))}</button>`).join('')+`<i>${esc(T('tac.st.tap'))}</i></div>`;
+ el.classList.remove('hide');
+ el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{const v=b.dataset.sv;if(v=='p'){if(TC.playing){tacStop();tacStepUI()}else tacPlay();return}tacStop();tacView(v=='0'?0:v=='-'?TC.vi-1:TC.vi+1)});
+ el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{tacStop();tacView(+b.dataset.sk)});
+}
+document.addEventListener('keydown',e=>{if(mode!='tactic'||!TC.vh||!$('tstep')||$('tstep').classList.contains('hide')||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key=='ArrowRight'){tacStop();tacView(TC.vi+1);e.preventDefault()}if(e.key=='ArrowLeft'){tacStop();tacView(TC.vi-1);e.preventDefault()}});
 function tacB(){if(TC.state=='try'&&!TC.done){TC.help=true;tacDone(false).then(tacNext);return}tacNext()}
 
 /* ================= Lernen → Endspiele ================= */

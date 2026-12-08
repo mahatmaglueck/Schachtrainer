@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.1 – 2026-12-08
+### Neu
+- Taktik: Lösung **Schritt für Schritt** nachspielen (◀ ▶, Zugliste, Pfeiltasten, Abspielen) mit Erklärung zu jedem Zug.
+- Fair-Play-Hinweis im Bereich Live.
+
+### Behoben
+- Taktik: Das Brett zeigt die Seite, die die Aufgabe löst, jetzt immer unten – auch nach einem Wechsel des Reiters.
+- „Deine Fehler“: Fett gesetzte Züge in der Trainer-Sprechblase brachen die Zeile um.
+
 ## 1.1.0 – 2026-12-07
 ### Neu
 - Reiter **Trainer**: Skill-Netz (Eröffnung, Mittelspiel, Endspiel, Taktik, Sicherheit) aus den letzten 30 Partien mit Trend,
