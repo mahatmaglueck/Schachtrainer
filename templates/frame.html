@@ -654,7 +654,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 <p class="note">Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p>
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
-  <div id="botmake" class="hide">
+  <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
    <div class="seg" id="bsite"><button data-s="lichess" class="on">Lichess</button><button data-s="chesscom">Chess.com</button></div>
    <div class="brow"><input id="bname" placeholder="Spielername" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"><button class="btn pri" id="bgo">Bot erstellen</button></div>
    <p class="hint" id="bmsg">Lädt seine Partien, analysiert die letzten 25 mit Stockfish und baut daraus einen Gegner mit seinen Eröffnungen, seiner Elo und seiner Fehlerquote.</p>
@@ -3824,7 +3824,8 @@ function bindCur(el,c,ctx){
 function renderFavs(){}
 function renderChars(){const c=chosen()?curChar():null;$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c,'spiel');coPlace();renderOppList('spiel');renderBuild()}
 function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');coPlace();renderOppList('gegner');renderTrainList();renderBuild()}
-function renderBuild(){const b=SP.bots.filter(x=>x.status!='ready');
+function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
+function renderBuild(){try{engHint()}catch(e){}const b=SP.bots.filter(x=>x.status!='ready');
  $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?'⚠️ '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
 

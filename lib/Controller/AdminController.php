@@ -13,6 +13,9 @@ use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IAppConfig;
 use OCP\IRequest;
+use OCP\IUserSession;
+use OCP\TaskProcessing\IManager as TaskManager;
+use OCP\TaskProcessing\Task;
 
 /** Einstellungen für die Administration (nur Admins). */
 class AdminController extends Controller {
@@ -21,6 +24,8 @@ class AdminController extends Controller {
 		private IAppConfig $config,
 		private Engine $engine,
 		private Analyser $analyser,
+		private TaskManager $tasks,
+		private IUserSession $session,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -54,6 +59,46 @@ class AdminController extends Controller {
 		return new JSONResponse(['ok' => true, 'count' => count($cur)]);
 	}
 
+	/** Verbindungstest für die Engine (ohne zu speichern); leerer Schlüssel = gespeicherten nehmen. */
+	#[FrontpageRoute(verb: 'POST', url: '/api/admin/test-engine')]
+	public function testEngine(string $engine_url = '', string $engine_key = ''): JSONResponse {
+		$key = trim($engine_key) !== '' ? trim($engine_key) : $this->config->getValueString(Application::APP_ID, 'engine_key', '');
+		return new JSONResponse($this->engine->diagnose($engine_url, $key));
+	}
+
+	/** Wer erzeugt in dieser Nextcloud Text? (für den KI-Trainer) */
+	#[FrontpageRoute(verb: 'GET', url: '/api/admin/ai-status')]
+	public function aiStatus(): JSONResponse {
+		$uid = $this->session->getUser()?->getUID();
+		$out = ['on' => $this->config->getValueString(Application::APP_ID, 'ai', 'on') === 'on', 'available' => false, 'provider' => '', 'model' => ''];
+		try {
+			$out['available'] = isset($this->tasks->getAvailableTaskTypes(false, $uid)['core:text2text']);
+			if ($out['available']) {
+				$p = $this->tasks->getPreferredProvider('core:text2text');
+				$out['provider'] = $p->getName();
+				if (str_starts_with($p->getId(), 'integration_openai')) {
+					$out['model'] = $this->config->getValueString('integration_openai', 'default_completion_model_id', '');
+				}
+			}
+		} catch (\Throwable $e) {
+		}
+		return new JSONResponse($out);
+	}
+
+	/** Kurze Probeanfrage an die KI. */
+	#[FrontpageRoute(verb: 'POST', url: '/api/admin/test-ai')]
+	public function testAi(): JSONResponse {
+		$t0 = microtime(true);
+		try {
+			$task = $this->tasks->runTask(new Task('core:text2text', ['input' => 'Antworte nur mit dem Wort: Schachmatt'], Application::APP_ID, $this->session->getUser()?->getUID(), 'schachtrainer-test'));
+			$outp = trim(preg_replace('#<think>.*?(</think>|$)#s', '', (string)($task->getOutput()['output'] ?? '')) ?? '');
+			$ok = $task->getStatus() === Task::STATUS_SUCCESSFUL && $outp !== '';
+			return new JSONResponse(['ok' => $ok, 'reply' => mb_substr($outp, 0, 120), 'seconds' => round(microtime(true) - $t0, 1)]);
+		} catch (\Throwable $e) {
+			return new JSONResponse(['ok' => false, 'reply' => mb_substr($e->getMessage(), 0, 200), 'seconds' => round(microtime(true) - $t0, 1)]);
+		}
+	}
+
 	#[FrontpageRoute(verb: 'PUT', url: '/api/admin/settings')]
 	public function save(string $engine_url = '', string $engine_key = '', string $ai = 'on', int $ai_daily_limit = 100,
 		string $analysis = 'on', string $sf_path = '', int $analysis_ms = 120, int $analysis_budget = 240): JSONResponse {
@@ -82,6 +127,7 @@ class AdminController extends Controller {
 		$this->config->setValueInt(Application::APP_ID, 'analysis_ms', max(50, min(1000, $analysis_ms)));
 		$this->config->setValueInt(Application::APP_ID, 'analysis_budget', max(30, min(280, $analysis_budget)));
 		$this->config->deleteKey(Application::APP_ID, 'engine_status');
-		return new JSONResponse(['ok' => true, 'engine' => $this->engine->status(), 'analysis' => Admin::status($this->analyser)]);
+		$diag = $engine_url !== '' || $this->engine->local() ? $this->engine->diagnose($engine_url, $this->config->getValueString(Application::APP_ID, 'engine_key', '')) : null;
+		return new JSONResponse(['ok' => true, 'engine' => $this->engine->status(), 'diag' => $diag, 'analysis' => Admin::status($this->analyser)]);
 	}
 }

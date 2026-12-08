@@ -451,7 +451,7 @@ class ApiController extends Controller {
 			return $this->err(400, 'Ungültiger Spielername');
 		}
 		if (!$this->engine->configured()) {
-			return $this->err(503, 'Für Bots nach echten Spielern braucht es die Schachtrainer Engine. Die Administration kann sie in den Einstellungen verbinden.');
+			return $this->err(503, 'Spieler nachbauen ist auf dieser Nextcloud nicht eingerichtet. Die eingebauten Gegner funktionieren trotzdem – frag sonst deine Administration (Einstellungen → Schachtrainer).');
 		}
 		$rows = $this->bots();
 		$same = array_values(array_filter($rows, fn ($r) => $r['site'] === $site && strtolower($r['name']) === strtolower($name)));
@@ -463,7 +463,13 @@ class ApiController extends Controller {
 		}
 		[$code, $j] = $this->engine->call('POST', '/engine/v1/build', ['site' => $site, 'name' => $name]);
 		if ($code !== 200) {
-			return $this->err($code === 429 ? 429 : 502, 'Engine: ' . ($j['detail'] ?? 'Fehler ' . $code));
+			if ($code === 429) {
+				return $this->err(429, 'Für heute sind genug Spieler nachgebaut – morgen geht es weiter.');
+			}
+			if (in_array($code, [401, 403], true) || ($j['detail'] ?? '') === 'Ungültige Antwort der Engine' || ($j['detail'] ?? '') === 'Engine nicht erreichbar') {
+				return $this->err(502, 'Spieler nachbauen klappt gerade nicht: Die Engine ist nicht erreichbar oder falsch eingerichtet. Die Administration findet unter Einstellungen → Schachtrainer einen Verbindungstest.');
+			}
+			return $this->err(502, 'Engine: ' . ($j['detail'] ?? 'Fehler ' . $code));
 		}
 		if ($same) {
 			$id = (int)$same[0]['id'];

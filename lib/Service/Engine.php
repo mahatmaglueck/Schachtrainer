@@ -80,6 +80,55 @@ class Engine {
 		}
 	}
 
+	/**
+	 * Verbindungstest für die Einstellungen: erkennt die typischen Fehler und erklärt sie in einem Satz.
+	 * @return array{ok:bool,kind:string,msg:string}
+	 */
+	public function diagnose(string $url, string $key): array {
+		$url = rtrim(trim($url), '/');
+		if ($url === '') {
+			return $this->local()
+				? ['ok' => true, 'kind' => 'local', 'msg' => 'Die Schachtrainer Engine ist auf dieser Nextcloud installiert und wird automatisch genutzt.']
+				: ['ok' => false, 'kind' => 'none', 'msg' => 'Keine Engine eingetragen. Alles außer „Spieler nachbauen“ funktioniert trotzdem.'];
+		}
+		$client = $this->clients->newClient();
+		$get = function (string $u, array $h = []) use ($client) {
+			try {
+				$r = $client->get($u, ['headers' => $h + ['Accept' => 'application/json'], 'timeout' => 8, 'http_errors' => false, 'nextcloud' => ['allow_local_address' => true]]);
+				return [$r->getStatusCode(), (string)$r->getBody()];
+			} catch (\Throwable $e) {
+				return [0, $e->getMessage()];
+			}
+		};
+		[$code, $body] = $get($url . '/engine/v1/info', $key !== '' ? ['X-Engine-Key' => $key] : []);
+		$j = json_decode($body, true);
+		if ($code === 200 && is_array($j) && isset($j['engines'])) {
+			$maia = !empty($j['engines']['maia']);
+			return ['ok' => true, 'kind' => 'ok', 'msg' => 'Engine gefunden und Schlüssel gültig' . ($maia ? ' – menschlich spielende Gegner (Maia) verfügbar.' : '.')];
+		}
+		if (in_array($code, [401, 403], true) && is_array($j)) {
+			return ['ok' => false, 'kind' => 'key', 'msg' => $key === ''
+				? 'Engine gefunden, aber es fehlt der Zugangsschlüssel (ste_…). Er wird auf dem Engine-Server mit „python3 engine_keys.py add Name“ erzeugt.'
+				: 'Engine gefunden, aber der Zugangsschlüssel ist ungültig oder gesperrt.'];
+		}
+		if ($code === 0) {
+			return ['ok' => false, 'kind' => 'down', 'msg' => 'Unter dieser Adresse antwortet niemand. Läuft der Engine-Server, und stimmen Adresse und Port (meist :8000)?'];
+		}
+		// Häufige Verwechslung: die Adresse eines KI-Servers (Ollama, LocalAI, OpenAI-kompatibel)
+		$base = preg_replace('#/v1$#', '', $url);
+		[$c2, $b2] = $get($base . '/api/tags');
+		$j2 = json_decode($b2, true);
+		[$c3, $b3] = $c2 === 200 ? [0, ''] : $get($url . (str_ends_with($url, '/v1') ? '' : '/v1') . '/models');
+		$j3 = json_decode($b3, true);
+		if (($c2 === 200 && is_array($j2) && isset($j2['models'])) || str_contains($body, 'Ollama is running')) {
+			return ['ok' => false, 'kind' => 'ollama', 'msg' => 'Unter dieser Adresse läuft Ollama (eine KI), nicht die Schachtrainer Engine. Die KI gehört in die Nextcloud-Einstellungen unter „Künstliche Intelligenz“; hier die Adresse der Engine eintragen (meist Port 8000).'];
+		}
+		if ($c3 === 200 && is_array($j3) && isset($j3['data'])) {
+			return ['ok' => false, 'kind' => 'ai', 'msg' => 'Unter dieser Adresse läuft ein KI-Dienst (OpenAI-kompatibel), nicht die Schachtrainer Engine. Die KI gehört in die Nextcloud-Einstellungen unter „Künstliche Intelligenz“.'];
+		}
+		return ['ok' => false, 'kind' => 'other', 'msg' => 'Unter dieser Adresse antwortet ein anderer Dienst (HTTP ' . $code . '), nicht die Schachtrainer Engine. Bitte die Adresse prüfen – ohne „/engine/v1“ am Ende.'];
+	}
+
 	/** Kurzer Status für die Oberfläche (60 s zwischengespeichert). */
 	public function status(): array {
 		if (!$this->configured()) {

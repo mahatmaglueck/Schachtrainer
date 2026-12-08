@@ -20,10 +20,45 @@ document.addEventListener('DOMContentLoaded', () => {
 				: a.backend === 'engine' ? '✓ Kein lokales Stockfish – die Schachtrainer Engine wertet aus.'
 					: a.backend === 'off' ? 'Ausgeschaltet.' : '✗ Kein Stockfish gefunden und keine Engine eingerichtet.'
 			const e = j.engine || {}
+			if (j.diag) { $('st-engine-res').textContent = (j.diag.ok ? '✓ ' : '✗ ') + j.diag.msg }
 			$('st-msg').textContent = !body.engine_url ? (e.remote ? `Gespeichert ✓ – die Engine dieser Nextcloud wird genutzt (Maia: ${e.maia ? 'ja' : 'nein'})` : 'Gespeichert ✓ (ohne Engine)')
 				: e.remote ? `Gespeichert ✓ – Engine erreichbar (Maia: ${e.maia ? 'ja' : 'nein'}, Limit: ${e.limits ? e.limits.moves + ' Züge / ' + e.limits.builds + ' Bots pro Tag' : '?'})`
 					: 'Gespeichert – Engine NICHT erreichbar: ' + (e.error || 'unbekannt')
 		} catch (err) { $('st-msg').textContent = 'Fehler: ' + err.message }
+	})
+
+	// --- Verbindungstest Engine ---
+	const post = (u, b) => fetch(OC.generateUrl('/apps/schachtrainer' + u), { method: 'POST', headers: { 'Content-Type': 'application/json', requesttoken: OC.requestToken }, body: JSON.stringify(b || {}) }).then(r => r.json())
+	const et = $('st-engine-test')
+	if (et) et.addEventListener('click', async () => {
+		$('st-engine-res').textContent = 'Teste …'
+		try {
+			const j = await post('/api/admin/test-engine', { engine_url: $('st-engine-url').value.trim(), engine_key: $('st-engine-key').value.trim() })
+			$('st-engine-res').textContent = (j.ok ? '✓ ' : '✗ ') + (j.msg || 'Unbekannt')
+		} catch (err) { $('st-engine-res').textContent = '✗ ' + err.message }
+	})
+	// --- KI-Status und Test ---
+	const aiS = async () => {
+		const el = $('st-ai-status'); if (!el) return
+		try {
+			const r = await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/ai-status'), { headers: { requesttoken: OC.requestToken } })
+			const j = await r.json()
+			const link = OC.generateUrl('/settings/admin/ai')
+			el.innerHTML = '<strong></strong>'
+			el.firstChild.textContent = !j.on ? 'KI-Trainer ist hier ausgeschaltet.'
+				: j.available ? `✓ KI verbunden: ${j.provider}${j.model ? ' (Modell ' + j.model + ')' : ''}`
+					: '✗ In dieser Nextcloud ist keine KI für Text eingerichtet. '
+			if (j.on && !j.available) { const a = document.createElement('a'); a.href = link; a.textContent = 'Jetzt einrichten (Künstliche Intelligenz) →'; a.style.textDecoration = 'underline'; el.appendChild(a) }
+		} catch (err) { el.textContent = 'KI-Status unbekannt: ' + err.message }
+	}
+	aiS()
+	const at = $('st-ai-test')
+	if (at) at.addEventListener('click', async () => {
+		$('st-ai-res').textContent = 'Frage die KI … (das erste Mal kann es dauern)'
+		try {
+			const j = await post('/api/admin/test-ai')
+			$('st-ai-res').textContent = j.ok ? `✓ Antwort nach ${j.seconds} s: „${j.reply}“` : `✗ Keine Antwort (${j.seconds} s): ${j.reply || 'leer'}`
+		} catch (err) { $('st-ai-res').textContent = '✗ ' + err.message }
 	})
 
 	// --- Übersetzungstabelle ---

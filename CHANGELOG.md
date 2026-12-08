@@ -2,6 +2,9 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Einstellungen mit Verbindungstest:** „Verbindung testen“ prüft die Engine und erklärt Fehler in einem Satz
+  (z. B. „Unter dieser Adresse läuft Ollama, nicht die Engine“, „Schlüssel ungültig“). KI-Status mit Anbieter und Modell, Knopf „KI testen“.
+- Verständliche Hinweise in der App, wenn „Spieler nachbauen“ nicht eingerichtet ist.
 - **Weekly Mission** auf der Trainerseite: Jede Woche eine Aufgabe aus deinem häufigsten Fehler der letzten 7 Tage (Stockfish-Analyse),
   gezählt in Partien gegen Bots, importierten Partien und Puzzles; mit KI formuliert im Ton deines Trainers. Geschafft = Wappen mit Kalenderwoche.
 - **Errungenschaften**: Wappen-Sammlung und Abzeichen (Titel der Reise, Serien, Stufen, Puzzles, Endspiele, Siege gegen jeden Bot).

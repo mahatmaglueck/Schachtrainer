@@ -24,6 +24,11 @@
 		<input id="st-engine-key" type="password" style="width:28em" autocomplete="off"
 			placeholder="<?php p($_['has_key'] ? '•••••••• (gespeichert – leer lassen, um ihn zu behalten)' : 'ste_…'); ?>">
 	</p>
+	<p>
+		<button id="st-engine-test">Verbindung testen</button>
+		<span id="st-engine-res" role="status"></span>
+	</p>
+	<p class="settings-hint">Hier gehört die Adresse der <strong>Schachtrainer Engine</strong> hin (z. B. <code>http://192.168.1.20:8000</code>) – nicht die Adresse einer KI wie Ollama. Die KI wird in den Nextcloud-Einstellungen unter „Künstliche Intelligenz“ eingerichtet.</p>
 
 	<h3>Partien im Hintergrund auswerten</h3>
 	<p class="settings-hint">
@@ -59,6 +64,11 @@
 
 	<h3>KI-Trainer</h3>
 	<p class="settings-hint">Der Chat mit dem Trainer nutzt die KI dieser Nextcloud (z. B. Nextcloud Assistant mit einem KI-Anbieter).</p>
+	<p id="st-ai-status"><strong>Prüfe die KI dieser Nextcloud …</strong></p>
+	<p>
+		<button id="st-ai-test">KI testen</button>
+		<span id="st-ai-res" role="status"></span>
+	</p>
 	<p>
 		<input id="st-ai" type="checkbox" class="checkbox" <?php if ($_['ai'] === 'on') { print_unescaped('checked'); } ?>>
 		<label for="st-ai">KI-Trainer anbieten</label>
