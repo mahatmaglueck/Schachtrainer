@@ -2,6 +2,11 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Schachuhr** gegen Bots: Bedenkzeit 5+3, 10+5 oder 15+10 (oder ohne) vor dem ersten Zug wählen; Zeitüberschreitung beendet die Partie.
+- **Eröffnungen wiederholen nach Vergessenskurve:** jede Repertoire-Variante kommt nach 1, 3, 7, 14 und 30 Tagen wieder;
+  Fehler setzen zurück. „Heute fällig“ in der Liste und im Trainer.
+- **Analysebrett:** in der Partie-Analyse eigene Züge ausprobieren; Stockfish bewertet die Stellung und zeigt den besten Zug als Pfeil.
+- **Dein Verlauf** im Trainer: Genauigkeit pro Woche (12 Wochen) und Taktik-Wertung (90 Tage) als Linien.
 - **Zen-Modus:** Sobald ein Zug auf dem Brett gemacht wird, blendet sich alles außer Brett, Zugleiste und Kommentar aus –
   auch die Nextcloud-Leiste (kein versehentliches Antippen von Kontakten & Co.). Knöpfe über „··· Tipp & mehr“,
   am Ende einer Übung oder Partie automatisch. Beenden mit ✕ (zweimal tippen) oder Esc. Abschaltbar in ⚙.

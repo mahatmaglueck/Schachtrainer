@@ -243,3 +243,7 @@ var.eval,Bewertung aus deiner Sicht: {v},Evaluation for you: {v},Evaluación par
 var.best,bester Zug: {m},best move: {m},mejor jugada: {m},meilleur coup : {m},melhor lance: {m},最佳着法：{m},лучший ход: {m}
 var.undo,Zug zurück,Undo move,Deshacer,Annuler le coup,Desfazer,悔一步,Отменить ход
 var.back,Zurück zur Partie,Back to the game,Volver a la partida,Retour à la partie,Voltar à partida,回到对局,Назад к партии
+prog.head,Dein Verlauf,Your progress,Tu progreso,Ta progression,Seu progresso,你的进步,Твой прогресс
+prog.acc,Genauigkeit pro Woche,Accuracy per week,Precisión por semana,Précision par semaine,Precisão por semana,每周准确率,Точность за неделю
+prog.tac,Taktik-Wertung,Puzzle rating,Puntuación de problemas,Classement problèmes,Rating de problemas,战术等级分,Рейтинг задач
+prog.none,"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.",Your progress appears once games from at least two weeks are analysed or you have solved puzzles on two days.,El progreso aparece cuando haya partidas analizadas de al menos dos semanas o problemas resueltos en dos días.,La progression apparaît dès que des parties d’au moins deux semaines sont analysées ou que tu as résolu des problèmes sur deux jours.,O progresso aparece quando houver partidas analisadas de pelo menos duas semanas ou problemas resolvidos em dois dias.,当至少两周的对局已分析或你在两天内做过战术题后，这里会显示进步曲线。,"Прогресс появится, когда будут проанализированы партии хотя бы за две недели или ты решишь задачи в два разных дня."

@@ -436,6 +436,8 @@ body.zenon .zenx{display:flex;position:fixed;top:max(8px,env(safe-area-inset-top
 body.zenon .zenx.sure{background:var(--acc);color:#fff}
 body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:6px 10px}
 .ck{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-left:6px;padding:2px 7px;border-radius:7px;background:var(--surf2)}.ck.run{color:var(--ink);background:color-mix(in srgb,var(--acc) 25%,var(--surf2))}.ck.low{color:var(--bad)}.tch{margin-left:4px}#colrow{flex-wrap:wrap}
+.tvpg{background:var(--surf);border-radius:12px;padding:10px 12px;margin-top:8px}.tvpgh{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mute)}.tvpgh span{flex:1}.tvpgh b{color:var(--ink);font-size:16px}.tvpgh small.up{color:var(--ok)}.tvpgh small.dn{color:var(--bad)}
+.tvpg svg{width:100%;height:64px;display:block;margin-top:4px}.tvpg .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.tvpg .ar{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.tvpg .pt{fill:var(--acc)}.tvpgx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
 .srsd{color:var(--acc);font-weight:600}
 .zzen{display:flex;align-items:center;gap:8px}.zzen input{width:16px;height:16px;accent-color:var(--acc)}
 </style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
@@ -479,7 +481,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
  <div id="tvhello"></div>
  <div id="tvrate"></div>
  <div class="tvgrid">
-  <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p></div>
+  <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p><div id="tvprog"></div></div>
   <div><div class="seg sub" id="tvf"><button data-i18n="tv.net.open" data-f="open">Eröffnung</button><button data-i18n="tv.net.mid" data-f="mid">Mittelspiel</button><button data-i18n="tv.net.end" data-f="end">Endspiel</button><button data-i18n="tv.net.tac" data-f="tac">Taktik</button><button data-i18n="tv.net.safe" data-f="safe">Sicherheit</button></div><div id="tvlist"></div></div>
  </div>
 </div>
@@ -2217,8 +2219,25 @@ function tvGo(k){
  if(k=='games'){ls.set('ot-usub','game');guard(()=>setView('game'));return}
  if(k=='spiel'){guard(()=>setView('spiel'));return}
 }
+/* ================= Fortschritt über Wochen ================= */
+function tvSpark(pts,o){const W=300,H=74,pd=6;if(pts.length<2)return'';const ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),rg=Math.max(o.minRange||1,mx-mn),lo=mn-(rg-(mx-mn))/2;
+ const X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=v=>H-pd-(v-lo)/rg*(H-2*pd);
+ const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' '),a=d+` L${X(pts.length-1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H}Z`;
+ const last=pts[pts.length-1][1],first=pts[0][1],dl=last-first;
+ return`<div class="tvpg"><div class="tvpgh"><span>${esc(o.title)}</span><b>${o.fmt(last)}</b><small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${dl>0?'+':''}${o.fmt(dl)}</small></div>
+ <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>
+ <div class="tvpgx"><span>${esc(pts[0][0])}</span><span>${esc(pts[pts.length-1][0])}</span></div></div>`}
+function tvProg(){const el=$('tvprog');if(!el)return;const D=TV.data||{},out=[];
+ const wk=t=>{const d=new Date(t*1000);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+ const by={};(D.games||[]).forEach(g=>{const a=g.summary&&g.summary.acc;if(a==null||!g.played_at)return;const k=wk(g.played_at);(by[k]=by[k]||[]).push(a)});
+ const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(-12),fd=t=>new Date(t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'});
+ if(ks.length>=2)out.push(tvSpark(ks.map(k=>[fd(k),Math.round(by[k].reduce((x,y)=>x+y,0)/by[k].length)]),{title:T('prog.acc'),fmt:v=>Math.round(v)+(Math.abs(v)>=0?' %':''),minRange:10}));
+ const h=(D.tac&&D.tac.hist)||{},hk=Object.keys(h).sort().slice(-90);
+ if(hk.length>=2)out.push(tvSpark(hk.map(k=>[new Date(k).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}),h[k]]),{title:T('prog.tac'),fmt:v=>String(Math.round(v)),minRange:40}));
+ el.innerHTML=out.length?`<p class="tvh">${esc(T('prog.head'))}</p>`+out.join(''):`<p class="hint">${esc(T('prog.none'))}</p>`}
 function tvRender(){
  const co=coach(),D=TV.data;
+ if(D)try{tvProg()}catch(e){}
  if(!D){$('tvhello').innerHTML=coBubHTML(esc(T('tv.loading',{c:co.n})),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';$('tvrate').innerHTML='';$('tvsync').innerHTML='';return}
  const sk=TV.sk=tvSkills(),ok=TVK.filter(k=>sk[k].v!=null&&sk[k].n>=3);
  let t=esc(T('coach.'+co.id+'.rv'))+' ',btn=[];

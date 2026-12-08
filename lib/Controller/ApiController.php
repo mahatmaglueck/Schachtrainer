@@ -629,6 +629,12 @@ class ApiController extends Controller {
 		$new = max(400.0, $rating + ($n < 30 ? 40 : 20) * ($score - $exp));
 		$this->setPref('tac_rating', (string)$new);
 		$this->setPref('tac_n', (string)($n + 1));
+		// Verlauf: letzter Wert je Tag, höchstens 180 Tage
+		$hist = json_decode($this->pref('tac_hist', '{}'), true);
+		$hist = is_array($hist) ? $hist : [];
+		$hist[date('Y-m-d')] = (int)round($new);
+		ksort($hist);
+		$this->setPref('tac_hist', json_encode(array_slice($hist, -180, null, true)));
 		return new JSONResponse(['rating' => (int)round($new), 'delta' => (int)round($new - $rating)]);
 	}
 
@@ -697,7 +703,8 @@ class ApiController extends Controller {
 			}
 		}
 		[$rating] = $this->tacRating();
-		return new JSONResponse(['srv' => $srv, 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'recent' => $recent, 'older' => $older]]);
+		$hist = json_decode($this->pref('tac_hist', '{}'), true);
+		return new JSONResponse(['srv' => $srv, 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'recent' => $recent, 'older' => $older, 'hist' => is_array($hist) ? $hist : []]]);
 	}
 
 	/** Partien, denen noch die Zugfolge für die Server-Auswertung fehlt (der Browser rechnet sie aus dem PGN). */
