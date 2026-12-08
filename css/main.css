@@ -4,6 +4,8 @@
 #schachtrainer-app {
 	width: 100%;
 	height: calc(100vh - var(--header-height, 50px) - var(--body-container-margin, 0px) * 2);
+	/* iPhone/Safari: 100vh reicht hinter die Browserleiste – sichtbare Höhe nehmen */
+	height: calc(100dvh - var(--header-height, 50px) - var(--body-container-margin, 0px) * 2);
 	overflow: hidden;
 	border-radius: var(--body-container-radius, 0);
 }
