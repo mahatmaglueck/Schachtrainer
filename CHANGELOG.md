@@ -2,6 +2,10 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Heldenreise** (eigener Reiter „Reise“): eine Geschichte in fünf Kapiteln vom Dorf Bauernhain bis zum Meister Turmalin im Turm.
+  Die Trainer sind die Mentoren, die Bots die Gegner; Training (Eröffnungen, Taktik, eigene Fehler, Endspiele) und Duelle mit Sternen,
+  Erfahrungspunkte, Stufen und Titel. Kapitel lassen sich mit hohem Lichess-/Chess.com-Rating überspringen.
+  Rangliste „Die Helden der Familie“ mit allen Benutzern der Nextcloud (abschaltbar; bei Gruppen-Einschränkung nur gemeinsame Gruppen).
 - **Schachuhr** gegen Bots: Bedenkzeit 5+3, 10+5 oder 15+10 (oder ohne); Zeitüberschreitung beendet die Partie.
 - **„Neue Partie“-Fenster:** Farbe (Weiß, Zufall, Schwarz) und Bedenkzeit werden beim Start in einem Fenster gefragt –
   gegen Bots wie beim Herausfordern von Freunden (dort ohne Uhr). Die Auswahl unter dem Brett entfällt.

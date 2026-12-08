@@ -65,6 +65,7 @@ class PageController extends Controller {
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
+			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 		]);
 		$html = str_replace(['__NONCE__', '__NCCFG__'], [$nonce, $cfg], $html);

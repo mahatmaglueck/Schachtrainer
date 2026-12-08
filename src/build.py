@@ -51,6 +51,7 @@ wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
 tpl, data = rd("trainer.html"), rd("openings.json")
 tpl = tpl.replace("__L10N__", L10N)
+tpl = tpl.replace("/*__HERO__*/", rd("hero.js"))
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
 # --- Server-Variante: Speichern, Import und KI über den eigenen Server ---

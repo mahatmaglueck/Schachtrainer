@@ -2,6 +2,7 @@ key,de,en,es,fr,pt,zh,ru
 lang.name,Deutsch,English,Español,Français,Português,中文,Русский
 piece.letters,K D T L S,K Q R B N,R D T A C,R D T F C,R D T B C,K Q R B N,Кр Ф Л С К
 tab.trainer,Trainer,Coach,Entrenador,Entraîneur,Treinador,教练,Тренер
+tab.hero,Reise,Journey,Viaje,Quête,Jornada,旅程,Путь
 tab.learn,Lernen,Learn,Aprender,Apprendre,Aprender,学习,Учиться
 tab.practice,Üben,Practice,Practicar,S’entraîner,Praticar,练习,Практика
 tab.play,Spielen,Play,Jugar,Jouer,Jogar,对弈,Играть
