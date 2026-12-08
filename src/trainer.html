@@ -1424,12 +1424,11 @@ function tacStep(){const h=TC.vh;
  const i=TC.vi,N=h.length,f=TC.p.fen.split(' '),bl=f[1]=='b',n0=+f[5]||1,col=c=>T(c=='w'?'own.white':'own.black');
  const num=k=>{const n=n0+Math.floor((k+(bl?1:0))/2);return h[k].c=='w'?n+'.':n+'…'};
  let x;
- if(i==0)x=T('tac.st.start',{c:col(bl?'b':'w')})+' '+T('tac.st.arrow');
+ if(i==0)x=T('tac.st.start',{c:col(bl?'b':'w')});
  else{const m=h[i-1],sm=`<strong>${esc(num(i-1)+' '+de(m.san))}</strong>`;
   x=T(m.c==TC.me?(i-1>=TC.v0&&TC.state=='show'?'tac.st.sol':'tac.st.me'):'tac.st.opp',{m:sm});
-  x+=/#/.test(m.san)?' '+T('tac.st.mate'):/\+/.test(m.san)?' '+T('tac.st.check'):/x/.test(m.san)?' '+T('tac.st.cap'):'';
-  if(i<N)x+=' '+T('tac.st.arrow');
-  else{x+=' '+TC.msg}}
+  x+=/#/.test(m.san)?' · '+T('tac.st.mate'):/\+/.test(m.san)?' · '+T('tac.st.check'):/x/.test(m.san)?' · '+T('tac.st.cap'):'';
+  if(i>=N)x+='<br>'+TC.msg}
  const html=`<div class="tstep"><div class="tsnav"><button type="button" data-sv="0" aria-label="${esc(T('tac.st.first'))}"${i?'':' disabled'}>⏮</button><button type="button" data-sv="-" aria-label="${esc(T('tac.st.prev'))}"${i?'':' disabled'}>◀</button><span title="${esc(T('tac.st.pos',{i,n:N}))}">${i} / ${N}</span><button type="button" data-sv="+" aria-label="${esc(T('tac.st.next'))}"${i<N?'':' disabled'}>▶</button><button type="button" class="tsplay" data-sv="p" aria-label="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}" title="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}">${TC.playing?'⏸':'▶▶'}</button></div>`+
   `<div class="tsl">`+h.map((m,k)=>`<button type="button" data-sk="${k+1}" class="${k+1==i?'on':''}${m.c==TC.me?'':' op'}">${esc(num(k)+' '+de(m.san))}</button>`).join('')+`</div></div>`;
  const bind=el=>{el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.sv;if(v=='p'){if(TC.playing){tacStop();draw()}else tacPlay();return}tacStop();tacView(v=='0'?0:v=='-'?TC.vi-1:TC.vi+1)});

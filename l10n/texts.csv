@@ -166,10 +166,9 @@ own.done,Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.,Don
 own.none,Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.,No saved positions for this mistake type yet – the server analysis adds them in the background.,Aún no hay posiciones guardadas para este tipo de error; el análisis del servidor las añade en segundo plano.,Pas encore de positions enregistrées pour ce type d’erreur – l’analyse du serveur les ajoute en arrière-plan.,Ainda não há posições salvas para este tipo de erro – a análise do servidor as adiciona em segundo plano.,这类失误还没有保存的局面——服务器分析会在后台补充。,Для этого типа ошибок пока нет сохранённых позиций — анализ на сервере добавит их в фоне.
 own.practise,Üben,Practise,Practicar,S’entraîner,Praticar,练习,Тренировать
 tac.st.start,Ausgangsstellung – {c} ist am Zug.,Starting position – {c} to move.,Posición inicial: juegan {c}.,Position de départ – {c} au trait.,Posição inicial – {c} jogam.,初始局面——{c}走。,Исходная позиция – ход {c}.
-tac.st.arrow,Der Pfeil zeigt den nächsten Zug.,The arrow shows the next move.,La flecha muestra la siguiente jugada.,La flèche montre le coup suivant.,A seta mostra o próximo lance.,箭头表示下一步。,Стрелка показывает следующий ход.
-tac.st.opp,Gegner: {m}.,Opponent: {m}.,Rival: {m}.,Adversaire : {m}.,Adversário: {m}.,对手：{m}。,Соперник: {m}.
-tac.st.me,Dein Zug: {m}.,Your move: {m}.,Tu jugada: {m}.,Ton coup : {m}.,Seu lance: {m}.,你的着法：{m}。,Твой ход: {m}.
-tac.st.sol,Lösungszug: {m}.,Solution move: {m}.,Jugada de la solución: {m}.,Coup de la solution : {m}.,Lance da solução: {m}.,正解：{m}。,Ход решения: {m}.
+tac.st.opp,{m},{m},{m},{m},{m},{m},{m}
+tac.st.me,Du: {m},You: {m},Tú: {m},Toi : {m},Você: {m},你：{m},Ты: {m}
+tac.st.sol,Du: {m},You: {m},Tú: {m},Toi : {m},Você: {m},你：{m},Ты: {m}
 tac.st.check,Schach!,Check!,¡Jaque!,Échec !,Xeque!,将军！,Шах!
 tac.st.mate,Schachmatt!,Checkmate!,¡Jaque mate!,Échec et mat !,Xeque-mate!,将死！,Мат!
 tac.st.cap,Mit Schlagen.,A capture.,Con captura.,Avec prise.,Com captura.,吃子。,Со взятием.
