@@ -474,7 +474,19 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 [data-av]{background-size:cover!important;background-position:center 18%!important;background-repeat:no-repeat!important;color:transparent!important;text-shadow:none}
 .coc .ce[data-av]{display:block;width:56px;height:56px;border-radius:16px;font-size:0}
 .hjav[data-av]{font-size:0}
-.tabav{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;line-height:18px;text-align:center;font-size:14px}.tabav[data-av]{font-size:0}
+.tabav{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;vertical-align:middle;line-height:18px;text-align:center;font-size:14px}.tabav[data-av]{font-size:0}
+#swtr,#colbl{display:inline-flex;align-items:center;gap:6px}
+.tvtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.wmt{display:block;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--surf,var(--card));border-radius:16px;padding:14px}.wmt.done{box-shadow:inset 0 0 0 1.5px #d4a017}.wma{cursor:pointer}
+.wmh{display:flex;gap:12px;align-items:center}.wmh>div:last-child{display:flex;flex-direction:column;min-width:0}.wmh small{color:var(--mute);font-size:12px}.wmh b{font-size:17px}.wmc{color:var(--mute);font-size:12px}
+.crest{width:64px;height:74px;flex:none;filter:drop-shadow(0 3px 6px #0004)}.crest.sm{width:44px;height:51px}.crest.off{opacity:.45}.crow{display:flex}.crow .crest+.crest{margin-left:-18px}
+.hjmod{width:min(720px,100%)}.hjmod .chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}.hjmod .chip{white-space:nowrap}.hjmod .ced-b{overflow-x:hidden}.ced-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.ach-h{margin:14px 0 8px;font-size:14px;color:var(--mute);font-weight:600}.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}.ach{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.ach b{font-size:12.5px;line-height:1.2}.ach small{font-size:11px;color:var(--mute);line-height:1.2}.ach.off b{color:var(--mute)}
+.ophead{display:flex;gap:14px;align-items:center}.ophead p{margin:4px 0;font-size:14px}.ophead small{color:var(--mute)}.opav{flex:none;width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-size:36px;background:var(--surf2)}
+.opks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}.opk{background:var(--surf,var(--card));border-radius:12px;padding:10px 6px;text-align:center;display:flex;flex-direction:column}.opk b{font-size:18px}.opk small{font-size:11px;color:var(--mute)}
+.opbar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin:4px 0 6px}.opbar i.w{background:var(--ok)}.opbar i.d{background:#9a9a9a}.opbar i.l{background:var(--bad)}
+.opm{display:grid;grid-template-columns:150px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.opm .bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.opm .bar i{display:block;height:100%;background:#c0782f}
+.opg{display:flex;gap:10px;align-items:baseline;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--hair,var(--line))}.opg span{flex:1}.opg small{color:var(--mute)}.opbtns{margin-top:14px;display:flex;gap:8px}.opbtns .btn{flex:1}
 .lockd{opacity:.6;cursor:default}.lockd [data-av]{filter:grayscale(1);position:relative}.lockd [data-av]::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;background:#0007;border-radius:inherit;text-shadow:0 1px 3px #000}
 .hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}
 .hjscn{margin:4px 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
@@ -526,6 +538,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 
 <div id="tview" class="tview hide">
  <div id="tvhello"></div>
+ <div id="tvtiles" class="tvtiles"></div>
  <div id="tvrate"></div>
  <div class="tvgrid">
   <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p><div id="tvprog"></div></div>
@@ -1611,9 +1624,9 @@ function tacTap(n){
 }
 async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){}
- TC.delta=rr?rr.delta||0:null;TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ TC.delta=rr?rr.delta||0:null;TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';if(ok)try{wmPuzzle(false)}catch(e){}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){if(TC.state!='try')return;const want=TC.sol[TC.step];
  if(!TC.hinted){TC.hinted=true;hintSq=want.slice(0,2);TC.msg='Tipp: Diese Figur zieht.';draw();return}
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
@@ -1922,7 +1935,7 @@ function curCard(c,ctx){
 function bindCur(el,c,ctx){
  el.querySelectorAll('[data-pick]').forEach(pk=>pk.onclick=()=>openPicker(ctx));
  const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>newBotGame(c);
- const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})};
+ const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{try{oppProfile(PR.c||curChar())}catch(e){prepExplore();renderGegner()}};
  const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
 }
 function renderFavs(){}
@@ -2331,7 +2344,7 @@ function tvRender(){
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
  $('tvhello').querySelectorAll('[data-tvgo]').forEach(b=>b.onclick=()=>tvGo(b.dataset.tvgo));
- $('tvrate').innerHTML=tvRateHTML();tvSync();
+ $('tvrate').innerHTML=tvRateHTML();tvSync();try{wmTiles();if(!TV.wmScan){TV.wmScan=1;wmScanImported()}}catch(e){}
  tvNet(sk);tvList();
 }
 $('tvf').querySelectorAll('button').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
@@ -2381,6 +2394,7 @@ function coPrepHTML(c0,rest,tail){
 }
 function coMenu(){{const t=document.getElementById('swtr');if(t){let a='';try{a=hjAv(coach().id)}catch(x){}t.innerHTML=`<span class="tabav"${a}>${coach().e}</span> `;t.appendChild(document.createTextNode(T('tab.trainer')))}}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
+ try{wmGameEnd()}catch(e){}
  try{hjEnd()}catch(e){}
  let hs='';try{hs=hjCoachEnd()}catch(e){}
  if(hs&&(!coachOn()||!CO.stats)){coSay(hs,'',[],{force:true});return}

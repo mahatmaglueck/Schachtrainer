@@ -295,7 +295,7 @@ function hjDone(s,xp,note){if(HJ.s.done[s.k])return;HJ.s.done[s.k]=Date.now();HJ
 function hjArm(){const a=hjActive();if(a&&a.task.type=='count'&&HJ.s.base[a.k]==null){HJ.s.base[a.k]=HJ.s.cnt[a.task.m]||0}}
 function hjProg(s){if(s.task.type!='count')return null;const b=HJ.s.base[s.k];return Math.max(0,Math.min(s.task.n,(HJ.s.cnt[s.task.m]||0)-(b==null?(HJ.s.cnt[s.task.m]||0):b)))}
 function hjTick(){const t=hjToday(),D=HJ.s.day;if(D.d!=t){D.d=t;D.n=0}D.n++;
- if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
+ if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;try{hjBest()}catch(e){}HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
 function hjStreak(){const S=HJ.s.streak;return S.last==hjToday()||S.last==hjToday(1)?S.n:0}
 function hjCount(k){
  HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjTick();hjArm();
@@ -348,7 +348,7 @@ function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerr
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();
  const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){}})();
- await Promise.all([hjSync(),tvRatings().catch(()=>{}),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){}hjArm();if(view=='held')hjRender();hjBoard()}
+ await Promise.all([hjSync(),tvRatings().catch(()=>{}),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){}try{wmEnsure()}catch(e){}hjArm();if(view=='held')hjRender();hjBoard()}
 function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY);return d<=0?HJT('today'):d==1?HJT('yday'):HJT('daysago',{n:d})}
 function hjRender(){
  const el=$('hview');if(!el)return;
@@ -497,3 +497,122 @@ function hjTrainSay(m){try{const k=HJ.train;if(!k)return'';const s=hjStep(k);if(
 /* Für die KI-Fragen an den Trainer */
 function hjAiCtx(){try{const s=hjDuelCtx()||(HJ.train&&hjStep(HJ.train));if(!s)return'';const c=HCH.find(x=>x.id==s.ch);
  return `\n--- Heldenreise ---\nDer Spieler ist auf der Heldenreise: Kapitel „${c.t}“, Szene „${s.t}“${hjBossOf(s)?`, Gegner ${hjBossOf(s)}`:''}. Ort: ${HJ_PLACE[s.ch][0]}. Du bist in dieser Geschichte sein Mentor. Beziehe dich in einem kurzen Halbsatz auf die Geschichte, bleib aber sachlich beim Schach.`}catch(e){return''}}
+
+/* ================= Weekly Mission, Errungenschaften, Gegner-Steckbrief ================= */
+const WM_T={
+ hang:{ico:'🛡️',col:['#d9a85b','#7a5230'],de:['Figurenretter','Rette {n}-mal eine angegriffene Figur.','Letzte Woche hast du {c}-mal eine Figur hängen lassen.'],en:['Piece Saver','Save an attacked piece {n} times.','Last week you left a piece hanging {c} times.']},
+ mated:{ico:'🏰',col:['#7896c4','#2c3e66'],de:['Königswächter','Wehre {n}-mal eine Mattdrohung ab.','Letzte Woche hast du {c}-mal eine Mattdrohung übersehen.'],en:['King’s Guard','Parry a mate threat {n} times.','Last week you missed a mate threat {c} times.']},
+ mate:{ico:'👑',col:['#e0b43a','#8a5a00'],de:['Mattjäger','Setze {n}-mal matt.','Letzte Woche hast du {c}-mal ein Matt verpasst.'],en:['Mate Hunter','Deliver mate {n} times.','Last week you missed a mate {c} times.']},
+ other:{ico:'⚔️',col:['#c46a6a','#6b2424'],de:['Taktiker','Schlage {n}-mal eine ungedeckte Figur.','Letzte Woche hast du {c}-mal eine taktische Chance übersehen.'],en:['Tactician','Win an undefended piece {n} times.','Last week you missed a tactical chance {c} times.']},
+ play:{ico:'♟️',col:['#8fb386','#3d5c39'],de:['Spieler','Spiele {n} Partien zu Ende.','Letzte Woche gab es kaum analysierte Partien – diese Woche wird gespielt.'],en:['Player','Finish {n} games.','Hardly any analysed games last week – this week is for playing.']}};
+const wmL=(t,i)=>(WM_T[t]||WM_T.play)[HJ_DE()?'de':'en'][i];
+function wmWeek(ts){const d=new Date(ts||Date.now());d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return{y:d.getFullYear(),w:1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7)}}
+function wmKey(ts){const k=wmWeek(ts);return k.y+'-W'+String(k.w).padStart(2,'0')}
+function wmStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()}
+/* Mission der Woche aus den Fehlern der letzten 7 Tage (Stockfish-Analyse der Partien) */
+function wmEnsure(){
+ const wk=wmKey();let M=HJ.s.wm;if(M&&M.wk==wk)return M;
+ const D=TV.data;if(!D||!D.games)return M&&M.wk==wk?M:null;
+ const since=Date.now()-7*HJ_DAY,mot={hang:0,mated:0,mate:0,other:0};let g=0;
+ D.games.forEach(x=>{if(!x.summary||!x.summary.mot||!x.played_at||x.played_at*1000<since)return;g++;for(const k in mot)mot[k]+=x.summary.mot[k]||0});
+ let type='play',c=0;const top=Object.entries(mot).sort((a,b)=>b[1]-a[1])[0];
+ if(g>=2&&top[1]>=2){type=top[0];c=top[1]}
+ const target=type=='play'?3:Math.max(5,Math.min(12,Math.round(c*1.2)));
+ HJ.s.wm={wk,type,c,target,p:0,start:wmStart(),seen:[],done:false,txt:''};hjSave();wmAi();return HJ.s.wm}
+/* Mit KI: Text im Ton des Trainers (sonst feste Vorlage) */
+async function wmAi(){const M=HJ.s.wm;if(!M||M.txt||typeof SAMPLE!='function')return;
+ try{const c=coach();const r=await SAMPLE([{role:'user',content:`Du bist der Schachtrainer „${c.n}“ (${c.d}). Formuliere in höchstens zwei kurzen Sätzen auf ${HJ_DE()?'Deutsch':'Englisch'} die Wochenmission für deinen Schüler: ${wmL(M.type,2).replace('{c}',M.c)} Aufgabe: ${wmL(M.type,1).replace('{n}',M.target)} Sprich ihn direkt an, in deinem Ton, ohne Anführungszeichen.`}],{cache:false,modelTier:'default'});
+  const t=(r&&r.text||'').replace(/\s+/g,' ').trim().slice(0,260);if(t&&HJ.s.wm===M){M.txt=t;hjSave();if(view=='coach')wmTiles()}}catch(e){}}
+function wmAdd(n,src){const M=HJ.s.wm;if(!M||M.wk!=wmKey()||M.done||!n)return;M.p=Math.min(M.target,M.p+n);
+ if(M.p>=M.target){M.done=true;(HJ.s.badges=HJ.s.badges||[]).unshift({wk:M.wk,type:M.type,ts:Date.now()});HJ.s.xp+=100;setTimeout(()=>hjToast((HJ_DE()?'Weekly Mission geschafft – Wappen „':'Weekly mission complete – crest “')+wmL(M.type,0)+(HJ_DE()?'“ – KW ':'” – W')+(+M.wk.split('-W')[1]),100),800)}
+ hjSave();if(view=='coach')wmTiles()}
+/* Ereignisse in einer Partie zählen – ohne Engine, nur mit den Schachregeln */
+const WM_V={p:1,n:3,b:3,r:5,q:9,k:0};
+function wmFlip(g){const f=g.fen().split(' ');f[1]=f[1]=='w'?'b':'w';f[3]='-';const t=new Chess();return t.load(f.join(' '))?t:null}
+function wmHang(t,victim){let h=0;const seen=new Set();for(const m of t.moves({verbose:true})){if(!m.captured||m.captured=='k'||m.color==victim||seen.has(m.to))continue;const cv=WM_V[m.captured],av=WM_V[m.piece];if(cv<3)continue;let bad=cv>av;if(!bad){t.move(m);bad=!t.moves({verbose:true}).some(x=>x.to==m.to);t.undo()}if(bad){seen.add(m.to);h++}}return h}
+function wmMateIn1(t){for(const m of t.moves({verbose:true})){t.move(m);const x=t.in_checkmate();t.undo();if(x)return true}return false}
+function wmScan(moves,my,type){const g=new Chess();let n=0,ply=0;
+ for(const u of moves){const mv=typeof u=='string'?{from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}:u;const mine=g.turn()==my;
+  if(mine&&type!='play'){
+   if(type=='hang'){const f=wmFlip(g),b=f?wmHang(f,my==='w'?'w':'b'):0;const r=g.move(mv);if(!r)break;ply++;if(b>0&&wmHang(g,my)<b)n++;continue}
+   if(type=='mated'){const f=wmFlip(g),th=f?wmMateIn1(f):false;const r=g.move(mv);if(!r)break;ply++;if(th&&!g.in_checkmate()&&!wmMateIn1(g))n++;continue}
+   if(type=='other'){const opp=my=='w'?'b':'w',f=g.fen();const r=g.move(mv);if(!r)break;ply++;if(r.captured&&WM_V[r.captured]>=3){const cv=WM_V[r.captured],av=WM_V[r.piece];if(cv>av||!g.moves({verbose:true}).some(x=>x.to==r.to))n++}void f;void opp;continue}
+   if(type=='mate'){const r=g.move(mv);if(!r)break;ply++;if(g.in_checkmate())n++;continue}}
+  if(!g.move(mv))break;ply++}
+ if(type=='play')return ply>=10?1:0;return n}
+/* Ende einer Partie gegen einen Bot: Mission und Gegner-Statistik */
+function wmGameEnd(){try{if(view!='spiel'||!game)return;const h=game.history({verbose:true});if(h.length<4)return;
+ const M=wmEnsure();if(M)wmAdd(wmScan(h,side,M.type),'game');
+ const c=curChar();let res=PG.over&&PG.over.res;if(!res)res=game.in_checkmate()?(game.turn()=='w'?'0-1':'1-0'):'1/2-1/2';
+ const me=side=='w'?'1-0':'0-1',O=(HJ.s.opp=HJ.s.opp||{}),o=O[c.id]||(O[c.id]={w:0,d:0,l:0,g:0,acc:[],blun:0,last:0});
+ o.g++;if(res==me)o.w++;else if(res=='1/2-1/2')o.d++;else o.l++;o.last=Date.now();
+ const s=CO.stats;if(coachOn()&&s){if(s.acc.length)o.acc=[...o.acc,Math.round(s.acc.reduce((a,b)=>a+b,0)/s.acc.length)].slice(-10);o.blun+=s.blun||0;o.cg=(o.cg||0)+1}
+ if(res==me)hjBest();hjSave()}catch(e){}}
+/* Importierte Partien dieser Woche nachzählen */
+async function wmScanImported(){const M=wmEnsure();if(!M||M.done||!TV.data||typeof api!='function')return;
+ const L=(TV.data.games||[]).filter(g=>g.played_at&&g.played_at*1000>=M.start&&g.my_color&&!M.seen.includes(g.id)).slice(0,20);let n=0;
+ for(const g of L){try{const d=await api('/api/games/'+g.id);M.seen.push(g.id);if(d&&d.uci)n+=wmScan(d.uci.split(' ').filter(Boolean),d.my_color||g.my_color,M.type)}catch(e){}}
+ if(L.length){if(n)wmAdd(n,'import');else hjSave()}}
+/* Puzzles zählen mit */
+function wmPuzzle(own,t){const M=HJ.s.wm;if(!M||M.wk!=wmKey())return;if(own?t==M.type:M.type=='other')wmAdd(1,'puzzle')}
+
+/* ---------- Errungenschaften ---------- */
+function hjBest(){const s=hjStreak();if(s>(HJ.s.bestStreak||0))HJ.s.bestStreak=s}
+function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
+ HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>A.push({ico:HCH.find(c=>c.id==s.ch).ico,t:HL(s,'reward'),d:HL(HCH.find(c=>c.id==s.ch),'t'),ok:!!S.done[s.k]&&!S.skip[s.k],col:['#c9a25a','#5b4220']}));
+ A.push({ico:'🏆',t:de?'Meister':'Master',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:S.res&&['win','draw'].includes(S.res.turm2),col:['#e0b43a','#7a4d00']});
+ const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,d:de?'Tagesziel an Tagen in Folge':'Daily goal on consecutive days',ok:st>=n,col:['#e98a3a','#8a3a10']}));
+ [[5,'⭐'],[10,'🌟']].forEach(([n,i])=>A.push({ico:i,t:(de?'Stufe ':'Level ')+n,d:de?'Erfahrungspunkte gesammelt':'Experience collected',ok:hjLvl()>=n,col:['#9a86d8','#3d2f7a']}));
+ A.push({ico:'🧩',t:de?'100 Puzzles':'100 puzzles',d:de?'Taktik und eigene Fehler':'Tactics and own mistakes',ok:(S.cnt.tac||0)+(S.cnt.own||0)>=100,col:['#6fb3a8','#1f5c53']});
+ A.push({ico:'♜',t:de?'10 Endspiele':'10 endgames',d:de?'sauber zu Ende gespielt':'played cleanly to the end',ok:(S.cnt.end||0)>=10,col:['#8aa0b3','#34495e']});
+ CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id];A.push({av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,d:'≈ '+c.elo,ok:!!(o&&o.w),col:['#b8a27a','#4f3d22']})});
+ return A}
+function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:['#8a8a8a','#3a3a3a'];
+ return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="18" y="80" width="64" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui">${(HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1])}</text>`:''}<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ok?o.ico:'🔒'}</text></svg>`}
+/* ---------- Kacheln auf der Trainerseite ---------- */
+function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsure(),B=HJ.s.badges||[],A=hjAch(),aok=A.filter(a=>a.ok).length;
+ let h='';
+ if(M){const T=WM_T[M.type]||WM_T.play,left=Math.max(0,Math.ceil((M.start+7*HJ_DAY-Date.now())/HJ_DAY)),pr=Math.round(M.p/M.target*100),co=coach();
+  const txt=M.txt||(wmL(M.type,2).replace('{c}',M.c)+' '+wmL(M.type,1).replace('{n}',M.target));
+  h+=`<div class="wmt${M.done?' done':''}"><div class="wmh">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:M.wk},true)}<div><small>Weekly Mission · ${de?'KW':'W'} ${+M.wk.split('-W')[1]}</small><b>${esc(wmL(M.type,0))}</b><small>${M.done?(de?'Geschafft – Wappen erhalten!':'Done – crest earned!'):(de?`noch ${left} ${left==1?'Tag':'Tage'}`:`${left} day${left==1?'':'s'} left`)}</small></div></div>
+   <div class="cobub mini"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b><p>${esc(txt)}</p></div></div>
+   <div class="hjpr"><i style="width:${pr}%"></i></div><small class="wmc">${M.p} / ${M.target} · ${de?'zählt in Partien gegen Bots, importierten Partien und Puzzles':'counts in bot games, imported games and puzzles'}</small></div>`}
+ else h+=`<div class="wmt"><small>Weekly Mission</small><p class="hint">${de?'Die Mission entsteht aus deinen analysierten Partien – lade die Trainerseite, sobald sie ausgewertet sind.':'The mission is built from your analysed games.'}</p></div>`;
+ h+=`<button class="wmt wma" id="wmach"><div class="wmh"><div class="crow">${(B.length?B.slice(0,3).map(b=>hjCrest({ico:(WM_T[b.type]||WM_T.play).ico,col:(WM_T[b.type]||WM_T.play).col,ok:true,wk:b.wk},true)):[hjCrest({ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true)]).join('')}</div><div><small>${de?'Errungenschaften':'Achievements'}</small><b>${aok} / ${A.length}${B.length?` · ${B.length} ${de?(B.length==1?'Wappen':'Wappen'):(B.length==1?'crest':'crests')}`:''}</b><small>${de?'Alle ansehen →':'View all →'}</small></div></div></button>`;
+ el.innerHTML=h;$('wmach').onclick=hjAchOpen}
+function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
+ w.innerHTML=`<div class="ced hjmod"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b">${body}</div></div>`;
+ w.classList.remove('hide');document.body.classList.add('modal-on');const close=()=>{w.classList.add('hide');document.body.classList.remove('modal-on')};w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};return w}
+function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
+ let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
+ b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk})}<b>${esc(wmL(x.type,0))}</b><small>${x.wk.replace('-W',' · '+(de?'KW ':'W'))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
+ b+=`<h4 class="ach-h">${de?'Errungenschaften':'Achievements'}</h4><div class="achg">${A.map(a=>`<div class="ach${a.ok?'':' off'}">${hjCrest(a)}<b>${esc(a.t)}</b><small>${esc(a.d||'')}</small></div>`).join('')}</div>`;
+ hjModal('achw',de?'Errungenschaften':'Achievements',b)}
+
+/* ---------- Gegner-Steckbrief (Üben → Gegner → Erkunden) ---------- */
+async function oppProfile(c){const de=HJ_DE();if(!c)return;
+ const render=()=>{const D=TV.data||{},nm=c.n.toLowerCase(),G=(D.games||[]).filter(g=>{const o=(g.my_color=='w'?g.black:g.white)||'';return g.my_color&&o.split(' (≈')[0].replace(/-Bot$/,'').toLowerCase()==nm});
+  const loc=(HJ.s.opp||{})[c.id]||{w:0,d:0,l:0,g:0,acc:[],blun:0};let w=loc.w,d=loc.d,l=loc.l;
+  G.forEach(g=>{const me=g.my_color=='w'?'1-0':'0-1';if(g.result==me)w++;else if(g.result=='1/2-1/2')d++;else if(g.result&&g.result!='*')l++});
+  const n=w+d+l,accs=[...loc.acc,...G.map(g=>g.summary&&g.summary.acc).filter(x=>x!=null)],acc=accs.length?Math.round(accs.reduce((a,b)=>a+b,0)/accs.length):null;
+  const sg=G.filter(g=>g.summary),bl=sg.reduce((a,g)=>a+(g.summary.blun||0),0)+loc.blun,bn=sg.length+(loc.cg||0),mot={hang:0,mated:0,mate:0,other:0};
+  sg.forEach(g=>{for(const k in mot)mot[k]+=(g.summary.mot&&g.summary.mot[k])||0});const mt=Object.values(mot).reduce((a,b)=>a+b,0);
+  const op={};G.forEach(g=>{if(g.opening){const k=g.opening.split(':')[0].trim();op[k]=(op[k]||0)+1}});
+  const fav=(c.fav&&c.fav.length?c.fav:[...(c.ow||[]),...(c.ob||[])]).slice(0,8);
+  const meet=HJ_GATE[c.id]?hjLockTx(c.id).replace(/^🔒 /,''):'';const ch=HCH.find(x=>x.boss==c.id);
+  const kpi=(v,l)=>`<div class="opk"><b>${v}</b><small>${l}</small></div>`;
+  let b=`<div class="ophead"><span class="opav"${hjAv(c.id)}>${esc(c.e)}</span><div><b>${esc(c.n)}</b> <span class="elo">≈ ${c.elo}</span><p>${esc(c.d||c.sub||'')}</p>${ch?`<small>${esc(HJT('chapter'))} ${HCH.indexOf(ch)+1} · ${esc(HL(ch,'t'))}</small>`:''}</div></div>`;
+  b+=`<div class="opks">${kpi(n,de?'Partien':'Games')}${kpi(`${w}–${d}–${l}`,de?'S–R–N':'W–D–L')}${kpi(acc!=null?acc+' %':'–',de?'Ø Genauigkeit':'Avg. accuracy')}${kpi(bn?(bl/bn).toFixed(1).replace('.',de?',':'.'):'–',de?'Patzer/Partie':'Blunders/game')}</div>`;
+  if(n){const pw=Math.round(w/n*100),pd=Math.round(d/n*100);b+=`<div class="opbar"><i class="w" style="width:${pw}%"></i><i class="d" style="width:${pd}%"></i><i class="l" style="width:${100-pw-pd}%"></i></div>`}
+  b+=`<h4 class="ach-h">${de?'Seine Lieblingseröffnungen':'Favourite openings'}</h4><div class="chips">${fav.map(x=>`<span class="chip">${esc(x)}</span>`).join('')||'–'}</div>`;
+  if(Object.keys(op).length)b+=`<h4 class="ach-h">${de?'Gegen dich gespielt':'Played against you'}</h4><div class="chips">${Object.entries(op).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<span class="chip">${esc(k)} · ${v}</span>`).join('')}</div>`;
+  if(mt){b+=`<h4 class="ach-h">${de?'Deine Fehler gegen ihn':'Your mistakes against them'}</h4>`+['hang','mated','mate','other'].map(k=>`<div class="opm"><span>${esc(T('tv.l.mot.'+k))}</span><span class="bar"><i style="width:${Math.round(mot[k]/mt*100)}%"></i></span><b>${mot[k]}</b></div>`).join('')}
+  if(G.length)b+=`<h4 class="ach-h">${de?'Letzte Partien':'Recent games'}</h4>`+G.slice(0,5).map(g=>{const me=g.my_color=='w'?'1-0':'0-1',r=g.result==me?'✓':g.result=='1/2-1/2'?'½':'✗';return`<div class="opg"><b>${r}</b><span>${esc((g.opening||'').split(':')[0]||'–')}</span><small>${g.played_at?new Date(g.played_at*1000).toLocaleDateString(de?'de-DE':'en-GB'):''}${g.summary&&g.summary.acc!=null?' · '+g.summary.acc+' %':''}</small></div>`}).join('');
+  if(!n)b+=`<p class="hint">${de?`Noch keine Partien gegen ${esc(c.n)}. Spiel eine – die Statistik füllt sich von selbst.`:`No games against ${esc(c.n)} yet. Play one – the stats fill up by themselves.`}</p>`;
+  if(meet)b+=`<p class="hint">${esc(meet)}</p>`;
+  b+=`<div class="cobtns opbtns"><button class="btn pri" id="opplay">${de?'Spielen':'Play'}</button><button class="btn" id="opexp">${de?'Eröffnungen erkunden':'Explore openings'}</button></div>`;
+  const w0=hjModal('opw',(de?'Steckbrief: ':'Profile: ')+esc(c.n),b);
+  $('opplay').onclick=()=>{w0.querySelector('[data-x]').click();try{newBotGame(c)}catch(e){}};
+  $('opexp').onclick=()=>{w0.querySelector('[data-x]').click();prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})}};
+ render();
+ if(!TV.data&&window.__SERVER&&typeof api=='function'){try{TV.data=await api('/api/insights');TV.sk=null;if(!$('opw').classList.contains('hide'))render()}catch(e){}}}

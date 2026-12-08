@@ -2,6 +2,10 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Weekly Mission** auf der Trainerseite: Jede Woche eine Aufgabe aus deinem häufigsten Fehler der letzten 7 Tage (Stockfish-Analyse),
+  gezählt in Partien gegen Bots, importierten Partien und Puzzles; mit KI formuliert im Ton deines Trainers. Geschafft = Wappen mit Kalenderwoche.
+- **Errungenschaften**: Wappen-Sammlung und Abzeichen (Titel der Reise, Serien, Stufen, Puzzles, Endspiele, Siege gegen jeden Bot).
+- **Gegner-Steckbrief** unter Üben → Gegner → Erkunden: Bilanz, Genauigkeit, Patzer, Lieblingseröffnungen, deine Fehler gegen ihn, letzte Partien.
 - **Eröffnungs-Wiederholung und Endspiel-Ergebnisse** werden in der Nextcloud gespeichert und auf allen Geräten abgeglichen.
 - **Kein Zurücknehmen** bei laufender Schachuhr.
 - **Heldenreise** (eigener Reiter „Reise“): eine Geschichte in acht Kapiteln vom Dorf Bauernhain bis zum Meister Turmalin im Turm.
