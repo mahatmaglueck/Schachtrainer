@@ -362,7 +362,7 @@ body.modal-on{overflow:hidden}
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
   <div class="seg" id="sw"><button data-v="trainer" id="swtr">👵 Trainer</button><button data-v="lernen" data-i18n="tab.learn">Lernen</button><button data-v="ueben" data-i18n="tab.practice">Üben</button><button data-v="spielen" data-i18n="tab.play">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
-<div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
+<div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
 <div id="gwrap" class="gwrap">
@@ -397,7 +397,6 @@ body.modal-on{overflow:hidden}
 <div id="tview" class="tview hide">
  <div id="tvhello"></div>
  <div id="tvrate"></div>
- <div id="tvsync"></div>
  <div class="tvgrid">
   <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p></div>
   <div><div class="seg sub" id="tvf"><button data-i18n="tv.net.open" data-f="open">Eröffnung</button><button data-i18n="tv.net.mid" data-f="mid">Mittelspiel</button><button data-i18n="tv.net.end" data-f="end">Endspiel</button><button data-i18n="tv.net.tac" data-f="tac">Taktik</button><button data-i18n="tv.net.safe" data-f="safe">Sicherheit</button></div><div id="tvlist"></div></div>
@@ -535,6 +534,7 @@ body.modal-on{overflow:hidden}
    <div id="gpick" class="hide"></div>
   </div>
  </div>
+ <div id="gt-sync" class="hide"><p class="hint" data-i18n="sync.hint">Woraus der Trainer deine Werte berechnet und wie weit die Auswertung ist.</p><div id="tvsync"></div></div>
  <div id="gt-exp">
   <div class="gsec">
    <h3 class="gl-h">Aktuelle Partie</h3>
@@ -1881,6 +1881,7 @@ async function tvResync(){
  catch(e){TVA.msg=T('tv.msg.resyncerr',{e:e.message||e})}
  await tvRatings(true);let d={};try{d=await api('/api/insights')}catch(e){}TV.data=d||{};if(view=='coach')tvRender();
 }
+async function syncOpen(){if(!TV.data){$('tvsync').innerHTML='<small class="tvsym">…</small>';try{TV.data=await api('/api/insights')}catch(e){TV.data={}}}if(!TV.rt)try{await tvRatings()}catch(e){}tvSync()}
 function tvSync(){
  const el=$('tvsync');if(!el||!TV.data)return;const all=TV.data.games||[],S=TV.data.srv||null,an=all.filter(g=>g.summary),cnt=k=>an.filter(g=>g.summary.src==k).length;
  const li=cnt('lichess'),qk=cnt('quick'),sv=cnt('server'),ap=an.length-li-qk-sv,open=S?S.open:all.filter(g=>!g.summary&&g.my_color).length;
@@ -2717,8 +2718,9 @@ function zAsk(q){GV.sub='review';if(Z.open&&Z.mode=='puzzle'){GV.i=P.k;if(P.stat
 function gTab(tb){
  $('gt-list').classList.remove('hide');$('zmenu').classList.add('hide');
  if(tb=='list'){$('impw').classList.add('hide');document.body.classList.remove('modal-on');return}
- $('gt-imp').classList.toggle('hide',tb!='imp');$('gt-exp').classList.toggle('hide',tb!='exp');
- $('imptitle').textContent=tb=='imp'?'Partien importieren':'Partien exportieren';
+ $('gt-imp').classList.toggle('hide',tb!='imp');$('gt-exp').classList.toggle('hide',tb!='exp');$('gt-sync').classList.toggle('hide',tb!='sync');
+ $('imptitle').textContent=tb=='sync'?T('menu.sync'):tb=='imp'?'Partien importieren':'Partien exportieren';
+ if(tb=='sync')syncOpen();
  $('impw').classList.remove('hide');document.body.classList.add('modal-on');
  if(tb=='imp'){$('gerr').textContent='';}
 }
@@ -2797,7 +2799,7 @@ tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zpr
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
  $('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub'))$('zmenu').classList.add('hide')});
- $('zimp').onclick=()=>gTab('imp');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
+ $('zimp').onclick=()=>gTab('imp');$('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
  $('zlog').onclick=()=>sheet('zlogsheet');
  document.querySelectorAll('.zclose').forEach(b=>b.onclick=()=>sheet(null));

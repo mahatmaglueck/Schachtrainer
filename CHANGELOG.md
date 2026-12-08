@@ -2,6 +2,7 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- Auswertungsstand und „Mit Lichess abgleichen“ stehen jetzt in den Einstellungen (⚙ → Auswertung & Lichess-Abgleich) statt auf der Trainer-Seite.
 - **Freunde** (unter Spielen): Fernschach gegen andere Benutzer derselben Nextcloud. Gegner suchen, Farbe wählen,
   herausfordern; Benachrichtigung bei neuer Partie und wenn man am Zug ist; Aufgeben.
 - **Partie-Karte in Talk** (und überall mit Link-Vorschau): Der Partie-Link zeigt Spieler, wer am Zug ist, und das Brett.

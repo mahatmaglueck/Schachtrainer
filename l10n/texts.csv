@@ -224,3 +224,5 @@ mt.card.you,Du bist am Zug,Your move,Te toca,À toi de jouer,Sua vez,轮到你�
 mt.card.them,{n} ist am Zug,{n} to move,Le toca a {n},Au tour de {n},Vez de {n},轮到 {n} 走,Ход за {n}
 mt.card.move,Zug {n},Move {n},Jugada {n},Coup {n},Lance {n},第 {n} 步,Ход {n}
 mt.card.over,Partie beendet: {r},Game over: {r},Partida terminada: {r},Partie terminée : {r},Partida encerrada: {r},对局结束：{r},Партия окончена: {r}
+menu.sync,Auswertung & Lichess-Abgleich,Analysis & Lichess sync,Análisis y sincronización con Lichess,Analyse & synchro Lichess,Análise e sincronização com Lichess,分析与 Lichess 同步,Анализ и синхронизация с Lichess
+sync.hint,Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.,"What your coach bases your scores on, and how far the analysis of your games has got.",En qué se basa tu entrenador y cuánto ha avanzado el análisis de tus partidas.,Sur quoi se base ton entraîneur et où en est l’analyse de tes parties.,No que o treinador se baseia e quanto da análise das suas partidas já foi feito.,教练依据哪些数据计算你的数值，以及对局分析的进度。,На чём основаны оценки тренера и насколько продвинулся анализ твоих партий.
