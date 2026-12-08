@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="iosbarcss">html.iosbar{--iosb:84px}html.iosbar body{padding-bottom:var(--iosb)}@media(max-width:699px){html.iosbar .ced{padding-bottom:calc(var(--iosb) - 8px)}html.iosbar .cedw{align-items:flex-end}}html.iosbar .hjtoast{bottom:calc(14px + var(--iosb))}html.iosbar body.zenon .zhost{padding-bottom:var(--iosb)}html.iosbar body.zenon .zhost .bbox,html.iosbar body.zenon .zhost .zbbox{width:min(100%,calc(100dvh - 250px - var(--iosb)))!important}</style>
 <title>Schach-Eröffnungstrainer</title>
 <style>
 :root{--bg:#f7f6f3;--card:#fff;--ink:#1f1f1f;--mute:#707070;--line:#e7e4de;--acc:#7a5230;--acc-soft:#7a52300f;--light:#ece5d8;--dark:#b49c80;--ok:#2f7d4f;--bad:#b23b3b}
@@ -734,6 +735,8 @@ const fmt=p=>(p<1?String(p).replace('.',','):Math.round(p))+' %';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* ---------- Sprachen: alle Texte kommen aus der Tabelle l10n/texts.csv ---------- */
 const L10N=__L10N__;
+/* iPhone-Safari: die Adressleiste schwebt unten über der Seite – dort Platz lassen (nicht als Web-App vom Home-Bildschirm) */
+try{if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('iosbar')}catch(e){}
 const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))return u;const n=String((window.__NC&&window.__NC.lang)||navigator.language||'de').slice(0,2).toLowerCase();return L10N.langs.includes(n)?n:'en'})();
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){}
 function T(k,v){const o=L10O[LANG],r=L10N.t[k];let s=(o&&o[k])||(r&&(r[LANG]||r.en||r.de))||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
