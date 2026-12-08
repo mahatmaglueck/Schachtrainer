@@ -2,7 +2,9 @@
 
 ## 1.1.1 – 2026-12-08
 ### Neu
-- Taktik: Lösung **Schritt für Schritt** nachspielen (◀ ▶, Zugliste, Pfeiltasten, Abspielen) mit Erklärung zu jedem Zug.
+- Taktik: Der Trainer zeigt die Lösung **Schritt für Schritt** in seiner Sprechblase (◀ ▶, Zugliste, Pfeiltasten, Abspielen)
+  und erklärt jeden Zug.
+- Taktik-Wertung wie bei Lichess kompakt unter dem Kommentar; schlankere Handyansicht.
 - Fair-Play-Hinweis im Bereich Live.
 
 ### Behoben
