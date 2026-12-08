@@ -487,6 +487,9 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .opbar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin:4px 0 6px}.opbar i.w{background:var(--ok)}.opbar i.d{background:#9a9a9a}.opbar i.l{background:var(--bad)}
 .opm{display:grid;grid-template-columns:150px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.opm .bar{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.opm .bar i{display:block;height:100%;background:#c0782f}
 .opg{display:flex;gap:10px;align-items:baseline;font-size:13.5px;padding:6px 0;border-bottom:1px solid var(--hair,var(--line))}.opg span{flex:1}.opg small{color:var(--mute)}.opbtns{margin-top:14px;display:flex;gap:8px}.opbtns .btn{flex:1}
+.sorank{list-style:none;margin:10px 0 4px;padding:0}.sorank li{display:flex;gap:8px;align-items:center;font-size:13.5px;padding:3px 0}.sorank li b{flex:1;font-weight:600}.sorank li small{color:var(--mute)}.sorank li.me b{color:var(--acc)}
+.hjmod .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.hjmod label{display:block;margin:10px 0 4px;font-size:13px;color:var(--mute)}.hjmod input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.hjside{box-shadow:inset 0 0 0 1.5px #9cc3e3}.opg .btn{flex:none}
 .lockd{opacity:.6;cursor:default}.lockd [data-av]{filter:grayscale(1);position:relative}.lockd [data-av]::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;background:#0007;border-radius:inherit;text-shadow:0 1px 3px #000}
 .hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}
 .hjscn{margin:4px 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
@@ -517,7 +520,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
   <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
-  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
+  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide">🧩 Teilen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
    <div id="gchat" class="hide">
@@ -1593,7 +1596,7 @@ function renderTac(){
 }
 async function tacNext(){
  if(!window.__SERVER)return;TC.state='load';TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
- if(TC.own){const o=TC.own;
+ if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
   if(!o.list){try{o.list=await api('/api/mistakes?type='+o.t+'&limit=60')}catch(e){o.list=[]}renderTac()}
   const x=o.list[o.i];if(!x){TC.p=null;TC.state='err';TC.msg=o.list.length?T('own.done',{n:o.list.length}):T('own.none');draw();return}
   o.i++;TC.p={id:null,fen:x.fen,moves:x.pre+' '+x.best,rating:'',themes_de:[T('tv.l.mot.'+o.t)],own:x};
@@ -1602,7 +1605,7 @@ async function tacNext(){
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
- setTimeout(()=>{if(mode!='tactic')return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;draw()},700);
+ setTimeout(()=>{if(mode!='tactic')return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;draw()},700);
 }
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
 function tacCard(){
@@ -1626,7 +1629,7 @@ function tacTap(n){
    TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw()});return}
  TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();
 }
-async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){}
+async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
   TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){}
@@ -2349,7 +2352,7 @@ function tvRender(){
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
  $('tvhello').querySelectorAll('[data-tvgo]').forEach(b=>b.onclick=()=>tvGo(b.dataset.tvgo));
- $('tvrate').innerHTML=tvRateHTML();tvSync();try{wmTiles();if(!TV.wmScan){TV.wmScan=1;wmScanImported()}}catch(e){}
+ $('tvrate').innerHTML=tvRateHTML();tvSync();try{if(!TV.soL){TV.soL=1;soLoad()}}catch(e){}try{wmTiles();if(!TV.wmScan){TV.wmScan=1;wmScanImported()}}catch(e){}
  tvNet(sk);tvList();
 }
 $('tvf').querySelectorAll('button').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
@@ -3177,6 +3180,7 @@ const curRep=()=>view=='man'?'custom':String(Math.max(0,REP.findIndex(r=>r.line=
 $('rep').onchange=()=>{const v=$('rep').value;$('rep').value=curRep();guard(()=>{$('rep').value=v;if(v=='custom'){setView('man');pickOpen(true);return}ls.set('ot-rep',v);if(view!='auto'){setView('auto');return}const r=REP[+v];W=r.w;line=r.line;side=r.side;info();setMode(mode,true)})};
 $('pickedit').onclick=()=>pickOpen(true);
 /*__HERO__*/
+{const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){}}}}
 function setView(v){try{zenOff()}catch(e){}return setView0(v)}
 function setView0(v){
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
@@ -3215,6 +3219,8 @@ setView(['man','game','spiel','gegner','taktik','endspiel','coach','held'].inclu
 {const m=/go=([a-z]+)/.exec(location.hash);if(m)setTimeout(()=>{try{const g=m[1];
  if(['imp','sync','exp'].includes(g)){if(view!='game')setView('game');setTimeout(()=>$(g=='imp'?'zimp':g=='sync'?'zsync':'zexp').click(),200)}
  else if(g=='expo')$('zexpo').click();
+ else if(g=='inbox'){goTab('trainer');setTimeout(async()=>{await soLoad();soInbox()},600)}
+ else if(g=='daily'){(async()=>{await soLoad();soDaily()})()}
  else if(g=='log'){if(view!='game')setView('game');setTimeout(()=>sheet('zlogsheet'),200)}
  history.replaceState(null,'',location.pathname+location.search)}catch(e){}},400)}
 </script></body></html>

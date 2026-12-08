@@ -29,7 +29,23 @@ class Notifier implements INotifier {
 	}
 
 	public function prepare(INotification $n, string $languageCode): INotification {
-		if ($n->getApp() !== Application::APP_ID || $n->getObjectType() !== 'match') {
+		if ($n->getApp() !== Application::APP_ID) {
+			throw new UnknownNotificationException();
+		}
+		if ($n->getObjectType() === 'puzzle') {
+			$key = match ($n->getSubject()) {
+				'puzzle' => 'pz.n.new',
+				'solved' => 'pz.n.solved',
+				'failed' => 'pz.n.failed',
+				default => throw new UnknownNotificationException(),
+			};
+			$from = $this->matches->name((string)($n->getSubjectParameters()['from'] ?? ''));
+			$n->setParsedSubject($this->texts->t($languageCode, $key, ['n' => $from]))
+				->setLink($this->urls->getAbsoluteURL($this->urls->linkToRoute('schachtrainer.page.index') . '?go=inbox'))
+				->setIcon($this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg')));
+			return $n;
+		}
+		if ($n->getObjectType() !== 'match') {
 			throw new UnknownNotificationException();
 		}
 		$id = (int)$n->getObjectId();

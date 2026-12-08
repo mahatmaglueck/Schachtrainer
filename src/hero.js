@@ -279,7 +279,7 @@ const hjChDone=c=>c.steps.every(s=>HJ.s.done[s.k]);
 function hjActive(){for(const c of HCH){for(const s of c.steps)if(!HJ.s.done[s.k])return s}return null}
 const hjChOpen=c=>{const i=HCH.indexOf(c);return i==0||hjChDone(HCH[i-1])};
 /* Neue Kapitel: wer schon weiter war, bekommt frühere Schritte als übersprungen angerechnet */
-function hjFix(){let later=false;for(let i=HSTEPS.length-1;i>=0;i--){const s=HSTEPS[i];if(HJ.s.done[s.k])later=true;else if(later){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1}}}
+function hjFix(){let later=false;const M=HCH.flatMap(c=>c.steps);for(let i=M.length-1;i>=0;i--){const s=M[i];if(HJ.s.done[s.k])later=true;else if(later){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1}}}
 hjFix();
 
 /* ---------- Spielerstärke, Werte-Schwellen ---------- */
@@ -291,15 +291,15 @@ function hjReq(s){const q=s.task.req;if(!q)return null;const sk=hjSk(),miss=[];l
  return{miss,unk,all:Object.keys(q).length}}
 
 /* ---------- Fortschritt, Tagesziel ---------- */
-function hjDone(s,xp,note){if(HJ.s.done[s.k])return;HJ.s.done[s.k]=Date.now();HJ.s.xp=(HJ.s.xp||0)+(xp||0);if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward');hjArm();hjSave();if(note)hjToast(note,xp)}
-function hjArm(){const a=hjActive();if(a&&a.task.type=='count'&&HJ.s.base[a.k]==null){HJ.s.base[a.k]=HJ.s.cnt[a.task.m]||0}}
+function hjDone(s,xp,note){if(HJ.s.done[s.k])return;HJ.s.done[s.k]=Date.now();if(s.badge){(HJ.s.badges=HJ.s.badges||[]).unshift({wk:'season',lbl:HJ_WLBL(),type:s.badge,ts:Date.now()})}HJ.s.xp=(HJ.s.xp||0)+(xp||0);if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward');hjArm();hjSave();if(note)hjToast(note,xp)}
+function hjArm(){[hjActive(),typeof hjSideActive=='function'?hjSideActive():null].forEach(a=>{if(a&&a.task.type=='count'&&HJ.s.base[a.k]==null){HJ.s.base[a.k]=HJ.s.cnt[a.task.m]||0}})}
 function hjProg(s){if(s.task.type!='count')return null;const b=HJ.s.base[s.k];return Math.max(0,Math.min(s.task.n,(HJ.s.cnt[s.task.m]||0)-(b==null?(HJ.s.cnt[s.task.m]||0):b)))}
 function hjTick(){const t=hjToday(),D=HJ.s.day;if(D.d!=t){D.d=t;D.n=0}D.n++;
  if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;try{hjBest()}catch(e){}HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
 function hjStreak(){const S=HJ.s.streak;return S.last==hjToday()||S.last==hjToday(1)?S.n:0}
 function hjCount(k){
  HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjTick();hjArm();
- const a=hjActive();if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n)hjDone(a,20,HJT('trained',{t:HL(a,'t')}));
+ [hjActive(),typeof hjSideActive=='function'?hjSideActive():null].forEach(a=>{if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n)hjDone(a,20,HJT('trained',{t:HL(a,'t')}))});
  hjSave();if(view=='held')hjRender();
 }
 function hjSkip(c){if(!hjCanSkip(c))return;c.steps.forEach(s=>{if(!HJ.s.done[s.k]){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1;if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward')}});HJ.s.xp+=50;hjArm();hjSave();hjRender()}
@@ -352,7 +352,7 @@ async function hjOpen(){hjArm();hjRender();
 function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY);return d<=0?HJT('today'):d==1?HJT('yday'):HJT('daysago',{n:d})}
 function hjRender(){
  const el=$('hview');if(!el)return;
- if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open));return}
+ if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null));return}
  const xp=HJ.s.xp||0,lv=hjLvl(),pr=Math.round((xp%HJ_LVL)/HJ_LVL*100),a=hjActive(),ini=hjName().trim().slice(0,1).toUpperCase();
  const D=HJ.s.day,dn=D.d==hjToday()?D.n:0,sn=hjStreak();
  let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))} · ${HJT('lvl')} ${lv}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} ${HJT('xp')} · ${HJT('tonext',{n:HJ_LVL-xp%HJ_LVL,l:lv+1})}</small></div></div>`;
@@ -362,6 +362,7 @@ function hjRender(){
  if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(a.task,'say')))}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">${esc(HJT('next',{t:HL(a,'t')}))}</button></div></div></div>`}
  else h+=`<div class="cobub mini"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
  h+=`<details class="hjfig"><summary>${esc(HJT('figs'))}</summary><div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div></details>`;
+ if(typeof HSIDE!='undefined'&&HJ_SEASON())HSIDE.forEach(c=>{const done=hjChDone(c),de=HJ_DE();h+=`<button class="hjch hjside${done?' done':''}" data-hjch="${c.id}">${hjImg(c.steps[0].k,c.ico,c.g,'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${esc(HJ_WLBL())}</small><b>${esc(HL(c,'t'))}</b><small>${done?(de?'geschafft – Wappen erhalten ❄️':'done – crest earned ❄️'):(de?'nur bis Ende Februar':'until the end of February')}</small></span></button>`});
  h+='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
   h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
@@ -381,7 +382,7 @@ function hjBind(el){
 }
 function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
- const a=hjActive();let h=`<button class="btn hjback" id="hjback">${esc(HJT('back'))}</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${HJT('chapter')} ${HCH.indexOf(c)+1}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>`;
+ const a=c.side?hjSideActive():hjActive();let h=`<button class="btn hjback" id="hjback">${esc(HJT('back'))}</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${c.side?esc(HJ_WLBL()):HJT('chapter')+' '+(HCH.indexOf(c)+1)}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>`;
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
@@ -395,13 +396,13 @@ function hjRenderCh(el,c){
     else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(HL(t,'btn'))}</button>`;
     h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
- if(hjChDone(c)){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
+ if(hjChDone(c)&&!c.side){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
  el.innerHTML=h;hjImgs(el);hjBind(el);
  $('hjback').onclick=()=>{HJ.open=null;hjRender()};
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
  el.querySelectorAll('[data-hjrd]').forEach(b=>b.onclick=()=>{const s=hjStep(b.dataset.hjrd);hjDone(s,10);if(s.task.go=='friends'){goTab('spielen');setTimeout(()=>{try{oTab('spiel','friends')}catch(e){}},200)}else hjRender()});
- el.querySelectorAll('[data-hjgo]').forEach(b=>b.onclick=()=>{const a=hjActive();hjUseMentor(a);HJ.train=a&&a.k;hjGo(b.dataset.hjgo)});
+ el.querySelectorAll('[data-hjgo]').forEach(b=>b.onclick=()=>{const a=c.side?hjSideActive():hjActive();hjUseMentor(a);HJ.train=a&&a.k;hjGo(b.dataset.hjgo)});
 }
 function hjGo(g){
  if(g=='open'){ls.set('ot-lsub','open');goTab('lernen');return}
@@ -568,7 +569,7 @@ function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
  CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id];A.push({av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,d:'≈ '+c.elo,ok:!!(o&&o.w),col:['#b8a27a','#4f3d22']})});
  return A}
 function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:['#8a8a8a','#3a3a3a'];
- return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="18" y="80" width="64" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="system-ui">${(HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1])}</text>`:''}<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ok?o.ico:'🔒'}</text></svg>`}
+ return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="#fff" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ok?o.ico:'🔒'}</text></svg>`}
 /* ---------- Kacheln auf der Trainerseite ---------- */
 function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsure(),B=HJ.s.badges||[],A=hjAch(),aok=A.filter(a=>a.ok).length;
  let h='';
@@ -578,14 +579,14 @@ function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsu
    <div class="cobub mini"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b><p>${esc(txt)}</p></div></div>
    <div class="hjpr"><i style="width:${pr}%"></i></div><small class="wmc">${M.p} / ${M.target} · ${de?'zählt in Partien gegen Bots, importierten Partien und Puzzles':'counts in bot games, imported games and puzzles'}</small></div>`}
  else h+=`<div class="wmt"><small>Weekly Mission</small><p class="hint">${de?'Die Mission entsteht aus deinen analysierten Partien – lade die Trainerseite, sobald sie ausgewertet sind.':'The mission is built from your analysed games.'}</p></div>`;
- h+=`<button class="wmt wma" id="wmach"><div class="wmh"><div class="crow">${(B.length?B.slice(0,3).map(b=>hjCrest({ico:(WM_T[b.type]||WM_T.play).ico,col:(WM_T[b.type]||WM_T.play).col,ok:true,wk:b.wk},true)):[hjCrest({ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true)]).join('')}</div><div><small>${de?'Errungenschaften':'Achievements'}</small><b>${aok} / ${A.length}${B.length?` · ${B.length} ${de?(B.length==1?'Wappen':'Wappen'):(B.length==1?'crest':'crests')}`:''}</b><small>${de?'Alle ansehen →':'View all →'}</small></div></div></button>`;
- el.innerHTML=h;$('wmach').onclick=hjAchOpen}
+ h+=`<button class="wmt wma" id="wmach"><div class="wmh"><div class="crow">${(B.length?B.slice(0,3).map(b=>hjCrest({ico:(WM_T[b.type]||WM_T.play).ico,col:(WM_T[b.type]||WM_T.play).col,ok:true,wk:b.wk,lbl:b.lbl},true)):[hjCrest({ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true)]).join('')}</div><div><small>${de?'Errungenschaften':'Achievements'}</small><b>${aok} / ${A.length}${B.length?` · ${B.length} ${de?(B.length==1?'Wappen':'Wappen'):(B.length==1?'crest':'crests')}`:''}</b><small>${de?'Alle ansehen →':'View all →'}</small></div></div></button>`;
+ el.innerHTML=(typeof soTilesHTML=='function'?soTilesHTML():'')+h;$('wmach').onclick=hjAchOpen;try{soBind()}catch(e){}}
 function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
  w.innerHTML=`<div class="ced hjmod"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b">${body}</div></div>`;
  w.classList.remove('hide');document.body.classList.add('modal-on');const close=()=>{w.classList.add('hide');document.body.classList.remove('modal-on')};w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};return w}
 function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
  let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
- b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk})}<b>${esc(wmL(x.type,0))}</b><small>${x.wk.replace('-W',' · '+(de?'KW ':'W'))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
+ b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk,lbl:x.lbl})}<b>${esc(wmL(x.type,0))}</b><small>${esc(x.lbl||x.wk.replace('-W',' · '+(de?'KW ':'W')))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
  b+=`<h4 class="ach-h">${de?'Errungenschaften':'Achievements'}</h4><div class="achg">${A.map(a=>`<div class="ach${a.ok?'':' off'}">${hjCrest(a)}<b>${esc(a.t)}</b><small>${esc(a.d||'')}</small></div>`).join('')}</div>`;
  hjModal('achw',de?'Errungenschaften':'Achievements',b)}
 
@@ -616,3 +617,92 @@ async function oppProfile(c){const de=HJ_DE();if(!c)return;
   $('opexp').onclick=()=>{w0.querySelector('[data-x]').click();prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})}};
  render();
  if(!TV.data&&window.__SERVER&&typeof api=='function'){try{TV.data=await api('/api/insights');TV.sk=null;if(!$('opw').classList.contains('hide'))render()}catch(e){}}}
+
+/* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
+const SO={daily:null,inbox:null};
+async function soLoad(){if(!window.__SERVER||typeof api!='function')return;
+ await Promise.all([api('/api/daily').then(j=>SO.daily=j).catch(()=>{}),api('/api/inbox').then(j=>SO.inbox=j).catch(()=>{})]);
+ if(view=='coach')try{wmTiles()}catch(e){}}
+function soFmt(ms){const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' min'}
+/* Rätsel im Taktik-Bildschirm starten */
+function soPlay(p){TC.own=null;TC.inject=p;ls.set('ot-lsub','taktik');if(view=='taktik')tacNext();else guard(()=>setView('taktik'))}
+function soDaily(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D.p,{daily:D.date,themes_de:[HJ_DE()?'Tagesrätsel':'Daily puzzle',...(D.p.themes_de||[])]}))}
+/* Nach dem Lösen: Ergebnis melden */
+async function soDone(ok){const p=TC.p;if(!p||p.sent)return;p.sent=1;
+ if(p.daily){const ms=TC.t0?Date.now()-TC.t0:0;try{const r=await api('/api/daily',{method:'POST',body:JSON.stringify({ok,ms,help:!!(TC.help||TC.hinted)})});
+   if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok)HJ.s.xp+=15;hjSave()}catch(e){}soLoad()}
+ if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){}soLoad()}}
+function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
+ if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
+  h+=`<div class="wmt"><div class="wmh">${hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?'🔥 '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
+   (top.length?`<ol class="sorank">${top.map((r,i)=>`<li class="${r.me?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><small>${r.ok?soFmt(r.ms)+(r.help?' *':''):'✗'}</small></li>`).join('')}</ol>`:'')+
+   `<div class="cobtns">${me?'':`<button class="btn pri" id="sodaily">${de?'Jetzt lösen':'Solve now'}</button>`}${(D.board||[]).length>3?`<button class="btn" id="soboard">${de?'Ganze Rangliste':'Full leaderboard'}</button>`:''}</div></div>`}
+ if(I){const open=(I.in||[]).filter(x=>x.res==null).length;
+  h+=`<button class="wmt wma" id="soinbox"><div class="wmh">${hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true)}<div><small>${de?'Löse meine Stellung':'Solve my position'}</small><b>${open?(de?`${open} ${open==1?'Rätsel wartet':'Rätsel warten'} auf dich`:`${open} puzzle${open==1?'':'s'} waiting`):(de?'Rätsel von und für Freunde':'Puzzles from and for friends')}</b><small>${de?'Öffnen →':'Open →'}</small></div></div></button>`}
+ return h}
+function soBind(){const a=$('sodaily');if(a)a.onclick=soDaily;const b=$('soboard');if(b)b.onclick=soBoard;const c=$('soinbox');if(c)c.onclick=soInbox}
+function soBoard(){const de=HJ_DE(),L=(SO.daily&&SO.daily.board)||[];
+ hjModal('sow',de?'Tagesrätsel – Rangliste':'Daily puzzle – leaderboard',`<ol class="hjrank">${L.map((r,i)=>`<li class="${r.me?'me':''}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${r.streak?'🔥 '+r.streak:''}</small></span><span class="hjrx">${r.ok?soFmt(r.ms):'✗'}${r.help?`<small>${de?'mit Hilfe':'with help'}</small>`:''}</span></div></li>`).join('')}</ol><p class="hint">${de?'Gewertet wird der erste Versuch des Tages. Schneller ist besser, ohne Hilfe vor mit Hilfe.':'Only the first attempt counts. Faster is better; without help ranks above with help.'}</p>`)}
+function soInbox(){const de=HJ_DE(),I=SO.inbox||{in:[],sent:[]},d=ts=>new Date(ts*1000).toLocaleDateString(de?'de-DE':'en-GB');
+ let b=`<h4 class="ach-h">${de?'Für dich':'For you'}</h4>`;
+ b+=(I.in||[]).length?(I.in||[]).map(x=>`<div class="opg"><b>${x.res==null?'🧩':x.res?'✓':'✗'}</b><span>${esc(x.fromName)}${x.note?` – „${esc(x.note)}“`:''}</span><small>${d(x.ts)}</small>${x.res==null?`<button class="btn pri" data-sop="${x.id}">${de?'Lösen':'Solve'}</button>`:''}</div>`).join(''):`<p class="hint">${de?'Noch keine Rätsel für dich.':'No puzzles for you yet.'}</p>`;
+ b+=`<h4 class="ach-h">${de?'Von dir verschickt':'Sent by you'}</h4>`;
+ b+=(I.sent||[]).length?(I.sent||[]).map(x=>{const r=x.res||{};return`<div class="opg"><b>📤</b><span>${(x.toNames||[]).map(n=>esc(n)+(r[n]===true?' ✓':r[n]===false?' ✗':' …')).join(', ')}</span><small>${d(x.ts)}</small></div>`}).join(''):'';
+ b+=`<p class="hint">${de?'So verschickst du ein Rätsel: Öffne eine Partie in der Analyse, geh zu einer spannenden Stellung und tippe auf „🧩 Teilen“. Stockfish sucht die Lösung, du wählst, wer es lösen soll.':'To send a puzzle: open a game in the analysis, go to an interesting position and tap “🧩 Share”. Stockfish finds the solution, you choose who should solve it.'}</p>`;
+ const w=hjModal('sow',de?'Löse meine Stellung':'Solve my position',b);
+ w.querySelectorAll('[data-sop]').forEach(btn=>btn.onclick=()=>{const x=(I.in||[]).find(y=>y.id==btn.dataset.sop);if(!x)return;w.querySelector('[data-x]').click();
+  soPlay({id:null,fen:x.fen,moves:x.moves,rating:'',themes_de:[(de?'Von ':'From ')+x.fromName],share:x.id})})}
+/* Aus der Analyse: aktuelle Stellung als Rätsel verschicken */
+async function soShareOpen(){const de=HJ_DE();
+ if(!window.__SERVER){alert(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.');return}
+ if(Z.fen||!(Z.i>0)){msg(de?'Wähle eine Stellung aus der Partie (nicht aus einer eigenen Variante).':'Pick a position from the game.');return}
+ const fen=GV.fens[Z.i],base=GV.fens[Z.i-1],g=new Chess(base);let pre=null;
+ for(const m of g.moves({verbose:true})){g.move(m);if(g.fen().split(' ')[0]==fen.split(' ')[0]){pre=m.from+m.to+(m.promotion||'')}g.undo();if(pre)break}
+ if(!pre){msg('?');return}
+ const w=hjModal('sow',de?'🧩 Stellung als Rätsel schicken':'🧩 Send position as a puzzle',`<p class="hint">${de?'Stockfish sucht die Lösung …':'Stockfish is looking for the solution …'}</p>`);
+ const e=await evalPos(fen,1500);const pv=(e.pv||[]).filter(Boolean);let n=1;if(e.mate&&e.mate>0&&e.mate<=3)n=Math.min(pv.length,2*e.mate-1);
+ const sol=pv.slice(0,Math.max(1,n));if(!sol.length){w.querySelector('.ced-b').innerHTML=`<p class="hint">${de?'Hier gibt es keinen Zug zu finden.':'Nothing to find here.'}</p>`;return}
+ const sg=new Chess(fen);const sans=sol.map(u=>{const m=sg.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});return m?de2(m.san):u});
+ function de2(s){try{return de(s)}catch(x){return s}}
+ const sel=new Map();
+ w.querySelector('.ced-b').innerHTML=`<p>${de?'Lösung':'Solution'}: <b>${esc(sans.join(' '))}</b></p><label>${de?'An wen?':'To whom?'}<input id="soq" placeholder="${de?'Name suchen …':'Search name …'}" autocomplete="off"></label><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><label>${de?'Nachricht (optional)':'Message (optional)'}<input id="sonote" maxlength="200" placeholder="${de?'Findest du den Zug, den ich übersehen habe?':'Can you find the move I missed?'}"></label><div class="cobtns opbtns"><button class="btn pri" id="sogo" disabled>${de?'Verschicken':'Send'}</button></div><p class="hint" id="somsg"></p>`;
+ const draw2=()=>{$('sosel').innerHTML=[...sel].map(([id,n])=>`<button class="chip on" data-rm="${esc(id)}">${esc(n)} ✕</button>`).join('');$('sosel').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sel.delete(b.dataset.rm);draw2()});$('sogo').disabled=!sel.size};
+ let qt=0;$('soq').oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{const q=$('soq').value.trim();if(q.length<2){$('sores').innerHTML='';return}let L=[];try{L=await api('/api/players?q='+encodeURIComponent(q))}catch(x){}
+  $('sores').innerHTML=L.map(u=>`<button class="chip" data-u="${esc(u.id)}" data-n="${esc(u.name)}">+ ${esc(u.name)}</button>`).join('');$('sores').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel.set(b.dataset.u,b.dataset.n);$('soq').value='';$('sores').innerHTML='';draw2()})},300)};
+ $('sogo').onclick=async()=>{$('sogo').disabled=true;try{await api('/api/share',{method:'POST',body:JSON.stringify({to:[...sel.keys()],fen:base,moves:[pre,...sol].join(' '),note:$('sonote').value})});$('somsg').textContent=de?'Verschickt ✓ – du bekommst Bescheid, wenn es gelöst ist.':'Sent ✓';soLoad();setTimeout(()=>{const x=w.querySelector('[data-x]');if(x)x.click()},1200)}catch(x){$('somsg').textContent=x.message;$('sogo').disabled=false}};
+}
+
+/* ---------- Saison-Kapitel: Winter ---------- */
+const HJ_SEASON=()=>[11,0,1].includes(new Date().getMonth());
+const HJ_WLBL=()=>{const d=new Date(),y=d.getMonth()==11?d.getFullYear():d.getFullYear()-1;return'Winter '+y+'/'+String((y+1)%100).padStart(2,'0')};
+CHARS.push({id:'frost',e:'❄️',n:'Frostine',elo:1100,d:'Die Eisläuferin vom gefrorenen See. Spielt kühl, geduldig und verzeiht keinen Fehler.',ow:['Damengambit','London-System'],ob:['Caro-Kann','Slawisch'],bl:.08,ms:600,hid:true});
+HJ_PORT.push('frost');{const i=new Image();i.onload=()=>document.documentElement.classList.add('av-frost');i.src=HJ_IMG+'p-frost.jpg'}
+{const st=document.createElement('style');st.textContent='html:not(.av-frost) [data-av="frost"]{background-image:none!important;color:inherit!important;font-size:revert!important}';document.head.appendChild(st)}
+WM_T.winter={ico:'❄️',col:['#cfe3f2','#3d6a91'],de:['Eisläufer','Frostine auf dem gefrorenen See besiegt.',''],en:['Ice Skater','Beat Frostine on the frozen lake.','']};
+HJ_PLACE.winter=['der gefrorene See','the frozen lake'];
+HJ_DS.win2={start:['Wer auf dem Eis einen Fehler macht, rutscht bis ans Ufer!'],win:['Ausgerutscht! Komm wieder, wenn du festen Stand hast.'],lose:['Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker!'],
+ start_en:['Whoever makes a mistake on the ice slides all the way to the shore!'],win_en:['Slipped! Come back when you have a firm footing.'],lose_en:['You stand firm on the ice. Next winter I’ll be back – stronger!']};
+const HSIDE=[{id:'winter',side:true,act:'Saison',act_en:'Season',t:'Der gefrorene See',t_en:'The frozen lake',ico:'❄️',boss:'frost',g:['#d8e8f3','#4f7396'],steps:[
+ {k:'win1',t:'Eis auf dem See',t_en:'Ice on the lake',m:'gustav',story:[
+  'Der Winter ist über Bauernhain gekommen. Die Dächer tragen dicke Schneemützen, und der See am Dorfrand ist so fest gefroren, dass die Kinder darauf Schlittschuh laufen.',
+  'Eines Abends steht mitten auf dem Eis ein Schachbrett – ganz aus Eis geschnitzt, mit Figuren, die im Laternenlicht funkeln. Daneben eine junge Frau im hellblauen Mantel, Eiskristalle im Haar. „Ich bin Frostine“, ruft sie. „Ich komme nur, wenn der See zufriert. Und ich spiele nur gegen die Besten.“',
+  'Gustav zieht seinen Schal fester. „Auf Eis rutscht man leicht aus, {n}. Frostine wartet nur darauf. Wärm dich auf – mit Taktik.“'],
+  story_en:[
+  'Winter has come to Pawnhollow. The roofs wear thick caps of snow, and the lake at the edge of the village is frozen so hard that the children skate on it.',
+  'One evening a chessboard stands in the middle of the ice – carved entirely from ice, its pieces sparkling in the lantern light. Beside it a young woman in a pale blue coat, ice crystals in her hair. “I’m Frostine,” she calls. “I only come when the lake freezes. And I only play the best.”',
+  'Gustav pulls his scarf tighter. “It’s easy to slip on ice, {n}. Frostine is waiting for exactly that. Warm up – with tactics.”'],
+  task:{type:'count',m:'tac',n:5,go:'taktik',goT:'Zu den Taktik-Aufgaben',goT_en:'To the tactics puzzles',say:'Fünf Taktik-Aufgaben zum Aufwärmen. Auf dem Eis zählt jeder Schritt.',say_en:'Five tactics puzzles to warm up. On the ice every step counts.'},
+  out:'Deine Finger sind warm, dein Blick ist klar. Frostine winkt dich aufs Eis.',out_en:'Your fingers are warm, your eyes are clear. Frostine waves you onto the ice.'},
+ {k:'win2',t:'Das Eisschach',t_en:'Ice chess',m:'gustav',story:[
+  'Das Eis knackt leise unter deinen Füßen. Frostine stellt die letzte Figur auf, ihr Atem bildet kleine Wolken. „Wer auf dem Eis einen Fehler macht“, sagt sie, „der rutscht bis ans Ufer.“',
+  'Das halbe Dorf steht am Ufer, eingewickelt in Decken. Gustav hält die Laterne hoch.'],
+  story_en:[
+  'The ice creaks softly under your feet. Frostine places the last piece, her breath forming little clouds. “Whoever makes a mistake on the ice,” she says, “slides all the way to the shore.”',
+  'Half the village stands on the shore, wrapped in blankets. Gustav holds the lantern high.'],
+  task:{type:'duel',bot:'frost',need:'win',tc:'10+5',say:'Langsam und sicher, {n}. Nicht rutschen – erst schauen, dann ziehen.',say_en:'Slow and steady, {n}. Don’t slip – look first, then move.'},
+  badge:'winter',
+  out:'Frostine lacht, und ihre Figuren schmelzen zu kleinen Pfützen. „Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker.“ Sie schenkt dir einen Eiskristall, der nicht schmilzt.',
+  out_en:'Frostine laughs, and her pieces melt into little puddles. “You stand firm on the ice. Next winter I’ll be back – stronger.” She gives you an ice crystal that never melts.'}
+]}];
+HSIDE.forEach(c=>c.steps.forEach(s=>{s.ch=c.id;HSTEPS.push(s)}));
+function hjSideActive(){if(!HJ_SEASON())return null;for(const c of HSIDE)for(const s of c.steps)if(!HJ.s.done[s.k])return s;return null}

@@ -2,6 +2,9 @@
 
 ## 1.2.1 – 2026-12-08
 ### Neu
+- **Tagesrätsel:** jeden Tag dieselbe Aufgabe für alle in der Cloud, mit Rangliste (Zeit, ohne/mit Hilfe) und Serie.
+- **Löse meine Stellung:** in der Partie-Analyse „🧩 Teilen“ – Stockfish sucht die Lösung, Freunde bekommen eine Benachrichtigung; du erfährst, wer es gelöst hat.
+- **Saison-Kapitel Winter „Der gefrorene See“** (Dezember bis Februar): Training mit Gustav und Duell gegen Frostine; Belohnung ist ein Winter-Wappen.
 - **Persönliche Einstellungen** (Nextcloud → Einstellungen → Schachtrainer): Sprache, Zen-Modus, Lösen-Modus, Trainer, Heldenreise-Freischaltung,
   Rangliste, Lichess-/Chess.com-Name; gelten auf allen Geräten. Import, Abgleich, Export und Protokoll als Links, die die App an der richtigen Stelle öffnen.
   Das Zahnrad in der App entfällt in der Nextcloud.
