@@ -480,7 +480,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 [data-av]{background-size:cover!important;background-position:center 18%!important;background-repeat:no-repeat!important;color:transparent!important;text-shadow:none}
 .coc .ce[data-av]{display:block;width:56px;height:56px;border-radius:16px;font-size:0}
 .hjav[data-av]{font-size:0}
-.lockd{opacity:.55;cursor:default}.lockd [data-av]{filter:grayscale(1)}
+.lockd{opacity:.6;cursor:default}.lockd [data-av]{filter:grayscale(1);position:relative}.lockd [data-av]::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;background:#0007;border-radius:inherit;text-shadow:0 1px 3px #000}
 .hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}
 .hjscn{margin:4px 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
 .hjbtns{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hjbtns small{color:var(--mute);font-size:12px}
@@ -5165,11 +5165,11 @@ let hjSaveT=0;
 function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0)}catch(e){}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
- try{const j=await api('/api/hero');HJ.me=j.me||null;const h=j.hero;
+ try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
   if(h&&typeof h=='object'&&(h.xp||0)>(HJ.s.xp||0)){HJ.s=Object.assign(hjDef(),h);HJ.s.cnt=Object.assign({tac:0,own:0,end:0,line:0},h.cnt||{});ls.set('ot-hero',JSON.stringify(HJ.s))}
   else if((HJ.s.xp||0)>((h&&h.xp)||0))hjSave()}catch(e){}
 }
-const hjName=()=>(HJ.me&&HJ.me.name)||'Held';
+const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||'Held';
 const hjNm=t=>String(t).replace(/\{n\}/g,esc(hjName()));
 const hjLvl=()=>1+Math.floor((HJ.s.xp||0)/HJ_LVL);
 const hjMentor=id=>COACHES.find(c=>c.id==id)||COACHES[0];
@@ -5258,8 +5258,8 @@ const HCH=[
    'Als du über den letzten Hügel kommst, läuten in Bauernhain die Glocken. Lotte rennt dir entgegen, Erna wischt sich die Hände an der Schürze ab, und Gustav steht vor dem Wirtshaus, als hätte er die ganze Zeit dort gewartet.',
    '„Ich hab dich schon am Schritt erkannt“, sagt er. „Du gehst jetzt anders.“',
    'Am Abend klappern im „Schwarzen Springer“ wieder die Figuren. Aber diesmal setzen sich die Kinder des Dorfes zu dir und fragen, wie man eine Gabel sieht, bevor sie kommt.',
-   'Jetzt bist du der Mentor. Fordere deine Familie heraus – und gib weiter, was du gelernt hast.'],
-   task:{type:'read',btn:'Familie herausfordern',go:'friends',say:'Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.'},
+   'Jetzt bist du der Mentor. Fordere andere aus deiner Cloud heraus – und gib weiter, was du gelernt hast.'],
+   task:{type:'read',btn:'Jemanden herausfordern',go:'friends',say:'Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.'},
    out:'Die Reise ist zu Ende – vorerst. Man erzählt sich, dass Ben an der Gambit-Brücke, Mira in ihrer Festung und Vera auf dem langen Weg schon auf dich warten …'}
  ]}
 ];
@@ -5328,7 +5328,7 @@ function hjRender(){
   h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
  h+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)h+=`<p class="hint">Dein Rating ist hoch genug: Du kannst „${esc(sk.t)}“ überspringen. <button class="btn" data-hjskip="${sk.id}">Kapitel überspringen</button></p>`;
- h+=`<h3 class="hjh3">Die Helden der Familie</h3><div id="hjboard">${hjBoardHTML()}</div>`;
+ h+=`<h3 class="hjh3">Die Helden der Cloud</h3><div id="hjboard">${hjBoardHTML()}</div>`;
  if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> Meine Reise in der Rangliste zeigen</label>`;
  el.innerHTML=h;hjImgs(el);
  el.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})});
@@ -5368,7 +5368,7 @@ function hjBoardHTML(){
  const L=(HJ.board&&HJ.board.list)||null;
  if(!window.__SERVER)return'<p class="hint">Die Rangliste gibt es in der Nextcloud-App.</p>';
  if(!L)return'<p class="hint">Lade …</p>';
- if(L.length<2)return'<p class="hint">Noch bist du allein unterwegs. Sobald jemand aus deiner Familie die Heldenreise startet, erscheint er hier.</p>';
+ if(L.length<2)return'<p class="hint">Noch bist du allein unterwegs. Sobald jemand aus deiner Cloud die Heldenreise startet, erscheint er hier.</p>';
  return'<ol class="hjrank">'+L.map((r,i)=>`<li class="${r.me?'me':''}"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||'Lehrling')} · Stufe ${1+Math.floor((r.xp||0)/HJ_LVL)} · ${HCH[Math.min(r.ch,HCH.length-1)]?esc(r.ch>=HCH.length?'Reise beendet':HCH[r.ch].t):''}</small></span><span class="hjrx">${r.xp} EP${r.stars?`<small>★ ${r.stars}</small>`:''}</span></li>`).join('')+'</ol>';
 }
 

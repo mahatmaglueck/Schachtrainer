@@ -15,12 +15,14 @@ use OCP\AppFramework\Http\EmptyContentSecurityPolicy;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IRequest;
 use OCP\IURLGenerator;
+use OCP\IUserSession;
 use OCP\Util;
 
 class PageController extends Controller {
 	public function __construct(
 		IRequest $request,
 		private IURLGenerator $urls,
+		private IUserSession $session,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -66,6 +68,7 @@ class PageController extends Controller {
 			'rt' => Util::callRegister(),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
+			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 		]);
 		$html = str_replace(['__NONCE__', '__NCCFG__'], [$nonce, $cfg], $html);

@@ -17,7 +17,7 @@ Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
 * **Freunde:** Fernschach gegen andere Benutzer deiner Nextcloud, mit Benachrichtigung, wenn du am Zug bist.
   Den Partie-Link in Talk einfügen – dort erscheint die Partie als Karte mit Brett.
 * **Heldenreise:** eine Geschichte in fünf Kapiteln – die Trainer als Mentoren, die Bots als Gegner, mit Training, Duellen, Sternen und Stufen.
-  Die Familie sieht die Reise der anderen in einer gemeinsamen Rangliste.
+  Alle in deiner Nextcloud sehen die Reise der anderen in einer gemeinsamen Rangliste „Die Helden der Cloud“.
 * **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
 
 | | |
