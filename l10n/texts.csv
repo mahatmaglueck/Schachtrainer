@@ -230,3 +230,9 @@ menu.zen,Zen-Modus beim Zug,Zen mode when you move,Modo zen al mover,Mode zen d�
 zen.more,··· Tipp & mehr,··· Hint & more,··· Pista y más,··· Indice et plus,··· Dica e mais,··· 提示与更多,··· Подсказка и ещё
 zen.less,Weniger anzeigen,Show less,Mostrar menos,Afficher moins,Mostrar menos,收起,Свернуть
 zen.exit,Nochmal tippen zum Beenden,Tap again to exit,Toca otra vez para salir,Touche encore pour quitter,Toque de novo para sair,再点一次退出,Нажми ещё раз для выхода
+srs.new,neu,new,nueva,nouvelle,nova,新,новая
+srs.due,heute fällig,due today,toca hoy,à revoir aujourd’hui,para hoje,今天复习,повторить сегодня
+srs.in,wieder in {n} Tagen,again in {n} days,otra vez en {n} días,à revoir dans {n} jours,de novo em {n} dias,{n} 天后复习,снова через {n} дн.
+srs.today,heute {n} zur Wiederholung fällig,{n} due for review today,{n} para repasar hoy,{n} à revoir aujourd’hui,{n} para revisar hoje,今天有 {n} 个待复习,сегодня повторить: {n}
+srs.none,heute nichts fällig,nothing due today,nada pendiente hoy,rien à revoir aujourd’hui,nada para hoje,今天无需复习,сегодня повторять нечего
+srs.tom,morgen wieder,again tomorrow,otra vez mañana,à revoir demain,de novo amanhã,明天复习,снова завтра
