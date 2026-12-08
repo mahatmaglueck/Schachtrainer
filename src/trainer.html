@@ -306,7 +306,7 @@ body.modal-on{overflow:hidden}
 .tl{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
 .tl.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
 .cdet{margin-top:8px;font-size:13px}.cdet summary{cursor:pointer;color:var(--mute)}.cdet h4{margin:8px 0 2px;font-size:13px}.cdet p,.cdet li{font-size:13px}.cdet .ptab{font-size:12px}
-.cobub.one .cotx>p{margin:0 0 6px}.cobub.one .pmoves{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.cobub.one .cobtns .btn{padding:7px 10px;font-size:14px;flex:1 1 0}.cobub.one .cdet{margin-top:6px}.coask.pq{margin-top:8px}.pqx{border:0;background:none;color:var(--acc);font:inherit;font-size:13px;padding:6px 0 0;cursor:pointer}
+.cobub.one .cotx>p{margin:0 0 6px}.cobub.one .pmoves{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}.cobub.one .cobtns .btn{padding:7px 10px;font-size:14px;flex:1 1 0}.cobub.one .cdet{margin-top:6px}.coask.pq{margin-top:8px}.cobub.one .cotx>b+.pmoves{border-top:0;margin-top:2px;padding-top:0}.pqplay{display:block;width:100%;margin-top:10px;padding:8px 10px;font-size:14px}.pqx{border:0;background:none;color:var(--acc);font:inherit;font-size:13px;padding:6px 0 0;cursor:pointer}
 .pgreet{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}.pgreet .cobtns{display:flex;gap:6px;flex-wrap:wrap}
 .tview{padding:4px 0 24px;grid-column:1/-1}.tvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:12px}@media(max-width:820px){.tvgrid{grid-template-columns:1fr}}
 .tvnetw{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}#tvnet{width:100%;height:auto;display:block}
@@ -1137,13 +1137,15 @@ function prepCard(){
  if(PR.greet&&PR.data)tx=prepGreet()+(CO.on&&tx&&!/^<p/.test(tx)?`<p class="pmoves">${tx}</p>`:tx);
  else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
  if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
-  tx=`<div class="cobub one" style="margin-left:0"><span class="coav">${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${ask}</div></div>`}
+  const here=h.length?`<button type="button" class="btn pri pqplay" id="pqplay">▶ Ab hier gegen ${esc(c.n)} spielen</button>`:'';
+  tx=`<div class="cobub one" style="margin-left:0"><span class="coav">${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  bindGreet();
  $('otext').querySelectorAll('.pmv').forEach(b=>b.onclick=e=>{e.stopPropagation();prepPush(b.dataset.u)});
  {const qi=$('pqin'),go=()=>{const q=(qi.value||'').trim();if(q)coChat(q)};if(qi){qi.onkeydown=e=>{if(e.key=='Enter')go()};$('pqgo').onclick=go;
   $('pqx').onclick=()=>coChat(`Erklär mir kurz die Idee hinter den Zügen, die gegen ${PR.c.n} hier gespielt werden, und worauf ich achten muss.`)}}
  extRow('💬 Trainer','Spielen ab hier');
+ if(CO.on&&PR.data){$('preprow').classList.add('hide');if($('pqplay'))$('pqplay').onclick=e=>{e.stopPropagation();prepB()}}
 }
 function prepPush(u){if(mvUci(PR.g,u)){PR.redo=[];sel=null;draw()}}
 function prepTap(n){

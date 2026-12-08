@@ -3,7 +3,8 @@
 ## 1.2.0 – 2026-12-08
 ### Neu
 - Gegner-Karte verschlankt: kleine Kopfzeile mit ⇄ zum Wechseln, Trainer als kurze Zeile, Eröffnungen und
-  Verteidigungen als kompakte Liste. Beim Erkunden spricht der Trainer in **einer** Sprechblase (Steckbrief, Züge, Fragen).
+  Verteidigungen als kompakte Liste. Beim Erkunden spricht der Trainer in **einer** Sprechblase (Steckbrief, Züge, Fragen,
+  „Ab hier spielen“); die Knopfreihe „Trainer / Spielen ab hier“ entfällt dort.
 - Üben → Deine Partien aufgeräumt: Die ausgewählte Partie ist in der Liste hervorgehoben (mit Modus), die Liste zeigt
   zuerst die letzten 3 Partien („Mehr laden“ für weitere). Farbe tauschen, Neu analysieren und Löschen stehen im ⋯-Menü
   der Partie. Die Farbabfrage erscheint nur noch, wenn die Farbe nicht erkannt wurde.
