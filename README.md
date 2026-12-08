@@ -92,6 +92,9 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
 * Release: Tag `vX.Y.Z` → GitHub Actions baut beide Apps, das Docker-Image (`ghcr.io/mahatmaglueck/schachtrainer-engine`)
   und veröffentlicht im App Store, wenn die Geheimnisse `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN` hinterlegt sind.
 
+## Grafik
+* Figurensatz „cburnett“ von Colin M. L. Burnett (GPL), wie er auch in Lichess und Chessground verwendet wird.
+
 ## Fair Play & Daten
 * Der Schachtrainer ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Lichess oder Chess.com.
 * Gespielt wird nur gegen die eigenen Bots. Live-Partien gegen Menschen laufen auf Lichess oder Chess.com selbst;

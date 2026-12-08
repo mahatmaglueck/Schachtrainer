@@ -366,6 +366,24 @@ body.modal-on{overflow:hidden}
 .livecard{display:flex;gap:12px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;text-decoration:none;color:inherit}
 .livecard .otx{flex:1;min-width:0}.livecard b{display:block;font-size:17px}.livecard small{display:block;color:var(--mute);line-height:1.35;margin-top:3px}.livecard .lgo{font-size:22px;color:var(--acc)}
 #so-add{margin-top:14px}
+/* ===== Eigenes Brett: gedeckte Farben, Figurensatz „cburnett“ (Colin M. L. Burnett, GPL) ===== */
+:root{--light:#ebe6dc;--dark:#a89f91}
+@media (prefers-color-scheme:dark){:root{--light:#d4cab8;--dark:#93887a}}
+body .pc{color:transparent!important;text-shadow:none!important;background:center/100% no-repeat;position:absolute;inset:3%;width:auto;height:auto;font-size:10.5cqw;display:block;filter:drop-shadow(0 1px 1px #0003)}
+body .mb b{color:transparent!important;text-shadow:none!important;display:block;width:100%;height:100%;background:center/94% no-repeat}
+body .board{border-radius:10px;overflow:hidden}
+.pc.w.pp,.mb b.w.pp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.pc.w.pb,.mb b.w.pb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiNmZmYiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PC9nPjwvc3ZnPg==')}
+.pc.w.pn,.mb b.w.pn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjMDAwIi8+PC9nPjwvc3ZnPg==')}
+.pc.w.pr,.mb b.w.pr{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy0zdi00aDIxdjRIMTJ6bS0xLTIyVjloNHYyaDVWOWg1djJoNVY5aDR2NSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMzQgMTRsLTMgM0gxNGwtMy0zIi8+PHBhdGggZD0iTTMxIDE3djEyLjVIMTRWMTciIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMxIDI5LjVsMS41IDIuNWgtMjBsMS41LTIuNSIvPjxwYXRoIGQ9Ik0xMSAxNGgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.pc.w.pq,.mb b.w.pq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik04IDEyYTIgMiAwIDEgMS00IDAgMiAyIDAgMSAxIDQgMHptMTYuNS00LjVhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAwek00MSAxMmEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTE2IDguNWEyIDIgMCAxIDEtNCAwIDIgMiAwIDEgMSA0IDB6TTMzIDlhMiAyIDAgMSAxLTQgMCAyIDIgMCAxIDEgNCAweiIvPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi0xMi03IDExVjExbC01LjUgMTMuNS0zLTE1LTMgMTUtNS41LTE0VjI1TDcgMTRsMiAxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTkgMjZjMCAyIDEuNSAyIDIuNSA0IDEgMS41IDEgMSAuNSAzLjUtMS41IDEtMS41IDIuNS0xLjUgMi41LTEuNSAxLjUuNSAyLjUuNSAyLjUgNi41IDEgMTYuNSAxIDIzIDAgMCAwIDEuNS0xIDAtMi41IDAgMCAuNS0xLjUtMS0yLjUtLjUtMi41LS41LTIgLjUtMy41IDEtMiAyLjUtMiAyLjUtNC04LjUtMS41LTE4LjUtMS41LTI3IDB6IiBzdHJva2UtbGluZWNhcD0iYnV0dCIvPjxwYXRoIGQ9Ik0xMS41IDMwYzMuNS0xIDE4LjUtMSAyMiAwTTEyIDMzLjVjNi0xIDE1LTEgMjEgMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=')}
+.pc.w.pk,.mb b.w.pk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjZNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTIyLjUgMjVzNC41LTcuNSAzLTEwLjVjMCAwLTEtMi41LTMtMi41cy0zIDIuNS0zIDIuNWMtMS41IDMgMyAxMC41IDMgMTAuNSIgZmlsbD0iI2ZmZiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTEuNSAzN2M1LjUgMy41IDE1LjUgMy41IDIxIDB2LTdzOS00LjUgNi0xMC41Yy00LTYuNS0xMy41LTMuNS0xNiA0VjI3di0zLjVjLTMuNS03LjUtMTMtMTAuNS0xNi00LTMgNiA1IDEwIDUgMTBWMzd6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTExLjUgMzBjNS41LTMgMTUuNS0zIDIxIDBtLTIxIDMuNWM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwIi8+PC9nPjwvc3ZnPg==')}
+.pc.b.pp,.mb b.b.pp{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PHBhdGggZD0iTTIyLjUgOWMtMi4yMSAwLTQgMS43OS00IDQgMCAuODkuMjkgMS43MS43OCAyLjM4QzE3LjMzIDE2LjUgMTYgMTguNTkgMTYgMjFjMCAyLjAzLjk0IDMuODQgMi40MSA1LjAzLTMgMS4wNi03LjQxIDUuNTUtNy40MSAxMy40N2gyM2MwLTcuOTItNC40MS0xMi40MS03LjQxLTEzLjQ3IDEuNDctMS4xOSAyLjQxLTMgMi40MS01LjAzIDAtMi40MS0xLjMzLTQuNS0zLjI4LTUuNjIuNDktLjY3Ljc4LTEuNDkuNzgtMi4zOCAwLTIuMjEtMS43OS00LTQtNHoiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==')}
+.pc.b.pb,.mb b.b.pb{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIGZpbGw9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJidXR0Ij48cGF0aCBkPSJNOSAzNmMzLjM5LS45NyAxMC4xMS40MyAxMy41LTIgMy4zOSAyLjQzIDEwLjExIDEuMDMgMTMuNSAyIDAgMCAxLjY1LjU0IDMgMi0uNjguOTctMS42NS45OS0zIC41LTMuMzktLjk3LTEwLjExLjQ2LTEzLjUtMS0zLjM5IDEuNDYtMTAuMTEuMDMtMTMuNSAxLTEuMzU0LjQ5LTIuMzIzLjQ3LTMtLjUgMS4zNTQtMS45NCAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBkPSJNMTcuNSAyNmgxME0xNSAzMGgxNW0tNy41LTE0LjV2NU0yMCAxOGg1IiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48L2c+PC9zdmc+')}
+.pc.b.pn,.mb b.b.pn{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMiAxMGMxMC41IDEgMTYuNSA4IDE2IDI5SDE1YzAtOSAxMC02LjUgOC0yMSIgZmlsbD0iIzAwMCIvPjxwYXRoIGQ9Ik0yNCAxOGMuMzggMi45MS01LjU1IDcuMzctOCA5LTMgMi0yLjgyIDQuMzQtNSA0LTEuMDQyLS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQuMDAzIDEtNC00IDAtMiA2LTEyIDYtMTJzMS44OS0xLjkgMi0zLjVjLS43My0uOTk0LS41LTItLjUtMyAxLTEgMyAyLjUgMyAyLjVoMnMuNzgtMS45OTIgMi41LTNjMSAwIDEgMyAxIDMiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDB6bTUuNDMzLTkuNzVhLjUgMS41IDMwIDEgMS0uODY2LS41LjUgMS41IDMwIDEgMSAuODY2LjV6IiBmaWxsPSIjZWNlY2VjIiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMjQuNTUgMTAuNGwtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNC0yLjM3LTQuNDktNS43OS02LjY0LTkuMTktNy4xNmwtLjUxLS4xeiIgZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==')}
+.pc.b.pr,.mb b.b.pr{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik05IDM5aDI3di0zSDl2M3ptMy41LTdsMS41LTIuNWgxN2wxLjUgMi41aC0yMHptLS41IDR2LTRoMjF2NEgxMnoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTE0IDI5LjV2LTEzaDE3djEzSDE0eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMTQgMTYuNUwxMSAxNGgyM2wtMyAyLjVIMTR6TTExIDE0VjloNHYyaDVWOWg1djJoNVY5aDR2NUgxMXoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTEyIDM1LjVoMjFtLTIwLTRoMTltLTE4LTJoMTdtLTE3LTEzaDE3TTExIDE0aDIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjwvZz48L3N2Zz4=')}
+.pc.b.pq,.mb b.b.pq{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iNiIgY3k9IjEyIiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMTQiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMjIuNSIgY3k9IjgiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzMSIgY3k9IjkiIHI9IjIuNzUiLz48Y2lyY2xlIGN4PSIzOSIgY3k9IjEyIiByPSIyLjc1Ii8+PC9nPjxwYXRoIGQ9Ik05IDI2YzguNS0xLjUgMjEtMS41IDI3IDBsMi41LTEyLjVMMzEgMjVsLS4zLTE0LjEtNS4yIDEzLjYtMy0xNC41LTMgMTQuNS01LjItMTMuNkwxNCAyNSA2LjUgMTMuNSA5IDI2eiIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiLz48cGF0aCBkPSJNMTEgMjlhMzUgMzUgMSAwIDEgMjMgMG0tMjEuNSAyLjVoMjBtLTIxIDNhMzUgMzUgMSAwIDAgMjIgMG0tMjMgM2EzNSAzNSAxIDAgMCAyNCAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlY2VjZWMiLz48L2c+PC9zdmc+')}
+.pc.b.pk,.mb b.b.pk{background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0NSIgaGVpZ2h0PSI0NSI+PGcgZmlsbD0ibm9uZSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxwYXRoIGQ9Ik0yMi41IDExLjYzVjYiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiLz48cGF0aCBkPSJNMjIuNSAyNXM0LjUtNy41IDMtMTAuNWMwIDAtMS0yLjUtMy0yLjVzLTMgMi41LTMgMi41Yy0xLjUgMyAzIDEwLjUgMyAxMC41IiBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIvPjxwYXRoIGQ9Ik0xMS41IDM3YzUuNSAzLjUgMTUuNSAzLjUgMjEgMHYtN3M5LTQuNSA2LTEwLjVjLTQtNi41LTEzLjUtMy41LTE2IDRWMjd2LTMuNWMtMy41LTcuNS0xMy0xMC41LTE2LTQtMyA2IDUgMTAgNSAxMFYzN3oiIGZpbGw9IiMwMDAiLz48cGF0aCBkPSJNMjAgOGg1IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIi8+PHBhdGggZD0iTTMyIDI5LjVzOC41LTQgNi4wMy05LjY1QzM0LjE1IDE0IDI1IDE4IDIyLjUgMjQuNWwuMDEgMi4xLS4wMS0yLjFDMjAgMTggOS45MDYgMTQgNi45OTcgMTkuODVjLTIuNDk3IDUuNjUgNC44NTMgOSA0Ljg1MyA5IiBzdHJva2U9IiNlY2VjZWMiLz48cGF0aCBkPSJNMTEuNSAzMGM1LjUtMyAxNS41LTMgMjEgMG0tMjEgMy41YzUuNS0zIDE1LjUtMyAyMSAwbS0yMSAzLjVjNS41LTMgMTUuNS0zIDIxIDAiIHN0cm9rZT0iI2VjZWNlYyIvPjwvZz48L3N2Zz4=')}
 /* ===== Schlankes Design: eine Knopfgröße überall ===== */
 body .btn,body .zbtns button,body .zplainbtns .btn,body .cobtns .btn,body #playrow.p4 .btn,body .gbig .btn.big,body .btn.big,body .tgb .btn.tl.sm{
  min-height:36px;padding:7px 12px;font-size:14px;font-weight:500;border-radius:10px;line-height:1.2}
@@ -375,6 +393,36 @@ body .btn.sm,body .tgb .btn.tl.sm{min-height:30px;padding:5px 10px;font-size:13p
 body .zbtns>#zchatb{flex:0 0 44px;font-size:16px}
 body .vnav .zarr,body #znav .zarr{height:34px;flex-basis:38px;width:38px;font-size:12px}
 body .seg button{padding:6px 10px}body .oswap{height:34px;flex-basis:34px}
+/* ===== Couture: Flächen statt Linien, eine Akzentfarbe, klare Schriftstufen ===== */
+:root{--surf:#efebe4;--surf2:#e6e1d8;--hair:#0000000f}
+@media (prefers-color-scheme:dark){:root{--surf:#212123;--surf2:#2b2b2e;--hair:#ffffff0d}}
+body .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+body .btn,body .zbtns button,body .tsl button,body .tsnav button,body .vnav .zarr,body #znav .zarr,body .oswap,body .gl-prep,body .zplainbtns .btn{border:0;background:var(--surf2);color:var(--ink)}
+body .btn.pri,body .zbtns button.pri{background:var(--acc);color:#fff}
+@media (prefers-color-scheme:dark){body .btn.pri,body .zbtns button.pri{color:#1b1b1b}}
+body .btn.on,body .zbtns button.on{background:color-mix(in srgb,var(--acc) 22%,var(--surf2));color:var(--ink)}
+body .btn:disabled,body .zbtns button:disabled{opacity:.4}
+body .gcard,body .tbox,body .chr,body .mtnew,body .tgrp,body .pgreet,body .ocard.zcard{border:0;background:var(--surf)}
+body .ocard.zcard{background:none}
+body .chr.on,body .chr.turn{box-shadow:inset 0 0 0 1.5px var(--acc);border:0}
+body .chip{border:0;background:var(--surf2)}body .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
+body .seg,body .seg.sub,body .seg.tabs{background:var(--surf2);border:0}body .oav{border:0;background:var(--surf2)}body .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px #0002}
+body .cotx,body .obtx{border:0!important;background:var(--surf);border-radius:16px}
+body .cobub.praise .cotx{background:color-mix(in srgb,var(--ok) 12%,var(--surf))}
+body .coav,body .obav{border:0;background:var(--surf2);width:38px;height:38px;font-size:21px}
+body .cotx>b::before,body .obtx>b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--ok)}
+body .obtx>b::before{background:var(--bad)}
+body .cotx>b,body .obtx>b{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
+body .cotx p,body .obtx p{font-size:15px;line-height:1.5}
+body .cobub.one .pmoves{border-top:1px solid var(--hair)}
+body .tbox .trow+.trow,body .gl-row{border-top-color:var(--hair)}
+body .pmv{border:0;background:var(--surf2)}
+body .ztop .ztitle,body .otop .ztitle{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+body .zhead b{font-size:17px;font-weight:650}body .zhead .zev,body .zhead .znum{font-size:13px;color:var(--mute)}
+body .hint,body .tgh small,body .oline,body .mthint{font-size:12.5px}
+body .vnav .vlbl{font-size:13px;font-variant-numeric:tabular-nums}
+body .tacrate{font-size:12.5px}
+.tthd{margin-top:10px;background:var(--surf);border-radius:12px;padding:0 12px}.tthd summary{list-style:none;display:flex;gap:8px;align-items:center;padding:11px 0;cursor:pointer;font-size:14px;color:var(--mute)}.tthd summary::-webkit-details-marker{display:none}.tthd summary b{color:var(--ink);font-weight:600;flex:1}.tthd summary span{color:var(--acc);font-size:13px}.tthd[open] summary span{visibility:hidden}.tthd .chips{padding-bottom:12px}
 </style></head><body><main>
 
 <div class="head" id="head">
@@ -389,11 +437,11 @@ body .seg button{padding:6px 10px}body .oswap{height:34px;flex-basis:34px}
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
-  <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang">⏮</button><button class="zarr" id="zprev" aria-label="Zug zurück">◀</button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor">▶</button><button class="zarr" id="zlast" aria-label="Zum Ende">⏭</button></div>
+  <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
-  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen">💬</button><button class="pri" id="zgo">Weiter</button></div>
+  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
    <div id="gchat" class="hide">
@@ -454,13 +502,13 @@ body .seg button{padding:6px 10px}body .oswap{height:34px;flex-basis:34px}
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="legend hide" id="legend"><span><i style="background:#c0392b"></i>greift an / kontrolliert</span><span><i style="background:#2f7d4f"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
   <div class="legend hide" id="glegend"><span><i style="background:#c0392b"></i>dein Zug</span><span><i style="background:#2f7d4f"></i>besser</span></div>
-  <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang">⏮</button><button class="zarr" id="bp" aria-label="Zurück">◀</button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button class="zarr" id="bn" aria-label="Weiter">▶</button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung">⏭</button></div>
+  <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div></div>
-  <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">🎲 Zufällig</button></div>
+  <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
-  <div class="row hide" id="playrow"><button class="btn hide" id="cohint">💡 Tipp</button><button class="btn" id="undo">↶ Zurücknehmen</button><button class="btn hide" id="pdraw">½ Remis anbieten</button><button class="btn hide" id="presign">⚑ Aufgeben</button><button class="btn" id="newgame">Neue Partie</button><button class="btn hide" id="playchat" aria-label="Mit dem Trainer über die Partie sprechen">💬 Trainer</button><button class="btn pri" id="playan">Analysieren</button></div>
+  <div class="row hide" id="playrow"><button class="btn hide" id="cohint">Tipp</button><button class="btn" id="undo">Zurücknehmen</button><button class="btn hide" id="pdraw">½ Remis anbieten</button><button class="btn hide" id="presign">Aufgeben</button><button class="btn" id="newgame">Neue Partie</button><button class="btn hide" id="playchat" aria-label="Mit dem Trainer über die Partie sprechen">Trainer fragen</button><button class="btn pri" id="playan">Analysieren</button></div>
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
   <div class="stat" id="stat"></div>
@@ -526,7 +574,7 @@ body .seg button{padding:6px 10px}body .oswap{height:34px;flex-basis:34px}
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
-<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">💬 Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
 <div id="impw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="imptitle"><div class="ced">
  <div class="ced-h"><b id="imptitle">Partien importieren</b><button class="zbtn" id="impx" aria-label="Schließen">✕</button></div>
  <div class="ced-b">
@@ -2506,7 +2554,7 @@ let game=null,book=true,thinking=false,pendingPromo=null,popOn=ls.get('ot-pop','
 function miniBoard(fen,flip,last){
  const B=parse((fen||'8/8/8/8/8/8/8/8').split(' ')[0]);let h='';
  for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){const r=flip?rr:7-rr,f=flip?7-ff:ff,n=sqn(f,r),p=B[n],lm=last&&(last.slice(0,2)==n||last.slice(2,4)==n);
-  h+=`<i class="${(f+r)%2?'l':'d'}${lm?' lm':''}">${p?`<b class="${p==p.toUpperCase()?'w':'b'}">${G[p.toLowerCase()]+VS}</b>`:''}</i>`}
+  h+=`<i class="${(f+r)%2?'l':'d'}${lm?' lm':''}">${p?`<b class="${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</b>`:''}</i>`}
  return `<div class="mb">${h}</div>`;
 }
 function showPly(l){
@@ -2605,7 +2653,7 @@ function draw(){
  for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){
   const r=flip?rr:7-rr,f=flip?7-ff:ff,n=sqn(f,r),p=B[n],cls=['sq',(f+r)%2?'l':'d'];
   if(last&&(last.slice(0,2)==n||last.slice(2,4)==n))cls.push('last');if(sel==n)cls.push('sel');if(hintSq==n)cls.push('hint');if(errSq==n)cls.push('err');if(targets[n])cls.push(targets[n]);
-  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
+  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
  }
  $('board').innerHTML=h;if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(line.san.length,Math.round((e.clientX-r.left)/r.width*line.san.length)));draw()}}$('board').querySelectorAll('.sq').forEach(s=>s.onclick=()=>tap(s.dataset.s,B));
  animate(B);
@@ -2722,8 +2770,8 @@ function pop(){
  $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" style="left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};
-async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='⚑ Aufgeben'},3500);return}
- b.dataset.sure='';b.textContent='⚑ Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{setTimeout(coEnd,0)}catch(e){}}
+async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}
+ b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{setTimeout(coEnd,0)}catch(e){}}
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;
  SP.say='Remis? Moment, ich schau mal …';draw();const f=game.fen();let e=null;try{e=await evalPos(f,400)}catch(x){}if(!game||game.fen()!=f||PG.over)return;
@@ -3026,13 +3074,13 @@ function renderTrainList(){
 async function openPrep(id){
  const c=gegnerList().find(x=>x.id==id)||gegnerList()[0];if(!c)return;
  PR.c=c;PR.greet=1;PR.data=null;PR.g=new Chess();PR.redo=[];PR.mode='explore';PR.drill=null;PR.q=null;if(c.id==id)ls.set('ot-gegner',c.id);
- extEnter('prep');flip=side=='b';extRow('💬 Trainer','Spielen ab hier');$('nav').classList.remove('hide');
+ extEnter('prep');flip=side=='b';extRow('Trainer fragen','Spielen ab hier');$('nav').classList.remove('hide');
  draw();renderGegner();renderPrepInfo();
  if(c.bot){try{PR.data=await api(`/api/bots/${c.bot}/prep`)}catch(e){$('prepinfo').innerHTML=`<p class="hint">Vorbereitung nicht verfügbar: ${esc(e.message)}</p>`;return}}
  else PR.data={profile:null,book:pseudoBook(c)};
  if(mode!='prep'||PR.c!==c)return;draw();renderGegner();renderPrepInfo();log('Vorbereitung',`gegen ${c.n} geöffnet`);
 }
-function prepExplore(){PR.greet=1;PR.mode='explore';PR.drill=null;PR.q=null;PR.g=new Chess();PR.redo=[];hintSq=null;sel=null;flip=side=='b';extRow('💬 Trainer','Spielen ab hier');$('nav').classList.remove('hide');draw()}
+function prepExplore(){PR.greet=1;PR.mode='explore';PR.drill=null;PR.q=null;PR.g=new Chess();PR.redo=[];hintSq=null;sel=null;flip=side=='b';extRow('Trainer fragen','Spielen ab hier');$('nav').classList.remove('hide');draw()}
 function hisCol(){return PR.mode=='quiz'?PR.q.col:PR.mode=='rep'?PR.q.his:(side=='w'?'b':'w')}
 function bookStats(g,his){
  if(!PR.data)return null;const k=prepKey(g),b=PR.data.book;
@@ -3071,14 +3119,14 @@ function prepCard(){
  if(PR.greet&&PR.data)tx=prepGreet()+(CO.on&&tx&&!/^<p/.test(tx)?`<p class="pmoves">${tx}</p>`:tx);
  else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
  if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
-  const here=h.length?`<button type="button" class="btn pri pqplay" id="pqplay">▶ Ab hier gegen ${esc(c.n)} spielen</button>`:'';
+  const here=h.length?`<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`:'';
   tx=`<div class="cobub one" style="margin-left:0"><span class="coav">${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  bindGreet();
  $('otext').querySelectorAll('.pmv').forEach(b=>b.onclick=e=>{e.stopPropagation();prepPush(b.dataset.u)});
  {const qi=$('pqin'),go=()=>{const q=(qi.value||'').trim();if(q)coChat(q)};if(qi){qi.onkeydown=e=>{if(e.key=='Enter')go()};$('pqgo').onclick=go;
   $('pqx').onclick=()=>coChat(`Erklär mir kurz die Idee hinter den Zügen, die gegen ${PR.c.n} hier gespielt werden, und worauf ich achten muss.`)}}
- extRow('💬 Trainer','Spielen ab hier');
+ extRow('Trainer fragen','Spielen ab hier');
  if(CO.on&&PR.data){$('preprow').classList.add('hide');if($('pqplay'))$('pqplay').onclick=e=>{e.stopPropagation();prepB()}}
 }
 function prepPush(u){if(mvUci(PR.g,u)){PR.redo=[];sel=null;draw()}}
@@ -3213,7 +3261,7 @@ function prepSummary(){
 function prepGreet(){
  renderPrepInfo();const c=PR.c,co=coach(),st=PR.greet,both=hasCol('w')&&hasCol('b');
  let q,btns;
- if(st==1){q=`Möchtest du seine Züge lernen oder gegen ihn üben?`;btns=[['l','🧠 Lernen',1],['u','🛡️ Üben',1]]}
+ if(st==1){q=`Möchtest du seine Züge lernen oder gegen ihn üben?`;btns=[['l','Lernen',1],['u','Üben',0]]}
  else{q=`Wenn ${esc(c.n)} Weiß hat oder wenn er Schwarz hat?`;btns=[...(hasCol('w')?[['w',`${esc(c.n)} hat Weiß`,1]]:[]),...(hasCol('b')?[['b',`${esc(c.n)} hat Schwarz`,0]]:[]),['x','← Zurück',0]]}
  const body=`<p class="clamp">${st==1?esc(co.intro.replace('{n}',c.n))+' ':''}${st==1?prepSummary():''}</p>`.replace('<p class="clamp"></p>','')+
   `<p>${q}</p><div class="cobtns">${btns.map(([k,t,pri])=>`<button class="btn${pri?' pri':''}" data-cta="${k}">${t}</button>`).join('')}</div>`+
@@ -3298,7 +3346,7 @@ async function tacStatus(){try{TC.info=await api('/api/tactics/status')}catch(e)
  if(TC.info&&TC.info.job.running){clearTimeout(TC.poll);TC.poll=setTimeout(async()=>{await tacStatus();if(TC.info&&TC.info.count&&!TC.info.job.running&&TC.state!='try')tacNext()},2500)}}
 function renderTac(){
  if(TC.own){const o=TC.own,lab=T('tv.l.mot.'+o.t);
-  $('tacbody').innerHTML=`<p class="tstat"><b>🧩 ${T('own.title')}</b> · ${esc(o.list?T('own.panel',{n:o.list.length,t:lab}):lab)}</p><div class="chips pchips" id="town">${['hang','mated','mate','other'].map(k=>`<button type="button" class="chip pch${k==o.t?' on':''}" data-o="${k}">${esc(T('tv.l.mot.'+k))}</button>`).join('')}</div><p><button class="btn" id="townx">${T('own.exit')}</button></p>`;
+  $('tacbody').innerHTML=`<p class="tstat"><b>${T('own.title')}</b> · ${esc(o.list?T('own.panel',{n:o.list.length,t:lab}):lab)}</p><div class="chips pchips" id="town">${['hang','mated','mate','other'].map(k=>`<button type="button" class="chip pch${k==o.t?' on':''}" data-o="${k}">${esc(T('tv.l.mot.'+k))}</button>`).join('')}</div><p><button class="btn" id="townx">${T('own.exit')}</button></p>`;
   $('town').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{TC.own={t:b.dataset.o,list:null,i:0};renderTac();tacNext()});
   $('townx').onclick=()=>{TC.own=null;renderTac();tacStatus();tacNext()};return}
  const I=TC.info;let h='';
@@ -3309,11 +3357,12 @@ function renderTac(){
    (I.job.running?`<div class="bprog"><i style="width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`:`<button class="btn pri" id="tload">Aufgaben laden</button>`+(I.job.error?`<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`:''))}
   else{
    h+=`<div class="seg" id="tlv">${['auto',...I.levels].map(l=>`<button data-l="${l}" class="${l==TC.level?'on':''}">${l=='auto'?'Passend':l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`;
-   h+=`<p class="tfl">Thema</p><div class="chips pchips" id="tth">${[['','Alle Themen'],...Object.entries(I.themes)].map(([k,v])=>`<button type="button" class="chip pch${k==TC.theme?' on':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div>`;
+   {const tl=[['','Alle Themen'],...Object.entries(I.themes)],cur=(tl.find(x=>x[0]==TC.theme)||tl[0])[1];
+   h+=`<details class="tthd"><summary>Thema <b id="tthcur">${esc(cur)}</b><span>ändern</span></summary><div class="chips pchips" id="tth">${tl.map(([k,v])=>`<button type="button" class="chip pch${k==TC.theme?' on':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></details>`}
    h+=`<p class="hint">„Passend“ wählt Aufgaben nahe deiner Taktik-Wertung. Gelöst ohne Tipp hebt die Wertung, mit Tipp oder Fehlversuch zählt es nicht als gelöst.</p>`}}
  $('tacbody').innerHTML=h;
  if($('tload'))$('tload').onclick=async()=>{try{await api('/api/tactics/load',{method:'POST'})}catch(e){}tacStatus()};
- if($('tth'))$('tth').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{TC.theme=b.dataset.t;ls.set('ot-tth',TC.theme);$('tth').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));tacNext()});
+ if($('tth'))$('tth').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{TC.theme=b.dataset.t;ls.set('ot-tth',TC.theme);$('tth').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));$('tthcur').textContent=b.textContent;b.closest('details').open=false;tacNext()});
  if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
@@ -3331,7 +3380,7 @@ async function tacNext(){
 }
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
 function tacCard(){
- const p=TC.p;$('otitle').textContent=TC.own?'🧩 '+T('own.title'):'🧩 Taktik';$('oprogtx').textContent=TC.own&&TC.own.list?`${TC.own.i}/${TC.own.list.length}`:p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
+ const p=TC.p;$('otitle').textContent=TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=TC.own&&TC.own.list?`${TC.own.i}/${TC.own.list.length}`:p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
  let lb='Taktik',tx=TC.msg||'';
  if(TC.state=='off')tx='Taktik-Aufgaben gibt es auf deinem Server.';
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
@@ -3559,7 +3608,7 @@ function curCard(c,ctx){
  return `<div class="ocur sm"><span class="oav">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
   (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-go="ueben">Vorbereiten</button></div>`
-  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">🔍 Erkunden</button></div>`);
+  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">Erkunden</button></div>`);
 }
 function bindCur(el,c,ctx){
  el.querySelectorAll('[data-pick]').forEach(pk=>pk.onclick=()=>openPicker(ctx));
@@ -4326,7 +4375,7 @@ function renderPlain(){
  for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){
   const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,nq=sqn(f,r),p=B[nq],cls=['sq',(f+r)%2?'l':'d'];
   if(last&&(last.slice(0,2)==nq||last.slice(2,4)==nq))cls.push('last');
-  h+=`<div class="${cls.join(' ')}" data-s="${nq}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
+  h+=`<div class="${cls.join(' ')}" data-s="${nq}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
  }
  $('zboard').innerHTML=h;$('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
@@ -4357,7 +4406,7 @@ function renderZen(){
   const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,n=sqn(f,r),p=B[n],cls=['sq',(f+r)%2?'l':'d'];
   if(last&&(last.slice(0,2)==n||last.slice(2,4)==n))cls.push('last');if(Z.sel==n)cls.push('sel');if(Z.hint==n)cls.push('hint');if(targets[n])cls.push(targets[n]);
   const bd=n==badgeSq&&bk&&BADGE[bk]&&bk!='good'?`<span class="badge" style="background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`:'';
-  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'}">${G[p.toLowerCase()]+VS}</span>`:''}${bd}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
+  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${bd}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
  }
  const zb=$('zboard');zb.innerHTML=h;zb.querySelectorAll('.sq').forEach(s=>s.onclick=()=>zTap(s.dataset.s));
  zAnimate();
@@ -4536,7 +4585,7 @@ function renderPuzzle(){
   const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,n=sqn(f,r),p=B[n],cls=['sq',(f+r)%2?'l':'d'];
   if(!done&&P.last&&(P.last.slice(0,2)==n||P.last.slice(2,4)==n))cls.push('last');if(P.sel==n)cls.push('sel');if(P.hint==n)cls.push('hint');if(targets[n])cls.push(targets[n]);
   const bd=(P.state=='solved'||P.state=='failed')&&P.last&&n==P.last.slice(2,4)?`<span class="badge" style="background:${P.state=='solved'?'#2f7d4f':'#c0392b'}">${P.state=='solved'?'✓':'✗'}</span>`:'';
-  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'}">${G[p.toLowerCase()]+VS}</span>`:''}${bd}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
+  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${bd}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
  }
  const zb=$('zboard');zb.innerHTML=h;zb.querySelectorAll('.sq').forEach(s=>s.onclick=()=>pTap(s.dataset.s));$('zov').innerHTML='';
  if(P.anim&&!REDUCED){const u=P.anim;P.anim=null;const size=zb.clientWidth/8,col=s=>{const f=s.charCodeAt(0)-97;return Z.flip?7-f:f},row=s=>{const r=+s[1]-1;return Z.flip?r:7-r};const sq=zb.querySelector(`.sq[data-s="${u.slice(2,4)}"]`),pc=sq&&sq.querySelector('.pc');

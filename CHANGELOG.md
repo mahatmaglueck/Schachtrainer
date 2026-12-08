@@ -2,6 +2,10 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Neues Erscheinungsbild:** eigenes Brett in gedeckten Farben mit Figurensatz „cburnett“ als Grafik statt Schriftzeichen;
+  Flächen statt Rahmen (Karten, Sprechblasen, Knöpfe, Chips); Gold nur noch für den Hauptknopf; Trainer und Gegner
+  am farbigen Punkt erkennbar; feine Linien-Symbole statt Emojis in Knöpfen; klare Schriftstufen.
+- Taktik: Themenauswahl hinter „Thema … ändern“ eingeklappt.
 - Schlankeres Design: eine einheitliche, flachere Knopfgröße (36 px, 14 px Schrift) überall, kompaktere Zugleiste.
 - Einheitlicher Aufbau überall: **Brett → Zugleiste → Sprechblase → Knöpfe** (Lernen, Üben, Spielen, Partie-Analyse).
 - **Zugleiste unter jedem Brett** (⏮ ◀ Zug ▶ ⏭): in Partien gegen Bots, Lernen, Taktik, Endspielen, Gegner-Vorbereitung
