@@ -966,7 +966,7 @@ function pop(){
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
  if(line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
- const nmb=line.nm&&(mode=='learn'||i<0)?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
+ const nmb=line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
  if(coOnL()&&tx)tx=coBubHTML(tx,'',nmb);else if(tx)tx+=nmb;
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  {const b=$('otext').querySelector('[data-nm]');if(b)b.onclick=e=>{e.stopPropagation();NMV.on=!NMV.on;pop()}}
@@ -1007,7 +1007,7 @@ function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
 const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){lineDone(errs==0);}if(ply>=line.san.length)msg(errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`,'ok')}
+function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
@@ -1133,7 +1133,8 @@ function mergeChar0(base){
  return m;
 }
 function customChars(){return Object.entries(CUST).filter(([id,o])=>o&&o.custom).map(([id,o])=>Object.assign({id,e:'🙂',n:'Eigener Gegner',elo:1200,d:'',ow:[],ob:[]},o))}
-function sayList(c,k,sub){const s=c.say||{};let v=sub?(s[k]&&s[k][sub]):s[k];if(v&&v.length)return v;v=sub?(SAY_GEN[k]&&SAY_GEN[k][sub]):SAY_GEN[k];return v||[]}
+function sayList(c,k,sub){try{const v=hjSay(c,k,sub);if(v&&v.length)return v}catch(e){}return sayList0(c,k,sub)}
+function sayList0(c,k,sub){const s=c.say||{};let v=sub?(s[k]&&s[k][sub]):s[k];if(v&&v.length)return v;v=sub?(SAY_GEN[k]&&SAY_GEN[k][sub]):SAY_GEN[k];return v||[]}
 function pickOne(list){if(!list||!list.length)return'';const c=list.filter(x=>x!=SP.lastSay);const l=c.length?c:list;return l[Math.floor(Math.random()*l.length)]}
 function fillSay(t,c,ev){return t.replace(/\{name\}/g,c.n).replace(/\{zug\}/g,ev&&ev.san?de(ev.san):'').replace(/\{figur\}/g,ev&&ev.fig?PIECE_DE[ev.fig]:'')}
 /* ev: Ergebnis von game.move(); by: 'bot' | 'me' */
@@ -1526,7 +1527,7 @@ async function tAsk(q){
  const key=tKey(),hist=TS.msgs.filter(m=>m.key==key);if(hist.filter(m=>m.role=='user'&&!m.failed).length>=5){TS.note='Genug gefragt für diese Stellung – zieh erst weiter.';tRender();return}
  const um={role:'user',content:q,key};TS.msgs.push(um);const ans={role:'assistant',content:'Denke nach …',key,pending:true};TS.msgs.push(ans);TS.busy=true;tRender();
  const h=TS.msgs.filter(m=>m.key==key&&!m.pending).slice(-6);
- const msgs=h.map((m,i)=>({role:m.role,content:m.role=='user'&&i==h.length-1?`${TS.mode=='play'?TSYS_PLAY:TSYS}${coPersona()}\n\n--- Kontext ---\n${trainerCtx()}\n--- Frage ---\n${m.content}`:m.content}));
+ const msgs=h.map((m,i)=>({role:m.role,content:m.role=='user'&&i==h.length-1?`${TS.mode=='play'?TSYS_PLAY:TSYS}${coPersona()}\n\n--- Kontext ---\n${trainerCtx()}${(()=>{try{return hjAiCtx()}catch(e){return''}})()}\n--- Frage ---\n${m.content}`:m.content}));
  GV.toolCalls=0;GV.toolLog=[];const t0=performance.now();
  try{const r=await SAMPLE(msgs,{cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.content=text;tRender()}});
   ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,3).join('')),420);ans.meta=`${((performance.now()-t0)/1000).toFixed(1).replace('.',',')} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls==1?'':'n'}`;log('Trainer',`Antwort · ${ans.meta}`)}
@@ -1610,9 +1611,9 @@ function tacTap(n){
 }
 async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});TC.alt=false;draw();return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){}
- TC.delta=rr?rr.delta||0:null;TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';draw();tacStatus()}
+ TC.delta=rr?rr.delta||0:null;TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){if(TC.state!='try')return;const want=TC.sol[TC.step];
  if(!TC.hinted){TC.hinted=true;hintSq=want.slice(0,2);TC.msg='Tipp: Diese Figur zieht.';draw();return}
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
@@ -1823,7 +1824,7 @@ function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{const t=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
  extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
-function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;if(ok){try{hjCount('end')}catch(e){}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;if(ok){try{hjCount('end')}catch(e){}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(e.goal=='mate'||e.goal=='promote',e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
@@ -2381,8 +2382,10 @@ function coPrepHTML(c0,rest,tail){
 function coMenu(){{const t=document.getElementById('swtr');if(t){let a='';try{a=hjAv(coach().id)}catch(x){}t.innerHTML=`<span class="tabav"${a}>${coach().e}</span> `;t.appendChild(document.createTextNode(T('tab.trainer')))}}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
  try{hjEnd()}catch(e){}
+ let hs='';try{hs=hjCoachEnd()}catch(e){}
+ if(hs&&(!coachOn()||!CO.stats)){coSay(hs,'',[],{force:true});return}
  if(!coachOn()||!CO.stats)return;const s=CO.stats,c=coach(),acc=s.acc.length?Math.round(s.acc.reduce((x,y)=>x+y,0)/s.acc.length):null;
- coSay(`${coPick(c.end)} Bilanz: ${s.blun} Patzer, ${s.mist} Fehler, ${s.inacc} Ungenauigkeiten, ${s.praise}× gelobt${acc!==null?` · Genauigkeit ${acc} %`:''}.`,'',[{t:'Analysieren',pri:true,f:()=>$('playan').click()}]);
+ coSay(`${hs?hs+' ':''}${coPick(c.end)} Bilanz: ${s.blun} Patzer, ${s.mist} Fehler, ${s.inacc} Ungenauigkeiten, ${s.praise}× gelobt${acc!==null?` · Genauigkeit ${acc} %`:''}.`,'',[{t:'Analysieren',pri:true,f:()=>$('playan').click()}]);
 }
 function renderCoaches(){
  $('colist').innerHTML=COACHES.map(c=>hjLocked(c.id)?`<div class="coc lockd"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(hjLockTx(c.id))}</span></div>`:`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>

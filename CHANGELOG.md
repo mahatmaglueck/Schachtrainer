@@ -12,6 +12,7 @@
   Acht Kapitel: Aufbruch, Gambit-Brücke (Ben), Geduldige Festung (Mira), Gewitter (Kai), Tiefste Höhle, Langer Weg (Vera), Turm, Heimkehr.
   Mentoren raten vor Duellen zu passenden Werten im Skill-Netz (z. B. Taktik ≥ 5 für Kai); ohne sie gibt es höchstens zwei Sterne.
   Besiegte Gegner fordern nach 7 Tagen eine Revanche; nach der Heimkehr beginnt eine neue Reise mit stärkeren Gegnern.
+  Im Spiel und im Training beziehen sich Gegner und Mentor auf die Geschichte (Sprüche, Fortschritt, KI-Fragen).
   Tagesziel (3 Aufgaben) mit Serie in Tagen. Die Geschichte gibt es auf Deutsch und Englisch.
   Rangliste „Die Helden der Cloud“ mit allen Benutzern der Nextcloud – antippen zeigt Kapitel, Tagesziel, Serie und Übungszahlen (abschaltbar; bei Gruppen-Einschränkung nur gemeinsame Gruppen).
 - **Schachuhr** gegen Bots: Bedenkzeit 5+3, 10+5 oder 15+10 (oder ohne); Zeitüberschreitung beendet die Partie.
