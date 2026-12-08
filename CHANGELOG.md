@@ -2,7 +2,9 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
-- **Schachuhr** gegen Bots: Bedenkzeit 5+3, 10+5 oder 15+10 (oder ohne) vor dem ersten Zug wählen; Zeitüberschreitung beendet die Partie.
+- **Schachuhr** gegen Bots: Bedenkzeit 5+3, 10+5 oder 15+10 (oder ohne); Zeitüberschreitung beendet die Partie.
+- **„Neue Partie“-Fenster:** Farbe (Weiß, Zufall, Schwarz) und Bedenkzeit werden beim Start in einem Fenster gefragt –
+  gegen Bots wie beim Herausfordern von Freunden (dort ohne Uhr). Die Auswahl unter dem Brett entfällt.
 - **Eröffnungen wiederholen nach Vergessenskurve:** jede Repertoire-Variante kommt nach 1, 3, 7, 14 und 30 Tagen wieder;
   Fehler setzen zurück. „Heute fällig“ in der Liste und im Trainer.
 - **Analysebrett:** in der Partie-Analyse eigene Züge ausprobieren; Stockfish bewertet die Stellung und zeigt den besten Zug als Pfeil.

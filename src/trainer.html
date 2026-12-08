@@ -439,6 +439,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .tvpg{background:var(--surf);border-radius:12px;padding:10px 12px;margin-top:8px}.tvpgh{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mute)}.tvpgh span{flex:1}.tvpgh b{color:var(--ink);font-size:16px}.tvpgh small.up{color:var(--ok)}.tvpgh small.dn{color:var(--bad)}
 .tvpg svg{width:100%;height:64px;display:block;margin-top:4px}.tvpg .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.tvpg .ar{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.tvpg .pt{fill:var(--acc)}.tvpgx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
 .srsd{color:var(--acc);font-weight:600}
+.ngd{width:min(420px,100%)}.ngl{margin:4px 0 6px;font-size:13px;color:var(--mute)}.ngseg{display:flex;margin-bottom:14px}.ngseg button{flex:1;padding:9px 6px}.ngd .ced-h,.ngd .ced-f{border:0}
 .zzen{display:flex;align-items:center;gap:8px}.zzen input{width:16px;height:16px;accent-color:var(--acc)}
 </style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
@@ -632,6 +633,15 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
  </div>
  </div>
 </div></div>
+<div id="ngw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="ngtitle"><div class="ced ngd">
+ <div class="ced-h"><b id="ngtitle">Neue Partie</b><button class="zbtn" id="ngx" aria-label="Schließen">✕</button></div>
+ <div class="ced-b">
+  <p class="ngl" data-i18n="ng.color">Deine Farbe</p><div class="seg ngseg" id="ngcol"><button data-c="w">Weiß</button><button data-c="r">Zufall</button><button data-c="b">Schwarz</button></div>
+  <div id="ngtime"><p class="ngl" data-i18n="ng.time">Bedenkzeit</p><div class="seg ngseg" id="ngtc"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
+  <p class="hint" id="nghint"></p>
+ </div>
+ <div class="ced-f"><button class="btn" id="ngno">Abbrechen</button><button class="btn pri" id="nggo" style="flex:1">Los geht's</button></div>
+</div></div>
 <div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
  <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen">✕</button></div>
  <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
@@ -811,7 +821,7 @@ function draw(){
  $('undo').disabled=thinking||!game||game.history().length==0||PG.over||(coachOn()&&(CO.busy||CO.wait));$('newgame').disabled=thinking;{const sp=view=='spiel',over=!!(game&&(game.game_over()||PG.over));$('playrow').classList.toggle('p4',sp);
   [['undo',!over],['pdraw',sp&&!over],['presign',sp&&!over],['newgame',!sp||over],['playchat',sp&&over],['playan',!sp||over]].forEach(([id,on])=>$(id).classList.toggle('hide',!on));
   $('pdraw').disabled=$('presign').disabled=thinking||!game||game.history().length<2;
-  if(sp&&game){const h=game.history().length;$('colrow').classList.toggle('hide',h>(side=='b'?1:0)||over)}document.querySelectorAll('.tch').forEach(x=>x.classList.toggle('hide',!sp))}
+  if(sp)$('colrow').classList.add('hide');document.querySelectorAll('.tch').forEach(x=>x.classList.add('hide'))}
  try{coUi()}catch(e){}
  if(mode=='play'&&game&&(PG.over||game.game_over()))$('cohint').classList.add('hide');
  try{navUi()}catch(e){}
@@ -1599,7 +1609,7 @@ async function mtList(){const el=$('so-friends');
 function mtRender(){const el=$('so-friends');if(!el)return;const L=MT.list||[];
  const open=MT.newOpen||!L.length;let h=!open?`<button class="btn" id="mtplus" style="margin:0 0 12px">+ ${esc(T('mt.new'))}</button>`:`<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">`+
   MT.res.map(u=>`<button type="button" class="chip pch${MT.pick&&MT.pick.id==u.id?' on':''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`).join('')+`</div>`+
-  `<div class="seg" id="mtcol">${['w','b','r'].map(c=>`<button type="button" data-c="${c}" class="${MT.col==c?'on':''}">${esc(T('mt.c.'+c))}</button>`).join('')}</div>`+
+  
   `<button class="btn pri" id="mtgo"${MT.pick?'':' disabled'}>${esc(MT.pick?T('mt.start',{n:MT.pick.name}):T('mt.startx'))}</button></div>`;
  h+=L.length?`<div class="charlist">`+L.map(d=>`<button class="chr${d.status=='active'&&d.myTurn?' turn':''}${d.id==MT.id&&mode=='match'?' on':''}" data-m="${d.id}"><span class="ce">${d.my=='w'?'♔':'♚'}</span><span><b>${esc(d.oppName)}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move',{n:Math.floor(d.uci.length/2)+1}))}</span></span></button>`).join('')+`</div>`:`<p class="hint">${esc(T('mt.none'))}</p>`;
  h+=`<p class="mthint">${esc(T('mt.fair'))}</p>`;
@@ -1608,8 +1618,9 @@ function mtRender(){const el=$('so-friends');if(!el)return;const L=MT.list||[];
  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mtOpen(+b.dataset.m);window.scrollTo({top:0,behavior:'smooth'})});
  if(!open)return;
  const q=$('mtq');let tm=null;q.oninput=()=>{MT.q=q.value;clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){MT.res=[];mtRes();return}try{MT.res=await api('/api/players?q='+encodeURIComponent(v))}catch(e){MT.res=[]}mtRes()},300)};
- bindRes();$('mtcol').querySelectorAll('button').forEach(b=>b.onclick=()=>{MT.col=b.dataset.c;$('mtcol').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))});
- $('mtgo').onclick=async()=>{if(!MT.pick)return;$('mtgo').disabled=true;try{const d=await api('/api/matches',{method:'POST',body:JSON.stringify({opponent:MT.pick.id,color:MT.col})});MT.pick=null;MT.q='';MT.res=[];MT.list=null;MT.newOpen=false;mtOpen(d.id,d);MT.msg=T('mt.created');mtList()}catch(e){$('mtgo').disabled=false;alertMsg(e)}};
+ bindRes();
+ $('mtgo').onclick=()=>{if(!MT.pick)return;ngOpen({title:T('mt.start',{n:MT.pick.name}),noTime:true,hint:T('ng.corr'),btn:T('mt.startx'),go:(c,raw)=>mtCreate(raw=='r'?'r':c)})};
+ async function mtCreate(col){$('mtgo').disabled=true;try{const d=await api('/api/matches',{method:'POST',body:JSON.stringify({opponent:MT.pick.id,color:col})});MT.pick=null;MT.q='';MT.res=[];MT.list=null;MT.newOpen=false;mtOpen(d.id,d);MT.msg=T('mt.created');mtList()}catch(e){$('mtgo').disabled=false;alertMsg(e)}};
  function mtRes(){const r=$('mtres');if(!r)return;r.innerHTML=MT.res.map(u=>`<button type="button" class="chip pch${MT.pick&&MT.pick.id==u.id?' on':''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`).join('')||(MT.q.trim().length>=2?`<small class="hint">${esc(T('mt.nobody'))}</small>`:'');bindRes()}
  function bindRes(){$('mtres').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{MT.pick=MT.res.find(u=>u.id==b.dataset.u);mtRender()})}
 }
@@ -1700,6 +1711,17 @@ function renderVar(){
   `<div class="zplainbtns"><button class="btn" data-zv="u">${esc(T('var.undo'))}</button><button class="btn pri" data-zv="x">${esc(T('var.back'))}</button></div>`;
  tx.querySelectorAll('[data-zv]').forEach(b=>b.onclick=()=>{if(b.dataset.zv=='x'){zVarExit();return}$('zprev').click()});
  zNavLbl()}
+/* ================= „Neue Partie“: Farbe und Bedenkzeit in einem Fenster ================= */
+const NG={col:ls.get('ot-ngcol','w'),tc:CK.tc,cb:null};
+function ngOpen(o){NG.cb=o.go;NG.col=o.col||ls.get('ot-ngcol','w');NG.tc=CK.tc;$('ngtitle').textContent=o.title||T('ng.title');
+ $('ngtime').classList.toggle('hide',!!o.noTime);$('nghint').textContent=o.hint||'';$('nggo').textContent=o.btn||T('ng.go');ngMark();$('ngw').classList.remove('hide');document.body.classList.add('modal-on')}
+function ngClose(){$('ngw').classList.add('hide');document.body.classList.remove('modal-on')}
+function ngMark(){$('ngcol').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==NG.col));$('ngtc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==NG.tc))}
+$('ngcol').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.col=b.dataset.c;ngMark()});
+$('ngtc').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.tc=b.dataset.t;ngMark()});
+$('ngx').onclick=$('ngno').onclick=ngClose;$('ngw').onclick=e=>{if(e.target.id=='ngw')ngClose()};
+$('nggo').onclick=()=>{ls.set('ot-ngcol',NG.col);const col=NG.col=='r'?(Math.random()<.5?'w':'b'):NG.col;CK.tc=NG.tc;ls.set('ot-tc',CK.tc);ngClose();if(NG.cb)NG.cb(col,NG.col)};
+function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
 /* ================= Zen-Modus ================= */
 const ZEN={on:false,host:null};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
@@ -1843,7 +1865,7 @@ function curCard(c,ctx){
 }
 function bindCur(el,c,ctx){
  el.querySelectorAll('[data-pick]').forEach(pk=>pk.onclick=()=>openPicker(ctx));
- const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);if(ctx=='spiel'){setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else setView('spiel')});
+ const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>newBotGame(c);
  const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})};
  const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
 }
@@ -2319,7 +2341,7 @@ $('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add
 $('cohint').onclick=async()=>{const c=coach();if(!game||game.turn()!=side||CO.used>=c.hints)return;CO.used++;coSay(`${c.n} überlegt …`,'think');coUi();const f=game.fen(),e=await evalPos(f,500);if(!game||game.fen()!=f)return;
  if(e&&e.best){CO.arrows=[['b',e.best]];coSay(coPick(c.hi).replace('{best}',de(uciSan(new Chess(f),e.best))),'')}else coSay('Mir fällt gerade nichts ein.','');draw()};
 
-$('newgame').onclick=()=>guard(()=>{reqId++;thinking=false;setMode('play',true)});
+$('newgame').onclick=()=>{if(view=='spiel'&&chosen()){newBotGame(curChar());return}guard(()=>{reqId++;thinking=false;setMode('play',true)})};
 
 /* ---------- Tippen aufs Brett ---------- */
 function tap(n,B){
