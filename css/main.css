@@ -13,3 +13,23 @@
 	border: 0;
 	display: block;
 }
+/* Zen-Modus: Schachtrainer legt sich über die ganze Nextcloud-Seite (auch auf dem iPhone, wo es kein echtes Vollbild gibt) */
+#schachtrainer-app.st-zen {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	height: 100vh;
+	height: 100dvh;
+	border-radius: 0;
+	background: var(--color-main-background, #fff);
+}
+body.st-zen-body #header,
+body.st-zen-body header#header,
+body.st-zen-body .app-navigation-toggle {
+	display: none !important;
+}
+body.st-zen-body #content,
+body.st-zen-body #content-vue {
+	margin: 0 !important;
+	z-index: 100000 !important;
+}

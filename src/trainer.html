@@ -423,12 +423,24 @@ body .hint,body .tgh small,body .oline,body .mthint{font-size:12.5px}
 body .vnav .vlbl{font-size:13px;font-variant-numeric:tabular-nums}
 body .tacrate{font-size:12.5px}
 .tthd{margin-top:10px;background:var(--surf);border-radius:12px;padding:0 12px}.tthd summary{list-style:none;display:flex;gap:8px;align-items:center;padding:11px 0;cursor:pointer;font-size:14px;color:var(--mute)}.tthd summary::-webkit-details-marker{display:none}.tthd summary b{color:var(--ink);font-weight:600;flex:1}.tthd summary span{color:var(--acc);font-size:13px}.tthd[open] summary span{visibility:hidden}.tthd .chips{padding-bottom:12px}
-</style></head><body><main>
+/* ===== Zen-Modus: nur Brett, Zugleiste, Kommentar ===== */
+.zenx,.zenmore{display:none}
+body.zenon{overflow:hidden}
+body.zenon .zhost{position:fixed;inset:0;z-index:250;background:var(--bg);overflow:auto;margin:0;max-width:none;padding:calc(max(8px,env(safe-area-inset-top)) + 42px) 12px 28px}
+body.zenon .zhost>*{max-width:560px;margin-left:auto;margin-right:auto}
+body.zenon .zhost .bbox,body.zenon .zhost .zbbox{width:min(100%,calc(100dvh - 250px))!important;max-width:100%!important}
+body.zenon .zhost :is(.otop,.zeval,#legend,#glegend,.ztop,#trace){display:none!important}
+body.zenon:not(.zenbtns) .zhost :is(#preprow,#playrow,#colrow,#drillrow,#corow,.zbtns,#msg,#stat,#trace,.tacrate){display:none!important}
+body.zenon .zenx{display:flex;position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:260;height:32px;min-width:32px;padding:0 10px;border:0;border-radius:16px;background:var(--surf2);color:var(--mute);align-items:center;justify-content:center;font-size:13px;cursor:pointer;gap:6px}
+body.zenon .zenx.sure{background:var(--acc);color:#fff}
+body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:6px 10px}
+.zzen{display:flex;align-items:center;gap:8px}.zzen input{width:16px;height:16px;accent-color:var(--acc)}
+</style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
   <div class="seg" id="sw"><button data-v="trainer" id="swtr">👵 Trainer</button><button data-v="lernen" data-i18n="tab.learn">Lernen</button><button data-v="ueben" data-i18n="tab.practice">Üben</button><button data-v="spielen" data-i18n="tab.play">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
-<div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
+<div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
 <div id="gwrap" class="gwrap">
@@ -798,6 +810,7 @@ function draw(){
  try{coUi()}catch(e){}
  if(mode=='play'&&game&&(PG.over||game.game_over()))$('cohint').classList.add('hide');
  try{navUi()}catch(e){}
+ try{zenDone()}catch(e){}
  renderMoves();chap();pop();overlay();$('pgn').value=pgn();
 }
 function renderMoves(){/* Zugliste steckt im Lernkapitel */}
@@ -1556,7 +1569,7 @@ function tacStep(){const h=TC.vh;
   x=T(m.c==TC.me?(i-1>=TC.v0&&TC.state=='show'?'tac.st.sol':'tac.st.me'):'tac.st.opp',{m:sm});
   x+=/#/.test(m.san)?' · '+T('tac.st.mate'):/\+/.test(m.san)?' · '+T('tac.st.check'):/x/.test(m.san)?' · '+T('tac.st.cap'):'';
   if(i>=N)x+='<br>'+TC.msg}
- const html=`<div class="tstep"><div class="tsnav"><button type="button" data-sv="0" aria-label="${esc(T('tac.st.first'))}"${i?'':' disabled'}>⏮</button><button type="button" data-sv="-" aria-label="${esc(T('tac.st.prev'))}"${i?'':' disabled'}>◀</button><span title="${esc(T('tac.st.pos',{i,n:N}))}">${i} / ${N}</span><button type="button" data-sv="+" aria-label="${esc(T('tac.st.next'))}"${i<N?'':' disabled'}>▶</button><button type="button" class="tsplay" data-sv="p" aria-label="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}" title="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}">${TC.playing?'⏸':'▶▶'}</button></div>`+
+ const html=`<div class="tstep"><div class="tsnav"><button type="button" data-sv="0" aria-label="${esc(T('tac.st.first'))}"${i?'':' disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button type="button" data-sv="-" aria-label="${esc(T('tac.st.prev'))}"${i?'':' disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span title="${esc(T('tac.st.pos',{i,n:N}))}">${i} / ${N}</span><button type="button" data-sv="+" aria-label="${esc(T('tac.st.next'))}"${i<N?'':' disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="tsplay" data-sv="p" aria-label="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}" title="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}">${TC.playing?'Pause':'Abspielen'}</button></div>`+
   `<div class="tsl">`+h.map((m,k)=>`<button type="button" data-sk="${k+1}" class="${k+1==i?'on':''}${m.c==TC.me?'':' op'}">${esc(num(k)+' '+de(m.san))}</button>`).join('')+`</div></div>`;
  const bind=el=>{el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.sv;if(v=='p'){if(TC.playing){tacStop();draw()}else tacPlay();return}tacStop();tacView(v=='0'?0:v=='-'?TC.vi-1:TC.vi+1)});
   el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=e=>{e.stopPropagation();tacStop();tacView(+b.dataset.sk)})};
@@ -1629,6 +1642,23 @@ function mtCard(){const d=MT.d;if(!d)return;
  $('otext').innerHTML=`<p style="margin:0">${t}</p>`;
  extRow(MT.sure?T('mt.resign.q'):T('mt.resign'),T('mt.copy'));$('prepa').disabled=d.status!='active';$('prepb').disabled=false}
 
+/* ================= Zen-Modus ================= */
+const ZEN={on:false,host:null};
+function zenAllowed(){return ls.get('ot-zen','1')!='0'}
+function zenHost(){const z=$('zen');if(z&&!z.classList.contains('hide')&&z.offsetParent)return z;return document.querySelector('.bwrap')}
+function zenParent(on){try{const a=window.parent&&window.parent!==window&&window.parent.document.getElementById('schachtrainer-app');if(a){a.classList.toggle('st-zen',on);window.parent.document.body.classList.toggle('st-zen-body',on)}}catch(e){}}
+function zenOn(){if(ZEN.on||!zenAllowed())return;const h=zenHost();if(!h)return;ZEN.on=true;ZEN.host=h;h.classList.add('zhost');
+ let m=h.querySelector(':scope>.zenmore');if(!m){m=document.createElement('button');m.type='button';m.className='zenmore';h.appendChild(m);m.onclick=()=>{document.body.classList.toggle('zenbtns');zenMore()}}
+ document.body.classList.add('zenon');document.body.classList.remove('zenbtns');zenMore();zenParent(true);$('zmenu').classList.add('hide');window.scrollTo(0,0);zenDone()}
+function zenOff(){if(!ZEN.on)return;ZEN.on=false;document.body.classList.remove('zenon','zenbtns');if(ZEN.host)ZEN.host.classList.remove('zhost');ZEN.host=null;zenParent(false);const x=$('zenx');x.classList.remove('sure');x.textContent='✕';draw()}
+function zenMore(){if(!ZEN.host)return;const m=ZEN.host.querySelector(':scope>.zenmore');if(m)m.textContent=document.body.classList.contains('zenbtns')?T('zen.less'):T('zen.more')}
+function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_over()||PG.over))||(mode=='tactic'&&(TC.state=='solved'||TC.state=='show'))||(mode=='endg'&&EG.state&&/done|won|lost|end/.test(EG.state))||(mode=='match'&&MT.d&&MT.d.status!='active');
+ if(fin&&!document.body.classList.contains('zenbtns')){document.body.classList.add('zenbtns');zenMore()}}
+(()=>{const sig=b=>[...b.querySelectorAll('.pc')].map(p=>p.parentNode.dataset.s+p.className).join('|');
+ ['board','zboard'].forEach(id=>{const b=$(id);if(!b)return;b.addEventListener('click',()=>{if(ZEN.on||!zenAllowed())return;const s0=sig(b);[120,400,900].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)});
+ const x=$('zenx');x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent=T('zen.exit');clearTimeout(ZEN.t);ZEN.t=setTimeout(()=>{x.classList.remove('sure');x.textContent='✕'},3000);return}zenOff()};
+ const c=$('zzenon');c.checked=zenAllowed();c.onchange=()=>{ls.set('ot-zen',c.checked?'1':'0');if(!c.checked)zenOff()};
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ZEN.on&&!Z.open)zenOff()});})();
 /* ================= Lernen → Endspiele ================= */
 const ENDG=[
  {id:'kqk',t:'Dame gegen König',fen:'8/8/8/4k3/8/8/8/4K2Q w - - 0 1',goal:'mate',lim:20,tx:'Drück den König mit der Dame an den Rand – halte dabei Springerabstand. Dann holt dein König auf, und die Dame setzt matt. Vorsicht: Lass dem König immer ein Feld, sonst ist es Patt.'},
@@ -2952,7 +2982,8 @@ $('col').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.
 const curRep=()=>view=='man'?'custom':String(Math.max(0,REP.findIndex(r=>r.line===line)));
 $('rep').onchange=()=>{const v=$('rep').value;$('rep').value=curRep();guard(()=>{$('rep').value=v;if(v=='custom'){setView('man');pickOpen(true);return}ls.set('ot-rep',v);if(view!='auto'){setView('auto');return}const r=REP[+v];W=r.w;line=r.line;side=r.side;info();setMode(mode,true)})};
 $('pickedit').onclick=()=>pickOpen(true);
-function setView(v){
+function setView(v){try{zenOff()}catch(e){}return setView0(v)}
+function setView0(v){
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(tab=='lernen')ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);if(tab=='ueben')ls.set('ot-usub',v);
  const gm=v=='game',sp=v=='spiel',tv=v=='coach';$('tview').classList.toggle('hide',!tv);

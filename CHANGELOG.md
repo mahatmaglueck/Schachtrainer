@@ -2,6 +2,9 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
+- **Zen-Modus:** Sobald ein Zug auf dem Brett gemacht wird, blendet sich alles außer Brett, Zugleiste und Kommentar aus –
+  auch die Nextcloud-Leiste (kein versehentliches Antippen von Kontakten & Co.). Knöpfe über „··· Tipp & mehr“,
+  am Ende einer Übung oder Partie automatisch. Beenden mit ✕ (zweimal tippen) oder Esc. Abschaltbar in ⚙.
 - **Neues Erscheinungsbild:** eigenes Brett in gedeckten Farben mit Figurensatz „cburnett“ als Grafik statt Schriftzeichen;
   Flächen statt Rahmen (Karten, Sprechblasen, Knöpfe, Chips); Gold nur noch für den Hauptknopf; Trainer und Gegner
   am farbigen Punkt erkennbar; feine Linien-Symbole statt Emojis in Knöpfen; klare Schriftstufen.
