@@ -446,6 +446,7 @@ body.zenon:not(.zenbtns) .zhost :is(#preprow,#playrow,#colrow,#drillrow,#corow,.
 body.zenon .zenx{display:flex;position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:260;height:32px;min-width:32px;padding:0 10px;border:0;border-radius:16px;background:var(--surf2);color:var(--mute);align-items:center;justify-content:center;font-size:13px;cursor:pointer;gap:6px}
 body.zenon .zenx.sure{background:var(--acc);color:#fff}
 body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:6px 10px}
+.ck{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-left:6px;padding:2px 7px;border-radius:7px;background:var(--surf2)}.ck.run{color:var(--ink);background:color-mix(in srgb,var(--acc) 25%,var(--surf2))}.ck.low{color:var(--bad)}.tch{margin-left:4px}#colrow{flex-wrap:wrap}
 .zzen{display:flex;align-items:center;gap:8px}.zzen input{width:16px;height:16px;accent-color:var(--acc)}
 </style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
@@ -529,7 +530,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button class="pri" id="prepb">Spielen ab hier</button></div>
-  <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div></div>
+  <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div class="row hide" id="playrow"><button class="btn hide" id="cohint">Tipp</button><button class="btn" id="undo">Zurücknehmen</button><button class="btn hide" id="pdraw">½ Remis anbieten</button><button class="btn hide" id="presign">Aufgeben</button><button class="btn" id="newgame">Neue Partie</button><button class="btn hide" id="playchat" aria-label="Mit dem Trainer über die Partie sprechen">Trainer fragen</button><button class="btn pri" id="playan">Analysieren</button></div>
@@ -2690,11 +2691,12 @@ function draw(){
  $('undo').disabled=thinking||!game||game.history().length==0||PG.over||(coachOn()&&(CO.busy||CO.wait));$('newgame').disabled=thinking;{const sp=view=='spiel',over=!!(game&&(game.game_over()||PG.over));$('playrow').classList.toggle('p4',sp);
   [['undo',!over],['pdraw',sp&&!over],['presign',sp&&!over],['newgame',!sp||over],['playchat',sp&&over],['playan',!sp||over]].forEach(([id,on])=>$(id).classList.toggle('hide',!on));
   $('pdraw').disabled=$('presign').disabled=thinking||!game||game.history().length<2;
-  if(sp&&game){const h=game.history().length;$('colrow').classList.toggle('hide',h>(side=='b'?1:0)||over)}}
+  if(sp&&game){const h=game.history().length;$('colrow').classList.toggle('hide',h>(side=='b'?1:0)||over)}document.querySelectorAll('.tch').forEach(x=>x.classList.toggle('hide',!sp))}
  try{coUi()}catch(e){}
  if(mode=='play'&&game&&(PG.over||game.game_over()))$('cohint').classList.add('hide');
  try{navUi()}catch(e){}
  try{zenDone()}catch(e){}
+ try{ckSync()}catch(e){}
  renderMoves();chap();pop();overlay();$('pgn').value=pgn();
 }
 function renderMoves(){/* Zugliste steckt im Lernkapitel */}
@@ -2773,13 +2775,13 @@ function pop(){
   if(!chosen()){$('otitle').textContent='Spielen';$('oprogtx').textContent='';$('otrack').innerHTML='';$('onum').textContent='';$('olabel').textContent='Gegner wählen';$('oside').textContent='';$('otext').innerHTML='Tipp auf „Gegner wählen“ – dann geht es los.';return}
   $('otitle').textContent=`${c.e} Gegen ${c.n} (≈ ${c.elo})`;$('oprogtx').textContent='';$('otrack').innerHTML='';
   const over=game&&(game.game_over()||PG.over),myT=game&&!over&&game.turn()==side&&!thinking;
-  const stl=over?`<span class="obst">${esc(PG.over?(PG.over.why=='resign'?'Partie aufgegeben':'Remis vereinbart'):game.in_checkmate()?(game.turn()==side?'Matt – verloren':'Matt – gewonnen'):'Remis')}</span>`:thinking?`<span class="obst">${esc(c.n)} überlegt …</span>`:myT?'<span class="obst me">● Du bist am Zug</span>':game&&!over&&game.turn()!=side?`<span class="obst">${esc(c.n)} ist am Zug</span>`:'';
+  const stl=over?`<span class="obst">${esc(PG.over?(PG.over.why=='resign'?'Partie aufgegeben':PG.over.why=='time'?(PG.over.res==(side=='w'?'1-0':'0-1')?'Zeit – gewonnen':'Zeit abgelaufen – verloren'):'Remis vereinbart'):game.in_checkmate()?(game.turn()==side?'Matt – verloren':'Matt – gewonnen'):'Remis')}</span>`:thinking?`<span class="obst">${esc(c.n)} überlegt …</span>`:myT?'<span class="obst me">● Du bist am Zug</span>':game&&!over&&game.turn()!=side?`<span class="obst">${esc(c.n)} ist am Zug</span>`:'';
   let num='',lb,sd='',tx;
   const ob=t=>!t&&!stl?'':`<div class="obub"><span class="obav">${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
-  lb=`Du spielst ${side=='w'?'Weiß':'Schwarz'}`;sd=h.length?'Zug '+Math.ceil(h.length/2):'';
+  lb=`Du spielst ${side=='w'?'Weiß':'Schwarz'}`;sd=h.length?'Zug '+Math.ceil(h.length/2):'';const ckh=ckHtml();
   if(!h.length){tx=ob(SP.say?esc(SP.say):'')}
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}
-  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;return}
+  $('onum').textContent=num;$('olabel').textContent=lb;if(ckh)$('oside').innerHTML=ckh;else $('oside').textContent=sd;$('otext').innerHTML=tx;return}
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
  else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
@@ -2806,7 +2808,7 @@ async function playDraw(){if(!game||PG.over||thinking)return;const h=game.histor
  draw()}
 /* ---------- Modi ---------- */
 function setMode(m,keepSide){
- PG.over=null;PG.drawAt=-99;
+ PG.over=null;PG.drawAt=-99;ckReset();
  mode=m;reqId++;thinking=false;busy=false;ply=0;sel=null;errs=0;hintSq=errSq=null;pendingPromo=null;msg('');$('trace').textContent='';$('promo').classList.add('hide');$('confirm').classList.add('hide');
  $('mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
  VW.k=null;
@@ -3526,6 +3528,24 @@ function mtCard(){const d=MT.d;if(!d)return;
  $('otext').innerHTML=`<p style="margin:0">${t}</p>`;
  extRow(MT.sure?T('mt.resign.q'):T('mt.resign'),T('mt.copy'));$('prepa').disabled=d.status!='active';$('prepb').disabled=false}
 
+/* ================= Schachuhr (Spielen gegen Bots) ================= */
+const CK={tc:ls.get('ot-tc','off'),t:{w:0,b:0},inc:0,run:null,last:0,n:0,iv:null};
+function ckOn(){return view=='spiel'&&mode=='play'&&CK.tc!='off'&&!!game}
+function ckReset(){const [m,i]=CK.tc=='off'?[0,0]:CK.tc.split('+').map(Number);CK.t={w:m*60000,b:m*60000};CK.inc=i*1000;CK.run=null;CK.last=0;CK.n=0;clearInterval(CK.iv);CK.iv=null}
+function ckLeft(c){let t=CK.t[c];if(CK.run==c)t-=performance.now()-CK.last;return Math.max(0,t)}
+function ckFmt(ms){const s=Math.ceil(ms/1000);return s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:ms<10000?(ms/1000).toFixed(1):'0:'+String(s).padStart(2,'0')}
+function ckHtml(){if(!ckOn())return'';const c=curChar(),me=side,op=side=='w'?'b':'w',f=x=>`<span class="ck${CK.run==x?' run':''}${ckLeft(x)<20000?' low':''}" data-ck="${x}">${x==me?'Du':esc(c.n)} ${ckFmt(ckLeft(x))}</span>`;return f(me)+f(op)}
+function ckSync(){if(!ckOn()){if(CK.iv){clearInterval(CK.iv);CK.iv=null}return}
+ const over=game.game_over()||PG.over,n=game.history().length,now=performance.now();
+ if(n!=CK.n){if(CK.run){CK.t[CK.run]-=now-CK.last;CK.t[CK.run]+=CK.inc}CK.n=n;CK.run=n>0&&!over?game.turn():null;CK.last=now}
+ if(over&&CK.run){CK.t[CK.run]-=now-CK.last;CK.run=null}
+ if(CK.run&&!CK.iv)CK.iv=setInterval(ckTick,200);if(!CK.run&&CK.iv){clearInterval(CK.iv);CK.iv=null}}
+function ckTick(){if(!ckOn()||!CK.run){clearInterval(CK.iv);CK.iv=null;return}
+ const c=CK.run;if(ckLeft(c)<=0){CK.t[c]=0;CK.run=null;clearInterval(CK.iv);CK.iv=null;reqId++;thinking=false;
+  const ch=curChar();PG.over={res:c=='w'?'0-1':'1-0',why:'time'};if(c==side){SP.say=fillSay(pickOne(sayList(ch,'win')),ch,null);msg('Zeit abgelaufen – '+ch.n+' gewinnt.','bad')}else{SP.say='Oh nein, meine Zeit!';msg('Zeit abgelaufen – du gewinnst!','ok')}draw();try{setTimeout(coEnd,0)}catch(e){}return}
+ document.querySelectorAll('#oside [data-ck]').forEach(el=>{const x=el.dataset.ck,l=ckLeft(x);el.lastChild.textContent!==undefined;el.textContent=(x==side?'Du':curChar().n)+' '+ckFmt(l);el.classList.toggle('low',l<20000)})}
+(()=>{const t=$('tcs');const mark=()=>t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==CK.tc));mark();
+ t.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(game&&game.history().length>(side=='b'?1:0))return;CK.tc=b.dataset.t;ls.set('ot-tc',CK.tc);mark();ckReset();draw()})})();
 /* ================= Zen-Modus ================= */
 const ZEN={on:false,host:null};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
