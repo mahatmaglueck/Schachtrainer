@@ -157,7 +157,7 @@ function hjToast(t,xp){let el=$('hjtoast');if(!el){el=document.createElement('di
  clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('on'),9000)}
 
 /* ---------- Ansicht ---------- */
-function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span><img alt="" data-src="${HJ_IMG}${id}.jpg"></div>`}
+function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
 function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();await Promise.all([hjSync(),tvRatings().catch(()=>{})]);hjArm();if(view=='held')hjRender();hjBoard()}
@@ -165,12 +165,12 @@ function hjRender(){
  const el=$('hview');if(!el)return;
  if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open));return}
  const xp=HJ.s.xp||0,lv=hjLvl(),pr=Math.round((xp%HJ_LVL)/HJ_LVL*100),a=hjActive(),ini=hjName().trim().slice(0,1).toUpperCase();
- let h=`<div class="hjhead"><span class="hjav">${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||'Lehrling aus Bauernhain')} · Stufe ${lv}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} EP · noch ${HJ_LVL-xp%HJ_LVL} bis Stufe ${lv+1}</small></div></div>`;
- if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav">${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(a.task.say)}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">Weiter: ${esc(a.t)}</button></div></div></div>`}
+ let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||'Lehrling aus Bauernhain')} · Stufe ${lv}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} EP · noch ${HJ_LVL-xp%HJ_LVL} bis Stufe ${lv+1}</small></div></div>`;
+ if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(a.task.say)}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">Weiter: ${esc(a.t)}</button></div></div></div>`}
  h+=`<details class="hjfig"><summary>Die Figuren deiner Reise</summary><div class="hjscn"><img alt="Figurenblatt" data-src="${HJ_IMG}figuren.jpg"></div></details>`;
  h+='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
-  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(c.steps[0].k,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
+  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
  h+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)h+=`<p class="hint">Dein Rating ist hoch genug: Du kannst „${esc(sk.t)}“ überspringen. <button class="btn" data-hjskip="${sk.id}">Kapitel überspringen</button></p>`;
  h+=`<h3 class="hjh3">Die Helden der Familie</h3><div id="hjboard">${hjBoardHTML()}</div>`;
@@ -192,7 +192,7 @@ function hjRenderCh(el,c){
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};btn=`<button class="btn pri" data-hjduel="${s.k}">⚔️ Duell gegen ${esc(b.n||t.bot)}</button>`}
     else if(t.type=='count')btn=`<div class="hjpr"><i style="width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(t.goT)}</button>`;
     else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(t.btn)}</button>`;
-    h+=`<div class="cobub mini"><span class="coav">${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(t.say))}</p>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
+    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(t.say))}</p>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
  if(hjChDone(c)){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">Weiter: ${esc(n.t)} →</button>`:`<p class="hint">Fortsetzung folgt: Ben, Mira und Vera warten schon.</p>`}
  el.innerHTML=h;hjImgs(el);
@@ -216,3 +216,14 @@ function hjBoardHTML(){
  if(L.length<2)return'<p class="hint">Noch bist du allein unterwegs. Sobald jemand aus deiner Familie die Heldenreise startet, erscheint er hier.</p>';
  return'<ol class="hjrank">'+L.map((r,i)=>`<li class="${r.me?'me':''}"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||'Lehrling')} · Stufe ${1+Math.floor((r.xp||0)/HJ_LVL)} · ${HCH[Math.min(r.ch,HCH.length-1)]?esc(r.ch>=HCH.length?'Reise beendet':HCH[r.ch].t):''}</small></span><span class="hjrx">${r.xp} EP${r.stars?`<small>★ ${r.stars}</small>`:''}</span></li>`).join('')+'</ol>';
 }
+
+/* ---------- Porträts und Freischaltung über die Reise ---------- */
+const HJ_PORT=['held','gustav','erna','theo','fridolin','irina','lotte','ben','mira','kai','vera','turm'];
+const HJ_GATE={erna:'dorf2',theo:'dorf4',ben:'dorf4',kai:'dorf4',fridolin:'gew2',mira:'gew2',irina:'hoe2',vera:'hoe2',turm:'hoe2'};
+const HJ_WHERE={dorf2:'Kapitel 1 · Aufbruch',dorf4:'nach Kapitel 1 · Aufbruch',gew2:'nach Kapitel 2 · Das Gewitter',hoe2:'nach Kapitel 3 · Die tiefste Höhle'};
+function hjGateOn(){return ls.get('ot-hjlock','1')!='0'}
+function hjLocked(id){try{if(!hjGateOn())return false;const k=HJ_GATE[id];return!!k&&!HJ.s.done[k]}catch(e){return false}}
+function hjLockTx(id){return'🔒 Begegnest du in der Heldenreise – '+(HJ_WHERE[HJ_GATE[id]]||'später')}
+function hjAv(id){if(id=='schatten')return` data-av style="background-image:url(${HJ_IMG}p-held.jpg);filter:grayscale(1) brightness(.4) contrast(1.2)"`;return HJ_PORT.includes(id)?` data-av style="background-image:url(${HJ_IMG}p-${id}.jpg)"`:''}
+{const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){}}}}
+[['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o){(o.start=o.start||[]).unshift(t)}}catch(e){}});

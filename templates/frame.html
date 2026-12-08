@@ -477,6 +477,10 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .hjsct{display:flex;width:100%;align-items:center;gap:6px;border:0;background:none;padding:10px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.hjsct b{flex:1}.hjsct span:last-child{color:var(--mute)}
 .hjp{font-family:Georgia,"Iowan Old Style",serif;font-size:16.5px;line-height:1.6;margin:0 0 12px}.hjsc.cur .hjp:first-of-type::first-letter{font-size:2.6em;float:left;line-height:.9;margin:4px 6px 0 0;color:var(--acc)}
 .hjout{font-style:italic;color:var(--mute)}
+[data-av]{background-size:cover!important;background-position:center 18%!important;background-repeat:no-repeat!important;color:transparent!important;text-shadow:none}
+.coc .ce[data-av]{display:block;width:56px;height:56px;border-radius:16px;font-size:0}
+.hjav[data-av]{font-size:0}
+.lockd{opacity:.55;cursor:default}.lockd [data-av]{filter:grayscale(1)}
 .hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}
 .hjscn{margin:4px 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
 .hjbtns{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hjbtns small{color:var(--mute);font-size:12px}
@@ -493,7 +497,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
   <div class="seg" id="sw"><button data-v="trainer" id="swtr">👵 Trainer</button><button data-v="held" data-i18n="tab.hero">Reise</button><button data-v="lernen" data-i18n="tab.learn">Lernen</button><button data-v="ueben" data-i18n="tab.practice">Üben</button><button data-v="spielen" data-i18n="tab.play">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button></div>
-<div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
+<div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span>Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
 <div id="gwrap" class="gwrap">
@@ -2827,7 +2831,7 @@ function pop(){
   const over=game&&(game.game_over()||PG.over),myT=game&&!over&&game.turn()==side&&!thinking;
   const stl=over?`<span class="obst">${esc(PG.over?(PG.over.why=='resign'?'Partie aufgegeben':PG.over.why=='time'?(PG.over.res==(side=='w'?'1-0':'0-1')?'Zeit – gewonnen':'Zeit abgelaufen – verloren'):'Remis vereinbart'):game.in_checkmate()?(game.turn()==side?'Matt – verloren':'Matt – gewonnen'):'Remis')}</span>`:thinking?`<span class="obst">${esc(c.n)} überlegt …</span>`:myT?'<span class="obst me">● Du bist am Zug</span>':game&&!over&&game.turn()!=side?`<span class="obst">${esc(c.n)} ist am Zug</span>`:'';
   let num='',lb,sd='',tx;
-  const ob=t=>!t&&!stl?'':`<div class="obub"><span class="obav">${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
+  const ob=t=>!t&&!stl?'':`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
   lb=`Du spielst ${side=='w'?'Weiß':'Schwarz'}`;sd=h.length?'Zug '+Math.ceil(h.length/2):'';const ckh=ckHtml();
   if(!h.length){tx=ob(SP.say?esc(SP.say):'')}
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}
@@ -2908,12 +2912,12 @@ function computer(){
 }
 /* ---------- Spiel gegen Charaktere ---------- */
 const CHARS=[
- {id:'lotte',e:'🐣',n:'Lotte',elo:600,d:'Anfängerin. Holt gern früh die Dame raus und übersieht hängende Figuren.',ow:['Italienisch','Wiener Partie'],ob:['Philidor','Skandinavisch','Englund-Gambit'],bl:.35,ms:150},
- {id:'ben',e:'🗡️',n:'Ben',elo:900,d:'Angreifer. Liebt Gambits und den schnellen Angriff auf den König.',ow:['Königsgambit','Schottisch','Italienisch'],ob:['Albin-Gegengambit','Benko-Gambit','From-Gambit','Skandinavisch'],bl:.2,ms:300},
- {id:'mira',e:'🛡️',n:'Mira',elo:1200,d:'Solide Verteidigerin. Tauscht gern ab und wartet auf deine Fehler.',ow:['London-System','Damengambit'],ob:['Französisch','Caro-Kann','Slawisch'],bl:.1,ms:600},
- {id:'kai',e:'⚡',n:'Kai',elo:1500,d:'Taktiker. Sucht scharfe Stellungen mit Chancen für beide Seiten.',ow:['Spanisch','Schottisch','Vierspringerspiel'],ob:['Sizilianisch','Königsindisch','Grünfeld'],bl:.04,ms:1000},
- {id:'vera',e:'♟️',n:'Vera',elo:1900,d:'Positionsspielerin. Sammelt kleine Vorteile und spielt sauber zu Ende.',ow:['Damengambit','Katalanisch','Englisch (1.c4)','Réti (1.Sf3)'],ob:['Nimzo-Indisch','Damenindisch','Caro-Kann','Russisch (Petrow)'],sf:6,ms:800},
- {id:'turm',e:'🏰',n:'Turmalin',elo:2400,d:'Meisterniveau. Spielt fast immer den stärksten Zug.',ow:['Spanisch','Katalanisch'],ob:['Sizilianisch','Nimzo-Indisch','Grünfeld'],sf:20,ms:1500},
+ {id:'lotte',e:'🐣',n:'Lotte',elo:600,d:'Das schnellste Mädchen von Bauernhain. Holt gern früh die Dame raus und übersieht hängende Figuren.',ow:['Italienisch','Wiener Partie'],ob:['Philidor','Skandinavisch','Englund-Gambit'],bl:.35,ms:150},
+ {id:'ben',e:'🗡️',n:'Ben',elo:900,d:'Der Ritter von der Gambit-Brücke. Liebt Gambits und den schnellen Angriff auf den König.',ow:['Königsgambit','Schottisch','Italienisch'],ob:['Albin-Gegengambit','Benko-Gambit','From-Gambit','Skandinavisch'],bl:.2,ms:300},
+ {id:'mira',e:'🛡️',n:'Mira',elo:1200,d:'Hüterin der geduldigen Festung. Tauscht gern ab und wartet auf deine Fehler.',ow:['London-System','Damengambit'],ob:['Französisch','Caro-Kann','Slawisch'],bl:.1,ms:600},
+ {id:'kai',e:'⚡',n:'Kai',elo:1500,d:'Der Blitz vom Donnerpass. Sucht scharfe Stellungen und schlägt in einem einzigen Moment zu.',ow:['Spanisch','Schottisch','Vierspringerspiel'],ob:['Sizilianisch','Königsindisch','Grünfeld'],bl:.04,ms:1000},
+ {id:'vera',e:'♟️',n:'Vera',elo:1900,d:'Die Wanderin auf dem langen Weg. Sammelt kleine Vorteile und spielt sauber zu Ende.',ow:['Damengambit','Katalanisch','Englisch (1.c4)','Réti (1.Sf3)'],ob:['Nimzo-Indisch','Damenindisch','Caro-Kann','Russisch (Petrow)'],sf:6,ms:800},
+ {id:'turm',e:'🏰',n:'Turmalin',elo:2400,d:'Der Meister im Turm hinter den Nebelbergen. Spielt fast immer den stärksten Zug.',ow:['Spanisch','Katalanisch'],ob:['Sizilianisch','Nimzo-Indisch','Grünfeld'],sf:20,ms:1500},
  {id:'schatten',e:'👤',n:'Dein Schatten',elo:1300,d:'Spielt wie du an deinem schlechtesten Tag.',ow:['Italienisch','Schottisch'],ob:['Sizilianisch','Französisch'],bl:.08,ms:700,hid:true}];
 const SP={c:ls.get('ot-char',''),say:'',said:{},bots:[],res:{},poll:null,site:'lichess'};
 /* Lösungsquote: grün = ohne Hilfe, gelb = mit Hilfe, rot = nicht gelöst (Durchschnitt) */
@@ -2927,8 +2931,8 @@ function botChar(b){const p=b.profile||{},fw=(p.fav_w||[]).map(x=>x[0]),fb=(p.fa
   d:p.desc||'',sub:p.elo?`${b.site=='lichess'?'Lichess':'Chess.com'}${p.speed?' '+p.speed:''} · ${p.games} Partien (${p.span||''})`:'',
   fav:[...fw.slice(0,2),...fb.slice(0,2)],ow:[],ob:[]}}
 const allOpp=()=>[...SP.bots.map(botChar).map(mergeChar),...customChars().map(mergeChar),...CHARS.map(mergeChar)];
-const chosen=()=>!!SP.c&&allOpp().some(c=>c.id==SP.c&&(!c.bot||c.status=='ready'));
-const curChar=()=>allOpp().find(c=>c.id==SP.c&&(!c.bot||c.status=='ready'))||mergeChar(CHARS[1]);
+const chosen=()=>!!SP.c&&allOpp().some(c=>c.id==SP.c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id));
+const curChar=()=>allOpp().find(c=>c.id==SP.c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id))||mergeChar(CHARS.find(c=>!hjLocked(c.id))||CHARS[0]);
 const oppLabel=c=>c.bot?`${c.n}-Bot (≈${c.elo})`:`${c.n} (≈${c.elo})`;
 async function loadBots(){
  if(!window.__SERVER||typeof api!='function')return;
@@ -3198,7 +3202,7 @@ function prepCard(){
  else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
  if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
   const here=h.length?`<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`:'';
-  tx=`<div class="cobub one" style="margin-left:0"><span class="coav">${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
+  tx=`<div class="cobub one" style="margin-left:0"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  bindGreet();
  $('otext').querySelectorAll('.pmv').forEach(b=>b.onclick=e=>{e.stopPropagation();prepPush(b.dataset.u)});
@@ -3741,8 +3745,9 @@ $('sotabs').querySelectorAll('button').forEach(b=>b.onclick=()=>oTab('spiel',b.d
 $('gotabs').querySelectorAll('button').forEach(b=>b.onclick=()=>oTab('gegner',b.dataset.t));
 $('newchar2').onclick=()=>openEditor(null);
 function oppRow(c,ctx,curId){
+ if(hjLocked(c.id))return `<div class="chr orow lockd"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}<small>${esc(hjLockTx(c.id))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',st=FAVS.has(c.id),res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,8);
- return `<div class="chr orow${c.id==curId?' on':''}${busy?' busy':''}" data-c="${c.id}" role="button" tabindex="0"><span class="oav">${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}`+
+ return `<div class="chr orow${c.id==curId?' on':''}${busy?' busy':''}" data-c="${c.id}" role="button" tabindex="0"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}`+
   (busy?`<small>${c.status=='error'?'⚠️ '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" style="margin-top:6px">Neu bauen</button></small>`:`<div class="bprog"><i style="width:${c.progress||0}%"></i></div>`}`
   :`<small>${esc(c.sub||c.d||'')}</small><small class="cfav">Mag: ${esc((c.fav&&c.fav.length?c.fav:[...(c.ow||[]),...(c.ob||[])]).slice(0,4).join(', ')||'–')}</small>`)+
   (res.length?`<span class="rres" title="Deine analysierten Partien gegen ${esc(c.n)}">${res.map(chkDot).join('')}</span>`:'')+
@@ -3779,7 +3784,7 @@ function renderOppList(ctx){
 function curCard(c,ctx){
  if(!c)return`<div class="ocur"><span class="oav big">?</span><div style="flex:1;min-width:0"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
  const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return `<div class="ocur sm"><span class="oav">${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
+ return `<div class="ocur sm"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
   (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-go="ueben">Vorbereiten</button></div>`
   :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">Erkunden</button></div>`);
@@ -3894,38 +3899,38 @@ $('playan').onclick=()=>{
 $('playchat').onclick=()=>coChat();
 /* ---------- Trainer beim Spielen ---------- */
 const COACHES=[
- {id:'gustav',rv:'Na, dann schauen wir mal, was ich so erkennen kann.',intro:'Also, {n} … soweit ich das erkennen kann:',qz:'Was macht {n} hier? Rat einfach mal.',rp:'Na los, du bist dran.',ask:'Frag ruhig, ich hör zu.',off:'Hm? Ich hör grad nix – die KI der Nextcloud schweigt.',prep:'Ich glaube, gegen {n} wurde hier das hier gespielt:',e:'🕶️',n:'Der blinde Gustav',lv:'Kreisklasse',d:'Sieht nur die ganz groben Patzer – und lobt fast alles.',crit:.45,pd:.15,pp:.9,best:false,hints:99,take:true,lob:95,krit:10,
+ {id:'gustav',rv:'Na, dann schauen wir mal, was ich so erkennen kann.',intro:'Also, {n} … soweit ich das erkennen kann:',qz:'Was macht {n} hier? Rat einfach mal.',rp:'Na los, du bist dran.',ask:'Frag ruhig, ich hör zu.',off:'Hm? Ich hör grad nix – die KI der Nextcloud schweigt.',prep:'Ich glaube, gegen {n} wurde hier das hier gespielt:',e:'🕶️',n:'Der blinde Gustav',lv:'Kreisklasse',d:'Der blinde Dorfmeister von Bauernhain. Hört nur die ganz groben Patzer – und lobt fast alles.',crit:.45,pd:.15,pp:.9,best:false,hints:99,take:true,lob:95,krit:10,
   q:'„Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!“',
   pr:['Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!','Bravo! So spielt ein echter Meister!','Wunderbar gezogen – glaube ich jedenfalls!','Oh, das gefällt mir! Weiter so!','Großartig! Da bekommt der Gegner aber Angst.','Sehr schön! Ich bin ganz begeistert.'],
   cr:['Hoppla – selbst ich sehe, dass da was schiefging!','Oh weh, das war wohl nichts. Sogar mir fällt das auf!','Huch! Da hängt doch etwas … das merke sogar ich.'],
   hi:['Ich glaube, ich würde {best} spielen. Ganz sicher bin ich mir aber nie.'],
   end:['Was für eine tolle Partie! Ich bin stolz auf dich.']},
- {id:'erna',rv:'Na Kind, lass uns mal schauen, wo du stehst.',intro:'Ich erzähl dir mal was über {n}, Kind.',qz:'Na Kind, was spielt {n} hier wohl? Tipp seinen Lieblingszug.',rp:'Jetzt du, mein Schatz.',ask:'Na, mein Schatz, was möchtest du wissen?',off:'Ach Kind, ich hör dich gerade nicht – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} hast du hier schon mal gespielt, Kind:',e:'👵',n:'Oma Erna',lv:'Kreisliga',d:'Merkt, wenn eine Figur hängt. Lobt herzlich und oft.',crit:.3,pd:.1,pp:.7,best:false,hints:99,take:true,lob:75,krit:30,
+ {id:'erna',rv:'Na Kind, lass uns mal schauen, wo du stehst.',intro:'Ich erzähl dir mal was über {n}, Kind.',qz:'Na Kind, was spielt {n} hier wohl? Tipp seinen Lieblingszug.',rp:'Jetzt du, mein Schatz.',ask:'Na, mein Schatz, was möchtest du wissen?',off:'Ach Kind, ich hör dich gerade nicht – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} hast du hier schon mal gespielt, Kind:',e:'👵',n:'Oma Erna',lv:'Kreisliga',d:'Gustavs Schwester vom Dorfrand. Merkt, wenn eine Figur hängt, und lobt herzlich und oft.',crit:.3,pd:.1,pp:.7,best:false,hints:99,take:true,lob:75,krit:30,
   q:'„Ach Kind, dein Läufer steht ja ganz allein da.“',
   pr:['Fein gemacht, mein Schatz!','Das hast du schön gespielt, Kind.','Siehst du, so geht das! Ich bin stolz auf dich.','Sehr ordentlich – da hätte Opa auch gestaunt.','Gut so! Nimm dir ruhig noch einen Keks.'],
   cr:['Ach Kind, da steht jetzt etwas ganz allein und ungeschützt.','Oje, oje – das kostet dich was. Schau nochmal genau hin.','Na, na, na – das war nicht gut überlegt, mein Schatz.'],
   hi:['Probier doch mal {best}, Kind.'],
   end:['Schön hast du gespielt! Komm bald wieder vorbei.']},
- {id:'theo',rv:'Lass uns ehrlich draufschauen, wo du stehst.',intro:'Kurz zu {n}:',qz:'Was spielt {n} hier? Tippe seinen häufigsten Zug.',rp:'Dein Zug.',ask:'Was möchtest du wissen?',off:'Ich komme gerade nicht durch – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} wurde hier gespielt:',e:'🧑‍🏫',n:'Trainer Theo',lv:'Landesliga',d:'Findet echte Fehler, lobt gute Züge. Sachlich und ausgewogen.',crit:.2,pd:.05,pp:.45,best:false,hints:3,take:true,lob:50,krit:50,
+ {id:'theo',rv:'Lass uns ehrlich draufschauen, wo du stehst.',intro:'Kurz zu {n}:',qz:'Was spielt {n} hier? Tippe seinen häufigsten Zug.',rp:'Dein Zug.',ask:'Was möchtest du wissen?',off:'Ich komme gerade nicht durch – die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} wurde hier gespielt:',e:'🧑‍🏫',n:'Trainer Theo',lv:'Landesliga',d:'Der Coach aus der Hütte am Donnerpass. Findet echte Fehler, lobt gute Züge – sachlich und ausgewogen.',crit:.2,pd:.05,pp:.45,best:false,hints:3,take:true,lob:50,krit:50,
   q:'„Guter Zug. Aber achte auf die Fesselung auf der e-Linie.“',
   pr:['Guter Zug.','Sauber gespielt – genau so.','Richtig erkannt, das ist der Plan.','Stark. Du hast die Stellung verstanden.','Ja, das passt.'],
   cr:['Das war ein Fehler – dein Vorteil schrumpft deutlich.','Hier hast du etwas übersehen. Schau dir die Drohungen an.','Nicht gut. Der Gegner kann das ausnutzen.'],
   hi:['Schau dir {best} an.'],
   end:['Ordentliche Partie. Schau dir die Fehler in der Analyse an.']},
- {id:'fridolin',rv:'Eine nüchterne Bestandsaufnahme, bitte sehr.',intro:'Zu {n}, nüchtern betrachtet:',qz:'Nun – welchen Zug bevorzugt {n} hier? Präzise, bitte.',rp:'Ihr Zug. Bitte durchdacht.',ask:'Ja? Eine präzise Frage, bitte.',off:'Bedauerlich: Die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Bemängelt jede Ungenauigkeit. Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
+ {id:'fridolin',rv:'Eine nüchterne Bestandsaufnahme, bitte sehr.',intro:'Zu {n}, nüchtern betrachtet:',qz:'Nun – welchen Zug bevorzugt {n} hier? Präzise, bitte.',rp:'Ihr Zug. Bitte durchdacht.',ask:'Ja? Eine präzise Frage, bitte.',off:'Bedauerlich: Die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Der Prüfer aus der Bibliothek an der Höhle. Bemängelt jede Ungenauigkeit; Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
   q:'„Hm. Spielbar. Sf3 wäre allerdings präziser gewesen.“',
   pr:['Hm. Korrekt. Ausnahmsweise.','Akzeptabel. Aber ruh dich nicht darauf aus.','Das war der beste Zug. Ich hätte ihn schneller gefunden.','Na also. Geht doch.'],
   cr:['Hm. Spielbar, aber unpräzise.','Ungenau. Das geht besser.','Das kostet dich Vorteil. Unnötig.','Nein, nein, nein. Das war nicht der Zug.'],
   hi:['Na gut, ein Hinweis: {best}. Mehr gibt es nicht.'],
   end:['Viel Licht, mehr Schatten. Analysiere das gründlich.']},
- {id:'irina',rv:'Analyse deiner Leistung.',intro:'{n}. Kurzanalyse:',qz:'{n} am Zug. Sein Zug?',rp:'Zug.',ask:'Frage.',off:'Keine Verbindung zur KI. Später.',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Prüft jeden Zug auf einen Viertelbauern genau. Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
+ {id:'irina',rv:'Analyse deiner Leistung.',intro:'{n}. Kurzanalyse:',qz:'{n} am Zug. Sein Zug?',rp:'Zug.',ask:'Frage.',off:'Keine Verbindung zur KI. Später.',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Die Hüterin des Turms. Prüft jeden Zug auf einen Viertelbauern genau; Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
   q:'„Schwach. Erneut.“',
   pr:['… Respekt.','Gut.','Das war richtig.'],
   cr:['Schwach.','Ungenau.','Falsch.','Das spielt kein Großmeister.'],
   hi:[],
   end:['Du hast noch viel zu lernen. Morgen wieder.']}];
 const CO={chat:false,id:ls.get('ot-coach','erna'),on:ls.get('ot-coach-on','1')=='1',pre:null,busy:false,wait:false,used:0,arrows:[],stats:null,gen:0,last:null};
-const coach=()=>COACHES.find(c=>c.id==CO.id)||COACHES[1];
+const coach=()=>COACHES.find(c=>c.id==CO.id&&!hjLocked(c.id))||COACHES.find(c=>!hjLocked(c.id))||COACHES[0];
 const coachOn=()=>CO.on&&view=='spiel';
 const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
@@ -4201,7 +4206,7 @@ function tvRender(){
 }
 $('tvf').querySelectorAll('button').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
-function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav">${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p>${extra||''}</div></div>`}
+function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b><p class="clamp">${t}</p>${extra||''}</div></div>`}
 function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
@@ -4251,7 +4256,7 @@ function coEnd(){
  coSay(`${coPick(c.end)} Bilanz: ${s.blun} Patzer, ${s.mist} Fehler, ${s.inacc} Ungenauigkeiten, ${s.praise}× gelobt${acc!==null?` · Genauigkeit ${acc} %`:''}.`,'',[{t:'Analysieren',pri:true,f:()=>$('playan').click()}]);
 }
 function renderCoaches(){
- $('colist').innerHTML=COACHES.map(c=>`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce">${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>
+ $('colist').innerHTML=COACHES.map(c=>hjLocked(c.id)?`<div class="coc lockd"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(hjLockTx(c.id))}</span></div>`:`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>
   <span class="bars"><span>Lob</span><span class="bar l"><i style="width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i style="width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
  $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu()});
 }
@@ -5307,7 +5312,7 @@ function hjToast(t,xp){let el=$('hjtoast');if(!el){el=document.createElement('di
  clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('on'),9000)}
 
 /* ---------- Ansicht ---------- */
-function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span><img alt="" data-src="${HJ_IMG}${id}.jpg"></div>`}
+function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
 function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();await Promise.all([hjSync(),tvRatings().catch(()=>{})]);hjArm();if(view=='held')hjRender();hjBoard()}
@@ -5315,12 +5320,12 @@ function hjRender(){
  const el=$('hview');if(!el)return;
  if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open));return}
  const xp=HJ.s.xp||0,lv=hjLvl(),pr=Math.round((xp%HJ_LVL)/HJ_LVL*100),a=hjActive(),ini=hjName().trim().slice(0,1).toUpperCase();
- let h=`<div class="hjhead"><span class="hjav">${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||'Lehrling aus Bauernhain')} · Stufe ${lv}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} EP · noch ${HJ_LVL-xp%HJ_LVL} bis Stufe ${lv+1}</small></div></div>`;
- if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav">${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(a.task.say)}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">Weiter: ${esc(a.t)}</button></div></div></div>`}
+ let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||'Lehrling aus Bauernhain')} · Stufe ${lv}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} EP · noch ${HJ_LVL-xp%HJ_LVL} bis Stufe ${lv+1}</small></div></div>`;
+ if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(a.task.say)}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">Weiter: ${esc(a.t)}</button></div></div></div>`}
  h+=`<details class="hjfig"><summary>Die Figuren deiner Reise</summary><div class="hjscn"><img alt="Figurenblatt" data-src="${HJ_IMG}figuren.jpg"></div></details>`;
  h+='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
-  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(c.steps[0].k,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
+  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
  h+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)h+=`<p class="hint">Dein Rating ist hoch genug: Du kannst „${esc(sk.t)}“ überspringen. <button class="btn" data-hjskip="${sk.id}">Kapitel überspringen</button></p>`;
  h+=`<h3 class="hjh3">Die Helden der Familie</h3><div id="hjboard">${hjBoardHTML()}</div>`;
@@ -5342,7 +5347,7 @@ function hjRenderCh(el,c){
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};btn=`<button class="btn pri" data-hjduel="${s.k}">⚔️ Duell gegen ${esc(b.n||t.bot)}</button>`}
     else if(t.type=='count')btn=`<div class="hjpr"><i style="width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(t.goT)}</button>`;
     else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(t.btn)}</button>`;
-    h+=`<div class="cobub mini"><span class="coav">${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(t.say))}</p>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
+    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(t.say))}</p>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
  if(hjChDone(c)){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">Weiter: ${esc(n.t)} →</button>`:`<p class="hint">Fortsetzung folgt: Ben, Mira und Vera warten schon.</p>`}
  el.innerHTML=h;hjImgs(el);
@@ -5366,6 +5371,17 @@ function hjBoardHTML(){
  if(L.length<2)return'<p class="hint">Noch bist du allein unterwegs. Sobald jemand aus deiner Familie die Heldenreise startet, erscheint er hier.</p>';
  return'<ol class="hjrank">'+L.map((r,i)=>`<li class="${r.me?'me':''}"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||'Lehrling')} · Stufe ${1+Math.floor((r.xp||0)/HJ_LVL)} · ${HCH[Math.min(r.ch,HCH.length-1)]?esc(r.ch>=HCH.length?'Reise beendet':HCH[r.ch].t):''}</small></span><span class="hjrx">${r.xp} EP${r.stars?`<small>★ ${r.stars}</small>`:''}</span></li>`).join('')+'</ol>';
 }
+
+/* ---------- Porträts und Freischaltung über die Reise ---------- */
+const HJ_PORT=['held','gustav','erna','theo','fridolin','irina','lotte','ben','mira','kai','vera','turm'];
+const HJ_GATE={erna:'dorf2',theo:'dorf4',ben:'dorf4',kai:'dorf4',fridolin:'gew2',mira:'gew2',irina:'hoe2',vera:'hoe2',turm:'hoe2'};
+const HJ_WHERE={dorf2:'Kapitel 1 · Aufbruch',dorf4:'nach Kapitel 1 · Aufbruch',gew2:'nach Kapitel 2 · Das Gewitter',hoe2:'nach Kapitel 3 · Die tiefste Höhle'};
+function hjGateOn(){return ls.get('ot-hjlock','1')!='0'}
+function hjLocked(id){try{if(!hjGateOn())return false;const k=HJ_GATE[id];return!!k&&!HJ.s.done[k]}catch(e){return false}}
+function hjLockTx(id){return'🔒 Begegnest du in der Heldenreise – '+(HJ_WHERE[HJ_GATE[id]]||'später')}
+function hjAv(id){if(id=='schatten')return` data-av style="background-image:url(${HJ_IMG}p-held.jpg);filter:grayscale(1) brightness(.4) contrast(1.2)"`;return HJ_PORT.includes(id)?` data-av style="background-image:url(${HJ_IMG}p-${id}.jpg)"`:''}
+{const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){}}}}
+[['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o){(o.start=o.start||[]).unshift(t)}}catch(e){}});
 
 function setView(v){try{zenOff()}catch(e){}return setView0(v)}
 function setView0(v){
