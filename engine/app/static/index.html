@@ -466,6 +466,8 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .hjsct{display:flex;width:100%;align-items:center;gap:6px;border:0;background:none;padding:10px 0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.hjsct b{flex:1}.hjsct span:last-child{color:var(--mute)}
 .hjp{font-family:Georgia,"Iowan Old Style",serif;font-size:16.5px;line-height:1.6;margin:0 0 12px}.hjsc.cur .hjp:first-of-type::first-letter{font-size:2.6em;float:left;line-height:.9;margin:4px 6px 0 0;color:var(--acc)}
 .hjout{font-style:italic;color:var(--mute)}
+.hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}
+.hjscn{margin:4px 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
 .hjbtns{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hjbtns small{color:var(--mute);font-size:12px}
 .hjnext{width:100%;margin-top:6px;padding:12px}
 .hjh3{font-size:17px;margin:22px 0 6px}
@@ -5295,7 +5297,7 @@ function hjToast(t,xp){let el=$('hjtoast');if(!el){el=document.createElement('di
 
 /* ---------- Ansicht ---------- */
 function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span><img alt="" data-src="${HJ_IMG}${id}.jpg"></div>`}
-function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>i.remove();i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
+function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();await Promise.all([hjSync(),tvRatings().catch(()=>{})]);hjArm();if(view=='held')hjRender();hjBoard()}
 function hjRender(){
@@ -5304,9 +5306,10 @@ function hjRender(){
  const xp=HJ.s.xp||0,lv=hjLvl(),pr=Math.round((xp%HJ_LVL)/HJ_LVL*100),a=hjActive(),ini=hjName().trim().slice(0,1).toUpperCase();
  let h=`<div class="hjhead"><span class="hjav">${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||'Lehrling aus Bauernhain')} · Stufe ${lv}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} EP · noch ${HJ_LVL-xp%HJ_LVL} bis Stufe ${lv+1}</small></div></div>`;
  if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav">${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(a.task.say)}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">Weiter: ${esc(a.t)}</button></div></div></div>`}
+ h+=`<details class="hjfig"><summary>Die Figuren deiner Reise</summary><div class="hjscn"><img alt="Figurenblatt" data-src="${HJ_IMG}figuren.jpg"></div></details>`;
  h+='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
-  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(c.id,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
+  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(c.steps[0].k,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
  h+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)h+=`<p class="hint">Dein Rating ist hoch genug: Du kannst „${esc(sk.t)}“ überspringen. <button class="btn" data-hjskip="${sk.id}">Kapitel überspringen</button></p>`;
  h+=`<h3 class="hjh3">Die Helden der Familie</h3><div id="hjboard">${hjBoardHTML()}</div>`;
@@ -5318,11 +5321,11 @@ function hjRender(){
 }
 function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
- const a=hjActive();let h=`<button class="btn hjback" id="hjback">← Zur Karte</button>${hjImg(c.id,c.ico,c.g,'big')}<p class="hjact">${c.act} · Kapitel ${HCH.indexOf(c)+1}</p><h2 class="hjtitle">${esc(c.t)}</h2>`;
+ const a=hjActive();let h=`<button class="btn hjback" id="hjback">← Zur Karte</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${c.act} · Kapitel ${HCH.indexOf(c)+1}</p><h2 class="hjtitle">${esc(c.t)}</h2>`;
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(s.t)}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(s.t)}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
-  if(show){h+=s.story.map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
+  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=s.story.map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
    if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?s.outLose:s.out;if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`}
    if(cur){const t=s.task,pr=hjProg(s);let btn='';
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};btn=`<button class="btn pri" data-hjduel="${s.k}">⚔️ Duell gegen ${esc(b.n||t.bot)}</button>`}
