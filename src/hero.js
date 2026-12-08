@@ -317,7 +317,7 @@ function hjDuel(s,rev){
  const c=allOpp().find(x=>x.id==s.task.bot)||CHARS.find(x=>x.id==s.task.bot);if(!c)return;
  const prev=CK.tc;CK.tc=s.task.tc||'off';
  ngOpen({title:`${rev?HJT('rev'):HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
-  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev};hjSave();SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})});
+  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})});
  CK.tc=prev;
 }
 function hjEnd(){
@@ -401,7 +401,7 @@ function hjRenderCh(el,c){
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
  el.querySelectorAll('[data-hjrd]').forEach(b=>b.onclick=()=>{const s=hjStep(b.dataset.hjrd);hjDone(s,10);if(s.task.go=='friends'){goTab('spielen');setTimeout(()=>{try{oTab('spiel','friends')}catch(e){}},200)}else hjRender()});
- el.querySelectorAll('[data-hjgo]').forEach(b=>b.onclick=()=>hjGo(b.dataset.hjgo));
+ el.querySelectorAll('[data-hjgo]').forEach(b=>b.onclick=()=>{hjUseMentor(hjActive());hjGo(b.dataset.hjgo)});
 }
 function hjGo(g){
  if(g=='open'){ls.set('ot-lsub','open');goTab('lernen');return}
@@ -428,6 +428,9 @@ function hjLocked(id){try{if(!hjGateOn())return false;const k=HJ_GATE[id];return
 function hjLockTx(id){try{const s=hjStep(HJ_GATE[id]),c=HCH.find(x=>x.id==s.ch),i=HCH.indexOf(c)+1,last=c.steps[c.steps.length-1]===s,nm=`${HJT('chapter')} ${i} · ${HL(c,'t')}`;return HJT('lockedby',{w:last?HJT('after',{c:nm}):nm})}catch(e){return HJT('lockedby',{w:HJT('later')})}}
 /* Porträt nur zeigen, wenn es geladen werden kann – sonst bleibt das Emoji */
 HJ_PORT.forEach(id=>{const i=new Image();i.onload=()=>document.documentElement.classList.add('av-'+id);i.src=HJ_IMG+'p-'+id+'.jpg'});
+function hjAvEl(el,id){const p=id=='schatten'?'held':id;if(el&&HJ_PORT.includes(p)){el.dataset.av=p;el.style.backgroundImage=`url(${HJ_IMG}p-${p}.jpg)`;el.style.filter=id=='schatten'?'grayscale(1) brightness(.4) contrast(1.2)':''}else if(el){delete el.dataset.av;el.style.backgroundImage='';el.style.filter=''}}
+/* Mentor der aktuellen Szene berät auch im Training und im Duell */
+function hjUseMentor(s){try{if(!s||!s.m||hjLocked(s.m))return;CO.id=s.m;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');coMenu();coUi()}catch(e){}}
 function hjAv(id){const p=id=='schatten'?'held':id;if(!HJ_PORT.includes(p))return'';return` data-av="${p}" style="background-image:url(${HJ_IMG}p-${p}.jpg)${id=='schatten'?';filter:grayscale(1) brightness(.4) contrast(1.2)':''}"`}
 {const st=document.createElement('style');st.textContent=HJ_PORT.map(id=>`html:not(.av-${id}) [data-av="${id}"]{background-image:none!important;color:inherit!important;font-size:revert!important}`).join('');document.head.appendChild(st)}
 {const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){}}}}

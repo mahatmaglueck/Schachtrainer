@@ -473,6 +473,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 [data-av]{background-size:cover!important;background-position:center 18%!important;background-repeat:no-repeat!important;color:transparent!important;text-shadow:none}
 .coc .ce[data-av]{display:block;width:56px;height:56px;border-radius:16px;font-size:0}
 .hjav[data-av]{font-size:0}
+.tabav{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-4px;line-height:18px;text-align:center;font-size:14px}.tabav[data-av]{font-size:0}
 .lockd{opacity:.6;cursor:default}.lockd [data-av]{filter:grayscale(1);position:relative}.lockd [data-av]::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#fff;background:#0007;border-radius:inherit;text-shadow:0 1px 3px #000}
 .hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:13px;padding:4px 0}
 .hjscn{margin:4px 0 12px;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1791,6 +1792,9 @@ function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_o
  if(fin&&!document.body.classList.contains('zenbtns')){document.body.classList.add('zenbtns');zenMore()}}
 (()=>{const sig=b=>[...b.querySelectorAll('.pc')].map(p=>p.parentNode.dataset.s+p.className).join('|');
  ['board','zboard'].forEach(id=>{const b=$(id);if(!b)return;b.addEventListener('click',()=>{if(ZEN.on||!zenAllowed())return;const s0=sig(b);[120,400,900].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)});
+ /* Lernen: Züge werden mit der Zugleiste gezeigt – auch das ist „ein Zug auf dem Brett“ */
+ {const n=$('nav');if(n)n.addEventListener('click',e=>{if(ZEN.on||!zenAllowed()||mode!='learn'||!e.target.closest('button'))return;const b=$('board'),s0=sig(b);[120,400].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)}
+ document.addEventListener('keydown',e=>{if(ZEN.on||!zenAllowed()||mode!='learn'||!/Arrow(Right|Left)/.test(e.key))return;const b=$('board'),s0=sig(b);setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},200)});
  const x=$('zenx');x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent=T('zen.exit');clearTimeout(ZEN.t);ZEN.t=setTimeout(()=>{x.classList.remove('sure');x.textContent='✕'},3000);return}zenOff()};
  const c=$('zzenon');c.checked=zenAllowed();c.onchange=()=>{ls.set('ot-zen',c.checked?'1':'0');if(!c.checked)zenOff()};
  document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ZEN.on&&!Z.open)zenOff()});})();
@@ -2058,7 +2062,7 @@ const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
 function coSay(t,kind,btns,o){
  o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&(view=='spiel'||view=='gegner'))||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
- const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
+ const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
  $('coqline').textContent=o.q?'Du: '+o.q:'';$('coqline').classList.toggle('hide',!o.q);$('coask').classList.toggle('hide',!o.ask||!SAMPLE);CO.chat=!!o.force;
  $('cobtns').innerHTML=(btns||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-cb="${i}">${esc(b.t)}</button>`).join('');
  $('cobtns').querySelectorAll('[data-cb]').forEach(x=>x.onclick=()=>btns[+x.dataset.cb].f());
@@ -2068,7 +2072,7 @@ function coUi(){
  const on=coachOn(),c=coach(),my=game&&!game.game_over()&&game.turn()==side&&!thinking&&!CO.busy;
  const prepV=view=='gegner'&&mode=='prep',r=coPlace();
  r.classList.toggle('hide',!(prepV||view=='spiel'&&mode=='play'));
- $('coon').checked=CO.on;$('colbl').textContent=CO.on?`Trainer: ${c.e} ${c.n}`:'Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
+ $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
  $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').textContent='Tipp'+left;$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
  if(on&&!c.take)$('undo').disabled=true;
@@ -2371,7 +2375,7 @@ function coPrepHTML(c0,rest,tail){
  if(!CO.on)return`Gegen ${esc(c0.n)} wurde hier gespielt${rest}`+tail;
  const c=coach();return`<p class="pmoves">${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p>`;
 }
-function coMenu(){{const t=document.getElementById('swtr');if(t)t.textContent=coach().e+' '+T('tab.trainer')}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
+function coMenu(){{const t=document.getElementById('swtr');if(t){let a='';try{a=hjAv(coach().id)}catch(x){}t.innerHTML=`<span class="tabav"${a}>${coach().e}</span> `;t.appendChild(document.createTextNode(T('tab.trainer')))}}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
  try{hjEnd()}catch(e){}
  if(!coachOn()||!CO.stats)return;const s=CO.stats,c=coach(),acc=s.acc.length?Math.round(s.acc.reduce((x,y)=>x+y,0)/s.acc.length):null;
