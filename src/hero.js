@@ -1,111 +1,276 @@
 /* ================= Heldenreise ================= */
 const HJ_IMG=(window.__NC&&window.__NC.img)||'img/hero/';
-const HJ={s:null,me:null,open:null,board:null,read:null};
+const HJ={s:null,me:null,open:null,board:null,read:null,det:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
-const HJ_LVL=400;
-function hjDef(){return{v:1,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:0,line:0},base:{},res:{},duel:null,pub:true,skip:{}}}
-try{HJ.s=Object.assign(hjDef(),JSON.parse(ls.get('ot-hero','null'))||{})}catch(e){HJ.s=hjDef()}
-HJ.s.cnt=Object.assign({tac:0,own:0,end:0,line:0},HJ.s.cnt||{});
+const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
+const HJ_DE=()=>LANG=='de';
+const HL=(o,f)=>HJ_DE()?o[f]:(o[f+'_en']!=null?o[f+'_en']:o[f]);
+/* Oberflächentexte der Reise: Deutsch, sonst Englisch */
+const HJT_={
+ de:{hero:'Held',appr:'Lehrling aus Bauernhain',lvl:'Stufe',xp:'EP',tonext:'noch {n} bis Stufe {l}',next:'Weiter: {t}',figs:'Die Figuren deiner Reise',
+  chapter:'Kapitel',done:'geschafft',skipped:'übersprungen',here:'du bist hier',open:'offen',locked:'noch verschlossen',
+  canskip:'Dein Rating ist hoch genug: Du kannst „{t}“ überspringen.',skip:'Kapitel überspringen',board:'Die Helden der Cloud',pub:'Meine Reise in der Rangliste zeigen',
+  back:'← Zur Karte',duel:'⚔️ Duell gegen {n}',nextch:'Weiter: {t} →',fin:'Die Reise ist geschafft. Eine neue, schwerere Reise wartet.',
+  trained:'{t}: Training geschafft!',win:'Sieg gegen {n}!',faced:'Du hast dich dem Meister gestellt.',played:'Partie gespielt – die Reise beginnt.',
+  drawm:'Remis – fast! Versuch es noch einmal.',lost:'Verloren – aber jeder Meister hat mal verloren.',toj:'Zur Reise',close:'Schließen',
+  duelto:'Zum Duell',tc:'Bedenkzeit {t} – vom Mentor festgelegt.',notc:'Ohne Uhr.',rlonly:'Die Rangliste gibt es in der Nextcloud-App.',load:'Lade …',
+  alone:'Noch bist du allein unterwegs. Sobald jemand aus deiner Cloud die Heldenreise startet, erscheint er hier.',appr2:'Lehrling',finished:'Reise beendet',
+  goal:'Tagesziel',goalx:'heute {n}/{g}',streak:'🔥 {n} Tag',streaks:'🔥 {n} Tage',goaldone:'Tagesziel geschafft!',streakmsg:'Serie: {n} Tage',
+  req:'{m} rät: erst {l} – sonst gibt es höchstens zwei Sterne.',reqok:'Werte erfüllt.',requnk:'Deine Werte sind noch unbekannt – analysierte Partien machen sie sichtbar.',
+  rev:'Revanche!',revtx:'{n} hat geübt und fordert dich heraus.',revgo:'Revanche annehmen',revwin:'Revanche gewonnen!',
+  ngp:'Neue Reise beginnen ✦{n}',ngpq:'Die alten Gegner sind stärker geworden. Deine Erfahrung und dein Titel bleiben, die Kapitel beginnen von vorn.',ngpgo:'Neue Reise starten',ngpx:'Abbrechen',ngptag:'Reise ✦{n}',
+  now:'Gerade',last:'Zuletzt aktiv',today:'heute',yday:'gestern',daysago:'vor {n} Tagen',stats:'Puzzles {t} · eigene Fehler {o} · Endspiele {e} · Eröffnungen {l}',
+  lockedby:'🔒 Begegnest du in der Heldenreise – {w}',after:'nach {c}',later:'später'},
+ en:{hero:'Hero',appr:'Apprentice from Pawnhollow',lvl:'Level',xp:'XP',tonext:'{n} to level {l}',next:'Next: {t}',figs:'The characters of your journey',
+  chapter:'Chapter',done:'completed',skipped:'skipped',here:'you are here',open:'open',locked:'still locked',
+  canskip:'Your rating is high enough: you may skip “{t}”.',skip:'Skip chapter',board:'Heroes of the cloud',pub:'Show my journey on the leaderboard',
+  back:'← Back to the map',duel:'⚔️ Duel {n}',nextch:'Next: {t} →',fin:'The journey is complete. A new, harder journey awaits.',
+  trained:'{t}: training complete!',win:'Victory over {n}!',faced:'You faced the master.',played:'Game played – the journey begins.',
+  drawm:'A draw – so close! Try again.',lost:'Lost – but every master has lost before.',toj:'To the journey',close:'Close',
+  duelto:'Start duel',tc:'Time control {t} – set by your mentor.',notc:'No clock.',rlonly:'The leaderboard is available in the Nextcloud app.',load:'Loading …',
+  alone:'You are travelling alone so far. As soon as someone in your cloud starts the journey, they appear here.',appr2:'Apprentice',finished:'Journey complete',
+  goal:'Daily goal',goalx:'today {n}/{g}',streak:'🔥 {n} day',streaks:'🔥 {n} days',goaldone:'Daily goal reached!',streakmsg:'Streak: {n} days',
+  req:'{m} advises: first {l} – otherwise you can earn at most two stars.',reqok:'Requirements met.',requnk:'Your ratings are still unknown – analysed games make them visible.',
+  rev:'Rematch!',revtx:'{n} has been practising and challenges you.',revgo:'Accept the rematch',revwin:'Rematch won!',
+  ngp:'Begin a new journey ✦{n}',ngpq:'Your old opponents have grown stronger. Your experience and title stay; the chapters start over.',ngpgo:'Start new journey',ngpx:'Cancel',ngptag:'Journey ✦{n}',
+  now:'Now',last:'Last active',today:'today',yday:'yesterday',daysago:'{n} days ago',stats:'Puzzles {t} · own mistakes {o} · endgames {e} · openings {l}',
+  lockedby:'🔒 You meet them on the hero’s journey – {w}',after:'after {c}',later:'later'}};
+function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
+function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:0,line:0},base:{},res:{},duel:null,pub:true,skip:{},ngp:0,rev:{},day:{d:'',n:0},streak:{n:0,last:''}}}
+function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
+try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
 let hjSaveT=0;
-function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0)}catch(e){}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
+function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
-  if(h&&typeof h=='object'&&(h.xp||0)>(HJ.s.xp||0)){HJ.s=Object.assign(hjDef(),h);HJ.s.cnt=Object.assign({tac:0,own:0,end:0,line:0},h.cnt||{});ls.set('ot-hero',JSON.stringify(HJ.s))}
-  else if((HJ.s.xp||0)>((h&&h.xp)||0))hjSave()}catch(e){}
+  const sx=s=>(s.ngp||0)*1e7+(s.xp||0);
+  if(h&&typeof h=='object'&&sx(h)>sx(HJ.s)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s))}
+  else if(sx(HJ.s)>(h?sx(h):-1))hjSave()}catch(e){}
 }
-const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||'Held';
+const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||HJT('hero');
 const hjNm=t=>String(t).replace(/\{n\}/g,esc(hjName()));
 const hjLvl=()=>1+Math.floor((HJ.s.xp||0)/HJ_LVL);
 const hjMentor=id=>COACHES.find(c=>c.id==id)||COACHES[0];
+const hjToday=(o)=>{const d=new Date(Date.now()-(o||0)*HJ_DAY);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
 /* ---------- Die Geschichte ---------- */
 const HCH=[
- {id:'dorf',act:'Akt I',t:'Aufbruch',ico:'🏡',boss:'lotte',g:['#e9c98f','#9c6b3f'],steps:[
-  {k:'dorf1',t:'Die gewohnte Welt',m:'gustav',story:[
+ {id:'dorf',act:'Akt I',act_en:'Act I',t:'Aufbruch',t_en:'Departure',ico:'🏡',boss:'lotte',g:['#e9c98f','#9c6b3f'],steps:[
+  {k:'dorf1',t:'Die gewohnte Welt',t_en:'The ordinary world',m:'gustav',story:[
    'In Bauernhain gehen die Uhren langsamer. Abends, wenn die Laternen angehen, klappern im Wirtshaus „Zum Schwarzen Springer“ die Figuren auf den Holztischen. Man spielt hier, wie man Suppe isst: schnell, laut und ohne viel nachzudenken.',
    'Auch {n} sitzt fast jeden Abend hier. Heute wartet Lotte am Fenstertisch – das schnellste Mädchen im Dorf, berühmt dafür, ihre Dame schon im dritten Zug auf Reisen zu schicken.',
    '„Na, {n}? Eine Runde?“ Sie stellt die Figuren auf, noch bevor du geantwortet hast. „Ich bin heute unschlagbar!“'],
-   task:{type:'duel',bot:'lotte',need:'play',tc:'off',say:'Spiel einfach drauflos. Ich hör zu – das Ergebnis ist heute egal.'},
-   out:'Die Figuren fallen um, die Partie ist vorbei. Aber in der Ecke des Wirtshauses hat jemand ganz genau zugehört …'},
-  {k:'dorf2',t:'Der Ruf',m:'gustav',story:[
+   story_en:[
+   'In Pawnhollow the clocks tick slower. In the evening, when the lanterns are lit, pieces clatter on the wooden tables of the “Black Knight” inn. People here play the way they eat soup: fast, loud and without much thought.',
+   '{n} sits here almost every evening too. Tonight Lotte is waiting at the window table – the fastest girl in the village, famous for sending her queen on a trip by move three.',
+   '“Well, {n}? One game?” She sets up the pieces before you have even answered. “I’m unbeatable today!”'],
+   task:{type:'duel',bot:'lotte',need:'play',tc:'off',say:'Spiel einfach drauflos. Ich hör zu – das Ergebnis ist heute egal.',say_en:'Just play. I’m listening – the result doesn’t matter today.'},
+   out:'Die Figuren fallen um, die Partie ist vorbei. Aber in der Ecke des Wirtshauses hat jemand ganz genau zugehört …',
+   out_en:'The pieces topple, the game is over. But in a corner of the inn someone was listening very closely …'},
+  {k:'dorf2',t:'Der Ruf',t_en:'The call',m:'gustav',story:[
    'Der blinde Gustav sitzt seit vierzig Jahren am selben Tisch, die runde dunkle Brille auf der Nase. Er sieht kein Brett – und hört trotzdem jeden Zug.',
    '„Dieser eine Zug vorhin“, sagt er leise. „Der war kein Zufall. Du hast etwas gesehen, das die anderen hier nicht sehen.“',
    'Dann erzählt er von Turmalin. Hinter den Nebelbergen steht ein Turm aus schwarzem Stein, und ganz oben sitzt ein Meister, den noch niemand besiegt hat. Wer es bis zu ihm schafft, sagt man, versteht das Spiel wie kein anderer.',
    '{n} lacht. Der Turm? Gegen einen Meister? Man hat ja nicht einmal Lotte sicher im Griff.',
    'Gustav lächelt nur. „Jeder Meister hat einmal verloren. Die meisten sogar sehr oft. Geh zu meiner Schwester am Dorfrand. Sie bringt dir bei, was ich nicht mehr kann.“'],
-   task:{type:'read',btn:'Ich mache mich auf den Weg',say:'Ich war zu alt, als ich vom Turm hörte. Du nicht.'}},
-  {k:'dorf3',t:'Die Mentorin',m:'erna',story:[
+   story_en:[
+   'Blind Gustav has sat at the same table for forty years, round dark glasses on his nose. He cannot see a board – and still hears every move.',
+   '“That one move earlier,” he says quietly. “That was no accident. You saw something the others here don’t see.”',
+   'Then he tells of Turmalin. Beyond the Misty Mountains stands a tower of black stone, and at the very top sits a master nobody has ever beaten. Whoever reaches him, they say, understands the game like no one else.',
+   '{n} laughs. The tower? Against a master? You can’t even beat Lotte for sure.',
+   'Gustav just smiles. “Every master has lost. Most of them very often. Go to my sister at the edge of the village. She will teach you what I no longer can.”'],
+   task:{type:'read',btn:'Ich mache mich auf den Weg',btn_en:'I’m on my way',say:'Ich war zu alt, als ich vom Turm hörte. Du nicht.',say_en:'I was too old when I heard of the tower. You are not.'}},
+  {k:'dorf3',t:'Die Mentorin',t_en:'The mentor',m:'erna',story:[
    'Das letzte Haus von Bauernhain riecht nach Apfelkuchen. Oma Erna öffnet die Tür, bevor du klopfen kannst. „Gustav hat dich angekündigt, Kind. Setz dich.“',
    'Auf dem Küchentisch steht ein Brett mit abgegriffenen Holzfiguren. Erna tippt dreimal darauf: „Drei Regeln. Erstens: Hol deine Figuren raus, bevor du angreifst. Zweitens: Bring deinen König in Sicherheit. Drittens –“ sie hebt den Zeigefinger – „lass nie, niemals eine Figur hängen.“',
    '„Das klingt einfach“, sagst du. „Ist es auch“, sagt Erna. „Darum vergessen es alle.“'],
-   task:{type:'count',m:'line',n:3,go:'open',goT:'Zu den Eröffnungen',say:'Spiel drei Eröffnungen unter „Lernen“ bis zum Ende durch, mein Schatz. Dann sitzen die Regeln.'},
-   out:'Erna nickt zufrieden und schiebt dir ein Stück Kuchen hin. „Jetzt bist du bereit für eine Revanche.“'},
-  {k:'dorf4',t:'Die Schwelle',m:'erna',story:[
+   story_en:[
+   'The last house in Pawnhollow smells of apple pie. Granny Erna opens the door before you can knock. “Gustav told me you’d come, child. Sit down.”',
+   'On the kitchen table stands a board with worn wooden pieces. Erna taps it three times: “Three rules. First: bring out your pieces before you attack. Second: get your king to safety. Third –” she raises a finger – “never, ever leave a piece hanging.”',
+   '“That sounds easy,” you say. “It is,” says Erna. “That’s why everyone forgets it.”'],
+   task:{type:'count',m:'line',n:3,go:'open',goT:'Zu den Eröffnungen',goT_en:'To the openings',say:'Spiel drei Eröffnungen unter „Lernen“ bis zum Ende durch, mein Schatz. Dann sitzen die Regeln.',say_en:'Play three openings under “Learn” to the end, dear. Then the rules will stick.'},
+   out:'Erna nickt zufrieden und schiebt dir ein Stück Kuchen hin. „Jetzt bist du bereit für eine Revanche.“',
+   out_en:'Erna nods and slides a piece of pie towards you. “Now you’re ready for a rematch.”'},
+  {k:'dorf4',t:'Die Schwelle',t_en:'The threshold',m:'erna',story:[
    'Als du ins Wirtshaus zurückkommst, ist es still. Lotte sitzt wieder am Fenstertisch, die Arme verschränkt. Es hat sich herumgesprochen, dass du beim alten Gustav warst.',
    '„Du willst also zum Turm?“ Sie stellt die Figuren auf, diesmal langsamer. „Dann zeig mal, was Oma Erna dir beigebracht hat.“',
    'Das halbe Dorf drängt sich um den Tisch. Erste Regel, denkst du. Figuren raus.'],
-   task:{type:'duel',bot:'lotte',need:'win',tc:'off',say:'Denk an die drei Regeln, Kind. Und wenn sie früh die Dame rausholt: Freu dich.'},
-   reward:'Wanderer',
-   out:'Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand. „Okay. Du darfst gehen.“ Am nächsten Morgen schnürst du deinen Beutel. Hinter dir winken Gustav und Erna, vor dir liegen die Berge.'}
+   story_en:[
+   'When you return to the inn, it is quiet. Lotte sits at the window table again, arms crossed. Word has spread that you visited old Gustav.',
+   '“So you want to go to the tower?” She sets up the pieces, slower this time. “Then show me what Granny Erna taught you.”',
+   'Half the village crowds around the table. Rule one, you think. Pieces out.'],
+   task:{type:'duel',bot:'lotte',need:'win',tc:'off',say:'Denk an die drei Regeln, Kind. Und wenn sie früh die Dame rausholt: Freu dich.',say_en:'Remember the three rules, child. And if she brings her queen out early: be glad.'},
+   reward:'Wanderer',reward_en:'Wanderer',
+   out:'Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand. „Okay. Du darfst gehen.“ Am nächsten Morgen schnürst du deinen Beutel. Hinter dir winken Gustav und Erna, vor dir liegen die Berge.',
+   out_en:'Lotte stares at the board. Then she grins and offers her hand. “Okay. You may go.” The next morning you pack your bag. Behind you Gustav and Erna wave; ahead of you lie the mountains.'}
  ]},
- {id:'gewitter',act:'Akt II',t:'Das Gewitter',ico:'⚡',boss:'kai',g:['#7d8fb3','#2c3550'],steps:[
-  {k:'gew1',t:'Die Hütte am Pass',m:'theo',story:[
-   'Drei Tage wanderst du bergauf. Am Donnerpass steht eine Holzhütte, über der Tür hängt ein verwittertes Schild: „Schachverein Gipfelsturm“. Drinnen riecht es nach Kaffee und Kreide.',
-   'Trainer Theo steht vor einer Tafel voller Pfeile und Diagramme. Er mustert dich kurz. „Du willst über den Pass? Dann musst du an Kai vorbei.“',
+ {id:'bruecke',act:'Akt II',act_en:'Act II',t:'Die Gambit-Brücke',t_en:'The Gambit Bridge',ico:'🌉',boss:'ben',g:['#b9a27a','#5a3e2b'],steps:[
+  {k:'bru1',t:'Der Wächter der Brücke',t_en:'The keeper of the bridge',m:'erna',story:[
+   'Hinter dem Dorf führt der Weg durch einen Wald und endet abrupt an einer Schlucht. Eine alte Holzbrücke schwankt im Wind. Davor steht ein Junge mit struppigen blonden Haaren, roter Weste und einem Holzschwert über der Schulter.',
+   '„Halt!“, ruft er. „Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.“ Er grinst. „Bisher hat das keiner.“',
+   'In deinem Beutel knistert ein Zettel. Oma Erna hat ihn dir eingesteckt: „Wer stürmisch angreift, lässt hinten die Tür offen. Erst verteidigen, Kind. Dann zurückschlagen.“'],
+   story_en:[
+   'Beyond the village the path winds through a forest and ends abruptly at a gorge. An old wooden bridge sways in the wind. In front of it stands a boy with scruffy blond hair, a red waistcoat and a wooden sword over his shoulder.',
+   '“Halt!” he shouts. “I’m Ben, and this is my bridge. Whoever wants to cross must survive my attack.” He grins. “So far nobody has.”',
+   'A note rustles in your bag. Granny Erna slipped it in: “Whoever attacks wildly leaves the back door open. Defend first, child. Then strike back.”'],
+   task:{type:'count',m:'tac',n:4,go:'taktik',goT:'Zu den Taktik-Aufgaben',goT_en:'To the tactics puzzles',say:'Löse vier Taktik-Aufgaben, mein Schatz. Wer Drohungen sieht, fällt nicht von der Brücke.',say_en:'Solve four tactics puzzles, dear. Whoever sees the threats won’t fall off the bridge.'},
+   out:'Ben wirbelt sein Holzschwert herum. „Du hast geübt? Gut. Dann wird’s wenigstens spannend.“',
+   out_en:'Ben twirls his wooden sword. “You’ve been practising? Good. At least it’ll be exciting.”'},
+  {k:'bru2',t:'Sturm auf die Brücke',t_en:'Storming the bridge',m:'erna',story:[
+   'Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss. „Ich opfere, was ich will“, sagt er. „Bauern, Springer, egal. Hauptsache, dein König wackelt.“',
+   'Die Brücke schaukelt bei jedem seiner Züge ein wenig mehr. Erste Regel, denkst du: Figuren raus. Zweite Regel: König in Sicherheit.'],
+   story_en:[
+   'Ben sets a board right on the planks. Below you the river roars. “I sacrifice whatever I like,” he says. “Pawns, knights, whatever. As long as your king wobbles.”',
+   'The bridge sways a little more with each of his moves. Rule one, you think: pieces out. Rule two: king to safety.'],
+   task:{type:'duel',bot:'ben',need:'win',tc:'off',req:{safe:4},say:'Nimm seine Geschenke an, wenn sie nichts kosten – und dann mach die Tür zu.',say_en:'Accept his gifts if they cost nothing – and then shut the door.'},
+   reward:'Brückengänger',reward_en:'Bridge Crosser',
+   out:'Ben sitzt auf den Planken und lacht. „Du hast meinen Angriff einfach ausgehalten! Respekt.“ Er zeigt über die Schlucht. „Da drüben im Tal steht Miras Festung. Die ist das Gegenteil von mir. Viel Spaß – du wirst dich langweilen, bis du verlierst.“',
+   out_en:'Ben sits on the planks and laughs. “You just withstood my attack! Respect.” He points across the gorge. “Over there in the valley is Mira’s fortress. She’s my opposite. Have fun – you’ll be bored until you lose.”'}
+ ]},
+ {id:'festung',act:'Akt II',act_en:'Act II',t:'Die geduldige Festung',t_en:'The patient fortress',ico:'🛡️',boss:'mira',g:['#9aa3a8','#3c4448'],steps:[
+  {k:'fes1',t:'Der Coach im Tal',t_en:'The coach in the valley',m:'theo',story:[
+   'Im Tal liegt Nebel. Vor einer grauen Steinfestung sitzt ein Mann im senfgelben Pullover auf einem Klappstuhl, den Bleistift hinterm Ohr, ein Notizbuch auf den Knien. Trainer Theo.',
+   '„Du bist der Neue von der Brücke?“ Er blättert eine Seite um. „Mira tauscht alles ab, bis kaum noch etwas auf dem Brett steht. Dann wartet sie. Und irgendwann machst du einen Fehler, weil dir langweilig ist.“',
+   '„Wir trainieren das Ende der Partie“, sagt Theo. „Wenn nur noch Könige und Bauern übrig sind, entscheidet, wer genauer rechnet.“'],
+   story_en:[
+   'Fog lies in the valley. In front of a grey stone fortress a man in a mustard-yellow jumper sits on a folding chair, pencil behind his ear, notebook on his knees. Coach Theo.',
+   '“You’re the new one from the bridge?” He turns a page. “Mira trades everything off until hardly anything is left on the board. Then she waits. And sooner or later you make a mistake because you’re bored.”',
+   '“We’ll train the end of the game,” says Theo. “When only kings and pawns are left, whoever calculates more precisely wins.”'],
+   task:{type:'count',m:'end',n:2,go:'endspiel',goT:'Zu den Endspielen',goT_en:'To the endgames',say:'Zwei Endspiele, sauber zu Ende gespielt. Dann klopfen wir an.',say_en:'Two endgames, played cleanly to the end. Then we knock.'},
+   out:'Theo klappt sein Notizbuch zu. „Gut. Und denk dran: Langeweile ist ihre stärkste Figur.“',
+   out_en:'Theo closes his notebook. “Good. And remember: boredom is her strongest piece.”'},
+  {k:'fes2',t:'Vor dem Tor',t_en:'At the gate',m:'theo',story:[
+   'Das Tor öffnet sich knarrend. Mira steht dahinter, ein großer runder Holzschild an ihrem Arm, der braune Zopf über der Schulter. „Ich habe keine Eile“, sagt sie ruhig. „Du?“',
+   'Ihr spielt im Innenhof. Sie tauscht Springer gegen Springer, Läufer gegen Läufer. Der Nebel kriecht über die Mauern. Du atmest durch.'],
+   story_en:[
+   'The gate creaks open. Mira stands behind it, a big round wooden shield on her arm, her brown braid over her shoulder. “I’m in no hurry,” she says calmly. “Are you?”',
+   'You play in the courtyard. She trades knight for knight, bishop for bishop. The fog creeps over the walls. You take a breath.'],
+   task:{type:'duel',bot:'mira',need:'win',tc:'off',req:{end:4},say:'Nicht nervös werden. Jeder Tausch ist eine Frage: Wer steht danach besser?',say_en:'Don’t get nervous. Every trade is a question: who stands better afterwards?'},
+   reward:'Festungsknacker',reward_en:'Fortress Breaker',
+   out:'Mira senkt ihren Schild. „Du warst geduldiger als ich. Das passiert selten.“ Sie zeigt auf die Berge. „Theo geht mit dir zum Donnerpass. Dort wartet Kai. Und Kai ist alles, nur nicht geduldig.“',
+   out_en:'Mira lowers her shield. “You were more patient than me. That rarely happens.” She points to the mountains. “Theo will go with you to Thunder Pass. Kai is waiting there. And Kai is anything but patient.”'}
+ ]},
+ {id:'gewitter',act:'Akt II',act_en:'Act II',t:'Das Gewitter',t_en:'The storm',ico:'⚡',boss:'kai',g:['#7d8fb3','#2c3550'],steps:[
+  {k:'gew1',t:'Die Hütte am Pass',t_en:'The hut on the pass',m:'theo',story:[
+   'Drei Tage wandert ihr bergauf. Am Donnerpass steht eine Holzhütte, über der Tür ein verwittertes Schild: „Schachverein Gipfelsturm“. Drinnen riecht es nach Kaffee und Kreide.',
+   'Theo hängt eine Tafel voller Pfeile und Diagramme an die Wand. „Hier oben musst du an Kai vorbei.“',
    'Kai, erzählt Theo, ist der Blitz vom Donnerpass. Er gewinnt nicht durch Geduld. Er gewinnt in einem einzigen Moment – mit einer Gabel, einer Fesselung, einem Schlag, den du nicht kommen siehst.',
    '„Wir trainieren genau diesen Moment“, sagt Theo und dreht die Tafel um. „Bis du ihn siehst, bevor er kommt.“'],
-   task:{type:'count',m:'tac',n:5,go:'taktik',goT:'Zu den Taktik-Aufgaben',say:'Löse fünf Taktik-Aufgaben. Nicht raten – erst alle Schachs, Schläge und Drohungen prüfen.'},
-   out:'Theo klappt sein Notizbuch zu. „Gut. Morgen zieht ein Gewitter auf. Kai liebt Gewitter.“'},
-  {k:'gew2',t:'Der Blitz vom Donnerpass',m:'theo',story:[
+   story_en:[
+   'For three days you climb. On Thunder Pass stands a wooden hut with a weathered sign above the door: “Summit Storm Chess Club”. Inside it smells of coffee and chalk.',
+   'Theo hangs a board full of arrows and diagrams on the wall. “Up here you have to get past Kai.”',
+   'Kai, Theo explains, is the lightning of Thunder Pass. He doesn’t win through patience. He wins in a single moment – with a fork, a pin, a blow you never see coming.',
+   '“We’ll train exactly that moment,” says Theo, turning the board around. “Until you see it before it comes.”'],
+   task:{type:'count',m:'tac',n:6,go:'taktik',goT:'Zu den Taktik-Aufgaben',goT_en:'To the tactics puzzles',say:'Löse sechs Taktik-Aufgaben. Nicht raten – erst alle Schachs, Schläge und Drohungen prüfen.',say_en:'Solve six tactics puzzles. Don’t guess – check every check, capture and threat first.'},
+   out:'Theo klappt sein Notizbuch zu. „Gut. Morgen zieht ein Gewitter auf. Kai liebt Gewitter.“',
+   out_en:'Theo closes his notebook. “Good. Tomorrow a storm is coming. Kai loves storms.”'},
+  {k:'gew2',t:'Der Blitz vom Donnerpass',t_en:'The lightning of Thunder Pass',m:'theo',story:[
    'Der Himmel ist schwarz, als du die Passhöhe erreichst. Auf einem flachen Felsen steht ein Brett, daneben eine Schachuhr. Kai lehnt dagegen, den sturmgrauen Umhang um die Schultern.',
    '„Du bist also der aus dem Dorf.“ Ein Blitz zuckt über den Grat. „Zehn Minuten. Wer zuerst blinzelt, verliert.“',
    'Der Donner rollt. Kai drückt die Uhr.'],
-   task:{type:'duel',bot:'kai',need:'win',tc:'10+5',say:'Prüf bei jedem seiner Züge: Was droht er? Erst dann ziehst du.'},
-   reward:'Herausforderer',
-   out:'Als der Regen nachlässt, kippt Kai seinen König um. „Ich hab dich unterschätzt“, murmelt er. Dann zeigt er nach Westen. „Der Weg zum Turm führt durch die Höhle. Viel Glück. Du wirst es brauchen.“'}
+   story_en:[
+   'The sky is black when you reach the top of the pass. On a flat rock stands a board, next to it a chess clock. Kai leans against it, his storm-grey cloak around his shoulders.',
+   '“So you’re the one from the village.” Lightning flickers over the ridge. “Ten minutes. Whoever blinks first loses.”',
+   'Thunder rolls. Kai presses the clock.'],
+   task:{type:'duel',bot:'kai',need:'win',tc:'10+5',req:{tac:5},say:'Prüf bei jedem seiner Züge: Was droht er? Erst dann ziehst du.',say_en:'With each of his moves, check: what is he threatening? Only then do you move.'},
+   reward:'Herausforderer',reward_en:'Challenger',
+   out:'Als der Regen nachlässt, kippt Kai seinen König um. „Ich hab dich unterschätzt“, murmelt er. Dann zeigt er nach Westen. „Der Weg zum Turm führt durch die Höhle. Viel Glück. Du wirst es brauchen.“',
+   out_en:'As the rain eases, Kai tips over his king. “I underestimated you,” he mutters. Then he points west. “The way to the tower leads through the cave. Good luck. You’ll need it.”'}
  ]},
- {id:'hoehle',act:'Akt II',t:'Die tiefste Höhle',ico:'🕯️',boss:'schatten',g:['#5b5470','#1b1824'],steps:[
-  {k:'hoe1',t:'Der Prüfer',m:'fridolin',story:[
+ {id:'hoehle',act:'Akt II',act_en:'Act II',t:'Die tiefste Höhle',t_en:'The deepest cave',ico:'🕯️',boss:'schatten',g:['#5b5470','#1b1824'],steps:[
+  {k:'hoe1',t:'Der Prüfer',t_en:'The examiner',m:'fridolin',story:[
    'Am Fuß der Nebelberge steht eine alte Bibliothek. Zwischen den Regalen wartet ein hagerer Herr mit Monokel und dunkelgrüner Weste: der spitzfindige Fridolin.',
    '„Bemerkenswert“, sagt er, ohne aufzusehen. „Sie haben Kai geschlagen. Und dennoch verlieren Sie Partien. Nicht wegen Ihrer Gegner, sondern wegen jemandem, den Sie sehr gut kennen.“',
    'Er nimmt eine Laterne und führt dich durch eine Tür hinter dem letzten Regal. Eine Treppe, dann eine Höhle. An den Wänden schimmern Bretter – und auf jedem steht eine Stellung aus deinen eigenen Partien. Jede einzelne ein Fehler.',
    '„Ihre Fehler“, sagt Fridolin. „Bitte sehr. Korrigieren Sie sie.“'],
-   task:{type:'count',m:'own',n:5,go:'mist',goT:'Deine Fehler üben',say:'Fünf Stellungen aus Ihren eigenen Partien. Finden Sie den Zug, den Sie damals übersehen haben. Präzise, bitte.',hint:'Dafür braucht die App deine eigenen Partien: unter „Üben → Deine Partien“ importieren und analysieren.'},
-   out:'Die Bretter an den Wänden werden dunkel, eins nach dem anderen. Nur im hintersten Winkel der Höhle bewegt sich noch etwas.'},
-  {k:'hoe2',t:'Der Schatten',m:'fridolin',story:[
+   story_en:[
+   'At the foot of the Misty Mountains stands an old library. Among the shelves waits a gaunt gentleman with a monocle and a dark green waistcoat: pedantic Fridolin.',
+   '“Remarkable,” he says without looking up. “You beat Kai. And yet you lose games. Not because of your opponents, but because of someone you know very well.”',
+   'He takes a lantern and leads you through a door behind the last shelf. A staircase, then a cave. Boards shimmer on the walls – and each shows a position from your own games. Every single one a mistake.',
+   '“Your mistakes,” says Fridolin. “If you please. Correct them.”'],
+   task:{type:'count',m:'own',n:5,go:'mist',goT:'Deine Fehler üben',goT_en:'Practise your mistakes',say:'Fünf Stellungen aus Ihren eigenen Partien. Finden Sie den Zug, den Sie damals übersehen haben. Präzise, bitte.',say_en:'Five positions from your own games. Find the move you missed back then. Precisely, please.',hint:'Dafür braucht die App deine eigenen Partien: unter „Üben → Deine Partien“ importieren und analysieren.',hint_en:'This needs your own games: import and analyse them under “Practice → My games”.'},
+   out:'Die Bretter an den Wänden werden dunkel, eins nach dem anderen. Nur im hintersten Winkel der Höhle bewegt sich noch etwas.',
+   out_en:'The boards on the walls go dark, one after another. Only in the farthest corner of the cave does something still move.'},
+  {k:'hoe2',t:'Der Schatten',t_en:'The shadow',m:'fridolin',story:[
    'Aus dem Dunkel tritt eine Gestalt. Sie hat deine Größe, deinen Umhang, deinen Gang – nur ihr Gesicht ist aus Rauch, und die Augen leuchten weiß.',
    '„Dein Schatten“, sagt Fridolin leise. „Er spielt wie Sie an Ihrem schlechtesten Tag. Er kennt jede Figur, die Sie je haben hängen lassen.“',
    'Der Schatten setzt sich ans Brett. Er sagt nichts. Er wartet nur auf deinen Fehler.'],
-   task:{type:'duel',bot:'schatten',need:'win',tc:'10+5',say:'Er wartet auf Ihre alten Fehler. Machen Sie keinen davon. Das ist alles.'},
-   reward:'Höhlenbezwinger',
-   out:'Der Schatten zerfällt zu Rauch, und durch einen Spalt in der Decke fällt Mondlicht. Fridolin putzt sein Monokel. „Nun. Das war – akzeptabel.“ Aus seinem Mund ist das ein Orden.'}
+   story_en:[
+   'A figure steps out of the dark. It has your height, your cloak, your walk – only its face is made of smoke, and its eyes glow white.',
+   '“Your shadow,” Fridolin says softly. “It plays like you on your worst day. It knows every piece you have ever left hanging.”',
+   'The shadow sits down at the board. It says nothing. It only waits for your mistake.'],
+   task:{type:'duel',bot:'schatten',need:'win',tc:'10+5',say:'Er wartet auf Ihre alten Fehler. Machen Sie keinen davon. Das ist alles.',say_en:'It is waiting for your old mistakes. Make none of them. That is all.'},
+   reward:'Höhlenbezwinger',reward_en:'Cave Conqueror',
+   out:'Der Schatten zerfällt zu Rauch, und durch einen Spalt in der Decke fällt Mondlicht. Fridolin putzt sein Monokel. „Nun. Das war – akzeptabel.“ Aus seinem Mund ist das ein Orden.',
+   out_en:'The shadow dissolves into smoke, and moonlight falls through a crack in the ceiling. Fridolin polishes his monocle. “Well. That was – acceptable.” From him, that is a medal.'}
  ]},
- {id:'turm',act:'Akt III',t:'Der Turm',ico:'🏰',boss:'turm',g:['#3a4a6b','#0d1220'],steps:[
-  {k:'turm1',t:'Die eiserne Irina',m:'irina',story:[
+ {id:'weg',act:'Akt II',act_en:'Act II',t:'Der lange Weg',t_en:'The long road',ico:'🧭',boss:'vera',g:['#c8b27a','#5f6b3a'],steps:[
+  {k:'weg1',t:'Die Wanderin',t_en:'The wanderer',m:'fridolin',story:[
+   'Hinter der Höhle beginnt eine endlose Allee aus Pappeln. Ganz am Ende, winzig klein, siehst du zum ersten Mal den Turm.',
+   'Auf einem Meilenstein sitzt eine junge Frau mit dunklem Bob und olivgrüner Wanderjacke, eine Karte auf den Knien, einen Kompass an einer Kette. „Ich bin Vera“, sagt sie. „Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt.“',
+   'Fridolin, der dich bis hierher begleitet hat, räuspert sich. „Vera gewinnt nicht mit einem Schlag, sondern mit hundert kleinen Schritten. Kennen Sie Ihre Eröffnungen wirklich? Oder nur ungefähr?“'],
+   story_en:[
+   'Beyond the cave begins an endless avenue of poplars. At its very end, tiny in the distance, you see the tower for the first time.',
+   'On a milestone sits a young woman with a dark bob and an olive hiking jacket, a map on her knees, a compass on a chain. “I’m Vera,” she says. “I walk the road to the tower every day. I have never run.”',
+   'Fridolin, who has accompanied you this far, clears his throat. “Vera does not win with a single blow, but with a hundred small steps. Do you really know your openings? Or only roughly?”'],
+   task:{type:'count',m:'line',n:4,go:'open',goT:'Zu den Eröffnungen',goT_en:'To the openings',say:'Vier Eröffnungen, fehlerfrei bis zum Ende. Ungefähr genügt hier nicht.',say_en:'Four openings, flawless to the end. Roughly is not enough here.'},
+   out:'Vera faltet ihre Karte zusammen. „Gut vorbereitet. Dann lass uns ein Stück gemeinsam gehen.“',
+   out_en:'Vera folds her map. “Well prepared. Then let’s walk a while together.”'},
+  {k:'weg2',t:'Hundert kleine Schritte',t_en:'A hundred small steps',m:'fridolin',story:[
+   'Unter der letzten Pappel stellt Vera ein Brett auf einen Baumstumpf. Die Abendsonne wirft lange Schatten. „Ich spiele nicht auf Fallen“, sagt sie. „Ich spiele auf gute Felder. Am Ende hast du einfach keine mehr.“',
+   'Neben euch tickt ihre Uhr. Hinter ihr, so nah wie nie, ragt der schwarze Turm in den Himmel.'],
+   story_en:[
+   'Under the last poplar Vera sets a board on a tree stump. The evening sun casts long shadows. “I don’t play for traps,” she says. “I play for good squares. In the end you simply have none left.”',
+   'Her clock ticks beside you. Behind her, closer than ever, the black tower rises into the sky.'],
+   task:{type:'duel',bot:'vera',need:'win',tc:'10+5',req:{open:5,mid:5},say:'Machen Sie einen Plan. Und dann noch einen. Wer keinen Plan hat, gehört Vera.',say_en:'Make a plan. And then another. Whoever has no plan belongs to Vera.'},
+   reward:'Wegfinder',reward_en:'Pathfinder',
+   out:'Vera lächelt und legt dir ihren Kompass in die Hand. „Du brauchst ihn nicht mehr – aber nimm ihn trotzdem.“ Am Tor des Turms wartet schon jemand in einem dunkelblauen Mantel.',
+   out_en:'Vera smiles and places her compass in your hand. “You don’t need it any more – but take it anyway.” Someone in a dark blue coat is already waiting at the tower gate.'}
+ ]},
+ {id:'turm',act:'Akt III',act_en:'Act III',t:'Der Turm',t_en:'The tower',ico:'🏰',boss:'turm',g:['#3a4a6b','#0d1220'],steps:[
+  {k:'turm1',t:'Die eiserne Irina',t_en:'Iron Irina',m:'irina',story:[
    'Der Turm ist höher, als Gustav erzählt hat. Schwarzer Stein, kein Fenster auf den ersten hundert Metern. Vor dem Tor steht eine Frau im dunkelblauen Mantel, silberne Brosche am Kragen.',
    '„Irina“, sagt sie. Mehr nicht. Sie mustert dich lange. „Turmalin verliert nicht im Mittelspiel. Er verliert, wenn überhaupt, im Endspiel. Also lernst du Endspiele.“',
    'Sie dreht sich um und geht die Treppe hinauf. Du folgst ihr. Auf jedem Absatz steht ein Brett mit nur wenigen Figuren.'],
-   task:{type:'count',m:'end',n:2,go:'endspiel',goT:'Zu den Endspielen',say:'Zwei Endspiele. Sauber. Keine Ausreden.'},
-   out:'Irina sieht auf das letzte Brett. Für einen Moment glaubst du, sie lächelt. „Morgen“, sagt sie. „Schlaf.“'},
-  {k:'turm2',t:'Die entscheidende Prüfung',m:'irina',story:[
+   story_en:[
+   'The tower is taller than Gustav said. Black stone, no window for the first hundred metres. At the gate stands a woman in a dark blue coat, a silver brooch at her collar.',
+   '“Irina,” she says. Nothing more. She studies you for a long time. “Turmalin does not lose in the middlegame. He loses, if ever, in the endgame. So you will learn endgames.”',
+   'She turns and climbs the stairs. You follow. On every landing stands a board with only a few pieces.'],
+   task:{type:'count',m:'end',n:3,go:'endspiel',goT:'Zu den Endspielen',goT_en:'To the endgames',say:'Drei Endspiele. Sauber. Keine Ausreden.',say_en:'Three endgames. Clean. No excuses.'},
+   out:'Irina sieht auf das letzte Brett. Für einen Moment glaubst du, sie lächelt. „Morgen“, sagt sie. „Schlaf.“',
+   out_en:'Irina looks at the last board. For a moment you think she smiles. “Tomorrow,” she says. “Sleep.”'},
+  {k:'turm2',t:'Die entscheidende Prüfung',t_en:'The final trial',m:'irina',story:[
    'Ganz oben im Turm ist es still. Ein einziger Raum, ein einziges Brett, und dahinter eine Gestalt in nachtblauer Kapuzenrobe. Am Finger ein Ring mit dunkelrotem Stein.',
    '„Du bist weit gekommen, {n}“, sagt Turmalin. Seine Stimme ist ruhig, fast freundlich. „Von Bauernhain bis hierher. Das haben nicht viele geschafft.“',
    'Irina stellt die Uhr auf den Tisch. Fünfzehn Minuten. Alles um dich herum wird dunkel und still – nur das Brett bleibt.',
    '„Du musst nicht gewinnen“, sagt Turmalin. „Du musst nur alles zeigen, was du gelernt hast.“'],
-   task:{type:'duel',bot:'turm',need:'face',tc:'15+10',say:'Spiel. Jeder Zug zählt.'},
-   reward:'Meister',
+   story_en:[
+   'At the very top of the tower it is silent. A single room, a single board, and behind it a figure in a midnight-blue hooded robe. On one finger a ring with a dark red stone.',
+   '“You have come far, {n},” says Turmalin. His voice is calm, almost kind. “From Pawnhollow to here. Not many have made it.”',
+   'Irina places the clock on the table. Fifteen minutes. Everything around you grows dark and still – only the board remains.',
+   '“You don’t have to win,” says Turmalin. “You only have to show everything you have learned.”'],
+   task:{type:'duel',bot:'turm',need:'face',tc:'15+10',req:{open:6,mid:6,end:6,tac:6,safe:6},say:'Spiel. Jeder Zug zählt.',say_en:'Play. Every move counts.'},
+   reward:'Meister',reward_en:'Master',
    out:'Turmalin legt den König sanft aufs Brett. Lange sagt niemand etwas. Dann steht er auf, nimmt den Ring ab und legt ihn neben dein Brett. „Der Turm gehört jetzt auch dir.“',
-   outLose:'Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich. „Du hast gekämpft. Komm wieder, wann immer du willst – die Tür bleibt offen.“ Irina legt dir die Hand auf die Schulter. „Gut gespielt“, sagt sie. Es ist das erste Mal.'}
+   out_en:'Turmalin gently lays his king on the board. For a long time nobody speaks. Then he stands, takes off the ring and places it beside your board. “The tower belongs to you now as well.”',
+   outLose:'Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich. „Du hast gekämpft. Komm wieder, wann immer du willst – die Tür bleibt offen.“ Irina legt dir die Hand auf die Schulter. „Gut gespielt“, sagt sie. Es ist das erste Mal.',
+   outLose_en:'Turmalin delivers mate, calm as ever. But he rises and bows. “You fought. Come back whenever you like – the door stays open.” Irina puts a hand on your shoulder. “Well played,” she says. It is the first time.'}
  ]},
- {id:'heim',act:'Akt III',t:'Heimkehr',ico:'🌅',boss:null,g:['#f0b87a','#a35a3a'],steps:[
-  {k:'heim1',t:'Die Rückkehr',m:'gustav',story:[
+ {id:'heim',act:'Akt III',act_en:'Act III',t:'Heimkehr',t_en:'Homecoming',ico:'🌅',boss:null,g:['#f0b87a','#a35a3a'],steps:[
+  {k:'heim1',t:'Die Rückkehr',t_en:'The return',m:'gustav',story:[
    'Als du über den letzten Hügel kommst, läuten in Bauernhain die Glocken. Lotte rennt dir entgegen, Erna wischt sich die Hände an der Schürze ab, und Gustav steht vor dem Wirtshaus, als hätte er die ganze Zeit dort gewartet.',
    '„Ich hab dich schon am Schritt erkannt“, sagt er. „Du gehst jetzt anders.“',
    'Am Abend klappern im „Schwarzen Springer“ wieder die Figuren. Aber diesmal setzen sich die Kinder des Dorfes zu dir und fragen, wie man eine Gabel sieht, bevor sie kommt.',
    'Jetzt bist du der Mentor. Fordere andere aus deiner Cloud heraus – und gib weiter, was du gelernt hast.'],
-   task:{type:'read',btn:'Jemanden herausfordern',go:'friends',say:'Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.'},
-   out:'Die Reise ist zu Ende – vorerst. Man erzählt sich, dass Ben an der Gambit-Brücke, Mira in ihrer Festung und Vera auf dem langen Weg schon auf dich warten …'}
+   story_en:[
+   'As you come over the last hill, the bells of Pawnhollow ring. Lotte runs towards you, Erna wipes her hands on her apron, and Gustav stands in front of the inn as if he had been waiting there all along.',
+   '“I knew you by your step,” he says. “You walk differently now.”',
+   'In the evening the pieces clatter again in the “Black Knight”. But this time the village children sit down with you and ask how to see a fork before it comes.',
+   'Now you are the mentor. Challenge others in your cloud – and pass on what you have learned.'],
+   task:{type:'read',btn:'Jemanden herausfordern',btn_en:'Challenge someone',go:'friends',say:'Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.',say_en:'Every master was once a student. And every good master has a student.'},
+   out:'Die Reise ist zu Ende – vorerst. Man erzählt sich, dass die alten Gegner geübt haben und stärker geworden sind. Sie warten auf eine zweite Reise …',
+   out_en:'The journey is over – for now. People say your old opponents have been practising and grown stronger. They are waiting for a second journey …'}
  ]}
 ];
 const HSTEPS=HCH.flatMap(c=>c.steps.map(s=>Object.assign(s,{ch:c.id})));
@@ -113,46 +278,67 @@ const hjStep=k=>HSTEPS.find(s=>s.k==k);
 const hjChDone=c=>c.steps.every(s=>HJ.s.done[s.k]);
 function hjActive(){for(const c of HCH){for(const s of c.steps)if(!HJ.s.done[s.k])return s}return null}
 const hjChOpen=c=>{const i=HCH.indexOf(c);return i==0||hjChDone(HCH[i-1])};
+/* Neue Kapitel: wer schon weiter war, bekommt frühere Schritte als übersprungen angerechnet */
+function hjFix(){let later=false;for(let i=HSTEPS.length-1;i>=0;i--){const s=HSTEPS[i];if(HJ.s.done[s.k])later=true;else if(later){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1}}}
+hjFix();
 
-/* ---------- Spielerstärke fürs Überspringen ---------- */
-function hjRating(){const R=TV.rt||{},v=[];[R.li&&R.li.rapid,R.li&&R.li.blitz,R.li&&R.li.classical,R.cc&&R.cc.rapid,R.cc&&R.cc.blitz].forEach(x=>{if(x&&x.r&&x.n>=10)v.push(x.r)});return v.length?Math.max(...v):null}
-function hjCanSkip(c){if(!c.boss||hjChDone(c)||!hjChOpen(c))return false;const b=CHARS.find(x=>x.id==c.boss),r=hjRating();return!!(b&&r&&r>=b.elo+150)}
+/* ---------- Spielerstärke, Werte-Schwellen ---------- */
+function hjRating(){const R=(typeof TV!='undefined'&&TV.rt)||{},v=[];[R.li&&R.li.rapid,R.li&&R.li.blitz,R.li&&R.li.classical,R.cc&&R.cc.rapid,R.cc&&R.cc.blitz].forEach(x=>{if(x&&x.r&&x.n>=10)v.push(x.r)});return v.length?Math.max(...v):null}
+function hjCanSkip(c){if(!c.boss||hjChDone(c)||!hjChOpen(c)||HJ.s.ngp)return false;const b=CHARS.find(x=>x.id==c.boss),r=hjRating();return!!(b&&r&&r>=b.elo+150)}
+function hjSk(){try{if(!TV.data)return null;return TV.sk||tvSkills()}catch(e){return null}}
+function hjReq(s){const q=s.task.req;if(!q)return null;const sk=hjSk(),miss=[];let unk=0;
+ Object.entries(q).forEach(([k,need])=>{const o=sk&&sk[k];if(!o||o.v==null||o.n<3){unk++;return}if(o.v<need)miss.push(`${o.l} ≥ ${need} (${NF(o.v)})`)});
+ return{miss,unk,all:Object.keys(q).length}}
 
-/* ---------- Fortschritt ---------- */
-function hjDone(s,xp,note){if(HJ.s.done[s.k])return;HJ.s.done[s.k]=Date.now();HJ.s.xp=(HJ.s.xp||0)+(xp||0);if(s.reward&&s.task.need!='face')HJ.s.title=s.reward;hjArm();hjSave();if(note)hjToast(note,xp)}
+/* ---------- Fortschritt, Tagesziel ---------- */
+function hjDone(s,xp,note){if(HJ.s.done[s.k])return;HJ.s.done[s.k]=Date.now();HJ.s.xp=(HJ.s.xp||0)+(xp||0);if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward');hjArm();hjSave();if(note)hjToast(note,xp)}
 function hjArm(){const a=hjActive();if(a&&a.task.type=='count'&&HJ.s.base[a.k]==null){HJ.s.base[a.k]=HJ.s.cnt[a.task.m]||0}}
 function hjProg(s){if(s.task.type!='count')return null;const b=HJ.s.base[s.k];return Math.max(0,Math.min(s.task.n,(HJ.s.cnt[s.task.m]||0)-(b==null?(HJ.s.cnt[s.task.m]||0):b)))}
+function hjTick(){const t=hjToday(),D=HJ.s.day;if(D.d!=t){D.d=t;D.n=0}D.n++;
+ if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
+function hjStreak(){const S=HJ.s.streak;return S.last==hjToday()||S.last==hjToday(1)?S.n:0}
 function hjCount(k){
- HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjArm();
- const a=hjActive();if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n)hjDone(a,20,`${a.t}: Training geschafft!`);
+ HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjTick();hjArm();
+ const a=hjActive();if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n)hjDone(a,20,HJT('trained',{t:HL(a,'t')}));
  hjSave();if(view=='held')hjRender();
 }
-function hjSkip(c){if(!hjCanSkip(c))return;c.steps.forEach(s=>{if(!HJ.s.done[s.k]){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1;if(s.reward&&s.task.need!='face')HJ.s.title=s.reward}});HJ.s.xp+=50;hjArm();hjSave();hjRender()}
+function hjSkip(c){if(!hjCanSkip(c))return;c.steps.forEach(s=>{if(!HJ.s.done[s.k]){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1;if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward')}});HJ.s.xp+=50;hjArm();hjSave();hjRender()}
+
+/* ---------- Revanche und Neue Reise ---------- */
+function hjRevs(){const now=Date.now();return HSTEPS.filter(s=>s.task.type=='duel'&&s.task.need=='win'&&HJ.s.done[s.k]&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)>0&&now-Math.max(HJ.s.done[s.k],HJ.s.rev[s.k]||0)>7*HJ_DAY)}
+function hjBoost(id){try{const d=HJ.s.duel;return d&&d.bot==id?150*(HJ.s.ngp||0)+(d.rev?100:0):0}catch(e){return 0}}
+function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
+ el.querySelector('#hjngp').innerHTML=`<p class="hint">${esc(HJT('ngpq'))}</p><div class="cobtns"><button class="btn pri" id="hjngpy">${esc(HJT('ngpgo'))}</button><button class="btn" id="hjngpn">${esc(HJT('ngpx'))}</button></div>`;
+ $('hjngpy').onclick=()=>{Object.assign(HJ.s,{ngp:n,done:{},stars:{},base:{},res:{},skip:{},rev:{},duel:null});hjArm();hjSave();HJ.open=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})};
+ $('hjngpn').onclick=()=>hjRender()}
 
 /* ---------- Duelle ---------- */
-function hjDuel(s){
+function hjDuel(s,rev){
  const c=allOpp().find(x=>x.id==s.task.bot)||CHARS.find(x=>x.id==s.task.bot);if(!c)return;
  const prev=CK.tc;CK.tc=s.task.tc||'off';
- ngOpen({title:`${s.t} – ${c.n}`,noTime:true,btn:'Zum Duell',hint:s.task.tc&&s.task.tc!='off'?`Bedenkzeit ${s.task.tc.replace('+',' + ')} – vom Mentor festgelegt.`:'Ohne Uhr.',
-  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev};hjSave();SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})});
+ ngOpen({title:`${rev?HJT('rev'):HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
+  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev};hjSave();SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})});
  CK.tc=prev;
 }
 function hjEnd(){
  const d=HJ.s.duel;if(!d||view!='spiel'||SP.c!=d.bot||!game)return;
  let res=PG.over&&PG.over.res;if(!res){if(game.in_checkmate())res=game.turn()=='w'?'0-1':'1-0';else if(game.game_over())res='1/2-1/2';else return}
  HJ.s.duel=null;if(d.prevTc&&d.prevTc!=CK.tc){CK.tc=d.prevTc;ls.set('ot-tc',CK.tc)}
- const s=hjStep(d.k);if(!s||HJ.s.done[s.k]){hjSave();return}
- const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',need=s.task.need;
- const st=won?1+((CO.used||0)==0?1:0)+(coachOn()&&CO.stats&&CO.stats.blun==0?1:0):draw&&need=='face'?1:0;
+ const s=hjStep(d.k);if(!s){hjSave();return}
+ const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',need=s.task.need,nm=curChar().n;hjTick();
+ if(d.rev){HJ.s.rev[s.k]=Date.now();const xp=won?60:draw?30:15;HJ.s.xp+=xp;hjSave();hjToast(won?HJT('revwin'):draw?HJT('drawm'):HJT('lost'),xp);return}
+ if(HJ.s.done[s.k]){hjSave();return}
+ let st=won?1+((CO.used||0)==0?1:0)+(coachOn()&&CO.stats&&CO.stats.blun==0?1:0):draw&&need=='face'?1:0;
+ {const R=hjReq(s);if(R&&R.miss.length)st=Math.min(st,2)}
  if(st>(HJ.s.stars[s.k]||0))HJ.s.stars[s.k]=st;
  const xp=won?100+20*st:draw?60:30;
  if(need=='play'||(need=='win'&&won)||need=='face'){
-  if(need=='face'){HJ.s.res[s.k]=won?'win':draw?'draw':'loss';if(won||draw)HJ.s.title=s.reward}
-  hjDone(s,xp,won?`Sieg gegen ${curChar().n}!`:need=='face'?'Du hast dich dem Meister gestellt.':'Partie gespielt – die Reise beginnt.');
- }else{HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();hjToast(draw?'Remis – fast! Versuch es noch einmal.':'Verloren – aber jeder Meister hat mal verloren.',xp)}
+  if(need=='face'){HJ.s.res[s.k]=won?'win':draw?'draw':'loss';if(won||draw)HJ.s.title=HL(s,'reward')}
+  hjDone(s,xp,won?HJT('win',{n:nm}):need=='face'?HJT('faced'):HJT('played'));
+ }else{HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();hjToast(draw?HJT('drawm'):HJT('lost'),xp)}
 }
 function hjToast(t,xp){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
- el.innerHTML=`<span>${esc(t)}${xp?` <b>+${xp} EP</b>`:''}</span>${view!='held'?'<button class="btn pri" id="hjtgo">Zur Reise</button>':''}<button class="btn" id="hjtx" aria-label="Schließen">✕</button>`;
+ el.innerHTML=`<span>${esc(t)}${xp?` <b>+${xp} ${HJT('xp')}</b>`:''}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
  el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{el.classList.remove('on');try{zenOff()}catch(e){}goTab('held')};$('hjtx').onclick=()=>el.classList.remove('on');
  clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('on'),9000)}
 
@@ -160,44 +346,58 @@ function hjToast(t,xp){let el=$('hjtoast');if(!el){el=document.createElement('di
 function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
 function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
-async function hjOpen(){hjArm();hjRender();await Promise.all([hjSync(),tvRatings().catch(()=>{})]);hjArm();if(view=='held')hjRender();hjBoard()}
+async function hjOpen(){hjArm();hjRender();
+ const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){}})();
+ await Promise.all([hjSync(),tvRatings().catch(()=>{}),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){}hjArm();if(view=='held')hjRender();hjBoard()}
+function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY);return d<=0?HJT('today'):d==1?HJT('yday'):HJT('daysago',{n:d})}
 function hjRender(){
  const el=$('hview');if(!el)return;
  if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open));return}
  const xp=HJ.s.xp||0,lv=hjLvl(),pr=Math.round((xp%HJ_LVL)/HJ_LVL*100),a=hjActive(),ini=hjName().trim().slice(0,1).toUpperCase();
- let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||'Lehrling aus Bauernhain')} · Stufe ${lv}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} EP · noch ${HJ_LVL-xp%HJ_LVL} bis Stufe ${lv+1}</small></div></div>`;
- if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(a.task.say)}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">Weiter: ${esc(a.t)}</button></div></div></div>`}
- h+=`<details class="hjfig"><summary>Die Figuren deiner Reise</summary><div class="hjscn"><img alt="Figurenblatt" data-src="${HJ_IMG}figuren.jpg"></div></details>`;
+ const D=HJ.s.day,dn=D.d==hjToday()?D.n:0,sn=hjStreak();
+ let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))} · ${HJT('lvl')} ${lv}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} ${HJT('xp')} · ${HJT('tonext',{n:HJ_LVL-xp%HJ_LVL,l:lv+1})}</small></div></div>`;
+ h+=`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span><b>${sn?HJT(sn==1?'streak':'streaks',{n:sn}):''}</b></div>`;
+ const rv=hjRevs()[0];
+ if(rv){const b=CHARS.find(x=>x.id==rv.task.bot)||{n:rv.task.bot};h+=`<div class="cobub mini hjrev"><span class="coav"${hjAv(b.id)}>${b.e||'⚔️'}</span><div class="cotx"><b>${esc(HJT('rev'))}</b><p>${esc(HJT('revtx',{n:b.n}))}</p><div class="cobtns"><button class="btn pri" data-hjrev="${rv.k}">${esc(HJT('revgo'))}</button></div></div></div>`}
+ if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(a.task,'say')))}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">${esc(HJT('next',{t:HL(a,'t')}))}</button></div></div></div>`}
+ else h+=`<div class="cobub mini"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
+ h+=`<details class="hjfig"><summary>${esc(HJT('figs'))}</summary><div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div></details>`;
  h+='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
-  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${c.act} · Kapitel ${i+1}</small><b>${esc(c.t)}</b><small>${done?(HJ.s.skip[c.steps[0].k]?'übersprungen':'geschafft '+(duels?hjStars(st,3*duels):'✓')):cur?'du bist hier':open?'offen':'noch verschlossen'}</small></span></button>`});
+  h+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
  h+='</div>';
- const sk=HCH.find(hjCanSkip);if(sk)h+=`<p class="hint">Dein Rating ist hoch genug: Du kannst „${esc(sk.t)}“ überspringen. <button class="btn" data-hjskip="${sk.id}">Kapitel überspringen</button></p>`;
- h+=`<h3 class="hjh3">Die Helden der Cloud</h3><div id="hjboard">${hjBoardHTML()}</div>`;
- if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> Meine Reise in der Rangliste zeigen</label>`;
- el.innerHTML=h;hjImgs(el);
- el.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})});
+ const sk=HCH.find(hjCanSkip);if(sk)h+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
+ h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
+ if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>`;
+ el.innerHTML=h;hjImgs(el);hjBind(el);
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
+ el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
+ const nb=$('hjngpb');if(nb)nb.onclick=hjNgp;
  const p=$('hjpub');if(p)p.onchange=()=>{HJ.s.pub=p.checked;hjSave();setTimeout(hjBoard,900)};
+}
+function hjBind(el){
+ el.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})});
+ el.querySelectorAll('[data-hjrow]').forEach(b=>b.onclick=()=>{const i=+b.dataset.hjrow;HJ.det=HJ.det===i?null:i;const x=$('hjboard');if(x){x.innerHTML=hjBoardHTML();hjBind(x)}});
 }
 function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
- const a=hjActive();let h=`<button class="btn hjback" id="hjback">← Zur Karte</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${c.act} · Kapitel ${HCH.indexOf(c)+1}</p><h2 class="hjtitle">${esc(c.t)}</h2>`;
+ const a=hjActive();let h=`<button class="btn hjback" id="hjback">${esc(HJT('back'))}</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${HJT('chapter')} ${HCH.indexOf(c)+1}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>`;
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
-  if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(s.t)}</b></div>`;return}
-  h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(s.t)}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
-  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=s.story.map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
-   if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?s.outLose:s.out;if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`}
-   if(cur){const t=s.task,pr=hjProg(s);let btn='';
-    if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};btn=`<button class="btn pri" data-hjduel="${s.k}">⚔️ Duell gegen ${esc(b.n||t.bot)}</button>`}
-    else if(t.type=='count')btn=`<div class="hjpr"><i style="width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(t.goT)}</button>`;
-    else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(t.btn)}</button>`;
-    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(t.say))}</p>${t.hint?`<p class="hint">${esc(t.hint)}</p>`:''}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
+  if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(HL(s,'t'))}</b></div>`;return}
+  h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
+  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=HL(s,'story').map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
+   if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`}
+   if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='';
+    if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};const R=hjReq(s);
+     if(R){rq=R.miss.length?`<p class="hint hjreq">${esc(HJT('req',{m:m.n,l:R.miss.join(', ')}))}</p>`:R.unk==R.all?`<p class="hint">${esc(HJT('requnk'))}</p>`:`<p class="hint">✓ ${esc(HJT('reqok'))}</p>`}
+     btn=`<button class="btn pri" data-hjduel="${s.k}">${esc(HJT('duel',{n:b.n||t.bot}))}</button>`}
+    else if(t.type=='count')btn=`<div class="hjpr"><i style="width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(HL(t,'goT'))}</button>`;
+    else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(HL(t,'btn'))}</button>`;
+    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
- if(hjChDone(c)){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">Weiter: ${esc(n.t)} →</button>`:`<p class="hint">Fortsetzung folgt: Ben, Mira und Vera warten schon.</p>`}
- el.innerHTML=h;hjImgs(el);
+ if(hjChDone(c)){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
+ el.innerHTML=h;hjImgs(el);hjBind(el);
  $('hjback').onclick=()=>{HJ.open=null;hjRender()};
- el.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})});
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
  el.querySelectorAll('[data-hjrd]').forEach(b=>b.onclick=()=>{const s=hjStep(b.dataset.hjrd);hjDone(s,10);if(s.task.go=='friends'){goTab('spielen');setTimeout(()=>{try{oTab('spiel','friends')}catch(e){}},200)}else hjRender()});
@@ -208,22 +408,44 @@ function hjGo(g){
  if(g=='mist'){tvGo('mist:hang');return}
  tvGo(g=='taktik'?'tac':g=='endspiel'?'end':g);
 }
-async function hjBoard(){if(!window.__SERVER||typeof api!='function')return;try{HJ.board=await api('/api/hero/board')}catch(e){HJ.board=null}const b=$('hjboard');if(b&&view=='held'&&!HJ.open)b.innerHTML=hjBoardHTML()}
+async function hjBoard(){if(!window.__SERVER||typeof api!='function')return;try{HJ.board=await api('/api/hero/board')}catch(e){HJ.board=null}const b=$('hjboard');if(b&&view=='held'&&!HJ.open){b.innerHTML=hjBoardHTML();hjBind(b)}}
 function hjBoardHTML(){
  const L=(HJ.board&&HJ.board.list)||null;
- if(!window.__SERVER)return'<p class="hint">Die Rangliste gibt es in der Nextcloud-App.</p>';
- if(!L)return'<p class="hint">Lade …</p>';
- if(L.length<2)return'<p class="hint">Noch bist du allein unterwegs. Sobald jemand aus deiner Cloud die Heldenreise startet, erscheint er hier.</p>';
- return'<ol class="hjrank">'+L.map((r,i)=>`<li class="${r.me?'me':''}"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||'Lehrling')} · Stufe ${1+Math.floor((r.xp||0)/HJ_LVL)} · ${HCH[Math.min(r.ch,HCH.length-1)]?esc(r.ch>=HCH.length?'Reise beendet':HCH[r.ch].t):''}</small></span><span class="hjrx">${r.xp} EP${r.stars?`<small>★ ${r.stars}</small>`:''}</span></li>`).join('')+'</ol>';
+ if(!window.__SERVER)return`<p class="hint">${esc(HJT('rlonly'))}</p>`;
+ if(!L)return`<p class="hint">${esc(HJT('load'))}</p>`;
+ if(L.length<2)return`<p class="hint">${esc(HJT('alone'))}</p>`;
+ return'<ol class="hjrank">'+L.map((r,i)=>{const cs=r.cur&&hjStep(r.cur),cc=cs&&HCH.find(c=>c.id==cs.ch),st=r.streak||0,c=r.cnt||{};
+  const where=cs?`${HL(cc,'t')} – ${HL(cs,'t')}`:(r.ch>=HCH.length?HJT('finished'):'–');
+  return`<li class="${r.me?'me':''}${HJ.det===i?' open':''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||HJT('appr2'))} · ${HJT('lvl')} ${1+Math.floor((r.xp||0)/HJ_LVL)}${r.ngp?' · ✦'+(r.ngp+1):''}${st?' · 🔥'+st:''}</small></span><span class="hjrx">${r.xp} ${HJT('xp')}${r.stars?`<small>★ ${r.stars}</small>`:''}</span></div>`+
+   (HJ.det===i?`<div class="hjdet"><p><b>${esc(HJT('now'))}:</b> ${esc(where)}</p><p>${esc(HJT('stats',{t:c.tac||0,o:c.own||0,e:c.end||0,l:c.line||0}))}</p><p><b>${esc(HJT('last'))}:</b> ${esc(hjAgo(r.last))}${r.dayn!=null?` · ${esc(HJT('goalx',{n:Math.min(r.dayn,HJ_GOAL),g:HJ_GOAL}))}`:''}</p></div>`:'')+'</li>'}).join('')+'</ol>';
 }
 
 /* ---------- Porträts und Freischaltung über die Reise ---------- */
 const HJ_PORT=['held','gustav','erna','theo','fridolin','irina','lotte','ben','mira','kai','vera','turm'];
-const HJ_GATE={erna:'dorf2',theo:'dorf4',ben:'dorf4',kai:'dorf4',fridolin:'gew2',mira:'gew2',irina:'hoe2',vera:'hoe2',turm:'hoe2'};
-const HJ_WHERE={dorf2:'Kapitel 1 · Aufbruch',dorf4:'nach Kapitel 1 · Aufbruch',gew2:'nach Kapitel 2 · Das Gewitter',hoe2:'nach Kapitel 3 · Die tiefste Höhle'};
+const HJ_GATE={erna:'dorf2',ben:'dorf4',theo:'bru2',mira:'bru2',kai:'fes2',fridolin:'gew2',vera:'hoe2',irina:'weg2',turm:'weg2'};
 function hjGateOn(){return ls.get('ot-hjlock','1')!='0'}
 function hjLocked(id){try{if(!hjGateOn())return false;const k=HJ_GATE[id];return!!k&&!HJ.s.done[k]}catch(e){return false}}
-function hjLockTx(id){return'🔒 Begegnest du in der Heldenreise – '+(HJ_WHERE[HJ_GATE[id]]||'später')}
-function hjAv(id){if(id=='schatten')return` data-av style="background-image:url(${HJ_IMG}p-held.jpg);filter:grayscale(1) brightness(.4) contrast(1.2)"`;return HJ_PORT.includes(id)?` data-av style="background-image:url(${HJ_IMG}p-${id}.jpg)"`:''}
+function hjLockTx(id){try{const s=hjStep(HJ_GATE[id]),c=HCH.find(x=>x.id==s.ch),i=HCH.indexOf(c)+1,last=c.steps[c.steps.length-1]===s,nm=`${HJT('chapter')} ${i} · ${HL(c,'t')}`;return HJT('lockedby',{w:last?HJT('after',{c:nm}):nm})}catch(e){return HJT('lockedby',{w:HJT('later')})}}
+/* Porträt nur zeigen, wenn es geladen werden kann – sonst bleibt das Emoji */
+HJ_PORT.forEach(id=>{const i=new Image();i.onload=()=>document.documentElement.classList.add('av-'+id);i.src=HJ_IMG+'p-'+id+'.jpg'});
+function hjAv(id){const p=id=='schatten'?'held':id;if(!HJ_PORT.includes(p))return'';return` data-av="${p}" style="background-image:url(${HJ_IMG}p-${p}.jpg)${id=='schatten'?';filter:grayscale(1) brightness(.4) contrast(1.2)':''}"`}
+{const st=document.createElement('style');st.textContent=HJ_PORT.map(id=>`html:not(.av-${id}) [data-av="${id}"]{background-image:none!important;color:inherit!important;font-size:revert!important}`).join('');document.head.appendChild(st)}
 {const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){}}}}
-[['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o){(o.start=o.start||[]).unshift(t)}}catch(e){}});
+[['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o&&HJ_DE()){(o.start=o.start||[]).unshift(t)}}catch(e){}});
+
+/* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
+const stPushT={};
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+async function stPull(){
+ if(!window.__SERVER||typeof api!='function')return;
+ let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
+ const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
+ Object.entries(sl).forEach(([k,e])=>{const m=lm[k];if(!m||(e.n||0)>(m.n||0)||((e.n||0)==(m.n||0)&&(e.due||0)>(m.due||0))){lm[k]=e;chg=true}});
+ Object.keys(lm).forEach(k=>{const e=sl[k];if(!e||(lm[k].n||0)>(e.n||0))up=true});
+ if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){}}if(up)stPush('lm');
+ const R=egRes(),sr=j.endg||{};let ch2=false,up2=false;
+ Object.entries(sr).forEach(([k,e])=>{if(!R[k]||(R[k].help&&!e.help)){R[k]=e;ch2=true}});
+ Object.keys(R).forEach(k=>{if(!sr[k]||(sr[k].help&&!R[k].help))up2=true});
+ if(ch2){ls.set('ot-endg',JSON.stringify(R));try{if(view=='endspiel')renderEnd()}catch(e){}}if(up2)stPush('endg');
+}
+setTimeout(stPull,1500);

@@ -2,12 +2,18 @@
 
 ## 1.2.0 – 2026-12-08
 ### Neu
-- **Heldenreise** (eigener Reiter „Reise“): eine Geschichte in fünf Kapiteln vom Dorf Bauernhain bis zum Meister Turmalin im Turm.
+- **Eröffnungs-Wiederholung und Endspiel-Ergebnisse** werden in der Nextcloud gespeichert und auf allen Geräten abgeglichen.
+- **Kein Zurücknehmen** bei laufender Schachuhr.
+- **Heldenreise** (eigener Reiter „Reise“): eine Geschichte in acht Kapiteln vom Dorf Bauernhain bis zum Meister Turmalin im Turm.
   Die Trainer sind die Mentoren, die Bots die Gegner; Training (Eröffnungen, Taktik, eigene Fehler, Endspiele) und Duelle mit Sternen,
   Erfahrungspunkte, Stufen und Titel. Kapitel lassen sich mit hohem Lichess-/Chess.com-Rating überspringen.
   Trainer und Gegner haben Porträts im Stil der Geschichte; sie werden freigeschaltet, wenn man ihnen in der Reise begegnet
   (abschaltbar in ⚙: „Gegner & Trainer über die Reise freischalten“). Eigene und nachgebaute Gegner sind immer frei.
-  Rangliste „Die Helden der Cloud“ mit allen Benutzern der Nextcloud (abschaltbar; bei Gruppen-Einschränkung nur gemeinsame Gruppen).
+  Acht Kapitel: Aufbruch, Gambit-Brücke (Ben), Geduldige Festung (Mira), Gewitter (Kai), Tiefste Höhle, Langer Weg (Vera), Turm, Heimkehr.
+  Mentoren raten vor Duellen zu passenden Werten im Skill-Netz (z. B. Taktik ≥ 5 für Kai); ohne sie gibt es höchstens zwei Sterne.
+  Besiegte Gegner fordern nach 7 Tagen eine Revanche; nach der Heimkehr beginnt eine neue Reise mit stärkeren Gegnern.
+  Tagesziel (3 Aufgaben) mit Serie in Tagen. Die Geschichte gibt es auf Deutsch und Englisch.
+  Rangliste „Die Helden der Cloud“ mit allen Benutzern der Nextcloud – antippen zeigt Kapitel, Tagesziel, Serie und Übungszahlen (abschaltbar; bei Gruppen-Einschränkung nur gemeinsame Gruppen).
 - **Schachuhr** gegen Bots: Bedenkzeit 5+3, 10+5 oder 15+10 (oder ohne); Zeitüberschreitung beendet die Partie.
 - **„Neue Partie“-Fenster:** Farbe (Weiß, Zufall, Schwarz) und Bedenkzeit werden beim Start in einem Fenster gefragt –
   gegen Bots wie beim Herausfordern von Freunden (dort ohne Uhr). Die Auswahl unter dem Brett entfällt.

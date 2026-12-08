@@ -11,7 +11,7 @@
 - **Practise**: import your Lichess and Chess.com games; they are analysed with Stockfish in the background. Practise **your own mistakes**, grouped by type (hanging pieces, missed mates, overlooked threats, missed tactics). Prepare for a specific opponent.
 - **Play**: characters with different strength, style and sayings – or build bots from real players (with the optional engine)
 - **Friends**: correspondence chess against other users of your Nextcloud, with notifications; paste the game link into Talk and it shows up as a card with the board
-- **Hero's journey**: a story in five chapters – the coaches are your mentors, the bots your opponents; training, duels, stars, levels and a family leaderboard
+- **Hero's journey**: a story in eight chapters – the coaches are your mentors, the bots your opponents; training, duels, stars, levels and a family leaderboard
 - **Optional AI coach**: chat about your games using the AI provider of your Nextcloud (Assistant); suggested moves are checked by Stockfish
 
 **Background analysis** of your games: install Stockfish on the server (`apt install stockfish`) or use the Schachtrainer Engine; otherwise games are analysed in the browser. Use system cron for real background work.

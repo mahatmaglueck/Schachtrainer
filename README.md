@@ -16,7 +16,7 @@ Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
 * **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute echte Spieler oder live auf Lichess/Chess.com.
 * **Freunde:** Fernschach gegen andere Benutzer deiner Nextcloud, mit Benachrichtigung, wenn du am Zug bist.
   Den Partie-Link in Talk einfügen – dort erscheint die Partie als Karte mit Brett.
-* **Heldenreise:** eine Geschichte in fünf Kapiteln – die Trainer als Mentoren, die Bots als Gegner, mit Training, Duellen, Sternen und Stufen.
+* **Heldenreise:** eine Geschichte in acht Kapiteln – die Trainer als Mentoren, die Bots als Gegner, mit Training, Duellen, Sternen und Stufen.
   Alle in deiner Nextcloud sehen die Reise der anderen in einer gemeinsamen Rangliste „Die Helden der Cloud“.
 * **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
 

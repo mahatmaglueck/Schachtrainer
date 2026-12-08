@@ -60,6 +60,40 @@ class HeroController extends Controller {
 		return new JSONResponse(['ok' => true]);
 	}
 
+	private function streak(array $h): int {
+		$last = (string)($h['streak']['last'] ?? '');
+		$ok = $last === date('Y-m-d') || $last === date('Y-m-d', time() - 86400);
+		return $ok ? max(0, (int)($h['streak']['n'] ?? 0)) : 0;
+	}
+
+	/** Eröffnungs-Wiederholung (lm) und Endspiel-Ergebnisse (endg) geräteübergreifend. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/state')]
+	public function state(): JSONResponse {
+		$out = [];
+		foreach (['lm', 'endg'] as $k) {
+			$v = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'st_' . $k, '{}'), true);
+			$out[$k] = is_array($v) && $v ? $v : new \stdClass();
+		}
+		return new JSONResponse($out);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'PUT', url: '/api/state')]
+	public function putState(): JSONResponse {
+		$raw = file_get_contents('php://input');
+		if ($raw === false || strlen($raw) > 200_000) {
+			return new JSONResponse(['detail' => 'Zu viele Daten'], 413);
+		}
+		$b = json_decode($raw, true);
+		$k = is_array($b) ? (string)($b['k'] ?? '') : '';
+		if (!in_array($k, ['lm', 'endg'], true) || !is_array($b['v'] ?? null)) {
+			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
+		}
+		$this->config->setUserValue($this->uid, Application::APP_ID, 'st_' . $k, json_encode($b['v'] ?: new \stdClass(), JSON_UNESCAPED_UNICODE));
+		return new JSONResponse(['ok' => true]);
+	}
+
 	/** Rangliste: alle Helden, die ihre Reise zeigen – bei „nur mit Gruppenmitgliedern teilen“ nur aus gemeinsamen Gruppen. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/hero/board')]
@@ -100,6 +134,12 @@ class HeroController extends Controller {
 				'title' => mb_substr((string)($h['title'] ?? ''), 0, 40),
 				'ch' => max(0, min(20, (int)($h['ch'] ?? 0))),
 				'stars' => max(0, min(999, (int)($h['st'] ?? 0))),
+				'ngp' => max(0, min(99, (int)($h['ngp'] ?? 0))),
+				'cur' => preg_match('/^[a-z0-9]{1,12}$/', (string)($h['cur'] ?? '')) ? $h['cur'] : '',
+				'last' => max(0, (int)($h['last'] ?? 0)),
+				'streak' => $this->streak($h),
+				'dayn' => (($h['day']['d'] ?? '') === date('Y-m-d')) ? max(0, (int)($h['day']['n'] ?? 0)) : 0,
+				'cnt' => array_map(fn ($v) => max(0, (int)$v), array_intersect_key(is_array($h['cnt'] ?? null) ? $h['cnt'] : [], array_flip(['tac', 'own', 'end', 'line']))),
 			];
 		}
 		$res->closeCursor();
