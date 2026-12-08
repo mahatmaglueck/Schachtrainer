@@ -182,3 +182,45 @@ tac.st.pause,⏸ Pause,⏸ Pause,⏸ Pausa,⏸ Pause,⏸ Pausar,⏸ 暂停,⏸ �
 fair.live,Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.,Fair play: the trainer is for practice and review – not for games in progress. Engine help during live games breaks the rules of Lichess and Chess.com.,"Juego limpio: el entrenador sirve para practicar y repasar, no durante partidas en curso. Usar un motor en partidas en vivo infringe las normas de Lichess y Chess.com.",Fair-play : l’entraîneur sert à s’exercer et à analyser – pas pendant une partie en cours. L’aide d’un moteur en partie en direct enfreint les règles de Lichess et Chess.com.,Jogo limpo: o treinador serve para treinar e revisar – não durante partidas em andamento. Usar motor em partidas ao vivo viola as regras do Lichess e do Chess.com.,公平竞赛：训练器用于练习和复盘，不可在进行中的对局里使用。实时对局中借助引擎违反 Lichess 和 Chess.com 的规则。,"Честная игра: тренер нужен для тренировки и разбора, а не во время идущих партий. Помощь движка в живой игре нарушает правила Lichess и Chess.com."
 tac.rate,Taktik-Wertung,Puzzle rating,Puntuación de problemas,Classement problèmes,Rating de problemas,战术等级分,Рейтинг задач
 tac.solved,{n} von {m} ohne Hilfe gelöst,{n} of {m} solved without help,{n} de {m} resueltos sin ayuda,{n} sur {m} résolus sans aide,{n} de {m} resolvidos sem ajuda,独立解出 {n}/{m},Решено без помощи: {n} из {m}
+mt.tab,Freunde,Friends,Amigos,Amis,Amigos,好友,Друзья
+mt.server,Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.,Games against other Nextcloud users are available on your server.,Las partidas contra otros usuarios de Nextcloud están disponibles en tu servidor.,Les parties contre d’autres utilisateurs Nextcloud sont disponibles sur ton serveur.,Partidas contra outros usuários do Nextcloud estão disponíveis no seu servidor.,与其他 Nextcloud 用户对局需要在你的服务器上使用。,Партии с другими пользователями Nextcloud доступны на твоём сервере.
+mt.new,Neue Partie,New game,Nueva partida,Nouvelle partie,Nova partida,新对局,Новая партия
+mt.search,Name suchen …,Search a name …,Buscar un nombre …,Chercher un nom …,Buscar um nome …,搜索名字…,Найти имя …
+mt.nobody,Niemand gefunden.,Nobody found.,No se encontró a nadie.,Personne trouvé.,Ninguém encontrado.,未找到用户。,Никого не найдено.
+mt.c.w,Ich spiele Weiß,I play White,Juego con blancas,Je joue les Blancs,Jogo de brancas,我执白,Играю белыми
+mt.c.b,Ich spiele Schwarz,I play Black,Juego con negras,Je joue les Noirs,Jogo de pretas,我执黑,Играю чёрными
+mt.c.r,Zufall,Random,Al azar,Au hasard,Aleatório,随机,Случайно
+mt.start,{n} herausfordern,Challenge {n},Desafiar a {n},Défier {n},Desafiar {n},挑战 {n},Вызвать {n}
+mt.startx,Herausfordern,Challenge,Desafiar,Défier,Desafiar,发起挑战,Вызвать
+mt.none,Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.,No games yet. Challenge someone on your Nextcloud.,Aún no hay partidas. Desafía a alguien de tu Nextcloud.,Pas encore de parties. Défie quelqu’un de ton Nextcloud.,Ainda não há partidas. Desafie alguém do seu Nextcloud.,还没有对局。向你的 Nextcloud 中的某人发起挑战吧。,Партий пока нет. Вызови кого-нибудь из своего Nextcloud.
+mt.fair,Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.,Correspondence chess: no coach help during the game. Paste the link into Talk to show the game as a card.,Ajedrez por correspondencia: sin ayuda del entrenador durante la partida. Pega el enlace en Talk y la partida aparece como tarjeta.,Partie par correspondance : pas d’aide de l’entraîneur pendant la partie. Colle le lien dans Talk pour afficher la partie en carte.,Xadrez por correspondência: sem ajuda do treinador durante a partida. Cole o link no Talk para ver a partida como cartão.,通信棋：对局中没有教练帮助。把链接粘贴到 Talk，对局会显示为卡片。,Игра по переписке: без помощи тренера во время партии. Вставь ссылку в Talk — партия появится карточкой.
+mt.yourturn,Du bist am Zug,Your move,Te toca,À toi de jouer,Sua vez,轮到你走,Твой ход
+mt.theirturn,{n} ist am Zug,{n} to move,Le toca a {n},Au tour de {n},Vez de {n},轮到 {n} 走,Ход за {n}
+mt.wait,Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.,Waiting for {n} to move … You’ll get a notification.,Esperando la jugada de {n} … Recibirás una notificación.,En attente du coup de {n} … Tu recevras une notification.,Aguardando o lance de {n} … Você receberá uma notificação.,等待 {n} 走棋… 你会收到通知。,Ждём хода {n} … Ты получишь уведомление.
+mt.last,Gegner zog {m},Opponent played {m},El rival jugó {m},L’adversaire a joué {m},O adversário jogou {m},对手走了 {m},Соперник сыграл {m}
+mt.won,Gewonnen,Won,Ganada,Gagnée,Vitória,胜,Победа
+mt.lost,Verloren,Lost,Perdida,Perdue,Derrota,负,Поражение
+mt.draw,Remis,Draw,Tablas,Nulle,Empate,和棋,Ничья
+mt.reason.mate,Schachmatt,checkmate,jaque mate,échec et mat,xeque-mate,将死,мат
+mt.reason.stalemate,Patt,stalemate,ahogado,pat,afogamento,逼和,пат
+mt.reason.resign,Aufgabe,resignation,abandono,abandon,desistência,认输,сдача
+mt.reason.draw,Remis,draw,tablas,nulle,empate,和棋,ничья
+mt.resign,Aufgeben,Resign,Abandonar,Abandonner,Desistir,认输,Сдаться
+mt.resign.q,Wirklich aufgeben?,Really resign?,¿Seguro que abandonas?,Vraiment abandonner ?,Desistir mesmo?,确定认输？,Точно сдаться?
+mt.copy,Link kopieren,Copy link,Copiar enlace,Copier le lien,Copiar link,复制链接,Копировать ссылку
+mt.copied,Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.,Link copied. Paste it into Talk – the game shows up as a card with the board.,Enlace copiado. Pégalo en Talk: la partida aparece como tarjeta con el tablero.,Lien copié. Colle-le dans Talk – la partie s’affiche en carte avec l’échiquier.,Link copiado. Cole no Talk – a partida aparece como cartão com o tabuleiro.,链接已复制。粘贴到 Talk，对局会显示为带棋盘的卡片。,Ссылка скопирована. Вставь её в Talk — партия появится карточкой с доской.
+mt.copyx,Link: {u},Link: {u},Enlace: {u},Lien : {u},Link: {u},链接：{u},Ссылка: {u}
+mt.created,Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.,Game created – your opponent gets a notification. Use “Copy link” to share it in Talk.,Partida creada: tu rival recibe una notificación. Con «Copiar enlace» la compartes en Talk.,Partie créée – ton adversaire reçoit une notification. « Copier le lien » pour la partager dans Talk.,Partida criada – seu adversário recebe uma notificação. Use “Copiar link” para compartilhar no Talk.,对局已创建，对手会收到通知。用“复制链接”在 Talk 中分享。,"Партия создана — соперник получит уведомление. «Копировать ссылку», чтобы поделиться в Talk."
+mt.sending,Zug wird gesendet …,Sending move …,Enviando jugada …,Envoi du coup …,Enviando lance …,正在发送…,Отправка хода …
+mt.vs,gegen {n},vs {n},contra {n},contre {n},contra {n},对阵 {n},против {n}
+mt.youw,du Weiß,you White,tú blancas,toi Blancs,você brancas,你执白,ты белыми
+mt.youb,du Schwarz,you Black,tú negras,toi Noirs,você pretas,你执黑,ты чёрными
+mt.n.challenge,{n} fordert dich zu einer Partie Schach heraus,{n} challenges you to a game of chess,{n} te desafía a una partida de ajedrez,{n} te défie aux échecs,{n} desafia você para uma partida de xadrez,{n} 向你发起国际象棋挑战,{n} вызывает тебя на партию в шахматы
+mt.n.move,{n} hat gezogen – du bist am Zug,{n} has moved – your turn,{n} ha jugado: te toca,{n} a joué – à toi,{n} jogou – sua vez,{n} 已走棋，轮到你了,{n} сделал(а) ход — твоя очередь
+mt.n.end,Die Partie mit {n} ist beendet,Your game with {n} has ended,Tu partida con {n} ha terminado,Ta partie avec {n} est terminée,Sua partida com {n} terminou,你与 {n} 的对局已结束,Партия с {n} окончена
+mt.card.title,Schach: {w} – {b},Chess: {w} – {b},Ajedrez: {w} – {b},Échecs : {w} – {b},Xadrez: {w} – {b},国际象棋：{w} – {b},Шахматы: {w} – {b}
+mt.card.private,Fernschach-Partie – nur für die beiden Spieler sichtbar,Correspondence game – visible to both players only,Partida por correspondencia: solo visible para los dos jugadores,Partie par correspondance – visible uniquement par les deux joueurs,Partida por correspondência – visível só para os dois jogadores,通信棋对局——仅对局双方可见,Партия по переписке — видна только игрокам
+mt.card.you,Du bist am Zug,Your move,Te toca,À toi de jouer,Sua vez,轮到你走,Твой ход
+mt.card.them,{n} ist am Zug,{n} to move,Le toca a {n},Au tour de {n},Vez de {n},轮到 {n} 走,Ход за {n}
+mt.card.move,Zug {n},Move {n},Jugada {n},Coup {n},Lance {n},第 {n} 步,Ход {n}
+mt.card.over,Partie beendet: {r},Game over: {r},Partida terminada: {r},Partie terminée : {r},Partida encerrada: {r},对局结束：{r},Партия окончена: {r}

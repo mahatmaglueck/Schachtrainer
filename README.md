@@ -14,6 +14,8 @@ Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
   **Deine eigenen Fehler üben** – sortiert nach Fehlerart (Figur ungedeckt, Matt übersehen, Drohung übersehen, Taktik übersehen).
   Sich auf einen bestimmten Gegner vorbereiten.
 * **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute echte Spieler oder live auf Lichess/Chess.com.
+* **Freunde:** Fernschach gegen andere Benutzer deiner Nextcloud, mit Benachrichtigung, wenn du am Zug bist.
+  Den Partie-Link in Talk einfügen – dort erscheint die Partie als Karte mit Brett.
 * **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
 
 | | |

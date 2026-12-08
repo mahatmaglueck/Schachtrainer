@@ -40,6 +40,21 @@ class PageController extends Controller {
 		return $r;
 	}
 
+	/** Partie-Link (Fernschach): öffnet die App direkt mit dieser Partie. */
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/match/{id}', requirements: ['id' => '\d+'])]
+	public function match(int $id): TemplateResponse {
+		Util::addStyle(Application::APP_ID, 'main');
+		$r = new TemplateResponse(Application::APP_ID, 'main', [
+			'frame' => $this->urls->linkToRoute('schachtrainer.page.frame') . '#match=' . $id,
+		]);
+		$csp = new ContentSecurityPolicy();
+		$csp->addAllowedFrameDomain("'self'");
+		$r->setContentSecurityPolicy($csp);
+		return $r;
+	}
+
 	/** Die Trainer-Oberfläche (eine Seite). Eigene, enge Sicherheitsregeln (CSP) mit Nonce für die Skripte. */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]

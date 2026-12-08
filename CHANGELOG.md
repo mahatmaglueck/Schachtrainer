@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 – 2026-12-08
+### Neu
+- **Freunde** (unter Spielen): Fernschach gegen andere Benutzer derselben Nextcloud. Gegner suchen, Farbe wählen,
+  herausfordern; Benachrichtigung bei neuer Partie und wenn man am Zug ist; Aufgeben.
+- **Partie-Karte in Talk** (und überall mit Link-Vorschau): Der Partie-Link zeigt Spieler, wer am Zug ist, und das Brett.
+  Die Karte sehen nur die beiden Spieler.
+- Gegnersuche hält sich an die Freigabe-Einstellung „nur mit Gruppenmitgliedern teilen“.
+
 ## 1.1.1 – 2026-12-08
 ### Neu
 - Taktik: Der Trainer zeigt die Lösung **Schritt für Schritt** in seiner Sprechblase (◀ ▶, Zugliste, Pfeiltasten, Abspielen)

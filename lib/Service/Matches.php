@@ -1,0 +1,229 @@
+<?php
+
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Service;
+
+use OCA\Schachtrainer\AppInfo\Application;
+use OCP\Collaboration\Reference\IReferenceManager;
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IDBConnection;
+use OCP\IURLGenerator;
+use OCP\IUserManager;
+use OCP\Notification\IManager as NotificationManager;
+
+/**
+ * Fernschach zwischen Benutzern derselben Nextcloud.
+ * Die Zugprüfung macht der Browser (chess.js); der Server achtet darauf, wer am Zug ist und in welcher Reihenfolge gezogen wird.
+ */
+class Matches {
+	public const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+	private const UCI = '/^[a-h][1-8][a-h][1-8][qrbn]?$/';
+	private const FEN = '#^[pnbrqkPNBRQK1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#';
+
+	public function __construct(
+		private IDBConnection $db,
+		private IUserManager $users,
+		private NotificationManager $notes,
+		private IURLGenerator $urls,
+		private IReferenceManager $refs,
+	) {
+	}
+
+	public function get(int $id): ?array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from('st_matches')->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$r = $qb->executeQuery()->fetch();
+		return $r ?: null;
+	}
+
+	public function isPlayer(array $m, string $uid): bool {
+		return $uid !== '' && ($m['white'] === $uid || $m['black'] === $uid);
+	}
+
+	public function moves(array $m): array {
+		$u = trim((string)($m['uci'] ?? ''));
+		return $u === '' ? [] : explode(' ', $u);
+	}
+
+	public function toMove(array $m): string {
+		return count($this->moves($m)) % 2 === 0 ? $m['white'] : $m['black'];
+	}
+
+	public function name(string $uid): string {
+		$u = $this->users->get($uid);
+		return $u ? $u->getDisplayName() : $uid;
+	}
+
+	public function link(int $id): string {
+		return $this->urls->linkToRouteAbsolute('schachtrainer.page.match', ['id' => $id]);
+	}
+
+	/** Für die Oberfläche: Partie aus Sicht von $uid. */
+	public function view(array $m, string $uid): array {
+		$mv = $this->moves($m);
+		$my = $m['white'] === $uid ? 'w' : 'b';
+		$opp = $my === 'w' ? $m['black'] : $m['white'];
+		return [
+			'id' => (int)$m['id'], 'my' => $my, 'opp' => $opp, 'oppName' => $this->name($opp),
+			'white' => $this->name($m['white']), 'black' => $this->name($m['black']),
+			'uci' => $mv, 'fen' => $m['fen'] ?: self::START, 'status' => $m['status'],
+			'result' => $m['result'], 'reason' => $m['reason'], 'myTurn' => $m['status'] === 'active' && $this->toMove($m) === $uid,
+			'updated' => (int)$m['updated'], 'link' => $this->link((int)$m['id']),
+		];
+	}
+
+	public function listFor(string $uid): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from('st_matches')
+			->where($qb->expr()->orX($qb->expr()->eq('white', $qb->createNamedParameter($uid)), $qb->expr()->eq('black', $qb->createNamedParameter($uid))))
+			->orderBy('updated', 'DESC')->setMaxResults(100);
+		$out = [];
+		$res = $qb->executeQuery();
+		while ($r = $res->fetch()) {
+			$out[] = $this->view($r, $uid);
+		}
+		return $out;
+	}
+
+	public function create(string $uid, string $opp, string $color): array {
+		if ($opp === $uid || !$this->users->userExists($opp)) {
+			throw new \InvalidArgumentException('Unbekannter Gegner');
+		}
+		if ($color !== 'w' && $color !== 'b') {
+			$color = random_int(0, 1) ? 'w' : 'b';
+		}
+		$now = time();
+		$qb = $this->db->getQueryBuilder();
+		$qb->insert('st_matches')->values([
+			'white' => $qb->createNamedParameter($color === 'w' ? $uid : $opp),
+			'black' => $qb->createNamedParameter($color === 'w' ? $opp : $uid),
+			'created_by' => $qb->createNamedParameter($uid),
+			'uci' => $qb->createNamedParameter(''),
+			'fen' => $qb->createNamedParameter(self::START),
+			'status' => $qb->createNamedParameter('active'),
+			'created' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
+			'updated' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
+		])->executeStatement();
+		$id = $qb->getLastInsertId();
+		$this->notify($id, $opp, 'challenge', $uid);
+		return $this->view($this->get($id), $uid);
+	}
+
+	/** Zug speichern. $n = Zahl der Züge vor diesem Zug (Schutz gegen doppelte oder veraltete Züge). */
+	public function move(array $m, string $uid, string $uci, int $n, string $fen, ?array $end): array {
+		if ($m['status'] !== 'active') {
+			throw new \DomainException('Die Partie ist beendet.');
+		}
+		$mv = $this->moves($m);
+		if ($this->toMove($m) !== $uid) {
+			throw new \DomainException('Du bist nicht am Zug.');
+		}
+		if ($n !== count($mv)) {
+			throw new \DomainException('Die Partie hat sich geändert – bitte neu laden.');
+		}
+		if (!preg_match(self::UCI, $uci) || !preg_match(self::FEN, $fen)) {
+			throw new \InvalidArgumentException('Ungültiger Zug');
+		}
+		$mv[] = $uci;
+		$set = ['uci' => implode(' ', $mv), 'fen' => $fen, 'updated' => time()];
+		if ($end && in_array($end['result'] ?? '', ['1-0', '0-1', '1/2-1/2'], true)) {
+			$set['status'] = 'done';
+			$set['result'] = $end['result'];
+			$set['reason'] = in_array($end['reason'] ?? '', ['mate', 'stalemate', 'draw'], true) ? $end['reason'] : 'draw';
+		}
+		$this->update((int)$m['id'], $set, count($mv) - 1);
+		$opp = $m['white'] === $uid ? $m['black'] : $m['white'];
+		$this->notify((int)$m['id'], $opp, isset($set['status']) ? 'end' : 'move', $uid);
+		return $this->view($this->get((int)$m['id']), $uid);
+	}
+
+	public function resign(array $m, string $uid): array {
+		if ($m['status'] !== 'active') {
+			throw new \DomainException('Die Partie ist beendet.');
+		}
+		$res = $m['white'] === $uid ? '0-1' : '1-0';
+		$this->update((int)$m['id'], ['status' => 'done', 'result' => $res, 'reason' => 'resign', 'updated' => time()], count($this->moves($m)));
+		$opp = $m['white'] === $uid ? $m['black'] : $m['white'];
+		$this->notify((int)$m['id'], $opp, 'end', $uid);
+		return $this->view($this->get((int)$m['id']), $uid);
+	}
+
+	/** $n schützt gegen gleichzeitige Züge: nur speichern, wenn die Zugzahl noch stimmt. */
+	private function update(int $id, array $set, int $n): void {
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_matches');
+		foreach ($set as $k => $v) {
+			$qb->set($k, $qb->createNamedParameter($v, is_int($v) ? IQueryBuilder::PARAM_INT : IQueryBuilder::PARAM_STR));
+		}
+		$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
+		$old = $this->get($id);
+		if ($old && count($this->moves($old)) !== $n) {
+			throw new \DomainException('Die Partie hat sich geändert – bitte neu laden.');
+		}
+		$qb->executeStatement();
+		try {
+			$this->refs->invalidateCache('schachtrainer-match-' . $id);
+		} catch (\Throwable $e) {
+		}
+	}
+
+	private function notify(int $id, string $to, string $subject, string $from): void {
+		try {
+			$old = $this->notes->createNotification();
+			$old->setApp(Application::APP_ID)->setUser($to)->setObject('match', (string)$id);
+			$this->notes->markProcessed($old);
+			$n = $this->notes->createNotification();
+			$n->setApp(Application::APP_ID)->setUser($to)->setDateTime(new \DateTime())
+				->setObject('match', (string)$id)->setSubject($subject, ['from' => $from]);
+			$this->notes->notify($n);
+		} catch (\Throwable $e) {
+		}
+	}
+
+	/** Kleines Brettbild für die Vorschau-Karte (Talk, Smart Picker). */
+	public function boardSvg(array $m, string $uid): string {
+		$fen = explode(' ', $m['fen'] ?: self::START)[0];
+		$flip = $m['black'] === $uid;
+		$mv = $this->moves($m);
+		$last = $mv ? end($mv) : '';
+		$g = ['k' => '♚', 'q' => '♛', 'r' => '♜', 'b' => '♝', 'n' => '♞', 'p' => '♟'];
+		$s = 40;
+		$o = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' . (8 * $s) . ' ' . (8 * $s) . '" width="320" height="320">';
+		$rows = explode('/', $fen);
+		$hl = [];
+		if ($last) {
+			$hl[] = substr($last, 0, 2);
+			$hl[] = substr($last, 2, 2);
+		}
+		foreach ($rows as $ri => $row) {
+			$f = 0;
+			foreach (str_split($row) as $ch) {
+				if (ctype_digit($ch)) {
+					for ($k = 0; $k < (int)$ch; $k++) {
+						$o .= $this->sq($f, 7 - $ri, $flip, $s, $hl);
+						$f++;
+					}
+					continue;
+				}
+				$o .= $this->sq($f, 7 - $ri, $flip, $s, $hl);
+				[$x, $y] = $this->xy($f, 7 - $ri, $flip, $s);
+				$white = ctype_upper($ch);
+				$o .= '<text x="' . ($x + $s / 2) . '" y="' . ($y + $s * 0.8) . '" font-size="' . ($s * 0.82) . '" text-anchor="middle" fill="' . ($white ? '#fafafa' : '#1b1b1b') . '" stroke="' . ($white ? '#1b1b1b' : '#fafafa') . '" stroke-width="' . ($white ? '1.2' : '0.6') . '" font-family="DejaVu Sans,Segoe UI Symbol,Noto Sans Symbols2,sans-serif">' . $g[strtolower($ch)] . '</text>';
+				$f++;
+			}
+		}
+		return $o . '</svg>';
+	}
+
+	private function xy(int $f, int $r, bool $flip, int $s): array {
+		return $flip ? [(7 - $f) * $s, $r * $s] : [$f * $s, (7 - $r) * $s];
+	}
+
+	private function sq(int $f, int $r, bool $flip, int $s, array $hl): string {
+		[$x, $y] = $this->xy($f, $r, $flip, $s);
+		$n = chr(97 + $f) . ($r + 1);
+		$c = in_array($n, $hl, true) ? (($f + $r) % 2 ? '#e8d38a' : '#c9b15c') : (($f + $r) % 2 ? '#efe6d6' : '#b59a78');
+		return '<rect x="' . $x . '" y="' . $y . '" width="' . $s . '" height="' . $s . '" fill="' . $c . '"/>';
+	}
+}
