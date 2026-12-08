@@ -33,8 +33,9 @@ class PageController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/')]
 	public function index(): TemplateResponse {
 		Util::addStyle(Application::APP_ID, 'main');
+		$go = (string)$this->request->getParam('go', '');
 		$r = new TemplateResponse(Application::APP_ID, 'main', [
-			'frame' => $this->urls->linkToRoute('schachtrainer.page.frame'),
+			'frame' => $this->urls->linkToRoute('schachtrainer.page.frame') . (preg_match('/^[a-z]{2,8}$/', $go) ? '#go=' . $go : ''),
 		]);
 		$csp = new ContentSecurityPolicy();
 		$csp->addAllowedFrameDomain("'self'");
@@ -69,6 +70,8 @@ class PageController extends Controller {
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
+			'ui' => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true) ?: new \stdClass(),
+			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 		]);
 		$html = str_replace(['__NONCE__', '__NCCFG__'], [$nonce, $cfg], $html);

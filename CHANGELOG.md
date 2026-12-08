@@ -1,7 +1,10 @@
 # Changelog
 
-## 1.2.0 – 2026-12-08
+## 1.2.1 – 2026-12-08
 ### Neu
+- **Persönliche Einstellungen** (Nextcloud → Einstellungen → Schachtrainer): Sprache, Zen-Modus, Lösen-Modus, Trainer, Heldenreise-Freischaltung,
+  Rangliste, Lichess-/Chess.com-Name; gelten auf allen Geräten. Import, Abgleich, Export und Protokoll als Links, die die App an der richtigen Stelle öffnen.
+  Das Zahnrad in der App entfällt in der Nextcloud.
 - **Einstellungen mit Verbindungstest:** „Verbindung testen“ prüft die Engine und erklärt Fehler in einem Satz
   (z. B. „Unter dieser Adresse läuft Ollama, nicht die Engine“, „Schlüssel ungültig“). KI-Status mit Anbieter und Modell, Knopf „KI testen“.
 - Verständliche Hinweise in der App, wenn „Spieler nachbauen“ nicht eingerichtet ist.

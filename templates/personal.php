@@ -1,0 +1,86 @@
+<?php
+/** @var array $_ */
+$ui = $_['ui'];
+$on = fn ($k, $d) => (string)($ui[$k] ?? $d) !== '0';
+$langs = ['' => 'Automatisch (wie die Nextcloud)', 'de' => 'Deutsch', 'en' => 'English', 'es' => 'Español', 'fr' => 'Français', 'pt' => 'Português', 'zh' => '中文', 'ru' => 'Русский'];
+$coaches = ['gustav' => 'Der blinde Gustav · Kreisklasse', 'erna' => 'Oma Erna · Kreisliga', 'theo' => 'Trainer Theo · Landesliga', 'fridolin' => 'Der spitzfindige Fridolin · Bundesliga', 'irina' => 'Die eiserne Irina · Großmeisterin'];
+$coach = (string)($ui['coach'] ?? 'erna');
+$coachOn = (string)($ui['coachOn'] ?? '1') !== '0';
+$go = fn ($g) => $_['app'] . '?go=' . $g;
+?>
+<div id="schachtrainer-personal" class="section">
+	<h2>Schachtrainer</h2>
+	<p class="settings-hint">Diese Einstellungen gelten auf allen deinen Geräten. Änderungen werden sofort gespeichert.</p>
+
+	<h3>Darstellung</h3>
+	<p>
+		<label for="stp-lang">Sprache</label><br>
+		<select id="stp-lang" data-k="lang">
+			<?php foreach ($langs as $k => $v) { ?>
+				<option value="<?php p($k); ?>" <?php if ((string)($ui['lang'] ?? '') === $k) { print_unescaped('selected'); } ?>><?php p($v); ?></option>
+			<?php } ?>
+		</select>
+	</p>
+	<p>
+		<input id="stp-zen" type="checkbox" class="checkbox" data-k="zen" <?php if ($on('zen', '1')) { print_unescaped('checked'); } ?>>
+		<label for="stp-zen">Zen-Modus beim Zug</label><br>
+		<span class="settings-hint">Sobald du ziehst, blendet sich alles außer Brett, Zugleiste und Kommentar aus – auch die Nextcloud-Leiste.</span>
+	</p>
+	<p>
+		<input id="stp-solve" type="checkbox" class="checkbox" data-k="solve" <?php if ($on('solve', '0')) { print_unescaped('checked'); } ?>>
+		<label for="stp-solve">Lösen-Modus in der Partie-Analyse</label><br>
+		<span class="settings-hint">Bei deinen Fehlern zeigt die Analyse nicht sofort den besseren Zug, sondern lässt dich ihn erst selbst suchen.</span>
+	</p>
+
+	<h3>Dein Trainer</h3>
+	<p>
+		<input id="stp-coachon" type="checkbox" class="checkbox" data-k="coachOn" <?php if ($coachOn) { print_unescaped('checked'); } ?>>
+		<label for="stp-coachon">Trainer schaut über die Schulter</label>
+	</p>
+	<p>
+		<label for="stp-coach">Trainer</label><br>
+		<select id="stp-coach" data-k="coach">
+			<?php foreach ($coaches as $k => $v) { ?>
+				<option value="<?php p($k); ?>" <?php if ($coach === $k) { print_unescaped('selected'); } ?>><?php p($v); ?></option>
+			<?php } ?>
+		</select><br>
+		<span class="settings-hint">Trainer, denen du in der Heldenreise noch nicht begegnet bist, übernehmen erst, wenn du sie freigeschaltet hast.</span>
+	</p>
+
+	<h3>Heldenreise</h3>
+	<p>
+		<input id="stp-lock" type="checkbox" class="checkbox" data-k="hjlock" <?php if ($on('hjlock', '1')) { print_unescaped('checked'); } ?>>
+		<label for="stp-lock">Gegner &amp; Trainer über die Reise freischalten</label>
+	</p>
+	<p>
+		<input id="stp-pub" type="checkbox" class="checkbox" data-k="pub" <?php if ($_['pub']) { print_unescaped('checked'); } ?>>
+		<label for="stp-pub">Meine Reise in der Rangliste „Die Helden der Cloud“ zeigen</label>
+	</p>
+
+	<h3>Konten</h3>
+	<p class="settings-hint">Damit die App deine Partien und Wertungen findet.</p>
+	<p>
+		<label for="stp-li">Lichess-Name</label><br>
+		<input id="stp-li" type="text" style="width:18em" data-k="lichess" value="<?php p($_['lichess']); ?>" autocomplete="off">
+	</p>
+	<p>
+		<label for="stp-cc">Chess.com-Name</label><br>
+		<input id="stp-cc" type="text" style="width:18em" data-k="chesscom" value="<?php p($_['chesscom']); ?>" autocomplete="off">
+	</p>
+
+	<h3>Partien und Daten</h3>
+	<ul class="stp-links">
+		<li><a href="<?php p($go('imp')); ?>">Partien importieren →</a> <span class="settings-hint">Lichess, Chess.com oder PGN</span></li>
+		<li><a href="<?php p($go('sync')); ?>">Auswertung &amp; Lichess-Abgleich →</a></li>
+		<li><a href="<?php p($_['pgn']); ?>">Alle Partien als PGN herunterladen</a></li>
+		<li><a href="<?php p($go('expo')); ?>">Eröffnung exportieren &amp; Optionen →</a> <span class="settings-hint">PGN, Lichess-Studie, Brett drehen, Pfeile</span></li>
+		<li><a href="<?php p($go('log')); ?>">Protokoll &amp; Transparenz →</a> <span class="settings-hint">was die App mit Stockfish und der KI macht</span></li>
+	</ul>
+	<p id="stp-msg" class="settings-hint" role="status"></p>
+</div>
+<style>
+#schachtrainer-personal h3{margin-top:24px}
+#schachtrainer-personal .stp-links{list-style:none;padding:0}
+#schachtrainer-personal .stp-links li{margin:8px 0}
+#schachtrainer-personal .stp-links a{text-decoration:underline}
+</style>

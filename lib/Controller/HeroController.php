@@ -94,6 +94,54 @@ class HeroController extends Controller {
 		return new JSONResponse(['ok' => true]);
 	}
 
+	/** Persönliche Einstellungen (früher das Zahnrad in der App). */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'PUT', url: '/api/ui')]
+	public function putUi(): JSONResponse {
+		$b = json_decode((string)file_get_contents('php://input'), true);
+		if (!is_array($b) || count($b) > 10) {
+			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
+		}
+		$ui = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'ui', '{}'), true);
+		$ui = is_array($ui) ? $ui : [];
+		foreach ($b as $k => $v) {
+			$v = (string)$v;
+			switch ($k) {
+				case 'lang':
+					if ($v !== '' && !preg_match('/^[a-z]{2}$/', $v)) {
+						return new JSONResponse(['detail' => 'Ungültige Sprache'], 400);
+					}
+					$ui['lang'] = $v;
+					break;
+				case 'zen': case 'solve': case 'hjlock': case 'coachOn':
+					$ui[$k] = $v === '0' ? '0' : '1';
+					break;
+				case 'coach':
+					if (!in_array($v, ['gustav', 'erna', 'theo', 'fridolin', 'irina'], true)) {
+						return new JSONResponse(['detail' => 'Unbekannter Trainer'], 400);
+					}
+					$ui['coach'] = $v;
+					break;
+				case 'lichess': case 'chesscom':
+					if ($v !== '' && !preg_match('/^[A-Za-z0-9_-]{2,30}$/', $v)) {
+						return new JSONResponse(['detail' => 'Ungültiger Benutzername'], 400);
+					}
+					$this->config->setUserValue($this->uid, Application::APP_ID, $k, $v);
+					break;
+				case 'pub':
+					$h = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'hero', '{}'), true);
+					$h = is_array($h) ? $h : [];
+					$h['pub'] = $v !== '0';
+					$h['xp'] = (int)($h['xp'] ?? 0);
+					$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($h, JSON_UNESCAPED_UNICODE));
+					break;
+			}
+		}
+		$ui['t'] = time();
+		$this->config->setUserValue($this->uid, Application::APP_ID, 'ui', json_encode($ui));
+		return new JSONResponse(['ok' => true]);
+	}
+
 	/** Rangliste: alle Helden, die ihre Reise zeigen – bei „nur mit Gruppenmitgliedern teilen“ nur aus gemeinsamen Gruppen. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/hero/board')]
