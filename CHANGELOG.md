@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.7 – 2026-12-09
+- Elo-Karte auf dem Handy: Lichess, Chess.com und Nextcloud stehen jeweils in einer eigenen Zeile ohne Umbruch.
+
 ## 1.2.6 – 2026-12-09
 - Elo-Karte mit Zeichen statt Wörtern: 🐇 Rapid, ⚡ Blitz, 🐢 Klassisch, 🧩 Aufgaben.
 - Handy-Reihenfolge: Errungenschaften jetzt vor dem Trainer; der Trainer leitet die Aufgaben darunter ein.
