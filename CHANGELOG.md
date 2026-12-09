@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.4 – 2026-12-09
+- **Trainer-Seite: kompakte Kacheln** für Tagesziel (mit Serie), Weekly Mission (mit Wochen-Serie), Tagesrätsel und
+  „Löse meine Stellung“ – zwei nebeneinander auf dem Handy; ein Tipp öffnet die Details als Popup
+  (Tagesziel-Popup mit allen Serien: Tagesziel, Bestwert, Tagesrätsel, Missionen in Folge).
+- **Reise in zwei Spalten:** links „📖 Story“ mit allen Kapiteln, rechts „✨ Spezial“ mit Saison-Kapitel, Revanchen,
+  Neues Spiel + und der Figuren-Galerie (als Popup).
+
 ## 1.3.3 – 2026-12-09
 - **Banner nach der Partie oben statt unten:** Auf dem iPhone fängt Safari Tipps am unteren Rand ab (blendet seine Leiste ein),
   dadurch ließ sich das ✕ nicht treffen. Jetzt erscheint der Banner oben, schließt bei Tipp auf den Banner, bei Tipp irgendwo
