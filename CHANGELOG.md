@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.6 – 2026-12-09
+- Elo-Karte mit Zeichen statt Wörtern: 🐇 Rapid, ⚡ Blitz, 🐢 Klassisch, 🧩 Aufgaben.
+- Handy-Reihenfolge: Errungenschaften jetzt vor dem Trainer; der Trainer leitet die Aufgaben darunter ein.
+
 ## 1.2.5 – 2026-12-09
 - **Trainer-Seite auf dem Handy neu sortiert:** 1. deine Elo (Lichess, Chess.com, Nextcloud), 2. Verlauf (jetzt auch mit der
   Schachtrainer-Elo), 3. Skill-Netz, 4. dein Trainer als Auswahlfeld mit seinem Kommentar, 5. Errungenschaften und Weekly Mission,

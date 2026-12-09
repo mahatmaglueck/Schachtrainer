@@ -477,10 +477,11 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .tabav{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;vertical-align:middle;line-height:18px;text-align:center;font-size:14px}.tabav[data-av]{font-size:0}
 #swtr,#colbl{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:699px){#tview:not(.hide){display:flex;flex-direction:column}#tview .tvgrid,#tview .tvnetw,#tview #tvtiles{display:contents}
-#tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #tvcosel{order:5}#tview #tvhello{order:6}
-#tview #wmach{order:7}#tview .wmmis{order:8}#tview .sodaily{order:9}#tview #soinbox,#tview .soinbox{order:10}#tview .tvgrid>div:last-child{order:11}
+#tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}#tview #tvcosel{order:6}#tview #tvhello{order:7}
+#tview .wmmis{order:8}#tview .sodaily{order:9}#tview #soinbox,#tview .soinbox{order:10}#tview .tvgrid>div:last-child{order:11}
 #tview #tvtiles>*{margin:6px 0}#tview #tvnet{max-height:300px;margin-top:6px}}
 .tvr>span{white-space:nowrap;min-width:3.4em;text-align:right}.tvrc>.tvh{margin:0 0 6px}
+.tvch small.tvico{font-size:17px;line-height:1}
 .tvcol{display:flex;align-items:center;gap:10px;margin:10px 0 6px;font-weight:650}.tvcol select{flex:1;min-width:0}
 .tvtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
 .wmt{display:block;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--surf,var(--card));border-radius:16px;padding:14px}.wmt.done{box-shadow:inset 0 0 0 1.5px #d4a017}.wma{cursor:pointer}
@@ -4032,7 +4033,7 @@ async function tvRatings(force){
 }
 function tvRateHTML(){
  const o=TV.rt||{},K=TV.sk&&TV.sk.kpi,kp=K?`<div class="tvrr tvkpi">${T('tv.kpi',K)}</div>`:'';let nc='';try{hjEloInit();const lE=(HJ.s.eloH||[]).slice(-1)[0];nc=`<div class="tvrr"><span class="tvsrc">Nextcloud</span><span class="tvch"><small>Schachtrainer</small><b>${HJ.s.elo}</b>${lE&&lE.d?`<i class="${lE.d>0?'up':'dn'}">${lE.d>0?'▲':'▼'}${Math.abs(lE.d)}</i>`:''}</span></div>`}catch(e){}if(!o.li&&!o.cc)return`<div class="tvrc"><p class="tvh">${esc(LANG=='de'||!LANG?'Deine Elo':'Your Elo')}</p>${nc}${kp}</div>`;
- const chip=(l,x)=>x?`<span class="tvch"><small>${l}</small><b>${x.r}</b>${x.prog?`<i class="${x.prog>0?'up':'dn'}">${x.prog>0?'▲':'▼'}${Math.abs(x.prog)}</i>`:''}</span>`:'';
+ const IC={[T('tv.r.rapid')]:'🐇',[T('tv.r.blitz')]:'⚡',[T('tv.r.classical')]:'🐢',[T('tv.r.puzzle')]:'🧩',[T('tv.r.ccpuzzle')]:'🧩'},chip=(l,x)=>x?`<span class="tvch" title="${esc(l)}"><small${IC[l]?' class="tvico"':''}>${IC[l]||l}</small><b>${x.r}</b>${x.prog?`<i class="${x.prog>0?'up':'dn'}">${x.prog>0?'▲':'▼'}${Math.abs(x.prog)}</i>`:''}</span>`:'';
  let h=`<div class="tvrc"><p class="tvh">${esc(LANG=='de'||!LANG?'Deine Elo':'Your Elo')}</p>`;
  if(o.li)h+=`<div class="tvrr"><span class="tvsrc">Lichess</span>${chip(T('tv.r.rapid'),o.li.rapid)}${chip(T('tv.r.blitz'),o.li.blitz)}${chip(T('tv.r.classical'),o.li.classical)}${chip(T('tv.r.puzzle'),o.li.puzzle)}</div>`;
  if(o.cc)h+=`<div class="tvrr"><span class="tvsrc">Chess.com</span>${chip(T('tv.r.rapid'),o.cc.rapid)}${chip(T('tv.r.blitz'),o.cc.blitz)}${chip(T('tv.r.ccpuzzle'),o.cc.puzzle)}</div>`;h+=nc+kp;
