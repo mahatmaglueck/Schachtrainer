@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.4 – 2026-12-09
+- **Elo statt Erfahrungspunkten:** Jede Partie gegen einen Gegner verändert deine Elo – ein Sieg bringt Punkte, eine Niederlage kostet
+  welche, je nach Stärke des Gegners (Startwert aus Lichess/Chess.com, sonst 800). Reise-Karte zeigt Elo, letzte Änderung,
+  Bestwert und Verlauf; die Rangliste der Helden der Cloud sortiert nach Elo; Errungenschaften „Elo 1000/1500/2000“.
+- **Meldungs-Banner:** Das ✕ schließt jetzt zuverlässig (auch auf dem iPhone); mehrere Meldungen kurz hintereinander
+  erscheinen gemeinsam in einem Banner statt nacheinander.
+
 ## 1.2.3 – 2026-12-09
 - **Schlag-Effekte auf jedem Brett:** nicht nur im Spiel, sondern auch beim Lernen, Üben, in Aufgaben, Endspielen und in der Analyse.
 

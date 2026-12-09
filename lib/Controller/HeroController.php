@@ -185,6 +185,8 @@ class HeroController extends Controller {
 				'name' => $this->name($id),
 				'me' => $isMe,
 				'xp' => max(0, (int)($h['xp'] ?? 0)),
+				'elo' => max(0, min(4000, (int)($h['elo'] ?? 0))),
+				'games' => max(0, (int)($h['eloN'] ?? 0)),
 				'title' => mb_substr((string)($h['title'] ?? ''), 0, 40),
 				'ch' => max(0, min(20, (int)($h['ch'] ?? 0))),
 				'stars' => max(0, min(999, (int)($h['st'] ?? 0))),
@@ -197,7 +199,7 @@ class HeroController extends Controller {
 			];
 		}
 		$res->closeCursor();
-		usort($out, fn ($a, $b) => $b['xp'] <=> $a['xp']);
+		usort($out, fn ($a, $b) => [$b['elo'], $b['xp']] <=> [$a['elo'], $a['xp']]);
 		return new JSONResponse(['list' => array_slice($out, 0, 50)]);
 	}
 }

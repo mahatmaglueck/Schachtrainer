@@ -4286,7 +4286,7 @@ function coPrepHTML(c0,rest,tail){
 function coMenu(){{const t=document.getElementById('swtr');if(t){let a='';try{a=hjAv(coach().id)}catch(x){}t.innerHTML=`<span class="tabav"${a}>${coach().e}</span> `;t.appendChild(document.createTextNode(T('tab.trainer')))}}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
  try{wmGameEnd()}catch(e){}
- try{hjEnd()}catch(e){}
+ try{hjGameEnd()}catch(e){}
  let hs='';try{hs=hjCoachEnd()}catch(e){}
  if(hs&&(!coachOn()||!CO.stats)){coSay(hs,'',[],{force:true});return}
  if(!coachOn()||!CO.stats)return;const s=CO.stats,c=coach(),acc=s.acc.length?Math.round(s.acc.reduce((x,y)=>x+y,0)/s.acc.length):null;
@@ -5199,7 +5199,7 @@ const HJ_DE=()=>LANG=='de';
 const HL=(o,f)=>HJ_DE()?o[f]:(o[f+'_en']!=null?o[f+'_en']:o[f]);
 /* Oberflächentexte der Reise: Deutsch, sonst Englisch */
 const HJT_={
- de:{hero:'Held',appr:'Lehrling aus Bauernhain',lvl:'Stufe',xp:'EP',tonext:'noch {n} bis Stufe {l}',next:'Weiter: {t}',figs:'Die Figuren deiner Reise',
+ de:{elo:'Elo',elobest:'Bestwert {n}',elolast:'letzte Partie {d}',elostart:'Startwert – spiel eine Partie',elowin:'Sieg gegen {n}',eloloss:'Niederlage gegen {n}',elodraw:'Remis gegen {n}',hero:'Held',appr:'Lehrling aus Bauernhain',lvl:'Stufe',xp:'EP',tonext:'noch {n} bis Stufe {l}',next:'Weiter: {t}',figs:'Die Figuren deiner Reise',
   chapter:'Kapitel',done:'geschafft',skipped:'übersprungen',here:'du bist hier',open:'offen',locked:'noch verschlossen',
   canskip:'Dein Rating ist hoch genug: Du kannst „{t}“ überspringen.',skip:'Kapitel überspringen',board:'Die Helden der Cloud',pub:'Meine Reise in der Rangliste zeigen',
   back:'← Zur Karte',duel:'⚔️ Duell gegen {n}',nextch:'Weiter: {t} →',fin:'Die Reise ist geschafft. Eine neue, schwerere Reise wartet.',
@@ -5213,7 +5213,7 @@ const HJT_={
   ngp:'Neue Reise beginnen ✦{n}',ngpq:'Die alten Gegner sind stärker geworden. Deine Erfahrung und dein Titel bleiben, die Kapitel beginnen von vorn.',ngpgo:'Neue Reise starten',ngpx:'Abbrechen',ngptag:'Reise ✦{n}',
   now:'Gerade',last:'Zuletzt aktiv',today:'heute',yday:'gestern',daysago:'vor {n} Tagen',stats:'Puzzles {t} · eigene Fehler {o} · Endspiele {e} · Eröffnungen {l}',
   lockedby:'🔒 Begegnest du in der Heldenreise – {w}',after:'nach {c}',later:'später'},
- en:{hero:'Hero',appr:'Apprentice from Pawnhollow',lvl:'Level',xp:'XP',tonext:'{n} to level {l}',next:'Next: {t}',figs:'The characters of your journey',
+ en:{elo:'Elo',elobest:'Best {n}',elolast:'last game {d}',elostart:'Starting value – play a game',elowin:'Win against {n}',eloloss:'Loss against {n}',elodraw:'Draw against {n}',hero:'Hero',appr:'Apprentice from Pawnhollow',lvl:'Level',xp:'XP',tonext:'{n} to level {l}',next:'Next: {t}',figs:'The characters of your journey',
   chapter:'Chapter',done:'completed',skipped:'skipped',here:'you are here',open:'open',locked:'still locked',
   canskip:'Your rating is high enough: you may skip “{t}”.',skip:'Skip chapter',board:'Heroes of the cloud',pub:'Show my journey on the leaderboard',
   back:'← Back to the map',duel:'⚔️ Duel {n}',nextch:'Next: {t} →',fin:'The journey is complete. A new, harder journey awaits.',
@@ -5236,7 +5236,7 @@ function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
-  const sx=s=>(s.ngp||0)*1e7+(s.xp||0);
+  const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
   if(h&&typeof h=='object'&&sx(h)>sx(HJ.s)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s))}
   else if(sx(HJ.s)>(h?sx(h):-1))hjSave()}catch(e){}
 }
@@ -5476,7 +5476,7 @@ hjFix();
 
 /* ---------- Spielerstärke, Werte-Schwellen ---------- */
 function hjRating(){const R=(typeof TV!='undefined'&&TV.rt)||{},v=[];[R.li&&R.li.rapid,R.li&&R.li.blitz,R.li&&R.li.classical,R.cc&&R.cc.rapid,R.cc&&R.cc.blitz].forEach(x=>{if(x&&x.r&&x.n>=10)v.push(x.r)});return v.length?Math.max(...v):null}
-function hjCanSkip(c){if(!c.boss||hjChDone(c)||!hjChOpen(c)||HJ.s.ngp)return false;const b=CHARS.find(x=>x.id==c.boss),r=hjRating();return!!(b&&r&&r>=b.elo+150)}
+function hjCanSkip(c){if(!c.boss||hjChDone(c)||!hjChOpen(c)||HJ.s.ngp)return false;const b=CHARS.find(x=>x.id==c.boss),r=Math.max(hjRating()||0,(HJ.s.eloN||0)>=5?HJ.s.elo||0:0);return!!(b&&r&&r>=b.elo+150)}
 function hjSk(){try{if(!TV.data)return null;return TV.sk||tvSkills()}catch(e){return null}}
 function hjReq(s){const q=s.task.req;if(!q)return null;const sk=hjSk(),miss=[];let unk=0;
  Object.entries(q).forEach(([k,need])=>{const o=sk&&sk[k];if(!o||o.v==null||o.n<3){unk++;return}if(o.v<need)miss.push(`${o.l} ≥ ${need} (${NF(o.v)})`)});
@@ -5529,10 +5529,28 @@ function hjEnd(){
   hjDone(s,xp,won?HJT('win',{n:nm}):need=='face'?HJT('faced'):HJT('played'));
  }else{HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();hjToast(draw?HJT('drawm'):HJT('lost'),xp)}
 }
-function hjToast(t,xp){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
- el.innerHTML=`<span>${esc(t)}${xp?` <b>+${xp} ${HJT('xp')}</b>`:''}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
- el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{el.classList.remove('on');try{zenOff()}catch(e){}goTab('held')};$('hjtx').onclick=()=>el.classList.remove('on');
- clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('on'),9000)}
+function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
+ if(typeof b!='string'){b=HJ.eloT&&Date.now()-HJ.eloT.ts<5000?HJ.eloT.s:'';HJ.eloT=null}
+ if(!el.classList.contains('on'))HJ.tq=[];HJ.tq=(HJ.tq||[]).filter(x=>x.t!=t);HJ.tq.push({t,b});if(HJ.tq.length>3)HJ.tq.shift();
+ el.innerHTML=`<span>${HJ.tq.map(x=>`${esc(x.t)}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
+ const off=()=>{el.classList.remove('on');HJ.tq=[];clearTimeout(el.t)};
+ el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{off();try{zenOff()}catch(e){}goTab('held')};
+ const x=$('hjtx');x.onclick=e=>{e.stopPropagation();off()};x.addEventListener('touchend',e=>{e.preventDefault();e.stopPropagation();off()},{passive:false});
+ clearTimeout(el.t);el.t=setTimeout(off,9000)}
+/* ---------- Elo: jede Partie gegen einen Gegner zählt, Sieg gibt Punkte, Niederlage kostet Punkte ---------- */
+function hjEloInit(){if(HJ.s.elo)return;const r=hjRating();HJ.s.elo=r?Math.round(r):800;HJ.s.eloN=0;HJ.s.eloH=[];HJ.s.eloBest=HJ.s.elo}
+function hjEloRes(){let res=PG.over&&PG.over.res;if(!res){if(game.in_checkmate())res=game.turn()=='w'?'0-1':'1-0';else if(game.game_over())res='1/2-1/2'}return res}
+function hjEloGame(){
+ if(view!='spiel'||mode!='play'||!game||game.__elo)return null;const c=curChar();if(!c||!c.elo)return null;
+ const res=hjEloRes();if(!res)return null;game.__elo=1;hjEloInit();
+ const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',sc=won?1:draw?.5:0,R=HJ.s.elo,E=1/(1+Math.pow(10,(c.elo-R)/400)),K=(HJ.s.eloN||0)<20?40:24;
+ let d=Math.round(K*(sc-E));if(!d&&sc!=E)d=sc>E?1:-1;
+ HJ.s.elo=Math.max(100,R+d);HJ.s.eloN=(HJ.s.eloN||0)+1;HJ.s.eloBest=Math.max(HJ.s.eloBest||0,HJ.s.elo);
+ (HJ.s.eloH=HJ.s.eloH||[]).push({t:Date.now(),r:HJ.s.elo,d,o:c.id,s:sc});if(HJ.s.eloH.length>60)HJ.s.eloH.splice(0,HJ.s.eloH.length-60);
+ const txt=(d>=0?'+':'−')+Math.abs(d)+' Elo → '+HJ.s.elo;HJ.eloT={s:txt,ts:Date.now()};hjSave();return{d,won,draw,n:c.n,txt}}
+function hjGameEnd(){const dl=HJ.s.duel;let e=null;try{e=hjEloGame()}catch(x){}try{hjEnd()}catch(x){}
+ if(e&&!dl){HJ.eloT=null;hjToast(HJT(e.won?'elowin':e.draw?'elodraw':'eloloss',{n:e.n}),e.txt)}}
+function hjEloD(d){return d==null?'':(d>=0?'+':'−')+Math.abs(d)}
 
 /* ---------- Ansicht ---------- */
 function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
@@ -5545,9 +5563,9 @@ function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY)
 function hjRender(){
  const el=$('hview');if(!el)return;
  if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null));return}
- const xp=HJ.s.xp||0,lv=hjLvl(),pr=Math.round((xp%HJ_LVL)/HJ_LVL*100),a=hjActive(),ini=hjName().trim().slice(0,1).toUpperCase();
+ hjEloInit();const a=hjActive(),EL=HJ.s.elo,lastE=(HJ.s.eloH||[]).slice(-1)[0],eh=(HJ.s.eloH||[]).slice(-20),ini=hjName().trim().slice(0,1).toUpperCase();
  const D=HJ.s.day,dn=D.d==hjToday()?D.n:0,sn=hjStreak();
- let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))} · ${HJT('lvl')} ${lv}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small><div class="hjxp"><i style="width:${pr}%"></i></div><small>${xp} ${HJT('xp')} · ${HJT('tonext',{n:HJ_LVL-xp%HJ_LVL,l:lv+1})}</small></div></div>`;
+ let h=`<div class="hjhead"><span class="hjav"${hjAv('held')}>${esc(ini)}</span><div><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small><div class="hjelo"><b>${EL}</b> <span>${HJT('elo')}</span>${lastE?` <em class="${lastE.d<0?'neg':''}">${hjEloD(lastE.d)}</em>`:''}${hjSpark(eh)}</div><small>${lastE?HJT('elolast',{d:hjEloD(lastE.d)})+' · '+HJT('elobest',{n:HJ.s.eloBest||EL}):HJT('elostart')}</small></div></div>`;
  h+=`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span><b>${sn?HJT(sn==1?'streak':'streaks',{n:sn}):''}</b></div>`;
  const rv=hjRevs()[0];
  if(rv){const b=CHARS.find(x=>x.id==rv.task.bot)||{n:rv.task.bot};h+=`<div class="cobub mini hjrev"><span class="coav"${hjAv(b.id)}>${b.e||'⚔️'}</span><div class="cotx"><b>${esc(HJT('rev'))}</b><p>${esc(HJT('revtx',{n:b.n}))}</p><div class="cobtns"><button class="btn pri" data-hjrev="${rv.k}">${esc(HJT('revgo'))}</button></div></div></div>`}
@@ -5609,7 +5627,7 @@ function hjBoardHTML(){
  if(L.length<2)return`<p class="hint">${esc(HJT('alone'))}</p>`;
  return'<ol class="hjrank">'+L.map((r,i)=>{const cs=r.cur&&hjStep(r.cur),cc=cs&&HCH.find(c=>c.id==cs.ch),st=r.streak||0,c=r.cnt||{};
   const where=cs?`${HL(cc,'t')} – ${HL(cs,'t')}`:(r.ch>=HCH.length?HJT('finished'):'–');
-  return`<li class="${r.me?'me':''}${HJ.det===i?' open':''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||HJT('appr2'))} · ${HJT('lvl')} ${1+Math.floor((r.xp||0)/HJ_LVL)}${r.ngp?' · ✦'+(r.ngp+1):''}${st?' · 🔥'+st:''}</small></span><span class="hjrx">${r.xp} ${HJT('xp')}${r.stars?`<small>★ ${r.stars}</small>`:''}</span></div>`+
+  return`<li class="${r.me?'me':''}${HJ.det===i?' open':''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||HJT('appr2'))} ${r.ngp?' · ✦'+(r.ngp+1):''}${st?' · 🔥'+st:''}</small></span><span class="hjrx">${r.elo||'–'} ${HJT('elo')}${r.stars?`<small>★ ${r.stars}</small>`:''}</span></div>`+
    (HJ.det===i?`<div class="hjdet"><p><b>${esc(HJT('now'))}:</b> ${esc(where)}</p><p>${esc(HJT('stats',{t:c.tac||0,o:c.own||0,e:c.end||0,l:c.line||0}))}</p><p><b>${esc(HJT('last'))}:</b> ${esc(hjAgo(r.last))}${r.dayn!=null?` · ${esc(HJT('goalx',{n:Math.min(r.dayn,HJ_GOAL),g:HJ_GOAL}))}`:''}</p></div>`:'')+'</li>'}).join('')+'</ol>';
 }
 
@@ -5755,7 +5773,7 @@ function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
  HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>A.push({ico:HCH.find(c=>c.id==s.ch).ico,t:HL(s,'reward'),d:HL(HCH.find(c=>c.id==s.ch),'t'),ok:!!S.done[s.k]&&!S.skip[s.k],col:['#c9a25a','#5b4220']}));
  A.push({ico:'🏆',t:de?'Meister':'Master',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:S.res&&['win','draw'].includes(S.res.turm2),col:['#e0b43a','#7a4d00']});
  const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,d:de?'Tagesziel an Tagen in Folge':'Daily goal on consecutive days',ok:st>=n,col:['#e98a3a','#8a3a10']}));
- [[5,'⭐'],[10,'🌟']].forEach(([n,i])=>A.push({ico:i,t:(de?'Stufe ':'Level ')+n,d:de?'Erfahrungspunkte gesammelt':'Experience collected',ok:hjLvl()>=n,col:['#9a86d8','#3d2f7a']}));
+ [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({ico:i,t:'Elo '+n,d:de?'In Partien gegen deine Gegner erreicht':'Reached in games against your opponents',ok:(HJ.s.eloBest||0)>=n,col:['#9a86d8','#3d2f7a']}));
  A.push({ico:'🧩',t:de?'100 Puzzles':'100 puzzles',d:de?'Taktik und eigene Fehler':'Tactics and own mistakes',ok:(S.cnt.tac||0)+(S.cnt.own||0)>=100,col:['#6fb3a8','#1f5c53']});
  A.push({ico:'♜',t:de?'10 Endspiele':'10 endgames',d:de?'sauber zu Ende gespielt':'played cleanly to the end',ok:(S.cnt.end||0)>=10,col:['#8aa0b3','#34495e']});
  CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id];A.push({av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,d:'≈ '+c.elo,ok:!!(o&&o.w),col:['#b8a27a','#4f3d22']})});
@@ -5993,6 +6011,11 @@ function fxWatch(b){if(!b||b.__fx)return;b.__fx=1;b.__fxs=fxSnap(b);
   let by='me';try{if(view=='spiel'&&mode=='play'&&d.color!=side)by='bot'}catch(e){}
   try{fxMove(d,by,b)}catch(e){}}).observe(b,{childList:true});}
 ['board','zboard'].forEach(id=>{try{fxWatch($(id))}catch(e){}});
+
+function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min(...v),mx=Math.max(...v),W=90,H=22,sp=mx-mn||1;
+ const pts=v.map((r,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-2-(r-mn)/sp*(H-4)).toFixed(1)}`).join(' ');
+ return`<svg class="hjspark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+{const st=document.createElement('style');st.textContent=`.hjelo{display:flex;align-items:baseline;gap:4px;margin:4px 0 2px}.hjelo b{font-size:24px;line-height:1}.hjelo span{font-size:13px;color:var(--mute)}.hjelo em{font-style:normal;font-weight:650;color:#2e8b57;font-size:14px}.hjelo em.neg,.hjtoast b.neg{color:#e05252}.hjtoast b{color:#3cb371}.hjelo .hjspark{margin-left:auto;color:var(--mute);align-self:center}`;document.head.appendChild(st)}
 
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){}}}}
 function setView(v){try{zenOff()}catch(e){}return setView0(v)}

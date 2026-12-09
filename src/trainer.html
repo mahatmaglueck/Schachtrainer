@@ -2403,7 +2403,7 @@ function coPrepHTML(c0,rest,tail){
 function coMenu(){{const t=document.getElementById('swtr');if(t){let a='';try{a=hjAv(coach().id)}catch(x){}t.innerHTML=`<span class="tabav"${a}>${coach().e}</span> `;t.appendChild(document.createTextNode(T('tab.trainer')))}}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
  try{wmGameEnd()}catch(e){}
- try{hjEnd()}catch(e){}
+ try{hjGameEnd()}catch(e){}
  let hs='';try{hs=hjCoachEnd()}catch(e){}
  if(hs&&(!coachOn()||!CO.stats)){coSay(hs,'',[],{force:true});return}
  if(!coachOn()||!CO.stats)return;const s=CO.stats,c=coach(),acc=s.acc.length?Math.round(s.acc.reduce((x,y)=>x+y,0)/s.acc.length):null;
