@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.0 – 2026-12-09
+### Neu
+- **Taktik-Aufgaben teilen:** Lernen → Taktik hat jetzt „🧩 Teilen“ – die Aufgabe geht als „Löse meine Stellung“ an Freunde.
+- **Trainer-Seite am Desktop** in derselben Reihenfolge wie auf dem Handy; Trainer-Wahl als Popup („ändern“) wie bei Üben → Gegner.
+- **Errungenschaften:** 12 Taktik-Motive (Gabel, Fesselung, Spieß, Abzug, Verteidigung, hängende Figur, Opfer, Matt in 1/2,
+  Grundreihenmatt, Umwandlung, Doppelschach) und Wappen-Meilensteine; im Popup nach Bereichen gruppiert.
+- **Weekly Missions nach Elo-Stufe:** sechs neue Missionen (Entwickler, Burgherr, Gabelmeister, Endspiel-Profi, Saubermann) neben den
+  bisherigen; ohne genug Analysedaten wählt die App eine typische Schwäche deiner Elo-Stufe (unter 1000, bis 1400, bis 1800, darüber).
+  Passende Taktik-Aufgaben und Endspiel-Training zählen mit.
+- **Üben → Gegner:** unter dem aktuellen Gegner zwei Spalten – links die Reise-Gegner, rechts Spezial (nachgebaute und eigene Gegner).
+
 ## 1.2.7 – 2026-12-09
 - Elo-Karte auf dem Handy: Lichess, Chess.com und Nextcloud stehen jeweils in einer eigenen Zeile ohne Umbruch.
 
