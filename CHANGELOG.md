@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1
+- Reise: neue Heldenkarte – Elo groß, Verlaufskurve mit Bestwert-Linie und Achse (grün/rot je Trend), Kapitel-Fortschritt als Ring und Balken, Tagesziel und Serie in der Karte
+- Mentor-Nachricht als Sprechblase mit Bild links und kleinem Weiter-Knopf
+- Desktop: Heldenkarte zweispaltig mit breiter Kurve
+
 ## 1.4.0
 - Keine Rückfrage „Laufende Partie verwerfen?“ mehr beim Gegnerwechsel
 - Spielen: Gegnerauswahl im Fenster zweispaltig (Reise | Spezial)
