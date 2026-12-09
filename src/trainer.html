@@ -1973,7 +1973,7 @@ function charBook(c){
 }
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
- const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}setTimeout(()=>{try{fxMove(r,'bot')}catch(e){}},0);SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
+ const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
  const bk=c.bot?null:charBook(c);
  if(!bk&&window.__SERVER&&typeof api=='function'){
   const moves=game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));
@@ -2024,7 +2024,6 @@ function askPromo(from,to){
 }
 function doHuman(m){
  const fb=game.fen(),r=game.move(m);sel=null;if(!r){draw();return}
- setTimeout(()=>{try{fxMove(r,'me')}catch(e){}},0);
  CO.arrows=[];
  if(view=='spiel'){const c=curChar();SP.react=pickSay(c,r,'me');SP.say=SP.react}
  trace('');if(book)msg('');

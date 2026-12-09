@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.3 – 2026-12-09
+- **Schlag-Effekte auf jedem Brett:** nicht nur im Spiel, sondern auch beim Lernen, Üben, in Aufgaben, Endspielen und in der Analyse.
+
 ## 1.2.2 – 2026-12-09
 ### Neu
 - **Schlag-Effekte:** Beim Schlagen passiert etwas auf dem Brett, je nachdem wer wen schlägt – Springer-Huftritt, Läufer-Schnitt,
