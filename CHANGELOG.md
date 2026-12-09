@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.8 – 2026-12-09
+- **Errungenschaften stark erweitert (57):** nach den fünf Phasen plus Partien, Gemeinsam, Reise und Gegner – u. a.
+  Linienläufer, Burgherr, Konterkönig, Scharfschütze (!), Geniestreich (!!), Endspiel-Profi, Bauer wird Dame, Rätselknacker,
+  Früher Vogel, Saubere Weste, Patzer-Sammler (??), Drama-Queen, Damenjäger, Riesentöter, Blitzsieg, Marathon,
+  Matt mit jeder Figur, Rätselbote, Wappenträger.
+- **Mehrfach freischaltbar:** Jede Errungenschaft zählt weiter; ×N am Wappen zeigt, wie oft sie erreicht wurde, ein Balken
+  den Weg zur nächsten Stufe. Neue Stufen melden sich mit einem Banner.
+- **Erklärung per Tipp:** Ein Tipp auf eine Errungenschaft zeigt oben, worum es geht, wie oft sie erreicht wurde und
+  was zur nächsten Stufe fehlt.
+- **Fehler behoben:** „Sieg gegen …“ wurde nie freigeschaltet – Siege gegen Gegner werden jetzt gezählt.
+
 ## 1.3.7 – 2026-12-09
 - Trainer-Seite: Die Einträge unter Eröffnung, Mittelspiel, Endspiel, Taktik und Sicherheit sind jetzt Kacheln im Stil
   der Kacheln darüber (Wappen, Name, Prozent, Balken) – Reihenfolge und Inhalt unverändert; Farbe des Wappens nach Stand

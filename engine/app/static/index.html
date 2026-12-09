@@ -5387,6 +5387,7 @@ function hjEloGame(){
  let d=Math.round(K*(sc-E));if(!d&&sc!=E)d=sc>E?1:-1;
  HJ.s.elo=Math.max(100,R+d);HJ.s.eloN=(HJ.s.eloN||0)+1;HJ.s.eloBest=Math.max(HJ.s.eloBest||0,HJ.s.elo);
  (HJ.s.eloH=HJ.s.eloH||[]).push({t:Date.now(),r:HJ.s.elo,d,o:c.id,s:sc});if(HJ.s.eloH.length>60)HJ.s.eloH.splice(0,HJ.s.eloH.length-60);
+ try{hjGameAch(won,draw,c,R)}catch(x){}
  const txt=(d>=0?'+':'−')+Math.abs(d)+' Elo → '+HJ.s.elo;HJ.eloT={s:txt,ts:Date.now()};hjSave();return{d,won,draw,n:c.n,txt}}
 function hjGameEnd(){const dl=HJ.s.duel;let e=null;try{e=hjEloGame()}catch(x){}try{hjEnd()}catch(x){}
  if(e&&!dl){HJ.eloT=null;hjToast(HJT(e.won?'elowin':e.draw?'elodraw':'eloloss',{n:e.n}),e.txt)}}
@@ -5644,17 +5645,57 @@ const HJ_MOT=[['fork',10,'🍴',['Gabeln','forks'],'Gabelmeister','Fork master']
  ['promotion',5,'👸',['Umwandlungen','promotions'],'Bauer wird Dame','Pawn to queen'],['doubleCheck',3,'⚡',['Doppelschachs','double checks'],'Doppelschlag','Double strike']];
 function hjThN(k){const a=(HJ.s.th||{})[k]||0;let b=0;try{const t=TV.data&&TV.data.tac&&TV.data.tac.themes&&TV.data.tac.themes[k];b=t?(t.ok||0):0}catch(e){}return Math.max(a,b)}
 function hjTh(themes){if(!themes)return;HJ.s.th=HJ.s.th||{};String(themes).split(/[ ,]+/).forEach(t=>{if(HJ_MOT.some(m=>m[0]==t))HJ.s.th[t]=(HJ.s.th[t]||0)+1});hjSave()}
+/* ================= Errungenschaften: mehrfach freischaltbar, mit Erklärung ================= */
+function hjAcc(k,n){const S=HJ.s;S.ac=S.ac||{};S.ac[k]=(S.ac[k]||0)+(n||1);hjSave();clearTimeout(HJ.achT);HJ.achT=setTimeout(hjAchCheck,600)}
+function hjAcN(k){return(HJ.s.ac||{})[k]||0}
+function hjGameAch(won,draw,c,R){const hv=game.history({verbose:true}),my=hv.filter(m=>m.color==side),pl=hv.length;
+ {const O=HJ.s.opp=HJ.s.opp||{},o=O[c.id]=O[c.id]||{};if(o.w===true)o.w=1;if(won)o.w=(o.w||0)+1;else if(draw)o.d=(o.d||0)+1;else o.l=(o.l||0)+1}
+ hjAcc(won?'win':draw?'draw':'loss');if(won&&c.elo-R>=200)hjAcc('upset');if(won&&pl<=50)hjAcc('fast');if(pl>=120)hjAcc('long');
+ if(won&&game.in_checkmate()){const l=hv[hv.length-1];if(l&&l.color==side)hjAcc('mate_'+l.piece)}
+ const pr=my.filter(m=>m.flags.includes('p')).length;if(pr)hjAcc('promo',pr);
+ if(my.slice(0,12).some(m=>m.flags.includes('k')||m.flags.includes('q')))hjAcc('castle');
+ try{if(pl>=20&&wmScan2(hv,side,'clean'))hjAcc('clean')}catch(e){}}
+/* [id, Bereich, Zeichen, Farben, Titel de, Titel en, Erklärung de, Erklärung en, Schritt, Zählung] */
+const HJ_RA=[
+ ['line','open','📚',['#c9a25a','#5b4220'],'Linienläufer','Line runner','Spiele Eröffnungs-Linien aus deinem Repertoire unter „Lernen“ bis zum Ende durch. Alle 10 Linien gibt es eine Stufe mehr.','Play repertoire lines to the end under “Learn”. Every 10 lines earns another level.',10,()=>(HJ.s.cnt||{}).line||0],
+ ['castle','open','🏯',['#9c8fc4','#3e3366'],'Burgherr','Castle lord','Rochiere in einer Partie spätestens im 12. Zug – so steht dein König früh sicher. Alle 5 Partien eine Stufe.','Castle by move 12 in a game. Every 5 games a level.',5,()=>hjAcN('castle')],
+ ['konter','mid','↩️',['#d9705a','#7a2410'],'Konterkönig','Counter king','Schlage sofort auf dem Feld zurück, auf dem der Gegner gerade geschlagen hat – das Brett wird rot. Alle 5 Konter eine Stufe.','Recapture immediately on the square your opponent just captured on. Every 5 a level.',5,()=>hjAcN('konter')],
+ ['q_b','mid','❗',['#6fb37f','#1f5c33'],'Scharfschütze','Sharpshooter','Ein Schlag, den Stockfish mit „!“ bewertet: der beste Zug und deutlich besser als alles andere. Alle 10 eine Stufe.','A capture Stockfish rates “!”. Every 10 a level.',10,()=>hjAcN('q_b')],
+ ['q_bb','mid','‼️',['#5dcaa5','#085041'],'Geniestreich','Stroke of genius','Ein brillanter Schlag „!!“: Du gibst Material her und stehst trotzdem besser – oder setzt mit dem Schlag matt. Jeder einzelne zählt.','A brilliant capture “!!”: you give up material and are still better. Every single one counts.',1,()=>hjAcN('q_bb')],
+ ['end','end','♜',['#8aa0b3','#34495e'],'Endspiel-Profi','Endgame pro','Spiele Endspiele im Training sauber zu Ende. Alle 10 eine Stufe.','Finish endgame drills cleanly. Every 10 a level.',10,()=>(HJ.s.cnt||{}).end||0],
+ ['promo','end','👸',['#e0b43a','#7a4d00'],'Bauer wird Dame','Pawn to queen','Wandle in einer Partie einen Bauern um. Alle 3 Umwandlungen eine Stufe.','Promote a pawn in a game. Every 3 a level.',3,()=>hjAcN('promo')],
+ ['tac','tac','🧩',['#6fb3a8','#1f5c53'],'Rätselknacker','Puzzle cracker','Löse Taktik-Aufgaben. Alle 50 eine Stufe.','Solve tactics puzzles. Every 50 a level.',50,()=>((HJ.s.cnt||{}).tac||0)+((HJ.s.cnt||{}).own||0)],
+ ['daily','tac','🌅',['#e98a3a','#8a3a10'],'Früher Vogel','Early bird','Löse das Tagesrätsel – für alle in deiner Cloud dasselbe. Alle 7 eine Stufe.','Solve the daily puzzle. Every 7 a level.',7,()=>hjAcN('daily')],
+ ['clean','safe','✨',['#c9b25a','#6b5a10'],'Saubere Weste','Clean sheet','Spiele eine Partie (ab 10 Zügen), ohne eine Figur hängen zu lassen. Alle 3 Partien eine Stufe.','Play a game (10+ moves) without leaving a piece hanging. Every 3 a level.',3,()=>hjAcN('clean')],
+ ['q_xx','safe','🙈',['#a3a3a3','#4a4a4a'],'Patzer-Sammler','Blunder collector','Jeder Meister hat gepatzt. Diese Errungenschaft zählt deine „??“-Schläge – nicht als Strafe, sondern als Beweis, dass du spielst. Alle 10 eine Stufe.','Every master has blundered. Counts your “??” captures. Every 10 a level.',10,()=>hjAcN('q_xx')],
+ ['dramaLoss','safe','🎭',['#9b6bb3','#3e1f52'],'Drama-Queen','Drama queen','Deine Dame oder dein Turm ist in einer Drama-Szene gefallen. Leiden gehört dazu. Alle 3 eine Stufe.','Your queen or rook fell in a drama scene. Every 3 a level.',3,()=>hjAcN('dramaLoss')],
+ ['dramaWin','tac','🗡️',['#d4537e','#72243e'],'Damenjäger','Queen hunter','Du hast dem Gegner mit einem starken Schlag die Dame abgenommen – er hat seine letzten Worte gesprochen. Jede zählt.','You took the opponent’s queen with a strong capture. Each one counts.',1,()=>hjAcN('dramaWin')],
+ ['win','game','🏆',['#e0b43a','#7a4d00'],'Sieger','Winner','Gewinne Partien gegen deine Gegner. Alle 10 Siege eine Stufe.','Win games against your opponents. Every 10 wins a level.',10,()=>hjAcN('win')],
+ ['upset','game','🪨',['#b8a27a','#4f3d22'],'Riesentöter','Giant slayer','Besiege einen Gegner, der mindestens 200 Elo stärker ist als du. Jeder Sieg zählt.','Beat an opponent at least 200 Elo stronger. Each win counts.',1,()=>hjAcN('upset')],
+ ['draw','game','🤝',['#8aa0b3','#34495e'],'Friedensstifter','Peacemaker','Spiele Remis. Alle 5 eine Stufe.','Draw games. Every 5 a level.',5,()=>hjAcN('draw')],
+ ['loss','game','🌱',['#7fb069','#2f5a1e'],'Steh wieder auf','Get back up','Jede Niederlage ist eine Lektion. Alle 10 Niederlagen eine Stufe – Hauptsache, du spielst weiter.','Every loss is a lesson. Every 10 a level.',10,()=>hjAcN('loss')],
+ ['fast','game','⚡',['#efa027','#854f0b'],'Blitzsieg','Lightning win','Gewinne in höchstens 25 Zügen. Alle 3 eine Stufe.','Win in 25 moves or fewer. Every 3 a level.',3,()=>hjAcN('fast')],
+ ['long','game','🏃',['#9c8fc4','#3e3366'],'Marathon','Marathon','Spiele eine Partie mit mindestens 60 Zügen. Alle 3 eine Stufe.','Play a game of 60+ moves. Every 3 a level.',3,()=>hjAcN('long')],
+ ['mate_p','game','♟',['#b4b2a9','#444441'],'Bauernmatt','Pawn mate','Setze mit einem Bauernzug matt – selten und wunderschön.','Deliver mate with a pawn move.',1,()=>hjAcN('mate_p')],
+ ['mate_n','game','♞',['#b4b2a9','#444441'],'Springermatt','Knight mate','Setze mit dem Springer matt.','Deliver mate with a knight.',1,()=>hjAcN('mate_n')],
+ ['mate_b','game','♝',['#b4b2a9','#444441'],'Läufermatt','Bishop mate','Setze mit dem Läufer matt.','Deliver mate with a bishop.',1,()=>hjAcN('mate_b')],
+ ['mate_r','game','♜',['#b4b2a9','#444441'],'Turmmatt','Rook mate','Setze mit dem Turm matt.','Deliver mate with a rook.',1,()=>hjAcN('mate_r')],
+ ['mate_q','game','♛',['#b4b2a9','#444441'],'Damenmatt','Queen mate','Setze mit der Dame matt.','Deliver mate with the queen.',1,()=>hjAcN('mate_q')],
+ ['mate_k','game','♚',['#e0b43a','#7a4d00'],'Königsmatt','King mate','Setze matt, indem dein König zieht – eine echte Rarität (meist per Abzugsschach oder Rochade).','Deliver mate with a king move – a real rarity.',1,()=>hjAcN('mate_k')],
+ ['share','social','✉️',['#c9a25a','#5b4220'],'Rätselbote','Puzzle messenger','Schicke Freunden eine Stellung als „Löse meine Stellung“. Alle 5 eine Stufe.','Send friends a “solve my position” puzzle. Every 5 a level.',5,()=>hjAcN('share')],
+ ['crest','social','🛡️',['#a3c47a','#3d5a1e'],'Wappenträger','Crest bearer','Schaffe eine Weekly Mission – jede Woche gibt es ein neues Wappen.','Complete a weekly mission – a new crest every week.',1,()=>(HJ.s.badges||[]).length]];
+const HJ_CAT={open:['Eröffnung','Opening'],mid:['Mittelspiel','Middlegame'],end:['Endspiel','Endgame'],tac:['Taktik','Tactics'],safe:['Sicherheit','Safety'],game:['Partien','Games'],social:['Gemeinsam','Together'],story:['Reise und Meilensteine','Journey and milestones'],opp:['Siege gegen Gegner','Wins against opponents']};
 function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
- HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>A.push({ico:HCH.find(c=>c.id==s.ch).ico,t:HL(s,'reward'),d:HL(HCH.find(c=>c.id==s.ch),'t'),ok:!!S.done[s.k]&&!S.skip[s.k],col:['#c9a25a','#5b4220']}));
- A.push({ico:'🏆',t:de?'Meister':'Master',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:S.res&&['win','draw'].includes(S.res.turm2),col:['#e0b43a','#7a4d00']});
- const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,d:de?'Tagesziel an Tagen in Folge':'Daily goal on consecutive days',ok:st>=n,col:['#e98a3a','#8a3a10']}));
- [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({ico:i,t:'Elo '+n,d:de?'In Partien gegen deine Gegner erreicht':'Reached in games against your opponents',ok:(HJ.s.eloBest||0)>=n,col:['#9a86d8','#3d2f7a']}));
- A.push({ico:'🧩',t:de?'100 Puzzles':'100 puzzles',d:de?'Taktik und eigene Fehler':'Tactics and own mistakes',ok:(S.cnt.tac||0)+(S.cnt.own||0)>=100,col:['#6fb3a8','#1f5c53']});
- A.push({ico:'♜',t:de?'10 Endspiele':'10 endgames',d:de?'sauber zu Ende gespielt':'played cleanly to the end',ok:(S.cnt.end||0)>=10,col:['#8aa0b3','#34495e']});
- HJ_MOT.forEach(([k,n,ico,dt,de1,en1])=>{const c=hjThN(k);A.push({ico,t:(de?de1:en1),d:(de?`${Math.min(c,n)} / ${n} ${dt[0]}`:`${Math.min(c,n)} / ${n} ${dt[1]}`),ok:c>=n,col:['#7fa7c9','#23405e'],mot:1})});
- const nb=(S.badges||[]).length;[[1,'🛡️'],[5,'🏰'],[12,'👑']].forEach(([n,i])=>A.push({ico:i,t:de?`${n} Wappen`:`${n} crest${n>1?'s':''}`,d:de?'Weekly Missions geschafft':'Weekly missions completed',ok:nb>=n,col:['#a3c47a','#3d5a1e']}));
- CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id];A.push({av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,d:'≈ '+c.elo,ok:!!(o&&o.w),col:['#b8a27a','#4f3d22']})});
+ HJ_RA.forEach(([id,cat,ico,col,td,te,xd,xe,step,src])=>{const c=src()||0,n=Math.floor(c/step);A.push({id,cat,ico,col,t:de?td:te,info:de?xd:xe,n,c,step,ok:n>0,p:step>1?c%step/step:0,d:n?(step>1?`${c%step} / ${step} ${de?'zur nächsten Stufe':'to next level'}`:(de?'erreicht':'earned')):(step>1?`${c} / ${step}`:(de?'noch offen':'not yet'))})});
+ HJ_MOT.forEach(([k,n,ico,dt,de1,en1])=>{const c=hjThN(k),t=Math.floor(c/n);A.push({id:'mot_'+k,cat:'tac',ico,t:de?de1:en1,info:de?`Löse ${n} Aufgaben zum Motiv „${dt[0]}“ ohne Hilfe. Jede weitere ${n} gibt eine Stufe mehr.`:`Solve ${n} ${dt[1]} puzzles without help. Every ${n} more is another level.`,n:t,c,step:n,ok:t>0,p:c%n/n,d:`${c%n} / ${n} ${de?dt[0]:dt[1]}`,col:['#7fa7c9','#23405e']})});
+ HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>{const ch=HCH.find(c=>c.id==s.ch);A.push({id:'st_'+s.k,cat:'story',ico:ch.ico,t:HL(s,'reward'),info:(de?'Kapitel der Heldenreise: ':'Journey chapter: ')+HL(ch,'t'),d:HL(ch,'t'),ok:!!S.done[s.k]&&!S.skip[s.k],n:S.done[s.k]&&!S.skip[s.k]?1:0,col:['#c9a25a','#5b4220']})});
+ A.push({id:'master',cat:'story',ico:'🏆',t:de?'Meister':'Master',info:de?'Besiege Turmalin im Turm oder spiele Remis gegen ihn.':'Beat or draw Turmalin.',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:!!(S.res&&['win','draw'].includes(S.res.turm2)),n:S.res&&['win','draw'].includes(S.res.turm2)?1:0,col:['#e0b43a','#7a4d00']});
+ const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({id:'streak'+n,cat:'story',ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,info:de?`Schaffe dein Tagesziel (${HJ_GOAL} Aufgaben) an ${n} Tagen in Folge.`:`Reach your daily goal on ${n} days in a row.`,d:`${Math.min(st,n)} / ${n}`,ok:st>=n,n:st>=n?1:0,col:['#e98a3a','#8a3a10']}));
+ [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({id:'elo'+n,cat:'story',ico:i,t:'Elo '+n,info:de?`Erreiche ${n} Elo in Partien gegen deine Gegner in der App.`:`Reach ${n} Elo in games against the app's opponents.`,d:`${HJ.s.eloBest||HJ.s.elo||0} / ${n}`,ok:(HJ.s.eloBest||0)>=n,n:(HJ.s.eloBest||0)>=n?1:0,col:['#9a86d8','#3d2f7a']}));
+ CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id],w=o?(o.w||0):0;A.push({id:'opp_'+c.id,cat:'opp',av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,info:(de?`Gewinne eine Partie gegen ${c.n} (≈ ${c.elo}). Jeder weitere Sieg zählt mit.`:`Win a game against ${c.n} (≈ ${c.elo}). Every further win counts.`),d:'≈ '+c.elo,ok:w>0,n:typeof w=='number'?w:(w?1:0),col:['#b8a27a','#4f3d22']})});
  return A}
+function hjAchCheck(){const seen=HJ.s.acSeen=HJ.s.acSeen||{},de=HJ_DE();let first=!Object.keys(seen).length;
+ hjAch().forEach(a=>{const was=seen[a.id]||0;if(a.n>was){if(!first)hjToast((de?'Errungenschaft: ':'Achievement: ')+a.t+(a.n>1?' ×'+a.n:''),'🏅');seen[a.id]=a.n}});hjSave()}
 function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:['#8a8a8a','#3a3a3a'];
  return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="#fff" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ok?o.ico:'🔒'}</text></svg>`}
 /* ---------- Kacheln auf der Trainerseite ---------- */
@@ -5689,9 +5730,14 @@ function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div
 function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
  let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
  b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk,lbl:x.lbl})}<b>${esc(wmL(x.type,0))}</b><small>${esc(x.lbl||x.wk.replace('-W',' · '+(de?'KW ':'W')))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
- const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<div class="ach${a.ok?'':' off'}">${hjCrest(a)}<b>${esc(a.t)}</b><small>${esc(a.d||'')}</small></div>`).join('')}</div>`:'';
- b+=grp(de?'Taktik-Motive':'Tactical motifs',A.filter(x=>x.mot))+grp(de?'Reise und Meilensteine':'Journey and milestones',A.filter(x=>!x.mot&&!x.av))+grp(de?'Siege gegen Gegner':'Wins against opponents',A.filter(x=>x.av));
- hjModal('achw',de?'Errungenschaften':'Achievements',b)}
+ const tot=A.reduce((x,a)=>x+(a.n||0),0);b=`<p class="hint">${de?`${A.filter(a=>a.ok).length} von ${A.length} freigeschaltet · insgesamt ${tot}-mal erreicht. Tippe auf eine Errungenschaft für die Erklärung.`:`${A.filter(a=>a.ok).length} of ${A.length} unlocked · ${tot} times in total. Tap one for details.`}</p>`+b;
+ const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<button class="ach${a.ok?'':' off'}" data-ach="${esc(a.id)}"><span class="achc">${hjCrest(a)}${a.n>1?`<i class="achn">×${a.n}</i>`:''}</span><b>${esc(a.t)}</b>${a.step>1?`<span class="achp"><i style="width:${Math.round((a.p||0)*100)}%"></i></span>`:''}<small>${esc(a.d||'')}</small></button>`).join('')}</div>`:'';
+ ['open','mid','end','tac','safe','game','social','story','opp'].forEach(k=>{b+=grp(HJ_CAT[k][de?0:1],A.filter(a=>a.cat==k))});
+ const w=hjModal('achw',de?'Errungenschaften':'Achievements',b);
+ w.querySelectorAll('[data-ach]').forEach(el=>el.onclick=()=>{const a=A.find(x=>x.id==el.dataset.ach);if(!a)return;const box=w.querySelector('.achdet')||document.createElement('div');box.className='achdet';
+  box.innerHTML=`<div class="achdh"><span class="achc">${hjCrest(a)}${a.n>1?`<i class="achn">×${a.n}</i>`:''}</span><div><b>${esc(a.t)}</b><small>${a.n?(de?`${a.n}-mal erreicht`:`earned ${a.n}×`):(de?'noch nicht erreicht':'not yet earned')}${a.step>1?` · ${de?'Stufe alle':'level every'} ${a.step}`:''}</small></div><button class="btn" data-cl="1" aria-label="close">✕</button></div><p>${esc(a.info||a.d||'')}</p>${a.step>1?`<div class="achp big"><i style="width:${Math.round((a.p||0)*100)}%"></i></div><small>${esc(a.d)}</small>`:''}`;
+  const bd=w.querySelector('.ced-b');bd.insertBefore(box,bd.firstChild);box.querySelector('[data-cl]').onclick=()=>box.remove();bd.scrollTo({top:0,behavior:'smooth'})});
+ }
 
 /* ---------- Gegner-Steckbrief (Üben → Gegner → Erkunden) ---------- */
 async function oppProfile(c){const de=HJ_DE();if(!c)return;
@@ -5734,7 +5780,7 @@ function soDaily(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D
 /* Nach dem Lösen: Ergebnis melden */
 async function soDone(ok){const p=TC.p;if(!p||p.sent||p.review)return;p.sent=1;
  if(p.daily){const ms=TC.t0?Date.now()-TC.t0:0;try{const r=await api('/api/daily',{method:'POST',body:JSON.stringify({ok,ms,help:!!(TC.help||TC.hinted)})});
-   if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok)HJ.s.xp+=15;hjSave()}catch(e){}soLoad()}
+   if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok){HJ.s.xp+=15;try{if(!r.already)hjAcc('daily')}catch(x){}}hjSave()}catch(e){}soLoad()}
  if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){}soLoad()}}
 function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
  if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
@@ -5776,7 +5822,7 @@ function soShareDlg(w,base,moves,sans){const de=HJ_DE();
  const draw2=()=>{$('sosel').innerHTML=[...sel].map(([id,n])=>`<button class="chip on" data-rm="${esc(id)}">${esc(n)} ✕</button>`).join('');$('sosel').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sel.delete(b.dataset.rm);draw2()});$('sogo').disabled=!sel.size};
  let qt=0;$('soq').oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{const q=$('soq').value.trim();if(q.length<2){$('sores').innerHTML='';return}let L=[];try{L=await api('/api/players?q='+encodeURIComponent(q))}catch(x){}
   $('sores').innerHTML=L.map(u=>`<button class="chip" data-u="${esc(u.id)}" data-n="${esc(u.name)}">+ ${esc(u.name)}</button>`).join('');$('sores').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel.set(b.dataset.u,b.dataset.n);$('soq').value='';$('sores').innerHTML='';draw2()})},300)};
- $('sogo').onclick=async()=>{$('sogo').disabled=true;try{await api('/api/share',{method:'POST',body:JSON.stringify({to:[...sel.keys()],fen:base,moves:moves.join(' '),note:$('sonote').value})});$('somsg').textContent=de?'Verschickt ✓ – du bekommst Bescheid, wenn es gelöst ist.':'Sent ✓';soLoad();setTimeout(()=>{const x=w.querySelector('[data-x]');if(x)x.click()},1200)}catch(x){$('somsg').textContent=x.message;$('sogo').disabled=false}};
+ $('sogo').onclick=async()=>{$('sogo').disabled=true;try{await api('/api/share',{method:'POST',body:JSON.stringify({to:[...sel.keys()],fen:base,moves:moves.join(' '),note:$('sonote').value})});try{hjAcc('share')}catch(x){}$('somsg').textContent=de?'Verschickt ✓ – du bekommst Bescheid, wenn es gelöst ist.':'Sent ✓';soLoad();setTimeout(()=>{const x=w.querySelector('[data-x]');if(x)x.click()},1200)}catch(x){$('somsg').textContent=x.message;$('sogo').disabled=false}};
 }
 
 /* ---------- Saison-Kapitel: Winter ---------- */
@@ -5975,6 +6021,7 @@ function fxCap(r,by,bd,q){
   if(inGame&&!mine&&val>=5)fxMini('schreck')}
  else if(q=='?'&&lv=='voll'){try{(b.parentElement||b).animate([{transform:'none'},{transform:'translate(-2px,1px)'},{transform:'translate(2px,-1px)'},{transform:'none'}],{duration:300})}catch(x){}}
  fxBadge(l,cx,cy,w,q,q=='!!');
+ if(inGame&&by=='me'){const qm={'!!':'q_bb','!':'q_b','??':'q_xx','?':'q_x'}[q];try{if(qm)hjAcc(qm);if(r.konter)hjAcc('konter')}catch(x){}}
  if(inGame&&lv=='voll'&&!fxBlitz()&&!game.__fxdr&&((mine&&val>=5&&['','!','!!'].includes(q))||(!mine&&r.captured=='q'&&['!','!!'].includes(q)))){game.__fxdr=1;setTimeout(()=>fxDrama(l,b,r.captured,mine),tier==3?350:150)}}
 /* Drama-Leiste unter dem Brett: letzte Worte, Herzmonitor fällt auf Rot */
 const FX_LAST={de:{me:{q:['Ich habe dich bis hierher beschützt … pass auf den König auf.','Ohne mich … musst du jetzt stark sein.','Es war mir eine Ehre … an deiner Seite.'],r:['Meine Mauern … haben gehalten, solange sie konnten.','Die Linie … gehört jetzt dir allein.','Ich falle … aber die Burg steht noch.'],n:['Ich bin gesprungen … aber nicht weit genug.','Mein Pferd … reitet ohne mich weiter.'],b:['Ich sah die Diagonale … nur nicht diese.','Mein Licht … geht aus.'],p:['Ich wollte nur … einmal Dame werden.','Für die Reihe!']},
@@ -5983,7 +6030,7 @@ const FX_LAST={de:{me:{q:['Ich habe dich bis hierher beschützt … pass auf den
  en:{me:{q:['I protected you this far … now guard the king.','Without me … you must be strong now.','It was an honour … at your side.'],r:['My walls … held as long as they could.','The file … is yours alone now.','I fall … but the castle still stands.'],n:['I jumped … just not far enough.','My horse … rides on without me.'],b:['I saw the diagonal … just not this one.','My light … goes out.'],p:['I only wanted … to become a queen once.','For the rank!']},
  opp:{q:['No! My queen!','That … that can’t be!'],r:['My rook … that hurts.'],n:['My knight!'],b:['My bishop!'],p:['So what – a pawn.']},
  ch:{lotte:'My queen! She had only just set off!',ben:'That was a sacrifice! … wasn’t it?',mira:'That … was not planned.',kai:'Thunder and lightning – my queen!',vera:'Hm. One more detour.',turm:'Remarkable.',frost:'My ice … is breaking.',schatten:'…'}}};
-function fxDrama(l,b,v,mine){const T=FX_LAST[HJ_DE()?'de':'en'],pick=a=>a[Math.floor(Math.random()*a.length)];let txt,who='';
+function fxDrama(l,b,v,mine){try{hjAcc(mine?'dramaLoss':'dramaWin')}catch(x){}const T=FX_LAST[HJ_DE()?'de':'en'],pick=a=>a[Math.floor(Math.random()*a.length)];let txt,who='';
  if(mine){txt='„'+pick(T.me[v]||T.me.p)+'“'}else{const c=curChar()||{};txt='„'+((v=='q'&&T.ch[c.id])||pick(T.opp[v]||T.opp.p))+'“';who=c.n||''}
  const B=fxBoardRect(b,l),el=fxEl(l,{left:B.x+'px',top:B.y+B.h+4+'px',width:B.w+'px'},'fxdr');
  el.innerHTML=`<span class="fxdri"><span class="pc ${mine?fxBoardSide(b):(fxBoardSide(b)=='w'?'b':'w')} p${v}"></span></span><span class="fxdrt">${who?`<b>${esc(who)}</b> `:''}${esc(txt)}</span><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true"><path d="M0 10 L10 10 L13 3 L16 17 L19 10 L46 10" stroke="#5dcaa5" stroke-width="2" fill="none"/></svg>`;
@@ -6046,6 +6093,11 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
 .tvmc{align-items:stretch}.tvmsv{display:block;height:30px;margin-top:4px}.tvmsv svg{width:100%;height:30px}.tvmsv .ar{fill:var(--line)}.tvmsv .ln{fill:none;stroke:#c9a06a;stroke-width:3}.tvmsv .pt{display:none}
 .tvmnet{display:block;height:70px;margin-top:2px}.tvmnet svg{width:100%;height:70px}.tvmnet text{display:none}.tvmnet .g{fill:none;stroke:var(--mute);stroke-width:2;opacity:.45}.tvmnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:3}.tvmnet .pt{fill:var(--ok)}
 .tvpop .ced-b>#tvnet svg{max-width:420px;margin:0 auto;display:block}`;document.head.appendChild(st)}
+
+{const st=document.createElement('style');st.textContent=`button.ach{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px;border-radius:12px}button.ach:hover{background:var(--surf,var(--card))}
+.achc{position:relative;display:inline-block}.achn{position:absolute;right:-4px;bottom:2px;background:#d4a017;color:#2c2c2a;font:700 11px/1 system-ui,sans-serif;font-style:normal;padding:3px 5px;border-radius:9px;border:2px solid var(--bg,#fff)}
+.achp{display:block;width:80%;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin:2px auto}.achp i{display:block;height:100%;background:var(--ok,#5a9e6f)}.achp.big{width:100%;height:6px;margin:8px 0 4px}
+.achdet{background:var(--surf,var(--card));border-radius:14px;padding:12px 14px;margin:0 0 12px}.achdh{display:flex;align-items:center;gap:12px}.achdh .crest{width:52px;height:60px}.achdh>div{flex:1;display:flex;flex-direction:column}.achdh b{font-size:16px}.achdh small{color:var(--mute)}.achdet p{margin:10px 0 0;line-height:1.5}`;document.head.appendChild(st)}
 
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){}}}}
 function setView(v){try{zenOff()}catch(e){}return setView0(v)}
