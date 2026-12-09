@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 – 2026-12-09
+- **Fehler behoben:** Nach einer Partie konnte eine unsichtbare Effekt-Ebene liegen bleiben und Tipps blockieren (v. a. iPhone).
+  Effekte werden jetzt zusätzlich per Zeitschaltung entfernt, End-Szenen fangen keine Tipps mehr ab, das ✕ im Banner ist größer.
+- **Heldenreise überarbeitet:** durchgehender roter Faden (Gustavs Holzbauer, sein Geheimnis von vor vierzig Jahren), saubere
+  Übergaben zwischen allen Mentoren (Gustav bringt dich zu Erna, Erna zum Waldrand, Ben schickt dich zu Theo, Theo zu Fridolin,
+  Gustavs Brief an Irina) und ein Finale, das den Faden auflöst. Deutsch und Englisch.
+
 ## 1.3.0 – 2026-12-09
 ### Neu
 - **Taktik-Aufgaben teilen:** Lernen → Taktik hat jetzt „🧩 Teilen“ – die Aufgabe geht als „Löse meine Stellung“ an Freunde.
