@@ -750,7 +750,7 @@ const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},VS='︎';
 const fmt=p=>(p<1?String(p).replace('.',','):Math.round(p))+' %';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* Persönliche Einstellungen der Nextcloud (früher das Zahnrad): beim Start übernehmen, Änderungen in der App zurückmelden */
-const UIK={'ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-hjlock':'hjlock','ot-coach':'coach','ot-coach-on':'coachOn'};
+const UIK={'ot-fx':'fx','ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-hjlock':'hjlock','ot-coach':'coach','ot-coach-on':'coachOn'};
 try{const u=window.__NC&&window.__NC.ui;if(u&&typeof u=='object')for(const[lk,uk] of Object.entries(UIK))if(u[uk]!=null)localStorage.setItem(lk,String(u[uk]))}catch(e){}
 if(window.__NC){const s0=ls.set;let tq={},tt=0;ls.set=(k,v)=>{s0(k,v);if(UIK[k]){tq[UIK[k]]=String(v);clearTimeout(tt);tt=setTimeout(()=>{const b=tq;tq={};fetch('api/ui',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})},800)}}}
 /* ---------- Sprachen: alle Texte kommen aus der Tabelle l10n/texts.csv ---------- */
@@ -997,7 +997,7 @@ function pop(){
 }
 const PG={over:null,drawAt:-99};
 async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}
- b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{setTimeout(coEnd,0)}catch(e){}}
+ b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){}try{setTimeout(coEnd,0)}catch(e){}}
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;
  SP.say='Remis? Moment, ich schau mal …';draw();const f=game.fen();let e=null;try{e=await evalPos(f,400)}catch(x){}if(!game||game.fen()!=f||PG.over)return;
@@ -1020,7 +1020,7 @@ function setMode(m,keepSide){
  if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;setTimeout(()=>{busy=false;autoDrill()},600)}return}
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
-  game=new Chess();if(view=='spiel'){try{coReset()}catch(e){}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null)}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){}}return}
+  game=new Chess();if(view=='spiel'){try{coReset()}catch(e){}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null)}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(view=='spiel'&&chosen()&&SP.say&&!game.history().length)try{fxScene('start',SP.say)}catch(e){}if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){}}return}
  draw();
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
@@ -1034,7 +1034,7 @@ function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)
 function afterMove(){
  const wasBook=book;book=book&&bookMatches();
  if(wasBook&&!book)msg('Hauptvariante verlassen – ab jetzt spielt der Computer frei.');
- if(game.game_over()){thinking=false;if(view=='spiel')SP.say=endSay(curChar());draw();endMsg();if(view=='spiel')setTimeout(coEnd,0);return true}
+ if(game.game_over()){thinking=false;if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){}endMsg();if(view=='spiel')setTimeout(coEnd,0);return true}
  return false;
 }
 function endMsg(){setTimeout(()=>{if(mode=='play'&&game&&game.game_over())$('msg').textContent+=' Tipp: „Analysieren“ zeigt deine Fehler in dieser Eröffnung.'},0);
@@ -1745,7 +1745,7 @@ function ckSync(){if(!ckOn()){if(CK.iv){clearInterval(CK.iv);CK.iv=null}return}
  if(CK.run&&!CK.iv)CK.iv=setInterval(ckTick,200);if(!CK.run&&CK.iv){clearInterval(CK.iv);CK.iv=null}}
 function ckTick(){if(!ckOn()||!CK.run){clearInterval(CK.iv);CK.iv=null;return}
  const c=CK.run;if(ckLeft(c)<=0){CK.t[c]=0;CK.run=null;clearInterval(CK.iv);CK.iv=null;reqId++;thinking=false;
-  const ch=curChar();PG.over={res:c=='w'?'0-1':'1-0',why:'time'};if(c==side){SP.say=fillSay(pickOne(sayList(ch,'win')),ch,null);msg('Zeit abgelaufen – '+ch.n+' gewinnt.','bad')}else{SP.say='Oh nein, meine Zeit!';msg('Zeit abgelaufen – du gewinnst!','ok')}draw();try{setTimeout(coEnd,0)}catch(e){}return}
+  const ch=curChar();PG.over={res:c=='w'?'0-1':'1-0',why:'time'};if(c==side){SP.say=fillSay(pickOne(sayList(ch,'win')),ch,null);msg('Zeit abgelaufen – '+ch.n+' gewinnt.','bad')}else{SP.say='Oh nein, meine Zeit!';msg('Zeit abgelaufen – du gewinnst!','ok')}draw();try{fxScene(c==side?'jubel':'matt')}catch(e){}try{setTimeout(coEnd,0)}catch(e){}return}
  document.querySelectorAll('#oside [data-ck]').forEach(el=>{const x=el.dataset.ck,l=ckLeft(x);el.lastChild.textContent!==undefined;el.textContent=(x==side?'Du':curChar().n)+' '+ckFmt(l);el.classList.toggle('low',l<20000)})}
 (()=>{const t=$('tcs');const mark=()=>t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==CK.tc));mark();
  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(game&&game.history().length>(side=='b'?1:0))return;CK.tc=b.dataset.t;ls.set('ot-tc',CK.tc);mark();ckReset();draw()})})();
@@ -1973,7 +1973,7 @@ function charBook(c){
 }
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
- const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
+ const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}setTimeout(()=>{try{fxMove(r,'bot')}catch(e){}},0);SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
  const bk=c.bot?null:charBook(c);
  if(!bk&&window.__SERVER&&typeof api=='function'){
   const moves=game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));
@@ -2024,6 +2024,7 @@ function askPromo(from,to){
 }
 function doHuman(m){
  const fb=game.fen(),r=game.move(m);sel=null;if(!r){draw();return}
+ setTimeout(()=>{try{fxMove(r,'me')}catch(e){}},0);
  CO.arrows=[];
  if(view=='spiel'){const c=curChar();SP.react=pickSay(c,r,'me');SP.say=SP.react}
  trace('');if(book)msg('');

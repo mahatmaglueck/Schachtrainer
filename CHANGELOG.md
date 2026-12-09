@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.2 – 2026-12-09
+### Neu
+- **Schlag-Effekte:** Beim Schlagen passiert etwas auf dem Brett, je nachdem wer wen schlägt – Springer-Huftritt, Läufer-Schnitt,
+  Turm-Steinschlag, Damen-Wirbel, Königs-Schockwelle. Schlägt eine kleine Figur eine große, zerspringt sie in Splitter mit Sternen.
+  Gegen Kai blitzt es, gegen Frostine splittert Eis. Verlierst du selbst eine Figur, gibt es nur einen kurzen roten Schimmer.
+- **Gegner-Szenen:** Zu Beginn erscheint der Gegner motiviert mit seinem Satz in einer Sprechblase über dem Brett; nach einem
+  großen Verlust schaut er kurz erschrocken aus der Ecke; bei Matt rollt er sich enttäuscht ins Bild, gewinnt er, jubelt er.
+  Der Text bei Verlust und Matt bleibt im Chat unter dem Brett. 28 neue Porträts (vier Stimmungen für sieben Gegner).
+- **Einstellung „Effekte im Spiel“:** Voll, Dezent oder Aus (Nextcloud → Einstellungen → Schachtrainer).
+  Mit „Bewegung reduzieren“ am Gerät wird „Voll“ automatisch „Dezent“.
+
 ## 1.2.1 – 2026-12-08
 ### Neu
 - **Tagesrätsel:** jeden Tag dieselbe Aufgabe für alle in der Cloud, mit Rangliste (Zeit, ohne/mit Hilfe) und Serie.

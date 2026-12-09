@@ -116,6 +116,12 @@ class HeroController extends Controller {
 				case 'zen': case 'solve': case 'hjlock': case 'coachOn':
 					$ui[$k] = $v === '0' ? '0' : '1';
 					break;
+				case 'fx':
+					if (!in_array($v, ['voll', 'dezent', 'aus'], true)) {
+						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);
+					}
+					$ui['fx'] = $v;
+					break;
 				case 'coach':
 					if (!in_array($v, ['gustav', 'erna', 'theo', 'fridolin', 'irina'], true)) {
 						return new JSONResponse(['detail' => 'Unbekannter Trainer'], 400);

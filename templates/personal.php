@@ -32,6 +32,16 @@ $go = fn ($g) => $_['app'] . '?go=' . $g;
 		<span class="settings-hint">Bei deinen Fehlern zeigt die Analyse nicht sofort den besseren Zug, sondern lässt dich ihn erst selbst suchen.</span>
 	</p>
 
+	<p>
+		<label for="stp-fx">Effekte im Spiel</label><br>
+		<select id="stp-fx" data-k="fx">
+			<?php foreach (['voll' => 'Voll – Schlag-Effekte und Gegner-Szenen', 'dezent' => 'Dezent – nur kurze, ruhige Effekte', 'aus' => 'Aus'] as $k => $v) { ?>
+				<option value="<?php p($k); ?>" <?php if ((string)($ui['fx'] ?? 'voll') === $k) { print_unescaped('selected'); } ?>><?php p($v); ?></option>
+			<?php } ?>
+		</select><br>
+		<span class="settings-hint">Beim Schlagen passiert etwas auf dem Brett, je nachdem wer wen schlägt. Zu Beginn, bei Matt und bei einer Niederlage erscheint dein Gegner mit seiner Stimmung. Ist am Gerät „Bewegung reduzieren“ an, wird „Voll“ automatisch zu „Dezent“.</span>
+	</p>
+
 	<h3>Dein Trainer</h3>
 	<p>
 		<input id="stp-coachon" type="checkbox" class="checkbox" data-k="coachOn" <?php if ($coachOn) { print_unescaped('checked'); } ?>>
