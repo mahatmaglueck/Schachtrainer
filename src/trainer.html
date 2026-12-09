@@ -1042,7 +1042,8 @@ function setMode(m,keepSide){
  if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;setTimeout(()=>{busy=false;autoDrill()},600)}return}
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
-  game=new Chess();if(view=='spiel'){try{coReset()}catch(e){}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null)}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(view=='spiel'&&chosen()&&SP.say&&!game.history().length)try{fxScene('start',SP.say)}catch(e){}if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){}}return}
+  game=new Chess();if(view=='spiel'){try{coReset()}catch(e){}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
+   if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say=R.say||'';SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(view=='spiel'&&chosen()&&SP.say&&!game.history().length)try{fxScene('start',SP.say)}catch(e){}if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){}}return}
  draw();
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
@@ -1053,10 +1054,14 @@ function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill())
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
-function afterMove(){
+function spSave(){try{if(view!='spiel'||mode!='play'||!game||!chosen())return;const h=game.history({verbose:true});if(!h.length||game.game_over()||PG.over){ls.set('ot-spsave','');return}
+ ls.set('ot-spsave',JSON.stringify({c:SP.c,side,m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:CK.t,tc:CK.tc,say:SP.say||'',ts:Date.now()}))}catch(e){}}
+window.addEventListener('pagehide',()=>{try{spSave()}catch(e){}});document.addEventListener('visibilitychange',()=>{if(document.hidden)try{spSave()}catch(e){}});
+function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;if(!allOpp().some(c=>c.id==R.c))return null;return R}catch(e){return null}}
+function afterMove(){setTimeout(spSave,0);
  const wasBook=book;book=book&&bookMatches();
  if(wasBook&&!book)msg('Hauptvariante verlassen – ab jetzt spielt der Computer frei.');
- if(game.game_over()){thinking=false;if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){}endMsg();if(view=='spiel')setTimeout(coEnd,0);return true}
+ if(game.game_over()){thinking=false;try{ls.set('ot-spsave','')}catch(e){}if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){}endMsg();if(view=='spiel')setTimeout(coEnd,0);return true}
  return false;
 }
 function endMsg(){setTimeout(()=>{if(mode=='play'&&game&&game.game_over())$('msg').textContent+=' Tipp: „Analysieren“ zeigt deine Fehler in dieser Eröffnung.'},0);
@@ -3225,6 +3230,7 @@ $('pickedit').onclick=()=>pickOpen(true);
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){}}}}
 function setView(v){try{zenOff()}catch(e){}return setView0(v)}
 function setView0(v){
+ try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){}
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(tab=='lernen')ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);if(tab=='ueben')ls.set('ot-usub',v);
  const gm=v=='game',sp=v=='spiel',hv=v=='held',tv=v=='coach'||hv;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);
@@ -3240,7 +3246,7 @@ function setView0(v){
   ['colrow','drillrow','playrow','promo','confirm'].forEach(id=>$(id).classList.add('hide'));$('nav').classList.remove('hide');
   msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
  if(mode=='game'){mode='learn';prevKey=null}
- if(sp){oTab('spiel','list');loadCust();renderChars();loadBots();loadOppResults();BOOT=false;setMode('play',true);return}
+ if(sp){oTab('spiel','list');loadCust();renderChars();loadBots();loadOppResults();BOOT=false;{const R=spLoad();if(R){SP.c=R.c;ls.set('ot-char',R.c);side=R.side;SP.resume=R;try{renderChars()}catch(e){}}}setMode('play',true);return}
  if(v=='gegner'){oTab('gegner','list');$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);loadCust();BOOT=false;openPrep(ls.get('ot-gegner',SP.c));loadBots();return}
  if(v=='taktik'){BOOT=false;tacOpen();return}
  if(v=='endspiel'){BOOT=false;endOpen();return}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.9 – 2026-12-09
+- **Partie gegen Bots wird gemerkt:** Beim Wechsel in einen anderen Reiter, beim Schließen oder Neuladen der App wird die laufende
+  Partie gespeichert (Gegner, Farbe, Züge, Uhr) und beim Zurückkommen fortgesetzt – „Partie fortgesetzt – Zug n“.
+  „Neue Partie“ oder ein Partieende löscht den Spielstand; gespeichert wird bis zu 14 Tage.
+
 ## 1.3.8 – 2026-12-09
 - **Errungenschaften stark erweitert (57):** nach den fünf Phasen plus Partien, Gemeinsam, Reise und Gegner – u. a.
   Linienläufer, Burgherr, Konterkönig, Scharfschütze (!), Geniestreich (!!), Endspiel-Profi, Bauer wird Dame, Rätselknacker,
