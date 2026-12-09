@@ -477,7 +477,9 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .hjav[data-av]{font-size:0}
 .tabav{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;vertical-align:middle;line-height:18px;text-align:center;font-size:14px}.tabav[data-av]{font-size:0}
 #swtr,#colbl{display:inline-flex;align-items:center;gap:6px}
-@media(min-width:0px){#tview:not(.hide){display:flex;flex-direction:column;max-width:720px;margin:0 auto}#tview .tvgrid,#tview .tvnetw,#tview #tvtiles{display:contents}
+@media(min-width:0px){#tview:not(.hide){display:flex;flex-direction:column;max-width:720px;margin:0 auto}}
+@media(min-width:900px){#tview:not(.hide){max-width:1100px}#tview .tvmini{grid-template-columns:repeat(4,minmax(0,1fr))}#tview #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}#tview .tvgrid>div:last-child{max-width:720px;width:100%;margin:0 auto}}
+@media(min-width:0px){#tview .tvgrid,#tview .tvnetw,#tview #tvtiles{display:contents}
 #tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}#tview #tvcosel{order:6}#tview #tvhello{order:7}
 #tview .wmmis{order:8}#tview .sodaily{order:9}#tview #soinbox,#tview .soinbox{order:10}#tview .tvgrid>div:last-child{order:11}
 #tview #tvtiles>*{margin:6px 0}#tview #tvnet{max-height:300px;margin-top:6px}}
@@ -628,7 +630,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
  <div id="gegnerbox" data-vw="gegner">
   <div class="seg sub usub"><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
   <div class="seg tabs gtabs hide" id="gotabs"><button data-t="list" class="on">Gegner <small class="ocount"></small></button><button data-t="add">Hinzufügen</button></div>
-  <div id="go-list"><div class="gcard" id="gcur"></div><div id="gtrain" class="tlist"></div><div id="gpick2" class="gpick2"></div><details class="gsec hide" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details></div>
+  <div id="go-list"><div class="gcard" id="gcur"></div><div id="gtrain" class="tlist"></div><details class="gsec hide" id="gprof"><summary class="gl-h">Profil &amp; Statistik</summary><div id="prepinfo"></div></details></div>
   <div id="go-add" class="hide"></div>
  </div>
  <div id="tacbox" data-vw="taktik"><div id="tacbody"></div></div>
@@ -3806,6 +3808,7 @@ function renderOppList(ctx){
  document.querySelectorAll('.ocount').forEach(x=>x.textContent=`(${all.filter(c=>!c.bot||c.status=='ready').length})`);
  if(!PK.open||PK.ctx!=ctx)return;
  const el=$('pklist'),fe=$('pkfilter'),f=OF[ctx];
+ if(ctx=='gegner'){fe.innerHTML='';fe.classList.add('hide');gPick2(el);return}fe.classList.remove('hide');
  const curId=ctx=='spiel'?(chosen()?SP.c:null):(PR.c&&PR.c.id);
  fe.innerHTML=OFS.map(([k,t])=>`<button class="chip${k==f?' on':''}" data-f="${k}">${t}</button>`).join('');
  fe.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{OF[ctx]=b.dataset.f;ls.set('ot-of-'+ctx,OF[ctx]);renderOppList(ctx)});
@@ -3834,17 +3837,16 @@ function bindCur(el,c,ctx){
 }
 function renderFavs(){}
 function renderChars(){const c=chosen()?curChar():null;$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c,'spiel');coPlace();renderOppList('spiel');renderBuild()}
-function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');coPlace();renderOppList('gegner');renderTrainList();renderBuild();try{gPick2()}catch(e){}}
+function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');coPlace();renderOppList('gegner');renderTrainList();renderBuild()}
 /* Üben → Gegner: zwei Spalten – Reise-Gegner und Spezial-Gegner */
 const G_REISE=['lotte','ben','mira','kai','vera','turm','frost','schatten'];
-function gPick2(){const el=$('gpick2');if(!el)return;const de=LANG=='de'||!LANG,all=gegnerList(),cur=PR.c&&PR.c.id;
+function gPick2(el){if(!el)return;el.classList.add('gpick2');const de=LANG=='de'||!LANG,all=gegnerList(),cur=PR.c&&PR.c.id;
  const row=c=>{const lk=typeof hjLocked=='function'&&hjLocked(c.id),o=(HJ.s.opp||{})[c.id],won=o&&o.w;
   return`<button class="g2r${c.id==cur?' on':''}${lk?' lockd':''}" data-g2="${esc(c.id)}"${lk?' disabled':''}><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="g2t"><b>${esc(c.n)}</b><small>${lk?'🔒 '+esc(hjLockTx(c.id)):(c.elo?'≈ '+c.elo:'')+(won?' · ✓':'')}</small></span></button>`};
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON())),
   S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid);
- el.innerHTML=`<div class="g2col"><p class="gl-h">🗺️ ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">✨ ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}<button class="btn sm g2add" id="g2bot">+ ${de?'Spieler nachbauen':'Rebuild player'}</button><button class="btn sm g2add" id="g2own">+ ${de?'Eigener Gegner':'Own opponent'}</button></div>`;
- el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;guard(()=>{openPrep(b.dataset.g2);window.scrollTo({top:0,behavior:'smooth'})})});
- $('g2bot').onclick=()=>{openPicker('gegner');try{$('pkbot').click()}catch(e){}};$('g2own').onclick=()=>{openPicker('gegner');try{$('pknew').click()}catch(e){}}}
+ el.innerHTML=`<div class="g2col"><p class="gl-h">🗺️ ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">✨ ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
+ el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();guard(()=>{openPrep(b.dataset.g2);window.scrollTo({top:0,behavior:'smooth'})})});}
 function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
 function renderBuild(){try{engHint()}catch(e){}const b=SP.bots.filter(x=>x.status!='ready');
  $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?'⚠️ '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
@@ -6032,7 +6034,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
 .tvmt .tvmav{width:40px;height:40px;flex:0 0 40px;font-size:22px;border-radius:50%;background-size:cover;background-position:center;display:inline-flex;align-items:center;justify-content:center}
 .tvmtx b em{font-style:normal;font-size:12px;font-weight:650}.tvmtx b em.neg{color:#e05252}.tvmtx b em.pos{color:#3cb371}
 .tvmc{align-items:stretch}.tvmsv{display:block;height:30px;margin-top:4px}.tvmsv svg{width:100%;height:30px}.tvmsv .ar{fill:var(--line)}.tvmsv .ln{fill:none;stroke:#c9a06a;stroke-width:3}.tvmsv .pt{display:none}
-.tvmnet{display:block;height:70px;margin-top:2px}.tvmnet svg{width:100%;height:70px}.tvmnet text{display:none}.tvmnet .g{fill:none;stroke:var(--line)}.tvmnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:3}.tvmnet .pt{fill:var(--ok)}
+.tvmnet{display:block;height:70px;margin-top:2px}.tvmnet svg{width:100%;height:70px}.tvmnet text{display:none}.tvmnet .g{fill:none;stroke:var(--mute);stroke-width:2;opacity:.45}.tvmnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:3}.tvmnet .pt{fill:var(--ok)}
 .tvpop .ced-b>#tvnet svg{max-width:420px;margin:0 auto;display:block}`;document.head.appendChild(st)}
 
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){}}}}

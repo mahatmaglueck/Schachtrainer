@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.6 – 2026-12-09
+- Trainer-Seite am Desktop breiter: Kacheln stehen nebeneinander (Du: 3, Verlauf und Aufgaben: 4 pro Reihe); Handy unverändert.
+- Üben → Gegner: Die Spalten „Reise“ und „Spezial“ erscheinen jetzt nur im Auswahlfenster hinter dem ⇄-Knopf; die Liste unten entfällt.
+
 ## 1.3.5 – 2026-12-09
 - **Trainer-Seite komplett als Kacheln in drei Gruppen:** „Du“ (Elo, dein Trainer, Errungenschaften), „Verlauf“
   (Elo-, Genauigkeits- und Taktik-Kurve als Mini-Diagramm, Fähigkeiten mit Mini-Netz) und „Aufgaben“. Jede Kachel
