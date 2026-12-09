@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.7 – 2026-12-09
+- Trainer-Seite: Die Einträge unter Eröffnung, Mittelspiel, Endspiel, Taktik und Sicherheit sind jetzt Kacheln im Stil
+  der Kacheln darüber (Wappen, Name, Prozent, Balken) – Reihenfolge und Inhalt unverändert; Farbe des Wappens nach Stand
+  (grün gut, gelb mittel, rot schwach, grau neu).
+
 ## 1.3.6 – 2026-12-09
 - Trainer-Seite am Desktop breiter: Kacheln stehen nebeneinander (Du: 3, Verlauf und Aufgaben: 4 pro Reihe); Handy unverändert.
 - Üben → Gegner: Die Spalten „Reise“ und „Spezial“ erscheinen jetzt nur im Auswahlfenster hinter dem ⇄-Knopf; die Liste unten entfällt.
