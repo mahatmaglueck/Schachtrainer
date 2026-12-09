@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.5 – 2026-12-09
+- **Trainer-Seite auf dem Handy neu sortiert:** 1. deine Elo (Lichess, Chess.com, Nextcloud), 2. Verlauf (jetzt auch mit der
+  Schachtrainer-Elo), 3. Skill-Netz, 4. dein Trainer als Auswahlfeld mit seinem Kommentar, 5. Errungenschaften und Weekly Mission,
+  6. Tagesrätsel und „Löse meine Stellung“, 7. Repertoire und Details.
+- **Skill-Netz in Prozent** statt „x / 10“ (auch in Kommentar und Detailliste).
+
 ## 1.2.4 – 2026-12-09
 - **Elo statt Erfahrungspunkten:** Jede Partie gegen einen Gegner verändert deine Elo – ein Sieg bringt Punkte, eine Niederlage kostet
   welche, je nach Stärke des Gegners (Startwert aus Lichess/Chess.com, sonst 800). Reise-Karte zeigt Elo, letzte Änderung,
