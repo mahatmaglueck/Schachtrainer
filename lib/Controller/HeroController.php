@@ -60,6 +60,37 @@ class HeroController extends Controller {
 		return new JSONResponse(['ok' => true]);
 	}
 
+	/** Öffentliche Charakterseite – nur mit Zustimmung („prof“). */
+	private function profile(array $h): array {
+		$eh = [];
+		foreach (array_slice(is_array($h['eloH'] ?? null) ? $h['eloH'] : [], -20) as $e) {
+			if (is_array($e) && isset($e['r']) && is_numeric($e['r'])) {
+				$eh[] = max(0, min(4000, (int)$e['r']));
+			}
+		}
+		$w = $d = $l = 0;
+		foreach (is_array($h['opp'] ?? null) ? $h['opp'] : [] as $o) {
+			if (is_array($o)) {
+				$w += max(0, (int)($o['w'] ?? 0));
+				$d += max(0, (int)($o['d'] ?? 0));
+				$l += max(0, (int)($o['l'] ?? 0));
+			}
+		}
+		$ac = [];
+		foreach (is_array($h['ac'] ?? null) ? $h['ac'] : [] as $k => $v) {
+			if (count($ac) < 80 && preg_match('/^[a-z0-9_]{1,20}$/', (string)$k) && is_numeric($v)) {
+				$ac[$k] = max(0, min(99999, (int)$v));
+			}
+		}
+		return [
+			'eh' => $eh,
+			'wdl' => [$w, $d, $l],
+			'ac' => $ac ?: new \stdClass(),
+			'q' => mb_substr(trim((string)($h['q'] ?? '')), 0, 80),
+			'best' => max(0, min(4000, (int)($h['eloBest'] ?? 0))),
+		];
+	}
+
 	private function streak(array $h): int {
 		$last = (string)($h['streak']['last'] ?? '');
 		$ok = $last === date('Y-m-d') || $last === date('Y-m-d', time() - 86400);
@@ -134,6 +165,13 @@ class HeroController extends Controller {
 					}
 					$this->config->setUserValue($this->uid, Application::APP_ID, $k, $v);
 					break;
+				case 'prof':
+					$h = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'hero', '{}'), true);
+					$h = is_array($h) ? $h : [];
+					$h['prof'] = $v === '1';
+					$h['xp'] = (int)($h['xp'] ?? 0);
+					$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($h, JSON_UNESCAPED_UNICODE));
+					break;
 				case 'pub':
 					$h = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'hero', '{}'), true);
 					$h = is_array($h) ? $h : [];
@@ -197,6 +235,11 @@ class HeroController extends Controller {
 				'dayn' => (($h['day']['d'] ?? '') === date('Y-m-d')) ? max(0, (int)($h['day']['n'] ?? 0)) : 0,
 				'cnt' => array_map(fn ($v) => max(0, (int)$v), array_intersect_key(is_array($h['cnt'] ?? null) ? $h['cnt'] : [], array_flip(['tac', 'own', 'end', 'line']))),
 			];
+			$i = count($out) - 1;
+			if ($isMe || ($h['prof'] ?? false) === true) {
+				$out[$i]['prof'] = $this->profile($h);
+				$out[$i]['uid'] = $id;
+			}
 		}
 		$res->closeCursor();
 		usort($out, fn ($a, $b) => [$b['elo'], $b['xp']] <=> [$a['elo'], $a['xp']]);

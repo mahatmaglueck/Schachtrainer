@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- Charakterseite: Ein Klick auf jedes Porträt (du, Trainer, Bots, nachgebaute und eigene Gegner, Nextcloud-Spieler in der Rangliste) öffnet ein einheitliches Profil-Popup mit Elo, Verlauf, Bilanz, Spielstil, Top-Errungenschaften und passenden Aktionen
+- Eigener Spruch für die Charakterseite
+- Neue Freigabe „Meine Charakterseite für andere zeigen“ (Standard: aus) in der Reise und in den persönlichen Einstellungen; ohne Freigabe sehen andere nur Name, Titel, Elo und Rang
+- Rangliste mit Nextcloud-Profilbildern
+
 ## 1.4.1
 - Reise: neue Heldenkarte – Elo groß, Verlaufskurve mit Bestwert-Linie und Achse (grün/rot je Trend), Kapitel-Fortschritt als Ring und Balken, Tagesziel und Serie in der Karte
 - Mentor-Nachricht als Sprechblase mit Bild links und kleinem Weiter-Knopf

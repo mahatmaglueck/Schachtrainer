@@ -29,6 +29,7 @@ class Personal implements ISettings {
 		return new TemplateResponse(Application::APP_ID, 'personal', [
 			'ui' => is_array($ui) ? $ui : [],
 			'pub' => !is_array($hero) || ($hero['pub'] ?? true) !== false,
+			'prof' => is_array($hero) && ($hero['prof'] ?? false) === true,
 			'lichess' => $this->config->getUserValue($uid, Application::APP_ID, 'lichess', ''),
 			'chesscom' => $this->config->getUserValue($uid, Application::APP_ID, 'chesscom', ''),
 			'app' => $this->urls->linkToRoute('schachtrainer.page.index'),

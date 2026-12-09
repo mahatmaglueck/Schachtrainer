@@ -66,6 +66,10 @@ $go = fn ($g) => $_['app'] . '?go=' . $g;
 		<input id="stp-pub" type="checkbox" class="checkbox" data-k="pub" <?php if ($_['pub']) { print_unescaped('checked'); } ?>>
 		<label for="stp-pub">Meine Reise in der Rangliste „Die Helden der Cloud“ zeigen</label>
 	</p>
+	<p>
+		<input id="stp-prof" type="checkbox" class="checkbox" data-k="prof" <?php if (!empty($_['prof'])) { print_unescaped('checked'); } ?>>
+		<label for="stp-prof">Meine Charakterseite für andere zeigen (Elo-Verlauf, Bilanz, Errungenschaften, Spruch)</label>
+	</p>
 
 	<h3>Konten</h3>
 	<p class="settings-hint">Damit die App deine Partien und Wertungen findet.</p>
