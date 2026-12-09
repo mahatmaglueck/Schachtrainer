@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+- Keine Rückfrage „Laufende Partie verwerfen?“ mehr beim Gegnerwechsel
+- Spielen: Gegnerauswahl im Fenster zweispaltig (Reise | Spezial)
+- Reise-Kopf: Elo-Kurve mit Beschriftung „Verlauf · letzte N Partien“
+
 ## 1.3.9 – 2026-12-09
 - **Partie gegen Bots wird gemerkt:** Beim Wechsel in einen anderen Reiter, beim Schließen oder Neuladen der App wird die laufende
   Partie gespeichert (Gegner, Farbe, Züge, Uhr) und beim Zurückkommen fortgesetzt – „Partie fortgesetzt – Zug n“.
