@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.2 – 2026-12-09
+- **Schlag-Effekte nach Zugqualität:** Stockfish bewertet jeden Schlag im Spiel (?? ? ?! ✓ ! !!), das Zeichen erscheint auf dem Feld.
+  Drei Stufen mit festem Zeitbudget (0,6 s / 0,9 s / 1,5 s); bei !! der Signaturzug der Figur über das ganze Brett
+  (Läufer-Klinge, Turm-Pfeilhagel mit Fahne, Springer-Galopp, Damen-Krone, Königs-Hofstaat, Bauern-Aufstand).
+- **Sterbe-Ebene** bei jedem Schlag: Treffer, Risse, Farbe weicht, Kippen, die Seele steigt auf – bei eigenen Figuren langsamer.
+- **Konter:** Schlägt der Gegner sofort auf demselben Feld zurück, färbt sich das ganze Brett kurz rot.
+- **Drama-Leiste** unter dem Brett (einmal pro Partie): letzte Worte passend zur Figur bzw. zum Gegner, Herzmonitor fällt auf Rot.
+- Spielfluss hat Vorrang: Effekte blockieren nie, ein eigener Zug beendet laufende Effekte sofort; Blitz und „Dezent“ nur Stufe 1.
+  In Aufgaben: richtiger Schlag „!“, Schlusszug „!!“.
+
 ## 1.3.1 – 2026-12-09
 - **Fehler behoben:** Nach einer Partie konnte eine unsichtbare Effekt-Ebene liegen bleiben und Tipps blockieren (v. a. iPhone).
   Effekte werden jetzt zusätzlich per Zeitschaltung entfernt, End-Szenen fangen keine Tipps mehr ab, das ✕ im Banner ist größer.
