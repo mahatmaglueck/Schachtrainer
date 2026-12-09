@@ -443,7 +443,7 @@ function wmMisHTML(M){const de=HJ_DE();if(!M)return`<p class="hint">${de?'Die Mi
   <div class="hjpr"><i style="width:${pr}%"></i></div><small class="wmc">${M.p} / ${M.target} · ${de?'zählt in Partien gegen Bots, importierten Partien und Puzzles':'counts in bot games, imported games and puzzles'}</small></div>`}
 function wmMini(id,crest,lbl,val,sub,pr){return`<button class="tvmt" id="${id}">${crest}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${pr!=null?`<span class="tvmpr"><i style="width:${pr}%"></i></span>`:''}<small>${sub}</small></span></button>`}
 function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsure(),B=HJ.s.badges||[],A=hjAch(),aok=A.filter(a=>a.ok).length;
- let h=`<button class="wmt wma" id="wmach"><div class="wmh"><div class="crow">${(B.length?B.slice(0,3).map(b=>hjCrest({ico:(WM_T[b.type]||WM_T.play).ico,col:(WM_T[b.type]||WM_T.play).col,ok:true,wk:b.wk,lbl:b.lbl},true)):[hjCrest({ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true)]).join('')}</div><div><small>${de?'Errungenschaften':'Achievements'}</small><b>${aok} / ${A.length}${B.length?` · ${B.length} ${de?'Wappen':(B.length==1?'crest':'crests')}`:''}</b><small>${de?'Alle ansehen →':'View all →'}</small></div></div></button>`;
+ let h=`<p class="gl-h tvmh">${de?'Aufgaben':'Tasks'}</p>`;
  const Dg=HJ.s.day||{},dn=Dg.d==hjToday()?Dg.n:0,sn=hjStreak(),ws=wmWeekStreak();
  let m='';
  m+=wmMini('tvm-goal',hjCrest({ico:'🔥',col:['#e0874a','#7a3410'],ok:sn>0||dn>0},true),HJT('goal'),`${Math.min(dn,HJ_GOAL)} / ${HJ_GOAL}`,sn?`🔥 ${sn} ${de?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}`:(de?'heute starten':'start today'),Math.round(Math.min(dn,HJ_GOAL)/HJ_GOAL*100));
@@ -452,8 +452,7 @@ function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsu
  const D=SO.daily,I=SO.inbox;
  if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`🔥 ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
  if(I){const open=(I.in||[]).filter(x=>x.res==null).length;m+=wmMini('tvm-in',hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true),de?'Löse meine Stellung':'Solve my position',open?`${open} ${de?'neu':'new'}`:(de?'Freunde':'Friends'),de?'öffnen →':'open →')}
- el.innerHTML=h+`<div class="tvmini">${m}</div>`;
- $('wmach').onclick=hjAchOpen;
+ el.innerHTML=h+`<div class="tvmini">${m}</div>`;try{tvCompact()}catch(e){}
  const g=$('tvm-goal');if(g)g.onclick=()=>{const best=Math.max(HJ.s.bestStreak||0,sn);hjModal('tvmw',esc(HJT('goal')),`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span></div>
   <table class="tvmtab"><tr><td>🔥 ${de?"Tagesziel-Serie":"Daily goal streak"}</td><td>${sn} ${de?'Tage':'days'}</td></tr><tr><td>🏆 ${de?'Beste Serie':'Best streak'}</td><td>${best} ${de?'Tage':'days'}</td></tr><tr><td>🧩 ${de?'Tagesrätsel-Serie':'Daily puzzle streak'}</td><td>${(SO.daily&&SO.daily.streak)||0} ${de?'Tage':'days'}</td></tr><tr><td>🛡️ ${de?'Missionen in Folge':'Missions in a row'}</td><td>${ws} ${de?'Wochen':'weeks'}</td></tr></table>
   <p class="hint">${de?`Jeden Tag ${HJ_GOAL} Dinge erledigen – Aufgaben, Partien, Eröffnungen oder Endspiele. Wer einen Tag auslässt, beginnt die Serie von vorn.`:`Do ${HJ_GOAL} things every day – puzzles, games, openings or endgames.`}</p>`)};
@@ -507,9 +506,10 @@ async function soLoad(){if(!window.__SERVER||typeof api!='function')return;
 function soFmt(ms){const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' min'}
 /* Rätsel im Taktik-Bildschirm starten */
 function soPlay(p){TC.own=null;TC.inject=p;ls.set('ot-lsub','taktik');if(view=='taktik')tacNext();else guard(()=>setView('taktik'))}
+function soReview(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D.p,{review:1,themes_de:[HJ_DE()?'Tagesrätsel – nochmal ansehen':'Daily puzzle – review',...(D.p.themes_de||[])]}))}
 function soDaily(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D.p,{daily:D.date,themes_de:[HJ_DE()?'Tagesrätsel':'Daily puzzle',...(D.p.themes_de||[])]}))}
 /* Nach dem Lösen: Ergebnis melden */
-async function soDone(ok){const p=TC.p;if(!p||p.sent)return;p.sent=1;
+async function soDone(ok){const p=TC.p;if(!p||p.sent||p.review)return;p.sent=1;
  if(p.daily){const ms=TC.t0?Date.now()-TC.t0:0;try{const r=await api('/api/daily',{method:'POST',body:JSON.stringify({ok,ms,help:!!(TC.help||TC.hinted)})});
    if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok)HJ.s.xp+=15;hjSave()}catch(e){}soLoad()}
  if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){}soLoad()}}
@@ -517,11 +517,11 @@ function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
  if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
   h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?'🔥 '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
    (top.length?`<ol class="sorank">${top.map((r,i)=>`<li class="${r.me?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><small>${r.ok?soFmt(r.ms)+(r.help?' *':''):'✗'}</small></li>`).join('')}</ol>`:'')+
-   `<div class="cobtns">${me?'':`<button class="btn pri" id="sodaily">${de?'Jetzt lösen':'Solve now'}</button>`}${(D.board||[]).length>3?`<button class="btn" id="soboard">${de?'Ganze Rangliste':'Full leaderboard'}</button>`:''}</div></div>`}
+   `<div class="cobtns">${me?`<button class="btn pri" id="soreview">${de?'Nochmal ansehen':'Review again'}</button>`:`<button class="btn pri" id="sodaily">${de?'Jetzt lösen':'Solve now'}</button>`}${(D.board||[]).length>3?`<button class="btn" id="soboard">${de?'Ganze Rangliste':'Full leaderboard'}</button>`:''}</div></div>`}
  if(I){const open=(I.in||[]).filter(x=>x.res==null).length;
   h+=`<button class="wmt wma" id="soinbox"><div class="wmh">${hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true)}<div><small>${de?'Löse meine Stellung':'Solve my position'}</small><b>${open?(de?`${open} ${open==1?'Rätsel wartet':'Rätsel warten'} auf dich`:`${open} puzzle${open==1?'':'s'} waiting`):(de?'Rätsel von und für Freunde':'Puzzles from and for friends')}</b><small>${de?'Öffnen →':'Open →'}</small></div></div></button>`}
  return h}
-function soBind(){const a=$('sodaily');if(a)a.onclick=soDaily;const b=$('soboard');if(b)b.onclick=soBoard;const c=$('soinbox');if(c)c.onclick=soInbox}
+function soBind(){const a=$('sodaily');if(a)a.onclick=soDaily;const rv=$('soreview');if(rv)rv.onclick=soReview;const b=$('soboard');if(b)b.onclick=soBoard;const c=$('soinbox');if(c)c.onclick=soInbox}
 function soBoard(){const de=HJ_DE(),L=(SO.daily&&SO.daily.board)||[];
  hjModal('sow',de?'Tagesrätsel – Rangliste':'Daily puzzle – leaderboard',`<ol class="hjrank">${L.map((r,i)=>`<li class="${r.me?'me':''}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${r.streak?'🔥 '+r.streak:''}</small></span><span class="hjrx">${r.ok?soFmt(r.ms):'✗'}${r.help?`<small>${de?'mit Hilfe':'with help'}</small>`:''}</span></div></li>`).join('')}</ol><p class="hint">${de?'Gewertet wird der erste Versuch des Tages. Schneller ist besser, ohne Hilfe vor mit Hilfe.':'Only the first attempt counts. Faster is better; without help ranks above with help.'}</p>`)}
 function soInbox(){const de=HJ_DE(),I=SO.inbox||{in:[],sent:[]},d=ts=>new Date(ts*1000).toLocaleDateString(de?'de-DE':'en-GB');
@@ -781,3 +781,45 @@ function fxDrama(l,b,v,mine){const T=FX_LAST[HJ_DE()?'de':'en'],pick=a=>a[Math.f
 .hjspec{width:100%}.hjinfo{cursor:default}.hjav2{background-size:cover;background-position:center}
 @media(max-width:699px){.hjcols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}.hjcols .hjmap{gap:6px}.hjcols .hjch{gap:8px;padding:5px;border-radius:12px}.hjcols .hjimg.sm{width:44px;height:44px;border-radius:9px}.hjcols .hjimg .hjico{font-size:20px}
  .hjcols .hjcht{min-width:0}.hjcols .hjcht b{font-size:13px;line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hjcols .hjcht small{font-size:10.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hjcols .hjmap:not(.hjmap2):before{left:26px}}`;document.head.appendChild(st)}
+
+/* ================= Trainer-Seite: alles als kompakte Kacheln mit Popup ================= */
+function tvPop(title,nodes,after){let w=$('tvpw');if(!w){w=document.createElement('div');w.id='tvpw';w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
+ w.innerHTML=`<div class="ced hjmod tvpop"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b"></div></div>`;
+ const body=w.querySelector('.ced-b'),back=[];nodes.filter(Boolean).forEach(n=>{const ph=document.createComment('tvpop');n.parentNode.insertBefore(ph,n);back.push([n,ph]);body.appendChild(n)});
+ w.classList.remove('hide');document.body.classList.add('modal-on');
+ const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){}});w.classList.add('hide');document.body.classList.remove('modal-on')};
+ w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};body.addEventListener('click',e=>{if(e.target.closest('[data-tvgo],.cobtns .btn'))setTimeout(close,0)});if(after)after(body);return w}
+function tvMini(id,ico,lbl,val,sub,extra){return`<button class="tvmt" id="${id}">${ico}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${extra||''}<small>${sub}</small></span></button>`}
+function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$('tvgrid');if(!g){g=document.createElement('div');g.id='tvgrid';tv.insertBefore(g,tv.firstChild)}
+ ['tvrate','tvprog','tvnet','tvnote','tvcosel','tvhello'].forEach(id=>{const e=$(id);if(e)e.classList.add('tvbig')});
+ /* Du */
+ try{hjEloInit()}catch(e){}const rt=(TV.rt)||{},li=rt.li&&(rt.li.rapid||rt.li.blitz||rt.li.classical),cc=rt.cc&&(rt.cc.rapid||rt.cc.blitz),lE=((HJ.s.eloH||[]).slice(-1)[0]);
+ const ext=[li?'Lichess '+(li.r||li):'',cc?'Chess.com '+(cc.r||cc):''].filter(Boolean).join(' · ')||(de?'nur Schachtrainer':'Schachtrainer only');
+ const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
+ const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
+ let h=`<p class="gl-h">${de?'Du':'You'}</p><div class="tvmini">`;
+ h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:['#c9a25a','#5b4220'],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
+ h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${de?'Dein Trainer':'Your coach'}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small></span></button>`;
+ h+=tvMini('tvc-ach',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,B.length?`🛡️ ${B.length} ${de?'Wappen':'crests'}`:(de?'alle ansehen →':'view all →'));
+ h+='</div>';
+ /* Verlauf */
+ const cards=[...(($('tvprog')||{}).querySelectorAll?$('tvprog').querySelectorAll('.tvpg'):[])];let v='';
+ cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
+  v+=`<button class="tvmt tvmc" data-tvc="${i}"><span class="tvmtx"><small>${esc(t)}</small><b>${esc(b)}${d?` <em class="${d.className=='dn'?'neg':'pos'}">${esc(d.textContent)}</em>`:''}</b>${sv?`<span class="tvmsv">${sv.outerHTML}</span>`:''}</span></button>`});
+ const net=$('tvnet')&&$('tvnet').childElementCount?{outerHTML:$('tvnet').outerHTML.replace('id="tvnet"','class="tvmnetsvg"')}:null;let best='';try{const sk=TV.sk;const ok=TVK.filter(k=>sk&&sk[k]&&sk[k].v!=null);if(ok.length){const b=ok.sort((a,c)=>sk[c].v-sk[a].v)[0];best=(de?'stärkste: ':'best: ')+sk[b].l+' '+Math.round(sk[b].v*10)+' %'}}catch(e){}
+ v+=`<button class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`;
+ h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
+ g.innerHTML=h;
+ $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
+ $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
+ $('tvc-ach').onclick=hjAchOpen;
+ g.querySelectorAll('[data-tvc]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.tvc];tvPop(esc((c.querySelector('.tvpgh span')||{}).textContent||''),[c])});
+ $('tvc-net').onclick=()=>tvPop(esc(de?'Fähigkeiten':'Skills'),[$('tvnet'),$('tvnote')]);
+}
+{const st=document.createElement('style');st.textContent=`#tview .tvbig{display:none!important}#tview #wmach{display:none}.tvpop .tvbig{display:block!important}.tvpop #tvprog .tvpg,.tvpop .tvpg{display:block}
+#tview #tvgrid{order:1}#tview .tvmh{order:2}#tview .tvmini{order:3}
+.tvmt .tvmav{width:40px;height:40px;flex:0 0 40px;font-size:22px;border-radius:50%;background-size:cover;background-position:center;display:inline-flex;align-items:center;justify-content:center}
+.tvmtx b em{font-style:normal;font-size:12px;font-weight:650}.tvmtx b em.neg{color:#e05252}.tvmtx b em.pos{color:#3cb371}
+.tvmc{align-items:stretch}.tvmsv{display:block;height:30px;margin-top:4px}.tvmsv svg{width:100%;height:30px}.tvmsv .ar{fill:var(--line)}.tvmsv .ln{fill:none;stroke:#c9a06a;stroke-width:3}.tvmsv .pt{display:none}
+.tvmnet{display:block;height:70px;margin-top:2px}.tvmnet svg{width:100%;height:70px}.tvmnet text{display:none}.tvmnet .g{fill:none;stroke:var(--line)}.tvmnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:3}.tvmnet .pt{fill:var(--ok)}
+.tvpop .ced-b>#tvnet svg{max-width:420px;margin:0 auto;display:block}`;document.head.appendChild(st)}

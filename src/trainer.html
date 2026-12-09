@@ -2366,7 +2366,7 @@ function tvCoSel(){const el=$('tvcosel');if(!el)return;const c=coach();
 function tvRender(){
  const co=coach(),D=TV.data;
  if(D)try{tvProg()}catch(e){}
- if(!D){$('tvhello').innerHTML=coBubHTML(esc(T('tv.loading',{c:co.n})),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';$('tvrate').innerHTML=tvRateHTML();$('tvsync').innerHTML='';try{tvCoSel()}catch(e){}return}
+ if(!D){$('tvhello').innerHTML=coBubHTML(esc(T('tv.loading',{c:co.n})),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';$('tvrate').innerHTML=tvRateHTML();$('tvsync').innerHTML='';try{tvCoSel()}catch(e){}try{tvCompact()}catch(e){}return}
  const sk=TV.sk=tvSkills(),ok=TVK.filter(k=>sk[k].v!=null&&sk[k].n>=3);
  let t=esc(T('coach.'+co.id+'.rv'))+' ',btn=[];
  if(ok.length<2){t+=(D.games||[]).length?T('tv.few.games',{n:(D.games||[]).length}):T('tv.few.none');btn=(D.games||[]).length?[...(TV.rt&&TV.rt.liName&&window.__SERVER?[['sync',T('tv.btn.sync'),1]]:[]),['quick',T('tv.btn.now'),!(TV.rt&&TV.rt.liName)]]:[['games',T('tv.btn.import'),1],['tac',T('tv.btn.tac'),0]]}
@@ -2383,7 +2383,7 @@ try{tvCoSel()}catch(e){}
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
  $('tvhello').querySelectorAll('[data-tvgo]').forEach(b=>b.onclick=()=>tvGo(b.dataset.tvgo));
  $('tvrate').innerHTML=tvRateHTML();tvSync();try{if(!TV.soL){TV.soL=1;soLoad()}}catch(e){}try{wmTiles();if(!TV.wmScan){TV.wmScan=1;wmScanImported()}}catch(e){}
- tvNet(sk);tvList();
+ tvNet(sk);tvList();try{tvCompact()}catch(e){}
 }
 $('tvf').querySelectorAll('button').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}

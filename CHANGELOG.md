@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.5 – 2026-12-09
+- **Trainer-Seite komplett als Kacheln in drei Gruppen:** „Du“ (Elo, dein Trainer, Errungenschaften), „Verlauf“
+  (Elo-, Genauigkeits- und Taktik-Kurve als Mini-Diagramm, Fähigkeiten mit Mini-Netz) und „Aufgaben“. Jede Kachel
+  öffnet ihre volle Ansicht als Popup.
+- **Tagesrätsel nochmal ansehen:** Nach dem Lösen zeigt das Popup „Nochmal ansehen“ – ohne die Wertung zu ändern.
+
 ## 1.3.4 – 2026-12-09
 - **Trainer-Seite: kompakte Kacheln** für Tagesziel (mit Serie), Weekly Mission (mit Wochen-Serie), Tagesrätsel und
   „Löse meine Stellung“ – zwei nebeneinander auf dem Handy; ein Tipp öffnet die Details als Popup
