@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3 – 2026-12-09
+- **Banner nach der Partie oben statt unten:** Auf dem iPhone fängt Safari Tipps am unteren Rand ab (blendet seine Leiste ein),
+  dadurch ließ sich das ✕ nicht treffen. Jetzt erscheint der Banner oben, schließt bei Tipp auf den Banner, bei Tipp irgendwo
+  anders und nach 7 Sekunden von selbst.
+
 ## 1.3.2 – 2026-12-09
 - **Schlag-Effekte nach Zugqualität:** Stockfish bewertet jeden Schlag im Spiel (?? ? ?! ✓ ! !!), das Zeichen erscheint auf dem Feld.
   Drei Stufen mit festem Zeitbudget (0,6 s / 0,9 s / 1,5 s); bei !! der Signaturzug der Figur über das ganze Brett
