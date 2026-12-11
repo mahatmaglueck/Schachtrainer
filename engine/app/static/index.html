@@ -2994,14 +2994,17 @@ const PL=(()=>{const a=T('piece.letters').split(/\s+/);return a.length==5?{K:a[0
 const de=s=>s.replace(/[NBRQK]/g,c=>PL[c]);
 /* Übersetzung der übrigen deutschen Texte: Wörterbuch l10n/ui.csv (deutscher Text → Sprache), per Datei ui-<lang>.json nachgeladen.
    Wirkt nur auf das, was im Dokument steht (Textknoten, title/placeholder/aria-label) – die Programmlogik bleibt unberührt. */
-const TRX={ex:new Map(),pats:[],on:false};
-(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=acd4235e3f',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
+const TRX={ex:new Map(),raw:new Map(),pats:[],on:false};
+(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=060fba6824',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
  if(!d)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- for(const k in d){const v=d[k];if(!v)continue;if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
+ for(const k in d){const v=d[k];if(!v)continue;TRX.raw.set(k,v);if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
   const parts=k.split(/\{(\w+)\}/),names=[];let re='^';parts.forEach((p,i)=>{if(i%2){names.push(p);re+='([\\s\\S]*?)'}else re+=esc(p)});
   const lits=parts.filter((p,i)=>!(i%2)),lit=lits.slice().sort((a,b)=>b.length-a.length)[0];if(lit.trim().length<4)continue;
   TRX.pats.push({re:new RegExp(re+'$'),names,v,lit,w:lits.join('').length})}
  TRX.pats.sort((a,b)=>b.w-a.w);TRX.on=true})();
+/* Rohtext (mit Platzhaltern wie {n}) vor dem Einsetzen übersetzen – für Texte, die das Programm auf Englisch auswählt */
+function trRaw(x){if(!TRX.on||x==null)return x;if(Array.isArray(x))return x.map(trRaw);if(typeof x!='string')return x;const w=TRX.raw.get(x.trim());if(w!=null)return x.replace(x.trim(),w);
+ return x.split(/(<[^>]*>)/).map(p=>{if(p[0]=='<')return p;const t=p.trim();if(!t)return p;const v=TRX.raw.get(t);return v!=null?p.replace(t,v):p}).join('')}
 function trS(s){if(!TRX.on||!s)return null;const t=s.trim();if(!t||t.length>3000)return null;let r=TRX.ex.get(t);
  if(r==null)for(const p of TRX.pats){if(!t.includes(p.lit))continue;const m=p.re.exec(t);if(!m||m.slice(1).some(c=>c.length>60))continue;const mp={};p.names.forEach((n,i)=>mp[n]=m[i+1]);
   r=p.v.replace(/\{(\w+)\}/g,(x,n)=>{const c=mp[n];if(c==null)return x;const ct=c.trim(),tc=ct&&(TRX.ex.get(ct)||trS(ct));return tc?c.replace(ct,tc):c});break}
@@ -4491,7 +4494,7 @@ const coWin=e=>side=='w'?WC(e):-WC(e);
    Bei besonderen Zügen gleitet der Trainer mit passendem Gesicht und einer kurzen Blase aus seiner
    Sprechblase zum Zielfeld und nach ~1,5 s zurück. Ziehen bricht sofort ab. Bilder: p-<trainer>-<stimmung>.jpg,
    fehlt eins, wird das normale Porträt genommen. */
-const LDE=()=>LANG=='de'||!LANG;const L2=(d,e)=>LDE()?d:e;
+const LDE=()=>LANG=='de'||!LANG;const L2=(d,e)=>LDE()?d:trRaw(e);
 const COF_TX_DE={stolz:['Gut gemacht!','Genau so.','Stark!'],begeistert:['Wunderbar!','Was für ein Zug!','Großartig!'],
  nachdenklich:['Hm … schau nochmal.','Gab es Besseres?','Hm …'],besorgt:['Oh je …','Vorsicht!','Das tut weh …']};
 const COF_TX_EN={stolz:['Well done!','Exactly.','Strong!'],begeistert:['Wonderful!','What a move!','Brilliant!'],nachdenklich:['Hmm … look again.','Was there better?','Hmm …'],besorgt:['Oh dear …','Careful!','That hurts …']};
@@ -4504,7 +4507,7 @@ function coFly(mood,sq,o){o=o||{};
  try{const lv=typeof fxLevel=='function'?fxLevel():'voll';if(lv=='aus'||!sq)return;cofCancel();
   const c=coach(),id=c.id,bw=o.board||$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return;
   const tc=String((typeof CK!='undefined'&&CK.tc)||'off'),blitz=tc!='off'&&parseInt(tc)<5,quiet=mood=='stolz'||blitz;
-  const pool=(LDE()&&COF_ME[id]&&COF_ME[id][mood])||(LDE()?COF_TX_DE:COF_TX_EN)[mood]||[''],tx=o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];
+  const pool=(LDE()&&COF_ME[id]&&COF_ME[id][mood])||(LDE()?COF_TX_DE[mood]:trRaw(COF_TX_EN[mood]))||[''],tx=o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=o.flip!=null?(()=>{const f=sq.charCodeAt(0)-97,r=+sq[1]-1;return[(o.flip?7-f:f)+.5,(o.flip?r:7-r)+.5]})():xy(sq),u=br.width/8;
   const left=x>4,top=y<1.6;// neben das Feld zur Brettmitte hin, damit die gezogene Figur sichtbar bleibt
   const ox=Math.max(.45,Math.min(7.55,x+(left?-.95:.95))),oy=Math.max(.45,Math.min(7.55,y+(top?.85:-.75)));
@@ -5746,7 +5749,7 @@ const HJ={s:null,me:null,open:null,board:null,read:null,det:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
 const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
 const HJ_DE=()=>LANG=='de';
-const HL=(o,f)=>HJ_DE()?o[f]:(o[f+'_en']!=null?o[f+'_en']:o[f]);
+const HL=(o,f)=>HJ_DE()?o[f]:trRaw(o[f+'_en']!=null?o[f+'_en']:o[f]);
 /* Oberflächentexte der Reise: Deutsch, sonst Englisch */
 const HJT_={
  de:{elo:'Elo',elobest:'Bestwert {n}',elolast:'letzte Partie {d}',elostart:'Startwert – spiel eine Partie',elowin:'Sieg gegen {n}',eloloss:'Niederlage gegen {n}',elodraw:'Remis gegen {n}',hero:'Held',appr:'Lehrling aus Bauernhain',lvl:'Stufe',xp:'EP',tonext:'noch {n} bis Stufe {l}',next:'Weiter: {t}',figs:'Die Figuren deiner Reise',
@@ -5777,7 +5780,7 @@ const HJT_={
   ngp:'Begin a new journey ✦{n}',ngpq:'Your old opponents have grown stronger. Your experience and title stay; the chapters start over.',ngpgo:'Start new journey',ngpx:'Cancel',ngptag:'Journey ✦{n}',
   now:'Now',last:'Last active',today:'today',yday:'yesterday',daysago:'{n} days ago',stats:'Puzzles {t} · own mistakes {o} · endgames {e} · openings {l}',
   lockedby:'🔒 You meet them on the hero’s journey – {w}',after:'after {c}',later:'later'}};
-function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
+function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(!HJ_DE())s=trRaw(s);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:0,line:0},base:{},res:{},duel:null,pub:true,prof:false,q:'',skip:{},ngp:0,rev:{},day:{d:'',n:0},streak:{n:0,last:''}}}
 function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
@@ -5929,7 +5932,7 @@ function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY)
    Erscheint beim ersten Öffnen der Reise (nur wenn noch nichts geschafft ist), jederzeit überspringbar,
    nochmal ansehen über den Link unten in der Reise. */
 const HJP={i:0,el:null,g:null,sel:null};
-function hjProT(de,en){return HJ_DE()?de:en}
+function hjProT(de,en){return HJ_DE()?de:trRaw(en)}
 function hjProScenes(){const n=esc(hjName());return[
  {img:'prolog',t:hjProT('Der Brief','The letter'),p:[hjProT(`Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. Und dein Name – <b>${n}</b>.`,`An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – <b>${n}</b>.`),
    hjProT('„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“','“Read it later,” grumbles blind Gustav. “First I want to see how you move.”')],btn:hjProT('Zum Brett ›','To the board ›')},

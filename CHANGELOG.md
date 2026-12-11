@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.0
+- Französisch vollständig: Oberfläche, Eröffnungs-Erklärungen, Reise-Geschichte, Trainer- und Gegnersprüche.
+- Auch Texte, die bisher nur auf Englisch hinterlegt waren (Reise, Prolog), lassen sich jetzt über das Wörterbuch übersetzen.
+
 ## 1.13.0
 - Englisch vollständig: Eröffnungs-Erklärungen, Trainer-Sprüche, Gegner, Endspiele, Analyse und alle übrigen Texte (rund 1.700 Texte, Wörterbuch `l10n/ui.csv`).
 - Neues Übersetzungs-Wörterbuch: Texte werden je Sprache aus `js/ui-<sprache>.js` geladen; fehlt eine Übersetzung, erscheint Englisch.

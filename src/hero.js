@@ -4,7 +4,7 @@ const HJ={s:null,me:null,open:null,board:null,read:null,det:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
 const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
 const HJ_DE=()=>LANG=='de';
-const HL=(o,f)=>HJ_DE()?o[f]:(o[f+'_en']!=null?o[f+'_en']:o[f]);
+const HL=(o,f)=>HJ_DE()?o[f]:trRaw(o[f+'_en']!=null?o[f+'_en']:o[f]);
 /* Oberflächentexte der Reise: Deutsch, sonst Englisch */
 const HJT_={
  de:{elo:'Elo',elobest:'Bestwert {n}',elolast:'letzte Partie {d}',elostart:'Startwert – spiel eine Partie',elowin:'Sieg gegen {n}',eloloss:'Niederlage gegen {n}',elodraw:'Remis gegen {n}',hero:'Held',appr:'Lehrling aus Bauernhain',lvl:'Stufe',xp:'EP',tonext:'noch {n} bis Stufe {l}',next:'Weiter: {t}',figs:'Die Figuren deiner Reise',
@@ -35,7 +35,7 @@ const HJT_={
   ngp:'Begin a new journey ✦{n}',ngpq:'Your old opponents have grown stronger. Your experience and title stay; the chapters start over.',ngpgo:'Start new journey',ngpx:'Cancel',ngptag:'Journey ✦{n}',
   now:'Now',last:'Last active',today:'today',yday:'yesterday',daysago:'{n} days ago',stats:'Puzzles {t} · own mistakes {o} · endgames {e} · openings {l}',
   lockedby:'🔒 You meet them on the hero’s journey – {w}',after:'after {c}',later:'later'}};
-function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
+function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(!HJ_DE())s=trRaw(s);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:0,line:0},base:{},res:{},duel:null,pub:true,prof:false,q:'',skip:{},ngp:0,rev:{},day:{d:'',n:0},streak:{n:0,last:''}}}
 function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
@@ -187,7 +187,7 @@ function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY)
    Erscheint beim ersten Öffnen der Reise (nur wenn noch nichts geschafft ist), jederzeit überspringbar,
    nochmal ansehen über den Link unten in der Reise. */
 const HJP={i:0,el:null,g:null,sel:null};
-function hjProT(de,en){return HJ_DE()?de:en}
+function hjProT(de,en){return HJ_DE()?de:trRaw(en)}
 function hjProScenes(){const n=esc(hjName());return[
  {img:'prolog',t:hjProT('Der Brief','The letter'),p:[hjProT(`Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. Und dein Name – <b>${n}</b>.`,`An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – <b>${n}</b>.`),
    hjProT('„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“','“Read it later,” grumbles blind Gustav. “First I want to see how you move.”')],btn:hjProT('Zum Brett ›','To the board ›')},

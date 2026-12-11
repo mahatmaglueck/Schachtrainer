@@ -64,6 +64,13 @@ for lang in LANGS:
         v = row.get(lang) or row.get("en")
         if v and v != row["de"]:
             d[row["de"]] = v
+    # englische Texte, die das Programm direkt auswählt (L2, _en-Felder), ebenfalls übersetzen
+    if lang != "en":
+        for r in urows[1:]:
+            row = dict(zip(ucols, r))
+            e, v = row.get("en"), row.get(lang)
+            if e and v and e != row["de"] and e not in d and e != v:
+                d[e] = v
     js = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
     wr(f"js/ui-{lang}.js", js)
     wr(f"engine/app/static/ui-{lang}.js", js)
