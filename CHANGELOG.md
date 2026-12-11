@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.2
+- Umwandlung ohne Trainer: Der **Gegner** fragt nach der Figur – mit erschrockenem Gesicht und eigenem Satz
+  (Lotte: „Waaas? Noch eine Dame? …“, Kai: „Schnell, schnell – welche Figur?“ …), ohne Empfehlung
+
 ## 1.11.1
 - **Umwandlung mit dem Trainer:** Erreicht ein Bauer die letzte Reihe, kommt der Trainer zum Feld und hält dir die vier
   Figuren als Bilder hin – seine Empfehlung leuchtet mit „Tipp“:

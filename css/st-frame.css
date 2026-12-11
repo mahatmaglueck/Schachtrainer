@@ -446,7 +446,7 @@ body.nozenb .ztopb{display:none}
 .cofpan{position:absolute;display:flex;gap:10px;align-items:flex-start;pointer-events:auto;opacity:0;transform:translateY(10px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
 .cofpan.up{transform:translateY(-10px) scale(.96)}
 .cofask.in .cofveil{opacity:1}.cofask.in .cofpan{opacity:1;transform:none}
-.cofpan .cofav{position:static;flex:0 0 58px;width:58px;height:58px;transform:none;opacity:1}
+.cofpan .cofav.emo{display:grid;place-items:center;font-size:30px}.cofpan .cofav{position:static;flex:0 0 58px;width:58px;height:58px;transform:none;opacity:1}
 .cofbx{flex:1;min-width:0;background:#fff;color:#2a2622;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0007}
 .cofbx b{font-size:12.5px;color:#8a5a1a}.cofbx p{margin:2px 0 8px;font-size:14.5px;line-height:1.3;font-weight:600}
 .cofbt{display:flex;flex-wrap:wrap;gap:6px}.cofbt .btn{flex:1 1 0;white-space:nowrap;padding:9px 8px;font-size:14px;margin:0}.cofbt .btn.sm{flex-basis:100%;padding:5px 8px;font-size:12.5px}

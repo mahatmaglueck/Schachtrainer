@@ -1374,15 +1374,18 @@ function promoPick(from,to){
    if(fork)v=12}
   sc[p]=v});
  const best=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];return{best,sc}}
+const PROMO_OPP={lotte:'Waaas? Noch eine Dame? … Na, was nimmst du?',ben:'Na los, verwandel ihn! Dann opfer ich eben noch was.',mira:'Hm. Dann wähl mal mit Bedacht.',
+ kai:'Schnell, schnell – welche Figur?',vera:'Ein Bauer am Ziel. Wofür entscheidest du dich?',turm:'Wähle. Und wähle klug.',frost:'Brr … welche Figur soll mich jetzt jagen?',
+ schatten:'Ich weiß längst, was du nehmen wirst …'};
 function coPromo(from,to,cb){
- try{const pk=promoPick(from,to),col=game.turn()=='w'?'white':'black',N={q:'queen',r:'rook',b:'bishop',n:'knight'},
+ try{const opp=!coachOn()&&view=='spiel'?curChar():null,pk=promoPick(from,to),col=game.turn()=='w'?'white':'black',N={q:'queen',r:'rook',b:'bishop',n:'knight'},
   NM={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'};
   const why=pk.sc[pk.best]>=100?`${NM[pk.best]} – und es ist Matt!`:pk.best=='n'?'Ein Springer! Schach – und gleich eine Gabel.':pk.best=='r'?'Lieber ein Turm – die Dame wäre Patt!':'Nimm die Dame, Kind – die stärkste Figur.';
   const say=coach().id=='irina'?why.replace(', Kind',''):why;
-  const ok=coAsk(pk.best=='q'?'stolz':'begeistert',to,say,[]);if(!ok)return false;
+  const ok=opp?coAsk('schreck',to,PROMO_OPP[opp.id]||'Dein Bauer ist durch – was soll’s werden?',[],{id:opp.id,n:opp.n,e:opp.e}):coAsk(pk.best=='q'?'stolz':'begeistert',to,say,[]);if(!ok)return false;
   const bx=COF.el.querySelector('.cofbt');bx.classList.add('cofpro');
-  ['q','r','b','n'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='cofpc'+(p==pk.best?' tip':'');b.title=NM[p];
-   b.innerHTML=`<span class="cg-wrap cofpw"><piece class="${N[p]} ${col}"></piece></span>${p==pk.best?'<small>Tipp</small>':''}`;b.onclick=e=>{e.stopPropagation();cofCancel();cb(p)};bx.appendChild(b)});
+  ['q','r','b','n'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='cofpc'+(!opp&&p==pk.best?' tip':'');b.title=NM[p];
+   b.innerHTML=`<span class="cg-wrap cofpw"><piece class="${N[p]} ${col}"></piece></span>${!opp&&p==pk.best?'<small>Tipp</small>':''}`;b.onclick=e=>{e.stopPropagation();cofCancel();cb(p)};bx.appendChild(b)});
   const x=document.createElement('button');x.type='button';x.className='btn sm cofpx';x.textContent='Abbrechen';x.onclick=e=>{e.stopPropagation();cofCancel();cb('')};bx.appendChild(x);
   return true}catch(e){stErr(e,'Umwandlung');return false}}
 function askPromo(from,to){
@@ -1509,15 +1512,15 @@ function coFly(mood,sq,o){o=o||{};
  }catch(e){stErr(e,'Trainer am Feld')}}
 /* Trainer hält die Partie an (Fehler mit Zurücknehmen-Angebot): Die Frage erscheint direkt auf dem Brett und bleibt,
    bis man antwortet. Tippt man trotzdem aufs Brett, wackelt sie kurz. */
-function coAsk(mood,sq,text,btns){
- try{cofCancel();const c=coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return false;
+function coAsk(mood,sq,text,btns,who){
+ try{cofCancel();const c=who||coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return false;
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(260,br.width-16);
   const bl=br.left-hr.left,bt=br.top-hr.top,above=y>3.5;
   const el=document.createElement('div');el.className='cofask';
   el.innerHTML=`<div class="cofveil" style="left:${bl}px;top:${bt}px;width:${br.width}px;height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p>${esc(text)}</p><div class="cofbt"></div></div></div>`;
   const pan=el.querySelector('.cofpan'),left=Math.max(bl+8,Math.min(bl+br.width-W-8,bl+x*u-W/2));
   pan.style.width=W+'px';pan.style.left=left+'px';
-  const av=el.querySelector('.cofav'),base=`${HJ_IMG}p-${id}`,im=new Image();av.style.backgroundImage=`url(${base}.jpg)`;im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`;
+  const av=el.querySelector('.cofav'),pid=id=='schatten'?'held':id,base=`${HJ_IMG}p-${pid}`,im=new Image();if(typeof HJ_PORT!='undefined'&&HJ_PORT.includes(pid)){av.style.backgroundImage=`url(${base}.jpg)`;im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`}else{av.textContent=c.e||'♟';av.classList.add('emo')}if(id=='schatten')av.style.filter='grayscale(1) brightness(.45) contrast(1.2)';
   const bx=el.querySelector('.cofbt');
   btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.pri?' pri':'')+(b.sm?' sm':'');e.textContent=b.t;
    e.onclick=ev=>{ev.stopPropagation();if(b.keep){e.remove()}else cofCancel();b.f()};bx.appendChild(e)});
