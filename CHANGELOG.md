@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.2
+- Brett: Beim Ziehen mit dem Finger springt die Figur nicht mehr kurz aufs Ausgangsfeld zurück
+- Taktik: statt Titel eine Zeile mit deinen letzten Wertungsänderungen als kleine Chips (neueste links)
+- Reiterzeile: „Trainer“ steht wieder neben dem Bild, alles passt in eine Zeile
+
 ## 1.7.1
 - Zen-Knopf ⛶ sitzt jetzt ganz rechts oben in der Reiterzeile und bleibt im Zen-Modus sichtbar
 - Zen endet nicht mehr durch Tippen neben das Brett (ließ ihn auf dem iPhone ständig an- und ausspringen); beenden mit ⛶, Esc oder am Ende der Partie
