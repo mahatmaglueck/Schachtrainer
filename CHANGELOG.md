@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.11.0
+- **Reise: Prolog „Der Brief“** – kurzes Onboarding vor Kapitel 1 (6 Szenen, ~2 Minuten, jederzeit überspringbar):
+  Brief mit Turm-Siegel · erster Zug e2–e4 auf einem kleinen Brett (Gustav reagiert) · Rundgang durch Reise, Lernen,
+  Üben, Spielen mit Lichtkegel · Zen-Knopf · Lichess-/Chess.com-Namen (freiwillig) · direkter Übergang in Kapitel 1
+- Erscheint automatisch nur beim ersten Öffnen der Reise ohne Fortschritt; „📜 Prolog nochmal ansehen“ unten in der Reise
+- Neues Szenenbild `prolog.jpg` im Stil der Geschichte
+
 ## 1.10.2
 - **Lernen:** Der Trainer meldet sich jetzt auch hier direkt am Feld
   - Eröffnung „Selbst ziehen“: falscher Zug → „Nicht die Hauptvariante – nochmal!“; am Ende „Fehlerfrei durch!“ bzw. „Geschafft!“
