@@ -2033,9 +2033,57 @@ function charBook(c){
  DATA.forEach(d=>d.lines.forEach(l=>{if(!prefs.some(p=>l.name.includes(p)))return;if(l.uci.length<=h.length)return;if(h.every((u,i)=>l.uci[i].slice(0,4)==u))cands.push(l)}));
  if(!cands.length)return null;const l=cands[Math.floor(Math.random()*cands.length)];return{u:l.uci[h.length],l};
 }
+/* ================= Dein Schatten: gebaut aus deinen eigenen Partien =================
+   Eröffnungen: deine Züge aus deinen Partien (erste 12 Züge), bevorzugt Wege, auf denen du
+   mit der anderen Farbe schlecht abgeschnitten hast. Fallen: Stellungen, in denen du laut
+   Auswertung schon danebenlagst. Fehler: so oft wie du, je Partiephase, und von deiner Art
+   (lässt z. B. Figuren hängen, wenn du das oft tust). Stärke: deine aktuelle Elo. */
+const SH={d:null,busy:null,none:false};
+function shElo(){let e=null;try{e=(HJ.s&&HJ.s.elo)||hjRating()}catch(x){}return Math.round(e||1200)}
+function shLoad(){if(SH.d)return Promise.resolve(SH.d);if(SH.busy)return SH.busy;if(!window.__SERVER||typeof api!='function')return Promise.resolve(null);
+ SH.busy=(async()=>{let j;try{j=await api('/api/shadow')}catch(e){SH.busy=null;return null}
+  const book={},sc={},traps=new Set(),ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]},mot={hang:0,mate:0,mated:0,other:0};let n=0,an=0;
+  (j.games||[]).forEach(G=>{const g=new Chess(),us=String(G.u||'').split(' ').filter(Boolean);if(us.length<6)return;n++;
+   const win=G.c=='w'?'1-0':'0-1',pts=G.r=='1/2-1/2'?.5:G.r==win?1:(G.r&&G.r!='*'?0:null);
+   for(let i=0;i<us.length&&i<30;i++){if(g.turn()==G.c){const k=prepKey(g);
+     if(i<24){const b=book[k]=book[k]||{};b[us[i]]=(b[us[i]]||0)+1}
+     if(pts!=null){const t=sc[k]=sc[k]||[0,0];t[0]++;t[1]+=pts}}
+    if(!mvUci(g,us[i]))break}
+   if(G.ph){an++;['o','m','e'].forEach(x=>{if(Array.isArray(G.ph[x]))for(let q=0;q<4;q++)ph[x][q]+=+G.ph[x][q]||0})}
+   if(G.mot)for(const q in mot)mot[q]+=+G.mot[q]||0;
+   (G.ex||[]).forEach(e=>{try{const t=new Chess();if(t.load(e.fen)&&mvUci(t,e.pre))traps.add(prepKey(t))}catch(x){}})});
+  SH.d={book,sc,traps,ph,mot,n,an};SH.busy=null;SH.none=n<5;
+  const c=CHARS.find(x=>x.id=='schatten');if(c&&!SH.none){c.elo=shElo();c.d=`Spielt deine Eröffnungen und macht deine Fehler – gebaut aus ${n} deiner Partien${an?` (${an} ausgewertet)`:''}.`}
+  return SH.d})();
+ return SH.busy}
+function shadowMove(d,play){
+ const fen=game.fen(),k=prepKey(game),ms=game.moves({verbose:true}),ply=game.history().length,PHN={o:'Eröffnung',m:'Mittelspiel',e:'Endspiel'};
+ const after=m=>{const t=new Chess(fen);return mvUci(t,typeof m=='string'?m:m.from+m.to+(m.promotion||''))?t:null};
+ // 1) Deine Eröffnungszüge – lieber dorthin, wo du mit der anderen Farbe schlecht stehst
+ const b=d.book[k];
+ if(b){const c=Object.entries(b).map(([u,n])=>{const t=after(u);if(!t)return null;const k2=prepKey(t),r=d.sc[k2];let w=n*(r&&r[0]>=2?1.6-r[1]/r[0]:1);if(d.traps.has(k2))w*=4;return[u,w]}).filter(Boolean);
+  if(c.length){const u=weighted(c);return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`),450)}}
+ // 2) Fallen: Stellungen, in denen du schon danebenlagst
+ const tr=ms.filter(m=>{const t=after(m);return t&&d.traps.has(prepKey(t))});
+ if(tr.length&&Math.random()<.75)return setTimeout(()=>play(tr[0],'Schatten: steuert in eine Stellung, in der du schon einmal danebenlagst',ply>2&&!SP.said.trap?(SP.said.trap=1,'Diese Stellung kennst du doch.'):''),500);
+ // 3) Fehler wie du, je Partiephase
+ const pc=(fen.split(' ')[0].match(/[qrbnQRBN]/g)||[]).length,pk=ply<20?'o':pc<=6?'e':'m',P=d.ph[pk],N=P[3],ok=d.an&&N>=15;
+ const br=ok?Math.min(.35,P[0]/N):.06,mr=ok?Math.min(.35,P[1]/N):.06,r=Math.random();
+ if(r<br&&ms.length>1){const tot=Object.values(d.mot).reduce((a,x)=>a+x,0),hang=tot?d.mot.hang/tot:.5;let pool=ms,kind='Patzer';
+  if(Math.random()<hang){const h=ms.filter(m=>m.piece!='p'&&m.piece!='k'&&!m.captured&&(()=>{const t=after(m);return t&&t.moves({verbose:true}).some(x=>x.to==m.to)})());if(h.length){pool=h;kind='lässt eine Figur hängen'}}
+  const m=pool[Math.floor(Math.random()*pool.length)];
+  return setTimeout(()=>play(m,`Schatten: ${kind} – wie du (${Math.round(br*100)} % deiner Züge im ${PHN[pk]})`),500)}
+ if(r<br+mr)return think(fen,120,mv=>play(mv,`Schatten: ungenau wie du (${Math.round(mr*100)} % im ${PHN[pk]})`));
+ // 4) Sonst so stark wie du
+ const elo=shElo();
+ if(elo>=1800&&!GV.busy){const sk=Math.max(0,Math.min(20,Math.round((elo-1500)/45)));return sfMove(fen,sk,800).then(u=>{if(u)play(u,`Schatten: spielt auf deiner Stärke (≈ ${elo})`);else think(fen,800,mv=>play(mv,$('trace').textContent))})}
+ think(fen,Math.min(1500,Math.max(150,(elo-400)/1.5)),mv=>play(mv,`Schatten: spielt auf deiner Stärke (≈ ${elo})`));
+}
+setTimeout(()=>{try{shLoad()}catch(e){}},4000);
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
  const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
+ if(c.id=='schatten'&&!SH.none&&window.__SERVER&&typeof api=='function'){shLoad().then(d=>{if(mode!='play'||game!==g0)return;if(d&&!SH.none)shadowMove(d,play);else{SH.none=true;charMove()}});return}
  const bk=c.bot?null:charBook(c);
  if(!bk&&window.__SERVER&&typeof api=='function'){
   const moves=game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));

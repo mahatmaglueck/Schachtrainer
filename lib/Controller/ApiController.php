@@ -669,6 +669,38 @@ class ApiController extends Controller {
 		return new JSONResponse(['rating' => (int)round($new), 'delta' => (int)round($new - $rating)]);
 	}
 
+	// ---------------- Spielen: „Dein Schatten“ aus den eigenen Partien ----------------
+
+	/**
+	 * Rohdaten für den Schatten-Gegner: Eröffnungszüge (erste 30 Halbzüge), Ergebnis und Fehlerprofil
+	 * der letzten 300 eigenen Partien. Stellungen berechnet der Browser.
+	 */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/shadow')]
+	public function shadow(): JSONResponse {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('uci', 'my_color', 'result', 'summary')->from('st_games')
+			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->andWhere($qb->expr()->isNotNull('my_color'))->andWhere($qb->expr()->isNotNull('uci'))
+			->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(300);
+		$out = [];
+		foreach ($qb->executeQuery()->fetchAll() as $r) {
+			$u = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
+			if (count($u) < 6) {
+				continue;
+			}
+			$sum = $r['summary'] ? json_decode((string)$r['summary'], true) : null;
+			$g = ['c' => $r['my_color'] === 'b' ? 'b' : 'w', 'u' => implode(' ', array_slice($u, 0, 30)), 'r' => (string)$r['result']];
+			if (is_array($sum) && !isset($sum['err'])) {
+				$g['ph'] = $sum['ph'] ?? null;
+				$g['mot'] = $sum['mot'] ?? null;
+				$g['ex'] = array_values(array_map(fn ($e) => ['fen' => $e['fen'] ?? '', 'pre' => $e['pre'] ?? '', 't' => $e['t'] ?? ''], array_filter((array)($sum['ex'] ?? []), 'is_array')));
+			}
+			$out[] = $g;
+		}
+		return new JSONResponse(['games' => $out]);
+	}
+
 	// ---------------- Trainer: Leistungsprofil ----------------
 
 	#[NoAdminRequired]

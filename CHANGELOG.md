@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.8.0
+- **Dein Schatten** wird aus deinen eigenen Partien gebaut (letzte 300 mit Zügen):
+  - Eröffnungen: spielt deine Züge der ersten 12 Züge, bevorzugt Wege, auf denen du mit der anderen Farbe schlecht abgeschnitten hast
+  - Fallen: steuert in Stellungen, in denen du laut Auswertung schon danebenlagst
+  - Fehler: so oft wie du, getrennt nach Eröffnung, Mittelspiel und Endspiel – und von deiner Art (lässt z. B. Figuren hängen)
+  - Stärke: deine aktuelle Elo aus der Reise
+  - Unter fünf Partien spielt er wie bisher
+- Neue Schnittstelle `GET /api/shadow`
+
 ## 1.7.2
 - Brett: Beim Ziehen mit dem Finger springt die Figur nicht mehr kurz aufs Ausgangsfeld zurück
 - Taktik: statt Titel eine Zeile mit deinen letzten Wertungsänderungen als kleine Chips (neueste links)
