@@ -32,7 +32,7 @@ const de=s=>s.replace(/[NBRQK]/g,c=>PL[c]);
 /* Übersetzung der übrigen deutschen Texte: Wörterbuch l10n/ui.csv (deutscher Text → Sprache), per Datei ui-<lang>.json nachgeladen.
    Wirkt nur auf das, was im Dokument steht (Textknoten, title/placeholder/aria-label) – die Programmlogik bleibt unberührt. */
 const TRX={ex:new Map(),raw:new Map(),pats:[],on:false};
-(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=e39352506e',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
+(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=b006f281d7',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
  if(!d)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const k in d){const v=d[k];if(!v)continue;TRX.raw.set(k,v);if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
   const parts=k.split(/\{(\w+)\}/),names=[];let re='^';parts.forEach((p,i)=>{if(i%2){names.push(p);re+='([\\s\\S]*?)'}else re+=esc(p)});
@@ -348,7 +348,7 @@ function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
 const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
+function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft – Fehler: ${errs}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}

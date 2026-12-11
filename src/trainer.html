@@ -1175,7 +1175,7 @@ function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
 const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
+function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft – Fehler: ${errs}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
