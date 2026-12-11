@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.10.1
+- Hält der Trainer die Partie an (Fehler mit Angebot zum Zurücknehmen), erscheint die Frage jetzt **direkt auf dem Brett**
+  und bleibt stehen, bis du antwortest: Gesicht, Satz, „Besserer Zug?“, „↶ Zurück“, „Weiter ›“. Das Brett wird leicht abgedunkelt.
+- Tippst du trotzdem aufs Brett, wackelt die Frage kurz – kein stilles Ignorieren mehr
+
 ## 1.10.0
 - **Der Trainer kommt zum Feld:** Bei besonderen Zügen gleitet dein Trainer mit passendem Gesicht aus seiner
   Sprechblase neben das Zielfeld, sagt kurz etwas und gleitet nach ~1,5 s zurück

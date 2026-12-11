@@ -1355,6 +1355,7 @@ function think(fen,ms,cb){
 function playTap(n){
  if(PG.over)return;
  if(view=='spiel'&&!chosen()){openPicker('spiel');return}
+ if(coachOn()&&CO.wait&&game&&!game.game_over()){if(!coAskNudge()&&CO.last)coAsk('nachdenklich',(game.history({verbose:true}).slice(-1)[0]||{}).to||'e4',coPick(coach().cr),[{t:'↶ Zurück',f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}},{t:'Weiter ›',pri:true,f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}}]);return}
  if(!game||thinking||pendingPromo||game.game_over()||game.turn()!=side||(coachOn()&&(CO.busy||CO.wait)))return;
  const p=game.get(n);
  if(p&&p.color==side){sel=sel==n?null:n;draw();return}
@@ -1485,6 +1486,25 @@ function coFly(mood,sq){
   host.appendChild(el);COF.el=el;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
   COF.t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');COF.t2=setTimeout(()=>{if(COF.el===el)cofCancel()},420)},quiet?1100:1700);
  }catch(e){stErr(e,'Trainer am Feld')}}
+/* Trainer hält die Partie an (Fehler mit Zurücknehmen-Angebot): Die Frage erscheint direkt auf dem Brett und bleibt,
+   bis man antwortet. Tippt man trotzdem aufs Brett, wackelt sie kurz. */
+function coAsk(mood,sq,text,btns){
+ try{cofCancel();const c=coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return false;
+  const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(260,br.width-16);
+  const bl=br.left-hr.left,bt=br.top-hr.top,above=y>3.5;
+  const el=document.createElement('div');el.className='cofask';
+  el.innerHTML=`<div class="cofveil" style="left:${bl}px;top:${bt}px;width:${br.width}px;height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p>${esc(text)}</p><div class="cofbt"></div></div></div>`;
+  const pan=el.querySelector('.cofpan'),left=Math.max(bl+8,Math.min(bl+br.width-W-8,bl+x*u-W/2));
+  pan.style.width=W+'px';pan.style.left=left+'px';
+  const av=el.querySelector('.cofav'),base=`${HJ_IMG}p-${id}`,im=new Image();av.style.backgroundImage=`url(${base}.jpg)`;im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`;
+  const bx=el.querySelector('.cofbt');
+  btns.forEach(b=>{const e=document.createElement('button');e.type='button';e.className='btn'+(b.pri?' pri':'')+(b.sm?' sm':'');e.textContent=b.t;
+   e.onclick=ev=>{ev.stopPropagation();if(b.keep){e.remove()}else cofCancel();b.f()};bx.appendChild(e)});
+  host.appendChild(el);COF.el=el;
+  {const ph=pan.offsetHeight,want=above?bt+(y-.55)*u-ph:bt+(y+.55)*u;pan.style.top=Math.max(bt+6,Math.min(bt+br.height-ph-6,want))+'px'}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));return true;
+ }catch(e){stErr(e,'Trainer-Frage');return false}}
+function coAskNudge(){const p=COF.el&&COF.el.querySelector('.cofpan');if(!p)return false;p.classList.remove('nudge');void p.offsetWidth;p.classList.add('nudge');return true}
 async function coReview(fb,r){
  const c=coach(),gen=CO.gen,g0=game;CO.busy=true;coSay(`${c.n} schaut hin …`,'think');coUi();
  const a=await(CO.pre&&CO.pre.fen==fb?CO.pre.p:evalPos(fb,400)),b=await evalPos(game.fen(),400);
@@ -1497,14 +1517,17 @@ async function coReview(fb,r){
  const bestSan=a.best?de(uciSan(new Chess(fb),a.best)):'';
  CO.last={fb,a,b,san:de(r.san),best:a.best,bestSan,drop};
  if(drop>=c.crit&&!isBest){
-  CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;coFly(drop>=.3?'besorgt':'nachdenklich',r.to);
+  CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;const mood=drop>=.3?'besorgt':'nachdenklich';if(!c.take)coFly(mood,r.to);
   const btns=[];
   if(a.best)btns.push({t:'Besserer Zug?',f:()=>{CO.arrows=[['b',a.best],['a',u]];coSay(`Besser war ${bestSan}.`,'crit',btns.filter(x=>x.t!='Besserer Zug?'));draw()}});
   if(SAMPLE)btns.push({t:'Warum?',f:()=>{coChat(`Warum war mein Zug ${de(r.san)} schlecht${bestSan?` und warum ist ${bestSan} besser`:''}?`)}});
   if(c.take){
    btns.push({t:'Zurücknehmen',f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}});
    btns.push({t:'Weiterspielen',pri:true,f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}});
-   CO.wait=true;coSay(coPick(c.cr),'crit',btns);draw();return true;
+   CO.wait=true;const say=coPick(c.cr);coSay(say,'crit',btns);draw();
+   {const tk=btns.find(x=>x.t=='Zurücknehmen'),go=btns.find(x=>x.t=='Weiterspielen'),bz=btns.find(x=>x.t=='Besserer Zug?');
+    coAsk(mood,r.to,say,[...(bz?[{t:'Besserer Zug?',sm:true,keep:true,f:()=>{CO.arrows=[['b',a.best],['a',u]];draw()}}]:[]),{t:'↶ Zurück',f:tk.f},{t:'Weiter ›',pri:true,f:go.f}])}
+   return true;
   }
   coSay(coPick(c.cr),'crit',btns);draw();return false;
  }

@@ -434,6 +434,16 @@ body.nozenb .ztopb{display:none}
 #olabel:has(.tdh){flex:1;min-width:0}.tdh{display:flex;gap:5px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .tdc{flex:0 0 auto;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:var(--surf2,var(--card));color:var(--mute)}.tdc.mis{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .hjcont{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:300;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:650;background:var(--acc);color:#fff;box-shadow:0 6px 24px #0004;cursor:pointer;white-space:nowrap;animation:hjbin .35s ease}.hjcont.hide{display:none}@keyframes hjbin{from{opacity:0;transform:translate(-50%,12px)}}
+.cofask{position:absolute;inset:0;z-index:45;pointer-events:none}
+.cofveil{position:absolute;background:#1b161266;border-radius:10px;opacity:0;transition:opacity .25s}
+.cofpan{position:absolute;display:flex;gap:10px;align-items:flex-start;pointer-events:auto;opacity:0;transform:translateY(10px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.cofpan.up{transform:translateY(-10px) scale(.96)}
+.cofask.in .cofveil{opacity:1}.cofask.in .cofpan{opacity:1;transform:none}
+.cofpan .cofav{position:static;flex:0 0 58px;width:58px;height:58px;transform:none;opacity:1}
+.cofbx{flex:1;min-width:0;background:#fff;color:#2a2622;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0007}
+.cofbx b{font-size:12.5px;color:#8a5a1a}.cofbx p{margin:2px 0 8px;font-size:14.5px;line-height:1.3;font-weight:600}
+.cofbt{display:flex;flex-wrap:wrap;gap:6px}.cofbt .btn{flex:1 1 0;white-space:nowrap;padding:9px 8px;font-size:14px;margin:0}.cofbt .btn.sm{flex-basis:100%;padding:5px 8px;font-size:12.5px}
+.cofpan.nudge{animation:cofnudge .45s}@keyframes cofnudge{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .cofly{position:absolute;z-index:40;width:0;height:0;pointer-events:none}
 .cofly>*{position:absolute;transition:transform .32s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
 .cofav{width:54px;height:54px;left:-27px;top:-27px;border-radius:50%;background:#f3e6c9 50% 22%/cover;border:3px solid var(--acc);box-shadow:0 4px 16px #0006;
