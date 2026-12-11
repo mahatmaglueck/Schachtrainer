@@ -63,6 +63,11 @@ $go = fn ($g) => $_['app'] . '?go=' . $g;
 		<label for="stp-lock">Gegner &amp; Trainer über die Reise freischalten</label>
 	</p>
 	<p>
+		<input id="stp-stgall" type="checkbox" class="checkbox" data-k="stgall" <?php if ($on('stgall', '0')) { print_unescaped('checked'); } ?>>
+		<label for="stp-stgall">Alle Funktionen sofort anzeigen</label><br>
+		<span class="settings-hint">Sonst kommen Bereiche wie Taktik, Endspiele oder Gegner-Vorbereitung Schritt für Schritt dazu – durch Partien und die Reise.</span>
+	</p>
+	<p>
 		<input id="stp-pub" type="checkbox" class="checkbox" data-k="pub" <?php if ($_['pub']) { print_unescaped('checked'); } ?>>
 		<label for="stp-pub">Meine Reise in der Rangliste „Die Helden der Cloud“ zeigen</label>
 	</p>
@@ -89,6 +94,7 @@ $go = fn ($g) => $_['app'] . '?go=' . $g;
 		<li><a href="<?php p($_['pgn']); ?>">Alle Partien als PGN herunterladen</a></li>
 		<li><a href="<?php p($go('expo')); ?>">Eröffnung exportieren &amp; Optionen →</a> <span class="settings-hint">PGN, Lichess-Studie, Brett drehen, Pfeile</span></li>
 		<li><a href="<?php p($go('log')); ?>">Protokoll &amp; Transparenz →</a> <span class="settings-hint">was die App mit Stockfish und der KI macht</span></li>
+		<li><a href="<?php p($go('reset')); ?>" style="color:var(--color-error)">Fortschritt zurücksetzen →</a> <span class="settings-hint">Reise, Elo, Erfolge, Serien und Lernfortschritt neu beginnen – gespeicherte Partien bleiben</span></li>
 	</ul>
 	<p id="stp-msg" class="settings-hint" role="status"></p>
 </div>

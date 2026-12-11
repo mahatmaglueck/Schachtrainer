@@ -15,7 +15,7 @@ const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},VS='︎';
 const fmt=p=>(p<1?String(p).replace('.',','):Math.round(p))+' %';
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){stErr(e)}}};
 /* Persönliche Einstellungen der Nextcloud (früher das Zahnrad): beim Start übernehmen, Änderungen in der App zurückmelden */
-const UIK={'ot-fx':'fx','ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-hjlock':'hjlock','ot-coach':'coach','ot-coach-on':'coachOn'};
+const UIK={'ot-fx':'fx','ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-hjlock':'hjlock','ot-coach':'coach','ot-coach-on':'coachOn','ot-stgall':'stgall'};
 try{const u=window.__NC&&window.__NC.ui;if(u&&typeof u=='object')for(const[lk,uk] of Object.entries(UIK))if(u[uk]!=null)localStorage.setItem(lk,String(u[uk]))}catch(e){stErr(e)}
 if(window.__NC){const s0=ls.set;let tq={},tt=0;ls.set=(k,v)=>{s0(k,v);if(UIK[k]){tq[UIK[k]]=String(v);clearTimeout(tt);tt=setTimeout(()=>{const b=tq;tq={};fetch('api/ui',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})},800)}}}
 /* ---------- Sprachen: alle Texte kommen aus der Tabelle l10n/texts.csv ---------- */
@@ -3882,19 +3882,21 @@ HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;
  const old=!!(S.pro||Object.keys(S.done||{}).length||(S.xp||0)>0||(S.eloN||0)>0);
  S.stg=old?6:0;S.stgG=S.eloN||0;S.stgQ=[];ls.set('ot-hero',JSON.stringify(S))}
-function stgCur(){const S=HJ.s;if(!S||S.stgV==null||S.stgAll)return 6;let r=0;try{r=hjRating()||0}catch(e){}return r>=1400?6:Math.max(0,Math.min(6,S.stg||0))}
+function stgAllOn(){return ls.get('ot-stgall','0')=='1'}
+function stgAllSet(v){ls.set('ot-stgall',v?'1':'0');if(v&&HJ.s)HJ.s.stgQ=[]}
+function stgCur(){const S=HJ.s;if(!S||S.stgV==null||stgAllOn())return 6;let r=0;try{r=hjRating()||0}catch(e){}return r>=1400?6:Math.max(0,Math.min(6,S.stg||0))}
 function stgCalc(){const S=HJ.s;if(!S||S.stgV==null||(S.stg||0)>=6)return;const g=S.eloN||0,s0=S.stg||0;let s=s0;
  while(s<6){const n=STG[s+1];if((S.done||{})[n.k]||(n.g&&g>=n.g))s++;else break}
  if(S.stgG==null)S.stgG=g;
  if(s==s0&&g-S.stgG>=5)s++;
- if(s>s0){S.stg=s;S.stgG=g;if(!S.stgAll){const q=S.stgQ||[];for(let i=s0+1;i<=s;i++)if(!q.includes(i))q.push(i);S.stgQ=q}setTimeout(()=>{stgApply();stgTick()},300)}}
+ if(s>s0){S.stg=s;S.stgG=g;if(!stgAllOn()){const q=S.stgQ||[];for(let i=s0+1;i<=s;i++)if(!q.includes(i))q.push(i);S.stgQ=q}setTimeout(()=>{stgApply();stgTick()},300)}}
 function stgMark(){for(const q in STG_EL)document.querySelectorAll(q).forEach(el=>{if(el.dataset.stg!=String(STG_EL[q]))el.dataset.stg=STG_EL[q]})}
 function stgApply(){stgMark();const s=stgCur();document.querySelectorAll('[data-stg]').forEach(el=>{const lk=+el.dataset.stg>s;if(el.classList.contains('stgl')!=lk)el.classList.toggle('stgl',lk)});
- const z=$('zstgall');if(z)z.checked=!!HJ.s.stgAll}
+ const z=$('zstgall');if(z)z.checked=stgAllOn()}
 let stgT=0;
 function stgBusy(){try{if(document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return true;if(view=='spiel'&&game&&!game.game_over()&&game.history().length)return true}catch(e){}return false}
 function stgTick(){clearTimeout(stgT);const S=HJ.s,q=S&&S.stgQ;if(!q||!q.length)return;
- if(S.stgAll||stgCur()>=6&&S.stg<6){S.stgQ=[];hjSave();return}
+ if(stgCur()>=6&&S.stg<6){S.stgQ=[];hjSave();return}
  if(stgBusy()){stgT=setTimeout(stgTick,3000);return}
  const i=q.shift();hjSave();stgShow(i)}
 function stgWho(id){const c=(typeof COACHES!='undefined'&&COACHES.find(x=>x.id==id))||CHARS.find(x=>x.id==id)||{n:id,e:'🙂'};return c}
@@ -3908,12 +3910,12 @@ function stgShow(i){const st=STG[i];if(!st)return;const w=stgWho(st.m),de=HJ_DE(
  m.querySelector('[data-x]').addEventListener('click',()=>{stgT=setTimeout(stgTick,1500)});
  $('stglater').onclick=close;
  $('stggo').onclick=()=>{close();try{zenOff()}catch(e){}try{st.go()}catch(e){stErr(e)}};
- const a=$('stgall');if(a)a.onclick=()=>{HJ.s.stgAll=true;HJ.s.stgQ=[];hjSave();stgApply();close()}}
+ const a=$('stgall');if(a)a.onclick=()=>{stgAllSet(true);hjSave();stgApply();close()}}
 /* Gesperrte Bereiche bleiben sichtbar; ein Tipp erklärt, wann sie kommen */
 window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.stgl[data-stg]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
  const st=STG[+el.dataset.stg];if(st)hjToast('🔒 '+stT(st.l),'')},true);
 {let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{stgApply()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
-{const z=$('zstgall');if(z)z.onchange=()=>{HJ.s.stgAll=z.checked;if(z.checked)HJ.s.stgQ=[];hjSave();stgApply()}}
+{const z=$('zstgall');if(z)z.onchange=()=>{stgAllSet(z.checked);hjSave();stgApply()}}
 {const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:' 🔒';font-size:.75em}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:20px}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
 try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 
@@ -3924,7 +3926,7 @@ function stgResetAsk(){const de=HJ_DE();
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
   const n=hjDef();n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
-  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-lm','{}');ls.set('ot-endg','{}');
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-lm','{}');ls.set('ot-endg','{}');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
@@ -3971,6 +3973,7 @@ setView(['man','game','spiel','gegner','taktik','endspiel','coach','held'].inclu
 {const m=/go=([a-z]+)/.exec(location.hash);if(m)setTimeout(()=>{try{const g=m[1];
  if(['imp','sync','exp'].includes(g)){if(view!='game')setView('game');setTimeout(()=>$(g=='imp'?'zimp':g=='sync'?'zsync':'zexp').click(),200)}
  else if(g=='expo')$('zexpo').click();
+ else if(g=='reset'){try{stgResetAsk()}catch(e){stErr(e)}}
  else if(g=='inbox'){goTab('trainer');setTimeout(async()=>{await soLoad();soInbox()},600)}
  else if(g=='daily'){(async()=>{await soLoad();soDaily()})()}
  else if(g=='log'){if(view!='game')setView('game');setTimeout(()=>sheet('zlogsheet'),200)}
