@@ -2995,7 +2995,7 @@ const de=s=>s.replace(/[NBRQK]/g,c=>PL[c]);
 /* Übersetzung der übrigen deutschen Texte: Wörterbuch l10n/ui.csv (deutscher Text → Sprache), per Datei ui-<lang>.json nachgeladen.
    Wirkt nur auf das, was im Dokument steht (Textknoten, title/placeholder/aria-label) – die Programmlogik bleibt unberührt. */
 const TRX={ex:new Map(),raw:new Map(),pats:[],on:false};
-(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=e0bce2bdb2',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
+(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=5515437965',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
  if(!d)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const k in d){const v=d[k];if(!v)continue;TRX.raw.set(k,v);if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
   const parts=k.split(/\{(\w+)\}/),names=[];let re='^';parts.forEach((p,i)=>{if(i%2){names.push(p);re+='([\\s\\S]*?)'}else re+=esc(p)});
@@ -6024,7 +6024,6 @@ function hjRender(){try{hjBackHide()}catch(e){}
  if(rv){const b=CHARS.find(x=>x.id==rv.task.bot)||{n:rv.task.bot};R+=`<button class="hjch hjspec" data-hjrev="${rv.k}"><span class="hjimg sm hjav2"${hjAv(b.id)}><span class="hjico">${b.e||'⚔️'}</span></span><span class="hjcht"><small>${esc(HJT('rev'))}</small><b>${esc(b.n)}</b><small>${esc(de?'fordert dich heraus →':'challenges you →')}</small></span></button>`}
  if(HJ.s.ngp)R+=`<div class="hjch hjspec hjinfo"><span class="hjimg sm" style="background:linear-gradient(160deg,#c9a25a,#5b4220)"><span class="hjico">♾️</span></span><span class="hjcht"><small>${de?'Neues Spiel +':'New Game +'}</small><b>${HJT('ngptag',{n:HJ.s.ngp+1})}</b><small>${de?'Gegner sind stärker':'opponents are stronger'}</small></span></div>`;
  R+=`<button class="hjch hjspec" id="hjfigb"><span class="hjimg sm" style="background:linear-gradient(160deg,#9c8fc4,#3e3366)"><img alt="" data-src="${HJ_IMG}figuren.jpg"><span class="hjico">👥</span></span><span class="hjcht"><small>${de?'Galerie':'Gallery'}</small><b>${esc(HJT('figs'))}</b><small>${de?'ansehen →':'view →'}</small></span></button>`;
- try{if(stgCur()>=2)R+=narCard()}catch(e){stErr(e)}
  if(!(typeof HSIDE!='undefined'&&hjSideOpen().length)&&!rv)R+=`<p class="hint">${de?'Hier erscheinen Saison-Kapitel (Winter: Dezember bis Februar) und Revanchen deiner Gegner.':'Seasonal chapters and rematches appear here.'}</p>`;
  h+=`<div class="hjcols"><div class="hjcol"><p class="gl-h">📖 ${de?'Story':'Story'}</p>${L}</div><div class="hjcol"><p class="gl-h">✨ ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
  h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
@@ -6033,7 +6032,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  el.innerHTML=h;hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
  el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
- const nb=$('hjngpb');if(nb)nb.onclick=hjNgp;{const nb2=$('narb');if(nb2)nb2.onclick=narAlbum}const fg=$('hjfigb');if(fg)fg.onclick=()=>{const w=hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`);hjImgs(w)};
+ const nb=$('hjngpb');if(nb)nb.onclick=hjNgp;const fg=$('hjfigb');if(fg)fg.onclick=()=>{const w=hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`);hjImgs(w)};
  const p=$('hjpub');if(p)p.onchange=()=>{HJ.s.pub=p.checked;hjSave();setTimeout(hjBoard,900)};const pf=$('hjprof');if(pf)pf.onchange=()=>{HJ.s.prof=pf.checked;hjSave();setTimeout(hjBoard,900)};
 }
 function hjBind(el){
@@ -6614,7 +6613,7 @@ function narAlbum(){const tiles=HNAR.map(c=>{const op=narOpen(c),hv=narHave(c),d
   return`<button class="nart${hv?' have':''}${op?' open':''}" data-narch="${c.id}"${op||hv?'':' disabled'}><span class="narico" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}${c.big?'<i>★</i>':''}</span><b>${esc(HL(c,'t'))}</b><small>${esc(narFmt(d))}</small><small class="narst">${hv?'✓ '+esc(stT(['gesammelt','collected'])):op?esc(stT(['jetzt offen','open now'])):'🔒'}</small></button>`}).join('');
  const w=hjModal('narw','📅 '+esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar'])),`<p class="hint">${esc(stT(['Jeden Monat reißt Gustav ein Blatt ab. Jedes Blatt ist eine Woche lang offen – sammle alle 12 Sticker!','Every month Gustav tears off a sheet. Each sheet is open for one week – collect all 12 stickers!']))}</p><div class="nargrid">${tiles}</div>`);
  w.querySelectorAll('[data-narch]').forEach(b=>b.onclick=()=>{if(b.disabled)return;w.classList.add('hide');document.body.classList.remove('modal-on');HJ.open=b.dataset.narch;HJ.read=null;if(view!='held')goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
-{const st=document.createElement('style');st.textContent=`.narpad{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff!important;color:#2c2c2a;border:2px solid #b3402e;border-top-width:10px}.narday{font-size:22px;font-weight:700;line-height:1}.narmon{font-size:11px;text-transform:uppercase;color:#b3402e}.narnow .narpad{animation:stgpulse 1.6s ease-in-out infinite}
+{const st=document.createElement('style');st.textContent=`.narpad{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff!important;color:#2c2c2a;border:2px solid #b3402e;border-top-width:10px}.narday{font-size:22px;font-weight:700;line-height:1}.narmon{font-size:11px;text-transform:uppercase;color:#b3402e}.narnow .narpad{animation:stgpulse 1.6s ease-in-out infinite}.tvmt .narpad.tvmav{border-radius:7px;border-width:2px;border-top-width:8px;width:40px;height:44px;flex:0 0 40px}.tvmt .narpad .narday{font-size:17px}.tvmt .narpad .narmon{font-size:9px}.narev.narnow{box-shadow:0 0 0 2px #d8a13a inset}
 .nargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nart{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer;color:inherit}.nart b{font-size:12px;line-height:1.2}.nart small{font-size:11px;color:var(--mute)}.nart[disabled]{cursor:default}.nart:not(.have) .narico{filter:grayscale(1);opacity:.45}.nart.open .narico{filter:none;opacity:1;animation:stgpulse 1.6s ease-in-out infinite}.nart.have{border-color:#d8a13a}.narico{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px}.narico i{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:14px;color:#d8a13a}.nart .narst{font-weight:600}`;document.head.appendChild(st)}
 
 
@@ -6845,8 +6844,14 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  let h=`<p class="gl-h">${de?'Du':'You'}</p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:['#c9a25a','#5b4220'],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
  h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${de?'Dein Trainer':'Your coach'}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small></span></button>`;
- h+=tvMini('tvc-ach',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,B.length?`🛡️ ${B.length} ${de?'Wappen':'crests'}`:(de?'alle ansehen →':'view all →'));
  h+='</div>';
+ /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
+ let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];
+  op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(NAR_DAYS-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>📅 <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?'✓ '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
+  tr+=tvMini('tvc-ach',hjCrest({ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
+  tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),de?'Wappen':'Crests',String(B.length),de?'Weekly Missions & Saison':'Weekly missions & season');
+  const now=new Date();tr+=`<button class="tvmt" id="tvc-nar"><span class="hjimg sm narpad tvmav"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="tvmtx"><small>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</small><b>${hv} / ${HNAR.length} Sticker</b><small>${op.length?esc(stT(['jetzt offen','open now'])):nx?'<span>'+esc(stT(['Nächstes Blatt','Next sheet']))+'</span>: '+esc(narFmt(nx.d)):''}</small></span></button>`}catch(e){stErr(e)}
+ h+=`<p class="gl-h">🏆 <span>${de?'Trophäen':'Trophies'}</span></p><div class="tvmini">${tr}</div>`;
  /* Verlauf */
  const cards=[...(($('tvprog')||{}).querySelectorAll?$('tvprog').querySelectorAll('.tvpg'):[])];let v='';
  cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
@@ -6857,7 +6862,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  g.innerHTML=h;
  $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
- $('tvc-ach').onclick=hjAchOpen;
+ $('tvc-ach').onclick=hjAchOpen;{const c=$('tvc-crest');if(c)c.onclick=hjAchOpen;const n=$('tvc-nar');if(n)n.onclick=narAlbum;g.querySelectorAll('[data-narev]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.narev;HJ.read=null;goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
  g.querySelectorAll('[data-tvc]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.tvc];tvPop(esc((c.querySelector('.tvpgh span')||{}).textContent||''),[c])});
  $('tvc-net').onclick=()=>tvPop(esc(de?'Fähigkeiten':'Skills'),[$('tvnet'),$('tvnote')]);
 }
@@ -6972,7 +6977,7 @@ const STG=[null,
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
 const STG_EL={'#sw [data-v="ueben"]':1,'.usub [data-u="game"]':1,'.lsub [data-l="taktik"]':2,'.hhfoot>div:nth-child(2)':2,'#tvm-goal':2,
- '#swtr':3,'#tvc-ach':3,'.lsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.usub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+ '#swtr':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-nar':2,'.lsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.usub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;
