@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17.0
+- Neu: **Gustavs Narrenkalender** – 12 kuriose Tage im Jahr als Mini-Kapitel unter „Spezial“ (z. B. Tag des Quietscheentchens, Dicker-Pulli-Tag, Weltschachtag, Sprich-wie-ein-Pirat-Tag). Jedes Blatt geht an seinem Tag auf und bleibt eine Woche offen.
+- Vier große Blätter mit eigenen Gastfiguren: Pullunder-Paul, Gaukler Kasimir, Käpt’n Krummbein – und Turmalin zu Besuch im Dorf.
+- Duelle mit augenzwinkernden Bedingungen (z. B. „mindestens vier Enten schlagen“, „bis zum 10. Zug rochieren“, „mindestens 40 Züge“).
+- Sticker-Album mit 12 Rahmen; verpasste Blätter kommen im nächsten Jahr wieder. Alle Texte in 11 Sprachen.
+
 ## 1.16.0
 - Sanfter Einstieg: Neue Spieler sehen zuerst nur Spielen, Eröffnungen und die Reise. Weitere Bereiche kommen Schritt für Schritt dazu – jeweils mit einer kurzen Szene der Reise-Figuren (Gustav, Erna, Ben, Theo, Fridolin, Vera).
 - Freigeschaltet wird durch Spielen oder Reise-Fortschritt, nie durch Warten; nach 5 Partien ohne Fortschritt kommt die nächste Stufe trotzdem.
