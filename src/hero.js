@@ -1068,7 +1068,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
    Nichts Gespieltes wird gesperrt – nur Zusatzbereiche erscheinen nach und nach, jeweils mit einer kurzen Szene.
    Stufe steigt durch Partien oder Reise-Fortschritt; nach 5 Partien ohne Fortschritt gibt es die nächste Stufe trotzdem. */
 const STG=[null,
- {m:'gustav',k:'dorf1',g:1,go:()=>{ls.set('ot-usub','game');goTab('ueben')},
+ {m:'gustav',k:'dorf1',g:1,go:()=>{if(view=='spiel'&&game&&!thinking&&game.history().length>=4){$('playan').click();return}ls.set('ot-usub','game');goTab('ueben')},
   t:['Lass uns ansehen, was eben passiert ist. Unter „Üben“ findest du jetzt deine Partien – mit Analyse und der Suche nach dem besseren Zug.','Let’s look at what just happened. Under “Practice” you now find your games – with analysis and the hunt for the better move.'],
   f:[['🔍','Analyse deiner Partien','Analysis of your games'],['🎯','Finde den besseren Zug','Find the better move']],
   l:['Kommt nach deiner ersten Partie – Gustav zeigt es dir.','Unlocks after your first game – Gustav will show you.']},
@@ -1107,9 +1107,9 @@ function stgCalc(){const S=HJ.s;if(!S||S.stgV==null||(S.stg||0)>=6)return;const 
  while(s<6){const n=STG[s+1];if((S.done||{})[n.k]||(n.g&&g>=n.g))s++;else break}
  if(S.stgG==null)S.stgG=g;
  if(s==s0&&g-S.stgG>=5)s++;
- if(s>s0){S.stg=s;S.stgG=g;if(!stgAllOn()){const q=S.stgQ||[];for(let i=s0+1;i<=s;i++)if(!q.includes(i))q.push(i);S.stgQ=q}setTimeout(()=>{stgApply();stgTick()},300)}}
-function stgMark(){for(const q in STG_EL)document.querySelectorAll(q).forEach(el=>{if(el.dataset.stg!=String(STG_EL[q]))el.dataset.stg=STG_EL[q]})}
-function stgApply(){stgMark();const s=stgCur();document.querySelectorAll('[data-stg]').forEach(el=>{const lk=+el.dataset.stg>s;if(el.classList.contains('stgl')!=lk)el.classList.toggle('stgl',lk)});
+ if(s>s0){S.stg=s;S.stgG=g;if(!stgAllOn()){const nw=S.stgNew||[];for(const q in STG_EL)if(STG_EL[q]>s0&&STG_EL[q]<=s&&!nw.includes(q))nw.push(q);S.stgNew=nw}if(!stgAllOn()){const q=S.stgQ||[];for(let i=s0+1;i<=s;i++)if(!q.includes(i))q.push(i);S.stgQ=q}setTimeout(()=>{stgApply();stgTick()},300)}}
+function stgMark(){for(const q in STG_EL)document.querySelectorAll(q).forEach(el=>{if(el.dataset.stg!=String(STG_EL[q])){el.dataset.stg=STG_EL[q];el.dataset.stgk=q}})}
+function stgApply(){stgMark();const s=stgCur();document.querySelectorAll('[data-stg]').forEach(el=>{const lk=+el.dataset.stg>s;if(el.classList.contains('stgl')!=lk)el.classList.toggle('stgl',lk);const nw=!lk&&!stgAllOn()&&(HJ.s.stgNew||[]).includes(el.dataset.stgk);if(el.classList.contains('stgnew')!=nw)el.classList.toggle('stgnew',nw)});
  const z=$('zstgall');if(z)z.checked=stgAllOn()}
 let stgT=0;
 function stgBusy(){try{if(document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return true;if(view=='spiel'&&game&&!game.game_over()&&game.history().length)return true}catch(e){}return false}
@@ -1118,7 +1118,8 @@ function stgTick(){clearTimeout(stgT);const S=HJ.s,q=S&&S.stgQ;if(!q||!q.length)
  if(stgBusy()){stgT=setTimeout(stgTick,3000);return}
  const i=q.shift();hjSave();stgShow(i)}
 function stgWho(id){const c=(typeof COACHES!='undefined'&&COACHES.find(x=>x.id==id))||CHARS.find(x=>x.id==id)||{n:id,e:'🙂'};return c}
-function stgShow(i){const st=STG[i];if(!st)return;const w=stgWho(st.m),de=HJ_DE();
+function stgToastOff(){const t=$('hjtoast');if(t){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}}
+function stgShow(i){const st=STG[i];if(!st)return;stgToastOff();const w=stgWho(st.m),de=HJ_DE();
  const body=`<div class="cobub mini hjsay"><span class="coav"${hjAv(st.m)}>${esc(w.e||'')}</span><div class="cotx"><b>${esc(w.n)}</b><p>${esc(stT(st.t))}</p></div></div>
  <ul class="stglist">${st.f.map(f=>`<li><span>${f[0]}</span> ${esc(stT([f[1],f[2]]))}</li>`).join('')}</ul>
  <div class="cobtns"><button class="btn pri" id="stggo">${esc(stT(['Zeig’s mir','Show me']))}</button><button class="btn" id="stglater">${esc(stT(['Später','Later']))}</button></div>
@@ -1127,14 +1128,14 @@ function stgShow(i){const st=STG[i];if(!st)return;const w=stgWho(st.m),de=HJ_DE(
  const close=()=>{m.classList.add('hide');document.body.classList.remove('modal-on');stgT=setTimeout(stgTick,1500)};
  m.querySelector('[data-x]').addEventListener('click',()=>{stgT=setTimeout(stgTick,1500)});
  $('stglater').onclick=close;
- $('stggo').onclick=()=>{close();try{zenOff()}catch(e){}try{st.go()}catch(e){stErr(e)}};
+ $('stggo').onclick=()=>{close();stgToastOff();try{zenOff()}catch(e){}try{st.go()}catch(e){stErr(e)}};
  const a=$('stgall');if(a)a.onclick=()=>{stgAllSet(true);hjSave();stgApply();close()}}
 /* Gesperrte Bereiche bleiben sichtbar; ein Tipp erklärt, wann sie kommen */
-window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.stgl[data-stg]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
+window.addEventListener('click',e=>{const nw=e.target.closest&&e.target.closest('.stgnew[data-stgk]');if(nw){HJ.s.stgNew=(HJ.s.stgNew||[]).filter(k=>k!=nw.dataset.stgk);nw.classList.remove('stgnew');hjSave()}const el=e.target.closest&&e.target.closest('.stgl[data-stg]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
  const st=STG[+el.dataset.stg];if(st)hjToast('🔒 '+stT(st.l),'')},true);
 {let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{stgApply()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
 {const z=$('zstgall');if(z)z.onchange=()=>{stgAllSet(z.checked);hjSave();stgApply()}}
-{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:' 🔒';font-size:.75em}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:20px}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:' 🔒';font-size:.75em}.stgnew{animation:stgpulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px #d8a13a inset;border-radius:10px}.stgnew::after{content:' ✨';font-size:.8em}@keyframes stgpulse{0%,100%{background-color:color-mix(in srgb,#d8a13a 10%,transparent)}50%{background-color:color-mix(in srgb,#d8a13a 32%,transparent)}}@media (prefers-reduced-motion:reduce){.stgnew{animation:none;background-color:color-mix(in srgb,#d8a13a 22%,transparent)}}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:20px}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
 try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 
 /* Fortschritt zurücksetzen (⚙️-Menü): Reise, Elo, Erfolge, Serien, Lernfortschritt – gespeicherte Partien bleiben */

@@ -3,7 +3,8 @@
 ## 1.16.0
 - Sanfter Einstieg: Neue Spieler sehen zuerst nur Spielen, Eröffnungen und die Reise. Weitere Bereiche kommen Schritt für Schritt dazu – jeweils mit einer kurzen Szene der Reise-Figuren (Gustav, Erna, Ben, Theo, Fridolin, Vera).
 - Freigeschaltet wird durch Spielen oder Reise-Fortschritt, nie durch Warten; nach 5 Partien ohne Fortschritt kommt die nächste Stufe trotzdem.
-- Gesperrte Bereiche bleiben sichtbar (🔒) und verraten beim Antippen, wann sie kommen.
+- Gesperrte Bereiche bleiben sichtbar (🔒) und verraten beim Antippen, wann sie kommen. Neu freigeschaltete Reiter leuchten (✨), bis man sie das erste Mal öffnet.
+- Nach der ersten Partie übernimmt „Zeig’s mir“ genau diese Partie direkt in die Analyse.
 - „Ich kenne Schach schon“ im ersten Hinweis, der Schalter „Alle Funktionen sofort anzeigen“ im Menü und ein Lichess/Chess.com-Rating ab 1400 schalten sofort alles frei. Bestehende Spieler behalten alles.
 - Dein Schatten erscheint ab Kapitel 5 (Fridolin).
 - Neu in den persönlichen Einstellungen (Nextcloud → Persönlich → Schachtrainer) und im ⚙️-Menü: „Alle Funktionen sofort anzeigen“ und „Fortschritt zurücksetzen“ – löscht Reise, Elo, Erfolge, Serien und Lernfortschritt auf allen Geräten; gespeicherte Partien bleiben.
