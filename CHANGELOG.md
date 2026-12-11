@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.9.0
+- **Reise: Geschichte im Mittelpunkt.** Trainingsaufgaben sind kurz und passen zum nächsten Gegner:
+  - Lotte: einmal die Italienische Partie · Ben: 2 Rätsel (Verteidigung, hängende Figur) · Mira: Bauernendspiel ·
+    Kai: 2 Rätsel (Gabel, Fesselung) · Schatten: 2 eigene Fehler · Vera: einmal das abgelehnte Damengambit ·
+    Turmalin: Lucena-Stellung · Frostine: 2 Rätsel (hängende Figur, Verteidigung)
+  - Der Knopf führt direkt zur richtigen Eröffnung, zum richtigen Endspiel oder zum richtigen Rätselthema
+  - Der Mentor gibt zu jedem Rätsel einen Denkanstoß; mit Tipp gelöst gibt es „Merk dir: …“
+  - Fortschritt als Chip „📖 Erna 1/2“ in der Wertungszeile
+  - Danach erscheint „📖 Weiter in der Reise ›“ und öffnet direkt die nächste Szene
+  - Ein Rätsel zählt nur noch für die Aufgabe, die du gerade trainierst (nicht gleichzeitig für das Saison-Kapitel)
+
 ## 1.8.1
 - **Update mit einem Befehl:** `tools/update.sh` holt die App direkt von GitHub und spielt sie in den Nextcloud-Container ein
   (Taktik-Daten bleiben erhalten, die vorige Version bleibt als Sicherung liegen)
