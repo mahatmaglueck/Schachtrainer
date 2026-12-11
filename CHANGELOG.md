@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.14.0
-- Französisch vollständig: Oberfläche, Eröffnungs-Erklärungen, Reise-Geschichte, Trainer- und Gegnersprüche.
+- Französisch und Spanisch vollständig: Oberfläche, Eröffnungs-Erklärungen, Reise-Geschichte, Trainer- und Gegnersprüche.
 - Auch Texte, die bisher nur auf Englisch hinterlegt waren (Reise, Prolog), lassen sich jetzt über das Wörterbuch übersetzen.
 
 ## 1.13.0
