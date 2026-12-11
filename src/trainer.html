@@ -937,7 +937,9 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  if(prev!==place&&el.__fxCb)try{el.__fxCb()}catch(e){stErr(e)}}
 function curFullFen(){try{if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){stErr(e)}return cgFull(curFen(),ply%2?'b':'w')}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
-function draw(){
+/* Reise: „einmal mit Erklärung durchspielen“ zählt, sobald das Ende der Variante erreicht ist */
+let hjLearnKey=null;function hjLearnEnd(){try{if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line')}catch(e){stErr(e)}}
+function draw(){setTimeout(hjLearnEnd,0);
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
  const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';

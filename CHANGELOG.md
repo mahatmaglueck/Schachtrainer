@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.1
+- Reise, Kapitel 1 (Erna): Die Italienische Partie wird nur noch angeschaut – „Erklärt“ bis zum Ende durchklicken genügt,
+  auswendig lernen muss man nichts. Später (Vera) wird selbst gezogen.
+- Aufgaben mit Eröffnung öffnen direkt im passenden Modus (Erklärt bzw. Selbst ziehen)
+
 ## 1.9.0
 - **Reise: Geschichte im Mittelpunkt.** Trainingsaufgaben sind kurz und passen zum nächsten Gegner:
   - Lotte: einmal die Italienische Partie · Ben: 2 Rätsel (Verteidigung, hängende Figur) · Mira: Bauernendspiel ·
