@@ -1465,7 +1465,7 @@ async function coReview(fb,r){
  const bestSan=a.best?de(uciSan(new Chess(fb),a.best)):'';
  CO.last={fb,a,b,san:de(r.san),best:a.best,bestSan,drop};
  if(drop>=c.crit&&!isBest){
-  CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;
+  CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;CO.arrows=[['a',u]];
   const btns=[];
   if(a.best)btns.push({t:'Besserer Zug?',f:()=>{CO.arrows=[['b',a.best],['a',u]];coSay(`Besser war ${bestSan}.`,'crit',btns.filter(x=>x.t!='Besserer Zug?'));draw()}});
   if(SAMPLE)btns.push({t:'Warum?',f:()=>{coChat(`Warum war mein Zug ${de(r.san)} schlecht${bestSan?` und warum ist ${bestSan} besser`:''}?`)}});
@@ -1476,6 +1476,7 @@ async function coReview(fb,r){
   }
   coSay(coPick(c.cr),'crit',btns);draw();return false;
  }
+ if(isBest){CO.arrows=[['p',u]];overlay()}
  if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(coPick(c.pr),'praise');draw();return false}
  coSay('');return false;
 }

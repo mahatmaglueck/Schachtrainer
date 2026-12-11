@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.4
+- Spielen mit Trainer: Dein Zug bekommt direkt einen Pfeil – **grün**, wenn es der beste Zug war, **rot** bei einem Fehler
+  (ab der Schwelle deines Trainers). Der Pfeil liegt als eigene Ebene über dem Brett und verschwindet mit deinem nächsten Zug.
+
 ## 1.9.3
 - Spielen gegen Bots: Die gezogene Figur springt nicht mehr kurz aufs Ausgangsfeld zurück
 - Für alle Bretter abgesichert: Zeichnet eine Ansicht nach einem Zug erst verzögert neu (z. B. weil der Trainer noch auswertet),
