@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0
+- **Der Trainer kommt zum Feld:** Bei besonderen Zügen gleitet dein Trainer mit passendem Gesicht aus seiner
+  Sprechblase neben das Zielfeld, sagt kurz etwas und gleitet nach ~1,5 s zurück
+  - 😊 stolz (bester Zug, nur Nicken) · 🤩 begeistert (Glanzzug) · 🤔 nachdenklich (Fehler) · 😟 besorgt (Patzer)
+  - Neue Gesichter für Gustav, Erna, Theo, Fridolin und Irina (je 4 Ausdrücke) im Stil der Geschichte
+  - Ersetzt die automatischen Pfeile; „Besserer Zug?“ zeigt den Pfeil weiterhin auf Wunsch
+  - Ziehst du weiter, verschwindet er sofort; bei Blitz nur das Gesicht; Effekte „dezent“: ohne Flug, „aus“: gar nicht
+
 ## 1.9.4
 - Spielen mit Trainer: Dein Zug bekommt direkt einen Pfeil – **grün**, wenn es der beste Zug war, **rot** bei einem Fehler
   (ab der Schwelle deines Trainers). Der Pfeil liegt als eigene Ebene über dem Brett und verschwindet mit deinem nächsten Zug.

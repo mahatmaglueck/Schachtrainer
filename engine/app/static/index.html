@@ -440,6 +440,16 @@ body.nozenb .ztopb{display:none}
 #olabel:has(.tdh){flex:1;min-width:0}.tdh{display:flex;gap:5px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .tdc{flex:0 0 auto;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:var(--surf2,var(--card));color:var(--mute)}.tdc.mis{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .hjcont{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:300;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:650;background:var(--acc);color:#fff;box-shadow:0 6px 24px #0004;cursor:pointer;white-space:nowrap;animation:hjbin .35s ease}.hjcont.hide{display:none}@keyframes hjbin{from{opacity:0;transform:translate(-50%,12px)}}
+.cofly{position:absolute;z-index:40;width:0;height:0;pointer-events:none}
+.cofly>*{position:absolute;transition:transform .32s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.cofav{width:54px;height:54px;left:-27px;top:-27px;border-radius:50%;background:#f3e6c9 50% 22%/cover;border:3px solid var(--acc);box-shadow:0 4px 16px #0006;
+ transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.2}
+.cofbub{left:32px;top:-20px;white-space:nowrap;background:#fff;color:#2a2622;font-size:14px;font-weight:600;padding:7px 11px;border-radius:12px;box-shadow:0 4px 14px #0005;
+ transform:scale(.6);transform-origin:left center;opacity:0;transition-delay:.18s}
+.cofly.l .cofbub{left:auto;right:32px;transform-origin:right center}.cofly.t .cofbub{top:22px}
+.cofly.in .cofav{transform:none;opacity:1}.cofly.in .cofbub{transform:none;opacity:1}
+.cofly.out .cofav{transform:translate(var(--dx),var(--dy)) scale(.5);opacity:0;transition-duration:.38s}.cofly.out .cofbub{opacity:0;transition-delay:0s;transition-duration:.15s}
+.cofly.still .cofav{transform:none}.cofly.still.out .cofav{transform:none}
 .hjagain{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.hjagain small{color:var(--mute);font-size:12.5px;line-height:1.35}.hjagain .btn{flex:0 0 auto}
 .tdc.up{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.tdc.dn{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
 .ngd{width:min(420px,100%)}.ngl{margin:4px 0 6px;font-size:13px;color:var(--mute)}.ngseg{display:flex;margin-bottom:14px}.ngseg button{flex:1;padding:9px 6px}.ngd .ced-h,.ngd .ced-f{border:0}
@@ -4284,7 +4294,7 @@ function askPromo(from,to){
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;el.classList.add('hide');const pp=pendingPromo;pendingPromo=null;if(!p){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})});
 }
 function doHuman(m){
- const fb=game.fen(),r=game.move(m);sel=null;if(!r){draw();return}
+ cofCancel();const fb=game.fen(),r=game.move(m);sel=null;if(!r){draw();return}
  draw(); // Brett sofort auf den neuen Stand – sonst setzt das Nachsynchronisieren die gezogene Figur kurz zurück
  CO.arrows=[];
  if(view=='spiel'){const c=curChar();SP.react=pickSay(c,r,'me');SP.say=SP.react}
@@ -4367,6 +4377,38 @@ function coUi(){
 }
 function coPrefetch(){if(!coachOn()||!game||game.game_over()||game.turn()!=side)return;const f=game.fen();if(CO.pre&&CO.pre.fen==f)return;CO.pre={fen:f,p:evalPos(f,400)}}
 const coWin=e=>side=='w'?WC(e):-WC(e);
+/* ================= Trainer kommt zum Feld =================
+   Bei besonderen Zügen gleitet der Trainer mit passendem Gesicht und einer kurzen Blase aus seiner
+   Sprechblase zum Zielfeld und nach ~1,5 s zurück. Ziehen bricht sofort ab. Bilder: p-<trainer>-<stimmung>.jpg,
+   fehlt eins, wird das normale Porträt genommen. */
+const COF_TX={stolz:['Gut gemacht!','Genau so.','Stark!'],begeistert:['Wunderbar!','Was für ein Zug!','Großartig!'],
+ nachdenklich:['Hm … schau nochmal.','Gab es Besseres?','Hm …'],besorgt:['Oh je …','Vorsicht!','Das tut weh …']};
+const COF_ME={erna:{stolz:['Schön, Kind!'],begeistert:['Wunderbar, mein Schatz!'],nachdenklich:['Hm, schau nochmal, Kind.'],besorgt:['Oh je, Kind …']},
+ irina:{stolz:['Korrekt.'],begeistert:['Bemerkenswert.'],nachdenklich:['Ungenau.'],besorgt:['Das war ein Fehler.']},
+ theo:{stolz:['Saubere Sache!'],begeistert:['Wow – Lehrbuch!'],nachdenklich:['Moment mal …'],besorgt:['Autsch!']}};
+const COF={el:null,t:0};
+function cofCancel(){clearTimeout(COF.t);clearTimeout(COF.t2);if(COF.el){COF.el.remove();COF.el=null}}
+function coFly(mood,sq){
+ try{const lv=typeof fxLevel=='function'?fxLevel():'voll';if(lv=='aus'||!sq)return;cofCancel();
+  const c=coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return;
+  const tc=String((typeof CK!='undefined'&&CK.tc)||'off'),blitz=tc!='off'&&parseInt(tc)<5,quiet=mood=='stolz'||blitz;
+  const pool=(COF_ME[id]&&COF_ME[id][mood])||COF_TX[mood]||[''],tx=quiet?'':pool[Math.floor(Math.random()*pool.length)];
+  const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8;
+  const left=x>4,top=y<1.6;// neben das Feld zur Brettmitte hin, damit die gezogene Figur sichtbar bleibt
+  const ox=Math.max(.45,Math.min(7.55,x+(left?-.95:.95))),oy=Math.max(.45,Math.min(7.55,y+(top?.85:-.75)));
+  const cx=br.left-hr.left+ox*u,cy=br.top-hr.top+oy*u;
+  const el=document.createElement('div');el.className='cofly'+(left?' l':'')+(top?' t':'')+(lv=='dezent'||REDUCED?' still':'');
+  el.innerHTML=`<span class="cofav"></span>${tx?`<span class="cofbub">${esc(tx)}</span>`:''}`;
+  el.style.left=cx+'px';el.style.top=cy+'px';
+  const av=el.querySelector('.cofav'),base=`${HJ_IMG}p-${id}`,im=new Image();av.style.backgroundImage=`url(${base}.jpg)`;
+  im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`;
+  // Start dort, wo der Trainer in seiner Blase sitzt
+  const src=document.querySelector('#ocard .coav, #ocard [data-av]');let dx=0,dy=0;
+  if(src&&src.offsetParent&&!el.classList.contains('still')){const r=src.getBoundingClientRect();dx=r.left+r.width/2-(hr.left+cx);dy=r.top+r.height/2-(hr.top+cy)}
+  el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');
+  host.appendChild(el);COF.el=el;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
+  COF.t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');COF.t2=setTimeout(()=>{if(COF.el===el)cofCancel()},420)},quiet?1100:1700);
+ }catch(e){stErr(e,'Trainer am Feld')}}
 async function coReview(fb,r){
  const c=coach(),gen=CO.gen,g0=game;CO.busy=true;coSay(`${c.n} schaut hin …`,'think');coUi();
  const a=await(CO.pre&&CO.pre.fen==fb?CO.pre.p:evalPos(fb,400)),b=await evalPos(game.fen(),400);
@@ -4379,7 +4421,7 @@ async function coReview(fb,r){
  const bestSan=a.best?de(uciSan(new Chess(fb),a.best)):'';
  CO.last={fb,a,b,san:de(r.san),best:a.best,bestSan,drop};
  if(drop>=c.crit&&!isBest){
-  CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;CO.arrows=[['a',u]];
+  CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;coFly(drop>=.3?'besorgt':'nachdenklich',r.to);
   const btns=[];
   if(a.best)btns.push({t:'Besserer Zug?',f:()=>{CO.arrows=[['b',a.best],['a',u]];coSay(`Besser war ${bestSan}.`,'crit',btns.filter(x=>x.t!='Besserer Zug?'));draw()}});
   if(SAMPLE)btns.push({t:'Warum?',f:()=>{coChat(`Warum war mein Zug ${de(r.san)} schlecht${bestSan?` und warum ist ${bestSan} besser`:''}?`)}});
@@ -4390,7 +4432,7 @@ async function coReview(fb,r){
   }
   coSay(coPick(c.cr),'crit',btns);draw();return false;
  }
- if(isBest){CO.arrows=[['p',u]];overlay()}
+ if(isBest){let brill=false;try{const t=new Chess(game.fen());brill=game.in_checkmate()||(r.piece!='p'&&r.piece!='k'&&!r.captured&&t.moves({verbose:true}).some(m=>m.to==r.to))}catch(e){stErr(e)}coFly(brill?'begeistert':'stolz',r.to)}
  if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(coPick(c.pr),'praise');draw();return false}
  coSay('');return false;
 }
