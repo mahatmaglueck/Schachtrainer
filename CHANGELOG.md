@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7.0
+- Zen-Modus neu: Das Brett bleibt genau an seiner Stelle, alles andere blendet nur aus – nichts springt oder verschiebt sich mehr
+- Start über den Knopf ⛶ in der Zugleiste (Spielen, Lernen, Üben, Taktik, Endspiele, Partie-Analyse); kein automatischer Start mehr
+- Beenden: Knopf ⛶, Tippen neben das Brett, Esc, Tabwechsel oder Ende von Partie/Endspiel/Match
+- Bei Blitz bleibt die Uhr im Zen sichtbar, in der Taktik der Knopf „Nächste Aufgabe“
+- Alter Zen-Code (Verschieben, Animationen, Nextcloud-Kopfleiste ausblenden) entfernt; Einstellung heißt jetzt „Zen-Knopf am Brett zeigen“
+
 ## 1.6.3
 - iPhone: Tippen auf dem Brett funktioniert wieder, nachdem der Zen-Modus angesprungen ist (Brett kannte seine neue Position nicht)
 

@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style id="iosbarcss">html.iosbar{--iosb:84px}html.iosbar body{padding-bottom:var(--iosb)}@media(max-width:699px){html.iosbar .ced{padding-bottom:calc(var(--iosb) - 8px)}html.iosbar .cedw{align-items:flex-end}}html.iosbar 
-#hjtx{min-width:44px;min-height:44px;font-size:18px;touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}html.iosbar body.zenon .zhost{padding-bottom:var(--iosb)}html.iosbar body.zenon .zhost .bbox,html.iosbar body.zenon .zhost .zbbox{width:min(100%,calc(100dvh - 250px - var(--iosb)))!important}</style>
+#hjtx{min-width:44px;min-height:44px;font-size:18px;touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schach-Eröffnungstrainer</title>
 <style>
 :root{--bg:#f7f6f3;--card:#fff;--ink:#1f1f1f;--mute:#707070;--line:#e7e4de;--acc:#7a5230;--acc-soft:#7a52300f;--light:#ece5d8;--dark:#b49c80;--ok:#2f7d4f;--bad:#b23b3b}
@@ -425,18 +425,12 @@ body .hint,body .tgh small,body .oline,body .mthint{font-size:12.5px}
 body .vnav .vlbl{font-size:13px;font-variant-numeric:tabular-nums}
 body .tacrate{font-size:12.5px}
 .tthd{margin-top:10px;background:var(--surf);border-radius:12px;padding:0 12px}.tthd summary{list-style:none;display:flex;gap:8px;align-items:center;padding:11px 0;cursor:pointer;font-size:14px;color:var(--mute)}.tthd summary::-webkit-details-marker{display:none}.tthd summary b{color:var(--ink);font-weight:600;flex:1}.tthd summary span{color:var(--acc);font-size:13px}.tthd[open] summary span{visibility:hidden}.tthd .chips{padding-bottom:12px}
-/* ===== Zen-Modus: nur Brett, Zugleiste, Kommentar ===== */
-:root{--zenbg:#e9e5de}@media (prefers-color-scheme:dark){:root{--zenbg:#050506}}
-.zenx,.zenmore{display:none}
-body.zenon{overflow:hidden}
-body.zenon .zhost{position:fixed;inset:0;z-index:250;background:var(--zenbg);overflow:auto;margin:0;max-width:none;padding:calc(max(8px,env(safe-area-inset-top)) + 42px) 12px 28px}
-body.zenon .zhost>*{max-width:560px;margin-left:auto;margin-right:auto}
-body.zenon .zhost .bbox,body.zenon .zhost .zbbox{width:min(100%,calc(100dvh - 250px))!important;max-width:100%!important}
-body.zenon .zhost :is(.otop,.zeval,#legend,#glegend,.ztop,#trace){display:none!important}
-body.zenon:not(.zenbtns) .zhost :is(#preprow,#playrow,#colrow,#drillrow,#corow,.zbtns,#msg,#stat,#trace,.tacrate){display:none!important}
-body.zenon .zenx{display:flex;position:fixed;top:max(8px,env(safe-area-inset-top));right:10px;z-index:260;height:32px;min-width:32px;padding:0 10px;border:0;border-radius:16px;background:var(--surf2);color:var(--mute);align-items:center;justify-content:center;font-size:13px;cursor:pointer;gap:6px}
-body.zenon .zenx.sure{background:var(--acc);color:#fff}
-body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:6px 10px}
+/* ===== Zen-Modus: Brett bleibt stehen, alles andere blendet aus ===== */
+.zenx{display:none}
+.zk:not(.zkeep)>*{transition:opacity .35s ease}
+body.zfocus .zk:not(.zkeep)>:not(.zk){opacity:0;pointer-events:none}
+.vnav .zenb{flex:0 0 38px}.vnav .zenb svg{width:17px;height:17px}body.zfocus .vnav .zenb{background:var(--acc);color:#fff}
+body.nozenb .vnav .zenb{display:none}
 .ck{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-left:6px;padding:2px 7px;border-radius:7px;background:var(--surf2)}.ck.run{color:var(--ink);background:color-mix(in srgb,var(--acc) 25%,var(--surf2))}.ck.low{color:var(--bad)}.tch{margin-left:4px}#colrow{flex-wrap:wrap}
 .tvpg{background:var(--surf);border-radius:12px;padding:10px 12px;margin-top:8px}.tvpgh{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mute)}.tvpgh span{flex:1}.tvpgh b{color:var(--ink);font-size:16px}.tvpgh small.up{color:var(--ok)}.tvpgh small.dn{color:var(--bad)}
 .tvpg svg{width:100%;height:64px;display:block;margin-top:4px}.tvpg .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.tvpg .ar{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.tvpg .pt{fill:var(--acc)}.tvpgx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
@@ -550,7 +544,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
-  <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
+  <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button><button type="button" class="zarr zenb" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
@@ -618,7 +612,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="legend hide" id="legend"><span><i style="background:#c0392b"></i>greift an / kontrolliert</span><span><i style="background:#2f7d4f"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
   <div class="legend hide" id="glegend"><span><i style="background:#c0392b"></i>dein Zug</span><span><i style="background:#2f7d4f"></i>besser</span></div>
-  <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
+  <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button><button type="button" class="zarr zenb" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide">🧩 Teilen</button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
@@ -908,7 +902,7 @@ function lastMove(){if(vwOk())return VW.k>0?VW.ucis[VW.k-1].slice(0,4):null;if(E
 function cgFull(fen,turn){fen=String(fen||'');return fen.includes(' ')?fen:fen+' '+(turn||'w')+' - - 0 1'}
 const CGI={k:null,v:null};function cgInfo(fen){if(CGI.k===fen)return CGI.v;CGI.k=fen;return CGI.v=cgInfo0(fen)}
 function cgInfo0(fen){const d=new Map();let check=false;try{const g=new Chess(fen);check=g.in_check();g.moves({verbose:true}).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)})}catch(e){}return{d,check}}
-function cgRun(el,k){setTimeout(()=>{const f=el.__cgTap,f0=el.__cgFen;if(f)try{f(k)}catch(e){console.error(e)}cgSync(el);[0,200,700].forEach(t=>setTimeout(()=>{if(el.__cgFen!==f0&&!ZEN.on)try{if(zenAllowed())zenOn()}catch(e){}},t))},0)}
+function cgRun(el,k){setTimeout(()=>{const f=el.__cgTap;if(f)try{f(k)}catch(e){console.error(e)}cgSync(el)},0)}
 function cgSync(el){const cg=el.__cg;if(!cg||!el.__cgCfg)return;if(cg.state.draggable.current){el.__cgPend=1;return}if(el.__cgPend||cg.getFen()!==el.__cgFen){el.__cgPend=0;cg.set(el.__cgCfg)}}
 function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  let cg=el.__cg;
@@ -1852,34 +1846,29 @@ $('ngtc').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.tc=b.dataset.t
 $('ngx').onclick=$('ngno').onclick=ngClose;$('ngw').onclick=e=>{if(e.target.id=='ngw')ngClose()};
 $('nggo').onclick=()=>{ls.set('ot-ngcol',NG.col);const col=NG.col=='r'?(Math.random()<.5?'w':'b'):NG.col;CK.tc=NG.tc;ls.set('ot-tc',CK.tc);ngClose();if(NG.cb)NG.cb(col,NG.col)};
 function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
-/* ================= Zen-Modus ================= */
-const ZEN={on:false,host:null};
+/* ================= Zen-Modus =================
+   Das Brett bleibt, wo es ist. Alles andere wird nur unsichtbar (der Platz bleibt),
+   deshalb verschiebt sich nichts und das Brett kennt immer seine Position.
+   Ein: Knopf ⛶ in der Zugleiste. Aus: derselbe Knopf, Tippen neben das Brett, Esc,
+   Tabwechsel oder Ende von Partie/Endspiel/Match. */
+const ZEN={on:false,host:null,marks:[]};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
 function zenHost(){const z=$('zen');if(z&&!z.classList.contains('hide')&&z.offsetParent)return z;return document.querySelector('.bwrap')}
-function zenParent(on){try{const a=window.parent&&window.parent!==window&&window.parent.document.getElementById('schachtrainer-app');if(a){a.classList.toggle('st-zen',on);window.parent.document.body.classList.toggle('st-zen-body',on)}}catch(e){}}
-function zenOn(){if(ZEN.on||!zenAllowed())return;const h=zenHost();if(!h)return;const bb=h.querySelector('.bbox,.zbbox'),r0=bb&&bb.getBoundingClientRect();ZEN.on=true;ZEN.host=h;h.classList.add('zhost');
- let m=h.querySelector(':scope>.zenmore');if(!m){m=document.createElement('button');m.type='button';m.className='zenmore';h.appendChild(m);m.onclick=()=>{document.body.classList.toggle('zenbtns');zenMore()}}
- document.body.classList.add('zenon');document.body.classList.remove('zenbtns');zenMore();zenParent(true);$('zmenu').classList.add('hide');window.scrollTo(0,0);zenDone();zenAnim(h,bb,r0)}
-function zenAnim(h,bb,r0){if(NOMO||!h.animate)return;const ease='cubic-bezier(.2,.8,.2,1)';
- h.animate([{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:getComputedStyle(h).backgroundColor}],{duration:650,easing:'ease-out'});
- if(bb&&r0&&r0.width){const r1=bb.getBoundingClientRect(),dx=r0.left-r1.left,dy=r0.top-r1.top,sc=r0.width/r1.width;
-  bb.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc})`,transformOrigin:'top left'},{transform:'none',transformOrigin:'top left'}],{duration:620,easing:ease})}
- let i=0;[...h.children].forEach(el=>{if(el===bb||!el.offsetParent||el.classList.contains('bbox')||el.classList.contains('zbbox'))return;
-  el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:480,delay:180+i*70,easing:ease,fill:'backwards'});i++});
- const x=$('zenx');x.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],{duration:400,delay:350,easing:ease,fill:'backwards'})}
-function zenOff(){if(!ZEN.on)return;if(!NOMO&&ZEN.host&&ZEN.host.animate&&!ZEN.closing){ZEN.closing=true;const a=ZEN.host.animate([{opacity:1},{opacity:0,transform:'scale(.985)'}],{duration:220,easing:'ease-in'});a.onfinish=()=>{ZEN.closing=false;zenOff2()};return}zenOff2()}
-function zenOff2(){if(!ZEN.on)return;ZEN.on=false;document.body.classList.remove('zenon','zenbtns');if(ZEN.host)ZEN.host.classList.remove('zhost');ZEN.host=null;zenParent(false);const x=$('zenx');x.classList.remove('sure');x.textContent='✕';draw()}
-function zenMore(){if(!ZEN.host)return;const m=ZEN.host.querySelector(':scope>.zenmore');if(m)m.textContent=document.body.classList.contains('zenbtns')?T('zen.less'):T('zen.more')}
-function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_over()||PG.over))||(mode=='tactic'&&(TC.state=='solved'||TC.state=='show'))||(mode=='endg'&&EG.state&&/done|won|lost|end/.test(EG.state))||(mode=='match'&&MT.d&&MT.d.status!='active');
- if(fin&&!document.body.classList.contains('zenbtns')){document.body.classList.add('zenbtns');zenMore()}}
-(()=>{const sig=b=>b.__cgFen||'';
- ['board','zboard'].forEach(id=>{const b=$(id);if(!b)return;b.addEventListener('click',()=>{if(ZEN.on||!zenAllowed())return;const s0=sig(b);[120,400,900].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)});
- /* Lernen: Züge werden mit der Zugleiste gezeigt – auch das ist „ein Zug auf dem Brett“ */
- {const n=$('nav');if(n)n.addEventListener('click',e=>{if(ZEN.on||!zenAllowed()||mode!='learn'||!e.target.closest('button'))return;const b=$('board'),s0=sig(b);[120,400].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)}
- document.addEventListener('keydown',e=>{if(ZEN.on||!zenAllowed()||mode!='learn'||!/Arrow(Right|Left)/.test(e.key))return;const b=$('board'),s0=sig(b);setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},200)});
- const x=$('zenx');x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent=T('zen.exit');clearTimeout(ZEN.t);ZEN.t=setTimeout(()=>{x.classList.remove('sure');x.textContent='✕'},3000);return}zenOff()};
- const c=$('zzenon');c.checked=zenAllowed();c.onchange=()=>{ls.set('ot-zen',c.checked?'1':'0');if(!c.checked)zenOff()};
- document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ZEN.on&&!Z.open)zenOff()});})();
+function zenOn(){if(ZEN.on)return;const h=zenHost();if(!h)return;
+ const keep=[...h.querySelectorAll('.bbox,.zbbox,#nav,#znav')].filter(e=>e.offsetParent);if(h.classList.contains('bwrap')&&mode=='play'&&ckOn())keep.push($('ocard'));
+ clearTimeout(ZEN.t);zenUnmark();ZEN.on=true;ZEN.host=h;
+ keep.forEach(k=>{k.classList.add('zkeep');for(let p=k;p&&p!==document.body;p=p.parentElement){if(!p.classList.contains('zk')){p.classList.add('zk');ZEN.marks.push(p)}}});
+ try{$('zmenu').classList.add('hide')}catch(e){}document.body.classList.add('zfocus')}
+function zenUnmark(){ZEN.marks.forEach(e=>e.classList.remove('zk','zkeep'));ZEN.marks=[]}
+function zenOff(){if(!ZEN.on)return;ZEN.on=false;ZEN.host=null;document.body.classList.remove('zfocus');clearTimeout(ZEN.t);ZEN.t=setTimeout(zenUnmark,400)}
+function zenToggle(){ZEN.on?zenOff():zenOn()}
+/* Am Ende von Partie, Endspiel oder Match Zen verlassen, damit Ergebnis und Knöpfe sichtbar sind */
+function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_over()||PG.over))||(mode=='endg'&&EG.state&&/done|won|lost|end/.test(EG.state))||(mode=='match'&&MT.d&&MT.d.status!='active');if(fin)zenOff()}
+(()=>{document.querySelectorAll('.zenb').forEach(b=>b.onclick=e=>{e.stopPropagation();zenToggle()});
+ document.addEventListener('pointerdown',e=>{if(ZEN.on&&!e.target.closest('.zk>.bbox,.zk>.zbbox,#nav,#znav,.fxl,.fxsc,#cpw,.modal,.ced'))zenOff()},true);
+ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ZEN.on)zenOff()});
+ const sync=()=>document.body.classList.toggle('nozenb',!zenAllowed());sync();
+ const c=$('zzenon');c.checked=zenAllowed();c.onchange=()=>{ls.set('ot-zen',c.checked?'1':'0');if(!c.checked)zenOff();sync()};})();
 /* ================= Lernen → Endspiele ================= */
 const ENDG=[
  {id:'kqk',t:'Dame gegen König',fen:'8/8/8/4k3/8/8/8/4K2Q w - - 0 1',goal:'mate',lim:20,tx:'Drück den König mit der Dame an den Rand – halte dabei Springerabstand. Dann holt dein König auf, und die Dame setzt matt. Vorsicht: Lass dem König immer ein Feld, sonst ist es Patt.'},
