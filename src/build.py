@@ -49,8 +49,26 @@ for r in rows[1:]:
 L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
 wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
+# --- Wörterbuch l10n/ui.csv: deutscher Text → Übersetzung, je Sprache eine Datei ui-<lang>.json ---
+import hashlib as _h
+with open(os.path.join(ROOT, "l10n", "ui.csv"), encoding="utf-8") as f:
+    urows = list(csv.reader(f))
+ucols = urows[0]
+UIV = _h.sha1(json.dumps(urows, ensure_ascii=False).encode()).hexdigest()[:10]
+for lang in LANGS:
+    if lang == "de":
+        continue
+    d = {}
+    for r in urows[1:]:
+        row = dict(zip(ucols, r))
+        v = row.get(lang) or row.get("en")
+        if v and v != row["de"]:
+            d[row["de"]] = v
+    js = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    wr(f"js/ui-{lang}.js", js)
+    wr(f"engine/app/static/ui-{lang}.js", js)
 tpl, data = rd("trainer.html"), rd("openings.json")
-tpl = tpl.replace("__L10N__", L10N)
+tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))
 tpl = tpl.replace("/*__HERO__*/", rd("hero.js"))
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)

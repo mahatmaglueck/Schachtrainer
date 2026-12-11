@@ -29,6 +29,33 @@ const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDig
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
 const PL=(()=>{const a=T('piece.letters').split(/\s+/);return a.length==5?{K:a[0],Q:a[1],R:a[2],B:a[3],N:a[4]}:{K:'K',Q:'D',R:'T',B:'L',N:'S'}})();
 const de=s=>s.replace(/[NBRQK]/g,c=>PL[c]);
+/* Übersetzung der übrigen deutschen Texte: Wörterbuch l10n/ui.csv (deutscher Text → Sprache), per Datei ui-<lang>.json nachgeladen.
+   Wirkt nur auf das, was im Dokument steht (Textknoten, title/placeholder/aria-label) – die Programmlogik bleibt unberührt. */
+const TRX={ex:new Map(),pats:[],on:false};
+(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=acd4235e3f',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
+ if(!d)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ for(const k in d){const v=d[k];if(!v)continue;if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
+  const parts=k.split(/\{(\w+)\}/),names=[];let re='^';parts.forEach((p,i)=>{if(i%2){names.push(p);re+='([\\s\\S]*?)'}else re+=esc(p)});
+  const lits=parts.filter((p,i)=>!(i%2)),lit=lits.slice().sort((a,b)=>b.length-a.length)[0];if(lit.trim().length<4)continue;
+  TRX.pats.push({re:new RegExp(re+'$'),names,v,lit,w:lits.join('').length})}
+ TRX.pats.sort((a,b)=>b.w-a.w);TRX.on=true})();
+function trS(s){if(!TRX.on||!s)return null;const t=s.trim();if(!t||t.length>3000)return null;let r=TRX.ex.get(t);
+ if(r==null)for(const p of TRX.pats){if(!t.includes(p.lit))continue;const m=p.re.exec(t);if(!m||m.slice(1).some(c=>c.length>60))continue;const mp={};p.names.forEach((n,i)=>mp[n]=m[i+1]);
+  r=p.v.replace(/\{(\w+)\}/g,(x,n)=>{const c=mp[n];if(c==null)return x;const ct=c.trim(),tc=ct&&(TRX.ex.get(ct)||trS(ct));return tc?c.replace(ct,tc):c});break}
+ return r==null||r===t?null:s.replace(t,r)}
+const TRA=['title','placeholder','aria-label'];
+function trNode(n){if(!TRX.on||!n)return;if(n.nodeType==3){const p=n.parentNode;if(p&&/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const r=trS(n.data);if(r!=null)n.data=r;return}
+ if(n.nodeType!=1||/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.nodeName)||n.isContentEditable)return;
+ for(const a of TRA){const v=n.getAttribute(a);if(v){const r=trS(v);if(r!=null)n.setAttribute(a,r)}}
+ for(let c=n.firstChild;c;c=c.nextSibling)trNode(c)}
+function trData(){if(!TRX.on)return;const f=s=>typeof s=='string'?(trS(s)||s):s,fa=a=>Array.isArray(a)?a.map(x=>typeof x=='string'?x.split(/(<[^>]*>)/).map(p=>p[0]=='<'?p:f(p)).join(''):x):a;
+ DATA.forEach(g=>{g.desc=f(g.desc);g.label=f(g.label);g.lines.forEach(l=>{['desc','strat','w','b'].forEach(k=>{if(l[k])l[k]=f(l[k])});if(l.ch){l.ch.intro=f(l.ch.intro);l.ch.m=fa(l.ch.m);l.ch.merk=fa(l.ch.merk)}if(l.nm)l.nm=fa(l.nm)})})}
+if(TRX.on){try{trData()}catch(e){stErr(e)}
+ new MutationObserver(ms=>{for(const m of ms){if(m.type=='childList')m.addedNodes.forEach(trNode);else if(m.type=='characterData')trNode(m.target);else if(m.type=='attributes'){const v=m.target.getAttribute(m.attributeName),r=v&&trS(v);if(r!=null)m.target.setAttribute(m.attributeName,r)}}})
+  .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA});
+ document.addEventListener('DOMContentLoaded',()=>trNode(document.body));if(document.body)trNode(document.body);try{const t=trS(document.title);if(t)document.title=t}catch(e){}}
+const AILN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch',zh:'Chinesisch',ru:'Russisch',nl:'Niederländisch',it:'Italienisch',pl:'Polnisch',ja:'Japanisch'};
+function aiLang(p){if(LANG=='de')return p;const n=AILN[LANG]||'Englisch';return p.replace(/Antworte auf Deutsch/g,'Antworte auf '+n).replace(/Verwende deutsche Figurennamen \([^)]*\)( und deutsche Zugnotation)?\./g,'Verwende die Figurennamen auf '+n+' und internationale Zugnotation (K, Q, R, B, N).').replace(/Schreib Züge in deutscher Notation \([^)]*\)\./g,'Schreib Züge in internationaler Notation (K, Q, R, B, N).').replace(/mit deutscher Notation \([^)]*\)/g,'mit internationaler Notation (K, Q, R, B, N, Bauernzüge ohne Buchstaben)')+' Schreib die gesamte Antwort auf '+n+'.'}
 const HAS_CHESS=typeof Chess==='function',HAS_ENG=typeof ENG==='object';
 
 /* Repertoire */
@@ -834,8 +861,8 @@ function trainerCtx(){
  return s;
 }
 const coPersona=()=>{try{const c=coach();return ` Sprich dabei in der Rolle von „${c.n}“ (${c.lv}): ${c.d} Typischer Ton: ${c.q}`}catch(e){return''}};
-const TSYS_PLAY='Du bist ein freundlicher Schachtrainer. Der Schüler spielt gerade eine Übungspartie und fragt dich zur aktuellen Stellung. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Erkläre Ideen und Pläne; nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer) und deutsche Zugnotation.';
-const TSYS='Du bist ein freundlicher Schachtrainer und bereitest den Schüler auf einen bestimmten Gegner vor. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Nutze die Statistik des Gegners. Nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Schreib Züge in deutscher Notation (S, L, T, D, K). Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer).';
+const TSYS_PLAY=aiLang('Du bist ein freundlicher Schachtrainer. Der Schüler spielt gerade eine Übungspartie und fragt dich zur aktuellen Stellung. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Erkläre Ideen und Pläne; nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer) und deutsche Zugnotation.');
+const TSYS=aiLang('Du bist ein freundlicher Schachtrainer und bereitest den Schüler auf einen bestimmten Gegner vor. Antworte auf Deutsch in höchstens 3 kurzen Sätzen. Nutze die Statistik des Gegners. Nenne konkrete Züge nur, wenn du sie vorher mit engine_analyse geprüft hast; erfinde keine Züge und keine Zahlen. Schreib Züge in deutscher Notation (S, L, T, D, K). Verwende deutsche Figurennamen (König, Dame, Turm, Läufer, Springer, Bauer).');
 async function tAsk(q){
  q=(q||'').trim().slice(0,500);if(!q||!SAMPLE||TS.busy)return;
  if(TS.mode=='play'&&!game)return;
@@ -2442,7 +2469,7 @@ function gContext(){
  const from=Math.max(0,i-10),moves=(from>0?'… ':'')+sanNum(GV.fens[from],GV.san.slice(from,i));
  return `Spieler: Weiß ${GV.headers.White||'?'} (${GV.headers.WhiteElo||'?'}), Schwarz ${GV.headers.Black||'?'} (${GV.headers.BlackElo||'?'}). Der Nutzer spielt ${GV.my=='w'?'Weiß':'Schwarz'}.\nLetzte Züge bis hier: ${moves||'(keine)'}\nAktuelle Stellung (FEN): ${fen}\n${asciiBoard(fen)}\n${prev}\n${nxt}\n${eng}`;
 }
-const SYS='Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.';
+const SYS=aiLang('Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.');
 const chatTools=[{name:'engine_analyse',description:'Bewertet eine Schachstellung mit Stockfish. Eingabe: fen (FEN-String), optional zug (Zug in SAN oder UCI, der vorher ausgeführt wird). Liefert Bewertung aus Sicht von Weiß, besten Zug und Hauptlinie in SAN.',inputSchema:{type:'object',properties:{fen:{type:'string'},zug:{type:'string'}},required:['fen']},
  execute:async inp=>{if(GV.toolCalls>=4)throw new Error('Limit: höchstens 4 Engine-Abfragen pro Frage');const g=new Chess();if(!g.load(String(inp.fen||'')))throw new Error('Ungültige FEN');GV.toolFens.push(g.fen());if(inp.zug){const m=g.move(String(inp.zug),{sloppy:true});if(!m)throw new Error('Zug nicht erlaubt: '+inp.zug)}
   GV.toolCalls++;const tt=performance.now(),e=await evalPos(g.fen(),600);GV.toolLog.push(`engine_analyse(${inp.zug?esc(String(inp.zug))+' in ':''}…${g.fen().split(' ')[0].slice(-14)}) → ${fmtEval(e)} · ${Math.round(performance.now()-tt)} ms`);log('Tool',GV.toolLog[GV.toolLog.length-1]);return{fen:g.fen(),bewertung_weiss:fmtEval(e),bester_zug:e.best?pvSan(g.fen(),[e.best],1)[0]:null,hauptlinie:pvSan(g.fen(),e.pv,6).join(' '),rechentiefe:e.depth,quelle:e.src}}}];
@@ -3221,7 +3248,7 @@ function wmEnsure(){
  HJ.s.wm={wk,type,c,target,p:0,start:wmStart(),seen:[],done:false,txt:'',v:2};hjSave();wmAi();return HJ.s.wm}
 /* Mit KI: Text im Ton des Trainers (sonst feste Vorlage) */
 async function wmAi(){const M=HJ.s.wm;if(!M||M.txt||typeof SAMPLE!='function')return;
- try{const c=coach();const r=await SAMPLE([{role:'user',content:`Du bist der Schachtrainer „${c.n}“ (${c.d}). Formuliere in höchstens zwei kurzen Sätzen auf ${HJ_DE()?'Deutsch':'Englisch'} die Wochenmission für deinen Schüler: ${wmWhy(M)} Aufgabe: ${wmL(M.type,1).replace('{n}',M.target)} Sprich ihn direkt an, in deinem Ton, ohne Anführungszeichen.`}],{cache:false,modelTier:'default'});
+ try{const c=coach();const r=await SAMPLE([{role:'user',content:`Du bist der Schachtrainer „${c.n}“ (${c.d}). Formuliere in höchstens zwei kurzen Sätzen auf ${LANG=='de'?'Deutsch':(AILN[LANG]||'Englisch')} die Wochenmission für deinen Schüler: ${wmWhy(M)} Aufgabe: ${wmL(M.type,1).replace('{n}',M.target)} Sprich ihn direkt an, in deinem Ton, ohne Anführungszeichen.`}],{cache:false,modelTier:'default'});
   const t=(r&&r.text||'').replace(/\s+/g,' ').trim().slice(0,260);if(t&&HJ.s.wm===M){M.txt=t;hjSave();if(view=='coach')wmTiles()}}catch(e){stErr(e)}}
 function wmAdd(n,src){const M=HJ.s.wm;if(!M||M.wk!=wmKey()||M.done||!n)return;M.p=Math.min(M.target,M.p+n);
  if(M.p>=M.target){M.done=true;(HJ.s.badges=HJ.s.badges||[]).unshift({wk:M.wk,type:M.type,ts:Date.now()});HJ.s.xp+=100;setTimeout(()=>hjToast((HJ_DE()?'Weekly Mission geschafft – Wappen „':'Weekly mission complete – crest “')+wmL(M.type,0)+(HJ_DE()?'“ – KW ':'” – W')+(+M.wk.split('-W')[1]),100),800)}

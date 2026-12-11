@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.0
+- Englisch vollständig: Eröffnungs-Erklärungen, Trainer-Sprüche, Gegner, Endspiele, Analyse und alle übrigen Texte (rund 1.700 Texte, Wörterbuch `l10n/ui.csv`).
+- Neues Übersetzungs-Wörterbuch: Texte werden je Sprache aus `js/ui-<sprache>.js` geladen; fehlt eine Übersetzung, erscheint Englisch.
+- Der KI-Trainer antwortet in der Sprache der Oberfläche.
+
 ## 1.12.2
 - Menüs, Auswertung, Freunde-Partien und Benachrichtigungen jetzt auch auf Niederländisch, Italienisch, Polnisch und Japanisch (zusammen 11 Sprachen).
 
