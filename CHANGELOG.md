@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.3
+- Spielen gegen Bots: Die gezogene Figur springt nicht mehr kurz aufs Ausgangsfeld zurück
+- Für alle Bretter abgesichert: Zeichnet eine Ansicht nach einem Zug erst verzögert neu (z. B. weil der Trainer noch auswertet),
+  bleibt die Figur stehen, statt zurückgesetzt zu werden
+
 ## 1.9.2
 - Reise: Knopf „↻ Nochmal“ am Ende jeder abgeschlossenen Duell-Szene mit weniger als 3 Sternen – Duell wiederholen,
   der Bestwert zählt („Verbessert: ★★★ (vorher ★)“), die Geschichte läuft dabei nicht zurück
