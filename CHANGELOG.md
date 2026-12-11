@@ -6,6 +6,7 @@
 - Gesperrte Bereiche bleiben sichtbar (🔒) und verraten beim Antippen, wann sie kommen.
 - „Ich kenne Schach schon“ im ersten Hinweis, der Schalter „Alle Funktionen sofort anzeigen“ im Menü und ein Lichess/Chess.com-Rating ab 1400 schalten sofort alles frei. Bestehende Spieler behalten alles.
 - Dein Schatten erscheint ab Kapitel 5 (Fridolin).
+- Neu im ⚙️-Menü: „Fortschritt zurücksetzen“ – löscht Reise, Elo, Erfolge, Serien und Lernfortschritt auf allen Geräten; gespeicherte Partien bleiben.
 
 ## 1.15.0
 - Jetzt vollständig in 11 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch, Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Reise-Geschichte, Eröffnungs-Erklärungen, Trainer- und Gegnersprüche.

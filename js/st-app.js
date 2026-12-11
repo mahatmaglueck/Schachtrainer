@@ -32,7 +32,7 @@ const de=s=>s.replace(/[NBRQK]/g,c=>PL[c]);
 /* Übersetzung der übrigen deutschen Texte: Wörterbuch l10n/ui.csv (deutscher Text → Sprache), per Datei ui-<lang>.json nachgeladen.
    Wirkt nur auf das, was im Dokument steht (Textknoten, title/placeholder/aria-label) – die Programmlogik bleibt unberührt. */
 const TRX={ex:new Map(),raw:new Map(),pats:[],on:false};
-(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=ca6ee4be57',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
+(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=3d17106ff0',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
  if(!d)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const k in d){const v=d[k];if(!v)continue;TRX.raw.set(k,v);if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
   const parts=k.split(/\{(\w+)\}/),names=[];let re='^';parts.forEach((p,i)=>{if(i%2){names.push(p);re+='([\\s\\S]*?)'}else re+=esc(p)});
@@ -2827,9 +2827,9 @@ async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
-  if(h&&typeof h=='object'&&sx(h)>sx(HJ.s)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
+  if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s))){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
   else if(h&&typeof h=='object'&&typeof h.prof=='boolean'&&h.prof!==HJ.s.prof){HJ.s.prof=h.prof;ls.set('ot-hero',JSON.stringify(HJ.s))}
-  else if(sx(HJ.s)>(h?sx(h):-1))hjSave()}catch(e){stErr(e)}
+  else if(sx(HJ.s)>(h?sx(h):-1)&&(HJ.s.rst||0)>=((h&&h.rst)||0))hjSave()}catch(e){stErr(e)}
 }
 const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||HJT('hero');
 const hjNm=t=>String(t).replace(/\{n\}/g,esc(hjName()));
@@ -3916,6 +3916,19 @@ window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(
 {const z=$('zstgall');if(z)z.onchange=()=>{HJ.s.stgAll=z.checked;if(z.checked)HJ.s.stgQ=[];hjSave();stgApply()}}
 {const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:' 🔒';font-size:.75em}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:20px}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
 try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
+
+/* Fortschritt zurücksetzen (⚙️-Menü): Reise, Elo, Erfolge, Serien, Lernfortschritt – gespeicherte Partien bleiben */
+function stgResetAsk(){const de=HJ_DE();
+ const m=hjModal('rstw','⚠️ '+esc(stT(['Fortschritt zurücksetzen','Reset progress'])),`<p>${esc(stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']))}</p>
+ <div class="cobtns"><button class="btn" id="rstno">${esc(stT(['Abbrechen','Cancel']))}</button><button class="btn pri rstyes" id="rstyes">${esc(stT(['Zurücksetzen','Reset']))}</button></div>`);
+ $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
+ $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
+  const n=hjDef();n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-lm','{}');ls.set('ot-endg','{}');
+  if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
+  location.reload()}}
+{const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
+{const st=document.createElement('style');st.textContent=`#zreset{color:#b3402e}.rstyes{background:#b3402e!important;border-color:#b3402e!important}`;document.head.appendChild(st)}
 
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
