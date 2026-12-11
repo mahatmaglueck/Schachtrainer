@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.15.0
+- Jetzt vollständig in 11 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch, Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Reise-Geschichte, Eröffnungs-Erklärungen, Trainer- und Gegnersprüche.
+- Figurenkürzel folgen der jeweiligen Landesnotation (z. B. Polnisch S/G/W/H, Russisch К/С/Л/Ф); PGN-Export bleibt international.
+- „Geschafft mit n Fehlern“ sprachneutral formuliert.
+
 ## 1.14.0
 - Französisch und Spanisch vollständig: Oberfläche, Eröffnungs-Erklärungen, Reise-Geschichte, Trainer- und Gegnersprüche.
 - Auch Texte, die bisher nur auf Englisch hinterlegt waren (Reise, Prolog), lassen sich jetzt über das Wörterbuch übersetzen.
