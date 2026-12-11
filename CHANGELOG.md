@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.12.1
+- App-Name und Kurzbeschreibung in 11 Sprachen (App Store und Nextcloud-Menü): Chess Trainer (Standard/Englisch), Schachtrainer,
+  Entrenador de ajedrez, Entraîneur d’échecs, Treinador de xadrez, Allenatore di scacchi, Schaaktrainer, Trener szachowy,
+  Шахматный тренер, 国际象棋教练, チェストレーナー – die interne App-ID bleibt `schachtrainer`
+
 ## 1.12.0
 - **Dein Schatten erzählt:** Nach der Partie gegen den Schatten eine kurze Auswertung auf dem Brett – wie oft du heute
   Figuren hängen lassen hast (im Vergleich zu deinen Partien), wie viele seiner Züge aus deinen Partien kamen, wie oft er dich
