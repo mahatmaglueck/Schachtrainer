@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.12.2
+- Menüs, Auswertung, Freunde-Partien und Benachrichtigungen jetzt auch auf Niederländisch, Italienisch, Polnisch und Japanisch (zusammen 11 Sprachen).
+
 ## 1.12.1
 - App-Name und Kurzbeschreibung in 11 Sprachen (App Store und Nextcloud-Menü): Chess Trainer (Standard/Englisch), Schachtrainer,
   Entrenador de ajedrez, Entraîneur d’échecs, Treinador de xadrez, Allenatore di scacchi, Schaaktrainer, Trener szachowy,
