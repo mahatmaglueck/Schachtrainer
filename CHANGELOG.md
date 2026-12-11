@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.2
+- Zen-Modus startet wieder, sobald du auf dem Brett ziehst – auch mit dem Finger auf iPhone und iPad
+- Taktik: Nach einer gelösten Aufgabe steht direkt unter dem Brett „Nächste Aufgabe ›“ mit deiner Wertungsänderung statt der Zugleiste
+- Taktik „Passend“: Jede Aufgabe in Folge ohne Hilfe macht die nächste schwerer (bis +300), nach einem Fehler kommt eine etwas leichtere
+- Brett: keine unnötigen Neuzeichnungen mehr, kein iOS-Markierungsmenü beim langen Drücken
+
 ## 1.6.1
 - iPhone: Figuren flackern nicht mehr – Brett wird bei Größenänderungen (Safari-Leiste ein/aus) nicht mehr komplett neu aufgebaut; Schatten-Filter auf Figuren entfernt
 

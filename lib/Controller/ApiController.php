@@ -583,6 +583,24 @@ class ApiController extends Controller {
 		return new JSONResponse(['ok' => true]);
 	}
 
+	/** Gelöste Aufgaben ohne Hilfe in Folge (neueste zuerst) und ob die letzte daneben ging. */
+	private function tacStreak(): array {
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('ok', 'help')->from('st_pres')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
+			->orderBy('ts', 'DESC')->setMaxResults(12);
+		$rows = $qb->executeQuery()->fetchAll();
+		$n = 0;
+		foreach ($rows as $r) {
+			if ((int)$r['ok'] === 1 && (int)$r['help'] === 0) {
+				$n++;
+			} else {
+				break;
+			}
+		}
+		$last = $rows[0] ?? null;
+		return [$n, $last !== null && !((int)$last['ok'] === 1 && (int)$last['help'] === 0)];
+	}
+
 	private function tacRating(): array {
 		return [(float)$this->pref('tac_rating', '1200'), (int)$this->pref('tac_n', '0')];
 	}
@@ -594,7 +612,14 @@ class ApiController extends Controller {
 			return $this->err(400, 'Unbekanntes Thema');
 		}
 		[$rating] = $this->tacRating();
-		[$lo, $hi] = Puzzles::LEVELS[$level] ?? [(int)$rating - 150, (int)$rating + 150];
+		if (isset(Puzzles::LEVELS[$level])) {
+			[$lo, $hi] = Puzzles::LEVELS[$level];
+		} else {
+			// Passend: Serie ohne Hilfe macht die nächste Aufgabe schwerer, ein Fehler etwas leichter
+			[$streak, $lastFail] = $this->tacStreak();
+			$target = (int)$rating + ($lastFail ? -60 : min(300, 30 + $streak * 40));
+			[$lo, $hi] = [$target - 100, $target + 150];
+		}
 		$p = $this->puzzles->pick($this->uid, $theme, $lo, $hi);
 		if (!$p && !isset(Puzzles::LEVELS[$level])) {
 			$p = $this->puzzles->pick($this->uid, $theme, $lo - 400, $hi + 400);
