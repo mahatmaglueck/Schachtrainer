@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.1
+- Zen-Knopf ⛶ sitzt jetzt ganz rechts oben in der Reiterzeile und bleibt im Zen-Modus sichtbar
+- Zen endet nicht mehr durch Tippen neben das Brett (ließ ihn auf dem iPhone ständig an- und ausspringen); beenden mit ⛶, Esc oder am Ende der Partie
+- Taktik: Wertungsänderung (z. B. +17) steht jetzt neben dem Titel unter dem Brett, der Knopf heißt nur noch „Nächste Aufgabe ›“
+- Schmale Bildschirme: Trainer-Reiter zeigt nur das Bild, damit Reiter und Zen-Knopf in eine Zeile passen
+
 ## 1.7.0
 - Zen-Modus neu: Das Brett bleibt genau an seiner Stelle, alles andere blendet nur aus – nichts springt oder verschiebt sich mehr
 - Start über den Knopf ⛶ in der Zugleiste (Spielen, Lernen, Üben, Taktik, Endspiele, Partie-Analyse); kein automatischer Start mehr
