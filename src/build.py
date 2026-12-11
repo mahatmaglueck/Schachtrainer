@@ -70,6 +70,36 @@ n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
 assert n.count("__NONCE__") == 7 and "__NCCFG__" in n
+
+# Großes Hauptskript und Stile als eigene Dateien: Der Browser speichert sie zwischen (?v=Prüfsumme),
+# die Rahmenseite selbst bleibt klein. Bibliothek und Engine bleiben eingebettet (Quelle für den Web-Worker).
+import hashlib
+cg = '<script nonce="__NONCE__">' + rd("vendor/chessground.js") + "</script>"
+assert n.count(cg) == 1
+n = n.replace(cg + "\n", "", 1) if (cg + "\n") in n else n.replace(cg, "", 1)
+st = n.index('<script nonce="__NONCE__">\n"use strict";')
+en = n.index("</script>", st)
+app_js = rd("vendor/chessground.js") + "\n;\n" + n[st + len('<script nonce="__NONCE__">'):en]
+css = []
+def _cut(m):
+    if 'id="iosbarcss"' in m.group(0):
+        return m.group(0)
+    css.append(m.group(1))
+    return ""
+head_end = n.index("</head>")
+head = re.sub(r"<style(?:\s[^>]*)?>(.*?)</style>", _cut, n[:head_end], flags=re.S)
+app_css = "\n".join(css)
+hj = hashlib.sha1(app_js.encode()).hexdigest()[:10]
+hc = hashlib.sha1(app_css.encode()).hexdigest()[:10]
+wr("js/st-app.js", app_js)
+wr("css/st-frame.css", app_css)
+rest = n[head_end:]
+st2 = rest.index('<script nonce="__NONCE__">\n"use strict";')
+en2 = rest.index("</script>", st2) + len("</script>")
+rest = rest[:st2] + f'<script nonce="__NONCE__" src="__STJS__?v={hj}"></script>' + rest[en2:]
+head = head + f'<link rel="stylesheet" href="__STCSS__?v={hc}">\n'
+n = head + rest
+assert "__CHESSJS__" not in n and n.count("__NONCE__") == 6 and "__STJS__" in n and "__STCSS__" in n
 wr("templates/frame.html", n)
 
 for f in ("stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "STOCKFISH-LICENSE.txt"):

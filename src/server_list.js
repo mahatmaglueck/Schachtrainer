@@ -83,7 +83,7 @@ function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun|
   for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
    if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
    const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
-  s.ph=ph;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){}
+  s.ph=ph;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
  return s}
 function srvAfterAnalysis(){
  const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];
@@ -97,12 +97,12 @@ async function srvAddCurrent(source){
   loadList(true)}
  catch(e){log('Speichern','Partie nicht gespeichert: '+e.message)}
 }
-async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){}}
+async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){stErr(e)}}
 async function srvInit(){
  $('gld').classList.remove('hide');$('gsrvimp').classList.remove('hide');$('gexpsrv').classList.remove('hide');
  try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;
   window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean);
-  if(!j.user.lichess&&!j.user.chesscom)$('glset').classList.remove('hide')}catch(e){}
+  if(!j.user.lichess&&!j.user.chesscom)$('glset').classList.remove('hide')}catch(e){stErr(e)}
  // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen
  {const last=+ls.get('ot-lastsrv','0');if(last){try{await openSrvGame(last)}catch(e){ls.set('ot-lastsrv','')}}}
  $('glsettings').onclick=()=>$('glset').classList.toggle('hide');

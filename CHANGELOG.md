@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.1
+- **Update mit einem Befehl:** `tools/update.sh` holt die App direkt von GitHub und spielt sie in den Nextcloud-Container ein
+  (Taktik-Daten bleiben erhalten, die vorige Version bleibt als Sicherung liegen)
+- **Schneller laden:** Die Trainer-Seite ist von 850 KB auf 90 KB geschrumpft; Hauptskript und Stile kommen als eigene Dateien,
+  die der Browser zwischenspeichert (`js/st-app.js`, `css/st-frame.css`)
+- **Fehler sichtbar:** Statt still verschluckt landen Fehler in der Konsole und im Protokoll (gleiche Meldung einmal, mit Zähler);
+  auch unerwartete Fehler und abgelehnte Promises werden erfasst
+- **Schatten lernt mit:** baut sich nach 5 Minuten bei der nächsten Partie aus deinen aktuellen Partien neu
+- Schatten-Begründungen grammatikalisch korrekt („in der Eröffnung“)
+
 ## 1.8.0
 - **Dein Schatten** wird aus deinen eigenen Partien gebaut (letzte 300 mit Zügen):
   - Eröffnungen: spielt deine Züge der ersten 12 Züge, bevorzugt Wege, auf denen du mit der anderen Farbe schlecht abgeschnitten hast

@@ -120,3 +120,9 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
   chess.js – BSD-2-Clause (`src/vendor/chess.js.LICENSE`),
   chessground 9.2.1 (Brett von Lichess, https://github.com/lichess-org/chessground) – GPL-3.0-or-later (`src/vendor/chessground.js`, `src/vendor/chessground.css`)
 * Taktik-Aufgaben: Lichess-Puzzle-Datenbank (CC0)
+
+## Update auf Proxmox (ein Befehl)
+Auf dem Proxmox-Host, `103` = Nummer des Nextcloud-Containers:
+```
+curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh | bash -s -- 103
+```

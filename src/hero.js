@@ -40,14 +40,14 @@ function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:
 function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
 let hjSaveT=0;
-function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
+function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){stErr(e)}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
   if(h&&typeof h=='object'&&sx(h)>sx(HJ.s)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s))}
   else if(h&&typeof h=='object'&&typeof h.prof=='boolean'&&h.prof!==HJ.s.prof){HJ.s.prof=h.prof;ls.set('ot-hero',JSON.stringify(HJ.s))}
-  else if(sx(HJ.s)>(h?sx(h):-1))hjSave()}catch(e){}
+  else if(sx(HJ.s)>(h?sx(h):-1))hjSave()}catch(e){stErr(e)}
 }
 const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||HJT('hero');
 const hjNm=t=>String(t).replace(/\{n\}/g,esc(hjName()));
@@ -105,9 +105,9 @@ function hjDone(s,xp,note){if(HJ.s.done[s.k])return;HJ.s.done[s.k]=Date.now();if
 function hjArm(){[hjActive(),typeof hjSideActive=='function'?hjSideActive():null].forEach(a=>{if(a&&a.task.type=='count'&&HJ.s.base[a.k]==null){HJ.s.base[a.k]=HJ.s.cnt[a.task.m]||0}})}
 function hjProg(s){if(s.task.type!='count')return null;const b=HJ.s.base[s.k];return Math.max(0,Math.min(s.task.n,(HJ.s.cnt[s.task.m]||0)-(b==null?(HJ.s.cnt[s.task.m]||0):b)))}
 function hjTick(){const t=hjToday(),D=HJ.s.day;if(D.d!=t){D.d=t;D.n=0}D.n++;
- if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;try{hjBest()}catch(e){}HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
+ if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;try{hjBest()}catch(e){stErr(e)}HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
 function hjStreak(){const S=HJ.s.streak;return S.last==hjToday()||S.last==hjToday(1)?S.n:0}
-function hjCount(k){try{if(k=='end'&&HJ.s.wm&&HJ.s.wm.type=='endg')wmAdd(1,'endgame')}catch(e){}
+function hjCount(k){try{if(k=='end'&&HJ.s.wm&&HJ.s.wm.type=='endg')wmAdd(1,'endgame')}catch(e){stErr(e)}
  HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjTick();hjArm();
  [hjActive(),typeof hjSideActive=='function'?hjSideActive():null].forEach(a=>{if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n)hjDone(a,20,HJT('trained',{t:HL(a,'t')}))});
  hjSave();if(view=='held')hjRender();
@@ -152,7 +152,7 @@ function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div
  if(!el.classList.contains('on'))HJ.tq=[];HJ.tq=(HJ.tq||[]).filter(x=>x.t!=t);HJ.tq.push({t,b});if(HJ.tq.length>3)HJ.tq.shift();
  el.innerHTML=`<span>${HJ.tq.map(x=>`${esc(x.t)}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
  const off=()=>{el.classList.remove('on');HJ.tq=[];clearTimeout(el.t)};
- el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{off();try{zenOff()}catch(e){}goTab('held')};
+ el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{off();try{zenOff()}catch(e){stErr(e)}goTab('held')};
  const x=$('hjtx');x.onclick=e=>{e.stopPropagation();off()};x.addEventListener('pointerup',e=>{e.stopPropagation();off()});el.onclick=e=>{if(!e.target.closest('#hjtgo'))off()};if(!HJ.tdoc){HJ.tdoc=1;document.addEventListener('pointerdown',e=>{const t=$('hjtoast');if(t&&t.classList.contains('on')&&!t.contains(e.target)){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}},true)}
  clearTimeout(el.t);el.t=setTimeout(off,7000)}
 /* ---------- Elo: jede Partie gegen einen Gegner zählt, Sieg gibt Punkte, Niederlage kostet Punkte ---------- */
@@ -176,8 +176,8 @@ function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="backgro
 function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();
- const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){}})();
- await Promise.all([hjSync(),tvRatings().catch(()=>{}),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){}try{wmEnsure()}catch(e){}hjArm();if(view=='held')hjRender();hjBoard()}
+ const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){stErr(e)}})();
+ await Promise.all([hjSync(),tvRatings().catch(()=>{}),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}try{wmEnsure()}catch(e){stErr(e)}hjArm();if(view=='held')hjRender();hjBoard()}
 function hjAgo(ts){if(!ts)return'–';const d=Math.floor((Date.now()-ts)/HJ_DAY);return d<=0?HJT('today'):d==1?HJT('yday'):HJT('daysago',{n:d})}
 function hjRender(){
  const el=$('hview');if(!el)return;
@@ -237,7 +237,7 @@ function hjRenderCh(el,c){
  $('hjback').onclick=()=>{HJ.open=null;hjRender()};
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
- el.querySelectorAll('[data-hjrd]').forEach(b=>b.onclick=()=>{const s=hjStep(b.dataset.hjrd);hjDone(s,10);if(s.task.go=='friends'){goTab('spielen');setTimeout(()=>{try{oTab('spiel','friends')}catch(e){}},200)}else hjRender()});
+ el.querySelectorAll('[data-hjrd]').forEach(b=>b.onclick=()=>{const s=hjStep(b.dataset.hjrd);hjDone(s,10);if(s.task.go=='friends'){goTab('spielen');setTimeout(()=>{try{oTab('spiel','friends')}catch(e){stErr(e)}},200)}else hjRender()});
  el.querySelectorAll('[data-hjgo]').forEach(b=>b.onclick=()=>{const a=c.side?hjSideActive():hjActive();hjUseMentor(a);HJ.train=a&&a.k;hjGo(b.dataset.hjgo)});
 }
 function hjGo(g){
@@ -267,26 +267,26 @@ function hjLockTx(id){try{const s=hjStep(HJ_GATE[id]),c=HCH.find(x=>x.id==s.ch),
 HJ_PORT.forEach(id=>{const i=new Image();i.onload=()=>document.documentElement.classList.add('av-'+id);i.src=HJ_IMG+'p-'+id+'.jpg'});
 function hjAvEl(el,id){const p=id=='schatten'?'held':id;if(el&&HJ_PORT.includes(p)){el.dataset.av=p;el.style.backgroundImage=`url(${HJ_IMG}p-${p}.jpg)`;el.style.filter=id=='schatten'?'grayscale(1) brightness(.4) contrast(1.2)':''}else if(el){delete el.dataset.av;el.style.backgroundImage='';el.style.filter=''}}
 /* Mentor der aktuellen Szene berät auch im Training und im Duell */
-function hjUseMentor(s){try{if(!s||!s.m||hjLocked(s.m))return;CO.id=s.m;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');coMenu();coUi()}catch(e){}}
+function hjUseMentor(s){try{if(!s||!s.m||hjLocked(s.m))return;CO.id=s.m;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');coMenu();coUi()}catch(e){stErr(e)}}
 function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id))}"`;if(!HJ_PORT.includes(p))return cp;return cp+` data-av="${p}" style="background-image:url(${HJ_IMG}p-${p}.jpg)${id=='schatten'?';filter:grayscale(1) brightness(.4) contrast(1.2)':''}"`}
 {const st=document.createElement('style');st.textContent=HJ_PORT.map(id=>`html:not(.av-${id}) [data-av="${id}"]{background-image:none!important;color:inherit!important;font-size:revert!important}`).join('');document.head.appendChild(st)}
-{const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){}}}}
-[['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o&&HJ_DE()){(o.start=o.start||[]).unshift(t)}}catch(e){}});
+{const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){stErr(e)}}}}
+[['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o&&HJ_DE()){(o.start=o.start||[]).unshift(t)}}catch(e){stErr(e)}});
 
 /* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
 const stPushT={};
-function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
 async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
  Object.entries(sl).forEach(([k,e])=>{const m=lm[k];if(!m||(e.n||0)>(m.n||0)||((e.n||0)==(m.n||0)&&(e.due||0)>(m.due||0))){lm[k]=e;chg=true}});
  Object.keys(lm).forEach(k=>{const e=sl[k];if(!e||(lm[k].n||0)>(e.n||0))up=true});
- if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){}}if(up)stPush('lm');
+ if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');
  const R=egRes(),sr=j.endg||{};let ch2=false,up2=false;
  Object.entries(sr).forEach(([k,e])=>{if(!R[k]||(R[k].help&&!e.help)){R[k]=e;ch2=true}});
  Object.keys(R).forEach(k=>{if(!sr[k]||(sr[k].help&&!R[k].help))up2=true});
- if(ch2){ls.set('ot-endg',JSON.stringify(R));try{if(view=='endspiel')renderEnd()}catch(e){}}if(up2)stPush('endg');
+ if(ch2){ls.set('ot-endg',JSON.stringify(R));try{if(view=='endspiel')renderEnd()}catch(e){stErr(e)}}if(up2)stPush('endg');
 }
 setTimeout(stPull,1500);
 
@@ -326,7 +326,7 @@ function hjFillM(t,s,left){const c=HCH.find(x=>x.id==s.ch);return t.replace(/\{l
 /* Gegnersprüche zu Spielbeginn und Spielende aus der Geschichte */
 function hjSay(c,k,sub){if(sub||!['start','win','lose'].includes(k))return null;const s=hjDuelCtx();if(!s)return null;const d=HJ_DS[s.k];if(!d)return null;const v=d[HJ_DE()?k:k+'_en']||d[k];return v?v.map(t=>t.replace(/\{n\}/g,hjName())):null}
 /* Trainer bei Spielbeginn und Spielende */
-function hjCoachStart(){const s=hjDuelCtx();if(!s)return;const m=hjMentor(s.m);setTimeout(()=>{try{if(hjDuelCtx()===s&&!game.history().length)coSay(hjNm(HL(s.task,'say')),'',[],{force:true})}catch(e){}},600)}
+function hjCoachStart(){const s=hjDuelCtx();if(!s)return;const m=hjMentor(s.m);setTimeout(()=>{try{if(hjDuelCtx()===s&&!game.history().length)coSay(hjNm(HL(s.task,'say')),'',[],{force:true})}catch(e){stErr(e)}},600)}
 function hjCoachEnd(){const e=HJ.lastEnd;HJ.lastEnd=null;if(!e)return'';const M=HJ_MS[e.s.m];if(!M)return'';return hjFillM(hjI(e.won?M.w:M.l),e.s,0)}
 /* Training aus der Geschichte: Fortschritt im Ton des Mentors */
 function hjTrainSay(m){try{const k=HJ.train;if(!k)return'';const s=hjStep(k);if(!s||s.task.type!='count'||s.task.m!=m)return'';const M=HJ_MS[s.m];if(!M)return'';
@@ -371,7 +371,7 @@ function wmEnsure(){
 /* Mit KI: Text im Ton des Trainers (sonst feste Vorlage) */
 async function wmAi(){const M=HJ.s.wm;if(!M||M.txt||typeof SAMPLE!='function')return;
  try{const c=coach();const r=await SAMPLE([{role:'user',content:`Du bist der Schachtrainer „${c.n}“ (${c.d}). Formuliere in höchstens zwei kurzen Sätzen auf ${HJ_DE()?'Deutsch':'Englisch'} die Wochenmission für deinen Schüler: ${wmWhy(M)} Aufgabe: ${wmL(M.type,1).replace('{n}',M.target)} Sprich ihn direkt an, in deinem Ton, ohne Anführungszeichen.`}],{cache:false,modelTier:'default'});
-  const t=(r&&r.text||'').replace(/\s+/g,' ').trim().slice(0,260);if(t&&HJ.s.wm===M){M.txt=t;hjSave();if(view=='coach')wmTiles()}}catch(e){}}
+  const t=(r&&r.text||'').replace(/\s+/g,' ').trim().slice(0,260);if(t&&HJ.s.wm===M){M.txt=t;hjSave();if(view=='coach')wmTiles()}}catch(e){stErr(e)}}
 function wmAdd(n,src){const M=HJ.s.wm;if(!M||M.wk!=wmKey()||M.done||!n)return;M.p=Math.min(M.target,M.p+n);
  if(M.p>=M.target){M.done=true;(HJ.s.badges=HJ.s.badges||[]).unshift({wk:M.wk,type:M.type,ts:Date.now()});HJ.s.xp+=100;setTimeout(()=>hjToast((HJ_DE()?'Weekly Mission geschafft – Wappen „':'Weekly mission complete – crest “')+wmL(M.type,0)+(HJ_DE()?'“ – KW ':'” – W')+(+M.wk.split('-W')[1]),100),800)}
  hjSave();if(view=='coach')wmTiles()}
@@ -404,11 +404,11 @@ function wmGameEnd(){try{if(view!='spiel'||!game)return;const h=game.history({ve
  const me=side=='w'?'1-0':'0-1',O=(HJ.s.opp=HJ.s.opp||{}),o=O[c.id]||(O[c.id]={w:0,d:0,l:0,g:0,acc:[],blun:0,last:0});
  o.g++;if(res==me)o.w++;else if(res=='1/2-1/2')o.d++;else o.l++;o.last=Date.now();
  const s=CO.stats;if(coachOn()&&s){if(s.acc.length)o.acc=[...o.acc,Math.round(s.acc.reduce((a,b)=>a+b,0)/s.acc.length)].slice(-10);o.blun+=s.blun||0;o.cg=(o.cg||0)+1}
- if(res==me)hjBest();hjSave()}catch(e){}}
+ if(res==me)hjBest();hjSave()}catch(e){stErr(e)}}
 /* Importierte Partien dieser Woche nachzählen */
 async function wmScanImported(){const M=wmEnsure();if(!M||M.done||!TV.data||typeof api!='function')return;
  const L=(TV.data.games||[]).filter(g=>g.played_at&&g.played_at*1000>=M.start&&g.my_color&&!M.seen.includes(g.id)).slice(0,20);let n=0;
- for(const g of L){try{const d=await api('/api/games/'+g.id);M.seen.push(g.id);if(d&&d.uci)n+=wmScan(d.uci.split(' ').filter(Boolean),d.my_color||g.my_color,M.type)}catch(e){}}
+ for(const g of L){try{const d=await api('/api/games/'+g.id);M.seen.push(g.id);if(d&&d.uci)n+=wmScan(d.uci.split(' ').filter(Boolean),d.my_color||g.my_color,M.type)}catch(e){stErr(e)}}
  if(L.length){if(n)wmAdd(n,'import');else hjSave()}}
 /* Puzzles zählen mit */
 function wmPuzzle(own,t,themes){const M=HJ.s.wm;if(!M||M.wk!=wmKey())return;if(own){if(t==M.type)wmAdd(1,'puzzle');return}
@@ -424,7 +424,7 @@ const HJ_MOT=[['fork',10,'🍴',['Gabeln','forks'],'Gabelmeister','Fork master']
  ['sacrifice',10,'🎁',['Opfer','sacrifices'],'Opfergabe – schlag dich selbst','Sacrifice master'],['mateIn1',25,'♚',['Matt in 1','mates in 1'],'Mattsetzer','Mate finder'],
  ['mateIn2',10,'⚔️',['Matt in 2','mates in 2'],'Mattkombinierer','Mate combiner'],['backRankMate',5,'🧱',['Grundreihenmatts','back-rank mates'],'Grundreihen-Wächter','Back-rank guard'],
  ['promotion',5,'👸',['Umwandlungen','promotions'],'Bauer wird Dame','Pawn to queen'],['doubleCheck',3,'⚡',['Doppelschachs','double checks'],'Doppelschlag','Double strike']];
-function hjThN(k){const a=(HJ.s.th||{})[k]||0;let b=0;try{const t=TV.data&&TV.data.tac&&TV.data.tac.themes&&TV.data.tac.themes[k];b=t?(t.ok||0):0}catch(e){}return Math.max(a,b)}
+function hjThN(k){const a=(HJ.s.th||{})[k]||0;let b=0;try{const t=TV.data&&TV.data.tac&&TV.data.tac.themes&&TV.data.tac.themes[k];b=t?(t.ok||0):0}catch(e){stErr(e)}return Math.max(a,b)}
 function hjTh(themes){if(!themes)return;HJ.s.th=HJ.s.th||{};String(themes).split(/[ ,]+/).forEach(t=>{if(HJ_MOT.some(m=>m[0]==t))HJ.s.th[t]=(HJ.s.th[t]||0)+1});hjSave()}
 /* ================= Errungenschaften: mehrfach freischaltbar, mit Erklärung ================= */
 function hjAcc(k,n){const S=HJ.s;S.ac=S.ac||{};S.ac[k]=(S.ac[k]||0)+(n||1);hjSave();clearTimeout(HJ.achT);HJ.achT=setTimeout(hjAchCheck,600)}
@@ -435,7 +435,7 @@ function hjGameAch(won,draw,c,R){const hv=game.history({verbose:true}),my=hv.fil
  if(won&&game.in_checkmate()){const l=hv[hv.length-1];if(l&&l.color==side)hjAcc('mate_'+l.piece)}
  const pr=my.filter(m=>m.flags.includes('p')).length;if(pr)hjAcc('promo',pr);
  if(my.slice(0,12).some(m=>m.flags.includes('k')||m.flags.includes('q')))hjAcc('castle');
- try{if(pl>=20&&wmScan2(hv,side,'clean'))hjAcc('clean')}catch(e){}}
+ try{if(pl>=20&&wmScan2(hv,side,'clean'))hjAcc('clean')}catch(e){stErr(e)}}
 /* [id, Bereich, Zeichen, Farben, Titel de, Titel en, Erklärung de, Erklärung en, Schritt, Zählung] */
 const HJ_RA=[
  ['line','open','📚',['#c9a25a','#5b4220'],'Linienläufer','Line runner','Spiele Eröffnungs-Linien aus deinem Repertoire unter „Lernen“ bis zum Ende durch. Alle 10 Linien gibt es eine Stufe mehr.','Play repertoire lines to the end under “Learn”. Every 10 lines earns another level.',10,()=>(HJ.s.cnt||{}).line||0],
@@ -497,12 +497,12 @@ function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsu
  const D=SO.daily,I=SO.inbox;
  if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`🔥 ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
  if(I){const open=(I.in||[]).filter(x=>x.res==null).length;m+=wmMini('tvm-in',hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true),de?'Löse meine Stellung':'Solve my position',open?`${open} ${de?'neu':'new'}`:(de?'Freunde':'Friends'),de?'öffnen →':'open →')}
- el.innerHTML=h+`<div class="tvmini">${m}</div>`;try{tvCompact()}catch(e){}
+ el.innerHTML=h+`<div class="tvmini">${m}</div>`;try{tvCompact()}catch(e){stErr(e)}
  const g=$('tvm-goal');if(g)g.onclick=()=>{const best=Math.max(HJ.s.bestStreak||0,sn);hjModal('tvmw',esc(HJT('goal')),`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span></div>
   <table class="tvmtab"><tr><td>🔥 ${de?"Tagesziel-Serie":"Daily goal streak"}</td><td>${sn} ${de?'Tage':'days'}</td></tr><tr><td>🏆 ${de?'Beste Serie':'Best streak'}</td><td>${best} ${de?'Tage':'days'}</td></tr><tr><td>🧩 ${de?'Tagesrätsel-Serie':'Daily puzzle streak'}</td><td>${(SO.daily&&SO.daily.streak)||0} ${de?'Tage':'days'}</td></tr><tr><td>🛡️ ${de?'Missionen in Folge':'Missions in a row'}</td><td>${ws} ${de?'Wochen':'weeks'}</td></tr></table>
   <p class="hint">${de?`Jeden Tag ${HJ_GOAL} Dinge erledigen – Aufgaben, Partien, Eröffnungen oder Endspiele. Wer einen Tag auslässt, beginnt die Serie von vorn.`:`Do ${HJ_GOAL} things every day – puzzles, games, openings or endgames.`}</p>`)};
  const mi=$('tvm-mis');if(mi)mi.onclick=()=>hjModal('tvmw','Weekly Mission',wmMisHTML(M));
- const dy=$('tvm-day');if(dy)dy.onclick=()=>{const w=hjModal('tvmw',de?'Tagesrätsel':'Daily puzzle',soTilesHTML().split('<button class="wmt wma" id="soinbox"')[0]);try{soBind()}catch(e){};w.querySelectorAll('.cobtns .btn').forEach(b=>b.addEventListener('click',()=>{w.classList.add('hide');document.body.classList.remove('modal-on')}))};
+ const dy=$('tvm-day');if(dy)dy.onclick=()=>{const w=hjModal('tvmw',de?'Tagesrätsel':'Daily puzzle',soTilesHTML().split('<button class="wmt wma" id="soinbox"')[0]);try{soBind()}catch(e){stErr(e)};w.querySelectorAll('.cobtns .btn').forEach(b=>b.addEventListener('click',()=>{w.classList.add('hide');document.body.classList.remove('modal-on')}))};
  const ib=$('tvm-in');if(ib)ib.onclick=()=>soInbox();
 }
 function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
@@ -543,16 +543,16 @@ async function oppProfile(c){const de=HJ_DE();if(!c)return;
   if(meet)b+=`<p class="hint">${esc(meet)}</p>`;
   b+=`<div class="cobtns opbtns"><button class="btn pri" id="opplay">${de?'Spielen':'Play'}</button><button class="btn" id="opexp">${de?'Eröffnungen erkunden':'Explore openings'}</button></div>`;
   const w0=hjModal('opw',(de?'Steckbrief: ':'Profile: ')+esc(c.n),b);
-  $('opplay').onclick=()=>{w0.querySelector('[data-x]').click();try{newBotGame(c)}catch(e){}};
+  $('opplay').onclick=()=>{w0.querySelector('[data-x]').click();try{newBotGame(c)}catch(e){stErr(e)}};
   $('opexp').onclick=()=>{w0.querySelector('[data-x]').click();prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})}};
  render();
- if(!TV.data&&window.__SERVER&&typeof api=='function'){try{TV.data=await api('/api/insights');TV.sk=null;if(!$('opw').classList.contains('hide'))render()}catch(e){}}}
+ if(!TV.data&&window.__SERVER&&typeof api=='function'){try{TV.data=await api('/api/insights');TV.sk=null;if(!$('opw').classList.contains('hide'))render()}catch(e){stErr(e)}}}
 
 /* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
 const SO={daily:null,inbox:null};
 async function soLoad(){if(!window.__SERVER||typeof api!='function')return;
  await Promise.all([api('/api/daily').then(j=>SO.daily=j).catch(()=>{}),api('/api/inbox').then(j=>SO.inbox=j).catch(()=>{})]);
- if(view=='coach')try{wmTiles()}catch(e){}}
+ if(view=='coach')try{wmTiles()}catch(e){stErr(e)}}
 function soFmt(ms){const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' min'}
 /* Rätsel im Taktik-Bildschirm starten */
 function soPlay(p){TC.own=null;TC.inject=p;ls.set('ot-lsub','taktik');if(view=='taktik')tacNext();else guard(()=>setView('taktik'))}
@@ -561,8 +561,8 @@ function soDaily(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D
 /* Nach dem Lösen: Ergebnis melden */
 async function soDone(ok){const p=TC.p;if(!p||p.sent||p.review)return;p.sent=1;
  if(p.daily){const ms=TC.t0?Date.now()-TC.t0:0;try{const r=await api('/api/daily',{method:'POST',body:JSON.stringify({ok,ms,help:!!(TC.help||TC.hinted)})});
-   if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok){HJ.s.xp+=15;try{if(!r.already)hjAcc('daily')}catch(x){}}hjSave()}catch(e){}soLoad()}
- if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){}soLoad()}}
+   if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok){HJ.s.xp+=15;try{if(!r.already)hjAcc('daily')}catch(x){}}hjSave()}catch(e){stErr(e)}soLoad()}
+ if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){stErr(e)}soLoad()}}
 function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
  if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
   h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?'🔥 '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
@@ -645,7 +645,7 @@ function hjSideActive(){if(!HJ_SEASON())return null;for(const c of HSIDE)for(con
 const FX_ID=['lotte','ben','mira','kai','vera','turm','frost'];
 const FX_EMO=['mut','schreck','matt','jubel'];
 const FX_V={p:1,n:3,b:3,r:5,q:9,k:0};
-function fxLevel(){let v=ls.get('ot-fx','voll');if(!['voll','dezent','aus'].includes(v))v='voll';try{if(v=='voll'&&matchMedia('(prefers-reduced-motion: reduce)').matches)v='dezent'}catch(e){}return v}
+function fxLevel(){let v=ls.get('ot-fx','voll');if(!['voll','dezent','aus'].includes(v))v='voll';try{if(v=='voll'&&matchMedia('(prefers-reduced-motion: reduce)').matches)v='dezent'}catch(e){stErr(e)}return v}
 {const st=document.createElement('style');st.textContent=`
 .fxl{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
 .fxp{position:absolute;pointer-events:none}
@@ -712,12 +712,12 @@ function fxDiff(a,b){if(!a)return null;const keys=new Set([...Object.keys(a),...
 function fxWatch(b){if(!b||b.__fx)return;b.__fx=1;b.__fxs=fxSnap(b);b.__fen=fxFen();
  b.__fxCb=(()=>{const nw=fxSnap(b),old=b.__fxs;if(JSON.stringify(nw)==JSON.stringify(old))return;const d=fxDiff(old,nw);b.__fxs=nw;
   const prevFen=b.__fen;b.__fen=fxFen();if(!b.offsetParent)return;
-  try{if(!(view=='spiel'&&mode=='play')||game.turn()!=side)fxFinish(b)}catch(e){}
+  try{if(!(view=='spiel'&&mode=='play')||game.turn()!=side)fxFinish(b)}catch(e){stErr(e)}
   if(!d){b.__lastCap=null;return}
-  let by='me';try{if(view=='spiel'&&mode=='play'&&d.color!=side)by='bot'}catch(e){}
+  let by='me';try{if(view=='spiel'&&mode=='play'&&d.color!=side)by='bot'}catch(e){stErr(e)}
   d.konter=!!(b.__lastCap&&b.__lastCap==d.to);b.__lastCap=d.to;
-  const run=()=>fxClassify(d,prevFen,b.__fen).then(q=>{if(b.__fxs!==nw)return;try{fxCap(d,by,b,q)}catch(e){}});setTimeout(run,REDUCED?0:210)});}
-['board','zboard'].forEach(id=>{try{fxWatch($(id))}catch(e){}});
+  const run=()=>fxClassify(d,prevFen,b.__fen).then(q=>{if(b.__fxs!==nw)return;try{fxCap(d,by,b,q)}catch(e){stErr(e)}});setTimeout(run,REDUCED?0:210)});}
+['board','zboard'].forEach(id=>{try{fxWatch($(id))}catch(e){stErr(e)}});
 
 function hjSpark2(h,best){const v=h.map(x=>x.r),W=300,H=72,top=12,bot=4,mx=Math.max(best,...v),mn=Math.min(...v),sp=(mx-mn)||1,de=HJ_DE();
  const y=r=>(top+(mx-r)/sp*(H-top-bot)).toFixed(1),x=i=>(2+i/(v.length-1)*(W-8)).toFixed(1);
@@ -749,10 +749,10 @@ function de2s(s){try{return de(s)}catch(x){return s}}
 
 /* ================= Zugqualität, Stufen, Signaturzüge, Sterbe-Ebene, Drama-Leiste ================= */
 const FXQ={'??':['#a32d2d',1],'?':['#d85a30',1],'?!':['#ba7517',1],'':['#888780',1],'!':['#3b6d11',2],'!!':['#0f6e56',3]};
-function fxFen(){try{if(view=='spiel'&&mode=='play'&&game)return game.fen();if(mode=='prep'&&PR&&PR.g)return PR.g.fen()}catch(e){}return null}
+function fxFen(){try{if(view=='spiel'&&mode=='play'&&game)return game.fen();if(mode=='prep'&&PR&&PR.g)return PR.g.fen()}catch(e){stErr(e)}return null}
 function fxBlitz(){try{const t=String(CK.tc||'off');if(t=='off')return false;return parseFloat(t)<5}catch(e){return false}}
 function fxHeur(d){const gain=FX_V[d.captured]-FX_V[d.piece];
- try{if(mode=='tactic'&&TC.p&&TC.p.fen){const solver=TC.p.fen.split(' ')[1]=='w'?'b':'w';if(d.color==solver)return TC.done&&TC.state=='solved'?'!!':'!';return''}}catch(e){}
+ try{if(mode=='tactic'&&TC.p&&TC.p.fen){const solver=TC.p.fen.split(' ')[1]=='w'?'b':'w';if(d.color==solver)return TC.done&&TC.state=='solved'?'!!':'!';return''}}catch(e){stErr(e)}
  return gain>=3?'!':gain<=-3?'?':''}
 /* Stockfish bewertet den Schlag (nur im Spiel); sonst Faustregel. Höchstens ~0,8 s warten. */
 async function fxClassify(d,before,after){
@@ -801,7 +801,7 @@ function fxSig(l,b,a,cx,cy,w,full){const B=fxBoardRect(b,l);
  if(a=='p'){if(full){const row=Math.round((cy-B.y)/w-.5);for(let x=0;x<8;x++){const gx=B.x+x*w;if(Math.abs(gx+w/2-cx)<w/2)continue;const g=fxEl(l,{left:gx+'px',top:B.y+row*w+'px',width:w+'px',height:w+'px'});g.innerHTML=`<span class="pc w pp" style="opacity:.75;filter:brightness(1.6)"></span>`;
    fxA(g,[{transform:`translateY(${w*.5}px)`,opacity:0},{transform:'translateY(0)',opacity:1,offset:.4},{transform:`translateY(${-w*.3}px)`,opacity:0}],{duration:900,delay:Math.abs(gx-cx)/w*60,rm:1})}}
   else{const p=fxEl(l,{left:cx-w*.4+'px',top:cy-w*.4+'px',width:w*.8+'px',height:w*.8+'px',borderRadius:'50%',border:'2px solid #d3d1c7'});fxA(p,[{transform:'scale(.3)',opacity:1},{transform:'scale(1.3)',opacity:0}],{duration:400,rm:1})}}}
-function fxBoardSide(b){try{if(view=='spiel'&&mode=='play')return side}catch(e){}return'w'}
+function fxBoardSide(b){try{if(view=='spiel'&&mode=='play')return side}catch(e){stErr(e)}return'w'}
 function fxFlash(l,b,col,op,dur){const B=fxBoardRect(b,l);const e=fxEl(l,{left:B.x+'px',top:B.y+'px',width:B.w+'px',height:B.h+'px',background:col,borderRadius:'6px'});fxA(e,[{opacity:0},{opacity:op},{opacity:0}],{duration:dur,rm:1})}
 /* Hauptablauf eines Schlags */
 function fxCap(r,by,bd,q){
@@ -855,13 +855,13 @@ function tvPop(title,nodes,after){let w=$('tvpw');if(!w){w=document.createElemen
  w.innerHTML=`<div class="ced hjmod tvpop"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b"></div></div>`;
  const body=w.querySelector('.ced-b'),back=[];nodes.filter(Boolean).forEach(n=>{const ph=document.createComment('tvpop');n.parentNode.insertBefore(ph,n);back.push([n,ph]);body.appendChild(n)});
  w.classList.remove('hide');document.body.classList.add('modal-on');
- const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){}});w.classList.add('hide');document.body.classList.remove('modal-on')};
+ const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){stErr(e)}});w.classList.add('hide');document.body.classList.remove('modal-on')};
  w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};body.addEventListener('click',e=>{if(e.target.closest('[data-tvgo],.cobtns .btn'))setTimeout(close,0)});if(after)after(body);return w}
 function tvMini(id,ico,lbl,val,sub,extra){return`<button class="tvmt" id="${id}">${ico}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${extra||''}<small>${sub}</small></span></button>`}
 function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$('tvgrid');if(!g){g=document.createElement('div');g.id='tvgrid';tv.insertBefore(g,tv.firstChild)}
  ['tvrate','tvprog','tvnet','tvnote','tvcosel','tvhello'].forEach(id=>{const e=$(id);if(e)e.classList.add('tvbig')});
  /* Du */
- try{hjEloInit()}catch(e){}const rt=(TV.rt)||{},li=rt.li&&(rt.li.rapid||rt.li.blitz||rt.li.classical),cc=rt.cc&&(rt.cc.rapid||rt.cc.blitz),lE=((HJ.s.eloH||[]).slice(-1)[0]);
+ try{hjEloInit()}catch(e){stErr(e)}const rt=(TV.rt)||{},li=rt.li&&(rt.li.rapid||rt.li.blitz||rt.li.classical),cc=rt.cc&&(rt.cc.rapid||rt.cc.blitz),lE=((HJ.s.eloH||[]).slice(-1)[0]);
  const ext=[li?'Lichess '+(li.r||li):'',cc?'Chess.com '+(cc.r||cc):''].filter(Boolean).join(' · ')||(de?'nur Schachtrainer':'Schachtrainer only');
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
@@ -874,7 +874,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const cards=[...(($('tvprog')||{}).querySelectorAll?$('tvprog').querySelectorAll('.tvpg'):[])];let v='';
  cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
   v+=`<button class="tvmt tvmc" data-tvc="${i}"><span class="tvmtx"><small>${esc(t)}</small><b>${esc(b)}${d?` <em class="${d.className=='dn'?'neg':'pos'}">${esc(d.textContent)}</em>`:''}</b>${sv?`<span class="tvmsv">${sv.outerHTML}</span>`:''}</span></button>`});
- const net=$('tvnet')&&$('tvnet').childElementCount?{outerHTML:$('tvnet').outerHTML.replace('id="tvnet"','class="tvmnetsvg"')}:null;let best='';try{const sk=TV.sk;const ok=TVK.filter(k=>sk&&sk[k]&&sk[k].v!=null);if(ok.length){const b=ok.sort((a,c)=>sk[c].v-sk[a].v)[0];best=(de?'stärkste: ':'best: ')+sk[b].l+' '+Math.round(sk[b].v*10)+' %'}}catch(e){}
+ const net=$('tvnet')&&$('tvnet').childElementCount?{outerHTML:$('tvnet').outerHTML.replace('id="tvnet"','class="tvmnetsvg"')}:null;let best='';try{const sk=TV.sk;const ok=TVK.filter(k=>sk&&sk[k]&&sk[k].v!=null);if(ok.length){const b=ok.sort((a,c)=>sk[c].v-sk[a].v)[0];best=(de?'stärkste: ':'best: ')+sk[b].l+' '+Math.round(sk[b].v*10)+' %'}}catch(e){stErr(e)}
  v+=`<button class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`;
  h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
  g.innerHTML=h;
@@ -947,9 +947,9 @@ function cpOpen(key){const D=cpData(key);if(!D)return;const de=HJ_DE();
  w.querySelectorAll('[data-cpa]').forEach(b=>b.onclick=()=>{const k=b.dataset.cpa;
   if(k=='quote'){$('cpedit').classList.toggle('hide');const i=$('cpq');i&&i.focus();return}
   if(k=='ach'){close();hjAchOpen();return}
-  if(k=='coach'){close();CO.id=key;CO.on=true;ls.set('ot-coach',key);ls.set('ot-coach-on','1');try{if(window.__SERVER&&typeof api=='function')api('/api/ui',{method:'PUT',body:JSON.stringify({coach:key,coachOn:'1'})}).catch(()=>{})}catch(e){}try{tvCoSel()}catch(e){}hjToast((de?'Dein Trainer: ':'Your coach: ')+D.n);return}
-  if(k=='play'){close();try{closePicker()}catch(e){}try{ls.set('ot-spsave','')}catch(e){}goTab('spielen');SP.c=D.id;ls.set('ot-char',D.id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'});return}
-  if(k=='prep'){close();try{closePicker()}catch(e){}goTab('ueben');openPrep(D.id);window.scrollTo({top:0,behavior:'smooth'});return}});
+  if(k=='coach'){close();CO.id=key;CO.on=true;ls.set('ot-coach',key);ls.set('ot-coach-on','1');try{if(window.__SERVER&&typeof api=='function')api('/api/ui',{method:'PUT',body:JSON.stringify({coach:key,coachOn:'1'})}).catch(()=>{})}catch(e){stErr(e)}try{tvCoSel()}catch(e){stErr(e)}hjToast((de?'Dein Trainer: ':'Your coach: ')+D.n);return}
+  if(k=='play'){close();try{closePicker()}catch(e){stErr(e)}try{ls.set('ot-spsave','')}catch(e){stErr(e)}goTab('spielen');SP.c=D.id;ls.set('ot-char',D.id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'});return}
+  if(k=='prep'){close();try{closePicker()}catch(e){stErr(e)}goTab('ueben');openPrep(D.id);window.scrollTo({top:0,behavior:'smooth'});return}});
  const sv=$('cpqs');if(sv)sv.onclick=()=>{HJ.s.q=String($('cpq').value||'').trim().slice(0,80);hjSave();cpOpen('held')}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cp]');if(!t||t.closest('#cpw,.fxsc,#hjtoast'))return;e.preventDefault();e.stopPropagation();cpOpen(t.dataset.cp)},true);
 {const st=document.createElement('style');st.textContent=`[data-cp]{cursor:pointer}

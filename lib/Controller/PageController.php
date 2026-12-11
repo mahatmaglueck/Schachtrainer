@@ -74,7 +74,11 @@ class PageController extends Controller {
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 		]);
-		$html = str_replace(['__NONCE__', '__NCCFG__'], [$nonce, $cfg], $html);
+		$html = str_replace(
+			['__NONCE__', '__NCCFG__', '__STJS__', '__STCSS__'],
+			[$nonce, $cfg, $this->urls->linkTo(Application::APP_ID, 'js/st-app.js'), $this->urls->linkTo(Application::APP_ID, 'css/st-frame.css')],
+			$html
+		);
 
 		$csp = new EmptyContentSecurityPolicy();
 		$csp->useJsNonce($nonce);
