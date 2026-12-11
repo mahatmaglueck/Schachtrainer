@@ -318,7 +318,7 @@ function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
 const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
+function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?'Fehlerfrei durch!':'Geschafft!'})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
@@ -924,14 +924,14 @@ function tacTap(n){
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
   Promise.all([evalPos(a.fen(),300),evalPos(b.fen(),300)]).then(([ea,eb])=>{TC.busy=false;if(mode!='tactic'||!TC.p||!TC.p.own)return;
    if(ea&&eb&&ea.src!='keine'&&pov(eb,me)-pov(ea,me)<.08){mvUci(TC.g,r.u);TC.step=TC.sol.length;TC.alt=true;tacDone(true);return}
-   TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw()});return}
- TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();
+   TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw();coFly('nachdenklich',r.u.slice(2,4),{text:`${de(r.mv.san)} ist es nicht – nochmal?`})});return}
+ TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:`${de(r.mv.san)} ist es nicht – nochmal?`});
 }
 async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{text:ok?'Gefunden!':'Schau, so wär’s gegangen.'});return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
- if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{text:ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Schau dir die Lösung an.'});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){if(TC.state!='try')return;const want=TC.sol[TC.step];
  if(!TC.hinted){TC.hinted=true;hintSq=want.slice(0,2);TC.msg='Tipp: Diese Figur zieht.';draw();return}
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
@@ -1133,7 +1133,7 @@ function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{const t=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
  extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
-function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(e.goal=='mate'||e.goal=='promote',e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
@@ -1465,16 +1465,16 @@ const COF_ME={erna:{stolz:['Schön, Kind!'],begeistert:['Wunderbar, mein Schatz!
  theo:{stolz:['Saubere Sache!'],begeistert:['Wow – Lehrbuch!'],nachdenklich:['Moment mal …'],besorgt:['Autsch!']}};
 const COF={el:null,t:0};
 function cofCancel(){clearTimeout(COF.t);clearTimeout(COF.t2);if(COF.el){COF.el.remove();COF.el=null}}
-function coFly(mood,sq){
+function coFly(mood,sq,o){o=o||{};
  try{const lv=typeof fxLevel=='function'?fxLevel():'voll';if(lv=='aus'||!sq)return;cofCancel();
   const c=coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return;
   const tc=String((typeof CK!='undefined'&&CK.tc)||'off'),blitz=tc!='off'&&parseInt(tc)<5,quiet=mood=='stolz'||blitz;
-  const pool=(COF_ME[id]&&COF_ME[id][mood])||COF_TX[mood]||[''],tx=quiet?'':pool[Math.floor(Math.random()*pool.length)];
+  const pool=(COF_ME[id]&&COF_ME[id][mood])||COF_TX[mood]||[''],tx=o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8;
   const left=x>4,top=y<1.6;// neben das Feld zur Brettmitte hin, damit die gezogene Figur sichtbar bleibt
   const ox=Math.max(.45,Math.min(7.55,x+(left?-.95:.95))),oy=Math.max(.45,Math.min(7.55,y+(top?.85:-.75)));
   const cx=br.left-hr.left+ox*u,cy=br.top-hr.top+oy*u;
-  const el=document.createElement('div');el.className='cofly'+(left?' l':'')+(top?' t':'')+(lv=='dezent'||REDUCED?' still':'');
+  const el=document.createElement('div');el.className='cofly'+(ox>4?' l':'')+(top?' t':'')+(lv=='dezent'||REDUCED?' still':'');
   el.innerHTML=`<span class="cofav"></span>${tx?`<span class="cofbub">${esc(tx)}</span>`:''}`;
   el.style.left=cx+'px';el.style.top=cy+'px';
   const av=el.querySelector('.cofav'),base=`${HJ_IMG}p-${id}`,im=new Image();av.style.backgroundImage=`url(${base}.jpg)`;
@@ -1484,7 +1484,7 @@ function coFly(mood,sq){
   if(src&&src.offsetParent&&!el.classList.contains('still')){const r=src.getBoundingClientRect();dx=r.left+r.width/2-(hr.left+cx);dy=r.top+r.height/2-(hr.top+cy)}
   el.style.setProperty('--dx',dx+'px');el.style.setProperty('--dy',dy+'px');
   host.appendChild(el);COF.el=el;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
-  COF.t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');COF.t2=setTimeout(()=>{if(COF.el===el)cofCancel()},420)},quiet?1100:1700);
+  COF.t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');COF.t2=setTimeout(()=>{if(COF.el===el)cofCancel()},420)},o.ms||(tx?Math.max(1700,700+tx.length*45):1100));
  }catch(e){stErr(e,'Trainer am Feld')}}
 /* Trainer hält die Partie an (Fehler mit Zurücknehmen-Angebot): Die Frage erscheint direkt auf dem Brett und bleibt,
    bis man antwortet. Tippt man trotzdem aufs Brett, wackelt sie kurz. */
@@ -1505,6 +1505,8 @@ function coAsk(mood,sq,text,btns){
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));return true;
  }catch(e){stErr(e,'Trainer-Frage');return false}}
 function coAskNudge(){const p=COF.el&&COF.el.querySelector('.cofpan');if(!p)return false;p.classList.remove('nudge');void p.offsetWidth;p.classList.add('nudge');return true}
+/* Lernen: Trainer reagiert am Feld (Eröffnung selbst ziehen, Taktik, Endspiele) */
+function lastTo(g){try{const h=g.history({verbose:true});return h.length?h[h.length-1].to:null}catch(e){return null}}
 async function coReview(fb,r){
  const c=coach(),gen=CO.gen,g0=game;CO.busy=true;coSay(`${c.n} schaut hin …`,'think');coUi();
  const a=await(CO.pre&&CO.pre.fen==fb?CO.pre.p:evalPos(fb,400)),b=await evalPos(game.fen(),400);
@@ -1849,7 +1851,7 @@ function tap(n,B){
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
  if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
- else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw()}
+ else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:'Nicht die Hauptvariante – nochmal!'})}
 }
 
 /* ---------- PGN ---------- */

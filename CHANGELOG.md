@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.2
+- **Lernen:** Der Trainer meldet sich jetzt auch hier direkt am Feld
+  - Eröffnung „Selbst ziehen“: falscher Zug → „Nicht die Hauptvariante – nochmal!“; am Ende „Fehlerfrei durch!“ bzw. „Geschafft!“
+  - Taktik und eigene Fehler: „Sf3 ist es nicht – nochmal?“; gelöst → begeistert, mit Hilfe → stolz, Lösung gezeigt → besorgt
+  - Endspiele: geschafft → begeistert, nicht geschafft → besorgt
+- Blase öffnet sich immer zur Brettmitte, ragt nicht mehr über den Rand
+
 ## 1.10.1
 - Hält der Trainer die Partie an (Fehler mit Angebot zum Zurücknehmen), erscheint die Frage jetzt **direkt auf dem Brett**
   und bleibt stehen, bis du antwortest: Gesicht, Satz, „Besserer Zug?“, „↶ Zurück“, „Weiter ›“. Das Brett wird leicht abgedunkelt.
