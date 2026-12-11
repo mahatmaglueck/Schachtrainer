@@ -32,7 +32,7 @@ const de=s=>s.replace(/[NBRQK]/g,c=>PL[c]);
 /* Übersetzung der übrigen deutschen Texte: Wörterbuch l10n/ui.csv (deutscher Text → Sprache), per Datei ui-<lang>.json nachgeladen.
    Wirkt nur auf das, was im Dokument steht (Textknoten, title/placeholder/aria-label) – die Programmlogik bleibt unberührt. */
 const TRX={ex:new Map(),raw:new Map(),pats:[],on:false};
-(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=cc56655d1b',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
+(function(){if(LANG=='de')return;let d=null;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'ui-'+LANG+'.js?v=ca6ee4be57',false);x.send();if(x.status==200)d=JSON.parse(x.responseText)}catch(e){stErr(e,'ui-'+LANG)}
  if(!d)return;const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const k in d){const v=d[k];if(!v)continue;TRX.raw.set(k,v);if(!/\{\w+\}/.test(k)){TRX.ex.set(k,v);continue}
   const parts=k.split(/\{(\w+)\}/),names=[];let re='^';parts.forEach((p,i)=>{if(i%2){names.push(p);re+='([\\s\\S]*?)'}else re+=esc(p)});
@@ -2822,12 +2822,12 @@ function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:
 function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
 let hjSaveT=0;
-function hjSave(){try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){stErr(e)}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
+function hjSave(){try{stgCalc()}catch(e){}try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){stErr(e)}ls.set('ot-hero',JSON.stringify(HJ.s));if(window.__SERVER&&typeof api=='function'){clearTimeout(hjSaveT);hjSaveT=setTimeout(()=>api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)}).catch(()=>{}),700)}}
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
-  if(h&&typeof h=='object'&&sx(h)>sx(HJ.s)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s))}
+  if(h&&typeof h=='object'&&sx(h)>sx(HJ.s)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
   else if(h&&typeof h=='object'&&typeof h.prof=='boolean'&&h.prof!==HJ.s.prof){HJ.s.prof=h.prof;ls.set('ot-hero',JSON.stringify(HJ.s))}
   else if(sx(HJ.s)>(h?sx(h):-1))hjSave()}catch(e){stErr(e)}
 }
@@ -3845,6 +3845,77 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 .cpblk{margin:10px 0}.cph{font-size:12px;color:var(--mute);margin-bottom:6px}.cptags{display:flex;flex-wrap:wrap;gap:6px}.cptag{font-size:12.5px;padding:4px 10px;border-radius:10px;background:color-mix(in srgb,#4a8fd0 16%,transparent)}.cptag.ok{background:color-mix(in srgb,#2e9e74 18%,transparent)}.cptag.bad{background:color-mix(in srgb,#e05252 18%,transparent)}.cptag.hot{background:color-mix(in srgb,#e0803a 20%,transparent)}
 .cpach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cpach span{text-align:center;background:color-mix(in srgb,var(--mute) 10%,transparent);border-radius:12px;padding:8px 4px}.cpach i{display:block;font-style:normal;font-size:22px}.cpach small{font-size:11.5px;line-height:1.2;display:block}
 .cpedit{display:flex;gap:6px;margin:10px 0}.cpedit input{flex:1;min-width:0}.cpacts{display:flex;gap:8px;margin-top:14px}.cpacts .btn{flex:1}`;document.head.appendChild(st)}
+
+/* ================= Stufen: schrittweise Heranführung neuer Spieler =================
+   Nichts Gespieltes wird gesperrt – nur Zusatzbereiche erscheinen nach und nach, jeweils mit einer kurzen Szene.
+   Stufe steigt durch Partien oder Reise-Fortschritt; nach 5 Partien ohne Fortschritt gibt es die nächste Stufe trotzdem. */
+const STG=[null,
+ {m:'gustav',k:'dorf1',g:1,go:()=>{ls.set('ot-usub','game');goTab('ueben')},
+  t:['Lass uns ansehen, was eben passiert ist. Unter „Üben“ findest du jetzt deine Partien – mit Analyse und der Suche nach dem besseren Zug.','Let’s look at what just happened. Under “Practice” you now find your games – with analysis and the hunt for the better move.'],
+  f:[['🔍','Analyse deiner Partien','Analysis of your games'],['🎯','Finde den besseren Zug','Find the better move']],
+  l:['Kommt nach deiner ersten Partie – Gustav zeigt es dir.','Unlocks after your first game – Gustav will show you.']},
+ {m:'erna',k:'dorf4',g:3,go:()=>{ls.set('ot-lsub','taktik');goTab('lernen')},
+  t:['Du spielst fleißig, Kind. Jetzt kommen kleine Rätsel dazu – und ein Tagesziel, damit du dranbleibst.','You play diligently, child. Now come little puzzles – and a daily goal to keep you going.'],
+  f:[['🧩','Taktik-Aufgaben','Tactics puzzles'],['🔥','Tagesziel und Serie','Daily goal and streak']],
+  l:['Kommt nach drei Partien oder Kapitel 1 – Erna zeigt es dir.','Unlocks after three games or chapter 1 – Erna will show you.']},
+ {m:'ben',k:'bru1',go:()=>goTab('trainer'),
+  t:['Du willst über meine Brücke? Dann such dir einen Trainer aus – und sammle Erfolge, damit alle sehen, was du draufhast!','You want to cross my bridge? Then pick a coach – and collect achievements so everyone sees what you can do!'],
+  f:[['👵','Trainer-Auswahl','Choice of coach'],['🏅','Erfolge','Achievements']],
+  l:['Kommt in Kapitel 2 – Ben zeigt es dir.','Unlocks in chapter 2 – Ben will show you.']},
+ {m:'theo',k:'bru2',go:()=>{ls.set('ot-lsub','endspiel');goTab('lernen')},
+  t:['Partien entscheiden sich im Endspiel. Ab jetzt trainieren wir das – und jede Woche gibt es eine Mission für dich.','Games are decided in the endgame. From now on we train that – and every week there is a mission for you.'],
+  f:[['♟️','Endspiele','Endgames'],['🛡️','Wochenmission','Weekly mission']],
+  l:['Kommt mit Kapitel 3 – Theo zeigt es dir.','Unlocks with chapter 3 – Theo will show you.']},
+ {m:'fridolin',k:'gew2',go:()=>{try{$('zimp').click()}catch(e){stErr(e)}},
+  t:['Ihre eigenen Partien verraten am meisten. Importieren Sie sie – Ihr Schatten wartet schon.','Your own games reveal the most. Import them – your shadow is already waiting.'],
+  f:[['📥','Partien importieren (Lichess, Chess.com, PGN)','Import games (Lichess, Chess.com, PGN)'],['👤','Dein Schatten als Gegner','Your shadow as an opponent']],
+  l:['Kommt mit Kapitel 5 – Fridolin zeigt es dir.','Unlocks with chapter 5 – Fridolin will show you.']},
+ {m:'vera',k:'hoe2',go:()=>{ls.set('ot-usub','gegner');goTab('ueben')},
+  t:['Gute Vorbereitung ist der halbe Weg. Bereite dich auf echte Spieler vor – und schick Freunden Rätsel.','Good preparation is half the way. Prepare for real players – and send puzzles to friends.'],
+  f:[['🎯','Gegner-Vorbereitung und Spieler nachbauen','Opponent preparation and rebuilding players'],['✉️','Freunde und Rätsel verschicken','Friends and sending puzzles'],['🧩','Tagesrätsel','Daily puzzle']],
+  l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
+/* Welche Bedienelemente zu welcher Stufe gehören */
+const STG_EL={'#sw [data-v="ueben"]':1,'.usub [data-u="game"]':1,'.lsub [data-l="taktik"]':2,'.hhfoot>div:nth-child(2)':2,'#tvm-goal':2,
+ '#swtr':3,'#tvc-ach':3,'.lsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.usub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
+HJ_GATE.schatten='gew2';
+function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;
+ const old=!!(S.pro||Object.keys(S.done||{}).length||(S.xp||0)>0||(S.eloN||0)>0);
+ S.stg=old?6:0;S.stgG=S.eloN||0;S.stgQ=[];ls.set('ot-hero',JSON.stringify(S))}
+function stgCur(){const S=HJ.s;if(!S||S.stgV==null||S.stgAll)return 6;let r=0;try{r=hjRating()||0}catch(e){}return r>=1400?6:Math.max(0,Math.min(6,S.stg||0))}
+function stgCalc(){const S=HJ.s;if(!S||S.stgV==null||(S.stg||0)>=6)return;const g=S.eloN||0,s0=S.stg||0;let s=s0;
+ while(s<6){const n=STG[s+1];if((S.done||{})[n.k]||(n.g&&g>=n.g))s++;else break}
+ if(S.stgG==null)S.stgG=g;
+ if(s==s0&&g-S.stgG>=5)s++;
+ if(s>s0){S.stg=s;S.stgG=g;if(!S.stgAll){const q=S.stgQ||[];for(let i=s0+1;i<=s;i++)if(!q.includes(i))q.push(i);S.stgQ=q}setTimeout(()=>{stgApply();stgTick()},300)}}
+function stgMark(){for(const q in STG_EL)document.querySelectorAll(q).forEach(el=>{if(el.dataset.stg!=String(STG_EL[q]))el.dataset.stg=STG_EL[q]})}
+function stgApply(){stgMark();const s=stgCur();document.querySelectorAll('[data-stg]').forEach(el=>{const lk=+el.dataset.stg>s;if(el.classList.contains('stgl')!=lk)el.classList.toggle('stgl',lk)});
+ const z=$('zstgall');if(z)z.checked=!!HJ.s.stgAll}
+let stgT=0;
+function stgBusy(){try{if(document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return true;if(view=='spiel'&&game&&!game.game_over()&&game.history().length)return true}catch(e){}return false}
+function stgTick(){clearTimeout(stgT);const S=HJ.s,q=S&&S.stgQ;if(!q||!q.length)return;
+ if(S.stgAll||stgCur()>=6&&S.stg<6){S.stgQ=[];hjSave();return}
+ if(stgBusy()){stgT=setTimeout(stgTick,3000);return}
+ const i=q.shift();hjSave();stgShow(i)}
+function stgWho(id){const c=(typeof COACHES!='undefined'&&COACHES.find(x=>x.id==id))||CHARS.find(x=>x.id==id)||{n:id,e:'🙂'};return c}
+function stgShow(i){const st=STG[i];if(!st)return;const w=stgWho(st.m),de=HJ_DE();
+ const body=`<div class="cobub mini hjsay"><span class="coav"${hjAv(st.m)}>${esc(w.e||'')}</span><div class="cotx"><b>${esc(w.n)}</b><p>${esc(stT(st.t))}</p></div></div>
+ <ul class="stglist">${st.f.map(f=>`<li><span>${f[0]}</span> ${esc(stT([f[1],f[2]]))}</li>`).join('')}</ul>
+ <div class="cobtns"><button class="btn pri" id="stggo">${esc(stT(['Zeig’s mir','Show me']))}</button><button class="btn" id="stglater">${esc(stT(['Später','Later']))}</button></div>
+ ${i==1?`<p class="hint stgallp"><button class="btn sm" id="stgall">${esc(stT(['Ich kenne Schach schon – alles freischalten','I already know chess – unlock everything']))}</button></p>`:''}`;
+ const m=hjModal('stgw','✨ '+esc(stT(['Neu für dich','New for you'])),body);
+ const close=()=>{m.classList.add('hide');document.body.classList.remove('modal-on');stgT=setTimeout(stgTick,1500)};
+ m.querySelector('[data-x]').addEventListener('click',()=>{stgT=setTimeout(stgTick,1500)});
+ $('stglater').onclick=close;
+ $('stggo').onclick=()=>{close();try{zenOff()}catch(e){}try{st.go()}catch(e){stErr(e)}};
+ const a=$('stgall');if(a)a.onclick=()=>{HJ.s.stgAll=true;HJ.s.stgQ=[];hjSave();stgApply();close()}}
+/* Gesperrte Bereiche bleiben sichtbar; ein Tipp erklärt, wann sie kommen */
+window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.stgl[data-stg]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
+ const st=STG[+el.dataset.stg];if(st)hjToast('🔒 '+stT(st.l),'')},true);
+{let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{stgApply()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
+{const z=$('zstgall');if(z)z.onchange=()=>{HJ.s.stgAll=z.checked;if(z.checked)HJ.s.stgQ=[];hjSave();stgApply()}}
+{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:' 🔒';font-size:.75em}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:12px;background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:20px}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
+try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}

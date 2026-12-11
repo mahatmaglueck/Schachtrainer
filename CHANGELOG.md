@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.16.0
+- Sanfter Einstieg: Neue Spieler sehen zuerst nur Spielen, Eröffnungen und die Reise. Weitere Bereiche kommen Schritt für Schritt dazu – jeweils mit einer kurzen Szene der Reise-Figuren (Gustav, Erna, Ben, Theo, Fridolin, Vera).
+- Freigeschaltet wird durch Spielen oder Reise-Fortschritt, nie durch Warten; nach 5 Partien ohne Fortschritt kommt die nächste Stufe trotzdem.
+- Gesperrte Bereiche bleiben sichtbar (🔒) und verraten beim Antippen, wann sie kommen.
+- „Ich kenne Schach schon“ im ersten Hinweis, der Schalter „Alle Funktionen sofort anzeigen“ im Menü und ein Lichess/Chess.com-Rating ab 1400 schalten sofort alles frei. Bestehende Spieler behalten alles.
+- Dein Schatten erscheint ab Kapitel 5 (Fridolin).
+
 ## 1.15.0
 - Jetzt vollständig in 11 Sprachen: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch, Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Reise-Geschichte, Eröffnungs-Erklärungen, Trainer- und Gegnersprüche.
 - Figurenkürzel folgen der jeweiligen Landesnotation (z. B. Polnisch S/G/W/H, Russisch К/С/Л/Ф); PGN-Export bleibt international.
