@@ -2769,11 +2769,11 @@ function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
  $('hjngpn').onclick=()=>hjRender()}
 
 /* ---------- Duelle ---------- */
-function hjDuel(s,rev){
+function hjDuel(s,rev,again){
  const c=allOpp().find(x=>x.id==s.task.bot)||CHARS.find(x=>x.id==s.task.bot);if(!c)return;
  const prev=CK.tc;CK.tc=s.task.tc||'off';
  ngOpen({title:`${rev?HJT('rev'):HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
-  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
+  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
  CK.tc=prev;
 }
 function hjEnd(){
@@ -2783,9 +2783,10 @@ function hjEnd(){
  const s=hjStep(d.k);if(!s){hjSave();return}
  const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',need=s.task.need,nm=curChar().n;hjTick();HJ.lastEnd={s,won,draw};
  if(d.rev){HJ.s.rev[s.k]=Date.now();const xp=won?60:draw?30:15;HJ.s.xp+=xp;hjSave();hjToast(won?HJT('revwin'):draw?HJT('drawm'):HJT('lost'),xp);return}
- if(HJ.s.done[s.k]){hjSave();return}
+ if(HJ.s.done[s.k]&&!d.again){hjSave();return}
  let st=won?1+((CO.used||0)==0?1:0)+(coachOn()&&CO.stats&&CO.stats.blun==0?1:0):draw&&need=='face'?1:0;
  {const R=hjReq(s);if(R&&R.miss.length)st=Math.min(st,2)}
+ if(HJ.s.done[s.k]){const old=HJ.s.stars[s.k]||0,de=HJ_DE();if(st>old){HJ.s.stars[s.k]=st;HJ.s.xp+=20*(st-old);hjSave();hjToast((de?'Verbessert: ':'Improved: ')+'★'.repeat(st)+(de?' (vorher ':' (before ')+'★'.repeat(old)+')',20*(st-old))}else{HJ.s.xp+=10;hjSave();hjToast((de?'Diesmal ':'This time ')+(st?'★'.repeat(st):(de?'kein Stern':'no star'))+(de?' – dein Bestwert bleibt ':' – your best stays ')+'★'.repeat(old),10)}return}
  if(st>(HJ.s.stars[s.k]||0))HJ.s.stars[s.k]=st;
  const xp=won?100+20*st:draw?60:30;
  if(need=='play'||(need=='win'&&won)||need=='face'){
@@ -2869,7 +2870,8 @@ function hjRenderCh(el,c){
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
   if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=HL(s,'story').map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
-   if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`}
+   if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`;
+    if(s.task.type=='duel'&&s.task.need!='face'&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)<3){const de=HJ_DE();h+=`<div class="hjagain"><button class="btn" data-hjagain="${s.k}">↻ ${de?'Nochmal':'Again'}</button><small>${de?'3 Sterne: gewinnen · ohne den Trainer zu fragen · ohne Patzer (Trainer an). Dein Bestwert zählt.':'3 stars: win · without asking the coach · no blunders (coach on). Your best counts.'}</small></div>`}}
    if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='';
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};const R=hjReq(s);
      if(R){rq=R.miss.length?`<p class="hint hjreq">${esc(HJT('req',{m:m.n,l:R.miss.join(', ')}))}</p>`:R.unk==R.all?`<p class="hint">${esc(HJT('requnk'))}</p>`:`<p class="hint">✓ ${esc(HJT('reqok'))}</p>`}
@@ -2883,6 +2885,7 @@ function hjRenderCh(el,c){
  $('hjback').onclick=()=>{HJ.open=null;hjRender()};
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
+ el.querySelectorAll('[data-hjagain]').forEach(b=>b.onclick=e=>{e.stopPropagation();hjDuel(hjStep(b.dataset.hjagain),false,true)});
  el.querySelectorAll('[data-hjrd]').forEach(b=>b.onclick=()=>{const s=hjStep(b.dataset.hjrd);hjDone(s,10);if(s.task.go=='friends'){goTab('spielen');setTimeout(()=>{try{oTab('spiel','friends')}catch(e){stErr(e)}},200)}else hjRender()});
  el.querySelectorAll('[data-hjgo]').forEach(b=>b.onclick=()=>{const a=c.side?hjSideActive():hjActive();hjUseMentor(a);HJ.train=a&&a.k;hjGo(b.dataset.hjgo)});
 }

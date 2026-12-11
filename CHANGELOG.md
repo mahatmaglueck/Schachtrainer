@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.2
+- Reise: Knopf „↻ Nochmal“ am Ende jeder abgeschlossenen Duell-Szene mit weniger als 3 Sternen – Duell wiederholen,
+  der Bestwert zählt („Verbessert: ★★★ (vorher ★)“), die Geschichte läuft dabei nicht zurück
+
 ## 1.9.1
 - Reise, Kapitel 1 (Erna): Die Italienische Partie wird nur noch angeschaut – „Erklärt“ bis zum Ende durchklicken genügt,
   auswendig lernen muss man nichts. Später (Vera) wird selbst gezogen.
