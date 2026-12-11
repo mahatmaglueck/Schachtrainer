@@ -117,5 +117,6 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
 ## Lizenzen
 * Schachtrainer: **AGPL-3.0-or-later** (`LICENSE`)
 * Stockfish 19 – GPL-3.0 (`js/STOCKFISH-LICENSE.txt`), lc0 – GPL-3.0, Maia-Gewichte (CSSLab) – GPL-3.0,
-  chess.js – BSD-2-Clause (`src/vendor/chess.js.LICENSE`)
+  chess.js – BSD-2-Clause (`src/vendor/chess.js.LICENSE`),
+  chessground 9.2.1 (Brett von Lichess, https://github.com/lichess-org/chessground) – GPL-3.0-or-later (`src/vendor/chessground.js`, `src/vendor/chessground.css`)
 * Taktik-Aufgaben: Lichess-Puzzle-Datenbank (CC0)

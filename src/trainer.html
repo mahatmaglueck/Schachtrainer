@@ -523,6 +523,19 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
 .hjtoast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:min(560px,94vw);box-sizing:border-box;transform:translate(-50%,-160%);z-index:2147483000;display:flex;gap:8px;align-items:center;max-width:min(560px,94vw);background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px #0005;transition:transform .45s cubic-bezier(.2,1.2,.4,1);font-size:14px}
 .hjtoast.on{transform:translate(-50%,0)}.hjtoast span{flex:1}.hjtoast .btn{flex:0 0 auto}.hjtoast #hjtx{background:none;border:0;color:inherit}
 #sw button{padding:6px 8px;white-space:nowrap}
+</style><style>__CGCSS__
+/* Brett (chessground) – Farben und Markierungen wie bisher */
+.board.cgb{display:block;position:relative;overflow:visible}.board.cgb>.cg-wrap{width:100%;height:100%;touch-action:none}
+.cgb cg-board{background-color:var(--light);background-image:conic-gradient(var(--dark) 0 90deg,transparent 90deg 180deg,var(--dark) 180deg 270deg,transparent 270deg);background-size:25% 25%;border-radius:8px}
+.cgb cg-board square.last-move{background-color:#e9c46a66}.cgb cg-board square.selected{background-color:#2f7d4f66}
+.cgb cg-board square.move-dest{background:radial-gradient(#0000002e 22%,transparent 23%)}.cgb cg-board square.move-dest:hover{background:#2f7d4f40}
+.cgb cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,#0000002e 80%)}
+.cgb cg-board square.check{background:radial-gradient(ellipse at center,#ff0000 0%,#e70000 25%,rgba(169,0,0,0) 89%,rgba(158,0,0,0) 100%)}
+.cgb cg-board square.hint{box-shadow:inset 0 0 0 4px #3a7dd6}.cgb cg-board square.err{background-color:#b23b3b77}
+.cgb coords{font-size:clamp(9px,2.6cqw,12px);font-weight:600}.cgb coords.ranks{left:2px;top:1px;flex-direction:column-reverse}.cgb coords.ranks coord{transform:none;text-align:left;padding-left:1px}.cgb coords.files{bottom:0;left:0;text-transform:none}.cgb coords.files coord{text-align:right;padding-right:3px}
+.cgb coords coord{color:#0000008c!important;text-shadow:0 0 2px #fff8}
+.cgb piece{filter:drop-shadow(0 1px 1px #0003)}.cgb piece.ghost{opacity:.35}.cgb piece.dragging{z-index:12;cursor:grabbing}
+.cgbadges{position:absolute;inset:0;pointer-events:none;z-index:6}.cgbadges>span{position:absolute;width:12.5%;height:12.5%}.cgbadges .badge{position:absolute}
 </style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
 <div class="head" id="head">
@@ -762,6 +775,7 @@ body.zenon .zenmore{display:block;margin:10px auto 0;border:0;background:none;co
  <div class="ced-f"><button class="btn" id="ceddel">Zurücksetzen</button><span style="flex:1"></span><button class="btn" id="cedno">Abbrechen</button><button class="btn pri" id="cedok">Speichern</button></div>
 </div></div>
 </main>
+<script>__CGJS__</script>
 <script id="lib">__CHESSJS__</script>
 <script id="eng">__ENGINE__</script>
 <script>
@@ -888,20 +902,38 @@ function navUi(){const nv=$('nav');if(!nv)return;const show=!['idle'].includes(m
  if(show)nv.classList.remove('hide')}
 function curFen(){if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen().split(' ')[0];if(mode=='game')return gCur().split(' ')[0];return mode=='play'&&game?game.fen().split(' ')[0]:line.fen[ply]}
 function lastMove(){if(vwOk())return VW.k>0?VW.ucis[VW.k-1].slice(0,4):null;if(EXTM.includes(mode)){const h=extG().history({verbose:true});return h.length?h[h.length-1].from+h[h.length-1].to:null}if(mode=='game'){if(GV.sub=='drill'){const d=GV.drill;return d&&d.solved&&d.u?d.u:null}return GV.i>0?GV.uci[GV.i-1]:null}if(mode=='play'&&game){const h=game.history({verbose:true});return h.length?h[h.length-1].from+h[h.length-1].to:null}return ply>0?line.uci[ply-1]:null}
+
+/* ---------- Brett: chessground (die Brett-Bibliothek von Lichess) ---------- */
+function cgFull(fen,turn){fen=String(fen||'');return fen.includes(' ')?fen:fen+' '+(turn||'w')+' - - 0 1'}
+const CGI={k:null,v:null};function cgInfo(fen){if(CGI.k===fen)return CGI.v;CGI.k=fen;return CGI.v=cgInfo0(fen)}
+function cgInfo0(fen){const d=new Map();let check=false;try{const g=new Chess(fen);check=g.in_check();g.moves({verbose:true}).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)})}catch(e){}return{d,check}}
+function cgRun(el,k){setTimeout(()=>{const f=el.__cgTap;if(f)try{f(k)}catch(e){console.error(e)}cgSync(el)},0)}
+function cgSync(el){const cg=el.__cg;if(!cg||!el.__cgCfg)return;if(cg.state.draggable.current){el.__cgPend=1;return}if(el.__cgPend||cg.getFen()!==el.__cgFen){el.__cgPend=0;cg.set(el.__cgCfg)}}
+function cgRender(el,o){if(!el||typeof Chessground!='function')return;
+ let cg=el.__cg;
+ if(!cg||!el.contains(cg.__w)){el.innerHTML='';el.classList.add('cgb');const w=document.createElement('div');w.className='cg-wrap';el.appendChild(w);
+  cg=el.__cg=Chessground(w,{coordinates:true,animation:{enabled:!REDUCED,duration:200},highlight:{lastMove:true,check:true},draggable:{enabled:true,showGhost:true,distance:4},premovable:{enabled:false},drawable:{enabled:false,visible:false},addPieceZIndex:false,
+   movable:{free:false,showDests:true,events:{after:(a,b)=>{if(el.__cgLast!==b)cgRun(el,b)}}},events:{select:k=>{el.__cgLast=k;cgRun(el,k)}}});
+  cg.__w=w;try{new ResizeObserver(()=>{try{cg.redrawAll()}catch(e){}}).observe(el)}catch(e){}
+  const fl=()=>setTimeout(()=>{if(el.__cgPend)cgSync(el)},0);['pointerup','touchend','mouseup'].forEach(t=>document.addEventListener(t,fl,true))}
+ const full=cgFull(o.fen,o.turn),place=full.split(' ')[0],I=cgInfo(full),turn=full.split(' ')[1]=='b'?'black':'white',prev=el.__cgFen;
+ const hl=new Map();Object.entries(o.marks||{}).forEach(([k,v])=>{if(v)hl.set(k,v)});
+ const last=o.last?(typeof o.last=='string'?[o.last.slice(0,2),o.last.slice(2,4)]:[o.last.from||o.last[0],o.last.to||o.last[1]]):undefined;
+ const can=!!o.onTap&&o.move!==false;
+ el.__cgCfg={fen:place,orientation:o.flip?'black':'white',turnColor:turn,check:I.check,lastMove:last,selected:o.sel||undefined,highlight:{custom:hl},movable:{color:can?turn:undefined,dests:can?I.d:new Map()}};
+ el.__cgTap=o.onTap||null;el.__cgB=parse(place);el.__cgFlip=!!o.flip;el.__cgFen=place;el.__cgLast=null;
+ if(cg.state.draggable.current)el.__cgPend=1;else cg.set(el.__cgCfg);
+ let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
+ if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}
+  bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span style="left:${x*12.5}%;top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
+ if(prev!==place&&el.__fxCb)try{el.__fxCb()}catch(e){}}
+function curFullFen(){try{if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){}return cgFull(curFen(),ply%2?'b':'w')}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 function draw(){
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){}
  const B=parse(curFen()),last=lastMove();let targets={};
- if(mode=='game'&&sel)new Chess(gCur()).moves({square:sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
- if(EXTM.includes(mode)&&sel)extG().moves({square:sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
- if(mode=='play'&&sel&&game)game.moves({square:sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
- let h='';
- for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){
-  const r=flip?rr:7-rr,f=flip?7-ff:ff,n=sqn(f,r),p=B[n],cls=['sq',(f+r)%2?'l':'d'];
-  if(last&&(last.slice(0,2)==n||last.slice(2,4)==n))cls.push('last');if(sel==n)cls.push('sel');if(hintSq==n)cls.push('hint');if(errSq==n)cls.push('err');if(targets[n])cls.push(targets[n]);
-  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
- }
- $('board').innerHTML=h;if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(line.san.length,Math.round((e.clientX-r.left)/r.width*line.san.length)));draw()}}$('board').querySelectorAll('.sq').forEach(s=>s.onclick=()=>tap(s.dataset.s,B));
+ const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';
+ cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(line.san.length,Math.round((e.clientX-r.left)/r.width*line.san.length)));draw()}}
  animate(B);
  ['bp','bn'].forEach(id=>$(id).disabled=mode!='learn'&&mode!='prep'&&!(mode=='game'&&GV.sub=='review'&&GV.loaded));if(mode=='prep'){$('bp').disabled=PR.mode!='explore'||!PR.g.history().length;$('bn').disabled=PR.mode!='explore'||!PR.redo.length}
  const n=line.san.length;
@@ -1790,11 +1822,8 @@ function zVarTap(n){if(!GV.loaded)return;if(!ZV)ZV={base:Z.i,g:new Chess(zVarSta
  g.move({from:ZV.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined});ZV.sel=null;zVarEval()}
 function renderVar(){
  const g=ZV.g,fen=g.fen(),B=parse(fen.split(' ')[0]),hv=g.history({verbose:true}),lm=hv.length?hv[hv.length-1]:null;let targets={};
- if(ZV.sel)g.moves({square:ZV.sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
- let h='';for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,nq=sqn(f,r),p=B[nq],cls=['sq',(f+r)%2?'l':'d'];
-  if(lm&&(lm.from==nq||lm.to==nq))cls.push('last');if(ZV.sel==nq)cls.push('sel');if(targets[nq])cls.push(targets[nq]);
-  h+=`<div class="${cls.join(' ')}" data-s="${nq}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`}
- const zb=$('zboard');zb.innerHTML=h;zb.querySelectorAll('.sq').forEach(s=>s.onclick=()=>zVarTap(s.dataset.s));try{zAnimate()}catch(e){}
+ cgRender($('zboard'),{fen,flip:Z.flip,last:lm,sel:ZV.sel,onTap:zVarTap});
+ 
  // Pfeil: bester Zug in der Stellung
  const e=ZV.ev,sv=$('zov');
  if(e&&e.best){const pt=s=>{const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(Z.flip?7-f:f)+.5,(Z.flip?r:7-r)+.5]},[x1,y1]=pt(e.best.slice(0,2)),[x2,y2]=pt(e.best.slice(2,4));
@@ -1841,7 +1870,7 @@ function zenOff2(){if(!ZEN.on)return;ZEN.on=false;document.body.classList.remove
 function zenMore(){if(!ZEN.host)return;const m=ZEN.host.querySelector(':scope>.zenmore');if(m)m.textContent=document.body.classList.contains('zenbtns')?T('zen.less'):T('zen.more')}
 function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_over()||PG.over))||(mode=='tactic'&&(TC.state=='solved'||TC.state=='show'))||(mode=='endg'&&EG.state&&/done|won|lost|end/.test(EG.state))||(mode=='match'&&MT.d&&MT.d.status!='active');
  if(fin&&!document.body.classList.contains('zenbtns')){document.body.classList.add('zenbtns');zenMore()}}
-(()=>{const sig=b=>[...b.querySelectorAll('.pc')].map(p=>p.parentNode.dataset.s+p.className).join('|');
+(()=>{const sig=b=>b.__cgFen||'';
  ['board','zboard'].forEach(id=>{const b=$(id);if(!b)return;b.addEventListener('click',()=>{if(ZEN.on||!zenAllowed())return;const s0=sig(b);[120,400,900].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)});
  /* Lernen: Züge werden mit der Zugleiste gezeigt – auch das ist „ein Zug auf dem Brett“ */
  {const n=$('nav');if(n)n.addEventListener('click',e=>{if(ZEN.on||!zenAllowed()||mode!='learn'||!e.target.closest('button'))return;const b=$('board'),s0=sig(b);[120,400].forEach(t=>setTimeout(()=>{if(!ZEN.on&&sig(b)!=s0)zenOn()},t))},true)}
@@ -2771,13 +2800,8 @@ function zSync(){
 function renderPlain(){
  if(!Z.open)return;
  const has=GV.loaded,n=has?GV.san.length:0,fen=has?GV.fens[Z.i]:START_FEN,B=parse(fen.split(' ')[0]),last=has&&Z.i>0?GV.uci[Z.i-1]:null;
- let h='';
- for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){
-  const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,nq=sqn(f,r),p=B[nq],cls=['sq',(f+r)%2?'l':'d'];
-  if(last&&(last.slice(0,2)==nq||last.slice(2,4)==nq))cls.push('last');
-  h+=`<div class="${cls.join(' ')}" data-s="${nq}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
- }
- $('zboard').innerHTML=h;$('zboard').querySelectorAll('.sq').forEach(s=>s.onclick=()=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(s.dataset.s)});$('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
+ cgRender($('zboard'),{fen,flip:Z.flip,last,onTap:n=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(n)}});
+ $('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
  num.textContent=has&&Z.i>0?GV.fens[Z.i-1].split(' ')[5]+(GV.fens[Z.i-1].split(' ')[1]=='w'?'.':'…'):'';
  if(!has){lb.textContent='Noch keine Partie geöffnet';tx.innerHTML='Tippe oben auf <b>⋯ → Partien importieren</b>, um Partien von Lichess oder Chess.com zu holen, eine PGN einzufügen oder eine Datei zu laden'+(window.__SERVER?' – oder wähle eine Partie aus deiner Liste.':'.')}
@@ -2800,16 +2824,9 @@ function renderZen(){
  if(Z.mode=='puzzle'){renderPuzzle();return}
  const fen=zFen(),B=parse(fen.split(' ')[0]),last=zLast();
  // Brett
- let targets={};if(Z.sel&&Z.st=='try')new Chess(fen).moves({square:Z.sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
- const badgeSq=(Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;
- let h='';
- for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){
-  const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,n=sqn(f,r),p=B[n],cls=['sq',(f+r)%2?'l':'d'];
-  if(last&&(last.slice(0,2)==n||last.slice(2,4)==n))cls.push('last');if(Z.sel==n)cls.push('sel');if(Z.hint==n)cls.push('hint');if(targets[n])cls.push(targets[n]);
-  const bd=n==badgeSq&&bk&&BADGE[bk]&&bk!='good'?`<span class="badge" style="background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`:'';
-  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${bd}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
- }
- const zb=$('zboard');zb.innerHTML=h;zb.querySelectorAll('.sq').forEach(s=>s.onclick=()=>zTap(s.dataset.s));
+ const badgeSq=(Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" style="background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
+ const mk={};if(Z.hint)mk[Z.hint]='hint';
+ cgRender($('zboard'),{fen,flip:Z.flip,last,sel:Z.sel,marks:mk,badges:bdg,onTap:zTap});const zb=$('zboard');
  zAnimate();
  // Pfeile
  let arrows=[];
@@ -2981,15 +2998,9 @@ function renderPuzzle(){
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
- let targets={};if(P.sel&&P.state=='try')new Chess(fen).moves({square:P.sel,verbose:true}).forEach(m=>targets[m.to]=m.captured?'cap':'dot');
- let h='';
- for(let rr=0;rr<8;rr++)for(let ff=0;ff<8;ff++){
-  const r=Z.flip?rr:7-rr,f=Z.flip?7-ff:ff,n=sqn(f,r),p=B[n],cls=['sq',(f+r)%2?'l':'d'];
-  if(!done&&P.last&&(P.last.slice(0,2)==n||P.last.slice(2,4)==n))cls.push('last');if(P.sel==n)cls.push('sel');if(P.hint==n)cls.push('hint');if(targets[n])cls.push(targets[n]);
-  const bd=(P.state=='solved'||P.state=='failed')&&P.last&&n==P.last.slice(2,4)?`<span class="badge" style="background:${P.state=='solved'?'#2f7d4f':'#c0392b'}">${P.state=='solved'?'✓':'✗'}</span>`:'';
-  h+=`<div class="${cls.join(' ')}" data-s="${n}">${p?`<span class="pc ${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</span>`:''}${bd}${ff==0?`<span class="co r">${r+1}</span>`:''}${rr==7?`<span class="co f">${'abcdefgh'[f]}</span>`:''}</div>`;
- }
- const zb=$('zboard');zb.innerHTML=h;zb.querySelectorAll('.sq').forEach(s=>s.onclick=()=>pTap(s.dataset.s));$('zov').innerHTML='';
+ const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" style="background:${P.state=='solved'?'#2f7d4f':'#c0392b'}">${P.state=='solved'?'✓':'✗'}</span>`;
+ const mk={};if(P.hint)mk[P.hint]='hint';
+ cgRender($('zboard'),{fen,flip:Z.flip,last:!done&&P.last?P.last:null,sel:P.sel,marks:mk,badges:bdg,onTap:pTap});const zb=$('zboard');$('zov').innerHTML='';
  if(P.anim&&!REDUCED){const u=P.anim;P.anim=null;const size=zb.clientWidth/8,col=s=>{const f=s.charCodeAt(0)-97;return Z.flip?7-f:f},row=s=>{const r=+s[1]-1;return Z.flip?r:7-r};const sq=zb.querySelector(`.sq[data-s="${u.slice(2,4)}"]`),pc=sq&&sq.querySelector('.pc');
   if(pc){sq.style.overflow='visible';sq.style.zIndex=5;pc.style.transition='none';pc.style.transform=`translate(${(col(u.slice(0,2))-col(u.slice(2,4)))*size}px,${(row(u.slice(0,2))-row(u.slice(2,4)))*size}px)`;void pc.offsetWidth;pc.style.transition='transform .28s cubic-bezier(.25,.8,.25,1)';pc.style.transform='translate(0,0)'}}
  else P.anim=null;

@@ -51,6 +51,7 @@ wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
 tpl, data = rd("trainer.html"), rd("openings.json")
 tpl = tpl.replace("__L10N__", L10N)
+tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))
 tpl = tpl.replace("/*__HERO__*/", rd("hero.js"))
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
@@ -68,7 +69,7 @@ n = n.replace("new Worker('stockfish-19-lite-single.js')", "new Worker(window.__
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
-assert n.count("__NONCE__") == 6 and "__NCCFG__" in n
+assert n.count("__NONCE__") == 7 and "__NCCFG__" in n
 wr("templates/frame.html", n)
 
 for f in ("stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "STOCKFISH-LICENSE.txt"):

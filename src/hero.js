@@ -658,9 +658,9 @@ function fxLevel(){let v=ls.get('ot-fx','voll');if(!['voll','dezent','aus'].incl
 .fxbu b{display:block;font-weight:600;font-size:12px;color:#854f0b;margin-bottom:2px}
 .fxmini{position:absolute;top:4%;right:4%;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #d4a017;background:#f4ead8 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:9cqw}
 `;document.head.appendChild(st)}
-function fxBoard(){for(const id of['zboard','board']){const b=$(id);if(b&&b.offsetParent&&b.offsetWidth>0&&b.querySelector('[data-s]'))return b}return null}
+function fxBoard(){for(const id of['zboard','board']){const b=$(id);if(b&&b.offsetParent&&b.offsetWidth>0&&b.__cg)return b}return null}
 function fxLayer(bd){const b=bd||fxBoard();if(!b||!b.offsetParent)return null;const p=b.parentElement;let l=p.querySelector(':scope>.fxl');if(!l){l=document.createElement('div');l.className='fxl';p.appendChild(l)}l.style.containerType='inline-size';return{b,l}}
-function fxRect(b,l,sq){const s=b.querySelector(`[data-s="${sq}"]`);if(!s)return null;const r=s.getBoundingClientRect(),o=l.getBoundingClientRect();return{x:r.left-o.left,y:r.top-o.top,w:r.width}}
+function fxRect(b,l,sq){if(!b||!b.__cg||!sq)return null;const r=b.getBoundingClientRect(),o=l.getBoundingClientRect(),w=r.width/8,f=sq.charCodeAt(0)-97,k=+sq[1]-1,fl=b.__cgFlip,x=fl?7-f:f,y=fl?k:7-k;return{x:r.left-o.left+x*w,y:r.top-o.top+y*w,w}}
 function fxEl(l,css,cls){const e=document.createElement('div');e.className=cls||'fxp';Object.assign(e.style,css);l.appendChild(e);return e}
 function fxGhost(l,R,col,t){const g=fxEl(l,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.w+'px'});g.innerHTML=`<span class="pc ${col} p${t}"></span>`;return g}
 const fxA=(e,k,o)=>{let a=null;try{a=e.animate(k,Object.assign({fill:'forwards'},o))}catch(x){}if(o&&o.rm){const rm=()=>{try{e.remove()}catch(x){}};if(a)a.onfinish=rm;setTimeout(rm,(o.duration||600)+(o.delay||0)+120)}return a};
@@ -703,20 +703,20 @@ function fxScene(kind,txt){
  },kind=='start'?120:350)}
 
 /* Jedes Brett beobachten: erkennt einen einzelnen Schlagzug aus dem Vorher/Nachher der Felder (Lernen, Üben, Aufgaben, Analyse, Spiel) */
-function fxSnap(b){const m={};b.querySelectorAll('[data-s]').forEach(q=>{const p=q.querySelector('.pc');if(p){const c=p.classList.contains('w')?'w':'b',t=([...p.classList].find(x=>/^p[pnbrqk]$/.test(x))||'').slice(1);if(t)m[q.dataset.s]=c+t}});return m}
+function fxSnap(b){const m={},B=(b&&b.__cgB)||{};for(const k in B){const p=B[k];m[k]=(p==p.toUpperCase()?'w':'b')+p.toLowerCase()}return m}
 function fxDiff(a,b){if(!a)return null;const keys=new Set([...Object.keys(a),...Object.keys(b)]),emp=[],chg=[],fil=[];
  for(const k of keys){const x=a[k],y=b[k];if(x==y)continue;if(x&&!y)emp.push(k);else if(!x&&y)fil.push(k);else chg.push(k)}
  if(emp.length==1&&chg.length==1&&!fil.length){const f=emp[0],t=chg[0],m=a[f],v=a[t],n=b[t];if(m[0]!=v[0]&&n[0]==m[0]&&(n==m||m[1]=='p'))return{from:f,to:t,color:m[0],piece:m[1],captured:v[1],flags:''}}
  if(emp.length==2&&fil.length==1&&!chg.length){const t=fil[0],n=b[t];const f=emp.find(e=>a[e]==n),c=emp.find(e=>e!=f);if(f&&c&&n[1]=='p'&&a[c]==(n[0]=='w'?'b':'w')+'p')return{from:f,to:c,color:n[0],piece:'p',captured:'p',flags:'',ep:t}}
  return null}
 function fxWatch(b){if(!b||b.__fx)return;b.__fx=1;b.__fxs=fxSnap(b);b.__fen=fxFen();
- new MutationObserver(()=>{const nw=fxSnap(b),old=b.__fxs;if(JSON.stringify(nw)==JSON.stringify(old))return;const d=fxDiff(old,nw);b.__fxs=nw;
+ b.__fxCb=(()=>{const nw=fxSnap(b),old=b.__fxs;if(JSON.stringify(nw)==JSON.stringify(old))return;const d=fxDiff(old,nw);b.__fxs=nw;
   const prevFen=b.__fen;b.__fen=fxFen();if(!b.offsetParent)return;
   try{if(!(view=='spiel'&&mode=='play')||game.turn()!=side)fxFinish(b)}catch(e){}
   if(!d){b.__lastCap=null;return}
   let by='me';try{if(view=='spiel'&&mode=='play'&&d.color!=side)by='bot'}catch(e){}
   d.konter=!!(b.__lastCap&&b.__lastCap==d.to);b.__lastCap=d.to;
-  fxClassify(d,prevFen,b.__fen).then(q=>{if(b.__fxs!==nw)return;try{fxCap(d,by,b,q)}catch(e){}})}).observe(b,{childList:true});}
+  const run=()=>fxClassify(d,prevFen,b.__fen).then(q=>{if(b.__fxs!==nw)return;try{fxCap(d,by,b,q)}catch(e){}});setTimeout(run,REDUCED?0:210)});}
 ['board','zboard'].forEach(id=>{try{fxWatch($(id))}catch(e){}});
 
 function hjSpark2(h,best){const v=h.map(x=>x.r),W=300,H=72,top=12,bot=4,mx=Math.max(best,...v),mn=Math.min(...v),sp=(mx-mn)||1,de=HJ_DE();
@@ -797,7 +797,7 @@ function fxSig(l,b,a,cx,cy,w,full){const B=fxBoardRect(b,l);
  if(a=='q'){for(let i=0;i<8;i++){const h=full?B.w*.7:w*1.4,r=fxEl(l,{left:cx-1.5+'px',top:cy-h+'px',width:'3px',height:h+'px',background:'#efa027',transformOrigin:'50% 100%'});
   fxA(r,[{opacity:0,transform:`rotate(${i*45}deg) scaleY(.1)`},{opacity:.9,transform:`rotate(${i*45}deg) scaleY(1)`,offset:.4},{opacity:0,transform:`rotate(${i*45}deg) scaleY(1)`}],{duration:full?900:500,rm:1})}}
  if(a=='k'){const rg=fxEl(l,{left:cx-w*.55+'px',top:cy-w*.55+'px',width:w*1.1+'px',height:w*1.1+'px',borderRadius:'50%',border:'3px solid #ba7517'});fxA(rg,[{transform:'scale(.4)',opacity:1},{transform:`scale(${full?8:2})`,opacity:0}],{duration:full?900:500,rm:1});
-  if(full){const me=b.querySelectorAll(`.pc.${(fxBoardSide(b))}`);me.forEach((p,i)=>{try{p.animate([{transform:'none'},{transform:'translateY(6%) scaleY(.86)',offset:.4},{transform:'none'}],{duration:700,delay:250+i*25})}catch(x){}})}}
+  if(full){const me=b.querySelectorAll(`piece.${fxBoardSide(b)=='w'?'white':'black'}`);me.forEach((p,i)=>{try{p.animate([{scale:'1'},{scale:'1 .86',offset:.4},{scale:'1'}],{duration:700,delay:250+i*25})}catch(x){}})}}
  if(a=='p'){if(full){const row=Math.round((cy-B.y)/w-.5);for(let x=0;x<8;x++){const gx=B.x+x*w;if(Math.abs(gx+w/2-cx)<w/2)continue;const g=fxEl(l,{left:gx+'px',top:B.y+row*w+'px',width:w+'px',height:w+'px'});g.innerHTML=`<span class="pc w pp" style="opacity:.75;filter:brightness(1.6)"></span>`;
    fxA(g,[{transform:`translateY(${w*.5}px)`,opacity:0},{transform:'translateY(0)',opacity:1,offset:.4},{transform:`translateY(${-w*.3}px)`,opacity:0}],{duration:900,delay:Math.abs(gx-cx)/w*60,rm:1})}}
   else{const p=fxEl(l,{left:cx-w*.4+'px',top:cy-w*.4+'px',width:w*.8+'px',height:w*.8+'px',borderRadius:'50%',border:'2px solid #d3d1c7'});fxA(p,[{transform:'scale(.3)',opacity:1},{transform:'scale(1.3)',opacity:0}],{duration:400,rm:1})}}}

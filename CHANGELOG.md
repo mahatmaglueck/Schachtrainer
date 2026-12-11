@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+- Neues Brett: chessground (die Brett-Bibliothek von Lichess) auf allen Brettern – Figuren gleiten, Ziehen mit Finger oder Maus, Antippen wie bisher, Brett wird nicht mehr bei jedem Tipp neu aufgebaut
+- Effekte hängen direkt am Zug statt das Brett zu beobachten; Schlag-Effekt startet, wenn die Figur angekommen ist
+- Markierungen (Hinweis, Fehler, Abzeichen ✓ ✗ ?? !!) auf dem neuen Brett
+
 ## 1.5.0
 - Charakterseite: Ein Klick auf jedes Porträt (du, Trainer, Bots, nachgebaute und eigene Gegner, Nextcloud-Spieler in der Rangliste) öffnet ein einheitliches Profil-Popup mit Elo, Verlauf, Bilanz, Spielstil, Top-Errungenschaften und passenden Aktionen
 - Eigener Spruch für die Charakterseite
