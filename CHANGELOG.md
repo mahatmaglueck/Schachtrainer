@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.1
+- **Umwandlung mit dem Trainer:** Erreicht ein Bauer die letzte Reihe, kommt der Trainer zum Feld und hält dir die vier
+  Figuren als Bilder hin – seine Empfehlung leuchtet mit „Tipp“:
+  Dame (Standard) · Matt-Hinweis · Turm, wenn die Dame Patt wäre · Springer, wenn er mit Schach eine Gabel auf Dame/Turm gibt
+- Statt der Textknöpfe unter dem Brett; „Abbrechen“ nimmt die Auswahl zurück
+
 ## 1.11.0
 - **Reise: Prolog „Der Brief“** – kurzes Onboarding vor Kapitel 1 (6 Szenen, ~2 Minuten, jederzeit überspringbar):
   Brief mit Turm-Siegel · erster Zug e2–e4 auf einem kleinen Brett (Gustav reagiert) · Rundgang durch Reise, Lernen,

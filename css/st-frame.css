@@ -434,6 +434,13 @@ body.nozenb .ztopb{display:none}
 #olabel:has(.tdh){flex:1;min-width:0}.tdh{display:flex;gap:5px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .tdc{flex:0 0 auto;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:var(--surf2,var(--card));color:var(--mute)}.tdc.mis{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .hjcont{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:300;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:650;background:var(--acc);color:#fff;box-shadow:0 6px 24px #0004;cursor:pointer;white-space:nowrap;animation:hjbin .35s ease}.hjcont.hide{display:none}@keyframes hjbin{from{opacity:0;transform:translate(-50%,12px)}}
+.cofbt.cofpro{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cofpc{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:10px;background:#f1e6cf;cursor:pointer;padding:0}
+.cofpc .cofpw{position:absolute!important;inset:6%;width:auto!important;height:auto!important;display:block}.cofpc piece{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;background-size:cover;display:block;transform:none!important}
+.cofpc.tip{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 0 14px color-mix(in srgb,var(--acc) 60%,transparent);animation:cofglow 1.4s ease-in-out infinite}
+.cofpc small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px}
+@keyframes cofglow{50%{box-shadow:0 0 0 2px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 85%,transparent)}}
+.cofpx{grid-column:1/-1;margin-top:8px!important}
 .cofask{position:absolute;inset:0;z-index:45;pointer-events:none}
 .cofveil{position:absolute;background:#1b161266;border-radius:10px;opacity:0;transition:opacity .25s}
 .cofpan{position:absolute;display:flex;gap:10px;align-items:flex-start;pointer-events:auto;opacity:0;transform:translateY(10px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .25s}

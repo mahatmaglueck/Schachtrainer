@@ -440,6 +440,13 @@ body.nozenb .ztopb{display:none}
 #olabel:has(.tdh){flex:1;min-width:0}.tdh{display:flex;gap:5px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 .tdc{flex:0 0 auto;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;padding:3px 9px;border-radius:999px;background:var(--surf2,var(--card));color:var(--mute)}.tdc.mis{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .hjcont{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));z-index:300;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:650;background:var(--acc);color:#fff;box-shadow:0 6px 24px #0004;cursor:pointer;white-space:nowrap;animation:hjbin .35s ease}.hjcont.hide{display:none}@keyframes hjbin{from{opacity:0;transform:translate(-50%,12px)}}
+.cofbt.cofpro{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cofpc{position:relative;aspect-ratio:1;border:2px solid var(--line);border-radius:10px;background:#f1e6cf;cursor:pointer;padding:0}
+.cofpc .cofpw{position:absolute!important;inset:6%;width:auto!important;height:auto!important;display:block}.cofpc piece{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;background-size:cover;display:block;transform:none!important}
+.cofpc.tip{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc),0 0 14px color-mix(in srgb,var(--acc) 60%,transparent);animation:cofglow 1.4s ease-in-out infinite}
+.cofpc small{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px}
+@keyframes cofglow{50%{box-shadow:0 0 0 2px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 85%,transparent)}}
+.cofpx{grid-column:1/-1;margin-top:8px!important}
 .cofask{position:absolute;inset:0;z-index:45;pointer-events:none}
 .cofveil{position:absolute;background:#1b161266;border-radius:10px;opacity:0;transition:opacity .25s}
 .cofpan{position:absolute;display:flex;gap:10px;align-items:flex-start;pointer-events:auto;opacity:0;transform:translateY(10px) scale(.96);transition:transform .3s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
@@ -2183,8 +2190,29 @@ function playTap(n){
  if(legal.some(m=>m.promotion)){askPromo(sel,n);return}
  doHuman({from:sel,to:n});
 }
+/* Umwandlung: Der Trainer kommt zum Feld und hält dir die Figuren hin – seine Empfehlung leuchtet. */
+function promoPick(from,to){
+ const sc={};['q','r','b','n'].forEach(p=>{const t=new Chess(game.fen()),m=t.move({from,to,promotion:p});if(!m){sc[p]=-1e3;return}
+  let v={q:9,r:5,b:3.2,n:3}[p];if(t.in_checkmate())v=100;else if(t.in_stalemate()||t.in_draw())v=-100;
+  else if(p=='n'&&t.in_check()){const f=to.charCodeAt(0)-97,r=+to[1]-1,opp=t.turn();
+   const fork=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].some(([df,dr])=>{const ff=f+df,rr=r+dr;if(ff<0||ff>7||rr<0||rr>7)return false;const q=t.get(String.fromCharCode(97+ff)+(rr+1));return q&&q.color==opp&&'qr'.includes(q.type)});
+   if(fork)v=12}
+  sc[p]=v});
+ const best=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];return{best,sc}}
+function coPromo(from,to,cb){
+ try{const pk=promoPick(from,to),col=game.turn()=='w'?'white':'black',N={q:'queen',r:'rook',b:'bishop',n:'knight'},
+  NM={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'};
+  const why=pk.sc[pk.best]>=100?`${NM[pk.best]} – und es ist Matt!`:pk.best=='n'?'Ein Springer! Schach – und gleich eine Gabel.':pk.best=='r'?'Lieber ein Turm – die Dame wäre Patt!':'Nimm die Dame, Kind – die stärkste Figur.';
+  const say=coach().id=='irina'?why.replace(', Kind',''):why;
+  const ok=coAsk(pk.best=='q'?'stolz':'begeistert',to,say,[]);if(!ok)return false;
+  const bx=COF.el.querySelector('.cofbt');bx.classList.add('cofpro');
+  ['q','r','b','n'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='cofpc'+(p==pk.best?' tip':'');b.title=NM[p];
+   b.innerHTML=`<span class="cg-wrap cofpw"><piece class="${N[p]} ${col}"></piece></span>${p==pk.best?'<small>Tipp</small>':''}`;b.onclick=e=>{e.stopPropagation();cofCancel();cb(p)};bx.appendChild(b)});
+  const x=document.createElement('button');x.type='button';x.className='btn sm cofpx';x.textContent='Abbrechen';x.onclick=e=>{e.stopPropagation();cofCancel();cb('')};bx.appendChild(x);
+  return true}catch(e){stErr(e,'Umwandlung');return false}}
 function askPromo(from,to){
- pendingPromo={from,to};const el=$('promo');el.classList.remove('hide');
+ pendingPromo={from,to};
+ if(coPromo(from,to,p=>{const pp=pendingPromo;pendingPromo=null;if(!p||!pp){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})}))return;const el=$('promo');el.classList.remove('hide');
  el.innerHTML='<span class="hint">Umwandeln in:</span>'+[['q','Dame'],['r','Turm'],['b','Läufer'],['n','Springer']].map(([k,t])=>`<button class="btn" data-p="${k}">${t}</button>`).join('')+'<button class="btn" data-p="">Abbrechen</button>';
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;el.classList.add('hide');const pp=pendingPromo;pendingPromo=null;if(!p){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})});
 }

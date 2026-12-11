@@ -1365,8 +1365,29 @@ function playTap(n){
  if(legal.some(m=>m.promotion)){askPromo(sel,n);return}
  doHuman({from:sel,to:n});
 }
+/* Umwandlung: Der Trainer kommt zum Feld und hält dir die Figuren hin – seine Empfehlung leuchtet. */
+function promoPick(from,to){
+ const sc={};['q','r','b','n'].forEach(p=>{const t=new Chess(game.fen()),m=t.move({from,to,promotion:p});if(!m){sc[p]=-1e3;return}
+  let v={q:9,r:5,b:3.2,n:3}[p];if(t.in_checkmate())v=100;else if(t.in_stalemate()||t.in_draw())v=-100;
+  else if(p=='n'&&t.in_check()){const f=to.charCodeAt(0)-97,r=+to[1]-1,opp=t.turn();
+   const fork=[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]].some(([df,dr])=>{const ff=f+df,rr=r+dr;if(ff<0||ff>7||rr<0||rr>7)return false;const q=t.get(String.fromCharCode(97+ff)+(rr+1));return q&&q.color==opp&&'qr'.includes(q.type)});
+   if(fork)v=12}
+  sc[p]=v});
+ const best=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];return{best,sc}}
+function coPromo(from,to,cb){
+ try{const pk=promoPick(from,to),col=game.turn()=='w'?'white':'black',N={q:'queen',r:'rook',b:'bishop',n:'knight'},
+  NM={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'};
+  const why=pk.sc[pk.best]>=100?`${NM[pk.best]} – und es ist Matt!`:pk.best=='n'?'Ein Springer! Schach – und gleich eine Gabel.':pk.best=='r'?'Lieber ein Turm – die Dame wäre Patt!':'Nimm die Dame, Kind – die stärkste Figur.';
+  const say=coach().id=='irina'?why.replace(', Kind',''):why;
+  const ok=coAsk(pk.best=='q'?'stolz':'begeistert',to,say,[]);if(!ok)return false;
+  const bx=COF.el.querySelector('.cofbt');bx.classList.add('cofpro');
+  ['q','r','b','n'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='cofpc'+(p==pk.best?' tip':'');b.title=NM[p];
+   b.innerHTML=`<span class="cg-wrap cofpw"><piece class="${N[p]} ${col}"></piece></span>${p==pk.best?'<small>Tipp</small>':''}`;b.onclick=e=>{e.stopPropagation();cofCancel();cb(p)};bx.appendChild(b)});
+  const x=document.createElement('button');x.type='button';x.className='btn sm cofpx';x.textContent='Abbrechen';x.onclick=e=>{e.stopPropagation();cofCancel();cb('')};bx.appendChild(x);
+  return true}catch(e){stErr(e,'Umwandlung');return false}}
 function askPromo(from,to){
- pendingPromo={from,to};const el=$('promo');el.classList.remove('hide');
+ pendingPromo={from,to};
+ if(coPromo(from,to,p=>{const pp=pendingPromo;pendingPromo=null;if(!p||!pp){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})}))return;const el=$('promo');el.classList.remove('hide');
  el.innerHTML='<span class="hint">Umwandeln in:</span>'+[['q','Dame'],['r','Turm'],['b','Läufer'],['n','Springer']].map(([k,t])=>`<button class="btn" data-p="${k}">${t}</button>`).join('')+'<button class="btn" data-p="">Abbrechen</button>';
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;el.classList.add('hide');const pp=pendingPromo;pendingPromo=null;if(!p){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})});
 }
