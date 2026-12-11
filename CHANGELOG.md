@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.3
+- iPhone: Tippen auf dem Brett funktioniert wieder, nachdem der Zen-Modus angesprungen ist (Brett kannte seine neue Position nicht)
+
 ## 1.6.2
 - Zen-Modus startet wieder, sobald du auf dem Brett ziehst – auch mit dem Finger auf iPhone und iPad
 - Taktik: Nach einer gelösten Aufgabe steht direkt unter dem Brett „Nächste Aufgabe ›“ mit deiner Wertungsänderung statt der Zugleiste

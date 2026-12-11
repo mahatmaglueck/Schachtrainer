@@ -915,7 +915,7 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  if(!cg||!el.contains(cg.__w)){el.innerHTML='';el.classList.add('cgb');const w=document.createElement('div');w.className='cg-wrap';el.appendChild(w);
   cg=el.__cg=Chessground(w,{coordinates:true,animation:{enabled:!REDUCED,duration:200},highlight:{lastMove:true,check:true},draggable:{enabled:true,showGhost:true,distance:4},premovable:{enabled:false},drawable:{enabled:false,visible:false},addPieceZIndex:false,
    movable:{free:false,showDests:true,events:{after:(a,b)=>{if(el.__cgLast!==b)cgRun(el,b)}}},events:{select:k=>{el.__cgLast=k;cgRun(el,k)}}});
-  cg.__w=w;
+  cg.__w=w;const clr=()=>{try{cg.state.dom.bounds.clear()}catch(e){}};['touchstart','mousedown','pointerdown'].forEach(t=>el.addEventListener(t,clr,{capture:true,passive:true}));
   const fl=()=>setTimeout(()=>{if(el.__cgPend)cgSync(el)},0);['pointerup','touchend','mouseup'].forEach(t=>document.addEventListener(t,fl,true))}
  const full=cgFull(o.fen,o.turn),place=full.split(' ')[0],I=cgInfo(full),turn=full.split(' ')[1]=='b'?'black':'white',prev=el.__cgFen;
  const hl=new Map();Object.entries(o.marks||{}).forEach(([k,v])=>{if(v)hl.set(k,v)});
