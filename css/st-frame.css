@@ -427,6 +427,8 @@ body.zfocus .zk:not(.zkeep)>:not(.zk){opacity:0;pointer-events:none}
 .ztopb svg{width:17px;height:17px}body.zfocus .ztopb{background:var(--acc);color:#fff}
 body.nozenb .ztopb{display:none}
 @media(max-width:440px){.top #sw button{padding:6px 6px;font-size:13.5px}.top{gap:4px}#swtr{gap:4px}.top h1{flex:0 0 auto}}
+@media(max-width:370px){.top #sw button{padding:6px 4px;font-size:12.5px}.top{gap:3px}}
+@media(max-width:420px){.top:has(#zmenub:not(.hide)) h1,.top:has(#zmenub:not(.hide)) #swtr .tabtx{display:none}}
 .ck{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-left:6px;padding:2px 7px;border-radius:7px;background:var(--surf2)}.ck.run{color:var(--ink);background:color-mix(in srgb,var(--acc) 25%,var(--surf2))}.ck.low{color:var(--bad)}.tch{margin-left:4px}#colrow{flex-wrap:wrap}
 .tvpg{background:var(--surf);border-radius:12px;padding:10px 12px;margin-top:8px}.tvpgh{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mute)}.tvpgh span{flex:1}.tvpgh b{color:var(--ink);font-size:16px}.tvpgh small.up{color:var(--ok)}.tvpgh small.dn{color:var(--bad)}
 .tvpg svg{width:100%;height:64px;display:block;margin-top:4px}.tvpg .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.tvpg .ar{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.tvpg .pt{fill:var(--acc)}.tvpgx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
@@ -448,7 +450,7 @@ body.nozenb .ztopb{display:none}
 .cofask.in .cofveil{opacity:1}.cofask.in .cofpan{opacity:1;transform:none}
 .cofpan .cofav.emo{display:grid;place-items:center;font-size:30px}.cofpan .cofav{position:static;flex:0 0 58px;width:58px;height:58px;transform:none;opacity:1}
 .cofbx{flex:1;min-width:0;background:#fff;color:#2a2622;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0007}
-.cofbx b{font-size:12.5px;color:#8a5a1a}.cofbx p{margin:2px 0 8px;font-size:14.5px;line-height:1.3;font-weight:600}
+.cofbx b{font-size:12.5px;color:#8a5a1a}.cofbx p.long{font-size:13.5px;font-weight:500;line-height:1.4}.cofbx p{margin:2px 0 8px;font-size:14.5px;line-height:1.3;font-weight:600}
 .cofbt{display:flex;flex-wrap:wrap;gap:6px}.cofbt .btn{flex:1 1 0;white-space:nowrap;padding:9px 8px;font-size:14px;margin:0}.cofbt .btn.sm{flex-basis:100%;padding:5px 8px;font-size:12.5px}
 .cofpan.nudge{animation:cofnudge .45s}@keyframes cofnudge{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .cofly{position:absolute;z-index:40;width:0;height:0;pointer-events:none}

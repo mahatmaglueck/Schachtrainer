@@ -433,6 +433,8 @@ body.zfocus .zk:not(.zkeep)>:not(.zk){opacity:0;pointer-events:none}
 .ztopb svg{width:17px;height:17px}body.zfocus .ztopb{background:var(--acc);color:#fff}
 body.nozenb .ztopb{display:none}
 @media(max-width:440px){.top #sw button{padding:6px 6px;font-size:13.5px}.top{gap:4px}#swtr{gap:4px}.top h1{flex:0 0 auto}}
+@media(max-width:370px){.top #sw button{padding:6px 4px;font-size:12.5px}.top{gap:3px}}
+@media(max-width:420px){.top:has(#zmenub:not(.hide)) h1,.top:has(#zmenub:not(.hide)) #swtr .tabtx{display:none}}
 .ck{font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute);margin-left:6px;padding:2px 7px;border-radius:7px;background:var(--surf2)}.ck.run{color:var(--ink);background:color-mix(in srgb,var(--acc) 25%,var(--surf2))}.ck.low{color:var(--bad)}.tch{margin-left:4px}#colrow{flex-wrap:wrap}
 .tvpg{background:var(--surf);border-radius:12px;padding:10px 12px;margin-top:8px}.tvpgh{display:flex;gap:8px;align-items:baseline;font-size:13px;color:var(--mute)}.tvpgh span{flex:1}.tvpgh b{color:var(--ink);font-size:16px}.tvpgh small.up{color:var(--ok)}.tvpgh small.dn{color:var(--bad)}
 .tvpg svg{width:100%;height:64px;display:block;margin-top:4px}.tvpg .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.tvpg .ar{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.tvpg .pt{fill:var(--acc)}.tvpgx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute)}
@@ -454,7 +456,7 @@ body.nozenb .ztopb{display:none}
 .cofask.in .cofveil{opacity:1}.cofask.in .cofpan{opacity:1;transform:none}
 .cofpan .cofav.emo{display:grid;place-items:center;font-size:30px}.cofpan .cofav{position:static;flex:0 0 58px;width:58px;height:58px;transform:none;opacity:1}
 .cofbx{flex:1;min-width:0;background:#fff;color:#2a2622;border-radius:14px;padding:10px 12px;box-shadow:0 8px 28px #0007}
-.cofbx b{font-size:12.5px;color:#8a5a1a}.cofbx p{margin:2px 0 8px;font-size:14.5px;line-height:1.3;font-weight:600}
+.cofbx b{font-size:12.5px;color:#8a5a1a}.cofbx p.long{font-size:13.5px;font-weight:500;line-height:1.4}.cofbx p{margin:2px 0 8px;font-size:14.5px;line-height:1.3;font-weight:600}
 .cofbt{display:flex;flex-wrap:wrap;gap:6px}.cofbt .btn{flex:1 1 0;white-space:nowrap;padding:9px 8px;font-size:14px;margin:0}.cofbt .btn.sm{flex-basis:100%;padding:5px 8px;font-size:12.5px}
 .cofpan.nudge{animation:cofnudge .45s}@keyframes cofnudge{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
 .cofly{position:absolute;z-index:40;width:0;height:0;pointer-events:none}
@@ -1143,7 +1145,7 @@ function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
 const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?'Fehlerfrei durch!':'Geschafft!'})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
+function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft mit ${errs} Fehler${errs==1?'':'n'}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
@@ -1154,7 +1156,7 @@ function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||
 function afterMove(){setTimeout(spSave,0);
  const wasBook=book;book=book&&bookMatches();
  if(wasBook&&!book)msg('Hauptvariante verlassen – ab jetzt spielt der Computer frei.');
- if(game.game_over()){thinking=false;try{ls.set('ot-spsave','')}catch(e){stErr(e)}if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){stErr(e)}endMsg();if(view=='spiel')setTimeout(coEnd,0);return true}
+ if(game.game_over()){thinking=false;try{ls.set('ot-spsave','')}catch(e){stErr(e)}if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){stErr(e)}endMsg();if(view=='spiel')setTimeout(coEnd,0);if(view=='spiel'&&SP.c=='schatten')shDebrief();return true}
  return false;
 }
 function endMsg(){setTimeout(()=>{if(mode=='play'&&game&&game.game_over())$('msg').textContent+=' Tipp: „Analysieren“ zeigt deine Fehler in dieser Eröffnung.'},0);
@@ -1508,7 +1510,7 @@ function quizTap(n){
  const st=bookStats(PR.g,true),f=st.list.find(m=>m.u.slice(0,4)==r.u.slice(0,4)),top=st.list[0],san=de(r.mv.san);
  if(!q.counted){q.n++;q.counted=true}
  if(f&&(f.p>=.2||f===top)){q.ok+=q.hinted?0:1;q.state='ok';q.k='ok';hintSq=null;q.msg=`<b>${esc(san)}</b> spielt er in ${Math.round(f.p*100)} %${f!==top?` – noch häufiger: ${esc(de(uciSan(PR.g,top.u)))} (${Math.round(top.p*100)} %)`:''}.`;mvUci(PR.g,r.u);draw();setTimeout(()=>{if(PR.q===q){q.state='wait';quizStep()}},900);return}
- q.k='bad';q.msg=`${esc(san)} spielt er ${f?`nur in ${Math.round(f.p*100)} %`:'hier nie'}. Versuch es nochmal oder nimm einen Tipp.`;draw();
+ q.k='bad';q.msg=`${esc(san)} spielt er ${f?`nur in ${Math.round(f.p*100)} %`:'hier nie'}. Versuch es nochmal oder nimm einen Tipp.`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:f?L2('Spielt er selten – nochmal?','He rarely plays that – again?'):L2('Spielt er nie – nochmal?','He never plays that – again?')});
 }
 function quizA(){const q=PR.q;if(q.state!='try')return;const top=bookStats(PR.g,true).list[0];
  if(!q.hinted){q.hinted=true;q.k='hint';hintSq=top.u.slice(0,2);q.msg='Tipp: Diese Figur zieht er am häufigsten.';draw();return}
@@ -1538,13 +1540,13 @@ async function repTap(n){
  const ex=repExpected(),u4=r.u.slice(0,4),san=de(r.mv.san);
  const ok=t=>{q.ok+=q.hinted?0:1;q.state='ok';q.k='ok';hintSq=null;q.arrow=null;q.msg=t;mvUci(PR.g,r.u);draw();setTimeout(()=>{if(PR.q===q){q.state='wait';repStep()}},800)};
  if(ex.src=='rep'){if(ex.all.includes(u4))return ok(`✓ <b>${esc(san)}</b> – so steht es in deinem Repertoire (${esc(ex.name)}).`);
-  q.k='bad';q.msg=`In deinem Repertoire (${esc(ex.name)}) spielst du hier etwas anderes. Nochmal?`;draw();return}
+  q.k='bad';q.msg=`In deinem Repertoire (${esc(ex.name)}) spielst du hier etwas anderes. Nochmal?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2('Nicht dein Repertoire – nochmal?','Not your repertoire – again?')});return}
  if(ex.src=='theory'&&ex.all.includes(u4)){const l=ex.lines.find(x=>x.l.uci[PR.g.history().length].slice(0,4)==u4);return ok(`✓ <b>${esc(san)}</b> – Theorie (${esc(l?l.l.name:'Katalog')}).`)}
  q.busy=true;q.k='';q.msg='Ich prüfe deinen Zug …';draw();
  const t=new Chess(PR.g.fen());mvUci(t,r.u);const me=PR.g.turn(),a=await evalPos(PR.g.fen(),400),e=await evalPos(t.fen(),400);q.busy=false;
  if(!e||e.src=='keine'){q.msg='Konnte den Zug nicht prüfen – bitte nochmal.';draw();return}
  if(pov(a,me)-pov(e,me)<0.08)return ok(`✓ <b>${esc(san)}</b> – kein Katalogzug, aber laut Stockfish gut (${fmtEval(e)}).`);
- q.k='bad';q.msg=`${esc(san)} ist schwächer (${fmtEval(e)}). Nochmal oder Tipp?`;draw();
+ q.k='bad';q.msg=`${esc(san)} ist schwächer (${fmtEval(e)}). Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${san} ist schwächer – nochmal?`,`${r.mv.san} is weaker – again?`)});
 }
 async function repA(){const q=PR.q;if(q.state!='try')return;const ex=repExpected();let u=ex.u;
  if(!u){q.msg='Frage Stockfish …';draw();const a=await evalPos(PR.g.fen(),500);u=a&&a.best}
@@ -1562,12 +1564,12 @@ function drillCard(){const c=PR.c,d=PR.drill,x=d.list[d.i];let num='',lb,sd='',t
  extRow(d.state=='try'?(d.hinted?'Lösung':'Tipp'):'Nochmal',x&&d.i+1<d.list.length?'Weiter':'Fertig');$('prepa').disabled=!x}
 async function pdrillTap(n){
  const d=PR.drill,x=d.list[d.i];if(!x||d.state!='try'||d.busy)return;const r=extSel(n);if(!r)return;
- if(r.u.slice(0,4)==x.refute.slice(0,4)){d.state='ok';if(!d.hinted)gstatAdd('drill',true);PR.g=new Chess(x.fen);mvUci(PR.g,r.u);draw();return}
+ if(r.u.slice(0,4)==x.refute.slice(0,4)){d.state='ok';if(!d.hinted)gstatAdd('drill',true);PR.g=new Chess(x.fen);mvUci(PR.g,r.u);draw();coFly(d.hinted?'stolz':'begeistert',r.u.slice(2,4),{text:L2('Bestraft!','Punished!')});return}
  d.busy=true;d.msg='Prüfe deinen Zug …';draw();
  const me=PR.g.turn(),t=new Chess(x.fen);mvUci(t,r.u);const a=await evalPos(x.fen,400),e=await evalPos(t.fen(),400);d.busy=false;
  if(!e||e.src=='keine'){d.msg='Konnte den Zug nicht prüfen – bitte nochmal.';draw();return}
  if(pov(a,me)-pov(e,me)<0.08){d.state='ok';if(!d.hinted)gstatAdd('drill',true);d.msg=`Auch gut (${fmtEval(e)}).`;PR.g=t;draw();return}
- d.msg=`${de(r.mv.san)} reicht nicht (${fmtEval(e)}). Nochmal?`;draw();
+ d.msg=`${de(r.mv.san)} reicht nicht (${fmtEval(e)}). Nochmal?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} reicht nicht – nochmal?`,`${r.mv.san} isn't enough – again?`)});
 }
 function drillA(){const d=PR.drill,x=d.list[d.i];if(!x)return;if(d.state!='try'){pdLoad();return}
  if(!d.hinted){d.hinted=true;hintSq=x.refute.slice(0,2);d.msg='Tipp: Diese Figur zieht.';draw();return}
@@ -1749,14 +1751,14 @@ function tacTap(n){
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
   Promise.all([evalPos(a.fen(),300),evalPos(b.fen(),300)]).then(([ea,eb])=>{TC.busy=false;if(mode!='tactic'||!TC.p||!TC.p.own)return;
    if(ea&&eb&&ea.src!='keine'&&pov(eb,me)-pov(ea,me)<.08){mvUci(TC.g,r.u);TC.step=TC.sol.length;TC.alt=true;tacDone(true);return}
-   TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw();coFly('nachdenklich',r.u.slice(2,4),{text:`${de(r.mv.san)} ist es nicht – nochmal?`})});return}
- TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:`${de(r.mv.san)} ist es nicht – nochmal?`});
+   TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)})});return}
+ TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)});
 }
 async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{text:ok?'Gefunden!':'Schau, so wär’s gegangen.'});return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
- if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{text:ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Schau dir die Lösung an.'});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{text:ok?(TC.help||TC.hinted?L2('Gelöst – mit Hilfe.','Solved – with help.'):L2('Gelöst! Stark.','Solved! Strong.')):L2('Schau dir die Lösung an.','Have a look at the solution.')});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){if(TC.state!='try')return;const want=TC.sol[TC.step];
  if(!TC.hinted){TC.hinted=true;hintSq=want.slice(0,2);TC.msg='Tipp: Diese Figur zieht.';draw();return}
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
@@ -2119,29 +2121,48 @@ function shLoad(){if(SH.d&&Date.now()-SH.t<3e5)return Promise.resolve(SH.d);if(S
   return SH.d})();
  return SH.busy}
 function shadowMove(d,play){
+ if(game.history().length<=1||!SH.g)SH.g={book:0,trap:0,err:0};
  const fen=game.fen(),k=prepKey(game),ms=game.moves({verbose:true}),ply=game.history().length,PHN={o:'in der Eröffnung',m:'im Mittelspiel',e:'im Endspiel'};
  const after=m=>{const t=new Chess(fen);return mvUci(t,typeof m=='string'?m:m.from+m.to+(m.promotion||''))?t:null};
  // 1) Deine Eröffnungszüge – lieber dorthin, wo du mit der anderen Farbe schlecht stehst
  const b=d.book[k];
  if(b){const c=Object.entries(b).map(([u,n])=>{const t=after(u);if(!t)return null;const k2=prepKey(t),r=d.sc[k2];let w=n*(r&&r[0]>=2?1.6-r[1]/r[0]:1);if(d.traps.has(k2))w*=4;return[u,w]}).filter(Boolean);
-  if(c.length){const u=weighted(c);return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`),450)}}
+  if(c.length){const u=weighted(c);SH.g.book++;return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`),450)}}
  // 2) Fallen: Stellungen, in denen du schon danebenlagst
  const tr=ms.filter(m=>{const t=after(m);return t&&d.traps.has(prepKey(t))});
- if(tr.length&&Math.random()<.75)return setTimeout(()=>play(tr[0],'Schatten: steuert in eine Stellung, in der du schon einmal danebenlagst',ply>2&&!SP.said.trap?(SP.said.trap=1,'Diese Stellung kennst du doch.'):''),500);
+ if(tr.length&&Math.random()<.75&&++SH.g.trap)return setTimeout(()=>play(tr[0],'Schatten: steuert in eine Stellung, in der du schon einmal danebenlagst',ply>2&&!SP.said.trap?(SP.said.trap=1,'Diese Stellung kennst du doch.'):''),500);
  // 3) Fehler wie du, je Partiephase
  const pc=(fen.split(' ')[0].match(/[qrbnQRBN]/g)||[]).length,pk=ply<20?'o':pc<=6?'e':'m',P=d.ph[pk],N=P[3],ok=d.an&&N>=15;
  const br=ok?Math.min(.35,P[0]/N):.06,mr=ok?Math.min(.35,P[1]/N):.06,r=Math.random();
- if(r<br&&ms.length>1){const tot=Object.values(d.mot).reduce((a,x)=>a+x,0),hang=tot?d.mot.hang/tot:.5;let pool=ms,kind='Patzer';
+ if(r<br&&ms.length>1){SH.g.err++;const tot=Object.values(d.mot).reduce((a,x)=>a+x,0),hang=tot?d.mot.hang/tot:.5;let pool=ms,kind='Patzer';
   if(Math.random()<hang){const h=ms.filter(m=>m.piece!='p'&&m.piece!='k'&&!m.captured&&(()=>{const t=after(m);return t&&t.moves({verbose:true}).some(x=>x.to==m.to)})());if(h.length){pool=h;kind='lässt eine Figur hängen'}}
   const m=pool[Math.floor(Math.random()*pool.length)];
   return setTimeout(()=>play(m,`Schatten: ${kind} – wie du (${Math.round(br*100)} % deiner Züge ${PHN[pk]})`),500)}
- if(r<br+mr)return think(fen,120,mv=>play(mv,`Schatten: ungenau wie du (${Math.round(mr*100)} % ${PHN[pk]})`));
+ if(r<br+mr&&++SH.g.err)return think(fen,120,mv=>play(mv,`Schatten: ungenau wie du (${Math.round(mr*100)} % ${PHN[pk]})`));
  // 4) Sonst so stark wie du
  const elo=shElo();
  if(elo>=1800&&!GV.busy){const sk=Math.max(0,Math.min(20,Math.round((elo-1500)/45)));return sfMove(fen,sk,800).then(u=>{if(u)play(u,`Schatten: spielt auf deiner Stärke (≈ ${elo})`);else think(fen,800,mv=>play(mv,$('trace').textContent))})}
  think(fen,Math.min(1500,Math.max(150,(elo-400)/1.5)),mv=>play(mv,`Schatten: spielt auf deiner Stärke (≈ ${elo})`));
 }
 setTimeout(()=>{try{shLoad()}catch(e){stErr(e)}},4000);
+/* Nach der Partie gegen den Schatten: kurze Auswertung – wie oft hast du heute Figuren hängen lassen, wie passt das zu deinen Partien */
+function shHangCount(g,me){let n=0;const V={p:1,n:3,b:3,r:5,q:9,k:0},h=g.history({verbose:true}),t=new Chess();
+ h.forEach(m=>{t.move(m);if(m.color!=me||t.game_over())return;
+  const bad=t.moves({verbose:true}).some(x=>{if(!x.captured||V[x.captured]<3)return false;const u=new Chess(t.fen());u.move(x);const re=u.moves({verbose:true}).some(y=>y.to==x.to);return !re||V[x.captured]-V[x.piece]>=2});
+  if(bad)n++});return n}
+function shDebrief(){
+ try{if(view!='spiel'||SP.c!='schatten'||!game)return;const d=SH.d,G=SH.g||{book:0,trap:0,err:0},hang=shHangCount(game,side),de=LDE();
+  const tot=d?Object.values(d.mot).reduce((a,x)=>a+x,0):0,hp=tot?Math.round(d.mot.hang/tot*100):null;
+  const won=game.in_checkmate()&&game.turn()!=side;
+  const lines=[];
+  if(hang)lines.push(de?`Du hast heute ${hang}× eine Figur ungedeckt stehen lassen${hp!=null?` – in deinen Partien sind ${hp} % deiner Fehler genau das`:''}.`:`Today you left a piece hanging ${hang}×${hp!=null?` – in your games that is ${hp} % of your mistakes`:''}.`);
+  else lines.push(de?'Heute hast du keine Figur hängen lassen. Das kenne ich von dir gar nicht.':'You left no piece hanging today. That is not like you.');
+  if(G.book)lines.push(de?`${G.book} meiner Züge kamen direkt aus deinen eigenen Partien.`:`${G.book} of my moves came straight from your own games.`);
+  if(G.trap)lines.push(de?`${G.trap}× habe ich dich in eine Stellung gelockt, in der du schon mal danebenlagst.`:`${G.trap}× I lured you into a position where you once went wrong.`);
+  lines.push(won?(de?'Du hast dich selbst geschlagen. Merk dir, wie.':'You beat yourself. Remember how.'):(de?'Vor jedem Zug: Was steht ungedeckt – bei dir und bei mir?':'Before every move: what is undefended – yours and mine?'));
+  const last=(game.history({verbose:true}).slice(-1)[0]||{}).to||'e4';
+  setTimeout(()=>coAsk(won?'matt':'jubel',last,lines.join(' '),[{t:de?'Analysieren':'Analyse',f:()=>{try{$('playan').click()}catch(e){stErr(e)}}},{t:de?'Nochmal':'Again',pri:true,f:()=>{try{newBotGame(curChar())}catch(e){stErr(e)}}},{t:de?'Schließen':'Close',sm:true,f:()=>{}}],{id:'schatten',n:de?'Dein Schatten':'Your shadow',e:'👤'}),1800);
+ }catch(e){stErr(e,'Schatten-Auswertung')}}
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
  const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
@@ -2204,14 +2225,14 @@ const PROMO_OPP={lotte:'Waaas? Noch eine Dame? … Na, was nimmst du?',ben:'Na l
  schatten:'Ich weiß längst, was du nehmen wirst …'};
 function coPromo(from,to,cb){
  try{const opp=!coachOn()&&view=='spiel'?curChar():null,pk=promoPick(from,to),col=game.turn()=='w'?'white':'black',N={q:'queen',r:'rook',b:'bishop',n:'knight'},
-  NM={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'};
-  const why=pk.sc[pk.best]>=100?`${NM[pk.best]} – und es ist Matt!`:pk.best=='n'?'Ein Springer! Schach – und gleich eine Gabel.':pk.best=='r'?'Lieber ein Turm – die Dame wäre Patt!':'Nimm die Dame, Kind – die stärkste Figur.';
+  NM=LDE()?{q:'Dame',r:'Turm',b:'Läufer',n:'Springer'}:{q:'Queen',r:'Rook',b:'Bishop',n:'Knight'};
+  const why=LDE()?(pk.sc[pk.best]>=100?`${NM[pk.best]} – und es ist Matt!`:pk.best=='n'?'Ein Springer! Schach – und gleich eine Gabel.':pk.best=='r'?'Lieber ein Turm – die Dame wäre Patt!':'Nimm die Dame, Kind – die stärkste Figur.'):(pk.sc[pk.best]>=100?`${NM[pk.best]} – and it's mate!`:pk.best=='n'?'A knight! Check – and a fork.':pk.best=='r'?'Better a rook – a queen would be stalemate!':'Take the queen – the strongest piece.');
   const say=coach().id=='irina'?why.replace(', Kind',''):why;
-  const ok=opp?coAsk('schreck',to,PROMO_OPP[opp.id]||'Dein Bauer ist durch – was soll’s werden?',[],{id:opp.id,n:opp.n,e:opp.e}):coAsk(pk.best=='q'?'stolz':'begeistert',to,say,[]);if(!ok)return false;
+  const ok=opp?coAsk('schreck',to,LDE()?(PROMO_OPP[opp.id]||'Dein Bauer ist durch – was soll’s werden?'):'Your pawn made it – what will it be?',[],{id:opp.id,n:opp.n,e:opp.e}):coAsk(pk.best=='q'?'stolz':'begeistert',to,say,[]);if(!ok)return false;
   const bx=COF.el.querySelector('.cofbt');bx.classList.add('cofpro');
   ['q','r','b','n'].forEach(p=>{const b=document.createElement('button');b.type='button';b.className='cofpc'+(!opp&&p==pk.best?' tip':'');b.title=NM[p];
-   b.innerHTML=`<span class="cg-wrap cofpw"><piece class="${N[p]} ${col}"></piece></span>${!opp&&p==pk.best?'<small>Tipp</small>':''}`;b.onclick=e=>{e.stopPropagation();cofCancel();cb(p)};bx.appendChild(b)});
-  const x=document.createElement('button');x.type='button';x.className='btn sm cofpx';x.textContent='Abbrechen';x.onclick=e=>{e.stopPropagation();cofCancel();cb('')};bx.appendChild(x);
+   b.innerHTML=`<span class="cg-wrap cofpw"><piece class="${N[p]} ${col}"></piece></span>${!opp&&p==pk.best?`<small>${L2('Tipp','Tip')}</small>`:''}`;b.onclick=e=>{e.stopPropagation();cofCancel();cb(p)};bx.appendChild(b)});
+  const x=document.createElement('button');x.type='button';x.className='btn sm cofpx';x.textContent=L2('Abbrechen','Cancel');x.onclick=e=>{e.stopPropagation();cofCancel();cb('')};bx.appendChild(x);
   return true}catch(e){stErr(e,'Umwandlung');return false}}
 function askPromo(from,to){
  pendingPromo={from,to};
@@ -2307,8 +2328,10 @@ const coWin=e=>side=='w'?WC(e):-WC(e);
    Bei besonderen Zügen gleitet der Trainer mit passendem Gesicht und einer kurzen Blase aus seiner
    Sprechblase zum Zielfeld und nach ~1,5 s zurück. Ziehen bricht sofort ab. Bilder: p-<trainer>-<stimmung>.jpg,
    fehlt eins, wird das normale Porträt genommen. */
-const COF_TX={stolz:['Gut gemacht!','Genau so.','Stark!'],begeistert:['Wunderbar!','Was für ein Zug!','Großartig!'],
+const LDE=()=>LANG=='de'||!LANG;const L2=(d,e)=>LDE()?d:e;
+const COF_TX_DE={stolz:['Gut gemacht!','Genau so.','Stark!'],begeistert:['Wunderbar!','Was für ein Zug!','Großartig!'],
  nachdenklich:['Hm … schau nochmal.','Gab es Besseres?','Hm …'],besorgt:['Oh je …','Vorsicht!','Das tut weh …']};
+const COF_TX_EN={stolz:['Well done!','Exactly.','Strong!'],begeistert:['Wonderful!','What a move!','Brilliant!'],nachdenklich:['Hmm … look again.','Was there better?','Hmm …'],besorgt:['Oh dear …','Careful!','That hurts …']};
 const COF_ME={erna:{stolz:['Schön, Kind!'],begeistert:['Wunderbar, mein Schatz!'],nachdenklich:['Hm, schau nochmal, Kind.'],besorgt:['Oh je, Kind …']},
  irina:{stolz:['Korrekt.'],begeistert:['Bemerkenswert.'],nachdenklich:['Ungenau.'],besorgt:['Das war ein Fehler.']},
  theo:{stolz:['Saubere Sache!'],begeistert:['Wow – Lehrbuch!'],nachdenklich:['Moment mal …'],besorgt:['Autsch!']}};
@@ -2316,10 +2339,10 @@ const COF={el:null,t:0};
 function cofCancel(){clearTimeout(COF.t);clearTimeout(COF.t2);if(COF.el){COF.el.remove();COF.el=null}}
 function coFly(mood,sq,o){o=o||{};
  try{const lv=typeof fxLevel=='function'?fxLevel():'voll';if(lv=='aus'||!sq)return;cofCancel();
-  const c=coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return;
+  const c=coach(),id=c.id,bw=o.board||$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return;
   const tc=String((typeof CK!='undefined'&&CK.tc)||'off'),blitz=tc!='off'&&parseInt(tc)<5,quiet=mood=='stolz'||blitz;
-  const pool=(COF_ME[id]&&COF_ME[id][mood])||COF_TX[mood]||[''],tx=o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];
-  const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8;
+  const pool=(LDE()&&COF_ME[id]&&COF_ME[id][mood])||(LDE()?COF_TX_DE:COF_TX_EN)[mood]||[''],tx=o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];
+  const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=o.flip!=null?(()=>{const f=sq.charCodeAt(0)-97,r=+sq[1]-1;return[(o.flip?7-f:f)+.5,(o.flip?r:7-r)+.5]})():xy(sq),u=br.width/8;
   const left=x>4,top=y<1.6;// neben das Feld zur Brettmitte hin, damit die gezogene Figur sichtbar bleibt
   const ox=Math.max(.45,Math.min(7.55,x+(left?-.95:.95))),oy=Math.max(.45,Math.min(7.55,y+(top?.85:-.75)));
   const cx=br.left-hr.left+ox*u,cy=br.top-hr.top+oy*u;
@@ -2339,10 +2362,10 @@ function coFly(mood,sq,o){o=o||{};
    bis man antwortet. Tippt man trotzdem aufs Brett, wackelt sie kurz. */
 function coAsk(mood,sq,text,btns,who){
  try{cofCancel();const c=who||coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return false;
-  const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(260,br.width-16);
+  const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(text&&text.length>120?330:260,br.width-16);
   const bl=br.left-hr.left,bt=br.top-hr.top,above=y>3.5;
   const el=document.createElement('div');el.className='cofask';
-  el.innerHTML=`<div class="cofveil" style="left:${bl}px;top:${bt}px;width:${br.width}px;height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p>${esc(text)}</p><div class="cofbt"></div></div></div>`;
+  el.innerHTML=`<div class="cofveil" style="left:${bl}px;top:${bt}px;width:${br.width}px;height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p${text.length>120?' class="long"':''}>${esc(text)}</p><div class="cofbt"></div></div></div>`;
   const pan=el.querySelector('.cofpan'),left=Math.max(bl+8,Math.min(bl+br.width-W-8,bl+x*u-W/2));
   pan.style.width=W+'px';pan.style.left=left+'px';
   const av=el.querySelector('.cofav'),pid=id=='schatten'?'held':id,base=`${HJ_IMG}p-${pid}`,im=new Image();if(typeof HJ_PORT!='undefined'&&HJ_PORT.includes(pid)){av.style.backgroundImage=`url(${base}.jpg)`;im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`}else{av.textContent=c.e||'♟';av.classList.add('emo')}if(id=='schatten')av.style.filter='grayscale(1) brightness(.45) contrast(1.2)';
@@ -2377,7 +2400,7 @@ async function coReview(fb,r){
    btns.push({t:'Weiterspielen',pri:true,f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}});
    CO.wait=true;const say=coPick(c.cr);coSay(say,'crit',btns);draw();
    {const tk=btns.find(x=>x.t=='Zurücknehmen'),go=btns.find(x=>x.t=='Weiterspielen'),bz=btns.find(x=>x.t=='Besserer Zug?');
-    coAsk(mood,r.to,say,[...(bz?[{t:'Besserer Zug?',sm:true,keep:true,f:()=>{CO.arrows=[['b',a.best],['a',u]];draw()}}]:[]),{t:'↶ Zurück',f:tk.f},{t:'Weiter ›',pri:true,f:go.f}])}
+    coAsk(mood,r.to,say,[...(bz?[{t:L2('Besserer Zug?','Better move?'),sm:true,keep:true,f:()=>{CO.arrows=[['b',a.best],['a',u]];draw()}}]:[]),{t:L2('↶ Zurück','↶ Undo'),f:tk.f},{t:L2('Weiter ›','Continue ›'),pri:true,f:go.f}])}
    return true;
   }
   coSay(coPick(c.cr),'crit',btns);draw();return false;
@@ -2700,7 +2723,7 @@ function tap(n,B){
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
  if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
- else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:'Nicht die Hauptvariante – nochmal!'})}
+ else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
 }
 
 /* ---------- PGN ---------- */
@@ -3153,7 +3176,7 @@ async function pTap(n){
   else if(ref)ok=pov(ref,me)-pov(e,me)<0.08;
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
- if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();return}
+ if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
  const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;
  if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
  // Antwort des Gegners
@@ -3165,7 +3188,7 @@ async function pTap(n){
  },550);
 }
 function pDone(solved){
- P.state=solved?'solved':'failed';P.why=false;
+ P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
  P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
  log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
  renderPuzzle();claudeComment(P.k);

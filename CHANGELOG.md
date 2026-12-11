@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.12.0
+- **Dein Schatten erzählt:** Nach der Partie gegen den Schatten eine kurze Auswertung auf dem Brett – wie oft du heute
+  Figuren hängen lassen hast (im Vergleich zu deinen Partien), wie viele seiner Züge aus deinen Partien kamen, wie oft er dich
+  in eine alte Fehlerstellung gelockt hat; Knöpfe „Analysieren“, „Nochmal“, „Schließen“
+- **Trainer am Feld überall:** jetzt auch bei Üben → Gegner (Seine Züge lernen, Repertoire üben, Fehler bestrafen) und in den
+  Fehler-Puzzles der Partie-Analyse
+- **Englisch:** alle neuen Trainer-, Lern-, Umwandlungs- und Schatten-Texte zweisprachig
+- **Schneller:** Szenenbilder auf 1000 px und alle Bilder neu komprimiert (7,7 → 6,2 MB)
+- **Schmale Handys:** Reiterzeile passt jetzt auch bei 360 px Breite, auch in der Server-Version mit ⚙
+- Lange Trainer-Sätze bekommen eine breitere Blase und etwas kleinere Schrift
+
 ## 1.11.2
 - Umwandlung ohne Trainer: Der **Gegner** fragt nach der Figur – mit erschrockenem Gesicht und eigenem Satz
   (Lotte: „Waaas? Noch eine Dame? …“, Kai: „Schnell, schnell – welche Figur?“ …), ohne Empfehlung
