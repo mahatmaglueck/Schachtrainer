@@ -808,7 +808,7 @@ piece.fading {
 .cgb cg-board square.hint{box-shadow:inset 0 0 0 4px #3a7dd6}.cgb cg-board square.err{background-color:#b23b3b77}
 .cgb coords{font-size:clamp(9px,2.6cqw,12px);font-weight:600}.cgb coords.ranks{left:2px;top:1px;flex-direction:column-reverse}.cgb coords.ranks coord{transform:none;text-align:left;padding-left:1px}.cgb coords.files{bottom:0;left:0;text-transform:none}.cgb coords.files coord{text-align:right;padding-right:3px}
 .cgb coords coord{color:#0000008c!important;text-shadow:0 0 2px #fff8}
-.cgb piece{filter:drop-shadow(0 1px 1px #0003)}.cgb piece.ghost{opacity:.35}.cgb piece.dragging{z-index:12;cursor:grabbing}
+.cgb piece{-webkit-tap-highlight-color:transparent}.cgb piece.ghost{opacity:.35}.cgb piece.dragging{z-index:12;cursor:grabbing}
 .cgbadges{position:absolute;inset:0;pointer-events:none;z-index:6}.cgbadges>span{position:absolute;width:12.5%;height:12.5%}.cgbadges .badge{position:absolute}
 </style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
@@ -3061,7 +3061,7 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  if(!cg||!el.contains(cg.__w)){el.innerHTML='';el.classList.add('cgb');const w=document.createElement('div');w.className='cg-wrap';el.appendChild(w);
   cg=el.__cg=Chessground(w,{coordinates:true,animation:{enabled:!REDUCED,duration:200},highlight:{lastMove:true,check:true},draggable:{enabled:true,showGhost:true,distance:4},premovable:{enabled:false},drawable:{enabled:false,visible:false},addPieceZIndex:false,
    movable:{free:false,showDests:true,events:{after:(a,b)=>{if(el.__cgLast!==b)cgRun(el,b)}}},events:{select:k=>{el.__cgLast=k;cgRun(el,k)}}});
-  cg.__w=w;try{new ResizeObserver(()=>{try{cg.redrawAll()}catch(e){}}).observe(el)}catch(e){}
+  cg.__w=w;
   const fl=()=>setTimeout(()=>{if(el.__cgPend)cgSync(el)},0);['pointerup','touchend','mouseup'].forEach(t=>document.addEventListener(t,fl,true))}
  const full=cgFull(o.fen,o.turn),place=full.split(' ')[0],I=cgInfo(full),turn=full.split(' ')[1]=='b'?'black':'white',prev=el.__cgFen;
  const hl=new Map();Object.entries(o.marks||{}).forEach(([k,v])=>{if(v)hl.set(k,v)});

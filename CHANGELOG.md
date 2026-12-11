@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.1
+- iPhone: Figuren flackern nicht mehr – Brett wird bei Größenänderungen (Safari-Leiste ein/aus) nicht mehr komplett neu aufgebaut; Schatten-Filter auf Figuren entfernt
+
 ## 1.6.0
 - Neues Brett: chessground (die Brett-Bibliothek von Lichess) auf allen Brettern – Figuren gleiten, Ziehen mit Finger oder Maus, Antippen wie bisher, Brett wird nicht mehr bei jedem Tipp neu aufgebaut
 - Effekte hängen direkt am Zug statt das Brett zu beobachten; Schlag-Effekt startet, wenn die Figur angekommen ist
