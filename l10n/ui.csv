@@ -1375,7 +1375,7 @@ Export,Export,Export,Exportar,Exportar,Экспорт,Exporteren,Esporta,Eksport
 Freunde,Friends,Amis,Amigos,Amigos,Друзья,Vrienden,Amici,Znajomi,友達,朋友
 du Weiß ·,you White ·,toi Blancs ·,tú blancas ·,você brancas ·,ты белыми ·,jij wit ·,tu col Bianco ·,ty białymi ·,あなたが白 ·,你执白 ·
 du Schwarz ·,you Black ·,toi Noirs ·,tú negras ·,você pretas ·,ты чёрными ·,jij zwart ·,tu col Nero ·,ty czarnymi ·,あなたが黒 ·,你执黑 ·
-Du {0},You {0},,,,,,,,,
+Du {0},You {0},Toi {0},Tú {0},Você {0},Вы {0},Jij {0},Tu {0},Ty {0},あなた {0},你 {0}
 Selbst ziehen,Move yourself,Jouer soi-même,Mover yo,Jogar sozinho,Сам,Zelf zetten,Muovi tu,Sam,自力,独自
 nicht angemeldet,not signed in,non connecté,sin sesión,não conectado,не вошёл в систему,niet aangemeld,non connesso,niezalogowany,未ログイン,未登录
 Sieg,Win,Victoire,Victoria,Vitória,Победа,Winst,Vittoria,Wygrana,勝ち,胜
@@ -1760,9 +1760,9 @@ Server-Zug fehlgeschlagen: {e},Server move failed: {e},Échec du coup serveur : 
 1.Sf3 Réti-Eröffnung → {m},1.Nf3 Réti Opening → {m},1.Cf3 Ouverture Réti → {m},1.Cf3 Apertura Réti → {m},1.Cf3 Abertura Réti → {m},1.Кf3 Дебют Рети → {m},1.Pf3 Réti-opening → {m},1.Cf3 Apertura Réti → {m},1.Sf3 Debiut Rétiego → {m},1.Nf3 レティ・オープニング → {m},1.Nf3 列蒂开局 → {m}
 1.c4 Englische Eröffnung → {m},1.c4 English Opening → {m},1.c4 Ouverture anglaise → {m},1.c4 Apertura inglesa → {m},1.c4 Abertura Inglesa → {m},1.c4 Английское начало → {m},1.c4 Engelse opening → {m},1.c4 Apertura inglese → {m},1.c4 Debiut angielski → {m},1.c4 イングリッシュ・オープニング → {m},1.c4 英国式开局 → {m}
 1.g3 Benkö / Königsfianchetto → {m},1.g3 Benko / King’s fianchetto → {m},1.g3 Benkö / fianchetto roi → {m},1.g3 Benkö / fianchetto de rey → {m},1.g3 Benkö / fianqueto do rei → {m},1.g3 Бенкё / королевский фианкетто → {m},1.g3 Benkö / Koningsfianchetto → {m},1.g3 Benkö / fianchetto di re → {m},1.g3 Benkö / fianchetto królewskie → {m},1.g3 ベンコー / キング側フィアンケット → {m},1.g3 本科 / 王翼侧翼出象 → {m}
-1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},,,,,,,,,
+1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 Нимцович – Ларсен → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 Nimzowitsch-Larsen → {m},1.b3 ニムゾヴィッチ・ラーセン → {m},1.b3 尼姆佐维奇-拉森 → {m}
 1.f4 Bird-Eröffnung → {m},1.f4 Bird’s Opening → {m},1.f4 Ouverture Bird → {m},1.f4 Apertura Bird → {m},1.f4 Abertura Bird → {m},1.f4 Дебют Берда → {m},1.f4 Bird-opening → {m},1.f4 Apertura Bird → {m},1.f4 Debiut Birda → {m},1.f4 バード・オープニング → {m},1.f4 伯德开局 → {m}
-1.Sc3 Dunst / Van Geet → {m},1.Nc3 Dunst / Van Geet → {m},,,,,,,,,
+1.Sc3 Dunst / Van Geet → {m},1.Nc3 Dunst / Van Geet → {m},1.Cc3 Dunst / Van Geet → {m},1.Cc3 Dunst / Van Geet → {m},1.Cc3 Dunst / Van Geet → {m},1.Кc3 Данст / ван Гет → {m},1.Pc3 Dunst / Van Geet → {m},1.Cc3 Dunst / Van Geet → {m},1.Sc3 Dunst / Van Geet → {m},1.Nc3 ダンスト / ファン・ヘート → {m},1.Nc3 邓斯特 / 范盖特 → {m}
 1.b4 Sokolski (Orang-Utan) → {m},1.b4 Sokolsky (Orangutan) → {m},1.b4 Sokolski (Orang-outan) → {m},1.b4 Sokolsky (Orangután) → {m},1.b4 Sokolsky (Orangotango) → {m},1.b4 Дебют Сокольского (Орангутанг) → {m},1.b4 Sokolski (Orang-oetan) → {m},1.b4 Sokolsky (Orango) → {m},1.b4 Sokolski (orangutan) → {m},1.b4 ソコルスキー（オランウータン） → {m},1.b4 索科尔斯基（猩猩开局） → {m}
 1.g4 Grob-Angriff → {m},1.g4 Grob Attack → {m},1.g4 Attaque Grob → {m},1.g4 Ataque Grob → {m},1.g4 Ataque Grob → {m},1.g4 Атака Гроба → {m},1.g4 Grob-aanval → {m},1.g4 Attacco Grob → {m},1.g4 Atak Groba → {m},1.g4 グロブ・アタック → {m},1.g4 格罗布攻击 → {m}
 Flawless!,Flawless!,Sans faute !,¡Sin fallos!,Sem erros!,Без ошибок!,Foutloos!,Senza errori!,Bezbłędnie!,完璧！,完美！

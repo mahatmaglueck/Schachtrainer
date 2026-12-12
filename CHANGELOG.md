@@ -1,5 +1,11 @@
 # Changelog
 
+## Unveröffentlicht
+- Notfall-Engine: Ruhesuche wertet Schachgebote korrekt aus (kein falsches „Stand-Pat" im Schach, Matt wird erkannt)
+- KI-Trainer: Tageslimit wird atomar gezählt – parallele Anfragen können es nicht mehr überschreiten
+- Fehlende Übersetzungen (3 Texte) ergänzt
+- Automatische Prüfung bei jedem Push (PHP-Syntax, Build, Übersetzungen, Engine-Tests, Versionen); Releases nur nach grüner Prüfung
+
 ## 1.17.0
 - Neu: **Gustavs Narrenkalender** – 12 kuriose Tage im Jahr als Mini-Kapitel unter „Spezial“ (z. B. Tag des Quietscheentchens, Dicker-Pulli-Tag, Weltschachtag, Sprich-wie-ein-Pirat-Tag). Jedes Blatt geht an seinem Tag auf und bleibt eine Woche offen.
 - Vier große Blätter mit eigenen Gastfiguren: Pullunder-Paul, Gaukler Kasimir, Käpt’n Krummbein – und Turmalin zu Besuch im Dorf.

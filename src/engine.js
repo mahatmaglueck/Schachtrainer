@@ -26,15 +26,30 @@ var ENG = (function () {
       return sb - sa;
     });
   }
-  function quiesce(g, a, b, d) {
+  /* Ruhesuche: nur „unruhige“ Züge weiterrechnen. Im Schach gibt es kein Stand-pat – dann werden alle Abwehrzüge
+     (auch ruhige) durchsucht; Matt und Patt werden auch am Ende einer Schlagfolge erkannt; Umwandlungen zählen mit. */
+  function quiesce(g, a, b, d, ply) {
+    if ((nodes & 255) === 0 && Date.now() > deadline) stop = true;
+    if (stop) return 0;
     nodes++;
-    var stand = evalBoard(g);
-    if (stand >= b) return b;
-    if (stand > a) a = stand;
-    if (d <= 0) return a;
-    var ms = order(g.moves({ verbose: true }).filter(function (m) { return m.captured; }));
+    var ms, check = g.in_check();
+    if (check) {
+      ms = g.moves({ verbose: true });
+      if (!ms.length) return -MATE + ply;
+      if (d <= -4) return evalBoard(g);
+      order(ms);
+    } else {
+      var stand = evalBoard(g);
+      if (stand >= b) return b;
+      if (stand > a) a = stand;
+      if (d <= 0) return a;
+      var all = g.moves({ verbose: true });
+      if (!all.length) return 0;
+      ms = order(all.filter(function (m) { return m.captured; }));
+    }
     for (var i = 0; i < ms.length; i++) {
-      g.move(ms[i]); var sc = -quiesce(g, -b, -a, d - 1); g.undo();
+      g.move(ms[i]); var sc = -quiesce(g, -b, -a, d - 1, ply + 1); g.undo();
+      if (stop) return 0;
       if (sc >= b) return b;
       if (sc > a) a = sc;
     }
@@ -47,7 +62,7 @@ var ENG = (function () {
     var ms = g.moves({ verbose: true });
     if (ms.length === 0) return g.in_check() ? -MATE + ply : 0;
     if (g.insufficient_material() || g.in_threefold_repetition()) return 0;
-    if (depth === 0) return quiesce(g, a, b, 4);
+    if (depth === 0) return quiesce(g, a, b, 4, ply);
     order(ms);
     for (var i = 0; i < ms.length; i++) {
       g.move(ms[i]); var sc = -search(g, depth - 1, -b, -a, ply + 1); g.undo();

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Prüfung bei jedem Push und Pull-Request; die Release-Pipeline ruft sie ebenfalls auf
+# und veröffentlicht nur, wenn alles grün ist.
+name: Prüfung
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_call:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP-Syntax
+        run: find lib templates appinfo -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Oberfläche bauen und mit dem Repo vergleichen
+        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static
+      - name: Übersetzungen
+        run: python3 tests/i18n_test.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Notfall-Engine
+        run: node tests/engine.test.js
+      - name: Versionen gleich
+        run: |
+          A=$(grep -oP '(?<=<version>)[^<]+' appinfo/info.xml)
+          E=$(grep -oP '(?<=<version>)[^<]+' engine/appinfo/info.xml)
+          I=$(grep -oP '(?<=<image-tag>)[^<]+' engine/appinfo/info.xml)
+          echo "App $A, Engine $E, Image $I"
+          test "$A" = "$E" && test "$A" = "$I"

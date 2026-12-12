@@ -80,8 +80,7 @@ class ApiController extends Controller {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select($qb->func()->count('*', 'n'))->from('st_games')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
 		$n = (int)$qb->executeQuery()->fetchOne();
-		$day = date('Y-m-d');
-		$used = $this->pref('ai_day') === $day ? (int)$this->pref('ai_used', '0') : 0;
+		$used = $this->aiUsed();
 		return new JSONResponse([
 			'user' => ['name' => $this->uid, 'lichess' => $this->pref('lichess') ?: null, 'chesscom' => $this->pref('chesscom') ?: null],
 			'games' => $n,
@@ -856,6 +855,59 @@ class ApiController extends Controller {
 
 	// ---------------- KI-Trainer über die KI der Nextcloud ----------------
 
+	/** Heutiger Verbrauch, direkt aus der Datenbank (Wert „JJJJ-MM-TT:n"). */
+	private function aiQuotaRaw(): ?string {
+		$qb = $this->db->getQueryBuilder();
+		$r = $qb->select('configvalue')->from('preferences')
+			->where($qb->expr()->eq('userid', $qb->createNamedParameter($this->uid)))
+			->andWhere($qb->expr()->eq('appid', $qb->createNamedParameter(Application::APP_ID)))
+			->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter('ai_quota')))
+			->executeQuery();
+		$v = $r->fetchOne();
+		$r->closeCursor();
+		return $v === false ? null : (string)$v;
+	}
+
+	private function aiUsed(): int {
+		$v = (string)$this->aiQuotaRaw();
+		$day = date('Y-m-d');
+		return str_starts_with($v, $day . ':') ? (int)substr($v, 11) : 0;
+	}
+
+	/**
+	 * Zieht eine KI-Anfrage vom Tageskontingent ab – atomar: Der Zähler wird nur
+	 * geändert, wenn er seit dem Lesen gleich geblieben ist (compare-and-swap).
+	 * Parallele Anfragen können das Limit so nicht überschreiten.
+	 */
+	private function aiTake(): bool {
+		$day = date('Y-m-d');
+		$limit = $this->aiLimit();
+		for ($try = 0; $try < 8; $try++) {
+			$old = $this->aiQuotaRaw();
+			if ($old === null) {
+				$this->setPref('ai_quota', '');
+				continue;
+			}
+			$used = str_starts_with($old, $day . ':') ? (int)substr($old, 11) : 0;
+			if ($used >= $limit) {
+				return false;
+			}
+			$qb = $this->db->getQueryBuilder();
+			$n = $qb->update('preferences')
+				->set('configvalue', $qb->createNamedParameter($day . ':' . ($used + 1)))
+				->where($qb->expr()->eq('userid', $qb->createNamedParameter($this->uid)))
+				->andWhere($qb->expr()->eq('appid', $qb->createNamedParameter(Application::APP_ID)))
+				->andWhere($qb->expr()->eq('configkey', $qb->createNamedParameter('ai_quota')))
+				->andWhere($qb->expr()->eq('configvalue', $qb->createNamedParameter($old)))
+				->executeStatement();
+			if ($n === 1) {
+				return true;
+			}
+			usleep(random_int(2000, 20000));
+		}
+		return false;
+	}
+
 	private function aiLimit(): int {
 		return $this->appConfig->getValueInt(Application::APP_ID, 'ai_daily_limit', 100);
 	}
@@ -904,13 +956,9 @@ class ApiController extends Controller {
 		if (!$this->aiEnabled()) {
 			return new JSONResponse(['code' => 'unavailable', 'message' => 'In dieser Nextcloud ist keine KI eingerichtet (oder der KI-Trainer ist in den Einstellungen ausgeschaltet).'], 503);
 		}
-		$day = date('Y-m-d');
-		$used = $this->pref('ai_day') === $day ? (int)$this->pref('ai_used', '0') : 0;
-		if ($used >= $this->aiLimit()) {
+		if (!$this->aiTake()) {
 			return new JSONResponse(['code' => 'rate_limited', 'message' => 'Tageslimit für den KI-Trainer erreicht.'], 429);
 		}
-		$this->setPref('ai_day', $day);
-		$this->setPref('ai_used', (string)($used + 1));
 		$prompt = "Antworte auf Deutsch, kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n"
 			. mb_substr($this->flatten($msgs, is_string($b['system'] ?? null) ? $b['system'] : ''), -12000)
 			. "\n/no_think"; // Qwen3: ohne langes Nachdenken antworten (andere Modelle ignorieren das)

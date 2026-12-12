@@ -1,0 +1,93 @@
+/* Prüft die eingebaute Notfall-Engine (src/engine.js) an Stellungen, deren gute Züge Stockfish 16 (Tiefe 18) festgelegt hat:
+   erlaubt sind alle Züge höchstens 0,6 Bauern schlechter als der beste. Aufruf: node tests/engine.test.js [engine.js] */
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const root = path.join(__dirname, '..');
+const ctx = { console, Date }; vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(root, 'src/vendor/chess.js'), 'utf8') + '\n;this.Chess=Chess;', ctx);
+vm.runInContext(fs.readFileSync(process.argv[2] || path.join(root, 'src/engine.js'), 'utf8') + '\n;this.ENG=ENG;', ctx);
+const CASES = [
+ {
+  "name": "Matt in 1 (Grundreihe)",
+  "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+  "depth": 2,
+  "ok": [
+   "d1d8"
+  ]
+ },
+ {
+  "name": "Umwandlung",
+  "fen": "8/P6k/8/8/8/8/8/K7 w - - 0 1",
+  "depth": 2,
+  "ok": [
+   "a7a8q"
+  ]
+ },
+ {
+  "name": "Patt vermeiden",
+  "fen": "7k/8/6Q1/8/8/8/8/K7 w - - 0 1",
+  "depth": 2,
+  "ok": [
+   "g6g1",
+   "g6g3",
+   "g6g5",
+   "g6d3",
+   "g6e4",
+   "g6h5",
+   "g6c2",
+   "g6g2",
+   "g6g4",
+   "g6f6",
+   "g6d6",
+   "g6b6",
+   "g6e8",
+   "g6e6",
+   "g6h6",
+   "g6f5",
+   "g6c6",
+   "g6b1",
+   "g6a6"
+  ]
+ },
+ {
+  "name": "Ruhesuche: Schach in der Schlagfolge",
+  "fen": "rn2kb1r/pp3ppp/2b5/3pq3/2P3P1/3B1N2/PP1BQPP1/R3K2R w KQ - 2 18",
+  "depth": 1,
+  "ok": [
+   "e2e5",
+   "f3e5"
+  ]
+ },
+ {
+  "name": "Ruhesuche: Figur retten",
+  "fen": "rn1k4/pp1b3r/2p1ppQn/3pN3/4P3/3P2P1/PPP2PBP/RN3RK1 b - - 1 14",
+  "depth": 1,
+  "ok": [
+   "f6e5",
+   "d8c7",
+   "b7b6",
+   "b8a6",
+   "b7b5",
+   "a7a5",
+   "d5e4",
+   "h7e7",
+   "d7c8",
+   "a7a6",
+   "d8c8",
+   "h6f7",
+   "h7f7"
+  ]
+ }
+];
+let bad = 0;
+for (const t of CASES) {
+  const r = ctx.ENG.best(t.fen, 1e9, t.depth), uci = r ? r.from + r.to + (r.promotion || '') : '-';
+  const g = new ctx.Chess(t.fen); if (r) g.move({ from: r.from, to: r.to, promotion: r.promotion });
+  const ok = t.ok.includes(uci) && !g.in_stalemate();
+  console.log((ok ? 'ok   ' : 'FEHLER ') + t.name + ': ' + uci + (ok ? '' : ' (erwartet: ' + t.ok.slice(0, 5).join(', ') + ')'));
+  if (!ok) bad++;
+}
+/* Legalität und Sonderfälle */
+const legal = ['8/8/8/8/8/5k2/6q1/7K w - - 0 1', '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1'];
+for (const f of legal) { const r = ctx.ENG.best(f, 1e9, 3); const exp = new ctx.Chess(f).moves().length; if ((r === null) !== (exp === 0)) { console.log('FEHLER Endstellung: ' + f); bad++ } else console.log('ok   Endstellung ohne Züge erkannt: ' + f) }
+if (bad) { console.error(bad + ' Engine-Test(s) fehlgeschlagen'); process.exit(1) }
+console.log('Alle Engine-Tests bestanden');
