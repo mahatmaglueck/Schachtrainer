@@ -70,7 +70,7 @@ function hjProSpot(sc){
  show();
 }
 
-function hjRender(){try{hjBackHide()}catch(e){}
+function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
  if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null));return}
@@ -85,7 +85,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(a.task,'say')))}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">${esc(HJT('next',{t:HL(a,'t')}))}</button></div></div></div>`}
  else h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
  let L='<div class="hjmap">';
- HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
+ HCH.forEach((c,i)=>{if(!hjChOpen(c))return;const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
   L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:icon('lock'),open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
  L+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)L+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
@@ -99,7 +99,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
  if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label><label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${de?'Meine Charakterseite für andere zeigen':'Show my character page to others'}</label>`;
  h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">${icon('book')} ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
- el.innerHTML=h;hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
+ el.innerHTML='<section id="hjAtlas" class="hjAtlas"></section><details id="hjJournal"><summary>'+esc(trRaw('Reisetagebuch'))+'</summary>'+h+'</details>';JourneyAtlas.mount();hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
  el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
  const nb=$('hjngpb');if(nb)nb.onclick=hjNgp;const fg=$('hjfigb');if(fg)fg.onclick=()=>{const w=hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`);hjImgs(w)};
@@ -127,6 +127,10 @@ function hjRenderCh(el,c){
     h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
  if(hjChDone(c)&&!c.side){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
+ if(c.id==='bruecke'&&hjChDone(c)&&HJ_SEASON()){
+  const winter=HSIDE.find(x=>x.id==='winter')
+  if(winter&&!hjChDone(winter))h+=`<button class="btn hjnext" data-hjch="winter">${esc(HL(winter,'t'))}</button>`
+ }
  el.innerHTML=h;hjImgs(el);hjBind(el);
  $('hjback').onclick=()=>{HJ.open=null;hjRender()};
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});

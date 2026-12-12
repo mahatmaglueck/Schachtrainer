@@ -2430,3 +2430,19 @@ Fehlende Züge ansehen,View skipped moves,Voir les coups sautés,Ver las jugadas
 Abschnitt wiederholen,Retry section,Recommencer cette séquence,Repetir el tramo,Repetir a sequência,Повторить фрагмент,Reeks opnieuw proberen,Riprova la sequenza,Powtórz fragment,この区間をもう一度,重试这一段
 Repertoire: {n} Varianten kennengelernt,Repertoire: {n} variations explored,Répertoire · variantes découvertes : {n},Repertorio · variantes exploradas: {n},Repertório · variantes exploradas: {n},Репертуар · изучено вариантов: {n},Repertoire · verkende varianten: {n},Repertorio · varianti esplorate: {n},Repertuar · poznane warianty: {n},レパートリー：学んだ変化は{n}通り,开局库：已了解 {n} 个变化
 Gelöst: {n} von {m},Solved: {n} of {m},Résolus : {n} sur {m},Resueltos: {n} de {m},Resolvidos: {n} de {m},Решено: {n} из {m},Opgelost: {n} van {m},Risolti: {n} su {m},Rozwiązano: {n} z {m},正解数：{m}問中{n}問,已解答 {n}/{m} 题
+Reisetagebuch,Travel journal,Carnet de voyage,Diario de viaje,Diário de viagem,Дневник путешествия,Reisdagboek,Diario di viaggio,Dziennik podróży,旅の日記,旅行日记
+Nach links,Move left,Vers la gauche,A la izquierda,Para a esquerda,Влево,Naar links,A sinistra,W lewo,左へ,向左
+Nach rechts,Move right,Vers la droite,A la derecha,Para a direita,Вправо,Naar rechts,A destra,W prawo,右へ,向右
+Nach oben,Move up,Vers le haut,Hacia arriba,Para cima,Вверх,Omhoog,In alto,W górę,上へ,向上
+Nach unten,Move down,Vers le bas,Hacia abajo,Para baixo,Вниз,Omlaag,In basso,W dół,下へ,向下
+Vergrößern,Zoom in,Zoom avant,Acercar,Ampliar,Приблизить,Inzoomen,Ingrandisci,Powiększ,拡大,放大
+Verkleinern,Zoom out,Zoom arrière,Alejar,Reduzir,Отдалить,Uitzoomen,Riduci,Pomniejsz,縮小,缩小
+Zum Standort,My location,Ma position,Mi ubicación,Minha localização,Моё местоположение,Mijn locatie,La mia posizione,Moja pozycja,現在地へ,回到当前位置
+Karte ausklappen,Expand map,Agrandir la carte,Ampliar el mapa,Expandir mapa,Развернуть карту,Kaart uitbreiden,Espandi mappa,Rozwiń mapę,地図を広げる,展开地图
+Karte verkleinern,Collapse map,Réduire la carte,Reducir el mapa,Recolher mapa,Свернуть карту,Kaart verkleinen,Riduci mappa,Zwiń mapę,地図をたたむ,收起地图
+Kapitel öffnen,Open chapter,Ouvrir le chapitre,Abrir capítulo,Abrir capítulo,Открыть главу,Hoofdstuk openen,Apri capitolo,Otwórz rozdział,章を開く,打开章节
+Geschichte lesen,Read the story,Lire le récit,Leer la historia,Ler a história,Прочитать историю,Verhaal lezen,Leggi la storia,Przeczytaj historię,物語を読む,阅读故事
+Zur Karte,View map,Voir la carte,Ver mapa,Ver mapa,К карте,Naar de kaart,Vai alla mappa,Pokaż mapę,地図へ,查看地图
+Winterpfad,Winter trail,Sentier d’hiver,Sendero de invierno,Trilha de inverno,Зимняя тропа,Winterpad,Sentiero d’inverno,Zimowy szlak,冬の小道,冬日小径
+geschafft,completed,terminés,completados,concluídos,пройдено,voltooid,completati,ukończono,完了,已完成
+Heldenreise,Hero’s journey,Voyage du héros,Viaje del héroe,Jornada do herói,Путь героя,Heldenreis,Viaggio dell’eroe,Podróż bohatera,英雄の旅,英雄之旅

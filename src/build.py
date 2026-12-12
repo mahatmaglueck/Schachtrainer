@@ -85,7 +85,7 @@ for lang in LANGS:
     wr(f"engine/app/static/lang-{lang}.js", js)
 L10N = json.dumps({"langs": LANGS, "names": {l: TEXTS["lang.name"].get(l, l) for l in LANGS},
                    "de": {k: v["de"] for k, v in TEXTS.items() if v.get("de")}}, ensure_ascii=False, separators=(",", ":"))
-tpl, data = rd("trainer.html"), rd("openings.json")
+tpl, data = rd("trainer.html").replace("/*__REISE__*/", rd("reise.css")), rd("openings.json")
 # Programmcode liegt nach Funktionen getrennt in src/app/ (Reihenfolge = Dateiname)
 APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"))
 learning = rd("learning.js")

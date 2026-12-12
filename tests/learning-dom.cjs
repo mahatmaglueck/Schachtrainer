@@ -17,6 +17,42 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  const f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
+
+// Real chapter states feed the map. The map itself must never grant credit.
+function checkAtlas(w,lang){
+ const run=code=>w.eval(code),q=s=>w.document.querySelector(s)
+ run("view='held';HJ.open=null;HJ.s.pro=true;HJ.s.done={};hjRender()")
+ const map=q('#hjAtlas')
+ assert.ok(map&&map.querySelector('.mapScroll'),lang+' map')
+ assert.equal(map.querySelectorAll('.pan').length,4)
+ assert.equal(map.querySelectorAll('.stop.hero').length,1)
+ if(lang!=='de')assert.notEqual(q('.journalButton').textContent,'Reisetagebuch',lang)
+ q('[data-a="enter"]').click()
+ assert.equal(run('HJ.open'),'dorf')
+ assert.ok(q('#hjback'))
+ run("HJ.open=null;HCH.slice(0,4).forEach((c,i)=>c.steps.forEach(s=>HJ.s.done[s.k]=100+i));hjRender()")
+ assert.ok(q('.stop.hero[data-a="visit-hoehle"]'))
+ assert.equal(w.document.querySelectorAll('#hjAtlas .stop').length,5)
+ assert.equal(w.document.querySelectorAll('#hjAtlas .stop.won').length,2)
+ assert.equal(w.document.querySelectorAll('#hjAtlas .stop.locked').length,2)
+ assert.equal(q('#hjAtlas [data-a="visit-dorf"]'),null)
+ assert.ok(q('#hjJournal [data-hjch="dorf"]'))
+ const before=run('JSON.stringify(HJ.s.done)')
+ q('[data-a="visit-turm"]').click()
+ assert.equal(q('#hjAtlas [data-a="enter"]'),null)
+ q('#hjAtlas .detail [data-a="locate"]').click()
+ q('[data-a="visit-festung"]').click()
+ q('#hjAtlas [data-a="enter"]').click()
+ assert.equal(run('HJ.open'),'festung')
+ assert.equal(run('JSON.stringify(HJ.s.done)'),before)
+ run("HJ.open=null;HJ.s.done={};HCH.slice(0,2).forEach((c,i)=>c.steps.forEach(s=>HJ.s.done[s.k]=100+i));hjRender()")
+ if(run('HJ_SEASON()')){
+  assert.ok(q('[data-a="visit-win1"]'))
+  q('[data-a="visit-win1"]').click()
+  q('[data-a="enter"]').click()
+  assert.equal(run('HJ.open'),'winter')
+ }else assert.equal(q('[data-a="visit-win1"]'),null)
+}
 (async()=>{let dom;const errors=[];const wait=async(f)=>{for(let i=0;i<120;i++){if(f())return;await new Promise(r=>setTimeout(r,25))}throw new Error('Timed out waiting for DOM state')};
  try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(String(e.message)));
  const options=(lang,snapshot)=>({resources:'usable',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
@@ -39,15 +75,15 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()');assert.match(w.document.querySelector('#tvlist').textContent,/Abschnitte:/);
  ev("olStart({rep:2,count:3,stage:'guide'})");assert.equal(ev('side'),'b');assert.equal(ev('olLimit()'),6);await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev('ply'),6);
- await new Promise(r=>setTimeout(r,900));dom.window.close();
+ await new Promise(r=>setTimeout(r,900));checkAtlas(w,'de');dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
-  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);dom.window.close();
+  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);checkAtlas(lw,lang);dom.window.close();
  }
- assert.deepEqual(errors,[]);console.log('PASS: all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
+ assert.deepEqual(errors,[]);console.log('PASS: journey map and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
  }catch(e){if(dom)console.error(dom.window.eval('({ply,mode,limit:olLimit(),visited:OTRAIN&&[...OTRAIN.visited],done:OTRAIN&&OTRAIN.done,msg:document.getElementById("msg").textContent,log:typeof LOG!=="undefined"?LOG.slice(-3):[]})'));if(errors.length)console.error(errors);throw e}finally{if(dom)dom.window.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
