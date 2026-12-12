@@ -1,6 +1,6 @@
 # Changelog
 
-## Unveröffentlicht
+## 1.17.1 – 2026-12-12
 - Notfall-Engine: Ruhesuche wertet Schachgebote korrekt aus (kein falsches „Stand-Pat" im Schach, Matt wird erkannt)
 - KI-Trainer: Tageslimit wird atomar gezählt – parallele Anfragen können es nicht mehr überschreiten
 - Fehlende Übersetzungen (3 Texte) ergänzt
