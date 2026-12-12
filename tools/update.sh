@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Auf dem Proxmox-Host: bash tools/update.sh CT-ID [Branch | Tag | Commit | lokales Archiv]
+# Direkt im Nextcloud-Container: bash tools/update.sh --local [Branch | Tag | Commit | lokales Archiv]
 set -euo pipefail
 
 install_app() {
@@ -82,7 +83,16 @@ install_app() {
 ct=${1:-}
 ref=${2:-main}
 nc=${NCDIR:-/var/www/nextcloud}
-[[ "$ct" =~ ^[1-9][0-9]+$ && "$nc" == /* ]] || { echo "Aufruf: bash update.sh CT-ID [main | Commit | Archiv]" >&2; exit 2; }
+if [[ "$nc" != /* || ( "$ct" != --local && ! "$ct" =~ ^[1-9][0-9]+$ ) || $# -gt 2 ]]; then
+    echo "Aufruf: bash update.sh {--local | CT-ID} [main | Commit | Archiv] (NCDIR muss ein absoluter Pfad sein)" >&2
+    exit 2
+fi
+if [[ "$ct" == --local ]]; then
+    [[ -f "$nc/occ" ]] || { echo "Keine Nextcloud in $nc gefunden. Setze NCDIR auf den Ordner mit occ." >&2; exit 1; }
+elif ! command -v pct >/dev/null; then
+    echo "pct fehlt. Im Nextcloud-Container bitte statt der Container-ID --local verwenden. Die ID gilt auf dem Proxmox-Host." >&2
+    exit 2
+fi
 tmp=$(mktemp -d)
 remote=''
 cleanup_host() {
@@ -105,6 +115,10 @@ for file in appinfo/info.xml js/st-app.js js/stockfish-19-lite-single.wasm templ
 done
 grep -q '<id>schachtrainer</id>' "$tmp/schachtrainer/appinfo/info.xml"
 tar -czf "$tmp/app.tgz" -C "$tmp" "${files[@]/#/schachtrainer/}"
+if [[ "$ct" == --local ]]; then
+    install_app "$nc" "$tmp/app.tgz"
+    exit 0
+fi
 { declare -f install_app; echo 'install_app "$@"'; } > "$tmp/install.sh"
 dir=$(pct exec "$ct" -- mktemp -d /tmp/schachtrainer.XXXXXXXX)
 [[ "$dir" =~ ^/tmp/schachtrainer\.[a-zA-Z0-9]{8}$ ]] || exit 1
