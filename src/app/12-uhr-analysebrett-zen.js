@@ -43,7 +43,7 @@ function renderVar(){
  $('zicon').textContent='';$('zicon').style.background='transparent';$('znum').textContent='';$('zlabel').textContent=T('var.title');$('zev').textContent='';$('zsrc').textContent='';
  let best='';if(e&&e.best&&!g.game_over()){try{best=de(uciSan(new Chess(fen),e.best))}catch(x){}}
  const tx=$('ztext');tx.className='ztext';
- tx.innerHTML=(mv?`<p style="margin:0 0 6px"><b>${esc(mv)}</b></p>`:'')+`<p style="margin:0;color:var(--mute);font-size:14px">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
+ tx.innerHTML=(mv?`<p style="margin:0 0 6px"><b>${esc(mv)}</b></p>`:'')+`<p style="margin:0;color:var(--mute);font-size:var(--fs-s)">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
   `<div class="zplainbtns"><button class="btn" data-zv="u">${esc(T('var.undo'))}</button><button class="btn pri" data-zv="x">${esc(T('var.back'))}</button></div>`;
  tx.querySelectorAll('[data-zv]').forEach(b=>b.onclick=()=>{if(b.dataset.zv=='x'){zVarExit();return}$('zprev').click()});
  zNavLbl()}

@@ -18,6 +18,8 @@ jobs:
         run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static
       - name: Übersetzungen
         run: python3 tests/i18n_test.py
+      - name: Designsystem
+        run: python3 tests/design_test.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22

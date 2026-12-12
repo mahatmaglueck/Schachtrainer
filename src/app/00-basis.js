@@ -5,6 +5,9 @@ const STERR=[];function stErr(e,w){try{const m=String((e&&(e.message||e.reason))
  STERR.push({m,w:w||'',at:String((e&&e.stack)||'').split('\n').slice(1,2).join('').trim().slice(0,160),n:1});if(STERR.length>60)STERR.shift();
  console.debug('[Schachtrainer]',w||'',e);if(typeof log=='function'&&typeof $=='function'&&$('zlogsheet'))log('Fehler',(w?w+': ':'')+m)}catch(x){}}
 window.addEventListener('error',e=>stErr(e.error||e.message,'Unerwartet'));window.addEventListener('unhandledrejection',e=>stErr(e.reason,'Promise'));
+/* Hell/Dunkel wie die Nextcloud (Rahmenseite liest das Design der Hauptseite); „Standard“ = wie das Gerät */
+(function(){try{if(window.parent===window)return;const b=window.parent.document.body;if(!b)return;const t=(b.getAttribute('data-themes')||'')+' '+[...b.attributes].map(a=>a.name).join(' ');
+ const m=/\bdark\b|theme-dark/.test(t)?'dark':/\blight\b|theme-light/.test(t)?'light':'';if(m)document.documentElement.classList.add('th-'+m)}catch(e){}})();
 const DATA=__DATA__;
 const $=id=>document.getElementById(id);
 const G={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},VS='︎';

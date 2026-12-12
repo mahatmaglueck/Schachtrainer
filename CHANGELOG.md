@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.19.0 – 2026-12-12
+- Designsystem: alle Farben, Schriftstufen, Abstände und Rundungen als feste Grundwerte an einer Stelle
+- Lesbarkeit: kleinste Schrift 12 px (vorher bis 9 px), Fließtext 16 px, 7 statt 31 Schriftgrößen
+- Einheitliche Rundungen (6 Stufen statt 15) und Schriftstärken
+- Knöpfe einheitlich 40 px hoch, mit Rückmeldung beim Tippen; sichtbarer Fokus für Tastaturbedienung
+- Hell/Dunkel folgt jetzt dem Design der Nextcloud (vorher nur dem Gerät)
+- Automatische Prüfung verhindert neue Abweichungen vom Designsystem
+
 ## 1.18.0 – 2026-12-12
 - Schnellerer Start: Texte werden nur noch in der eingestellten Sprache geladen (Programm 15 % kleiner)
 - In der Nextcloud lädt die Sprachdatei parallel zum Programm statt danach
