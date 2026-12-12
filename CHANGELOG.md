@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.22.1 – 2026-12-12
+- iPhone (Safari): Die Navigationsleiste unten schwebte zu hoch über dem Rand – sie sitzt jetzt direkt unten
+
 ## 1.22.0 – 2026-12-12
 - Eine Icon-Familie für die ganze Oberfläche: 60 Linien-Icons statt Emojis in Knöpfen, Überschriften, Hinweisen, Wappen und Sperren
 - Eigene Abzeichen für Errungenschaften: Medaille mit Stufenring (Bronze ab Stufe 1, Silber ab 3, Gold ab 10), Bereichsfarbe, Icon und Stufenzahl; Siege gegen Gegner zeigen deren Porträt

@@ -470,10 +470,8 @@ body .btn.tdgo{width:100%;min-height:48px;margin-top:var(--sp-3);font-size:var(-
 #sw button{display:inline-flex;align-items:center;gap:6px}.top h1.brand{display:flex;align-items:center;gap:var(--sp-2);letter-spacing:-.01em}.top h1.brand .ic{width:22px;height:22px;color:var(--acc)}#sw .ic{width:16px;height:16px;flex:none}
 .tsub{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%}.tsub::-webkit-scrollbar{display:none}.tsub button{flex:none;white-space:nowrap}@media(min-width:700px){.tsub{flex-wrap:wrap;overflow:visible}}
 @media(max-width:699px){
- body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
- html.iosbar body{padding-bottom:calc(64px + var(--iosb))}
+ body,html.iosbar body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
  .top #sw{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;border-radius:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line)}
- html.iosbar .top #sw{bottom:var(--iosb)}
  .top #sw button{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:var(--fs-xs);border-radius:var(--r-m);min-width:0}
  .top #sw button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .top #sw .ic{width:22px;height:22px}
