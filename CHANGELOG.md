@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.20.0 – 2026-12-12
+- Neue Startseite „Heute“: persönliche Begrüßung, dein Trainer groß im Bild mit Stimmung (nachdenklich, besorgt, stolz, begeistert) und einer Empfehlung für heute
+- Tagesplan mit höchstens drei Übungen und Zeitangabe, „Training beginnen“ startet die erste; Erledigtes hakt sich von selbst ab
+- Die Empfehlung richtet sich nach dir: offene Partie, fällige Wiederholungen, deine schwächste Fähigkeit, nächster Reise-Schritt, Narrenkalender
+- Tagesziel, Serie, Elo und Kapitel auf einen Blick, Reise-Karte mit Bild
+- Die App öffnet jetzt immer mit „Heute“ (Links zu Partien und Einstellungen führen weiter direkt dorthin)
+
 ## 1.19.0 – 2026-12-12
 - Designsystem: alle Farben, Schriftstufen, Abstände und Rundungen als feste Grundwerte an einer Stelle
 - Lesbarkeit: kleinste Schrift 12 px (vorher bis 9 px), Fließtext 16 px, 7 statt 31 Schriftgrößen

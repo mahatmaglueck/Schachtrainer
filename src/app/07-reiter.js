@@ -26,7 +26,7 @@ function charBook(c){
 }
 
 /* ================= Hauptreiter: Lernen | Üben | Spielen ================= */
-const TABS={trainer:['coach'],held:['held'],lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
+const TABS={heute:['heute'],trainer:['coach'],held:['held'],lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
 const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'lernen';
 const EXTM=['prep','tactic','endg','match'];
 function extG(){return mode=='prep'?PR.g:mode=='tactic'?(TC.vg||TC.g):mode=='endg'?EG.g:mode=='match'?MT.g:null}
@@ -34,7 +34,7 @@ function subSel(){
  document.querySelectorAll('.lsub button').forEach(b=>b.classList.toggle('on',b.dataset.l==(view=='auto'||view=='man'?'open':view)));
  document.querySelectorAll('.usub button').forEach(b=>b.classList.toggle('on',b.dataset.u==view));
 }
-function goTab(t){let v;if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
+function goTab(t){let v;if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
 document.querySelectorAll('.lsub button').forEach(b=>b.onclick=()=>{let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
 document.querySelectorAll('.usub button').forEach(b=>b.onclick=()=>{const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v))});
 function infoBlocks(v){[...$('info').children].forEach(el=>{const vw=(el.dataset.vw||'auto man').split(' ');el.classList.toggle('hide',!vw.includes(v))})}

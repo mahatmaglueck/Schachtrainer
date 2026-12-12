@@ -15,12 +15,12 @@
 <style id="iosbarcss">html.iosbar{--iosb:84px}html.iosbar body{padding-bottom:var(--iosb)}@media(max-width:699px){html.iosbar .ced{padding-bottom:calc(var(--iosb) - 8px)}html.iosbar .cedw{align-items:flex-end}}html.iosbar 
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
-<link rel="stylesheet" href="__STCSS__?v=5baf7df6e4">
+<link rel="stylesheet" href="__STCSS__?v=0e558ab71c">
 </head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
 <div class="head" id="head">
  <div class="top"><h1>♞ <span>Eröffnungstrainer</span></h1>
-  <div class="seg" id="sw"><button data-v="trainer" id="swtr">👵 Trainer</button><button data-v="held" data-i18n="tab.hero">Reise</button><button data-v="lernen" data-i18n="tab.learn">Lernen</button><button data-v="ueben" data-i18n="tab.practice">Üben</button><button data-v="spielen" data-i18n="tab.play">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button><button type="button" class="zenb ztopb" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <div class="seg" id="sw"><button data-v="heute" data-i18n="tab.today">Heute</button><button data-v="trainer" id="swtr">👵 Trainer</button><button data-v="held" data-i18n="tab.hero">Reise</button><button data-v="lernen" data-i18n="tab.learn">Lernen</button><button data-v="ueben" data-i18n="tab.practice">Üben</button><button data-v="spielen" data-i18n="tab.play">Spielen</button></div><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button><button type="button" class="zenb ztopb" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
@@ -64,6 +64,7 @@
  </div>
 </div>
 <div id="hview" class="hview hide"></div>
+<div id="today" class="today hide"></div>
 <div id="gmain" class="gmain hide">
  <div class="seg sub usub"><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
  <div class="seg tabs gtabs hide" id="gtabs"><button data-t="list" class="on">Partien</button><button data-t="imp">Import</button><button data-t="exp">Export</button></div>
@@ -2144,8 +2145,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:1f365fc186-->
-<script nonce="__NONCE__" src="__STJS__?v=dcb1d503ea"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:0e65752f5d-->
+<script nonce="__NONCE__" src="__STJS__?v=d16b5dce99"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){
