@@ -134,6 +134,17 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
 
 ## Installation und Update direkt von GitHub
 
+**Direkt in der Nextcloud-Shell** (z. B. als `root@next`) vor dem Update die Nextcloud einschließlich Datenbank sichern. Für die lokale Installation genügen diese Befehle ohne Container-ID und ohne `pct`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh -o update.sh &&
+bash update.sh --local main
+```
+
+Standardpfad ist `/var/www/nextcloud`. Liegt `occ` in einem anderen Ordner, diesen mit `NCDIR` angeben, z. B. `NCDIR=/srv/nextcloud bash update.sh --local main`.
+
+### Alternative über Proxmox
+
 Auf dem Proxmox-Host die Nummer des eigenen Nextcloud-Containers einsetzen. Das Beispiel verwendet 103. Das Skript lädt den Stand von `main` einschließlich der Taktikaufgaben. Ein Release ist dafür nicht erforderlich.
 
 ```bash

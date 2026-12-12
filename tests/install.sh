@@ -53,4 +53,14 @@ if FAIL_ENABLE=1 bash tools/update.sh 999 "$pkg"; then exit 1; fi
 grep -q preserve "$app/marker"
 if EXPECTED_VERSION=0 bash tools/update.sh 999 "$pkg"; then exit 1; fi
 grep -q preserve "$app/marker"
-echo "PASS: install, update, existing puzzle data, backup and rollback."
+# Inside Nextcloud the updater must never run a Proxmox command.
+printf '#!/bin/sh\ntouch "$NCDIR/pct-called"\nexit 99\n' > "$tmp/bin/pct"
+if NCDIR="$tmp/missing" bash tools/update.sh --local "$pkg"; then exit 1; fi
+if FAIL_ENABLE=1 bash tools/update.sh --local "$pkg"; then exit 1; fi
+grep -q preserve "$app/marker"
+bash tools/update.sh --local "$pkg"
+test ! -e "$app/marker"
+test ! -e "$NCDIR/pct-called"
+grep -q '"fork"' "$app/data/puzzles.json"
+cmp js/st-app.js "$app/js/st-app.js"
+echo "PASS: Proxmox and local install, update, existing puzzle data, backup and rollback."
