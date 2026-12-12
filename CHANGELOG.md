@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.23.0 – 2026-12-12
+- Koordinaten größer und kräftiger, jeweils in der Gegenfarbe des Feldes – auch bei gedrehtem Brett und im Dunkelmodus gut lesbar
+- Letzter Zug deutlicher markiert (Start- und Zielfeld)
+- Hinweisfeld mit blauem Rahmen und leichter Füllung, Fehlerfeld klarer
+- Pfeile und Feldfarben kommen aus dem Designsystem (eigene Brett-Grundwerte)
+- Richtige Züge leuchten kurz grün mit Häkchen auf dem Brett: Taktik, Eröffnungs-Training, Fehler-Puzzles und „Finde den besseren Zug“
+- Zugnavigation mit größeren Tippflächen (44 px)
+
 ## 1.22.1 – 2026-12-12
 - iPhone (Safari): Die Navigationsleiste unten schwebte zu hoch über dem Rand – sie sitzt jetzt direkt unten
 

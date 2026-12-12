@@ -23,6 +23,8 @@
  /* Schatten und Bewegung */
  --sh-1:0 1px 2px #0000001f;--sh-2:0 8px 24px #00000018;--ease:cubic-bezier(.2,.8,.2,1);--dur:.25s;
  --tap:40px;
+ /* Brett */
+ --b-last:#d9b44a73;--b-sel:#2f7d4f66;--b-hint:#3a7dd6;--b-err:#b23b3b80;--b-dest:#0000002e;--b-good:#2f7d4f;--b-bad:#c0392b;--b-plan:#6b6b6b;
  color-scheme:light}
 :root.th-dark{--bg:#18181a;--card:#222224;--surf:#212123;--surf2:#2b2b2e;--ink:#ececec;--mute:#a0a0a0;--line:#333336;--hair:#ffffff0d;--acc:#d6a670;--acc-ink:#1b1b1b;--acc-soft:#d6a67014;--light:#d4cab8;--dark:#93887a;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root:not(.th-light){--bg:#18181a;--card:#222224;--surf:#212123;--surf2:#2b2b2e;--ink:#ececec;--mute:#a0a0a0;--line:#333336;--hair:#ffffff0d;--acc:#d6a670;--acc-ink:#1b1b1b;--acc-soft:#d6a67014;--light:#d4cab8;--dark:#93887a;color-scheme:dark}}
@@ -59,7 +61,7 @@ select{width:100%;padding:10px 12px;border-radius:var(--r-m);border:1px solid va
 .sq{position:relative;overflow:hidden;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .sq.l{background:var(--light)}.sq.d{background:var(--dark)}
 .sq.last{box-shadow:inset 0 0 0 999px #e9c46a55}.sq.sel{box-shadow:inset 0 0 0 999px #2f7d4f66}
-.sq.hint{box-shadow:inset 0 0 0 4px #3a7dd6}.sq.err{box-shadow:inset 0 0 0 999px #b23b3b77}
+.sq.hint{box-shadow:inset 0 0 0 4px var(--b-hint)}.sq.err{box-shadow:inset 0 0 0 999px var(--b-err)}
 .sq.dot::before{content:"";position:absolute;width:26%;height:26%;border-radius:50%;background:#0000002e}
 .sq.cap::before{content:"";position:absolute;inset:6%;border-radius:50%;box-shadow:inset 0 0 0 4px #0000002e}
 .pc{display:block;font-size:min(9vw,38px);font-size:10.5cqw;line-height:1;height:1em;font-family:"Segoe UI Symbol","DejaVu Sans","Noto Sans Symbols 2","Apple Symbols",sans-serif;pointer-events:none;position:relative}
@@ -412,7 +414,7 @@ body .btn.big,body .gbig .btn.big{width:100%;margin-top:10px}body .gbig{gap:6px;
 body .zbtns{gap:6px;margin-top:6px}body .row{gap:6px;margin-top:6px}body #playrow.p4{gap:6px}
 body .btn.sm,body .tgb .btn.tl.sm{min-height:30px;padding:5px 10px;font-size:var(--fs-s)}
 body .zbtns>#zchatb{flex:0 0 44px;font-size:var(--fs-m)}
-body .vnav .zarr,body #znav .zarr{height:34px;flex-basis:38px;width:38px;font-size:var(--fs-xs)}
+body .vnav .zarr,body #znav .zarr{height:var(--tap);flex-basis:44px;width:44px;font-size:var(--fs-xs);border-radius:var(--r-m)}body .vnav .zarr .ic,body #znav .zarr .ic{width:20px;height:20px}body .vnav .navnext{height:var(--tap)}
 body .seg button{padding:6px 10px}body .oswap{height:34px;flex-basis:34px}
 /* ===== Couture: Flächen statt Linien, eine Akzentfarbe, klare Schriftstufen ===== */
 body .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
@@ -899,13 +901,21 @@ piece.fading {
 /* Brett (chessground) – Farben und Markierungen wie bisher */
 .board.cgb{display:block;position:relative;overflow:visible}.board.cgb>.cg-wrap{width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .cgb cg-board{background-color:var(--light);background-image:conic-gradient(var(--dark) 0 90deg,transparent 90deg 180deg,var(--dark) 180deg 270deg,transparent 270deg);background-size:25% 25%;border-radius:var(--r-s)}
-.cgb cg-board square.last-move{background-color:#e9c46a66}.cgb cg-board square.selected{background-color:#2f7d4f66}
-.cgb cg-board square.move-dest{background:radial-gradient(#0000002e 22%,transparent 23%)}.cgb cg-board square.move-dest:hover{background:#2f7d4f40}
-.cgb cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,#0000002e 80%)}
-.cgb cg-board square.check{background:radial-gradient(ellipse at center,#ff0000 0%,#e70000 25%,rgba(169,0,0,0) 89%,rgba(158,0,0,0) 100%)}
-.cgb cg-board square.hint{box-shadow:inset 0 0 0 4px #3a7dd6}.cgb cg-board square.err{background-color:#b23b3b77}
-.cgb coords{font-size:clamp(9px,2.6cqw,12px);font-weight:600}.cgb coords.ranks{left:2px;top:1px;flex-direction:column-reverse}.cgb coords.ranks coord{transform:none;text-align:left;padding-left:1px}.cgb coords.files{bottom:0;left:0;text-transform:none}.cgb coords.files coord{text-align:right;padding-right:3px}
-.cgb coords coord{color:#0000008c!important;text-shadow:0 0 2px #fff8}
+.cgb cg-board square.last-move{background-color:var(--b-last)}.cgb cg-board square.last-move:not(.oc){box-shadow:inset 0 0 0 2px #b8902a40}.cgb cg-board square.selected{background-color:var(--b-sel)}
+.cgb cg-board square.move-dest{background:radial-gradient(var(--b-dest) 22%,transparent 23%)}.cgb cg-board square.move-dest:hover{background:color-mix(in srgb,var(--b-good) 25%,transparent)}
+.cgb cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,var(--b-dest) 80%)}
+.cgb cg-board square.check{background:radial-gradient(ellipse at center,#ff2b2b 0%,#e70000 25%,#a9000000 89%,#9e000000 100%)}
+.cgb cg-board square.hint{box-shadow:inset 0 0 0 4px var(--b-hint);background:color-mix(in srgb,var(--b-hint) 14%,transparent)}.cgb cg-board square.err{background-color:var(--b-err)}
+/* Koordinaten: kräftiger, jeweils in der Gegenfarbe des Feldes */
+.cgb coords{font-size:clamp(11px,3.4cqw,14px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:0}.cgb coords.ranks{left:3px;top:2px;flex-direction:column-reverse}.cgb coords.ranks coord{transform:none;text-align:left;padding-left:1px}.cgb coords.files{bottom:1px;left:0;text-transform:none}.cgb coords.files coord{text-align:right;padding-right:4px}
+.cgb coords coord{opacity:1}
+.cgb coords coord:nth-child(odd),.cgb coords.black coord:nth-child(even){color:#fff!important;text-shadow:0 1px 1.5px #0006!important}
+.cgb coords coord:nth-child(even),.cgb coords.black coord:nth-child(odd){color:color-mix(in srgb,var(--dark) 45%,#000)!important;text-shadow:none!important}
+/* Rückmeldung bei einem richtigen Zug */
+.cgfx{position:absolute;inset:0;pointer-events:none;z-index:7}.cgok{position:absolute;width:12.5%;height:12.5%;border-radius:var(--r-xs);box-shadow:inset 0 0 0 3px var(--b-good);background:color-mix(in srgb,var(--b-good) 22%,transparent);animation:cgok .95s var(--ease) forwards}
+.cgok i{position:absolute;right:-12%;top:-12%;width:46%;height:46%;border-radius:50%;background:var(--b-good);color:#fff;display:grid;place-items:center;box-shadow:0 2px 6px #0005}.cgok i .ic{width:70%;height:70%;stroke-width:3}
+@keyframes cgok{0%{opacity:0;transform:scale(.85)}18%{opacity:1;transform:scale(1.04)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cgok{animation:cgokr .95s forwards}@keyframes cgokr{0%,80%{opacity:1}100%{opacity:0}}}
 .cgb piece{-webkit-tap-highlight-color:transparent}.cgb piece.ghost{opacity:.35}.cgb piece.dragging{z-index:12;cursor:grabbing}
 .cgbadges{position:absolute;inset:0;pointer-events:none;z-index:6}.cgbadges>span{position:absolute;width:12.5%;height:12.5%}.cgbadges .badge{position:absolute}
 </style></head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
@@ -3302,6 +3312,10 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}
   bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span style="left:${x*12.5}%;top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
  if(prev!==place&&el.__fxCb)try{el.__fxCb()}catch(e){stErr(e)}}
+/* Kurze Bestätigung auf dem Brett: Feld leuchtet grün, kleines Häkchen */
+function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=el.querySelector(':scope>.cgfx');if(!fx){fx=document.createElement('div');fx.className='cgfx';el.appendChild(fx)}
+ const f=sq.charCodeAt(0)-97,r=+sq[1]-1,fl=!!el.__cgFlip,x=fl?7-f:f,y=fl?r:7-r,d=document.createElement('span');d.className='cgok';d.style.left=x*12.5+'%';d.style.top=y*12.5+'%';d.innerHTML='<i>'+icon('check')+'</i>';
+ fx.appendChild(d);setTimeout(()=>d.remove(),1000)}catch(e){stErr(e)}}
 function curFullFen(){try{if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){stErr(e)}return cgFull(curFen(),ply%2?'b':'w')}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 /* Reise: „einmal mit Erklärung durchspielen“ zählt, sobald das Ende der Variante erreicht ist */
@@ -3378,6 +3392,8 @@ function animate(B){
 /* ---------- Pfeile auf dem Brett ---------- */
 let arrowsOn=ls.get('ot-arrows','1')!='0';
 const COL={a:'#c0392b',p:'#2f7d4f',l:'#6b6b6b',x:'#c0392b',b:'#2f7d4f'};
+/* Pfeilfarben aus dem Designsystem (Brett-Grundwerte), Rückfall auf die festen Werte */
+const COLV={a:'--b-bad',p:'--b-good',l:'--b-plan',x:'--b-bad',b:'--b-good'};const colOf=k=>`var(${COLV[k]},${COL[k]})`;
 function xy(s){const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(flip?7-f:f)+.5,(flip?r:7-r)+.5]}
 function overlay(){
  let sv=$('ov'),gm=mode=='game',i=(!gm&&!EXTM.includes(mode)&&line.ann&&!(mode=='play'&&!book))?bookPly()-1:-1,items=EXTM.includes(mode)?extArrows():gm?(arrowsOn?gOverlayItems():[]):((arrowsOn&&i>=0&&line.ann[i])||[]);
@@ -3385,12 +3401,12 @@ function overlay(){
  $('legend').classList.toggle('hide',gm||EXTM.includes(mode)||!items.length||(mode=='play'&&view=='spiel'));$('glegend').classList.toggle('hide',!gm||!items.length);
  $('arrows').textContent=arrowsOn?'Pfeile aus':'Pfeile an';$('arrows').classList.toggle('hide',!line.ann);
  if(!items.length){sv.innerHTML='';return}
- let h='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>';
+ let h='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${colOf(k)}"/></marker>`).join('')+'</defs>';
  items.forEach(([k,v,w])=>{
   if(k=='k'){const[x,y]=xy(v);h+=`<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="#e0a030" stroke-width=".07" opacity=".9"/>`;return}
   const[x1,y1]=xy(v.slice(0,2)),[x2,y2]=xy(v.slice(2,4)),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),e=.3;
   const ex=x2-dx/L*e,ey=y2-dy/L*e;
-  h+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${COL[k]}" stroke-width="${w||.13}" stroke-linecap="round" opacity="${k=='l'?.7:.8}" ${k=='l'?'stroke-dasharray=".22 .16"':''} marker-end="url(#m${k})"/>`});
+  h+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" style="stroke:${colOf(k)}" stroke-width="${w||.14}" stroke-linecap="round" opacity="${k=='l'?.7:.85}" ${k=='l'?'stroke-dasharray=".22 .16"':''} marker-end="url(#m${k})"/>`});
  sv.innerHTML=h;
 }
 $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0');overlay()};
@@ -4062,7 +4078,7 @@ function tacCard(){
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return;const want=TC.sol[TC.step];
  const t=new Chess(TC.g.fen());const m=mvUci(t,r.u);const mate=m&&t.in_checkmate();
- if(r.u.slice(0,4)==want.slice(0,4)||mate){mvUci(TC.g,mate?r.u:want);TC.step++;TC.arrow=null;hintSq=null;
+ if(r.u.slice(0,4)==want.slice(0,4)||mate){mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
   if(TC.step>=TC.sol.length||mate){tacDone(true);return}
   TC.msg='Richtig! Weiter …';draw();TC.busy=true;setTimeout(()=>{TC.busy=false;if(mode!='tactic')return;mvUci(TC.g,TC.sol[TC.step]);TC.step++;TC.msg='Und jetzt?';draw()},500);return}
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
@@ -5039,7 +5055,7 @@ function tap(n,B){
  if(!sel){if(!mine)return;sel=n;errSq=null;draw();return}
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
- if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
+ if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
  else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
 }
 
@@ -5450,7 +5466,7 @@ async function zTap(n){
  Z.msg=`${de(m.san)} ist nicht besser (${fmtEval(e)}). Versuch es nochmal${Z.tries>=2?' oder nimm einen Tipp':''}.`;Z.msgBad=true;renderZen();
 }
 function zRecord(k,r){if(!puzzleList().includes(k))return;loadPRes();P.res[k]=r;savePRes()}
-function zSolved(u,text){zRecord(Z.k,Z.hinted||Z.tries>1?'retry':'ok');Z.hint=null;const g=new Chess(GV.fens[Z.k]);g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});Z.st='solved';Z.u=u;Z.fen=g.fen();Z.msg=text+(Z.tries>1?` (${Z.tries} Versuche)`:'');log('Üben',`Zug ${Z.k+1}: gelöst nach ${Z.tries} Versuch(en)`);renderZen()}
+function zSolved(u,text){setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);zRecord(Z.k,Z.hinted||Z.tries>1?'retry':'ok');Z.hint=null;const g=new Chess(GV.fens[Z.k]);g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});Z.st='solved';Z.u=u;Z.fen=g.fen();Z.msg=text+(Z.tries>1?` (${Z.tries} Versuche)`:'');log('Üben',`Zug ${Z.k+1}: gelöst nach ${Z.tries} Versuch(en)`);renderZen()}
 /* Bodenblätter: Chat, Protokoll */
 function sheet(id){$('zlogsheet').classList.toggle('hide',id!='zlogsheet');$('zsheet').classList.toggle('hide',id!='zsheet');$('zen').classList.toggle('chat-on',id=='zsheet');$('zmenu').classList.add('hide');if(id=='zlogsheet'){renderLog();if(window.__SERVER)srvUsage()}if(id=='zsheet')renderChat();}
 
@@ -5494,7 +5510,7 @@ async function pTap(n){
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
  if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
- const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;
+ const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
  if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();

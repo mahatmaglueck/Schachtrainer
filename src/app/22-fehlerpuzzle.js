@@ -38,7 +38,7 @@ async function pTap(n){
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
  if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
- const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;
+ const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
  if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();

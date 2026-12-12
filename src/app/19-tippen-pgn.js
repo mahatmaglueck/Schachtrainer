@@ -8,7 +8,7 @@ function tap(n,B){
  if(!sel){if(!mine)return;sel=n;errSq=null;draw();return}
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
- if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
+ if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
  else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
 }
 
