@@ -20,52 +20,66 @@ function tdGreet(){const h=new Date().getHours();return h<5?stT(['Gute Nacht','G
 function tdCnt(){const c=(HJ.s&&HJ.s.cnt)||{};return{line:c.line||0,tac:(c.tac||0)+(c.own||0),end:c.end||0,games:(HJ.s&&HJ.s.eloN)||0}}
 /* Schwächste Fähigkeit aus dem Leistungsprofil (nur mit genug Daten) */
 function tdWeak(){try{if(!TV.data)return null;const sk=TV.sk||tvSkills();let w=null;TVK.forEach(k=>{const s=sk[k];if(s&&s.v!=null&&s.n>=3&&(!w||s.v<w.v))w={k,v:s.v,l:s.l}});return w&&w.v<6.5?w:null}catch(e){return null}}
-/* Alle möglichen Übungen für heute, wichtigste zuerst */
+/* Daily tasks are concrete snapshots. Rendering never changes their target. */
+function tdEvents(){try{return JSON.parse(ls.get('ot-training-events','null'))||{seq:0,items:[]}}catch(e){return{seq:0,items:[]}}}
+function tdEvent(kind,payload){const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 function tdCands(){
- const st=stgCur(),out=[],add=o=>{if(!out.some(x=>x.id==o.id))out.push(o)};
+ const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=coach().id;
  let R=null;try{R=spLoad()}catch(e){}
- if(R){const c=allOpp().find(x=>x.id==R.c);add({id:'resume',ic:'play',t:stT(['Partie fortsetzen','Resume your game']),s:c?stT(['gegen {n}','against {n}']).replace('{n}',c.n):'',min:5,
-  f:c?stT(['Deine Partie gegen {n} wartet noch auf dich.','Your game against {n} is still waiting for you.']).replace('{n}',c.n):'',go:()=>goTab('spielen')})}
- if(st<6&&((HJ.s&&HJ.s.eloN)||0)<5)add({id:'game',ic:'game',t:stT(['Eine Partie spielen','Play a game']),s:stT(['gegen einen Gegner deiner Stärke','against an opponent at your level']),min:10,
-  f:((HJ.s&&HJ.s.eloN)||0)?stT(['Spiel eine Partie – danach gibt es etwas Neues für dich.','Play a game – afterwards there’s something new for you.']):stT(['Spiel heute deine erste Partie – danach schauen wir sie uns gemeinsam an.','Play your first game today – afterwards we’ll look at it together.']),
-  go:()=>goTab('spielen')});
- const due=(()=>{try{return srsCount()}catch(e){return 0}})();
+ if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
+ const o=olSpec();if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
  const weak=tdWeak();
- const rep=due?{id:'rep',ic:'rep',t:stT(['Eröffnungen wiederholen','Review openings']),s:(due==1?stT(['1 Variante fällig','1 line due']):stT(['{n} Varianten fällig','{n} lines due']).replace('{n}',due)),min:Math.min(8,2*due),
-  f:due==1?stT(['Eine Eröffnung ist heute zur Wiederholung fällig.','One opening is due for review today.']):stT(['{n} Eröffnungen sind heute zur Wiederholung fällig.','{n} openings are due for review today.']).replace('{n}',due),
-  go:()=>{ls.set('ot-lsub','open');ls.set('ot-openmode','auto');goTab('lernen')}}:null;
- const tac=st>=2?(()=>{let th='';try{const p=tvTacPlan(null,weak&&weak.k=='safe'?'safe':'tac');th=tvTheme(p.theme)}catch(e){}return{id:'tac',ic:'tac',t:stT(['Taktik trainieren','Train tactics']),s:th?stT(['Thema: {t}','Theme: {t}']).replace('{t}',th):stT(['5 Aufgaben','5 puzzles']),min:5,
-  go:()=>{ls.set('ot-lsub','taktik');goTab('lernen')}}})():null;
- const end=st>=4?{id:'end',ic:'end',t:stT(['Endspiel üben','Practise an endgame']),s:stT(['eine Lektion','one lesson']),min:5,go:()=>{ls.set('ot-lsub','endspiel');goTab('lernen')}}:null;
- /* Die Schwäche bestimmt, was nach vorne rückt */
- const wf=weak?stT(['Gerade hakt es noch bei „{s}“. Daran arbeiten wir heute.','Right now “{s}” is still holding you back. That’s what we work on today.']).replace('{s}',weak.l):'';
- if(weak){const m={open:rep,end,tac,safe:tac,mid:tac}[weak.k];if(m)add(Object.assign({},m,{f:wf,weak:1}))}
- if(rep)add(rep);
- const a=(()=>{try{return hjActive()}catch(e){return null}})();
- if(a){const c=HCH.find(x=>x.id==a.ch),i=HCH.indexOf(c)+1;add({id:'reise',ic:'map',k:a.k,t:stT(['Reise: {t}','Journey: {t}']).replace('{t}',HL(a,'t')),s:`${HJT('chapter')} ${i} · ${HL(c,'t')}`,min:5,
-  f:stT(['Auf deiner Reise wartet „{t}“.','“{t}” is waiting on your journey.']).replace('{t}',HL(a,'t')),go:()=>goTab('held')})}
- try{(typeof hjSideOpen=='function'?hjSideOpen():[]).filter(c=>c.nar&&!narHave(c)).slice(0,1).forEach(c=>add({id:'nar',ic:'cal',k:c.id,t:HL(c,'t'),s:stT(['Gustavs Narrenkalender','Gustav’s Fool’s Calendar']),min:5,
-  f:stT(['Heute ist ein besonderer Tag: {t}.','Today is a special day: {t}.']).replace('{t}',HL(c,'t')),go:()=>goTab('held')}))}catch(e){stErr(e)}
- if(tac)add(tac);if(end)add(end);
- add({id:'game',ic:'game',t:stT(['Eine Partie spielen','Play a game']),s:stT(['gegen einen Gegner deiner Stärke','against an opponent at your level']),min:10,f:stT(['Eine gute Partie ist das beste Training.','A good game is the best training.']),go:()=>goTab('spielen')});
- return out}
-/* Tagesplan: einmal am Tag festlegen, Erledigtes über die Zähler erkennen */
+ if(st>=2){let theme='hangingPiece';try{theme=tvTacPlan(null,weak&&weak.k==='safe'?'safe':'tac').theme}catch(e){}
+  const target=(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles;
+  add({id:'tac',ic:'tac',action:'tac',theme,target,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
+ if(st>=4){const Rg=egRes(),e=ENDG.find(x=>!Rg[x.id])||ENDG[0];if(e)add({id:'end',ic:'end',action:'end',eg:e.id,t:olT('Endspiel üben','Practise an endgame'),s:e.t,min:5,f:olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')})}
+ // The journey is supplementary to the daily learning lesson, never a competing mandatory opening curriculum.
+ const a=hjActive();if(a)add({id:'reise',ic:'map',action:'reise',step:a.k,t:olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t')),s:olT('Ein Schritt in deiner Geschichte','One step in your story'),min:5,f:olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')});
+ add({id:'game',ic:'game',action:'game',t:olT('Eine Partie spielen','Play a game'),s:olT('Gelerntes anwenden','Apply what you learned'),min:10,f:olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')});
+ try{(typeof hjSideOpen==='function'?hjSideOpen():[]).filter(c=>c.nar&&!narHave(c)).slice(0,1).forEach(c=>add({id:'nar',ic:'cal',action:'nar',nar:c.id,t:HL(c,'t'),s:olT('Gustavs Narrenkalender','Gustav’s Fool’s Calendar'),min:5}))}catch(e){stErr(e)}
+ return out;
+}
+function tdGo(t){
+ if(t.action==='opening'){olStart(t.lesson);return}
+ if(t.action==='tac'){HJ.train=null;hjBackHide();TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+t.theme);return}
+ if(t.action==='end'){HJ.train=null;hjBackHide();const i=ENDG.findIndex(e=>e.id===t.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}tvGo('end');return}
+ if(t.action==='reise'){const a=hjStep(t.step);if(a)HJ.open=a.ch;goTab('held');return}
+ if(t.action==='nar'){HJ.open=t.nar;goTab('held');return}
+ goTab('spielen');
+}
+function tdText(t){
+ const x=Object.assign({},t);
+ if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
+ if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
+ if(t.action==='tac'&&t.solved)x.s+=' · '+olT('Gelöst: {n} von {m}','Solved: {n} of {m}').replace('{n}',Math.min(t.solved,t.target)).replace('{m}',t.target);
+ if(t.action==='end'){x.t=olT('Endspiel üben','Practise an endgame');const e=ENDG.find(e=>e.id===t.eg);x.s=e?trRaw(e.t):'';x.f=olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')}
+ if(t.action==='game'){x.t=olT('Eine Partie spielen','Play a game');x.s=olT('Gelerntes anwenden','Apply what you learned');x.f=olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')}
+ if(t.action==='resume'){x.t=olT('Partie fortsetzen','Resume your game');x.f=olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')}
+ if(t.action==='reise'){const a=hjStep(t.step);if(a)x.t=olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t'));x.s=olT('Ein Schritt in deiner Geschichte','One step in your story');x.f=olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')}
+ if(t.action==='nar'){const n=HNAR.find(n=>n.id===t.nar);if(n)x.t=HL(n,'t');x.s=olT('Gustavs Narrenkalender','Gustav’s Fool’s Calendar')}
+ return x;
+}
 function tdPlan(){
- const d=hjToday();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
- const C=tdCands();
- if(!P||P.d!=d||!Array.isArray(P.ids)){P={d,ids:C.slice(0,3).map(x=>x.id),base:tdCnt(),step:(()=>{try{const a=hjActive();return a?a.k:''}catch(e){return''}})(),nar:''};ls.set('ot-today',JSON.stringify(P))}
- const now=tdCnt();
- const done=id=>{switch(id){
-  case'resume':return!C.some(x=>x.id=='resume');
-  case'game':return now.games>P.base.games;
-  case'rep':return now.line-P.base.line>=3||!C.some(x=>x.id=='rep');
-  case'tac':return now.tac-P.base.tac>=5;
-  case'end':return now.end>P.base.end;
-  case'reise':return!!(P.step&&HJ.s.done[P.step]);
-  case'nar':return!C.some(x=>x.id=='nar');
-  default:return false}};
- const tasks=P.ids.map(id=>{const c=C.find(x=>x.id==id)||{id,ic:id=='resume'?'play':id,t:'',s:'',min:0,go:()=>{}};return Object.assign({},c,{done:done(id)})}).filter(t=>t.t||t.done);
- return{P,tasks,C}}
+ const d=hjToday(),co=coach().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
+ if(!P||P.v!==2||P.d!==d||P.coach!==co||!Array.isArray(P.tasks)){
+  const C=tdCands();P={v:2,d,coach:co,tasks:C.slice(0,3),base:tdCnt(),seq:E.seq,started:Date.now()};
+ }
+ const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
+ for(const t of P.tasks){if(t.done)continue;switch(t.action){
+  case'opening':t.done=ST_LEARNING.completed(t.lesson,E.items,P.seq,lmGet()[t.lesson.name],P.started);break;
+  case'tac':{
+   const solved=new Set(events.filter(e=>e.kind==='tac'&&!e.own&&e.themes.includes(t.theme)).map(e=>e.puzzle||e.seq));
+   t.solved=Math.max(t.solved||0,solved.size);t.done=t.solved>=t.target;break;
+  }
+  case'end':t.done=events.some(e=>e.kind==='end'&&e.id===t.eg);break;
+  case'game':case'resume':t.done=now.games>P.base.games;break;
+  case'reise':t.done=!!HJ.s.done[t.step];break;
+  case'nar':t.done=!!(HJ.s.nar&&HJ.s.nar[t.nar]);break;
+ }}
+ ls.set('ot-today',JSON.stringify(P));
+ return{P,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
+}
+
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
 function tdRender(){
  const el=$('today');if(!el||!HJ.s)return;
@@ -99,7 +113,7 @@ ${a?`<button type="button" class="tdreise" id="tdreise" style="background-image:
  const r=$('tdreise');if(r)r.onclick=()=>goTab('held');
 }
 async function tdOpen(){
- tdRender();
+ const el=$('today');if(el&&!el.childElementCount)el.textContent=olT('Dein Lernfortschritt wird geladen …','Loading your learning progress …');
  try{const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){stErr(e)}})();
-  await Promise.all([hjSync(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
+  await Promise.all([hjSync(),stPull(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
  if(view=='heute')tdRender()}

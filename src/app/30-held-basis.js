@@ -107,7 +107,17 @@ function hjProg(s){if(s.task.type!='count')return null;const b=HJ.s.base[s.k];re
 function hjTick(){const t=hjToday(),D=HJ.s.day;if(D.d!=t){D.d=t;D.n=0}D.n++;
  if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;try{hjBest()}catch(e){stErr(e)}HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
 function hjStreak(){const S=HJ.s.streak;return S.last==hjToday()||S.last==hjToday(1)?S.n:0}
-function hjCount(k){try{if(k=='end'&&HJ.s.wm&&HJ.s.wm.type=='endg')wmAdd(1,'endgame')}catch(e){stErr(e)}
+function hjCount(k){
+ // Opening missions must match the requested line, side and exercise.
+ if(k==='line'){
+  const active=hjActive(),tk=active&&active.task;
+  if(tk&&tk.m==='line'&&tk.rep!=null){
+   const r=REP[tk.rep],o=olActive();
+   if(line!==r.line||side!==r.side||mode!==(tk.mode||'drill'))return;
+   if(mode==='drill'&&(errs||openingHints||o&&(o.stage!=='recall'||o.count!==ST_LEARNING.ownCount(line,side))))return;
+  }
+ }
+ try{if(k=='end'&&HJ.s.wm&&HJ.s.wm.type=='endg')wmAdd(1,'endgame')}catch(e){stErr(e)}
  HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjTick();hjArm();
  let fin=[];[hjActive(),...(typeof hjSideAll=='function'?hjSideAll():[])].forEach(a=>{if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n&&(!HJ.train||a.k==HJ.train)){hjDone(a,20);fin.push(a)}});
  if(fin.length)hjBackShow(fin.find(a=>a.k==HJ.train)||fin[0]);

@@ -19,14 +19,25 @@ function pop(){
  else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
- if(line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
- const nmb=line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
+ const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
+ if(testing){lb=trRaw(side==='w'?'Weiß':'Schwarz');num=sd='';tx=olDetail(lesson)}
+ if(!testing&&line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
+ const nmb=!testing&&line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
  if(coOnL()&&tx)tx=coBubHTML(tx,'',nmb);else if(tx)tx+=nmb;
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  {const b=$('otext').querySelector('[data-nm]');if(b)b.onclick=e=>{e.stopPropagation();NMV.on=!NMV.on;pop()}}
  // Kopf + Fortschritt + Zeitleiste
- const n=line.san.length,cur=mode=='play'&&game?Math.min(game.history().length,n):ply;
- $('otitle').textContent=line.name;$('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=`${cur}/${n}`;
+ const n=olLimit(),cur=mode=='play'&&game?Math.min(game.history().length,n):ply;
+ $('otitle').textContent=trRaw(line.name);
+ if(lesson){
+  const progress=mode==='learn'?Math.floor((ply+(side==='w'?1:0))/2):lesson.solved.size;
+  $('oprog').style.width=100*progress/lesson.count+'%';
+  $('oprogtx').textContent=progress+'/'+lesson.count;
+  if(mode==='drill')return;
+ }else{
+  $('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=cur+'/'+n;
+ }
+
  $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" style="left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};

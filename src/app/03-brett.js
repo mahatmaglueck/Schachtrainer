@@ -13,7 +13,7 @@ function vwBuild(g){const n=vwLen(g);VW.src=g;VW.n=n;
 function vwSet(k){const g=vwG();if(!g)return;const n=vwLen(g);k=Math.max(0,Math.min(n,k));if(k>=n){VW.k=null;sel=null;draw();return}vwBuild(g);VW.k=k;sel=null;hintSq=null;draw()}
 function vwCur(){const g=vwG();return vwOk()?VW.k:vwLen(g)}
 function navGo(d){
- if(mode=='learn'){ply=d=='f'?0:d=='l'?line.san.length:Math.max(0,Math.min(line.san.length,ply+d));draw();return}
+ if(mode=='learn'){const max=olLimit();ply=d=='f'?0:d=='l'?max:Math.max(0,Math.min(max,ply+d));draw();return}
  if(mode=='game'){gnav(i=>d=='f'?0:d=='l'?GV.san.length:i+d);return}
  if(mode=='prep'&&PR.mode=='explore'&&!PR.drill){if(d=='f'){while(PR.g.history().length){const m=PR.g.undo();PR.redo.push(m)}}else if(d=='l'){while(PR.redo.length)PR.g.move(PR.redo.pop())}else prepNav(d);sel=null;draw();return}
  if(mode=='tactic'&&vwOwn()){tacStop();tacView(d=='f'?0:d=='l'?TC.vh.length:TC.vi+d);return}
@@ -21,7 +21,7 @@ function navGo(d){
 function navUi(){const nv=$('nav');if(!nv)return;const show=!['idle'].includes(mode)&&!!(vwOwn()||vwG());
  nv.classList.toggle('trk',mode=='learn'||mode=='game');
  let k,n,san;
- if(mode=='learn'){k=ply;n=line.san.length;san=line.san}else if(mode=='game'){k=GV.i;n=GV.san.length;san=GV.san}
+ if(mode=='learn'){k=ply;n=olLimit();san=line.san}else if(mode=='game'){k=GV.i;n=GV.san.length;san=GV.san}
  else if(mode=='prep'&&vwOwn()){const h=PR.g.history();k=h.length;n=k+PR.redo.length;san=h.concat(PR.redo.slice().reverse().map(m=>m.san))}
  else if(mode=='tactic'&&vwOwn()){k=TC.vi;n=TC.vh.length;san=TC.vh.map(m=>m.san)}
  else{const g=vwG();if(!g){nv.classList.add('hide');return}n=vwLen(g);k=vwCur();san=vwOk()?VW.sans:(g=='line'?line.san.slice(0,n):g.history())}
@@ -69,17 +69,18 @@ function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=e
 function curFullFen(){try{if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){stErr(e)}return cgFull(curFen(),ply%2?'b':'w')}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 /* Reise: „einmal mit Erklärung durchspielen“ zählt, sobald das Ende der Variante erreicht ist */
-let hjLearnKey=null;function hjLearnEnd(){try{if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line')}catch(e){stErr(e)}}
-function draw(){setTimeout(hjLearnEnd,0);
+let hjLearnKey=null;function hjLearnEnd(){try{if(olActive()){olLearnEnd();return}if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line')}catch(e){stErr(e)}}
+function draw(){olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
  const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';
- cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(line.san.length,Math.round((e.clientX-r.left)/r.width*line.san.length)));draw()}}
+ cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
  animate(B);
  ['bp','bn'].forEach(id=>$(id).disabled=mode!='learn'&&mode!='prep'&&!(mode=='game'&&GV.sub=='review'&&GV.loaded));if(mode=='prep'){$('bp').disabled=PR.mode!='explore'||!PR.g.history().length;$('bn').disabled=PR.mode!='explore'||!PR.redo.length}
- const n=line.san.length;
+ const n=olLimit();
  if(mode=='game')$('stat').textContent=GV.loaded?(GV.sub=='review'?`Halbzug ${GV.i} von ${GV.san.length}`:''):'';
  else if(mode=='learn'||EXTM.includes(mode))$('stat').textContent='';
+ else if(olActive())$('stat').textContent='';
  else if(mode=='drill')$('stat').textContent=`Fortschritt ${ply}/${n} · Fehler: ${errs}`;
  else if(game)$('stat').textContent=`Zug ${Math.ceil(game.history().length/2)||0} · ${book?'in der Hauptvariante':'freies Spiel'}`;
  $('undo').disabled=thinking||!game||game.history().length==0||PG.over||(coachOn()&&(CO.busy||CO.wait));$('newgame').disabled=thinking;{const sp=view=='spiel',over=!!(game&&(game.game_over()||PG.over));$('playrow').classList.toggle('p4',sp);
@@ -91,7 +92,7 @@ function draw(){setTimeout(hjLearnEnd,0);
  try{navUi()}catch(e){stErr(e)}
  try{zenDone()}catch(e){stErr(e)}
  try{ckSync()}catch(e){stErr(e)}
- renderMoves();chap();pop();overlay();$('pgn').value=pgn();
+ renderMoves();chap();pop();overlay();$('pgn').value=olActive()&&OTRAIN.stage==='recall'&&!OTRAIN.done?'':pgn();
 }
 function renderMoves(){/* Zugliste steckt im Lernkapitel */}
 
@@ -100,10 +101,10 @@ function bookPly(){if(mode=='play'&&game)return book?game.history().length:-1;re
 function chap(){
  const c=line.ch,el=$('chap');if(!c){el.innerHTML='';return}
  const bp=bookPly();
- el.innerHTML=`<p>${c.intro}</p>`+c.m.map((x,i)=>{const hid=(mode=='drill'&&i>=ply)||(mode=='play'&&(bp<0?false:i>=bp));
+ el.innerHTML=`<p>${c.intro}</p>`+c.m.slice(0,olLimit()).map((x,i)=>{const hid=(mode=='drill'&&i>=ply)||(mode=='play'&&(bp<0?false:i>=bp));
   return `<div class="st ${i+1==bp?'cur':''} ${hid?'hid':''}" data-p="${i+1}"><div class="mvx"><b>${Math.floor(i/2)+1}${i%2?'…':'.'} ${de(line.san[i])}</b><small>${i%2?'Schwarz':'Weiß'}</small></div><div class="tx">${x}</div></div>`}).join('')+
   `<p style="margin:14px 0 4px;font-weight:600">Merksätze</p><ul class="merk">${c.merk.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- el.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(mode!='learn')return;ply=+s.dataset.p;draw();window.scrollTo({top:0,behavior:'smooth'})});
+ el.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(mode!='learn')return;ply=Math.min(olLimit(),+s.dataset.p);draw();window.scrollTo({top:0,behavior:'smooth'})});
 }
 
 /* ---------- Zug-Animation ---------- */
@@ -147,6 +148,7 @@ const COLV={a:'--b-bad',p:'--b-good',l:'--b-plan',x:'--b-bad',b:'--b-good'};cons
 function xy(s){const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(flip?7-f:f)+.5,(flip?r:7-r)+.5]}
 function overlay(){
  let sv=$('ov'),gm=mode=='game',i=(!gm&&!EXTM.includes(mode)&&line.ann&&!(mode=='play'&&!book))?bookPly()-1:-1,items=EXTM.includes(mode)?extArrows():gm?(arrowsOn?gOverlayItems():[]):((arrowsOn&&i>=0&&line.ann[i])||[]);
+ if(olActive()&&OTRAIN.stage==='recall'&&!OTRAIN.done)items=[];
  if(mode=='play'&&view=='spiel'){try{items=coachOn()?CO.arrows:[]}catch(e){items=[]}}
  $('legend').classList.toggle('hide',gm||EXTM.includes(mode)||!items.length||(mode=='play'&&view=='spiel'));$('glegend').classList.toggle('hide',!gm||!items.length);
  $('arrows').textContent=arrowsOn?'Pfeile aus':'Pfeile an';$('arrows').classList.toggle('hide',!line.ann);
@@ -160,4 +162,3 @@ function overlay(){
  sv.innerHTML=h;
 }
 $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0');overlay()};
-
