@@ -1,0 +1,66 @@
+/* Landschaft, keine interaktiven Ziele. Die fünf Fernmotive haben keine
+ * Verbindung zum Wegnetz. Veränderungen werden aus dem Spielstand abgeleitet. */
+function hjLandscape(state,box){
+ const reached=k=>!!state.done[k]&&!state.skip?.[k]
+ const gate=(x,y,open)=>`<g transform="translate(${x} ${y})" class="villageGate ${open?'passable':''}" stroke="#493321" stroke-width="1.7">
+  <ellipse rx="25" ry="5" fill="#503920" opacity=".34" stroke="none"/>
+  <path fill="#d9b786" d="M-21 0v-24h42V0H10v-10a10 10 0 0 0-20 0V0Z"/>
+  <path fill="#a94529" d="M-26-24l8-10h36l8 10Z"/>
+  <path fill="#765034" d="${open?'M-10-17l-5 5V3l5-3ZM10-17l5 5V3l-5-3Z':'M-10 0v-10a10 10 0 0 1 20 0V0ZM0 0v-20M-9-6H9'}"/>
+  <path fill="#ffda77" d="M-17-15h3v6h-3ZM14-15h3v6h-3Z"/></g>`
+ const windows=(n,dx)=>Array.from({length:n},(_,i)=>`<path transform="translate(${i*dx} 0)" d="M0 0v-6a2 2 0 0 1 4 0v6Z" fill="#ffe5a0"/>`).join('')
+ return `<svg class="scenery" aria-hidden="true" viewBox="${box}" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <radialGradient id="lanternLight"><stop stop-color="#fff5a6"/><stop offset=".4" stop-color="#ffc03d" stop-opacity=".8"/><stop offset="1" stop-color="#ff8616" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rainBank" x2="0" y2="1"><stop stop-color="#dedfe3"/><stop offset="1" stop-color="#475775"/></linearGradient>
+ </defs>
+ <g fill="#603921" stroke="#39291d" stroke-width="2" opacity=".92">
+  <g transform="translate(45 382) rotate(-8)">
+   <path d="M-30-6l56 4 6-7-11 20h-37Z"/><path d="M-1 0v-61M-22-41h41"/>
+   <path d="M-19-40Q-11-25-24-11Q-2-16 17-11Q10-24 19-40Z" fill="#3c3540"/>
+   <path d="M-1-60l17 6-17 4Z" fill="#b5472e"/><circle cy="-27" r="4" fill="#f3dfb2"/>
+   <path d="M-5-20l10-4m-10 0 10 4" stroke="#f3dfb2"/><path d="M-28 12q14 4 47 2" stroke="#d7eff2"/>
+  </g>
+  <g transform="translate(118 910)">
+   <path d="M-57 7Q-40-8-29-6L-7-23 13-9 24-13 57 7 28 20-29 17Z" fill="#7998ae" stroke="#43637e"/>
+   <path fill="#edf7f6" stroke="#cadce0" d="M-55 6L-30-7-7-25 13-10 24-15 54 6 18 2-3 10-28 1Z"/>
+   <path fill="#366565" d="M-25 0l9-28L-7 0ZM-10-4L1-40 12-4ZM10 3l8-25 9 25Z"/>
+   <path fill="none" stroke="#edf9ff" stroke-width="4" d="M-22-12l6-9 5 8M-5-19L1-32 8-16M14-10l4-6 5 9"/>
+  </g>
+  <g transform="translate(1400 211)" fill="#b97742">
+   <path d="M-45 0v-35h90V0Z"/><path fill="#4a5160" d="M-53-35l53-29 53 29Z"/>
+   <path d="M-39-5v-26h31v26Zm47 0v-26h31v26Z" fill="#473127"/>
+   <path stroke="#e2bb7d" stroke-width="3" d="M-39-17h31m16 0h31M-27-30v11m8 3v9m37-22v10m9 3v9"/>
+   <path fill="#ffe6aa" d="M0-51l-12-2v9l12 3 12-3v-9Z"/>
+  </g>
+  <g transform="translate(1190 82)" fill="#caad8c" stroke="#504047">
+   <path d="M-54 0v-24h14v8h14v-20h16v13h19v-25h13v30h17v-9h12V0Z"/>
+   <path fill="#89452d" d="M-58-24l11-16 11 16Zm28-12 12-20 12 20ZM5-48l10-21 11 21Zm30 21 10-14 10 14Z"/>
+   <g transform="translate(-47 -3)" stroke="none">${windows(9,11)}</g>
+  </g>
+  <g transform="translate(677 99) rotate(-8)">
+   <g class="airship">
+    <path d="M-43-4l-19-12 4 17-4 14 19-12Z" fill="#af4831"/>
+    <ellipse rx="48" ry="21" fill="#f7db92"/>
+    <path d="M-46 0Q-9-27 46 0Q-9 23-46 0" fill="#b65537" stroke="#98512d"/>
+    <path d="M-23 19l11 12h24l10-12M-11 30l-3-10m23 10 5-10" fill="none"/>
+    <path d="M-15 29h30l-5 8h-20Z"/>
+   </g>
+  </g>
+ </g>
+ ${reached('dorf3')?`<g class="kitchen" transform="translate(399 545)"><circle r="49" fill="url(#lanternLight)"/>${windows(2,8)}</g>`:''}
+ ${gate(507,560,reached('dorf4'))}
+ <g class="crossing" transform="translate(624 461) rotate(-6)" fill="none" stroke-linecap="round">
+  ${reached('bru2')?'<path d="M-75 0Q0 24 74 1" stroke="#ffcb67" stroke-width="7"/><path d="M-75 0Q0 24 74 1" stroke="#764524" stroke-dasharray="1 6" stroke-width="6"/>':'<path d="M-72-9v21m16-17v21m-16-18 16 10" stroke="#683b21" stroke-width="6"/><path d="M-72-3l16 10" stroke="#ffc67a" stroke-width="2"/>'}
+ </g>
+ ${gate(781,566,reached('fes2'))}
+ ${reached('gew2')?'<circle cx="1020" cy="405" r="60" fill="url(#lanternLight)"/>':`<g class="storm" transform="translate(1046 431)">
+  <path d="M-85 0Q-98-28-63-31Q-52-54-32-43Q-2-92 32-48Q62-57 69-30Q110-23 88 1Q25 20-85 0" fill="url(#rainBank)" opacity=".86"/>
+  <path d="M-32-6l-12 23h10l-8 22 24-29h-10L-15-6" fill="#ffe8ab"/>
+ </g>`}
+ ${reached('turm2')&&state.res?.turm2==='win'?`<g class="summit" transform="translate(751 176)">
+  <path d="M0 9v-59" stroke="#3b241d" stroke-width="4"/>
+  <path d="M1-50Q15-56 29-49T62-50L49-36 60-25Q42-18 26-25T1-24Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/>
+  <path d="M10-44l6 7 6-7 5 9 6-6-4 11-17-3Z" fill="#ffe49e"/></g>`:''}
+ </svg>`
+}

@@ -98,14 +98,14 @@ const UIK={'ot-fx':'fx','ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-
 try{const u=window.__NC&&window.__NC.ui;if(u&&typeof u=='object')for(const[lk,uk] of Object.entries(UIK))if(u[uk]!=null)localStorage.setItem(lk,String(u[uk]))}catch(e){stErr(e)}
 if(window.__NC){const s0=ls.set;let tq={},tt=0;ls.set=(k,v)=>{s0(k,v);if(UIK[k]){tq[UIK[k]]=String(v);clearTimeout(tt);tt=setTimeout(()=>{const b=tq;tq={};fetch('api/ui',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})},800)}}}
 /* ---------- Sprachen: alle Texte kommen aus der Tabelle l10n/texts.csv ---------- */
-const L10N={"langs":["de","en","es","fr","pt","zh","ru","nl","it","pl","ja"],"names":{"de":"Deutsch","en":"English","es":"Español","fr":"Français","pt":"Português","zh":"中文","ru":"Русский","nl":"Nederlands","it":"Italiano","pl":"Polski","ja":"日本語"},"de":{"lang.name":"Deutsch","piece.letters":"K D T L S","tab.trainer":"Trainer","tab.today":"Heute","tab.train":"Trainieren","tab.profile":"Profil","tab.hero":"Reise","tab.learn":"Lernen","tab.practice":"Üben","tab.play":"Spielen","sub.openings":"Eröffnungen","sub.tactics":"Taktik","sub.endgames":"Endspiele","sub.mygames":"Deine Partien","sub.opponents":"Gegner","menu.solve":"Lösen-Modus","menu.solve.on":"Lösen-Modus einschalten","menu.solve.off":"Lösen-Modus ausschalten","menu.flip":"Brett drehen","menu.import":"Partien importieren","menu.export":"Partien exportieren","menu.log":"Protokoll & Transparenz","menu.expopt":"Eröffnung exportieren & Optionen","menu.coach":"Dein Trainer: {c}","menu.coach.off":"Dein Trainer: aus","menu.lang":"Sprache","coach.gustav.rv":"Na, dann schauen wir mal, was ich so erkennen kann.","coach.erna.rv":"Na Kind, lass uns mal schauen, wo du stehst.","coach.theo.rv":"Lass uns ehrlich draufschauen, wo du stehst.","coach.fridolin.rv":"Eine nüchterne Bestandsaufnahme, bitte sehr.","coach.irina.rv":"Analyse deiner Leistung.","tv.net.open":"Eröffnung","tv.net.mid":"Mittelspiel","tv.net.end":"Endspiel","tv.net.tac":"Taktik","tv.net.acc":"Genauigkeit","tv.net.res":"Ergebnisse","tv.open":"noch offen","tv.note":"Werte aus deinen letzten 30 ausgewerteten Partien. 50 % entspricht ungefähr einem Vereinsspieler um 1500 (Schätzung). Der Pfeil zeigt die Veränderung zu den 30 Partien davor. Grau oder „?“: noch zu wenig Daten.","tv.f.games":"Partien","tv.r.rapid":"Rapid","tv.r.blitz":"Blitz","tv.r.classical":"Klassisch","tv.r.puzzle":"Aufgaben","tv.r.ccpuzzle":"Taktik (best)","tv.r.last3m":"letzte 3 Monate","tv.loading":"{c} schaut sich deine Daten an …","tv.few.games":"Du hast {n} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie auswerten – dann sag ich dir genau, wo du stehst.","tv.few.none":"Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.","tv.btn.sync":"Mit Lichess abgleichen","tv.btn.now":"Partien jetzt auswerten","tv.btn.nowN":"{n} Partien jetzt auswerten","tv.btn.import":"Partien importieren","tv.btn.tac":"Taktik lösen","tv.best":"Am stärksten bist du bei {a} ({av}). Am meisten Luft nach oben hast du bei {b} ({bv}).","tv.trend.up":"In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!","tv.trend.down":"Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.","tv.tacweak":"Bei der Taktik hakt es vor allem bei {t} ({ok} von {n}).","tv.suggest":"Mein Vorschlag:","tv.rec.open":"Deine Eröffnungen üben","tv.rec.games":"Fehler-Puzzle aus deinen Partien","tv.rec.end":"Endspiele üben","tv.rec.spiel":"Eine Partie gegen einen Bot","tv.rec.theme":"{t}-Aufgaben üben","tv.rec.tac":"Taktik-Aufgaben lösen","tv.base":"Grundlage:","tv.count":"{a} von {b} Partien ausgewertet","tv.src.lichess":"{n} Lichess-Analyse","tv.src.server":"{n} Server","tv.src.browser":"{n} Browser","tv.src.app":"{n} in der App","tv.taccount":"{n} Taktik-Aufgaben in der App","tv.sync.cron":"Der Server wertet die restlichen {n} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.","tv.sync.ajax":"Die restlichen {n} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.","tv.sync.off":"Die Auswertung auf dem Server ist in der Verwaltung abgeschaltet – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nosf":"Auf dem Nextcloud-Server gibt es noch kein Stockfish (Verwaltung: <code>apt install stockfish</code> oder die Schachtrainer Engine) – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nocolor":"{n} Partien ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.","tv.run.srv":"Server wertet aus: {a} von {b}","tv.run.web":"Browser wertet aus: {a} von {b} – lass die Seite offen und vorne.","tv.stop":"Stopp","tv.msg.srvint":"Server-Auswertung unterbrochen: {e}","tv.msg.srvstop":"Angehalten – der Server macht im Hintergrund trotzdem weiter.","tv.msg.srvdone":"Alle Partien sind ausgewertet.","tv.msg.webstop":"Angehalten – du kannst später weitermachen.","tv.msg.webdone":"Fertig ausgewertet.","tv.msg.fetch":"Hole deine Lichess-Analysen …","tv.msg.resync":"{a} analysierte Lichess-Partien gefunden, {b} davon neu übernommen.","tv.msg.resyncnew":"{n} Partien neu importiert.","tv.msg.resyncerr":"Abgleich nicht möglich: {e}","tv.l.rep":"Dein Repertoire","tv.l.white":"du Weiß","tv.l.black":"du Schwarz","tv.l.practised":"{n}× geübt","tv.l.clean":"fehlerfrei","tv.l.notyet":"noch nicht geübt","tv.l.ingames":"In deinen Partien","tv.l.gamestat":"{n} Partien · {p} % Punkte","tv.l.err10":"{e} Fehler je 10 Züge","tv.l.noop":"Noch keine importierten Partien mit Eröffnungsnamen.","tv.l.tachead":"Taktik-Wertung {r} · {n} Aufgaben","tv.l.solved":"{ok} von {n} ohne Hilfe gelöst","tv.l.notac":"Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.","tv.l.endhead":"Grundendspiele","tv.l.done":"geschafft","tv.l.donehelp":"geschafft – mit Hilfe","tv.l.notdone":"noch nicht geschafft","tv.l.anhead":"{n} analysierte Partien","tv.l.ph.o":"Eröffnung (Zug 1–10)","tv.l.blun10":"{b} Patzer je 10 Züge · {m} Züge","tv.l.pergame":"Pro Partie","tv.l.pergamemeta":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten · {x} verpasste Matts","tv.l.resmeta":"letzte {n} Partien: {p} % Punkte","tv.l.nogames":"Noch keine analysierten Partien. Unter Üben → Deine Partien kannst du Partien von Lichess oder Chess.com importieren und analysieren.","tv.l.nophase":"Für die Aufteilung nach Spielphasen fehlen noch Auswertungen – tippe oben auf „Partien jetzt auswerten“.","theme.fork":"Gabel","theme.pin":"Fesselung","theme.skewer":"Spieß","theme.discoveredAttack":"Abzugsangriff","theme.mateIn1":"Matt in 1","theme.mateIn2":"Matt in 2","theme.mateIn3":"Matt in 3","theme.backRankMate":"Grundreihenmatt","theme.sacrifice":"Opfer","theme.hangingPiece":"Hängende Figur","theme.trappedPiece":"Gefangene Figur","theme.deflection":"Ablenkung","theme.attraction":"Hinlenkung","theme.doubleCheck":"Doppelschach","theme.endgame":"Endspiel","theme.opening":"Eröffnung","theme.promotion":"Umwandlung","theme.defensiveMove":"Verteidigung","tv.mot.hang":"In deinen Partien hast du {n}× eine Figur ungedeckt stehen lassen.","tv.mot.mate":"Du hast {n}× ein eigenes Matt übersehen.","tv.mot.mated":"{n}× hast du eine Mattdrohung des Gegners übersehen.","tv.mot.other":"{n}× hast du einen taktischen Schlag des Gegners übersehen – oft eine Gabel oder Fesselung.","tv.mot.default":"Welche Motive dir genau fehlen, sehe ich erst nach ein paar ausgewerteten Partien. Bei deiner Taktik-Wertung ({r}) kosten ungedeckte Figuren die meisten Punkte – darum fangen wir dort an.","tv.mot.app":"In der App hast du bei {t} nur {ok} von {n} Aufgaben gelöst.","tv.net.safe":"Sicherheit","tv.kpi":"Deine letzten {n} Partien: Ø Genauigkeit {a} % · Bilanz {p} % Punkte","tv.l.window":"Deine letzten {n} Partien","tv.l.phase":"Fehler in dieser Phase","tv.l.rateline":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten je 10 Züge · {n} Züge","tv.l.before":"vorher {v}","tv.l.mot.hang":"Figur ungedeckt stehen lassen","tv.l.mot.mated":"Mattdrohung übersehen","tv.l.mot.mate":"Eigenes Matt übersehen","tv.l.mot.other":"Taktischen Schlag übersehen","tv.l.motmeta":"{n}× · {r} je 10 Züge","tv.l.nomot":"Die Fehlerarten erkennt erst die Auswertung auf dem Server – sie läuft im Hintergrund.","tv.l.safetip":"Vor jedem Zug kurz prüfen: Was greift der Gegner an, was steht ungedeckt?","tv.l.puzrate":"Aufgaben-Wertung","tv.l.puzmeta":"{src}: {r} ({n} Aufgaben)","tv.l.themes":"Themen in der App","tv.rec.safe":"Sicherheit trainieren","own.title":"Deine Fehler","own.panel":"{n} Stellungen aus deinen Partien: {t}","own.exit":"Zurück zu allen Aufgaben","own.find":"{c} am Zug – was ist hier der beste Zug?","own.white":"Weiß","own.black":"Schwarz","own.ok":"Richtig!","own.alt":"Auch gut – Stockfish ist einverstanden.","own.show":"Der bessere Zug wäre {best} gewesen.","own.then":"In der Partie gegen {opp} hattest du {mine} gespielt.","own.wrong":"{m} ist es nicht. Nochmal oder Tipp?","own.check":"Ich prüfe deinen Zug …","own.done":"Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.","own.none":"Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.","own.practise":"Üben","tac.st.start":"Ausgangsstellung – {c} ist am Zug.","tac.st.opp":"{m}","tac.st.me":"Du: {m}","tac.st.sol":"Du: {m}","tac.st.check":"Schach!","tac.st.mate":"Schachmatt!","tac.st.cap":"Mit Schlagen.","tac.st.game":"In deiner Partie kam stattdessen {m}.","tac.st.pos":"Schritt {i} von {n}","tac.st.first":"Zum Anfang","tac.st.prev":"Zug zurück","tac.st.next":"Nächster Zug","tac.st.play":"▶ Abspielen","tac.st.pause":"⏸ Pause","fair.live":"Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.","tac.rate":"Taktik-Wertung","tac.solved":"{n} von {m} ohne Hilfe gelöst","mt.tab":"Freunde","mt.server":"Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.","mt.new":"Neue Partie","mt.search":"Name suchen …","mt.nobody":"Niemand gefunden.","mt.c.w":"Ich spiele Weiß","mt.c.b":"Ich spiele Schwarz","mt.c.r":"Zufall","mt.start":"{n} herausfordern","mt.startx":"Herausfordern","mt.none":"Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.","mt.fair":"Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.","mt.yourturn":"Du bist am Zug","mt.theirturn":"{n} ist am Zug","mt.wait":"Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.","mt.last":"Gegner zog {m}","mt.won":"Gewonnen","mt.lost":"Verloren","mt.draw":"Remis","mt.reason.mate":"Schachmatt","mt.reason.stalemate":"Patt","mt.reason.resign":"Aufgabe","mt.reason.draw":"Remis","mt.resign":"Aufgeben","mt.resign.q":"Wirklich aufgeben?","mt.copy":"Link kopieren","mt.copied":"Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.","mt.copyx":"Link: {u}","mt.created":"Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.","mt.sending":"Zug wird gesendet …","mt.vs":"gegen {n}","mt.youw":"du Weiß","mt.youb":"du Schwarz","mt.n.challenge":"{n} fordert dich zu einer Partie Schach heraus","mt.n.move":"{n} hat gezogen – du bist am Zug","mt.n.end":"Die Partie mit {n} ist beendet","pz.n.new":"{n} schickt dir ein Schachrätsel – löse die Stellung!","pz.n.solved":"{n} hat dein Schachrätsel gelöst ✓","pz.n.failed":"{n} hat sich an deinem Schachrätsel die Zähne ausgebissen","mt.card.title":"Schach: {w} – {b}","mt.card.private":"Fernschach-Partie – nur für die beiden Spieler sichtbar","mt.card.you":"Du bist am Zug","mt.card.them":"{n} ist am Zug","mt.card.move":"Zug {n}","mt.card.over":"Partie beendet: {r}","menu.sync":"Auswertung & Lichess-Abgleich","sync.hint":"Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.","menu.zen":"Zen-Knopf am Brett zeigen","menu.hjlock":"Gegner & Trainer über die Reise freischalten","zen.more":"··· Tipp & mehr","zen.less":"Weniger anzeigen","zen.exit":"Nochmal tippen zum Beenden","srs.new":"neu","srs.due":"heute fällig","srs.in":"wieder in {n} Tagen","srs.today":"heute {n} zur Wiederholung fällig","srs.none":"heute nichts fällig","srs.tom":"morgen wieder","var.lbl":"Eigene Variante ({n})","var.title":"Eigene Variante","var.calc":"Stockfish rechnet …","var.eval":"Bewertung aus deiner Sicht: {v}","var.best":"bester Zug: {m}","var.undo":"Zug zurück","var.back":"Zurück zur Partie","prog.head":"Dein Verlauf","prog.acc":"Genauigkeit pro Woche","prog.tac":"Taktik-Wertung","prog.none":"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.","ng.title":"Neue Partie","ng.color":"Deine Farbe","ng.time":"Bedenkzeit","ng.go":"Los geht’s","ng.vs":"Neue Partie gegen {n}","ng.corr":"Fernschach läuft ohne Uhr – jeder zieht, wann er Zeit hat."}};
+const L10N={"langs":["de","en","es","fr","pt","zh","ru","nl","it","pl","ja"],"names":{"de":"Deutsch","en":"English","es":"Español","fr":"Français","pt":"Português","zh":"中文","ru":"Русский","nl":"Nederlands","it":"Italiano","pl":"Polski","ja":"日本語"},"de":{"lang.name":"Deutsch","piece.letters":"K D T L S","tab.trainer":"Trainer","tab.today":"Heute","tab.train":"Trainieren","tab.profile":"Profil","tab.hero":"Reise","tab.learn":"Lernen","tab.practice":"Üben","tab.play":"Spielen","sub.openings":"Eröffnungen","sub.tactics":"Taktik","sub.endgames":"Endspiele","sub.mygames":"Deine Partien","sub.opponents":"Gegner","menu.solve":"Lösen-Modus","menu.solve.on":"Lösen-Modus einschalten","menu.solve.off":"Lösen-Modus ausschalten","menu.flip":"Brett drehen","menu.import":"Partien importieren","menu.export":"Partien exportieren","menu.log":"Protokoll & Transparenz","menu.expopt":"Eröffnung exportieren & Optionen","menu.coach":"Dein Trainer: {c}","menu.coach.off":"Dein Trainer: aus","menu.lang":"Sprache","coach.gustav.rv":"Na, dann schauen wir mal, was ich so erkennen kann.","coach.erna.rv":"Na Kind, lass uns mal schauen, wo du stehst.","coach.theo.rv":"Lass uns ehrlich draufschauen, wo du stehst.","coach.fridolin.rv":"Eine nüchterne Bestandsaufnahme, bitte sehr.","coach.irina.rv":"Analyse deiner Leistung.","tv.net.open":"Eröffnung","tv.net.mid":"Mittelspiel","tv.net.end":"Endspiel","tv.net.tac":"Taktik","tv.net.acc":"Genauigkeit","tv.net.res":"Ergebnisse","tv.open":"noch offen","tv.note":"Werte aus deinen letzten 30 ausgewerteten Partien. 50 % entspricht ungefähr einem Vereinsspieler um 1500 (Schätzung). Der Pfeil zeigt die Veränderung zu den 30 Partien davor. Grau oder „?“: noch zu wenig Daten.","tv.f.games":"Partien","tv.r.rapid":"Rapid","tv.r.blitz":"Blitz","tv.r.classical":"Klassisch","tv.r.puzzle":"Aufgaben","tv.r.ccpuzzle":"Taktik (best)","tv.r.last3m":"letzte 3 Monate","tv.loading":"{c} schaut sich deine Daten an …","tv.few.games":"Du hast {n} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie auswerten – dann sag ich dir genau, wo du stehst.","tv.few.none":"Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.","tv.btn.sync":"Mit Lichess abgleichen","tv.btn.now":"Partien jetzt auswerten","tv.btn.nowN":"{n} Partien jetzt auswerten","tv.btn.import":"Partien importieren","tv.btn.tac":"Taktik lösen","tv.best":"Am stärksten bist du bei {a} ({av}). Am meisten Luft nach oben hast du bei {b} ({bv}).","tv.trend.up":"In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!","tv.trend.down":"Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.","tv.tacweak":"Bei der Taktik hakt es vor allem bei {t} ({ok} von {n}).","tv.suggest":"Mein Vorschlag:","tv.rec.open":"Deine Eröffnungen üben","tv.rec.games":"Fehler-Puzzle aus deinen Partien","tv.rec.end":"Endspiele üben","tv.rec.spiel":"Eine Partie gegen einen Bot","tv.rec.theme":"{t}-Aufgaben üben","tv.rec.tac":"Taktik-Aufgaben lösen","tv.base":"Grundlage:","tv.count":"{a} von {b} Partien ausgewertet","tv.src.lichess":"{n} Lichess-Analyse","tv.src.server":"{n} Server","tv.src.browser":"{n} Browser","tv.src.app":"{n} in der App","tv.taccount":"{n} Taktik-Aufgaben in der App","tv.sync.cron":"Der Server wertet die restlichen {n} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.","tv.sync.ajax":"Die restlichen {n} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.","tv.sync.off":"Die Auswertung auf dem Server ist in der Verwaltung abgeschaltet – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nosf":"Auf dem Nextcloud-Server gibt es noch kein Stockfish (Verwaltung: <code>apt install stockfish</code> oder die Schachtrainer Engine) – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nocolor":"{n} Partien ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.","tv.run.srv":"Server wertet aus: {a} von {b}","tv.run.web":"Browser wertet aus: {a} von {b} – lass die Seite offen und vorne.","tv.stop":"Stopp","tv.msg.srvint":"Server-Auswertung unterbrochen: {e}","tv.msg.srvstop":"Angehalten – der Server macht im Hintergrund trotzdem weiter.","tv.msg.srvdone":"Alle Partien sind ausgewertet.","tv.msg.webstop":"Angehalten – du kannst später weitermachen.","tv.msg.webdone":"Fertig ausgewertet.","tv.msg.fetch":"Hole deine Lichess-Analysen …","tv.msg.resync":"{a} analysierte Lichess-Partien gefunden, {b} davon neu übernommen.","tv.msg.resyncnew":"{n} Partien neu importiert.","tv.msg.resyncerr":"Abgleich nicht möglich: {e}","tv.l.rep":"Dein Repertoire","tv.l.white":"du Weiß","tv.l.black":"du Schwarz","tv.l.practised":"{n}× geübt","tv.l.clean":"fehlerfrei","tv.l.notyet":"noch nicht geübt","tv.l.ingames":"In deinen Partien","tv.l.gamestat":"{n} Partien · {p} % Punkte","tv.l.err10":"{e} Fehler je 10 Züge","tv.l.noop":"Noch keine importierten Partien mit Eröffnungsnamen.","tv.l.tachead":"Taktik-Wertung {r} · {n} Aufgaben","tv.l.solved":"{ok} von {n} ohne Hilfe gelöst","tv.l.notac":"Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.","tv.l.endhead":"Grundendspiele","tv.l.done":"geschafft","tv.l.donehelp":"geschafft – mit Hilfe","tv.l.notdone":"noch nicht geschafft","tv.l.anhead":"{n} analysierte Partien","tv.l.ph.o":"Eröffnung (Zug 1–10)","tv.l.blun10":"{b} Patzer je 10 Züge · {m} Züge","tv.l.pergame":"Pro Partie","tv.l.pergamemeta":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten · {x} verpasste Matts","tv.l.resmeta":"letzte {n} Partien: {p} % Punkte","tv.l.nogames":"Noch keine analysierten Partien. Unter Üben → Deine Partien kannst du Partien von Lichess oder Chess.com importieren und analysieren.","tv.l.nophase":"Für die Aufteilung nach Spielphasen fehlen noch Auswertungen – tippe oben auf „Partien jetzt auswerten“.","theme.fork":"Gabel","theme.pin":"Fesselung","theme.skewer":"Spieß","theme.discoveredAttack":"Abzugsangriff","theme.mateIn1":"Matt in 1","theme.mateIn2":"Matt in 2","theme.mateIn3":"Matt in 3","theme.backRankMate":"Grundreihenmatt","theme.sacrifice":"Opfer","theme.hangingPiece":"Hängende Figur","theme.trappedPiece":"Gefangene Figur","theme.deflection":"Ablenkung","theme.attraction":"Hinlenkung","theme.doubleCheck":"Doppelschach","theme.endgame":"Endspiel","theme.opening":"Eröffnung","theme.promotion":"Umwandlung","theme.defensiveMove":"Verteidigung","tv.mot.hang":"In deinen Partien hast du {n}× eine Figur ungedeckt stehen lassen.","tv.mot.mate":"Du hast {n}× ein eigenes Matt übersehen.","tv.mot.mated":"{n}× hast du eine Mattdrohung des Gegners übersehen.","tv.mot.other":"{n}× hast du einen taktischen Schlag des Gegners übersehen – oft eine Gabel oder Fesselung.","tv.mot.default":"Welche Motive dir genau fehlen, sehe ich erst nach ein paar ausgewerteten Partien. Bei deiner Taktik-Wertung ({r}) kosten ungedeckte Figuren die meisten Punkte – darum fangen wir dort an.","tv.mot.app":"In der App hast du bei {t} nur {ok} von {n} Aufgaben gelöst.","tv.net.safe":"Sicherheit","tv.kpi":"Deine letzten {n} Partien: Ø Genauigkeit {a} % · Bilanz {p} % Punkte","tv.l.window":"Deine letzten {n} Partien","tv.l.phase":"Fehler in dieser Phase","tv.l.rateline":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten je 10 Züge · {n} Züge","tv.l.before":"vorher {v}","tv.l.mot.hang":"Figur ungedeckt stehen lassen","tv.l.mot.mated":"Mattdrohung übersehen","tv.l.mot.mate":"Eigenes Matt übersehen","tv.l.mot.other":"Taktischen Schlag übersehen","tv.l.motmeta":"{n}× · {r} je 10 Züge","tv.l.nomot":"Die Fehlerarten erkennt erst die Auswertung auf dem Server – sie läuft im Hintergrund.","tv.l.safetip":"Vor jedem Zug kurz prüfen: Was greift der Gegner an, was steht ungedeckt?","tv.l.puzrate":"Aufgaben-Wertung","tv.l.puzmeta":"{src}: {r} ({n} Aufgaben)","tv.l.themes":"Themen in der App","tv.rec.safe":"Sicherheit trainieren","own.title":"Deine Fehler","own.panel":"{n} Stellungen aus deinen Partien: {t}","own.exit":"Zurück zu allen Aufgaben","own.find":"{c} am Zug – was ist hier der beste Zug?","own.white":"Weiß","own.black":"Schwarz","own.ok":"Richtig!","own.alt":"Auch gut – Stockfish ist einverstanden.","own.show":"Der bessere Zug wäre {best} gewesen.","own.then":"In der Partie gegen {opp} hattest du {mine} gespielt.","own.wrong":"{m} ist es nicht. Nochmal oder Tipp?","own.check":"Ich prüfe deinen Zug …","own.done":"Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.","own.none":"Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.","own.practise":"Üben","tac.st.start":"Ausgangsstellung – {c} ist am Zug.","tac.st.opp":"{m}","tac.st.me":"Du: {m}","tac.st.sol":"Du: {m}","tac.st.check":"Schach!","tac.st.mate":"Schachmatt!","tac.st.cap":"Mit Schlagen.","tac.st.game":"In deiner Partie kam stattdessen {m}.","tac.st.pos":"Schritt {i} von {n}","tac.st.first":"Zum Anfang","tac.st.prev":"Zug zurück","tac.st.next":"Nächster Zug","tac.st.play":"▶ Abspielen","tac.st.pause":"⏸ Pause","fair.live":"Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.","tac.rate":"Taktik-Wertung","tac.solved":"{n} von {m} ohne Hilfe gelöst","mt.tab":"Freunde","mt.server":"Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.","mt.new":"Neue Partie","mt.search":"Name suchen …","mt.nobody":"Niemand gefunden.","mt.c.w":"Ich spiele Weiß","mt.c.b":"Ich spiele Schwarz","mt.c.r":"Zufall","mt.start":"{n} herausfordern","mt.startx":"Herausfordern","mt.none":"Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.","mt.fair":"Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.","mt.yourturn":"Du bist am Zug","mt.theirturn":"{n} ist am Zug","mt.wait":"Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.","mt.last":"Gegner zog {m}","mt.won":"Gewonnen","mt.lost":"Verloren","mt.draw":"Remis","mt.reason.mate":"Schachmatt","mt.reason.stalemate":"Patt","mt.reason.resign":"Aufgabe","mt.reason.draw":"Remis","mt.resign":"Aufgeben","mt.resign.q":"Wirklich aufgeben?","mt.copy":"Link kopieren","mt.copied":"Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.","mt.copyx":"Link: {u}","mt.created":"Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.","mt.sending":"Zug wird gesendet …","mt.vs":"gegen {n}","mt.youw":"du Weiß","mt.youb":"du Schwarz","mt.n.challenge":"{n} fordert dich zu einer Partie Schach heraus","mt.n.move":"{n} hat gezogen – du bist am Zug","mt.n.end":"Die Partie mit {n} ist beendet","pz.n.new":"{n} schickt dir ein Schachrätsel – löse die Stellung!","pz.n.solved":"{n} hat dein Schachrätsel gelöst ✓","pz.n.failed":"{n} hat sich an deinem Schachrätsel die Zähne ausgebissen","mt.card.title":"Schach: {w} – {b}","mt.card.private":"Fernschach-Partie – nur für die beiden Spieler sichtbar","mt.card.you":"Du bist am Zug","mt.card.them":"{n} ist am Zug","mt.card.move":"Zug {n}","mt.card.over":"Partie beendet: {r}","menu.sync":"Auswertung & Lichess-Abgleich","sync.hint":"Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.","menu.zen":"Zen-Knopf am Brett zeigen","menu.hjlock":"Gegner & Trainer über die Reise freischalten","zen.more":"··· Tipp & mehr","zen.less":"Weniger anzeigen","zen.exit":"Nochmal tippen zum Beenden","srs.new":"neu","srs.due":"heute fällig","srs.in":"wieder in {n} Tagen","srs.today":"heute {n} zur Wiederholung fällig","srs.none":"heute nichts fällig","srs.tom":"morgen wieder","var.lbl":"Eigene Variante ({n})","var.title":"Eigene Variante","var.calc":"Stockfish rechnet …","var.eval":"Bewertung aus deiner Sicht: {v}","var.best":"bester Zug: {m}","var.undo":"Zug zurück","var.back":"Zurück zur Partie","prog.head":"Dein Verlauf","prog.acc":"Genauigkeit pro Woche","prog.tac":"Taktik-Wertung","prog.none":"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.","ng.title":"Neue Partie","ng.color":"Deine Farbe","ng.time":"Bedenkzeit","ng.go":"Los geht’s","ng.vs":"Neue Partie gegen {n}","ng.corr":"Fernschach läuft ohne Uhr – jeder zieht, wann er Zeit hat.","prog.recall":"Ohne Hilfe · bis zu 10 letzte Versuche"}};
 /* iPhone-Safari: die Adressleiste schwebt unten über der Seite – dort Platz lassen (nicht als Web-App vom Home-Bildschirm) */
 try{if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('iosbar')}catch(e){stErr(e)}
 const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))return u;const n=String((window.__NC&&window.__NC.lang)||navigator.language||'de').slice(0,2).toLowerCase();return L10N.langs.includes(n)?n:'en'})();
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=0bf9312088',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=ae54b49c09',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -1961,15 +1961,17 @@ function tvWin(per){
  const tot=['o','m','e'].map(ph).filter(Boolean),tn=tot.reduce((x,p)=>x+p.n,0);
  return{o:ph('o'),m:ph('m'),e:ph('e'),mot,motG:mv.length,moves,rate:tn?tot.reduce((x,p)=>x+p.r*p.n,0)/tn:null,g:per.length};
 }
+function tvPhaseScores(w,pz=null,egv=null){const mg=w.motG>=3&&w.moves;return{
+  open:tvCl(w.o&&tvSc(w.o.r,TVREF.ph)),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
+  tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}}
+
 function tvSkills(){
  const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,Rg=egRes();
  const W=tvWin(per.slice(0,30)),P=per.length>=40?tvWin(per.slice(30,60)):null;
  const egd=ENDG.filter(e=>Rg[e.id]);
  const egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
  const pz=(()=>{const rs=[];if(Tc&&Tc.n)rs.push([Tc.rating,Tc.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);return tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-500)/200):null})();
- const calc=w=>{const mg=w.motG>=3&&w.moves;return{
-  open:tvCl(w.o&&tvSc(w.o.r,TVREF.ph)),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
-  tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}};
+ const calc=w=>tvPhaseScores(w,pz,egv);
  const cur=calc(W),pre=P?calc(P):null,sk={W,P,pz};
  const n={open:W.o?W.o.g:0,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
  TVK.forEach(k=>{sk[k]={l:T('tv.net.'+k),v:cur[k],n:n[k],d:pre&&cur[k]!=null&&pre[k]!=null?cur[k]-pre[k]:null}});
@@ -2005,22 +2007,75 @@ function tvTacPlan(th,which){
 }
 function tvTheme(k,o){const t=T('theme.'+k);return t=='theme.'+k?(o&&o.name)||k:t}
 const TVICO={open:'♞',mid:'⚔️',end:'♚',tac:'🧩',safe:'🛡️'};
-function tvRow(name,meta,v,go,ico){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';
+/* Verlauf unter den Trophäen. Die Werte kommen aus echten Partien und
+ * Übungen. Für frühere Partien keine heutigen Puzzle-Werte hineinrechnen. */
+function tvGameHistory(games){
+ const out=Object.fromEntries(TVK.map(k=>[k,[]]))
+ const rows=games.filter(g=>g.summary&&Number(g.played_at)>0)
+  .sort((a,b)=>a.played_at-b.played_at).slice(-60).map(g=>g.summary)
+ for(let i=0;i<rows.length;i++){
+  const w=tvWin(rows.slice(Math.max(0,i-29),i+1))
+  const scores=tvPhaseScores(w)
+  for(const k of TVK){
+   const phase={open:'o',mid:'m',end:'e'}[k]
+   if(phase?!rows[i].ph?.[phase]?.[3]:!rows[i].mot||!rows[i].ph)continue
+   if(Number.isFinite(scores[k]))out[k].push(Math.round(scores[k]*10))
+  }
+ }
+ return out
+}
+function tvRecalls(e,r){
+ const attempts=ST_LEARNING.sections(r.line,r.side).flatMap(n=>ST_LEARNING.state(e,r.line,r.side,n).attempts||[])
+ return attempts.filter(a=>a.stage==='recall'&&Number.isFinite(a.t)&&typeof a.passed==='boolean')
+}
+function tvRecallTrend(attempts){
+ // Eine komplette Variante kann mehrere Abschnitte mit gleichem Zeitstempel abschließen.
+ const rounds=new Map()
+ for(const a of attempts)rounds.set(a.t,(rounds.get(a.t)??true)&&a.passed)
+ const values=[...rounds].sort((a,b)=>a[0]-b[0]).map(x=>Number(x[1]))
+ return values.map((v,i)=>Math.round(100*tvAvg(values.slice(Math.max(0,i-9),i+1))))
+}
+function tvCurve(values,label){
+ if(values.length<2)return ''
+ const pts=values.slice(-30).map((v,i)=>[i,v])
+ const chart=tvSpark(pts,{title:label,fmt:String,minRange:20,compact:true})
+ return `<span class="tvmsv">${chart}</span>`
+}
+function tvSkillTiles(D,selected){
+ const trends=tvGameHistory(D.games||[])
+ const lm=lmGet()
+ const recalls=tvRecallTrend(REP.flatMap(r=>tvRecalls(lm[r.line.name],r)))
+ const tac=Object.entries(D.tac?.hist||{}).sort(([a],[b])=>a.localeCompare(b)).map(x=>x[1]).filter(Number.isFinite)
+ for(const b of $('tvf').querySelectorAll('[data-f]')){
+  const k=b.dataset.f,title=T('tv.net.'+k)
+  let series=trends[k],caption=T('tv.l.ingames'),unit=' %'
+  if(k==='open'&&recalls.length){series=recalls;caption=T('prog.recall')}
+  if(k==='tac'&&tac.length){series=tac;caption=T('tv.l.puzrate');unit=''}
+  const pts=series.slice(-30),last=pts.at(-1),d=last-pts[0]
+  const delta=pts.length<2?'':`<em class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${d}</em>`
+  b.removeAttribute('data-i18n')
+  b.className='tvmt tvmc'+(k===selected?' on':'')
+  b.setAttribute('aria-pressed',String(k===selected))
+  b.innerHTML=`<span class="tvmtx"><small>${esc(title)}</small><b>${last==null?'–':last+unit} ${delta}</b>${tvCurve(pts,title)}<small>${esc(caption)}</small></span>`
+ }
+}
+function tvRow(name,meta,v,go,ico,trend){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';
  const col=v==null?['#b4b2a9','#5f5e5a']:v>=6.5?['#6fb37f','#1f5c33']:v>=4?['#d9a84a','#7a5410']:['#d9705a','#7a2410'];
  const ic=ico||(go&&go.startsWith('games')?'📊':go&&go.startsWith('mist')?'⚠️':go&&go.startsWith('repi')?'♞':go==null&&TV.f=='open'?'📖':TVICO[TV.f]||'♟');
  let cr='';try{cr=hjCrest({ico:ic,col,ok:true},true)}catch(e){stErr(e)}
- return`<div class="tvr tvrt${go?' go':''}"${go?` data-go="${esc(go)}"`:''}>${cr}<div class="tvrx"><div class="tvrh"><b>${esc(name)}</b><span>${v==null?'–':Math.round(v*10)+' %'}</span></div><div class="tvb"><i class="${c}" style="width:${w}%"></i></div><small>${meta}</small></div></div>`}
+ const strip=trend?tvCurve(trend,name):`<div class="tvb"><i class="${c}" style="width:${w}%"></i></div>`
+ return`<div class="tvr tvrt${go?' go':''}"${go?` data-go="${esc(go)}"`:''}>${cr}<div class="tvrx"><div class="tvrh"><b>${esc(name)}</b><span>${v==null?'–':Math.round(v*10)+' %'}</span></div>${strip}<small>${meta}</small></div></div>`}
 function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
 function tvList(){
  const D=TV.data||{},all=D.games||[],Tc=D.tac,f=TVK.includes(TV.f)?TV.f:'open',sk=TV.sk||tvSkills(),W=sk.W,P=sk.P;let h='';
- $('tvf').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==f));
+ tvSkillTiles(D,f);
  const win=`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`;
  const phRow=k=>{const w=W[k],p=P&&P[k];if(!w)return'';const v=tvSc(w.r,TVREF.ph),pv=p?tvSc(p.r,TVREF.ph):null;
   return tvRow(T('tv.l.phase'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:Math.round(pv*10)+' %'}):''),v,'games')};
  const motRow=(k,ref)=>{if(!W.motG)return'';const c=W.mot[k],r=W.moves?c/W.moves:0;return tvRow(T('tv.l.mot.'+k)+' – '+T('own.practise')+' →',T('tv.l.motmeta',{n:c,r:NF(r*10)}),tvSc(r,ref),'mist:'+k)};
  if(f=='open'){const lm=lmGet();h+=win+phRow('o');
   {const due=srsCount();h+=`<p class="tvh">${T('tv.l.rep')}${due?' · <span class="srsd">'+esc(T('srs.today',{n:due}))+'</span>':''}</p>`}
-  h+=REP.map((r,i)=>{const e=lm[r.line.name];return tvRow(trRaw(r.line.name),`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(olProgress(e,r))} · ${esc(srsLbl(e))}`,null,'repi:'+i)}).join('');
+  h+=REP.map((r,i)=>{const e=lm[r.line.name],trend=tvRecallTrend(tvRecalls(e,r));return tvRow(trRaw(r.line.name),`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(olProgress(e,r))} · ${esc(srsLbl(e))}${trend.length?' · '+esc(T('prog.recall')):''}`,trend.length?trend.at(-1)/10:null,'repi:'+i,null,trend)}).join('');
   const by={};all.slice(0,60).forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
   const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
   h+=`<p class="tvh">${T('tv.l.ingames')}</p>`+(top.length?top.map(([k,o])=>tvRow(k,T('tv.l.gamestat',{n:o.n,p:Math.round(o.s/o.n*100)})+(o.en?' · '+T('tv.l.err10',{e:NF(o.e/o.en*10)}):''),o.en?tvSc(o.e/o.en,TVREF.ph):null,null)).join(''):`<p class="hint">${T('tv.l.noop')}</p>`)}
@@ -2053,8 +2108,10 @@ function tvSpark(pts,o){const W=300,H=74,pd=6;if(pts.length<2)return'';const ys=
  const X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=v=>H-pd-(v-lo)/rg*(H-2*pd);
  const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' '),a=d+` L${X(pts.length-1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H}Z`;
  const last=pts[pts.length-1][1],first=pts[0][1],dl=last-first;
+ const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>`
+ if(o.compact)return svg
  return`<div class="tvpg"><div class="tvpgh"><span>${esc(o.title)}</span><b>${o.fmt(last)}</b><small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${dl>0?'+':''}${o.fmt(dl)}</small></div>
- <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>
+ ${svg}
  <div class="tvpgx"><span>${esc(pts[0][0])}</span><span>${esc(pts[pts.length-1][0])}</span></div></div>`}
 function tvProg(){const el=$('tvprog');if(!el)return;const D=TV.data||{},out=[];
  const wk=t=>{const d=new Date(t*1000);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
@@ -3086,7 +3143,7 @@ const HCH=[
   {"k":"dorf1","t":"Die gewohnte Welt","t_en":"The ordinary world","m":"gustav","story":["In Bauernhain gehen die Uhren langsamer. Abends, wenn die Laternen angehen, klappern im Wirtshaus „Zum Schwarzen Springer“ die Figuren auf den Holztischen. Man spielt hier, wie man Suppe isst: schnell, laut und ohne viel nachzudenken.","Auch {n} sitzt fast jeden Abend hier. Und fast jeden Abend wartet Lotte am Fenstertisch – das schnellste Mädchen im Dorf, berühmt dafür, ihre Dame schon im dritten Zug auf Reisen zu schicken.","In der Ecke, wo das Licht nicht hinreicht, sitzt der blinde Gustav. Er spielt nie mehr. Er hört nur zu. Manche sagen, früher sei er der Beste weit und breit gewesen. Gefragt hat ihn nie jemand.","„Na, {n}? Eine Runde?“ Lotte stellt die Figuren auf, noch bevor du geantwortet hast. „Ich bin heute unschlagbar!“"],"story_en":["In Pawnhollow the clocks tick slower. In the evening, when the lanterns are lit, pieces clatter on the wooden tables of the “Black Knight” inn. People here play the way they eat soup: fast, loud and without much thought.","{n} sits here almost every evening. And almost every evening Lotte is waiting at the window table – the fastest girl in the village, famous for sending her queen on a trip by move three.","In the corner where the light does not reach sits blind Gustav. He never plays any more. He only listens. Some say he was once the best for miles around. Nobody ever asked him.","“Well, {n}? One game?” Lotte sets up the pieces before you have even answered. “I’m unbeatable today!”"],"task":{"type":"duel","bot":"lotte","need":"play","tc":"off","say":"Spiel einfach drauflos. Ich hör zu – das Ergebnis ist heute egal.","say_en":"Just play. I’m listening – the result doesn’t matter today."},"out":"Die Figuren fallen um, die Partie ist vorbei. Lotte zählt schon die nächste. Aber in der dunklen Ecke hat jemand den Kopf gehoben – als hätte er einen Zug gehört, den er lange nicht mehr gehört hat.","out_en":"The pieces topple, the game is over. Lotte is already setting up the next one. But in the dark corner someone has raised his head – as if he had heard a move he had not heard in a long time."},
   {"k":"dorf2","t":"Der Ruf","t_en":"The call","m":"gustav","story":["Als die meisten gegangen sind, klopft Gustav mit dem Stock zweimal auf den Boden. Das heißt: Komm her. Du setzt dich zu ihm. Seine runde dunkle Brille spiegelt die Kerze.","„Dein elfter Zug vorhin“, sagt er leise. „Der war kein Zufall. Du hast etwas gesehen, das hier sonst keiner sieht.“","Dann erzählt er, was er noch nie erzählt hat. Von Turmalin, dem Meister im schwarzen Turm hinter den Nebelbergen, den niemand besiegt. Und davon, dass er selbst einmal oben war. Vor vierzig Jahren. Und mit leeren Händen zurückkam.","Er legt dir etwas in die Hand: einen kleinen Holzbauern mit einer Kerbe am Kopf. „Den hatte ich damals in der Tasche. Bring ihn zu Ende, was ich nicht zu Ende gebracht habe.“","{n} lacht unsicher. Der Turm? Man hat ja nicht einmal Lotte sicher im Griff. Gustav lächelt nur. „Jeder Meister hat einmal verloren. Komm. Ich bring dich zu jemandem, der dir zeigt, wie man es seltener tut.“"],"story_en":["When most people have left, Gustav taps his cane twice on the floor. It means: come here. You sit down next to him. The candle flickers in his round dark glasses.","“Your eleventh move earlier,” he says quietly. “That was no accident. You saw something nobody else here sees.”","Then he tells you what he has never told anyone. About Turmalin, the master in the black tower beyond the Misty Mountains, whom nobody beats. And that he was up there himself. Forty years ago. And came back empty-handed.","He presses something into your hand: a small wooden pawn with a notch on its head. “I had this in my pocket back then. Finish what I didn’t.”","{n} laughs nervously. The tower? You can’t even beat Lotte reliably. Gustav just smiles. “Every master has lost. Come. I’ll take you to someone who will teach you to lose less often.”"],"task":{"type":"read","btn":"Ich mache mich auf den Weg","btn_en":"I’m on my way","say":"Ich hatte damals Angst, als es darauf ankam. Du wirst keine haben.","say_en":"I was afraid back then, when it mattered. You won't be."}},
   {"k":"dorf3","t":"Die Mentorin","t_en":"The mentor","m":"erna","story":["Gustav hakt sich bei dir unter. Er braucht keinen Weg – er zählt die Schritte. Zweiundvierzig bis zum Brunnen, links am Bäcker vorbei, dann das Kopfsteinpflaster hinauf bis zum letzten Haus, wo es nach Apfelkuchen riecht.","Er klopft dreimal. Die Tür geht auf, bevor er die Hand gesenkt hat. „Du bringst mir um diese Zeit Besuch, Bruder?“ Oma Erna mustert dich über ihre Brille hinweg. Dann sieht sie den Holzbauern in deiner Hand – und wird ganz still.","„Er hat ihn dir gegeben“, sagt sie. Kein Fragen. „Dann komm rein, Kind. Und setz dich.“ Gustav bleibt in der Tür stehen. „Sie ist strenger als ich“, sagt er zum Abschied. „Darum ist sie besser.“","Auf dem Küchentisch steht ein Brett mit abgegriffenen Holzfiguren. Erna tippt dreimal darauf: „Drei Regeln. Erstens: Hol deine Figuren raus, bevor du angreifst. Zweitens: Bring deinen König in Sicherheit. Drittens –“ sie hebt den Zeigefinger – „lass nie, niemals eine Figur hängen.“","„Das klingt einfach“, sagst du. „Ist es auch“, sagt Erna. „Darum vergessen es alle. Auch mein Bruder hat es einmal vergessen. Ganz oben im Turm.“"],"story_en":["Gustav takes your arm. He needs no path – he counts the steps. Forty-two to the well, left past the bakery, then up the cobbles to the last house, the one that smells of apple cake.","He knocks three times. The door opens before he has lowered his hand. “Bringing me a visitor at this hour, brother?” Grandma Erna studies you over her glasses. Then she sees the wooden pawn in your hand – and goes very quiet.","“He gave it to you,” she says. Not a question. “Then come in, child. Sit down.” Gustav stays in the doorway. “She’s stricter than me,” he says as he leaves. “That’s why she’s better.”","On the kitchen table stands a board with worn wooden pieces. Erna taps it three times: “Three rules. First: bring your pieces out before you attack. Second: get your king to safety. Third –” she raises a finger – “never, ever leave a piece hanging.”","“That sounds easy,” you say. “It is,” says Erna. “That’s why everyone forgets. Even my brother forgot once. At the very top of the tower.”"],"task":{"type":"count","m":"line","n":1,"rep":0,"mode":"learn","go":"open","goT":"Zur Italienischen Partie","goT_en":"To the Italian Game","say":"Schau dir die Italienische Partie einmal an, mein Schatz – Zug für Zug, ich erkläre dir alles. Auswendig lernen musst du nichts. Merk dir nur drei Regeln: Mitte besetzen, Figuren raus, König in Sicherheit.","say_en":"Have a look at the Italian Game once, dear – move by move, I’ll explain everything. You don’t have to memorise anything. Just remember three rules: take the centre, develop, king to safety."},"out":"Erna nickt zufrieden und schiebt dir ein Stück Kuchen hin. „Morgen gehst du ins Wirtshaus und spielst gegen Lotte. Nicht, um zu gewinnen. Um zu sehen, ob die Regeln halten.“","out_en":"Erna nods, satisfied, and pushes a piece of cake towards you. “Tomorrow you go to the inn and play Lotte. Not to win. To see whether the rules hold.”"},
-  {"k":"dorf4","t":"Die Schwelle","t_en":"The threshold","m":"erna","story":["Als du ins Wirtshaus kommst, wird es still. Es hat sich herumgesprochen: {n} war bei Gustav. Und bei Erna. Und trägt seitdem etwas in der Tasche, das niemand sehen darf.","Lotte sitzt am Fenstertisch, die Arme verschränkt. „Du willst also zum Turm.“ Sie stellt die Figuren auf, diesmal langsam. „Dann musst du erst an mir vorbei. Ich lass dich nicht gehen, nur weil der Alte dich mag.“","Das halbe Dorf drängt sich um den Tisch. Gustav sitzt in seiner Ecke und hat die Augen geschlossen, als würde er schlafen. Er schläft nicht.","Erste Regel, denkst du. Figuren raus."],"story_en":["When you walk into the inn, it goes quiet. Word has spread: {n} was at Gustav’s. And at Erna’s. And has carried something in a pocket ever since that nobody may see.","Lotte sits at the window table, arms folded. “So you want to go to the tower.” She sets up the pieces, slowly this time. “Then you have to get past me first. I won’t let you go just because the old man likes you.”","Half the village crowds around the table. Gustav sits in his corner with his eyes closed as if asleep. He is not asleep.","First rule, you think. Pieces out."],"task":{"type":"duel","bot":"lotte","need":"win","tc":"off","say":"Denk an die drei Regeln, Kind. Und wenn sie früh die Dame rausholt: Freu dich.","say_en":"Remember the three rules, child. And if she brings her queen out early: be glad."},"reward":"Wanderer","reward_en":"Wanderer","out":"Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand. „Okay. Du darfst gehen. Aber du schreibst mir, wie der Turm von innen aussieht.“ Am nächsten Morgen bringt dich Erna bis zum Waldrand. Dort bleibt sie stehen. „Ab hier gehst du allein, Kind.“","out_en":"Lotte stares at the board. Then she grins and holds out her hand. “Okay. You can go. But you write and tell me what the tower looks like inside.” Next morning Erna walks you to the edge of the forest. There she stops. “From here you go alone, child.”"}]},
+  {"k":"dorf4","t":"Die Schwelle","t_en":"The threshold","m":"erna","story":["Als du ins Wirtshaus kommst, wird es still. Es hat sich herumgesprochen: {n} war bei Gustav. Und bei Erna. Und trägt seitdem etwas in der Tasche, das niemand sehen darf.","Lotte sitzt am Fenstertisch, die Arme verschränkt. „Du willst also zum Turm.“ Sie stellt die Figuren auf, diesmal langsam. „Dann musst du erst an mir vorbei. Ich lass dich nicht gehen, nur weil der Alte dich mag.“","Das halbe Dorf drängt sich um den Tisch. Gustav sitzt in seiner Ecke und hat die Augen geschlossen, als würde er schlafen. Er schläft nicht.","Erste Regel, denkst du. Figuren raus."],"story_en":["When you walk into the inn, it goes quiet. Word has spread: {n} was at Gustav’s. And at Erna’s. And has carried something in a pocket ever since that nobody may see.","Lotte sits at the window table, arms folded. “So you want to go to the tower.” She sets up the pieces, slowly this time. “Then you have to get past me first. I won’t let you go just because the old man likes you.”","Half the village crowds around the table. Gustav sits in his corner with his eyes closed as if asleep. He is not asleep.","First rule, you think. Pieces out."],"task":{"type":"duel","bot":"lotte","need":"play","tc":"off","say":"Spiel die Partie zu Ende, Kind. Das Dorftor öffnet sich bei jedem Ergebnis.","say_en":"Finish the game, dear. The village gate opens whatever the result."},"reward":"Wanderer","reward_en":"Wanderer","outOther":"Lotte räumt die Figuren ein. „Versprich mir eine Revanche, wenn du zurück bist!“ Gemeinsam geht ihr zum offenen Dorftor.","outOther_en":"Lotte puts the pieces away. “Promise me a rematch when you get back!” Together you walk to the open village gate.","out":"Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand. „Okay. Du darfst gehen. Aber du schreibst mir, wie der Turm von innen aussieht.“ Am nächsten Morgen bringt dich Erna bis zum Waldrand. Dort bleibt sie stehen. „Ab hier gehst du allein, Kind.“","out_en":"Lotte stares at the board. Then she grins and holds out her hand. “Okay. You can go. But you write and tell me what the tower looks like inside.” Next morning Erna walks you to the edge of the forest. There she stops. “From here you go alone, child.”"}]},
  {"id":"bruecke","act":"Akt II","act_en":"Act II","t":"Die Gambit-Brücke","t_en":"The Gambit Bridge","ico":"🌉","boss":"ben","g":["#b9a27a","#5a3e2b"],"steps":[
   {"k":"bru1","t":"Der Wächter der Brücke","t_en":"The keeper of the bridge","m":"erna","story":["Der Wald ist dichter, als er vom Dorf aus aussah. Nach einem halben Tag endet der Weg abrupt an einer Schlucht. Eine alte Holzbrücke schwankt im Wind. Davor steht ein Junge mit struppigen blonden Haaren, roter Weste und einem Holzschwert über der Schulter.","„Halt!“, ruft er. „Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.“ Er grinst. „Bisher hat das keiner.“","Du greifst in die Tasche. Neben Gustavs Bauern knistert ein Zettel, den Erna dir heimlich eingesteckt hat: „Wer stürmisch angreift, lässt hinten die Tür offen. Erst verteidigen, Kind. Dann zurückschlagen.“","Ben hat dich beobachtet. „Was hast du da? Einen Glücksbringer?“ Du steckst den Bauern schnell weg. „Nur einen Bauern.“ – „Bauern“, sagt Ben verächtlich, „opfere ich zum Frühstück.“"],"story_en":["The forest is thicker than it looked from the village. After half a day the path ends abruptly at a gorge. An old wooden bridge sways in the wind. In front of it stands a boy with tousled blond hair, a red waistcoat and a wooden sword over his shoulder.","“Halt!” he shouts. “I’m Ben, and this is my bridge. Whoever wants to cross must survive my attack.” He grins. “So far nobody has.”","You reach into your pocket. Next to Gustav’s pawn rustles a note that Erna slipped in secretly: “Whoever attacks wildly leaves the back door open. Defend first, child. Then strike back.”","Ben has been watching you. “What’s that? A lucky charm?” You quickly put the pawn away. “Just a pawn.” – “Pawns,” Ben says scornfully, “I sacrifice for breakfast.”"],"task":{"type":"count","m":"tac","n":2,"th":["defensiveMove","hangingPiece"],"go":"taktik","goT":"Zwei Rätsel lösen","goT_en":"Solve two puzzles","say":"Zwei Rätsel, mein Schatz. Ben droht gern – und er verschenkt gern. Wer beides sieht, fällt nicht von der Brücke.","say_en":"Two puzzles, dear. Ben loves threats – and he loves giving things away. See both and you won’t fall off the bridge."},"out":"Ben wirbelt sein Holzschwert herum. „Du hast geübt? Gut. Dann wird’s wenigstens spannend.“","out_en":"Ben twirls his wooden sword. “You’ve been practising? Good. At least it’ll be exciting.”"},
   {"k":"bru2","t":"Sturm auf die Brücke","t_en":"Storming the bridge","m":"erna","story":["Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss. „Ich opfere, was ich will“, sagt er. „Bauern, Springer, egal. Hauptsache, dein König wackelt.“","Die Brücke schaukelt bei jedem seiner Züge ein wenig mehr. Du spürst den Holzbauern durch den Stoff an deinem Bein. Erste Regel: Figuren raus. Zweite Regel: König in Sicherheit."],"story_en":["Ben sets a board down in the middle of the planks. The river roars below you. “I sacrifice whatever I like,” he says. “Pawns, knights, whatever. As long as your king wobbles.”","The bridge sways a little more with each of his moves. You feel the wooden pawn through the cloth against your leg. First rule: pieces out. Second rule: king to safety."],"task":{"type":"duel","bot":"ben","need":"win","tc":"off","req":{"safe":4},"say":"Nimm seine Geschenke an, wenn sie nichts kosten – und dann mach die Tür zu.","say_en":"Accept his gifts if they cost nothing – and then shut the door."},"reward":"Brückengänger","reward_en":"Bridge Crosser","out":"Ben sitzt auf den Planken und lacht. „Du hast meinen Angriff einfach ausgehalten! Respekt.“ Er pfeift durch die Finger, und von der anderen Seite der Schlucht antwortet ein Pfiff. „Das war Theo, unten im Tal. Er trainiert alle, die zu Miras Festung wollen. Sag ihm, Ben schickt dich – dann musst du nicht erst beweisen, dass du was kannst.“","out_en":"Ben sits on the planks and laughs. “You just withstood my attack! Respect.” He whistles through his fingers, and a whistle answers from the other side of the gorge. “That was Theo, down in the valley. He trains everyone who wants to reach Mira’s fortress. Tell him Ben sent you – then you won’t have to prove yourself first.”"}]},
@@ -3151,7 +3208,7 @@ function hjCount(k){
 function hjSkip(c){if(!hjCanSkip(c))return;c.steps.forEach(s=>{if(!HJ.s.done[s.k]){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1;if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward')}});HJ.s.xp+=50;hjArm();hjSave();hjRender()}
 
 /* ---------- Revanche und Neue Reise ---------- */
-function hjRevs(){const now=Date.now();return HSTEPS.filter(s=>s.task.type=='duel'&&s.task.need=='win'&&HJ.s.done[s.k]&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)>0&&now-Math.max(HJ.s.done[s.k],HJ.s.rev[s.k]||0)>7*HJ_DAY)}
+function hjRevs(){const now=Date.now();return HSTEPS.filter(s=>s.task.type=='duel'&&(s.task.need=='win'||s.k=='dorf4')&&HJ.s.done[s.k]&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)>0&&now-Math.max(HJ.s.done[s.k],HJ.s.rev[s.k]||0)>7*HJ_DAY)}
 function hjBoost(id){try{const d=HJ.s.duel;return d&&d.bot==id?150*(HJ.s.ngp||0)+(d.rev?100:0):0}catch(e){return 0}}
 function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
  el.querySelector('#hjngp').innerHTML=`<p class="hint">${esc(HJT('ngpq'))}</p><div class="cobtns"><button class="btn pri" id="hjngpy">${esc(HJT('ngpgo'))}</button><button class="btn" id="hjngpn">${esc(HJT('ngpx'))}</button></div>`;
@@ -3181,7 +3238,8 @@ function hjEnd(){
  if(st>(HJ.s.stars[s.k]||0))HJ.s.stars[s.k]=st;
  const xp=won?100+20*st:draw?60:30;
  if(need=='play'||(need=='win'&&won)||need=='face'){
-  if(need=='face'){HJ.s.res[s.k]=won?'win':draw?'draw':'loss';if((won||draw)&&s.reward)HJ.s.title=HL(s,'reward')}
+  if(need=='face'||s.k=='dorf4')HJ.s.res[s.k]=won?'win':draw?'draw':'loss';
+  if(need=='face'&&(won||draw)&&s.reward)HJ.s.title=HL(s,'reward');
   hjDone(s,xp,won?HJT('win',{n:nm}):need=='face'?HJT('faced'):HJT('played'));
  }else{HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();hjToast(draw?HJT('drawm'):HJT('lost'),xp)}
 }
@@ -3229,7 +3287,7 @@ function hjProScenes(){const n=esc(hjName());return[
    hjProT('„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“','“Read it later,” grumbles blind Gustav. “First I want to see how you move.”')],btn:hjProT('Zum Brett ›','To the board ›')},
  {board:true,t:hjProT('Der erste Zug','The first move'),p:[hjProT('Zieh deinen Königsbauern zwei Felder nach vorn – von <b>e2</b> nach <b>e4</b>. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.','Move your king’s pawn two squares – from <b>e2</b> to <b>e4</b>. Tap the piece, then the target square. Or slide it with your finger.')],btn:hjProT('Weiter ›','Next ›')},
  {spot:'#sw',t:hjProT('Der Weg durchs Dorf','The way through the village'),tour:[['held',hjProT('<strong>Reise</strong> – hier bist du. Kapitel für Kapitel, Gegner für Gegner.','<strong>Journey</strong> – you are here. Chapter by chapter, opponent by opponent.')],
-   ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
+   ['heute',hjProT('<strong>Heute</strong> – auf der Karte siehst du, wo du bist. Tippe auf deine Figur oder starte dein Training.','<strong>Today</strong> – the map shows where you are. Tap your hero or start training.')],
    ['train',hjProT('<strong>Trainieren</strong> – Eröffnungen, Taktik und Endspiele. Später auch deine eigenen Partien und deine Fehler daraus.','<strong>Train</strong> – openings, tactics and endgames. Later also your own games and the mistakes in them.')],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
  {spot:'#zentop',t:hjProT('Deine Werkzeuge','Your tools'),p:[hjProT('Mit diesem Knopf wird es still: Nur noch das Brett bleibt. Und wenn dein Trainer mitten im Spiel zu dir ans Feld kommt – hör ihm zu, er meint es gut.','This button makes it quiet: only the board stays. And when your coach comes to the square mid-game – listen, he means well.')]},
@@ -3305,7 +3363,7 @@ function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(a.task,'say')))}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">${esc(HJT('next',{t:HL(a,'t')}))}</button></div></div></div>`}
  else h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
  let L='<div class="hjmap">';
- HCH.forEach((c,i)=>{if(!hjChOpen(c))return;const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
+ HCH.forEach((c,i)=>{if(!hjChOpen(c))return;const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&(s.task.need!='play'||s.k=='dorf4')).length;
   L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:icon('lock'),open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
  L+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)L+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
@@ -3336,7 +3394,7 @@ function hjRenderCh(el,c){
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>${icon('lock')} ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
   if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=HL(s,'story').map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
-   if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`;
+   if(done){const o=s.outOther&&['loss','draw'].includes(HJ.s.res[s.k])?HL(s,'outOther'):s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`;
     if(s.task.type=='duel'&&s.task.need!='face'&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)<3){const de=HJ_DE();h+=`<div class="hjagain"><button class="btn" data-hjagain="${s.k}">↻ ${de?'Nochmal':'Again'}</button><small>${de?'3 Sterne: gewinnen · ohne den Trainer zu fragen · ohne Patzer (Trainer an). Dein Bestwert zählt.':'3 stars: win · without asking the coach · no blunders (coach on). Your best counts.'}</small></div>`}}
    if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='';
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};const R=hjReq(s);
@@ -3436,8 +3494,8 @@ const HJ_PLACE={dorf:['das Wirtshaus','the inn'],bruecke:['die Brücke','the bri
 const HJ_DS={
  dorf1:{start:['Na, {n}? Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],win:['Ha! Das ganze Wirtshaus hat’s gesehen!'],lose:['Huch. Hat Gustav dir was eingeflüstert?'],
   start_en:['Well, {n}? A game at the window table? I’m unbeatable today!'],win_en:['Ha! The whole inn saw that!'],lose_en:['Whoa. Did Gustav whisper something to you?']},
- dorf4:{start:['Du willst also zum Turm? Dann zeig mal, was Oma Erna dir beigebracht hat.'],win:['Zum Turm? So nicht! Erst mal an mir vorbei.'],lose:['Okay … du darfst gehen. Grüß den Meister von mir!'],
-  start_en:['So you want to go to the tower? Show me what Granny Erna taught you.'],win_en:['To the tower? Not like that! Get past me first.'],lose_en:['Okay … you may go. Say hello to the master for me!']},
+ dorf4:{start:['Du willst also zum Turm? Dann zeig mal, was Oma Erna dir beigebracht hat.'],win:['Das Tor ist offen. Komm gut über die Brücke!'],lose:['Okay … du darfst gehen. Grüß den Meister von mir!'],
+  start_en:['So you want to go to the tower? Show me what Granny Erna taught you.'],win_en:['The gate is open. Cross the bridge safely!'],lose_en:['Okay … you may go. Say hello to the master for me!']},
  bru2:{start:['Halt! Über meine Brücke kommt nur, wer meinen Angriff übersteht!'],win:['Und runter von der Brücke! Nächstes Mal vielleicht.'],lose:['Du hast meinen Angriff einfach ausgehalten?! Na gut – geh rüber.'],
   start_en:['Halt! Only those who survive my attack may cross my bridge!'],win_en:['And off the bridge you go! Maybe next time.'],lose_en:['You just withstood my attack?! Fine – cross.']},
  fes2:{start:['Ich habe keine Eile. Du?'],win:['Geduld schlägt Eile. Die Festung bleibt zu.'],lose:['Du warst geduldiger als ich. Das Tor ist offen.'],
@@ -3465,10 +3523,10 @@ function hjDuelCtx(){try{const d=HJ.s.duel;if(!d||view!='spiel'||SP.c!=d.bot)ret
 function hjBossOf(s){const c=HCH.find(x=>x.id==s.ch),d=c&&c.steps.find(x=>x.task.type=='duel'),b=d&&CHARS.find(x=>x.id==d.task.bot);return b?b.n:''}
 function hjFillM(t,s,left){const c=HCH.find(x=>x.id==s.ch);return t.replace(/\{left\}/g,left).replace(/\{opp\}/g,hjBossOf(s)).replace(/\{place\}/g,hjI(HJ_PLACE[s.ch]||['',''])).replace(/^./,x=>x.toUpperCase())}
 /* Gegnersprüche zu Spielbeginn und Spielende aus der Geschichte */
-function hjSay(c,k,sub){if(sub||!['start','win','lose'].includes(k))return null;const s=hjDuelCtx();if(!s)return null;const d=HJ_DS[s.k];if(!d)return null;const v=d[HJ_DE()?k:k+'_en']||d[k];return v?v.map(t=>t.replace(/\{n\}/g,hjName())):null}
+function hjSay(c,k,sub){if(sub||!['start','win','lose'].includes(k))return null;const s=hjDuelCtx();if(!s)return null;const d=HJ_DS[s.k];if(!d)return null;if(s.k==='dorf4'&&k==='win')return [stT([d.win[0],d.win_en[0]])];const v=d[HJ_DE()?k:k+'_en']||d[k];return v?v.map(t=>t.replace(/\{n\}/g,hjName())):null}
 /* Trainer bei Spielbeginn und Spielende */
 function hjCoachStart(){const s=hjDuelCtx();if(!s)return;const m=hjMentor(s.m);setTimeout(()=>{try{if(hjDuelCtx()===s&&!game.history().length)coSay(hjNm(HL(s.task,'say')),'',[],{force:true})}catch(e){stErr(e)}},600)}
-function hjCoachEnd(){const e=HJ.lastEnd;HJ.lastEnd=null;if(!e)return'';const M=HJ_MS[e.s.m];if(!M)return'';return hjFillM(hjI(e.won?M.w:M.l),e.s,0)}
+function hjCoachEnd(){const e=HJ.lastEnd;HJ.lastEnd=null;if(!e)return'';if(e.s.k==='dorf4'&&!e.won)return stT(['Das Tor ist offen. Komm gut über die Brücke!','The gate is open. Cross the bridge safely!']);const M=HJ_MS[e.s.m];if(!M)return'';return hjFillM(hjI(e.won?M.w:M.l),e.s,0)}
 /* Training aus der Geschichte: Fortschritt im Ton des Mentors */
 function hjTrainSay(m){try{const k=HJ.train;if(!k)return'';const s=hjStep(k);if(!s||s.task.type!='count'||s.task.m!=m)return'';const M=HJ_MS[s.m];if(!M)return'';
  if(HJ.s.done[k]){HJ.train=null;return hjFillM(hjI(M.d),s,0)}const left=s.task.n-(hjProg(s)||0);return hjFillM(hjI(M.p),s,left)}catch(e){return''}}
@@ -4162,8 +4220,11 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
   v+=`<button class="tvmt tvmc" data-tvc="${i}"><span class="tvmtx"><small>${esc(t)}</small><b>${esc(b)}${d?` <em class="${d.className=='dn'?'neg':'pos'}">${esc(d.textContent)}</em>`:''}</b>${sv?`<span class="tvmsv">${sv.outerHTML}</span>`:''}</span></button>`});
  const net=$('tvnet')&&$('tvnet').childElementCount?{outerHTML:$('tvnet').outerHTML.replace('id="tvnet"','class="tvmnetsvg"')}:null;let best='';try{const sk=TV.sk;const ok=TVK.filter(k=>sk&&sk[k]&&sk[k].v!=null);if(ok.length){const b=ok.sort((a,c)=>sk[c].v-sk[a].v)[0];best=(de?'stärkste: ':'best: ')+sk[b].l+' '+Math.round(sk[b].v*10)+' %'}}catch(e){stErr(e)}
- v+=`<button class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`;
- h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
+ // Das Netz ergänzt die fünf Lernbereiche direkt unter den Trophäen.
+ const oldNet=$('tvc-net')
+ if(oldNet)oldNet.remove()
+ $('tvf').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
+ if(v)h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
  g.innerHTML=h;
  $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
@@ -4282,7 +4343,7 @@ const STG=[null,
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
 const STG_EL={'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'.hhfoot>div:nth-child(2)':2,'#tvm-goal':2,
- '#swtr':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+ '#swtr':3,'#tdcoach':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;
@@ -4421,10 +4482,22 @@ function tdPlan(){
 }
 
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
+// Nur tatsächlich ausgewertete Partien zitieren. Der Tagesplan bleibt unverändert.
+function tdWelcome(id,weak,first){
+ if(id==='erna'&&first?.action==='opening')return stT(['Der Apfelkuchen ist noch im Ofen, Kind. Setz dich zu mir ans Brett!','The apple pie is still in the oven, dear. Come sit at the board!'])
+ if(id==='theo'&&TV.data){
+  const w=(TV.sk||tvSkills()).W
+  if(w?.motG&&w.mot.hang>0)return T('tv.mot.hang',{n:w.mot.hang})+' '+stT(['Was steht nach deinem Zug ungedeckt?','What will be undefended after your move?'])
+  if(w?.g&&weak&&({open:w.o,mid:w.m,end:w.e,tac:w.motG,safe:w.motG})[weak.k])
+   return stT(['In deinen Partien sehe ich Übungsbedarf im Bereich „{t}“.','Your games suggest we work on {t}.']).replace('{t}',weak.l)
+ }
+ return stT(TD_HI[id]||TD_HI.gustav)
+}
 function tdRender(){
- const el=$('today');if(!el||!HJ.s)return;
+ const el=$('today');if(!el||!HJ.s||view!=='heute')return;
+ JourneyAtlas.unmount();
  const{tasks}=tdPlan(),co=coach(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
- const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${stT(TD_HI[co.id]||TD_HI.gustav)} ${(first&&first.f)||''}`.trim();
+ const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const st=stgCur(),sn=hjStreak(),D=HJ.s.day||{},goal=D.d==hjToday()?D.n||0:0,a=(()=>{try{return hjActive()}catch(e){return null}})();
@@ -4435,27 +4508,29 @@ function tdRender(){
  if((HJ.s.eloN||0)>0)kpi.push([String(Math.round(HJ.s.elo||0)),'Elo']);
  kpi.push([`${chI}/${HCH.length}`,stT(['Kapitel','Chapter'])]);
  const av=`style="background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
- const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  el.innerHTML=`
-<section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
- <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
+<header class="tdwelcome">
+ <div><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></div>
+ <button type="button" class="btn" id="tdreise">${tdIc('map')}<span>${esc(trRaw('Zur Karte'))}</span></button>
+</header>
+<div class="tdhome">
+ <section id="hjAtlas" class="hjAtlas homeAtlas"></section>
+ <div class="tdside">
  <section class="tdco" aria-label="${esc(co.n)}">
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
- <div class="tdsay"><button type="button" id="tdcoachname">${esc(co.n)} ⌄</button><p>${esc(say)}</p></div>
+ <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(co.n)}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- ${first?`<button type="button" class="btn pri tdgo" id="tdgo">${esc(stT(['Training beginnen','Start training']))} ${tdIc('go')}</button>`:''}
-</section>
-<div class="tdcolumns">
+ ${first?`<button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(stT(['Training beginnen','Start training']))}</span> ${tdIc('go')}</button>`:''}
 ${tasks.length?`<section class="tdplan">
  <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(stT(['ca. {m} Minuten · {n} Übungen','about {m} minutes · {n} exercises']).replace('{m}',mins).replace('{n}',open.length))}</span></div>
 
  <ol class="tdlist">${tasks.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done?'':`<span class="tdmin">${t.min?esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min)):''}</span>`}${tdIc('go')}</button></li>`).join('')}</ol>
 </section>`:''}
-<button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas-s.jpg')">
-<small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
-<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
+ </div>
 </div>
 <section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
+ JourneyAtlas.mount(true)
+ stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.i];if(t&&t.go)t.go()});
  const g=$('tdgo');if(g)g.onclick=()=>first.go();
@@ -4484,7 +4559,7 @@ const icon=(k,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}
 const face=(id,m,sz)=>`<img class="face" alt="" width="${sz}" height="${sz}" src="${esc(HJ_IMG)}p-${id}.jpg">`
 const button=(txt,act,cl='')=>`<button type="button" class="${cl}" data-a="${act}">${txt}</button>`
 const routes={main:{symbol:'flag'},frost:{symbol:'snow'}}
-let root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
+let home=false,root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
 const $=q=>root.querySelector(q)
 const available=s=>s.open
 const statusOf=s=>HJT(visited.has(s.id)?'done':s.open?'open':'locked')
@@ -4546,34 +4621,47 @@ function visibleWindow(){
  for(const id of future)showing.add(id)
  return {showing,recent}
 }
+// Verblassen über die zuletzt abgeschlossenen Etappen und die Teilschritte
+// des aktuellen Kapitels. Entfernte Ziele erhalten überhaupt kein Element.
+function distance(age){
+ if(age<0)return 0
+ const c=at(here).c
+ const partial=at(here).step
+ const n=partial.task.type==='count'&&!HJ.s.done[partial.k]?hjProg(partial)/partial.task.n:0
+ const progress=(c.steps.filter(step=>HJ.s.done[step.k]).length+n)/c.steps.length
+ return Math.min(1,(age+.25+progress)/2)
+}
 function edge(s,age){
  const a=at(s.from),d='M'+a.x+' '+a.y+' '+s.path
- return `<g class="${s.route} ${available(s)?'clear':''}" opacity="${age===1?.58:1}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
+ return `<g class="${s.route} ${available(s)?'clear':''}" opacity="${1-.94*distance(age)}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
 }
 function marker(s,age){
  const won=visited.has(s.id),open=available(s),chosen=pick===s.id,active=here===s.id
  const symbol=active?face('held','',41):won?icon('check',24):!open?icon('lock',19):icon(routes[s.route].symbol,21)
  const a=s.label+' · '+statusOf(s)
  const ageClass=age===0?'yesterday':age===1?'fading':''
- return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
+ return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)};--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
 }
 function markup(){
  const s=at(pick),{showing,recent}=visibleWindow()
  const visible=stations.filter(st=>showing.has(st.id))
- const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(r.image)}">`).join('')
- const mist=recent.slice(0,6).map((id,i)=>`<i aria-hidden="true" class="mist" style="${locationStyle(at(id))};--age:${i+1}"></i>`).join('')
+ const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
  const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
- return `<div class="atlasTitle"><h2>${tr('Deine Reise')}</h2><div><span class="tally">${icon('flag',17)} ${visited.size} ${tr('geschafft')}</span>${button(icon('book',18)+tr('Reisetagebuch'),'journal','journalButton')}</div></div>
- <div class="atlas ${expanded?'wide':''}">
+ const title=home?'':`<div class="atlasTitle"><h2>${tr('Deine Reise')}</h2><div><span class="tally">${icon('flag',17)} ${visited.size} ${tr('geschafft')}</span>${button(icon('book',18)+tr('Reisetagebuch'),'journal','journalButton')}</div></div>`
+ const map=`<div class="atlas ${expanded?'wide':''}">
  <div class="landscape"><div class="mapScroll" tabindex="0" role="region" aria-label="${tr('Deine Reise')}"><div class="canvas">
- ${backgrounds}${mist}
+ ${backgrounds}${hjLandscape(HJ.s,[worldLeft,worldTop,worldWidth,worldHeight].join(" "))}
  <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible.filter(n=>showing.has(n.from)).map(n=>edge(n,recent.indexOf(n.from))).join('')}</svg>
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
  ${arrows}
  <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div>
  <div class="overview" aria-hidden="true" style="aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
- <aside class="detail" aria-live="polite">${details(s)}</aside></div>
+`
+ if(home)return map+`</div><div class="homeStep" aria-live="polite">
+  <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
+  ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
+ return title+map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
  <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
 }
 function details(s){
@@ -4604,21 +4692,25 @@ function sizeMap(reset=false){
  if(!area||!area.clientWidth)return
  const w=area.clientWidth,h=area.clientHeight
  const min=Math.max(w/worldWidth,h/worldHeight)
- const normal=Math.max(min, Math.max(w/735,h/570,.62))
+ const near=[...visibleWindow().showing].map(at)
+ const span=axis=>Math.max(...near.map(n=>n[axis]))-Math.min(...near.map(n=>n[axis]))
+ // Oberhalb Platz für den Pfeil, unterhalb für die Schilder und den Zoom lassen.
+ const top=w<500?70:86,bottom=w<500?94:126
+ const fitY=(h-top-bottom)/Math.max(1,span('y'))
+ const normal=Math.max(min,.62,Math.min(Math.max(w/735,h/570),fitY))
  const max=Math.max(2.2,normal*1.55)
  const scale=clamp(normal*zoom,min,max)
  zoom=scale/normal
  const target=at(pick)
- const near=[...visibleWindow().showing].map(at)
- function frame(axis,room,margin){
+ function frame(axis,room,margin,end=margin){
   const coords=near.map(n=>n[axis])
   const low=Math.min(...coords),high=Math.max(...coords)
-  const half=(room/2-margin)/scale
-  if(half>0&&high-low<=2*half)return clamp(target[axis],high-half,low+half)
+  const first=high-(room/2-end)/scale,last=low+(room/2-margin)/scale
+  if(first<=last)return clamp(target[axis],first,last)
   return target[axis]
  }
  const x=reset?(frame('x',w,w<500?54:104)-worldLeft)/worldWidth:(area.scrollLeft+w/2)/canvas.offsetWidth
- const y=reset?(frame('y',h,w<500?64:86)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
+ const y=reset?(frame('y',h,top,bottom)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
  canvas.style.width=Math.ceil(worldWidth*scale)+'px'
  canvas.style.height=Math.ceil(worldHeight*scale)+'px'
  area.classList.toggle('small',scale<.62)
@@ -4634,7 +4726,7 @@ function centerMap(){
  if(!area||!area.clientWidth)return
  sizeMap(true)
  const expected=area
- if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{if(expected.isConnected)sizeMap(true)})
+ if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{if(expected.isConnected&&root&&$('.mapScroll')===expected)sizeMap(true)})
  observer.observe(area)}
  area.addEventListener('scroll',updateArrows,{passive:true})
  area.addEventListener('pointerdown',e=>{
@@ -4662,11 +4754,26 @@ function pan(dir,keyboard=false){
  const offset=keyboard?.17:.48
  area.scrollBy({left:area.clientWidth*v[0]*offset,top:area.clientHeight*v[1]*offset,behavior:keyboard||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
+// Nur die zuletzt sichtbaren Werte merken. Ein Neuzeichnen durch Zoom
+// oder Auswahl darf verblasste Stationen nicht wieder aufleuchten lassen.
+let lastDistances=new Map()
 function paint(){
  root.innerHTML=markup()
+ const next=new Map()
+ for(const stop of root.querySelectorAll('.stop')){
+  const id=stop.dataset.a,d=Number(stop.style.getPropertyValue('--distance'))
+  const from=lastDistances.get(id)??d
+  next.set(id,d)
+  if(d>from&&stop.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   stop.animate([{opacity:1-.97*from,filter:'blur('+3.2*from+'px)'},{}],{duration:2800,easing:'ease-in-out'})
+  }
+ }
+ lastDistances=next
  centerMap()
 }
-function mount(){
+function mount(onHome=false){
+ home=onHome
+ if(home){expanded=false;zoom=1}
  root=document.getElementById('hjAtlas')
  if(!root)return
  model()
@@ -4686,12 +4793,15 @@ function mount(){
   }
   if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
   if(a==='locate'){zoom=1;pick=here;paint();return}
-  if(a==='enter'){
+  if(a==='enter'||(home&&a==='visit-'+here&&pick===here)){
    const n=at(pick)
    if(!n?.open)return
    HJ.open=n.c.id
    HJ.read=n.done?n.step.k:null
-   hjRender()
+   if(home){
+    if(!HJ.s.pro&&!Object.keys(HJ.s.done).length)HJ.open=null
+    goTab('held')
+   }else hjRender()
    window.scrollTo({top:0})
    return
   }
@@ -4701,12 +4811,13 @@ function mount(){
   pick=n.id
   if(n.open&&!n.done){here=pick;selectedRoute=n.route}
   paint()
+  if(home)return
   const detail=$('.detail')
   if(detail.getBoundingClientRect().top>window.innerHeight-135)detail.scrollIntoView({block:'center'})
  }
 }
 document.addEventListener('keydown',e=>{
- if(!root?.isConnected||view!=='held'||HJ.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if(!root?.isConnected||(home?view!=='heute':view!=='held'||HJ.open)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape'&&expanded){expanded=false;paint();return}
  if(!e.key.startsWith('Arrow'))return
  const dir=e.key.slice(5).toLowerCase()
@@ -4714,13 +4825,83 @@ document.addEventListener('keydown',e=>{
 },true)
 function unmount(){
  if(observer)observer.disconnect()
+ if(root){root.onclick=null;root.remove()}
  root=null
+ drag=null
+ suppressClick=false
 }
 return {mount,unmount}
 })();
+/* Landschaft, keine interaktiven Ziele. Die fünf Fernmotive haben keine
+ * Verbindung zum Wegnetz. Veränderungen werden aus dem Spielstand abgeleitet. */
+function hjLandscape(state,box){
+ const reached=k=>!!state.done[k]&&!state.skip?.[k]
+ const gate=(x,y,open)=>`<g transform="translate(${x} ${y})" class="villageGate ${open?'passable':''}" stroke="#493321" stroke-width="1.7">
+  <ellipse rx="25" ry="5" fill="#503920" opacity=".34" stroke="none"/>
+  <path fill="#d9b786" d="M-21 0v-24h42V0H10v-10a10 10 0 0 0-20 0V0Z"/>
+  <path fill="#a94529" d="M-26-24l8-10h36l8 10Z"/>
+  <path fill="#765034" d="${open?'M-10-17l-5 5V3l5-3ZM10-17l5 5V3l-5-3Z':'M-10 0v-10a10 10 0 0 1 20 0V0ZM0 0v-20M-9-6H9'}"/>
+  <path fill="#ffda77" d="M-17-15h3v6h-3ZM14-15h3v6h-3Z"/></g>`
+ const windows=(n,dx)=>Array.from({length:n},(_,i)=>`<path transform="translate(${i*dx} 0)" d="M0 0v-6a2 2 0 0 1 4 0v6Z" fill="#ffe5a0"/>`).join('')
+ return `<svg class="scenery" aria-hidden="true" viewBox="${box}" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <radialGradient id="lanternLight"><stop stop-color="#fff5a6"/><stop offset=".4" stop-color="#ffc03d" stop-opacity=".8"/><stop offset="1" stop-color="#ff8616" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rainBank" x2="0" y2="1"><stop stop-color="#dedfe3"/><stop offset="1" stop-color="#475775"/></linearGradient>
+ </defs>
+ <g fill="#603921" stroke="#39291d" stroke-width="2" opacity=".92">
+  <g transform="translate(45 382) rotate(-8)">
+   <path d="M-30-6l56 4 6-7-11 20h-37Z"/><path d="M-1 0v-61M-22-41h41"/>
+   <path d="M-19-40Q-11-25-24-11Q-2-16 17-11Q10-24 19-40Z" fill="#3c3540"/>
+   <path d="M-1-60l17 6-17 4Z" fill="#b5472e"/><circle cy="-27" r="4" fill="#f3dfb2"/>
+   <path d="M-5-20l10-4m-10 0 10 4" stroke="#f3dfb2"/><path d="M-28 12q14 4 47 2" stroke="#d7eff2"/>
+  </g>
+  <g transform="translate(118 910)">
+   <path d="M-57 7Q-40-8-29-6L-7-23 13-9 24-13 57 7 28 20-29 17Z" fill="#7998ae" stroke="#43637e"/>
+   <path fill="#edf7f6" stroke="#cadce0" d="M-55 6L-30-7-7-25 13-10 24-15 54 6 18 2-3 10-28 1Z"/>
+   <path fill="#366565" d="M-25 0l9-28L-7 0ZM-10-4L1-40 12-4ZM10 3l8-25 9 25Z"/>
+   <path fill="none" stroke="#edf9ff" stroke-width="4" d="M-22-12l6-9 5 8M-5-19L1-32 8-16M14-10l4-6 5 9"/>
+  </g>
+  <g transform="translate(1400 211)" fill="#b97742">
+   <path d="M-45 0v-35h90V0Z"/><path fill="#4a5160" d="M-53-35l53-29 53 29Z"/>
+   <path d="M-39-5v-26h31v26Zm47 0v-26h31v26Z" fill="#473127"/>
+   <path stroke="#e2bb7d" stroke-width="3" d="M-39-17h31m16 0h31M-27-30v11m8 3v9m37-22v10m9 3v9"/>
+   <path fill="#ffe6aa" d="M0-51l-12-2v9l12 3 12-3v-9Z"/>
+  </g>
+  <g transform="translate(1190 82)" fill="#caad8c" stroke="#504047">
+   <path d="M-54 0v-24h14v8h14v-20h16v13h19v-25h13v30h17v-9h12V0Z"/>
+   <path fill="#89452d" d="M-58-24l11-16 11 16Zm28-12 12-20 12 20ZM5-48l10-21 11 21Zm30 21 10-14 10 14Z"/>
+   <g transform="translate(-47 -3)" stroke="none">${windows(9,11)}</g>
+  </g>
+  <g transform="translate(677 99) rotate(-8)">
+   <g class="airship">
+    <path d="M-43-4l-19-12 4 17-4 14 19-12Z" fill="#af4831"/>
+    <ellipse rx="48" ry="21" fill="#f7db92"/>
+    <path d="M-46 0Q-9-27 46 0Q-9 23-46 0" fill="#b65537" stroke="#98512d"/>
+    <path d="M-23 19l11 12h24l10-12M-11 30l-3-10m23 10 5-10" fill="none"/>
+    <path d="M-15 29h30l-5 8h-20Z"/>
+   </g>
+  </g>
+ </g>
+ ${reached('dorf3')?`<g class="kitchen" transform="translate(399 545)"><circle r="49" fill="url(#lanternLight)"/>${windows(2,8)}</g>`:''}
+ ${gate(507,560,reached('dorf4'))}
+ <g class="crossing" transform="translate(624 461) rotate(-6)" fill="none" stroke-linecap="round">
+  ${reached('bru2')?'<path d="M-75 0Q0 24 74 1" stroke="#ffcb67" stroke-width="7"/><path d="M-75 0Q0 24 74 1" stroke="#764524" stroke-dasharray="1 6" stroke-width="6"/>':'<path d="M-72-9v21m16-17v21m-16-18 16 10" stroke="#683b21" stroke-width="6"/><path d="M-72-3l16 10" stroke="#ffc67a" stroke-width="2"/>'}
+ </g>
+ ${gate(781,566,reached('fes2'))}
+ ${reached('gew2')?'<circle cx="1020" cy="405" r="60" fill="url(#lanternLight)"/>':`<g class="storm" transform="translate(1046 431)">
+  <path d="M-85 0Q-98-28-63-31Q-52-54-32-43Q-2-92 32-48Q62-57 69-30Q110-23 88 1Q25 20-85 0" fill="url(#rainBank)" opacity=".86"/>
+  <path d="M-32-6l-12 23h10l-8 22 24-29h-10L-15-6" fill="#ffe8ab"/>
+ </g>`}
+ ${reached('turm2')&&state.res?.turm2==='win'?`<g class="summit" transform="translate(751 176)">
+  <path d="M0 9v-59" stroke="#3b241d" stroke-width="4"/>
+  <path d="M1-50Q15-56 29-49T62-50L49-36 60-25Q42-18 26-25T1-24Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/>
+  <path d="M10-44l6 7 6-7 5 9 6-6-4 11-17-3Z" fill="#ffe49e"/></g>`:''}
+ </svg>`
+}
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ JourneyAtlas.unmount();
  OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);

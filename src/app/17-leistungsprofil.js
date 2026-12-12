@@ -103,15 +103,17 @@ function tvWin(per){
  const tot=['o','m','e'].map(ph).filter(Boolean),tn=tot.reduce((x,p)=>x+p.n,0);
  return{o:ph('o'),m:ph('m'),e:ph('e'),mot,motG:mv.length,moves,rate:tn?tot.reduce((x,p)=>x+p.r*p.n,0)/tn:null,g:per.length};
 }
+function tvPhaseScores(w,pz=null,egv=null){const mg=w.motG>=3&&w.moves;return{
+  open:tvCl(w.o&&tvSc(w.o.r,TVREF.ph)),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
+  tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}}
+
 function tvSkills(){
  const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,Rg=egRes();
  const W=tvWin(per.slice(0,30)),P=per.length>=40?tvWin(per.slice(30,60)):null;
  const egd=ENDG.filter(e=>Rg[e.id]);
  const egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
  const pz=(()=>{const rs=[];if(Tc&&Tc.n)rs.push([Tc.rating,Tc.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);return tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-500)/200):null})();
- const calc=w=>{const mg=w.motG>=3&&w.moves;return{
-  open:tvCl(w.o&&tvSc(w.o.r,TVREF.ph)),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
-  tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}};
+ const calc=w=>tvPhaseScores(w,pz,egv);
  const cur=calc(W),pre=P?calc(P):null,sk={W,P,pz};
  const n={open:W.o?W.o.g:0,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
  TVK.forEach(k=>{sk[k]={l:T('tv.net.'+k),v:cur[k],n:n[k],d:pre&&cur[k]!=null&&pre[k]!=null?cur[k]-pre[k]:null}});
@@ -147,22 +149,75 @@ function tvTacPlan(th,which){
 }
 function tvTheme(k,o){const t=T('theme.'+k);return t=='theme.'+k?(o&&o.name)||k:t}
 const TVICO={open:'♞',mid:'⚔️',end:'♚',tac:'🧩',safe:'🛡️'};
-function tvRow(name,meta,v,go,ico){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';
+/* Verlauf unter den Trophäen. Die Werte kommen aus echten Partien und
+ * Übungen. Für frühere Partien keine heutigen Puzzle-Werte hineinrechnen. */
+function tvGameHistory(games){
+ const out=Object.fromEntries(TVK.map(k=>[k,[]]))
+ const rows=games.filter(g=>g.summary&&Number(g.played_at)>0)
+  .sort((a,b)=>a.played_at-b.played_at).slice(-60).map(g=>g.summary)
+ for(let i=0;i<rows.length;i++){
+  const w=tvWin(rows.slice(Math.max(0,i-29),i+1))
+  const scores=tvPhaseScores(w)
+  for(const k of TVK){
+   const phase={open:'o',mid:'m',end:'e'}[k]
+   if(phase?!rows[i].ph?.[phase]?.[3]:!rows[i].mot||!rows[i].ph)continue
+   if(Number.isFinite(scores[k]))out[k].push(Math.round(scores[k]*10))
+  }
+ }
+ return out
+}
+function tvRecalls(e,r){
+ const attempts=ST_LEARNING.sections(r.line,r.side).flatMap(n=>ST_LEARNING.state(e,r.line,r.side,n).attempts||[])
+ return attempts.filter(a=>a.stage==='recall'&&Number.isFinite(a.t)&&typeof a.passed==='boolean')
+}
+function tvRecallTrend(attempts){
+ // Eine komplette Variante kann mehrere Abschnitte mit gleichem Zeitstempel abschließen.
+ const rounds=new Map()
+ for(const a of attempts)rounds.set(a.t,(rounds.get(a.t)??true)&&a.passed)
+ const values=[...rounds].sort((a,b)=>a[0]-b[0]).map(x=>Number(x[1]))
+ return values.map((v,i)=>Math.round(100*tvAvg(values.slice(Math.max(0,i-9),i+1))))
+}
+function tvCurve(values,label){
+ if(values.length<2)return ''
+ const pts=values.slice(-30).map((v,i)=>[i,v])
+ const chart=tvSpark(pts,{title:label,fmt:String,minRange:20,compact:true})
+ return `<span class="tvmsv">${chart}</span>`
+}
+function tvSkillTiles(D,selected){
+ const trends=tvGameHistory(D.games||[])
+ const lm=lmGet()
+ const recalls=tvRecallTrend(REP.flatMap(r=>tvRecalls(lm[r.line.name],r)))
+ const tac=Object.entries(D.tac?.hist||{}).sort(([a],[b])=>a.localeCompare(b)).map(x=>x[1]).filter(Number.isFinite)
+ for(const b of $('tvf').querySelectorAll('[data-f]')){
+  const k=b.dataset.f,title=T('tv.net.'+k)
+  let series=trends[k],caption=T('tv.l.ingames'),unit=' %'
+  if(k==='open'&&recalls.length){series=recalls;caption=T('prog.recall')}
+  if(k==='tac'&&tac.length){series=tac;caption=T('tv.l.puzrate');unit=''}
+  const pts=series.slice(-30),last=pts.at(-1),d=last-pts[0]
+  const delta=pts.length<2?'':`<em class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${d}</em>`
+  b.removeAttribute('data-i18n')
+  b.className='tvmt tvmc'+(k===selected?' on':'')
+  b.setAttribute('aria-pressed',String(k===selected))
+  b.innerHTML=`<span class="tvmtx"><small>${esc(title)}</small><b>${last==null?'–':last+unit} ${delta}</b>${tvCurve(pts,title)}<small>${esc(caption)}</small></span>`
+ }
+}
+function tvRow(name,meta,v,go,ico,trend){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';
  const col=v==null?['#b4b2a9','#5f5e5a']:v>=6.5?['#6fb37f','#1f5c33']:v>=4?['#d9a84a','#7a5410']:['#d9705a','#7a2410'];
  const ic=ico||(go&&go.startsWith('games')?'📊':go&&go.startsWith('mist')?'⚠️':go&&go.startsWith('repi')?'♞':go==null&&TV.f=='open'?'📖':TVICO[TV.f]||'♟');
  let cr='';try{cr=hjCrest({ico:ic,col,ok:true},true)}catch(e){stErr(e)}
- return`<div class="tvr tvrt${go?' go':''}"${go?` data-go="${esc(go)}"`:''}>${cr}<div class="tvrx"><div class="tvrh"><b>${esc(name)}</b><span>${v==null?'–':Math.round(v*10)+' %'}</span></div><div class="tvb"><i class="${c}" style="width:${w}%"></i></div><small>${meta}</small></div></div>`}
+ const strip=trend?tvCurve(trend,name):`<div class="tvb"><i class="${c}" style="width:${w}%"></i></div>`
+ return`<div class="tvr tvrt${go?' go':''}"${go?` data-go="${esc(go)}"`:''}>${cr}<div class="tvrx"><div class="tvrh"><b>${esc(name)}</b><span>${v==null?'–':Math.round(v*10)+' %'}</span></div>${strip}<small>${meta}</small></div></div>`}
 function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
 function tvList(){
  const D=TV.data||{},all=D.games||[],Tc=D.tac,f=TVK.includes(TV.f)?TV.f:'open',sk=TV.sk||tvSkills(),W=sk.W,P=sk.P;let h='';
- $('tvf').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==f));
+ tvSkillTiles(D,f);
  const win=`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`;
  const phRow=k=>{const w=W[k],p=P&&P[k];if(!w)return'';const v=tvSc(w.r,TVREF.ph),pv=p?tvSc(p.r,TVREF.ph):null;
   return tvRow(T('tv.l.phase'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:Math.round(pv*10)+' %'}):''),v,'games')};
  const motRow=(k,ref)=>{if(!W.motG)return'';const c=W.mot[k],r=W.moves?c/W.moves:0;return tvRow(T('tv.l.mot.'+k)+' – '+T('own.practise')+' →',T('tv.l.motmeta',{n:c,r:NF(r*10)}),tvSc(r,ref),'mist:'+k)};
  if(f=='open'){const lm=lmGet();h+=win+phRow('o');
   {const due=srsCount();h+=`<p class="tvh">${T('tv.l.rep')}${due?' · <span class="srsd">'+esc(T('srs.today',{n:due}))+'</span>':''}</p>`}
-  h+=REP.map((r,i)=>{const e=lm[r.line.name];return tvRow(trRaw(r.line.name),`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(olProgress(e,r))} · ${esc(srsLbl(e))}`,null,'repi:'+i)}).join('');
+  h+=REP.map((r,i)=>{const e=lm[r.line.name],trend=tvRecallTrend(tvRecalls(e,r));return tvRow(trRaw(r.line.name),`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(olProgress(e,r))} · ${esc(srsLbl(e))}${trend.length?' · '+esc(T('prog.recall')):''}`,trend.length?trend.at(-1)/10:null,'repi:'+i,null,trend)}).join('');
   const by={};all.slice(0,60).forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
   const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
   h+=`<p class="tvh">${T('tv.l.ingames')}</p>`+(top.length?top.map(([k,o])=>tvRow(k,T('tv.l.gamestat',{n:o.n,p:Math.round(o.s/o.n*100)})+(o.en?' · '+T('tv.l.err10',{e:NF(o.e/o.en*10)}):''),o.en?tvSc(o.e/o.en,TVREF.ph):null,null)).join(''):`<p class="hint">${T('tv.l.noop')}</p>`)}

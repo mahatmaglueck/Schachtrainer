@@ -18,6 +18,54 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  res.writeHead(200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
 
+function checkHome(w,lang){
+ const q=s=>w.document.querySelector(s)
+ assert.ok(q('#today .homeAtlas .stop.hero'),lang+' home')
+ assert.equal(q('#today .scenery .airship')?.localName,'g')
+ assert.equal(q('#today .mist'),null)
+ assert.equal(q('#today [data-a="visit-turm"]'),null)
+ assert.equal(q('#today .paths').querySelectorAll('g').length,2)
+ assert.ok(q('#today .world').src.endsWith('/atlas-s.jpg'))
+ assert.equal(q('#today img[src$="/atlas.jpg"]'),null)
+ assert.equal(q('#today .detail .scene'),null)
+ assert.equal(q('#tdcoachname').dataset.stg,'3')
+ if(lang!=='de')assert.doesNotMatch(q('#today .tdsay').textContent,/Apfelkuchen/)
+}
+function checkSkills(w){
+ const run=code=>w.eval(code),q=s=>w.document.querySelector(s)
+ assert.equal(w.document.querySelectorAll('#tvf [data-f]').length,5)
+ assert.equal(q('#tvf [data-f="tac"] .tvmsv'),null)
+ assert.equal(run("tvRecallTrend([{t:1,passed:true},{t:2,passed:false},{t:2,passed:true}]).join(',')"),'100,50')
+ assert.ok(run("tvRecalls(lmGet()[REP[0].line.name],REP[0]).length>0"))
+ assert.equal(run("tvRecalls(lmGet()[REP[0].line.name],REP[0]).every(a=>a.stage==='recall')"),true)
+ run(`TV.data={games:[1,3,2,4].map(t=>({played_at:t,summary:{ph:{o:[0,0,t,9],m:[0,t,0,10],e:[0,0,1,7]},mot:{hang:t,mated:0,mate:0,other:1}}})),tac:{hist:{'2026-03-03':1010,'2026-03-01':980},n:4,rating:1010,themes:{}}};tvRender()`)
+ assert.equal(run("tvGameHistory(TV.data.games).safe.length"),2)
+ assert.equal(w.document.querySelectorAll('#tvf [data-f] svg').length,5)
+ assert.equal(w.document.querySelectorAll('#tvc-net').length,1)
+ assert.match(q('#tvf [data-f="tac"] b').textContent,/1010.*\+30/)
+ q('#tvf [data-f="mid"]').click()
+ assert.equal(q('#tvf [data-f="mid"]').getAttribute('aria-pressed'),'true')
+ assert.ok(q('#tvlist .tvr'))
+ assert.match(run("tdWelcome('theo',null,null)"),/10×/)
+ run("TV.data={games:[]};TV.sk=null")
+ assert.doesNotMatch(run("tdWelcome('theo',null,null)"),/10×/)
+}
+function checkDuels(w){
+ const run=code=>w.eval(code)
+ for(const [res,outcome] of [['0-1','loss'],['1/2-1/2','draw'],['1-0','win']]){
+  run(`view='spiel';game=new Chess();SP.c='lotte';side='w';PG.over={res:'${res}'};
+   HJ.s.done={dorf1:1,dorf2:2,dorf3:3};HJ.s.duel={bot:'lotte',k:'dorf4'};hjEnd()`)
+  assert.equal(run('HJ.s.res.dorf4'),outcome)
+  assert.equal(run('hjChOpen(HCH[1])'),true)
+  run("view='held';HJ.open='dorf';HJ.read='dorf4';hjRender()")
+  assert.equal(w.document.querySelector('.hjout').textContent,run("HL(hjStep('dorf4'),'"+(outcome==='win'?'out':'outOther')+"')"))
+ }
+ run("view='spiel';SP.c='ben';PG.over={res:'0-1'};HJ.s.done.bru1=5;HJ.s.duel={bot:'ben',k:'bru2'};hjEnd()")
+ assert.equal(run('!!HJ.s.done.bru2'),false)
+ assert.equal(run("hjLandscape({done:{turm2:1},res:{turm2:'loss'}},'0 0 1 1').includes('summit')"),false)
+ assert.equal(run("hjLandscape({done:{turm2:1},res:{turm2:'win'}},'0 0 1 1').includes('summit')"),true)
+}
+
 // Real chapter states feed the map. The map itself must never grant credit.
 function checkAtlas(w,lang){
  const run=code=>w.eval(code),q=s=>w.document.querySelector(s)
@@ -37,6 +85,16 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelectorAll('#hjAtlas .stop.locked').length,2)
  assert.equal(q('#hjAtlas [data-a="visit-dorf"]'),null)
  assert.ok(q('#hjJournal [data-hjch="dorf"]'))
+ assert.equal(q('#hjAtlas .mist'),null)
+ assert.equal(q('#hjAtlas .storm'),null)
+ assert.ok(q('#hjAtlas .kitchen'))
+ assert.equal(w.document.querySelectorAll('#hjAtlas .passable').length,2)
+ assert.equal(w.document.querySelectorAll('#hjAtlas .paths > g').length,4)
+ const distance=selector=>Number(q(selector).style.getPropertyValue('--distance'))
+ const fade=distance('.stop.fading')
+ assert.ok(fade>distance('.stop.yesterday'))
+ run("HJ.s.done.hoe1=200;hjRender()")
+ assert.ok(distance('.stop.fading')>fade)
  const before=run('JSON.stringify(HJ.s.done)')
  q('[data-a="visit-turm"]').click()
  assert.equal(q('#hjAtlas [data-a="enter"]'),null)
@@ -63,7 +121,7 @@ function checkAtlas(w,lang){
  const url='http://127.0.0.1:'+server.address().port+'/frame';dom=await JSDOM.fromURL(url,options('de'));
  const w=dom.window,ev=s=>w.eval(s),click=id=>{const e=w.document.querySelector(id);assert.ok(e,'Missing '+id);e.click()};
  await wait(()=>w.document.querySelector('#tdgo'));assert.equal(errors.length,0,errors.join('\n'));
- const snapshot=w.localStorage.getItem('ot-today');assert.match(w.document.querySelector('#today').textContent,/Kennenlernen/);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
+ checkHome(w,'de');const snapshot=w.localStorage.getItem('ot-today');assert.match(w.document.querySelector('#today').textContent,/Kennenlernen/);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
  assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);ev("setView('heute')");await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
@@ -75,15 +133,15 @@ function checkAtlas(w,lang){
  await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()');assert.match(w.document.querySelector('#tvlist').textContent,/Abschnitte:/);
  ev("olStart({rep:2,count:3,stage:'guide'})");assert.equal(ev('side'),'b');assert.equal(ev('olLimit()'),6);await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev('ply'),6);
- await new Promise(r=>setTimeout(r,900));checkAtlas(w,'de');dom.window.close();
+ await new Promise(r=>setTimeout(r,900));checkSkills(w);checkAtlas(w,'de');checkDuels(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
-  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);checkAtlas(lw,lang);dom.window.close();
+  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();
  }
- assert.deepEqual(errors,[]);console.log('PASS: journey map and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
+ assert.deepEqual(errors,[]);console.log('PASS: home map, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
  }catch(e){if(dom)console.error(dom.window.eval('({ply,mode,limit:olLimit(),visited:OTRAIN&&[...OTRAIN.visited],done:OTRAIN&&OTRAIN.done,msg:document.getElementById("msg").textContent,log:typeof LOG!=="undefined"?LOG.slice(-3):[]})'));if(errors.length)console.error(errors);throw e}finally{if(dom)dom.window.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});

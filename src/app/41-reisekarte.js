@@ -16,7 +16,7 @@ const icon=(k,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}
 const face=(id,m,sz)=>`<img class="face" alt="" width="${sz}" height="${sz}" src="${esc(HJ_IMG)}p-${id}.jpg">`
 const button=(txt,act,cl='')=>`<button type="button" class="${cl}" data-a="${act}">${txt}</button>`
 const routes={main:{symbol:'flag'},frost:{symbol:'snow'}}
-let root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
+let home=false,root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
 const $=q=>root.querySelector(q)
 const available=s=>s.open
 const statusOf=s=>HJT(visited.has(s.id)?'done':s.open?'open':'locked')
@@ -78,34 +78,47 @@ function visibleWindow(){
  for(const id of future)showing.add(id)
  return {showing,recent}
 }
+// Verblassen über die zuletzt abgeschlossenen Etappen und die Teilschritte
+// des aktuellen Kapitels. Entfernte Ziele erhalten überhaupt kein Element.
+function distance(age){
+ if(age<0)return 0
+ const c=at(here).c
+ const partial=at(here).step
+ const n=partial.task.type==='count'&&!HJ.s.done[partial.k]?hjProg(partial)/partial.task.n:0
+ const progress=(c.steps.filter(step=>HJ.s.done[step.k]).length+n)/c.steps.length
+ return Math.min(1,(age+.25+progress)/2)
+}
 function edge(s,age){
  const a=at(s.from),d='M'+a.x+' '+a.y+' '+s.path
- return `<g class="${s.route} ${available(s)?'clear':''}" opacity="${age===1?.58:1}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
+ return `<g class="${s.route} ${available(s)?'clear':''}" opacity="${1-.94*distance(age)}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
 }
 function marker(s,age){
  const won=visited.has(s.id),open=available(s),chosen=pick===s.id,active=here===s.id
  const symbol=active?face('held','',41):won?icon('check',24):!open?icon('lock',19):icon(routes[s.route].symbol,21)
  const a=s.label+' · '+statusOf(s)
  const ageClass=age===0?'yesterday':age===1?'fading':''
- return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
+ return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)};--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
 }
 function markup(){
  const s=at(pick),{showing,recent}=visibleWindow()
  const visible=stations.filter(st=>showing.has(st.id))
- const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(r.image)}">`).join('')
- const mist=recent.slice(0,6).map((id,i)=>`<i aria-hidden="true" class="mist" style="${locationStyle(at(id))};--age:${i+1}"></i>`).join('')
+ const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
  const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
- return `<div class="atlasTitle"><h2>${tr('Deine Reise')}</h2><div><span class="tally">${icon('flag',17)} ${visited.size} ${tr('geschafft')}</span>${button(icon('book',18)+tr('Reisetagebuch'),'journal','journalButton')}</div></div>
- <div class="atlas ${expanded?'wide':''}">
+ const title=home?'':`<div class="atlasTitle"><h2>${tr('Deine Reise')}</h2><div><span class="tally">${icon('flag',17)} ${visited.size} ${tr('geschafft')}</span>${button(icon('book',18)+tr('Reisetagebuch'),'journal','journalButton')}</div></div>`
+ const map=`<div class="atlas ${expanded?'wide':''}">
  <div class="landscape"><div class="mapScroll" tabindex="0" role="region" aria-label="${tr('Deine Reise')}"><div class="canvas">
- ${backgrounds}${mist}
+ ${backgrounds}${hjLandscape(HJ.s,[worldLeft,worldTop,worldWidth,worldHeight].join(" "))}
  <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible.filter(n=>showing.has(n.from)).map(n=>edge(n,recent.indexOf(n.from))).join('')}</svg>
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
  ${arrows}
  <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div>
  <div class="overview" aria-hidden="true" style="aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
- <aside class="detail" aria-live="polite">${details(s)}</aside></div>
+`
+ if(home)return map+`</div><div class="homeStep" aria-live="polite">
+  <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
+  ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
+ return title+map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
  <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
 }
 function details(s){
@@ -136,21 +149,25 @@ function sizeMap(reset=false){
  if(!area||!area.clientWidth)return
  const w=area.clientWidth,h=area.clientHeight
  const min=Math.max(w/worldWidth,h/worldHeight)
- const normal=Math.max(min, Math.max(w/735,h/570,.62))
+ const near=[...visibleWindow().showing].map(at)
+ const span=axis=>Math.max(...near.map(n=>n[axis]))-Math.min(...near.map(n=>n[axis]))
+ // Oberhalb Platz für den Pfeil, unterhalb für die Schilder und den Zoom lassen.
+ const top=w<500?70:86,bottom=w<500?94:126
+ const fitY=(h-top-bottom)/Math.max(1,span('y'))
+ const normal=Math.max(min,.62,Math.min(Math.max(w/735,h/570),fitY))
  const max=Math.max(2.2,normal*1.55)
  const scale=clamp(normal*zoom,min,max)
  zoom=scale/normal
  const target=at(pick)
- const near=[...visibleWindow().showing].map(at)
- function frame(axis,room,margin){
+ function frame(axis,room,margin,end=margin){
   const coords=near.map(n=>n[axis])
   const low=Math.min(...coords),high=Math.max(...coords)
-  const half=(room/2-margin)/scale
-  if(half>0&&high-low<=2*half)return clamp(target[axis],high-half,low+half)
+  const first=high-(room/2-end)/scale,last=low+(room/2-margin)/scale
+  if(first<=last)return clamp(target[axis],first,last)
   return target[axis]
  }
  const x=reset?(frame('x',w,w<500?54:104)-worldLeft)/worldWidth:(area.scrollLeft+w/2)/canvas.offsetWidth
- const y=reset?(frame('y',h,w<500?64:86)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
+ const y=reset?(frame('y',h,top,bottom)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
  canvas.style.width=Math.ceil(worldWidth*scale)+'px'
  canvas.style.height=Math.ceil(worldHeight*scale)+'px'
  area.classList.toggle('small',scale<.62)
@@ -166,7 +183,7 @@ function centerMap(){
  if(!area||!area.clientWidth)return
  sizeMap(true)
  const expected=area
- if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{if(expected.isConnected)sizeMap(true)})
+ if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{if(expected.isConnected&&root&&$('.mapScroll')===expected)sizeMap(true)})
  observer.observe(area)}
  area.addEventListener('scroll',updateArrows,{passive:true})
  area.addEventListener('pointerdown',e=>{
@@ -194,11 +211,26 @@ function pan(dir,keyboard=false){
  const offset=keyboard?.17:.48
  area.scrollBy({left:area.clientWidth*v[0]*offset,top:area.clientHeight*v[1]*offset,behavior:keyboard||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
+// Nur die zuletzt sichtbaren Werte merken. Ein Neuzeichnen durch Zoom
+// oder Auswahl darf verblasste Stationen nicht wieder aufleuchten lassen.
+let lastDistances=new Map()
 function paint(){
  root.innerHTML=markup()
+ const next=new Map()
+ for(const stop of root.querySelectorAll('.stop')){
+  const id=stop.dataset.a,d=Number(stop.style.getPropertyValue('--distance'))
+  const from=lastDistances.get(id)??d
+  next.set(id,d)
+  if(d>from&&stop.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   stop.animate([{opacity:1-.97*from,filter:'blur('+3.2*from+'px)'},{}],{duration:2800,easing:'ease-in-out'})
+  }
+ }
+ lastDistances=next
  centerMap()
 }
-function mount(){
+function mount(onHome=false){
+ home=onHome
+ if(home){expanded=false;zoom=1}
  root=document.getElementById('hjAtlas')
  if(!root)return
  model()
@@ -218,12 +250,15 @@ function mount(){
   }
   if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
   if(a==='locate'){zoom=1;pick=here;paint();return}
-  if(a==='enter'){
+  if(a==='enter'||(home&&a==='visit-'+here&&pick===here)){
    const n=at(pick)
    if(!n?.open)return
    HJ.open=n.c.id
    HJ.read=n.done?n.step.k:null
-   hjRender()
+   if(home){
+    if(!HJ.s.pro&&!Object.keys(HJ.s.done).length)HJ.open=null
+    goTab('held')
+   }else hjRender()
    window.scrollTo({top:0})
    return
   }
@@ -233,12 +268,13 @@ function mount(){
   pick=n.id
   if(n.open&&!n.done){here=pick;selectedRoute=n.route}
   paint()
+  if(home)return
   const detail=$('.detail')
   if(detail.getBoundingClientRect().top>window.innerHeight-135)detail.scrollIntoView({block:'center'})
  }
 }
 document.addEventListener('keydown',e=>{
- if(!root?.isConnected||view!=='held'||HJ.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if(!root?.isConnected||(home?view!=='heute':view!=='held'||HJ.open)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape'&&expanded){expanded=false;paint();return}
  if(!e.key.startsWith('Arrow'))return
  const dir=e.key.slice(5).toLowerCase()
@@ -246,7 +282,10 @@ document.addEventListener('keydown',e=>{
 },true)
 function unmount(){
  if(observer)observer.disconnect()
+ if(root){root.onclick=null;root.remove()}
  root=null
+ drag=null
+ suppressClick=false
 }
 return {mount,unmount}
 })();
