@@ -33,6 +33,7 @@ function tvRender(){
   const rec={open:['open',T('tv.rec.open')],mid:['games',T('tv.rec.games')],end:['end',T('tv.rec.end')],tac:tp&&['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})],safe:tp&&['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})]}[weak];
   if(tp)t+=' '+tp.why;
   t+=' '+T('tv.suggest');btn=[[rec[0],rec[1],1]]}
+const lesson=olSpec();if(lesson&&(!ok.length||sk.open.v==null||btn.some(b=>b[0]==='open'))){t=esc(T('coach.'+co.id+'.rv'))+' '+esc(olDetail(lesson));btn=[['lesson',olTitle(lesson),1]]}
 try{tvCoSel()}catch(e){stErr(e)}
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
@@ -97,7 +98,7 @@ function coEnd(){
 function renderCoaches(){
  $('colist').innerHTML=COACHES.map(c=>hjLocked(c.id)?`<div class="coc lockd"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(hjLockTx(c.id))}</span></div>`:`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>
   <span class="bars"><span>Lob</span><span class="bar l"><i style="width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i style="width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
- $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}});
+ $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute')tdRender()});
 }
 function openCoaches(){renderCoaches();$('coachw').classList.remove('hide');document.body.classList.add('modal-on')}
 function closeCoaches(){$('coachw').classList.add('hide');document.body.classList.remove('modal-on');coUi()}
@@ -108,4 +109,3 @@ $('cohint').onclick=async()=>{const c=coach();if(!game||game.turn()!=side||CO.us
  if(e&&e.best){CO.arrows=[['b',e.best]];coSay(coPick(c.hi).replace('{best}',de(uciSan(new Chess(f),e.best))),'')}else coSay('Mir fällt gerade nichts ein.','');draw()};
 
 $('newgame').onclick=()=>{if(view=='spiel'&&chosen()){newBotGame(curChar());return}guard(()=>{reqId++;thinking=false;setMode('play',true)})};
-

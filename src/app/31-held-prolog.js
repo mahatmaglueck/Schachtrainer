@@ -154,7 +154,10 @@ function hjBackShow(s){try{zenOff()}catch(e){}if(view=='held')return;let b=$('hj
 function hjBackHide(){const b=$('hjcont');if(b)b.classList.add('hide')}
 function hjGo(g){
  const st=HJ.train&&hjStep(HJ.train),tk=(st&&st.task)||{};
- if(g=='open'&&tk.rep!=null){tvGo('repi:'+tk.rep);setTimeout(()=>{try{setMode(tk.mode||'drill')}catch(e){stErr(e)}},150);return}
+ if(g=='open'&&tk.rep===0&&tk.mode==='learn'){olStart({rep:0,count:3,stage:'see'},true);return}
+ if(g=='open'&&tk.rep!=null){
+  const r=REP[tk.rep];olStart({rep:tk.rep,count:ST_LEARNING.ownCount(r.line,r.side),stage:'recall'},true);return
+ }
  if(g=='endspiel'&&tk.eg){const i=ENDG.findIndex(e=>e.id==tk.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}}
  if(g=='open'){ls.set('ot-lsub','open');goTab('lernen');return}
  if(g=='mist'){tvGo('mist:hang');return}
@@ -171,4 +174,3 @@ function hjBoardHTML(){
   return`<li class="${r.me?'me':''}${HJ.det===i?' open':''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${cpNcAv(r,i)}<span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||HJT('appr2'))} ${r.ngp?' · ✦'+(r.ngp+1):''}${st?' · 🔥'+st:''}</small></span><span class="hjrx">${r.elo||'–'} ${HJT('elo')}${r.stars?`<small>★ ${r.stars}</small>`:''}</span></div>`+
    (HJ.det===i?`<div class="hjdet"><p><b>${esc(HJT('now'))}:</b> ${esc(where)}</p><p>${esc(HJT('stats',{t:c.tac||0,o:c.own||0,e:c.end||0,l:c.line||0}))}</p><p><b>${esc(HJT('last'))}:</b> ${esc(hjAgo(r.last))}${r.dayn!=null?` · ${esc(HJT('goalx',{n:Math.min(r.dayn,HJ_GOAL),g:HJ_GOAL}))}`:''}</p></div>`:'')+'</li>'}).join('')+'</ol>';
 }
-

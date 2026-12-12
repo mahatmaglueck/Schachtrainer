@@ -8,8 +8,8 @@ function tap(n,B){
  if(!sel){if(!mine)return;sel=n;errSq=null;draw();return}
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
- if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
- else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
+ if(sel+n==mv.slice(0,4)){if(olActive())OTRAIN.solved.add(ply);sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(((id)=>()=>{if(reqId!==id||mode!=='drill')return;busy=false;autoDrill()})(reqId),550)}
+ else{errs++;if(olActive())OTRAIN.mistakes[ply]=(OTRAIN.mistakes[ply]||0)+1;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
 }
 
 /* ---------- PGN ---------- */
@@ -34,4 +34,3 @@ function today(){const t=new Date();return t.getFullYear()+'.'+String(t.getMonth
 $('study').onclick=async()=>{const txt=REP.map(r=>pgnLine(r.line,today())).join('\n'),t=$('pgn');t.value=txt;try{await navigator.clipboard.writeText(txt);$('study').textContent='Kopiert ✓ – jetzt in Lichess einfügen'}catch(e){t.classList.remove('hide');t.focus();t.select();$('study').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('study').textContent='Lichess-Studie kopieren (4 Kapitel)',3000)};
 $('show').onclick=()=>{const t=$('pgn'),h=t.classList.toggle('hide');$('show').textContent=h?'PGN anzeigen':'PGN ausblenden'};
 $('copy').onclick=async()=>{const t=$('pgn');t.value=pgn();try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Kopiert ✓'}catch(e){t.classList.remove('hide');t.focus();t.select();$('copy').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('copy').textContent='PGN kopieren',2200)};
-

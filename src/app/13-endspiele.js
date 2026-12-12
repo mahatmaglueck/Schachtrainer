@@ -20,7 +20,7 @@ function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{const t=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
  extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
-function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(e.goal=='mate'||e.goal=='promote',e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
@@ -41,24 +41,95 @@ async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveac
 
 
 /* ---------- Eröffnungen im Listen-Stil (wie Taktik/Endspiele) ---------- */
+/* Short opening lessons share their progress across mentors. */
+const olT=(de,en)=>HJ_DE()?de:trRaw(de);
+function olActive(){return OTRAIN&&OTRAIN.name===line.name&&OTRAIN.side===side&&['learn','drill'].includes(mode)?OTRAIN:null}
+function olLimit(){const o=olActive();return o?ST_LEARNING.limit(line,side,o.count):line.san.length}
+function olSpec(only){const x=ST_LEARNING.next(REP,lmGet(),coach().id,Date.now(),only);return x?Object.assign({},x,{name:REP[x.rep].line.name,side:REP[x.rep].side}):null}
+function olStage(o){return o.review?olT('Wiederholen','Review'):o.stage==='see'?olT('Kennenlernen','Discover'):o.stage==='guide'?olT('Mit Hilfe üben','Guided practice'):olT('Selbstständig spielen','Recall')}
+function olTitle(o){return olStage(o)+': '+trRaw(o.name)}
+function olDetail(o){return trRaw(o.side==='b'?'Schwarz':'Weiß')+' · '+olT('Die ersten {n} eigenen Züge','Your first {n} moves').replace('{n}',o.count)+' · '+(o.stage==='see'?olT('Zug für Zug mit Erklärung','Step by step with explanations'):o.stage==='guide'?olT('Hinweise erlaubt','Hints welcome'):olT('ohne Fehler und ohne Hinweise','without mistakes or hints'))}
+function olStart(spec,story){
+ guard(()=>{
+  const r=REP[spec.rep];if(!r)return;
+  if(!story){HJ.train=null;hjBackHide()}
+  if(view!=='auto')setView('auto');
+  W=r.w;line=r.line;side=r.side;$('rep').value=String(spec.rep);ls.set('ot-rep',String(spec.rep));
+  OTRAIN=Object.assign({},spec,{name:line.name,side,count:Math.min(spec.count,ST_LEARNING.ownCount(line,side)),visited:new Set(),solved:new Set(),hinted:new Set(),mistakes:{},done:false});
+  flip=side==='b';info();setMode(spec.stage==='see'?'learn':'drill',true);window.scrollTo({top:0,behavior:'smooth'});
+ });
+}
+function olStatus(){
+ const o=olActive();
+ $('grid').classList.toggle('ol-active',!!o);
+ const testing=!!o&&o.stage==='recall'&&!o.done;
+ $('grid').classList.toggle('ol-test',testing);
+ for(const id of ['show','copy','study'])$(id).disabled=testing;
+ if(testing)$('pgn').classList.add('hide');
+ let el=$('openingLesson');if(!o){if(el)el.classList.add('hide');return}
+ if(!el){el=document.createElement('section');el.id='openingLesson';el.className='gcard';el.setAttribute('aria-live','polite');const box=$('board').closest('.bbox')||$('board');box.parentNode.insertBefore(el,box)}
+ el.classList.remove('hide');el.innerHTML='';const b=document.createElement('b');b.textContent=olStage(o);el.appendChild(b);
+ const p=document.createElement('p');p.className='hint';p.textContent=o.feedback||olDetail(o);el.appendChild(p);
+ if(o.stage==='guide'&&!o.done&&myDrill()){const u=line.uci[ply];if(!hintSq)hintSq=u.slice(0,2);o.hinted.add(ply);b.textContent+=' · '+u.slice(0,2)+' → '+u.slice(2,4)}
+ const button=(label,fn)=>{const bt=document.createElement('button');bt.type='button';bt.className='btn pri';bt.textContent=label;bt.onclick=fn;el.appendChild(bt)};
+ if(!o.done&&o.stage==='see'&&ply===olLimit()){
+  const gap=Array.from({length:ply},(_,i)=>i).find(i=>!o.visited.has(i));
+  if(gap!=null)button(olT('Fehlende Züge ansehen','View skipped moves'),()=>{ply=gap;draw()});
+ }
+ if(o.done){
+  const next=olSpec(o.rep);
+  if(!o.passed)button(olT('Abschnitt wiederholen','Retry section'),()=>olStart(o,!!HJ.train));
+  else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next));
+  else{
+   const s=ST_LEARNING.segment(lmGet()[o.name],o.side,o.count);
+   if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});
+   button(stT(['Dein Training heute','Your training today']),()=>setView('heute'));
+  }
+ }
+}
+function olLearnEnd(){const o=olActive();if(!o||o.stage!=='see'||o.done)return;o.visited.add(ply);const n=olLimit();if(ply!==n||Array.from({length:n+1},(_,i)=>i).some(i=>!o.visited.has(i)))return;olFinish()}
+function olFinish(){
+ const o=olActive();if(!o||o.done)return;
+ if(o.stage!=='see'&&o.solved.size<o.count)return;
+ const m=lmGet(),result={errors:errs,hints:o.hinted.size,mistakes:o.mistakes};
+ const rec=ST_LEARNING.record(m[line.name],line,side,o.count,o.stage,result,Date.now());m[line.name]=rec.entry;
+ o.done=true;o.passed=rec.passed;o.feedback=rec.passed?(o.stage==='see'?olT('Angesehen. Als Nächstes probierst du es selbst.','Viewed. Next, try it yourself.'):o.stage==='guide'?olT('Mit Unterstützung geschafft. Das zählt als Fortschritt.','Completed with support. That counts as progress.'):olT('Selbstständig geschafft. Wir wiederholen mit Abstand.','Completed independently. We will review after a break.')):olT('Geschafft mit Unterstützung. Für den selbstständigen Nachweis versuche diesen Abschnitt erneut — dein Fortschritt bleibt erhalten.','Completed with support. Try this section again for independent recall — your progress is kept.');
+ ls.set('ot-lm',JSON.stringify(m));stPush('lm');TV.sk=null;
+ tdEvent('opening',{name:o.name,side:o.side,count:o.count,stage:o.stage,passed:rec.passed});
+ if(rec.passed)hjCount('line');
+ renderRepList();olStatus();msg('');
+}
+function olLegacyResult(clean){
+ const m=lmGet(),old=m[line.name]||{},now=Date.now();let e=old;
+ // Keep full attempt histories only for scheduled repertoire lines (200 kB state limit).
+ if(!REP.some(r=>r.line===line&&r.side===side)){
+  e={...old,updated:now,clean:!!old.clean||clean,learning:old.learning||{}};
+ }else ST_LEARNING.sections(line,side).forEach(count=>{const r=ST_LEARNING.record(e,line,side,count,'recall',{errors:errs,hints:openingHints},now);e=r.entry;tdEvent('opening',{name:line.name,side,count,stage:'recall',passed:r.passed})});
+ e.n=(old.n||0)+1;m[line.name]=e;ls.set('ot-lm',JSON.stringify(m));TV.sk=null;stPush('lm');
+}
+function olProgress(e,r){
+ const ss=ST_LEARNING.sections(r.line,r.side),a=ss.map(n=>ST_LEARNING.state(e,r.line,r.side,n)),seen=a.filter(s=>s.seen).length,guided=a.filter(s=>s.guided).length,master=a.filter(s=>(s.days||[]).length>=2).length;
+ return olT('Abschnitte: {s} angesehen · {g} geübt · {m}/{n} gefestigt','Sections: {s} viewed · {g} practised · {m}/{n} retained').replace('{s}',seen).replace('{g}',guided).replace('{m}',master).replace('{n}',ss.length);
+}
+function olDueEntry(e){return!!(e&&((e.learning&&Object.values(e.learning).some(s=>s.days&&s.days.length&&s.due&&s.due<=Date.now()))))}
+
 function lmGet(){try{return JSON.parse(ls.get('ot-lm','{}'))||{}}catch(e){return{}}}
 let lastDone='';
 /* Wiederholung nach Vergessenskurve (Leitner): Kästchen 0–5, Abstände in Tagen */
 const SRS_D=[0,1,3,7,14,30],DAY=86400000;
-function srsDue(e){return !e||!e.due||e.due<=Date.now()}
-function srsLbl(e){if(!e)return T('srs.new');if(srsDue(e))return T('srs.due');const d=Math.ceil((e.due-Date.now())/DAY);return d<=1?T('srs.tom'):T('srs.in',{n:d})}
-function srsCount(){const m=lmGet();return REP.filter(r=>srsDue(m[r.line.name])).length}
-function lineDone(clean){const key=reqId+'|'+line.name;if(lastDone==key)return;lastDone=key;try{hjCount('line')}catch(e){stErr(e)}const m=lmGet(),k=line.name,e=m[k]||{n:0,clean:false};e.n++;if(clean)e.clean=true;
- const was=srsDue(e);if(!clean){e.box=1}else if(was){e.box=Math.min(5,(e.box||0)+1)}if(!clean||was)e.due=Date.now()+SRS_D[e.box||1]*DAY-3600000;
- m[k]=e;ls.set('ot-lm',JSON.stringify(m));try{stPush('lm')}catch(x){}renderRepList()}
+function srsDue(e){return olDueEntry(e)}
+function srsLbl(e){if(!e)return T('srs.new');if(!e.learning)return olT('Frühere Übung gespeichert','Previous practice saved');if(srsDue(e))return T('srs.due');const times=Object.values(e.learning).filter(s=>s.days&&s.days.length&&s.due).map(s=>s.due);if(!times.length)return olT('Gelerntes weiterüben','Continue learning');const d=Math.ceil((Math.min(...times)-Date.now())/DAY);return d<=1?T('srs.tom'):T('srs.in',{n:d})}
+function srsCount(){return new Set(ST_LEARNING.reviews(REP,lmGet(),Date.now()).map(x=>x.rep)).size}
+function lineDone(clean){const key=reqId+'|'+line.name;if(lastDone==key)return;lastDone=key;olLegacyResult(clean);try{hjCount('line')}catch(e){stErr(e)}renderRepList()}
+
 function renderRepList(){
- if(!$('replist'))return;const m=lmGet(),mark=(e,f)=>e?`<span class="chkd" style="background:${e.clean?'#2f7d4f':'#d4a017'}" title="${e.clean?'ohne Fehler geschafft':'geschafft, mit Fehlern'}">✓</span>`:f;
+ if(!$('replist'))return;const m=lmGet(),mark=(e,f)=>{if(!e)return f;const seg=Object.values(e.learning||{}),recall=seg.some(x=>(x.days||[]).length),guided=seg.some(x=>x.guided),label=recall?olT('Abschnitt selbstständig geschafft','Section completed independently'):guided?olT('Mit Unterstützung geübt','Practised with support'):e.learning?olT('Mit Erklärung angesehen','Viewed with explanations'):olT('Frühere Übung gespeichert','Previous practice saved');return `<span class="chkd" style="background:${recall?'#2f7d4f':guided?'#d4a017':'#3a7dd6'}" title="${esc(label)}">✓</span>`};
  const curRep=view=='auto'?REP.findIndex(r=>r.line===line):-1;
- $('replist').innerHTML=REP.map((r,i)=>{const e=m[r.line.name];return`<button class="chr eg${i==curRep?' on':''}" data-r="${i}"><span class="ce">${mark(e,r.side=='w'?'♔':'♚')}</span><span><b>${esc(r.line.name)}</b><small>${r.side=='w'?'du Weiß':'du Schwarz'} · ${srsDue(e)?`<span class="srsd">${esc(srsLbl(e))}</span>`:esc(srsLbl(e))}${e?` · ${e.n}×`:''}</small></span></button>`}).join('')+
+ $('replist').innerHTML=REP.map((r,i)=>{const e=m[r.line.name];return`<button class="chr eg${i==curRep?' on':''}" data-r="${i}"><span class="ce">${mark(e,r.side=='w'?'♔':'♚')}</span><span><b>${esc(trRaw(r.line.name))}</b><small>${esc(T(r.side=='w'?'tv.l.white':'tv.l.black'))} · ${srsDue(e)?`<span class="srsd">${esc(srsLbl(e))}</span>`:esc(srsLbl(e))}${e?' · '+esc(olProgress(e,r)):''}</small></span></button>`}).join('')+
   `<button class="chr eg${view=='man'?' on':''}" data-r="custom"><span class="ce">${view=='man'?mark(m[line.name],'✎'):'✎'}</span><span><b>${view=='man'?esc(line.name):'Individuell'}</b><small>${view=='man'?'aus dem Katalog · tippen zum Ändern':`Eine der ${DATA.reduce((a,d)=>a+d.lines.length,0)} Varianten aus dem Katalog wählen`}</small></span></button>`;
  $('replist').querySelectorAll('.chr').forEach(b=>b.onclick=()=>{const v=b.dataset.r;if(v=='custom'&&view=='man'){pickOpen(true);$('manbox').scrollIntoView({behavior:'smooth',block:'start'});return}$('rep').value=v;$('rep').onchange();if(v=='custom')setTimeout(()=>$('manbox').scrollIntoView({behavior:'smooth',block:'start'}),100);else window.scrollTo({top:0,behavior:'smooth'})});
- const clean=REP.filter(r=>m[r.line.name]&&m[r.line.name].clean).length;
- const due=srsCount();$('ostat').innerHTML=`<b>Repertoire: ${REP.length} Varianten</b> · ${due?`<span class="srsd">${esc(T('srs.today',{n:due}))}</span>`:esc(T('srs.none'))} · ${clean} ohne Fehler geschafft`;
+ const learned=REP.filter(r=>m[r.line.name]&&m[r.line.name].n>0).length;
+ const next=olSpec(),bt=$('olNext');bt.classList.toggle('hide',!next);
+ if(next){bt.textContent=olStage(next)+' · '+trRaw(next.name);bt.onclick=()=>olStart(next)}
+ const due=srsCount();$('ostat').innerHTML=`<b>${esc(olT('Repertoire: {n} Varianten kennengelernt','Repertoire: {n} openings explored').replace('{n}',learned))}</b> · ${due?`<span class="srsd">${esc(T('srs.today',{n:due}))}</span>`:esc(T('srs.none'))}`;
 }
-
-

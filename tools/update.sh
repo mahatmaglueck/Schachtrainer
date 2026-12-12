@@ -1,38 +1,114 @@
-#!/bin/bash
-# Schachtrainer direkt von GitHub in einen Nextcloud-Container auf Proxmox einspielen.
-# Aufruf auf dem Proxmox-Host (103 = Nummer des Nextcloud-Containers):
-#   curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh | bash -s -- 103
-# Optional zweites Argument: Branch oder Tag (Standard: main).
-# Die bisherige Version bleibt im Container als /var/www/.schachtrainer.alt erhalten (Rückweg siehe unten).
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Auf dem Proxmox-Host: bash tools/update.sh CT-ID [Branch | Tag | Commit | lokales Archiv]
 set -euo pipefail
-CT=${1:-103}; REF=${2:-main}; NCDIR=${NCDIR:-/var/www/nextcloud}
-T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 
-echo "Lade Schachtrainer ($REF) von GitHub …"
-curl -fsSL "https://codeload.github.com/mahatmaglueck/Schachtrainer/tar.gz/$REF" -o "$T/src.tgz"
-tar xzf "$T/src.tgz" -C "$T"
-S=$(find "$T" -mindepth 1 -maxdepth 1 -type d | head -1)
-V=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$S/appinfo/info.xml" | head -1)
-[ -f "$S/templates/frame.html" ] && [ -n "$V" ] || { echo "Download unvollständig – nichts geändert."; exit 1; }
-tar czf "$T/app.tgz" -C "$S" appinfo css img js l10n lib templates CHANGELOG.md LICENSE README.md
+install_app() {
+    set -euo pipefail
+    local nc=$1 archive=$2 parent apps path app stage backup='' swapped=0
+    [[ -f "$nc/occ" ]] || { echo "Nextcloud nicht gefunden in $nc." >&2; return 1; }
+    parent=$(dirname "$nc")
+    apps=''
+    for path in "$nc/apps" "$nc/custom_apps" "$nc/extra-apps"; do
+        if [[ -e "$path/schachtrainer" || -L "$path/schachtrainer" ]]; then
+            [[ -z "$apps" ]] || { echo "Mehrere Installationen gefunden. Abbruch." >&2; return 1; }
+            apps=$path
+        fi
+    done
+    if [[ -z "$apps" ]]; then
+        apps="$nc/apps"
+        if [[ -d "$nc/custom_apps" ]]; then apps="$nc/custom_apps"; fi
+    fi
+    app="$apps/schachtrainer"
+    [[ -d "$apps" && ! -L "$app" ]] || { echo "App-Pfad prüfen: $app" >&2; return 1; }
+    [[ ! -e "$app" || -s "$app/appinfo/info.xml" ]] || { echo "Unbekanntes Ziel $app." >&2; return 1; }
+    cd "$nc"
+    local -a occ=(runuser -u www-data -- php "$nc/occ")
+    if ! command -v runuser >/dev/null; then occ=(sudo -u www-data php "$nc/occ"); fi
+    "${occ[@]}" status --output=json | php -r '
+        $s=json_decode(stream_get_contents(STDIN),true);
+        if (empty($s["installed"]) || !empty($s["maintenance"]) || !empty($s["needsDbUpgrade"])) {
+            fwrite(STDERR,"Nextcloud ist nicht bereit. Wartungsmodus und Updates prüfen.\n"); exit(1);
+        }'
+    stage=$(mktemp -d "$parent/.schachtrainer-test.XXXXXXXX")
+    # Keep the backup outside Nextcloud. Never remove an older backup.
+    cleanup_install() {
+        local rc=$?
+        trap - EXIT
+        if ((rc!=0)); then
+            if ((swapped)) && [[ -d "$app" ]]; then
+                mv -- "$app" "$stage/failed" || exit 1
+            fi
+            if [[ -n "$backup" && -d "$backup" && ! -e "$app" ]]; then
+                mv -- "$backup" "$app" || exit 1
+                echo "Bisherige App-Dateien wiederhergestellt." >&2
+            fi
+            echo "Installation fehlgeschlagen. Arbeitsverzeichnis: $stage" >&2
+        fi
+        exit "$rc"
+    }
+    # EXIT also runs after the function returns, so run the remaining steps in a subshell.
+    (
+        trap cleanup_install EXIT
+        tar --no-same-owner -xzf "$archive" -C "$stage"
+        local fresh="$stage/schachtrainer" v
+        v=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' "$fresh/appinfo/info.xml")
+        [[ -n "$v" && -s "$fresh/js/st-app.js" && -s "$fresh/templates/frame.html" ]]
+        if [[ -d "$app/data" ]]; then cp -a -- "$app/data/." "$fresh/data/"; fi
+        php -r '
+            $rows=json_decode(file_get_contents($argv[1]),true);
+            if (!$rows || !is_array($rows)) exit(1);
+            foreach($rows as $row) if (!is_array($row) || count($row)<5) exit(1);
+            echo count($rows)." Taktikaufgaben bereit.\n";' "$fresh/data/puzzles.json"
+        chown -R www-data:www-data "$fresh"
+        if [[ -d "$app" ]]; then
+            backup="$stage/previous"
+            mv -- "$app" "$backup"
+        fi
+        mv -- "$fresh" "$app"
+        swapped=1
+        "${occ[@]}" app:enable schachtrainer
+        "${occ[@]}" app:list --output=json | php -r '
+            $apps=json_decode(stream_get_contents(STDIN),true);
+            if (($apps["enabled"]["schachtrainer"]??null)!==$argv[1]) {
+                fwrite(STDERR,"Aktive App-Version stimmt nicht mit dem Paket überein.\n"); exit(1);
+            }' "$v"
+        trap - EXIT
+        echo "Schachtrainer $v ist aktiv in $app."
+        if [[ -n "$backup" ]]; then echo "Sicherung der vorherigen App-Dateien: $backup"; else rmdir "$stage"; fi
+    )
+}
 
-cat > "$T/inst.sh" <<EOS
-set -e
-N=$NCDIR; D=\$N/apps
-for x in custom_apps extra-apps; do [ -d \$N/\$x/schachtrainer ] && D=\$N/\$x; done
-A=\$D/schachtrainer; NEW=\$(dirname \$N)/.schachtrainer.neu; OLD=\$(dirname \$N)/.schachtrainer.alt
-rm -rf \$NEW; mkdir -p \$NEW; tar xzf /tmp/st-app.tgz -C \$NEW; rm -f /tmp/st-app.tgz
-[ -d \$A/data ] && cp -a \$A/data \$NEW/
-chown -R www-data:www-data \$NEW
-rm -rf \$OLD; [ -d \$A ] && mv \$A \$OLD; mv \$NEW \$A
-echo "Installiert nach \$A"
-sudo -u www-data php \$N/occ upgrade >/dev/null 2>&1 || true
-sudo -u www-data php \$N/occ app:enable schachtrainer >/dev/null 2>&1 || true
-sudo -u www-data php \$N/occ app:list 2>/dev/null | grep -i " schachtrainer" || true
-EOS
-pct push "$CT" "$T/app.tgz" /tmp/st-app.tgz
-pct push "$CT" "$T/inst.sh" /tmp/st-inst.sh
-pct exec "$CT" -- bash /tmp/st-inst.sh
-pct exec "$CT" -- rm -f /tmp/st-inst.sh
-echo "Fertig – Schachtrainer $V in CT $CT."
-echo "Rückweg zur vorigen Version: pct exec $CT -- bash -c 'cd $NCDIR/apps && rm -rf schachtrainer && mv ../../.schachtrainer.alt schachtrainer'"
+ct=${1:-}
+ref=${2:-main}
+nc=${NCDIR:-/var/www/nextcloud}
+[[ "$ct" =~ ^[1-9][0-9]+$ && "$nc" == /* ]] || { echo "Aufruf: bash update.sh CT-ID [main | Commit | Archiv]" >&2; exit 2; }
+tmp=$(mktemp -d)
+remote=''
+cleanup_host() {
+    if [[ -n "$remote" ]]; then pct exec "$ct" -- rm -rf -- "$remote" || true; fi
+    rm -rf -- "$tmp"
+}
+trap cleanup_host EXIT
+if [[ -f "$ref" ]]; then
+    cp -- "$ref" "$tmp/source.tar.gz"
+else
+    [[ "$ref" =~ ^[a-zA-Z0-9._/-]+$ && "$ref" != *..* ]] || exit 2
+    echo "Lade Schachtrainer ($ref) von GitHub …"
+    curl -fsSL "https://codeload.github.com/mahatmaglueck/Schachtrainer/tar.gz/$ref" -o "$tmp/source.tar.gz"
+fi
+mkdir "$tmp/schachtrainer"
+files=(appinfo css img js l10n lib templates data CHANGELOG.md LICENSE README.md)
+tar --no-same-owner -xzf "$tmp/source.tar.gz" --strip-components=1 -C "$tmp/schachtrainer"
+for file in appinfo/info.xml js/st-app.js js/stockfish-19-lite-single.wasm templates/frame.html css/st-frame.css img/app.svg data/puzzles.json; do
+    [[ -s "$tmp/schachtrainer/$file" ]] || { echo "Paket unvollständig: $file" >&2; exit 1; }
+done
+grep -q '<id>schachtrainer</id>' "$tmp/schachtrainer/appinfo/info.xml"
+tar -czf "$tmp/app.tgz" -C "$tmp" "${files[@]/#/schachtrainer/}"
+{ declare -f install_app; echo 'install_app "$@"'; } > "$tmp/install.sh"
+dir=$(pct exec "$ct" -- mktemp -d /tmp/schachtrainer.XXXXXXXX)
+[[ "$dir" =~ ^/tmp/schachtrainer\.[a-zA-Z0-9]{8}$ ]] || exit 1
+remote=$dir
+pct push "$ct" "$tmp/app.tgz" "$remote/app.tgz"
+pct push "$ct" "$tmp/install.sh" "$remote/install.sh"
+pct exec "$ct" -- bash "$remote/install.sh" "$nc" "$remote/app.tgz"

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Exercise the real packaging and file swap. Mock pct, privilege changes and occ.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+export NCDIR="$tmp/nextcloud" PATH="$tmp/bin:$PATH"
+mkdir -p "$tmp/bin" "$NCDIR/apps" "$NCDIR/custom_apps"
+cat > "$tmp/bin/pct" <<'EOF'
+#!/usr/bin/env bash
+set -eu
+[[ "$2" == 999 ]]
+case $1 in
+    exec) shift 3; exec "$@" ;;
+    push) cp "$3" "$4" ;;
+    *) exit 2 ;;
+esac
+EOF
+cat > "$tmp/bin/runuser" <<'EOF'
+#!/usr/bin/env bash
+shift 3
+exec "$@"
+EOF
+printf '#!/bin/sh\nexit 0\n' > "$tmp/bin/chown"
+chmod +x "$tmp/bin/"*
+cat > "$NCDIR/occ" <<'PHP'
+<?php
+switch ($argv[1]) {
+    case 'status': echo '{"installed":true,"maintenance":false,"needsDbUpgrade":false}'; break;
+    case 'app:enable': exit(getenv('FAIL_ENABLE') ? 3 : 0);
+    case 'app:list': echo json_encode(['enabled'=>['schachtrainer'=>getenv('EXPECTED_VERSION')]]); break;
+    default: exit(5);
+}
+PHP
+export EXPECTED_VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' appinfo/info.xml)
+pkg=${1:-"$tmp/test.tar.gz"}
+if [[ $# == 0 ]]; then
+    tar -czf "$pkg" --transform='s,^,Schachtrainer-main/,' appinfo css img js l10n lib templates data CHANGELOG.md LICENSE README.md
+fi
+app="$NCDIR/custom_apps/schachtrainer"
+bash tools/update.sh 999 "$pkg"
+cmp data/puzzles.json "$app/data/puzzles.json"
+cmp js/st-app.js "$app/js/st-app.js"
+printf '[["x","fen","e2e4",1000,"fork"]]' > "$app/data/puzzles.json"
+echo old > "$app/testfile"
+bash tools/update.sh 999 "$pkg"
+grep -q '"fork"' "$app/data/puzzles.json"
+test -f "$tmp"/.schachtrainer-test.*/previous/testfile
+test ! -e "$app/testfile"
+echo preserve > "$app/marker"
+if FAIL_ENABLE=1 bash tools/update.sh 999 "$pkg"; then exit 1; fi
+grep -q preserve "$app/marker"
+if EXPECTED_VERSION=0 bash tools/update.sh 999 "$pkg"; then exit 1; fi
+grep -q preserve "$app/marker"
+echo "PASS: install, update, existing puzzle data, backup and rollback."

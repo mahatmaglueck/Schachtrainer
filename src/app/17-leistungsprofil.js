@@ -104,16 +104,16 @@ function tvWin(per){
  return{o:ph('o'),m:ph('m'),e:ph('e'),mot,motG:mv.length,moves,rate:tn?tot.reduce((x,p)=>x+p.r*p.n,0)/tn:null,g:per.length};
 }
 function tvSkills(){
- const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,lm=lmGet(),Rg=egRes();
+ const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,Rg=egRes();
  const W=tvWin(per.slice(0,30)),P=per.length>=40?tvWin(per.slice(30,60)):null;
- const tried=REP.filter(r=>lm[r.line.name]),clean=tried.filter(r=>lm[r.line.name].clean),egd=ENDG.filter(e=>Rg[e.id]);
- const drill=tried.length?10*(clean.length+.4*(tried.length-clean.length))/REP.length:null,egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
+ const egd=ENDG.filter(e=>Rg[e.id]);
+ const egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
  const pz=(()=>{const rs=[];if(Tc&&Tc.n)rs.push([Tc.rating,Tc.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);return tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-500)/200):null})();
  const calc=w=>{const mg=w.motG>=3&&w.moves;return{
-  open:tvCl(tvMix([w.o&&tvSc(w.o.r,TVREF.ph),drill])),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
+  open:tvCl(w.o&&tvSc(w.o.r,TVREF.ph)),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
   tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}};
  const cur=calc(W),pre=P?calc(P):null,sk={W,P,pz};
- const n={open:(W.o?W.o.g:0)+tried.length,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
+ const n={open:W.o?W.o.g:0,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
  TVK.forEach(k=>{sk[k]={l:T('tv.net.'+k),v:cur[k],n:n[k],d:pre&&cur[k]!=null&&pre[k]!=null?cur[k]-pre[k]:null}});
  sk._trend=P&&W.rate!=null&&P.rate?(P.rate-W.rate)/P.rate*4:null;
  const ac=per.slice(0,30).filter(s=>s.acc!=null).map(s=>s.acc),sc=all.map(tvScore).filter(x=>x!=null).slice(0,30);
@@ -162,7 +162,7 @@ function tvList(){
  const motRow=(k,ref)=>{if(!W.motG)return'';const c=W.mot[k],r=W.moves?c/W.moves:0;return tvRow(T('tv.l.mot.'+k)+' – '+T('own.practise')+' →',T('tv.l.motmeta',{n:c,r:NF(r*10)}),tvSc(r,ref),'mist:'+k)};
  if(f=='open'){const lm=lmGet();h+=win+phRow('o');
   {const due=srsCount();h+=`<p class="tvh">${T('tv.l.rep')}${due?' · <span class="srsd">'+esc(T('srs.today',{n:due}))+'</span>':''}</p>`}
-  h+=REP.map((r,i)=>{const e=lm[r.line.name];return tvRow(r.line.name,`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(srsLbl(e))}${e?' · '+T('tv.l.practised',{n:e.n}):''}`,e?Math.min(10,2+2*(e.box||(e.clean?1:0))):null,'repi:'+i)}).join('');
+  h+=REP.map((r,i)=>{const e=lm[r.line.name];return tvRow(trRaw(r.line.name),`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(olProgress(e,r))} · ${esc(srsLbl(e))}`,null,'repi:'+i)}).join('');
   const by={};all.slice(0,60).forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
   const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
   h+=`<p class="tvh">${T('tv.l.ingames')}</p>`+(top.length?top.map(([k,o])=>tvRow(k,T('tv.l.gamestat',{n:o.n,p:Math.round(o.s/o.n*100)})+(o.en?' · '+T('tv.l.err10',{e:NF(o.e/o.en*10)}):''),o.en?tvSc(o.e/o.en,TVREF.ph):null,null)).join(''):`<p class="hint">${T('tv.l.noop')}</p>`)}
@@ -180,11 +180,12 @@ function tvList(){
 }
 function tvGo(k){
  if(k.startsWith('mist:')){TC.own={t:k.slice(5),list:null,i:0};ls.set('ot-lsub','taktik');if(view=='taktik')tacOpen();else guard(()=>setView('taktik'));return}
+ if(k=='lesson'){const o=olSpec();if(o)olStart(o);return}
  if(k=='sync'){tvResync();return}if(k=='quick'){tvAnalyzeAll();return}
  if(k.startsWith('tac:')){TC.own=null;const t=k.slice(4);TC.theme=t;ls.set('ot-tth',t);TC.level='auto';ls.set('ot-tlv','auto');ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
  if(k=='tac'){ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
  if(k=='end'){ls.set('ot-lsub','endspiel');guard(()=>setView('endspiel'));return}
- if(k.startsWith('repi:')){const i=k.slice(5);guard(()=>{if(view!='auto')setView('auto');$('rep').value=i;$('rep').onchange()});return}
+ if(k.startsWith('repi:')){const i=k.slice(5),lesson=olSpec(+i);if(lesson){olStart(lesson);return}guard(()=>{if(view!='auto')setView('auto');$('rep').value=i;$('rep').onchange()});return}
  if(k=='rep'||k=='open'){guard(()=>setView(ls.get('ot-openmode','auto')=='man'?'man':'auto'));return}
  if(k=='games'){ls.set('ot-usub','game');guard(()=>setView('game'));return}
  if(k=='spiel'){guard(()=>setView('spiel'));return}

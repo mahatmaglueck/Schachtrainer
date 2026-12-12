@@ -44,6 +44,7 @@ const AILN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch',zh:
 function aiLang(p){if(LANG=='de')return p;const n=AILN[LANG]||'Englisch';return p.replace(/Antworte auf Deutsch/g,'Antworte auf '+n).replace(/Verwende deutsche Figurennamen \([^)]*\)( und deutsche Zugnotation)?\./g,'Verwende die Figurennamen auf '+n+' und internationale Zugnotation (K, Q, R, B, N).').replace(/Schreib Züge in deutscher Notation \([^)]*\)\./g,'Schreib Züge in internationaler Notation (K, Q, R, B, N).').replace(/mit deutscher Notation \([^)]*\)/g,'mit internationaler Notation (K, Q, R, B, N, Bauernzüge ohne Buchstaben)')+' Schreib die gesamte Antwort auf '+n+'.'}
 const HAS_CHESS=typeof Chess==='function',HAS_ENG=typeof ENG==='object';
 
+let OTRAIN=null,openingHints=0;
 /* Repertoire */
 const REP=[["e4","Italienisch (Giuoco Piano)","w"],["e4","Sizilianisch (Najdorf)","w"],["e4","Spanisch (Ruy Lopez)","b"],["d4","Damengambit abgelehnt","b"]].map(([k,n,s])=>{const w=DATA.findIndex(d=>d.key==k);const i=DATA[w].lines.findIndex(x=>x.name==n);return{w,i,side:s,line:DATA[w].lines[i]}});
 $('rep').innerHTML=`<optgroup label="Mein Repertoire">`+REP.map((r,i)=>`<option value="${i}">${r.side=='w'?'♔':'♚'} ${r.line.vs[0]} vs. ${r.line.vs[1]}</option>`).join('')+`</optgroup><option value="custom">✎ Individuell – Eröffnung aus dem Katalog wählen</option>`;

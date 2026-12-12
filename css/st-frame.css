@@ -376,6 +376,12 @@ body.modal-on{overflow:hidden}
 
 .omode{display:flex;margin:4px 0 0}.omode button{flex:1}
 #replist{margin-bottom:16px}
+#openingLesson{padding:var(--sp-3) var(--sp-4);margin:var(--sp-2) 0;color:var(--ink);overflow-wrap:anywhere}
+#openingLesson b{font-weight:var(--fw-x);color:var(--acc)}
+#openingLesson p{margin:0;font-size:var(--fs-s);color:var(--ink)}
+#openingLesson button,#olNext{margin-top:var(--sp-2);width:100%;height:auto;min-height:var(--tap);white-space:normal}
+.ol-test :is(#ttag,#tname,#tstrat,#tw,#tb,#dch,#names),.ol-test .info>.side,.ol-active #olNext,.ol-active #colrow,.ol-active #rnd{display:none!important}
+.ol-active #drillrow{margin-top:var(--sp-2)}
 #gall summary{cursor:pointer;list-style:none}#gall summary::before{content:'▸ '}#gall[open] summary::before{content:'▾ '}
 
 #ttag,#tname,#tstrat,#info>.side,#dch,#names{display:none!important}

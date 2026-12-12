@@ -1,0 +1,74 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Shared learning rules. No DOM, storage or engine calls. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ST_LEARNING=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ const DAY=86400000,INTERVALS=[0,1,3,7,14,30];
+ const profiles={gustav:{guided:true,puzzles:2},erna:{guided:true,puzzles:3},theo:{guided:false,puzzles:5},fridolin:{guided:false,puzzles:6},irina:{guided:false,puzzles:8}};
+ const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ function ownCount(line,side){return Math.ceil((line.san.length-(side==='b'?1:0))/2)}
+ function sections(line,side){const n=ownCount(line,side),a=[];for(let i=Math.min(3,n);i<n;i+=2)a.push(i);if(n&&!a.includes(n))a.push(n);return a}
+ function limit(line,side,count){return Math.min(line.san.length,count*2-(side==='b'?0:1))}
+ const key=(side,count)=>side+':'+count;
+ function segment(e,side,count){return(e&&e.learning&&e.learning[key(side,count)])||null}
+ function state(e,line,side,count){
+  const s=segment(e,side,count);if(s)return s;
+  // Old full-line drills remain credited as guided practice, never as proven recall without hints.
+  return e&&!e.learning&&e.n>0?{seen:true,guided:true,days:[],box:0,due:0,attempts:[]}:{};
+ }
+ function record(old,line,side,count,stage,result,now,id){
+  const e=JSON.parse(JSON.stringify(old||{}));
+  if(e.n>0&&!e.learning){e.learning={};sections(line,side).forEach(n=>{e.learning[key(side,n)]={seen:true,guided:true,days:[],box:0,due:0,attempts:[]}})}
+  const s=JSON.parse(JSON.stringify(state(e,line,side,count)));
+  const clean=!result.errors&&!result.hints,passed=stage!=='recall'||clean;
+  const attempt={id:id||String(now)+'-'+Math.random().toString(36).slice(2),t:now,day:day(now),stage,errors:result.errors||0,hints:result.hints||0,passed};
+  if(result.mistakes)attempt.mistakes=Object.assign({},result.mistakes);
+  s.seen=true;s.guided=!!s.guided||stage!=='see';s.days=s.days||[];
+  if(stage==='recall'&&passed){const fresh=!s.days.includes(attempt.day);if(fresh)s.days.push(attempt.day);s.days=s.days.sort().slice(-12);if(fresh||!s.box){s.box=Math.min(5,(s.box||0)+1);const due=new Date(now);due.setDate(due.getDate()+INTERVALS[s.box]);due.setHours(0,0,0,0);s.due=due.getTime()}}
+  else if(stage==='recall'){s.box=0;s.due=now}
+  s.last=now;s.attempts=[...(s.attempts||[]),attempt].slice(-20);
+  e.learning=e.learning||{};e.learning[key(side,count)]=s;e.updated=now;e.n=(e.n||0)+1;
+  // Keep old fields only as history of FULL drills. A short section must never mark the whole line clean.
+  if(count===ownCount(line,side)&&stage!=='see'){if(clean)e.clean=true;e.box=s.box||0;e.due=s.due||0}
+  return{entry:e,passed,attempt};
+ }
+ function reviews(repertoire,lm,now){const out=[];repertoire.forEach((r,rep)=>{
+  const e=lm[r.line.name];if(!e)return;
+  if(e.learning){sections(r.line,r.side).forEach(count=>{const s=segment(e,r.side,count);if(s&&s.days&&s.days.length&&s.due&&s.due<=now)out.push({rep,count,stage:'recall',review:true,due:s.due})})}
+  // Legacy results have no hint history. Check a short section before scheduling reviews.
+ });return out.sort((a,b)=>a.due-b.due)}
+ function next(repertoire,lm,coach,now,only){
+  const due=reviews(repertoire,lm,now).filter(x=>only==null||x.rep===only);if(due.length)return due[0];
+  const profile=profiles[coach]||profiles.erna;
+  for(let rep=0;rep<repertoire.length;rep++){
+   if(only!=null&&rep!==only)continue;
+   const r=repertoire[rep],e=lm[r.line.name];
+   for(const count of sections(r.line,r.side)){
+    const s=state(e,r.line,r.side,count);
+    if(!s.seen)return{rep,count,stage:'see',review:false};
+    if(!s.guided&&profile.guided)return{rep,count,stage:'guide',review:false};
+    if(!(s.days||[]).length)return{rep,count,stage:'recall',review:false};
+    // One success is practice, two separate days are stable recall. Offer other activity until due.
+    if(s.days.length<2)return null;
+   }
+  }return null;
+ }
+ function merge(a,b){
+  if(!a)return b;if(!b)return a;
+  const newer=(a.updated||0)>(b.updated||0)?a:(a.updated||0)<(b.updated||0)?b:(a.n||0)>(b.n||0)?a:(a.n||0)<(b.n||0)?b:(a.due||0)>(b.due||0)?a:b;
+  const out=Object.assign({},a,b,newer),learning=Object.assign({},a.learning||{},b.learning||{});
+  for(const k of Object.keys(learning)){
+   const x=a.learning&&a.learning[k],y=b.learning&&b.learning[k];if(!x||!y){learning[k]=x||y;continue}
+   const n=(x.last||0)>(y.last||0)?x:y;
+   const attempts=new Map();[...(x.attempts||[]),...(y.attempts||[])].forEach(t=>attempts.set(t.id,t));
+   learning[k]=Object.assign({},n,{seen:!!(x.seen||y.seen),guided:!!(x.guided||y.guided),days:[...new Set([...(x.days||[]),...(y.days||[])])].sort().slice(-12),attempts:[...attempts.values()].sort((p,q)=>p.t-q.t).slice(-20)});
+  }
+  out.n=Math.max(a.n||0,b.n||0);out.clean=!!(a.clean||b.clean);if(Object.keys(learning).length)out.learning=learning;return out;
+ }
+ function completed(task,events,base,entry,started){
+  if(events.some(e=>e.seq>base&&e.kind==='opening'&&e.name===task.name&&e.side===task.side&&e.count===task.count&&e.stage===task.stage&&e.passed))return true;
+  const s=segment(entry,task.side,task.count);
+  return!!(started&&s&&(s.attempts||[]).some(a=>a.t>=started&&a.stage===task.stage&&a.passed));
+ }
+
+ return{DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
+});

@@ -382,6 +382,12 @@ body.modal-on{overflow:hidden}
 
 .omode{display:flex;margin:4px 0 0}.omode button{flex:1}
 #replist{margin-bottom:16px}
+#openingLesson{padding:var(--sp-3) var(--sp-4);margin:var(--sp-2) 0;color:var(--ink);overflow-wrap:anywhere}
+#openingLesson b{font-weight:var(--fw-x);color:var(--acc)}
+#openingLesson p{margin:0;font-size:var(--fs-s);color:var(--ink)}
+#openingLesson button,#olNext{margin-top:var(--sp-2);width:100%;height:auto;min-height:var(--tap);white-space:normal}
+.ol-test :is(#ttag,#tname,#tstrat,#tw,#tb,#dch,#names),.ol-test .info>.side,.ol-active #olNext,.ol-active #colrow,.ol-active #rnd{display:none!important}
+.ol-active #drillrow{margin-top:var(--sp-2)}
 #gall summary{cursor:pointer;list-style:none}#gall summary::before{content:'▸ '}#gall[open] summary::before{content:'▾ '}
 
 #ttag,#tname,#tstrat,#info>.side,#dch,#names{display:none!important}
@@ -774,6 +780,7 @@ body.nozenb .ztopb{display:none}
  <div id="tacbox" data-vw="taktik"><div id="tacbody"></div></div>
  <div id="endbox" data-vw="endspiel"><h3 class="oh">Grundendspiele</h3><div id="endbody"></div></div>
  <div class="pickarea" data-vw="auto man">
+ <button type="button" class="btn pri hide" id="olNext"></button>
  <p class="tstat" id="ostat"></p>
  <div class="seg omode" id="mode"><button data-m="learn">Erklärt</button><button data-m="drill">Selbst ziehen</button></div>
  <p class="hint" style="margin:6px 0 4px">„Erklärt“ zeigt dir die Züge mit Begründung, bei „Selbst ziehen“ spielst du deine Seite aus dem Kopf.</p>

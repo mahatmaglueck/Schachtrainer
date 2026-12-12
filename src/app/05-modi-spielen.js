@@ -1,5 +1,6 @@
 /* ---------- Modi ---------- */
 function setMode(m,keepSide){
+ if(OTRAIN){if(OTRAIN.name!==line.name||OTRAIN.side!==side||m!==(OTRAIN.stage==='see'?'learn':'drill'))OTRAIN=null;else{OTRAIN.done=false;OTRAIN.passed=false;OTRAIN.feedback='';OTRAIN.visited=new Set();OTRAIN.solved=new Set();OTRAIN.hinted=new Set();OTRAIN.mistakes={}}}openingHints=0;
  PG.over=null;PG.drawAt=-99;ckReset();
  mode=m;reqId++;thinking=false;busy=false;ply=0;sel=null;errs=0;hintSq=errSq=null;pendingPromo=null;msg('');$('trace').textContent='';$('promo').classList.add('hide');$('confirm').classList.add('hide');
  $('mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
@@ -10,7 +11,7 @@ function setMode(m,keepSide){
  $('pgnhint').textContent=m=='play'?'Exportiert die gespielte Partie.':'Exportiert die Hauptvariante'+(line.ch?' mit Erklärung zu jedem Zug.':'.');
  if(m!='learn')flip=side=='b';
  game=null;book=true;
- if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;setTimeout(()=>{busy=false;autoDrill()},600)}return}
+ if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;const id=reqId;setTimeout(()=>{if(reqId!==id)return;busy=false;autoDrill()},600)}return}
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
   game=new Chess();if(view=='spiel'){try{coReset()}catch(e){stErr(e)}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
@@ -20,8 +21,9 @@ function setMode(m,keepSide){
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
-const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft – Fehler: ${errs}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
+const myDrill=()=>mode=='drill'&&ply<olLimit()&&((ply%2==0)==(side=='w'));
+function autoDrill(){if(mode!='drill')return;const o=olActive(),end=olLimit();if(ply<end&&!myDrill()){ply++;draw()}if(ply<end)return;if(o){olFinish();return}if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0&&!openingHints?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0&&!openingHints?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0&&!openingHints);let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0&&!openingHints?olT('Perfekt – ohne Fehler und Hinweise.','Perfect — without mistakes or hints.'):olT('Geschafft – Fehler: {e}, Hinweise: {h}.','Completed — mistakes: {e}, hints: {h}.').replace('{e}',errs).replace('{h}',openingHints))+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}
+
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
