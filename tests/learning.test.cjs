@@ -1,0 +1,47 @@
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const vm=require('node:vm');
+const L=require('../js/learning.js');
+const w={line:{name:'Italian',san:Array(17).fill('move')},side:'w'},b={line:{name:'Spanish',san:Array(20).fill('move')},side:'b'};
+const rep=[w,b],t=new Date(2026,11,12,10).getTime();
+const rec=(e,count,stage,result={},when=t)=>L.record(e,w.line,'w',count,stage,result,when).entry;
+test('new repertoire has no overdue reviews and starts with three own moves',()=>{assert.equal(L.reviews(rep,{},t).length,0);assert.deepEqual(L.next(rep,{},'erna',t),{rep:0,count:3,stage:'see',review:false});assert.equal(L.limit(w.line,'w',3),5);assert.equal(L.limit(b.line,'b',3),6);assert.deepEqual(L.sections(w.line,'w'),[3,5,7,9]);});
+test('Erna guides, Theo checks the same previously viewed section',()=>{const e=rec(null,3,'see');const m={Italian:e};assert.equal(L.next(rep,m,'erna',t).stage,'guide');assert.equal(L.next(rep,m,'theo',t).stage,'recall');assert.equal(L.next(rep,m,'theo',t).count,3);assert.equal(L.next(rep,{},'theo',t).stage,'see');});
+test('short lessons never mark a whole line clean or other sections learned',()=>{const e=rec(null,3,'guide');assert.equal(e.clean,undefined);assert.equal(L.state(e,w.line,'w',5).seen,undefined);assert.equal(L.reviews(rep,{Italian:e},t+L.DAY*9).length,0);});
+test('hints and errors cannot count as independent recall',()=>{for(const r of [{hints:1},{errors:1}]){const x=L.record(null,w.line,'w',3,'recall',r,t);assert.equal(x.passed,false);assert.equal(x.entry.learning['w:3'].days.length,0);assert.equal(x.entry.learning['w:3'].guided,true);}});
+test('two repetitions on one day do not unlock an extension',()=>{let e=rec(null,3,'recall');e=rec(e,3,'recall',{},t+1000);assert.equal(e.learning['w:3'].days.length,1);assert.equal(L.next(rep,{Italian:e},'theo',t+2000),null);assert.equal(L.next(rep,{Italian:e},'theo',t+L.DAY+2000).review,true);e=rec(e,3,'recall',{},t+L.DAY+2000);assert.equal(L.next(rep,{Italian:e},'theo',t+L.DAY+3000).count,5);});
+test('failed review stays available and keeps previous independent successes',()=>{let e=rec(null,3,'recall');e=rec(e,3,'recall',{hints:1},t+L.DAY+1);assert.equal(e.learning['w:3'].days.length,1);assert.equal(L.next(rep,{Italian:e},'theo',t+L.DAY+2).review,true);});
+test('legacy drills are kept but are not claimed as hint-free recall',()=>{const old={n:4,clean:true,box:3,due:t+L.DAY};assert.equal(L.state(old,w.line,'w',3).guided,true);assert.equal(L.state(old,w.line,'w',3).days.length,0);const e=rec(old,3,'recall');assert.equal(e.clean,true);assert.equal(e.n,5);assert.equal(e.learning['w:3'].days.length,1);assert.equal(L.next(rep,{Italian:old},'erna',t).stage,'recall');});
+test('device merge preserves viewed and learned sections even with same counters',()=>{const x=rec(null,3,'see'),y=rec(null,5,'guide',{},t+10);const e=L.merge(x,y);assert.equal(e.learning['w:3'].seen,true);assert.equal(e.learning['w:5'].guided,true);assert.equal(L.merge(e,x).learning['w:5'].guided,true);});
+test('task completion requires exact section, side, stage and a new successful result',()=>{const task={name:'Italian',side:'w',count:3,stage:'recall'},base={seq:2,kind:'opening',...task,passed:true};assert.equal(L.completed(task,[base],1),true);for(const edit of [{seq:1},{name:'Spanish'},{side:'b'},{count:5},{stage:'guide'},{passed:false}])assert.equal(L.completed(task,[{...base,...edit}],1),false);});
+function daily(){const source=fs.readFileSync(require.resolve('../js/st-app.js'),'utf8'),store=new Map();const context={ST_LEARNING:L,Date,JSON,Math,Set,console,ls:{get:(k,d)=>store.has(k)?store.get(k):d,set:(k,v)=>store.set(k,v)},HJ:{s:{done:{},cnt:{},eloN:0,nar:{}}},stgCur:()=>2,coach:()=>({id:'erna'}),spLoad:()=>null,allOpp:()=>[],olSpec:()=>({rep:0,name:'Italian',side:'w',count:3,stage:'see'}),olTitle:()=> 'Discover Italian',olDetail:()=> '3 moves',stT:a=>a[0],olT:(de,en)=>de,trRaw:s=>s,tdWeak:()=>null,tvTacPlan:()=>({theme:'fork'}),tvTheme:t=>t,hjActive:()=>null,hjStep:()=>null,HL:(x,k)=>x[k],HNAR:[],hjToday:()=> '2026-12-12',hjSideOpen:()=>[],ENDG:[{id:'kpk',t:'Pawn'}],egRes:()=>({}),lmGet:()=>({}),tdCnt:()=>({games:context.HJ.s.eloN}),stErr:e=>{throw e},HJ_DE:()=>true};vm.createContext(context);const start=source.indexOf('/* Daily tasks are concrete snapshots.');const end=source.indexOf('function tdMood(',start);vm.runInContext(source.slice(start,end),context);return{context,store};}
+test('daily opening task survives changing candidates and unrelated full-line counts',()=>{const{context:c}=daily();let p=c.tdPlan();assert.equal(p.tasks[0].done,false);c.olSpec=()=>null;c.HJ.s.cnt.line=3;p=c.tdPlan();assert.equal(p.tasks[0].done,false);assert.equal(p.tasks[0].t,'Discover Italian');c.tdEvent('opening',{name:'Italian',side:'w',count:3,stage:'see',passed:true});assert.equal(c.tdPlan().tasks[0].done,true);});
+test('daily tactics count only actual results of the promised theme',()=>{const{context:c}=daily();c.tdPlan();for(let i=0;i<8;i++)c.tdEvent('tac',{themes:['pin'],own:false});assert.equal(c.tdPlan().tasks.find(t=>t.id==='tac').done,false);for(let i=0;i<3;i++)c.tdEvent('tac',{themes:['fork'],own:false});assert.equal(c.tdPlan().tasks.find(t=>t.id==='tac').done,true);});
+test('starting the daily tactics task forwards exact theme and clears journey overrides',()=>{const{context:c}=daily();c.TC={own:{},inject:{},mt:'pin'};c.HJ.train='story';c.hjBackHide=()=>{};let route;c.tvGo=k=>route=k;c.tdGo({action:'tac',theme:'fork'});assert.equal(route,'tac:fork');assert.equal(c.TC.own,null);assert.equal(c.HJ.train,null);});
+test('changing mentors uses the same progress and adjusts puzzle workload',()=>{const{context:c}=daily();assert.equal(c.tdPlan().tasks.find(t=>t.id==='tac').target,3);c.coach=()=>({id:'theo'});assert.equal(c.tdPlan().tasks.find(t=>t.id==='tac').target,5);});
+test('endgame task does not complete by solving a different endgame',()=>{const{context:c}=daily();c.stgCur=()=>4;c.olSpec=()=>null;c.tdPlan();c.tdEvent('end',{id:'krrk'});assert.equal(c.tdPlan().tasks.find(t=>t.id==='end').done,false);c.tdEvent('end',{id:'kpk'});assert.equal(c.tdPlan().tasks.find(t=>t.id==='end').done,true);});
+test('legacy full-line knowledge is retained across all sections on migration',()=>{const e=rec({n:4,clean:true},3,'recall');assert.equal(L.state(e,w.line,'w',7).guided,true);assert.equal(L.state(e,w.line,'w',7).days.length,0);});
+test('synced attempts can complete a pending task but old attempts cannot',()=>{const task={name:'Italian',side:'w',count:3,stage:'recall'},e=rec(null,3,'recall');assert.equal(L.completed(task,[],0,e,t-1),true);assert.equal(L.completed(task,[],0,e,t+1),false);assert.equal(L.completed({...task,stage:'guide'},[],0,e,t-1),false);});
+test('a late lesson is available when the next local training day starts',()=>{
+ const late=new Date(2026,11,12,22).getTime(),early=new Date(2026,11,13,7).getTime();
+ let e=rec(null,3,'recall',{},late);
+ assert.equal(L.next(rep,{Italian:e},'erna',early).review,true);
+ e=rec(e,3,'recall',{},early);
+ assert.equal(L.next(rep,{Italian:e},'theo',early).count,5);
+ assert.equal(L.next(rep,{Italian:e},'theo',early).stage,'see');
+});
+test('legacy due dates never force an unverified full opening review',()=>{
+ const lm={Italian:{n:2,due:t-1000,clean:true}};
+ assert.deepEqual(L.reviews(rep,lm,t),[]);
+ assert.deepEqual(L.next(rep,lm,'theo',t),{rep:0,count:3,stage:'recall',review:false});
+});
+test('selecting an opening keeps the right side and the next step on that opening',()=>{
+ const e=L.record(null,b.line,b.side,3,'see',{},t).entry;
+ assert.deepEqual(L.next(rep,{Spanish:e},'erna',t,1),{rep:1,count:3,stage:'guide',review:false});
+ assert.equal(L.next(rep,{Spanish:e},'theo',t,1).stage,'recall');
+});
+test('repeating the very same puzzle cannot satisfy several daily tasks',()=>{
+ const {context:c}=daily();c.tdPlan();
+ for(const puzzle of ['a','b','a'])c.tdEvent('tac',{puzzle,themes:['fork']});
+ const task=()=>c.tdPlan().tasks.find(t=>t.id==='tac');
+ assert.equal(task().solved,2);assert.equal(task().done,false);
+ c.tdEvent('tac',{puzzle:'c',themes:['fork']});assert.equal(task().done,true);
+});

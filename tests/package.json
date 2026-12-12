@@ -1,0 +1,11 @@
+{
+  "name": "schachtrainer-learning-tests",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test learning.test.cjs",
+    "test:dom": "node learning-dom.cjs",
+    "test:browser": "node learning-browser.cjs"
+  },
+  "devDependencies": { "jsdom": "31.2.0", "playwright": "1.62.1" }
+}
