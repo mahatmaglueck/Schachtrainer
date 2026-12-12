@@ -105,7 +105,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=60fa8cef5c',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=0bf9312088',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -3290,7 +3290,7 @@ function hjProSpot(sc){
  show();
 }
 
-function hjRender(){try{hjBackHide()}catch(e){}
+function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
  if(HJ.open){hjRenderCh(el,HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null));return}
@@ -3305,7 +3305,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(a.task,'say')))}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">${esc(HJT('next',{t:HL(a,'t')}))}</button></div></div></div>`}
  else h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
  let L='<div class="hjmap">';
- HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
+ HCH.forEach((c,i)=>{if(!hjChOpen(c))return;const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
   L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:icon('lock'),open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
  L+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)L+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
@@ -3319,7 +3319,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
  if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label><label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${de?'Meine Charakterseite für andere zeigen':'Show my character page to others'}</label>`;
  h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">${icon('book')} ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
- el.innerHTML=h;hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
+ el.innerHTML='<section id="hjAtlas" class="hjAtlas"></section><details id="hjJournal"><summary>'+esc(trRaw('Reisetagebuch'))+'</summary>'+h+'</details>';JourneyAtlas.mount();hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
  el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
  const nb=$('hjngpb');if(nb)nb.onclick=hjNgp;const fg=$('hjfigb');if(fg)fg.onclick=()=>{const w=hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`);hjImgs(w)};
@@ -3347,6 +3347,10 @@ function hjRenderCh(el,c){
     h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
  if(hjChDone(c)&&!c.side){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
+ if(c.id==='bruecke'&&hjChDone(c)&&HJ_SEASON()){
+  const winter=HSIDE.find(x=>x.id==='winter')
+  if(winter&&!hjChDone(winter))h+=`<button class="btn hjnext" data-hjch="winter">${esc(HL(winter,'t'))}</button>`
+ }
  el.innerHTML=h;hjImgs(el);hjBind(el);
  $('hjback').onclick=()=>{HJ.open=null;hjRender()};
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
@@ -4431,28 +4435,289 @@ function tdRender(){
  if((HJ.s.eloN||0)>0)kpi.push([String(Math.round(HJ.s.elo||0)),'Elo']);
  kpi.push([`${chI}/${HCH.length}`,stT(['Kapitel','Chapter'])]);
  const av=`style="background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
+ const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  el.innerHTML=`
-<header class="tdhead"><h2 class="tdhi">${esc(stT(['{g}, {n}.','{g}, {n}.']).replace('{g}',tdGreet()).replace('{n}',tdName()))}</h2><p class="tddate">${esc(date)}</p></header>
-<section class="tdco" aria-label="${esc(co.n)}">
- <div class="tdav" ${av} role="img" aria-label="${esc(co.n)}"></div>
- <div class="tdsay"><b>${esc(co.n)}</b><p>${esc(say)}</p></div>
+<section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
+ <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
+ <section class="tdco" aria-label="${esc(co.n)}">
+ <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
+ <div class="tdsay"><button type="button" id="tdcoachname">${esc(co.n)} ⌄</button><p>${esc(say)}</p></div>
+ </section>
+ ${first?`<button type="button" class="btn pri tdgo" id="tdgo">${esc(stT(['Training beginnen','Start training']))} ${tdIc('go')}</button>`:''}
 </section>
+<div class="tdcolumns">
 ${tasks.length?`<section class="tdplan">
  <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(stT(['ca. {m} Minuten · {n} Übungen','about {m} minutes · {n} exercises']).replace('{m}',mins).replace('{n}',open.length))}</span></div>
- ${first?`<button type="button" class="btn pri tdgo" id="tdgo">${esc(stT(['Training beginnen','Start training']))} ${tdIc('go')}</button>`:''}
+
  <ol class="tdlist">${tasks.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done?'':`<span class="tdmin">${t.min?esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min)):''}</span>`}${tdIc('go')}</button></li>`).join('')}</ol>
 </section>`:''}
-<section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>
-${a?`<button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 35%,#000a),url(${HJ_IMG}${a.k}.jpg)"><small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small><b>${esc(HL(a,'t'))}</b><span>${esc(stT(['Weiter','Next']))} ${tdIc('go')}</span></button>`:''}`;
+<button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas.jpg')">
+<small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
+<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
+</div>
+<section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
+ $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.i];if(t&&t.go)t.go()});
  const g=$('tdgo');if(g)g.onclick=()=>first.go();
- const r=$('tdreise');if(r)r.onclick=()=>goTab('held');
+ const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;goTab('held')};
 }
 async function tdOpen(){
  const el=$('today');if(el&&!el.childElementCount)el.textContent=olT('Dein Lernfortschritt wird geladen …','Loading your learning progress …');
  try{const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){stErr(e)}})();
   await Promise.all([hjSync(),stPull(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
  if(view=='heute')tdRender()}
+/* Reisekarte. Fortschritt und Freischaltung kommen aus der Heldenreise.
+ * Weltkoordinaten sind unabhängig von der Fenstergröße. Regionen können
+ * links und oberhalb der ersten Illustration beginnen. */
+;const JourneyAtlas=(()=>{
+const regions=[{x:0,y:0,w:1536,h:1024,image:HJ_IMG+'atlas.jpg'}]
+const points={
+ dorf:[449,599],bruecke:[623,477,'C503 672 468 458 623 477'],
+ festung:[840,604,'C755 454 696 651 840 604'],gewitter:[1047,495,'C950 659 888 472 1047 495'],
+ hoehle:[1126,369,'C1212 583 1050 431 1126 369'],weg:[914,388,'C1049 304 995 458 914 388'],
+ turm:[754,260,'C778 386 892 232 754 260'],heim:[508,316,'C638 201 652 369 508 316'],
+ win1:[614,691,'C722 579 477 585 614 691'],win2:[421,851,'C729 818 496 713 421 851']
+}
+const paths={check:'M4 12l5 5L20 6',flag:'M5 22V4c6-5 9 4 16-1v11c-7 5-10-4-16 1',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'}
+const tr=k=>esc(trRaw(k))
+const icon=(k,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
+const face=(id,m,sz)=>`<img class="face" alt="" width="${sz}" height="${sz}" src="${esc(HJ_IMG)}p-${id}.jpg">`
+const button=(txt,act,cl='')=>`<button type="button" class="${cl}" data-a="${act}">${txt}</button>`
+const routes={main:{symbol:'flag'},frost:{symbol:'snow'}}
+let root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
+const $=q=>root.querySelector(q)
+const available=s=>s.open
+const statusOf=s=>HJT(visited.has(s.id)?'done':s.open?'open':'locked')
+function model(){
+ const list=[]
+ function add(c,steps,id,from,open){
+  if(!points[id])return
+  const [x,y,path]=points[id],route=c.side?'frost':'main'
+  const step=steps.find(s=>!HJ.s.done[s.k])||steps[steps.length-1]
+  const done=steps.every(s=>HJ.s.done[s.k])
+  const time=done?Math.max(...steps.map(s=>Number(HJ.s.done[s.k])||0)):0
+  list.push({c,step,id,from,route,x,y,path,open,done,time,label:esc(HL(c.side?step:c,'t'))})
+ }
+ HCH.forEach((c,i)=>add(c,c.steps,c.id,HCH[i-1]?.id,hjChOpen(c)))
+ const season=hjSideOpen().find(c=>c.id==='winter')
+ if(season){
+  const [one,two]=season.steps
+  const bridge=list.find(n=>n.id==='bruecke')
+  const seen=!!HJ.s.done[one.k]||!!HJ.s.done[two.k]
+  add(season,[one],one.k,'bruecke',seen||!!bridge?.done)
+  add(season,[two],two.k,one.k,!!HJ.s.done[one.k])
+ }
+ stations=list
+ visited=new Set(list.filter(n=>n.done).sort((a,b)=>a.time-b.time).map(n=>n.id))
+ const active=list.find(n=>!n.done&&n.open&&n.route===selectedRoute)||list.find(n=>n.open&&!n.done)
+ here=active?.id||[...visited].at(-1)||'dorf'
+ selectedRoute=at(here).route
+ pick=here
+}
+Object.assign(paths,{
+ lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ snow:'M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-.3L6 6M18 18l-2-3.7 4-.3M4 14l4 .3L6 18M18 6l-2 3.7 4 .3',
+ plus:'M4 12h16M12 4v16',minus:'M4 12h16',
+ locate:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v5m0 12v5M1 12h5m12 0h5M12 11v2'
+})
+const at=id=>stations.find(s=>s.id===id)
+const nextStops=id=>stations.filter(s=>s.from===id)
+const worldLeft=Math.min(...regions.map(r=>r.x)),worldTop=Math.min(...regions.map(r=>r.y))
+const worldWidth=Math.max(...regions.map(r=>r.x+r.w))-worldLeft
+const worldHeight=Math.max(...regions.map(r=>r.y+r.h))-worldTop
+const locationStyle=s=>`left:${100*(s.x-worldLeft)/worldWidth}%;top:${100*(s.y-worldTop)/worldHeight}%`
+const panVectors={left:[-1,0,'links'],right:[1,0,'rechts'],up:[0,-1,'oben'],down:[0,1,'unten']}
+Object.assign(paths,{pan:'M4 12h16M13 5l7 7-7 7',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',reduce:'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6'})
+function visibleWindow(){
+ // Eine Wiederholung öffnet die alte Etappe, ohne den eigentlichen Fortschritt zurückzusetzen.
+ const recent=[...visited].reverse().filter(id=>id!==here)
+ const showing=new Set([here,...recent.slice(0,2)])
+ const queue=nextStops(here).filter(s=>!visited.has(s.id))
+ // Die einzige Abzweigung bleibt nach dem Überqueren der Brücke sichtbar.
+ const branch=stations.find(s=>s.route!==selectedRoute&&s.open&&!s.done)
+ if(branch&&at(here).from===branch.from&&!queue.includes(branch))queue.unshift(branch)
+ const future=new Set()
+ while(queue.length&&future.size<2){
+  const n=queue.shift()
+  if(future.has(n.id)||showing.has(n.id))continue
+  future.add(n.id)
+  queue.push(...nextStops(n.id).filter(k=>!visited.has(k.id)))
+ }
+ for(const id of future)showing.add(id)
+ return {showing,recent}
+}
+function edge(s,age){
+ const a=at(s.from),d='M'+a.x+' '+a.y+' '+s.path
+ return `<g class="${s.route} ${available(s)?'clear':''}" opacity="${age===1?.58:1}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
+}
+function marker(s,age){
+ const won=visited.has(s.id),open=available(s),chosen=pick===s.id,active=here===s.id
+ const symbol=active?face('held','',41):won?icon('check',24):!open?icon('lock',19):icon(routes[s.route].symbol,21)
+ const a=s.label+' · '+statusOf(s)
+ const ageClass=age===0?'yesterday':age===1?'fading':''
+ return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
+}
+function markup(){
+ const s=at(pick),{showing,recent}=visibleWindow()
+ const visible=stations.filter(st=>showing.has(st.id))
+ const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(r.image)}">`).join('')
+ const mist=recent.slice(0,6).map((id,i)=>`<i aria-hidden="true" class="mist" style="${locationStyle(at(id))};--age:${i+1}"></i>`).join('')
+ const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
+ const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
+ return `<div class="atlasTitle"><h2>${tr('Deine Reise')}</h2><div><span class="tally">${icon('flag',17)} ${visited.size} ${tr('geschafft')}</span>${button(icon('book',18)+tr('Reisetagebuch'),'journal','journalButton')}</div></div>
+ <div class="atlas ${expanded?'wide':''}">
+ <div class="landscape"><div class="mapScroll" tabindex="0" role="region" aria-label="${tr('Deine Reise')}"><div class="canvas">
+ ${backgrounds}${mist}
+ <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible.filter(n=>showing.has(n.from)).map(n=>edge(n,recent.indexOf(n.from))).join('')}</svg>
+ ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
+ ${arrows}
+ <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div>
+ <div class="overview" aria-hidden="true" style="aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
+ <aside class="detail" aria-live="polite">${details(s)}</aside></div>
+ <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
+}
+function details(s){
+ const {step,c,route}=s
+ const actor=hjMentor(step.m)
+ const no=c.side?esc(HL(c,'act')):esc(HJT('chapter'))+' '+(HCH.indexOf(c)+1)
+ const caption=s.done?esc(HJT('done')):s.open?hjNm(esc(HL(step.task,'say')||HL(step,'t'))):esc(HJT('locked'))
+ const link=s.open?button(icon('book',18)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',18)+tr('Zum Standort'),'locate','atlasGo')
+ const other=stations.find(n=>n.open&&!n.done&&n.route!==route)
+ const fork=s.open&&other?button(icon(routes[other.route].symbol,17)+other.label,'visit-'+other.id,'alternate'):''
+ return `<div class="cover"><img class="scene" alt="" src="${esc(HJ_IMG+step.k)}.jpg"><div class="actor">${face(actor.id,'',38)}${esc(actor.n)}</div></div>
+ <div class="detailText ${route}" style="--portrait:url('${esc(HJ_IMG)}p-${actor.id}.jpg')">
+ <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${c.steps.filter(st=>HJ.s.done[st.k]).length}/${c.steps.length}</div><h2>${s.label}</h2><p>${caption}</p>${link}${fork}</div>`
+}
+let observer,drag,suppressClick=false
+const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))
+function updateArrows(){
+ const area=$('.mapScroll')
+ if(!area||!area.clientWidth)return
+ const mx=area.scrollWidth-area.clientWidth,my=area.scrollHeight-area.clientHeight
+ const values={left:area.scrollLeft,right:mx-area.scrollLeft,up:area.scrollTop,down:my-area.scrollTop}
+ for(const [key,n] of Object.entries(values))$('.pan.'+key).disabled=n<2
+ const frame=$('.overview div')
+ frame.style.cssText=`left:${100*area.scrollLeft/area.scrollWidth}%;top:${100*area.scrollTop/area.scrollHeight}%;width:${100*area.clientWidth/area.scrollWidth}%;height:${100*area.clientHeight/area.scrollHeight}%`
+}
+function sizeMap(reset=false){
+ const area=$('.mapScroll'),canvas=$('.canvas')
+ if(!area||!area.clientWidth)return
+ const w=area.clientWidth,h=area.clientHeight
+ const min=Math.max(w/worldWidth,h/worldHeight)
+ const normal=Math.max(min, Math.max(w/735,h/570,.62))
+ const max=Math.max(2.2,normal*1.55)
+ const scale=clamp(normal*zoom,min,max)
+ zoom=scale/normal
+ const target=at(pick)
+ const near=[...visibleWindow().showing].map(at)
+ function frame(axis,room,margin){
+  const coords=near.map(n=>n[axis])
+  const low=Math.min(...coords),high=Math.max(...coords)
+  const half=(room/2-margin)/scale
+  if(half>0&&high-low<=2*half)return clamp(target[axis],high-half,low+half)
+  return target[axis]
+ }
+ const x=reset?(frame('x',w,w<500?54:104)-worldLeft)/worldWidth:(area.scrollLeft+w/2)/canvas.offsetWidth
+ const y=reset?(frame('y',h,w<500?64:86)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
+ canvas.style.width=Math.ceil(worldWidth*scale)+'px'
+ canvas.style.height=Math.ceil(worldHeight*scale)+'px'
+ area.classList.toggle('small',scale<.62)
+ area.scrollLeft=x*canvas.offsetWidth-w/2
+ area.scrollTop=y*canvas.offsetHeight-h/2
+ $('.zoom [data-a="plus"]').disabled=scale>max-.001
+ $('.zoom [data-a="minus"]').disabled=scale<min+.001
+ updateArrows()
+}
+function centerMap(){
+ if(observer)observer.disconnect()
+ const area=$('.mapScroll')
+ if(!area||!area.clientWidth)return
+ sizeMap(true)
+ const expected=area
+ if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{if(expected.isConnected)sizeMap(true)})
+ observer.observe(area)}
+ area.addEventListener('scroll',updateArrows,{passive:true})
+ area.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return
+  drag={x:e.clientX,y:e.clientY,l:area.scrollLeft,t:area.scrollTop}
+  suppressClick=false
+ })
+ area.addEventListener('pointermove',e=>{
+  if(!drag||!e.buttons)return
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y
+  if(!suppressClick&&Math.hypot(dx,dy)<5)return
+  suppressClick=true
+  area.classList.add('dragging')
+  area.setPointerCapture(e.pointerId)
+  area.scrollLeft=drag.l-dx
+  area.scrollTop=drag.t-dy
+ })
+ const end=()=>{drag=null;area.classList.remove('dragging')}
+ area.addEventListener('pointerup',end)
+ area.addEventListener('pointercancel',end)
+ area.addEventListener('click',e=>{if(suppressClick&&e.detail){e.stopPropagation();suppressClick=false}},true)
+}
+function pan(dir,keyboard=false){
+ const area=$('.mapScroll'),v=panVectors[dir]
+ const offset=keyboard?.17:.48
+ area.scrollBy({left:area.clientWidth*v[0]*offset,top:area.clientHeight*v[1]*offset,behavior:keyboard||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+}
+function paint(){
+ root.innerHTML=markup()
+ centerMap()
+}
+function mount(){
+ root=document.getElementById('hjAtlas')
+ if(!root)return
+ model()
+ paint()
+ root.onclick=e=>{
+  const b=e.target.closest('button[data-a]')
+  if(!b)return
+  const a=b.dataset.a
+  if(a.startsWith('pan-'))return pan(a.slice(4))
+  if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
+  if(a==='journal'){
+   const journal=document.getElementById('hjJournal')
+   journal.open=true
+   journal.querySelector('summary').focus()
+   journal.scrollIntoView({block:'start'})
+   return
+  }
+  if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
+  if(a==='locate'){zoom=1;pick=here;paint();return}
+  if(a==='enter'){
+   const n=at(pick)
+   if(!n?.open)return
+   HJ.open=n.c.id
+   HJ.read=n.done?n.step.k:null
+   hjRender()
+   window.scrollTo({top:0})
+   return
+  }
+  if(!a.startsWith('visit-'))return
+  const n=at(a.slice(6))
+  if(!n)return
+  pick=n.id
+  if(n.open&&!n.done){here=pick;selectedRoute=n.route}
+  paint()
+  const detail=$('.detail')
+  if(detail.getBoundingClientRect().top>window.innerHeight-135)detail.scrollIntoView({block:'center'})
+ }
+}
+document.addEventListener('keydown',e=>{
+ if(!root?.isConnected||view!=='held'||HJ.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if(e.key==='Escape'&&expanded){expanded=false;paint();return}
+ if(!e.key.startsWith('Arrow'))return
+ const dir=e.key.slice(5).toLowerCase()
+ if(panVectors[dir]){e.preventDefault();e.stopPropagation();pan(dir,true)}
+},true)
+function unmount(){
+ if(observer)observer.disconnect()
+ root=null
+}
+return {mount,unmount}
+})();
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){

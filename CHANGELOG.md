@@ -1,6 +1,9 @@
 # Changelog
 
-## Unveröffentlicht – Lernaufbau
+## 1.24.0 – Lernreise
+- Die interaktive Karte zeigt den Standort, die beiden zuletzt gelösten Stationen und bis zu zwei kommende Ziele. Ältere Kapitel bleiben im Reisetagebuch verfügbar.
+- Pfeile, Wischen, Ziehen, Zoom und eine Übersichtskarte erleichtern die Orientierung. Die Winterroute nutzt die vorhandenen Saisonaufgaben.
+- Die Startseite zeigt den persönlichen Tagesplan mit Trainerwechsel und einem direkten Weg zur Karte.
 - Spieler sehen eigene Züge, konkrete Hilfen und den nächsten Wiederholungstag. Im Prüfmodus bleiben Zugvorschläge ausgeblendet.
 - Direktinstallation mit Taktikaufgaben aus 18 Themen, Prüfung der Aktivierung und Sicherung der vorherigen App-Dateien.
 - Kurze Eröffnungsabschnitte: kennenlernen, mit Hilfe üben, selbstständig spielen und zeitversetzt wiederholen.
