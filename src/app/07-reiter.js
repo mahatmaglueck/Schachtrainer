@@ -26,17 +26,20 @@ function charBook(c){
 }
 
 /* ================= Hauptreiter: Lernen | Üben | Spielen ================= */
-const TABS={heute:['heute'],trainer:['coach'],held:['held'],lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
-const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'lernen';
+/* Fünf Bereiche: Heute · Trainieren (Eröffnungen, Taktik, Endspiele, eigene Partien, Gegner) · Spielen · Reise · Profil */
+const TABS={heute:['heute'],train:['auto','man','taktik','endspiel','game','gegner'],spielen:['spiel'],held:['held'],trainer:['coach']};
+const LVIEWS=['auto','man','taktik','endspiel'],UVIEWS=['game','gegner'];
+const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'train';
 const EXTM=['prep','tactic','endg','match'];
 function extG(){return mode=='prep'?PR.g:mode=='tactic'?(TC.vg||TC.g):mode=='endg'?EG.g:mode=='match'?MT.g:null}
 function subSel(){
- document.querySelectorAll('.lsub button').forEach(b=>b.classList.toggle('on',b.dataset.l==(view=='auto'||view=='man'?'open':view)));
- document.querySelectorAll('.usub button').forEach(b=>b.classList.toggle('on',b.dataset.u==view));
+ const k=view=='auto'||view=='man'?'open':view;
+ document.querySelectorAll('.tsub button').forEach(b=>b.classList.toggle('on',(b.dataset.l||b.dataset.u)==k));
 }
-function goTab(t){let v;if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
-document.querySelectorAll('.lsub button').forEach(b=>b.onclick=()=>{let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
-document.querySelectorAll('.usub button').forEach(b=>b.onclick=()=>{const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v))});
+function goTab(t){let v;if(t=='train')t=ls.get('ot-tarea','lernen')=='ueben'?'ueben':'lernen';if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
+document.querySelectorAll('.tsub button').forEach(b=>b.onclick=()=>{
+ if(b.dataset.u){const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v));return}
+ let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
 function infoBlocks(v){[...$('info').children].forEach(el=>{const vw=(el.dataset.vw||'auto man').split(' ');el.classList.toggle('hide',!vw.includes(v))})}
 function extRow(a,b){$('preprow').classList.remove('hide');$('prepa').textContent=a;$('prepb').textContent=b;const sh=$('prepshare');if(sh){sh.classList.toggle('hide',!(mode=='tactic'&&window.__SERVER));sh.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 $('prepa').onclick=()=>{if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};

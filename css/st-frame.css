@@ -129,7 +129,7 @@ textarea{width:100%;height:150px;margin-top:8px;font:var(--fs-xs)/1.4 ui-monospa
 .cm{padding:8px 11px;border-radius:var(--r-m);white-space:pre-wrap;font-size:var(--fs-s);max-width:92%}.cm.user{align-self:flex-end;background:var(--acc);color:#fff}.cm.assistant{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}.cm small{display:block;color:var(--mute);font-size:var(--fs-xs);margin-top:4px}
 .gsum{flex:1;font-size:var(--fs-s)}.cm .where{display:block;font-size:var(--fs-xs);opacity:.75;margin-bottom:2px}.cm .warn{margin-top:6px;font-size:var(--fs-xs);color:var(--bad)}.cm details.tr{border:0;padding:0;margin-top:4px}.cm details.tr summary{padding:0;font-size:var(--fs-xs);font-weight:400;color:var(--mute)}.cm details.tr div{font-size:var(--fs-xs);color:var(--mute)}
 .glog{max-height:220px;overflow:auto;font:var(--fs-xs)/1.5 ui-monospace,Menlo,monospace;color:var(--mute);background:var(--bg);border-radius:var(--r-s);padding:6px 8px}.lg+.lg{border-top:1px dashed var(--line)}.err{color:var(--bad)}#gquick .btn{flex:0 0 auto;font-size:var(--fs-s);padding:6px 10px}
-@media(max-width:440px){.top h1 span{display:none}.top .seg button{padding:6px 10px}}
+@media(min-width:700px) and (max-width:860px){.top h1 span{display:none}}
 .head.game{min-height:0}
 
 /* Partie-Startseite */
@@ -465,6 +465,20 @@ body .btn.tdgo{width:100%;min-height:48px;margin-top:var(--sp-3);font-size:var(-
 .tdreise span{display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-s);font-weight:var(--fw-b);margin-top:var(--sp-1)}
 @media(min-width:700px){.tdav{flex-basis:140px;height:140px}}
 @media(prefers-reduced-motion:reduce){.tdsay{animation:none}}
+/* ===== Navigation: fünf Bereiche mit Linien-Icons; auf dem Handy als Leiste unten ===== */
+#sw button{display:inline-flex;align-items:center;gap:6px}.top h1.brand{display:flex;align-items:center;gap:var(--sp-2);letter-spacing:-.01em}.top h1.brand .ic{width:22px;height:22px;color:var(--acc)}#sw .ic{width:16px;height:16px;flex:none}
+.tsub{display:flex;overflow-x:auto;scrollbar-width:none;max-width:100%}.tsub::-webkit-scrollbar{display:none}.tsub button{flex:none;white-space:nowrap}@media(min-width:700px){.tsub{flex-wrap:wrap;overflow:visible}}
+@media(max-width:699px){
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ html.iosbar body{padding-bottom:calc(64px + var(--iosb))}
+ .top #sw{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;border-radius:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 -1px 0 var(--line)}
+ html.iosbar .top #sw{bottom:var(--iosb)}
+ .top #sw button{flex:1;flex-direction:column;gap:2px;padding:6px 2px;font-size:var(--fs-xs);border-radius:var(--r-m);min-width:0}
+ .top #sw button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .top #sw .ic{width:22px;height:22px}
+ body .top #sw button.on{background:var(--acc-soft);color:var(--acc);box-shadow:none}
+ body.zfocus .top #sw{opacity:0;pointer-events:none}
+}
 /* ===== Zen-Modus: Brett bleibt stehen, alles andere blendet aus ===== */
 .zenx{display:none}
 .zk:not(.zkeep)>*{transition:opacity .35s ease}
@@ -472,9 +486,9 @@ body.zfocus .zk:not(.zkeep)>:not(.zk){opacity:0;pointer-events:none}
 .ztopb{flex:0 0 34px;height:34px;display:grid;place-items:center;padding:0;border:0;border-radius:var(--r-m);background:var(--surf2,var(--card));color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
 .ztopb svg{width:17px;height:17px}body.zfocus .ztopb{background:var(--acc);color:#fff}
 body.nozenb .ztopb{display:none}
-@media(max-width:440px){.top #sw button{padding:6px 6px;font-size:var(--fs-s)}.top{gap:4px}#swtr{gap:4px}.top h1{flex:0 0 auto}}
-@media(max-width:370px){.top #sw button{padding:6px 4px;font-size:var(--fs-xs)}.top{gap:3px}}
-@media(max-width:420px){.top:has(#zmenub:not(.hide)) h1,.top:has(#zmenub:not(.hide)) #swtr .tabtx{display:none}}
+
+
+
 .ck{font-variant-numeric:tabular-nums;font-size:var(--fs-s);color:var(--mute);margin-left:6px;padding:2px 7px;border-radius:var(--r-s);background:var(--surf2)}.ck.run{color:var(--ink);background:color-mix(in srgb,var(--acc) 25%,var(--surf2))}.ck.low{color:var(--bad)}.tch{margin-left:4px}#colrow{flex-wrap:wrap}
 .tvpg{background:var(--surf);border-radius:var(--r-m);padding:10px 12px;margin-top:8px}.tvpgh{display:flex;gap:8px;align-items:baseline;font-size:var(--fs-s);color:var(--mute)}.tvpgh span{flex:1}.tvpgh b{color:var(--ink);font-size:var(--fs-m)}.tvpgh small.up{color:var(--ok)}.tvpgh small.dn{color:var(--bad)}
 .tvpg svg{width:100%;height:64px;display:block;margin-top:4px}.tvpg .ln{fill:none;stroke:var(--acc);stroke-width:2;vector-effect:non-scaling-stroke}.tvpg .ar{fill:color-mix(in srgb,var(--acc) 14%,transparent)}.tvpg .pt{fill:var(--acc)}.tvpgx{display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--mute)}

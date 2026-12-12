@@ -3,7 +3,7 @@
    Stufe steigt durch Partien oder Reise-Fortschritt; nach 5 Partien ohne Fortschritt gibt es die nächste Stufe trotzdem. */
 const STG=[null,
  {m:'gustav',k:'dorf1',g:1,go:()=>{if(view=='spiel'&&game&&!thinking&&game.history().length>=4){$('playan').click();return}ls.set('ot-usub','game');goTab('ueben')},
-  t:['Lass uns ansehen, was eben passiert ist. Unter „Üben“ findest du jetzt deine Partien – mit Analyse und der Suche nach dem besseren Zug.','Let’s look at what just happened. Under “Practice” you now find your games – with analysis and the hunt for the better move.'],
+  t:['Lass uns ansehen, was eben passiert ist. Unter „Trainieren“ findest du jetzt deine Partien – mit Analyse und der Suche nach dem besseren Zug.','Let’s look at what just happened. Under “Train” you now find your games – with analysis and the hunt for the better move.'],
   f:[['🔍','Analyse deiner Partien','Analysis of your games'],['🎯','Finde den besseren Zug','Find the better move']],
   l:['Kommt nach deiner ersten Partie – Gustav zeigt es dir.','Unlocks after your first game – Gustav will show you.']},
  {m:'erna',k:'dorf4',g:3,go:()=>{ls.set('ot-lsub','taktik');goTab('lernen')},
@@ -27,8 +27,8 @@ const STG=[null,
   f:[['🎯','Gegner-Vorbereitung und Spieler nachbauen','Opponent preparation and rebuilding players'],['✉️','Freunde und Rätsel verschicken','Friends and sending puzzles'],['🧩','Tagesrätsel','Daily puzzle']],
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
-const STG_EL={'#sw [data-v="ueben"]':1,'.usub [data-u="game"]':1,'.lsub [data-l="taktik"]':2,'.hhfoot>div:nth-child(2)':2,'#tvm-goal':2,
- '#swtr':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-nar':2,'.lsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.usub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+const STG_EL={'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'.hhfoot>div:nth-child(2)':2,'#tvm-goal':2,
+ '#swtr':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;

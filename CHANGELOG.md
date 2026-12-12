@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.21.0 – 2026-12-12
+- Neue Navigation mit fünf Bereichen: Heute · Trainieren · Spielen · Reise · Profil
+- „Trainieren“ fasst Lernen und Üben zusammen: Eröffnungen, Taktik, Endspiele, deine Partien und Gegner in einer Leiste
+- „Trainer“ heißt jetzt „Profil“ (Entwicklung, Statistik, Trophäen)
+- Einheitliche Linien-Icons statt Emojis in der Navigation
+- Auf dem Handy liegt die Navigation als Leiste unten – mit dem Daumen erreichbar; im Zen-Modus blendet sie aus
+- Kopfzeile zeigt die Marke „Schachtrainer“ statt „Eröffnungstrainer“
+- Einführung (Prolog) und Stufen an die neuen Bereiche angepasst
+
 ## 1.20.0 – 2026-12-12
 - Neue Startseite „Heute“: persönliche Begrüßung, dein Trainer groß im Bild mit Stimmung (nachdenklich, besorgt, stolz, begeistert) und einer Empfehlung für heute
 - Tagesplan mit höchstens drei Übungen und Zeitangabe, „Training beginnen“ startet die erste; Erledigtes hakt sich von selbst ab

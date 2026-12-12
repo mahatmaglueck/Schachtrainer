@@ -5,12 +5,13 @@ Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
 
 ![Trainer](screenshots/1-trainer.png)
 
-* **Trainer:** Skill-Netz aus deinen letzten 30 Partien (Eröffnung, Mittelspiel, Endspiel, Taktik, Sicherheit) mit Trend
+* **Heute:** persönliche Startseite – dein Trainer begrüßt dich, schlägt einen kleinen Tagesplan vor (höchstens drei Übungen) und hakt Erledigtes selbst ab.
+* **Profil:** Skill-Netz aus deinen letzten 30 Partien (Eröffnung, Mittelspiel, Endspiel, Taktik, Sicherheit) mit Trend
   und einem konkreten Vorschlag, was du als Nächstes üben solltest. Fünf Trainer-Persönlichkeiten – von der lieben
   Oma Erna bis zur eisernen Irina – kommentieren beim Spielen, jede in ihrem eigenen Ton.
-* **Lernen:** Eröffnungs-Repertoire und Katalog mit 59 Varianten (Zug für Zug erklärt), Taktik-Aufgaben aus der
+* **Trainieren:** Eröffnungs-Repertoire und Katalog mit 59 Varianten (Zug für Zug erklärt), Taktik-Aufgaben aus der
   freien Lichess-Puzzle-Datenbank, Grundendspiele gegen Stockfish.
-* **Üben:** eigene Partien importieren (PGN, Lichess, Chess.com); sie werden im Hintergrund mit Stockfish ausgewertet.
+  Eigene Partien importieren (PGN, Lichess, Chess.com); sie werden im Hintergrund mit Stockfish ausgewertet.
   **Deine eigenen Fehler üben** – sortiert nach Fehlerart (Figur ungedeckt, Matt übersehen, Drohung übersehen, Taktik übersehen).
   Sich auf einen bestimmten Gegner vorbereiten.
 * **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute echte Spieler oder live auf Lichess/Chess.com.

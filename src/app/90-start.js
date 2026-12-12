@@ -3,7 +3,7 @@ function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
  try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
- const tab=tabOf(v);if(tab=='lernen')ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);if(tab=='ueben')ls.set('ot-usub',v);
+ const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;

@@ -85,7 +85,7 @@ function coPrepHTML(c0,rest,tail){
  if(!CO.on)return`Gegen ${esc(c0.n)} wurde hier gespielt${rest}`+tail;
  const c=coach();return`<p class="pmoves">${esc(c.prep.replace('{n}',c0.n)).replace(/:$/,'')}${rest}${tail}</p>`;
 }
-function coMenu(){{const t=document.getElementById('swtr');if(t){let a='';try{a=hjAv(coach().id)}catch(x){}t.innerHTML=`<span class="tabav"${a}>${coach().e}</span> `;const x=document.createElement('span');x.className='tabtx';x.textContent=T('tab.trainer');t.appendChild(x)}}const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
+function coMenu(){const b=document.getElementById('zcoach');if(b){const c=coach();b.textContent=CO.on?T('menu.coach',{c:`${c.e} ${c.n}`}):T('menu.coach.off')}}
 function coEnd(){
  try{wmGameEnd()}catch(e){stErr(e)}
  try{hjGameEnd()}catch(e){stErr(e)}

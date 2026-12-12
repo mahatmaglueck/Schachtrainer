@@ -97,7 +97,6 @@ base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", r
 s = base.replace('<script id="lib">', "<script>" + rd("server_shim.js") + '</script>\n<script id="lib">', 1)
 s = s.replace("gInit();\n", "gInit();\nif(window.__SERVER)srvInit();\n", 1)
 s = s.replace("/* ---------- Bedienelemente ---------- */", rd("server_list.js") + "\n/* ---------- Bedienelemente ---------- */", 1)
-s = s.replace("<title>Schach-Eröffnungstrainer</title>", "<title>Schachtrainer</title>")
 assert "srvInit();" in s
 wr("engine/app/static/index.html", s)
 
