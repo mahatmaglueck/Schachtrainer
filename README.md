@@ -132,8 +132,19 @@ docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 G
   chessground 9.2.1 (Brett von Lichess, https://github.com/lichess-org/chessground) – GPL-3.0-or-later (`src/vendor/chessground.js`, `src/vendor/chessground.css`)
 * Taktik-Aufgaben: Lichess-Puzzle-Datenbank (CC0)
 
-## Update auf Proxmox (ein Befehl)
-Auf dem Proxmox-Host, `103` = Nummer des Nextcloud-Containers:
+## Installation und Update direkt von GitHub
+
+Auf dem Proxmox-Host die Nummer des eigenen Nextcloud-Containers einsetzen. Das Beispiel verwendet 103. Das Skript lädt den Stand von `main` einschließlich der Taktikaufgaben. Ein Release ist dafür nicht erforderlich.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh -o update.sh
+bash update.sh 103 main
 ```
-curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh | bash -s -- 103
-```
+
+Statt `main` kann das zweite Argument eine Commit-ID oder ein lokal vorliegendes Testarchiv mit dem Stammordner `schachtrainer/` sein. Für einen abweichenden Nextcloud-Pfad zum Beispiel `NCDIR=/srv/nextcloud bash update.sh 103 main` verwenden. Das Skript sucht in `apps`, `custom_apps` und `extra-apps`. Es setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus.
+
+Vor dem Test die Nextcloud einschließlich Datenbank sichern. Das Skript erhält die vorhandene Aufgabensammlung und legt die bisherigen App-Dateien außerhalb des Nextcloud-Verzeichnisses ab. Es zeigt den Sicherungspfad an. Falls die Aktivierung oder Versionsprüfung scheitert, stellt es die vorherigen Dateien wieder her. Datenbankänderungen und Benutzerfortschritte sind von dieser Dateisicherung ausgenommen. Am Ende im Browser neu laden und im Tagesplan den ersten Abschnitt ausprobieren.
+
+### Lernaufbau und Tagesplan
+
+Kurze Eröffnungsabschnitte werden trainerabhängig eingeführt, angeleitet geübt und selbstständig wiederholt. Details zu Fortschritt, bestehenden Daten und Tests: [Lernaufbau](docs/learning.md).

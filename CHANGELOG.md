@@ -1,5 +1,15 @@
 # Changelog
 
+## Unveröffentlicht – Lernaufbau
+- Spieler sehen eigene Züge, konkrete Hilfen und den nächsten Wiederholungstag. Im Prüfmodus bleiben Zugvorschläge ausgeblendet.
+- Direktinstallation mit Taktikaufgaben aus 18 Themen, Prüfung der Aktivierung und Sicherung der vorherigen App-Dateien.
+- Kurze Eröffnungsabschnitte: kennenlernen, mit Hilfe üben, selbstständig spielen und zeitversetzt wiederholen.
+- Erna begleitet, Theo prüft bekannte Abschnitte; Trainerwechsel übernimmt den Lernstand.
+- Konkrete Tagesziele, korrekte Themenübergabe und kein Wiederholungsdruck durch unbekannte Varianten.
+- Eröffnungsleistung aus Partien und Lernfortschritt getrennt. Bestehende Übungsdaten bleiben erhalten.
+- Neue Lerntexte vollständig in allen elf App-Sprachen; gespeicherte Tagesaufgaben wechseln ihre Sprache mit der Oberfläche.
+- Lernregeln, Tagesplan, Übersetzungen und DOM-Abläufe werden automatisch geprüft.
+
 ## 1.23.0 – 2026-12-12
 - Koordinaten größer und kräftiger, jeweils in der Gegenfarbe des Feldes – auch bei gedrehtem Brett und im Dunkelmodus gut lesbar
 - Letzter Zug deutlicher markiert (Start- und Zielfeld)

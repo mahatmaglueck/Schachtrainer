@@ -1,6 +1,7 @@
 .env
-data/puzzles.json
 engine/data/
 __pycache__/
 *.key
 *.csr
+
+node_modules/
