@@ -12,6 +12,7 @@
 - Eröffnungsleistung aus Partien und Lernfortschritt getrennt. Bestehende Übungsdaten bleiben erhalten.
 - Neue Lerntexte vollständig in allen elf App-Sprachen; gespeicherte Tagesaufgaben wechseln ihre Sprache mit der Oberfläche.
 - Lernregeln, Tagesplan, Übersetzungen und DOM-Abläufe werden automatisch geprüft.
+- Kartenbild verkleinert (540 KB statt 1,4 MB); die Startseite lädt nur eine kleine Vorschau (140 KB).
 
 ## 1.23.0 – 2026-12-12
 - Koordinaten größer und kräftiger, jeweils in der Gegenfarbe des Feldes – auch bei gedrehtem Brett und im Dunkelmodus gut lesbar
