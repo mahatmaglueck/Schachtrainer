@@ -3,6 +3,82 @@
 ;
 
 "use strict";
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Shared learning rules. No DOM, storage or engine calls. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.ST_LEARNING=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
+ 'use strict';
+ const DAY=86400000,INTERVALS=[0,1,3,7,14,30];
+ const profiles={gustav:{guided:true,puzzles:2},erna:{guided:true,puzzles:3},theo:{guided:false,puzzles:5},fridolin:{guided:false,puzzles:6},irina:{guided:false,puzzles:8}};
+ const day=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ function ownCount(line,side){return Math.ceil((line.san.length-(side==='b'?1:0))/2)}
+ function sections(line,side){const n=ownCount(line,side),a=[];for(let i=Math.min(3,n);i<n;i+=2)a.push(i);if(n&&!a.includes(n))a.push(n);return a}
+ function limit(line,side,count){return Math.min(line.san.length,count*2-(side==='b'?0:1))}
+ const key=(side,count)=>side+':'+count;
+ function segment(e,side,count){return(e&&e.learning&&e.learning[key(side,count)])||null}
+ function state(e,line,side,count){
+  const s=segment(e,side,count);if(s)return s;
+  // Old full-line drills remain credited as guided practice, never as proven recall without hints.
+  return e&&!e.learning&&e.n>0?{seen:true,guided:true,days:[],box:0,due:0,attempts:[]}:{};
+ }
+ function record(old,line,side,count,stage,result,now,id){
+  const e=JSON.parse(JSON.stringify(old||{}));
+  if(e.n>0&&!e.learning){e.learning={};sections(line,side).forEach(n=>{e.learning[key(side,n)]={seen:true,guided:true,days:[],box:0,due:0,attempts:[]}})}
+  const s=JSON.parse(JSON.stringify(state(e,line,side,count)));
+  const clean=!result.errors&&!result.hints,passed=stage!=='recall'||clean;
+  const attempt={id:id||String(now)+'-'+Math.random().toString(36).slice(2),t:now,day:day(now),stage,errors:result.errors||0,hints:result.hints||0,passed};
+  if(result.mistakes)attempt.mistakes=Object.assign({},result.mistakes);
+  s.seen=true;s.guided=!!s.guided||stage!=='see';s.days=s.days||[];
+  if(stage==='recall'&&passed){const fresh=!s.days.includes(attempt.day);if(fresh)s.days.push(attempt.day);s.days=s.days.sort().slice(-12);if(fresh||!s.box){s.box=Math.min(5,(s.box||0)+1);const due=new Date(now);due.setDate(due.getDate()+INTERVALS[s.box]);due.setHours(0,0,0,0);s.due=due.getTime()}}
+  else if(stage==='recall'){s.box=0;s.due=now}
+  s.last=now;s.attempts=[...(s.attempts||[]),attempt].slice(-20);
+  e.learning=e.learning||{};e.learning[key(side,count)]=s;e.updated=now;e.n=(e.n||0)+1;
+  // Keep old fields only as history of FULL drills. A short section must never mark the whole line clean.
+  if(count===ownCount(line,side)&&stage!=='see'){if(clean)e.clean=true;e.box=s.box||0;e.due=s.due||0}
+  return{entry:e,passed,attempt};
+ }
+ function reviews(repertoire,lm,now){const out=[];repertoire.forEach((r,rep)=>{
+  const e=lm[r.line.name];if(!e)return;
+  if(e.learning){sections(r.line,r.side).forEach(count=>{const s=segment(e,r.side,count);if(s&&s.days&&s.days.length&&s.due&&s.due<=now)out.push({rep,count,stage:'recall',review:true,due:s.due})})}
+  // Legacy results have no hint history. Check a short section before scheduling reviews.
+ });return out.sort((a,b)=>a.due-b.due)}
+ function next(repertoire,lm,coach,now,only){
+  const due=reviews(repertoire,lm,now).filter(x=>only==null||x.rep===only);if(due.length)return due[0];
+  const profile=profiles[coach]||profiles.erna;
+  for(let rep=0;rep<repertoire.length;rep++){
+   if(only!=null&&rep!==only)continue;
+   const r=repertoire[rep],e=lm[r.line.name];
+   for(const count of sections(r.line,r.side)){
+    const s=state(e,r.line,r.side,count);
+    if(!s.seen)return{rep,count,stage:'see',review:false};
+    if(!s.guided&&profile.guided)return{rep,count,stage:'guide',review:false};
+    if(!(s.days||[]).length)return{rep,count,stage:'recall',review:false};
+    // One success is practice, two separate days are stable recall. Offer other activity until due.
+    if(s.days.length<2)return null;
+   }
+  }return null;
+ }
+ function merge(a,b){
+  if(!a)return b;if(!b)return a;
+  const newer=(a.updated||0)>(b.updated||0)?a:(a.updated||0)<(b.updated||0)?b:(a.n||0)>(b.n||0)?a:(a.n||0)<(b.n||0)?b:(a.due||0)>(b.due||0)?a:b;
+  const out=Object.assign({},a,b,newer),learning=Object.assign({},a.learning||{},b.learning||{});
+  for(const k of Object.keys(learning)){
+   const x=a.learning&&a.learning[k],y=b.learning&&b.learning[k];if(!x||!y){learning[k]=x||y;continue}
+   const n=(x.last||0)>(y.last||0)?x:y;
+   const attempts=new Map();[...(x.attempts||[]),...(y.attempts||[])].forEach(t=>attempts.set(t.id,t));
+   learning[k]=Object.assign({},n,{seen:!!(x.seen||y.seen),guided:!!(x.guided||y.guided),days:[...new Set([...(x.days||[]),...(y.days||[])])].sort().slice(-12),attempts:[...attempts.values()].sort((p,q)=>p.t-q.t).slice(-20)});
+  }
+  out.n=Math.max(a.n||0,b.n||0);out.clean=!!(a.clean||b.clean);if(Object.keys(learning).length)out.learning=learning;return out;
+ }
+ function completed(task,events,base,entry,started){
+  if(events.some(e=>e.seq>base&&e.kind==='opening'&&e.name===task.name&&e.side===task.side&&e.count===task.count&&e.stage===task.stage&&e.passed))return true;
+  const s=segment(entry,task.side,task.count);
+  return!!(started&&s&&(s.attempts||[]).some(a=>a.t>=started&&a.stage===task.stage&&a.passed));
+ }
+
+ return{DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
+});
+
+"use strict";
 /* Fehler nicht mehr still verschlucken: gesammelt (gleiche Meldung nur einmal, mit Zähler),
    in der Konsole und im Protokoll (⋯ → Protokoll) sichtbar */
 const STERR=[];function stErr(e,w){try{const m=String((e&&(e.message||e.reason))||e||'?').slice(0,200),o=STERR.find(x=>x.m==m);if(o){o.n++;return}
@@ -29,7 +105,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=e318e95610',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=60fa8cef5c',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -67,6 +143,7 @@ const AILN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch',zh:
 function aiLang(p){if(LANG=='de')return p;const n=AILN[LANG]||'Englisch';return p.replace(/Antworte auf Deutsch/g,'Antworte auf '+n).replace(/Verwende deutsche Figurennamen \([^)]*\)( und deutsche Zugnotation)?\./g,'Verwende die Figurennamen auf '+n+' und internationale Zugnotation (K, Q, R, B, N).').replace(/Schreib Züge in deutscher Notation \([^)]*\)\./g,'Schreib Züge in internationaler Notation (K, Q, R, B, N).').replace(/mit deutscher Notation \([^)]*\)/g,'mit internationaler Notation (K, Q, R, B, N, Bauernzüge ohne Buchstaben)')+' Schreib die gesamte Antwort auf '+n+'.'}
 const HAS_CHESS=typeof Chess==='function',HAS_ENG=typeof ENG==='object';
 
+let OTRAIN=null,openingHints=0;
 /* Repertoire */
 const REP=[["e4","Italienisch (Giuoco Piano)","w"],["e4","Sizilianisch (Najdorf)","w"],["e4","Spanisch (Ruy Lopez)","b"],["d4","Damengambit abgelehnt","b"]].map(([k,n,s])=>{const w=DATA.findIndex(d=>d.key==k);const i=DATA[w].lines.findIndex(x=>x.name==n);return{w,i,side:s,line:DATA[w].lines[i]}});
 $('rep').innerHTML=`<optgroup label="Mein Repertoire">`+REP.map((r,i)=>`<option value="${i}">${r.side=='w'?'♔':'♚'} ${r.line.vs[0]} vs. ${r.line.vs[1]}</option>`).join('')+`</optgroup><option value="custom">✎ Individuell – Eröffnung aus dem Katalog wählen</option>`;
@@ -215,7 +292,7 @@ function vwBuild(g){const n=vwLen(g);VW.src=g;VW.n=n;
 function vwSet(k){const g=vwG();if(!g)return;const n=vwLen(g);k=Math.max(0,Math.min(n,k));if(k>=n){VW.k=null;sel=null;draw();return}vwBuild(g);VW.k=k;sel=null;hintSq=null;draw()}
 function vwCur(){const g=vwG();return vwOk()?VW.k:vwLen(g)}
 function navGo(d){
- if(mode=='learn'){ply=d=='f'?0:d=='l'?line.san.length:Math.max(0,Math.min(line.san.length,ply+d));draw();return}
+ if(mode=='learn'){const max=olLimit();ply=d=='f'?0:d=='l'?max:Math.max(0,Math.min(max,ply+d));draw();return}
  if(mode=='game'){gnav(i=>d=='f'?0:d=='l'?GV.san.length:i+d);return}
  if(mode=='prep'&&PR.mode=='explore'&&!PR.drill){if(d=='f'){while(PR.g.history().length){const m=PR.g.undo();PR.redo.push(m)}}else if(d=='l'){while(PR.redo.length)PR.g.move(PR.redo.pop())}else prepNav(d);sel=null;draw();return}
  if(mode=='tactic'&&vwOwn()){tacStop();tacView(d=='f'?0:d=='l'?TC.vh.length:TC.vi+d);return}
@@ -223,7 +300,7 @@ function navGo(d){
 function navUi(){const nv=$('nav');if(!nv)return;const show=!['idle'].includes(mode)&&!!(vwOwn()||vwG());
  nv.classList.toggle('trk',mode=='learn'||mode=='game');
  let k,n,san;
- if(mode=='learn'){k=ply;n=line.san.length;san=line.san}else if(mode=='game'){k=GV.i;n=GV.san.length;san=GV.san}
+ if(mode=='learn'){k=ply;n=olLimit();san=line.san}else if(mode=='game'){k=GV.i;n=GV.san.length;san=GV.san}
  else if(mode=='prep'&&vwOwn()){const h=PR.g.history();k=h.length;n=k+PR.redo.length;san=h.concat(PR.redo.slice().reverse().map(m=>m.san))}
  else if(mode=='tactic'&&vwOwn()){k=TC.vi;n=TC.vh.length;san=TC.vh.map(m=>m.san)}
  else{const g=vwG();if(!g){nv.classList.add('hide');return}n=vwLen(g);k=vwCur();san=vwOk()?VW.sans:(g=='line'?line.san.slice(0,n):g.history())}
@@ -271,17 +348,18 @@ function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=e
 function curFullFen(){try{if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){stErr(e)}return cgFull(curFen(),ply%2?'b':'w')}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 /* Reise: „einmal mit Erklärung durchspielen“ zählt, sobald das Ende der Variante erreicht ist */
-let hjLearnKey=null;function hjLearnEnd(){try{if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line')}catch(e){stErr(e)}}
-function draw(){setTimeout(hjLearnEnd,0);
+let hjLearnKey=null;function hjLearnEnd(){try{if(olActive()){olLearnEnd();return}if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line')}catch(e){stErr(e)}}
+function draw(){olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
  const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';
- cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(line.san.length,Math.round((e.clientX-r.left)/r.width*line.san.length)));draw()}}
+ cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
  animate(B);
  ['bp','bn'].forEach(id=>$(id).disabled=mode!='learn'&&mode!='prep'&&!(mode=='game'&&GV.sub=='review'&&GV.loaded));if(mode=='prep'){$('bp').disabled=PR.mode!='explore'||!PR.g.history().length;$('bn').disabled=PR.mode!='explore'||!PR.redo.length}
- const n=line.san.length;
+ const n=olLimit();
  if(mode=='game')$('stat').textContent=GV.loaded?(GV.sub=='review'?`Halbzug ${GV.i} von ${GV.san.length}`:''):'';
  else if(mode=='learn'||EXTM.includes(mode))$('stat').textContent='';
+ else if(olActive())$('stat').textContent='';
  else if(mode=='drill')$('stat').textContent=`Fortschritt ${ply}/${n} · Fehler: ${errs}`;
  else if(game)$('stat').textContent=`Zug ${Math.ceil(game.history().length/2)||0} · ${book?'in der Hauptvariante':'freies Spiel'}`;
  $('undo').disabled=thinking||!game||game.history().length==0||PG.over||(coachOn()&&(CO.busy||CO.wait));$('newgame').disabled=thinking;{const sp=view=='spiel',over=!!(game&&(game.game_over()||PG.over));$('playrow').classList.toggle('p4',sp);
@@ -293,7 +371,7 @@ function draw(){setTimeout(hjLearnEnd,0);
  try{navUi()}catch(e){stErr(e)}
  try{zenDone()}catch(e){stErr(e)}
  try{ckSync()}catch(e){stErr(e)}
- renderMoves();chap();pop();overlay();$('pgn').value=pgn();
+ renderMoves();chap();pop();overlay();$('pgn').value=olActive()&&OTRAIN.stage==='recall'&&!OTRAIN.done?'':pgn();
 }
 function renderMoves(){/* Zugliste steckt im Lernkapitel */}
 
@@ -302,10 +380,10 @@ function bookPly(){if(mode=='play'&&game)return book?game.history().length:-1;re
 function chap(){
  const c=line.ch,el=$('chap');if(!c){el.innerHTML='';return}
  const bp=bookPly();
- el.innerHTML=`<p>${c.intro}</p>`+c.m.map((x,i)=>{const hid=(mode=='drill'&&i>=ply)||(mode=='play'&&(bp<0?false:i>=bp));
+ el.innerHTML=`<p>${c.intro}</p>`+c.m.slice(0,olLimit()).map((x,i)=>{const hid=(mode=='drill'&&i>=ply)||(mode=='play'&&(bp<0?false:i>=bp));
   return `<div class="st ${i+1==bp?'cur':''} ${hid?'hid':''}" data-p="${i+1}"><div class="mvx"><b>${Math.floor(i/2)+1}${i%2?'…':'.'} ${de(line.san[i])}</b><small>${i%2?'Schwarz':'Weiß'}</small></div><div class="tx">${x}</div></div>`}).join('')+
   `<p style="margin:14px 0 4px;font-weight:600">Merksätze</p><ul class="merk">${c.merk.map(x=>`<li>${x}</li>`).join('')}</ul>`;
- el.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(mode!='learn')return;ply=+s.dataset.p;draw();window.scrollTo({top:0,behavior:'smooth'})});
+ el.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(mode!='learn')return;ply=Math.min(olLimit(),+s.dataset.p);draw();window.scrollTo({top:0,behavior:'smooth'})});
 }
 
 /* ---------- Zug-Animation ---------- */
@@ -349,6 +427,7 @@ const COLV={a:'--b-bad',p:'--b-good',l:'--b-plan',x:'--b-bad',b:'--b-good'};cons
 function xy(s){const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(flip?7-f:f)+.5,(flip?r:7-r)+.5]}
 function overlay(){
  let sv=$('ov'),gm=mode=='game',i=(!gm&&!EXTM.includes(mode)&&line.ann&&!(mode=='play'&&!book))?bookPly()-1:-1,items=EXTM.includes(mode)?extArrows():gm?(arrowsOn?gOverlayItems():[]):((arrowsOn&&i>=0&&line.ann[i])||[]);
+ if(olActive()&&OTRAIN.stage==='recall'&&!OTRAIN.done)items=[];
  if(mode=='play'&&view=='spiel'){try{items=coachOn()?CO.arrows:[]}catch(e){items=[]}}
  $('legend').classList.toggle('hide',gm||EXTM.includes(mode)||!items.length||(mode=='play'&&view=='spiel'));$('glegend').classList.toggle('hide',!gm||!items.length);
  $('arrows').textContent=arrowsOn?'Pfeile aus':'Pfeile an';$('arrows').classList.toggle('hide',!line.ann);
@@ -362,7 +441,6 @@ function overlay(){
  sv.innerHTML=h;
 }
 $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0');overlay()};
-
 /* ---------- Popup ---------- */
 const NMV={k:null,on:false};
 function pop(){
@@ -384,14 +462,25 @@ function pop(){
  else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
- if(line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
- const nmb=line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
+ const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
+ if(testing){lb=trRaw(side==='w'?'Weiß':'Schwarz');num=sd='';tx=olDetail(lesson)}
+ if(!testing&&line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
+ const nmb=!testing&&line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
  if(coOnL()&&tx)tx=coBubHTML(tx,'',nmb);else if(tx)tx+=nmb;
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  {const b=$('otext').querySelector('[data-nm]');if(b)b.onclick=e=>{e.stopPropagation();NMV.on=!NMV.on;pop()}}
  // Kopf + Fortschritt + Zeitleiste
- const n=line.san.length,cur=mode=='play'&&game?Math.min(game.history().length,n):ply;
- $('otitle').textContent=line.name;$('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=`${cur}/${n}`;
+ const n=olLimit(),cur=mode=='play'&&game?Math.min(game.history().length,n):ply;
+ $('otitle').textContent=trRaw(line.name);
+ if(lesson){
+  const progress=mode==='learn'?Math.floor((ply+(side==='w'?1:0))/2):lesson.solved.size;
+  $('oprog').style.width=100*progress/lesson.count+'%';
+  $('oprogtx').textContent=progress+'/'+lesson.count;
+  if(mode==='drill')return;
+ }else{
+  $('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=cur+'/'+n;
+ }
+
  $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" style="left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};
@@ -406,6 +495,7 @@ async function playDraw(){if(!game||PG.over||thinking)return;const h=game.histor
  draw()}
 /* ---------- Modi ---------- */
 function setMode(m,keepSide){
+ if(OTRAIN){if(OTRAIN.name!==line.name||OTRAIN.side!==side||m!==(OTRAIN.stage==='see'?'learn':'drill'))OTRAIN=null;else{OTRAIN.done=false;OTRAIN.passed=false;OTRAIN.feedback='';OTRAIN.visited=new Set();OTRAIN.solved=new Set();OTRAIN.hinted=new Set();OTRAIN.mistakes={}}}openingHints=0;
  PG.over=null;PG.drawAt=-99;ckReset();
  mode=m;reqId++;thinking=false;busy=false;ply=0;sel=null;errs=0;hintSq=errSq=null;pendingPromo=null;msg('');$('trace').textContent='';$('promo').classList.add('hide');$('confirm').classList.add('hide');
  $('mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
@@ -416,7 +506,7 @@ function setMode(m,keepSide){
  $('pgnhint').textContent=m=='play'?'Exportiert die gespielte Partie.':'Exportiert die Hauptvariante'+(line.ch?' mit Erklärung zu jedem Zug.':'.');
  if(m!='learn')flip=side=='b';
  game=null;book=true;
- if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;setTimeout(()=>{busy=false;autoDrill()},600)}return}
+ if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;const id=reqId;setTimeout(()=>{if(reqId!==id)return;busy=false;autoDrill()},600)}return}
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
   game=new Chess();if(view=='spiel'){try{coReset()}catch(e){stErr(e)}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
@@ -426,8 +516,9 @@ function setMode(m,keepSide){
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
 
 /* ---------- Üben ---------- */
-const myDrill=()=>mode=='drill'&&ply<line.san.length&&((ply%2==0)==(side=='w'));
-function autoDrill(){if(mode!='drill')return;if(ply<line.san.length&&!myDrill()){ply++;draw()}if(ply>=line.san.length){if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0);}if(ply>=line.san.length){let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0?'Perfekt – ohne Fehler.':`Geschafft – Fehler: ${errs}.`)+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}}
+const myDrill=()=>mode=='drill'&&ply<olLimit()&&((ply%2==0)==(side=='w'));
+function autoDrill(){if(mode!='drill')return;const o=olActive(),end=olLimit();if(ply<end&&!myDrill()){ply++;draw()}if(ply<end)return;if(o){olFinish();return}if(!autoDrill.k||autoDrill.k!=line.name+ply+errs){autoDrill.k=line.name+ply+errs;coFly(errs==0&&!openingHints?'begeistert':'stolz',(line.uci[ply-1]||'').slice(2,4),{text:errs==0&&!openingHints?L2('Fehlerfrei durch!','Flawless!'):L2('Geschafft!','Done!')})}lineDone(errs==0&&!openingHints);let hs='';try{hs=hjTrainSay('line')}catch(e){stErr(e)}msg((errs==0&&!openingHints?olT('Perfekt – ohne Fehler und Hinweise.','Perfect — without mistakes or hints.'):olT('Geschafft – Fehler: {e}, Hinweise: {h}.','Completed — mistakes: {e}, hints: {h}.').replace('{e}',errs).replace('{h}',openingHints))+(hs?' '+coach().n+': „'+hs+'“':''),'ok')}
+
 
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
@@ -1002,18 +1093,18 @@ function renderTac(){
  if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
- if(!window.__SERVER)return;TC.state='load';TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
+ if(!window.__SERVER)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
  if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
   if(!o.list){try{o.list=await api('/api/mistakes?type='+o.t+'&limit=60')}catch(e){o.list=[]}renderTac()}
   const x=o.list[o.i];if(!x){TC.p=null;TC.state='err';TC.msg=o.list.length?T('own.done',{n:o.list.length}):T('own.none');draw();return}
   o.i++;TC.p={id:null,fen:x.fen,moves:x.pre+' '+x.best,rating:'',themes_de:[T('tv.l.mot.'+o.t)],own:x};
  }else{
  let mt=null;try{mt=hjMisTheme()}catch(e){stErr(e)}TC.mt=mt;
- try{TC.p=await api(`/api/tactics/next?theme=${encodeURIComponent(mt||TC.theme)}&level=${mt?'auto':TC.level}`)}catch(e){if(mt){try{TC.mt=null;TC.p=await api(`/api/tactics/next?theme=&level=auto`)}catch(e2){TC.state='err';TC.msg=e2.message;draw();return}}else{TC.state='err';TC.msg=e.message;draw();return}}
+ try{const p=await api(`/api/tactics/next?theme=${encodeURIComponent(mt||TC.theme)}&level=${mt?'auto':TC.level}`);if(serial!==TC.request||mode!=='tactic')return;TC.p=p}catch(e){if(serial!==TC.request||mode!=='tactic')return;if(mt){try{TC.mt=null;TC.p=await api(`/api/tactics/next?theme=&level=auto`)}catch(e2){TC.state='err';TC.msg=e2.message;draw();return}}else{TC.state='err';TC.msg=e.message;draw();return}}
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
- setTimeout(()=>{if(mode!='tactic')return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
+ setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
  return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
@@ -1039,7 +1130,7 @@ function tacTap(n){
    TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)})});return}
  TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)});
 }
-async function tacDone(ok,from){TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
+async function tacDone(ok,from){if(ok)tdEvent('tac',{puzzle:TC.p&&TC.p.id,themes:TC.p&&TC.p.themes?String(TC.p.themes).split(' '):[],own:!!(TC.p&&TC.p.own)});TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
   TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
@@ -1079,7 +1170,6 @@ function tacRate(){const el=$('tacrate'),I=TC.info;
 document.addEventListener('keydown',e=>{if(mode!='tactic'||!TC.vh||!tacStep()||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
  if(e.key=='ArrowRight'){tacStop();tacView(TC.vi+1);e.preventDefault()}if(e.key=='ArrowLeft'){tacStop();tacView(TC.vi-1);e.preventDefault()}});
 function tacB(){if(TC.state=='try'&&!TC.done){TC.help=true;tacDone(false).then(tacNext);return}tacNext()}
-
 /* ================= Spielen → Freunde: Fernschach gegen andere Nextcloud-Benutzer ================= */
 const MT={id:null,d:null,g:new Chess(),list:null,pick:null,col:'r',busy:false,timer:null,res:[],q:'',sure:false,msg:''};
 function mtOK(){return !!window.__SERVER&&typeof api=='function'}
@@ -1245,7 +1335,7 @@ function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{const t=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
  extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
-function endFinish(ok,t){EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(e.goal=='mate'||e.goal=='promote',e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
@@ -1266,27 +1356,98 @@ async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveac
 
 
 /* ---------- Eröffnungen im Listen-Stil (wie Taktik/Endspiele) ---------- */
+/* Short opening lessons share their progress across mentors. */
+const olT=(de,en)=>HJ_DE()?de:trRaw(de);
+function olActive(){return OTRAIN&&OTRAIN.name===line.name&&OTRAIN.side===side&&['learn','drill'].includes(mode)?OTRAIN:null}
+function olLimit(){const o=olActive();return o?ST_LEARNING.limit(line,side,o.count):line.san.length}
+function olSpec(only){const x=ST_LEARNING.next(REP,lmGet(),coach().id,Date.now(),only);return x?Object.assign({},x,{name:REP[x.rep].line.name,side:REP[x.rep].side}):null}
+function olStage(o){return o.review?olT('Wiederholen','Review'):o.stage==='see'?olT('Kennenlernen','Discover'):o.stage==='guide'?olT('Mit Hilfe üben','Guided practice'):olT('Selbstständig spielen','Recall')}
+function olTitle(o){return olStage(o)+': '+trRaw(o.name)}
+function olDetail(o){return trRaw(o.side==='b'?'Schwarz':'Weiß')+' · '+olT('Die ersten {n} eigenen Züge','Your first {n} moves').replace('{n}',o.count)+' · '+(o.stage==='see'?olT('Zug für Zug mit Erklärung','Step by step with explanations'):o.stage==='guide'?olT('Hinweise erlaubt','Hints welcome'):olT('ohne Fehler und ohne Hinweise','without mistakes or hints'))}
+function olStart(spec,story){
+ guard(()=>{
+  const r=REP[spec.rep];if(!r)return;
+  if(!story){HJ.train=null;hjBackHide()}
+  if(view!=='auto')setView('auto');
+  W=r.w;line=r.line;side=r.side;$('rep').value=String(spec.rep);ls.set('ot-rep',String(spec.rep));
+  OTRAIN=Object.assign({},spec,{name:line.name,side,count:Math.min(spec.count,ST_LEARNING.ownCount(line,side)),visited:new Set(),solved:new Set(),hinted:new Set(),mistakes:{},done:false});
+  flip=side==='b';info();setMode(spec.stage==='see'?'learn':'drill',true);window.scrollTo({top:0,behavior:'smooth'});
+ });
+}
+function olStatus(){
+ const o=olActive();
+ $('grid').classList.toggle('ol-active',!!o);
+ const testing=!!o&&o.stage==='recall'&&!o.done;
+ $('grid').classList.toggle('ol-test',testing);
+ for(const id of ['show','copy','study'])$(id).disabled=testing;
+ if(testing)$('pgn').classList.add('hide');
+ let el=$('openingLesson');if(!o){if(el)el.classList.add('hide');return}
+ if(!el){el=document.createElement('section');el.id='openingLesson';el.className='gcard';el.setAttribute('aria-live','polite');const box=$('board').closest('.bbox')||$('board');box.parentNode.insertBefore(el,box)}
+ el.classList.remove('hide');el.innerHTML='';const b=document.createElement('b');b.textContent=olStage(o);el.appendChild(b);
+ const p=document.createElement('p');p.className='hint';p.textContent=o.feedback||olDetail(o);el.appendChild(p);
+ if(o.stage==='guide'&&!o.done&&myDrill()){const u=line.uci[ply];if(!hintSq)hintSq=u.slice(0,2);o.hinted.add(ply);b.textContent+=' · '+u.slice(0,2)+' → '+u.slice(2,4)}
+ const button=(label,fn)=>{const bt=document.createElement('button');bt.type='button';bt.className='btn pri';bt.textContent=label;bt.onclick=fn;el.appendChild(bt)};
+ if(!o.done&&o.stage==='see'&&ply===olLimit()){
+  const gap=Array.from({length:ply},(_,i)=>i).find(i=>!o.visited.has(i));
+  if(gap!=null)button(olT('Fehlende Züge ansehen','View skipped moves'),()=>{ply=gap;draw()});
+ }
+ if(o.done){
+  const next=olSpec(o.rep);
+  if(!o.passed)button(olT('Abschnitt wiederholen','Retry section'),()=>olStart(o,!!HJ.train));
+  else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next));
+  else{
+   const s=ST_LEARNING.segment(lmGet()[o.name],o.side,o.count);
+   if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});
+   button(stT(['Dein Training heute','Your training today']),()=>setView('heute'));
+  }
+ }
+}
+function olLearnEnd(){const o=olActive();if(!o||o.stage!=='see'||o.done)return;o.visited.add(ply);const n=olLimit();if(ply!==n||Array.from({length:n+1},(_,i)=>i).some(i=>!o.visited.has(i)))return;olFinish()}
+function olFinish(){
+ const o=olActive();if(!o||o.done)return;
+ if(o.stage!=='see'&&o.solved.size<o.count)return;
+ const m=lmGet(),result={errors:errs,hints:o.hinted.size,mistakes:o.mistakes};
+ const rec=ST_LEARNING.record(m[line.name],line,side,o.count,o.stage,result,Date.now());m[line.name]=rec.entry;
+ o.done=true;o.passed=rec.passed;o.feedback=rec.passed?(o.stage==='see'?olT('Angesehen. Als Nächstes probierst du es selbst.','Viewed. Next, try it yourself.'):o.stage==='guide'?olT('Mit Unterstützung geschafft. Das zählt als Fortschritt.','Completed with support. That counts as progress.'):olT('Selbstständig geschafft. Wir wiederholen mit Abstand.','Completed independently. We will review after a break.')):olT('Geschafft mit Unterstützung. Für den selbstständigen Nachweis versuche diesen Abschnitt erneut — dein Fortschritt bleibt erhalten.','Completed with support. Try this section again for independent recall — your progress is kept.');
+ ls.set('ot-lm',JSON.stringify(m));stPush('lm');TV.sk=null;
+ tdEvent('opening',{name:o.name,side:o.side,count:o.count,stage:o.stage,passed:rec.passed});
+ if(rec.passed)hjCount('line');
+ renderRepList();olStatus();msg('');
+}
+function olLegacyResult(clean){
+ const m=lmGet(),old=m[line.name]||{},now=Date.now();let e=old;
+ // Keep full attempt histories only for scheduled repertoire lines (200 kB state limit).
+ if(!REP.some(r=>r.line===line&&r.side===side)){
+  e={...old,updated:now,clean:!!old.clean||clean,learning:old.learning||{}};
+ }else ST_LEARNING.sections(line,side).forEach(count=>{const r=ST_LEARNING.record(e,line,side,count,'recall',{errors:errs,hints:openingHints},now);e=r.entry;tdEvent('opening',{name:line.name,side,count,stage:'recall',passed:r.passed})});
+ e.n=(old.n||0)+1;m[line.name]=e;ls.set('ot-lm',JSON.stringify(m));TV.sk=null;stPush('lm');
+}
+function olProgress(e,r){
+ const ss=ST_LEARNING.sections(r.line,r.side),a=ss.map(n=>ST_LEARNING.state(e,r.line,r.side,n)),seen=a.filter(s=>s.seen).length,guided=a.filter(s=>s.guided).length,master=a.filter(s=>(s.days||[]).length>=2).length;
+ return olT('Abschnitte: {s} angesehen · {g} geübt · {m}/{n} gefestigt','Sections: {s} viewed · {g} practised · {m}/{n} retained').replace('{s}',seen).replace('{g}',guided).replace('{m}',master).replace('{n}',ss.length);
+}
+function olDueEntry(e){return!!(e&&((e.learning&&Object.values(e.learning).some(s=>s.days&&s.days.length&&s.due&&s.due<=Date.now()))))}
+
 function lmGet(){try{return JSON.parse(ls.get('ot-lm','{}'))||{}}catch(e){return{}}}
 let lastDone='';
 /* Wiederholung nach Vergessenskurve (Leitner): Kästchen 0–5, Abstände in Tagen */
 const SRS_D=[0,1,3,7,14,30],DAY=86400000;
-function srsDue(e){return !e||!e.due||e.due<=Date.now()}
-function srsLbl(e){if(!e)return T('srs.new');if(srsDue(e))return T('srs.due');const d=Math.ceil((e.due-Date.now())/DAY);return d<=1?T('srs.tom'):T('srs.in',{n:d})}
-function srsCount(){const m=lmGet();return REP.filter(r=>srsDue(m[r.line.name])).length}
-function lineDone(clean){const key=reqId+'|'+line.name;if(lastDone==key)return;lastDone=key;try{hjCount('line')}catch(e){stErr(e)}const m=lmGet(),k=line.name,e=m[k]||{n:0,clean:false};e.n++;if(clean)e.clean=true;
- const was=srsDue(e);if(!clean){e.box=1}else if(was){e.box=Math.min(5,(e.box||0)+1)}if(!clean||was)e.due=Date.now()+SRS_D[e.box||1]*DAY-3600000;
- m[k]=e;ls.set('ot-lm',JSON.stringify(m));try{stPush('lm')}catch(x){}renderRepList()}
+function srsDue(e){return olDueEntry(e)}
+function srsLbl(e){if(!e)return T('srs.new');if(!e.learning)return olT('Frühere Übung gespeichert','Previous practice saved');if(srsDue(e))return T('srs.due');const times=Object.values(e.learning).filter(s=>s.days&&s.days.length&&s.due).map(s=>s.due);if(!times.length)return olT('Gelerntes weiterüben','Continue learning');const d=Math.ceil((Math.min(...times)-Date.now())/DAY);return d<=1?T('srs.tom'):T('srs.in',{n:d})}
+function srsCount(){return new Set(ST_LEARNING.reviews(REP,lmGet(),Date.now()).map(x=>x.rep)).size}
+function lineDone(clean){const key=reqId+'|'+line.name;if(lastDone==key)return;lastDone=key;olLegacyResult(clean);try{hjCount('line')}catch(e){stErr(e)}renderRepList()}
+
 function renderRepList(){
- if(!$('replist'))return;const m=lmGet(),mark=(e,f)=>e?`<span class="chkd" style="background:${e.clean?'#2f7d4f':'#d4a017'}" title="${e.clean?'ohne Fehler geschafft':'geschafft, mit Fehlern'}">✓</span>`:f;
+ if(!$('replist'))return;const m=lmGet(),mark=(e,f)=>{if(!e)return f;const seg=Object.values(e.learning||{}),recall=seg.some(x=>(x.days||[]).length),guided=seg.some(x=>x.guided),label=recall?olT('Abschnitt selbstständig geschafft','Section completed independently'):guided?olT('Mit Unterstützung geübt','Practised with support'):e.learning?olT('Mit Erklärung angesehen','Viewed with explanations'):olT('Frühere Übung gespeichert','Previous practice saved');return `<span class="chkd" style="background:${recall?'#2f7d4f':guided?'#d4a017':'#3a7dd6'}" title="${esc(label)}">✓</span>`};
  const curRep=view=='auto'?REP.findIndex(r=>r.line===line):-1;
- $('replist').innerHTML=REP.map((r,i)=>{const e=m[r.line.name];return`<button class="chr eg${i==curRep?' on':''}" data-r="${i}"><span class="ce">${mark(e,r.side=='w'?'♔':'♚')}</span><span><b>${esc(r.line.name)}</b><small>${r.side=='w'?'du Weiß':'du Schwarz'} · ${srsDue(e)?`<span class="srsd">${esc(srsLbl(e))}</span>`:esc(srsLbl(e))}${e?` · ${e.n}×`:''}</small></span></button>`}).join('')+
+ $('replist').innerHTML=REP.map((r,i)=>{const e=m[r.line.name];return`<button class="chr eg${i==curRep?' on':''}" data-r="${i}"><span class="ce">${mark(e,r.side=='w'?'♔':'♚')}</span><span><b>${esc(trRaw(r.line.name))}</b><small>${esc(T(r.side=='w'?'tv.l.white':'tv.l.black'))} · ${srsDue(e)?`<span class="srsd">${esc(srsLbl(e))}</span>`:esc(srsLbl(e))}${e?' · '+esc(olProgress(e,r)):''}</small></span></button>`}).join('')+
   `<button class="chr eg${view=='man'?' on':''}" data-r="custom"><span class="ce">${view=='man'?mark(m[line.name],'✎'):'✎'}</span><span><b>${view=='man'?esc(line.name):'Individuell'}</b><small>${view=='man'?'aus dem Katalog · tippen zum Ändern':`Eine der ${DATA.reduce((a,d)=>a+d.lines.length,0)} Varianten aus dem Katalog wählen`}</small></span></button>`;
  $('replist').querySelectorAll('.chr').forEach(b=>b.onclick=()=>{const v=b.dataset.r;if(v=='custom'&&view=='man'){pickOpen(true);$('manbox').scrollIntoView({behavior:'smooth',block:'start'});return}$('rep').value=v;$('rep').onchange();if(v=='custom')setTimeout(()=>$('manbox').scrollIntoView({behavior:'smooth',block:'start'}),100);else window.scrollTo({top:0,behavior:'smooth'})});
- const clean=REP.filter(r=>m[r.line.name]&&m[r.line.name].clean).length;
- const due=srsCount();$('ostat').innerHTML=`<b>Repertoire: ${REP.length} Varianten</b> · ${due?`<span class="srsd">${esc(T('srs.today',{n:due}))}</span>`:esc(T('srs.none'))} · ${clean} ohne Fehler geschafft`;
+ const learned=REP.filter(r=>m[r.line.name]&&m[r.line.name].n>0).length;
+ const next=olSpec(),bt=$('olNext');bt.classList.toggle('hide',!next);
+ if(next){bt.textContent=olStage(next)+' · '+trRaw(next.name);bt.onclick=()=>olStart(next)}
+ const due=srsCount();$('ostat').innerHTML=`<b>${esc(olT('Repertoire: {n} Varianten kennengelernt','Repertoire: {n} openings explored').replace('{n}',learned))}</b> · ${due?`<span class="srsd">${esc(T('srs.today',{n:due}))}</span>`:esc(T('srs.none'))}`;
 }
-
-
 /* ================= Einheitliche Gegnerliste + „Hinzufügen“ (Spielen und Üben → Gegner) ================= */
 const OF={spiel:ls.get('ot-of-spiel','all'),gegner:ls.get('ot-of-gegner','all')};
 const OFS=[['all','Alle'],['fav','Favoriten'],['bot','Nachgebaut'],['own','Eigene'],['std','Eingebaut']];
@@ -1801,16 +1962,16 @@ function tvWin(per){
  return{o:ph('o'),m:ph('m'),e:ph('e'),mot,motG:mv.length,moves,rate:tn?tot.reduce((x,p)=>x+p.r*p.n,0)/tn:null,g:per.length};
 }
 function tvSkills(){
- const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,lm=lmGet(),Rg=egRes();
+ const D=TV.data||{},all=D.games||[],per=all.filter(g=>g.summary).map(g=>g.summary),Tc=D.tac,Rg=egRes();
  const W=tvWin(per.slice(0,30)),P=per.length>=40?tvWin(per.slice(30,60)):null;
- const tried=REP.filter(r=>lm[r.line.name]),clean=tried.filter(r=>lm[r.line.name].clean),egd=ENDG.filter(e=>Rg[e.id]);
- const drill=tried.length?10*(clean.length+.4*(tried.length-clean.length))/REP.length:null,egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
+ const egd=ENDG.filter(e=>Rg[e.id]);
+ const egv=egd.length?10*egd.reduce((x,e)=>x+(Rg[e.id].help?.6:1),0)/ENDG.length:null;
  const pz=(()=>{const rs=[];if(Tc&&Tc.n)rs.push([Tc.rating,Tc.n]);const lp=TV.rt&&TV.rt.li&&TV.rt.li.puzzle;if(lp)rs.push([lp.r,lp.n]);const tn=rs.reduce((x,[r,n])=>x+n,0);return tn>=5?tvCl((rs.reduce((x,[r,n])=>x+r*n,0)/tn-500)/200):null})();
  const calc=w=>{const mg=w.motG>=3&&w.moves;return{
-  open:tvCl(tvMix([w.o&&tvSc(w.o.r,TVREF.ph),drill])),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
+  open:tvCl(w.o&&tvSc(w.o.r,TVREF.ph)),mid:tvCl(w.m&&tvSc(w.m.r,TVREF.ph)),end:tvCl(tvMix([w.e&&tvSc(w.e.r,TVREF.ph),egv])),
   tac:tvCl(tvMix([mg?tvSc((w.mot.mate+w.mot.other)/w.moves,TVREF.tac):null,pz])),safe:tvCl(mg?tvSc((w.mot.hang+w.mot.mated)/w.moves,TVREF.safe):null)}};
  const cur=calc(W),pre=P?calc(P):null,sk={W,P,pz};
- const n={open:(W.o?W.o.g:0)+tried.length,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
+ const n={open:W.o?W.o.g:0,mid:W.m?W.m.g:0,end:(W.e?W.e.g:0)+egd.length,tac:W.motG+(pz!=null?5:0),safe:W.motG};
  TVK.forEach(k=>{sk[k]={l:T('tv.net.'+k),v:cur[k],n:n[k],d:pre&&cur[k]!=null&&pre[k]!=null?cur[k]-pre[k]:null}});
  sk._trend=P&&W.rate!=null&&P.rate?(P.rate-W.rate)/P.rate*4:null;
  const ac=per.slice(0,30).filter(s=>s.acc!=null).map(s=>s.acc),sc=all.map(tvScore).filter(x=>x!=null).slice(0,30);
@@ -1859,7 +2020,7 @@ function tvList(){
  const motRow=(k,ref)=>{if(!W.motG)return'';const c=W.mot[k],r=W.moves?c/W.moves:0;return tvRow(T('tv.l.mot.'+k)+' – '+T('own.practise')+' →',T('tv.l.motmeta',{n:c,r:NF(r*10)}),tvSc(r,ref),'mist:'+k)};
  if(f=='open'){const lm=lmGet();h+=win+phRow('o');
   {const due=srsCount();h+=`<p class="tvh">${T('tv.l.rep')}${due?' · <span class="srsd">'+esc(T('srs.today',{n:due}))+'</span>':''}</p>`}
-  h+=REP.map((r,i)=>{const e=lm[r.line.name];return tvRow(r.line.name,`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(srsLbl(e))}${e?' · '+T('tv.l.practised',{n:e.n}):''}`,e?Math.min(10,2+2*(e.box||(e.clean?1:0))):null,'repi:'+i)}).join('');
+  h+=REP.map((r,i)=>{const e=lm[r.line.name];return tvRow(trRaw(r.line.name),`${T(r.side=='w'?'tv.l.white':'tv.l.black')} · ${esc(olProgress(e,r))} · ${esc(srsLbl(e))}`,null,'repi:'+i)}).join('');
   const by={};all.slice(0,60).forEach(g=>{const sc=tvScore(g);if(sc==null||!g.opening)return;const k=g.opening.split(':')[0].trim();const o=by[k]||(by[k]={n:0,s:0,e:0,en:0});o.n++;o.s+=sc;const p=g.summary&&g.summary.ph&&g.summary.ph.o;if(p&&p[3]){o.e+=p[0]+.5*p[1]+.2*p[2];o.en+=p[3]}});
   const top=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).slice(0,8);
   h+=`<p class="tvh">${T('tv.l.ingames')}</p>`+(top.length?top.map(([k,o])=>tvRow(k,T('tv.l.gamestat',{n:o.n,p:Math.round(o.s/o.n*100)})+(o.en?' · '+T('tv.l.err10',{e:NF(o.e/o.en*10)}):''),o.en?tvSc(o.e/o.en,TVREF.ph):null,null)).join(''):`<p class="hint">${T('tv.l.noop')}</p>`)}
@@ -1877,11 +2038,12 @@ function tvList(){
 }
 function tvGo(k){
  if(k.startsWith('mist:')){TC.own={t:k.slice(5),list:null,i:0};ls.set('ot-lsub','taktik');if(view=='taktik')tacOpen();else guard(()=>setView('taktik'));return}
+ if(k=='lesson'){const o=olSpec();if(o)olStart(o);return}
  if(k=='sync'){tvResync();return}if(k=='quick'){tvAnalyzeAll();return}
  if(k.startsWith('tac:')){TC.own=null;const t=k.slice(4);TC.theme=t;ls.set('ot-tth',t);TC.level='auto';ls.set('ot-tlv','auto');ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
  if(k=='tac'){ls.set('ot-lsub','taktik');guard(()=>setView('taktik'));return}
  if(k=='end'){ls.set('ot-lsub','endspiel');guard(()=>setView('endspiel'));return}
- if(k.startsWith('repi:')){const i=k.slice(5);guard(()=>{if(view!='auto')setView('auto');$('rep').value=i;$('rep').onchange()});return}
+ if(k.startsWith('repi:')){const i=k.slice(5),lesson=olSpec(+i);if(lesson){olStart(lesson);return}guard(()=>{if(view!='auto')setView('auto');$('rep').value=i;$('rep').onchange()});return}
  if(k=='rep'||k=='open'){guard(()=>setView(ls.get('ot-openmode','auto')=='man'?'man':'auto'));return}
  if(k=='games'){ls.set('ot-usub','game');guard(()=>setView('game'));return}
  if(k=='spiel'){guard(()=>setView('spiel'));return}
@@ -1921,6 +2083,7 @@ function tvRender(){
   const rec={open:['open',T('tv.rec.open')],mid:['games',T('tv.rec.games')],end:['end',T('tv.rec.end')],tac:tp&&['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})],safe:tp&&['tac:'+tp.theme,T('tv.rec.theme',{t:tvTheme(tp.theme)})]}[weak];
   if(tp)t+=' '+tp.why;
   t+=' '+T('tv.suggest');btn=[[rec[0],rec[1],1]]}
+const lesson=olSpec();if(lesson&&(!ok.length||sk.open.v==null||btn.some(b=>b[0]==='open'))){t=esc(T('coach.'+co.id+'.rv'))+' '+esc(olDetail(lesson));btn=[['lesson',olTitle(lesson),1]]}
 try{tvCoSel()}catch(e){stErr(e)}
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
@@ -1985,7 +2148,7 @@ function coEnd(){
 function renderCoaches(){
  $('colist').innerHTML=COACHES.map(c=>hjLocked(c.id)?`<div class="coc lockd"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(hjLockTx(c.id))}</span></div>`:`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>
   <span class="bars"><span>Lob</span><span class="bar l"><i style="width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i style="width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
- $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}});
+ $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute')tdRender()});
 }
 function openCoaches(){renderCoaches();$('coachw').classList.remove('hide');document.body.classList.add('modal-on')}
 function closeCoaches(){$('coachw').classList.add('hide');document.body.classList.remove('modal-on');coUi()}
@@ -1996,7 +2159,6 @@ $('cohint').onclick=async()=>{const c=coach();if(!game||game.turn()!=side||CO.us
  if(e&&e.best){CO.arrows=[['b',e.best]];coSay(coPick(c.hi).replace('{best}',de(uciSan(new Chess(f),e.best))),'')}else coSay('Mir fällt gerade nichts ein.','');draw()};
 
 $('newgame').onclick=()=>{if(view=='spiel'&&chosen()){newBotGame(curChar());return}guard(()=>{reqId++;thinking=false;setMode('play',true)})};
-
 /* ---------- Tippen aufs Brett ---------- */
 function tap(n,B){
  if(vwOk()){VW.k=null;sel=null;draw();return}
@@ -2007,8 +2169,8 @@ function tap(n,B){
  if(!sel){if(!mine)return;sel=n;errSq=null;draw();return}
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
- if(sel+n==mv.slice(0,4)){sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(()=>{busy=false;autoDrill()},550)}
- else{errs++;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
+ if(sel+n==mv.slice(0,4)){if(olActive())OTRAIN.solved.add(ply);sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(((id)=>()=>{if(reqId!==id||mode!=='drill')return;busy=false;autoDrill()})(reqId),550)}
+ else{errs++;if(olActive())OTRAIN.mistakes[ply]=(OTRAIN.mistakes[ply]||0)+1;errSq=n;sel=null;msg('Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
 }
 
 /* ---------- PGN ---------- */
@@ -2033,7 +2195,6 @@ function today(){const t=new Date();return t.getFullYear()+'.'+String(t.getMonth
 $('study').onclick=async()=>{const txt=REP.map(r=>pgnLine(r.line,today())).join('\n'),t=$('pgn');t.value=txt;try{await navigator.clipboard.writeText(txt);$('study').textContent='Kopiert ✓ – jetzt in Lichess einfügen'}catch(e){t.classList.remove('hide');t.focus();t.select();$('study').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('study').textContent='Lichess-Studie kopieren (4 Kapitel)',3000)};
 $('show').onclick=()=>{const t=$('pgn'),h=t.classList.toggle('hide');$('show').textContent=h?'PGN anzeigen':'PGN ausblenden'};
 $('copy').onclick=async()=>{const t=$('pgn');t.value=pgn();try{await navigator.clipboard.writeText(t.value);$('copy').textContent='Kopiert ✓'}catch(e){t.classList.remove('hide');t.focus();t.select();$('copy').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('copy').textContent='PGN kopieren',2200)};
-
 /* ================= Meine Partie: Import, Analyse, Fehler üben, Claude-Chat ================= */
 const GV={loaded:false,id:'',headers:{},san:[],uci:[],fens:[],i:0,my:ls.get('ot-my','w'),an:[],cls:[],sub:'review',drill:null,busy:false,engineName:'',chat:[]};
 const LOG=[];function log(kind,text){const d=new Date();LOG.push({t:d.toTimeString().slice(0,8),kind,text});if(LOG.length>200)LOG.shift();if(!$('zlogsheet').classList.contains('hide'))renderLog()}
@@ -2854,13 +3015,13 @@ function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');awai
 const gnav=f=>{if(mode!='game')return false;if(GV.sub!='review'||!GV.loaded)return true;GV.i=Math.max(0,Math.min(GV.san.length,f(GV.i)));gRender();draw();return true};
 $('bp').onclick=()=>navGo(-1);$('bn').onclick=()=>navGo(1);$('bf').onclick=()=>navGo('f');$('bl').onclick=()=>navGo('l');
 $('flip').onclick=()=>{flip=!flip;draw()};
-$('hint').onclick=()=>{if(!myDrill())return;const m=line.uci[ply];hintSq=hintSq==m.slice(0,2)?m.slice(2,4):m.slice(0,2);msg('Tipp: Das blau markierte Feld.');draw()};
+$('hint').onclick=()=>{if(!myDrill())return;openingHints++;if(olActive())OTRAIN.hinted.add(ply);const m=line.uci[ply];hintSq=hintSq==m.slice(0,2)?m.slice(2,4):m.slice(0,2);msg('Tipp: Das blau markierte Feld.');draw()};
 $('restart').onclick=()=>setMode('drill',true);
 $('rnd').onclick=()=>{const r=REP[Math.floor(Math.random()*REP.length)];$('rep').value=REP.indexOf(r);W=r.w;line=r.line;side=r.side;info();setMode('drill',true)};
 $('mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==mode)return;guard(()=>setMode(m,true))});
 $('col').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c==side)return;guard(()=>{side=c;setMode(mode,true)})});
 const curRep=()=>view=='man'?'custom':String(Math.max(0,REP.findIndex(r=>r.line===line)));
-$('rep').onchange=()=>{const v=$('rep').value;$('rep').value=curRep();guard(()=>{$('rep').value=v;if(v=='custom'){setView('man');pickOpen(true);return}ls.set('ot-rep',v);if(view!='auto'){setView('auto');return}const r=REP[+v];W=r.w;line=r.line;side=r.side;info();setMode(mode,true)})};
+$('rep').onchange=()=>{const v=$('rep').value;$('rep').value=curRep();guard(()=>{OTRAIN=null;$('rep').value=v;if(v=='custom'){setView('man');pickOpen(true);return}ls.set('ot-rep',v);if(view!='auto'){setView('auto');return}const r=REP[+v];W=r.w;line=r.line;side=r.side;info();setMode(mode,true)})};
 $('pickedit').onclick=()=>pickOpen(true);
 /* ================= Heldenreise ================= */
 const HJ_IMG=(window.__NC&&window.__NC.img)||'img/hero/';
@@ -2971,7 +3132,17 @@ function hjProg(s){if(s.task.type!='count')return null;const b=HJ.s.base[s.k];re
 function hjTick(){const t=hjToday(),D=HJ.s.day;if(D.d!=t){D.d=t;D.n=0}D.n++;
  if(D.n==HJ_GOAL){const S=HJ.s.streak;if(S.last==t)return;S.n=S.last==hjToday(1)?S.n+1:1;S.last=t;try{hjBest()}catch(e){stErr(e)}HJ.s.xp+=25;setTimeout(()=>hjToast(HJT('goaldone')+' '+HJT(S.n==1?'streak':'streaks',{n:S.n}),25),1200)}}
 function hjStreak(){const S=HJ.s.streak;return S.last==hjToday()||S.last==hjToday(1)?S.n:0}
-function hjCount(k){try{if(k=='end'&&HJ.s.wm&&HJ.s.wm.type=='endg')wmAdd(1,'endgame')}catch(e){stErr(e)}
+function hjCount(k){
+ // Opening missions must match the requested line, side and exercise.
+ if(k==='line'){
+  const active=hjActive(),tk=active&&active.task;
+  if(tk&&tk.m==='line'&&tk.rep!=null){
+   const r=REP[tk.rep],o=olActive();
+   if(line!==r.line||side!==r.side||mode!==(tk.mode||'drill'))return;
+   if(mode==='drill'&&(errs||openingHints||o&&(o.stage!=='recall'||o.count!==ST_LEARNING.ownCount(line,side))))return;
+  }
+ }
+ try{if(k=='end'&&HJ.s.wm&&HJ.s.wm.type=='endg')wmAdd(1,'endgame')}catch(e){stErr(e)}
  HJ.s.cnt[k]=(HJ.s.cnt[k]||0)+1;HJ.s.xp=(HJ.s.xp||0)+(HJ_XP[k]||0);hjTick();hjArm();
  let fin=[];[hjActive(),...(typeof hjSideAll=='function'?hjSideAll():[])].forEach(a=>{if(a&&a.task.type=='count'&&a.task.m==k&&hjProg(a)>=a.task.n&&(!HJ.train||a.k==HJ.train)){hjDone(a,20);fin.push(a)}});
  if(fin.length)hjBackShow(fin.find(a=>a.k==HJ.train)||fin[0]);
@@ -3203,7 +3374,10 @@ function hjBackShow(s){try{zenOff()}catch(e){}if(view=='held')return;let b=$('hj
 function hjBackHide(){const b=$('hjcont');if(b)b.classList.add('hide')}
 function hjGo(g){
  const st=HJ.train&&hjStep(HJ.train),tk=(st&&st.task)||{};
- if(g=='open'&&tk.rep!=null){tvGo('repi:'+tk.rep);setTimeout(()=>{try{setMode(tk.mode||'drill')}catch(e){stErr(e)}},150);return}
+ if(g=='open'&&tk.rep===0&&tk.mode==='learn'){olStart({rep:0,count:3,stage:'see'},true);return}
+ if(g=='open'&&tk.rep!=null){
+  const r=REP[tk.rep];olStart({rep:tk.rep,count:ST_LEARNING.ownCount(r.line,r.side),stage:'recall'},true);return
+ }
  if(g=='endspiel'&&tk.eg){const i=ENDG.findIndex(e=>e.id==tk.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}}
  if(g=='open'){ls.set('ot-lsub','open');goTab('lernen');return}
  if(g=='mist'){tvGo('mist:hang');return}
@@ -3220,7 +3394,6 @@ function hjBoardHTML(){
   return`<li class="${r.me?'me':''}${HJ.det===i?' open':''}" data-hjrow="${i}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>${cpNcAv(r,i)}<span class="hjrn"><b>${esc(r.name)}</b><small>${esc(r.title||HJT('appr2'))} ${r.ngp?' · ✦'+(r.ngp+1):''}${st?' · 🔥'+st:''}</small></span><span class="hjrx">${r.elo||'–'} ${HJT('elo')}${r.stars?`<small>★ ${r.stars}</small>`:''}</span></div>`+
    (HJ.det===i?`<div class="hjdet"><p><b>${esc(HJT('now'))}:</b> ${esc(where)}</p><p>${esc(HJT('stats',{t:c.tac||0,o:c.own||0,e:c.end||0,l:c.line||0}))}</p><p><b>${esc(HJT('last'))}:</b> ${esc(hjAgo(r.last))}${r.dayn!=null?` · ${esc(HJT('goalx',{n:Math.min(r.dayn,HJ_GOAL),g:HJ_GOAL}))}`:''}</p></div>`:'')+'</li>'}).join('')+'</ol>';
 }
-
 /* ---------- Porträts und Freischaltung über die Reise ---------- */
 const HJ_PORT=['held','gustav','erna','theo','fridolin','irina','lotte','ben','mira','kai','vera','turm'];
 const HJ_GATE={erna:'dorf2',ben:'dorf4',theo:'bru2',mira:'bru2',kai:'fes2',fridolin:'gew2',vera:'hoe2',irina:'weg2',turm:'weg2'};
@@ -3245,8 +3418,7 @@ async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
- Object.entries(sl).forEach(([k,e])=>{const m=lm[k];if(!m||(e.n||0)>(m.n||0)||((e.n||0)==(m.n||0)&&(e.due||0)>(m.due||0))){lm[k]=e;chg=true}});
- Object.keys(lm).forEach(k=>{const e=sl[k];if(!e||(lm[k].n||0)>(e.n||0))up=true});
+ for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');
  const R=egRes(),sr=j.endg||{};let ch2=false,up2=false;
  Object.entries(sr).forEach(([k,e])=>{if(!R[k]||(R[k].help&&!e.help)){R[k]=e;ch2=true}});
@@ -3299,7 +3471,6 @@ function hjTrainSay(m){try{const k=HJ.train;if(!k)return'';const s=hjStep(k);if(
 /* Für die KI-Fragen an den Trainer */
 function hjAiCtx(){try{const s=hjDuelCtx()||(HJ.train&&hjStep(HJ.train));if(!s)return'';const c=HCH.find(x=>x.id==s.ch);
  return `\n--- Heldenreise ---\nDer Spieler ist auf der Heldenreise: Kapitel „${c.t}“, Szene „${s.t}“${hjBossOf(s)?`, Gegner ${hjBossOf(s)}`:''}. Ort: ${HJ_PLACE[s.ch][0]}. Du bist in dieser Geschichte sein Mentor. Beziehe dich in einem kurzen Halbsatz auf die Geschichte, bleib aber sachlich beim Schach.`}catch(e){return''}}
-
 /* ================= Weekly Mission, Errungenschaften, Gegner-Steckbrief ================= */
 const WM_T={
  hang:{ico:'🛡️',col:['#d9a85b','#7a5230'],de:['Figurenretter','Rette {n}-mal eine angegriffene Figur.','Letzte Woche hast du {c}-mal eine Figur hängen lassen.','Typisch um {e}: Figuren bleiben ungedeckt stehen.'],en:['Piece Saver','Save an attacked piece {n} times.','Last week you left a piece hanging {c} times.','Typical around {e}: pieces are left undefended.']},
@@ -4158,12 +4329,11 @@ function stgResetAsk(){const de=HJ_DE();
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
   const n=hjDef();n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
-  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-lm','{}');ls.set('ot-endg','{}');
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
 {const st=document.createElement('style');st.textContent=`#zreset{color:#b3402e}.rstyes{background:#b3402e!important;border-color:#b3402e!important}`;document.head.appendChild(st)}
-
 /* ================= Heute: persönlicher Einstieg =================
    Begrüßung, der eigene Trainer mit einer Empfehlung und ein kleiner Tagesplan (höchstens drei Übungen).
    Der Plan wird einmal am Tag festgelegt (ls ot-today) und hakt sich selbst ab, sobald die Zähler steigen. */
@@ -4186,52 +4356,66 @@ function tdGreet(){const h=new Date().getHours();return h<5?stT(['Gute Nacht','G
 function tdCnt(){const c=(HJ.s&&HJ.s.cnt)||{};return{line:c.line||0,tac:(c.tac||0)+(c.own||0),end:c.end||0,games:(HJ.s&&HJ.s.eloN)||0}}
 /* Schwächste Fähigkeit aus dem Leistungsprofil (nur mit genug Daten) */
 function tdWeak(){try{if(!TV.data)return null;const sk=TV.sk||tvSkills();let w=null;TVK.forEach(k=>{const s=sk[k];if(s&&s.v!=null&&s.n>=3&&(!w||s.v<w.v))w={k,v:s.v,l:s.l}});return w&&w.v<6.5?w:null}catch(e){return null}}
-/* Alle möglichen Übungen für heute, wichtigste zuerst */
+/* Daily tasks are concrete snapshots. Rendering never changes their target. */
+function tdEvents(){try{return JSON.parse(ls.get('ot-training-events','null'))||{seq:0,items:[]}}catch(e){return{seq:0,items:[]}}}
+function tdEvent(kind,payload){const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 function tdCands(){
- const st=stgCur(),out=[],add=o=>{if(!out.some(x=>x.id==o.id))out.push(o)};
+ const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=coach().id;
  let R=null;try{R=spLoad()}catch(e){}
- if(R){const c=allOpp().find(x=>x.id==R.c);add({id:'resume',ic:'play',t:stT(['Partie fortsetzen','Resume your game']),s:c?stT(['gegen {n}','against {n}']).replace('{n}',c.n):'',min:5,
-  f:c?stT(['Deine Partie gegen {n} wartet noch auf dich.','Your game against {n} is still waiting for you.']).replace('{n}',c.n):'',go:()=>goTab('spielen')})}
- if(st<6&&((HJ.s&&HJ.s.eloN)||0)<5)add({id:'game',ic:'game',t:stT(['Eine Partie spielen','Play a game']),s:stT(['gegen einen Gegner deiner Stärke','against an opponent at your level']),min:10,
-  f:((HJ.s&&HJ.s.eloN)||0)?stT(['Spiel eine Partie – danach gibt es etwas Neues für dich.','Play a game – afterwards there’s something new for you.']):stT(['Spiel heute deine erste Partie – danach schauen wir sie uns gemeinsam an.','Play your first game today – afterwards we’ll look at it together.']),
-  go:()=>goTab('spielen')});
- const due=(()=>{try{return srsCount()}catch(e){return 0}})();
+ if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
+ const o=olSpec();if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
  const weak=tdWeak();
- const rep=due?{id:'rep',ic:'rep',t:stT(['Eröffnungen wiederholen','Review openings']),s:(due==1?stT(['1 Variante fällig','1 line due']):stT(['{n} Varianten fällig','{n} lines due']).replace('{n}',due)),min:Math.min(8,2*due),
-  f:due==1?stT(['Eine Eröffnung ist heute zur Wiederholung fällig.','One opening is due for review today.']):stT(['{n} Eröffnungen sind heute zur Wiederholung fällig.','{n} openings are due for review today.']).replace('{n}',due),
-  go:()=>{ls.set('ot-lsub','open');ls.set('ot-openmode','auto');goTab('lernen')}}:null;
- const tac=st>=2?(()=>{let th='';try{const p=tvTacPlan(null,weak&&weak.k=='safe'?'safe':'tac');th=tvTheme(p.theme)}catch(e){}return{id:'tac',ic:'tac',t:stT(['Taktik trainieren','Train tactics']),s:th?stT(['Thema: {t}','Theme: {t}']).replace('{t}',th):stT(['5 Aufgaben','5 puzzles']),min:5,
-  go:()=>{ls.set('ot-lsub','taktik');goTab('lernen')}}})():null;
- const end=st>=4?{id:'end',ic:'end',t:stT(['Endspiel üben','Practise an endgame']),s:stT(['eine Lektion','one lesson']),min:5,go:()=>{ls.set('ot-lsub','endspiel');goTab('lernen')}}:null;
- /* Die Schwäche bestimmt, was nach vorne rückt */
- const wf=weak?stT(['Gerade hakt es noch bei „{s}“. Daran arbeiten wir heute.','Right now “{s}” is still holding you back. That’s what we work on today.']).replace('{s}',weak.l):'';
- if(weak){const m={open:rep,end,tac,safe:tac,mid:tac}[weak.k];if(m)add(Object.assign({},m,{f:wf,weak:1}))}
- if(rep)add(rep);
- const a=(()=>{try{return hjActive()}catch(e){return null}})();
- if(a){const c=HCH.find(x=>x.id==a.ch),i=HCH.indexOf(c)+1;add({id:'reise',ic:'map',k:a.k,t:stT(['Reise: {t}','Journey: {t}']).replace('{t}',HL(a,'t')),s:`${HJT('chapter')} ${i} · ${HL(c,'t')}`,min:5,
-  f:stT(['Auf deiner Reise wartet „{t}“.','“{t}” is waiting on your journey.']).replace('{t}',HL(a,'t')),go:()=>goTab('held')})}
- try{(typeof hjSideOpen=='function'?hjSideOpen():[]).filter(c=>c.nar&&!narHave(c)).slice(0,1).forEach(c=>add({id:'nar',ic:'cal',k:c.id,t:HL(c,'t'),s:stT(['Gustavs Narrenkalender','Gustav’s Fool’s Calendar']),min:5,
-  f:stT(['Heute ist ein besonderer Tag: {t}.','Today is a special day: {t}.']).replace('{t}',HL(c,'t')),go:()=>goTab('held')}))}catch(e){stErr(e)}
- if(tac)add(tac);if(end)add(end);
- add({id:'game',ic:'game',t:stT(['Eine Partie spielen','Play a game']),s:stT(['gegen einen Gegner deiner Stärke','against an opponent at your level']),min:10,f:stT(['Eine gute Partie ist das beste Training.','A good game is the best training.']),go:()=>goTab('spielen')});
- return out}
-/* Tagesplan: einmal am Tag festlegen, Erledigtes über die Zähler erkennen */
+ if(st>=2){let theme='hangingPiece';try{theme=tvTacPlan(null,weak&&weak.k==='safe'?'safe':'tac').theme}catch(e){}
+  const target=(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles;
+  add({id:'tac',ic:'tac',action:'tac',theme,target,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
+ if(st>=4){const Rg=egRes(),e=ENDG.find(x=>!Rg[x.id])||ENDG[0];if(e)add({id:'end',ic:'end',action:'end',eg:e.id,t:olT('Endspiel üben','Practise an endgame'),s:e.t,min:5,f:olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')})}
+ // The journey is supplementary to the daily learning lesson, never a competing mandatory opening curriculum.
+ const a=hjActive();if(a)add({id:'reise',ic:'map',action:'reise',step:a.k,t:olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t')),s:olT('Ein Schritt in deiner Geschichte','One step in your story'),min:5,f:olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')});
+ add({id:'game',ic:'game',action:'game',t:olT('Eine Partie spielen','Play a game'),s:olT('Gelerntes anwenden','Apply what you learned'),min:10,f:olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')});
+ try{(typeof hjSideOpen==='function'?hjSideOpen():[]).filter(c=>c.nar&&!narHave(c)).slice(0,1).forEach(c=>add({id:'nar',ic:'cal',action:'nar',nar:c.id,t:HL(c,'t'),s:olT('Gustavs Narrenkalender','Gustav’s Fool’s Calendar'),min:5}))}catch(e){stErr(e)}
+ return out;
+}
+function tdGo(t){
+ if(t.action==='opening'){olStart(t.lesson);return}
+ if(t.action==='tac'){HJ.train=null;hjBackHide();TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+t.theme);return}
+ if(t.action==='end'){HJ.train=null;hjBackHide();const i=ENDG.findIndex(e=>e.id===t.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}tvGo('end');return}
+ if(t.action==='reise'){const a=hjStep(t.step);if(a)HJ.open=a.ch;goTab('held');return}
+ if(t.action==='nar'){HJ.open=t.nar;goTab('held');return}
+ goTab('spielen');
+}
+function tdText(t){
+ const x=Object.assign({},t);
+ if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
+ if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
+ if(t.action==='tac'&&t.solved)x.s+=' · '+olT('Gelöst: {n} von {m}','Solved: {n} of {m}').replace('{n}',Math.min(t.solved,t.target)).replace('{m}',t.target);
+ if(t.action==='end'){x.t=olT('Endspiel üben','Practise an endgame');const e=ENDG.find(e=>e.id===t.eg);x.s=e?trRaw(e.t):'';x.f=olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')}
+ if(t.action==='game'){x.t=olT('Eine Partie spielen','Play a game');x.s=olT('Gelerntes anwenden','Apply what you learned');x.f=olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')}
+ if(t.action==='resume'){x.t=olT('Partie fortsetzen','Resume your game');x.f=olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')}
+ if(t.action==='reise'){const a=hjStep(t.step);if(a)x.t=olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t'));x.s=olT('Ein Schritt in deiner Geschichte','One step in your story');x.f=olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')}
+ if(t.action==='nar'){const n=HNAR.find(n=>n.id===t.nar);if(n)x.t=HL(n,'t');x.s=olT('Gustavs Narrenkalender','Gustav’s Fool’s Calendar')}
+ return x;
+}
 function tdPlan(){
- const d=hjToday();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
- const C=tdCands();
- if(!P||P.d!=d||!Array.isArray(P.ids)){P={d,ids:C.slice(0,3).map(x=>x.id),base:tdCnt(),step:(()=>{try{const a=hjActive();return a?a.k:''}catch(e){return''}})(),nar:''};ls.set('ot-today',JSON.stringify(P))}
- const now=tdCnt();
- const done=id=>{switch(id){
-  case'resume':return!C.some(x=>x.id=='resume');
-  case'game':return now.games>P.base.games;
-  case'rep':return now.line-P.base.line>=3||!C.some(x=>x.id=='rep');
-  case'tac':return now.tac-P.base.tac>=5;
-  case'end':return now.end>P.base.end;
-  case'reise':return!!(P.step&&HJ.s.done[P.step]);
-  case'nar':return!C.some(x=>x.id=='nar');
-  default:return false}};
- const tasks=P.ids.map(id=>{const c=C.find(x=>x.id==id)||{id,ic:id=='resume'?'play':id,t:'',s:'',min:0,go:()=>{}};return Object.assign({},c,{done:done(id)})}).filter(t=>t.t||t.done);
- return{P,tasks,C}}
+ const d=hjToday(),co=coach().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
+ if(!P||P.v!==2||P.d!==d||P.coach!==co||!Array.isArray(P.tasks)){
+  const C=tdCands();P={v:2,d,coach:co,tasks:C.slice(0,3),base:tdCnt(),seq:E.seq,started:Date.now()};
+ }
+ const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
+ for(const t of P.tasks){if(t.done)continue;switch(t.action){
+  case'opening':t.done=ST_LEARNING.completed(t.lesson,E.items,P.seq,lmGet()[t.lesson.name],P.started);break;
+  case'tac':{
+   const solved=new Set(events.filter(e=>e.kind==='tac'&&!e.own&&e.themes.includes(t.theme)).map(e=>e.puzzle||e.seq));
+   t.solved=Math.max(t.solved||0,solved.size);t.done=t.solved>=t.target;break;
+  }
+  case'end':t.done=events.some(e=>e.kind==='end'&&e.id===t.eg);break;
+  case'game':case'resume':t.done=now.games>P.base.games;break;
+  case'reise':t.done=!!HJ.s.done[t.step];break;
+  case'nar':t.done=!!(HJ.s.nar&&HJ.s.nar[t.nar]);break;
+ }}
+ ls.set('ot-today',JSON.stringify(P));
+ return{P,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
+}
+
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
 function tdRender(){
  const el=$('today');if(!el||!HJ.s)return;
@@ -4265,13 +4449,14 @@ ${a?`<button type="button" class="tdreise" id="tdreise" style="background-image:
  const r=$('tdreise');if(r)r.onclick=()=>goTab('held');
 }
 async function tdOpen(){
- tdRender();
+ const el=$('today');if(el&&!el.childElementCount)el.textContent=olT('Dein Lernfortschritt wird geladen …','Loading your learning progress …');
  try{const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){stErr(e)}})();
-  await Promise.all([hjSync(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
+  await Promise.all([hjSync(),stPull(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
  if(view=='heute')tdRender()}
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
