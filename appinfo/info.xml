@@ -32,11 +32,14 @@
 - **Play**: characters with different strength, style and sayings – or build bots from real players (with the optional engine)
 - **Friends**: correspondence chess against other users of your Nextcloud, with notifications; paste the game link into Talk and it shows up as a card with the board
 - **Hero's journey**: a story in eight chapters – the coaches are your mentors, the bots your opponents; training, duels, stars, levels and a family leaderboard
+- **Gustav's fool's calendar**: 12 quirky days a year (Rubber Duck Day, Thick Sweater Day, World Chess Day, Talk Like a Pirate Day …) as mini chapters with guest characters, funny duel conditions and a sticker album – each sheet is open for one week
+- **Trophies**: achievements, weekly-mission crests and the fool's calendar in one place
+- **Gentle start**: new players are introduced to one feature at a time by the characters of the story; experienced players unlock everything at once
 - **Optional AI coach**: chat about your games using the AI provider of your Nextcloud (Assistant); suggested moves are checked by Stockfish
 
 **Background analysis** of your games: install Stockfish on the server (`apt install stockfish`) or use the Schachtrainer Engine; otherwise games are analysed in the browser. Use system cron for real background work.
 
-**Languages:** German and English, plus Spanish, French, Portuguese, Chinese and Russian for the main screens. All texts live in one translation table; admins can improve translations in the settings and suggest them to the project.
+**Languages:** fully translated into 11 languages – English, German, French, Spanish, Portuguese, Russian, Dutch, Italian, Polish, Chinese (Simplified) and Japanese, including the story. Admins can improve translations in the settings and suggest them to the project.
 
 **External services:** your browser contacts Lichess (lichess.org) and Chess.com (api.chess.com) only when you import games or show your public ratings.
 

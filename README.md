@@ -1,7 +1,7 @@
 # Schachtrainer
 
 Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
-*A chess training center for Nextcloud – with a personal coach. German and English, more languages in progress.*
+*A chess training center for Nextcloud – with a personal coach and a story. Available in 11 languages.*
 
 ![Trainer](screenshots/1-trainer.png)
 
@@ -18,6 +18,11 @@ Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
   Den Partie-Link in Talk einfügen – dort erscheint die Partie als Karte mit Brett.
 * **Heldenreise:** eine Geschichte in acht Kapiteln – die Trainer als Mentoren, die Bots als Gegner, mit Training, Duellen, Sternen und Stufen.
   Alle in deiner Nextcloud sehen die Reise der anderen in einer gemeinsamen Rangliste „Die Helden der Cloud“.
+* **Gustavs Narrenkalender:** 12 kuriose Tage im Jahr (Quietscheentchen, Dicker Pulli, Weltschachtag, Piraten-Tag …)
+  als Mini-Kapitel mit Gastfiguren, witzigen Duell-Bedingungen und Sticker-Album. Jedes Blatt ist eine Woche lang offen.
+* **Trophäen:** Errungenschaften, Wappen aus den Weekly Missions und der Narrenkalender gesammelt unter „Trainer“.
+* **Sanfter Einstieg:** Neue Spieler werden Schritt für Schritt herangeführt – jede neue Funktion stellt eine Figur der
+  Geschichte vor. Erfahrene schalten mit „Ich kenne Schach schon“ (oder einem Rating ab 1400) sofort alles frei.
 * **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
 
 | | |
@@ -36,13 +41,18 @@ Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
 4. Unter *Verwaltung → Schachtrainer*: Auswertung, Rechenzeit, Engine, KI-Trainer und Übersetzungen einstellen.
 
 ## Sprachen / Übersetzen
-Alle Texte stehen in **einer Tabelle**: [`l10n/texts.csv`](l10n/texts.csv) – eine Zeile je Text, eine Spalte je Sprache
-(Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Chinesisch, Russisch). Eine neue Sprache = eine neue Spalte.
-Admins können Übersetzungen unter *Verwaltung → Schachtrainer → Übersetzungen* direkt verbessern und per Knopf hier
-vorschlagen. Etappe 1 (Menüs, Trainer) ist übersetzt; Lernen, Üben und Spielen folgen.
+Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch,
+Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Geschichte, Eröffnungs-Erklärungen
+und Trainer-Sprüchen. Figurenkürzel folgen der jeweiligen Landesnotation; der KI-Trainer antwortet in der Sprache der Oberfläche.
 
-*All texts live in one table, [`l10n/texts.csv`](l10n/texts.csv) – one row per text, one column per language.
-Improvements are welcome as issues or pull requests.*
+Die Texte stehen in zwei Tabellen: [`l10n/texts.csv`](l10n/texts.csv) (kurze Oberflächentexte) und
+[`l10n/ui.csv`](l10n/ui.csv) (alle übrigen Texte, Quelltext Deutsch) – eine Zeile je Text, eine Spalte je Sprache.
+Eine neue Sprache = eine neue Spalte. Admins können Übersetzungen unter *Verwaltung → Schachtrainer → Übersetzungen*
+direkt verbessern und per Knopf hier vorschlagen. Die Übersetzungen wurden mit KI-Hilfe erstellt – Korrekturen von
+Muttersprachlern sind sehr willkommen.
+
+*Fully translated into 11 languages. All texts live in [`l10n/texts.csv`](l10n/texts.csv) and [`l10n/ui.csv`](l10n/ui.csv) –
+one row per text, one column per language. Corrections by native speakers are very welcome as issues or pull requests.*
 
 ## Warum es den Schachtrainer gibt
 Ich nutze Nextcloud seit Jahren als Zentrum meines digitalen Alltags – selbst gehostet, frei und ohne Konzern dazwischen.
