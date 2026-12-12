@@ -416,6 +416,7 @@ body .vnav .zarr,body #znav .zarr{height:34px;flex-basis:38px;width:38px;font-si
 body .seg button{padding:6px 10px}body .oswap{height:34px;flex-basis:34px}
 /* ===== Couture: Flächen statt Linien, eine Akzentfarbe, klare Schriftstufen ===== */
 body .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.gl-h .ic,.hjtoast .ic,.stglist .ic,.cptag .ic,small .ic,td .ic,.ced-h b .ic,.cpach i .ic,.hhstreak .ic{width:1.15em;height:1.15em;vertical-align:-.2em}
 body .btn,body .zbtns button,body .tsl button,body .tsnav button,body .vnav .zarr,body #znav .zarr,body .oswap,body .gl-prep,body .zplainbtns .btn{border:0;background:var(--surf2);color:var(--ink)}
 body .btn.pri,body .zbtns button.pri{background:var(--acc);color:var(--acc-ink)}
 body .btn.on,body .zbtns button.on{background:color-mix(in srgb,var(--acc) 22%,var(--surf2));color:var(--ink)}
@@ -569,7 +570,7 @@ body.nozenb .ztopb{display:none}
 .hjimg{position:relative;overflow:hidden;border-radius:var(--r-m);display:grid;place-items:center;flex:0 0 auto}
 .hjimg.sm{width:72px;height:72px}.hjimg.big{width:100%;aspect-ratio:3/2;border-radius:var(--r-l);margin:8px 0 10px}
 .hjmt{position:absolute;inset:auto 0 0 0;width:100%;height:45%}
-.hjico{position:relative;font-size:var(--fs-2xl);filter:drop-shadow(0 2px 4px #0004)}.hjimg.big .hjico{font-size:64px}
+.hjico{position:relative;font-size:var(--fs-2xl);filter:drop-shadow(0 2px 4px #0004)}.hjimg.big .hjico{font-size:64px}.hjico .ic{width:1em;height:1em;color:#fff}
 .hjimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.hjimg.pic img{opacity:1}.hjimg.pic .hjico,.hjimg.pic .hjmt{display:none}
 .hjst{color:#d4a017;letter-spacing:1px;margin-left:4px}.hjst i{font-style:normal;color:var(--line)}
 .hjback{margin-top:4px}.hjact{margin:4px 0 0;color:var(--mute);font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em}
@@ -610,7 +611,7 @@ body.nozenb .ztopb{display:none}
 .tvtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
 .wmt{display:block;text-align:left;font:inherit;color:var(--ink);border:0;background:var(--surf,var(--card));border-radius:var(--r-l);padding:14px}.wmt.done{box-shadow:inset 0 0 0 1.5px #d4a017}.wma{cursor:pointer}
 .wmh{display:flex;gap:12px;align-items:center}.wmh>div:last-child{display:flex;flex-direction:column;min-width:0}.wmh small{color:var(--mute);font-size:var(--fs-xs)}.wmh b{font-size:var(--fs-l)}.wmc{color:var(--mute);font-size:var(--fs-xs)}
-.crest{width:64px;height:74px;flex:none;filter:drop-shadow(0 3px 6px #0004)}.crest.sm{width:44px;height:51px}.crest.off{opacity:.45}.crow{display:flex}.crow .crest+.crest{margin-left:-18px}
+.crest{width:64px;height:74px;flex:none;filter:drop-shadow(0 3px 6px #0004)}.medal{width:68px;height:68px;flex:none;filter:drop-shadow(0 3px 6px #0004)}.medal.sm{width:44px;height:44px}.medal.off{opacity:.5}.crest.sm{width:44px;height:51px}.crest.off{opacity:.45}.crow{display:flex}.crow .crest+.crest{margin-left:-18px}
 .hjmod{width:min(720px,100%)}.hjmod .chips{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}.hjmod .chip{white-space:nowrap}.hjmod .ced-b{overflow-x:hidden}.ced-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
 .ach-h{margin:14px 0 8px;font-size:var(--fs-s);color:var(--mute);font-weight:600}.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px}.ach{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}.ach b{font-size:var(--fs-xs);line-height:1.2}.ach small{font-size:var(--fs-xs);color:var(--mute);line-height:1.2}.ach.off b{color:var(--mute)}
 .ophead{display:flex;gap:14px;align-items:center}.ophead p{margin:4px 0;font-size:var(--fs-s)}.ophead small{color:var(--mute)}.opav{flex:none;width:72px;height:72px;border-radius:var(--r-l);display:grid;place-items:center;font-size:var(--fs-3xl);background:var(--surf2)}
@@ -621,7 +622,7 @@ body.nozenb .ztopb{display:none}
 .sorank{list-style:none;margin:10px 0 4px;padding:0}.sorank li{display:flex;gap:8px;align-items:center;font-size:var(--fs-s);padding:3px 0}.sorank li b{flex:1;font-weight:600}.sorank li small{color:var(--mute)}.sorank li.me b{color:var(--acc)}
 .hjmod .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.hjmod label{display:block;margin:10px 0 4px;font-size:var(--fs-s);color:var(--mute)}.hjmod input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
 .hjside{box-shadow:inset 0 0 0 1.5px #9cc3e3}.opg .btn{flex:none}
-.lockd{opacity:.6;cursor:default}.lockd [data-av]{filter:grayscale(1);position:relative}.lockd [data-av]::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:var(--fs-xl);color:#fff;background:#0007;border-radius:inherit;text-shadow:0 1px 3px #000}
+.lockd{opacity:.6;cursor:default}.lockd [data-av]{filter:grayscale(1);position:relative}.lockd [data-av]::after{content:"";position:absolute;inset:28%;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 1px 2px #000a)}
 .hjfig{margin:10px 0 0}.hjfig summary{cursor:pointer;color:var(--mute);font-size:var(--fs-s);padding:4px 0}
 .hjscn{margin:4px 0 12px;border-radius:var(--r-l);overflow:hidden;aspect-ratio:3/2;background:var(--surf2,var(--line))}.hjscn img{width:100%;height:100%;object-fit:cover;display:block}
 .hjbtns{display:flex;flex-direction:column;align-items:stretch;gap:6px}.hjbtns small{color:var(--mute);font-size:var(--fs-xs)}
@@ -913,7 +914,7 @@ piece.fading {
 
 <div class="head" id="head">
  <div class="top"><h1 class="brand"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 20h9M9 20c0-4 1-6 3-8-2 0-4-1-4-3l3-5c3 0 6 3 6 8v8"/><circle cx="13" cy="8" r=".6" fill="currentColor"/></svg><span>Schachtrainer</span></h1>
-  <nav class="seg" id="sw" aria-label="Navigation"><button data-v="heute"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="tab.today">Heute</span></button><button data-v="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg><span data-i18n="tab.train">Trainieren</span></button><button data-v="spielen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M9.5 9.5 9 13h6l-.5-3.5M8 13h8l1 5H7zM6 21h12"/></svg><span data-i18n="tab.play">Spielen</span></button><button data-v="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="tab.hero">Reise</span></button><button data-v="trainer" id="swtr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab.profile">Profil</span></button></nav><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen">⚙️</button><button type="button" class="zenb ztopb" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <nav class="seg" id="sw" aria-label="Navigation"><button data-v="heute"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="tab.today">Heute</span></button><button data-v="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg><span data-i18n="tab.train">Trainieren</span></button><button data-v="spielen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M9.5 9.5 9 13h6l-.5-3.5M8 13h8l1 5H7zM6 21h12"/></svg><span data-i18n="tab.play">Spielen</span></button><button data-v="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="tab.hero">Reise</span></button><button data-v="trainer" id="swtr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab.profile">Profil</span></button></nav><button class="zbtn gearb" id="zmenub" aria-label="Einstellungen" title="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="zenb ztopb" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <div class="zmenu hide" id="zmenu"><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
@@ -927,7 +928,7 @@ piece.fading {
   <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
-  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide">🧩 Teilen</button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
+  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
    <div id="gchat" class="hide">
@@ -994,7 +995,7 @@ piece.fading {
   <div class="legend hide" id="glegend"><span><i style="background:#c0392b"></i>dein Zug</span><span><i style="background:#2f7d4f"></i>besser</span></div>
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
-  <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide">🧩 Teilen</button><button class="pri" id="prepb">Spielen ab hier</button></div>
+  <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
@@ -3068,7 +3069,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=b5e7cc7a58',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=e318e95610',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -3114,6 +3115,73 @@ $('rep').innerHTML=`<optgroup label="Mein Repertoire">`+REP.map((r,i)=>`<option 
 let BOOT=true,W=0,line=REP[0].line,ply=0,flip=false,mode='learn',side='w',sel=null,errs=0,hintSq=null,errSq=null,busy=false,openG={},view='auto';
 let game=null,book=true,thinking=false,pendingPromo=null,popOn=ls.get('ot-pop','1')!='0',popShown=false,worker=null,reqId=0;
 
+/* ================= Icons: eine Linien-Icon-Familie für die ganze Oberfläche =================
+   24er-Raster, 2 px Strich, runde Enden. icon('lock') liefert ein <svg>, icx('🔒') übersetzt ein
+   früheres Emoji in das passende Icon (unbekannte Zeichen bleiben, wie sie sind). */
+const ICN={
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.2.1 1.6 1.4 2.7 2.5 2.7z"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',
+ medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 10.2 6 3h4l2 4 2-4h4l-2.5 7.2M12 12.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/>',
+ shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>',
+ puzzle:'<path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ sparkle:'<path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM19 15c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/>',
+ bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+ book:'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',
+ sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>',
+ swords:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5 18 15M14 4l1-1h3v3l-1 1M5 19l3-3M3 21l2-2"/>',
+ castle:'<path d="M6 21V8h2V5h2v3h4V5h2v3h2v13zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ sunrise:'<path d="M12 3v4M4.2 10.2l1.4 1.4M2 18h20M18.4 11.6l1.4-1.4M6 18a6 6 0 0 1 12 0M7 22h10"/>',
+ snow:'<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+ warn:'<path d="M12 3 2 21h20zM12 10v5M12 18h.01"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ sprout:'<path d="M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+ handshake:'<path d="m11 17 2 2a1 1 0 0 0 3-3M14 14l2.5 2.5a1 1 0 0 0 3-3l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1 1 0 0 1-3-3l2.8-2.8a3 3 0 0 1 3.5-.6l.5.3a2 2 0 0 0 1.5.2L21 4M3 4h8M3 13l6.5 6.5a1 1 0 0 0 3-3"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/>',
+ mask:'<path d="M4 5h16v6a8 8 0 0 1-16 0zM9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9 9 0 0 1 12 5c5 0 9 5 10 7a13 13 0 0 1-3 3.9M6.6 6.6C4.3 8 2.8 10.2 2 12c1 2 5 7 10 7a9 9 0 0 0 4-.9"/>',
+ mountain:'<path d="m3 20 6-11 4 6 2-3 6 8z"/>',
+ undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ excl:'<path d="M12 4v11M12 19.5h.01"/>',excl2:'<path d="M9 4v11M9 19.5h.01M15 4v11M15 19.5h.01"/>',
+ crown:'<path d="m3 7 4 4 5-6 5 6 4-4-2 12H5zM5 21h14"/>',
+ home:'<path d="M3 11 12 3l9 8M5 9v12h14V9M10 21v-6h4v6"/>',
+ bridge:'<path d="M2 18h20M4 18v-6M20 18v-6M2 12h20M8 12V9M16 12V9M2 8c4 0 6-3 10-3s6 3 10 3"/>',
+ candle:'<path d="M9 21h6M10 21V10h4v11M12 10V7.5M12 7.5c-1-1-1-2.5 0-4 1 1.5 1 3 0 4z"/>',
+ pin:'<path d="M12 17v5M9 3h6l-1 7 4 3v2H6v-2l4-3z"/>',
+ fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 13v8M16 3c-2 2-2 6 0 8v10"/>',
+ burst:'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5"/>',
+ hook:'<path d="M15 3v11a4 4 0 1 1-8 0v-2M15 3h4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ pawn:'<circle cx="12" cy="7" r="3"/><path d="M10 10 9 17h6l-1-7M7 21h10l-1-4H8z"/>',
+ knight:'<path d="M7 21h11M8 21c0-4 1-6 4-8-3 0-5-1-5-3l4-6c3 0 7 3 7 9v8"/>',
+ bishop:'<path d="M7 21h10M9 21l1-5h4l1 5M12 3a3.5 4.5 0 0 0-3.5 4.5c0 3 2 5 3.5 8.5 1.5-3.5 3.5-5.5 3.5-8.5A3.5 4.5 0 0 0 12 3zM12 6.5v3"/>',
+ rook:'<path d="M6 21h12M7 21l1-3h8l1 3M8 18l1-8h6l1 8M7 10V5h2v2h2V5h2v2h2V5h2v5z"/>',
+ queen:'<path d="M6 21h12M7 21l1-3h8l1 3M8 18 5 8l4 3 3-6 3 6 4-3-3 10"/>',
+ king:'<path d="M6 21h12M7 21l1-3h8l1 3M8 18 6 9h12l-2 9M12 3v5M10 5h4"/>'};
+const EMO={'🔒':'lock','⚙️':'gear','⚙':'gear','🔥':'flame','☄️':'flame','🏆':'trophy','🏅':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🛡️':'shield','🛡':'shield','🧩':'puzzle','🎯':'target','🔍':'search','📊':'chart',
+ '📥':'download','👤':'user','✉️':'mail','✉':'mail','⭐':'star','🌟':'star','💫':'star','★':'star','✨':'sparkle','✦':'sparkle','⚡':'bolt','📚':'book','📖':'book','⚔️':'swords','🗡️':'sword','🏯':'castle','🏰':'castle',
+ '📅':'cal','🗺️':'map','🧭':'compass','🌅':'sunrise','❄️':'snow','⚠️':'warn','⚠':'warn','🌱':'sprout','🤝':'handshake','🏃':'route','🎭':'mask','🙈':'eyeoff','🪨':'mountain','↩️':'undo','❗':'excl','‼️':'excl2',
+ '👸':'crown','👑':'crown','🏡':'home','🌉':'bridge','🕯️':'candle','📌':'pin','🍴':'fork','💥':'burst','🎣':'hook','🐎':'knight','♟️':'pawn','♟':'pawn','♞':'knight','♝':'bishop','♜':'rook','♛':'queen','♚':'king',
+ '👵':'user','🌐':'globe','🗑':'trash','✓':'check','✕':'x'};
+function icon(n,cls){const p=ICN[n];return p?`<svg class="ic${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`:''}
+/* Emoji → Icon; Zeichen ohne Gegenstück bleiben Text */
+function icx(e,cls){const k=String(e||'').trim(),n=EMO[k]||EMO[k.replace(/️/g,'')];return n?icon(n,cls):esc(k)}
+/* Führendes Emoji eines Textes abtrennen (z. B. „🔒 Kommt in Kapitel 2“) */
+function icLead(t){const m=/^(\S{1,3})\s+([\s\S]*)$/.exec(String(t||''));if(m&&(EMO[m[1]]||EMO[m[1].replace(/️/g,'')]))return{ic:icx(m[1]),t:m[2]};return{ic:'',t:String(t||'')}}
+/* Icon-Pfade in ein fremdes SVG setzen (Wappen, Abzeichen): Mitte cx/cy, Größe s */
+function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${k})" fill="none" stroke="${col||'#fff'}" stroke-width="${(2/k*1.4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${p}</g>`}
 /* ---------- Mini-Brett ---------- */
 function miniBoard(fen,flip,last){
  const B=parse((fen||'8/8/8/8/8/8/8/8').split(' ')[0]);let h='';
@@ -3982,7 +4050,7 @@ async function tacNext(){
  setTimeout(()=>{if(mode!='tactic')return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
- return`<span class="tdh">${mc?`<span class="tdc mis">📖 ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
+ return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
 function tacCard(){
  const p=TC.p;$('otitle').textContent=TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=TC.own&&TC.own.list?`${TC.own.i}/${TC.own.list.length}`:p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
@@ -4265,7 +4333,7 @@ function oppRow(c,ctx,curId){
  if(hjLocked(c.id))return `<div class="chr orow lockd"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}<small>${esc(hjLockTx(c.id))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',st=FAVS.has(c.id),res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,8);
  return `<div class="chr orow${c.id==curId?' on':''}${busy?' busy':''}" data-c="${c.id}" role="button" tabindex="0"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}`+
-  (busy?`<small>${c.status=='error'?'⚠️ '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" style="margin-top:6px">Neu bauen</button></small>`:`<div class="bprog"><i style="width:${c.progress||0}%"></i></div>`}`
+  (busy?`<small>${c.status=='error'?icon('warn')+' '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" style="margin-top:6px">Neu bauen</button></small>`:`<div class="bprog"><i style="width:${c.progress||0}%"></i></div>`}`
   :`<small>${esc(c.sub||c.d||'')}</small><small class="cfav">Mag: ${esc((c.fav&&c.fav.length?c.fav:[...(c.ow||[]),...(c.ob||[])]).slice(0,4).join(', ')||'–')}</small>`)+
   (res.length?`<span class="rres" title="Deine analysierten Partien gegen ${esc(c.n)}">${res.map(chkDot).join('')}</span>`:'')+
   `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">✎</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">🗑</button>`:''}</span></div>`;
@@ -4323,11 +4391,11 @@ function gPick2(el,ctx){if(!el)return;el.classList.add('gpick2');const de=LANG==
   return`<button class="g2r${c.id==cur?' on':''}${lk?' lockd':''}" data-g2="${esc(c.id)}"${lk?' disabled':''}><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="g2t"><b>${esc(c.n)}</b><small>${lk?'🔒 '+esc(hjLockTx(c.id)):(c.elo?'≈ '+c.elo:'')+(won?' · ✓':'')}</small></span></button>`};
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON())),
   S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid);
- el.innerHTML=`<div class="g2col"><p class="gl-h">🗺️ ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">✨ ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
+ el.innerHTML=`<div class="g2col"><p class="gl-h">🗺️ ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
  el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();const id=b.dataset.g2;if(ctx=='spiel'){try{ls.set('ot-spsave','')}catch(e){stErr(e)}SP.c=id;ls.set('ot-char',id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})}});}
 function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
 function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=>x.status!='ready');
- $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?'⚠️ '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
+ $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
 
 
@@ -5983,7 +6051,7 @@ function hjEnd(){
 function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
  if(typeof b!='string'){b=HJ.eloT&&Date.now()-HJ.eloT.ts<5000?HJ.eloT.s:'';HJ.eloT=null}
  if(!el.classList.contains('on'))HJ.tq=[];HJ.tq=(HJ.tq||[]).filter(x=>x.t!=t);HJ.tq.push({t,b});if(HJ.tq.length>3)HJ.tq.shift();
- el.innerHTML=`<span>${HJ.tq.map(x=>`${esc(x.t)}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
+ el.innerHTML=`<span>${HJ.tq.map(x=>`${(()=>{const L=icLead(x.t);return L.ic+(L.ic?' ':'')+esc(L.t)})()}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
  const off=()=>{el.classList.remove('on');HJ.tq=[];clearTimeout(el.t)};
  el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{off();try{zenOff()}catch(e){stErr(e)}goTab('held')};
  const x=$('hjtx');x.onclick=e=>{e.stopPropagation();off()};x.addEventListener('pointerup',e=>{e.stopPropagation();off()});el.onclick=e=>{if(!e.target.closest('#hjtgo'))off()};if(!HJ.tdoc){HJ.tdoc=1;document.addEventListener('pointerdown',e=>{const t=$('hjtoast');if(t&&t.classList.contains('on')&&!t.contains(e.target)){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}},true)}
@@ -6093,7 +6161,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  const D=HJ.s.day,dn=D.d==hjToday()?D.n:0,sn=hjStreak();
  const chN=HCH.length,chD=HCH.filter(hjChDone).length,chC=Math.min(chN,(a?Math.max(0,HCH.findIndex(c=>c.id==a.ch)):chN-1)+1),prog=chN?chD/chN:0,best=HJ.s.eloBest||EL,de0=HJ_DE();
  const ring=`<svg class="hhring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" class="hhrb"/><circle cx="36" cy="36" r="33" class="hhrf" stroke-dasharray="${(prog*207.3).toFixed(1)} 207.3" transform="rotate(-90 36 36)"/></svg>`;
- let h=`<div class="hhcard"><div class="hhtop"><span class="hhav">${ring}<span class="hjav"${hjAv('held')}>${esc(ini)}</span></span><div class="hhname"><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small></div>${sn?`<span class="hhstreak" title="${de0?'Tagesziel-Serie':'Daily goal streak'}">🔥 ${sn}<small>${de0?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}</small></span>`:''}</div>
+ let h=`<div class="hhcard"><div class="hhtop"><span class="hhav">${ring}<span class="hjav"${hjAv('held')}>${esc(ini)}</span></span><div class="hhname"><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small></div>${sn?`<span class="hhstreak" title="${de0?'Tagesziel-Serie':'Daily goal streak'}">${icon('flame')} ${sn}<small>${de0?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}</small></span>`:''}</div>
  <div class="hhmid"><div class="hhelo"><b>${EL}</b> <span>${HJT('elo')}</span><small class="${lastE&&lastE.d<0?'neg':lastE?'pos':''}">${lastE?(lastE.d<0?'↘ ':'↗ ')+hjEloD(lastE.d)+' '+(de0?'letzte Partie':'last game'):HJT('elostart')}</small></div>${eh.length>=3?hjSpark2(eh,best):`<div class="hhnochart">${de0?'Die Kurve erscheint nach 3 Partien.':'The trend appears after 3 games.'}</div>`}</div>
  <div class="hhfoot"><div><span>${de0?'Kapitel':'Chapter'} ${chC} ${de0?'von':'of'} ${chN}</span><i class="hhbar"><i style="width:${Math.round(prog*100)}%"></i></i></div><div><span>${HJT('goal')} ${Math.min(dn,HJ_GOAL)}/${HJ_GOAL}${dn>=HJ_GOAL?' ✓':''}</span><span class="hhdots">${[...Array(HJ_GOAL)].map((x,k)=>`<i class="${k<dn?'on':''}"></i>`).join('')}</span></div></div></div>`;
  const rv=hjRevs()[0],de=HJ_DE();
@@ -6101,7 +6169,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  else h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
  let L='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
-  L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
+  L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:icon('lock'),open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
  L+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)L+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
  let R='';
@@ -6110,10 +6178,10 @@ function hjRender(){try{hjBackHide()}catch(e){}
  if(HJ.s.ngp)R+=`<div class="hjch hjspec hjinfo"><span class="hjimg sm" style="background:linear-gradient(160deg,#c9a25a,#5b4220)"><span class="hjico">♾️</span></span><span class="hjcht"><small>${de?'Neues Spiel +':'New Game +'}</small><b>${HJT('ngptag',{n:HJ.s.ngp+1})}</b><small>${de?'Gegner sind stärker':'opponents are stronger'}</small></span></div>`;
  R+=`<button class="hjch hjspec" id="hjfigb"><span class="hjimg sm" style="background:linear-gradient(160deg,#9c8fc4,#3e3366)"><img alt="" data-src="${HJ_IMG}figuren.jpg"><span class="hjico">👥</span></span><span class="hjcht"><small>${de?'Galerie':'Gallery'}</small><b>${esc(HJT('figs'))}</b><small>${de?'ansehen →':'view →'}</small></span></button>`;
  if(!(typeof HSIDE!='undefined'&&hjSideOpen().length)&&!rv)R+=`<p class="hint">${de?'Hier erscheinen Saison-Kapitel (Winter: Dezember bis Februar) und Revanchen deiner Gegner.':'Seasonal chapters and rematches appear here.'}</p>`;
- h+=`<div class="hjcols"><div class="hjcol"><p class="gl-h">📖 ${de?'Story':'Story'}</p>${L}</div><div class="hjcol"><p class="gl-h">✨ ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
+ h+=`<div class="hjcols"><div class="hjcol"><p class="gl-h">${icon('book')} ${de?'Story':'Story'}</p>${L}</div><div class="hjcol"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
  h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
  if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label><label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${de?'Meine Charakterseite für andere zeigen':'Show my character page to others'}</label>`;
- h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">📜 ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
+ h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">${icon('book')} ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
  el.innerHTML=h;hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
  el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
@@ -6128,7 +6196,7 @@ function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
  const a=c.side?hjSideActive(c):hjActive();let h=`<button class="btn hjback" id="hjback">${esc(HJT('back'))}</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${c.side?esc(hjSideLbl(c)):HJT('chapter')+' '+(HCH.indexOf(c)+1)}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>`;
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
-  if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(HL(s,'t'))}</b></div>`;return}
+  if(!done&&!cur){h+=`<div class="hjsc lock"><b>${icon('lock')} ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
   if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=HL(s,'story').map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
    if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`;
@@ -6407,9 +6475,18 @@ function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
  CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id],w=o?(o.w||0):0;A.push({id:'opp_'+c.id,cat:'opp',av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,info:(de?`Gewinne eine Partie gegen ${c.n} (≈ ${c.elo}). Jeder weitere Sieg zählt mit.`:`Win a game against ${c.n} (≈ ${c.elo}). Every further win counts.`),d:'≈ '+c.elo,ok:w>0,n:typeof w=='number'?w:(w?1:0),col:['#b8a27a','#4f3d22']})});
  return A}
 function hjAchCheck(){const seen=HJ.s.acSeen=HJ.s.acSeen||{},de=HJ_DE();let first=!Object.keys(seen).length;
- hjAch().forEach(a=>{const was=seen[a.id]||0;if(a.n>was){if(!first)hjToast((de?'Errungenschaft: ':'Achievement: ')+a.t+(a.n>1?' ×'+a.n:''),'🏅');seen[a.id]=a.n}});hjSave()}
+ hjAch().forEach(a=>{const was=seen[a.id]||0;if(a.n>was){if(!first)hjToast('🏅 '+(de?'Errungenschaft: ':'Achievement: ')+a.t+(a.n>1?' ×'+a.n:''),'');seen[a.id]=a.n}});hjSave()}
 function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:['#8a8a8a','#3a3a3a'];
- return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="#fff" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ok?o.ico:'🔒'}</text></svg>`}
+ return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="#fff" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}${(()=>{const n=o.ok?(EMO[o.ico]||EMO[String(o.ico).replace(/\ufe0f/g,'')]):'lock',y=o.wk?54:56;return n?icIn(n,50,y,40):`<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ico}</text>`})()}</svg>`}
+/* Abzeichen für Errungenschaften: Medaille mit Stufenring (Bronze ab 1, Silber ab 3, Gold ab 10), Bereichsfarbe und Linien-Icon */
+function hjBadge(a,small){const g='b'+Math.random().toString(36).slice(2,8),n=a.n||0,ok=n>0,c=ok?a.col:['#9a9a9a','#4a4a4a'];
+ const ring=!ok?['#c9c9c9','#8e8e8e']:n>=10?['#f6dc7a','#b8860b']:n>=3?['#eef1f4','#9aa3ad']:['#e7b28a','#9a5a2e'];
+ const ic=ok?(EMO[a.ico]||EMO[String(a.ico||'').replace(/️/g,'')]):'lock';
+ const inner=a.av&&ok&&HJ_PORT.includes(a.av)?`<clipPath id="${g}c"><circle cx="50" cy="50" r="33"/></clipPath><image href="${HJ_IMG}p-${a.av}.jpg" x="17" y="17" width="66" height="66" clip-path="url(#${g}c)" preserveAspectRatio="xMidYMid slice"/>`
+  :ic?icIn(ic,50,50,38):`<text x="50" y="62" text-anchor="middle" font-size="32" font-family="system-ui">${esc(String(a.ico||''))}</text>`;
+ return`<svg viewBox="0 0 100 100" class="medal${ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ring[0]}"/><stop offset="1" stop-color="${ring[1]}"/></linearGradient><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+<circle cx="50" cy="50" r="47" fill="url(#${g}r)"/><circle cx="50" cy="50" r="40" fill="url(#${g})"/><circle cx="50" cy="50" r="36" fill="none" stroke="#ffffff38" stroke-width="1.5"/>${inner}
+${n>1?`<g><circle cx="80" cy="80" r="15" fill="${ring[1]}" stroke="#fff" stroke-width="3"/><text x="80" y="85.5" text-anchor="middle" font-size="${n>99?11:15}" font-weight="700" fill="#fff" font-family="system-ui">${n>99?'99+':n}</text></g>`:''}</svg>`}
 /* ---------- Kacheln auf der Trainerseite ---------- */
 function wmWeekStreak(){const B=(HJ.s.badges||[]).map(b=>b.wk);let n=0,d=Date.now()-7*HJ_DAY;for(let k=0;k<60;k++){const wk=wmKey(d);if(B.includes(wk)){n++;d-=7*HJ_DAY}else break}if(HJ.s.wm&&HJ.s.wm.done&&B.includes(HJ.s.wm.wk))n++;return n}
 function wmMisHTML(M){const de=HJ_DE();if(!M)return`<p class="hint">${de?'Die Mission entsteht aus deinen analysierten Partien – lade die Trainerseite, sobald sie ausgewertet sind.':'The mission is built from your analysed games.'}</p>`;
@@ -6422,15 +6499,15 @@ function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsu
  let h=`<p class="gl-h tvmh">${de?'Aufgaben':'Tasks'}</p>`;
  const Dg=HJ.s.day||{},dn=Dg.d==hjToday()?Dg.n:0,sn=hjStreak(),ws=wmWeekStreak();
  let m='';
- m+=wmMini('tvm-goal',hjCrest({ico:'🔥',col:['#e0874a','#7a3410'],ok:sn>0||dn>0},true),HJT('goal'),`${Math.min(dn,HJ_GOAL)} / ${HJ_GOAL}`,sn?`🔥 ${sn} ${de?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}`:(de?'heute starten':'start today'),Math.round(Math.min(dn,HJ_GOAL)/HJ_GOAL*100));
+ m+=wmMini('tvm-goal',hjCrest({ico:'🔥',col:['#e0874a','#7a3410'],ok:sn>0||dn>0},true),HJT('goal'),`${Math.min(dn,HJ_GOAL)} / ${HJ_GOAL}`,sn?`${icon('flame')} ${sn} ${de?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}`:(de?'heute starten':'start today'),Math.round(Math.min(dn,HJ_GOAL)/HJ_GOAL*100));
  if(M){const T=WM_T[M.type]||WM_T.play;m+=wmMini('tvm-mis',hjCrest({ico:T.ico,col:T.col,ok:true,wk:M.wk},true),`Mission · ${de?'KW':'W'} ${+M.wk.split('-W')[1]}`,esc(wmL(M.type,0)),`${M.p} / ${M.target}${ws?` · 🛡️ ${ws}`:''}`,Math.round(M.p/M.target*100))}
  else m+=wmMini('tvm-mis',hjCrest({ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),'Weekly Mission','–',de?'entsteht bald':'coming soon');
  const D=SO.daily,I=SO.inbox;
- if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`🔥 ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
+ if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`${icon('flame')} ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
  if(I){const open=(I.in||[]).filter(x=>x.res==null).length;m+=wmMini('tvm-in',hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true),de?'Löse meine Stellung':'Solve my position',open?`${open} ${de?'neu':'new'}`:(de?'Freunde':'Friends'),de?'öffnen →':'open →')}
  el.innerHTML=h+`<div class="tvmini">${m}</div>`;try{tvCompact()}catch(e){stErr(e)}
  const g=$('tvm-goal');if(g)g.onclick=()=>{const best=Math.max(HJ.s.bestStreak||0,sn);hjModal('tvmw',esc(HJT('goal')),`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span></div>
-  <table class="tvmtab"><tr><td>🔥 ${de?"Tagesziel-Serie":"Daily goal streak"}</td><td>${sn} ${de?'Tage':'days'}</td></tr><tr><td>🏆 ${de?'Beste Serie':'Best streak'}</td><td>${best} ${de?'Tage':'days'}</td></tr><tr><td>🧩 ${de?'Tagesrätsel-Serie':'Daily puzzle streak'}</td><td>${(SO.daily&&SO.daily.streak)||0} ${de?'Tage':'days'}</td></tr><tr><td>🛡️ ${de?'Missionen in Folge':'Missions in a row'}</td><td>${ws} ${de?'Wochen':'weeks'}</td></tr></table>
+  <table class="tvmtab"><tr><td>${icon('flame')} ${de?"Tagesziel-Serie":"Daily goal streak"}</td><td>${sn} ${de?'Tage':'days'}</td></tr><tr><td>${icon('trophy')} ${de?'Beste Serie':'Best streak'}</td><td>${best} ${de?'Tage':'days'}</td></tr><tr><td>${icon('puzzle')} ${de?'Tagesrätsel-Serie':'Daily puzzle streak'}</td><td>${(SO.daily&&SO.daily.streak)||0} ${de?'Tage':'days'}</td></tr><tr><td>${icon('shield')} ${de?'Missionen in Folge':'Missions in a row'}</td><td>${ws} ${de?'Wochen':'weeks'}</td></tr></table>
   <p class="hint">${de?`Jeden Tag ${HJ_GOAL} Dinge erledigen – Aufgaben, Partien, Eröffnungen oder Endspiele. Wer einen Tag auslässt, beginnt die Serie von vorn.`:`Do ${HJ_GOAL} things every day – puzzles, games, openings or endgames.`}</p>`)};
  const mi=$('tvm-mis');if(mi)mi.onclick=()=>hjModal('tvmw','Weekly Mission',wmMisHTML(M));
  const dy=$('tvm-day');if(dy)dy.onclick=()=>{const w=hjModal('tvmw',de?'Tagesrätsel':'Daily puzzle',soTilesHTML().split('<button class="wmt wma" id="soinbox"')[0]);try{soBind()}catch(e){stErr(e)};w.querySelectorAll('.cobtns .btn').forEach(b=>b.addEventListener('click',()=>{w.classList.add('hide');document.body.classList.remove('modal-on')}))};
@@ -6443,11 +6520,11 @@ function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
  let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
  b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk,lbl:x.lbl})}<b>${esc(wmL(x.type,0))}</b><small>${esc(x.lbl||x.wk.replace('-W',' · '+(de?'KW ':'W')))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
  const tot=A.reduce((x,a)=>x+(a.n||0),0);b=`<p class="hint">${de?`${A.filter(a=>a.ok).length} von ${A.length} freigeschaltet · insgesamt ${tot}-mal erreicht. Tippe auf eine Errungenschaft für die Erklärung.`:`${A.filter(a=>a.ok).length} of ${A.length} unlocked · ${tot} times in total. Tap one for details.`}</p>`+b;
- const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<button class="ach${a.ok?'':' off'}" data-ach="${esc(a.id)}"><span class="achc">${hjCrest(a)}${a.n>1?`<i class="achn">×${a.n}</i>`:''}</span><b>${esc(a.t)}</b>${a.step>1?`<span class="achp"><i style="width:${Math.round((a.p||0)*100)}%"></i></span>`:''}<small>${esc(a.d||'')}</small></button>`).join('')}</div>`:'';
+ const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<button class="ach${a.ok?'':' off'}" data-ach="${esc(a.id)}"><span class="achc">${hjBadge(a)}</span><b>${esc(a.t)}</b>${a.step>1?`<span class="achp"><i style="width:${Math.round((a.p||0)*100)}%"></i></span>`:''}<small>${esc(a.d||'')}</small></button>`).join('')}</div>`:'';
  ['open','mid','end','tac','safe','game','social','story','opp'].forEach(k=>{b+=grp(HJ_CAT[k][de?0:1],A.filter(a=>a.cat==k))});
  const w=hjModal('achw',de?'Errungenschaften':'Achievements',b);
  w.querySelectorAll('[data-ach]').forEach(el=>el.onclick=()=>{const a=A.find(x=>x.id==el.dataset.ach);if(!a)return;const box=w.querySelector('.achdet')||document.createElement('div');box.className='achdet';
-  box.innerHTML=`<div class="achdh"><span class="achc">${hjCrest(a)}${a.n>1?`<i class="achn">×${a.n}</i>`:''}</span><div><b>${esc(a.t)}</b><small>${a.n?(de?`${a.n}-mal erreicht`:`earned ${a.n}×`):(de?'noch nicht erreicht':'not yet earned')}${a.step>1?` · ${de?'Stufe alle':'level every'} ${a.step}`:''}</small></div><button class="btn" data-cl="1" aria-label="close">✕</button></div><p>${esc(a.info||a.d||'')}</p>${a.step>1?`<div class="achp big"><i style="width:${Math.round((a.p||0)*100)}%"></i></div><small>${esc(a.d)}</small>`:''}`;
+  box.innerHTML=`<div class="achdh"><span class="achc">${hjBadge(a)}</span><div><b>${esc(a.t)}</b><small>${a.n?(de?`${a.n}-mal erreicht`:`earned ${a.n}×`):(de?'noch nicht erreicht':'not yet earned')}${a.step>1?` · ${de?'Stufe alle':'level every'} ${a.step}`:''}</small></div><button class="btn" data-cl="1" aria-label="close">✕</button></div><p>${esc(a.info||a.d||'')}</p>${a.step>1?`<div class="achp big"><i style="width:${Math.round((a.p||0)*100)}%"></i></div><small>${esc(a.d)}</small>`:''}`;
   const bd=w.querySelector('.ced-b');bd.insertBefore(box,bd.firstChild);box.querySelector('[data-cl]').onclick=()=>box.remove();bd.scrollTo({top:0,behavior:'smooth'})});
  }
 
@@ -6496,7 +6573,7 @@ async function soDone(ok){const p=TC.p;if(!p||p.sent||p.review)return;p.sent=1;
  if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){stErr(e)}soLoad()}}
 function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
  if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
-  h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?'🔥 '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
+  h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?icon('flame')+' '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
    (top.length?`<ol class="sorank">${top.map((r,i)=>`<li class="${r.me?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><small>${r.ok?soFmt(r.ms)+(r.help?' *':''):'✗'}</small></li>`).join('')}</ol>`:'')+
    `<div class="cobtns">${me?`<button class="btn pri" id="soreview">${de?'Nochmal ansehen':'Review again'}</button>`:`<button class="btn pri" id="sodaily">${de?'Jetzt lösen':'Solve now'}</button>`}${(D.board||[]).length>3?`<button class="btn" id="soboard">${de?'Ganze Rangliste':'Full leaderboard'}</button>`:''}</div></div>`}
  if(I){const open=(I.in||[]).filter(x=>x.res==null).length;
@@ -6504,7 +6581,7 @@ function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
  return h}
 function soBind(){const a=$('sodaily');if(a)a.onclick=soDaily;const rv=$('soreview');if(rv)rv.onclick=soReview;const b=$('soboard');if(b)b.onclick=soBoard;const c=$('soinbox');if(c)c.onclick=soInbox}
 function soBoard(){const de=HJ_DE(),L=(SO.daily&&SO.daily.board)||[];
- hjModal('sow',de?'Tagesrätsel – Rangliste':'Daily puzzle – leaderboard',`<ol class="hjrank">${L.map((r,i)=>`<li class="${r.me?'me':''}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${r.streak?'🔥 '+r.streak:''}</small></span><span class="hjrx">${r.ok?soFmt(r.ms):'✗'}${r.help?`<small>${de?'mit Hilfe':'with help'}</small>`:''}</span></div></li>`).join('')}</ol><p class="hint">${de?'Gewertet wird der erste Versuch des Tages. Schneller ist besser, ohne Hilfe vor mit Hilfe.':'Only the first attempt counts. Faster is better; without help ranks above with help.'}</p>`)}
+ hjModal('sow',de?'Tagesrätsel – Rangliste':'Daily puzzle – leaderboard',`<ol class="hjrank">${L.map((r,i)=>`<li class="${r.me?'me':''}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${r.streak?icon('flame')+' '+r.streak:''}</small></span><span class="hjrx">${r.ok?soFmt(r.ms):'✗'}${r.help?`<small>${de?'mit Hilfe':'with help'}</small>`:''}</span></div></li>`).join('')}</ol><p class="hint">${de?'Gewertet wird der erste Versuch des Tages. Schneller ist besser, ohne Hilfe vor mit Hilfe.':'Only the first attempt counts. Faster is better; without help ranks above with help.'}</p>`)}
 function soInbox(){const de=HJ_DE(),I=SO.inbox||{in:[],sent:[]},d=ts=>new Date(ts*1000).toLocaleDateString(de?'de-DE':'en-GB');
  let b=`<h4 class="ach-h">${de?'Für dich':'For you'}</h4>`;
  b+=(I.in||[]).length?(I.in||[]).map(x=>`<div class="opg"><b>${x.res==null?'🧩':x.res?'✓':'✗'}</b><span>${esc(x.fromName)}${x.note?` – „${esc(x.note)}“`:''}</span><small>${d(x.ts)}</small>${x.res==null?`<button class="btn pri" data-sop="${x.id}">${de?'Lösen':'Solve'}</button>`:''}</div>`).join(''):`<p class="hint">${de?'Noch keine Rätsel für dich.':'No puzzles for you yet.'}</p>`;
@@ -6522,7 +6599,7 @@ async function soShareOpen(){const de=HJ_DE();
  const fen=GV.fens[Z.i],base=GV.fens[Z.i-1],g=new Chess(base);let pre=null;
  for(const m of g.moves({verbose:true})){g.move(m);if(g.fen().split(' ')[0]==fen.split(' ')[0]){pre=m.from+m.to+(m.promotion||'')}g.undo();if(pre)break}
  if(!pre){msg('?');return}
- const w=hjModal('sow',de?'🧩 Stellung als Rätsel schicken':'🧩 Send position as a puzzle',`<p class="hint">${de?'Stockfish sucht die Lösung …':'Stockfish is looking for the solution …'}</p>`);
+ const w=hjModal('sow',icon('puzzle')+' '+(de?'Stellung als Rätsel schicken':'Send position as a puzzle'),`<p class="hint">${de?'Stockfish sucht die Lösung …':'Stockfish is looking for the solution …'}</p>`);
  const e=await evalPos(fen,1500);const pv=(e.pv||[]).filter(Boolean);let n=1;if(e.mate&&e.mate>0&&e.mate<=3)n=Math.min(pv.length,2*e.mate-1);
  const sol=pv.slice(0,Math.max(1,n));if(!sol.length){w.querySelector('.ced-b').innerHTML=`<p class="hint">${de?'Hier gibt es keinen Zug zu finden.':'Nothing to find here.'}</p>`;return}
  const sg=new Chess(fen);const sans=sol.map(u=>{const m=sg.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});return m?de2(m.san):u});
@@ -6694,10 +6771,10 @@ function narCondOk(c){try{const h=game.history({verbose:true}),my=h.filter(m=>m.
 /* Kalender-Karte für die Spezial-Spalte und das Sticker-Album */
 function narCard(){const now=new Date(),open=HNAR.filter(narOpen),nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0],have=HNAR.filter(narHave).length;
  const sub=open.length?`<small><span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span>: ${esc(HL(open[0],'t'))}</small>`:nx?`<small><span>${esc(stT(['Nächstes Blatt','Next sheet']))}</span>: ${esc(narFmt(nx.d))}</small>`:'';
- return`<button class="hjch hjspec narcard${open.length?' narnow':''}" id="narb"><span class="hjimg sm narpad"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="hjcht"><small>📅 ${have} / ${HNAR.length} Sticker</small><b>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</b>${sub}</span></button>`}
+ return`<button class="hjch hjspec narcard${open.length?' narnow':''}" id="narb"><span class="hjimg sm narpad"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="hjcht"><small>${icon('cal')} ${have} / ${HNAR.length} Sticker</small><b>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</b>${sub}</span></button>`}
 function narAlbum(){const tiles=HNAR.map(c=>{const op=narOpen(c),hv=narHave(c),d=narStart(c)||narNext(c);
   return`<button class="nart${hv?' have':''}${op?' open':''}" data-narch="${c.id}"${op||hv?'':' disabled'}><span class="narico" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}${c.big?'<i>★</i>':''}</span><b>${esc(HL(c,'t'))}</b><small>${esc(narFmt(d))}</small><small class="narst">${hv?'✓ '+esc(stT(['gesammelt','collected'])):op?esc(stT(['jetzt offen','open now'])):'🔒'}</small></button>`}).join('');
- const w=hjModal('narw','📅 '+esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar'])),`<p class="hint">${esc(stT(['Jeden Monat reißt Gustav ein Blatt ab. Jedes Blatt ist eine Woche lang offen – sammle alle 12 Sticker!','Every month Gustav tears off a sheet. Each sheet is open for one week – collect all 12 stickers!']))}</p><div class="nargrid">${tiles}</div>`);
+ const w=hjModal('narw',icon('cal')+' '+esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar'])),`<p class="hint">${esc(stT(['Jeden Monat reißt Gustav ein Blatt ab. Jedes Blatt ist eine Woche lang offen – sammle alle 12 Sticker!','Every month Gustav tears off a sheet. Each sheet is open for one week – collect all 12 stickers!']))}</p><div class="nargrid">${tiles}</div>`);
  w.querySelectorAll('[data-narch]').forEach(b=>b.onclick=()=>{if(b.disabled)return;w.classList.add('hide');document.body.classList.remove('modal-on');HJ.open=b.dataset.narch;HJ.read=null;if(view!='held')goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
 {const st=document.createElement('style');st.textContent=`.narpad{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff!important;color:#2c2c2a;border:2px solid #b3402e;border-top-width:10px}.narday{font-size:var(--fs-xl);font-weight:700;line-height:1}.narmon{font-size:var(--fs-xs);text-transform:uppercase;color:#b3402e}.narnow .narpad{animation:stgpulse 1.6s ease-in-out infinite}.tvmt .narpad.tvmav{border-radius:var(--r-s);border-width:2px;border-top-width:8px;width:40px;height:44px;flex:0 0 40px}.tvmt .narpad .narday{font-size:var(--fs-l)}.tvmt .narpad .narmon{font-size:var(--fs-xs)}.narev.narnow{box-shadow:0 0 0 2px #d8a13a inset}
 .nargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nart{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer;color:inherit}.nart b{font-size:var(--fs-xs);line-height:1.2}.nart small{font-size:var(--fs-xs);color:var(--mute)}.nart[disabled]{cursor:default}.nart:not(.have) .narico{filter:grayscale(1);opacity:.45}.nart.open .narico{filter:none;opacity:1;animation:stgpulse 1.6s ease-in-out infinite}.nart.have{border-color:#d8a13a}.narico{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-2xl)}.narico i{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:var(--fs-s);color:#d8a13a}.nart .narst{font-weight:600}`;document.head.appendChild(st)}
@@ -6806,7 +6883,7 @@ function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min
 /* Taktik-Aufgabe teilen: Ausgangsstellung + komplette Lösung aus der Aufgabe */
 function soShareTac(){const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
  mv.forEach((u,i)=>{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(i>0&&m)sans.push(typeof de2s=='function'?de2s(m.san):m.san)});
- const w=hjModal('sow',de?'🧩 Aufgabe als Rätsel schicken':'🧩 Send puzzle','');soShareDlg(w,TC.p.fen,mv,sans)}
+ const w=hjModal('sow',icon('puzzle')+' '+(de?'Aufgabe als Rätsel schicken':'Send puzzle'),'');soShareDlg(w,TC.p.fen,mv,sans)}
 function de2s(s){try{return de(s)}catch(x){return s}}
 
 /* ================= Zugqualität, Stufen, Signaturzüge, Sterbe-Ebene, Drama-Leiste ================= */
@@ -6933,12 +7010,12 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
  let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];
-  op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(NAR_DAYS-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>📅 <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?'✓ '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
-  tr+=tvMini('tvc-ach',hjCrest({ico:'🏅',col:['#c9a25a','#5b4220'],ok:aok>0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
+  op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(NAR_DAYS-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>${icon('cal')} <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?'✓ '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
+  tr+=tvMini('tvc-ach',hjBadge({ico:'🏅',col:['#c9a25a','#5b4220'],n:aok?1:0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
   tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),de?'Wappen':'Crests',String(B.length),de?'Weekly Missions & Saison':'Weekly missions & season');
   const now=new Date();tr+=`<button class="tvmt" id="tvc-nar"><span class="hjimg sm narpad tvmav"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="tvmtx"><small>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</small><b>${hv} / ${HNAR.length} Sticker</b><small>${op.length?esc(stT(['jetzt offen','open now'])):nx?'<span>'+esc(stT(['Nächstes Blatt','Next sheet']))+'</span>: '+esc(narFmt(nx.d)):''}</small></span></button>`}catch(e){stErr(e)}
  let tro=$('tvtro');if(!tro){tro=document.createElement('div');tro.id='tvtro'}const tt=$('tvtiles');if(tt&&tt.parentNode&&tro.previousElementSibling!==tt)tt.parentNode.insertBefore(tro,tt.nextSibling);else if(!tro.parentNode)tv.appendChild(tro);
- tro.innerHTML=`<p class="gl-h">🏆 <span>${de?'Trophäen':'Trophies'}</span></p><div class="tvmini">${tr}</div>`;
+ tro.innerHTML=`<p class="gl-h">${icon('trophy')} <span>${de?'Trophäen':'Trophies'}</span></p><div class="tvmini">${tr}</div>`;
  /* Verlauf */
  const cards=[...(($('tvprog')||{}).querySelectorAll?$('tvprog').querySelectorAll('.tvpg'):[])];let v='';
  cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
@@ -6980,11 +7057,11 @@ function cpWdl(w,d,l){const t=w+d+l;if(!t)return'';const P=x=>Math.round(x/t*100
 function cpData(key){const de=HJ_DE(),B=(HJ.board&&HJ.board.list)||[];
  if(key=='held'){const S=HJ.s,o=Object.values(S.opp||{}),w=o.reduce((a,x)=>a+(x.w||0),0),d=o.reduce((a,x)=>a+(x.d||0),0),l=o.reduce((a,x)=>a+(x.l||0),0),ri=B.findIndex(r=>r.me),sk=(typeof TV!='undefined')&&TV.sk,tg=[];
   if(sk){const L=Object.keys(CP_SK).filter(k=>sk[k]&&sk[k].v!=null).sort((a,b)=>sk[b].v-sk[a].v);if(L.length){tg.push(['ok',(de?'stark: ':'strong: ')+CP_SK[L[0]][de?0:1]]);if(L.length>1)tg.push(['bad',(de?'übt noch: ':'working on: ')+CP_SK[L[L.length-1]][de?0:1]])}}
-  if(hjStreak())tg.push(['hot','🔥 '+hjStreak()+(de?' Tage Serie':'-day streak')]);
+  if(hjStreak())tg.push(['hot',''+hjStreak()+(de?' Tage Serie':'-day streak')]);
   return{kind:'me',badge:de?'Du':'You',av:`<span class="cpav hjav"${hjAv('held')}>${esc(hjName().trim().slice(0,1).toUpperCase())}</span>`,n:hjName(),sub:(S.title||HJT('appr'))+(S.ngp?' · '+HJT('ngptag',{n:S.ngp+1}):''),q:S.q||'',edit:1,
    elo:S.elo,rank:ri>=0&&B.length>1?[ri+1,B.length]:null,eh:(S.eloH||[]).slice(-20).map(x=>x.r),best:S.eloBest,tot:[w,d,l],tags:tg,ach:cpAchTop(S),acts:[['ach',de?'Alle Errungenschaften':'All achievements']]}}
  if(key.startsWith('nc:')){const r=B[+key.slice(3)];if(!r)return null;if(r.me)return cpData('held');const P=r.prof,tg=[];
-  if(r.streak)tg.push(['hot','🔥 '+r.streak+(de?' Tage Serie':'-day streak')]);if(r.ch)tg.push(['',(de?'Kapitel ':'Chapter ')+Math.min(r.ch+1,HCH.length)]);
+  if(r.streak)tg.push(['hot',''+r.streak+(de?' Tage Serie':'-day streak')]);if(r.ch)tg.push(['',(de?'Kapitel ':'Chapter ')+Math.min(r.ch+1,HCH.length)]);
   return{kind:'nc',badge:de?'Spieler':'Player',av:`<span class="cpav">${r.uid?`<img alt="" src="${cpBase()}/index.php/avatar/${encodeURIComponent(r.uid)}/128">`:esc(String(r.name).slice(0,1))}</span>`,n:r.name,sub:r.title||HJT('appr2'),q:P?P.q:'',
    elo:r.elo,rank:[+key.slice(3)+1,B.length],eh:P?P.eh:null,best:P?P.best:0,tot:P?P.wdl:null,tags:tg,ach:P?cpAchTop({ac:P.ac,cnt:r.cnt}):null,priv:!P,acts:[]}}
  const co=(typeof COACHES!='undefined')&&COACHES.find(c=>c.id==key);
@@ -7006,8 +7083,8 @@ function cpOpen(key){const D=cpData(key);if(!D)return;const de=HJ_DE();
  if(D.vs){const t=D.vs[0]+D.vs[1]+D.vs[2];st+=`<div class="cpst"><span>${de?'Deine Bilanz (du : '+D.n+')':'Your record (you : '+D.n+')'}</span><b>${t?D.vs[0]+' : '+D.vs[2]:'–'}</b>${t?cpWdl(D.vs[0],D.vs[1],D.vs[2]):`<small>${de?'noch keine Partie':'no game yet'}</small>`}</div>`}
  if(st)h+=`<div class="cpstats">${st}</div>`;
  if(D.priv)h+=`<p class="hint">${de?'Mehr zeigt dieser Spieler nicht – er hat seine Charakterseite nicht freigegeben.':'This player keeps their character page private.'}</p>`;
- if(D.tags&&D.tags.length)h+=blk(de?'Spielstil':'Style',`<div class="cptags">${D.tags.map(([c,t])=>`<span class="cptag ${c}">${esc(t)}</span>`).join('')}</div>`);
- if(D.ach)h+=blk(de?'Top-Errungenschaften':'Top achievements',D.ach.length?`<div class="cpach">${D.ach.map(a=>`<span><i>${a.ico}</i><small>${esc(a.t)}${a.lv>1?' ×'+a.lv:''}</small></span>`).join('')}</div>`:`<small class="hint">${de?'Noch keine.':'None yet.'}</small>`);
+ if(D.tags&&D.tags.length)h+=blk(de?'Spielstil':'Style',`<div class="cptags">${D.tags.map(([c,t])=>`<span class="cptag ${c}">${c=='hot'?icon('flame')+' ':''}${esc(t)}</span>`).join('')}</div>`);
+ if(D.ach)h+=blk(de?'Top-Errungenschaften':'Top achievements',D.ach.length?`<div class="cpach">${D.ach.map(a=>`<span><i>${icx(a.ico)}</i><small>${esc(a.t)}${a.lv>1?' ×'+a.lv:''}</small></span>`).join('')}</div>`:`<small class="hint">${de?'Noch keine.':'None yet.'}</small>`);
  if(D.edit)h+=`<div class="cpedit hide" id="cpedit"><input id="cpq" maxlength="80" placeholder="${de?'Dein Spruch, z. B. „Ich opfere gern.“':'Your motto'}" value="${esc(D.q||'')}"><button class="btn pri" id="cpqs">${de?'Speichern':'Save'}</button></div>`;
  const A=[...(D.edit?[['quote',de?'Spruch ändern':'Edit motto']]:[]),...D.acts];
  if(A.length)h+=`<div class="cpacts">${A.map(([k,t],i)=>`<button class="btn${i==A.length-1&&k!='quote'?' pri':''}" data-cpa="${k}">${esc(t)}</button>`).join('')}</div>`;
@@ -7091,10 +7168,10 @@ function stgWho(id){const c=(typeof COACHES!='undefined'&&COACHES.find(x=>x.id==
 function stgToastOff(){const t=$('hjtoast');if(t){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}}
 function stgShow(i){const st=STG[i];if(!st)return;stgToastOff();const w=stgWho(st.m),de=HJ_DE();
  const body=`<div class="cobub mini hjsay"><span class="coav"${hjAv(st.m)}>${esc(w.e||'')}</span><div class="cotx"><b>${esc(w.n)}</b><p>${esc(stT(st.t))}</p></div></div>
- <ul class="stglist">${st.f.map(f=>`<li><span>${f[0]}</span> ${esc(stT([f[1],f[2]]))}</li>`).join('')}</ul>
+ <ul class="stglist">${st.f.map(f=>`<li><span>${icx(f[0])}</span> ${esc(stT([f[1],f[2]]))}</li>`).join('')}</ul>
  <div class="cobtns"><button class="btn pri" id="stggo">${esc(stT(['Zeig’s mir','Show me']))}</button><button class="btn" id="stglater">${esc(stT(['Später','Later']))}</button></div>
  ${i==1?`<p class="hint stgallp"><button class="btn sm" id="stgall">${esc(stT(['Ich kenne Schach schon – alles freischalten','I already know chess – unlock everything']))}</button></p>`:''}`;
- const m=hjModal('stgw','✨ '+esc(stT(['Neu für dich','New for you'])),body);
+ const m=hjModal('stgw',icon('sparkle')+' '+esc(stT(['Neu für dich','New for you'])),body);
  const close=()=>{m.classList.add('hide');document.body.classList.remove('modal-on');stgT=setTimeout(stgTick,1500)};
  m.querySelector('[data-x]').addEventListener('click',()=>{stgT=setTimeout(stgTick,1500)});
  $('stglater').onclick=close;
@@ -7105,12 +7182,12 @@ window.addEventListener('click',e=>{const nw=e.target.closest&&e.target.closest(
  const st=STG[+el.dataset.stg];if(st)hjToast('🔒 '+stT(st.l),'')},true);
 {let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{stgApply()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
 {const z=$('zstgall');if(z)z.onchange=()=>{stgAllSet(z.checked);hjSave();stgApply()}}
-{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:' 🔒';font-size:.75em}.stgnew{animation:stgpulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px #d8a13a inset;border-radius:var(--r-m)}.stgnew::after{content:' ✨';font-size:.8em}@keyframes stgpulse{0%,100%{background-color:color-mix(in srgb,#d8a13a 10%,transparent)}50%{background-color:color-mix(in srgb,#d8a13a 32%,transparent)}}@media (prefers-reduced-motion:reduce){.stgnew{animation:none;background-color:color-mix(in srgb,#d8a13a 22%,transparent)}}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:var(--r-m);background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:var(--fs-xl)}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:'';display:inline-block;width:.8em;height:.8em;margin-left:4px;vertical-align:-1px;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\") center/contain no-repeat}.stgnew{animation:stgpulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px #d8a13a inset;border-radius:var(--r-m)}.stgnew::after{content:' ✨';font-size:.8em}@keyframes stgpulse{0%,100%{background-color:color-mix(in srgb,#d8a13a 10%,transparent)}50%{background-color:color-mix(in srgb,#d8a13a 32%,transparent)}}@media (prefers-reduced-motion:reduce){.stgnew{animation:none;background-color:color-mix(in srgb,#d8a13a 22%,transparent)}}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:var(--r-m);background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:var(--fs-xl)}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
 try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 
 /* Fortschritt zurücksetzen (⚙️-Menü): Reise, Elo, Erfolge, Serien, Lernfortschritt – gespeicherte Partien bleiben */
 function stgResetAsk(){const de=HJ_DE();
- const m=hjModal('rstw','⚠️ '+esc(stT(['Fortschritt zurücksetzen','Reset progress'])),`<p>${esc(stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']))}</p>
+ const m=hjModal('rstw',icon('warn')+' '+esc(stT(['Fortschritt zurücksetzen','Reset progress'])),`<p>${esc(stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']))}</p>
  <div class="cobtns"><button class="btn" id="rstno">${esc(stT(['Abbrechen','Cancel']))}</button><button class="btn pri rstyes" id="rstyes">${esc(stT(['Zurücksetzen','Reset']))}</button></div>`);
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);

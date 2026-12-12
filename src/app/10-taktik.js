@@ -44,7 +44,7 @@ async function tacNext(){
  setTimeout(()=>{if(mode!='tactic')return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=TC.p&&TC.p.own?T('own.find',{c:T(TC.g.turn()=='w'?'own.white':'own.black')}):`${TC.g.turn()=='w'?'Weiß':'Schwarz'} am Zug – finde den besten Zug.`;if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
- return`<span class="tdh">${mc?`<span class="tdc mis">📖 ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
+ return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
 function tacCard(){
  const p=TC.p;$('otitle').textContent=TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=TC.own&&TC.own.list?`${TC.own.i}/${TC.own.list.length}`:p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';

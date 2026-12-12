@@ -153,7 +153,7 @@ function hjEnd(){
 function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
  if(typeof b!='string'){b=HJ.eloT&&Date.now()-HJ.eloT.ts<5000?HJ.eloT.s:'';HJ.eloT=null}
  if(!el.classList.contains('on'))HJ.tq=[];HJ.tq=(HJ.tq||[]).filter(x=>x.t!=t);HJ.tq.push({t,b});if(HJ.tq.length>3)HJ.tq.shift();
- el.innerHTML=`<span>${HJ.tq.map(x=>`${esc(x.t)}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
+ el.innerHTML=`<span>${HJ.tq.map(x=>`${(()=>{const L=icLead(x.t);return L.ic+(L.ic?' ':'')+esc(L.t)})()}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
  const off=()=>{el.classList.remove('on');HJ.tq=[];clearTimeout(el.t)};
  el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{off();try{zenOff()}catch(e){stErr(e)}goTab('held')};
  const x=$('hjtx');x.onclick=e=>{e.stopPropagation();off()};x.addEventListener('pointerup',e=>{e.stopPropagation();off()});el.onclick=e=>{if(!e.target.closest('#hjtgo'))off()};if(!HJ.tdoc){HJ.tdoc=1;document.addEventListener('pointerdown',e=>{const t=$('hjtoast');if(t&&t.classList.contains('on')&&!t.contains(e.target)){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}},true)}

@@ -78,7 +78,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  const D=HJ.s.day,dn=D.d==hjToday()?D.n:0,sn=hjStreak();
  const chN=HCH.length,chD=HCH.filter(hjChDone).length,chC=Math.min(chN,(a?Math.max(0,HCH.findIndex(c=>c.id==a.ch)):chN-1)+1),prog=chN?chD/chN:0,best=HJ.s.eloBest||EL,de0=HJ_DE();
  const ring=`<svg class="hhring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" class="hhrb"/><circle cx="36" cy="36" r="33" class="hhrf" stroke-dasharray="${(prog*207.3).toFixed(1)} 207.3" transform="rotate(-90 36 36)"/></svg>`;
- let h=`<div class="hhcard"><div class="hhtop"><span class="hhav">${ring}<span class="hjav"${hjAv('held')}>${esc(ini)}</span></span><div class="hhname"><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small></div>${sn?`<span class="hhstreak" title="${de0?'Tagesziel-Serie':'Daily goal streak'}">🔥 ${sn}<small>${de0?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}</small></span>`:''}</div>
+ let h=`<div class="hhcard"><div class="hhtop"><span class="hhav">${ring}<span class="hjav"${hjAv('held')}>${esc(ini)}</span></span><div class="hhname"><b>${esc(hjName())}</b><small>${esc(HJ.s.title||HJT('appr'))}${HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''}</small></div>${sn?`<span class="hhstreak" title="${de0?'Tagesziel-Serie':'Daily goal streak'}">${icon('flame')} ${sn}<small>${de0?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}</small></span>`:''}</div>
  <div class="hhmid"><div class="hhelo"><b>${EL}</b> <span>${HJT('elo')}</span><small class="${lastE&&lastE.d<0?'neg':lastE?'pos':''}">${lastE?(lastE.d<0?'↘ ':'↗ ')+hjEloD(lastE.d)+' '+(de0?'letzte Partie':'last game'):HJT('elostart')}</small></div>${eh.length>=3?hjSpark2(eh,best):`<div class="hhnochart">${de0?'Die Kurve erscheint nach 3 Partien.':'The trend appears after 3 games.'}</div>`}</div>
  <div class="hhfoot"><div><span>${de0?'Kapitel':'Chapter'} ${chC} ${de0?'von':'of'} ${chN}</span><i class="hhbar"><i style="width:${Math.round(prog*100)}%"></i></i></div><div><span>${HJT('goal')} ${Math.min(dn,HJ_GOAL)}/${HJ_GOAL}${dn>=HJ_GOAL?' ✓':''}</span><span class="hhdots">${[...Array(HJ_GOAL)].map((x,k)=>`<i class="${k<dn?'on':''}"></i>`).join('')}</span></div></div></div>`;
  const rv=hjRevs()[0],de=HJ_DE();
@@ -86,7 +86,7 @@ function hjRender(){try{hjBackHide()}catch(e){}
  else h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
  let L='<div class="hjmap">';
  HCH.forEach((c,i)=>{const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&s.task.need!='play').length;
-  L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:'🔒',open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
+  L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:icon('lock'),open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
  L+='</div>';
  const sk=HCH.find(hjCanSkip);if(sk)L+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
  let R='';
@@ -95,10 +95,10 @@ function hjRender(){try{hjBackHide()}catch(e){}
  if(HJ.s.ngp)R+=`<div class="hjch hjspec hjinfo"><span class="hjimg sm" style="background:linear-gradient(160deg,#c9a25a,#5b4220)"><span class="hjico">♾️</span></span><span class="hjcht"><small>${de?'Neues Spiel +':'New Game +'}</small><b>${HJT('ngptag',{n:HJ.s.ngp+1})}</b><small>${de?'Gegner sind stärker':'opponents are stronger'}</small></span></div>`;
  R+=`<button class="hjch hjspec" id="hjfigb"><span class="hjimg sm" style="background:linear-gradient(160deg,#9c8fc4,#3e3366)"><img alt="" data-src="${HJ_IMG}figuren.jpg"><span class="hjico">👥</span></span><span class="hjcht"><small>${de?'Galerie':'Gallery'}</small><b>${esc(HJT('figs'))}</b><small>${de?'ansehen →':'view →'}</small></span></button>`;
  if(!(typeof HSIDE!='undefined'&&hjSideOpen().length)&&!rv)R+=`<p class="hint">${de?'Hier erscheinen Saison-Kapitel (Winter: Dezember bis Februar) und Revanchen deiner Gegner.':'Seasonal chapters and rematches appear here.'}</p>`;
- h+=`<div class="hjcols"><div class="hjcol"><p class="gl-h">📖 ${de?'Story':'Story'}</p>${L}</div><div class="hjcol"><p class="gl-h">✨ ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
+ h+=`<div class="hjcols"><div class="hjcol"><p class="gl-h">${icon('book')} ${de?'Story':'Story'}</p>${L}</div><div class="hjcol"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
  h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
  if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label><label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${de?'Meine Charakterseite für andere zeigen':'Show my character page to others'}</label>`;
- h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">📜 ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
+ h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">${icon('book')} ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
  el.innerHTML=h;hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
  el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
@@ -113,7 +113,7 @@ function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
  const a=c.side?hjSideActive(c):hjActive();let h=`<button class="btn hjback" id="hjback">${esc(HJT('back'))}</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${c.side?esc(hjSideLbl(c)):HJT('chapter')+' '+(HCH.indexOf(c)+1)}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>`;
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
-  if(!done&&!cur){h+=`<div class="hjsc lock"><b>🔒 ${esc(HL(s,'t'))}</b></div>`;return}
+  if(!done&&!cur){h+=`<div class="hjsc lock"><b>${icon('lock')} ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
   if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=HL(s,'story').map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
    if(done){const o=s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`;

@@ -18,7 +18,7 @@ On the same Nextcloud, Schachtrainer finds the engine automatically. The engine 
 The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
 
 **Why it exists:** Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone: copy it, use it, improve it – and please give your improvements back to the community, just as the AGPL intends. – Rene Wolff, developed with the help of Claude (Anthropic)]]></description>
-	<version>1.21.0</version>
+	<version>1.22.0</version>
 	<licence>agpl</licence>
 	<author homepage="https://github.com/mahatmaglueck/Schachtrainer">Rene Wolff</author>
 	<namespace>Schachtrainer</namespace>
@@ -34,7 +34,7 @@ The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
 		<docker-install>
 			<registry>ghcr.io</registry>
 			<image>mahatmaglueck/schachtrainer-engine</image>
-			<image-tag>1.21.0</image-tag>
+			<image-tag>1.22.0</image-tag>
 		</docker-install>
 		<routes>
 			<route>

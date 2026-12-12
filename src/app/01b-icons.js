@@ -1,0 +1,67 @@
+/* ================= Icons: eine Linien-Icon-Familie für die ganze Oberfläche =================
+   24er-Raster, 2 px Strich, runde Enden. icon('lock') liefert ein <svg>, icx('🔒') übersetzt ein
+   früheres Emoji in das passende Icon (unbekannte Zeichen bleiben, wie sie sind). */
+const ICN={
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.2.1 1.6 1.4 2.7 2.5 2.7z"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8M18 2H6v7a6 6 0 0 0 12 0z"/>',
+ medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 10.2 6 3h4l2 4 2-4h4l-2.5 7.2M12 12.5l.9 1.8 2 .3-1.4 1.4.3 2-1.8-1-1.8 1 .3-2-1.4-1.4 2-.3z"/>',
+ shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/>',
+ puzzle:'<path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ download:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ sparkle:'<path d="M12 3c.5 4 2 5.5 6 6-4 .5-5.5 2-6 6-.5-4-2-5.5-6-6 4-.5 5.5-2 6-6zM19 15c.3 2 1 2.7 3 3-2 .3-2.7 1-3 3-.3-2-1-2.7-3-3 2-.3 2.7-1 3-3z"/>',
+ bolt:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',
+ book:'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',
+ sword:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>',
+ swords:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5 18 15M14 4l1-1h3v3l-1 1M5 19l3-3M3 21l2-2"/>',
+ castle:'<path d="M6 21V8h2V5h2v3h4V5h2v3h2v13zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+ compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+ sunrise:'<path d="M12 3v4M4.2 10.2l1.4 1.4M2 18h20M18.4 11.6l1.4-1.4M6 18a6 6 0 0 1 12 0M7 22h10"/>',
+ snow:'<path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 4l3 2 3-2M9 20l3-2 3 2"/>',
+ warn:'<path d="M12 3 2 21h20zM12 10v5M12 18h.01"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ sprout:'<path d="M12 21v-8M12 13c0-4-3-6-7-6 0 4 3 6 7 6zM12 11c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+ handshake:'<path d="m11 17 2 2a1 1 0 0 0 3-3M14 14l2.5 2.5a1 1 0 0 0 3-3l-3.9-3.9a2 2 0 0 0-2.8 0l-.9.9a1 1 0 0 1-3-3l2.8-2.8a3 3 0 0 1 3.5-.6l.5.3a2 2 0 0 0 1.5.2L21 4M3 4h8M3 13l6.5 6.5a1 1 0 0 0 3-3"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/>',
+ mask:'<path d="M4 5h16v6a8 8 0 0 1-16 0zM9 10h.01M15 10h.01M9 15c1.5 1 4.5 1 6 0"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9 9 0 0 1 12 5c5 0 9 5 10 7a13 13 0 0 1-3 3.9M6.6 6.6C4.3 8 2.8 10.2 2 12c1 2 5 7 10 7a9 9 0 0 0 4-.9"/>',
+ mountain:'<path d="m3 20 6-11 4 6 2-3 6 8z"/>',
+ undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',
+ excl:'<path d="M12 4v11M12 19.5h.01"/>',excl2:'<path d="M9 4v11M9 19.5h.01M15 4v11M15 19.5h.01"/>',
+ crown:'<path d="m3 7 4 4 5-6 5 6 4-4-2 12H5zM5 21h14"/>',
+ home:'<path d="M3 11 12 3l9 8M5 9v12h14V9M10 21v-6h4v6"/>',
+ bridge:'<path d="M2 18h20M4 18v-6M20 18v-6M2 12h20M8 12V9M16 12V9M2 8c4 0 6-3 10-3s6 3 10 3"/>',
+ candle:'<path d="M9 21h6M10 21V10h4v11M12 10V7.5M12 7.5c-1-1-1-2.5 0-4 1 1.5 1 3 0 4z"/>',
+ pin:'<path d="M12 17v5M9 3h6l-1 7 4 3v2H6v-2l4-3z"/>',
+ fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 13v8M16 3c-2 2-2 6 0 8v10"/>',
+ burst:'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5"/>',
+ hook:'<path d="M15 3v11a4 4 0 1 1-8 0v-2M15 3h4"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ pawn:'<circle cx="12" cy="7" r="3"/><path d="M10 10 9 17h6l-1-7M7 21h10l-1-4H8z"/>',
+ knight:'<path d="M7 21h11M8 21c0-4 1-6 4-8-3 0-5-1-5-3l4-6c3 0 7 3 7 9v8"/>',
+ bishop:'<path d="M7 21h10M9 21l1-5h4l1 5M12 3a3.5 4.5 0 0 0-3.5 4.5c0 3 2 5 3.5 8.5 1.5-3.5 3.5-5.5 3.5-8.5A3.5 4.5 0 0 0 12 3zM12 6.5v3"/>',
+ rook:'<path d="M6 21h12M7 21l1-3h8l1 3M8 18l1-8h6l1 8M7 10V5h2v2h2V5h2v2h2V5h2v5z"/>',
+ queen:'<path d="M6 21h12M7 21l1-3h8l1 3M8 18 5 8l4 3 3-6 3 6 4-3-3 10"/>',
+ king:'<path d="M6 21h12M7 21l1-3h8l1 3M8 18 6 9h12l-2 9M12 3v5M10 5h4"/>'};
+const EMO={'🔒':'lock','⚙️':'gear','⚙':'gear','🔥':'flame','☄️':'flame','🏆':'trophy','🏅':'medal','🥇':'medal','🥈':'medal','🥉':'medal','🛡️':'shield','🛡':'shield','🧩':'puzzle','🎯':'target','🔍':'search','📊':'chart',
+ '📥':'download','👤':'user','✉️':'mail','✉':'mail','⭐':'star','🌟':'star','💫':'star','★':'star','✨':'sparkle','✦':'sparkle','⚡':'bolt','📚':'book','📖':'book','⚔️':'swords','🗡️':'sword','🏯':'castle','🏰':'castle',
+ '📅':'cal','🗺️':'map','🧭':'compass','🌅':'sunrise','❄️':'snow','⚠️':'warn','⚠':'warn','🌱':'sprout','🤝':'handshake','🏃':'route','🎭':'mask','🙈':'eyeoff','🪨':'mountain','↩️':'undo','❗':'excl','‼️':'excl2',
+ '👸':'crown','👑':'crown','🏡':'home','🌉':'bridge','🕯️':'candle','📌':'pin','🍴':'fork','💥':'burst','🎣':'hook','🐎':'knight','♟️':'pawn','♟':'pawn','♞':'knight','♝':'bishop','♜':'rook','♛':'queen','♚':'king',
+ '👵':'user','🌐':'globe','🗑':'trash','✓':'check','✕':'x'};
+function icon(n,cls){const p=ICN[n];return p?`<svg class="ic${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`:''}
+/* Emoji → Icon; Zeichen ohne Gegenstück bleiben Text */
+function icx(e,cls){const k=String(e||'').trim(),n=EMO[k]||EMO[k.replace(/️/g,'')];return n?icon(n,cls):esc(k)}
+/* Führendes Emoji eines Textes abtrennen (z. B. „🔒 Kommt in Kapitel 2“) */
+function icLead(t){const m=/^(\S{1,3})\s+([\s\S]*)$/.exec(String(t||''));if(m&&(EMO[m[1]]||EMO[m[1].replace(/️/g,'')]))return{ic:icx(m[1]),t:m[2]};return{ic:'',t:String(t||'')}}
+/* Icon-Pfade in ein fremdes SVG setzen (Wappen, Abzeichen): Mitte cx/cy, Größe s */
+function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${k})" fill="none" stroke="${col||'#fff'}" stroke-width="${(2/k*1.4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${p}</g>`}

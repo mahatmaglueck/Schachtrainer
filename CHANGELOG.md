@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.22.0 – 2026-12-12
+- Eine Icon-Familie für die ganze Oberfläche: 60 Linien-Icons statt Emojis in Knöpfen, Überschriften, Hinweisen, Wappen und Sperren
+- Eigene Abzeichen für Errungenschaften: Medaille mit Stufenring (Bronze ab Stufe 1, Silber ab 3, Gold ab 10), Bereichsfarbe, Icon und Stufenzahl; Siege gegen Gegner zeigen deren Porträt
+- Wappen der Weekly Missions mit Linien-Icons statt Emojis
+- Gesperrtes zeigt ein einheitliches Schloss-Icon (Reise, Stufen, Gegner)
+- Fehlende Übersetzungen auf der Profilseite ergänzt („Du“, „Skill-Netz“, „Aufgaben“)
+- Spielfiguren-Zeichen und die Sticker im Narrenkalender bleiben bewusst erhalten
+
 ## 1.21.0 – 2026-12-12
 - Neue Navigation mit fünf Bereichen: Heute · Trainieren · Spielen · Reise · Profil
 - „Trainieren“ fasst Lernen und Üben zusammen: Eröffnungen, Taktik, Endspiele, deine Partien und Gegner in einer Leiste
