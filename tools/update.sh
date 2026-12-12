@@ -6,7 +6,7 @@ set -euo pipefail
 
 install_app() {
     set -euo pipefail
-    local nc=$1 archive=$2 parent apps path app stage backup='' swapped=0
+    local nc=$1 archive=$2 parent apps path app stage backup='' swapped=0 upgraded=0
     [[ -f "$nc/occ" ]] || { echo "Nextcloud nicht gefunden in $nc." >&2; return 1; }
     parent=$(dirname "$nc")
     apps=''
@@ -36,6 +36,12 @@ install_app() {
     cleanup_install() {
         local rc=$?
         trap - EXIT
+        if ((rc!=0)) && ((upgraded)); then
+            # Nach „occ upgrade“ passt die Datenbank zur neuen Version: alte Dateien zurückzuholen würde Nextcloud blockieren.
+            echo "Neue Version ist eingespielt, die Prüfung danach ist fehlgeschlagen. Bitte 'occ app:list' und das Nextcloud-Protokoll ansehen." >&2
+            [[ -z "$backup" ]] || echo "Vorherige App-Dateien: $backup" >&2
+            exit "$rc"
+        fi
         if ((rc!=0)); then
             if ((swapped)) && [[ -d "$app" ]]; then
                 mv -- "$app" "$stage/failed" || exit 1
@@ -68,6 +74,9 @@ install_app() {
         fi
         mv -- "$fresh" "$app"
         swapped=1
+        # Neue App-Version bei Nextcloud anmelden (sonst meldet occ „require upgrade“ und die alte Version bleibt aktiv)
+        upgraded=1
+        "${occ[@]}" upgrade --no-interaction
         "${occ[@]}" app:enable schachtrainer
         "${occ[@]}" app:list --output=json | php -r '
             $apps=json_decode(stream_get_contents(STDIN),true);

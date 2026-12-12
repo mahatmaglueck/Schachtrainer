@@ -28,6 +28,7 @@ cat > "$NCDIR/occ" <<'PHP'
 <?php
 switch ($argv[1]) {
     case 'status': echo '{"installed":true,"maintenance":false,"needsDbUpgrade":false}'; break;
+    case 'upgrade': exit(getenv('FAIL_UPGRADE') ? 3 : 0);
     case 'app:enable': exit(getenv('FAIL_ENABLE') ? 3 : 0);
     case 'app:list': echo json_encode(['enabled'=>['schachtrainer'=>getenv('EXPECTED_VERSION')]]); break;
     default: exit(5);
@@ -49,15 +50,23 @@ grep -q '"fork"' "$app/data/puzzles.json"
 test -f "$tmp"/.schachtrainer-test.*/previous/testfile
 test ! -e "$app/testfile"
 echo preserve > "$app/marker"
+# Scheitert die Prüfung vor „occ upgrade“ (unvollständiges Paket), bleibt die alte App
+bad="$tmp/bad.tar.gz"; mkdir -p "$tmp/bad/Schachtrainer-main/appinfo"; cp appinfo/info.xml "$tmp/bad/Schachtrainer-main/appinfo/"; tar -czf "$bad" -C "$tmp/bad" Schachtrainer-main
+if bash tools/update.sh 999 "$bad"; then exit 1; fi
+grep -q preserve "$app/marker"
+# Nach „occ upgrade“ werden keine alten Dateien zurückgeholt (Datenbank passt zur neuen Version)
 if FAIL_ENABLE=1 bash tools/update.sh 999 "$pkg"; then exit 1; fi
-grep -q preserve "$app/marker"
+test ! -e "$app/marker"; cmp js/st-app.js "$app/js/st-app.js"
+echo preserve > "$app/marker"
 if EXPECTED_VERSION=0 bash tools/update.sh 999 "$pkg"; then exit 1; fi
-grep -q preserve "$app/marker"
+test ! -e "$app/marker"
+echo preserve > "$app/marker"
+if FAIL_UPGRADE=1 bash tools/update.sh 999 "$pkg"; then exit 1; fi
+test ! -e "$app/marker"
+echo preserve > "$app/marker"
 # Inside Nextcloud the updater must never run a Proxmox command.
 printf '#!/bin/sh\ntouch "$NCDIR/pct-called"\nexit 99\n' > "$tmp/bin/pct"
 if NCDIR="$tmp/missing" bash tools/update.sh --local "$pkg"; then exit 1; fi
-if FAIL_ENABLE=1 bash tools/update.sh --local "$pkg"; then exit 1; fi
-grep -q preserve "$app/marker"
 bash tools/update.sh --local "$pkg"
 test ! -e "$app/marker"
 test ! -e "$NCDIR/pct-called"
