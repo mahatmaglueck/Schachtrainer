@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.18.0 – 2026-12-12
+- Schnellerer Start: Texte werden nur noch in der eingestellten Sprache geladen (Programm 15 % kleiner)
+- In der Nextcloud lädt die Sprachdatei parallel zum Programm statt danach
+- Porträts werden erst geladen, wenn sie zu sehen sind (beim Start 2 statt 17 Bilder, rund 250 KB weniger)
+- Quellcode nach Funktionen aufgeteilt (src/app/), gleiches Verhalten
+
 ## 1.17.1 – 2026-12-12
 - Notfall-Engine: Ruhesuche wertet Schachgebote korrekt aus (kein falsches „Stand-Pat" im Schach, Matt wird erkannt)
 - KI-Trainer: Tageslimit wird atomar gezählt – parallele Anfragen können es nicht mehr überschreiten

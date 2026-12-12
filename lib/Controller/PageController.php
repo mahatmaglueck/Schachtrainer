@@ -74,6 +74,15 @@ class PageController extends Controller {
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 		]);
+		// Sprachdatei parallel zum Programm laden (die App wählt dieselbe Sprache: eigene Einstellung, sonst Nextcloud)
+		$ui = json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true);
+		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
+		$html = preg_replace_callback('/<!--STLANG:(\w+)-->/', function ($m) use ($lang, $nonce) {
+			if (!preg_match('/^[a-z]{2}$/', $lang) || $lang === 'de' || !is_file(__DIR__ . '/../../js/lang-' . $lang . '.js')) {
+				return '';
+			}
+			return '<script nonce="' . $nonce . '" src="' . htmlspecialchars($this->urls->linkTo(Application::APP_ID, 'js/lang-' . $lang . '.js')) . '?v=' . $m[1] . '"></script>';
+		}, $html, 1);
 		$html = str_replace(
 			['__NONCE__', '__NCCFG__', '__STJS__', '__STCSS__'],
 			[$nonce, $cfg, $this->urls->linkTo(Application::APP_ID, 'js/st-app.js'), $this->urls->linkTo(Application::APP_ID, 'css/st-frame.css')],

@@ -6,9 +6,10 @@ const s0=lines.findIndex(l=>l==='<script>'&&true);
 // main script: from line 831 (index 830) to the closing </script> before body end
 const start=lines.indexOf('<script>',829);
 const end=lines.lastIndexOf('</script></body></html>');
-let js=lines.slice(start+1,end).join('\n').replace('/*__HERO__*/','');
+let js=lines.slice(start+1,end).join('\n');
 js=js.replace(/__L10N__|__DATA__|__NCCFG__/g,'null');
-const hero=fs.readFileSync(root+'/src/hero.js','utf8');
+const APP=fs.readdirSync(root+'/src/app').filter(f=>f.endsWith('.js')).sort();js=js.replace('/*__APP__*/',()=>APP.filter(f=>!/held/.test(f)).map(f=>fs.readFileSync(root+'/src/app/'+f,'utf8')).join('')).replace(/__L10N__|__DATA__|__NCCFG__/g,'null');
+const hero=APP.filter(f=>/held/.test(f)).map(f=>fs.readFileSync(root+'/src/app/'+f,'utf8')).join('');
 const GER=/[äöüßÄÖÜ„“]|\b(der|die|das|und|nicht|ist|du|dich|dir|dein|deine|deinen|ein|eine|einen|mit|auf|für|noch|zu|von|im|den|dem|wird|kein|keine|Zug|Züge|Partie|Partien|Gegner|Weiß|Schwarz|Brett|Figur|Figuren|Eröffnung|Aufgabe|Aufgaben|Zurück|Weiter|Fertig|Nochmal|Lösung|Tipp|Hinweis|Spielen|Neu|Alle|Bauer|Bauern|Dame|König|Turm|Läufer|Springer|Matt|Remis|Sieg|gewonnen|verloren|Sekunden|Stufe|Speichern|Abbrechen|Löschen|Schließen|Einstellungen|Erklärung|Variante|Varianten|Taktik|Endspiel|Endspiele|Spiel|Ziehe|Zieh|Üben|Lernen|Gegen|aus|an|bei|nach|wie|was|wer|oder|aber|jetzt|hier|schon|mehr|nur|sich|sind|hat|kann|Uhr|Stellung|Hilfe|Start|Ende)\b/;
 const out=new Map();
 function add(s,src){s=s.replace(/\s+/g,' ');

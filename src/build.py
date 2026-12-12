@@ -49,12 +49,20 @@ for r in rows[1:]:
 L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
 wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
-# --- Wörterbuch l10n/ui.csv: deutscher Text → Übersetzung, je Sprache eine Datei ui-<lang>.json ---
+# --- Wörterbuch l10n/ui.csv: deutscher Text → Übersetzung ---
+# Je Sprache eine Datei lang-<lang>.js (JSON) mit den Texten aus texts.csv und dem Wörterbuch:
+# Der Browser lädt nur die eigene Sprache; Deutsch steckt direkt im Programm.
 import hashlib as _h
 with open(os.path.join(ROOT, "l10n", "ui.csv"), encoding="utf-8") as f:
     urows = list(csv.reader(f))
 ucols = urows[0]
-UIV = _h.sha1(json.dumps(urows, ensure_ascii=False).encode()).hexdigest()[:10]
+UIV = _h.sha1(json.dumps([rows, urows], ensure_ascii=False).encode()).hexdigest()[:10]
+for old in os.listdir(os.path.join(ROOT, "js")):
+    if re.fullmatch(r"(ui|lang)-[a-z_]+\.js", old):
+        os.remove(os.path.join(ROOT, "js", old))
+        p2 = os.path.join(ROOT, "engine/app/static", old)
+        if os.path.exists(p2):
+            os.remove(p2)
 for lang in LANGS:
     if lang == "de":
         continue
@@ -71,13 +79,18 @@ for lang in LANGS:
             e, v = row.get("en"), row.get(lang)
             if e and v and e != row["de"] and e not in d and e != v:
                 d[e] = v
-    js = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
-    wr(f"js/ui-{lang}.js", js)
-    wr(f"engine/app/static/ui-{lang}.js", js)
+    t = {k: (v.get(lang) or v.get("en")) for k, v in TEXTS.items() if (v.get(lang) or v.get("en")) and (v.get(lang) or v.get("en")) != v.get("de")}
+    js = "window.ST_LANGD=" + json.dumps({"lang": lang, "t": t, "ui": d}, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    wr(f"js/lang-{lang}.js", js)
+    wr(f"engine/app/static/lang-{lang}.js", js)
+L10N = json.dumps({"langs": LANGS, "names": {l: TEXTS["lang.name"].get(l, l) for l in LANGS},
+                   "de": {k: v["de"] for k, v in TEXTS.items() if v.get("de")}}, ensure_ascii=False, separators=(",", ":"))
 tpl, data = rd("trainer.html"), rd("openings.json")
+# Programmcode liegt nach Funktionen getrennt in src/app/ (Reihenfolge = Dateiname)
+APP = sorted(f for f in os.listdir(os.path.join(SRC, "app")) if f.endswith(".js"))
+tpl = tpl.replace("/*__APP__*/", "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))
-tpl = tpl.replace("/*__HERO__*/", rd("hero.js"))
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
 # --- Server-Variante: Speichern, Import und KI über den eigenen Server ---
@@ -121,7 +134,7 @@ wr("css/st-frame.css", app_css)
 rest = n[head_end:]
 st2 = rest.index('<script nonce="__NONCE__">\n"use strict";')
 en2 = rest.index("</script>", st2) + len("</script>")
-rest = rest[:st2] + f'<script nonce="__NONCE__" src="__STJS__?v={hj}"></script>' + rest[en2:]
+rest = rest[:st2] + f'<!--STLANG:{UIV}-->\n<script nonce="__NONCE__" src="__STJS__?v={hj}"></script>' + rest[en2:]
 head = head + f'<link rel="stylesheet" href="__STCSS__?v={hc}">\n'
 n = head + rest
 assert "__CHESSJS__" not in n and n.count("__NONCE__") == 6 and "__STJS__" in n and "__STCSS__" in n

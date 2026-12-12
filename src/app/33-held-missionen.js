@@ -1,0 +1,213 @@
+/* ================= Weekly Mission, Errungenschaften, Gegner-Steckbrief ================= */
+const WM_T={
+ hang:{ico:'🛡️',col:['#d9a85b','#7a5230'],de:['Figurenretter','Rette {n}-mal eine angegriffene Figur.','Letzte Woche hast du {c}-mal eine Figur hängen lassen.','Typisch um {e}: Figuren bleiben ungedeckt stehen.'],en:['Piece Saver','Save an attacked piece {n} times.','Last week you left a piece hanging {c} times.','Typical around {e}: pieces are left undefended.']},
+ mated:{ico:'🏰',col:['#7896c4','#2c3e66'],de:['Königswächter','Wehre {n}-mal eine Mattdrohung ab.','Letzte Woche hast du {c}-mal eine Mattdrohung übersehen.','Typisch um {e}: Mattdrohungen werden übersehen.'],en:['King’s Guard','Parry a mate threat {n} times.','Last week you missed a mate threat {c} times.','Typical around {e}: mate threats are missed.']},
+ mate:{ico:'👑',col:['#e0b43a','#8a5a00'],de:['Mattjäger','Setze {n}-mal matt.','Letzte Woche hast du {c}-mal ein Matt verpasst.','Typisch um {e}: Mattchancen werden nicht genutzt.'],en:['Mate Hunter','Deliver mate {n} times.','Last week you missed a mate {c} times.','Typical around {e}: mating chances are missed.']},
+ other:{ico:'⚔️',col:['#c46a6a','#6b2424'],de:['Taktiker','Schlage {n}-mal eine ungedeckte Figur.','Letzte Woche hast du {c}-mal eine taktische Chance übersehen.','Typisch um {e}: Geschenkte Figuren werden nicht genommen.'],en:['Tactician','Win an undefended piece {n} times.','Last week you missed a tactical chance {c} times.','Typical around {e}: free pieces are not taken.']},
+ dev:{ico:'🐎',col:['#b59a6a','#5a4524'],de:['Entwickler','Entwickle in {n} Partien bis zum 10. Zug mindestens drei Leichtfiguren.','Letzte Woche kamen deine Figuren zu langsam ins Spiel.','Typisch um {e}: Figuren bleiben zu lange zu Hause.'],en:['Developer','In {n} games, develop at least three minor pieces by move 10.','Last week your pieces came out too slowly.','Typical around {e}: pieces stay home too long.']},
+ castle:{ico:'🏯',col:['#9c8fc4','#3e3366'],de:['Burgherr','Rochiere in {n} Partien spätestens im 12. Zug.','Letzte Woche stand dein König zu lange in der Mitte.','Typisch um {e}: Der König bleibt in der Mitte stehen.'],en:['Castle Lord','Castle by move 12 in {n} games.','Last week your king stayed in the centre too long.','Typical around {e}: the king stays in the centre.']},
+ fork:{ico:'🍴',col:['#6fa3b3','#1f4c5c'],de:['Gabelmeister','Greife {n}-mal mit einem Zug zwei wertvolle Figuren gleichzeitig an.','Letzte Woche hast du {c}-mal eine Doppeldrohung verpasst.','Typisch um {e}: Doppelangriffe werden übersehen.'],en:['Fork Master','Attack two valuable pieces with one move {n} times.','Last week you missed a double attack {c} times.','Typical around {e}: double attacks are overlooked.']},
+ endg:{ico:'♚',col:['#8aa0b3','#34495e'],de:['Endspiel-Profi','Spiele {n} Endspiele zu Ende – in Partien oder im Endspiel-Training.','Letzte Woche gingen Partien im Endspiel verloren.','Typisch um {e}: Gute Stellungen werden im Endspiel verschenkt.'],en:['Endgame Pro','Play {n} endgames to the end – in games or endgame training.','Last week games slipped away in the endgame.','Typical around {e}: good positions are thrown away in the endgame.']},
+ clean:{ico:'✨',col:['#c9b25a','#6b5a10'],de:['Saubermann','Spiele {n} Partien ohne eine Figur hängen zu lassen.','Letzte Woche hast du {c}-mal eine Figur eingestellt.','Typisch um {e}: Eine einzige eingestellte Figur entscheidet die Partie.'],en:['Clean Sheet','Play {n} games without leaving a piece hanging.','Last week you dropped a piece {c} times.','Typical around {e}: a single dropped piece decides the game.']},
+ play:{ico:'♟️',col:['#8fb386','#3d5c39'],de:['Spieler','Spiele {n} Partien zu Ende.','Letzte Woche gab es kaum analysierte Partien – diese Woche wird gespielt.'],en:['Player','Finish {n} games.','Hardly any analysed games last week – this week is for playing.']}};
+const wmL=(t,i)=>(WM_T[t]||WM_T.play)[HJ_DE()?'de':'en'][i]||'';
+/* Elo-Stufen mit typischen Fehlern */
+const WM_BAND=[{max:1000,t:['hang','dev','castle','mated']},{max:1400,t:['other','castle','fork','mate']},{max:1800,t:['fork','clean','endg','other']},{max:9999,t:['clean','endg','fork','mated']}];
+function wmElo(){let e=0;try{e=Math.max((HJ.s.eloN||0)>=3?HJ.s.elo||0:0,hjRating()||0)}catch(x){}return e||((HJ.s&&HJ.s.elo)||800)}
+function wmBand(){const e=wmElo(),i=WM_BAND.findIndex(b=>e<b.max);return Object.assign({i,e},WM_BAND[i])}
+function wmWhy(M){return M.c?wmL(M.type,2).replace('{c}',M.c):(wmL(M.type,3)||wmL(M.type,2)).replace('{e}',Math.round(wmBand().e/100)*100).replace('{c}',M.c)}
+function wmWeek(ts){const d=new Date(ts||Date.now());d.setHours(0,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w1=new Date(d.getFullYear(),0,4);return{y:d.getFullYear(),w:1+Math.round(((d-w1)/864e5-3+(w1.getDay()+6)%7)/7)}}
+function wmKey(ts){const k=wmWeek(ts);return k.y+'-W'+String(k.w).padStart(2,'0')}
+function wmStart(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()}
+/* Mission der Woche aus den Fehlern der letzten 7 Tage (Stockfish-Analyse der Partien) */
+function wmEnsure(){
+ const wk=wmKey();let M=HJ.s.wm;if(M&&M.wk==wk&&!(M.type=='play'&&!M.p&&!M.v))return M;if(M&&M.wk==wk)HJ.s.wm=null;
+ const D=TV.data;if(!D||!D.games){if(M&&M.wk==wk)HJ.s.wm=M;return M&&M.wk==wk?M:null}
+ const since=Date.now()-7*HJ_DAY,mot={hang:0,mated:0,mate:0,other:0};let g=0;
+ D.games.forEach(x=>{if(!x.summary||!x.summary.mot||!x.played_at||x.played_at*1000<since)return;g++;for(const k in mot)mot[k]+=x.summary.mot[k]||0});
+ let type='play',c=0;const top=Object.entries(mot).sort((a,b)=>b[1]-a[1])[0],band=wmBand(),wn=+wk.split('-W')[1];
+ if(g>=2&&top[1]>=2){type=top[0];c=top[1];if(type=='hang'&&band.i>=2)type='clean'}
+ else if(g>=1||HJ.s.eloN>0||hjRating()){const L=band.t,prev=(HJ.s.wmPrev||'');type=L[wn%L.length];if(type==prev)type=L[(wn+1)%L.length]}
+ HJ.s.wmPrev=type;
+ const target={play:3,dev:3,castle:3,clean:3,endg:4,fork:5}[type]||Math.max(5,Math.min(12,Math.round((c||4)*1.2)));
+ HJ.s.wm={wk,type,c,target,p:0,start:wmStart(),seen:[],done:false,txt:'',v:2};hjSave();wmAi();return HJ.s.wm}
+/* Mit KI: Text im Ton des Trainers (sonst feste Vorlage) */
+async function wmAi(){const M=HJ.s.wm;if(!M||M.txt||typeof SAMPLE!='function')return;
+ try{const c=coach();const r=await SAMPLE([{role:'user',content:`Du bist der Schachtrainer „${c.n}“ (${c.d}). Formuliere in höchstens zwei kurzen Sätzen auf ${LANG=='de'?'Deutsch':(AILN[LANG]||'Englisch')} die Wochenmission für deinen Schüler: ${wmWhy(M)} Aufgabe: ${wmL(M.type,1).replace('{n}',M.target)} Sprich ihn direkt an, in deinem Ton, ohne Anführungszeichen.`}],{cache:false,modelTier:'default'});
+  const t=(r&&r.text||'').replace(/\s+/g,' ').trim().slice(0,260);if(t&&HJ.s.wm===M){M.txt=t;hjSave();if(view=='coach')wmTiles()}}catch(e){stErr(e)}}
+function wmAdd(n,src){const M=HJ.s.wm;if(!M||M.wk!=wmKey()||M.done||!n)return;M.p=Math.min(M.target,M.p+n);
+ if(M.p>=M.target){M.done=true;(HJ.s.badges=HJ.s.badges||[]).unshift({wk:M.wk,type:M.type,ts:Date.now()});HJ.s.xp+=100;setTimeout(()=>hjToast((HJ_DE()?'Weekly Mission geschafft – Wappen „':'Weekly mission complete – crest “')+wmL(M.type,0)+(HJ_DE()?'“ – KW ':'” – W')+(+M.wk.split('-W')[1]),100),800)}
+ hjSave();if(view=='coach')wmTiles()}
+/* Ereignisse in einer Partie zählen – ohne Engine, nur mit den Schachregeln */
+const WM_V={p:1,n:3,b:3,r:5,q:9,k:0};
+function wmFlip(g){const f=g.fen().split(' ');f[1]=f[1]=='w'?'b':'w';f[3]='-';const t=new Chess();return t.load(f.join(' '))?t:null}
+function wmHang(t,victim){let h=0;const seen=new Set();for(const m of t.moves({verbose:true})){if(!m.captured||m.captured=='k'||m.color==victim||seen.has(m.to))continue;const cv=WM_V[m.captured],av=WM_V[m.piece];if(cv<3)continue;let bad=cv>av;if(!bad){t.move(m);bad=!t.moves({verbose:true}).some(x=>x.to==m.to);t.undo()}if(bad){seen.add(m.to);h++}}return h}
+function wmMateIn1(t){for(const m of t.moves({verbose:true})){t.move(m);const x=t.in_checkmate();t.undo();if(x)return true}return false}
+function wmScan(moves,my,type){if(['dev','castle','endg','fork','clean'].includes(type))return wmScan2(moves,my,type);const g=new Chess();let n=0,ply=0;
+ for(const u of moves){const mv=typeof u=='string'?{from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}:u;const mine=g.turn()==my;
+  if(mine&&type!='play'){
+   if(type=='hang'){const f=wmFlip(g),b=f?wmHang(f,my==='w'?'w':'b'):0;const r=g.move(mv);if(!r)break;ply++;if(b>0&&wmHang(g,my)<b)n++;continue}
+   if(type=='mated'){const f=wmFlip(g),th=f?wmMateIn1(f):false;const r=g.move(mv);if(!r)break;ply++;if(th&&!g.in_checkmate()&&!wmMateIn1(g))n++;continue}
+   if(type=='other'){const opp=my=='w'?'b':'w',f=g.fen();const r=g.move(mv);if(!r)break;ply++;if(r.captured&&WM_V[r.captured]>=3){const cv=WM_V[r.captured],av=WM_V[r.piece];if(cv>av||!g.moves({verbose:true}).some(x=>x.to==r.to))n++}void f;void opp;continue}
+   if(type=='mate'){const r=g.move(mv);if(!r)break;ply++;if(g.in_checkmate())n++;continue}}
+  if(!g.move(mv))break;ply++}
+ if(type=='play')return ply>=10?1:0;return n}
+function wmScan2(moves,my,type){const g=new Chess(),mv=[];for(const u of moves){const m=typeof u=='string'?{from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}:u;const r=g.move(m);if(!r)break;mv.push(r)}
+ const mine=mv.filter(r=>r.color==my);
+ if(type=='castle')return mine.slice(0,12).some(r=>r.flags.includes('k')||r.flags.includes('q'))?1:0;
+ if(type=='dev'){const home=my=='w'?['b1','g1','c1','f1']:['b8','g8','c8','f8'],out=new Set();mine.slice(0,10).forEach(r=>{if(home.includes(r.from)&&'nb'.includes(r.piece))out.add(r.from)});return out.size>=3?1:0}
+ if(type=='endg'){const t=new Chess();let k=0;for(const r of mv){t.move(r);const b=t.board().flat().filter(x=>x&&x.type!='p'&&x.type!='k');const big=b.reduce((a,x)=>a+WM_V[x.type],0);if(big<=14)k++}return k>=10?1:0}
+ if(type=='fork'){const t=new Chess();let n=0;for(const r of mv){t.move(r);if(r.color!=my)continue;const f=wmFlip(t);if(!f)continue;const tg=new Set();f.moves({verbose:true}).forEach(x=>{if(x.from==r.to&&x.captured&&(WM_V[x.captured]>=3||x.captured=='k'))tg.add(x.to)});if(t.in_check()&&tg.size>=1)tg.add('K');if(tg.size>=2)n++}return n}
+ if(type=='clean'){if(mv.length<20)return 0;const t=new Chess();for(const r of mv){const before=r.color==my?wmHang(wmFlip(t)||t,my):0;t.move(r);if(r.color==my&&wmHang(t,my)>before)return 0}return 1}
+ return 0}
+/* Ende einer Partie gegen einen Bot: Mission und Gegner-Statistik */
+function wmGameEnd(){try{if(view!='spiel'||!game)return;const h=game.history({verbose:true});if(h.length<4)return;
+ const M=wmEnsure();if(M)wmAdd(wmScan(h,side,M.type),'game');
+ const c=curChar();let res=PG.over&&PG.over.res;if(!res)res=game.in_checkmate()?(game.turn()=='w'?'0-1':'1-0'):'1/2-1/2';
+ const me=side=='w'?'1-0':'0-1',O=(HJ.s.opp=HJ.s.opp||{}),o=O[c.id]||(O[c.id]={w:0,d:0,l:0,g:0,acc:[],blun:0,last:0});
+ o.g++;if(res==me)o.w++;else if(res=='1/2-1/2')o.d++;else o.l++;o.last=Date.now();
+ const s=CO.stats;if(coachOn()&&s){if(s.acc.length)o.acc=[...o.acc,Math.round(s.acc.reduce((a,b)=>a+b,0)/s.acc.length)].slice(-10);o.blun+=s.blun||0;o.cg=(o.cg||0)+1}
+ if(res==me)hjBest();hjSave()}catch(e){stErr(e)}}
+/* Importierte Partien dieser Woche nachzählen */
+async function wmScanImported(){const M=wmEnsure();if(!M||M.done||!TV.data||typeof api!='function')return;
+ const L=(TV.data.games||[]).filter(g=>g.played_at&&g.played_at*1000>=M.start&&g.my_color&&!M.seen.includes(g.id)).slice(0,20);let n=0;
+ for(const g of L){try{const d=await api('/api/games/'+g.id);M.seen.push(g.id);if(d&&d.uci)n+=wmScan(d.uci.split(' ').filter(Boolean),d.my_color||g.my_color,M.type)}catch(e){stErr(e)}}
+ if(L.length){if(n)wmAdd(n,'import');else hjSave()}}
+/* Puzzles zählen mit */
+function wmPuzzle(own,t,themes){const M=HJ.s.wm;if(!M||M.wk!=wmKey())return;if(own){if(t==M.type)wmAdd(1,'puzzle');return}
+ const th=String(themes||'').split(/[ ,]+/),map={other:['hangingPiece','trappedPiece','attraction','deflection'],fork:['fork','doubleCheck'],mate:['mateIn1','mateIn2','mateIn3','backRankMate'],mated:['defensiveMove'],hang:['defensiveMove'],clean:['defensiveMove','hangingPiece'],endg:['endgame','promotion']};
+ if(M.type=='other'&&!themes)wmAdd(1,'puzzle');else if((map[M.type]||[]).some(x=>th.includes(x)))wmAdd(1,'puzzle')}
+
+/* ---------- Errungenschaften ---------- */
+function hjBest(){const s=hjStreak();if(s>(HJ.s.bestStreak||0))HJ.s.bestStreak=s}
+/* Taktik-Motive: lokal gezählt (ohne Hilfe gelöst) + Auswertung vom Server */
+const HJ_MOT=[['fork',10,'🍴',['Gabeln','forks'],'Gabelmeister','Fork master'],['pin',10,'📌',['Fesselungen','pins'],'Fesselkünstler','Pin artist'],
+ ['skewer',10,'🗡️',['Spieße','skewers'],'Spießgeselle','Skewer expert'],['discoveredAttack',10,'💥',['Abzüge','discovered attacks'],'Abzugs-Ass','Discovery ace'],
+ ['defensiveMove',10,'🛡️',['Verteidigungen','defences'],'Gut gedeckt','Well defended'],['hangingPiece',15,'🎣',['hängende Figuren geschnappt','hanging pieces grabbed'],'Figurenfänger','Piece catcher'],
+ ['sacrifice',10,'🎁',['Opfer','sacrifices'],'Opfergabe – schlag dich selbst','Sacrifice master'],['mateIn1',25,'♚',['Matt in 1','mates in 1'],'Mattsetzer','Mate finder'],
+ ['mateIn2',10,'⚔️',['Matt in 2','mates in 2'],'Mattkombinierer','Mate combiner'],['backRankMate',5,'🧱',['Grundreihenmatts','back-rank mates'],'Grundreihen-Wächter','Back-rank guard'],
+ ['promotion',5,'👸',['Umwandlungen','promotions'],'Bauer wird Dame','Pawn to queen'],['doubleCheck',3,'⚡',['Doppelschachs','double checks'],'Doppelschlag','Double strike']];
+function hjThN(k){const a=(HJ.s.th||{})[k]||0;let b=0;try{const t=TV.data&&TV.data.tac&&TV.data.tac.themes&&TV.data.tac.themes[k];b=t?(t.ok||0):0}catch(e){stErr(e)}return Math.max(a,b)}
+function hjTh(themes){if(!themes)return;HJ.s.th=HJ.s.th||{};String(themes).split(/[ ,]+/).forEach(t=>{if(HJ_MOT.some(m=>m[0]==t))HJ.s.th[t]=(HJ.s.th[t]||0)+1});hjSave()}
+/* ================= Errungenschaften: mehrfach freischaltbar, mit Erklärung ================= */
+function hjAcc(k,n){const S=HJ.s;S.ac=S.ac||{};S.ac[k]=(S.ac[k]||0)+(n||1);hjSave();clearTimeout(HJ.achT);HJ.achT=setTimeout(hjAchCheck,600)}
+function hjAcN(k){return(HJ.s.ac||{})[k]||0}
+function hjGameAch(won,draw,c,R){const hv=game.history({verbose:true}),my=hv.filter(m=>m.color==side),pl=hv.length;
+ {const O=HJ.s.opp=HJ.s.opp||{},o=O[c.id]=O[c.id]||{};if(o.w===true)o.w=1;if(won)o.w=(o.w||0)+1;else if(draw)o.d=(o.d||0)+1;else o.l=(o.l||0)+1}
+ hjAcc(won?'win':draw?'draw':'loss');if(won&&c.elo-R>=200)hjAcc('upset');if(won&&pl<=50)hjAcc('fast');if(pl>=120)hjAcc('long');
+ if(won&&game.in_checkmate()){const l=hv[hv.length-1];if(l&&l.color==side)hjAcc('mate_'+l.piece)}
+ const pr=my.filter(m=>m.flags.includes('p')).length;if(pr)hjAcc('promo',pr);
+ if(my.slice(0,12).some(m=>m.flags.includes('k')||m.flags.includes('q')))hjAcc('castle');
+ try{if(pl>=20&&wmScan2(hv,side,'clean'))hjAcc('clean')}catch(e){stErr(e)}}
+/* [id, Bereich, Zeichen, Farben, Titel de, Titel en, Erklärung de, Erklärung en, Schritt, Zählung] */
+const HJ_RA=[
+ ['line','open','📚',['#c9a25a','#5b4220'],'Linienläufer','Line runner','Spiele Eröffnungs-Linien aus deinem Repertoire unter „Lernen“ bis zum Ende durch. Alle 10 Linien gibt es eine Stufe mehr.','Play repertoire lines to the end under “Learn”. Every 10 lines earns another level.',10,()=>(HJ.s.cnt||{}).line||0],
+ ['castle','open','🏯',['#9c8fc4','#3e3366'],'Burgherr','Castle lord','Rochiere in einer Partie spätestens im 12. Zug – so steht dein König früh sicher. Alle 5 Partien eine Stufe.','Castle by move 12 in a game. Every 5 games a level.',5,()=>hjAcN('castle')],
+ ['konter','mid','↩️',['#d9705a','#7a2410'],'Konterkönig','Counter king','Schlage sofort auf dem Feld zurück, auf dem der Gegner gerade geschlagen hat – das Brett wird rot. Alle 5 Konter eine Stufe.','Recapture immediately on the square your opponent just captured on. Every 5 a level.',5,()=>hjAcN('konter')],
+ ['q_b','mid','❗',['#6fb37f','#1f5c33'],'Scharfschütze','Sharpshooter','Ein Schlag, den Stockfish mit „!“ bewertet: der beste Zug und deutlich besser als alles andere. Alle 10 eine Stufe.','A capture Stockfish rates “!”. Every 10 a level.',10,()=>hjAcN('q_b')],
+ ['q_bb','mid','‼️',['#5dcaa5','#085041'],'Geniestreich','Stroke of genius','Ein brillanter Schlag „!!“: Du gibst Material her und stehst trotzdem besser – oder setzt mit dem Schlag matt. Jeder einzelne zählt.','A brilliant capture “!!”: you give up material and are still better. Every single one counts.',1,()=>hjAcN('q_bb')],
+ ['end','end','♜',['#8aa0b3','#34495e'],'Endspiel-Profi','Endgame pro','Spiele Endspiele im Training sauber zu Ende. Alle 10 eine Stufe.','Finish endgame drills cleanly. Every 10 a level.',10,()=>(HJ.s.cnt||{}).end||0],
+ ['promo','end','👸',['#e0b43a','#7a4d00'],'Bauer wird Dame','Pawn to queen','Wandle in einer Partie einen Bauern um. Alle 3 Umwandlungen eine Stufe.','Promote a pawn in a game. Every 3 a level.',3,()=>hjAcN('promo')],
+ ['tac','tac','🧩',['#6fb3a8','#1f5c53'],'Rätselknacker','Puzzle cracker','Löse Taktik-Aufgaben. Alle 50 eine Stufe.','Solve tactics puzzles. Every 50 a level.',50,()=>((HJ.s.cnt||{}).tac||0)+((HJ.s.cnt||{}).own||0)],
+ ['daily','tac','🌅',['#e98a3a','#8a3a10'],'Früher Vogel','Early bird','Löse das Tagesrätsel – für alle in deiner Cloud dasselbe. Alle 7 eine Stufe.','Solve the daily puzzle. Every 7 a level.',7,()=>hjAcN('daily')],
+ ['clean','safe','✨',['#c9b25a','#6b5a10'],'Saubere Weste','Clean sheet','Spiele eine Partie (ab 10 Zügen), ohne eine Figur hängen zu lassen. Alle 3 Partien eine Stufe.','Play a game (10+ moves) without leaving a piece hanging. Every 3 a level.',3,()=>hjAcN('clean')],
+ ['q_xx','safe','🙈',['#a3a3a3','#4a4a4a'],'Patzer-Sammler','Blunder collector','Jeder Meister hat gepatzt. Diese Errungenschaft zählt deine „??“-Schläge – nicht als Strafe, sondern als Beweis, dass du spielst. Alle 10 eine Stufe.','Every master has blundered. Counts your “??” captures. Every 10 a level.',10,()=>hjAcN('q_xx')],
+ ['dramaLoss','safe','🎭',['#9b6bb3','#3e1f52'],'Drama-Queen','Drama queen','Deine Dame oder dein Turm ist in einer Drama-Szene gefallen. Leiden gehört dazu. Alle 3 eine Stufe.','Your queen or rook fell in a drama scene. Every 3 a level.',3,()=>hjAcN('dramaLoss')],
+ ['dramaWin','tac','🗡️',['#d4537e','#72243e'],'Damenjäger','Queen hunter','Du hast dem Gegner mit einem starken Schlag die Dame abgenommen – er hat seine letzten Worte gesprochen. Jede zählt.','You took the opponent’s queen with a strong capture. Each one counts.',1,()=>hjAcN('dramaWin')],
+ ['win','game','🏆',['#e0b43a','#7a4d00'],'Sieger','Winner','Gewinne Partien gegen deine Gegner. Alle 10 Siege eine Stufe.','Win games against your opponents. Every 10 wins a level.',10,()=>hjAcN('win')],
+ ['upset','game','🪨',['#b8a27a','#4f3d22'],'Riesentöter','Giant slayer','Besiege einen Gegner, der mindestens 200 Elo stärker ist als du. Jeder Sieg zählt.','Beat an opponent at least 200 Elo stronger. Each win counts.',1,()=>hjAcN('upset')],
+ ['draw','game','🤝',['#8aa0b3','#34495e'],'Friedensstifter','Peacemaker','Spiele Remis. Alle 5 eine Stufe.','Draw games. Every 5 a level.',5,()=>hjAcN('draw')],
+ ['loss','game','🌱',['#7fb069','#2f5a1e'],'Steh wieder auf','Get back up','Jede Niederlage ist eine Lektion. Alle 10 Niederlagen eine Stufe – Hauptsache, du spielst weiter.','Every loss is a lesson. Every 10 a level.',10,()=>hjAcN('loss')],
+ ['fast','game','⚡',['#efa027','#854f0b'],'Blitzsieg','Lightning win','Gewinne in höchstens 25 Zügen. Alle 3 eine Stufe.','Win in 25 moves or fewer. Every 3 a level.',3,()=>hjAcN('fast')],
+ ['long','game','🏃',['#9c8fc4','#3e3366'],'Marathon','Marathon','Spiele eine Partie mit mindestens 60 Zügen. Alle 3 eine Stufe.','Play a game of 60+ moves. Every 3 a level.',3,()=>hjAcN('long')],
+ ['mate_p','game','♟',['#b4b2a9','#444441'],'Bauernmatt','Pawn mate','Setze mit einem Bauernzug matt – selten und wunderschön.','Deliver mate with a pawn move.',1,()=>hjAcN('mate_p')],
+ ['mate_n','game','♞',['#b4b2a9','#444441'],'Springermatt','Knight mate','Setze mit dem Springer matt.','Deliver mate with a knight.',1,()=>hjAcN('mate_n')],
+ ['mate_b','game','♝',['#b4b2a9','#444441'],'Läufermatt','Bishop mate','Setze mit dem Läufer matt.','Deliver mate with a bishop.',1,()=>hjAcN('mate_b')],
+ ['mate_r','game','♜',['#b4b2a9','#444441'],'Turmmatt','Rook mate','Setze mit dem Turm matt.','Deliver mate with a rook.',1,()=>hjAcN('mate_r')],
+ ['mate_q','game','♛',['#b4b2a9','#444441'],'Damenmatt','Queen mate','Setze mit der Dame matt.','Deliver mate with the queen.',1,()=>hjAcN('mate_q')],
+ ['mate_k','game','♚',['#e0b43a','#7a4d00'],'Königsmatt','King mate','Setze matt, indem dein König zieht – eine echte Rarität (meist per Abzugsschach oder Rochade).','Deliver mate with a king move – a real rarity.',1,()=>hjAcN('mate_k')],
+ ['share','social','✉️',['#c9a25a','#5b4220'],'Rätselbote','Puzzle messenger','Schicke Freunden eine Stellung als „Löse meine Stellung“. Alle 5 eine Stufe.','Send friends a “solve my position” puzzle. Every 5 a level.',5,()=>hjAcN('share')],
+ ['crest','social','🛡️',['#a3c47a','#3d5a1e'],'Wappenträger','Crest bearer','Schaffe eine Weekly Mission – jede Woche gibt es ein neues Wappen.','Complete a weekly mission – a new crest every week.',1,()=>(HJ.s.badges||[]).length]];
+const HJ_CAT={open:['Eröffnung','Opening'],mid:['Mittelspiel','Middlegame'],end:['Endspiel','Endgame'],tac:['Taktik','Tactics'],safe:['Sicherheit','Safety'],game:['Partien','Games'],social:['Gemeinsam','Together'],story:['Reise und Meilensteine','Journey and milestones'],opp:['Siege gegen Gegner','Wins against opponents']};
+function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
+ HJ_RA.forEach(([id,cat,ico,col,td,te,xd,xe,step,src])=>{const c=src()||0,n=Math.floor(c/step);A.push({id,cat,ico,col,t:de?td:te,info:de?xd:xe,n,c,step,ok:n>0,p:step>1?c%step/step:0,d:n?(step>1?`${c%step} / ${step} ${de?'zur nächsten Stufe':'to next level'}`:(de?'erreicht':'earned')):(step>1?`${c} / ${step}`:(de?'noch offen':'not yet'))})});
+ HJ_MOT.forEach(([k,n,ico,dt,de1,en1])=>{const c=hjThN(k),t=Math.floor(c/n);A.push({id:'mot_'+k,cat:'tac',ico,t:de?de1:en1,info:de?`Löse ${n} Aufgaben zum Motiv „${dt[0]}“ ohne Hilfe. Jede weitere ${n} gibt eine Stufe mehr.`:`Solve ${n} ${dt[1]} puzzles without help. Every ${n} more is another level.`,n:t,c,step:n,ok:t>0,p:c%n/n,d:`${c%n} / ${n} ${de?dt[0]:dt[1]}`,col:['#7fa7c9','#23405e']})});
+ HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>{const ch=HCH.find(c=>c.id==s.ch);A.push({id:'st_'+s.k,cat:'story',ico:ch.ico,t:HL(s,'reward'),info:(de?'Kapitel der Heldenreise: ':'Journey chapter: ')+HL(ch,'t'),d:HL(ch,'t'),ok:!!S.done[s.k]&&!S.skip[s.k],n:S.done[s.k]&&!S.skip[s.k]?1:0,col:['#c9a25a','#5b4220']})});
+ A.push({id:'master',cat:'story',ico:'🏆',t:de?'Meister':'Master',info:de?'Besiege Turmalin im Turm oder spiele Remis gegen ihn.':'Beat or draw Turmalin.',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:!!(S.res&&['win','draw'].includes(S.res.turm2)),n:S.res&&['win','draw'].includes(S.res.turm2)?1:0,col:['#e0b43a','#7a4d00']});
+ const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({id:'streak'+n,cat:'story',ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,info:de?`Schaffe dein Tagesziel (${HJ_GOAL} Aufgaben) an ${n} Tagen in Folge.`:`Reach your daily goal on ${n} days in a row.`,d:`${Math.min(st,n)} / ${n}`,ok:st>=n,n:st>=n?1:0,col:['#e98a3a','#8a3a10']}));
+ [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({id:'elo'+n,cat:'story',ico:i,t:'Elo '+n,info:de?`Erreiche ${n} Elo in Partien gegen deine Gegner in der App.`:`Reach ${n} Elo in games against the app's opponents.`,d:`${HJ.s.eloBest||HJ.s.elo||0} / ${n}`,ok:(HJ.s.eloBest||0)>=n,n:(HJ.s.eloBest||0)>=n?1:0,col:['#9a86d8','#3d2f7a']}));
+ CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id],w=o?(o.w||0):0;A.push({id:'opp_'+c.id,cat:'opp',av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,info:(de?`Gewinne eine Partie gegen ${c.n} (≈ ${c.elo}). Jeder weitere Sieg zählt mit.`:`Win a game against ${c.n} (≈ ${c.elo}). Every further win counts.`),d:'≈ '+c.elo,ok:w>0,n:typeof w=='number'?w:(w?1:0),col:['#b8a27a','#4f3d22']})});
+ return A}
+function hjAchCheck(){const seen=HJ.s.acSeen=HJ.s.acSeen||{},de=HJ_DE();let first=!Object.keys(seen).length;
+ hjAch().forEach(a=>{const was=seen[a.id]||0;if(a.n>was){if(!first)hjToast((de?'Errungenschaft: ':'Achievement: ')+a.t+(a.n>1?' ×'+a.n:''),'🏅');seen[a.id]=a.n}});hjSave()}
+function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:['#8a8a8a','#3a3a3a'];
+ return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="#fff" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ok?o.ico:'🔒'}</text></svg>`}
+/* ---------- Kacheln auf der Trainerseite ---------- */
+function wmWeekStreak(){const B=(HJ.s.badges||[]).map(b=>b.wk);let n=0,d=Date.now()-7*HJ_DAY;for(let k=0;k<60;k++){const wk=wmKey(d);if(B.includes(wk)){n++;d-=7*HJ_DAY}else break}if(HJ.s.wm&&HJ.s.wm.done&&B.includes(HJ.s.wm.wk))n++;return n}
+function wmMisHTML(M){const de=HJ_DE();if(!M)return`<p class="hint">${de?'Die Mission entsteht aus deinen analysierten Partien – lade die Trainerseite, sobald sie ausgewertet sind.':'The mission is built from your analysed games.'}</p>`;
+ const T=WM_T[M.type]||WM_T.play,left=Math.max(0,Math.ceil((M.start+7*HJ_DAY-Date.now())/HJ_DAY)),pr=Math.round(M.p/M.target*100),co=coach(),txt=M.txt||(wmWhy(M)+' '+wmL(M.type,1).replace('{n}',M.target)),ws=wmWeekStreak();
+ return`<div class="wmt wmmis${M.done?' done':''}"><div class="wmh">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:M.wk},true)}<div><small>Weekly Mission · ${de?'KW':'W'} ${+M.wk.split('-W')[1]}</small><b>${esc(wmL(M.type,0))}</b><small>${M.done?(de?'Geschafft – Wappen erhalten!':'Done – crest earned!'):(de?`noch ${left} ${left==1?'Tag':'Tage'}`:`${left} day${left==1?'':'s'} left`)}${ws?` · 🛡️ ${ws} ${de?(ws==1?'Woche':'Wochen')+' in Folge':'week'+(ws==1?'':'s')+' in a row'}`:''}</small></div></div>
+  <div class="cobub mini"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b><p>${esc(txt)}</p></div></div>
+  <div class="hjpr"><i style="width:${pr}%"></i></div><small class="wmc">${M.p} / ${M.target} · ${de?'zählt in Partien gegen Bots, importierten Partien und Puzzles':'counts in bot games, imported games and puzzles'}</small></div>`}
+function wmMini(id,crest,lbl,val,sub,pr){return`<button class="tvmt" id="${id}">${crest}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${pr!=null?`<span class="tvmpr"><i style="width:${pr}%"></i></span>`:''}<small>${sub}</small></span></button>`}
+function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsure(),B=HJ.s.badges||[],A=hjAch(),aok=A.filter(a=>a.ok).length;
+ let h=`<p class="gl-h tvmh">${de?'Aufgaben':'Tasks'}</p>`;
+ const Dg=HJ.s.day||{},dn=Dg.d==hjToday()?Dg.n:0,sn=hjStreak(),ws=wmWeekStreak();
+ let m='';
+ m+=wmMini('tvm-goal',hjCrest({ico:'🔥',col:['#e0874a','#7a3410'],ok:sn>0||dn>0},true),HJT('goal'),`${Math.min(dn,HJ_GOAL)} / ${HJ_GOAL}`,sn?`🔥 ${sn} ${de?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}`:(de?'heute starten':'start today'),Math.round(Math.min(dn,HJ_GOAL)/HJ_GOAL*100));
+ if(M){const T=WM_T[M.type]||WM_T.play;m+=wmMini('tvm-mis',hjCrest({ico:T.ico,col:T.col,ok:true,wk:M.wk},true),`Mission · ${de?'KW':'W'} ${+M.wk.split('-W')[1]}`,esc(wmL(M.type,0)),`${M.p} / ${M.target}${ws?` · 🛡️ ${ws}`:''}`,Math.round(M.p/M.target*100))}
+ else m+=wmMini('tvm-mis',hjCrest({ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),'Weekly Mission','–',de?'entsteht bald':'coming soon');
+ const D=SO.daily,I=SO.inbox;
+ if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`🔥 ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
+ if(I){const open=(I.in||[]).filter(x=>x.res==null).length;m+=wmMini('tvm-in',hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true),de?'Löse meine Stellung':'Solve my position',open?`${open} ${de?'neu':'new'}`:(de?'Freunde':'Friends'),de?'öffnen →':'open →')}
+ el.innerHTML=h+`<div class="tvmini">${m}</div>`;try{tvCompact()}catch(e){stErr(e)}
+ const g=$('tvm-goal');if(g)g.onclick=()=>{const best=Math.max(HJ.s.bestStreak||0,sn);hjModal('tvmw',esc(HJT('goal')),`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span></div>
+  <table class="tvmtab"><tr><td>🔥 ${de?"Tagesziel-Serie":"Daily goal streak"}</td><td>${sn} ${de?'Tage':'days'}</td></tr><tr><td>🏆 ${de?'Beste Serie':'Best streak'}</td><td>${best} ${de?'Tage':'days'}</td></tr><tr><td>🧩 ${de?'Tagesrätsel-Serie':'Daily puzzle streak'}</td><td>${(SO.daily&&SO.daily.streak)||0} ${de?'Tage':'days'}</td></tr><tr><td>🛡️ ${de?'Missionen in Folge':'Missions in a row'}</td><td>${ws} ${de?'Wochen':'weeks'}</td></tr></table>
+  <p class="hint">${de?`Jeden Tag ${HJ_GOAL} Dinge erledigen – Aufgaben, Partien, Eröffnungen oder Endspiele. Wer einen Tag auslässt, beginnt die Serie von vorn.`:`Do ${HJ_GOAL} things every day – puzzles, games, openings or endgames.`}</p>`)};
+ const mi=$('tvm-mis');if(mi)mi.onclick=()=>hjModal('tvmw','Weekly Mission',wmMisHTML(M));
+ const dy=$('tvm-day');if(dy)dy.onclick=()=>{const w=hjModal('tvmw',de?'Tagesrätsel':'Daily puzzle',soTilesHTML().split('<button class="wmt wma" id="soinbox"')[0]);try{soBind()}catch(e){stErr(e)};w.querySelectorAll('.cobtns .btn').forEach(b=>b.addEventListener('click',()=>{w.classList.add('hide');document.body.classList.remove('modal-on')}))};
+ const ib=$('tvm-in');if(ib)ib.onclick=()=>soInbox();
+}
+function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
+ w.innerHTML=`<div class="ced hjmod"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b">${body}</div></div>`;
+ w.classList.remove('hide');document.body.classList.add('modal-on');const close=()=>{w.classList.add('hide');document.body.classList.remove('modal-on')};w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};return w}
+function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
+ let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
+ b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk,lbl:x.lbl})}<b>${esc(wmL(x.type,0))}</b><small>${esc(x.lbl||x.wk.replace('-W',' · '+(de?'KW ':'W')))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
+ const tot=A.reduce((x,a)=>x+(a.n||0),0);b=`<p class="hint">${de?`${A.filter(a=>a.ok).length} von ${A.length} freigeschaltet · insgesamt ${tot}-mal erreicht. Tippe auf eine Errungenschaft für die Erklärung.`:`${A.filter(a=>a.ok).length} of ${A.length} unlocked · ${tot} times in total. Tap one for details.`}</p>`+b;
+ const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<button class="ach${a.ok?'':' off'}" data-ach="${esc(a.id)}"><span class="achc">${hjCrest(a)}${a.n>1?`<i class="achn">×${a.n}</i>`:''}</span><b>${esc(a.t)}</b>${a.step>1?`<span class="achp"><i style="width:${Math.round((a.p||0)*100)}%"></i></span>`:''}<small>${esc(a.d||'')}</small></button>`).join('')}</div>`:'';
+ ['open','mid','end','tac','safe','game','social','story','opp'].forEach(k=>{b+=grp(HJ_CAT[k][de?0:1],A.filter(a=>a.cat==k))});
+ const w=hjModal('achw',de?'Errungenschaften':'Achievements',b);
+ w.querySelectorAll('[data-ach]').forEach(el=>el.onclick=()=>{const a=A.find(x=>x.id==el.dataset.ach);if(!a)return;const box=w.querySelector('.achdet')||document.createElement('div');box.className='achdet';
+  box.innerHTML=`<div class="achdh"><span class="achc">${hjCrest(a)}${a.n>1?`<i class="achn">×${a.n}</i>`:''}</span><div><b>${esc(a.t)}</b><small>${a.n?(de?`${a.n}-mal erreicht`:`earned ${a.n}×`):(de?'noch nicht erreicht':'not yet earned')}${a.step>1?` · ${de?'Stufe alle':'level every'} ${a.step}`:''}</small></div><button class="btn" data-cl="1" aria-label="close">✕</button></div><p>${esc(a.info||a.d||'')}</p>${a.step>1?`<div class="achp big"><i style="width:${Math.round((a.p||0)*100)}%"></i></div><small>${esc(a.d)}</small>`:''}`;
+  const bd=w.querySelector('.ced-b');bd.insertBefore(box,bd.firstChild);box.querySelector('[data-cl]').onclick=()=>box.remove();bd.scrollTo({top:0,behavior:'smooth'})});
+ }
+
+/* ---------- Gegner-Steckbrief (Üben → Gegner → Erkunden) ---------- */
+async function oppProfile(c){const de=HJ_DE();if(!c)return;
+ const render=()=>{const D=TV.data||{},nm=c.n.toLowerCase(),G=(D.games||[]).filter(g=>{const o=(g.my_color=='w'?g.black:g.white)||'';return g.my_color&&o.split(' (≈')[0].replace(/-Bot$/,'').toLowerCase()==nm});
+  const loc=(HJ.s.opp||{})[c.id]||{w:0,d:0,l:0,g:0,acc:[],blun:0};let w=loc.w,d=loc.d,l=loc.l;
+  G.forEach(g=>{const me=g.my_color=='w'?'1-0':'0-1';if(g.result==me)w++;else if(g.result=='1/2-1/2')d++;else if(g.result&&g.result!='*')l++});
+  const n=w+d+l,accs=[...loc.acc,...G.map(g=>g.summary&&g.summary.acc).filter(x=>x!=null)],acc=accs.length?Math.round(accs.reduce((a,b)=>a+b,0)/accs.length):null;
+  const sg=G.filter(g=>g.summary),bl=sg.reduce((a,g)=>a+(g.summary.blun||0),0)+loc.blun,bn=sg.length+(loc.cg||0),mot={hang:0,mated:0,mate:0,other:0};
+  sg.forEach(g=>{for(const k in mot)mot[k]+=(g.summary.mot&&g.summary.mot[k])||0});const mt=Object.values(mot).reduce((a,b)=>a+b,0);
+  const op={};G.forEach(g=>{if(g.opening){const k=g.opening.split(':')[0].trim();op[k]=(op[k]||0)+1}});
+  const fav=(c.fav&&c.fav.length?c.fav:[...(c.ow||[]),...(c.ob||[])]).slice(0,8);
+  const meet=HJ_GATE[c.id]?hjLockTx(c.id).replace(/^🔒 /,''):'';const ch=HCH.find(x=>x.boss==c.id);
+  const kpi=(v,l)=>`<div class="opk"><b>${v}</b><small>${l}</small></div>`;
+  let b=`<div class="ophead"><span class="opav"${hjAv(c.id)}>${esc(c.e)}</span><div><b>${esc(c.n)}</b> <span class="elo">≈ ${c.elo}</span><p>${esc(c.d||c.sub||'')}</p>${ch?`<small>${esc(HJT('chapter'))} ${HCH.indexOf(ch)+1} · ${esc(HL(ch,'t'))}</small>`:''}</div></div>`;
+  b+=`<div class="opks">${kpi(n,de?'Partien':'Games')}${kpi(`${w}–${d}–${l}`,de?'S–R–N':'W–D–L')}${kpi(acc!=null?acc+' %':'–',de?'Ø Genauigkeit':'Avg. accuracy')}${kpi(bn?(bl/bn).toFixed(1).replace('.',de?',':'.'):'–',de?'Patzer/Partie':'Blunders/game')}</div>`;
+  if(n){const pw=Math.round(w/n*100),pd=Math.round(d/n*100);b+=`<div class="opbar"><i class="w" style="width:${pw}%"></i><i class="d" style="width:${pd}%"></i><i class="l" style="width:${100-pw-pd}%"></i></div>`}
+  b+=`<h4 class="ach-h">${de?'Seine Lieblingseröffnungen':'Favourite openings'}</h4><div class="chips">${fav.map(x=>`<span class="chip">${esc(x)}</span>`).join('')||'–'}</div>`;
+  if(Object.keys(op).length)b+=`<h4 class="ach-h">${de?'Gegen dich gespielt':'Played against you'}</h4><div class="chips">${Object.entries(op).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<span class="chip">${esc(k)} · ${v}</span>`).join('')}</div>`;
+  if(mt){b+=`<h4 class="ach-h">${de?'Deine Fehler gegen ihn':'Your mistakes against them'}</h4>`+['hang','mated','mate','other'].map(k=>`<div class="opm"><span>${esc(T('tv.l.mot.'+k))}</span><span class="bar"><i style="width:${Math.round(mot[k]/mt*100)}%"></i></span><b>${mot[k]}</b></div>`).join('')}
+  if(G.length)b+=`<h4 class="ach-h">${de?'Letzte Partien':'Recent games'}</h4>`+G.slice(0,5).map(g=>{const me=g.my_color=='w'?'1-0':'0-1',r=g.result==me?'✓':g.result=='1/2-1/2'?'½':'✗';return`<div class="opg"><b>${r}</b><span>${esc((g.opening||'').split(':')[0]||'–')}</span><small>${g.played_at?new Date(g.played_at*1000).toLocaleDateString(de?'de-DE':'en-GB'):''}${g.summary&&g.summary.acc!=null?' · '+g.summary.acc+' %':''}</small></div>`}).join('');
+  if(!n)b+=`<p class="hint">${de?`Noch keine Partien gegen ${esc(c.n)}. Spiel eine – die Statistik füllt sich von selbst.`:`No games against ${esc(c.n)} yet. Play one – the stats fill up by themselves.`}</p>`;
+  if(meet)b+=`<p class="hint">${esc(meet)}</p>`;
+  b+=`<div class="cobtns opbtns"><button class="btn pri" id="opplay">${de?'Spielen':'Play'}</button><button class="btn" id="opexp">${de?'Eröffnungen erkunden':'Explore openings'}</button></div>`;
+  const w0=hjModal('opw',(de?'Steckbrief: ':'Profile: ')+esc(c.n),b);
+  $('opplay').onclick=()=>{w0.querySelector('[data-x]').click();try{newBotGame(c)}catch(e){stErr(e)}};
+  $('opexp').onclick=()=>{w0.querySelector('[data-x]').click();prepExplore();renderGegner();window.scrollTo({top:0,behavior:'smooth'})}};
+ render();
+ if(!TV.data&&window.__SERVER&&typeof api=='function'){try{TV.data=await api('/api/insights');TV.sk=null;if(!$('opw').classList.contains('hide'))render()}catch(e){stErr(e)}}}
+

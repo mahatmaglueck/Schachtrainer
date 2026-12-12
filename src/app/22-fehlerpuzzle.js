@@ -1,0 +1,200 @@
+/* ================= Fehler-Puzzle (gleicher Fokus-Rahmen wie die Analyse) ================= */
+const P={list:[],n:0,res:{},k:null,fen:null,pv:[],step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:null,anim:null,why:false};
+function puzzleList(){return GV.cls.map((c,k)=>k).filter(k=>myMove(k)&&GV.cls[k]&&(isBook(k)||(!GV.cls[k].unsure&&['mmate','blun','mist'].includes(kind(k))&&GV.an[k]&&GV.an[k].best)))}
+function loadPRes(){try{P.res=JSON.parse(ls.get('ot-pz-'+GV.id,'{}'))||{}}catch(e){P.res={}}}
+function savePRes(){ls.set('ot-pz-'+GV.id,JSON.stringify(P.res));if(window.__SERVER)srvSave({puzzles:P.res,summary:srvSummary()})}
+function openPuzzle(onlyFailed){
+ if(!GV.cls.length)return;
+ loadPRes();let L=puzzleList();if(onlyFailed){const f=L.filter(k=>P.res[k]!='ok');if(f.length)L=f}
+ if(!L.length){$('gstarthint').textContent='Keine Fehler-Puzzles – in dieser Partie gibt es keine klaren Fehler.';return}
+ zSetMode('puzzle');Z.open=true;Z.flip=GV.my=='b';
+ P.list=L;startP(0);log('Puzzle',`${L.length} Puzzles gestartet${onlyFailed?' (nur nicht gelöste)':''}`);
+}
+function startP(n){
+ const k=P.list[n];Object.assign(P,{hinted:false,n,k,fen:GV.fens[k],pv:isBook(k)?GV.op.line.uci.slice(k):GV.an[k].pv.slice(),step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:k>0?GV.uci[k-1]:null,anim:null,why:false});
+ renderPuzzle();
+}
+const pMe=()=>GV.fens[P.k].split(' ')[1];
+const pMate=()=>kind(P.k)=='mmate';
+function pApply(u){const g=new Chess(P.fen);const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)return null;P.fen=g.fen();P.last=u;P.anim=u;return{g,m}}
+async function pTap(n){
+ if(P.state!='try'||P.busy)return;
+ const g=new Chess(P.fen),p=g.get(n);
+ if(p&&p.color==g.turn()){P.sel=P.sel==n?null:n;renderPuzzle();return}
+ if(!P.sel)return;
+ const legal=g.moves({square:P.sel,verbose:true}).filter(m=>m.to==n);if(!legal.length){P.sel=null;renderPuzzle();return}
+ const m=g.move({from:P.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined}),u=m.from+m.to+(m.promotion||'');
+ P.sel=null;
+ const expected=P.pv[P.step];let ok=u==expected||g.in_checkmate();
+ if(!ok&&isBook(P.k)&&u!=GV.uci[P.k]){P.tries++;P.msg=`${de(m.san)} ist nicht der Theoriezug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();return}
+ if(!ok&&P.step==0&&u==GV.uci[P.k]){P.tries++;P.msg='Das war dein Zug aus der Partie – such einen besseren.';P.bad=true;renderPuzzle();return}
+ if(!ok){
+  P.busy=true;P.msg='Prüfe deinen Zug …';P.bad=false;renderPuzzle();
+  const e=await evalPos(g.fen(),500);P.busy=false;
+  if(!e||e.src=='keine'||(e.depth<8&&e.src!='Regel')){P.msg='Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.';P.bad=true;log('Puzzle','Prüfung unsicher → nicht gewertet');renderPuzzle();return}
+  const me=pMe(),ref=P.step==0?GV.an[P.k]:null;
+  if(pMate())ok=isMateFor(e,me)||e.mate===0;
+  else if(ref)ok=pov(ref,me)-pov(e,me)<0.08;
+  if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
+ }
+ if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
+ const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;
+ if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
+ // Antwort des Gegners
+ P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();
+ setTimeout(async()=>{
+  let rep=P.pv[P.step];if(!rep){const e=await evalPos(P.fen,400);rep=e.best;P.pv=P.pv.concat(e.pv||[])}
+  if(rep){pApply(rep);P.step++}
+  P.busy=false;P.msg='Und jetzt?';renderPuzzle();
+ },550);
+}
+function pDone(solved){
+ P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
+ P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
+ log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
+ renderPuzzle();claudeComment(P.k);
+}
+function pHint(){
+ if(P.state!='try'||P.busy)return;const u=P.pv[P.step];if(!u)return;
+ if(P.hinted){pSolution();return}
+ P.usedHelp=true;P.hinted=true;P.hint=u.slice(0,2);P.msg='Tipp: Diese Figur zieht. Nochmal tippen zeigt die Lösung.';P.bad=false;renderPuzzle();
+}
+function pSolution(){
+ if(P.state!='try'||P.busy)return;
+ P.busy=true;P.hint=null;P.sel=null;
+ const steps=pMate()?P.pv.slice(P.step):[P.pv[P.step]];let i=0;
+ const tick=()=>{if(i>=steps.length||!Z.open||Z.mode!='puzzle'){P.busy=false;pDone(false);return}if(!pApply(steps[i])){P.busy=false;pDone(false);return}P.step++;i++;renderPuzzle();setTimeout(tick,650)};
+ tick();
+}
+function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}
+function renderPuzzle(){
+ if(!Z.open||Z.mode!='puzzle')return;
+ if(!$('zsheet').classList.contains('hide'))renderChat();
+ const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
+ const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" style="background:${P.state=='solved'?'#2f7d4f':'#c0392b'}">${P.state=='solved'?'✓':'✗'}</span>`;
+ const mk={};if(P.hint)mk[P.hint]='hint';
+ cgRender($('zboard'),{fen,flip:Z.flip,last:!done&&P.last?P.last:null,sel:P.sel,marks:mk,badges:bdg,onTap:pTap});const zb=$('zboard');$('zov').innerHTML='';
+ if(P.anim&&!REDUCED){const u=P.anim;P.anim=null;const size=zb.clientWidth/8,col=s=>{const f=s.charCodeAt(0)-97;return Z.flip?7-f:f},row=s=>{const r=+s[1]-1;return Z.flip?r:7-r};const sq=zb.querySelector(`.sq[data-s="${u.slice(2,4)}"]`),pc=sq&&sq.querySelector('.pc');
+  if(pc){sq.style.overflow='visible';sq.style.zIndex=5;pc.style.transition='none';pc.style.transform=`translate(${(col(u.slice(0,2))-col(u.slice(2,4)))*size}px,${(row(u.slice(0,2))-row(u.slice(2,4)))*size}px)`;void pc.offsetWidth;pc.style.transition='transform .28s cubic-bezier(.25,.8,.25,1)';pc.style.transform='translate(0,0)'}}
+ else P.anim=null;
+ // Bewertungsbalken im Puzzle verbergen (würde die Lösung verraten)
+ $('zeval').style.visibility=P.state=='try'?'hidden':'visible';
+ if(P.state!='try'&&!done){const e=GV.an[P.k],v=pov(e,GV.my);$('zevalfill').style.width=((v+1)/2*100)+'%';$('zevaltx').textContent=fmtEval({cp:e.cp===null||e.cp===undefined?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate===null||e.mate===undefined?null:(GV.my=='w'?e.mate:-e.mate)})}
+ // Karte
+ const ic=$('zicon'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc'),num=$('znum');$('zev').textContent='';
+ const N=P.list.length;
+ if(done){
+  const ok=P.list.filter(k=>P.res[k]=='ok').length,retry=P.list.filter(k=>P.res[k]=='retry').length;
+  ic.textContent='🏁';ic.style.background='#2f7d4f';num.textContent='';lb.textContent='Runde geschafft';
+  renderCommentP(tx,{kurz:`${ok} von ${N} auf Anhieb gelöst${retry?`, ${retry} mit Hilfe`:''}.`,besser:'',warum:''});src.textContent='';
+ }else{
+  num.textContent=`${P.n+1}/${N}`;const me=pMe()=='w'?'Weiß':'Schwarz';
+  if(P.state=='try'){
+   ic.textContent='?';ic.style.background='#3a7dd6';lb.textContent=`${me} am Zug`;
+   const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
+   renderCommentP(tx,{kurz:P.msg||(isBook(P.k)?`Finde den Theoriezug (${GV.op.line.name}).`:mate?`Finde das Matt in ${mate}.`:'Finde den besten Zug.'),bad:P.bad,besser:'',warum:`In deiner Partie hast du hier ${sanNum(GV.fens[P.k],[GV.san[P.k]])} gespielt – ${LABEL[kind(P.k)]}.`});
+   src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
+  }else{
+   const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?'#2f7d4f':'#c0392b';
+   lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
+   const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
+   renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
+   src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
+  }
+ }
+ // Fortschritt
+ const col={ok:'#2f7d4f',retry:'#d4a017',fail:'#c0392b'};
+ $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" style="left:${N==1?50:(i/(N-1))*100}%;background:${col[P.res[k]]||'var(--mute)'};opacity:${P.res[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" style="left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
+ $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>{if(!P.busy)startP(+b.dataset.n)});
+ $('zprev').disabled=done||P.n==0||P.busy;$('znext').disabled=done||P.n>=N-1||P.busy;zNavLbl();
+ // Knöpfe
+ const t=P.state=='try';
+ $('zshow').textContent=done?'Alle nochmal':(P.hinted?'Lösung':'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':(t?'Überspringen':(P.n+1<N?'Nächstes':'Fertig'));
+ $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
+ $('zgo').classList.toggle('pri',!t||done);
+}
+function renderCommentP(el,c){
+ el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
+ if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
+ if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
+}
+
+let SAMPLE=null;
+(async()=>{try{const c=window.claude;if(c&&c.use){SAMPLE=await c.use('sample')}}catch(e){SAMPLE=null}$('gchat').classList.toggle('hide',!SAMPLE);$('gchatoff').classList.toggle('hide',!!SAMPLE);$('zchatb').classList.toggle('dim',!SAMPLE)})();
+function asciiBoard(fen){const B=parse(fen.split(' ')[0]);let s='';for(let r=7;r>=0;r--){s+=(r+1)+' ';for(let f=0;f<8;f++)s+=(B[sqn(f,r)]||'.')+' ';s+='\n'}return s+'  a b c d e f g h'}
+function gContext(){
+ const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,fen=GV.fens[i],a=GV.an[i];
+ const prev=i>0?`Letzter Zug: ${sanNum(GV.fens[i-1],[GV.san[i-1]])}${GV.cls[i-1]?' (Bewertung der Analyse: '+CL[GV.cls[i-1].k][0]+')':''}`:'Startstellung';
+ const nxt=i<GV.san.length?`In der Partie folgte: ${sanNum(fen,[GV.san[i]])}${GV.cls[i]?' ('+CL[GV.cls[i].k][0]+')':''}`:'Partie zu Ende';
+ const eng=a?`Stockfish: ${fmtEval(a)} (Sicht Weiß), bester Zug ${a.best?sanNum(fen,pvSan(fen,[a.best],1)):'–'}, Hauptlinie ${sanNum(fen,pvSan(fen,a.pv,6))}`:'Keine Engine-Bewertung vorhanden (Tool engine_analyse nutzen).';
+ const from=Math.max(0,i-10),moves=(from>0?'… ':'')+sanNum(GV.fens[from],GV.san.slice(from,i));
+ return `Spieler: Weiß ${GV.headers.White||'?'} (${GV.headers.WhiteElo||'?'}), Schwarz ${GV.headers.Black||'?'} (${GV.headers.BlackElo||'?'}). Der Nutzer spielt ${GV.my=='w'?'Weiß':'Schwarz'}.\nLetzte Züge bis hier: ${moves||'(keine)'}\nAktuelle Stellung (FEN): ${fen}\n${asciiBoard(fen)}\n${prev}\n${nxt}\n${eng}`;
+}
+const SYS=aiLang('Du bist ein geduldiger Schachtrainer für einen Anfänger (ca. 800 Elo). Antworte auf Deutsch, sehr kurz: höchstens 2 Sätze, maximal 40 Wörter, kein Einleitungssatz, mit deutscher Notation (K, D, T, L, S, Bauernzüge ohne Buchstaben). Stütze jede Aussage über Züge und Bewertungen auf die mitgelieferten Engine-Daten oder rufe das Tool engine_analyse auf – erfinde keine Varianten. Wenn die Rechentiefe gering ist oder du dir unsicher bist, sag das ausdrücklich. Du kannst nichts auf dem Brett verändern, nur erklären. Erkläre Ideen (Drohung, Plan, Figur hängt, Matt-Muster) statt nur Züge aufzuzählen.');
+const chatTools=[{name:'engine_analyse',description:'Bewertet eine Schachstellung mit Stockfish. Eingabe: fen (FEN-String), optional zug (Zug in SAN oder UCI, der vorher ausgeführt wird). Liefert Bewertung aus Sicht von Weiß, besten Zug und Hauptlinie in SAN.',inputSchema:{type:'object',properties:{fen:{type:'string'},zug:{type:'string'}},required:['fen']},
+ execute:async inp=>{if(GV.toolCalls>=4)throw new Error('Limit: höchstens 4 Engine-Abfragen pro Frage');const g=new Chess();if(!g.load(String(inp.fen||'')))throw new Error('Ungültige FEN');GV.toolFens.push(g.fen());if(inp.zug){const m=g.move(String(inp.zug),{sloppy:true});if(!m)throw new Error('Zug nicht erlaubt: '+inp.zug)}
+  GV.toolCalls++;const tt=performance.now(),e=await evalPos(g.fen(),600);GV.toolLog.push(`engine_analyse(${inp.zug?esc(String(inp.zug))+' in ':''}…${g.fen().split(' ')[0].slice(-14)}) → ${fmtEval(e)} · ${Math.round(performance.now()-tt)} ms`);log('Tool',GV.toolLog[GV.toolLog.length-1]);return{fen:g.fen(),bewertung_weiss:fmtEval(e),bester_zug:e.best?pvSan(g.fen(),[e.best],1)[0]:null,hauptlinie:pvSan(g.fen(),e.pv,6).join(' '),rechentiefe:e.depth,quelle:e.src}}}];
+const DE2EN={K:'K',D:'Q',T:'R',L:'B',S:'N'};
+function verifyMoves(text,i){
+ const toks=[...new Set((text.match(/(?:^|[\s(,;:„"'])((?:[KDTLS][a-h]?[1-8]?x?[a-h][1-8]|[a-h]x[a-h][1-8](?:=[DTLS])?|[a-h][18]=[DTLS]|O-O(?:-O)?|0-0(?:-0)?)[+#]?)/g)||[]).map(s=>s.trim().replace(/^[\s(,;:„"']+/,'')))];
+ if(!toks.length)return{ok:[],bad:[]};
+ const fens=new Set();const add=f=>f&&fens.add(f);
+ for(let k=Math.max(0,i-3);k<=Math.min(GV.fens.length-1,i+3);k++)add(GV.fens[k]);
+ [i-1,i,i+1].forEach(k=>{const a=GV.an[k];if(a&&a.pv){const g=new Chess(GV.fens[k]);a.pv.slice(0,8).forEach(u=>{if(g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]}))add(g.fen())})}});
+ (GV.toolFens||[]).forEach(add);
+ const ok=[],bad=[];
+ toks.forEach(tk=>{const en=tk.replace(/^[KDTLS]/,c=>DE2EN[c]).replace(/=([DTLS])/,(m,c)=>'='+DE2EN[c]).replace(/0/g,'O');let legal=false;for(const f of fens){const g=new Chess(f);if(g.move(en,{sloppy:true})){legal=true;break}}(legal?ok:bad).push(tk)});
+ return{ok,bad};
+}
+let chatAbort=null;
+const MAXQ=3;
+// Fragen zählen je Zug (Stellung): beim Weiterklicken in der Analyse gibt es für den nächsten Zug wieder neue Fragen
+function ctxIdx(){return Z.open?(Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k)):GV.i}
+function ctxKey(){return Z.open&&Z.mode=='puzzle'?'p'+P.k:'a'+ctxIdx()}
+const qLeft=()=>MAXQ-GV.chat.filter(m=>m.role=='user'&&!m.failed&&m.key==ctxKey()).length;
+async function ask(q){
+ q=(q||'').trim();if(!q||!SAMPLE||chatAbort)return;if(qLeft()<=0){renderChat();return}
+ if(q.length>600)q=q.slice(0,600);
+ const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,where=i>0?'nach '+sanNum(GV.fens[i-1],[GV.san[i-1]]):'Startstellung';
+ const key=ctxKey();GV.chat.push({role:'user',content:q,shown:q.replace(/^\(Puzzle-Modus:[^)]*\)\s*/,''),where,key});
+ const ctx=gContext(),hist=GV.chat.filter(m=>m.key==key).slice(-6);
+ const msgs=hist.map((m,k)=>({role:m.role,content:m.role=='user'&&k==hist.length-1?`${SYS}${coPersona()}\n\n--- Partie-Kontext ---\n${ctx}\n--- Frage ---\n${m.content}`:(m.role=='assistant'?m.content.slice(0,400):m.content)}));
+ const ctxChars=msgs.reduce((s,m)=>s+m.content.length,0);
+ const ans={role:'assistant',content:'',shown:'Denke nach …',pending:true,where,key};GV.chat.push(ans);renderChat();
+ chatAbort=new AbortController();GV.toolCalls=0;GV.toolLog=[];GV.toolFens=[];const t0=performance.now();let timedOut=false;
+ const to=setTimeout(()=>{timedOut=true;chatAbort&&chatAbort.abort()},180000);
+ log('Claude',`Frage gesendet · ${ctxChars} Zeichen Kontext · ${hist.length} Nachrichten`);
+ try{
+  const r=await SAMPLE(msgs,{signal:chatAbort.signal,cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.shown=text;renderChat(true)}});
+  ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,2).join('')),280);ans.shown=ans.content;
+  const v=verifyMoves(r.text,i);ans.check=v;
+  const dt=((performance.now()-t0)/1000).toFixed(1).replace('.',',');
+  ans.meta=`${dt} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls==1?'':'n'} · ${ctxChars} Zeichen Kontext${r.modelApplied?' · '+r.modelApplied:''}`;
+  ans.trace=[...GV.toolLog,`Züge in der Antwort geprüft: ${v.ok.length} legal${v.bad.length?', '+v.bad.length+' nicht bestätigt':''}`,'Tokenkosten: von der Seite nicht messbar'];
+  log('Claude',`Antwort · ${dt} s · ${GV.toolCalls} Tool-Aufrufe · ${v.bad.length} unbestätigte Züge`);
+ }catch(e){
+  const code=e&&e.code;
+  if(timedOut||code=='aborted'||(e&&e.name=='AbortError')){ans.content=ans.shown=='Denke nach …'?'':ans.shown;ans.shown=(ans.content||'')+(timedOut?' (Ich habe zu lange gebraucht – frag gern nochmal.)':' (Abgebrochen.)');log('Claude',timedOut?'Zeitüberschreitung (60 s)':'vom Nutzer abgebrochen')}
+  else{log('Claude',`Fehler: ${code||'unbekannt'}`);
+   if(code=='not_granted'){GV.chat.pop();GV.chat.pop();$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
+   else{ans.failed=true;GV.chat[GV.chat.length-2].failed=true;ans.content='';ans.shown=code=='rate_limited'?'Gerade ist viel los – frag gleich nochmal.':coach().off}}
+ }
+ clearTimeout(to);ans.pending=false;chatAbort=null;renderChat();
+}
+function renderChat(streaming){
+ const el=$('gmsgs');el.innerHTML='';
+ const key=ctxKey(),left=qLeft();
+ $('gtitle').textContent=`${coach().e} ${coach().n}`;
+ GV.chat.filter(m=>m.key==key).forEach(m=>{
+  if(m.role=='user'){const u=document.createElement('p');u.className='cqu';u.textContent='Du ('+m.where+'): '+m.shown;el.appendChild(u);return}
+  const w=document.createElement('div');w.innerHTML=coBubHTML(esc(m.shown),m.pending?'think':'');const d=w.firstChild.querySelector('.cotx');
+  if(m.check&&m.check.bad.length){const w=document.createElement('div');w.className='warn';w.textContent='⚠ Nicht bestätigt: '+m.check.bad.join(', ')+' – diese Züge sind in den betrachteten Stellungen nicht legal oder nicht eindeutig. Im Zweifel gilt Stockfish.';d.appendChild(w)}
+  if(m.meta){const det=document.createElement('details');det.className='tr';const s=document.createElement('summary');s.textContent=m.meta;det.appendChild(s);(m.trace||[]).forEach(x=>{const l=document.createElement('div');l.textContent=x;det.appendChild(l)});d.appendChild(det)}
+  el.appendChild(w.firstChild)});
+ $('gsend').textContent=chatAbort?'Stopp':'Fragen';
+ const lock=left<=0&&!chatAbort;
+ if($('gleft'))$('gleft').textContent=left>0?`${left}/${MAXQ} Fragen übrig`:'Limit erreicht';$('gquick').classList.toggle('hide',lock);$('gq').disabled=lock;$('gq').placeholder=lock?'Limit erreicht – weiter zur nächsten Stellung':'Deine Frage …';document.querySelectorAll('#gquick button').forEach(b=>b.disabled=lock||!!chatAbort);$('gsend').disabled=lock;
+ if(!el.children.length){const h=document.createElement('div');h.className='hint';h.innerHTML=coBubHTML(esc(coach().ask));el.appendChild(h.firstChild)}
+ if(!streaming)el.scrollTop=el.scrollHeight;
+}
+

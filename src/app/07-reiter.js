@@ -1,0 +1,53 @@
+/* ================= Eröffnungs-Auswahl (Katalog → Weiß-Eröffnungen / Schwarz-Verteidigungen) ================= */
+const LINES=DATA.flatMap(d=>d.lines.map(l=>({l,g:d.label})));
+const nmF=x=>(l)=>l.name.includes(x),grpF=k=>(l,g)=>g==k;
+const PREFS={w:[['Italienisch',nmF('Italienisch')],['Spanisch',nmF('Spanisch')],['Schottisch',nmF('Schottisch')],['Vierspringerspiel',nmF('Vierspringer')],['Königsgambit',nmF('Königsgambit')],['Wiener Partie',nmF('Wiener')],
+  ['Damengambit',(l,g)=>g=='1.d4'&&l.uci[1]&&l.uci[1].startsWith('d7d5')&&l.uci[2]&&l.uci[2].startsWith('c2c4')],['Katalanisch',nmF('Katalanisch')],['London-System',nmF('London')],['Trompowsky',nmF('Trompowsky')],
+  ['Königsbauer (1.e4) allgemein',grpF('1.e4')],['Damenbauer (1.d4) allgemein',grpF('1.d4')],['Réti (1.Sf3)',grpF('1.Sf3')],['Englisch (1.c4)',grpF('1.c4')],['Königsfianchetto (1.g3)',grpF('1.g3')],
+  ['Larsen (1.b3)',grpF('1.b3')],['Bird (1.f4)',grpF('1.f4')],['Van-Geet (1.Sc3)',grpF('1.Sc3')],['Polnisch (1.b4)',grpF('1.b4')],['Grob (1.g4)',grpF('1.g4')]],
+ b:[['Sizilianisch',nmF('Sizilianisch (')],['Französisch',nmF('Französisch (')],['Caro-Kann',nmF('Caro-Kann')],['Skandinavisch',nmF('Skandinavisch')],['Pirc',nmF('Pirc')],['Modern',l=>l.name=='Modern'||l.name=='Modern gegen d4'],
+  ['Aljechin',nmF('Aljechin')],['Nimzowitsch-Verteidigung',nmF('Nimzowitsch')],['Owen-Verteidigung',nmF('Owen')],['Philidor',nmF('Philidor')],['Russisch (Petrow)',nmF('Russisch')],['Offene Spiele (1…e5)',(l,g)=>g=='1.e4'&&l.uci[1].startsWith('e7e5')],
+  ['Nimzo-Indisch',nmF('Nimzo-Indisch')],['Damenindisch',nmF('Damenindisch')],['Königsindisch',l=>l.name=='Königsindisch'],['Grünfeld',nmF('Grünfeld')],['Benoni',l=>l.name=='Benoni'||l.name=='Altbenoni'],['Benko-Gambit',nmF('Benko')],
+  ['Damengambit abgelehnt',nmF('Damengambit abgelehnt')],['Damengambit angenommen',nmF('Damengambit angenommen')],['Slawisch',nmF('Slawisch')],['Albin-Gegengambit',nmF('Albin')],['Tschigorin',nmF('Tschigorin')],
+  ['Holländisch',nmF('Holländisch (')],['Altindisch',nmF('Altindisch')],['Englund-Gambit',nmF('Englund')],['From-Gambit',nmF('From-Gambit')]]};
+const PREF_ALL=[...PREFS.w,...PREFS.b];
+function normPref(p){if(PREF_ALL.some(([k])=>k==p))return p;const k=PREF_ALL.find(([k])=>k.startsWith(p)||p.startsWith(k.split(' ')[0]));return k?k[0]:p}
+function prefLines(prefs){const out=new Set();(prefs||[]).forEach(p=>{const e=PREF_ALL.find(([k])=>k==normPref(p));LINES.forEach(({l,g})=>{if(e?e[1](l,g):l.name.includes(p))out.add(l)})});return[...out]}
+function renderPrefChips(id,col,sel){const set=new Set((sel||[]).map(normPref)),list=PREFS[col].map(([k])=>k);const extra=[...set].filter(x=>!list.includes(x));
+ $(id).innerHTML=[...list,...extra].map(k=>`<button type="button" class="chip pch${set.has(k)?' on':''}" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+ $(id).querySelectorAll('.pch').forEach(b=>b.onclick=()=>b.classList.toggle('on'))}
+function prefChipsVal(id){return[...$(id).querySelectorAll('.pch.on')].map(b=>b.dataset.p)}
+/* Lieblingsvarianten der eingebauten Gegner auf die Auswahlnamen umstellen */
+CHARS.forEach(c=>{c.ow=(c.ow||[]).map(normPref);c.ob=(c.ob||[]).map(normPref)});
+function charBook(c){
+ const h=game.history({verbose:true}).map(m=>m.from+m.to),prefs=side=='w'?c.ob:c.ow,cands=[];
+ prefLines(prefs).forEach(l=>{if(l.uci.length<=h.length)return;if(h.every((u,i)=>l.uci[i].slice(0,4)==u))cands.push(l)});
+ if(!cands.length)return null;const l=cands[Math.floor(Math.random()*cands.length)];return{u:l.uci[h.length],l};
+}
+
+/* ================= Hauptreiter: Lernen | Üben | Spielen ================= */
+const TABS={trainer:['coach'],held:['held'],lernen:['auto','man','taktik','endspiel'],ueben:['game','gegner'],spielen:['spiel']};
+const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'lernen';
+const EXTM=['prep','tactic','endg','match'];
+function extG(){return mode=='prep'?PR.g:mode=='tactic'?(TC.vg||TC.g):mode=='endg'?EG.g:mode=='match'?MT.g:null}
+function subSel(){
+ document.querySelectorAll('.lsub button').forEach(b=>b.classList.toggle('on',b.dataset.l==(view=='auto'||view=='man'?'open':view)));
+ document.querySelectorAll('.usub button').forEach(b=>b.classList.toggle('on',b.dataset.u==view));
+}
+function goTab(t){let v;if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
+document.querySelectorAll('.lsub button').forEach(b=>b.onclick=()=>{let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
+document.querySelectorAll('.usub button').forEach(b=>b.onclick=()=>{const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v))});
+function infoBlocks(v){[...$('info').children].forEach(el=>{const vw=(el.dataset.vw||'auto man').split(' ');el.classList.toggle('hide',!vw.includes(v))})}
+function extRow(a,b){$('preprow').classList.remove('hide');$('prepa').textContent=a;$('prepb').textContent=b;const sh=$('prepshare');if(sh){sh.classList.toggle('hide',!(mode=='tactic'&&window.__SERVER));sh.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
+$('prepa').onclick=()=>{if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};
+$('prepb').onclick=()=>{if(mode=='match')mtCopy();else if(mode=='prep')prepB();else if(mode=='tactic')tacB();else if(mode=='endg')endB()};
+function extEnter(m){mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
+ ['colrow','drillrow','playrow','promo','nav'].forEach(x=>$(x).classList.add('hide'));$('confirm').classList.add('hide');msg('');trace('')}
+function extArrows(){return mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
+function extTap(n){if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
+function extCard(){if(mode!='tactic')$('tacrate').classList.add('hide');if(mode=='match')return mtCard();if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
+function extSel(n){const g=extG(),p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n);if(!mv){sel=null;draw();return null}const u=sel+n+(mv.promotion?'q':'');sel=null;return{u,mv}}
+function weighted(list){const tot=list.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[u,w]of list){r-=w;if(r<=0)return u}return list[0][0]}
+function mvUci(g,u){return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
+function uciSan(g,u){const t=new Chess(g.fen());const m=mvUci(t,u);return m?m.san:u}
+

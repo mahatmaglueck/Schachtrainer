@@ -1,0 +1,45 @@
+{const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
+function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
+function setView0(v){
+ try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
+ view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
+ const tab=tabOf(v);if(tab=='lernen')ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);if(tab=='ueben')ls.set('ot-usub',v);
+ const gm=v=='game',sp=v=='spiel',hv=v=='held',tv=v=='coach'||hv;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);
+ $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
+ infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
+ document.body.classList.toggle('spielv',sp||['taktik','endspiel'].includes(v));
+ $('autobox').classList.add('hide');$('manbox').classList.toggle('hide',v!='man');
+ if(v=='man'){$('rep').value='custom';const pk=ls.get('ot-pick','');W=Math.max(0,DATA.findIndex(d=>d.lines.includes(line)));if(pk&&BOOT){const[k,n]=pk.split('|');const wi=DATA.findIndex(d=>d.key==k);if(wi>=0){const l=DATA[wi].lines.find(x=>x.name==n);if(l){W=wi;line=l}}}$('manbox').dataset.init=1}
+ else if(v=='auto'&&$('rep').value=='custom')$('rep').value='0';
+ $('gmain').classList.toggle('hide',!gm);$('zen').classList.toggle('hide',!gm);if(!gm){Z.open=false;sheet(null)}document.querySelector('.note').classList.toggle('hide',v!='auto'&&v!='man');$('grid').classList.toggle('hide',gm||tv);$('head').classList.toggle('game',gm);$('info').classList.toggle('hide',gm||tv);
+ if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;if(hv)hjOpen();else tvOpen();return}
+ if(gm){mode='game';reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;prevKey=null;
+  ['colrow','drillrow','playrow','promo','confirm'].forEach(id=>$(id).classList.add('hide'));$('nav').classList.remove('hide');
+  msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
+ if(mode=='game'){mode='learn';prevKey=null}
+ if(sp){oTab('spiel','list');loadCust();renderChars();loadBots();loadOppResults();BOOT=false;{const R=spLoad();if(R){SP.c=R.c;ls.set('ot-char',R.c);side=R.side;SP.resume=R;try{renderChars()}catch(e){stErr(e)}}}setMode('play',true);return}
+ if(v=='gegner'){oTab('gegner','list');$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);loadCust();BOOT=false;openPrep(ls.get('ot-gegner',SP.c));loadBots();return}
+ if(v=='taktik'){BOOT=false;tacOpen();return}
+ if(v=='endspiel'){BOOT=false;endOpen();return}
+ if(v=='auto'){const r=REP[+$('rep').value||0];W=r.w;line=r.line;side=r.side}
+ allB=false;info();renderWhite();renderBlack();if(v=='man')pickOpen(BOOT?!ls.get('ot-pick',''):true);repLabel();BOOT=false;setMode(['drill','learn'].includes(mode)?mode:'learn',true);
+}
+$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
+document.addEventListener('keydown',e=>{if(mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
+
+{const sel=$('zlang');sel.innerHTML=L10N.langs.map(l=>`<option value="${l}"${l==LANG?' selected':''}>${esc(L10N.names[l]||l)}</option>`).join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{ls.set('ot-lang',sel.value);location.reload()}}
+document.documentElement.lang=LANG;applyT();
+(async()=>{if(!window.__SERVER||typeof api!='function')return;try{const o=await api('/api/l10n');const j=JSON.stringify(o||{});if(j!=ls.get('ot-l10o','{}')){ls.set('ot-l10o',j);L10O=o||{};applyT();try{coMenu()}catch(e){stErr(e)}if(view=='coach')tvRender()}}catch(e){stErr(e)}})();
+gInit();
+{const s0=ls.get('ot-rep','0');if(REP[+s0])$('rep').value=s0}
+if(window.__NC){const g=$('zmenub');if(g)g.classList.add('hide');const zn=$('znav');if(zn&&!$('zflip2')){const b=document.createElement('button');b.className='zarr';b.id='zflip2';b.setAttribute('aria-label',T('menu.flip'));b.title=T('menu.flip');b.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg>';b.onclick=()=>$('zflip').click();zn.appendChild(b)}}
+setView(['man','game','spiel','gegner','taktik','endspiel','coach','held'].includes(ls.get('ot-view','auto'))?ls.get('ot-view','auto'):'auto');
+{const m=/match=(\d+)/.exec(location.hash);if(m)setTimeout(()=>mtOpen(+m[1]),300)}
+{const m=/go=([a-z]+)/.exec(location.hash);if(m)setTimeout(()=>{try{const g=m[1];
+ if(['imp','sync','exp'].includes(g)){if(view!='game')setView('game');setTimeout(()=>$(g=='imp'?'zimp':g=='sync'?'zsync':'zexp').click(),200)}
+ else if(g=='expo')$('zexpo').click();
+ else if(g=='reset'){try{stgResetAsk()}catch(e){stErr(e)}}
+ else if(g=='inbox'){goTab('trainer');setTimeout(async()=>{await soLoad();soInbox()},600)}
+ else if(g=='daily'){(async()=>{await soLoad();soDaily()})()}
+ else if(g=='log'){if(view!='game')setView('game');setTimeout(()=>sheet('zlogsheet'),200)}
+ history.replaceState(null,'',location.pathname+location.search)}catch(e){stErr(e)}},400)}

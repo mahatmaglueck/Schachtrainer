@@ -2,8 +2,9 @@ const acorn=require('acorn'),walk=require('acorn-walk'),fs=require('fs');
 const root=process.argv[2];
 const html=fs.readFileSync(root+'/src/trainer.html','utf8');const lines=html.split('\n');
 const start=lines.indexOf('<script>',829),end=lines.lastIndexOf('</script></body></html>');
-let js=lines.slice(start+1,end).join('\n').replace('/*__HERO__*/','').replace(/__L10N__|__DATA__|__NCCFG__/g,'null');
-const hero=fs.readFileSync(root+'/src/hero.js','utf8');
+let js=lines.slice(start+1,end).join('\n').replace(/__L10N__|__DATA__|__NCCFG__/g,'null');
+const APP=fs.readdirSync(root+'/src/app').filter(f=>f.endsWith('.js')).sort();js=js.replace('/*__APP__*/',()=>APP.filter(f=>!/held/.test(f)).map(f=>fs.readFileSync(root+'/src/app/'+f,'utf8')).join('')).replace(/__L10N__|__DATA__|__NCCFG__/g,'null');
+const hero=APP.filter(f=>/held/.test(f)).map(f=>fs.readFileSync(root+'/src/app/'+f,'utf8')).join('');
 const out=new Map();
 function add(s,src){s=s.replace(/\s+/g,' ');for(let f of s.split(/<[^>]*>/)){const t=f.trim();if(!t||!/[A-Za-z]{2}/.test(t))continue;if(/^[\w$.\-#:\/]+$/.test(t)&&!/^[A-Z][a-z]{2,}/.test(t))continue;if(/[{};=<>]|=>|px\b|rgba/.test(t.replace(/\{\w+\}/g,'')))continue;if(!out.has(t))out.set(t,src)}}
 function strs(node,src){walk.full(node,n=>{if(n.type==='Literal'&&typeof n.value==='string')add(n.value,src);if(n.type==='TemplateLiteral'){let s='';n.quasis.forEach((q,i)=>{s+=q.value.cooked;if(i<n.expressions.length)s+='{'+i+'}'});add(s,src)}})}
