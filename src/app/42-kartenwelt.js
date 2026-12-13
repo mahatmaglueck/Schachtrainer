@@ -2,6 +2,13 @@
  * Verbindung zum Wegnetz. Veränderungen werden aus dem Spielstand abgeleitet. */
 function hjLandscape(state,box){
  const reached=k=>!!state.done[k]&&!state.skip?.[k]
+ // Nur visuelle Belohnungen. Die Kapitel bleiben an die Geschichte gebunden.
+ const flag=hjKnownOpenings().length>0
+ const bridge=reached('bru2')||state.cnt?.tac>0
+ const castle=reached('fes2')||egRes().kpk?.help===false
+ const banner=(x,y)=>`<g transform="translate(${x} ${y})" class="jrBanner">
+  <path d="M0 0v-52" stroke="#523524" stroke-width="4"/><circle cy="-53" r="3" fill="#ffdc8d"/>
+  <path class="jrCloth" d="M1-50Q15-56 29-49T55-50L45-39 55-28Q42-21 26-28T1-27Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/></g>`
  const gate=(x,y,open)=>`<g transform="translate(${x} ${y})" class="villageGate ${open?'passable':''}" stroke="#493321" stroke-width="1.7">
   <ellipse rx="25" ry="5" fill="#503920" opacity=".34" stroke="none"/>
   <path fill="#d9b786" d="M-21 0v-24h42V0H10v-10a10 10 0 0 0-20 0V0Z"/>
@@ -49,18 +56,25 @@ function hjLandscape(state,box){
   </g>
  </g>
  ${reached('dorf3')?`<g class="kitchen" transform="translate(399 545)"><circle r="49" fill="url(#lanternLight)"/>${windows(2,8)}</g>`:''}
+ ${flag?banner(483,531):''}
  ${gate(507,560,reached('dorf4'))}
+ <g transform="translate(403 514)" fill="#fff3dc"><g class="jrSmoke"><ellipse rx="6" ry="9"/><ellipse cx="5" cy="-12" rx="9" ry="10"/><ellipse cy="-23" rx="13" ry="9"/></g></g>
+ <g transform="translate(895 329)" fill="#faf6ef" opacity=".65"><path class="jrCloudBank" d="M-89 3q2-21 33-19 10-26 50-16 21-33 60 8 30-7 44 21Q20 9-89 3"/></g>
+ ${HJ_SEASON()?`<g transform="translate(425 717)" fill="white"><g class="jrSnow">${Array.from({length:36},(_,i)=>`<circle cx="${i*71%224}" cy="${i*47%131}" r="${1+i%3*.65}"/>`).join('')}</g></g>`:''}
  <g class="crossing" transform="translate(624 461) rotate(-6)" fill="none" stroke-linecap="round">
-  ${reached('bru2')?'<path d="M-75 0Q0 24 74 1" stroke="#ffcb67" stroke-width="7"/><path d="M-75 0Q0 24 74 1" stroke="#764524" stroke-dasharray="1 6" stroke-width="6"/>':'<path d="M-72-9v21m16-17v21m-16-18 16 10" stroke="#683b21" stroke-width="6"/><path d="M-72-3l16 10" stroke="#ffc67a" stroke-width="2"/>'}
+  ${bridge?'<path d="M-75 0Q0 24 74 1" stroke="#ffcb67" stroke-width="7"/><path d="M-75 0Q0 24 74 1" stroke="#764524" stroke-dasharray="1 6" stroke-width="6"/>':'<path d="M-72-9v21m16-17v21m-16-18 16 10" stroke="#683b21" stroke-width="6"/><path d="M-72-3l16 10" stroke="#ffc67a" stroke-width="2"/>'}
  </g>
- ${gate(781,566,reached('fes2'))}
+ ${gate(781,566,castle)}
+ ${reached('fes2')?banner(807,542):''}
  ${reached('gew2')?'<circle cx="1020" cy="405" r="60" fill="url(#lanternLight)"/>':`<g class="storm" transform="translate(1046 431)">
   <path d="M-85 0Q-98-28-63-31Q-52-54-32-43Q-2-92 32-48Q62-57 69-30Q110-23 88 1Q25 20-85 0" fill="url(#rainBank)" opacity=".86"/>
   <path d="M-32-6l-12 23h10l-8 22 24-29h-10L-15-6" fill="#ffe8ab"/>
  </g>`}
  ${reached('turm2')&&state.res?.turm2==='win'?`<g class="summit" transform="translate(751 176)">
   <path d="M0 9v-59" stroke="#3b241d" stroke-width="4"/>
-  <path d="M1-50Q15-56 29-49T62-50L49-36 60-25Q42-18 26-25T1-24Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/>
-  <path d="M10-44l6 7 6-7 5 9 6-6-4 11-17-3Z" fill="#ffe49e"/></g>`:''}
+  <path class="jrCloth" d="M1-50Q15-56 29-49T62-50L49-36 60-25Q42-18 26-25T1-24Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/>
+  <path d="M10-44l6 7 6-7 5 9 6-6-4 11-17-3Z" fill="#ffe49e"/>
+  <path d="M-17 2L0-4 17 2V18Q17 31 0 39Q-17 31-17 18Z" fill="#633226" stroke="#ffe49e" stroke-width="3"/>
+  <text y="23" text-anchor="middle" fill="#ffe49e" font-size="21">${esc(hjName().trim().slice(0,1).toUpperCase())}</text></g>`:''}
  </svg>`
 }

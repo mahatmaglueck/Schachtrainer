@@ -39,7 +39,18 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  if(oldNet)oldNet.remove()
  $('tvskills').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
  if(v)h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
+ if(window.__SERVER&&!$('tvc-cloud'))g.insertAdjacentHTML("afterend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button>
+ <button class="btn" id="tvc-prefs" aria-label="${esc(stT(['Einstellungen','Settings']))}">${icon('gear')}</button><div id="hjboard" hidden></div></section>`)
  g.innerHTML=h;
+ if($('tvc-cloud')){
+  $('tvc-prefs').onclick=hjSettings
+  $('tvc-cloud').onclick=()=>{
+   const board=$('hjboard')
+   board.hidden=!board.hidden
+   $('tvc-cloud').setAttribute('aria-expanded',String(!board.hidden))
+   if(!board.hidden){HJ.det=null;board.textContent=HJT('load');hjBoard()}
+  }
+ }
  $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
  const learning=$('tvc-learning');if(learning)learning.onclick=()=>tvCrestCollection();

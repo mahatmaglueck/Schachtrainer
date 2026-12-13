@@ -117,20 +117,24 @@ function markup(){
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
   ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
+ // Abzweigungen bleiben erreichbar, auch wenn der Wegpunkt bereits verblasst ist.
+ const sides=hjSideOpen().filter(c=>c.nar||!at('win1')?.open||hjChDone(c))
+ const detours=sides.map(c=>button(icon(c.nar?'flag':'snow',17)+esc(HL(c,'t'))+' · '+esc(hjSideLbl(c)),'side-'+c.id,'alternate')).join('')
  return map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
- <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
+ <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>${detours?`<div class="jrDetours">${detours}</div>`:''}`
 }
 function details(s){
  const {step,c,route}=s
  const actor=hjMentor(step.m)
  const no=c.side?esc(HL(c,'act')):esc(HJT('chapter'))+' '+(HCH.indexOf(c)+1)
  const caption=s.done?esc(HJT('done')):s.open?hjNm(esc(HL(step.task,'say')||HL(step,'t'))):esc(HJT('locked'))
- const link=s.open?button(icon('book',18)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',18)+tr('Zum Standort'),'locate','atlasGo')
+ const link=s.open?button(icon('book',18)+(s.done?tr('Geschichte lesen'):esc(T('journey.resume'))),'enter','atlasGo'):button(icon('locate',18)+tr('Zum Standort'),'locate','atlasGo')
  const other=stations.find(n=>n.open&&!n.done&&n.route!==route)
  const fork=s.open&&other?button(icon(routes[other.route].symbol,17)+other.label,'visit-'+other.id,'alternate'):''
+ if(!s.open)return `<div class="detailText"><div class="atlasTag">${icon('lock')} ${no}</div><h2>${s.label}</h2><p>${caption}</p>${link}</div>`
  return `<div class="cover"><img class="scene" alt="" src="${esc(HJ_IMG+step.k)}.jpg"><div class="actor">${face(actor.id,'',38)}${esc(actor.n)}</div></div>
  <div class="detailText ${route}" style="--portrait:url('${esc(HJ_IMG)}p-${actor.id}.jpg')">
- <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${c.steps.filter(st=>HJ.s.done[st.k]).length}/${c.steps.length}</div><h2>${s.label}</h2><p>${caption}</p>${link}${fork}</div>`
+ <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${esc(hjTaskLabel(c))}</div><h2>${s.label}</h2><p>${caption}</p>${link}${fork}</div>`
 }
 let observer,drag,suppressClick=false
 const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))
@@ -208,7 +212,7 @@ function centerMap(){
 function pan(dir,keyboard=false){
  const area=$('.mapScroll'),v=panVectors[dir]
  const offset=keyboard?.17:.48
- area.scrollBy({left:area.clientWidth*v[0]*offset,top:area.clientHeight*v[1]*offset,behavior:keyboard||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ area.scrollBy({left:area.clientWidth*v[0]*offset,top:area.clientHeight*v[1]*offset,behavior:keyboard||!hjMapMotion()||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 // Nur die zuletzt sichtbaren Werte merken. Ein Neuzeichnen durch Zoom
 // oder Auswahl darf verblasste Stationen nicht wieder aufleuchten lassen.
@@ -220,7 +224,7 @@ function paint(){
   const id=stop.dataset.a,d=Number(stop.style.getPropertyValue('--distance'))
   const from=lastDistances.get(id)??d
   next.set(id,d)
-  if(d>from&&stop.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(hjMapMotion()&&d>from&&stop.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    stop.animate([{opacity:1-.97*from,filter:'blur('+3.2*from+'px)'},{}],{duration:2800,easing:'ease-in-out'})
   }
  }
@@ -232,16 +236,22 @@ function mount(onHome=false){
  expanded=false;zoom=1
  root=document.getElementById('hjAtlas')
  if(!root)return
+ root.classList.toggle('still',!hjMapMotion())
  model()
  paint()
  root.onclick=e=>{
   const b=e.target.closest('button[data-a]')
   if(!b)return
   const a=b.dataset.a
+  if(a.startsWith('side-')){
+   const c=hjSideOpen().find(c=>c.id===a.slice(5))
+   if(c){HJ.open=c.id;HJ.read=null;hjRender();window.scrollTo({top:0})}
+   return
+  }
   if(a.startsWith('pan-'))return pan(a.slice(4))
   if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
   if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
-  if(a==='locate'){zoom=1;pick=here;paint();return}
+  if(a==='locate'){zoom=1;pick=here;paint();$('.stop.hero')?.focus({preventScroll:true});return}
   if(a==='enter'||(home&&a==='visit-'+here&&pick===here)){
    const n=at(pick)
    if(!n?.open)return
@@ -261,6 +271,7 @@ function mount(onHome=false){
   if(n.open&&!n.done){here=pick;selectedRoute=n.route}
   paint()
   if(home)return
+  $('.stop.focus')?.focus({preventScroll:true})
   const detail=$('.detail')
   if(detail.getBoundingClientRect().top>window.innerHeight-135)detail.scrollIntoView({block:'center'})
  }
