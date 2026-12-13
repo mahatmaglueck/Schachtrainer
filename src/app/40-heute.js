@@ -133,14 +133,14 @@ ${tasks.length?`<section class="tdplan">
 </section>`:''}
 <button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas-s.jpg')">
 <small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
-<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
+<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
 <section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
  stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.i];if(t&&t.go)t.go()});
  const g=$('tdgo');if(g)g.onclick=()=>first.go();
- const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;ls.set('ot-journey-view','map');goTab('held')};
+ const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){
  const el=$('today');if(el&&!el.childElementCount)el.textContent=olT('Dein Lernfortschritt wird geladen …','Loading your learning progress …');

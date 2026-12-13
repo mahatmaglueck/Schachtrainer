@@ -54,5 +54,23 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  await page.evaluate(()=>{TC.state='try';tdGo({action:'tac',theme:'pin'})});await page.waitForFunction(()=>mode==='tactic'&&TC.p&&TC.p.id==='fixture');assert.ok(requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));
  // Progress round trip survives reload; snapshot task titles do not disappear after completion.
  await page.waitForTimeout(900);await page.reload();await page.locator('#tdgo').waitFor();assert.equal(await page.evaluate(()=>Object.values(lmGet())[0].learning['w:3'].days.length),1);
+ // Die Hauptaktion muss bei Theo auch oberhalb der mobilen Navigation Platz finden.
+ await page.evaluate(()=>{
+  HJ.s=hjNorm({pro:true,xp:500})
+  HCH.slice(0,2).forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100))
+  HJ.open=null
+  setView('held')
+ })
+ await page.locator('#hjAtlas .actor').waitFor({timeout:5000})
+ assert.match(await page.locator('#hjAtlas .actor').innerText(),/Theo/)
+ const action=await page.locator('#hjAtlas [data-a=enter]').boundingBox()
+ const nav=await page.locator('#sw').boundingBox()
+ assert.ok(action.y+action.height<=nav.y)
+ await page.locator('[data-journey=chapters]').click()
+ await page.setViewportSize({width:320,height:680})
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+ await page.locator('[data-journey=diary]').click()
+ await page.locator('[data-memory=bru2]').click()
+ await page.locator('#jrScene .hjp').first().waitFor()
  assert.deepEqual(errors,[]);console.log('PASS: mobile UI startup, no false reviews, bounded learning, no jump-to-end credit, guided lesson, hint-aware recall, delayed repetition, exact tactic theme, progress reload; no JavaScript page errors.');
  }finally{if(browser)await browser.close();await new Promise(r=>server.close(r))}})().catch(e=>{console.error(e);process.exitCode=1});

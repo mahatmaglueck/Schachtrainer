@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.28.0 – 2026-12-13
+- Unter „Reise“ stehen dein Held, dein Kapitel und der nächste Schritt im Mittelpunkt. Du kannst zwischen Karte, Kapiteln und Reisetagebuch wechseln.
+- Dein Tagebuch sammelt Begegnungen, Siege, Illustrationen und Lernwappen. Du kannst abgeschlossene Szenen erneut lesen, auch nach einem neuen Durchlauf.
+- Lernerfolge verändern Dorf, Brücke, Festung, Pass und Turm. Die Kartenanimationen lassen sich abschalten.
+- Die Helden der Cloud findest du im Profil. Deine bisherigen Freigaben bleiben erhalten.
+
 ## 1.27.0 – 2026-12-13
 - Auf „Heute“ begrüßt dich der Trainer deines aktuellen Reiseschritts. Er bestimmt auch den Tagesplan. Abgehakte Aufgaben bleiben beim Trainerwechsel erhalten.
 - In der Turniertabelle kann die Leitung Spieler abwesend melden und zurückholen. Das gilt ab der nächsten Auslosung. Die laufende Runde, Punkte und Elo bleiben erhalten.
