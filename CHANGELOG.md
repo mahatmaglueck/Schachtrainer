@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.26.1 – 2026-12-13
+- Behebt einen internen Serverfehler in Nextcloud 35 beim Öffnen der Turnierleitung und der Gastseite über den QR-Code.
+
 ## 1.26.0 – 2026-12-13
 - In der Nextcloud öffnest du unter „Spielen → Live → Turnier“ die Turnierleitung. Gäste nehmen per QR-Code ohne Nextcloud-Konto teil. Für den Fernseher gibt es einen eigenen Link.
 - Wähle zwischen ähnlicher Spielstärke, Schweizer System und jeder gegen jeden. Gäste melden ihre Ergebnisse, die Leitung bestätigt sie. Die Tabelle zeigt Punkte und Turnier-Elo.
