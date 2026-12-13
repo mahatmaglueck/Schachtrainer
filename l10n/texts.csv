@@ -265,3 +265,55 @@ prog.recall,Ohne Hilfe · bis zu 10 letzte Versuche,Unaided · last 10 attempts 
 game.retry,Erneut speichern,Retry save,Volver a guardar,Réessayer d’enregistrer,Tentar guardar novamente,重新保存,Сохранить снова,Opnieuw opslaan,Riprova a salvare,Zapisz ponownie,保存を再試行
 game.unsaved,Noch nicht gespeicherte Partien: {n}.,Unsaved games: {n}.,Partidas sin guardar: {n}.,Parties non enregistrées : {n}.,Partidas por guardar: {n}.,未保存的对局：{n}。,Несохранённых партий: {n}.,Niet-opgeslagen partijen: {n}.,Partite non salvate: {n}.,Niezapisane partie: {n}.,未保存の対局：{n}。
 game.noConfirmation,Der Server hat die Speicherung nicht bestätigt.,The server did not confirm the save.,El servidor no confirmó el guardado.,Le serveur n’a pas confirmé l’enregistrement.,O servidor não confirmou a gravação.,服务器未确认保存。,Сервер не подтвердил сохранение.,De server heeft het opslaan niet bevestigd.,Il server non ha confermato il salvataggio.,Serwer nie potwierdził zapisu.,サーバーから保存の確認がありません。
+tour.title,Turnier,Tournament,Torneo,Tournoi,Torneio,锦标赛,Турнир,Toernooi,Torneo,Turniej,大会
+tour.subtitle,Vor Ort spielen und per QR-Code beitreten,Play in person and join by QR code,Juega en persona y únete por QR,Jouer sur place et rejoindre par QR code,Jogar presencialmente e entrar por QR,线下对弈，扫码加入,Очная игра и вход по QR-коду,Speel ter plekke en doe mee via QR-code,Gioca dal vivo e partecipa tramite QR,Graj na miejscu i dołącz kodem QR,会場で対局、QRコードで参加
+tour.player,Spieler,Players,Jugadores,Joueurs,Jogadores,棋手,Игроки,Spelers,Giocatori,Gracze,参加者
+tour.name,Dein Name,Your name,Tu nombre,Ton nom,Seu nome,你的名字,Ваше имя,Je naam,Il tuo nome,Twoje imię,名前
+tour.play,Mitspielen,Join,Participar,Participer,Participar,加入,Участвовать,Meedoen,Partecipa,Dołącz,参加する
+tour.guest,Kein Nextcloud-Konto nötig,No Nextcloud account needed,No necesitas cuenta de Nextcloud,Aucun compte Nextcloud requis,Sem conta Nextcloud,无需 Nextcloud 帐号,Аккаунт Nextcloud не нужен,Geen Nextcloud-account nodig,Nessun account Nextcloud richiesto,Konto Nextcloud nie jest wymagane,Nextcloudアカウント不要
+tour.qr,Spieler-QR,Player QR code,QR de jugadores,QR des joueurs,QR dos jogadores,棋手二维码,QR-код игроков,QR voor spelers,QR giocatori,QR graczy,参加用QR
+tour.invite,Anmeldung öffnen,Open registration,Abrir inscripción,Ouvrir les inscriptions,Abrir inscrições,开放报名,Открыть регистрацию,Inschrijving openen,Apri iscrizioni,Otwórz zapisy,受付開始
+tour.stop,Anmeldung schließen,Close registration,Cerrar inscripción,Fermer les inscriptions,Fechar inscrições,关闭报名,Закрыть регистрацию,Inschrijving sluiten,Chiudi iscrizioni,Zamknij zapisy,受付終了
+tour.until,Gültig bis,Valid until,Válido hasta,Valable jusqu’au,Válido até,有效期至,Действует до,Geldig tot,Valido fino a,Ważny do,有効期限
+tour.tv,TV-Ansicht,TV display,Pantalla de TV,Affichage TV,Tela de TV,电视显示,Экран ТВ,Tv-weergave,Vista TV,Widok TV,テレビ表示
+tour.renew,Link erneuern,Replace link,Renovar enlace,Renouveler le lien,Renovar link,更新链接,Обновить ссылку,Link vernieuwen,Rinnova link,Odnów link,リンクを更新
+tour.copy,Link kopieren,Copy link,Copiar enlace,Copier le lien,Copiar link,复制链接,Копировать ссылку,Link kopiëren,Copia link,Kopiuj link,リンクをコピー
+tour.local,Bitte die Nextcloud-Adresse öffnen,Open your Nextcloud address,Abre tu dirección de Nextcloud,Ouvrez votre adresse Nextcloud,Abra o endereço do Nextcloud,请打开 Nextcloud 地址,Откройте адрес Nextcloud,Open je Nextcloud-adres,Apri il tuo indirizzo Nextcloud,Otwórz adres Nextcloud,Nextcloudのアドレスを開いてください
+tour.round,Runde,Round,Ronda,Ronde,Rodada,轮次,Тур,Ronde,Turno,Runda,ラウンド
+tour.board,Brett,Board,Tablero,Échiquier,Tabuleiro,棋盘,Доска,Bord,Scacchiera,Szachownica,対局台
+tour.boards,Bretter (0 = alle),Boards (0 = all),Tableros (0 = todos),Échiquiers (0 = tous),Tabuleiros (0 = todos),棋盘数（0 为全部）,Доски (0 = все),Borden (0 = alle),Scacchiere (0 = tutte),Szachownice (0 = wszystkie),台数（0＝すべて）
+tour.draw,Nächste Runde auslosen,Pair next round,Sortear siguiente ronda,Tirer la ronde suivante,Sortear próxima rodada,下一轮配对,Жеребьёвка следующего тура,Volgende ronde indelen,Abbina prossimo turno,Losuj kolejną rundę,次の組み合わせ
+tour.standings,Rangliste,Standings,Clasificación,Classement,Classificação,排名,Таблица,Ranglijst,Classifica,Ranking,順位表
+tour.points,Punkte,Points,Puntos,Points,Pontos,积分,Очки,Punten,Punti,Punkty,得点
+tour.settings,Spieler und Einstellungen,Players and settings,Jugadores y ajustes,Joueurs et réglages,Jogadores e ajustes,棋手和设置,Игроки и настройки,Spelers en instellingen,Giocatori e impostazioni,Gracze i ustawienia,参加者と設定
+tour.fair,Ähnliche Spielstärke,Similar strength,Nivel similar,Niveau similaire,Nível semelhante,实力相近,Близкая сила,Gelijke sterkte,Livello simile,Podobny poziom,同程度の棋力
+tour.swiss,Schweizer System,Swiss system,Sistema suizo,Système suisse,Sistema suíço,瑞士制,Швейцарская система,Zwitsers systeem,Sistema svizzero,System szwajcarski,スイス式
+tour.rr,Jeder gegen jeden,Round robin,Todos contra todos,Toutes rondes,Todos contra todos,单循环,Круговая система,Iedereen tegen iedereen,Girone all’italiana,Każdy z każdym,総当たり
+tour.add,Hinzufügen,Add,Añadir,Ajouter,Adicionar,添加,Добавить,Toevoegen,Aggiungi,Dodaj,追加
+tour.save,Speichern,Save,Guardar,Enregistrer,Salvar,保存,Сохранить,Opslaan,Salva,Zapisz,保存
+tour.archive,Frühere Runden,Previous rounds,Rondas anteriores,Rondes précédentes,Rodadas anteriores,往轮,Прошлые туры,Eerdere rondes,Turni precedenti,Poprzednie rundy,過去のラウンド
+tour.undo,Runde zurücknehmen,Undo round,Deshacer ronda,Annuler la ronde,Desfazer rodada,撤销该轮,Отменить тур,Ronde terugdraaien,Annulla turno,Cofnij rundę,ラウンドを取り消す
+tour.end,Turnierdaten löschen und neu starten,Delete tournament data and restart,Borrar el torneo y reiniciar,Supprimer le tournoi et recommencer,Apagar torneio e reiniciar,清除赛事数据并重启,Удалить данные турнира и начать заново,Toernooigegevens wissen en opnieuw beginnen,Elimina i dati e ricomincia,Usuń dane turnieju i zacznij od nowa,大会データを削除して再開
+tour.export,Statistik herunterladen,Download statistics,Descargar estadísticas,Télécharger les statistiques,Baixar estatísticas,下载统计,Скачать статистику,Statistieken downloaden,Scarica statistiche,Pobierz statystyki,統計をダウンロード
+tour.bye,Freilos,Bye,Descanso,Exemption,Folga,轮空,Свободный тур,Vrijstelling,Riposo,Wolny los,不戦勝
+tour.watch,Wartesaal,Waiting room,Sala de espera,Salle d’attente,Sala de espera,等候室,Зал ожидания,Wachtkamer,Sala d’attesa,Poczekalnia,待合室
+tour.win,Gewonnen,Won,Victoria,Victoire,Vitória,胜,Победа,Gewonnen,Vittoria,Wygrana,勝ち
+tour.loss,Verloren,Lost,Derrota,Défaite,Derrota,负,Поражение,Verloren,Sconfitta,Przegrana,負け
+tour.confirm,Bestätigen,Confirm,Confirmar,Confirmer,Confirmar,确认,Подтвердить,Bevestigen,Conferma,Potwierdź,確定
+tour.report,Gemeldet,Reported,Comunicado,Signalé,Informado,已上报,Сообщено,Gemeld,Segnalato,Zgłoszono,報告済み
+tour.clock,Schachuhr,Chess clock,Reloj de ajedrez,Pendule,Relógio de xadrez,棋钟,Шахматные часы,Schaakklok,Orologio,Zegar szachowy,対局時計
+tour.rotate,Drehen,Rotate,Girar,Retourner,Girar,旋转,Повернуть,Draaien,Ruota,Obróć,回転
+tour.pause,Pause,Pause,Pausa,Pause,Pausa,暂停,Пауза,Pauze,Pausa,Pauza,一時停止
+tour.start,Start,Start,Iniciar,Démarrer,Iniciar,开始,Старт,Start,Avvia,Start,開始
+tour.reset,Zurücksetzen,Reset,Restablecer,Réinitialiser,Redefinir,重置,Сбросить,Herstellen,Reimposta,Resetuj,リセット
+tour.tap,Nach dem Zug antippen,Tap after moving,Toca tras mover,Toucher après le coup,Toque após jogar,落子后点击,Нажмите после хода,Tik na je zet,Tocca dopo la mossa,Dotknij po ruchu,指した後にタップ
+tour.flag,Zeit abgelaufen,Time is up,Tiempo agotado,Temps écoulé,Tempo esgotado,超时,Время вышло,Tijd voorbij,Tempo scaduto,Koniec czasu,時間切れ
+tour.back,Zurück,Back,Volver,Retour,Voltar,返回,Назад,Terug,Indietro,Wstecz,戻る
+tour.expired,Zugang abgelaufen. Bitte erneut scannen.,Access expired. Scan again.,Acceso caducado. Escanea de nuevo.,Accès expiré. Scannez à nouveau.,Acesso expirado. Leia novamente.,访问已过期，请重新扫码。,Доступ истёк. Отсканируйте снова.,Toegang verlopen. Scan opnieuw.,Accesso scaduto. Scansiona di nuovo.,Dostęp wygasł. Zeskanuj ponownie.,期限切れです。再度読み取ってください。
+tour.changed,Stand geändert. Bitte erneut prüfen.,State changed. Check again.,Cambios recientes. Revisa de nuevo.,Situation modifiée. Vérifiez à nouveau.,Alteração recente. Confira novamente.,状态已改变，请重新检查。,Данные изменились. Проверьте снова.,Gewijzigd. Controleer opnieuw.,Dati aggiornati. Ricontrolla.,Dane zmienione. Sprawdź ponownie.,更新されました。再確認してください。
+tour.duplicate,Name schon vergeben,Name already taken,Nombre en uso,Nom déjà utilisé,Nome em uso,名字已被使用,Имя занято,Naam al in gebruik,Nome già in uso,Nazwa zajęta,使用中の名前
+tour.invalid,Eingabe prüfen,Check your input,Revisa los datos,Vérifiez la saisie,Confira os dados,请检查输入,Проверьте ввод,Controleer de invoer,Controlla i dati,Sprawdź dane,入力を確認
+tour.limit,Grenze erreicht,Limit reached,Límite alcanzado,Limite atteinte,Limite atingido,达到上限,Достигнут лимит,Limiet bereikt,Limite raggiunto,Osiągnięto limit,上限に達しました
+tour.unfinished,Ergebnisse fehlen,Missing results,Faltan resultados,Résultats manquants,Faltam resultados,尚缺赛果,Не все результаты,Resultaten ontbreken,Risultati mancanti,Brak wyników,未入力の結果あり
+tour.offline,Verbindung prüfen,Check connection,Comprueba la conexión,Vérifiez la connexion,Verifique a conexão,请检查网络,Проверьте соединение,Controleer verbinding,Verifica connessione,Sprawdź połączenie,接続を確認
+tour.leave,Abmelden,Sign out,Salir,Déconnexion,Sair,退出,Выйти,Afmelden,Esci,Wyloguj,ログアウト

@@ -46,6 +46,11 @@ for r in rows[1:]:
         if txt and set(ph.findall(txt)) != ref:
             raise SystemExit(f"Platzhalter passen nicht: {k} ({lang})")
     TEXTS[k] = {lang: txt for lang, txt in zip(LANGS, r[1:]) if txt}
+# Turnierseite erst beim Öffnen laden. Im Trainer selbst bleiben nur Titel und Unterzeile.
+TOUR = {k[5:]: v for k, v in TEXTS.items() if k.startswith("tour.")}
+for key in ("own.white", "own.black", "mt.draw", "ng.time"):
+    TOUR[key] = TEXTS[key]
+TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle")}
 L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
 wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
@@ -148,3 +153,11 @@ for f in ("stockfish-19-lite-single.js", "stockfish-19-lite-single.wasm", "STOCK
 cat = [{"n": l["name"], "g": x["label"], "u": l["uci"]} for x in json.loads(data) for l in x["lines"]]
 wr("engine/app/catalog.json", json.dumps(cat, ensure_ascii=False))
 print("gebaut")
+
+# Nextcloud-Turnier in eigener Seite mit denselben Grundwerten und Icons
+theme = tpl[tpl.index(':root{\n /* Farben'):tpl.index('*{box-sizing:border-box}')]
+tour = rd('turnier/index.html').replace('/*THEME*/',theme).replace('/*CSS*/',rd('turnier/style.css'))
+tour = tour.replace('/*QR*/',rd('vendor/qrcode.js')).replace('/*ICONS*/',rd('app/01b-icons.js'))
+tour = tour.replace('/*LANGS*/',json.dumps(TOUR,ensure_ascii=False,separators=(',',':')))
+tour = tour.replace('/*LOGIC*/',rd('turnier/pairing.js')+rd('turnier/app.js')+rd('turnier/clock.js'))
+wr('templates/turnier.html',tour)
