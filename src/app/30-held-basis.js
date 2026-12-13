@@ -44,6 +44,17 @@ function hjSave(){try{stgCalc()}catch(e){}try{HJ.s.ch=HCH.filter(hjChDone).lengt
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
+  // Bei gleichem Spielstand dürfen spätere Analysefenster keine Wappen zurückstufen.
+  if(h&&typeof h==='object'&&(h.rst||0)===(HJ.s.rst||0)){
+   const levels={...HJ.s.learningCrests}
+   for(const [key,n] of Object.entries(h.learningCrests||{})){
+    if(Number.isInteger(n)&&n>=1&&n<=3)levels[key]=Math.max(n,levels[key]||0)
+   }
+   if(Object.keys(levels).length){
+    h.learningCrests=HJ.s.learningCrests=levels
+    ls.set('ot-hero',JSON.stringify(HJ.s))
+   }
+  }
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
   if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s))){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
   else if(h&&typeof h=='object'&&typeof h.prof=='boolean'&&h.prof!==HJ.s.prof){HJ.s.prof=h.prof;ls.set('ot-hero',JSON.stringify(HJ.s))}

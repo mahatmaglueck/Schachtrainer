@@ -22,6 +22,10 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
   op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(NAR_DAYS-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>${icon('cal')} <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?'✓ '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
   tr+=tvMini('tvc-ach',hjBadge({ico:'🏅',col:['#c9a25a','#5b4220'],n:aok?1:0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
   tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),de?'Wappen':'Crests',String(B.length),de?'Weekly Missions & Saison':'Weekly missions & season');
+  const goals=tvLearningGoals(),earned=goals.filter(g=>g.best);
+  const top=goals.reduce((a,b)=>a.best>=b.best?a:b);
+  tr+=tvMini('tvc-learning',tvLearningCrest(top),esc(T('skill.title')),`${earned.length} / ${goals.length}`,
+    TV_METALS.slice(1).map((_,i)=>esc(tvMetal(i+1))+' '+goals.filter(g=>g.best===i+1).length).join(' · '));
   const now=new Date();tr+=`<button class="tvmt" id="tvc-nar"><span class="hjimg sm narpad tvmav"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="tvmtx"><small>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</small><b>${hv} / ${HNAR.length} Sticker</b><small>${op.length?esc(stT(['jetzt offen','open now'])):nx?'<span>'+esc(stT(['Nächstes Blatt','Next sheet']))+'</span>: '+esc(narFmt(nx.d)):''}</small></span></button>`}catch(e){stErr(e)}
  let tro=$('tvtro');if(!tro){tro=document.createElement('div');tro.id='tvtro'}const tt=$('tvtiles');if(tt&&tt.parentNode&&tro.previousElementSibling!==tt)tt.parentNode.insertBefore(tro,tt.nextSibling);else if(!tro.parentNode)tv.appendChild(tro);
  tro.innerHTML=`<p class="gl-h">${icon('trophy')} <span>${de?'Trophäen':'Trophies'}</span></p><div class="tvmini">${tr}</div>`;
@@ -38,6 +42,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  g.innerHTML=h;
  $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
+ const learning=$('tvc-learning');if(learning)learning.onclick=()=>tvCrestCollection();
  $('tvc-ach').onclick=hjAchOpen;{const c=$('tvc-crest');if(c)c.onclick=hjAchOpen;const n=$('tvc-nar');if(n)n.onclick=narAlbum;document.querySelectorAll('#tvtro [data-narev]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.narev;HJ.read=null;goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
  g.querySelectorAll('[data-tvc]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.tvc];tvPop(esc((c.querySelector('.tvpgh span')||{}).textContent||''),[c])});
  $('tvc-net').onclick=()=>tvPop(esc(de?'Fähigkeiten':'Skills'),[$('tvnet'),$('tvnote')]);

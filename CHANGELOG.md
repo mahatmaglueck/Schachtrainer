@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.27.0 – 2026-12-13
+- Auf „Heute“ begrüßt dich der Trainer deines aktuellen Reiseschritts. Er bestimmt auch den Tagesplan. Abgehakte Aufgaben bleiben beim Trainerwechsel erhalten.
+- In der Turniertabelle kann die Leitung Spieler abwesend melden und zurückholen. Das gilt ab der nächsten Auslosung. Die laufende Runde, Punkte und Elo bleiben erhalten.
+- Unter „Reise“ kannst du direkt im Story-Bereich zwischen Karte und klassischen Kapitelkacheln wechseln. Fortschritt, Spezialkapitel und Rangliste bleiben zugänglich.
+- Im Profil gibt es zehn neue Lernziele, jeweils zwei pro Bereich. Tippe auf eine Kachel, um die Schwellen für Bronze, Silber und Gold zu sehen. Unter „Trophäen“ findest du alle Lernwappen. Die höchste erreichte Stufe bleibt erhalten.
+
 ## 1.26.1 – 2026-12-13
 - Behebt einen internen Serverfehler in Nextcloud 35 beim Öffnen der Turnierleitung und der Gastseite über den QR-Code.
 

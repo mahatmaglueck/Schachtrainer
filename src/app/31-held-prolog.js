@@ -8,7 +8,7 @@ function hjProScenes(){const n=esc(hjName());return[
  {img:'prolog',t:hjProT('Der Brief','The letter'),p:[hjProT(`Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. Und dein Name – <b>${n}</b>.`,`An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – <b>${n}</b>.`),
    hjProT('„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“','“Read it later,” grumbles blind Gustav. “First I want to see how you move.”')],btn:hjProT('Zum Brett ›','To the board ›')},
  {board:true,t:hjProT('Der erste Zug','The first move'),p:[hjProT('Zieh deinen Königsbauern zwei Felder nach vorn – von <b>e2</b> nach <b>e4</b>. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.','Move your king’s pawn two squares – from <b>e2</b> to <b>e4</b>. Tap the piece, then the target square. Or slide it with your finger.')],btn:hjProT('Weiter ›','Next ›')},
- {spot:'#sw',t:hjProT('Der Weg durchs Dorf','The way through the village'),tour:[['held',hjProT('<strong>Reise</strong> – hier bist du. Kapitel für Kapitel, Gegner für Gegner.','<strong>Journey</strong> – you are here. Chapter by chapter, opponent by opponent.')],
+ {spot:'#sw',t:hjProT('Der Weg durchs Dorf','The way through the village'),tour:[['held',hjProT('<strong>Reise</strong> – hier bist du. Kapitel für Kapitel, Gegner für Gegner.','<strong>Journey</strong> – you are here. Chapter by chapter, opponent by opponent.')+' '+esc(T('journey.hint'))],
    ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
    ['train',hjProT('<strong>Trainieren</strong> – Eröffnungen, Taktik und Endspiele. Später auch deine eigenen Partien und deine Fehler daraus.','<strong>Train</strong> – openings, tactics and endgames. Later also your own games and the mistakes in them.')],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
@@ -84,10 +84,11 @@ function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  const rv=hjRevs()[0],de=HJ_DE();
  if(a){const m=hjMentor(a.m);h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(a.task,'say')))}</p><div class="cobtns"><button class="btn pri" data-hjch="${a.ch}">${esc(HJT('next',{t:HL(a,'t')}))}</button></div></div></div>`}
  else h+=`<div class="cobub mini hjsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>${esc(hjMentor('gustav').n)}</b><p>${esc(HJT('fin'))}</p><div id="hjngp"><div class="cobtns"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></div></div></div>`;
- let L='<div class="hjmap">';
+ const classic=ls.get('ot-journey-view','map')==='classic';
+ let L='<div id="hjJournal" class="hjmap">';
  HCH.forEach((c,i)=>{if(!hjChOpen(c))return;const done=hjChDone(c),open=hjChOpen(c),cur=a&&a.ch==c.id,st=c.steps.reduce((x,s)=>x+(HJ.s.stars[s.k]||0),0),duels=c.steps.filter(s=>s.task.type=='duel'&&(s.task.need!='play'||s.k=='dorf4')).length;
   L+=`<button class="hjch${done?' done':''}${cur?' cur':''}${open?'':' lock'}" data-hjch="${c.id}"${open?'':' disabled'}>${hjImg(open?c.steps[0].k:null,open?c.ico:icon('lock'),open?c.g:['#9a948a','#4a4640'],'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${HJT('chapter')} ${i+1}</small><b>${esc(HL(c,'t'))}</b><small>${done?(HJ.s.skip[c.steps[0].k]?HJT('skipped'):HJT('done')+' '+(duels?hjStars(st,3*duels):'✓')):cur?HJT('here'):open?HJT('open'):HJT('locked')}</small></span></button>`});
- L+='</div>';
+ L=classic?L+'</div>':'<section id="hjAtlas" class="hjAtlas"></section>';
  const sk=HCH.find(hjCanSkip);if(sk)L+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`;
  let R='';
  if(typeof HSIDE!='undefined')hjSideOpen().forEach(c=>{const done=hjChDone(c);R+=`<button class="hjch hjside${done?' done':''}" data-hjch="${c.id}">${hjImg(c.steps[0].k,c.ico,c.g,'sm')}<span class="hjcht"><small>${esc(HL(c,'act'))} · ${esc(hjSideLbl(c))}</small><b>${esc(HL(c,'t'))}</b><small>${c.nar?(done?'✓ '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(new Date((narStart(c)||new Date()).getTime()+(NAR_DAYS-1)*HJ_DAY)))):done?(de?'geschafft – Wappen erhalten ❄️':'done – crest earned ❄️'):(de?'nur bis Ende Februar':'until the end of February')}</small></span></button>`});
@@ -95,11 +96,19 @@ function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(HJ.s.ngp)R+=`<div class="hjch hjspec hjinfo"><span class="hjimg sm" style="background:linear-gradient(160deg,#c9a25a,#5b4220)"><span class="hjico">♾️</span></span><span class="hjcht"><small>${de?'Neues Spiel +':'New Game +'}</small><b>${HJT('ngptag',{n:HJ.s.ngp+1})}</b><small>${de?'Gegner sind stärker':'opponents are stronger'}</small></span></div>`;
  R+=`<button class="hjch hjspec" id="hjfigb"><span class="hjimg sm" style="background:linear-gradient(160deg,#9c8fc4,#3e3366)"><img alt="" data-src="${HJ_IMG}figuren.jpg"><span class="hjico">👥</span></span><span class="hjcht"><small>${de?'Galerie':'Gallery'}</small><b>${esc(HJT('figs'))}</b><small>${de?'ansehen →':'view →'}</small></span></button>`;
  if(!(typeof HSIDE!='undefined'&&hjSideOpen().length)&&!rv)R+=`<p class="hint">${de?'Hier erscheinen Saison-Kapitel (Winter: Dezember bis Februar) und Revanchen deiner Gegner.':'Seasonal chapters and rematches appear here.'}</p>`;
- h+=`<div class="hjcols"><div class="hjcol"><p class="gl-h">${icon('book')} ${de?'Story':'Story'}</p>${L}</div><div class="hjcol"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
+ h+=`<div class="hjcols${classic?'':' withAtlas'}"><div class="hjcol"><div class="hjStoryHead"><p class="gl-h">${icon('book')} Story</p>
+ <button type="button" class="btn sm" id="hjLayout">${icon(classic?'map':'book')} <span>${esc(T(classic?'journey.map':'journey.classic'))}</span></button></div>${L}</div><div class="hjcol"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p><div class="hjmap hjmap2">${R}</div></div></div>`;
  h+=`<h3 class="hjh3">${esc(HJT('board'))}</h3><div id="hjboard">${hjBoardHTML()}</div>`;
  if(window.__SERVER)h+=`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label><label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${de?'Meine Charakterseite für andere zeigen':'Show my character page to others'}</label>`;
  h+=`<p class="hjprol"><button class="btn sm" id="hjprolb">${icon('book')} ${hjProT('Prolog nochmal ansehen','Watch the prologue again')}</button></p>`;
- el.innerHTML='<section id="hjAtlas" class="hjAtlas"></section><details id="hjJournal"><summary>'+esc(trRaw('Reisetagebuch'))+'</summary>'+h+'</details>';JourneyAtlas.mount();hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
+ el.innerHTML=h;
+ if(!classic)JourneyAtlas.mount();
+ $('hjLayout').onclick=()=>{
+  ls.set('ot-journey-view',classic?'map':'classic');
+  hjRender();
+  $('hjLayout').focus({preventScroll:true});
+ };
+ hjImgs(el);hjBind(el);{const b=$('hjprolb');if(b)b.onclick=()=>hjProlog(0)}
  el.querySelectorAll('[data-hjskip]').forEach(b=>b.onclick=()=>hjSkip(HCH.find(c=>c.id==b.dataset.hjskip)));
  el.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true));
  const nb=$('hjngpb');if(nb)nb.onclick=hjNgp;const fg=$('hjfigb');if(fg)fg.onclick=()=>{const w=hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`);hjImgs(w)};

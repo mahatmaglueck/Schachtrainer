@@ -190,12 +190,12 @@ final class Tournament {
                     $this->add($s,$in);
                     break;
                 case 'away':
-                    foreach ($s['players'] as &$p) {
-                        if ($p['id']===($in['id'] ?? null)) {
-                            $p['away'] = empty($p['away']);
-                        }
-                    }
-                    unset($p);
+                    // Nur die nächste Auslosung ändert sich. Offene Partien bleiben spielbar.
+                    $index = array_search($in['id'] ?? null, array_column($s['players'], 'id'), true);
+                    $this->requireThat($index !== false);
+                    $this->requireThat(!array_key_exists('away', $in) || is_bool($in['away']));
+                    // Ältere Clients senden nur die ID zum Umschalten.
+                    $s['players'][$index]['away'] = $in['away'] ?? empty($s['players'][$index]['away']);
                     break;
                 case 'settings':
                     $this->requireThat(!$s['rounds'] && in_array($in['mode'] ?? null,['swiss','rr','fair'],true));

@@ -45,7 +45,7 @@ async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveac
 const olT=(de,en)=>HJ_DE()?de:trRaw(de);
 function olActive(){return OTRAIN&&OTRAIN.name===line.name&&OTRAIN.side===side&&['learn','drill'].includes(mode)?OTRAIN:null}
 function olLimit(){const o=olActive();return o?ST_LEARNING.limit(line,side,o.count):line.san.length}
-function olSpec(only){const x=ST_LEARNING.next(REP,lmGet(),coach().id,Date.now(),only);return x?Object.assign({},x,{name:REP[x.rep].line.name,side:REP[x.rep].side}):null}
+function olSpec(only,mentor=coach().id){const x=ST_LEARNING.next(REP,lmGet(),mentor,Date.now(),only);return x?Object.assign({},x,{mentor,name:REP[x.rep].line.name,side:REP[x.rep].side}):null}
 function olStage(o){return o.review?olT('Wiederholen','Review'):o.stage==='see'?olT('Kennenlernen','Discover'):o.stage==='guide'?olT('Mit Hilfe üben','Guided practice'):olT('Selbstständig spielen','Recall')}
 function olTitle(o){return olStage(o)+': '+trRaw(o.name)}
 function olDetail(o){return trRaw(o.side==='b'?'Schwarz':'Weiß')+' · '+olT('Die ersten {n} eigenen Züge','Your first {n} moves').replace('{n}',o.count)+' · '+(o.stage==='see'?olT('Zug für Zug mit Erklärung','Step by step with explanations'):o.stage==='guide'?olT('Hinweise erlaubt','Hints welcome'):olT('ohne Fehler und ohne Hinweise','without mistakes or hints'))}
@@ -77,7 +77,7 @@ function olStatus(){
   if(gap!=null)button(olT('Fehlende Züge ansehen','View skipped moves'),()=>{ply=gap;draw()});
  }
  if(o.done){
-  const next=olSpec(o.rep);
+  const next=olSpec(o.rep,o.mentor);
   if(!o.passed)button(olT('Abschnitt wiederholen','Retry section'),()=>olStart(o,!!HJ.train));
   else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next));
   else{
