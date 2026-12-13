@@ -22,6 +22,7 @@ function setView0(v){
  if(v=='man'){$('rep').value='custom';const pk=ls.get('ot-pick','');W=Math.max(0,DATA.findIndex(d=>d.lines.includes(line)));if(pk&&BOOT){const[k,n]=pk.split('|');const wi=DATA.findIndex(d=>d.key==k);if(wi>=0){const l=DATA[wi].lines.find(x=>x.name==n);if(l){W=wi;line=l}}}$('manbox').dataset.init=1}
  else if(v=='auto'&&$('rep').value=='custom')$('rep').value='0';
  $('gmain').classList.toggle('hide',!gm);$('zen').classList.toggle('hide',!gm);if(!gm){Z.open=false;sheet(null)}document.querySelector('.note').classList.toggle('hide',v!='auto'&&v!='man');$('grid').classList.toggle('hide',gm||tv);$('head').classList.toggle('game',gm);$('info').classList.toggle('hide',gm||tv);
+ syncTopAction()
  if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;if(hv)hjOpen();else if(td)tdOpen();else tvOpen();return}
  if(gm){mode='game';reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;prevKey=null;
   ['colrow','drillrow','playrow','promo','confirm'].forEach(id=>$(id).classList.add('hide'));$('nav').classList.remove('hide');
@@ -42,7 +43,7 @@ document.documentElement.lang=LANG;applyT();
 (async()=>{if(!window.__SERVER||typeof api!='function')return;try{const o=await api('/api/l10n');const j=JSON.stringify(o||{});if(j!=ls.get('ot-l10o','{}')){ls.set('ot-l10o',j);L10O=o||{};applyT();try{coMenu()}catch(e){stErr(e)}if(view=='coach')tvRender()}}catch(e){stErr(e)}})();
 gInit();
 {const s0=ls.get('ot-rep','0');if(REP[+s0])$('rep').value=s0}
-if(window.__NC){const g=$('zmenub');if(g)g.classList.add('hide');const zn=$('znav');if(zn&&!$('zflip2')){const b=document.createElement('button');b.className='zarr';b.id='zflip2';b.setAttribute('aria-label',T('menu.flip'));b.title=T('menu.flip');b.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg>';b.onclick=()=>$('zflip').click();zn.appendChild(b)}}
+if(window.__NC){const zn=$('znav');if(zn&&!$('zflip2')){const b=document.createElement('button');b.className='zarr';b.id='zflip2';b.setAttribute('aria-label',T('menu.flip'));b.title=T('menu.flip');b.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg>';b.onclick=()=>$('zflip').click();zn.appendChild(b)}}
 /* Beim Öffnen immer „Heute“ – außer ein Link führt woandershin */
 setView(/(match|go)=/.test(location.hash)&&['man','game','spiel','gegner','taktik','endspiel','coach','held'].includes(ls.get('ot-view','auto'))?ls.get('ot-view','auto'):'heute');
 {const m=/match=(\d+)/.exec(location.hash);if(m)setTimeout(()=>mtOpen(+m[1]),300)}

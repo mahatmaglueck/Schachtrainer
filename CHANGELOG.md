@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28.1 – 2026-12-13
+- Die Kopfzeile lässt mehr Platz für die Inhalte. Titel und Logo entfallen. Oben rechts findest du die Einstellungen oder am Brett den Zen-Modus.
+- Auf dem Handy sitzt der Knopf direkt neben dem Inhalt. Du kannst ihn im Zen-Modus erneut antippen, um zum normalen Brett zurückzukehren.
+
 ## 1.28.0 – 2026-12-13
 - Unter „Reise“ stehen dein Held, dein Kapitel und der nächste Schritt im Mittelpunkt. Du kannst zwischen Karte, Kapiteln und Reisetagebuch wechseln.
 - Dein Tagebuch sammelt Begegnungen, Siege, Illustrationen und Lernwappen. Du kannst abgeschlossene Szenen erneut lesen, auch nach einem neuen Durchlauf.
