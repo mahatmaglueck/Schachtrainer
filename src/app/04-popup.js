@@ -42,11 +42,11 @@ function pop(){
 }
 const PG={over:null,drawAt:-99};
 async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}
- b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{setTimeout(coEnd,0)}catch(e){stErr(e)}}
+ b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;
  SP.say='Remis? Moment, ich schau mal …';draw();const f=game.fen();let e=null;try{e=await evalPos(f,400)}catch(x){}if(!game||game.fen()!=f||PG.over)return;
  const cp=e?(e.mate!=null&&e.mate!==0?(e.mate>0?10000:-10000):e.cp):0,bot=side=='w'?'b':'w',adv=bot=='w'?cp:-cp,ok=h>=20&&adv<=40;
- if(ok){PG.over={res:'1/2-1/2',why:'agreed'};SP.say=fillSay(pickOne(sayList(c,'draw')),c,null)||'Einverstanden – Remis.';msg('Remis vereinbart.');try{setTimeout(coEnd,0)}catch(x){}}
+ if(ok){PG.over={res:'1/2-1/2',why:'agreed'};SP.say=fillSay(pickOne(sayList(c,'draw')),c,null)||'Einverstanden – Remis.';msg('Remis vereinbart.');try{finishTrainerGame()}catch(x){}}
  else SP.say=h<20?'Remis? Wir haben doch gerade erst angefangen!':adv>200?'Remis? Nicht mit mir – ich stehe besser!':'Remis? Nein, ich spiele weiter.';
  draw()}

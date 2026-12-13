@@ -81,16 +81,23 @@
    const name=me.user[src];if(!name)continue;
    try{res.new[src]=await fn(name,since[src]||0)}catch(e){res.errors[src]=e.message||String(e)}}
   return res}
+ // Dieselbe Zugprüfung wie in der Vorschau, auch bei fehlender Leerzeile,
+ // Zeitkommentaren und 0-0 statt O-O. Das originale PGN bleibt erhalten.
+ function imported(pgn){
+  const parsed=parseGamePgn(pgn)
+  if(typeof parsed==='string')return null
+  return {h:parsed.g.history({verbose:true}),thumb:parsed.g.fen()}
+ }
  // --- PGN-Datei mit vielen Partien ---
  async function ncBulk(txt){
-  const parts=txt.replace(/\r/g,'').split(/\n(?=\s*\[Event\s)/).filter(s=>s.trim()).slice(0,1000);
+  const parts=splitPgn(txt).slice(0,1000);
   const recs=[];let skipped=0;
-  for(const p of parts){const v=check(p.trim());if(!v||v.h.length<4){skipped++;continue}const t=tags(p);
+  for(const p of parts){const v=imported(p.trim());if(!v||v.h.length<4){skipped++;continue}const t=tags(p);
    recs.push(rec('pgn','h:'+await sha(v.h.map(m=>m.from+m.to+(m.promotion||'')).join(' ')+(t.White||'')+(t.Black||'')+(t.Date||'')),p.trim(),v))}
   return send(recs,skipped,null)}
  // --- eine Partie (eingefügt oder aus dem Trainer) ---
  async function ncAdd(b){
-  const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=check(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
+  const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
   return base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})}
  api=async function(path,opt){

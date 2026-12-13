@@ -188,14 +188,20 @@ function tvSkillTiles(D,selected){
  const lm=lmGet()
  const recalls=tvRecallTrend(REP.flatMap(r=>tvRecalls(lm[r.line.name],r)))
  const tac=Object.entries(D.tac?.hist||{}).sort(([a],[b])=>a.localeCompare(b)).map(x=>x[1]).filter(Number.isFinite)
- for(const b of $('tvf').querySelectorAll('[data-f]')){
+ const tiles=$('tvskills')
+ for(const k of TVK){
+  if(tiles.querySelector('[data-f="'+k+'"]'))continue
+  const b=document.createElement('button')
+  b.type='button';b.dataset.f=k;b.onclick=()=>tvFilter(k)
+  tiles.appendChild(b)
+ }
+ for(const b of tiles.querySelectorAll('[data-f]')){
   const k=b.dataset.f,title=T('tv.net.'+k)
   let series=trends[k],caption=T('tv.l.ingames'),unit=' %'
   if(k==='open'&&recalls.length){series=recalls;caption=T('prog.recall')}
   if(k==='tac'&&tac.length){series=tac;caption=T('tv.l.puzrate');unit=''}
   const pts=series.slice(-30),last=pts.at(-1),d=last-pts[0]
   const delta=pts.length<2?'':`<em class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${d}</em>`
-  b.removeAttribute('data-i18n')
   b.className='tvmt tvmc'+(k===selected?' on':'')
   b.setAttribute('aria-pressed',String(k===selected))
   b.innerHTML=`<span class="tvmtx"><small>${esc(title)}</small><b>${last==null?'–':last+unit} ${delta}</b>${tvCurve(pts,title)}<small>${esc(caption)}</small></span>`
@@ -210,7 +216,11 @@ function tvRow(name,meta,v,go,ico,trend){const w=v==null?0:Math.max(3,v*10),c=v=
 function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
 function tvList(){
  const D=TV.data||{},all=D.games||[],Tc=D.tac,f=TVK.includes(TV.f)?TV.f:'open',sk=TV.sk||tvSkills(),W=sk.W,P=sk.P;let h='';
- tvSkillTiles(D,f);
+ for(const b of $('tvf').querySelectorAll('[data-f]')){
+  const on=b.dataset.f===f
+  b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))
+ }
+ try{tvSkillTiles(D,f)}catch(e){stErr(e,'tvSkillTiles')}
  const win=`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`;
  const phRow=k=>{const w=W[k],p=P&&P[k];if(!w)return'';const v=tvSc(w.r,TVREF.ph),pv=p?tvSc(p.r,TVREF.ph):null;
   return tvRow(T('tv.l.phase'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:Math.round(pv*10)+' %'}):''),v,'games')};

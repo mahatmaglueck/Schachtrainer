@@ -153,16 +153,44 @@ function doHuman(m){
 }
 $('undo').onclick=()=>{if(!game||thinking)return;if(view=='spiel'&&CK.tc!='off'&&!PG.over&&!game.game_over()){msg(LANG=='de'?'Mit Uhr gibt es kein Zurücknehmen.':'No takebacks with a clock.');return}if(coachOn()&&!coach().take)return;CO.gen++;CO.busy=CO.wait=false;CO.arrows=[];coSay('');reqId++;game.undo();if(game.turn()!=side)game.undo();if(game.history().length===0&&side=='b'){draw();computer();return}book=bookMatches();sel=null;msg('Zug zurückgenommen.');trace('');draw()};
 $('pdraw').onclick=playDraw;$('presign').onclick=playResign;
+// Ergebnis und Züge vor dem Wechsel der Ansicht festhalten. Die Analyse
+// derselben Schlussstellung verwendet exakt dasselbe PGN (Server-Duplikatschutz).
+function trainerPgn(){
+ const result=hjEloRes()||'*',hu=side==='w',bot=view==='spiel'
+ const opp=bot?oppLabel(curChar()):'Computer'
+ const event=bot?'Partie gegen '+curChar().n:'Trainer-Partie: '+line.name
+ const moves=game.history().map((san,i)=>i%2?san:(i/2+1)+'. '+san).join(' ')
+ const last=game.__archive
+ if(last&&last.moves===moves&&last.result===result)return last.pgn
+ const now=new Date().toISOString(),date=now.slice(0,10).replace(/-/g,'.')
+ const headers={Event:event,Site:'Schachtrainer',Date:date,UTCDate:date,UTCTime:now.slice(11,19),
+  Round:'-',White:hu?'Ich':opp,Black:hu?opp:'Ich',Result:result,GameId:crypto.randomUUID?.()||String(Date.now())}
+ if(!bot)headers.Opening=line.name
+ const tags=Object.entries(headers).map(([k,v])=>'['+k+' "'+v.replace(/["\\\r\n\[\]]/g,' ')+'"]').join('\n')
+ const pgn=tags+'\n\n'+moves+' '+result+'\n'
+ game.__archive={moves,result,pgn}
+ return pgn
+}
+function finishTrainerGame(){
+ const finished=game
+ if(!finished||finished.__finished)return
+ finished.__finished=true
+ setTimeout(()=>{if(game===finished&&view==='spiel')coEnd()},0)
+ if(view!=='spiel'||mode!=='play'||!hjEloRes())return
+ ls.set('ot-spsave','')
+ if(window.__SERVER&&finished.history().length){
+  const pgn=trainerPgn()
+  srvArchiveTrainer(pgn,side,finished.__archive)
+ }
+}
 $('playan').onclick=()=>{
  if(!game||thinking)return;
  if(game.history().length<4){msg('Spiel erst ein paar Züge – dann lohnt sich die Analyse.','bad');return}
- const hu=side=='w',body=game.pgn().replace(/\[.*\]\n?/g,'').trim();
- const opp=view=='spiel'?oppLabel(curChar()):'Computer',ev=view=='spiel'?`Partie gegen ${curChar().n}`:`Trainer-Partie: ${line.name}`;
- const pgnTxt=`[Event "${ev}"]\n[White "${hu?'Ich':opp}"]\n[Black "${hu?opp:'Ich'}"]\n`+(view=='spiel'?'':`[Opening "${line.name}"]\n`)+`[Result "*"]\n\n${body} *\n`;
+ const pgnTxt=trainerPgn(),saved=game.__archive.saved;
  const mySide=side;mode='learn';game=null;
  setView('game');
  const err=loadGame(pgnTxt);if(err){msg(err,'bad');return}
- GV.my=mySide;GV.myKnown=true;GV.showImport=false;$('gpgn').value=pgnTxt;log('Import','Partie aus „Spielen“ übernommen');if(window.__SERVER)srvAddCurrent('trainer');
+ GV.my=mySide;GV.myKnown=true;GV.showImport=false;$('gpgn').value=pgnTxt;log('Import','Partie aus „Spielen“ übernommen');if(window.__SERVER)srvAddCurrent('trainer',pgnTxt,saved);
  if(GV.an.length)classify();gRender();
  if(GV.cls.length){openZen();return}
  GV.intent='analysis';analyse();

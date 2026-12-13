@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.25.1 – 2026-12-13
+- „Heute“ begrüßt dich wieder wie in 1.24.0 mit einer Szene deines Trainers, deinem Tagesplan und einer kleinen Vorschau der Reise. Über „Zur Karte“ öffnest du die große Reisekarte.
+- Im Profil kannst du wieder direkt zwischen Eröffnung, Mittelspiel, Endspiel, Taktik und Sicherheit wechseln. Die Lernkurven bleiben sichtbar.
+- Abgeschlossene Partien gegen Bots erscheinen auch ohne Analyse unter „Trainieren → Deine Partien“. Eine anschließende Analyse verwendet denselben Eintrag.
+- Auch ältere PGN-Importe bleiben nach dem Öffnen sichtbar. Vorschau und Speicherung prüfen die Züge gleich. Fehlgeschlagene Speicherungen kannst du in der Partienliste erneut versuchen.
+
 ## 1.25.0 – 2026-12-12
 - Unter den Trophäen stehen jeweils zwei Lernbereiche nebeneinander. Kleine Kurven zeigen deine Entwicklung aus ausgewerteten Partien, Taktikwertungen und selbstständig gespielten Eröffnungen.
 - Die Reisekarte begrüßt dich auf der Startseite. Tippe auf deinen Helden, um die Geschichte fortzusetzen. Der Tagesplan steht direkt daneben.

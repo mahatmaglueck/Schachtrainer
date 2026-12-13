@@ -14,7 +14,7 @@ function gTab(tb){
 function splitPgn(txt){
  const out=[];let cur=[],moves=false,tags=new Set();
  const flush=()=>{const s=cur.join('\n').trim();if(s)out.push(s);cur=[];moves=false;tags=new Set()};
- for(const ln of String(txt).replace(/\r/g,'').split('\n')){
+ for(const ln of String(txt).replace(/\r\n?/g,'\n').split('\n')){
   const m=ln.match(/^\s*\[(\w+)\s+".*"\]\s*$/);
   if(m&&(moves||tags.has(m[1])))flush();
   if(m)tags.add(m[1]);else if(ln.trim())moves=true;
@@ -30,7 +30,7 @@ function curPgn(){
 function openParsed(txt,src){
  const err=loadGame(txt);if(err){$('gerr').textContent=err;log('Import','abgelehnt: '+err);return false}
  $('gerr').textContent='';msg('');gRender();gTab('list');window.scrollTo({top:0,behavior:'smooth'});
- if(window.__SERVER&&src)srvAddCurrent(src);return true;
+ if(window.__SERVER&&src)srvAddCurrent(src,txt);return true;
 }
 async function importText(txt){
  $('gerr').textContent='';$('gimpmsg').textContent='';$('gpick').classList.add('hide');
@@ -42,7 +42,7 @@ async function importText(txt){
   $('gimpmsg').textContent=`Importiere ${games.length} Partien …`;
   try{const j=await api('/api/games/bulk',{method:'POST',body:JSON.stringify({pgn:txt})});
    const m=`${j.new} neu importiert`+(j.dup?` · ${j.dup} schon vorhanden`:'')+(j.skipped?` · ${j.skipped} übersprungen (leer, zu kurz oder unvollständig)`:'');
-   $('gimpmsg').textContent=m;log('Import',m);await loadList(true);if(j.new||j.dup)gTab('list');$('glmsg').textContent=m}
+   $('gimpmsg').textContent=m;log('Import',m);if(j.new||j.dup)srvShowSource('pgn');await loadList(true);if(j.new||j.dup)gTab('list');$('glmsg').textContent=m}
   catch(e){$('gerr').textContent='Import fehlgeschlagen: '+e.message}
   return}
  // ohne Server: Auswahl, welche Partie geöffnet wird

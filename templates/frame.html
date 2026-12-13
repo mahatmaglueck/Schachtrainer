@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=dd07cd28bd">
+<link rel="stylesheet" href="__STCSS__?v=544858ebe7">
 </head><body><main><button type="button" class="zenx" id="zenx" aria-label="Zen-Modus beenden">✕</button>
 
 <div class="head" id="head">
@@ -61,7 +61,7 @@
  <div id="tvrate"></div>
  <div class="tvgrid">
   <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p><div id="tvprog"></div></div>
-  <div><div class="tvmini" id="tvf"><button data-i18n="tv.net.open" data-f="open">Eröffnung</button><button data-i18n="tv.net.mid" data-f="mid">Mittelspiel</button><button data-i18n="tv.net.end" data-f="end">Endspiel</button><button data-i18n="tv.net.tac" data-f="tac">Taktik</button><button data-i18n="tv.net.safe" data-f="safe">Sicherheit</button></div><div id="tvlist"></div></div>
+  <div><div class="tvmini" id="tvskills"></div><div class="seg sub" id="tvf"><button data-i18n="tv.net.open" data-f="open">Eröffnung</button><button data-i18n="tv.net.mid" data-f="mid">Mittelspiel</button><button data-i18n="tv.net.end" data-f="end">Endspiel</button><button data-i18n="tv.net.tac" data-f="tac">Taktik</button><button data-i18n="tv.net.safe" data-f="safe">Sicherheit</button></div><div id="tvlist"></div></div>
  </div>
 </div>
 <div id="hview" class="hview hide"></div>
@@ -84,6 +84,7 @@
   <div id="gld" class="glist hide">
    <h3 class="gl-h">Meine Partien <small id="glcount"></small></h3>
    <div class="chips" id="glfilter"><button class="chip on" data-s="">Alle</button><button class="chip" data-s="lichess">Lichess</button><button class="chip" data-s="chesscom">Chess.com</button><button class="chip" data-s="pgn">PGN</button><button class="chip" data-s="trainer">Trainer</button></div>
+   <div id="glpending" class="hide" role="status"><span></span> <button type="button" class="btn" data-i18n="game.retry"></button></div>
    <p class="hint" id="glmsg"></p>
    <div id="glrows"></div>
    <button class="btn hide" id="glmore" style="width:100%;margin-top:8px">Mehr laden</button>
@@ -2147,8 +2148,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:ae54b49c09-->
-<script nonce="__NONCE__" src="__STJS__?v=30e408ac4a"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:6344f5407b-->
+<script nonce="__NONCE__" src="__STJS__?v=7936eab9ae"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){
@@ -2231,16 +2232,23 @@ var ENG = (function () {
    const name=me.user[src];if(!name)continue;
    try{res.new[src]=await fn(name,since[src]||0)}catch(e){res.errors[src]=e.message||String(e)}}
   return res}
+ // Dieselbe Zugprüfung wie in der Vorschau, auch bei fehlender Leerzeile,
+ // Zeitkommentaren und 0-0 statt O-O. Das originale PGN bleibt erhalten.
+ function imported(pgn){
+  const parsed=parseGamePgn(pgn)
+  if(typeof parsed==='string')return null
+  return {h:parsed.g.history({verbose:true}),thumb:parsed.g.fen()}
+ }
  // --- PGN-Datei mit vielen Partien ---
  async function ncBulk(txt){
-  const parts=txt.replace(/\r/g,'').split(/\n(?=\s*\[Event\s)/).filter(s=>s.trim()).slice(0,1000);
+  const parts=splitPgn(txt).slice(0,1000);
   const recs=[];let skipped=0;
-  for(const p of parts){const v=check(p.trim());if(!v||v.h.length<4){skipped++;continue}const t=tags(p);
+  for(const p of parts){const v=imported(p.trim());if(!v||v.h.length<4){skipped++;continue}const t=tags(p);
    recs.push(rec('pgn','h:'+await sha(v.h.map(m=>m.from+m.to+(m.promotion||'')).join(' ')+(t.White||'')+(t.Black||'')+(t.Date||'')),p.trim(),v))}
   return send(recs,skipped,null)}
  // --- eine Partie (eingefügt oder aus dem Trainer) ---
  async function ncAdd(b){
-  const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=check(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
+  const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
   return base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})}
  api=async function(path,opt){
