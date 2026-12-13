@@ -60,6 +60,8 @@ function checkSkills(w){
   const filter=q('#tvf.seg [data-f="'+key+'"]'),tile=q('#tvskills [data-f="'+key+'"]')
   assert.ok(filter.textContent.trim())
   filter.click()
+  assert.equal(w.document.querySelectorAll('#tvlist [data-goal^="'+key+'-"]').length,2)
+  if(key==='open')assert.match(q('#tvlist').textContent,/26 von 36 eigenen Zügen/)
   assert.equal(q('#tvf .on'),filter)
   assert.equal(q('#tvskills .on'),tile)
   assert.equal(run("ls.get('ot-tvf')"),key)
@@ -72,7 +74,22 @@ function checkSkills(w){
  assert.equal(q('#tvf [data-f="mid"]').getAttribute('aria-pressed'),'true')
  assert.ok(q('#tvlist .tvr'))
  assert.match(run("tdWelcome('theo',null,null)"),/10×/)
- run("TV.data={games:[]};TV.sk=null")
+ assert.equal(run("HJ.s.learningCrests['mid-ph']"),1)
+ assert.equal(run("HJ.s.learningCrests['mid-midClean']||0"),0)
+ assert.equal(run("HJ.s.learningCrests['safe-hang']||0"),0)
+ q('[data-goal="mid-ph"]').click()
+ assert.equal(w.document.querySelectorAll('#learningW .goalCard').length,2)
+ q('#learningW [data-x]').click()
+ q('#tvc-learning').click()
+ assert.equal(w.document.querySelectorAll('#learningW .goalCard').length,10)
+ q('#learningW [data-x]').click()
+ run("TV.data={games:Array.from({length:31},(_,i)=>({summary:{ph:{m:[0,0,0,i<5||i===30?10:4]}}}))};tvRender()")
+ assert.equal(run("tvLearningGoals().find(g=>g.id==='mid-ph').value"),5)
+ assert.equal(run("HJ.s.learningCrests['mid-ph']"),2)
+ assert.equal(run("tvLearningGoals().find(g=>g.id==='safe-hang').value"),null)
+ run("TV.data={games:[]};TV.sk=null;tvList()")
+ assert.equal(run("HJ.s.learningCrests['mid-ph']"),2)
+ assert.equal(run("JSON.parse(ls.get('ot-hero')).learningCrests['mid-ph']"),2)
  assert.doesNotMatch(run("tdWelcome('theo',null,null)"),/10×/)
 }
 async function checkArchive(w,wait){
@@ -162,7 +179,19 @@ function checkAtlas(w,lang){
  assert.ok(map&&map.querySelector('.mapScroll'),lang+' map')
  assert.equal(map.querySelectorAll('.pan').length,4)
  assert.equal(map.querySelectorAll('.stop.hero').length,1)
- if(lang!=='de')assert.notEqual(q('.journalButton').textContent,'Reisetagebuch',lang)
+ assert.ok(q('.hjcols .hjcol #hjAtlas'))
+ assert.ok(q('#hjboard')&&!q('#hjboard').closest('details'))
+ assert.ok(q('.hhcard')&&q('.hjmap2')&&q('.hjsay'))
+ assert.equal(run("tdMentor().id"),'gustav')
+ if(lang!=='de')assert.notEqual(q('#hjLayout').textContent.trim(),'Klassische Ansicht',lang)
+ q('#hjLayout').click()
+ assert.equal(q('#hjAtlas'),null)
+ assert.ok(q('#hjJournal [data-hjch="dorf"]'))
+ assert.equal(q('#hjJournal [data-hjch="festung"]'),null)
+ run('hjRender()')
+ assert.ok(q('#hjJournal'))
+ q('#hjLayout').click()
+ assert.ok(q('#hjAtlas')&&!q('#hjJournal'))
  q('[data-a="enter"]').click()
  assert.equal(run('HJ.open'),'dorf')
  assert.ok(q('#hjback'))
@@ -172,7 +201,9 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelectorAll('#hjAtlas .stop.won').length,2)
  assert.equal(w.document.querySelectorAll('#hjAtlas .stop.locked').length,2)
  assert.equal(q('#hjAtlas [data-a="visit-dorf"]'),null)
+ q('#hjLayout').click()
  assert.ok(q('#hjJournal [data-hjch="dorf"]'))
+ q('#hjLayout').click()
  assert.equal(q('#hjAtlas .mist'),null)
  assert.equal(q('#hjAtlas .storm'),null)
  assert.ok(q('#hjAtlas .kitchen'))
@@ -204,7 +235,7 @@ function checkAtlas(w,lang){
  const options=(lang,snapshot)=>({resources:'usable',runScripts:'dangerously',pretendToBeVisual:true,virtualConsole:vc,beforeParse(w){
   w.fetch=(u,o)=>fetch(new URL(u,w.location.href),o);w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){},addListener(){},removeListener(){}});w.ResizeObserver=class{observe(){}disconnect(){}unobserve(){}};w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.CSS={escape:s=>s};w.crypto.randomUUID=()=>require('node:crypto').randomUUID();
   if(lang!=='de'){const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8');w.ST_LANGD=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')))}
-  w.localStorage.setItem('ot-stgall','1');w.localStorage.setItem('ot-hjlock','0');w.localStorage.setItem('ot-coach','erna');w.localStorage.setItem('ot-lang',lang);if(snapshot)w.localStorage.setItem('ot-today',snapshot);
+  w.localStorage.setItem('ot-stgall','1');w.localStorage.setItem('ot-hjlock','0');w.localStorage.setItem('ot-hero',JSON.stringify({done:{dorf1:1,dorf2:2},xp:10,pro:true}));w.localStorage.setItem('ot-coach','erna');w.localStorage.setItem('ot-lang',lang);if(snapshot)w.localStorage.setItem('ot-today',snapshot);
  }});
  const url='http://127.0.0.1:'+server.address().port+'/frame';dom=await JSDOM.fromURL(url,options('de'));
  const w=dom.window,ev=s=>w.eval(s),click=id=>{const e=w.document.querySelector(id);assert.ok(e,'Missing '+id);e.click()};
@@ -224,7 +255,15 @@ function checkAtlas(w,lang){
  await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()');assert.match(w.document.querySelector('#tvlist').textContent,/Abschnitte:/);
  ev("olStart({rep:2,count:3,stage:'guide'})");assert.equal(ev('side'),'b');assert.equal(ev('olLimit()'),6);await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev('ply'),6);
- await new Promise(r=>setTimeout(r,900));checkSkills(w);checkAtlas(w,'de');checkDuels(w);await checkArchive(w,wait);dom.window.close();
+ await new Promise(r=>setTimeout(r,900));checkSkills(w);
+ ev("view='heute';CO.id='gustav';HCH.slice(0,2).forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100));tdRender()")
+ assert.equal(ev("tdPlan().P.coach"),'theo')
+ assert.equal(ev("tdCands().find(t=>t.id==='tac').target"),5)
+ assert.equal(ev("CO.id"),'gustav')
+ assert.ok(w.document.querySelector('.tdrow.done'))
+ assert.match(w.document.querySelector('#tdcoachname').textContent,/Theo/)
+ assert.match(w.document.querySelector('.tdhero').getAttribute('style'),/gew1/)
+ checkAtlas(w,'de');checkDuels(w);await checkArchive(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

@@ -105,7 +105,6 @@ function markup(){
  const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
  const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
- const title=home?'':`<div class="atlasTitle"><h2>${tr('Deine Reise')}</h2><div><span class="tally">${icon('flag',17)} ${visited.size} ${tr('geschafft')}</span>${button(icon('book',18)+tr('Reisetagebuch'),'journal','journalButton')}</div></div>`
  const map=`<div class="atlas ${expanded?'wide':''}">
  <div class="landscape"><div class="mapScroll" tabindex="0" role="region" aria-label="${tr('Deine Reise')}"><div class="canvas">
  ${backgrounds}${hjLandscape(HJ.s,[worldLeft,worldTop,worldWidth,worldHeight].join(" "))}
@@ -118,7 +117,7 @@ function markup(){
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
   ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
- return title+map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
+ return map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
  <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
 }
 function details(s){
@@ -230,7 +229,7 @@ function paint(){
 }
 function mount(onHome=false){
  home=onHome
- if(home){expanded=false;zoom=1}
+ expanded=false;zoom=1
  root=document.getElementById('hjAtlas')
  if(!root)return
  model()
@@ -241,13 +240,6 @@ function mount(onHome=false){
   const a=b.dataset.a
   if(a.startsWith('pan-'))return pan(a.slice(4))
   if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
-  if(a==='journal'){
-   const journal=document.getElementById('hjJournal')
-   journal.open=true
-   journal.querySelector('summary').focus()
-   journal.scrollIntoView({block:'start'})
-   return
-  }
   if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
   if(a==='locate'){zoom=1;pick=here;paint();return}
   if(a==='enter'||(home&&a==='visit-'+here&&pick===here)){
@@ -276,7 +268,7 @@ function mount(onHome=false){
 document.addEventListener('keydown',e=>{
  if(!root?.isConnected||(home?view!=='heute':view!=='held'||HJ.open)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape'&&expanded){expanded=false;paint();return}
- if(!e.key.startsWith('Arrow'))return
+ if(!root.contains(e.target)||!e.key.startsWith('Arrow'))return
  const dir=e.key.slice(5).toLowerCase()
  if(panVectors[dir]){e.preventDefault();e.stopPropagation();pan(dir,true)}
 },true)

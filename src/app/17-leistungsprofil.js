@@ -223,7 +223,9 @@ function tvList(){
  try{tvSkillTiles(D,f)}catch(e){stErr(e,'tvSkillTiles')}
  const win=`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`;
  const phRow=k=>{const w=W[k],p=P&&P[k];if(!w)return'';const v=tvSc(w.r,TVREF.ph),pv=p?tvSc(p.r,TVREF.ph):null;
-  return tvRow(T('tv.l.phase'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:Math.round(pv*10)+' %'}):''),v,'games')};
+  const clean=Math.max(0,w.n-w.b-w.m-w.i);
+  return tvRow(T('skill.score'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:Math.round(pv*10)+' %'}):''),v,'games')
+   +tvRow(T('skill.moves'),T('skill.moveCount',{n:clean,total:w.n}),10*clean/w.n,'games')};
  const motRow=(k,ref)=>{if(!W.motG)return'';const c=W.mot[k],r=W.moves?c/W.moves:0;return tvRow(T('tv.l.mot.'+k)+' – '+T('own.practise')+' →',T('tv.l.motmeta',{n:c,r:NF(r*10)}),tvSc(r,ref),'mist:'+k)};
  if(f=='open'){const lm=lmGet();h+=win+phRow('o');
   {const due=srsCount();h+=`<p class="tvh">${T('tv.l.rep')}${due?' · <span class="srsd">'+esc(T('srs.today',{n:due}))+'</span>':''}</p>`}
@@ -240,7 +242,11 @@ function tvList(){
   const th=Object.entries((Tc&&Tc.themes)||{}).sort((a,b)=>b[1].n-a[1].n);
   h+=`<p class="tvh">${T('tv.l.themes')}</p>`+(th.length?th.map(([k,o])=>tvRow(tvTheme(k,o),T('tv.l.solved',{ok:o.ok,n:o.n}),o.n?10*o.ok/o.n:null,'tac:'+k)).join(''):`<p class="hint">${T('tv.l.notac')}</p>`)}
  else{h+=win+(W.motG?motRow('hang',TVREF.safe/2)+motRow('mated',TVREF.safe/2)+`<p class="hint">${T('tv.l.safetip')}</p>`:`<p class="hint">${T('tv.l.nomot')}</p>`)}
- $('tvlist').innerHTML=h;
+ const goals=tvLearningGoals();
+ tvRecordCrests(goals);
+ $('tvlist').innerHTML=`<p class="tvh">${esc(T('skill.title'))}</p>`+
+  goals.filter(g=>g.cat===f).map(g=>tvGoalCard(g)).join('')+h;
+ $('tvlist').querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>tvCrestCollection(f));
  $('tvlist').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>tvGo(b.dataset.go));
 }
 function tvGo(k){

@@ -119,7 +119,6 @@ function settings(){
    <label>${t('round')}<input type="number" name="total" value="${T.total}" min="1" max="64"></label>
    <button>${t('save')}</button></form>`;
   return `<details id="settings"><summary>${t('settings')}</summary>${fields()}
-    <div class="row">${T.players.map(p=>btn('away',esc(p.name)+' · '+(p.away?t('pause'):p.elo),p.id,p.away?'':'primary')).join('')}</div>
     ${mode}<div class="row">${T.rounds.length?btn('undo',t('undo')):''}${btn('end',t('end'),'','danger')}</div></details>`;
 }
 function render(){
@@ -140,13 +139,16 @@ function render(){
   if(role==='player'){
     const me=S[pid],i=r.findIndex(g=>g.w===pid||g.b===pid);
     $('page').innerHTML=`<article class="welcome"><header>${t('round')} ${n}<h1>${esc(me.name)}</h1>${half(me.pts)} ${t('points')} · ${Math.round(me.elo)} Elo</header>
+      ${me.away?`<p class="awayNote">${t('absent')} · ${t('nextDraw')}</p>`:''}
       ${i<0?`<h2>${t('watch')}</h2>`:game(r[i],i,S,false,true)}</article>`;
     return;
   }
   const ready=players.length>=2&&!T.rounds.some(rd=>rd.some(g=>!g.r))&&n<(T.mode==='fair'?64:T.total);
   const rows=list.map((p,i)=>{
     const d=Math.round(p.delta);
-    return `<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${half(p.pts)}</td>
+    const label=t(p.away?'return':'markAway');
+    const toggle=admin?`<button class="attendance" data-op="away" data-key="${p.id}" aria-label="${esc(p.name)} · ${label}">${label}</button>`:'';
+    return `<tr class="${p.away?'absent':''}"><td>${i+1}</td><td>${esc(p.name)}${p.away?`<small class="awayNote">${t('absent')}</small>`:''}${toggle}</td><td>${half(p.pts)}</td>
       ${showElo?`<td>${Math.round(p.elo)}</td><td class="${d<0?'negative':'positive'}">${d>0?'+':''}${d}</td>`:''}
       <td>${p.w}/${p.d}/${p.l}</td></tr>`;
   }).join('');
@@ -156,6 +158,7 @@ function render(){
    ${r.map((g,i)=>game(g,i,S,admin,true)).join('')||t('watch')}
    ${admin?`<button data-op="draw" class="primary wide" ${ready?'':'disabled'}>${t('draw')}</button>`:''}</article>
    <article><div class="row"><h2>${icon('trophy')} ${t('standings')}</h2>${admin?btn('elo','Elo'):''}</div>
+   ${admin&&list.length?`<small>${t('nextDraw')}</small>`:''}
    <div class="scroll"><table><thead><tr><th>#</th><th>${t('player')}</th><th>${t('points')}</th>${showElo?'<th>Elo</th><th>±</th>':''}
    <th title="${t('win')} / ${t('mt.draw')} / ${t('loss')}">1 / ½ / 0</th></tr></thead><tbody>${rows}</tbody></table></div>
    ${admin?btn('export',icon('download')+t('export')):''}</article></div>
@@ -210,7 +213,12 @@ document.addEventListener('click',async e=>{
     const pairs=T.mode==='fair'?pairFair(S):T.mode==='rr'?pairRR():pairSwiss(S);
     return act(op,{pairs});
   }
-  if(op==='away')return act(op,{id:+key});
+  if(op==='away'&&role==='admin'){
+    const p=T.players.find(p=>p.id===+key);
+    if(p)await act(op,{id:p.id,away:!p.away});
+    document.querySelector(`[data-op="away"][data-key="${+key}"]`)?.focus({preventScroll:true});
+    return;
+  }
   if(op==='result'||op==='report'){
     const [gid,r]=key.split(':');return act(op,{gid,r:r||null});
   }

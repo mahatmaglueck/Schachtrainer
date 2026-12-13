@@ -23,11 +23,16 @@ function tdWeak(){try{if(!TV.data)return null;const sk=TV.sk||tvSkills();let w=n
 /* Daily tasks are concrete snapshots. Rendering never changes their target. */
 function tdEvents(){try{return JSON.parse(ls.get('ot-training-events','null'))||{seq:0,items:[]}}catch(e){return{seq:0,items:[]}}}
 function tdEvent(kind,payload){const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
+// Der Tagesplan folgt der Hauptgeschichte. Die freie Trainerwahl bleibt davon unabhängig.
+function tdMentor(){
+ const step=hjActive()
+ return step?.m?hjMentor(step.m):coach()
+}
 function tdCands(){
- const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=coach().id;
+ const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMentor().id;
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
- const o=olSpec();if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
+ const o=olSpec(undefined,co);if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
  const weak=tdWeak();
  if(st>=2){let theme='hangingPiece';try{theme=tvTacPlan(null,weak&&weak.k==='safe'?'safe':'tac').theme}catch(e){}
   const target=(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles;
@@ -60,9 +65,12 @@ function tdText(t){
  return x;
 }
 function tdPlan(){
- const d=hjToday(),co=coach().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
+ const d=hjToday(),co=tdMentor().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
  if(!P||P.v!==2||P.d!==d||P.coach!==co||!Array.isArray(P.tasks)){
-  const C=tdCands();P={v:2,d,coach:co,tasks:C.slice(0,3),base:tdCnt(),seq:E.seq,started:Date.now()};
+  const old=P?.v===2&&P.d===d&&Array.isArray(P.tasks)?P:null;
+  const kept=(old?.tasks||[]).filter(t=>t.done||t.solved>0);
+  const tasks=kept.concat(tdCands().filter(t=>!kept.some(k=>k.id===t.id))).slice(0,3);
+  P={v:2,d,coach:co,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
  }
  const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
  for(const t of P.tasks){if(t.done)continue;switch(t.action){
@@ -95,7 +103,7 @@ function tdWelcome(id,weak,first){
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||view!=='heute')return;
  JourneyAtlas.unmount();
- const{tasks}=tdPlan(),co=coach(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
+ const{tasks}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
@@ -132,10 +140,11 @@ ${tasks.length?`<section class="tdplan">
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.i];if(t&&t.go)t.go()});
  const g=$('tdgo');if(g)g.onclick=()=>first.go();
- const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;goTab('held')};
+ const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;ls.set('ot-journey-view','map');goTab('held')};
 }
 async function tdOpen(){
  const el=$('today');if(el&&!el.childElementCount)el.textContent=olT('Dein Lernfortschritt wird geladen …','Loading your learning progress …');
  try{const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){stErr(e)}})();
   await Promise.all([hjSync(),stPull(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
+ if(TV.data&&!TV.data.err)try{tvRecordCrests(tvLearningGoals())}catch(e){stErr(e)}
  if(view=='heute')tdRender()}
