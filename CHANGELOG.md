@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.26.0 – 2026-12-13
+- In der Nextcloud öffnest du unter „Spielen → Live → Turnier“ die Turnierleitung. Gäste nehmen per QR-Code ohne Nextcloud-Konto teil. Für den Fernseher gibt es einen eigenen Link.
+- Wähle zwischen ähnlicher Spielstärke, Schweizer System und jeder gegen jeden. Gäste melden ihre Ergebnisse, die Leitung bestätigt sie. Die Tabelle zeigt Punkte und Turnier-Elo.
+- An jedem Brett gibt es eine gemeinsame Schachuhr mit sechs Bedenkzeiten. Auch nach Zeitablauf entscheidet die Leitung über das Ergebnis.
+
 ## 1.25.1 – 2026-12-13
 - „Heute“ begrüßt dich wieder wie in 1.24.0 mit einer Szene deines Trainers, deinem Tagesplan und einer kleinen Vorschau der Reise. Über „Zur Karte“ öffnest du die große Reisekarte.
 - Im Profil kannst du wieder direkt zwischen Eröffnung, Mittelspiel, Endspiel, Taktik und Sicherheit wechseln. Die Lernkurven bleiben sichtbar.

@@ -28,7 +28,7 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
  }
- if(u.pathname==='/frame'){let html=fs.readFileSync(path.join(root,'templates/frame.html'),'utf8').replaceAll('__NCCFG__',JSON.stringify({rt:'test',name:'René',lang:'de',img:'/img/hero/',sf:'/js/stockfish-19-lite-single.js',ui:{}})).replaceAll('__NONCE__','test').replaceAll('__STLEARNING__','/js/learning.js').replaceAll('__STJS__','/js/st-app.js').replaceAll('__STCSS__','/css/st-frame.css');res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return}
+ if(u.pathname==='/frame'){let html=fs.readFileSync(path.join(root,'templates/frame.html'),'utf8').replaceAll('__NCCFG__',JSON.stringify({rt:'test',tournament:'/nc/apps/schachtrainer/turnier',name:'René',lang:'de',img:'/img/hero/',sf:'/js/stockfish-19-lite-single.js',ui:{}})).replaceAll('__NONCE__','test').replaceAll('__STLEARNING__','/js/learning.js').replaceAll('__STJS__','/js/st-app.js').replaceAll('__STCSS__','/css/st-frame.css');res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return}
  const f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
@@ -209,6 +209,9 @@ function checkAtlas(w,lang){
  const url='http://127.0.0.1:'+server.address().port+'/frame';dom=await JSDOM.fromURL(url,options('de'));
  const w=dom.window,ev=s=>w.eval(s),click=id=>{const e=w.document.querySelector(id);assert.ok(e,'Missing '+id);e.click()};
  await wait(()=>w.document.querySelector('#tdgo'));assert.equal(errors.length,0,errors.join('\n'));
+ assert.equal(w.document.querySelectorAll('#so-live .livecard:not(.hide)').length,3);
+ assert.equal(w.document.querySelector('#tournament b').textContent,'Turnier');
+ assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
  checkHome(w,'de');const snapshot=w.localStorage.getItem('ot-today');assert.match(w.document.querySelector('#today').textContent,/Kennenlernen/);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
  assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);ev("setView('heute')");await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
@@ -226,6 +229,7 @@ function checkAtlas(w,lang){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
+  assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
   assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
   assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();

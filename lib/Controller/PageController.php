@@ -67,6 +67,7 @@ class PageController extends Controller {
 		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
+			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',

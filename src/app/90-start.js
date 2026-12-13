@@ -1,3 +1,11 @@
+if(window.__NC?.tournament){
+ const tile=$('tournament');
+ const destination=new URL(window.__NC.tournament,location.origin);
+ destination.searchParams.set('lang',LANG);
+ tile.href=destination.href;
+ tile.querySelector('.oav').innerHTML=icon('trophy');
+ tile.classList.remove('hide');
+}
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
