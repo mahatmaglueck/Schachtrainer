@@ -61,7 +61,7 @@ function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>guard(()=>{SP.c=
 /* ================= Zen-Modus =================
    Das Brett bleibt, wo es ist. Alles andere wird nur unsichtbar (der Platz bleibt),
    deshalb verschiebt sich nichts und das Brett kennt immer seine Position.
-   Ein: Knopf ⛶ in der Zugleiste. Aus: derselbe Knopf, Tippen neben das Brett, Esc,
+   Ein: Knopf oben rechts. Aus: derselbe Knopf, Esc,
    Tabwechsel oder Ende von Partie/Endspiel/Match. */
 const ZEN={on:false,host:null,marks:[]};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
@@ -70,13 +70,45 @@ function zenOn(){if(ZEN.on)return;const h=zenHost();if(!h)return;
  const keep=[...h.querySelectorAll('.bbox,.zbbox,#nav,#znav')].filter(e=>e.offsetParent);if(!keep.length)return;keep.push($('zentop'));if(h.classList.contains('bwrap')&&mode=='play'&&ckOn())keep.push($('ocard'));
  clearTimeout(ZEN.t);zenUnmark();ZEN.on=true;ZEN.host=h;
  keep.forEach(k=>{k.classList.add('zkeep');for(let p=k;p&&p!==document.body;p=p.parentElement){if(!p.classList.contains('zk')){p.classList.add('zk');ZEN.marks.push(p)}}});
- try{$('zmenu').classList.add('hide')}catch(e){stErr(e)}document.body.classList.add('zfocus')}
+ try{$('zmenu').classList.add('hide')}catch(e){stErr(e)}document.body.classList.add('zfocus');zenLabel()}
 function zenUnmark(){ZEN.marks.forEach(e=>e.classList.remove('zk','zkeep'));ZEN.marks=[]}
-function zenOff(){if(!ZEN.on)return;ZEN.on=false;ZEN.host=null;document.body.classList.remove('zfocus');clearTimeout(ZEN.t);ZEN.t=setTimeout(zenUnmark,400)}
+function zenOff(){if(!ZEN.on)return;ZEN.on=false;ZEN.host=null;document.body.classList.remove('zfocus');zenLabel();clearTimeout(ZEN.t);ZEN.t=setTimeout(zenUnmark,400)}
 function zenToggle(){ZEN.on?zenOff():zenOn()}
 /* Am Ende von Partie, Endspiel oder Match Zen verlassen, damit Ergebnis und Knöpfe sichtbar sind */
 function zenDone(){if(!ZEN.on)return;const fin=(mode=='play'&&game&&(game.game_over()||PG.over))||(mode=='endg'&&EG.state&&/done|won|lost|end/.test(EG.state))||(mode=='match'&&MT.d&&MT.d.status!='active');if(fin)zenOff()}
-(()=>{document.querySelectorAll('.zenb').forEach(b=>b.onclick=e=>{e.stopPropagation();zenToggle()});
- document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ZEN.on)zenOff()});
- const sync=()=>document.body.classList.toggle('nozenb',!zenAllowed());sync();
- const c=$('zzenon');c.checked=zenAllowed();c.onchange=()=>{ls.set('ot-zen',c.checked?'1':'0');if(!c.checked)zenOff();sync()};})();
+function zenLabel(){
+ const b=$('zentop')
+ const text=ZEN.on?trRaw('Zen-Modus beenden'):trRaw('Zen-Modus: nur das Brett')
+ b.title=text
+ b.setAttribute('aria-label',text)
+ b.setAttribute('aria-pressed',String(ZEN.on))
+}
+// Beide Brettansichten haben denselben Platz für den Fokusknopf.
+function syncTopAction(){
+ const board=!$('grid').classList.contains('hide')||!$('zen').classList.contains('hide')
+ const focus=board&&zenAllowed()
+ $('zentop').classList.toggle('hide',!focus)
+ $('zmenub').classList.toggle('hide',focus)
+ $('zmenub').title=trRaw('Einstellungen')
+ $('zmenub').setAttribute('aria-label',$('zmenub').title)
+ $('zmenu').classList.add('hide')
+ zenLabel()
+ // Die eigenständige Version hat zusätzliche Werkzeuge im Brettmenü.
+ if(!window.__NC){
+  const more=$('zmore')
+  if(more){
+   more.classList.toggle('hide',!focus)
+   if(focus)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
+  }
+ }
+}
+function setZenAllowed(on){
+ ls.set('ot-zen',on?'1':'0')
+ $('zzenon').checked=on
+ if(!on)zenOff()
+ syncTopAction()
+}
+$('zentop').onclick=e=>{e.stopPropagation();zenToggle()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ZEN.on)zenOff()})
+$('zzenon').checked=zenAllowed()
+$('zzenon').onchange=e=>setZenAllowed(e.target.checked)

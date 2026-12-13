@@ -9,8 +9,7 @@ function hjOverview(el){
  const tabs=[['map','map'],['chapters','castle'],['diary','book']]
  let html=`<header class="jrHero"><span class="hjav"${hjAv('held')}>${esc(hjName().trim().slice(0,1))}</span>
  <div><b>${esc(hjName())}</b><small>${title}</small></div>
- <span class="jrProgress">${label}<i class="hhbar"><i style="width:${progress*100}%"></i></i></span>
- <button class="btn" id="jrSettings" aria-label="${esc(stT(['Einstellungen','Settings']))}">${icon('gear')}</button></header>
+ <span class="jrProgress">${label}<i class="hhbar"><i style="width:${progress*100}%"></i></i></span></header>
  <div class="jrTabs" role="group" aria-label="${esc(trRaw('Deine Reise'))}">
  ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
  if(tab==='diary')html+=hjDiary()
@@ -41,7 +40,6 @@ function hjOverview(el){
   hjRender()
   el.querySelector('[aria-pressed="true"][data-journey]').focus({preventScroll:true})
  })
- $('jrSettings').onclick=hjSettings
  hjImgs(el)
  hjBind(el)
  if(HJ.diary)hjDiaryBind(el)
@@ -148,7 +146,9 @@ function hjDiaryBind(el){
 function hjSettings(){
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
- hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
+ const zen=window.__NC?`<label class="hjpub"><input type="checkbox" id="jrZen"${zenAllowed()?' checked':''}> ${esc(T('menu.zen'))}</label>`:''
+ hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
+ if($('jrZen'))$('jrZen').onchange=e=>setZenAllowed(e.target.checked)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
   if($('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())

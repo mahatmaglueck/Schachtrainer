@@ -33,7 +33,15 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  res.writeHead(200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
 
+function checkTop(w,expected){
+ const q=s=>w.document.querySelector(s)
+ assert.equal(q('#head .brand,#head h1,#jrSettings,#tvc-prefs'),null)
+ const buttons=[...w.document.querySelectorAll('#head .ztopb:not(.hide)')]
+ assert.deepEqual(buttons.map(b=>b.id),[expected])
+ assert.ok(buttons[0].getAttribute('aria-label'))
+}
 function checkHome(w,lang){
+ checkTop(w,'zmenub')
  const q=s=>w.document.querySelector(s)
  assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
  assert.ok(q('#today .tdhero #tdgo'))
@@ -211,7 +219,7 @@ function checkAtlas(w,lang){
  assert.equal(run("tdMentor().id"),'gustav')
  assert.equal(q('[data-journey=map]').getAttribute('aria-pressed'),'true')
  if(lang!=='de')assert.notEqual(q('[data-journey=diary]').textContent.trim(),'Reisetagebuch',lang)
- q('#jrSettings').click()
+ q('#zmenub').click()
  const pub=run('HJ.s.pub')
  q('#jrMotion').click()
  assert.ok(map.classList.contains('still'))
@@ -297,7 +305,7 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelector('#tournament b').textContent,'Turnier');
  assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
  checkHome(w,'de');const snapshot=w.localStorage.getItem('ot-today');assert.match(w.document.querySelector('#today').textContent,/Kennenlernen/);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
- click('#tdgo');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
+ click('#tdgo');checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
  assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);ev("setView('heute')");await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
  async function playSection(hint){for(let i=0;i<3;i++){await wait(()=>ev('myDrill()&&!busy'));if(hint&&i===0)click('#hint');ev("{const u=line.uci[ply];tap(u.slice(0,2),parse(curFen()));tap(u.slice(2,4),parse(curFen()))}");await new Promise(r=>setTimeout(r,600))}}
@@ -307,6 +315,7 @@ function checkAtlas(w,lang){
  ev("tdGo({action:'tac',theme:'pin'})");await wait(()=>requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));assert.ok(requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));
  await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()')
+ checkTop(w,'zmenub')
  assert.ok(w.document.querySelector('#tview #hjboard').hidden)
  click('#tvc-cloud')
  await wait(()=>w.document.querySelector('#tview #hjboard .hint'))
@@ -322,6 +331,21 @@ function checkAtlas(w,lang){
  assert.ok(w.document.querySelector('.tdrow.done'))
  assert.match(w.document.querySelector('#tdcoachname').textContent,/Theo/)
  assert.match(w.document.querySelector('.tdhero').getAttribute('style'),/gew1/)
+ ev("setView('held')")
+ checkTop(w,'zmenub')
+ click('#zmenub')
+ click('#jrZen')
+ click('#jrPrefs [data-x]')
+ ev("setView('auto')")
+ checkTop(w,'zmenub')
+ click('#zmenub')
+ click('#jrZen')
+ click('#jrPrefs [data-x]')
+ checkTop(w,'zentop')
+ ev("setView('game')")
+ checkTop(w,'zentop')
+ ev("setView('held')")
+ checkTop(w,'zmenub')
  checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);await checkArchive(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
