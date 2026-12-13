@@ -30,8 +30,11 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
   v+=`<button class="tvmt tvmc" data-tvc="${i}"><span class="tvmtx"><small>${esc(t)}</small><b>${esc(b)}${d?` <em class="${d.className=='dn'?'neg':'pos'}">${esc(d.textContent)}</em>`:''}</b>${sv?`<span class="tvmsv">${sv.outerHTML}</span>`:''}</span></button>`});
  const net=$('tvnet')&&$('tvnet').childElementCount?{outerHTML:$('tvnet').outerHTML.replace('id="tvnet"','class="tvmnetsvg"')}:null;let best='';try{const sk=TV.sk;const ok=TVK.filter(k=>sk&&sk[k]&&sk[k].v!=null);if(ok.length){const b=ok.sort((a,c)=>sk[c].v-sk[a].v)[0];best=(de?'stärkste: ':'best: ')+sk[b].l+' '+Math.round(sk[b].v*10)+' %'}}catch(e){stErr(e)}
- v+=`<button class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`;
- h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
+ // Das Netz ergänzt die fünf Lernbereiche direkt unter den Trophäen.
+ const oldNet=$('tvc-net')
+ if(oldNet)oldNet.remove()
+ $('tvf').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
+ if(v)h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
  g.innerHTML=h;
  $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);

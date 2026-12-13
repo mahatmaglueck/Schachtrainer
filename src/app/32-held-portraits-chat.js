@@ -36,8 +36,8 @@ const HJ_PLACE={dorf:['das Wirtshaus','the inn'],bruecke:['die Brücke','the bri
 const HJ_DS={
  dorf1:{start:['Na, {n}? Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],win:['Ha! Das ganze Wirtshaus hat’s gesehen!'],lose:['Huch. Hat Gustav dir was eingeflüstert?'],
   start_en:['Well, {n}? A game at the window table? I’m unbeatable today!'],win_en:['Ha! The whole inn saw that!'],lose_en:['Whoa. Did Gustav whisper something to you?']},
- dorf4:{start:['Du willst also zum Turm? Dann zeig mal, was Oma Erna dir beigebracht hat.'],win:['Zum Turm? So nicht! Erst mal an mir vorbei.'],lose:['Okay … du darfst gehen. Grüß den Meister von mir!'],
-  start_en:['So you want to go to the tower? Show me what Granny Erna taught you.'],win_en:['To the tower? Not like that! Get past me first.'],lose_en:['Okay … you may go. Say hello to the master for me!']},
+ dorf4:{start:['Du willst also zum Turm? Dann zeig mal, was Oma Erna dir beigebracht hat.'],win:['Das Tor ist offen. Komm gut über die Brücke!'],lose:['Okay … du darfst gehen. Grüß den Meister von mir!'],
+  start_en:['So you want to go to the tower? Show me what Granny Erna taught you.'],win_en:['The gate is open. Cross the bridge safely!'],lose_en:['Okay … you may go. Say hello to the master for me!']},
  bru2:{start:['Halt! Über meine Brücke kommt nur, wer meinen Angriff übersteht!'],win:['Und runter von der Brücke! Nächstes Mal vielleicht.'],lose:['Du hast meinen Angriff einfach ausgehalten?! Na gut – geh rüber.'],
   start_en:['Halt! Only those who survive my attack may cross my bridge!'],win_en:['And off the bridge you go! Maybe next time.'],lose_en:['You just withstood my attack?! Fine – cross.']},
  fes2:{start:['Ich habe keine Eile. Du?'],win:['Geduld schlägt Eile. Die Festung bleibt zu.'],lose:['Du warst geduldiger als ich. Das Tor ist offen.'],
@@ -65,10 +65,10 @@ function hjDuelCtx(){try{const d=HJ.s.duel;if(!d||view!='spiel'||SP.c!=d.bot)ret
 function hjBossOf(s){const c=HCH.find(x=>x.id==s.ch),d=c&&c.steps.find(x=>x.task.type=='duel'),b=d&&CHARS.find(x=>x.id==d.task.bot);return b?b.n:''}
 function hjFillM(t,s,left){const c=HCH.find(x=>x.id==s.ch);return t.replace(/\{left\}/g,left).replace(/\{opp\}/g,hjBossOf(s)).replace(/\{place\}/g,hjI(HJ_PLACE[s.ch]||['',''])).replace(/^./,x=>x.toUpperCase())}
 /* Gegnersprüche zu Spielbeginn und Spielende aus der Geschichte */
-function hjSay(c,k,sub){if(sub||!['start','win','lose'].includes(k))return null;const s=hjDuelCtx();if(!s)return null;const d=HJ_DS[s.k];if(!d)return null;const v=d[HJ_DE()?k:k+'_en']||d[k];return v?v.map(t=>t.replace(/\{n\}/g,hjName())):null}
+function hjSay(c,k,sub){if(sub||!['start','win','lose'].includes(k))return null;const s=hjDuelCtx();if(!s)return null;const d=HJ_DS[s.k];if(!d)return null;if(s.k==='dorf4'&&k==='win')return [stT([d.win[0],d.win_en[0]])];const v=d[HJ_DE()?k:k+'_en']||d[k];return v?v.map(t=>t.replace(/\{n\}/g,hjName())):null}
 /* Trainer bei Spielbeginn und Spielende */
 function hjCoachStart(){const s=hjDuelCtx();if(!s)return;const m=hjMentor(s.m);setTimeout(()=>{try{if(hjDuelCtx()===s&&!game.history().length)coSay(hjNm(HL(s.task,'say')),'',[],{force:true})}catch(e){stErr(e)}},600)}
-function hjCoachEnd(){const e=HJ.lastEnd;HJ.lastEnd=null;if(!e)return'';const M=HJ_MS[e.s.m];if(!M)return'';return hjFillM(hjI(e.won?M.w:M.l),e.s,0)}
+function hjCoachEnd(){const e=HJ.lastEnd;HJ.lastEnd=null;if(!e)return'';if(e.s.k==='dorf4'&&!e.won)return stT(['Das Tor ist offen. Komm gut über die Brücke!','The gate is open. Cross the bridge safely!']);const M=HJ_MS[e.s.m];if(!M)return'';return hjFillM(hjI(e.won?M.w:M.l),e.s,0)}
 /* Training aus der Geschichte: Fortschritt im Ton des Mentors */
 function hjTrainSay(m){try{const k=HJ.train;if(!k)return'';const s=hjStep(k);if(!s||s.task.type!='count'||s.task.m!=m)return'';const M=HJ_MS[s.m];if(!M)return'';
  if(HJ.s.done[k]){HJ.train=null;return hjFillM(hjI(M.d),s,0)}const left=s.task.n-(hjProg(s)||0);return hjFillM(hjI(M.p),s,left)}catch(e){return''}}

@@ -605,7 +605,31 @@ body.nozenb .ztopb{display:none}
 .tvrt .crest{width:40px;height:46px;flex:0 0 40px}.tvrx{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .tvrh{display:flex;align-items:baseline;gap:8px}.tvrh b{flex:1;min-width:0;font-size:var(--fs-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvrh span{font-weight:700;font-size:var(--fs-m);white-space:nowrap}
 .tvrt .tvb{width:100%;height:6px}.tvrt small{display:block;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-#tvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}#tvlist>.tvh,#tvlist>.hint,#tvlist>p{grid-column:1/-1;margin:8px 0 0}
+/* Zwei kompakte Kacheln pro Zeile, auch auf schmalen Bildschirmen. */
+#tview #tvf,#tvlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);min-width:0}
+#tview #tvf{margin-block:var(--sp-4)}
+#tview #tvf button{padding:var(--sp-3);min-height:88px}
+#tvf .tvmtx small,#tvf .tvmtx b{white-space:normal;overflow-wrap:anywhere}
+#tvf .tvmtx small:first-child{color:var(--ink);font-weight:var(--fw-b)}
+#tvf .tvmtx b{margin:var(--sp-1) 0}
+#tvf .on{box-shadow:inset 0 0 0 2px var(--acc)}
+#tvf .tvmt:hover,#tvf .tvmt:focus-visible{background:var(--card);outline:1px solid var(--acc)}
+#tvf .tvmsv{margin:var(--sp-1) 0}
+#tvf .tvmnet,#tvf .tvmnet svg{height:54px}
+#tvlist>.tvh,#tvlist>.hint,#tvlist>p{grid-column:1/-1;margin:var(--sp-2) 0 0}
+#tvlist .tvrt{min-width:0}
+#tvlist .tvrt small{display:block;overflow:visible;overflow-wrap:anywhere}
+#tvlist .tvrh{flex-wrap:wrap}
+#tvlist .tvrh b{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:670px){
+ #tvlist .tvrt{padding:var(--sp-3);align-items:stretch}
+ #tvlist .tvrt .crest{display:none}
+ #tvlist .tvrh{display:block}
+ #tvlist .tvrh b,#tvlist .tvrh span{display:block;font-size:var(--fs-s)}
+ #tvlist .tvrh span{margin-top:var(--sp-1)}
+ #tvlist .tvrx{gap:var(--sp-2)}
+ #tview #tvf,#tvlist{gap:var(--sp-2)}
+}
 .tvcorow{display:flex;align-items:center;gap:8px;margin:12px 0 6px}.tvcorow .tvcol0{font-weight:600;margin-right:4px}.tvcorow .coav{width:32px;height:32px;font-size:var(--fs-l);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background-size:cover;background-position:center;flex:0 0 32px;overflow:hidden}.tvcorow .lnk{margin-left:auto;background:none;border:0;color:var(--accent,#8a5a2b);font-weight:600;cursor:pointer;padding:4px}
 .tvcol{display:flex;align-items:center;gap:10px;margin:10px 0 6px;font-weight:600}.tvcol select{flex:1;min-width:0}
 .tvtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
@@ -936,6 +960,17 @@ main:has(#hview:not(.hide)),main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .atlasTag{display:flex;align-items:center;gap:8px;font-size:var(--fs-xs);color:var(--acc);font-weight:var(--fw-b);letter-spacing:.08em;text-transform:uppercase}
 #hjAtlas .stop span,#hjAtlas .zoom{display:flex;align-items:center;justify-content:center}
 #hjAtlas .overview img{z-index:0;opacity:.65}
+#hjAtlas .pan{position:absolute;z-index:3;display:flex;width:42px;height:42px;color:#ffe1ac;background:#1a1b1cf0;border-radius:50%;box-shadow:0 3px 12px #0004}
+#hjAtlas .pan:disabled{opacity:.42;cursor:default}
+#hjAtlas .pan.left,#hjAtlas .pan.right{top:50%;margin-top:-21px}
+#hjAtlas .pan.left{left:12px}
+#hjAtlas .pan.left svg{transform:rotate(180deg)}
+#hjAtlas .pan.right{right:12px}
+#hjAtlas .pan.up,#hjAtlas .pan.down{left:50%;margin-left:-21px}
+#hjAtlas .pan.up{top:12px}
+#hjAtlas .pan.up svg{transform:rotate(-90deg)}
+#hjAtlas .pan.down{bottom:12px}
+#hjAtlas .pan.down svg{transform:rotate(90deg)}
 #hjAtlas .pan,#hjAtlas .journalButton{border:1px solid #e5bf8588}
 #hjAtlas .journalButton{color:#ffe1ac}
 #hjAtlas .stop{color:#fff3dd}
@@ -1049,27 +1084,22 @@ main:has(#hview:not(.hide)),main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .stop.hero b{top:calc(100% + 10px)}
 #hjAtlas .stop.frost.locked span{color:#bcdeef;background:#20384b}
 #hjAtlas .stop.won span{background:#2b654c;border:2px solid #fff3da}
-#hjAtlas .stop.yesterday{opacity:.9}
-#hjAtlas .stop.fading{opacity:.69}
-#hjAtlas .stop.yesterday span{filter:blur(.5px)}
-#hjAtlas .stop.fading span{filter:blur(1.6px)}
-#hjAtlas .stop.won:hover,#hjAtlas .stop.won:focus-visible{opacity:1}
-#hjAtlas .stop.won:hover span,#hjAtlas .stop.won:focus-visible span{filter:none}
-#hjAtlas .mist{position:absolute;z-index:-2;transform:translate(-50%,-50%);width:clamp(120px,17cqw,285px);aspect-ratio:1;pointer-events:none;background:rgba(193,205,204,.16);backdrop-filter:blur(calc(var(--age) * 2px)) saturate(.6);opacity:min(.92,calc(.4 + .15 * var(--age)));mask-image:radial-gradient(closest-side,#000 26%,transparent 100%)}
-#hjAtlas .pan,#hjAtlas .zoom{background:#191d1ef2;box-shadow:0 3px 14px #0005,0 0 0 1px #21170888;border:1px solid #ecc8909e;color:#ffe1ac}
-#hjAtlas .pan{z-index:4;position:absolute;border-radius:50%;width:44px;height:44px}
-#hjAtlas .pan:disabled{opacity:.35;cursor:default}
-#hjAtlas .pan.up,#hjAtlas .pan.down{left:50%;margin-left:-22px}
-#hjAtlas .pan.up{top:14px}
-#hjAtlas .pan.up svg{transform:rotate(-90deg)}
-#hjAtlas .pan.down{bottom:14px}
-#hjAtlas .pan.down svg{transform:rotate(90deg)}
-#hjAtlas .pan.left,#hjAtlas .pan.right{top:50%;margin-top:-22px}
-#hjAtlas .pan.left{left:14px}
-#hjAtlas .pan.left svg{transform:rotate(180deg)}
-#hjAtlas .pan.right{right:14px}
-#hjAtlas .zoom{right:16px;bottom:15px}
-#hjAtlas .zoom button{width:43px;height:42px}
+/* Abstand gilt für die gesamte Station, einschließlich Schild und Route.
+   Jenseits des Sichtfensters erzeugt die Karte keine lokalen Nebelflecken. */
+#hjAtlas .stop.yesterday,#hjAtlas .stop.fading{
+ --soft:calc(3.2px * var(--distance));
+ --alpha:calc(1 - .97 * var(--distance));
+ opacity:var(--alpha);filter:blur(var(--soft)) saturate(.72);
+ transition:opacity .4s,filter .4s
+}
+#hjAtlas .stop.won:is(:hover,:focus-visible,.focus){opacity:1;filter:none;animation:none}
+#hjAtlas .scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+@media(prefers-reduced-motion:no-preference){
+ #hjAtlas .airship{animation:driftAbove 17s ease-in-out infinite alternate}
+ #hjAtlas .kitchen{animation:windowLight 3s ease-in-out infinite alternate}
+ @keyframes driftAbove{to{transform:translate(40px,8px)}}
+ @keyframes windowLight{to{opacity:.68}}
+}
 #hjAtlas .overview{width:105px;aspect-ratio:1.5;position:absolute;left:16px;bottom:16px;pointer-events:none;z-index:2;background:#253137;border-radius:var(--r-s);overflow:hidden;border:1px solid #eee2bdcc;box-shadow:0 3px 12px #0006}
 #hjAtlas .overview div{position:absolute;background:#fff3ca44;border:2px solid #ffdf97;border-radius:var(--r-xs)}
 #hjAtlas .mapScroll.small .stop{--size:31px}
@@ -1124,43 +1154,59 @@ main:has(#hview:not(.hide)),main:has(#today:not(.hide)){max-width:1350px}
 }
 @media(max-width:355px){#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
-/* Tagesplan und Reise teilen sich dieselbe Bildsprache. */
-#today{grid-column:1/-1;width:100%;min-width:0;max-width:1160px;gap:22px}
-#today .tdhero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,4vw,55px);background:#1d2020;border-radius:var(--r-xl);color:#f2ede3;border:1px solid #e1bd823b}
-.tdhero:after,.tdhero:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
-.tdhero:before{left:32%;background:var(--td-scene) center 42% / cover no-repeat}
-.tdhero:after{background:linear-gradient(90deg,#1d2020 32%,#1d2020ed 40%,#1d20209c 49%,transparent 66%)}
-.tdhero .tdhead{margin:0 0 20px}
-.tdhero .tddate{font-size:var(--fs-xs);letter-spacing:.13em;text-transform:uppercase;color:#e1bd82;font-weight:600}
-.tdhero .tdhi{font-family:Georgia,serif;font-size:clamp(2.4rem,4.6vw,4.4rem);font-weight:400;margin:10px 0 0;max-width:68%;overflow-wrap:anywhere}
-.tdhero em{color:#e1bd82}
-.tdhero .tdco{align-items:flex-start;width:min(46%,445px)}
-.tdhero .tdav{flex:0 0 64px;height:64px;border:2px solid #e1bd82;border-radius:50%;cursor:pointer;padding:0}
-.tdhero .tdsay{background:none;padding:0;min-width:0}
-.tdhero .tdsay:before{display:none}
-#tdcoachname{padding:0;background:none;color:#edca8d;font-weight:600;border:0;cursor:pointer}
-#today .tdhero #tdgo{width:auto;color:#252018;background:#e5bf85;border:0;display:inline-flex;padding:0 22px;gap:12px;margin-top:24px}
-.tdcolumns{display:grid;grid-template-columns:1.26fr 1fr;gap:22px}
+/* Zuhause: Karte, Trainer und der bestehende Tagesplan. */
+#today{grid-column:1/-1;width:100%;min-width:0;max-width:1270px;gap:var(--sp-4)}
+#today .tdwelcome,.homeStep{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
+#today .tddate,.homeStep small{color:var(--acc);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase}
+#today .tdhi{font:400 var(--fs-3xl)/1.12 Georgia,serif;margin:var(--sp-1) 0 0;overflow-wrap:anywhere}
+#today .tdhi em{color:var(--acc)}
+#today #tdreise{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:var(--sp-2)}
+#today .tdhome{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(332px,1fr);gap:var(--sp-4);align-items:start}
+#hjAtlas.homeAtlas{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--card)}
+#hjAtlas.homeAtlas .atlas{display:block}
+#hjAtlas.homeAtlas .landscape{border-radius:0}
+#hjAtlas.homeAtlas .atlas:not(.wide) .mapScroll{height:clamp(420px,55dvh,640px)}
+#hjAtlas.homeAtlas .homeStep{padding:var(--sp-4)}
+#hjAtlas.homeAtlas .homeStep strong{display:block;font:400 var(--fs-xl)/1.2 Georgia,serif;margin-top:var(--sp-1)}
+#hjAtlas.homeAtlas .atlasGo{width:auto;min-height:44px;font-size:var(--fs-s);flex:none}
+#today .tdside{display:flex;flex-direction:column;min-width:0;gap:var(--sp-3)}
+#today .tdco{align-items:flex-start;gap:var(--sp-3)}
+#today .tdav{flex:0 0 60px;height:60px;border:2px solid var(--acc);border-radius:50%;cursor:pointer;padding:0}
+#today .tdsay{min-width:0;overflow-wrap:anywhere}
+#today .tdsay:before{top:21px;bottom:auto}
+#tdcoachname{padding:0;background:none;color:var(--acc);font-weight:var(--fw-b);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--sp-1)}
+#tdcoachname svg{width:16px;height:16px;transform:rotate(90deg)}
+#today #tdgo{margin:0;color:#252018;background:#e5bf85;border:0}
 #today .tdplan{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl)}
-#today .tdph h3,#today .tdreise b{font-family:Georgia,serif;font-weight:400;font-size:var(--fs-2xl)}
-#today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:70px}
+#today .tdph{align-items:baseline;flex-wrap:wrap;gap:var(--sp-1)}
+#today .tdph h3{font:400 var(--fs-xl)/1.2 Georgia,serif}
+#today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:64px;padding-inline:0;gap:var(--sp-2)}
 #today .tdrow:hover{background:var(--surf)}
-#today .tdreise{color:#ffefd1;min-height:240px;padding:24px;justify-content:end;align-items:flex-start;border-radius:var(--r-xl)}
-#today .tdreise:only-child{grid-column:1/-1}
-@media(max-width:850px){
- .tdcolumns{grid-template-columns:1fr}
- .tdhero .tdco{width:55%}
-}
-@media(max-width:630px){
- #today .tdhero{padding:clamp(150px,43vw,245px) 20px 22px}
- .tdhero:before{inset:0 0 auto;height:clamp(200px,57vw,310px)}
- .tdhero:after{height:clamp(200px,57vw,310px);background:linear-gradient(0deg,#1d2020 5%,#1d2020cd 21%,transparent 55%)}
- .tdhero .tdhi,.tdhero .tdco{max-width:none;width:100%}
- .tdhero .tdav{flex-basis:50px;height:50px}
- .tdhero .tdhead{margin-bottom:14px}
- .tdhero .tdco{gap:12px}
- #today .tdph h3{font-size:var(--fs-xl)}
- #today .tdrow{padding-inline:3px}
-}
+#today .tdtx{overflow-wrap:anywhere;min-width:0}
+#today .tdrow .tdic{flex-basis:30px;height:30px}
+#today .tdrow>.ic{display:none}
 #hjAtlas .stop b{overflow-wrap:anywhere}
-@media(max-width:620px){#hjAtlas .stop b{max-width:108px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
+@media(max-width:850px){
+ #today .tdhome{grid-template-columns:minmax(0,1fr)}
+ #hjAtlas.homeAtlas .atlas:not(.wide) .mapScroll{height:clamp(300px,42dvh,440px)}
+ #today .tdhi{font-size:var(--fs-2xl)}
+}
+@media(max-width:620px){
+ #hjAtlas .stop b{max-width:108px}
+ #hjAtlas .stop:not(.hero):not(.focus) b{display:none}
+ #today .tdav{flex-basis:48px;height:48px}
+ #today .tdhi{font-size:var(--fs-xl)}
+ #hjAtlas .pan.down{left:45%}
+ #hjAtlas .pan.left,#hjAtlas .pan.right{top:40%}
+ #today .tddate,#hjAtlas.homeAtlas small{letter-spacing:0;text-transform:none}
+ #today .tdwelcome{gap:var(--sp-1)}
+ #today #tdreise{max-width:38%;white-space:normal;font-size:var(--fs-s);padding:var(--sp-2)}
+ #hjAtlas.homeAtlas .homeStep{padding:var(--sp-3);gap:var(--sp-2);flex-wrap:wrap}
+ #hjAtlas.homeAtlas .homeStep>div{flex:1;min-width:115px;overflow-wrap:anywhere}
+ #hjAtlas.homeAtlas .homeStep strong{font-size:var(--fs-m)}
+ #hjAtlas.homeAtlas .atlasGo{padding:var(--sp-2);flex:1;max-width:100%;min-width:115px}
+ #hjAtlas.homeAtlas .atlasGo svg{display:none}
+}
+#today .tdco .tdav.stgl,#today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
+#today .tdco .stgl:after,#today .tdco .stgl svg{display:none}
+@media(max-width:365px){#hjAtlas .pan.down{left:40%}}

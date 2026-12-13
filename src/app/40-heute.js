@@ -81,10 +81,22 @@ function tdPlan(){
 }
 
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
+// Nur tatsächlich ausgewertete Partien zitieren. Der Tagesplan bleibt unverändert.
+function tdWelcome(id,weak,first){
+ if(id==='erna'&&first?.action==='opening')return stT(['Der Apfelkuchen ist noch im Ofen, Kind. Setz dich zu mir ans Brett!','The apple pie is still in the oven, dear. Come sit at the board!'])
+ if(id==='theo'&&TV.data){
+  const w=(TV.sk||tvSkills()).W
+  if(w?.motG&&w.mot.hang>0)return T('tv.mot.hang',{n:w.mot.hang})+' '+stT(['Was steht nach deinem Zug ungedeckt?','What will be undefended after your move?'])
+  if(w?.g&&weak&&({open:w.o,mid:w.m,end:w.e,tac:w.motG,safe:w.motG})[weak.k])
+   return stT(['In deinen Partien sehe ich Übungsbedarf im Bereich „{t}“.','Your games suggest we work on {t}.']).replace('{t}',weak.l)
+ }
+ return stT(TD_HI[id]||TD_HI.gustav)
+}
 function tdRender(){
- const el=$('today');if(!el||!HJ.s)return;
+ const el=$('today');if(!el||!HJ.s||view!=='heute')return;
+ JourneyAtlas.unmount();
  const{tasks}=tdPlan(),co=coach(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
- const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${stT(TD_HI[co.id]||TD_HI.gustav)} ${(first&&first.f)||''}`.trim();
+ const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const st=stgCur(),sn=hjStreak(),D=HJ.s.day||{},goal=D.d==hjToday()?D.n||0:0,a=(()=>{try{return hjActive()}catch(e){return null}})();
@@ -95,27 +107,29 @@ function tdRender(){
  if((HJ.s.eloN||0)>0)kpi.push([String(Math.round(HJ.s.elo||0)),'Elo']);
  kpi.push([`${chI}/${HCH.length}`,stT(['Kapitel','Chapter'])]);
  const av=`style="background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
- const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  el.innerHTML=`
-<section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
- <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
+<header class="tdwelcome">
+ <div><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></div>
+ <button type="button" class="btn" id="tdreise">${tdIc('map')}<span>${esc(trRaw('Zur Karte'))}</span></button>
+</header>
+<div class="tdhome">
+ <section id="hjAtlas" class="hjAtlas homeAtlas"></section>
+ <div class="tdside">
  <section class="tdco" aria-label="${esc(co.n)}">
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
- <div class="tdsay"><button type="button" id="tdcoachname">${esc(co.n)} ⌄</button><p>${esc(say)}</p></div>
+ <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(co.n)}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- ${first?`<button type="button" class="btn pri tdgo" id="tdgo">${esc(stT(['Training beginnen','Start training']))} ${tdIc('go')}</button>`:''}
-</section>
-<div class="tdcolumns">
+ ${first?`<button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(stT(['Training beginnen','Start training']))}</span> ${tdIc('go')}</button>`:''}
 ${tasks.length?`<section class="tdplan">
  <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(stT(['ca. {m} Minuten · {n} Übungen','about {m} minutes · {n} exercises']).replace('{m}',mins).replace('{n}',open.length))}</span></div>
 
  <ol class="tdlist">${tasks.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done?'':`<span class="tdmin">${t.min?esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min)):''}</span>`}${tdIc('go')}</button></li>`).join('')}</ol>
 </section>`:''}
-<button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas-s.jpg')">
-<small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
-<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
+ </div>
 </div>
 <section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
+ JourneyAtlas.mount(true)
+ stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.i];if(t&&t.go)t.go()});
  const g=$('tdgo');if(g)g.onclick=()=>first.go();

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.25.0 – 2026-12-12
+- Unter den Trophäen stehen jeweils zwei Lernbereiche nebeneinander. Kleine Kurven zeigen deine Entwicklung aus ausgewerteten Partien, Taktikwertungen und selbstständig gespielten Eröffnungen.
+- Die Reisekarte begrüßt dich auf der Startseite. Tippe auf deinen Helden, um die Geschichte fortzusetzen. Der Tagesplan steht direkt daneben.
+- Die letzten beiden Wegpunkte verblassen schrittweise. Weiter entfernte Stationen bleiben verborgen. Frühere Kapitel kannst du im Reisetagebuch nachlesen.
+- In Ernas Küche geht das Licht an, Tore öffnen sich und nach deinem Sieg über Turmalin weht deine Fahne. Am Horizont gibt es neue Orte zu entdecken.
+- Erna begleitet deine ersten Schritte. Theo nutzt verfügbare Partieanalysen für persönliche Tipps.
+- Gegen Lotte zählt die zu Ende gespielte Partie. Auch bei Remis und Niederlage geht es weiter.
+
 ## 1.24.0 – Lernreise
 - Die interaktive Karte zeigt den Standort, die beiden zuletzt gelösten Stationen und bis zu zwei kommende Ziele. Ältere Kapitel bleiben im Reisetagebuch verfügbar.
 - Pfeile, Wischen, Ziehen, Zoom und eine Übersichtskarte erleichtern die Orientierung. Die Winterroute nutzt die vorhandenen Saisonaufgaben.

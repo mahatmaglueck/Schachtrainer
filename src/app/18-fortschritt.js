@@ -3,8 +3,10 @@ function tvSpark(pts,o){const W=300,H=74,pd=6;if(pts.length<2)return'';const ys=
  const X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=v=>H-pd-(v-lo)/rg*(H-2*pd);
  const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' '),a=d+` L${X(pts.length-1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H}Z`;
  const last=pts[pts.length-1][1],first=pts[0][1],dl=last-first;
+ const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>`
+ if(o.compact)return svg
  return`<div class="tvpg"><div class="tvpgh"><span>${esc(o.title)}</span><b>${o.fmt(last)}</b><small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${dl>0?'+':''}${o.fmt(dl)}</small></div>
- <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>
+ ${svg}
  <div class="tvpgx"><span>${esc(pts[0][0])}</span><span>${esc(pts[pts.length-1][0])}</span></div></div>`}
 function tvProg(){const el=$('tvprog');if(!el)return;const D=TV.data||{},out=[];
  const wk=t=>{const d=new Date(t*1000);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
