@@ -208,58 +208,50 @@ main:has(#hview:not(.hide)),main:has(#today:not(.hide)){max-width:1350px}
 }
 @media(max-width:355px){#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
-/* Zuhause: Karte, Trainer und der bestehende Tagesplan. */
-#today{grid-column:1/-1;width:100%;min-width:0;max-width:1270px;gap:var(--sp-4)}
-#today .tdwelcome,.homeStep{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)}
-#today .tddate,.homeStep small{color:var(--acc);font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase}
-#today .tdhi{font:400 var(--fs-3xl)/1.12 Georgia,serif;margin:var(--sp-1) 0 0;overflow-wrap:anywhere}
-#today .tdhi em{color:var(--acc)}
-#today #tdreise{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:var(--sp-2)}
-#today .tdhome{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(332px,1fr);gap:var(--sp-4);align-items:start}
-#hjAtlas.homeAtlas{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--r-xl);background:var(--card)}
-#hjAtlas.homeAtlas .atlas{display:block}
-#hjAtlas.homeAtlas .landscape{border-radius:0}
-#hjAtlas.homeAtlas .atlas:not(.wide) .mapScroll{height:clamp(420px,55dvh,640px)}
-#hjAtlas.homeAtlas .homeStep{padding:var(--sp-4)}
-#hjAtlas.homeAtlas .homeStep strong{display:block;font:400 var(--fs-xl)/1.2 Georgia,serif;margin-top:var(--sp-1)}
-#hjAtlas.homeAtlas .atlasGo{width:auto;min-height:44px;font-size:var(--fs-s);flex:none}
-#today .tdside{display:flex;flex-direction:column;min-width:0;gap:var(--sp-3)}
-#today .tdco{align-items:flex-start;gap:var(--sp-3)}
-#today .tdav{flex:0 0 60px;height:60px;border:2px solid var(--acc);border-radius:50%;cursor:pointer;padding:0}
-#today .tdsay{min-width:0;overflow-wrap:anywhere}
-#today .tdsay:before{top:21px;bottom:auto}
-#tdcoachname{padding:0;background:none;color:var(--acc);font-weight:var(--fw-b);border:0;cursor:pointer;display:inline-flex;align-items:center;gap:var(--sp-1)}
-#tdcoachname svg{width:16px;height:16px;transform:rotate(90deg)}
-#today #tdgo{margin:0;color:#252018;background:#e5bf85;border:0}
+/* Tagesplan und Reise teilen sich dieselbe Bildsprache. */
+#today{grid-column:1/-1;width:100%;min-width:0;max-width:1160px;gap:var(--sp-5)}
+#today .tdhero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,4vw,55px);background:#1d2020;border-radius:var(--r-xl);color:#f2ede3;border:1px solid #e1bd823b}
+.tdhero:after,.tdhero:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
+.tdhero:before{left:32%;background:var(--td-scene) center 42% / cover no-repeat}
+.tdhero:after{background:linear-gradient(90deg,#1d2020 32%,#1d2020ed 40%,#1d20209c 49%,transparent 66%)}
+.tdhero .tdhead{margin:0 0 20px}
+.tdhero .tddate{font-size:var(--fs-xs);letter-spacing:.13em;text-transform:uppercase;color:#e1bd82;font-weight:var(--fw-b)}
+.tdhero .tdhi{font-family:Georgia,serif;font-size:clamp(var(--fs-3xl),4.6vw,calc(2 * var(--fs-3xl)));font-weight:var(--fw-r);margin:10px 0 0;max-width:68%;overflow-wrap:anywhere}
+.tdhero em{color:#e1bd82}
+.tdhero .tdco{align-items:flex-start;width:min(46%,445px)}
+.tdhero .tdav{flex:0 0 64px;height:64px;border:2px solid #e1bd82;border-radius:50%;cursor:pointer;padding:0}
+.tdhero .tdsay{background:none;padding:0;min-width:0}
+.tdhero .tdsay:before{display:none}
+#tdcoachname{padding:0;background:none;color:#edca8d;font-weight:var(--fw-b);border:0;cursor:pointer}
+#today .tdhero #tdgo{width:auto;color:#252018;background:#e5bf85;border:0;display:inline-flex;padding:0 22px;gap:var(--sp-3);margin-top:24px}
+.tdcolumns{display:grid;grid-template-columns:1.26fr 1fr;gap:22px}
 #today .tdplan{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl)}
-#today .tdph{align-items:baseline;flex-wrap:wrap;gap:var(--sp-1)}
-#today .tdph h3{font:400 var(--fs-xl)/1.2 Georgia,serif}
-#today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:64px;padding-inline:0;gap:var(--sp-2)}
+#today .tdph h3,#today .tdreise b{font-family:Georgia,serif;font-weight:var(--fw-r);font-size:var(--fs-2xl)}
+#today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:70px}
 #today .tdrow:hover{background:var(--surf)}
-#today .tdtx{overflow-wrap:anywhere;min-width:0}
-#today .tdrow .tdic{flex-basis:30px;height:30px}
-#today .tdrow>.ic{display:none}
-#hjAtlas .stop b{overflow-wrap:anywhere}
+#today .tdreise{color:#ffefd1;min-height:240px;padding:var(--sp-5);justify-content:end;align-items:flex-start;border-radius:var(--r-xl)}
+#today .tdreise:only-child{grid-column:1/-1}
 @media(max-width:850px){
- #today .tdhome{grid-template-columns:minmax(0,1fr)}
- #hjAtlas.homeAtlas .atlas:not(.wide) .mapScroll{height:clamp(300px,42dvh,440px)}
- #today .tdhi{font-size:var(--fs-2xl)}
+ .tdcolumns{grid-template-columns:1fr}
+ .tdhero .tdco{width:55%}
 }
+@media(max-width:630px){
+ #today .tdhero{padding:clamp(150px,43vw,245px) 20px 22px}
+ .tdhero:before{inset:0 0 auto;height:clamp(200px,57vw,310px)}
+ .tdhero:after{height:clamp(200px,57vw,310px);background:linear-gradient(0deg,#1d2020 5%,#1d2020cd 21%,transparent 55%)}
+ .tdhero .tdhi,.tdhero .tdco{max-width:none;width:100%}
+ .tdhero .tdav{flex-basis:50px;height:50px}
+ .tdhero .tdhead{margin-bottom:14px}
+ .tdhero .tdco{gap:var(--sp-3)}
+ #today .tdph h3{font-size:var(--fs-xl)}
+ #today .tdrow{padding-inline:3px}
+}
+#hjAtlas .stop b{overflow-wrap:anywhere}
+@media(max-width:620px){#hjAtlas .stop b{max-width:108px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
+#tdcoachname svg{width:16px;height:16px;vertical-align:middle;transform:rotate(90deg)}
 @media(max-width:620px){
- #hjAtlas .stop b{max-width:108px}
- #hjAtlas .stop:not(.hero):not(.focus) b{display:none}
- #today .tdav{flex-basis:48px;height:48px}
- #today .tdhi{font-size:var(--fs-xl)}
  #hjAtlas .pan.down{left:45%}
  #hjAtlas .pan.left,#hjAtlas .pan.right{top:40%}
- #today .tddate,#hjAtlas.homeAtlas small{letter-spacing:0;text-transform:none}
- #today .tdwelcome{gap:var(--sp-1)}
- #today #tdreise{max-width:38%;white-space:normal;font-size:var(--fs-s);padding:var(--sp-2)}
- #hjAtlas.homeAtlas .homeStep{padding:var(--sp-3);gap:var(--sp-2);flex-wrap:wrap}
- #hjAtlas.homeAtlas .homeStep>div{flex:1;min-width:115px;overflow-wrap:anywhere}
- #hjAtlas.homeAtlas .homeStep strong{font-size:var(--fs-m)}
- #hjAtlas.homeAtlas .atlasGo{padding:var(--sp-2);flex:1;max-width:100%;min-width:115px}
- #hjAtlas.homeAtlas .atlasGo svg{display:none}
 }
 #today .tdco .tdav.stgl,#today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
 #today .tdco .stgl:after,#today .tdco .stgl svg{display:none}

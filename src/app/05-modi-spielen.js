@@ -34,7 +34,7 @@ function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||
 function afterMove(){setTimeout(spSave,0);
  const wasBook=book;book=book&&bookMatches();
  if(wasBook&&!book)msg('Hauptvariante verlassen – ab jetzt spielt der Computer frei.');
- if(game.game_over()){thinking=false;try{ls.set('ot-spsave','')}catch(e){stErr(e)}if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){stErr(e)}endMsg();if(view=='spiel')setTimeout(coEnd,0);if(view=='spiel'&&SP.c=='schatten')shDebrief();return true}
+ if(game.game_over()){thinking=false;try{ls.set('ot-spsave','')}catch(e){stErr(e)}if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){stErr(e)}endMsg();if(view=='spiel')finishTrainerGame();if(view=='spiel'&&SP.c=='schatten')shDebrief();return true}
  return false;
 }
 function endMsg(){setTimeout(()=>{if(mode=='play'&&game&&game.game_over())$('msg').textContent+=' Tipp: „Analysieren“ zeigt deine Fehler in dieser Eröffnung.'},0);

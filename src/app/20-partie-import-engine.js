@@ -12,7 +12,7 @@ function cleanPgn(t){
  for(const ch of s){if(ch=='(')depth++;else if(ch==')')depth=Math.max(0,depth-1);else if(!depth)out+=ch}
  return out.replace(/\$\d+/g,' ').replace(/[?!]+/g,'').replace(/\b0-0-0\b/g,'O-O-O').replace(/\b0-0\b/g,'O-O');
 }
-function loadGame(txt){
+function parseGamePgn(txt){
  if(!HAS_CHESS)return'Schachregeln nicht geladen.';
  const t=(txt||'').trim();if(!t)return'Bitte zuerst ein PGN einfügen.';
  if(t.length>60000)return'Das PGN ist zu lang (max. eine Partie).';
@@ -32,6 +32,12 @@ function loadGame(txt){
   san.push(m.san);uci.push(m.from+m.to+(m.promotion||''));fens.push(g.fen());
  }
  if(!san.length)return'Im PGN wurden keine Züge gefunden.';
+ return {g,t,headers,san,fens,uci};
+}
+function loadGame(txt){
+ const parsed=parseGamePgn(txt);
+ if(typeof parsed==='string')return parsed;
+ const {t,headers,san,fens,uci}=parsed;
  Object.assign(GV,{loaded:true,id:hash(fens[0]+san.join(' ')),headers,san,uci,fens,i:0,an:[],cls:[],sub:'review',drill:null,chat:[]});
  GV.srvId=null;GV.op=detectOpening(fens[0],uci,headers);if(GV.op)log('Eröffnung',`${GV.op.line.name} erkannt · ${GV.op.dev===null?'Hauptvariante komplett gespielt':'Theorie verlassen bei Halbzug '+(GV.op.dev+1)}`);
  // Eigene Farbe: über bekannte eigene Namen (zuletzt gewählter Name, Lichess-/Chess.com-Konto) erkennen

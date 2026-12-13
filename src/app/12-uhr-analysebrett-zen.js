@@ -12,7 +12,7 @@ function ckSync(){if(!ckOn()){if(CK.iv){clearInterval(CK.iv);CK.iv=null}return}
  if(CK.run&&!CK.iv)CK.iv=setInterval(ckTick,200);if(!CK.run&&CK.iv){clearInterval(CK.iv);CK.iv=null}}
 function ckTick(){if(!ckOn()||!CK.run){clearInterval(CK.iv);CK.iv=null;return}
  const c=CK.run;if(ckLeft(c)<=0){CK.t[c]=0;CK.run=null;clearInterval(CK.iv);CK.iv=null;reqId++;thinking=false;
-  const ch=curChar();PG.over={res:c=='w'?'0-1':'1-0',why:'time'};if(c==side){SP.say=fillSay(pickOne(sayList(ch,'win')),ch,null);msg('Zeit abgelaufen – '+ch.n+' gewinnt.','bad')}else{SP.say='Oh nein, meine Zeit!';msg('Zeit abgelaufen – du gewinnst!','ok')}draw();try{fxScene(c==side?'jubel':'matt')}catch(e){stErr(e)}try{setTimeout(coEnd,0)}catch(e){stErr(e)}return}
+  const ch=curChar();PG.over={res:c=='w'?'0-1':'1-0',why:'time'};if(c==side){SP.say=fillSay(pickOne(sayList(ch,'win')),ch,null);msg('Zeit abgelaufen – '+ch.n+' gewinnt.','bad')}else{SP.say='Oh nein, meine Zeit!';msg('Zeit abgelaufen – du gewinnst!','ok')}draw();try{fxScene(c==side?'jubel':'matt')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}return}
  document.querySelectorAll('#oside [data-ck]').forEach(el=>{const x=el.dataset.ck,l=ckLeft(x);el.lastChild.textContent!==undefined;el.textContent=(x==side?'Du':curChar().n)+' '+ckFmt(l);el.classList.toggle('low',l<20000)})}
 (()=>{const t=$('tcs');const mark=()=>t.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==CK.tc));mark();
  t.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(game&&game.history().length>(side=='b'?1:0))return;CK.tc=b.dataset.t;ls.set('ot-tc',CK.tc);mark();ckReset();draw()})})();

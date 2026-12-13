@@ -24,22 +24,29 @@ function rowHTML(g){
   <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Optionen" data-del="${g.id}">⋯</button></div>`;
 }
 async function loadList(reset){
- if(L.busy)return;L.busy=true;if(reset){L.offset=0;L.rows=[];L.show=3}
+ if(L.busy&&!reset)return;
+ const request=L.request={};L.busy=true;
+ const offset=reset?0:L.offset;
  $('glmsg').textContent=reset?'Lade Partien …':'';
- try{const j=await api(`api/games?offset=${L.offset}&limit=20&source=${L.source}`);L.total=j.total;L.rows=L.rows.concat(j.games);L.offset+=j.games.length;$('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Über ⋯ → „Partien importieren“ holst du deine Lichess- und Chess.com-Partien oder lädst PGN-Dateien.'}
- catch(e){$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
+ try{const j=await api(`api/games?offset=${offset}&limit=20&source=${L.source}`);
+  if(request!==L.request)return
+  L.total=j.total;L.rows=reset?j.games:L.rows.concat(j.games);L.offset=offset+j.games.length
+  if(reset)L.show=3
+  $('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Über ⋯ → „Partien importieren“ holst du deine Lichess- und Chess.com-Partien oder lädst PGN-Dateien.'}
+ catch(e){if(request!==L.request)return;$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
  L.busy=false;renderList();
 }
 function renderList(){
  $('glcount').textContent=L.total?`(${L.total})`:'';$('gempty').classList.toggle('hide',GV.loaded);
- let vis=L.rows.slice(0,L.show);const cur=L.rows.find(g=>GV.loaded&&g.id==GV.srvId);if(cur&&!vis.includes(cur))vis=[cur,...vis];
+ let vis=L.rows.slice(0,L.show);const cur=GV.loaded&&(L.rows.find(g=>g.id==GV.srvId)||(L.current?.id==GV.srvId&&L.current));
+ if(cur&&(!L.source||cur.source===L.source)&&!vis.includes(cur))vis=[cur,...vis];
  $('glrows').innerHTML=vis.map(rowHTML).join('');
  $('glmore').classList.toggle('hide',L.show>=L.rows.length&&L.offset>=L.total);
  $('glrows').querySelectorAll('.gl-prep').forEach(b=>b.onclick=e=>{e.stopPropagation();prepFromList(b.dataset.psite,b.dataset.pname)});
  $('glrows').querySelectorAll('.gl-row').forEach(r=>r.onclick=e=>{if(e.target.closest('.gl-del')||e.target.closest('.gl-conf'))return;openSrvGame(+r.dataset.id)});
  $('glrows').querySelectorAll('.gl-del').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.gl-row');
   const old=document.querySelector('.gl-menu');if(old){const same=old.parentNode==row;old.remove();if(same)return}
-  if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||{};
+  if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||(L.current?.id==id&&L.current)||{};
   const mn=document.createElement('div');mn.className='gl-menu';
   mn.innerHTML=(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
   row.appendChild(mn);mn.onclick=async ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;mn.remove();
@@ -58,7 +65,7 @@ async function openSrvGame(id){
   $('glmsg').textContent='Öffne Partie …';
   const g=await api('api/games/'+id);
   const err=loadGame(g.pgn);if(err){$('glmsg').textContent=err;return}
-  GV.srvId=id;GV.showImport=false;
+  L.current=g;GV.srvId=id;GV.showImport=false;
   if(g.my_color){GV.my=g.my_color;GV.myKnown=true}
   if(g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||''}
   if(GV.an.length)classify(); // immer mit der richtigen Farbe neu einordnen
@@ -70,10 +77,19 @@ async function openSrvGame(id){
   log('Partie',`aus der Liste geöffnet (#${id})`);
  }catch(e){if(+ls.get('ot-lastsrv','0')==id)ls.set('ot-lastsrv','');$('glmsg').textContent='Partie konnte nicht geöffnet werden: '+e.message}
 }
-let saveT=null,savePart={};
+const pendingEdits=new Map();
 function srvSave(part){
- if(!GV.srvId)return;Object.assign(savePart,part);clearTimeout(saveT);
- saveT=setTimeout(async()=>{const body=savePart;savePart={};try{await api('api/games/'+GV.srvId,{method:'PUT',body:JSON.stringify(body)})}catch(e){log('Speichern','fehlgeschlagen: '+e.message);msg('Speichern auf dem Server fehlgeschlagen – lokal bleibt alles erhalten.','bad')}},700);
+ const id=GV.srvId
+ if(!id)return
+ const edit=pendingEdits.get(id)||{body:{}}
+ pendingEdits.set(id,edit)
+ Object.assign(edit.body,part)
+ clearTimeout(edit.timer)
+ edit.timer=setTimeout(async()=>{
+  pendingEdits.delete(id)
+  try{await api('api/games/'+id,{method:'PUT',body:JSON.stringify(edit.body)})}
+  catch(e){log('Speichern','fehlgeschlagen: '+e.message);msg('Speichern auf dem Server fehlgeschlagen – lokal bleibt alles erhalten.','bad')}
+ },700)
 }
 function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun||0,mist:c.mist||0,inacc:c.inacc||0};
  {const L=puzzleList(),r=P.res||{};s.pz=L.length;s.ok=L.filter(k=>r[k]=='ok').length;s.retry=L.filter(k=>r[k]=='retry').length;s.fail=L.filter(k=>r[k]=='fail').length}
@@ -90,17 +106,104 @@ function srvAfterAnalysis(){
  srvSave({analysis:{an:GV.an,eng:GV.engineName},summary:srvSummary(),thumb:thumb.split(' ')[0]});
  setTimeout(()=>loadList(true),1200);
 }
-async function srvAddCurrent(source){
- try{const pgn=source=='trainer'?$('gpgn').value:$('gpgn').value;const j=await api('api/games',{method:'POST',body:JSON.stringify({pgn,source,my_color:GV.myKnown?GV.my:null})});GV.srvId=j.id;ls.set('ot-lastsrv',String(j.id));
-  const g=await api('api/games/'+j.id);
-  if(!GV.an.length&&g.analysis&&g.analysis.an&&g.analysis.an.length==GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||'';classify();gRender()}
-  loadList(true)}
- catch(e){log('Speichern','Partie nicht gespeichert: '+e.message)}
+function srvShowSource(source){
+ if(!L.source||L.source===source)return
+ L.source=''
+ $('glfilter').querySelectorAll('button').forEach(b=>b.classList.toggle('on',!b.dataset.s))
+}
+// Nur noch nicht bestätigte Partien puffern, getrennt nach Nextcloud-Konto.
+// Wie gespeicherte Partien bleiben sie bei einem Lernfortschritts-Reset erhalten.
+const gameWrites=new Map()
+function srvPendingUI(){
+ const box=$('glpending'),failed=[...gameWrites.values()].filter(x=>x.error)
+ box.classList.toggle('hide',!failed.length)
+ box.querySelector('span').textContent=failed.length?T('game.unsaved',{n:failed.length})+' '+failed[0].error:''
+}
+function srvPendingInit(user){
+ if(!user)return
+ L.pendingPrefix='ot-pgn-pending:'+encodeURIComponent(user)+':'
+ try{
+  for(const key of Object.keys(localStorage)){
+   if(!key.startsWith(L.pendingPrefix))continue
+   const data=JSON.parse(localStorage.getItem(key))
+   if(data?.pgn&&!gameWrites.has(data.pgn))gameWrites.set(data.pgn,{key,data,error:T('game.noConfirmation')})
+  }
+ }catch(e){stErr(e)}
+ srvPendingUI()
+}
+function srvStoreGame(data){
+ let item=gameWrites.get(data.pgn)
+ if(item?.sending)return item.sending
+ if(!item){
+  item={data,current:GV.fens}
+  gameWrites.set(data.pgn,item)
+  if(L.pendingPrefix){
+   item.key=L.pendingPrefix+(crypto.randomUUID?.()||Date.now()+'-'+Math.random())
+   ls.set(item.key,JSON.stringify(data))
+  }
+ }
+ item.sending=(async()=>{
+  try{
+   const j=await api('api/games',{method:'POST',body:JSON.stringify(item.data)})
+   if(!(Number(j.id)>0))throw new Error(T('game.noConfirmation'))
+   gameWrites.delete(data.pgn)
+   if(item.key)try{localStorage.removeItem(item.key)}catch(e){stErr(e)}
+   return j
+  }catch(e){
+   item.error=e.message||T('game.noConfirmation')
+   log('Speichern',item.error)
+   if(view==='spiel')msg(T('game.unsaved',{n:gameWrites.size}),'bad')
+   return null
+  }finally{
+   item.sending=null
+   srvPendingUI()
+  }
+ })()
+ return item.sending
+}
+async function srvArchiveTrainer(pgn,color,archive){
+ const saved=await srvStoreGame({pgn,source:'trainer',my_color:color})
+ if(!saved)return
+ archive.saved=saved
+ srvShowSource('trainer')
+ await loadList(true)
+}
+async function srvAddCurrent(source,pgn,saved){
+ const current=GV.fens
+ const j=saved||await srvStoreGame({pgn,source,my_color:GV.myKnown?GV.my:null})
+ if(!j)return
+ if(current===GV.fens){
+  GV.srvId=j.id;ls.set('ot-lastsrv',String(j.id))
+  srvShowSource(source)
+  // Auch ältere Importe anzeigen, wenn sie außerhalb der ersten Seite liegen.
+  try{
+   const g=await api('api/games/'+j.id)
+   if(current===GV.fens){
+    L.current=g
+    if(!GV.an.length&&g.analysis?.an?.length===GV.fens.length){GV.an=g.analysis.an;GV.engineName=g.analysis.eng||'';classify();gRender()}
+   }
+  }catch(e){stErr(e)}
+ }
+ await loadList(true)
 }
 async function srvUsage(){try{const j=await api('api/me');$('glogn').textContent=`Claude heute: ${j.claude.used}/${j.claude.limit} Anfragen · ${j.claude.tokens_in} Token rein · ${j.claude.tokens_out} Token raus`}catch(e){stErr(e)}}
 async function srvInit(){
+ const retry=$('glpending').querySelector('button')
+ retry.onclick=async()=>{
+  retry.disabled=true
+  try{
+   for(const {data,error,current} of [...gameWrites.values()]){
+    if(!error)continue
+    const saved=await srvStoreGame(data)
+    if(!saved)continue
+    srvShowSource(data.source)
+    if(data.source==='pgn'&&current===GV.fens)await srvAddCurrent(data.source,data.pgn,saved)
+   }
+   await loadList(true)
+  }finally{retry.disabled=false}
+ }
  $('gld').classList.remove('hide');$('gsrvimp').classList.remove('hide');$('gexpsrv').classList.remove('hide');
- try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;
+ try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;srvPendingInit(j.user.name);
   window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean);
   if(!j.user.lichess&&!j.user.chesscom)$('glset').classList.remove('hide')}catch(e){stErr(e)}
  // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen

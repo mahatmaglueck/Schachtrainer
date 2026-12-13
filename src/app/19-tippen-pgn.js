@@ -15,6 +15,7 @@ function tap(n,B){
 /* ---------- PGN ---------- */
 function pgn(){
  const t=new Date(),dt=t.getFullYear()+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0'),c=x=>x.replace(/<[^>]+>/g,'').replace(/[{}]/g,'');
+ if(mode==='play'&&game&&view==='spiel')return trainerPgn();
  if(mode=='play'&&game){
   const hu=side=='w';let res='*';if(game.in_checkmate())res=game.turn()=='w'?'0-1':'1-0';else if(game.in_draw()||game.in_stalemate())res='1/2-1/2';
   return `[Event "Testpartie: ${line.name}"]\n[Site "Schachtrainer"]\n[Date "${dt}"]\n[Round "-"]\n[White "${hu?'Ich':'Computer'}"]\n[Black "${hu?'Computer':'Ich'}"]\n[Result "${res}"]\n[Opening "${line.name}"]\n\n${game.pgn().replace(/\[.*\]\n?/g,'').trim()} ${res}\n`}

@@ -1,13 +1,28 @@
 /* DOM integration test with real packaged scripts and mocked Nextcloud API. Requires jsdom. */
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[];
+// Synthetisches Beispiel im Chessnut-Format, mit FEN und Zeitstempeln.
+const chessnut='[Event "Clock Match"]\n[Site "https://www.chessnutech.com"]\n[Date "2020.01.01"]\n[Time "12:00.00"]\n[Round "1"]\n[White "White"]\n[Black "Black"]\n[Result "1-0"]\n[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]\n[TimeControl "?"]\n[WhiteTime "120000"]\n[BlackTime "130000"]\n[WhiteElo "*"]\n[BlackElo "*"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. O-O Bg4 5. Nc3 Nd4 6. Nxe5 Bxd1 7. Bxf7+ Ke7 8. Nd5# 1-0'
+const stored=[],posted=[]
+let failWrite=false
 const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');let body='';for await(const c of req)body+=c;
  if(u.pathname.startsWith('/api/')){requests.push(req.url);let out={};const p=u.pathname;
   if(p==='/api/state'){if(req.method==='PUT'){const j=JSON.parse(body);state[j.k]=j.v}out=state}
   else if(p==='/api/hero'){if(req.method==='PUT')hero=JSON.parse(body);out={me:{id:'tester',name:'René'},hero}}
   else if(p==='/api/me')out={user:{name:'tester'},claude:{enabled:false,used:0,limit:0},engine:{remote:false}};
   else if(p==='/api/insights')out={games:[],tac:{n:0,themes:{}},srv:{backend:'none'}};
-  else if(p==='/api/games')out={games:[],total:0};
+  else if(p==='/api/games'&&req.method==='POST'){
+   const {record}=JSON.parse(body)
+   if(failWrite||!record){res.writeHead(503,{'Content-Type':'application/json'});res.end('{"detail":"offline"}');return}
+   posted.push(record)
+   const prev=stored.find(g=>g.ext_id===record.ext_id)
+   if(!prev)stored.push({...record,id:stored.length+1})
+   out={id:prev?.id||stored.length,new:!prev}
+  }else if(p==='/api/games'){
+   const src=u.searchParams.get('source'),start=Number(u.searchParams.get('offset'))||0
+   const rows=stored.filter(g=>!src||g.source===src).sort((a,b)=>b.played_at-a.played_at||b.id-a.id)
+   out={games:rows.slice(start,start+20),total:rows.length}
+  }else if(/^\/api\/games\/\d+$/.test(p))out=stored.find(g=>g.id===Number(p.split('/').pop()))||{};
   else if(p==='/api/hero/board')out={list:[]};
   else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['auto'],me:{rating:1000,n:0}};
   else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
@@ -20,35 +35,108 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
 
 function checkHome(w,lang){
  const q=s=>w.document.querySelector(s)
- assert.ok(q('#today .homeAtlas .stop.hero'),lang+' home')
- assert.equal(q('#today .scenery .airship')?.localName,'g')
- assert.equal(q('#today .mist'),null)
- assert.equal(q('#today [data-a="visit-turm"]'),null)
- assert.equal(q('#today .paths').querySelectorAll('g').length,2)
- assert.ok(q('#today .world').src.endsWith('/atlas-s.jpg'))
- assert.equal(q('#today img[src$="/atlas.jpg"]'),null)
- assert.equal(q('#today .detail .scene'),null)
+ assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
+ assert.ok(q('#today .tdhero #tdgo'))
+ assert.ok(q('#today .tdcolumns .tdplan .tdrow'))
+ assert.match(q('#today .tdhero').getAttribute('style'),/dorf3\.jpg/)
+ assert.match(q('#today .tdcolumns #tdreise').getAttribute('style'),/atlas-s\.jpg/)
+ assert.equal(q('#today .hjAtlas'),null)
  assert.equal(q('#tdcoachname').dataset.stg,'3')
  if(lang!=='de')assert.doesNotMatch(q('#today .tdsay').textContent,/Apfelkuchen/)
 }
 function checkSkills(w){
  const run=code=>w.eval(code),q=s=>w.document.querySelector(s)
  assert.equal(w.document.querySelectorAll('#tvf [data-f]').length,5)
- assert.equal(q('#tvf [data-f="tac"] .tvmsv'),null)
+ assert.equal(q('#tvskills [data-f="tac"] .tvmsv'),null)
  assert.equal(run("tvRecallTrend([{t:1,passed:true},{t:2,passed:false},{t:2,passed:true}]).join(',')"),'100,50')
  assert.ok(run("tvRecalls(lmGet()[REP[0].line.name],REP[0]).length>0"))
  assert.equal(run("tvRecalls(lmGet()[REP[0].line.name],REP[0]).every(a=>a.stage==='recall')"),true)
  run(`TV.data={games:[1,3,2,4].map(t=>({played_at:t,summary:{ph:{o:[0,0,t,9],m:[0,t,0,10],e:[0,0,1,7]},mot:{hang:t,mated:0,mate:0,other:1}}})),tac:{hist:{'2026-03-03':1010,'2026-03-01':980},n:4,rating:1010,themes:{}}};tvRender()`)
  assert.equal(run("tvGameHistory(TV.data.games).safe.length"),2)
- assert.equal(w.document.querySelectorAll('#tvf [data-f] svg').length,5)
+ assert.equal(w.document.querySelectorAll('#tvskills [data-f] svg').length,5)
  assert.equal(w.document.querySelectorAll('#tvc-net').length,1)
- assert.match(q('#tvf [data-f="tac"] b').textContent,/1010.*\+30/)
+ assert.match(q('#tvskills [data-f="tac"] b').textContent,/1010.*\+30/)
+ for(const key of ['end','tac','safe','open','mid']){
+  const filter=q('#tvf.seg [data-f="'+key+'"]'),tile=q('#tvskills [data-f="'+key+'"]')
+  assert.ok(filter.textContent.trim())
+  filter.click()
+  assert.equal(q('#tvf .on'),filter)
+  assert.equal(q('#tvskills .on'),tile)
+  assert.equal(run("ls.get('ot-tvf')"),key)
+  assert.equal(!!q('#tvlist [data-go^="repi:"]'),key==='open')
+  assert.equal(w.document.querySelectorAll('#tvf .on').length,1)
+ }
+ q('#tvskills [data-f="tac"]').click()
+ assert.equal(q('#tvf .on').dataset.f,'tac')
  q('#tvf [data-f="mid"]').click()
  assert.equal(q('#tvf [data-f="mid"]').getAttribute('aria-pressed'),'true')
  assert.ok(q('#tvlist .tvr'))
  assert.match(run("tdWelcome('theo',null,null)"),/10×/)
  run("TV.data={games:[]};TV.sk=null")
  assert.doesNotMatch(run("tdWelcome('theo',null,null)"),/10×/)
+}
+async function checkArchive(w,wait){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ await wait(()=>run('L.pendingPrefix&&!L.busy'))
+ run("setView('game')")
+ // Der Chessnut-Import ist älter als die erste Seite und der bisherige Filter passt nicht.
+ for(let id=1;id<=22;id++)stored.push({source:'lichess',id,played_at:Math.floor(Date.now()/1000)-60})
+ q('#glfilter [data-s="lichess"]').click()
+ const file=new w.File([chessnut],'clock.pgn',{type:'application/x-chess-pgn'})
+ Object.defineProperty(q('#gfile'),'files',{value:[file]})
+ q('#gfile').dispatchEvent(new w.Event('change'))
+ await wait(()=>q('#glrows [data-id="23"]'))
+ assert.equal(posted[0].pgn,chessnut)
+ assert.equal(posted[0].source,'pgn')
+ assert.equal(posted[0].uci.split(' ').length,15)
+ assert.equal(run('GV.san.at(-1)'),'Nd5#')
+ assert.equal(run('L.source'),'')
+ assert.equal(run('L.offset'),20)
+ q('#glfilter [data-s="trainer"]').click()
+ await wait(()=>!run('L.busy'))
+ assert.equal(q('#glrows [data-id="23"]'),null)
+ q('#glfilter [data-s=""]').click()
+ await wait(()=>!run('L.busy'))
+ const start="view='spiel';mode='play';side='w';game=new Chess();SP.c='lotte';book=false;thinking=false;PG.over=null;"
+ run(start+"['f3','e5','g4','Qh4#'].forEach(s=>game.move(s));afterMove();finishTrainerGame()")
+ await wait(()=>run('game.__archive?.saved')&&q('#glrows [data-id="24"]'))
+ assert.equal(posted.length,2)
+ assert.equal(posted[1].source,'trainer')
+ assert.equal(posted[1].result,'0-1')
+ assert.equal(posted[1].my_color,'w')
+ assert.match(posted[1].pgn,/Qh4# 0-1/)
+ // Analyse übernimmt den gespeicherten Datensatz, ohne eine zweite Kopie zu erzeugen.
+ run("const oldAnalyse=analyse;analyse=()=>{};$('playan').click();analyse=oldAnalyse")
+ await wait(()=>run("GV.srvId===24&&!L.busy"))
+ assert.equal(posted.length,2)
+ run(start+"side='b';['e4','e5','Nf3'].forEach(s=>game.move(s));$('presign').dataset.sure='1';playResign()")
+ await wait(()=>q('#glrows [data-id="25"]'))
+ assert.equal(posted[2].result,'1-0')
+ assert.equal(posted[2].my_color,'b')
+ assert.equal(stored.length,25)
+ // Ein abgewiesener Import bleibt wiederholbar. Auch eine fehlende Leerzeile und 0-0 sind erlaubt.
+ failWrite=true
+ const variant=chessnut.replace('\n\n','\n').replace('O-O','0-0')
+ await w.importText(variant)
+ await wait(()=>!q('#glpending').classList.contains('hide'))
+ assert.match(q('#glpending span').textContent,/offline/)
+ assert.ok(Object.keys(w.localStorage).some(k=>k.startsWith('ot-pgn-pending:tester:')))
+ failWrite=false
+ q('#glpending button').click()
+ await wait(()=>stored.length===26&&!q('#glpending button').disabled)
+ assert.equal(posted.at(-1).pgn,variant)
+ assert.ok(q('#glpending').classList.contains('hide'))
+ assert.ok(!Object.keys(w.localStorage).some(k=>k.startsWith('ot-pgn-pending:')))
+ assert.ok(q('#glrows [data-id="26"]'))
+ assert.equal(run('GV.srvId'),26)
+ // Auch Zeitablauf und vereinbartes Remis ohne Trainer zählen. Keine Partie ohne Zug.
+ for(const [why,res] of [['time','0-1'],['agreed','1/2-1/2']]){
+  run(start+"CO.on=false;game.move('e4');PG.over={why:'"+why+"',res:'"+res+"'};finishTrainerGame()")
+  await wait(()=>run('game.__archive?.saved'))
+  assert.equal(posted.at(-1).result,res)
+ }
+ run(start+"PG.over={why:'time',res:'0-1'};finishTrainerGame()")
+ assert.equal(run('game.__archive'),undefined)
 }
 function checkDuels(w){
  const run=code=>w.eval(code)
@@ -133,7 +221,7 @@ function checkAtlas(w,lang){
  await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()');assert.match(w.document.querySelector('#tvlist').textContent,/Abschnitte:/);
  ev("olStart({rep:2,count:3,stage:'guide'})");assert.equal(ev('side'),'b');assert.equal(ev('olLimit()'),6);await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev('ply'),6);
- await new Promise(r=>setTimeout(r,900));checkSkills(w);checkAtlas(w,'de');checkDuels(w);dom.window.close();
+ await new Promise(r=>setTimeout(r,900));checkSkills(w);checkAtlas(w,'de');checkDuels(w);await checkArchive(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
@@ -142,6 +230,6 @@ function checkAtlas(w,lang){
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
   assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();
  }
- assert.deepEqual(errors,[]);console.log('PASS: home map, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
+ assert.deepEqual(errors,[]);console.log('PASS: Chessnut import, bot archive, retries, profile filters, Today dashboard, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
  }catch(e){if(dom)console.error(dom.window.eval('({ply,mode,limit:olLimit(),visited:OTRAIN&&[...OTRAIN.visited],done:OTRAIN&&OTRAIN.done,msg:document.getElementById("msg").textContent,log:typeof LOG!=="undefined"?LOG.slice(-3):[]})'));if(errors.length)console.error(errors);throw e}finally{if(dom)dom.window.close();await new Promise(r=>server.close(r))}
 })().catch(e=>{console.error(e);process.exitCode=1});
