@@ -56,6 +56,8 @@ final class TournamentController extends Controller {
             '__CONFIG__'=>json_encode($cfg, JSON_HEX_TAG|JSON_THROW_ON_ERROR),
         ]);
         $csp = new EmptyContentSecurityPolicy();
+        // Nextcloud 35 benötigt auch mit Nonce eine initialisierte Liste der Skriptquellen.
+        $csp->addAllowedScriptDomain("'self'");
         $csp->useJsNonce($nonce);
         $csp->allowInlineStyle(true);
         $csp->addAllowedImageDomain("'self'");

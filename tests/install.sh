@@ -42,6 +42,7 @@ fi
 app="$NCDIR/custom_apps/schachtrainer"
 bash tools/update.sh 999 "$pkg"
 cmp data/puzzles.json "$app/data/puzzles.json"
+php "$PWD/tests/tournament-page.php" "$app"
 cmp js/st-app.js "$app/js/st-app.js"
 printf '[["x","fen","e2e4",1000,"fork"]]' > "$app/data/puzzles.json"
 echo old > "$app/testfile"
