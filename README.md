@@ -1,95 +1,144 @@
 # Schachtrainer
 
-Ein Schach-Trainingscenter für deine Nextcloud – mit persönlichem Trainer.
-*A chess training center for Nextcloud – with a personal coach and a story. Available in 11 languages.*
+**Lerne Schach mit deinen eigenen Partien.** Importiere eine Partie, finde den entscheidenden Fehler und spiele die Stellung noch einmal. Auf deiner Heldenreise begleiten dich fünf Trainer mit unterschiedlichen Methoden – von Oma Ernas ersten Tipps bis zu Irinas Herausforderungen.
 
-![Trainer](screenshots/1-trainer.png)
+*Chess training for Nextcloud in 11 languages. Learn from your own games, follow a story with five coaches, or host a tournament where guests join by QR code.*
 
-* **Heute:** persönliche Startseite – dein Trainer begrüßt dich, schlägt einen kleinen Tagesplan vor (höchstens drei Übungen) und hakt Erledigtes selbst ab.
-* **Profil:** Skill-Netz aus deinen letzten 30 Partien (Eröffnung, Mittelspiel, Endspiel, Taktik, Sicherheit) mit Trend
-  und einem konkreten Vorschlag, was du als Nächstes üben solltest. Fünf Trainer-Persönlichkeiten – von der lieben
-  Oma Erna bis zur eisernen Irina – kommentieren beim Spielen, jede in ihrem eigenen Ton.
-* **Trainieren:** Eröffnungs-Repertoire und Katalog mit 59 Varianten (Zug für Zug erklärt), Taktik-Aufgaben aus der
-  freien Lichess-Puzzle-Datenbank, Grundendspiele gegen Stockfish.
-  Eigene Partien importieren (PGN, Lichess, Chess.com); sie werden im Hintergrund mit Stockfish ausgewertet.
-  **Deine eigenen Fehler üben** – sortiert nach Fehlerart (Figur ungedeckt, Matt übersehen, Drohung übersehen, Taktik übersehen).
-  Sich auf einen bestimmten Gegner vorbereiten.
-* **Spielen:** gegen Charaktere mit eigenem Stil und Sprüchen, gegen nachgebaute echte Spieler oder live auf Lichess/Chess.com.
-* **Freunde:** Fernschach gegen andere Benutzer deiner Nextcloud, mit Benachrichtigung, wenn du am Zug bist.
-  Den Partie-Link in Talk einfügen – dort erscheint die Partie als Karte mit Brett.
-* **Heldenreise:** eine Geschichte in acht Kapiteln – die Trainer als Mentoren, die Bots als Gegner, mit Training, Duellen, Sternen und Stufen.
-  Alle in deiner Nextcloud sehen die Reise der anderen in einer gemeinsamen Rangliste „Die Helden der Cloud“.
-* **Gustavs Narrenkalender:** 12 kuriose Tage im Jahr (Quietscheentchen, Dicker Pulli, Weltschachtag, Piraten-Tag …)
-  als Mini-Kapitel mit Gastfiguren, witzigen Duell-Bedingungen und Sticker-Album. Jedes Blatt ist eine Woche lang offen.
-* **Trophäen:** Errungenschaften, Wappen aus den Weekly Missions und der Narrenkalender gesammelt unter „Trainer“.
-* **Sanfter Einstieg:** Neue Spieler werden Schritt für Schritt herangeführt – jede neue Funktion stellt eine Figur der
-  Geschichte vor. Erfahrene schalten mit „Ich kenne Schach schon“ (oder einem Rating ab 1400) sofort alles frei.
-* **KI-Trainer (optional):** über die KI der Nextcloud (Assistant); vorgeschlagene Züge prüft Stockfish.
+[Installation](#installation-und-updates) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
 
-| | |
+![Persönlicher Trainer mit Trainingsvorschlägen](screenshots/1-trainer.png)
+
+## Deine erste Trainingseinheit
+
+1. Öffne **Heute**. Der Trainer deines aktuellen Kapitels schlägt dir bis zu drei Übungen vor. Erledigte Aufgaben werden automatisch abgehakt.
+2. Wähle eine Eröffnung. Du beginnst mit drei eigenen Zügen. Oma Erna zeigt dir die Zugfolge und hilft beim Nachspielen. Theo lässt dich bekannte Abschnitte selbstständig spielen. Neue Abschnitte darfst du auch bei ihm zuerst ansehen.
+3. Brauchst du einen Hinweis, wiederholst du nur den kurzen Abschnitt. Nach selbstständigen Erfolgen an zwei verschiedenen Tagen kommen zwei eigene Züge hinzu. Dein Fortschritt bleibt beim Trainerwechsel erhalten.
+
+Neue Spieler lernen die Funktionen nach und nach kennen. Mit **„Ich kenne Schach schon – alles freischalten“** kannst du direkt einsteigen. Ab einer Wertung von 1400 sind alle Bereiche automatisch zugänglich.
+
+## Was du in der App findest
+
+### Trainieren
+
+- Erkunde das Eröffnungsrepertoire mit 59 Varianten und Erklärungen zu den einzelnen Zügen. Löse Taktikaufgaben aus der freien Lichess-Datenbank oder spiele Grundendspiele gegen Stockfish.
+- Unter **Deine Partien** findest du abgeschlossene Bot-Partien auch vor der Analyse. Eigene Partien kannst du als PGN oder von Lichess und Chess.com importieren.
+- Stockfish wertet deine Partien aus. Unter **Deine Fehler üben** kannst du gezielt Stellungen wiederholen, in denen du etwa eine Figur ungedeckt gelassen oder ein Matt übersehen hast.
+- Bereite dich auf einen bestimmten Gegner vor. Optional erklärt dir der KI-Trainer über Nextcloud Assistant eine Stellung. Stockfish prüft seine Zugvorschläge.
+
+### Spielen
+
+Spiele gegen Figuren aus der Geschichte oder fordere Freunde in deiner Nextcloud zum Fernschach heraus. Du wirst benachrichtigt, wenn du am Zug bist. In Nextcloud Talk erscheint ein geteilter Partielink als Karte mit Brett.
+
+Unter **Spielen → Live** erreichst du Lichess, Chess.com und die Turnierleitung. Für Online-Partien öffnest du die jeweilige Plattform. Die optionale [Schachtrainer Engine](#zwei-apps) kann außerdem den Spielstil echter Spieler nachbilden.
+
+### Reise
+
+In acht Kapiteln triffst du auf Mentoren und Gegner, trainierst und bestreitest Duelle. Wechsle zwischen der **Karte** und den klassischen **Kapitelkacheln**. Mit deinen Lernerfolgen verändern sich Orte wie die Brücke, die Festung und der Turm.
+
+Das **Reisetagebuch** sammelt Begegnungen, Siege, Illustrationen und Lernwappen. Abgeschlossene Szenen kannst du auch nach einem neuen Durchlauf wieder lesen. In **Gustavs Narrenkalender** warten zwölf besondere Tage mit Gastfiguren, ungewöhnlichen Duellen und Stickern. Jedes Blatt bleibt eine Woche geöffnet.
+
+### Profil
+
+Das Skill-Netz zeigt deine Entwicklung aus den letzten 30 ausgewerteten Partien. Wähle **Eröffnung, Mittelspiel, Endspiel, Taktik oder Sicherheit**, um die Lernkurven und passende Übungen zu sehen.
+
+Zu jedem Bereich gehören zwei Lernziele. Tippe auf eine Kachel, um die Schwellen für Bronze, Silber und Gold zu sehen. Unter **Trophäen** behältst du dein jeweils höchstes Lernwappen. Im Profil findest du auch die gemeinsame Rangliste **Die Helden der Cloud**. In den Einstellungen bestimmst du, ob deine Reise und deine Charakterseite für andere sichtbar sind.
+
+**Am Brett** schaltet der Knopf oben rechts den Zen-Modus ein und wieder aus. Auf Seiten ohne Brett öffnet das Zahnrad an derselben Stelle die Einstellungen. Dort kannst du den Zen-Knopf ausblenden und Kartenanimationen abschalten.
+
+## Turniere vor Ort
+
+Für einen Schachabend reicht ein Nextcloud-Konto für die Turnierleitung. Gäste spielen am echten Brett und nehmen über ihr Handy teil.
+
+1. Öffne **Spielen → Live → Turnier**. Wähle Paarungen nach ähnlicher Spielstärke, das Schweizer System oder „Jeder gegen jeden“.
+2. Öffne die Anmeldung und zeige den **QR-Code**. Gäste wählen einen Namen und brauchen kein Nextcloud-Konto. Ein eigener TV-Link zeigt die Tabelle auf einem großen Bildschirm.
+3. Lose die Runde aus. Pro Brett steht eine gemeinsame **Schachuhr** mit sechs Bedenkzeiten bereit. Für Blitzpartien empfiehlt sich ein gemeinsames Handy mit Verbindung zur Nextcloud.
+4. Beide Spieler melden das Ergebnis. Die Leitung bestätigt es, auch bei Zeitablauf. Wer pausiert, kann ab der nächsten Auslosung aussetzen und später zurückkehren. Die laufende Runde, Punkte und Turnier-Elo bleiben erhalten.
+
+Bis zu 64 Spieler und 64 Runden sind möglich. Die Turnier-Elo gilt nur für dieses Turnier. Öffne die Nextcloud über eine für die Handys erreichbare HTTPS-Adresse. Hinweise zu Gastlinks, Proxy und Uhr findest du im [Turnierleitfaden](docs/turnier.md).
+
+## Einblicke
+
+| Fortschritt | Training |
 |---|---|
-| ![Skill-Netz](screenshots/2-skill-netz.png) | ![Lernen](screenshots/3-lernen.png) |
-| ![Spielen mit Trainer](screenshots/4-spielen.png) | ![Gegner vorbereiten](screenshots/5-gegner.png) |
-| ![Deine Fehler üben](screenshots/6-deine-fehler.png) | |
+| ![Skill-Netz im Profil](screenshots/2-skill-netz.png) | ![Eine Eröffnung lernen](screenshots/3-lernen.png) |
+| ![Partie mit Trainerkommentaren](screenshots/4-spielen.png) | ![Auf einen Gegner vorbereiten](screenshots/5-gegner.png) |
 
-*Alle Screenshots mit Beispieldaten.*
+![Eigene Fehler aus früheren Partien üben](screenshots/6-deine-fehler.png)
 
-## Installation
-1. App aus dem Nextcloud App Store installieren (oder dieses Verzeichnis nach `apps/schachtrainer` kopieren).
-2. Für die **Auswertung im Hintergrund** Stockfish auf dem Server installieren: `apt install stockfish`
-   (Debian/Ubuntu). Ohne Stockfish – z. B. bei Nextcloud AIO – übernimmt die Schachtrainer Engine das, sonst der Browser.
-3. Hintergrundaufgaben auf **Cron** stellen (*Verwaltung → Grundeinstellungen*), damit die Auswertung auch ohne offene Seite läuft.
-4. Unter *Verwaltung → Schachtrainer*: Auswertung, Rechenzeit, Engine, KI-Trainer und Übersetzungen einstellen.
+*Die Screenshots zeigen Beispieldaten. Einzelne Ansichten stammen aus früheren Versionen.*
 
-## Sprachen / Übersetzen
-Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch,
-Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Geschichte, Eröffnungs-Erklärungen
-und Trainer-Sprüchen. Figurenkürzel folgen der jeweiligen Landesnotation; der KI-Trainer antwortet in der Sprache der Oberfläche.
+## Installation und Updates
 
-Die Texte stehen in zwei Tabellen: [`l10n/texts.csv`](l10n/texts.csv) (kurze Oberflächentexte) und
-[`l10n/ui.csv`](l10n/ui.csv) (alle übrigen Texte, Quelltext Deutsch) – eine Zeile je Text, eine Spalte je Sprache.
-Eine neue Sprache = eine neue Spalte. Admins können Übersetzungen unter *Verwaltung → Schachtrainer → Übersetzungen*
-direkt verbessern und per Knopf hier vorschlagen. Die Übersetzungen wurden mit KI-Hilfe erstellt – Korrekturen von
-Muttersprachlern sind sehr willkommen.
+Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Sobald der Schachtrainer im Nextcloud App Store verfügbar ist, kannst du ihn über die App-Verwaltung installieren. Für die direkte Installation von GitHub brauchst du keinen Store-Eintrag.
 
-*Fully translated into 11 languages. All texts live in [`l10n/texts.csv`](l10n/texts.csv) and [`l10n/ui.csv`](l10n/ui.csv) –
-one row per text, one column per language. Corrections by native speakers are very welcome as issues or pull requests.*
+**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.28.1](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.28.1). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
 
-## Warum es den Schachtrainer gibt
-Ich nutze Nextcloud seit Jahren als Zentrum meines digitalen Alltags – selbst gehostet, frei und ohne Konzern dazwischen.
-Der Schachtrainer ist mein Dankeschön an Nextcloud und an alle, die Open Source möglich machen. Er soll allen gehören:
-Kopiert ihn, nutzt ihn, verbessert ihn. Wer ihn weiterentwickelt, gibt die Verbesserungen bitte wieder an die Gemeinschaft
-zurück – so wie es die AGPL vorsieht.
+### Direkt auf dem Nextcloud-Server oder im Container
 
-*Rene Wolff – entwickelt mit Unterstützung von Claude (Anthropic)*
+Als root in einem Arbeitsordner außerhalb des Webverzeichnisses ausführen, zum Beispiel im Home-Verzeichnis von `root@next`. Hier brauchst du weder eine Container-ID noch `pct`.
 
-### Why Schachtrainer exists
-For years Nextcloud has been the center of my digital life – self-hosted, free, and without a corporation in between.
-Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone:
-copy it, use it, improve it. If you develop it further, please give your improvements back to the community – just as the AGPL intends.
+```bash
+VERSION=v1.28.1
+curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
+bash update.sh --local "$VERSION"
+```
 
-*Rene Wolff – developed with the help of Claude (Anthropic)*
+### Alternativ auf dem Proxmox-Host
+
+Ersetze `103` durch die ID deines Nextcloud-Containers. Dieser Aufruf verwendet `pct` auf dem Host.
+
+```bash
+VERSION=v1.28.1
+curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
+bash update.sh 103 "$VERSION"
+```
+
+### Was beim Update passiert
+
+Das Skript sucht die App in `apps`, `custom_apps` und `extra-apps`. Standardmäßig liegt Nextcloud unter `/var/www/nextcloud`. Bei einem anderen Pfad passe den letzten Befehl an, etwa `NCDIR=/srv/nextcloud bash update.sh --local "$VERSION"`.
+
+Das Skript prüft das Paket, erhält die vorhandene Aufgabensammlung und sichert die bisherigen App-Dateien außerhalb des Nextcloud-Verzeichnisses. Anschließend führt es `occ upgrade` aus, aktiviert den Schachtrainer und prüft die Version. Lade nach der Erfolgsmeldung die Seite im Browser neu.
+
+> **Bei einem Fehler** stellt das Skript die vorherigen Dateien nur vor dem Start von `occ upgrade` automatisch wieder her. Ab diesem Schritt können Datenbank und alte Dateien voneinander abweichen. Prüfe dann `occ app:list` und das Nextcloud-Protokoll. Die Dateisicherung enthält weder die Datenbank noch die Spielerfortschritte.
+
+Für Tests akzeptiert das Skript als zweites Argument auch `main`, eine Commit-ID oder ein lokales Quellarchiv mit dem Stammordner `schachtrainer/`. Die Beispiele oben laden Skript und Quellcode vom selben Git-Tag.
+
+### Partieanalyse einrichten
+
+1. Installiere für die Hintergrundanalyse Stockfish auf dem Server, unter Debian oder Ubuntu mit `apt install stockfish`. Alternativ kann die Schachtrainer Engine die Berechnung übernehmen. Ohne Server-Engine rechnet der Browser bei geöffneter App.
+2. Stelle für die serverseitige Auswertung unter **Verwaltung → Grundeinstellungen** die Hintergrundaufgaben auf **Cron** und richte den Cron-Aufruf auf dem Server ein.
+3. Unter **Verwaltung → Schachtrainer** konfigurierst du Auswertung, Rechenzeit, Engine, KI-Trainer und Übersetzungen.
 
 ## Zwei Apps
 
 | App | Was | Voraussetzung |
 |---|---|---|
-| **Schachtrainer** (`schachtrainer`, dieses Verzeichnis) | die ganze Oberfläche; Daten in der Nextcloud-Datenbank; Stockfish im Browser und – falls installiert – auf dem Server | jede Nextcloud 30–35, **kein Docker** |
-| **Schachtrainer Engine** (`schachtrainer_engine`, Ordner `engine/`) | rechnet zusätzlich: menschlich spielende Gegner (Maia/lc0) und Bots nach echten Lichess-/Chess.com-Spielern | AppAPI mit Docker-Deploy-Daemon – oder ein eigener Server mit Docker |
+| **Schachtrainer** (`schachtrainer`, dieses Verzeichnis) | Training, Reise, Profil, Fernschach und Turnierleitung. Stockfish läuft im Browser oder auf dem Server. | jede Nextcloud 30–35, **kein Docker** |
+| **Schachtrainer Engine** (`schachtrainer_engine`, Ordner `engine/`) | Menschlich spielende Gegner (Maia/lc0), Bots nach echten Spielern und zusätzliche Rechenleistung | AppAPI mit Docker-Deploy-Daemon – oder ein eigener Server mit Docker |
 
 Die Engine ist optional. Auf derselben Nextcloud findet der Schachtrainer sie automatisch.
 Sie lässt sich auch mit **anderen Nextclouds teilen** – z. B. mit Freunden ohne Docker:
 
 1. Engine-Einstellung `ENGINE_REMOTE=1` setzen.
-2. Je Nextcloud einen Zugangsschlüssel ausstellen (im Container):
-   `python3 engine_keys.py add "Name"` · `list` · `limit NR --moves 5000 --builds 5` · `revoke NR`
+2. Im Engine-Container für jede Nextcloud einen eigenen Schlüssel erzeugen. Die folgenden Befehle zeigen die Verwaltung anhand einer Beispiel-ID.
+
+   ```bash
+   python3 engine_keys.py add "Name"
+   python3 engine_keys.py list
+   # Optional die Limits für Schlüssel 1 ändern oder den Schlüssel widerrufen
+   # python3 engine_keys.py limit 1 --moves 5000 --builds 5
+   # python3 engine_keys.py revoke 1
+   ```
+
 3. In der anderen Nextcloud unter *Verwaltung → Schachtrainer* die Adresse der Engine und den Schlüssel eintragen.
 
-Die Engine erhält dabei nur Spielernamen und Zugfolgen; Ergebnisse werden nach dem Abholen gelöscht (spätestens nach 24 h).
+Die Engine löscht abgeholte Aufträge und räumt nicht abgeholte Ergebnisse nach 24 Stunden auf.
 Jeder Schlüssel hat Tageslimits.
 
 ## Engine ohne Nextcloud (eigener Server, Login über OpenID Connect)
-Im Ordner `engine/` – mit derselben Oberfläche, Login z. B. über Authentik:
+
+Der eigenständige Betrieb unterstützt die Anmeldung etwa über Authentik. Die Turnierleitung gehört zur Nextcloud-App. Führe die folgenden Befehle vom Stammverzeichnis des Repositorys aus.
+
 ```bash
 cd engine
 cp .env.example .env
@@ -99,63 +148,60 @@ mkdir -p data && chown 1000:1000 data
 docker compose up -d --build  # erster Build 10–20 Min. (lc0), braucht ca. 3 GB RAM
 ```
 
+## Sprachen und Übersetzungen
+
+Die App ist komplett übersetzt in **11 Sprachen**: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch,
+Niederländisch, Italienisch, Polnisch, Chinesisch (vereinfacht) und Japanisch – inklusive Geschichte, Eröffnungs-Erklärungen
+und Trainer-Sprüchen. Figurenkürzel folgen der jeweiligen Landesnotation; der KI-Trainer antwortet in der Sprache der Oberfläche.
+
+Die Texte stehen in den Tabellen [`l10n/texts.csv`](l10n/texts.csv) (kurze Oberflächentexte) und
+[`l10n/ui.csv`](l10n/ui.csv) (alle übrigen Texte, Quelltext Deutsch) – eine Zeile je Text, eine Spalte je Sprache.
+Admins können Übersetzungen unter *Verwaltung → Schachtrainer → Übersetzungen*
+direkt verbessern und per Knopf hier vorschlagen. Die Übersetzungen wurden mit KI-Hilfe erstellt – Korrekturen von
+Muttersprachlern sind sehr willkommen.
+
+*Fully translated into 11 languages. All texts live in [`l10n/texts.csv`](l10n/texts.csv) and [`l10n/ui.csv`](l10n/ui.csv) –
+one row per text, one column per language. Corrections by native speakers are very welcome as issues or pull requests.*
+
 ## Entwicklung
-* Oberfläche: Quellen in `src/`, bauen mit `python3 src/build.py` (erzeugt `templates/frame.html` und `engine/app/static/index.html`).
-* Taktik-Aufgaben: `python3 tools/make_puzzles.py lichess_db_puzzle.csv.zst` (erledigt der Release-Workflow).
-* Release: Tag `vX.Y.Z` → GitHub Actions baut beide Apps, das Docker-Image (`ghcr.io/mahatmaglueck/schachtrainer-engine`)
-  und veröffentlicht im App Store, wenn die Geheimnisse `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN` hinterlegt sind.
 
-## Grafik
-* Figurensatz „cburnett“ von Colin M. L. Burnett (GPL), wie er auch in Lichess und Chessground verwendet wird.
+Bearbeite die Oberfläche in [src/](src/) und die Übersetzungen in [l10n/](l10n/). Mit `python3 src/build.py` erzeugst du die Dateien für Nextcloud und `engine/app/static/` neu. Checke die Quellen und die erzeugten Dateien gemeinsam ein. Die [Anleitung zur Zusammenarbeit](docs/veroeffentlichung.md) enthält die Prüfbefehle für Pull Requests.
 
-## Fair Play & Daten
-* Der Schachtrainer ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zu Lichess oder Chess.com.
-* Gespielt wird nur gegen die eigenen Bots. Live-Partien gegen Menschen laufen auf Lichess oder Chess.com selbst;
-  die App verlinkt dorthin und spielt dort nicht mit.
-* Bitte nutze den Trainer nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die
-  Fair-Play-Regeln beider Plattformen. Der Trainer ist für Übung und Nachbereitung gedacht.
-* Daten kommen nur über die offiziellen, öffentlichen Schnittstellen (Lichess-API, Chess.com Published-Data-API),
-  ohne Scraping. Importiert werden die eigenen Partien des Nutzers und seine öffentlichen Wertungen.
-* Namen und Marken gehören ihren Inhabern; sie werden nur genannt, um die Herkunft der Daten anzugeben.
+Der [Release-Workflow](.github/workflows/release.yml) startet bei einem Tag wie `v1.28.1`. Er prüft die Version, wählt mit `tools/make_puzzles.py` Aufgaben aus der Lichess-Datenbank aus und hängt `schachtrainer.tar.gz` an das GitHub-Release an. Der anschließende Engine-Job baut das Docker-Image `ghcr.io/mahatmaglueck/schachtrainer-engine` und das Engine-Archiv.
 
-## Datenschutz / externe Dienste
-* Alle Partien, Auswertungen und Ergebnisse bleiben in der Datenbank deiner Nextcloud.
-* Der Browser ruft Lichess (`lichess.org`) und Chess.com (`api.chess.com`) nur beim Import eigener Partien und für die
-  Anzeige deiner öffentlichen Wertungen ab.
-* Die Engine ruft Lichess und Chess.com nur beim Bot-Bau ab.
-* KI: nur über den KI-Anbieter, den die Nextcloud-Administration eingerichtet hat.
+**GitHub und Nextcloud App Store sind getrennte Veröffentlichungen.** Für den Store müssen die App-IDs `schachtrainer` und `schachtrainer_engine` jeweils mit eigenem Zertifikat [registriert](https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/) sein. Der Workflow nutzt die GitHub-Secrets `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN`, um Downloadlinks und Signaturen einzureichen. Scheitert die Einreichung der Haupt-App, überspringt GitHub den Engine-Job. Das bereits hochgeladene App-Archiv bleibt auf GitHub verfügbar.
 
-## Lizenzen
-* Schachtrainer: **AGPL-3.0-or-later** (`LICENSE`)
-* Stockfish 19 – GPL-3.0 (`js/STOCKFISH-LICENSE.txt`), lc0 – GPL-3.0, Maia-Gewichte (CSSLab) – GPL-3.0,
-  chess.js – BSD-2-Clause (`src/vendor/chess.js.LICENSE`),
-  chessground 9.2.1 (Brett von Lichess, https://github.com/lichess-org/chessground) – GPL-3.0-or-later (`src/vendor/chessground.js`, `src/vendor/chessground.css`)
-* Taktik-Aufgaben: Lichess-Puzzle-Datenbank (CC0)
+## Fair Play und Datenschutz
 
-## Installation und Update direkt von GitHub
+Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und Chess.com bezeichnen die jeweiligen Plattformen. Nutze die Analyse zur Vorbereitung und Nachbesprechung. Verzichte während laufender Partien gegen Menschen auf Engine-Hilfe.
 
-**Direkt in der Nextcloud-Shell** (z. B. als `root@next`) vor dem Update die Nextcloud einschließlich Datenbank sichern. Für die lokale Installation genügen diese Befehle ohne Container-ID und ohne `pct`.
+- **Training und Partien.** Die Nextcloud-App speichert Partien, Auswertungen und Fortschritte in deiner Nextcloud. Der Browser speichert auch lokale Einstellungen und Trainingsstände.
+- **Turniere.** Gastnamen und Turnierwertungen sind im Turnierraum sichtbar. Gäste erhalten kein Nextcloud-Konto. Teile Gast- und TV-Link nur mit den vorgesehenen Personen. Bei offener Anmeldung zeigt auch die TV-Ansicht den QR-Code.
+- **Externe Schachplattformen.** Für den Import und die Anzeige öffentlicher Wertungen verwendet die App die Schnittstellen von Lichess und Chess.com. Zum Nachbilden eines Spielstils kann die Engine öffentliche Partien abrufen.
+- **Optionale Dienste.** Eine externe Engine verarbeitet je nach Aufgabe Spielernamen und Zugfolgen. Beim KI-Trainer in Nextcloud verarbeitet der von der Administration eingerichtete KI-Dienst die Anfrage.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh -o update.sh &&
-bash update.sh --local main
-```
+## Grafik und Lizenzen
 
-Standardpfad ist `/var/www/nextcloud`. Liegt `occ` in einem anderen Ordner, diesen mit `NCDIR` angeben, z. B. `NCDIR=/srv/nextcloud bash update.sh --local main`.
+- Schachtrainer steht unter der [AGPL-3.0-or-later](LICENSE).
+- Der Figurensatz „cburnett“ stammt von Colin M. L. Burnett (GPL).
+- [Stockfish 19](js/STOCKFISH-LICENSE.txt), lc0 und die Maia-Gewichte von CSSLab stehen unter der GPL-3.0.
+- [chess.js](src/vendor/chess.js.LICENSE) verwendet die BSD-2-Clause-Lizenz, [Chessground 9.2.1](https://github.com/lichess-org/chessground) die GPL-3.0-or-later.
+- [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.
+- Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0).
 
-### Alternative über Proxmox
+## Warum es den Schachtrainer gibt
 
-Auf dem Proxmox-Host die Nummer des eigenen Nextcloud-Containers einsetzen. Das Beispiel verwendet 103. Das Skript lädt den Stand von `main` einschließlich der Taktikaufgaben. Ein Release ist dafür nicht erforderlich.
+Ich nutze Nextcloud seit Jahren als Zentrum meines digitalen Alltags – selbst gehostet, frei und ohne Konzern dazwischen.
+Der Schachtrainer ist mein Dankeschön an Nextcloud und an alle, die Open Source möglich machen. Er soll allen gehören:
+Kopiert ihn, nutzt ihn, verbessert ihn. Wer ihn weiterentwickelt, gibt die Verbesserungen bitte wieder an die Gemeinschaft
+zurück – so wie es die AGPL vorsieht.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/main/tools/update.sh -o update.sh
-bash update.sh 103 main
-```
+*Rene Wolff – entwickelt mit Unterstützung von Claude (Anthropic)*
 
-Statt `main` kann das zweite Argument eine Commit-ID oder ein lokal vorliegendes Testarchiv mit dem Stammordner `schachtrainer/` sein. Für einen abweichenden Nextcloud-Pfad zum Beispiel `NCDIR=/srv/nextcloud bash update.sh 103 main` verwenden. Das Skript sucht in `apps`, `custom_apps` und `extra-apps`. Es setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus.
+### Why Schachtrainer exists
 
-Vor dem Test die Nextcloud einschließlich Datenbank sichern. Das Skript erhält die vorhandene Aufgabensammlung und legt die bisherigen App-Dateien außerhalb des Nextcloud-Verzeichnisses ab. Es zeigt den Sicherungspfad an. Falls die Aktivierung oder Versionsprüfung scheitert, stellt es die vorherigen Dateien wieder her. Datenbankänderungen und Benutzerfortschritte sind von dieser Dateisicherung ausgenommen. Am Ende im Browser neu laden und im Tagesplan den ersten Abschnitt ausprobieren.
+For years Nextcloud has been the center of my digital life – self-hosted, free, and without a corporation in between.
+Schachtrainer is my thank-you to Nextcloud and to everyone who makes open source possible. It is meant to belong to everyone:
+copy it, use it, improve it. If you develop it further, please give your improvements back to the community – just as the AGPL intends.
 
-### Lernaufbau und Tagesplan
-
-Kurze Eröffnungsabschnitte werden trainerabhängig eingeführt, angeleitet geübt und selbstständig wiederholt. Details zu Fortschritt, bestehenden Daten und Tests: [Lernaufbau](docs/learning.md).
+*Rene Wolff – developed with the help of Claude (Anthropic)*
