@@ -79,7 +79,7 @@ function prepCard(){
  else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
  if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
   const here=h.length?`<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`:'';
-  tx=`<div class="cobub one" style="margin-left:0"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
+  tx=`<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  bindGreet();
  $('otext').querySelectorAll('.pmv').forEach(b=>b.onclick=e=>{e.stopPropagation();prepPush(b.dataset.u)});

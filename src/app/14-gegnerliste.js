@@ -10,10 +10,10 @@ function oppRow(c,ctx,curId){
  if(hjLocked(c.id))return `<div class="chr orow lockd"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}<small>${esc(hjLockTx(c.id))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',st=FAVS.has(c.id),res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,8);
  return `<div class="chr orow${c.id==curId?' on':''}${busy?' busy':''}" data-c="${c.id}" role="button" tabindex="0"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}`+
-  (busy?`<small>${c.status=='error'?icon('warn')+' '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" style="margin-top:6px">Neu bauen</button></small>`:`<div class="bprog"><i style="width:${c.progress||0}%"></i></div>`}`
+  (busy?`<small>${c.status=='error'?icon('warn')+' '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" data-ui="small-space">Neu bauen</button></small>`:`<div class="bprog"><i data-ui="width" style="--ui-width:${c.progress||0}%"></i></div>`}`
   :`<small>${esc(c.sub||c.d||'')}</small><small class="cfav">Mag: ${esc((c.fav&&c.fav.length?c.fav:[...(c.ow||[]),...(c.ob||[])]).slice(0,4).join(', ')||'–')}</small>`)+
   (res.length?`<span class="rres" title="Deine analysierten Partien gegen ${esc(c.n)}">${res.map(chkDot).join('')}</span>`:'')+
-  `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">✎</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">🗑</button>`:''}</span></div>`;
+  `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">${icon('edit')}</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">${icon('trash')}</button>`:''}</span></div>`;
 }
 const PK={open:false,ctx:'spiel'};
 function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');pkPage(false)}
@@ -45,9 +45,9 @@ function renderOppList(ctx){
  el.querySelectorAll('[data-rebuild]').forEach(b=>b.onclick=async()=>{const c=SP.bots.find(x=>x.id==+b.dataset.rebuild);if(c)await makeBot(c.site,c.name)});
 }
 function curCard(c,ctx){
- if(!c)return`<div class="ocur"><span class="oav big">?</span><div style="flex:1;min-width:0"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
+ if(!c)return`<div class="ocur"><span class="oav big">?</span><div data-ui="flexible"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
  const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return `<div class="ocur sm"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
+ return `<div class="ocur sm"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
   (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-go="ueben">Vorbereiten</button></div>`
   :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">Erkunden</button></div>`);
@@ -65,14 +65,14 @@ function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gc
 const G_REISE=['lotte','ben','mira','kai','vera','turm','frost','schatten'];
 function gPick2(el,ctx){if(!el)return;el.classList.add('gpick2');const de=LANG=='de'||!LANG,all=gegnerList(),cur=ctx=='spiel'?(chosen()?SP.c:null):(PR.c&&PR.c.id);
  const row=c=>{const lk=typeof hjLocked=='function'&&hjLocked(c.id),o=(HJ.s.opp||{})[c.id],won=o&&o.w;
-  return`<button class="g2r${c.id==cur?' on':''}${lk?' lockd':''}" data-g2="${esc(c.id)}"${lk?' disabled':''}><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="g2t"><b>${esc(c.n)}</b><small>${lk?'🔒 '+esc(hjLockTx(c.id)):(c.elo?'≈ '+c.elo:'')+(won?' · ✓':'')}</small></span></button>`};
+  return`<button class="g2r${c.id==cur?' on':''}${lk?' lockd':''}" data-g2="${esc(c.id)}"${lk?' disabled':''}><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="g2t"><b>${esc(c.n)}</b><small>${lk?icon('lock')+' '+esc(hjLockTx(c.id)):(c.elo?'≈ '+c.elo:'')+(won?' · '+icon('check'):'')}</small></span></button>`};
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON())),
   S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid);
- el.innerHTML=`<div class="g2col"><p class="gl-h">🗺️ ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
+ el.innerHTML=`<div class="g2col"><p class="gl-h">${icon('map')} ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
  el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();const id=b.dataset.g2;if(ctx=='spiel'){try{ls.set('ot-spsave','')}catch(e){stErr(e)}SP.c=id;ls.set('ot-char',id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})}});}
 function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
 function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=>x.status!='ready');
- $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
+ $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i data-ui="width" style="--ui-width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
 
 

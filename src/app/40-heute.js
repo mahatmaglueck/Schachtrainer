@@ -22,7 +22,9 @@ function tdCnt(){const c=(HJ.s&&HJ.s.cnt)||{};return{line:c.line||0,tac:(c.tac||
 function tdWeak(){try{if(!TV.data)return null;const sk=TV.sk||tvSkills();let w=null;TVK.forEach(k=>{const s=sk[k];if(s&&s.v!=null&&s.n>=3&&(!w||s.v<w.v))w={k,v:s.v,l:s.l}});return w&&w.v<6.5?w:null}catch(e){return null}}
 /* Daily tasks are concrete snapshots. Rendering never changes their target. */
 function tdEvents(){try{return JSON.parse(ls.get('ot-training-events','null'))||{seq:0,items:[]}}catch(e){return{seq:0,items:[]}}}
-function tdEvent(kind,payload){const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
+function tdEvent(kind,payload){
+ if(typeof trainingRecord==='function'&&(kind==='tac'||kind==='end'||(kind==='opening'&&payload.passed)))trainingRecord()
+ const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 // Der Tagesplan folgt der Hauptgeschichte. Die freie Trainerwahl bleibt davon unabhängig.
 function tdMentor(){
  const step=hjActive()
@@ -106,21 +108,44 @@ function tdWelcome(id,weak,first){
 function tdRows(items,offset=0){
  return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
+let trainingOpen=false
+function tdTraining(open){
+ trainingOpen=open
+ tdRender()
+ $(open?'trainingBack':'tdgo')?.focus()
+}
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||view!=='heute')return;
  JourneyAtlas.unmount();
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
+ if(trainingOpen){
+  el.innerHTML=`<button type="button" class="btn" id="trainingBack">‹ ${esc(T('tab.today'))}</button>
+  ${trainingHero()}
+  <div class="trainingTasks">
+${tasks.length?`<section class="tdplan">
+ <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(T('today.duration',{m:mins}))}</span></div>
+ <ol class="tdlist">${tdRows(tasks)}</ol>
+</section>`:''}
+${extras.length?`<section class="tdplan tdextras"><div class="tdph"><h3>${esc(T('today.extra'))}</h3></div>
+ <ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`:''}
+  </div>`
+  $('trainingBack').onclick=()=>tdTraining(false)
+  const scroll=el.querySelector('.trainingScroll')
+  scroll.scrollLeft=scroll.scrollWidth
+  const entries=tasks.concat(extras)
+  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>entries[+b.dataset.i]?.go?.())
+  return
+ }
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
- const st=stgCur(),sn=hjStreak(),D=HJ.s.day||{},goal=D.d==hjToday()?D.n||0:0,a=(()=>{try{return hjActive()}catch(e){return null}})();
+ const st=stgCur(),D=HJ.s.day||{},goal=D.d==hjToday()?D.n||0:0,a=(()=>{try{return hjActive()}catch(e){return null}})();
  const chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;
  const kpi=[];
  if(st>=2)kpi.push([`${Math.min(goal,HJ_GOAL)}/${HJ_GOAL}`,stT(['Tagesziel','Daily goal'])]);
- if(sn>0)kpi.push([String(sn),sn==1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row'])]);
  if((HJ.s.eloN||0)>0)kpi.push([String(Math.round(HJ.s.elo||0)),'Elo']);
  kpi.push([`${chI}/${HCH.length}`,stT(['Kapitel','Chapter'])]);
- const av=`style="background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
+ const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  el.innerHTML=`
 <section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
@@ -129,25 +154,22 @@ function tdRender(){
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(co.n)}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- ${first?`<button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(stT(['Training beginnen','Start training']))}</span> ${tdIc('go')}</button>`:''}
+ <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?stT(['Training beginnen','Start training']):T('tab.train'))}</span> ${tdIc('go')}</button>
 </section>
 <div class="tdcolumns">
-${tasks.length?`<section class="tdplan">
- <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(T('today.duration',{m:mins}))}</span></div>
- <ol class="tdlist">${tdRows(tasks)}</ol>
-</section>`:''}
-<button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas-s.jpg')">
+<section class="tdplan tdPreview">
+ <b>${esc(stT(['Dein Training heute','Your training today']))}</b>
+ <span>${first?esc(first.t):esc(stT(['erledigt','done']))}</span>
+ <small>${tasks.length-open.length}/${tasks.length}${mins?' · '+esc(T('today.duration',{m:mins})):''}</small>
+</section>
+<button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
 <small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
 <b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
-${extras.length?`<section class="tdplan tdextras"><div class="tdph"><h3>${esc(T('today.extra'))}</h3></div>
- <ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`:''}
 <section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
  stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
- const entries=tasks.concat(extras)
- el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=entries[+b.dataset.i];if(t&&t.go)t.go()});
- const g=$('tdgo');if(g)g.onclick=()=>first.go();
+ $('tdgo').onclick=()=>tdTraining(true)
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){

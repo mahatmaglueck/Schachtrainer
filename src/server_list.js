@@ -14,8 +14,8 @@ function rowHTML(g){
  let res=g.result||'';if(me&&res){res=res=='1/2-1/2'?'Remis':((res=='1-0')==(me=='w')?'Sieg':(res=='*'?'offen':'Niederlage'))}
  const d=g.played_at?new Date(g.played_at*1000).toLocaleDateString('de-DE'):'';
  const s=g.summary;let badge='<span class="gl-na">noch nicht analysiert</span>';
- if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" style="background:${CL[k][1]}">${s[k]} ${sym}</span>`);
-  if(s.book)parts.push(`<span class="gl-b" style="background:#3a7dd6">Theorie Zug ${esc(String(s.book))}</span>`);
+ if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" data-ui="background" style="--ui-background:${CL[k][1]}">${s[k]} ${sym}</span>`);
+  if(s.book)parts.push(`<span class="gl-b" data-ui="info">Theorie Zug ${esc(String(s.book))}</span>`);
   badge=parts.length?parts.join(''):'<span class="gl-ok">fehlerfrei</span>'}
  const sel=GV.loaded&&GV.srvId==g.id,mode=sel&&typeof Z!='undefined'&&Z.open?(Z.mode=='puzzle'?' · Fehler-Puzzle':Z.mode=='analysis'?' · Fehleranalyse':''):'';
  return `<div class="gl-row${sel?' sel':''}" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx">${sel?`<span class="gl-cur">Ausgewählt${mode}</span>`:''}<div class="gl-t">${title}</div>

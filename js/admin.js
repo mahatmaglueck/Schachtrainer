@@ -77,13 +77,13 @@ document.addEventListener('DOMContentLoaded', () => {
 	const cur = (lang, k) => (edits[lang] && k in edits[lang]) ? edits[lang][k] : ((over[lang] || {})[k] ?? '')
 	function render() {
 		const lang = sel.value, q = $('st-l10n-q').value.trim().toLowerCase(), only = $('st-l10n-only').checked
-		let h = `<colgroup><col style="width:14%"><col style="width:27%"><col style="width:27%"><col style="width:32%"></colgroup><tr><th style="text-align:left;padding:6px">Schlüssel</th><th style="text-align:left;padding:6px">Deutsch</th><th style="text-align:left;padding:6px">English</th><th style="text-align:left;padding:6px">${esc(name(lang))}</th></tr>`
+		let h = `<colgroup><col data-st="key-col"><col data-st="source-col"><col data-st="source-col"><col data-st="edit-col"></colgroup><tr><th data-st="column-heading">Schlüssel</th><th data-st="column-heading">Deutsch</th><th data-st="column-heading">English</th><th data-st="column-heading">${esc(name(lang))}</th></tr>`
 		for (const [k, r] of Object.entries(L.t)) {
 			const base = r[lang] || '', mine = cur(lang, k)
 			if (only && base && !mine) continue
 			if (q && ![k, r.de, r.en, base, mine].some(x => (x || '').toLowerCase().includes(q))) continue
-			h += `<tr style="border-top:1px solid var(--color-border)"><td style="padding:6px;font-size:12px;color:var(--color-text-maxcontrast);white-space:normal;word-break:break-all;vertical-align:top">${esc(k)}</td><td style="padding:6px;white-space:normal;vertical-align:top">${esc(r.de || '')}</td><td style="padding:6px;white-space:normal;vertical-align:top">${esc(r.en || '')}</td>`
-				+ `<td style="padding:4px;vertical-align:top"><textarea data-k="${esc(k)}" rows="2" style="width:100%;${mine ? 'border-color:var(--color-primary-element)' : ''}" placeholder="${esc(base || '— fehlt —')}">${esc(mine)}</textarea></td></tr>`
+			h += `<tr data-st="entry"><td data-st="key-text">${esc(k)}</td><td data-st="translation">${esc(r.de || '')}</td><td data-st="translation">${esc(r.en || '')}</td>`
+				+ `<td data-st="editor"><textarea data-k="${esc(k)}" rows="2" data-st="edit-text" data-edited="${!!mine}" placeholder="${esc(base || '— fehlt —')}">${esc(mine)}</textarea></td></tr>`
 		}
 		tab.innerHTML = h
 		tab.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => { (edits[sel.value] ||= {})[t.dataset.k] = t.value }))

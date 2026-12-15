@@ -45,6 +45,7 @@ const ICN={
  burst:'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5"/>',
  hook:'<path d="M15 3v11a4 4 0 1 1-8 0v-2M15 3h4"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ edit:'<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
  check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
  pawn:'<circle cx="12" cy="7" r="3"/><path d="M10 10 9 17h6l-1-7M7 21h10l-1-4H8z"/>',
@@ -64,4 +65,6 @@ function icx(e,cls){const k=String(e||'').trim(),n=EMO[k]||EMO[k.replace(/️/g,
 /* Führendes Emoji eines Textes abtrennen (z. B. „🔒 Kommt in Kapitel 2“) */
 function icLead(t){const m=/^(\S{1,3})\s+([\s\S]*)$/.exec(String(t||''));if(m&&(EMO[m[1]]||EMO[m[1].replace(/️/g,'')]))return{ic:icx(m[1]),t:m[2]};return{ic:'',t:String(t||'')}}
 /* Icon-Pfade in ein fremdes SVG setzen (Wappen, Abzeichen): Mitte cx/cy, Größe s */
-function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${k})" fill="none" stroke="${col||'#fff'}" stroke-width="${(2/k*1.4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${p}</g>`}
+function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${k})" fill="none" stroke="${col||'var(--art-white)'}" stroke-width="${(2/k*1.4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${p}</g>`}
+
+document.querySelectorAll('[data-symbol]').forEach(el=>{el.innerHTML=icon(el.dataset.symbol)})

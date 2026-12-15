@@ -9,7 +9,7 @@ function hjOverview(el){
  const tabs=[['map','map'],['chapters','castle'],['diary','book']]
  let html=`<header class="jrHero"><span class="hjav"${hjAv('held')}>${esc(hjName().trim().slice(0,1))}</span>
  <div><b>${esc(hjName())}</b><small>${title}</small></div>
- <span class="jrProgress">${label}<i class="hhbar"><i style="width:${progress*100}%"></i></i></span></header>
+ <span class="jrProgress">${label}<i class="hhbar"><i data-ui="width" style="--ui-width:${progress*100}%"></i></i></span></header>
  <div class="jrTabs" role="group" aria-label="${esc(trRaw('Deine Reise'))}">
  ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
  if(tab==='diary')html+=hjDiary()

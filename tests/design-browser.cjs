@@ -3,10 +3,13 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',train:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',trainer:'#tvgrid'}
+const views={heute:'#tdgo',training:'.trainingHero',train:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',trainer:'#tvgrid'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
- seed({state:{lm:{},endg:{}},hero:{xp:100,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:6}})
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
+ const trainDays={}
+ for(let i=0;i<365;i++)if(i<8||i%11<5)trainDays[today-i]=1+(i%4)
+ seed({state:{lm:{},endg:{}},hero:{trainDays,xp:100,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:6}})
  const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'})
  page.setDefaultTimeout(7000)
  page.on('pageerror',e=>failures.push([width,theme,e.stack||e.message]))
@@ -20,7 +23,8 @@ async function capture(browser,width,height,theme){
  for(const [tab,ready] of Object.entries(views)){
   const file=tab+'-'+width+'-'+theme+'.jpg'
   try{
-   if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
+   if(tab==='training')await page.locator('#tdgo').click()
+   else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
    await page.evaluate(async()=>{
     window.scrollTo(0,0)
@@ -33,11 +37,20 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,.jrTabs button,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,.jrTabs button,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
      if(w<size-0.1||h<size-0.1)problems.push([el.id||el.className,el.textContent.slice(0,24),w,h])
+    }
+    const chart=document.querySelector('.trainingScroll')
+    if(chart&&visible(chart)){
+     const cells=chart.querySelectorAll('[data-heat]')
+     const last=chart.querySelector('[aria-current="date"]')
+     if(cells.length!==365||!last||last.getBoundingClientRect().right>chart.getBoundingClientRect().right+1)
+      problems.push('Jahreskalender unvollständig oder heutiger Tag nicht sichtbar')
+     if(getComputedStyle(cells[0]).backgroundColor===getComputedStyle(last).backgroundColor&&cells[0].dataset.heat!==last.dataset.heat)
+      problems.push('Aktivitätsstufen ohne Farbunterschied')
     }
     const groups=new Map()
     for(const el of document.querySelectorAll('button.pri')){

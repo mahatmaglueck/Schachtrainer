@@ -7,6 +7,7 @@ $coaches = ['gustav' => 'Der blinde Gustav · Kreisklasse', 'erna' => 'Oma Erna 
 $coach = (string)($ui['coach'] ?? 'erna');
 $coachOn = (string)($ui['coachOn'] ?? '1') !== '0';
 $go = fn ($g) => $_['app'] . '?go=' . $g;
+style('schachtrainer', 'settings');
 ?>
 <div id="schachtrainer-personal" class="section">
 	<h2>Schachtrainer</h2>
@@ -80,11 +81,11 @@ $go = fn ($g) => $_['app'] . '?go=' . $g;
 	<p class="settings-hint">Damit die App deine Partien und Wertungen findet.</p>
 	<p>
 		<label for="stp-li">Lichess-Name</label><br>
-		<input id="stp-li" type="text" style="width:18em" data-k="lichess" value="<?php p($_['lichess']); ?>" autocomplete="off">
+		<input id="stp-li" type="text" data-st="account" data-k="lichess" value="<?php p($_['lichess']); ?>" autocomplete="off">
 	</p>
 	<p>
 		<label for="stp-cc">Chess.com-Name</label><br>
-		<input id="stp-cc" type="text" style="width:18em" data-k="chesscom" value="<?php p($_['chesscom']); ?>" autocomplete="off">
+		<input id="stp-cc" type="text" data-st="account" data-k="chesscom" value="<?php p($_['chesscom']); ?>" autocomplete="off">
 	</p>
 
 	<h3>Partien und Daten</h3>
@@ -94,13 +95,13 @@ $go = fn ($g) => $_['app'] . '?go=' . $g;
 		<li><a href="<?php p($_['pgn']); ?>">Alle Partien als PGN herunterladen</a></li>
 		<li><a href="<?php p($go('expo')); ?>">Eröffnung exportieren &amp; Optionen →</a> <span class="settings-hint">PGN, Lichess-Studie, Brett drehen, Pfeile</span></li>
 		<li><a href="<?php p($go('log')); ?>">Protokoll &amp; Transparenz →</a> <span class="settings-hint">was die App mit Stockfish und der KI macht</span></li>
-		<li><a href="<?php p($go('reset')); ?>" style="color:var(--color-error)">Fortschritt zurücksetzen →</a> <span class="settings-hint">Reise, Elo, Erfolge, Serien und Lernfortschritt neu beginnen – gespeicherte Partien bleiben</span></li>
+		<li><a href="<?php p($go('reset')); ?>" data-st="reset">Fortschritt zurücksetzen →</a> <span class="settings-hint">Reise, Elo, Erfolge, Serien und Lernfortschritt neu beginnen – gespeicherte Partien bleiben</span></li>
 	</ul>
 	<p id="stp-msg" class="settings-hint" role="status"></p>
 </div>
 <style>
-#schachtrainer-personal h3{margin-top:24px}
+#schachtrainer-personal h3{margin-top:var(--sp-5)}
 #schachtrainer-personal .stp-links{list-style:none;padding:0}
-#schachtrainer-personal .stp-links li{margin:8px 0}
+#schachtrainer-personal .stp-links li{margin:var(--sp-2) 0}
 #schachtrainer-personal .stp-links a{text-decoration:underline}
 </style>

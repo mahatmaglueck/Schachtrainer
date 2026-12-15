@@ -44,7 +44,7 @@ function tvRecordCrests(goals){
 const TV_METALS=['','bronze','silver','gold']
 function tvMetal(level){return level?T('skill.'+TV_METALS[level]):''}
 function tvLearningCrest(g){
- const colors=[['#93979c','#4f555e'],['#dc9763','#804021'],['#becbd9','#4f6077'],['#f5ce69','#946018']]
+ const colors=[[ART.grey59,ART.grey34],[ART.amber63,ART.amber32],[ART.sky80,ART.sky39],[ART.amber69,ART.amber34]]
  return hjCrest({symbol:g.symbol,col:colors[g.best],ok:true},true)
 }
 function tvGoalCard(g,detail=false){
@@ -54,7 +54,7 @@ function tvGoalCard(g,detail=false){
  const current=g.best&&g.best<3?tvMetal(g.best)+' · ':''
  const levels=g.targets.map((n,i)=>`<span class="${i<g.best?'earned':''}">${esc(tvMetal(i+1))} <b>${n}</b></span>`).join('')
  const body=`${tvLearningCrest(g)}<span class="tvrx"><span class="tvrh"><b>${esc(g.title)}</b><span>${g.value??'–'}${g.best<3?' / '+next:''}</span></span>
- <span class="goalTrack"><i style="width:${pct}%"></i></span>
+ <span class="goalTrack"><i data-ui="width" style="--ui-width:${pct}%"></i></span>
  <small>${esc(current+caption)}</small>${g.minimum?`<small>${esc(T('skill.window',{n:g.minimum}))}</small>`:''}
  ${detail?`<span class="goalLevels">${levels}</span>`:''}</span>`
  return detail?`<div class="tvr tvrt goalCard">${body}</div>`:
