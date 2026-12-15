@@ -1,5 +1,7 @@
 # Changelog
 
+## 1.34.0 – 2026-12-15
+- Neu: Rivalen kehren zurück – Lotte, Ben, Mira, Kai und Vera kommen 7 Tage nach deinem Sieg mit +200 Elo wieder (bis zu dreimal), mit eigener Ansage; Karte „Rivalen sind zurück“ oben unter Spielen → Bots, +25 XP je Sieg
 ## 1.33.0 – 2026-12-15
 - Neue Minispiele, die gezielt gegen starke Gegner helfen:
   - „Vorteil verwerten“ (Station am langen Weg): mit einem Springer mehr gewinnen – Remis zählt als Niederlage
