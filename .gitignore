@@ -5,3 +5,4 @@ __pycache__/
 *.csr
 
 node_modules/
+/design-report/

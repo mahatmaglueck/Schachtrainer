@@ -85,7 +85,10 @@ function tdPlan(){
   case'nar':t.done=!!(HJ.s.nar&&HJ.s.nar[t.nar]);break;
  }}
  ls.set('ot-today',JSON.stringify(P));
- return{P,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
+ // Zusatzziele bei Trainingsereignissen mitwerten, aber getrennt vom Plan speichern.
+ let extras=[]
+ try{if(typeof epTasks==="function")extras=epTasks()}catch(e){stErr(e)}
+ return{P,extras,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
 }
 
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
@@ -100,10 +103,13 @@ function tdWelcome(id,weak,first){
  }
  return stT(TD_HI[id]||TD_HI.gustav)
 }
+function tdRows(items,offset=0){
+ return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
+}
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||view!=='heute')return;
  JourneyAtlas.unmount();
- const{tasks}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
+ const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
@@ -127,18 +133,20 @@ function tdRender(){
 </section>
 <div class="tdcolumns">
 ${tasks.length?`<section class="tdplan">
- <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(stT(['ca. {m} Minuten · {n} Übungen','about {m} minutes · {n} exercises']).replace('{m}',mins).replace('{n}',open.length))}</span></div>
-
- <ol class="tdlist">${tasks.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done?'':`<span class="tdmin">${t.min?esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min)):''}</span>`}${tdIc('go')}</button></li>`).join('')}</ol>
+ <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(T('today.duration',{m:mins}))}</span></div>
+ <ol class="tdlist">${tdRows(tasks)}</ol>
 </section>`:''}
 <button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas-s.jpg')">
 <small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
 <b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
+${extras.length?`<section class="tdplan tdextras"><div class="tdph"><h3>${esc(T('today.extra'))}</h3></div>
+ <ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`:''}
 <section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
  stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
- el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=tasks[+b.dataset.i];if(t&&t.go)t.go()});
+ const entries=tasks.concat(extras)
+ el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=entries[+b.dataset.i];if(t&&t.go)t.go()});
  const g=$('tdgo');if(g)g.onclick=()=>first.go();
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }

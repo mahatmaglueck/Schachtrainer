@@ -75,7 +75,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .detailText p{line-height:1.52;margin:11px 0 19px}
 #hjAtlas .detailText .gold,#hjAtlas .detailText .outline,#hjAtlas .choices button{width:100%;padding:0 10px;min-height:45px}
 #hjAtlas .readRow{gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
-#hjAtlas .readRow .link{font-size:var(--fs-s);min-height:26px}
+#hjAtlas .readRow .link{font-size:var(--fs-s);min-height:var(--tap)}
 #hjAtlas .block,#hjAtlas .fork,#hjAtlas .detail .good{align-items:flex-start;gap:9px;font-size:var(--fs-s);margin:0 0 17px}
 #hjAtlas .block svg,#hjAtlas .fork svg,#hjAtlas .detail .good svg{flex:none;margin-top:2px}
 #hjAtlas .block{color:#e1bd82}
@@ -146,8 +146,8 @@ main:has(#today:not(.hide)){max-width:1350px}
 }
 #hjAtlas .overview{width:105px;aspect-ratio:1.5;position:absolute;left:16px;bottom:16px;pointer-events:none;z-index:2;background:#253137;border-radius:var(--r-s);overflow:hidden;border:1px solid #eee2bdcc;box-shadow:0 3px 12px #0006}
 #hjAtlas .overview div{position:absolute;background:#fff3ca44;border:2px solid #ffdf97;border-radius:var(--r-xs)}
-#hjAtlas .mapScroll.small .stop{--size:31px}
-#hjAtlas .mapScroll.small .stop.hero{--size:39px}
+#hjAtlas .mapScroll.small .stop{--size:var(--tap)}
+#hjAtlas .mapScroll.small .stop.hero{--size:44px}
 #hjAtlas .mapScroll.small .stop:not(.focus) b{display:none}
 #hjAtlas .mapScroll.small .stop span svg{width:15px}
 @media(max-width:975px){
@@ -159,21 +159,21 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .landscape{border-radius:var(--r-l)}
 #hjAtlas .mapScroll{height:clamp(345px,47dvh,475px)}
 #hjAtlas .atlas.wide .mapScroll{height:70dvh}
-#hjAtlas .stop{--size:37px}
+#hjAtlas .stop{--size:var(--tap)}
 #hjAtlas .stop.hero{--size:46px}
 #hjAtlas .stop b{font-size:var(--fs-xs);padding:3px 7px}
 #hjAtlas .stop span svg{width:16px}
 #hjAtlas .stop:after{content:'';position:absolute;inset:-4px}
-#hjAtlas .pan{width:36px;height:36px}
+#hjAtlas .pan{width:var(--tap);height:var(--tap)}
 #hjAtlas .pan svg{width:19px}
 #hjAtlas .pan.left{left:7px}
 #hjAtlas .pan.right{right:7px}
-#hjAtlas .pan.left,#hjAtlas .pan.right{margin-top:-18px}
-#hjAtlas .pan.up,#hjAtlas .pan.down{margin-left:-18px}
+#hjAtlas .pan.left,#hjAtlas .pan.right{margin-top:calc(var(--tap) / -2)}
+#hjAtlas .pan.up,#hjAtlas .pan.down{margin-left:calc(var(--tap) / -2)}
 #hjAtlas .pan.up{top:7px}
 #hjAtlas .pan.down{bottom:7px}
-#hjAtlas .zoom{right:7px;bottom:7px;border-radius:var(--r-m)}
-#hjAtlas .zoom button{width:clamp(29px,8.4vw,36px);height:35px}
+#hjAtlas .zoom{right:var(--sp-2);bottom:var(--sp-2);display:grid;grid-template-columns:repeat(2,var(--tap));border-radius:var(--r-m)}
+#hjAtlas .zoom button{width:var(--tap);height:var(--tap)}
 #hjAtlas .zoom svg{width:17px}
 #hjAtlas .overview{left:8px;bottom:8px;width:73px;border-radius:var(--r-s)}
 #hjAtlas .detail,#hjAtlas .atlas.wide .detail{display:block;margin-top:13px}
@@ -209,7 +209,11 @@ main:has(#today:not(.hide)){max-width:1350px}
 .tdhero .tdsay:before{display:none}
 #tdcoachname{padding:0;background:none;color:#edca8d;font-weight:var(--fw-b);border:0;cursor:pointer}
 #today .tdhero #tdgo{width:auto;color:#252018;background:#e5bf85;border:0;display:inline-flex;padding:0 22px;gap:var(--sp-3);margin-top:24px}
-.tdcolumns{display:grid;grid-template-columns:1.26fr 1fr;gap:22px}
+.tdcolumns{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);gap:var(--sp-4)}
+#today .tdextras .tdph h3{font-size:var(--fs-xl)}
+#today .tdextras .tdlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--sp-3)}
+#today .tdextras .tdrow{height:100%;align-items:flex-start}
+#today .tdtx{overflow-wrap:anywhere}
 #today .tdplan{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl)}
 #today .tdph h3,#today .tdreise b{font-family:Georgia,serif;font-weight:var(--fw-r);font-size:var(--fs-2xl)}
 #today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:70px}

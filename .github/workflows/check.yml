@@ -59,3 +59,28 @@ jobs:
           I=$(grep -oP '(?<=<image-tag>)[^<]+' engine/appinfo/info.xml)
           echo "App $A, Engine $E, Image $I"
           test "$A" = "$E" && test "$A" = "$I"
+
+  design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Designregeln mit Gegenbeispielen prüfen
+        run: python3 tests/design_rules_test.py
+      - name: Vorinstalliertes Chrome des GitHub-Runners verwenden
+        run: |
+          npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
+      - name: Fünf Ansichten in drei Breiten und zwei Farbschemata prüfen
+        run: node tests/design-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: design-${{ github.sha }}
+          path: design-report/
+          retention-days: 14

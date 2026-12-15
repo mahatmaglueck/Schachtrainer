@@ -1,0 +1,30 @@
+"""Regressionen aus dem Design-Audit, ohne echte Quelldateien zu ändern."""
+import unittest
+from design_test import issues, sources
+
+class DesignTest(unittest.TestCase):
+    def rules(self, text, name='src/app/40-heute.js'):
+        return {r for r,_ in issues(name, text, {'--tap','--ink'})}
+
+    def test_scope(self):
+        names = dict(sources())
+        for path in ('src/app/40-heute.js','src/reise.css','src/turnier/style.css','src/turnier/app.js','templates/admin.php','css/main.css','js/personal.js'):
+            self.assertIn(path, names)
+            self.assertIn('Schriftgröße',self.rules('.probe {font-size: 9px}',path))
+        for path in ('src/app/40-heute.js','src/app/neu.js','src/app/49-probe.js'):
+            self.assertTrue({'Inline-Stil','Farbe'} <= self.rules('<span style="color:#ff0000">Test</span>',path))
+
+    def test_actions(self):
+        pri='<button class="btn pri">A</button>'
+        self.assertIn('Mehrere Hauptaktionen',self.rules('<div>'+pri+'\n'+pri+'</div>'))
+        self.assertFalse(self.rules(('<div>'+pri+'</div>')*2))
+        self.assertIn('Listenknopf mit pri',self.rules("<button class='pri tl btn'>A</button>"))
+
+    def test_theme(self):
+        self.assertIn('Tippfläche unter 40 px',self.rules('.btn.sm{height:30px}','src/reise.css'))
+        self.assertIn('Unbekannte Variable --fehlt',self.rules('color:var(--fehlt)'))
+        self.assertFalse(self.rules('.btn{color:var(--ink);min-height:var(--tap)}','src/trainer.html'))
+        self.assertIn('Brett',self.rules("cgRender($('zweites'),pos)"))
+
+if __name__=='__main__':
+    unittest.main()

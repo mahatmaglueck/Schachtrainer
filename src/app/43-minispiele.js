@@ -214,8 +214,8 @@ function mgCardMain(){
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
  const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
- extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):stT(['Neu starten','Restart']),stT(['Beenden','Quit']));
- $('prepa').classList.toggle('pri',S.id=='wuerfel'&&my&&!S.die);$('prepa').disabled=false;$('prepb').disabled=false}
+ extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):stT(['Neu starten','Restart']),stT(['Beenden','Quit']),S.id=='wuerfel'&&my&&!S.die?'a':null);
+ $('prepa').disabled=false;$('prepb').disabled=false}
 /* ---------- Rechte Spalte: Spiele und Gegnerwahl; Stationen auf der Reise ---------- */
 function mgCard(id,station){
  const d=MG[id],ok=mgOpen(id),st=mgStars(id),ch=HCH[mgChIdx(id)],on=mode=='mini'&&MGS.id==id;
