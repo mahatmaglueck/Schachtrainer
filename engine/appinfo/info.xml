@@ -54,11 +54,13 @@ The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
 			<variable>
 				<name>ENGINE_DAILY_MOVES</name>
 				<display-name>Default daily limit: opponent moves per key</display-name>
+				<description>How many opponent moves one access key may request per day.</description>
 				<default>3000</default>
 			</variable>
 			<variable>
 				<name>ENGINE_DAILY_BUILDS</name>
 				<display-name>Default daily limit: bot builds per key</display-name>
+				<description>How many player bots one access key may build per day.</description>
 				<default>3</default>
 			</variable>
 			<variable>

@@ -44,6 +44,8 @@ jobs:
             xsltproc tests/appstore/pre.xslt "$f" > /tmp/pre.xml
             xmllint --noout --schema tests/appstore/info.xsd /tmp/pre.xml || { echo "$f würde vom App Store abgelehnt"; exit 1; }
           done
+          # Der Store speichert fehlende <description> einer Umgebungsvariable als NULL und bricht mit HTTP 500 ab
+          python3 -c "import xml.etree.ElementTree as E,sys;b=[v.findtext('name') for v in E.parse('engine/appinfo/info.xml').iter('variable') if not (v.findtext('description') or '').strip()];print('Ohne description:',b) if b else None;sys.exit(1 if b else 0)"
       - name: App-Store-Kategorien
         run: |
           ok="customization dashboard files games search integration monitoring multimedia office organization security social tools workflow ai"
