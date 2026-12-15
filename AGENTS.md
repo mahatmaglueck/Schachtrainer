@@ -11,3 +11,4 @@ Kurz:
 4. Neue Version: Versionsnummer an drei Stellen, CHANGELOG, Release mit Tag `vX.Y.Z` legt Rene an.
 5. Benutzerdaten (`ot-…`) nur erweitern, nie umdeuten. Datenbankänderungen nur als neue Migration.
 6. Antworten und Commit-Nachrichten auf Deutsch.
+7. Geschichte, Figuren und neue Kapitel nach [docs/story-bibel.md](docs/story-bibel.md).

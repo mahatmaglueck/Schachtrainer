@@ -1,0 +1,134 @@
+# Story-Bibel Schachtrainer
+
+Grundlage, damit die Heldenreise von jedem (Rene, ChatGPT/Codex, Claude) **stimmig und endlos** weitergeschrieben werden kann.
+Design- und Textregeln: [design.md](design.md). Alles hier ist Vorgabe, nicht Vorschlag.
+
+## 1. Ton und Zielgruppe
+
+- Für Kinder **und** Erwachsene: warm, etwas schrullig, mit leisen Geheimnissen. Nie düster, nie brutal, kein Spott über Verlieren.
+- Kurze Sätze, Bilder zum Anfassen (Apfelkuchen, Laternen, Kopfsteinpflaster, Holzbauer mit Kerbe).
+- Der Spieler heißt `{n}` und wird geduzt. Fridolin siezt (Eigenheit), alle anderen duzen.
+- Jede Szene endet mit einer **Schachaufgabe** – Geschichte ist der Grund, Schach ist die Handlung.
+
+## 2. Die Welt
+
+| Ort | Kapitel-ID | Stimmung | Boss | Mentor |
+|---|---|---|---|---|
+| Bauernhain (Dorf, Wirtshaus „Zum Schwarzen Springer“) | `dorf` | gemütlich, laut, schnell | Lotte 600 | Gustav, Erna |
+| Gambit-Brücke über der Schlucht | `bruecke` | wackelig, mutig | Ben 900 | Erna |
+| Die geduldige Festung im Nebeltal | `festung` | grau, ruhig | Mira 1200 | Theo |
+| Donnerpass (Hütte, Gewitter) | `gewitter` | scharf, schnell | Kai 1500 | Theo |
+| Bibliothek/Höhle am Fuß der Nebelberge | `hoehle` | still, unheimlich-weich | Dein Schatten 1300 | Fridolin |
+| Der lange Weg (Pappelallee) | `weg` | weit, geduldig | Vera 1900 | Fridolin |
+| Der Turm hinter den Nebelbergen | `turm` | schwarz, still | Turmalin 2400 | Irina |
+| Heimkehr nach Bauernhain | `heim` | Glocken, Ankommen | – | Gustav |
+| Jahreszeiten-Orte (z. B. der gefrorene See im Winter) | Saison | wechselnd | Saisonfigur | aktueller Trainer |
+
+Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Holzbauer mit der Kerbe ist seiner; Turmalin erkennt ihn.
+
+## 3. Figuren
+
+### Gegner (CHARS)
+
+| Figur | Elo | Stil | Eröffnungen W / S | Sprechweise |
+|---|---|---|---|---|
+| Lotte | 600 | holt früh die Dame raus, übersieht Hängendes | Italienisch, Wiener / Philidor, Skandinavisch | frech, schnell, ehrgeizig |
+| Ben | 900 | Gambits, Königsangriff | Königsgambit, Schottisch / Albin, Benko, From | großspurig, ritterlich |
+| Mira | 1200 | tauscht ab, wartet | London, Damengambit / Französisch, Caro-Kann, Slawisch | ruhig, wenige Worte |
+| Kai | 1500 | scharf, ein entscheidender Schlag | Spanisch, Schottisch / Sizilianisch, Königsindisch, Grünfeld | knapp, elektrisch |
+| Dein Schatten | 1300 | spielt wie du am schlechtesten Tag | aus deinen Partien | schweigt |
+| Vera | 1900 | sammelt kleine Vorteile, spielt sauber zu Ende | Damengambit, Katalanisch / Nimzo, Caro-Kann | freundlich, geduldig |
+| Turmalin | 2400 | fast immer der stärkste Zug | Spanisch, Katalanisch / Sizilianisch, Nimzo | leise, feierlich |
+
+### Trainer (COACHES)
+
+| Trainer | Wesen | Lehrt vor allem | Prüfung (siehe 6) |
+|---|---|---|---|
+| Gustav | blind, runde dunkle Brille, zählt Schritte, liebevoll unsicher | Vorstellungskraft, Mut | Blindschach-Light |
+| Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Gewinn durch Umwandlung |
+| Theo | senfgelber Pullover, Bleistift hinterm Ohr, ehrlich | Taktik, saubere Züge | Gewinn ohne Patzer |
+| Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | 8 Züge Repertoire, dann Sieg |
+| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“ | Endspiele, Präzision | Gewinn im Endspiel |
+
+**Regel:** Eine neue Figur braucht ein Porträt (`img/hero/p-<id>.jpg`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
+
+## 4. Aufbau einer Reise
+
+Die Reise folgt der Heldenreise: gewohnte Welt → Ruf → Mentor → Schwelle → Prüfungen → größte Prüfung → Heimkehr.
+
+Regeln für Kapitel:
+
+1. Jede Station hat **genau ein Schachthema** (Eröffnung, Taktikmotiv, Endspiel, Minispiel oder Duell).
+2. Ein Boss ist höchstens **~300 Elo** stärker als der vorige.
+3. Kein Lohn ohne Lernziel: Abzeichen/Titel nur für erfüllte Aufgaben.
+4. Vor jedem Boss-Duell kommt eine Vorbereitungsstation, die genau auf diesen Boss zielt (seine Eröffnung, sein Lieblingsmotiv).
+5. 2–4 Stationen je Kapitel, Story-Text je Station 2–4 kurze Absätze, immer `t` und `t_en`, `story` und `story_en`.
+
+## 5. Kapitel-Format (Daten, kein Code)
+
+Neue Kapitel sind ein Eintrag im Format von `HCH` (`src/app/30-held-basis.js`):
+
+```json
+{"id":"kueste","act":"Akt IV","act_en":"Act IV","t":"Die Küste der Gezeiten","t_en":"The tidal coast",
+ "ico":"🗺️","boss":"<figur-id>","g":["#a7c4c9","#2f5560"],
+ "steps":[
+  {"k":"kue1","t":"Ebbe","t_en":"Low tide","m":"irina",
+   "story":["Absatz 1 …","Absatz 2 …"],"story_en":["…","…"],
+   "task":{"type":"count","m":"tac","n":2,"th":["fork"],"go":"taktik",
+           "goT":"Zwei Rätsel lösen","goT_en":"Solve two puzzles",
+           "say":"Kurzer Satz des Mentors.","say_en":"…"}},
+  {"k":"kue2","t":"Flut","t_en":"High tide","m":"irina","story":["…"],"story_en":["…"],
+   "task":{"type":"duel","bot":"<figur-id>","need":"win","tc":"10+5","say":"…","say_en":"…"},
+   "reward":"Gezeitenläufer","reward_en":"Tide runner"}]}
+```
+
+`ico` muss ein Zeichen sein, das `icx()` in `01b-icons.js` kennt (sonst dort ergänzen).
+Aufgabentypen (`task.type`): `read` (nur lesen), `play` (eine Partie), `count` (`m`: `tac` Taktik mit Themen `th`, `own` eigene Fehler, `end` Endspiel `eg`, `line` Eröffnung mit `rep`), `duel` (`bot`, `need`: `win`/`face`, `tc`, optional `req`).
+Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
+
+## 6. Wiederholbare Formate (das „Unendlich“)
+
+| Format | Regel | Daten |
+|---|---|---|
+| **Trainer-Prüfung** | Neuen Trainer gibt es nur, wenn man den alten Lehrer schlägt und dabei seinen Aspekt erfüllt. Lehrer spielt auf eigener Elo + ~100. Teilerfolg: Aspekt erfüllt, aber nicht gewonnen. | Aspekt je Trainer (Tabelle 3) |
+| **Rivalen kehren zurück** | Ein besiegter Boss kommt nach einiger Zeit **+200 Elo** stärker zurück („Ich habe geübt!“), mit neuer Lieblingseröffnung. | Figur, Stufe, neue Eröffnung |
+| **Jahreszeiten** | Je Saison ein Ort, eine Eröffnung, ein Minispiel, eine Saisonfigur. | wie Kapitel |
+| **Archiv der Meister** | Berühmte gemeinfreie Partien nachspielen, Schlüsselzüge finden. | PGN + 3–5 Schlüsselzüge |
+| **Dorfturnier** | 4–8 Figuren der Geschichte, K.-o., Pokal. | Teilnehmer, Bedenkzeit |
+| **Würfel-Episoden** | Kurze Nebenquest aus den Tabellen unten. | Tabellen |
+| **Persönliche Quests** | Aus dem Fehlerprofil des Spielers (häufigstes Motiv, schwächste Phase). | Motiv → Auftraggeber |
+
+### Würfeltabellen für Episoden (je W6)
+
+| W6 | Ort | Auftraggeber | Problem | Schachthema | Wendung |
+|---|---|---|---|---|---|
+| 1 | Wirtshaus | Lotte | Ein Brett ist verschwunden | Gabel | Der Dieb war ein Rabe |
+| 2 | Brücke | Ben | Jemand blockiert den Weg | Fesselung | Der Gegner ist ein alter Freund |
+| 3 | Festungshof | Mira | Ein Streit um eine Regel | Bauernendspiel | Beide hatten recht |
+| 4 | Donnerpass | Kai | Ein Sturm zieht auf | Mattangriff | Es war nur ein Test |
+| 5 | Bibliothek | Fridolin | Ein Buch hat leere Seiten | Eröffnungsfalle | Die Lösung steht im Rand |
+| 6 | Pappelallee | Vera | Die Karte stimmt nicht | Turmendspiel | Der Umweg ist kürzer |
+
+6⁵ = 7776 Kombinationen. Episode = Auftraggeber stellt das Problem → 1–2 Aufgaben zum Thema → Wendung als Schlusssatz.
+
+### Persönliche Quests (Motiv → Auftraggeber)
+
+| Schwäche aus dem Fehlerprofil | Auftrag |
+|---|---|
+| Figuren hängen lassen | Erna: „Meine Läufer stehen immer allein“ – hängende Figuren finden |
+| Taktik übersehen (Gabel/Fesselung) | Kai: Wette am Donnerpass – Motivaufgaben |
+| Schwach in der Eröffnung | Fridolin: „Das Buch mit den leeren Seiten“ – Repertoire-Linie |
+| Schwach im Endspiel | Irina: „Die Brücke bauen“ – Endspielaufgaben |
+| Gewonnene Stellungen verschenkt | Vera: „Hundert kleine Schritte“ – Vorteil verwerten |
+
+## 7. Plan: Die zweite Reise (Akt IV–VI)
+
+Nach der Heimkehr bittet Gustav, einen eigenen Schüler zu begleiten – und ein Brief aus dem Süden erzählt von einem zweiten Turm. Grobe Stationen (Figuren erst, wenn Porträts da sind):
+
+1. **Die Küste der Gezeiten** – Ebbe/Flut als Rhythmus von Angriff und Verteidigung (Mentorin Irina).
+2. **Der Markt der tausend Uhren** – Bedenkzeit, Zeitnot, Blitz.
+3. **Die Sandwüste** – Endspiele mit wenig Material, Geduld.
+4. **Das Spiegelkloster** – Spielen mit Schwarz wie mit Weiß, eigene Fehler spiegeln.
+5. **Der zweite Turm** – Meisterprüfung: alle Trainer-Aspekte in einer Partie.
+
+Bis dahin trägt die Welt sich über die Formate in Abschnitt 6.
