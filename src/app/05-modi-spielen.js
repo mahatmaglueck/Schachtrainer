@@ -67,9 +67,9 @@ const CHARS=[
 const SP={c:ls.get('ot-char',''),say:'',said:{},bots:[],res:{},poll:null,site:'lichess'};
 /* Lösungsquote: grün = ohne Hilfe, gelb = mit Hilfe, rot = nicht gelöst (Durchschnitt) */
 function pzScore(s){if(!s||!s.pz)return null;const done=(s.ok||0)+(s.retry||0)+(s.fail||0);if(done<s.pz)return{done,pz:s.pz,partial:true};
- const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?'#2f7d4f':avg>=0.75?'#d4a017':'#c0392b'}}
-function chkOverlay(s){const r=pzScore(s);if(!r)return'';if(r.partial)return`<span class="pzp">${r.done}/${r.pz}</span>`;return`<div class="chk"><span style="background:${r.col}">✓</span></div>`}
-function chkDot(s){const r=pzScore(s);if(!r)return`<span class="chkd" style="background:var(--line);color:var(--mute)" title="noch nicht gelöst">·</span>`;if(r.partial)return`<span class="chkd" style="background:var(--line);color:var(--mute)" title="${r.done}/${r.pz}">…</span>`;return`<span class="chkd" style="background:${r.col}">✓</span>`}
+ const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?ART.success:avg>=0.75?ART.gold:ART.error}}
+function chkOverlay(s){const r=pzScore(s);if(!r)return'';if(r.partial)return`<span class="pzp">${r.done}/${r.pz}</span>`;return`<div class="chk"><span data-ui="background" style="--ui-background:${r.col}">${icon('check')}</span></div>`}
+function chkDot(s){const r=pzScore(s);if(!r)return`<span class="chkd" data-ui="muted-status" title="noch nicht gelöst">·</span>`;if(r.partial)return`<span class="chkd" data-ui="muted-status" title="${r.done}/${r.pz}">…</span>`;return`<span class="chkd" data-ui="background" style="--ui-background:${r.col}">${icon('check')}</span>`}
 const FAVS=new Set((()=>{try{return JSON.parse(ls.get('ot-favs','[]'))}catch(e){return[]}})());
 function botChar(b){const p=b.profile||{},fw=(p.fav_w||[]).map(x=>x[0]),fb=(p.fav_b||[]).map(x=>x[0]);
  return{id:'b'+b.id,bot:b.id,e:'👤',n:b.name,elo:p.elo||0,status:b.status,progress:b.progress,msg:b.msg,site:b.site,

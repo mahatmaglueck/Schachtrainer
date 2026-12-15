@@ -71,9 +71,9 @@ function renderPuzzle(){
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
- const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" style="background:${P.state=='solved'?'#2f7d4f':'#c0392b'}">${P.state=='solved'?'✓':'✗'}</span>`;
+ const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" data-ui="background" style="--ui-background:${P.state=='solved'?ART.success:ART.error}">${P.state=='solved'?'✓':'✗'}</span>`;
  const mk={};if(P.hint)mk[P.hint]='hint';
- cgRender($('zboard'),{fen,flip:Z.flip,last:!done&&P.last?P.last:null,sel:P.sel,marks:mk,badges:bdg,onTap:pTap});const zb=$('zboard');$('zov').innerHTML='';
+ renderAnalysisBoard({fen,flip:Z.flip,last:!done&&P.last?P.last:null,sel:P.sel,marks:mk,badges:bdg,onTap:pTap});const zb=$('zboard');$('zov').innerHTML='';
  if(P.anim&&!REDUCED){const u=P.anim;P.anim=null;const size=zb.clientWidth/8,col=s=>{const f=s.charCodeAt(0)-97;return Z.flip?7-f:f},row=s=>{const r=+s[1]-1;return Z.flip?r:7-r};const sq=zb.querySelector(`.sq[data-s="${u.slice(2,4)}"]`),pc=sq&&sq.querySelector('.pc');
   if(pc){sq.style.overflow='visible';sq.style.zIndex=5;pc.style.transition='none';pc.style.transform=`translate(${(col(u.slice(0,2))-col(u.slice(2,4)))*size}px,${(row(u.slice(0,2))-row(u.slice(2,4)))*size}px)`;void pc.offsetWidth;pc.style.transition='transform .28s cubic-bezier(.25,.8,.25,1)';pc.style.transform='translate(0,0)'}}
  else P.anim=null;
@@ -85,17 +85,17 @@ function renderPuzzle(){
  const N=P.list.length;
  if(done){
   const ok=P.list.filter(k=>P.res[k]=='ok').length,retry=P.list.filter(k=>P.res[k]=='retry').length;
-  ic.textContent='🏁';ic.style.background='#2f7d4f';num.textContent='';lb.textContent='Runde geschafft';
+  ic.textContent='🏁';ic.style.background='var(--art-success)';num.textContent='';lb.textContent='Runde geschafft';
   renderCommentP(tx,{kurz:`${ok} von ${N} auf Anhieb gelöst${retry?`, ${retry} mit Hilfe`:''}.`,besser:'',warum:''});src.textContent='';
  }else{
   num.textContent=`${P.n+1}/${N}`;const me=pMe()=='w'?'Weiß':'Schwarz';
   if(P.state=='try'){
-   ic.textContent='?';ic.style.background='#3a7dd6';lb.textContent=`${me} am Zug`;
+   ic.textContent='?';ic.style.background='var(--art-info)';lb.textContent=`${me} am Zug`;
    const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
    renderCommentP(tx,{kurz:P.msg||(isBook(P.k)?`Finde den Theoriezug (${GV.op.line.name}).`:mate?`Finde das Matt in ${mate}.`:'Finde den besten Zug.'),bad:P.bad,besser:'',warum:`In deiner Partie hast du hier ${sanNum(GV.fens[P.k],[GV.san[P.k]])} gespielt – ${LABEL[kind(P.k)]}.`});
    src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
   }else{
-   const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?'#2f7d4f':'#c0392b';
+   const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
    lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
    const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
    renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
@@ -103,8 +103,8 @@ function renderPuzzle(){
   }
  }
  // Fortschritt
- const col={ok:'#2f7d4f',retry:'#d4a017',fail:'#c0392b'};
- $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" style="left:${N==1?50:(i/(N-1))*100}%;background:${col[P.res[k]]||'var(--mute)'};opacity:${P.res[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" style="left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
+ const col={ok:ART.success,retry:ART.gold,fail:ART.error};
+ $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" data-ui="left background opacity" style="--ui-left:${N==1?50:(i/(N-1))*100}%;--ui-background:${col[P.res[k]]||'var(--mute)'};--ui-opacity:${P.res[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" data-ui="left" style="--ui-left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
  $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>{if(!P.busy)startP(+b.dataset.n)});
  $('zprev').disabled=done||P.n==0||P.busy;$('znext').disabled=done||P.n>=N-1||P.busy;zNavLbl();
  // Knöpfe

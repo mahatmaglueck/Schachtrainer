@@ -23,7 +23,7 @@
 	height: 100vh;
 	height: 100dvh;
 	border-radius: 0;
-	background: #050506;
+	background: var(--color-main-background);
 	animation: st-zen-in .5s ease-out;
 }
 @keyframes st-zen-in { from { background: transparent; } }

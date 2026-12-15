@@ -78,6 +78,152 @@
  return{DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
 });
 
+// Farben für gezeichnete Figuren, Wappen, Bewertungen und Effekte.
+const ART=Object.freeze({
+ teal17:'#085041',
+ sky9:'#0d1220',
+ pine25:'#0f6e56',
+ grey10:'#1a1a1a',
+ blue12:'#1b1824',
+ sky20:'#1c3a4a',
+ sky29bb:'#1f3f74',
+ sky24:'#1f4c5c',
+ pine24:'#1f5c33',
+ teal24:'#1f5c53',
+ sky25:'#23405e',
+ blue20:'#2a2a3a',
+ sky35:'#2a5a8a',
+ grey17:'#2c2c2a',
+ blue24:'#2c3550',
+ sky29:'#2c3e66',
+ lime24:'#2f5a1e',
+ lime24bb:'#2f5a1f',
+ leaf30:'#2f6b3a',
+ success:'#2f7d4f',
+ sky29b:'#34495e',
+ amber16:'#3a2e1a',
+ grey23:'#3a3a3a',
+ sky32:'#3a4a6b',
+ info:'#3a7dd6',
+ lime25:'#3b6d11',
+ grey26:'#3c4448',
+ blue33:'#3d2f7a',
+ lime24b:'#3d5a1e',
+ leaf29:'#3d5c39',
+ sky40:'#3d6a91',
+ indigo22:'#3e1f52',
+ blue30:'#3e3366',
+ grey26b:'#444441',
+ grey29:'#4a4a4a',
+ amber22:'#4f3d22',
+ grey34:'#4f555e',
+ sky39:'#4f6077',
+ sky45:'#4f7396',
+ indigo36:'#5a2f8a',
+ amber26:'#5a3e2b',
+ amber25:'#5a4524',
+ amber26b:'#5a4a2a',
+ sky60b:'#5a8dd6',
+ amber24:'#5b4220',
+ blue38:'#5b5470',
+ pine58:'#5dcaa5',
+ grey36:'#5f5e5a',
+ gold32:'#5f6b3a',
+ red28:'#6b2424',
+ gold24:'#6b5a10',
+ muted:'#6b6b6b',
+ leaf49:'#6b8f71',
+ teal57:'#6fa3b3',
+ leaf57:'#6fb37f',
+ teal57b:'#6fb3a8',
+ pink29:'#72243e',
+ sky62:'#7896c4',
+ red27:'#7a2410',
+ amber27bb:'#7a3410',
+ amber24b:'#7a4d00',
+ amber33:'#7a5230',
+ amber27:'#7a5410',
+ sky60:'#7d8fb3',
+ sky64:'#7fa7c9',
+ lime55:'#7fb069',
+ sky64b:'#7fb0c8',
+ amber32:'#804021',
+ amber28:'#854f0b',
+ grey52:'#888780',
+ red36:'#8a2f3c',
+ amber30:'#8a3a10',
+ amber32b:'#8a4a1a',
+ purple45:'#8a4a9a',
+ amber27b:'#8a5a00',
+ grey54:'#8a8a8a',
+ grey57:'#8a8a9a',
+ sky62b:'#8aa0b3',
+ indigo61:'#8e6cc9',
+ grey56:'#8e8e8e',
+ leaf61:'#8fb386',
+ grey59:'#93979c',
+ amber34:'#946018',
+ amber39:'#9a5a2e',
+ blue69:'#9a86d8',
+ grey60:'#9a9a9a',
+ grey63:'#9aa3a8',
+ grey64b:'#9aa3ad',
+ indigo56:'#9b6bb3',
+ amber43:'#9c6b3f',
+ blue66:'#9c8fc4',
+ sky78:'#9ecbf0',
+ amber49:'#a08a5a',
+ red41:'#a32d2d',
+ amber43b:'#a35a3a',
+ grey64:'#a3a3a3',
+ lime62:'#a3c47a',
+ leaf74:'#a8d8a0',
+ grey68:'#b4b2a9',
+ amber56:'#b59a6a',
+ sky83:'#b5d4f4',
+ amber38:'#b8860b',
+ amber60bb:'#b8a27a',
+ amber60:'#b9a27a',
+ amber41:'#ba7517',
+ sky80:'#becbd9',
+ error:'#c0392b',
+ red59:'#c46a6a',
+ amber63b:'#c8b27a',
+ amber69b:'#c8b89a',
+ amber45:'#c9971a',
+ amber57b:'#c9a25a',
+ indigo77:'#c9a2e8',
+ gold57:'#c9b25a',
+ grey79:'#c9c9c9',
+ sky88:'#cfe3f2',
+ pink58:'#d4537e',
+ gold:'#d4a017',
+ red52:'#d85a30',
+ sky90:'#d8e8f3',
+ red60:'#d9705a',
+ amber57:'#d9a84a',
+ amber60b:'#d9a85b',
+ amber70:'#d9c08a',
+ amber63:'#dc9763',
+ amber55:'#e07b39',
+ amber58:'#e0874a',
+ amber55b:'#e0b43a',
+ red59b:'#e24b4a',
+ amber72:'#e7b28a',
+ red77:'#e8a3a3',
+ amber57bb:'#e98a3a',
+ amber74:'#e9c98f',
+ sky95:'#eef1f4',
+ amber55bb:'#efa027',
+ amber71:'#f0b87a',
+ amber88:'#f2e6d0',
+ amber94:'#f4f1ea',
+ pink86:'#f5c2e7',
+ amber69:'#f5ce69',
+ gold72:'#f6dc7a',
+ gold74:'#ffe27a',
+ white:'#fff',
+})
 "use strict";
 /* Fehler nicht mehr still verschlucken: gesammelt (gleiche Meldung nur einmal, mit Zähler),
    in der Konsole und im Protokoll (⋯ → Protokoll) sichtbar */
@@ -98,14 +244,14 @@ const UIK={'ot-fx':'fx','ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-
 try{const u=window.__NC&&window.__NC.ui;if(u&&typeof u=='object')for(const[lk,uk] of Object.entries(UIK))if(u[uk]!=null)localStorage.setItem(lk,String(u[uk]))}catch(e){stErr(e)}
 if(window.__NC){const s0=ls.set;let tq={},tt=0;ls.set=(k,v)=>{s0(k,v);if(UIK[k]){tq[UIK[k]]=String(v);clearTimeout(tt);tt=setTimeout(()=>{const b=tq;tq={};fetch('api/ui',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})},800)}}}
 /* ---------- Sprachen: alle Texte kommen aus der Tabelle l10n/texts.csv ---------- */
-const L10N={"langs":["de","en","es","fr","pt","zh","ru","nl","it","pl","ja"],"names":{"de":"Deutsch","en":"English","es":"Español","fr":"Français","pt":"Português","zh":"中文","ru":"Русский","nl":"Nederlands","it":"Italiano","pl":"Polski","ja":"日本語"},"de":{"lang.name":"Deutsch","piece.letters":"K D T L S","tab.trainer":"Trainer","tab.today":"Heute","tab.train":"Trainieren","tab.profile":"Profil","tab.hero":"Reise","tab.learn":"Lernen","tab.practice":"Üben","tab.play":"Spielen","sub.openings":"Eröffnungen","sub.tactics":"Taktik","sub.endgames":"Endspiele","sub.mygames":"Deine Partien","sub.opponents":"Gegner","menu.solve":"Lösen-Modus","menu.solve.on":"Lösen-Modus einschalten","menu.solve.off":"Lösen-Modus ausschalten","menu.flip":"Brett drehen","menu.import":"Partien importieren","menu.export":"Partien exportieren","menu.log":"Protokoll & Transparenz","menu.expopt":"Eröffnung exportieren & Optionen","menu.coach":"Dein Trainer: {c}","menu.coach.off":"Dein Trainer: aus","menu.lang":"Sprache","coach.gustav.rv":"Na, dann schauen wir mal, was ich so erkennen kann.","coach.erna.rv":"Na Kind, lass uns mal schauen, wo du stehst.","coach.theo.rv":"Lass uns ehrlich draufschauen, wo du stehst.","coach.fridolin.rv":"Eine nüchterne Bestandsaufnahme, bitte sehr.","coach.irina.rv":"Analyse deiner Leistung.","tv.net.open":"Eröffnung","tv.net.mid":"Mittelspiel","tv.net.end":"Endspiel","tv.net.tac":"Taktik","tv.net.acc":"Genauigkeit","tv.net.res":"Ergebnisse","tv.open":"noch offen","tv.note":"Werte aus deinen letzten 30 ausgewerteten Partien. 50 % entspricht ungefähr einem Vereinsspieler um 1500 (Schätzung). Der Pfeil zeigt die Veränderung zu den 30 Partien davor. Grau oder „?“: noch zu wenig Daten.","tv.f.games":"Partien","tv.r.rapid":"Rapid","tv.r.blitz":"Blitz","tv.r.classical":"Klassisch","tv.r.puzzle":"Aufgaben","tv.r.ccpuzzle":"Taktik (best)","tv.r.last3m":"letzte 3 Monate","tv.loading":"{c} schaut sich deine Daten an …","tv.few.games":"Du hast {n} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie auswerten – dann sag ich dir genau, wo du stehst.","tv.few.none":"Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.","tv.btn.sync":"Mit Lichess abgleichen","tv.btn.now":"Partien jetzt auswerten","tv.btn.nowN":"{n} Partien jetzt auswerten","tv.btn.import":"Partien importieren","tv.btn.tac":"Taktik lösen","tv.best":"Am stärksten bist du bei {a} ({av}). Am meisten Luft nach oben hast du bei {b} ({bv}).","tv.trend.up":"In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!","tv.trend.down":"Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.","tv.tacweak":"Bei der Taktik hakt es vor allem bei {t} ({ok} von {n}).","tv.suggest":"Mein Vorschlag:","tv.rec.open":"Deine Eröffnungen üben","tv.rec.games":"Fehler-Puzzle aus deinen Partien","tv.rec.end":"Endspiele üben","tv.rec.spiel":"Eine Partie gegen einen Bot","tv.rec.theme":"{t}-Aufgaben üben","tv.rec.tac":"Taktik-Aufgaben lösen","tv.base":"Grundlage:","tv.count":"{a} von {b} Partien ausgewertet","tv.src.lichess":"{n} Lichess-Analyse","tv.src.server":"{n} Server","tv.src.browser":"{n} Browser","tv.src.app":"{n} in der App","tv.taccount":"{n} Taktik-Aufgaben in der App","tv.sync.cron":"Der Server wertet die restlichen {n} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.","tv.sync.ajax":"Die restlichen {n} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.","tv.sync.off":"Die Auswertung auf dem Server ist in der Verwaltung abgeschaltet – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nosf":"Auf dem Nextcloud-Server gibt es noch kein Stockfish (Verwaltung: <code>apt install stockfish</code> oder die Schachtrainer Engine) – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nocolor":"{n} Partien ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.","tv.run.srv":"Server wertet aus: {a} von {b}","tv.run.web":"Browser wertet aus: {a} von {b} – lass die Seite offen und vorne.","tv.stop":"Stopp","tv.msg.srvint":"Server-Auswertung unterbrochen: {e}","tv.msg.srvstop":"Angehalten – der Server macht im Hintergrund trotzdem weiter.","tv.msg.srvdone":"Alle Partien sind ausgewertet.","tv.msg.webstop":"Angehalten – du kannst später weitermachen.","tv.msg.webdone":"Fertig ausgewertet.","tv.msg.fetch":"Hole deine Lichess-Analysen …","tv.msg.resync":"{a} analysierte Lichess-Partien gefunden, {b} davon neu übernommen.","tv.msg.resyncnew":"{n} Partien neu importiert.","tv.msg.resyncerr":"Abgleich nicht möglich: {e}","tv.l.rep":"Dein Repertoire","tv.l.white":"du Weiß","tv.l.black":"du Schwarz","tv.l.practised":"{n}× geübt","tv.l.clean":"fehlerfrei","tv.l.notyet":"noch nicht geübt","tv.l.ingames":"In deinen Partien","tv.l.gamestat":"{n} Partien · {p} % Punkte","tv.l.err10":"{e} Fehler je 10 Züge","tv.l.noop":"Noch keine importierten Partien mit Eröffnungsnamen.","tv.l.tachead":"Taktik-Wertung {r} · {n} Aufgaben","tv.l.solved":"{ok} von {n} ohne Hilfe gelöst","tv.l.notac":"Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.","tv.l.endhead":"Grundendspiele","tv.l.done":"geschafft","tv.l.donehelp":"geschafft – mit Hilfe","tv.l.notdone":"noch nicht geschafft","tv.l.anhead":"{n} analysierte Partien","tv.l.ph.o":"Eröffnung (Zug 1–10)","tv.l.blun10":"{b} Patzer je 10 Züge · {m} Züge","tv.l.pergame":"Pro Partie","tv.l.pergamemeta":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten · {x} verpasste Matts","tv.l.resmeta":"letzte {n} Partien: {p} % Punkte","tv.l.nogames":"Noch keine analysierten Partien. Unter Üben → Deine Partien kannst du Partien von Lichess oder Chess.com importieren und analysieren.","tv.l.nophase":"Für die Aufteilung nach Spielphasen fehlen noch Auswertungen – tippe oben auf „Partien jetzt auswerten“.","theme.fork":"Gabel","theme.pin":"Fesselung","theme.skewer":"Spieß","theme.discoveredAttack":"Abzugsangriff","theme.mateIn1":"Matt in 1","theme.mateIn2":"Matt in 2","theme.mateIn3":"Matt in 3","theme.backRankMate":"Grundreihenmatt","theme.sacrifice":"Opfer","theme.hangingPiece":"Hängende Figur","theme.trappedPiece":"Gefangene Figur","theme.deflection":"Ablenkung","theme.attraction":"Hinlenkung","theme.doubleCheck":"Doppelschach","theme.endgame":"Endspiel","theme.opening":"Eröffnung","theme.promotion":"Umwandlung","theme.defensiveMove":"Verteidigung","tv.mot.hang":"In deinen Partien hast du {n}× eine Figur ungedeckt stehen lassen.","tv.mot.mate":"Du hast {n}× ein eigenes Matt übersehen.","tv.mot.mated":"{n}× hast du eine Mattdrohung des Gegners übersehen.","tv.mot.other":"{n}× hast du einen taktischen Schlag des Gegners übersehen – oft eine Gabel oder Fesselung.","tv.mot.default":"Welche Motive dir genau fehlen, sehe ich erst nach ein paar ausgewerteten Partien. Bei deiner Taktik-Wertung ({r}) kosten ungedeckte Figuren die meisten Punkte – darum fangen wir dort an.","tv.mot.app":"In der App hast du bei {t} nur {ok} von {n} Aufgaben gelöst.","tv.net.safe":"Sicherheit","tv.kpi":"Deine letzten {n} Partien: Ø Genauigkeit {a} % · Bilanz {p} % Punkte","tv.l.window":"Deine letzten {n} Partien","tv.l.phase":"Fehler in dieser Phase","tv.l.rateline":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten je 10 Züge · {n} Züge","tv.l.before":"vorher {v}","tv.l.mot.hang":"Figur ungedeckt stehen lassen","tv.l.mot.mated":"Mattdrohung übersehen","tv.l.mot.mate":"Eigenes Matt übersehen","tv.l.mot.other":"Taktischen Schlag übersehen","tv.l.motmeta":"{n}× · {r} je 10 Züge","tv.l.nomot":"Die Fehlerarten erkennt erst die Auswertung auf dem Server – sie läuft im Hintergrund.","tv.l.safetip":"Vor jedem Zug kurz prüfen: Was greift der Gegner an, was steht ungedeckt?","tv.l.puzrate":"Aufgaben-Wertung","tv.l.puzmeta":"{src}: {r} ({n} Aufgaben)","tv.l.themes":"Themen in der App","tv.rec.safe":"Sicherheit trainieren","own.title":"Deine Fehler","own.panel":"{n} Stellungen aus deinen Partien: {t}","own.exit":"Zurück zu allen Aufgaben","own.find":"{c} am Zug – was ist hier der beste Zug?","own.white":"Weiß","own.black":"Schwarz","own.ok":"Richtig!","own.alt":"Auch gut – Stockfish ist einverstanden.","own.show":"Der bessere Zug wäre {best} gewesen.","own.then":"In der Partie gegen {opp} hattest du {mine} gespielt.","own.wrong":"{m} ist es nicht. Nochmal oder Tipp?","own.check":"Ich prüfe deinen Zug …","own.done":"Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.","own.none":"Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.","own.practise":"Üben","tac.st.start":"Ausgangsstellung – {c} ist am Zug.","tac.st.opp":"{m}","tac.st.me":"Du: {m}","tac.st.sol":"Du: {m}","tac.st.check":"Schach!","tac.st.mate":"Schachmatt!","tac.st.cap":"Mit Schlagen.","tac.st.game":"In deiner Partie kam stattdessen {m}.","tac.st.pos":"Schritt {i} von {n}","tac.st.first":"Zum Anfang","tac.st.prev":"Zug zurück","tac.st.next":"Nächster Zug","tac.st.play":"▶ Abspielen","tac.st.pause":"⏸ Pause","fair.live":"Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.","tac.rate":"Taktik-Wertung","tac.solved":"{n} von {m} ohne Hilfe gelöst","mt.tab":"Freunde","mt.server":"Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.","mt.new":"Neue Partie","mt.search":"Name suchen …","mt.nobody":"Niemand gefunden.","mt.c.w":"Ich spiele Weiß","mt.c.b":"Ich spiele Schwarz","mt.c.r":"Zufall","mt.start":"{n} herausfordern","mt.startx":"Herausfordern","mt.none":"Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.","mt.fair":"Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.","mt.yourturn":"Du bist am Zug","mt.theirturn":"{n} ist am Zug","mt.wait":"Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.","mt.last":"Gegner zog {m}","mt.won":"Gewonnen","mt.lost":"Verloren","mt.draw":"Remis","mt.reason.mate":"Schachmatt","mt.reason.stalemate":"Patt","mt.reason.resign":"Aufgabe","mt.reason.draw":"Remis","mt.resign":"Aufgeben","mt.resign.q":"Wirklich aufgeben?","mt.copy":"Link kopieren","mt.copied":"Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.","mt.copyx":"Link: {u}","mt.created":"Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.","mt.sending":"Zug wird gesendet …","mt.vs":"gegen {n}","mt.youw":"du Weiß","mt.youb":"du Schwarz","mt.n.challenge":"{n} fordert dich zu einer Partie Schach heraus","mt.n.move":"{n} hat gezogen – du bist am Zug","mt.n.end":"Die Partie mit {n} ist beendet","pz.n.new":"{n} schickt dir ein Schachrätsel – löse die Stellung!","pz.n.solved":"{n} hat dein Schachrätsel gelöst ✓","pz.n.failed":"{n} hat sich an deinem Schachrätsel die Zähne ausgebissen","mt.card.title":"Schach: {w} – {b}","mt.card.private":"Fernschach-Partie – nur für die beiden Spieler sichtbar","mt.card.you":"Du bist am Zug","mt.card.them":"{n} ist am Zug","mt.card.move":"Zug {n}","mt.card.over":"Partie beendet: {r}","menu.sync":"Auswertung & Lichess-Abgleich","sync.hint":"Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.","menu.zen":"Zen-Knopf am Brett zeigen","menu.hjlock":"Gegner & Trainer über die Reise freischalten","zen.more":"··· Tipp & mehr","zen.less":"Weniger anzeigen","zen.exit":"Nochmal tippen zum Beenden","srs.new":"neu","srs.due":"heute fällig","srs.in":"wieder in {n} Tagen","srs.today":"heute {n} zur Wiederholung fällig","srs.none":"heute nichts fällig","srs.tom":"morgen wieder","var.lbl":"Eigene Variante ({n})","var.title":"Eigene Variante","var.calc":"Stockfish rechnet …","var.eval":"Bewertung aus deiner Sicht: {v}","var.best":"bester Zug: {m}","var.undo":"Zug zurück","var.back":"Zurück zur Partie","prog.head":"Dein Verlauf","prog.acc":"Genauigkeit pro Woche","prog.tac":"Taktik-Wertung","prog.none":"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.","ng.title":"Neue Partie","ng.color":"Deine Farbe","ng.time":"Bedenkzeit","ng.go":"Los geht’s","ng.vs":"Neue Partie gegen {n}","ng.corr":"Fernschach läuft ohne Uhr – jeder zieht, wann er Zeit hat.","prog.recall":"Ohne Hilfe · bis zu 10 letzte Versuche","game.retry":"Erneut speichern","game.unsaved":"Noch nicht gespeicherte Partien: {n}.","game.noConfirmation":"Der Server hat die Speicherung nicht bestätigt.","tour.title":"Turnier","tour.subtitle":"Vor Ort spielen und per QR-Code beitreten","journey.map":"Karte","journey.classic":"Klassische Ansicht","skill.title":"Lernwappen","skill.bronze":"Bronze","skill.silver":"Silber","skill.gold":"Gold","skill.next":"Noch {n} bis {tier}","skill.ph":"Partien ohne Patzer in dieser Phase","skill.midClean":"Mittelspiele ohne Patzer oder Fehler","skill.recall":"Abschnitte fehlerfrei aus dem Gedächtnis","skill.drill":"Endstellungen ohne Hilfe gelöst","skill.themes":"Verschiedene Taktikmotive gelöst","skill.own":"Eigene Fehler nachgespielt und gelöst","skill.hang":"Partien ohne hängende Figur","skill.mated":"Partien ohne übersehene Mattdrohung","skill.window":"Letzte 30 Analysen · ab {n} eigenen Zügen","skill.best":"Dein höchstes Wappen bleibt erhalten.","skill.score":"Phasenwertung","skill.moves":"Züge ohne Patzer, Fehler oder Ungenauigkeit","skill.moveCount":"{n} von {total} eigenen Zügen","journey.chapters":"Kapitel","journey.diary":"Reisetagebuch","journey.side":"Nebenabenteuer","journey.resume":"Abenteuer fortsetzen","journey.tasks":"{n} von {total} Aufgaben erledigt","journey.people":"Begegnungen","journey.won":"Besiegt","journey.empty":"Hier kannst du deine erste Szene nachlesen, sobald du sie abgeschlossen hast.","journey.motion":"Karte auf diesem Gerät animieren","journey.hint":"Wechsle zwischen Karte, Kapiteln und deinem Reisetagebuch.","journey.learned":"Das hast du gelernt","header.tools":"Hier öffnest du die Einstellungen. Am Brett findest du an derselben Stelle den Zen-Modus. Tippe noch einmal, um ihn zu verlassen.","today.duration":"ca. {m} Min.","today.extra":"Freiwillige Aufgaben"}};
+const L10N={"langs":["de","en","es","fr","pt","zh","ru","nl","it","pl","ja"],"names":{"de":"Deutsch","en":"English","es":"Español","fr":"Français","pt":"Português","zh":"中文","ru":"Русский","nl":"Nederlands","it":"Italiano","pl":"Polski","ja":"日本語"},"de":{"lang.name":"Deutsch","piece.letters":"K D T L S","tab.trainer":"Trainer","tab.today":"Heute","tab.train":"Trainieren","tab.profile":"Profil","tab.hero":"Reise","tab.learn":"Lernen","tab.practice":"Üben","tab.play":"Spielen","sub.openings":"Eröffnungen","sub.tactics":"Taktik","sub.endgames":"Endspiele","sub.mygames":"Deine Partien","sub.opponents":"Gegner","menu.solve":"Lösen-Modus","menu.solve.on":"Lösen-Modus einschalten","menu.solve.off":"Lösen-Modus ausschalten","menu.flip":"Brett drehen","menu.import":"Partien importieren","menu.export":"Partien exportieren","menu.log":"Protokoll & Transparenz","menu.expopt":"Eröffnung exportieren & Optionen","menu.coach":"Dein Trainer: {c}","menu.coach.off":"Dein Trainer: aus","menu.lang":"Sprache","coach.gustav.rv":"Na, dann schauen wir mal, was ich so erkennen kann.","coach.erna.rv":"Na Kind, lass uns mal schauen, wo du stehst.","coach.theo.rv":"Lass uns ehrlich draufschauen, wo du stehst.","coach.fridolin.rv":"Eine nüchterne Bestandsaufnahme, bitte sehr.","coach.irina.rv":"Analyse deiner Leistung.","tv.net.open":"Eröffnung","tv.net.mid":"Mittelspiel","tv.net.end":"Endspiel","tv.net.tac":"Taktik","tv.net.acc":"Genauigkeit","tv.net.res":"Ergebnisse","tv.open":"noch offen","tv.note":"Werte aus deinen letzten 30 ausgewerteten Partien. 50 % entspricht ungefähr einem Vereinsspieler um 1500 (Schätzung). Der Pfeil zeigt die Veränderung zu den 30 Partien davor. Grau oder „?“: noch zu wenig Daten.","tv.f.games":"Partien","tv.r.rapid":"Rapid","tv.r.blitz":"Blitz","tv.r.classical":"Klassisch","tv.r.puzzle":"Aufgaben","tv.r.ccpuzzle":"Taktik (best)","tv.r.last3m":"letzte 3 Monate","tv.loading":"{c} schaut sich deine Daten an …","tv.few.games":"Du hast {n} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie auswerten – dann sag ich dir genau, wo du stehst.","tv.few.none":"Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.","tv.btn.sync":"Mit Lichess abgleichen","tv.btn.now":"Partien jetzt auswerten","tv.btn.nowN":"{n} Partien jetzt auswerten","tv.btn.import":"Partien importieren","tv.btn.tac":"Taktik lösen","tv.best":"Am stärksten bist du bei {a} ({av}). Am meisten Luft nach oben hast du bei {b} ({bv}).","tv.trend.up":"In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!","tv.trend.down":"Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.","tv.tacweak":"Bei der Taktik hakt es vor allem bei {t} ({ok} von {n}).","tv.suggest":"Mein Vorschlag:","tv.rec.open":"Deine Eröffnungen üben","tv.rec.games":"Fehler-Puzzle aus deinen Partien","tv.rec.end":"Endspiele üben","tv.rec.spiel":"Eine Partie gegen einen Bot","tv.rec.theme":"{t}-Aufgaben üben","tv.rec.tac":"Taktik-Aufgaben lösen","tv.base":"Grundlage:","tv.count":"{a} von {b} Partien ausgewertet","tv.src.lichess":"{n} Lichess-Analyse","tv.src.server":"{n} Server","tv.src.browser":"{n} Browser","tv.src.app":"{n} in der App","tv.taccount":"{n} Taktik-Aufgaben in der App","tv.sync.cron":"Der Server wertet die restlichen {n} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.","tv.sync.ajax":"Die restlichen {n} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.","tv.sync.off":"Die Auswertung auf dem Server ist in der Verwaltung abgeschaltet – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nosf":"Auf dem Nextcloud-Server gibt es noch kein Stockfish (Verwaltung: <code>apt install stockfish</code> oder die Schachtrainer Engine) – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nocolor":"{n} Partien ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.","tv.run.srv":"Server wertet aus: {a} von {b}","tv.run.web":"Browser wertet aus: {a} von {b} – lass die Seite offen und vorne.","tv.stop":"Stopp","tv.msg.srvint":"Server-Auswertung unterbrochen: {e}","tv.msg.srvstop":"Angehalten – der Server macht im Hintergrund trotzdem weiter.","tv.msg.srvdone":"Alle Partien sind ausgewertet.","tv.msg.webstop":"Angehalten – du kannst später weitermachen.","tv.msg.webdone":"Fertig ausgewertet.","tv.msg.fetch":"Hole deine Lichess-Analysen …","tv.msg.resync":"{a} analysierte Lichess-Partien gefunden, {b} davon neu übernommen.","tv.msg.resyncnew":"{n} Partien neu importiert.","tv.msg.resyncerr":"Abgleich nicht möglich: {e}","tv.l.rep":"Dein Repertoire","tv.l.white":"du Weiß","tv.l.black":"du Schwarz","tv.l.practised":"{n}× geübt","tv.l.clean":"fehlerfrei","tv.l.notyet":"noch nicht geübt","tv.l.ingames":"In deinen Partien","tv.l.gamestat":"{n} Partien · {p} % Punkte","tv.l.err10":"{e} Fehler je 10 Züge","tv.l.noop":"Noch keine importierten Partien mit Eröffnungsnamen.","tv.l.tachead":"Taktik-Wertung {r} · {n} Aufgaben","tv.l.solved":"{ok} von {n} ohne Hilfe gelöst","tv.l.notac":"Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.","tv.l.endhead":"Grundendspiele","tv.l.done":"geschafft","tv.l.donehelp":"geschafft – mit Hilfe","tv.l.notdone":"noch nicht geschafft","tv.l.anhead":"{n} analysierte Partien","tv.l.ph.o":"Eröffnung (Zug 1–10)","tv.l.blun10":"{b} Patzer je 10 Züge · {m} Züge","tv.l.pergame":"Pro Partie","tv.l.pergamemeta":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten · {x} verpasste Matts","tv.l.resmeta":"letzte {n} Partien: {p} % Punkte","tv.l.nogames":"Noch keine analysierten Partien. Unter Üben → Deine Partien kannst du Partien von Lichess oder Chess.com importieren und analysieren.","tv.l.nophase":"Für die Aufteilung nach Spielphasen fehlen noch Auswertungen – tippe oben auf „Partien jetzt auswerten“.","theme.fork":"Gabel","theme.pin":"Fesselung","theme.skewer":"Spieß","theme.discoveredAttack":"Abzugsangriff","theme.mateIn1":"Matt in 1","theme.mateIn2":"Matt in 2","theme.mateIn3":"Matt in 3","theme.backRankMate":"Grundreihenmatt","theme.sacrifice":"Opfer","theme.hangingPiece":"Hängende Figur","theme.trappedPiece":"Gefangene Figur","theme.deflection":"Ablenkung","theme.attraction":"Hinlenkung","theme.doubleCheck":"Doppelschach","theme.endgame":"Endspiel","theme.opening":"Eröffnung","theme.promotion":"Umwandlung","theme.defensiveMove":"Verteidigung","tv.mot.hang":"In deinen Partien hast du {n}× eine Figur ungedeckt stehen lassen.","tv.mot.mate":"Du hast {n}× ein eigenes Matt übersehen.","tv.mot.mated":"{n}× hast du eine Mattdrohung des Gegners übersehen.","tv.mot.other":"{n}× hast du einen taktischen Schlag des Gegners übersehen – oft eine Gabel oder Fesselung.","tv.mot.default":"Welche Motive dir genau fehlen, sehe ich erst nach ein paar ausgewerteten Partien. Bei deiner Taktik-Wertung ({r}) kosten ungedeckte Figuren die meisten Punkte – darum fangen wir dort an.","tv.mot.app":"In der App hast du bei {t} nur {ok} von {n} Aufgaben gelöst.","tv.net.safe":"Sicherheit","tv.kpi":"Deine letzten {n} Partien: Ø Genauigkeit {a} % · Bilanz {p} % Punkte","tv.l.window":"Deine letzten {n} Partien","tv.l.phase":"Fehler in dieser Phase","tv.l.rateline":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten je 10 Züge · {n} Züge","tv.l.before":"vorher {v}","tv.l.mot.hang":"Figur ungedeckt stehen lassen","tv.l.mot.mated":"Mattdrohung übersehen","tv.l.mot.mate":"Eigenes Matt übersehen","tv.l.mot.other":"Taktischen Schlag übersehen","tv.l.motmeta":"{n}× · {r} je 10 Züge","tv.l.nomot":"Die Fehlerarten erkennt erst die Auswertung auf dem Server – sie läuft im Hintergrund.","tv.l.safetip":"Vor jedem Zug kurz prüfen: Was greift der Gegner an, was steht ungedeckt?","tv.l.puzrate":"Aufgaben-Wertung","tv.l.puzmeta":"{src}: {r} ({n} Aufgaben)","tv.l.themes":"Themen in der App","tv.rec.safe":"Sicherheit trainieren","own.title":"Deine Fehler","own.panel":"{n} Stellungen aus deinen Partien: {t}","own.exit":"Zurück zu allen Aufgaben","own.find":"{c} am Zug – was ist hier der beste Zug?","own.white":"Weiß","own.black":"Schwarz","own.ok":"Richtig!","own.alt":"Auch gut – Stockfish ist einverstanden.","own.show":"Der bessere Zug wäre {best} gewesen.","own.then":"In der Partie gegen {opp} hattest du {mine} gespielt.","own.wrong":"{m} ist es nicht. Nochmal oder Tipp?","own.check":"Ich prüfe deinen Zug …","own.done":"Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.","own.none":"Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.","own.practise":"Üben","tac.st.start":"Ausgangsstellung – {c} ist am Zug.","tac.st.opp":"{m}","tac.st.me":"Du: {m}","tac.st.sol":"Du: {m}","tac.st.check":"Schach!","tac.st.mate":"Schachmatt!","tac.st.cap":"Mit Schlagen.","tac.st.game":"In deiner Partie kam stattdessen {m}.","tac.st.pos":"Schritt {i} von {n}","tac.st.first":"Zum Anfang","tac.st.prev":"Zug zurück","tac.st.next":"Nächster Zug","tac.st.play":"▶ Abspielen","tac.st.pause":"⏸ Pause","fair.live":"Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.","tac.rate":"Taktik-Wertung","tac.solved":"{n} von {m} ohne Hilfe gelöst","mt.tab":"Freunde","mt.server":"Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.","mt.new":"Neue Partie","mt.search":"Name suchen …","mt.nobody":"Niemand gefunden.","mt.c.w":"Ich spiele Weiß","mt.c.b":"Ich spiele Schwarz","mt.c.r":"Zufall","mt.start":"{n} herausfordern","mt.startx":"Herausfordern","mt.none":"Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.","mt.fair":"Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.","mt.yourturn":"Du bist am Zug","mt.theirturn":"{n} ist am Zug","mt.wait":"Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.","mt.last":"Gegner zog {m}","mt.won":"Gewonnen","mt.lost":"Verloren","mt.draw":"Remis","mt.reason.mate":"Schachmatt","mt.reason.stalemate":"Patt","mt.reason.resign":"Aufgabe","mt.reason.draw":"Remis","mt.resign":"Aufgeben","mt.resign.q":"Wirklich aufgeben?","mt.copy":"Link kopieren","mt.copied":"Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.","mt.copyx":"Link: {u}","mt.created":"Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.","mt.sending":"Zug wird gesendet …","mt.vs":"gegen {n}","mt.youw":"du Weiß","mt.youb":"du Schwarz","mt.n.challenge":"{n} fordert dich zu einer Partie Schach heraus","mt.n.move":"{n} hat gezogen – du bist am Zug","mt.n.end":"Die Partie mit {n} ist beendet","pz.n.new":"{n} schickt dir ein Schachrätsel – löse die Stellung!","pz.n.solved":"{n} hat dein Schachrätsel gelöst ✓","pz.n.failed":"{n} hat sich an deinem Schachrätsel die Zähne ausgebissen","mt.card.title":"Schach: {w} – {b}","mt.card.private":"Fernschach-Partie – nur für die beiden Spieler sichtbar","mt.card.you":"Du bist am Zug","mt.card.them":"{n} ist am Zug","mt.card.move":"Zug {n}","mt.card.over":"Partie beendet: {r}","menu.sync":"Auswertung & Lichess-Abgleich","sync.hint":"Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.","menu.zen":"Zen-Knopf am Brett zeigen","menu.hjlock":"Gegner & Trainer über die Reise freischalten","zen.more":"··· Tipp & mehr","zen.less":"Weniger anzeigen","zen.exit":"Nochmal tippen zum Beenden","srs.new":"neu","srs.due":"heute fällig","srs.in":"wieder in {n} Tagen","srs.today":"heute {n} zur Wiederholung fällig","srs.none":"heute nichts fällig","srs.tom":"morgen wieder","var.lbl":"Eigene Variante ({n})","var.title":"Eigene Variante","var.calc":"Stockfish rechnet …","var.eval":"Bewertung aus deiner Sicht: {v}","var.best":"bester Zug: {m}","var.undo":"Zug zurück","var.back":"Zurück zur Partie","prog.head":"Dein Verlauf","prog.acc":"Genauigkeit pro Woche","prog.tac":"Taktik-Wertung","prog.none":"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.","ng.title":"Neue Partie","ng.color":"Deine Farbe","ng.time":"Bedenkzeit","ng.go":"Los geht’s","ng.vs":"Neue Partie gegen {n}","ng.corr":"Fernschach läuft ohne Uhr – jeder zieht, wann er Zeit hat.","prog.recall":"Ohne Hilfe · bis zu 10 letzte Versuche","game.retry":"Erneut speichern","game.unsaved":"Noch nicht gespeicherte Partien: {n}.","game.noConfirmation":"Der Server hat die Speicherung nicht bestätigt.","tour.title":"Turnier","tour.subtitle":"Vor Ort spielen und per QR-Code beitreten","journey.map":"Karte","journey.classic":"Klassische Ansicht","skill.title":"Lernwappen","skill.bronze":"Bronze","skill.silver":"Silber","skill.gold":"Gold","skill.next":"Noch {n} bis {tier}","skill.ph":"Partien ohne Patzer in dieser Phase","skill.midClean":"Mittelspiele ohne Patzer oder Fehler","skill.recall":"Abschnitte fehlerfrei aus dem Gedächtnis","skill.drill":"Endstellungen ohne Hilfe gelöst","skill.themes":"Verschiedene Taktikmotive gelöst","skill.own":"Eigene Fehler nachgespielt und gelöst","skill.hang":"Partien ohne hängende Figur","skill.mated":"Partien ohne übersehene Mattdrohung","skill.window":"Letzte 30 Analysen · ab {n} eigenen Zügen","skill.best":"Dein höchstes Wappen bleibt erhalten.","skill.score":"Phasenwertung","skill.moves":"Züge ohne Patzer, Fehler oder Ungenauigkeit","skill.moveCount":"{n} von {total} eigenen Zügen","journey.chapters":"Kapitel","journey.diary":"Reisetagebuch","journey.side":"Nebenabenteuer","journey.resume":"Abenteuer fortsetzen","journey.tasks":"{n} von {total} Aufgaben erledigt","journey.people":"Begegnungen","journey.won":"Besiegt","journey.empty":"Hier kannst du deine erste Szene nachlesen, sobald du sie abgeschlossen hast.","journey.motion":"Karte auf diesem Gerät animieren","journey.hint":"Wechsle zwischen Karte, Kapiteln und deinem Reisetagebuch.","journey.learned":"Das hast du gelernt","header.tools":"Hier öffnest du die Einstellungen. Am Brett findest du an derselben Stelle den Zen-Modus. Tippe noch einmal, um ihn zu verlassen.","today.duration":"ca. {m} Min.","today.extra":"Freiwillige Aufgaben","train.active":"Aktiv an {n} von 365 Tagen","train.prompt":"Löse eine Aufgabe oder spiele eine Partie gegen einen Bot.","train.done":"Heute trainiert. Morgen geht’s weiter!","train.title":"Dein Training","train.plan":"Dein Tagesplan","train.progress":"{n} von {m} erledigt","train.free":"Frei trainieren","train.continue":"Training fortsetzen","train.back":"Zurück zum Training","train.next":"Nächste Übung","train.challenges":"Herausforderungen","train.record":"Längste Serie","train.units":"Übungen","train.rest":"Keine Aktivität gespeichert","train.tour":"Hier findest du deinen Tagesplan und wählst eigene Übungen aus.","train.repertoire":"Dein Repertoire","train.prepare":"Spielstil untersuchen","train.patterns":"Motive erkennen"}};
 /* iPhone-Safari: die Adressleiste schwebt unten über der Seite – dort Platz lassen (nicht als Web-App vom Home-Bildschirm) */
 try{if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('iosbar')}catch(e){stErr(e)}
 const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))return u;const n=String((window.__NC&&window.__NC.lang)||navigator.language||'de').slice(0,2).toLowerCase();return L10N.langs.includes(n)?n:'en'})();
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=a3f7b74337',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=9c249baa4f',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -146,7 +292,7 @@ const HAS_CHESS=typeof Chess==='function',HAS_ENG=typeof ENG==='object';
 let OTRAIN=null,openingHints=0;
 /* Repertoire */
 const REP=[["e4","Italienisch (Giuoco Piano)","w"],["e4","Sizilianisch (Najdorf)","w"],["e4","Spanisch (Ruy Lopez)","b"],["d4","Damengambit abgelehnt","b"]].map(([k,n,s])=>{const w=DATA.findIndex(d=>d.key==k);const i=DATA[w].lines.findIndex(x=>x.name==n);return{w,i,side:s,line:DATA[w].lines[i]}});
-$('rep').innerHTML=`<optgroup label="Mein Repertoire">`+REP.map((r,i)=>`<option value="${i}">${r.side=='w'?'♔':'♚'} ${r.line.vs[0]} vs. ${r.line.vs[1]}</option>`).join('')+`</optgroup><option value="custom">✎ Individuell – Eröffnung aus dem Katalog wählen</option>`;
+$('rep').innerHTML=`<optgroup label="Mein Repertoire">`+REP.map((r,i)=>`<option value="${i}">${r.side=='w'?'♔':'♚'} ${r.line.vs[0]} vs. ${r.line.vs[1]}</option>`).join('')+`</optgroup><option value="custom">Individuell – Eröffnung aus dem Katalog wählen</option>`;
 
 /* Zustand */
 let BOOT=true,W=0,line=REP[0].line,ply=0,flip=false,mode='learn',side='w',sel=null,errs=0,hintSq=null,errSq=null,busy=false,openG={},view='auto';
@@ -199,6 +345,7 @@ const ICN={
  burst:'<path d="M12 2v5M12 17v5M2 12h5M17 12h5M5 5l3.5 3.5M15.5 15.5 19 19M5 19l3.5-3.5M15.5 8.5 19 5"/>',
  hook:'<path d="M15 3v11a4 4 0 1 1-8 0v-2M15 3h4"/>',
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ edit:'<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
  check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
  pawn:'<circle cx="12" cy="7" r="3"/><path d="M10 10 9 17h6l-1-7M7 21h10l-1-4H8z"/>',
@@ -218,7 +365,9 @@ function icx(e,cls){const k=String(e||'').trim(),n=EMO[k]||EMO[k.replace(/️/g,
 /* Führendes Emoji eines Textes abtrennen (z. B. „🔒 Kommt in Kapitel 2“) */
 function icLead(t){const m=/^(\S{1,3})\s+([\s\S]*)$/.exec(String(t||''));if(m&&(EMO[m[1]]||EMO[m[1].replace(/️/g,'')]))return{ic:icx(m[1]),t:m[2]};return{ic:'',t:String(t||'')}}
 /* Icon-Pfade in ein fremdes SVG setzen (Wappen, Abzeichen): Mitte cx/cy, Größe s */
-function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${k})" fill="none" stroke="${col||'#fff'}" stroke-width="${(2/k*1.4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${p}</g>`}
+function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<g transform="translate(${cx-s/2} ${cy-s/2}) scale(${k})" fill="none" stroke="${col||'var(--art-white)'}" stroke-width="${(2/k*1.4).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round">${p}</g>`}
+
+document.querySelectorAll('[data-symbol]').forEach(el=>{el.innerHTML=icon(el.dataset.symbol)})
 /* ---------- Mini-Brett ---------- */
 function miniBoard(fen,flip,last){
  const B=parse((fen||'8/8/8/8/8/8/8/8').split(' ')[0]);let h='';
@@ -242,14 +391,14 @@ function renderBlack(){
  const gs=groups(),mx=Math.max(...gs.map(g=>g.pct));
  const curG=gs.findIndex(g=>g.items.some(([l])=>l===line));if(curG>=TOPB)allB=true;
  $('black').innerHTML=gs.map((g,gi)=>{if(gi>=TOPB&&!allB)return'';const op=!!openG[gi],n=g.items.length-1;
-  return `<div class="grp ${op?'open':''}"><button class="gh" data-g="${gi}"><span class="ar">${n?'›':''}</span>${miniBoard(g.items[0][0].fen[2],false,g.items[0][0].uci[1])}<span class="mv">1…${de(g.first)}</span><span class="bar"><i style="width:${g.pct/mx*100}%"></i></span><span class="pct">${fmt(g.pct)}</span></button>`+
+  return `<div class="grp ${op?'open':''}"><button class="gh" data-g="${gi}"><span class="ar">${n?'›':''}</span>${miniBoard(g.items[0][0].fen[2],false,g.items[0][0].uci[1])}<span class="mv">1…${de(g.first)}</span><span class="bar"><i data-ui="width" style="--ui-width:${g.pct/mx*100}%"></i></span><span class="pct">${fmt(g.pct)}</span></button>`+
   g.items.map(([l,i],k)=>{const sp=showPly(l);return `<button class="op ${k?'more':''} ${line===l?'on':''}" data-i="${i}">${miniBoard(l.fen[sp],false,l.uci[sp-1])}<span class="optx"><b>${l.name}</b><span>${l.desc}</span></span></button>`}).join('')+
   (n&&!op?`<button class="morelbl" data-g="${gi}">+ ${n} weitere</button>`:'')+`</div>`}).join('')+(gs.length>TOPB?`<button class="moreb" id="moreb">${allB?'Weniger Antworten zeigen':`Weitere Antworten von Schwarz (${gs.length-TOPB})`}</button>`:'');
  if($('moreb'))$('moreb').onclick=()=>{allB=!allB;renderBlack()};
  $('black').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;openG[g]=!openG[g];renderBlack()});
  $('black').querySelectorAll('.op').forEach(b=>b.onclick=()=>guard(()=>{setLine(DATA[W].lines[+b.dataset.i]);ls.set('ot-pick',DATA[W].key+'|'+DATA[W].lines[+b.dataset.i].name);pickOpen(false);renderBlack();repLabel();window.scrollTo({top:0,behavior:'smooth'})}));
 }
-function repLabel(){renderRepList();const o=$('rep').querySelector('option[value=custom]');if(o)o.textContent=view=='man'?'✎ Individuell: '+line.name:'✎ Individuell – Eröffnung aus dem Katalog wählen'}
+function repLabel(){renderRepList();const o=$('rep').querySelector('option[value=custom]');if(o)o.textContent=view=='man'?'Individuell: '+line.name:'Individuell – Eröffnung aus dem Katalog wählen'}
 function pickOpen(o){
  repLabel();
  document.body.classList.toggle('picking',!!o);
@@ -339,7 +488,7 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  if(cg.state.draggable.current)el.__cgPend=1;else if(key!==el.__cgKey||el.__cgPend||cg.getFen()!==place){el.__cgPend=0;cg.set(el.__cgCfg)}el.__cgKey=key;
  let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
  if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}
-  bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span style="left:${x*12.5}%;top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
+  bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span data-ui="left top" style="--ui-left:${x*12.5}%;--ui-top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
  if(prev!==place&&el.__fxCb)try{el.__fxCb()}catch(e){stErr(e)}}
 /* Kurze Bestätigung auf dem Brett: Feld leuchtet grün, kleines Häkchen */
 function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=el.querySelector(':scope>.cgfx');if(!fx){fx=document.createElement('div');fx.className='cgfx';el.appendChild(fx)}
@@ -382,7 +531,7 @@ function chap(){
  const bp=bookPly();
  el.innerHTML=`<p>${c.intro}</p>`+c.m.slice(0,olLimit()).map((x,i)=>{const hid=(mode=='drill'&&i>=ply)||(mode=='play'&&(bp<0?false:i>=bp));
   return `<div class="st ${i+1==bp?'cur':''} ${hid?'hid':''}" data-p="${i+1}"><div class="mvx"><b>${Math.floor(i/2)+1}${i%2?'…':'.'} ${de(line.san[i])}</b><small>${i%2?'Schwarz':'Weiß'}</small></div><div class="tx">${x}</div></div>`}).join('')+
-  `<p style="margin:14px 0 4px;font-weight:600">Merksätze</p><ul class="merk">${c.merk.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  `<p data-ui="memory-title">Merksätze</p><ul class="merk">${c.merk.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  el.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(mode!='learn')return;ply=Math.min(olLimit(),+s.dataset.p);draw();window.scrollTo({top:0,behavior:'smooth'})});
 }
 
@@ -421,7 +570,7 @@ function animate(B){
 
 /* ---------- Pfeile auf dem Brett ---------- */
 let arrowsOn=ls.get('ot-arrows','1')!='0';
-const COL={a:'#c0392b',p:'#2f7d4f',l:'#6b6b6b',x:'#c0392b',b:'#2f7d4f'};
+const COL={a:ART.error,p:ART.success,l:ART.muted,x:ART.error,b:ART.success};
 /* Pfeilfarben aus dem Designsystem (Brett-Grundwerte), Rückfall auf die festen Werte */
 const COLV={a:'--b-bad',p:'--b-good',l:'--b-plan',x:'--b-bad',b:'--b-good'};const colOf=k=>`var(${COLV[k]},${COL[k]})`;
 function xy(s){const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(flip?7-f:f)+.5,(flip?r:7-r)+.5]}
@@ -432,15 +581,17 @@ function overlay(){
  $('legend').classList.toggle('hide',gm||EXTM.includes(mode)||!items.length||(mode=='play'&&view=='spiel'));$('glegend').classList.toggle('hide',!gm||!items.length);
  $('arrows').textContent=arrowsOn?'Pfeile aus':'Pfeile an';$('arrows').classList.toggle('hide',!line.ann);
  if(!items.length){sv.innerHTML='';return}
- let h='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${colOf(k)}"/></marker>`).join('')+'</defs>';
+ let h='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colOf(k)}"/></marker>`).join('')+'</defs>';
  items.forEach(([k,v,w])=>{
-  if(k=='k'){const[x,y]=xy(v);h+=`<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="#e0a030" stroke-width=".07" opacity=".9"/>`;return}
+  if(k=='k'){const[x,y]=xy(v);h+=`<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="var(--art-amber53)" stroke-width=".07" opacity=".9"/>`;return}
   const[x1,y1]=xy(v.slice(0,2)),[x2,y2]=xy(v.slice(2,4)),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),e=.3;
   const ex=x2-dx/L*e,ey=y2-dy/L*e;
-  h+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" style="stroke:${colOf(k)}" stroke-width="${w||.14}" stroke-linecap="round" opacity="${k=='l'?.7:.85}" ${k=='l'?'stroke-dasharray=".22 .16"':''} marker-end="url(#m${k})"/>`});
+  h+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${colOf(k)}" stroke-width="${w||.14}" stroke-linecap="round" opacity="${k=='l'?.7:.85}" ${k=='l'?'stroke-dasharray=".22 .16"':''} marker-end="url(#m${k})"/>`});
  sv.innerHTML=h;
 }
 $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0');overlay()};
+
+function renderAnalysisBoard(options){cgRender($('zboard'),options)}
 /* ---------- Popup ---------- */
 const NMV={k:null,on:false};
 function pop(){
@@ -481,7 +632,7 @@ function pop(){
   $('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=cur+'/'+n;
  }
 
- $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" style="left:${n?cur/n*100:0}%"></span>`;
+ $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" data-ui="left" style="--ui-left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};
 async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}
@@ -562,9 +713,9 @@ const CHARS=[
 const SP={c:ls.get('ot-char',''),say:'',said:{},bots:[],res:{},poll:null,site:'lichess'};
 /* Lösungsquote: grün = ohne Hilfe, gelb = mit Hilfe, rot = nicht gelöst (Durchschnitt) */
 function pzScore(s){if(!s||!s.pz)return null;const done=(s.ok||0)+(s.retry||0)+(s.fail||0);if(done<s.pz)return{done,pz:s.pz,partial:true};
- const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?'#2f7d4f':avg>=0.75?'#d4a017':'#c0392b'}}
-function chkOverlay(s){const r=pzScore(s);if(!r)return'';if(r.partial)return`<span class="pzp">${r.done}/${r.pz}</span>`;return`<div class="chk"><span style="background:${r.col}">✓</span></div>`}
-function chkDot(s){const r=pzScore(s);if(!r)return`<span class="chkd" style="background:var(--line);color:var(--mute)" title="noch nicht gelöst">·</span>`;if(r.partial)return`<span class="chkd" style="background:var(--line);color:var(--mute)" title="${r.done}/${r.pz}">…</span>`;return`<span class="chkd" style="background:${r.col}">✓</span>`}
+ const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?ART.success:avg>=0.75?ART.gold:ART.error}}
+function chkOverlay(s){const r=pzScore(s);if(!r)return'';if(r.partial)return`<span class="pzp">${r.done}/${r.pz}</span>`;return`<div class="chk"><span data-ui="background" style="--ui-background:${r.col}">${icon('check')}</span></div>`}
+function chkDot(s){const r=pzScore(s);if(!r)return`<span class="chkd" data-ui="muted-status" title="noch nicht gelöst">·</span>`;if(r.partial)return`<span class="chkd" data-ui="muted-status" title="${r.done}/${r.pz}">…</span>`;return`<span class="chkd" data-ui="background" style="--ui-background:${r.col}">${icon('check')}</span>`}
 const FAVS=new Set((()=>{try{return JSON.parse(ls.get('ot-favs','[]'))}catch(e){return[]}})());
 function botChar(b){const p=b.profile||{},fw=(p.fav_w||[]).map(x=>x[0]),fb=(p.fav_b||[]).map(x=>x[0]);
  return{id:'b'+b.id,bot:b.id,e:'👤',n:b.name,elo:p.elo||0,status:b.status,progress:b.progress,msg:b.msg,site:b.site,
@@ -739,7 +890,7 @@ function charBook(c){
 
 /* ================= Hauptreiter: Lernen | Üben | Spielen ================= */
 /* Fünf Bereiche: Heute · Trainieren (Eröffnungen, Taktik, Endspiele, eigene Partien, Gegner) · Spielen · Reise · Profil */
-const TABS={heute:['heute'],train:['auto','man','taktik','endspiel','game','gegner'],spielen:['spiel'],held:['held'],trainer:['coach']};
+const TABS={heute:['heute'],train:['training','auto','man','taktik','endspiel','game','gegner'],spielen:['spiel'],held:['held'],trainer:['coach']};
 const LVIEWS=['auto','man','taktik','endspiel'],UVIEWS=['game','gegner'];
 const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'train';
 const EXTM=['prep','tactic','endg','match'];
@@ -748,7 +899,7 @@ function subSel(){
  const k=view=='auto'||view=='man'?'open':view;
  document.querySelectorAll('.tsub button').forEach(b=>b.classList.toggle('on',(b.dataset.l||b.dataset.u)==k));
 }
-function goTab(t){let v;if(t=='train')t=ls.get('ot-tarea','lernen')=='ueben'?'ueben':'lernen';if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
+function goTab(t){let v;if(t=='train')v='training';else if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
 document.querySelectorAll('.tsub button').forEach(b=>b.onclick=()=>{
  if(b.dataset.u){const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v));return}
  let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
@@ -850,7 +1001,7 @@ function prepCard(){
  else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
  if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
   const here=h.length?`<button type="button" class="btn pri pqplay" id="pqplay">Ab hier gegen ${esc(c.n)} spielen</button>`:'';
-  tx=`<div class="cobub one" style="margin-left:0"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
+  tx=`<div class="cobub one" data-ui="flush-left"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}${here}${ask}</div></div>`}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  bindGreet();
  $('otext').querySelectorAll('.pmv').forEach(b=>b.onclick=e=>{e.stopPropagation();prepPush(b.dataset.u)});
@@ -1084,7 +1235,7 @@ function renderTac(){
  else if(!I){h='<p class="hint">Taktik-Server nicht erreichbar.</p>'}
  else{
   if(!I.count){h+=`<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>`+
-   (I.job.running?`<div class="bprog"><i style="width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`:`<button class="btn pri" id="tload">Aufgaben laden</button>`+(I.job.error?`<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`:''))}
+   (I.job.running?`<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`:`<button class="btn pri" id="tload">Aufgaben laden</button>`+(I.job.error?`<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`:''))}
   else{
    h+=`<div class="seg" id="tlv">${['auto',...I.levels].map(l=>`<button data-l="${l}" class="${l==TC.level?'on':''}">${l=='auto'?'Passend':l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`;
    {const tl=[['','Alle Themen'],...Object.entries(I.themes)],cur=(tl.find(x=>x[0]==TC.theme)||tl[0])[1];
@@ -1182,7 +1333,7 @@ async function mtList(){const el=$('so-friends');
  if(!mtOK()){el.innerHTML=`<p class="hint">${esc(T('mt.server'))}</p>`;return}
  try{MT.list=await api('/api/matches')}catch(e){MT.list=[]}mtRender()}
 function mtRender(){const el=$('so-friends');if(!el)return;const L=MT.list||[];
- const open=MT.newOpen||!L.length;let h=!open?`<button class="btn" id="mtplus" style="margin:0 0 12px">+ ${esc(T('mt.new'))}</button>`:`<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">`+
+ const open=MT.newOpen||!L.length;let h=!open?`<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`:`<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">`+
   MT.res.map(u=>`<button type="button" class="chip pch${MT.pick&&MT.pick.id==u.id?' on':''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`).join('')+`</div>`+
   
   `<button class="btn pri" id="mtgo"${MT.pick?'':' disabled'}>${esc(MT.pick?T('mt.start',{n:MT.pick.name}):T('mt.startx'))}</button></div>`;
@@ -1231,7 +1382,7 @@ function mtCard(){const d=MT.d;if(!d)return;
  $('onum').textContent='';$('olabel').textContent=mtStatus(d);$('oside').textContent=T(d.my=='w'?'mt.youw':'mt.youb');
  const last=d.uci.length?(()=>{const g=new Chess();d.uci.slice(0,-1).forEach(u=>mvUci(g,u));const n=d.uci.length-1;return`${Math.floor(n/2)+1}${n%2?'…':'.'} ${de(uciSan(g,d.uci[n]))}`})():'';
  let t=MT.msg?esc(MT.msg):d.status=='active'?(d.myTurn?T('mt.yourturn')+(last?` – ${esc(T('mt.last',{m:last}))}`:''):T('mt.wait',{n:esc(d.oppName)})):esc(mtStatus(d));
- $('otext').innerHTML=`<p style="margin:0">${t}</p>`;
+ $('otext').innerHTML=`<p data-ui="flush">${t}</p>`;
  extRow(MT.sure?T('mt.resign.q'):T('mt.resign'),T('mt.copy'));$('prepa').disabled=d.status!='active';$('prepb').disabled=false}
 
 /* ================= Schachuhr (Spielen gegen Bots) ================= */
@@ -1266,7 +1417,7 @@ function zVarTap(n){if(!GV.loaded)return;if(!ZV)ZV={base:Z.i,g:new Chess(zVarSta
  g.move({from:ZV.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined});ZV.sel=null;zVarEval()}
 function renderVar(){
  const g=ZV.g,fen=g.fen(),B=parse(fen.split(' ')[0]),hv=g.history({verbose:true}),lm=hv.length?hv[hv.length-1]:null;let targets={};
- cgRender($('zboard'),{fen,flip:Z.flip,last:lm,sel:ZV.sel,onTap:zVarTap});
+ renderAnalysisBoard({fen,flip:Z.flip,last:lm,sel:ZV.sel,onTap:zVarTap});
  
  // Pfeil: bester Zug in der Stellung
  const e=ZV.ev,sv=$('zov');
@@ -1279,7 +1430,7 @@ function renderVar(){
  $('zicon').textContent='';$('zicon').style.background='transparent';$('znum').textContent='';$('zlabel').textContent=T('var.title');$('zev').textContent='';$('zsrc').textContent='';
  let best='';if(e&&e.best&&!g.game_over()){try{best=de(uciSan(new Chess(fen),e.best))}catch(x){}}
  const tx=$('ztext');tx.className='ztext';
- tx.innerHTML=(mv?`<p style="margin:0 0 6px"><b>${esc(mv)}</b></p>`:'')+`<p style="margin:0;color:var(--mute);font-size:var(--fs-s)">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
+ tx.innerHTML=(mv?`<p data-ui="caption"><b>${esc(mv)}</b></p>`:'')+`<p data-ui="muted-caption">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
   `<div class="zplainbtns"><button class="btn" data-zv="u">${esc(T('var.undo'))}</button><button class="btn pri" data-zv="x">${esc(T('var.back'))}</button></div>`;
  tx.querySelectorAll('[data-zv]').forEach(b=>b.onclick=()=>{if(b.dataset.zv=='x'){zVarExit();return}$('zprev').click()});
  zNavLbl()}
@@ -1361,7 +1512,7 @@ const EG={i:+ls.get('ot-egi','0')||0,g:new Chess(),state:'idle',hinted:false,msg
 function egRes(){try{return JSON.parse(ls.get('ot-endg','{}'))||{}}catch(e){return{}}}
 function endOpen(){extEnter('endg');renderEnd();endStart()}
 function renderEnd(){const R=egRes();
- $('endbody').innerHTML=`<div class="charlist">`+ENDG.map((e,i)=>{const r=R[e.id];return`<button class="chr eg${i==EG.i?' on':''}" data-i="${i}"><span class="ce">${r?`<span class="chkd" style="background:${r.help?'#d4a017':'#2f7d4f'}">✓</span>`:'♜'}</span><span><b>${esc(e.t)}</b><small>Ziel: ${e.goal=='mate'?`Matt in höchstens ${e.lim} Zügen`:e.goal=='promote'?'Bauer umwandeln':`Remis halten (${e.lim} Züge)`} · du spielst ${e.fen.split(' ')[1]=='w'?'Weiß':'Schwarz'}</small></span></button>`}).join('')+`</div>`;
+ $('endbody').innerHTML=`<div class="charlist">`+ENDG.map((e,i)=>{const r=R[e.id];return`<button class="chr eg${i==EG.i?' on':''}" data-i="${i}"><span class="ce">${r?`<span class="chkd" data-ui="background" style="--ui-background:${r.help?ART.gold:ART.success}">${icon('check')}</span>`:'♜'}</span><span><b>${esc(e.t)}</b><small>Ziel: ${e.goal=='mate'?`Matt in höchstens ${e.lim} Zügen`:e.goal=='promote'?'Bauer umwandeln':`Remis halten (${e.lim} Züge)`} · du spielst ${e.fen.split(' ')[1]=='w'?'Weiß':'Schwarz'}</small></span></button>`}).join('')+`</div>`;
  $('endbody').querySelectorAll('.eg').forEach(b=>b.onclick=()=>{EG.i=+b.dataset.i;ls.set('ot-egi',String(EG.i));renderEnd();endStart();window.scrollTo({top:0,behavior:'smooth'})})}
 function endStart(){const e=ENDG[EG.i];EG.g=new Chess(e.fen);EG.my=EG.g.turn();EG.state='try';EG.hinted=false;EG.msg='';EG.arrow=null;EG.plies=0;flip=EG.my=='b';hintSq=null;sel=null;draw()}
 function endArrows(){return EG.arrow?[['b',EG.arrow.slice(0,4)]]:[]}
@@ -1433,7 +1584,7 @@ function olStatus(){
   else{
    const s=ST_LEARNING.segment(lmGet()[o.name],o.side,o.count);
    if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});
-   button(stT(['Dein Training heute','Your training today']),()=>setView('heute'));
+   button(T('train.back'),()=>goTab('train'));
   }
  }
 }
@@ -1473,10 +1624,10 @@ function srsCount(){return new Set(ST_LEARNING.reviews(REP,lmGet(),Date.now()).m
 function lineDone(clean){const key=reqId+'|'+line.name;if(lastDone==key)return;lastDone=key;olLegacyResult(clean);try{hjCount('line')}catch(e){stErr(e)}renderRepList()}
 
 function renderRepList(){
- if(!$('replist'))return;const m=lmGet(),mark=(e,f)=>{if(!e)return f;const seg=Object.values(e.learning||{}),recall=seg.some(x=>(x.days||[]).length),guided=seg.some(x=>x.guided),label=recall?olT('Abschnitt selbstständig geschafft','Section completed independently'):guided?olT('Mit Unterstützung geübt','Practised with support'):e.learning?olT('Mit Erklärung angesehen','Viewed with explanations'):olT('Frühere Übung gespeichert','Previous practice saved');return `<span class="chkd" style="background:${recall?'#2f7d4f':guided?'#d4a017':'#3a7dd6'}" title="${esc(label)}">✓</span>`};
+ if(!$('replist'))return;const m=lmGet(),mark=(e,f)=>{if(!e)return f;const seg=Object.values(e.learning||{}),recall=seg.some(x=>(x.days||[]).length),guided=seg.some(x=>x.guided),label=recall?olT('Abschnitt selbstständig geschafft','Section completed independently'):guided?olT('Mit Unterstützung geübt','Practised with support'):e.learning?olT('Mit Erklärung angesehen','Viewed with explanations'):olT('Frühere Übung gespeichert','Previous practice saved');return `<span class="chkd" data-ui="background" style="--ui-background:${recall?ART.success:guided?ART.gold:ART.info}" title="${esc(label)}">${icon('check')}</span>`};
  const curRep=view=='auto'?REP.findIndex(r=>r.line===line):-1;
  $('replist').innerHTML=REP.map((r,i)=>{const e=m[r.line.name];return`<button class="chr eg${i==curRep?' on':''}" data-r="${i}"><span class="ce">${mark(e,r.side=='w'?'♔':'♚')}</span><span><b>${esc(trRaw(r.line.name))}</b><small>${esc(T(r.side=='w'?'tv.l.white':'tv.l.black'))} · ${srsDue(e)?`<span class="srsd">${esc(srsLbl(e))}</span>`:esc(srsLbl(e))}${e?' · '+esc(olProgress(e,r)):''}</small></span></button>`}).join('')+
-  `<button class="chr eg${view=='man'?' on':''}" data-r="custom"><span class="ce">${view=='man'?mark(m[line.name],'✎'):'✎'}</span><span><b>${view=='man'?esc(line.name):'Individuell'}</b><small>${view=='man'?'aus dem Katalog · tippen zum Ändern':`Eine der ${DATA.reduce((a,d)=>a+d.lines.length,0)} Varianten aus dem Katalog wählen`}</small></span></button>`;
+  `<button class="chr eg${view=='man'?' on':''}" data-r="custom"><span class="ce">${view=='man'?mark(m[line.name],icon('edit')):icon('edit')}</span><span><b>${view=='man'?esc(line.name):'Individuell'}</b><small>${view=='man'?'aus dem Katalog · tippen zum Ändern':`Eine der ${DATA.reduce((a,d)=>a+d.lines.length,0)} Varianten aus dem Katalog wählen`}</small></span></button>`;
  $('replist').querySelectorAll('.chr').forEach(b=>b.onclick=()=>{const v=b.dataset.r;if(v=='custom'&&view=='man'){pickOpen(true);$('manbox').scrollIntoView({behavior:'smooth',block:'start'});return}$('rep').value=v;$('rep').onchange();if(v=='custom')setTimeout(()=>$('manbox').scrollIntoView({behavior:'smooth',block:'start'}),100);else window.scrollTo({top:0,behavior:'smooth'})});
  const learned=REP.filter(r=>m[r.line.name]&&m[r.line.name].n>0).length;
  const next=olSpec(),bt=$('olNext');bt.classList.toggle('hide',!next);
@@ -1495,10 +1646,10 @@ function oppRow(c,ctx,curId){
  if(hjLocked(c.id))return `<div class="chr orow lockd"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}<small>${esc(hjLockTx(c.id))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',st=FAVS.has(c.id),res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,8);
  return `<div class="chr orow${c.id==curId?' on':''}${busy?' busy':''}" data-c="${c.id}" role="button" tabindex="0"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="otx"><b>${esc(c.n)}</b>${c.elo?`<span class="elo">≈ ${c.elo}</span>`:''}`+
-  (busy?`<small>${c.status=='error'?icon('warn')+' '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" style="margin-top:6px">Neu bauen</button></small>`:`<div class="bprog"><i style="width:${c.progress||0}%"></i></div>`}`
+  (busy?`<small>${c.status=='error'?icon('warn')+' '+esc(c.msg||'Fehler'):esc(c.msg||'Wartet …')}</small>${c.status=='error'?`<small><button class="btn sm" data-rebuild="${c.bot}" data-ui="small-space">Neu bauen</button></small>`:`<div class="bprog"><i data-ui="width" style="--ui-width:${c.progress||0}%"></i></div>`}`
   :`<small>${esc(c.sub||c.d||'')}</small><small class="cfav">Mag: ${esc((c.fav&&c.fav.length?c.fav:[...(c.ow||[]),...(c.ob||[])]).slice(0,4).join(', ')||'–')}</small>`)+
   (res.length?`<span class="rres" title="Deine analysierten Partien gegen ${esc(c.n)}">${res.map(chkDot).join('')}</span>`:'')+
-  `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">✎</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">🗑</button>`:''}</span></div>`;
+  `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">${icon('edit')}</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">${icon('trash')}</button>`:''}</span></div>`;
 }
 const PK={open:false,ctx:'spiel'};
 function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');pkPage(false)}
@@ -1530,9 +1681,9 @@ function renderOppList(ctx){
  el.querySelectorAll('[data-rebuild]').forEach(b=>b.onclick=async()=>{const c=SP.bots.find(x=>x.id==+b.dataset.rebuild);if(c)await makeBot(c.site,c.name)});
 }
 function curCard(c,ctx){
- if(!c)return`<div class="ocur"><span class="oav big">?</span><div style="flex:1;min-width:0"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
+ if(!c)return`<div class="ocur"><span class="oav big">?</span><div data-ui="flexible"><div class="gplayers">Noch kein Gegner gewählt</div><div class="hint">${ctx=='spiel'?'Such dir einen Gegner aus – eingebaut, selbst erstellt oder einen echten Spieler nachgebaut.':'Wähle, auf wen du dich vorbereiten willst.'}</div></div></div><div class="zbtns"><button class="btn pri" data-pick="1">Gegner wählen</button></div>`;
  const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return `<div class="ocur sm"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><div style="flex:1;min-width:0"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
+ return `<div class="ocur sm"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
   (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-go="ueben">Vorbereiten</button></div>`
   :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">Erkunden</button></div>`);
@@ -1550,14 +1701,14 @@ function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gc
 const G_REISE=['lotte','ben','mira','kai','vera','turm','frost','schatten'];
 function gPick2(el,ctx){if(!el)return;el.classList.add('gpick2');const de=LANG=='de'||!LANG,all=gegnerList(),cur=ctx=='spiel'?(chosen()?SP.c:null):(PR.c&&PR.c.id);
  const row=c=>{const lk=typeof hjLocked=='function'&&hjLocked(c.id),o=(HJ.s.opp||{})[c.id],won=o&&o.w;
-  return`<button class="g2r${c.id==cur?' on':''}${lk?' lockd':''}" data-g2="${esc(c.id)}"${lk?' disabled':''}><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="g2t"><b>${esc(c.n)}</b><small>${lk?'🔒 '+esc(hjLockTx(c.id)):(c.elo?'≈ '+c.elo:'')+(won?' · ✓':'')}</small></span></button>`};
+  return`<button class="g2r${c.id==cur?' on':''}${lk?' lockd':''}" data-g2="${esc(c.id)}"${lk?' disabled':''}><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><span class="g2t"><b>${esc(c.n)}</b><small>${lk?icon('lock')+' '+esc(hjLockTx(c.id)):(c.elo?'≈ '+c.elo:'')+(won?' · '+icon('check'):'')}</small></span></button>`};
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON())),
   S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid);
- el.innerHTML=`<div class="g2col"><p class="gl-h">🗺️ ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
+ el.innerHTML=`<div class="g2col"><p class="gl-h">${icon('map')} ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
  el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();const id=b.dataset.g2;if(ctx=='spiel'){try{ls.set('ot-spsave','')}catch(e){stErr(e)}SP.c=id;ls.set('ot-char',id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})}});}
 function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
 function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=>x.status!='ready');
- $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i style="width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
+ $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i data-ui="width" style="--ui-width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
 
 
@@ -1810,7 +1961,9 @@ const COACHES=[
   hi:[],
   end:['Du hast noch viel zu lernen. Morgen wieder.']}];
 const CO={chat:false,id:ls.get('ot-coach','erna'),on:ls.get('ot-coach-on','1')=='1',pre:null,busy:false,wait:false,used:0,arrows:[],stats:null,gen:0,last:null};
-const coach=()=>COACHES.find(c=>c.id==CO.id&&!hjLocked(c.id))||COACHES.find(c=>!hjLocked(c.id))||COACHES[0];
+// Der Mentor gilt nur für die gewählte Tagesaufgabe. Freies Spiel behält die Profilwahl.
+let trainingCoach=null
+const coach=()=>trainingCoach||COACHES.find(c=>c.id==CO.id&&!hjLocked(c.id))||COACHES.find(c=>!hjLocked(c.id))||COACHES[0];
 const coachOn=()=>CO.on&&view=='spiel';
 const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
@@ -1875,7 +2028,7 @@ function coAsk(mood,sq,text,btns,who){
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(text&&text.length>120?330:260,br.width-16);
   const bl=br.left-hr.left,bt=br.top-hr.top,above=y>3.5;
   const el=document.createElement('div');el.className='cofask';
-  el.innerHTML=`<div class="cofveil" style="left:${bl}px;top:${bt}px;width:${br.width}px;height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p${text.length>120?' class="long"':''}>${esc(text)}</p><div class="cofbt"></div></div></div>`;
+  el.innerHTML=`<div class="cofveil" data-ui="left top width height" style="--ui-left:${bl}px;--ui-top:${bt}px;--ui-width:${br.width}px;--ui-height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p${text.length>120?' class="long"':''}>${esc(text)}</p><div class="cofbt"></div></div></div>`;
   const pan=el.querySelector('.cofpan'),left=Math.max(bl+8,Math.min(bl+br.width-W-8,bl+x*u-W/2));
   pan.style.width=W+'px';pan.style.left=left+'px';
   const av=el.querySelector('.cofav'),pid=id=='schatten'?'held':id,base=`${HJ_IMG}p-${pid}`,im=new Image();if(typeof HJ_PORT!='undefined'&&HJ_PORT.includes(pid)){av.style.backgroundImage=`url(${base}.jpg)`;im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`}else{av.textContent=c.e||'♟';av.classList.add('emo')}if(id=='schatten')av.style.filter='grayscale(1) brightness(.45) contrast(1.2)';
@@ -1945,13 +2098,13 @@ function tvRateHTML(){
  let h=`<div class="tvrc"><p class="tvh">${esc(LANG=='de'||!LANG?'Deine Elo':'Your Elo')}</p>`;
  if(o.li)h+=`<div class="tvrr"><span class="tvsrc">Lichess</span>${chip(T('tv.r.rapid'),o.li.rapid)}${chip(T('tv.r.blitz'),o.li.blitz)}${chip(T('tv.r.classical'),o.li.classical)}${chip(T('tv.r.puzzle'),o.li.puzzle)}</div>`;
  if(o.cc)h+=`<div class="tvrr"><span class="tvsrc">Chess.com</span>${chip(T('tv.r.rapid'),o.cc.rapid)}${chip(T('tv.r.blitz'),o.cc.blitz)}${chip(T('tv.r.ccpuzzle'),o.cc.puzzle)}</div>`;h+=nc+kp;
- const H=o.li&&o.li.hist;if(H&&H.length){const now=Date.now(),from=now-92*864e5,col={Rapid:'var(--ok)',Blitz:'#3a7dd6',Classical:'#8e6cc9',Puzzles:'#e07b39'},nm={Rapid:T('tv.r.rapid'),Blitz:T('tv.r.blitz'),Classical:T('tv.r.classical'),Puzzles:T('tv.r.puzzle')};
+ const H=o.li&&o.li.hist;if(H&&H.length){const now=Date.now(),from=now-92*864e5,col={Rapid:'var(--ok)',Blitz:ART.info,Classical:ART.indigo61,Puzzles:ART.amber55},nm={Rapid:T('tv.r.rapid'),Blitz:T('tv.r.blitz'),Classical:T('tv.r.classical'),Puzzles:T('tv.r.puzzle')};
   const ser=H.map(x=>{const pts=x.p.map(([y,m,d,r])=>[Date.UTC(y,m,d),r]);const before=pts.filter(p=>p[0]<from).pop(),inn=pts.filter(p=>p[0]>=from);const a=(before?[[from,before[1]]]:[]).concat(inn);if(a.length)a.push([now,a[a.length-1][1]]);return{n:x.n,a}}).filter(x=>x.a.length>1);
   if(ser.length){const all=ser.flatMap(x=>x.a.map(p=>p[1])),lo=Math.floor((Math.min(...all)-30)/50)*50,hi=Math.ceil((Math.max(...all)+30)/50)*50,W=900,Hh=170,X=t=>40+(t-from)/(now-from)*(W-50),Y=r=>Hh-20-(r-lo)/(hi-lo)*(Hh-30);
    let sv=`<svg class="tvch2" viewBox="0 0 ${W} ${Hh}">`;for(let r=lo;r<=hi;r+=Math.max(50,Math.round((hi-lo)/4/50)*50)){sv+=`<line x1="40" x2="${W-10}" y1="${Y(r)}" y2="${Y(r)}" class="gl"/><text x="34" y="${Y(r)+4}" text-anchor="end">${r}</text>`}
    [0,1,2,3].forEach(i=>{const t=from+i*(now-from)/3,d=new Date(t);sv+=`<text x="${X(t)}" y="${Hh-4}" text-anchor="middle">${d.toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{day:'numeric',month:'numeric'})}</text>`});
    ser.forEach(x=>{let pth='';x.a.forEach((p,i)=>{const px=X(p[0]).toFixed(1),py=Y(p[1]).toFixed(1);pth+=i?` H${px} V${py}`:`M${px} ${py}`});sv+=`<path d="${pth}" fill="none" stroke="${col[x.n]}" stroke-width="2"${x.n=='Blitz'?' stroke-dasharray="6 4"':x.n=='Puzzles'?' stroke-dasharray="2 3"':''}/>`});
-   sv+='</svg>';h+=`<div class="tvleg">${ser.map(x=>`<span><i style="background:${col[x.n]}"></i>${nm[x.n]} ${x.a[x.a.length-1][1]}</span>`).join('')}<small>${T('tv.r.last3m')}</small></div>`+sv}}
+   sv+='</svg>';h+=`<div class="tvleg">${ser.map(x=>`<span><i data-ui="background" style="--ui-background:${col[x.n]}"></i>${nm[x.n]} ${x.a[x.a.length-1][1]}</span>`).join('')}<small>${T('tv.r.last3m')}</small></div>`+sv}}
  return h+'</div>';
 }
 const TVA={run:false,done:0,tot:0,stop:false,msg:''};
@@ -2005,7 +2158,7 @@ function tvSync(){
  if(S&&S.sf&&open)h+=`<small class="tvsym">${T(S.cron=='cron'?'tv.sync.cron':'tv.sync.ajax',{n:open})}</small>`;
  if(S&&!S.sf)h+=`<small class="tvsym">${T(S.backend=='off'?'tv.sync.off':'tv.sync.nosf')}</small>`;
  if(S&&S.noColor)h+=`<small class="tvsym">${T('tv.sync.nocolor',{n:S.noColor})}</small>`;
- if(TVA.run)h+=`<div class="bprog"><i style="width:${TVA.tot?Math.min(100,TVA.done/TVA.tot*100):0}%"></i></div><div class="tvsyb"><small>${T(TVA.mode=='srv'?'tv.run.srv':'tv.run.web',{a:TVA.done,b:TVA.tot})}</small><button class="btn sm" id="tvstop">${T('tv.stop')}</button></div>`;
+ if(TVA.run)h+=`<div class="bprog"><i data-ui="width" style="--ui-width:${TVA.tot?Math.min(100,TVA.done/TVA.tot*100):0}%"></i></div><div class="tvsyb"><small>${T(TVA.mode=='srv'?'tv.run.srv':'tv.run.web',{a:TVA.done,b:TVA.tot})}</small><button class="btn sm" id="tvstop">${T('tv.stop')}</button></div>`;
  else{h+='<div class="tvsyb">';if(TV.rt&&TV.rt.liName&&window.__SERVER)h+=`<button class="btn sm" id="tvresync">${T('tv.btn.sync')}</button>`;if(open)h+=`<button class="btn sm" id="tvall">${T('tv.btn.nowN',{n:open})}</button>`;h+='</div>'}
  if(TVA.msg)h+=`<small class="tvsym">${esc(TVA.msg)}</small>`;
  el.innerHTML=h+'</div>';
@@ -2130,10 +2283,10 @@ function tvSkillTiles(D,selected){
  }
 }
 function tvRow(name,meta,v,go,ico,trend){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';
- const col=v==null?['#b4b2a9','#5f5e5a']:v>=6.5?['#6fb37f','#1f5c33']:v>=4?['#d9a84a','#7a5410']:['#d9705a','#7a2410'];
+ const col=v==null?[ART.grey68,ART.grey36]:v>=6.5?[ART.leaf57,ART.pine24]:v>=4?[ART.amber57,ART.amber27]:[ART.red60,ART.red27];
  const ic=ico||(go&&go.startsWith('games')?'📊':go&&go.startsWith('mist')?'⚠️':go&&go.startsWith('repi')?'♞':go==null&&TV.f=='open'?'📖':TVICO[TV.f]||'♟');
  let cr='';try{cr=hjCrest({ico:ic,col,ok:true},true)}catch(e){stErr(e)}
- const strip=trend?tvCurve(trend,name):`<div class="tvb"><i class="${c}" style="width:${w}%"></i></div>`
+ const strip=trend?tvCurve(trend,name):`<div class="tvb"><i class="${c}" data-ui="width" style="--ui-width:${w}%"></i></div>`
  return`<div class="tvr tvrt${go?' go':''}"${go?` data-go="${esc(go)}"`:''}>${cr}<div class="tvrx"><div class="tvrh"><b>${esc(name)}</b><span>${v==null?'–':Math.round(v*10)+' %'}</span></div>${strip}<small>${meta}</small></div></div>`}
 function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
 function tvList(){
@@ -2229,7 +2382,7 @@ function tvRecordCrests(goals){
 const TV_METALS=['','bronze','silver','gold']
 function tvMetal(level){return level?T('skill.'+TV_METALS[level]):''}
 function tvLearningCrest(g){
- const colors=[['#93979c','#4f555e'],['#dc9763','#804021'],['#becbd9','#4f6077'],['#f5ce69','#946018']]
+ const colors=[[ART.grey59,ART.grey34],[ART.amber63,ART.amber32],[ART.sky80,ART.sky39],[ART.amber69,ART.amber34]]
  return hjCrest({symbol:g.symbol,col:colors[g.best],ok:true},true)
 }
 function tvGoalCard(g,detail=false){
@@ -2239,7 +2392,7 @@ function tvGoalCard(g,detail=false){
  const current=g.best&&g.best<3?tvMetal(g.best)+' · ':''
  const levels=g.targets.map((n,i)=>`<span class="${i<g.best?'earned':''}">${esc(tvMetal(i+1))} <b>${n}</b></span>`).join('')
  const body=`${tvLearningCrest(g)}<span class="tvrx"><span class="tvrh"><b>${esc(g.title)}</b><span>${g.value??'–'}${g.best<3?' / '+next:''}</span></span>
- <span class="goalTrack"><i style="width:${pct}%"></i></span>
+ <span class="goalTrack"><i data-ui="width" style="--ui-width:${pct}%"></i></span>
  <small>${esc(current+caption)}</small>${g.minimum?`<small>${esc(T('skill.window',{n:g.minimum}))}</small>`:''}
  ${detail?`<span class="goalLevels">${levels}</span>`:''}</span>`
  return detail?`<div class="tvr tvrt goalCard">${body}</div>`:
@@ -2353,8 +2506,8 @@ function coEnd(){
 }
 function renderCoaches(){
  $('colist').innerHTML=COACHES.map(c=>hjLocked(c.id)?`<div class="coc lockd"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(hjLockTx(c.id))}</span></div>`:`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>
-  <span class="bars"><span>Lob</span><span class="bar l"><i style="width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i style="width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
- $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute')tdRender()});
+  <span class="bars"><span>Lob</span><span class="bar l"><i data-ui="width" style="--ui-width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i data-ui="width" style="--ui-width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
+ $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute'||view=='training')tdRender()});
 }
 function openCoaches(){renderCoaches();$('coachw').classList.remove('hide');document.body.classList.add('modal-on')}
 function closeCoaches(){$('coachw').classList.add('hide');document.body.classList.remove('modal-on');coUi()}
@@ -2513,7 +2666,7 @@ const fmtEval=e=>{if(!e)return'–';if(e.mate===0)return'Matt';if(e.mate!==null&
 const isMateFor=(e,c)=>e&&e.mate!==null&&e.mate!==undefined&&e.mate!==0&&(c=='w'?e.mate>0:e.mate<0);
 
 /* ---- Klassifizierung ---- */
-const CL={best:['Bester Zug','#2f7d4f'],good:['Gut','#6b8f71'],inacc:['Ungenau','#d4a017'],mist:['Fehler','#e07b39'],blun:['Patzer','#c0392b'],mmate:['Matt verpasst','#c0392b']};
+const CL={best:['Bester Zug',ART.success],good:['Gut',ART.leaf49],inacc:['Ungenau',ART.gold],mist:['Fehler',ART.amber55],blun:['Patzer',ART.error],mmate:['Matt verpasst',ART.error]};
 function classify(){
  GV.cls=GV.san.map((s,i)=>{
   const a=GV.an[i],b=GV.an[i+1];if(!a||!b)return null;
@@ -2574,14 +2727,14 @@ function gRender(){
  $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
  {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
  $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
-  if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i style="background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
+  if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
  else $('gstats').innerHTML='';
  zSync();
 }
 function countMine(){const c={};GV.cls.forEach((x,i)=>{if(x&&myMove(i))c[x.k]=(c[x.k]||0)+1});return c}
 
 /* ---- Schlüsselmomente: deine Fehler + starke Züge ---- */
-const BADGE={book:['T','#3a7dd6'],mmate:['#','#c0392b'],blun:['??','#c0392b'],mist:['?','#e07b39'],inacc:['?!','#d4a017'],great:['!','#2f7d4f'],best:['★','#2f7d4f'],good:['✓','#6b8f71']};
+const BADGE={book:['T',ART.info],mmate:['#',ART.error],blun:['??',ART.error],mist:['?',ART.amber55],inacc:['?!',ART.gold],great:['!',ART.success],best:['★',ART.success],good:['✓',ART.leaf49]};
 const LABEL={...Object.fromEntries(Object.entries(CL).map(([k,v])=>[k,v[0]])),great:'Stark',good:'Solide',book:'Theorie verlassen'};
 const pov=(e,c)=>c=='w'?WC(e):-WC(e);
 function kind(k){
@@ -2671,7 +2824,7 @@ function zSync(){
 function renderPlain(){
  if(!Z.open)return;
  const has=GV.loaded,n=has?GV.san.length:0,fen=has?GV.fens[Z.i]:START_FEN,B=parse(fen.split(' ')[0]),last=has&&Z.i>0?GV.uci[Z.i-1]:null;
- cgRender($('zboard'),{fen,flip:Z.flip,last,onTap:n=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(n)}});
+ renderAnalysisBoard({fen,flip:Z.flip,last,onTap:n=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(n)}});
  $('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
  num.textContent=has&&Z.i>0?GV.fens[Z.i-1].split(' ')[5]+(GV.fens[Z.i-1].split(' ')[1]=='w'?'.':'…'):'';
@@ -2681,7 +2834,7 @@ function renderPlain(){
  else if(GV.busy){lb.textContent='Stockfish analysiert …';tx.textContent='Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.'}
  else{lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Startstellung';tx.innerHTML=`Mit ‹ › gehst du durch die Partie.<div class="zplainbtns"><button class="btn pri" data-za="a">Fehleranalyse starten</button><button class="btn" data-za="p">Fehler-Puzzle</button></div>`;
   tx.querySelectorAll('[data-za]').forEach(b=>b.onclick=()=>$(b.dataset.za=='a'?'gstart':'gpuzzle').click())}
- $('ztrack').innerHTML=`<i class="zline"></i>`+(has?`<span class="zcur" style="left:${n?Z.i/n*100:0}%"></span>`:'');
+ $('ztrack').innerHTML=`<i class="zline"></i>`+(has?`<span class="zcur" data-ui="left" style="--ui-left:${n?Z.i/n*100:0}%"></span>`:'');
  $('zprev').disabled=!has||Z.i==0;$('znext').disabled=!has||Z.i==n;zNavLbl();
 }
 function zFen(){return Z.fen||GV.fens[Z.i]}
@@ -2695,9 +2848,9 @@ function renderZen(){
  if(Z.mode=='puzzle'){renderPuzzle();return}
  const fen=zFen(),B=parse(fen.split(' ')[0]),last=zLast();
  // Brett
- const badgeSq=(Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" style="background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
+ const badgeSq=(Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
  const mk={};if(Z.hint)mk[Z.hint]='hint';
- cgRender($('zboard'),{fen,flip:Z.flip,last,sel:Z.sel,marks:mk,badges:bdg,onTap:zTap});const zb=$('zboard');
+ renderAnalysisBoard({fen,flip:Z.flip,last,sel:Z.sel,marks:mk,badges:bdg,onTap:zTap});const zb=$('zboard');
  zAnimate();
  // Pfeile
  let arrows=[];
@@ -2711,7 +2864,7 @@ function renderZen(){
  zCard();
  // Zeitleiste
  const n=GV.san.length,keys=keyMoves();
- $('ztrack').innerHTML=`<i class="zline"></i>`+keys.map(k=>`<button class="zdot" data-k="${k}" style="left:${(k+1)/n*100}%;background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`).join('')+`<span class="zcur" style="left:${Z.i/n*100}%"></span>`;
+ $('ztrack').innerHTML=`<i class="zline"></i>`+keys.map(k=>`<button class="zdot" data-k="${k}" data-ui="left background" style="--ui-left:${(k+1)/n*100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`).join('')+`<span class="zcur" data-ui="left" style="--ui-left:${Z.i/n*100}%"></span>`;
  $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>goMove(+b.dataset.k));
  // Knöpfe
  const err=isErr(Z.k);
@@ -2731,7 +2884,7 @@ function zCard(){
  ev.textContent=Z.st=='view'&&GV.an[k+1]?fmtEval({cp:GV.an[k+1].cp===null?null:(GV.my=='w'?GV.an[k+1].cp:-GV.an[k+1].cp),mate:GV.an[k+1].mate===null?null:(GV.my=='w'?GV.an[k+1].mate:-GV.an[k+1].mate)}):'';
  if(Z.st=='try'){lb.textContent='Finde den besseren Zug';tx.textContent=(Z.msg||`In der Partie hast du ${de(GV.san[k])} gespielt. Welcher Zug ist besser?`);src.textContent=Z.tries?`${Z.tries} Versuch${Z.tries>1?'e':''}`:'';tx.className='ztext'+(Z.msgBad?' bad':'');return}
  tx.className='ztext';
- if(Z.st=='solved'||Z.st=='show'){const a=GV.an[k];if(Z.st=='solved'){lb.textContent='Gelöst';ic.textContent='✓';ic.style.background='#2f7d4f'}renderComment(tx,{label:isBook(k)?'Theorie':'',kurz:Z.msg||(isBook(k)?'So geht die Theorie:':'So geht es besser:'),besser:isBook(k)?theoryLine(k,4):sanNum(fen,pvSan(fen,a.pv,4)),warum:''});src.textContent='Stockfish';return}
+ if(Z.st=='solved'||Z.st=='show'){const a=GV.an[k];if(Z.st=='solved'){lb.textContent='Gelöst';ic.textContent='✓';ic.style.background='var(--art-success)'}renderComment(tx,{label:isBook(k)?'Theorie':'',kurz:Z.msg||(isBook(k)?'So geht die Theorie:':'So geht es besser:'),besser:isBook(k)?theoryLine(k,4):sanNum(fen,pvSan(fen,a.pv,4)),warum:''});src.textContent='Stockfish';return}
  if(!mine){tx.textContent=`${sanNum(fen,[GV.san[k]])}${GV.op&&GV.op.dev===k?' – dein Gegner verlässt hier die Hauptvariante '+GV.op.line.name+'.':''}${GV.cls[k]&&['blun','mist','mmate'].includes(GV.cls[k].k)?' – ein Fehler deines Gegners. Achte darauf, ihn zu bestrafen.':''}`;src.textContent='';return}
  const c=GV.cm[k],cc=c&&c.src=='claude'?{...c,label:isBook(k)?'Theorie':''}:autoComment(k);renderComment(tx,cc);
  if(c&&c.src=='claude'){src.textContent='Kommentar: Claude · geprüft mit Stockfish'}
@@ -2869,9 +3022,9 @@ function renderPuzzle(){
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
- const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" style="background:${P.state=='solved'?'#2f7d4f':'#c0392b'}">${P.state=='solved'?'✓':'✗'}</span>`;
+ const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" data-ui="background" style="--ui-background:${P.state=='solved'?ART.success:ART.error}">${P.state=='solved'?'✓':'✗'}</span>`;
  const mk={};if(P.hint)mk[P.hint]='hint';
- cgRender($('zboard'),{fen,flip:Z.flip,last:!done&&P.last?P.last:null,sel:P.sel,marks:mk,badges:bdg,onTap:pTap});const zb=$('zboard');$('zov').innerHTML='';
+ renderAnalysisBoard({fen,flip:Z.flip,last:!done&&P.last?P.last:null,sel:P.sel,marks:mk,badges:bdg,onTap:pTap});const zb=$('zboard');$('zov').innerHTML='';
  if(P.anim&&!REDUCED){const u=P.anim;P.anim=null;const size=zb.clientWidth/8,col=s=>{const f=s.charCodeAt(0)-97;return Z.flip?7-f:f},row=s=>{const r=+s[1]-1;return Z.flip?r:7-r};const sq=zb.querySelector(`.sq[data-s="${u.slice(2,4)}"]`),pc=sq&&sq.querySelector('.pc');
   if(pc){sq.style.overflow='visible';sq.style.zIndex=5;pc.style.transition='none';pc.style.transform=`translate(${(col(u.slice(0,2))-col(u.slice(2,4)))*size}px,${(row(u.slice(0,2))-row(u.slice(2,4)))*size}px)`;void pc.offsetWidth;pc.style.transition='transform .28s cubic-bezier(.25,.8,.25,1)';pc.style.transform='translate(0,0)'}}
  else P.anim=null;
@@ -2883,17 +3036,17 @@ function renderPuzzle(){
  const N=P.list.length;
  if(done){
   const ok=P.list.filter(k=>P.res[k]=='ok').length,retry=P.list.filter(k=>P.res[k]=='retry').length;
-  ic.textContent='🏁';ic.style.background='#2f7d4f';num.textContent='';lb.textContent='Runde geschafft';
+  ic.textContent='🏁';ic.style.background='var(--art-success)';num.textContent='';lb.textContent='Runde geschafft';
   renderCommentP(tx,{kurz:`${ok} von ${N} auf Anhieb gelöst${retry?`, ${retry} mit Hilfe`:''}.`,besser:'',warum:''});src.textContent='';
  }else{
   num.textContent=`${P.n+1}/${N}`;const me=pMe()=='w'?'Weiß':'Schwarz';
   if(P.state=='try'){
-   ic.textContent='?';ic.style.background='#3a7dd6';lb.textContent=`${me} am Zug`;
+   ic.textContent='?';ic.style.background='var(--art-info)';lb.textContent=`${me} am Zug`;
    const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
    renderCommentP(tx,{kurz:P.msg||(isBook(P.k)?`Finde den Theoriezug (${GV.op.line.name}).`:mate?`Finde das Matt in ${mate}.`:'Finde den besten Zug.'),bad:P.bad,besser:'',warum:`In deiner Partie hast du hier ${sanNum(GV.fens[P.k],[GV.san[P.k]])} gespielt – ${LABEL[kind(P.k)]}.`});
    src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
   }else{
-   const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?'#2f7d4f':'#c0392b';
+   const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
    lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
    const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
    renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
@@ -2901,8 +3054,8 @@ function renderPuzzle(){
   }
  }
  // Fortschritt
- const col={ok:'#2f7d4f',retry:'#d4a017',fail:'#c0392b'};
- $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" style="left:${N==1?50:(i/(N-1))*100}%;background:${col[P.res[k]]||'var(--mute)'};opacity:${P.res[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" style="left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
+ const col={ok:ART.success,retry:ART.gold,fail:ART.error};
+ $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" data-ui="left background opacity" style="--ui-left:${N==1?50:(i/(N-1))*100}%;--ui-background:${col[P.res[k]]||'var(--mute)'};--ui-opacity:${P.res[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" data-ui="left" style="--ui-left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
  $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>{if(!P.busy)startP(+b.dataset.n)});
  $('zprev').disabled=done||P.n==0||P.busy;$('znext').disabled=done||P.n>=N-1||P.busy;zNavLbl();
  // Knöpfe
@@ -3123,8 +3276,8 @@ function rowHTML(g){
  let res=g.result||'';if(me&&res){res=res=='1/2-1/2'?'Remis':((res=='1-0')==(me=='w')?'Sieg':(res=='*'?'offen':'Niederlage'))}
  const d=g.played_at?new Date(g.played_at*1000).toLocaleDateString('de-DE'):'';
  const s=g.summary;let badge='<span class="gl-na">noch nicht analysiert</span>';
- if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" style="background:${CL[k][1]}">${s[k]} ${sym}</span>`);
-  if(s.book)parts.push(`<span class="gl-b" style="background:#3a7dd6">Theorie Zug ${esc(String(s.book))}</span>`);
+ if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" data-ui="background" style="--ui-background:${CL[k][1]}">${s[k]} ${sym}</span>`);
+  if(s.book)parts.push(`<span class="gl-b" data-ui="info">Theorie Zug ${esc(String(s.book))}</span>`);
   badge=parts.length?parts.join(''):'<span class="gl-ok">fehlerfrei</span>'}
  const sel=GV.loaded&&GV.srvId==g.id,mode=sel&&typeof Z!='undefined'&&Z.open?(Z.mode=='puzzle'?' · Fehler-Puzzle':Z.mode=='analysis'?' · Fehleranalyse':''):'';
  return `<div class="gl-row${sel?' sel':''}" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx">${sel?`<span class="gl-cur">Ausgewählt${mode}</span>`:''}<div class="gl-t">${title}</div>
@@ -3408,6 +3561,11 @@ async function hjSync(){
  try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
   // Bei gleichem Spielstand dürfen spätere Analysefenster keine Wappen zurückstufen.
   if(h&&typeof h==='object'&&(h.rst||0)===(HJ.s.rst||0)){
+   if(h.trainDays||HJ.s.trainDays){
+    const days=trainingCounts(trainingDay(Date.now()),h.trainDays,HJ.s.trainDays)
+    h.trainDays=HJ.s.trainDays=days
+    ls.set('ot-hero',JSON.stringify(HJ.s))
+   }
    const levels={...HJ.s.learningCrests}
    for(const [key,n] of Object.entries(h.learningCrests||{})){
     if(Number.isInteger(n)&&n>=1&&n<=3)levels[key]=Math.max(n,levels[key]||0)
@@ -3433,30 +3591,30 @@ const hjToday=(o)=>{const d=new Date(Date.now()-(o||0)*HJ_DAY);return d.getFullY
 
 /* ---------- Die Geschichte ---------- */
 const HCH=[
- {"id":"dorf","act":"Akt I","act_en":"Act I","t":"Aufbruch","t_en":"Departure","ico":"🏡","boss":"lotte","g":["#e9c98f","#9c6b3f"],"steps":[
+ {"id":"dorf","act":"Akt I","act_en":"Act I","t":"Aufbruch","t_en":"Departure","ico":"🏡","boss":"lotte","g":[ART.amber74,ART.amber43],"steps":[
   {"k":"dorf1","t":"Die gewohnte Welt","t_en":"The ordinary world","m":"gustav","story":["In Bauernhain gehen die Uhren langsamer. Abends, wenn die Laternen angehen, klappern im Wirtshaus „Zum Schwarzen Springer“ die Figuren auf den Holztischen. Man spielt hier, wie man Suppe isst: schnell, laut und ohne viel nachzudenken.","Auch {n} sitzt fast jeden Abend hier. Und fast jeden Abend wartet Lotte am Fenstertisch – das schnellste Mädchen im Dorf, berühmt dafür, ihre Dame schon im dritten Zug auf Reisen zu schicken.","In der Ecke, wo das Licht nicht hinreicht, sitzt der blinde Gustav. Er spielt nie mehr. Er hört nur zu. Manche sagen, früher sei er der Beste weit und breit gewesen. Gefragt hat ihn nie jemand.","„Na, {n}? Eine Runde?“ Lotte stellt die Figuren auf, noch bevor du geantwortet hast. „Ich bin heute unschlagbar!“"],"story_en":["In Pawnhollow the clocks tick slower. In the evening, when the lanterns are lit, pieces clatter on the wooden tables of the “Black Knight” inn. People here play the way they eat soup: fast, loud and without much thought.","{n} sits here almost every evening. And almost every evening Lotte is waiting at the window table – the fastest girl in the village, famous for sending her queen on a trip by move three.","In the corner where the light does not reach sits blind Gustav. He never plays any more. He only listens. Some say he was once the best for miles around. Nobody ever asked him.","“Well, {n}? One game?” Lotte sets up the pieces before you have even answered. “I’m unbeatable today!”"],"task":{"type":"duel","bot":"lotte","need":"play","tc":"off","say":"Spiel einfach drauflos. Ich hör zu – das Ergebnis ist heute egal.","say_en":"Just play. I’m listening – the result doesn’t matter today."},"out":"Die Figuren fallen um, die Partie ist vorbei. Lotte zählt schon die nächste. Aber in der dunklen Ecke hat jemand den Kopf gehoben – als hätte er einen Zug gehört, den er lange nicht mehr gehört hat.","out_en":"The pieces topple, the game is over. Lotte is already setting up the next one. But in the dark corner someone has raised his head – as if he had heard a move he had not heard in a long time."},
   {"k":"dorf2","t":"Der Ruf","t_en":"The call","m":"gustav","story":["Als die meisten gegangen sind, klopft Gustav mit dem Stock zweimal auf den Boden. Das heißt: Komm her. Du setzt dich zu ihm. Seine runde dunkle Brille spiegelt die Kerze.","„Dein elfter Zug vorhin“, sagt er leise. „Der war kein Zufall. Du hast etwas gesehen, das hier sonst keiner sieht.“","Dann erzählt er, was er noch nie erzählt hat. Von Turmalin, dem Meister im schwarzen Turm hinter den Nebelbergen, den niemand besiegt. Und davon, dass er selbst einmal oben war. Vor vierzig Jahren. Und mit leeren Händen zurückkam.","Er legt dir etwas in die Hand: einen kleinen Holzbauern mit einer Kerbe am Kopf. „Den hatte ich damals in der Tasche. Bring ihn zu Ende, was ich nicht zu Ende gebracht habe.“","{n} lacht unsicher. Der Turm? Man hat ja nicht einmal Lotte sicher im Griff. Gustav lächelt nur. „Jeder Meister hat einmal verloren. Komm. Ich bring dich zu jemandem, der dir zeigt, wie man es seltener tut.“"],"story_en":["When most people have left, Gustav taps his cane twice on the floor. It means: come here. You sit down next to him. The candle flickers in his round dark glasses.","“Your eleventh move earlier,” he says quietly. “That was no accident. You saw something nobody else here sees.”","Then he tells you what he has never told anyone. About Turmalin, the master in the black tower beyond the Misty Mountains, whom nobody beats. And that he was up there himself. Forty years ago. And came back empty-handed.","He presses something into your hand: a small wooden pawn with a notch on its head. “I had this in my pocket back then. Finish what I didn’t.”","{n} laughs nervously. The tower? You can’t even beat Lotte reliably. Gustav just smiles. “Every master has lost. Come. I’ll take you to someone who will teach you to lose less often.”"],"task":{"type":"read","btn":"Ich mache mich auf den Weg","btn_en":"I’m on my way","say":"Ich hatte damals Angst, als es darauf ankam. Du wirst keine haben.","say_en":"I was afraid back then, when it mattered. You won't be."}},
   {"k":"dorf3","t":"Die Mentorin","t_en":"The mentor","m":"erna","story":["Gustav hakt sich bei dir unter. Er braucht keinen Weg – er zählt die Schritte. Zweiundvierzig bis zum Brunnen, links am Bäcker vorbei, dann das Kopfsteinpflaster hinauf bis zum letzten Haus, wo es nach Apfelkuchen riecht.","Er klopft dreimal. Die Tür geht auf, bevor er die Hand gesenkt hat. „Du bringst mir um diese Zeit Besuch, Bruder?“ Oma Erna mustert dich über ihre Brille hinweg. Dann sieht sie den Holzbauern in deiner Hand – und wird ganz still.","„Er hat ihn dir gegeben“, sagt sie. Kein Fragen. „Dann komm rein, Kind. Und setz dich.“ Gustav bleibt in der Tür stehen. „Sie ist strenger als ich“, sagt er zum Abschied. „Darum ist sie besser.“","Auf dem Küchentisch steht ein Brett mit abgegriffenen Holzfiguren. Erna tippt dreimal darauf: „Drei Regeln. Erstens: Hol deine Figuren raus, bevor du angreifst. Zweitens: Bring deinen König in Sicherheit. Drittens –“ sie hebt den Zeigefinger – „lass nie, niemals eine Figur hängen.“","„Das klingt einfach“, sagst du. „Ist es auch“, sagt Erna. „Darum vergessen es alle. Auch mein Bruder hat es einmal vergessen. Ganz oben im Turm.“"],"story_en":["Gustav takes your arm. He needs no path – he counts the steps. Forty-two to the well, left past the bakery, then up the cobbles to the last house, the one that smells of apple cake.","He knocks three times. The door opens before he has lowered his hand. “Bringing me a visitor at this hour, brother?” Grandma Erna studies you over her glasses. Then she sees the wooden pawn in your hand – and goes very quiet.","“He gave it to you,” she says. Not a question. “Then come in, child. Sit down.” Gustav stays in the doorway. “She’s stricter than me,” he says as he leaves. “That’s why she’s better.”","On the kitchen table stands a board with worn wooden pieces. Erna taps it three times: “Three rules. First: bring your pieces out before you attack. Second: get your king to safety. Third –” she raises a finger – “never, ever leave a piece hanging.”","“That sounds easy,” you say. “It is,” says Erna. “That’s why everyone forgets. Even my brother forgot once. At the very top of the tower.”"],"task":{"type":"count","m":"line","n":1,"rep":0,"mode":"learn","go":"open","goT":"Zur Italienischen Partie","goT_en":"To the Italian Game","say":"Schau dir die Italienische Partie einmal an, mein Schatz – Zug für Zug, ich erkläre dir alles. Auswendig lernen musst du nichts. Merk dir nur drei Regeln: Mitte besetzen, Figuren raus, König in Sicherheit.","say_en":"Have a look at the Italian Game once, dear – move by move, I’ll explain everything. You don’t have to memorise anything. Just remember three rules: take the centre, develop, king to safety."},"out":"Erna nickt zufrieden und schiebt dir ein Stück Kuchen hin. „Morgen gehst du ins Wirtshaus und spielst gegen Lotte. Nicht, um zu gewinnen. Um zu sehen, ob die Regeln halten.“","out_en":"Erna nods, satisfied, and pushes a piece of cake towards you. “Tomorrow you go to the inn and play Lotte. Not to win. To see whether the rules hold.”"},
   {"k":"dorf4","t":"Die Schwelle","t_en":"The threshold","m":"erna","story":["Als du ins Wirtshaus kommst, wird es still. Es hat sich herumgesprochen: {n} war bei Gustav. Und bei Erna. Und trägt seitdem etwas in der Tasche, das niemand sehen darf.","Lotte sitzt am Fenstertisch, die Arme verschränkt. „Du willst also zum Turm.“ Sie stellt die Figuren auf, diesmal langsam. „Dann musst du erst an mir vorbei. Ich lass dich nicht gehen, nur weil der Alte dich mag.“","Das halbe Dorf drängt sich um den Tisch. Gustav sitzt in seiner Ecke und hat die Augen geschlossen, als würde er schlafen. Er schläft nicht.","Erste Regel, denkst du. Figuren raus."],"story_en":["When you walk into the inn, it goes quiet. Word has spread: {n} was at Gustav’s. And at Erna’s. And has carried something in a pocket ever since that nobody may see.","Lotte sits at the window table, arms folded. “So you want to go to the tower.” She sets up the pieces, slowly this time. “Then you have to get past me first. I won’t let you go just because the old man likes you.”","Half the village crowds around the table. Gustav sits in his corner with his eyes closed as if asleep. He is not asleep.","First rule, you think. Pieces out."],"task":{"type":"duel","bot":"lotte","need":"play","tc":"off","say":"Spiel die Partie zu Ende, Kind. Das Dorftor öffnet sich bei jedem Ergebnis.","say_en":"Finish the game, dear. The village gate opens whatever the result."},"reward":"Wanderer","reward_en":"Wanderer","outOther":"Lotte räumt die Figuren ein. „Versprich mir eine Revanche, wenn du zurück bist!“ Gemeinsam geht ihr zum offenen Dorftor.","outOther_en":"Lotte puts the pieces away. “Promise me a rematch when you get back!” Together you walk to the open village gate.","out":"Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand. „Okay. Du darfst gehen. Aber du schreibst mir, wie der Turm von innen aussieht.“ Am nächsten Morgen bringt dich Erna bis zum Waldrand. Dort bleibt sie stehen. „Ab hier gehst du allein, Kind.“","out_en":"Lotte stares at the board. Then she grins and holds out her hand. “Okay. You can go. But you write and tell me what the tower looks like inside.” Next morning Erna walks you to the edge of the forest. There she stops. “From here you go alone, child.”"}]},
- {"id":"bruecke","act":"Akt II","act_en":"Act II","t":"Die Gambit-Brücke","t_en":"The Gambit Bridge","ico":"🌉","boss":"ben","g":["#b9a27a","#5a3e2b"],"steps":[
+ {"id":"bruecke","act":"Akt II","act_en":"Act II","t":"Die Gambit-Brücke","t_en":"The Gambit Bridge","ico":"🌉","boss":"ben","g":[ART.amber60,ART.amber26],"steps":[
   {"k":"bru1","t":"Der Wächter der Brücke","t_en":"The keeper of the bridge","m":"erna","story":["Der Wald ist dichter, als er vom Dorf aus aussah. Nach einem halben Tag endet der Weg abrupt an einer Schlucht. Eine alte Holzbrücke schwankt im Wind. Davor steht ein Junge mit struppigen blonden Haaren, roter Weste und einem Holzschwert über der Schulter.","„Halt!“, ruft er. „Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.“ Er grinst. „Bisher hat das keiner.“","Du greifst in die Tasche. Neben Gustavs Bauern knistert ein Zettel, den Erna dir heimlich eingesteckt hat: „Wer stürmisch angreift, lässt hinten die Tür offen. Erst verteidigen, Kind. Dann zurückschlagen.“","Ben hat dich beobachtet. „Was hast du da? Einen Glücksbringer?“ Du steckst den Bauern schnell weg. „Nur einen Bauern.“ – „Bauern“, sagt Ben verächtlich, „opfere ich zum Frühstück.“"],"story_en":["The forest is thicker than it looked from the village. After half a day the path ends abruptly at a gorge. An old wooden bridge sways in the wind. In front of it stands a boy with tousled blond hair, a red waistcoat and a wooden sword over his shoulder.","“Halt!” he shouts. “I’m Ben, and this is my bridge. Whoever wants to cross must survive my attack.” He grins. “So far nobody has.”","You reach into your pocket. Next to Gustav’s pawn rustles a note that Erna slipped in secretly: “Whoever attacks wildly leaves the back door open. Defend first, child. Then strike back.”","Ben has been watching you. “What’s that? A lucky charm?” You quickly put the pawn away. “Just a pawn.” – “Pawns,” Ben says scornfully, “I sacrifice for breakfast.”"],"task":{"type":"count","m":"tac","n":2,"th":["defensiveMove","hangingPiece"],"go":"taktik","goT":"Zwei Rätsel lösen","goT_en":"Solve two puzzles","say":"Zwei Rätsel, mein Schatz. Ben droht gern – und er verschenkt gern. Wer beides sieht, fällt nicht von der Brücke.","say_en":"Two puzzles, dear. Ben loves threats – and he loves giving things away. See both and you won’t fall off the bridge."},"out":"Ben wirbelt sein Holzschwert herum. „Du hast geübt? Gut. Dann wird’s wenigstens spannend.“","out_en":"Ben twirls his wooden sword. “You’ve been practising? Good. At least it’ll be exciting.”"},
   {"k":"bru2","t":"Sturm auf die Brücke","t_en":"Storming the bridge","m":"erna","story":["Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss. „Ich opfere, was ich will“, sagt er. „Bauern, Springer, egal. Hauptsache, dein König wackelt.“","Die Brücke schaukelt bei jedem seiner Züge ein wenig mehr. Du spürst den Holzbauern durch den Stoff an deinem Bein. Erste Regel: Figuren raus. Zweite Regel: König in Sicherheit."],"story_en":["Ben sets a board down in the middle of the planks. The river roars below you. “I sacrifice whatever I like,” he says. “Pawns, knights, whatever. As long as your king wobbles.”","The bridge sways a little more with each of his moves. You feel the wooden pawn through the cloth against your leg. First rule: pieces out. Second rule: king to safety."],"task":{"type":"duel","bot":"ben","need":"win","tc":"off","req":{"safe":4},"say":"Nimm seine Geschenke an, wenn sie nichts kosten – und dann mach die Tür zu.","say_en":"Accept his gifts if they cost nothing – and then shut the door."},"reward":"Brückengänger","reward_en":"Bridge Crosser","out":"Ben sitzt auf den Planken und lacht. „Du hast meinen Angriff einfach ausgehalten! Respekt.“ Er pfeift durch die Finger, und von der anderen Seite der Schlucht antwortet ein Pfiff. „Das war Theo, unten im Tal. Er trainiert alle, die zu Miras Festung wollen. Sag ihm, Ben schickt dich – dann musst du nicht erst beweisen, dass du was kannst.“","out_en":"Ben sits on the planks and laughs. “You just withstood my attack! Respect.” He whistles through his fingers, and a whistle answers from the other side of the gorge. “That was Theo, down in the valley. He trains everyone who wants to reach Mira’s fortress. Tell him Ben sent you – then you won’t have to prove yourself first.”"}]},
- {"id":"festung","act":"Akt II","act_en":"Act II","t":"Die geduldige Festung","t_en":"The patient fortress","ico":"🛡️","boss":"mira","g":["#9aa3a8","#3c4448"],"steps":[
+ {"id":"festung","act":"Akt II","act_en":"Act II","t":"Die geduldige Festung","t_en":"The patient fortress","ico":"🛡️","boss":"mira","g":[ART.grey63,ART.grey26],"steps":[
   {"k":"fes1","t":"Der Coach im Tal","t_en":"The coach in the valley","m":"theo","story":["Der Pfad hinter der Brücke führt steil hinab ins Tal, wo der Nebel liegt wie Milch in einer Schüssel. Am Ende des Pfads, vor einer grauen Steinfestung, sitzt ein Mann im senfgelben Pullover auf einem Klappstuhl, den Bleistift hinterm Ohr, ein Notizbuch auf den Knien.","„Du bist der von der Brücke“, sagt er, ohne aufzusehen. „Ben pfeift nur, wenn jemand durchgekommen ist. Ich bin Theo.“ Er blättert eine Seite um. „Mira tauscht alles ab, bis kaum noch etwas auf dem Brett steht. Dann wartet sie. Und irgendwann machst du einen Fehler, weil dir langweilig ist.“","Er zeigt auf zwei Bretter, auf denen fast nichts steht: zwei Könige, ein paar Bauern. „Hier wird entschieden, wer gewinnt. Nicht oben im Getümmel.“","Du denkst an Ernas Worte, an Gustavs Turm. Theo bemerkt den Blick. „Du willst ganz nach oben, was? Dann lern zuerst, unten nicht auszurutschen.“"],"story_en":["The path beyond the bridge leads steeply down into the valley, where the mist lies like milk in a bowl. At its end, in front of a grey stone fortress, a man in a mustard-yellow jumper sits on a folding chair, pencil behind his ear, notebook on his knees.","“You’re the one from the bridge,” he says without looking up. “Ben only whistles when someone gets through. I’m Theo.” He turns a page. “Mira trades everything off until hardly anything is left on the board. Then she waits. And sooner or later you blunder because you’re bored.”","He points at two boards with almost nothing on them: two kings, a few pawns. “This is where games are decided. Not up there in the scramble.”","You think of Erna’s words, of Gustav’s tower. Theo notices your look. “You want to go all the way up, eh? Then first learn not to slip down here.”"],"task":{"type":"count","m":"end","n":1,"eg":"kpk","go":"endspiel","goT":"Zum Bauernendspiel","goT_en":"To the pawn endgame","say":"Ein Endspiel: Bring den Bauern durch. Mira tauscht alles ab – am Ende entscheidet genau so eine Stellung. Dann klopfen wir an.","say_en":"One endgame: get the pawn through. Mira trades everything – in the end exactly this kind of position decides. Then we knock."},"out":"Theo klappt sein Notizbuch zu. „Gut. Und denk dran: Langeweile ist ihre stärkste Figur.“","out_en":"Theo snaps his notebook shut. “Good. And remember: boredom is her strongest piece.”"},
   {"k":"fes2","t":"Vor dem Tor","t_en":"At the gate","m":"theo","story":["Das Tor öffnet sich knarrend. Mira steht dahinter, ein großer runder Holzschild an ihrem Arm, der braune Zopf über der Schulter. „Ich habe keine Eile“, sagt sie ruhig. „Du?“","Ihr spielt im Innenhof. Sie tauscht Springer gegen Springer, Läufer gegen Läufer. Der Nebel kriecht über die Mauern. Theo sitzt am Rand und schreibt nicht mit. Das ist das erste Mal."],"story_en":["The gate creaks open. Mira stands behind it, a large round wooden shield on her arm, her brown braid over her shoulder. “I’m in no hurry,” she says calmly. “Are you?”","You play in the courtyard. She trades knight for knight, bishop for bishop. The mist creeps over the walls. Theo sits at the edge and is not taking notes. That is a first."],"task":{"type":"duel","bot":"mira","need":"win","tc":"off","req":{"end":4},"say":"Nicht nervös werden. Jeder Tausch ist eine Frage: Wer steht danach besser?","say_en":"Don’t get nervous. Every trade is a question: who stands better afterwards?"},"reward":"Festungsknacker","reward_en":"Fortress Breaker","out":"Mira senkt ihren Schild. „Du warst geduldiger als ich. Das passiert selten.“ Sie zeigt auf die Berge. „Am Donnerpass wartet Kai. Und Kai ist alles, nur nicht geduldig.“ Theo steht auf und klappt den Stuhl zusammen. „Ich komm mit. Den Pass geht man nicht allein.“","out_en":"Mira lowers her shield. “You were more patient than me. That rarely happens.” She points to the mountains. “Kai waits at Thunder Pass. And Kai is anything but patient.” Theo gets up and folds his chair. “I’m coming with you. Nobody crosses the pass alone.”"}]},
- {"id":"gewitter","act":"Akt II","act_en":"Act II","t":"Das Gewitter","t_en":"The storm","ico":"⚡","boss":"kai","g":["#7d8fb3","#2c3550"],"steps":[
+ {"id":"gewitter","act":"Akt II","act_en":"Act II","t":"Das Gewitter","t_en":"The storm","ico":"⚡","boss":"kai","g":[ART.sky60,ART.blue24],"steps":[
   {"k":"gew1","t":"Die Hütte am Pass","t_en":"The hut on the pass","m":"theo","story":["Drei Tage wandert ihr bergauf, Theo voraus, du hinterher. Abends am Feuer erzählt er von Schülern, die es weit geschafft haben – und von einem, den er nie vergessen hat: einem jungen Mann aus einem Dorf namens Bauernhain, der vor vierzig Jahren hier oben übernachtet hat. Du sagst nichts. Der Holzbauer in deiner Tasche wird plötzlich schwer.","Am Donnerpass steht eine Holzhütte, über der Tür ein verwittertes Schild: „Schachverein Gipfelsturm“. Drinnen riecht es nach Kaffee und Kreide. Theo hängt eine Tafel voller Pfeile und Diagramme an die Wand.","„Kai“, sagt er, „ist der Blitz vom Donnerpass. Er gewinnt nicht durch Geduld. Er gewinnt in einem einzigen Moment – mit einer Gabel, einer Fesselung, einem Schlag, den du nicht kommen siehst.“","Er dreht die Tafel um. „Wir trainieren genau diesen Moment. Bis du ihn siehst, bevor er kommt.“"],"story_en":["For three days you climb, Theo ahead, you behind. In the evenings by the fire he tells of pupils who went far – and of one he never forgot: a young man from a village called Pawnhollow who spent a night up here forty years ago. You say nothing. The wooden pawn in your pocket suddenly feels heavy.","At Thunder Pass stands a wooden hut with a weathered sign above the door: “Summit Storm Chess Club”. Inside it smells of coffee and chalk. Theo hangs a board full of arrows and diagrams on the wall.","“Kai,” he says, “is the lightning of Thunder Pass. He doesn’t win by patience. He wins in a single moment – with a fork, a pin, a blow you don’t see coming.”","He turns the board round. “We train exactly that moment. Until you see it before it comes.”"],"task":{"type":"count","m":"tac","n":2,"th":["fork","pin"],"go":"taktik","goT":"Zwei Rätsel lösen","goT_en":"Solve two puzzles","say":"Zwei schnelle Rätsel. Kai lebt von Gabeln und Fesselungen – finde sie vor ihm. Nicht raten: erst Schachs, Schläge, Drohungen.","say_en":"Two quick puzzles. Kai lives on forks and pins – find them before he does. Don’t guess: checks, captures, threats first."},"out":"Theo klappt sein Notizbuch zu. „Gut. Morgen zieht ein Gewitter auf. Kai liebt Gewitter.“","out_en":"Theo snaps his notebook shut. “Good. A storm is coming tomorrow. Kai loves storms.”"},
   {"k":"gew2","t":"Der Blitz vom Donnerpass","t_en":"The lightning of Thunder Pass","m":"theo","story":["Der Himmel ist schwarz, als du die Passhöhe erreichst. Auf einem flachen Felsen steht ein Brett, daneben eine Schachuhr. Kai lehnt dagegen, den sturmgrauen Umhang um die Schultern.","„Du bist also der aus dem Dorf.“ Ein Blitz zuckt über den Grat. „Zehn Minuten. Wer zuerst blinzelt, verliert.“","Der Donner rollt. Kai drückt die Uhr."],"story_en":["The sky is black when you reach the top of the pass. On a flat rock stands a board, next to it a chess clock. Kai leans against it, his storm-grey cloak around his shoulders.","“So you’re the one from the village.” Lightning flickers across the ridge. “Ten minutes. Whoever blinks first loses.”","Thunder rolls. Kai presses the clock."],"task":{"type":"duel","bot":"kai","need":"win","tc":"10+5","req":{"tac":5},"say":"Prüf bei jedem seiner Züge: Was droht er? Erst dann ziehst du.","say_en":"With each of his moves, check: what is he threatening? Only then do you move."},"reward":"Herausforderer","reward_en":"Challenger","out":"Als der Regen nachlässt, kippt Kai seinen König um. „Ich hab dich unterschätzt“, murmelt er. Dann zeigt er nach Westen. „Der Weg zum Turm führt unter dem Berg hindurch.“ Theo bleibt an der Hütte stehen. „Weiter gehe ich nicht. Da unten brauchst du jemanden, der genauer hinsieht als ich. Frag in der alten Bibliothek nach Fridolin. Und erschrick nicht – er ist so freundlich, wie er aussieht.“","out_en":"When the rain eases, Kai tips over his king. “I underestimated you,” he mutters. Then he points west. “The way to the tower runs under the mountain.” Theo stops at the hut. “I won’t go further. Down there you need someone who looks more closely than I do. Ask for Fridolin in the old library. And don’t be startled – he’s exactly as friendly as he looks.”"}]},
- {"id":"hoehle","act":"Akt II","act_en":"Act II","t":"Die tiefste Höhle","t_en":"The deepest cave","ico":"🕯️","boss":"schatten","g":["#5b5470","#1b1824"],"steps":[
+ {"id":"hoehle","act":"Akt II","act_en":"Act II","t":"Die tiefste Höhle","t_en":"The deepest cave","ico":"🕯️","boss":"schatten","g":[ART.blue38,ART.blue12],"steps":[
   {"k":"hoe1","t":"Der Prüfer","t_en":"The examiner","m":"fridolin","story":["Am Fuß der Nebelberge steht eine alte Bibliothek, halb in den Fels gebaut. Zwischen den Regalen wartet ein hagerer Herr mit Monokel und dunkelgrüner Weste: der spitzfindige Fridolin.","„Theo schickt Sie“, sagt er, ohne aufzusehen. „Er schickt mir alle, die er mag und nicht mehr weiterbringt. Sie haben Kai geschlagen. Und dennoch verlieren Sie Partien. Nicht wegen Ihrer Gegner, sondern wegen jemandem, den Sie sehr gut kennen.“","Er nimmt eine Laterne und führt dich durch eine Tür hinter dem letzten Regal. Eine Treppe, dann eine Höhle. An den Wänden schimmern Bretter – und auf jedem steht eine Stellung aus deinen eigenen Partien. Jede einzelne ein Fehler.","„Ihre Fehler“, sagt Fridolin. „Bitte sehr. Korrigieren Sie sie. Wer zum Turm will, muss zuerst an sich selbst vorbei.“"],"story_en":["At the foot of the Misty Mountains stands an old library, half built into the rock. Among the shelves waits a gaunt gentleman with a monocle and a dark green waistcoat: sharp-witted Fridolin.","“Theo sent you,” he says without looking up. “He sends me everyone he likes and can’t take any further. You beat Kai. And yet you lose games. Not because of your opponents, but because of someone you know very well.”","He takes a lantern and leads you through a door behind the last shelf. A staircase, then a cave. Boards shimmer on the walls – and on each one is a position from your own games. Every single one a mistake.","“Your mistakes,” says Fridolin. “There you are. Correct them. Whoever wants to reach the tower must first get past themselves.”"],"task":{"type":"count","m":"own","n":2,"go":"mist","goT":"Zwei eigene Fehler","goT_en":"Two of your mistakes","say":"Zwei Stellungen aus Ihren eigenen Partien – genau die, auf die Ihr Schatten wartet. Finden Sie den Zug, den Sie damals übersehen haben.","say_en":"Two positions from your own games – exactly the ones your shadow is waiting for. Find the move you missed back then.","hint":"Dafür braucht die App deine eigenen Partien: unter „Üben → Deine Partien“ importieren und analysieren.","hint_en":"This needs your own games: import and analyse them under “Practice → My games”."},"out":"Die Bretter an den Wänden werden dunkel, eins nach dem anderen. Nur im hintersten Winkel der Höhle bewegt sich noch etwas.","out_en":"The boards on the walls go dark, one after another. Only in the farthest corner of the cave does something still move."},
   {"k":"hoe2","t":"Der Schatten","t_en":"The shadow","m":"fridolin","story":["Aus dem Dunkel tritt eine Gestalt. Sie hat deine Größe, deinen Umhang, deinen Gang – nur ihr Gesicht ist aus Rauch, und die Augen leuchten weiß.","„Dein Schatten“, sagt Fridolin leise. „Er spielt wie Sie an Ihrem schlechtesten Tag. Er kennt jede Figur, die Sie je haben hängen lassen.“","Der Schatten setzt sich ans Brett. Er sagt nichts. Er wartet nur auf deinen Fehler."],"story_en":["A figure steps out of the dark. It has your height, your cloak, your walk – only its face is made of smoke, and its eyes glow white.","“Your shadow,” Fridolin says quietly. “It plays like you on your worst day. It knows every piece you have ever left hanging.”","The shadow sits down at the board. It says nothing. It just waits for your mistake."],"task":{"type":"duel","bot":"schatten","need":"win","tc":"10+5","say":"Er wartet auf Ihre alten Fehler. Machen Sie keinen davon. Das ist alles.","say_en":"It is waiting for your old mistakes. Make none of them. That is all."},"reward":"Höhlenbezwinger","reward_en":"Cave Conqueror","out":"Der Schatten zerfällt zu Rauch, und durch einen Spalt in der Decke fällt Mondlicht. Fridolin putzt sein Monokel. „Nun. Das war – akzeptabel.“ Aus seinem Mund ist das ein Orden. Dann, nach einer Pause: „Ich begleite Sie noch ein Stück. Ich möchte sehen, wie das ausgeht.“","out_en":"The shadow crumbles into smoke, and moonlight falls through a crack in the ceiling. Fridolin polishes his monocle. “Well. That was – acceptable.” From him, that is a medal. Then, after a pause: “I shall accompany you a little further. I should like to see how this ends.”"}]},
- {"id":"weg","act":"Akt II","act_en":"Act II","t":"Der lange Weg","t_en":"The long road","ico":"🧭","boss":"vera","g":["#c8b27a","#5f6b3a"],"steps":[
+ {"id":"weg","act":"Akt II","act_en":"Act II","t":"Der lange Weg","t_en":"The long road","ico":"🧭","boss":"vera","g":[ART.amber63b,ART.gold32],"steps":[
   {"k":"weg1","t":"Die Wanderin","t_en":"The wanderer","m":"fridolin","story":["Hinter der Höhle beginnt eine endlose Allee aus Pappeln. Ganz am Ende, winzig klein, siehst du zum ersten Mal den Turm. Er ist schwärzer, als Gustav ihn beschrieben hat.","Auf einem Meilenstein sitzt eine junge Frau mit dunklem Bob und olivgrüner Wanderjacke, eine Karte auf den Knien, einen Kompass an einer Kette. „Ich bin Vera“, sagt sie. „Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt.“","Fridolin räuspert sich. „Vera gewinnt nicht mit einem Schlag, sondern mit hundert kleinen Schritten. Kennen Sie Ihre Eröffnungen wirklich? Oder nur ungefähr?“"],"story_en":["Beyond the cave begins an endless avenue of poplars. At its very end, tiny, you see the tower for the first time. It is blacker than Gustav described.","On a milestone sits a young woman with a dark bob and an olive hiking jacket, a map on her knees, a compass on a chain. “I’m Vera,” she says. “I walk the road to the tower every day. I have never run.”","Fridolin clears his throat. “Vera does not win with one blow but with a hundred small steps. Do you really know your openings? Or only roughly?”"],"task":{"type":"count","m":"line","n":1,"rep":3,"go":"open","goT":"Zum Damengambit","goT_en":"To the Queen’s Gambit","say":"Vera eröffnet mit dem Damengambit. Spielen Sie die Abwehr einmal ganz durch – ungefähr genügt hier nicht.","say_en":"Vera opens with the Queen’s Gambit. Play the defence through once – roughly is not enough here."},"out":"Vera faltet ihre Karte zusammen. „Gut vorbereitet. Dann lass uns ein Stück gemeinsam gehen.“","out_en":"Vera folds her map. “Well prepared. Then let’s walk a little way together.”"},
   {"k":"weg2","t":"Hundert kleine Schritte","t_en":"A hundred small steps","m":"fridolin","story":["Unter der letzten Pappel stellt Vera ein Brett auf einen Baumstumpf. Die Abendsonne wirft lange Schatten. „Ich spiele nicht auf Fallen“, sagt sie. „Ich spiele auf gute Felder. Am Ende hast du einfach keine mehr.“","Neben euch tickt ihre Uhr. Hinter ihr, so nah wie nie, ragt der schwarze Turm in den Himmel."],"story_en":["Under the last poplar Vera sets a board on a tree stump. The evening sun casts long shadows. “I don’t play for traps,” she says. “I play for good squares. In the end you simply have none left.”","Her clock ticks beside you. Behind her, closer than ever, the black tower rises into the sky."],"task":{"type":"duel","bot":"vera","need":"win","tc":"10+5","req":{"open":5,"mid":5},"say":"Machen Sie einen Plan. Und dann noch einen. Wer keinen Plan hat, gehört Vera.","say_en":"Make a plan. And then another. Whoever has no plan belongs to Vera."},"reward":"Wegfinder","reward_en":"Pathfinder","out":"Vera lächelt und legt dir ihren Kompass in die Hand. „Du brauchst ihn nicht mehr – aber nimm ihn trotzdem.“ Fridolin verabschiedet sich mit einer knappen Verbeugung. „Ab hier zählt nur noch, was Sie gelernt haben.“ Am Tor des Turms wartet jemand in einem dunkelblauen Mantel – mit einem Brief in der Hand.","out_en":"Vera smiles and places her compass in your hand. “You don’t need it any more – but take it anyway.” Fridolin takes his leave with a curt bow. “From here on, only what you have learned counts.” At the gate of the tower someone in a dark blue coat is waiting – with a letter in her hand."}]},
- {"id":"turm","act":"Akt III","act_en":"Act III","t":"Der Turm","t_en":"The tower","ico":"🏰","boss":"turm","g":["#3a4a6b","#0d1220"],"steps":[
+ {"id":"turm","act":"Akt III","act_en":"Act III","t":"Der Turm","t_en":"The tower","ico":"🏰","boss":"turm","g":[ART.sky32,ART.sky9],"steps":[
   {"k":"turm1","t":"Die eiserne Irina","t_en":"Iron Irina","m":"irina","story":["Der Turm ist höher, als Gustav erzählt hat. Schwarzer Stein, kein Fenster auf den ersten hundert Metern. Vor dem Tor steht eine Frau im dunkelblauen Mantel, silberne Brosche am Kragen.","„Irina“, sagt sie. Sie hält dir den Brief hin. Die Schrift ist krakelig, wie von jemandem, der nicht sieht, was er schreibt. „Von Gustav“, sagt Irina. „Er kam vor einer Woche an. Er schreibt, ein Kind aus Bauernhain trägt seinen Bauern. Und dass ich es diesmal besser machen soll als damals bei ihm.“","Du starrst sie an. Irina verzieht keine Miene. „Ich war seine Trainerin. Er war gut. Er hat im Endspiel gegen Turmalin einen einzigen Bauern hängen lassen – und ist nie wieder hier heraufgekommen.“","„Turmalin verliert nicht im Mittelspiel. Er verliert, wenn überhaupt, im Endspiel. Also lernst du Endspiele.“ Sie dreht sich um und geht die Treppe hinauf. Auf jedem Absatz steht ein Brett mit nur wenigen Figuren."],"story_en":["The tower is taller than Gustav said. Black stone, no window for the first hundred metres. At the gate stands a woman in a dark blue coat, a silver brooch at her collar.","“Irina,” she says. She holds out the letter. The handwriting is scrawly, like someone who cannot see what they write. “From Gustav,” says Irina. “It arrived a week ago. He writes that a child from Pawnhollow carries his pawn. And that this time I should do better than I did with him.”","You stare at her. Irina doesn’t move a muscle. “I was his coach. He was good. In the endgame against Turmalin he left a single pawn hanging – and never came up here again.”","“Turmalin does not lose in the middlegame. He loses, if ever, in the endgame. So you learn endgames.” She turns and climbs the stairs. On every landing stands a board with only a few pieces."],"task":{"type":"count","m":"end","n":1,"eg":"lucena","go":"endspiel","goT":"Zur Lucena-Stellung","goT_en":"To the Lucena position","say":"Lucena. Einmal. Sauber. Wer die Brücke nicht bauen kann, kommt nicht nach oben.","say_en":"Lucena. Once. Clean. Whoever cannot build the bridge will not reach the top."},"out":"Irina sieht auf das letzte Brett. Für einen Moment glaubst du, sie lächelt. „Morgen“, sagt sie. „Schlaf. Und nimm den Bauern mit nach oben.“","out_en":"Irina looks at the last board. For a moment you think she smiles. “Tomorrow,” she says. “Sleep. And take the pawn with you upstairs.”"},
   {"k":"turm2","t":"Die entscheidende Prüfung","t_en":"The final trial","m":"irina","story":["Ganz oben im Turm ist es still. Ein einziger Raum, ein einziges Brett, und dahinter eine Gestalt in nachtblauer Kapuzenrobe. Am Finger ein Ring mit dunkelrotem Stein.","Du stellst Gustavs Holzbauern neben das Brett. Turmalin sieht ihn lange an. „Die Kerbe“, sagt er leise. „Die hat er sich damals mit dem Fingernagel gemacht, während er nachgedacht hat. Vierzig Jahre.“","„Du bist weit gekommen, {n}“, sagt Turmalin. Seine Stimme ist ruhig, fast freundlich. „Von Bauernhain bis hierher. Das haben nicht viele geschafft.“ Irina stellt die Uhr auf den Tisch. Fünfzehn Minuten.","Alles um dich herum wird dunkel und still – nur das Brett bleibt. „Du musst nicht gewinnen“, sagt Turmalin. „Du musst nur alles zeigen, was du gelernt hast. Und keinen Bauern hängen lassen.“"],"story_en":["At the very top of the tower it is silent. A single room, a single board, and behind it a figure in a midnight-blue hooded robe. On one finger, a ring with a dark red stone.","You place Gustav’s wooden pawn beside the board. Turmalin looks at it for a long time. “The notch,” he says quietly. “He made it with his thumbnail back then, while he was thinking. Forty years.”","“You have come a long way, {n},” says Turmalin. His voice is calm, almost kind. “From Pawnhollow to here. Not many have made it.” Irina sets the clock on the table. Fifteen minutes.","Everything around you grows dark and still – only the board remains. “You don’t have to win,” says Turmalin. “You only have to show everything you have learned. And leave no pawn hanging.”"],"task":{"type":"duel","bot":"turm","need":"face","tc":"15+10","req":{"open":6,"mid":6,"end":6,"tac":6,"safe":6},"say":"Spiel. Jeder Zug zählt.","say_en":"Play. Every move counts."},"reward":"Meister","reward_en":"Master","out":"Turmalin legt den König sanft aufs Brett. Lange sagt niemand etwas. Dann nimmt er Gustavs Bauern, dreht ihn zwischen den Fingern und gibt ihn dir zurück. „Bring ihn heim. Sag ihm, es ist zu Ende gespielt.“ Den Ring legt er daneben. „Der Turm gehört jetzt auch dir.“","out_en":"Turmalin gently lays his king on the board. For a long time nobody speaks. Then he picks up Gustav’s pawn, turns it between his fingers and hands it back to you. “Take it home. Tell him it has been played to the end.” He lays the ring beside it. “The tower belongs to you now, too.”","outLose":"Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich – vor dir und vor dem kleinen Holzbauern. „Du hast keinen hängen lassen, den man nicht verteidigen konnte. Komm wieder, wann immer du willst – die Tür bleibt offen.“ Irina legt dir die Hand auf die Schulter. „Gut gespielt“, sagt sie. Es ist das erste Mal.","outLose_en":"Turmalin delivers mate, calm as ever. But he rises and bows – to you and to the little wooden pawn. “You left nothing hanging that could have been defended. Come back whenever you like – the door stays open.” Irina puts her hand on your shoulder. “Well played,” she says. It is the first time."}]},
- {"id":"heim","act":"Akt III","act_en":"Act III","t":"Heimkehr","t_en":"Homecoming","ico":"🌅","boss":null,"g":["#f0b87a","#a35a3a"],"steps":[
+ {"id":"heim","act":"Akt III","act_en":"Act III","t":"Heimkehr","t_en":"Homecoming","ico":"🌅","boss":null,"g":[ART.amber71,ART.amber43b],"steps":[
   {"k":"heim1","t":"Die Rückkehr","t_en":"The return","m":"gustav","story":["Als du über den letzten Hügel kommst, läuten in Bauernhain die Glocken. Lotte rennt dir entgegen und fragt schon von Weitem, wie der Turm von innen aussieht. Erna wischt sich die Hände an der Schürze ab.","Gustav steht vor dem Wirtshaus, als hätte er die ganze Zeit dort gewartet. „Ich hab dich schon am Schritt erkannt“, sagt er. „Du gehst jetzt anders.“","Du legst ihm den Holzbauern in die Hand. Seine Finger finden die Kerbe sofort. Er sagt nichts. Aber am Abend, zum ersten Mal seit vierzig Jahren, setzt sich Gustav an einen der Holztische und sagt: „Wer spielt gegen mich?“","Und neben dir sitzen die Kinder des Dorfes und fragen, wie man eine Gabel sieht, bevor sie kommt. Jetzt bist du der Mentor. Fordere andere aus deiner Cloud heraus – und gib weiter, was du gelernt hast."],"story_en":["As you crest the last hill, the bells ring in Pawnhollow. Lotte runs to meet you, already shouting from afar to ask what the tower looks like inside. Erna wipes her hands on her apron.","Gustav stands in front of the inn as if he had been waiting there all along. “I knew you by your step,” he says. “You walk differently now.”","You place the wooden pawn in his hand. His fingers find the notch at once. He says nothing. But that evening, for the first time in forty years, Gustav sits down at one of the wooden tables and says: “Who’ll play me?”","And beside you sit the village children, asking how to see a fork before it comes. Now you are the mentor. Challenge others in your cloud – and pass on what you have learned."],"task":{"type":"read","btn":"Jemanden herausfordern","btn_en":"Challenge someone","go":"friends","say":"Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.","say_en":"Every master was once a student. And every good master has a student."},"out":"Die Reise ist zu Ende – vorerst. Man erzählt sich, dass die alten Gegner geübt haben und stärker geworden sind. Und dass Gustav seitdem jeden Abend spielt. Sie alle warten auf eine zweite Reise …","out_en":"The journey is over – for now. People say your old opponents have practised and grown stronger. And that Gustav has played every evening since. They are all waiting for a second journey …"}]}
 ];
 const HSTEPS=HCH.flatMap(c=>c.steps.map(s=>Object.assign(s,{ch:c.id})));
@@ -3540,7 +3698,7 @@ function hjEnd(){
 function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
  if(typeof b!='string'){b=HJ.eloT&&Date.now()-HJ.eloT.ts<5000?HJ.eloT.s:'';HJ.eloT=null}
  if(!el.classList.contains('on'))HJ.tq=[];HJ.tq=(HJ.tq||[]).filter(x=>x.t!=t);HJ.tq.push({t,b});if(HJ.tq.length>3)HJ.tq.shift();
- el.innerHTML=`<span>${HJ.tq.map(x=>`${(()=>{const L=icLead(x.t);return L.ic+(L.ic?' ':'')+esc(L.t)})()}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">✕</button>`;
+ el.innerHTML=`<span>${HJ.tq.map(x=>`${(()=>{const L=icLead(x.t);return L.ic+(L.ic?' ':'')+esc(L.t)})()}${x.b?` <b class="${x.b[0]=='−'?'neg':''}">${esc(x.b)}</b>`:''}`).join('<br>')}</span>${view!='held'?`<button class="btn pri" id="hjtgo">${esc(HJT('toj'))}</button>`:''}<button class="btn" id="hjtx" aria-label="${esc(HJT('close'))}">${icon('x')}</button>`;
  const off=()=>{el.classList.remove('on');HJ.tq=[];clearTimeout(el.t)};
  el.classList.add('on');const g=$('hjtgo');if(g)g.onclick=()=>{off();try{zenOff()}catch(e){stErr(e)}goTab('held')};
  const x=$('hjtx');x.onclick=e=>{e.stopPropagation();off()};x.addEventListener('pointerup',e=>{e.stopPropagation();off()});el.onclick=e=>{if(!e.target.closest('#hjtgo'))off()};if(!HJ.tdoc){HJ.tdoc=1;document.addEventListener('pointerdown',e=>{const t=$('hjtoast');if(t&&t.classList.contains('on')&&!t.contains(e.target)){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}},true)}
@@ -3554,6 +3712,7 @@ function hjEloGame(){
  const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',sc=won?1:draw?.5:0,R=HJ.s.elo,E=1/(1+Math.pow(10,(c.elo-R)/400)),K=(HJ.s.eloN||0)<20?40:24;
  let d=Math.round(K*(sc-E));if(!d&&sc!=E)d=sc>E?1:-1;
  HJ.s.elo=Math.max(100,R+d);HJ.s.eloN=(HJ.s.eloN||0)+1;HJ.s.eloBest=Math.max(HJ.s.eloBest||0,HJ.s.elo);
+ trainingRecord()
  (HJ.s.eloH=HJ.s.eloH||[]).push({t:Date.now(),r:HJ.s.elo,d,o:c.id,s:sc});if(HJ.s.eloH.length>60)HJ.s.eloH.splice(0,HJ.s.eloH.length-60);
  try{hjGameAch(won,draw,c,R)}catch(x){}
  const txt=(d>=0?'+':'−')+Math.abs(d)+' Elo → '+HJ.s.elo;HJ.eloT={s:txt,ts:Date.now()};hjSave();return{d,won,draw,n:c.n,txt}}
@@ -3562,7 +3721,7 @@ function hjGameEnd(){const dl=HJ.s.duel;let e=null;try{e=hjEloGame()}catch(x){}t
 function hjEloD(d){return d==null?'':(d>=0?'+':'−')+Math.abs(d)}
 
 /* ---------- Ansicht ---------- */
-function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" style="background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="#00000026"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="#00000033"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
+function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" data-ui="background" style="--ui-background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="var(--art-grey0a38)"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="var(--art-grey0a51)"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
 function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();
@@ -3582,7 +3741,7 @@ function hjProScenes(){const n=esc(hjName());return[
  {board:true,t:hjProT('Der erste Zug','The first move'),p:[hjProT('Zieh deinen Königsbauern zwei Felder nach vorn – von <b>e2</b> nach <b>e4</b>. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.','Move your king’s pawn two squares – from <b>e2</b> to <b>e4</b>. Tap the piece, then the target square. Or slide it with your finger.')],btn:hjProT('Weiter ›','Next ›')},
  {spot:'#sw',t:hjProT('Der Weg durchs Dorf','The way through the village'),tour:[['held',hjProT('<strong>Reise</strong> – hier bist du. Kapitel für Kapitel, Gegner für Gegner.','<strong>Journey</strong> – you are here. Chapter by chapter, opponent by opponent.')+' '+esc(T('journey.hint'))],
    ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
-   ['train',hjProT('<strong>Trainieren</strong> – Eröffnungen, Taktik und Endspiele. Später auch deine eigenen Partien und deine Fehler daraus.','<strong>Train</strong> – openings, tactics and endgames. Later also your own games and the mistakes in them.')],
+   ['train','<strong>'+esc(T('tab.train'))+'</strong> – '+esc(T('train.tour'))],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
  {spot:'#zmenub',t:hjProT('Deine Werkzeuge','Your tools'),p:[esc(T('header.tools'))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
@@ -3596,8 +3755,8 @@ function hjProShow(){
  if(sc.spot){ov.classList.add('hide');hjProSpot(sc);return}
  ov.classList.remove('hide');
  const dots=S.map((_,k)=>`<i class="${k==HJP.i?'on':k<HJP.i?'ok':''}"></i>`).join('');
- let h=`<div class="hjpcard"><button class="hjpskip" id="hjpskip">${hjProT('Überspringen','Skip')} ✕</button>`;
- if(sc.img)h+=`<div class="hjpimg" style="background-image:url(${HJ_IMG}${sc.img}.jpg)"></div>`;
+ let h=`<div class="hjpcard"><button class="hjpskip" id="hjpskip">${hjProT('Überspringen','Skip')} ${icon('x')}</button>`;
+ if(sc.img)h+=`<div class="hjpimg" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${sc.img}.jpg)"></div>`;
  h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')} · ${HJP.i+1}/${S.length}</small><h2>${esc(sc.t)}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}`;
  if(sc.board)h+=`<div class="hjpbw"><div class="hjpboard board" id="hjpboard"></div></div><div class="cobub mini hjpsay hide" id="hjpsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>Gustav</b><p id="hjpsayt"></p></div></div>`;
  if(sc.acc)h+=`<div class="hjpacc"><label>Lichess<input id="hjpli" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label></div>`;
@@ -3632,8 +3791,8 @@ function hjProSpot(sc){
   tg.scrollIntoView({block:'nearest'});const r=tg.getBoundingClientRect(),pad=6;
   const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';
   const last=k==steps.length-1,S=hjProScenes();
-  d.innerHTML=`<div class="hjphole" style="left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+2*pad}px;height:${r.height+2*pad}px"></div>
-   <div class="hjptip" style="top:${r.bottom+14}px"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small>${esc(sc.t)}</small><p>${txt}</p>
+  d.innerHTML=`<div class="hjphole" data-ui="left top width height" style="--ui-left:${r.left-pad}px;--ui-top:${r.top-pad}px;--ui-width:${r.width+2*pad}px;--ui-height:${r.height+2*pad}px"></div>
+   <div class="hjptip" data-ui="top" style="--ui-top:${r.bottom+14}px"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small>${esc(sc.t)}</small><p>${txt}</p>
    <div class="hjptbt"><button class="btn" id="hjpsk2">${hjProT('Überspringen','Skip')}</button><button class="btn pri" id="hjpn2">${last?hjProT('Weiter ›','Next ›'):hjProT('Und weiter ›','Go on ›')}</button></div>
    <div class="hjpdots">${S.map((_,q)=>`<i class="${q==HJP.i?'on':q<HJP.i?'ok':''}"></i>`).join('')}</div></div></div></div>`;
   document.body.appendChild(d);
@@ -3663,9 +3822,9 @@ function hjRenderCh(el,c){
     if(s.task.type=='duel'&&s.task.need!='face'&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)<3){const de=HJ_DE();h+=`<div class="hjagain"><button class="btn" data-hjagain="${s.k}">↻ ${de?'Nochmal':'Again'}</button><small>${de?'3 Sterne: gewinnen · ohne den Trainer zu fragen · ohne Patzer (Trainer an). Dein Bestwert zählt.':'3 stars: win · without asking the coach · no blunders (coach on). Your best counts.'}</small></div>`}}
    if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='';
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};const R=hjReq(s);
-     if(R){rq=R.miss.length?`<p class="hint hjreq">${esc(HJT('req',{m:m.n,l:R.miss.join(', ')}))}</p>`:R.unk==R.all?`<p class="hint">${esc(HJT('requnk'))}</p>`:`<p class="hint">✓ ${esc(HJT('reqok'))}</p>`}
+     if(R){rq=R.miss.length?`<p class="hint hjreq">${esc(HJT('req',{m:m.n,l:R.miss.join(', ')}))}</p>`:R.unk==R.all?`<p class="hint">${esc(HJT('requnk'))}</p>`:`<p class="hint">${icon('check')} ${esc(HJT('reqok'))}</p>`}
      btn=`<button class="btn pri" data-hjduel="${s.k}">${esc(HJT('duel',{n:b.n||t.bot}))}</button>`}
-    else if(t.type=='count')btn=`<div class="hjpr"><i style="width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(HL(t,'goT'))}</button>`;
+    else if(t.type=='count')btn=`<div class="hjpr"><i data-ui="width" style="--ui-width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(HL(t,'goT'))}</button>`;
     else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(HL(t,'btn'))}</button>`;
     h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
@@ -3732,7 +3891,7 @@ function hjOverview(el){
  const tabs=[['map','map'],['chapters','castle'],['diary','book']]
  let html=`<header class="jrHero"><span class="hjav"${hjAv('held')}>${esc(hjName().trim().slice(0,1))}</span>
  <div><b>${esc(hjName())}</b><small>${title}</small></div>
- <span class="jrProgress">${label}<i class="hhbar"><i style="width:${progress*100}%"></i></i></span></header>
+ <span class="jrProgress">${label}<i class="hhbar"><i data-ui="width" style="--ui-width:${progress*100}%"></i></i></span></header>
  <div class="jrTabs" role="group" aria-label="${esc(trRaw('Deine Reise'))}">
  ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
  if(tab==='diary')html+=hjDiary()
@@ -3902,7 +4061,7 @@ function hjLockTx(id){try{const s=hjStep(HJ_GATE[id]),c=HCH.find(x=>x.id==s.ch),
 function hjAvEl(el,id){const p=id=='schatten'?'held':id;if(el&&HJ_PORT.includes(p)){el.dataset.av=p;el.style.backgroundImage=`url(${HJ_IMG}p-${p}.jpg)`;el.style.filter=id=='schatten'?'grayscale(1) brightness(.4) contrast(1.2)':''}else if(el){delete el.dataset.av;el.style.backgroundImage='';el.style.filter=''}}
 /* Mentor der aktuellen Szene berät auch im Training und im Duell */
 function hjUseMentor(s){try{if(!s||!s.m||hjLocked(s.m))return;CO.id=s.m;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');coMenu();coUi()}catch(e){stErr(e)}}
-function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id))}"`;if(!HJ_PORT.includes(p))return cp;return cp+` data-av="${p}" style="background-image:url(${HJ_IMG}p-${p}.jpg)${id=='schatten'?';filter:grayscale(1) brightness(.4) contrast(1.2)':''}"`}
+function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id))}"`;if(!HJ_PORT.includes(p))return cp;return cp+` data-av="${p}" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${p}.jpg)"`}
 {const st=document.createElement('style');st.textContent=HJ_PORT.map(id=>`html:not(.av-${id}) [data-av="${id}"]{background-image:none!important;color:inherit!important;font-size:revert!important}`).join('');document.head.appendChild(st)}
 {const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){stErr(e)}}}}
 [['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o&&HJ_DE()){(o.start=o.start||[]).unshift(t)}}catch(e){stErr(e)}});
@@ -3969,16 +4128,16 @@ function hjAiCtx(){try{const s=hjDuelCtx()||(HJ.train&&hjStep(HJ.train));if(!s)r
  return `\n--- Heldenreise ---\nDer Spieler ist auf der Heldenreise: Kapitel „${c.t}“, Szene „${s.t}“${hjBossOf(s)?`, Gegner ${hjBossOf(s)}`:''}. Ort: ${HJ_PLACE[s.ch][0]}. Du bist in dieser Geschichte sein Mentor. Beziehe dich in einem kurzen Halbsatz auf die Geschichte, bleib aber sachlich beim Schach.`}catch(e){return''}}
 /* ================= Weekly Mission, Errungenschaften, Gegner-Steckbrief ================= */
 const WM_T={
- hang:{ico:'🛡️',col:['#d9a85b','#7a5230'],de:['Figurenretter','Rette {n}-mal eine angegriffene Figur.','Letzte Woche hast du {c}-mal eine Figur hängen lassen.','Typisch um {e}: Figuren bleiben ungedeckt stehen.'],en:['Piece Saver','Save an attacked piece {n} times.','Last week you left a piece hanging {c} times.','Typical around {e}: pieces are left undefended.']},
- mated:{ico:'🏰',col:['#7896c4','#2c3e66'],de:['Königswächter','Wehre {n}-mal eine Mattdrohung ab.','Letzte Woche hast du {c}-mal eine Mattdrohung übersehen.','Typisch um {e}: Mattdrohungen werden übersehen.'],en:['King’s Guard','Parry a mate threat {n} times.','Last week you missed a mate threat {c} times.','Typical around {e}: mate threats are missed.']},
- mate:{ico:'👑',col:['#e0b43a','#8a5a00'],de:['Mattjäger','Setze {n}-mal matt.','Letzte Woche hast du {c}-mal ein Matt verpasst.','Typisch um {e}: Mattchancen werden nicht genutzt.'],en:['Mate Hunter','Deliver mate {n} times.','Last week you missed a mate {c} times.','Typical around {e}: mating chances are missed.']},
- other:{ico:'⚔️',col:['#c46a6a','#6b2424'],de:['Taktiker','Schlage {n}-mal eine ungedeckte Figur.','Letzte Woche hast du {c}-mal eine taktische Chance übersehen.','Typisch um {e}: Geschenkte Figuren werden nicht genommen.'],en:['Tactician','Win an undefended piece {n} times.','Last week you missed a tactical chance {c} times.','Typical around {e}: free pieces are not taken.']},
- dev:{ico:'🐎',col:['#b59a6a','#5a4524'],de:['Entwickler','Entwickle in {n} Partien bis zum 10. Zug mindestens drei Leichtfiguren.','Letzte Woche kamen deine Figuren zu langsam ins Spiel.','Typisch um {e}: Figuren bleiben zu lange zu Hause.'],en:['Developer','In {n} games, develop at least three minor pieces by move 10.','Last week your pieces came out too slowly.','Typical around {e}: pieces stay home too long.']},
- castle:{ico:'🏯',col:['#9c8fc4','#3e3366'],de:['Burgherr','Rochiere in {n} Partien spätestens im 12. Zug.','Letzte Woche stand dein König zu lange in der Mitte.','Typisch um {e}: Der König bleibt in der Mitte stehen.'],en:['Castle Lord','Castle by move 12 in {n} games.','Last week your king stayed in the centre too long.','Typical around {e}: the king stays in the centre.']},
- fork:{ico:'🍴',col:['#6fa3b3','#1f4c5c'],de:['Gabelmeister','Greife {n}-mal mit einem Zug zwei wertvolle Figuren gleichzeitig an.','Letzte Woche hast du {c}-mal eine Doppeldrohung verpasst.','Typisch um {e}: Doppelangriffe werden übersehen.'],en:['Fork Master','Attack two valuable pieces with one move {n} times.','Last week you missed a double attack {c} times.','Typical around {e}: double attacks are overlooked.']},
- endg:{ico:'♚',col:['#8aa0b3','#34495e'],de:['Endspiel-Profi','Spiele {n} Endspiele zu Ende – in Partien oder im Endspiel-Training.','Letzte Woche gingen Partien im Endspiel verloren.','Typisch um {e}: Gute Stellungen werden im Endspiel verschenkt.'],en:['Endgame Pro','Play {n} endgames to the end – in games or endgame training.','Last week games slipped away in the endgame.','Typical around {e}: good positions are thrown away in the endgame.']},
- clean:{ico:'✨',col:['#c9b25a','#6b5a10'],de:['Saubermann','Spiele {n} Partien ohne eine Figur hängen zu lassen.','Letzte Woche hast du {c}-mal eine Figur eingestellt.','Typisch um {e}: Eine einzige eingestellte Figur entscheidet die Partie.'],en:['Clean Sheet','Play {n} games without leaving a piece hanging.','Last week you dropped a piece {c} times.','Typical around {e}: a single dropped piece decides the game.']},
- play:{ico:'♟️',col:['#8fb386','#3d5c39'],de:['Spieler','Spiele {n} Partien zu Ende.','Letzte Woche gab es kaum analysierte Partien – diese Woche wird gespielt.'],en:['Player','Finish {n} games.','Hardly any analysed games last week – this week is for playing.']}};
+ hang:{ico:'🛡️',col:[ART.amber60b,ART.amber33],de:['Figurenretter','Rette {n}-mal eine angegriffene Figur.','Letzte Woche hast du {c}-mal eine Figur hängen lassen.','Typisch um {e}: Figuren bleiben ungedeckt stehen.'],en:['Piece Saver','Save an attacked piece {n} times.','Last week you left a piece hanging {c} times.','Typical around {e}: pieces are left undefended.']},
+ mated:{ico:'🏰',col:[ART.sky62,ART.sky29],de:['Königswächter','Wehre {n}-mal eine Mattdrohung ab.','Letzte Woche hast du {c}-mal eine Mattdrohung übersehen.','Typisch um {e}: Mattdrohungen werden übersehen.'],en:['King’s Guard','Parry a mate threat {n} times.','Last week you missed a mate threat {c} times.','Typical around {e}: mate threats are missed.']},
+ mate:{ico:'👑',col:[ART.amber55b,ART.amber27b],de:['Mattjäger','Setze {n}-mal matt.','Letzte Woche hast du {c}-mal ein Matt verpasst.','Typisch um {e}: Mattchancen werden nicht genutzt.'],en:['Mate Hunter','Deliver mate {n} times.','Last week you missed a mate {c} times.','Typical around {e}: mating chances are missed.']},
+ other:{ico:'⚔️',col:[ART.red59,ART.red28],de:['Taktiker','Schlage {n}-mal eine ungedeckte Figur.','Letzte Woche hast du {c}-mal eine taktische Chance übersehen.','Typisch um {e}: Geschenkte Figuren werden nicht genommen.'],en:['Tactician','Win an undefended piece {n} times.','Last week you missed a tactical chance {c} times.','Typical around {e}: free pieces are not taken.']},
+ dev:{ico:'🐎',col:[ART.amber56,ART.amber25],de:['Entwickler','Entwickle in {n} Partien bis zum 10. Zug mindestens drei Leichtfiguren.','Letzte Woche kamen deine Figuren zu langsam ins Spiel.','Typisch um {e}: Figuren bleiben zu lange zu Hause.'],en:['Developer','In {n} games, develop at least three minor pieces by move 10.','Last week your pieces came out too slowly.','Typical around {e}: pieces stay home too long.']},
+ castle:{ico:'🏯',col:[ART.blue66,ART.blue30],de:['Burgherr','Rochiere in {n} Partien spätestens im 12. Zug.','Letzte Woche stand dein König zu lange in der Mitte.','Typisch um {e}: Der König bleibt in der Mitte stehen.'],en:['Castle Lord','Castle by move 12 in {n} games.','Last week your king stayed in the centre too long.','Typical around {e}: the king stays in the centre.']},
+ fork:{ico:'🍴',col:[ART.teal57,ART.sky24],de:['Gabelmeister','Greife {n}-mal mit einem Zug zwei wertvolle Figuren gleichzeitig an.','Letzte Woche hast du {c}-mal eine Doppeldrohung verpasst.','Typisch um {e}: Doppelangriffe werden übersehen.'],en:['Fork Master','Attack two valuable pieces with one move {n} times.','Last week you missed a double attack {c} times.','Typical around {e}: double attacks are overlooked.']},
+ endg:{ico:'♚',col:[ART.sky62b,ART.sky29b],de:['Endspiel-Profi','Spiele {n} Endspiele zu Ende – in Partien oder im Endspiel-Training.','Letzte Woche gingen Partien im Endspiel verloren.','Typisch um {e}: Gute Stellungen werden im Endspiel verschenkt.'],en:['Endgame Pro','Play {n} endgames to the end – in games or endgame training.','Last week games slipped away in the endgame.','Typical around {e}: good positions are thrown away in the endgame.']},
+ clean:{ico:'✨',col:[ART.gold57,ART.gold24],de:['Saubermann','Spiele {n} Partien ohne eine Figur hängen zu lassen.','Letzte Woche hast du {c}-mal eine Figur eingestellt.','Typisch um {e}: Eine einzige eingestellte Figur entscheidet die Partie.'],en:['Clean Sheet','Play {n} games without leaving a piece hanging.','Last week you dropped a piece {c} times.','Typical around {e}: a single dropped piece decides the game.']},
+ play:{ico:'♟️',col:[ART.leaf61,ART.leaf29],de:['Spieler','Spiele {n} Partien zu Ende.','Letzte Woche gab es kaum analysierte Partien – diese Woche wird gespielt.'],en:['Player','Finish {n} games.','Hardly any analysed games last week – this week is for playing.']}};
 const wmL=(t,i)=>(WM_T[t]||WM_T.play)[HJ_DE()?'de':'en'][i]||'';
 /* Elo-Stufen mit typischen Fehlern */
 const WM_BAND=[{max:1000,t:['hang','dev','castle','mated']},{max:1400,t:['other','castle','fork','mate']},{max:1800,t:['fork','clean','endg','other']},{max:9999,t:['clean','endg','fork','mated']}];
@@ -4070,76 +4229,76 @@ function hjGameAch(won,draw,c,R){const hv=game.history({verbose:true}),my=hv.fil
  try{if(pl>=20&&wmScan2(hv,side,'clean'))hjAcc('clean')}catch(e){stErr(e)}}
 /* [id, Bereich, Zeichen, Farben, Titel de, Titel en, Erklärung de, Erklärung en, Schritt, Zählung] */
 const HJ_RA=[
- ['line','open','📚',['#c9a25a','#5b4220'],'Linienläufer','Line runner','Spiele Eröffnungs-Linien aus deinem Repertoire unter „Trainieren“ bis zum Ende durch. Alle 10 Linien gibt es eine Stufe mehr.','Play repertoire lines to the end under “Learn”. Every 10 lines earns another level.',10,()=>(HJ.s.cnt||{}).line||0],
- ['castle','open','🏯',['#9c8fc4','#3e3366'],'Burgherr','Castle lord','Rochiere in einer Partie spätestens im 12. Zug – so steht dein König früh sicher. Alle 5 Partien eine Stufe.','Castle by move 12 in a game. Every 5 games a level.',5,()=>hjAcN('castle')],
- ['konter','mid','↩️',['#d9705a','#7a2410'],'Konterkönig','Counter king','Schlage sofort auf dem Feld zurück, auf dem der Gegner gerade geschlagen hat – das Brett wird rot. Alle 5 Konter eine Stufe.','Recapture immediately on the square your opponent just captured on. Every 5 a level.',5,()=>hjAcN('konter')],
- ['q_b','mid','❗',['#6fb37f','#1f5c33'],'Scharfschütze','Sharpshooter','Ein Schlag, den Stockfish mit „!“ bewertet: der beste Zug und deutlich besser als alles andere. Alle 10 eine Stufe.','A capture Stockfish rates “!”. Every 10 a level.',10,()=>hjAcN('q_b')],
- ['q_bb','mid','‼️',['#5dcaa5','#085041'],'Geniestreich','Stroke of genius','Ein brillanter Schlag „!!“: Du gibst Material her und stehst trotzdem besser – oder setzt mit dem Schlag matt. Jeder einzelne zählt.','A brilliant capture “!!”: you give up material and are still better. Every single one counts.',1,()=>hjAcN('q_bb')],
- ['end','end','♜',['#8aa0b3','#34495e'],'Endspiel-Profi','Endgame pro','Spiele Endspiele im Training sauber zu Ende. Alle 10 eine Stufe.','Finish endgame drills cleanly. Every 10 a level.',10,()=>(HJ.s.cnt||{}).end||0],
- ['promo','end','👸',['#e0b43a','#7a4d00'],'Bauer wird Dame','Pawn to queen','Wandle in einer Partie einen Bauern um. Alle 3 Umwandlungen eine Stufe.','Promote a pawn in a game. Every 3 a level.',3,()=>hjAcN('promo')],
- ['tac','tac','🧩',['#6fb3a8','#1f5c53'],'Rätselknacker','Puzzle cracker','Löse Taktik-Aufgaben. Alle 50 eine Stufe.','Solve tactics puzzles. Every 50 a level.',50,()=>((HJ.s.cnt||{}).tac||0)+((HJ.s.cnt||{}).own||0)],
- ['daily','tac','🌅',['#e98a3a','#8a3a10'],'Früher Vogel','Early bird','Löse das Tagesrätsel – für alle in deiner Cloud dasselbe. Alle 7 eine Stufe.','Solve the daily puzzle. Every 7 a level.',7,()=>hjAcN('daily')],
- ['clean','safe','✨',['#c9b25a','#6b5a10'],'Saubere Weste','Clean sheet','Spiele eine Partie (ab 10 Zügen), ohne eine Figur hängen zu lassen. Alle 3 Partien eine Stufe.','Play a game (10+ moves) without leaving a piece hanging. Every 3 a level.',3,()=>hjAcN('clean')],
- ['q_xx','safe','🙈',['#a3a3a3','#4a4a4a'],'Patzer-Sammler','Blunder collector','Jeder Meister hat gepatzt. Diese Errungenschaft zählt deine „??“-Schläge – nicht als Strafe, sondern als Beweis, dass du spielst. Alle 10 eine Stufe.','Every master has blundered. Counts your “??” captures. Every 10 a level.',10,()=>hjAcN('q_xx')],
- ['dramaLoss','safe','🎭',['#9b6bb3','#3e1f52'],'Drama-Queen','Drama queen','Deine Dame oder dein Turm ist in einer Drama-Szene gefallen. Leiden gehört dazu. Alle 3 eine Stufe.','Your queen or rook fell in a drama scene. Every 3 a level.',3,()=>hjAcN('dramaLoss')],
- ['dramaWin','tac','🗡️',['#d4537e','#72243e'],'Damenjäger','Queen hunter','Du hast dem Gegner mit einem starken Schlag die Dame abgenommen – er hat seine letzten Worte gesprochen. Jede zählt.','You took the opponent’s queen with a strong capture. Each one counts.',1,()=>hjAcN('dramaWin')],
- ['win','game','🏆',['#e0b43a','#7a4d00'],'Sieger','Winner','Gewinne Partien gegen deine Gegner. Alle 10 Siege eine Stufe.','Win games against your opponents. Every 10 wins a level.',10,()=>hjAcN('win')],
- ['upset','game','🪨',['#b8a27a','#4f3d22'],'Riesentöter','Giant slayer','Besiege einen Gegner, der mindestens 200 Elo stärker ist als du. Jeder Sieg zählt.','Beat an opponent at least 200 Elo stronger. Each win counts.',1,()=>hjAcN('upset')],
- ['draw','game','🤝',['#8aa0b3','#34495e'],'Friedensstifter','Peacemaker','Spiele Remis. Alle 5 eine Stufe.','Draw games. Every 5 a level.',5,()=>hjAcN('draw')],
- ['loss','game','🌱',['#7fb069','#2f5a1e'],'Steh wieder auf','Get back up','Jede Niederlage ist eine Lektion. Alle 10 Niederlagen eine Stufe – Hauptsache, du spielst weiter.','Every loss is a lesson. Every 10 a level.',10,()=>hjAcN('loss')],
- ['fast','game','⚡',['#efa027','#854f0b'],'Blitzsieg','Lightning win','Gewinne in höchstens 25 Zügen. Alle 3 eine Stufe.','Win in 25 moves or fewer. Every 3 a level.',3,()=>hjAcN('fast')],
- ['long','game','🏃',['#9c8fc4','#3e3366'],'Marathon','Marathon','Spiele eine Partie mit mindestens 60 Zügen. Alle 3 eine Stufe.','Play a game of 60+ moves. Every 3 a level.',3,()=>hjAcN('long')],
- ['mate_p','game','♟',['#b4b2a9','#444441'],'Bauernmatt','Pawn mate','Setze mit einem Bauernzug matt – selten und wunderschön.','Deliver mate with a pawn move.',1,()=>hjAcN('mate_p')],
- ['mate_n','game','♞',['#b4b2a9','#444441'],'Springermatt','Knight mate','Setze mit dem Springer matt.','Deliver mate with a knight.',1,()=>hjAcN('mate_n')],
- ['mate_b','game','♝',['#b4b2a9','#444441'],'Läufermatt','Bishop mate','Setze mit dem Läufer matt.','Deliver mate with a bishop.',1,()=>hjAcN('mate_b')],
- ['mate_r','game','♜',['#b4b2a9','#444441'],'Turmmatt','Rook mate','Setze mit dem Turm matt.','Deliver mate with a rook.',1,()=>hjAcN('mate_r')],
- ['mate_q','game','♛',['#b4b2a9','#444441'],'Damenmatt','Queen mate','Setze mit der Dame matt.','Deliver mate with the queen.',1,()=>hjAcN('mate_q')],
- ['mate_k','game','♚',['#e0b43a','#7a4d00'],'Königsmatt','King mate','Setze matt, indem dein König zieht – eine echte Rarität (meist per Abzugsschach oder Rochade).','Deliver mate with a king move – a real rarity.',1,()=>hjAcN('mate_k')],
- ['share','social','✉️',['#c9a25a','#5b4220'],'Rätselbote','Puzzle messenger','Schicke Freunden eine Stellung als „Löse meine Stellung“. Alle 5 eine Stufe.','Send friends a “solve my position” puzzle. Every 5 a level.',5,()=>hjAcN('share')],
- ['crest','social','🛡️',['#a3c47a','#3d5a1e'],'Wappenträger','Crest bearer','Schaffe eine Weekly Mission – jede Woche gibt es ein neues Wappen.','Complete a weekly mission – a new crest every week.',1,()=>(HJ.s.badges||[]).length]];
+ ['line','open','📚',[ART.amber57b,ART.amber24],'Linienläufer','Line runner','Spiele Eröffnungs-Linien aus deinem Repertoire unter „Trainieren“ bis zum Ende durch. Alle 10 Linien gibt es eine Stufe mehr.','Play repertoire lines to the end under “Learn”. Every 10 lines earns another level.',10,()=>(HJ.s.cnt||{}).line||0],
+ ['castle','open','🏯',[ART.blue66,ART.blue30],'Burgherr','Castle lord','Rochiere in einer Partie spätestens im 12. Zug – so steht dein König früh sicher. Alle 5 Partien eine Stufe.','Castle by move 12 in a game. Every 5 games a level.',5,()=>hjAcN('castle')],
+ ['konter','mid','↩️',[ART.red60,ART.red27],'Konterkönig','Counter king','Schlage sofort auf dem Feld zurück, auf dem der Gegner gerade geschlagen hat – das Brett wird rot. Alle 5 Konter eine Stufe.','Recapture immediately on the square your opponent just captured on. Every 5 a level.',5,()=>hjAcN('konter')],
+ ['q_b','mid','❗',[ART.leaf57,ART.pine24],'Scharfschütze','Sharpshooter','Ein Schlag, den Stockfish mit „!“ bewertet: der beste Zug und deutlich besser als alles andere. Alle 10 eine Stufe.','A capture Stockfish rates “!”. Every 10 a level.',10,()=>hjAcN('q_b')],
+ ['q_bb','mid','‼️',[ART.pine58,ART.teal17],'Geniestreich','Stroke of genius','Ein brillanter Schlag „!!“: Du gibst Material her und stehst trotzdem besser – oder setzt mit dem Schlag matt. Jeder einzelne zählt.','A brilliant capture “!!”: you give up material and are still better. Every single one counts.',1,()=>hjAcN('q_bb')],
+ ['end','end','♜',[ART.sky62b,ART.sky29b],'Endspiel-Profi','Endgame pro','Spiele Endspiele im Training sauber zu Ende. Alle 10 eine Stufe.','Finish endgame drills cleanly. Every 10 a level.',10,()=>(HJ.s.cnt||{}).end||0],
+ ['promo','end','👸',[ART.amber55b,ART.amber24b],'Bauer wird Dame','Pawn to queen','Wandle in einer Partie einen Bauern um. Alle 3 Umwandlungen eine Stufe.','Promote a pawn in a game. Every 3 a level.',3,()=>hjAcN('promo')],
+ ['tac','tac','🧩',[ART.teal57b,ART.teal24],'Rätselknacker','Puzzle cracker','Löse Taktik-Aufgaben. Alle 50 eine Stufe.','Solve tactics puzzles. Every 50 a level.',50,()=>((HJ.s.cnt||{}).tac||0)+((HJ.s.cnt||{}).own||0)],
+ ['daily','tac','🌅',[ART.amber57bb,ART.amber30],'Früher Vogel','Early bird','Löse das Tagesrätsel – für alle in deiner Cloud dasselbe. Alle 7 eine Stufe.','Solve the daily puzzle. Every 7 a level.',7,()=>hjAcN('daily')],
+ ['clean','safe','✨',[ART.gold57,ART.gold24],'Saubere Weste','Clean sheet','Spiele eine Partie (ab 10 Zügen), ohne eine Figur hängen zu lassen. Alle 3 Partien eine Stufe.','Play a game (10+ moves) without leaving a piece hanging. Every 3 a level.',3,()=>hjAcN('clean')],
+ ['q_xx','safe','🙈',[ART.grey64,ART.grey29],'Patzer-Sammler','Blunder collector','Jeder Meister hat gepatzt. Diese Errungenschaft zählt deine „??“-Schläge – nicht als Strafe, sondern als Beweis, dass du spielst. Alle 10 eine Stufe.','Every master has blundered. Counts your “??” captures. Every 10 a level.',10,()=>hjAcN('q_xx')],
+ ['dramaLoss','safe','🎭',[ART.indigo56,ART.indigo22],'Drama-Queen','Drama queen','Deine Dame oder dein Turm ist in einer Drama-Szene gefallen. Leiden gehört dazu. Alle 3 eine Stufe.','Your queen or rook fell in a drama scene. Every 3 a level.',3,()=>hjAcN('dramaLoss')],
+ ['dramaWin','tac','🗡️',[ART.pink58,ART.pink29],'Damenjäger','Queen hunter','Du hast dem Gegner mit einem starken Schlag die Dame abgenommen – er hat seine letzten Worte gesprochen. Jede zählt.','You took the opponent’s queen with a strong capture. Each one counts.',1,()=>hjAcN('dramaWin')],
+ ['win','game','🏆',[ART.amber55b,ART.amber24b],'Sieger','Winner','Gewinne Partien gegen deine Gegner. Alle 10 Siege eine Stufe.','Win games against your opponents. Every 10 wins a level.',10,()=>hjAcN('win')],
+ ['upset','game','🪨',[ART.amber60bb,ART.amber22],'Riesentöter','Giant slayer','Besiege einen Gegner, der mindestens 200 Elo stärker ist als du. Jeder Sieg zählt.','Beat an opponent at least 200 Elo stronger. Each win counts.',1,()=>hjAcN('upset')],
+ ['draw','game','🤝',[ART.sky62b,ART.sky29b],'Friedensstifter','Peacemaker','Spiele Remis. Alle 5 eine Stufe.','Draw games. Every 5 a level.',5,()=>hjAcN('draw')],
+ ['loss','game','🌱',[ART.lime55,ART.lime24],'Steh wieder auf','Get back up','Jede Niederlage ist eine Lektion. Alle 10 Niederlagen eine Stufe – Hauptsache, du spielst weiter.','Every loss is a lesson. Every 10 a level.',10,()=>hjAcN('loss')],
+ ['fast','game','⚡',[ART.amber55bb,ART.amber28],'Blitzsieg','Lightning win','Gewinne in höchstens 25 Zügen. Alle 3 eine Stufe.','Win in 25 moves or fewer. Every 3 a level.',3,()=>hjAcN('fast')],
+ ['long','game','🏃',[ART.blue66,ART.blue30],'Marathon','Marathon','Spiele eine Partie mit mindestens 60 Zügen. Alle 3 eine Stufe.','Play a game of 60+ moves. Every 3 a level.',3,()=>hjAcN('long')],
+ ['mate_p','game','♟',[ART.grey68,ART.grey26b],'Bauernmatt','Pawn mate','Setze mit einem Bauernzug matt – selten und wunderschön.','Deliver mate with a pawn move.',1,()=>hjAcN('mate_p')],
+ ['mate_n','game','♞',[ART.grey68,ART.grey26b],'Springermatt','Knight mate','Setze mit dem Springer matt.','Deliver mate with a knight.',1,()=>hjAcN('mate_n')],
+ ['mate_b','game','♝',[ART.grey68,ART.grey26b],'Läufermatt','Bishop mate','Setze mit dem Läufer matt.','Deliver mate with a bishop.',1,()=>hjAcN('mate_b')],
+ ['mate_r','game','♜',[ART.grey68,ART.grey26b],'Turmmatt','Rook mate','Setze mit dem Turm matt.','Deliver mate with a rook.',1,()=>hjAcN('mate_r')],
+ ['mate_q','game','♛',[ART.grey68,ART.grey26b],'Damenmatt','Queen mate','Setze mit der Dame matt.','Deliver mate with the queen.',1,()=>hjAcN('mate_q')],
+ ['mate_k','game','♚',[ART.amber55b,ART.amber24b],'Königsmatt','King mate','Setze matt, indem dein König zieht – eine echte Rarität (meist per Abzugsschach oder Rochade).','Deliver mate with a king move – a real rarity.',1,()=>hjAcN('mate_k')],
+ ['share','social','✉️',[ART.amber57b,ART.amber24],'Rätselbote','Puzzle messenger','Schicke Freunden eine Stellung als „Löse meine Stellung“. Alle 5 eine Stufe.','Send friends a “solve my position” puzzle. Every 5 a level.',5,()=>hjAcN('share')],
+ ['crest','social','🛡️',[ART.lime62,ART.lime24b],'Wappenträger','Crest bearer','Schaffe eine Weekly Mission – jede Woche gibt es ein neues Wappen.','Complete a weekly mission – a new crest every week.',1,()=>(HJ.s.badges||[]).length]];
 const HJ_CAT={open:['Eröffnung','Opening'],mid:['Mittelspiel','Middlegame'],end:['Endspiel','Endgame'],tac:['Taktik','Tactics'],safe:['Sicherheit','Safety'],game:['Partien','Games'],social:['Gemeinsam','Together'],story:['Reise und Meilensteine','Journey and milestones'],opp:['Siege gegen Gegner','Wins against opponents']};
 function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
  HJ_RA.forEach(([id,cat,ico,col,td,te,xd,xe,step,src])=>{const c=src()||0,n=Math.floor(c/step);A.push({id,cat,ico,col,t:de?td:te,info:de?xd:xe,n,c,step,ok:n>0,p:step>1?c%step/step:0,d:n?(step>1?`${c%step} / ${step} ${de?'zur nächsten Stufe':'to next level'}`:(de?'erreicht':'earned')):(step>1?`${c} / ${step}`:(de?'noch offen':'not yet'))})});
- HJ_MOT.forEach(([k,n,ico,dt,de1,en1])=>{const c=hjThN(k),t=Math.floor(c/n);A.push({id:'mot_'+k,cat:'tac',ico,t:de?de1:en1,info:de?`Löse ${n} Aufgaben zum Motiv „${dt[0]}“ ohne Hilfe. Jede weitere ${n} gibt eine Stufe mehr.`:`Solve ${n} ${dt[1]} puzzles without help. Every ${n} more is another level.`,n:t,c,step:n,ok:t>0,p:c%n/n,d:`${c%n} / ${n} ${de?dt[0]:dt[1]}`,col:['#7fa7c9','#23405e']})});
- HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>{const ch=HCH.find(c=>c.id==s.ch);A.push({id:'st_'+s.k,cat:'story',ico:ch.ico,t:HL(s,'reward'),info:(de?'Kapitel der Heldenreise: ':'Journey chapter: ')+HL(ch,'t'),d:HL(ch,'t'),ok:!!S.done[s.k]&&!S.skip[s.k],n:S.done[s.k]&&!S.skip[s.k]?1:0,col:['#c9a25a','#5b4220']})});
- A.push({id:'master',cat:'story',ico:'🏆',t:de?'Meister':'Master',info:de?'Besiege Turmalin im Turm oder spiele Remis gegen ihn.':'Beat or draw Turmalin.',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:!!(S.res&&['win','draw'].includes(S.res.turm2)),n:S.res&&['win','draw'].includes(S.res.turm2)?1:0,col:['#e0b43a','#7a4d00']});
- const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({id:'streak'+n,cat:'story',ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,info:de?`Schaffe dein Tagesziel (${HJ_GOAL} Aufgaben) an ${n} Tagen in Folge.`:`Reach your daily goal on ${n} days in a row.`,d:`${Math.min(st,n)} / ${n}`,ok:st>=n,n:st>=n?1:0,col:['#e98a3a','#8a3a10']}));
- [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({id:'elo'+n,cat:'story',ico:i,t:'Elo '+n,info:de?`Erreiche ${n} Elo in Partien gegen deine Gegner in der App.`:`Reach ${n} Elo in games against the app's opponents.`,d:`${HJ.s.eloBest||HJ.s.elo||0} / ${n}`,ok:(HJ.s.eloBest||0)>=n,n:(HJ.s.eloBest||0)>=n?1:0,col:['#9a86d8','#3d2f7a']}));
- CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id],w=o?(o.w||0):0;A.push({id:'opp_'+c.id,cat:'opp',av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,info:(de?`Gewinne eine Partie gegen ${c.n} (≈ ${c.elo}). Jeder weitere Sieg zählt mit.`:`Win a game against ${c.n} (≈ ${c.elo}). Every further win counts.`),d:'≈ '+c.elo,ok:w>0,n:typeof w=='number'?w:(w?1:0),col:['#b8a27a','#4f3d22']})});
- {const G=S.gt||{},w=Object.keys(G).filter(k=>G[k].win);A.push({id:'gtwin',cat:'story',ico:'🎯',t:stT(['Gut vorbereitet','Well prepared']),info:stT(['Bereite dich mit dem Gegner-Training auf einen Gegner vor und gewinne danach gegen ihn.','Prepare for an opponent with opponent training and then beat them.']),d:w.length?w.map(k=>(CHARS.find(c=>c.id==k)||{n:k}).n).join(', '):'–',ok:w.length>0,n:w.length,col:['#5a8dd6','#1f3f74']})}
- if(typeof MG!='undefined')MG_IDS.forEach(id=>{const g=MG[id],o=(S.mg||{})[id]||{},w=o.w||0,st=o.st||0;A.push({id:'mg_'+id,cat:'story',ico:{bauern:'♟️',wuerfel:'✨',huegel:'👑',vorteil:'🎯',ueberleben:'🛡️'}[id],t:stT(g.t),info:stT(['Gewinne das Minispiel „{t}“ auf deiner Reise. Drei Sterne gibt es für einen schnellen Sieg gegen einen Gegner ab 900.','Win the mini game “{t}” on your journey. A quick win against an opponent rated 900+ earns three stars.']).replace('{t}',stT(g.t)),d:'★'.repeat(st)+'☆'.repeat(3-st),ok:w>0,n:w,col:['#7fb069','#2f5a1f']})});
+ HJ_MOT.forEach(([k,n,ico,dt,de1,en1])=>{const c=hjThN(k),t=Math.floor(c/n);A.push({id:'mot_'+k,cat:'tac',ico,t:de?de1:en1,info:de?`Löse ${n} Aufgaben zum Motiv „${dt[0]}“ ohne Hilfe. Jede weitere ${n} gibt eine Stufe mehr.`:`Solve ${n} ${dt[1]} puzzles without help. Every ${n} more is another level.`,n:t,c,step:n,ok:t>0,p:c%n/n,d:`${c%n} / ${n} ${de?dt[0]:dt[1]}`,col:[ART.sky64,ART.sky25]})});
+ HSTEPS.filter(s=>s.reward&&s.task.need!='face').forEach(s=>{const ch=HCH.find(c=>c.id==s.ch);A.push({id:'st_'+s.k,cat:'story',ico:ch.ico,t:HL(s,'reward'),info:(de?'Kapitel der Heldenreise: ':'Journey chapter: ')+HL(ch,'t'),d:HL(ch,'t'),ok:!!S.done[s.k]&&!S.skip[s.k],n:S.done[s.k]&&!S.skip[s.k]?1:0,col:[ART.amber57b,ART.amber24]})});
+ A.push({id:'master',cat:'story',ico:'🏆',t:de?'Meister':'Master',info:de?'Besiege Turmalin im Turm oder spiele Remis gegen ihn.':'Beat or draw Turmalin.',d:de?'Turmalin geschlagen oder Remis':'Beat or drew Turmalin',ok:!!(S.res&&['win','draw'].includes(S.res.turm2)),n:S.res&&['win','draw'].includes(S.res.turm2)?1:0,col:[ART.amber55b,ART.amber24b]});
+ const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({id:'streak'+n,cat:'story',ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,info:de?`Schaffe dein Tagesziel (${HJ_GOAL} Aufgaben) an ${n} Tagen in Folge.`:`Reach your daily goal on ${n} days in a row.`,d:`${Math.min(st,n)} / ${n}`,ok:st>=n,n:st>=n?1:0,col:[ART.amber57bb,ART.amber30]}));
+ [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({id:'elo'+n,cat:'story',ico:i,t:'Elo '+n,info:de?`Erreiche ${n} Elo in Partien gegen deine Gegner in der App.`:`Reach ${n} Elo in games against the app's opponents.`,d:`${HJ.s.eloBest||HJ.s.elo||0} / ${n}`,ok:(HJ.s.eloBest||0)>=n,n:(HJ.s.eloBest||0)>=n?1:0,col:[ART.blue69,ART.blue33]}));
+ CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id],w=o?(o.w||0):0;A.push({id:'opp_'+c.id,cat:'opp',av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,info:(de?`Gewinne eine Partie gegen ${c.n} (≈ ${c.elo}). Jeder weitere Sieg zählt mit.`:`Win a game against ${c.n} (≈ ${c.elo}). Every further win counts.`),d:'≈ '+c.elo,ok:w>0,n:typeof w=='number'?w:(w?1:0),col:[ART.amber60bb,ART.amber22]})});
+ {const G=S.gt||{},w=Object.keys(G).filter(k=>G[k].win);A.push({id:'gtwin',cat:'story',ico:'🎯',t:stT(['Gut vorbereitet','Well prepared']),info:stT(['Bereite dich mit dem Gegner-Training auf einen Gegner vor und gewinne danach gegen ihn.','Prepare for an opponent with opponent training and then beat them.']),d:w.length?w.map(k=>(CHARS.find(c=>c.id==k)||{n:k}).n).join(', '):'–',ok:w.length>0,n:w.length,col:[ART.sky60b,ART.sky29bb]})}
+ if(typeof MG!='undefined')MG_IDS.forEach(id=>{const g=MG[id],o=(S.mg||{})[id]||{},w=o.w||0,st=o.st||0;A.push({id:'mg_'+id,cat:'story',ico:{bauern:'♟️',wuerfel:'✨',huegel:'👑',vorteil:'🎯',ueberleben:'🛡️'}[id],t:stT(g.t),info:stT(['Gewinne das Minispiel „{t}“ auf deiner Reise. Drei Sterne gibt es für einen schnellen Sieg gegen einen Gegner ab 900.','Win the mini game “{t}” on your journey. A quick win against an opponent rated 900+ earns three stars.']).replace('{t}',stT(g.t)),d:'★'.repeat(st)+'☆'.repeat(3-st),ok:w>0,n:w,col:[ART.lime55,ART.lime24bb]})});
  return A}
 function hjAchCheck(){const seen=HJ.s.acSeen=HJ.s.acSeen||{},de=HJ_DE();let first=!Object.keys(seen).length;
  hjAch().forEach(a=>{const was=seen[a.id]||0;if(a.n>was){if(!first)hjToast('🏅 '+(de?'Errungenschaft: ':'Achievement: ')+a.t+(a.n>1?' ×'+a.n:''),'');seen[a.id]=a.n}});hjSave()}
-function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:['#8a8a8a','#3a3a3a'];
- return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="#fff6" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="#fff3" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="#0006"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="#fff" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}${(()=>{const n=o.ok?(o.symbol||EMO[o.ico]||EMO[String(o.ico).replace(/\ufe0f/g,'')]):'lock',y=o.wk?54:56;return n?icIn(n,50,y,40):`<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ico}</text>`})()}</svg>`}
+function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.ok?o.col:[ART.grey54,ART.grey23];
+ return`<svg viewBox="0 0 100 116" class="crest${o.ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs><path d="M50 4 L92 18 V58 C92 84 72 102 50 112 C28 102 8 84 8 58 V18 Z" fill="url(#${g})" stroke="var(--art-grey100a102)" stroke-width="2"/><path d="M50 12 L84 23 V58 C84 79 68 94 50 103 C32 94 16 79 16 58 V23 Z" fill="none" stroke="var(--art-grey100a51)" stroke-width="1.5"/>${o.wk?`<rect x="14" y="80" width="72" height="16" rx="4" fill="var(--art-grey0a102)"/><text x="50" y="92" text-anchor="middle" font-size="${o.lbl?9:11}" font-weight="700" fill="var(--art-white)" font-family="system-ui">${o.lbl||((HJ_DE()?'KW ':'W')+(+o.wk.split('-W')[1]))}</text>`:''}${(()=>{const n=o.ok?(o.symbol||EMO[o.ico]||EMO[String(o.ico).replace(/\ufe0f/g,'')]):'lock',y=o.wk?54:56;return n?icIn(n,50,y,40):`<text x="50" y="${o.wk?62:66}" text-anchor="middle" font-size="34" font-family="system-ui">${o.ico}</text>`})()}</svg>`}
 /* Abzeichen für Errungenschaften: Medaille mit Stufenring (Bronze ab 1, Silber ab 3, Gold ab 10), Bereichsfarbe und Linien-Icon */
-function hjBadge(a,small){const g='b'+Math.random().toString(36).slice(2,8),n=a.n||0,ok=n>0,c=ok?a.col:['#9a9a9a','#4a4a4a'];
- const ring=!ok?['#c9c9c9','#8e8e8e']:n>=10?['#f6dc7a','#b8860b']:n>=3?['#eef1f4','#9aa3ad']:['#e7b28a','#9a5a2e'];
+function hjBadge(a,small){const g='b'+Math.random().toString(36).slice(2,8),n=a.n||0,ok=n>0,c=ok?a.col:[ART.grey60,ART.grey29];
+ const ring=!ok?[ART.grey79,ART.grey56]:n>=10?[ART.gold72,ART.amber38]:n>=3?[ART.sky95,ART.grey64b]:[ART.amber72,ART.amber39];
  const ic=ok?(EMO[a.ico]||EMO[String(a.ico||'').replace(/️/g,'')]):'lock';
  const inner=a.av&&ok&&HJ_PORT.includes(a.av)?`<clipPath id="${g}c"><circle cx="50" cy="50" r="33"/></clipPath><image href="${HJ_IMG}p-${a.av}.jpg" x="17" y="17" width="66" height="66" clip-path="url(#${g}c)" preserveAspectRatio="xMidYMid slice"/>`
   :ic?icIn(ic,50,50,38):`<text x="50" y="62" text-anchor="middle" font-size="32" font-family="system-ui">${esc(String(a.ico||''))}</text>`;
  return`<svg viewBox="0 0 100 100" class="medal${ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ring[0]}"/><stop offset="1" stop-color="${ring[1]}"/></linearGradient><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
-<circle cx="50" cy="50" r="47" fill="url(#${g}r)"/><circle cx="50" cy="50" r="40" fill="url(#${g})"/><circle cx="50" cy="50" r="36" fill="none" stroke="#ffffff38" stroke-width="1.5"/>${inner}
-${n>1?`<g><circle cx="80" cy="80" r="15" fill="${ring[1]}" stroke="#fff" stroke-width="3"/><text x="80" y="85.5" text-anchor="middle" font-size="${n>99?11:15}" font-weight="700" fill="#fff" font-family="system-ui">${n>99?'99+':n}</text></g>`:''}</svg>`}
+<circle cx="50" cy="50" r="47" fill="url(#${g}r)"/><circle cx="50" cy="50" r="40" fill="url(#${g})"/><circle cx="50" cy="50" r="36" fill="none" stroke="var(--art-grey100a56)" stroke-width="1.5"/>${inner}
+${n>1?`<g><circle cx="80" cy="80" r="15" fill="${ring[1]}" stroke="var(--art-white)" stroke-width="3"/><text x="80" y="85.5" text-anchor="middle" font-size="${n>99?11:15}" font-weight="700" fill="var(--art-white)" font-family="system-ui">${n>99?'99+':n}</text></g>`:''}</svg>`}
 /* ---------- Kacheln auf der Trainerseite ---------- */
 function wmWeekStreak(){const B=(HJ.s.badges||[]).map(b=>b.wk);let n=0,d=Date.now()-7*HJ_DAY;for(let k=0;k<60;k++){const wk=wmKey(d);if(B.includes(wk)){n++;d-=7*HJ_DAY}else break}if(HJ.s.wm&&HJ.s.wm.done&&B.includes(HJ.s.wm.wk))n++;return n}
 function wmMisHTML(M){const de=HJ_DE();if(!M)return`<p class="hint">${de?'Die Mission entsteht aus deinen analysierten Partien – lade die Trainerseite, sobald sie ausgewertet sind.':'The mission is built from your analysed games.'}</p>`;
  const T=WM_T[M.type]||WM_T.play,left=Math.max(0,Math.ceil((M.start+7*HJ_DAY-Date.now())/HJ_DAY)),pr=Math.round(M.p/M.target*100),co=coach(),txt=M.txt||(wmWhy(M)+' '+wmL(M.type,1).replace('{n}',M.target)),ws=wmWeekStreak();
  return`<div class="wmt wmmis${M.done?' done':''}"><div class="wmh">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:M.wk},true)}<div><small>Weekly Mission · ${de?'KW':'W'} ${+M.wk.split('-W')[1]}</small><b>${esc(wmL(M.type,0))}</b><small>${M.done?(de?'Geschafft – Wappen erhalten!':'Done – crest earned!'):(de?`noch ${left} ${left==1?'Tag':'Tage'}`:`${left} day${left==1?'':'s'} left`)}${ws?` · 🛡️ ${ws} ${de?(ws==1?'Woche':'Wochen')+' in Folge':'week'+(ws==1?'':'s')+' in a row'}`:''}</small></div></div>
   <div class="cobub mini"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b><p>${esc(txt)}</p></div></div>
-  <div class="hjpr"><i style="width:${pr}%"></i></div><small class="wmc">${M.p} / ${M.target} · ${de?'zählt in Partien gegen Bots, importierten Partien und Puzzles':'counts in bot games, imported games and puzzles'}</small></div>`}
-function wmMini(id,crest,lbl,val,sub,pr){return`<button class="tvmt" id="${id}">${crest}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${pr!=null?`<span class="tvmpr"><i style="width:${pr}%"></i></span>`:''}<small>${sub}</small></span></button>`}
+  <div class="hjpr"><i data-ui="width" style="--ui-width:${pr}%"></i></div><small class="wmc">${M.p} / ${M.target} · ${de?'zählt in Partien gegen Bots, importierten Partien und Puzzles':'counts in bot games, imported games and puzzles'}</small></div>`}
+function wmMini(id,crest,lbl,val,sub,pr){return`<button class="tvmt" id="${id}">${crest}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${pr!=null?`<span class="tvmpr"><i data-ui="width" style="--ui-width:${pr}%"></i></span>`:''}<small>${sub}</small></span></button>`}
 function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsure(),B=HJ.s.badges||[],A=hjAch(),aok=A.filter(a=>a.ok).length;
  let h=`<p class="gl-h tvmh">${de?'Aufgaben':'Tasks'}</p>`;
  const Dg=HJ.s.day||{},dn=Dg.d==hjToday()?Dg.n:0,sn=hjStreak(),ws=wmWeekStreak();
  let m='';
- m+=wmMini('tvm-goal',hjCrest({ico:'🔥',col:['#e0874a','#7a3410'],ok:sn>0||dn>0},true),HJT('goal'),`${Math.min(dn,HJ_GOAL)} / ${HJ_GOAL}`,sn?`${icon('flame')} ${sn} ${de?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}`:(de?'heute starten':'start today'),Math.round(Math.min(dn,HJ_GOAL)/HJ_GOAL*100));
+ m+=wmMini('tvm-goal',hjCrest({ico:'🔥',col:[ART.amber58,ART.amber27bb],ok:sn>0||dn>0},true),HJT('goal'),`${Math.min(dn,HJ_GOAL)} / ${HJ_GOAL}`,sn?`${icon('flame')} ${sn} ${de?(sn==1?'Tag':'Tage'):(sn==1?'day':'days')}`:(de?'heute starten':'start today'),Math.round(Math.min(dn,HJ_GOAL)/HJ_GOAL*100));
  if(M){const T=WM_T[M.type]||WM_T.play;m+=wmMini('tvm-mis',hjCrest({ico:T.ico,col:T.col,ok:true,wk:M.wk},true),`Mission · ${de?'KW':'W'} ${+M.wk.split('-W')[1]}`,esc(wmL(M.type,0)),`${M.p} / ${M.target}${ws?` · 🛡️ ${ws}`:''}`,Math.round(M.p/M.target*100))}
- else m+=wmMini('tvm-mis',hjCrest({ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),'Weekly Mission','–',de?'entsteht bald':'coming soon');
+ else m+=wmMini('tvm-mis',hjCrest({ico:'🛡️',col:[ART.blue66,ART.blue30],ok:false},true),'Weekly Mission','–',de?'entsteht bald':'coming soon');
  const D=SO.daily,I=SO.inbox;
- if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`${icon('flame')} ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
- if(I){const open=(I.in||[]).filter(x=>x.res==null).length;m+=wmMini('tvm-in',hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true),de?'Löse meine Stellung':'Solve my position',open?`${open} ${de?'neu':'new'}`:(de?'Freunde':'Friends'),de?'öffnen →':'open →')}
+ if(D&&D.p){const me=D.me;m+=wmMini('tvm-day',hjCrest({ico:'🧩',col:[ART.teal57b,ART.teal24],ok:true},true),de?'Tagesrätsel':'Daily puzzle',me?(me.ok?soFmt(me.ms):(de?'nicht gelöst':'not solved')):(de?'offen':'open'),D.streak?`${icon('flame')} ${D.streak} ${de?(D.streak==1?'Tag':'Tage'):(D.streak==1?'day':'days')}`:'≈ '+D.p.rating)}
+ if(I){const open=(I.in||[]).filter(x=>x.res==null).length;m+=wmMini('tvm-in',hjCrest({ico:'✉️',col:[ART.amber57b,ART.amber24],ok:true},true),de?'Löse meine Stellung':'Solve my position',open?`${open} ${de?'neu':'new'}`:(de?'Freunde':'Friends'),de?'öffnen →':'open →')}
  el.innerHTML=h+`<div class="tvmini">${m}</div>`;try{tvCompact()}catch(e){stErr(e)}
  const g=$('tvm-goal');if(g)g.onclick=()=>{const best=Math.max(HJ.s.bestStreak||0,sn);hjModal('tvmw',esc(HJT('goal')),`<div class="hjgoal"><span>${HJT('goal')}: ${HJT('goalx',{n:Math.min(dn,HJ_GOAL),g:HJ_GOAL})}</span><span class="hjdots">${[...Array(HJ_GOAL)].map((x,i)=>`<i class="${i<dn?'on':''}"></i>`).join('')}</span></div>
   <table class="tvmtab"><tr><td>${icon('flame')} ${de?"Tagesziel-Serie":"Daily goal streak"}</td><td>${sn} ${de?'Tage':'days'}</td></tr><tr><td>${icon('trophy')} ${de?'Beste Serie':'Best streak'}</td><td>${best} ${de?'Tage':'days'}</td></tr><tr><td>${icon('puzzle')} ${de?'Tagesrätsel-Serie':'Daily puzzle streak'}</td><td>${(SO.daily&&SO.daily.streak)||0} ${de?'Tage':'days'}</td></tr><tr><td>${icon('shield')} ${de?'Missionen in Folge':'Missions in a row'}</td><td>${ws} ${de?'Wochen':'weeks'}</td></tr></table>
@@ -4149,17 +4308,17 @@ function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsu
  const ib=$('tvm-in');if(ib)ib.onclick=()=>soInbox();
 }
 function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
- w.innerHTML=`<div class="ced hjmod"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b">${body}</div></div>`;
+ w.innerHTML=`<div class="ced hjmod"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b">${body}</div></div>`;
  w.classList.remove('hide');document.body.classList.add('modal-on');const close=()=>{w.classList.add('hide');document.body.classList.remove('modal-on')};w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};return w}
 function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
  let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
  b+=B.length?`<div class="achg">${B.map(x=>{const T=WM_T[x.type]||WM_T.play;return`<div class="ach">${hjCrest({ico:T.ico,col:T.col,ok:true,wk:x.wk,lbl:x.lbl})}<b>${esc(wmL(x.type,0))}</b><small>${esc(x.lbl||x.wk.replace('-W',' · '+(de?'KW ':'W')))}</small></div>`}).join('')}</div>`:`<p class="hint">${de?'Noch kein Wappen – schaffe deine erste Weekly Mission.':'No crest yet – complete your first weekly mission.'}</p>`;
  const tot=A.reduce((x,a)=>x+(a.n||0),0);b=`<p class="hint">${de?`${A.filter(a=>a.ok).length} von ${A.length} freigeschaltet · insgesamt ${tot}-mal erreicht. Tippe auf eine Errungenschaft für die Erklärung.`:`${A.filter(a=>a.ok).length} of ${A.length} unlocked · ${tot} times in total. Tap one for details.`}</p>`+b;
- const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<button class="ach${a.ok?'':' off'}" data-ach="${esc(a.id)}"><span class="achc">${hjBadge(a)}</span><b>${esc(a.t)}</b>${a.step>1?`<span class="achp"><i style="width:${Math.round((a.p||0)*100)}%"></i></span>`:''}<small>${esc(a.d||'')}</small></button>`).join('')}</div>`:'';
+ const grp=(h,L)=>L.length?`<h4 class="ach-h">${h} <small>${L.filter(x=>x.ok).length} / ${L.length}</small></h4><div class="achg">${L.map(a=>`<button class="ach${a.ok?'':' off'}" data-ach="${esc(a.id)}"><span class="achc">${hjBadge(a)}</span><b>${esc(a.t)}</b>${a.step>1?`<span class="achp"><i data-ui="width" style="--ui-width:${Math.round((a.p||0)*100)}%"></i></span>`:''}<small>${esc(a.d||'')}</small></button>`).join('')}</div>`:'';
  ['open','mid','end','tac','safe','game','social','story','opp'].forEach(k=>{b+=grp(HJ_CAT[k][de?0:1],A.filter(a=>a.cat==k))});
  const w=hjModal('achw',de?'Errungenschaften':'Achievements',b);
  w.querySelectorAll('[data-ach]').forEach(el=>el.onclick=()=>{const a=A.find(x=>x.id==el.dataset.ach);if(!a)return;const box=w.querySelector('.achdet')||document.createElement('div');box.className='achdet';
-  box.innerHTML=`<div class="achdh"><span class="achc">${hjBadge(a)}</span><div><b>${esc(a.t)}</b><small>${a.n?(de?`${a.n}-mal erreicht`:`earned ${a.n}×`):(de?'noch nicht erreicht':'not yet earned')}${a.step>1?` · ${de?'Stufe alle':'level every'} ${a.step}`:''}</small></div><button class="btn" data-cl="1" aria-label="close">✕</button></div><p>${esc(a.info||a.d||'')}</p>${a.step>1?`<div class="achp big"><i style="width:${Math.round((a.p||0)*100)}%"></i></div><small>${esc(a.d)}</small>`:''}`;
+  box.innerHTML=`<div class="achdh"><span class="achc">${hjBadge(a)}</span><div><b>${esc(a.t)}</b><small>${a.n?(de?`${a.n}-mal erreicht`:`earned ${a.n}×`):(de?'noch nicht erreicht':'not yet earned')}${a.step>1?` · ${de?'Stufe alle':'level every'} ${a.step}`:''}</small></div><button class="btn" data-cl="1" aria-label="close">${icon('x')}</button></div><p>${esc(a.info||a.d||'')}</p>${a.step>1?`<div class="achp big"><i data-ui="width" style="--ui-width:${Math.round((a.p||0)*100)}%"></i></div><small>${esc(a.d)}</small>`:''}`;
   const bd=w.querySelector('.ced-b');bd.insertBefore(box,bd.firstChild);box.querySelector('[data-cl]').onclick=()=>box.remove();bd.scrollTo({top:0,behavior:'smooth'})});
  }
 
@@ -4177,10 +4336,10 @@ async function oppProfile(c){const de=HJ_DE();if(!c)return;
   const kpi=(v,l)=>`<div class="opk"><b>${v}</b><small>${l}</small></div>`;
   let b=`<div class="ophead"><span class="opav"${hjAv(c.id)}>${esc(c.e)}</span><div><b>${esc(c.n)}</b> <span class="elo">≈ ${c.elo}</span><p>${esc(c.d||c.sub||'')}</p>${ch?`<small>${esc(HJT('chapter'))} ${HCH.indexOf(ch)+1} · ${esc(HL(ch,'t'))}</small>`:''}</div></div>`;
   b+=`<div class="opks">${kpi(n,de?'Partien':'Games')}${kpi(`${w}–${d}–${l}`,de?'S–R–N':'W–D–L')}${kpi(acc!=null?acc+' %':'–',de?'Ø Genauigkeit':'Avg. accuracy')}${kpi(bn?(bl/bn).toFixed(1).replace('.',de?',':'.'):'–',de?'Patzer/Partie':'Blunders/game')}</div>`;
-  if(n){const pw=Math.round(w/n*100),pd=Math.round(d/n*100);b+=`<div class="opbar"><i class="w" style="width:${pw}%"></i><i class="d" style="width:${pd}%"></i><i class="l" style="width:${100-pw-pd}%"></i></div>`}
+  if(n){const pw=Math.round(w/n*100),pd=Math.round(d/n*100);b+=`<div class="opbar"><i class="w" data-ui="width" style="--ui-width:${pw}%"></i><i class="d" data-ui="width" style="--ui-width:${pd}%"></i><i class="l" data-ui="width" style="--ui-width:${100-pw-pd}%"></i></div>`}
   b+=`<h4 class="ach-h">${de?'Seine Lieblingseröffnungen':'Favourite openings'}</h4><div class="chips">${fav.map(x=>`<span class="chip">${esc(x)}</span>`).join('')||'–'}</div>`;
   if(Object.keys(op).length)b+=`<h4 class="ach-h">${de?'Gegen dich gespielt':'Played against you'}</h4><div class="chips">${Object.entries(op).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>`<span class="chip">${esc(k)} · ${v}</span>`).join('')}</div>`;
-  if(mt){b+=`<h4 class="ach-h">${de?'Deine Fehler gegen ihn':'Your mistakes against them'}</h4>`+['hang','mated','mate','other'].map(k=>`<div class="opm"><span>${esc(T('tv.l.mot.'+k))}</span><span class="bar"><i style="width:${Math.round(mot[k]/mt*100)}%"></i></span><b>${mot[k]}</b></div>`).join('')}
+  if(mt){b+=`<h4 class="ach-h">${de?'Deine Fehler gegen ihn':'Your mistakes against them'}</h4>`+['hang','mated','mate','other'].map(k=>`<div class="opm"><span>${esc(T('tv.l.mot.'+k))}</span><span class="bar"><i data-ui="width" style="--ui-width:${Math.round(mot[k]/mt*100)}%"></i></span><b>${mot[k]}</b></div>`).join('')}
   if(G.length)b+=`<h4 class="ach-h">${de?'Letzte Partien':'Recent games'}</h4>`+G.slice(0,5).map(g=>{const me=g.my_color=='w'?'1-0':'0-1',r=g.result==me?'✓':g.result=='1/2-1/2'?'½':'✗';return`<div class="opg"><b>${r}</b><span>${esc((g.opening||'').split(':')[0]||'–')}</span><small>${g.played_at?new Date(g.played_at*1000).toLocaleDateString(de?'de-DE':'en-GB'):''}${g.summary&&g.summary.acc!=null?' · '+g.summary.acc+' %':''}</small></div>`}).join('');
   if(!n)b+=`<p class="hint">${de?`Noch keine Partien gegen ${esc(c.n)}. Spiel eine – die Statistik füllt sich von selbst.`:`No games against ${esc(c.n)} yet. Play one – the stats fill up by themselves.`}</p>`;
   if(meet)b+=`<p class="hint">${esc(meet)}</p>`;
@@ -4208,11 +4367,11 @@ async function soDone(ok){const p=TC.p;if(!p||p.sent||p.review)return;p.sent=1;
  if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){stErr(e)}soLoad()}}
 function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
  if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
-  h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:['#6fb3a8','#1f5c53'],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?icon('flame')+' '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
+  h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:[ART.teal57b,ART.teal24],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?icon('flame')+' '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
    (top.length?`<ol class="sorank">${top.map((r,i)=>`<li class="${r.me?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><small>${r.ok?soFmt(r.ms)+(r.help?' *':''):'✗'}</small></li>`).join('')}</ol>`:'')+
    `<div class="cobtns">${me?`<button class="btn pri" id="soreview">${de?'Nochmal ansehen':'Review again'}</button>`:`<button class="btn pri" id="sodaily">${de?'Jetzt lösen':'Solve now'}</button>`}${(D.board||[]).length>3?`<button class="btn" id="soboard">${de?'Ganze Rangliste':'Full leaderboard'}</button>`:''}</div></div>`}
  if(I){const open=(I.in||[]).filter(x=>x.res==null).length;
-  h+=`<button class="wmt wma" id="soinbox"><div class="wmh">${hjCrest({ico:'✉️',col:['#c9a25a','#5b4220'],ok:true},true)}<div><small>${de?'Löse meine Stellung':'Solve my position'}</small><b>${open?(de?`${open} ${open==1?'Rätsel wartet':'Rätsel warten'} auf dich`:`${open} puzzle${open==1?'':'s'} waiting`):(de?'Rätsel von und für Freunde':'Puzzles from and for friends')}</b><small>${de?'Öffnen →':'Open →'}</small></div></div></button>`}
+  h+=`<button class="wmt wma" id="soinbox"><div class="wmh">${hjCrest({ico:'✉️',col:[ART.amber57b,ART.amber24],ok:true},true)}<div><small>${de?'Löse meine Stellung':'Solve my position'}</small><b>${open?(de?`${open} ${open==1?'Rätsel wartet':'Rätsel warten'} auf dich`:`${open} puzzle${open==1?'':'s'} waiting`):(de?'Rätsel von und für Freunde':'Puzzles from and for friends')}</b><small>${de?'Öffnen →':'Open →'}</small></div></div></button>`}
  return h}
 function soBind(){const a=$('sodaily');if(a)a.onclick=soDaily;const rv=$('soreview');if(rv)rv.onclick=soReview;const b=$('soboard');if(b)b.onclick=soBoard;const c=$('soinbox');if(c)c.onclick=soInbox}
 function soBoard(){const de=HJ_DE(),L=(SO.daily&&SO.daily.board)||[];
@@ -4221,7 +4380,7 @@ function soInbox(){const de=HJ_DE(),I=SO.inbox||{in:[],sent:[]},d=ts=>new Date(t
  let b=`<h4 class="ach-h">${de?'Für dich':'For you'}</h4>`;
  b+=(I.in||[]).length?(I.in||[]).map(x=>`<div class="opg"><b>${x.res==null?'🧩':x.res?'✓':'✗'}</b><span>${esc(x.fromName)}${x.note?` – „${esc(x.note)}“`:''}</span><small>${d(x.ts)}</small>${x.res==null?`<button class="btn pri" data-sop="${x.id}">${de?'Lösen':'Solve'}</button>`:''}</div>`).join(''):`<p class="hint">${de?'Noch keine Rätsel für dich.':'No puzzles for you yet.'}</p>`;
  b+=`<h4 class="ach-h">${de?'Von dir verschickt':'Sent by you'}</h4>`;
- b+=(I.sent||[]).length?(I.sent||[]).map(x=>{const r=x.res||{};return`<div class="opg"><b>📤</b><span>${(x.toNames||[]).map(n=>esc(n)+(r[n]===true?' ✓':r[n]===false?' ✗':' …')).join(', ')}</span><small>${d(x.ts)}</small></div>`}).join(''):'';
+ b+=(I.sent||[]).length?(I.sent||[]).map(x=>{const r=x.res||{};return`<div class="opg"><b>${icon('mail')}</b><span>${(x.toNames||[]).map(n=>esc(n)+(r[n]===true?' ✓':r[n]===false?' ✗':' …')).join(', ')}</span><small>${d(x.ts)}</small></div>`}).join(''):'';
  b+=`<p class="hint">${de?'So verschickst du ein Rätsel: Öffne eine Partie in der Analyse, geh zu einer spannenden Stellung und tippe auf „🧩 Teilen“. Stockfish sucht die Lösung, du wählst, wer es lösen soll.':'To send a puzzle: open a game in the analysis, go to an interesting position and tap “🧩 Share”. Stockfish finds the solution, you choose who should solve it.'}</p>`;
  const w=hjModal('sow',de?'Löse meine Stellung':'Solve my position',b);
  w.querySelectorAll('[data-sop]').forEach(btn=>btn.onclick=()=>{const x=(I.in||[]).find(y=>y.id==btn.dataset.sop);if(!x)return;w.querySelector('[data-x]').click();
@@ -4243,7 +4402,7 @@ async function soShareOpen(){const de=HJ_DE();
 function soShareDlg(w,base,moves,sans){const de=HJ_DE();
  const sel=new Map();
  w.querySelector('.ced-b').innerHTML=`<p>${de?'Lösung':'Solution'}: <b>${esc(sans.join(' '))}</b></p><label>${de?'An wen?':'To whom?'}<input id="soq" placeholder="${de?'Name suchen …':'Search name …'}" autocomplete="off"></label><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><label>${de?'Nachricht (optional)':'Message (optional)'}<input id="sonote" maxlength="200" placeholder="${de?'Findest du den Zug, den ich übersehen habe?':'Can you find the move I missed?'}"></label><div class="cobtns opbtns"><button class="btn pri" id="sogo" disabled>${de?'Verschicken':'Send'}</button></div><p class="hint" id="somsg"></p>`;
- const draw2=()=>{$('sosel').innerHTML=[...sel].map(([id,n])=>`<button class="chip on" data-rm="${esc(id)}">${esc(n)} ✕</button>`).join('');$('sosel').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sel.delete(b.dataset.rm);draw2()});$('sogo').disabled=!sel.size};
+ const draw2=()=>{$('sosel').innerHTML=[...sel].map(([id,n])=>`<button class="chip on" data-rm="${esc(id)}">${esc(n)} ${icon('x')}</button>`).join('');$('sosel').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sel.delete(b.dataset.rm);draw2()});$('sogo').disabled=!sel.size};
  let qt=0;$('soq').oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{const q=$('soq').value.trim();if(q.length<2){$('sores').innerHTML='';return}let L=[];try{L=await api('/api/players?q='+encodeURIComponent(q))}catch(x){}
   $('sores').innerHTML=L.map(u=>`<button class="chip" data-u="${esc(u.id)}" data-n="${esc(u.name)}">+ ${esc(u.name)}</button>`).join('');$('sores').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel.set(b.dataset.u,b.dataset.n);$('soq').value='';$('sores').innerHTML='';draw2()})},300)};
  $('sogo').onclick=async()=>{$('sogo').disabled=true;try{await api('/api/share',{method:'POST',body:JSON.stringify({to:[...sel.keys()],fen:base,moves:moves.join(' '),note:$('sonote').value})});try{hjAcc('share')}catch(x){}$('somsg').textContent=de?'Verschickt ✓ – du bekommst Bescheid, wenn es gelöst ist.':'Sent ✓';soLoad();setTimeout(()=>{const x=w.querySelector('[data-x]');if(x)x.click()},1200)}catch(x){$('somsg').textContent=x.message;$('sogo').disabled=false}};
@@ -4255,11 +4414,11 @@ const HJ_WLBL=()=>{const d=new Date(),y=d.getMonth()==11?d.getFullYear():d.getFu
 CHARS.push({id:'frost',e:'❄️',n:'Frostine',elo:1100,d:'Die Eisläuferin vom gefrorenen See. Spielt kühl, geduldig und verzeiht keinen Fehler.',ow:['Damengambit','London-System'],ob:['Caro-Kann','Slawisch'],bl:.08,ms:600,hid:true});
 HJ_PORT.push('frost');
 {const st=document.createElement('style');st.textContent='html:not(.av-frost) [data-av="frost"]{background-image:none!important;color:inherit!important;font-size:revert!important}';document.head.appendChild(st)}
-WM_T.winter={ico:'❄️',col:['#cfe3f2','#3d6a91'],de:['Eisläufer','Frostine auf dem gefrorenen See besiegt.',''],en:['Ice Skater','Beat Frostine on the frozen lake.','']};
+WM_T.winter={ico:'❄️',col:[ART.sky88,ART.sky40],de:['Eisläufer','Frostine auf dem gefrorenen See besiegt.',''],en:['Ice Skater','Beat Frostine on the frozen lake.','']};
 HJ_PLACE.winter=['der gefrorene See','the frozen lake'];
 HJ_DS.win2={start:['Wer auf dem Eis einen Fehler macht, rutscht bis ans Ufer!'],win:['Ausgerutscht! Komm wieder, wenn du festen Stand hast.'],lose:['Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker!'],
  start_en:['Whoever makes a mistake on the ice slides all the way to the shore!'],win_en:['Slipped! Come back when you have a firm footing.'],lose_en:['You stand firm on the ice. Next winter I’ll be back – stronger!']};
-const HSIDE=[{id:'winter',side:true,act:'Saison',act_en:'Season',t:'Der gefrorene See',t_en:'The frozen lake',ico:'❄️',boss:'frost',g:['#d8e8f3','#4f7396'],steps:[
+const HSIDE=[{id:'winter',side:true,act:'Saison',act_en:'Season',t:'Der gefrorene See',t_en:'The frozen lake',ico:'❄️',boss:'frost',g:[ART.sky90,ART.sky45],steps:[
  {k:'win1',t:'Eis auf dem See',t_en:'Ice on the lake',m:'gustav',story:[
   'Der Winter ist über Bauernhain gekommen. Die Dächer tragen dicke Schneemützen, und der See am Dorfrand ist so fest gefroren, dass die Kinder darauf Schlittschuh laufen.',
   'Eines Abends steht mitten auf dem Eis ein Schachbrett – ganz aus Eis geschnitzt, mit Figuren, die im Laternenlicht funkeln. Daneben eine junge Frau im hellblauen Mantel, Eiskristalle im Haar. „Ich bin Frostine“, ruft sie. „Ich komme nur, wenn der See zufriert. Und ich spiele nur gegen die Besten.“',
@@ -4297,84 +4456,84 @@ const NAR_DAYS=7;
 const narFri2=y=>{const d=new Date(y,1,1);d.setDate(1+((5-d.getDay()+7)%7)+7);return d};
 const N_=(k,t,t_en,m,story,story_en,task,out,out_en,x)=>Object.assign({k,t,t_en,m,story:[story],story_en:[story_en],task,out,out_en},x||{});
 const HNAR=[
- {id:'quak',d:y=>new Date(y,0,13),ico:'🦆',g:['#ffe27a','#c9971a'],t:'Tag des Quietscheentchens',t_en:'Rubber Duck Day',steps:[
+ {id:'quak',d:y=>new Date(y,0,13),ico:'🦆',g:[ART.gold74,ART.amber45],t:'Tag des Quietscheentchens',t_en:'Rubber Duck Day',steps:[
   N_('nq1','Enten im Wirtshaus','Ducks in the inn','erna','Gustav reißt ein Blatt vom Kalender: „Tag des Quietscheentchens.“ Kaum gesagt, quietscht es am Fenstertisch. Lotte hat sämtliche Figuren gegen Gummienten getauscht – und ist mächtig stolz darauf.','Gustav tears a sheet off the calendar: “Rubber Duck Day.” No sooner said than something squeaks at the window table. Lotte has swapped all her pieces for rubber ducks – and is very proud of it.',
    {type:'count',m:'tac',n:2,th:['hangingPiece'],go:'taktik',goT:'Zwei Rätsel lösen',goT_en:'Solve two puzzles',say:'Enten schwimmen gern ungeschützt herum, Kind. Such zweimal die, die keiner bewacht.',say_en:'Ducks like to swim around unprotected, child. Twice, find the one nobody is guarding.'},
    'Erna nickt. „Jetzt weißt du, wo die Enten schwimmen.“','Erna nods. “Now you know where the ducks swim.”'),
   N_('nq2','Das Quietsch-Duell','The squeak duel','erna','Lotte drückt auf ihre Dame-Ente. QUIETSCH. „Wer mehr Enten fängt, gewinnt!“','Lotte squeezes her queen duck. SQUEAK. “Whoever catches more ducks wins!”',
    {type:'duel',bot:'lotte',need:'win',cond:{caps:4},say:'Gewinn gegen Lotte und fang dabei mindestens vier Enten – also vier Schlagzüge.',say_en:'Beat Lotte and catch at least four ducks on the way – that is, four captures.',cf:'Gewinnen und mindestens viermal schlagen.',cf_en:'Win and capture at least four times.'},
    'Lotte quietscht beleidigt mit allen Enten gleichzeitig. Du bekommst den Quietsch-Sticker.','Lotte squeaks all her ducks at once, offended. You get the squeak sticker.',{nar:'quak'})]},
- {id:'pulli',big:true,d:narFri2,ico:'🧶',g:['#e8a3a3','#8a2f3c'],boss:'paul',t:'Dicker-Pulli-Tag',t_en:'Thick Sweater Day',steps:[
+ {id:'pulli',big:true,d:narFri2,ico:'🧶',g:[ART.red77,ART.red36],boss:'paul',t:'Dicker-Pulli-Tag',t_en:'Thick Sweater Day',steps:[
   N_('np1','Die Heizung bleibt aus','The heating stays off','gustav','Heute bleibt die Heizung im Wirtshaus aus – Dicker-Pulli-Tag. Durch die Tür stapft ein Riese von Mann in einem Pullover, so dick wie eine Matratze: Pullunder-Paul, Holzfäller aus den Bergen. „Wer bei mir friert“, brummt er, „hat seinen König nicht warm eingepackt.“','Today the heating in the inn stays off – Thick Sweater Day. A giant of a man stomps through the door in a sweater as thick as a mattress: Pullunder Paul, woodcutter from the mountains. “Whoever freezes against me,” he growls, “didn’t wrap their king up warm.”',
    {type:'count',m:'line',n:1,go:'open',rep:0,goT:'Eine Eröffnung spielen',goT_en:'Play an opening',say:'Wärm dich mit einer Eröffnung auf, {n}. Entwickeln, Rochade – dann wird dir warm.',say_en:'Warm up with an opening, {n}. Develop, castle – then you’ll be warm.'},
    'Dir ist warm. Paul klopft auf den Stuhl gegenüber.','You’re warm now. Paul pats the chair opposite him.'),
   N_('np2','Warm eingepackt','Wrapped up warm','gustav','Paul setzt sich, dass der Stuhl ächzt. Erna hat dir einen Schal umgelegt. „Pack ihn ein“, flüstert Gustav, „bevor der Wind kommt.“','Paul sits down and the chair groans. Erna has put a scarf around you. “Wrap him up,” Gustav whispers, “before the wind comes.”',
    {type:'duel',bot:'paul',need:'win',cond:{castle:10},say:'Gewinn gegen Paul – und rochier spätestens im 10. Zug. Ein König ohne Pulli erkältet sich.',say_en:'Beat Paul – and castle by move 10 at the latest. A king without a sweater catches a cold.',cf:'Gewinnen und spätestens im 10. Zug rochieren.',cf_en:'Win and castle by move 10 at the latest.'},
    'Paul zieht sich einen seiner Pullover aus und schenkt ihn dir. Er ist riesig. Du bekommst den Pulli-Sticker.','Paul pulls off one of his sweaters and gives it to you. It’s enormous. You get the sweater sticker.',{nar:'pulli'})]},
- {id:'narr',big:true,d:y=>new Date(y,2,29),ico:'🤹',g:['#c9a2e8','#5a2f8a'],boss:'kasi',t:'Einmal-am-Tag-etwas-Verrücktes-tun-Tag',t_en:'Do Something Crazy Day',steps:[
+ {id:'narr',big:true,d:y=>new Date(y,2,29),ico:'🤹',g:[ART.indigo77,ART.indigo36],boss:'kasi',t:'Einmal-am-Tag-etwas-Verrücktes-tun-Tag',t_en:'Do Something Crazy Day',steps:[
   N_('nv1','Der Gaukler','The juggler','fridolin','Am Brunnen steht ein Mann mit Schellenkappe und jongliert mit drei Läufern. „Gaukler Kasimir!“, ruft er. „Heute tut man etwas Verrücktes. Ich spiele nur Eröffnungen, die in keinem Buch stehen!“ Fridolin rückt sein Monokel zurecht: „Absurd. Aber gefährlich.“','At the well stands a man in a jester’s cap, juggling three bishops. “Kasimir the juggler!” he cries. “Today you do something crazy. I only play openings that are in no book!” Fridolin adjusts his monocle: “Absurd. But dangerous.”',
    {type:'count',m:'tac',n:2,th:['mateIn1','fork'],go:'taktik',goT:'Zwei Rätsel lösen',goT_en:'Solve two puzzles',say:'Gegen das Unerwartete hilft nur Genauigkeit. Lösen Sie zwei kurze Aufgaben.',say_en:'Only precision helps against the unexpected. Solve two short puzzles.'},
    'Fridolin nickt knapp. „Nun gut. Gehen wir zum Narren.“','Fridolin gives a curt nod. “Very well. Let us go to the fool.”'),
   N_('nv2','Unfug auf dem Brett','Mischief on the board','fridolin','Kasimir zieht 1.g4 und verbeugt sich, als hätte er einen Preis gewonnen. Das halbe Dorf lacht. Fridolin lacht nicht.','Kasimir plays 1.g4 and bows as if he had won a prize. Half the village laughs. Fridolin does not.',
    {type:'duel',bot:'kasi',need:'win',say:'Lassen Sie sich nicht verwirren. Zentrum, Entwicklung, Königssicherheit – dann bestrafen Sie den Unfug.',say_en:'Do not be confused. Centre, development, king safety – then punish the mischief.'},
    'Kasimir lässt alle drei Läufer fallen und verbeugt sich trotzdem. Du bekommst den Narren-Sticker.','Kasimir drops all three bishops and bows anyway. You get the fool’s sticker.',{nar:'narr'})]},
- {id:'kissen',d:y=>new Date(y,3,2),ico:'🪶',g:['#f2e6d0','#a08a5a'],t:'Kissenschlacht-Tag',t_en:'Pillow Fight Day',steps:[
+ {id:'kissen',d:y=>new Date(y,3,2),ico:'🪶',g:[ART.amber88,ART.amber49],t:'Kissenschlacht-Tag',t_en:'Pillow Fight Day',steps:[
   N_('nk1','Federn im Wirtshaus','Feathers in the inn','erna','Ben stürmt mit zwei Kissen ins Wirtshaus. „Kissenschlacht! Heute wird geschlagen, was das Zeug hält!“ Erna seufzt und hebt eine Feder vom Brett.','Ben storms into the inn with two pillows. “Pillow fight! Today we capture everything we can!” Erna sighs and picks a feather off the board.',
    {type:'count',m:'tac',n:2,th:['hangingPiece'],go:'taktik',goT:'Zwei Rätsel lösen',goT_en:'Solve two puzzles',say:'Wer gut schlagen will, muss wissen, was ungeschützt herumliegt, Kind. Zwei Rätsel.',say_en:'If you want to capture well, you need to know what is lying around unprotected, child. Two puzzles.'},
    'Erna schüttelt die Federn aus ihrem Haar. „Jetzt du.“','Erna shakes the feathers out of her hair. “Your turn.”'),
   N_('nk2','Die große Schlacht','The great battle','erna','Ben stellt die Figuren auf, die Kissen griffbereit. „Jeder Schlagzug ein Kissen!“','Ben sets up the pieces, pillows at the ready. “One pillow for every capture!”',
    {type:'duel',bot:'ben',need:'win',cond:{caps:6},say:'Gewinn gegen Ben und schlag mindestens sechsmal. Aber nur, was sich lohnt!',say_en:'Beat Ben and capture at least six times. But only what’s worth it!',cf:'Gewinnen und mindestens sechsmal schlagen.',cf_en:'Win and capture at least six times.'},
    'Ben liegt unter einem Federberg und lacht. Du bekommst den Kissen-Sticker.','Ben lies under a mountain of feathers, laughing. You get the pillow sticker.',{nar:'kissen'})]},
- {id:'kroete',d:y=>new Date(y,4,23),ico:'🐢',g:['#a8d8a0','#2f6b3a'],t:'Weltschildkrötentag',t_en:'World Turtle Day',steps:[
+ {id:'kroete',d:y=>new Date(y,4,23),ico:'🐢',g:[ART.leaf74,ART.leaf30],t:'Weltschildkrötentag',t_en:'World Turtle Day',steps:[
   N_('ns1','Langsam ist schnell','Slow is fast','theo','Am Teich sonnt sich eine alte Schildkröte. Theo schaut ihr lange zu. „Weißt du, warum sie so alt wird? Sie hat es nie eilig. Genau wie Vera.“','An old turtle is sunning itself by the pond. Theo watches it for a long time. “Do you know why it gets so old? It’s never in a hurry. Just like Vera.”',
    {type:'count',m:'end',n:1,go:'endspiel',eg:'kpk',goT:'Ein Endspiel spielen',goT_en:'Play an endgame',say:'Ein Endspiel in Ruhe, Zug um Zug. Wer langsam spielt, spielt genau.',say_en:'An endgame, calmly, move by move. Whoever plays slowly plays precisely.'},
    'Die Schildkröte ist zwei Meter weitergekommen. Theo ist zufrieden.','The turtle has moved two metres. Theo is satisfied.'),
   N_('ns2','Das lange Spiel','The long game','theo','Vera kommt den Weg entlang, ohne Eile. „Heute spielen wir lang“, sagt sie. „Wer zuerst die Geduld verliert, verliert.“','Vera comes along the path, in no hurry. “Today we play long,” she says. “Whoever loses patience first, loses.”',
    {type:'duel',bot:'vera',need:'play',cond:{minMoves:40},say:'Spiel mindestens 40 Züge gegen Vera. Langsam wie die Schildkröte – das Ergebnis ist egal.',say_en:'Play at least 40 moves against Vera. Slow as the turtle – the result doesn’t matter.',cf:'Mindestens 40 Züge spielen.',cf_en:'Play at least 40 moves.'},
    'Die Schildkröte ist am Ziel – und du auch. Du bekommst den Schildkröten-Sticker.','The turtle has arrived – and so have you. You get the turtle sticker.',{nar:'kroete'})]},
- {id:'panik',d:y=>new Date(y,5,18),ico:'😱',g:['#9ecbf0','#2a5a8a'],t:'Internationaler Panik-Tag',t_en:'International Panic Day',steps:[
+ {id:'panik',d:y=>new Date(y,5,18),ico:'😱',g:[ART.sky78,ART.sky35],t:'Internationaler Panik-Tag',t_en:'International Panic Day',steps:[
   N_('nn1','Keine Panik','Don’t panic','theo','Theo hängt ein Schild an die Hüttentür: „Heute ist Panik-Tag. Hier nicht.“ Drinnen wartet Kai mit der Schachuhr.','Theo hangs a sign on the hut door: “Today is Panic Day. Not in here.” Inside, Kai is waiting with the chess clock.',
    {type:'count',m:'tac',n:3,th:['defensiveMove'],go:'taktik',goT:'Drei Rätsel lösen',goT_en:'Solve three puzzles',say:'Wenn es brennt: erst atmen, dann verteidigen. Drei Verteidigungsaufgaben.',say_en:'When things are on fire: breathe first, then defend. Three defence puzzles.'},
    'Theo klopft dir auf die Schulter. „Ruhig bleiben. Jetzt kommt Kai.“','Theo pats you on the shoulder. “Stay calm. Here comes Kai.”'),
   N_('nn2','Drei Minuten','Three minutes','theo','Kai stellt die Uhr auf drei Minuten. „Panik?“, grinst er.','Kai sets the clock to three minutes. “Panicking?” he grins.',
    {type:'duel',bot:'kai',need:'play',tc:'3+2',say:'Eine Blitzpartie gegen Kai, 3 Minuten plus 2 Sekunden. Spiel sie einfach zu Ende – keine Panik.',say_en:'A blitz game against Kai, 3 minutes plus 2 seconds. Just play it to the end – don’t panic.'},
    'Du hast nicht in Panik gespielt. Kai nickt anerkennend. Du bekommst den Ruhe-Sticker.','You didn’t panic. Kai nods approvingly. You get the calm sticker.',{nar:'panik'})]},
- {id:'welt',big:true,d:y=>new Date(y,6,20),ico:'♟️',g:['#d9c08a','#3a2e1a'],boss:'turm',t:'Weltschachtag',t_en:'World Chess Day',steps:[
+ {id:'welt',big:true,d:y=>new Date(y,6,20),ico:'♟️',g:[ART.amber70,ART.amber16],boss:'turm',t:'Weltschachtag',t_en:'World Chess Day',steps:[
   N_('nw1','Besuch aus dem Turm','A visit from the tower','irina','Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm. „Einmal im Jahr“, sagt er, „spiele ich gegen jeden, der sich traut.“ Irina steht schon neben dir.','On World Chess Day a carriage stops in front of the inn. Out steps Turmalin, the master from the black tower. “Once a year,” he says, “I play anyone who dares.” Irina is already standing beside you.',
    {type:'count',m:'tac',n:2,th:['mateIn2'],go:'taktik',goT:'Zwei Rätsel lösen',goT_en:'Solve two puzzles',say:'Zwei Matt-in-zwei zum Aufwärmen. Gegen Turmalin brauchst du einen klaren Kopf.',say_en:'Two mate-in-two puzzles to warm up. Against Turmalin you need a clear head.'},
    'Irina nickt einmal. Das reicht.','Irina nods once. That is enough.'),
   N_('nw2','Das Dorfsimultan','The village simul','irina','Turmalin spielt an zwölf Brettern gleichzeitig. Bei dir bleibt er etwas länger stehen.','Turmalin plays twelve boards at once. At yours he stays a little longer.',
    {type:'duel',bot:'turm',need:'face',tc:'15+10',say:'Spiel gegen Turmalin. Gewinnen musst du nicht – aber gib alles.',say_en:'Play against Turmalin. You don’t have to win – but give it everything.'},
    'Turmalin reicht dir die Hand. „Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.','Turmalin shakes your hand. “Until next year.” You get the World Chess Day sticker.',{nar:'welt',outLose:'Turmalin reicht dir trotzdem die Hand. „Du hast dich getraut. Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.',outLose_en:'Turmalin shakes your hand anyway. “You dared. Until next year.” You get the World Chess Day sticker.'})]},
- {id:'faul',d:y=>new Date(y,7,10),ico:'🦥',g:['#c8b89a','#5a4a2a'],t:'Faulpelz-Tag',t_en:'Lazy Day',steps:[
+ {id:'faul',d:y=>new Date(y,7,10),ico:'🦥',g:[ART.amber69b,ART.amber26b],t:'Faulpelz-Tag',t_en:'Lazy Day',steps:[
   N_('nf1','Die Hängematte','The hammock','gustav','Gustav liegt in einer Hängematte vor dem Wirtshaus. „Faulpelz-Tag“, murmelt er. „Löse ein paar Matt-in-eins. Mehr Arbeit ist heute verboten.“','Gustav lies in a hammock outside the inn. “Lazy Day,” he mumbles. “Solve a few mate-in-ones. Any more work is forbidden today.”',
    {type:'count',m:'tac',n:3,th:['mateIn1'],go:'taktik',goT:'Drei Rätsel lösen',goT_en:'Solve three puzzles',say:'Drei Matt-in-eins. Ein Zug, fertig, Hängematte.',say_en:'Three mate-in-ones. One move, done, hammock.'},
    'Gustav schnarcht zufrieden.','Gustav snores contentedly.'),
   N_('nf2','Schnell fertig','Done quickly','gustav','Mira hat einen Liegestuhl mitgebracht. „Ich will heute früh fertig sein“, sagt sie. „Du auch?“','Mira has brought a deckchair. “I want to be done early today,” she says. “You too?”',
    {type:'duel',bot:'mira',need:'win',cond:{maxMoves:30},say:'Gewinn gegen Mira in höchstens 30 Zügen. Dann ab in die Hängematte.',say_en:'Beat Mira in at most 30 moves. Then off to the hammock.',cf:'Gewinnen in höchstens 30 Zügen.',cf_en:'Win in at most 30 moves.'},
    'Mira gähnt. „Schon vorbei? Perfekt.“ Du bekommst den Faulpelz-Sticker.','Mira yawns. “Over already? Perfect.” You get the lazybones sticker.',{nar:'faul'})]},
- {id:'pirat',big:true,d:y=>new Date(y,8,19),ico:'🏴‍☠️',g:['#7fb0c8','#1c3a4a'],boss:'kapt',t:'Sprich-wie-ein-Pirat-Tag',t_en:'Talk Like a Pirate Day',steps:[
+ {id:'pirat',big:true,d:y=>new Date(y,8,19),ico:'🏴‍☠️',g:[ART.sky64b,ART.sky20],boss:'kapt',t:'Sprich-wie-ein-Pirat-Tag',t_en:'Talk Like a Pirate Day',steps:[
   N_('nr1','Ahoi, Landratte!','Ahoy, landlubber!','theo','Auf dem Dorfteich schaukelt ein Floß mit Totenkopfflagge. Ein Mann mit Holzbein ruft: „Ahoi! Käpt’n Krummbein! Ich entere jedes Brett und plündere jede Figur!“ Theo seufzt: „Der spielt nur Gambits. Lern, wo die Gabeln liegen.“','A raft with a skull-and-crossbones flag bobs on the village pond. A man with a wooden leg calls out: “Ahoy! Captain Crookleg! I board every board and plunder every piece!” Theo sighs: “He only plays gambits. Learn where the forks are.”',
    {type:'count',m:'tac',n:2,th:['fork'],go:'taktik',goT:'Zwei Rätsel lösen',goT_en:'Solve two puzzles',say:'Zwei Gabeln finden. Ein Pirat lässt immer etwas offen liegen.',say_en:'Find two forks. A pirate always leaves something lying open.'},
    '„Arrr“, sagt Theo. Du schaust ihn an. Er tut so, als hätte er nichts gesagt.','“Arrr,” says Theo. You look at him. He pretends he didn’t say anything.'),
   N_('nr2','Entern!','Board her!','theo','Krummbein stellt die Figuren auf ein Fass. „Wer verliert, schrubbt das Deck!“','Crookleg sets the pieces up on a barrel. “Whoever loses scrubs the deck!”',
    {type:'duel',bot:'kapt',need:'win',say:'Gewinn gegen den Käpt’n. Nimm seine Gambit-Bauern ruhig – aber entwickle dich dabei.',say_en:'Beat the captain. Feel free to take his gambit pawns – but keep developing.'},
    'Krummbein schrubbt fluchend das Deck. Du bekommst den Piraten-Sticker.','Crookleg scrubs the deck, cursing. You get the pirate sticker.',{nar:'pirat'})]},
- {id:'angst',d:y=>new Date(y,9,13),ico:'👻',g:['#8a8a9a','#2a2a3a'],t:'Stell-dich-deinen-Ängsten-Tag',t_en:'Face Your Fears Day',steps:[
+ {id:'angst',d:y=>new Date(y,9,13),ico:'👻',g:[ART.grey57,ART.blue20],t:'Stell-dich-deinen-Ängsten-Tag',t_en:'Face Your Fears Day',steps:[
   N_('na1','Die Höhle ruft','The cave calls','fridolin','Fridolin steht mit der Laterne am Höhleneingang. „Heute stellen wir uns dem, was wir fürchten“, sagt er. „Bei Ihnen: der eigene Schatten.“','Fridolin stands at the cave entrance with his lantern. “Today we face what we fear,” he says. “In your case: your own shadow.”',
    {type:'count',m:'tac',n:2,th:['defensiveMove','hangingPiece'],go:'taktik',goT:'Zwei Rätsel lösen',goT_en:'Solve two puzzles',say:'Zwei Aufgaben – genau die Art Fehler, die Ihr Schatten liebt.',say_en:'Two puzzles – exactly the kind of mistake your shadow loves.'},
    'Die Laterne flackert. Etwas bewegt sich in der Höhle.','The lantern flickers. Something moves in the cave.'),
   N_('na2','Auge in Auge','Eye to eye','fridolin','Der Schatten setzt sich dir gegenüber. Diesmal hast du keine Angst.','The shadow sits down opposite you. This time you are not afraid.',
    {type:'duel',bot:'schatten',need:'face',say:'Spielen Sie gegen Ihren Schatten. Das Ergebnis ist zweitrangig – stellen Sie sich ihm.',say_en:'Play against your shadow. The result is secondary – face it.'},
    'Der Schatten verbeugt sich und löst sich auf. Du bekommst den Mut-Sticker.','The shadow bows and dissolves. You get the courage sticker.',{nar:'angst',outLose:'Der Schatten hat gewonnen – aber du hast dich ihm gestellt. Du bekommst den Mut-Sticker.',outLose_en:'The shadow won – but you faced it. You get the courage sticker.'})]},
- {id:'einhorn',d:y=>new Date(y,10,1),ico:'🦄',g:['#f5c2e7','#8a4a9a'],t:'Tag des Einhorns',t_en:'Unicorn Day',steps:[
+ {id:'einhorn',d:y=>new Date(y,10,1),ico:'🦄',g:[ART.pink86,ART.purple45],t:'Tag des Einhorns',t_en:'Unicorn Day',steps:[
   N_('ne1','Pferde mit Horn','Horses with horns','gustav','Lotte hat jedem Springer ein Papierhorn aufgeklebt. „Einhörner!“, ruft sie. Gustav lacht: „Dann zeig mal, wie Einhörner gabeln.“','Lotte has stuck a paper horn on every knight. “Unicorns!” she shouts. Gustav laughs: “Then show me how unicorns fork.”',
    {type:'count',m:'tac',n:3,th:['fork'],go:'taktik',goT:'Drei Rätsel lösen',goT_en:'Solve three puzzles',say:'Drei Gabeln. Am liebsten mit dem Springer – äh, Einhorn.',say_en:'Three forks. Preferably with the knight – er, unicorn.'},
    'Gustav hört Lotte kichern. „Bereit?“','Gustav hears Lotte giggling. “Ready?”'),
   N_('ne2','Einhorn-Jagd','Unicorn hunt','gustav','Lotte stellt ihre Einhörner auf. „Meine sind die schönsten!“','Lotte sets up her unicorns. “Mine are the prettiest!”',
    {type:'duel',bot:'lotte',need:'win',cond:{ncaps:2},say:'Gewinn gegen Lotte und schlag mindestens zweimal mit einem Einhorn – also einem Springer.',say_en:'Beat Lotte and capture at least twice with a unicorn – that is, a knight.',cf:'Gewinnen und mindestens zweimal mit einem Springer schlagen.',cf_en:'Win and capture at least twice with a knight.'},
    'Lotte schenkt dir ein Papierhorn. Du bekommst den Einhorn-Sticker.','Lotte gives you a paper horn. You get the unicorn sticker.',{nar:'einhorn'})]},
- {id:'socke',d:y=>new Date(y,11,4),ico:'🧦',g:['#f0b87a','#8a4a1a'],t:'Tag der Socke',t_en:'Sock Day',steps:[
+ {id:'socke',d:y=>new Date(y,11,4),ico:'🧦',g:[ART.amber71,ART.amber32b],t:'Tag der Socke',t_en:'Sock Day',steps:[
   N_('no1','Strickstunde','Knitting hour','erna','Erna strickt Socken für das ganze Dorf. „Jede Masche zählt“, sagt sie, „genau wie im Endspiel.“','Erna is knitting socks for the whole village. “Every stitch counts,” she says, “just like in the endgame.”',
    {type:'count',m:'end',n:1,go:'endspiel',eg:'kqk',goT:'Ein Endspiel spielen',goT_en:'Play an endgame',say:'Ein Endspiel, Kind: Dame gegen König. Masche für Masche zum Matt.',say_en:'An endgame, child: queen against king. Stitch by stitch to mate.'},
    'Die erste Socke ist fertig. Sie passt Ben.','The first sock is finished. It fits Ben.'),
@@ -4408,11 +4567,11 @@ function narCard(){const now=new Date(),open=HNAR.filter(narOpen),nx=HNAR.filter
  const sub=open.length?`<small><span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span>: ${esc(HL(open[0],'t'))}</small>`:nx?`<small><span>${esc(stT(['Nächstes Blatt','Next sheet']))}</span>: ${esc(narFmt(nx.d))}</small>`:'';
  return`<button class="hjch hjspec narcard${open.length?' narnow':''}" id="narb"><span class="hjimg sm narpad"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="hjcht"><small>${icon('cal')} ${have} / ${HNAR.length} Sticker</small><b>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</b>${sub}</span></button>`}
 function narAlbum(){const tiles=HNAR.map(c=>{const op=narOpen(c),hv=narHave(c),d=narStart(c)||narNext(c);
-  return`<button class="nart${hv?' have':''}${op?' open':''}" data-narch="${c.id}"${op||hv?'':' disabled'}><span class="narico" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}${c.big?'<i>★</i>':''}</span><b>${esc(HL(c,'t'))}</b><small>${esc(narFmt(d))}</small><small class="narst">${hv?'✓ '+esc(stT(['gesammelt','collected'])):op?esc(stT(['jetzt offen','open now'])):'🔒'}</small></button>`}).join('');
+  return`<button class="nart${hv?' have':''}${op?' open':''}" data-narch="${c.id}"${op||hv?'':' disabled'}><span class="narico" data-ui="background" style="--ui-background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}${c.big?'<i>★</i>':''}</span><b>${esc(HL(c,'t'))}</b><small>${esc(narFmt(d))}</small><small class="narst">${hv?'✓ '+esc(stT(['gesammelt','collected'])):op?esc(stT(['jetzt offen','open now'])):'🔒'}</small></button>`}).join('');
  const w=hjModal('narw',icon('cal')+' '+esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar'])),`<p class="hint">${esc(stT(['Jeden Monat reißt Gustav ein Blatt ab. Jedes Blatt ist eine Woche lang offen – sammle alle 12 Sticker!','Every month Gustav tears off a sheet. Each sheet is open for one week – collect all 12 stickers!']))}</p><div class="nargrid">${tiles}</div>`);
  w.querySelectorAll('[data-narch]').forEach(b=>b.onclick=()=>{if(b.disabled)return;w.classList.add('hide');document.body.classList.remove('modal-on');HJ.open=b.dataset.narch;HJ.read=null;if(view!='held')goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
-{const st=document.createElement('style');st.textContent=`.narpad{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff!important;color:#2c2c2a;border:2px solid #b3402e;border-top-width:10px}.narday{font-size:var(--fs-xl);font-weight:700;line-height:1}.narmon{font-size:var(--fs-xs);text-transform:uppercase;color:#b3402e}.narnow .narpad{animation:stgpulse 1.6s ease-in-out infinite}.tvmt .narpad.tvmav{border-radius:var(--r-s);border-width:2px;border-top-width:8px;width:40px;height:44px;flex:0 0 40px}.tvmt .narpad .narday{font-size:var(--fs-l)}.tvmt .narpad .narmon{font-size:var(--fs-xs)}.narev.narnow{box-shadow:0 0 0 2px #d8a13a inset}
-.nargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nart{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer;color:inherit}.nart b{font-size:var(--fs-xs);line-height:1.2}.nart small{font-size:var(--fs-xs);color:var(--mute)}.nart[disabled]{cursor:default}.nart:not(.have) .narico{filter:grayscale(1);opacity:.45}.nart.open .narico{filter:none;opacity:1;animation:stgpulse 1.6s ease-in-out infinite}.nart.have{border-color:#d8a13a}.narico{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-2xl)}.narico i{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:var(--fs-s);color:#d8a13a}.nart .narst{font-weight:600}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`.narpad{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--art-white)!important;color:var(--art-grey17);border:2px solid var(--art-red44);border-top-width:10px}.narday{font-size:var(--fs-xl);font-weight:var(--fw-x);line-height:1}.narmon{font-size:var(--fs-xs);text-transform:uppercase;color:var(--art-red44)}.narnow .narpad{animation:stgpulse 1.6s ease-in-out infinite}.tvmt .narpad.tvmav{border-radius:var(--r-s);border-width:2px;border-top-width:8px;width:40px;height:44px;flex:0 0 40px}.tvmt .narpad .narday{font-size:var(--fs-l)}.tvmt .narpad .narmon{font-size:var(--fs-xs)}.narev.narnow{box-shadow:0 0 0 2px var(--art-amber54) inset}
+.nargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}.nart{display:flex;flex-direction:column;align-items:center;gap:calc(var(--sp-1) * 0.75);padding:var(--sp-2) var(--sp-1);border-radius:var(--r-m);border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer;color:inherit}.nart b{font-size:var(--fs-xs);line-height:1.2}.nart small{font-size:var(--fs-xs);color:var(--mute)}.nart[disabled]{cursor:default}.nart:not(.have) .narico{filter:grayscale(1);opacity:.45}.nart.open .narico{filter:none;opacity:1;animation:stgpulse 1.6s ease-in-out infinite}.nart.have{border-color:var(--art-amber54)}.narico{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-2xl)}.narico i{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:var(--fs-s);color:var(--art-amber54)}.nart .narst{font-weight:var(--fw-b)}`;document.head.appendChild(st)}
 
 
 /* ================= Schlag-Effekte und Gegner-Szenen ================= */
@@ -4424,13 +4583,13 @@ function fxLevel(){let v=ls.get('ot-fx','voll');if(!['voll','dezent','aus'].incl
 .fxl{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:visible}
 .fxp{position:absolute;pointer-events:none}
 .fxp .pc{position:absolute;inset:3%}
-.fxsh{position:absolute;inset:0;background:#000;border-radius:var(--r-m);opacity:0}
-.fxsc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;pointer-events:auto;cursor:pointer}
-.fxpo{width:min(52%,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #d4a017;background:#f4ead8 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:min(22cqw,90px);line-height:1}
-.fxbu{position:relative;max-width:82%;background:#fff;color:#2c2c2a;border-radius:var(--r-m);padding:10px 14px;font-size:var(--fs-m);line-height:1.45;text-align:center;opacity:0}
-.fxbu:before{content:"";position:absolute;top:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#fff}
-.fxbu b{display:block;font-weight:600;font-size:var(--fs-xs);color:#854f0b;margin-bottom:2px}
-.fxmini{position:absolute;top:4%;right:4%;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid #d4a017;background:#f4ead8 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:9cqw}
+.fxsh{position:absolute;inset:0;background:var(--art-black);border-radius:var(--r-m);opacity:0}
+.fxsc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);pointer-events:auto;cursor:pointer}
+.fxpo{width:min(52%,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--art-gold);background:var(--art-amber90) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:min(22cqw,90px);line-height:1}
+.fxbu{position:relative;max-width:82%;background:var(--art-white);color:var(--art-grey17);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);font-size:var(--fs-m);line-height:1.45;text-align:center;opacity:0}
+.fxbu:before{content:"";position:absolute;top:-8px;left:50%;margin-left:calc(var(--sp-1) * -2);border:8px solid transparent;border-top:0;border-bottom-color:var(--art-white)}
+.fxbu b{display:block;font-weight:var(--fw-b);font-size:var(--fs-xs);color:var(--art-amber28);margin-bottom:calc(var(--sp-1) * 0.5)}
+.fxmini{position:absolute;top:4%;right:4%;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--art-gold);background:var(--art-amber90) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:9cqw}
 `;document.head.appendChild(st)}
 function fxBoard(){for(const id of['zboard','board']){const b=$(id);if(b&&b.offsetParent&&b.offsetWidth>0&&b.__cg)return b}return null}
 function fxLayer(bd){const b=bd||fxBoard();if(!b||!b.offsetParent)return null;const p=b.parentElement;let l=p.querySelector(':scope>.fxl');if(!l){l=document.createElement('div');l.className='fxl';p.appendChild(l)}l.style.containerType='inline-size';return{b,l}}
@@ -4441,9 +4600,9 @@ const fxA=(e,k,o)=>{let a=null;try{a=e.animate(k,Object.assign({fill:'forwards'}
 function fxTheme(){const id=(curChar()||{}).id;return id=='kai'?'storm':id=='frost'?'ice':id=='schatten'?'shadow':''}
 function fxShards(l,cx,cy,n,col,dist,size){for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.4,d=dist*(.6+Math.random()*.6),p=fxEl(l,{left:cx-size/2+'px',top:cy-size/2+'px',width:size+'px',height:size+'px',background:col,clipPath:'polygon(50% 0,100% 100%,0 70%)'});
  fxA(p,[{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${360+Math.random()*360}deg)`,opacity:0}],{duration:900,easing:'cubic-bezier(.2,.7,.3,1)',rm:1})}}
-function fxStars(l,cx,cy,n,dist){for(let i=0;i<n;i++){const a=Math.random()*6.283,d=dist*(.5+Math.random()*.7),s=fxEl(l,{left:cx-7+'px',top:cy-7+'px',width:'14px',height:'14px',background:'#efa027',clipPath:'polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)'});
+function fxStars(l,cx,cy,n,dist){for(let i=0;i<n;i++){const a=Math.random()*6.283,d=dist*(.5+Math.random()*.7),s=fxEl(l,{left:cx-7+'px',top:cy-7+'px',width:'14px',height:'14px',background:ART.amber55bb,clipPath:'polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)'});
  fxA(s,[{transform:'scale(0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.4)`,opacity:0}],{duration:1100,delay:100,rm:1})}}
-function fxBolt(l,cx,cy,w){const z=fxEl(l,{left:cx-w*.35+'px',top:cy-w*1.6+'px',width:w*.7+'px',height:w*1.6+'px',background:'#efa027',clipPath:'polygon(60% 0,20% 55%,48% 55%,30% 100%,85% 38%,55% 38%,75% 0)'});fxA(z,[{opacity:0},{opacity:1,offset:.15},{opacity:.3,offset:.3},{opacity:1,offset:.45},{opacity:0}],{duration:600,rm:1})}
+function fxBolt(l,cx,cy,w){const z=fxEl(l,{left:cx-w*.35+'px',top:cy-w*1.6+'px',width:w*.7+'px',height:w*1.6+'px',background:ART.amber55bb,clipPath:'polygon(60% 0,20% 55%,48% 55%,30% 100%,85% 38%,55% 38%,75% 0)'});fxA(z,[{opacity:0},{opacity:1,offset:.15},{opacity:.3,offset:.3},{opacity:1,offset:.45},{opacity:0}],{duration:600,rm:1})}
 /* r: Ergebnis von game.move (verbose), by: 'me' | 'bot' */
 function fxMove(r,by,bd,q){fxCap(r,by,bd,q)}
 function fxShake(b){(b.parentElement||b).animate([{transform:'none'},{transform:'translate(-5px,2px)'},{transform:'translate(5px,-2px)'},{transform:'translate(-3px,1px)'},{transform:'none'}],{duration:400})}
@@ -4496,22 +4655,22 @@ function fxWatch(b){if(!b||b.__fx)return;b.__fx=1;b.__fxs=fxSnap(b);b.__fen=fxFe
 function hjSpark2(h,best){const v=h.map(x=>x.r),W=300,H=72,top=12,bot=4,mx=Math.max(best,...v),mn=Math.min(...v),sp=(mx-mn)||1,de=HJ_DE();
  const y=r=>(top+(mx-r)/sp*(H-top-bot)).toFixed(1),x=i=>(2+i/(v.length-1)*(W-8)).toFixed(1);
  const pts=v.map((r,i)=>x(i)+','+y(r)).join(' '),up=v[v.length-1]>=v[0],lx=x(v.length-1),ly=y(v[v.length-1]);
- return`<div class="hhchart ${up?'up':'down'}" title="${de?'Elo-Verlauf deiner letzten '+v.length+' Partien':'Elo trend of your last '+v.length+' games'}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(best)}" y2="${y(best)}" class="hhbest"/><polygon points="${x(0)},${H} ${pts} ${lx},${H}" class="hhfill"/><polyline points="${pts}" class="hhline" vector-effect="non-scaling-stroke"/></svg><span class="hhdot" style="left:${(lx/W*100).toFixed(1)}%;top:${(ly/H*100).toFixed(1)}%"></span><span class="hhbl" style="top:${(y(best)/H*100).toFixed(1)}%">Best ${best}</span><div class="hhax"><span>${de?'vor '+v.length+' Partien':v.length+' games ago'}</span><span>${de?'heute':'today'}</span></div></div>`}
+ return`<div class="hhchart ${up?'up':'down'}" title="${de?'Elo-Verlauf deiner letzten '+v.length+' Partien':'Elo trend of your last '+v.length+' games'}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(best)}" y2="${y(best)}" class="hhbest"/><polygon points="${x(0)},${H} ${pts} ${lx},${H}" class="hhfill"/><polyline points="${pts}" class="hhline" vector-effect="non-scaling-stroke"/></svg><span class="hhdot" data-ui="left top" style="--ui-left:${(lx/W*100).toFixed(1)}%;--ui-top:${(ly/H*100).toFixed(1)}%"></span><span class="hhbl" data-ui="top" style="--ui-top:${(y(best)/H*100).toFixed(1)}%">Best ${best}</span><div class="hhax"><span>${de?'vor '+v.length+' Partien':v.length+' games ago'}</span><span>${de?'heute':'today'}</span></div></div>`}
 function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min(...v),mx=Math.max(...v),W=90,H=22,sp=mx-mn||1;
  const pts=v.map((r,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-2-(r-mn)/sp*(H-4)).toFixed(1)}`).join(' ');
  return`<svg class="hjspark" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
-{const st=document.createElement('style');st.textContent=`.hjelo{display:flex;align-items:baseline;gap:4px;margin:4px 0 2px}.hjelo b{font-size:var(--fs-xl);line-height:1}.hjelo span{font-size:var(--fs-s);color:var(--mute)}.hjelo em{font-style:normal;font-weight:600;color:#2e8b57;font-size:var(--fs-s)}.hjelo em.neg,.hjtoast b.neg{color:#e05252}.hjtoast b{color:#3cb371}.hjelo .hjspark{color:var(--mute)}.hhcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:14px 16px;margin-bottom:10px}
-.hhtop{display:flex;align-items:center;gap:12px}.hhav{position:relative;width:64px;height:64px;flex:none}.hhring{position:absolute;inset:0;width:64px;height:64px}.hhrb{fill:none;stroke:color-mix(in srgb,var(--mute) 25%,transparent);stroke-width:4}.hhrf{fill:none;stroke:#c9963f;stroke-width:4;stroke-linecap:round}
+{const st=document.createElement('style');st.textContent=`.hjelo{display:flex;align-items:baseline;gap:var(--sp-1);margin:var(--sp-1) 0 calc(var(--sp-1) * 0.5)}.hjelo b{font-size:var(--fs-xl);line-height:1}.hjelo span{font-size:var(--fs-s);color:var(--mute)}.hjelo em{font-style:normal;font-weight:var(--fw-b);color:var(--art-pine36);font-size:var(--fs-s)}.hjelo em.neg,.hjtoast b.neg{color:var(--art-red60b)}.hjtoast b{color:var(--art-pine47)}.hjelo .hjspark{color:var(--mute)}.hhcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5) var(--sp-4);margin-bottom:calc(var(--sp-1) * 2.5)}
+.hhtop{display:flex;align-items:center;gap:var(--sp-3)}.hhav{position:relative;width:64px;height:64px;flex:none}.hhring{position:absolute;inset:0;width:64px;height:64px}.hhrb{fill:none;stroke:color-mix(in srgb,var(--mute) 25%,transparent);stroke-width:4}.hhrf{fill:none;stroke:var(--art-amber52);stroke-width:4;stroke-linecap:round}
 .hhav .hjav{position:absolute;inset:6px;width:auto;height:auto;margin:0}.hhname{flex:1;min-width:0}.hhname b{display:block;font-size:var(--fs-l)}.hhname small{color:var(--mute);font-size:var(--fs-s)}
-.hhstreak{display:flex;flex-direction:column;align-items:center;color:#e0803a;font-weight:700;font-size:var(--fs-m);line-height:1.1}.hhstreak small{font-size:var(--fs-xs);color:var(--mute);font-weight:500}
-.hhmid{display:flex;align-items:flex-end;gap:14px;margin-top:12px}.hhelo{flex:none}.hhelo b{font-size:var(--fs-3xl);line-height:1}.hhelo>span{font-size:var(--fs-s);color:var(--mute)}.hhelo small{display:block;font-size:var(--fs-s);margin-top:4px;color:var(--mute)}.hhelo small.pos{color:#2e8b57}.hhelo small.neg{color:#e05252}
-.hhchart{position:relative;flex:1;min-width:0;height:72px;margin-bottom:16px;--c:#2e9e74}.hhchart.down{--c:#e05252}.hhchart svg{width:100%;height:100%;display:block;overflow:visible}.hhline{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.hhfill{fill:var(--c);opacity:.13}.hhbest{stroke:var(--mute);stroke-dasharray:3 3;opacity:.6;vector-effect:non-scaling-stroke}
+.hhstreak{display:flex;flex-direction:column;align-items:center;color:var(--art-amber55bbb);font-weight:var(--fw-x);font-size:var(--fs-m);line-height:1.1}.hhstreak small{font-size:var(--fs-xs);color:var(--mute);font-weight:var(--fw-m)}
+.hhmid{display:flex;align-items:flex-end;gap:calc(var(--sp-1) * 3.5);margin-top:var(--sp-3)}.hhelo{flex:none}.hhelo b{font-size:var(--fs-3xl);line-height:1}.hhelo>span{font-size:var(--fs-s);color:var(--mute)}.hhelo small{display:block;font-size:var(--fs-s);margin-top:var(--sp-1);color:var(--mute)}.hhelo small.pos{color:var(--art-pine36)}.hhelo small.neg{color:var(--art-red60b)}
+.hhchart{position:relative;flex:1;min-width:0;height:72px;margin-bottom:var(--sp-4);--c:var(--art-pine40)}.hhchart.down{--c:var(--art-red60b)}.hhchart svg{width:100%;height:100%;display:block;overflow:visible}.hhline{fill:none;stroke:var(--c);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.hhfill{fill:var(--c);opacity:.13}.hhbest{stroke:var(--mute);stroke-dasharray:3 3;opacity:.6;vector-effect:non-scaling-stroke}
 .hhdot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--c);transform:translate(-50%,-50%)}.hhbl{position:absolute;right:0;transform:translateY(-115%);font-size:var(--fs-xs);color:var(--mute)}.hhax{position:absolute;left:0;right:0;bottom:-16px;display:flex;justify-content:space-between;font-size:var(--fs-xs);color:var(--mute)}
-.hhnochart{flex:1;font-size:var(--fs-xs);color:var(--mute);text-align:right;padding-bottom:4px}
-.hhfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:var(--fs-xs);color:var(--mute)}.hhfoot>div{display:flex;flex-direction:column;gap:5px}
-.hhbar{display:block;height:6px;border-radius:var(--r-xs);background:color-mix(in srgb,var(--mute) 22%,transparent);overflow:hidden}.hhbar i{display:block;height:100%;background:#c9963f;border-radius:var(--r-xs)}
-.hhdots{display:flex;gap:4px}.hhdots i{flex:1;height:6px;border-radius:var(--r-xs);background:color-mix(in srgb,var(--mute) 22%,transparent)}.hhdots i.on{background:#c9963f}
-.cobub.hjsay{flex-direction:row;margin-left:0}.cobub.hjsay .cotx{flex:1;border-radius:4px 16px 16px 16px}.cobub.hjsay .cobtns{justify-content:flex-end}.cobub.hjsay .cobtns .btn{width:auto;flex:none;padding:7px 14px;font-size:var(--fs-s)}
+.hhnochart{flex:1;font-size:var(--fs-xs);color:var(--mute);text-align:right;padding-bottom:var(--sp-1)}
+.hhfoot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-3);border-top:1px solid var(--line);margin-top:var(--sp-3);padding-top:calc(var(--sp-1) * 2.5);font-size:var(--fs-xs);color:var(--mute)}.hhfoot>div{display:flex;flex-direction:column;gap:calc(var(--sp-1) * 1.25)}
+.hhbar{display:block;height:6px;border-radius:var(--r-xs);background:color-mix(in srgb,var(--mute) 22%,transparent);overflow:hidden}.hhbar i{display:block;height:100%;background:var(--art-amber52);border-radius:var(--r-xs)}
+.hhdots{display:flex;gap:var(--sp-1)}.hhdots i{flex:1;height:6px;border-radius:var(--r-xs);background:color-mix(in srgb,var(--mute) 22%,transparent)}.hhdots i.on{background:var(--art-amber52)}
+.cobub.hjsay{flex-direction:row;margin-left:0}.cobub.hjsay .cotx{flex:1;border-radius:var(--r-xs) 16px 16px 16px}.cobub.hjsay .cobtns{justify-content:flex-end}.cobub.hjsay .cobtns .btn{width:auto;flex:none;padding:calc(var(--sp-1) * 1.75) calc(var(--sp-1) * 3.5);font-size:var(--fs-s)}
 @media(min-width:700px){.hhcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:"top mid" "foot mid";column-gap:24px}.hhtop{grid-area:top}.hhmid{grid-area:mid;margin-top:0;align-items:center}.hhfoot{grid-area:foot}.hhchart{height:96px}}
 .hjsparkw{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;align-self:center}.hjsparkw small{font-size:var(--fs-xs);color:var(--mute)}`;document.head.appendChild(st)}
 
@@ -4522,7 +4681,7 @@ function soShareTac(){const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p
 function de2s(s){try{return de(s)}catch(x){return s}}
 
 /* ================= Zugqualität, Stufen, Signaturzüge, Sterbe-Ebene, Drama-Leiste ================= */
-const FXQ={'??':['#a32d2d',1],'?':['#d85a30',1],'?!':['#ba7517',1],'':['#888780',1],'!':['#3b6d11',2],'!!':['#0f6e56',3]};
+const FXQ={'??':[ART.red41,1],'?':[ART.red52,1],'?!':[ART.amber41,1],'':[ART.grey52,1],'!':[ART.lime25,2],'!!':[ART.pine25,3]};
 function fxFen(){try{if(view=='spiel'&&mode=='play'&&game)return game.fen();if(mode=='prep'&&PR&&PR.g)return PR.g.fen()}catch(e){stErr(e)}return null}
 function fxBlitz(){try{const t=String(CK.tc||'off');if(t=='off')return false;return parseFloat(t)<5}catch(e){return false}}
 function fxHeur(d){const gain=FX_V[d.captured]-FX_V[d.piece];
@@ -4548,33 +4707,33 @@ function fxParts(l,cx,cy,n,css,dist,dur){for(let i=0;i<n;i++){const a=i/n*6.283+
 const FX_STAR='polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)';
 /* Sterbe-Ebene: Treffer, Risse, Farbe weicht, Kippen, Seele steigt auf */
 function fxDie(l,vic,cx,cy,w,mine,tier,val){const f=(mine?1.4:1)*(tier==1?.7:1);
- const fl=fxEl(l,{left:cx-w*.45+'px',top:cy-w*.45+'px',width:w*.9+'px',height:w*.9+'px',borderRadius:'50%',background:'#fff'});fxA(fl,[{opacity:.9,transform:'scale(.6)'},{opacity:0,transform:'scale(1.3)'}],{duration:240,rm:1});
+ const fl=fxEl(l,{left:cx-w*.45+'px',top:cy-w*.45+'px',width:w*.9+'px',height:w*.9+'px',borderRadius:'50%',background:ART.white});fxA(fl,[{opacity:.9,transform:'scale(.6)'},{opacity:0,transform:'scale(1.3)'}],{duration:240,rm:1});
  const n=Math.max(1,Math.min(4,Math.round(val/3+tier)));const cr=fxEl(l,{left:cx-w*.5+'px',top:cy-w*.5+'px',width:w+'px',height:w+'px'});
- cr.innerHTML=`<svg width="100%" height="100%" viewBox="0 0 40 40"><g stroke="#2c2c2a" stroke-width="1.6" fill="none" stroke-linecap="round">${['M20 4 L17 14 L22 20 L18 30','M20 20 L30 16 L35 22','M22 20 L12 26 L8 34','M17 14 L8 10'].slice(0,n).map(d=>`<path d="${d}"/>`).join('')}</g></svg>`;
+ cr.innerHTML=`<svg width="100%" height="100%" viewBox="0 0 40 40"><g stroke="var(--art-grey17)" stroke-width="1.6" fill="none" stroke-linecap="round">${['M20 4 L17 14 L22 20 L18 30','M20 20 L30 16 L35 22','M22 20 L12 26 L8 34','M17 14 L8 10'].slice(0,n).map(d=>`<path d="${d}"/>`).join('')}</g></svg>`;
  fxA(cr,[{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.7},{opacity:0}],{duration:800*f,rm:1});
  const pc=vic.querySelector('.pc');if(pc){pc.style.transition='filter .35s';pc.style.filter='grayscale(1) brightness(1.3) opacity(.85)'}
  fxA(vic,[{transform:'rotate(0)',opacity:1},{transform:'rotate(-7deg)',offset:.3},{transform:`rotate(78deg) translate(${w*.12}px,${w*.08}px)`,opacity:0}],{duration:620*f,easing:'cubic-bezier(.5,0,.8,.5)',delay:120,rm:1});
- const so=fxEl(l,{left:cx-w*.2+'px',top:cy-w*.3+'px',width:w*.4+'px',height:w*.5+'px',borderRadius:'50% 50% 40% 40%',background:'rgba(230,241,251,.85)',border:'1px solid #85b7eb'});
+ const so=fxEl(l,{left:cx-w*.2+'px',top:cy-w*.3+'px',width:w*.4+'px',height:w*.5+'px',borderRadius:'50% 50% 40% 40%',background:'rgba(230,241,251,.85)',border:'1px solid var(--art-sky72)'});
  fxA(so,[{transform:'translateY(0) scale(.6)',opacity:0},{transform:`translateY(${-w*.25}px) scale(1)`,opacity:.85,offset:.3},{transform:`translate(${w*.1}px,${-w*1.1}px) scale(.9)`,opacity:0}],{duration:900*f,delay:250,rm:1})}
 /* Signaturzüge: klein (Stufe 2) oder über das ganze Brett (Stufe 3) */
 function fxSig(l,b,a,cx,cy,w,full){const B=fxBoardRect(b,l);
- if(a=='b'){const len=full?B.w*1.5:w*3;const ln=fxEl(l,{left:cx-len/2+'px',top:cy-2+'px',width:len+'px',height:'4px',background:'#fff',borderRadius:'2px'});
+ if(a=='b'){const len=full?B.w*1.5:w*3;const ln=fxEl(l,{left:cx-len/2+'px',top:cy-2+'px',width:len+'px',height:'4px',background:ART.white,borderRadius:'2px'});
   fxA(ln,[{transform:'rotate(-45deg) scaleX(0)',opacity:1},{transform:'rotate(-45deg) scaleX(1)',opacity:1,offset:.35},{transform:'rotate(-45deg) scaleX(1)',opacity:0}],{duration:full?900:500,rm:1});
   if(full){const k=(cy-B.y)+(cx-B.x);const mk=(cl,dx)=>{const e=fxEl(l,{left:B.x+'px',top:B.y+'px',width:B.w+'px',height:B.h+'px',background:'rgba(0,0,0,.16)',clipPath:cl});fxA(e,[{transform:'none',opacity:0},{transform:`translate(${dx}px,${dx}px)`,opacity:1,offset:.45},{transform:'none',opacity:0}],{duration:900,delay:180,rm:1})};
    mk(`polygon(0 0,${Math.min(k,B.w*2)}px 0,0 ${Math.min(k,B.h*2)}px)`,-6);mk(`polygon(${Math.min(k,B.w*2)}px 0,100% 0,100% 100%,0 100%,0 ${Math.min(k,B.h*2)}px)`,6)}}
- if(a=='r'){[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy],i)=>{const ang=Math.atan2(dy,dx)*57.3,d=full?B.w*.6:w*1.4;const ar=fxEl(l,{left:cx-w*.25+'px',top:cy-w*.11+'px',width:w*.5+'px',height:w*.22+'px',background:'#ba7517',clipPath:'polygon(0 35%,65% 35%,65% 0,100% 50%,65% 100%,65% 65%,0 65%)'});
+ if(a=='r'){[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy],i)=>{const ang=Math.atan2(dy,dx)*57.3,d=full?B.w*.6:w*1.4;const ar=fxEl(l,{left:cx-w*.25+'px',top:cy-w*.11+'px',width:w*.5+'px',height:w*.22+'px',background:ART.amber41,clipPath:'polygon(0 35%,65% 35%,65% 0,100% 50%,65% 100%,65% 65%,0 65%)'});
    fxA(ar,[{transform:`rotate(${ang}deg) translateX(0)`,opacity:1},{transform:`rotate(${ang}deg) translateX(${d}px)`,opacity:0}],{duration:full?600:400,delay:i*60,easing:'ease-in',rm:1})});
-  if(full){const pole=fxEl(l,{left:cx+w*.1+'px',top:cy-w*.95+'px',width:'2px',height:w*.95+'px',background:'#444441',transformOrigin:'50% 100%'}),fl=fxEl(l,{left:cx+w*.1+2+'px',top:cy-w*.95+'px',width:w*.5+'px',height:w*.32+'px',background:'#a32d2d',transformOrigin:'0 50%'});
+  if(full){const pole=fxEl(l,{left:cx+w*.1+'px',top:cy-w*.95+'px',width:'2px',height:w*.95+'px',background:ART.grey26b,transformOrigin:'50% 100%'}),fl=fxEl(l,{left:cx+w*.1+2+'px',top:cy-w*.95+'px',width:w*.5+'px',height:w*.32+'px',background:ART.red41,transformOrigin:'0 50%'});
    fxA(pole,[{transform:'scaleY(0)'},{transform:'scaleY(1)',offset:.2},{transform:'scaleY(1)',offset:.85},{transform:'scaleY(1)',opacity:0}],{duration:1500,delay:500,rm:1});fxA(fl,[{transform:'scaleX(0)'},{transform:'scaleX(1)',offset:.3},{transform:'scaleX(.8)',offset:.5},{transform:'scaleX(1)',offset:.85},{opacity:0}],{duration:1400,delay:650,rm:1})}}
- if(a=='n'){const steps=full?[[0,2],[0,1],[1,1],[1,0],[0,0]]:[[0,1],[0,0]];steps.forEach((p,i)=>{const t=fxEl(l,{left:cx-w/2-p[0]*w+'px',top:cy-w/2+p[1]*w+'px',width:w+'px',height:w+'px',background:'#efa027'});fxA(t,[{opacity:0},{opacity:.5},{opacity:0}],{duration:500,delay:i*100,rm:1})});
-  fxParts(l,cx,cy+w*.3,full?8:3,{width:'6px',height:'6px',borderRadius:'50%',background:'#b4b2a9'},w*(full?1.4:.6),600)}
- if(a=='q'){for(let i=0;i<8;i++){const h=full?B.w*.7:w*1.4,r=fxEl(l,{left:cx-1.5+'px',top:cy-h+'px',width:'3px',height:h+'px',background:'#efa027',transformOrigin:'50% 100%'});
+ if(a=='n'){const steps=full?[[0,2],[0,1],[1,1],[1,0],[0,0]]:[[0,1],[0,0]];steps.forEach((p,i)=>{const t=fxEl(l,{left:cx-w/2-p[0]*w+'px',top:cy-w/2+p[1]*w+'px',width:w+'px',height:w+'px',background:ART.amber55bb});fxA(t,[{opacity:0},{opacity:.5},{opacity:0}],{duration:500,delay:i*100,rm:1})});
+  fxParts(l,cx,cy+w*.3,full?8:3,{width:'6px',height:'6px',borderRadius:'50%',background:ART.grey68},w*(full?1.4:.6),600)}
+ if(a=='q'){for(let i=0;i<8;i++){const h=full?B.w*.7:w*1.4,r=fxEl(l,{left:cx-1.5+'px',top:cy-h+'px',width:'3px',height:h+'px',background:ART.amber55bb,transformOrigin:'50% 100%'});
   fxA(r,[{opacity:0,transform:`rotate(${i*45}deg) scaleY(.1)`},{opacity:.9,transform:`rotate(${i*45}deg) scaleY(1)`,offset:.4},{opacity:0,transform:`rotate(${i*45}deg) scaleY(1)`}],{duration:full?900:500,rm:1})}}
- if(a=='k'){const rg=fxEl(l,{left:cx-w*.55+'px',top:cy-w*.55+'px',width:w*1.1+'px',height:w*1.1+'px',borderRadius:'50%',border:'3px solid #ba7517'});fxA(rg,[{transform:'scale(.4)',opacity:1},{transform:`scale(${full?8:2})`,opacity:0}],{duration:full?900:500,rm:1});
+ if(a=='k'){const rg=fxEl(l,{left:cx-w*.55+'px',top:cy-w*.55+'px',width:w*1.1+'px',height:w*1.1+'px',borderRadius:'50%',border:'3px solid var(--art-amber41)'});fxA(rg,[{transform:'scale(.4)',opacity:1},{transform:`scale(${full?8:2})`,opacity:0}],{duration:full?900:500,rm:1});
   if(full){const me=b.querySelectorAll(`piece.${fxBoardSide(b)=='w'?'white':'black'}`);me.forEach((p,i)=>{try{p.animate([{scale:'1'},{scale:'1 .86',offset:.4},{scale:'1'}],{duration:700,delay:250+i*25})}catch(x){}})}}
- if(a=='p'){if(full){const row=Math.round((cy-B.y)/w-.5);for(let x=0;x<8;x++){const gx=B.x+x*w;if(Math.abs(gx+w/2-cx)<w/2)continue;const g=fxEl(l,{left:gx+'px',top:B.y+row*w+'px',width:w+'px',height:w+'px'});g.innerHTML=`<span class="pc w pp" style="opacity:.75;filter:brightness(1.6)"></span>`;
+ if(a=='p'){if(full){const row=Math.round((cy-B.y)/w-.5);for(let x=0;x<8;x++){const gx=B.x+x*w;if(Math.abs(gx+w/2-cx)<w/2)continue;const g=fxEl(l,{left:gx+'px',top:B.y+row*w+'px',width:w+'px',height:w+'px'});g.innerHTML=`<span class="pc w pp" data-ui="highlight"></span>`;
    fxA(g,[{transform:`translateY(${w*.5}px)`,opacity:0},{transform:'translateY(0)',opacity:1,offset:.4},{transform:`translateY(${-w*.3}px)`,opacity:0}],{duration:900,delay:Math.abs(gx-cx)/w*60,rm:1})}}
-  else{const p=fxEl(l,{left:cx-w*.4+'px',top:cy-w*.4+'px',width:w*.8+'px',height:w*.8+'px',borderRadius:'50%',border:'2px solid #d3d1c7'});fxA(p,[{transform:'scale(.3)',opacity:1},{transform:'scale(1.3)',opacity:0}],{duration:400,rm:1})}}}
+  else{const p=fxEl(l,{left:cx-w*.4+'px',top:cy-w*.4+'px',width:w*.8+'px',height:w*.8+'px',borderRadius:'50%',border:'2px solid var(--art-grey80)'});fxA(p,[{transform:'scale(.3)',opacity:1},{transform:'scale(1.3)',opacity:0}],{duration:400,rm:1})}}}
 function fxBoardSide(b){try{if(view=='spiel'&&mode=='play')return side}catch(e){stErr(e)}return'w'}
 function fxFlash(l,b,col,op,dur){const B=fxBoardRect(b,l);const e=fxEl(l,{left:B.x+'px',top:B.y+'px',width:B.w+'px',height:B.h+'px',background:col,borderRadius:'6px'});fxA(e,[{opacity:0},{opacity:op},{opacity:0}],{duration:dur,rm:1})}
 /* Hauptablauf eines Schlags */
@@ -4584,12 +4743,12 @@ function fxCap(r,by,bd,q){
  const w=R.w,cx=R.x+w/2,cy=R.y+w/2,col=r.color=='w'?'b':'w';q=q||'';let tier=FXQ[q]?FXQ[q][1]:1;if(lv=='dezent'||fxBlitz())tier=1;
  const mine=inGame&&by=='bot',val=FX_V[r.captured]||1;
  const vic=fxGhost(l,R,col,r.captured);
- if(r.konter)fxFlash(l,b,'#e24b4a',.38,560);else if(mine&&lv=='voll')fxFlash(l,b,'#e24b4a',.16,480);
- if(q=='??')fxFlash(l,b,'#5f5e5a',.28,800);
+ if(r.konter)fxFlash(l,b,ART.red59b,.38,560);else if(mine&&lv=='voll')fxFlash(l,b,ART.red59b,.16,480);
+ if(q=='??')fxFlash(l,b,ART.grey36,.28,800);
  fxDie(l,vic,cx,cy,w,mine,tier,val);
- const th=inGame&&!mine?fxTheme():'',sc=th=='ice'?'#b5d4f4':th=='shadow'?'#2c2c2a':col=='w'?'#f4f1ea':'#1a1a1a';
+ const th=inGame&&!mine?fxTheme():'',sc=th=='ice'?ART.sky83:th=='shadow'?ART.grey17:col=='w'?ART.amber94:ART.grey10;
  if(tier>=2){fxSig(l,b,r.piece,cx,cy,w,tier==3);fxParts(l,cx,cy,tier==3?10:7,{width:w*.28+'px',height:w*.28+'px',background:sc,clipPath:'polygon(50% 0,100% 100%,0 70%)'},w*(tier==3?2:1.4));
-  fxParts(l,cx,cy,tier==3?9:5,{width:'13px',height:'13px',background:'#efa027',clipPath:FX_STAR},w*(tier==3?1.8:1.2),1000);if(th=='storm')fxBolt(l,cx,cy,w);if(lv=='voll')fxShake(b);
+  fxParts(l,cx,cy,tier==3?9:5,{width:'13px',height:'13px',background:ART.amber55bb,clipPath:FX_STAR},w*(tier==3?1.8:1.2),1000);if(th=='storm')fxBolt(l,cx,cy,w);if(lv=='voll')fxShake(b);
   if(inGame&&!mine&&val>=5)fxMini('schreck')}
  else if(q=='?'&&lv=='voll'){try{(b.parentElement||b).animate([{transform:'none'},{transform:'translate(-2px,1px)'},{transform:'translate(2px,-1px)'},{transform:'none'}],{duration:300})}catch(x){}}
  fxBadge(l,cx,cy,w,q,q=='!!');
@@ -4605,28 +4764,28 @@ const FX_LAST={de:{me:{q:['Ich habe dich bis hierher beschützt … pass auf den
 function fxDrama(l,b,v,mine){try{hjAcc(mine?'dramaLoss':'dramaWin')}catch(x){}const T=FX_LAST[HJ_DE()?'de':'en'],pick=a=>a[Math.floor(Math.random()*a.length)];let txt,who='';
  if(mine){txt='„'+pick(T.me[v]||T.me.p)+'“'}else{const c=curChar()||{};txt='„'+((v=='q'&&T.ch[c.id])||pick(T.opp[v]||T.opp.p))+'“';who=c.n||''}
  const B=fxBoardRect(b,l),el=fxEl(l,{left:B.x+'px',top:B.y+B.h+4+'px',width:B.w+'px'},'fxdr');
- el.innerHTML=`<span class="fxdri"><span class="pc ${mine?fxBoardSide(b):(fxBoardSide(b)=='w'?'b':'w')} p${v}"></span></span><span class="fxdrt">${who?`<b>${esc(who)}</b> `:''}${esc(txt)}</span><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true"><path d="M0 10 L10 10 L13 3 L16 17 L19 10 L46 10" stroke="#5dcaa5" stroke-width="2" fill="none"/></svg>`;
+ el.innerHTML=`<span class="fxdri"><span class="pc ${mine?fxBoardSide(b):(fxBoardSide(b)=='w'?'b':'w')} p${v}"></span></span><span class="fxdrt">${who?`<b>${esc(who)}</b> `:''}${esc(txt)}</span><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true"><path d="M0 10 L10 10 L13 3 L16 17 L19 10 L46 10" stroke="var(--art-pine58)" stroke-width="2" fill="none"/></svg>`;
  fxA(el,[{opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none',offset:.12},{opacity:1,transform:'none',offset:.85},{opacity:0}],{duration:2400,rm:1});
- setTimeout(()=>{const p=el.querySelector('path');if(p){p.setAttribute('d','M0 10 L46 10');p.setAttribute('stroke','#e24b4a')}},900)}
-{const st=document.createElement('style');st.textContent=`.fxbad{position:absolute;min-width:22px;height:22px;padding:0 5px;border-radius:var(--r-m);font:600 var(--fs-s)/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;color:#fff;border:2px solid #fff;pointer-events:none;z-index:2}
-.fxdr{position:absolute;display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;box-sizing:border-box;border-radius:var(--r-m);background:#2c2c2a;color:#f1efe8;pointer-events:none;z-index:3}
+ setTimeout(()=>{const p=el.querySelector('path');if(p){p.setAttribute('d','M0 10 L46 10');p.setAttribute('stroke',ART.red59b)}},900)}
+{const st=document.createElement('style');st.textContent=`.fxbad{position:absolute;min-width:22px;height:22px;padding:0 calc(var(--sp-1) * 1.25);border-radius:var(--r-m);font:600 var(--fs-s)/1 system-ui,sans-serif;display:flex;align-items:center;justify-content:center;color:var(--art-white);border:2px solid var(--art-white);pointer-events:none;z-index:2}
+.fxdr{position:absolute;display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);height:40px;padding:0 calc(var(--sp-1) * 2.5);box-sizing:border-box;border-radius:var(--r-m);background:var(--art-grey17);color:var(--art-gold93);pointer-events:none;z-index:3}
 .fxdri{position:relative;width:28px;height:28px;flex:0 0 28px;filter:grayscale(1)}.fxdri .pc{position:absolute;inset:0}
-.fxdrt{flex:1;min-width:0;font-style:italic;font-size:var(--fs-s);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fxdrt b{font-style:normal;color:#fac775}`;document.head.appendChild(st)}
+.fxdrt{flex:1;min-width:0;font-style:italic;font-size:var(--fs-s);line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.fxdrt b{font-style:normal;color:var(--art-amber72b)}`;document.head.appendChild(st)}
 
-{const st=document.createElement('style');st.textContent=`.tvmini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
-.tvmt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--surf,var(--card));border:0;border-radius:var(--r-l);padding:10px 12px;cursor:pointer;color:var(--ink);font:inherit;min-width:0}
+{const st=document.createElement('style');st.textContent=`.tvmini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:calc(var(--sp-1) * 2.5);margin:calc(var(--sp-1) * 2.5) 0}
+.tvmt{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);text-align:left;background:var(--surf,var(--card));border:0;border-radius:var(--r-l);padding:calc(var(--sp-1) * 2.5) var(--sp-3);cursor:pointer;color:var(--ink);font:inherit;min-width:0}
 .tvmt .crest{width:40px;height:46px;flex:0 0 40px}.tvmtx{display:flex;flex-direction:column;min-width:0;flex:1}.tvmtx small{font-size:var(--fs-xs);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tvmtx b{font-size:var(--fs-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvmpr{display:block;height:4px;border-radius:var(--r-xs);background:var(--line);margin:4px 0 2px;overflow:hidden}.tvmpr i{display:block;height:100%;background:var(--ok,#5a9e6f)}
-.tvmtab{width:100%;border-collapse:collapse;margin:10px 0}.tvmtab td{padding:7px 4px;border-bottom:1px solid var(--line)}.tvmtab td:last-child{text-align:right;font-weight:600}
+.tvmtx b{font-size:var(--fs-m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tvmpr{display:block;height:4px;border-radius:var(--r-xs);background:var(--line);margin:var(--sp-1) 0 calc(var(--sp-1) * 0.5);overflow:hidden}.tvmpr i{display:block;height:100%;background:var(--ok,var(--art-pine49))}
+.tvmtab{width:100%;border-collapse:collapse;margin:calc(var(--sp-1) * 2.5) 0}.tvmtab td{padding:calc(var(--sp-1) * 1.75) var(--sp-1);border-bottom:1px solid var(--line)}.tvmtab td:last-child{text-align:right;font-weight:var(--fw-b)}
 #tview .tvmini{order:8}.hjmap2:before{display:none}
-.hjcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:10px}.hjcol>.gl-h{margin:4px 0 0}.hjcol .hjmap{margin-top:8px}
+.hjcols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--sp-1) * 3.5);margin-top:calc(var(--sp-1) * 2.5)}.hjcol>.gl-h{margin:var(--sp-1) 0 0}.hjcol .hjmap{margin-top:var(--sp-2)}
 .hjspec{width:100%}.hjinfo{cursor:default}.hjav2{background-size:cover;background-position:center}
-@media(max-width:699px){.hjcols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}.hjcols .hjmap{gap:6px}.hjcols .hjch{gap:8px;padding:5px;border-radius:var(--r-m)}.hjcols .hjimg.sm{width:44px;height:44px;border-radius:var(--r-s)}.hjcols .hjimg .hjico{font-size:var(--fs-xl)}
+@media(max-width:699px){.hjcols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-2)}.hjcols .hjmap{gap:calc(var(--sp-1) * 1.5)}.hjcols .hjch{gap:var(--sp-2);padding:calc(var(--sp-1) * 1.25);border-radius:var(--r-m)}.hjcols .hjimg.sm{width:44px;height:44px;border-radius:var(--r-s)}.hjcols .hjimg .hjico{font-size:var(--fs-xl)}
  .hjcols .hjcht{min-width:0}.hjcols .hjcht b{font-size:var(--fs-s);line-height:1.2;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hjcols .hjcht small{font-size:var(--fs-xs);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hjcols .hjmap:not(.hjmap2):before{left:26px}}`;document.head.appendChild(st)}
 
 /* ================= Trainer-Seite: alles als kompakte Kacheln mit Popup ================= */
 function tvPop(title,nodes,after){let w=$('tvpw');if(!w){w=document.createElement('div');w.id='tvpw';w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
- w.innerHTML=`<div class="ced hjmod tvpop"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">✕</button></div><div class="ced-b"></div></div>`;
+ w.innerHTML=`<div class="ced hjmod tvpop"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b"></div></div>`;
  const body=w.querySelector('.ced-b'),back=[];nodes.filter(Boolean).forEach(n=>{const ph=document.createComment('tvpop');n.parentNode.insertBefore(ph,n);back.push([n,ph]);body.appendChild(n)});
  w.classList.remove('hide');document.body.classList.add('modal-on');
  const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){stErr(e)}});w.classList.add('hide');document.body.classList.remove('modal-on')};
@@ -4640,14 +4799,14 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
  let h=`<p class="gl-h">${de?'Du':'You'}</p><div class="tvmini">`;
- h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:['#c9a25a','#5b4220'],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
+ h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
  h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${de?'Dein Trainer':'Your coach'}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small></span></button>`;
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
  let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];
-  op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(NAR_DAYS-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" style="background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>${icon('cal')} <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?'✓ '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
-  tr+=tvMini('tvc-ach',hjBadge({ico:'🏅',col:['#c9a25a','#5b4220'],n:aok?1:0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
-  tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:['#9c8fc4','#3e3366'],ok:false},true),de?'Wappen':'Crests',String(B.length),de?'Weekly Missions & Saison':'Weekly missions & season');
+  op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(NAR_DAYS-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" data-ui="background" style="--ui-background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>${icon('cal')} <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?icon('check')+' '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
+  tr+=tvMini('tvc-ach',hjBadge({ico:'🏅',col:[ART.amber57b,ART.amber24],n:aok?1:0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
+  tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:[ART.blue66,ART.blue30],ok:false},true),de?'Wappen':'Crests',String(B.length),de?'Weekly Missions & Saison':'Weekly missions & season');
   const goals=tvLearningGoals(),earned=goals.filter(g=>g.best);
   const top=goals.reduce((a,b)=>a.best>=b.best?a:b);
   tr+=tvMini('tvc-learning',tvLearningCrest(top),esc(T('skill.title')),`${earned.length} / ${goals.length}`,
@@ -4685,15 +4844,15 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
 {const st=document.createElement('style');st.textContent=`#tview .tvbig{display:none!important}#tview #wmach{display:none}.tvpop .tvbig{display:block!important}.tvpop #tvprog .tvpg,.tvpop .tvpg{display:block}
 #tview #tvgrid{order:1}#tview .tvmh{order:2}#tview .tvmini{order:3}#tview #tvtro{order:4}
 .tvmt .tvmav{width:40px;height:40px;flex:0 0 40px;font-size:var(--fs-xl);border-radius:50%;background-size:cover;background-position:center;display:inline-flex;align-items:center;justify-content:center}
-.tvmtx b em{font-style:normal;font-size:var(--fs-xs);font-weight:600}.tvmtx b em.neg{color:#e05252}.tvmtx b em.pos{color:#3cb371}
-.tvmc{align-items:stretch}.tvmsv{display:block;height:30px;margin-top:4px}.tvmsv svg{width:100%;height:30px}.tvmsv .ar{fill:var(--line)}.tvmsv .ln{fill:none;stroke:#c9a06a;stroke-width:3}.tvmsv .pt{display:none}
-.tvmnet{display:block;height:70px;margin-top:2px}.tvmnet svg{width:100%;height:70px}.tvmnet text{display:none}.tvmnet .g{fill:none;stroke:var(--mute);stroke-width:2;opacity:.45}.tvmnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:3}.tvmnet .pt{fill:var(--ok)}
+.tvmtx b em{font-style:normal;font-size:var(--fs-xs);font-weight:var(--fw-b)}.tvmtx b em.neg{color:var(--art-red60b)}.tvmtx b em.pos{color:var(--art-pine47)}
+.tvmc{align-items:stretch}.tvmsv{display:block;height:30px;margin-top:var(--sp-1)}.tvmsv svg{width:100%;height:30px}.tvmsv .ar{fill:var(--line)}.tvmsv .ln{fill:none;stroke:var(--art-amber60bbb);stroke-width:3}.tvmsv .pt{display:none}
+.tvmnet{display:block;height:70px;margin-top:calc(var(--sp-1) * 0.5)}.tvmnet svg{width:100%;height:70px}.tvmnet text{display:none}.tvmnet .g{fill:none;stroke:var(--mute);stroke-width:2;opacity:.45}.tvmnet .poly{fill:color-mix(in srgb,var(--ok) 22%,transparent);stroke:var(--ok);stroke-width:3}.tvmnet .pt{fill:var(--ok)}
 .tvpop .ced-b>#tvnet svg{max-width:420px;margin:0 auto;display:block}`;document.head.appendChild(st)}
 
-{const st=document.createElement('style');st.textContent=`button.ach{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px;border-radius:var(--r-m)}button.ach:hover{background:var(--surf,var(--card))}
-.achc{position:relative;display:inline-block}.achn{position:absolute;right:-4px;bottom:2px;background:#d4a017;color:#2c2c2a;font:700 var(--fs-xs)/1 system-ui,sans-serif;font-style:normal;padding:3px 5px;border-radius:var(--r-s);border:2px solid var(--bg,#fff)}
-.achp{display:block;width:80%;height:4px;border-radius:var(--r-xs);background:var(--line);overflow:hidden;margin:2px auto}.achp i{display:block;height:100%;background:var(--ok,#5a9e6f)}.achp.big{width:100%;height:6px;margin:8px 0 4px}
-.achdet{background:var(--surf,var(--card));border-radius:var(--r-l);padding:12px 14px;margin:0 0 12px}.achdh{display:flex;align-items:center;gap:12px}.achdh .crest{width:52px;height:60px}.achdh>div{flex:1;display:flex;flex-direction:column}.achdh b{font-size:var(--fs-m)}.achdh small{color:var(--mute)}.achdet p{margin:10px 0 0;line-height:1.5}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`button.ach{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:var(--sp-1);border-radius:var(--r-m)}button.ach:hover{background:var(--surf,var(--card))}
+.achc{position:relative;display:inline-block}.achn{position:absolute;right:-4px;bottom:2px;background:var(--art-gold);color:var(--art-grey17);font:700 var(--fs-xs)/1 system-ui,sans-serif;font-style:normal;padding:calc(var(--sp-1) * 0.75) calc(var(--sp-1) * 1.25);border-radius:var(--r-s);border:2px solid var(--bg,var(--art-white))}
+.achp{display:block;width:80%;height:4px;border-radius:var(--r-xs);background:var(--line);overflow:hidden;margin:calc(var(--sp-1) * 0.5) auto}.achp i{display:block;height:100%;background:var(--ok,var(--art-pine49))}.achp.big{width:100%;height:6px;margin:var(--sp-2) 0 var(--sp-1)}
+.achdet{background:var(--surf,var(--card));border-radius:var(--r-l);padding:var(--sp-3) calc(var(--sp-1) * 3.5);margin:0 0 var(--sp-3)}.achdh{display:flex;align-items:center;gap:var(--sp-3)}.achdh .crest{width:52px;height:60px}.achdh>div{flex:1;display:flex;flex-direction:column}.achdh b{font-size:var(--fs-m)}.achdh small{color:var(--mute)}.achdet p{margin:calc(var(--sp-1) * 2.5) 0 0;line-height:1.5}`;document.head.appendChild(st)}
 
 /* ---------- Charakterseite: ein Popup für dich, Trainer, Bots, nachgebaute Spieler und Nextcloud-Spieler ---------- */
 const CP_SK={open:['Eröffnung','Opening'],mid:['Mittelspiel','Middlegame'],end:['Endspiel','Endgame'],tac:['Taktik','Tactics'],safe:['Sicherheit','Safety']};
@@ -4705,7 +4864,7 @@ function cpAchTop(S,max){const de=HJ_DE(),ac=S.ac||{},cn=S.cnt||{};
  return HJ_RA.map(a=>{const n=(ac[a[0]]!=null?ac[a[0]]:cn[a[0]])||0;return{ico:a[2],t:de?a[4]:a[5],lv:Math.floor(n/a[8]),n}}).filter(x=>x.lv>0).sort((x,y)=>y.lv-x.lv||y.n-x.n).slice(0,max||3)}
 function cpSpark(v,best){if(!v||v.length<3)return'';const W=300,H=60,mx=Math.max(best||0,...v),mn=Math.min(...v),sp=(mx-mn)||1,y=r=>(8+(mx-r)/sp*(H-12)).toFixed(1),x=i=>(2+i/(v.length-1)*(W-8)).toFixed(1),pts=v.map((r,i)=>x(i)+','+y(r)).join(' '),up=v[v.length-1]>=v[0];
  return`<div class="hhchart cpch ${up?'up':'down'}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${best?`<line x1="0" x2="${W}" y1="${y(best)}" y2="${y(best)}" class="hhbest"/>`:''}<polygon points="${x(0)},${H} ${pts} ${x(v.length-1)},${H}" class="hhfill"/><polyline points="${pts}" class="hhline" vector-effect="non-scaling-stroke"/></svg><div class="hhax"><span>${HJ_DE()?'vor '+v.length+' Partien':v.length+' games ago'}</span><span>${HJ_DE()?'heute':'today'}</span></div></div>`}
-function cpWdl(w,d,l){const t=w+d+l;if(!t)return'';const P=x=>Math.round(x/t*100);return`<i class="cpwdl"><i style="width:${P(w)}%;background:#2e9e74"></i><i style="width:${P(d)}%;background:color-mix(in srgb,var(--mute) 45%,transparent)"></i><i style="width:${P(l)}%;background:#e05252"></i></i><small>${w} S · ${d} R · ${l} N</small>`}
+function cpWdl(w,d,l){const t=w+d+l;if(!t)return'';const P=x=>Math.round(x/t*100);return`<i class="cpwdl"><i data-ui="width win" style="--ui-width:${P(w)}%"></i><i data-ui="width draw" style="--ui-width:${P(d)}%"></i><i data-ui="width loss" style="--ui-width:${P(l)}%"></i></i><small>${w} S · ${d} R · ${l} N</small>`}
 function cpData(key){const de=HJ_DE(),B=(HJ.board&&HJ.board.list)||[];
  if(key=='held'){const S=HJ.s,o=Object.values(S.opp||{}),w=o.reduce((a,x)=>a+(x.w||0),0),d=o.reduce((a,x)=>a+(x.d||0),0),l=o.reduce((a,x)=>a+(x.l||0),0),ri=B.findIndex(r=>r.me),sk=(typeof TV!='undefined')&&TV.sk,tg=[];
   if(sk){const L=Object.keys(CP_SK).filter(k=>sk[k]&&sk[k].v!=null).sort((a,b)=>sk[b].v-sk[a].v);if(L.length){tg.push(['ok',(de?'stark: ':'strong: ')+CP_SK[L[0]][de?0:1]]);if(L.length>1)tg.push(['bad',(de?'übt noch: ':'working on: ')+CP_SK[L[L.length-1]][de?0:1]])}}
@@ -4727,7 +4886,7 @@ function cpData(key){const de=HJ_DE(),B=(HJ.board&&HJ.board.list)||[];
   elo:c.elo,vs:[o.w||0,o.d||0,o.l||0],tags:tg,acts:lk||(c.bot&&c.status!='ready')?[]:[['prep',de?'Vorbereiten':'Prepare'],['play',de?'Spielen':'Play']],lock:lk?hjLockTx(c.id):'',id:c.id}}
 function cpOpen(key){const D=cpData(key);if(!D)return;const de=HJ_DE();
  const blk=(t,b)=>b?`<div class="cpblk"><div class="cph">${t}</div>${b}</div>`:'';
- let h=`<div class="cphero cp-${D.kind}"><span class="cpbadge">${esc(D.badge)}</span>${D.av}<b class="cpname">${esc(D.n)}</b>${D.sub?`<small>${esc(D.sub)}</small>`:''}${D.q?`<q class="cpq">${esc(D.q)}</q>`:D.edit?`<small class="cpq0">${de?'Noch kein Spruch – tippe auf „Spruch ändern“.':'No motto yet.'}</small>`:''}${D.lock?`<small class="cplock">🔒 ${esc(D.lock)}</small>`:''}</div>`;
+ let h=`<div class="cphero cp-${D.kind}"><span class="cpbadge">${esc(D.badge)}</span>${D.av}<b class="cpname">${esc(D.n)}</b>${D.sub?`<small>${esc(D.sub)}</small>`:''}${D.q?`<q class="cpq">${esc(D.q)}</q>`:D.edit?`<small class="cpq0">${de?'Noch kein Spruch – tippe auf „Spruch ändern“.':'No motto yet.'}</small>`:''}${D.lock?`<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>`:''}</div>`;
  if(D.desc)h+=`<p class="cpdesc">${esc(D.desc)}</p>`;
  if(D.elo!=null)h+=`<div class="cpelo"><div><b>${D.elo||'–'}</b> <span>Elo</span>${D.rank?`<small>${de?'Rang':'Rank'} ${D.rank[0]} ${de?'von':'of'} ${D.rank[1]}</small>`:D.kind!='me'&&D.kind!='nc'?`<small>${de?'Spielstärke':'Strength'}</small>`:''}</div>${D.eh&&D.eh.length>=3?cpSpark(D.eh,D.best):''}</div>`;
  let st='';
@@ -4751,17 +4910,17 @@ function cpOpen(key){const D=cpData(key);if(!D)return;const de=HJ_DE();
  const sv=$('cpqs');if(sv)sv.onclick=()=>{HJ.s.q=String($('cpq').value||'').trim().slice(0,80);hjSave();cpOpen('held')}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cp]');if(!t||t.closest('#cpw,.fxsc,#hjtoast'))return;e.preventDefault();e.stopPropagation();cpOpen(t.dataset.cp)},true);
 {const st=document.createElement('style');st.textContent=`[data-cp]{cursor:pointer}
-.cprav{flex:0 0 32px;width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);font-weight:700;font-size:var(--fs-s);margin-right:8px;background-size:cover;background-position:center}.cprav img{width:100%;height:100%;object-fit:cover}.cprav.hjav[data-av]{font-size:0}
-#cpw .ced{max-width:440px}.cphero{position:relative;text-align:center;padding:18px 12px 14px;margin:0 0 10px;border-radius:var(--r-l);background:color-mix(in srgb,#c9963f 14%,var(--card))}.cphero.cp-nc,.cphero.cp-imp{background:color-mix(in srgb,#4a8fd0 14%,var(--card))}.cphero.cp-coach{background:color-mix(in srgb,#8f7bc8 16%,var(--card))}.cphero.cp-me{background:color-mix(in srgb,#2e9e74 14%,var(--card))}
-.cpbadge{position:absolute;top:10px;right:10px;font-size:var(--fs-xs);padding:3px 9px;border-radius:var(--r-s);background:var(--card);color:var(--mute)}
-.cphero .cpav{width:92px;height:92px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-3xl);border:3px solid #c9963f;background-color:var(--card);background-size:cover;background-position:center;overflow:hidden;flex:none}.cpav img{width:100%;height:100%;object-fit:cover}.cphero .cpav[data-av]{font-size:0}.cphero .cpav.hjav{font-size:var(--fs-3xl);color:#fff}
-.cpname{display:block;font-size:var(--fs-xl);margin-top:8px}.cphero>small{display:block;color:var(--mute);font-size:var(--fs-s)}.cpq{display:block;margin-top:8px;font-style:italic;font-size:var(--fs-s)}.cpq0{display:block;margin-top:8px;color:var(--mute);font-size:var(--fs-xs)}.cplock{display:block;margin-top:6px;color:var(--mute);font-size:var(--fs-xs)}
-.cpdesc{margin:0 0 10px;line-height:1.5;font-size:var(--fs-s)}.cpelo{display:flex;align-items:flex-end;gap:14px;margin:4px 0 20px}.cpelo>div:first-child{flex:none}.cpelo b{font-size:var(--fs-2xl);line-height:1}.cpelo span{font-size:var(--fs-xs);color:var(--mute)}.cpelo small{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:3px}.cpch{height:60px;margin-bottom:0}
-.cpstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.cpst{background:color-mix(in srgb,var(--mute) 10%,transparent);border-radius:var(--r-m);padding:8px 10px;display:flex;flex-direction:column;gap:3px}.cpst span{font-size:var(--fs-xs);color:var(--mute)}.cpst b{font-size:var(--fs-l)}.cpst small{font-size:var(--fs-xs);color:var(--mute)}
+.cprav{flex:0 0 32px;width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);font-weight:var(--fw-x);font-size:var(--fs-s);margin-right:var(--sp-2);background-size:cover;background-position:center}.cprav img{width:100%;height:100%;object-fit:cover}.cprav.hjav[data-av]{font-size:0}
+#cpw .ced{max-width:440px}.cphero{position:relative;text-align:center;padding:calc(var(--sp-1) * 4.5) var(--sp-3) calc(var(--sp-1) * 3.5);margin:0 0 calc(var(--sp-1) * 2.5);border-radius:var(--r-l);background:color-mix(in srgb,var(--art-amber52) 14%,var(--card))}.cphero.cp-nc,.cphero.cp-imp{background:color-mix(in srgb,var(--art-sky55) 14%,var(--card))}.cphero.cp-coach{background:color-mix(in srgb,var(--art-indigo63) 16%,var(--card))}.cphero.cp-me{background:color-mix(in srgb,var(--art-pine40) 14%,var(--card))}
+.cpbadge{position:absolute;top:10px;right:10px;font-size:var(--fs-xs);padding:calc(var(--sp-1) * 0.75) calc(var(--sp-1) * 2.25);border-radius:var(--r-s);background:var(--card);color:var(--mute)}
+.cphero .cpav{width:92px;height:92px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-3xl);border:3px solid var(--art-amber52);background-color:var(--card);background-size:cover;background-position:center;overflow:hidden;flex:none}.cpav img{width:100%;height:100%;object-fit:cover}.cphero .cpav[data-av]{font-size:0}.cphero .cpav.hjav{font-size:var(--fs-3xl);color:var(--art-white)}
+.cpname{display:block;font-size:var(--fs-xl);margin-top:var(--sp-2)}.cphero>small{display:block;color:var(--mute);font-size:var(--fs-s)}.cpq{display:block;margin-top:var(--sp-2);font-style:italic;font-size:var(--fs-s)}.cpq0{display:block;margin-top:var(--sp-2);color:var(--mute);font-size:var(--fs-xs)}.cplock{display:block;margin-top:calc(var(--sp-1) * 1.5);color:var(--mute);font-size:var(--fs-xs)}
+.cpdesc{margin:0 0 calc(var(--sp-1) * 2.5);line-height:1.5;font-size:var(--fs-s)}.cpelo{display:flex;align-items:flex-end;gap:calc(var(--sp-1) * 3.5);margin:var(--sp-1) 0 calc(var(--sp-1) * 5)}.cpelo>div:first-child{flex:none}.cpelo b{font-size:var(--fs-2xl);line-height:1}.cpelo span{font-size:var(--fs-xs);color:var(--mute)}.cpelo small{display:block;font-size:var(--fs-xs);color:var(--mute);margin-top:calc(var(--sp-1) * 0.75)}.cpch{height:60px;margin-bottom:0}
+.cpstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-2);margin-bottom:calc(var(--sp-1) * 2.5)}.cpst{background:color-mix(in srgb,var(--mute) 10%,transparent);border-radius:var(--r-m);padding:var(--sp-2) calc(var(--sp-1) * 2.5);display:flex;flex-direction:column;gap:calc(var(--sp-1) * 0.75)}.cpst span{font-size:var(--fs-xs);color:var(--mute)}.cpst b{font-size:var(--fs-l)}.cpst small{font-size:var(--fs-xs);color:var(--mute)}
 .cpwdl{display:flex;height:6px;border-radius:var(--r-xs);overflow:hidden}.cpwdl>i{display:block;height:100%}
-.cpblk{margin:10px 0}.cph{font-size:var(--fs-xs);color:var(--mute);margin-bottom:6px}.cptags{display:flex;flex-wrap:wrap;gap:6px}.cptag{font-size:var(--fs-xs);padding:4px 10px;border-radius:var(--r-m);background:color-mix(in srgb,#4a8fd0 16%,transparent)}.cptag.ok{background:color-mix(in srgb,#2e9e74 18%,transparent)}.cptag.bad{background:color-mix(in srgb,#e05252 18%,transparent)}.cptag.hot{background:color-mix(in srgb,#e0803a 20%,transparent)}
-.cpach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cpach span{text-align:center;background:color-mix(in srgb,var(--mute) 10%,transparent);border-radius:var(--r-m);padding:8px 4px}.cpach i{display:block;font-style:normal;font-size:var(--fs-xl)}.cpach small{font-size:var(--fs-xs);line-height:1.2;display:block}
-.cpedit{display:flex;gap:6px;margin:10px 0}.cpedit input{flex:1;min-width:0}.cpacts{display:flex;gap:8px;margin-top:14px}.cpacts .btn{flex:1}`;document.head.appendChild(st)}
+.cpblk{margin:calc(var(--sp-1) * 2.5) 0}.cph{font-size:var(--fs-xs);color:var(--mute);margin-bottom:calc(var(--sp-1) * 1.5)}.cptags{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5)}.cptag{font-size:var(--fs-xs);padding:var(--sp-1) calc(var(--sp-1) * 2.5);border-radius:var(--r-m);background:color-mix(in srgb,var(--art-sky55) 16%,transparent)}.cptag.ok{background:color-mix(in srgb,var(--art-pine40) 18%,transparent)}.cptag.bad{background:color-mix(in srgb,var(--art-red60b) 18%,transparent)}.cptag.hot{background:color-mix(in srgb,var(--art-amber55bbb) 20%,transparent)}
+.cpach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}.cpach span{text-align:center;background:color-mix(in srgb,var(--mute) 10%,transparent);border-radius:var(--r-m);padding:var(--sp-2) var(--sp-1)}.cpach i{display:block;font-style:normal;font-size:var(--fs-xl)}.cpach small{font-size:var(--fs-xs);line-height:1.2;display:block}
+.cpedit{display:flex;gap:calc(var(--sp-1) * 1.5);margin:calc(var(--sp-1) * 2.5) 0}.cpedit input{flex:1;min-width:0}.cpacts{display:flex;gap:var(--sp-2);margin-top:calc(var(--sp-1) * 3.5)}.cpacts .btn{flex:1}`;document.head.appendChild(st)}
 
 /* ================= Stufen: schrittweise Heranführung neuer Spieler =================
    Nichts Gespieltes wird gesperrt – nur Zusatzbereiche erscheinen nach und nach, jeweils mit einer kurzen Szene.
@@ -4792,7 +4951,7 @@ const STG=[null,
   f:[['🎯','Gegner-Vorbereitung und Spieler nachbauen','Opponent preparation and rebuilding players'],['✉️','Freunde und Rätsel verschicken','Friends and sending puzzles'],['🧩','Tagesrätsel','Daily puzzle']],
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
-const STG_EL={'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
+const STG_EL={'#free-game':1,'#free-taktik':2,'#free-own':2,'#free-endspiel':4,'#free-gegner':6,'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
  '#swtr':3,'#tdcoach':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
@@ -4834,7 +4993,7 @@ window.addEventListener('click',e=>{const nw=e.target.closest&&e.target.closest(
  const st=STG[+el.dataset.stg];if(st)hjToast('🔒 '+stT(st.l),'')},true);
 {let raf=0;new MutationObserver(()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;try{stgApply()}catch(e){}})}).observe(document.body,{childList:true,subtree:true})}
 {const z=$('zstgall');if(z)z.onchange=()=>{stgAllSet(z.checked);hjSave();stgApply()}}
-{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:'';display:inline-block;width:.8em;height:.8em;margin-left:4px;vertical-align:-1px;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\") center/contain no-repeat}.stgnew{animation:stgpulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px #d8a13a inset;border-radius:var(--r-m)}.stgnew::after{content:' ✨';font-size:.8em}@keyframes stgpulse{0%,100%{background-color:color-mix(in srgb,#d8a13a 10%,transparent)}50%{background-color:color-mix(in srgb,#d8a13a 32%,transparent)}}@media (prefers-reduced-motion:reduce){.stgnew{animation:none;background-color:color-mix(in srgb,#d8a13a 22%,transparent)}}.stglist{list-style:none;margin:10px 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}.stglist li{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:var(--r-m);background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:var(--fs-xl)}.stgallp{text-align:center;margin-top:10px}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`.stgl{opacity:.42;filter:saturate(.3)}.stgl::after{content:'';display:inline-block;width:.8em;height:.8em;margin-left:var(--sp-1);vertical-align:-1px;background:currentColor;-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E\") center/contain no-repeat}.stgnew{animation:stgpulse 1.6s ease-in-out infinite;box-shadow:0 0 0 2px var(--art-amber54) inset;border-radius:var(--r-m)}.stgnew::after{content:' ✨';font-size:.8em}@keyframes stgpulse{0%,100%{background-color:color-mix(in srgb,var(--art-amber54) 10%,transparent)}50%{background-color:color-mix(in srgb,var(--art-amber54) 32%,transparent)}}@media (prefers-reduced-motion:reduce){.stgnew{animation:none;background-color:color-mix(in srgb,var(--art-amber54) 22%,transparent)}}.stglist{list-style:none;margin:calc(var(--sp-1) * 2.5) 0 var(--sp-3);padding:0;display:flex;flex-direction:column;gap:calc(var(--sp-1) * 1.5)}.stglist li{display:flex;gap:var(--sp-2);align-items:center;padding:var(--sp-2) calc(var(--sp-1) * 2.5);border-radius:var(--r-m);background:color-mix(in srgb,var(--mute) 10%,transparent)}.stglist li span{font-size:var(--fs-xl)}.stgallp{text-align:center;margin-top:calc(var(--sp-1) * 2.5)}`;document.head.appendChild(st)}
 try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 
 /* Fortschritt zurücksetzen (⚙️-Menü): Reise, Elo, Erfolge, Serien, Lernfortschritt – gespeicherte Partien bleiben */
@@ -4848,7 +5007,7 @@ function stgResetAsk(){const de=HJ_DE();
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
-{const st=document.createElement('style');st.textContent=`#zreset{color:#b3402e}.rstyes{background:#b3402e!important;border-color:#b3402e!important}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`#zreset{color:var(--art-red44)}.rstyes{background:var(--art-red44)!important;border-color:var(--art-red44)!important}`;document.head.appendChild(st)}
 /* ================= Heute: persönlicher Einstieg =================
    Begrüßung, der eigene Trainer mit einer Empfehlung und ein kleiner Tagesplan (höchstens drei Übungen).
    Der Plan wird einmal am Tag festgelegt (ls ot-today) und hakt sich selbst ab, sobald die Zähler steigen. */
@@ -4873,7 +5032,10 @@ function tdCnt(){const c=(HJ.s&&HJ.s.cnt)||{};return{line:c.line||0,tac:(c.tac||
 function tdWeak(){try{if(!TV.data)return null;const sk=TV.sk||tvSkills();let w=null;TVK.forEach(k=>{const s=sk[k];if(s&&s.v!=null&&s.n>=3&&(!w||s.v<w.v))w={k,v:s.v,l:s.l}});return w&&w.v<6.5?w:null}catch(e){return null}}
 /* Daily tasks are concrete snapshots. Rendering never changes their target. */
 function tdEvents(){try{return JSON.parse(ls.get('ot-training-events','null'))||{seq:0,items:[]}}catch(e){return{seq:0,items:[]}}}
-function tdEvent(kind,payload){const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
+function tdEvent(kind,payload){
+ if(typeof trainingRecord==='function'&&(kind==='tac'||kind==='end'||(kind==='opening'&&payload.passed)))trainingRecord()
+ if(typeof trainingResult==='function')queueMicrotask(trainingResult)
+ const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 // Der Tagesplan folgt der Hauptgeschichte. Die freie Trainerwahl bleibt davon unabhängig.
 function tdMentor(){
  const step=hjActive()
@@ -4958,21 +5120,19 @@ function tdRows(items,offset=0){
  return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
 function tdRender(){
- const el=$('today');if(!el||!HJ.s||view!=='heute')return;
+ const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
  JourneyAtlas.unmount();
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
- const st=stgCur(),sn=hjStreak(),D=HJ.s.day||{},goal=D.d==hjToday()?D.n||0:0,a=(()=>{try{return hjActive()}catch(e){return null}})();
- const chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;
- const kpi=[];
- if(st>=2)kpi.push([`${Math.min(goal,HJ_GOAL)}/${HJ_GOAL}`,stT(['Tagesziel','Daily goal'])]);
- if(sn>0)kpi.push([String(sn),sn==1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row'])]);
- if((HJ.s.eloN||0)>0)kpi.push([String(Math.round(HJ.s.elo||0)),'Elo']);
- kpi.push([`${chI}/${HCH.length}`,stT(['Kapitel','Chapter'])]);
- const av=`style="background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
+ if(view==='training'){
+  trainingRender(el,{tasks,extras,co,first,mins,say:first?.f||say,date,scene})
+  return
+ }
+ const a=hjActive(),chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;
+ const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  el.innerHTML=`
 <section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
@@ -4980,25 +5140,17 @@ function tdRender(){
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(co.n)}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- ${first?`<button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(stT(['Training beginnen','Start training']))}</span> ${tdIc('go')}</button>`:''}
+ <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?stT(['Training beginnen','Start training']):T('tab.train'))}</span> ${tdIc('go')}</button>
 </section>
 <div class="tdcolumns">
-${tasks.length?`<section class="tdplan">
- <div class="tdph"><h3>${esc(stT(['Dein Training heute','Your training today']))}</h3><span>${all?esc(stT(['erledigt','done'])):esc(T('today.duration',{m:mins}))}</span></div>
- <ol class="tdlist">${tdRows(tasks)}</ol>
-</section>`:''}
-<button type="button" class="tdreise" id="tdreise" style="background-image:linear-gradient(180deg,#0000 25%,#101418e6),url('${esc(HJ_IMG)}atlas-s.jpg')">
+<button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
 <small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
 <b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
-${extras.length?`<section class="tdplan tdextras"><div class="tdph"><h3>${esc(T('today.extra'))}</h3></div>
- <ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`:''}
-<section class="tdkpi">${kpi.map(([v,l])=>`<div><b>${esc(v)}</b><small>${esc(l)}</small></div>`).join('')}</section>`;
+`;
  stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
- const entries=tasks.concat(extras)
- el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>{const t=entries[+b.dataset.i];if(t&&t.go)t.go()});
- const g=$('tdgo');if(g)g.onclick=()=>first.go();
+ $('tdgo').onclick=()=>goTab('train')
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){
@@ -5006,7 +5158,7 @@ async function tdOpen(){
  try{const ins=(async()=>{try{if(!TV.data&&window.__SERVER&&typeof api=='function'){TV.data=await api('/api/insights');TV.sk=null}}catch(e){stErr(e)}})();
   await Promise.all([hjSync(),stPull(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
  if(TV.data&&!TV.data.err)try{tvRecordCrests(tvLearningGoals())}catch(e){stErr(e)}
- if(view=='heute')tdRender()}
+ if(view==='heute'||(view==='training'&&!$('trainingFree')))tdRender()}
 /* Reisekarte. Fortschritt und Freischaltung kommen aus der Heldenreise.
  * Weltkoordinaten sind unabhängig von der Fenstergröße. Regionen können
  * links und oberhalb der ersten Illustration beginnen. */
@@ -5066,7 +5218,6 @@ const nextStops=id=>stations.filter(s=>s.from===id)
 const worldLeft=Math.min(...regions.map(r=>r.x)),worldTop=Math.min(...regions.map(r=>r.y))
 const worldWidth=Math.max(...regions.map(r=>r.x+r.w))-worldLeft
 const worldHeight=Math.max(...regions.map(r=>r.y+r.h))-worldTop
-const locationStyle=s=>`left:${100*(s.x-worldLeft)/worldWidth}%;top:${100*(s.y-worldTop)/worldHeight}%`
 const panVectors={left:[-1,0,'links'],right:[1,0,'rechts'],up:[0,-1,'oben'],down:[0,1,'unten']}
 Object.assign(paths,{pan:'M4 12h16M13 5l7 7-7 7',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',reduce:'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6'})
 function visibleWindow(){
@@ -5106,12 +5257,12 @@ function marker(s,age){
  const symbol=active?face('held','',41):won?icon('check',24):!open?icon('lock',19):icon(routes[s.route].symbol,21)
  const a=s.label+' · '+statusOf(s)
  const ageClass=age===0?'yesterday':age===1?'fading':''
- return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)};--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
+ return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" data-ui="left top" style="--ui-left:${100*(s.x-worldLeft)/worldWidth}%;--ui-top:${100*(s.y-worldTop)/worldHeight}%;--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
 }
 function markup(){
  const s=at(pick),{showing,recent}=visibleWindow()
  const visible=stations.filter(st=>showing.has(st.id))
- const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
+ const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" data-ui="left top width height" style="--ui-left:${100*(r.x-worldLeft)/worldWidth}%;--ui-top:${100*(r.y-worldTop)/worldHeight}%;--ui-width:${r.w/worldWidth*100}%;--ui-height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
  const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
  const map=`<div class="atlas ${expanded?'wide':''}">
@@ -5121,7 +5272,7 @@ function markup(){
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
  ${arrows}
  <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div>
- <div class="overview" aria-hidden="true" style="aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
+ <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
 `
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
@@ -5154,7 +5305,7 @@ function updateArrows(){
  const values={left:area.scrollLeft,right:mx-area.scrollLeft,up:area.scrollTop,down:my-area.scrollTop}
  for(const [key,n] of Object.entries(values))$('.pan.'+key).disabled=n<2
  const frame=$('.overview div')
- frame.style.cssText=`left:${100*area.scrollLeft/area.scrollWidth}%;top:${100*area.scrollTop/area.scrollHeight}%;width:${100*area.clientWidth/area.scrollWidth}%;height:${100*area.clientHeight/area.scrollHeight}%`
+ Object.assign(frame.style,{left:`${100*area.scrollLeft/area.scrollWidth}%`,top:`${100*area.scrollTop/area.scrollHeight}%`,width:`${100*area.clientWidth/area.scrollWidth}%`,height:`${100*area.clientHeight/area.scrollHeight}%`})
 }
 function sizeMap(reset=false){
  const area=$('.mapScroll'),canvas=$('.canvas')
@@ -5310,49 +5461,49 @@ function hjLandscape(state,box){
  const bridge=reached('bru2')||state.cnt?.tac>0
  const castle=reached('fes2')||egRes().kpk?.help===false
  const banner=(x,y)=>`<g transform="translate(${x} ${y})" class="jrBanner">
-  <path d="M0 0v-52" stroke="#523524" stroke-width="4"/><circle cy="-53" r="3" fill="#ffdc8d"/>
-  <path class="jrCloth" d="M1-50Q15-56 29-49T55-50L45-39 55-28Q42-21 26-28T1-27Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/></g>`
- const gate=(x,y,open)=>`<g transform="translate(${x} ${y})" class="villageGate ${open?'passable':''}" stroke="#493321" stroke-width="1.7">
-  <ellipse rx="25" ry="5" fill="#503920" opacity=".34" stroke="none"/>
-  <path fill="#d9b786" d="M-21 0v-24h42V0H10v-10a10 10 0 0 0-20 0V0Z"/>
-  <path fill="#a94529" d="M-26-24l8-10h36l8 10Z"/>
-  <path fill="#765034" d="${open?'M-10-17l-5 5V3l5-3ZM10-17l5 5V3l-5-3Z':'M-10 0v-10a10 10 0 0 1 20 0V0ZM0 0v-20M-9-6H9'}"/>
-  <path fill="#ffda77" d="M-17-15h3v6h-3ZM14-15h3v6h-3Z"/></g>`
- const windows=(n,dx)=>Array.from({length:n},(_,i)=>`<path transform="translate(${i*dx} 0)" d="M0 0v-6a2 2 0 0 1 4 0v6Z" fill="#ffe5a0"/>`).join('')
+  <path d="M0 0v-52" stroke="var(--art-amber23)" stroke-width="4"/><circle cy="-53" r="3" fill="var(--art-amber78)"/>
+  <path class="jrCloth" d="M1-50Q15-56 29-49T55-50L45-39 55-28Q42-21 26-28T1-27Z" fill="var(--art-red41b)" stroke="var(--art-amber78)" stroke-width="2"/></g>`
+ const gate=(x,y,open)=>`<g transform="translate(${x} ${y})" class="villageGate ${open?'passable':''}" stroke="var(--art-amber21)" stroke-width="1.7">
+  <ellipse rx="25" ry="5" fill="var(--art-amber22b)" opacity=".34" stroke="none"/>
+  <path fill="var(--art-amber69bb)" d="M-21 0v-24h42V0H10v-10a10 10 0 0 0-20 0V0Z"/>
+  <path fill="var(--art-red41bb)" d="M-26-24l8-10h36l8 10Z"/>
+  <path fill="var(--art-amber33b)" d="${open?'M-10-17l-5 5V3l5-3ZM10-17l5 5V3l-5-3Z':'M-10 0v-10a10 10 0 0 1 20 0V0ZM0 0v-20M-9-6H9'}"/>
+  <path fill="var(--art-amber73)" d="M-17-15h3v6h-3ZM14-15h3v6h-3Z"/></g>`
+ const windows=(n,dx)=>Array.from({length:n},(_,i)=>`<path transform="translate(${i*dx} 0)" d="M0 0v-6a2 2 0 0 1 4 0v6Z" fill="var(--art-amber81)"/>`).join('')
  return `<svg class="scenery" aria-hidden="true" viewBox="${box}" stroke-linejoin="round" stroke-linecap="round">
  <defs>
-  <radialGradient id="lanternLight"><stop stop-color="#fff5a6"/><stop offset=".4" stop-color="#ffc03d" stop-opacity=".8"/><stop offset="1" stop-color="#ff8616" stop-opacity="0"/></radialGradient>
-  <linearGradient id="rainBank" x2="0" y2="1"><stop stop-color="#dedfe3"/><stop offset="1" stop-color="#475775"/></linearGradient>
+  <radialGradient id="lanternLight"><stop stop-color="var(--art-gold83)"/><stop offset=".4" stop-color="var(--art-amber62)" stop-opacity=".8"/><stop offset="1" stop-color="var(--art-amber54b)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rainBank" x2="0" y2="1"><stop stop-color="var(--art-grey88)"/><stop offset="1" stop-color="var(--art-sky37)"/></linearGradient>
  </defs>
- <g fill="#603921" stroke="#39291d" stroke-width="2" opacity=".92">
+ <g fill="var(--art-amber25b)" stroke="var(--art-amber17)" stroke-width="2" opacity=".92">
   <g transform="translate(45 382) rotate(-8)">
    <path d="M-30-6l56 4 6-7-11 20h-37Z"/><path d="M-1 0v-61M-22-41h41"/>
-   <path d="M-19-40Q-11-25-24-11Q-2-16 17-11Q10-24 19-40Z" fill="#3c3540"/>
-   <path d="M-1-60l17 6-17 4Z" fill="#b5472e"/><circle cy="-27" r="4" fill="#f3dfb2"/>
-   <path d="M-5-20l10-4m-10 0 10 4" stroke="#f3dfb2"/><path d="M-28 12q14 4 47 2" stroke="#d7eff2"/>
+   <path d="M-19-40Q-11-25-24-11Q-2-16 17-11Q10-24 19-40Z" fill="var(--art-grey23b)"/>
+   <path d="M-1-60l17 6-17 4Z" fill="var(--art-red45)"/><circle cy="-27" r="4" fill="var(--art-amber83)"/>
+   <path d="M-5-20l10-4m-10 0 10 4" stroke="var(--art-amber83)"/><path d="M-28 12q14 4 47 2" stroke="var(--art-teal90)"/>
   </g>
   <g transform="translate(118 910)">
-   <path d="M-57 7Q-40-8-29-6L-7-23 13-9 24-13 57 7 28 20-29 17Z" fill="#7998ae" stroke="#43637e"/>
-   <path fill="#edf7f6" stroke="#cadce0" d="M-55 6L-30-7-7-25 13-10 24-15 54 6 18 2-3 10-28 1Z"/>
-   <path fill="#366565" d="M-25 0l9-28L-7 0ZM-10-4L1-40 12-4ZM10 3l8-25 9 25Z"/>
-   <path fill="none" stroke="#edf9ff" stroke-width="4" d="M-22-12l6-9 5 8M-5-19L1-32 8-16M14-10l4-6 5 9"/>
+   <path d="M-57 7Q-40-8-29-6L-7-23 13-9 24-13 57 7 28 20-29 17Z" fill="var(--art-sky58)" stroke="var(--art-sky38)"/>
+   <path fill="var(--art-teal95)" stroke="var(--art-teal84)" d="M-55 6L-30-7-7-25 13-10 24-15 54 6 18 2-3 10-28 1Z"/>
+   <path fill="var(--art-teal30)" d="M-25 0l9-28L-7 0ZM-10-4L1-40 12-4ZM10 3l8-25 9 25Z"/>
+   <path fill="none" stroke="var(--art-sky96)" stroke-width="4" d="M-22-12l6-9 5 8M-5-19L1-32 8-16M14-10l4-6 5 9"/>
   </g>
-  <g transform="translate(1400 211)" fill="#b97742">
-   <path d="M-45 0v-35h90V0Z"/><path fill="#4a5160" d="M-53-35l53-29 53 29Z"/>
-   <path d="M-39-5v-26h31v26Zm47 0v-26h31v26Z" fill="#473127"/>
-   <path stroke="#e2bb7d" stroke-width="3" d="M-39-17h31m16 0h31M-27-30v11m8 3v9m37-22v10m9 3v9"/>
-   <path fill="#ffe6aa" d="M0-51l-12-2v9l12 3 12-3v-9Z"/>
+  <g transform="translate(1400 211)" fill="var(--art-amber49b)">
+   <path d="M-45 0v-35h90V0Z"/><path fill="var(--art-sky33)" d="M-53-35l53-29 53 29Z"/>
+   <path d="M-39-5v-26h31v26Zm47 0v-26h31v26Z" fill="var(--art-amber22bb)"/>
+   <path stroke="var(--art-amber69bbb)" stroke-width="3" d="M-39-17h31m16 0h31M-27-30v11m8 3v9m37-22v10m9 3v9"/>
+   <path fill="var(--art-amber83b)" d="M0-51l-12-2v9l12 3 12-3v-9Z"/>
   </g>
-  <g transform="translate(1190 82)" fill="#caad8c" stroke="#504047">
+  <g transform="translate(1190 82)" fill="var(--art-amber67)" stroke="var(--art-grey28)">
    <path d="M-54 0v-24h14v8h14v-20h16v13h19v-25h13v30h17v-9h12V0Z"/>
-   <path fill="#89452d" d="M-58-24l11-16 11 16Zm28-12 12-20 12 20ZM5-48l10-21 11 21Zm30 21 10-14 10 14Z"/>
+   <path fill="var(--art-amber36)" d="M-58-24l11-16 11 16Zm28-12 12-20 12 20ZM5-48l10-21 11 21Zm30 21 10-14 10 14Z"/>
    <g transform="translate(-47 -3)" stroke="none">${windows(9,11)}</g>
   </g>
   <g transform="translate(677 99) rotate(-8)">
    <g class="airship">
-    <path d="M-43-4l-19-12 4 17-4 14 19-12Z" fill="#af4831"/>
-    <ellipse rx="48" ry="21" fill="#f7db92"/>
-    <path d="M-46 0Q-9-27 46 0Q-9 23-46 0" fill="#b65537" stroke="#98512d"/>
+    <path d="M-43-4l-19-12 4 17-4 14 19-12Z" fill="var(--art-red44b)"/>
+    <ellipse rx="48" ry="21" fill="var(--art-amber77)"/>
+    <path d="M-46 0Q-9-27 46 0Q-9 23-46 0" fill="var(--art-red46)" stroke="var(--art-amber39b)"/>
     <path d="M-23 19l11 12h24l10-12M-11 30l-3-10m23 10 5-10" fill="none"/>
     <path d="M-15 29h30l-5 8h-20Z"/>
    </g>
@@ -5361,24 +5512,24 @@ function hjLandscape(state,box){
  ${reached('dorf3')?`<g class="kitchen" transform="translate(399 545)"><circle r="49" fill="url(#lanternLight)"/>${windows(2,8)}</g>`:''}
  ${flag?banner(483,531):''}
  ${gate(507,560,reached('dorf4'))}
- <g transform="translate(403 514)" fill="#fff3dc"><g class="jrSmoke"><ellipse rx="6" ry="9"/><ellipse cx="5" cy="-12" rx="9" ry="10"/><ellipse cy="-23" rx="13" ry="9"/></g></g>
- <g transform="translate(895 329)" fill="#faf6ef" opacity=".65"><path class="jrCloudBank" d="M-89 3q2-21 33-19 10-26 50-16 21-33 60 8 30-7 44 21Q20 9-89 3"/></g>
+ <g transform="translate(403 514)" fill="var(--art-amber93)"><g class="jrSmoke"><ellipse rx="6" ry="9"/><ellipse cx="5" cy="-12" rx="9" ry="10"/><ellipse cy="-23" rx="13" ry="9"/></g></g>
+ <g transform="translate(895 329)" fill="var(--art-amber96)" opacity=".65"><path class="jrCloudBank" d="M-89 3q2-21 33-19 10-26 50-16 21-33 60 8 30-7 44 21Q20 9-89 3"/></g>
  ${HJ_SEASON()?`<g transform="translate(425 717)" fill="white"><g class="jrSnow">${Array.from({length:36},(_,i)=>`<circle cx="${i*71%224}" cy="${i*47%131}" r="${1+i%3*.65}"/>`).join('')}</g></g>`:''}
  <g class="crossing" transform="translate(624 461) rotate(-6)" fill="none" stroke-linecap="round">
-  ${bridge?'<path d="M-75 0Q0 24 74 1" stroke="#ffcb67" stroke-width="7"/><path d="M-75 0Q0 24 74 1" stroke="#764524" stroke-dasharray="1 6" stroke-width="6"/>':'<path d="M-72-9v21m16-17v21m-16-18 16 10" stroke="#683b21" stroke-width="6"/><path d="M-72-3l16 10" stroke="#ffc67a" stroke-width="2"/>'}
+  ${bridge?'<path d="M-75 0Q0 24 74 1" stroke="var(--art-amber70b)" stroke-width="7"/><path d="M-75 0Q0 24 74 1" stroke="var(--art-amber30b)" stroke-dasharray="1 6" stroke-width="6"/>':'<path d="M-72-9v21m16-17v21m-16-18 16 10" stroke="var(--art-amber27bbb)" stroke-width="6"/><path d="M-72-3l16 10" stroke="var(--art-amber74b)" stroke-width="2"/>'}
  </g>
  ${gate(781,566,castle)}
  ${reached('fes2')?banner(807,542):''}
  ${reached('gew2')?'<circle cx="1020" cy="405" r="60" fill="url(#lanternLight)"/>':`<g class="storm" transform="translate(1046 431)">
   <path d="M-85 0Q-98-28-63-31Q-52-54-32-43Q-2-92 32-48Q62-57 69-30Q110-23 88 1Q25 20-85 0" fill="url(#rainBank)" opacity=".86"/>
-  <path d="M-32-6l-12 23h10l-8 22 24-29h-10L-15-6" fill="#ffe8ab"/>
+  <path d="M-32-6l-12 23h10l-8 22 24-29h-10L-15-6" fill="var(--art-amber84)"/>
  </g>`}
  ${reached('turm2')&&state.res?.turm2==='win'?`<g class="summit" transform="translate(751 176)">
-  <path d="M0 9v-59" stroke="#3b241d" stroke-width="4"/>
-  <path class="jrCloth" d="M1-50Q15-56 29-49T62-50L49-36 60-25Q42-18 26-25T1-24Z" fill="#a82f2a" stroke="#ffdc8d" stroke-width="2"/>
-  <path d="M10-44l6 7 6-7 5 9 6-6-4 11-17-3Z" fill="#ffe49e"/>
-  <path d="M-17 2L0-4 17 2V18Q17 31 0 39Q-17 31-17 18Z" fill="#633226" stroke="#ffe49e" stroke-width="3"/>
-  <text y="23" text-anchor="middle" fill="#ffe49e" font-size="21">${esc(hjName().trim().slice(0,1).toUpperCase())}</text></g>`:''}
+  <path d="M0 9v-59" stroke="var(--art-red17)" stroke-width="4"/>
+  <path class="jrCloth" d="M1-50Q15-56 29-49T62-50L49-36 60-25Q42-18 26-25T1-24Z" fill="var(--art-red41b)" stroke="var(--art-amber78)" stroke-width="2"/>
+  <path d="M10-44l6 7 6-7 5 9 6-6-4 11-17-3Z" fill="var(--art-amber81b)"/>
+  <path d="M-17 2L0-4 17 2V18Q17 31 0 39Q-17 31-17 18Z" fill="var(--art-red27b)" stroke="var(--art-amber81b)" stroke-width="3"/>
+  <text y="23" text-anchor="middle" fill="var(--art-amber81b)" font-size="21">${esc(hjName().trim().slice(0,1).toUpperCase())}</text></g>`:''}
  </svg>`
 }
 /* ================= Minispiele: Bauernkloppe, King of the Hill, Würfelschach =================
@@ -5975,6 +6126,212 @@ function epTasks(){
   epCount(q,W.th,3,'ot-quest',30,()=>hjToast(stT(['Persönliche Quest geschafft!','Personal quest done!']),30));
   out.push({ic:'tac',done:q.done,t:stT(['Deine Quest der Woche','Your quest of the week']),s:`${stT(Q_TX[W.k][0])}${q.solved?' · '+stT(['Gelöst: {n} von {m}','Solved: {n} of {m}']).replace('{n}',Math.min(q.solved,3)).replace('{m}',3):''}`,go:()=>tvGo('tac:'+W.th)})}
  return out}
+// Lokale Kalendertage als fortlaufende Nummern, auch beim Wechsel der Sommerzeit.
+function trainingDay(t){
+ const d=new Date(t)
+ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
+}
+function trainingCounts(today,...sources){
+ const counts={}
+ for(const source of sources)for(const [key,n] of Object.entries(source||{})){
+  const day=Number(key)
+  if(Number.isInteger(day)&&day>today-365&&day<=today&&Number.isInteger(n)&&n>0)
+   counts[day]=Math.max(counts[day]||0,Math.min(n,4))
+ }
+ return counts
+}
+function trainingHistory(today){
+ const retained={}
+ for(const e of [...tdEvents().items,...(HJ.s.eloH||[])]){
+  if(!e||!Number.isFinite(e.t)||e.t<(HJ.s.rst||0))continue
+  if(e.kind && !(e.kind==='tac'||e.kind==='end'||(e.kind==='opening'&&e.passed)))continue
+  const day=trainingDay(e.t)
+  retained[day]=(retained[day]||0)+1
+ }
+ return trainingCounts(today,retained,HJ.s.trainDays)
+}
+// Vor dem Eintragen ins begrenzte Ereignisprotokoll sichern, damit nichts doppelt zählt.
+function trainingRecord(){
+ if(!HJ.s)return
+ const today=trainingDay(Date.now()),days=trainingHistory(today)
+ days[today]=Math.min(4,(days[today]||0)+1)
+ HJ.s.trainDays=days
+ hjSave()
+}
+function trainingStreak(days,today){
+ let n=0,last=days[today]?today:today-1
+ while(days[last-n])n++
+ return n
+}
+function trainingHero(){
+ const today=trainingDay(Date.now()),days=trainingHistory(today),n=trainingStreak(days,today)
+ const date=i=>new Date(i*86400000)
+ const format=opts=>new Intl.DateTimeFormat(LANG,{timeZone:'UTC',...opts})
+ const month=format({month:'short'}),weekday=format({weekday:'short'}),full=format({dateStyle:'long'})
+ const start=today-364,monday=start-(date(start).getUTCDay()+6)%7
+ let weeks='',record=0,run=0
+ for(let j=start;j<=today;j++){run=days[j]?run+1:0;record=Math.max(record,run)}
+ for(let i=monday;i<=today;i+=7){
+  const first=i<=today-14&&date(i+6).getUTCDate()<=7&&date(i+6).getUTCMonth()===date(Math.min(i+6,today)).getUTCMonth()
+  let cells=''
+  for(let j=i;j<i+7;j++){
+   const k=days[j]||0
+   cells+=j<start||j>today?'<i></i>':`<i data-day="${j}" data-heat="${k}" ${j===today?'aria-current="date"':''} title="${esc(full.format(date(j))+' · '+k+(k===4?'+':''))}"></i>`
+  }
+  weeks+=`<div><small>${first?esc(month.format(date(i+6))):''}</small>${cells}</div>`
+ }
+ const summary=T('train.active',{n:Object.keys(days).length})
+ return `<section class="trainingHero">
+ <div class="trainingFire">${icon('flame')}<strong>${n===365?'365+':n}</strong>
+ <b>${esc(n===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</b>
+ <span>${esc(T('train.record'))} · ${record}</span></div>
+ <div class="trainingYear"><b>${esc(summary)}</b>
+ <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({length:7},(_,i)=>`<small>${i%2?'':esc(weekday.format(date(monday+i)))}</small>`).join('')}</div>
+ <div class="trainingScroll" tabindex="0" role="region" aria-label="${esc(summary)}">${weeks}</div></div>
+ <div class="trDates"><button type="button" class="trSelected"></button><div class="trainingKey"><span>0</span>${[0,1,2,3,4].map(k=>`<i data-heat="${k}"></i>`).join('')}<span>4+</span></div></div></div></section>`
+}
+
+// Die Matrix dient auch als Datumsauswahl. Ein einziger Tabstopp für 365 Tage.
+function trainingCalendar(el){
+ const grid=el.querySelector('.trainingScroll'),details=el.querySelector('.trSelected')
+ const cells=[...grid.querySelectorAll('[data-day]')]
+ let index=cells.length-1
+ function select(i,scroll){
+  cells[index].classList.remove('trChosen')
+  index=Math.max(0,Math.min(cells.length-1,i))
+  const cell=cells[index]
+  cell.classList.add('trChosen')
+  details.textContent=cell.title.split(' · ')[0]+' · '+(+cell.dataset.heat?T('train.units')+' '+cell.dataset.heat+(+cell.dataset.heat===4?'+':''):T('train.rest'))
+  grid.setAttribute('aria-label',cell.title)
+  if(scroll)cell.scrollIntoView({block:'nearest',inline:'nearest'})
+ }
+ function open(){
+  const cell=cells[index],day=+cell.dataset.day
+  const activities=new Map()
+  function add(t,key){
+   if(t>=(HJ.s.rst||0)&&trainingDay(t)===day)activities.set(key,(activities.get(key)||0)+1)
+  }
+  for(const entry of tdEvents().items){
+   if(entry.kind==='opening'&&entry.passed)add(entry.t,'sub.openings')
+   if(entry.kind==='tac')add(entry.t,entry.own?'own.title':'sub.tactics')
+   if(entry.kind==='end')add(entry.t,'sub.endgames')
+  }
+  for(const game of HJ.s.eloH||[])add(game.t,'tab.play')
+  const rows=[...activities].map(([key,count])=>`<li>${esc(T(key))} · ${count}</li>`).join('')
+  const status=+cell.dataset.heat?T('train.units')+' · '+cell.dataset.heat+(+cell.dataset.heat===4?'+':''):T('train.rest')
+  const dlg=hjModal('trainingDetail',esc(cell.title.split(' · ')[0]),`<p>${esc(status)}</p>${rows?'<ul>'+rows+'</ul>':''}`)
+  const close=dlg.querySelector('[data-x]'),hide=close.onclick
+  close.onclick=()=>{hide();details.focus()}
+  dlg.onkeydown=e=>{if(e.key==='Escape')close.click()}
+  close.focus()
+ }
+ grid.onclick=e=>{
+  const cell=e.target.closest('[data-day]')
+  if(cell){select(cells.indexOf(cell));open()}
+ }
+ grid.onkeydown=e=>{
+  const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1,Home:-365,End:365}[e.key]
+  if(step){e.preventDefault();select(index+step,true)}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}
+ }
+ details.onclick=open
+ const align=()=>{
+  const left=grid.getBoundingClientRect().left
+  grid.querySelectorAll('small').forEach(label=>{label.style.visibility=label.getBoundingClientRect().left<left?'hidden':'visible'})
+ }
+ grid.onscroll=align
+ grid.scrollLeft=grid.scrollWidth
+ align()
+ select(index)
+}
+
+function trainingOptions(){
+ const mot=TV.sk?.W?.mot||{}
+ const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
+ return [
+  ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open')],
+  ['taktik','puzzle',T('sub.tactics'),T('train.patterns'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')}],
+  ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end')],
+  ['own','target',T('own.title'),mot[kind]?T('tv.l.mot.'+kind):T('tv.rec.games'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)}],
+  ['game','chart',stT(['Partieanalyse','Game analysis']),T('sub.mygames'),()=>tvGo('games')],
+  ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner')]
+ ]
+}
+function trainingLaunch(item){
+ HJ.train=null
+ hjBackHide()
+ trainingPending=['opening','tac','end'].includes(item.action)?tdMentor():null
+ try{item.go()}finally{trainingPending=null}
+ if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
+ if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
+  trainingCurrent=item.id
+  $('trainingLabel').textContent=item.t
+ }
+}
+let trainingCurrent=null,trainingPending=null
+function trainingBar(v){
+ trainingCurrent=null
+ trainingCoach=trainingPending
+ const bar=$('trainingBar')
+ bar.classList.toggle('hide',!LVIEWS.includes(v)&&!UVIEWS.includes(v))
+ bar.replaceChildren()
+ if(bar.classList.contains('hide'))return
+ bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
+ $('trainingBack').onclick=()=>goTab('train')
+}
+function trainingResult(){
+ if(!trainingCurrent)return
+ const {tasks}=tdPlan(),current=tasks.find(t=>t.id===trainingCurrent)
+ if(!current)return
+ const label=$('trainingLabel')
+ if(!current.done){label.textContent=current.t+(current.s?' · '+current.s:'');return}
+ trainingCurrent=null
+ const next=tasks.find(t=>!t.done)
+ label.textContent=T('train.progress',{n:tasks.filter(t=>t.done).length,m:tasks.length})
+ const button=document.createElement('button')
+ button.className='btn'
+ button.textContent=next?T('train.next'):T('train.plan')
+ button.onclick=()=>{if(next)trainingLaunch(next);else goTab('train')}
+ $('trainingBar').append(button)
+}
+
+function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene}){
+ // Nur tatsächlich geöffnete Saisonkapitel, bereits geplante Aufgaben nicht doppelt zeigen.
+ if(stgCur()>=2)for(const chapter of hjSideOpen()){
+  if(tasks.some(t=>t.nar===chapter.id))continue
+  extras.push({ic:'cal',t:HL(chapter,'t'),s:hjSideLbl(chapter),done:!hjSideActive(chapter),
+   go:()=>{HJ.open=chapter.id;HJ.diary=false;HJ.read=null;goTab('held')}})
+ }
+ const options=trainingOptions(),good=tasks.filter(t=>t.done).length
+ const plan=tasks.length?`<section class="trainingTasks">
+ <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
+ <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
+ <b>${esc(co.n)}</b><p>${esc(say)}</p></div>
+ <div class="trSteps"><ol class="tdlist">${tdRows(tasks)}</ol>
+ ${first?`<button type="button" class="btn pri" id="trainingStart">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
+ </div></div></section>`:''
+ el.innerHTML=`<div class="trHead"><h2>${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
+ ${trainingHero()}${plan}
+ <section id="trainingFree"><h3>${esc(T('train.free'))}</h3>
+ <div class="trGrid">${options.map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>
+ <section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`
+ trainingCalendar(el)
+ stgApply()
+ if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
+ for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
+ const entries=tasks.concat(extras)
+ el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
+ const list=el.querySelector('.tdextras ul')
+ if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
+  api('/api/daily').then(d=>{
+   if(!list.isConnected||view!=='training'||!d?.p)return
+   SO.daily=d
+   const daily={ic:'tac',t:stT(['Tagesrätsel','Daily puzzle']),s:d.p.rating?'≈ '+d.p.rating:'',done:!!d.me?.ok,go:d.me?soReview:soDaily}
+   list.insertAdjacentHTML('beforeend',tdRows([daily],entries.length))
+   list.lastElementChild.querySelector('button').onclick=()=>trainingLaunch(daily)
+  }).catch(stErr)
+ }
+}
 if(window.__NC?.tournament){
  const tile=$('tournament');
  const destination=new URL(window.__NC.tournament,location.origin);
@@ -5991,7 +6348,7 @@ function setView0(v){
  try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
- const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
+ const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['taktik','endspiel'].includes(v));
@@ -5999,8 +6356,9 @@ function setView0(v){
  if(v=='man'){$('rep').value='custom';const pk=ls.get('ot-pick','');W=Math.max(0,DATA.findIndex(d=>d.lines.includes(line)));if(pk&&BOOT){const[k,n]=pk.split('|');const wi=DATA.findIndex(d=>d.key==k);if(wi>=0){const l=DATA[wi].lines.find(x=>x.name==n);if(l){W=wi;line=l}}}$('manbox').dataset.init=1}
  else if(v=='auto'&&$('rep').value=='custom')$('rep').value='0';
  $('gmain').classList.toggle('hide',!gm);$('zen').classList.toggle('hide',!gm);if(!gm){Z.open=false;sheet(null)}document.querySelector('.note').classList.toggle('hide',v!='auto'&&v!='man');$('grid').classList.toggle('hide',gm||tv);$('head').classList.toggle('game',gm);$('info').classList.toggle('hide',gm||tv);
+ trainingBar(v)
  syncTopAction()
- if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;if(hv)hjOpen();else if(td)tdOpen();else tvOpen();return}
+ if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;if(hv)hjOpen();else if(td){window.scrollTo(0,0);if(HJ.s&&$('today').childElementCount)tdRender();if(v==='heute'||!$('trainingFree'))tdOpen()}else tvOpen();return}
  if(gm){mode='game';reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;prevKey=null;
   ['colrow','drillrow','playrow','promo','confirm'].forEach(id=>$(id).classList.add('hide'));$('nav').classList.remove('hide');
   msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
@@ -6013,7 +6371,7 @@ function setView0(v){
  allB=false;info();renderWhite();renderBlack();if(v=='man')pickOpen(BOOT?!ls.get('ot-pick',''):true);repLabel();BOOT=false;setMode(['drill','learn'].includes(mode)?mode:'learn',true);
 }
 $('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
-document.addEventListener('keydown',e=>{if(mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
+document.addEventListener('keydown',e=>{if(view==='training'||view==='heute'||mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
 
 {const sel=$('zlang');sel.innerHTML=L10N.langs.map(l=>`<option value="${l}"${l==LANG?' selected':''}>${esc(L10N.names[l]||l)}</option>`).join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{ls.set('ot-lang',sel.value);location.reload()}}
 document.documentElement.lang=LANG;applyT();

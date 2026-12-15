@@ -16,14 +16,14 @@ function gRender(){
  $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
  {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
  $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
-  if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i style="background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
+  if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
  else $('gstats').innerHTML='';
  zSync();
 }
 function countMine(){const c={};GV.cls.forEach((x,i)=>{if(x&&myMove(i))c[x.k]=(c[x.k]||0)+1});return c}
 
 /* ---- Schlüsselmomente: deine Fehler + starke Züge ---- */
-const BADGE={book:['T','#3a7dd6'],mmate:['#','#c0392b'],blun:['??','#c0392b'],mist:['?','#e07b39'],inacc:['?!','#d4a017'],great:['!','#2f7d4f'],best:['★','#2f7d4f'],good:['✓','#6b8f71']};
+const BADGE={book:['T',ART.info],mmate:['#',ART.error],blun:['??',ART.error],mist:['?',ART.amber55],inacc:['?!',ART.gold],great:['!',ART.success],best:['★',ART.success],good:['✓',ART.leaf49]};
 const LABEL={...Object.fromEntries(Object.entries(CL).map(([k,v])=>[k,v[0]])),great:'Stark',good:'Solide',book:'Theorie verlassen'};
 const pov=(e,c)=>c=='w'?WC(e):-WC(e);
 function kind(k){
@@ -113,7 +113,7 @@ function zSync(){
 function renderPlain(){
  if(!Z.open)return;
  const has=GV.loaded,n=has?GV.san.length:0,fen=has?GV.fens[Z.i]:START_FEN,B=parse(fen.split(' ')[0]),last=has&&Z.i>0?GV.uci[Z.i-1]:null;
- cgRender($('zboard'),{fen,flip:Z.flip,last,onTap:n=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(n)}});
+ renderAnalysisBoard({fen,flip:Z.flip,last,onTap:n=>{if(has&&GV.myKnown&&!GV.busy)zVarTap(n)}});
  $('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
  num.textContent=has&&Z.i>0?GV.fens[Z.i-1].split(' ')[5]+(GV.fens[Z.i-1].split(' ')[1]=='w'?'.':'…'):'';
@@ -123,7 +123,7 @@ function renderPlain(){
  else if(GV.busy){lb.textContent='Stockfish analysiert …';tx.textContent='Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.'}
  else{lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Startstellung';tx.innerHTML=`Mit ‹ › gehst du durch die Partie.<div class="zplainbtns"><button class="btn pri" data-za="a">Fehleranalyse starten</button><button class="btn" data-za="p">Fehler-Puzzle</button></div>`;
   tx.querySelectorAll('[data-za]').forEach(b=>b.onclick=()=>$(b.dataset.za=='a'?'gstart':'gpuzzle').click())}
- $('ztrack').innerHTML=`<i class="zline"></i>`+(has?`<span class="zcur" style="left:${n?Z.i/n*100:0}%"></span>`:'');
+ $('ztrack').innerHTML=`<i class="zline"></i>`+(has?`<span class="zcur" data-ui="left" style="--ui-left:${n?Z.i/n*100:0}%"></span>`:'');
  $('zprev').disabled=!has||Z.i==0;$('znext').disabled=!has||Z.i==n;zNavLbl();
 }
 function zFen(){return Z.fen||GV.fens[Z.i]}
@@ -137,9 +137,9 @@ function renderZen(){
  if(Z.mode=='puzzle'){renderPuzzle();return}
  const fen=zFen(),B=parse(fen.split(' ')[0]),last=zLast();
  // Brett
- const badgeSq=(Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" style="background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
+ const badgeSq=(Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
  const mk={};if(Z.hint)mk[Z.hint]='hint';
- cgRender($('zboard'),{fen,flip:Z.flip,last,sel:Z.sel,marks:mk,badges:bdg,onTap:zTap});const zb=$('zboard');
+ renderAnalysisBoard({fen,flip:Z.flip,last,sel:Z.sel,marks:mk,badges:bdg,onTap:zTap});const zb=$('zboard');
  zAnimate();
  // Pfeile
  let arrows=[];
@@ -153,7 +153,7 @@ function renderZen(){
  zCard();
  // Zeitleiste
  const n=GV.san.length,keys=keyMoves();
- $('ztrack').innerHTML=`<i class="zline"></i>`+keys.map(k=>`<button class="zdot" data-k="${k}" style="left:${(k+1)/n*100}%;background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`).join('')+`<span class="zcur" style="left:${Z.i/n*100}%"></span>`;
+ $('ztrack').innerHTML=`<i class="zline"></i>`+keys.map(k=>`<button class="zdot" data-k="${k}" data-ui="left background" style="--ui-left:${(k+1)/n*100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`).join('')+`<span class="zcur" data-ui="left" style="--ui-left:${Z.i/n*100}%"></span>`;
  $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>goMove(+b.dataset.k));
  // Knöpfe
  const err=isErr(Z.k);
@@ -173,7 +173,7 @@ function zCard(){
  ev.textContent=Z.st=='view'&&GV.an[k+1]?fmtEval({cp:GV.an[k+1].cp===null?null:(GV.my=='w'?GV.an[k+1].cp:-GV.an[k+1].cp),mate:GV.an[k+1].mate===null?null:(GV.my=='w'?GV.an[k+1].mate:-GV.an[k+1].mate)}):'';
  if(Z.st=='try'){lb.textContent='Finde den besseren Zug';tx.textContent=(Z.msg||`In der Partie hast du ${de(GV.san[k])} gespielt. Welcher Zug ist besser?`);src.textContent=Z.tries?`${Z.tries} Versuch${Z.tries>1?'e':''}`:'';tx.className='ztext'+(Z.msgBad?' bad':'');return}
  tx.className='ztext';
- if(Z.st=='solved'||Z.st=='show'){const a=GV.an[k];if(Z.st=='solved'){lb.textContent='Gelöst';ic.textContent='✓';ic.style.background='#2f7d4f'}renderComment(tx,{label:isBook(k)?'Theorie':'',kurz:Z.msg||(isBook(k)?'So geht die Theorie:':'So geht es besser:'),besser:isBook(k)?theoryLine(k,4):sanNum(fen,pvSan(fen,a.pv,4)),warum:''});src.textContent='Stockfish';return}
+ if(Z.st=='solved'||Z.st=='show'){const a=GV.an[k];if(Z.st=='solved'){lb.textContent='Gelöst';ic.textContent='✓';ic.style.background='var(--art-success)'}renderComment(tx,{label:isBook(k)?'Theorie':'',kurz:Z.msg||(isBook(k)?'So geht die Theorie:':'So geht es besser:'),besser:isBook(k)?theoryLine(k,4):sanNum(fen,pvSan(fen,a.pv,4)),warum:''});src.textContent='Stockfish';return}
  if(!mine){tx.textContent=`${sanNum(fen,[GV.san[k]])}${GV.op&&GV.op.dev===k?' – dein Gegner verlässt hier die Hauptvariante '+GV.op.line.name+'.':''}${GV.cls[k]&&['blun','mist','mmate'].includes(GV.cls[k].k)?' – ein Fehler deines Gegners. Achte darauf, ihn zu bestrafen.':''}`;src.textContent='';return}
  const c=GV.cm[k],cc=c&&c.src=='claude'?{...c,label:isBook(k)?'Theorie':''}:autoComment(k);renderComment(tx,cc);
  if(c&&c.src=='claude'){src.textContent='Kommentar: Claude · geprüft mit Stockfish'}

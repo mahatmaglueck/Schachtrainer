@@ -6,13 +6,13 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
-| Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor, Trainingsstart und Tagesplan | Reisevorschau, freiwillige Aufgaben, Kennzahlen |
-| Trainieren | Was möchte ich verbessern? | Gewählte Übung mit Brett und Erklärung | Repertoire, Partien, Fehler und Auswertung |
+| Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor und Trainingsstart | Reisevorschau |
+| Trainieren | Was möchte ich verbessern? | Jahreskalender, Tagesplan und nächste Übung | Freies Training, Herausforderungen und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Auswahl von Spielart und Gegner | Einstellungen, Live-Angebote und Turnierleitung |
 | Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, Reisetagebuch |
 | Profil | Was habe ich gelernt? | Entwicklung, Stärken und konkreter Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
 
-- **Heute** enthält höchstens drei reguläre Übungen. Der Startknopf führt zur ersten offenen Aufgabe. Die Dauer ist die Summe der noch offenen Planzeiten. Nach dem Abschluss verschwindet der Startknopf. Episode und Wochenquest bleiben separat erreichbar und beeinflussen weder Dauer noch Abschluss des Plans.
+- **Heute** führt über „Training beginnen“ in denselben Bereich wie der Reiter „Trainieren“. Der Kalender nutzt Goldstufen, die Flamme bleibt grün. Höchstens drei Aufgaben zählen für den Tagesplan. Freies Training und Herausforderungen sind getrennt erreichbar. Erst die Wahl einer Übung öffnet das Brett. Der Rückweg führt zur Trainingsübersicht.
 - **Eine Entscheidung je Bereich.** Eine zusammengehörige Gruppe wie eine Aktionszeile, ein Dialog oder eine Karte hat höchstens eine sichtbare Hauptaktion. Gleichwertige Alternativen bleiben neutral. Kein zweiter hervorgehobener Startknopf für dasselbe Ziel.
 - **Platz auf kleinen Geräten.** Bei 390 px die Hauptinhalte untereinander anordnen. Lange Namen und übersetzte Texte dürfen umbrechen. Nur klar erkennbare Teilbereiche wie eine Reiterleiste oder die Karte dürfen horizontal scrollen. Die untere Navigation darf das Ende der Seite nicht verdecken.
 - **Zusatzinformationen** erst nach der Hauptaufgabe zeigen. Eine lange Liste durch Filter, eine Detailansicht oder ein aufklappbares Element gliedern. Neue Inhalte ersetzen vorhandene Bausteine am selben Ort, wenn sich die Ansichten gegenseitig ausschließen.
@@ -65,8 +65,8 @@ node tests/design-browser.cjs
 
 Der Quelltest durchsucht eigene HTML-, CSS- und JavaScript-Dateien unter `src/`, einschließlich Reise und Turnier, sowie die eigenen Nextcloud-Stile, Skripte und PHP-Templates. Fremdcode unter `vendor/` und `stockfish/` bleibt ausgenommen. Die Tests erkennen typische Muster. Dynamisch zusammengesetztes Markup und alle CSS-Kaskaden lassen sich so nicht vollständig beurteilen.
 
-[design-legacy.json](../tests/design-legacy.json) dokumentiert unveränderte Altbefunde aus 1.35.0 nach Pfad, Regel, Prüfsumme der Zeile und Anzahl. Neue Dateien, zusätzliche Kopien oder veränderte Zeilen erhalten keine automatische Ausnahme. Bei Änderungen die betroffene Zeile bereinigen und veraltete Einträge entfernen. Die Liste nicht aus dem aktuellen Arbeitsstand neu erzeugen.
+Alle geprüften Quellen müssen ohne historische Ausnahmen bestehen. Die Palette für Grafiken liegt in `src/app/00-art.js`, die CSS-Farben im Theme. Dynamische Maße, Bildquellen und Positionen werden als benannte CSS-Variablen übergeben. Sichtbare HTML-Beschriftungen werden getrennt von internen Icon-Schlüsseln geprüft.
 
-Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für alle fünf Reiter entstehen Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
+Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für die Trainingsübersicht und alle fünf Reiter entstehen Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
 
 Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.html` öffnen. Die Galerie zeigt helle und dunkle Varianten nebeneinander. Vor dem Zusammenführen mit dem letzten Stand und mit einer bestehenden Ansicht vergleichen. Insbesondere Textumbruch, Fokus, Kontrast, Knopfreihen und den nächsten Schritt kontrollieren. Neue Dialoge, seltene Spielzustände und das Turnier zusätzlich manuell prüfen.

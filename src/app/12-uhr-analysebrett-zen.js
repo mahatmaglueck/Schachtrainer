@@ -30,7 +30,7 @@ function zVarTap(n){if(!GV.loaded)return;if(!ZV)ZV={base:Z.i,g:new Chess(zVarSta
  g.move({from:ZV.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined});ZV.sel=null;zVarEval()}
 function renderVar(){
  const g=ZV.g,fen=g.fen(),B=parse(fen.split(' ')[0]),hv=g.history({verbose:true}),lm=hv.length?hv[hv.length-1]:null;let targets={};
- cgRender($('zboard'),{fen,flip:Z.flip,last:lm,sel:ZV.sel,onTap:zVarTap});
+ renderAnalysisBoard({fen,flip:Z.flip,last:lm,sel:ZV.sel,onTap:zVarTap});
  
  // Pfeil: bester Zug in der Stellung
  const e=ZV.ev,sv=$('zov');
@@ -43,7 +43,7 @@ function renderVar(){
  $('zicon').textContent='';$('zicon').style.background='transparent';$('znum').textContent='';$('zlabel').textContent=T('var.title');$('zev').textContent='';$('zsrc').textContent='';
  let best='';if(e&&e.best&&!g.game_over()){try{best=de(uciSan(new Chess(fen),e.best))}catch(x){}}
  const tx=$('ztext');tx.className='ztext';
- tx.innerHTML=(mv?`<p style="margin:0 0 6px"><b>${esc(mv)}</b></p>`:'')+`<p style="margin:0;color:var(--mute);font-size:var(--fs-s)">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
+ tx.innerHTML=(mv?`<p data-ui="caption"><b>${esc(mv)}</b></p>`:'')+`<p data-ui="muted-caption">${ZV.busy?esc(T('var.calc')):e?esc(T('var.eval',{v:fmtEval({cp:e.cp==null?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate==null?null:(GV.my=='w'?e.mate:-e.mate)})}))+(best?' · '+esc(T('var.best',{m:best})):''):''}</p>`+
   `<div class="zplainbtns"><button class="btn" data-zv="u">${esc(T('var.undo'))}</button><button class="btn pri" data-zv="x">${esc(T('var.back'))}</button></div>`;
  tx.querySelectorAll('[data-zv]').forEach(b=>b.onclick=()=>{if(b.dataset.zv=='x'){zVarExit();return}$('zprev').click()});
  zNavLbl()}

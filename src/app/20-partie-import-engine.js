@@ -109,7 +109,7 @@ const fmtEval=e=>{if(!e)return'–';if(e.mate===0)return'Matt';if(e.mate!==null&
 const isMateFor=(e,c)=>e&&e.mate!==null&&e.mate!==undefined&&e.mate!==0&&(c=='w'?e.mate>0:e.mate<0);
 
 /* ---- Klassifizierung ---- */
-const CL={best:['Bester Zug','#2f7d4f'],good:['Gut','#6b8f71'],inacc:['Ungenau','#d4a017'],mist:['Fehler','#e07b39'],blun:['Patzer','#c0392b'],mmate:['Matt verpasst','#c0392b']};
+const CL={best:['Bester Zug',ART.success],good:['Gut',ART.leaf49],inacc:['Ungenau',ART.gold],mist:['Fehler',ART.amber55],blun:['Patzer',ART.error],mmate:['Matt verpasst',ART.error]};
 function classify(){
  GV.cls=GV.san.map((s,i)=>{
   const a=GV.an[i],b=GV.an[i+1];if(!a||!b)return null;

@@ -20,6 +20,13 @@ class DesignTest(unittest.TestCase):
         self.assertFalse(self.rules(('<div>'+pri+'</div>')*2))
         self.assertIn('Listenknopf mit pri',self.rules("<button class='pri tl btn'>A</button>"))
 
+    def test_bindings(self):
+        self.assertIn('Symbol',self.rules('<button><span>🔥 Üben</span></button>'))
+        self.assertIn('Inline-Stil',self.rules('<i style="--ui-width:${p}%;color:red"></i>'))
+        self.assertIn('Inline-Stil',self.rules('<i style="--ui-width:22px"></i>'))
+        self.assertFalse(self.rules('<i style="--ui-width:${p}%"></i>'))
+        self.assertIn('Brett',self.rules("cgRender($('zboard'),options)"))
+
     def test_theme(self):
         self.assertIn('Tippfläche unter 40 px',self.rules('.btn.sm{height:30px}','src/reise.css'))
         self.assertIn('Unbekannte Variable --fehlt',self.rules('color:var(--fehlt)'))

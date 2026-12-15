@@ -5,7 +5,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  await page.addInitScript(()=>{localStorage.setItem('ot-stgall','1');localStorage.setItem('ot-hjlock','0');localStorage.setItem('ot-coach','erna');localStorage.setItem('ot-lang','de')});
  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').waitFor();
  assert.match(await page.locator('#today').innerText(),/Kennenlernen/);assert.doesNotMatch(await page.locator('#today').innerText(),/4.*fällig/);
- await page.locator('#tdgo').click();await page.locator('#openingLesson').waitFor({state:'visible'});
+ await page.locator('#tdgo').click();await page.locator('#sw [data-v="train"].on').waitFor();
+ await page.locator('#trainingStart').click();await page.locator('#openingLesson').waitFor({state:'visible'});
  assert.equal(await page.evaluate(()=>olLimit()),5);
  assert.equal(await page.locator('#chap .st').count(),5);
  assert.equal(await page.locator('#oprogtx').innerText(),'0/3');
@@ -16,7 +17,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  assert.equal(await page.evaluate(()=>ply),1);
  await page.locator('#bf').click();for(let i=0;i<5;i++){await page.locator('#bn').click();await page.waitForTimeout(20)}
  await page.waitForFunction(()=>OTRAIN.done);assert.equal(await page.evaluate(()=>lmGet()[line.name].learning['w:3'].seen),true);
- await page.evaluate(()=>setView('heute'));await page.waitForFunction(()=>!!document.querySelector('.tdrow.done'));assert.match(await page.locator('.tdrow.done').first().innerText(),/Kennenlernen/);
+ await page.locator('#trainingBack').click();await page.waitForFunction(()=>!!document.querySelector('.tdrow.done'));assert.match(await page.locator('.tdrow.done').first().innerText(),/Kennenlernen/);
  // Erna supplies a guided lesson; the next concrete lesson updates only its section.
  await page.evaluate(()=>olStart(olSpec()));assert.equal(await page.evaluate(()=>OTRAIN.stage),'guide');
  assert.match(await page.locator('#openingLesson').innerText(),/e2 → e4/);

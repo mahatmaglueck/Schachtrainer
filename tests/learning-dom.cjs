@@ -45,15 +45,31 @@ function checkHome(w,lang){
  const q=s=>w.document.querySelector(s)
  assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
  assert.ok(q('#today .tdhero #tdgo'))
- assert.ok(q('#today .tdcolumns .tdplan .tdrow'))
+ assert.equal(q('.tdrow'),null)
+ q('#tdgo').click()
+ assert.equal(w.eval('view'),'training')
+ assert.ok(q('#sw [data-v="train"].on'))
+ assert.equal(q('.tdhero'),null)
+ assert.equal(w.document.querySelectorAll('.trTile').length,6)
+ assert.equal(q('#free-endspiel').dataset.stg,'4')
+ assert.ok(q('#grid.hide'))
+ q('.trainingScroll [aria-current]').click()
+ assert.ok(q('#trainingDetail [data-x]'))
+ q('#trainingDetail [data-x]').click()
+ assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
+ assert.ok(q('#today .trainingTasks .tdplan .tdrow'))
  const plan=w.eval('tdPlan()')
  assert.ok(plan.tasks.length<=3 && plan.extras.length>=1)
- assert.equal(w.document.querySelectorAll('.tdcolumns .tdrow').length,plan.tasks.length)
- assert.equal(w.document.querySelectorAll('.tdextras .tdrow').length,plan.extras.length)
+ assert.equal(w.document.querySelectorAll('.trainingTasks .tdplan:not(.tdextras) .tdrow').length,plan.tasks.length)
+ assert.ok(w.document.querySelectorAll('.tdextras .tdrow').length>=plan.extras.length)
  assert.equal(q('.tdextras .tdrow').dataset.i,String(plan.tasks.length))
  assert.equal(q('.tdextras .tdmin'),null)
- assert.equal(q('.tdextras h3').textContent,w.eval("T('today.extra')"))
- assert.equal(q('.tdcolumns .tdph span').textContent,w.eval("T('today.duration',{m:tdPlan().tasks.filter(t=>!t.done).reduce((a,t)=>a+t.min,0)})"))
+ assert.equal(q('.tdextras h3').textContent,w.eval("T('train.challenges')"))
+ assert.ok(q('.trainingTasks .tdph span').textContent.includes(w.eval("T('today.duration',{m:tdPlan().tasks.filter(t=>!t.done).reduce((a,t)=>a+t.min,0)})")))
+ q('#sw [data-v="heute"]').click()
+ q('#sw [data-v="train"]').click()
+ assert.equal(w.eval('view'),'training')
+ q('#sw [data-v="heute"]').click()
  assert.match(q('#today .tdhero').getAttribute('style'),/dorf3\.jpg/)
  assert.match(q('#today .tdcolumns #tdreise').getAttribute('style'),/atlas-s\.jpg/)
  assert.equal(q('#today .hjAtlas'),null)
@@ -181,7 +197,7 @@ function checkJourneyHistory(w){
  assert.ok(q('[data-memory="heim1"]'))
  q('[data-journey=map]').click()
  assert.equal(q('[data-a="visit-turm"]'),null)
- assert.ok(q('#hjAtlas .crossing path[stroke="#ffcb67"]'))
+ assert.ok(q('#hjAtlas .crossing path[stroke="var(--art-amber70b)"]'))
  run("ls.set('ot-endg',JSON.stringify({kpk:{help:true}}));hjRender()")
  assert.equal(q('.passable'),null)
  run("HJ.s.th={fork:1};ls.set('ot-nartest',HNAR[0].id);hjRender()")
@@ -312,9 +328,9 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelectorAll('#so-live .livecard:not(.hide)').length,3);
  assert.equal(w.document.querySelector('#tournament b').textContent,'Turnier');
  assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
- checkHome(w,'de');const snapshot=w.localStorage.getItem('ot-today');assert.match(w.document.querySelector('#today').textContent,/Kennenlernen/);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
- click('#tdgo');checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
- assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);ev("setView('heute')");await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
+ checkHome(w,'de');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelector('#today .tdrow'),null);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
+ click('#tdgo');click('#trainingStart');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
+ assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));click('#trainingBack');await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
  async function playSection(hint){for(let i=0;i<3;i++){await wait(()=>ev('myDrill()&&!busy'));if(hint&&i===0)click('#hint');ev("{const u=line.uci[ply];tap(u.slice(0,2),parse(curFen()));tap(u.slice(2,4),parse(curFen()))}");await new Promise(r=>setTimeout(r,600))}}
  await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev("lmGet()[line.name].learning['w:3'].guided"),true);assert.equal(ev('lmGet()[line.name].clean||false'),false);
@@ -336,7 +352,7 @@ function checkAtlas(w,lang){
  assert.equal(ev("tdPlan().P.coach"),'theo')
  assert.equal(ev("tdCands().find(t=>t.id==='tac').target"),5)
  assert.equal(ev("CO.id"),'gustav')
- assert.ok(w.document.querySelector('.tdrow.done'))
+ assert.equal(w.document.querySelector('.tdrow'),null)
  assert.match(w.document.querySelector('#tdcoachname').textContent,/Theo/)
  assert.match(w.document.querySelector('.tdhero').getAttribute('style'),/gew1/)
  ev("setView('held')")
@@ -368,9 +384,10 @@ function checkAtlas(w,lang){
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
+  lw.document.querySelector('#tdgo').click()
   assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
-  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();
+  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();
  }
  assert.deepEqual(errors,[]);console.log('PASS: Chessnut import, bot archive, retries, profile filters, Today dashboard, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
  }catch(e){if(dom)console.error(dom.window.eval('({ply,mode,limit:olLimit(),visited:OTRAIN&&[...OTRAIN.visited],done:OTRAIN&&OTRAIN.done,msg:document.getElementById("msg").textContent,log:typeof LOG!=="undefined"?LOG.slice(-3):[]})'));if(errors.length)console.error(errors);throw e}finally{if(dom)dom.window.close();await new Promise(r=>server.close(r))}
