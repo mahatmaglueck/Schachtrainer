@@ -23,13 +23,13 @@ function tvRateHTML(){
  let h=`<div class="tvrc"><p class="tvh">${esc(LANG=='de'||!LANG?'Deine Elo':'Your Elo')}</p>`;
  if(o.li)h+=`<div class="tvrr"><span class="tvsrc">Lichess</span>${chip(T('tv.r.rapid'),o.li.rapid)}${chip(T('tv.r.blitz'),o.li.blitz)}${chip(T('tv.r.classical'),o.li.classical)}${chip(T('tv.r.puzzle'),o.li.puzzle)}</div>`;
  if(o.cc)h+=`<div class="tvrr"><span class="tvsrc">Chess.com</span>${chip(T('tv.r.rapid'),o.cc.rapid)}${chip(T('tv.r.blitz'),o.cc.blitz)}${chip(T('tv.r.ccpuzzle'),o.cc.puzzle)}</div>`;h+=nc+kp;
- const H=o.li&&o.li.hist;if(H&&H.length){const now=Date.now(),from=now-92*864e5,col={Rapid:'var(--ok)',Blitz:'#3a7dd6',Classical:'#8e6cc9',Puzzles:'#e07b39'},nm={Rapid:T('tv.r.rapid'),Blitz:T('tv.r.blitz'),Classical:T('tv.r.classical'),Puzzles:T('tv.r.puzzle')};
+ const H=o.li&&o.li.hist;if(H&&H.length){const now=Date.now(),from=now-92*864e5,col={Rapid:'var(--ok)',Blitz:ART.info,Classical:ART.indigo61,Puzzles:ART.amber55},nm={Rapid:T('tv.r.rapid'),Blitz:T('tv.r.blitz'),Classical:T('tv.r.classical'),Puzzles:T('tv.r.puzzle')};
   const ser=H.map(x=>{const pts=x.p.map(([y,m,d,r])=>[Date.UTC(y,m,d),r]);const before=pts.filter(p=>p[0]<from).pop(),inn=pts.filter(p=>p[0]>=from);const a=(before?[[from,before[1]]]:[]).concat(inn);if(a.length)a.push([now,a[a.length-1][1]]);return{n:x.n,a}}).filter(x=>x.a.length>1);
   if(ser.length){const all=ser.flatMap(x=>x.a.map(p=>p[1])),lo=Math.floor((Math.min(...all)-30)/50)*50,hi=Math.ceil((Math.max(...all)+30)/50)*50,W=900,Hh=170,X=t=>40+(t-from)/(now-from)*(W-50),Y=r=>Hh-20-(r-lo)/(hi-lo)*(Hh-30);
    let sv=`<svg class="tvch2" viewBox="0 0 ${W} ${Hh}">`;for(let r=lo;r<=hi;r+=Math.max(50,Math.round((hi-lo)/4/50)*50)){sv+=`<line x1="40" x2="${W-10}" y1="${Y(r)}" y2="${Y(r)}" class="gl"/><text x="34" y="${Y(r)+4}" text-anchor="end">${r}</text>`}
    [0,1,2,3].forEach(i=>{const t=from+i*(now-from)/3,d=new Date(t);sv+=`<text x="${X(t)}" y="${Hh-4}" text-anchor="middle">${d.toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{day:'numeric',month:'numeric'})}</text>`});
    ser.forEach(x=>{let pth='';x.a.forEach((p,i)=>{const px=X(p[0]).toFixed(1),py=Y(p[1]).toFixed(1);pth+=i?` H${px} V${py}`:`M${px} ${py}`});sv+=`<path d="${pth}" fill="none" stroke="${col[x.n]}" stroke-width="2"${x.n=='Blitz'?' stroke-dasharray="6 4"':x.n=='Puzzles'?' stroke-dasharray="2 3"':''}/>`});
-   sv+='</svg>';h+=`<div class="tvleg">${ser.map(x=>`<span><i style="background:${col[x.n]}"></i>${nm[x.n]} ${x.a[x.a.length-1][1]}</span>`).join('')}<small>${T('tv.r.last3m')}</small></div>`+sv}}
+   sv+='</svg>';h+=`<div class="tvleg">${ser.map(x=>`<span><i data-ui="background" style="--ui-background:${col[x.n]}"></i>${nm[x.n]} ${x.a[x.a.length-1][1]}</span>`).join('')}<small>${T('tv.r.last3m')}</small></div>`+sv}}
  return h+'</div>';
 }
 const TVA={run:false,done:0,tot:0,stop:false,msg:''};
@@ -83,7 +83,7 @@ function tvSync(){
  if(S&&S.sf&&open)h+=`<small class="tvsym">${T(S.cron=='cron'?'tv.sync.cron':'tv.sync.ajax',{n:open})}</small>`;
  if(S&&!S.sf)h+=`<small class="tvsym">${T(S.backend=='off'?'tv.sync.off':'tv.sync.nosf')}</small>`;
  if(S&&S.noColor)h+=`<small class="tvsym">${T('tv.sync.nocolor',{n:S.noColor})}</small>`;
- if(TVA.run)h+=`<div class="bprog"><i style="width:${TVA.tot?Math.min(100,TVA.done/TVA.tot*100):0}%"></i></div><div class="tvsyb"><small>${T(TVA.mode=='srv'?'tv.run.srv':'tv.run.web',{a:TVA.done,b:TVA.tot})}</small><button class="btn sm" id="tvstop">${T('tv.stop')}</button></div>`;
+ if(TVA.run)h+=`<div class="bprog"><i data-ui="width" style="--ui-width:${TVA.tot?Math.min(100,TVA.done/TVA.tot*100):0}%"></i></div><div class="tvsyb"><small>${T(TVA.mode=='srv'?'tv.run.srv':'tv.run.web',{a:TVA.done,b:TVA.tot})}</small><button class="btn sm" id="tvstop">${T('tv.stop')}</button></div>`;
  else{h+='<div class="tvsyb">';if(TV.rt&&TV.rt.liName&&window.__SERVER)h+=`<button class="btn sm" id="tvresync">${T('tv.btn.sync')}</button>`;if(open)h+=`<button class="btn sm" id="tvall">${T('tv.btn.nowN',{n:open})}</button>`;h+='</div>'}
  if(TVA.msg)h+=`<small class="tvsym">${esc(TVA.msg)}</small>`;
  el.innerHTML=h+'</div>';
@@ -208,10 +208,10 @@ function tvSkillTiles(D,selected){
  }
 }
 function tvRow(name,meta,v,go,ico,trend){const w=v==null?0:Math.max(3,v*10),c=v==null?'':v>=6.5?'':v>=4?'mid':'low';
- const col=v==null?['#b4b2a9','#5f5e5a']:v>=6.5?['#6fb37f','#1f5c33']:v>=4?['#d9a84a','#7a5410']:['#d9705a','#7a2410'];
+ const col=v==null?[ART.grey68,ART.grey36]:v>=6.5?[ART.leaf57,ART.pine24]:v>=4?[ART.amber57,ART.amber27]:[ART.red60,ART.red27];
  const ic=ico||(go&&go.startsWith('games')?'📊':go&&go.startsWith('mist')?'⚠️':go&&go.startsWith('repi')?'♞':go==null&&TV.f=='open'?'📖':TVICO[TV.f]||'♟');
  let cr='';try{cr=hjCrest({ico:ic,col,ok:true},true)}catch(e){stErr(e)}
- const strip=trend?tvCurve(trend,name):`<div class="tvb"><i class="${c}" style="width:${w}%"></i></div>`
+ const strip=trend?tvCurve(trend,name):`<div class="tvb"><i class="${c}" data-ui="width" style="--ui-width:${w}%"></i></div>`
  return`<div class="tvr tvrt${go?' go':''}"${go?` data-go="${esc(go)}"`:''}>${cr}<div class="tvrx"><div class="tvrh"><b>${esc(name)}</b><span>${v==null?'–':Math.round(v*10)+' %'}</span></div>${strip}<small>${meta}</small></div></div>`}
 function tvFilter(f){TV.f=f;ls.set('ot-tvf',f);tvList()}
 function tvList(){

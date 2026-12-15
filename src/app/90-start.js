@@ -14,7 +14,7 @@ function setView0(v){
  try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
- const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
+ const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['taktik','endspiel'].includes(v));
@@ -22,8 +22,9 @@ function setView0(v){
  if(v=='man'){$('rep').value='custom';const pk=ls.get('ot-pick','');W=Math.max(0,DATA.findIndex(d=>d.lines.includes(line)));if(pk&&BOOT){const[k,n]=pk.split('|');const wi=DATA.findIndex(d=>d.key==k);if(wi>=0){const l=DATA[wi].lines.find(x=>x.name==n);if(l){W=wi;line=l}}}$('manbox').dataset.init=1}
  else if(v=='auto'&&$('rep').value=='custom')$('rep').value='0';
  $('gmain').classList.toggle('hide',!gm);$('zen').classList.toggle('hide',!gm);if(!gm){Z.open=false;sheet(null)}document.querySelector('.note').classList.toggle('hide',v!='auto'&&v!='man');$('grid').classList.toggle('hide',gm||tv);$('head').classList.toggle('game',gm);$('info').classList.toggle('hide',gm||tv);
+ trainingBar(v)
  syncTopAction()
- if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;if(hv)hjOpen();else if(td)tdOpen();else tvOpen();return}
+ if(tv){if(mode=='game')mode='learn';reqId++;thinking=false;busy=false;document.querySelector('.note').classList.add('hide');BOOT=false;if(hv)hjOpen();else if(td){window.scrollTo(0,0);if(HJ.s&&$('today').childElementCount)tdRender();if(v==='heute'||!$('trainingFree'))tdOpen()}else tvOpen();return}
  if(gm){mode='game';reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;prevKey=null;
   ['colrow','drillrow','playrow','promo','confirm'].forEach(id=>$(id).classList.add('hide'));$('nav').classList.remove('hide');
   msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
@@ -36,7 +37,7 @@ function setView0(v){
  allB=false;info();renderWhite();renderBlack();if(v=='man')pickOpen(BOOT?!ls.get('ot-pick',''):true);repLabel();BOOT=false;setMode(['drill','learn'].includes(mode)?mode:'learn',true);
 }
 $('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
-document.addEventListener('keydown',e=>{if(mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
+document.addEventListener('keydown',e=>{if(view==='training'||view==='heute'||mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
 
 {const sel=$('zlang');sel.innerHTML=L10N.langs.map(l=>`<option value="${l}"${l==LANG?' selected':''}>${esc(L10N.names[l]||l)}</option>`).join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{ls.set('ot-lang',sel.value);location.reload()}}
 document.documentElement.lang=LANG;applyT();

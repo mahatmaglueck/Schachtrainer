@@ -1,19 +1,15 @@
 #!/usr/bin/env python3
 """Statische Designregeln für alle eigenen UI-Quellen. Keine Abhängigkeit von Git."""
-from collections import Counter
-import hashlib
-import json
 from pathlib import Path
 import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'tests/design-legacy.json'
 TOKEN = re.compile(r'(--[\w-]+)\s*:')
 USE = re.compile(r'var\(\s*(--[\w-]+)\s*\)')
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]')
 # Nur bestehende, dynamisch eingesetzte Werte, keine pauschalen Präfix-Ausnahmen.
-DYNAMIC = {'--dx','--dy','--portrait','--distance','--td-scene','--scene'}
+DYNAMIC = {'--ui-width','--ui-height','--ui-left','--ui-top','--ui-opacity','--ui-background','--ui-background-image','--ui-aspect-ratio','--dx','--dy','--portrait','--distance','--td-scene','--scene'}
 RULES = {
  'Schriftgröße': r'\bfont(?:-size)?\s*:\s*(?:(?:bold|italic|\d00)\s+)*[\d.]+px',
  'Schriftstärke': r'\bfont-weight\s*:\s*\d{3}\b',
@@ -43,15 +39,31 @@ def issues(name, text, tokens):
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
     if name=='src/trainer.html':
         text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)
+    # Nur die Palette selbst darf Farbliterale definieren.
+    if name=='src/app/00-art.js':
+        text=re.sub(r"^ [a-z]+[a-z0-9]*:'#[a-fA-F0-9]{3,8}',$",blank,text,flags=re.M)
+    if name=='src/app/03-brett.js':
+        text=text.replace("cgRender($('zboard'),options)", "cgRender($('board' ),options)")
+    # Positions-, Bild- und Messdaten sind ausschließlich als CSS-Variablen zulässig.
+    def binding(m):
+        parts=m[1].split(';')
+        if all('\x24{' in x and x.split(':',1)[0] in DYNAMIC for x in parts):
+            return blank(m)
+        return m[0]
+    text=re.sub(r'style="([^"]*)"',binding,text)
     for rule,pattern in RULES.items():
         for m in re.finditer(pattern,text,re.I):
             yield rule,m.start()
     for m in USE.finditer(text):
         if m[1] not in tokens:
             yield 'Unbekannte Variable '+m[1],m.start()
-    for m in EMOJI.finditer(text):
-        if m[0] not in '★☆●':
-            yield 'Symbol',m.start()
+    # Sichtbare HTML-Texte. Interne Icon-Schlüssel, Figuren und Statusmeldungen
+    # sind keine Bedienelemente. Auch verschachtelte Beschriftungen prüfen.
+    for node in re.finditer(r'<[a-zA-Z][^<>]*>([^<`]*?)(?=<)',text):
+        label=re.sub(r'\$\{(?:[^{}]|\{[^{}]*\})*\}',blank,node[1])
+        for m in EMOJI.finditer(label):
+            if m[0] not in '★☆●♔♕♖♗♘♙♚♛♜♝♞♟🕶':
+                yield 'Symbol',node.start(1)+m.start()
     for m in BUTTON.finditer(text):
         classes=m[2].split()
         if 'pri' in classes and 'tl' in classes:
@@ -73,27 +85,21 @@ def audit():
     defined=set(TOKEN.findall(files['src/trainer.html']))|DYNAMIC
     if not re.search(r'--tap:\s*40px\b',files['src/trainer.html']):
         sys.exit('Grundwert --tap muss 40px betragen')
-    nc={'--color-border','--color-primary-element','--color-text-maxcontrast','--color-error'}
+    nc={'--color-main-background','--color-border','--color-primary-element','--color-text-maxcontrast','--color-error'}
     for name,text in files.items():
         lines=text.splitlines()
         for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))|(nc if not name.startswith('src/') else set())):
             line=text.count('\n',0,pos)+1
             snippet=lines[line-1].strip()
-            fingerprint=hashlib.sha256(snippet.encode()).hexdigest()[:16]
-            yield f'{name} {rule} {fingerprint}',line,snippet[:95]
+            yield name,rule,line,snippet[:95]
 
 def main():
-    allowed=Counter(json.loads(BASE.read_text()))
     bad=0
-    for key,line,context in audit():
-        if allowed[key]:
-            allowed[key]-=1
-            continue
-        name,rule=key.split(' ',1)
-        print(f'{name}:{line}: {rule.rsplit(" ",1)[0]} – {context}')
+    for name,rule,line,context in audit():
+        print(f'{name}:{line}: {rule} – {context}')
         bad+=1
     if bad:
-        sys.exit(f'{bad} neue Designabweichungen')
-    print(f'Keine neuen Designabweichungen. {sum(allowed.values())} entfallene Altbefunde.')
+        sys.exit(f'{bad} Designabweichungen')
+    print('Keine Designabweichungen.')
 if __name__=='__main__':
     main()

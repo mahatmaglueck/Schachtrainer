@@ -60,7 +60,7 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  if(cg.state.draggable.current)el.__cgPend=1;else if(key!==el.__cgKey||el.__cgPend||cg.getFen()!==place){el.__cgPend=0;cg.set(el.__cgCfg)}el.__cgKey=key;
  let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
  if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}
-  bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span style="left:${x*12.5}%;top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
+  bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span data-ui="left top" style="--ui-left:${x*12.5}%;--ui-top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
  if(prev!==place&&el.__fxCb)try{el.__fxCb()}catch(e){stErr(e)}}
 /* Kurze Bestätigung auf dem Brett: Feld leuchtet grün, kleines Häkchen */
 function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=el.querySelector(':scope>.cgfx');if(!fx){fx=document.createElement('div');fx.className='cgfx';el.appendChild(fx)}
@@ -103,7 +103,7 @@ function chap(){
  const bp=bookPly();
  el.innerHTML=`<p>${c.intro}</p>`+c.m.slice(0,olLimit()).map((x,i)=>{const hid=(mode=='drill'&&i>=ply)||(mode=='play'&&(bp<0?false:i>=bp));
   return `<div class="st ${i+1==bp?'cur':''} ${hid?'hid':''}" data-p="${i+1}"><div class="mvx"><b>${Math.floor(i/2)+1}${i%2?'…':'.'} ${de(line.san[i])}</b><small>${i%2?'Schwarz':'Weiß'}</small></div><div class="tx">${x}</div></div>`}).join('')+
-  `<p style="margin:14px 0 4px;font-weight:600">Merksätze</p><ul class="merk">${c.merk.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  `<p data-ui="memory-title">Merksätze</p><ul class="merk">${c.merk.map(x=>`<li>${x}</li>`).join('')}</ul>`;
  el.querySelectorAll('.st').forEach(s=>s.onclick=()=>{if(mode!='learn')return;ply=Math.min(olLimit(),+s.dataset.p);draw();window.scrollTo({top:0,behavior:'smooth'})});
 }
 
@@ -142,7 +142,7 @@ function animate(B){
 
 /* ---------- Pfeile auf dem Brett ---------- */
 let arrowsOn=ls.get('ot-arrows','1')!='0';
-const COL={a:'#c0392b',p:'#2f7d4f',l:'#6b6b6b',x:'#c0392b',b:'#2f7d4f'};
+const COL={a:ART.error,p:ART.success,l:ART.muted,x:ART.error,b:ART.success};
 /* Pfeilfarben aus dem Designsystem (Brett-Grundwerte), Rückfall auf die festen Werte */
 const COLV={a:'--b-bad',p:'--b-good',l:'--b-plan',x:'--b-bad',b:'--b-good'};const colOf=k=>`var(${COLV[k]},${COL[k]})`;
 function xy(s){const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(flip?7-f:f)+.5,(flip?r:7-r)+.5]}
@@ -153,12 +153,14 @@ function overlay(){
  $('legend').classList.toggle('hide',gm||EXTM.includes(mode)||!items.length||(mode=='play'&&view=='spiel'));$('glegend').classList.toggle('hide',!gm||!items.length);
  $('arrows').textContent=arrowsOn?'Pfeile aus':'Pfeile an';$('arrows').classList.toggle('hide',!line.ann);
  if(!items.length){sv.innerHTML='';return}
- let h='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${colOf(k)}"/></marker>`).join('')+'</defs>';
+ let h='<defs>'+Object.entries(COL).map(([k,c])=>`<marker id="m${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colOf(k)}"/></marker>`).join('')+'</defs>';
  items.forEach(([k,v,w])=>{
-  if(k=='k'){const[x,y]=xy(v);h+=`<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="#e0a030" stroke-width=".07" opacity=".9"/>`;return}
+  if(k=='k'){const[x,y]=xy(v);h+=`<circle cx="${x}" cy="${y}" r=".42" fill="none" stroke="var(--art-amber53)" stroke-width=".07" opacity=".9"/>`;return}
   const[x1,y1]=xy(v.slice(0,2)),[x2,y2]=xy(v.slice(2,4)),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),e=.3;
   const ex=x2-dx/L*e,ey=y2-dy/L*e;
-  h+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" style="stroke:${colOf(k)}" stroke-width="${w||.14}" stroke-linecap="round" opacity="${k=='l'?.7:.85}" ${k=='l'?'stroke-dasharray=".22 .16"':''} marker-end="url(#m${k})"/>`});
+  h+=`<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${colOf(k)}" stroke-width="${w||.14}" stroke-linecap="round" opacity="${k=='l'?.7:.85}" ${k=='l'?'stroke-dasharray=".22 .16"':''} marker-end="url(#m${k})"/>`});
  sv.innerHTML=h;
 }
 $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0');overlay()};
+
+function renderAnalysisBoard(options){cgRender($('zboard'),options)}

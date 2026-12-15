@@ -12,22 +12,23 @@
 })();
 </script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style id="iosbarcss">html.iosbar{--iosb:84px}html.iosbar body{padding-bottom:var(--iosb)}@media(max-width:699px){html.iosbar .ced{padding-bottom:calc(var(--iosb) - 8px)}html.iosbar .cedw{align-items:flex-end}}html.iosbar 
+<style id="iosbarcss">html.iosbar{--iosb:84px}html.iosbar body{padding-bottom:var(--iosb)}@media(max-width:699px){html.iosbar .ced{padding-bottom:calc(var(--iosb) - var(--sp-2))}html.iosbar .cedw{align-items:flex-end}}html.iosbar
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=e1859f0a6f">
+<link rel="stylesheet" href="__STCSS__?v=ad01cceacc">
 </head><body><main>
 
 <div class="head" id="head">
  <div class="top">
   <nav class="seg" id="sw" aria-label="Navigation"><button data-v="heute"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="tab.today">Heute</span></button><button data-v="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg><span data-i18n="tab.train">Trainieren</span></button><button data-v="spielen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M9.5 9.5 9 13h6l-.5-3.5M8 13h8l1 5H7zM6 21h12"/></svg><span data-i18n="tab.play">Spielen</span></button><button data-v="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="tab.hero">Reise</span></button><button data-v="trainer" id="swtr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab.profile">Profil</span></button></nav><button type="button" class="ztopb" id="zmenub" aria-label="Einstellungen" title="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="ztopb hide" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-<div class="zmenu hide" id="zmenu"><button type="button" id="zjourney" data-i18n="tab.hero">Reise</button><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang">🌐 <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
+<div class="zmenu hide" id="zmenu"><button type="button" id="zjourney" data-i18n="tab.hero">Reise</button><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.import" id="zimp">Partien importieren</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang"><span data-symbol="globe"></span> <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
+<div id="trainingBar" class="hide"></div>
 <div id="gwrap" class="gwrap">
 <div id="zen" class="zen inline plain hide" aria-label="Partieansicht">
- <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen">✕</button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
+ <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen"><span data-symbol="x"></span></button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
@@ -37,7 +38,7 @@
  <div class="zfoot">
   <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
-   <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen">✕</button></div>
+   <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen"><span data-symbol="x"></span></button></div>
    <div id="gchat" class="hide">
     <div class="gmsgs" id="gmsgs"></div>
     <div class="zchips" id="gquick"><button>Warum war das schlecht?</button><button>Was ist hier der Plan?</button><button>Was droht der Gegner?</button></div>
@@ -47,8 +48,8 @@
   </div>
  </div>
  <div class="zsheet hide" id="zlogsheet">
-  <div class="zsh"><b>Protokoll</b><span class="hint" id="glogn"></span><button class="zbtn zclose" aria-label="Protokoll schließen">✕</button></div>
-  <p class="hint" style="margin:0 0 6px">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
+  <div class="zsh"><b>Protokoll</b><span class="hint" id="glogn"></span><button class="zbtn zclose" aria-label="Protokoll schließen"><span data-symbol="x"></span></button></div>
+  <p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
   <div id="glog" class="glog"></div>
   <div class="row"><button class="btn" id="glogcopy">Protokoll kopieren</button></div>
  </div>
@@ -73,10 +74,10 @@
   <div id="gready" class="hide">
    <div class="hide"><div id="gplayers"></div><div id="gmeta"></div></div>
    <p class="glabel">Welche Farbe hattest du?</p>
-   <div class="seg tabs" id="gcolor" style="margin-top:0"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div>
+   <div class="seg tabs" id="gcolor" data-ui="no-top"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div>
    <div class="gbig"><button class="btn pri big" id="gstart">Fehleranalyse</button><button class="btn big" id="gpuzzle">Fehler-Puzzle</button></div>
    <p class="hint" id="gstarthint"></p>
-   <div id="gprog" class="hide"><div class="prog"><i id="gprogbar"></i></div><div class="row" style="margin-top:4px;align-items:center"><div class="stat" id="gprogtx" style="flex:1"></div><button class="btn" id="gstop" style="flex:0 0 auto">Abbrechen</button></div></div>
+   <div id="gprog" class="hide"><div class="prog"><i id="gprogbar"></i></div><div class="row" data-ui="aligned"><div class="stat" id="gprogtx" data-ui="grow"></div><button class="btn" id="gstop" data-ui="fixed">Abbrechen</button></div></div>
    <div class="gstats" id="gstats"></div>
    <button class="hide" id="greanalyse"></button>
   </div>
@@ -87,7 +88,7 @@
    <div id="glpending" class="hide" role="status"><span></span> <button type="button" class="btn" data-i18n="game.retry"></button></div>
    <p class="hint" id="glmsg"></p>
    <div id="glrows"></div>
-   <button class="btn hide" id="glmore" style="width:100%;margin-top:8px">Mehr laden</button>
+   <button class="btn hide" id="glmore" data-ui="full">Mehr laden</button>
   </div>
  </div>
 
@@ -99,8 +100,8 @@
   <div class="ztop otop"><div class="ztitle" id="otitle"></div></div>
   <div class="zeval"><div class="zevalbar"><i id="oprog"></i></div><span id="oprogtx"></span></div>
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
-  <div class="legend hide" id="legend"><span><i style="background:#c0392b"></i>greift an / kontrolliert</span><span><i style="background:#2f7d4f"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
-  <div class="legend hide" id="glegend"><span><i style="background:#c0392b"></i>dein Zug</span><span><i style="background:#2f7d4f"></i>besser</span></div>
+  <div class="legend hide" id="legend"><span><i data-ui="error"></i>greift an / kontrolliert</span><span><i data-ui="success"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
+  <div class="legend hide" id="glegend"><span><i data-ui="error"></i>dein Zug</span><span><i data-ui="success"></i>besser</span></div>
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
@@ -142,7 +143,7 @@
  <button type="button" class="btn pri hide" id="olNext"></button>
  <p class="tstat" id="ostat"></p>
  <div class="seg omode" id="mode"><button data-m="learn">Erklärt</button><button data-m="drill">Selbst ziehen</button></div>
- <p class="hint" style="margin:6px 0 4px">„Erklärt“ zeigt dir die Züge mit Begründung, bei „Selbst ziehen“ spielst du deine Seite aus dem Kopf.</p>
+ <p class="hint" data-ui="label">„Erklärt“ zeigt dir die Züge mit Begründung, bei „Selbst ziehen“ spielst du deine Seite aus dem Kopf.</p>
  <h3 class="gl-h">Mein Repertoire</h3>
  <div class="charlist" id="replist"></div>
  <div id="autobox" class="hide"><select id="rep" aria-label="Repertoire-Variante"></select></div>
@@ -176,9 +177,9 @@
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
-<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen">✕</button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen"><span data-symbol="x"></span></button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
 <div id="impw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="imptitle"><div class="ced">
- <div class="ced-h"><b id="imptitle">Partien importieren</b><button class="zbtn" id="impx" aria-label="Schließen">✕</button></div>
+ <div class="ced-h"><b id="imptitle">Partien importieren</b><button class="zbtn" id="impx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
  <div class="ced-b">
  <div id="gt-imp">
   <div class="gsec hide" id="gsrvimp">
@@ -186,7 +187,7 @@
    <p class="hint">Holt neue Partien deiner Konten automatisch.</p>
    <div class="row"><button class="btn pri" id="glimport">Partien holen</button><button class="btn" id="glsettings">Konten</button></div>
    <div id="glset" class="glset hide">
-    <p class="hint" style="margin:0 0 6px">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
+    <p class="hint" data-ui="caption">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
     <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
     <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
     <div class="row"><button class="btn pri" id="glsave">Speichern</button><span class="hint" id="glsetmsg"></span></div>
@@ -196,7 +197,7 @@
    <h3 class="gl-h">PGN einfügen oder Datei laden</h3>
    <p class="hint">Eine oder mehrere Partien – z. B. aus White Pawn, Take Take Take, Lichess, Chess.com oder Chessnut.</p>
    <textarea id="gpgn" placeholder="[Event &quot;…&quot;]&#10;1. e4 e5 2. Nf3 …"></textarea>
-   <div class="row"><button class="btn pri" id="gimport">Importieren</button><label class="btn" for="gfile" style="text-align:center;cursor:pointer">PGN-Datei wählen</label><input type="file" id="gfile" accept=".pgn,.txt,text/plain,application/x-chess-pgn" class="hide"></div>
+   <div class="row"><button class="btn pri" id="gimport">Importieren</button><label class="btn" for="gfile" data-ui="centered">PGN-Datei wählen</label><input type="file" id="gfile" accept=".pgn,.txt,text/plain,application/x-chess-pgn" class="hide"></div>
    <p class="hint err" id="gerr"></p>
    <p class="hint" id="gimpmsg"></p>
    <div id="gpick" class="hide"></div>
@@ -212,45 +213,45 @@
   </div>
   <div class="gsec hide" id="gexpsrv">
    <h3 class="gl-h">Alle Partien</h3>
-   <div class="row"><a class="btn" href="api/export.pgn" style="text-align:center;text-decoration:none;color:inherit">Alle als PGN herunterladen</a></div>
+   <div class="row"><a class="btn" href="api/export.pgn" data-ui="link">Alle als PGN herunterladen</a></div>
   </div>
  </div>
  </div>
 </div></div>
 <div id="ngw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="ngtitle"><div class="ced ngd">
- <div class="ced-h"><b id="ngtitle">Neue Partie</b><button class="zbtn" id="ngx" aria-label="Schließen">✕</button></div>
+ <div class="ced-h"><b id="ngtitle">Neue Partie</b><button class="zbtn" id="ngx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
  <div class="ced-b">
   <p class="ngl" data-i18n="ng.color">Deine Farbe</p><div class="seg ngseg" id="ngcol"><button data-c="w">Weiß</button><button data-c="r">Zufall</button><button data-c="b">Schwarz</button></div>
   <div id="ngtime"><p class="ngl" data-i18n="ng.time">Bedenkzeit</p><div class="seg ngseg" id="ngtc"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <p class="hint" id="nghint"></p>
  </div>
- <div class="ced-f"><button class="btn" id="ngno">Abbrechen</button><button class="btn pri" id="nggo" style="flex:1">Los geht's</button></div>
+ <div class="ced-f"><button class="btn" id="ngno">Abbrechen</button><button class="btn pri" id="nggo" data-ui="grow">Los geht's</button></div>
 </div></div>
 <div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
- <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen">✕</button></div>
+ <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
  <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
- <div class="ced-b hide" id="pkadd"><button class="moreb" id="pkback" style="margin:0 0 10px">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
+ <div class="ced-b hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
  <div class="ced-f" id="pkfoot"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
 </div></div>
 <div id="expw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="expwt"><div class="ced">
- <div class="ced-h"><b id="expwt">Eröffnung exportieren &amp; Optionen</b><button class="zbtn" id="expx" aria-label="Schließen">✕</button></div>
+ <div class="ced-h"><b id="expwt">Eröffnung exportieren &amp; Optionen</b><button class="zbtn" id="expx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
  <div class="ced-b">
-   <div class="row" style="margin:0 0 6px"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
+   <div class="row" data-ui="caption"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
    <p class="hint" id="pgnhint"></p>
-   <div class="row" style="margin:6px 0"><button class="btn" id="study">Lichess-Studie kopieren (4 Kapitel)</button></div>
+   <div class="row" data-ui="space"><button class="btn" id="study">Lichess-Studie kopieren (4 Kapitel)</button></div>
    <p class="hint">Lichess: Studie öffnen → „Kapitel hinzufügen“ → Reiter „PGN“ → einfügen. Jede Variante wird ein eigenes Kapitel, mit Erklärungen und Pfeilen.</p>
    <textarea id="pgn" readonly class="hide"></textarea>
  </div>
 </div></div>
 <div id="coachw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cowtitle"><div class="ced">
- <div class="ced-h"><b id="cowtitle">Trainer wählen</b><button class="zbtn" id="cowx" aria-label="Schließen">✕</button></div>
- <div class="ced-b"><p class="hint" style="margin:0 0 10px">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div></div>
+ <div class="ced-h"><b id="cowtitle">Trainer wählen</b><button class="zbtn" id="cowx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
+ <div class="ced-b"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div></div>
  <div class="ced-f"><button class="btn" id="cowoff">Ohne Trainer</button></div>
 </div></div>
 <div id="ced" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cedtitle"><div class="ced">
- <div class="ced-h"><b id="cedtitle">Gegner bearbeiten</b><button class="zbtn" id="cedx" aria-label="Schließen">✕</button></div>
+ <div class="ced-h"><b id="cedtitle">Gegner bearbeiten</b><button class="zbtn" id="cedx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
  <div class="ced-b">
-  <div class="ced-row"><label style="flex:0 0 74px">Emoji<input id="cede" maxlength="4"></label><label style="flex:1">Name<input id="cedn" maxlength="30"></label><label style="flex:0 0 96px">Elo<input id="cedelo" type="number" min="400" max="2800" step="50"></label></div>
+  <div class="ced-row"><label data-ui="short">Emoji<input id="cede" maxlength="4"></label><label data-ui="grow">Name<input id="cedn" maxlength="30"></label><label data-ui="wide">Elo<input id="cedelo" type="number" min="400" max="2800" step="50"></label></div>
   <label>Beschreibung<textarea id="cedd" rows="2" maxlength="300"></textarea></label>
   <div id="cedops"><label>Lieblingseröffnungen als Weiß</label><div class="chips pchips" id="cedow"></div><label>Lieblingsverteidigungen als Schwarz</label><div class="chips pchips" id="cedob"></div><p class="hint">Antippen zum Auswählen. Die Varianten kommen aus dem Katalog der App.</p></div>
   <p class="hint hide" id="cedbotinfo"></p>
@@ -258,7 +259,7 @@
   <div id="cedsay"></div>
   <p class="msg bad" id="cedmsg"></p>
  </div>
- <div class="ced-f"><button class="btn" id="ceddel">Zurücksetzen</button><span style="flex:1"></span><button class="btn" id="cedno">Abbrechen</button><button class="btn pri" id="cedok">Speichern</button></div>
+ <div class="ced-f"><button class="btn" id="ceddel">Zurücksetzen</button><span data-ui="grow"></span><button class="btn" id="cedno">Abbrechen</button><button class="btn pri" id="cedok">Speichern</button></div>
 </div></div>
 </main>
 <script nonce="__NONCE__">/* ===== Server-Modus: Claude über den eigenen Server (API-Schlüssel bleibt auf dem Server) ===== */
@@ -2150,8 +2151,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:a3f7b74337-->
-<script nonce="__NONCE__" src="__STJS__?v=e798aefdb8"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:9c249baa4f-->
+<script nonce="__NONCE__" src="__STJS__?v=df7ef8a83f"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

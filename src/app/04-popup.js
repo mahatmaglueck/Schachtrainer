@@ -38,7 +38,7 @@ function pop(){
   $('oprog').style.width=(n?cur/n*100:0)+'%';$('oprogtx').textContent=cur+'/'+n;
  }
 
- $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" style="left:${n?cur/n*100:0}%"></span>`;
+ $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" data-ui="left" style="--ui-left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};
 async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}

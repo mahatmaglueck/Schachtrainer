@@ -57,7 +57,6 @@ const nextStops=id=>stations.filter(s=>s.from===id)
 const worldLeft=Math.min(...regions.map(r=>r.x)),worldTop=Math.min(...regions.map(r=>r.y))
 const worldWidth=Math.max(...regions.map(r=>r.x+r.w))-worldLeft
 const worldHeight=Math.max(...regions.map(r=>r.y+r.h))-worldTop
-const locationStyle=s=>`left:${100*(s.x-worldLeft)/worldWidth}%;top:${100*(s.y-worldTop)/worldHeight}%`
 const panVectors={left:[-1,0,'links'],right:[1,0,'rechts'],up:[0,-1,'oben'],down:[0,1,'unten']}
 Object.assign(paths,{pan:'M4 12h16M13 5l7 7-7 7',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',reduce:'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6'})
 function visibleWindow(){
@@ -97,12 +96,12 @@ function marker(s,age){
  const symbol=active?face('held','',41):won?icon('check',24):!open?icon('lock',19):icon(routes[s.route].symbol,21)
  const a=s.label+' · '+statusOf(s)
  const ageClass=age===0?'yesterday':age===1?'fading':''
- return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" style="${locationStyle(s)};--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
+ return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" data-ui="left top" style="--ui-left:${100*(s.x-worldLeft)/worldWidth}%;--ui-top:${100*(s.y-worldTop)/worldHeight}%;--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
 }
 function markup(){
  const s=at(pick),{showing,recent}=visibleWindow()
  const visible=stations.filter(st=>showing.has(st.id))
- const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" style="${locationStyle(r)};width:${r.w/worldWidth*100}%;height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
+ const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" data-ui="left top width height" style="--ui-left:${100*(r.x-worldLeft)/worldWidth}%;--ui-top:${100*(r.y-worldTop)/worldHeight}%;--ui-width:${r.w/worldWidth*100}%;--ui-height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
  const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
  const map=`<div class="atlas ${expanded?'wide':''}">
@@ -112,7 +111,7 @@ function markup(){
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
  ${arrows}
  <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div>
- <div class="overview" aria-hidden="true" style="aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
+ <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
 `
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
@@ -145,7 +144,7 @@ function updateArrows(){
  const values={left:area.scrollLeft,right:mx-area.scrollLeft,up:area.scrollTop,down:my-area.scrollTop}
  for(const [key,n] of Object.entries(values))$('.pan.'+key).disabled=n<2
  const frame=$('.overview div')
- frame.style.cssText=`left:${100*area.scrollLeft/area.scrollWidth}%;top:${100*area.scrollTop/area.scrollHeight}%;width:${100*area.clientWidth/area.scrollWidth}%;height:${100*area.clientHeight/area.scrollHeight}%`
+ Object.assign(frame.style,{left:`${100*area.scrollLeft/area.scrollWidth}%`,top:`${100*area.scrollTop/area.scrollHeight}%`,width:`${100*area.clientWidth/area.scrollWidth}%`,height:`${100*area.clientHeight/area.scrollHeight}%`})
 }
 function sizeMap(reset=false){
  const area=$('.mapScroll'),canvas=$('.canvas')

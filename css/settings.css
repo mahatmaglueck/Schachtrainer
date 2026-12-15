@@ -1,0 +1,18 @@
+[data-st]{--sp-1:4px;--fs-xs:12px;--r-s:8px}
+[data-st="key-col"]{width:14%}
+[data-st="source-col"]{width:27%}
+[data-st="edit-col"]{width:32%}
+[data-st="column-heading"]{text-align:left;padding:calc(var(--sp-1) * 1.5)}
+[data-st="entry"]{border-top:1px solid var(--color-border)}
+[data-st="key-text"]{padding:calc(var(--sp-1) * 1.5);font-size:var(--fs-xs);color:var(--color-text-maxcontrast);white-space:normal;word-break:break-all;vertical-align:top}
+[data-st="translation"]{padding:calc(var(--sp-1) * 1.5);white-space:normal;vertical-align:top}
+[data-st="editor"]{padding:var(--sp-1);vertical-align:top}
+[data-st="edit-text"]{width:100%}
+[data-st="wide"]{width:28em}
+[data-st="number"]{width:6em}
+[data-st="medium"]{width:14em}
+[data-st="scroll"]{max-height:60vh;overflow:auto;border:1px solid var(--color-border);border-radius:var(--r-s)}
+[data-st="table"]{width:100%;border-collapse:collapse;table-layout:fixed}
+[data-st="account"]{width:18em}
+[data-st="reset"]{color:var(--color-error)}
+[data-st="edit-text"][data-edited="true"]{border-color:var(--color-primary-element)}

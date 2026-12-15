@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.38.0 – 2026-12-15
+- Der gelbe Knopf auf „Heute“ und der Reiter „Trainieren“ öffnen denselben Trainingsbereich. Erst die Wahl einer Übung führt ans Brett.
+- Der persönliche Tagesplan zeigt den aktuellen Mentor, die verbleibende Zeit und die nächste Aufgabe. Freies Training und Herausforderungen sind direkt darunter erreichbar.
+- Der Jahreskalender zeigt die Trainingstage in Gold. Ein Klick öffnet den gewählten Tag mit den noch verfügbaren Angaben. Die grüne Flamme zeigt die laufende Serie.
+
+## 1.37.0 – 2026-12-15
+- „Training beginnen“ öffnet alle Aufgaben des Tages mit freiwilligen Herausforderungen. Erst die ausgewählte Übung öffnet das Brett.
+- Die Flamme zeigt aufeinanderfolgende Trainingstage. Der Kalender zeigt die letzten 365 Tage, soweit Aktivitäten gespeichert sind. Das Tagesziel und vorhandene Trophäen bleiben erhalten.
+- Einheitliche Abstände, Farben und Bedienelemente in der App. Die Designprüfung arbeitet ohne historische Ausnahmeliste.
+
 ## 1.36.0 – 2026-12-15
 - „Heute“ trennt die bis zu drei Übungen des Tagesplans von der freiwilligen Episode und der Wochenquest. Für den Tagesabschluss zählen nur die geplanten Übungen.
 - Größere Schaltflächen erleichtern die Bedienung am Handy, auch bei Rivalen, im Gegnertraining und auf der Reisekarte.
