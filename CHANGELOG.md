@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.28.4 – 2026-12-15
+- App Store: neue Bildschirmfotos (Heute, Eröffnungen in Abschnitten, Reisekarte, Dunkelmodus) und aktualisierte Beschreibung mit Tagesplan, Lernweg der Eröffnungen, Reisekarte und Turnieren
+
 ## 1.28.3 – 2026-12-15
 - App Store: Sprachkennung „zh“ in der App-Beschreibung durch „zh-hans“ ersetzt – der Store hatte 1.28.2 deshalb abgelehnt
 - Die Prüfung bei jedem Push validiert beide info.xml jetzt genau wie der App Store (Umwandlung und Schema)
