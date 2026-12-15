@@ -238,12 +238,14 @@ function mgCard(id){
 function mgReiseCard(el,chId){
  const ids=MG_IDS.filter(id=>mgOpen(id)&&(!chId||MG[id].ch===chId)).sort((a,b)=>mgChIdx(a)-mgChIdx(b))
  if(!ids.length)return
- const total=ids.reduce((sum,id)=>sum+mgStars(id),0)
+ const total=ids.reduce((sum,id)=>sum+mgStars(id),0),open=ls.get('ot-mgopen','')==='1'
  const box=document.createElement('section')
- box.className='jrBook mgreise'
- box.innerHTML=`<div class="jrFront"><h2>${esc(stT(['Minispiel-Stationen','Mini game stations']))}</h2>
-  <strong class="mgscore">★ ${total} / ${ids.length*3}</strong></div>
-  <div class="mggrid">${ids.map(mgCard).join('')}</div>`
+ box.className='mgreise'+(open?' open':'')
+ /* Aufbau wie die Abzweigung „Der gefrorene See“: eine Leiste, die aufklappt */
+ box.innerHTML=`<button type="button" class="mgtoggle" aria-expanded="${open}" aria-controls="mggrid">${icon('sparkle')}<span>${esc(stT(['Minispiel-Stationen','Mini game stations']))} · ★ ${total} / ${ids.length*3}</span>${icon('chevron')}</button>
+  <div class="mggrid" id="mggrid"${open?'':' hidden'}>${ids.map(mgCard).join('')}</div>`
+ const t=box.querySelector('.mgtoggle'),g=box.querySelector('.mggrid')
+ t.onclick=()=>{const o=g.hidden;g.hidden=!o;t.setAttribute('aria-expanded',o);box.classList.toggle('open',o);ls.set('ot-mgopen',o?'1':'0')}
  box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgStart(b.dataset.mg))
  el.appendChild(box)
 }

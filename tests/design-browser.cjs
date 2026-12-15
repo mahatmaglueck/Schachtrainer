@@ -26,7 +26,7 @@ async function capture(browser,width,height,theme){
    if(tab==='training')await page.locator('#tdgo').click()
    else if(tab==='board')await page.locator('#free-auto').click()
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
-   else if(tab==='minibrett')await page.locator('[data-mg=bauern]').click()
+   else if(tab==='minibrett'){const t=page.locator('.mgtoggle[aria-expanded=false]');if(await t.count())await t.first().click();await page.locator('[data-mg=bauern]').click()}
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
@@ -41,7 +41,7 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.mgcard,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.mgcard,.mgtoggle,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -50,9 +50,9 @@ async function capture(browser,width,height,theme){
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     const journey=document.querySelector('#hview')
     if(visible(journey)){
-     const cards=journey.querySelectorAll('.jrBook.mgreise .mgcard')
+     const cards=journey.querySelectorAll('.mgreise .mgcard')
      if(cards.length!==5||journey.querySelectorAll('.mgreise').length!==1)problems.push('Stationen fehlen oder sind doppelt')
-     if(journey.querySelector('.mgscore')?.textContent.trim()!=='★ 2 / 15')problems.push('Sterne falsch gezählt')
+     if(!journey.querySelector('.mgreise .mgtoggle')?.textContent.trim().endsWith('★ 2 / 15'))problems.push('Sterne falsch gezählt')
      const chapters=Array.from(cards,c=>Number(c.querySelector('.mgmeta').firstChild.textContent.trim().split(' ').pop()))
      if(chapters.some((n,i)=>!n||n<chapters[i-1]))problems.push('Falsche Kapitelreihenfolge')
      const probe=document.createElement('span')
@@ -61,7 +61,7 @@ async function capture(browser,width,height,theme){
       probe.style.color='var('+token+')'
       if(!el||getComputedStyle(el)[prop]!==getComputedStyle(probe).color)problems.push([el?.className,prop,token])
      }
-     check(journey.querySelector('.mgreise h2'),'color','--acc')
+     check(journey.querySelector('.mgreise .mgtoggle'),'color','--acc')
      for(const card of cards){
       check(card,'backgroundColor','--card')
       check(card.querySelector('b'),'color','--ink')

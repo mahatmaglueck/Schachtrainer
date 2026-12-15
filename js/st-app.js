@@ -347,7 +347,7 @@ const ICN={
  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
  edit:'<path d="m15 5 4 4M4 20l5-1L21 7l-4-4L5 15z"/>',
  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
- check:'<path d="m5 12 5 5 9-10"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',chevron:'<path d="m6 9 6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
  pawn:'<circle cx="12" cy="7" r="3"/><path d="M10 10 9 17h6l-1-7M7 21h10l-1-4H8z"/>',
  knight:'<path d="M7 21h11M8 21c0-4 1-6 4-8-3 0-5-1-5-3l4-6c3 0 7 3 7 9v8"/>',
  bishop:'<path d="M7 21h10M9 21l1-5h4l1 5M12 3a3.5 4.5 0 0 0-3.5 4.5c0 3 2 5 3.5 8.5 1.5-3.5 3.5-5.5 3.5-8.5A3.5 4.5 0 0 0 12 3zM12 6.5v3"/>',
@@ -5782,12 +5782,14 @@ function mgCard(id){
 function mgReiseCard(el,chId){
  const ids=MG_IDS.filter(id=>mgOpen(id)&&(!chId||MG[id].ch===chId)).sort((a,b)=>mgChIdx(a)-mgChIdx(b))
  if(!ids.length)return
- const total=ids.reduce((sum,id)=>sum+mgStars(id),0)
+ const total=ids.reduce((sum,id)=>sum+mgStars(id),0),open=ls.get('ot-mgopen','')==='1'
  const box=document.createElement('section')
- box.className='jrBook mgreise'
- box.innerHTML=`<div class="jrFront"><h2>${esc(stT(['Minispiel-Stationen','Mini game stations']))}</h2>
-  <strong class="mgscore">★ ${total} / ${ids.length*3}</strong></div>
-  <div class="mggrid">${ids.map(mgCard).join('')}</div>`
+ box.className='mgreise'+(open?' open':'')
+ /* Aufbau wie die Abzweigung „Der gefrorene See“: eine Leiste, die aufklappt */
+ box.innerHTML=`<button type="button" class="mgtoggle" aria-expanded="${open}" aria-controls="mggrid">${icon('sparkle')}<span>${esc(stT(['Minispiel-Stationen','Mini game stations']))} · ★ ${total} / ${ids.length*3}</span>${icon('chevron')}</button>
+  <div class="mggrid" id="mggrid"${open?'':' hidden'}>${ids.map(mgCard).join('')}</div>`
+ const t=box.querySelector('.mgtoggle'),g=box.querySelector('.mggrid')
+ t.onclick=()=>{const o=g.hidden;g.hidden=!o;t.setAttribute('aria-expanded',o);box.classList.toggle('open',o);ls.set('ot-mgopen',o?'1':'0')}
  box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgStart(b.dataset.mg))
  el.appendChild(box)
 }
