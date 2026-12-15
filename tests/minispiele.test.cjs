@@ -23,3 +23,7 @@ test('Gegner findet den Gewinnzug',()=>{
  const g=new Chess('8/8/8/8/8/8/p6P/8 b - - 0 1');
  for(let i=0;i<10;i++){const m=mgBotMove('bauern',g,2);assert.strictEqual(m.to,'a1')}
  const h=new Chess('8/8/4k3/8/8/8/8/K7 b - - 0 1');for(let i=0;i<10;i++)assert.ok(['d5','e5'].includes(mgBotMove('huegel',h,2).to))});
+test('Vorteil verwerten: Remis zählt als Niederlage; Überleben: Remis besteht',()=>{
+ const g=new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1');assert.ok(g.in_stalemate());
+ assert.strictEqual(mgResult('vorteil',g,null),'b');assert.strictEqual(mgResult('ueberleben',g,null),'w');
+ assert.strictEqual(mgMoves('vorteil',new Chess(MG.vorteil.fen)).length,20)});

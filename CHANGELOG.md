@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.33.0 – 2026-12-15
+- Neue Minispiele, die gezielt gegen starke Gegner helfen:
+  - „Vorteil verwerten“ (Station am langen Weg): mit einem Springer mehr gewinnen – Remis zählt als Niederlage
+  - „Überleben“ (Station in der Höhle): mit einem Springer weniger 15 Züge ohne Matt durchhalten
+- Trainer-Tipps und Erfolge für beide; Regeltests ergänzt
 ## 1.32.0 – 2026-12-15
 - Neu: Vorgabe-Treppe gegen deutlich stärkere Gegner (z. B. Vera): ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll; jede gewonnene Stufe wird gemerkt (+15 XP), Vorgabe-Partien zählen nicht für die Elo
 - Neu: Lernpartie – der Trainer hält nach Fehlern an und lässt zurücknehmen; je öfter du sie gegen denselben Gegner spielst, desto nur noch bei größeren Fehlern

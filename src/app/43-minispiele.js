@@ -28,7 +28,21 @@ const MG={
   tips:[['Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.','Occupy the centre with pawns and knights – then the enemy king can’t get there.'],
    ['Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.','Your king needs an escort: develop your pieces first, then march.'],
    ['Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.','Keep an eye on the enemy king – it may climb the hill too.']],
-  learn:['Zentrum, Königsaktivität, Felder kontrollieren','The centre, king activity, controlling squares']}};
+  learn:['Zentrum, Königsaktivität, Felder kontrollieren','The centre, king activity, controlling squares']},
+ vorteil:{ico:'target',ch:'weg',opp:'vera',fen:'rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:40,
+  t:['Vorteil verwerten','Convert the advantage'],
+  r:['Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.','You are a knight up. Win the game – only checkmate counts. A draw counts as a loss here.'],
+  tips:[['Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.','Trade pieces, not pawns: the less material on the board, the more your extra piece counts.'],
+   ['Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.','Secure first, then attack: leave nothing hanging – with an extra piece you don’t need to take risks.'],
+   ['Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.','Bring every piece into play. An advantage sitting on the back rank wins nothing.']],
+  learn:['Mehr Material sicher zum Sieg führen','Turn extra material into a win']},
+ ueberleben:{ico:'shield',ch:'hoehle',opp:'schatten',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1',fast:15,
+  t:['Überleben','Survive'],
+  r:['Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.','You are a knight down. Hold out for 15 moves of your own without being checkmated – then you pass.'],
+  tips:[['Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.','Defending means: king safe, pieces protected, no holes.'],
+   ['Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.','Trade where you can – every traded piece takes power out of the attack.'],
+   ['Frag dich bei jedem gegnerischen Zug: Was droht jetzt?','After every enemy move ask: what is the threat now?']],
+  learn:['Verteidigen, Drohungen erkennen','Defending, spotting threats']}};
 const MG_IDS=Object.keys(MG);
 const mgT=a=>stT(a);
 /* ---------- Regeln ---------- */
@@ -52,7 +66,7 @@ function mgResult(id,g,last,die){
   if(g.in_draw()||g.in_stalemate()||g.in_threefold_repetition())return'd';
   return null}
  if(g.in_checkmate())return op;
- if(g.in_draw()||g.in_stalemate())return'd';
+ if(g.in_draw()||g.in_stalemate()||g.in_threefold_repetition())return id=='vorteil'?'b':id=='ueberleben'?'w':'d';
  return null}
 /* Aussetzen (Würfelschach): Zugrecht wechselt, en passant verfällt */
 function mgPass(g){const f=g.fen().split(' ');f[1]=f[1]=='w'?'b':'w';f[3]='-';g.load(f.join(' '))}
@@ -128,6 +142,7 @@ function mgPlay(m){
  const S=MGS,mv=S.g.move({from:m.from,to:m.to,promotion:m.promotion?'q':undefined});if(!mv)return;
  if(mv.color=='w')S.mine++;S.die=null;sel=null;
  const r=mgResult(S.id,S.g,mv);if(r){mgEnd(r,mv);return}
+ if(S.id=='ueberleben'&&mv.color=='w'&&S.mine>=15){mgEnd('w',mv);return}
  if(mv.color=='w'){mgTip(mv);S.busy=true;draw();const id=S.rid;setTimeout(()=>{if(mode=='mini'&&MGS.rid==id)mgBot()},REDUCED?150:550)}
  else{if(S.g.in_check())mgSay('check',{san:mv.san});mgTip(null);draw()}}
 /* Tipp des Trainers nach einem Zug: erst die Lage, sonst einer der allgemeinen Tipps */
@@ -169,7 +184,7 @@ function mgEnd(r,mv){
   st.w=(st.w||0)+1;if(stars>old)st.st=stars;if(!st.best||S.mine<st.best)st.best=S.mine;
   const xp=15+(stars>old?10*(stars-old):0);HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();
   mgSay('lose');S.stars=stars;
-  let t=stT(['Stark gespielt! Gewonnen in {n} eigenen Zügen.','Well played! You won in {n} moves of your own.']).replace('{n}',S.mine);
+  let t=S.id=='ueberleben'?stT(['Überlebt! {n} Züge lang hast du gehalten.','Survived! You held out for {n} moves.']).replace('{n}',S.mine):stT(['Stark gespielt! Gewonnen in {n} eigenen Zügen.','Well played! You won in {n} moves of your own.']).replace('{n}',S.mine);
   if(!fast)t+=' '+stT(['Den zweiten Stern gibt es für einen Sieg in höchstens {n} Zügen.','The second star is for a win in at most {n} moves.']).replace('{n}',d.fast);
   else if(stars<3)t+=' '+stT(['Den dritten Stern gibt es für einen schnellen Sieg gegen einen stärkeren Gegner (ab 900).','The third star is for a quick win against a stronger opponent (900+).']);
   mgCo(t,'praise');
@@ -179,7 +194,9 @@ function mgEnd(r,mv){
  else{S.say=S.id=='wuerfel'||S.g.in_checkmate()?fillSay(pickOne(sayList(c,'win')),c,null):stT(['Ha! Diesmal war ich schneller.','Ha! I was faster this time.']);
   mgCo({bauern:stT(['{n} war im Rennen schneller. Achte auf freie Bauern und zähle die Züge bis zur letzten Reihe.','{n} was faster in the race. Watch for passed pawns and count the moves to the last rank.']),
    huegel:stT(['{n} war zuerst am Ziel. Halte die Zentrumsfelder mit Bauern und Figuren besetzt.','{n} got there first. Keep the centre squares covered with pawns and pieces.']),
-   wuerfel:stT(['Diesmal hatte {n} das bessere Glück. Decke deine Figuren – dann kostet ein schlechter Wurf weniger.','This time {n} had better luck. Protect your pieces – then a bad roll costs less.'])}[S.id].replace('{n}',c.n))}
+   wuerfel:stT(['Diesmal hatte {n} das bessere Glück. Decke deine Figuren – dann kostet ein schlechter Wurf weniger.','This time {n} had better luck. Protect your pieces – then a bad roll costs less.']),
+   vorteil:stT(['{n} hat sich gerettet. Tausche mehr Figuren und lass nichts hängen – dann bleibt der Vorteil.','{n} escaped. Trade more pieces and leave nothing hanging – then the advantage stays.']),
+   ueberleben:stT(['{n} hat dich erwischt. Schau vor jedem Zug, was droht, und tausche Angreifer ab.','{n} got you. Check the threats before every move and trade off attackers.'])}[S.id].replace('{n}',c.n))}
  draw();mgList();try{mgRefresh()}catch(e){}}
 function mgDie(p){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];
  const pc={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[p];
