@@ -27,6 +27,11 @@ BUTTON = re.compile(r"""<button\b[^>]*?\bclass\s*=\s*(["'])(.*?)\1""",re.S|re.I)
 CONTROL = re.compile(r'\bbutton\b|\.(?:btn|oswap|chip|pan|ztopb|navnext|zarr|tdrow)\b')
 SIZE = re.compile(r'(?<![\w-])(?:min-)?(?:width|height)\s*:\s*([\d.]+)px\b')
 def sources():
+    for directory,pattern in [('css','*.css'),('js','*.js'),('templates','*.php')]:
+        for path in sorted((ROOT/directory).rglob(pattern)):
+            if path.name in {'st-frame.css','st-app.js','l10n-texts.js','learning.js'} or path.name.startswith(('lang-','stockfish-')):
+                continue
+            yield path.relative_to(ROOT).as_posix(),path.read_text(encoding='utf-8')
     for path in sorted((ROOT/'src').rglob('*')):
         if path.suffix in {'.css','.html','.js'} and not {'vendor','stockfish'} & set(path.parts):
             yield path.relative_to(ROOT).as_posix(),path.read_text(encoding='utf-8')
@@ -56,7 +61,7 @@ def issues(name, text, tokens):
         primary=[b for b in BUTTON.finditer(group[1]) if 'pri' in b[2].split() and 'hide' not in b[2].split()]
         if len(primary)>1 and not re.search(r'`\s*:\s*`', group[1]):
             yield 'Mehrere Hauptaktionen',group.start(1)+primary[1].start()
-    if name.endswith(('.html','.css')) or '<style' in text:
+    if name.endswith(('.html','.css','.php')) or '<style' in text:
         for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
             if any(CONTROL.search(sel.strip().split()[-1]) for sel in m[1].split(',') if sel.strip()):
                 for size in SIZE.finditer(m[2]):
@@ -68,9 +73,10 @@ def audit():
     defined=set(TOKEN.findall(files['src/trainer.html']))|DYNAMIC
     if not re.search(r'--tap:\s*40px\b',files['src/trainer.html']):
         sys.exit('Grundwert --tap muss 40px betragen')
+    nc={'--color-border','--color-primary-element','--color-text-maxcontrast','--color-error'}
     for name,text in files.items():
         lines=text.splitlines()
-        for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))):
+        for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))|(nc if not name.startswith('src/') else set())):
             line=text.count('\n',0,pos)+1
             snippet=lines[line-1].strip()
             fingerprint=hashlib.sha256(snippet.encode()).hexdigest()[:16]

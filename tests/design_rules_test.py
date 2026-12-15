@@ -8,7 +8,7 @@ class DesignTest(unittest.TestCase):
 
     def test_scope(self):
         names = dict(sources())
-        for path in ('src/app/40-heute.js','src/reise.css','src/turnier/style.css','src/turnier/app.js'):
+        for path in ('src/app/40-heute.js','src/reise.css','src/turnier/style.css','src/turnier/app.js','templates/admin.php','css/main.css','js/personal.js'):
             self.assertIn(path, names)
             self.assertIn('Schriftgröße',self.rules('.probe {font-size: 9px}',path))
         for path in ('src/app/40-heute.js','src/app/neu.js','src/app/49-probe.js'):

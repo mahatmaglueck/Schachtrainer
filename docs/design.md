@@ -63,7 +63,7 @@ tests/node_modules/.bin/playwright install --only-shell chromium
 node tests/design-browser.cjs
 ```
 
-Der Quelltest durchsucht eigene HTML-, CSS- und JavaScript-Dateien unter `src/`, einschließlich Reise und Turnier. Fremdcode unter `vendor/` und `stockfish/` bleibt ausgenommen. Die Tests erkennen typische Muster. Dynamisch zusammengesetztes Markup und alle CSS-Kaskaden lassen sich so nicht vollständig beurteilen.
+Der Quelltest durchsucht eigene HTML-, CSS- und JavaScript-Dateien unter `src/`, einschließlich Reise und Turnier, sowie die eigenen Nextcloud-Stile, Skripte und PHP-Templates. Fremdcode unter `vendor/` und `stockfish/` bleibt ausgenommen. Die Tests erkennen typische Muster. Dynamisch zusammengesetztes Markup und alle CSS-Kaskaden lassen sich so nicht vollständig beurteilen.
 
 [design-legacy.json](../tests/design-legacy.json) dokumentiert unveränderte Altbefunde aus 1.35.0 nach Pfad, Regel, Prüfsumme der Zeile und Anzahl. Neue Dateien, zusätzliche Kopien oder veränderte Zeilen erhalten keine automatische Ausnahme. Bei Änderungen die betroffene Zeile bereinigen und veraltete Einträge entfernen. Die Liste nicht aus dem aktuellen Arbeitsstand neu erzeugen.
 

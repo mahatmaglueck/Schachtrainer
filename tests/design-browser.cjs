@@ -9,7 +9,7 @@ async function capture(browser,width,height,theme){
  seed({state:{lm:{},endg:{}},hero:{xp:100,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:6}})
  const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'})
  page.setDefaultTimeout(7000)
- page.on('pageerror',e=>failures.push([width,theme,e.message]))
+ page.on('pageerror',e=>failures.push([width,theme,e.stack||e.message]))
  await page.clock.setFixedTime(new Date('2026-03-10T12:00:00Z'))
  await page.addInitScript(()=>{
   for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))
