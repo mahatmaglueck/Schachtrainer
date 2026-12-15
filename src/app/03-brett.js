@@ -54,9 +54,9 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  const hl=new Map();Object.entries(o.marks||{}).forEach(([k,v])=>{if(v)hl.set(k,v)});
  const last=o.last?(typeof o.last=='string'?[o.last.slice(0,2),o.last.slice(2,4)]:[o.last.from||o.last[0],o.last.to||o.last[1]]):undefined;
  const can=!!o.onTap&&o.move!==false;
- el.__cgCfg={fen:place,orientation:o.flip?'black':'white',turnColor:turn,check:I.check,lastMove:last,selected:o.sel||undefined,highlight:{custom:hl},movable:{color:can?turn:undefined,dests:can?I.d:new Map()}};
+ el.__cgCfg={fen:place,orientation:o.flip?'black':'white',turnColor:turn,check:I.check,lastMove:last,selected:o.sel||undefined,highlight:{custom:hl},movable:{color:can?turn:undefined,dests:can?(o.dests||I.d):new Map()}};
  el.__cgTap=o.onTap||null;el.__cgB=parse(place);el.__cgFlip=!!o.flip;el.__cgFen=place;el.__cgLast=null;
- const key=[place,o.flip?1:0,last?last.join(''):'',o.sel||'',[...hl].join(),turn,can?1:0].join('|');
+ const key=[place,o.flip?1:0,last?last.join(''):'',o.sel||'',[...hl].join(),turn,can?1:0,o.dests?[...o.dests].map(([k,v])=>k+v.join('')).join():''].join('|');
  if(cg.state.draggable.current)el.__cgPend=1;else if(key!==el.__cgKey||el.__cgPend||cg.getFen()!==place){el.__cgPend=0;cg.set(el.__cgCfg)}el.__cgKey=key;
  let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
  if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}

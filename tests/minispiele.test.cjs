@@ -1,0 +1,25 @@
+// Regeln und Gegner der Minispiele (src/app/43-minispiele.js) ohne Browser prüfen.
+// Aufruf: node --test tests/minispiele.test.cjs
+const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),vm=require('vm'),path=require('path');
+const R=path.join(__dirname,'..');
+const ctx={console,Math,JSON,setTimeout,hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(R+'/src/vendor/chess.js','utf8').replace(/^export\s+/m,'')+'\nthis.Chess=Chess;',ctx);
+vm.runInContext(fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{MG,mgMoves,mgResult,mgPass,mgBotMove});',ctx);
+const {Chess,MG,mgMoves,mgResult,mgPass,mgBotMove}=ctx;
+test('Bauernkloppe: Start hat 16 Züge, Umwandlung gewinnt',()=>{
+ const g=new Chess(MG.bauern.fen);assert.strictEqual(mgMoves('bauern',g).length,16);
+ const h=new Chess('8/P7/8/8/8/8/7p/8 w - - 0 1');const m=h.move({from:'a7',to:'a8',promotion:'q'});assert.strictEqual(mgResult('bauern',h,m),'w')});
+test('Bauernkloppe: wer keine Bauern oder keinen Zug hat, verliert',()=>{
+ assert.strictEqual(mgResult('bauern',new Chess('8/8/8/8/8/8/P7/8 b - - 0 1'),null),'w');
+ assert.strictEqual(mgResult('bauern',new Chess('8/8/8/8/p7/P7/8/8 w - - 0 1'),null),'b')});
+test('King of the Hill: König im Zentrum gewinnt',()=>{
+ const g=new Chess('4k3/8/8/8/8/3K4/8/8 w - - 0 1');const m=g.move('Kd4');assert.strictEqual(mgResult('huegel',g,m),'w')});
+test('Würfelschach: nur die gewürfelte Figur, im Schach alle Züge, Aussetzen wechselt die Seite',()=>{
+ const g=new Chess(MG.wuerfel.fen);assert.strictEqual(mgMoves('wuerfel',g,'n').length,4);assert.strictEqual(mgMoves('wuerfel',g,'b').length,0);
+ const c=new Chess('4k3/8/8/8/8/8/3PPP2/R3K2r w - - 0 1');assert.ok(c.in_check());assert.strictEqual(mgMoves('wuerfel',c,'p').length,mgMoves('wuerfel',c,null).length);
+ mgPass(g);assert.strictEqual(g.turn(),'b')});
+test('Gegner findet den Gewinnzug',()=>{
+ const g=new Chess('8/8/8/8/8/8/p6P/8 b - - 0 1');
+ for(let i=0;i<10;i++){const m=mgBotMove('bauern',g,2);assert.strictEqual(m.to,'a1')}
+ const h=new Chess('8/8/4k3/8/8/8/8/K7 b - - 0 1');for(let i=0;i<10;i++)assert.ok(['d5','e5'].includes(mgBotMove('huegel',h,2).to))});

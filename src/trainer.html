@@ -692,6 +692,32 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .hjtoast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);width:min(560px,94vw);box-sizing:border-box;transform:translate(-50%,-160%);z-index:2147483000;display:flex;gap:8px;align-items:center;max-width:min(560px,94vw);background:var(--ink);color:var(--bg);border-radius:var(--r-l);padding:10px 10px 10px 16px;box-shadow:0 10px 30px #0005;transition:transform .45s cubic-bezier(.2,1.2,.4,1);font-size:var(--fs-s)}
 .hjtoast.on{transform:translate(-50%,0)}.hjtoast span{flex:1}.hjtoast .btn{flex:0 0 auto}.hjtoast #hjtx{background:none;border:0;color:inherit}
 #sw button{padding:6px 8px;white-space:nowrap}
+
+/* ===== Minispiele ===== */
+.ced.mgmod{width:min(980px,100%)}
+.mgmain{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--sp-4);align-items:start}
+@media(max-width:699px){.mgmain{grid-template-columns:1fr}}
+.mgbrd{container-type:inline-size;width:min(100%,520px);margin:0 auto}
+.mgside{display:flex;flex-direction:column;gap:var(--sp-3)}
+.mgsay{display:flex;gap:var(--sp-3);align-items:flex-start;background:var(--surf);border-radius:var(--r-l);padding:var(--sp-3)}.mgsay p{margin:0;font-size:var(--fs-s)}
+.mgav{flex:0 0 52px;height:52px;border-radius:var(--r-m);background:var(--surf2) center/cover no-repeat}.mgav.sm{flex-basis:32px;height:32px;border-radius:var(--r-pill)}
+.mgrules{background:var(--surf);border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3)}.mgrules summary{cursor:pointer;font-weight:var(--fw-b);font-size:var(--fs-s)}.mgrules p{margin:var(--sp-2) 0 0;font-size:var(--fs-s);color:var(--mute)}
+.mgvs{display:flex;align-items:center;gap:var(--sp-2)}.mgvs b{flex:1;font-size:var(--fs-s)}
+.mgdice{display:flex;align-items:center;gap:var(--sp-3);min-height:64px}
+.mgdie{width:56px;height:56px;border-radius:var(--r-m);background:var(--card);box-shadow:var(--sh-2);display:grid;grid-template-columns:repeat(3,1fr);padding:7px;gap:3px;animation:mgroll .5s var(--ease)}
+.mgdie i{border-radius:50%}.mgdie i.on{background:var(--ink)}
+.mgdp{display:flex;flex-direction:column}.mgdp .ic{width:28px;height:28px;color:var(--acc)}.mgdp b{font-size:var(--fs-m)}.mgdp small{color:var(--mute);font-size:var(--fs-xs)}
+@keyframes mgroll{0%{transform:rotate(-200deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.mgdie{animation:none}}
+.mgmsg{margin:0;font-size:var(--fs-m);font-weight:var(--fw-m);min-height:1.4em}
+.mgbtns{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.cgb cg-board square.mghill{background:color-mix(in srgb,var(--gold) 28%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 70%,transparent)}
+.mglist,.mgreise{display:flex;flex-direction:column;gap:var(--sp-2)}
+.mgcard{display:flex;align-items:center;gap:var(--sp-3);width:100%;border:0;background:var(--bg);border-radius:var(--r-m);padding:var(--sp-3);text-align:left;cursor:pointer;color:var(--ink)}
+.mgcard .mgic{flex:0 0 40px;height:40px;border-radius:var(--r-pill);display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}.mgcard .mgic .ic{width:20px;height:20px}
+.mgcard .mgtx{flex:1;min-width:0;display:flex;flex-direction:column}.mgcard b{font-size:var(--fs-m)}.mgcard small{color:var(--mute);font-size:var(--fs-s)}
+.mgcard .mgst{color:var(--gold);font-size:var(--fs-l);letter-spacing:1px;white-space:nowrap}
+.mgcard.lock{opacity:.6}.mgcard.lock .mgic{background:var(--surf2);color:var(--mute)}
 </style><style>__CGCSS__
 /* Brett (chessground) – Farben und Markierungen wie bisher */
 .board.cgb{display:block;position:relative;overflow:visible}.board.cgb>.cg-wrap{width:100%;height:100%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
@@ -814,8 +840,9 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
  <div class="info" id="info">
  <div class="seg sub tsub lsub" data-vw="auto man taktik endspiel"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
  <div id="spielbox" data-vw="spiel">
-  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
+  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="mini">Minispiele</button><button data-t="live">Live</button></div>
   <div id="so-friends" class="hide"></div>
+  <div id="so-mini" class="hide"></div>
   <div id="so-list"><div class="gcard" id="scur"></div><div id="so-add" class="hide"></div></div>
   <div id="so-live" class="hide">
    <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Üben → Deine Partien → Import</b> zur Analyse in den Trainer.</div></div>

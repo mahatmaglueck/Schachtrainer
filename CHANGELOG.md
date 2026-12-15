@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.29.0 – 2026-12-15
+- Neu: Minispiele als Stationen der Heldenreise – Bauernkloppe (Dorf, Erna gegen Lotte), Würfelschach (Brücke, Gustav gegen Ben) und King of the Hill (Festung, Theo gegen Mira)
+- Alle drei auch unter Spielen → Minispiele; Stationen öffnen sich mit dem jeweiligen Kapitel
+- Gegner direkt im Browser, Stufen Leicht und Normal; bis zu drei Sterne je Spiel, XP und neue Erfolge
+- In allen 11 Sprachen; Regeltests für die Minispiele in der Prüfung
 ## 1.28.4 – 2026-12-15
 - App Store: neue Bildschirmfotos (Heute, Eröffnungen in Abschnitten, Reisekarte, Dunkelmodus) und aktualisierte Beschreibung mit Tagesplan, Lernweg der Eröffnungen, Reisekarte und Turnieren
 

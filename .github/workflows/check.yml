@@ -36,7 +36,7 @@ jobs:
           node tests/puzzles.cjs
           bash tests/install.sh
       - name: Notfall-Engine
-        run: node tests/engine.test.js
+        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs
       - name: info.xml wie im App Store prüfen
         run: |
           sudo apt-get install -y -qq xsltproc libxml2-utils >/dev/null
