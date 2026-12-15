@@ -48,8 +48,11 @@ jobs:
           printf '%s' "$APP_KEY" > app.key
           SIG=$(openssl dgst -sha512 -sign app.key schachtrainer.tar.gz | openssl base64 -A); rm app.key
           URL="https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/schachtrainer.tar.gz"
-          curl -sf -X POST https://apps.nextcloud.com/api/v1/apps/releases -H "Authorization: Token $APPSTORE_TOKEN" \
-            -H "Content-Type: application/json" -d "{\"download\":\"$URL\",\"signature\":\"$SIG\",\"nightly\":false}"
+          # Antwort des Stores immer ausgeben, damit Ablehnungen (z. B. ungültige info.xml) lesbar sind
+          code=$(curl -s -o store.txt -w '%{http_code}' -X POST https://apps.nextcloud.com/api/v1/apps/releases -H "Authorization: Token $APPSTORE_TOKEN" \
+            -H "Content-Type: application/json" -d "{\"download\":\"$URL\",\"signature\":\"$SIG\",\"nightly\":false}")
+          echo "App Store: HTTP $code"; cat store.txt; echo
+          test "$code" -lt 400
 
   engine:
     runs-on: ubuntu-latest
@@ -92,5 +95,8 @@ jobs:
           printf '%s' "$APP_KEY" > app.key
           SIG=$(openssl dgst -sha512 -sign app.key schachtrainer_engine.tar.gz | openssl base64 -A); rm app.key
           URL="https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/schachtrainer_engine.tar.gz"
-          curl -sf -X POST https://apps.nextcloud.com/api/v1/apps/releases -H "Authorization: Token $APPSTORE_TOKEN" \
-            -H "Content-Type: application/json" -d "{\"download\":\"$URL\",\"signature\":\"$SIG\",\"nightly\":false}"
+          # Antwort des Stores immer ausgeben, damit Ablehnungen (z. B. ungültige info.xml) lesbar sind
+          code=$(curl -s -o store.txt -w '%{http_code}' -X POST https://apps.nextcloud.com/api/v1/apps/releases -H "Authorization: Token $APPSTORE_TOKEN" \
+            -H "Content-Type: application/json" -d "{\"download\":\"$URL\",\"signature\":\"$SIG\",\"nightly\":false}")
+          echo "App Store: HTTP $code"; cat store.txt; echo
+          test "$code" -lt 400

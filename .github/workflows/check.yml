@@ -37,6 +37,12 @@ jobs:
           bash tests/install.sh
       - name: Notfall-Engine
         run: node tests/engine.test.js
+      - name: App-Store-Kategorien
+        run: |
+          ok="customization dashboard files games search integration monitoring multimedia office organization security social tools workflow ai"
+          for c in $(grep -ohP '(?<=<category>)[^<]+' appinfo/info.xml engine/appinfo/info.xml); do
+            echo " $ok " | grep -q " $c " || { echo "Kategorie '$c' gibt es im App Store nicht"; exit 1; }
+          done
       - name: Versionen gleich
         run: |
           A=$(grep -oP '(?<=<version>)[^<]+' appinfo/info.xml)

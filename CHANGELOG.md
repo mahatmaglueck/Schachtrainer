@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.28.2 – 2026-12-15
+- App Store: ungültige Kategorie „education“ entfernt – der Store hatte deshalb alle bisherigen Releases abgelehnt
+- Veröffentlichung zeigt die Antwort des App Stores an; die Prüfung kontrolliert die Kategorien
+- Eröffnungsdaten wiederhergestellt; neue Zug-Erklärungen für Spanisch, überarbeitetes Skandinavisch
+
 ## 1.28.1 – 2026-12-13
 - Die Kopfzeile lässt mehr Platz für die Inhalte. Titel und Logo entfallen. Oben rechts findest du die Einstellungen oder am Brett den Zen-Modus.
 - Auf dem Handy sitzt der Knopf direkt neben dem Inhalt. Du kannst ihn im Zen-Modus erneut antippen, um zum normalen Brett zurückzukehren.
