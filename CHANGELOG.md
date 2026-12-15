@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.28.3 – 2026-12-15
+- App Store: Sprachkennung „zh“ in der App-Beschreibung durch „zh-hans“ ersetzt – der Store hatte 1.28.2 deshalb abgelehnt
+- Die Prüfung bei jedem Push validiert beide info.xml jetzt genau wie der App Store (Umwandlung und Schema)
+
 ## 1.28.2 – 2026-12-15
 - App Store: ungültige Kategorie „education“ entfernt – der Store hatte deshalb alle bisherigen Releases abgelehnt
 - Veröffentlichung zeigt die Antwort des App Stores an; die Prüfung kontrolliert die Kategorien

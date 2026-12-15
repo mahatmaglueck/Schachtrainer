@@ -37,6 +37,13 @@ jobs:
           bash tests/install.sh
       - name: Notfall-Engine
         run: node tests/engine.test.js
+      - name: info.xml wie im App Store prüfen
+        run: |
+          sudo apt-get install -y -qq xsltproc libxml2-utils >/dev/null
+          for f in appinfo/info.xml engine/appinfo/info.xml; do
+            xsltproc tests/appstore/pre.xslt "$f" > /tmp/pre.xml
+            xmllint --noout --schema tests/appstore/info.xsd /tmp/pre.xml || { echo "$f würde vom App Store abgelehnt"; exit 1; }
+          done
       - name: App-Store-Kategorien
         run: |
           ok="customization dashboard files games search integration monitoring multimedia office organization security social tools workflow ai"
