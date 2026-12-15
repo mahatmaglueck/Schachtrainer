@@ -139,7 +139,7 @@ function gtPlanCard(){
 function gtMark(k){const c=PR.c||GT.c;if(!c||!HJ.s)return;HJ.s.gt=HJ.s.gt||{};const o=HJ.s.gt[c.id]=HJ.s.gt[c.id]||{};o[k]=Date.now();try{hjSave()}catch(e){stErr(e)}}
 {const ce=coEnd;coEnd=function(){const r=ce.apply(this,arguments);try{gtAfterGame()}catch(e){stErr(e)}return r}}
 function gtAfterGame(){
- if(view!='spiel'||mode!='play'||!game)return;const c=curChar(),res=hjEloRes();if(!res||!c)return;
+ if(view!='spiel'||mode!='play'||!game)return;const c=curChar(),res=hjEloRes();if(!res||!c||String(c.id).startsWith('ex_'))return;
  try{const pgn=trainerPgn(),L=gtLocal(c.id),gid=gtGid(pgn);if(!L.some(x=>gtGid(x.pgn)==gid)){L.unshift({pgn,my:side,res,t:Date.now()});ls.set('ot-gtg-'+c.id,JSON.stringify(L.slice(0,GT_N)))}}catch(e){stErr(e)}
  if(GT.c&&GT.c.id==c.id){GT.c=null;GT.games=[]}
  const won=res==(side=='w'?'1-0':'0-1'),o=(HJ.s.gt||{})[c.id];

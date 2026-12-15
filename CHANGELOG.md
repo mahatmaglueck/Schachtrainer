@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.31.0 – 2026-12-15
+- Neu: Trainer-Prüfungen – den nächsten Trainer gibt es erst, wenn du deinen bisherigen Lehrer schlägst und dabei seinen Aspekt erfüllst
+  - Gustav → Erna: Blindschach light (ab Zug 10 sind die gegnerischen Figuren unsichtbar)
+  - Erna → Theo: Gewinn mit einer Umwandlung
+  - Theo → Fridolin: Gewinn ohne Patzer (Stockfish prüft danach)
+  - Fridolin → Irina: acht Züge einer bekannten Eröffnung, dann gewinnen
+- Der Lehrer spielt auf deiner Elo + 100; nach drei Versuchen mit erfülltem Aspekt reicht auch ein Remis; +50 XP
+- Bereits freigeschaltete Trainer bleiben freigeschaltet
+- Story-Bibel (docs/story-bibel.md) als Grundlage für neue Kapitel
 ## 1.30.1 – 2026-12-15
 - Gegner-Training ans Design angepasst: Knöpfe in der Liste wie überall, keine Erkundungspfeile im Duell-Plan, Einzahl/Mehrzahl, kein Inline-Style
 - Minispiele ohne Emojis im Titel
