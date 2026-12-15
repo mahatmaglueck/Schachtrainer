@@ -31,6 +31,7 @@ function hjOverview(el){
   }
  }
  el.innerHTML=html
+ if(tab!=='diary')mgReiseCard(el)
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey

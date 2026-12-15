@@ -429,3 +429,22 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
  #today:has(.trainingHero){gap:var(--sp-4)}
  .trSteps{padding-block:var(--sp-3)}
 }
+
+/* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
+.mgreise{margin-top:var(--sp-4)}
+.mgreise .jrFront{gap:var(--sp-2)}
+.mgreise h2{overflow-wrap:anywhere;min-width:0}
+.mgscore,.mgic{background:var(--acc-soft);color:var(--acc);border-radius:var(--r-pill)}
+.mgscore{padding:var(--sp-1) var(--sp-3);white-space:nowrap;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
+.mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
+.mgcard{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);color:var(--ink);font:inherit;text-align:start;min-width:0;min-height:var(--tap);cursor:pointer}
+.jrTabs button:focus-visible,#hjJournal .hjch:focus-visible,.jrExtra .hjch:focus-visible,.mgcard:focus-visible,.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+@media(hover:hover){.mgcard:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--card))}}
+.mgic{display:grid;place-items:center;flex:0 0 var(--tap);height:var(--tap)}
+.mgic .ic{width:var(--sp-5);height:var(--sp-5)}
+.mgtx{display:grid;gap:var(--sp-1);flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.mgtx b{font-size:var(--fs-l);font-weight:var(--fw-b)}
+.mgtx small{font-size:var(--fs-s);color:var(--mute)}
+.mgmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1);color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-m)}
+.mgst{white-space:nowrap;font-size:var(--fs-m);color:var(--acc)}
+.mgst span{color:var(--mute)}

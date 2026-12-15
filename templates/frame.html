@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=ad01cceacc">
+<link rel="stylesheet" href="__STCSS__?v=b50505b19e">
 </head><body><main>
 
 <div class="head" id="head">
@@ -117,10 +117,10 @@
 
  <div class="info" id="info">
  <div class="seg sub tsub lsub" data-vw="auto man taktik endspiel"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
+ <div id="mgOpponent" data-vw="mini" class="hide"></div>
  <div id="spielbox" data-vw="spiel">
-  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="mini">Minispiele</button><button data-t="live">Live</button></div>
+  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
   <div id="so-friends" class="hide"></div>
-  <div id="so-mini" class="hide"></div>
   <div id="so-list"><div class="gcard" id="scur"></div><div id="so-add" class="hide"></div></div>
   <div id="so-live" class="hide">
    <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Üben → Deine Partien → Import</b> zur Analyse in den Trainer.</div></div>
@@ -2152,7 +2152,7 @@ var ENG = (function () {
 })();
 </script>
 <!--STLANG:9c249baa4f-->
-<script nonce="__NONCE__" src="__STJS__?v=df7ef8a83f"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<script nonce="__NONCE__" src="__STJS__?v=b136e3af3e"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

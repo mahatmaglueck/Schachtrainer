@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.39.0 – 2026-12-15
+- Minispiele findest du jetzt ausschließlich auf der Reise. Jede Station zeigt ihr Kapitel, das Lernziel und deine Sterne. Die Übersicht zeigt, wie viele Sterne du an den freigeschalteten Stationen gesammelt hast.
+- Am Brett kannst du weiterhin deinen Gegner wählen. „Beenden“ bringt dich direkt zu deiner Station zurück.
+
 ## 1.38.0 – 2026-12-15
 - Der gelbe Knopf auf „Heute“ und der Reiter „Trainieren“ öffnen denselben Trainingsbereich. Erst die Wahl einer Übung führt ans Brett.
 - Der persönliche Tagesplan zeigt den aktuellen Mentor, die verbleibende Zeit und die nächste Aufgabe. Freies Training und Herausforderungen sind direkt darunter erreichbar.

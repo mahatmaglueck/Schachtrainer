@@ -20,7 +20,7 @@ RULES = {
  'Abstand': r'(?<![\w-])(?:gap|padding|margin)(?:-(?:top|right|bottom|left|inline|block))?\s*:\s*[^;{}"\n]*?\d+px',
 }
 BUTTON = re.compile(r"""<button\b[^>]*?\bclass\s*=\s*(["'])(.*?)\1""",re.S|re.I)
-CONTROL = re.compile(r'\bbutton\b|\.(?:btn|oswap|chip|pan|ztopb|navnext|zarr|tdrow)\b')
+CONTROL = re.compile(r'\bbutton\b|\.(?:btn|oswap|chip|pan|ztopb|navnext|zarr|tdrow|mgcard)\b')
 SIZE = re.compile(r'(?<![\w-])(?:min-)?(?:width|height)\s*:\s*([\d.]+)px\b')
 def sources():
     for directory,pattern in [('css','*.css'),('js','*.js'),('templates','*.php')]:
@@ -39,6 +39,16 @@ def issues(name, text, tokens):
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
     if name=='src/trainer.html':
         text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)
+    if name.startswith('src/'):
+        for m in re.finditer(r'''(?:data-t\s*=\s*["']mini["']|\bso-mini\b)''',text,re.I):
+            yield 'Minispiele nur in Reise',m.start()
+        for block in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
+            if not re.search(r'\.(?:mgcard|mggrid|mgic|mgst|mgmeta|mgtx|mgscore|mgreise)\b',block[1]):
+                continue
+            if name!='src/reise.css' and name.endswith(('.html','.css')):
+                yield 'Stationsdesign nur in reise.css',block.start(1)
+            for m in re.finditer(r'var\(\s*--(?:art-|b-|gold\b|bad\b|ok\b|warn\b)',block[2]):
+                yield 'Fremde Stationsfarbe',block.start(2)+m.start()
     # Nur die Palette selbst darf Farbliterale definieren.
     if name=='src/app/00-art.js':
         text=re.sub(r"^ [a-z]+[a-z0-9]*:'#[a-fA-F0-9]{3,8}',$",blank,text,flags=re.M)

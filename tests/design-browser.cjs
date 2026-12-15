@@ -3,13 +3,13 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',trainer:'#tvgrid'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
  const trainDays={}
  for(let i=0;i<365;i++)if(i<8||i%11<5)trainDays[today-i]=1+(i%4)
- seed({state:{lm:{},endg:{}},hero:{trainDays,xp:100,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:6}})
+ seed({state:{lm:{},endg:{}},hero:{trainDays,mg:{bauern:{w:1,st:2}},xp:100,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:6}})
  const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
  page.setDefaultTimeout(7000)
  page.on('pageerror',e=>failures.push([width,theme,e.stack||e.message]))
@@ -25,8 +25,11 @@ async function capture(browser,width,height,theme){
   try{
    if(tab==='training')await page.locator('#tdgo').click()
    else if(tab==='board')await page.locator('#free-auto').click()
+   else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
+   else if(tab==='minibrett')await page.locator('[data-mg=bauern]').click()
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
+   await page.mouse.move(0,0)
    await page.evaluate(async()=>{
     window.scrollTo(0,0)
     await document.fonts.ready
@@ -38,11 +41,39 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.mgcard,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
      if(w<size-0.1||h<size-0.1)problems.push([el.id||el.className,el.textContent.slice(0,24),w,h])
+    }
+    if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
+    const journey=document.querySelector('#hview')
+    if(visible(journey)){
+     const cards=journey.querySelectorAll('.jrBook.mgreise .mgcard')
+     if(cards.length!==5||journey.querySelectorAll('.mgreise').length!==1)problems.push('Stationen fehlen oder sind doppelt')
+     if(journey.querySelector('.mgscore')?.textContent.trim()!=='★ 2 / 15')problems.push('Sterne falsch gezählt')
+     const chapters=Array.from(cards,c=>Number(c.querySelector('.mgmeta').firstChild.textContent.trim().split(' ').pop()))
+     if(chapters.some((n,i)=>!n||n<chapters[i-1]))problems.push('Falsche Kapitelreihenfolge')
+     const probe=document.createElement('span')
+     journey.appendChild(probe)
+     function check(el,prop,token){
+      probe.style.color='var('+token+')'
+      if(!el||getComputedStyle(el)[prop]!==getComputedStyle(probe).color)problems.push([el?.className,prop,token])
+     }
+     check(journey.querySelector('.mgreise h2'),'color','--acc')
+     for(const card of cards){
+      check(card,'backgroundColor','--card')
+      check(card.querySelector('b'),'color','--ink')
+      check(card.querySelector('small'),'color','--mute')
+      check(card.querySelector('.mgst'),'color','--acc')
+      check(card.querySelector('.mgic'),'backgroundColor','--acc-soft')
+      if(card.scrollWidth>card.clientWidth+1||!card.querySelector('.mgic svg'))problems.push('Station überläuft oder Symbol fehlt: '+card.dataset.mg)
+     }
+     probe.remove()
+    }
+    if(visible(document.querySelector('#mgOpponent'))){
+     if(!document.querySelector('#sw [data-v=held].on')||visible(document.querySelector('#spielbox'))||!visible(document.querySelector('#board')))problems.push('Minispiel außerhalb der Reise')
     }
     const chart=document.querySelector('.trainingScroll')
     if(chart&&visible(chart)){
@@ -75,6 +106,13 @@ async function capture(browser,width,height,theme){
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
+  if(tab==='minibrett'){
+   try{
+    await page.locator('#prepb').click()
+    await page.locator('#hjJournal').waitFor()
+    await page.locator('[data-mg=bauern]').waitFor()
+   }catch(e){failures.push([file,e.message])}
+  }
  }
  await page.close()
 }
