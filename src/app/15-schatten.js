@@ -166,6 +166,7 @@ function trainerPgn(){
  const headers={Event:event,Site:'Schachtrainer',Date:date,UTCDate:date,UTCTime:now.slice(11,19),
   Round:'-',White:hu?'Ich':opp,Black:hu?opp:'Ich',Result:result,GameId:crypto.randomUUID?.()||String(Date.now())}
  if(!bot)headers.Opening=line.name
+ if(game.__start){headers.SetUp='1';headers.FEN=game.__start}
  const tags=Object.entries(headers).map(([k,v])=>'['+k+' "'+v.replace(/["\\\r\n\[\]]/g,' ')+'"]').join('\n')
  const pgn=tags+'\n\n'+moves+' '+result+'\n'
  game.__archive={moves,result,pgn}

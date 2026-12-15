@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.32.0 – 2026-12-15
+- Neu: Vorgabe-Treppe gegen deutlich stärkere Gegner (z. B. Vera): ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll; jede gewonnene Stufe wird gemerkt (+15 XP), Vorgabe-Partien zählen nicht für die Elo
+- Neu: Lernpartie – der Trainer hält nach Fehlern an und lässt zurücknehmen; je öfter du sie gegen denselben Gegner spielst, desto nur noch bei größeren Fehlern
+- Partien aus einer Vorgabe-Stellung werden mit Startstellung (FEN) gespeichert
 ## 1.31.0 – 2026-12-15
 - Neu: Trainer-Prüfungen – den nächsten Trainer gibt es erst, wenn du deinen bisherigen Lehrer schlägst und dabei seinen Aspekt erfüllst
   - Gustav → Erna: Blindschach light (ab Zug 10 sind die gegnerischen Figuren unsichtbar)
