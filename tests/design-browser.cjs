@@ -6,14 +6,14 @@ const out=path.resolve(process.argv[2]||'design-report')
 const views={heute:'#tdgo',training:'.trainingHero',train:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',trainer:'#tvgrid'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
- const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
+ const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
  const trainDays={}
  for(let i=0;i<365;i++)if(i<8||i%11<5)trainDays[today-i]=1+(i%4)
  seed({state:{lm:{},endg:{}},hero:{trainDays,xp:100,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:6}})
- const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'})
+ const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
  page.setDefaultTimeout(7000)
  page.on('pageerror',e=>failures.push([width,theme,e.stack||e.message]))
- await page.clock.setFixedTime(new Date('2026-03-10T12:00:00Z'))
+ await page.clock.setFixedTime(now)
  await page.addInitScript(()=>{
   for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))
    localStorage.setItem('ot-'+k,v)
@@ -45,11 +45,12 @@ async function capture(browser,width,height,theme){
     }
     const chart=document.querySelector('.trainingScroll')
     if(chart&&visible(chart)){
+     if(document.querySelector('.trainingFire strong').textContent!=='8')problems.push('Serie muss acht Tage anzeigen')
      const cells=chart.querySelectorAll('[data-heat]')
      const last=chart.querySelector('[aria-current="date"]')
      if(cells.length!==365||!last||last.getBoundingClientRect().right>chart.getBoundingClientRect().right+1)
       problems.push('Jahreskalender unvollständig oder heutiger Tag nicht sichtbar')
-     if(getComputedStyle(cells[0]).backgroundColor===getComputedStyle(last).backgroundColor&&cells[0].dataset.heat!==last.dataset.heat)
+     if(getComputedStyle(cells[1]).backgroundColor===getComputedStyle(last).backgroundColor&&cells[1].dataset.heat!==last.dataset.heat)
       problems.push('Aktivitätsstufen ohne Farbunterschied')
     }
     const groups=new Map()
