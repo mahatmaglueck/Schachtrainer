@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.37.0 – 2026-12-15
+- „Training beginnen“ öffnet alle Aufgaben des Tages mit freiwilligen Herausforderungen. Erst die ausgewählte Übung öffnet das Brett.
+- Die Flamme zeigt aufeinanderfolgende Trainingstage. Der Kalender zeigt die letzten 365 Tage, soweit Aktivitäten gespeichert sind. Das Tagesziel und vorhandene Trophäen bleiben erhalten.
+- Einheitliche Abstände, Farben und Bedienelemente in der App. Die Designprüfung arbeitet ohne historische Ausnahmeliste.
+
 ## 1.36.0 – 2026-12-15
 - „Heute“ trennt die bis zu drei Übungen des Tagesplans von der freiwilligen Episode und der Wochenquest. Für den Tagesabschluss zählen nur die geplanten Übungen.
 - Größere Schaltflächen erleichtern die Bedienung am Handy, auch bei Rivalen, im Gegnertraining und auf der Reisekarte.

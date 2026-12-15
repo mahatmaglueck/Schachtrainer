@@ -21,14 +21,14 @@ function renderBlack(){
  const gs=groups(),mx=Math.max(...gs.map(g=>g.pct));
  const curG=gs.findIndex(g=>g.items.some(([l])=>l===line));if(curG>=TOPB)allB=true;
  $('black').innerHTML=gs.map((g,gi)=>{if(gi>=TOPB&&!allB)return'';const op=!!openG[gi],n=g.items.length-1;
-  return `<div class="grp ${op?'open':''}"><button class="gh" data-g="${gi}"><span class="ar">${n?'›':''}</span>${miniBoard(g.items[0][0].fen[2],false,g.items[0][0].uci[1])}<span class="mv">1…${de(g.first)}</span><span class="bar"><i style="width:${g.pct/mx*100}%"></i></span><span class="pct">${fmt(g.pct)}</span></button>`+
+  return `<div class="grp ${op?'open':''}"><button class="gh" data-g="${gi}"><span class="ar">${n?'›':''}</span>${miniBoard(g.items[0][0].fen[2],false,g.items[0][0].uci[1])}<span class="mv">1…${de(g.first)}</span><span class="bar"><i data-ui="width" style="--ui-width:${g.pct/mx*100}%"></i></span><span class="pct">${fmt(g.pct)}</span></button>`+
   g.items.map(([l,i],k)=>{const sp=showPly(l);return `<button class="op ${k?'more':''} ${line===l?'on':''}" data-i="${i}">${miniBoard(l.fen[sp],false,l.uci[sp-1])}<span class="optx"><b>${l.name}</b><span>${l.desc}</span></span></button>`}).join('')+
   (n&&!op?`<button class="morelbl" data-g="${gi}">+ ${n} weitere</button>`:'')+`</div>`}).join('')+(gs.length>TOPB?`<button class="moreb" id="moreb">${allB?'Weniger Antworten zeigen':`Weitere Antworten von Schwarz (${gs.length-TOPB})`}</button>`:'');
  if($('moreb'))$('moreb').onclick=()=>{allB=!allB;renderBlack()};
  $('black').querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=+b.dataset.g;openG[g]=!openG[g];renderBlack()});
  $('black').querySelectorAll('.op').forEach(b=>b.onclick=()=>guard(()=>{setLine(DATA[W].lines[+b.dataset.i]);ls.set('ot-pick',DATA[W].key+'|'+DATA[W].lines[+b.dataset.i].name);pickOpen(false);renderBlack();repLabel();window.scrollTo({top:0,behavior:'smooth'})}));
 }
-function repLabel(){renderRepList();const o=$('rep').querySelector('option[value=custom]');if(o)o.textContent=view=='man'?'✎ Individuell: '+line.name:'✎ Individuell – Eröffnung aus dem Katalog wählen'}
+function repLabel(){renderRepList();const o=$('rep').querySelector('option[value=custom]');if(o)o.textContent=view=='man'?'Individuell: '+line.name:'Individuell – Eröffnung aus dem Katalog wählen'}
 function pickOpen(o){
  repLabel();
  document.body.classList.toggle('picking',!!o);

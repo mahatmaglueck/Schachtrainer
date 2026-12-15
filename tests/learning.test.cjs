@@ -45,3 +45,24 @@ test('repeating the very same puzzle cannot satisfy several daily tasks',()=>{
  assert.equal(task().solved,2);assert.equal(task().done,false);
  c.tdEvent('tac',{puzzle:'c',themes:['fork']});assert.equal(task().done,true);
 });
+
+test('Trainingstage zählen Erfolge und Partien, ohne Doppelzählung beim Synchronisieren',()=>{
+ const ctx={Date,HJ:{s:{eloH:[{t}]}},tdEvents:()=>({items:[
+  {t,kind:'opening',passed:false},{t,kind:'tac'},{t,kind:'end'},{t,kind:'opening',passed:true}
+ ]})}
+ vm.runInNewContext(fs.readFileSync(require.resolve('../src/app/49-training.js'),'utf8'),ctx)
+ const d=ctx.trainingDay(t)
+ assert.equal(ctx.trainingHistory(d)[d],4)
+ ctx.HJ.s.trainDays={[d]:3}
+ ctx.HJ.s.eloH=[]
+ assert.equal(ctx.trainingHistory(d)[d],3)
+ ctx.HJ.s.rst=t+1
+ delete ctx.HJ.s.trainDays
+ assert.equal(ctx.trainingHistory(d)[d],undefined)
+ const days=ctx.trainingCounts(d,{[d-365]:1,[d-1]:1,[d+1]:1},{[d-1]:2,[d-2]:1})
+ assert.equal(Object.keys(days).length,2)
+ assert.equal(days[d-1],2)
+ assert.equal(ctx.trainingStreak(days,d),2)
+ assert.equal(ctx.trainingStreak(days,d+1),0)
+ assert.equal(ctx.trainingStreak({...days,[d]:4},d),3)
+})

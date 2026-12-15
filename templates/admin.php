@@ -1,5 +1,6 @@
 <?php
 /** @var array $_ */
+style('schachtrainer', 'settings');
 ?>
 <div id="schachtrainer-admin" class="section">
 	<h2>Schachtrainer</h2>
@@ -11,17 +12,17 @@
 		Die Engine erhält dafür Spielernamen und Zugfolgen; die Partien bleiben in dieser Nextcloud.
 	</p>
 	<?php if ($_['local']) { ?>
-		<p><strong>✓ Die Schachtrainer Engine ist auf dieser Nextcloud installiert und wird automatisch genutzt.</strong>
+		<p><strong>Die Schachtrainer Engine ist auf dieser Nextcloud installiert und wird automatisch genutzt.</strong>
 		Eine Adresse brauchst du nur, um stattdessen eine Engine auf einem anderen Server zu verwenden.</p>
 	<?php } ?>
 	<p>
 		<label for="st-engine-url">Adresse der Engine</label><br>
-		<input id="st-engine-url" type="url" style="width:28em" placeholder="https://cloud.example.org/index.php/apps/app_api/proxy/schachtrainer_engine"
+		<input id="st-engine-url" type="url" data-st="wide" placeholder="https://cloud.example.org/index.php/apps/app_api/proxy/schachtrainer_engine"
 			value="<?php p($_['engine_url']); ?>">
 	</p>
 	<p>
 		<label for="st-engine-key">Zugangsschlüssel</label><br>
-		<input id="st-engine-key" type="password" style="width:28em" autocomplete="off"
+		<input id="st-engine-key" type="password" data-st="wide" autocomplete="off"
 			placeholder="<?php p($_['has_key'] ? '•••••••• (gespeichert – leer lassen, um ihn zu behalten)' : 'ste_…'); ?>">
 	</p>
 	<p>
@@ -44,7 +45,7 @@
 		else { p('✗ Kein Stockfish gefunden und keine Engine eingerichtet' . ($st['proc_open'] ? '' : ' (proc_open ist auf diesem Server gesperrt)') . '.'); }
 	?></strong></p>
 	<?php if ($_['cron'] !== 'cron') { ?>
-		<p class="settings-hint">⚠ Hintergrundaufgaben laufen hier im Modus „<?php p($_['cron']); ?>“ – also nur, wenn jemand die Nextcloud geöffnet hat. Für echte Hintergrund-Auswertung unter „Grundeinstellungen → Hintergrundaufgaben“ <strong>Cron</strong> wählen.</p>
+		<p class="settings-hint"><strong>Hinweis</strong> Hintergrundaufgaben laufen hier im Modus „<?php p($_['cron']); ?>“ – also nur, wenn jemand die Nextcloud geöffnet hat. Für echte Hintergrund-Auswertung unter „Grundeinstellungen → Hintergrundaufgaben“ <strong>Cron</strong> wählen.</p>
 	<?php } ?>
 	<p>
 		<input id="st-an" type="checkbox" class="checkbox" <?php if ($_['analysis'] === 'on') { print_unescaped('checked'); } ?>>
@@ -52,13 +53,13 @@
 	</p>
 	<p>
 		<label for="st-sf">Pfad zu Stockfish (leer = automatisch suchen)</label><br>
-		<input id="st-sf" type="text" style="width:28em" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">
+		<input id="st-sf" type="text" data-st="wide" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">
 	</p>
 	<p>
 		<label for="st-ms">Rechenzeit je Stellung (ms)</label>
-		<input id="st-ms" type="number" min="50" max="1000" style="width:6em" value="<?php p($_['analysis_ms']); ?>">
+		<input id="st-ms" type="number" min="50" max="1000" data-st="number" value="<?php p($_['analysis_ms']); ?>">
 		&nbsp; <label for="st-budget">Höchstens Sekunden je Lauf (alle 5 Min.)</label>
-		<input id="st-budget" type="number" min="30" max="280" style="width:6em" value="<?php p($_['analysis_budget']); ?>">
+		<input id="st-budget" type="number" min="30" max="280" data-st="number" value="<?php p($_['analysis_budget']); ?>">
 	</p>
 	<p class="settings-hint">Auf kleinen Servern (z. B. Raspberry Pi) die Sekunden je Lauf senken – dann dauert die Auswertung länger, belastet den Server aber weniger.</p>
 
@@ -75,7 +76,7 @@
 	</p>
 	<p>
 		<label for="st-ai-limit">Anfragen pro Person und Tag</label>
-		<input id="st-ai-limit" type="number" min="0" max="10000" style="width:6em" value="<?php p($_['ai_daily_limit']); ?>">
+		<input id="st-ai-limit" type="number" min="0" max="10000" data-st="number" value="<?php p($_['ai_daily_limit']); ?>">
 	</p>
 
 	<p>
@@ -91,11 +92,11 @@
 	<p>
 		<label for="st-l10n-lang">Sprache</label>
 		<select id="st-l10n-lang"></select>
-		<input id="st-l10n-q" type="search" placeholder="Suchen …" style="width:14em">
+		<input id="st-l10n-q" type="search" placeholder="Suchen …" data-st="medium">
 		<input id="st-l10n-only" type="checkbox" class="checkbox"><label for="st-l10n-only">nur fehlende und geänderte</label>
 	</p>
-	<div id="st-l10n-wrap" style="max-height:60vh;overflow:auto;border:1px solid var(--color-border);border-radius:8px">
-		<table id="st-l10n" style="width:100%;border-collapse:collapse;table-layout:fixed"></table>
+	<div id="st-l10n-wrap" data-st="scroll">
+		<table id="st-l10n" data-st="table"></table>
 	</div>
 	<p>
 		<button id="st-l10n-save" class="primary">Übersetzungen speichern</button>

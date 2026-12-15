@@ -96,7 +96,7 @@ function coAsk(mood,sq,text,btns,who){
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(text&&text.length>120?330:260,br.width-16);
   const bl=br.left-hr.left,bt=br.top-hr.top,above=y>3.5;
   const el=document.createElement('div');el.className='cofask';
-  el.innerHTML=`<div class="cofveil" style="left:${bl}px;top:${bt}px;width:${br.width}px;height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p${text.length>120?' class="long"':''}>${esc(text)}</p><div class="cofbt"></div></div></div>`;
+  el.innerHTML=`<div class="cofveil" data-ui="left top width height" style="--ui-left:${bl}px;--ui-top:${bt}px;--ui-width:${br.width}px;--ui-height:${br.height}px"></div><div class="cofpan${above?' up':''}"><span class="cofav"></span><div class="cofbx"><b>${esc(c.n)}</b><p${text.length>120?' class="long"':''}>${esc(text)}</p><div class="cofbt"></div></div></div>`;
   const pan=el.querySelector('.cofpan'),left=Math.max(bl+8,Math.min(bl+br.width-W-8,bl+x*u-W/2));
   pan.style.width=W+'px';pan.style.left=left+'px';
   const av=el.querySelector('.cofav'),pid=id=='schatten'?'held':id,base=`${HJ_IMG}p-${pid}`,im=new Image();if(typeof HJ_PORT!='undefined'&&HJ_PORT.includes(pid)){av.style.backgroundImage=`url(${base}.jpg)`;im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`}else{av.textContent=c.e||'♟';av.classList.add('emo')}if(id=='schatten')av.style.filter='grayscale(1) brightness(.45) contrast(1.2)';
