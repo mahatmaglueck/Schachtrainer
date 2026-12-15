@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.35.0 – 2026-12-15
+- Neu auf „Heute“: Episode des Tages – gewürfelt aus den Tabellen der Story-Bibel (Ort, Auftraggeber, Problem, Thema, Wendung), 2 Taktikaufgaben zum Thema, die Wendung gibt es zum Schluss (+20 XP)
+- Neu: persönliche Quest der Woche aus deinem Fehlerprofil (hängende Figuren, verpasste Matts, Überraschungen, Endspiel), 3 Aufgaben (+30 XP)
 ## 1.34.0 – 2026-12-15
 - Neu: Rivalen kehren zurück – Lotte, Ben, Mira, Kai und Vera kommen 7 Tage nach deinem Sieg mit +200 Elo wieder (bis zu dreimal), mit eigener Ansage; Karte „Rivalen sind zurück“ oben unter Spielen → Bots, +25 XP je Sieg
 ## 1.33.0 – 2026-12-15
