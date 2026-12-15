@@ -105,7 +105,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=72ad77a1cb',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=b02f9a3a5c',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -5378,7 +5378,7 @@ const MG_CENTER=['d4','e4','d5','e5'];
 const MG_DICE=['p','n','b','r','q','k'];
 /* Stationen: Kapitel, Gegner aus der Geschichte, Grenze für den schnellen Sieg */
 const MG={
- bauern:{ico:'pawn',e:'♟️',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
+ bauern:{ico:'pawn',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
   t:['Bauernkloppe','Pawn war'],
   r:['Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.','Pawns only! The first to get a pawn to the last rank wins. Whoever has no move left or loses all pawns loses.'],
   tips:[['Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.','Pawns capture diagonally forward. A pawn no enemy pawn can stop any more is called a passed pawn.'],
@@ -5386,14 +5386,14 @@ const MG={
    ['Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.','A breakthrough often helps: give up one pawn so another one gets free.'],
    ['Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.','Keep your pawns together – side by side they protect each other.']],
   learn:['Bauern führen, Durchbrüche, Umwandlung','Pawn play, breakthroughs, promotion']},
- wuerfel:{ico:'sparkle',e:'🎲',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
+ wuerfel:{ico:'sparkle',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
   t:['Würfelschach','Dice chess'],
   r:['Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.','Roll before each move: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. You move that piece. If you can’t, you skip your turn. In check you may move any piece. Checkmate wins.'],
   tips:[['Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.','Open lines for bishops and queen early – otherwise many rolls are wasted.'],
    ['Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.','Don’t leave pieces unprotected: your opponent may roll exactly the piece that can capture.'],
    ['Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.','Giving check pays twice: your opponent has to defend, whatever they roll.']],
   learn:['Wie jede Figur zieht, Chancen nutzen','How each piece moves, seizing chances']},
- huegel:{ico:'crown',e:'👑',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
+ huegel:{ico:'crown',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
   t:['King of the Hill','King of the Hill'],
   r:['Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.','Normal chess – but you also win when your king safely reaches one of the four centre squares d4, e4, d5 or e5.'],
   tips:[['Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.','Occupy the centre with pawns and knights – then the enemy king can’t get there.'],
@@ -5559,7 +5559,7 @@ function mgDie(p){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[
 /* Karte unter dem Brett: Gegner spricht, Trainer erklärt – wie bei den normalen Partien */
 function mgCardMain(){
  const S=MGS,d=MG[S.id],c=mgChar();if(!d)return;
- $('otitle').textContent=`${d.e} ${stT(['{t} gegen {n}','{t} vs {n}']).replace('{t}',mgT(d.t)).replace('{n}',c.n)} (≈ ${c.elo})`;
+ $('otitle').textContent=`${stT(['{t} gegen {n}','{t} vs {n}']).replace('{t}',mgT(d.t)).replace('{n}',c.n)} (≈ ${c.elo})`;
  $('oprogtx').textContent='';try{$('otrack').innerHTML=''}catch(e){}
  const my=mgMyTurn();
  const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`
@@ -5660,9 +5660,9 @@ function gtTrainRows(){
  const s=gstat(),st=k=>s[k]&&s[k].n?`${s[k].ok}/${s[k].n} ${stT(['richtig','correct'])}`:'';
  const me=gtAll('me'),his=gtAll('his'),miss=his.filter(x=>x.missed).length,n=GT.games.length;
  const row=(t,sub,btn,ex)=>`<div class="trow gtrow"><div class="tgh"><b>${esc(t)}</b><small>${esc(sub)}${ex?' · '+esc(ex):''}</small></div><div class="tgb">${btn}</div></div>`;
- const bt=(k,t,pri)=>`<button class="btn tl sm gt${pri?' pri':''}${PR.gtKey==k?' on':''}" data-gt="${k}">${esc(t)}</button>`;
+ const bt=(k,t)=>`<button class="btn tl sm gt${PR.gtKey==k&&(PR.gtPlan||PR.drill&&PR.drill.key=='gt:'+k)?' on':''}" data-gt="${k}">${esc(t)}</button>`;
  const prog=GT.busy?(GT.tot?stT(['Analysiere eure Partien … {a} von {b}','Analysing your games … {a} of {b}']).replace('{a}',Math.min(GT.done+1,GT.tot)).replace('{b}',GT.tot):stT(['Lade eure Partien …','Loading your games …'])):'';
- let h=row(stT(['Duell-Plan','Duel plan']),n?stT(['Aus euren letzten {n} Partien','From your last {n} games']).replace('{n}',n):stT(['Noch keine Partien gegeneinander','No games against each other yet']),bt('plan',stT(['Ansehen','View']),1),prog);
+ let h=row(stT(['Duell-Plan','Duel plan']),n==1?stT(['Aus eurer letzten Partie','From your last game']):n?stT(['Aus euren letzten {n} Partien','From your last {n} games']).replace('{n}',n):stT(['Noch keine Partien gegeneinander','No games against each other yet']),bt('plan',stT(['Ansehen','View'])),prog);
  if(n){h+=row(stT(['Deine Fehler gegen {n}','Your mistakes against {n}']).replace('{n}',c.n),me.length?(Math.min(me.length,12)==1?stT(['1 Stellung','1 position']):stT(['{k} Stellungen','{k} positions'])).replace('{k}',Math.min(me.length,12)):GT.busy?'…':stT(['Keine groben Fehler gefunden','No big mistakes found']),me.length?bt('me',stT(['Lösen','Solve'])):'',st('gt:me'));
   h+=row(stT(['Fehler von {n} in euren Partien','{n}’s mistakes in your games']).replace('{n}',c.n),his.length?(Math.min(his.length,12)==1?stT(['1 Stellung, {m} davon übersehen','1 position, {m} of them missed']):stT(['{k} Stellungen, {m} davon übersehen','{k} positions, {m} of them missed'])).replace('{k}',Math.min(his.length,12)).replace('{m}',miss):GT.busy?'…':stT(['Keine groben Fehler gefunden','No big mistakes found']),his.length?bt('his',stT(['Bestrafen','Punish'])):'',st('gt:his'))}
  box.insertAdjacentHTML('afterbegin',h);
@@ -5671,7 +5671,7 @@ function gtTrainRows(){
 function gtDrill(k){const list=gtList(k);if(!list.length)return;PR.gtPlan=false;PR.gtKey=k;PR.mode='drill';PR.drill={list,i:0,state:'try',hinted:false,msg:'',ok:0,key:'gt:'+k};$('nav').classList.add('hide');pdLoad();renderTrainList()}
 {const g0=gstatAdd;gstatAdd=function(k,ok){if(k=='drill'&&PR.drill&&PR.drill.key)k=PR.drill.key;if(ok&&PR.drill&&PR.drill.key)gtMark('prep');return g0(k,ok)}}
 {const d0=drillCard;drillCard=function(){const d=PR.drill,x=d&&d.list[d.i];if(!x||!x.kind)return d0.apply(this,arguments);gtDrillCard(d,x)}}
-function gtBub(tx,kind){const co=coach();return`<div class="cobub one ${kind||''}" style="margin-left:0"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
+function gtBub(tx,kind){const co=coach();return`<div class="cobub one gtbub ${kind||''}"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
 const GT_PH=()=>({eroeffnung:stT(['Eröffnung','Opening']),mittelspiel:stT(['Mittelspiel','Middlegame']),endspiel:stT(['Endspiel','Endgame'])});
 function gtDrillCard(d,x){
  const c=PR.c,sol=()=>esc(de(uciSan(new Chess(x.fen),x.refute)));let tx,lb;
@@ -5691,6 +5691,7 @@ function gtPlanOpen(){PR.gtPlan=true;PR.gtKey='plan';PR.drill=null;PR.mode='expl
 {const a=startQuiz;startQuiz=function(){PR.gtPlan=false;PR.gtKey=null;return a.apply(this,arguments)}}
 {const a=startRep;startRep=function(){PR.gtPlan=false;PR.gtKey=null;return a.apply(this,arguments)}}
 {const a=startPdrill;startPdrill=function(){PR.gtPlan=false;PR.gtKey=null;return a.apply(this,arguments)}}
+{const ar=prepArrows;prepArrows=function(){return PR.gtPlan&&!PR.drill?[]:ar.apply(this,arguments)}}
 {const c0=prepCard;prepCard=function(){if(PR.gtPlan&&!PR.drill)return gtPlanCard();return c0.apply(this,arguments)}}
 {const a0=prepA,b0=prepB;prepA=function(){if(PR.gtPlan&&!PR.drill){const k=gtAll('me').length?'me':gtAll('his').length?'his':null;if(k)gtDrill(k);else startQuiz(hasCol('w')?'w':'b');return}return a0.apply(this,arguments)};
  prepB=function(){if(PR.gtPlan&&!PR.drill){gtRematch();return}return b0.apply(this,arguments)}}
@@ -5704,7 +5705,7 @@ function gtPlanText(){
   if((c.ob||[]).length)out.push(stT(['Mit Schwarz greift {n} gern zu {o}.','With Black {n} likes to choose {o}.']).replace('{n}',c.n).replace('{o}',c.ob.slice(0,2).join(' / ')));
   return{out,todo:[stT(['Lerne die Eröffnungen von {n} (oben „Lernen“).','Learn {n}’s openings (“Learn” above).']).replace('{n}',c.n)]}}
  const res=e=>e.res=='1/2-1/2'?'d':e.res==(e.my=='w'?'1-0':'0-1')?'w':'l',W=L.filter(e=>res(e)=='w').length,D=L.filter(e=>res(e)=='d').length,Lo=L.length-W-D;
- out.push(stT(['Eure letzten {n} Partien: {w} Siege, {d} Remis, {l} Niederlagen.','Your last {n} games: {w} wins, {d} draws, {l} losses.']).replace('{n}',L.length).replace('{w}',W).replace('{d}',D).replace('{l}',Lo));
+ out.push(L.length==1?stT(['Eure bisher einzige Partie: {r}.','Your only game so far: {r}.']).replace('{r}',W?stT(['Sieg','Win']):D?stT(['Remis','Draw']):stT(['Niederlage','Loss'])):stT(['Eure letzten {n} Partien: {w} Siege, {d} Remis, {l} Niederlagen.','Your last {n} games: {w} wins, {d} draws, {l} losses.']).replace('{n}',L.length).replace('{w}',W).replace('{d}',D).replace('{l}',Lo));
  const opName=(e,col)=>e.my!=col?null:((detectOpening(START_FEN,e.u,{})||{}).line||{}).name;
  const ow=gtTop(L.map(e=>opName(e,'b'))),ob=gtTop(L.map(e=>opName(e,'w')));
  if(ow)out.push(stT(['Hatte {n} Weiß, wurde es meist {o}.','When {n} had White, it mostly became {o}.']).replace('{n}',c.n).replace('{o}',ow[0]));

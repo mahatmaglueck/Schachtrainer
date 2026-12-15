@@ -7,7 +7,7 @@ const MG_CENTER=['d4','e4','d5','e5'];
 const MG_DICE=['p','n','b','r','q','k'];
 /* Stationen: Kapitel, Gegner aus der Geschichte, Grenze für den schnellen Sieg */
 const MG={
- bauern:{ico:'pawn',e:'♟️',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
+ bauern:{ico:'pawn',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
   t:['Bauernkloppe','Pawn war'],
   r:['Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.','Pawns only! The first to get a pawn to the last rank wins. Whoever has no move left or loses all pawns loses.'],
   tips:[['Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.','Pawns capture diagonally forward. A pawn no enemy pawn can stop any more is called a passed pawn.'],
@@ -15,14 +15,14 @@ const MG={
    ['Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.','A breakthrough often helps: give up one pawn so another one gets free.'],
    ['Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.','Keep your pawns together – side by side they protect each other.']],
   learn:['Bauern führen, Durchbrüche, Umwandlung','Pawn play, breakthroughs, promotion']},
- wuerfel:{ico:'sparkle',e:'🎲',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
+ wuerfel:{ico:'sparkle',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
   t:['Würfelschach','Dice chess'],
   r:['Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.','Roll before each move: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. You move that piece. If you can’t, you skip your turn. In check you may move any piece. Checkmate wins.'],
   tips:[['Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.','Open lines for bishops and queen early – otherwise many rolls are wasted.'],
    ['Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.','Don’t leave pieces unprotected: your opponent may roll exactly the piece that can capture.'],
    ['Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.','Giving check pays twice: your opponent has to defend, whatever they roll.']],
   learn:['Wie jede Figur zieht, Chancen nutzen','How each piece moves, seizing chances']},
- huegel:{ico:'crown',e:'👑',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
+ huegel:{ico:'crown',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
   t:['King of the Hill','King of the Hill'],
   r:['Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.','Normal chess – but you also win when your king safely reaches one of the four centre squares d4, e4, d5 or e5.'],
   tips:[['Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.','Occupy the centre with pawns and knights – then the enemy king can’t get there.'],
@@ -188,7 +188,7 @@ function mgDie(p){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[
 /* Karte unter dem Brett: Gegner spricht, Trainer erklärt – wie bei den normalen Partien */
 function mgCardMain(){
  const S=MGS,d=MG[S.id],c=mgChar();if(!d)return;
- $('otitle').textContent=`${d.e} ${stT(['{t} gegen {n}','{t} vs {n}']).replace('{t}',mgT(d.t)).replace('{n}',c.n)} (≈ ${c.elo})`;
+ $('otitle').textContent=`${stT(['{t} gegen {n}','{t} vs {n}']).replace('{t}',mgT(d.t)).replace('{n}',c.n)} (≈ ${c.elo})`;
  $('oprogtx').textContent='';try{$('otrack').innerHTML=''}catch(e){}
  const my=mgMyTurn();
  const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`

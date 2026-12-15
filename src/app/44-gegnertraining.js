@@ -63,9 +63,9 @@ function gtTrainRows(){
  const s=gstat(),st=k=>s[k]&&s[k].n?`${s[k].ok}/${s[k].n} ${stT(['richtig','correct'])}`:'';
  const me=gtAll('me'),his=gtAll('his'),miss=his.filter(x=>x.missed).length,n=GT.games.length;
  const row=(t,sub,btn,ex)=>`<div class="trow gtrow"><div class="tgh"><b>${esc(t)}</b><small>${esc(sub)}${ex?' · '+esc(ex):''}</small></div><div class="tgb">${btn}</div></div>`;
- const bt=(k,t,pri)=>`<button class="btn tl sm gt${pri?' pri':''}${PR.gtKey==k?' on':''}" data-gt="${k}">${esc(t)}</button>`;
+ const bt=(k,t)=>`<button class="btn tl sm gt${PR.gtKey==k&&(PR.gtPlan||PR.drill&&PR.drill.key=='gt:'+k)?' on':''}" data-gt="${k}">${esc(t)}</button>`;
  const prog=GT.busy?(GT.tot?stT(['Analysiere eure Partien … {a} von {b}','Analysing your games … {a} of {b}']).replace('{a}',Math.min(GT.done+1,GT.tot)).replace('{b}',GT.tot):stT(['Lade eure Partien …','Loading your games …'])):'';
- let h=row(stT(['Duell-Plan','Duel plan']),n?stT(['Aus euren letzten {n} Partien','From your last {n} games']).replace('{n}',n):stT(['Noch keine Partien gegeneinander','No games against each other yet']),bt('plan',stT(['Ansehen','View']),1),prog);
+ let h=row(stT(['Duell-Plan','Duel plan']),n==1?stT(['Aus eurer letzten Partie','From your last game']):n?stT(['Aus euren letzten {n} Partien','From your last {n} games']).replace('{n}',n):stT(['Noch keine Partien gegeneinander','No games against each other yet']),bt('plan',stT(['Ansehen','View'])),prog);
  if(n){h+=row(stT(['Deine Fehler gegen {n}','Your mistakes against {n}']).replace('{n}',c.n),me.length?(Math.min(me.length,12)==1?stT(['1 Stellung','1 position']):stT(['{k} Stellungen','{k} positions'])).replace('{k}',Math.min(me.length,12)):GT.busy?'…':stT(['Keine groben Fehler gefunden','No big mistakes found']),me.length?bt('me',stT(['Lösen','Solve'])):'',st('gt:me'));
   h+=row(stT(['Fehler von {n} in euren Partien','{n}’s mistakes in your games']).replace('{n}',c.n),his.length?(Math.min(his.length,12)==1?stT(['1 Stellung, {m} davon übersehen','1 position, {m} of them missed']):stT(['{k} Stellungen, {m} davon übersehen','{k} positions, {m} of them missed'])).replace('{k}',Math.min(his.length,12)).replace('{m}',miss):GT.busy?'…':stT(['Keine groben Fehler gefunden','No big mistakes found']),his.length?bt('his',stT(['Bestrafen','Punish'])):'',st('gt:his'))}
  box.insertAdjacentHTML('afterbegin',h);
@@ -74,7 +74,7 @@ function gtTrainRows(){
 function gtDrill(k){const list=gtList(k);if(!list.length)return;PR.gtPlan=false;PR.gtKey=k;PR.mode='drill';PR.drill={list,i:0,state:'try',hinted:false,msg:'',ok:0,key:'gt:'+k};$('nav').classList.add('hide');pdLoad();renderTrainList()}
 {const g0=gstatAdd;gstatAdd=function(k,ok){if(k=='drill'&&PR.drill&&PR.drill.key)k=PR.drill.key;if(ok&&PR.drill&&PR.drill.key)gtMark('prep');return g0(k,ok)}}
 {const d0=drillCard;drillCard=function(){const d=PR.drill,x=d&&d.list[d.i];if(!x||!x.kind)return d0.apply(this,arguments);gtDrillCard(d,x)}}
-function gtBub(tx,kind){const co=coach();return`<div class="cobub one ${kind||''}" style="margin-left:0"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
+function gtBub(tx,kind){const co=coach();return`<div class="cobub one gtbub ${kind||''}"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
 const GT_PH=()=>({eroeffnung:stT(['Eröffnung','Opening']),mittelspiel:stT(['Mittelspiel','Middlegame']),endspiel:stT(['Endspiel','Endgame'])});
 function gtDrillCard(d,x){
  const c=PR.c,sol=()=>esc(de(uciSan(new Chess(x.fen),x.refute)));let tx,lb;
@@ -94,6 +94,7 @@ function gtPlanOpen(){PR.gtPlan=true;PR.gtKey='plan';PR.drill=null;PR.mode='expl
 {const a=startQuiz;startQuiz=function(){PR.gtPlan=false;PR.gtKey=null;return a.apply(this,arguments)}}
 {const a=startRep;startRep=function(){PR.gtPlan=false;PR.gtKey=null;return a.apply(this,arguments)}}
 {const a=startPdrill;startPdrill=function(){PR.gtPlan=false;PR.gtKey=null;return a.apply(this,arguments)}}
+{const ar=prepArrows;prepArrows=function(){return PR.gtPlan&&!PR.drill?[]:ar.apply(this,arguments)}}
 {const c0=prepCard;prepCard=function(){if(PR.gtPlan&&!PR.drill)return gtPlanCard();return c0.apply(this,arguments)}}
 {const a0=prepA,b0=prepB;prepA=function(){if(PR.gtPlan&&!PR.drill){const k=gtAll('me').length?'me':gtAll('his').length?'his':null;if(k)gtDrill(k);else startQuiz(hasCol('w')?'w':'b');return}return a0.apply(this,arguments)};
  prepB=function(){if(PR.gtPlan&&!PR.drill){gtRematch();return}return b0.apply(this,arguments)}}
@@ -107,7 +108,7 @@ function gtPlanText(){
   if((c.ob||[]).length)out.push(stT(['Mit Schwarz greift {n} gern zu {o}.','With Black {n} likes to choose {o}.']).replace('{n}',c.n).replace('{o}',c.ob.slice(0,2).join(' / ')));
   return{out,todo:[stT(['Lerne die Eröffnungen von {n} (oben „Lernen“).','Learn {n}’s openings (“Learn” above).']).replace('{n}',c.n)]}}
  const res=e=>e.res=='1/2-1/2'?'d':e.res==(e.my=='w'?'1-0':'0-1')?'w':'l',W=L.filter(e=>res(e)=='w').length,D=L.filter(e=>res(e)=='d').length,Lo=L.length-W-D;
- out.push(stT(['Eure letzten {n} Partien: {w} Siege, {d} Remis, {l} Niederlagen.','Your last {n} games: {w} wins, {d} draws, {l} losses.']).replace('{n}',L.length).replace('{w}',W).replace('{d}',D).replace('{l}',Lo));
+ out.push(L.length==1?stT(['Eure bisher einzige Partie: {r}.','Your only game so far: {r}.']).replace('{r}',W?stT(['Sieg','Win']):D?stT(['Remis','Draw']):stT(['Niederlage','Loss'])):stT(['Eure letzten {n} Partien: {w} Siege, {d} Remis, {l} Niederlagen.','Your last {n} games: {w} wins, {d} draws, {l} losses.']).replace('{n}',L.length).replace('{w}',W).replace('{d}',D).replace('{l}',Lo));
  const opName=(e,col)=>e.my!=col?null:((detectOpening(START_FEN,e.u,{})||{}).line||{}).name;
  const ow=gtTop(L.map(e=>opName(e,'b'))),ob=gtTop(L.map(e=>opName(e,'w')));
  if(ow)out.push(stT(['Hatte {n} Weiß, wurde es meist {o}.','When {n} had White, it mostly became {o}.']).replace('{n}',c.n).replace('{o}',ow[0]));

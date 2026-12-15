@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.30.1 – 2026-12-15
+- Gegner-Training ans Design angepasst: Knöpfe in der Liste wie überall, keine Erkundungspfeile im Duell-Plan, Einzahl/Mehrzahl, kein Inline-Style
+- Minispiele ohne Emojis im Titel
+- Neu: verbindliche Designregeln in docs/design.md; die Designprüfung kontrolliert neue Module jetzt streng (Inline-Styles, feste Farben, Emojis, eigene Bretter, hervorgehobene Listenknöpfe)
 ## 1.30.0 – 2026-12-15
 - Neu: Gegner-Training unter Trainieren → Gegner – lernt aus euren letzten 10 Partien gegen diesen Gegner
 - Duell-Plan des Trainers: Bilanz, seine Eröffnungen gegen dich, wo deine Fehler passieren, wo er patzt, was du üben solltest – danach direkt „Revanche spielen“
