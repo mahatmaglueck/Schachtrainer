@@ -26,7 +26,7 @@ async function capture(browser,width,height,theme){
    if(tab==='training')await page.locator('#tdgo').click()
    else if(tab==='board')await page.locator('#free-auto').click()
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
-   else if(tab==='minibrett')await page.locator('[data-mg=bauern]').click()
+   else if(tab==='minibrett'){const t=page.locator('.mgtoggle[aria-expanded=false]');if(await t.count())await t.first().click();await page.locator('[data-mg=bauern]').click()}
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
