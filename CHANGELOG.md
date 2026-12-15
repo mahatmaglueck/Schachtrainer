@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.30.0 – 2026-12-15
+- Neu: Gegner-Training unter Trainieren → Gegner – lernt aus euren letzten 10 Partien gegen diesen Gegner
+- Duell-Plan des Trainers: Bilanz, seine Eröffnungen gegen dich, wo deine Fehler passieren, wo er patzt, was du üben solltest – danach direkt „Revanche spielen“
+- Deine Fehler gegen ihn und seine Fehler (auch die, die du übersehen hast) als Aufgaben; Analyse mit Stockfish einmal je Partie, Ergebnis wird gemerkt
+- Seine Eröffnungen und Verteidigungen enthalten jetzt auch die Züge aus euren echten Partien
+- Nach einer Niederlage bietet der Trainer „Gegen … trainieren“ an; neuer Erfolg „Gut vorbereitet“ (+30 XP) für einen Sieg nach der Vorbereitung
 ## 1.29.1 – 2026-12-15
 - Minispiele laufen jetzt auf dem normalen Spielbrett – gleiche Ansicht wie bei Partien gegen die Bots
 - Gegner sind die freigeschalteten Figuren der Geschichte (wählbar rechts, Stärke nach ihrer Elo); dein aktueller Trainer erklärt die Regeln und gibt während der Partie passende Tipps
