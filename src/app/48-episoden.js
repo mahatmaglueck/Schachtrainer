@@ -27,8 +27,6 @@ const Q_TX={hang:[['Erna braucht Hilfe: „Meine Läufer stehen immer allein.“
 function epLoad(k,key,init){let o=null;try{o=JSON.parse(ls.get(k,'null'))}catch(e){}if(!o||o.key!==key){o=Object.assign({key,seq:tdEvents().seq,solved:0,done:false},init||{});ls.set(k,JSON.stringify(o))}return o}
 function epCount(o,th,target,k,xp,fin){if(o.done)return;const E=tdEvents(),s=new Set(E.items.filter(e=>e.seq>o.seq&&e.kind==='tac'&&(e.themes||[]).includes(th)).map(e=>e.puzzle||e.seq));o.solved=Math.max(o.solved,s.size);
  if(o.solved>=target){o.done=true;HJ.s.xp=(HJ.s.xp||0)+xp;try{hjSave()}catch(e){stErr(e)}try{fin()}catch(e){stErr(e)}}ls.set(k,JSON.stringify(o))}
-/* In den Tagesplan einhängen (zusätzlich zu den drei Übungen) */
-{const p0=tdPlan;tdPlan=function(){const r=p0.apply(this,arguments);try{r.tasks=r.tasks.concat(epTasks())}catch(e){stErr(e)}return r}}
 function epTasks(){
  const out=[],E=epToday(),o=epLoad('ot-epi',E.d);
  epCount(o,E.th,2,'ot-epi',20,()=>hjToast(`${stT(E.wend)} ${stT(['Episode geschafft!','Episode done!'])}`,20));

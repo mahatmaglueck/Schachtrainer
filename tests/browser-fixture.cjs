@@ -1,0 +1,20 @@
+// Reale App mit lokalen Testdaten, nur an die Loopback-Adresse binden.
+const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[];
+const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');let body='';for await(const c of req)body+=c;
+ if(u.pathname.startsWith('/api/')){requests.push(req.url);let out={};const p=u.pathname;
+  if(p==='/api/state'){if(req.method==='PUT'){const j=JSON.parse(body);state[j.k]=j.v}out=state}
+  else if(p==='/api/hero'){if(req.method==='PUT')hero=JSON.parse(body);out={me:{id:'tester',name:'René'},hero}}
+  else if(p==='/api/me')out={user:{name:'tester'},claude:{enabled:false,used:0,limit:0},engine:{remote:false}};
+  else if(p==='/api/insights')out={games:[],tac:{n:0,themes:{}},srv:{backend:'none'}};
+  else if(p==='/api/games')out={games:[],total:0};
+  else if(p==='/api/hero/board')out={list:[]};
+  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['auto'],me:{rating:1000,n:0}};
+  else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
+  res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
+ }
+ if(u.pathname==='/frame'){let html=fs.readFileSync(path.join(root,'templates/frame.html'),'utf8').replaceAll('__NCCFG__',JSON.stringify({rt:'test',name:'René',lang:'de',img:'/img/hero/',sf:'/js/stockfish-19-lite-single.js',ui:{}})).replaceAll('__NONCE__','test').replaceAll('__STLEARNING__','/js/learning.js').replaceAll('__STJS__','/js/st-app.js').replaceAll('__STCSS__','/css/st-frame.css');res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return}
+ const f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
+ res.writeHead(200,{'Content-Type':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
+});
+module.exports={server,requests,seed(data){hero=data.hero;state=data.state}};

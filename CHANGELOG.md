@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.36.0 – 2026-12-15
+- „Heute“ trennt die bis zu drei Übungen des Tagesplans von der freiwilligen Episode und der Wochenquest. Für den Tagesabschluss zählen nur die geplanten Übungen.
+- Größere Schaltflächen erleichtern die Bedienung am Handy, auch bei Rivalen, im Gegnertraining und auf der Reisekarte.
+- Neue Designprüfungen und Bildschirmaufnahmen für helle und dunkle Ansichten helfen bei der Prüfung künftiger Änderungen.
+
 ## 1.35.0 – 2026-12-15
 - Neu auf „Heute“: Episode des Tages – gewürfelt aus den Tabellen der Story-Bibel (Ort, Auftraggeber, Problem, Thema, Wendung), 2 Taktikaufgaben zum Thema, die Wendung gibt es zum Schluss (+20 XP)
 - Neu: persönliche Quest der Woche aus deinem Fehlerprofil (hängende Figuren, verpasste Matts, Überraschungen, Endspiel), 3 Aufgaben (+30 XP)

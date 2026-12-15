@@ -1,38 +1,93 @@
 #!/usr/bin/env python3
-"""Prüft das Designsystem: keine festen Schriftgrößen, Rundungen oder Zwischen-Schriftstärken
-außerhalb der Grundwerte in src/trainer.html. Aufruf: python3 tests/design_test.py"""
-import re, glob, os, sys
-ROOT = os.path.join(os.path.dirname(__file__), '..')
-files = [os.path.join(ROOT, 'src/trainer.html')] + sorted(glob.glob(os.path.join(ROOT, 'src/app/*.js')))
-# Ausnahmen: Figurenschrift im Mini-Brett (unsichtbar, nur Platzhalter) und das große Symbol im leeren Zustand
-ALLOW = {'font-size:6px', 'font-size:7.5px', 'font-size:64px'}
-bad = 0
-for f in files:
-    s = open(f, encoding='utf-8').read()
-    block = s.split('/* ================= Designsystem', 1)
-    body = s if len(block) == 1 else block[0] + block[1].split('color-scheme:dark}}', 1)[-1]
-    for m in re.finditer(r'font-size:\s*[\d.]+px|font:\s*(?:\d{3}\s+)?[\d.]+px|border-radius:\s*[\d.]+px(?=[;}"\'`!])|font-weight:\s*(?:550|650|800)\b', body):
-        t = re.sub(r'\s', '', m.group(0))
-        if t in ALLOW: continue
-        line = body[:m.start()].count('\n') + 1
-        print(f'FEHLER {os.path.relpath(f, ROOT)}:{line}: {m.group(0)} – bitte einen Grundwert (var(--fs-…), var(--r-…)) nutzen')
-        bad += 1
-# Strenge Regeln für neue Module (ab 43-…), siehe docs/design.md
+"""Statische Designregeln für alle eigenen UI-Quellen. Keine Abhängigkeit von Git."""
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / 'tests/design-legacy.json'
+TOKEN = re.compile(r'(--[\w-]+)\s*:')
+USE = re.compile(r'var\(\s*(--[\w-]+)\s*\)')
 EMOJI = re.compile('[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]')
-ALLOW_CH = set('★☆●')
-for f in sorted(glob.glob(os.path.join(ROOT, 'src/app/*.js'))):
-    n = os.path.basename(f)
-    if not re.match(r'\d+', n) or int(re.match(r'\d+', n).group(0)) < 43: continue
-    for i, line in enumerate(open(f, encoding='utf-8'), 1):
-        code = line.split('//', 1)[0] if not line.lstrip().startswith('/*') else ''
-        probs = []
-        if 'style="' in code or "style='" in code: probs.append('Inline-Style – bitte eine CSS-Klasse in src/trainer.html')
-        if re.search(r"['\"`:(\s]#[0-9a-fA-F]{3,8}\b", code): probs.append('feste Farbe – bitte eine Farbvariable (var(--…))')
-        if [c for c in EMOJI.findall(code) if c not in ALLOW_CH]: probs.append('Emoji – bitte icon(name) nutzen')
-        if re.search(r'cgRender\(\s*\$\(\s*[\'"](?!board)', code): probs.append('eigenes Brett – neue Spielarten laufen auf #board (EXTM)')
-        if re.search(r"class=\"[^\"]*\btl\b[^\"]*\bpri\b|class=\"[^\"]*\bpri\b[^\"]*\btl\b", code): probs.append('hervorgehobener Knopf in einer Liste')
-        for p in probs:
-            print(f'FEHLER {os.path.relpath(f, ROOT)}:{i}: {p}'); bad += 1
-if bad:
-    print(f'{bad} Abweichungen vom Designsystem'); sys.exit(1)
-print('Designsystem eingehalten')
+# Nur bestehende, dynamisch eingesetzte Werte, keine pauschalen Präfix-Ausnahmen.
+DYNAMIC = {'--dx','--dy','--portrait','--distance','--td-scene','--scene'}
+RULES = {
+ 'Schriftgröße': r'\bfont(?:-size)?\s*:\s*(?:(?:bold|italic|\d00)\s+)*[\d.]+px',
+ 'Schriftstärke': r'\bfont-weight\s*:\s*\d{3}\b',
+ 'Rundung': r'\bborder-radius\s*:\s*[\d.]+px',
+ 'Inline-Stil': r"""\bstyle\s*=\s*["'`]|\.style\.cssText\s*=|\.setAttribute\(\s*['"]style['"]""",
+ 'Farbe': r'(?<![\w-])#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})\b',
+ 'Brett': r"""cgRender\(\s*\$\(\s*['"](?!board['"])""",
+ 'Abstand': r'(?<![\w-])(?:gap|padding|margin)(?:-(?:top|right|bottom|left|inline|block))?\s*:\s*[^;{}"\n]*?\d+px',
+}
+BUTTON = re.compile(r"""<button\b[^>]*?\bclass\s*=\s*(["'])(.*?)\1""",re.S|re.I)
+CONTROL = re.compile(r'\bbutton\b|\.(?:btn|oswap|chip|pan|ztopb|navnext|zarr|tdrow)\b')
+SIZE = re.compile(r'(?<![\w-])(?:min-)?(?:width|height)\s*:\s*([\d.]+)px\b')
+def sources():
+    for path in sorted((ROOT/'src').rglob('*')):
+        if path.suffix in {'.css','.html','.js'} and not {'vendor','stockfish'} & set(path.parts):
+            yield path.relative_to(ROOT).as_posix(),path.read_text(encoding='utf-8')
+
+def issues(name, text, tokens):
+    # Leerzeichen statt Entfernen, damit sich Zeilennummern nicht verschieben.
+    def blank(m):
+        return re.sub(r'[^\n]', ' ',m[0])
+    text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name=='src/trainer.html':
+        text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)
+    for rule,pattern in RULES.items():
+        for m in re.finditer(pattern,text,re.I):
+            yield rule,m.start()
+    for m in USE.finditer(text):
+        if m[1] not in tokens:
+            yield 'Unbekannte Variable '+m[1],m.start()
+    for m in EMOJI.finditer(text):
+        if m[0] not in '★☆●':
+            yield 'Symbol',m.start()
+    for m in BUTTON.finditer(text):
+        classes=m[2].split()
+        if 'pri' in classes and 'tl' in classes:
+            yield 'Listenknopf mit pri',m.start()
+    # Statische Aktionsreihen. Dynamische Zustände zusätzlich im Browser prüfen.
+    for group in re.finditer(r'<(?:div|section|footer|form)\b[^>]*>((?:(?!</?(?:div|section|footer|form)\b).)*)</(?:div|section|footer|form)>',text,re.S):
+        primary=[b for b in BUTTON.finditer(group[1]) if 'pri' in b[2].split() and 'hide' not in b[2].split()]
+        if len(primary)>1 and not re.search(r'`\s*:\s*`', group[1]):
+            yield 'Mehrere Hauptaktionen',group.start(1)+primary[1].start()
+    if name.endswith(('.html','.css')) or '<style' in text:
+        for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
+            if any(CONTROL.search(sel.strip().split()[-1]) for sel in m[1].split(',') if sel.strip()):
+                for size in SIZE.finditer(m[2]):
+                    if float(size[1])<40:
+                        yield 'Tippfläche unter 40 px',m.start(2)+size.start()
+
+def audit():
+    files=dict(sources())
+    defined=set(TOKEN.findall(files['src/trainer.html']))|DYNAMIC
+    if not re.search(r'--tap:\s*40px\b',files['src/trainer.html']):
+        sys.exit('Grundwert --tap muss 40px betragen')
+    for name,text in files.items():
+        lines=text.splitlines()
+        for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))):
+            line=text.count('\n',0,pos)+1
+            snippet=lines[line-1].strip()
+            fingerprint=hashlib.sha256(snippet.encode()).hexdigest()[:16]
+            yield f'{name} {rule} {fingerprint}',line,snippet[:95]
+
+def main():
+    allowed=Counter(json.loads(BASE.read_text()))
+    bad=0
+    for key,line,context in audit():
+        if allowed[key]:
+            allowed[key]-=1
+            continue
+        name,rule=key.split(' ',1)
+        print(f'{name}:{line}: {rule.rsplit(" ",1)[0]} – {context}')
+        bad+=1
+    if bad:
+        sys.exit(f'{bad} neue Designabweichungen')
+    print(f'Keine neuen Designabweichungen. {sum(allowed.values())} entfallene Altbefunde.')
+if __name__=='__main__':
+    main()
