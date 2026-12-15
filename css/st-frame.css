@@ -1647,9 +1647,12 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 }
 
 /* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
-.mgreise{margin-top:var(--sp-4)}
-.mgreise .jrFront{gap:var(--sp-2)}
-.mgreise h2{overflow-wrap:anywhere;min-width:0}
+.mgreise{margin-top:calc(var(--sp-1) * 2.5)}
+.mgtoggle{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;border:1px solid var(--line);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.75) calc(var(--sp-1) * 3.75);background:var(--surf);color:var(--acc);font-weight:var(--fw-b);font-size:var(--fs-m);cursor:pointer}
+.mgtoggle span{overflow-wrap:anywhere;min-width:0}
+.mgtoggle .ic:last-child{transition:transform .2s var(--ease)}
+.mgreise.open .mgtoggle .ic:last-child{transform:rotate(180deg)}
+.mggrid[hidden]{display:none}
 .mgscore,.mgic{background:var(--acc-soft);color:var(--acc);border-radius:var(--r-pill)}
 .mgscore{padding:var(--sp-1) var(--sp-3);white-space:nowrap;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
 .mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--sp-3);margin-top:var(--sp-4)}

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.39.1 – 2026-12-15
+- Reise: Minispiel-Stationen als aufklappbare Leiste im Aufbau des gefrorenen Sees (Zustand wird gemerkt)
+
 ## 1.39.0 – 2026-12-15
 - Minispiele findest du jetzt ausschließlich auf der Reise. Jede Station zeigt ihr Kapitel, das Lernziel und deine Sterne. Die Übersicht zeigt, wie viele Sterne du an den freigeschalteten Stationen gesammelt hast.
 - Am Brett kannst du weiterhin deinen Gegner wählen. „Beenden“ bringt dich direkt zu deiner Station zurück.
