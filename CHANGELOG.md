@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.29.1 – 2026-12-15
+- Minispiele laufen jetzt auf dem normalen Spielbrett – gleiche Ansicht wie bei Partien gegen die Bots
+- Gegner sind die freigeschalteten Figuren der Geschichte (wählbar rechts, Stärke nach ihrer Elo); dein aktueller Trainer erklärt die Regeln und gibt während der Partie passende Tipps
+- Sterne: Sieg, schneller Sieg, schneller Sieg gegen einen Gegner ab 900
 ## 1.29.0 – 2026-12-15
 - Neu: Minispiele als Stationen der Heldenreise – Bauernkloppe (Dorf, Erna gegen Lotte), Würfelschach (Brücke, Gustav gegen Ben) und King of the Hill (Festung, Theo gegen Mira)
 - Alle drei auch unter Spielen → Minispiele; Stationen öffnen sich mit dem jeweiligen Kapitel

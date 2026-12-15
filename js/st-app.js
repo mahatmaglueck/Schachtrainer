@@ -105,7 +105,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=4edc0ec9be',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=925a118827',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -352,8 +352,8 @@ let hjLearnKey=null;function hjLearnEnd(){try{if(olActive()){olLearnEnd();return
 function draw(){olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
- const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';
- cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
+ const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';const mini=mode=='mini';if(mini)Object.assign(mk,mgMarks());
+ cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,dests:mini?mgDests():undefined,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
  animate(B);
  ['bp','bn'].forEach(id=>$(id).disabled=mode!='learn'&&mode!='prep'&&!(mode=='game'&&GV.sub=='review'&&GV.loaded));if(mode=='prep'){$('bp').disabled=PR.mode!='explore'||!PR.g.history().length;$('bn').disabled=PR.mode!='explore'||!PR.redo.length}
  const n=olLimit();
@@ -4102,7 +4102,7 @@ function hjAch(){const S=HJ.s,de=HJ_DE(),A=[];
  const st=Math.max(S.bestStreak||0,hjStreak());[[7,'🔥'],[30,'☄️']].forEach(([n,i])=>A.push({id:'streak'+n,cat:'story',ico:i,t:de?`${n} Tage Serie`:`${n}-day streak`,info:de?`Schaffe dein Tagesziel (${HJ_GOAL} Aufgaben) an ${n} Tagen in Folge.`:`Reach your daily goal on ${n} days in a row.`,d:`${Math.min(st,n)} / ${n}`,ok:st>=n,n:st>=n?1:0,col:['#e98a3a','#8a3a10']}));
  [[1000,'⭐'],[1500,'🌟'],[2000,'💫']].forEach(([n,i])=>A.push({id:'elo'+n,cat:'story',ico:i,t:'Elo '+n,info:de?`Erreiche ${n} Elo in Partien gegen deine Gegner in der App.`:`Reach ${n} Elo in games against the app's opponents.`,d:`${HJ.s.eloBest||HJ.s.elo||0} / ${n}`,ok:(HJ.s.eloBest||0)>=n,n:(HJ.s.eloBest||0)>=n?1:0,col:['#9a86d8','#3d2f7a']}));
  CHARS.filter(c=>!c.hid).forEach(c=>{const o=(S.opp||{})[c.id],w=o?(o.w||0):0;A.push({id:'opp_'+c.id,cat:'opp',av:c.id,ico:c.e,t:(de?'Sieg gegen ':'Win vs ')+c.n,info:(de?`Gewinne eine Partie gegen ${c.n} (≈ ${c.elo}). Jeder weitere Sieg zählt mit.`:`Win a game against ${c.n} (≈ ${c.elo}). Every further win counts.`),d:'≈ '+c.elo,ok:w>0,n:typeof w=='number'?w:(w?1:0),col:['#b8a27a','#4f3d22']})});
- if(typeof MG!='undefined')MG_IDS.forEach(id=>{const g=MG[id],o=(S.mg||{})[id]||{},w=o.w||0,st=o.st||0;A.push({id:'mg_'+id,cat:'story',ico:{bauern:'♟️',wuerfel:'✨',huegel:'👑'}[id],t:stT(g.t),info:stT(['Gewinne das Minispiel „{t}“ auf deiner Reise. Drei Sterne gibt es für einen schnellen Sieg auf „Normal“.','Win the mini game “{t}” on your journey. A quick win on “Normal” earns three stars.']).replace('{t}',stT(g.t)),d:'★'.repeat(st)+'☆'.repeat(3-st),ok:w>0,n:w,col:['#7fb069','#2f5a1f']})});
+ if(typeof MG!='undefined')MG_IDS.forEach(id=>{const g=MG[id],o=(S.mg||{})[id]||{},w=o.w||0,st=o.st||0;A.push({id:'mg_'+id,cat:'story',ico:{bauern:'♟️',wuerfel:'✨',huegel:'👑'}[id],t:stT(g.t),info:stT(['Gewinne das Minispiel „{t}“ auf deiner Reise. Drei Sterne gibt es für einen schnellen Sieg gegen einen Gegner ab 900.','Win the mini game “{t}” on your journey. A quick win against an opponent rated 900+ earns three stars.']).replace('{t}',stT(g.t)),d:'★'.repeat(st)+'☆'.repeat(3-st),ok:w>0,n:w,col:['#7fb069','#2f5a1f']})});
  return A}
 function hjAchCheck(){const seen=HJ.s.acSeen=HJ.s.acSeen||{},de=HJ_DE();let first=!Object.keys(seen).length;
  hjAch().forEach(a=>{const was=seen[a.id]||0;if(a.n>was){if(!first)hjToast('🏅 '+(de?'Errungenschaft: ':'Achievement: ')+a.t+(a.n>1?' ×'+a.n:''),'');seen[a.id]=a.n}});hjSave()}
@@ -5370,26 +5370,34 @@ function hjLandscape(state,box){
 }
 /* ================= Minispiele: Bauernkloppe, King of the Hill, Würfelschach =================
    Kleine Schachvarianten als Stationen der Reise und unter „Spielen → Minispiele“.
-   Regeln und Gegner laufen komplett im Browser (chess.js + eigene Suche). Fortschritt: HJ.s.mg[id] = {w,st,best}. */
+   Gespielt wird auf dem normalen Spielbrett (Modus 'mini'): Eine Figur der Geschichte ist der Gegner,
+   dein aktueller Trainer erklärt Regeln und gibt Tipps. Fortschritt: HJ.s.mg[id] = {w,st,best}. */
 const MG_PV={p:100,n:300,b:310,r:500,q:900,k:0};
 const MG_CENTER=['d4','e4','d5','e5'];
 const MG_DICE=['p','n','b','r','q','k'];
-/* Stationen: Kapitel, Mentor, Gegner aus der Geschichte, Grenzen für drei Sterne */
+/* Stationen: Kapitel, Gegner aus der Geschichte, Grenze für den schnellen Sieg */
 const MG={
- bauern:{ico:'pawn',ch:'dorf',m:'erna',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
+ bauern:{ico:'pawn',e:'♟️',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
   t:['Bauernkloppe','Pawn war'],
   r:['Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.','Pawns only! The first to get a pawn to the last rank wins. Whoever has no move left or loses all pawns loses.'],
-  say:['Heute nur Bauern, Kind. Wer zuerst durch ist, bekommt einen Keks.','Only pawns today, child. Whoever gets through first gets a biscuit.'],
+  tips:[['Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.','Pawns capture diagonally forward. A pawn no enemy pawn can stop any more is called a passed pawn.'],
+   ['Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.','Count the moves to the last rank: whoever needs fewer wins the race.'],
+   ['Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.','A breakthrough often helps: give up one pawn so another one gets free.'],
+   ['Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.','Keep your pawns together – side by side they protect each other.']],
   learn:['Bauern führen, Durchbrüche, Umwandlung','Pawn play, breakthroughs, promotion']},
- wuerfel:{ico:'sparkle',ch:'bruecke',m:'gustav',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
+ wuerfel:{ico:'sparkle',e:'🎲',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
   t:['Würfelschach','Dice chess'],
   r:['Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.','Roll before each move: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. You move that piece. If you can’t, you skip your turn. In check you may move any piece. Checkmate wins.'],
-  say:['Auf der Brücke entscheidet manchmal der Zufall. Aber wer seine Figuren kennt, hat mehr Glück.','On the bridge, luck sometimes decides. But whoever knows their pieces has more luck.'],
+  tips:[['Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.','Open lines for bishops and queen early – otherwise many rolls are wasted.'],
+   ['Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.','Don’t leave pieces unprotected: your opponent may roll exactly the piece that can capture.'],
+   ['Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.','Giving check pays twice: your opponent has to defend, whatever they roll.']],
   learn:['Wie jede Figur zieht, Chancen nutzen','How each piece moves, seizing chances']},
- huegel:{ico:'crown',ch:'festung',m:'theo',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
+ huegel:{ico:'crown',e:'👑',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
   t:['King of the Hill','King of the Hill'],
   r:['Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.','Normal chess – but you also win when your king safely reaches one of the four centre squares d4, e4, d5 or e5.'],
-  say:['Wer das Zentrum beherrscht, beherrscht das Spiel. Heute darf dein König selbst hinauf.','Whoever controls the centre controls the game. Today your king may climb up himself.'],
+  tips:[['Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.','Occupy the centre with pawns and knights – then the enemy king can’t get there.'],
+   ['Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.','Your king needs an escort: develop your pieces first, then march.'],
+   ['Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.','Keep an eye on the enemy king – it may climb the hill too.']],
   learn:['Zentrum, Königsaktivität, Felder kontrollieren','The centre, king activity, controlling squares']}};
 const MG_IDS=Object.keys(MG);
 const mgT=a=>stT(a);
@@ -5428,7 +5436,7 @@ function mgEval(id,g,c){
   if(id=='huegel'&&p.type=='k'){const d=Math.max(Math.abs(3.5-f),Math.abs(3.5-r))-.5;v-=d*(25+ (32-mgCount(g,'w')-mgCount(g,'b'))*3)}
   s+=sg*v}
  return s}
-/* Zug des Gegners. lvl: 1 leicht, 2 normal. Im Würfelschach nur mit der gewürfelten Figur. */
+/* Zug des Gegners. lvl 1–3 aus der Stärke der Figur (Elo). Im Würfelschach nur mit der gewürfelten Figur. */
 function mgBotMove(id,g,lvl,die){
  const c=g.turn(),ms=mgMoves(id,g,die);if(!ms.length)return null;
  const depth=id=='wuerfel'?1:(lvl>=2?2:1);
@@ -5440,7 +5448,7 @@ function mgBotMove(id,g,lvl,die){
     const caps=g.moves({verbose:true}).filter(q=>q.to==m.to);if(caps.length)v-=MG_PV[m.piece]*(lvl<2?.5:.9)}}
   g.undo();return{m,v}});
  sc.sort((a,b)=>b.v-a.v);
- const top=lvl<2?sc.filter(x=>x.v>=sc[0].v-60).slice(0,4):sc.filter(x=>x.v>=sc[0].v-5);
+ const top=lvl<2?sc.filter(x=>x.v>=sc[0].v-60).slice(0,4):lvl<3?sc.filter(x=>x.v>=sc[0].v-25).slice(0,3):sc.filter(x=>x.v>=sc[0].v-5);
  return top[Math.floor(Math.random()*top.length)].m}
 /* ---------- Fortschritt ---------- */
 function mgState(id){HJ.s.mg=HJ.s.mg||{};return HJ.s.mg[id]=HJ.s.mg[id]||{w:0,st:0,best:0}}
@@ -5451,103 +5459,141 @@ function mgOpen(id){
  const cur=a?HCH.findIndex(c=>c.id==a.ch):HCH.length;
  return mgChIdx(id)<=cur}
 function mgStars(id){return(HJ.s.mg&&HJ.s.mg[id]&&HJ.s.mg[id].st)||0}
-/* ---------- Spielfenster ---------- */
-const MGS={};
-function mgStart(id,lvl){
+/* Gegner: Figuren der Geschichte, die schon freigeschaltet sind. Stärke aus ihrer Elo. */
+function mgOpps(){return CHARS.filter(c=>!c.hid&&!(typeof hjLocked=='function'&&hjLocked(c.id)))}
+const mgLvl=c=>!c||c.elo<800?1:c.elo<1300?2:3;
+function mgChar(){return CHARS.find(c=>c.id==MGS.opp)||CHARS[0]}
+/* ---------- Spiel auf dem normalen Spielbrett (Modus 'mini') ---------- */
+const MGS={rid:0};
+EXTM.push('mini');
+{const g0=extG;extG=function(){return mode=='mini'?MGS.g:g0()}}
+{const t0=extTap;extTap=function(n){return mode=='mini'?mgTap(n):t0(n)}}
+{const c0=extCard;extCard=function(){return mode=='mini'?mgCardMain():c0()}}
+{const a=$('prepa').onclick,b=$('prepb').onclick;$('prepa').onclick=e=>mode=='mini'?mgBtnA():a(e);$('prepb').onclick=e=>mode=='mini'?mgQuit():b(e)}
+const mgMyTurn=()=>mode=='mini'&&MGS.g&&!MGS.res&&!MGS.busy&&MGS.g.turn()=='w';
+function mgDests(){const S=MGS,d=new Map();if(!mgMyTurn()||S.id=='wuerfel'&&!S.die)return d;
+ mgMoves(S.id,S.g,S.die).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)});return d}
+function mgMarks(){const m={};if(MGS.id=='huegel')MG_CENTER.forEach(k=>m[k]='mghill');return m}
+const mgCo=(t,kind)=>{MGS.co=t;MGS.kind=kind||''};
+const mgSay=(k,ev)=>{const c=mgChar();MGS.say=fillSay(pickOne(sayList(c,k)),c,ev||null);SP.lastSay=MGS.say};
+function mgStart(id,oppId){
  const d=MG[id];if(!d)return;
- const g=new Chess(d.fen);
- Object.assign(MGS,{id,g,lvl:lvl||2,sel:null,last:null,die:null,res:null,mine:0,busy:false,msg:''});
- const o=CHARS.find(c=>c.id==d.opp)||{n:'',e:''};
- const av=id=>HJ_PORT.includes(id)?` style="background-image:url(${HJ_IMG}p-${id}.jpg)"`:'';
- const w=hjModal('mgw',`${icon(d.ico)} ${esc(mgT(d.t))}`,`<div class="mgmain">
-  <div class="mgbrd"><div id="mgboard" class="board" aria-label="${esc(stT(['Schachbrett','Chessboard']))}"></div></div>
-  <div class="mgside">
-   <div class="mgvs"><span class="mgav sm"${av(d.opp)} aria-hidden="true"></span><b>${esc(o.n)}</b><div class="seg mglvl"><button data-l="1">${esc(stT(['Leicht','Easy']))}</button><button data-l="2">${esc(stT(['Normal','Normal']))}</button></div></div>
-   <div class="mgdice${id=='wuerfel'?'':' hide'}" id="mgdice" aria-live="polite"></div>
-   <p class="mgmsg" id="mgmsg" aria-live="polite"></p>
-   <div class="mgbtns"><button class="btn pri hide" id="mgroll">${icon('sparkle')} <span>${esc(stT(['Würfeln','Roll']))}</span></button><button class="btn" id="mgnew">${esc(stT(['Neu starten','Restart']))}</button></div>
-   <div class="mgsay"><span class="mgav"${av(d.m)} aria-hidden="true"></span><p>${esc(mgT(d.say))}</p></div>
-   <details class="mgrules"${mgState(id).w?'':' open'}><summary>${esc(stT(['Regeln','Rules']))}</summary><p>${esc(mgT(d.r))}</p></details>
-  </div></div>`);
- w.querySelector('.ced').classList.add('mgmod');
- w.querySelectorAll('.mglvl button').forEach(b=>{b.classList.toggle('on',+b.dataset.l==MGS.lvl);b.onclick=()=>mgStart(id,+b.dataset.l)});
- $('mgnew').onclick=()=>mgStart(id,MGS.lvl);
- $('mgroll').onclick=()=>mgRoll();
- if(id=='wuerfel')MGS.msg=stT(['Du bist Weiß. Würfle für deinen ersten Zug.','You are White. Roll for your first move.']);
- else MGS.msg=stT(['Du bist Weiß und beginnst.','You are White and move first.']);
- mgDraw()}
-function mgDraw(){
- const S=MGS,el=$('mgboard');if(!el||!S.g)return;
- const myTurn=!S.res&&!S.busy&&S.g.turn()=='w'&&(S.id!='wuerfel'||S.die);
- const ms=myTurn?mgMoves(S.id,S.g,S.die):[];
- const dests=new Map();ms.forEach(m=>{if(!dests.has(m.from))dests.set(m.from,[]);dests.get(m.from).push(m.to)});
- const marks={};if(S.id=='huegel')MG_CENTER.forEach(k=>marks[k]='mghill');
- cgRender(el,{fen:S.g.fen(),last:S.last,sel:S.sel,marks,dests,onTap:myTurn?mgTap:null});
- const roll=$('mgroll');if(roll)roll.classList.toggle('hide',!(S.id=='wuerfel'&&!S.res&&!S.busy&&S.g.turn()=='w'&&!S.die));
- const dc=$('mgdice');if(dc&&S.id=='wuerfel')dc.innerHTML=S.die?mgDie(S.die,S.g.turn()):'';
- const mm=$('mgmsg');if(mm)mm.textContent=S.msg||''}
-function mgDie(p,c){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];
- const pc={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[p];
- const nm=stT({p:['Bauer','Pawn'],n:['Springer','Knight'],b:['Läufer','Bishop'],r:['Turm','Rook'],q:['Dame','Queen'],k:['König','King']}[p]);
- return`<span class="mgdie" aria-hidden="true">${[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS.includes(i)?' class="on"':''}></i>`).join('')}</span><span class="mgdp">${icon(pc)}<b>${esc(nm)}</b><small>${c=='w'?esc(stT(['dein Zug','your move'])):''}</small></span>`}
-function mgTap(k){
- const S=MGS;if(S.res||S.busy)return;
+ if(!mgOpen(id)){try{hjToast(stT(['Diese Station liegt weiter vorn auf deiner Reise.','This station lies further along your journey.']))}catch(e){}return}
+ const ok=mgOpps().map(c=>c.id);let opp=oppId||ls.get('ot-mgopp-'+id,'')||d.opp;if(!ok.includes(opp))opp=ok.includes(d.opp)?d.opp:(ok[0]||CHARS[0].id);ls.set('ot-mgopp-'+id,opp);
+ if(view!='spiel')setView('spiel');
+ extEnter('mini');flip=false;prevKey=null;
+ Object.assign(MGS,{id,g:new Chess(d.fen),opp,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
+ MGS.lvl=mgLvl(mgChar());mgSay('start');
+ mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.'])));
+ mgTabOnly();draw()}
+function mgTabOnly(){$('sotabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t=='mini'));['so-list','so-add','so-live','so-friends'].forEach(x=>$(x)&&$(x).classList.add('hide'));$('so-mini').classList.remove('hide');mgList()}
+function mgQuit(){if(mode!='mini')return;MGS.rid++;$('preprow').classList.add('hide');setMode('play',true);mgList()}
+function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id,S.opp)}
+function mgTap(n){const S=MGS;if(!mgMyTurn())return;
+ if(S.id=='wuerfel'&&!S.die){mgCo(stT(['Erst würfeln – unten auf „Würfeln“ tippen.','Roll first – tap “Roll” below.']));draw();return}
  const ms=mgMoves(S.id,S.g,S.die);
- if(S.sel){const m=ms.find(x=>x.from==S.sel&&x.to==k);if(m){S.sel=null;mgPlay(m);return}}
- S.sel=ms.some(x=>x.from==k)?k:null;mgDraw()}
+ if(sel){const m=ms.find(x=>x.from==sel&&x.to==n);if(m){sel=null;mgPlay(m);return}}
+ sel=ms.some(x=>x.from==n)&&sel!=n?n:null;draw()}
 function mgPlay(m){
  const S=MGS,mv=S.g.move({from:m.from,to:m.to,promotion:m.promotion?'q':undefined});if(!mv)return;
- S.last=[mv.from,mv.to];if(mv.color=='w')S.mine++;S.die=null;
- const r=mgResult(S.id,S.g,mv);
- if(r){mgEnd(r);return}
- if(S.g.turn()=='b'){S.busy=true;S.msg=stT(['Der Gegner überlegt …','Your opponent is thinking …']);mgDraw();setTimeout(mgBot,REDUCED?150:550)}
- else{S.msg=S.id=='wuerfel'?stT(['Würfle für deinen nächsten Zug.','Roll for your next move.']):stT(['Dein Zug.','Your move.']);mgDraw()}}
+ if(mv.color=='w')S.mine++;S.die=null;sel=null;
+ const r=mgResult(S.id,S.g,mv);if(r){mgEnd(r,mv);return}
+ if(mv.color=='w'){mgTip(mv);S.busy=true;draw();const id=S.rid;setTimeout(()=>{if(mode=='mini'&&MGS.rid==id)mgBot()},REDUCED?150:550)}
+ else{if(S.g.in_check())mgSay('check',{san:mv.san});mgTip(null);draw()}}
+/* Tipp des Trainers nach einem Zug: erst die Lage, sonst einer der allgemeinen Tipps */
+function mgTip(mv){
+ const S=MGS,g=S.g,d=MG[S.id],c=mgChar();let t='';
+ if(S.id=='bauern'){const b=g.board();let mine=null,his=null;
+  for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=b[r][f];if(!p)continue;const dir=p.color=='w'?-1:1;let free=true;
+   for(let rr=r+dir;rr>=0&&rr<8;rr+=dir)for(const ff of[f-1,f,f+1])if(ff>=0&&ff<8){const q=b[rr][ff];if(q&&q.color!=p.color)free=false}
+   const sq='abcdefgh'[f]+(8-r),adv=p.color=='w'?6-r:r-1;if(free){if(p.color=='w'){if(!mine||adv>mine[1])mine=[sq,adv]}else if(!his||adv>his[1])his=[sq,adv]}}
+  if(his&&(!mine||his[1]>=mine[1]))t=stT(['Achtung: {n} hat auf {s} einen freien Bauern. Halte ihn auf – oder sei schneller!','Watch out: {n} has a passed pawn on {s}. Stop it – or be faster!']).replace('{n}',c.n).replace('{s}',his[0]);
+  else if(mine)t=stT(['Dein Bauer auf {s} ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!','Your pawn on {s} is passed – no pawn can stop it any more. Push it!']).replace('{s}',mine[0])}
+ else if(S.id=='huegel'){const dist=sq=>{if(!sq)return 9;const f='abcdefgh'.indexOf(sq[0]),r=+sq[1]-1;return Math.min(...MG_CENTER.map(x=>Math.max(Math.abs('abcdefgh'.indexOf(x[0])-f),Math.abs(+x[1]-1-r))))};
+  const hk=dist(mgKingSq(g,'b')),mk=dist(mgKingSq(g,'w'));
+  if(hk<=1)t=stT(['Vorsicht: {n}s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!','Careful: {n}’s king is right next to the hill. Block the centre squares!']).replace('{n}',c.n);
+  else if(mk<=1)t=stT(['Dein König ist nur noch einen Schritt vom Zentrum entfernt – prüfe, ob das Feld sicher ist.','Your king is only one step from the centre – check whether the square is safe.'])}
+ else if(S.id=='wuerfel'&&g.in_check()&&g.turn()=='w')t=stT(['Du stehst im Schach: Diesmal darfst du jede Figur ziehen.','You are in check: this time you may move any piece.']);
+ if(!t&&mv&&S.mine%3==1){t=mgT(d.tips[S.tip%d.tips.length]);S.tip++}
+ if(t)mgCo(t)}
 function mgBot(){
- const S=MGS;if(!S.g||S.res)return;
+ const S=MGS;if(mode!='mini'||!S.g||S.res)return;const id=S.rid;
  let die=null;
- if(S.id=='wuerfel'){die=MG_DICE[Math.floor(Math.random()*6)];S.die=die;mgDraw();
-  if(!mgMoves(S.id,S.g,die).length){S.msg=stT(['Der Gegner kann mit dieser Figur nicht ziehen und setzt aus.','Your opponent can’t move that piece and skips a turn.']);mgPass(S.g);S.die=null;S.busy=false;S.last=null;
-   setTimeout(()=>{S.msg+=' '+stT(['Würfle!','Roll!']);mgDraw()},REDUCED?0:500);mgDraw();return}}
- setTimeout(()=>{const m=mgBotMove(S.id,S.g,S.lvl,die);S.busy=false;if(!m){mgEnd('w');return}mgPlay(m)},S.id=='wuerfel'&&!REDUCED?700:0)}
+ if(S.id=='wuerfel'){die=MG_DICE[Math.floor(Math.random()*6)];S.die=die;draw();
+  if(!mgMoves(S.id,S.g,die).length){const c=mgChar();
+   setTimeout(()=>{if(mode!='mini'||MGS.rid!=id)return;mgPass(S.g);S.die=null;S.busy=false;
+    mgCo(stT(['{n} kann mit dieser Figur nicht ziehen und setzt aus. Würfle!','{n} can’t move that piece and skips a turn. Roll!']).replace('{n}',c.n));draw()},REDUCED?200:900);return}}
+ setTimeout(()=>{if(mode!='mini'||MGS.rid!=id)return;const m=mgBotMove(S.id,S.g,S.lvl,die);S.busy=false;if(!m){mgEnd('w');return}mgPlay(m)},S.id=='wuerfel'&&!REDUCED?800:0)}
 function mgRoll(){
- const S=MGS;if(S.res||S.g.turn()!='w'||S.die)return;
+ const S=MGS;if(!mgMyTurn()||S.id!='wuerfel'||S.die)return;
  const die=MG_DICE[Math.floor(Math.random()*6)];S.die=die;
  if(!mgMoves(S.id,S.g,die).length){
-  S.msg=stT(['Mit dieser Figur geht kein Zug – du setzt aus.','No move with that piece – you skip your turn.']);mgDraw();
-  S.busy=true;setTimeout(()=>{S.die=null;mgPass(S.g);S.last=null;mgBot()},REDUCED?300:1200);return}
- S.msg=S.g.in_check()?stT(['Schach! Du darfst jede Figur ziehen.','Check! You may move any piece.']):stT(['Zieh jetzt mit dieser Figur.','Now move that piece.']);mgDraw()}
-function mgEnd(r){
- const S=MGS,d=MG[S.id],st=mgState(S.id);S.res=r;S.busy=false;
+  mgCo(stT(['Mit dieser Figur geht kein Zug – du setzt aus.','No move with that piece – you skip your turn.']));S.busy=true;draw();const id=S.rid;
+  setTimeout(()=>{if(mode!='mini'||MGS.rid!=id)return;S.die=null;mgPass(S.g);mgBot()},REDUCED?300:1300);return}
+ if(S.g.in_check())mgCo(stT(['Du stehst im Schach: Diesmal darfst du jede Figur ziehen.','You are in check: this time you may move any piece.']));
+ draw()}
+function mgEnd(r,mv){
+ const S=MGS,d=MG[S.id],st=mgState(S.id),c=mgChar();S.res=r;S.busy=false;S.die=null;sel=null;
  if(r=='w'){
-  const stars=S.lvl<2?1:(S.mine<=d.fast?3:2),old=st.st||0;
+  const fast=S.mine<=d.fast,stars=fast?(c.elo>=900?3:2):1,old=st.st||0;
   st.w=(st.w||0)+1;if(stars>old)st.st=stars;if(!st.best||S.mine<st.best)st.best=S.mine;
   const xp=15+(stars>old?10*(stars-old):0);HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();
-  S.msg=`${stT(['Gewonnen!','You won!'])} ${'★'.repeat(stars)}${'☆'.repeat(3-stars)} · ${stT(['{n} eigene Züge','{n} moves of your own']).replace('{n}',S.mine)}`;
-  if(stars<3)S.msg+=' – '+(S.lvl<2?stT(['Auf „Normal“ gibt es mehr Sterne.','“Normal” earns more stars.']):stT(['Schneller gewinnen gibt den dritten Stern (höchstens {n} Züge).','Win faster for the third star (at most {n} moves).']).replace('{n}',d.fast));
+  mgSay('lose');S.stars=stars;
+  let t=stT(['Stark gespielt! Gewonnen in {n} eigenen Zügen.','Well played! You won in {n} moves of your own.']).replace('{n}',S.mine);
+  if(!fast)t+=' '+stT(['Den zweiten Stern gibt es für einen Sieg in höchstens {n} Zügen.','The second star is for a win in at most {n} moves.']).replace('{n}',d.fast);
+  else if(stars<3)t+=' '+stT(['Den dritten Stern gibt es für einen schnellen Sieg gegen einen stärkeren Gegner (ab 900).','The third star is for a quick win against a stronger opponent (900+).']);
+  mgCo(t,'praise');
   try{hjToast(stT(['Minispiel gewonnen','Mini game won'])+': '+mgT(d.t),xp)}catch(e){}
-  try{const sq=S.last&&S.last[1];if(sq)boardOk($('mgboard'),sq)}catch(e){}}
- else S.msg=r=='d'?stT(['Remis – noch eine Runde?','Draw – one more round?']):stT(['Verloren – probier es gleich noch einmal!','Lost – try again right away!']);
- mgDraw();try{mgRefresh()}catch(e){}}
-/* ---------- Listen: Spielen → Minispiele und Station auf der Reise ---------- */
+  try{const sq=mv&&mv.to;if(sq)boardOk($('board'),sq)}catch(e){}}
+ else if(r=='d'){mgSay('draw');mgCo(stT(['Remis – keiner kam durch. Noch eine Runde?','Draw – nobody got through. One more round?']))}
+ else{S.say=S.id=='wuerfel'||S.g.in_checkmate()?fillSay(pickOne(sayList(c,'win')),c,null):stT(['Ha! Diesmal war ich schneller.','Ha! I was faster this time.']);
+  mgCo({bauern:stT(['{n} war im Rennen schneller. Achte auf freie Bauern und zähle die Züge bis zur letzten Reihe.','{n} was faster in the race. Watch for passed pawns and count the moves to the last rank.']),
+   huegel:stT(['{n} war zuerst am Ziel. Halte die Zentrumsfelder mit Bauern und Figuren besetzt.','{n} got there first. Keep the centre squares covered with pawns and pieces.']),
+   wuerfel:stT(['Diesmal hatte {n} das bessere Glück. Decke deine Figuren – dann kostet ein schlechter Wurf weniger.','This time {n} had better luck. Protect your pieces – then a bad roll costs less.'])}[S.id].replace('{n}',c.n))}
+ draw();mgList();try{mgRefresh()}catch(e){}}
+function mgDie(p){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];
+ const pc={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[p];
+ const nm=stT({p:['Bauer','Pawn'],n:['Springer','Knight'],b:['Läufer','Bishop'],r:['Turm','Rook'],q:['Dame','Queen'],k:['König','King']}[p]);
+ return`<div class="mgdice"><span class="mgdie" aria-hidden="true">${[0,1,2,3,4,5,6,7,8].map(i=>`<i${PIPS.includes(i)?' class="on"':''}></i>`).join('')}</span><span class="mgdp">${icon(pc)}<b>${esc(nm)}</b></span></div>`}
+/* Karte unter dem Brett: Gegner spricht, Trainer erklärt – wie bei den normalen Partien */
+function mgCardMain(){
+ const S=MGS,d=MG[S.id],c=mgChar();if(!d)return;
+ $('otitle').textContent=`${d.e} ${stT(['{t} gegen {n}','{t} vs {n}']).replace('{t}',mgT(d.t)).replace('{n}',c.n)} (≈ ${c.elo})`;
+ $('oprogtx').textContent='';try{$('otrack').innerHTML=''}catch(e){}
+ const my=mgMyTurn();
+ const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`
+  :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">● '+esc(stT(['Du bist am Zug','Your move']))+'</span>';
+ $('onum').textContent='';$('olabel').textContent=stT(['Du spielst Weiß','You play White']);
+ $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
+ const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
+ $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
+ extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):stT(['Neu starten','Restart']),stT(['Beenden','Quit']));
+ $('prepa').classList.toggle('pri',S.id=='wuerfel'&&my&&!S.die);$('prepa').disabled=false;$('prepb').disabled=false}
+/* ---------- Rechte Spalte: Spiele und Gegnerwahl; Stationen auf der Reise ---------- */
 function mgCard(id,station){
- const d=MG[id],ok=mgOpen(id),st=mgStars(id),ch=HCH[mgChIdx(id)];
+ const d=MG[id],ok=mgOpen(id),st=mgStars(id),ch=HCH[mgChIdx(id)],on=mode=='mini'&&MGS.id==id;
  const stars=`<span class="mgst" aria-label="${st} / 3">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`;
- return`<button type="button" class="mgcard${ok?'':' lock'}" data-mg="${id}"${ok?'':' aria-disabled="true"'}>
+ return`<button type="button" class="mgcard${ok?'':' lock'}${on?' on':''}" data-mg="${id}"${ok?'':' aria-disabled="true"'}>
   <span class="mgic">${icon(ok?d.ico:'lock')}</span>
   <span class="mgtx"><b>${station?esc(stT(['Station: {t}','Station: {t}']).replace('{t}',mgT(d.t))):esc(mgT(d.t))}</b>
   <small>${ok?esc(mgT(d.learn)):esc(stT(['Kommt in Kapitel {n} – {t}','Comes in chapter {n} – {t}']).replace('{n}',mgChIdx(id)+1).replace('{t}',HL(ch,'t')))}</small></span>
   ${ok?stars:''}</button>`}
-function mgBind(el){el.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>{const id=b.dataset.mg;if(!mgOpen(id)){try{hjToast(stT(['Diese Station liegt weiter vorn auf deiner Reise.','This station lies further along your journey.']))}catch(e){}return}mgStart(id,2)})}
+function mgBind(el){el.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgStart(b.dataset.mg));
+ el.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mgStart(MGS.id,b.dataset.mgo))}
 function mgList(){const el=$('so-mini');if(!el)return;
- el.innerHTML=`<div class="gcard mglist"><p class="hint">${esc(stT(['Kleine Schachvarianten aus deiner Reise – für zwischendurch, gegen die Figuren der Geschichte.','Small chess variants from your journey – for a quick game against the story characters.']))}</p>${MG_IDS.map(id=>mgCard(id)).join('')}</div>`;mgBind(el)}
-function mgRefresh(){if($('so-mini')&&!$('so-mini').classList.contains('hide'))mgList();const r=document.querySelector('#hview .mgreise');if(r){const n=document.createElement('div');n.innerHTML=mgReiseHTML();r.replaceWith(n.firstElementChild||n);mgBind(document.querySelector('#hview .mgreise')||document)}}
+ let h='';
+ if(mode=='mini'&&MGS.id){const d=MG[MGS.id];
+  h+=`<div class="gcard mgopp"><div class="gplayers">${esc(stT(['Gegner für {t}','Opponent for {t}']).replace('{t}',mgT(d.t)))}</div><div class="mgchips">${mgOpps().map(c=>`<button type="button" class="chip${c.id==MGS.opp?' on':''}" data-mgo="${c.id}" aria-pressed="${c.id==MGS.opp}"><span class="mgav"${hjAv(c.id)}>${c.e}</span>${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join('')}</div><p class="hint">${esc(stT(['Stärkere Gegner spielen genauer – ab 900 gibt es den dritten Stern.','Stronger opponents play more precisely – from 900 you can earn the third star.']))}</p></div>`}
+ h+=`<div class="gcard mglist"><p class="hint">${esc(stT(['Kleine Schachvarianten aus deiner Reise – für zwischendurch, gegen die Figuren der Geschichte.','Small chess variants from your journey – for a quick game against the story characters.']))}</p>${MG_IDS.map(id=>mgCard(id)).join('')}</div>`;
+ el.innerHTML=h;mgBind(el)}
+function mgRefresh(){const r=document.querySelector('#hview .mgreise');if(r){const p=r.parentNode,ch=r.dataset.ch||'';r.remove();mgReiseCard(p,ch||undefined)}}
 function mgReiseHTML(chId){const ids=MG_IDS.filter(id=>chId?MG[id].ch==chId:mgOpen(id));if(!ids.length)return'';
- return`<section class="mgreise gcard"><h3 class="gl-h">${icon('sparkle')} <span>${esc(stT(['Minispiel-Stationen','Mini game stations']))}</span></h3>${ids.map(id=>mgCard(id,true)).join('')}</section>`}
+ return`<section class="mgreise gcard"${chId?` data-ch="${chId}"`:''}><h3 class="gl-h">${icon('sparkle')} <span>${esc(stT(['Minispiel-Stationen','Mini game stations']))}</span></h3>${ids.map(id=>mgCard(id,true)).join('')}</section>`}
 function mgReiseCard(el,chId){if(!el)return;const old=el.querySelector('.mgreise');if(old)old.remove();const h=mgReiseHTML(chId);if(!h)return;const d=document.createElement('div');d.innerHTML=h;const s=d.firstElementChild;el.appendChild(s);mgBind(s)}
 /* In die Reise und den Reiter „Spielen“ einhängen */
 {const ov=hjOverview;hjOverview=function(el){const r=ov.apply(this,arguments);try{mgReiseCard(el)}catch(e){stErr(e)}return r}}
 {const rc=hjRenderCh;hjRenderCh=function(el,c){const r=rc.apply(this,arguments);try{if(c&&MG_IDS.some(id=>MG[id].ch==c.id))mgReiseCard(el,c.id)}catch(e){stErr(e)}return r}}
-{const ot=oTab;oTab=function(ctx,t){const r=ot.apply(this,arguments);try{if(ctx=='spiel'){const m=$('so-mini');if(m){m.classList.toggle('hide',t!='mini');if(t=='mini')mgList()}}}catch(e){stErr(e)}return r}}
+{const ot=oTab;oTab=function(ctx,t){const r=ot.apply(this,arguments);try{if(ctx=='spiel'){const m=$('so-mini');if(m){m.classList.toggle('hide',t!='mini');if(t=='mini')mgList();else if(mode=='mini')mgQuit()}}}catch(e){stErr(e)}return r}}
 if(window.__NC?.tournament){
  const tile=$('tournament');
  const destination=new URL(window.__NC.tournament,location.origin);

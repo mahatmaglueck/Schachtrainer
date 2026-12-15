@@ -2,7 +2,7 @@
 // Aufruf: node --test tests/minispiele.test.cjs
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const ctx={console,Math,JSON,setTimeout,hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
+const ctx={console,Math,JSON,setTimeout,EXTM:[],extG(){},extTap(){},extCard(){},$:()=>({onclick:null}),hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(R+'/src/vendor/chess.js','utf8').replace(/^export\s+/m,'')+'\nthis.Chess=Chess;',ctx);
 vm.runInContext(fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{MG,mgMoves,mgResult,mgPass,mgBotMove});',ctx);

@@ -73,8 +73,8 @@ let hjLearnKey=null;function hjLearnEnd(){try{if(olActive()){olLearnEnd();return
 function draw(){olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
- const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';
- cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
+ const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';const mini=mode=='mini';if(mini)Object.assign(mk,mgMarks());
+ cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,dests:mini?mgDests():undefined,onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
  animate(B);
  ['bp','bn'].forEach(id=>$(id).disabled=mode!='learn'&&mode!='prep'&&!(mode=='game'&&GV.sub=='review'&&GV.loaded));if(mode=='prep'){$('bp').disabled=PR.mode!='explore'||!PR.g.history().length;$('bn').disabled=PR.mode!='explore'||!PR.redo.length}
  const n=olLimit();
