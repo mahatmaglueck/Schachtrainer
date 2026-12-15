@@ -27,7 +27,7 @@ function charBook(c){
 
 /* ================= Hauptreiter: Lernen | Üben | Spielen ================= */
 /* Fünf Bereiche: Heute · Trainieren (Eröffnungen, Taktik, Endspiele, eigene Partien, Gegner) · Spielen · Reise · Profil */
-const TABS={heute:['heute'],train:['training','auto','man','taktik','endspiel','game','gegner'],spielen:['spiel'],held:['held'],trainer:['coach']};
+const TABS={heute:['heute'],train:['training','auto','man','taktik','endspiel','game','gegner'],spielen:['spiel'],held:['held','mini'],trainer:['coach']};
 const LVIEWS=['auto','man','taktik','endspiel'],UVIEWS=['game','gegner'];
 const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'train';
 const EXTM=['prep','tactic','endg','match'];

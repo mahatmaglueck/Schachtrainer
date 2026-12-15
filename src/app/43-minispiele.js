@@ -1,5 +1,5 @@
 /* ================= Minispiele: Bauernkloppe, King of the Hill, Würfelschach =================
-   Kleine Schachvarianten als Stationen der Reise und unter „Spielen → Minispiele“.
+   Kleine Schachvarianten als Stationen der Reise auf dem Hauptbrett.
    Gespielt wird auf dem normalen Spielbrett (Modus 'mini'): Eine Figur der Geschichte ist der Gegner,
    dein aktueller Trainer erklärt Regeln und gibt Tipps. Fortschritt: HJ.s.mg[id] = {w,st,best}. */
 const MG_PV={p:100,n:300,b:310,r:500,q:900,k:0};
@@ -124,14 +124,19 @@ function mgStart(id,oppId){
  const d=MG[id];if(!d)return;
  if(!mgOpen(id)){try{hjToast(stT(['Diese Station liegt weiter vorn auf deiner Reise.','This station lies further along your journey.']))}catch(e){}return}
  const ok=mgOpps().map(c=>c.id);let opp=oppId||ls.get('ot-mgopp-'+id,'')||d.opp;if(!ok.includes(opp))opp=ok.includes(d.opp)?d.opp:(ok[0]||CHARS[0].id);ls.set('ot-mgopp-'+id,opp);
- if(view!='spiel')setView('spiel');
+ if(view!=='mini'){setView('mini');window.scrollTo(0,0)}
  extEnter('mini');flip=false;prevKey=null;
  Object.assign(MGS,{id,g:new Chess(d.fen),opp,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
  MGS.lvl=mgLvl(mgChar());mgSay('start');
  mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.'])));
- mgTabOnly();draw()}
-function mgTabOnly(){$('sotabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t=='mini'));['so-list','so-add','so-live','so-friends'].forEach(x=>$(x)&&$(x).classList.add('hide'));$('so-mini').classList.remove('hide');mgList()}
-function mgQuit(){if(mode!='mini')return;MGS.rid++;$('preprow').classList.add('hide');setMode('play',true);mgList()}
+ mgOpponent();draw()}
+function mgQuit(){
+ if(mode!=='mini')return
+ const id=MGS.id
+ setView('held')
+ const station=document.querySelector('#hview [data-mg="'+id+'"]')
+ if(station){station.focus({preventScroll:true});station.scrollIntoView?.({block:'center'})}
+}
 function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id,S.opp)}
 function mgTap(n){const S=MGS;if(!mgMyTurn())return;
  if(S.id=='wuerfel'&&!S.die){mgCo(stT(['Erst würfeln – unten auf „Würfeln“ tippen.','Roll first – tap “Roll” below.']));draw();return}
@@ -197,7 +202,7 @@ function mgEnd(r,mv){
    wuerfel:stT(['Diesmal hatte {n} das bessere Glück. Decke deine Figuren – dann kostet ein schlechter Wurf weniger.','This time {n} had better luck. Protect your pieces – then a bad roll costs less.']),
    vorteil:stT(['{n} hat sich gerettet. Tausche mehr Figuren und lass nichts hängen – dann bleibt der Vorteil.','{n} escaped. Trade more pieces and leave nothing hanging – then the advantage stays.']),
    ueberleben:stT(['{n} hat dich erwischt. Schau vor jedem Zug, was droht, und tausche Angreifer ab.','{n} got you. Check the threats before every move and trade off attackers.'])}[S.id].replace('{n}',c.n))}
- draw();mgList();try{mgRefresh()}catch(e){}}
+ draw()}
 function mgDie(p){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}[n];
  const pc={p:'pawn',n:'knight',b:'bishop',r:'rook',q:'queen',k:'king'}[p];
  const nm=stT({p:['Bauer','Pawn'],n:['Springer','Knight'],b:['Läufer','Bishop'],r:['Turm','Rook'],q:['Dame','Queen'],k:['König','King']}[p]);
@@ -216,28 +221,29 @@ function mgCardMain(){
  $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
  extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):stT(['Neu starten','Restart']),stT(['Beenden','Quit']),S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false;$('prepb').disabled=false}
-/* ---------- Rechte Spalte: Spiele und Gegnerwahl; Stationen auf der Reise ---------- */
-function mgCard(id,station){
- const d=MG[id],ok=mgOpen(id),st=mgStars(id),ch=HCH[mgChIdx(id)],on=mode=='mini'&&MGS.id==id;
- const stars=`<span class="mgst" aria-label="${st} / 3">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span>`;
- return`<button type="button" class="mgcard${ok?'':' lock'}${on?' on':''}" data-mg="${id}"${ok?'':' aria-disabled="true"'}>
-  <span class="mgic">${icon(ok?d.ico:'lock')}</span>
-  <span class="mgtx"><b>${station?esc(stT(['Station: {t}','Station: {t}']).replace('{t}',mgT(d.t))):esc(mgT(d.t))}</b>
-  <small>${ok?esc(mgT(d.learn)):esc(stT(['Kommt in Kapitel {n} – {t}','Comes in chapter {n} – {t}']).replace('{n}',mgChIdx(id)+1).replace('{t}',HL(ch,'t')))}</small></span>
-  ${ok?stars:''}</button>`}
-function mgBind(el){el.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgStart(b.dataset.mg));
- el.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mgStart(MGS.id,b.dataset.mgo))}
-function mgList(){const el=$('so-mini');if(!el)return;
- let h='';
- if(mode=='mini'&&MGS.id){const d=MG[MGS.id];
-  h+=`<div class="gcard mgopp"><div class="gplayers">${esc(stT(['Gegner für {t}','Opponent for {t}']).replace('{t}',mgT(d.t)))}</div><div class="mgchips">${mgOpps().map(c=>`<button type="button" class="chip${c.id==MGS.opp?' on':''}" data-mgo="${c.id}" aria-pressed="${c.id==MGS.opp}"><span class="mgav"${hjAv(c.id)}>${c.e}</span>${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join('')}</div><p class="hint">${esc(stT(['Stärkere Gegner spielen genauer – ab 900 gibt es den dritten Stern.','Stronger opponents play more precisely – from 900 you can earn the third star.']))}</p></div>`}
- h+=`<div class="gcard mglist"><p class="hint">${esc(stT(['Kleine Schachvarianten aus deiner Reise – für zwischendurch, gegen die Figuren der Geschichte.','Small chess variants from your journey – for a quick game against the story characters.']))}</p>${MG_IDS.map(id=>mgCard(id)).join('')}</div>`;
- el.innerHTML=h;mgBind(el)}
-function mgRefresh(){const r=document.querySelector('#hview .mgreise');if(r){const p=r.parentNode,ch=r.dataset.ch||'';r.remove();mgReiseCard(p,ch||undefined)}}
-function mgReiseHTML(chId){const ids=MG_IDS.filter(id=>chId?MG[id].ch==chId:mgOpen(id));if(!ids.length)return'';
- return`<section class="mgreise gcard"${chId?` data-ch="${chId}"`:''}><h3 class="gl-h">${icon('sparkle')} <span>${esc(stT(['Minispiel-Stationen','Mini game stations']))}</span></h3>${ids.map(id=>mgCard(id,true)).join('')}</section>`}
-function mgReiseCard(el,chId){if(!el)return;const old=el.querySelector('.mgreise');if(old)old.remove();const h=mgReiseHTML(chId);if(!h)return;const d=document.createElement('div');d.innerHTML=h;const s=d.firstElementChild;el.appendChild(s);mgBind(s)}
-/* In die Reise und den Reiter „Spielen“ einhängen */
-{const ov=hjOverview;hjOverview=function(el){const r=ov.apply(this,arguments);try{mgReiseCard(el)}catch(e){stErr(e)}return r}}
-{const rc=hjRenderCh;hjRenderCh=function(el,c){const r=rc.apply(this,arguments);try{if(c&&MG_IDS.some(id=>MG[id].ch==c.id))mgReiseCard(el,c.id)}catch(e){stErr(e)}return r}}
-{const ot=oTab;oTab=function(ctx,t){const r=ot.apply(this,arguments);try{if(ctx=='spiel'){const m=$('so-mini');if(m){m.classList.toggle('hide',t!='mini');if(t=='mini')mgList();else if(mode=='mini')mgQuit()}}}catch(e){stErr(e)}return r}}
+/* Gegnerwahl nur am aktiven Brett. Die Stationsliste gehört zur Reise. */
+function mgOpponent(){
+ const el=$('mgOpponent'),d=MG[MGS.id]
+ el.innerHTML=`<div class="gcard mgopp"><div class="gplayers">${esc(stT(['Gegner für {t}','Opponent for {t}']).replace('{t}',mgT(d.t)))}</div><div class="mgchips">${mgOpps().map(c=>`<button type="button" class="chip${c.id==MGS.opp?' on':''}" data-mgo="${c.id}" aria-pressed="${c.id==MGS.opp}"><span class="mgav"${hjAv(c.id)}>${c.e}</span>${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join('')}</div><p class="hint">${esc(stT(['Stärkere Gegner spielen genauer – ab 900 gibt es den dritten Stern.','Stronger opponents play more precisely – from 900 you can earn the third star.']))}</p></div>`
+ el.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mgStart(MGS.id,b.dataset.mgo))
+}
+function mgCard(id){
+ const d=MG[id],st=mgStars(id),chapter=mgChIdx(id)+1
+ return `<button type="button" class="mgcard" data-mg="${id}">
+  <span class="mgic" aria-hidden="true">${icon(d.ico)}</span>
+  <span class="mgtx"><span class="mgmeta">${esc(HJT('chapter'))} ${chapter}
+   <span class="mgst" aria-label="${st} / 3">${'★'.repeat(st)}<span>${'☆'.repeat(3-st)}</span></span></span>
+   <b>${esc(mgT(d.t))}</b><small>${esc(mgT(d.learn))}</small></span></button>`
+}
+function mgReiseCard(el,chId){
+ const ids=MG_IDS.filter(id=>mgOpen(id)&&(!chId||MG[id].ch===chId))
+ if(!ids.length)return
+ const total=ids.reduce((sum,id)=>sum+mgStars(id),0)
+ const box=document.createElement('section')
+ box.className='jrBook mgreise'
+ box.innerHTML=`<div class="jrFront"><h2>${esc(stT(['Minispiel-Stationen','Mini game stations']))}</h2>
+  <strong class="mgscore">★ ${total} / ${ids.length*3}</strong></div>
+  <div class="mggrid">${ids.map(mgCard).join('')}</div>`
+ box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgStart(b.dataset.mg))
+ el.appendChild(box)
+}

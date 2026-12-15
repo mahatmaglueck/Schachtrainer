@@ -1,8 +1,16 @@
 # Hinweise für KI-Assistenten (ChatGPT/Codex, Claude)
 
-Bitte vor jeder Änderung lesen: [docs/veroeffentlichung.md](docs/veroeffentlichung.md).
+Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanleitung](docs/veroeffentlichung.md) vollständig lesen. Beide sind verbindlich.
 
-Kurz:
+## Verbindliche Regeln für Änderungen der Oberfläche
+
+- Bestehende Navigation, Bausteine und Farbrollen beibehalten. Jede Funktion hat einen eindeutigen Einstieg. „Heute“ und „Trainieren“ teilen sich dieselbe Trainingsübersicht. Minispiele ausschließlich unter „Reise“ als Stationen anbieten. Auch am Hauptbrett bleibt „Reise“ aktiv. Keine Minispiele unter „Spielen“, im Tagebuch oder als zweite Liste am Brett.
+- Bestehende Stationskomponenten und Theme-Variablen gemäß Designhandbuch verwenden. Stationsstile nur in `src/reise.css`. Bei Navigation auch Prolog und Freischaltungen prüfen. Gespeicherte Spielstände bewahren.
+- Jede UI-Änderung mit einem passenden Verhaltenstest absichern. Bei neuen Designregeln eine Gegenprobe ergänzen. Keine Tests abschwächen, keine Ausnahmelisten einführen. Abweichende Gestaltungsentscheidungen vor der Umsetzung mit René klären und Handbuch, Regeln und Tests zusammen ändern.
+- Im PR Einstieg, Rückweg und betroffene Ansichten nennen. Alle Prüfungen aus beiden Anleitungen ausführen. Lokale Einschränkungen offenlegen und die betroffenen Prüfungen in CI nachholen. Erst nach grünen Jobs `check` und `design` und Sichtkontrolle in beiden Farbschemata durch die Verantwortlichen zusammenführen.
+
+## Arbeitsablauf
+
 1. Nur in `src/`, `l10n/`, `lib/`, `tools/`, `tests/`, `docs/` ändern. `templates/frame.html`, `js/st-app.js`,
    `css/st-frame.css`, `js/lang-*.js` und `engine/app/static/` entstehen mit `python3 src/build.py`.
 2. Designregeln in [docs/design.md](docs/design.md) einhalten: Grundwerte, vorhandene Bausteine, Hauptbrett `#board`,
