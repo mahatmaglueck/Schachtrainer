@@ -236,7 +236,7 @@ function mgCard(id){
    <b>${esc(mgT(d.t))}</b><small>${esc(mgT(d.learn))}</small></span></button>`
 }
 function mgReiseCard(el,chId){
- const ids=MG_IDS.filter(id=>mgOpen(id)&&(!chId||MG[id].ch===chId))
+ const ids=MG_IDS.filter(id=>mgOpen(id)&&(!chId||MG[id].ch===chId)).sort((a,b)=>mgChIdx(a)-mgChIdx(b))
  if(!ids.length)return
  const total=ids.reduce((sum,id)=>sum+mgStars(id),0)
  const box=document.createElement('section')

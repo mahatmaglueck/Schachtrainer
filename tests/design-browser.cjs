@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hview .mgcard',minibrett:'#mgOpponent [data-mgo]',trainer:'#tvgrid'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -53,6 +53,8 @@ async function capture(browser,width,height,theme){
      const cards=journey.querySelectorAll('.jrBook.mgreise .mgcard')
      if(cards.length!==5||journey.querySelectorAll('.mgreise').length!==1)problems.push('Stationen fehlen oder sind doppelt')
      if(journey.querySelector('.mgscore')?.textContent.trim()!=='★ 2 / 15')problems.push('Sterne falsch gezählt')
+     const chapters=Array.from(cards,c=>Number(c.querySelector('.mgmeta').firstChild.textContent.trim().split(' ').pop()))
+     if(chapters.some((n,i)=>!n||n<chapters[i-1]))problems.push('Falsche Kapitelreihenfolge')
      const probe=document.createElement('span')
      journey.appendChild(probe)
      function check(el,prop,token){
