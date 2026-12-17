@@ -24,7 +24,7 @@ function renderTac(){
    h+=`<div class="seg" id="tlv">${['auto',...I.levels].map(l=>`<button data-l="${l}" class="${l==TC.level?'on':''}">${l=='auto'?'Passend':l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`;
    {const tl=[['','Alle Themen'],...Object.entries(I.themes)],cur=(tl.find(x=>x[0]==TC.theme)||tl[0])[1];
    h+=`<details class="tthd"><summary>Thema <b id="tthcur">${esc(cur)}</b><span>ändern</span></summary><div class="chips pchips" id="tth">${tl.map(([k,v])=>`<button type="button" class="chip pch${k==TC.theme?' on':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></details>`}
-   h+=`<p class="hint">„Passend“ wählt Aufgaben nahe deiner Taktik-Wertung. Gelöst ohne Tipp hebt die Wertung, mit Tipp oder Fehlversuch zählt es nicht als gelöst.</p>`}}
+   h+=`<p class="hint">„Passend“ wählt Aufgaben nahe deiner Taktik-Wertung. Gelöst ohne Tipp hebt die Wertung. Mit Tipp, Fehlversuch oder angesehener Lösung sinkt sie etwas. Überspringen wird nicht gewertet.</p>`}}
  $('tacbody').innerHTML=h;
  if($('tload'))$('tload').onclick=async()=>{try{await api('/api/tactics/load',{method:'POST'})}catch(e){stErr(e)}tacStatus()};
  if($('tth'))$('tth').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{TC.theme=b.dataset.t;ls.set('ot-tth',TC.theme);$('tth').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));$('tthcur').textContent=b.textContent;b.closest('details').open=false;tacNext()});
@@ -62,7 +62,7 @@ async function tacNext(){
 function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
  if(TC.p?.own)return T('own.find',{c})
- if(coOnL()&&!TC.mt)return T('lesson.'+coach().id)
+ if(coOnL()&&!TC.mt)return T(coach().id==='fridolin'&&TC.g.in_check()?'lesson.fridolin.check':'lesson.'+coach().id)
  return (TC.g.turn()==='w'?'Weiß':'Schwarz')+' am Zug – finde den besten Zug.'
 }
 // Den Lösungszug nur auf einer Kopie prüfen. Die Aufgabe bleibt unverändert.
@@ -76,9 +76,9 @@ function tacClue(want){
  if(id==='theo')return T(copy.in_check()?'lesson.check':move.captured?'lesson.take':'lesson.quiet')
  if(id==='fridolin'){
   const alternatives=TC.g.moves({verbose:true}).filter(m=>m.from===move.from)
-  return T('lesson.options',{n:alternatives.length})
+  return T(alternatives.length===1?'lesson.options1':'lesson.options',{n:alternatives.length})
  }
- if(id==='irina')return T('lesson.answers',{n:copy.moves().length})
+ if(id==='irina'){const n=copy.moves().length;return T(n===0?'lesson.answers0':n===1?'lesson.answers1':'lesson.answers',{n})}
  return ''
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
@@ -125,9 +125,9 @@ async function tacDone(ok,from){
  tacRecord(ok,from)
  TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{noText:1,text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
- if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{text:ok?(TC.help||TC.hinted?L2('Gelöst – mit Hilfe.','Solved – with help.'):L2('Gelöst! Stark.','Solved! Strong.')):L2('Schau dir die Lösung an.','Have a look at the solution.')});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{noText:1,text:ok?(TC.help||TC.hinted?L2('Gelöst – mit Hilfe.','Solved – with help.'):L2('Gelöst! Stark.','Solved! Strong.')):L2('Schau dir die Lösung an.','Have a look at the solution.')});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){
  if(TC.state!=='try'||TC.busy)return
  const want=TC.sol[TC.step]

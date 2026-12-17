@@ -93,6 +93,15 @@ async function capture(browser,width,height,theme){
     {const rgb=c=>{const m=c.match(/[\d.]+/g)||[0,0,0,0];return m.map(Number)},lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)},
       bgOf=el=>{for(let e=el;e;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0.9)return c}return rgb(getComputedStyle(document.body).backgroundColor)}
      for(const el of document.querySelectorAll('.obst.me')){if(!visible(el))continue;const a=lum(rgb(getComputedStyle(el).color)),b=lum(bgOf(el)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<4.5)problems.push('Zughinweis zu kontrastarm '+r.toFixed(2))}}
+    for(const bub of document.querySelectorAll('.cofbub')){if(!visible(bub))continue;const r=bub.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top&&/Gelöst|Auf Anhieb|Stark|Gefunden/.test(bub.textContent))problems.push('Lob verdeckt die Lösung')}}
+    if(document.body.classList.contains('brett1')||document.body.classList.contains('brett2')){
+     const bx=document.querySelector('.bwrap .bbox').getBoundingClientRect(),k=bx.width
+     if(k<383||k>641)problems.push('Brettkante außerhalb 384–640: '+Math.round(k))
+     if(innerWidth<700)problems.push('Brett-Layout unter 700 px aktiv')
+     if(document.body.classList.contains('brett2')){const pr=document.querySelector('#preprow');if(pr&&visible(pr)&&pr.getBoundingClientRect().bottom>innerHeight+1)problems.push('Aktionen rechts nicht im ersten Ausschnitt')
+      if(document.querySelector('#bside .ocard')===null)problems.push('Aufgabe nicht im Seitenbereich')}
+     if(bx.bottom>innerHeight+1&&window.scrollY===0)problems.push('Brett nicht vollständig im ersten Ausschnitt')
+    }else if(innerWidth<700&&document.querySelector('#bside'))problems.push('Seitenbereich unter 700 px')
     if(visible(document.querySelector('#glempty'))&&!visible(document.querySelector('#pvlead')))problems.push('Leere Partienliste ohne Einstieg')
     if(document.body.classList.contains('spsel')){
      if(visible(document.querySelector('#board'))||visible(document.querySelector('#playrow'))||visible(document.querySelector('#spcrumb')))problems.push('Brett in der Spielauswahl')
@@ -253,8 +262,14 @@ async function capture(browser,width,height,theme){
   }
   if(tab==='spielpartie'){
    try{
+    await page.locator('#board').focus()
+    await page.keyboard.press('Enter');await page.keyboard.press('ArrowUp');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter')
+    await page.waitForTimeout(150)
+    const mv=await page.evaluate(()=>game&&game.history()[0])
+    if(mv!=='e4'&&mv!=='e5')failures.push([file,'Brett per Tastatur: kein Zug ('+mv+')'])
+    if(!(await page.evaluate(()=>{const c=document.querySelector('#board .cgkbc');return c&&c.getClientRects().length>0})))failures.push([file,'Brett per Tastatur: kein sichtbarer Cursor'])
     await page.locator('#spback').click()
-    await page.locator('#scur [data-sp=quick]').waitFor()
+    await page.locator('#scur [data-sp=resume]').waitFor()
     if(await page.evaluate(()=>document.activeElement?.id)!=='sph')failures.push([file,'Fokus nicht auf der Spielauswahl'])
     if(await page.evaluate(()=>!!document.querySelector('#board').getClientRects().length))failures.push([file,'Brett nach Rückweg sichtbar'])
    }catch(e){failures.push([file,e.message])}
@@ -277,7 +292,7 @@ async function capture(browser,width,height,theme){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
-  for(const [w,h] of [[390,844],[768,1024],[1280,900]])
+  for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
  }finally{
   if(browser)await browser.close()

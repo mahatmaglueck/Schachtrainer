@@ -137,6 +137,18 @@ function tdCue(id,item){
 function tdRows(items,offset=0,current=null){
  return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
+/* Restdauer der offenen Aufgaben: angefangene Taktik anteilig, unbekannte Dauer → keine Schätzung. */
+function tdMinsLeft(open){if(!open.length)return null;let s=0;
+ for(const t of open){if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')s+=t.min*Math.max(0,1-Math.min(t.solved,t.target)/t.target);else s+=t.min}
+ return Math.ceil(s-1e-9)||null}
+/* Planübersicht öffnen und den Start fokussieren – kein automatischer Übungsstart. Auch vom Profil aus genutzt. */
+function tdGoPlan(){
+ goTab('train')
+ if(view!=='training')return
+ const el=$('today'),start=$('trainingStart')||el.querySelector('.trHead h2')
+ start?.focus({preventScroll:true})
+ if(fxLevel()==='voll')el.querySelector('.trPlan')?.classList.add('trArrival')
+}
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
  JourneyAtlas.unmount();
@@ -160,23 +172,17 @@ function tdRender(){
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&tdMinsLeft(open)?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:tdMinsLeft(open)}))}</span>`:''}</div>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
-<small>${esc(stT(['Deine Reise','Your journey']))} · ${esc(HJT('chapter'))} ${chI}</small>
+<small>${esc(stT(['Deine Reise','Your journey']))}${a?' · '+esc(HJT('chapter'))+' '+chI:''}</small>
 <b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
 `;
  stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
- $('tdgo').onclick=()=>{
-  goTab('train')
-  if(view!=='training')return
-  const start=$('trainingStart')||el.querySelector('.trHead h2')
-  start?.focus({preventScroll:true})
-  if(fxLevel()==='voll')el.querySelector('.trPlan')?.classList.add('trArrival')
- }
+ $('tdgo').onclick=tdGoPlan
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){

@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.59.0 – 2026-12-17
+- Tablet und Computer: Das Brett nutzt den Platz besser. Ab 960 px steht es links (bis 640 px groß), rechts stehen Zugrecht, Aufgabe, Trainerhinweis, Aktionen und Wertung, darunter die Einstellungen. Zwischen 700 und 959 px eine Spalte mit einem Brett, das in die Bildschirmhöhe passt. Auf dem Handy bleibt alles wie bisher.
+- Gilt für Partie, Taktik, Eröffnungen und Minispiele. Die Kopfzeile bleibt in allen Ansichten an derselben Stelle.
+
+## 1.58.0 – 2026-12-17
+- Heute: Neben „Tagesplan ansehen“ steht, wie lange der restliche Plan etwa dauert. Angefangene Taktik zählt nur noch mit dem offenen Teil. Nach der Reise steht keine erfundene Kapitelnummer mehr.
+- Profil · Deine Entwicklung: Jede Kurve nennt ihre Datenbasis und den Zeitraum (z. B. „5 Partien · 3.–17. Dez.“, „5 Partien in 3 Wochen“, „4 Wertungstage“).
+- Neu „Aus deinen Partien“: Ab drei analysierten Partien der letzten 28 Tage steht eine Beobachtung wie „In 2 von 5 analysierten Partien hast du eine Mattchance verpasst.“ Vorher nur der Zähler „· 2/3“. Passt das Thema zum heutigen Plan, führt „Tagesplan ansehen“ dorthin. Der Profilbesuch verändert den Plan nie.
+
+## 1.57.0 – 2026-12-17
+- Alle Bretter lassen sich ohne Maus bedienen: Mit Tab aufs Brett, Pfeiltasten bewegen einen sichtbaren Rahmen (auch bei gedrehtem Brett richtig herum), Eingabe oder Leertaste wählt eine Figur und zieht, Escape hebt die Auswahl auf. Rochade und Umwandlung laufen wie beim Tippen.
+- Screenreader lesen Feld, Figur, Auswahl und Zugrecht vor.
+
+## 1.56.0 – 2026-12-17
+- Fortschritt mit klaren Namen: Der Tagesplan zählt „Aufgaben“, das Tagesziel „Übungen“.
+- Taktik: Nach einer Aufgabe mit Tipp oder Fehlversuch steht, wie sich die Wertung ändert. Die Erklärung unter „Passend“ nennt alle Fälle, auch dass Überspringen nicht zählt.
+- Trainieren: Unter dem Tagesplan führt „Direkt zum freien Training“ am Kalender vorbei.
+- Kalender: Tippen wählt einen Tag, Details öffnet das Datum darunter. Neue große Tasten für den vorherigen und nächsten Tag.
+- Gelöste Aufgaben: Das Lob erscheint nicht mehr als Sprechblase über der Stellung, sondern unter dem Brett.
+- Minispiele: Der Titel ist nur noch der Name des Spiels, der Gegner mit Spielstärke steht in seiner Sprechblase.
+- Prolog: Beim Eintragen eines Spielkontos siehst du, ob es gespeichert wurde.
+- Spielen: Die Rivalenzeile heißt „Revanche mit Lotte“ und nennt die aktuelle Stärke.
+- Trainerfragen passen zur Stellung: Gustav fragt, was sich nach dem Zug verändert, Fridolin fragt nur bei Schach nach dem Ausweg. Für einen oder keinen Zug gibt es eigene Sätze.
+
 ## 1.55.0 – 2026-12-17
 - Taktik: Eine offene Aufgabe kannst du jetzt mit „Überspringen“ weglegen, ohne dass es deine Wertung, Serie oder dein Tagesziel berührt. „Nächste Aufgabe“ wird erst nach dem Lösen zur Hauptaktion.
 - Brett: Wechselst du aus der Taktik (z. B. nach einer Aufgabe mit Schwarz) in eine Eröffnung, steht wieder deine eigene Seite unten. Eine selbst gewählte Drehung bleibt innerhalb der Übung erhalten.

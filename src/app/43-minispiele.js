@@ -240,14 +240,14 @@ function mgDie(p){const n=MG_DICE.indexOf(p)+1,PIPS={1:[4],2:[0,8],3:[0,4,8],4:[
 /* Karte unter dem Brett: Gegner spricht, Trainer erklärt – wie bei den normalen Partien */
 function mgCardMain(){
  const S=MGS,d=MG[S.id],c=mgChar();if(!d)return;
- $('otitle').textContent=`${stT(['{t} gegen {n}','{t} vs {n}']).replace('{t}',mgT(d.t)).replace('{n}',c.n)} (≈ ${c.elo})`;
+ $('otitle').textContent=mgT(d.t);
  $('oprogtx').textContent='';try{$('otrack').innerHTML=''}catch(e){}
  const my=mgMyTurn();
  const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`
-  :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">● '+esc(stT(['Du bist am Zug','Your move']))+'</span>';
+  :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">'+esc(stT(['Du bist am Zug','Your move']))+'</span>';
  $('onum').textContent='';$('olabel').textContent=stT(['Du spielst Weiß','You play White']);
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
- const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
+ const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)} <span class="elo">≈ ${c.elo}</span></b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
  extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):stT(['Neu starten','Restart']),stT(['Beenden','Quit']),S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false;$('prepb').disabled=false}

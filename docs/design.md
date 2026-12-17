@@ -59,6 +59,36 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Zustandstexte wie „Du bist am Zug“ in `--ink` mit farbiger Markierung, mindestens 4,5 zu 1 in beiden Schemata.
 - `hjModal` verknüpft den Titel (`aria-labelledby`), setzt den Fokus auf „Schließen“, hält Tab im Dialog, sperrt den Hintergrund mit `inert`, schließt mit Escape ohne zu bestätigen und gibt den Fokus an den Auslöser zurück. Aufrufer setzen den Fokus höchstens auf eine neutrale Aktion.
 
+### Rückmeldungen und Fortschritt
+
+- Zähler nennen, was sie zählen: Tagesplan „Aufgaben“, Tagesziel „Übungen“. Wertungsänderungen nur aus bestätigten Serverantworten zeigen.
+- Lob nach dem Lösen steht unter dem Brett, nie als Sprechblase über der Stellung (`coFly(...,{noText:1})`).
+- Kalenderfelder wählen nur. Details öffnet das beschriftete Datum, große Tasten wechseln den Tag.
+- Trainerfragen dürfen keinen falschen Schachinhalt behaupten: Einzahl und Null haben eigene Sätze, Fragen zu Schach nur bei Schach.
+
+### Verbindliche Regeln am Brett (Layout)
+
+- Unter 700 px unverändert. 700–959 px eine Spalte (`body.brett1`), ab 960 px zwei Spalten (`body.brett2`), sofern Brett ≥ 384 und rechts ≥ 344 passen. Die Kopfzeile `.top` bleibt in allen Modi gleich.
+- Zwei Spalten: links Brett und Zugnavigation, rechts `#bside` mit `#ocard`, Aktionen, Spielzeilen und Rückmeldungen, darunter `#info`. `91-brettlayout.js` verschiebt dieselben Knoten (keine Kopien) und stellt die Reihenfolge unter 960 px wieder her.
+- Brettkante `--bk` = 8 × floor(min(640, W, H − Y − U − 24) / 8), mindestens 384. Gemessen nur bei Ansichts-, Modus-, Größen- oder Zoomwechsel, nie beim Zug, Uhrtick oder Tipp. Danach `redrawAll` für Berührung und Ziehen.
+- Die Analyse (`#zen`) nutzt weiter ihren eigenen Aufbau.
+
+### Brett per Tastatur
+
+- Jedes Brett aus `cgRender` hat einen Tabstopp (`cgKbd`). Pfeile bewegen den Cursor `.cgkbc` passend zur Drehung, Eingabe/Leertaste wirken wie ein Tipp, Escape hebt die Auswahl auf. Eine Live-Region liest Feld, Figur, Auswahl und Zugrecht vor. Tastenereignisse am Brett gehen nicht an die Zugnavigation weiter.
+
+### Verbindliche Regeln für Heute
+
+- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben „Tagesplan ansehen“, sonst „Trainieren“. Sie öffnet die Planübersicht (`tdGoPlan`) und fokussiert `#trainingStart`, ohne eine Übung zu starten.
+- Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
+- `#tdreise` ist genau ein neutraler Knopf über die ganze Vorschau. Nach dem Finale keine Kapitelnummer.
+
+### Verbindliche Regeln für Deine Entwicklung
+
+- Kurven ab zwei Punkten. Jede Reihe nennt Datenbasis und Zeitraum (`dev.games`, `dev.weeks`, `dev.days`, `tvRange`).
+- „Aus deinen Partien“ nutzt dieselbe Stichprobe wie der Tagesplan (`ST_LEARNING.gameSample`, `tacticFocus`). Unter drei Partien nur `dev.minimum`. Aussage nur mit `motif` aus `tacticFocus`, n betroffene von m berücksichtigten Partien.
+- Planverweis nur, wenn der heutige Plan (`ot-today`, nur gelesen) eine offene Taktikaufgabe mit gleichem Thema, Motiv, Zahlen und Stichprobe (`ids`, `from`, `to`) hat. Widersprüchliche Zahlen blenden die Beobachtung aus. Der Profilbesuch erzeugt oder ändert den Plan nie.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.

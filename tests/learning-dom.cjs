@@ -88,6 +88,9 @@ function checkHome(w,lang){
  assert.equal(q('#free-endspiel').dataset.stg,'4')
  assert.ok(q('#grid.hide'))
  q('.trainingScroll [aria-current]').click()
+ assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
+ assert.ok(q('.trainingScroll [aria-current]').classList.contains('trChosen'))
+ q('.trSelected').click()
  assert.ok(q('#trainingDetail [data-x]'))
  q('#trainingDetail [data-x]').click()
  assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
@@ -262,6 +265,97 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+async function checkBoardKeyboard(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
+ q('#scur [data-sp=quick]').click()
+ await new Promise(r=>setTimeout(r,20))
+ const b=q('#board')
+ assert.ok(b.__cg,"Brett ohne Chessground")
+ assert.equal(b.tabIndex,0)
+ assert.ok(b.getAttribute('aria-label'))
+ const key=k=>b.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}))
+ b.focus();b.dispatchEvent(new w.FocusEvent('focus'))
+ assert.equal(b.__kbSq,'e2')
+ assert.match(b.querySelector('.cgkbl').textContent,/e2, Bauer \(weiß\)/)
+ // Auswahl und Escape
+ key('Enter');await new Promise(r=>setTimeout(r,10))
+ assert.equal(run('sel'),'e2')
+ key('Escape');await new Promise(r=>setTimeout(r,10))
+ assert.ok(!run('sel'))
+ // Zug e2–e4 nur mit der Tastatur
+ key('Enter');await new Promise(r=>setTimeout(r,10))
+ key('ArrowUp');key('ArrowUp')
+ assert.equal(b.__kbSq,'e4')
+ key('Enter');await new Promise(r=>setTimeout(r,30))
+ assert.equal(run("game.history()[0]"),'e4')
+ // Gedrehtes Brett: Pfeil nach oben geht Richtung Reihe 1
+ b.__cgFlip=true;b.__kbSq='e4';key('ArrowUp');assert.equal(b.__kbSq,'e3');b.__cgFlip=false
+ run("reqId++;ls.set('ot-spsave','');setView('coach')")
+}
+async function checkTodayEntries(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ // Restdauer: 4 + 6 = 10, nach erster Aufgabe 6, halbe zweite Aufgabe 3, unbekannte Dauer → keine Schätzung
+ assert.equal(run("tdMinsLeft([{min:4},{min:6}])"),10)
+ assert.equal(run("tdMinsLeft([{min:6}])"),6)
+ assert.equal(run("tdMinsLeft([{min:6,target:4,solved:2}])"),3)
+ assert.equal(run("tdMinsLeft([{min:4},{}])"),null)
+ assert.equal(run("tdMinsLeft([])"),null)
+ run("goTab('heute')")
+ const open=run("tdPlan().tasks.filter(t=>!t.done).length")
+ if(open){assert.equal(q('#tddur').textContent,run("T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(t=>!t.done))})"))}else assert.equal(q('#tddur'),null)
+ // Nur der Knopf öffnet den Plan, Hintergrund und Gruß lösen nichts aus
+ q('.tdhero').click();q('.tdhead').click()
+ assert.equal(run('view'),'heute')
+ // Reisevorschau: genau ein Knopf, kein verschachtelter Link
+ assert.equal(q('#tdreise').tagName,'BUTTON')
+ assert.equal(q('#tdreise').querySelectorAll('a,button').length,0)
+ assert.equal(w.document.querySelectorAll('#today .btn.pri').length,1)
+}
+async function checkDevObservation(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const ev0=run("ls.get('ot-training-events','')"),today0=run("ls.get('ot-today','')"),rst0=run('HJ.s.rst||0')
+ run("ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0")
+ run(`window.__g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})`)
+ const show=games=>{run(`TV.data={games:${games},tac:null};tvRender()`);const f=q('#tvDevelopment .tvFrom');return f?f.textContent.replace(/\s+/g,' ').trim():''}
+ // 0, 1, 2 Partien: nur der Zähler
+ assert.match(show('[]'),/· 0\/3$/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1})]'),/· 2\/3$/)
+ assert.equal(q('#tvDevelopment .tvFrom h3'),null)
+ // Zwei Fehler in derselben Partie: keine Aussage
+ assert.equal(show('[__g(1,1,{mate:2}),__g(2,2,{}),__g(3,3,{})]'),'')
+ // Zwei Treffer in zwei von drei Partien
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/In 2 von 3 analysierten Partien hast du eine Mattchance verpasst\./)
+ // Sechs gültige Partien: nur die jüngsten fünf; Duplikat zählt einmal
+ assert.match(show('[__g(1,1,{mate:1}),__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{}),__g(4,4,{}),__g(5,5,{}),__g(6,6,{mate:1})]'),/In 2 von 5 /)
+ // Genau 28 Tage zählt, ältere, fehlerhafte und vor dem Reset nicht
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,27.999,{mate:1}),__g(3,3,{})]'),/In 2 von 3 /)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
+ assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/· 2\/3$/)
+ run('HJ.s.rst=Date.now()-2.5*864e5')
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
+ run('HJ.s.rst=0')
+ // Planverweis nur bei belegter Übereinstimmung, Profilbesuch ändert ot-today nicht
+ const G='[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'
+ run("ls.set('ot-today','')");show(G)
+ assert.equal(q('#devPlan'),null)
+ assert.equal(run("ls.get('ot-today','')"),'')
+ run(`window.__r=ST_LEARNING.tacticFocus([],Date.now(),${G},tvPuzzleRating(),0)`)
+ const plan=JSON.stringify({v:2,d:run('hjToday()'),coach:run('tdMentor().id'),tasks:[{id:'tac',action:'tac',theme:run('__r.theme'),practice:run('__r'),target:5,solved:0}],base:{games:0},seq:0,started:Date.now()})
+ run(`ls.set('ot-today',${JSON.stringify(plan)})`);show(G)
+ assert.ok(q('#devPlan'))
+ assert.equal(run("ls.get('ot-today','')"),plan)
+ q('#devPlan').click();assert.equal(run('view'),'training');run("goTab('coach')")
+ // Widersprüchliche Zahlen im offenen Plan: Beobachtung ausblenden
+ const bad=JSON.parse(plan);bad.tasks[0].practice.hits=3
+ run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(bad))})`)
+ assert.equal(show(G),'')
+ // Alter Plan ohne Stichprobennachweis: Beobachtung ja, Link nein
+ const old=JSON.parse(plan);delete old.tasks[0].practice.ids
+ run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(old))})`)
+ assert.match(show(G),/In 2 von 3 /);assert.equal(q('#devPlan'),null)
+ run(`ls.set('ot-training-events',${JSON.stringify(ev0)});ls.set('ot-today',${JSON.stringify(today0)});HJ.s.rst=${rst0};TV.data=null;setView('coach')`)
+}
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  // 01: Überspringen einer offenen Standardaufgabe meldet nichts an den Server
@@ -288,6 +382,48 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  assert.ok(q('#tacrate').classList.contains('hide'))
  run("$('tacrate').classList.remove('hide');extEnter('match')")
  assert.ok(q('#tacrate').classList.contains('hide'))
+ // 18: Trainerfragen passen zur Stellung, Einzahl und Null sprachlich korrekt
+ run("window.__co=[CO.id,CO.on];CO.on=true;TC.mt=null;TC.p={id:'x'}")
+ run("CO.id='irina';TC.g=new Chess('6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1')")
+ assert.equal(run("tacClue('a1a8')"),run("T('lesson.answers0')"))
+ run("TC.g=new Chess('7k/8/6K1/8/8/8/8/R7 w - - 0 1')")
+ assert.equal(run("tacClue('a1a7')"),run("T('lesson.answers1')"))
+ run("CO.id='fridolin';TC.g=new Chess('4k3/8/8/8/8/8/8/4K2r w - - 0 1')")
+ assert.equal(run('tacPrompt()'),run("T('lesson.fridolin.check')"))
+ run("TC.g=new Chess('4k3/8/8/8/8/8/8/R3K3 w - - 0 1')")
+ assert.equal(run('tacPrompt()'),run("T('lesson.fridolin')"))
+ run("TC.g=new Chess('4k3/8/8/8/1p6/8/1P6/4K3 w - - 0 1')")
+ assert.equal(run("tacClue('b2b3')"),run("T('lesson.options1',{n:1})"))
+ run("CO.id=__co[0];CO.on=__co[1];TC.p=null")
+ // 07: Fortschritt sagt, was gezählt wird
+ assert.match(run("T('train.progress',{n:1,m:3})"),/Aufgaben/)
+ assert.match(run("HJT('goalx',{n:2,g:3})"),/Übungen/)
+ // 10: Sprunglink zum freien Training führt Fokus zur Überschrift
+ run("goTab('train')")
+ if(q('#trJumpFree')){q('#trJumpFree').click();assert.equal(w.document.activeElement.id,'trainingFreeH')}
+ // 11: Tippen auf den Kalender wählt nur, Details über das Datum; große Vor-/Zurück-Tasten
+ run("goTab('train')")
+ if(q('.trainingScroll [data-day]')){
+  const cells=[...w.document.querySelectorAll('.trainingScroll [data-day]')],c=cells[cells.length-3]
+  c.click()
+  assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
+  assert.ok(c.classList.contains('trChosen'))
+  q('[data-dd="1"]').click()
+  assert.ok(cells[cells.length-2].classList.contains('trChosen'))
+  q('.trSelected').click()
+  assert.ok(q('#trainingDetail')&&!q('#trainingDetail').classList.contains('hide'))
+  q('#trainingDetail [data-x]').click()
+ }
+ // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
+ if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernkloppe');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
+ // 14: Spielkonto im Prolog – sichtbare Rückmeldung bei Erfolg und Fehler
+ const acc=w.document.createElement('div');acc.innerHTML='<input id="hjpli" value="tester"><input id="hjpcc" value="">';w.document.body.appendChild(acc)
+ run("window.__api1=api;window.__srv1=window.__SERVER;window.__SERVER=true;api=async()=>({})")
+ run('hjProAcc()');await new Promise(r=>setTimeout(r,10))
+ assert.match(q('#hjtoast').textContent,/Konto gespeichert/)
+ run("api=async()=>{throw new Error('timeout')}");run('hjProAcc()');await new Promise(r=>setTimeout(r,10))
+ assert.match(q('#hjtoast').textContent,/Konto nicht gespeichert/)
+ run("api=__api1;window.__SERVER=__srv1");acc.remove()
  // 06: gemeinsamer Dialog
  const b=w.document.createElement('button');b.id='mopen';w.document.body.appendChild(b);b.focus()
  run("hjModal('tmod','Titel','<p>x</p><button id=\"tdel\">Löschen</button>')")
@@ -318,7 +454,7 @@ async function checkPlaySide(w){
   const row=q(`#spside [data-sprv="${id}"]`)
   assert.ok(row)
   const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
-  assert.match(row.textContent.replace(/\D+/g,' '),new RegExp(`${elo} 200 ${elo+200}`))
+  assert.match(row.textContent,/Revanche mit/);assert.ok(row.textContent.includes((elo+200).toLocaleString('de')+' Elo · 200 stärker als sonst'))
   // Auswahl allein ändert die Stärke nicht
   row.click()
   assert.ok(run('SPV.d&&SPV.d.rv')&&run('RV.active')===null&&q('#spside')===null)
@@ -985,7 +1121,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

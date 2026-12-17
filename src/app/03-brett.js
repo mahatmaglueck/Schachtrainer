@@ -43,19 +43,41 @@ function cgInfo0(fen){const d=new Map();let check=false;try{const g=new Chess(fe
 function cgRun(el,k,drop){el.__cgQ=(el.__cgQ||0)+1;setTimeout(()=>{el.__cgQ--;const f=el.__cgTap,f0=el.__cgFen;if(f)try{f(k)}catch(e){stErr(e,'Brett')}
  if(drop&&el.__cgFen===f0){el.__cgQ++;setTimeout(()=>{el.__cgQ--;cgSync(el)},450)}else cgSync(el)},0)}
 function cgSync(el){const cg=el.__cg;if(!cg||!el.__cgCfg)return;if(cg.state.draggable.current){el.__cgPend=1;return}if(el.__cgPend||cg.getFen()!==el.__cgFen){el.__cgPend=0;cg.set(el.__cgCfg)}}
+/* Tastaturweg für jedes Brett: ein Tabstopp, Pfeile bewegen den Cursor (passend zur Drehung),
+   Eingabe/Leertaste wirken wie ein Tipp aufs Feld (wählen, ziehen, Rochade, Umwandlung über den vorhandenen Dialog),
+   Escape hebt die Auswahl auf. Feld, Figur und Zugrecht werden vorgelesen. */
+function cgPieceTx(p){if(!p)return stT(['leer','empty']);const c=p.color=='white'?stT(['weiß','white']):stT(['schwarz','black']);
+ const n={king:['König','King'],queen:['Dame','Queen'],rook:['Turm','Rook'],bishop:['Läufer','Bishop'],knight:['Springer','Knight'],pawn:['Bauer','Pawn']}[p.role];return stT(n)+' ('+c+')'}
+function cgSayKbd(el){const k=el.__kbSq,cg=el.__cg;if(!k||!cg)return;const live=el.querySelector(':scope>.cgkbl');if(!live)return;
+ const cfg=el.__cgCfg||{},sel=cfg.selected,to=cfg.turnColor=='black'?stT(['Schwarz am Zug','Black to move']):stT(['Weiß am Zug','White to move']);
+ live.textContent=`${k}, ${cgPieceTx(cg.state.pieces.get(k))}${sel?' · '+stT(['gewählt: {s}','selected: {s}']).replace('{s}',sel):''} · ${to}`}
+function cgKbdDraw(el){let c=el.querySelector(':scope>.cgkbc');const k=el.__kbSq;if(!k||!el.__kbOn){if(c)c.remove();return}
+ if(!c){c=document.createElement('div');c.className='cgkbc';c.setAttribute('aria-hidden','true');el.appendChild(c)}
+ const f=k.charCodeAt(0)-97,r=+k[1]-1,fl=el.__cgFlip,x=fl?7-f:f,y=fl?r:7-r;c.style.setProperty('--kx',x);c.style.setProperty('--ky',y)}
+function cgKbd(el){if(el.__kbInit)return;el.__kbInit=1;
+ el.tabIndex=0;el.setAttribute('role','application');el.setAttribute('aria-roledescription',stT(['Schachbrett','Chessboard']));
+ el.setAttribute('aria-label',stT(['Schachbrett. Pfeiltasten bewegen, Eingabe wählt und zieht, Escape hebt die Auswahl auf.','Chessboard. Arrow keys move, Enter selects and moves, Escape clears the selection.']));
+ const live=document.createElement('div');live.className='cgkbl vh';live.setAttribute('aria-live','polite');el.appendChild(live);
+ el.addEventListener('focus',()=>{el.__kbOn=1;if(!el.__kbSq){const cfg=el.__cgCfg||{};el.__kbSq=cfg.selected||(cfg.lastMove&&cfg.lastMove[1])||(el.__cgFlip?'e7':'e2')}cgKbdDraw(el);cgSayKbd(el)});
+ el.addEventListener('blur',()=>{el.__kbOn=0;cgKbdDraw(el)});
+ el.addEventListener('keydown',e=>{if(e.target!==el)return;const k=el.__kbSq||'e2',fl=el.__cgFlip;
+  const d={ArrowUp:[0,1],ArrowDown:[0,-1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+  if(d){e.preventDefault();e.stopPropagation();const s=fl?-1:1,f=Math.max(0,Math.min(7,k.charCodeAt(0)-97+d[0]*s)),r=Math.max(1,Math.min(8,+k[1]+d[1]*s));el.__kbSq=String.fromCharCode(97+f)+r;cgKbdDraw(el);cgSayKbd(el);return}
+  if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();const f=el.__cgTap;if(f)try{f(k)}catch(x){stErr(x,'Brett')}setTimeout(()=>{cgKbdDraw(el);cgSayKbd(el)},0);return}
+  if(e.key=='Escape'){const sel=(el.__cgCfg||{}).selected;if(sel&&el.__cgTap){e.preventDefault();e.stopPropagation();try{el.__cgTap(sel)}catch(x){stErr(x,'Brett')}setTimeout(()=>{cgKbdDraw(el);cgSayKbd(el)},0)}}})}
 function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  let cg=el.__cg;
  if(!cg||!el.contains(cg.__w)){el.innerHTML='';el.classList.add('cgb');const w=document.createElement('div');w.className='cg-wrap';el.appendChild(w);
   cg=el.__cg=Chessground(w,{coordinates:true,animation:{enabled:!REDUCED,duration:200},highlight:{lastMove:true,check:true},draggable:{enabled:true,showGhost:true,distance:4},premovable:{enabled:false},drawable:{enabled:false,visible:false},addPieceZIndex:false,
    movable:{free:false,showDests:true,events:{after:(a,b)=>{if(el.__cgLast!==b)cgRun(el,b,true)}}},events:{select:k=>{el.__cgLast=k;cgRun(el,k)}}});
-  cg.__w=w;const clr=()=>{try{cg.state.dom.bounds.clear()}catch(e){stErr(e)}};['touchstart','mousedown','pointerdown'].forEach(t=>el.addEventListener(t,clr,{capture:true,passive:true}));
+  cg.__w=w;try{cgKbd(el)}catch(e){stErr(e,'Brett-Tastatur')}const clr=()=>{try{cg.state.dom.bounds.clear()}catch(e){stErr(e)}};['touchstart','mousedown','pointerdown'].forEach(t=>el.addEventListener(t,clr,{capture:true,passive:true}));
   const fl=()=>setTimeout(()=>{if(el.__cgPend&&!el.__cgQ)cgSync(el)},60);['pointerup','touchend','mouseup'].forEach(t=>document.addEventListener(t,fl,true))}
  const full=cgFull(o.fen,o.turn),place=full.split(' ')[0],I=cgInfo(full),turn=full.split(' ')[1]=='b'?'black':'white',prev=el.__cgFen;
  const hl=new Map();Object.entries(o.marks||{}).forEach(([k,v])=>{if(v)hl.set(k,v)});
  const last=o.last?(typeof o.last=='string'?[o.last.slice(0,2),o.last.slice(2,4)]:[o.last.from||o.last[0],o.last.to||o.last[1]]):undefined;
  const can=!!o.onTap&&o.move!==false;
  el.__cgCfg={fen:place,orientation:o.flip?'black':'white',turnColor:turn,check:I.check,lastMove:last,selected:o.sel||undefined,highlight:{custom:hl},movable:{color:can?turn:undefined,dests:can?(o.dests||I.d):new Map()}};
- el.__cgTap=o.onTap||null;el.__cgB=parse(place);el.__cgFlip=!!o.flip;el.__cgFen=place;el.__cgLast=null;
+ el.__cgTap=o.onTap||null;el.__cgB=parse(place);el.__cgFlip=!!o.flip;el.__cgFen=place;el.__cgLast=null;if(el.__kbOn)try{cgKbdDraw(el)}catch(e){stErr(e)}
  const key=[place,o.flip?1:0,last?last.join(''):'',o.sel||'',[...hl].join(),turn,can?1:0,o.dests?[...o.dests].map(([k,v])=>k+v.join('')).join():''].join('|');
  if(cg.state.draggable.current)el.__cgPend=1;else if(key!==el.__cgKey||el.__cgPend||cg.getFen()!==place){el.__cgPend=0;cg.set(el.__cgCfg)}el.__cgKey=key;
  let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
