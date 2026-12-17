@@ -312,7 +312,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=1b01168e9b',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=d908444cc3',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -1333,6 +1333,7 @@ function renderTac(){
  if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
+ try{cofCancel()}catch(e){stErr(e)}
  if(!window.__SERVER)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own){TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
  TC.focus=null
  if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
@@ -1427,9 +1428,9 @@ async function tacDone(ok,from){
  tacRecord(ok,from)
  TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{noText:1,text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();cofCancel();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
- if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{noText:1,text:ok?(TC.help||TC.hinted?L2('Gelöst – mit Hilfe.','Solved – with help.'):L2('Gelöst! Stark.','Solved! Strong.')):L2('Schau dir die Lösung an.','Have a look at the solution.')});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';cofCancel();if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){
  if(TC.state!=='try'||TC.busy)return
  const want=TC.sol[TC.step]
@@ -3290,7 +3291,7 @@ async function pTap(n){
  },550);
 }
 function pDone(solved){
- P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,noText:1,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
+ P.state=solved?'solved':'failed';P.why=false;try{cofCancel();P.mood=solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt'}catch(e){stErr(e)}
  P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
  log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
  renderPuzzle();claudeComment(P.k);
@@ -3334,11 +3335,14 @@ function renderPuzzle(){
   if(P.state=='try'){
    ic.textContent='?';ic.style.background='var(--art-info)';lb.textContent=`${me} am Zug`;
    const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
+   {const av=$('zcoav');if(av)av.classList.add('hide')}
    renderCommentP(tx,{kurz:P.msg||(isBook(P.k)?`Finde den Theoriezug (${GV.op.line.name}).`:mate?`Finde das Matt in ${mate}.`:'Finde den besten Zug.'),bad:P.bad,besser:'',warum:`In deiner Partie hast du hier ${sanNum(GV.fens[P.k],[GV.san[P.k]])} gespielt – ${LABEL[kind(P.k)]}.`});
    src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
   }else{
    const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
    lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
+   // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
+   {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="coav zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
    const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
    renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
@@ -5735,11 +5739,12 @@ function tdCue(id,item){
  return tdFocus(item)
 }
 function tdRows(items,offset=0,current=null){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
+ return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(t.target>0&&t.solved>0&&t.solved<t.target?stT(['Noch {m} Min.','{m} min left']).replace('{m}',Math.ceil(tdTaskLeft(t)-1e-9)):stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
 /* Restdauer der offenen Aufgaben: angefangene Taktik anteilig, unbekannte Dauer → keine Schätzung. */
-function tdMinsLeft(open){if(!open.length)return null;let s=0;
- for(const t of open){if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')s+=t.min*Math.max(0,1-Math.min(t.solved,t.target)/t.target);else s+=t.min}
+function tdTaskLeft(t){if(!t||t.done)return 0;if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')return t.min*Math.max(0,1-Math.max(0,Math.min(t.solved,t.target))/t.target);return t.min}
+function tdMinsLeft(open){if(!open||!open.length)return null;let s=0;
+ for(const t of open){const x=tdTaskLeft(t);if(x==null)return null;s+=x}
  return Math.ceil(s-1e-9)||null}
 /* Planübersicht öffnen und den Start fokussieren – kein automatischer Übungsstart. Auch vom Profil aus genutzt. */
 function tdGoPlan(){
@@ -5755,7 +5760,7 @@ function tdRender(){
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const focus=tdFocus(first)
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus].filter(Boolean).join(' ')
- const mins=open.reduce((x,t)=>x+(t.min||0),0);
+ const mins=tdMinsLeft(open);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
@@ -5772,7 +5777,7 @@ function tdRender(){
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&tdMinsLeft(open)?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:tdMinsLeft(open)}))}</span>`:''}</div>
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
@@ -7305,7 +7310,7 @@ function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);
  if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--bk',k+'px')}
-function blLayout(){BL.raf=0;
+function blLayout(){BL.raf=0;try{bzLayout()}catch(e){stErr(e,'Analyse-Layout')}
  const on=blActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
  document.body.classList.toggle('brett1',mode==='1');document.body.classList.toggle('brett2',mode==='2');
  if(mode!==BL.mode){blPlace(mode==='2');BL.mode=mode}
@@ -7313,11 +7318,29 @@ function blLayout(){BL.raf=0;
  blMeasure(two);
  try{const b=$('board');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}
  try{syncTopAction()}catch(e){stErr(e)}}
+/* Analysebrett #zboard (Partieanalyse, Fehler-Puzzle) ab 700 px: 700–959 eine Spalte mit Aufgabe über dem Brett,
+   ab 960 Erklärung (.zcard) und Aktionen (.zfoot) rechts neben dem Brett, die Detailstatistik (#gmain) darunter.
+   Nur CSS-Raster (body.zen1/zen2), keine verschobenen Knoten: #zen-Selektoren bleiben gültig. */
+const BZ={mode:''};
+function bzActive(){const z=$('zen');return!!z&&!z.classList.contains('hide')&&z.classList.contains('inline')&&!!z.getClientRects().length}
+function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
+ document.body.classList.toggle('zen1',mode==='1');document.body.classList.toggle('zen2',mode==='2');
+ BZ.mode=mode
+ if(!on){document.body.style.removeProperty('--zk');return}
+ const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=Math.min(1088,window.innerWidth-48);
+ const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
+ // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
+ let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
+ let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);if(k<384)k=Math.min(384,8*Math.floor(W/8));
+ document.body.style.setProperty('--zk',k+'px');try{const b=$('zboard');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}}
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}
 window.addEventListener('resize',blQueue);
 try{window.visualViewport&&window.visualViewport.addEventListener('resize',blQueue)}catch(e){stErr(e)}
 {const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);blQueue();return r}}
 {const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);blQueue();return r}}
 {const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);blQueue();return r}}
+try{new MutationObserver(blQueue).observe($('zen'),{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
+// Neue Aufgabe oder Lösung ändert die Höhe der Karte über dem Brett: in einer Spalte neu messen (kein Uhrtick, kein Zug ohne Textwechsel).
+try{let h0=0;new ResizeObserver(()=>{const c=document.querySelector('#zen .zcard');if(!c||!document.body.classList.contains('zen1'))return;const h=c.offsetHeight;if(Math.abs(h-h0)>4){h0=h;blQueue()}}).observe(document.querySelector('#zen .zcard'))}catch(e){stErr(e)}
 blQueue();
 

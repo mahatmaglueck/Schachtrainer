@@ -56,7 +56,10 @@ async function capture(browser,width,height,theme){
    })
    else if(tab==='analyse')await page.evaluate(require('./review-fixture.cjs'))
    else if(tab==='analyseuebung')await page.locator('#zshow').click()
-   else if(tab==='analyseloesung')await page.evaluate(async()=>{await pTap('d8');await pTap('h4')})
+   else if(tab==='analyseloesung'){await page.evaluate(async()=>{await pTap('d8');await pTap('h4')})
+    for(const ms of [0,250,350,600]){if(ms)await page.waitForTimeout(ms)
+     const hit=await page.evaluate(()=>{const b=document.querySelector('#zboard').getBoundingClientRect();return[...document.querySelectorAll('.cofly .cofav,.cofly .cofbub')].some(f=>{const r=f.getBoundingClientRect();return r.width&&r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top})})
+     if(hit)failures.push([file,'Trainerbild über der Lösung nach '+ms+' ms'])}}
    else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
    else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
@@ -93,7 +96,24 @@ async function capture(browser,width,height,theme){
     {const rgb=c=>{const m=c.match(/[\d.]+/g)||[0,0,0,0];return m.map(Number)},lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)},
       bgOf=el=>{for(let e=el;e;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0.9)return c}return rgb(getComputedStyle(document.body).backgroundColor)}
      for(const el of document.querySelectorAll('.obst.me')){if(!visible(el))continue;const a=lum(rgb(getComputedStyle(el).color)),b=lum(bgOf(el)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<4.5)problems.push('Zughinweis zu kontrastarm '+r.toFixed(2))}}
+    for(const role of document.querySelectorAll('.trScene .trRole')){if(!visible(role))continue
+     const rgb=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number),lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+     const m=role.closest('.trMentor'),bg=getComputedStyle(m,'::before'),br=m.getBoundingClientRect(),rr=role.getBoundingClientRect()
+     const col=(bg.backgroundImage.match(/rgba?\([^)]*\)/)||['rgb(255,255,255)'])[0],a=lum(rgb(getComputedStyle(role).color)),b=lum(rgb(col)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05)
+     if(r<4.5)problems.push('Mentor-Rolle zu kontrastarm '+r.toFixed(2))
+     if(bg.content==='none'||rr.top<br.top+parseFloat(bg.top))problems.push('Mentor-Rolle nicht auf dem dunklen Verlauf')}
+    {const solved=(typeof P!=='undefined'&&P&&P.state==='solved')||(typeof TC!=='undefined'&&TC&&TC.state==='solved')
+     if(solved)for(const f of document.querySelectorAll('.cofly .cofav,.cofly .cofbub')){if(!visible(f))continue;const r=f.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)problems.push('Trainerbild verdeckt die gelöste Stellung')}}}
     for(const bub of document.querySelectorAll('.cofbub')){if(!visible(bub))continue;const r=bub.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top&&/Gelöst|Auf Anhieb|Stark|Gefunden/.test(bub.textContent))problems.push('Lob verdeckt die Lösung')}}
+    if(document.body.classList.contains('zen1')||document.body.classList.contains('zen2')){
+     const bx=document.querySelector('#zen .zbbox').getBoundingClientRect(),k=bx.width
+     if(k<383||k>641)problems.push('Analysebrett außerhalb 384–640: '+Math.round(k))
+     if(window.scrollY===0){if(bx.bottom>innerHeight+1)problems.push('Analysebrett nicht vollständig im ersten Ausschnitt')
+      const card=document.querySelector('.zcard');if(card&&visible(card)&&card.getBoundingClientRect().top>innerHeight)problems.push('Aufgabe der Analyse nicht im ersten Ausschnitt')
+      const bt=[...document.querySelectorAll('.zbtns button')].filter(visible);if(bt.length&&Math.min(...bt.map(b=>b.getBoundingClientRect().bottom))>innerHeight+1)problems.push('Aktionen der Analyse nicht im ersten Ausschnitt')}
+     if(document.body.classList.contains('zen2')){const c=document.querySelector('#zen .zcard');if(!c||c.getBoundingClientRect().left<bx.right)problems.push('Erklärung der Analyse nicht rechts')}
+     if([...document.querySelectorAll('.board')].filter(b=>visible(b)&&b.closest('#zen,.bwrap')).length>1)problems.push('Zwei Bretter sichtbar')
+    }else if(innerWidth<700&&(document.body.classList.contains('zen1')||document.body.classList.contains('zen2')))problems.push('Analyse-Layout unter 700 px')
     if(document.body.classList.contains('brett1')||document.body.classList.contains('brett2')){
      const bx=document.querySelector('.bwrap .bbox').getBoundingClientRect(),k=bx.width
      if(k<383||k>641)problems.push('Brettkante außerhalb 384–640: '+Math.round(k))

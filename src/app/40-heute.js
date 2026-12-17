@@ -135,11 +135,12 @@ function tdCue(id,item){
  return tdFocus(item)
 }
 function tdRows(items,offset=0,current=null){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
+ return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(t.target>0&&t.solved>0&&t.solved<t.target?stT(['Noch {m} Min.','{m} min left']).replace('{m}',Math.ceil(tdTaskLeft(t)-1e-9)):stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
 /* Restdauer der offenen Aufgaben: angefangene Taktik anteilig, unbekannte Dauer → keine Schätzung. */
-function tdMinsLeft(open){if(!open.length)return null;let s=0;
- for(const t of open){if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')s+=t.min*Math.max(0,1-Math.min(t.solved,t.target)/t.target);else s+=t.min}
+function tdTaskLeft(t){if(!t||t.done)return 0;if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')return t.min*Math.max(0,1-Math.max(0,Math.min(t.solved,t.target))/t.target);return t.min}
+function tdMinsLeft(open){if(!open||!open.length)return null;let s=0;
+ for(const t of open){const x=tdTaskLeft(t);if(x==null)return null;s+=x}
  return Math.ceil(s-1e-9)||null}
 /* Planübersicht öffnen und den Start fokussieren – kein automatischer Übungsstart. Auch vom Profil aus genutzt. */
 function tdGoPlan(){
@@ -155,7 +156,7 @@ function tdRender(){
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const focus=tdFocus(first)
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus].filter(Boolean).join(' ')
- const mins=open.reduce((x,t)=>x+(t.min||0),0);
+ const mins=tdMinsLeft(open);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
@@ -172,7 +173,7 @@ function tdRender(){
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&tdMinsLeft(open)?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:tdMinsLeft(open)}))}</span>`:''}</div>
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">

@@ -2819,3 +2819,4 @@ schwarz,black,noir,negro,preto,чёрный,zwart,nero,czarny,黒,黑
 gewählt: {s},selected: {s},sélection : {s},seleccionada: {s},selecionada: {s},выбрано: {s},gekozen: {s},selezionata: {s},wybrano: {s},選択中：{s},已选：{s}
 Weiß am Zug,White to move,Les Blancs jouent,Juegan las blancas,Brancas jogam,Ход белых,Wit aan zet,Muove il Bianco,Ruch białych,白番,白方走棋
 Schwarz am Zug,Black to move,Les Noirs jouent,Juegan las negras,Pretas jogam,Ход чёрных,Zwart aan zet,Muove il Nero,Ruch czarnych,黒番,黑方走棋
+Noch {m} Min.,{m} min left,Encore {m} min,Quedan {m} min,Faltam {m} min,Осталось {m} мин,Nog {m} min,Ancora {m} min,Jeszcze {m} min,残り{m}分,还剩{m}分钟

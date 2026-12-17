@@ -21,7 +21,7 @@ function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);
  if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--bk',k+'px')}
-function blLayout(){BL.raf=0;
+function blLayout(){BL.raf=0;try{bzLayout()}catch(e){stErr(e,'Analyse-Layout')}
  const on=blActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
  document.body.classList.toggle('brett1',mode==='1');document.body.classList.toggle('brett2',mode==='2');
  if(mode!==BL.mode){blPlace(mode==='2');BL.mode=mode}
@@ -29,10 +29,28 @@ function blLayout(){BL.raf=0;
  blMeasure(two);
  try{const b=$('board');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}
  try{syncTopAction()}catch(e){stErr(e)}}
+/* Analysebrett #zboard (Partieanalyse, Fehler-Puzzle) ab 700 px: 700–959 eine Spalte mit Aufgabe über dem Brett,
+   ab 960 Erklärung (.zcard) und Aktionen (.zfoot) rechts neben dem Brett, die Detailstatistik (#gmain) darunter.
+   Nur CSS-Raster (body.zen1/zen2), keine verschobenen Knoten: #zen-Selektoren bleiben gültig. */
+const BZ={mode:''};
+function bzActive(){const z=$('zen');return!!z&&!z.classList.contains('hide')&&z.classList.contains('inline')&&!!z.getClientRects().length}
+function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
+ document.body.classList.toggle('zen1',mode==='1');document.body.classList.toggle('zen2',mode==='2');
+ BZ.mode=mode
+ if(!on){document.body.style.removeProperty('--zk');return}
+ const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=Math.min(1088,window.innerWidth-48);
+ const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
+ // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
+ let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
+ let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);if(k<384)k=Math.min(384,8*Math.floor(W/8));
+ document.body.style.setProperty('--zk',k+'px');try{const b=$('zboard');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}}
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}
 window.addEventListener('resize',blQueue);
 try{window.visualViewport&&window.visualViewport.addEventListener('resize',blQueue)}catch(e){stErr(e)}
 {const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);blQueue();return r}}
 {const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);blQueue();return r}}
 {const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);blQueue();return r}}
+try{new MutationObserver(blQueue).observe($('zen'),{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
+// Neue Aufgabe oder Lösung ändert die Höhe der Karte über dem Brett: in einer Spalte neu messen (kein Uhrtick, kein Zug ohne Textwechsel).
+try{let h0=0;new ResizeObserver(()=>{const c=document.querySelector('#zen .zcard');if(!c||!document.body.classList.contains('zen1'))return;const h=c.offsetHeight;if(Math.abs(h-h0)>4){h0=h;blQueue()}}).observe(document.querySelector('#zen .zcard'))}catch(e){stErr(e)}
 blQueue();

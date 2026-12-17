@@ -372,6 +372,10 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trScene b{color:var(--art-amber71b);letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-xs);font-weight:var(--fw-b)}
 .trScene p{margin:var(--sp-2) 0 0;font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);overflow-wrap:anywhere}
 .trMentor{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-wrap:anywhere}
+/* Name, Rolle und Frage liegen gemeinsam auf einem verlässlichen dunklen Verlauf; die Rolle erbt die helle Szenenschrift. */
+.trScene{isolation:isolate}.trScene .trMentor{position:relative}
+.trScene .trMentor::before{content:'';position:absolute;z-index:-1;left:calc(var(--sp-5) * -1);right:calc(var(--sp-5) * -1);top:calc(var(--sp-6) * -1.5);bottom:calc(var(--sp-5) * -1);background:linear-gradient(0deg,var(--art-grey12) 0,var(--art-grey12) calc(100% - var(--sp-6) * 1.5),transparent 100%);pointer-events:none}
+.trScene .trRole{color:var(--art-amber91b)}
 .trPortrait{flex:0 0 var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--art-amber71b);background-size:cover;background-position:center}
 .trNextLabel{display:block;color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-b);margin-bottom:var(--sp-1)}
 #today .trSteps .tdrow[aria-current=step] .tdic{box-shadow:inset 0 0 0 1px var(--acc)}

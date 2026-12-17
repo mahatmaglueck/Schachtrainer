@@ -315,7 +315,7 @@ async function checkTodayEntries(w){
 async function checkDevObservation(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const ev0=run("ls.get('ot-training-events','')"),today0=run("ls.get('ot-today','')"),rst0=run('HJ.s.rst||0')
- run("ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0")
+ run("ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));ls.set('ot-today','');HJ.s.rst=0")
  run(`window.__g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})`)
  const show=games=>{run(`TV.data={games:${games},tac:null};tvRender()`);const f=q('#tvDevelopment .tvFrom');return f?f.textContent.replace(/\s+/g,' ').trim():''}
  // 0, 1, 2 Partien: nur der Zähler
@@ -355,6 +355,27 @@ async function checkDevObservation(w){
  run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(old))})`)
  assert.match(show(G),/In 2 von 3 /);assert.equal(q('#devPlan'),null)
  run(`ls.set('ot-training-events',${JSON.stringify(ev0)});ls.set('ot-today',${JSON.stringify(today0)});HJ.s.rst=${rst0};TV.data=null;setView('coach')`)
+}
+async function checkSameRemaining(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep=run("ls.get('ot-today','')")
+ const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
+ const both=()=>{run("goTab('heute')");const a=q('#tddur')?q('#tddur').textContent:'';run("goTab('train')");const b=(q('.tdph span')||{}).textContent||'';return[a,b]}
+ const tac=solved=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:''}),end={id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:''}
+ for(const [solved,m] of [[0,10],[3,7],[5,5]]){
+  setPlan([tac(solved),end]);const [a,b]=both(),want=run(`T('today.duration',{m:${m}})`)
+  assert.equal(a,want,'Heute '+solved+'/5');assert.ok(b.endsWith(want),'Plan '+solved+'/5: '+b)
+  assert.equal(JSON.parse(run("ls.get('ot-today','')")).tasks[0].solved,solved)
+ }
+ // Begonnene Aufgabe: Restzeit in der Zeile
+ setPlan([tac(3),end]);run("goTab('heute');goTab('train')")
+ {const t=[...w.document.querySelectorAll('.tdmin')].map(e=>e.textContent);assert.ok(t.includes('Noch 2 Min.'),JSON.stringify(t)+[...w.document.querySelectorAll('.tdrow')].map(e=>e.textContent).join('/'))}
+ // 2 Aufgaben in 3 Minuten, 1 gelöst → 2 (1,5 aufgerundet)
+ assert.equal(run("tdMinsLeft([{min:3,target:2,solved:1}])"),2)
+ // Fehlende Dauer oder alles erledigt: keine Schätzung auf beiden Seiten
+ setPlan([tac(0),Object.assign({},end,{min:0})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
+ setPlan([Object.assign(tac(5),{done:true}),Object.assign({},end,{done:true})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
+ run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)
 }
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -1121,7 +1142,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
