@@ -187,6 +187,25 @@ async function checkArchive(w,wait){
  run(start+"PG.over={why:'time',res:'0-1'};finishTrainerGame()")
  assert.equal(run('game.__archive'),undefined)
 }
+function checkFoolsCalendar(w){
+ const run=code=>w.eval(code),bett="HNAR.find(c=>c.id==='bett')"
+ // Anzeigedauer je Blatt: der Bett-Tag ist vom 21. bis 24.12. offen, andere Blätter weiter 7 Tage
+ assert.equal(run(`narDays(${bett})`),4)
+ assert.equal(run("narDays(HNAR.find(c=>c.id==='socke'))"),7)
+ assert.equal(run(`narStart(${bett},new Date(2026,11,20,12))`),null)
+ assert.ok(run(`!!narStart(${bett},new Date(2026,11,21,8))`))
+ assert.ok(run(`!!narStart(${bett},new Date(2026,11,24,22))`))
+ assert.equal(run(`narStart(${bett},new Date(2026,11,25,1))`),null)
+ // Bedingung kingRest: König bleibt bis zum 15. Zug im Bett, nur die Rochade zählt nicht als Aufstehen
+ run("window.__g=game;window.__s=side;side='w';game=new Chess();['e4','e5','Ke2'].forEach(m=>game.move(m))")
+ assert.equal(run('narCondOk({kingRest:15})'),false)
+ run("game=new Chess();['e4','e5','Nf3','Nc6','Bc4','Bc5','O-O'].forEach(m=>game.move(m))")
+ assert.equal(run('narCondOk({kingRest:15})'),true)
+ run('game=window.__g;side=window.__s')
+ // Die Geschichte des Blatts ist übersetzt (englischer Text → Sprachdatei)
+ const fr=JSON.parse(fs.readFileSync(path.join(root,'js/lang-fr.js'),'utf8').replace(/^window\.ST_LANGD=/,'').replace(/;\s*$/,'')).ui
+ for(const t of run(`(s=>[s.t_en,...s.steps.flatMap(x=>[x.t_en,...x.story_en,x.out_en,x.task.say_en])])(${bett})`))assert.ok(fr[t],'fehlt in lang-fr: '+t.slice(0,40))
+}
 function checkJourneyHistory(w){
  const run=code=>w.eval(code),q=s=>w.document.querySelector(s)
  run("view='held';HJ.open=null;HJ.s=hjNorm({pro:true,done:{},cnt:{tac:1}});HCH.forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100));hjRender()")
@@ -393,7 +412,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);await checkArchive(w,wait);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);await checkArchive(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

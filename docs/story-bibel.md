@@ -97,6 +97,16 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 | **Dorfturnier** | 4–8 Figuren der Geschichte, K.-o., Pokal. | Teilnehmer, Bedenkzeit |
 | **Würfel-Episoden** | Kurze Nebenquest aus den Tabellen unten. | Tabellen |
 | **Persönliche Quests** | Aus dem Fehlerprofil des Spielers (häufigstes Motiv, schwächste Phase). | Motiv → Auftraggeber |
+| **Narrenkalender** | Kurioser, nicht religiöser Gedenktag als Mini-Kapitel (2 Stationen: Aufgabe, dann Duell mit Bedingung). Kehrt jedes Jahr wieder. Erzählt aus Bauernhain, gern als Zeitungsmeldung („Bauernhainer Bote“). | Eintrag in `HNAR` (`35-held-narrenkalender.js`) |
+
+### Narrenkalender-Blätter
+
+- Datum als Funktion `d:y=>new Date(y,Monat-1,Tag)` oder als Regel (z. B. zweiter Freitag im Februar).
+- Laufzeit: Standard 7 Tage (`NAR_DAYS`), je Blatt mit `days` änderbar (Bett-Tag: `days:4`, 21.–24.12.).
+- Nur harmlose, alberne Tage: keine religiösen, politischen oder Gedenktage an Unglücke, keine Marken-Tage.
+- Neue Gastfigur nur mit Porträt (`big:true`, siehe Regel in Abschnitt 3), sonst bekannte Figuren einsetzen.
+- Duell-Bedingungen (`cond`): `caps`, `ncaps`, `castle`, `minMoves`, `maxMoves`, `kingRest` (König bewegt sich bis Zug N nur zur Rochade).
+- Alle Texte zusätzlich in `l10n/ui.csv` in allen elf Sprachen.
 
 ### Würfeltabellen für Episoden (je W6)
 
