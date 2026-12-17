@@ -14,6 +14,13 @@ class DesignTest(unittest.TestCase):
         for path in ('src/app/40-heute.js','src/app/neu.js','src/app/49-probe.js'):
             self.assertTrue({'Inline-Stil','Farbe'} <= self.rules('<span style="color:#ff0000">Test</span>',path))
 
+    def test_design_roles(self):
+        self.assertIn('Aktionsfarbe statt Akzent',self.rules('.primary{background:var(--acc)}','src/turnier/style.css'))
+        for path in ('src/trainer.html','src/reise.css'):
+            self.assertIn('Aktionsfarbe statt Akzent',self.rules('.btn.pri{background:var(--acc)}',path))
+            self.assertIn('Titelschrift über Grundwert',self.rules('h2{font-family:Georgia,serif}',path))
+            self.assertNotIn('Aktionsfarbe statt Akzent',self.rules('.chip{background:var(--acc)}',path))
+
     def test_journey(self):
         self.assertIn('Minispiele nur in Reise',self.rules('<button data-t="mini">Test</button>'))
         self.assertIn('Stationsdesign nur in reise.css',self.rules('.mgcard{color:var(--ink)}','src/trainer.html'))

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.50.0 – 2026-12-17
+- Unter „Deine Entwicklung“ siehst du deine Trainingstage der letzten Woche. Sobald Vergleichswerte vorliegen, zeigen dir die Kurven für Elo, Taktik und Genauigkeit den Startwert, den neuesten Wert und den Zeitraum.
+- Gold kennzeichnet die Hauptaktion, die Akzentfarbe markiert Auswahl und Orientierung. Überschriften, Spieltexte und Bedienelemente folgen gemeinsamen Schriftregeln.
+- Auch auf großen Bildschirmen liegen die Kartenwerkzeuge unter der Reise. Die Übersichtskarte zeigt dort den sichtbaren Ausschnitt.
+
 ## 1.48.0 – 2026-12-17
 - Spielen → Bots: Neben der Startkarte stehen jetzt „Rivalen sind zurück“ mit der Rechnung zum Bonus (z. B. 900 + 200 = 1.100 Elo) und „Zuletzt gespielt“ mit bis zu zwei weiteren Gegnern aus deinen bisherigen Partien. Ein Klick öffnet die Einrichtung, der Rivalenbonus gilt erst nach dem Start.
 - Spielen → Freunde: Partien, in denen du am Zug bist, stehen oben, danach wartende und beendete. Kann die Liste nicht geladen werden, erscheint „Erneut versuchen“ statt einer scheinbar leeren Liste.

@@ -20,7 +20,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Verbindliche Regeln für die Reise
 
-- Bis 620 px stehen Richtungspfeile und Kartenwerkzeuge unter der Karte. Bei Platzmangel umbrechen, Tippflächen erhalten. Beim Auf- und Zuklappen bleibt die Kartenmitte soweit am Kartenrand möglich erhalten. Der Fokus folgt dem Umschaltknopf. Escape klappt die Karte nur bei Fokus innerhalb der Karte ein.
+- Bei jeder Breite stehen Richtungspfeile und Kartenwerkzeuge in zwei Gruppen unter der Karte. Über 620 px zeigt die Übersicht zwischen den Gruppen den Kartenausschnitt. Bei Platzmangel umbrechen, Tippflächen erhalten. Beim Auf- und Zuklappen bleibt die Kartenmitte soweit am Kartenrand möglich erhalten. Der Fokus folgt dem Umschaltknopf. Escape klappt die Karte nur bei Fokus innerhalb der Karte ein.
 - Held, Kapitelfortschritt und der nächste Reiseschritt bleiben vorn. Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste „Nebenabenteuer“ genau einmal (`nbList`). Eine gemeinsame Datenquelle (`nbItems`) bestimmt Sichtbarkeit, Reihenfolge und Status. Im geöffneten Kapitel erscheinen nur zugehörige freigegebene Abenteuer, niemals zusätzlich die Gesamtliste. Ohne Einträge entfällt die Überschrift. Das Tagebuch bleibt frei von dieser Liste.
 - Minispiele sind Nebenabenteuer der Reise. Eine separate Leiste „Minispiel-Stationen“ gibt es nicht (Prüfung „Keine Minispiel-Leiste“). Kein weiterer Einstieg unter Spielen, Training, Tagebuch oder am Brett. Spielen behält Bots, Freunde und Live. Die Karte zeigt keine zusätzlichen Abzweig-Knöpfe für Nebenabenteuer.
 - Für alle Arten dieselbe Kachel `nbTile`: `.hjch.nb` mit `.hjcht` in `.jrExtra`, wie `hjChapterTile`. Links steht das vorhandene Szenenbild oder Porträt, ersatzweise ein vorhandenes Symbol. Rechts folgen Art mit `icon(name)`, Titel und Status. Jedes Abenteuer hat genau einen neutralen Button über die gesamte Fläche. Keine verschachtelten Aktionen. Nur der nächste Hauptschritt erhält `.btn.pri`.
@@ -66,6 +66,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Profil und Entwicklung
 
+- „Deine Entwicklung“ folgt auf „Meine Partien“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
 - Profilkopf und persönliche Empfehlung bleiben sichtbar. Spielstärke und Repertoire sowie Trophäen sind aufklappbar. Nur gemessene Trends zeigen. Die Bereichswahl bleibt auch ohne Messwerte verfügbar. Profiltexte umbrechen lassen.
 - Ohne gespeicherte Partien entfallen die Quellenfilter. Bei einem leeren Filterergebnis bleiben sie sichtbar.
 
@@ -96,6 +97,9 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 | Symbole | `icon(name)` aus `01b-icons.js`. Keine neuen Emojis in Bedienelementen. Ausnahmen sind ★ und ☆ sowie Figurensymbole aus `CHARS`. Symbolknöpfe brauchen zugängliche Namen. |
 
 ## 3. Grundwerte und Sprache
+
+- Gold (`--action` mit `--action-ink`) kennzeichnet die sichtbare Hauptaktion einer Gruppe. Braun im hellen und der warme Akzent im dunklen Schema (`--acc`) kennzeichnen Auswahl, Fokus, Symbole und Kurven. Nebenabenteuer und gleichwertige Alternativen bleiben neutral.
+- `--font-story` für Seitentitel, Abschnittsüberschriften, Erzählungen und Figurenrede. `--font-ui` für Bedienelemente, Messwerte, Hilfen und Beschriftungen. Seitentitel in 2xl, Abschnittstitel in xl. Figuren und Schachnotation behalten ihre Zeichen.
 
 Die gemeinsame Quelle ist der Abschnitt „Designsystem“ in [trainer.html](../src/trainer.html). Der Build übernimmt die Grundwerte auch für die Turnierseite.
 
@@ -129,7 +133,7 @@ Der Quelltest durchsucht eigene HTML-, CSS- und JavaScript-Dateien unter `src/`,
 
 Alle geprüften Quellen müssen ohne historische Ausnahmen bestehen. Die Palette für Grafiken liegt in `src/app/00-art.js`, die CSS-Farben im Theme. Dynamische Maße, Bildquellen und Positionen werden als benannte CSS-Variablen übergeben. Sichtbare HTML-Beschriftungen werden getrennt von internen Icon-Schlüsseln geprüft.
 
-Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielauswahl, Spieleinrichtung, Spielpartie, Reisekarte, Kapitel mit Nebenabenteuern, Minispiel-Erststart, Minispielbrett, Profil und Meine Partien entstehen 72 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
+Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielauswahl, Rivalen mit zuletzt gespielten Gegnern, Spieleinrichtung, Spielpartie, Reisekarte, Kapitel mit Nebenabenteuern, Minispiel-Erststart, Minispielbrett, Profil ohne und mit Vergleichswerten und Meine Partien entstehen 84 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
 
 Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.html` öffnen. Die Galerie zeigt helle und dunkle Varianten nebeneinander. Vor dem Zusammenführen mit dem letzten Stand und mit einer bestehenden Ansicht vergleichen. Insbesondere Textumbruch, Fokus, Kontrast, Knopfreihen und den nächsten Schritt kontrollieren. Neue Dialoge, seltene Spielzustände und das Turnier zusätzlich manuell prüfen.
 

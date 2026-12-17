@@ -5,24 +5,24 @@ function tvSpark(pts,o){const W=300,H=74,pd=6;if(pts.length<2)return'';const ys=
  const last=pts[pts.length-1][1],first=pts[0][1],dl=last-first;
  const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>`
  if(o.compact)return svg
- return`<div class="tvpg"><div class="tvpgh"><span>${esc(o.title)}</span><b>${o.fmt(last)}</b><small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${dl>0?'+':''}${o.fmt(dl)}</small></div>
+ return`<div class="tvpg" data-start="${esc(o.fmt(first))}" data-last="${esc(o.fmt(last))}"><div class="tvpgh"><span>${esc(o.title)}</span>${o.percent?'':'<b>'+o.fmt(last)+'</b>'}<small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${o.percent?esc(o.fmt(first))+' → '+esc(o.fmt(last)):(dl>0?'+':'')+o.fmt(dl)}</small></div>
  ${svg}
  <div class="tvpgx"><span>${esc(pts[0][0])}</span><span>${esc(pts[pts.length-1][0])}</span></div></div>`}
 function tvProg(){const el=$('tvprog');if(!el)return;const D=TV.data||{},out=[];
  const wk=t=>{const d=new Date(t*1000);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
- const by={};(D.games||[]).forEach(g=>{const a=g.summary&&g.summary.acc;if(a==null||!g.played_at)return;const k=wk(g.played_at);(by[k]=by[k]||[]).push(a)});
+ const by={};(D.games||[]).forEach(g=>{const a=g.summary&&g.summary.acc;if(!Number.isFinite(a)||!g.played_at)return;const k=wk(g.played_at);(by[k]=by[k]||[]).push(a)});
  const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(-12),fd=t=>new Date(t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'});
- if(ks.length>=2)out.push(tvSpark(ks.map(k=>[fd(k),Math.round(by[k].reduce((x,y)=>x+y,0)/by[k].length)]),{title:T('prog.acc'),fmt:v=>Math.round(v)+(Math.abs(v)>=0?' %':''),minRange:10}));
- const h=(D.tac&&D.tac.hist)||{},hk=Object.keys(h).sort().slice(-90);
- if(hk.length>=2)out.push(tvSpark(hk.map(k=>[new Date(k).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}),h[k]]),{title:T('prog.tac'),fmt:v=>String(Math.round(v)),minRange:40}));
- try{const eh=(HJ.s.eloH||[]).slice(-40);if(eh.length>=2)out.unshift(tvSpark(eh.map(x=>[new Date(x.t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}),x.r]),{title:'Elo · Schachtrainer',fmt:v=>String(Math.round(v)),minRange:40}))}catch(e){stErr(e)}
+ if(ks.length>=2)out.push(tvSpark(ks.map(k=>[fd(k),Math.round(by[k].reduce((x,y)=>x+y,0)/by[k].length)]),{title:T('prog.acc'),fmt:v=>Math.round(v)+' %',percent:true,minRange:10}));
+ const h=(D.tac&&D.tac.hist)||{},hk=Object.keys(h).filter(k=>Number.isFinite(h[k])&&Number.isFinite(Date.parse(k))).sort().slice(-90);
+ if(hk.length>=2)out.push(tvSpark(hk.map(k=>[new Date(k).toLocaleDateString(LANG||'de',{day:'numeric',month:'short',timeZone:'UTC'}),h[k]]),{title:T('prog.tac'),fmt:v=>String(Math.round(v)),minRange:40}));
+ try{const eh=(HJ.s.eloH||[]).filter(x=>Number.isFinite(x?.r)&&Number.isFinite(x.t)).sort((a,b)=>a.t-b.t).slice(-40);if(eh.length>=2)out.unshift(tvSpark(eh.map(x=>[new Date(x.t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}),x.r]),{title:'Elo · Schachtrainer',fmt:v=>String(Math.round(v)),minRange:40}))}catch(e){stErr(e)}
  el.innerHTML=out.length?`<p class="tvh">${esc(T('prog.head'))}</p>`+out.join(''):`<p class="hint">${esc(T('prog.none'))}</p>`}
 function tvCoSel(){const el=$('tvcosel');if(!el)return;const c=coach();
  el.innerHTML=`<div class="tvcorow"><span class="tvcol0">${esc(LANG=='de'||!LANG?'Dein Trainer':'Your coach')}</span><span class="coav"${hjAv(c.id)}>${c.e}</span><b>${esc(c.n)}</b><button class="lnk" id="tvcochg">${esc(LANG=='de'||!LANG?'ändern':'change')}</button></div>`;
  $('tvcochg').onclick=()=>openCoaches()}
 function tvRender(){
  const co=coach(),D=TV.data;
- if(D)try{tvProg()}catch(e){stErr(e)}
+ try{tvProg()}catch(e){$('tvprog').replaceChildren();stErr(e)}
  if(!D){$('tvhello').innerHTML=coBubHTML(esc(T('tv.loading',{c:co.n})),'think');$('tvnet').innerHTML='';$('tvlist').innerHTML='';$('tvrate').innerHTML=tvRateHTML();$('tvsync').innerHTML='';try{tvCoSel()}catch(e){stErr(e)}try{tvCompact()}catch(e){stErr(e)}return}
  const sk=TV.sk=tvSkills(),ok=TVK.filter(k=>sk[k].v!=null&&sk[k].n>=3);
  let t=esc(T('coach.'+co.id+'.rv'))+' ',btn=[];

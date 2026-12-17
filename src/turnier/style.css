@@ -1,5 +1,5 @@
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-m)/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-m)/1.45 var(--font-ui);font-variant-numeric:tabular-nums}
 main{max-width:1060px;margin:auto;padding:var(--sp-4)}
 a{color:var(--acc);text-decoration:none;font-weight:var(--fw-b)}
 nav,.row,.duo,.invite,form,h2,header div{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
@@ -11,15 +11,15 @@ nav:not(:empty),.top,.grid{margin-bottom:var(--sp-4)}
 article,details,header,dialog{background:var(--card);border-radius:var(--r-l);border:1px solid var(--line);padding:var(--sp-4);box-shadow:var(--sh-1)}
 header{display:flex;flex-direction:column;justify-content:center;min-height:170px;padding:var(--sp-5);background:linear-gradient(90deg,var(--art-amber12a245),var(--art-amber15a201) 37%,var(--art-amber15a24) 88%),var(--scene) center 52%/cover;color:var(--art-white);text-shadow:var(--sh-1)}
 header div{color:var(--art-amber80bb);font-weight:var(--fw-b)}
-h1{font-size:var(--fs-3xl);margin:var(--sp-1) 0}
-h2{font-size:var(--fs-xl);margin:0 auto 0 0}
+h1{font:var(--fw-r) var(--fs-2xl)/1.25 var(--font-story);margin:var(--sp-1) 0}
+h2{font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story);margin:0 auto 0 0}
 .ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 h2 .ic{color:var(--acc)}
 button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);background:var(--card)}
 button{cursor:pointer;background:var(--surf);font-size:var(--fs-s);font-weight:var(--fw-b);touch-action:manipulation}
 button:hover{border-color:var(--acc)}
 button:disabled{opacity:.55;cursor:default}
-.primary{color:var(--acc-ink);background:var(--acc)}
+.primary{color:var(--action-ink);background:var(--action)}
 .wide,input{width:100%;margin-top:var(--sp-2)}
 summary{font-weight:var(--fw-b);cursor:pointer}
 details{margin-top:var(--sp-2)}
@@ -58,7 +58,7 @@ dialog::backdrop{background:var(--art-red11a207)}
 .center{text-align:center}.center .row{justify-content:center}
 #clock .dial{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:112px;border:0;border-radius:var(--r-l);user-select:none;-webkit-user-select:none;opacity:1;overflow:hidden}
 .dial span{max-width:100%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
-.dial strong{font:var(--fw-x) min(18vw,12dvh,calc(var(--fs-3xl)*3))/1.1 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
+.dial strong{font:var(--fw-x) min(18vw,12dvh,calc(var(--fs-3xl)*3))/1.1 var(--font-ui);font-variant-numeric:tabular-nums;letter-spacing:-.05em}
 .dial small{color:inherit}
 #cb{background:var(--art-grey18);color:white;transform:rotate(180deg)}
 #cw{background:var(--art-amber90b);color:var(--art-amber12b)}
