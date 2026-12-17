@@ -101,7 +101,7 @@ function prepB(){
  if(PR.mode=='quiz'){if(PR.q.state=='show'){PR.q.state='wait';quizAdvance(PR.q.shown);return}startQuiz(PR.q.col);return}
  if(PR.mode=='rep'){startRep(PR.q.my);return}
  const moves=PR.g.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));
- SP.c=PR.c.id;ls.set('ot-char',SP.c);SP.startMoves=moves;setView('spiel');
+ spGuard(()=>{SP.c=PR.c.id;ls.set('ot-char',SP.c);SP.startMoves=moves;setView('spiel')});
 }
 /* --- Seine Züge lernen (Quiz) --- */
 function startQuiz(col){PR.drill=null;PR.mode='quiz';PR.g=new Chess();PR.redo=[];PR.q={col,state:'wait',hinted:false,msg:'',ok:0,n:0,title:`Was spielt ${PR.c.n} hier?`};flip=col=='b';hintSq=null;$('nav').classList.add('hide');draw();setTimeout(quizStep,300)}

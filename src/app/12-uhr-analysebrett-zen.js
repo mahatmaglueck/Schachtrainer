@@ -57,7 +57,7 @@ $('ngcol').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.col=b.dataset
 $('ngtc').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.tc=b.dataset.t;ngMark()});
 $('ngx').onclick=$('ngno').onclick=ngClose;$('ngw').onclick=e=>{if(e.target.id=='ngw')ngClose()};
 $('nggo').onclick=()=>{ls.set('ot-ngcol',NG.col);const col=NG.col=='r'?(Math.random()<.5?'w':'b'):NG.col;CK.tc=NG.tc;ls.set('ot-tc',CK.tc);ngClose();if(NG.cb)NG.cb(col,NG.col)};
-function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
+function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>spGuard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
 /* ================= Zen-Modus =================
    Das Brett bleibt, wo es ist. Alles andere wird nur unsichtbar (der Platz bleibt),
    deshalb verschiebt sich nichts und das Brett kennt immer seine Position.
@@ -85,7 +85,7 @@ function zenLabel(){
 }
 // Beide Brettansichten haben denselben Platz für den Fokusknopf.
 function syncTopAction(){
- const board=!$('grid').classList.contains('hide')||!$('zen').classList.contains('hide')
+ const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
  $('zmenub').classList.toggle('hide',focus)

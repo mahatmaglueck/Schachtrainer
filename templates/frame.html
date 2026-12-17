@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=737b13320a">
+<link rel="stylesheet" href="__STCSS__?v=02bac9821e">
 </head><body><main>
 
 <div class="head" id="head">
@@ -110,6 +110,7 @@
 
 <div class="grid" id="grid">
  <div class="bwrap">
+  <nav class="pvcrumb hide" id="spcrumb" aria-label="Zur Spielauswahl"><button type="button" class="pvlink" id="spback">Zur Spielauswahl</button></nav>
   <div class="ztop otop"><div class="ztitle" id="otitle"></div></div>
   <div class="zeval"><div class="zevalbar"><i id="oprog"></i></div><span id="oprogtx"></span></div>
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
@@ -132,9 +133,10 @@
  <div class="seg sub tsub lsub" data-vw="auto man taktik endspiel"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
  <div id="mgOpponent" data-vw="mini" class="hide"></div>
  <div id="spielbox" data-vw="spiel">
-  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
+  <div class="sphead" id="sphead"><h2 class="pvh" id="sph" tabindex="-1">Spielen</h2><button type="button" class="btn hide" id="spsetx">Zur Übersicht</button></div>
+  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots</button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
   <div id="so-friends" class="hide"></div>
-  <div id="so-list"><div class="gcard" id="scur"></div><div id="so-add" class="hide"></div></div>
+  <div id="so-list"><div class="gcard" id="scur"></div><div id="spsetup" class="hide"></div><div id="so-add" class="hide"></div></div>
   <div id="so-live" class="hide">
    <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Üben → Deine Partien → Import</b> zur Analyse in den Trainer.</div></div>
    <a class="livecard" href="https://lichess.org/" target="_blank" rel="noopener"><span class="oav">♞</span><span class="otx"><b>Lichess</b><small>Kostenlos, werbefrei und Open Source. Auf der Startseite unter „Schnelle Partie“ eine Bedenkzeit wählen, z. B. 10+0.</small></span><span class="lgo">↗</span></a>
@@ -2167,8 +2169,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:46570385db-->
-<script nonce="__NONCE__" src="__STJS__?v=237d27afba"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:f4dab660f9-->
+<script nonce="__NONCE__" src="__STJS__?v=2ffb492871"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

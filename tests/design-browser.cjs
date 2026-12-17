@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid',partien:'#pview #pvacc'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#scur [data-sp=quick]',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid',partien:'#pview #pvacc'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -30,6 +30,8 @@ async function capture(browser,width,height,theme){
    else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
    else if(tab==='minibrett')await page.locator('.nbList [data-mg=bauern]').click()
    else if(tab==='partien')await page.locator('#tvgames').click()
+   else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
+   else if(tab==='spielpartie')await page.locator('#spsetup [data-sp=go]').click()
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
@@ -44,7 +46,7 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -52,6 +54,16 @@ async function capture(browser,width,height,theme){
     }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     if(document.querySelector('#zimp'))problems.push('Import im Zahnrad')
+    if(document.body.classList.contains('spsel')){
+     if(visible(document.querySelector('#board'))||visible(document.querySelector('#playrow'))||visible(document.querySelector('#spcrumb')))problems.push('Brett in der Spielauswahl')
+     if(!document.querySelector('#sw [data-v="spielen"].on'))problems.push('Spielauswahl außerhalb von Spielen')
+     const host=visible(document.querySelector('#spsetup'))?document.querySelector('#spsetup'):document.querySelector('#scur')
+     if([...host.querySelectorAll('.btn.pri')].filter(visible).length!==1)problems.push('Spielauswahl ohne genau eine Hauptaktion')
+     for(const el of document.querySelectorAll('#spielbox .sprow,#scur .ocur'))if(visible(el)&&el.scrollWidth>el.clientWidth+1)problems.push('Spielzeile überläuft')
+     const pri=[...host.querySelectorAll('.btn.pri')].find(visible)
+     if(pri&&innerWidth<=400&&!visible(document.querySelector('#spsetup'))&&pri.getBoundingClientRect().bottom>innerHeight)problems.push('Hauptaktion nicht ohne Scrollen erreichbar')
+    }
+    if(visible(document.querySelector('#spcrumb'))&&!visible(document.querySelector('#board')))problems.push('Rückweg ohne Brett')
     if(visible(document.querySelector('#tview'))&&!visible(document.querySelector('#pview'))&&!visible(document.querySelector('#tvgames')))problems.push('Profilzeile Meine Partien fehlt')
     const pv=document.querySelector('#pview')
     if(visible(pv)){
@@ -136,6 +148,14 @@ async function capture(browser,width,height,theme){
     await page.locator('#hjback').click()
     await page.locator('.nbList [data-mg=bauern]').waitFor()
     if(await page.evaluate(()=>!!(HJ.s.mg&&HJ.s.mg.wuerfel)))failures.push([file,'Zurück hat die Geschichte verbraucht'])
+   }catch(e){failures.push([file,e.message])}
+  }
+  if(tab==='spielpartie'){
+   try{
+    await page.locator('#spback').click()
+    await page.locator('#scur [data-sp=quick]').waitFor()
+    if(await page.evaluate(()=>document.activeElement?.id)!=='sph')failures.push([file,'Fokus nicht auf der Spielauswahl'])
+    if(await page.evaluate(()=>!!document.querySelector('#board').getClientRects().length))failures.push([file,'Brett nach Rückweg sichtbar'])
    }catch(e){failures.push([file,e.message])}
   }
   if(tab==='minibrett'){

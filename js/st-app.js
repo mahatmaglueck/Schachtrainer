@@ -251,7 +251,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=46570385db',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=f4dab660f9',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -674,7 +674,7 @@ function autoDrill(){if(mode!='drill')return;const o=olActive(),end=olLimit();if
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
 function spSave(){try{if(view!='spiel'||mode!='play'||!game||!chosen())return;const h=game.history({verbose:true});if(!h.length||game.game_over()||PG.over){ls.set('ot-spsave','');return}
- ls.set('ot-spsave',JSON.stringify({c:SP.c,side,m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:CK.t,tc:CK.tc,say:SP.say||'',ts:Date.now()}))}catch(e){stErr(e)}}
+ ls.set('ot-spsave',JSON.stringify({c:SP.c,side,m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:CK.t,tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,ts:Date.now()}))}catch(e){stErr(e)}}
 window.addEventListener('pagehide',()=>{try{spSave()}catch(e){stErr(e)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)try{spSave()}catch(e){stErr(e)}});
 function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;if(!allOpp().some(c=>c.id==R.c))return null;return R}catch(e){return null}}
 function afterMove(){setTimeout(spSave,0);
@@ -727,7 +727,7 @@ const curChar=()=>allOpp().find(c=>c.id==SP.c&&(!c.bot||c.status=='ready')&&!hjL
 const oppLabel=c=>c.bot?`${c.n}-Bot (≈${c.elo})`:`${c.n} (≈${c.elo})`;
 async function loadBots(){
  if(!window.__SERVER||typeof api!='function')return;
- try{const j=await api('/api/bots');SP.bots=j.bots;SP.engines=j.engines}catch(e){$('bmsg').textContent='Bots nicht verfügbar: '+e.message}
+ try{const j=await api('/api/bots');if(j&&Array.isArray(j.bots))SP.bots=j.bots;if(j&&j.engines)SP.engines=j.engines}catch(e){$('bmsg').textContent='Bots nicht verfügbar: '+e.message}
  if(view=='spiel')renderChars();
  if(view=='gegner'){const w=ls.get('ot-gegner','');if(w&&(!PR.c||PR.c.id!=w)&&gegnerList().some(c=>c.id==w))openPrep(w);else renderGegner()}
  clearTimeout(SP.poll);if(SP.bots.some(b=>b.status=='queued'||b.status=='running'))SP.poll=setTimeout(loadBots,3000);
@@ -1023,7 +1023,7 @@ function prepB(){
  if(PR.mode=='quiz'){if(PR.q.state=='show'){PR.q.state='wait';quizAdvance(PR.q.shown);return}startQuiz(PR.q.col);return}
  if(PR.mode=='rep'){startRep(PR.q.my);return}
  const moves=PR.g.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));
- SP.c=PR.c.id;ls.set('ot-char',SP.c);SP.startMoves=moves;setView('spiel');
+ spGuard(()=>{SP.c=PR.c.id;ls.set('ot-char',SP.c);SP.startMoves=moves;setView('spiel')});
 }
 /* --- Seine Züge lernen (Quiz) --- */
 function startQuiz(col){PR.drill=null;PR.mode='quiz';PR.g=new Chess();PR.redo=[];PR.q={col,state:'wait',hinted:false,msg:'',ok:0,n:0,title:`Was spielt ${PR.c.n} hier?`};flip=col=='b';hintSq=null;$('nav').classList.add('hide');draw();setTimeout(quizStep,300)}
@@ -1444,7 +1444,7 @@ $('ngcol').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.col=b.dataset
 $('ngtc').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.tc=b.dataset.t;ngMark()});
 $('ngx').onclick=$('ngno').onclick=ngClose;$('ngw').onclick=e=>{if(e.target.id=='ngw')ngClose()};
 $('nggo').onclick=()=>{ls.set('ot-ngcol',NG.col);const col=NG.col=='r'?(Math.random()<.5?'w':'b'):NG.col;CK.tc=NG.tc;ls.set('ot-tc',CK.tc);ngClose();if(NG.cb)NG.cb(col,NG.col)};
-function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>guard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
+function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>spGuard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
 /* ================= Zen-Modus =================
    Das Brett bleibt, wo es ist. Alles andere wird nur unsichtbar (der Platz bleibt),
    deshalb verschiebt sich nichts und das Brett kennt immer seine Position.
@@ -1472,7 +1472,7 @@ function zenLabel(){
 }
 // Beide Brettansichten haben denselben Platz für den Fokusknopf.
 function syncTopAction(){
- const board=!$('grid').classList.contains('hide')||!$('zen').classList.contains('hide')
+ const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
  $('zmenub').classList.toggle('hide',focus)
@@ -1638,7 +1638,7 @@ function renderRepList(){
 const OF={spiel:ls.get('ot-of-spiel','all'),gegner:ls.get('ot-of-gegner','all')};
 const OFS=[['all','Alle'],['fav','Favoriten'],['bot','Nachgebaut'],['own','Eigene'],['std','Eingebaut']];
 function oppFilter(c,f){return f=='all'||(f=='fav'&&FAVS.has(c.id))||(f=='bot'&&c.bot)||(f=='own'&&c.custom)||(f=='std'&&!c.bot&&!c.custom)}
-function oTab(ctx,t){const p=ctx=='spiel'?'so':'go';$(p+'tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$(p+'-list').classList.toggle('hide',t!='list');$(p+'-add').classList.toggle('hide',t!='add');if(ctx=='spiel'){$('so-live').classList.toggle('hide',t!='live');if(t=='live')liveInfo();$('so-friends').classList.toggle('hide',t!='friends');if(t=='friends')mtList();else if(mode=='match'){mtStop();setMode('play',true)}}if(t=='add'){$(p+'-add').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild()}}
+function oTab(ctx,t){const p=ctx=='spiel'?'so':'go';$(p+'tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$(p+'-list').classList.toggle('hide',t!='list');$(p+'-add').classList.toggle('hide',t!='add');if(ctx=='spiel'){$('so-live').classList.toggle('hide',t!='live');if(t=='live')liveInfo();$('so-friends').classList.toggle('hide',t!='friends');if(t=='friends')mtList();else if(mode=='match')mtStop()}if(t=='add'){$(p+'-add').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild()}}
 $('sotabs').querySelectorAll('button').forEach(b=>b.onclick=()=>oTab('spiel',b.dataset.t));
 $('gotabs').querySelectorAll('button').forEach(b=>b.onclick=()=>oTab('gegner',b.dataset.t));
 $('newchar2').onclick=()=>openEditor(null);
@@ -1705,7 +1705,7 @@ function gPick2(el,ctx){if(!el)return;el.classList.add('gpick2');const de=LANG==
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON())),
   S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid);
  el.innerHTML=`<div class="g2col"><p class="gl-h">${icon('map')} ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
- el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();const id=b.dataset.g2;if(ctx=='spiel'){try{ls.set('ot-spsave','')}catch(e){stErr(e)}SP.c=id;ls.set('ot-char',id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})}else{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})}});}
+ el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();const id=b.dataset.g2;if(ctx=='spiel'){spGuard(()=>{SP.c=id;ls.set('ot-char',id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})}else{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})}});}
 function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
 function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=>x.status!='ready');
  $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i data-ui="width" style="--ui-width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
@@ -3835,7 +3835,7 @@ function hjDuel(s,rev,again){
  const c=allOpp().find(x=>x.id==s.task.bot)||CHARS.find(x=>x.id==s.task.bot);if(!c)return;
  const prev=CK.tc;CK.tc=s.task.tc||'off';
  ngOpen({title:`${rev?HJT('rev'):HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
-  go:col=>guard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
+  go:col=>spGuard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
  CK.tc=prev;
 }
 function hjEnd(){
@@ -5101,7 +5101,7 @@ function cpOpen(key){const D=cpData(key);if(!D)return;const de=HJ_DE();
   if(k=='quote'){$('cpedit').classList.toggle('hide');const i=$('cpq');i&&i.focus();return}
   if(k=='ach'){close();hjAchOpen();return}
   if(k=='coach'){close();CO.id=key;CO.on=true;ls.set('ot-coach',key);ls.set('ot-coach-on','1');try{if(window.__SERVER&&typeof api=='function')api('/api/ui',{method:'PUT',body:JSON.stringify({coach:key,coachOn:'1'})}).catch(()=>{})}catch(e){stErr(e)}try{tvCoSel()}catch(e){stErr(e)}hjToast((de?'Dein Trainer: ':'Your coach: ')+D.n);return}
-  if(k=='play'){close();try{closePicker()}catch(e){stErr(e)}try{ls.set('ot-spsave','')}catch(e){stErr(e)}goTab('spielen');SP.c=D.id;ls.set('ot-char',D.id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'});return}
+  if(k=='play'){close();try{closePicker()}catch(e){stErr(e)}spGuard(()=>{goTab('spielen');SP.c=D.id;ls.set('ot-char',D.id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})});return}
   if(k=='prep'){close();try{closePicker()}catch(e){stErr(e)}goTab('ueben');openPrep(D.id);window.scrollTo({top:0,behavior:'smooth'});return}});
  const sv=$('cpqs');if(sv)sv.onclick=()=>{HJ.s.q=String($('cpq').value||'').trim().slice(0,80);hjSave();cpOpen('held')}}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cp]');if(!t||t.closest('#cpw,.fxsc,#hjtoast'))return;e.preventDefault();e.stopPropagation();cpOpen(t.dataset.cp)},true);
@@ -5259,7 +5259,7 @@ function tdGo(t){
  if(t.action==='end'){HJ.train=null;hjBackHide();const i=ENDG.findIndex(e=>e.id===t.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}tvGo('end');return}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)HJ.open=a.ch;goTab('held');return}
  if(t.action==='nar'){HJ.open=t.nar;goTab('held');return}
- goTab('spielen');
+ goTab('spielen');if(t.action==='resume')spResume();
 }
 function tdText(t){
  const x=Object.assign({},t);
@@ -6257,8 +6257,7 @@ function exTries(id){const S=HJ.s;S.exTry=S.exTry||{};return S.exTry[id]=S.exTry
 function exStart(id){
  const d=exDef(id);if(!exReady(id))return;const c=CHARS.find(x=>x.id=='ex_'+d.by);
  c.elo=Math.max(400,Math.min(2200,Math.round((HJ.s.elo||800)/50)*50+100));try{SAY_CHAR[c.id]={start:[stT(d.r)]}}catch(e){stErr(e)}
- EX.on=true;EX.x=id;SP.c=c.id;ls.set('ot-char',c.id);side='w';
- guard(()=>{if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})}
+ spGuard(()=>{EX.on=true;EX.x=id;SP.c=c.id;ls.set('ot-char',c.id);side='w';if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})}
 /* Aspekt während der Partie: Blindschach blendet die gegnerischen Figuren aus */
 function exBlindOn(){return EX.on&&view=='spiel'&&mode=='play'&&game&&EX.x=='erna'&&!game.game_over()&&game.history().length>=18&&curChar().id=='ex_gustav'}
 {const d0=draw;draw=function(){const r=d0.apply(this,arguments);try{const b=$('board');if(b)b.classList.toggle('exblind',!!exBlindOn())}catch(e){stErr(e)}return r}}
@@ -6419,6 +6418,120 @@ function epTasks(){
   epCount(q,W.th,3,'ot-quest',30,()=>hjToast(stT(['Persönliche Quest geschafft!','Personal quest done!']),30));
   out.push({ic:'tac',done:q.done,t:stT(['Deine Quest der Woche','Your quest of the week']),s:`${stT(Q_TX[W.k][0])}${q.solved?' · '+stT(['Gelöst: {n} von {m}','Solved: {n} of {m}']).replace('{n}',Math.min(q.solved,3)).replace('{m}',3):''}`,go:()=>tvGo('tac:'+W.th)})}
  return out}
+/* ================= Spielen: Auswahl ohne Brett, Schnellstart, gemeinsame Einrichtung =================
+   „Spielen“ öffnet zuerst die Auswahl (body.spsel, kein Brett). Erst Start, Fortsetzen oder eine
+   konkrete Freundespartie zeigen #board. Ein gespeicherter Botstand (ot-spsave) wird beim Anzeigen
+   nur gelesen; ersetzt wird er erst nach Bestätigung („Partie ersetzen“) und erfolgreichem Start. */
+const SPV={sel:true,d:null,grp:'reise',tab:'list',y:0,focus:0};
+function spS(de,en,o){let s=stT([de,en]);if(o)for(const k in o)s=s.split('{'+k+'}').join(o[k]);return s}
+function spRaw(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;return R}catch(e){return null}}
+function spOpp(id){return id?allOpp().find(c=>c.id==id):null}
+function spOk(c){return!!c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id)}
+function spPlace(c){const ch=HCH.find(x=>x.boss==c.id);return ch?HL(ch,'t'):(c.sub||'')}
+function spElo(c){return c&&c.elo?Number(c.elo).toLocaleString(LANG||'de')+' Elo':''}
+function spColTx(c){return c=='b'?stT(['Schwarz','Black']):c=='r'?stT(['Zufall','Random']):stT(['Weiß','White'])}
+function spTcTx(tc){return!tc||tc=='off'?spS('ohne Uhr','no clock'):tc}
+function spTcHint(tc){if(!tc||tc=='off')return spS('Ohne Uhr – du hast so viel Zeit, wie du brauchst.','No clock – take as much time as you need.');const[m,s]=tc.split('+');return spS('{m} Minuten plus {s} Sekunden je Zug','{m} minutes plus {s} seconds per move',{m,s})}
+function spCand(){if(chosen())return curChar();const L=allOpp();return L.find(c=>c.id=='lotte'&&spOk(c))||L.find(spOk)||null}
+function spAv(c,big){return`<span class="oav${big?' big':''}"${hjAv(c.id)}>${esc(c.e)}</span>`}
+function spRvBonus(id){try{const r=rvState()[id];return 200*((r?r.lv:0)+1)}catch(e){return 200}}
+
+/* Erste Karte: laufende Partie fortsetzen oder Schnellstart gegen den benannten Gegner */
+function spCard(){
+ const R=spRaw(),rc=R&&spOpp(R.c);
+ if(R&&spOk(rc)){
+  const n=R.m.length,mine=(n%2==0?'w':'b')==R.side,mv=Math.floor(n/2)+1,left=R.tc&&R.tc!='off'&&R.ck&&R.ck[R.side]!=null?ckFmt(R.ck[R.side]):'';
+  return`<div class="spch">${icon('undo')}<h3>${esc(spS('Laufende Partie','Game in progress'))}</h3></div>`+
+   `<div class="ocur">${spAv(rc,1)}<div class="sptx"><b class="spn">${esc(rc.n)}</b><small>${esc(mine?stT(['Du bist am Zug','Your move']):spS('{n} ist am Zug','{n} to move',{n:rc.n}))} · ${esc(spS('{n}. Zug','move {n}',{n:mv}))}</small><small>${esc(spColTx(R.side))}${left?' · '+esc(spS('{t} verbleibend','{t} left',{t:left})):''}</small></div></div>`+
+   `<div class="spbtns"><button class="btn pri" data-sp="resume">${esc(spS('Partie fortsetzen','Resume your game'))}</button><button class="btn" data-sp="setup">${esc(spS('Neue Partie einrichten','Set up a new game'))}</button></div>`}
+ const c=spCand();
+ if(!c)return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div><p class="hint">${esc(spS('Gerade ist kein Gegner spielbereit. Auf der Reise triffst du die ersten.','No opponent is ready right now. You will meet the first ones on the journey.'))}</p><div class="spbtns"><button class="btn pri" data-sp="reise">${esc(spS('Zur Reise','To the journey'))}</button></div>`;
+ const col=ls.get('ot-ngcol','w'),pl=spPlace(c);
+ return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div>`+
+  `<div class="ocur">${spAv(c,1)}<div class="sptx"><b class="spn">${esc(c.n)}</b><small>${esc([spElo(c),pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>`+
+  `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
+/* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
+function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
+ return`<div class="ocur sm">${spAv(c)}<div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline">${esc(spPlace(c)||c.sub||'')}</div></div></div>`+(res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:'')}
+
+/* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
+function spLists(){const all=gegnerList();
+ const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON()));
+ return{reise:R.filter(c=>!hjLocked(c.id)).concat(R.filter(c=>hjLocked(c.id))),spezial:all.filter(c=>!G_REISE.includes(c.id)&&!c.hid)}}
+function spRow(c,cur){
+ if(hjLocked(c.id))return`<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt','Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/,''))}</small></span></div>`;
+ const busy=c.bot&&c.status!='ready',on=c.id==cur;
+ return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span>${on?icon('check','spok'):''}</button>`}
+function spSetupHTML(){const d=SPV.d,c=spOpp(d.c),L=spLists(),list=L[SPV.grp];
+ const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
+  (d.rv?`<p class="hint sprv">${icon('swords')} ${esc(spS('Rivalenbonus: +{e} Elo, gilt ab dem Start','Rival bonus: +{e} Elo, applies once you start',{e:spRvBonus(c.id)}))}</p>`:'')+
+  `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
+  `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
+  `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button></div>`
+  :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3></div>`;
+ const rows=list.length?`<div class="tbox">${list.map(x=>spRow(x,d.c)).join('')}</div>`:`<p class="hint">${esc(spS('Eigene Gegner und Nachbauten echter Spieler erstellst du unter Trainieren → Gegner-Vorbereitung.','Create your own opponents and rebuilds of real players under Train → Opponent prep.'))}</p>`;
+ return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial'].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}</div></div>`}
+function spSetup(id,o){const c=spOpp(id)||spCand();SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc,rv:!!(o&&o.rv)};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';SPV.focus=1;spRender();window.scrollTo(0,0)}
+function spSetupClose(){SPV.d=null;SPV.focus=0;spRender();try{$('sph').focus()}catch(e){stErr(e)}}
+
+/* Auswahl darstellen */
+function spRender(){if(view!='spiel')return;renderChars()}
+function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;
+ if(!SPV.sel){el.innerHTML=spMini(chosen()?curChar():null);st.classList.add('hide');st.innerHTML='';el.classList.remove('hide');$('spsetx').classList.add('hide');return}
+ const setup=!!SPV.d;el.classList.toggle('hide',setup);st.classList.toggle('hide',!setup);$('spsetx').classList.toggle('hide',!setup);$('so-list').classList.toggle('spsetting',setup);
+ if(setup){st.innerHTML=spSetupHTML();spBindSetup(st)}else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
+function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;
+ if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
+ else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc,false))}})}
+function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').querySelector(a);if(x)x.focus()};
+ st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});
+ st.querySelectorAll('[data-sptc]').forEach(b=>b.onclick=()=>{d.tc=b.dataset.sptc;keep(`[data-sptc="${d.tc}"]`)});
+ st.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{SPV.grp=b.dataset.spg;keep(`[data-spg="${SPV.grp}"]`)});
+ st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;if(id!=d.c){d.c=id;d.rv=false}spRender();
+  const h=$('spcfgh');if(h&&window.matchMedia&&window.matchMedia('(max-width:780px)').matches){h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}else{const x=$('spsetup').querySelector(`[data-spc="${id}"]`);if(x)x.focus()}});
+ const go=st.querySelector('[data-sp="go"]');if(go)go.onclick=()=>{const c=spOpp(d.c);if(!spOk(c)||go.disabled)return;spGuard(()=>spStart(c,d.col,d.tc,d.rv))};
+ if(SPV.focus){SPV.focus=0;const h=$('spcfgh');if(h)h.focus({preventScroll:true})}}
+
+/* Schutz laufender Partien: erst nach „Partie ersetzen“ starten */
+function spGuard(fn){const R=spRaw();if(!R){fn();return}
+ const c=spOpp(R.c),w=hjModal('spmod',esc(spS('Laufende Partie ersetzen?','Replace the game in progress?')),
+  `<p>${esc(spS('Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.','You are still playing {n}. If you start again, that game will be lost.',{n:c?c.n:stT(['deinen Gegner','your opponent'])}))}</p><div class="spbtns"><button type="button" class="btn" data-spno="1">${esc(stT(['Zurück','Back']))}</button><button type="button" class="btn pri" data-spyes="1">${esc(spS('Partie ersetzen','Replace game'))}</button></div>`);
+ const close=()=>{w.classList.add('hide');document.body.classList.remove('modal-on');w.onkeydown=null};
+ w.querySelector('[data-spno]').onclick=close;
+ w.querySelector('[data-spyes]').onclick=e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;close();fn()};
+ w.onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close()}};
+ setTimeout(()=>{const b=w.querySelector('[data-spno]');if(b)b.focus()},0)}
+
+/* Start, Fortsetzen, Rückweg */
+function spStart(c,col,tc,rv){
+ ls.set('ot-ngcol',col);CK.tc=tc;ls.set('ot-tc',tc);SP.c=c.id;ls.set('ot-char',c.id);side=col=='r'?(Math.random()<.5?'w':'b'):col;SP.resume=null;SP.startMoves=null;SPV.d=null;
+ try{if(rv){RV.active=c.id;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
+ SPV.y=window.scrollY||0;setMode('play',true);window.scrollTo(0,0)}
+function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
+ SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
+ try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
+ SPV.y=window.scrollY||0;setMode('play',true);window.scrollTo(0,0)}
+function spSelEnter(tab){
+ if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
+ if(mode=='match')try{mtStop()}catch(e){stErr(e)}
+ reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
+ SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars()}
+function spBack(){const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
+function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
+ $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
+ if(sp){$('sphead').classList.toggle('hide',!sel);$('sotabs').classList.toggle('hide',!sel);
+  if(!sel){$('so-list').classList.toggle('hide',mode=='match');$('so-friends').classList.toggle('hide',mode!='match');$('so-live').classList.add('hide');$('so-add').classList.add('hide')}}
+ try{syncTopAction()}catch(e){stErr(e)}}
+$('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
+
+/* Einhängen: Brett nur nach Start; Uhr ruht in der Auswahl; Rivalen öffnen die Einrichtung */
+{const s0=setMode;setMode=function(m){if(view=='spiel'&&m=='play')SPV.sel=false;const r=s0.apply(this,arguments);try{if(view=='spiel'){spSync();spPaint();coPlace()}}catch(e){stErr(e)}return r}}
+{const e0=extEnter;extEnter=function(m){if(view=='spiel')SPV.sel=false;const r=e0.apply(this,arguments);try{if(view=='spiel')spSync()}catch(e){stErr(e)}return r}}
+{const k0=ckOn;ckOn=function(){return!(view=='spiel'&&SPV.sel)&&k0()}}
+{const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
+{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
+rvChallenge=function(id){if(!allOpp().some(x=>x.id==id))return;if(view!='spiel')goTab('spielen');spSetup(id,{rv:1})};
+{const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
 // Lokale Kalendertage als fortlaufende Nummern, auch beim Wechsel der Sommerzeit.
 function trainingDay(t){
  const d=new Date(t)
@@ -6662,7 +6775,7 @@ function setView0(v){
   msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
  if(mode=='game'){mode='learn';prevKey=null}
  if(v==='mini'){BOOT=false;return}
- if(sp){oTab('spiel','list');loadCust();renderChars();loadBots();loadOppResults();BOOT=false;{const R=spLoad();if(R){SP.c=R.c;ls.set('ot-char',R.c);side=R.side;SP.resume=R;try{renderChars()}catch(e){stErr(e)}}}setMode('play',true);return}
+ if(sp){loadCust();loadBots();loadOppResults();BOOT=false;if(SP.startMoves&&SP.startMoves.length){oTab('spiel','list');renderChars();setMode('play',true);return}spSelEnter('list');return}
  if(v=='gegner'){oTab('gegner','list');$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);loadCust();BOOT=false;openPrep(ls.get('ot-gegner',SP.c));loadBots();return}
  if(v=='taktik'){BOOT=false;tacOpen();return}
  if(v=='endspiel'){BOOT=false;endOpen();return}

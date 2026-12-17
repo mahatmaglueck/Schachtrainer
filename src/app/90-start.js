@@ -35,7 +35,7 @@ function setView0(v){
   msg('');trace('');flip=GV.my=='b';BOOT=false;gRender();draw();return}
  if(mode=='game'){mode='learn';prevKey=null}
  if(v==='mini'){BOOT=false;return}
- if(sp){oTab('spiel','list');loadCust();renderChars();loadBots();loadOppResults();BOOT=false;{const R=spLoad();if(R){SP.c=R.c;ls.set('ot-char',R.c);side=R.side;SP.resume=R;try{renderChars()}catch(e){stErr(e)}}}setMode('play',true);return}
+ if(sp){loadCust();loadBots();loadOppResults();BOOT=false;if(SP.startMoves&&SP.startMoves.length){oTab('spiel','list');renderChars();setMode('play',true);return}spSelEnter('list');return}
  if(v=='gegner'){oTab('gegner','list');$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);loadCust();BOOT=false;openPrep(ls.get('ot-gegner',SP.c));loadBots();return}
  if(v=='taktik'){BOOT=false;tacOpen();return}
  if(v=='endspiel'){BOOT=false;endOpen();return}

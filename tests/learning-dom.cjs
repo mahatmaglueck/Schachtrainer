@@ -198,6 +198,69 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+async function checkPlaySelection(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide'),sel=()=>w.document.body.classList.contains('spsel')
+ const esc=()=>q('#spmod').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
+ // Spielen öffnet die Auswahl: kein Brett, kein Rückweg, genau eine Hauptaktion
+ assert.ok(sel()&&hidden('#spcrumb')&&!hidden('#sotabs'))
+ assert.equal(w.document.querySelectorAll('#scur .btn.pri').length,1)
+ const id=run('spCand().id')
+ assert.ok(q(`#scur [data-sp=quick][data-spc="${id}"]`))
+ // Menüwechsel startet nichts
+ run("setView('coach');setView('spiel')")
+ assert.ok(sel()&&run("ls.get('ot-spsave','')")==='')
+ // Schnellstart genau einmal
+ q('#scur [data-sp=quick]').click()
+ assert.ok(!sel()&&!hidden('#spcrumb')&&hidden('#sotabs'))
+ assert.equal(run("mode+'|'+SP.c+'|'+side+'|'+game.history().length"),'play|'+id+'|w|0')
+ // Laufende Partie: Rückweg sichert, Uhr ruht, Karte bietet Fortsetzen
+ const save=JSON.stringify({c:id,side:'w',m:['e2e4','e7e5','g1f3','b8c6'],ck:{w:582000,b:591000},tc:'10+5',say:'',ts:Date.now()})
+ run(`ls.set('ot-spsave',${JSON.stringify(save)})`)
+ q('#spback').click()
+ assert.ok(sel()&&!run('ckOn()'))
+ assert.ok(q('#scur [data-sp=resume]')&&q('#scur [data-sp=setup]'))
+ assert.match(q('#scur').textContent,/Du bist am Zug · 3\. Zug/)
+ assert.match(q('#scur').textContent,/9:42 verbleibend/)
+ // Einrichtung ansehen, Gegner, Farbe und Zeit ändern und abbrechen: Stand bleibt
+ q('#scur [data-sp=setup]').click()
+ assert.ok(!hidden('#spsetup')&&hidden('#scur')&&!hidden('#spsetx'))
+ assert.equal(w.document.querySelectorAll('#spsetup .btn.pri').length,1)
+ q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sptc="5+3"]').click()
+ assert.equal(run("SPV.d.col+'|'+SPV.d.tc"),'b|5+3')
+ assert.ok(q('#spsetup .sprow.lockd')===null||!q('#spsetup .sprow.lockd').matches('button'))
+ const other=[...w.document.querySelectorAll('#spsetup button.sprow:not([disabled])')].map(b=>b.dataset.spc).find(x=>x!=id)
+ if(other){q(`#spsetup [data-spc="${other}"]`).click();assert.equal(run('SPV.d.c'),other);assert.ok(sel())}
+ q('#spsetx').click()
+ assert.ok(sel()&&hidden('#spsetup')&&run("ls.get('ot-spsave','')")===save)
+ assert.equal(run("ls.get('ot-ngcol','w')+'|'+CK.tc"),'w|off')
+ // Start mit vorhandener Partie: erst Bestätigung; Zurück und Escape lassen alles unverändert
+ q('#scur [data-sp=setup]').click();q('#spsetup [data-sp=go]').click()
+ assert.ok(q('#spmod')&&!hidden('#spmod')&&sel())
+ q('#spmod [data-spno]').click()
+ assert.ok(hidden('#spmod')&&sel()&&run("ls.get('ot-spsave','')")===save)
+ q('#spsetup [data-sp=go]').click();esc()
+ assert.ok(hidden('#spmod')&&sel()&&run("ls.get('ot-spsave','')")===save)
+ // Fortsetzen: exakte Stellung, Farbe, Uhr
+ q('#spsetx').click();q('#scur [data-sp=resume]').click()
+ assert.ok(!sel())
+ assert.equal(run("game.history().join(' ')+'|'+side+'|'+CK.tc+'|'+CK.t.w+'|'+CK.t.b"),'e4 e5 Nf3 Nc6|w|10+5|582000|591000')
+ // Ersetzen nach Bestätigung startet genau eine neue Partie
+ q('#spback').click();q('#scur [data-sp=setup]').click();q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sp=go]').click()
+ q('#spmod [data-spyes]').click()
+ assert.ok(!sel()&&hidden('#spmod'))
+ assert.equal(run("game.history().length<=1"),true)
+ assert.equal(run("side"),'b')
+ // Rivalen: Abbruch ändert weder RV.active noch die nächste Partie
+ run("RV.active=null;ls.set('ot-spsave','')");q('#spback').click()
+ run(`rvChallenge(${JSON.stringify(id)})`)
+ assert.ok(run('SPV.d.rv')&&run('RV.active')===null&&q('#spsetup .sprv'))
+ q('#spsetx').click()
+ assert.equal(run('RV.active'),null)
+ run(`rvChallenge(${JSON.stringify(id)})`);q('#spsetup [data-sp=go]').click()
+ assert.equal(run('RV.active'),id)
+ run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
+}
 async function checkMyGames(w,wait){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide')
  // Kein Import mehr im Zahnrad und keine Freischaltung über STG_EL
@@ -580,7 +643,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
