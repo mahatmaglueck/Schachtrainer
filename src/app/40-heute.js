@@ -98,13 +98,26 @@ function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begei
 // Nur tatsächlich ausgewertete Partien zitieren. Der Tagesplan bleibt unverändert.
 function tdWelcome(id,weak,first){
  if(id==='erna'&&first?.action==='opening')return stT(['Der Apfelkuchen ist noch im Ofen, Kind. Setz dich zu mir ans Brett!','The apple pie is still in the oven, dear. Come sit at the board!'])
- if(id==='theo'&&TV.data){
+ if(id==='theo'&&TV.data&&(!first||first.action==='tac'&&first.theme==='hangingPiece'&&!first.solved)){
   const w=(TV.sk||tvSkills()).W
   if(w?.motG&&w.mot.hang>0)return T('tv.mot.hang',{n:w.mot.hang})+' '+stT(['Was steht nach deinem Zug ungedeckt?','What will be undefended after your move?'])
-  if(w?.g&&weak&&({open:w.o,mid:w.m,end:w.e,tac:w.motG,safe:w.motG})[weak.k])
+  if(!first&&w?.g&&weak&&({open:w.o,mid:w.m,end:w.e,tac:w.motG,safe:w.motG})[weak.k])
    return stT(['In deinen Partien sehe ich Übungsbedarf im Bereich „{t}“.','Your games suggest we work on {t}.']).replace('{t}',weak.l)
  }
  return stT(TD_HI[id]||TD_HI.gustav)
+}
+// Die Momentaufnahme des Tagesplans ist maßgeblich, auch nach einem Sprachwechsel.
+function tdFocus(item){
+ if(!item)return ''
+ if(item.action==='opening'&&item.lesson){
+  const o=item.lesson
+  if(o.count>1&&['see','guide','recall'].includes(o.stage))
+   return T('focus.'+o.stage,{line:trRaw(o.name),n:o.count,side:trRaw(o.side==='b'?'Schwarz':'Weiß')})
+ }
+ if(item.action==='tac'&&item.solved>0&&item.solved<item.target)
+  return T('focus.tactic',{theme:tvTheme(item.theme),done:item.solved,total:item.target})
+ if(item.action==='end'&&item.s)return item.t+' · '+item.s
+ return item.f||''
 }
 function tdRows(items,offset=0){
  return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
@@ -113,12 +126,13 @@ function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
  JourneyAtlas.unmount();
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
- const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):`${tdWelcome(co.id,weak,first)} ${(first&&first.f)||''}`.trim();
+ const focus=tdFocus(first)
+ const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus].filter(Boolean).join(' ')
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  if(view==='training'){
-  trainingRender(el,{tasks,extras,co,first,mins,say:first?.f||say,date,scene})
+  trainingRender(el,{tasks,extras,co,first,mins,say:focus||say,date,scene})
   return
  }
  const a=hjActive(),chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;

@@ -40,6 +40,11 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Bei 390 px eine Spalte, ab Platz für zwei vollständige Kacheln zwei, höchstens zwei. Höhe nach Inhalt. Titel, Status und Ortsnamen umbrechen lassen. Keine Ellipsen und kein horizontaler Seitenlauf. Mindestens `--tap` je Aktion, sichtbarer `:focus-visible`-Rahmen. Status auch ohne Farbe eindeutig.
 - Kurze Du-Texte in allen elf Sprachen über `T` bzw. `stT`. Ganze Sätze mit Platzhaltern und lokalisierte Datumsformate verwenden.
 
+### Persönliche Ansprache
+
+- Heute und Tagesplan verwenden dieselbe nächste offene Aufgabe. Eröffnungsname, Farbe, Abschnitt und gelöste Taktikaufgaben stammen aus dem gespeicherten Plan. Trainerhinweise zu Fehlern nur mit passender Auswertung und passender Übung anzeigen.
+- Reisegegner dürfen vor der freien Partie einen kurzen Satz sagen. Beim Fortsetzen, für eigene Bots und für den Schatten entfällt die Einladung. Begrüßungen verdecken das Brett nie. Ergebnisbilder bleiben an die beendete Partie gebunden.
+
 ### Verbindliche Regeln für Spielen
 
 - Der reguläre Einstieg öffnet die Spielauswahl ohne Brett und ohne Brettaktionen (`body.spsel`). `#sotabs` verwendet `.seg.tabs` für Bots, Freunde und Live. Freischaltungen bleiben wirksam. Die Kopfzeile `.top` mit `#sw` und Zahnrad bzw. Fokusknopf bleibt in jeder Ansicht gleich groß und gleich positioniert.

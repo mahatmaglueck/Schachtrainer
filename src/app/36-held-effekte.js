@@ -8,11 +8,8 @@ function fxLevel(){let v=ls.get('ot-fx','voll');if(!['voll','dezent','aus'].incl
 .fxp{position:absolute;pointer-events:none}
 .fxp .pc{position:absolute;inset:3%}
 .fxsh{position:absolute;inset:0;background:var(--art-black);border-radius:var(--r-m);opacity:0}
-.fxsc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);pointer-events:auto;cursor:pointer}
+.fxsc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-3);pointer-events:none}
 .fxpo{width:min(52%,230px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid var(--art-gold);background:var(--art-amber90) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:min(22cqw,90px);line-height:1}
-.fxbu{position:relative;max-width:82%;background:var(--art-white);color:var(--art-grey17);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);font-size:var(--fs-m);line-height:1.45;text-align:center;opacity:0}
-.fxbu:before{content:"";position:absolute;top:-8px;left:50%;margin-left:calc(var(--sp-1) * -2);border:8px solid transparent;border-top:0;border-bottom-color:var(--art-white)}
-.fxbu b{display:block;font-weight:var(--fw-b);font-size:var(--fs-xs);color:var(--art-amber28);margin-bottom:calc(var(--sp-1) * 0.5)}
 .fxmini{position:absolute;top:4%;right:4%;width:24%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--art-gold);background:var(--art-amber90) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:9cqw}
 `;document.head.appendChild(st)}
 function fxBoard(){for(const id of['zboard','board']){const b=$(id);if(b&&b.offsetParent&&b.offsetWidth>0&&b.__cg)return b}return null}
@@ -39,25 +36,27 @@ function fxPort(el,c,emo){const id=c&&c.id,u=fxImg(id,emo),fb=id&&HJ_PORT.includ
 function fxMini(emo){if(fxLevel()=='aus')return;const L=fxLayer();if(!L)return;const c=curChar();const m=fxEl(L.l,{},'fxmini');fxPort(m,c,emo);
  fxA(m,[{transform:'scale(.3)',opacity:0},{transform:'scale(1.1) rotate(-5deg)',opacity:1,offset:.25},{transform:'rotate(5deg)',offset:.4},{transform:'none',opacity:1,offset:.85},{opacity:0}],{duration:2200,rm:1})}
 function fxClear(){document.querySelectorAll('.fxl').forEach(l=>l.innerHTML='')}
-/* kind: start | matt | jubel; Text nur beim Start in der Blase, sonst unter dem Brett */
-function fxScene(kind,txt){
- const lv=fxLevel();if(lv=='aus'||view!='spiel')return;const c=curChar();if(!c)return;
- setTimeout(()=>{const L=fxLayer();if(!L)return;const{l}=L;l.querySelectorAll('.fxsh,.fxsc').forEach(e=>e.remove());
-  const sh=fxEl(l,{},'fxsh'),sc=fxEl(l,{},'fxsc');
-  sc.innerHTML=`<div class="fxpo"></div>${kind=='start'&&txt?`<div class="fxbu"><b>${esc(c.n)}</b><span></span></div>`:''}`;
-  const po=sc.querySelector('.fxpo'),bu=sc.querySelector('.fxbu');fxPort(po,c,kind=='start'?'mut':kind);
-  const close=()=>{fxA(sh,[{opacity:.5},{opacity:0}],{duration:300,rm:1});fxA(sc,[{opacity:1},{opacity:0}],{duration:300,rm:1})};
-  sc.onclick=close;if(kind!='start')sc.style.pointerEvents='none';setTimeout(()=>{try{sh.remove();sc.remove()}catch(x){}},(kind=='start'?Math.min(9000,2600+(txt||'').length*45):3800)+900);
+/* Die Stellung bleibt beim Start frei. Nur das Ergebnis hat eine eigene Szene. */
+function fxScene(kind){
+ if(kind!=='matt'&&kind!=='jubel')return
+ const lv=fxLevel(),party=game
+ if(lv==='aus'||view!=='spiel'||!party)return
+ const c=curChar();if(!c)return
+ setTimeout(()=>{
+  if(view!=='spiel'||mode!=='play'||game!==party||SPV.sel)return
+  const L=fxLayer();if(!L)return;const{l}=L;l.querySelectorAll('.fxsh,.fxsc').forEach(e=>e.remove())
+  const sh=fxEl(l,{},'fxsh'),sc=fxEl(l,{},'fxsc'),po=fxEl(sc,{},'fxpo')
+  fxPort(po,c,kind)
+  const close=()=>{fxA(sh,[{opacity:.5},{opacity:0}],{duration:300,rm:1});fxA(sc,[{opacity:1},{opacity:0}],{duration:300,rm:1})}
+  setTimeout(()=>{sh.remove();sc.remove()},4700)
   const dim=lv=='voll'?.5:.35;fxA(sh,[{opacity:0},{opacity:dim}],{duration:400});
   const K=lv=='dezent'?[{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}]:
-   kind=='start'?[{transform:'translateY(-60%) scale(.6)',opacity:0},{transform:'translateY(4%) scale(1.05)',opacity:1,offset:.7},{transform:'none',opacity:1}]:
    kind=='matt'?[{transform:'translateX(-140%) rotate(-540deg) scale(.15)',opacity:0},{transform:'rotate(0) scale(1.12)',opacity:1,offset:.75},{transform:'none',opacity:1}]:
    [{transform:'scale(.3)',opacity:0},{transform:'scale(1.15) translateY(-6%)',opacity:1,offset:.5},{transform:'translateY(2%)',offset:.75},{transform:'none',opacity:1}];
   const dur=lv=='dezent'?400:kind=='matt'?1300:800;fxA(po,K,{duration:dur,easing:'cubic-bezier(.2,.8,.3,1)'});
   if(kind=='matt'&&lv=='voll')setTimeout(()=>{if(po.isConnected)po.animate([{transform:'none'},{transform:'rotate(-6deg)'},{transform:'rotate(6deg)'},{transform:'none'}],{duration:500,iterations:2})},dur+100);
-  if(bu){setTimeout(async()=>{if(!bu.isConnected)return;fxA(bu,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:300});const sp=bu.querySelector('span');for(let i=0;i<=txt.length&&sp.isConnected;i+=2){sp.textContent=txt.slice(0,i);await new Promise(r=>setTimeout(r,lv=='dezent'?5:24))}sp.textContent=txt},dur-100)}
-  const stay=kind=='start'?Math.min(9000,2600+(txt||'').length*45):3800;setTimeout(()=>{if(sc.isConnected)close()},stay);
- },kind=='start'?120:350)}
+  const stay=3800;setTimeout(()=>{if(sc.isConnected)close()},stay);
+ },350)}
 
 /* Jedes Brett beobachten: erkennt einen einzelnen Schlagzug aus dem Vorher/Nachher der Felder (Lernen, Üben, Aufgaben, Analyse, Spiel) */
 function fxSnap(b){const m={},B=(b&&b.__cgB)||{};for(const k in B){const p=B[k];m[k]=(p==p.toUpperCase()?'w':'b')+p.toLowerCase()}return m}
