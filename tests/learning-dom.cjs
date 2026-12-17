@@ -265,6 +265,34 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+async function checkBoardKeyboard(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
+ q('#scur [data-sp=quick]').click()
+ await new Promise(r=>setTimeout(r,20))
+ const b=q('#board')
+ assert.ok(b.__cg,"Brett ohne Chessground")
+ assert.equal(b.tabIndex,0)
+ assert.ok(b.getAttribute('aria-label'))
+ const key=k=>b.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true}))
+ b.focus();b.dispatchEvent(new w.FocusEvent('focus'))
+ assert.equal(b.__kbSq,'e2')
+ assert.match(b.querySelector('.cgkbl').textContent,/e2, Bauer \(weiß\)/)
+ // Auswahl und Escape
+ key('Enter');await new Promise(r=>setTimeout(r,10))
+ assert.equal(run('sel'),'e2')
+ key('Escape');await new Promise(r=>setTimeout(r,10))
+ assert.ok(!run('sel'))
+ // Zug e2–e4 nur mit der Tastatur
+ key('Enter');await new Promise(r=>setTimeout(r,10))
+ key('ArrowUp');key('ArrowUp')
+ assert.equal(b.__kbSq,'e4')
+ key('Enter');await new Promise(r=>setTimeout(r,30))
+ assert.equal(run("game.history()[0]"),'e4')
+ // Gedrehtes Brett: Pfeil nach oben geht Richtung Reihe 1
+ b.__cgFlip=true;b.__kbSq='e4';key('ArrowUp');assert.equal(b.__kbSq,'e3');b.__cgFlip=false
+ run("reqId++;ls.set('ot-spsave','');setView('coach')")
+}
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  // 01: Überspringen einer offenen Standardaufgabe meldet nichts an den Server
@@ -1030,7 +1058,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

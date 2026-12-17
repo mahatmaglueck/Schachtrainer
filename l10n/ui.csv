@@ -2812,3 +2812,10 @@ Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.,With a hint the puzz
 Wertung {d}.,Rating {d}.,Classement {d}.,Puntuación {d}.,Pontuação {d}.,Рейтинг {d}.,Rating {d}.,Punteggio {d}.,Ranking {d}.,レーティング {d}。,等级分 {d}。
 Vorheriger Tag,Previous day,Jour précédent,Día anterior,Dia anterior,Предыдущий день,Vorige dag,Giorno precedente,Poprzedni dzień,前の日,前一天
 Nächster Tag,Next day,Jour suivant,Día siguiente,Dia seguinte,Следующий день,Volgende dag,Giorno successivo,Następny dzień,次の日,后一天
+leer,empty,vide,vacía,vazia,пусто,leeg,vuota,puste,空き,空
+weiß,white,blanc,blanco,branco,белый,wit,bianco,biały,白,白
+schwarz,black,noir,negro,preto,чёрный,zwart,nero,czarny,黒,黑
+"Schachbrett. Pfeiltasten bewegen, Eingabe wählt und zieht, Escape hebt die Auswahl auf.","Chessboard. Arrow keys move, Enter selects and moves, Escape clears the selection.","Échiquier. Les flèches déplacent, Entrée sélectionne et joue, Échap annule la sélection.","Tablero. Las flechas mueven, Intro selecciona y juega, Escape anula la selección.","Tabuleiro. As setas movem, Enter seleciona e joga, Escape cancela a seleção.","Шахматная доска. Стрелки перемещают, Enter выбирает и ходит, Escape снимает выбор.","Schaakbord. Pijltjes verplaatsen, Enter kiest en zet, Escape heft de keuze op.","Scacchiera. Le frecce spostano, Invio seleziona e muove, Esc annulla la selezione.","Szachownica. Strzałki przesuwają, Enter wybiera i wykonuje ruch, Escape anuluje wybór.",チェス盤。矢印キーで移動、Enterで選択して指す、Escapeで選択解除。,棋盘。方向键移动，回车选择并走子，Esc 取消选择。
+gewählt: {s},selected: {s},sélection : {s},seleccionada: {s},selecionada: {s},выбрано: {s},gekozen: {s},selezionata: {s},wybrano: {s},選択中：{s},已选：{s}
+Weiß am Zug,White to move,Les Blancs jouent,Juegan las blancas,Brancas jogam,Ход белых,Wit aan zet,Muove il Bianco,Ruch białych,白番,白方走棋
+Schwarz am Zug,Black to move,Les Noirs jouent,Juegan las negras,Pretas jogam,Ход чёрных,Zwart aan zet,Muove il Nero,Ruch czarnych,黒番,黑方走棋

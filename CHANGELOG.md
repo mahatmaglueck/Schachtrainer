@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.57.0 – 2026-12-17
+- Alle Bretter lassen sich ohne Maus bedienen: Mit Tab aufs Brett, Pfeiltasten bewegen einen sichtbaren Rahmen (auch bei gedrehtem Brett richtig herum), Eingabe oder Leertaste wählt eine Figur und zieht, Escape hebt die Auswahl auf. Rochade und Umwandlung laufen wie beim Tippen.
+- Screenreader lesen Feld, Figur, Auswahl und Zugrecht vor.
+
 ## 1.56.0 – 2026-12-17
 - Fortschritt mit klaren Namen: Der Tagesplan zählt „Aufgaben“, das Tagesziel „Übungen“.
 - Taktik: Nach einer Aufgabe mit Tipp oder Fehlversuch steht, wie sich die Wertung ändert. Die Erklärung unter „Passend“ nennt alle Fälle, auch dass Überspringen nicht zählt.
