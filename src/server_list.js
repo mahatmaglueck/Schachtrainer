@@ -97,9 +97,45 @@ function srvSave(part){
  clearTimeout(edit.timer)
  edit.timer=setTimeout(async()=>{
   pendingEdits.delete(id)
-  try{await api('api/games/'+id,{method:'PUT',body:JSON.stringify(edit.body)})}
+  try{
+   await api('api/games/'+id,{method:'PUT',body:JSON.stringify(edit.body)})
+   // Nach bestätigter Analyse auch bei offenem Tab den nächsten Tagesplan versorgen.
+   const game=TV.data?.games?.find(g=>g.id===id)
+   if(game&&edit.body.summary){
+    game.summary=edit.body.summary
+    if(edit.body.my_color)game.my_color=edit.body.my_color
+    delete game.bad
+    TV.sk=null
+   }
+  }
   catch(e){log('Speichern','fehlgeschlagen: '+e.message);msg('Speichern auf dem Server fehlgeschlagen – lokal bleibt alles erhalten.','bad')}
  },700)
+}
+// Gleiche Motive und Übungsdaten wie in der serverseitigen Analyse.
+function srvMotifs(s){
+ if(!GV.myKnown)return
+ const mot={hang:0,mate:0,mated:0,other:0},ex=[]
+ let assessed=0
+ GV.cls.forEach((c,i)=>{
+  if(!c||c.unsure||!myMove(i))return
+  const a=GV.an[i],b=GV.an[i+1]
+  if(![a,b].every(e=>e&&(e.src==='Regel'||e.depth>=10)))return
+  assessed++
+  let type
+  if(c.k==='mmate')type='mate'
+  else if(c.k==='blun'||c.k==='mist'){
+   if(isMateFor(b,GV.my==='w'?'b':'w'))type='mated'
+   else{
+    const target=b.best&&new Chess(GV.fens[i+1]).get(b.best.slice(2,4))
+    type=target?.color===GV.my?'hang':'other'
+   }
+  }else return
+  mot[type]++
+  if(i>0&&a.best&&a.best===a.pv?.[0]&&a.best!==GV.uci[i]&&ex.length<12)
+   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],loss:Math.round(Math.max(0,c.drop)*50)})
+ })
+ if(assessed)Object.assign(s,{src:'app',mot})
+ if(ex.length)s.ex=ex
 }
 function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun||0,mist:c.mist||0,inacc:c.inacc||0};
  {const L=puzzleList(),r=P.res||{};s.pz=L.length;s.ok=L.filter(k=>r[k]=='ok').length;s.retry=L.filter(k=>r[k]=='retry').length;s.fail=L.filter(k=>r[k]=='fail').length}
@@ -109,7 +145,7 @@ function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun|
   for(let i=0;i<GV.san.length;i++){if(!myMove(i))continue;const p=ph[phase(i)],x=GV.cls[i];p[3]++;
    if(x&&(x.k=='blun'||x.k=='mmate'))p[0]++;else if(x&&x.k=='mist')p[1]++;else if(x&&x.k=='inacc')p[2]++;
    const a=GV.an[i],b=GV.an[i+1];if(a&&b){const d=Math.max(0,pov(a,GV.my)-pov(b,GV.my))*50;acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)))}}
-  s.ph=ph;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
+  s.ph=ph;srvMotifs(s);if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length)}catch(e){stErr(e)}
  return s}
 function srvAfterAnalysis(){
  const keys=keyMoves().filter(k=>isErr(k));const thumb=keys.length?GV.fens[keys[0]]:GV.fens[GV.fens.length-1];

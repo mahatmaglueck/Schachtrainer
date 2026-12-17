@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.53.0 – 2026-12-17
+- Die fünf Trainer stellen dir am Taktikbrett unterschiedliche Fragen. Erna zeigt dir direkt die Figur. Die anderen geben dir zuerst einen Hinweis zur Stellung.
+- Bei längeren Aufgaben kannst du für jeden eigenen Zug erneut einen Tipp holen. Die vollständige Lösung siehst du erst auf Wunsch.
+- Der Tagesplan greift wiederkehrende Situationen aus deinen analysierten Partien auf. Dein Mentor nennt die Zahl der betroffenen Partien und schlägt eine passende Taktikübung vor.
+- Auch die manuelle Analyse speichert jetzt erkannte Motive und passende Stellungen für „Deine Fehler“. Der heutige Plan bleibt erhalten.
+
+## 1.52.0 – 2026-12-17
+- Dein Tagesplan greift Taktikthemen wieder auf, bei denen du zuletzt öfter Hilfe gebraucht oder die Lösung angesehen hast. Dein Mentor zeigt dir, wie viele Aufgaben du auf Anhieb gelöst hast.
+- Übersprungene Aufgaben zählen dabei nicht. Zwei verschiedene Aufgaben in Folge auf Anhieb gelöst? Dann hat das Thema keinen Vorrang mehr.
+
+## 1.51.0 – 2026-12-17
+- Die Partieanalyse zeigt dir die wichtigen Momente und die passenden Übungsstellungen. Vom Überblick aus kannst du eine Stellung selbst lösen, bevor du den besseren Zug siehst.
+- Nach dem letzten Moment führt die Analyse zurück zum Überblick. Dort kannst du noch offene oder mit Hilfe gelöste Stellungen wiederholen.
+- „Selbst versuchen“ gilt für einen Zug. Deine Einstellung zum automatischen Selbstlösen bleibt erhalten.
+
 ## 1.50.0 – 2026-12-17
 - Unter „Deine Entwicklung“ siehst du deine Trainingstage der letzten Woche. Sobald Vergleichswerte vorliegen, zeigen dir die Kurven für Elo, Taktik und Genauigkeit den Startwert, den neuesten Wert und den Zeitraum.
 - Gold kennzeichnet die Hauptaktion, die Akzentfarbe markiert Auswahl und Orientierung. Überschriften, Spieltexte und Bedienelemente folgen gemeinsamen Schriftregeln.
