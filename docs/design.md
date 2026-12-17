@@ -80,6 +80,12 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Bei 390 px eine Spalte mit umbrechenden Filtern und vollständigen Beschriftungen. Vorhandene Theme-, Schrift-, Abstands- und Rundungsvariablen sowie `--tap` verwenden. Texte in allen elf Sprachen über `T` oder `stT`.
 - Prolog, Freischaltungen, Rundgang und Leerzustände nennen dasselbe Ziel. Kapitel 5 führt Fridolin und „Dein Schatten“ ein und öffnet „Meine Partien“.
 
+### Partieanalyse und Übung
+
+- „Meine Partien“ öffnet die gewählte Partie im vorhandenen Analysebereich. Der Überblick nennt die Zahl der eigenen wichtigen Momente und die Zahl der Übungsstellungen getrennt. Nur verlässliche Fehler mit einer passenden Fortsetzung und bekannte Theorieabweichungen gehören in die Übungsrunde. Theorieabweichungen sind kein Beleg für schlechte Züge.
+- „Stellungen üben“ öffnet die vorhandenen Fehler-Puzzles vor dem gespielten Zug. Noch offene und mit Hilfe gelöste Stellungen haben Vorrang. Während der Suche bleiben Bewertung und Lösung verborgen. Gibt es keine geeignete Stellung, führt die Hauptaktion zu den Momenten oder zum Nachspielen. Kein inaktiver Übungsknopf.
+- „Selbst versuchen“ verändert die dauerhafte Einstellung zum Selbstlösen nicht. Nach dem letzten Moment und nach der Übungsrunde kommt wieder der Überblick. „Meine Partien“ führt zur gewählten Zeile zurück. Eine verspätete Prüfung darf keine andere Stellung bewerten.
+
 ## 2. Bausteinkatalog
 
 | Zweck | Baustein und Einsatz |
@@ -133,7 +139,7 @@ Der Quelltest durchsucht eigene HTML-, CSS- und JavaScript-Dateien unter `src/`,
 
 Alle geprüften Quellen müssen ohne historische Ausnahmen bestehen. Die Palette für Grafiken liegt in `src/app/00-art.js`, die CSS-Farben im Theme. Dynamische Maße, Bildquellen und Positionen werden als benannte CSS-Variablen übergeben. Sichtbare HTML-Beschriftungen werden getrennt von internen Icon-Schlüsseln geprüft.
 
-Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielauswahl, Rivalen mit zuletzt gespielten Gegnern, Spieleinrichtung, Spielpartie, Reisekarte, Kapitel mit Nebenabenteuern, Minispiel-Erststart, Minispielbrett, Profil ohne und mit Vergleichswerten und Meine Partien entstehen 84 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
+Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielauswahl, Rivalen mit zuletzt gespielten Gegnern, Spieleinrichtung, Spielpartie, Reisekarte, Kapitel mit Nebenabenteuern, Minispiel-Erststart, Minispielbrett, Profil ohne und mit Vergleichswerten, Meine Partien, Analyseüberblick, Übungsstellung und Lösung entstehen 102 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
 
 Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.html` öffnen. Die Galerie zeigt helle und dunkle Varianten nebeneinander. Vor dem Zusammenführen mit dem letzten Stand und mit einer bestehenden Ansicht vergleichen. Insbesondere Textumbruch, Fokus, Kontrast, Knopfreihen und den nächsten Schritt kontrollieren. Neue Dialoge, seltene Spielzustände und das Turnier zusätzlich manuell prüfen.
 
