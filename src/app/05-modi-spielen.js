@@ -94,5 +94,5 @@ async function makeBot(site,name){
 async function loadOppResults(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/games?source=trainer&limit=100');const m={};
-  j.games.forEach(g=>{const nm=(g.my_color=='w'?g.black:g.white)||'';const k=nm.split(' (≈')[0];(m[k]=m[k]||[]).push(g.summary)});SP.res=m;if(view=='spiel')renderChars()}catch(e){stErr(e)}
+  j.games.forEach(g=>{const nm=(g.my_color=='w'?g.black:g.white)||'';const k=nm.split(' (≈')[0];(m[k]=m[k]||[]).push(g.summary)});SP.res=m;SP.recent=[...new Set(j.games.map(g=>((g.my_color=='w'?g.black:g.white)||'').split(' (≈')[0]).filter(Boolean))];if(view=='spiel')renderChars()}catch(e){stErr(e)}
 }

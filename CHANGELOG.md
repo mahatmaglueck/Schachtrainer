@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.48.0 – 2026-12-17
+- Spielen → Bots: Neben der Startkarte stehen jetzt „Rivalen sind zurück“ mit der Rechnung zum Bonus (z. B. 900 + 200 = 1.100 Elo) und „Zuletzt gespielt“ mit bis zu zwei weiteren Gegnern aus deinen bisherigen Partien. Ein Klick öffnet die Einrichtung, der Rivalenbonus gilt erst nach dem Start.
+- Spielen → Freunde: Partien, in denen du am Zug bist, stehen oben, danach wartende und beendete. Kann die Liste nicht geladen werden, erscheint „Erneut versuchen“ statt einer scheinbar leeren Liste.
+- Die Treppe „Schritt für Schritt gegen …“ (Vorgabepartien) erscheint wieder in der Startkarte. Sie fehlte seit 1.44.0.
+
 ## 1.47.0 – 2026-12-17
 - Trainerrollen klarer: Begleitet heute ein anderer Mentor als dein persönlicher Trainer den Tagesplan, steht dabei „Mentor in Kapitel 3“. Im Profil siehst du beim persönlichen Trainer, wer heute den Tagesplan übernimmt.
 - Meine Partien erklärt bei leerer Liste, wozu die eigenen Partien dienen: „Lerne aus deinen eigenen Partien“.

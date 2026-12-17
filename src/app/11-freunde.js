@@ -5,8 +5,10 @@ function mtStatus(d){if(d.status=='active')return d.myTurn?T('mt.yourturn'):T('m
  const win=(d.result=='1-0'&&d.my=='w')||(d.result=='0-1'&&d.my=='b');return (d.result=='1/2-1/2'?T('mt.draw'):win?T('mt.won'):T('mt.lost'))+' · '+T('mt.reason.'+(d.reason||'draw'))}
 async function mtList(){const el=$('so-friends');
  if(!mtOK()){el.innerHTML=`<p class="hint">${esc(T('mt.server'))}</p>`;return}
- try{MT.list=await api('/api/matches')}catch(e){MT.list=[]}mtRender()}
-function mtRender(){const el=$('so-friends');if(!el)return;const L=MT.list||[];
+ try{MT.list=await api('/api/matches');MT.err=false}catch(e){stErr(e);MT.list=MT.list||[];MT.err=true}mtRender()}
+function mtRank(d){return d.status=='active'?(d.myTurn?0:1):2}
+function mtRender(){const el=$('so-friends');if(!el)return;const L=(MT.list||[]).map((d,i)=>[d,i]).sort((a,b)=>mtRank(a[0])-mtRank(b[0])||a[1]-b[1]).map(x=>x[0]);
+ if(MT.err&&!L.length){el.innerHTML=`<div class="gcard mterr" role="status"><p class="hint">${esc(stT(['Deine Partien konnten gerade nicht geladen werden.','Your games could not be loaded right now.']))}</p><button type="button" class="btn" id="mtretry">${esc(stT(['Erneut versuchen','Try again']))}</button></div><p class="mthint">${esc(T('mt.fair'))}</p>`;$('mtretry').onclick=()=>{$('mtretry').disabled=true;mtList()};return}
  const open=MT.newOpen||!L.length;let h=!open?`<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`:`<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">`+
   MT.res.map(u=>`<button type="button" class="chip pch${MT.pick&&MT.pick.id==u.id?' on':''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`).join('')+`</div>`+
   

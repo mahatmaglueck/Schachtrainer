@@ -251,7 +251,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=affba654b7',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=7eb0bae2c5',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -740,7 +740,7 @@ async function makeBot(site,name){
 async function loadOppResults(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/games?source=trainer&limit=100');const m={};
-  j.games.forEach(g=>{const nm=(g.my_color=='w'?g.black:g.white)||'';const k=nm.split(' (≈')[0];(m[k]=m[k]||[]).push(g.summary)});SP.res=m;if(view=='spiel')renderChars()}catch(e){stErr(e)}
+  j.games.forEach(g=>{const nm=(g.my_color=='w'?g.black:g.white)||'';const k=nm.split(' (≈')[0];(m[k]=m[k]||[]).push(g.summary)});SP.res=m;SP.recent=[...new Set(j.games.map(g=>((g.my_color=='w'?g.black:g.white)||'').split(' (≈')[0]).filter(Boolean))];if(view=='spiel')renderChars()}catch(e){stErr(e)}
 }
 /* ================= Sprüche, eigene Gegner, Vorbereitung ================= */
 const PIECE_DE={p:'Bauer',n:'Springer',b:'Läufer',r:'Turm',q:'Dame',k:'König'};
@@ -1357,8 +1357,10 @@ function mtStatus(d){if(d.status=='active')return d.myTurn?T('mt.yourturn'):T('m
  const win=(d.result=='1-0'&&d.my=='w')||(d.result=='0-1'&&d.my=='b');return (d.result=='1/2-1/2'?T('mt.draw'):win?T('mt.won'):T('mt.lost'))+' · '+T('mt.reason.'+(d.reason||'draw'))}
 async function mtList(){const el=$('so-friends');
  if(!mtOK()){el.innerHTML=`<p class="hint">${esc(T('mt.server'))}</p>`;return}
- try{MT.list=await api('/api/matches')}catch(e){MT.list=[]}mtRender()}
-function mtRender(){const el=$('so-friends');if(!el)return;const L=MT.list||[];
+ try{MT.list=await api('/api/matches');MT.err=false}catch(e){stErr(e);MT.list=MT.list||[];MT.err=true}mtRender()}
+function mtRank(d){return d.status=='active'?(d.myTurn?0:1):2}
+function mtRender(){const el=$('so-friends');if(!el)return;const L=(MT.list||[]).map((d,i)=>[d,i]).sort((a,b)=>mtRank(a[0])-mtRank(b[0])||a[1]-b[1]).map(x=>x[0]);
+ if(MT.err&&!L.length){el.innerHTML=`<div class="gcard mterr" role="status"><p class="hint">${esc(stT(['Deine Partien konnten gerade nicht geladen werden.','Your games could not be loaded right now.']))}</p><button type="button" class="btn" id="mtretry">${esc(stT(['Erneut versuchen','Try again']))}</button></div><p class="mthint">${esc(T('mt.fair'))}</p>`;$('mtretry').onclick=()=>{$('mtretry').disabled=true;mtList()};return}
  const open=MT.newOpen||!L.length;let h=!open?`<button class="btn" id="mtplus" data-ui="compact">+ ${esc(T('mt.new'))}</button>`:`<div class="mtnew"><b>${esc(T('mt.new'))}</b><input type="search" id="mtq" autocomplete="off" placeholder="${esc(T('mt.search'))}" value="${esc(MT.q)}"><div class="mtres" id="mtres">`+
   MT.res.map(u=>`<button type="button" class="chip pch${MT.pick&&MT.pick.id==u.id?' on':''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`).join('')+`</div>`+
   
@@ -6461,15 +6463,9 @@ function rvAfter(){
  if(res==(side=='w'?'1-0':'0-1')){const r=rvState()[id];r.lv++;r.next=Date.now()+RV_WAIT*RV_DAY;HJ.s.xp=(HJ.s.xp||0)+25;hjSave();
   try{hjToast(r.lv<RV_MAX?stT(['Rivale geschlagen! {n} übt weiter und kommt in 7 Tagen zurück.','Rival beaten! {n} keeps practising and returns in 7 days.']).replace('{n}',c.n):stT(['{n} ist endgültig geschlagen – Respekt!','{n} is beaten for good – respect!']).replace('{n}',c.n),25)}catch(e){stErr(e)}
   try{renderChars()}catch(e){stErr(e)}}}
-/* Karte oben in „Spielen → Bots“ und Hinweis einmal je Rückkehr */
+/* Rivalen erscheinen unter „Spielen → Bots“ in der rechten Spalte (spSide, 48-spielauswahl.js) */
 {const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{rvCard()}catch(e){stErr(e)}return r}}
-function rvCard(){
- const host=$('so-list');if(!host)return;const old=host.querySelector('.rvbox');if(old)old.remove();const due=rvDue();if(!due.length)return;
- const R=rvState(),L=allOpp();
- const h=`<div class="gcard rvbox"><div class="gplayers">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</div>`+due.map(id=>{const c=L.find(x=>x.id==id);if(!c)return'';const lv=(R[id].lv||0)+1;
-  return`<div class="ocur sm"><span class="oav"${hjAv(id)}>${esc(c.e)}</span><div class="rvtx"><b>${esc(c.n)}</b> <span class="elo">≈ ${c.elo+200*lv}</span><div class="hint">${esc(stT(RV_SAY[id]))}</div></div><button class="btn sm" data-rv="${id}">${esc(stT(['Herausfordern','Challenge']))}</button></div>`}).join('')+`</div>`;
- host.insertAdjacentHTML('afterbegin',h);host.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.rv));
- const A=(HJ.s.rivAnn=HJ.s.rivAnn||{});due.forEach(id=>{const k=id+':'+R[id].lv;if(A[k])return;A[k]=1;const c=L.find(x=>x.id==id);if(c)try{hjToast(stT(['{n} ist zurück und will Revanche – unter Spielen.','{n} is back and wants a rematch – under Play.']).replace('{n}',c.n))}catch(e){stErr(e)}})}
+function rvCard(){spSide()}
 /* ================= Würfel-Episoden und persönliche Quests (Heute) =================
    Episode des Tages: fünf Würfe aus den Tabellen der Story-Bibel (Ort, Auftraggeber, Problem, Thema, Wendung),
    fest je Tag. Aufgabe: 2 Taktikaufgaben zum Thema; die Wendung erzählt der Trainer am Ende (+20 XP).
@@ -6573,7 +6569,7 @@ function spSetupClose(){SPV.d=null;SPV.focus=0;spRender();try{$('sph').focus()}c
 
 /* Auswahl darstellen */
 function spRender(){if(view!='spiel')return;renderChars()}
-function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;
+function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spSide()}catch(e){stErr(e)}
  if(!SPV.sel){el.innerHTML=spMini(chosen()?curChar():null);st.classList.add('hide');st.innerHTML='';el.classList.remove('hide');$('spsetx').classList.add('hide');return}
  const setup=!!SPV.d;el.classList.toggle('hide',setup);st.classList.toggle('hide',!setup);$('spsetx').classList.toggle('hide',!setup);$('so-list').classList.toggle('spsetting',setup);
  if(setup){st.innerHTML=spSetupHTML();spBindSetup(st)}else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
@@ -6626,9 +6622,24 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const e0=extEnter;extEnter=function(m){if(view=='spiel')SPV.sel=false;const r=e0.apply(this,arguments);try{if(view=='spiel')spSync()}catch(e){stErr(e)}return r}}
 {const k0=ckOn;ckOn=function(){return!(view=='spiel'&&SPV.sel)&&k0()}}
 {const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
-{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
+{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();if(SPV.sel&&!SPV.d&&!spRaw())vgCard();coPlace()}}catch(e){stErr(e)}return r}}
 rvChallenge=function(id){if(!allOpp().some(x=>x.id==id))return;if(view!='spiel')goTab('spielen');spSetup(id,{rv:1})};
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
+/* Rechte Spalte der Spielauswahl: fällige Rivalen und „Zuletzt gespielt“ (aus SP.recent, kein eigener Speicher) */
+function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!skip.includes(c.id)&&a.indexOf(c)==i).slice(0,2)}
+function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');if(old)old.remove();
+ if(view!='spiel'||!SPV.sel||SPV.d)return;
+ const L=allOpp(),R=rvState(),due=rvDue().filter(id=>spOk(L.find(x=>x.id==id)));
+ const r=spRaw(),cur=r&&spOk(spOpp(r.c))?r.c:(spCand()||{}).id,rec=spRecent([cur].concat(due));
+ if(!due.length&&!rec.length)return;
+ const n=x=>Number(x).toLocaleString(LANG||'de');
+ let h='';
+ if(due.length)h+=`<section class="spsec"><h3 class="sph3">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</h3><div class="tbox">`+due.map(id=>{const c=L.find(x=>x.id==id),b=200*((R[id].lv||0)+1);
+  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Revanche · {a} + {b} = {c} Elo','Rematch · {a} + {b} = {c} Elo',{a:n(c.elo),b:n(b),c:n(c.elo+b)}))}</small></span></button>`}).join('')+`</div></section>`;
+ if(rec.length)h+=`<section class="spsec"><h3 class="sph3">${esc(spS('Zuletzt gespielt','Recently played'))}</h3><div class="tbox">`+rec.map(c=>`<button type="button" class="trow sprow" data-sprec="${esc(c.id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span></button>`).join('')+`</div></section>`;
+ $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${h}</div>`);
+ const el=$('spside');el.querySelectorAll('[data-sprv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.sprv));el.querySelectorAll('[data-sprec]').forEach(b=>b.onclick=()=>spSetup(b.dataset.sprec));
+}
 // Lokale Kalendertage als fortlaufende Nummern, auch beim Wechsel der Sommerzeit.
 function trainingDay(t){
  const d=new Date(t)
