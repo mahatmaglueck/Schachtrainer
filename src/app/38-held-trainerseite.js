@@ -7,6 +7,34 @@ function tvPop(title,nodes,after,origin){let w=$('tvpw');if(!w){w=document.creat
  if(origin)w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
  w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};body.addEventListener('click',e=>{if(e.target.closest('[data-tvgo],.cobtns .btn'))setTimeout(close,0)});if(after)after(body);return w}
 function tvMini(id,ico,lbl,val,sub,extra){return`<button class="tvmt" id="${id}">${ico}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${extra||''}<small>${sub}</small></span></button>`}
+/* „Aus deinen Partien“: beschreibende Beobachtung aus derselben Stichprobe wie der Tagesplan (gameSample/tacticFocus).
+   Liest ot-today nur, erzeugt oder ändert den Plan nie. */
+function devObs(){
+ if(!TV.data)return{state:'loading'}
+ const now=Date.now(),reset=HJ.s.rst||0,games=TV.data.games||[]
+ const sample=ST_LEARNING.gameSample(games,now,reset)
+ if(sample.length<3)return{state:'few',n:sample.length}
+ const range=tvRange(sample[sample.length-1].played_at*1000,sample[0].played_at*1000)
+ let r=null;try{r=ST_LEARNING.tacticFocus(tdEvents().items,now,games,tvPuzzleRating(),reset)}catch(e){stErr(e)}
+ if(!r||!r.motif)return{state:'none',range}
+ return{state:'obs',r,range,plan:devPlan(r)}
+}
+function devPlan(r){let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){return'none'}
+ if(!P||P.v!==2||P.d!==hjToday()||P.coach!==tdMentor().id||!Array.isArray(P.tasks))return'none'
+ const t=P.tasks.find(t=>t.action==='tac'&&!t.done),p=t&&t.practice;if(!t||!p||!p.motif)return'none'
+ if(p.motif!==r.motif||t.theme!==r.theme)return'none'
+ const same=p.hits===r.hits&&p.total===r.total&&p.last===r.last
+ if(!same)return'conflict'
+ if(!Array.isArray(p.ids)||p.ids.join()!==(r.ids||[]).join()||p.from!==r.from||p.to!==r.to)return'none'
+ return'link'}
+function devHTML(){const o=devObs()
+ if(o.state==='loading'||o.state==='none')return''
+ if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${esc(T('dev.minimum',{n:o.n}))}</p></section>`
+ if(o.plan==='conflict')return''
+ const r=o.r
+ return`<section class="tvFrom" aria-labelledby="tvFromH"><div class="tvFromH"><h3 id="tvFromH">${esc(T('dev.fromGames'))}</h3><small>${esc(o.range)}</small></div>
+  <p>${esc(T('dev.'+r.motif,{n:r.hits,m:r.total}))}</p>
+  ${o.plan==='link'?`<div class="tvFromPlan"><b>${esc(T('dev.planned',{theme:tvTheme(r.theme)}))}</b><button type="button" class="btn" id="devPlan">${esc(T('train.preview'))} ${icon('chevron','devGo')}</button></div>`:''}</section>`}
 function tvDevelopment(){
  const block=$('tvDevelopment'),cards=[...$('tvprog').querySelectorAll('.tvpg')]
  const today=trainingDay(Date.now()),history=trainingHistory(today)
@@ -24,12 +52,13 @@ function tvDevelopment(){
    <span class="tvSeriesName">${esc(title)} ${icon('chevron')}</span>
    <span class="tvValues">${esc(card.dataset.start)} → <b>${esc(last)}</b></span>
    <span class="tvmsv">${chart.outerHTML}</span>
-   <small>${esc(dates.join(' – '))}</small></button>`
+   <small>${card.dataset.meta?`<b>${esc(card.dataset.meta)}</b> `:''}${esc(card.dataset.range||dates.join(' – '))}</small></button>`
  }).join('')
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2>
   <span>${esc(T('profile.activeWeek',{n:count}))}</span></div>
   <div class="tvWeek">${week}</div>
-  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`
+  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}${(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()}`
+ {const b=$('devPlan');if(b)b.onclick=tdGoPlan}
  block.querySelectorAll('[data-tvc]').forEach(button=>button.onclick=()=>{
   const card=cards[+button.dataset.tvc]
   const popup=tvPop(esc(card.querySelector('.tvpgh span').textContent),[card],null,button)

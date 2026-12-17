@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.58.0 – 2026-12-17
+- Heute: Neben „Tagesplan ansehen“ steht, wie lange der restliche Plan etwa dauert. Angefangene Taktik zählt nur noch mit dem offenen Teil. Nach der Reise steht keine erfundene Kapitelnummer mehr.
+- Profil · Deine Entwicklung: Jede Kurve nennt ihre Datenbasis und den Zeitraum (z. B. „5 Partien · 3.–17. Dez.“, „5 Partien in 3 Wochen“, „4 Wertungstage“).
+- Neu „Aus deinen Partien“: Ab drei analysierten Partien der letzten 28 Tage steht eine Beobachtung wie „In 2 von 5 analysierten Partien hast du eine Mattchance verpasst.“ Vorher nur der Zähler „· 2/3“. Passt das Thema zum heutigen Plan, führt „Tagesplan ansehen“ dorthin. Der Profilbesuch verändert den Plan nie.
+
 ## 1.57.0 – 2026-12-17
 - Alle Bretter lassen sich ohne Maus bedienen: Mit Tab aufs Brett, Pfeiltasten bewegen einen sichtbaren Rahmen (auch bei gedrehtem Brett richtig herum), Eingabe oder Leertaste wählt eine Figur und zieht, Escape hebt die Auswahl auf. Rochade und Umwandlung laufen wie beim Tippen.
 - Screenreader lesen Feld, Figur, Auswahl und Zugrecht vor.

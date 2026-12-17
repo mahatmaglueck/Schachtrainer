@@ -70,6 +70,18 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 - Jedes Brett aus `cgRender` hat einen Tabstopp (`cgKbd`). Pfeile bewegen den Cursor `.cgkbc` passend zur Drehung, Eingabe/Leertaste wirken wie ein Tipp, Escape hebt die Auswahl auf. Eine Live-Region liest Feld, Figur, Auswahl und Zugrecht vor. Tastenereignisse am Brett gehen nicht an die Zugnavigation weiter.
 
+### Verbindliche Regeln für Heute
+
+- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben „Tagesplan ansehen“, sonst „Trainieren“. Sie öffnet die Planübersicht (`tdGoPlan`) und fokussiert `#trainingStart`, ohne eine Übung zu starten.
+- Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
+- `#tdreise` ist genau ein neutraler Knopf über die ganze Vorschau. Nach dem Finale keine Kapitelnummer.
+
+### Verbindliche Regeln für Deine Entwicklung
+
+- Kurven ab zwei Punkten. Jede Reihe nennt Datenbasis und Zeitraum (`dev.games`, `dev.weeks`, `dev.days`, `tvRange`).
+- „Aus deinen Partien“ nutzt dieselbe Stichprobe wie der Tagesplan (`ST_LEARNING.gameSample`, `tacticFocus`). Unter drei Partien nur `dev.minimum`. Aussage nur mit `motif` aus `tacticFocus`, n betroffene von m berücksichtigten Partien.
+- Planverweis nur, wenn der heutige Plan (`ot-today`, nur gelesen) eine offene Taktikaufgabe mit gleichem Thema, Motiv, Zahlen und Stichprobe (`ids`, `from`, `to`) hat. Widersprüchliche Zahlen blenden die Beobachtung aus. Der Profilbesuch erzeugt oder ändert den Plan nie.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.

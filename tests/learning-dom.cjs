@@ -293,6 +293,69 @@ async function checkBoardKeyboard(w){
  b.__cgFlip=true;b.__kbSq='e4';key('ArrowUp');assert.equal(b.__kbSq,'e3');b.__cgFlip=false
  run("reqId++;ls.set('ot-spsave','');setView('coach')")
 }
+async function checkTodayEntries(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ // Restdauer: 4 + 6 = 10, nach erster Aufgabe 6, halbe zweite Aufgabe 3, unbekannte Dauer → keine Schätzung
+ assert.equal(run("tdMinsLeft([{min:4},{min:6}])"),10)
+ assert.equal(run("tdMinsLeft([{min:6}])"),6)
+ assert.equal(run("tdMinsLeft([{min:6,target:4,solved:2}])"),3)
+ assert.equal(run("tdMinsLeft([{min:4},{}])"),null)
+ assert.equal(run("tdMinsLeft([])"),null)
+ run("goTab('heute')")
+ const open=run("tdPlan().tasks.filter(t=>!t.done).length")
+ if(open){assert.equal(q('#tddur').textContent,run("T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(t=>!t.done))})"))}else assert.equal(q('#tddur'),null)
+ // Nur der Knopf öffnet den Plan, Hintergrund und Gruß lösen nichts aus
+ q('.tdhero').click();q('.tdhead').click()
+ assert.equal(run('view'),'heute')
+ // Reisevorschau: genau ein Knopf, kein verschachtelter Link
+ assert.equal(q('#tdreise').tagName,'BUTTON')
+ assert.equal(q('#tdreise').querySelectorAll('a,button').length,0)
+ assert.equal(w.document.querySelectorAll('#today .btn.pri').length,1)
+}
+async function checkDevObservation(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const ev0=run("ls.get('ot-training-events','')"),today0=run("ls.get('ot-today','')"),rst0=run('HJ.s.rst||0')
+ run("ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0")
+ run(`window.__g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})`)
+ const show=games=>{run(`TV.data={games:${games},tac:null};tvRender()`);const f=q('#tvDevelopment .tvFrom');return f?f.textContent.replace(/\s+/g,' ').trim():''}
+ // 0, 1, 2 Partien: nur der Zähler
+ assert.match(show('[]'),/· 0\/3$/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1})]'),/· 2\/3$/)
+ assert.equal(q('#tvDevelopment .tvFrom h3'),null)
+ // Zwei Fehler in derselben Partie: keine Aussage
+ assert.equal(show('[__g(1,1,{mate:2}),__g(2,2,{}),__g(3,3,{})]'),'')
+ // Zwei Treffer in zwei von drei Partien
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/In 2 von 3 analysierten Partien hast du eine Mattchance verpasst\./)
+ // Sechs gültige Partien: nur die jüngsten fünf; Duplikat zählt einmal
+ assert.match(show('[__g(1,1,{mate:1}),__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{}),__g(4,4,{}),__g(5,5,{}),__g(6,6,{mate:1})]'),/In 2 von 5 /)
+ // Genau 28 Tage zählt, ältere, fehlerhafte und vor dem Reset nicht
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,27.999,{mate:1}),__g(3,3,{})]'),/In 2 von 3 /)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
+ assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/· 2\/3$/)
+ run('HJ.s.rst=Date.now()-2.5*864e5')
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
+ run('HJ.s.rst=0')
+ // Planverweis nur bei belegter Übereinstimmung, Profilbesuch ändert ot-today nicht
+ const G='[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'
+ run("ls.set('ot-today','')");show(G)
+ assert.equal(q('#devPlan'),null)
+ assert.equal(run("ls.get('ot-today','')"),'')
+ run(`window.__r=ST_LEARNING.tacticFocus([],Date.now(),${G},tvPuzzleRating(),0)`)
+ const plan=JSON.stringify({v:2,d:run('hjToday()'),coach:run('tdMentor().id'),tasks:[{id:'tac',action:'tac',theme:run('__r.theme'),practice:run('__r'),target:5,solved:0}],base:{games:0},seq:0,started:Date.now()})
+ run(`ls.set('ot-today',${JSON.stringify(plan)})`);show(G)
+ assert.ok(q('#devPlan'))
+ assert.equal(run("ls.get('ot-today','')"),plan)
+ q('#devPlan').click();assert.equal(run('view'),'training');run("goTab('coach')")
+ // Widersprüchliche Zahlen im offenen Plan: Beobachtung ausblenden
+ const bad=JSON.parse(plan);bad.tasks[0].practice.hits=3
+ run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(bad))})`)
+ assert.equal(show(G),'')
+ // Alter Plan ohne Stichprobennachweis: Beobachtung ja, Link nein
+ const old=JSON.parse(plan);delete old.tasks[0].practice.ids
+ run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(old))})`)
+ assert.match(show(G),/In 2 von 3 /);assert.equal(q('#devPlan'),null)
+ run(`ls.set('ot-training-events',${JSON.stringify(ev0)});ls.set('ot-today',${JSON.stringify(today0)});HJ.s.rst=${rst0};TV.data=null;setView('coach')`)
+}
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  // 01: Überspringen einer offenen Standardaufgabe meldet nichts an den Server
@@ -1058,7 +1121,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
