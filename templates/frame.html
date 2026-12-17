@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=b7e9f19a79">
+<link rel="stylesheet" href="__STCSS__?v=78428171a3">
 </head><body><main>
 
 <div class="head" id="head">
@@ -60,6 +60,7 @@
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
+  <p class="pvlead hide" id="pvlead"><b>Lerne aus deinen eigenen Partien.</b> Dein Trainer erkennt darin wiederkehrende Fehler und wählt passende Übungen für dich.</p>
   <div class="gcard pvacc" id="pvacc">
    <div class="pvhead"><h3 class="pvt"><span data-symbol="user"></span><span>Spielkonten</span></h3><small class="pvauto" id="pvauto"></small></div>
    <div class="pvnames" id="pvnames"></div>
@@ -138,7 +139,7 @@
   <div id="so-friends" class="hide"></div>
   <div id="so-list"><div class="gcard" id="scur"></div><div id="spsetup" class="hide"></div><div id="so-add" class="hide"></div></div>
   <div id="so-live" class="hide">
-   <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Üben → Deine Partien → Import</b> zur Analyse in den Trainer.</div></div>
+   <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Profil → Meine Partien</b> zur Analyse in den Trainer.</div></div>
    <a class="livecard" href="https://lichess.org/" target="_blank" rel="noopener"><span class="oav">♞</span><span class="otx"><b>Lichess</b><small>Kostenlos, werbefrei und Open Source. Auf der Startseite unter „Schnelle Partie“ eine Bedenkzeit wählen, z. B. 10+0.</small></span><span class="lgo">↗</span></a>
    <a class="livecard" href="https://www.chess.com/play/online" target="_blank" rel="noopener"><span class="oav">♟</span><span class="otx"><b>Chess.com</b><small>Die größte Schachplattform. Mit einem kostenlosen Konto direkt „Spielen“ wählen.</small></span><span class="lgo">↗</span></a>
    <a class="livecard hide" id="tournament" target="_blank" rel="noopener"><span class="oav"></span><span class="otx"><b data-i18n="tour.title"></b><small data-i18n="tour.subtitle"></small></span><span class="lgo">↗</span></a>
@@ -180,7 +181,7 @@
  </div>
 </div>
 
-<p class="note">Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p>
+<details class="note notex"><summary>Über die Daten und die Engine</summary><p>Datenbasis: Alle Zugfolgen wurden mit einem Schachprogramm (python-chess) auf Regelkonformität geprüft. Häufigkeiten sind Näherungswerte aus Meisterpartien (Lichess Masters / ChessBase), je nach Datenbank ± einige Prozentpunkte. Namensherkunft vereinfacht nach der Schachgeschichte. Jeder Angriffs- und Deckungspfeil auf dem Brett wurde maschinell geprüft: Die Figur steht wirklich dort und erreicht das Zielfeld. Gestrichelte Pfeile zeigen Pläne, also spätere Züge. Im Modus „Spielen“ folgt der Computer der Hauptvariante, solange du ihr folgst, und rechnet danach selbst (einfache Engine, ca. 1 Sekunde Bedenkzeit – zum Testen, nicht als starker Gegner).<br>Notation auf der Seite: S = Springer, L = Läufer, T = Turm, D = Dame, K = König. Der PGN-Export nutzt die internationale Notation.<br>Partie-Analyse: Stockfish 19 (Lite, WebAssembly, GPL-3.0 – Lizenz liegt der Seite bei), läuft vollständig auf deinem Gerät. Fällt Stockfish aus, rechnet die eingebaute Engine (deutlich schwächer, so gekennzeichnet).</p></details>
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
   <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
@@ -2169,8 +2170,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:b6f9f66157-->
-<script nonce="__NONCE__" src="__STJS__?v=3dbeb123b8"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:affba654b7-->
+<script nonce="__NONCE__" src="__STJS__?v=c7d51f86e3"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

@@ -27,6 +27,7 @@ function tdEvent(kind,payload){
  if(typeof trainingResult==='function')queueMicrotask(trainingResult)
  const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 // Der Tagesplan folgt der Hauptgeschichte. Die freie Trainerwahl bleibt davon unabhängig.
+function tdRole(co){try{if(!co||co.id===coach().id)return'';const a=hjActive(),k=a?HCH.findIndex(c=>c.id==a.ch)+1:0;return k?stT(['Mentor in Kapitel {k}','Mentor in chapter {k}']).replace('{k}',k):stT(['Mentor auf der Reise','Mentor on the journey'])}catch(e){stErr(e);return''}}
 function tdMentor(){
  const step=hjActive()
  return step?.m?hjMentor(step.m):coach()
@@ -151,7 +152,7 @@ function tdRender(){
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  <section class="tdco" aria-label="${esc(co.n)}">
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
- <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
+ <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
  <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>
 </section>

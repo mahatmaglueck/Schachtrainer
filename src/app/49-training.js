@@ -181,7 +181,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  const plan=tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b><p>${esc(say)}</p></div></div></div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b>${tdRole(co)?`<small class="trRole">${esc(tdRole(co))}</small>`:''}<p>${esc(say)}</p></div></div></div>
  <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
  <ol class="tdlist">${tdRows(tasks,0,first)}</ol>
