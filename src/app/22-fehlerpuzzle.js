@@ -58,7 +58,7 @@ async function pTap(n){
  },550);
 }
 function pDone(solved){
- P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
+ P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,noText:1,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
  P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
  log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
  renderPuzzle();claudeComment(P.k);

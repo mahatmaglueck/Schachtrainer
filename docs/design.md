@@ -59,6 +59,13 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Zustandstexte wie „Du bist am Zug“ in `--ink` mit farbiger Markierung, mindestens 4,5 zu 1 in beiden Schemata.
 - `hjModal` verknüpft den Titel (`aria-labelledby`), setzt den Fokus auf „Schließen“, hält Tab im Dialog, sperrt den Hintergrund mit `inert`, schließt mit Escape ohne zu bestätigen und gibt den Fokus an den Auslöser zurück. Aufrufer setzen den Fokus höchstens auf eine neutrale Aktion.
 
+### Rückmeldungen und Fortschritt
+
+- Zähler nennen, was sie zählen: Tagesplan „Aufgaben“, Tagesziel „Übungen“. Wertungsänderungen nur aus bestätigten Serverantworten zeigen.
+- Lob nach dem Lösen steht unter dem Brett, nie als Sprechblase über der Stellung (`coFly(...,{noText:1})`).
+- Kalenderfelder wählen nur. Details öffnet das beschriftete Datum, große Tasten wechseln den Tag.
+- Trainerfragen dürfen keinen falschen Schachinhalt behaupten: Einzahl und Null haben eigene Sätze, Fragen zu Schach nur bei Schach.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.

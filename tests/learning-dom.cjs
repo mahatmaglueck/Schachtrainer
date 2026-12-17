@@ -88,6 +88,9 @@ function checkHome(w,lang){
  assert.equal(q('#free-endspiel').dataset.stg,'4')
  assert.ok(q('#grid.hide'))
  q('.trainingScroll [aria-current]').click()
+ assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
+ assert.ok(q('.trainingScroll [aria-current]').classList.contains('trChosen'))
+ q('.trSelected').click()
  assert.ok(q('#trainingDetail [data-x]'))
  q('#trainingDetail [data-x]').click()
  assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
@@ -288,6 +291,48 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  assert.ok(q('#tacrate').classList.contains('hide'))
  run("$('tacrate').classList.remove('hide');extEnter('match')")
  assert.ok(q('#tacrate').classList.contains('hide'))
+ // 18: Trainerfragen passen zur Stellung, Einzahl und Null sprachlich korrekt
+ run("window.__co=[CO.id,CO.on];CO.on=true;TC.mt=null;TC.p={id:'x'}")
+ run("CO.id='irina';TC.g=new Chess('6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1')")
+ assert.equal(run("tacClue('a1a8')"),run("T('lesson.answers0')"))
+ run("TC.g=new Chess('7k/8/6K1/8/8/8/8/R7 w - - 0 1')")
+ assert.equal(run("tacClue('a1a7')"),run("T('lesson.answers1')"))
+ run("CO.id='fridolin';TC.g=new Chess('4k3/8/8/8/8/8/8/4K2r w - - 0 1')")
+ assert.equal(run('tacPrompt()'),run("T('lesson.fridolin.check')"))
+ run("TC.g=new Chess('4k3/8/8/8/8/8/8/R3K3 w - - 0 1')")
+ assert.equal(run('tacPrompt()'),run("T('lesson.fridolin')"))
+ run("TC.g=new Chess('4k3/8/8/8/1p6/8/1P6/4K3 w - - 0 1')")
+ assert.equal(run("tacClue('b2b3')"),run("T('lesson.options1',{n:1})"))
+ run("CO.id=__co[0];CO.on=__co[1];TC.p=null")
+ // 07: Fortschritt sagt, was gezählt wird
+ assert.match(run("T('train.progress',{n:1,m:3})"),/Aufgaben/)
+ assert.match(run("HJT('goalx',{n:2,g:3})"),/Übungen/)
+ // 10: Sprunglink zum freien Training führt Fokus zur Überschrift
+ run("goTab('train')")
+ if(q('#trJumpFree')){q('#trJumpFree').click();assert.equal(w.document.activeElement.id,'trainingFreeH')}
+ // 11: Tippen auf den Kalender wählt nur, Details über das Datum; große Vor-/Zurück-Tasten
+ run("goTab('train')")
+ if(q('.trainingScroll [data-day]')){
+  const cells=[...w.document.querySelectorAll('.trainingScroll [data-day]')],c=cells[cells.length-3]
+  c.click()
+  assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
+  assert.ok(c.classList.contains('trChosen'))
+  q('[data-dd="1"]').click()
+  assert.ok(cells[cells.length-2].classList.contains('trChosen'))
+  q('.trSelected').click()
+  assert.ok(q('#trainingDetail')&&!q('#trainingDetail').classList.contains('hide'))
+  q('#trainingDetail [data-x]').click()
+ }
+ // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
+ if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernkloppe');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
+ // 14: Spielkonto im Prolog – sichtbare Rückmeldung bei Erfolg und Fehler
+ const acc=w.document.createElement('div');acc.innerHTML='<input id="hjpli" value="tester"><input id="hjpcc" value="">';w.document.body.appendChild(acc)
+ run("window.__api1=api;window.__srv1=window.__SERVER;window.__SERVER=true;api=async()=>({})")
+ run('hjProAcc()');await new Promise(r=>setTimeout(r,10))
+ assert.match(q('#hjtoast').textContent,/Konto gespeichert/)
+ run("api=async()=>{throw new Error('timeout')}");run('hjProAcc()');await new Promise(r=>setTimeout(r,10))
+ assert.match(q('#hjtoast').textContent,/Konto nicht gespeichert/)
+ run("api=__api1;window.__SERVER=__srv1");acc.remove()
  // 06: gemeinsamer Dialog
  const b=w.document.createElement('button');b.id='mopen';w.document.body.appendChild(b);b.focus()
  run("hjModal('tmod','Titel','<p>x</p><button id=\"tdel\">Löschen</button>')")
@@ -318,7 +363,7 @@ async function checkPlaySide(w){
   const row=q(`#spside [data-sprv="${id}"]`)
   assert.ok(row)
   const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
-  assert.match(row.textContent.replace(/\D+/g,' '),new RegExp(`${elo} 200 ${elo+200}`))
+  assert.match(row.textContent,/Revanche mit/);assert.ok(row.textContent.includes((elo+200).toLocaleString('de')+' Elo · 200 stärker als sonst'))
   // Auswahl allein ändert die Stärke nicht
   row.click()
   assert.ok(run('SPV.d&&SPV.d.rv')&&run('RV.active')===null&&q('#spside')===null)

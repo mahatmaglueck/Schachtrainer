@@ -74,7 +74,7 @@ function coFly(mood,sq,o){o=o||{};
  try{const lv=typeof fxLevel=='function'?fxLevel():'voll';if(lv=='aus'||!sq)return;cofCancel();
   const c=coach(),id=c.id,bw=o.board||$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return;
   const tc=String((typeof CK!='undefined'&&CK.tc)||'off'),blitz=tc!='off'&&parseInt(tc)<5,quiet=mood=='stolz'||blitz;
-  const pool=(LDE()&&COF_ME[id]&&COF_ME[id][mood])||(LDE()?COF_TX_DE[mood]:trRaw(COF_TX_EN[mood]))||[''],tx=o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];
+  const pool=(LDE()&&COF_ME[id]&&COF_ME[id][mood])||(LDE()?COF_TX_DE[mood]:trRaw(COF_TX_EN[mood]))||[''],tx=o.noText?'':o.text!=null?(blitz?'':o.text):quiet?'':pool[Math.floor(Math.random()*pool.length)];// noText: bei gelösten Aufgaben keine Sprechblase über der Stellung – das Lob steht unter dem Brett
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=o.flip!=null?(()=>{const f=sq.charCodeAt(0)-97,r=+sq[1]-1;return[(o.flip?7-f:f)+.5,(o.flip?r:7-r)+.5]})():xy(sq),u=br.width/8;
   const left=x>4,top=y<1.6;// neben das Feld zur Brettmitte hin, damit die gezogene Figur sichtbar bleibt
   const ox=Math.max(.45,Math.min(7.55,x+(left?-.95:.95))),oy=Math.max(.45,Math.min(7.55,y+(top?.85:-.75)));
