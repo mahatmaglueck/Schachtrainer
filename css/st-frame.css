@@ -422,8 +422,8 @@ body.spielv #stat{display:none}
 .sphead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-3)}.sphead .btn{min-height:var(--tap)}
 @media(max-width:699px){.sphead{padding-right:calc(var(--tap) + var(--sp-3))}}
 body.spsel .grid{grid-template-columns:minmax(0,1fr)}body.spsel .bwrap{display:none}body.spsel #corow{display:none}
-body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-4)}body.spsel #so-list>#scur{grid-column:1;grid-row:1;margin:0}body.spsel #so-list>.rvbox{grid-column:2;grid-row:1;margin:0}body.spsel #so-list>#spsetup{grid-column:1/-1}body.spsel #so-list.spsetting>.rvbox{display:none}
-@media(max-width:780px){body.spsel #so-list{grid-template-columns:minmax(0,1fr)}body.spsel #so-list>.rvbox{grid-column:1;grid-row:auto}}
+body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-4)}body.spsel #so-list>#scur{grid-column:1;grid-row:1;margin:0}body.spsel #so-list>.spside{grid-column:2;grid-row:1;margin:0}body.spsel #so-list>#spsetup{grid-column:1/-1}body.spsel #so-list.spsetting>.spside{display:none}
+@media(max-width:780px){body.spsel #so-list{grid-template-columns:minmax(0,1fr)}body.spsel #so-list>.spside{grid-column:1;grid-row:auto}}
 .spch{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3)}.spch h3{margin:0;font-size:var(--fs-l)}.spch .ic{width:20px;height:20px;color:var(--acc)}
 .spInvitation{margin:var(--sp-3) 0;padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--acc);font:var(--fw-r) var(--fs-l)/1.4 Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
 .sptx{display:flex;flex-direction:column;min-width:0;gap:var(--sp-1)}.sptx .spn{font-size:var(--fs-xl);margin:0}.sptx small{color:var(--mute);font-size:var(--fs-s)}.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
@@ -933,7 +933,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
  #tview #tvtiles .tvmt + .tvmt{border-top:1px solid var(--line)}
 }
 @media(min-width:781px){
- body.spsel #so-list:not(.spsetting):not(:has(.rvbox))>#scur{grid-column:1/-1;width:100%;max-width:560px;justify-self:center}
+ body.spsel #so-list:not(.spsetting):not(:has(.spside))>#scur{grid-column:1/-1;width:100%;max-width:560px;justify-self:center}
 }
 #tview #tvf{flex-wrap:wrap;gap:var(--sp-1);margin-block:var(--sp-3)}
 #tview #tvf button{flex:1 1 auto;min-height:40px;padding-inline:var(--sp-2);overflow-wrap:anywhere}
@@ -1014,7 +1014,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .vgbox{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--line)}.vgbox .hint{margin:var(--sp-1) 0 0}.mgchips .chip.done{color:var(--ok)}.mgchips .chip .ic{width:16px;height:16px}
 
 /* ===== Rivalen ===== */
-.rvbox{margin-bottom:var(--sp-3)}.rvbox .gplayers .ic{width:18px;height:18px;vertical-align:-3px;color:var(--acc)}.rvbox .ocur{margin-top:var(--sp-2)}.rvtx{flex:1;min-width:0}.rvtx .hint{margin:0}
+.spside{display:flex;flex-direction:column;gap:var(--sp-4)}.spsec .sph3 .ic{width:18px;height:18px;vertical-align:-3px;color:var(--acc)}.mterr .btn{min-height:var(--tap)}
 
 /* chessground 9.2.1 – GPL-3.0-or-later – https://github.com/lichess-org/chessground */
 .cg-wrap {

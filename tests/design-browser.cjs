@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#scur [data-sp=quick]',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid',partien:'#pview #pvacc'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid',partien:'#pview #pvacc'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -30,6 +30,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
    else if(tab==='minibrett')await page.locator('.nbList [data-mg=bauern]').click()
    else if(tab==='partien')await page.locator('#tvgames').click()
+   else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
    else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
    else if(tab==='spielpartie')await page.locator('#spsetup [data-sp=go]').click()
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()

@@ -26,12 +26,6 @@ function rvAfter(){
  if(res==(side=='w'?'1-0':'0-1')){const r=rvState()[id];r.lv++;r.next=Date.now()+RV_WAIT*RV_DAY;HJ.s.xp=(HJ.s.xp||0)+25;hjSave();
   try{hjToast(r.lv<RV_MAX?stT(['Rivale geschlagen! {n} übt weiter und kommt in 7 Tagen zurück.','Rival beaten! {n} keeps practising and returns in 7 days.']).replace('{n}',c.n):stT(['{n} ist endgültig geschlagen – Respekt!','{n} is beaten for good – respect!']).replace('{n}',c.n),25)}catch(e){stErr(e)}
   try{renderChars()}catch(e){stErr(e)}}}
-/* Karte oben in „Spielen → Bots“ und Hinweis einmal je Rückkehr */
+/* Rivalen erscheinen unter „Spielen → Bots“ in der rechten Spalte (spSide, 48-spielauswahl.js) */
 {const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{rvCard()}catch(e){stErr(e)}return r}}
-function rvCard(){
- const host=$('so-list');if(!host)return;const old=host.querySelector('.rvbox');if(old)old.remove();const due=rvDue();if(!due.length)return;
- const R=rvState(),L=allOpp();
- const h=`<div class="gcard rvbox"><div class="gplayers">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</div>`+due.map(id=>{const c=L.find(x=>x.id==id);if(!c)return'';const lv=(R[id].lv||0)+1;
-  return`<div class="ocur sm"><span class="oav"${hjAv(id)}>${esc(c.e)}</span><div class="rvtx"><b>${esc(c.n)}</b> <span class="elo">≈ ${c.elo+200*lv}</span><div class="hint">${esc(stT(RV_SAY[id]))}</div></div><button class="btn sm" data-rv="${id}">${esc(stT(['Herausfordern','Challenge']))}</button></div>`}).join('')+`</div>`;
- host.insertAdjacentHTML('afterbegin',h);host.querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.rv));
- const A=(HJ.s.rivAnn=HJ.s.rivAnn||{});due.forEach(id=>{const k=id+':'+R[id].lv;if(A[k])return;A[k]=1;const c=L.find(x=>x.id==id);if(c)try{hjToast(stT(['{n} ist zurück und will Revanche – unter Spielen.','{n} is back and wants a rematch – under Play.']).replace('{n}',c.n))}catch(e){stErr(e)}})}
+function rvCard(){spSide()}

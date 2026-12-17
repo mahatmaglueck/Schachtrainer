@@ -243,6 +243,47 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+async function checkPlaySide(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
+ run("ls.set('ot-spsave','');RV.active=null;SP.recent=[];HJ.s.riv={};setView('spiel')")
+ // Ohne Rivalen und ohne Verlauf entfällt die rechte Spalte
+ assert.equal(q('#spside'),null)
+ const id=run("RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)))||''")
+ if(id){
+  run(`HJ.s.riv[${JSON.stringify(id)}]={lv:0,next:0};renderChars()`)
+  const row=q(`#spside [data-sprv="${id}"]`)
+  assert.ok(row)
+  const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
+  assert.match(row.textContent.replace(/\D+/g,' '),new RegExp(`${elo} 200 ${elo+200}`))
+  // Auswahl allein ändert die Stärke nicht
+  row.click()
+  assert.ok(run('SPV.d&&SPV.d.rv')&&run('RV.active')===null&&q('#spside')===null)
+  q('#spsetx').click()
+  assert.equal(run('RV.active'),null)
+  run(`delete HJ.s.riv[${JSON.stringify(id)}];renderChars()`)
+ }
+ // Zuletzt gespielt: höchstens zwei andere verfügbare Gegner aus dem Verlauf
+ const cand=run('spCand().id'),names=run("JSON.stringify(allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n))")
+ const L=JSON.parse(names)
+ run(`SP.recent=${JSON.stringify(['Unbekannt'].concat(L))};renderChars()`)
+ const rec=all('#spside [data-sprec]').map(b=>b.dataset.sprec)
+ assert.ok(rec.length>=1&&rec.length<=2&&!rec.includes(cand))
+ q(`#spside [data-sprec="${rec[0]}"]`).click()
+ assert.equal(run('SPV.d.c+"|"+SPV.d.rv'),rec[0]+'|false')
+ assert.ok(run("ls.get('ot-spsave','')")==='')
+ q('#spsetx').click()
+ // Am Brett keine Seitenspalte
+ q('#scur [data-sp=quick]').click()
+ assert.equal(q('#spside'),null)
+ run("SP.recent=[];spBack()")
+ // Freunde: eigener Zug zuerst, Ladefehler mit „Erneut versuchen“
+ run("MT.list=[{id:1,status:'finished',result:'1-0',my:'w',oppName:'A',uci:[]},{id:2,status:'active',myTurn:false,oppName:'B',my:'w',uci:[]},{id:3,status:'active',myTurn:true,oppName:'C',my:'b',uci:[]}];MT.err=false;MT.newOpen=false;mtRender()")
+ assert.deepEqual(all('#so-friends [data-m]').map(b=>b.dataset.m),['3','2','1'])
+ run("MT.list=[];MT.err=true;mtRender()")
+ assert.ok(q('#mtretry'))
+ assert.ok(!q('#so-friends').textContent.includes(run("T('mt.none')")))
+ run("MT.list=null;MT.err=false;setView('coach')")
+}
 async function checkCoachRoles(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run('CO.id')
@@ -777,7 +818,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

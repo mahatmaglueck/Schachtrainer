@@ -62,7 +62,7 @@ function spSetupClose(){SPV.d=null;SPV.focus=0;spRender();try{$('sph').focus()}c
 
 /* Auswahl darstellen */
 function spRender(){if(view!='spiel')return;renderChars()}
-function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;
+function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spSide()}catch(e){stErr(e)}
  if(!SPV.sel){el.innerHTML=spMini(chosen()?curChar():null);st.classList.add('hide');st.innerHTML='';el.classList.remove('hide');$('spsetx').classList.add('hide');return}
  const setup=!!SPV.d;el.classList.toggle('hide',setup);st.classList.toggle('hide',!setup);$('spsetx').classList.toggle('hide',!setup);$('so-list').classList.toggle('spsetting',setup);
  if(setup){st.innerHTML=spSetupHTML();spBindSetup(st)}else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
@@ -115,6 +115,21 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const e0=extEnter;extEnter=function(m){if(view=='spiel')SPV.sel=false;const r=e0.apply(this,arguments);try{if(view=='spiel')spSync()}catch(e){stErr(e)}return r}}
 {const k0=ckOn;ckOn=function(){return!(view=='spiel'&&SPV.sel)&&k0()}}
 {const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
-{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
+{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();if(SPV.sel&&!SPV.d&&!spRaw())vgCard();coPlace()}}catch(e){stErr(e)}return r}}
 rvChallenge=function(id){if(!allOpp().some(x=>x.id==id))return;if(view!='spiel')goTab('spielen');spSetup(id,{rv:1})};
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
+/* Rechte Spalte der Spielauswahl: fällige Rivalen und „Zuletzt gespielt“ (aus SP.recent, kein eigener Speicher) */
+function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!skip.includes(c.id)&&a.indexOf(c)==i).slice(0,2)}
+function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');if(old)old.remove();
+ if(view!='spiel'||!SPV.sel||SPV.d)return;
+ const L=allOpp(),R=rvState(),due=rvDue().filter(id=>spOk(L.find(x=>x.id==id)));
+ const r=spRaw(),cur=r&&spOk(spOpp(r.c))?r.c:(spCand()||{}).id,rec=spRecent([cur].concat(due));
+ if(!due.length&&!rec.length)return;
+ const n=x=>Number(x).toLocaleString(LANG||'de');
+ let h='';
+ if(due.length)h+=`<section class="spsec"><h3 class="sph3">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</h3><div class="tbox">`+due.map(id=>{const c=L.find(x=>x.id==id),b=200*((R[id].lv||0)+1);
+  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Revanche · {a} + {b} = {c} Elo','Rematch · {a} + {b} = {c} Elo',{a:n(c.elo),b:n(b),c:n(c.elo+b)}))}</small></span></button>`}).join('')+`</div></section>`;
+ if(rec.length)h+=`<section class="spsec"><h3 class="sph3">${esc(spS('Zuletzt gespielt','Recently played'))}</h3><div class="tbox">`+rec.map(c=>`<button type="button" class="trow sprow" data-sprec="${esc(c.id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span></button>`).join('')+`</div></section>`;
+ $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${h}</div>`);
+ const el=$('spside');el.querySelectorAll('[data-sprv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.sprv));el.querySelectorAll('[data-sprec]').forEach(b=>b.onclick=()=>spSetup(b.dataset.sprec));
+}
