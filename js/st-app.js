@@ -4202,23 +4202,35 @@ function hjProScenes(){const n=esc(hjName());return[
  {spot:'#zmenub',t:hjProT('Deine Werkzeuge','Your tools'),p:[esc(T('header.tools'))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
-function hjProClose(done){try{const e=$('hjpro');if(e)e.remove();const sp=$('hjpspot');if(sp)sp.remove()}catch(e){}if(done&&!HJ.s.pro){HJ.s.pro=Date.now();if(done=='fin')HJ.s.xp=(HJ.s.xp||0)+25;hjSave()}}
+/* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
+   Hintergrund inert, Escape = Überspringen. Pro Schritt genau eine aktive Sperre. */
+function hjProTrap(el,first,onEsc){hjProFree();
+ const others=[...document.body.children].filter(x=>x!==el&&!x.inert);others.forEach(x=>x.inert=true);
+ const key=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();onEsc();return}
+  if(e.key!='Tab')return;const f=[...el.querySelectorAll('button:not([disabled]),[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!el.contains(document.activeElement)){e.preventDefault();a.focus()}};
+ document.addEventListener('keydown',key,true);HJP.free=()=>{document.removeEventListener('keydown',key,true);others.forEach(x=>x.inert=false)};
+ try{(first||el).focus({preventScroll:false})}catch(e){stErr(e)}}
+function hjProFree(){if(HJP.free){const f=HJP.free;HJP.free=null;f()}if(HJP.off){const f=HJP.off;HJP.off=null;f()}}
+function hjProClose(done){hjProFree();try{const e=$('hjpro');if(e)e.remove();const sp=$('hjpspot');if(sp)sp.remove()}catch(e){}
+ setTimeout(()=>{if($('hjpro')||$('hjpspot'))return;const h=document.querySelector('#hview h1,#hview h2,#hview h3');if(h&&view=='held'){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){stErr(e)}}},0);if(done&&!HJ.s.pro){HJ.s.pro=Date.now();if(done=='fin')HJ.s.xp=(HJ.s.xp||0)+25;hjSave()}}
 function hjProlog(i){HJP.i=i||0;hjProClose();hjProShow()}
 function hjProShow(){
  const S=hjProScenes(),sc=S[HJP.i];if(!sc){hjProClose('fin');return}
  const sp=$('hjpspot');if(sp)sp.remove();let ov=$('hjpro');
- if(!ov){ov=document.createElement('div');ov.id='hjpro';ov.className='hjpro';document.body.appendChild(ov)}
+ if(!ov){ov=document.createElement('div');ov.id='hjpro';ov.className='hjpro';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','hjpro-t');document.body.appendChild(ov)}
  if(sc.spot){ov.classList.add('hide');hjProSpot(sc);return}
  ov.classList.remove('hide');
  const dots=S.map((_,k)=>`<i class="${k==HJP.i?'on':k<HJP.i?'ok':''}"></i>`).join('');
  let h=`<div class="hjpcard"><button class="hjpskip" id="hjpskip">${hjProT('Überspringen','Skip')} ${icon('x')}</button>`;
  if(sc.img)h+=`<div class="hjpimg" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${sc.img}.jpg)"></div>`;
- h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')} · ${HJP.i+1}/${S.length}</small><h2>${esc(sc.t)}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}`;
+ h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')} · ${HJP.i+1}/${S.length}</small><h2 id="hjpro-t" tabindex="-1">${esc(sc.t)}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}`;
  if(sc.board)h+=`<div class="hjpbw"><div class="hjpboard board" id="hjpboard"></div></div><div class="cobub mini hjpsay hide" id="hjpsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>Gustav</b><p id="hjpsayt"></p></div></div>`;
  if(sc.acc)h+=`<div class="hjpacc"><label>Lichess<input id="hjpli" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label></div>`;
  h+=`<div class="hjpbtns">${sc.later?`<button class="btn" id="hjplater">${esc(sc.later)}</button>`:''}${sc.btn?`<button class="btn pri" id="hjpnext"${sc.board?' disabled':''}>${esc(sc.btn)}</button>`:''}</div><div class="hjpdots">${dots}</div></div></div>`;
  ov.innerHTML=h;
  $('hjpskip').onclick=()=>{hjProClose(true);hjRender()};
+ {const nx0=$('hjpnext');hjProTrap(ov,nx0&&!nx0.disabled?nx0:$('hjpro-t'),()=>$('hjpskip').click())}
  const nx=$('hjpnext');if(nx)nx.onclick=()=>{if(sc.acc)hjProAcc();if(sc.fin){hjProClose('fin');HJ.open=HCH[0].id;HJ.read=null;hjRender();window.scrollTo({top:0});return}HJP.i++;hjProShow()};
  const lt=$('hjplater');if(lt)lt.onclick=()=>{HJP.i++;hjProShow()};
  if(sc.board)hjProBoard();
@@ -4241,19 +4253,32 @@ function hjProBoard(){
 }
 function hjProSpot(sc){
  const steps=sc.tour||[[null,sc.p[0]]];let k=0;
+ // Hinweis dort, wo Platz ist: unter dem Ziel, bei Platzmangel oder unterer Navigation darüber; Position begrenzt,
+ // Text bei Bedarf intern scrollbar, „Weiter“ und „Überspringen“ stets sichtbar. Neu bei Größenänderung und Schrittwechsel.
+ const place=()=>{const d=$('hjpspot');if(!d||!d.__tg)return;const tg=d.__tg,tip=d.querySelector('.hjptip'),hole=d.querySelector('.hjphole');
+  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,top0=vv?vv.offsetTop:0,m=8,gap=14,pad=6,r=tg.getBoundingClientRect();
+  hole.style.setProperty('--ui-left',(r.left-pad)+'px');hole.style.setProperty('--ui-top',(r.top-pad)+'px');hole.style.setProperty('--ui-width',(r.width+2*pad)+'px');hole.style.setProperty('--ui-height',(r.height+2*pad)+'px');
+  tip.style.removeProperty('--hjp-max');const below=top0+vh-m-(r.bottom+gap),above=r.top-gap-(top0+m);
+  let h=tip.offsetHeight;const up=h>below&&above>below||r.top>top0+vh/2;const room=Math.max(120,up?above:below);
+  if(h>room){tip.style.setProperty('--hjp-max',room+'px');h=tip.offsetHeight}
+  let y=up?r.top-gap-h:r.bottom+gap;y=Math.max(top0+m,Math.min(y,top0+vh-m-h));tip.style.setProperty('--ui-top',y+'px');tip.classList.toggle('up',up)};
  const show=()=>{const old=$('hjpspot');if(old)old.remove();const [tab,txt]=steps[k];
   let tg=document.querySelector(sc.spot);if(tab){const b=document.querySelector(`#sw [data-v="${tab}"]`);if(b)tg=b}
-  if(!tg||!tg.offsetParent){HJP.i++;hjProShow();return}
-  tg.scrollIntoView({block:'nearest'});const r=tg.getBoundingClientRect(),pad=6;
-  const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';
+  if(!tg||!tg.offsetParent){hjProFree();HJP.i++;hjProShow();return}
+  tg.scrollIntoView({block:'nearest'});
+  const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hjpspot-t');d.__tg=tg;
   const last=k==steps.length-1,S=hjProScenes();
-  d.innerHTML=`<div class="hjphole" data-ui="left top width height" style="--ui-left:${r.left-pad}px;--ui-top:${r.top-pad}px;--ui-width:${r.width+2*pad}px;--ui-height:${r.height+2*pad}px"></div>
-   <div class="hjptip" data-ui="top" style="--ui-top:${r.bottom+14}px"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small>${esc(sc.t)}</small><p>${txt}</p>
+  d.innerHTML=`<div class="hjphole" data-ui="left top width height"></div>
+   <div class="hjptip" data-ui="top"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small id="hjpspot-t">${esc(sc.t)} · ${k+1}/${steps.length}</small><div class="hjptxt" aria-live="polite"><p>${txt}</p></div>
    <div class="hjptbt"><button class="btn" id="hjpsk2">${hjProT('Überspringen','Skip')}</button><button class="btn pri" id="hjpn2">${last?hjProT('Weiter ›','Next ›'):hjProT('Und weiter ›','Go on ›')}</button></div>
    <div class="hjpdots">${S.map((_,q)=>`<i class="${q==HJP.i?'on':q<HJP.i?'ok':''}"></i>`).join('')}</div></div></div></div>`;
-  document.body.appendChild(d);
+  document.body.appendChild(d);place();
+  // Hervorgehobenen Reiter sichtbar lassen (nicht inert), aber nicht bedienbar machen: Klicks gehen an die Überlagerung.
   $('hjpsk2').onclick=()=>{hjProClose(true);hjRender()};
-  $('hjpn2').onclick=()=>{if(++k<steps.length)show();else{d.remove();HJP.i++;hjProShow()}}};
+  $('hjpn2').onclick=()=>{if(++k<steps.length)show();else{hjProFree();d.remove();HJP.i++;hjProShow()}};
+  hjProTrap(d,$('hjpn2'),()=>$('hjpsk2').click());
+  const re=()=>requestAnimationFrame(place);window.addEventListener('resize',re);try{window.visualViewport&&visualViewport.addEventListener('resize',re)}catch(e){stErr(e)}
+  const prev=HJP.free;HJP.free=()=>{window.removeEventListener('resize',re);try{window.visualViewport&&visualViewport.removeEventListener('resize',re)}catch(e){stErr(e)}if(prev)prev()}};
  show();
 }
 

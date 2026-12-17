@@ -286,6 +286,64 @@ async function capture(browser,width,height,theme){
  if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
  await page.close()
 }
+// Echter Prolog mit frischem Stand: kein abgeschlossener Prolog, keine Kapitel, keine erzwungene Freischaltung.
+async function prologue(browser,width,height,theme){
+ seed({state:{lm:{},endg:{}},hero:{trainDays:{},xp:0,done:{},stgV:1,stg:0}})
+ const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
+ page.setDefaultTimeout(7000)
+ const tag='prolog-'+width+'x'+height+'-'+theme
+ page.on('pageerror',e=>failures.push([tag,e.stack||e.message]))
+ await page.addInitScript(()=>{for(const [k,v] of Object.entries({lang:'de',view:'held','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
+ await page.goto('http://127.0.0.1:'+server.address().port+'/frame')
+ const check=async(where)=>{
+  const r=await page.evaluate(()=>{const vh=(window.visualViewport&&visualViewport.height)||innerHeight,vw=innerWidth,out=[]
+   for(const b of document.querySelectorAll('#hjpro button:not([disabled]),#hjpspot button')){if(!b.getClientRects().length)continue;if(b.closest('#hjpro'))b.scrollIntoView({block:'nearest'});const q=b.getBoundingClientRect()
+    if(q.top<0||q.left<0||q.bottom>vh+0.5||q.right>vw+0.5)out.push('Taste außerhalb: '+b.textContent.trim()+' '+[q.top,q.bottom].map(Math.round))
+    else{const hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!hit||!(hit===b||b.contains(hit)))out.push('Taste verdeckt: '+b.textContent.trim())}}
+   const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#hjpro,#hjpspot'))out.push('Fokus außerhalb des Rundgangs: '+(a.id||a.tagName))
+   return out})
+  for(const x of r)failures.push([tag,where+': '+x])
+ }
+ try{
+  await page.waitForFunction(()=>typeof goTab==='function'&&HJ.s)
+  await page.evaluate(()=>goTab('held'))
+  await page.locator('#hjpro #hjpnext').waitFor()
+  await check('Brief');await page.screenshot({path:path.join(out,tag+'-1.jpg'),type:'jpeg',quality:70});gallery.push(tag+'-1.jpg')
+  await page.keyboard.press('Enter')
+  await page.locator('#hjpboard').waitFor()
+  await page.locator('#hjpboard').focus()
+  for(const k of ['Enter','ArrowUp','ArrowUp','Enter'])await page.keyboard.press(k)
+  await page.waitForFunction(()=>!document.querySelector('#hjpnext').disabled)
+  await check('Erster Zug')
+  await page.locator('#hjpnext').click()
+  let n=0
+  while(await page.locator('#hjpspot').count()&&n<8){
+   await page.locator('#hjpspot #hjpn2').waitFor()
+   await check('Rundgang '+(n+1))
+   if(n===0){await page.waitForTimeout(400);await page.screenshot({path:path.join(out,tag+'-rundgang.jpg'),type:'jpeg',quality:70});gallery.push(tag+'-rundgang.jpg')}
+   await page.locator('#hjpspot #hjpn2').click();n++
+   await page.waitForTimeout(50)
+  }
+  if(!n)failures.push([tag,'Rundgang nicht erreicht'])
+  await page.locator('#hjpro #hjpnext').waitFor();await check('Konten')
+  await page.locator('#hjpro #hjpnext').click()
+  await page.locator('#hjpro #hjpnext').waitFor();await check('Abschluss')
+  await page.locator('#hjpro #hjpnext').click()
+  await page.waitForFunction(()=>!document.querySelector('#hjpro')&&!document.querySelector('#hjpspot'))
+  const after=await page.evaluate(()=>({inert:[...document.body.children].some(e=>e.inert),focus:document.activeElement&&document.activeElement.tagName,pro:!!HJ.s.pro}))
+  if(after.inert)failures.push([tag,'Hintergrund bleibt nach dem Prolog gesperrt'])
+  if(!after.pro)failures.push([tag,'Prolog nicht als gesehen gespeichert'])
+  // Zweiter Besuch: kein erneuter Prolog
+  await page.evaluate(()=>{goTab('heute');goTab('held')});await page.waitForTimeout(500)
+  if(await page.locator('#hjpro,#hjpspot').count())failures.push([tag,'Prolog beim zweiten Besuch erneut'])
+  // Escape im Rundgang: Neustart über das Tagebuch, Escape = Überspringen
+  await page.evaluate(()=>hjProlog(2));await page.locator('#hjpspot #hjpn2').waitFor()
+  await page.keyboard.press('Escape');await page.waitForTimeout(100)
+  if(await page.locator('#hjpro,#hjpspot').count())failures.push([tag,'Escape schließt den Rundgang nicht'])
+  if(await page.evaluate(()=>[...document.body.children].some(e=>e.inert)))failures.push([tag,'Hintergrund bleibt nach Escape gesperrt'])
+ }catch(e){failures.push([tag,e.message])}
+ await page.close()
+}
 ;(async()=>{
  fs.mkdirSync(out,{recursive:true})
  let browser
@@ -294,6 +352,8 @@ async function capture(browser,width,height,theme){
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
+  for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
+  await prologue(browser,390,844,'dark')
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))
