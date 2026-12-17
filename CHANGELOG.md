@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.40.0 – 2026-12-17
+- Neu in Gustavs Narrenkalender: **Nicht-das-Bett-machen-Tag** (21.12., zur längsten Nacht des Jahres). Erna liest Gustav das Extrablatt des Bauernhainer Boten vor – Lotte hat einen Tag ohne Pflichtzug erkämpft, und plötzlich steht die Dorfuhr still. Du lernst den Zugzwang im Bauernendspiel und spielst gegen Lotte, während dein König im Bett bleibt. Belohnung: der Schlafmützen-Sticker.
+- Jedes Kalenderblatt kann jetzt eine eigene Laufzeit haben. Der Bett-Tag ist vom 21. bis 24. Dezember offen, alle anderen Blätter weiterhin eine Woche.
+
 ## 1.39.1 – 2026-12-15
 - Reise: Minispiel-Stationen als aufklappbare Leiste im Aufbau des gefrorenen Sees (Zustand wird gemerkt)
 
