@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.59.0 – 2026-12-17
+- Tablet und Computer: Das Brett nutzt den Platz besser. Ab 960 px steht es links (bis 640 px groß), rechts stehen Zugrecht, Aufgabe, Trainerhinweis, Aktionen und Wertung, darunter die Einstellungen. Zwischen 700 und 959 px eine Spalte mit einem Brett, das in die Bildschirmhöhe passt. Auf dem Handy bleibt alles wie bisher.
+- Gilt für Partie, Taktik, Eröffnungen und Minispiele. Die Kopfzeile bleibt in allen Ansichten an derselben Stelle.
+
 ## 1.58.0 – 2026-12-17
 - Heute: Neben „Tagesplan ansehen“ steht, wie lange der restliche Plan etwa dauert. Angefangene Taktik zählt nur noch mit dem offenen Teil. Nach der Reise steht keine erfundene Kapitelnummer mehr.
 - Profil · Deine Entwicklung: Jede Kurve nennt ihre Datenbasis und den Zeitraum (z. B. „5 Partien · 3.–17. Dez.“, „5 Partien in 3 Wochen“, „4 Wertungstage“).

@@ -66,6 +66,13 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Kalenderfelder wählen nur. Details öffnet das beschriftete Datum, große Tasten wechseln den Tag.
 - Trainerfragen dürfen keinen falschen Schachinhalt behaupten: Einzahl und Null haben eigene Sätze, Fragen zu Schach nur bei Schach.
 
+### Verbindliche Regeln am Brett (Layout)
+
+- Unter 700 px unverändert. 700–959 px eine Spalte (`body.brett1`), ab 960 px zwei Spalten (`body.brett2`), sofern Brett ≥ 384 und rechts ≥ 344 passen. Die Kopfzeile `.top` bleibt in allen Modi gleich.
+- Zwei Spalten: links Brett und Zugnavigation, rechts `#bside` mit `#ocard`, Aktionen, Spielzeilen und Rückmeldungen, darunter `#info`. `91-brettlayout.js` verschiebt dieselben Knoten (keine Kopien) und stellt die Reihenfolge unter 960 px wieder her.
+- Brettkante `--bk` = 8 × floor(min(640, W, H − Y − U − 24) / 8), mindestens 384. Gemessen nur bei Ansichts-, Modus-, Größen- oder Zoomwechsel, nie beim Zug, Uhrtick oder Tipp. Danach `redrawAll` für Berührung und Ziehen.
+- Die Analyse (`#zen`) nutzt weiter ihren eigenen Aufbau.
+
 ### Brett per Tastatur
 
 - Jedes Brett aus `cgRender` hat einen Tabstopp (`cgKbd`). Pfeile bewegen den Cursor `.cgkbc` passend zur Drehung, Eingabe/Leertaste wirken wie ein Tipp, Escape hebt die Auswahl auf. Eine Live-Region liest Feld, Figur, Auswahl und Zugrecht vor. Tastenereignisse am Brett gehen nicht an die Zugnavigation weiter.
