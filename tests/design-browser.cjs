@@ -20,6 +20,7 @@ async function capture(browser,width,height,theme){
  })
  await page.goto('http://127.0.0.1:'+server.address().port+'/frame')
  await page.locator('#tdgo').waitFor()
+ const heads=[]
  for(const [tab,ready] of Object.entries(views)){
   const file=tab+'-'+width+'-'+theme+'.jpg'
   try{
@@ -125,6 +126,8 @@ async function capture(browser,width,height,theme){
     return problems
    })
    if(issues.length)failures.push([file,issues])
+   // Kopfzeile: Navigation und Zahnrad bzw. Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
+   heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#zmenub:not(.hide),#zentop:not(.hide)')})])
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
@@ -144,6 +147,7 @@ async function capture(browser,width,height,theme){
    }catch(e){failures.push([file,e.message])}
   }
  }
+ if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
  await page.close()
 }
 ;(async()=>{
