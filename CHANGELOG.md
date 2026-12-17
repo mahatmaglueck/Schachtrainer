@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.42.0 – 2026-12-17
+- Neu im Profil: **Meine Partien**. Hier findest du ab sofort alles zu deinen Partien an einem Ort – Lichess- und Chess.com-Konten, „Partien holen“, PGN einfügen oder Datei öffnen und die Partienliste mit Filter.
+- „Analysieren“ öffnet eine Partie am Brett, „Meine Partien“ bringt dich zur selben Stelle in der Liste zurück.
+- Der Import ist nicht mehr im Zahnrad versteckt und steht von Anfang an zur Verfügung, nicht erst ab Kapitel 5.
+- Leere Ansichten führen mit einem Knopf direkt zu „Meine Partien“. Im Zahnrad heißt der Abgleich jetzt „Analysen aktualisieren“.
+
 ## 1.41.0 – 2026-12-17
 - Reise: Alle **Nebenabenteuer** stehen jetzt in einer gemeinsamen Liste unter Karte und Kapiteln – Kalenderblätter, der gefrorene See, Revanchen und die Minispiele. Zuerst kommt, was bald abläuft.
 - Minispiele sind Nebenabenteuer mit eigener kleiner Geschichte: Beim ersten Start erzählen Lotte, Ben, Mira, dein Schatten und Vera, worum es geht. Danach geht es direkt ans Brett, mit einem Tipp. Deine Sterne bleiben erhalten.

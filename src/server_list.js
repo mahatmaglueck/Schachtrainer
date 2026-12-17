@@ -10,18 +10,16 @@ async function api(path,opt){
 const SRC={lichess:'Lichess',chesscom:'Chess.com',pgn:'PGN',trainer:'Trainer'};
 function rowHTML(g){
  const me=g.my_color,opp=me=='w'?[g.black,g.black_elo]:me=='b'?[g.white,g.white_elo]:null;
- const title=opp?`gegen ${esc(opp[0]||'?')}${opp[1]?' ('+esc(opp[1])+')':''}`:`${esc(g.white||'Weiß')} – ${esc(g.black||'Schwarz')}`;
- let res=g.result||'';if(me&&res){res=res=='1/2-1/2'?'Remis':((res=='1-0')==(me=='w')?'Sieg':(res=='*'?'offen':'Niederlage'))}
- const d=g.played_at?new Date(g.played_at*1000).toLocaleDateString('de-DE'):'';
- const s=g.summary;let badge='<span class="gl-na">noch nicht analysiert</span>';
+ const title=opp?stT(['Gegen {n}','Against {n}']).replace('{n}',(opp[0]||'?')+(opp[1]?' ('+opp[1]+')':'')):`${g.white||stT(['Weiß','White'])} – ${g.black||stT(['Schwarz','Black'])}`;
+ let res=g.result||'';if(me&&res){res=res=='1/2-1/2'?stT(['Remis','Draw']):res=='*'?stT(['offen','open']):((res=='1-0')==(me=='w')?stT(['Sieg','Win']):stT(['Niederlage','Loss']))}
+ const d=g.played_at?new Date(g.played_at*1000).toLocaleDateString(LANG||'de',{day:'numeric',month:'short',year:'numeric'}):'';
+ const meta=[d,SRC[g.source]||g.source,me=='w'?stT(['Weiß','White']):me=='b'?stT(['Schwarz','Black']):'',g.time_control||''].filter(Boolean).join(' · ');
+ const s=g.summary;let badge=`<span class="gl-na">${esc(stT(['noch nicht analysiert','not analysed yet']))}</span>`;
  if(s){const parts=[['mmate','#'],['blun','??'],['mist','?'],['inacc','?!']].filter(([k])=>s[k]).map(([k,sym])=>`<span class="gl-b" data-ui="background" style="--ui-background:${CL[k][1]}">${s[k]} ${sym}</span>`);
-  if(s.book)parts.push(`<span class="gl-b" data-ui="info">Theorie Zug ${esc(String(s.book))}</span>`);
-  badge=parts.length?parts.join(''):'<span class="gl-ok">fehlerfrei</span>'}
- const sel=GV.loaded&&GV.srvId==g.id,mode=sel&&typeof Z!='undefined'&&Z.open?(Z.mode=='puzzle'?' · Fehler-Puzzle':Z.mode=='analysis'?' · Fehleranalyse':''):'';
- return `<div class="gl-row${sel?' sel':''}" data-id="${g.id}"><div class="mbw">${miniBoard(g.thumb,me=='b')}${chkOverlay(g.summary)}</div><div class="gl-tx">${sel?`<span class="gl-cur">Ausgewählt${mode}</span>`:''}<div class="gl-t">${title}</div>
-  <div class="gl-s"><span class="gl-res ${res=='Sieg'?'win':res=='Niederlage'?'loss':''}">${esc(res)}</span> · ${esc(g.opening||'Eröffnung unbekannt')}</div>
-  <div class="gl-s">${esc(d)} · ${esc(SRC[g.source]||g.source)}${g.time_control?' · '+esc(g.time_control):''}</div>
-  <div class="gl-bs">${badge}</div>${opp&&opp[0]&&(g.source=="lichess"||g.source=="chesscom")?`<button class="gl-prep" data-pname="${esc(opp[0])}" data-psite="${g.source}">Gegner vorbereiten</button>`:""}</div><button class="gl-del" aria-label="Optionen" data-del="${g.id}">⋯</button></div>`;
+  badge=parts.length?parts.join(''):`<span class="gl-ok">${esc(stT(['fehlerfrei','no mistakes']))}</span>`}
+ const sel=GV.loaded&&GV.srvId==g.id;
+ return `<div class="trow glrow${sel?' sel':''}" data-id="${g.id}"><div class="tgh"><b>${icon('knight')}<span>${esc(title)}</span></b><small>${esc(meta)}</small><small class="gl-bs">${badge}</small></div>
+  ${res?`<span class="gl-res">${esc(res)}</span>`:''}<div class="tgb"><button type="button" class="btn tl sm" data-an="${g.id}">${esc(stT(['Analysieren','Analyse']))}</button><button type="button" class="btn tl sm glopt" aria-label="${esc(stT(['Optionen','Options']))}" data-del="${g.id}">⋯</button></div></div>`;
 }
 async function loadList(reset){
  if(L.busy&&!reset)return;
@@ -32,25 +30,35 @@ async function loadList(reset){
   if(request!==L.request)return
   L.total=j.total;L.rows=reset?j.games:L.rows.concat(j.games);L.offset=offset+j.games.length
   if(reset)L.show=3
-  $('glmsg').textContent=L.total?'':'Noch keine Partien gespeichert. Über ⋯ → „Partien importieren“ holst du deine Lichess- und Chess.com-Partien oder lädst PGN-Dateien.'}
- catch(e){if(request!==L.request)return;$('glmsg').textContent='Liste nicht verfügbar: '+e.message+' – Analyse per PGN funktioniert trotzdem.'}
- L.busy=false;renderList();
+  $('glmsg').textContent=L.total?'':L.source?stT(['Für diese Quelle gibt es noch keine Partien.','There are no games from this source yet.']):''}
+ catch(e){if(request!==L.request)return;$('glmsg').textContent=stT(['Liste nicht verfügbar: {e}. Eine PGN kannst du trotzdem analysieren.','List not available: {e}. You can still analyse a PGN.']).replace('{e}',e.message)}
+ L.busy=false;renderList();pvEmpty();try{tvGamesRow()}catch(e){stErr(e)}
+}
+/* Leere Liste: Hinweis in der Liste, Filter ohne Treffer setzt man mit „Alle anzeigen“ zurück */
+function pvEmpty(){
+ const e=$('glempty');if(!e)return
+ const none=!L.total&&!L.busy
+ e.classList.toggle('hide',!none)
+ if(!none)return
+ e.innerHTML=L.source?`<button type="button" class="btn" id="glall">${esc(stT(['Alle anzeigen','Show all']))}</button>`:`${icon('book')}<b>${esc(stT(['Noch keine Partien','No games yet']))}</b><p class="hint">${esc(stT(['Deine gespeicherten Partien erscheinen hier. Wähle eine für die Analyse aus.','Your saved games appear here. Choose one to analyse.']))}</p>`
+ const a=$('glall');if(a)a.onclick=()=>$('glfilter').querySelector('[data-s=""]').click()
 }
 function renderList(){
- $('glcount').textContent=L.total?`(${L.total})`:'';$('gempty').classList.toggle('hide',GV.loaded);
+ $('glcount').textContent=L.total?stT(['{n} Partien','{n} games']).replace('{n}',L.total):'';$('gempty').classList.toggle('hide',GV.loaded);
  let vis=L.rows.slice(0,L.show);const cur=GV.loaded&&(L.rows.find(g=>g.id==GV.srvId)||(L.current?.id==GV.srvId&&L.current));
  if(cur&&(!L.source||cur.source===L.source)&&!vis.includes(cur))vis=[cur,...vis];
  $('glrows').innerHTML=vis.map(rowHTML).join('');
  $('glmore').classList.toggle('hide',L.show>=L.rows.length&&L.offset>=L.total);
- $('glrows').querySelectorAll('.gl-prep').forEach(b=>b.onclick=e=>{e.stopPropagation();prepFromList(b.dataset.psite,b.dataset.pname)});
- $('glrows').querySelectorAll('.gl-row').forEach(r=>r.onclick=e=>{if(e.target.closest('.gl-del')||e.target.closest('.gl-conf'))return;openSrvGame(+r.dataset.id)});
- $('glrows').querySelectorAll('.gl-del').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.gl-row');
+ $('glrows').querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>pvAnalyse(+b.dataset.an));
+ $('glrows').querySelectorAll('.glopt').forEach(b=>b.onclick=e=>{e.stopPropagation();const row=b.closest('.glrow');
   const old=document.querySelector('.gl-menu');if(old){const same=old.parentNode==row;old.remove();if(same)return}
   if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||(L.current?.id==id&&L.current)||{};
   const mn=document.createElement('div');mn.className='gl-menu';
-  mn.innerHTML=(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
+  const om=g.my_color=='w'?[g.black]:g.my_color=='b'?[g.white]:[];
+  mn.innerHTML=(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+(om[0]&&(g.source=='lichess'||g.source=='chesscom')?`<button data-a="prep">${esc(stT(['Gegner vorbereiten','Prepare for opponent']))}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
   row.appendChild(mn);mn.onclick=async ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;mn.remove();
-   if(a=='re'||a=='col'){if(GV.srvId!=id||!GV.loaded)await openSrvGame(id);if(GV.srvId!=id)return;
+   if(a=='prep'){prepFromList(g.source,om[0]);return}
+   if(a=='re'||a=='col'){if(a=='re'){await pvAnalyse(id)}else if(GV.srvId!=id||!GV.loaded)await openSrvGame(id);if(GV.srvId!=id)return;
     if(a=='re')$('greanalyse').click();else{const c=GV.my=='w'?'b':'w';const btn=$('gcolor').querySelector(`[data-c="${c}"]`);if(btn)btn.click();g.my_color=c;renderList()}return}
    delAsk()};
   setTimeout(()=>document.addEventListener('click',function cl(){mn.remove();document.removeEventListener('click',cl)}),0);
@@ -202,24 +210,66 @@ async function srvInit(){
    await loadList(true)
   }finally{retry.disabled=false}
  }
- $('gld').classList.remove('hide');$('gsrvimp').classList.remove('hide');$('gexpsrv').classList.remove('hide');
+ $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide');$('gback').classList.remove('hide')
+ /* „Meine Partien“ lebt im Profil: Liste einmal dorthin umziehen, am Analysebrett bleibt nur der Rückweg */
+ $('pvlist').appendChild($('gld'));$('glrows').classList.add('tbox')
+ if(!$('glempty')){const e=document.createElement('div');e.id='glempty';e.className='gcard glempty hide';$('glrows').after(e)}
  try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;srvPendingInit(j.user.name);
-  window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean);
-  if(!j.user.lichess&&!j.user.chesscom)$('glset').classList.remove('hide')}catch(e){stErr(e)}
+  L.names={lichess:j.user.lichess||'',chesscom:j.user.chesscom||''};window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean)}catch(e){stErr(e)}
+ if(PV.on)pvRender()
  // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen
  {const last=+ls.get('ot-lastsrv','0');if(last){try{await openSrvGame(last)}catch(e){ls.set('ot-lastsrv','')}}}
- $('glsettings').onclick=()=>$('glset').classList.toggle('hide');
- $('glsave').onclick=async()=>{try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:$('gli').value.trim(),chesscom:$('gcc').value.trim()})});$('glsetmsg').textContent='Gespeichert ✓';setTimeout(()=>$('glset').classList.add('hide'),900)}catch(e){$('glsetmsg').textContent=e.message}};
- $('glimport').onclick=async()=>{if(L.importing)return;L.importing=true;$('glimport').textContent='Importiere …';$('glmsg').textContent='Hole Partien von Lichess und Chess.com …';
-  try{const j=await api('api/import',{method:'POST'});const parts=Object.entries(j.new).map(([k,v])=>`${SRC[k]}: ${v} neu`);const errs=Object.entries(j.errors).map(([k,v])=>`${SRC[k]}: ${v}`);
-   $('glmsg').textContent=[parts.join(' · '),errs.join(' · ')].filter(Boolean).join(' – ')||'Keine neuen Partien.';log('Import',$('glmsg').textContent);await loadList(true);gTab('list');if(errs.length)$('glmsg').textContent=errs.join(' · ')}
-  catch(e){$('glmsg').textContent='Import fehlgeschlagen: '+e.message}
-  L.importing=false;$('glimport').textContent='Partien holen'};
+ $('glsave').onclick=async()=>{const li=$('gli').value.trim(),cc=$('gcc').value.trim();try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:li,chesscom:cc})});L.names={lichess:li,chesscom:cc};window.__MYNAMES=[li,cc].filter(Boolean);$('glsetmsg').textContent=stT(['Gespeichert','Saved']);pvRender();setTimeout(()=>{gTab('list');$('pvacct').focus()},600)}catch(e){$('glsetmsg').textContent=e.message}};
+ $('pvgo').onclick=()=>{if(!pvHasNames()){gTab('acc');return}pvFetch()};
+ $('gback').onclick=pvReturn;
  $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
  loadList(true);
 }
 
+/* ---- Profil → Meine Partien: Konten, Abruf, Analysieren und Rückweg ---- */
+function pvHasNames(){return!!(L.names&&(L.names.lichess||L.names.chesscom))}
+function srvPvSub(){return L.total?stT(['{n} Partien','{n} games']).replace('{n}',L.total):''}
+function srvPvRender(){
+ const N=L.names||{},rows=[['lichess','Lichess'],['chesscom','Chess.com']].filter(([k])=>N[k])
+ $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Trag deinen Namen bei Lichess oder Chess.com ein. Du kannst auch ohne Konto eine PGN importieren.','Enter your Lichess or Chess.com name. You can also import a PGN without an account.']))}</p>`
+ const go=$('pvgo');go.classList.remove('hide');$('pvacct').classList.toggle('hide',!rows.length)
+ go.disabled=!!L.importing
+ go.textContent=L.importing?stT(['Partien werden geholt …','Fetching games …']):rows.length?(L.failed?stT(['Erneut versuchen','Try again']):stT(['Partien holen','Fetch games'])):stT(['Konto hinzufügen','Add account'])
+}
+function pvStat(ok,title,detail){
+ const el=$('pvstat');el.classList.toggle('err',!ok)
+ el.innerHTML=`<b>${icon(ok?'check':'warn')}<span>${esc(title)}</span></b>${detail?`<small>${esc(detail)}</small>`:''}`
+}
+async function pvFetch(){
+ if(L.importing)return
+ L.importing=true;srvPvRender();pvStat(true,stT(['Partien werden geholt …','Fetching games …']),'')
+ try{
+  const j=await api('api/import',{method:'POST'})
+  const news=Object.entries(j.new||{}),errs=Object.entries(j.errors||{}),total=news.reduce((n,[,v])=>n+(+v||0),0)
+  const t=new Date().toLocaleTimeString(LANG||'de',{hour:'2-digit',minute:'2-digit'})
+  const detail=news.filter(([,v])=>v).map(([k,v])=>`${v} ${SRC[k]}`).join(', ')
+  L.failed=errs.length>0
+  if(errs.length&&!news.some(([,v])=>v>=0&&!j.errors[v]))pvStat(false,stT(['Abruf fehlgeschlagen. Deine gespeicherten Partien bleiben verfügbar.','Fetch failed. Your saved games stay available.']),errs.map(([k,v])=>`${SRC[k]}: ${v}`).join(' · '))
+  else if(errs.length)pvStat(false,errs.map(([k])=>stT(['{s} nicht erreichbar','{s} not reachable']).replace('{s}',SRC[k])).join(' · '),detail?stT(['{d} neu um {t}','{d} new at {t}']).replace('{d}',detail).replace('{t}',t):'')
+  else pvStat(true,total?stT(['Heute um {t} geholt','Fetched today at {t}']).replace('{t}',t):stT(['Heute um {t} geprüft','Checked today at {t}']).replace('{t}',t),total?(total==1?stT(['1 neue Partie','1 new game']):stT(['{n} neue Partien','{n} new games']).replace('{n}',total))+(news.filter(([,v])=>v).length>1?' · '+detail:''):stT(['Keine neuen Partien','No new games']))
+  log('Import',$('pvstat').textContent)
+  await loadList(true)
+ }catch(e){L.failed=true;pvStat(false,stT(['Abruf fehlgeschlagen. Deine gespeicherten Partien bleiben verfügbar.','Fetch failed. Your saved games stay available.']),e.message)}
+ L.importing=false;srvPvRender()
+}
+async function pvAnalyse(id){
+ PV.sel=id;PV.y=window.scrollY
+ setView('game')
+ await openSrvGame(id)
+ window.scrollTo(0,0)
+}
+/* Zurück aus der Analyse: Profil-Unterseite, gleiche Liste, Fokus auf der gewählten Zeile */
+function pvReturn(){
+ goPartien()
+ const id=PV.sel,y=PV.y
+ setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"]');if(b)b.focus({preventScroll:true})},0)
+}
 function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');await loadBots();
  const b=SP.bots.find(x=>x.site==site&&x.name.toLowerCase()==name.toLowerCase());
  if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}

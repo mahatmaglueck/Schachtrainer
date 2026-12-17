@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid',partien:'#pview #pvacc'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -28,6 +28,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
    else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
    else if(tab==='minibrett')await page.locator('.nbList [data-mg=bauern]').click()
+   else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
@@ -42,13 +43,23 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
      if(w<size-0.1||h<size-0.1)problems.push([el.id||el.className,el.textContent.slice(0,24),w,h])
     }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
+    if(document.querySelector('#zimp'))problems.push('Import im Zahnrad')
+    if(visible(document.querySelector('#tview'))&&!visible(document.querySelector('#pview'))&&!visible(document.querySelector('#tvgames')))problems.push('Profilzeile Meine Partien fehlt')
+    const pv=document.querySelector('#pview')
+    if(visible(pv)){
+     if(!document.querySelector('#sw [data-v="trainer"].on'))problems.push('Meine Partien außerhalb des Profils')
+     if(pv.querySelectorAll('#pvacc .btn.pri').length!==1)problems.push('Spielkonten ohne genau eine Hauptaktion')
+     if(!pv.querySelector('#gld')||document.querySelector('#gmain #gld'))problems.push('Partienliste nicht in Meine Partien')
+     if(document.querySelector('#tvgrid')&&visible(document.querySelector('#tvgrid')))problems.push('Profilübersicht neben Meine Partien sichtbar')
+     for(const el of pv.querySelectorAll('#glrows .trow'))if(el.scrollWidth>el.clientWidth+1)problems.push('Partiezeile überläuft')
+    }
     const journey=document.querySelector('#hview')
     if(visible(journey)){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
