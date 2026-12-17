@@ -122,6 +122,8 @@ async function capture(browser,width,height,theme){
      if(getComputedStyle(cells[1]).backgroundColor===getComputedStyle(last).backgroundColor&&cells[1].dataset.heat!==last.dataset.heat)
       problems.push('Aktivitätsstufen ohne Farbunterschied')
     }
+    const tasks=document.querySelector('#tvtiles .tvmh'),profile=document.querySelector('#tvBreakdown')
+    if(tasks&&profile&&visible(tasks)&&visible(profile)&&tasks.getBoundingClientRect().top<profile.getBoundingClientRect().bottom-1)problems.push('Aufgabenüberschrift steht vor der Profilauswertung')
     const start=document.querySelector('#trainingStart')
     if(start&&visible(start)){
      const nav=document.querySelector('#sw').getBoundingClientRect()

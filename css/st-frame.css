@@ -915,7 +915,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 #tview #tvgrid .gl-h:first-child{padding-inline-end:var(--tap)}
 #tview .tvmtx small,#tview .tvmtx b,#tview .tvgames .tgh small{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
 #tview .tvmtx small{font-size:var(--fs-s);line-height:1.4}
-#tview .tvgrid>div:last-child{order:2}
+#tview .tvgrid>div:last-child{order:1}
 #tview #tvBreakdown,#tview #tvtro{margin-block:var(--sp-2);background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);min-width:0}
 #tview details>summary{cursor:pointer;min-height:var(--tap);line-height:1.5;padding-block:var(--sp-2);font-weight:var(--fw-b);overflow-wrap:anywhere}
 #tview details>summary::marker{color:var(--acc)}
