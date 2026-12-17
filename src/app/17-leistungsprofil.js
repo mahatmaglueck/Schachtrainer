@@ -202,6 +202,7 @@ function tvSkillTiles(D,selected){
   if(k==='tac'&&tac.length){series=tac;caption=T('tv.l.puzrate');unit=''}
   const pts=series.slice(-30),last=pts.at(-1),d=last-pts[0]
   const delta=pts.length<2?'':`<em class="${d<0?'neg':d>0?'pos':''}">${d>0?'+':''}${d}</em>`
+  b.dataset.measured=last==null?'no':'yes'
   b.className='tvmt tvmc'+(k===selected?' on':'')
   b.setAttribute('aria-pressed',String(k===selected))
   b.innerHTML=`<span class="tvmtx"><small>${esc(title)}</small><b>${last==null?'–':last+unit} ${delta}</b>${tvCurve(pts,title)}<small>${esc(caption)}</small></span>`
@@ -221,7 +222,7 @@ function tvList(){
   b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))
  }
  try{tvSkillTiles(D,f)}catch(e){stErr(e,'tvSkillTiles')}
- const win=`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`;
+ const win=W.g?`<p class="tvh">${T('tv.l.window',{n:W.g})}</p>`:'';
  const phRow=k=>{const w=W[k],p=P&&P[k];if(!w)return'';const v=tvSc(w.r,TVREF.ph),pv=p?tvSc(p.r,TVREF.ph):null;
   const clean=Math.max(0,w.n-w.b-w.m-w.i);
   return tvRow(T('skill.score'),T('tv.l.rateline',{b:NF(w.b/w.n*10),m:NF(w.m/w.n*10),i:NF(w.i/w.n*10),n:w.n})+(pv!=null?' · '+T('tv.l.before',{v:Math.round(pv*10)+' %'}):''),v,'games')

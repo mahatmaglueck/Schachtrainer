@@ -13,22 +13,22 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const ext=[li?'Lichess '+(li.r||li):'',cc?'Chess.com '+(cc.r||cc):''].filter(Boolean).join(' · ')||(de?'nur Schachtrainer':'Schachtrainer only');
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
- let h=`<p class="gl-h">${de?'Du':'You'}</p><div class="tvmini">`;
+ let h=`<p class="gl-h">${esc(T('tab.profile'))}</p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
- h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${de?'Dein Trainer':'Your coach'}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small></span></button>`;
+ h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small></span></button>`;
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
  let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];
   op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(narDays(c)-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" data-ui="background" style="--ui-background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>${icon('cal')} <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?icon('check')+' '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
   tr+=tvMini('tvc-ach',hjBadge({ico:'🏅',col:[ART.amber57b,ART.amber24],n:aok?1:0},true),de?'Errungenschaften':'Achievements',`${aok} / ${A.length}`,de?'alle ansehen →':'view all →');
-  tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:[ART.blue66,ART.blue30],ok:false},true),de?'Wappen':'Crests',String(B.length),de?'Weekly Missions & Saison':'Weekly missions & season');
+  tr+=tvMini('tvc-crest',hjCrest(B.length?{ico:(WM_T[B[0].type]||WM_T.play).ico,col:(WM_T[B[0].type]||WM_T.play).col,ok:true,wk:B[0].wk}:{ico:'🛡️',col:[ART.blue66,ART.blue30],ok:false},true),de?'Wappen':'Crests',String(B.length),esc(T('profile.collect')));
   const goals=tvLearningGoals(),earned=goals.filter(g=>g.best);
   const top=goals.reduce((a,b)=>a.best>=b.best?a:b);
   tr+=tvMini('tvc-learning',tvLearningCrest(top),esc(T('skill.title')),`${earned.length} / ${goals.length}`,
     TV_METALS.slice(1).map((_,i)=>esc(tvMetal(i+1))+' '+goals.filter(g=>g.best===i+1).length).join(' · '));
   const now=new Date();tr+=`<button class="tvmt" id="tvc-nar"><span class="hjimg sm narpad tvmav"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="tvmtx"><small>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</small><b>${hv} / ${HNAR.length} Sticker</b><small>${op.length?esc(stT(['jetzt offen','open now'])):nx?'<span>'+esc(stT(['Nächstes Blatt','Next sheet']))+'</span>: '+esc(narFmt(nx.d)):''}</small></span></button>`}catch(e){stErr(e)}
- let tro=$('tvtro');if(!tro){tro=document.createElement('div');tro.id='tvtro'}const tt=$('tvtiles');if(tt&&tt.parentNode&&tro.previousElementSibling!==tt)tt.parentNode.insertBefore(tro,tt.nextSibling);else if(!tro.parentNode)tv.appendChild(tro);
- tro.innerHTML=`<p class="gl-h">${icon('trophy')} <span>${de?'Trophäen':'Trophies'}</span></p><div class="tvmini">${tr}</div>`;
+ let tro=$('tvtro');if(!tro){tro=document.createElement('details');tro.id='tvtro'}const tt=$('tvtiles');if(tt&&tt.parentNode&&tro.previousElementSibling!==tt)tt.parentNode.insertBefore(tro,tt.nextSibling);else if(!tro.parentNode)tv.appendChild(tro);
+ tro.innerHTML=`<summary>${icon('trophy')} <span>${de?'Trophäen':'Trophies'}</span></summary><div class="tvmini">${tr}</div>`;
  /* Verlauf */
  const cards=[...(($('tvprog')||{}).querySelectorAll?$('tvprog').querySelectorAll('.tvpg'):[])];let v='';
  cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
@@ -38,9 +38,14 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const oldNet=$('tvc-net')
  if(oldNet)oldNet.remove()
  $('tvskills').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
- if(v)h+=`<p class="gl-h">${de?'Verlauf':'Progress'}</p><div class="tvmini">${v}</div>`;
+ if(v)h+=`<p class="gl-h">${esc(T('prog.head'))}</p><div class="tvmini">${v}</div>`;
  if(window.__SERVER&&!$('tvc-cloud'))g.insertAdjacentHTML("afterend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button><div id="hjboard" hidden></div></section>`)
  g.innerHTML=h;
+ const details=$('tvBreakdown')
+ details.querySelector('summary').textContent=T('profile.skills')
+ const measured=$('tvskills').querySelector('[data-measured="yes"]')
+ $('tvc-net').classList.toggle('hide',!best)
+ details.classList.toggle('noMetrics',!measured&&!best)
  if($('tvc-cloud')){
   $('tvc-cloud').onclick=()=>{
    const board=$('hjboard')

@@ -14,6 +14,12 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .overview img{z-index:0;opacity:.65}
 #hjAtlas .pan{position:absolute;z-index:3;display:flex;width:42px;height:42px;color:var(--art-amber84b);background:var(--art-grey11a240);border-radius:50%;box-shadow:0 3px 12px var(--art-grey0a68)}
 #hjAtlas .pan:disabled{opacity:.42;cursor:default}
+/* Auf kleinen Karten bleibt jede Steuerung erreichbar. */
+@media(max-width:599px){
+ #hjAtlas .pan:enabled:not(:focus-visible):not(:active),#hjAtlas .zoom:not(:focus-within){background:color-mix(in srgb,var(--art-grey11a240) 85%,transparent)}
+ #hjAtlas .pan:enabled:not(:focus-visible):not(:active),#hjAtlas .zoom:not(:focus-within) button{color:var(--art-white)}
+ #hjAtlas .pan:focus-visible,#hjAtlas .zoom button:focus-visible{outline:2px solid var(--card);outline-offset:var(--sp-1)}
+}
 #hjAtlas .pan.left,#hjAtlas .pan.right{top:50%;margin-top:calc(var(--sp-1) * -5.25)}
 #hjAtlas .pan.left{left:12px}
 #hjAtlas .pan.left svg{transform:rotate(180deg)}
