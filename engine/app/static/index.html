@@ -424,6 +424,8 @@ body.spielv #stat{display:none}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
 .pvh{font-size:var(--fs-2xl);margin:0}
 .pvh:focus-visible,.pvlink:focus-visible,.tvgames:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.pvhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);margin-bottom:var(--sp-2)}.pvhead .pvt{margin:0}.pvauto{color:var(--mute);font-size:var(--fs-s)}.pvauto:empty{display:none}
+.glset .glauto{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);color:var(--ink)}.glset .glauto input{display:inline-block;width:auto;margin:0}
 .pvt{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-l);margin:0 0 var(--sp-2)}
 .pvt .ic{color:var(--acc)}
 .pvnames{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);overflow-wrap:anywhere}
@@ -432,6 +434,7 @@ body.spielv #stat{display:none}
 .pvstat:empty{display:none}
 .pvstat b{display:flex;align-items:center;gap:var(--sp-2)}
 .pvstat .ic{color:var(--acc)}
+.pvstat.err{color:var(--ink)}.pvstat.err b{color:var(--ink)}
 .pvstat.err .ic{color:var(--bad)}
 .pvstat small{color:var(--mute)}
 .pvbtns{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
@@ -1798,7 +1801,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
   <div class="gcard pvacc" id="pvacc">
-   <h3 class="pvt"><span data-symbol="user"></span><span>Spielkonten</span></h3>
+   <div class="pvhead"><h3 class="pvt"><span data-symbol="user"></span><span>Spielkonten</span></h3><small class="pvauto" id="pvauto"></small></div>
    <div class="pvnames" id="pvnames"></div>
    <div class="pvstat" id="pvstat" role="status" aria-live="polite"></div>
    <div class="pvbtns"><button type="button" class="btn pri" id="pvgo"></button><button type="button" class="btn" id="pvacct">Konten</button><button type="button" class="btn" id="pvpgn">PGN einfügen oder Datei öffnen</button></div>
@@ -1937,7 +1940,10 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <div id="glset" class="glset">
     <p class="hint" data-ui="caption">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
     <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
+    <label class="glauto"><input type="checkbox" id="gliauto"> <span>Beim Öffnen automatisch holen</span></label>
     <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
+    <label class="glauto"><input type="checkbox" id="gccauto"> <span>Beim Öffnen automatisch holen</span></label>
+    <p class="hint">Dein Browser fragt den Anbieter höchstens alle 12 Stunden automatisch ab. Die Partien werden in deiner Nextcloud gespeichert.</p>
     <div class="row"><button class="btn pri" id="glsave">Speichern</button><span class="hint" id="glsetmsg" role="status"></span></div>
    </div>
   </div>
@@ -4153,7 +4159,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=d32f406d4b',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=46570385db',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -7418,11 +7424,19 @@ async function srvInit(){
  if(!$('glempty')){const e=document.createElement('div');e.id='glempty';e.className='gcard glempty hide';$('glrows').after(e)}
  try{const j=await api('api/me');$('gli').value=j.user.lichess||'';$('gcc').value=j.user.chesscom||'';$('gluser').textContent=j.user.name;srvPendingInit(j.user.name);
   L.names={lichess:j.user.lichess||'',chesscom:j.user.chesscom||''};window.__MYNAMES=[j.user.lichess,j.user.chesscom].filter(Boolean)}catch(e){stErr(e)}
+ try{const st=await api('/api/state');impMerge(st&&st.imp)}catch(e){stErr(e)}
  if(PV.on)pvRender()
+ setTimeout(pvAuto,1500)
  // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen
  {const last=+ls.get('ot-lastsrv','0');if(last){try{await openSrvGame(last)}catch(e){ls.set('ot-lastsrv','')}}}
- $('glsave').onclick=async()=>{const li=$('gli').value.trim(),cc=$('gcc').value.trim();try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:li,chesscom:cc})});L.names={lichess:li,chesscom:cc};window.__MYNAMES=[li,cc].filter(Boolean);$('glsetmsg').textContent=stT(['Gespeichert','Saved']);pvRender();setTimeout(()=>{gTab('list');$('pvacct').focus()},600)}catch(e){$('glsetmsg').textContent=e.message}};
- $('pvgo').onclick=()=>{if(!pvHasNames()){gTab('acc');return}pvFetch()};
+ $('glsave').onclick=async()=>{const li=$('gli').value.trim(),cc=$('gcc').value.trim();try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:li,chesscom:cc})});L.names={lichess:li,chesscom:cc};window.__MYNAMES=[li,cc].filter(Boolean)
+   /* Automatik je Konto: ausdrücklich ein- oder ausschalten. Beim Einschalten einmal sofort abrufen. */
+   const x=impGet(),fresh=[]
+   for(const [k,box] of [['lichess','gliauto'],['chesscom','gccauto']]){const o=impSrc(x,k),on=!!(L.names[k]&&$(box).checked);if(on&&!o.auto){o.try=0;fresh.push(k)}if(o.auto!==on){o.auto=on;o.set=Date.now()}}
+   impPut(x)
+   $('glsetmsg').textContent=stT(['Gespeichert','Saved']);pvRender();setTimeout(()=>{gTab('list');$('pvacct').focus();if(fresh.length&&window.__NCIMP)pvFetch(fresh,true)},600)}catch(e){$('glsetmsg').textContent=e.message}};
+ $('pvgo').onclick=()=>{if(!pvHasNames()){gTab('acc');return}const r=$('pvgo').dataset.retry;pvFetch(r?r.split(','):null)};
+ $('pvacct').addEventListener('click',()=>{const x=impGet();$('gliauto').checked=!!impSrc(x,'lichess').auto;$('gccauto').checked=!!impSrc(x,'chesscom').auto})
  $('gback').onclick=pvReturn;
  $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
@@ -7430,35 +7444,102 @@ async function srvInit(){
 }
 
 /* ---- Profil → Meine Partien: Konten, Abruf, Analysieren und Rückweg ---- */
+/* Abrufstatus je Anbieter (ot-imp, geräteübergreifend als state „imp“):
+   {lichess:{name,auto,set,try,ok,n,err}, chesscom:{…}}. try = letzter Versuch, ok = letzter Erfolg (auch ohne neue Partie).
+   Automatik nur nach Aktivierung, nur im Browser (window.__NCIMP), frühestens 12 Stunden nach dem letzten Versuch. */
+const IMP_SRC=['lichess','chesscom'],IMP_GAP=12*3600e3,IMP_LOCK=120e3;
+function impGet(){try{return JSON.parse(ls.get('ot-imp','{}'))||{}}catch(e){return{}}}
+function impPut(x){ls.set('ot-imp',JSON.stringify(x));if(window.__SERVER&&typeof api=='function')api('/api/state',{method:'PUT',body:JSON.stringify({k:'imp',v:x})}).catch(()=>{})}
+/* Kontoname geändert: alter Status gilt nicht für den neuen Namen */
+function impSrc(x,src){const name=(L.names||{})[src]||'';let o=x[src];if(!o||o.name!==name)o=x[src]={name,auto:!!(o&&o.name===name&&o.auto)};return o}
+function impMerge(server){
+ const x=impGet();let ch=false
+ for(const k of IMP_SRC){const a=x[k],b=server&&server[k];if(!b)continue
+  const t=o=>Math.max(o.set||0,o.try||0);if(!a||t(b)>t(a)){x[k]=b;ch=true}}
+ if(ch)ls.set('ot-imp',JSON.stringify(x))
+ return x
+}
+function impDue(now){
+ now=now||Date.now();const x=impGet()
+ return IMP_SRC.filter(k=>{const n=(L.names||{})[k];const o=x[k];return n&&o&&o.name===n&&o.auto&&now-(o.try||0)>=IMP_GAP})
+}
+function impAutoOn(){const x=impGet();return IMP_SRC.some(k=>(L.names||{})[k]&&x[k]&&x[k].name===(L.names||{})[k]&&x[k].auto)}
+/* Zeitpunkt als „heute um 09:14“, „gestern um 19:42“ oder „am 3. Dez. um 08:00“ */
+function impWhen(ts){
+ const d=new Date(ts),t=d.toLocaleTimeString(LANG||'de',{hour:'2-digit',minute:'2-digit'}),day=x=>new Date(x).toDateString()
+ const y=new Date();y.setDate(y.getDate()-1)
+ const w=day(ts)===day(Date.now())?stT(['heute um {t}','today at {t}']):day(ts)===day(y)?stT(['gestern um {t}','yesterday at {t}']):stT(['am {d} um {t}','on {d} at {t}']).replace('{d}',d.toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}))
+ return w.replace('{t}',t)
+}
+const impCap=s=>s.charAt(0).toUpperCase()+s.slice(1)
 function pvHasNames(){return!!(L.names&&(L.names.lichess||L.names.chesscom))}
-function srvPvSub(){return L.total?stT(['{n} Partien','{n} games']).replace('{n}',L.total):''}
+function impLast(){const x=impGet();return IMP_SRC.map(k=>(L.names||{})[k]&&x[k]&&x[k].name===L.names[k]?x[k]:null).filter(Boolean)}
+function srvPvSub(){
+ const n=L.total?stT(['{n} Partien','{n} games']).replace('{n}',L.total):'',ok=Math.max(0,...impLast().map(o=>o.ok||0))
+ return[n,ok?stT(['{w} geholt','fetched {w}']).replace('{w}',impWhen(ok)):''].filter(Boolean).join(' · ')
+}
+/* Status je Anbieter: gemeinsam, wenn alle gleich ausgingen, sonst getrennt */
+function pvStatus(){
+ const el=$('pvstat'),x=impGet(),N=L.names||{},rows=IMP_SRC.filter(k=>N[k]&&x[k]&&x[k].name===N[k]&&(x[k].try||x[k].ok)).map(k=>[k,x[k]])
+ if(L.importing){el.classList.remove('err');el.innerHTML=`<b>${icon('download')}<span>${esc(stT(['Partien werden geholt …','Fetching games …']))} ${esc(L.importing.map(k=>SRC[k]).join(', '))}</span></b><small>${esc(stT(['Deine gespeicherten Partien bleiben nutzbar.','Your saved games stay usable.']))}</small>`;return}
+ if(!rows.length){el.innerHTML='';return}
+ const bad=rows.filter(([,o])=>o.err),good=rows.filter(([,o])=>!o.err&&o.ok)
+ const news=good.reduce((n,[,o])=>n+(o.n||0),0),latest=Math.max(0,...good.map(([,o])=>o.ok))
+ const detail=good.filter(([,o])=>o.n).map(([k,o])=>`${o.n} ${SRC[k]}`).join(', ')
+ let title,sub
+ if(bad.length){
+  title=bad.length===rows.length?stT(['Abruf fehlgeschlagen. Deine gespeicherten Partien bleiben verfügbar.','Fetch failed. Your saved games stay available.']):bad.map(([k])=>stT(['{s} nicht erreichbar','{s} not reachable']).replace('{s}',SRC[k])).join(' · ')
+  sub=good.length?good.map(([k,o])=>`${SRC[k]} · ${o.n?stT(['{n} neu {w}','{n} new {w}']).replace('{n}',o.n):stT(['geprüft {w}','checked {w}'])}`.replace('{w}',impWhen(o.ok))).join(' · '):bad.map(([k,o])=>`${SRC[k]}: ${o.err}`).join(' · ')
+ }else{
+  title=impCap((news?stT(['{w} geholt','fetched {w}']):stT(['{w} geprüft','checked {w}'])).replace('{w}',impWhen(latest)))
+  sub=news?(news==1?stT(['1 neue Partie','1 new game']):stT(['{n} neue Partien','{n} new games']).replace('{n}',news))+(good.filter(([,o])=>o.n).length>1?' · '+detail:''):stT(['Keine neuen Partien','No new games'])
+ }
+ el.classList.toggle('err',!!bad.length)
+ el.innerHTML=`<b>${icon(bad.length?'warn':'check')}<span>${esc(title)}</span></b><small>${esc(sub)}</small>`
+}
 function srvPvRender(){
- const N=L.names||{},rows=[['lichess','Lichess'],['chesscom','Chess.com']].filter(([k])=>N[k])
+ const N=L.names||{},rows=[['lichess','Lichess'],['chesscom','Chess.com']].filter(([k])=>N[k]),x=impGet()
+ const failed=IMP_SRC.filter(k=>N[k]&&x[k]&&x[k].name===N[k]&&x[k].err)
  $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Trag deinen Namen bei Lichess oder Chess.com ein. Du kannst auch ohne Konto eine PGN importieren.','Enter your Lichess or Chess.com name. You can also import a PGN without an account.']))}</p>`
+ $('pvauto').textContent=rows.length&&impAutoOn()?stT(['Automatischer Abruf aktiv','Automatic fetch on']):''
  const go=$('pvgo');go.classList.remove('hide');$('pvacct').classList.toggle('hide',!rows.length)
  go.disabled=!!L.importing
- go.textContent=L.importing?stT(['Partien werden geholt …','Fetching games …']):rows.length?(L.failed?stT(['Erneut versuchen','Try again']):stT(['Partien holen','Fetch games'])):stT(['Konto hinzufügen','Add account'])
+ go.textContent=L.importing?stT(['Partien werden geholt …','Fetching games …']):rows.length?(failed.length?stT(['Erneut versuchen','Try again']):stT(['Partien holen','Fetch games'])):stT(['Konto hinzufügen','Add account'])
+ go.dataset.retry=failed.join(',')
+ pvStatus()
 }
-function pvStat(ok,title,detail){
- const el=$('pvstat');el.classList.toggle('err',!ok)
- el.innerHTML=`<b>${icon(ok?'check':'warn')}<span>${esc(title)}</span></b>${detail?`<small>${esc(detail)}</small>`:''}`
-}
-async function pvFetch(){
+/* Ein Abruf für die gewählten Anbieter. Parallele Tabs verhindert eine kurze Sperre in ot-implock. */
+async function pvFetch(sources,auto){
  if(L.importing)return
- L.importing=true;srvPvRender();pvStat(true,stT(['Partien werden geholt …','Fetching games …']),'')
- try{
-  const j=await api('api/import',{method:'POST'})
-  const news=Object.entries(j.new||{}),errs=Object.entries(j.errors||{}),total=news.reduce((n,[,v])=>n+(+v||0),0)
-  const t=new Date().toLocaleTimeString(LANG||'de',{hour:'2-digit',minute:'2-digit'})
-  const detail=news.filter(([,v])=>v).map(([k,v])=>`${v} ${SRC[k]}`).join(', ')
-  L.failed=errs.length>0
-  if(errs.length&&!news.some(([,v])=>v>=0&&!j.errors[v]))pvStat(false,stT(['Abruf fehlgeschlagen. Deine gespeicherten Partien bleiben verfügbar.','Fetch failed. Your saved games stay available.']),errs.map(([k,v])=>`${SRC[k]}: ${v}`).join(' · '))
-  else if(errs.length)pvStat(false,errs.map(([k])=>stT(['{s} nicht erreichbar','{s} not reachable']).replace('{s}',SRC[k])).join(' · '),detail?stT(['{d} neu um {t}','{d} new at {t}']).replace('{d}',detail).replace('{t}',t):'')
-  else pvStat(true,total?stT(['Heute um {t} geholt','Fetched today at {t}']).replace('{t}',t):stT(['Heute um {t} geprüft','Checked today at {t}']).replace('{t}',t),total?(total==1?stT(['1 neue Partie','1 new game']):stT(['{n} neue Partien','{n} new games']).replace('{n}',total))+(news.filter(([,v])=>v).length>1?' · '+detail:''):stT(['Keine neuen Partien','No new games']))
-  log('Import',$('pvstat').textContent)
-  await loadList(true)
- }catch(e){L.failed=true;pvStat(false,stT(['Abruf fehlgeschlagen. Deine gespeicherten Partien bleiben verfügbar.','Fetch failed. Your saved games stay available.']),e.message)}
- L.importing=false;srvPvRender()
+ const N=L.names||{};sources=(sources||IMP_SRC).filter(k=>N[k]);if(!sources.length)return
+ if(auto&&(!navigator.onLine||document.visibilityState!=='visible'))return
+ const lock=+ls.get('ot-implock','0');if(lock&&Date.now()-lock<IMP_LOCK)return
+ ls.set('ot-implock',String(Date.now()))
+ const names=Object.fromEntries(sources.map(k=>[k,N[k]])),t0=Date.now()
+ L.importing=sources;srvPvRender()
+ let j=null,fail=''
+ try{j=await api('api/import',{method:'POST',body:JSON.stringify({sources})})}catch(e){fail=e.message||String(e)}
+ const x=impGet()
+ for(const k of sources){
+  if((L.names||{})[k]!==names[k])continue // Konto wurde inzwischen geändert: Antwort verwerfen
+  const o=impSrc(x,k);o.try=t0
+  const err=fail||(j&&j.errors&&j.errors[k])
+  if(err)o.err=String(err)
+  else{o.err='';o.ok=Date.now();o.n=+((j&&j.new&&j.new[k])||0)}
+ }
+ impPut(x)
+ ls.set('ot-implock','')
+ L.importing=false
+ log('Import',sources.map(k=>SRC[k]+': '+(!x[k]?'verworfen':x[k].err||(x[k].n+' neu'))).join(' · '))
+ await loadList(true)
+ srvPvRender()
+}
+/* Beim Öffnen: fällige Konten still im Hintergrund holen. Kein Dialog, keine Navigation, Brett bleibt frei. */
+function pvAuto(){
+ if(!window.__NCIMP)return
+ const due=impDue();if(!due.length)return
+ if(document.visibilityState!=='visible'){document.addEventListener('visibilitychange',function v(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',v);pvAuto()}});return}
+ pvFetch(due,true)
 }
 async function pvAnalyse(id){
  PV.sel=id;PV.y=window.scrollY

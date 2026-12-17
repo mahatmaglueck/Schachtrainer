@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.43.0 – 2026-12-17
+- Meine Partien holt neue Partien auf Wunsch automatisch: Unter „Konten“ kannst du je Konto „Beim Öffnen automatisch holen“ einschalten. Der Schachtrainer fragt Lichess bzw. Chess.com dann beim Öffnen höchstens alle 12 Stunden ab – direkt aus deinem Browser, gespeichert in deiner Nextcloud.
+- Die Statuszeile zeigt, wann zuletzt geholt wurde und wie viele Partien neu sind, getrennt je Anbieter, wenn einer nicht erreichbar war. „Erneut versuchen“ fragt dann nur den fehlgeschlagenen Anbieter ab.
+- Im Profil steht unter „Meine Partien“ jetzt auch, wann zuletzt geholt wurde.
+
 ## 1.42.1 – 2026-12-17
 - Das obere Menü und das Zahnrad stehen jetzt in jeder Ansicht an derselben Stelle. Auf großen Bildschirmen sprang das Menü bisher auf „Heute“ und „Trainieren“ nach links, am Handy das Zahnrad auf „Heute“ ein Stück nach unten.
 

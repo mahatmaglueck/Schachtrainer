@@ -73,12 +73,13 @@
     seen++;newest=Math.max(newest,g.end_time||0)}
    if(!since&&seen>=200)break}
   return (await send(recs,skipped,newest?{source:'chesscom',last_ts:newest}:null)).new}
- async function ncImport(){
+ // sources: nur diese Anbieter abfragen (Automatik, „Erneut versuchen“ für fehlgeschlagene Quellen)
+ async function ncImport(sources){
   const me=await base('api/me'),since=await base('api/imports');
   if(!me.user.lichess&&!me.user.chesscom)throw new Error('Bitte zuerst Lichess- oder Chess.com-Namen eintragen.');
-  const res={new:{},errors:{}};
+  const res={new:{},errors:{},names:{}};
   for(const [src,fn] of [['lichess',impLichess],['chesscom',impChesscom]]){
-   const name=me.user[src];if(!name)continue;
+   const name=me.user[src];if(!name||(sources&&!sources.includes(src)))continue;res.names[src]=name;
    try{res.new[src]=await fn(name,since[src]||0)}catch(e){res.errors[src]=e.message||String(e)}}
   return res}
  // Dieselbe Zugprüfung wie in der Vorschau, auch bei fehlender Leerzeile,
@@ -100,9 +101,11 @@
   const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
   return base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})}
+ /* Externe Partien holt ausschließlich der Browser – nur dann darf „Meine Partien“ automatisch abrufen */
+ window.__NCIMP=true;
  api=async function(path,opt){
   const p=String(path).replace(/^\//,''),m=((opt&&opt.method)||'GET').toUpperCase();
-  if(p=='api/import'&&m=='POST')return ncImport();
+  if(p=='api/import'&&m=='POST'){let s=null;try{s=JSON.parse((opt&&opt.body)||'{}').sources||null}catch(e){}return ncImport(s)}
   if(p=='api/import/resync'&&m=='POST')return ncResync();
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));

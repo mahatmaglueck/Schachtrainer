@@ -124,6 +124,80 @@ function checkSkills(w){
  assert.equal(run("JSON.parse(ls.get('ot-hero')).learningCrests['mid-ph']"),2)
  assert.doesNotMatch(run("tdWelcome('theo',null,null)"),/10×/)
 }
+async function checkAutoFetch(w,wait){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),H=12*3600e3
+ // Anbieter simulieren: nur api/import wird abgefangen, alles andere geht an den Test-Server
+ w.__calls=[];w.__impResult={new:{},errors:{}}
+ run(`window.__realApi=api;api=async(p,o)=>{if(String(p).includes('api/import')){__calls.push((JSON.parse(o.body).sources||[]).join());if(window.__impHold)await window.__impHold;const r=window.__impResult;if(r instanceof Error)throw r;return r}return __realApi(p,o)}`)
+ Object.defineProperty(w.document,'visibilityState',{value:'visible',configurable:true})
+ const reset=imp=>run(`window.__NCIMP=true;L.importing=false;L.names={lichess:'Mahatma_Glueck',chesscom:'Bauernhain64'};ls.set('ot-implock','');ls.set('ot-imp',JSON.stringify(${JSON.stringify(imp||{})}))`)
+ const settle=()=>wait(()=>!run('L.importing')&&!run('L.busy'))
+ // Automatik aus: kein Abruf, auch wenn noch nie geholt wurde
+ reset({});run('pvAuto()');await settle()
+ assert.equal(w.__calls.length,0)
+ // Erster Start nach dem Einschalten: nur aktivierte Konten
+ reset({lichess:{name:'Mahatma_Glueck',auto:true,try:0},chesscom:{name:'Bauernhain64',auto:false}})
+ assert.equal(run('impDue().join()'),'lichess')
+ // 11:59 Stunden: noch nicht fällig, genau 12 Stunden: fällig
+ reset({lichess:{name:'Mahatma_Glueck',auto:true,try:Date.now()-H+60e3}})
+ assert.equal(run('impDue().length'),0)
+ reset({lichess:{name:'Mahatma_Glueck',auto:true,try:Date.now()-H}})
+ assert.equal(run('impDue().join()'),'lichess')
+ // Kontoname geändert: alte Aktivierung gilt nicht für den neuen Namen
+ reset({lichess:{name:'AlterName',auto:true,try:0}})
+ assert.equal(run('impDue().length'),0)
+ // Erfolgreicher Lauf ohne neue Partie setzt trotzdem den Erfolgszeitpunkt
+ reset({lichess:{name:'Mahatma_Glueck',auto:true,try:0}})
+ w.__impResult={new:{lichess:0},errors:{}}
+ run('pvAuto()');await settle()
+ assert.equal(w.__calls.at(-1),'lichess')
+ let st=JSON.parse(run("ls.get('ot-imp')")).lichess
+ assert.ok(st.ok>0&&st.try>0&&st.n===0&&st.err==='')
+ run('PV.on=true;pvRender()')
+ assert.match(q('#pvstat').textContent,/Heute um \d\d:\d\d geprüft/)
+ assert.match(q('#pvstat').textContent,/Keine neuen Partien/)
+ assert.equal(run('impDue().length'),0)
+ // Offline: kein Versuch wird verbucht
+ reset({lichess:{name:'Mahatma_Glueck',auto:true,try:0}})
+ Object.defineProperty(w.navigator,'onLine',{value:false,configurable:true})
+ const n0=w.__calls.length;run('pvAuto()');await settle()
+ assert.equal(w.__calls.length,n0)
+ assert.equal(JSON.parse(run("ls.get('ot-imp')")).lichess.try,0)
+ Object.defineProperty(w.navigator,'onLine',{value:true,configurable:true})
+ // Zweiter Tab: laufende Sperre verhindert einen parallelen Start
+ reset({lichess:{name:'Mahatma_Glueck',auto:true,try:0}})
+ run("ls.set('ot-implock',String(Date.now()))")
+ run('pvAuto()');await settle()
+ assert.equal(w.__calls.length,n0)
+ // Teilerfolg: Lichess neu, Chess.com fällt aus – „Erneut versuchen“ fragt nur Chess.com
+ reset({})
+ w.__impResult={new:{lichess:2},errors:{chesscom:'Chess.com: Fehler 500'}}
+ run('pvFetch(null,false)');await settle()
+ assert.equal(w.__calls.at(-1),'lichess,chesscom')
+ assert.match(q('#pvstat').textContent,/Chess\.com nicht erreichbar/)
+ assert.match(q('#pvstat').textContent,/Lichess · 2 neu heute um/)
+ assert.equal(q('#pvgo').textContent,'Erneut versuchen')
+ w.__impResult={new:{chesscom:1},errors:{}}
+ q('#pvgo').click();await settle()
+ assert.equal(w.__calls.at(-1),'chesscom')
+ assert.equal(q('#pvgo').textContent,'Partien holen')
+ assert.match(q('#pvstat').textContent,/geholt/)
+ // Totalausfall: gespeicherte Partien bleiben, letzter Erfolg bleibt erhalten
+ const okBefore=JSON.parse(run("ls.get('ot-imp')")).lichess.ok
+ w.__impResult=new w.Error('offline')
+ run('pvFetch(null,false)');await settle()
+ assert.match(q('#pvstat').textContent,/Abruf fehlgeschlagen/)
+ assert.equal(JSON.parse(run("ls.get('ot-imp')")).lichess.ok,okBefore)
+ // Konto während des Abrufs geändert: die Antwort wird nicht dem neuen Namen zugeordnet
+ reset({});w.__impResult={new:{lichess:5},errors:{}}
+ run('window.__impHold=new Promise(r=>window.__impGo=r)')
+ run('pvFetch(["lichess"],false)')
+ await wait(()=>w.__calls.length&&run('!!L.importing'))
+ run("L.names.lichess='NeuerName';window.__impGo();window.__impHold=null")
+ await settle()
+ assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
+ run('api=__realApi;PV.on=false;pvApply()')
+}
 async function checkMyGames(w,wait){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide')
  // Kein Import mehr im Zahnrad und keine Freischaltung über STG_EL
@@ -506,7 +580,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

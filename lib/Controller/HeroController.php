@@ -97,12 +97,14 @@ class HeroController extends Controller {
 		return $ok ? max(0, (int)($h['streak']['n'] ?? 0)) : 0;
 	}
 
-	/** Eröffnungs-Wiederholung (lm) und Endspiel-Ergebnisse (endg) geräteübergreifend. */
+	/** Geräteübergreifend: Eröffnungs-Wiederholung (lm), Endspiel-Ergebnisse (endg) und Abrufstatus „Meine Partien“ (imp). */
+	private const STATE_KEYS = ['lm', 'endg', 'imp'];
+
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/state')]
 	public function state(): JSONResponse {
 		$out = [];
-		foreach (['lm', 'endg'] as $k) {
+		foreach (self::STATE_KEYS as $k) {
 			$v = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'st_' . $k, '{}'), true);
 			$out[$k] = is_array($v) && $v ? $v : new \stdClass();
 		}
@@ -118,7 +120,7 @@ class HeroController extends Controller {
 		}
 		$b = json_decode($raw, true);
 		$k = is_array($b) ? (string)($b['k'] ?? '') : '';
-		if (!in_array($k, ['lm', 'endg'], true) || !is_array($b['v'] ?? null)) {
+		if (!in_array($k, self::STATE_KEYS, true) || !is_array($b['v'] ?? null)) {
 			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
 		}
 		$this->config->setUserValue($this->uid, Application::APP_ID, 'st_' . $k, json_encode($b['v'] ?: new \stdClass(), JSON_UNESCAPED_UNICODE));
