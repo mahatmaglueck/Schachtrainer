@@ -66,6 +66,10 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Kalenderfelder wählen nur. Details öffnet das beschriftete Datum, große Tasten wechseln den Tag.
 - Trainerfragen dürfen keinen falschen Schachinhalt behaupten: Einzahl und Null haben eigene Sätze, Fragen zu Schach nur bei Schach.
 
+### Brett per Tastatur
+
+- Jedes Brett aus `cgRender` hat einen Tabstopp (`cgKbd`). Pfeile bewegen den Cursor `.cgkbc` passend zur Drehung, Eingabe/Leertaste wirken wie ein Tipp, Escape hebt die Auswahl auf. Eine Live-Region liest Feld, Figur, Auswahl und Zugrecht vor. Tastenereignisse am Brett gehen nicht an die Zugnavigation weiter.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.

@@ -254,8 +254,14 @@ async function capture(browser,width,height,theme){
   }
   if(tab==='spielpartie'){
    try{
+    await page.locator('#board').focus()
+    await page.keyboard.press('Enter');await page.keyboard.press('ArrowUp');await page.keyboard.press('ArrowUp');await page.keyboard.press('Enter')
+    await page.waitForTimeout(150)
+    const mv=await page.evaluate(()=>game&&game.history()[0])
+    if(mv!=='e4'&&mv!=='e5')failures.push([file,'Brett per Tastatur: kein Zug ('+mv+')'])
+    if(!(await page.evaluate(()=>{const c=document.querySelector('#board .cgkbc');return c&&c.getClientRects().length>0})))failures.push([file,'Brett per Tastatur: kein sichtbarer Cursor'])
     await page.locator('#spback').click()
-    await page.locator('#scur [data-sp=quick]').waitFor()
+    await page.locator('#scur [data-sp=resume]').waitFor()
     if(await page.evaluate(()=>document.activeElement?.id)!=='sph')failures.push([file,'Fokus nicht auf der Spielauswahl'])
     if(await page.evaluate(()=>!!document.querySelector('#board').getClientRects().length))failures.push([file,'Brett nach Rückweg sichtbar'])
    }catch(e){failures.push([file,e.message])}
