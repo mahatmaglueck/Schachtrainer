@@ -7,7 +7,7 @@ function spS(de,en,o){let s=stT([de,en]);if(o)for(const k in o)s=s.split('{'+k+'
 function spRaw(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;return R}catch(e){return null}}
 function spOpp(id){return id?allOpp().find(c=>c.id==id):null}
 function spOk(c){return!!c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id)}
-function spPlace(c){const ch=HCH.find(x=>x.boss==c.id);return ch?HL(ch,'t'):(c.sub||'')}
+function spPlace(c){const ch=HCH.find(x=>x.boss==c.id);if(ch&&ch.id=='dorf')return stT(['Bauernhain','Pawnhollow']);return ch?HL(ch,'t'):(c.sub||'')}
 function spElo(c){return c&&c.elo?Number(c.elo).toLocaleString(LANG||'de')+' Elo':''}
 function spColTx(c){return c=='b'?stT(['Schwarz','Black']):c=='r'?stT(['Zufall','Random']):stT(['Weiß','White'])}
 function spTcTx(tc){return!tc||tc=='off'?spS('ohne Uhr','no clock'):tc}

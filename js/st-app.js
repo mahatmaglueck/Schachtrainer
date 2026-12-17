@@ -251,7 +251,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=b6f9f66157',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=3370a76fe8',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -3376,6 +3376,7 @@ async function loadList(reset){
 function pvEmpty(){
  const e=$('glempty');if(!e)return
  const none=!L.total&&!L.busy
+ {const ld=$('pvlead');if(ld)ld.classList.toggle('hide',!none)}
  e.classList.toggle('hide',!none)
  if(!none)return
  e.innerHTML=L.source?`<button type="button" class="btn" id="glall">${esc(stT(['Alle anzeigen','Show all']))}</button>`:`${icon('book')}<b>${esc(stT(['Noch keine Partien','No games yet']))}</b><p class="hint">${esc(stT(['Deine gespeicherten Partien erscheinen hier. Wähle eine für die Analyse aus.','Your saved games appear here. Choose one to analyse.']))}</p>`
@@ -5033,7 +5034,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
  let h=`<p class="gl-h">${esc(T('tab.profile'))}</p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
- h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small></span></button>`;
+ h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small>${(()=>{const m=tdMentor();return m.id!==co.id?`<small>${esc(stT(['Heute im Tagesplan: {n}, {r}','Today\'s plan: {n}, {r}']).replace('{n}',m.n).replace('{r}',tdRole(m)))}</small>`:''})()}</span></button>`;
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
  let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];
@@ -5276,6 +5277,7 @@ function tdEvent(kind,payload){
  if(typeof trainingResult==='function')queueMicrotask(trainingResult)
  const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 // Der Tagesplan folgt der Hauptgeschichte. Die freie Trainerwahl bleibt davon unabhängig.
+function tdRole(co){try{if(!co||co.id===coach().id)return'';const a=hjActive(),k=a?HCH.findIndex(c=>c.id==a.ch)+1:0;return k?stT(['Mentor in Kapitel {k}','Mentor in chapter {k}']).replace('{k}',k):stT(['Mentor auf der Reise','Mentor on the journey'])}catch(e){stErr(e);return''}}
 function tdMentor(){
  const step=hjActive()
  return step?.m?hjMentor(step.m):coach()
@@ -5400,7 +5402,7 @@ function tdRender(){
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  <section class="tdco" aria-label="${esc(co.n)}">
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
- <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
+ <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
  <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>
 </section>
@@ -6516,7 +6518,7 @@ function spS(de,en,o){let s=stT([de,en]);if(o)for(const k in o)s=s.split('{'+k+'
 function spRaw(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;return R}catch(e){return null}}
 function spOpp(id){return id?allOpp().find(c=>c.id==id):null}
 function spOk(c){return!!c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id)}
-function spPlace(c){const ch=HCH.find(x=>x.boss==c.id);return ch?HL(ch,'t'):(c.sub||'')}
+function spPlace(c){const ch=HCH.find(x=>x.boss==c.id);if(ch&&ch.id=='dorf')return stT(['Bauernhain','Pawnhollow']);return ch?HL(ch,'t'):(c.sub||'')}
 function spElo(c){return c&&c.elo?Number(c.elo).toLocaleString(LANG||'de')+' Elo':''}
 function spColTx(c){return c=='b'?stT(['Schwarz','Black']):c=='r'?stT(['Zufall','Random']):stT(['Weiß','White'])}
 function spTcTx(tc){return!tc||tc=='off'?spS('ohne Uhr','no clock'):tc}
@@ -6810,7 +6812,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  const plan=tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b><p>${esc(say)}</p></div></div></div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b>${tdRole(co)?`<small class="trRole">${esc(tdRole(co))}</small>`:''}<p>${esc(say)}</p></div></div></div>
  <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
  <ol class="tdlist">${tdRows(tasks,0,first)}</ol>

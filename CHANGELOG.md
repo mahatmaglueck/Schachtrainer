@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.47.0 – 2026-12-17
+- Trainerrollen klarer: Begleitet heute ein anderer Mentor als dein persönlicher Trainer den Tagesplan, steht dabei „Mentor in Kapitel 3“. Im Profil siehst du beim persönlichen Trainer, wer heute den Tagesplan übernimmt.
+- Meine Partien erklärt bei leerer Liste, wozu die eigenen Partien dienen: „Lerne aus deinen eigenen Partien“.
+- Unter dem Übungsbrett ist der lange Text zu Daten und Engine jetzt eingeklappt („Über die Daten und die Engine“).
+- Spielen: Lotte stammt wieder aus Bauernhain statt aus „Aufbruch“.
+
 ## 1.46.1 – 2026-12-17
 - Versionsnummer nachgezogen: 1.45.0 und 1.46.0 wurden als Release angelegt, die App trug aber noch die Nummer 1.44.0. Dadurch brach die Veröffentlichung ab und Nextcloud bot kein Update an. Dieses Release enthält alle Änderungen aus 1.45.0 und 1.46.0.
 

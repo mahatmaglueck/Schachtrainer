@@ -417,6 +417,8 @@ body.spielv #stat{display:none}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
 .pvh{font-size:var(--fs-2xl);margin:0}
+.pvlead{margin:var(--sp-2) 0 var(--sp-4);color:var(--mute)}.pvlead b{color:var(--ink)}
+.notex summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;font-weight:var(--fw-b)}.notex p{margin:var(--sp-2) 0 0}.trRole{display:block;color:var(--mute);font-size:var(--fs-s)}
 .sphead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-3)}.sphead .btn{min-height:var(--tap)}
 @media(max-width:699px){.sphead{padding-right:calc(var(--tap) + var(--sp-3))}}
 body.spsel .grid{grid-template-columns:minmax(0,1fr)}body.spsel .bwrap{display:none}body.spsel #corow{display:none}

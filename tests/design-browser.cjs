@@ -54,6 +54,7 @@ async function capture(browser,width,height,theme){
     }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     if(document.querySelector('#zimp'))problems.push('Import im Zahnrad')
+    if(visible(document.querySelector('#glempty'))&&!visible(document.querySelector('#pvlead')))problems.push('Leere Partienliste ohne Einstieg')
     if(document.body.classList.contains('spsel')){
      if(visible(document.querySelector('#board'))||visible(document.querySelector('#playrow'))||visible(document.querySelector('#spcrumb')))problems.push('Brett in der Spielauswahl')
      if(!document.querySelector('#sw [data-v="spielen"].on'))problems.push('Spielauswahl außerhalb von Spielen')

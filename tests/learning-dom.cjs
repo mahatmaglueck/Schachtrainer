@@ -243,6 +243,24 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+async function checkCoachRoles(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep=run('CO.id')
+ // Persönlicher Trainer: keine Rollenangabe
+ assert.equal(run('tdRole(coach())'),'')
+ // Anderer Kapitelmentor: Rolle wird genannt
+ const other=run("(COACHES.find(x=>x.id!==tdMentor().id&&!hjLocked(x.id))||{}).id||''")
+ if(other){
+  run(`CO.id=${JSON.stringify(other)};goTab('heute')`)
+  if(run('tdMentor().id!==coach().id')){
+   assert.match(q('#tdcoachname').textContent,/Mentor/)
+   assert.match(run("tdRole(tdMentor())"),/Kapitel \d+|Reise/)
+  }
+ }
+ run(`CO.id=${JSON.stringify(keep)}`)
+ // Lotte stammt aus Bauernhain
+ assert.equal(run("spPlace(CHARS.find(c=>c.id=='lotte'))"),'Bauernhain')
+}
 async function checkPlaySelection(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide'),sel=()=>w.document.body.classList.contains('spsel')
  const esc=()=>q('#spmod').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
@@ -759,7 +777,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

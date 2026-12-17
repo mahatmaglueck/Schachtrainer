@@ -38,6 +38,7 @@ async function loadList(reset){
 function pvEmpty(){
  const e=$('glempty');if(!e)return
  const none=!L.total&&!L.busy
+ {const ld=$('pvlead');if(ld)ld.classList.toggle('hide',!none)}
  e.classList.toggle('hide',!none)
  if(!none)return
  e.innerHTML=L.source?`<button type="button" class="btn" id="glall">${esc(stT(['Alle anzeigen','Show all']))}</button>`:`${icon('book')}<b>${esc(stT(['Noch keine Partien','No games yet']))}</b><p class="hint">${esc(stT(['Deine gespeicherten Partien erscheinen hier. Wähle eine für die Analyse aus.','Your saved games appear here. Choose one to analyse.']))}</p>`
