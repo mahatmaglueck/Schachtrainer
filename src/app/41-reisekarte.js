@@ -109,8 +109,8 @@ function markup(){
  ${backgrounds}${hjLandscape(HJ.s,[worldLeft,worldTop,worldWidth,worldHeight].join(" "))}
  <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible.filter(n=>showing.has(n.from)).map(n=>edge(n,recent.indexOf(n.from))).join('')}</svg>
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
- ${arrows}
- <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div>
+ <div class="mapTools"><div class="directions">${arrows}</div>
+ <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div></div>
  <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
 `
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
@@ -144,7 +144,7 @@ function updateArrows(){
  const frame=$('.overview div')
  Object.assign(frame.style,{left:`${100*area.scrollLeft/area.scrollWidth}%`,top:`${100*area.scrollTop/area.scrollHeight}%`,width:`${100*area.clientWidth/area.scrollWidth}%`,height:`${100*area.clientHeight/area.scrollHeight}%`})
 }
-function sizeMap(reset=false){
+function sizeMap(reset=false,center){
  const area=$('.mapScroll'),canvas=$('.canvas')
  if(!area||!area.clientWidth)return
  const w=area.clientWidth,h=area.clientHeight
@@ -166,8 +166,8 @@ function sizeMap(reset=false){
   if(first<=last)return clamp(target[axis],first,last)
   return target[axis]
  }
- const x=reset?(frame('x',w,w<500?54:104)-worldLeft)/worldWidth:(area.scrollLeft+w/2)/canvas.offsetWidth
- const y=reset?(frame('y',h,top,bottom)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
+ const x=center?center.x:reset?(frame('x',w,w<500?54:104)-worldLeft)/worldWidth:(area.scrollLeft+w/2)/canvas.offsetWidth
+ const y=center?center.y:reset?(frame('y',h,top,bottom)-worldTop)/worldHeight:(area.scrollTop+h/2)/canvas.offsetHeight
  canvas.style.width=Math.ceil(worldWidth*scale)+'px'
  canvas.style.height=Math.ceil(worldHeight*scale)+'px'
  area.classList.toggle('small',scale<.62)
@@ -177,13 +177,19 @@ function sizeMap(reset=false){
  $('.zoom [data-a="minus"]').disabled=scale<min+.001
  updateArrows()
 }
-function centerMap(){
+function centerMap(center){
  if(observer)observer.disconnect()
  const area=$('.mapScroll')
  if(!area||!area.clientWidth)return
- sizeMap(true)
+ sizeMap(true,center)
  const expected=area
- if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{if(expected.isConnected&&root&&$('.mapScroll')===expected)sizeMap(true)})
+ let w=area.clientWidth,h=area.clientHeight
+ if(typeof ResizeObserver!=='undefined'){observer=new ResizeObserver(()=>{
+  if(!expected.isConnected||!root||$('.mapScroll')!==expected)return
+  if(w===area.clientWidth&&h===area.clientHeight)return
+  w=area.clientWidth;h=area.clientHeight
+  sizeMap(true)
+ })
  observer.observe(area)}
  area.addEventListener('scroll',updateArrows,{passive:true})
  area.addEventListener('pointerdown',e=>{
@@ -214,7 +220,7 @@ function pan(dir,keyboard=false){
 // Nur die zuletzt sichtbaren Werte merken. Ein Neuzeichnen durch Zoom
 // oder Auswahl darf verblasste Stationen nicht wieder aufleuchten lassen.
 let lastDistances=new Map()
-function paint(){
+function paint(center){
  root.innerHTML=markup()
  const next=new Map()
  for(const stop of root.querySelectorAll('.stop')){
@@ -226,7 +232,18 @@ function paint(){
   }
  }
  lastDistances=next
- centerMap()
+ centerMap(center)
+}
+function expandMap(wide){
+ const area=$('.mapScroll')
+ const center=area.clientWidth&&area.clientHeight?{
+  x:(area.scrollLeft+area.clientWidth/2)/area.scrollWidth,
+  y:(area.scrollTop+area.clientHeight/2)/area.scrollHeight
+ }:null
+ expanded=wide
+ paint(center)
+ $('.zoom [data-a="'+(wide?'reduce':'expand')+'"]').focus({preventScroll:true})
+ $('.landscape').scrollIntoView({block:'nearest'})
 }
 function mount(onHome=false){
  home=onHome
@@ -242,7 +259,7 @@ function mount(onHome=false){
   const a=b.dataset.a
   if(a.startsWith('pan-'))return pan(a.slice(4))
   if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
-  if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
+  if(a==='expand'||a==='reduce')return expandMap(a==='expand')
   if(a==='locate'){zoom=1;pick=here;paint();$('.stop.hero')?.focus({preventScroll:true});return}
   if(a==='enter'||(home&&a==='visit-'+here&&pick===here)){
    const n=at(pick)
@@ -270,7 +287,7 @@ function mount(onHome=false){
 }
 document.addEventListener('keydown',e=>{
  if(!root?.isConnected||(home?view!=='heute':view!=='held'||HJ.open)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
- if(e.key==='Escape'&&expanded){expanded=false;paint();return}
+ if(e.key==='Escape'&&expanded&&root.contains(e.target)){e.preventDefault();expandMap(false);return}
  if(!root.contains(e.target)||!e.key.startsWith('Arrow'))return
  const dir=e.key.slice(5).toLowerCase()
  if(panVectors[dir]){e.preventDefault();e.stopPropagation();pan(dir,true)}

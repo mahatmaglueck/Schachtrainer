@@ -4,7 +4,7 @@ const {JSDOM,VirtualConsole}=require('jsdom');const root=path.resolve(__dirname,
 // Synthetisches Beispiel im Chessnut-Format, mit FEN und Zeitstempeln.
 const chessnut='[Event "Clock Match"]\n[Site "https://www.chessnutech.com"]\n[Date "2020.01.01"]\n[Time "12:00.00"]\n[Round "1"]\n[White "White"]\n[Black "Black"]\n[Result "1-0"]\n[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]\n[TimeControl "?"]\n[WhiteTime "120000"]\n[BlackTime "130000"]\n[WhiteElo "*"]\n[BlackElo "*"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. O-O Bg4 5. Nc3 Nd4 6. Nxe5 Bxd1 7. Bxf7+ Ke7 8. Nd5# 1-0'
 const stored=[],posted=[]
-let failWrite=false
+let failWrite=false,ownRows=null
 const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');let body='';for await(const c of req)body+=c;
  if(u.pathname.startsWith('/api/')){requests.push(req.url);let out={};const p=u.pathname;
   if(p==='/api/state'){if(req.method==='PUT'){const j=JSON.parse(body);state[j.k]=j.v}out=state}
@@ -24,6 +24,7 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
    out={games:rows.slice(start,start+20),total:rows.length}
   }else if(/^\/api\/games\/\d+$/.test(p))out=stored.find(g=>g.id===Number(p.split('/').pop()))||{};
   else if(p==='/api/hero/board')out={list:[]};
+  else if(p==='/api/mistakes')out=ownRows;
   else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['auto'],me:{rating:1000,n:0}};
   else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
@@ -45,6 +46,17 @@ function checkHome(w,lang){
  const q=s=>w.document.querySelector(s)
  assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
  assert.ok(q('#today .tdhero #tdgo'))
+ const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
+ const cues=w.eval("['gustav','erna','theo','fridolin','irina'].map(id=>tdCue(id,{action:'opening',lesson:{stage:'see'}}))")
+ assert.equal(new Set(cues).size,5)
+ assert.ok(cues.every(x=>x&&!x.includes('guide.')))
+ assert.equal(w.eval("tdCue('theo',{action:'opening',lesson:{},done:true})"),'')
+ assert.equal(w.eval("tdCue('theo',{action:'tac',theme:'fork',f:'fallback'})"),'fallback')
+ assert.equal(w.eval("tdCue('theo',{action:'tac',theme:'hangingPiece'})===T('guide.hanging')"),true)
+ for(const key of ['lesson.hint','lesson.improved','lesson.repeat','lesson.retry','own.empty','own.unavailable']){
+  const text=w.eval("T('"+key+"',{n:2,move:'e5'})")
+  assert.ok(text&&text!==key&&!text.includes('{'),lang+' '+key)
+ }
  const intro=w.eval("tdFocus({action:'opening',lesson:{stage:'see',count:3,side:'w',name:'Testlinie'}})")
  assert.ok(intro.includes('Testlinie')&&intro.includes('3')&&!intro.includes('focus.'))
  assert.notEqual(intro,w.eval("tdFocus({action:'opening',lesson:{stage:'guide',count:3,side:'w',name:'Testlinie'}})"))
@@ -62,6 +74,15 @@ function checkHome(w,lang){
  assert.ok(q('#sw [data-v="train"].on'))
  assert.equal(q('.tdhero'),null)
  assert.ok(q('.trainingTasks + .trainingHero'))
+ assert.ok(portrait)
+ assert.equal(q('.trPortrait').style.getPropertyValue('--ui-background-image'),portrait)
+ assert.equal(w.document.activeElement.id,'trainingStart')
+ assert.equal(q('#trainingStart').getAttribute('aria-describedby'),'trainingNext')
+ assert.equal(q('#trainingNext b').textContent,w.eval('tdPlan().tasks.find(t=>!t.done).t'))
+ assert.equal(w.document.querySelectorAll('.tdrow[aria-current=step]').length,1)
+ assert.equal(q('.tdextras [aria-current=step]'),null)
+ assert.equal(q('.trMentor p').textContent,w.eval("tdCue(tdMentor().id,tdPlan().tasks.find(t=>!t.done))"))
+ assert.equal(!!q('.trArrival'),w.eval("fxLevel()==='voll'"))
  assert.ok(q('#trainingStart + .tdlist')||q('.trDone + .tdlist'))
  assert.equal(w.document.querySelectorAll('.trTile').length,6)
  assert.equal(q('#free-endspiel').dataset.stg,'4')
@@ -494,10 +515,24 @@ function checkDuels(w){
 // Real chapter states feed the map. The map itself must never grant credit.
 function checkAtlas(w,lang){
  const run=code=>w.eval(code),q=s=>w.document.querySelector(s)
- run("view='held';HJ.open=null;HJ.s.pro=true;HJ.s.done={};hjRender()")
+ run("HJ.open=null;HJ.s.pro=true;HJ.s.done={};setView('held');hjRender()")
  const map=q('#hjAtlas')
  assert.ok(map&&map.querySelector('.mapScroll'),lang+' map')
  assert.equal(map.querySelectorAll('.pan').length,4)
+ assert.equal(map.querySelectorAll('.mapTools button[aria-label]').length,8)
+ const hero=map.querySelector('.stop.hero').dataset.a
+ map.querySelector('[data-a=expand]').click()
+ assert.equal(w.document.activeElement.dataset.a,'reduce')
+ const escape=()=>w.document.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ q('[data-journey=map]').focus()
+ escape()
+ assert.ok(map.querySelector('.atlas.wide'))
+ map.querySelector('[data-a=reduce]').focus()
+ escape()
+ assert.equal(w.document.activeElement.dataset.a,'expand')
+ assert.equal(map.querySelector('.atlas.wide'),null)
+ assert.equal(map.querySelector('.stop.hero').dataset.a,hero)
+ assert.equal(run('Object.keys(HJ.s.done).length'),0)
  assert.equal(map.querySelectorAll('.stop.hero').length,1)
  const tab=name=>q('[data-journey="'+name+'"]').click()
  assert.ok(q('.jrHero')&&q('#hjAtlas .detail'))
@@ -623,14 +658,24 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelectorAll('#so-live .livecard:not(.hide)').length,3);
  assert.equal(w.document.querySelector('#tournament b').textContent,'Turnier');
  assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
- checkHome(w,'de');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelector('#today .tdrow'),null);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
+ w.localStorage.setItem('ot-fx','aus')
+ checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelector('#today .tdrow'),null);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');click('#trainingStart');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
- assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));click('#trainingBack');await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
+ assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));click('#trainingBack');await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
+ assert.equal(w.document.querySelector('.tdrow.done[aria-current=step]'),null)
+ assert.equal(w.document.querySelector('#trainingNext b')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
  async function playSection(hint){for(let i=0;i<3;i++){await wait(()=>ev('myDrill()&&!busy'));if(hint&&i===0)click('#hint');ev("{const u=line.uci[ply];tap(u.slice(0,2),parse(curFen()));tap(u.slice(2,4),parse(curFen()))}");await new Promise(r=>setTimeout(r,600))}}
  await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev("lmGet()[line.name].learning['w:3'].guided"),true);assert.equal(ev('lmGet()[line.name].clean||false'),false);
  ev("CO.id='theo';olStart(olSpec())");assert.equal(ev('OTRAIN.stage'),'recall');await playSection(true);await wait(()=>ev('OTRAIN.done'));assert.equal(ev("lmGet()[line.name].learning['w:3'].days.length"),0);
+ assert.equal(ev('OTRAIN.feedback'),ev("T('lesson.hint')"))
+ const review=(mistakes,prev)=>ev('olReview({...OTRAIN,mistakes:'+JSON.stringify(mistakes)+'},'+JSON.stringify(prev)+')')
+ assert.equal(review({2:1},{}),ev("T('lesson.retry',{n:2,move:de(line.san[2])})"))
+ assert.equal(review({2:2},{}),ev("T('lesson.repeat',{n:2,move:de(line.san[2])})"))
+ assert.equal(review({0:1,2:1},{mistakes:{2:1}}),review({2:2},{}))
+ assert.equal(review({2:1},{mistakes:{0:1}}),review({2:1},{}))
  ev("setMode('drill',true)");await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev("lmGet()[line.name].learning['w:3'].days.length"),1);assert.equal(ev('olSpec()'),null);
+ assert.equal(ev('OTRAIN.feedback'),ev("T('lesson.improved')"))
  ev("tdGo({action:'tac',theme:'pin'})");await wait(()=>requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));assert.ok(requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));
  await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()')
@@ -643,6 +688,47 @@ function checkAtlas(w,lang){
  assert.match(w.document.querySelector('#tvlist').textContent,/Abschnitte:/);
  ev("olStart({rep:2,count:3,stage:'guide'})");assert.equal(ev('side'),'b');assert.equal(ev('olLimit()'),6);await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev('ply'),6);
  await new Promise(r=>setTimeout(r,900));checkSkills(w);
+ const btn=w.document.querySelector('#prepb')
+ ev("tvGo('mist:hang')")
+ await wait(()=>ev("TC.state==='ownError'"))
+ assert.equal(btn.textContent,'Erneut versuchen')
+ assert.equal(ev("TC.own.list"),null)
+ // Ein verspäteter Abruf darf die inzwischen gewählte Kategorie nicht überschreiben.
+ await ev(`(async()=>{
+  const original=api
+  let release
+  try{
+   api=()=>new Promise(resolve=>{release=resolve})
+   const pending=tacNext()
+   TC.own={t:'mate',list:[],i:0}
+   await tacNext()
+   release([{fen:'stale'}])
+   await pending
+  }finally{api=original}
+ })()`)
+ assert.equal(ev('TC.state'),'ownEmpty')
+ assert.equal(ev('TC.own.t'),'mate')
+ assert.equal(ev('TC.p'),null)
+ ev("tvGo('mist:hang')")
+ await wait(()=>ev("TC.state==='ownError'"))
+ ownRows=[]
+ btn.click()
+ await wait(()=>ev("TC.state==='ownEmpty'"))
+ assert.equal(btn.textContent,'Meine Partien')
+ assert.ok(w.document.querySelector('#prepa.hide'))
+ assert.equal(w.document.querySelector('#oprogtx').textContent,'')
+ btn.click()
+ assert.equal(ev("view==='coach'&&PV.on"),true)
+ ownRows=[{fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',pre:'e2e4',best:'e7e5'}]
+ ev("tvGo('mist:hang')")
+ await wait(()=>ev("TC.state==='try'"))
+ assert.ok(!w.document.querySelector('#prepa.hide'))
+ await ev('tacNext()')
+ assert.equal(ev('TC.state'),'ownDone')
+ assert.equal(btn.textContent,ev("T('train.back')"))
+ btn.click()
+ assert.equal(ev('view'),'training')
+ ownRows=null
  ev("view='heute';CO.id='gustav';HCH.slice(0,2).forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100));tdRender()")
  assert.equal(ev("tdPlan().P.coach"),'theo')
  assert.equal(ev("tdCands().find(t=>t.id==='tac').target"),5)

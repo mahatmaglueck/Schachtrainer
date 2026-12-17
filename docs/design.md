@@ -20,6 +20,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Verbindliche Regeln für die Reise
 
+- Bis 620 px stehen Richtungspfeile und Kartenwerkzeuge unter der Karte. Bei Platzmangel umbrechen, Tippflächen erhalten. Beim Auf- und Zuklappen bleibt die Kartenmitte soweit am Kartenrand möglich erhalten. Der Fokus folgt dem Umschaltknopf. Escape klappt die Karte nur bei Fokus innerhalb der Karte ein.
 - Held, Kapitelfortschritt und der nächste Reiseschritt bleiben vorn. Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste „Nebenabenteuer“ genau einmal (`nbList`). Eine gemeinsame Datenquelle (`nbItems`) bestimmt Sichtbarkeit, Reihenfolge und Status. Im geöffneten Kapitel erscheinen nur zugehörige freigegebene Abenteuer, niemals zusätzlich die Gesamtliste. Ohne Einträge entfällt die Überschrift. Das Tagebuch bleibt frei von dieser Liste.
 - Minispiele sind Nebenabenteuer der Reise. Eine separate Leiste „Minispiel-Stationen“ gibt es nicht (Prüfung „Keine Minispiel-Leiste“). Kein weiterer Einstieg unter Spielen, Training, Tagebuch oder am Brett. Spielen behält Bots, Freunde und Live. Die Karte zeigt keine zusätzlichen Abzweig-Knöpfe für Nebenabenteuer.
 - Für alle Arten dieselbe Kachel `nbTile`: `.hjch.nb` mit `.hjcht` in `.jrExtra`, wie `hjChapterTile`. Links steht das vorhandene Szenenbild oder Porträt, ersatzweise ein vorhandenes Symbol. Rechts folgen Art mit `icon(name)`, Titel und Status. Jedes Abenteuer hat genau einen neutralen Button über die gesamte Fläche. Keine verschachtelten Aktionen. Nur der nächste Hauptschritt erhält `.btn.pri`.
@@ -43,7 +44,11 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 ### Persönliche Ansprache
 
 - Heute und Tagesplan verwenden dieselbe nächste offene Aufgabe. Eröffnungsname, Farbe, Abschnitt und gelöste Taktikaufgaben stammen aus dem gespeicherten Plan. Trainerhinweise zu Fehlern nur mit passender Auswertung und passender Übung anzeigen.
+- Im Tagesplan begleitet dasselbe Porträt wie auf „Heute“ die nächste Übung. Bei Eröffnungen gibt der Mentor einen Denkanstoß in seiner eigenen Stimme. Nur die erste offene Planaufgabe trägt „Nächste Übung“ und `aria-current="step"`. Der Startknopf verweist über `aria-describedby` auf diese Zeile. Nach Planabschluss entfällt die Markierung. Beim Wechsel von „Heute“ nur mit vollen Effekten und ohne reduzierte Bewegung kurz einblenden.
 - Reisegegner dürfen vor der freien Partie einen kurzen Satz sagen. Beim Fortsetzen, für eigene Bots und für den Schatten entfällt die Einladung. Begrüßungen verdecken das Brett nie. Ergebnisbilder bleiben an die beendete Partie gebunden.
+
+- Beim selbstständigen Wiederholen von Eröffnungen Tipp, Abweichung von der Variante und fehlerfreien Versuch unterscheiden. Nur die gleiche Variante, Farbe und Abschnittslänge vergleichen. Eine abweichende Fortsetzung ist kein Beleg für einen schlechten Schachzug. Fortschritt als Text mit Haken anzeigen, ohne das Brett zu verdecken.
+- „Deine Fehler“ unterscheidet leere Ergebnisse („Meine Partien“), fehlgeschlagene Abrufe („Erneut versuchen“) und abgeschlossene Aufgabenserien („Zurück zum Training“). Verspätete Ergebnisse dürfen die neue Auswahl nicht ersetzen.
 
 ### Verbindliche Regeln für Spielen
 
