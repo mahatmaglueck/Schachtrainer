@@ -74,6 +74,13 @@ async function capture(browser,width,height,theme){
     const problems=[]
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
+    if(mode==='tactic'&&TC.state==='try'&&visible(document.querySelector('#prepa'))){
+     const bar=document.querySelector('#sw').getBoundingClientRect()
+     const row=document.querySelector('#preprow').getBoundingClientRect()
+     if(innerWidth===390&&row.bottom>bar.top)problems.push('Taktikhilfe durch Navigation verdeckt')
+     if(document.querySelector('#otext .comore'))problems.push('Kurzer Hinweis mit Klappknopf')
+     if(document.querySelector('#tacrate').textContent.includes('{n}'))problems.push('Taktikwertung ohne Zahl')
+    }
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
     const controls='#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){

@@ -722,6 +722,8 @@ body .btn.on,body .zbtns button.on{background:color-mix(in srgb,var(--acc) 22%,v
 body .btn:disabled,body .zbtns button:disabled{opacity:.4}
 body .gcard,body .tbox,body .chr,body .mtnew,body .tgrp,body .pgreet,body .ocard.zcard{border:0;background:var(--surf);border-radius:var(--r-l)}
 body .ocard.zcard{background:none}
+.ocard:has(.tacrate:not(.hide)){margin-top:var(--sp-1);min-height:0}
+.ocard:has(.tacrate:not(.hide)) .ztext{margin-top:var(--sp-1)}
 body .chr.on,body .chr.turn{box-shadow:inset 0 0 0 1.5px var(--acc);border:0}
 body .chip{border:0;background:var(--surf2)}body .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
 body .seg,body .seg.sub,body .seg.tabs{background:var(--surf2);border:0}body .oav{border:0;background:var(--surf2)}body .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px var(--art-grey0a34)}
