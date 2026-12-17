@@ -399,6 +399,16 @@ body.spielv #stat{display:none}
 .zline{position:absolute;left:0;right:0;top:12px;height:4px;border-radius:var(--r-xs);background:var(--line)}
 .zdot{position:absolute;top:10px;width:8px;height:8px;margin-left:calc(var(--sp-1) * -1);border-radius:50%;border:0;cursor:pointer;padding:0}.zdot::after{content:'';position:absolute;inset:-10px -3px}
 .zcur{position:absolute;top:6px;width:16px;height:16px;margin-left:calc(var(--sp-1) * -2);border:3px solid var(--bg);box-sizing:content-box;top:3px;border-radius:50%;background:var(--ink);opacity:.85;pointer-events:none;transition:left .2s}
+.zen .zhead{flex-wrap:wrap;row-gap:var(--sp-1)}
+.zen .zhead :is(#zlabel,#znum){white-space:normal;overflow-wrap:anywhere;min-width:0}
+.zen #znum:empty{display:none}
+.zen.reviewSummary .zicon{color:var(--acc)}
+.zen.reviewSummary #zlabel{font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story)}
+.zen.reviewSummary #zsrc{font-size:var(--fs-s);color:var(--mute)}
+.zen .zbtns{flex-wrap:wrap}
+.zen .zbtns>#zshare{flex:0 1 auto}
+.zen .zbtns>button{flex-basis:min-content;max-width:100%;white-space:normal;overflow-wrap:break-word;height:auto}
+.zen .zwhy{min-height:var(--tap);margin-top:var(--sp-1)}
 .zbtns{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}.zbtns>button{flex:1 1 0}.zbtns>button.hide{display:none}
 .zbtns button{border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5) calc(var(--sp-1) * 1.5);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
 .zbtns button.on{border-color:var(--acc);color:var(--acc)}.zbtns button.pri{background:var(--action);border-color:var(--action);color:var(--action-ink)}.zbtns button:disabled{opacity:.35;cursor:default}
@@ -712,6 +722,8 @@ body .btn.on,body .zbtns button.on{background:color-mix(in srgb,var(--acc) 22%,v
 body .btn:disabled,body .zbtns button:disabled{opacity:.4}
 body .gcard,body .tbox,body .chr,body .mtnew,body .tgrp,body .pgreet,body .ocard.zcard{border:0;background:var(--surf);border-radius:var(--r-l)}
 body .ocard.zcard{background:none}
+.ocard:has(.tacrate:not(.hide)){margin-top:var(--sp-1);min-height:0}
+.ocard:has(.tacrate:not(.hide)) .ztext{margin-top:var(--sp-1)}
 body .chr.on,body .chr.turn{box-shadow:inset 0 0 0 1.5px var(--acc);border:0}
 body .chip{border:0;background:var(--surf2)}body .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
 body .seg,body .seg.sub,body .seg.tabs{background:var(--surf2);border:0}body .oav{border:0;background:var(--surf2)}body .seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 2px var(--art-grey0a34)}
@@ -1117,7 +1129,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
-  <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext"></div><div class="zsrc" id="zsrc"></div></div>
+  <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
   <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>

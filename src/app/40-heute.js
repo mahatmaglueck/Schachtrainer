@@ -37,10 +37,12 @@ function tdCands(){
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
  const o=olSpec(undefined,co);if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
- const weak=tdWeak();
- if(st>=2){let theme='hangingPiece';try{theme=tvTacPlan(null,weak&&weak.k==='safe'?'safe':'tac').theme}catch(e){}
+ if(st>=2){
+  const rating=tvPuzzleRating()
+  const practice=ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data?.games,rating,HJ.s.rst||0)
+  const theme=practice?.theme||tvDefaultTheme(rating)
   const target=(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles;
-  add({id:'tac',ic:'tac',action:'tac',theme,target,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
+  add({id:'tac',ic:'tac',action:'tac',theme,target,practice,personal:true,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
  if(st>=4){const Rg=egRes(),e=ENDG.find(x=>!Rg[x.id])||ENDG[0];if(e)add({id:'end',ic:'end',action:'end',eg:e.id,t:olT('Endspiel üben','Practise an endgame'),s:e.t,min:5,f:olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')})}
  // The journey is supplementary to the daily learning lesson, never a competing mandatory opening curriculum.
  const a=hjActive();if(a)add({id:'reise',ic:'map',action:'reise',step:a.k,t:olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t')),s:olT('Ein Schritt in deiner Geschichte','One step in your story'),min:5,f:olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')});
@@ -60,6 +62,8 @@ function tdText(t){
  const x=Object.assign({},t);
  if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
  if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
+ if(t.action==='tac'&&t.practice?.theme===t.theme)
+  x.f=t.practice.motif?T('focus.game.'+t.practice.motif,{n:t.practice.hits,m:t.practice.total,theme:tvTheme(t.theme)}):T('focus.practice',{theme:tvTheme(t.theme),n:t.practice.clean,m:t.practice.total})
  if(t.action==='tac'&&t.solved)x.s+=' · '+olT('Gelöst: {n} von {m}','Solved: {n} of {m}').replace('{n}',Math.min(t.solved,t.target)).replace('{m}',t.target);
  if(t.action==='end'){x.t=olT('Endspiel üben','Practise an endgame');const e=ENDG.find(e=>e.id===t.eg);x.s=e?trRaw(e.t):'';x.f=olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')}
  if(t.action==='game'){x.t=olT('Eine Partie spielen','Play a game');x.s=olT('Gelerntes anwenden','Apply what you learned');x.f=olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')}
@@ -99,6 +103,7 @@ function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begei
 // Nur tatsächlich ausgewertete Partien zitieren. Der Tagesplan bleibt unverändert.
 function tdWelcome(id,weak,first){
  if(id==='erna'&&first?.action==='opening')return stT(['Der Apfelkuchen ist noch im Ofen, Kind. Setz dich zu mir ans Brett!','The apple pie is still in the oven, dear. Come sit at the board!'])
+ if(first?.personal||first?.practice)return stT(TD_HI[id]||TD_HI.gustav)
  if(id==='theo'&&TV.data&&(!first||first.action==='tac'&&first.theme==='hangingPiece'&&!first.solved)){
   const w=(TV.sk||tvSkills()).W
   if(w?.motG&&w.mot.hang>0)return T('tv.mot.hang',{n:w.mot.hang})+' '+stT(['Was steht nach deinem Zug ungedeckt?','What will be undefended after your move?'])
@@ -125,6 +130,7 @@ function tdCue(id,item){
  if(!item||item.done)return ''
  if(item.action==='opening'&&item.lesson&&['gustav','erna','theo','fridolin','irina'].includes(id))
   return T('guide.'+id)
+ if(item.practice)return tdFocus(item)
  if(id==='theo'&&item.action==='tac'&&item.theme==='hangingPiece'&&!item.solved)return T('guide.hanging')
  return tdFocus(item)
 }
