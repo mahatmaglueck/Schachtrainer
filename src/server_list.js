@@ -44,6 +44,7 @@ function pvEmpty(){
  const a=$('glall');if(a)a.onclick=()=>$('glfilter').querySelector('[data-s=""]').click()
 }
 function renderList(){
+ $('glfilter').classList.toggle('hide',!L.total&&!L.source)
  $('glcount').textContent=L.total?stT(['{n} Partien','{n} games']).replace('{n}',L.total):'';$('gempty').classList.toggle('hide',GV.loaded);
  let vis=L.rows.slice(0,L.show);const cur=GV.loaded&&(L.rows.find(g=>g.id==GV.srvId)||(L.current?.id==GV.srvId&&L.current));
  if(cur&&(!L.source||cur.source===L.source)&&!vis.includes(cur))vis=[cur,...vis];

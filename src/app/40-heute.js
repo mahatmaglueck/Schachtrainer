@@ -128,9 +128,9 @@ function tdRender(){
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  <section class="tdco" aria-label="${esc(co.n)}">
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
- <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(co.n)}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
+ <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?stT(['Training beginnen','Start training']):T('tab.train'))}</span> ${tdIc('go')}</button>
+ <button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">

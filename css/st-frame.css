@@ -907,7 +907,31 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
  #tvlist .goalCard .tvrh b{line-height:1.35}
 }
 .tvrt .tvb{width:100%;height:6px}.tvrt small{display:block;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-/* Zwei kompakte Kacheln pro Zeile, auch auf schmalen Bildschirmen. */
+/* Am Brett nur eine bedienbare Zugnavigation zeigen. */
+#nav:has(#bf:disabled):has(#bl:disabled),#znav:has(#zfirst:disabled):has(#zlast:disabled){display:none}
+/* Profil: kompakte Übersicht, vertiefende Auswertungen auf Anfrage */
+#tview #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+#tview #tvgrid .gl-h:first-child,.sphead h2,#pview h2{font:var(--fw-r) var(--fs-2xl)/1.25 Georgia,serif;text-transform:none;letter-spacing:normal;color:var(--ink)}
+#tview #tvgrid .gl-h:first-child{padding-inline-end:var(--tap)}
+#tview .tvmtx small,#tview .tvmtx b,#tview .tvgames .tgh small{white-space:normal;overflow-wrap:anywhere;overflow:visible;text-overflow:clip}
+#tview .tvmtx small{font-size:var(--fs-s);line-height:1.4}
+#tview .tvgrid>div:last-child{order:1}
+#tview #tvBreakdown,#tview #tvtro{margin-block:var(--sp-2);background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3);min-width:0}
+#tview details>summary{cursor:pointer;min-height:var(--tap);line-height:1.5;padding-block:var(--sp-2);font-weight:var(--fw-b);overflow-wrap:anywhere}
+#tview details>summary::marker{color:var(--acc)}
+#tview details>summary:focus-visible,#tview .tvmt:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+#tview #tvBreakdown.noMetrics #tvskills,#tview #tvskills [data-measured="no"]{display:none}
+#tview #tvgrid #tvc-co{background:var(--acc-soft);border:1px solid var(--line)}
+#tview .tvrt small{display:block;overflow:visible;overflow-wrap:anywhere}
+@media(max-width:599px){
+ #tview #tvgrid .tvmini:first-of-type,#tview #tvgrid .tvmini,#tview #tvtiles .tvmini,#tview #tvtro .tvmini,#tview #tvBreakdown #tvlist{grid-template-columns:minmax(0,1fr)}
+ #tview #tvtiles .tvmini{gap:0;background:var(--card);border-radius:var(--r-l)}
+ #tview #tvtiles .tvmt{background:transparent;border-radius:0}
+ #tview #tvtiles .tvmt + .tvmt{border-top:1px solid var(--line)}
+}
+@media(min-width:781px){
+ body.spsel #so-list:not(.spsetting):not(:has(.rvbox))>#scur{grid-column:1/-1;width:100%;max-width:560px;justify-self:center}
+}
 #tview #tvf{flex-wrap:wrap;gap:var(--sp-1);margin-block:var(--sp-3)}
 #tview #tvf button{flex:1 1 auto;min-height:40px;padding-inline:var(--sp-2);overflow-wrap:anywhere}
 #tview #tvskills,#tvlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);min-width:0}
@@ -1290,6 +1314,12 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .overview img{z-index:0;opacity:.65}
 #hjAtlas .pan{position:absolute;z-index:3;display:flex;width:42px;height:42px;color:var(--art-amber84b);background:var(--art-grey11a240);border-radius:50%;box-shadow:0 3px 12px var(--art-grey0a68)}
 #hjAtlas .pan:disabled{opacity:.42;cursor:default}
+/* Auf kleinen Karten bleibt jede Steuerung erreichbar. */
+@media(max-width:599px){
+ #hjAtlas .pan:enabled:not(:focus-visible):not(:active),#hjAtlas .zoom:not(:focus-within){background:color-mix(in srgb,var(--art-grey11a240) 85%,transparent)}
+ #hjAtlas .pan:enabled:not(:focus-visible):not(:active),#hjAtlas .zoom:not(:focus-within) button{color:var(--art-white)}
+ #hjAtlas .pan:focus-visible,#hjAtlas .zoom button:focus-visible{outline:2px solid var(--card);outline-offset:var(--sp-1)}
+}
 #hjAtlas .pan.left,#hjAtlas .pan.right{top:50%;margin-top:calc(var(--sp-1) * -5.25)}
 #hjAtlas .pan.left{left:12px}
 #hjAtlas .pan.left svg{transform:rotate(180deg)}

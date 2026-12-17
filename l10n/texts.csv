@@ -373,3 +373,8 @@ train.tour,Hier findest du deinen Tagesplan und wählst eigene Übungen aus.,Fin
 train.repertoire,Dein Repertoire,Your repertoire,Tu repertorio,Ton répertoire,O teu repertório,你的开局库,Твой репертуар,Je repertoire,Il tuo repertorio,Twój repertuar,レパートリー
 train.prepare,Spielstil untersuchen,Study a playing style,Estudiar el estilo de juego,Étudier le style de jeu,Estudar o estilo de jogo,研究棋风,Изучить стиль игры,Speelstijl bestuderen,Studia lo stile di gioco,Poznaj styl gry,棋風を研究
 train.patterns,Motive erkennen,Spot patterns,Reconocer patrones,Repérer les motifs,Reconhecer padrões,识别战术主题,Распознавать мотивы,Patronen herkennen,Riconosci i motivi,Rozpoznawaj motywy,パターンを見抜く
+train.preview,Tagesplan ansehen,View daily plan,Ver plan diario,Voir le programme,Ver plano diário,查看今日计划,План на день,Dagplan bekijken,Vedi piano giornaliero,Zobacz plan dnia,今日の予定を見る
+profile.skills,Spielstärke und Repertoire,Skills and repertoire,Nivel y repertorio,Niveau et répertoire,Nível e repertório,棋力与开局库,Уровень и репертуар,Speelsterkte en repertoire,Livello e repertorio,Poziom i repertuar,棋力とレパートリー
+profile.coach,Persönlicher Trainer,Personal coach,Entrenador personal,Coach personnel,Treinador pessoal,个人教练,Личный тренер,Persoonlijke trainer,Allenatore personale,Osobisty trener,専属コーチ
+profile.collect,Wochenmissionen und Saison,Weekly missions and season,Misiones semanales y temporada,Missions hebdomadaires et saison,Missões semanais e temporada,每周任务和赛季,Задания недели и сезон,Weekmissies en seizoen,Missioni settimanali e stagione,Misje tygodniowe i sezon,週間ミッションとシーズン
+train.guide,Heute mit {name},Today with {name},Hoy con {name},Avec {name} aujourd’hui,Hoje com {name},今天和{name}一起训练,Сегодня с вами {name},Vandaag met {name},Oggi con {name},Dziś z Tobą {name},今日の担当は{name}

@@ -179,11 +179,12 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene}){
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <b>${esc(co.n)}</b><p>${esc(say)}</p></div>
- <div class="trSteps"><ol class="tdlist">${tdRows(tasks)}</ol>
+ <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
+ <ol class="tdlist">${tdRows(tasks)}</ol>
  </div></div></section>`:''
  el.innerHTML=`<div class="trHead"><h2>${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
- ${trainingHero()}${plan}
+ ${plan}${trainingHero()}
  <section id="trainingFree"><h3>${esc(T('train.free'))}</h3>
  <div class="trGrid">${options.map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>
  <section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`
