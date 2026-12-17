@@ -330,7 +330,7 @@ function pvStatus(){
 function srvPvRender(){
  const N=L.names||{},rows=[['lichess','Lichess'],['chesscom','Chess.com']].filter(([k])=>N[k]),x=impGet()
  const failed=IMP_SRC.filter(k=>N[k]&&x[k]&&x[k].name===N[k]&&x[k].err)
- $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Trag deinen Namen bei Lichess oder Chess.com ein. Du kannst auch ohne Konto eine PGN importieren.','Enter your Lichess or Chess.com name. You can also import a PGN without an account.']))}</p>`
+ $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto.','Connect your game account or open a PGN file without an account.']))}</p>`
  $('pvauto').textContent=rows.length&&impAutoOn()?stT(['Automatischer Abruf aktiv','Automatic fetch on']):''
  const go=$('pvgo');go.classList.remove('hide');$('pvacct').classList.toggle('hide',!rows.length)
  go.disabled=!!L.importing

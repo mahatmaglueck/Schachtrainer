@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   }else if(/^\/api\/games\/\d+$/.test(p))out=stored.find(g=>g.id===Number(p.split('/').pop()))||{};
   else if(p==='/api/hero/board')out={list:[]};
   else if(p==='/api/mistakes')out=ownRows;
-  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['auto'],me:{rating:1000,n:0}};
+  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['leicht','mittel','stark','profi'],me:{rating:1000,n:0}};
   else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
  }
@@ -315,13 +315,20 @@ async function checkTodayEntries(w){
 async function checkDevObservation(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const ev0=run("ls.get('ot-training-events','')"),today0=run("ls.get('ot-today','')"),rst0=run('HJ.s.rst||0')
- run("ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0")
+ run("ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));ls.set('ot-today','');HJ.s.rst=0")
  run(`window.__g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})`)
  const show=games=>{run(`TV.data={games:${games},tac:null};tvRender()`);const f=q('#tvDevelopment .tvFrom');return f?f.textContent.replace(/\s+/g,' ').trim():''}
  // 0, 1, 2 Partien: nur der Zähler
  assert.match(show('[]'),/· 0\/3$/)
  assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1})]'),/· 2\/3$/)
  assert.equal(q('#tvDevelopment .tvFrom h3'),null)
+ // Historische Daten ohne Motive: vorhanden, aber nicht geeignet – kein Datenverlust-Eindruck
+ assert.match(show("[Object.assign(__g(1,1,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}}),Object.assign(__g(2,2,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})]"),/^Für einen Hinweis fehlen noch passende Analysen · .*0\/3Welche Partien zählen\?/)
+ assert.ok(q('#tvDevelopment .tvFromWhy summary'))
+ // Nur gültige Partien, aber zu wenige: nur der Zähler
+ assert.equal(show('[__g(1,1,{mate:1})]').includes('fehlen noch'),false)
+ // Drei gültige ohne Muster: nichts
+ assert.equal(show('[__g(1,1,{}),__g(2,2,{}),__g(3,3,{})]'),'')
  // Zwei Fehler in derselben Partie: keine Aussage
  assert.equal(show('[__g(1,1,{mate:2}),__g(2,2,{}),__g(3,3,{})]'),'')
  // Zwei Treffer in zwei von drei Partien
@@ -330,10 +337,10 @@ async function checkDevObservation(w){
  assert.match(show('[__g(1,1,{mate:1}),__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{}),__g(4,4,{}),__g(5,5,{}),__g(6,6,{mate:1})]'),/In 2 von 5 /)
  // Genau 28 Tage zählt, ältere, fehlerhafte und vor dem Reset nicht
  assert.match(show('[__g(1,1,{mate:1}),__g(2,27.999,{mate:1}),__g(3,3,{})]'),/In 2 von 3 /)
- assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
- assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/· 2\/3$/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen · .*· 2\/3Welche Partien zählen\?/)
+ assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/fehlen noch passende Analysen.*· 2\/3/)
  run('HJ.s.rst=Date.now()-2.5*864e5')
- assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen.*· 2\/3/)
  run('HJ.s.rst=0')
  // Planverweis nur bei belegter Übereinstimmung, Profilbesuch ändert ot-today nicht
  const G='[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'
@@ -355,6 +362,73 @@ async function checkDevObservation(w){
  run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(old))})`)
  assert.match(show(G),/In 2 von 3 /);assert.equal(q('#devPlan'),null)
  run(`ls.set('ot-training-events',${JSON.stringify(ev0)});ls.set('ot-today',${JSON.stringify(today0)});HJ.s.rst=${rst0};TV.data=null;setView('coach')`)
+}
+async function checkSameRemaining(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep=run("ls.get('ot-today','')")
+ const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
+ const both=()=>{run("goTab('heute')");const a=q('#tddur')?q('#tddur').textContent:'';run("goTab('train')");const b=(q('.tdph span')||{}).textContent||'';return[a,b]}
+ const tac=solved=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:''}),end={id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:''}
+ for(const [solved,m] of [[0,10],[3,7],[5,5]]){
+  setPlan([tac(solved),end]);const [a,b]=both(),want=run(`T('today.duration',{m:${m}})`)
+  assert.equal(a,want,'Heute '+solved+'/5');assert.ok(b.endsWith(want),'Plan '+solved+'/5: '+b)
+  assert.equal(JSON.parse(run("ls.get('ot-today','')")).tasks[0].solved,solved)
+ }
+ // Begonnene Aufgabe: Restzeit in der Zeile
+ setPlan([tac(3),end]);run("goTab('heute');goTab('train')")
+ {const t=[...w.document.querySelectorAll('.tdmin')].map(e=>e.textContent);assert.ok(t.includes('Noch 2 Min.'),JSON.stringify(t)+[...w.document.querySelectorAll('.tdrow')].map(e=>e.textContent).join('/'))}
+ // 2 Aufgaben in 3 Minuten, 1 gelöst → 2 (1,5 aufgerundet)
+ assert.equal(run("tdMinsLeft([{min:3,target:2,solved:1}])"),2)
+ // Fehlende Dauer oder alles erledigt: keine Schätzung auf beiden Seiten
+ setPlan([tac(0),Object.assign({},end,{min:0})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
+ setPlan([Object.assign(tac(5),{done:true}),Object.assign({},end,{done:true})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
+ run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)
+}
+async function checkPackC(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
+ // 09: genau ein aktueller Hauptbereich, synchron zur sichtbaren Klasse
+ for(const v of ['heute','train','spielen','held','trainer']){run(`goTab('${v}')`)
+  const cur=all('#sw [aria-current="page"]'),on=all('#sw button.on');assert.equal(cur.length,1,v);assert.equal(cur[0],on[0],v)}
+ // 08: erste Handlung nach Modus und Farbe, vor der Namensgeschichte
+ run("goTab('train');setView('auto');side='w';setMode('learn',true);ply=0;draw()")
+ {const t=q('#otext').textContent;assert.ok(t.startsWith('Schau dir den ersten Zug an'),t.slice(0,60));const nm=t.indexOf('Woher kommt der Name');if(nm>=0)assert.ok(nm>t.indexOf('ersten Zug'))}
+ run("side='w';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Weiß. Zieh den ersten Zug.'))
+ run("side='b';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Schwarz. Weiß zieht zuerst'))
+ run("side='w';setMode('learn',true)")
+ // 12: neue Wertung ohne leere Statistik; vier feste Stufen plus „Passend“
+ run("TC.info={count:1,levels:['leicht','mittel','stark','profi'],themes:{fork:'Gabel'},me:{rating:1000,n:0,ok:0}};mode='tactic';TC.own=null;tacRate()")
+ assert.equal(q('#tacrate').textContent.trim(),run("T('tac.rate')")+' 1000')
+ run("TC.info.me={rating:1008,n:1,ok:1};tacRate()");assert.ok(q('#tacrate').textContent.includes(run("T('tac.solved',{n:1,m:1})")))
+ run("TC.own={t:'x'};tacRate()");assert.ok(q('#tacrate').classList.contains('hide'));run("TC.own=null;TC.info=null;setMode('learn',true)")
+ // 10: Partie ohne zweite Gegnerkarte; Fortsetzen ohne erneuten Begrüßungssatz
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ assert.equal(q('#scur .ocur'),null)
+ const id=run('SP.c'),save=JSON.stringify({c:id,side:'w',m:['e2e4','e7e5'],ck:null,tc:'off',say:'Hallo, schön dass du da bist!',ts:Date.now()})
+ run(`ls.set('ot-spsave',${JSON.stringify(save)})`);q('#spback').click();q('#scur [data-sp=resume]').click()
+ assert.equal(run('SP.say'),'')
+ run("reqId++;ls.set('ot-spsave','');setView('coach')")
+}
+async function checkPackD(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ // 13: klassische Reiseansicht – eigene Aktion „Zu den Kapiteln“, Reiterbeschriftung „Kapitel“ unverändert
+ const jv=run("ls.get('ot-journey-view','')")
+ run("ls.set('ot-journey-view','classic');goTab('train');goTab('heute')")
+ assert.ok(q('#tdreise').textContent.includes(run("T('home.chapters')")))
+ assert.equal(q('#tdreise').querySelectorAll('a,button').length,0)
+ assert.equal(run("T('journey.chapters')"),'Kapitel')
+ run("ls.set('ot-journey-view','map');goTab('train');goTab('heute')");assert.ok(q('#tdreise').textContent.includes('Zur Karte'))
+ run(`ls.set('ot-journey-view',${JSON.stringify(jv)})`)
+ // 14: Dateiimport ohne Konto ausdrücklich erlaubt, zweite Taste neutral
+ {const n0=run('JSON.stringify(L.names||{})');run('L.names={};srvPvRender()');assert.match(q('#pvnames').textContent,/Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto\./);assert.ok(q('#pvgo').classList.contains('pri'));run(`L.names=${n0};srvPvRender()`)}
+ assert.ok(!q('#pvpgn').classList.contains('pri'))
+ // 15: Lehrsatz nur für das belegte Mattbild, geprüft an der tatsächlichen Stellung
+ const L=run("stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','x'])")
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3')"),L)       // Narrenmatt
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/5PPq/8/PPPPP2P/RNBQKBNR w KQkq - 1 3')"),L)       // Zugumstellung: andere Bauernzüge, gleiches Bild
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5PP1/PPPPP3/RNBQKBNR w KQkq - 1 3')"),'')     // Diagonale bei g3 blockiert
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/7q/5P2/PPPPP1PP/RNBQKBNR w KQkq - 1 2')"),'')     // nur Schach
+ assert.equal(run("pMateLesson('6k1/5ppp/8/8/8/8/8/R5K1 b - - 0 1')"),'')                               // anderes Matt / anderes Bild
+ assert.equal(run("pMateLesson('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1')"),'')                               // Grundreihenmatt
 }
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -1121,14 +1195,14 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
   lw.document.querySelector('#tdgo').click()
-  assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
+  assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title: '+lw.document.querySelector('.tdrow b').textContent+' | '+d.ui['Kennenlernen']);
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
   assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang)
   lw.eval("setView('training')")

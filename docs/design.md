@@ -89,6 +89,19 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - „Aus deinen Partien“ nutzt dieselbe Stichprobe wie der Tagesplan (`ST_LEARNING.gameSample`, `tacticFocus`). Unter drei Partien nur `dev.minimum`. Aussage nur mit `motif` aus `tacticFocus`, n betroffene von m berücksichtigten Partien.
 - Planverweis nur, wenn der heutige Plan (`ot-today`, nur gelesen) eine offene Taktikaufgabe mit gleichem Thema, Motiv, Zahlen und Stichprobe (`ids`, `from`, `to`) hat. Widersprüchliche Zahlen blenden die Beobachtung aus. Der Profilbesuch erzeugt oder ändert den Plan nie.
 
+### Prolog und Rundgang
+
+- Der Rundgangshinweis wählt die Seite mit Platz (über der unteren Navigation, auf dem Desktop unter der oberen), wird auf den sichtbaren Viewport begrenzt und bei Größenänderung neu gesetzt. Bei Platzmangel scrollt nur der Text, „Weiter“ und „Überspringen“ bleiben sichtbar.
+- Prolog-Karten und Rundgang sind benannte modale Dialoge mit Anfangsfokus, Tab-Falle und inertem Hintergrund (`hjProTrap`). Escape = Überspringen. Nach dem Schließen ist nichts mehr inert, der Fokus steht auf der Kapitelüberschrift.
+
+### Verlässliche Angaben
+
+- Restzeit nur über `tdMinsLeft`/`tdTaskLeft`, auf Heute und im Plan identisch. Teilzeiten erst bei der Anzeige runden, gespeicherte Werte nie überschreiben.
+- Analysebrett ab 700 px über `body.zen1`/`body.zen2` (nur CSS-Raster, keine verschobenen Knoten): Aufgabe, ganze Stellung und nächste Aktion im ersten Ausschnitt. `--zk` wie `--bk` berechnet.
+- Nach dem Lösen weder Sprechblase noch Porträt über der Stellung; die Reaktion steht im Ergebnisfeld. Lehrsätze nur für sicher geprüfte Muster an der tatsächlichen Endstellung (`pMateLesson`).
+- Zustands- und Rollentexte auf Bildern liegen auf einem verlässlichen dunklen Verlauf (mindestens 4,5:1). Bedienbare Segmente in `--ink`, Auswahl zusätzlich mit Kontur; `#sw` setzt `aria-current="page"` synchron zur Klasse `on`.
+- Taktik-Wertung ohne Statistik vor dem ersten gewerteten Versuch.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.

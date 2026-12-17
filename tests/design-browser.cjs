@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -20,8 +20,8 @@ async function capture(browser,width,height,theme){
  })
  await page.goto('http://127.0.0.1:'+server.address().port+'/frame')
  await page.locator('#tdgo').waitFor()
- const heads=[]
- for(const [tab,ready] of Object.entries(views)){
+ const heads=[];let restzeit=''
+ for(const [tab,ready] of Object.entries(views)){if(process.env.ONLY&&!process.env.ONLY.split(',').includes(tab))continue
   const file=tab+'-'+width+'-'+theme+'.jpg'
   try{
    if(tab==='training')await page.locator('#tdgo').click()
@@ -56,8 +56,18 @@ async function capture(browser,width,height,theme){
    })
    else if(tab==='analyse')await page.evaluate(require('./review-fixture.cjs'))
    else if(tab==='analyseuebung')await page.locator('#zshow').click()
-   else if(tab==='analyseloesung')await page.evaluate(async()=>{await pTap('d8');await pTap('h4')})
+   else if(tab==='analyseloesung'){await page.evaluate(async()=>{await pTap('d8');await pTap('h4')})
+    for(const ms of [0,250,350,600]){if(ms)await page.waitForTimeout(ms)
+     const hit=await page.evaluate(()=>{const b=document.querySelector('#zboard').getBoundingClientRect();return[...document.querySelectorAll('.cofly .cofav,.cofly .cofbub')].some(f=>{const r=f.getBoundingClientRect();return r.width&&r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top})})
+     if(hit)failures.push([file,'Trainerbild über der Lösung nach '+ms+' ms'])}}
    else if(tab==='partien')await page.locator('#tvgames').click()
+   else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
+   else if(tab==='restplan')await page.locator('#tdgo').click()
+   else if(tab==='beobachtung')await page.evaluate(async()=>{goTab('trainer');if(typeof PV!=='undefined'&&PV.on)pvBack();for(let i=0;i<60&&!TV.data;i++)await new Promise(r=>setTimeout(r,50));const g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',acc:70,mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})
+     const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
+     const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
+     ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:r.theme,practice:r,target:5,solved:0,min:5}],base:tdCnt(),seq:0,started:Date.now()}))
+     TV.data=Object.assign({},TV.data||{},{games});tvProg();tvDevelopment()})
    else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
    else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
    else if(tab==='spielpartie')await page.locator('#spsetup [data-sp=go]').click()
@@ -93,7 +103,35 @@ async function capture(browser,width,height,theme){
     {const rgb=c=>{const m=c.match(/[\d.]+/g)||[0,0,0,0];return m.map(Number)},lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)},
       bgOf=el=>{for(let e=el;e;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0.9)return c}return rgb(getComputedStyle(document.body).backgroundColor)}
      for(const el of document.querySelectorAll('.obst.me')){if(!visible(el))continue;const a=lum(rgb(getComputedStyle(el).color)),b=lum(bgOf(el)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<4.5)problems.push('Zughinweis zu kontrastarm '+r.toFixed(2))}}
+    for(const role of document.querySelectorAll('.trScene .trRole')){if(!visible(role))continue
+     const rgb=c=>(c.match(/[\d.]+/g)||[0,0,0]).slice(0,3).map(Number),lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+     const m=role.closest('.trMentor'),bg=getComputedStyle(m,'::before'),br=m.getBoundingClientRect(),rr=role.getBoundingClientRect()
+     const col=(bg.backgroundImage.match(/rgba?\([^)]*\)/)||['rgb(255,255,255)'])[0],a=lum(rgb(getComputedStyle(role).color)),b=lum(rgb(col)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05)
+     if(r<4.5)problems.push('Mentor-Rolle zu kontrastarm '+r.toFixed(2))
+     if(bg.content==='none'||rr.top<br.top+parseFloat(bg.top))problems.push('Mentor-Rolle nicht auf dem dunklen Verlauf')}
+    {const solved=(typeof P!=='undefined'&&P&&P.state==='solved')||(typeof TC!=='undefined'&&TC&&TC.state==='solved')
+     if(solved)for(const f of document.querySelectorAll('.cofly .cofav,.cofly .cofbub')){if(!visible(f))continue;const r=f.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)problems.push('Trainerbild verdeckt die gelöste Stellung')}}}
     for(const bub of document.querySelectorAll('.cofbub')){if(!visible(bub))continue;const r=bub.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top&&/Gelöst|Auf Anhieb|Stark|Gefunden/.test(bub.textContent))problems.push('Lob verdeckt die Lösung')}}
+    {const av=document.querySelector('#zcoav');if(av&&visible(av)&&!getComputedStyle(av).backgroundSize.split(',').every(x=>x.trim()==='cover'))problems.push('Trainerbild neben Gelöst nicht ausgefüllt')}
+    const zenOn=document.body.classList.contains('zen1')||document.body.classList.contains('zen2'),zv=document.querySelector('#zen .zbbox')
+    if(innerWidth>=700&&zv&&visible(zv)){if(!zenOn)problems.push('Analyse ab 700 px ohne Brettlayout')
+     const bx=document.querySelector('#zen .zbbox').getBoundingClientRect(),k=bx.width
+     if(k<383||k>641)problems.push('Analysebrett außerhalb 384–640: '+Math.round(k))
+     if(window.scrollY===0){if(bx.bottom>innerHeight+1)problems.push('Analysebrett nicht vollständig im ersten Ausschnitt')
+      const card=document.querySelector('.zcard');if(card&&visible(card)&&card.getBoundingClientRect().top>innerHeight)problems.push('Aufgabe der Analyse nicht im ersten Ausschnitt')
+      const bt=[...document.querySelectorAll('.zbtns button')].filter(visible);if(bt.length&&Math.min(...bt.map(b=>b.getBoundingClientRect().bottom))>innerHeight+1)problems.push('Aktionen der Analyse nicht im ersten Ausschnitt')}
+     if(document.body.classList.contains('zen2')){const c=document.querySelector('#zen .zcard');if(!c||c.getBoundingClientRect().left<bx.right)problems.push('Erklärung der Analyse nicht rechts')}
+     if([...document.querySelectorAll('.board')].filter(b=>visible(b)&&b.closest('#zen,.bwrap')).length>1)problems.push('Zwei Bretter sichtbar')
+    }else if(innerWidth<700&&(document.body.classList.contains('zen1')||document.body.classList.contains('zen2')))problems.push('Analyse-Layout unter 700 px')
+    {const zh=document.querySelector('#ocard .zhead'),bb=document.querySelector('.bwrap .bbox'),tr=document.querySelector('#tacrate'),pr=document.querySelector('#preprow')
+     if(document.body.classList.contains('brett1')&&zh&&visible(zh)&&bb&&zh.getBoundingClientRect().bottom>bb.getBoundingClientRect().top+1)problems.push('Zugrecht nicht über dem Brett')
+     if(tr&&visible(tr)&&pr&&visible(pr)&&(document.body.classList.contains('brett1')||document.body.classList.contains('brett2'))&&tr.getBoundingClientRect().top<pr.getBoundingClientRect().bottom-1)problems.push('Wertung vor den Aktionen')
+     if(innerWidth<700&&tr&&!tr.closest('#ocard'))problems.push('Wertung unter 700 px verschoben')}
+    {const tx=document.querySelector('#ocard .ztext'),bb=document.querySelector('.bwrap .bbox');if(document.body.classList.contains('brett1')&&tx&&visible(tx)&&tx.textContent.trim()&&bb&&tx.getBoundingClientRect().top<bb.getBoundingClientRect().bottom-1)problems.push('Erklärung über dem Brett')}
+    {const rgb=c=>(c.match(/[\d.]+/g)||[0,0,0,0]).map(Number),lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+     const bgOf=el=>{for(let e=el;e;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0.9)return c}return rgb(getComputedStyle(document.body).backgroundColor)}
+     for(const b of document.querySelectorAll('.seg button')){if(!visible(b)||b.disabled||b.closest('#sw'))continue;const a=lum(rgb(getComputedStyle(b).color)),c=lum(bgOf(b)),r=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);if(r<4.5){problems.push('Segment zu kontrastarm '+r.toFixed(2)+': '+b.textContent.trim());break}}
+     const cur=document.querySelectorAll('#sw [aria-current="page"]');if(cur.length!==1||!cur[0].classList.contains('on'))problems.push('Hauptbereich ohne eindeutiges aria-current')}
     if(document.body.classList.contains('brett1')||document.body.classList.contains('brett2')){
      const bx=document.querySelector('.bwrap .bbox').getBoundingClientRect(),k=bx.width
      if(k<383||k>641)problems.push('Brettkante außerhalb 384–640: '+Math.round(k))
@@ -260,6 +298,8 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>!!(HJ.s.mg&&HJ.s.mg.wuerfel)))failures.push([file,'Zurück hat die Geschichte verbraucht'])
    }catch(e){failures.push([file,e.message])}
   }
+  if(tab==='restzeit')restzeit=await page.locator('#tddur').textContent()
+  if(tab==='restplan'){const t=await page.locator('.tdph span').textContent();if(!restzeit||!t.endsWith(restzeit))failures.push([file,'Restzeit verschieden: '+restzeit+' / '+t])}
   if(tab==='spielpartie'){
    try{
     await page.locator('#board').focus()
@@ -286,6 +326,87 @@ async function capture(browser,width,height,theme){
  if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
  await page.close()
 }
+// Echter Prolog mit frischem Stand: kein abgeschlossener Prolog, keine Kapitel, keine erzwungene Freischaltung.
+async function prologue(browser,width,height,theme){
+ seed({state:{lm:{},endg:{}},hero:{trainDays:{},xp:0,done:{},stgV:1,stg:0}})
+ const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
+ page.setDefaultTimeout(7000)
+ const tag='prolog-'+width+'x'+height+'-'+theme
+ page.on('pageerror',e=>failures.push([tag,e.stack||e.message]))
+ await page.addInitScript(()=>{for(const [k,v] of Object.entries({lang:'de',view:'held','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
+ await page.goto('http://127.0.0.1:'+server.address().port+'/frame')
+ const check=async(where)=>{
+  const r=await page.evaluate(()=>{const vh=(window.visualViewport&&visualViewport.height)||innerHeight,vw=innerWidth,out=[]
+   for(const b of document.querySelectorAll('#hjpro button:not([disabled]),#hjpspot button')){if(!b.getClientRects().length)continue;if(b.closest('#hjpro'))b.scrollIntoView({block:'nearest'});const q=b.getBoundingClientRect()
+    if(q.top<0||q.left<0||q.bottom>vh+0.5||q.right>vw+0.5)out.push('Taste außerhalb: '+b.textContent.trim()+' '+[q.top,q.bottom].map(Math.round))
+    else{const hit=document.elementFromPoint(q.left+q.width/2,q.top+q.height/2);if(!hit||!(hit===b||b.contains(hit)))out.push('Taste verdeckt: '+b.textContent.trim())}}
+   const a=document.activeElement;if(a&&a!==document.body&&!a.closest('#hjpro,#hjpspot'))out.push('Fokus außerhalb des Rundgangs: '+(a.id||a.tagName))
+   return out})
+  for(const x of r)failures.push([tag,where+': '+x])
+ }
+ try{
+  await page.waitForFunction(()=>typeof goTab==='function'&&HJ.s)
+  await page.evaluate(()=>goTab('held'))
+  await page.locator('#hjpro #hjpnext').waitFor()
+  await check('Brief');await page.screenshot({path:path.join(out,tag+'-1.jpg'),type:'jpeg',quality:70});gallery.push(tag+'-1.jpg')
+  await page.keyboard.press('Enter')
+  await page.locator('#hjpboard').waitFor()
+  await page.locator('#hjpboard').focus()
+  for(const k of ['Enter','ArrowUp','ArrowUp','Enter'])await page.keyboard.press(k)
+  await page.waitForFunction(()=>!document.querySelector('#hjpnext').disabled)
+  await check('Erster Zug')
+  await page.locator('#hjpnext').click()
+  let n=0
+  while(await page.locator('#hjpspot').count()&&n<8){
+   await page.locator('#hjpspot #hjpn2').waitFor()
+   await check('Rundgang '+(n+1))
+   if(n===0){await page.waitForTimeout(400);await page.screenshot({path:path.join(out,tag+'-rundgang.jpg'),type:'jpeg',quality:70});gallery.push(tag+'-rundgang.jpg')}
+   await page.locator('#hjpspot #hjpn2').click();n++
+   await page.waitForTimeout(50)
+  }
+  if(!n)failures.push([tag,'Rundgang nicht erreicht'])
+  await page.locator('#hjpro #hjpnext').waitFor();await check('Konten')
+  await page.locator('#hjpro #hjpnext').click()
+  await page.locator('#hjpro #hjpnext').waitFor();await check('Abschluss')
+  await page.locator('#hjpro #hjpnext').click()
+  await page.waitForFunction(()=>!document.querySelector('#hjpro')&&!document.querySelector('#hjpspot'))
+  const after=await page.evaluate(()=>({inert:[...document.body.children].some(e=>e.inert),focus:document.activeElement&&document.activeElement.tagName,pro:!!HJ.s.pro}))
+  if(after.inert)failures.push([tag,'Hintergrund bleibt nach dem Prolog gesperrt'])
+  if(!after.pro)failures.push([tag,'Prolog nicht als gesehen gespeichert'])
+  // Zweiter Besuch: kein erneuter Prolog
+  await page.evaluate(()=>{goTab('heute');goTab('held')});await page.waitForTimeout(500)
+  if(await page.locator('#hjpro,#hjpspot').count())failures.push([tag,'Prolog beim zweiten Besuch erneut'])
+  // Escape im Rundgang: Neustart über das Tagebuch, Escape = Überspringen
+  await page.evaluate(()=>hjProlog(2));await page.locator('#hjpspot #hjpn2').waitFor()
+  await page.keyboard.press('Escape');await page.waitForTimeout(100)
+  if(await page.locator('#hjpro,#hjpspot').count())failures.push([tag,'Escape schließt den Rundgang nicht'])
+  if(await page.evaluate(()=>[...document.body.children].some(e=>e.inert)))failures.push([tag,'Hintergrund bleibt nach Escape gesperrt'])
+ }catch(e){failures.push([tag,e.message])}
+ await page.close()
+}
+// Breitenwechsel an 699/700, 780/781 und 959/960 sowie Drehung: Stellung, Ausrichtung, Zugrecht und Fokus bleiben.
+async function breiten(browser){
+ const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
+ seed({state:{lm:{},endg:{}},hero:{trainDays:{[today]:1},xp:100,done:{dorf1:1},pro:true,stgV:1,stg:6}})
+ const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
+ page.setDefaultTimeout(7000);page.on('pageerror',e=>failures.push(['breiten',e.stack||e.message]))
+ await page.clock.setFixedTime(now)
+ await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
+ try{
+  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').click()
+  await page.locator('#free-taktik').click();await page.waitForFunction(()=>TC.state==='try')
+  const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
+  await page.locator('#prepa').focus()
+  const s0=await st()
+  for(const [w,h] of [[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
+   await page.setViewportSize({width:w,height:h});await page.waitForTimeout(120)
+   const s1=await st()
+   for(const k of ['fen','flip','turn','focus'])if(s1[k]!==s0[k])failures.push(['breiten-'+w+'x'+h,k+' geändert: '+s0[k]+' → '+s1[k]])
+   const t1=await st();if(t1.k!==s1.k)failures.push(['breiten-'+w+'x'+h,'Brett springt ohne Größenänderung'])
+  }
+ }catch(e){failures.push(['breiten',e.message])}
+ await page.close()
+}
 ;(async()=>{
  fs.mkdirSync(out,{recursive:true})
  let browser
@@ -294,6 +415,9 @@ async function capture(browser,width,height,theme){
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
+  if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
+  if(!process.env.ONLY){await prologue(browser,390,844,'dark')
+  await breiten(browser)}
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))

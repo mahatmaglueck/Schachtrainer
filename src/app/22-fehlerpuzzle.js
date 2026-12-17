@@ -58,7 +58,7 @@ async function pTap(n){
  },550);
 }
 function pDone(solved){
- P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,noText:1,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
+ P.state=solved?'solved':'failed';P.why=false;try{cofCancel();P.mood=solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt'}catch(e){stErr(e)}
  P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
  log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
  renderPuzzle();claudeComment(P.k);
@@ -102,13 +102,16 @@ function renderPuzzle(){
   if(P.state=='try'){
    ic.textContent='?';ic.style.background='var(--art-info)';lb.textContent=`${me} am Zug`;
    const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
+   {const av=$('zcoav');if(av)av.classList.add('hide')}
    renderCommentP(tx,{kurz:P.msg||(isBook(P.k)?`Finde den Theoriezug (${GV.op.line.name}).`:mate?`Finde das Matt in ${mate}.`:'Finde den besten Zug.'),bad:P.bad,besser:'',warum:`In deiner Partie hast du hier ${sanNum(GV.fens[P.k],[GV.san[P.k]])} gespielt – ${LABEL[kind(P.k)]}.`});
    src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
   }else{
    const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
    lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
+   // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
+   {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
    const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
-   renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
+   renderCommentP(tx,{kurz:cc.kurz,lehr:s?pMateLesson(pEndFen()):'',besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
   }
  }
@@ -123,8 +126,15 @@ function renderPuzzle(){
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
 }
+/* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
+   Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */
+function pMateLesson(fen){try{const g=new Chess(fen);if(!g.in_checkmate()||g.turn()!=='w')return'';const q=g.get('h4'),k=g.get('e1');
+ if(!q||q.type!=='q'||q.color!=='b'||!k||k.type!=='k'||k.color!=='w'||g.get('g3')||g.get('f2'))return'';
+ return stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','The queen gives check on h4. On the diagonal to the king, f2 is free.'])}catch(e){stErr(e);return''}}
+function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}
 function renderCommentP(el,c){
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
+ if(c.lehr){const l=document.createElement('p');l.className='zlehr';l.textContent=c.lehr;el.appendChild(l)}
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
  if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
 }

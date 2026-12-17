@@ -13,7 +13,7 @@ function devObs(){
  if(!TV.data)return{state:'loading'}
  const now=Date.now(),reset=HJ.s.rst||0,games=TV.data.games||[]
  const sample=ST_LEARNING.gameSample(games,now,reset)
- if(sample.length<3)return{state:'few',n:sample.length}
+ if(sample.length<3)return{state:'few',n:sample.length,other:games.length>sample.length}
  const range=tvRange(sample[sample.length-1].played_at*1000,sample[0].played_at*1000)
  let r=null;try{r=ST_LEARNING.tacticFocus(tdEvents().items,now,games,tvPuzzleRating(),reset)}catch(e){stErr(e)}
  if(!r||!r.motif)return{state:'none',range}
@@ -29,7 +29,7 @@ function devPlan(r){let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch
  return'link'}
 function devHTML(){const o=devObs()
  if(o.state==='loading'||o.state==='none')return''
- if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${esc(T('dev.minimum',{n:o.n}))}</p></section>`
+ if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${o.other?esc(stT(['Für einen Hinweis fehlen noch passende Analysen','A hint still needs suitable analyses']))+' · ':''}${esc(T('dev.minimum',{n:o.n}))}</p>${o.other?`<details class="tvFromWhy"><summary>${esc(stT(['Welche Partien zählen?','Which games count?']))}</summary><p>${esc(stT(['Es zählen analysierte Partien der letzten 28 Tage, in denen du eine eigene Farbe hattest und die Analyse Fehlermotive erkannt hat – höchstens die letzten fünf. Neue Partien holst du unter „Meine Partien“.','Analysed games from the last 28 days count if you played one of the colours and the analysis found mistake motifs – at most the last five. Fetch new games under “My games”.']))}</p></details>`:''}</section>`
  if(o.plan==='conflict')return''
  const r=o.r
  return`<section class="tvFrom" aria-labelledby="tvFromH"><div class="tvFromH"><h3 id="tvFromH">${esc(T('dev.fromGames'))}</h3><small>${esc(o.range)}</small></div>

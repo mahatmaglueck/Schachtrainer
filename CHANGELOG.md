@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.60.0 – 2026-12-18
+- Erster Start: Der Rundgang durch die Reiter bleibt auf dem Handy vollständig sichtbar – der Hinweis steht über der unteren Navigation, „Weiter“ und „Überspringen“ sind immer erreichbar. Prolog und Rundgang lassen sich komplett mit der Tastatur bedienen, Escape überspringt sicher.
+- Heute und Tagesplan zeigen dieselbe Restzeit; angefangene Taktik nennt in ihrer Zeile „Noch 2 Min.“.
+- Analyse und Fehler-Puzzle: Auf Tablet und Computer stehen Aufgabe, ganze Stellung und Aktionen im ersten Bildschirm. Ab 960 px stehen Erklärung und Aktionen rechts neben dem Brett.
+- Nach dem Lösen verdeckt auch das Trainerbild die Stellung nicht mehr – es steht neben „Gelöst!“. Beim Narrenmatt-Muster erklärt ein kurzer Satz die freie Diagonale.
+- „Mentor in Kapitel 3“ ist auf dem Trainerbild gut lesbar.
+- Am Brett zwischen 700 und 959 px steht das Zugrecht über der Stellung, die Taktik-Wertung folgt nach den Aktionen. Breitenwechsel und Drehen behalten Stellung, Ausrichtung und Fokus.
+- Eröffnungen beginnen mit der ersten Handlung („Schau dir den ersten Zug an“ bzw. „Du spielst Weiß. Zieh den ersten Zug.“), die Namensgeschichte folgt danach.
+- Auswahlknöpfe (Farbe, Bedenkzeit, Reiter) sind kräftiger beschriftet und markieren die Wahl mit Kontur. Die Hauptnavigation meldet den aktuellen Bereich an Vorlesehilfen.
+- Partie: keine doppelte Gegnerkarte mehr, beim Fortsetzen kein erneuter Begrüßungssatz.
+- Profil: Sind Partien vorhanden, aber noch nicht passend analysiert, steht „Für einen Hinweis fehlen noch passende Analysen“ mit einer Erklärung, welche Partien zählen.
+- Taktik: Vor der ersten gewerteten Aufgabe nur die Wertung, keine leere Statistik „0 von 0“.
+- Heute: Bei klassischer Reiseansicht heißt die Aktion „Zu den Kapiteln“. Kartenwerkzeuge zeigen ihren Namen bei Tastaturfokus.
+- Meine Partien: „Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto.“
+
 ## 1.59.0 – 2026-12-17
 - Tablet und Computer: Das Brett nutzt den Platz besser. Ab 960 px steht es links (bis 640 px groß), rechts stehen Zugrecht, Aufgabe, Trainerhinweis, Aktionen und Wertung, darunter die Einstellungen. Zwischen 700 und 959 px eine Spalte mit einem Brett, das in die Bildschirmhöhe passt. Auf dem Handy bleibt alles wie bisher.
 - Gilt für Partie, Taktik, Eröffnungen und Minispiele. Die Kopfzeile bleibt in allen Ansichten an derselben Stelle.

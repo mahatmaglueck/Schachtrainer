@@ -312,7 +312,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=1b01168e9b',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=42db0213a8',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -677,6 +677,10 @@ $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0')
 function renderAnalysisBoard(options){cgRender($('zboard'),options)}
 /* ---------- Popup ---------- */
 const NMV={k:null,on:false};
+/* Erste Handlung vor Erklärung und Namensgeschichte: nach tatsächlichem Modus und eigener Farbe. */
+function olLead(){const t=mode=='learn'?stT(['Schau dir den ersten Zug an: Tippe auf › (nächster Zug).','Look at the first move: tap › (next move).'])
+  :mode=='drill'?(side=='w'?stT(['Du spielst Weiß. Zieh den ersten Zug.','You play White. Make the first move.']):stT(['Du spielst Schwarz. Weiß zieht zuerst, dann bist du dran.','You play Black. White moves first, then it is your turn.'])):stT(['Spiel los.','Go ahead.'])
+ return`<p class="olead"><b>${esc(t)}</b></p>`}
 function pop(){
  const c=line.ch,i=bookPly()-1;let num='',lb='',sd='',tx='';
  if(mode=='game')return;
@@ -693,7 +697,7 @@ function pop(){
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}
   $('onum').textContent=num;$('olabel').textContent=lb;if(ckh)$('oside').innerHTML=ckh;else $('oside').textContent=sd;$('otext').innerHTML=tx;return}
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
- else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
+ else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=olLead()+`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
  const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
@@ -745,7 +749,7 @@ function setMode(m,keepSide){
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
   game=new Chess();if(view=='spiel'){try{coReset()}catch(e){stErr(e)}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
-   if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say=R.say||'';SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
+   if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say='';/* Fortsetzen: kein erneuter Begrüßungssatz */SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
  draw();
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
@@ -1333,6 +1337,7 @@ function renderTac(){
  if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
+ try{cofCancel()}catch(e){stErr(e)}
  if(!window.__SERVER)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own){TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
  TC.focus=null
  if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
@@ -1427,9 +1432,9 @@ async function tacDone(ok,from){
  tacRecord(ok,from)
  TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
-  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{noText:1,text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
+  TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();cofCancel();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
- if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';coFly(ok?(TC.help||TC.hinted?'stolz':'begeistert'):'besorgt',lastTo(TC.g),{noText:1,text:ok?(TC.help||TC.hinted?L2('Gelöst – mit Hilfe.','Solved – with help.'):L2('Gelöst! Stark.','Solved! Strong.')):L2('Schau dir die Lösung an.','Have a look at the solution.')});if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';cofCancel();if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){
  if(TC.state!=='try'||TC.busy)return
  const want=TC.sol[TC.step]
@@ -1480,7 +1485,8 @@ function tacStep(){const h=TC.vh;
 function tacRate(){const el=$('tacrate'),I=TC.info;
  if(mode!='tactic'||TC.own||!I||!I.me||!I.count){el.classList.add('hide');return}
  const d=TC.done&&TC.delta?` <span class="${TC.delta>0?'up':'dn'}">${TC.delta>0?'+':''}${TC.delta}</span>`:'';
- el.innerHTML=`${esc(T('tac.rate'))} <b>${I.me.rating}</b>${d} · ${esc(T('tac.solved',{n:I.me.ok??0,m:I.me.n??0}))}`;el.classList.remove('hide')}
+ // Vor dem ersten gewerteten Versuch nur die Wertung – keine leere Statistik „0 von 0“.
+ el.innerHTML=`${esc(T('tac.rate'))} <b>${I.me.rating}</b>${d}${(I.me.n??0)>0?' · '+esc(T('tac.solved',{n:I.me.ok??0,m:I.me.n})):''}`;el.classList.remove('hide')}
 document.addEventListener('keydown',e=>{if(mode!='tactic'||!TC.vh||!tacStep()||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
  if(e.key=='ArrowRight'){tacStop();tacView(TC.vi+1);e.preventDefault()}if(e.key=='ArrowLeft'){tacStop();tacView(TC.vi-1);e.preventDefault()}});
 function tacB(){
@@ -2724,7 +2730,7 @@ function pvApply(){
 function pvBack(){PV.on=false;pvApply();window.scrollTo(0,0);$('tvgames')?.focus({preventScroll:true})}
 function pvRender(){
  if(typeof srvPvRender==='function'){srvPvRender();return}
- $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Partien speichern und von Lichess oder Chess.com holen geht mit deinem Server. Eine PGN kannst du trotzdem öffnen.','Saving games and fetching them from Lichess or Chess.com needs your server. You can still open a PGN.']))}</p>`
+ $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.','Without your server you can open a PGN file without an account.']))}</p>`
  $('pvgo').classList.add('hide');$('pvacct').classList.add('hide')
 }
 /* Profilzeile: immer sichtbar, direkt unter dem Profilkopf */
@@ -3290,7 +3296,7 @@ async function pTap(n){
  },550);
 }
 function pDone(solved){
- P.state=solved?'solved':'failed';P.why=false;try{const last=(P.pv[Math.max(0,P.step-1)]||'').slice(2,4);if(last)setTimeout(()=>coFly(solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt',last,{board:$('zboard'),flip:Z.flip,noText:1,text:solved?(P.tries||P.usedHelp?L2('Gelöst – mit Anlauf.','Solved – eventually.'):L2('Auf Anhieb! Stark.','First try! Strong.')):L2('So wär’s gegangen.','This is how it works.')}),80)}catch(e){stErr(e)}
+ P.state=solved?'solved':'failed';P.why=false;try{cofCancel();P.mood=solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt'}catch(e){stErr(e)}
  P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
  log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
  renderPuzzle();claudeComment(P.k);
@@ -3334,13 +3340,16 @@ function renderPuzzle(){
   if(P.state=='try'){
    ic.textContent='?';ic.style.background='var(--art-info)';lb.textContent=`${me} am Zug`;
    const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
+   {const av=$('zcoav');if(av)av.classList.add('hide')}
    renderCommentP(tx,{kurz:P.msg||(isBook(P.k)?`Finde den Theoriezug (${GV.op.line.name}).`:mate?`Finde das Matt in ${mate}.`:'Finde den besten Zug.'),bad:P.bad,besser:'',warum:`In deiner Partie hast du hier ${sanNum(GV.fens[P.k],[GV.san[P.k]])} gespielt – ${LABEL[kind(P.k)]}.`});
    src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
   }else{
    const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
    lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
+   // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
+   {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
    const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
-   renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
+   renderCommentP(tx,{kurz:cc.kurz,lehr:s?pMateLesson(pEndFen()):'',besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
   }
  }
@@ -3355,8 +3364,15 @@ function renderPuzzle(){
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
 }
+/* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
+   Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */
+function pMateLesson(fen){try{const g=new Chess(fen);if(!g.in_checkmate()||g.turn()!=='w')return'';const q=g.get('h4'),k=g.get('e1');
+ if(!q||q.type!=='q'||q.color!=='b'||!k||k.type!=='k'||k.color!=='w'||g.get('g3')||g.get('f2'))return'';
+ return stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','The queen gives check on h4. On the diagonal to the king, f2 is free.'])}catch(e){stErr(e);return''}}
+function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}
 function renderCommentP(el,c){
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
+ if(c.lehr){const l=document.createElement('p');l.className='zlehr';l.textContent=c.lehr;el.appendChild(l)}
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
  if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
 }
@@ -3885,7 +3901,7 @@ function pvStatus(){
 function srvPvRender(){
  const N=L.names||{},rows=[['lichess','Lichess'],['chesscom','Chess.com']].filter(([k])=>N[k]),x=impGet()
  const failed=IMP_SRC.filter(k=>N[k]&&x[k]&&x[k].name===N[k]&&x[k].err)
- $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Trag deinen Namen bei Lichess oder Chess.com ein. Du kannst auch ohne Konto eine PGN importieren.','Enter your Lichess or Chess.com name. You can also import a PGN without an account.']))}</p>`
+ $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto.','Connect your game account or open a PGN file without an account.']))}</p>`
  $('pvauto').textContent=rows.length&&impAutoOn()?stT(['Automatischer Abruf aktiv','Automatic fetch on']):''
  const go=$('pvgo');go.classList.remove('hide');$('pvacct').classList.toggle('hide',!rows.length)
  go.disabled=!!L.importing
@@ -4202,23 +4218,35 @@ function hjProScenes(){const n=esc(hjName());return[
  {spot:'#zmenub',t:hjProT('Deine Werkzeuge','Your tools'),p:[esc(T('header.tools'))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
-function hjProClose(done){try{const e=$('hjpro');if(e)e.remove();const sp=$('hjpspot');if(sp)sp.remove()}catch(e){}if(done&&!HJ.s.pro){HJ.s.pro=Date.now();if(done=='fin')HJ.s.xp=(HJ.s.xp||0)+25;hjSave()}}
+/* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
+   Hintergrund inert, Escape = Überspringen. Pro Schritt genau eine aktive Sperre. */
+function hjProTrap(el,first,onEsc){hjProFree();
+ const others=[...document.body.children].filter(x=>x!==el&&!x.inert);others.forEach(x=>x.inert=true);
+ const key=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();onEsc();return}
+  if(e.key!='Tab')return;const f=[...el.querySelectorAll('button:not([disabled]),[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>x.getClientRects().length);if(!f.length)return;
+  const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!el.contains(document.activeElement)){e.preventDefault();a.focus()}};
+ document.addEventListener('keydown',key,true);HJP.free=()=>{document.removeEventListener('keydown',key,true);others.forEach(x=>x.inert=false)};
+ try{(first||el).focus({preventScroll:false})}catch(e){stErr(e)}}
+function hjProFree(){if(HJP.free){const f=HJP.free;HJP.free=null;f()}if(HJP.off){const f=HJP.off;HJP.off=null;f()}}
+function hjProClose(done){hjProFree();try{const e=$('hjpro');if(e)e.remove();const sp=$('hjpspot');if(sp)sp.remove()}catch(e){}
+ setTimeout(()=>{if($('hjpro')||$('hjpspot'))return;const h=document.querySelector('#hview h1,#hview h2,#hview h3');if(h&&view=='held'){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){stErr(e)}}},0);if(done&&!HJ.s.pro){HJ.s.pro=Date.now();if(done=='fin')HJ.s.xp=(HJ.s.xp||0)+25;hjSave()}}
 function hjProlog(i){HJP.i=i||0;hjProClose();hjProShow()}
 function hjProShow(){
  const S=hjProScenes(),sc=S[HJP.i];if(!sc){hjProClose('fin');return}
  const sp=$('hjpspot');if(sp)sp.remove();let ov=$('hjpro');
- if(!ov){ov=document.createElement('div');ov.id='hjpro';ov.className='hjpro';document.body.appendChild(ov)}
+ if(!ov){ov=document.createElement('div');ov.id='hjpro';ov.className='hjpro';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','hjpro-t');document.body.appendChild(ov)}
  if(sc.spot){ov.classList.add('hide');hjProSpot(sc);return}
  ov.classList.remove('hide');
  const dots=S.map((_,k)=>`<i class="${k==HJP.i?'on':k<HJP.i?'ok':''}"></i>`).join('');
  let h=`<div class="hjpcard"><button class="hjpskip" id="hjpskip">${hjProT('Überspringen','Skip')} ${icon('x')}</button>`;
  if(sc.img)h+=`<div class="hjpimg" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${sc.img}.jpg)"></div>`;
- h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')} · ${HJP.i+1}/${S.length}</small><h2>${esc(sc.t)}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}`;
+ h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')} · ${HJP.i+1}/${S.length}</small><h2 id="hjpro-t" tabindex="-1">${esc(sc.t)}</h2>${(sc.p||[]).map(x=>`<p>${x}</p>`).join('')}`;
  if(sc.board)h+=`<div class="hjpbw"><div class="hjpboard board" id="hjpboard"></div></div><div class="cobub mini hjpsay hide" id="hjpsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>Gustav</b><p id="hjpsayt"></p></div></div>`;
  if(sc.acc)h+=`<div class="hjpacc"><label>Lichess<input id="hjpli" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label></div>`;
  h+=`<div class="hjpbtns">${sc.later?`<button class="btn" id="hjplater">${esc(sc.later)}</button>`:''}${sc.btn?`<button class="btn pri" id="hjpnext"${sc.board?' disabled':''}>${esc(sc.btn)}</button>`:''}</div><div class="hjpdots">${dots}</div></div></div>`;
  ov.innerHTML=h;
  $('hjpskip').onclick=()=>{hjProClose(true);hjRender()};
+ {const nx0=$('hjpnext');hjProTrap(ov,nx0&&!nx0.disabled?nx0:$('hjpro-t'),()=>$('hjpskip').click())}
  const nx=$('hjpnext');if(nx)nx.onclick=()=>{if(sc.acc)hjProAcc();if(sc.fin){hjProClose('fin');HJ.open=HCH[0].id;HJ.read=null;hjRender();window.scrollTo({top:0});return}HJP.i++;hjProShow()};
  const lt=$('hjplater');if(lt)lt.onclick=()=>{HJP.i++;hjProShow()};
  if(sc.board)hjProBoard();
@@ -4241,19 +4269,32 @@ function hjProBoard(){
 }
 function hjProSpot(sc){
  const steps=sc.tour||[[null,sc.p[0]]];let k=0;
+ // Hinweis dort, wo Platz ist: unter dem Ziel, bei Platzmangel oder unterer Navigation darüber; Position begrenzt,
+ // Text bei Bedarf intern scrollbar, „Weiter“ und „Überspringen“ stets sichtbar. Neu bei Größenänderung und Schrittwechsel.
+ const place=()=>{const d=$('hjpspot');if(!d||!d.__tg)return;const tg=d.__tg,tip=d.querySelector('.hjptip'),hole=d.querySelector('.hjphole');
+  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,top0=vv?vv.offsetTop:0,m=8,gap=14,pad=6,r=tg.getBoundingClientRect();
+  hole.style.setProperty('--ui-left',(r.left-pad)+'px');hole.style.setProperty('--ui-top',(r.top-pad)+'px');hole.style.setProperty('--ui-width',(r.width+2*pad)+'px');hole.style.setProperty('--ui-height',(r.height+2*pad)+'px');
+  tip.style.removeProperty('--hjp-max');const below=top0+vh-m-(r.bottom+gap),above=r.top-gap-(top0+m);
+  let h=tip.offsetHeight;const up=h>below&&above>below||r.top>top0+vh/2;const room=Math.max(120,up?above:below);
+  if(h>room){tip.style.setProperty('--hjp-max',room+'px');h=tip.offsetHeight}
+  let y=up?r.top-gap-h:r.bottom+gap;y=Math.max(top0+m,Math.min(y,top0+vh-m-h));tip.style.setProperty('--ui-top',y+'px');tip.classList.toggle('up',up)};
  const show=()=>{const old=$('hjpspot');if(old)old.remove();const [tab,txt]=steps[k];
   let tg=document.querySelector(sc.spot);if(tab){const b=document.querySelector(`#sw [data-v="${tab}"]`);if(b)tg=b}
-  if(!tg||!tg.offsetParent){HJP.i++;hjProShow();return}
-  tg.scrollIntoView({block:'nearest'});const r=tg.getBoundingClientRect(),pad=6;
-  const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';
+  if(!tg||!tg.offsetParent){hjProFree();HJP.i++;hjProShow();return}
+  tg.scrollIntoView({block:'nearest'});
+  const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hjpspot-t');d.__tg=tg;
   const last=k==steps.length-1,S=hjProScenes();
-  d.innerHTML=`<div class="hjphole" data-ui="left top width height" style="--ui-left:${r.left-pad}px;--ui-top:${r.top-pad}px;--ui-width:${r.width+2*pad}px;--ui-height:${r.height+2*pad}px"></div>
-   <div class="hjptip" data-ui="top" style="--ui-top:${r.bottom+14}px"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small>${esc(sc.t)}</small><p>${txt}</p>
+  d.innerHTML=`<div class="hjphole" data-ui="left top width height"></div>
+   <div class="hjptip" data-ui="top"><div class="hjptb"><span class="hjptav"${hjAv('gustav')}></span><div class="hjpttx"><small id="hjpspot-t">${esc(sc.t)} · ${k+1}/${steps.length}</small><div class="hjptxt" aria-live="polite"><p>${txt}</p></div>
    <div class="hjptbt"><button class="btn" id="hjpsk2">${hjProT('Überspringen','Skip')}</button><button class="btn pri" id="hjpn2">${last?hjProT('Weiter ›','Next ›'):hjProT('Und weiter ›','Go on ›')}</button></div>
    <div class="hjpdots">${S.map((_,q)=>`<i class="${q==HJP.i?'on':q<HJP.i?'ok':''}"></i>`).join('')}</div></div></div></div>`;
-  document.body.appendChild(d);
+  document.body.appendChild(d);place();
+  // Hervorgehobenen Reiter sichtbar lassen (nicht inert), aber nicht bedienbar machen: Klicks gehen an die Überlagerung.
   $('hjpsk2').onclick=()=>{hjProClose(true);hjRender()};
-  $('hjpn2').onclick=()=>{if(++k<steps.length)show();else{d.remove();HJP.i++;hjProShow()}}};
+  $('hjpn2').onclick=()=>{if(++k<steps.length)show();else{hjProFree();d.remove();HJP.i++;hjProShow()}};
+  hjProTrap(d,$('hjpn2'),()=>$('hjpsk2').click());
+  const re=()=>requestAnimationFrame(place);window.addEventListener('resize',re);try{window.visualViewport&&visualViewport.addEventListener('resize',re)}catch(e){stErr(e)}
+  const prev=HJP.free;HJP.free=()=>{window.removeEventListener('resize',re);try{window.visualViewport&&visualViewport.removeEventListener('resize',re)}catch(e){stErr(e)}if(prev)prev()}};
  show();
 }
 
@@ -5302,7 +5343,7 @@ function devObs(){
  if(!TV.data)return{state:'loading'}
  const now=Date.now(),reset=HJ.s.rst||0,games=TV.data.games||[]
  const sample=ST_LEARNING.gameSample(games,now,reset)
- if(sample.length<3)return{state:'few',n:sample.length}
+ if(sample.length<3)return{state:'few',n:sample.length,other:games.length>sample.length}
  const range=tvRange(sample[sample.length-1].played_at*1000,sample[0].played_at*1000)
  let r=null;try{r=ST_LEARNING.tacticFocus(tdEvents().items,now,games,tvPuzzleRating(),reset)}catch(e){stErr(e)}
  if(!r||!r.motif)return{state:'none',range}
@@ -5318,7 +5359,7 @@ function devPlan(r){let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch
  return'link'}
 function devHTML(){const o=devObs()
  if(o.state==='loading'||o.state==='none')return''
- if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${esc(T('dev.minimum',{n:o.n}))}</p></section>`
+ if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${o.other?esc(stT(['Für einen Hinweis fehlen noch passende Analysen','A hint still needs suitable analyses']))+' · ':''}${esc(T('dev.minimum',{n:o.n}))}</p>${o.other?`<details class="tvFromWhy"><summary>${esc(stT(['Welche Partien zählen?','Which games count?']))}</summary><p>${esc(stT(['Es zählen analysierte Partien der letzten 28 Tage, in denen du eine eigene Farbe hattest und die Analyse Fehlermotive erkannt hat – höchstens die letzten fünf. Neue Partien holst du unter „Meine Partien“.','Analysed games from the last 28 days count if you played one of the colours and the analysis found mistake motifs – at most the last five. Fetch new games under “My games”.']))}</p></details>`:''}</section>`
  if(o.plan==='conflict')return''
  const r=o.r
  return`<section class="tvFrom" aria-labelledby="tvFromH"><div class="tvFromH"><h3 id="tvFromH">${esc(T('dev.fromGames'))}</h3><small>${esc(o.range)}</small></div>
@@ -5710,11 +5751,12 @@ function tdCue(id,item){
  return tdFocus(item)
 }
 function tdRows(items,offset=0,current=null){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
+ return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(t.target>0&&t.solved>0&&t.solved<t.target?stT(['Noch {m} Min.','{m} min left']).replace('{m}',Math.ceil(tdTaskLeft(t)-1e-9)):stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
 /* Restdauer der offenen Aufgaben: angefangene Taktik anteilig, unbekannte Dauer → keine Schätzung. */
-function tdMinsLeft(open){if(!open.length)return null;let s=0;
- for(const t of open){if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')s+=t.min*Math.max(0,1-Math.min(t.solved,t.target)/t.target);else s+=t.min}
+function tdTaskLeft(t){if(!t||t.done)return 0;if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')return t.min*Math.max(0,1-Math.max(0,Math.min(t.solved,t.target))/t.target);return t.min}
+function tdMinsLeft(open){if(!open||!open.length)return null;let s=0;
+ for(const t of open){const x=tdTaskLeft(t);if(x==null)return null;s+=x}
  return Math.ceil(s-1e-9)||null}
 /* Planübersicht öffnen und den Start fokussieren – kein automatischer Übungsstart. Auch vom Profil aus genutzt. */
 function tdGoPlan(){
@@ -5730,7 +5772,7 @@ function tdRender(){
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const focus=tdFocus(first)
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus].filter(Boolean).join(' ')
- const mins=open.reduce((x,t)=>x+(t.min||0),0);
+ const mins=tdMinsLeft(open);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
@@ -5747,12 +5789,12 @@ function tdRender(){
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&tdMinsLeft(open)?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:tdMinsLeft(open)}))}</span>`:''}</div>
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
 <small>${esc(stT(['Deine Reise','Your journey']))}${a?' · '+esc(HJT('chapter'))+' '+chI:''}</small>
-<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
+<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('home.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
 `;
  stgApply()
@@ -6792,7 +6834,7 @@ function rvDue(){const R=rvState(),now=Date.now();
 {const b0=hjBoost;hjBoost=function(id){const b=b0.apply(this,arguments);try{if(RV.active==id){const r=rvState()[id];return b+200*((r?r.lv:0)+1)}}catch(e){stErr(e)}return b}}
 function rvChallenge(id){const c=allOpp().find(x=>x.id==id);if(!c)return;RV.active=id;RV.t=Date.now();newBotGame(curChar().id==id?curChar():Object.assign({},c))}
 {const s0=setMode;setMode=function(m){const r=s0.apply(this,arguments);try{if(RV.active&&(m!='play'||view!='spiel'||Date.now()-RV.t>120000||!game||curChar().id!=RV.active)){if(m=='play'&&view=='spiel'&&curChar().id!=RV.active)RV.active=null}
-  else if(RV.active&&m=='play'){SP.say=stT(RV_SAY[RV.active]);draw()}}catch(e){stErr(e)}return r}}
+  else if(RV.active&&m=='play'&&!(typeof SPV!='undefined'&&SPV.res)){SP.say=stT(RV_SAY[RV.active]);draw()}}catch(e){stErr(e)}return r}}
 {const ce=coEnd;coEnd=function(){const r=ce.apply(this,arguments);try{rvAfter()}catch(e){stErr(e)}return r}}
 function rvAfter(){
  const id=RV.active;if(!id||view!='spiel'||!game)return;const c=curChar();if(c.id!=id)return;const res=hjEloRes();if(!res)return;RV.active=null;
@@ -6880,7 +6922,8 @@ function spCard(){
   `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
 function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return`<div class="ocur sm">${spAv(c)}<div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline">${esc(spPlace(c)||c.sub||'')}</div></div></div>`+(res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:'')}
+ // Name und Stärke stehen bereits in der Gegnerzeile über dem Brett und in der Sprechblase: hier nur die eigene Funktion (bisherige Ergebnisse).
+ return res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:''}
 
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists(){const all=gegnerList();
@@ -6938,7 +6981,7 @@ function spStart(c,col,tc,rv){
 function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
- SPV.y=window.scrollY||0;setMode('play',true);window.scrollTo(0,0)}
+ SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
@@ -7213,7 +7256,7 @@ function setView0(v){
  view=v;ls.set('ot-view',v==='mini'?'held':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
- $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
+ $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['taktik','endspiel','mini'].includes(v));
  $('autobox').classList.add('hide');$('manbox').classList.toggle('hide',v!='man');
@@ -7266,10 +7309,14 @@ const BL={ids:['ocard','preprow','colrow','drillrow','corow','playrow','promo','
 function blActive(){const g=$('grid');return!!g&&!g.classList.contains('hide')&&!document.body.classList.contains('spsel')&&!!document.querySelector('.bwrap .bbox')}
 function blWide(){return window.matchMedia&&matchMedia('(min-width:700px)').matches}
 function blTwoFits(){const m=document.querySelector('main');if(!m)return false;const cs=getComputedStyle(m),w=Math.min(1088,window.innerWidth-48);return window.matchMedia('(min-width:960px)').matches&&w-24-344>=384}
-function blPlace(two){const nav=$('nav');if(!nav)return;const bw=nav.parentElement;let side=$('bside');
+function blPlace(two,on){const nav=$('nav');if(!nav)return;const bw=nav.parentElement,act=document.activeElement;let side=$('bside');
  if(two){if(!side){side=document.createElement('div');side.id='bside';side.className='bside'}if(side.parentElement!==$('grid'))$('grid').insertBefore(side,$('info'));
-  BL.ids.forEach(id=>{const e=$(id);if(e&&e.parentElement!==side)side.appendChild(e)});return}
- let ref=nav;BL.ids.forEach(id=>{const e=$(id);if(!e)return;if(e.parentElement!==bw||e.previousElementSibling!==ref)ref.after(e);ref=e});if(side)side.remove()}
+  BL.ids.forEach(id=>{const e=$(id);if(e&&e.parentElement!==side)side.appendChild(e)})}
+ else{let ref=nav;BL.ids.forEach(id=>{const e=$(id);if(!e)return;if(e.parentElement!==bw||e.previousElementSibling!==ref)ref.after(e);ref=e})}
+ // Wertung nach den Aktionen (ab 700 px); auf dem Handy bleibt sie wie bisher in der Karte. Vor dem Entfernen von #bside umhängen.
+ const tr=$('tacrate'),pr=$('preprow'),oc=$('ocard');if(tr&&pr&&oc){if(on){if(tr.previousElementSibling!==pr)pr.after(tr)}else if(tr.parentElement!==oc)oc.appendChild(tr)}
+ if(!two&&side)side.remove()
+ if(act&&act!==document.body&&document.activeElement!==act&&act.isConnected)try{act.focus({preventScroll:true})}catch(e){stErr(e)}}
 function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box)return;
  const m=document.querySelector('main'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
  const inner=Math.min(1088,window.innerWidth-48);
@@ -7277,22 +7324,41 @@ function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box
  const Y=box.getBoundingClientRect().top+window.scrollY;
  // U: notwendige Elemente unter dem Brett im linken Stapel (zwei Spalten: nur Zugnavigation)
  let U=0;for(let e=box.nextElementSibling;e;e=e.nextElementSibling){if(!e.getClientRects().length)continue;const cs=getComputedStyle(e);U+=e.offsetHeight+parseFloat(cs.marginTop||0)+parseFloat(cs.marginBottom||0)+8}
+ if(!two){const zh=document.querySelector('#ocard>.zhead');if(zh&&zh.getClientRects().length)U=Math.max(0,U-zh.offsetHeight)}
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);
  if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--bk',k+'px')}
-function blLayout(){BL.raf=0;
+function blLayout(){BL.raf=0;try{bzLayout()}catch(e){stErr(e,'Analyse-Layout')}
  const on=blActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
  document.body.classList.toggle('brett1',mode==='1');document.body.classList.toggle('brett2',mode==='2');
- if(mode!==BL.mode){blPlace(mode==='2');BL.mode=mode}
+ if(mode!==BL.mode){blPlace(mode==='2',!!mode);BL.mode=mode}
  if(!on){document.body.style.removeProperty('--bk');return}
  blMeasure(two);
  try{const b=$('board');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}
  try{syncTopAction()}catch(e){stErr(e)}}
+/* Analysebrett #zboard (Partieanalyse, Fehler-Puzzle) ab 700 px: 700–959 eine Spalte mit Aufgabe über dem Brett,
+   ab 960 Erklärung (.zcard) und Aktionen (.zfoot) rechts neben dem Brett, die Detailstatistik (#gmain) darunter.
+   Nur CSS-Raster (body.zen1/zen2), keine verschobenen Knoten: #zen-Selektoren bleiben gültig. */
+const BZ={mode:''};
+function bzActive(){const z=$('zen');return!!z&&!z.classList.contains('hide')&&z.classList.contains('inline')&&!!z.getClientRects().length}
+function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
+ document.body.classList.toggle('zen1',mode==='1');document.body.classList.toggle('zen2',mode==='2');
+ BZ.mode=mode
+ if(!on){document.body.style.removeProperty('--zk');return}
+ const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=Math.min(1088,window.innerWidth-48);
+ const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
+ // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
+ let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
+ let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);if(k<384)k=Math.min(384,8*Math.floor(W/8));
+ document.body.style.setProperty('--zk',k+'px');try{const b=$('zboard');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}}
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}
 window.addEventListener('resize',blQueue);
 try{window.visualViewport&&window.visualViewport.addEventListener('resize',blQueue)}catch(e){stErr(e)}
 {const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);blQueue();return r}}
 {const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);blQueue();return r}}
 {const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);blQueue();return r}}
+try{new MutationObserver(blQueue).observe($('zen'),{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
+// Neue Aufgabe oder Lösung ändert die Höhe der Karte über dem Brett: in einer Spalte neu messen (kein Uhrtick, kein Zug ohne Textwechsel).
+try{let h0=0;new ResizeObserver(()=>{const c=document.querySelector('#zen .zcard');if(!c||!document.body.classList.contains('zen1'))return;const h=c.offsetHeight;if(Math.abs(h-h0)>4){h0=h;blQueue()}}).observe(document.querySelector('#zen .zcard'))}catch(e){stErr(e)}
 blQueue();
 

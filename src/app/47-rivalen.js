@@ -19,7 +19,7 @@ function rvDue(){const R=rvState(),now=Date.now();
 {const b0=hjBoost;hjBoost=function(id){const b=b0.apply(this,arguments);try{if(RV.active==id){const r=rvState()[id];return b+200*((r?r.lv:0)+1)}}catch(e){stErr(e)}return b}}
 function rvChallenge(id){const c=allOpp().find(x=>x.id==id);if(!c)return;RV.active=id;RV.t=Date.now();newBotGame(curChar().id==id?curChar():Object.assign({},c))}
 {const s0=setMode;setMode=function(m){const r=s0.apply(this,arguments);try{if(RV.active&&(m!='play'||view!='spiel'||Date.now()-RV.t>120000||!game||curChar().id!=RV.active)){if(m=='play'&&view=='spiel'&&curChar().id!=RV.active)RV.active=null}
-  else if(RV.active&&m=='play'){SP.say=stT(RV_SAY[RV.active]);draw()}}catch(e){stErr(e)}return r}}
+  else if(RV.active&&m=='play'&&!(typeof SPV!='undefined'&&SPV.res)){SP.say=stT(RV_SAY[RV.active]);draw()}}catch(e){stErr(e)}return r}}
 {const ce=coEnd;coEnd=function(){const r=ce.apply(this,arguments);try{rvAfter()}catch(e){stErr(e)}return r}}
 function rvAfter(){
  const id=RV.active;if(!id||view!='spiel'||!game)return;const c=curChar();if(c.id!=id)return;const res=hjEloRes();if(!res)return;RV.active=null;
