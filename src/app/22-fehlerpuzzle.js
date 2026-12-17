@@ -1,6 +1,6 @@
 /* ================= Fehler-Puzzle (gleicher Fokus-Rahmen wie die Analyse) ================= */
 const P={list:[],n:0,res:{},k:null,fen:null,pv:[],step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:null,anim:null,why:false};
-function puzzleList(){return GV.cls.map((c,k)=>k).filter(k=>myMove(k)&&GV.cls[k]&&(isBook(k)||(!GV.cls[k].unsure&&['mmate','blun','mist'].includes(kind(k))&&GV.an[k]&&GV.an[k].best)))}
+function puzzleList(){return GV.cls.map((c,k)=>k).filter(k=>myMove(k)&&GV.cls[k]&&(isBook(k)||(!GV.cls[k].unsure&&['mmate','blun','mist'].includes(kind(k))&&GV.an[k]?.best&&GV.an[k].pv?.[0]===GV.an[k].best)))}
 function loadPRes(){try{P.res=JSON.parse(ls.get('ot-pz-'+GV.id,'{}'))||{}}catch(e){P.res={}}}
 function savePRes(){ls.set('ot-pz-'+GV.id,JSON.stringify(P.res));if(window.__SERVER)srvSave({puzzles:P.res,summary:srvSummary()})}
 function openPuzzle(onlyFailed){
@@ -10,7 +10,10 @@ function openPuzzle(onlyFailed){
  zSetMode('puzzle');Z.open=true;Z.flip=GV.my=='b';
  P.list=L;startP(0);log('Puzzle',`${L.length} Puzzles gestartet${onlyFailed?' (nur nicht gelöste)':''}`);
 }
+// Jede geöffnete Aufgabe erhält eine eigene Kennung für verspätete Antworten.
+function pCurrent(turn){return P.turn===turn&&Z.open&&Z.mode==='puzzle'&&P.state==='try'}
 function startP(n){
+ P.turn={}
  const k=P.list[n];Object.assign(P,{hinted:false,n,k,fen:GV.fens[k],pv:isBook(k)?GV.op.line.uci.slice(k):GV.an[k].pv.slice(),step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:k>0?GV.uci[k-1]:null,anim:null,why:false});
  renderPuzzle();
 }
@@ -30,7 +33,11 @@ async function pTap(n){
  if(!ok&&P.step==0&&u==GV.uci[P.k]){P.tries++;P.msg='Das war dein Zug aus der Partie – such einen besseren.';P.bad=true;renderPuzzle();return}
  if(!ok){
   P.busy=true;P.msg='Prüfe deinen Zug …';P.bad=false;renderPuzzle();
-  const e=await evalPos(g.fen(),500);P.busy=false;
+  const turn=P.turn
+  let e
+  try{e=await evalPos(g.fen(),500)}catch(err){stErr(err)}
+  if(!pCurrent(turn))return
+  P.busy=false;
   if(!e||e.src=='keine'||(e.depth<8&&e.src!='Regel')){P.msg='Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.';P.bad=true;log('Puzzle','Prüfung unsicher → nicht gewertet');renderPuzzle();return}
   const me=pMe(),ref=P.step==0?GV.an[P.k]:null;
   if(pMate())ok=isMateFor(e,me)||e.mate===0;
@@ -42,8 +49,10 @@ async function pTap(n){
  if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();
+ const turn=P.turn
  setTimeout(async()=>{
-  let rep=P.pv[P.step];if(!rep){const e=await evalPos(P.fen,400);rep=e.best;P.pv=P.pv.concat(e.pv||[])}
+  if(!pCurrent(turn))return
+  let rep=P.pv[P.step];if(!rep){const e=await evalPos(P.fen,400);if(!pCurrent(turn))return;rep=e.best;P.pv=P.pv.concat(e.pv||[])}
   if(rep){pApply(rep);P.step++}
   P.busy=false;P.msg='Und jetzt?';renderPuzzle();
  },550);
@@ -63,7 +72,8 @@ function pSolution(){
  if(P.state!='try'||P.busy)return;
  P.busy=true;P.hint=null;P.sel=null;
  const steps=pMate()?P.pv.slice(P.step):[P.pv[P.step]];let i=0;
- const tick=()=>{if(i>=steps.length||!Z.open||Z.mode!='puzzle'){P.busy=false;pDone(false);return}if(!pApply(steps[i])){P.busy=false;pDone(false);return}P.step++;i++;renderPuzzle();setTimeout(tick,650)};
+ const turn=P.turn
+ const tick=()=>{if(!pCurrent(turn))return;if(i>=steps.length){P.busy=false;pDone(false);return}if(!pApply(steps[i])){P.busy=false;pDone(false);return}P.step++;i++;renderPuzzle();setTimeout(tick,650)};
  tick();
 }
 function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}

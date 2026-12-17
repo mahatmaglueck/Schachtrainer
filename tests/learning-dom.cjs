@@ -303,6 +303,42 @@ async function checkPlaySide(w){
  assert.ok(!q('#so-friends').textContent.includes(run("T('mt.none')")))
  run("MT.list=null;MT.err=false;setView('coach')")
 }
+async function checkTacticTeachers(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const before=run('TC.g.fen()'),enabled=run('CO.on')
+ const hint=()=>q('#prepa').click()
+ const expected={gustav:/e-Linie/,erna:/e7/,theo:/kein Schach/,fridolin:/2 Zugmöglichkeiten/,irina:/29 legale Antworten/}
+ for(const [id,re] of Object.entries(expected)){
+  run(`CO.on=true;trainingCoach=COACHES.find(c=>c.id==='${id}');TC.hintStage=0;TC.hinted=false;hintSq=null;TC.msg=tacPrompt();draw()`)
+  assert.equal(q('#otext p').textContent,run("T('lesson.'+coach().id)"))
+  hint()
+  assert.match(q('#otext p').textContent,re)
+  assert.equal(run("TC.hinted"),true)
+  if(id!=='erna'){
+   assert.equal(run("hintSq"),null)
+   assert.equal(q('#prepa').textContent,'Figur zeigen')
+   hint()
+  }
+  assert.equal(run('hintSq'),'e7')
+  assert.equal(q('#prepa').textContent,'Lösung')
+  assert.equal(run('TC.g.fen()'),before)
+ }
+ run("trainingCoach=null;CO.on=false;TC.hintStage=0;hintSq=null;draw()")
+ hint()
+ assert.equal(run('hintSq'),'e7')
+ assert.equal(q('#otext .cobub'),null)
+ run("CO.on=true;trainingCoach=COACHES.find(c=>c.id==='theo');TC.sol.push('g1f3','b8c6');tacTap('e7');tacTap('e5');tacA()")
+ assert.ok(q('#prepa').disabled)
+ assert.equal(run('TC.state'),'try')
+ await new Promise(resolve=>setTimeout(resolve,560))
+ assert.equal(run('TC.hintStage'),0)
+ assert.equal(run('TC.hinted'),true)
+ assert.equal(run('hintSq'),null)
+ hint()
+ assert.equal(run('TC.hintStage'),1)
+ assert.equal(run("TC.state"),'try')
+ run(`trainingCoach=null;CO.on=${enabled}`)
+}
 async function checkCoachRoles(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run('CO.id')
@@ -384,6 +420,73 @@ async function checkPlaySelection(w){
  run(`rvChallenge(${JSON.stringify(id)})`);q('#spsetup [data-sp=go]').click()
  assert.equal(run('RV.active'),id)
  run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
+}
+async function checkReview(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ run('('+require('./review-fixture.cjs').toString()+')()')
+ assert.equal(run('srvSummary().mot.mate'),1)
+ assert.equal(run('srvSummary().ex[0].best'),'d8h4')
+ assert.equal(run(`ST_LEARNING.tacticFocus([],Date.now(),[1,2,3].map(id=>({
+  id,my_color:GV.my,played_at:Math.floor(Date.now()/1000)-id,summary:srvSummary()
+ }))).theme`),'mateIn1')
+ assert.equal(run("GV.cls[3].unsure=true;srvSummary().mot?.mate||0"),0)
+ assert.equal(run("GV.cls[3].unsure=false;GV.myKnown=false;srvSummary().mot"),undefined)
+ run("GV.myKnown=true")
+ assert.equal(run("Z.mode"),'analysis')
+ assert.match(q('#ztext').textContent,/2.*Matt/)
+ assert.doesNotMatch(q('#ztext').textContent,/h4/)
+ assert.equal(q('#zen .zbtns .pri').id,'zshow')
+ q('#zshow').click()
+ assert.equal(run('P.k'),3)
+ assert.equal(run('P.fen===GV.fens[3]'),true)
+ assert.equal(q('#zeval').style.visibility,'hidden')
+ await run("pTap('d8')")
+ await run("pTap('h4')")
+ assert.equal(run('P.state'),'solved')
+ assert.equal(run('P.res[3]'),'ok')
+ q('#zgo').click();q('#zgo').click()
+ assert.match(q('#ztext').textContent,/Anhieb/)
+ run("Z.solve=false;ls.set('ot-zsolve','0')")
+ q('#zgo').click()
+ assert.equal(run('Z.k'),3)
+ assert.match(q('#znum').textContent,/Moment 1 von 1/)
+ q('#zshow').click()
+ assert.equal(run('Z.st'),'try')
+ assert.equal(run("ls.get('ot-zsolve')"),'0')
+ assert.equal(q('#zeval').style.visibility,'hidden')
+ q('#zgo').click()
+ assert.equal(run('Z.summary'),true)
+ assert.equal(q('#zlabel').textContent,'Deine Partie im Überblick')
+ run("GV.cls[3].unsure=true;openZen(true)")
+ assert.equal(run('puzzleList().length'),0)
+ assert.ok(q('#zshow.hide'))
+ assert.equal(q('#zen .zbtns .pri').id,'zgo')
+ run("GV.cls[3].unsure=false;GV.an[3].pv=[];openZen(true)")
+ assert.equal(run('puzzleList().length'),0)
+ run("GV.cls[3].k='good';openZen(true)")
+ q('#zgo').click()
+ assert.equal(run('Z.i'),1)
+ // Eine verspätete Zugbewertung darf nach dem Verlassen keine Lösung speichern.
+ await run(`(async()=>{
+  const original=evalPos
+  let release
+  try{
+   GV.cls[3].k='mmate';GV.an[3].pv=['d8h4']
+   goMove(3);zBetter()
+   evalPos=()=>new Promise(resolve=>{release=resolve})
+   await zTap('a7')
+   const pending=zTap('a6')
+   setView('coach')
+   release({mate:-1,depth:16,src:'Stockfish'})
+   await pending
+  }finally{evalPos=original}
+ })()`)
+ assert.equal(run('Z.busy'),false)
+ assert.equal(run('Z.open'),false)
+ assert.equal(run('P.res[3]'),'ok')
+ run("GV.my='w';setView('game');openZen(true)")
+ assert.equal(run('puzzleList().includes(3)'),false)
+ assert.ok(q('#zshow.hide'))
 }
 async function checkMyGames(w,wait){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide')
@@ -755,7 +858,7 @@ function checkAtlas(w,lang){
  ev("setMode('drill',true)");await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev("lmGet()[line.name].learning['w:3'].days.length"),1);assert.equal(ev('olSpec()'),null);
  assert.equal(ev('OTRAIN.feedback'),ev("T('lesson.improved')"))
  ev("tdGo({action:'tac',theme:'pin'})");await wait(()=>requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));assert.ok(requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));
- await new Promise(r=>setTimeout(r,900));assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
+ await new Promise(r=>setTimeout(r,900));await checkTacticTeachers(w);assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()')
  checkTop(w,'zmenub')
  assert.ok(w.document.querySelector('#tview #hjboard').hidden)
@@ -837,7 +940,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
@@ -846,7 +949,25 @@ function checkAtlas(w,lang){
   lw.document.querySelector('#tdgo').click()
   assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
-  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();
+  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang)
+  lw.eval("setView('training')")
+  const reason=lw.eval('('+require('./tactic-fixture.cjs').toString()+')()')
+  assert.equal(lw.eval("tdEvents().items.filter(e=>e.kind==='tac').length"),2)
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),0)
+  lw.eval("setView('heute')")
+  assert.ok(lw.document.querySelector('.tdsay p').textContent.includes(reason))
+  lw.eval("tdEvent('tacShown',{result:'shown',puzzle:'vier',themes:['fork']})")
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),0)
+  lw.eval("tdEvent('tac',{result:'clean',puzzle:'fuenf',themes:['fork']})")
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').practice.total"),3)
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),1)
+  lw.eval("setView('training')")
+  const gameReason=lw.eval('('+require('./game-plan-fixture.cjs').toString()+')()')
+  lw.eval("TV.data.games=[];setView('heute')")
+  assert.ok(lw.document.querySelector('.tdsay p').textContent.includes(gameReason))
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').theme"),'hangingPiece')
+  assert.equal(lw.eval("tdCands().find(t=>t.id==='tac').practice"),null)
+  dom.window.close();
  }
  assert.deepEqual(errors,[]);console.log('PASS: Chessnut import, bot archive, retries, profile filters, Today dashboard, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
  }catch(e){if(dom)console.error(dom.window.eval('({ply,mode,limit:olLimit(),visited:OTRAIN&&[...OTRAIN.visited],done:OTRAIN&&OTRAIN.done,msg:document.getElementById("msg").textContent,log:typeof LOG!=="undefined"?LOG.slice(-3):[]})'));if(errors.length)console.error(errors);throw e}finally{if(dom)dom.window.close();await new Promise(r=>server.close(r))}

@@ -10,6 +10,10 @@ if(window.__NC?.tournament){
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
  JourneyAtlas.unmount();
+ if(view==='game'&&v!=='game'){
+  if(Z.busy||P.busy){Z.mode='plain';Z.busy=false;P.busy=false;Z.check=null;P.turn=null}
+  ZV=null
+ }
  if(view==='mini'&&v!=='mini'){
   MGS.rid++
   mode='learn'
