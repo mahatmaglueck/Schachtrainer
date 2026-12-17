@@ -1,8 +1,10 @@
 # Changelog
 
-## 1.53.0 – 2026-12-17
+## 1.54.0 – 2026-12-17
 - Die fünf Trainer stellen dir am Taktikbrett unterschiedliche Fragen. Erna zeigt dir direkt die Figur. Die anderen geben dir zuerst einen Hinweis zur Stellung.
 - Bei längeren Aufgaben kannst du für jeden eigenen Zug erneut einen Tipp holen. Die vollständige Lösung siehst du erst auf Wunsch.
+
+## 1.53.0 – 2026-12-17
 - Der Tagesplan greift wiederkehrende Situationen aus deinen analysierten Partien auf. Dein Mentor nennt die Zahl der betroffenen Partien und schlägt eine passende Taktikübung vor.
 - Auch die manuelle Analyse speichert jetzt erkannte Motive und passende Stellungen für „Deine Fehler“. Der heutige Plan bleibt erhalten.
 
