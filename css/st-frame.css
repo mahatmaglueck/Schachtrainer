@@ -418,6 +418,8 @@ body.spielv #stat{display:none}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
 .pvh{font-size:var(--fs-2xl);margin:0}
 .pvh:focus-visible,.pvlink:focus-visible,.tvgames:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.pvhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);margin-bottom:var(--sp-2)}.pvhead .pvt{margin:0}.pvauto{color:var(--mute);font-size:var(--fs-s)}.pvauto:empty{display:none}
+.glset .glauto{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);color:var(--ink)}.glset .glauto input{display:inline-block;width:auto;margin:0}
 .pvt{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-l);margin:0 0 var(--sp-2)}
 .pvt .ic{color:var(--acc)}
 .pvnames{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);overflow-wrap:anywhere}
@@ -426,6 +428,7 @@ body.spielv #stat{display:none}
 .pvstat:empty{display:none}
 .pvstat b{display:flex;align-items:center;gap:var(--sp-2)}
 .pvstat .ic{color:var(--acc)}
+.pvstat.err{color:var(--ink)}.pvstat.err b{color:var(--ink)}
 .pvstat.err .ic{color:var(--bad)}
 .pvstat small{color:var(--mute)}
 .pvbtns{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}

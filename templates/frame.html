@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=aa605e127e">
+<link rel="stylesheet" href="__STCSS__?v=737b13320a">
 </head><body><main>
 
 <div class="head" id="head">
@@ -61,7 +61,7 @@
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
   <div class="gcard pvacc" id="pvacc">
-   <h3 class="pvt"><span data-symbol="user"></span><span>Spielkonten</span></h3>
+   <div class="pvhead"><h3 class="pvt"><span data-symbol="user"></span><span>Spielkonten</span></h3><small class="pvauto" id="pvauto"></small></div>
    <div class="pvnames" id="pvnames"></div>
    <div class="pvstat" id="pvstat" role="status" aria-live="polite"></div>
    <div class="pvbtns"><button type="button" class="btn pri" id="pvgo"></button><button type="button" class="btn" id="pvacct">Konten</button><button type="button" class="btn" id="pvpgn">PGN einfügen oder Datei öffnen</button></div>
@@ -200,7 +200,10 @@
    <div id="glset" class="glset">
     <p class="hint" data-ui="caption">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
     <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
+    <label class="glauto"><input type="checkbox" id="gliauto"> <span>Beim Öffnen automatisch holen</span></label>
     <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
+    <label class="glauto"><input type="checkbox" id="gccauto"> <span>Beim Öffnen automatisch holen</span></label>
+    <p class="hint">Dein Browser fragt den Anbieter höchstens alle 12 Stunden automatisch ab. Die Partien werden in deiner Nextcloud gespeichert.</p>
     <div class="row"><button class="btn pri" id="glsave">Speichern</button><span class="hint" id="glsetmsg" role="status"></span></div>
    </div>
   </div>
@@ -2164,8 +2167,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:d32f406d4b-->
-<script nonce="__NONCE__" src="__STJS__?v=e4758dd2fc"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:46570385db-->
+<script nonce="__NONCE__" src="__STJS__?v=237d27afba"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){
@@ -2240,12 +2243,13 @@ var ENG = (function () {
     seen++;newest=Math.max(newest,g.end_time||0)}
    if(!since&&seen>=200)break}
   return (await send(recs,skipped,newest?{source:'chesscom',last_ts:newest}:null)).new}
- async function ncImport(){
+ // sources: nur diese Anbieter abfragen (Automatik, „Erneut versuchen“ für fehlgeschlagene Quellen)
+ async function ncImport(sources){
   const me=await base('api/me'),since=await base('api/imports');
   if(!me.user.lichess&&!me.user.chesscom)throw new Error('Bitte zuerst Lichess- oder Chess.com-Namen eintragen.');
-  const res={new:{},errors:{}};
+  const res={new:{},errors:{},names:{}};
   for(const [src,fn] of [['lichess',impLichess],['chesscom',impChesscom]]){
-   const name=me.user[src];if(!name)continue;
+   const name=me.user[src];if(!name||(sources&&!sources.includes(src)))continue;res.names[src]=name;
    try{res.new[src]=await fn(name,since[src]||0)}catch(e){res.errors[src]=e.message||String(e)}}
   return res}
  // Dieselbe Zugprüfung wie in der Vorschau, auch bei fehlender Leerzeile,
@@ -2267,9 +2271,11 @@ var ENG = (function () {
   const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
   return base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})}
+ /* Externe Partien holt ausschließlich der Browser – nur dann darf „Meine Partien“ automatisch abrufen */
+ window.__NCIMP=true;
  api=async function(path,opt){
   const p=String(path).replace(/^\//,''),m=((opt&&opt.method)||'GET').toUpperCase();
-  if(p=='api/import'&&m=='POST')return ncImport();
+  if(p=='api/import'&&m=='POST'){let s=null;try{s=JSON.parse((opt&&opt.body)||'{}').sources||null}catch(e){}return ncImport(s)}
   if(p=='api/import/resync'&&m=='POST')return ncResync();
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
