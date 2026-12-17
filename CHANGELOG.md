@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.42.1 – 2026-12-17
+- Das obere Menü und das Zahnrad stehen jetzt in jeder Ansicht an derselben Stelle. Auf großen Bildschirmen sprang das Menü bisher auf „Heute“ und „Trainieren“ nach links, am Handy das Zahnrad auf „Heute“ ein Stück nach unten.
+
 ## 1.42.0 – 2026-12-17
 - Neu im Profil: **Meine Partien**. Hier findest du ab sofort alles zu deinen Partien an einem Ort – Lichess- und Chess.com-Konten, „Partien holen“, PGN einfügen oder Datei öffnen und die Partienliste mit Filter.
 - „Analysieren“ öffnet eine Partie am Brett, „Meine Partien“ bringt dich zur selben Stelle in der Liste zurück.

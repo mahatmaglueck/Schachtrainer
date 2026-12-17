@@ -241,6 +241,8 @@ button,select{font:inherit;color:inherit}
 /* Kopfbereich + Popup */
 .head{position:relative;margin-bottom:calc(var(--sp-1) * 1.5)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-3)}
+/* Kopfzeile steht in jeder Ansicht gleich: so breit wie die normale Seite, auch wenn „Heute“ breiter ist */
+.top{width:100%;max-width:calc(960px - 2 * var(--sp-4));margin-inline:auto}
 @media(min-width:700px){.top #sw{min-width:0;overflow-x:auto;scrollbar-width:none}}
 .seg{display:inline-flex;background:var(--line);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.5)}
 .seg button{border:0;background:none;padding:calc(var(--sp-1) * 1.5) var(--sp-3);border-radius:var(--r-s);cursor:pointer;font-size:var(--fs-s);color:var(--mute)}
@@ -751,7 +753,7 @@ body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
 @media(max-width:699px){
  .head,.top{margin:0}
  .top .ztopb{position:absolute;top:0;right:0;z-index:5}
- .head:has(~ #gwrap #today:not(.hide)) .ztopb{top:var(--sp-2);right:var(--sp-2);background:var(--art-grey10a221);color:var(--art-white)}
+ .head:has(~ #gwrap #today:not(.hide)) .ztopb{background:var(--art-grey10a221);color:var(--art-white)}
  #hview .jrHero{padding-right:calc(calc(var(--sp-1) * 11) + var(--sp-2))}
  #hview .hjback{max-width:calc(100% - 52px);min-height:44px}
  #tview #tvgrid>.gl-h:first-child{min-height:44px;margin-top:0;padding-right:calc(var(--sp-1) * 13);display:flex;align-items:center}
