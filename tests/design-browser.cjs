@@ -90,6 +90,9 @@ async function capture(browser,width,height,theme){
     }
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     if(document.querySelector('#zimp'))problems.push('Import im Zahnrad')
+    {const rgb=c=>{const m=c.match(/[\d.]+/g)||[0,0,0,0];return m.map(Number)},lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)},
+      bgOf=el=>{for(let e=el;e;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0.9)return c}return rgb(getComputedStyle(document.body).backgroundColor)}
+     for(const el of document.querySelectorAll('.obst.me')){if(!visible(el))continue;const a=lum(rgb(getComputedStyle(el).color)),b=lum(bgOf(el)),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(r<4.5)problems.push('Zughinweis zu kontrastarm '+r.toFixed(2))}}
     if(visible(document.querySelector('#glempty'))&&!visible(document.querySelector('#pvlead')))problems.push('Leere Partienliste ohne Einstieg')
     if(document.body.classList.contains('spsel')){
      if(visible(document.querySelector('#board'))||visible(document.querySelector('#playrow'))||visible(document.querySelector('#spcrumb')))problems.push('Brett in der Spielauswahl')

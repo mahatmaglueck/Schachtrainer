@@ -2,14 +2,15 @@
 function setMode(m,keepSide){
  if(OTRAIN){if(OTRAIN.name!==line.name||OTRAIN.side!==side||m!==(OTRAIN.stage==='see'?'learn':'drill'))OTRAIN=null;else{OTRAIN.done=false;OTRAIN.passed=false;OTRAIN.feedback='';OTRAIN.visited=new Set();OTRAIN.solved=new Set();OTRAIN.hinted=new Set();OTRAIN.mistakes={}}}openingHints=0;
  PG.over=null;PG.drawAt=-99;ckReset();
- mode=m;reqId++;thinking=false;busy=false;ply=0;sel=null;errs=0;hintSq=errSq=null;pendingPromo=null;msg('');$('trace').textContent='';$('promo').classList.add('hide');$('confirm').classList.add('hide');
+ const prevMode=mode;mode=m;reqId++;$('tacrate').classList.add('hide');thinking=false;busy=false;ply=0;sel=null;errs=0;hintSq=errSq=null;pendingPromo=null;msg('');$('trace').textContent='';$('promo').classList.add('hide');$('confirm').classList.add('hide');
  $('mode').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==m));
  VW.k=null;
  $('colrow').classList.toggle('hide',m=='learn');$('drillrow').classList.toggle('hide',m!='drill');$('playrow').classList.toggle('hide',m!='play');
  $('rnd').classList.toggle('hide',view!='auto');
  $('col').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==side));
  $('pgnhint').textContent=m=='play'?'Exportiert die gespielte Partie.':'Exportiert die Hauptvariante'+(line.ch?' mit Erklärung zu jedem Zug.':'.');
- if(m!='learn')flip=side=='b';
+ // Eine Drehung gilt nur innerhalb einer Übung: beim Wechsel aus einem anderen Modus steht die eigene Seite unten.
+ if(m!='learn'||prevMode!='learn')flip=side=='b';
  game=null;book=true;
  if(m=='drill'){msg(side=='w'?'Du bist Weiß – mach den ersten Zug.':'Du bist Schwarz – Weiß zieht zuerst.');draw();if(side=='b'){busy=true;const id=reqId;setTimeout(()=>{if(reqId!==id)return;busy=false;autoDrill()},600)}return}
  if(m=='play'){

@@ -82,10 +82,9 @@ function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').
 function spGuard(fn){const R=spRaw();if(!R){fn();return}
  const c=spOpp(R.c),w=hjModal('spmod',esc(spS('Laufende Partie ersetzen?','Replace the game in progress?')),
   `<p>${esc(spS('Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.','You are still playing {n}. If you start again, that game will be lost.',{n:c?c.n:stT(['deinen Gegner','your opponent'])}))}</p><div class="spbtns"><button type="button" class="btn" data-spno="1">${esc(stT(['Zurück','Back']))}</button><button type="button" class="btn pri" data-spyes="1">${esc(spS('Partie ersetzen','Replace game'))}</button></div>`);
- const close=()=>{w.classList.add('hide');document.body.classList.remove('modal-on');w.onkeydown=null};
+ const close=()=>w.__close();
  w.querySelector('[data-spno]').onclick=close;
  w.querySelector('[data-spyes]').onclick=e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;close();fn()};
- w.onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close()}};
  setTimeout(()=>{const b=w.querySelector('[data-spno]');if(b)b.focus()},0)}
 
 /* Start, Fortsetzen, Rückweg */

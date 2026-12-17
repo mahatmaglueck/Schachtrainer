@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.55.0 – 2026-12-17
+- Taktik: Eine offene Aufgabe kannst du jetzt mit „Überspringen“ weglegen, ohne dass es deine Wertung, Serie oder dein Tagesziel berührt. „Nächste Aufgabe“ wird erst nach dem Lösen zur Hauptaktion.
+- Brett: Wechselst du aus der Taktik (z. B. nach einer Aufgabe mit Schwarz) in eine Eröffnung, steht wieder deine eigene Seite unten. Eine selbst gewählte Drehung bleibt innerhalb der Übung erhalten.
+- Die Taktik-Wertung erscheint nur noch beim Taktiktraining, nicht mehr in Partien oder Minispielen.
+- „Du bist am Zug“ ist in beiden Farbschemata gut lesbar (dunkle Schrift mit grünem Punkt).
+- Dialoge: Fokus startet auf „Schließen“, Tab bleibt im Dialog, Escape schließt (bestätigt nie), der Hintergrund ist gesperrt und der Fokus kehrt danach zum Auslöser zurück.
+
 ## 1.54.0 – 2026-12-17
 - Die fünf Trainer stellen dir am Taktikbrett unterschiedliche Fragen. Erna zeigt dir direkt die Figur. Die anderen geben dir zuerst einen Hinweis zur Stellung.
 - Bei längeren Aufgaben kannst du für jeden eigenen Zug erneut einen Tipp holen. Die vollständige Lösung siehst du erst auf Wunsch.

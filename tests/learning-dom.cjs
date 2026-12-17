@@ -262,6 +262,51 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+async function checkReviewFixes(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ // 01: Überspringen einer offenen Standardaufgabe meldet nichts an den Server
+ run("window.__calls=[];window.__api0=api;api=async(u,o)=>{__calls.push(u+' '+(o&&o.method||'GET'));return{}};window.__td0=tdEvent;window.__ev=[];tdEvent=(k,d)=>{__ev.push(k)}")
+ run("window.__srv0=window.__SERVER;window.__SERVER=false;view='taktik';mode='tactic';TC.own=null;TC.p={id:'skip1',themes:'fork'};TC.state='try';TC.done=false;TC.help=false;TC.hinted=true;TC.busy=false;tacB()")
+ await new Promise(r=>setTimeout(r,20))
+ assert.ok(!run("__calls.some(c=>c.includes('/api/tactics/result'))"),'Überspringen darf nicht gewertet werden')
+ assert.equal(run('__ev.length'),0)
+assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine Lösung und wertet nicht')
+ run("TC.p={id:'skip2',themes:'fork'};TC.state='try';TC.done=false;tacCard&&tacCard()")
+ assert.equal(q('#prepb').textContent,'Überspringen')
+ assert.ok(!q('#prepb').classList.contains('pri'))
+ run("api=__api0;tdEvent=__td0;window.__SERVER=__srv0")
+ // 02: Wechsel aus der Taktik in die freie Eröffnung: eigene Seite unten, Drehung innerhalb der Übung bleibt
+ run("side='w';flip=true;mode='tactic';setMode('learn')")
+ assert.equal(run('flip'),false)
+ run("flip=true;setMode('learn')")
+ assert.equal(run('flip'),true)
+ run("side='b';flip=false;mode='tactic';setMode('learn')")
+ assert.equal(run('flip'),true)
+ run("side='w'")
+ // 03: Taktikwertung verschwindet beim Moduswechsel
+ run("$('tacrate').classList.remove('hide');setMode('learn')")
+ assert.ok(q('#tacrate').classList.contains('hide'))
+ run("$('tacrate').classList.remove('hide');extEnter('match')")
+ assert.ok(q('#tacrate').classList.contains('hide'))
+ // 06: gemeinsamer Dialog
+ const b=w.document.createElement('button');b.id='mopen';w.document.body.appendChild(b);b.focus()
+ run("hjModal('tmod','Titel','<p>x</p><button id=\"tdel\">Löschen</button>')")
+ const m=q('#tmod')
+ assert.equal(m.getAttribute('aria-labelledby'),'tmod-t')
+ assert.equal(q('#tmod-t').textContent,'Titel')
+ assert.equal(w.document.activeElement,m.querySelector('[data-x]'))
+ assert.ok(b.inert===true||b.inert===undefined)
+ m.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ assert.ok(m.classList.contains('hide'))
+ await new Promise(r=>setTimeout(r,0))
+ assert.equal(w.document.activeElement,b)
+ assert.ok(!b.inert)
+ // Aufrufer, die selbst verbergen, geben den Hintergrund ebenfalls frei
+ b.focus();run("hjModal('tmod','T2','<p>y</p>')");assert.ok(w.document.body.classList.contains('modal-on'))
+ m.classList.add('hide');await new Promise(r=>setTimeout(r,0))
+ assert.ok(!w.document.body.classList.contains('modal-on')&&!b.inert)
+ b.remove()
+}
 async function checkPlaySide(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
  run("ls.set('ot-spsave','');RV.active=null;SP.recent=[];HJ.s.riv={};setView('spiel')")
@@ -940,7 +985,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
