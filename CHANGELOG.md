@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.46.1 – 2026-12-17
+- Versionsnummer nachgezogen: 1.45.0 und 1.46.0 wurden als Release angelegt, die App trug aber noch die Nummer 1.44.0. Dadurch brach die Veröffentlichung ab und Nextcloud bot kein Update an. Dieses Release enthält alle Änderungen aus 1.45.0 und 1.46.0.
+
+## 1.46.0 – 2026-12-17
+- Reise → Karte: Auf dem Handy bleiben die Bedienelemente unter der Illustration, Auf- und Zuklappen behält die Kartenmitte.
+- Tagesplan: Die Mentoren geben eigene Denkanstöße zur Eröffnung, die nächste Aufgabe ist markiert und direkt startbar.
+- Eröffnungen unterscheiden Tipp, Abweichung, Wiederholung und spätere Verbesserung. „Deine Fehler“ zeigt bei leeren Ergebnissen den Weg zu „Meine Partien“.
+
+## 1.45.0 – 2026-12-17
+- Profil vereinfacht: persönlicher Trainer und aufklappbare Bereiche für Spielstärke, Repertoire und Trophäen. Der Trainingsstart steht weiter vorn.
+- Persönlicher Tagesplan in „Heute“ und „Trainieren“ mit Variante, Farbe und Abschnitt.
+- Unter „Spielen“ begrüßen Reisegegner dich vor der freien Partie.
+
 ## 1.44.0 – 2026-12-17
 - „Spielen“ öffnet jetzt eine Auswahl statt eines leeren Bretts: Die erste Karte bietet mit einem Klick „Gegen Lotte spielen“ (bzw. deinen zuletzt gewählten Gegner mit deiner Farbe und Bedenkzeit) – oder „Partie fortsetzen“, wenn noch eine Partie offen ist, mit Zugrecht, Zugnummer und Restzeit.
 - Gegner, Farbe und Bedenkzeit wählst du auf einer gemeinsamen Seite mit den Gruppen „Reise“ und „Spezial“. Gesperrte Reisegegner stehen mit Schloss am Ende. Gestartet wird erst mit dem Startknopf.
