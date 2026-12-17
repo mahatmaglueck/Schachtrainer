@@ -1,11 +1,42 @@
 /* ================= Trainer-Seite: alles als kompakte Kacheln mit Popup ================= */
-function tvPop(title,nodes,after){let w=$('tvpw');if(!w){w=document.createElement('div');w.id='tvpw';w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
+function tvPop(title,nodes,after,origin){let w=$('tvpw');if(!w){w=document.createElement('div');w.id='tvpw';w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
  w.innerHTML=`<div class="ced hjmod tvpop"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b"></div></div>`;
  const body=w.querySelector('.ced-b'),back=[];nodes.filter(Boolean).forEach(n=>{const ph=document.createComment('tvpop');n.parentNode.insertBefore(ph,n);back.push([n,ph]);body.appendChild(n)});
  w.classList.remove('hide');document.body.classList.add('modal-on');
- const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){stErr(e)}});w.classList.add('hide');document.body.classList.remove('modal-on')};
+ const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){stErr(e)}});w.classList.add('hide');document.body.classList.remove('modal-on');w.onkeydown=null;origin?.focus()};
+ if(origin)w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
  w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};body.addEventListener('click',e=>{if(e.target.closest('[data-tvgo],.cobtns .btn'))setTimeout(close,0)});if(after)after(body);return w}
 function tvMini(id,ico,lbl,val,sub,extra){return`<button class="tvmt" id="${id}">${ico}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${extra||''}<small>${sub}</small></span></button>`}
+function tvDevelopment(){
+ const block=$('tvDevelopment'),cards=[...$('tvprog').querySelectorAll('.tvpg')]
+ const today=trainingDay(Date.now()),history=trainingHistory(today)
+ const days=Array.from({length:7},(_,i)=>today-6+i)
+ const count=days.filter(day=>history[day]).length
+ const weekday=new Intl.DateTimeFormat(LANG,{weekday:'short',timeZone:'UTC'})
+ const week=days.map(day=>`<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`).join('')
+ const rows=cards.map((card,i)=>{
+  const title=card.querySelector('.tvpgh span').textContent
+  const last=card.dataset.last
+  const dates=[...card.querySelectorAll('.tvpgx span')].map(e=>e.textContent)
+  const chart=card.querySelector('svg').cloneNode(true)
+  chart.setAttribute('aria-hidden','true')
+  return `<button type="button" class="tvmt" data-tvc="${i}" aria-haspopup="dialog">
+   <span class="tvSeriesName">${esc(title)} ${icon('chevron')}</span>
+   <span class="tvValues">${esc(card.dataset.start)} → <b>${esc(last)}</b></span>
+   <span class="tvmsv">${chart.outerHTML}</span>
+   <small>${esc(dates.join(' – '))}</small></button>`
+ }).join('')
+ block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2>
+  <span>${esc(T('profile.activeWeek',{n:count}))}</span></div>
+  <div class="tvWeek">${week}</div>
+  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`
+ block.querySelectorAll('[data-tvc]').forEach(button=>button.onclick=()=>{
+  const card=cards[+button.dataset.tvc]
+  const popup=tvPop(esc(card.querySelector('.tvpgh span').textContent),[card],null,button)
+  const close=popup.querySelector('[data-x]')
+  close.focus()
+ })
+}
 function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$('tvgrid');if(!g){g=document.createElement('div');g.id='tvgrid';tv.insertBefore(g,tv.firstChild)}
  ['tvrate','tvprog','tvnet','tvnote','tvcosel','tvhello'].forEach(id=>{const e=$(id);if(e)e.classList.add('tvbig')});
  /* Du */
@@ -29,16 +60,12 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
   const now=new Date();tr+=`<button class="tvmt" id="tvc-nar"><span class="hjimg sm narpad tvmav"><span class="narday">${now.getDate()}</span><span class="narmon">${esc(now.toLocaleDateString(LANG||'de',{month:'short'}))}</span></span><span class="tvmtx"><small>${esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']))}</small><b>${hv} / ${HNAR.length} Sticker</b><small>${op.length?esc(stT(['jetzt offen','open now'])):nx?'<span>'+esc(stT(['Nächstes Blatt','Next sheet']))+'</span>: '+esc(narFmt(nx.d)):''}</small></span></button>`}catch(e){stErr(e)}
  let tro=$('tvtro');if(!tro){tro=document.createElement('details');tro.id='tvtro'}const tt=$('tvtiles');if(tt&&tt.parentNode&&tro.previousElementSibling!==tt)tt.parentNode.insertBefore(tro,tt.nextSibling);else if(!tro.parentNode)tv.appendChild(tro);
  tro.innerHTML=`<summary>${icon('trophy')} <span>${de?'Trophäen':'Trophies'}</span></summary><div class="tvmini">${tr}</div>`;
- /* Verlauf */
- const cards=[...(($('tvprog')||{}).querySelectorAll?$('tvprog').querySelectorAll('.tvpg'):[])];let v='';
- cards.forEach((c,i)=>{c.dataset.tvi=i;const t=(c.querySelector('.tvpgh span')||{}).textContent||'',b=(c.querySelector('.tvpgh b')||{}).textContent||'',d=c.querySelector('.tvpgh small'),sv=c.querySelector('svg');
-  v+=`<button class="tvmt tvmc" data-tvc="${i}"><span class="tvmtx"><small>${esc(t)}</small><b>${esc(b)}${d?` <em class="${d.className=='dn'?'neg':'pos'}">${esc(d.textContent)}</em>`:''}</b>${sv?`<span class="tvmsv">${sv.outerHTML}</span>`:''}</span></button>`});
+ tvDevelopment()
  const net=$('tvnet')&&$('tvnet').childElementCount?{outerHTML:$('tvnet').outerHTML.replace('id="tvnet"','class="tvmnetsvg"')}:null;let best='';try{const sk=TV.sk;const ok=TVK.filter(k=>sk&&sk[k]&&sk[k].v!=null);if(ok.length){const b=ok.sort((a,c)=>sk[c].v-sk[a].v)[0];best=(de?'stärkste: ':'best: ')+sk[b].l+' '+Math.round(sk[b].v*10)+' %'}}catch(e){stErr(e)}
  // Das Netz ergänzt die fünf Lernbereiche direkt unter den Trophäen.
  const oldNet=$('tvc-net')
  if(oldNet)oldNet.remove()
  $('tvskills').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
- if(v)h+=`<p class="gl-h">${esc(T('prog.head'))}</p><div class="tvmini">${v}</div>`;
  if(window.__SERVER&&!$('tvc-cloud'))g.insertAdjacentHTML("afterend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button><div id="hjboard" hidden></div></section>`)
  g.innerHTML=h;
  const details=$('tvBreakdown')
@@ -58,7 +85,6 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
  const learning=$('tvc-learning');if(learning)learning.onclick=()=>tvCrestCollection();
  $('tvc-ach').onclick=hjAchOpen;{const c=$('tvc-crest');if(c)c.onclick=hjAchOpen;const n=$('tvc-nar');if(n)n.onclick=narAlbum;document.querySelectorAll('#tvtro [data-narev]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.narev;HJ.read=null;goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
- g.querySelectorAll('[data-tvc]').forEach(b=>b.onclick=()=>{const c=cards[+b.dataset.tvc];tvPop(esc((c.querySelector('.tvpgh span')||{}).textContent||''),[c])});
  $('tvc-net').onclick=()=>tvPop(esc(de?'Fähigkeiten':'Skills'),[$('tvnet'),$('tvnote')]);
  try{tvGamesRow()}catch(e){stErr(e)}
 }

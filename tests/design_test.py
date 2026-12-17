@@ -39,6 +39,11 @@ def issues(name, text, tokens):
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
     if name=='src/trainer.html':
         text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)
+    if name in ('src/trainer.html','src/reise.css','src/turnier/style.css'):
+        for m in re.finditer(r'(?i)\bGeorgia\b',text):
+            yield 'Titelschrift über Grundwert',m.start()
+        for m in re.finditer(r'(?:\.btn\.pri|\.primary|#trainingStart|#tdgo|\.atlasGo)\s*\{[^{}]*?background(?:-color)?\s*:\s*var\(--acc\)',text):
+            yield 'Aktionsfarbe statt Akzent',m.start()
     if name.startswith('src/'):
         for m in re.finditer(r'''(?:data-t\s*=\s*["']mini["']|\bso-mini\b)''',text,re.I):
             yield 'Minispiele nur in Reise',m.start()

@@ -103,15 +103,16 @@ function markup(){
  const visible=stations.filter(st=>showing.has(st.id))
  const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" data-ui="left top width height" style="--ui-left:${100*(r.x-worldLeft)/worldWidth}%;--ui-top:${100*(r.y-worldTop)/worldHeight}%;--ui-width:${r.w/worldWidth*100}%;--ui-height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
- const controls=[['plus','Vergrößern'],['minus','Verkleinern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
+ const controls=[['minus','Verkleinern'],['plus','Vergrößern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
  const map=`<div class="atlas ${expanded?'wide':''}">
  <div class="landscape"><div class="mapScroll" tabindex="0" role="region" aria-label="${tr('Deine Reise')}"><div class="canvas">
  ${backgrounds}${hjLandscape(HJ.s,[worldLeft,worldTop,worldWidth,worldHeight].join(" "))}
  <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible.filter(n=>showing.has(n.from)).map(n=>edge(n,recent.indexOf(n.from))).join('')}</svg>
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
  <div class="mapTools"><div class="directions">${arrows}</div>
+ <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div>
  <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div></div>
- <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div></div>
+ </div>
 `
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
@@ -151,8 +152,8 @@ function sizeMap(reset=false,center){
  const min=Math.max(w/worldWidth,h/worldHeight)
  const near=[...visibleWindow().showing].map(at)
  const span=axis=>Math.max(...near.map(n=>n[axis]))-Math.min(...near.map(n=>n[axis]))
- // Oberhalb Platz für den Pfeil, unterhalb für die Schilder und den Zoom lassen.
- const top=w<500?70:86,bottom=w<500?94:126
+ // Platz für Markierungen und die Schilder unter den Stationen lassen.
+ const top=w<500?44:54,bottom=w<500?88:98
  const fitY=(h-top-bottom)/Math.max(1,span('y'))
  const normal=Math.max(min,.62,Math.min(Math.max(w/735,h/570),fitY))
  const max=Math.max(2.2,normal*1.55)

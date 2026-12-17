@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid',partien:'#pview #pvacc'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -29,6 +29,11 @@ async function capture(browser,width,height,theme){
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
    else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
    else if(tab==='minibrett')await page.locator('.nbList [data-mg=bauern]').click()
+   else if(tab==='entwicklung')await page.evaluate(()=>{
+    HJ.s.eloH=[800,816,805,834].map((r,i)=>({r,t:Date.now()-(3-i)*86400000}))
+    TV.data={...TV.data,games:[69,76,73,78].map((acc,i)=>({played_at:Date.now()/1000-(3-i)*604800,summary:{acc}})),tac:{...TV.data?.tac,hist:{'2026-03-03':1010,'2026-03-06':990,'2026-03-09':1030}}}
+    tvProg();tvDevelopment()
+   })
    else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
    else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
@@ -148,9 +153,28 @@ async function capture(browser,width,height,theme){
      groups.set(group,el)
      if(el.classList.contains('tl'))problems.push('Listenaktion hervorgehoben')
     }
+    const probeToken=(prop,value)=>{
+     const probe=document.createElement('span')
+     probe.style[prop]=value
+     document.body.append(probe)
+     const actual=getComputedStyle(probe)[prop]
+     probe.remove()
+     return actual
+    }
+    const gold=probeToken('backgroundColor','var(--action)')
+    const ink=probeToken('color','var(--action-ink)')
+    for(const action of document.querySelectorAll('#tdgo,#trainingStart,#hjAtlas .atlasGo,#scur [data-sp=quick],#pvacc .btn.pri')){
+     if(visible(action)&&(getComputedStyle(action).backgroundColor!==gold||getComputedStyle(action).color!==ink))problems.push('Falsche Aktionsfarbe '+action.outerHTML.slice(0,65))
+    }
+    for(const title of document.querySelectorAll('#tvDevTitle,.trHead h2,.sphead h2,#pview h2')){
+     if(visible(title)&&getComputedStyle(title).fontFamily!==probeToken('fontFamily','var(--font-story)'))problems.push('Abweichende Titelschrift')
+    }
+    const dev=document.querySelector('#tvDevelopment')
+    if(visible(dev)&&dev.querySelectorAll('.tvWeek>span').length!==7)problems.push('Trainingswoche unvollständig')
+    if(visible(pv)&&visible(dev))problems.push('Entwicklung neben Partienliste sichtbar')
     const pan=document.querySelector('#hjAtlas .pan.down'),zoom=document.querySelector('#hjAtlas .zoom')
     if(pan&&zoom&&visible(pan)&&visible(zoom)){
-     if(innerWidth<=620){
+     {
       const edge=document.querySelector('#hjAtlas .mapScroll').getBoundingClientRect().bottom
       const buttons=[...document.querySelectorAll('#hjAtlas .mapTools button')]
       if(buttons.length!==8||buttons.some(el=>el.getBoundingClientRect().top<edge))problems.push('Steuerung verdeckt die Reisekarte')
@@ -160,6 +184,12 @@ async function capture(browser,width,height,theme){
     }
     return problems
    })
+   if(tab==='entwicklung'){
+    const values=await page.locator('#tvDevelopment [data-tvc] .tvValues').allTextContents()
+    const rows=await page.locator('#tvDevelopment [data-tvc]').evaluateAll(cards=>new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top))).size)
+    if(rows!==(width===390?3:1))issues.push('Unerwartete Zeilenzahl der Entwicklung: '+rows)
+    if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
+   }
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Zahnrad bzw. Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
    heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#zmenub:not(.hide),#zentop:not(.hide)')})])
