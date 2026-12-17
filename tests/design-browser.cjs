@@ -186,6 +186,8 @@ async function capture(browser,width,height,theme){
    })
    if(tab==='entwicklung'){
     const values=await page.locator('#tvDevelopment [data-tvc] .tvValues').allTextContents()
+    const rows=await page.locator('#tvDevelopment [data-tvc]').evaluateAll(cards=>new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top))).size)
+    if(rows!==(width===390?3:1))issues.push('Unerwartete Zeilenzahl der Entwicklung: '+rows)
     if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
    }
    if(issues.length)failures.push([file,issues])
