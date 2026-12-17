@@ -100,7 +100,7 @@ function tacCard(){
   $('prepb').disabled=false
   return
  }
- extRow(TC.state=='try'?(TC.hintStage===2?'Lösung':TC.hintStage===1?T('lesson.piece'):'Tipp'):'Tipp','Nächste Aufgabe');$('prepa').disabled=TC.state!='try'||TC.busy;$('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy;
+ {const skip=TC.state=='try'&&!TC.done&&!TC.own;extRow(TC.state=='try'?(TC.hintStage===2?'Lösung':TC.hintStage===1?T('lesson.piece'):'Tipp'):'Tipp',skip?'Überspringen':'Nächste Aufgabe',skip?'none':'b')}$('prepa').disabled=TC.state!='try'||TC.busy;$('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy;
 }
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return;const want=TC.sol[TC.step];
@@ -185,4 +185,5 @@ function tacB(){
  if(TC.busy)return
  if(TC.own&&TC.state==='ownEmpty')return goPartien()
  if(TC.own&&TC.state==='ownDone')return goTab('train')
- if(TC.state=='try'&&!TC.done){TC.help=true;tacDone(false).then(tacNext);return}tacNext()}
+ // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
+ if(TC.state=='try'&&!TC.done){if(TC.own){TC.help=true;tacDone(false).then(tacNext);return}tacNext();return}tacNext()}

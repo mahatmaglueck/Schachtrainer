@@ -48,7 +48,7 @@ function extRow(a,b,primary='b'){
  $('preprow').classList.remove('hide');$('prepa').textContent=a;$('prepb').textContent=b;const sh=$('prepshare');if(sh){sh.classList.toggle('hide',!(mode=='tactic'&&window.__SERVER));sh.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 $('prepa').onclick=()=>{if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};
 $('prepb').onclick=()=>{if(mode=='match')mtCopy();else if(mode=='prep')prepB();else if(mode=='tactic')tacB();else if(mode=='endg')endB()};
-function extEnter(m){mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
+function extEnter(m){if(m!='tactic')$('tacrate').classList.add('hide');mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
  ['colrow','drillrow','playrow','promo','nav'].forEach(x=>$(x).classList.add('hide'));$('confirm').classList.add('hide');msg('');trace('')}
 function extArrows(){return mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
 function extTap(n){if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}

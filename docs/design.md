@@ -52,6 +52,13 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Beim selbstständigen Wiederholen von Eröffnungen Tipp, Abweichung von der Variante und fehlerfreien Versuch unterscheiden. Nur die gleiche Variante, Farbe und Abschnittslänge vergleichen. Eine abweichende Fortsetzung ist kein Beleg für einen schlechten Schachzug. Fortschritt als Text mit Haken anzeigen, ohne das Brett zu verdecken.
 - „Deine Fehler“ unterscheidet leere Ergebnisse („Meine Partien“), fehlgeschlagene Abrufe („Erneut versuchen“) und abgeschlossene Aufgabenserien („Zurück zum Training“). Verspätete Ergebnisse dürfen die neue Auswahl nicht ersetzen.
 
+### Wertung, Brett und Dialoge
+
+- Überspringen einer offenen Standardaufgabe ist neutral und wird weder an den Server noch an Tagesplan oder Serie gemeldet. „Nächste Aufgabe“ ist erst nach Abschluss die Hauptaktion.
+- Beim Wechsel in einen anderen Modus steht die eigene Seite unten (`flip=side=='b'`). Eine manuelle Drehung gilt nur innerhalb derselben Übung. Brettbezogene Zusatzzeilen wie `#tacrate` blendet jeder Moduswechsel aus, nur die eigene Ansicht zeigt sie wieder.
+- Zustandstexte wie „Du bist am Zug“ in `--ink` mit farbiger Markierung, mindestens 4,5 zu 1 in beiden Schemata.
+- `hjModal` verknüpft den Titel (`aria-labelledby`), setzt den Fokus auf „Schließen“, hält Tab im Dialog, sperrt den Hintergrund mit `inert`, schließt mit Escape ohne zu bestätigen und gibt den Fokus an den Auslöser zurück. Aufrufer setzen den Fokus höchstens auf eine neutrale Aktion.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.
