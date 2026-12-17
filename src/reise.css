@@ -450,3 +450,6 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 .jrTabs button:focus-visible,#hjJournal .hjch:focus-visible,.jrExtra .hjch:focus-visible,.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .mgst{white-space:nowrap;font-size:var(--fs-m);color:var(--acc)}
 .mgst span{color:var(--mute)}
+/* Kartenwerkzeuge: Name bei Tastaturfokus sichtbar (zusätzlich zu aria-label/title) */
+.landscape .zoom button,.landscape .pan{position:relative}
+.landscape .zoom button:focus-visible::after,.landscape .pan:focus-visible::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + var(--sp-1));transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:var(--fw-b);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);pointer-events:none;z-index:5}

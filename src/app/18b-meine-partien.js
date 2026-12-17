@@ -17,7 +17,7 @@ function pvApply(){
 function pvBack(){PV.on=false;pvApply();window.scrollTo(0,0);$('tvgames')?.focus({preventScroll:true})}
 function pvRender(){
  if(typeof srvPvRender==='function'){srvPvRender();return}
- $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Partien speichern und von Lichess oder Chess.com holen geht mit deinem Server. Eine PGN kannst du trotzdem öffnen.','Saving games and fetching them from Lichess or Chess.com needs your server. You can still open a PGN.']))}</p>`
+ $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.','Without your server you can open a PGN file without an account.']))}</p>`
  $('pvgo').classList.add('hide');$('pvacct').classList.add('hide')
 }
 /* Profilzeile: immer sichtbar, direkt unter dem Profilkopf */

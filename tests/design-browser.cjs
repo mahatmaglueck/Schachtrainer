@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -20,8 +20,8 @@ async function capture(browser,width,height,theme){
  })
  await page.goto('http://127.0.0.1:'+server.address().port+'/frame')
  await page.locator('#tdgo').waitFor()
- const heads=[]
- for(const [tab,ready] of Object.entries(views)){
+ const heads=[];let restzeit=''
+ for(const [tab,ready] of Object.entries(views)){if(process.env.ONLY&&!process.env.ONLY.split(',').includes(tab))continue
   const file=tab+'-'+width+'-'+theme+'.jpg'
   try{
    if(tab==='training')await page.locator('#tdgo').click()
@@ -61,6 +61,13 @@ async function capture(browser,width,height,theme){
      const hit=await page.evaluate(()=>{const b=document.querySelector('#zboard').getBoundingClientRect();return[...document.querySelectorAll('.cofly .cofav,.cofly .cofbub')].some(f=>{const r=f.getBoundingClientRect();return r.width&&r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top})})
      if(hit)failures.push([file,'Trainerbild über der Lösung nach '+ms+' ms'])}}
    else if(tab==='partien')await page.locator('#tvgames').click()
+   else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
+   else if(tab==='restplan')await page.locator('#tdgo').click()
+   else if(tab==='beobachtung')await page.evaluate(async()=>{goTab('trainer');if(typeof PV!=='undefined'&&PV.on)pvBack();for(let i=0;i<60&&!TV.data;i++)await new Promise(r=>setTimeout(r,50));const g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',acc:70,mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})
+     const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
+     const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
+     ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:r.theme,practice:r,target:5,solved:0,min:5}],base:tdCnt(),seq:0,started:Date.now()}))
+     TV.data=Object.assign({},TV.data||{},{games});tvProg();tvDevelopment()})
    else if(tab==='spielseite')await page.evaluate(()=>{const id=RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)));if(id)HJ.s.riv[id]={lv:1,next:0};SP.recent=allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n);renderChars()})
    else if(tab==='spieleinrichtung')await page.locator('#scur [data-sp=setup]').click()
    else if(tab==='spielpartie')await page.locator('#spsetup [data-sp=go]').click()
@@ -105,7 +112,9 @@ async function capture(browser,width,height,theme){
     {const solved=(typeof P!=='undefined'&&P&&P.state==='solved')||(typeof TC!=='undefined'&&TC&&TC.state==='solved')
      if(solved)for(const f of document.querySelectorAll('.cofly .cofav,.cofly .cofbub')){if(!visible(f))continue;const r=f.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)problems.push('Trainerbild verdeckt die gelöste Stellung')}}}
     for(const bub of document.querySelectorAll('.cofbub')){if(!visible(bub))continue;const r=bub.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top&&/Gelöst|Auf Anhieb|Stark|Gefunden/.test(bub.textContent))problems.push('Lob verdeckt die Lösung')}}
-    if(document.body.classList.contains('zen1')||document.body.classList.contains('zen2')){
+    {const av=document.querySelector('#zcoav');if(av&&visible(av)&&getComputedStyle(av).backgroundSize!=='cover')problems.push('Trainerbild neben Gelöst nicht ausgefüllt')}
+    const zenOn=document.body.classList.contains('zen1')||document.body.classList.contains('zen2'),zv=document.querySelector('#zen .zbbox')
+    if(innerWidth>=700&&zv&&visible(zv)){if(!zenOn)problems.push('Analyse ab 700 px ohne Brettlayout')
      const bx=document.querySelector('#zen .zbbox').getBoundingClientRect(),k=bx.width
      if(k<383||k>641)problems.push('Analysebrett außerhalb 384–640: '+Math.round(k))
      if(window.scrollY===0){if(bx.bottom>innerHeight+1)problems.push('Analysebrett nicht vollständig im ersten Ausschnitt')
@@ -289,6 +298,8 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>!!(HJ.s.mg&&HJ.s.mg.wuerfel)))failures.push([file,'Zurück hat die Geschichte verbraucht'])
    }catch(e){failures.push([file,e.message])}
   }
+  if(tab==='restzeit')restzeit=await page.locator('#tddur').textContent()
+  if(tab==='restplan'){const t=await page.locator('.tdph span').textContent();if(!restzeit||!t.endsWith(restzeit))failures.push([file,'Restzeit verschieden: '+restzeit+' / '+t])}
   if(tab==='spielpartie'){
    try{
     await page.locator('#board').focus()
@@ -404,9 +415,9 @@ async function breiten(browser){
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
-  for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
-  await prologue(browser,390,844,'dark')
-  await breiten(browser)
+  if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
+  if(!process.env.ONLY){await prologue(browser,390,844,'dark')
+  await breiten(browser)}
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))

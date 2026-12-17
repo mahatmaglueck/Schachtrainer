@@ -312,7 +312,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=9bdd2226b4',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=42db0213a8',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -2730,7 +2730,7 @@ function pvApply(){
 function pvBack(){PV.on=false;pvApply();window.scrollTo(0,0);$('tvgames')?.focus({preventScroll:true})}
 function pvRender(){
  if(typeof srvPvRender==='function'){srvPvRender();return}
- $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Partien speichern und von Lichess oder Chess.com holen geht mit deinem Server. Eine PGN kannst du trotzdem öffnen.','Saving games and fetching them from Lichess or Chess.com needs your server. You can still open a PGN.']))}</p>`
+ $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.','Without your server you can open a PGN file without an account.']))}</p>`
  $('pvgo').classList.add('hide');$('pvacct').classList.add('hide')
 }
 /* Profilzeile: immer sichtbar, direkt unter dem Profilkopf */
@@ -3347,9 +3347,9 @@ function renderPuzzle(){
    const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
    lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
    // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
-   {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="coav zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
+   {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
    const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
-   renderCommentP(tx,{kurz:cc.kurz,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
+   renderCommentP(tx,{kurz:cc.kurz,lehr:s?pMateLesson(pEndFen()):'',besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
   }
  }
@@ -3364,8 +3364,15 @@ function renderPuzzle(){
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
 }
+/* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
+   Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */
+function pMateLesson(fen){try{const g=new Chess(fen);if(!g.in_checkmate()||g.turn()!=='w')return'';const q=g.get('h4'),k=g.get('e1');
+ if(!q||q.type!=='q'||q.color!=='b'||!k||k.type!=='k'||k.color!=='w'||g.get('g3')||g.get('f2'))return'';
+ return stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','The queen gives check on h4. On the diagonal to the king, f2 is free.'])}catch(e){stErr(e);return''}}
+function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}
 function renderCommentP(el,c){
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
+ if(c.lehr){const l=document.createElement('p');l.className='zlehr';l.textContent=c.lehr;el.appendChild(l)}
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
  if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
 }
@@ -3894,7 +3901,7 @@ function pvStatus(){
 function srvPvRender(){
  const N=L.names||{},rows=[['lichess','Lichess'],['chesscom','Chess.com']].filter(([k])=>N[k]),x=impGet()
  const failed=IMP_SRC.filter(k=>N[k]&&x[k]&&x[k].name===N[k]&&x[k].err)
- $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Trag deinen Namen bei Lichess oder Chess.com ein. Du kannst auch ohne Konto eine PGN importieren.','Enter your Lichess or Chess.com name. You can also import a PGN without an account.']))}</p>`
+ $('pvnames').innerHTML=rows.length?rows.map(([k,n])=>`<span>${n} · ${esc(N[k])}</span>`).join(''):`<p class="hint">${esc(stT(['Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto.','Connect your game account or open a PGN file without an account.']))}</p>`
  $('pvauto').textContent=rows.length&&impAutoOn()?stT(['Automatischer Abruf aktiv','Automatic fetch on']):''
  const go=$('pvgo');go.classList.remove('hide');$('pvacct').classList.toggle('hide',!rows.length)
  go.disabled=!!L.importing
@@ -5787,7 +5794,7 @@ function tdRender(){
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
 <small>${esc(stT(['Deine Reise','Your journey']))}${a?' · '+esc(HJT('chapter'))+' '+chI:''}</small>
-<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('journey.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
+<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('home.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button>
 </div>
 `;
  stgApply()

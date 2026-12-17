@@ -387,7 +387,7 @@ async function checkSameRemaining(w){
 async function checkPackC(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
  // 09: genau ein aktueller Hauptbereich, synchron zur sichtbaren Klasse
- for(const v of ['heute','train','spielen','held','coach']){run(`goTab('${v}')`)
+ for(const v of ['heute','train','spielen','held','trainer']){run(`goTab('${v}')`)
   const cur=all('#sw [aria-current="page"]'),on=all('#sw button.on');assert.equal(cur.length,1,v);assert.equal(cur[0],on[0],v)}
  // 08: erste Handlung nach Modus und Farbe, vor der Namensgeschichte
  run("goTab('train');setView('auto');side='w';setMode('learn',true);ply=0;draw()")
@@ -407,6 +407,28 @@ async function checkPackC(w){
  run(`ls.set('ot-spsave',${JSON.stringify(save)})`);q('#spback').click();q('#scur [data-sp=resume]').click()
  assert.equal(run('SP.say'),'')
  run("reqId++;ls.set('ot-spsave','');setView('coach')")
+}
+async function checkPackD(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ // 13: klassische Reiseansicht – eigene Aktion „Zu den Kapiteln“, Reiterbeschriftung „Kapitel“ unverändert
+ const jv=run("ls.get('ot-journey-view','')")
+ run("ls.set('ot-journey-view','classic');goTab('train');goTab('heute')")
+ assert.ok(q('#tdreise').textContent.includes(run("T('home.chapters')")))
+ assert.equal(q('#tdreise').querySelectorAll('a,button').length,0)
+ assert.equal(run("T('journey.chapters')"),'Kapitel')
+ run("ls.set('ot-journey-view','map');goTab('train');goTab('heute')");assert.ok(q('#tdreise').textContent.includes('Zur Karte'))
+ run(`ls.set('ot-journey-view',${JSON.stringify(jv)})`)
+ // 14: Dateiimport ohne Konto ausdrücklich erlaubt, zweite Taste neutral
+ {const n0=run('JSON.stringify(L.names||{})');run('L.names={};srvPvRender()');assert.match(q('#pvnames').textContent,/Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto\./);assert.ok(q('#pvgo').classList.contains('pri'));run(`L.names=${n0};srvPvRender()`)}
+ assert.ok(!q('#pvpgn').classList.contains('pri'))
+ // 15: Lehrsatz nur für das belegte Mattbild, geprüft an der tatsächlichen Stellung
+ const L=run("stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','x'])")
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3')"),L)       // Narrenmatt
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/5PPq/8/PPPPP2P/RNBQKBNR w KQkq - 1 3')"),L)       // Zugumstellung: andere Bauernzüge, gleiches Bild
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5PP1/PPPPP3/RNBQKBNR w KQkq - 1 3')"),'')     // Diagonale bei g3 blockiert
+ assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/7q/5P2/PPPPP1PP/RNBQKBNR w KQkq - 1 2')"),'')     // nur Schach
+ assert.equal(run("pMateLesson('6k1/5ppp/8/8/8/8/8/R5K1 b - - 0 1')"),'')                               // anderes Matt / anderes Bild
+ assert.equal(run("pMateLesson('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1')"),'')                               // Grundreihenmatt
 }
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -1173,14 +1195,14 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
   lw.document.querySelector('#tdgo').click()
-  assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
+  assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title: '+lw.document.querySelector('.tdrow b').textContent+' | '+d.ui['Kennenlernen']);
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
   assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang)
   lw.eval("setView('training')")

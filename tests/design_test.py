@@ -53,6 +53,12 @@ def issues(name, text, tokens):
         # Partien-Import hat genau einen Ort: Profil → Meine Partien (kein Zahnrad-Eintrag, keine Freischaltung).
         for m in re.finditer(r'''id\s*=\s*["']zimp["']|["']#zimp["']|\$\(\s*["']zimp["']\s*\)''',text):
             yield 'Import nur in Meine Partien',m.start()
+        # Bedienbare Segmente brauchen eine kräftige Textrolle (mindestens 4,5:1); gedämpfte Farbe nur für Hinweise.
+        for m in re.finditer(r'\.seg\s+button\s*\{[^{}]*?(?<![\w-])color\s*:\s*var\(--mute\)',text):
+            yield 'Segmenttext zu schwach',m.start()
+        # Das Zugrecht darf nicht allein über Erfolgsfarbe lesbar sein.
+        for m in re.finditer(r'\.obst\.me\s*\{[^{}]*?(?<![\w-])color\s*:\s*var\(--ok\)',text):
+            yield 'Zugrecht nur farbig',m.start()
         for block in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
             if not re.search(r'\.(?:mgcard|mggrid|mgic|mgst|mgmeta|mgtx|mgscore|nbList|nbIntro|nbkind|nbsoon|nbTask|nbGo|nb)\b',block[1]):
                 continue
