@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.41.0 – 2026-12-17
+- Reise: Alle **Nebenabenteuer** stehen jetzt in einer gemeinsamen Liste unter Karte und Kapiteln – Kalenderblätter, der gefrorene See, Revanchen und die Minispiele. Zuerst kommt, was bald abläuft.
+- Minispiele sind Nebenabenteuer mit eigener kleiner Geschichte: Beim ersten Start erzählen Lotte, Ben, Mira, dein Schatten und Vera, worum es geht. Danach geht es direkt ans Brett, mit einem Tipp. Deine Sterne bleiben erhalten.
+- Kommende Kalenderblätter siehst du vorab als „Bald verfügbar“ – doppelt so lange, wie sie später offen sind (der Bett-Tag z. B. ab 13. Dezember).
+- „Beenden“ am Minispielbrett bringt dich genau zu deiner Kachel zurück.
+
 ## 1.40.0 – 2026-12-17
 - Neu in Gustavs Narrenkalender: **Nicht-das-Bett-machen-Tag** (21.12., zur längsten Nacht des Jahres). Erna liest Gustav das Extrablatt des Bauernhainer Boten vor – Lotte hat einen Tag ohne Pflichtzug erkämpft, und plötzlich steht die Dorfuhr still. Du lernst den Zugzwang im Bauernendspiel und spielst gegen Lotte, während dein König im Bett bleibt. Belohnung: der Schlafmützen-Sticker.
 - Jedes Kalenderblatt kann jetzt eine eigene Laufzeit haben. Der Bett-Tag ist vom 21. bis 24. Dezember offen, alle anderen Blätter weiterhin eine Woche.

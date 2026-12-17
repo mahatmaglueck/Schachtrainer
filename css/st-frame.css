@@ -1647,24 +1647,26 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 }
 
 /* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
-.mgreise{margin-top:calc(var(--sp-1) * 2.5)}
-.mgtoggle{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;border:1px solid var(--line);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.75) calc(var(--sp-1) * 3.75);background:var(--surf);color:var(--acc);font-weight:var(--fw-b);font-size:var(--fs-m);cursor:pointer}
-.mgtoggle span{overflow-wrap:anywhere;min-width:0}
-.mgtoggle .ic:last-child{transition:transform .2s var(--ease)}
-.mgreise.open .mgtoggle .ic:last-child{transform:rotate(180deg)}
-.mggrid[hidden]{display:none}
-.mgscore,.mgic{background:var(--acc-soft);color:var(--acc);border-radius:var(--r-pill)}
-.mgscore{padding:var(--sp-1) var(--sp-3);white-space:nowrap;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
-.mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
-.mgcard{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);color:var(--ink);font:inherit;text-align:start;min-width:0;min-height:var(--tap);cursor:pointer}
-.jrTabs button:focus-visible,#hjJournal .hjch:focus-visible,.jrExtra .hjch:focus-visible,.mgcard:focus-visible,.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
-@media(hover:hover){.mgcard:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--card))}}
-.mgic{display:grid;place-items:center;flex:0 0 var(--tap);height:var(--tap)}
-.mgic .ic{width:var(--sp-5);height:var(--sp-5)}
-.mgtx{display:grid;gap:var(--sp-1);flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
-.mgtx b{font-size:var(--fs-l);font-weight:var(--fw-b)}
-.mgtx small{font-size:var(--fs-s);color:var(--mute)}
-.mgmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1);color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-m)}
+/* Nebenabenteuer: eine Liste, eine Kachelart (hjch.nb) unter Karte und Kapitel */
+.nbList{margin-top:var(--sp-5)}
+.nbList .gl-h{display:flex;align-items:center;gap:var(--sp-2)}
+.jrExtra .hjch.nb{align-items:flex-start;min-height:var(--tap);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.jrExtra .hjch.nb .hjcht{display:grid;gap:var(--sp-1);flex:1;line-height:1.35}
+.jrExtra .hjch.nb b{font-size:var(--fs-l);font-weight:var(--fw-b);color:var(--ink)}
+.jrExtra .hjch.nb small{font-size:var(--fs-s);color:var(--mute)}
+.jrExtra .hjch.nb .nbkind,.nbIntro .nbkind{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-b)}
+.nbkind .ic{width:1em;height:1em;flex:0 0 auto}
+.jrExtra .hjch.nb small .ic{width:1em;height:1em;vertical-align:-0.125em}
+.jrExtra .hjch.nb[disabled]{cursor:default;opacity:1}
+.jrExtra .hjch.nb[disabled]:active{transform:none}
+.hjimg.nbsoon{background:var(--acc-soft);color:var(--mute)}
+.hjimg.nbsoon .ic{width:var(--sp-6);height:var(--sp-6)}
+@media(hover:hover){.jrExtra .hjch.nb:not([disabled]):hover{border-color:var(--acc)}}
+.nbIntro .nbTask{display:grid;gap:var(--sp-1)}
+.nbGo{margin-top:var(--sp-4)}
+.nbGo .btn{width:100%;min-height:var(--tap)}
+.nbList .gl-h:focus-visible,.nbIntro .hjtitle:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.jrTabs button:focus-visible,#hjJournal .hjch:focus-visible,.jrExtra .hjch:focus-visible,.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .mgst{white-space:nowrap;font-size:var(--fs-m);color:var(--acc)}
 .mgst span{color:var(--mute)}
 

@@ -187,6 +187,36 @@ async function checkArchive(w,wait){
  run(start+"PG.over={why:'time',res:'0-1'};finishTrainerGame()")
  assert.equal(run('game.__archive'),undefined)
 }
+function checkSideAdventures(w){
+ const run=code=>w.eval(code)
+ const kinds=d=>run(`nbItems(null,new Date(${d})).map(e=>e.kind+':'+(e.c?e.c.id:e.id||e.s.k))`)
+ // Vorschau = doppelte Laufzeit vor dem Start: Bett-Tag (4 Tage) ab 13.12. „bald“, 21.–24.12. „nur kurz“, ab 25.12. weg
+ assert.ok(!kinds('2026,11,12,23,59').includes('soon:bett'))
+ assert.ok(kinds('2026,11,13,0,1').includes('soon:bett'))
+ assert.ok(kinds('2026,11,20,23,59').includes('soon:bett'))
+ assert.ok(kinds('2026,11,21,0,1').includes('short:bett'))
+ assert.ok(kinds('2026,11,24,23,59').includes('short:bett'))
+ assert.ok(!kinds('2026,11,25,0,1').some(k=>k.endsWith(':bett')))
+ // Jahreswechsel: Quietscheentchen (13.1., 7 Tage) erscheint ab 30.12. als Vorschau
+ assert.ok(!kinds('2026,11,29,12').includes('soon:quak'))
+ assert.ok(kinds('2026,11,30,12').includes('soon:quak'))
+ assert.equal(run("narLeft(HNAR.find(c=>c.id==='bett'),new Date(2026,11,21,9))"),4)
+ assert.equal(run("narLeft(HNAR.find(c=>c.id==='bett'),new Date(2026,11,24,9))"),1)
+ // Reihenfolge der Arten ist fest, Minispiele in Kapitelfolge
+ const order=['short','season','rival','mini','soon']
+ for(const d of ['2026,11,22,12','2026,11,30,12','2026,2,10,12']){
+  const k=kinds(d).map(x=>order.indexOf(x.split(':')[0]))
+  assert.equal(JSON.stringify(k),JSON.stringify([...k].sort((a,b)=>a-b)),d+' '+kinds(d).join(','))
+ }
+ const minis=run("nbItems(null,new Date()).filter(e=>e.kind==='mini').map(e=>mgChIdx(e.id))")
+ assert.equal(JSON.stringify(minis),JSON.stringify([...minis].sort((a,b)=>a-b)))
+ // „Bald verfügbar“ ist ein nativ deaktivierter Button ohne Startfunktion
+ const html=run("nbTile({kind:'soon',c:HNAR.find(c=>c.id==='bett'),start:new Date(2026,11,21)})")
+ assert.match(html,/ disabled>/)
+ assert.doesNotMatch(html,/data-hjch|data-mg/)
+ // Alle Minispiele haben Ort, Geschichte, Aufgabe und Tipp
+ assert.equal(run("MG_IDS.filter(id=>!(MG[id].place&&MG[id].story.length>=1&&MG[id].task&&MG[id].tip)).length"),0)
+}
 function checkFoolsCalendar(w){
  const run=code=>w.eval(code),bett="HNAR.find(c=>c.id==='bett')"
  // Anzeigedauer je Blatt: der Bett-Tag ist vom 21. bis 24.12. offen, andere Blätter weiter 7 Tage
@@ -220,8 +250,8 @@ function checkJourneyHistory(w){
  run("ls.set('ot-endg',JSON.stringify({kpk:{help:true}}));hjRender()")
  assert.equal(q('.passable'),null)
  run("HJ.s.th={fork:1};ls.set('ot-nartest',HNAR[0].id);hjRender()")
- assert.ok(q('[data-a=side-quak]'))
- q('[data-a=side-quak]').click()
+ assert.ok(q('.nbList [data-hjch=quak]'))
+ q('.nbList [data-hjch=quak]').click()
  assert.equal(run('HJ.open'),run('HNAR[0].id'))
  run("HJ.open=null;ls.set('ot-nartest','')")
  run("ls.set('ot-endg',JSON.stringify({kpk:{help:false}}));hjRender()")
@@ -269,7 +299,7 @@ function checkAtlas(w,lang){
  assert.equal(run('HJ.s.pub'),pub)
  q('#jrPrefs [data-x]').click()
  tab('diary')
- assert.equal(q('#hview .mgreise'),null)
+ assert.equal(q('#hview .nbList'),null)
  assert.ok(q('#hjprolb')&&q('#hjfigb'))
  assert.equal(q('[data-memory]'),null)
  tab('chapters')
@@ -278,15 +308,29 @@ function checkAtlas(w,lang){
  assert.equal(q('#hjJournal [data-hjch="festung"]'),null)
  run('hjRender()')
  assert.ok(q('#hjJournal'))
- assert.ok(q('#hview .mgreise [data-mg=bauern]'))
+ assert.ok(q('#hview .nbList [data-mg=bauern]'))
+ assert.equal(w.document.querySelectorAll('#hview .nbList').length,1)
+ assert.equal(q('#hview .mgreise,#hview .mgtoggle,#hview .mgcard'),null)
  assert.equal(q('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'),null)
  tab('map')
  assert.ok(q('#hjAtlas')&&!q('#hjJournal'))
  q('[data-a="enter"]').click()
  assert.equal(run('HJ.open'),'dorf')
  assert.equal(w.document.querySelectorAll('#hview [data-mg]').length,1)
+ // Erststart: Geschichte zuerst, Zurück verbraucht sie nicht, „Ans Brett“ markiert sie als gesehen
+ run('if(HJ.s.mg)delete HJ.s.mg.bauern')
  q('#hview [data-mg=bauern]').click()
+ assert.ok(q('#mgIntro'))
+ assert.notEqual(run('mode'),'mini')
+ assert.equal(w.document.querySelectorAll('#mgIntro .pri').length,0)
+ assert.equal(w.document.querySelectorAll('#mgIntro .hjp').length,3)
+ q('#hjback').click()
+ assert.equal(run('!!(HJ.s.mg&&HJ.s.mg.bauern)'),false)
+ assert.ok(q('#hview [data-mg=bauern]'))
+ q('#hview [data-mg=bauern]').click()
+ q('#mgGo').click()
  assert.equal(run('mode'),'mini')
+ assert.equal(run('HJ.s.mg.bauern.seen'),1)
  assert.ok(q('#sw [data-v=held].on'))
  assert.ok(q('#spielbox.hide'))
  assert.ok(q('#mgOpponent:not(.hide) [data-mgo]'))
@@ -297,6 +341,10 @@ function checkAtlas(w,lang){
  assert.equal(run('HJ.open'),'dorf')
  assert.equal(q('#mgOpponent [data-mgo]'),null)
  assert.ok(q('#hjback'))
+ assert.ok(q('#hview [data-mg=bauern]'))
+ q('#hview [data-mg=bauern]').click()
+ assert.equal(run('mode'),'mini')
+ q('#prepb').click()
  run("HJ.open=null;HCH.slice(0,4).forEach((c,i)=>c.steps.forEach(s=>HJ.s.done[s.k]=100+i));hjRender()")
  assert.ok(q('.stop.hero[data-a="visit-hoehle"]'))
  assert.equal(w.document.querySelectorAll('#hjAtlas .stop').length,5)
@@ -412,7 +460,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);await checkArchive(w,wait);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

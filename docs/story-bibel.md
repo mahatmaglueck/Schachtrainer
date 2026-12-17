@@ -97,6 +97,7 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 | **Dorfturnier** | 4–8 Figuren der Geschichte, K.-o., Pokal. | Teilnehmer, Bedenkzeit |
 | **Würfel-Episoden** | Kurze Nebenquest aus den Tabellen unten. | Tabellen |
 | **Persönliche Quests** | Aus dem Fehlerprofil des Spielers (häufigstes Motiv, schwächste Phase). | Motiv → Auftraggeber |
+| **Minispiel** | Kleine Schachvariante an einem Ort der Reise, mit kurzer Geschichte beim ersten Start. | Eintrag in `MG` (siehe unten) |
 | **Narrenkalender** | Kurioser, nicht religiöser Gedenktag als Mini-Kapitel (2 Stationen: Aufgabe, dann Duell mit Bedingung). Kehrt jedes Jahr wieder. Erzählt aus Bauernhain, gern als Zeitungsmeldung („Bauernhainer Bote“). | Eintrag in `HNAR` (`35-held-narrenkalender.js`) |
 
 ### Narrenkalender-Blätter
@@ -107,6 +108,18 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 - Neue Gastfigur nur mit Porträt (`big:true`, siehe Regel in Abschnitt 3), sonst bekannte Figuren einsetzen.
 - Duell-Bedingungen (`cond`): `caps`, `ncaps`, `castle`, `minMoves`, `maxMoves`, `kingRest` (König bewegt sich bis Zug N nur zur Rochade).
 - Alle Texte zusätzlich in `l10n/ui.csv` in allen elf Sprachen.
+
+### Minispiele als Nebenabenteuer
+
+Jedes Minispiel in `MG` (`43-minispiele.js`) trägt seine kleine Geschichte selbst – sie erscheint beim ersten Start, danach geht es direkt ans Brett:
+
+| Feld | Inhalt |
+|---|---|
+| `ch`, `opp` | Kapitel (Ort) und Standardgegner aus der Geschichte |
+| `place` | Ortsname wie auf der Karte, `['Deutsch','English']` |
+| `story` | 1–2 kurze Absätze aus Ort und Gegner, `{n}` für den Spielernamen |
+| `task` | „Deine Aufgabe“ in einem Satz (Siegbedingung) |
+| `tip` | ein Tipp, der bei jedem Start am Brett steht |
 
 ### Würfeltabellen für Episoden (je W6)
 

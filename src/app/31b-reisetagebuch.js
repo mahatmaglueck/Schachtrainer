@@ -19,19 +19,10 @@ function hjOverview(el){
   else html+=`<div id="hjJournal" class="hjmap">${HCH.filter(hjChOpen).reverse().map(c=>hjChapterTile(c,a)).join('')}</div>`
   const sk=HCH.find(hjCanSkip)
   if(sk)html+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`
-  const rev=hjRevs()[0]
-  const extras=tab==='chapters'?hjSideOpen():[]
-  if(extras.length||rev){
-   html+=`<h3 class="gl-h">${icon('sparkle')} ${esc(T('journey.side'))}</h3><div class="jrExtra">${extras.map(c=>hjChapterTile(c,hjSideActive(c))).join('')}`
-   if(rev){
-    const b=CHARS.find(c=>c.id===rev.task.bot)
-    html+=`<button class="hjch" data-hjrev="${rev.k}">${icon('swords')} ${esc(HJT('revtx',{n:b?.n||rev.task.bot}))}</button>`
-   }
-   html+='</div>'
-  }
  }
  el.innerHTML=html
- if(tab!=='diary')mgReiseCard(el)
+ /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
+ if(tab!=='diary')nbList(el)
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey
@@ -44,9 +35,8 @@ function hjOverview(el){
  hjImgs(el)
  hjBind(el)
  if(HJ.diary)hjDiaryBind(el)
- const skip=el.querySelector('[data-hjskip]'),rev=el.querySelector('[data-hjrev]')
+ const skip=el.querySelector('[data-hjskip]')
  if(skip)skip.onclick=()=>hjSkip(HCH.find(c=>c.id===skip.dataset.hjskip))
- if(rev)rev.onclick=()=>hjDuel(hjStep(rev.dataset.hjrev),true)
  if($('hjngpb'))$('hjngpb').onclick=hjNgp
 }
 

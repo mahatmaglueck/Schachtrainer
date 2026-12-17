@@ -1651,24 +1651,26 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 }
 
 /* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
-.mgreise{margin-top:calc(var(--sp-1) * 2.5)}
-.mgtoggle{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);width:100%;border:1px solid var(--line);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.75) calc(var(--sp-1) * 3.75);background:var(--surf);color:var(--acc);font-weight:var(--fw-b);font-size:var(--fs-m);cursor:pointer}
-.mgtoggle span{overflow-wrap:anywhere;min-width:0}
-.mgtoggle .ic:last-child{transition:transform .2s var(--ease)}
-.mgreise.open .mgtoggle .ic:last-child{transform:rotate(180deg)}
-.mggrid[hidden]{display:none}
-.mgscore,.mgic{background:var(--acc-soft);color:var(--acc);border-radius:var(--r-pill)}
-.mgscore{padding:var(--sp-1) var(--sp-3);white-space:nowrap;font-size:var(--fs-s);font-variant-numeric:tabular-nums}
-.mggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
-.mgcard{display:flex;align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);color:var(--ink);font:inherit;text-align:start;min-width:0;min-height:var(--tap);cursor:pointer}
-.jrTabs button:focus-visible,#hjJournal .hjch:focus-visible,.jrExtra .hjch:focus-visible,.mgcard:focus-visible,.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
-@media(hover:hover){.mgcard:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 5%,var(--card))}}
-.mgic{display:grid;place-items:center;flex:0 0 var(--tap);height:var(--tap)}
-.mgic .ic{width:var(--sp-5);height:var(--sp-5)}
-.mgtx{display:grid;gap:var(--sp-1);flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.35}
-.mgtx b{font-size:var(--fs-l);font-weight:var(--fw-b)}
-.mgtx small{font-size:var(--fs-s);color:var(--mute)}
-.mgmeta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-1);color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-m)}
+/* Nebenabenteuer: eine Liste, eine Kachelart (hjch.nb) unter Karte und Kapitel */
+.nbList{margin-top:var(--sp-5)}
+.nbList .gl-h{display:flex;align-items:center;gap:var(--sp-2)}
+.jrExtra .hjch.nb{align-items:flex-start;min-height:var(--tap);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.jrExtra .hjch.nb .hjcht{display:grid;gap:var(--sp-1);flex:1;line-height:1.35}
+.jrExtra .hjch.nb b{font-size:var(--fs-l);font-weight:var(--fw-b);color:var(--ink)}
+.jrExtra .hjch.nb small{font-size:var(--fs-s);color:var(--mute)}
+.jrExtra .hjch.nb .nbkind,.nbIntro .nbkind{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-b)}
+.nbkind .ic{width:1em;height:1em;flex:0 0 auto}
+.jrExtra .hjch.nb small .ic{width:1em;height:1em;vertical-align:-0.125em}
+.jrExtra .hjch.nb[disabled]{cursor:default;opacity:1}
+.jrExtra .hjch.nb[disabled]:active{transform:none}
+.hjimg.nbsoon{background:var(--acc-soft);color:var(--mute)}
+.hjimg.nbsoon .ic{width:var(--sp-6);height:var(--sp-6)}
+@media(hover:hover){.jrExtra .hjch.nb:not([disabled]):hover{border-color:var(--acc)}}
+.nbIntro .nbTask{display:grid;gap:var(--sp-1)}
+.nbGo{margin-top:var(--sp-4)}
+.nbGo .btn{width:100%;min-height:var(--tap)}
+.nbList .gl-h:focus-visible,.nbIntro .hjtitle:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.jrTabs button:focus-visible,#hjJournal .hjch:focus-visible,.jrExtra .hjch:focus-visible,.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .mgst{white-space:nowrap;font-size:var(--fs-m);color:var(--acc)}
 .mgst span{color:var(--mute)}
 
@@ -4095,7 +4097,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=fd6eec4a01',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=a23ae59d76',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -7349,7 +7351,7 @@ $('rep').onchange=()=>{const v=$('rep').value;$('rep').value=curRep();guard(()=>
 $('pickedit').onclick=()=>pickOpen(true);
 /* ================= Heldenreise ================= */
 const HJ_IMG=(window.__NC&&window.__NC.img)||'img/hero/';
-const HJ={s:null,me:null,open:null,board:null,read:null,det:null};
+const HJ={s:null,me:null,open:null,board:null,read:null,det:null,mgIntro:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
 const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
 const HJ_DE=()=>LANG=='de';
@@ -7648,12 +7650,14 @@ function hjProSpot(sc){
 function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
- const focused=el.querySelector('.mgcard:focus')?.dataset.mg
+ const focused=el.querySelector('[data-mg]:focus')?.dataset.mg
  const restore=()=>{if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
+ if(HJ.mgIntro&&MG[HJ.mgIntro]){nbIntro(el,HJ.mgIntro);return}
+ HJ.mgIntro=null
  if(HJ.open){
   const chapter=HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null)
   hjRenderCh(el,chapter)
-  if(chapter)mgReiseCard(el,chapter.id)
+  if(chapter)nbList(el,chapter.id)
   restore()
   return
  }
@@ -7754,19 +7758,10 @@ function hjOverview(el){
   else html+=`<div id="hjJournal" class="hjmap">${HCH.filter(hjChOpen).reverse().map(c=>hjChapterTile(c,a)).join('')}</div>`
   const sk=HCH.find(hjCanSkip)
   if(sk)html+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`
-  const rev=hjRevs()[0]
-  const extras=tab==='chapters'?hjSideOpen():[]
-  if(extras.length||rev){
-   html+=`<h3 class="gl-h">${icon('sparkle')} ${esc(T('journey.side'))}</h3><div class="jrExtra">${extras.map(c=>hjChapterTile(c,hjSideActive(c))).join('')}`
-   if(rev){
-    const b=CHARS.find(c=>c.id===rev.task.bot)
-    html+=`<button class="hjch" data-hjrev="${rev.k}">${icon('swords')} ${esc(HJT('revtx',{n:b?.n||rev.task.bot}))}</button>`
-   }
-   html+='</div>'
-  }
  }
  el.innerHTML=html
- if(tab!=='diary')mgReiseCard(el)
+ /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
+ if(tab!=='diary')nbList(el)
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey
@@ -7779,9 +7774,8 @@ function hjOverview(el){
  hjImgs(el)
  hjBind(el)
  if(HJ.diary)hjDiaryBind(el)
- const skip=el.querySelector('[data-hjskip]'),rev=el.querySelector('[data-hjrev]')
+ const skip=el.querySelector('[data-hjskip]')
  if(skip)skip.onclick=()=>hjSkip(HCH.find(c=>c.id===skip.dataset.hjskip))
- if(rev)rev.onclick=()=>hjDuel(hjStep(rev.dataset.hjrev),true)
  if($('hjngpb'))$('hjngpb').onclick=hjNgp
 }
 
@@ -8401,7 +8395,7 @@ const HNAR=[
    ['Erna setzt die Lesebrille auf und schlägt den Bauernhainer Boten auf. Gustav sitzt neben ihr am Ofen, die Hände um eine Tasse Tee. „Lies vor“, sagt er. „Ich höre.“ Erna räuspert sich: „Extrablatt. Heute bleibt jedes Bett ungemacht!“',
     '„Mit vierundsechzig Unterschriften – eine für jedes Feld – hat Lotte vom Wirtshaus beim Bürgermeister den Nicht-das-Bett-machen-Tag erkämpft. Der Bürgermeister unterschrieb im Schlafanzug und mit nur einem offenen Auge. Ab sofort gilt: Kein Kissen wird geschüttelt, keine Decke gefaltet. Und Figuren, die keine Lust haben, müssen nicht ziehen.“',
     'Erna lässt die Zeitung sinken. „Figuren, die nicht ziehen müssen? Das gibt Ärger, mein Schatz.“ Draußen brennen die Laternen schon am Nachmittag – heute ist die längste Nacht des Jahres. Gustav legt den Kopf schief und zählt leise. „Seltsam“, murmelt er. „Die Dorfuhr tickt nicht mehr.“'],
-   ['Erna puts on her reading glasses and opens the Bauernhain Herald. Gustav sits beside her at the stove, his hands around a cup of tea. “Read it to me,” he says. “I’m listening.” Erna clears her throat: “Special edition. Today every bed stays unmade!”',
+   ['Erna puts on her reading glasses and opens the Pawnhollow Herald. Gustav sits beside her at the stove, his hands around a cup of tea. “Read it to me,” he says. “I’m listening.” Erna clears her throat: “Special edition. Today every bed stays unmade!”',
     '“With sixty-four signatures – one for every square – Lotte from the inn has won Don’t Make Your Bed Day from the mayor. The mayor signed in his pyjamas with only one eye open. From now on: no pillow gets shaken, no blanket gets folded. And pieces that don’t feel like it don’t have to move.”',
     'Erna lowers the paper. “Pieces that don’t have to move? That means trouble, my dear.” Outside, the lanterns are already lit in the afternoon – tonight is the longest night of the year. Gustav tilts his head and counts quietly. “Strange,” he murmurs. “The village clock has stopped ticking.”'],
    {type:'count',m:'end',n:1,go:'endspiel',eg:'kpk',goT:'Ein Endspiel spielen',goT_en:'Play an endgame',say:'Im Schach gibt es keinen freien Tag, Kind. Wer am Zug ist, muss ziehen – auch wenn er lieber liegen bliebe. Bring den Bauern durch: Stell dich dem König gegenüber, bis er ausweichen muss.',say_en:'There’s no day off in chess, child. Whoever is to move must move – even if they’d rather stay in bed. Get the pawn through: face the king until he has to step aside.'},
@@ -8422,9 +8416,17 @@ Object.assign(HJ_DS,{
  nb2:{start:['Ich spiel im Schlafanzug. Das zählt doppelt!'],win:['Gewonnen – und ich hab nicht mal die Decke weggelegt!'],lose:['Na gut … ich mach mein Bett. Aber nur heute.'],start_en:['I’m playing in my pyjamas. That counts double!'],win_en:['Won – and I didn’t even put my blanket down!'],lose_en:['Fine … I’ll make my bed. But only today.']},
  nr2:{start:['Arrr! Klar zum Entern!'],win:['Ho-ho! Ab ins Beiboot mit dir, Landratte!'],lose:['Bei meinem Holzbein … du bist ein echter Seebär!'],start_en:['Arrr! Ready to board!'],win_en:['Ho-ho! Into the dinghy with you, landlubber!'],lose_en:['By my wooden leg … you’re a real old sea dog!']}});
 function narDays(c){return c&&c.days>0?c.days:NAR_DAYS}
-function narStart(c,now){now=now||new Date();const y=now.getFullYear();for(const yy of[y,y-1]){const s=c.d(yy);s.setHours(0,0,0,0);if(now>=s&&now<new Date(s.getTime()+narDays(c)*HJ_DAY))return s}return null}
+/* Kalendertage statt Millisekunden: bleibt über Sommerzeit und Jahreswechsel richtig */
+function narAdd(d,n){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()+n);return x}
+function narStart(c,now){now=now||new Date();const y=now.getFullYear();for(const yy of[y,y-1]){const s=c.d(yy);s.setHours(0,0,0,0);if(now>=s&&now<narAdd(s,narDays(c)))return s}return null}
+/* Vorschau „Bald verfügbar“: doppelte Laufzeit vor dem Start (S − 2·D bis S − 1) */
+function narSoon(c,now){now=now||new Date();const y=now.getFullYear();for(const yy of[y,y+1]){const s=c.d(yy);s.setHours(0,0,0,0);if(now<s&&now>=narAdd(s,-2*narDays(c)))return s}return null}
+/* Verbleibende offene Tage einschließlich heute (1 = nur heute) */
+function narLeft(c,now){now=now||new Date();const s=narStart(c,now);if(!s)return narDays(c);const end=narAdd(s,narDays(c));let n=0;for(let d=narAdd(now,0);d<end;d=narAdd(d,1))n++;return n}
 function narTest(){return ls.get('ot-nartest','')}
-function narOpen(c){return narTest()==c.id||!!narStart(c)}
+function narOpen(c){return narOpenAt(c)}
+/* narOpen wird auch als filter-Callback benutzt (zweites Argument = Index), deshalb Datum nur hier */
+function narOpenAt(c,now){return narTest()==c.id||!!narStart(c,now)}
 function narNext(c){const now=new Date(),y=now.getFullYear();let s=c.d(y);s.setHours(0,0,0,0);if(s<now&&!narStart(c))s=c.d(y+1);return narStart(c)||s}
 function narFmt(d){try{return d.toLocaleDateString(LANG||'de',{day:'numeric',month:'long'})}catch(e){return d.getDate()+'.'+(d.getMonth()+1)+'.'}}
 function narHave(c){return!!(HJ.s.nar||{})[c.id]}
@@ -9153,11 +9155,9 @@ function markup(){
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
   ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
- // Abzweigungen bleiben erreichbar, auch wenn der Wegpunkt bereits verblasst ist.
- const sides=hjSideOpen().filter(c=>c.nar||!at('win1')?.open||hjChDone(c))
- const detours=sides.map(c=>button(icon(c.nar?'flag':'snow',17)+esc(HL(c,'t'))+' · '+esc(hjSideLbl(c)),'side-'+c.id,'alternate')).join('')
+ // Nebenabenteuer stehen in der gemeinsamen Liste unter der Karte (nbList), nicht zusätzlich in der Karte.
  return map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
- <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>${detours?`<div class="jrDetours">${detours}</div>`:''}`
+ <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
 }
 function details(s){
  const {step,c,route}=s
@@ -9279,11 +9279,6 @@ function mount(onHome=false){
   const b=e.target.closest('button[data-a]')
   if(!b)return
   const a=b.dataset.a
-  if(a.startsWith('side-')){
-   const c=hjSideOpen().find(c=>c.id===a.slice(5))
-   if(c){HJ.open=c.id;HJ.read=null;hjRender();window.scrollTo({top:0})}
-   return
-  }
   if(a.startsWith('pan-'))return pan(a.slice(4))
   if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
   if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}
@@ -9411,7 +9406,9 @@ function hjLandscape(state,box){
 /* ================= Minispiele: Bauernkloppe, King of the Hill, Würfelschach =================
    Kleine Schachvarianten als Stationen der Reise auf dem Hauptbrett.
    Gespielt wird auf dem normalen Spielbrett (Modus 'mini'): Eine Figur der Geschichte ist der Gegner,
-   dein aktueller Trainer erklärt Regeln und gibt Tipps. Fortschritt: HJ.s.mg[id] = {w,st,best}. */
+   dein aktueller Trainer erklärt Regeln und gibt Tipps. Fortschritt: HJ.s.mg[id] = {w,st,best,seen}.
+   Minispiele sind Nebenabenteuer (43b-nebenabenteuer.js): Beim ersten Start erzählen place/story/task die Geschichte,
+   danach geht es direkt ans Brett; tip steht dort immer. */
 const MG_PV={p:100,n:300,b:310,r:500,q:900,k:0};
 const MG_CENTER=['d4','e4','d5','e5'];
 const MG_DICE=['p','n','b','r','q','k'];
@@ -9419,6 +9416,11 @@ const MG_DICE=['p','n','b','r','q','k'];
 const MG={
  bauern:{ico:'pawn',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
   t:['Bauernkloppe','Pawn war'],
+  place:['Bauernhain','Bauernhain'],
+  story:[['Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb. „Da bleibst du jetzt.“ Auf dem Brett stehen nur noch die Bauern.','Something rattles under the table at the Black Knight. Lotte fishes the last knight out of the bread basket. “You’re staying in there now.” Only the pawns are left on the board.'],
+   ['„Na, {n}? Wer ist zuerst drüben?“ Lotte tippt auf die letzte Reihe. „Ich zähle schon mal meine Schritte.“','“Well, {n}? Who gets across first?” Lotte taps the last rank. “I’m already counting my steps.”']],
+  task:['Sei vor Lotte am Ziel. Bring einen Bauern auf die letzte Reihe.','Get there before Lotte. Bring a pawn to the last rank.'],
+  tip:['Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?','Count the steps to the goal. Which pawn has a clear path?'],
   r:['Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.','Pawns only! The first to get a pawn to the last rank wins. Whoever has no move left or loses all pawns loses.'],
   tips:[['Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.','Pawns capture diagonally forward. A pawn no enemy pawn can stop any more is called a passed pawn.'],
    ['Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.','Count the moves to the last rank: whoever needs fewer wins the race.'],
@@ -9427,6 +9429,11 @@ const MG={
   learn:['Bauern führen, Durchbrüche, Umwandlung','Pawn play, breakthroughs, promotion']},
  wuerfel:{ico:'sparkle',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
   t:['Würfelschach','Dice chess'],
+  place:['Gambit-Brücke','Gambit Bridge'],
+  story:[['Ein Holzwürfel hüpft über die Planken. Ben fängt ihn mit dem Helm auf. „Gerettet! Ein Ritter lässt doch keinen Würfel in die Schlucht fallen.“','A wooden die bounces across the planks. Ben catches it with his helmet. “Saved! A knight never lets a die fall into the gorge.”'],
+   ['Er hebt den Helm. „Eine Drei! Mein Läufer ist dran. Und ausgerechnet dem steht ein Bauer im Weg.“','He lifts the helmet. “A three! My bishop’s turn. And of all things, a pawn is in its way.”']],
+  task:['Zieh die gewürfelte Figur und setz Ben matt. Kann sie nicht ziehen, setzt du aus. Im Schach darfst du dich mit jedem legalen Zug retten.','Move the piece you rolled and checkmate Ben. If it can’t move, you skip your turn. In check you may escape with any legal move.'],
+  tip:['Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.','Make room for bishops and queen early. Then you can use more of your rolls.'],
   r:['Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.','Roll before each move: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. You move that piece. If you can’t, you skip your turn. In check you may move any piece. Checkmate wins.'],
   tips:[['Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.','Open lines for bishops and queen early – otherwise many rolls are wasted.'],
    ['Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.','Don’t leave pieces unprotected: your opponent may roll exactly the piece that can capture.'],
@@ -9434,6 +9441,11 @@ const MG={
   learn:['Wie jede Figur zieht, Chancen nutzen','How each piece moves, seizing chances']},
  huegel:{ico:'crown',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
   t:['King of the Hill','King of the Hill'],
+  place:['Die geduldige Festung','The patient fortress'],
+  story:[['Im Nebel siehst du vier helle Steine im Burghof. Mira wischt mit dem Ärmel den Tau von einem davon. „Hier hat die Sonne zuerst geschienen.“','In the fog you see four pale stones in the castle yard. Mira wipes the dew off one of them with her sleeve. “This is where the sun shone first.”'],
+   ['Sie nimmt ihren König in die Hand. „Meiner mag die Wärme auch.“','She picks up her king. “Mine likes the warmth too.”']],
+  task:['Bring deinen König sicher nach d4, e4, d5 oder e5. Auch Matt gewinnt.','Bring your king safely to d4, e4, d5 or e5. Checkmate wins too.'],
+  tip:['Prüfe zuerst, welche Felder Mira angreift. Lass deine Figuren den Weg sichern.','First check which squares Mira attacks. Let your pieces secure the way.'],
   r:['Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.','Normal chess – but you also win when your king safely reaches one of the four centre squares d4, e4, d5 or e5.'],
   tips:[['Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.','Occupy the centre with pawns and knights – then the enemy king can’t get there.'],
    ['Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.','Your king needs an escort: develop your pieces first, then march.'],
@@ -9441,6 +9453,11 @@ const MG={
   learn:['Zentrum, Königsaktivität, Felder kontrollieren','The centre, king activity, controlling squares']},
  vorteil:{ico:'target',ch:'weg',opp:'vera',fen:'rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:40,
   t:['Vorteil verwerten','Convert the advantage'],
+  place:['Der lange Weg','The long road'],
+  story:[['Unter einer Pappel schüttelt Vera ein Blatt aus ihrer Tasche. Ein kleiner Holzspringer fällt mit ins Gras. „Da bist du ja. Du bist den ganzen Weg mitgefahren.“','Under a poplar Vera shakes a leaf out of her bag. A small wooden knight falls into the grass with it. “There you are. You’ve come along the whole way.”'],
+   ['Sie stellt ihn auf deine Seite. „Jetzt würde ich gern sehen, was er auf eigenen Beinen kann.“','She puts it on your side. “Now I’d like to see what it can do on its own legs.”']],
+  task:['Du hast einen Springer mehr. Setz Vera matt. Ein Remis reicht hier nicht.','You are a knight up. Checkmate Vera. A draw is not enough here.'],
+  tip:['Tausche gleichwertige Figuren, wenn dein Vorteil dabei erhalten bleibt. Achte am Ende auf Patt.','Trade equal pieces as long as your advantage stays. Watch out for stalemate at the end.'],
   r:['Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.','You are a knight up. Win the game – only checkmate counts. A draw counts as a loss here.'],
   tips:[['Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.','Trade pieces, not pawns: the less material on the board, the more your extra piece counts.'],
    ['Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.','Secure first, then attack: leave nothing hanging – with an extra piece you don’t need to take risks.'],
@@ -9448,6 +9465,11 @@ const MG={
   learn:['Mehr Material sicher zum Sieg führen','Turn extra material into a win']},
  ueberleben:{ico:'shield',ch:'hoehle',opp:'schatten',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1',fast:15,
   t:['Überleben','Survive'],
+  place:['Höhle am Fuß der Nebelberge','Cave at the foot of the Mist Mountains'],
+  story:[['In der Höhle tropft Wasser in eine Schale. Neben dem Brett liegt ein Springer. Du greifst nach ihm. Dein Schatten greift auch danach. Nur auf seiner Seite steht der Springer schon.','In the cave, water drips into a bowl. A knight lies next to the board. You reach for it. Your shadow reaches for it too. Only on its side is the knight already standing.'],
+   ['Du zählst die Tropfen. Beim fünfzehnten klingt die Schale plötzlich wie eine kleine Glocke.','You count the drops. At the fifteenth, the bowl suddenly rings like a little bell.']],
+  task:['Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden.','You are a knight down. Hold out for 15 moves of your own without being checkmated.'],
+  tip:['Schau vor jedem Zug, wo dein Schatten als Nächstes Schach geben könnte.','Before each move, look where your shadow could give check next.'],
   r:['Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.','You are a knight down. Hold out for 15 moves of your own without being checkmated – then you pass.'],
   tips:[['Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.','Defending means: king safe, pieces protected, no holes.'],
    ['Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.','Trade where you can – every traded piece takes power out of the attack.'],
@@ -9538,14 +9560,17 @@ function mgStart(id,oppId){
  extEnter('mini');flip=false;prevKey=null;
  Object.assign(MGS,{id,g:new Chess(d.fen),opp,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
  MGS.lvl=mgLvl(mgChar());mgSay('start');
- mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.'])));
+ mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.']))+(d.tip?' '+stT(['Tipp:','Tip:'])+' '+mgT(d.tip):''));
  mgOpponent();draw()}
 function mgQuit(){
  if(mode!=='mini')return
  const id=MGS.id
+ MGS.rid++
  setView('held')
- const station=document.querySelector('#hview [data-mg="'+id+'"]')
- if(station){station.focus({preventScroll:true});station.scrollIntoView?.({block:'center'})}
+ const tile=document.querySelector('#hview [data-mg="'+id+'"]')
+ if(tile){tile.focus({preventScroll:true});tile.scrollIntoView?.({block:'center'});return}
+ const head=document.querySelector('#hview #nbHead')||document.querySelector('#hview .jrTabs [aria-pressed="true"]')||document.querySelector('#hview #hjback')
+ head?.focus({preventScroll:true})
 }
 function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id,S.opp)}
 function mgTap(n){const S=MGS;if(!mgMyTurn())return;
@@ -9637,27 +9662,93 @@ function mgOpponent(){
  el.innerHTML=`<div class="gcard mgopp"><div class="gplayers">${esc(stT(['Gegner für {t}','Opponent for {t}']).replace('{t}',mgT(d.t)))}</div><div class="mgchips">${mgOpps().map(c=>`<button type="button" class="chip${c.id==MGS.opp?' on':''}" data-mgo="${c.id}" aria-pressed="${c.id==MGS.opp}"><span class="mgav"${hjAv(c.id)}>${c.e}</span>${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join('')}</div><p class="hint">${esc(stT(['Stärkere Gegner spielen genauer – ab 900 gibt es den dritten Stern.','Stronger opponents play more precisely – from 900 you can earn the third star.']))}</p></div>`
  el.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mgStart(MGS.id,b.dataset.mgo))
 }
-function mgCard(id){
- const d=MG[id],st=mgStars(id),chapter=mgChIdx(id)+1
- return `<button type="button" class="mgcard" data-mg="${id}">
-  <span class="mgic" aria-hidden="true">${icon(d.ico)}</span>
-  <span class="mgtx"><span class="mgmeta">${esc(HJT('chapter'))} ${chapter}
-   <span class="mgst" aria-label="${st} / 3">${'★'.repeat(st)}<span>${'☆'.repeat(3-st)}</span></span></span>
-   <b>${esc(mgT(d.t))}</b><small>${esc(mgT(d.learn))}</small></span></button>`
+/* Station-Kacheln und Liste: siehe 43b-nebenabenteuer.js (nbTile, nbList) */
+/* ================= Nebenabenteuer: eine Liste für Kalenderblätter, Jahreszeit, Rivalen und Minispiele =================
+   Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste genau einmal (nbItems → nbList).
+   Ein geöffnetes Kapitel zeigt nur seine eigenen freigegebenen Minispiele. Reihenfolge:
+   Nur kurz (kürzeste Restzeit) → Jahreszeit → Rivale (Reiseabfolge) → Minispiel (Kapitelfolge) → Bald verfügbar (frühester Beginn).
+   Fortschritt bleibt, wo er war: HJ.s.done, HJ.s.mg (Sterne, Lesestatus seen). Kein zweiter Speicher. */
+const NB_ORDER=['short','season','rival','mini','soon'];
+const NB_KIND={short:['cal',['Nur kurz','Only briefly']],season:['snow',['Jahreszeit','Season']],rival:['swords',['Rivale','Rival']],
+ mini:['puzzle',['Minispiel','Mini game']],soon:['cal',['Bald verfügbar','Coming soon']]};
+function nbItems(chId,now){
+ now=now||new Date();const out=[]
+ if(!chId){
+  HNAR.forEach((c,i)=>{
+   if(narOpenAt(c,now))out.push({kind:'short',c,sort:narLeft(c,now),i})
+   else{const s=narSoon(c,now);if(s)out.push({kind:'soon',c,start:s,sort:s.getTime(),i})}})
+  HSIDE.forEach((c,i)=>{if(!c.nar&&HJ_SEASON())out.push({kind:'season',c,sort:0,i})})
+  const bots=new Set()
+  hjRevs().forEach((s,i)=>{if(bots.has(s.task.bot))return;bots.add(s.task.bot);out.push({kind:'rival',s,sort:HSTEPS.indexOf(s),i})})
+ }
+ MG_IDS.forEach((id,i)=>{if(mgOpen(id)&&(!chId||MG[id].ch===chId))out.push({kind:'mini',id,sort:mgChIdx(id),i})})
+ return out.sort((a,b)=>NB_ORDER.indexOf(a.kind)-NB_ORDER.indexOf(b.kind)||a.sort-b.sort||a.i-b.i)
 }
-function mgReiseCard(el,chId){
- const ids=MG_IDS.filter(id=>mgOpen(id)&&(!chId||MG[id].ch===chId)).sort((a,b)=>mgChIdx(a)-mgChIdx(b))
- if(!ids.length)return
- const total=ids.reduce((sum,id)=>sum+mgStars(id),0),open=ls.get('ot-mgopen','')==='1'
+function nbDate(d){try{return d.toLocaleDateString(LANG||'de',{day:'numeric',month:'short'})}catch(e){return d.getDate()+'.'+(d.getMonth()+1)+'.'}}
+function nbSeen(id){return!!(HJ.s.mg&&HJ.s.mg[id])}
+function nbStars(n){
+ const lbl=stT(['{n} von 3 Sternen','{n} of 3 stars']).replace('{n}',n)
+ return`<span class="mgst" role="img" aria-label="${esc(lbl)}">${'★'.repeat(n)}<span>${'☆'.repeat(3-n)}</span></span>`
+}
+function nbTile(e){
+ const [ic,lbl]=NB_KIND[e.kind]
+ let img,title,status,attr,stars='',dis=''
+ if(e.kind==='mini'){
+  const d=MG[e.id],ch=HCH[mgChIdx(e.id)],opp=CHARS.find(c=>c.id===d.opp)
+  img=hjImg('p-'+(d.opp==='schatten'?'held':d.opp),icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'sm')
+  title=esc(mgT(d.t));status=esc((opp?opp.n:d.opp)+' · '+mgT(d.place));attr=`data-mg="${e.id}"`;stars=nbStars(mgStars(e.id))
+ }else if(e.kind==='rival'){
+  const s=e.s,c=CHARS.find(x=>x.id===s.task.bot)||{n:s.task.bot},ch=HCH.find(x=>x.id===s.ch)
+  img=hjImg('p-'+(s.task.bot==='schatten'?'held':s.task.bot),icon('swords'),ch?ch.g:[ART.sky62,ART.sky29],'sm')
+  title=esc(c.n+' · +'+(100+150*(HJ.s.ngp||0))+' Elo');status=esc(stT(['Revanche','Rematch']));attr=`data-hjrev="${s.k}"`
+ }else{
+  const c=e.c;title=esc(HL(c,'t'));img=hjImg(c.steps[0].k,icx(c.ico),c.g,'sm');attr=`data-hjch="${c.id}"`
+  if(e.kind==='short'){const n=narLeft(c);status=esc(n>1?stT(['noch {n} Tage','{n} days left']).replace('{n}',n):stT(['nur heute','today only']))}
+  else if(e.kind==='season')status=esc(hjTaskLabel(c))
+  else{
+   attr=`data-nbsoon="${c.id}"`;dis=' disabled'
+   img=`<span class="hjimg sm nbsoon" aria-hidden="true">${icon('cal')}</span>`
+   status=`${icon('lock')} <span>${esc(stT(['Gesperrt · ab {d}','Locked · from {d}']).replace('{d}',nbDate(e.start)))}</span>`
+  }
+ }
+ return`<button type="button" class="hjch nb nb-${e.kind}" ${attr}${dis}>${img}<span class="hjcht"><small class="nbkind">${icon(ic)}<span>${esc(stT(lbl))}</span></small><b>${title}</b><small>${status}</small>${stars}</span></button>`
+}
+/* Liste unter Karte bzw. Kapitel. chId: nur die Abenteuer dieses Kapitels */
+function nbList(el,chId){
+ const items=nbItems(chId);if(!items.length)return
  const box=document.createElement('section')
- box.className='mgreise'+(open?' open':'')
- /* Aufbau wie die Abzweigung „Der gefrorene See“: eine Leiste, die aufklappt */
- box.innerHTML=`<button type="button" class="mgtoggle" aria-expanded="${open}" aria-controls="mggrid">${icon('sparkle')}<span>${esc(stT(['Minispiel-Stationen','Mini game stations']))} · ★ ${total} / ${ids.length*3}</span>${icon('chevron')}</button>
-  <div class="mggrid" id="mggrid"${open?'':' hidden'}>${ids.map(mgCard).join('')}</div>`
- const t=box.querySelector('.mgtoggle'),g=box.querySelector('.mggrid')
- t.onclick=()=>{const o=g.hidden;g.hidden=!o;t.setAttribute('aria-expanded',o);box.classList.toggle('open',o);ls.set('ot-mgopen',o?'1':'0')}
- box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>mgStart(b.dataset.mg))
+ box.className='nbList'
+ box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
  el.appendChild(box)
+ hjImgs(box)
+ box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
+ box.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true))
+ box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>nbMini(b.dataset.mg))
+}
+/* Minispiel öffnen: beim ersten Mal die Geschichte, danach direkt ans Hauptbrett */
+function nbMini(id){
+ if(!MG[id])return
+ if(!mgOpen(id)||nbSeen(id)){mgStart(id);return}
+ HJ.mgIntro=id;hjRender();window.scrollTo({top:0})
+ document.querySelector('#hview .hjtitle')?.focus({preventScroll:true})
+}
+function nbIntro(el,id){
+ const d=MG[id],ch=HCH[mgChIdx(id)]
+ el.innerHTML=`<article class="nbIntro" id="mgIntro"><button type="button" class="btn hjback" id="hjback">${esc(HJT('back'))}</button>
+ <p class="hjact nbkind">${icon('puzzle')}<span>${esc(stT(['Minispiel','Mini game']))}</span> · <span>${esc(mgT(d.place))}</span></p>
+ <h2 class="hjtitle" tabindex="-1">${esc(mgT(d.t))}</h2>${hjImg(ch?ch.steps[0].k:null,icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'big')}
+ ${d.story.map(p=>`<p class="hjp">${hjNm(esc(mgT(p)))}</p>`).join('')}
+ <p class="hjp nbTask"><b>${esc(stT(['Deine Aufgabe','Your task']))}</b><span>${hjNm(esc(mgT(d.task)))}</span></p>
+ <div class="nbGo"><button type="button" class="btn" id="mgGo">${esc(stT(['Ans Brett','To the board']))}</button></div></article>`
+ hjImgs(el)
+ /* Zurück vor dem Start verbraucht die Geschichte nicht */
+ $('hjback').onclick=()=>{HJ.mgIntro=null;hjRender();document.querySelector('#hview [data-mg="'+id+'"]')?.focus({preventScroll:true})}
+ $('mgGo').onclick=()=>{
+  HJ.mgIntro=null
+  mgStart(id)
+  if(mode==='mini'&&MGS.id===id){HJ.s.mg=HJ.s.mg||{};HJ.s.mg[id]=Object.assign(HJ.s.mg[id]||{w:0,st:0,best:0},{seen:1});hjSave()}
+  else hjRender()
+ }
 }
 /* ================= Gegner-Training: aus euren letzten Partien lernen =================
    Ergänzt „Trainieren → Gegner“ um alles, was aus den eigenen Partien gegen diesen Gegner kommt:
