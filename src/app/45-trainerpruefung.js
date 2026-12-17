@@ -36,8 +36,7 @@ function exTries(id){const S=HJ.s;S.exTry=S.exTry||{};return S.exTry[id]=S.exTry
 function exStart(id){
  const d=exDef(id);if(!exReady(id))return;const c=CHARS.find(x=>x.id=='ex_'+d.by);
  c.elo=Math.max(400,Math.min(2200,Math.round((HJ.s.elo||800)/50)*50+100));try{SAY_CHAR[c.id]={start:[stT(d.r)]}}catch(e){stErr(e)}
- EX.on=true;EX.x=id;SP.c=c.id;ls.set('ot-char',c.id);side='w';
- guard(()=>{if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})}
+ spGuard(()=>{EX.on=true;EX.x=id;SP.c=c.id;ls.set('ot-char',c.id);side='w';if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})}
 /* Aspekt während der Partie: Blindschach blendet die gegnerischen Figuren aus */
 function exBlindOn(){return EX.on&&view=='spiel'&&mode=='play'&&game&&EX.x=='erna'&&!game.game_over()&&game.history().length>=18&&curChar().id=='ex_gustav'}
 {const d0=draw;draw=function(){const r=d0.apply(this,arguments);try{const b=$('board');if(b)b.classList.toggle('exblind',!!exBlindOn())}catch(e){stErr(e)}return r}}

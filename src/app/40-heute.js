@@ -53,7 +53,7 @@ function tdGo(t){
  if(t.action==='end'){HJ.train=null;hjBackHide();const i=ENDG.findIndex(e=>e.id===t.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}tvGo('end');return}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)HJ.open=a.ch;goTab('held');return}
  if(t.action==='nar'){HJ.open=t.nar;goTab('held');return}
- goTab('spielen');
+ goTab('spielen');if(t.action==='resume')spResume();
 }
 function tdText(t){
  const x=Object.assign({},t);

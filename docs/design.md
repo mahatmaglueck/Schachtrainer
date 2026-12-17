@@ -8,7 +8,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 |---|---|---|---|
 | Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor und Trainingsstart | Reisevorschau |
 | Trainieren | Was möchte ich verbessern? | Jahreskalender, Tagesplan und nächste Übung | Freies Training, Herausforderungen und gewählte Übung am Brett |
-| Spielen | Gegen wen möchte ich spielen? | Auswahl von Spielart und Gegner | Einstellungen, Live-Angebote und Turnierleitung |
+| Spielen | Gegen wen möchte ich spielen? | Spielart und spielbereiter Gegner oder laufende Partie | Gegnerwahl, Farbe, Bedenkzeit, Rivalen, Fernschach, Live und Turnierleitung |
 | Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
 | Profil | Was habe ich gelernt? | Profilkopf, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
 
@@ -39,6 +39,15 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Stile ausschließlich in `src/reise.css`. Fläche `--card`, Rahmen `--line`, Titel `--ink`, Zusatz und leere Sterne `--mute`, Art, Symbol, erreichte Sterne und Fokus `--acc`, Symbolgrund `--acc-soft`. Keine eigenen Farbwerte, Statusfarben oder festen Schriftgrößen. Nur vorhandene Icons, ausgenommen Sticker und ★/☆.
 - Bei 390 px eine Spalte, ab Platz für zwei vollständige Kacheln zwei, höchstens zwei. Höhe nach Inhalt. Titel, Status und Ortsnamen umbrechen lassen. Keine Ellipsen und kein horizontaler Seitenlauf. Mindestens `--tap` je Aktion, sichtbarer `:focus-visible`-Rahmen. Status auch ohne Farbe eindeutig.
 - Kurze Du-Texte in allen elf Sprachen über `T` bzw. `stT`. Ganze Sätze mit Platzhaltern und lokalisierte Datumsformate verwenden.
+
+### Verbindliche Regeln für Spielen
+
+- Der reguläre Einstieg öffnet die Spielauswahl ohne Brett und ohne Brettaktionen (`body.spsel`). `#sotabs` verwendet `.seg.tabs` für Bots, Freunde und Live. Freischaltungen bleiben wirksam. Die Kopfzeile `.top` mit `#sw` und Zahnrad bzw. Fokusknopf bleibt in jeder Ansicht gleich groß und gleich positioniert.
+- Die erste `.gcard` (`#scur`) bietet bei gültigem Botstand „Partie fortsetzen“, sonst den Start gegen den sichtbar benannten, verfügbaren Gegner. Einstellungen und alternative Ziele sind neutral. Je Gruppe höchstens eine `.btn.pri`. Bei 390 px bleibt die wichtigste verfügbare Aktion ohne Scrollen erreichbar.
+- Gegner, Farbe und Bedenkzeit stehen in einer gemeinsamen Ansicht (`#spsetup`). `.tbox` und `.trow` für Listen, `.seg` für Auswahlen, `.hint` für Hilfen. Sichtbarer Fokus, mindestens `--tap` je Aktion, Auswahl mit `aria-pressed` kennzeichnen. Gesperrte Figuren mit Schloss und Freischaltziel zeigen. Keine Auswahl startet eine Partie ohne Startaktion.
+- Nur Start, Fortsetzen oder Öffnen einer konkreten Partie aktiviert das vorhandene `#board`. Bestehende Modi verwenden, Erweiterungen über `EXTM` mit `extG`, `extTap` und `extCard`. Kein zweites Brett. „Zur Spielauswahl“ (`#spback`) bewahrt Partie, Reiter und Rückkehrposition. Vor einem tatsächlichen Verlust einer laufenden Partie mit `hjModal` bestätigen (`spGuard`).
+- Rivalen stehen ausschließlich unter Bots, Kapitelrevanchen und Minispiele in der Reise. Freunde verwaltet Nextcloud-Partien. Live enthält externe Plattformen, Fair Play und die verfügbare Turnierleitung. Gegner erstellen und nachbauen bleibt unter Trainieren → Gegner-Vorbereitung. Partienimport bleibt im Profil.
+- Bei 390 px eine Inhaltsspalte, vollständige Texte, keine abgeschnittenen Knöpfe. Vorhandene Theme-, Schrift-, Abstands- und Rundungsvariablen nutzen. Keine festen Schriftgrößen, Hex-Farben oder Inline-Stile. `icon(name)` statt Emojis, ausgenommen vorhandene CHARS-Figurensymbole. Alle Texte, Zustände, Zeitangaben und zugänglichen Namen für die elf Projektsprachen über `T` oder `stT` pflegen.
 
 ### Verbindliche Regeln für Meine Partien
 

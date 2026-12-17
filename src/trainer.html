@@ -423,6 +423,20 @@ body.spielv #stat{display:none}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
 .pvh{font-size:var(--fs-2xl);margin:0}
+.sphead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-3)}.sphead .btn{min-height:var(--tap)}
+@media(max-width:699px){.sphead{padding-right:calc(var(--tap) + var(--sp-3))}}
+body.spsel .grid{grid-template-columns:minmax(0,1fr)}body.spsel .bwrap{display:none}body.spsel #corow{display:none}
+body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-4)}body.spsel #so-list>#scur{grid-column:1;grid-row:1;margin:0}body.spsel #so-list>.rvbox{grid-column:2;grid-row:1;margin:0}body.spsel #so-list>#spsetup{grid-column:1/-1}body.spsel #so-list.spsetting>.rvbox{display:none}
+@media(max-width:780px){body.spsel #so-list{grid-template-columns:minmax(0,1fr)}body.spsel #so-list>.rvbox{grid-column:1;grid-row:auto}}
+.spch{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3)}.spch h3{margin:0;font-size:var(--fs-l)}.spch .ic{width:20px;height:20px;color:var(--acc)}
+.sptx{display:flex;flex-direction:column;min-width:0;gap:var(--sp-1)}.sptx .spn{font-size:var(--fs-xl);margin:0}.sptx small{color:var(--mute);font-size:var(--fs-s)}.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.spbtns{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-4)}.spbtns .btn{min-height:var(--tap);width:100%}
+.spset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start}.spset>.spcfg{grid-column:2;grid-row:1;margin:0}.spset>.splist{grid-column:1;grid-row:1}
+@media(max-width:780px){.spset{grid-template-columns:minmax(0,1fr)}.spset>.spcfg,.spset>.splist{grid-column:1;grid-row:auto}}
+.spcfg .ngl{margin:var(--sp-3) 0 var(--sp-2);font-weight:var(--fw-b)}.spcfg .ngseg{display:flex}.spcfg .ngseg button{flex:1;min-height:var(--tap)}.spcfg>.btn.pri{width:100%;min-height:var(--tap);margin-top:var(--sp-3)}.sprv{margin:var(--sp-3) 0 0}.sprv .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
+.sph3{margin:0 0 var(--sp-2);font-size:var(--fs-l)}.splist .seg.tabs{display:flex;margin-bottom:var(--sp-3)}.splist .seg.tabs button{flex:1;min-height:var(--tap)}
+.sprow{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;min-height:var(--tap)}.sprow .oav{flex:0 0 42px;width:42px;height:42px;font-size:var(--fs-xl)}.sprow .tgh{display:flex;flex-direction:column;min-width:0}.sprow .tgh small{color:var(--mute);font-size:var(--fs-s)}
+.sprow.on{box-shadow:inset 0 0 0 2px var(--acc);border-radius:var(--r-m)}.sprow .spok{margin-left:auto;width:18px;height:18px;color:var(--acc)}.sprow:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.sprow.lockd{cursor:default}.sprow.lockd .oav .ic{width:18px;height:18px;color:var(--mute)}.sprow:disabled{cursor:default;opacity:.7}
 .pvh:focus-visible,.pvlink:focus-visible,.tvgames:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .pvhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-1) var(--sp-3);margin-bottom:var(--sp-2)}.pvhead .pvt{margin:0}.pvauto{color:var(--mute);font-size:var(--fs-s)}.pvauto:empty{display:none}
 .glset .glauto{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);color:var(--ink)}.glset .glauto input{display:inline-block;width:auto;margin:0}
@@ -1132,6 +1146,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 
 <div class="grid" id="grid">
  <div class="bwrap">
+  <nav class="pvcrumb hide" id="spcrumb" aria-label="Zur Spielauswahl"><button type="button" class="pvlink" id="spback">Zur Spielauswahl</button></nav>
   <div class="ztop otop"><div class="ztitle" id="otitle"></div></div>
   <div class="zeval"><div class="zevalbar"><i id="oprog"></i></div><span id="oprogtx"></span></div>
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
@@ -1154,9 +1169,10 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="seg sub tsub lsub" data-vw="auto man taktik endspiel"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
  <div id="mgOpponent" data-vw="mini" class="hide"></div>
  <div id="spielbox" data-vw="spiel">
-  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots <small class="ocount"></small></button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
+  <div class="sphead" id="sphead"><h2 class="pvh" id="sph" tabindex="-1">Spielen</h2><button type="button" class="btn hide" id="spsetx">Zur Übersicht</button></div>
+  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots</button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
   <div id="so-friends" class="hide"></div>
-  <div id="so-list"><div class="gcard" id="scur"></div><div id="so-add" class="hide"></div></div>
+  <div id="so-list"><div class="gcard" id="scur"></div><div id="spsetup" class="hide"></div><div id="so-add" class="hide"></div></div>
   <div id="so-live" class="hide">
    <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Üben → Deine Partien → Import</b> zur Analyse in den Trainer.</div></div>
    <a class="livecard" href="https://lichess.org/" target="_blank" rel="noopener"><span class="oav">♞</span><span class="otx"><b>Lichess</b><small>Kostenlos, werbefrei und Open Source. Auf der Startseite unter „Schnelle Partie“ eine Bedenkzeit wählen, z. B. 10+0.</small></span><span class="lgo">↗</span></a>

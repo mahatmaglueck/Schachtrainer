@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.44.0 – 2026-12-17
+- „Spielen“ öffnet jetzt eine Auswahl statt eines leeren Bretts: Die erste Karte bietet mit einem Klick „Gegen Lotte spielen“ (bzw. deinen zuletzt gewählten Gegner mit deiner Farbe und Bedenkzeit) – oder „Partie fortsetzen“, wenn noch eine Partie offen ist, mit Zugrecht, Zugnummer und Restzeit.
+- Gegner, Farbe und Bedenkzeit wählst du auf einer gemeinsamen Seite mit den Gruppen „Reise“ und „Spezial“. Gesperrte Reisegegner stehen mit Schloss am Ende. Gestartet wird erst mit dem Startknopf.
+- „Zur Spielauswahl“ führt vom Brett zurück. Die Partie wird gesichert, die Uhr ruht und „Partie fortsetzen“ macht genau dort weiter.
+- Eine offene Partie geht nicht mehr versehentlich verloren: Vor jedem Neustart fragt der Trainer „Partie ersetzen“ oder „Zurück“. Rivalen-Herausforderungen öffnen die Einrichtung, der Bonus gilt erst nach dem Start und bleibt beim Fortsetzen erhalten.
+
 ## 1.43.0 – 2026-12-17
 - Meine Partien holt neue Partien auf Wunsch automatisch: Unter „Konten“ kannst du je Konto „Beim Öffnen automatisch holen“ einschalten. Der Schachtrainer fragt Lichess bzw. Chess.com dann beim Öffnen höchstens alle 12 Stunden ab – direkt aus deinem Browser, gespeichert in deiner Nextcloud.
 - Die Statuszeile zeigt, wann zuletzt geholt wurde und wie viele Partien neu sind, getrennt je Anbieter, wenn einer nicht erreichbar war. „Erneut versuchen“ fragt dann nur den fehlgeschlagenen Anbieter ab.
