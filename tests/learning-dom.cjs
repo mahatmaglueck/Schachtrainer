@@ -124,6 +124,52 @@ function checkSkills(w){
  assert.equal(run("JSON.parse(ls.get('ot-hero')).learningCrests['mid-ph']"),2)
  assert.doesNotMatch(run("tdWelcome('theo',null,null)"),/10×/)
 }
+async function checkMyGames(w,wait){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide')
+ // Kein Import mehr im Zahnrad und keine Freischaltung über STG_EL
+ assert.equal(q('#zimp'),null)
+ assert.equal(run("Object.keys(STG_EL).some(k=>k.includes('zimp'))"),false)
+ // Profil zeigt die Zeile „Meine Partien“, die Unterseite hält Konten und Liste
+ run("PV.on=false;setView('coach')")
+ assert.ok(q('#tvgames'))
+ assert.match(q('#tvgames').textContent,/Meine Partien/)
+ q('#tvgames').click()
+ assert.ok(run('PV.on'))
+ assert.ok(!hidden('#pview')&&q('#tview').classList.contains('pvon'))
+ assert.ok(q('#pview #gld')&&!q('#gmain #gld'))
+ assert.ok(q('#glrows.tbox .trow [data-an]'))
+ assert.equal(w.document.querySelectorAll('#pvacc .btn.pri').length,1)
+ // Ohne Kontoname: „Konto hinzufügen“ öffnet den Kontendialog
+ run("L.names={lichess:'',chesscom:''};srvPvRender()")
+ assert.equal(q('#pvgo').textContent,'Konto hinzufügen')
+ q('#pvgo').click()
+ assert.ok(!hidden('#impw')&&!hidden('#gt-acc')&&hidden('#gt-imp'))
+ q('#impx').click()
+ q('#pvpgn').click()
+ assert.ok(!hidden('#impw')&&!hidden('#gt-imp')&&hidden('#gt-acc'))
+ q('#impx').click()
+ run("L.names={lichess:'Mahatma_Glueck',chesscom:''};srvPvRender()")
+ assert.equal(q('#pvgo').textContent,'Partien holen')
+ assert.match(q('#pvnames').textContent,/Lichess · Mahatma_Glueck/)
+ // Analysieren öffnet das Hauptbrett, „Meine Partien“ führt zurück zur gewählten Zeile
+ const id=+q('#glrows [data-an]').dataset.an
+ q('#glrows [data-an]').click()
+ assert.equal(run('view'),'game')
+ await wait(()=>run('GV.srvId==='+id))
+ assert.ok(!hidden('#gback'))
+ q('#gback').click()
+ assert.equal(run('view'),'coach')
+ assert.ok(run('PV.on')&&run('PV.sel')===id)
+ // Der Reiter „Profil“ führt zur Übersicht zurück
+ q('#sw [data-v="trainer"]').click()
+ await wait(()=>!run('PV.on')&&hidden('#pview'))
+ assert.ok(!q('#tview').classList.contains('pvon'))
+ // Leere Analyse verweist auf dieselbe Ansicht
+ run("setView('game')")
+ q('#gempty [data-pvgo]').click()
+ assert.equal(run('view'),'coach')
+ assert.ok(run('PV.on'))
+}
 async function checkArchive(w,wait){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  await wait(()=>run('L.pendingPrefix&&!L.busy'))
@@ -460,7 +506,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

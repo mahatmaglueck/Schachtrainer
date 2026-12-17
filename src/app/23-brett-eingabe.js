@@ -4,11 +4,13 @@ function zAsk(q){GV.sub='review';if(Z.open&&Z.mode=='puzzle'){GV.i=P.k;if(P.stat
 function gTab(tb){
  $('gt-list').classList.remove('hide');$('zmenu').classList.add('hide');
  if(tb=='list'){$('impw').classList.add('hide');document.body.classList.remove('modal-on');return}
- $('gt-imp').classList.toggle('hide',tb!='imp');$('gt-exp').classList.toggle('hide',tb!='exp');$('gt-sync').classList.toggle('hide',tb!='sync');
- $('imptitle').textContent=tb=='sync'?T('menu.sync'):tb=='imp'?'Partien importieren':'Partien exportieren';
+ if(tb=='imp')tb='pgn' // alte Sprungziele: PGN-Import
+ $('gt-imp').classList.toggle('hide',tb!='pgn');$('gt-acc').classList.toggle('hide',tb!='acc');$('gt-exp').classList.toggle('hide',tb!='exp');$('gt-sync').classList.toggle('hide',tb!='sync');
+ $('imptitle').textContent=tb=='sync'?T('menu.sync'):tb=='pgn'?stT(['PGN einfügen oder Datei öffnen','Paste PGN or open a file']):tb=='acc'?stT(['Spielkonten','Game accounts']):'Partien exportieren';
  if(tb=='sync')syncOpen();
  $('impw').classList.remove('hide');document.body.classList.add('modal-on');
- if(tb=='imp'){$('gerr').textContent='';}
+ if(tb=='pgn'){$('gerr').textContent='';setTimeout(()=>$('gpgn').focus(),0)}
+ if(tb=='acc'){$('glsetmsg').textContent='';setTimeout(()=>$('gli').focus(),0)}
 }
 /* Mehrere Partien in einem PGN trennen (z. B. White-Pawn-Export) */
 function splitPgn(txt){
@@ -97,7 +99,7 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
  }
  $('zmenub').onclick=e=>{e.stopPropagation();if(window.__NC){hjSettings();return}const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
- $('zimp').onclick=()=>gTab('imp');$('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
+ $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
  $('zlog').onclick=()=>sheet('zlogsheet');
  document.querySelectorAll('.zclose').forEach(b=>b.onclick=()=>sheet(null));

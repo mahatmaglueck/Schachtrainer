@@ -404,6 +404,47 @@ body.spielv #stat{display:none}
 @media(max-height:760px){.zen.chat-on .zcard{display:none}}
 #gchat{display:flex;flex-direction:column;min-height:0;flex:1}#gchat.hide{display:none}.zchat.hide{display:none}
 
+/* Profil → Meine Partien: Profilzeile, Unterseite, Konten und Liste */
+.tvgames{order:1;width:100%;text-align:start;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit;min-height:var(--tap);cursor:pointer}
+.tvgames .ic{flex:0 0 auto;color:var(--acc)}.tvgames .ic:last-child{transform:rotate(-90deg);color:var(--mute)}
+.glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
+.glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
+.tvgames .tgh small{display:block}
+#tview.pvon>:not(#pview){display:none!important}
+.pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
+.pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
+.pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
+.pvh{font-size:var(--fs-2xl);margin:0}
+.pvh:focus-visible,.pvlink:focus-visible,.tvgames:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.pvt{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-l);margin:0 0 var(--sp-2)}
+.pvt .ic{color:var(--acc)}
+.pvnames{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);overflow-wrap:anywhere}
+.pvnames .hint{margin:0}
+.pvstat{border-top:1px solid var(--line);margin-top:var(--sp-3);padding-top:var(--sp-3);display:grid;gap:var(--sp-1)}
+.pvstat:empty{display:none}
+.pvstat b{display:flex;align-items:center;gap:var(--sp-2)}
+.pvstat .ic{color:var(--acc)}
+.pvstat.err .ic{color:var(--bad)}
+.pvstat small{color:var(--mute)}
+.pvbtns{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}
+.pvbtns .btn{min-height:var(--tap)}
+#pvpgn{margin-inline-start:auto}
+@media(max-width:600px){.pvbtns{flex-direction:column}.pvbtns .btn{width:100%}#pvpgn{margin-inline-start:0}}
+#pvlist .glist{margin-top:0}
+#pvlist .gl-h{font-size:var(--fs-xl)}
+#glrows.tbox:empty{display:none}
+#glrows .trow{position:relative;align-items:center;flex-wrap:wrap;column-gap:var(--sp-3)}
+#glrows .gl-res{margin-inline-start:auto}
+#glrows .gl-menu{top:auto;bottom:auto;right:var(--sp-3);top:calc(100% - var(--sp-2))}
+#glrows .glopt{min-width:var(--tap)}
+@media(max-width:600px){#glrows .tgb{width:100%}#glrows .tgb [data-an]{flex:1}}
+#glrows .tgh{min-width:min(100%,14rem)}
+#glrows .tgh b{display:flex;align-items:center;gap:var(--sp-2);overflow-wrap:anywhere}
+#glrows .tgh b .ic{color:var(--acc);flex:0 0 auto}
+#glrows .gl-res{font-weight:var(--fw-b);white-space:nowrap}
+#glrows .tgb{display:flex;gap:var(--sp-2);align-items:center}
+#glrows .trow.sel{box-shadow:inset 3px 0 0 var(--acc)}
+.gback{margin-bottom:var(--sp-3)}
 .glist{margin-top:calc(var(--sp-1) * 5.5)}.glist>summary{font-size:var(--fs-l)}
 .glset{border:1px solid var(--line);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.5) var(--sp-3);margin-top:calc(var(--sp-1) * 2.5);background:var(--card)}
 .glset label{display:block;font-size:var(--fs-s);color:var(--mute);margin-bottom:var(--sp-2)}.glset input{display:block;width:100%;margin-top:calc(var(--sp-1) * 0.75);padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 2.5);border:1px solid var(--line);border-radius:var(--r-s);font:var(--fs-m) system-ui,sans-serif;background:var(--bg);color:var(--ink)}

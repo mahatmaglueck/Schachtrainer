@@ -45,6 +45,9 @@ def issues(name, text, tokens):
         # Minispiele stehen nur in der gemeinsamen Liste „Nebenabenteuer“, nicht in einer eigenen Leiste.
         for m in re.finditer(r'\bmgReiseCard\s*\(|\bmgtoggle\b|\bmgreise\b',text):
             yield 'Keine Minispiel-Leiste',m.start()
+        # Partien-Import hat genau einen Ort: Profil → Meine Partien (kein Zahnrad-Eintrag, keine Freischaltung).
+        for m in re.finditer(r'''id\s*=\s*["']zimp["']|["']#zimp["']|\$\(\s*["']zimp["']\s*\)''',text):
+            yield 'Import nur in Meine Partien',m.start()
         for block in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
             if not re.search(r'\.(?:mgcard|mggrid|mgic|mgst|mgmeta|mgtx|mgscore|nbList|nbIntro|nbkind|nbsoon|nbTask|nbGo|nb)\b',block[1]):
                 continue

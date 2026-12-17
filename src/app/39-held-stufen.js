@@ -3,7 +3,7 @@
    Stufe steigt durch Partien oder Reise-Fortschritt; nach 5 Partien ohne Fortschritt gibt es die nächste Stufe trotzdem. */
 const STG=[null,
  {m:'gustav',k:'dorf1',g:1,go:()=>{if(view=='spiel'&&game&&!thinking&&game.history().length>=4){$('playan').click();return}ls.set('ot-usub','game');goTab('ueben')},
-  t:['Lass uns ansehen, was eben passiert ist. Unter „Trainieren“ findest du jetzt deine Partien – mit Analyse und der Suche nach dem besseren Zug.','Let’s look at what just happened. Under “Train” you now find your games – with analysis and the hunt for the better move.'],
+  t:['Lass uns ansehen, was eben passiert ist. Unter „Trainieren“ analysierst du jetzt Partien und suchst den besseren Zug. Deine gespeicherten Partien findest du im Profil unter „Meine Partien“.','Let’s look at what just happened. Under “Train” you can now analyse games and hunt for the better move. Your saved games are in your profile under “My games”.'],
   f:[['🔍','Analyse deiner Partien','Analysis of your games'],['🎯','Finde den besseren Zug','Find the better move']],
   l:['Kommt nach deiner ersten Partie – Gustav zeigt es dir.','Unlocks after your first game – Gustav will show you.']},
  {m:'erna',k:'dorf4',g:3,go:()=>{ls.set('ot-lsub','taktik');goTab('lernen')},
@@ -18,9 +18,9 @@ const STG=[null,
   t:['Partien entscheiden sich im Endspiel. Ab jetzt trainieren wir das – und jede Woche gibt es eine Mission für dich.','Games are decided in the endgame. From now on we train that – and every week there is a mission for you.'],
   f:[['♟️','Endspiele','Endgames'],['🛡️','Wochenmission','Weekly mission']],
   l:['Kommt mit Kapitel 3 – Theo zeigt es dir.','Unlocks with chapter 3 – Theo will show you.']},
- {m:'fridolin',k:'gew2',go:()=>{try{$('zimp').click()}catch(e){stErr(e)}},
+ {m:'fridolin',k:'gew2',go:()=>{try{goPartien()}catch(e){stErr(e)}},
   t:['Ihre eigenen Partien verraten am meisten. Importieren Sie sie – Ihr Schatten wartet schon.','Your own games reveal the most. Import them – your shadow is already waiting.'],
-  f:[['📥','Partien importieren (Lichess, Chess.com, PGN)','Import games (Lichess, Chess.com, PGN)'],['👤','Dein Schatten als Gegner','Your shadow as an opponent']],
+  f:[['👤','Dein Schatten als Gegner','Your shadow as an opponent']],
   l:['Kommt mit Kapitel 5 – Fridolin zeigt es dir.','Unlocks with chapter 5 – Fridolin will show you.']},
  {m:'vera',k:'hoe2',go:()=>{ls.set('ot-usub','gegner');goTab('ueben')},
   t:['Gute Vorbereitung ist der halbe Weg. Bereite dich auf echte Spieler vor – und schick Freunden Rätsel.','Good preparation is half the way. Prepare for real players – and send puzzles to friends.'],
@@ -28,7 +28,7 @@ const STG=[null,
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
 const STG_EL={'#free-game':1,'#free-taktik':2,'#free-own':2,'#free-endspiel':4,'#free-gegner':6,'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
- '#swtr':3,'#tdcoach':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'#zimp':5,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+ '#swtr':3,'#tdcoach':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;

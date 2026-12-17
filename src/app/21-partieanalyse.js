@@ -117,7 +117,7 @@ function renderPlain(){
  $('zov').innerHTML='';$('zevaltx').textContent=has?`${Z.i}/${n}`:'';$('zevalfill').style.width='0';
  const ic=$('zicon'),num=$('znum'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc');ic.textContent='';ic.style.background='transparent';$('zev').textContent='';src.textContent='';tx.className='ztext';
  num.textContent=has&&Z.i>0?GV.fens[Z.i-1].split(' ')[5]+(GV.fens[Z.i-1].split(' ')[1]=='w'?'.':'…'):'';
- if(!has){lb.textContent='Noch keine Partie geöffnet';tx.innerHTML='Tippe oben auf <b>⋯ → Partien importieren</b>, um Partien von Lichess oder Chess.com zu holen, eine PGN einzufügen oder eine Datei zu laden'+(window.__SERVER?' – oder wähle eine Partie aus deiner Liste.':'.')}
+ if(!has){lb.textContent=stT(['Noch keine Partie geöffnet','No game open yet']);tx.innerHTML=`${esc(stT(['Wähle eine Partie für die Analyse.','Choose a game to analyse.']))} <button type="button" class="btn sm" data-pvgo="">${esc(stT(['Meine Partien','My games']))}</button>`}
  else if(!GV.myKnown){lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Welche Farbe hattest du?';tx.innerHTML=`${Z.i>0?'Welche Farbe hattest du? ':''}Dann analysiert Stockfish deine Züge.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
   tx.querySelectorAll('[data-zc]').forEach(b=>b.onclick=()=>{const t=$('gcolor').querySelector(`[data-c=${b.dataset.zc}]`);if(t)t.click()})}
  else if(GV.busy){lb.textContent='Stockfish analysiert …';tx.textContent='Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.'}

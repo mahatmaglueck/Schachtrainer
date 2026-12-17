@@ -19,7 +19,7 @@ function setView0(v){
  try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
- const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
+ const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['taktik','endspiel','mini'].includes(v));
@@ -55,7 +55,8 @@ if(window.__NC){const zn=$('znav');if(zn&&!$('zflip2')){const b=document.createE
 setView(/(match|go)=/.test(location.hash)&&['man','game','spiel','gegner','taktik','endspiel','coach','held'].includes(ls.get('ot-view','auto'))?ls.get('ot-view','auto'):'heute');
 {const m=/match=(\d+)/.exec(location.hash);if(m)setTimeout(()=>mtOpen(+m[1]),300)}
 {const m=/go=([a-z]+)/.exec(location.hash);if(m)setTimeout(()=>{try{const g=m[1];
- if(['imp','sync','exp'].includes(g)){if(view!='game')setView('game');setTimeout(()=>$(g=='imp'?'zimp':g=='sync'?'zsync':'zexp').click(),200)}
+ if(g=='imp'){goPartien()}
+ else if(['sync','exp'].includes(g)){if(view!='game')setView('game');setTimeout(()=>$(g=='sync'?'zsync':'zexp').click(),200)}
  else if(g=='expo')$('zexpo').click();
  else if(g=='reset'){try{stgResetAsk()}catch(e){stErr(e)}}
  else if(g=='inbox'){goTab('trainer');setTimeout(async()=>{await soLoad();soInbox()},600)}

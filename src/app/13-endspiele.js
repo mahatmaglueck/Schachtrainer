@@ -37,7 +37,7 @@ function endB(){endStart()}
 
 async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveacc').textContent='';return}
  try{const j=await api('/api/me');const a=[];if(j.user.lichess)a.push('Lichess: '+j.user.lichess);if(j.user.chesscom)a.push('Chess.com: '+j.user.chesscom);
-  $('liveacc').innerHTML=a.length?`Deine Konten: ${esc(a.join(' · '))}. Nach dem Spielen unter Üben → Deine Partien → Import „Partien holen“ tippen.`:'Trag deine Benutzernamen unter Üben → Deine Partien → Import → Konten ein, dann holt der Trainer deine Live-Partien mit einem Tipp.'}catch(e){stErr(e)}}
+  $('liveacc').innerHTML=(a.length?`${esc(stT(['Deine Konten:','Your accounts:']))} ${esc(a.join(' · '))}. ${esc(stT(['Nach dem Spielen holst du deine Partien unter „Meine Partien“.','After playing, fetch your games under “My games”.']))}`:esc(stT(['Trag deinen Namen bei Lichess oder Chess.com unter „Meine Partien“ ein. Dann holt der Trainer deine Live-Partien.','Enter your Lichess or Chess.com name under “My games”. Then the trainer fetches your live games.'])))+` <button type="button" class="btn sm" data-pvgo="">${esc(stT(['Meine Partien','My games']))}</button>`}catch(e){stErr(e)}}
 
 
 /* ---------- Eröffnungen im Listen-Stil (wie Taktik/Endspiele) ---------- */
