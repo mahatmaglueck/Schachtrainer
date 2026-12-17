@@ -66,3 +66,19 @@ test('Trainingstage zählen Erfolge und Partien, ohne Doppelzählung beim Synchr
  assert.equal(ctx.trainingStreak(days,d+1),0)
  assert.equal(ctx.trainingStreak({...days,[d]:4},d),3)
 })
+
+const sample=(results,theme='fork')=>results.map((result,i)=>({kind:result==='shown'?'tacShown':'tac',result,themes:[theme],puzzle:theme+i,t:t-100+i}))
+test('Taktik benötigt verschiedene belegte Aufgaben und ein eindeutiges Motiv',()=>{
+ const small=sample(['help','shown']),more=sample(['clean','help','help'])[2]
+ for(const extra of [{own:true},{puzzle:'fork0'},{result:undefined},{t:t-29*L.DAY},{t:t+1},{themes:['fork','pin']},{themes:['opening']},{themes:['unknown']}])
+  assert.equal(L.tacticFocus([...small,{...more,...extra}],t),null)
+ const selected={...more,themes:['pin','fork'],focus:'fork'}
+ assert.equal(L.tacticFocus([...small,selected],t).theme,'fork')
+})
+test('Taktik priorisiert die niedrigste Erstlösungsquote und reagiert auf Fortschritt',()=>{
+ const a=sample(['shown','clean','help']),b=sample(['help','shown','help'],'pin')
+ assert.equal(L.tacticFocus([...a,...b],t).theme,'pin')
+ assert.equal(L.tacticFocus(sample(['shown','help','clean','clean']),t),null)
+ assert.equal(L.tacticFocus(sample(['help','help','help','clean','clean','help','clean']),t),null)
+ assert.equal(L.tacticFocus([...a,...sample(['clean','clean','clean'])],t).clean,1)
+})

@@ -31,6 +31,7 @@ function renderTac(){
 }
 async function tacNext(){
  if(!window.__SERVER)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own){TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
+ TC.focus=null
  if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
   if(!o.list){
    const active=()=>serial===TC.request&&mode==='tactic'&&TC.own===o
@@ -50,8 +51,8 @@ async function tacNext(){
   }
   o.i++;TC.p={id:null,fen:x.fen,moves:x.pre+' '+x.best,rating:'',themes_de:[T('tv.l.mot.'+o.t)],own:x};
  }else{
- let mt=null;try{mt=hjMisTheme()}catch(e){stErr(e)}TC.mt=mt;
- try{const p=await api(`/api/tactics/next?theme=${encodeURIComponent(mt||TC.theme)}&level=${mt?'auto':TC.level}`);if(serial!==TC.request||mode!=='tactic')return;TC.p=p}catch(e){if(serial!==TC.request||mode!=='tactic')return;if(mt){try{TC.mt=null;TC.p=await api(`/api/tactics/next?theme=&level=auto`)}catch(e2){TC.state='err';TC.msg=e2.message;draw();return}}else{TC.state='err';TC.msg=e.message;draw();return}}
+ let mt=null;try{mt=hjMisTheme()}catch(e){stErr(e)}TC.mt=mt;TC.focus=mt||TC.theme;
+ try{const p=await api(`/api/tactics/next?theme=${encodeURIComponent(mt||TC.theme)}&level=${mt?'auto':TC.level}`);if(serial!==TC.request||mode!=='tactic')return;TC.p=p}catch(e){if(serial!==TC.request||mode!=='tactic')return;if(mt){try{TC.mt=null;TC.focus=null;TC.p=await api(`/api/tactics/next?theme=&level=auto`)}catch(e2){TC.state='err';TC.msg=e2.message;draw();return}}else{TC.state='err';TC.msg=e.message;draw();return}}
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
@@ -89,7 +90,16 @@ function tacTap(n){
    TC.help=true;TC.msg=T('own.wrong',{m:de(r.mv.san)});draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)})});return}
  TC.help=true;TC.msg=`${de(r.mv.san)} ist es nicht. Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)});
 }
-async function tacDone(ok,from){if(ok)tdEvent('tac',{puzzle:TC.p&&TC.p.id,themes:TC.p&&TC.p.themes?String(TC.p.themes).split(' '):[],own:!!(TC.p&&TC.p.own)});TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
+function tacRecord(ok,from){
+ // Weiter ohne Lösungsanzeige ist kein Beleg für eine Schwierigkeit.
+ const p=TC.p
+ if(!p||(!ok&&(from==null||p.own)))return
+ const result=!ok?'shown':TC.help||TC.hinted?'help':'clean'
+ tdEvent(ok?'tac':'tacShown',{puzzle:p.id,themes:p.themes?String(p.themes).split(' '):[],own:!!p.own,focus:TC.focus,result})
+}
+async function tacDone(ok,from){
+ tacRecord(ok,from)
+ TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
   TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();coFly(ok?'begeistert':'besorgt',lastTo(TC.g),{text:ok?L2('Gefunden!','Found it!'):L2('Schau, so wär’s gegangen.','Look, this is how it works.')});return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}

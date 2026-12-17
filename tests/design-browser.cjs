@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -25,6 +25,7 @@ async function capture(browser,width,height,theme){
   const file=tab+'-'+width+'-'+theme+'.jpg'
   try{
    if(tab==='training')await page.locator('#tdgo').click()
+   else if(tab==='taktikplan')await page.evaluate(require('./tactic-fixture.cjs'))
    else if(tab==='board')await page.locator('#free-auto').click()
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
    else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()

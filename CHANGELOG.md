@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.52.0 – 2026-12-17
+- Dein Tagesplan greift Taktikthemen wieder auf, bei denen du zuletzt öfter Hilfe gebraucht oder die Lösung angesehen hast. Dein Mentor zeigt dir, wie viele Aufgaben du auf Anhieb gelöst hast.
+- Übersprungene Aufgaben zählen dabei nicht. Zwei verschiedene Aufgaben in Folge auf Anhieb gelöst? Dann hat das Thema keinen Vorrang mehr.
+
 ## 1.51.0 – 2026-12-17
 - Die Partieanalyse zeigt dir die wichtigen Momente und die passenden Übungsstellungen. Vom Überblick aus kannst du eine Stellung selbst lösen, bevor du den besseren Zug siehst.
 - Nach dem letzten Moment führt die Analyse zurück zum Überblick. Dort kannst du noch offene oder mit Hilfe gelöste Stellungen wiederholen.

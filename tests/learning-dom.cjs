@@ -905,7 +905,19 @@ function checkAtlas(w,lang){
   lw.document.querySelector('#tdgo').click()
   assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title');
   assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
-  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang);dom.window.close();
+  assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang)
+  lw.eval("setView('training')")
+  const reason=lw.eval('('+require('./tactic-fixture.cjs').toString()+')()')
+  assert.equal(lw.eval("tdEvents().items.filter(e=>e.kind==='tac').length"),2)
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),0)
+  lw.eval("setView('heute')")
+  assert.ok(lw.document.querySelector('.tdsay p').textContent.includes(reason))
+  lw.eval("tdEvent('tacShown',{result:'shown',puzzle:'vier',themes:['fork']})")
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),0)
+  lw.eval("tdEvent('tac',{result:'clean',puzzle:'fuenf',themes:['fork']})")
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').practice.total"),3)
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),1)
+  dom.window.close();
  }
  assert.deepEqual(errors,[]);console.log('PASS: Chessnut import, bot archive, retries, profile filters, Today dashboard, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');
  }catch(e){if(dom)console.error(dom.window.eval('({ply,mode,limit:olLimit(),visited:OTRAIN&&[...OTRAIN.visited],done:OTRAIN&&OTRAIN.done,msg:document.getElementById("msg").textContent,log:typeof LOG!=="undefined"?LOG.slice(-3):[]})'));if(errors.length)console.error(errors);throw e}finally{if(dom)dom.window.close();await new Promise(r=>server.close(r))}
