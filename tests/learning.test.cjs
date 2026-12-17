@@ -12,7 +12,7 @@ test('failed review stays available and keeps previous independent successes',()
 test('legacy drills are kept but are not claimed as hint-free recall',()=>{const old={n:4,clean:true,box:3,due:t+L.DAY};assert.equal(L.state(old,w.line,'w',3).guided,true);assert.equal(L.state(old,w.line,'w',3).days.length,0);const e=rec(old,3,'recall');assert.equal(e.clean,true);assert.equal(e.n,5);assert.equal(e.learning['w:3'].days.length,1);assert.equal(L.next(rep,{Italian:old},'erna',t).stage,'recall');});
 test('device merge preserves viewed and learned sections even with same counters',()=>{const x=rec(null,3,'see'),y=rec(null,5,'guide',{},t+10);const e=L.merge(x,y);assert.equal(e.learning['w:3'].seen,true);assert.equal(e.learning['w:5'].guided,true);assert.equal(L.merge(e,x).learning['w:5'].guided,true);});
 test('task completion requires exact section, side, stage and a new successful result',()=>{const task={name:'Italian',side:'w',count:3,stage:'recall'},base={seq:2,kind:'opening',...task,passed:true};assert.equal(L.completed(task,[base],1),true);for(const edit of [{seq:1},{name:'Spanish'},{side:'b'},{count:5},{stage:'guide'},{passed:false}])assert.equal(L.completed(task,[{...base,...edit}],1),false);});
-function daily(){const source=fs.readFileSync(require.resolve('../js/st-app.js'),'utf8'),store=new Map();const context={ST_LEARNING:L,Date,JSON,Math,Set,console,ls:{get:(k,d)=>store.has(k)?store.get(k):d,set:(k,v)=>store.set(k,v)},HJ:{s:{done:{},cnt:{},eloN:0,nar:{}}},stgCur:()=>2,coach:()=>({id:'erna'}),spLoad:()=>null,allOpp:()=>[],olSpec:()=>({rep:0,name:'Italian',side:'w',count:3,stage:'see'}),olTitle:()=> 'Discover Italian',olDetail:()=> '3 moves',stT:a=>a[0],olT:(de,en)=>de,trRaw:s=>s,tdWeak:()=>null,tvTacPlan:()=>({theme:'fork'}),tvTheme:t=>t,hjActive:()=>null,hjStep:()=>null,HL:(x,k)=>x[k],HNAR:[],hjToday:()=> '2026-12-12',hjSideOpen:()=>[],ENDG:[{id:'kpk',t:'Pawn'}],egRes:()=>({}),lmGet:()=>({}),tdCnt:()=>({games:context.HJ.s.eloN}),stErr:e=>{throw e},HJ_DE:()=>true};vm.createContext(context);const start=source.indexOf('/* Daily tasks are concrete snapshots.');const end=source.indexOf('function tdMood(',start);vm.runInContext(source.slice(start,end),context);return{context,store};}
+function daily(){const source=fs.readFileSync(require.resolve('../js/st-app.js'),'utf8'),store=new Map();const context={ST_LEARNING:L,Date,JSON,Math,Set,console,ls:{get:(k,d)=>store.has(k)?store.get(k):d,set:(k,v)=>store.set(k,v)},HJ:{s:{done:{},cnt:{},eloN:0,nar:{}}},stgCur:()=>2,coach:()=>({id:'erna'}),spLoad:()=>null,allOpp:()=>[],olSpec:()=>({rep:0,name:'Italian',side:'w',count:3,stage:'see'}),olTitle:()=> 'Discover Italian',olDetail:()=> '3 moves',stT:a=>a[0],olT:(de,en)=>de,trRaw:s=>s,tdWeak:()=>null,TV:{data:{tac:{n:1,rating:1400}}},tvTheme:t=>t,hjActive:()=>null,hjStep:()=>null,HL:(x,k)=>x[k],HNAR:[],hjToday:()=> '2026-12-12',hjSideOpen:()=>[],ENDG:[{id:'kpk',t:'Pawn'}],egRes:()=>({}),lmGet:()=>({}),tdCnt:()=>({games:context.HJ.s.eloN}),stErr:e=>{throw e},HJ_DE:()=>true};vm.createContext(context);vm.runInContext(source.slice(source.indexOf('function tvPuzzleRating('),source.indexOf('function tvTacPlan(')),context);const start=source.indexOf('/* Daily tasks are concrete snapshots.');const end=source.indexOf('function tdMood(',start);vm.runInContext(source.slice(start,end),context);return{context,store};}
 test('daily opening task survives changing candidates and unrelated full-line counts',()=>{const{context:c}=daily();let p=c.tdPlan();assert.equal(p.tasks[0].done,false);c.olSpec=()=>null;c.HJ.s.cnt.line=3;p=c.tdPlan();assert.equal(p.tasks[0].done,false);assert.equal(p.tasks[0].t,'Discover Italian');c.tdEvent('opening',{name:'Italian',side:'w',count:3,stage:'see',passed:true});assert.equal(c.tdPlan().tasks[0].done,true);});
 test('daily tactics count only actual results of the promised theme',()=>{const{context:c}=daily();c.tdPlan();for(let i=0;i<8;i++)c.tdEvent('tac',{themes:['pin'],own:false});assert.equal(c.tdPlan().tasks.find(t=>t.id==='tac').done,false);for(let i=0;i<3;i++)c.tdEvent('tac',{themes:['fork'],own:false});assert.equal(c.tdPlan().tasks.find(t=>t.id==='tac').done,true);});
 test('starting the daily tactics task forwards exact theme and clears journey overrides',()=>{const{context:c}=daily();c.TC={own:{},inject:{},mt:'pin'};c.HJ.train='story';c.hjBackHide=()=>{};let route;c.tvGo=k=>route=k;c.tdGo({action:'tac',theme:'fork'});assert.equal(route,'tac:fork');assert.equal(c.TC.own,null);assert.equal(c.HJ.train,null);});
@@ -81,4 +81,31 @@ test('Taktik priorisiert die niedrigste Erstlösungsquote und reagiert auf Forts
  assert.equal(L.tacticFocus(sample(['shown','help','clean','clean']),t),null)
  assert.equal(L.tacticFocus(sample(['help','help','help','clean','clean','help','clean']),t),null)
  assert.equal(L.tacticFocus([...a,...sample(['clean','clean','clean'])],t).clean,1)
+})
+
+const gamesFor=(motif='hang')=>[1,2,3].map(id=>({id,my_color:id===1?'b':'w',played_at:Math.floor((t-id*L.DAY)/1000),summary:{src:'server',ph:{o:[0,0,0,8]},mot:{[motif]:id===3?0:4}}}))
+test('Partiebelege pro Partie und nur mit bekannter Farbe und belastbarer Analyse',()=>{
+ const rows=gamesFor(),pick=L.tacticFocus([],t,rows)
+ assert.equal(pick.theme,'hangingPiece')
+ assert.equal(pick.hits,2)
+ assert.equal(pick.total,3)
+ for(const change of [{id:1},{my_color:null},{bad:true},{played_at:(t-29*L.DAY)/1000},{played_at:t/1000+1},{summary:null},{summary:{...rows[1].summary,src:'quick'}},{summary:{...rows[1].summary,mot:{hang:0}}}])
+  assert.equal(L.tacticFocus([],t,[rows[0],{...rows[1],...change},rows[2]]),null)
+ assert.equal(L.tacticFocus([],t,rows,1000,t-L.DAY),null)
+ assert.equal(L.tacticFocus([],t,gamesFor('other')),null)
+ assert.equal(L.tacticFocus([],t,gamesFor('mated')).theme,'defensiveMove')
+ assert.equal(L.tacticFocus([],t,gamesFor('mate')).theme,'mateIn1')
+ assert.equal(L.tacticFocus([],t,gamesFor('mate'),1200).theme,'mateIn2')
+ const newer=[4,5,6,7,8].map(id=>({...rows[2],id,played_at:t/1000-id}))
+ assert.equal(L.tacticFocus([],t,[...rows,...newer]),null)
+})
+test('Partien und Training gemeinsam auswerten, nach zwei Erfolgen neu gewichten',()=>{
+ const rows=gamesFor(),focus=events=>L.tacticFocus(events,t,rows)
+ assert.equal(focus(sample(['help','clean','help'])).theme,'fork')
+ assert.equal(focus(sample(['help','clean','help'],'hangingPiece')).hits,2)
+ const wins=sample(['clean','clean'],'hangingPiece')
+ assert.equal(focus(wins),null)
+ assert.equal(focus([wins[0],wins[0]]).hits,2)
+ assert.equal(focus(wins.map(e=>({...e,t:t-4*L.DAY}))).hits,2)
+ assert.equal(focus(sample(['help','clean'],'hangingPiece')).hits,2)
 })

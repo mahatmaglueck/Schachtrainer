@@ -388,6 +388,14 @@ async function checkPlaySelection(w){
 async function checkReview(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  run('('+require('./review-fixture.cjs').toString()+')()')
+ assert.equal(run('srvSummary().mot.mate'),1)
+ assert.equal(run('srvSummary().ex[0].best'),'d8h4')
+ assert.equal(run(`ST_LEARNING.tacticFocus([],Date.now(),[1,2,3].map(id=>({
+  id,my_color:GV.my,played_at:Math.floor(Date.now()/1000)-id,summary:srvSummary()
+ }))).theme`),'mateIn1')
+ assert.equal(run("GV.cls[3].unsure=true;srvSummary().mot?.mate||0"),0)
+ assert.equal(run("GV.cls[3].unsure=false;GV.myKnown=false;srvSummary().mot"),undefined)
+ run("GV.myKnown=true")
  assert.equal(run("Z.mode"),'analysis')
  assert.match(q('#ztext').textContent,/2.*Matt/)
  assert.doesNotMatch(q('#ztext').textContent,/h4/)
@@ -917,6 +925,12 @@ function checkAtlas(w,lang){
   lw.eval("tdEvent('tac',{result:'clean',puzzle:'fuenf',themes:['fork']})")
   assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').practice.total"),3)
   assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').solved"),1)
+  lw.eval("setView('training')")
+  const gameReason=lw.eval('('+require('./game-plan-fixture.cjs').toString()+')()')
+  lw.eval("TV.data.games=[];setView('heute')")
+  assert.ok(lw.document.querySelector('.tdsay p').textContent.includes(gameReason))
+  assert.equal(lw.eval("tdPlan().tasks.find(t=>t.id==='tac').theme"),'hangingPiece')
+  assert.equal(lw.eval("tdCands().find(t=>t.id==='tac').practice"),null)
   dom.window.close();
  }
  assert.deepEqual(errors,[]);console.log('PASS: Chessnut import, bot archive, retries, profile filters, Today dashboard, fog, landmarks, Lotte, skill charts and all 11 UI languages and persisted task language changes; full DOM startup, lesson navigation, jump-to-end rejection, Erna guided practice, Theo recall, hints, retry, daily completion, exact theme request, saved progress, profile, black-side section.');

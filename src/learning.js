@@ -72,7 +72,7 @@
 
  // Nur ein eindeutiges oder bewusst gewähltes Motiv pro Aufgabe.
  const motifs=new Set('fork pin skewer discoveredAttack mateIn1 mateIn2 mateIn3 backRankMate sacrifice hangingPiece trappedPiece deflection attraction doubleCheck promotion defensiveMove'.split(' '));
- function tacticFocus(events,now){
+ function tacticGroups(events,now){
   const groups=new Map(),seen=new Set();
   for(const e of events){
    if(!e||e.own||!e.puzzle||!Number.isFinite(e.t)||e.t>now||now-e.t>28*DAY)continue;
@@ -85,6 +85,10 @@
    if(!groups.has(theme))groups.set(theme,[]);
    groups.get(theme).push(e);
   }
+  return groups;
+ }
+ function tacticFocus(events,now,games=[],rating=1000,reset=0){
+  const groups=tacticGroups(events.filter(e=>e?.t>=reset),now);
   let best=null;
   for(const [theme,items] of groups){
    const recent=items.slice(-5),total=recent.length,clean=recent.filter(e=>e.result==='clean').length;
@@ -93,7 +97,32 @@
    if(!best||clean*best.total<best.clean*total||(clean*best.total===best.clean*total&&last>best.last))
     best={theme,total,clean,last};
   }
-  return best;
+  // Mehrere Patzer in einer Partie sind nur ein Beleg. Kein Rückschluss aus „other“.
+  const seen=new Set(),recent=[];
+  const rows=(Array.isArray(games)?games:[]).filter(g=>{
+   const s=g?.summary,at=g?.played_at*1000;
+   return g?.id&&!g.bad&&['w','b'].includes(g.my_color)&&at>0&&at>=reset&&at<=now&&now-at<=28*DAY&&
+    s?.mot&&!s.err&&['server','app'].includes(s.src)&&['o','m','e'].some(k=>s.ph?.[k]?.[3]>0);
+  }).sort((a,b)=>b.played_at-a.played_at||b.id-a.id);
+  for(const g of rows){
+   if(seen.has(g.id))continue;
+   seen.add(g.id);recent.push(g);
+   if(recent.length===5)break;
+  }
+  if(recent.length<3)return best;
+  const themes={hang:'hangingPiece',mated:'defensiveMove',mate:rating>=1200?'mateIn2':'mateIn1'};
+  let pick=null;
+  for(const [motif,theme] of Object.entries(themes)){
+   const hits=recent.filter(g=>Number.isInteger(g.summary.mot[motif])&&g.summary.mot[motif]>0);
+   if(hits.length<2)continue;
+   const last=hits[0].played_at*1000;
+   const attempts=(groups.get(theme)||[]).filter(e=>e.t>last);
+   if(attempts.length>=2&&attempts.slice(-2).every(e=>e.result==='clean'))continue;
+   const candidate={theme,motif,total:recent.length,hits:hits.length,last};
+   if(theme===best?.theme)return candidate;
+   if(!pick||candidate.hits>pick.hits||(candidate.hits===pick.hits&&last>pick.last))pick=candidate;
+  }
+  return best||pick;
  }
  return{tacticFocus,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
 });
