@@ -133,6 +133,7 @@ async function capture(browser,width,height,theme){
     for(const text of document.querySelectorAll('#tview .tvmtx small,#tview .tvmtx b')){
      if(visible(text)&&text.scrollWidth>text.clientWidth+1)problems.push('Profiltext abgeschnitten')
     }
+    if(document.querySelector('.fxsc,.fxsh'))problems.push('Die Begrüßung verdeckt das Brett')
     const groups=new Map()
     for(const el of document.querySelectorAll('button.pri')){
      if(!visible(el))continue
