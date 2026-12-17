@@ -73,12 +73,14 @@ function hjProSpot(sc){
 function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
- const focused=el.querySelector('.mgcard:focus')?.dataset.mg
+ const focused=el.querySelector('[data-mg]:focus')?.dataset.mg
  const restore=()=>{if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
+ if(HJ.mgIntro&&MG[HJ.mgIntro]){nbIntro(el,HJ.mgIntro);return}
+ HJ.mgIntro=null
  if(HJ.open){
   const chapter=HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null)
   hjRenderCh(el,chapter)
-  if(chapter)mgReiseCard(el,chapter.id)
+  if(chapter)nbList(el,chapter.id)
   restore()
   return
  }

@@ -9,7 +9,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 | Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor und Trainingsstart | Reisevorschau |
 | Trainieren | Was möchte ich verbessern? | Jahreskalender, Tagesplan und nächste Übung | Freies Training, Herausforderungen und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Auswahl von Spielart und Gegner | Einstellungen, Live-Angebote und Turnierleitung |
-| Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, Minispiel-Stationen darunter, Reisetagebuch als eigene Ansicht |
+| Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
 | Profil | Was habe ich gelernt? | Entwicklung, Stärken und konkreter Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
 
 - **Heute** führt über „Training beginnen“ in denselben Bereich wie der Reiter „Trainieren“. Der Kalender nutzt Goldstufen, die Flamme bleibt grün. Höchstens drei Aufgaben zählen für den Tagesplan. Freies Training und Herausforderungen sind getrennt erreichbar. Erst die Wahl einer Übung öffnet das Brett. Der Rückweg führt zur Trainingsübersicht.
@@ -19,12 +19,25 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Verbindliche Regeln für die Reise
 
-- „Spielen“ bietet Bots, Freunde und Live an. Minispiele sind ausschließlich Reisestationen. Kein eigener Spiele-Reiter, kein zweiter Katalog und keine Abkürzung auf der Trainingsseite.
-- Die Reise beginnt mit Held und Kapitelfortschritt. Darunter wechseln Karte, Kapitel und Tagebuch am selben Platz. Karte und Kapitel zeigen danach genau einmal die freigeschalteten Stationen. Das Tagebuch bleibt frei von Spielelisten. Ein geöffnetes Kapitel zeigt nur seine eigenen freigegebenen Stationen.
-- Für alle Stationen dieselben Funktionen `mgReiseCard`, `mgCard` und `mgOpen` verwenden. Sterne aus `HJ.s.mg` lesen. Nur sichtbare Stationen zählen zur angezeigten Summe. Kein zweiter Speicher für Fortschritt.
-- Der Start öffnet das Hauptbrett im Modus `mini` mit aktiver Reise. Nur dort steht die Gegnerwahl. „Beenden“ führt zur gewählten Station in der bisherigen Ansicht zurück. Beim Wechsel in einen anderen Bereich dürfen ausstehende Botzüge dort nichts mehr ändern.
-- Der Rahmen übernimmt `.jrBook` und `.jrFront` vom Tagebuch. Jede Station ist genau ein neutraler Button mit Symbol, Kapitel, Sternen, Name und Lernziel. Auf dem Handy eine Spalte, bei ausreichend Platz zwei. Keine abgeschnittenen Texte. Sterne gefüllt und als Umriss unterscheiden. Tastaturfokus sichtbar halten.
-- Stationsstile ausschließlich in `src/reise.css`. Fläche `--card`, Rahmen `--line`, Titel `--ink`, Lernziel und leere Sterne `--mute`, Kapitel, Symbol und erreichte Sterne `--acc`, Symbolgrund `--acc-soft`. Keine Illustrations-, Brett- oder Statusfarben. Die goldene Hauptaktion bleibt dem nächsten Reiseschritt vorbehalten.
+- Held, Kapitelfortschritt und der nächste Reiseschritt bleiben vorn. Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste „Nebenabenteuer“ genau einmal (`nbList`). Eine gemeinsame Datenquelle (`nbItems`) bestimmt Sichtbarkeit, Reihenfolge und Status. Im geöffneten Kapitel erscheinen nur zugehörige freigegebene Abenteuer, niemals zusätzlich die Gesamtliste. Ohne Einträge entfällt die Überschrift. Das Tagebuch bleibt frei von dieser Liste.
+- Minispiele sind Nebenabenteuer der Reise. Eine separate Leiste „Minispiel-Stationen“ gibt es nicht (Prüfung „Keine Minispiel-Leiste“). Kein weiterer Einstieg unter Spielen, Training, Tagebuch oder am Brett. Spielen behält Bots, Freunde und Live. Die Karte zeigt keine zusätzlichen Abzweig-Knöpfe für Nebenabenteuer.
+- Für alle Arten dieselbe Kachel `nbTile`: `.hjch.nb` mit `.hjcht` in `.jrExtra`, wie `hjChapterTile`. Links steht das vorhandene Szenenbild oder Porträt, ersatzweise ein vorhandenes Symbol. Rechts folgen Art mit `icon(name)`, Titel und Status. Jedes Abenteuer hat genau einen neutralen Button über die gesamte Fläche. Keine verschachtelten Aktionen. Nur der nächste Hauptschritt erhält `.btn.pri`.
+- Die Tabelle legt die Reihenfolge fest. Auch bei zwei Spalten gilt zeilenweise dieselbe Lese- und Fokusfolge. Bei Gleichstand entscheidet die Reihenfolge im Kapitel- bzw. Ereigniskatalog.
+
+| Art | Symbol | Inhalt und Reihenfolge innerhalb der Art |
+|---|---|---|
+| Nur kurz | `cal` | Kalenderblatt und Restzeit, z. B. „noch 3 Tage“. Kürzeste Restzeit zuerst. Am letzten Tag „nur heute“. |
+| Jahreszeit | `snow` im Winter | „Der gefrorene See“ und „1 von 2 Aufgaben erledigt“, aus den erledigten Schritten berechnet. |
+| Rivale | `swords` | Kapitel-Revanche (`hjRevs`): Name und wirksamer Bonus, z. B. „Kai · +100 Elo“, Status „Revanche“. Je Figur höchstens eine, in Reiseabfolge. Die „Rivalen sind zurück“-Karte bleibt unter Spielen → Bots. |
+| Minispiel | `puzzle` | Spielname, Standardgegner und Ort, danach ★★☆. Nur mit `mgOpen` freigegebene Spiele in Kapitelfolge. Sterne über `mgStars` aus `HJ.s.mg[id].st`, fehlender Wert entspricht ☆☆☆. Zugänglicher Text „2 von 3 Sternen“. |
+| Bald verfügbar | `cal` und `lock` | Titel und „Gesperrt · ab 21. Dez.“. Frühester Beginn zuerst. Nativ deaktivierter Button ohne Startfunktion. Titel, Datum und Schloss bleiben lesbar. |
+
+- Kalender nach lokalen Kalendertagen rechnen (`narAdd`, nicht Millisekunden). S ist der erste offene Tag, D die Zahl der offenen Tage (`days`, sonst `NAR_DAYS` = 7). Vorschau von S − 2 × D bis einschließlich S − 1 (`narSoon`). Offen von S bis einschließlich S + D − 1 (`narStart`). Danach ausblenden. Am Starttag wechselt dieselbe Kachel die Gruppe. Beispiel Bett-Tag (D = 4): Vorschau 13.–20., offen 21.–24., ausgeblendet ab 25. Dezember.
+- Beim ersten Start pro Minispiel die Kapitelansicht mit Szene, ein bis zwei Absätzen, Aufgabe und neutralem „Ans Brett“ zeigen (`nbIntro`). Erst nach erfolgreichem Brettaufruf als gesehen markieren (`HJ.s.mg[id].seen`). Zurück vor dem Start verbraucht die Geschichte nicht. Bei Wiederholung direkt ans Hauptbrett. Ein vorhandener Eintrag in `HJ.s.mg` (Altstand, auch mit null Sternen) gilt als gesehen. Kein zweiter Fortschrittsspeicher.
+- Hauptbrett `#board` im Modus `mini`, Reise bleibt aktiv. Regeln und Tipp am Brett, Gegnerwahl ausschließlich dort. „Beenden“ stellt die Ansicht wieder her und setzt den Fokus auf die Ausgangskachel, sonst auf die Überschrift „Nebenabenteuer“ oder den aktiven Reiter. Ausstehende Botzüge beim Verlassen abbrechen.
+- Stile ausschließlich in `src/reise.css`. Fläche `--card`, Rahmen `--line`, Titel `--ink`, Zusatz und leere Sterne `--mute`, Art, Symbol, erreichte Sterne und Fokus `--acc`, Symbolgrund `--acc-soft`. Keine eigenen Farbwerte, Statusfarben oder festen Schriftgrößen. Nur vorhandene Icons, ausgenommen Sticker und ★/☆.
+- Bei 390 px eine Spalte, ab Platz für zwei vollständige Kacheln zwei, höchstens zwei. Höhe nach Inhalt. Titel, Status und Ortsnamen umbrechen lassen. Keine Ellipsen und kein horizontaler Seitenlauf. Mindestens `--tap` je Aktion, sichtbarer `:focus-visible`-Rahmen. Status auch ohne Farbe eindeutig.
+- Kurze Du-Texte in allen elf Sprachen über `T` bzw. `stT`. Ganze Sätze mit Platzhaltern und lokalisierte Datumsformate verwenden.
 
 ## 2. Bausteinkatalog
 
@@ -76,7 +89,7 @@ Der Quelltest durchsucht eigene HTML-, CSS- und JavaScript-Dateien unter `src/`,
 
 Alle geprüften Quellen müssen ohne historische Ausnahmen bestehen. Die Palette für Grafiken liegt in `src/app/00-art.js`, die CSS-Farben im Theme. Dynamische Maße, Bildquellen und Positionen werden als benannte CSS-Variablen übergeben. Sichtbare HTML-Beschriftungen werden getrennt von internen Icon-Schlüsseln geprüft.
 
-Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielen, Reisekarte, Kapitel mit Stationen, Minispielbrett und Profil entstehen 48 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
+Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielen, Reisekarte, Kapitel mit Nebenabenteuern, Minispiel-Erststart, Minispielbrett und Profil entstehen 54 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
 
 Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.html` öffnen. Die Galerie zeigt helle und dunkle Varianten nebeneinander. Vor dem Zusammenführen mit dem letzten Stand und mit einer bestehenden Ansicht vergleichen. Insbesondere Textumbruch, Fokus, Kontrast, Knopfreihen und den nächsten Schritt kontrollieren. Neue Dialoge, seltene Spielzustände und das Turnier zusätzlich manuell prüfen.
 
@@ -84,5 +97,5 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 ### Abnahme für jede Änderung der Oberfläche
 
 1. Im Pull Request die betroffenen Ansichten, den Rückweg und die verwendeten Bausteine nennen. Bei einer neuen Ansicht die Browsermatrix und mindestens eine überprüfbare Erwartung ergänzen.
-2. Die Tests prüfen unter anderem die berechneten Farben der Stationen, freigeschaltete Einträge, Sternsumme, Tippflächen und Rückkehr vom Brett. Gegenproben in `tests/design_rules_test.py` müssen verbotene Muster erkennen. Keine Ausnahmelisten oder gelockerten Prüfungen für einzelne Änderungen.
+2. Die Tests prüfen unter anderem die berechneten Farben der Nebenabenteuer, Reihenfolge der Arten, freigeschaltete Minispiele, Sterne, Vorschaugrenzen, Erststart, Tippflächen und Rückkehr vom Brett samt Fokus. Gegenproben in `tests/design_rules_test.py` müssen verbotene Muster erkennen. Keine Ausnahmelisten oder gelockerten Prüfungen für einzelne Änderungen.
 3. Nur mit grünen GitHub-Jobs `check` und `design` sowie nach Sichtkontrolle der betroffenen Ansichten zusammenführen. Wenn sich eine Gestaltungsregel bewusst ändern soll, vorab mit René abstimmen und Regel, Beispiele, Implementierung und Tests gemeinsam aktualisieren. Ein grüner Test allein bestätigt keine visuelle Übereinstimmung.

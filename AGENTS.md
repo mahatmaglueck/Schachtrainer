@@ -4,8 +4,8 @@ Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanle
 
 ## Verbindliche Regeln für Änderungen der Oberfläche
 
-- Bestehende Navigation, Bausteine und Farbrollen beibehalten. Jede Funktion hat einen eindeutigen Einstieg. „Heute“ und „Trainieren“ teilen sich dieselbe Trainingsübersicht. Minispiele ausschließlich unter „Reise“ als Stationen anbieten. Auch am Hauptbrett bleibt „Reise“ aktiv. Keine Minispiele unter „Spielen“, im Tagebuch oder als zweite Liste am Brett.
-- Bestehende Stationskomponenten und Theme-Variablen gemäß Designhandbuch verwenden. Stationsstile nur in `src/reise.css`. Bei Navigation auch Prolog und Freischaltungen prüfen. Gespeicherte Spielstände bewahren.
+- Bestehende Navigation, Bausteine und Farbrollen beibehalten. Jede Funktion hat einen eindeutigen Einstieg. „Heute“ und „Trainieren“ teilen sich dieselbe Trainingsübersicht. Minispiele ausschließlich in der gemeinsamen Liste „Nebenabenteuer“ unter „Reise“ anbieten. Auch am Hauptbrett bleibt „Reise“ aktiv. Keine Minispiele unter „Spielen“, im Tagebuch, als eigene Leiste oder als zweite Liste am Brett.
+- Die Kachel der Nebenabenteuer (`nbTile`) und Theme-Variablen gemäß Designhandbuch verwenden. Stationsstile nur in `src/reise.css`. Bei Navigation auch Prolog und Freischaltungen prüfen. Gespeicherte Spielstände bewahren.
 - Jede UI-Änderung mit einem passenden Verhaltenstest absichern. Bei neuen Designregeln eine Gegenprobe ergänzen. Keine Tests abschwächen, keine Ausnahmelisten einführen. Abweichende Gestaltungsentscheidungen vor der Umsetzung mit René klären und Handbuch, Regeln und Tests zusammen ändern.
 - Im PR Einstieg, Rückweg und betroffene Ansichten nennen. Alle Prüfungen aus beiden Anleitungen ausführen. Lokale Einschränkungen offenlegen und die betroffenen Prüfungen in CI nachholen. Erst nach grünen Jobs `check` und `design` und Sichtkontrolle in beiden Farbschemata durch die Verantwortlichen zusammenführen.
 

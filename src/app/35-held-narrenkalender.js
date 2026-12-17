@@ -102,7 +102,7 @@ const HNAR=[
    ['Erna setzt die Lesebrille auf und schlägt den Bauernhainer Boten auf. Gustav sitzt neben ihr am Ofen, die Hände um eine Tasse Tee. „Lies vor“, sagt er. „Ich höre.“ Erna räuspert sich: „Extrablatt. Heute bleibt jedes Bett ungemacht!“',
     '„Mit vierundsechzig Unterschriften – eine für jedes Feld – hat Lotte vom Wirtshaus beim Bürgermeister den Nicht-das-Bett-machen-Tag erkämpft. Der Bürgermeister unterschrieb im Schlafanzug und mit nur einem offenen Auge. Ab sofort gilt: Kein Kissen wird geschüttelt, keine Decke gefaltet. Und Figuren, die keine Lust haben, müssen nicht ziehen.“',
     'Erna lässt die Zeitung sinken. „Figuren, die nicht ziehen müssen? Das gibt Ärger, mein Schatz.“ Draußen brennen die Laternen schon am Nachmittag – heute ist die längste Nacht des Jahres. Gustav legt den Kopf schief und zählt leise. „Seltsam“, murmelt er. „Die Dorfuhr tickt nicht mehr.“'],
-   ['Erna puts on her reading glasses and opens the Bauernhain Herald. Gustav sits beside her at the stove, his hands around a cup of tea. “Read it to me,” he says. “I’m listening.” Erna clears her throat: “Special edition. Today every bed stays unmade!”',
+   ['Erna puts on her reading glasses and opens the Pawnhollow Herald. Gustav sits beside her at the stove, his hands around a cup of tea. “Read it to me,” he says. “I’m listening.” Erna clears her throat: “Special edition. Today every bed stays unmade!”',
     '“With sixty-four signatures – one for every square – Lotte from the inn has won Don’t Make Your Bed Day from the mayor. The mayor signed in his pyjamas with only one eye open. From now on: no pillow gets shaken, no blanket gets folded. And pieces that don’t feel like it don’t have to move.”',
     'Erna lowers the paper. “Pieces that don’t have to move? That means trouble, my dear.” Outside, the lanterns are already lit in the afternoon – tonight is the longest night of the year. Gustav tilts his head and counts quietly. “Strange,” he murmurs. “The village clock has stopped ticking.”'],
    {type:'count',m:'end',n:1,go:'endspiel',eg:'kpk',goT:'Ein Endspiel spielen',goT_en:'Play an endgame',say:'Im Schach gibt es keinen freien Tag, Kind. Wer am Zug ist, muss ziehen – auch wenn er lieber liegen bliebe. Bring den Bauern durch: Stell dich dem König gegenüber, bis er ausweichen muss.',say_en:'There’s no day off in chess, child. Whoever is to move must move – even if they’d rather stay in bed. Get the pawn through: face the king until he has to step aside.'},
@@ -123,9 +123,17 @@ Object.assign(HJ_DS,{
  nb2:{start:['Ich spiel im Schlafanzug. Das zählt doppelt!'],win:['Gewonnen – und ich hab nicht mal die Decke weggelegt!'],lose:['Na gut … ich mach mein Bett. Aber nur heute.'],start_en:['I’m playing in my pyjamas. That counts double!'],win_en:['Won – and I didn’t even put my blanket down!'],lose_en:['Fine … I’ll make my bed. But only today.']},
  nr2:{start:['Arrr! Klar zum Entern!'],win:['Ho-ho! Ab ins Beiboot mit dir, Landratte!'],lose:['Bei meinem Holzbein … du bist ein echter Seebär!'],start_en:['Arrr! Ready to board!'],win_en:['Ho-ho! Into the dinghy with you, landlubber!'],lose_en:['By my wooden leg … you’re a real old sea dog!']}});
 function narDays(c){return c&&c.days>0?c.days:NAR_DAYS}
-function narStart(c,now){now=now||new Date();const y=now.getFullYear();for(const yy of[y,y-1]){const s=c.d(yy);s.setHours(0,0,0,0);if(now>=s&&now<new Date(s.getTime()+narDays(c)*HJ_DAY))return s}return null}
+/* Kalendertage statt Millisekunden: bleibt über Sommerzeit und Jahreswechsel richtig */
+function narAdd(d,n){const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()+n);return x}
+function narStart(c,now){now=now||new Date();const y=now.getFullYear();for(const yy of[y,y-1]){const s=c.d(yy);s.setHours(0,0,0,0);if(now>=s&&now<narAdd(s,narDays(c)))return s}return null}
+/* Vorschau „Bald verfügbar“: doppelte Laufzeit vor dem Start (S − 2·D bis S − 1) */
+function narSoon(c,now){now=now||new Date();const y=now.getFullYear();for(const yy of[y,y+1]){const s=c.d(yy);s.setHours(0,0,0,0);if(now<s&&now>=narAdd(s,-2*narDays(c)))return s}return null}
+/* Verbleibende offene Tage einschließlich heute (1 = nur heute) */
+function narLeft(c,now){now=now||new Date();const s=narStart(c,now);if(!s)return narDays(c);const end=narAdd(s,narDays(c));let n=0;for(let d=narAdd(now,0);d<end;d=narAdd(d,1))n++;return n}
 function narTest(){return ls.get('ot-nartest','')}
-function narOpen(c){return narTest()==c.id||!!narStart(c)}
+function narOpen(c){return narOpenAt(c)}
+/* narOpen wird auch als filter-Callback benutzt (zweites Argument = Index), deshalb Datum nur hier */
+function narOpenAt(c,now){return narTest()==c.id||!!narStart(c,now)}
 function narNext(c){const now=new Date(),y=now.getFullYear();let s=c.d(y);s.setHours(0,0,0,0);if(s<now&&!narStart(c))s=c.d(y+1);return narStart(c)||s}
 function narFmt(d){try{return d.toLocaleDateString(LANG||'de',{day:'numeric',month:'long'})}catch(e){return d.getDate()+'.'+(d.getMonth()+1)+'.'}}
 function narHave(c){return!!(HJ.s.nar||{})[c.id]}

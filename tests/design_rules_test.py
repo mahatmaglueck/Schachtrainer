@@ -19,6 +19,11 @@ class DesignTest(unittest.TestCase):
         self.assertIn('Stationsdesign nur in reise.css',self.rules('.mgcard{color:var(--ink)}','src/trainer.html'))
         self.assertIn('Fremde Stationsfarbe',self.rules('.mgcard:hover{background:var(--art-white)}','src/reise.css'))
         self.assertFalse(self.rules('.mgcard{color:var(--ink)}','src/reise.css'))
+        self.assertIn('Keine Minispiel-Leiste',self.rules('mgReiseCard(el)'))
+        self.assertIn('Keine Minispiel-Leiste',self.rules('<button class="mgtoggle">Minispiele</button>'))
+        self.assertIn('Stationsdesign nur in reise.css',self.rules('.nbkind{color:var(--acc)}','src/trainer.html'))
+        self.assertIn('Fremde Stationsfarbe',self.rules('.jrExtra .hjch.nb{background:var(--gold)}','src/reise.css'))
+        self.assertFalse(self.rules('.jrExtra .hjch.nb{color:var(--ink)}','src/reise.css'))
 
     def test_actions(self):
         pri='<button class="btn pri">A</button>'

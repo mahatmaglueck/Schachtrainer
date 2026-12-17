@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid'}
+const views={heute:'#tdgo',training:'.trainingHero',board:'#board',spielen:'#spielbox',held:'#hjAtlas .actor',stationen:'#hjJournal',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvgrid'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -26,7 +26,8 @@ async function capture(browser,width,height,theme){
    if(tab==='training')await page.locator('#tdgo').click()
    else if(tab==='board')await page.locator('#free-auto').click()
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
-   else if(tab==='minibrett'){const t=page.locator('.mgtoggle[aria-expanded=false]');if(await t.count())await t.first().click();await page.locator('[data-mg=bauern]').click()}
+   else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
+   else if(tab==='minibrett')await page.locator('.nbList [data-mg=bauern]').click()
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
@@ -41,7 +42,7 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.mgcard,.mgtoggle,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -50,25 +51,35 @@ async function capture(browser,width,height,theme){
     if(document.querySelector('#spielbox [data-t=mini],#spielbox [data-mg],#so-mini'))problems.push('Minispiele unter Spielen')
     const journey=document.querySelector('#hview')
     if(visible(journey)){
-     const cards=journey.querySelectorAll('.mgreise .mgcard')
-     if(cards.length!==5||journey.querySelectorAll('.mgreise').length!==1)problems.push('Stationen fehlen oder sind doppelt')
-     if(!journey.querySelector('.mgreise .mgtoggle')?.textContent.trim().endsWith('★ 2 / 15'))problems.push('Sterne falsch gezählt')
-     const chapters=Array.from(cards,c=>Number(c.querySelector('.mgmeta').firstChild.textContent.trim().split(' ').pop()))
-     if(chapters.some((n,i)=>!n||n<chapters[i-1]))problems.push('Falsche Kapitelreihenfolge')
+     if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
      const probe=document.createElement('span')
      journey.appendChild(probe)
      function check(el,prop,token){
       probe.style.color='var('+token+')'
       if(!el||getComputedStyle(el)[prop]!==getComputedStyle(probe).color)problems.push([el?.className,prop,token])
      }
-     check(journey.querySelector('.mgreise .mgtoggle'),'color','--acc')
-     for(const card of cards){
-      check(card,'backgroundColor','--card')
-      check(card.querySelector('b'),'color','--ink')
-      check(card.querySelector('small'),'color','--mute')
-      check(card.querySelector('.mgst'),'color','--acc')
-      check(card.querySelector('.mgic'),'backgroundColor','--acc-soft')
-      if(card.scrollWidth>card.clientWidth+1||!card.querySelector('.mgic svg'))problems.push('Station überläuft oder Symbol fehlt: '+card.dataset.mg)
+     if(journey.querySelector('#hjAtlas,#hjJournal')){
+      const lists=journey.querySelectorAll('.nbList'),tiles=journey.querySelectorAll('.nbList .hjch')
+      if(lists.length!==1)problems.push('Nebenabenteuer fehlen oder sind doppelt')
+      const minis=Array.from(journey.querySelectorAll('.nbList [data-mg]'),t=>t.dataset.mg)
+      if(minis.join()!=='bauern,wuerfel,huegel,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
+      if(journey.querySelector('.nbList [data-mg=bauern] .mgst')?.getAttribute('aria-label')!=='2 von 3 Sternen')problems.push('Sterne falsch')
+      const order=['short','season','rival','mini','soon'],kinds=Array.from(tiles,t=>order.indexOf((t.className.match(/nb-(\w+)/)||[])[1]))
+      if(kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
+      for(const tile of tiles){
+       check(tile,'backgroundColor','--card')
+       check(tile.querySelector('b'),'color','--ink')
+       check(tile.querySelector('small:not(.nbkind)'),'color','--mute')
+       check(tile.querySelector('.nbkind'),'color','--acc')
+       if(tile.querySelector('.mgst'))check(tile.querySelector('.mgst'),'color','--acc')
+       if(tile.scrollWidth>tile.clientWidth+1||!tile.querySelector('.nbkind svg'))problems.push('Kachel überläuft oder Symbol fehlt: '+(tile.dataset.mg||tile.dataset.hjch))
+      }
+     }
+     const intro=journey.querySelector('#mgIntro')
+     if(intro){
+      if(intro.querySelector('.pri'))problems.push('Erststart mit hervorgehobener Aktion')
+      if(intro.querySelectorAll('.nbGo .btn').length!==1||intro.querySelectorAll('.hjp').length<2)problems.push('Erststart unvollständig')
+      if(journey.querySelector('.nbList'))problems.push('Liste im Erststart')
      }
      probe.remove()
     }
@@ -106,11 +117,19 @@ async function capture(browser,width,height,theme){
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
+  if(tab==='erststart'){
+   try{
+    await page.locator('#hjback').click()
+    await page.locator('.nbList [data-mg=bauern]').waitFor()
+    if(await page.evaluate(()=>!!(HJ.s.mg&&HJ.s.mg.wuerfel)))failures.push([file,'Zurück hat die Geschichte verbraucht'])
+   }catch(e){failures.push([file,e.message])}
+  }
   if(tab==='minibrett'){
    try{
     await page.locator('#prepb').click()
     await page.locator('#hjJournal').waitFor()
-    await page.locator('[data-mg=bauern]').waitFor()
+    await page.locator('.nbList [data-mg=bauern]').waitFor()
+    if(await page.evaluate(()=>document.activeElement?.dataset.mg)!=='bauern')failures.push([file,'Fokus nicht auf der Ausgangskachel'])
    }catch(e){failures.push([file,e.message])}
   }
  }

@@ -1,6 +1,6 @@
 /* ================= Heldenreise ================= */
 const HJ_IMG=(window.__NC&&window.__NC.img)||'img/hero/';
-const HJ={s:null,me:null,open:null,board:null,read:null,det:null};
+const HJ={s:null,me:null,open:null,board:null,read:null,det:null,mgIntro:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
 const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
 const HJ_DE=()=>LANG=='de';

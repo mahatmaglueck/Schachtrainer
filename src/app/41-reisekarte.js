@@ -116,11 +116,9 @@ function markup(){
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
   ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
- // Abzweigungen bleiben erreichbar, auch wenn der Wegpunkt bereits verblasst ist.
- const sides=hjSideOpen().filter(c=>c.nar||!at('win1')?.open||hjChDone(c))
- const detours=sides.map(c=>button(icon(c.nar?'flag':'snow',17)+esc(HL(c,'t'))+' · '+esc(hjSideLbl(c)),'side-'+c.id,'alternate')).join('')
+ // Nebenabenteuer stehen in der gemeinsamen Liste unter der Karte (nbList), nicht zusätzlich in der Karte.
  return map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
- <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>${detours?`<div class="jrDetours">${detours}</div>`:''}`
+ <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
 }
 function details(s){
  const {step,c,route}=s
@@ -242,11 +240,6 @@ function mount(onHome=false){
   const b=e.target.closest('button[data-a]')
   if(!b)return
   const a=b.dataset.a
-  if(a.startsWith('side-')){
-   const c=hjSideOpen().find(c=>c.id===a.slice(5))
-   if(c){HJ.open=c.id;HJ.read=null;hjRender();window.scrollTo({top:0})}
-   return
-  }
   if(a.startsWith('pan-'))return pan(a.slice(4))
   if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
   if(a==='expand'||a==='reduce'){expanded=a==='expand';paint();$('.landscape').scrollIntoView({block:'nearest'});return}

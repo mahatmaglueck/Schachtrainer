@@ -42,8 +42,11 @@ def issues(name, text, tokens):
     if name.startswith('src/'):
         for m in re.finditer(r'''(?:data-t\s*=\s*["']mini["']|\bso-mini\b)''',text,re.I):
             yield 'Minispiele nur in Reise',m.start()
+        # Minispiele stehen nur in der gemeinsamen Liste „Nebenabenteuer“, nicht in einer eigenen Leiste.
+        for m in re.finditer(r'\bmgReiseCard\s*\(|\bmgtoggle\b|\bmgreise\b',text):
+            yield 'Keine Minispiel-Leiste',m.start()
         for block in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
-            if not re.search(r'\.(?:mgcard|mggrid|mgic|mgst|mgmeta|mgtx|mgscore|mgreise)\b',block[1]):
+            if not re.search(r'\.(?:mgcard|mggrid|mgic|mgst|mgmeta|mgtx|mgscore|nbList|nbIntro|nbkind|nbsoon|nbTask|nbGo|nb)\b',block[1]):
                 continue
             if name!='src/reise.css' and name.endswith(('.html','.css')):
                 yield 'Stationsdesign nur in reise.css',block.start(1)
