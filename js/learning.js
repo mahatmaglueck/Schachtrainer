@@ -70,5 +70,30 @@
   return!!(started&&s&&(s.attempts||[]).some(a=>a.t>=started&&a.stage===task.stage&&a.passed));
  }
 
- return{DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
+ // Nur ein eindeutiges oder bewusst gewähltes Motiv pro Aufgabe.
+ const motifs=new Set('fork pin skewer discoveredAttack mateIn1 mateIn2 mateIn3 backRankMate sacrifice hangingPiece trappedPiece deflection attraction doubleCheck promotion defensiveMove'.split(' '));
+ function tacticFocus(events,now){
+  const groups=new Map(),seen=new Set();
+  for(const e of events){
+   if(!e||e.own||!e.puzzle||!Number.isFinite(e.t)||e.t>now||now-e.t>28*DAY)continue;
+   if(e.kind==='tac'?!['clean','help'].includes(e.result):e.kind!=='tacShown'||e.result!=='shown')continue;
+   const tags=Array.isArray(e.themes)?e.themes.filter(k=>motifs.has(k)):[];
+   const theme=tags.includes(e.focus)?e.focus:tags.length===1?tags[0]:null;
+   const id=String(e.puzzle);
+   if(!theme||seen.has(id))continue;
+   seen.add(id);
+   if(!groups.has(theme))groups.set(theme,[]);
+   groups.get(theme).push(e);
+  }
+  let best=null;
+  for(const [theme,items] of groups){
+   const recent=items.slice(-5),total=recent.length,clean=recent.filter(e=>e.result==='clean').length;
+   if(total<3||clean*2>total||recent.slice(-2).every(e=>e.result==='clean'))continue;
+   const last=recent[total-1].t;
+   if(!best||clean*best.total<best.clean*total||(clean*best.total===best.clean*total&&last>best.last))
+    best={theme,total,clean,last};
+  }
+  return best;
+ }
+ return{tacticFocus,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
 });
