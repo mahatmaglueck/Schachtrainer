@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.51.0 – 2026-12-17
+- Die Partieanalyse zeigt dir die wichtigen Momente und die passenden Übungsstellungen. Vom Überblick aus kannst du eine Stellung selbst lösen, bevor du den besseren Zug siehst.
+- Nach dem letzten Moment führt die Analyse zurück zum Überblick. Dort kannst du noch offene oder mit Hilfe gelöste Stellungen wiederholen.
+- „Selbst versuchen“ gilt für einen Zug. Deine Einstellung zum automatischen Selbstlösen bleibt erhalten.
+
 ## 1.50.0 – 2026-12-17
 - Unter „Deine Entwicklung“ siehst du deine Trainingstage der letzten Woche. Sobald Vergleichswerte vorliegen, zeigen dir die Kurven für Elo, Taktik und Genauigkeit den Startwert, den neuesten Wert und den Zeitraum.
 - Gold kennzeichnet die Hauptaktion, die Akzentfarbe markiert Auswahl und Orientierung. Überschriften, Spieltexte und Bedienelemente folgen gemeinsamen Schriftregeln.

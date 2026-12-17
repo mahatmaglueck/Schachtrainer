@@ -385,6 +385,65 @@ async function checkPlaySelection(w){
  assert.equal(run('RV.active'),id)
  run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
 }
+async function checkReview(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ run('('+require('./review-fixture.cjs').toString()+')()')
+ assert.equal(run("Z.mode"),'analysis')
+ assert.match(q('#ztext').textContent,/2.*Matt/)
+ assert.doesNotMatch(q('#ztext').textContent,/h4/)
+ assert.equal(q('#zen .zbtns .pri').id,'zshow')
+ q('#zshow').click()
+ assert.equal(run('P.k'),3)
+ assert.equal(run('P.fen===GV.fens[3]'),true)
+ assert.equal(q('#zeval').style.visibility,'hidden')
+ await run("pTap('d8')")
+ await run("pTap('h4')")
+ assert.equal(run('P.state'),'solved')
+ assert.equal(run('P.res[3]'),'ok')
+ q('#zgo').click();q('#zgo').click()
+ assert.match(q('#ztext').textContent,/Anhieb/)
+ run("Z.solve=false;ls.set('ot-zsolve','0')")
+ q('#zgo').click()
+ assert.equal(run('Z.k'),3)
+ assert.match(q('#znum').textContent,/Moment 1 von 1/)
+ q('#zshow').click()
+ assert.equal(run('Z.st'),'try')
+ assert.equal(run("ls.get('ot-zsolve')"),'0')
+ assert.equal(q('#zeval').style.visibility,'hidden')
+ q('#zgo').click()
+ assert.equal(run('Z.summary'),true)
+ assert.equal(q('#zlabel').textContent,'Deine Partie im Überblick')
+ run("GV.cls[3].unsure=true;openZen(true)")
+ assert.equal(run('puzzleList().length'),0)
+ assert.ok(q('#zshow.hide'))
+ assert.equal(q('#zen .zbtns .pri').id,'zgo')
+ run("GV.cls[3].unsure=false;GV.an[3].pv=[];openZen(true)")
+ assert.equal(run('puzzleList().length'),0)
+ run("GV.cls[3].k='good';openZen(true)")
+ q('#zgo').click()
+ assert.equal(run('Z.i'),1)
+ // Eine verspätete Zugbewertung darf nach dem Verlassen keine Lösung speichern.
+ await run(`(async()=>{
+  const original=evalPos
+  let release
+  try{
+   GV.cls[3].k='mmate';GV.an[3].pv=['d8h4']
+   goMove(3);zBetter()
+   evalPos=()=>new Promise(resolve=>{release=resolve})
+   await zTap('a7')
+   const pending=zTap('a6')
+   setView('coach')
+   release({mate:-1,depth:16,src:'Stockfish'})
+   await pending
+  }finally{evalPos=original}
+ })()`)
+ assert.equal(run('Z.busy'),false)
+ assert.equal(run('Z.open'),false)
+ assert.equal(run('P.res[3]'),'ok')
+ run("GV.my='w';setView('game');openZen(true)")
+ assert.equal(run('puzzleList().includes(3)'),false)
+ assert.ok(q('#zshow.hide'))
+}
 async function checkMyGames(w,wait){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide')
  // Kein Import mehr im Zahnrad und keine Freischaltung über STG_EL
@@ -837,7 +896,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
