@@ -114,6 +114,15 @@ async function capture(browser,width,height,theme){
      if(document.body.classList.contains('zen2')){const c=document.querySelector('#zen .zcard');if(!c||c.getBoundingClientRect().left<bx.right)problems.push('Erklärung der Analyse nicht rechts')}
      if([...document.querySelectorAll('.board')].filter(b=>visible(b)&&b.closest('#zen,.bwrap')).length>1)problems.push('Zwei Bretter sichtbar')
     }else if(innerWidth<700&&(document.body.classList.contains('zen1')||document.body.classList.contains('zen2')))problems.push('Analyse-Layout unter 700 px')
+    {const zh=document.querySelector('#ocard .zhead'),bb=document.querySelector('.bwrap .bbox'),tr=document.querySelector('#tacrate'),pr=document.querySelector('#preprow')
+     if(document.body.classList.contains('brett1')&&zh&&visible(zh)&&bb&&zh.getBoundingClientRect().bottom>bb.getBoundingClientRect().top+1)problems.push('Zugrecht nicht über dem Brett')
+     if(tr&&visible(tr)&&pr&&visible(pr)&&(document.body.classList.contains('brett1')||document.body.classList.contains('brett2'))&&tr.getBoundingClientRect().top<pr.getBoundingClientRect().bottom-1)problems.push('Wertung vor den Aktionen')
+     if(innerWidth<700&&tr&&!tr.closest('#ocard'))problems.push('Wertung unter 700 px verschoben')}
+    {const tx=document.querySelector('#ocard .ztext'),bb=document.querySelector('.bwrap .bbox');if(document.body.classList.contains('brett1')&&tx&&visible(tx)&&tx.textContent.trim()&&bb&&tx.getBoundingClientRect().top<bb.getBoundingClientRect().bottom-1)problems.push('Erklärung über dem Brett')}
+    {const rgb=c=>(c.match(/[\d.]+/g)||[0,0,0,0]).map(Number),lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};return .2126*f(r)+.7152*f(g)+.0722*f(b)}
+     const bgOf=el=>{for(let e=el;e;e=e.parentElement){const c=rgb(getComputedStyle(e).backgroundColor);if(c.length<4||c[3]>0.9)return c}return rgb(getComputedStyle(document.body).backgroundColor)}
+     for(const b of document.querySelectorAll('.seg button')){if(!visible(b)||b.disabled||b.closest('#sw'))continue;const a=lum(rgb(getComputedStyle(b).color)),c=lum(bgOf(b)),r=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);if(r<4.5){problems.push('Segment zu kontrastarm '+r.toFixed(2)+': '+b.textContent.trim());break}}
+     const cur=document.querySelectorAll('#sw [aria-current="page"]');if(cur.length!==1||!cur[0].classList.contains('on'))problems.push('Hauptbereich ohne eindeutiges aria-current')}
     if(document.body.classList.contains('brett1')||document.body.classList.contains('brett2')){
      const bx=document.querySelector('.bwrap .bbox').getBoundingClientRect(),k=bx.width
      if(k<383||k>641)problems.push('Brettkante außerhalb 384–640: '+Math.round(k))
@@ -364,6 +373,29 @@ async function prologue(browser,width,height,theme){
  }catch(e){failures.push([tag,e.message])}
  await page.close()
 }
+// Breitenwechsel an 699/700, 780/781 und 959/960 sowie Drehung: Stellung, Ausrichtung, Zugrecht und Fokus bleiben.
+async function breiten(browser){
+ const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
+ seed({state:{lm:{},endg:{}},hero:{trainDays:{[today]:1},xp:100,done:{dorf1:1},pro:true,stgV:1,stg:6}})
+ const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
+ page.setDefaultTimeout(7000);page.on('pageerror',e=>failures.push(['breiten',e.stack||e.message]))
+ await page.clock.setFixedTime(now)
+ await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
+ try{
+  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').click()
+  await page.locator('#free-taktik').click();await page.waitForFunction(()=>TC.state==='try')
+  const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
+  await page.locator('#prepa').focus()
+  const s0=await st()
+  for(const [w,h] of [[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
+   await page.setViewportSize({width:w,height:h});await page.waitForTimeout(120)
+   const s1=await st()
+   for(const k of ['fen','flip','turn','focus'])if(s1[k]!==s0[k])failures.push(['breiten-'+w+'x'+h,k+' geändert: '+s0[k]+' → '+s1[k]])
+   const t1=await st();if(t1.k!==s1.k)failures.push(['breiten-'+w+'x'+h,'Brett springt ohne Größenänderung'])
+  }
+ }catch(e){failures.push(['breiten',e.message])}
+ await page.close()
+}
 ;(async()=>{
  fs.mkdirSync(out,{recursive:true})
  let browser
@@ -374,6 +406,7 @@ async function prologue(browser,width,height,theme){
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
   for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
   await prologue(browser,390,844,'dark')
+  await breiten(browser)
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))

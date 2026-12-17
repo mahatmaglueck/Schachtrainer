@@ -312,7 +312,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=d908444cc3',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=9bdd2226b4',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -677,6 +677,10 @@ $('arrows').onclick=()=>{arrowsOn=!arrowsOn;ls.set('ot-arrows',arrowsOn?'1':'0')
 function renderAnalysisBoard(options){cgRender($('zboard'),options)}
 /* ---------- Popup ---------- */
 const NMV={k:null,on:false};
+/* Erste Handlung vor Erklärung und Namensgeschichte: nach tatsächlichem Modus und eigener Farbe. */
+function olLead(){const t=mode=='learn'?stT(['Schau dir den ersten Zug an: Tippe auf › (nächster Zug).','Look at the first move: tap › (next move).'])
+  :mode=='drill'?(side=='w'?stT(['Du spielst Weiß. Zieh den ersten Zug.','You play White. Make the first move.']):stT(['Du spielst Schwarz. Weiß zieht zuerst, dann bist du dran.','You play Black. White moves first, then it is your turn.'])):stT(['Spiel los.','Go ahead.'])
+ return`<p class="olead"><b>${esc(t)}</b></p>`}
 function pop(){
  const c=line.ch,i=bookPly()-1;let num='',lb='',sd='',tx='';
  if(mode=='game')return;
@@ -693,7 +697,7 @@ function pop(){
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}
   $('onum').textContent=num;$('olabel').textContent=lb;if(ckh)$('oside').innerHTML=ckh;else $('oside').textContent=sd;$('otext').innerHTML=tx;return}
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
- else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')+`<small class="ohint">${mode=='learn'?'Tippe ›, um Zug für Zug durchzugehen.':mode=='drill'?'Mach deinen Zug – die Erklärung erscheint danach.':'Spiel los.'}</small>`}
+ else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=olLead()+`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
  const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
@@ -745,7 +749,7 @@ function setMode(m,keepSide){
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
   game=new Chess();if(view=='spiel'){try{coReset()}catch(e){stErr(e)}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
-   if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say=R.say||'';SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
+   if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say='';/* Fortsetzen: kein erneuter Begrüßungssatz */SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
  draw();
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
@@ -1481,7 +1485,8 @@ function tacStep(){const h=TC.vh;
 function tacRate(){const el=$('tacrate'),I=TC.info;
  if(mode!='tactic'||TC.own||!I||!I.me||!I.count){el.classList.add('hide');return}
  const d=TC.done&&TC.delta?` <span class="${TC.delta>0?'up':'dn'}">${TC.delta>0?'+':''}${TC.delta}</span>`:'';
- el.innerHTML=`${esc(T('tac.rate'))} <b>${I.me.rating}</b>${d} · ${esc(T('tac.solved',{n:I.me.ok??0,m:I.me.n??0}))}`;el.classList.remove('hide')}
+ // Vor dem ersten gewerteten Versuch nur die Wertung – keine leere Statistik „0 von 0“.
+ el.innerHTML=`${esc(T('tac.rate'))} <b>${I.me.rating}</b>${d}${(I.me.n??0)>0?' · '+esc(T('tac.solved',{n:I.me.ok??0,m:I.me.n})):''}`;el.classList.remove('hide')}
 document.addEventListener('keydown',e=>{if(mode!='tactic'||!TC.vh||!tacStep()||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
  if(e.key=='ArrowRight'){tacStop();tacView(TC.vi+1);e.preventDefault()}if(e.key=='ArrowLeft'){tacStop();tacView(TC.vi-1);e.preventDefault()}});
 function tacB(){
@@ -5331,7 +5336,7 @@ function devObs(){
  if(!TV.data)return{state:'loading'}
  const now=Date.now(),reset=HJ.s.rst||0,games=TV.data.games||[]
  const sample=ST_LEARNING.gameSample(games,now,reset)
- if(sample.length<3)return{state:'few',n:sample.length}
+ if(sample.length<3)return{state:'few',n:sample.length,other:games.length>sample.length}
  const range=tvRange(sample[sample.length-1].played_at*1000,sample[0].played_at*1000)
  let r=null;try{r=ST_LEARNING.tacticFocus(tdEvents().items,now,games,tvPuzzleRating(),reset)}catch(e){stErr(e)}
  if(!r||!r.motif)return{state:'none',range}
@@ -5347,7 +5352,7 @@ function devPlan(r){let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch
  return'link'}
 function devHTML(){const o=devObs()
  if(o.state==='loading'||o.state==='none')return''
- if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${esc(T('dev.minimum',{n:o.n}))}</p></section>`
+ if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${o.other?esc(stT(['Für einen Hinweis fehlen noch passende Analysen','A hint still needs suitable analyses']))+' · ':''}${esc(T('dev.minimum',{n:o.n}))}</p>${o.other?`<details class="tvFromWhy"><summary>${esc(stT(['Welche Partien zählen?','Which games count?']))}</summary><p>${esc(stT(['Es zählen analysierte Partien der letzten 28 Tage, in denen du eine eigene Farbe hattest und die Analyse Fehlermotive erkannt hat – höchstens die letzten fünf. Neue Partien holst du unter „Meine Partien“.','Analysed games from the last 28 days count if you played one of the colours and the analysis found mistake motifs – at most the last five. Fetch new games under “My games”.']))}</p></details>`:''}</section>`
  if(o.plan==='conflict')return''
  const r=o.r
  return`<section class="tvFrom" aria-labelledby="tvFromH"><div class="tvFromH"><h3 id="tvFromH">${esc(T('dev.fromGames'))}</h3><small>${esc(o.range)}</small></div>
@@ -6822,7 +6827,7 @@ function rvDue(){const R=rvState(),now=Date.now();
 {const b0=hjBoost;hjBoost=function(id){const b=b0.apply(this,arguments);try{if(RV.active==id){const r=rvState()[id];return b+200*((r?r.lv:0)+1)}}catch(e){stErr(e)}return b}}
 function rvChallenge(id){const c=allOpp().find(x=>x.id==id);if(!c)return;RV.active=id;RV.t=Date.now();newBotGame(curChar().id==id?curChar():Object.assign({},c))}
 {const s0=setMode;setMode=function(m){const r=s0.apply(this,arguments);try{if(RV.active&&(m!='play'||view!='spiel'||Date.now()-RV.t>120000||!game||curChar().id!=RV.active)){if(m=='play'&&view=='spiel'&&curChar().id!=RV.active)RV.active=null}
-  else if(RV.active&&m=='play'){SP.say=stT(RV_SAY[RV.active]);draw()}}catch(e){stErr(e)}return r}}
+  else if(RV.active&&m=='play'&&!(typeof SPV!='undefined'&&SPV.res)){SP.say=stT(RV_SAY[RV.active]);draw()}}catch(e){stErr(e)}return r}}
 {const ce=coEnd;coEnd=function(){const r=ce.apply(this,arguments);try{rvAfter()}catch(e){stErr(e)}return r}}
 function rvAfter(){
  const id=RV.active;if(!id||view!='spiel'||!game)return;const c=curChar();if(c.id!=id)return;const res=hjEloRes();if(!res)return;RV.active=null;
@@ -6910,7 +6915,8 @@ function spCard(){
   `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
 function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return`<div class="ocur sm">${spAv(c)}<div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline">${esc(spPlace(c)||c.sub||'')}</div></div></div>`+(res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:'')}
+ // Name und Stärke stehen bereits in der Gegnerzeile über dem Brett und in der Sprechblase: hier nur die eigene Funktion (bisherige Ergebnisse).
+ return res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:''}
 
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists(){const all=gegnerList();
@@ -6968,7 +6974,7 @@ function spStart(c,col,tc,rv){
 function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
- SPV.y=window.scrollY||0;setMode('play',true);window.scrollTo(0,0)}
+ SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
@@ -7243,7 +7249,7 @@ function setView0(v){
  view=v;ls.set('ot-view',v==='mini'?'held':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
- $('sw').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==tab));subSel();
+ $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['taktik','endspiel','mini'].includes(v));
  $('autobox').classList.add('hide');$('manbox').classList.toggle('hide',v!='man');
@@ -7296,10 +7302,14 @@ const BL={ids:['ocard','preprow','colrow','drillrow','corow','playrow','promo','
 function blActive(){const g=$('grid');return!!g&&!g.classList.contains('hide')&&!document.body.classList.contains('spsel')&&!!document.querySelector('.bwrap .bbox')}
 function blWide(){return window.matchMedia&&matchMedia('(min-width:700px)').matches}
 function blTwoFits(){const m=document.querySelector('main');if(!m)return false;const cs=getComputedStyle(m),w=Math.min(1088,window.innerWidth-48);return window.matchMedia('(min-width:960px)').matches&&w-24-344>=384}
-function blPlace(two){const nav=$('nav');if(!nav)return;const bw=nav.parentElement;let side=$('bside');
+function blPlace(two,on){const nav=$('nav');if(!nav)return;const bw=nav.parentElement,act=document.activeElement;let side=$('bside');
  if(two){if(!side){side=document.createElement('div');side.id='bside';side.className='bside'}if(side.parentElement!==$('grid'))$('grid').insertBefore(side,$('info'));
-  BL.ids.forEach(id=>{const e=$(id);if(e&&e.parentElement!==side)side.appendChild(e)});return}
- let ref=nav;BL.ids.forEach(id=>{const e=$(id);if(!e)return;if(e.parentElement!==bw||e.previousElementSibling!==ref)ref.after(e);ref=e});if(side)side.remove()}
+  BL.ids.forEach(id=>{const e=$(id);if(e&&e.parentElement!==side)side.appendChild(e)})}
+ else{let ref=nav;BL.ids.forEach(id=>{const e=$(id);if(!e)return;if(e.parentElement!==bw||e.previousElementSibling!==ref)ref.after(e);ref=e})}
+ // Wertung nach den Aktionen (ab 700 px); auf dem Handy bleibt sie wie bisher in der Karte. Vor dem Entfernen von #bside umhängen.
+ const tr=$('tacrate'),pr=$('preprow'),oc=$('ocard');if(tr&&pr&&oc){if(on){if(tr.previousElementSibling!==pr)pr.after(tr)}else if(tr.parentElement!==oc)oc.appendChild(tr)}
+ if(!two&&side)side.remove()
+ if(act&&act!==document.body&&document.activeElement!==act&&act.isConnected)try{act.focus({preventScroll:true})}catch(e){stErr(e)}}
 function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box)return;
  const m=document.querySelector('main'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
  const inner=Math.min(1088,window.innerWidth-48);
@@ -7307,13 +7317,14 @@ function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box
  const Y=box.getBoundingClientRect().top+window.scrollY;
  // U: notwendige Elemente unter dem Brett im linken Stapel (zwei Spalten: nur Zugnavigation)
  let U=0;for(let e=box.nextElementSibling;e;e=e.nextElementSibling){if(!e.getClientRects().length)continue;const cs=getComputedStyle(e);U+=e.offsetHeight+parseFloat(cs.marginTop||0)+parseFloat(cs.marginBottom||0)+8}
+ if(!two){const zh=document.querySelector('#ocard>.zhead');if(zh&&zh.getClientRects().length)U=Math.max(0,U-zh.offsetHeight)}
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);
  if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--bk',k+'px')}
 function blLayout(){BL.raf=0;try{bzLayout()}catch(e){stErr(e,'Analyse-Layout')}
  const on=blActive()&&blWide(),two=on&&blTwoFits(),mode=on?(two?'2':'1'):'';
  document.body.classList.toggle('brett1',mode==='1');document.body.classList.toggle('brett2',mode==='2');
- if(mode!==BL.mode){blPlace(mode==='2');BL.mode=mode}
+ if(mode!==BL.mode){blPlace(mode==='2',!!mode);BL.mode=mode}
  if(!on){document.body.style.removeProperty('--bk');return}
  blMeasure(two);
  try{const b=$('board');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}

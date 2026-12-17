@@ -179,7 +179,8 @@ function tacStep(){const h=TC.vh;
 function tacRate(){const el=$('tacrate'),I=TC.info;
  if(mode!='tactic'||TC.own||!I||!I.me||!I.count){el.classList.add('hide');return}
  const d=TC.done&&TC.delta?` <span class="${TC.delta>0?'up':'dn'}">${TC.delta>0?'+':''}${TC.delta}</span>`:'';
- el.innerHTML=`${esc(T('tac.rate'))} <b>${I.me.rating}</b>${d} · ${esc(T('tac.solved',{n:I.me.ok??0,m:I.me.n??0}))}`;el.classList.remove('hide')}
+ // Vor dem ersten gewerteten Versuch nur die Wertung – keine leere Statistik „0 von 0“.
+ el.innerHTML=`${esc(T('tac.rate'))} <b>${I.me.rating}</b>${d}${(I.me.n??0)>0?' · '+esc(T('tac.solved',{n:I.me.ok??0,m:I.me.n})):''}`;el.classList.remove('hide')}
 document.addEventListener('keydown',e=>{if(mode!='tactic'||!TC.vh||!tacStep()||/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
  if(e.key=='ArrowRight'){tacStop();tacView(TC.vi+1);e.preventDefault()}if(e.key=='ArrowLeft'){tacStop();tacView(TC.vi-1);e.preventDefault()}});
 function tacB(){

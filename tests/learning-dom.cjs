@@ -25,7 +25,7 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   }else if(/^\/api\/games\/\d+$/.test(p))out=stored.find(g=>g.id===Number(p.split('/').pop()))||{};
   else if(p==='/api/hero/board')out={list:[]};
   else if(p==='/api/mistakes')out=ownRows;
-  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['auto'],me:{rating:1000,n:0}};
+  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['leicht','mittel','stark','profi'],me:{rating:1000,n:0}};
   else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
  }
@@ -322,6 +322,13 @@ async function checkDevObservation(w){
  assert.match(show('[]'),/· 0\/3$/)
  assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1})]'),/· 2\/3$/)
  assert.equal(q('#tvDevelopment .tvFrom h3'),null)
+ // Historische Daten ohne Motive: vorhanden, aber nicht geeignet – kein Datenverlust-Eindruck
+ assert.match(show("[Object.assign(__g(1,1,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}}),Object.assign(__g(2,2,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})]"),/^Für einen Hinweis fehlen noch passende Analysen · .*0\/3Welche Partien zählen\?/)
+ assert.ok(q('#tvDevelopment .tvFromWhy summary'))
+ // Nur gültige Partien, aber zu wenige: nur der Zähler
+ assert.equal(show('[__g(1,1,{mate:1})]').includes('fehlen noch'),false)
+ // Drei gültige ohne Muster: nichts
+ assert.equal(show('[__g(1,1,{}),__g(2,2,{}),__g(3,3,{})]'),'')
  // Zwei Fehler in derselben Partie: keine Aussage
  assert.equal(show('[__g(1,1,{mate:2}),__g(2,2,{}),__g(3,3,{})]'),'')
  // Zwei Treffer in zwei von drei Partien
@@ -330,10 +337,10 @@ async function checkDevObservation(w){
  assert.match(show('[__g(1,1,{mate:1}),__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{}),__g(4,4,{}),__g(5,5,{}),__g(6,6,{mate:1})]'),/In 2 von 5 /)
  // Genau 28 Tage zählt, ältere, fehlerhafte und vor dem Reset nicht
  assert.match(show('[__g(1,1,{mate:1}),__g(2,27.999,{mate:1}),__g(3,3,{})]'),/In 2 von 3 /)
- assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
- assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/· 2\/3$/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen · .*· 2\/3Welche Partien zählen\?/)
+ assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/fehlen noch passende Analysen.*· 2\/3/)
  run('HJ.s.rst=Date.now()-2.5*864e5')
- assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/· 2\/3$/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen.*· 2\/3/)
  run('HJ.s.rst=0')
  // Planverweis nur bei belegter Übereinstimmung, Profilbesuch ändert ot-today nicht
  const G='[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'
@@ -376,6 +383,30 @@ async function checkSameRemaining(w){
  setPlan([tac(0),Object.assign({},end,{min:0})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
  setPlan([Object.assign(tac(5),{done:true}),Object.assign({},end,{done:true})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
  run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)
+}
+async function checkPackC(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
+ // 09: genau ein aktueller Hauptbereich, synchron zur sichtbaren Klasse
+ for(const v of ['heute','train','spielen','held','coach']){run(`goTab('${v}')`)
+  const cur=all('#sw [aria-current="page"]'),on=all('#sw button.on');assert.equal(cur.length,1,v);assert.equal(cur[0],on[0],v)}
+ // 08: erste Handlung nach Modus und Farbe, vor der Namensgeschichte
+ run("goTab('train');setView('auto');side='w';setMode('learn',true);ply=0;draw()")
+ {const t=q('#otext').textContent;assert.ok(t.startsWith('Schau dir den ersten Zug an'),t.slice(0,60));const nm=t.indexOf('Woher kommt der Name');if(nm>=0)assert.ok(nm>t.indexOf('ersten Zug'))}
+ run("side='w';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Weiß. Zieh den ersten Zug.'))
+ run("side='b';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Schwarz. Weiß zieht zuerst'))
+ run("side='w';setMode('learn',true)")
+ // 12: neue Wertung ohne leere Statistik; vier feste Stufen plus „Passend“
+ run("TC.info={count:1,levels:['leicht','mittel','stark','profi'],themes:{fork:'Gabel'},me:{rating:1000,n:0,ok:0}};mode='tactic';TC.own=null;tacRate()")
+ assert.equal(q('#tacrate').textContent.trim(),run("T('tac.rate')")+' 1000')
+ run("TC.info.me={rating:1008,n:1,ok:1};tacRate()");assert.ok(q('#tacrate').textContent.includes(run("T('tac.solved',{n:1,m:1})")))
+ run("TC.own={t:'x'};tacRate()");assert.ok(q('#tacrate').classList.contains('hide'));run("TC.own=null;TC.info=null;setMode('learn',true)")
+ // 10: Partie ohne zweite Gegnerkarte; Fortsetzen ohne erneuten Begrüßungssatz
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ assert.equal(q('#scur .ocur'),null)
+ const id=run('SP.c'),save=JSON.stringify({c:id,side:'w',m:['e2e4','e7e5'],ck:null,tc:'off',say:'Hallo, schön dass du da bist!',ts:Date.now()})
+ run(`ls.set('ot-spsave',${JSON.stringify(save)})`);q('#spback').click();q('#scur [data-sp=resume]').click()
+ assert.equal(run('SP.say'),'')
+ run("reqId++;ls.set('ot-spsave','');setView('coach')")
 }
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -1142,7 +1173,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);dom.window.close();
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));

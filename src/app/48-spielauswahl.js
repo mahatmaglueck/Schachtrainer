@@ -37,7 +37,8 @@ function spCard(){
   `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
 function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
- return`<div class="ocur sm">${spAv(c)}<div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline">${esc(spPlace(c)||c.sub||'')}</div></div></div>`+(res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:'')}
+ // Name und Stärke stehen bereits in der Gegnerzeile über dem Brett und in der Sprechblase: hier nur die eigene Funktion (bisherige Ergebnisse).
+ return res.length?`<div class="rres">${esc(stT(['Deine Partien:','Your games:']))} ${res.map(chkDot).join('')}</div>`:''}
 
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists(){const all=gegnerList();
@@ -95,7 +96,7 @@ function spStart(c,col,tc,rv){
 function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
- SPV.y=window.scrollY||0;setMode('play',true);window.scrollTo(0,0)}
+ SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}

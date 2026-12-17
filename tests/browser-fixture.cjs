@@ -11,7 +11,7 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
   else if(p==='/api/matches')out=[];
   else if(p==='/api/games')out={games:[],total:0};
   else if(p==='/api/hero/board')out={list:[]};
-  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['auto'],me:{rating:1000,n:0}};
+  else if(p==='/api/tactics/status')out={count:1,job:{running:false},themes:{fork:'Gabel',pin:'Fesselung'},levels:['leicht','mittel','stark','profi'],me:{rating:1000,n:0}};
   else if(p==='/api/tactics/next')out={id:'fixture',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',moves:'e2e4 e7e5',rating:1000,themes:u.searchParams.get('theme')||'fork',themes_de:['Gabel']};
   res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify(out));return;
  }
