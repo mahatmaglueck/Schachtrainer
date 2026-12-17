@@ -1,21 +1,25 @@
 /* ================= Fortschritt über Wochen ================= */
+/* Zeitraum lokalisiert: ein Tag, Spanne im Jahr oder über den Jahreswechsel. utc für reine Datumswerte. */
+function tvRange(a,b,utc){try{const y=new Date(a)[utc?'getUTCFullYear':'getFullYear']()!==new Date(b)[utc?'getUTCFullYear':'getFullYear']();
+ const f=new Intl.DateTimeFormat(LANG=='zh'?'zh-CN':(LANG||'de'),Object.assign({day:'numeric',month:'short'},y?{year:'numeric'}:{},utc?{timeZone:'UTC'}:{}));
+ const da=f.format(a),db=f.format(b);return da===db?da:(f.formatRange?f.formatRange(new Date(a),new Date(b)):da+' – '+db)}catch(e){stErr(e);return''}}
 function tvSpark(pts,o){const W=300,H=74,pd=6;if(pts.length<2)return'';const ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),rg=Math.max(o.minRange||1,mx-mn),lo=mn-(rg-(mx-mn))/2;
  const X=i=>pd+i*(W-2*pd)/(pts.length-1),Y=v=>H-pd-(v-lo)/rg*(H-2*pd);
  const d=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' '),a=d+` L${X(pts.length-1).toFixed(1)} ${H} L${X(0).toFixed(1)} ${H}Z`;
  const last=pts[pts.length-1][1],first=pts[0][1],dl=last-first;
  const svg=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(o.title)}"><path d="${a}" class="ar"/><path d="${d}" class="ln"/><circle cx="${X(pts.length-1)}" cy="${Y(last)}" r="3.5" class="pt"/></svg>`
  if(o.compact)return svg
- return`<div class="tvpg" data-start="${esc(o.fmt(first))}" data-last="${esc(o.fmt(last))}"><div class="tvpgh"><span>${esc(o.title)}</span>${o.percent?'':'<b>'+o.fmt(last)+'</b>'}<small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${o.percent?esc(o.fmt(first))+' → '+esc(o.fmt(last)):(dl>0?'+':'')+o.fmt(dl)}</small></div>
+ return`<div class="tvpg" data-start="${esc(o.fmt(first))}" data-last="${esc(o.fmt(last))}" data-meta="${esc(o.meta||'')}" data-range="${esc(o.range||'')}"><div class="tvpgh"><span>${esc(o.title)}</span>${o.percent?'':'<b>'+o.fmt(last)+'</b>'}<small class="${dl>0==!o.lowGood?'up':dl==0?'':'dn'}">${o.percent?esc(o.fmt(first))+' → '+esc(o.fmt(last)):(dl>0?'+':'')+o.fmt(dl)}</small></div>
  ${svg}
  <div class="tvpgx"><span>${esc(pts[0][0])}</span><span>${esc(pts[pts.length-1][0])}</span></div></div>`}
 function tvProg(){const el=$('tvprog');if(!el)return;const D=TV.data||{},out=[];
  const wk=t=>{const d=new Date(t*1000);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
- const by={};(D.games||[]).forEach(g=>{const a=g.summary&&g.summary.acc;if(!Number.isFinite(a)||!g.played_at)return;const k=wk(g.played_at);(by[k]=by[k]||[]).push(a)});
+ const by={},at={};(D.games||[]).forEach(g=>{const a=g.summary&&g.summary.acc;if(!Number.isFinite(a)||!g.played_at)return;const k=wk(g.played_at);(by[k]=by[k]||[]).push(a);(at[k]=at[k]||[]).push(g.played_at*1000)});
  const ks=Object.keys(by).map(Number).sort((a,b)=>a-b).slice(-12),fd=t=>new Date(t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'});
- if(ks.length>=2)out.push(tvSpark(ks.map(k=>[fd(k),Math.round(by[k].reduce((x,y)=>x+y,0)/by[k].length)]),{title:T('prog.acc'),fmt:v=>Math.round(v)+' %',percent:true,minRange:10}));
+ if(ks.length>=2){const ts=ks.flatMap(k=>at[k]),n=ts.length;out.push(tvSpark(ks.map(k=>[fd(k),Math.round(by[k].reduce((x,y)=>x+y,0)/by[k].length)]),{title:T('prog.acc'),fmt:v=>Math.round(v)+' %',percent:true,minRange:10,meta:T('dev.weeks',{n,w:ks.length}),range:tvRange(Math.min(...ts),Math.max(...ts))}))}
  const h=(D.tac&&D.tac.hist)||{},hk=Object.keys(h).filter(k=>Number.isFinite(h[k])&&Number.isFinite(Date.parse(k))).sort().slice(-90);
- if(hk.length>=2)out.push(tvSpark(hk.map(k=>[new Date(k).toLocaleDateString(LANG||'de',{day:'numeric',month:'short',timeZone:'UTC'}),h[k]]),{title:T('prog.tac'),fmt:v=>String(Math.round(v)),minRange:40}));
- try{const eh=(HJ.s.eloH||[]).filter(x=>Number.isFinite(x?.r)&&Number.isFinite(x.t)).sort((a,b)=>a.t-b.t).slice(-40);if(eh.length>=2)out.unshift(tvSpark(eh.map(x=>[new Date(x.t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}),x.r]),{title:'Elo · Schachtrainer',fmt:v=>String(Math.round(v)),minRange:40}))}catch(e){stErr(e)}
+ if(hk.length>=2)out.push(tvSpark(hk.map(k=>[new Date(k).toLocaleDateString(LANG||'de',{day:'numeric',month:'short',timeZone:'UTC'}),h[k]]),{title:T('prog.tac'),fmt:v=>String(Math.round(v)),minRange:40,meta:T('dev.days',{n:hk.length}),range:tvRange(Date.parse(hk[0]),Date.parse(hk[hk.length-1]),true)}));
+ try{const eh=(HJ.s.eloH||[]).filter(x=>Number.isFinite(x?.r)&&Number.isFinite(x.t)).sort((a,b)=>a.t-b.t).slice(-40);if(eh.length>=2)out.unshift(tvSpark(eh.map(x=>[new Date(x.t).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'}),x.r]),{title:'Elo · Schachtrainer',fmt:v=>String(Math.round(v)),minRange:40,meta:T('dev.games',{n:eh.length}),range:tvRange(eh[0].t,eh[eh.length-1].t)}))}catch(e){stErr(e)}
  el.innerHTML=out.length?`<p class="tvh">${esc(T('prog.head'))}</p>`+out.join(''):`<p class="hint">${esc(T('prog.none'))}</p>`}
 function tvCoSel(){const el=$('tvcosel');if(!el)return;const c=coach();
  el.innerHTML=`<div class="tvcorow"><span class="tvcol0">${esc(LANG=='de'||!LANG?'Dein Trainer':'Your coach')}</span><span class="coav"${hjAv(c.id)}>${c.e}</span><b>${esc(c.n)}</b><button class="lnk" id="tvcochg">${esc(LANG=='de'||!LANG?'ändern':'change')}</button></div>`;
