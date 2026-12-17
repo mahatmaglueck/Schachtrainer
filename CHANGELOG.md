@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.53.0 – 2026-12-17
+- Der Tagesplan greift wiederkehrende Situationen aus deinen analysierten Partien auf. Dein Mentor nennt die Zahl der betroffenen Partien und schlägt eine passende Taktikübung vor.
+- Auch die manuelle Analyse speichert jetzt erkannte Motive und passende Stellungen für „Deine Fehler“. Der heutige Plan bleibt erhalten.
+
 ## 1.52.0 – 2026-12-17
 - Dein Tagesplan greift Taktikthemen wieder auf, bei denen du zuletzt öfter Hilfe gebraucht oder die Lösung angesehen hast. Dein Mentor zeigt dir, wie viele Aufgaben du auf Anhieb gelöst hast.
 - Übersprungene Aufgaben zählen dabei nicht. Zwei verschiedene Aufgaben in Folge auf Anhieb gelöst? Dann hat das Thema keinen Vorrang mehr.
