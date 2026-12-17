@@ -38,7 +38,7 @@ function hjProShow(){
  if(sc.acc){try{$('hjpli').value=$('gli').value||'';$('hjpcc').value=$('gcc').value||''}catch(e){}}
 }
 function hjProAcc(){const li=$('hjpli').value.trim(),cc=$('hjpcc').value.trim();if(!li&&!cc)return;
- try{$('gli').value=li;$('gcc').value=cc;if(window.__SERVER&&typeof api=='function')api('api/settings',{method:'PUT',body:JSON.stringify({lichess:li,chesscom:cc})}).catch(e=>stErr(e,'Prolog-Konten'))}catch(e){stErr(e)}}
+ try{$('gli').value=li;$('gcc').value=cc;if(window.__SERVER&&typeof api=='function')api('api/settings',{method:'PUT',body:JSON.stringify({lichess:li,chesscom:cc})}).then(()=>{try{hjToast(stT(['Konto gespeichert. Deine Partien holst du unter Profil → Meine Partien.','Account saved. Fetch your games under Profile → My games.']))}catch(e){stErr(e)}}).catch(e=>{stErr(e,'Prolog-Konten');try{hjToast(stT(['Konto nicht gespeichert. Später im Profil erneut versuchen.','Account not saved. Try again later in your profile.']))}catch(x){stErr(x)}})}catch(e){stErr(e)}}
 function hjProBoard(){
  HJP.g=new Chess();HJP.sel=null;const el=$('hjpboard');
  const R=()=>{const h=HJP.g.history({verbose:true}),l=h[h.length-1];cgRender(el,{fen:HJP.g.fen(),flip:false,last:l?[l.from,l.to]:null,sel:HJP.sel,onTap:tap})};

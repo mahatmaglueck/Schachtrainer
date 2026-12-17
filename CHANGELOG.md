@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.56.0 – 2026-12-17
+- Fortschritt mit klaren Namen: Der Tagesplan zählt „Aufgaben“, das Tagesziel „Übungen“.
+- Taktik: Nach einer Aufgabe mit Tipp oder Fehlversuch steht, wie sich die Wertung ändert. Die Erklärung unter „Passend“ nennt alle Fälle, auch dass Überspringen nicht zählt.
+- Trainieren: Unter dem Tagesplan führt „Direkt zum freien Training“ am Kalender vorbei.
+- Kalender: Tippen wählt einen Tag, Details öffnet das Datum darunter. Neue große Tasten für den vorherigen und nächsten Tag.
+- Gelöste Aufgaben: Das Lob erscheint nicht mehr als Sprechblase über der Stellung, sondern unter dem Brett.
+- Minispiele: Der Titel ist nur noch der Name des Spiels, der Gegner mit Spielstärke steht in seiner Sprechblase.
+- Prolog: Beim Eintragen eines Spielkontos siehst du, ob es gespeichert wurde.
+- Spielen: Die Rivalenzeile heißt „Revanche mit Lotte“ und nennt die aktuelle Stärke.
+- Trainerfragen passen zur Stellung: Gustav fragt, was sich nach dem Zug verändert, Fridolin fragt nur bei Schach nach dem Ausweg. Für einen oder keinen Zug gibt es eigene Sätze.
+
 ## 1.55.0 – 2026-12-17
 - Taktik: Eine offene Aufgabe kannst du jetzt mit „Überspringen“ weglegen, ohne dass es deine Wertung, Serie oder dein Tagesziel berührt. „Nächste Aufgabe“ wird erst nach dem Lösen zur Hauptaktion.
 - Brett: Wechselst du aus der Taktik (z. B. nach einer Aufgabe mit Schwarz) in eine Eröffnung, steht wieder deine eigene Seite unten. Eine selbst gewählte Drehung bleibt innerhalb der Übung erhalten.

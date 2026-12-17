@@ -60,7 +60,7 @@ function trainingHero(){
  <div class="trainingYear"><b>${esc(summary)}</b>
  <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({length:7},(_,i)=>`<small>${i%2?'':esc(weekday.format(date(monday+i)))}</small>`).join('')}</div>
  <div class="trainingScroll" tabindex="0" role="region" aria-label="${esc(summary)}">${weeks}</div></div>
- <div class="trDates"><button type="button" class="trSelected"></button><div class="trainingKey"><span>0</span>${[0,1,2,3,4].map(k=>`<i data-heat="${k}"></i>`).join('')}<span>4+</span></div></div></div></section>`
+ <div class="trDates"><span class="trDayNav"><button type="button" class="btn" data-dd="-1" aria-label="${esc(stT(['Vorheriger Tag','Previous day']))}">${icon('chevron','trPrev')}</button><button type="button" class="trSelected"></button><button type="button" class="btn" data-dd="1" aria-label="${esc(stT(['Nächster Tag','Next day']))}">${icon('chevron','trNext')}</button></span><div class="trainingKey"><span>0</span>${[0,1,2,3,4].map(k=>`<i data-heat="${k}"></i>`).join('')}<span>4+</span></div></div></div></section>`
 }
 
 // Die Matrix dient auch als Datumsauswahl. Ein einziger Tabstopp für 365 Tage.
@@ -99,7 +99,7 @@ function trainingCalendar(el){
  }
  grid.onclick=e=>{
   const cell=e.target.closest('[data-day]')
-  if(cell){select(cells.indexOf(cell));open()}
+  if(cell){select(cells.indexOf(cell));details.focus({preventScroll:true})}
  }
  grid.onkeydown=e=>{
   const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1,Home:-365,End:365}[e.key]
@@ -107,6 +107,7 @@ function trainingCalendar(el){
   if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}
  }
  details.onclick=open
+ el.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>select(index+ +b.dataset.dd,true))
  const align=()=>{
   const left=grid.getBoundingClientRect().left
   grid.querySelectorAll('small').forEach(label=>{label.style.visibility=label.getBoundingClientRect().left<left?'hidden':'visible'})
@@ -185,15 +186,16 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
  <ol class="tdlist">${tdRows(tasks,0,first)}</ol>
- </div></div></section>`:''
+ </div></div><p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p></section>`:''
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${plan}${trainingHero()}
- <section id="trainingFree"><h3>${esc(T('train.free'))}</h3>
+ <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>
  <div class="trGrid">${options.map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>
  <section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`
  trainingCalendar(el)
  stgApply()
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
+ if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
  const entries=tasks.concat(extras)
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
