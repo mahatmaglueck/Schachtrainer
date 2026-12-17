@@ -96,7 +96,7 @@ function spSelEnter(tab){
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
  reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
  SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars()}
-function spBack(){const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);setTimeout(()=>{window.scrollTo(0,y);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}},0)}
+function spBack(){const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sotabs').classList.toggle('hide',!sel);
