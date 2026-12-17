@@ -112,7 +112,7 @@ async function capture(browser,width,height,theme){
     {const solved=(typeof P!=='undefined'&&P&&P.state==='solved')||(typeof TC!=='undefined'&&TC&&TC.state==='solved')
      if(solved)for(const f of document.querySelectorAll('.cofly .cofav,.cofly .cofbub')){if(!visible(f))continue;const r=f.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top)problems.push('Trainerbild verdeckt die gelöste Stellung')}}}
     for(const bub of document.querySelectorAll('.cofbub')){if(!visible(bub))continue;const r=bub.getBoundingClientRect();for(const bd of document.querySelectorAll('#board,#zboard')){if(!visible(bd))continue;const q=bd.getBoundingClientRect();if(r.left<q.right&&r.right>q.left&&r.top<q.bottom&&r.bottom>q.top&&/Gelöst|Auf Anhieb|Stark|Gefunden/.test(bub.textContent))problems.push('Lob verdeckt die Lösung')}}
-    {const av=document.querySelector('#zcoav');if(av&&visible(av)&&getComputedStyle(av).backgroundSize!=='cover')problems.push('Trainerbild neben Gelöst nicht ausgefüllt')}
+    {const av=document.querySelector('#zcoav');if(av&&visible(av)&&!getComputedStyle(av).backgroundSize.split(',').every(x=>x.trim()==='cover'))problems.push('Trainerbild neben Gelöst nicht ausgefüllt')}
     const zenOn=document.body.classList.contains('zen1')||document.body.classList.contains('zen2'),zv=document.querySelector('#zen .zbbox')
     if(innerWidth>=700&&zv&&visible(zv)){if(!zenOn)problems.push('Analyse ab 700 px ohne Brettlayout')
      const bx=document.querySelector('#zen .zbbox').getBoundingClientRect(),k=bx.width
