@@ -88,12 +88,23 @@ function olStatus(){
  }
 }
 function olLearnEnd(){const o=olActive();if(!o||o.stage!=='see'||o.done)return;o.visited.add(ply);const n=olLimit();if(ply!==n||Array.from({length:n+1},(_,i)=>i).some(i=>!o.visited.has(i)))return;olFinish()}
+// Nur abgeschlossene Versuche derselben Variante, Farbe und Abschnittslänge vergleichen.
+function olReview(o,previous){
+ if(o.stage!=='recall')return ''
+ if(o.passed)return previous?.passed===false?T('lesson.improved'):''
+ const candidates=Object.keys(o.mistakes).map(Number).filter(i=>Number.isInteger(i)&&i>=0&&i<olLimit()&&i%2===(o.side==='b'?1:0)&&o.mistakes[i]>0)
+ const repeated=i=>o.mistakes[i]>1||previous?.mistakes?.[i]>0
+ const i=candidates.find(repeated)??candidates[0]
+ if(i===undefined)return o.hinted.size?T('lesson.hint'):''
+ return T(repeated(i)?'lesson.repeat':'lesson.retry',{n:Math.floor(i/2)+1,move:de(line.san[i])})
+}
 function olFinish(){
  const o=olActive();if(!o||o.done)return;
  if(o.stage!=='see'&&o.solved.size<o.count)return;
  const m=lmGet(),result={errors:errs,hints:o.hinted.size,mistakes:o.mistakes};
+ const previous=ST_LEARNING.segment(m[line.name],side,o.count)?.attempts?.filter(a=>a.stage==='recall').at(-1)
  const rec=ST_LEARNING.record(m[line.name],line,side,o.count,o.stage,result,Date.now());m[line.name]=rec.entry;
- o.done=true;o.passed=rec.passed;o.feedback=rec.passed?(o.stage==='see'?olT('Angesehen. Als Nächstes probierst du es selbst.','Viewed. Next, try it yourself.'):o.stage==='guide'?olT('Mit Unterstützung geschafft. Das zählt als Fortschritt.','Completed with support. That counts as progress.'):olT('Selbstständig geschafft. Wir wiederholen mit Abstand.','Completed independently. We will review after a break.')):olT('Geschafft mit Unterstützung. Für den selbstständigen Nachweis versuche diesen Abschnitt erneut — dein Fortschritt bleibt erhalten.','Completed with support. Try this section again for independent recall — your progress is kept.');
+ o.done=true;o.passed=rec.passed;o.feedback=olReview(o,previous)||(rec.passed?(o.stage==='see'?olT('Angesehen. Als Nächstes probierst du es selbst.','Viewed. Next, try it yourself.'):o.stage==='guide'?olT('Mit Unterstützung geschafft. Das zählt als Fortschritt.','Completed with support. That counts as progress.'):olT('Selbstständig geschafft. Wir wiederholen mit Abstand.','Completed independently. We will review after a break.')):olT('Geschafft mit Unterstützung. Für den selbstständigen Nachweis versuche diesen Abschnitt erneut — dein Fortschritt bleibt erhalten.','Completed with support. Try this section again for independent recall — your progress is kept.'));
  ls.set('ot-lm',JSON.stringify(m));stPush('lm');TV.sk=null;
  tdEvent('opening',{name:o.name,side:o.side,count:o.count,stage:o.stage,passed:rec.passed});
  if(rec.passed)hjCount('line');

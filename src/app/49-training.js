@@ -159,15 +159,18 @@ function trainingResult(){
  if(!current.done){label.textContent=current.t+(current.s?' · '+current.s:'');return}
  trainingCurrent=null
  const next=tasks.find(t=>!t.done)
- label.textContent=T('train.progress',{n:tasks.filter(t=>t.done).length,m:tasks.length})
+ label.classList.add('trSuccess')
+ if(fxLevel()==='voll')label.classList.add('trCelebrate')
+ label.innerHTML=icon('check')+'<span>'+esc(T('train.progress',{n:tasks.filter(t=>t.done).length,m:tasks.length}))+'</span>'
+ if(!next)return
  const button=document.createElement('button')
  button.className='btn'
- button.textContent=next?T('train.next'):T('train.plan')
- button.onclick=()=>{if(next)trainingLaunch(next);else goTab('train')}
+ button.textContent=T('train.next')
+ button.onclick=()=>trainingLaunch(next)
  $('trainingBar').append(button)
 }
 
-function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene}){
+function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  // Nur tatsächlich geöffnete Saisonkapitel, bereits geplante Aufgaben nicht doppelt zeigen.
  if(stgCur()>=2)for(const chapter of hjSideOpen()){
   if(tasks.some(t=>t.nar===chapter.id))continue
@@ -178,12 +181,12 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene}){
  const plan=tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
- <b>${esc(co.n)}</b><p>${esc(say)}</p></div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b><p>${esc(say)}</p></div></div></div>
  <div class="trSteps">
- ${first?`<button type="button" class="btn pri" id="trainingStart">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
- <ol class="tdlist">${tdRows(tasks)}</ol>
+ ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
+ <ol class="tdlist">${tdRows(tasks,0,first)}</ol>
  </div></div></section>`:''
- el.innerHTML=`<div class="trHead"><h2>${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
+ el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${plan}${trainingHero()}
  <section id="trainingFree"><h3>${esc(T('train.free'))}</h3>
  <div class="trGrid">${options.map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>

@@ -126,6 +126,10 @@ async function capture(browser,width,height,theme){
     if(tasks&&profile&&visible(tasks)&&visible(profile)&&tasks.getBoundingClientRect().top<profile.getBoundingClientRect().bottom-1)problems.push('Aufgabenüberschrift steht vor der Profilauswertung')
     const start=document.querySelector('#trainingStart')
     if(start&&visible(start)){
+     const mentor=document.querySelector('.trMentor'),portrait=mentor?.querySelector('.trPortrait')
+     if(!portrait||!visible(portrait)||getComputedStyle(portrait).backgroundImage==='none')problems.push('Trainerporträt fehlt')
+     if(mentor&&matchMedia('(prefers-reduced-motion: reduce)').matches&&getComputedStyle(mentor).animationName!=='none')problems.push('Trainer bewegt sich trotz reduzierter Bewegung')
+     if(!document.querySelector('#trainingNext[aria-current=step]:not(.done)'))problems.push('Nächste Übung fehlt')
      const nav=document.querySelector('#sw').getBoundingClientRect()
      const r=start.getBoundingClientRect()
      if(r.top<0||r.bottom>(nav.top>innerHeight/2?nav.top:innerHeight))problems.push('Trainingsstart außerhalb des ersten Bildschirms')
@@ -144,6 +148,11 @@ async function capture(browser,width,height,theme){
     }
     const pan=document.querySelector('#hjAtlas .pan.down'),zoom=document.querySelector('#hjAtlas .zoom')
     if(pan&&zoom&&visible(pan)&&visible(zoom)){
+     if(innerWidth<=620){
+      const edge=document.querySelector('#hjAtlas .mapScroll').getBoundingClientRect().bottom
+      const buttons=[...document.querySelectorAll('#hjAtlas .mapTools button')]
+      if(buttons.length!==8||buttons.some(el=>el.getBoundingClientRect().top<edge))problems.push('Steuerung verdeckt die Reisekarte')
+     }
      const a=pan.getBoundingClientRect(),b=zoom.getBoundingClientRect()
      if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom)problems.push('Kartensteuerung überlappt')
     }
@@ -155,6 +164,18 @@ async function capture(browser,width,height,theme){
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
+  if(tab==='held'){
+   try{
+    const center=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>(el.scrollLeft+el.clientWidth/2)/el.scrollWidth)
+    await page.locator('#hjAtlas [data-a=plus]').click()
+    await page.locator('#hjAtlas .mapScroll').evaluate(el=>{el.scrollLeft=el.scrollWidth*.44-el.clientWidth/2})
+    const before=await center()
+    await page.locator('#hjAtlas [data-a=expand]').click()
+    if(Math.abs(await center()-before)>.01)failures.push([file,'Ausschnitt beim Aufklappen verschoben'])
+    await page.keyboard.press('Escape')
+    if(await page.evaluate(()=>document.activeElement?.dataset.a)!=='expand'||Math.abs(await center()-before)>.01)failures.push([file,'Rückkehr zur Karte fehlerhaft'])
+   }catch(e){failures.push([file,e.message])}
+  }
   if(tab==='erststart'){
    try{
     await page.locator('#hjback').click()

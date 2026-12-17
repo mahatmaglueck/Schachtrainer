@@ -14,12 +14,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .overview img{z-index:0;opacity:.65}
 #hjAtlas .pan{position:absolute;z-index:3;display:flex;width:42px;height:42px;color:var(--art-amber84b);background:var(--art-grey11a240);border-radius:50%;box-shadow:0 3px 12px var(--art-grey0a68)}
 #hjAtlas .pan:disabled{opacity:.42;cursor:default}
-/* Auf kleinen Karten bleibt jede Steuerung erreichbar. */
-@media(max-width:599px){
- #hjAtlas .pan:enabled:not(:focus-visible):not(:active),#hjAtlas .zoom:not(:focus-within){background:color-mix(in srgb,var(--art-grey11a240) 85%,transparent)}
- #hjAtlas .pan:enabled:not(:focus-visible):not(:active),#hjAtlas .zoom:not(:focus-within) button{color:var(--art-white)}
- #hjAtlas .pan:focus-visible,#hjAtlas .zoom button:focus-visible{outline:2px solid var(--card);outline-offset:var(--sp-1)}
-}
+#hjAtlas .mapTools,#hjAtlas .directions{display:contents}
 #hjAtlas .pan.left,#hjAtlas .pan.right{top:50%;margin-top:calc(var(--sp-1) * -5.25)}
 #hjAtlas .pan.left{left:12px}
 #hjAtlas .pan.left svg{transform:rotate(180deg)}
@@ -170,18 +165,14 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .stop b{font-size:var(--fs-xs);padding:calc(var(--sp-1) * 0.75) calc(var(--sp-1) * 1.75)}
 #hjAtlas .stop span svg{width:16px}
 #hjAtlas .stop:after{content:'';position:absolute;inset:-4px}
-#hjAtlas .pan{width:var(--tap);height:var(--tap)}
-#hjAtlas .pan svg{width:19px}
-#hjAtlas .pan.left{left:7px}
-#hjAtlas .pan.right{right:7px}
-#hjAtlas .pan.left,#hjAtlas .pan.right{margin-top:calc(var(--tap) / -2)}
-#hjAtlas .pan.up,#hjAtlas .pan.down{margin-left:calc(var(--tap) / -2)}
-#hjAtlas .pan.up{top:7px}
-#hjAtlas .pan.down{bottom:7px}
-#hjAtlas .zoom{right:var(--sp-2);bottom:var(--sp-2);display:grid;grid-template-columns:repeat(2,var(--tap));border-radius:var(--r-m)}
-#hjAtlas .zoom button{width:var(--tap);height:var(--tap)}
-#hjAtlas .zoom svg{width:17px}
-#hjAtlas .overview{left:8px;bottom:8px;width:73px;border-radius:var(--r-s)}
+#hjAtlas .mapTools{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-evenly;background:var(--card);border-top:1px solid var(--line);padding-block:var(--sp-1)}
+#hjAtlas .mapTools :is(.directions,.zoom){position:static;display:flex;flex:1 0 calc(4 * var(--tap));background:transparent;box-shadow:none;border:0;overflow:visible}
+#hjAtlas .mapTools button:is(.pan,[data-a]){position:static;margin:0;flex:1;min-width:var(--tap);height:var(--tap);border:0;border-radius:var(--r-s);box-shadow:none;background:transparent;color:var(--ink)}
+#hjAtlas .mapTools .zoom button:first-child{box-shadow:inset 1px 0 var(--line)}
+#hjAtlas .mapTools button:enabled:is(:hover,:active,:focus-visible){background:var(--acc-soft);color:var(--acc)}
+#hjAtlas .mapTools button:focus-visible{outline-offset:-3px}
+#hjAtlas .mapTools svg{width:19px}
+#hjAtlas .overview{display:none}
 #hjAtlas .detail,#hjAtlas .atlas.wide .detail{display:block;margin-top:calc(var(--sp-1) * 3.25)}
 #hjAtlas .cover{display:none}
 #hjAtlas .detailText{position:relative}
@@ -244,13 +235,9 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .stop b{overflow-wrap:anywhere}
 @media(max-width:620px){#hjAtlas .stop b{max-width:108px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 #tdcoachname svg{width:16px;height:16px;vertical-align:middle;transform:rotate(90deg)}
-@media(max-width:620px){
- #hjAtlas .pan.down{left:45%}
- #hjAtlas .pan.left,#hjAtlas .pan.right{top:40%}
-}
 #today .tdco .tdav.stgl,#today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
 #today .tdco .stgl:after,#today .tdco .stgl svg{display:none}
-@media(max-width:365px){#hjAtlas .pan.down{left:40%}}
+
 
 /* Heldenreise und Reisetagebuch */
 .jrHero,.jrTabs,.jrFront,.jrPeople,.jrCloud,.jrExtra{display:flex;align-items:center;gap:var(--sp-3)}
@@ -398,6 +385,14 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trScene{background:linear-gradient(0deg,var(--art-grey12) 1%,var(--art-grey12a237) 29%,transparent 72%),var(--td-scene) center 30% / cover;color:var(--art-amber91b);display:flex;flex-direction:column;justify-content:end;min-height:310px;padding:calc(var(--sp-6) * 4) var(--sp-5) var(--sp-5)}
 .trScene b{color:var(--art-amber71b);letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-xs);font-weight:var(--fw-b)}
 .trScene p{margin:var(--sp-2) 0 0;font:var(--fw-r) var(--fs-l)/1.4 Georgia,serif;overflow-wrap:anywhere}
+.trMentor{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-wrap:anywhere}
+.trPortrait{flex:0 0 var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--art-amber71b);background-size:cover;background-position:center}
+.trNextLabel{display:block;color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-b);margin-bottom:var(--sp-1)}
+#today .trSteps .tdrow[aria-current=step] .tdic{box-shadow:inset 0 0 0 1px var(--acc)}
+@media(prefers-reduced-motion:no-preference){
+ .trArrival .trMentor{animation:trArrival .2s ease-out}
+ @keyframes trArrival{from{opacity:.6;transform:translateY(var(--sp-1))}to{opacity:1;transform:none}}
+}
 .trSteps{padding:var(--sp-5);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-3);min-width:0}
 .trSteps .tdlist{margin:0;gap:0}
 #today .trSteps li:first-child .tdrow{border:0}
@@ -413,6 +408,12 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trTile:hover,#today .tdextras .tdrow:hover{border-color:var(--acc);background:var(--surf)}
 #trainingBar{margin:0 auto var(--sp-3);max-width:1160px;padding-inline-end:calc(var(--tap) + var(--sp-2))}
 #trainingLabel{flex:1;min-width:0;overflow-wrap:anywhere}
+#trainingLabel.trSuccess{display:flex;align-items:center;gap:var(--sp-2);color:var(--ink);font-weight:var(--fw-b)}
+#trainingLabel.trSuccess svg{flex:none;color:var(--ok)}
+@media(prefers-reduced-motion:no-preference){
+ #trainingLabel.trCelebrate svg{animation:trCheck .24s ease-out}
+ @keyframes trCheck{from{transform:scale(.7);opacity:.5}to{transform:scale(1);opacity:1}}
+}
 .zfocus #trainingBar{display:none}
 @media(max-width:980px){
  .trGrid{grid-template-columns:repeat(2,minmax(0,1fr))}

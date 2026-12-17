@@ -119,8 +119,16 @@ function tdFocus(item){
  if(item.action==='end'&&item.s)return item.t+' · '+item.s
  return item.f||''
 }
-function tdRows(items,offset=0){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
+// Der Plan ergänzt das Lernziel um eine Frage zur nächsten offenen Übung.
+function tdCue(id,item){
+ if(!item||item.done)return ''
+ if(item.action==='opening'&&item.lesson&&['gustav','erna','theo','fridolin','irina'].includes(id))
+  return T('guide.'+id)
+ if(id==='theo'&&item.action==='tac'&&item.theme==='hangingPiece'&&!item.solved)return T('guide.hanging')
+ return tdFocus(item)
+}
+function tdRows(items,offset=0,current=null){
+ return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
 }
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
@@ -131,12 +139,13 @@ function tdRender(){
  const mins=open.reduce((x,t)=>x+(t.min||0),0);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
+ const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  if(view==='training'){
-  trainingRender(el,{tasks,extras,co,first,mins,say:focus||say,date,scene})
+  trainingRender(el,{tasks,extras,co,first,mins,say:tdCue(co.id,first)||say,date,scene,av})
   return
  }
  const a=hjActive(),chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;
- const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
+
  el.innerHTML=`
 <section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
@@ -154,7 +163,13 @@ function tdRender(){
 `;
  stgApply()
  $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
- $('tdgo').onclick=()=>goTab('train')
+ $('tdgo').onclick=()=>{
+  goTab('train')
+  if(view!=='training')return
+  const start=$('trainingStart')||el.querySelector('.trHead h2')
+  start?.focus({preventScroll:true})
+  if(fxLevel()==='voll')el.querySelector('.trPlan')?.classList.add('trArrival')
+ }
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){
