@@ -40,7 +40,14 @@ function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:
 function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
 let hjSaveT=0;
-function hjSave(){try{stgCalc()}catch(e){}try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){stErr(e)}ls.set('ot-hero',JSON.stringify(HJ.s));
+function hjSave(){
+ try{
+  if(typeof RV_IDS!=='undefined'){
+   rvDue()
+   for(const id of RV_IDS)if(HJ.s.riv[id])HJ.s.riv[id].locked=!!hjLocked(id)
+  }
+ }catch(e){stErr(e)}
+ try{stgCalc()}catch(e){}try{HJ.s.ch=HCH.filter(hjChDone).length;HJ.s.st=Object.values(HJ.s.stars).reduce((a,b)=>a+b,0);const a=hjActive();HJ.s.cur=a?a.k:'';HJ.s.last=Date.now()}catch(e){stErr(e)}ls.set('ot-hero',JSON.stringify(HJ.s));
  if(window.__SERVER&&typeof api=='function'){
   clearTimeout(hjSaveT)
   const pending=setTimeout(async()=>{

@@ -433,6 +433,17 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
+#bellSettings{order:5}
+#bellSettings summary{cursor:pointer;min-height:var(--tap);line-height:var(--tap)}
+#bellPanel .row{flex-wrap:wrap;margin-top:var(--sp-3)}
+.bellGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-3)}
+.bellGroups fieldset{margin:0;padding:var(--sp-2);min-width:0;border:1px solid var(--line);border-radius:var(--r-m)}
+.bellGroups legend{font-weight:var(--fw-b);color:var(--ink);padding-inline:var(--sp-1)}
+.bellGroups legend .ic{color:var(--acc)}
+.bellGroups .trow{white-space:normal;overflow-wrap:anywhere;align-items:center}
+#bellPanel select{min-height:var(--tap);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);font:inherit}
+#bellPanel label{min-height:var(--tap);cursor:pointer}
+#bellPanel input{width:auto;flex:none;accent-color:var(--acc)}
 #tview.pvon>:not(#pview){display:none!important}
 .pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
@@ -1223,6 +1234,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 
 <div id="tview" class="tview hide">
  <button type="button" class="trow tvgames" id="tvgames"></button>
+ <details id="bellSettings" class="gcard hide"><summary data-i18n="bell.title"></summary><div id="bellPanel"></div></details>
  <section id="tvDevelopment" class="gcard" aria-labelledby="tvDevTitle"></section>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>

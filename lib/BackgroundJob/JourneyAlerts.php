@@ -1,0 +1,86 @@
+<?php
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\BackgroundJob;
+
+use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\JourneyPlan;
+use OCP\AppFramework\Utility\ITimeFactory;
+use OCP\BackgroundJob\TimedJob;
+use OCP\IConfig;
+use OCP\IDBConnection;
+use OCP\IUserManager;
+use OCP\Notification\IManager;
+use Psr\Log\LoggerInterface;
+
+class JourneyAlerts extends TimedJob {
+	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger) {
+		parent::__construct($time);
+		$this->setInterval(300);
+		$this->setAllowParallelRuns(false);
+	}
+
+	protected function run($argument): void {
+		foreach ($this->config->getUsersForUserValue(Application::APP_ID, 'alerts_on', '1') as $uid) {
+			try {
+				if ($this->users->get((string)$uid)?->isEnabled()) {
+					$this->deliver((string)$uid);
+				}
+			} catch (\Throwable $e) {
+				$this->logger->warning('Schachtrainer: Benachrichtigung fehlgeschlagen', ['exception'=>$e]);
+			}
+		}
+	}
+
+	private function load(string $uid, string $key): array {
+		$data = json_decode($this->config->getUserValue($uid, Application::APP_ID, $key, '{}'), true);
+		return is_array($data) ? $data : [];
+	}
+
+	private function deliver(string $uid): void {
+		$s = $this->load($uid, 'alerts');
+		if (empty($s['types'])) {
+			return;
+		}
+		$now = new \DateTimeImmutable('now', new \DateTimeZone($s['zone']));
+		if (JourneyPlan::quiet((int)$now->format('G'), $s['from'], $s['until'])) {
+			return;
+		}
+		$events = JourneyPlan::events($this->load($uid, 'hero'), $now);
+		if (isset($s['since']['review'])) {
+			// Nur aktive Freigaben an dieses Konto, kein Text und keine Notizen.
+			$q = $this->db->getQueryBuilder();
+			$q->select('ref', 'ply', 'created')->from('st_game_shares')
+				->where($q->expr()->eq('recipient', $q->createNamedParameter($uid)))
+				->andWhere($q->expr()->gt('created', $q->createNamedParameter(max($s['since']['review'], time()-7*86400))));
+			$result = $q->executeQuery();
+			while ($row = $result->fetch()) {
+				$events['review-'.$row['ref']] = ['review', $row['ref'], (int)$row['created']+7*86400, (int)$row['ply']];
+			}
+			$result->closeCursor();
+		}
+		$sent = $this->load($uid, 'alert_sent');
+		$sent = array_filter($sent, static fn($expiry) => !$expiry || $expiry > time());
+		// Höchstens ein Lernimpuls pro lokalem Tag. Persönliche Einladungen separat.
+		$today = 'daily-'.$now->format('Y-m-d');
+		$priority = ['end'=>0, 'coach'=>1, 'event'=>2, 'rival'=>3, 'goal'=>4, 'pause'=>5, 'review'=>6];
+		uasort($events, static fn($a, $b) => $priority[$a[0]] <=> $priority[$b[0]]);
+		foreach ($events as $key => $event) {
+			[$type, $id, $expires] = $event;
+			if (($type !== 'review' && isset($sent[$today])) || !isset($s['since'][$type]) || in_array($key, $s['baseline'][$type], true) || isset($sent[$key])) {
+				continue;
+			}
+			$n = $this->notes->createNotification();
+			$n->setApp(Application::APP_ID)->setUser($uid)->setDateTime(\DateTime::createFromImmutable($now))
+				->setObject('journey', hash('sha256', $key))
+				->setSubject($type, ['id'=>$id, 'expires'=>$expires, 'ply'=>$event[3] ?? 0]);
+			$this->notes->notify($n);
+			if ($type !== 'review') {
+				$sent[$today] = $now->modify('tomorrow')->getTimestamp();
+			}
+			$sent[$key] = $expires ?: ($type === 'pause' ? time()+15*86400 : 0);
+			$this->config->setUserValue($uid, Application::APP_ID, 'alert_sent', json_encode($sent));
+		}
+	}
+}

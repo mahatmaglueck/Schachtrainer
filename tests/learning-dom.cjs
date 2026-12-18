@@ -982,6 +982,7 @@ async function checkChain170(w){
  // Serverseitige Bereinigung der Gelegenheiten
  assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'analyser_test.php')]).toString(),/PASS/)
  assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'review_access.php')]).toString(),/PASS review access/)
+ assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'journey_alerts.php')]).toString(),/PASS journey alerts/)
  }finally{
   run(`Date.now=window.__now170;window.__SERVER=window.__srv170;api=window.__api170;TV.data=window.__tv170;delete OPEN['c-orig'];HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
   run(`ls.set('ot-today',${JSON.stringify(keep.today)});ls.set('ot-training-events',${JSON.stringify(keep.ev)});goTab('heute')`)
@@ -1950,6 +1951,31 @@ async function checkPicker177(){
  w.document.documentElement.lang='en';w.eval(src);assert.equal(w.__stPickRender(host).element.querySelector('h3').textContent,'Chess game')
  dom.window.close()
 }
+async function checkAlerts179(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ run("window.__hold179={api,nc:window.__NC,srv:window.__SERVER};window.__SERVER=true;window.__NC={uid:'a'};window.__sent179=null;api=async(u,o)=>{if(u!='/api/alerts')return {};if(o){__sent179=JSON.parse(o.body);return {ok:true}}return {settings:null}};bellInit()")
+ try{
+  await run("bellLoad($('bellSettings'))")
+  assert.equal(w.document.querySelectorAll('#bellPanel fieldset').length,3)
+  assert.equal(w.document.querySelectorAll('#bellPanel input:checked').length,0)
+  assert.equal(w.document.querySelectorAll('#bellPanel input').length,7)
+  q('#bellPanel input[value=rival]').click()
+  await q('#bellSave').onclick()
+  assert.equal(run("JSON.stringify(__sent179.types)"),'["rival"]')
+  assert.equal(run('__sent179.from'),22)
+  assert.equal(run('__sent179.until'),8)
+  assert.equal(q('#bellStatus').textContent,run("T('bell.saved')"))
+  run('api=async()=>{throw Error()}')
+  await q('#bellSave').onclick()
+  assert.equal(q('#bellStatus').textContent,run("T('rn.fail')"))
+  assert.equal(q('#bellSave').disabled,false)
+  const before=run("ls.get('ot-spsave','')")
+  await run("bellGo('rivalinvalid')")
+  assert.equal(run("ls.get('ot-spsave','')"),before)
+ }finally{
+  run("api=__hold179.api;window.__SERVER=__hold179.srv;window.__NC=__hold179.nc;delete $('bellSettings').dataset.loaded;$('bellPanel').replaceChildren()")
+ }
+}
 async function checkNotes178(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),wait=()=>new Promise(r=>setTimeout(r,10))
  run(`window.__rnOld={api,nc:window.__NC,srv:window.__SERVER,view,confirm};window.__SERVER=true;window.__NC={uid:'a'};window.confirm=()=>true
@@ -2817,7 +2843,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);await checkNotes178(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);await checkNotes178(w);await checkAlerts179(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")

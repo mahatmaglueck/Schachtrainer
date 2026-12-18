@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=0baa88f242">
+<link rel="stylesheet" href="__STCSS__?v=f0768cb887">
 </head><body><main>
 
 <div class="head" id="head">
@@ -57,6 +57,7 @@
 
 <div id="tview" class="tview hide">
  <button type="button" class="trow tvgames" id="tvgames"></button>
+ <details id="bellSettings" class="gcard hide"><summary data-i18n="bell.title"></summary><div id="bellPanel"></div></details>
  <section id="tvDevelopment" class="gcard" aria-labelledby="tvDevTitle"></section>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>
@@ -2172,8 +2173,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:29aa8f47c3-->
-<script nonce="__NONCE__" src="__STJS__?v=33c9ace1ba"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:0a584ea3fb-->
+<script nonce="__NONCE__" src="__STJS__?v=8ffaa58ef3"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){
