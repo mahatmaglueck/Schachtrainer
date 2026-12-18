@@ -58,8 +58,9 @@ function renderList(){
   if(row.querySelector('.gl-conf'))return;const id=+b.dataset.del,g=L.rows.find(x=>x.id==id)||(L.current?.id==id&&L.current)||{};
   const mn=document.createElement('div');mn.className='gl-menu';
   const om=g.my_color=='w'?[g.black]:g.my_color=='b'?[g.white]:[];
-  mn.innerHTML=(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+(om[0]&&(g.source=='lichess'||g.source=='chesscom')?`<button data-a="prep">${esc(stT(['Gegner vorbereiten','Prepare for opponent']))}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
+  mn.innerHTML=(window.__NC&&['1-0','0-1','1/2-1/2'].includes(g.result)?`<button type="button" data-a="review">${esc(T('rn.title'))}</button>`:'')+(g.summary?'<button data-a="re">Neu analysieren</button>':'')+(g.my_color?`<button data-a="col">Ich hatte ${g.my_color=='w'?'Schwarz':'Weiß'}</button>`:'')+(om[0]&&(g.source=='lichess'||g.source=='chesscom')?`<button data-a="prep">${esc(stT(['Gegner vorbereiten','Prepare for opponent']))}</button>`:'')+'<button data-a="del" class="dang">Löschen</button>';
   row.appendChild(mn);mn.onclick=async ev=>{ev.stopPropagation();const a=ev.target.dataset.a;if(!a)return;mn.remove();
+   if(a==='review'){rnOpen('game-'+id);return}
    if(a=='prep'){prepFromList(g.source,om[0]);return}
    if(a=='re'||a=='col'){if(a=='re'){await pvAnalyse(id)}else if(GV.srvId!=id||!GV.loaded)await openSrvGame(id);if(GV.srvId!=id)return;
     if(a=='re')$('greanalyse').click();else{const c=GV.my=='w'?'b':'w';const btn=$('gcolor').querySelector(`[data-c="${c}"]`);if(btn)btn.click();g.my_color=c;renderList()}return}

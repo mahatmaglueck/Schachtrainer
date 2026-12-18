@@ -2,7 +2,7 @@
 const sqn=(f,r)=>'abcdefgh'[f]+(r+1);
 /* Zugleiste unter jedem Brett: frühere Stellungen ansehen, ohne die Partie zu ändern */
 const VW={k:null,n:0,src:null,fens:null,ucis:null,sans:null};
-function vwOwn(){return mode==='study'||mode=='learn'||mode=='game'||(mode=='prep'&&PR.mode=='explore'&&!PR.drill)||(mode=='tactic'&&TC.vh&&(TC.state=='solved'||TC.state=='show'))}
+function vwOwn(){return mode==='discuss'|| mode==='study'||mode=='learn'||mode=='game'||(mode=='prep'&&PR.mode=='explore'&&!PR.drill)||(mode=='tactic'&&TC.vh&&(TC.state=='solved'||TC.state=='show'))}
 function vwG(){if(vwOwn())return null;if(mode=='play')return game;if(mode=='drill')return'line';if(EXTM.includes(mode))return extG();return null}
 function vwLen(g){return g=='line'?ply:g?g.history().length:0}
 function vwOk(){if(VW.k==null)return false;const g=vwG();if(!g||g!==VW.src||vwLen(g)!=VW.n){VW.k=null;return false}return true}
@@ -13,6 +13,7 @@ function vwBuild(g){const n=vwLen(g);VW.src=g;VW.n=n;
 function vwSet(k){const g=vwG();if(!g)return;const n=vwLen(g);k=Math.max(0,Math.min(n,k));if(k>=n){VW.k=null;sel=null;draw();return}vwBuild(g);VW.k=k;sel=null;hintSq=null;draw()}
 function vwCur(){const g=vwG();return vwOk()?VW.k:vwLen(g)}
 function navGo(d){
+ if(mode==='discuss')return rnGo(d==='f'?0:d==='l'?RN.labels.length-1:RN.i+d)
  if(mode=='learn'){const max=olLimit();ply=d=='f'?0:d=='l'?max:Math.max(0,Math.min(max,ply+d));draw();return}
  if(mode=='game'){gnav(i=>d=='f'?0:d=='l'?GV.san.length:i+d);return}
  if(mode=='prep'&&PR.mode=='explore'&&!PR.drill){if(d=='f'){while(PR.g.history().length){const m=PR.g.undo();PR.redo.push(m)}}else if(d=='l'){while(PR.redo.length)PR.g.move(PR.redo.pop())}else prepNav(d);sel=null;draw();return}
@@ -20,6 +21,12 @@ function navGo(d){
  const g=vwG();if(!g)return;const n=vwLen(g),cur=vwCur();vwSet(d=='f'?0:d=='l'?n:cur+d)}
 function navUi(){const nv=$('nav');if(!nv)return;const show=!['idle'].includes(mode)&&!!(vwOwn()||vwG());
  nv.classList.toggle('trk',mode=='learn'||mode=='game');
+ if(mode==='discuss'){
+  nv.classList.remove('hide');$('navnext').classList.add('hide');$('vlbl').classList.remove('hide','view')
+  $('vlbl').textContent=RN.labels[RN.i]
+  $('bf').disabled=$('bp').disabled=!RN.i;$('bn').disabled=$('bl').disabled=RN.i===RN.labels.length-1
+  return
+ }
  let k,n,san;
  if(mode=='learn'){k=ply;n=olLimit();san=line.san}else if(mode=='game'){k=GV.i;n=GV.san.length;san=GV.san}
  else if(mode=='prep'&&vwOwn()){const h=PR.g.history();k=h.length;n=k+PR.redo.length;san=h.concat(PR.redo.slice().reverse().map(m=>m.san))}

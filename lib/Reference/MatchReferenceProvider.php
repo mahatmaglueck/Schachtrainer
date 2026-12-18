@@ -51,13 +51,25 @@ class MatchReferenceProvider extends ADiscoverableReferenceProvider {
 		return preg_match($re, $text, $mm) ? (int)$mm[1] : null;
 	}
 
+	private function review(string $text): bool {
+		$base = rtrim($this->urls->getAbsoluteURL('/'), '/');
+		return (bool)preg_match('#^' . preg_quote($base, '#') . '(?:/index\.php)?/apps/' . Application::APP_ID . '/?\?review=[a-f0-9]{48}&ply=\d{1,6}$#D', $text);
+	}
+
 	public function matchReference(string $referenceText): bool {
-		return $this->id($referenceText) !== null;
+		return $this->review($referenceText) || $this->id($referenceText) !== null;
 	}
 
 	public function resolveReference(string $referenceText): ?IReference {
 		$id = $this->id($referenceText);
 		$u = $this->session->getUser();
+		// Auch im Gruppenchat keine personenbezogenen Daten oder Brettstellung im Cache.
+		if ($u && $this->review($referenceText)) {
+			$r = new Reference($referenceText);
+			$r->setTitle($this->texts->t($this->l10n->getUserLanguage($u), 'rn.title'));
+			$r->setUrl($referenceText);
+			return $r;
+		}
 		$m = $id ? $this->matches->get($id) : null;
 		if (!$m || !$u) {
 			return null;
@@ -104,6 +116,9 @@ class MatchReferenceProvider extends ADiscoverableReferenceProvider {
 	}
 
 	public function getCachePrefix(string $referenceId): string {
+		if ($this->review($referenceId)) {
+			return 'st-review-' . hash('sha256', $referenceId);
+		}
 		$id = $this->id($referenceId);
 		return 'schachtrainer-match-' . ($id ?? 0);
 	}
