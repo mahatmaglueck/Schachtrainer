@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.71.0 – 2026-12-18
+- Hilfe und Bewertung passen jetzt immer zusammen: Wenn Oma Erna einen Zug vormacht, löst dieser Zug die Aufgabe – auch in Stellungen aus deinen eigenen Partien. Der Zug aus der Analyse wird bevorzugt, gleichwertig sichere Züge zählen ebenfalls.
+- Zuverlässigere Zugbewertung: Schlagabtausch, Fesselungen, Gegenangriffe, Ablenkungen und Opfer mit Mattfolge werden berücksichtigt. Ist ein Zug nicht sicher zu beurteilen, gibt es eine Erklärung statt eines Fehlers. Eine Gegenantwort wird nur gezeigt, wenn sie wirklich etwas widerlegt.
+- Der Lernweg aus einem Partiefehler bleibt vollständig: Vergleich und Wiederholung kommen vor der Anwendung, eine früh beobachtete Anwendung bleibt sichtbar, und nach einer verpassten Gelegenheit kannst du die Stellung erneut üben.
+- Zeitangaben: Oben steht die Gesamtrestzeit, bei der ersten Übung ihre eigene Dauer – genau wie in der Aufgabenzeile.
+
 ## 1.70.0 – 2026-12-18
 - Vom Partiefehler zur nächsten Anwendung: Eine eigene Fehlentscheidung aus einer analysierten Partie wird mit der Originalstellung, einer neuen Vergleichsstellung, einer späteren Wiederholung und einer Gelegenheit in einer weiteren Partie verbunden. Doppelte Importe zählen nicht, Partien ohne Analyse werden nicht bewertet, und „keine Gelegenheit“ ist weder Erfolg noch Fehler.
 - Das Profil ist nach Fähigkeiten gegliedert: belegte Fähigkeiten, aktueller Übungsbedarf, passende nächste Übung, Verlauf. Jede Aussage nennt Nachweis, Stichprobe und Zeitraum. Unter drei analysierten Partien steht, wie viele noch fehlen.

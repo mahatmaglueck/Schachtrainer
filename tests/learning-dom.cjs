@@ -345,7 +345,8 @@ async function checkDevObservation(w){
  assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen.*· 2\/3/)
  run('HJ.s.rst=0')
  // Planverweis nur bei belegter Übereinstimmung, Profilbesuch ändert ot-today nicht
- const G='[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'
+ // Partien einmal anlegen: sonst kann ein Sekundenwechsel zwischen Plan und Anzeige played_at verschieben.
+ run('window.__G0=[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]');const G='__G0'
  run("ls.set('ot-today','')");show(G)
  assert.equal(q('#devPlan'),null)
  assert.equal(run("ls.get('ot-today','')"),'')
@@ -657,6 +658,141 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  run("goTab('heute')")
 }
 // Paket B (1.69.0): offene Aufgaben und Lehrmethoden der Mentoren.
+// 1.71.0 – Paket A (TODO_2): 19 Hilfe = Bewertung, 20 Lernweg vor vorzeitigem Wechsel schützen, 22 Zugbewertung, (23 in checkTodayTrain170)
+const JUDGE171=[
+ // [FEN (Zugrecht in der FEN), Kandidat, Thema, erwartet, Begründung]
+ ['7k/5p1p/6p1/8/8/2n5/5PPP/3R2K1 w - - 1 2','d1d4','save','good','Turm verlässt das angegriffene Feld, nichts hängt'],
+ ['7k/5p1p/6p1/8/8/2n5/5PPP/3R2K1 w - - 1 2','d1d2','save','good','gleichwertige Alternative: Td2 ist ebenfalls sicher'],
+ ['7k/5p1p/6p1/8/8/2n5/5PPP/3R2K1 w - - 1 2','h2h3','save','bad','Turm bleibt ungedeckt, Sxd1 gewinnt 5'],
+ ['4k3/8/2n5/1B6/3p4/8/8/3RK3 w - - 0 1','d1d4','win','good','Fesselung: Sc6 darf nicht zurückschlagen'],
+ ['4k3/8/2n5/8/3p4/8/8/3RK3 w - - 0 1','d1d4','win','bad','ohne Fesselung: Sxd4 gewinnt den Turm'],
+ ['6k1/5ppp/p7/8/3N4/8/5PPP/4R1K1 w - - 0 1','d4b5','win','unclear','Gegenangriff: nach axb5 folgt Te8 matt'],
+ ['2r3k1/1b1n1pp1/pp1P1q1p/2p5/4r2P/1P3N2/P1QRBPP1/3R2K1 w - - 4 23','e2a6','win','unclear','Ablenkung: nach Lxa6 gewinnt Dxe4 (Puzzle 4GMcA)'],
+ ['8/pp1P1p2/7p/2kr4/2p5/5RK1/P5PP/8 w - - 1 41','f3f5','win','unclear','Ablenkung mit Umwandlung (Puzzle 1pwII)'],
+ ['3r2k1/p1b2ppp/5r2/5q2/1P4R1/2p2B1P/P2Q1PP1/4R1K1 w - - 0 29','d2d8','win','good','Opfer mit Mattfolge: jede Antwort erlaubt Matt (Puzzle 0arb1)'],
+ ['6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1','e1e8','mate','good','gleichwertige Mattzüge Te8 und Td8'],
+ ['6k1/5ppp/8/8/8/8/5PPP/3RR1K1 w - - 0 1','h2h3','mate','bad','vorhandenes Matt verpasst'],
+ ['3r2k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1','h2h3','defend','good','Luftloch beseitigt die Mattdrohung'],
+ ['3r2k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1','a1d1','defend','bad','Txd1 ist matt, der Block hilft nicht'],
+ ['3r2k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1','a1a5','defend','bad','Td1 matt wird zugelassen'],
+ ['r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 0 7','a2a3','exchange','unclear','ruhiger Zug ohne sicheren Nachweis']
+]
+async function checkPackA171(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
+ const keep={hero:run('JSON.stringify(HJ.s)'),coach:run("trainingCoach?trainingCoach.id:''"),now:run('window.__now171=Date.now;1'),srv:run('window.__srv171=window.__SERVER;1'),api:run('window.__api171=api;1'),tv:run('window.__tv171=TV.data;1')}
+ const FALL={t:'hang',color:'w',fen:'7k/5p1p/6p1/1n6/8/8/5PPP/3R2K1 b - - 0 1',pre:'b5c3',best:'d1d4',mine:'h2h3',loss:5}
+ const setChain=(x,extra={})=>run(`HJ.s.chain={cur:'k',items:{k:Object.assign(${JSON.stringify({...x,game:1,at:Math.floor(Date.now()/1000)-86400*3,day:'2026-01-01'})},${JSON.stringify(extra)})}}`)
+ const mentor=id=>run(`trainingCoach=COACHES.find(c=>c.id==='${id}');draw()`)
+ try{
+ // 22: Zugbewertung – Tabelle mit FEN, Zugrecht, Kandidat, erwarteter Einstufung und Begründung
+ for(const [fen,u,theme,want,why] of JUDGE171){
+  const j=JSON.parse(run(`JSON.stringify(openJudge(new Chess('${fen}'),{theme:'${theme}'},'${u}'))`))
+  assert.equal(j.r,want,`${why}: ${fen} ${u}`)
+  // Widerlegung nur belegt: Schlag, Matt oder nichts – nie ein beliebiger legaler Zug
+  if(j.reply){const ok=run(`(()=>{const a=new Chess('${fen}');mvUci(a,'${u}');const m=a.moves({verbose:true}).find(x=>x.from+x.to==='${j.reply}');return !!m&&(!!m.captured||m.san.endsWith('#'))})()`);assert.ok(ok,'Gegenantwort belegt: '+why)}
+ }
+ // Mit Analyse: der belegte Analysezug gilt auch in einer verwickelten Stellung
+ assert.equal(run(`chainJudge(new Chess('2r3k1/1b1n1pp1/pp1P1q1p/2p5/4r2P/1P3N2/P1QRBPP1/3R2K1 w - - 4 23'),{theme:'save',chain:{best:'e2a6',mine:'h4h5',mate1:false}},'e2a6').r`),'good')
+ assert.equal(run(`chainJudge(new Chess('2r3k1/1b1n1pp1/pp1P1q1p/2p5/4r2P/1P3N2/P1QRBPP1/3R2K1 w - - 4 23'),{theme:'save',chain:{best:'e2a6',mine:'h4h5',mate1:false}},'h4h5').r`),'bad')
+ // Keine Zugberatung außerhalb der Lernaufgaben (Live- und Freundespartien)
+ run("setView('spiel');window.__st171=STUDY;STUDY={id:'o-mate-w',done:false,follow:false,helped:false,note:''};openHelp()")
+ assert.equal(run('STUDY.helped'),false,'keine Hilfe außerhalb der Lernaufgabe');run('STUDY=window.__st171')
+ // 19: Hilfe und Bewertung aus derselben Entscheidung – alle offenen Aufgaben, beide Farben, alle Mentoren
+ const MENT=['gustav','erna','theo','fridolin','irina']
+ const helpCheck=(label)=>{
+  const o=run('OPEN[STUDY.id].id')
+  const sp=JSON.parse(run('JSON.stringify(openSplit(STUDY.g,OPEN[STUDY.id]))'))
+  for(const u of sp.good)assert.equal(run(`openDecide(STUDY.g,OPEN[STUDY.id],'${u}').r`),'good',label)
+  return sp
+ }
+ const ids=JSON.parse(run('JSON.stringify(Object.keys(OPEN).filter(k=>k!=="c-orig"))'))
+ for(const id of ids)for(const m of MENT){
+  run(`HJ.s.study=HJ.s.study||{};STUDY={kind:'open',base:['${id}'],ids:['${id}'],extra:[],res:[],phase:'base',i:0};setView('study')`);mentor(m)
+  const sp=helpCheck(id);run('openHelp()')
+  if(m==='erna'&&sp.good.length){const u=run('STUDY.shownMove');assert.ok(sp.good.includes(u),id);run(`openAnswer('${u}')`);assert.equal(run('STUDY.done'),true,'Ernas Zug löst '+id);assert.equal(txt('#olabel'),run("trRaw('Gelöst – mit Hilfe.')"))}
+  if(m==='theo'){const n=txt('#otext');assert.ok(sp.good.some(u=>n.includes(run(`studyMove('${u}')`))),'Theo zeigt einen guten Kandidaten: '+id)}
+ }
+ // Der Fall aus der Prüfung: Profil → Originalstellung → Erna → empfohlenen Zug spielen
+ run(`Date.now=window.__now171;window.__SERVER=true;api=async()=>[];TV.data={games:[],tac:null};CHAIN.busy=false;CHAIN.data=TV.data`)
+ const mir=x=>JSON.parse(run(`JSON.stringify({...${JSON.stringify(x)},color:'b',fen:openMirrorFen('${x.fen}'),pre:openMirrorUci('${x.pre}'),best:openMirrorUci('${x.best}'),mine:openMirrorUci('${x.mine}')})`))
+ for(const x of [FALL,mir(FALL)]){
+  assert.equal(run(`!!chainCheck(${JSON.stringify(x)},'${x.color}')`),true)
+  for(const m of MENT){
+   for(const step of ['orig','cmp','rep']){
+    setChain(x,step==='orig'?{}:step==='cmp'?{orig:{first:'good',day:'2026-01-01',solo:true,t:1}}:{orig:{first:'good',day:'2026-01-01',solo:true,t:1},cmp:{first:'good',day:'2026-01-01',solo:true,t:1},rep:{due:'2026-01-03'}})
+    run("setView('coach');tvDevelopment()");assert.equal(q('#chainGo').dataset.step,step);q('#chainGo').click();mentor(m)
+    assert.equal(run('STUDY.kind'),'chain');const sp=helpCheck(x.color+' '+step+' '+m)
+    if(step!=='cmp'){assert.equal(sp.good[0],x.best,'Analysezug zuerst');assert.ok(sp.bad.includes(x.mine),'Partiezug ist ein Fehler')}
+    q('#prepa').click()
+    if(m==='erna'){
+     const u=run('STUDY.shownMove');assert.equal(u,sp.good[0]);run(`openAnswer('${u}')`)
+     assert.equal(run('STUDY.done'),true,'vorgemachter Zug löst die Aufgabe: '+step)
+     const r=run(`JSON.stringify(chainCur().${step==='rep'?'rep':step})`)
+     if(step==='rep'){assert.equal(JSON.parse(r).solo,undefined,'Wiederholung mit Hilfe zählt nicht selbstständig')}
+     else assert.equal(JSON.parse(r).solo,false,'nach Tipp als unterstützt gebucht')
+    }
+   }
+  }
+  // Ohne Hilfe: Erstversuch getrennt; der Partiezug bringt nie Erfolg
+  setChain(x);run("chainRun('orig')");run(`openAnswer('${x.mine}')`)
+  assert.equal(run('STUDY.done'),false,'h3 löst nicht');assert.equal(run('STUDY.wrong'),true)
+  run(`openAnswer('${x.color==='w'?'d1d2':'d8d7'}')`);assert.equal(run('STUDY.done'),true,'Td2 löst ebenfalls')
+  assert.equal(run('JSON.stringify([chainCur().orig.first,chainCur().orig.solo])'),'["bad",false]')
+  setChain(x);run("chainRun('orig')");run(`openAnswer('${x.best}')`);assert.equal(run('JSON.stringify([chainCur().orig.first,chainCur().orig.solo])'),'["good",true]')
+ }
+ // Unklarer Zug: keine Fehlwertung, keine Sackgasse
+ run(`HJ.s.study=HJ.s.study||{};STUDY={kind:'open',base:['o-develop-w'],ids:['o-develop-w'],extra:[],res:[],phase:'base',i:0};setView('study')`)
+ run("openAnswer('a2a3')");assert.equal(run('JSON.stringify([STUDY.wrong,STUDY.misses,STUDY.done])'),'[false,0,false]')
+ assert.equal(q('#prepa').classList.contains('hide'),false,'Hilfe bleibt erreichbar');run("openAnswer('f1c4')");assert.equal(run('STUDY.done'),true)
+ // 20: Lernweg vor vorzeitigem Wechsel schützen
+ const B=Date.now(),T=d=>Math.floor((B+d*864e5)/1000)
+ const G=(id,d,occ,extra)=>`Object.assign({id:${id},my_color:'w',played_at:${T(d)},summary:{src:'app',mot:{hang:1,mate:0,mated:0,other:0},ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}${occ?`,occ:{hang:${JSON.stringify(occ)},mate:[0,0],mated:[0,0]}`:''}}},${JSON.stringify(extra||{})})`
+ const SECOND={t:'hang',fen:'7k/5p1p/6p1/1n6/8/8/5PPP/2R3K1 b - - 0 1',pre:'b5d4',best:'c1c4',mine:'h2h3',loss:3}
+ run(`Date.now=()=>${B};HJ.s.chain=undefined;HJ.s.rst=0;ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));window.__SERVER=true;CHAIN.busy=false`)
+ run(`window.__l171=${JSON.stringify([{...FALL,game:1,at:0}])};api=async()=>__l171;TV.data={games:[${G(1,-3)}],tac:null}`)
+ assert.equal(await run('chainSync()'),true);const sig=run('HJ.s.chain.cur')
+ run("chainRun('orig');openAnswer('d1d4')")
+ // Vor dem Vergleich: weitere Partie mit genutzter Gelegenheit, zweiter Fehler verfügbar
+ run(`window.__l171=${JSON.stringify([{...FALL,game:1,at:0},{...SECOND,game:2,at:0}])};window.__g171=[${G(1,-3)},${G(2,1,[1,1])}];TV.data={games:__g171,tac:null};Date.now=()=>${B}+2*864e5`)
+ await run('chainSync()')
+ assert.equal(run('HJ.s.chain.cur'),sig,'kein Wechsel vor dem Vergleich');assert.equal(run('chainNext(chainCur())'),'cmp')
+ run("setView('coach');TV.data={games:__g171,tac:null};tvDevelopment()");assert.equal(q('#chainGo').dataset.step,'cmp','Vergleich bleibt erreichbar')
+ assert.ok(txt('.tvChain').includes(run(`T('chain.app.early',{t:chainAppText(chainCur().apps[0])})`)),'frühe Anwendung getrennt erhalten')
+ assert.ok(txt('.tvChain [data-step=app]').includes(run("T('chain.app.later')")))
+ // Neustart: Zustand bleibt
+ run('HJ.s=JSON.parse(JSON.stringify(HJ.s))');assert.equal(run('chainNext(chainCur())'),'cmp')
+ // Vergleich, Fälligkeit, Wiederholung mit Hilfe, dann selbstständig
+ q('#chainGo').click();run("openAnswer(openSplit(STUDY.g,OPEN[STUDY.id]).good[0])")
+ assert.equal(run('chainNext(chainCur())'),'wait')
+ run(`Date.now=()=>${B}+4*864e5`);assert.equal(run('chainNext(chainCur())'),'rep')
+ run("chainRun('rep');trainingCoach=COACHES.find(c=>c.id==='erna');openHelp();openAnswer(STUDY.shownMove)");assert.equal(run('chainCur().rep.solo'),undefined)
+ run(`Date.now=()=>${B}+5*864e5;chainRun('rep');openAnswer('d1d4')`);assert.equal(run('chainCur().rep.solo'),true)
+ const repDay=run('chainCur().rep.day');run(`Date.now=()=>${B}+6*864e5;chainRun('rep');openAnswer('d1d4')`)
+ assert.equal(run('chainCur().rep.day'),repDay,'keine doppelte Gutschrift')
+ assert.equal(run('chainNext(chainCur())'),'game','frühe Anwendung zählt nicht als Abschluss')
+ // Gegenproben: ohne Gelegenheit, ohne Analyse, erneuter Import
+ run(`TV.data={games:__g171,tac:null};__g171.push(${G(3,6.5,[0,0])},${G(4,6.6,null)},${G(5,6.5,[1,1])});chainApply()`)
+ assert.equal(run('chainNext(chainCur())'),'game','erneuter Import (gleicher Zeitpunkt) und fehlende Analyse zählen nicht')
+ run("tvDevelopment()");assert.ok(txt('.tvChain [data-step=app]').includes(run("T('chain.app.none',{n:1})")))
+ assert.ok(txt('.tvChain').includes(run("T('chain.app.raw',{n:1})")))
+ // Verpasste Gelegenheit: kein Erfolg, erneuter Übungsweg
+ run(`TV.data={games:__g171,tac:null};__g171.push(${G(6,7,[1,0])});chainApply();tvDevelopment()`)
+ assert.equal(run('chainNext(chainCur())'),'again');assert.equal(q('#chainGo').dataset.step,'again')
+ assert.ok(txt('.tvChain [data-step=app]').includes(run(`T('chain.app.miss',{d:chainDate(${T(7)}),n:1,m:0})`)))
+ await run('chainSync()');assert.equal(run('HJ.s.chain.cur'),sig,'verpasst: kein Wechsel')
+ run(`Date.now=()=>${B}+8*864e5`);q('#chainGo').click();run("openAnswer('d1d4')");assert.equal(run('chainNext(chainCur())'),'game')
+ // Genutzte Anwendung nach allen Schritten: erst jetzt Wechsel zum zweiten Fehler
+ run(`TV.data={games:__g171,tac:null};__g171.push(${G(7,9,[2,2])});Date.now=()=>${B}+10*864e5;__l171.push(${JSON.stringify({...SECOND,game:7,at:0})})`)
+ await run('chainSync()');assert.notEqual(run('HJ.s.chain.cur'),sig,'Wechsel nach abgeschlossener Kette')
+ assert.equal(run(`HJ.s.chain.items['${sig}'].apps.length`),3)
+ // Älterer Spielstand mit gesetztem app und offenen Schritten
+ setChain(FALL,{orig:{first:'good',day:'2026-01-01',solo:true,t:1},app:{game:9,at:Math.floor(Date.now()/1000),n:1,ok:1},none:[],raw:[]})
+ run('TV.data={games:[],tac:null};chainApply()');assert.equal(run('chainNext(chainCur())'),'cmp');assert.equal(run('chainCur().apps.length'),1);assert.equal(run('chainCur().app.game'),9)
+ }finally{
+  run(`Date.now=window.__now171;window.__SERVER=window.__srv171;api=window.__api171;TV.data=window.__tv171;delete OPEN['c-orig'];HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
+  run(keep.coach?`trainingCoach=COACHES.find(c=>c.id==='${keep.coach}')`:'trainingCoach=null');run("goTab('heute')")
+ }
+}
 // 1.70.0 – Paket C: Partiefehler → Anwendung (13), Profil nach Fähigkeiten (15), Kapitelabschluss (16), Heute/Trainieren (17)
 async function checkChain170(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
@@ -752,7 +888,8 @@ async function checkChain170(w){
  assert.equal(run('chainCur().rep.solo'),true)
  assert.equal(run('chainNext(chainCur())'),'game')
  // Anwendung: nur weitere, analysierte Partien nach der Originalstellung
- const T0=Math.floor(B/1000)
+ // 1.71.0 (20): Anwendung zählt nach der selbstständigen Wiederholung (B+3 Tage).
+ const T0=Math.floor(B/1000)+3*86400
  const later=[
   `Object.assign(__G(8,0,{}),{played_at:${T0}+86400,summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})`,
   `Object.assign(__G(9,0,{}),{played_at:${T0}+129600,summary:Object.assign(__G(9,0,{}).summary,{occ:{hang:[0,0],mate:[1,1],mated:[0,0]}})})`,
@@ -869,14 +1006,16 @@ function checkTodayTrain170(w){
  const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
  const tac=(solved,done)=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:'',done}),end=done=>({id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:'',done})
  const look=()=>{run("goTab('spielen');goTab('heute')");const h={next:(q('#tdnext b')||{}).textContent||'',dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
-  run("goTab('train')");const t={next:(q('#trainingFirst b')||{}).textContent||'',dur:/·\s*(.*)$/.exec((q('#trainingFirst')||{}).textContent||'')?.[1]||'',
+  run("goTab('train')");const t={next:(q('#trainingFirst b')||{}).textContent||'',dur:(q('#trainingFirst .trFirstMin')||{}).textContent||'',row:(q('#trainingNext .tdmin')||{}).textContent||'',total:(q('.tdph span')||{}).textContent||'',
    greet:!!q('#today .tdhi'),scene:!!q('#today .trScene'),goal:(q('.trMentor b')||{}).textContent,cur:(q('#trainingNext .tdtx b')||{}).textContent||''};return{h,t}}
  for(let [tasks,next,m] of [[[tac(0),end()],'Taktik',10],[[tac(5,true),end()],'Endspiel',5]]){
   setPlan(tasks);const {h,t}=look(),want=run(`T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(x=>!x.done))})`)
   assert.ok(m>0)
   next=run("tdPlan().tasks.find(x=>!x.done).t");assert.equal(run("tdPlan().tasks.find(x=>!x.done).id"),tasks.find(x=>!x.done).id)
   assert.equal(h.next,next);assert.equal(t.next,next,'gleiche nächste Aufgabe');assert.ok(t.cur.includes(next),t.cur)
-  assert.equal(h.dur,want);assert.equal(t.dur,want,'gleiche Restzeit')
+  // 1.71.0 (23): Gesamtrestzeit auf Heute und im Plankopf, Einzelzeit bei erster Aktion und Aufgabenzeile
+  assert.equal(h.dur,want);assert.ok(t.total.endsWith(want),'gleiche Gesamtrestzeit: '+t.total)
+  assert.equal(t.dur,run('tdTaskMin(tdPlan().tasks.find(x=>!x.done))'));assert.equal(t.dur,t.row,'erste Aktion = Aufgabenzeile');assert.notEqual(t.dur,want)
   assert.equal(h.greet,true);assert.equal(t.greet,false,'keine zweite Begrüßung');assert.equal(t.scene,false,'keine zweite Bildfläche')
   assert.equal(t.goal,run("T('train.goal')"))
   assert.ok(q('#trJumpFree'),'Sprunglink bleibt');assert.ok(q('#trainingStart'))
@@ -930,7 +1069,8 @@ async function checkOpen169(w){
  q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'));B();assert.equal(run('STUDY.g.fen()'),f0)
  tap('h2');tap('h3');assert.equal(txt('#olabel'),HELP,'späterer Erfolg nach Fehlentscheidung')
  assert.deepEqual(JSON.parse(run("JSON.stringify(HJ.s.study.mixed['o-defend-w'])")),{first:'bad',day:run('hjToday()'),help:false,solved:run('hjToday()')},'erste Entscheidung, Hilfe und Erfolg getrennt')
- assert.equal(q('#otext .studyFollow').textContent,run("T('open.reply')"));q('#otext .studyFollow').click();assert.equal(run('STUDY.g.turn()'),'w','Gegenantwort am Hauptbrett');B()
+ // 1.71.0 (22): Ohne belegte Widerlegung keine beliebige Gegenantwort
+ assert.equal(q('#otext .studyFollow'),null,'keine beliebige legale Antwort als Gegenantwort');B()
  // Unklare Bewertung: Erklärung ohne Fehlwertung
  load('o-develop-w');tap('a2');tap('a3');assert.equal(txt('#otext'),run("T('open.unclear')"));assert.ok(run('!STUDY.wrong&&!STUDY.help'))
  tap('b1');tap('c3');assert.equal(txt('#olabel'),CLEAN,'unklarer Zug ist kein Fehler');assert.equal(run("HJ.s.study.mixed['o-develop-w'].first"),'unclear')
@@ -2186,7 +2326,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")

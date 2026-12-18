@@ -181,7 +181,12 @@ function tdCue(id,item){
  return tdFocus(item)
 }
 function tdRows(items,offset=0,current=null){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.done||!t.min?'':`<span class="tdmin">${esc(t.target>0&&t.solved>0&&t.solved<t.target?stT(['Noch {m} Min.','{m} min left']).replace('{m}',Math.ceil(tdTaskLeft(t)-1e-9)):stT(['{m} Min.','{m} min']).replace('{m}',t.min))}</span>`}${tdIc('go')}</button></li>`).join('')
+ return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${tdTaskMin(t)?`<span class="tdmin">${esc(tdTaskMin(t))}</span>`:''}${tdIc('go')}</button></li>`).join('')
+}
+/* 1.71.0: Einzelzeit einer Aufgabe, identisch in Aufgabenzeile und erster Aktion. Unbekannt oder erledigt: leer. */
+function tdTaskMin(t){
+ if(!t||t.done||!(t.min>0))return''
+ return t.target>0&&t.solved>0&&t.solved<t.target?stT(['Noch {m} Min.','{m} min left']).replace('{m}',Math.ceil(tdTaskLeft(t)-1e-9)):stT(['{m} Min.','{m} min']).replace('{m}',t.min)
 }
 /* Restdauer der offenen Aufgaben: angefangene Taktik anteilig, unbekannte Dauer → keine Schätzung. */
 function tdTaskLeft(t){if(!t||t.done)return 0;if(!(t.min>0))return null;if(t.target>0&&typeof t.solved=='number')return t.min*Math.max(0,1-Math.max(0,Math.min(t.solved,t.target))/t.target);return t.min}

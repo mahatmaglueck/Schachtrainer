@@ -193,7 +193,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
  <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><p>${esc(say)}</p></div></div>
- ${first?`<p class="trFirst" id="trainingFirst"><span>${esc(T('train.first'))}</span> <b>${esc(first.t)}</b>${mins?` · ${esc(T('today.duration',{m:mins}))}`:''}</p>`:''}</div>
+ ${first?`<p class="trFirst" id="trainingFirst"><span>${esc(T('train.first'))}</span> <b>${esc(first.t)}</b>${tdTaskMin(first)?` · <span class="trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</p>`:''}</div>
  <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
  ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
