@@ -1917,7 +1917,7 @@ async function checkPicker177(){
  const host=w.document.getElementById('host'),out=reg.callback(host,{providerId:'schachtrainer-match',accessible:true}),box=out.element
  assert.equal(box.tagName,'DIV','kein Formular – natives submit darf Nextcloud nicht erreichen');assert.equal(host.firstChild,box)
  const q=s=>box.querySelector(s),go=q('.stpick-go')
- assert.equal(q('h3').textContent,'Schachpartie');assert.equal(q('input[value=open]').checked,true,'offene Herausforderung ist Standard')
+ assert.equal(q('h3').textContent,'Schachpartie');assert.ok(q('input[value=pick]').checked&&go.disabled);q('input[value=open]').click()
  assert.equal(q('.stpick-who').hidden,true);assert.equal(go.disabled,false)
  const links=[];box.addEventListener('submit',e=>links.push(e.detail));let cancelled=0;box.addEventListener('cancel',()=>cancelled++)
  // Offene Herausforderung: leerer Gegner, gewählte Farbe, Link an Nextcloud
@@ -1936,6 +1936,8 @@ async function checkPicker177(){
  inp.value='an';inp.dispatchEvent(new w.Event('input'));await new Promise(r=>setTimeout(r,300));await flush()
  const opts=[...b2.querySelectorAll('[role=option]')];assert.deepEqual(opts.map(o=>o.textContent),['Anna','Ben'])
  opts[0].click();assert.equal(go2.disabled,false);assert.equal(b2.querySelector('[role=option][aria-selected=true]').textContent,'Anna')
+ inp.value='be';inp.dispatchEvent(new w.Event('input'));assert.ok(go2.disabled);assert.equal(q2('[role=option]'),null)
+ inp.value='an';inp.dispatchEvent(new w.Event('input'));await new Promise(r=>setTimeout(r,300));q2('[role=option]').click()
  // Fehler: Meldung, Knopf wieder frei, kein Link
  fail=404;go2.click();await flush();await flush()
  assert.equal(q2('.stpick-msg').textContent,'Der Schachtrainer ist für dich nicht verfügbar.')
@@ -1963,7 +1965,8 @@ async function checkTalk177(w){
    if(u.includes('lookIntoFuture=1'))return new Promise((res,rej)=>{window.__tpoll=data=>{window.__tpoll=null;data?ok(data).then(res):res({ok:true,status:304,json:async()=>null})};if(o&&o.signal)o.signal.addEventListener('abort',()=>{window.__tpoll=null;rej(Object.assign(new Error('abort'),{name:'AbortError'}))})})
    return ok(null)}
   __mdata['5']={id:5,my:'w',opp:'anna',oppName:'Anna',white:'René',black:'Anna',uci:['e2e4'],status:'active',myTurn:false,link:'https://nc/m/5'}`)
- run("mtOpen(5,__mdata['5'])");await until(()=>run('!!window.__tpoll'))
+ run("mtOpen(5,__mdata['5'])");await flush()
+ assert.equal(run('__treq.length'),0);q('#mtchatt').click();await until(()=>run('!!window.__tpoll'))
  // Chat-Spalte: Raum mit dem Gegner, Verlauf ohne Systemmeldungen, eigene Nachricht markiert
  assert.equal(q('#mtchat').classList.contains('hide'),false,'Chat neben der Freundespartie sichtbar')
  const room=rj('__treq[0]');assert.equal(room.u,'/nc/ocs/v2.php/apps/spreed/api/v4/room');assert.deepEqual(room.body,{roomType:1,invite:'anna'})
@@ -1988,6 +1991,14 @@ async function checkTalk177(w){
  // Fehler beim Senden: Hinweis, Text bleibt stehen
  run('__tfail=true');q('#mtchatin').value='Nochmal';q('#mtchatf').dispatchEvent(new w.Event('submit',{cancelable:true}));await until(()=>txt('#mtchatb .hint')===run("T('chat.failed')"))
  assert.equal(q('#mtchatin').value,'Nochmal');run('__tfail=false')
+ run("window.__origSend=tchApi;tchApi=(p,o)=>p.startsWith('v1/chat/')&&o?.method==='POST'?new Promise(r=>window.__finishSend=r):__origSend(p,o)")
+ q('#mtchatin').value='An Anna';run('tchSend()')
+ run("MT.d={...MT.d,opp:'clara',oppName:'Clara'};tchSync()")
+ assert.equal(q('#mtchatin').value,'');assert.equal(run('TCH.open'),false)
+ q('#mtchatt').click();await until(()=>run('TCH.loaded'))
+ q('#mtchatin').value='An Clara';q('#mtchatin').dispatchEvent(new w.Event('input'))
+ run("__finishSend({id:222,message:'An Anna'});tchApi=__origSend");await flush()
+ assert.equal(q('#mtchatin').value,'An Clara');assert.ok(!txt('#mtmsgs').includes('An Anna'))
  // Freundespartie verlassen: Langabruf endet, Chat verschwindet
  run("setMode('learn')");await flush();assert.ok(q('#mtchat').classList.contains('hide'));assert.equal(run('window.__tpoll'),null,'kein Abruf im Hintergrund');assert.equal(run('TCH.opp'),null)
  // Offene Herausforderung (Ersteller): kein Chat, Zurückziehen mit Rückfrage
@@ -2003,7 +2014,7 @@ async function checkTalk177(w){
  assert.equal(txt('#otitle'),'♟ '+run("T('mt.open.title',{n:'Bert'})"));assert.equal(txt('#prepa'),run("T('mt.open.accept')"));assert.ok(q('#prepa').classList.contains('pri'),'Annehmen ist die Hauptaktion')
  assert.ok(q('#mtchat').classList.contains('hide'))
  q('#prepa').click();await until(()=>run("MT.d&&MT.d.status==='active'"));assert.equal(run("__mreq.filter(r=>r[0]==='/api/matches/7/join'&&r[1]==='POST').length"),1)
- assert.equal(txt('#otitle'),'♟ '+run("T('mt.vs',{n:'Bert'})"));await until(()=>run('!!window.__tpoll'));assert.deepEqual(rj("__treq.find(r=>r.u.endsWith('/v4/room')).body"),{roomType:1,invite:'bert'})
+ assert.equal(txt('#otitle'),'♟ '+run("T('mt.vs',{n:'Bert'})"));assert.equal(q('#mtchatin').value,'');q('#mtchatt').click();await until(()=>run('!!window.__tpoll'));assert.deepEqual(rj("__treq.find(r=>r.u.endsWith('/v4/room')).body"),{roomType:1,invite:'bert'})
  // Annehmen scheitert (schon vergeben): Meldung, kein Wechsel
  run("setMode('learn')");run(`__mdata['8']={id:8,status:'open',creator:'Clara',seat:'b',uci:[],link:'https://nc/m/8',canJoin:true};window.__mfail='Die Herausforderung ist schon vergeben.'`)
  run("mtOpen(8,__mdata['8'])");await flush();q('#prepa').click();await until(()=>txt('#otext').includes('schon vergeben'));run('window.__mfail=null')
@@ -2013,7 +2024,7 @@ async function checkTalk177(w){
  // Liste: offene Herausforderung mit eigenem Namen statt leerem Gegner
  run("MT.list=[__mdata['6'].status?Object.assign({},__mdata['6']):null];mtRender()");assert.ok(txt('#so-friends').includes(run("T('mt.open.short')")))
  // Mobile: zugeklappt starten
- run("setMode('learn');window.__NC=Object.assign({},window.__NC,{talk:true});TCH.open=null;window.matchMedia=q=>({matches:/max-width/.test(q)})");run("mtOpen(5,__mdata['5'])");await until(()=>run('!!window.__tpoll'))
+ run("setMode('learn');window.__NC=Object.assign({},window.__NC,{talk:true});TCH.open=null;window.matchMedia=q=>({matches:/max-width/.test(q)})");run("mtOpen(5,__mdata['5'])");await flush()
  assert.equal(q('#mtchatt').getAttribute('aria-expanded'),'false');assert.ok(q('#mtchatb').classList.contains('hide'))
  }finally{
   run("try{setMode('learn')}catch(e){};TCH.open=null;api=__keep177.api;window.__SERVER=__keep177.srv;window.__NC=__keep177.nc;window.fetch=__keep177.fetch;window.matchMedia=__keep177.mm;MT.d=__keep177.MTd;MT.id=__keep177.MTid;MT.list=__keep177.list;mtStop();setView(__keep177.view)")

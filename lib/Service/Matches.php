@@ -65,7 +65,7 @@ class Matches {
 	}
 
 	public function isOpen(array $m): bool {
-		return $m['status'] === 'open';
+		return $m['status'] === 'open' && (int)$m['created'] > time() - 604800;
 	}
 
 	/** Offene Herausforderung aus Sicht eines Nicht-Spielers: nur, wer herausfordert und mit welcher Farbe. */
@@ -79,6 +79,10 @@ class Matches {
 
 	/** Für die Oberfläche: Partie aus Sicht von $uid. */
 	public function view(array $m, string $uid): array {
+		if ($m['status'] === 'open' && !$this->isOpen($m)) {
+			$m['status'] = 'done';
+			$m['reason'] = 'expired';
+		}
 		$mv = $this->moves($m);
 		$my = $m['white'] === $uid ? 'w' : 'b';
 		$opp = $my === 'w' ? $m['black'] : $m['white'];
@@ -150,6 +154,7 @@ class Matches {
 			->set('updated', $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$m['id'], IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter('open')))
+			->andWhere($qb->expr()->gt('created', $qb->createNamedParameter(time() - 604800, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq($seat, $qb->createNamedParameter(self::OPEN)));
 		if ($qb->executeStatement() !== 1) {
 			throw new \DomainException('Die Herausforderung ist schon vergeben.');

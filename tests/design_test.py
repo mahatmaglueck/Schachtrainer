@@ -116,7 +116,7 @@ def audit():
     nc={'--color-main-background','--color-main-text','--color-border','--color-primary-element','--color-primary-element-text','--color-text-maxcontrast','--color-error'}
     for name,text in files.items():
         lines=text.splitlines()
-        for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))|(nc if not name.startswith('src/') else set())):
+        for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))|(nc if name=='css/st-reference.css' else (nc-{'--color-main-text','--color-primary-element-text'} if not name.startswith('src/') else set()))):
             line=text.count('\n',0,pos)+1
             snippet=lines[line-1].strip()
             yield name,rule,line,snippet[:95]

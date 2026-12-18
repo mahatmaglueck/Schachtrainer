@@ -75,6 +75,10 @@ class MatchReferenceProvider extends ADiscoverableReferenceProvider {
 			$r->setUrl($this->matches->link($id));
 			return $r;
 		}
+		if ($m['status'] === 'open') {
+			$r->setTitle($this->texts->t($lang, 'mt.open.expired'));
+			return $r;
+		}
 		$w = $this->matches->name($m['white']);
 		$b = $this->matches->name($m['black']);
 		$r->setTitle('♟ ' . $this->texts->t($lang, 'mt.card.title', ['w' => $w, 'b' => $b]));
