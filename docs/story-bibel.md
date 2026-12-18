@@ -120,6 +120,7 @@ Jedes Minispiel in `MG` (`43-minispiele.js`) trägt seine kleine Geschichte selb
 | `story` | 1–2 kurze Absätze aus Ort und Gegner, `{n}` für den Spielernamen |
 | `task` | „Deine Aufgabe“ in einem Satz (Siegbedingung) |
 | `tip` | ein Tipp, der bei jedem Start am Brett steht |
+| `line` | eine kurze Figurenzeile im Ton der Figur (Kachel, Detailansicht, Begrüßung des Standardgegners). Lotte: „Diesmal komme ich mit meinen Bauern durch!“ Der Schatten schweigt: Erzählzeile ohne Anführungszeichen |
 
 ### Würfeltabellen für Episoden (je W6)
 

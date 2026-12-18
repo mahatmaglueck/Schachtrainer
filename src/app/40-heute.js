@@ -125,9 +125,41 @@ function tdWelcome(id,weak,first){
  }
  return stT(TD_HI[id]||TD_HI.gustav)
 }
+// Belegter Grund für die erste offene Aufgabe. Nur gespeicherte Daten, sonst leer (neutral).
+// „Gestern“ nur, wenn der gespeicherte lokale Tag genau gestern ist.
+function tdWhen(day){
+ if(!day)return null
+ if(day===hjToday())return{k:'today'}
+ if(day===hjToday(1))return{k:'yday'}
+ const [y,m,d]=day.split('-').map(Number);let txt=day
+ try{txt=new Date(y,m-1,d).toLocaleDateString(LANG==='zh'?'zh-CN':LANG||'de',{day:'numeric',month:'long'})}catch(e){}
+ return{k:'date',d:txt}
+}
+function tdReason(item){
+ try{
+  if(item.action==='study'&&item.set==='later'){const w=tdWhen(HJ.s.study?.intro);if(w)return T('reason.study.'+w.k,{d:w.d||''})}
+  if(item.action==='opening'&&item.lesson){
+   const o=item.lesson,e=lmGet()[o.name],segs=Object.entries(e?.learning||{}).filter(([k])=>k.startsWith(o.side+':')).map(([,v])=>v.last||0)
+   const last=Math.max(0,...segs),w=last?tdWhen(hjDayOf(last)):null
+   if(w)return T('reason.open.'+w.k,{line:trRaw(o.name),d:w.d||''})
+  }
+  if(item.action==='end'&&item.eg){
+   const r=egRes()[item.eg]
+   if(r?.help)return T('reason.end.help')
+   if(!r)return T('reason.end.new')
+  }
+  if(item.action==='resume'){
+   const R=spRaw(),c=R&&allOpp().find(x=>x.id===R.c),w=R?.ts?tdWhen(hjDayOf(R.ts)):null
+   if(c&&w)return T('reason.resume.'+w.k,{n:c.n,d:w.d||''})
+  }
+ }catch(e){stErr(e)}
+ return ''
+}
+function hjDayOf(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 // Die Momentaufnahme des Tagesplans ist maßgeblich, auch nach einem Sprachwechsel.
 function tdFocus(item){
  if(!item)return ''
+ const why=tdReason(item);if(why)return why
  if(item.action==='opening'&&item.lesson){
   const o=item.lesson
   if(o.count>1&&['see','guide','recall'].includes(o.stage))
@@ -142,7 +174,7 @@ function tdFocus(item){
 function tdCue(id,item){
  if(!item||item.done)return ''
  if(item.action==='opening'&&item.lesson&&['gustav','erna','theo','fridolin','irina'].includes(id))
-  return T('guide.'+id)
+  return[T('guide.'+id),tdReason(item)].filter(Boolean).join(' ')
  if(item.practice)return tdFocus(item)
  if(id==='theo'&&item.action==='tac'&&item.theme==='hangingPiece'&&!item.solved)return T('guide.hanging')
  return tdFocus(item)

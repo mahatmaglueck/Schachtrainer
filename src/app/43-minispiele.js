@@ -11,6 +11,7 @@ const MG_DICE=['p','n','b','r','q','k'];
 const MG={
  bauern:{ico:'pawn',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
   t:['Bauernkloppe','Pawn war'],
+  line:['Diesmal komme ich mit meinen Bauern durch!','This time my pawns are getting through!'],
   place:['Bauernhain','Bauernhain'],
   story:[['Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb. „Da bleibst du jetzt.“ Auf dem Brett stehen nur noch die Bauern.','Something rattles under the table at the Black Knight. Lotte fishes the last knight out of the bread basket. “You’re staying in there now.” Only the pawns are left on the board.'],
    ['„Na, {n}? Wer ist zuerst drüben?“ Lotte tippt auf die letzte Reihe. „Ich zähle schon mal meine Schritte.“','“Well, {n}? Who gets across first?” Lotte taps the last rank. “I’m already counting my steps.”']],
@@ -24,6 +25,7 @@ const MG={
   learn:['Bauern führen, Durchbrüche, Umwandlung','Pawn play, breakthroughs, promotion']},
  wuerfel:{ico:'sparkle',ch:'bruecke',opp:'ben',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:30,
   t:['Würfelschach','Dice chess'],
+  line:['Würfel her! Ein Ritter nimmt jeden Wurf mit Würde.','Hand me the die! A knight takes every roll with dignity.'],
   place:['Gambit-Brücke','Gambit Bridge'],
   story:[['Ein Holzwürfel hüpft über die Planken. Ben fängt ihn mit dem Helm auf. „Gerettet! Ein Ritter lässt doch keinen Würfel in die Schlucht fallen.“','A wooden die bounces across the planks. Ben catches it with his helmet. “Saved! A knight never lets a die fall into the gorge.”'],
    ['Er hebt den Helm. „Eine Drei! Mein Läufer ist dran. Und ausgerechnet dem steht ein Bauer im Weg.“','He lifts the helmet. “A three! My bishop’s turn. And of all things, a pawn is in its way.”']],
@@ -36,6 +38,7 @@ const MG={
   learn:['Wie jede Figur zieht, Chancen nutzen','How each piece moves, seizing chances']},
  huegel:{ico:'crown',ch:'festung',opp:'mira',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:25,
   t:['King of the Hill','King of the Hill'],
+  line:['Die Mitte gehört dem, der warten kann.','The centre belongs to whoever can wait.'],
   place:['Die geduldige Festung','The patient fortress'],
   story:[['Im Nebel siehst du vier helle Steine im Burghof. Mira wischt mit dem Ärmel den Tau von einem davon. „Hier hat die Sonne zuerst geschienen.“','In the fog you see four pale stones in the castle yard. Mira wipes the dew off one of them with her sleeve. “This is where the sun shone first.”'],
    ['Sie nimmt ihren König in die Hand. „Meiner mag die Wärme auch.“','She picks up her king. “Mine likes the warmth too.”']],
@@ -48,6 +51,7 @@ const MG={
   learn:['Zentrum, Königsaktivität, Felder kontrollieren','The centre, king activity, controlling squares']},
  vorteil:{ico:'target',ch:'weg',opp:'vera',fen:'rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',fast:40,
   t:['Vorteil verwerten','Convert the advantage'],
+  line:['Ein kleiner Vorteil reicht. Man muss ihn nur behalten.','A small advantage is enough. You just have to keep it.'],
   place:['Der lange Weg','The long road'],
   story:[['Unter einer Pappel schüttelt Vera ein Blatt aus ihrer Tasche. Ein kleiner Holzspringer fällt mit ins Gras. „Da bist du ja. Du bist den ganzen Weg mitgefahren.“','Under a poplar Vera shakes a leaf out of her bag. A small wooden knight falls into the grass with it. “There you are. You’ve come along the whole way.”'],
    ['Sie stellt ihn auf deine Seite. „Jetzt würde ich gern sehen, was er auf eigenen Beinen kann.“','She puts it on your side. “Now I’d like to see what it can do on its own legs.”']],
@@ -60,6 +64,7 @@ const MG={
   learn:['Mehr Material sicher zum Sieg führen','Turn extra material into a win']},
  ueberleben:{ico:'shield',ch:'hoehle',opp:'schatten',fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1',fast:15,
   t:['Überleben','Survive'],
+  line:['Dein Schatten sagt nichts. Er stellt nur die Figuren auf.','Your shadow says nothing. It just sets up the pieces.'],
   place:['Höhle am Fuß der Nebelberge','Cave at the foot of the Mist Mountains'],
   story:[['In der Höhle tropft Wasser in eine Schale. Neben dem Brett liegt ein Springer. Du greifst nach ihm. Dein Schatten greift auch danach. Nur auf seiner Seite steht der Springer schon.','In the cave, water drips into a bowl. A knight lies next to the board. You reach for it. Your shadow reaches for it too. Only on its side is the knight already standing.'],
    ['Du zählst die Tropfen. Beim fünfzehnten klingt die Schale plötzlich wie eine kleine Glocke.','You count the drops. At the fifteenth, the bowl suddenly rings like a little bell.']],
@@ -155,6 +160,8 @@ function mgStart(id,oppId){
  extEnter('mini');flip=false;prevKey=null;
  Object.assign(MGS,{id,g:new Chess(d.fen),opp,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
  MGS.lvl=mgLvl(mgChar());mgSay('start');
+ // Figurenzeile aus der Story-Bibel, nur beim Standardgegner der Geschichte.
+ if(d.line&&opp===d.opp)MGS.say=mgT(d.line);
  mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.']))+(d.tip?' '+stT(['Tipp:','Tip:'])+' '+mgT(d.tip):''));
  mgOpponent();draw()}
 function mgQuit(){

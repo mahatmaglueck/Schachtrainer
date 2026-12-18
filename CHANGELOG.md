@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.64.0 – 2026-12-18
+- Trainieren ist übersichtlicher: Der Sprung zum freien Training steht direkt unter dem Startknopf, Wiederholungen kommen zuerst, das freie Training ist nach Grundlagen, Anwendung und Vorbereitung sortiert, der Kalender steht am Ende. Lernprobe und eigene Fehler haben verschiedene Symbole.
+- Dein Mentor nennt einen echten Grund für die erste Aufgabe, etwa „Gestern hast du Italienisch geübt“. Ohne gespeicherte Daten bleibt er neutral.
+- Lernprobe am großen Bildschirm: Mentor, Frage, Hilfe und Aktion stehen gemeinsam rechts neben dem Brett.
+- Spielen zeigt deine Bilanz gegen den gewählten Gegner oder einen Vergleich mit deiner Wertung, aber keine Behauptungen ohne Daten.
+- Karte: Richtungstasten kompakt in Tastaturreihenfolge, Zoom, Standort und Vollbild als eigene Gruppe.
+- Jedes Minispiel hat eine kurze Zeile seiner Figur, zum Beispiel Lotte: „Diesmal komme ich mit meinen Bauern durch!“
+
 ## 1.63.0 – 2026-12-18
 - Denken lernen: Zu jeder Übung stellt dein Trainer eine passende Leitfrage – Abwehr zuerst. Nach fünf selbstständigen Lösungen tritt sie zurück und lässt sich mit „Denkfrage zeigen“ wieder holen.
 - Jeder Mentor hat seinen Schwerpunkt: Gustav fragt nach Veränderungen, Erna nach Sicherheit, Theo nach Kandidaten, Fridolin nach der Gegenantwort und Irina nach der Bewertung. Die Lösung bleibt gleich.

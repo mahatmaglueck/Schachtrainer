@@ -32,6 +32,8 @@ function nbTile(e){
   const d=MG[e.id],ch=HCH[mgChIdx(e.id)],opp=CHARS.find(c=>c.id===d.opp)
   img=hjImg('p-'+(d.opp==='schatten'?'held':d.opp),icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'sm')
   title=esc(mgT(d.t));status=esc((opp?opp.n:d.opp)+' · '+mgT(d.place));attr=`data-mg="${e.id}"`;stars=nbStars(mgStars(e.id))
+  // Der Schatten schweigt: seine Zeile ist Erzählung, kein Zitat.
+  if(d.line)stars=(d.opp==='schatten'?`<span class="nbLine">${esc(mgT(d.line))}</span>`:`<q class="nbLine">${esc(mgT(d.line))}</q>`)+stars
  }else if(e.kind==='rival'){
   const s=e.s,c=CHARS.find(x=>x.id===s.task.bot)||{n:s.task.bot},ch=HCH.find(x=>x.id===s.ch)
   img=hjImg('p-'+(s.task.bot==='schatten'?'held':s.task.bot),icon('swords'),ch?ch.g:[ART.sky62,ART.sky29],'sm')
@@ -72,6 +74,7 @@ function nbIntro(el,id){
  el.innerHTML=`<article class="nbIntro" id="mgIntro"><button type="button" class="btn hjback" id="hjback">${esc(HJT('back'))}</button>
  <p class="hjact nbkind">${icon('puzzle')}<span>${esc(stT(['Minispiel','Mini game']))}</span> · <span>${esc(mgT(d.place))}</span></p>
  <h2 class="hjtitle" tabindex="-1">${esc(mgT(d.t))}</h2>${hjImg(ch?ch.steps[0].k:null,icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'big')}
+ ${d.line?`<p class="hjp nbLineD">${d.opp==='schatten'?esc(mgT(d.line)):`<q>${esc(mgT(d.line))}</q>`}</p>`:''}
  ${d.story.map(p=>`<p class="hjp">${hjNm(esc(mgT(p)))}</p>`).join('')}
  <p class="hjp nbTask"><b>${esc(stT(['Deine Aufgabe','Your task']))}</b><span>${hjNm(esc(mgT(d.task)))}</span></p>
  <div class="nbGo"><button type="button" class="btn" id="mgGo">${esc(stT(['Ans Brett','To the board']))}</button></div></article>`

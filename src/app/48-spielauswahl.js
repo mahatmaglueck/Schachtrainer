@@ -16,6 +16,16 @@ function spCand(){if(chosen())return curChar();const L=allOpp();return L.find(c=
 function spAv(c,big){return`<span class="oav${big?' big':''}"${hjAv(c.id)}>${esc(c.e)}</span>`}
 function spRvBonus(id){try{const r=rvState()[id];return 200*((r?r.lv:0)+1)}catch(e){return 200}}
 
+/* Belegte Einordnung des Gegners: eigene Bilanz, sonst Vergleich mit der eigenen Wertung, sonst nichts. */
+function spRec(c){
+ if(!c)return''
+ const r=(SP.rec||{})[c.bot?c.n+'-Bot':c.n],n=r?r.w+r.d+r.l:0
+ let t=''
+ if(n)t=T('sp.rec',{n:c.n,w:r.w,d:r.d,l:r.l})
+ else{let me=null;try{me=hjRating()}catch(e){stErr(e)}
+  if(me&&c.elo){const d=c.elo-me,o={n:c.n,r:Number(me).toLocaleString(LANG||'de')};t=T(d>150?'sp.cmp.up':d<-150?'sp.cmp.down':'sp.cmp.even',o)}}
+ return t?`<p class="hint sprec" id="sprec">${esc(t)}</p>`:''
+}
 /* Erste Karte: laufende Partie fortsetzen oder Schnellstart gegen den benannten Gegner */
 function spInvitation(c){
  if(!c||c.bot||c.custom||!FX_ID.includes(c.id)||CUST[c.id]?.say?.start?.length)return ''
@@ -33,7 +43,7 @@ function spCard(){
  const col=ls.get('ot-ngcol','w'),pl=spPlace(c);
  return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div>`+
   `<div class="ocur">${spAv(c,1)}<div class="sptx"><b class="spn">${esc(c.n)}</b><small>${esc([spElo(c),pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>`+
-  spInvitation(c)+
+  spInvitation(c)+spRec(c)+
   `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
 function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
@@ -50,7 +60,7 @@ function spRow(c,cur){
  return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span>${on?icon('check','spok'):''}</button>`}
 function spSetupHTML(){const d=SPV.d,c=spOpp(d.c),L=spLists(),list=L[SPV.grp];
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
-  (d.rv?'':spInvitation(c))+
+  (d.rv?'':spInvitation(c))+spRec(c)+
   (d.rv?`<p class="hint sprv">${icon('swords')} ${esc(spS('Rivalenbonus: +{e} Elo, gilt ab dem Start','Rival bonus: +{e} Elo, applies once you start',{e:spRvBonus(c.id)}))}</p>`:'')+
   `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+

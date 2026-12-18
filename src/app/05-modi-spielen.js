@@ -95,5 +95,7 @@ async function makeBot(site,name){
 async function loadOppResults(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/games?source=trainer&limit=100');const m={};
-  j.games.forEach(g=>{const nm=(g.my_color=='w'?g.black:g.white)||'';const k=nm.split(' (≈')[0];(m[k]=m[k]||[]).push(g.summary)});SP.res=m;SP.recent=[...new Set(j.games.map(g=>((g.my_color=='w'?g.black:g.white)||'').split(' (≈')[0]).filter(Boolean))];if(view=='spiel')renderChars()}catch(e){stErr(e)}
+  const rec={};j.games.forEach(g=>{const nm=(g.my_color=='w'?g.black:g.white)||'';const k=nm.split(' (≈')[0];(m[k]=m[k]||[]).push(g.summary);
+   // Bilanz nur aus gespeicherten Ergebnissen. Unklare Ergebnisse zählen nicht.
+   const r=g.result,me=g.my_color,x=rec[k]||(rec[k]={w:0,d:0,l:0});if(r==='1/2-1/2')x.d++;else if(r==='1-0'||r==='0-1')x[(r==='1-0')===(me==='w')?'w':'l']++});SP.res=m;SP.rec=rec;SP.recent=[...new Set(j.games.map(g=>((g.my_color=='w'?g.black:g.white)||'').split(' (≈')[0]).filter(Boolean))];if(view=='spiel')renderChars()}catch(e){stErr(e)}
 }

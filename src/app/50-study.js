@@ -104,6 +104,9 @@ function studyPlan(){
 }
 function studyCard(){
  const s=STUDY,choice=['take','hold'].includes(s.goal),extra=s.phase==='extra',plan=s.plan
+ // Ab zwei Spalten stehen Mentor, Frage, Hilfe, Aktion und Rückmeldung rechts als eine Gruppe.
+ let co=$('studyco');if(!co){co=document.createElement('div');co.id='studyco';co.className='studyCo';$('olabel').parentElement.insertBefore(co,$('olabel').parentElement.firstChild)}
+ {const c=coach();co.innerHTML=`<span class="studyAv" aria-hidden="true"></span><b>${esc(c.n)}</b>`;hjAvEl(co.firstChild,c.id)}
  $('otitle').textContent=exDef(s.kind)?T('learn.test'):s.entry?T('learn.'+s.kind):s.kind==='hoe1'?T('learn.examples'):T('learn.title')
  $('oprogtx').textContent=(extra?T('learn.extra')+' · ':'')+(s.i+1)+' / '+s.ids.length
  $('otrack').replaceChildren();$('onum').textContent=''
@@ -288,7 +291,10 @@ function studyExtras(extras){
  for(const kind of ['retry','game']){
   const entry=HJ.s.study?.[kind]
   if(!entry)continue
-  extras.push({ic:'tac',t:T('learn.'+kind),s:[entry.day,T('learn.unrated')].filter(Boolean).join(' · '),
+  extras.push({ic:'rep',t:T('learn.'+kind),s:[entry.day,T('learn.unrated')].filter(Boolean).join(' · '),
    go:()=>studyStart(kind,entry)})
  }
 }
+
+// Die Mentorzeile gehört nur zur Lernprobe.
+{const e0=extEnter;extEnter=function(m){const r=e0.apply(this,arguments);if(m!=='study')$('studyco')?.remove();return r}}
