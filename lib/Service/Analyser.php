@@ -79,7 +79,17 @@ class Analyser {
 				}
 			}
 		}
-				if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
+		// 1.70.0: Gelegenheiten je Fehlerart [Anzahl, genutzt] aus der Analyse im Browser.
+		if (isset($s['occ']) && is_array($s['occ'])) {
+			foreach (['hang', 'mate', 'mated'] as $k) {
+				$v = $s['occ'][$k] ?? null;
+				if (is_array($v) && count($v) === 2 && is_numeric($v[0] ?? null) && is_numeric($v[1] ?? null)) {
+					$n = max(0, min(1000, (int)$v[0]));
+					$o['occ'][$k] = [$n, max(0, min($n, (int)$v[1]))];
+				}
+			}
+		}
+		if (in_array($s['src'] ?? '', ['lichess', 'quick', 'app', 'server'], true)) {
 			$o['src'] = $s['src'];
 		}
 		return isset($o['blun']) ? $o : null;

@@ -261,6 +261,11 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjJournal .hjch.cur .hjimg{width:28%;height:auto;align-self:stretch}
 #hjJournal .hjcht,.jrExtra .hjcht{gap:var(--sp-1);overflow-wrap:anywhere}
 .jrTip{font-size:var(--fs-s);line-height:1.5}
+/* 1.70.0: Kapitelabschluss – geübt und selbst gelöst getrennt, knapp in der vorhandenen Kapitelansicht. */
+.jrSkills{display:grid;gap:var(--sp-1);margin-top:var(--sp-1)}
+.jrSkills small{font-size:var(--fs-s);line-height:1.4}
+.jrSkills b{font-weight:var(--fw-b)}
+#today .tdhero .tdnext{margin:var(--sp-3) 0 0;font-size:var(--fs-s);color:inherit}
 .jrStart{align-self:flex-start;border-radius:var(--r-m);background:var(--action);color:var(--action-ink);padding:var(--sp-3);margin-top:var(--sp-2);font-size:var(--fs-s)}
 .jrFinal,.jrBook{border:1px solid var(--line);background:var(--card);border-radius:var(--r-xl);padding:var(--sp-4);margin-bottom:var(--sp-3)}
 .jrBook{background:linear-gradient(135deg,var(--acc-soft),transparent 40%),var(--card)}
@@ -372,14 +377,13 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trainingScroll [data-day]:hover{outline:1px solid var(--ink)}
 .trPlan{display:grid;grid-template-columns: minmax(0,39%) minmax(0,1fr);overflow:hidden}
 #today .trPlan{padding:0}
-.trScene{background:linear-gradient(0deg,var(--art-grey12) 1%,var(--art-grey12a237) 29%,transparent 72%),var(--td-scene) center 30% / cover;color:var(--art-amber91b);display:flex;flex-direction:column;justify-content:end;min-height:310px;padding:calc(var(--sp-6) * 4) var(--sp-5) var(--sp-5)}
-.trScene b{color:var(--art-amber71b);letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-xs);font-weight:var(--fw-b)}
-.trScene p{margin:var(--sp-2) 0 0;font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);overflow-wrap:anywhere}
+.trGoal{background:var(--surf);color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-3);padding:var(--sp-5);min-width:0}
+.trGoal b{color:var(--acc);letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-xs);font-weight:var(--fw-b)}
+.trGoal p{margin:var(--sp-2) 0 0;font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);overflow-wrap:anywhere}
 .trMentor{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-wrap:anywhere}
-/* Name, Rolle und Frage liegen gemeinsam auf einem verlässlichen dunklen Verlauf; die Rolle erbt die helle Szenenschrift. */
-.trScene{isolation:isolate}.trScene .trMentor{position:relative}
-.trScene .trMentor::before{content:'';position:absolute;z-index:-1;left:calc(var(--sp-5) * -1);right:calc(var(--sp-5) * -1);top:calc(var(--sp-6) * -1.5);bottom:calc(var(--sp-5) * -1);background:linear-gradient(0deg,var(--art-grey12) 0,var(--art-grey12) calc(100% - var(--sp-6) * 1.5),transparent 100%);pointer-events:none}
-.trScene .trRole{color:var(--art-amber91b)}
+/* 1.70.0: Trainieren zeigt Lernziel, erste Aktion und Dauer ohne zweite Bildfläche und ohne zweite Begrüßung. */
+.trGoal .trFirst{margin:0;font-family:var(--font-ui);font-size:var(--fs-s);line-height:1.4;color:var(--mute)}
+.trGoal .trFirst b{color:var(--ink);letter-spacing:0;text-transform:none;font-size:var(--fs-s)}
 .trPortrait{flex:0 0 var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--art-amber71b);background-size:cover;background-position:center}
 .trNextLabel{display:block;color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-b);margin-bottom:var(--sp-1)}
 #today .trSteps .tdrow[aria-current=step] .tdic{box-shadow:inset 0 0 0 1px var(--acc)}
@@ -418,8 +422,8 @@ details[open]>summary.trDone::after{transform:rotate(180deg)}
 }
 @media(max-width:760px){
  .trPlan{grid-template-columns:minmax(0,1fr)}
- .trScene{min-height:184px;padding:calc(var(--sp-6) * 3) var(--sp-4) var(--sp-4)}
- .trScene p{font-size:var(--fs-m)}
+ .trGoal{padding:var(--sp-4)}
+ .trGoal p{font-size:var(--fs-m)}
  .trHead small{display:none}
  #today .trainingTasks h3,#trainingFree h3,#today .tdextras h3{font-size:var(--fs-xl)}
  #trainingLabel:not(:empty){flex-basis:100%;order:3}

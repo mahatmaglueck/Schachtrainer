@@ -51,7 +51,38 @@ function hjChapterTile(c,a){
  <span class="hjcht"><small>${head}</small><b>${esc(HL(c,'t'))}</b>
  ${current?`<span class="jrTip"><strong>${esc(hjMentor(a.m).n)}</strong> · ${hjNm(esc(HL(a.task,'say')))}</span>
  <small>${esc(hjTaskLabel(c))}</small><strong class="jrStart">${esc(T('journey.resume'))}</strong>`:
- `<small>${esc(state)} ${stars?hjStars(stars,Math.max(3,stars)):''}</small>`}</span></button>`
+ `<small>${esc(state)} ${stars?hjStars(stars,Math.max(3,stars)):''}</small>${hjChapterSkills(c)}`}</span></button>`
+}
+/* 1.70.0: Nach dem Kapitelabschluss knapp, was geübt und was selbst gelöst wurde.
+   Ein freigeschaltetes oder übersprungenes Kapitel belegt nichts; ältere Spielstände ohne Einzelnachweis werden so benannt. */
+function hjStepSkill(s){
+ const t=s.task
+ if(t.type==='count'&&t.eg){const e=ENDG.find(x=>x.id===t.eg);return e?trRaw(e.t):null}
+ if(t.type==='count'&&t.th?.length)return t.th.map(k=>tvTheme(k)).join(' · ')
+ if(t.type==='count'&&t.m==='own')return T('own.title')
+ if(t.type==='count'&&t.m==='line'){const r=t.rep!=null&&REP[t.rep];return r?trRaw(r.line.name):T('journey.skill.line')}
+ if(t.type==='duel'&&(t.need==='win'||t.need==='face'&&HJ.s.res?.[s.k]==='win')){const c=CHARS.find(x=>x.id===t.bot);return c?T('journey.skill.duel',{n:c.n}):null}
+ return null
+}
+// true: ohne Hilfe, false: mit Hilfe, null: kein Einzelnachweis (älterer Spielstand)
+function hjStepSolo(s){
+ const p=HJ.s.proofs?.[s.k]
+ if(hjEvidence(s)&&Array.isArray(p)&&p.length&&p.every(h=>typeof h.help==='boolean'))return!p.some(h=>h.help)
+ const h=HJ.s.stepHelp?.[s.k]
+ return typeof h==='boolean'?!h:null
+}
+function hjChapterSkills(c){
+ if(!hjChDone(c))return''
+ const solo=[],help=[];let legacy=0
+ for(const s of c.steps){
+  if(HJ.s.skip?.[s.k]||!HJ.s.done[s.k])continue
+  const name=hjStepSkill(s);if(!name)continue
+  const r=hjStepSolo(s)
+  if(r===true)solo.push(name);else if(r===false)help.push(name);else legacy++
+ }
+ const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> ${esc(l.join(', '))}</small>`:''
+ const out=line('solo',solo)+line('practised',help)+(legacy?`<small data-skill="legacy">${esc(T('journey.legacy'))}</small>`:'')
+ return out?`<span class="jrSkills">${out}</span>`:''
 }
 function hjTaskLabel(c){
  return T('journey.tasks',{n:c.steps.filter(s=>HJ.s.done[s.k]).length,total:c.steps.length})

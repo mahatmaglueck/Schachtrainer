@@ -138,6 +138,23 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - „Aus deinen Partien“ nutzt dieselbe Stichprobe wie der Tagesplan (`ST_LEARNING.gameSample`, `tacticFocus`). Unter drei Partien nur `dev.minimum`. Aussage nur mit `motif` aus `tacticFocus`, n betroffene von m berücksichtigten Partien.
 - Planverweis nur, wenn der heutige Plan (`ot-today`, nur gelesen) eine offene Taktikaufgabe mit gleichem Thema, Motiv, Zahlen und Stichprobe (`ids`, `from`, `to`) hat. Widersprüchliche Zahlen blenden die Beobachtung aus. Der Profilbesuch erzeugt oder ändert den Plan nie.
 
+### Profil nach Fähigkeiten und Partiefehler ab 1.70.0
+
+- „Deine Entwicklung“ gliedert sich in fester Reihenfolge: belegte Fähigkeiten (`studyProfile`), aktueller Übungsbedarf (`devHTML`), passende nächste Übung (`chainHTML`), Verlauf (Woche und Kurven). Auszeichnungen folgen darunter. Jede Aussage nennt Nachweis, Stichprobe und Zeitraum (`prof.proof`, `prof.practised`, `dev.*`, `chain.source`).
+- Unter drei analysierten Partien erklärt `dev.missing`, wie viele noch fehlen. Mit ausreichenden Daten ohne Muster nennt `dev.clear` den Zeitraum. Profilwert und Verlauf werden nur aus derselben Quelle und demselben Stichtag verglichen (Elo im Profilkopf = letzter Wert in `HJ.s.eloH`).
+- Partiefehler-Kette (`HJ.s.chain`): eine eigene, legal rekonstruierte Fehlentscheidung (`chainCheck`: Stellung, gegnerischer Zug, eigene Farbe am Zug, Original- und Analysezug verschieden und legal) aus der Stichprobe des Tagesplans (`chainPick` über `gameSample`/`tacticFocus`). Schritte: Originalstellung, neue Vergleichsstellung derselben Fehlerart (`OPEN` `o-save`/`o-mate`/`o-defend` in eigener Farbe), Wiederholung frühestens zwei Kalendertage später, nach Hilfe am nächsten Tag erneut, Anwendung in einer weiteren Partie.
+- Doppelte Importe zählen nicht: gleiche Stellung, gleicher Gegnerzug und gleicher eigener Zug ergeben dieselbe Kette (`chainSig`); die Quellpartie und Partien mit demselben Zeitpunkt sind keine weitere Partie. Höchstens eine offene Kette.
+- Anwendung nur aus Partien nach dem Lösen der Originalstellung, mit Farbe und Analyse. `summary.occ` zählt je Fehlerart Gelegenheiten und genutzte Gelegenheiten in sicher bewerteten eigenen Zügen (Regelprüfung ohne Engine-Tiefe, `chainOcc`). „Keine Gelegenheit“ (`chain.app.none`) steht getrennt von genutzt und verpasst. Partien ohne passende Analyse werden nur gezählt (`chain.app.raw`), nie bewertet.
+- Die Kette läuft als offene Aufgabe am Hauptbrett ohne Motiv vor dem ersten Zug. Nur der Analysezug gilt sicher als gut, der eigene Partiezug als Fehler; andere Züge nur bei Matt oder zugelassenem Matt bewertet, sonst ohne Wertung. Rückweg ins Profil. Ein Abbruch speichert nichts. Keine Einträge in `HJ.s.study.mixed`.
+
+### Kapitelabschluss ab 1.70.0
+
+- Abgeschlossene Kapitel nennen in der vorhandenen Kapitelkachel knapp „Selbst gelöst“ und „Geübt mit Hilfe“ (`hjChapterSkills`), getrennt nach Einzelnachweis: Nachweise mit `help` (`HJ.s.proofs`), sonst `HJ.s.stepHelp` (Partie ohne Trainerhilfe, Eröffnungslinie ohne Fehler). Ältere Spielstände ohne Einzelnachweis werden als solche benannt, freigeschaltete oder übersprungene Schritte belegen nichts. Keine Medaillenleiste, keine zweite Liste der Nebenabenteuer.
+
+### Heute und Trainieren ab 1.70.0
+
+- Heute begrüßt und erklärt den Grund (Mentor), nennt die nächste Aufgabe (`#tdnext`) und die Restzeit. Trainieren zeigt ohne zweite Begrüßung und ohne zweite Bildfläche das Lernziel (`.trGoal`, kleines Mentorporträt), die erste Aktion mit Restzeit (`#trainingFirst`), den Start und die Aufgaben. Beide Ansichten nennen dieselbe nächste Aufgabe und dieselbe Restzeit. Sprunglink, Reisevorschau und Kopfzeile bleiben. Bei 390 × 844 sind Start, erste Aktion und Sprunglink ohne Scrollen sichtbar.
+
 ### Prolog und Rundgang
 
 - Der Rundgangshinweis wählt die Seite mit Platz (über der unteren Navigation, auf dem Desktop unter der oberen), wird auf den sichtbaren Viewport begrenzt und bei Größenänderung neu gesetzt. Bei Platzmangel scrollt nur der Text, „Weiter“ und „Überspringen“ bleiben sichtbar.

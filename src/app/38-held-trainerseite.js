@@ -54,11 +54,19 @@ function tvDevelopment(){
    <span class="tvmsv">${chart.outerHTML}</span>
    <small>${card.dataset.meta?`<b>${esc(card.dataset.meta)}</b> `:''}${esc(card.dataset.range||dates.join(' – '))}</small></button>`
  }).join('')
- block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2>
-  <span>${esc(T('profile.activeWeek',{n:count}))}</span></div>
-  <div class="tvWeek">${week}</div>
-  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}${(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()}`
- block.insertAdjacentHTML('beforeend',studyProfile())
+ // 1.70.0: Reihenfolge belegte Fähigkeiten, Übungsbedarf, nächste Übung, Verlauf. Nur Lesen, kein Tagesplan.
+ const part=(k,body)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T('prof.part.'+k))}</h3>${body}</section>`
+ const skills=studyProfile()||`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p>`
+ const obs=(()=>{try{return devObs()}catch(e){stErr(e);return{state:'loading'}}})()
+ const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
+  (obs.state==='few'?`<p class="tvPartNote tvNeedWhy">${esc(T('dev.missing',{n:3-obs.n}))}</p>`:obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>`:'')
+ const next=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
+ block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
+  ${part('skills',skills)}${part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`)}${part('next',next)}
+  ${part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
+  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}`
+ {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
+ if(TV.data&&CHAIN.data!==TV.data){CHAIN.data=TV.data;chainSync().then(ch=>{if(ch&&view==='coach')tvDevelopment()}).catch(stErr)}
  const replay=$('studyGameReplay')
  if(replay)replay.onclick=()=>studyStart('game',HJ.s.study.game)
  {const b=$('devPlan');if(b)b.onclick=tdGoPlan}

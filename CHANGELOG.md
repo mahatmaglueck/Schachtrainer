@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.70.0 – 2026-12-18
+- Vom Partiefehler zur nächsten Anwendung: Eine eigene Fehlentscheidung aus einer analysierten Partie wird mit der Originalstellung, einer neuen Vergleichsstellung, einer späteren Wiederholung und einer Gelegenheit in einer weiteren Partie verbunden. Doppelte Importe zählen nicht, Partien ohne Analyse werden nicht bewertet, und „keine Gelegenheit“ ist weder Erfolg noch Fehler.
+- Das Profil ist nach Fähigkeiten gegliedert: belegte Fähigkeiten, aktueller Übungsbedarf, passende nächste Übung, Verlauf. Jede Aussage nennt Nachweis, Stichprobe und Zeitraum. Unter drei analysierten Partien steht, wie viele noch fehlen.
+- Abgeschlossene Kapitel der Reise zeigen knapp, was du selbst gelöst und was du mit Hilfe geübt hast. Ältere Spielstände werden ohne Einzelnachweis benannt.
+- Trainieren zeigt Lernziel, erste Aktion und Dauer ohne zweite Begrüßung und ohne zweites Szenenbild. Heute nennt dieselbe nächste Aufgabe und dieselbe Restzeit.
+
 ## 1.69.0 – 2026-12-18
 - Neu im freien Training: „Gemischte Aufgaben“. Du bist am Zug und entscheidest selbst – ohne dass Titel oder Markierung das Thema verraten. Matt setzen und verhindern, Figur retten, Material gewinnen, Abtausch, Entwicklung und Königssicherheit, mit Weiß und Schwarz.
 - Gleichwertige gute Züge zählen alle. Wo sich ein Zug nicht sicher bewerten lässt, gibt es eine Erklärung statt eines Fehlers. Nach dem Zug kannst du dir die Antwort des Gegners auf dem Brett zeigen lassen.

@@ -78,11 +78,14 @@ function openAnswer(u){
  const s=STUDY,o=OPEN[s.id]
  if(s.done||s.follow)return
  sel=null
- const j=openJudge(s.g,o,u)
+ const j=o.chain?chainJudge(s.g,o,u):openJudge(s.g,o,u)
  if(!j)return
- const log=HJ.s.study||={},r=(log.mixed||={})[s.id]||={}
- // Erste eigene Entscheidung, unabhängig von späteren Versuchen.
- if(!r.first){r.first=j.r;r.day=hjToday();r.help=!!s.help;hjSave()}
+ // Erste eigene Entscheidung, unabhängig von späteren Versuchen. Partieketten speichern getrennt (HJ.s.chain).
+ if(s.kind==='chain')s.chainFirst||=j.r
+ else{
+  const log=HJ.s.study||={},r=(log.mixed||={})[s.id]||={}
+  if(!r.first){r.first=j.r;r.day=hjToday();r.help=!!s.help;hjSave()}
+ }
  s.tried=true
  if(j.r==='good'){mvUci(s.g,u);s.actual=u;s.why=j.why;s.err=j.reply?[j.reply]:null;studyFinish();return}
  if(j.r==='bad'){s.wrong=true;s.misses++;s.note=T('open.bad.'+j.why,{m:j.reply?studyMove(j.reply):''});s.err=j.reply&&j.why!=='miss'?[u,j.reply]:null}
@@ -112,7 +115,7 @@ function openCard(s){
  if(s.done){
   ot.textContent=T('open.good.'+s.why,{m:studyMove(s.actual)})
   if(s.err)btn(T('open.reply'),studyFollow)
-  extRow('',last?T('train.back'):T('train.next'),'b');$('prepa').classList.add('hide')
+  extRow('',last?T(s.kind==='chain'?'chain.back':'train.back'):T('train.next'),'b');$('prepa').classList.add('hide')
  }else{
   ot.textContent=s.note||''
   if(s.note&&s.err)btn(T('err.follow'),studyFollow)

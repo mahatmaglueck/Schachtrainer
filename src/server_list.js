@@ -136,6 +136,10 @@ function srvMotifs(s){
  })
  if(assessed)Object.assign(s,{src:'app',mot})
  if(ex.length)s.ex=ex
+ // 1.70.0: Gelegenheiten je Fehlerart in sicher bewerteten eigenen Zügen (für die Anwendung in späteren Partien).
+ const checked=[]
+ GV.uci.forEach((u,i)=>{if(!myMove(i)||!GV.fens[i])return;const a=GV.an[i],b=GV.an[i+1];if([a,b].every(e=>e&&(e.src==='Regel'||e.depth>=10)))checked.push([GV.fens[i],u])})
+ if(assessed&&checked.length)try{s.occ=chainCount(checked)}catch(e){stErr(e)}
 }
 function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun||0,mist:c.mist||0,inacc:c.inacc||0};
  {const L=puzzleList(),r=P.res||{};s.pz=L.length;s.ok=L.filter(k=>r[k]=='ok').length;s.retry=L.filter(k=>r[k]=='retry').length;s.fail=L.filter(k=>r[k]=='fail').length}
