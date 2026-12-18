@@ -89,6 +89,31 @@ function spRow(c,cur){
  if(hjLocked(c.id))return`<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt','Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/,''))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',on=c.id==cur;
  return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span>${on?icon('check','spok'):''}</button>`}
+function spCanBuild(){return stgCur()>=STG_EL['#free-gegner']}
+function spBuildRows(){
+ const locked=!spCanBuild()
+ return [['import','link'],['create','plus']].map(([key,symbol])=>
+  `<button type="button" class="trow sprow" data-spbuild="${key}" aria-haspopup="dialog"${locked?' disabled':''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.'+key))}</b><small>${locked?icon('lock')+' '+esc(T('sp.buildLocked')):esc(key==='import'?'Lichess · Chess.com':T('sp.createHint'))}</small></span></button>`).join('')
+}
+function spBuildOpen(button){
+ if(!spCanBuild()||SPV.grp!=='spezial'||!SPV.d)return
+ const action=button.dataset.spbuild
+ const back=()=>{if(!button.isConnected)$('spsetup').querySelector('[data-spbuild="'+action+'"]')?.focus()}
+ if(action==='create'){
+  openEditor(null)
+  hjBindDialog($('ced'),button,()=>{SP.edit=null;back()},$('cedx'))
+  $('cedn').focus()
+  return
+ }
+ // Dasselbe Formular wie in der Vorbereitung, einschließlich Baufortschritt.
+ const form=$('botmake').parentElement,home=form.parentElement
+ const dialog=hjModal('spImport',esc(T('sp.import')),'',()=>{home.prepend(form);back()})
+ dialog.querySelector('.ced-b').appendChild(form)
+ $('botmake').classList.toggle('hide',!window.__SERVER)
+ $('botmakeoff').classList.toggle('hide',!!window.__SERVER)
+ renderBuild()
+ if(window.__SERVER)$('bname').focus()
+}
 function spSetupHTML(){const d=SPV.d,c=spOpp(d.c),L=spLists(),list=L[SPV.grp];
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
   (d.rv?'':spInvitation(c))+spRec(c)+
@@ -97,7 +122,7 @@ function spSetupHTML(){const d=SPV.d,c=spOpp(d.c),L=spLists(),list=L[SPV.grp];
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
   `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button></div>`
   :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3></div>`;
- const rows=list.length?`<div class="tbox">${list.map(x=>spRow(x,d.c)).join('')}</div>`:`<p class="hint">${esc(spS('Eigene Gegner und Nachbauten echter Spieler erstellst du unter Trainieren → Gegner-Vorbereitung.','Create your own opponents and rebuilds of real players under Train → Opponent prep.'))}</p>`;
+ const rows=`<div class="tbox">${SPV.grp==='spezial'?spBuildRows():''}${list.map(x=>spRow(x,d.c)).join('')}</div>`;
  return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial'].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}</div></div>`}
 function spSetup(id,o){const c=spOpp(id)||spCand();SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc,rv:!!(o&&o.rv)};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';SPV.focus=1;spRender();window.scrollTo(0,0)}
 function spSetupClose(){SPV.d=null;SPV.focus=0;spRender();try{$('sph').focus()}catch(e){stErr(e)}}
@@ -114,6 +139,7 @@ function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()
 function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').querySelector(a);if(x)x.focus()};
  st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});
  st.querySelectorAll('[data-sptc]').forEach(b=>b.onclick=()=>{d.tc=b.dataset.sptc;keep(`[data-sptc="${d.tc}"]`)});
+ st.querySelectorAll('[data-spbuild]').forEach(b=>b.onclick=()=>spBuildOpen(b));
  st.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{SPV.grp=b.dataset.spg;keep(`[data-spg="${SPV.grp}"]`)});
  st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;if(id!=d.c){d.c=id;d.rv=false}spRender();
   const h=$('spcfgh');if(h&&window.matchMedia&&window.matchMedia('(max-width:780px)').matches){h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}else{const x=$('spsetup').querySelector(`[data-spc="${id}"]`);if(x)x.focus()}});

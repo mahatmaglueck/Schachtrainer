@@ -181,23 +181,26 @@ function wmTiles(){const el=$('tvtiles');if(!el)return;const de=HJ_DE(),M=wmEnsu
 }
 /* Gemeinsamer Dialog: Titel verknüpft, Fokus im Dialog geführt, Hintergrund gesperrt (inert),
    Escape schließt nur (bestätigt nie), beim Schließen zurück zum Auslöser – egal wie der Aufrufer ihn verbirgt. */
-function hjModal(id,title,body){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
+function hjModal(id,title,body,onDone){let w=$(id);if(!w){w=document.createElement('div');w.id=id;w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
  if(w.__done)w.__done();
  const opener=document.activeElement&&document.activeElement!==document.body?document.activeElement:null;
  w.setAttribute('aria-labelledby',id+'-t');
  w.innerHTML=`<div class="ced hjmod"><div class="ced-h"><b id="${id}-t">${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b">${body}</div></div>`;
+ return hjBindDialog(w,opener,onDone)}
+function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
+ const oldClick=w.onclick,oldDismiss=dismiss.onclick
  const others=[...document.body.children].filter(el=>el!==w&&!el.inert);others.forEach(el=>el.inert=true);
  w.classList.remove('hide');document.body.classList.add('modal-on');
- let mo=null;const done=()=>{if(!w.__done)return;w.__done=null;if(mo)mo.disconnect();others.forEach(el=>el.inert=false);document.body.classList.remove('modal-on');w.onkeydown=null;if(opener&&opener.isConnected&&!opener.closest('.hide'))try{opener.focus()}catch(e){stErr(e)}};
+ let mo=null;const done=()=>{if(!w.__done)return;w.__done=null;if(mo)mo.disconnect();others.forEach(el=>el.inert=false);document.body.classList.remove('modal-on');w.onkeydown=null;w.onclick=oldClick;dismiss.onclick=oldDismiss;if(onDone)onDone();if(opener&&opener.isConnected&&!opener.closest('.hide'))try{opener.focus()}catch(e){stErr(e)}};
  w.__done=done;
  const close=()=>{w.classList.add('hide');done()};w.__close=close;
  try{mo=new MutationObserver(()=>{if(w.classList.contains('hide'))done()});mo.observe(w,{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
- w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};
+ dismiss.onclick=close;w.onclick=e=>{if(e.target===w)close()};
  w.onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close();return}
   if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
  // Sicherer Startpunkt: Schließen. Aufrufer dürfen den Fokus gezielt auf eine neutrale Aktion setzen, nie auf eine Löschaktion.
- try{w.querySelector('[data-x]').focus({preventScroll:true})}catch(e){stErr(e)}
+ try{dismiss.focus({preventScroll:true})}catch(e){stErr(e)}
  return w}
 function hjAchOpen(){const de=HJ_DE(),B=HJ.s.badges||[],A=hjAch();
  let b=`<h4 class="ach-h">${de?'Wappen der Weekly Missions':'Weekly mission crests'}</h4>`;
