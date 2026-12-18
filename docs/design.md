@@ -178,6 +178,10 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 - Heute begrüßt und erklärt den Grund (Mentor), nennt die nächste Aufgabe genau einmal (Mentortext oder `#tdnext`) und die Restzeit. Trainieren zeigt ohne zweite Begrüßung und ohne zweite Bildfläche das Lernziel (`.trGoal`, kleines Mentorporträt), die erste Aktion mit Restzeit (`#trainingFirst`), den Start und die Aufgaben. Beide Ansichten nennen dieselbe nächste Aufgabe und dieselbe Restzeit. Sprunglink, Reisevorschau und Kopfzeile bleiben. Bei 390 × 844 sind Start, erste Aktion und Sprunglink ohne Scrollen sichtbar.
 
+### Freies Training ab 1.76.0
+
+- Die Untertitel der Kacheln nennen das Lernziel: „Prüfe, ob du sicher schlagen kannst.“, „Übe ein bestimmtes Motiv.“, „Löse Stellungen aus deinen Partien noch einmal.“, „Erkenne das Motiv ohne Hinweis.“, „Untersuche deine Partie Zug für Zug.“ (`tile.goal.*`). Zusatzangaben wie „Ohne Wertung“, Fortschritt oder Fehlerart stehen als zweite Zeile (`.trMeta`) im selben Knopf. Reihenfolge, Gruppen, Freischaltungen und Ziele der Aktionen bleiben. Kein Text wird abgeschnitten.
+
 ### Prolog und Rundgang
 
 - Der Rundgangshinweis wählt die Seite mit Platz (über der unteren Navigation, auf dem Desktop unter der oberen), wird auf den sichtbaren Viewport begrenzt und bei Größenänderung neu gesetzt. Bei Platzmangel scrollt nur der Text, „Weiter“ und „Überspringen“ bleiben sichtbar.

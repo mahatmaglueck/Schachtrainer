@@ -1834,6 +1834,24 @@ async function checkCoachRoles(w){
  // Lotte stammt aus Bauernhain
  assert.equal(run("spPlace(CHARS.find(c=>c.id=='lotte'))"),'Bauernhain')
 }
+// 1.76.0 (06): Lernziele in den Untertiteln der freien Übungen
+function checkTiles176(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep=run('view');run("setView('training')")
+ try{
+ const ids=[...w.document.querySelectorAll('.trTile')].map(b=>b.id)
+ assert.deepEqual(ids,['free-study','free-taktik','free-endspiel','free-own','free-game','free-open','free-auto','free-gegner'],'Reihenfolge bleibt')
+ const goal=id=>q('#'+id+' .tdtx small').textContent
+ const want={'free-study':'tile.goal.study','free-taktik':'tile.goal.tactics','free-own':'tile.goal.own','free-open':'tile.goal.open','free-game':'tile.goal.game'}
+ for(const [id,k] of Object.entries(want))assert.equal(goal(id),run(`T('${k}')`),id)
+ assert.equal(new Set(Object.keys(want).map(goal)).size,5,'fünf unterscheidbare Ziele')
+ // Zusatzangaben bleiben zugänglich (Teil des Schaltflächentexts)
+ assert.ok(q('#free-study').textContent.includes(run('studySummary()')))
+ assert.ok(q('#free-open').textContent.includes(run("T('open.sub')")))
+ // Ziele der Aktionen bleiben
+ assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'study:basics,taktik:basics,endspiel:basics,own:apply,game:apply,open:apply,auto:prep,gegner:prep')
+ }finally{run(`setView(${JSON.stringify(keep)})`)}
+}
 // 1.76.0 – TODO 3 A: Kategorie und Auswahl (01), laufender Import (02), Fehler und Wiederholung (03), Engine-Hinweis (04), mobile Auswahl (05)
 async function checkSpecial176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)],txt=s=>(q(s)||{}).textContent||''
@@ -2570,7 +2588,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);checkTiles176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")

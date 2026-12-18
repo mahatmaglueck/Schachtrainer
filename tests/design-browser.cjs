@@ -333,6 +333,7 @@ async function capture(browser,width,height,theme){
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(f.named?!!$('tdnext')||!document.querySelector('.tdsay p').textContent.includes(f.text):$('tdnext')?.querySelector('b')?.textContent!==first.t)}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
+   if(tab==='training'){const cut=await page.evaluate(()=>[...document.querySelectorAll('.trTile .tdtx b,.trTile .tdtx small')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));if(cut.length)issues.push('Kachel abgeschnitten: '+cut.join(' | '))}
    if(tab==='training'){const r=await page.evaluate(()=>{if(document.querySelector('.trAim')?.textContent!==tdGoal(tdPlan().tasks.find(t=>!t.done)))return'Lernziel passt nicht';if(document.querySelector('#today .trScene,#today .tdhi'))return'zweite Bildfläche oder Begrüßung';const f=document.querySelector('#trainingFirst');if(!f)return'erste Aktion fehlt'
      const lim=innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight;scrollTo(0,0);const b=f.getBoundingClientRect();return b.bottom>lim?'erste Aktion nicht ohne Scrollen sichtbar':''});if(r)issues.push('Trainieren: '+r)}
    if(['lernprobe','analyseuebung'].includes(tab)){
