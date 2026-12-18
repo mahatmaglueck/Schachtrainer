@@ -1143,7 +1143,7 @@ async function checkOpen169(w){
  assert.equal(txt('#otext').split(run("T('err.follow')"))[0],run("T('open.bad.mate',{m:'d8 → d1'})"));assert.equal(run('STUDY.g.fen()'),f0)
  q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'));B();assert.equal(run('STUDY.g.fen()'),f0)
  tap('h2');tap('h3');assert.equal(txt('#olabel'),HELP,'späterer Erfolg nach Fehlentscheidung')
- assert.deepEqual(JSON.parse(run("JSON.stringify(HJ.s.study.mixed['o-defend-w'])")),{first:'bad',day:run('hjToday()'),help:false,solved:run('hjToday()')},'erste Entscheidung, Hilfe und Erfolg getrennt')
+ assert.deepEqual(JSON.parse(run("JSON.stringify(HJ.s.study.mixed['o-defend-w'])")),{first:'bad',day:run('hjToday()'),help:false,solved:run('hjToday()'),last:run('hjToday()'),attempts:1,streak:0,due:run('studyAddDay(hjToday(),2)')},'erste Entscheidung, Hilfe und Erfolg getrennt')
  // 1.71.0 (22): Ohne belegte Widerlegung keine beliebige Gegenantwort
  assert.equal(q('#otext .studyFollow'),null,'keine beliebige legale Antwort als Gegenantwort');B()
  // Unklare Bewertung: Erklärung ohne Fehlwertung

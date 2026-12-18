@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.74.0 – 2026-12-18
+- Gemischte Aufgaben wechseln auch nach vielen Wochen. Der erste Versuch bleibt erhalten, spätere Lerntage bestimmen die Wiederholung.
+- Koordinaten am Brettrand, weniger Nebenaktionen bei Fehler-Puzzles und verständlichere Zugfolgen.
+- Dein Profil unterscheidet erste Lösungen und gefestigte Fähigkeiten. Trainerfragen, Tagesplan, Bot-Partien und Nebenabenteuer knüpfen an deine Übungen an.
+
 ## 1.73.0 – 2026-12-18
 - Dein Tagesplan zeigt, was du in der ersten offenen Aufgabe übst. Auf Heute nennt dein Mentor die nächste Aufgabe nur einmal.
 - Im Profil siehst du getrennt, was du selbst gelöst und was du mit Hilfe geübt hast.

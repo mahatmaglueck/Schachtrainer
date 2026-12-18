@@ -73,3 +73,31 @@ out(`Gründe: neu ${reasons.new}, fällig ${reasons.due}, bekannt ${reasons.know
 assert.equal(immediate,0,'keine vermeidbare unmittelbare Wiederholung')
 assert.ok(reasons.due>0,'fällige Wiederholungen kommen vor')
 console.log('PASS: offene Stellungen ('+total+' eigenständig, '+Object.keys(OPEN).length+' Aufgaben), Varianten, 30-Tage-Simulation')
+// 90 Tage einschließlich der Phase nach Erschöpfung des neuen Vorrats.
+for(const mode of ['solo','help','mixed']){
+ const mixed={},last=new Map(),tail=new Set(),counts=new Map()
+ ctx.HJ.s={study:{mixed}}
+ for(let d=0;d<90;d++){
+  const t=day(d),ids=ctx.openRound(t)
+  assert.equal(new Set(ids.map(id=>OPEN[id].theme)).size,3)
+  for(const id of ids){
+   const f=OPEN[id].fam
+   if(last.has(f))assert.ok(d-last.get(f)>=2)
+   last.set(f,d);if(d>=60)tail.add(f)
+   counts.set(f,(counts.get(f)||0)+1)
+   const solo=mode==='solo'||mode==='mixed'&&rnd()<.6
+   const r=mixed[id]||={first:'good',help:!solo,day:t}
+   ctx.openRecord(r,t,solo);r.solved=t;if(solo)r.solo=t
+  }
+ }
+ assert.equal(last.size,total)
+ assert.ok(tail.size>=42,mode+' zu einseitig: '+tail.size)
+ assert.ok(Math.min(...counts.values())>=2)
+ console.log(mode,tail.size,'verschiedene Stellungen an Tag 61–90')
+}
+const record={first:'bad',day:day(0),help:true}
+for(const [d,solo,gap] of [[0,false,2],[2,true,4],[6,true,8],[14,true,16],[30,true,30],[60,false,2]]){
+ ctx.openRecord(record,day(d),solo);ctx.openRecord(record,day(d),!solo)
+ assert.equal(record.due,day(d+gap))
+}
+assert.equal(record.attempts,6);assert.equal(record.day,day(0));assert.equal(record.first,'bad')
