@@ -1,49 +1,61 @@
-# Schachtrainer
+# Schachtrainer für Nextcloud
 
-**Lerne Schach mit deinen eigenen Partien.** Importiere eine Partie, finde den entscheidenden Fehler und spiele die Stellung noch einmal. Auf deiner Heldenreise begleiten dich fünf Trainer mit unterschiedlichen Methoden – von Oma Ernas ersten Tipps bis zu Irinas Herausforderungen.
+**Würdest du den Springer schlagen?** Im Schachtrainer kannst du eine kritische Stellung aus deiner letzten Partie noch einmal spielen. Du probierst einen anderen Zug aus und übst später an einer neuen Stellung, woran du die Chance oder Gefahr erkennst.
 
-*Chess training for Nextcloud in 11 languages. Learn from your own games, follow a story with five coaches, or host a tournament where guests join by QR code.*
+**Kostenlos und [Open Source](LICENSE) · [11 Sprachen](#sprachen-und-übersetzungen) · Nextcloud 30–35**
 
-[Installation](#installation-und-updates) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
+*Learn from your own games, follow an illustrated adventure with five coaches, or run a chess tournament where guests join by QR code.*
 
-![Persönlicher Trainer mit Trainingsvorschlägen](screenshots/1-trainer.png)
+[Installation](#installation-und-updates) · [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer) · [Turniere](#turniere-vor-ort) · [Lernaufbau](docs/learning.md) · [Änderungen](CHANGELOG.md) · [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases)
 
-## Deine erste Trainingseinheit
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/store-4-today-dark.jpg">
+  <img src="screenshots/store-1-today.jpg" alt="Heute mit Theos Tagesplan, geschätzter Trainingszeit und dem Weg zur geduldigen Festung">
+</picture>
 
-1. Öffne **Heute**. Der Trainer deines aktuellen Kapitels schlägt dir bis zu drei Übungen vor. Erledigte Aufgaben werden automatisch abgehakt.
-2. Wähle eine Eröffnung. Du beginnst mit drei eigenen Zügen. Oma Erna zeigt dir die Zugfolge und hilft beim Nachspielen. Theo lässt dich bekannte Abschnitte selbstständig spielen. Neue Abschnitte darfst du auch bei ihm zuerst ansehen.
-3. Brauchst du einen Hinweis, wiederholst du nur den kurzen Abschnitt. Nach selbstständigen Erfolgen an zwei verschiedenen Tagen kommen zwei eigene Züge hinzu. Dein Fortschritt bleibt beim Trainerwechsel erhalten.
+*Die Aufnahmen zeigen Beispieldaten aus dem [Entwicklungsstand 1.74.0](https://github.com/mahatmaglueck/Schachtrainer/pull/56). Die veröffentlichte Version findest du unter [Releases](https://github.com/mahatmaglueck/Schachtrainer/releases/latest).*
 
-Neue Spieler lernen die Funktionen nach und nach kennen. Mit **„Ich kenne Schach schon – alles freischalten“** kannst du direkt einsteigen. Ab einer Wertung von 1400 sind alle Bereiche automatisch zugänglich.
+## Schlagen oder warten?
 
-## Was du in der App findest
+Dein Turm steht auf a1, der schwarze Springer auf a6. Bevor du schlägst, fragt dein Trainer, wer deinen Turm danach schlagen könnte. Schau beim dritten Brett auf b7.
 
-### Trainieren
+| 1 · Entscheide selbst | 2 · Prüfe die Deckung | 3 · Was hat sich geändert? |
+| --- | --- | --- |
+| ![Weiß kann mit dem Turm auf a1 den Springer auf a6 schlagen.](screenshots/1-trainer.png) | ![Der Trainer erklärt, dass keine schwarze Figur den Springer deckt.](screenshots/lernantwort.jpg) | ![Jetzt deckt der schwarze Bauer auf b7 den Springer auf a6. Der Turm bleibt stehen.](screenshots/3-lernen.png) |
 
-- Erkunde das Eröffnungsrepertoire mit 59 Varianten und Erklärungen zu den einzelnen Zügen. Löse Taktikaufgaben aus der freien Lichess-Datenbank oder spiele Grundendspiele gegen Stockfish.
-- Unter **Deine Partien** findest du abgeschlossene Bot-Partien auch vor der Analyse. Eigene Partien kannst du als PGN oder von Lichess und Chess.com importieren.
-- Stockfish wertet deine Partien aus. Unter **Deine Fehler üben** kannst du gezielt Stellungen wiederholen, in denen du etwa eine Figur ungedeckt gelassen oder ein Matt übersehen hast.
-- Bereite dich auf einen bestimmten Gegner vor. Optional erklärt dir der KI-Trainer über Nextcloud Assistant eine Stellung. Stockfish prüft seine Zugvorschläge.
+In der ersten Stellung gewinnst du den Springer. In der zweiten würde dich derselbe Zug den Turm kosten. In den **gemischten Aufgaben** triffst du auf 70 Stellungen zu sieben Motiven, mal mit Weiß, mal mit Schwarz.
 
-### Spielen
+## Aus einer Partie wird eine Übung
 
-Spiele gegen Figuren aus der Geschichte oder fordere Freunde in deiner Nextcloud zum Fernschach heraus. Du wirst benachrichtigt, wenn du am Zug bist. In Nextcloud Talk erscheint ein geteilter Partielink als Karte mit Brett.
+1. **Profil → Meine Partien** · Lade eine PGN-Datei, füge den Partietext ein oder hole deine Partien von Lichess und Chess.com direkt im Browser.
+2. **Trainieren → Partieanalyse** · Stockfish untersucht die Partie. Spiele eine kritische Stellung selbst und vergleiche deinen ursprünglichen Zug mit der Lösung.
+3. **Trainieren → Deine Fehler** · Übe verpasste Chancen und prüfe später, ob du das Motiv auch in einer anderen Stellung erkennst.
+4. **Profil → Deine Entwicklung** · Sieh nach, was du selbst gelöst und wo du Hilfe genutzt hast. Wiederkehrende Fehler aus deinen Partien können in deinen Tagesplan einfließen.
 
-Unter **Spielen → Live** erreichst du Lichess, Chess.com und die Turnierleitung. Für Online-Partien öffnest du die jeweilige Plattform. Die optionale [Schachtrainer Engine](#zwei-apps) kann außerdem den Spielstil echter Spieler nachbilden.
+| Ein übersehenes Matt nachspielen | Fortschritte im Profil verfolgen |
+| --- | --- |
+| ![Gelöstes Fehler-Puzzle mit Erklärung des Matts durch die schwarze Dame auf h4](screenshots/6-deine-fehler.png) | ![Profil mit Meine Partien, persönlichem Rückblick und Wertungsverlauf](screenshots/2-skill-netz.png) |
 
-### Reise
+## Ohne eigene Partien starten
 
-In acht Kapiteln triffst du auf Mentoren und Gegner, trainierst und bestreitest Duelle. Wechsle zwischen der **Karte** und den klassischen **Kapitelkacheln**. Mit deinen Lernerfolgen verändern sich Orte wie die Brücke, die Festung und der Turm.
+Auf **Heute** siehst du, wie viel Zeit du ungefähr brauchst. **Tagesplan ansehen** öffnet bis zu drei Aufgaben. Im freien Training kannst du selbst eine Eröffnung, eine Taktikaufgabe oder ein Endspiel auswählen.
 
-Das **Reisetagebuch** sammelt Begegnungen, Siege, Illustrationen und Lernwappen. Abgeschlossene Szenen kannst du auch nach einem neuen Durchlauf wieder lesen. In **Gustavs Narrenkalender** warten zwölf besondere Tage mit Gastfiguren, ungewöhnlichen Duellen und Stickern. Jedes Blatt bleibt eine Woche geöffnet.
+| Trainieren | Reise |
+| --- | --- |
+| ![Eröffnungstraining mit Zugerklärung und aufklappbarem Repertoire](screenshots/store-2-openings.jpg) | ![Illustrierte Reisekarte mit der geduldigen Festung und Nebenabenteuern](screenshots/store-3-journey.jpg) |
+| Lerne eine der 59 Eröffnungsvarianten in kurzen Abschnitten. Du beginnst mit drei eigenen Zügen. Wenn du sie an zwei verschiedenen Tagen selbstständig spielst, kommen zwei weitere hinzu. | Fünf Mentoren begleiten dich durch acht Kapitel. Von Oma Erna bis Irina verändert sich die Art der Hilfe. Dein Fortschritt bleibt beim Trainerwechsel erhalten. |
 
-### Profil
+Unter **Reise → Nebenabenteuer** findest du in der Karten- und Kapitelansicht dieselben fünf Minispiele, Revanchen und zeitlich begrenzten Begegnungen aus Gustavs Narrenkalender. Im **Reisetagebuch** kannst du abgeschlossene Szenen noch einmal lesen.
 
-Das Skill-Netz zeigt deine Entwicklung aus den letzten 30 ausgewerteten Partien. Wähle **Eröffnung, Mittelspiel, Endspiel, Taktik oder Sicherheit**, um die Lernkurven und passende Übungen zu sehen.
+## Spielen
 
-Zu jedem Bereich gehören zwei Lernziele. Tippe auf eine Kachel, um die Schwellen für Bronze, Silber und Gold zu sehen. Unter **Trophäen** behältst du dein jeweils höchstes Lernwappen. Im Profil findest du auch die gemeinsame Rangliste **Die Helden der Cloud**. In den Einstellungen bestimmst du, ob deine Reise und deine Charakterseite für andere sichtbar sind.
+| Gegner, Farbe und Bedenkzeit wählen | Gegen Lotte ans Brett |
+| --- | --- |
+| ![Spielauswahl mit Lotte, Weiß und einer Partie ohne Zeitlimit](screenshots/5-gegner.png) | ![Beginn einer Partie gegen Lotte mit Trainerhilfe neben dem Brett](screenshots/4-spielen.png) |
 
-**Am Brett** schaltet der Knopf oben rechts den Zen-Modus ein und wieder aus. Auf Seiten ohne Brett öffnet das Zahnrad an derselben Stelle die Einstellungen. Dort kannst du den Zen-Knopf ausblenden und Kartenanimationen abschalten.
+Spiele gegen Figuren aus der Reise oder fordere unter **Spielen → Freunde** jemanden aus deiner Nextcloud zum Fernschach heraus. Du wirst benachrichtigt, wenn du am Zug bist. **Spielen → Live** führt zu Lichess, Chess.com und zur Turnierleitung.
+
+Unter **Trainieren** kannst du dich auf einen bestimmten Gegner vorbereiten. Die optionale [Schachtrainer Engine](#zwei-apps) kann den Spielstil echter Spieler nachbilden. Auf Wunsch erklärt der KI-Trainer über Nextcloud Assistant eine Stellung. Stockfish prüft seine Zugvorschläge.
 
 ## Turniere vor Ort
 
@@ -56,29 +68,18 @@ Für einen Schachabend reicht ein Nextcloud-Konto für die Turnierleitung. Gäst
 
 Bis zu 64 Spieler und 64 Runden sind möglich. Die Turnier-Elo gilt nur für dieses Turnier. Öffne die Nextcloud über eine für die Handys erreichbare HTTPS-Adresse. Hinweise zu Gastlinks, Proxy und Uhr findest du im [Turnierleitfaden](docs/turnier.md).
 
-## Einblicke
-
-| Fortschritt | Training |
-|---|---|
-| ![Skill-Netz im Profil](screenshots/2-skill-netz.png) | ![Eine Eröffnung lernen](screenshots/3-lernen.png) |
-| ![Partie mit Trainerkommentaren](screenshots/4-spielen.png) | ![Auf einen Gegner vorbereiten](screenshots/5-gegner.png) |
-
-![Eigene Fehler aus früheren Partien üben](screenshots/6-deine-fehler.png)
-
-*Die Screenshots zeigen Beispieldaten. Einzelne Ansichten stammen aus früheren Versionen.*
-
 ## Installation und Updates
 
-Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Sobald der Schachtrainer im Nextcloud App Store verfügbar ist, kannst du ihn über die App-Verwaltung installieren. Für die direkte Installation von GitHub brauchst du keinen Store-Eintrag.
+Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Informationen zur Store-Version findest du im [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer). Für die direkte Installation von GitHub brauchst du keinen Store-Eintrag.
 
-**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.28.1](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.28.1). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
+**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.73.0](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.73.0). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
 
 ### Direkt auf dem Nextcloud-Server oder im Container
 
 Als root in einem Arbeitsordner außerhalb des Webverzeichnisses ausführen, zum Beispiel im Home-Verzeichnis von `root@next`. Hier brauchst du weder eine Container-ID noch `pct`.
 
 ```bash
-VERSION=v1.28.1
+VERSION=v1.73.0
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh --local "$VERSION"
 ```
@@ -88,7 +89,7 @@ bash update.sh --local "$VERSION"
 Ersetze `103` durch die ID deines Nextcloud-Containers. Dieser Aufruf verwendet `pct` auf dem Host.
 
 ```bash
-VERSION=v1.28.1
+VERSION=v1.73.0
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh 103 "$VERSION"
 ```
@@ -167,7 +168,7 @@ one row per text, one column per language. Corrections by native speakers are ve
 
 Bearbeite die Oberfläche in [src/](src/) und die Übersetzungen in [l10n/](l10n/). Mit `python3 src/build.py` erzeugst du die Dateien für Nextcloud und `engine/app/static/` neu. Checke die Quellen und die erzeugten Dateien gemeinsam ein. Die [Anleitung zur Zusammenarbeit](docs/veroeffentlichung.md) enthält die Prüfbefehle für Pull Requests.
 
-Der [Release-Workflow](.github/workflows/release.yml) startet bei einem Tag wie `v1.28.1`. Er prüft die Version, wählt mit `tools/make_puzzles.py` Aufgaben aus der Lichess-Datenbank aus und hängt `schachtrainer.tar.gz` an das GitHub-Release an. Der anschließende Engine-Job baut das Docker-Image `ghcr.io/mahatmaglueck/schachtrainer-engine` und das Engine-Archiv.
+Der [Release-Workflow](.github/workflows/release.yml) startet bei einem Tag wie `v1.73.0`. Er prüft die Version, wählt mit `tools/make_puzzles.py` Aufgaben aus der Lichess-Datenbank aus und hängt `schachtrainer.tar.gz` an das GitHub-Release an. Der anschließende Engine-Job baut das Docker-Image `ghcr.io/mahatmaglueck/schachtrainer-engine` und das Engine-Archiv.
 
 **GitHub und Nextcloud App Store sind getrennte Veröffentlichungen.** Für den Store müssen die App-IDs `schachtrainer` und `schachtrainer_engine` jeweils mit eigenem Zertifikat [registriert](https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/) sein. Der Workflow nutzt die GitHub-Secrets `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN`, um Downloadlinks und Signaturen einzureichen. Scheitert die Einreichung der Haupt-App, überspringt GitHub den Engine-Job. Das bereits hochgeladene App-Archiv bleibt auf GitHub verfügbar.
 
