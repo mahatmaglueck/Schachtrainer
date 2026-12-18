@@ -1,0 +1,20 @@
+/* 1.77.0: Smart Picker „Schachpartie“ – läuft in Talk und anderen Nextcloud-Seiten, daher Nextcloud-Variablen */
+.stpick{--stp-1:4px;--stp-2:8px;--stp-3:12px;--stp-4:16px;--stp-in:28px;--stp-tap:44px;--stp-r:10px;--stp-pill:22px;
+ display:flex;flex-direction:column;gap:var(--stp-3);padding:var(--stp-3) var(--stp-4);max-width:560px;margin:0 auto;color:var(--color-main-text)}
+.stpick h3{margin:0;font-size:1.2em}
+.stpick fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--stp-2)}
+.stpick legend{font-weight:bold;margin-bottom:var(--stp-1)}
+.stpick-opt{display:flex;gap:var(--stp-3);align-items:flex-start;padding:var(--stp-2) var(--stp-3);border:2px solid var(--color-border);border-radius:var(--stp-r);cursor:pointer;min-height:var(--stp-tap)}
+.stpick-opt:has(input:checked){border-color:var(--color-primary-element)}
+.stpick-opt span{display:flex;flex-direction:column}
+.stpick-opt small,.stpick-res small,.stpick-msg{color:var(--color-text-maxcontrast)}
+.stpick-who{display:flex;flex-direction:column;gap:var(--stp-2);padding-left:var(--stp-in)}
+.stpick-q{width:100%;min-height:var(--stp-tap)}
+.stpick-res{display:flex;flex-wrap:wrap;gap:var(--stp-2)}
+.stpick-u{min-height:var(--stp-tap);border-radius:var(--stp-pill)}
+.stpick-u.on,.stpick-go{background:var(--color-primary-element);color:var(--color-primary-element-text);border-color:var(--color-primary-element)}
+.stpick-row{display:flex;gap:var(--stp-3);align-items:center}
+.stpick-row select,.stpick-btns button{min-height:var(--stp-tap)}
+.stpick-msg{min-height:1.4em;margin:0}
+.stpick-btns{display:flex;justify-content:flex-end;gap:var(--stp-2)}
+.stpick-go:disabled{opacity:.5}

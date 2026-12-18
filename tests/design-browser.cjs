@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -24,7 +24,23 @@ async function capture(browser,width,height,theme){
  for(const [tab,ready] of Object.entries(views)){if(process.env.ONLY&&!process.env.ONLY.split(',').includes(tab))continue
   const file=tab+'-'+width+'-'+theme+'.jpg'
   try{
-   if(tab==='lernprobe')await page.evaluate(()=>studyStart('intro'))
+   if(tab==='freundchat')await page.evaluate(async()=>{
+    // 1.77.0: Freundespartie mit Talk-Chat daneben (Talk-Antworten im Test nachgebildet)
+    window.__SERVER=true;window.__NC=Object.assign({},window.__NC,{talk:true,uid:'rene',webroot:''})
+    const d={id:41,my:'w',opp:'anna',oppName:'Anna Bergmann',white:'René',black:'Anna Bergmann',uci:['e2e4','e7e5','g1f3'],status:'active',myTurn:false,link:'https://cloud.example/apps/schachtrainer/match/41'}
+    window.api=async u=>u==='/api/matches'?[d]:u.startsWith('/api/matches/')?d:{}
+    const ok=data=>Promise.resolve({ok:true,status:200,json:async()=>({ocs:{data}})}),f0=window.fetch
+    window.fetch=(u,o)=>{u=String(u);if(u.includes('/spreed/api/v4/room'))return ok({token:'tk41'})
+     if(u.includes('lookIntoFuture=0'))return ok([{id:1,actorType:'users',actorId:'anna',actorDisplayName:'Anna Bergmann',message:'Viel Glück! Ich spiele heute mal Italienisch.'},{id:2,actorType:'users',actorId:'rene',actorDisplayName:'René',message:'Danke, bin gespannt 🙂'},{id:3,actorType:'users',actorId:'anna',actorDisplayName:'Anna Bergmann',message:'Sag Bescheid, wenn du über den nächsten Zug nachdenken willst – ich habe Zeit.'}])
+     if(u.includes('lookIntoFuture=1'))return new Promise(()=>{})
+     return f0(u,o)}
+    setView('spiel');mtOpen(41,d);await new Promise(r=>setTimeout(r,50));document.getElementById('mtchat').scrollIntoView({block:'center'})})
+   else if(tab==='herausforderung')await page.evaluate(async()=>{
+    // 1.77.0: offene Herausforderung aus Sicht einer anderen Person
+    setMode('learn');const d={id:42,status:'open',creator:'Anna Bergmann',seat:'b',uci:[],link:'https://cloud.example/apps/schachtrainer/match/42',canJoin:true}
+    window.api=async u=>u==='/api/matches'?[]:u.startsWith('/api/matches/')?d:{}
+    setView('spiel');mtOpen(42,d);await new Promise(r=>setTimeout(r,50));scrollTo(0,0)})
+   else if(tab==='lernprobe')await page.evaluate(()=>studyStart('intro'))
    else if(tab==='lernfehler')await page.evaluate(()=>{studyStart('intro');studyA()})
    else if(tab==='lernfrage'||tab==='lernantwort')await page.evaluate(last=>{studyStart('intro');studyA();studyA();if(last)studyA()},tab==='lernantwort')
    else if(tab==='lernfolge')await page.evaluate(()=>{studyStart('intro');studyA();tap('a1');tap('a6');studyNext();studyA()})

@@ -59,5 +59,12 @@ class DesignTest(unittest.TestCase):
         self.assertFalse(self.rules('.btn{color:var(--ink);min-height:var(--tap)}','src/trainer.html'))
         self.assertIn('Brett',self.rules("cgRender($('zweites'),pos)"))
 
+    def test_talk_picker(self):
+        # 1.77.0: Der Picker läuft in Talk. Abstände nur über eigene Variablen, Nextcloud-Variablen nicht in der App selbst.
+        self.assertIn('css/st-reference.css',dict(sources()))
+        self.assertIn('Abstand',self.rules('.stpick{padding:8px 12px}','css/st-reference.css'))
+        self.assertIn('Rundung',self.rules('.stpick-u{border-radius:22px}','css/st-reference.css'))
+        self.assertIn('Unbekannte Variable --color-main-text',self.rules('.mtchat{color:var(--color-main-text)}','src/trainer.html'))
+
 if __name__=='__main__':
     unittest.main()

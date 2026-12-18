@@ -60,7 +60,8 @@ class MatchController extends Controller {
 	public function create(): JSONResponse {
 		$b = $this->body();
 		$opp = (string)($b['opponent'] ?? '');
-		if (!in_array($opp, array_column($this->find((string)($b['opponent'] ?? '')), 'id'), true)) {
+		// 1.77.0: ohne Gegner eine offene Herausforderung (z. B. aus dem Smart Picker in Talk)
+		if ($opp !== '' && !in_array($opp, array_column($this->find((string)($b['opponent'] ?? '')), 'id'), true)) {
 			return $this->err(400, 'Unbekannter Gegner');
 		}
 		try {
@@ -74,7 +75,59 @@ class MatchController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/api/matches/{id}', requirements: ['id' => '\d+'])]
 	public function show(int $id): JSONResponse {
 		$m = $this->mine($id);
+		if (!$m && ($o = $this->joinable($id))) {
+			return new JSONResponse($this->matches->openView($o));
+		}
 		return $m ? new JSONResponse($this->matches->view($m, $this->uid)) : $this->err(404, 'Partie nicht gefunden');
+	}
+
+	/** Offene Herausforderung, die dieser Benutzer annehmen darf (Freigaberegeln wie bei der Gegnersuche). */
+	private function joinable(int $id): ?array {
+		$m = $this->matches->get($id);
+		if (!$m || !$this->matches->isOpen($m) || $m['created_by'] === $this->uid || $this->uid === '') {
+			return null;
+		}
+		return $this->allowed((string)$m['created_by']) ? $m : null;
+	}
+
+	private function allowed(string $other): bool {
+		if ($this->config->getAppValue('core', 'shareapi_only_share_with_group_members', 'no') !== 'yes') {
+			return true;
+		}
+		$me = $this->users->get($this->uid);
+		$o = $this->users->get($other);
+		return $me && $o && (bool)array_intersect($this->groups->getUserGroupIds($me), $this->groups->getUserGroupIds($o));
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/matches/{id}/join', requirements: ['id' => '\d+'])]
+	public function join(int $id): JSONResponse {
+		$m = $this->joinable($id);
+		if (!$m) {
+			$x = $this->matches->get($id);
+			return $x && $this->matches->isPlayer($x, $this->uid) ? new JSONResponse($this->matches->view($x, $this->uid)) : $this->err(409, 'Die Herausforderung ist schon vergeben.');
+		}
+		try {
+			return new JSONResponse($this->matches->join($m, $this->uid));
+		} catch (\DomainException $e) {
+			return $this->err(409, $e->getMessage());
+		} catch (\Throwable $e) {
+			return $this->err(400, $e->getMessage());
+		}
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/matches/{id}/withdraw', requirements: ['id' => '\d+'])]
+	public function withdraw(int $id): JSONResponse {
+		$m = $this->mine($id);
+		if (!$m) {
+			return $this->err(404, 'Partie nicht gefunden');
+		}
+		try {
+			return new JSONResponse($this->matches->withdraw($m, $this->uid));
+		} catch (\DomainException $e) {
+			return $this->err(409, $e->getMessage());
+		}
 	}
 
 	#[NoAdminRequired]
@@ -150,7 +203,7 @@ class MatchController extends Controller {
 	#[NoCSRFRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/match/{id}/board.svg', requirements: ['id' => '\d+'])]
 	public function board(int $id): DataDisplayResponse {
-		$m = $this->mine($id);
+		$m = $this->mine($id) ?? $this->joinable($id);
 		if (!$m) {
 			return new DataDisplayResponse('', 404);
 		}

@@ -112,7 +112,8 @@ def audit():
     defined=set(TOKEN.findall(files['src/trainer.html']))|DYNAMIC
     if not re.search(r'--tap:\s*40px\b',files['src/trainer.html']):
         sys.exit('Grundwert --tap muss 40px betragen')
-    nc={'--color-main-background','--color-border','--color-primary-element','--color-text-maxcontrast','--color-error'}
+    # Nextcloud-Kernvariablen für Dateien außerhalb von src/ (Seiten von Nextcloud selbst, z. B. Talk). Text- und Akzenttext ab 1.77.0 (Smart Picker).
+    nc={'--color-main-background','--color-main-text','--color-border','--color-primary-element','--color-primary-element-text','--color-text-maxcontrast','--color-error'}
     for name,text in files.items():
         lines=text.splitlines()
         for rule,pos in issues(name,text,defined|set(TOKEN.findall(text))|(nc if not name.startswith('src/') else set())):
