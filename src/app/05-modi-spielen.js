@@ -83,14 +83,33 @@ const oppLabel=c=>c.bot?`${c.n}-Bot (≈${c.elo})`:`${c.n} (≈${c.elo})`;
 async function loadBots(){
  if(!window.__SERVER||typeof api!='function')return;
  try{const j=await api('/api/bots');if(j&&Array.isArray(j.bots))SP.bots=j.bots;if(j&&j.engines)SP.engines=j.engines}catch(e){$('bmsg').textContent='Bots nicht verfügbar: '+e.message}
- if(view=='spiel')renderChars();
+ if(view=='spiel'){if(SPV.d)spBotsUpdate();else renderChars()}
  if(view=='gegner'){const w=ls.get('ot-gegner','');if(w&&(!PR.c||PR.c.id!=w)&&gegnerList().some(c=>c.id==w))openPrep(w);else renderGegner()}
  clearTimeout(SP.poll);if(SP.bots.some(b=>b.status=='queued'||b.status=='running'))SP.poll=setTimeout(loadBots,3000);
 }
-async function makeBot(site,name){
- $('bmsg').textContent='Starte …';
- try{await api('/api/bots',{method:'POST',body:JSON.stringify({site,name})});$('bmsg').textContent=`${name} wird gebaut – das dauert einige Minuten. Du kannst solange weiterspielen.`;$('bname').value='';log('Bot',`Bau gestartet: ${name} (${site})`);loadBots()}
- catch(e){$('bmsg').textContent=e.message}
+/* 1.76.0 (03): Auftrag senden. Fehler vor der Vergabe einer Bot-ID bleiben im Dialog (Eingabe bleibt stehen),
+   gescheiterte Aufträge erscheinen an der Zeile. Doppelte Klicks lösen nur einen Auftrag aus. */
+async function makeBot(site,name,o={}){
+ const k=site+':'+String(name).toLowerCase(),msg=t=>{const m=$('bmsg');if(m&&!o.row)m.textContent=t;else if(o.row)spSay(t)}
+ if(SPV.sent[k])return false
+ if(SPV.eng==='off'){msg(T('sp.engOff'));return false}
+ SPV.sent[k]=1;if(!o.row)SPV.sent.form=1;spEngPaint()
+ msg(T('sp.sending'))
+ try{
+  await api('/api/bots',{method:'POST',body:JSON.stringify({site,name})})
+  msg(T('sp.sent',{n:name}));if(!o.row)$('bname').value='';log('Bot',`Bau gestartet: ${name} (${site})`)
+  await loadBots()
+  return true
+ }catch(e){
+  const s=e.status
+  if(s===503){SPV.eng='off';msg(T('sp.engOff'))}
+  else if(s===429){const d=new Date(Date.now()+864e5);msg(T('sp.limit',{d:d.toLocaleDateString(LANG||'de',{weekday:'long',day:'numeric',month:'long'})}))}
+  else if(s===400)msg(T('sp.badName'))
+  else if(s===409)msg(T('sp.tooMany'))
+  else if(!s)msg(T('sp.offline'))
+  else msg(T('sp.failedNow'))
+  return false
+ }finally{delete SPV.sent[k];if(!o.row)delete SPV.sent.form;spEngPaint()}
 }
 async function loadOppResults(){
  if(!window.__SERVER||typeof api!='function')return;

@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -102,8 +102,16 @@ async function capture(browser,width,height,theme){
     await page.locator('[data-spg=spezial]').click()
     await page.locator('[data-spbuild=create]').scrollIntoViewIfNeeded()
    }
+   else if(tab==='spimport')await page.evaluate(()=>{
+    // 1.76.0 (02/03): wartender, laufender und fehlgeschlagener Import neben einem fertigen Gegner
+    SP.bots.push({id:9002,site:'chesscom',name:'Turmwächterin_Langername',status:'running',progress:65},{id:9003,site:'lichess',name:'Max',status:'error',msg:'Zeitüberschreitung beim Laden der Partien'},{id:9004,site:'lichess',name:'Kasparow',status:'queued',progress:0})
+    SPV.eng='ok';spBotsUpdate();spRender();document.querySelector('[data-spbot="9002"]').scrollIntoView({block:'center'})})
+   else if(tab==='spleer')await page.evaluate(()=>{
+    // 1.76.0 (01/04): leere Kategorie, Engine bestätigt nicht eingerichtet
+    window.__bk=SP.bots;SP.bots=[];SPV.eng='off';spRender();document.querySelector('[data-spg=spezial]').click();scrollTo(0,0)})
    else if(tab==='spielpartie'){
-    await page.evaluate(()=>{SP.bots=SP.bots.filter(b=>b.id!==9001)})
+    await page.evaluate(()=>{SP.bots=(window.__bk||SP.bots).filter(b=>b.id<9001);SPV.eng='ok';spRender()})
+    await page.locator('[data-spg=reise]').click()
     await page.locator('#spsetup [data-sp=go]').click()
    }
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
@@ -313,6 +321,11 @@ async function capture(browser,width,height,theme){
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
     if(parts!=='skills,need,next,charts')issues.push('Reihenfolge im Profil: '+parts)
    }
+   if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .tbox > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
+     if(rows.slice(0,2).join()!=='import,create')return'Aktionen oben';if(!['9002','9003','9004'].every(id=>rows.indexOf(id)>=2&&rows.indexOf(id)<5))return'Aufträge direkt unter den Aktionen'
+     if(document.querySelectorAll('[data-spc="b9001"]').length!==1)return'fertiger Gegner genau einmal';const b=document.querySelector('[data-spretry]').getBoundingClientRect();if(b.height<40||b.right>innerWidth+1)return'Wiederholen-Schaltfläche'
+     if(document.querySelectorAll('#spsetup .btn.pri').length>1)return'zweite Hauptaktion';return''});if(r)issues.push('Spezial: '+r)}
+   if(tab==='spleer'){const r=await page.evaluate(()=>document.querySelector('#spsetup [data-sp=go]')?'Start ohne Gegner':document.querySelector('[data-spbuild=import] small').textContent!==T('sp.engOff')?'Engine-Hinweis fehlt':'');if(r)issues.push('Spezial leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
    if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('[data-hjch=bruecke]');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')

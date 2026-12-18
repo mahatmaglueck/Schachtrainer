@@ -70,7 +70,12 @@ function gPick2(el,ctx){if(!el)return;el.classList.add('gpick2');const de=LANG==
   S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid);
  el.innerHTML=`<div class="g2col"><p class="gl-h">${icon('map')} ${de?'Reise':'Journey'}</p>${R.map(row).join('')}</div><div class="g2col"><p class="gl-h">${icon('sparkle')} ${de?'Spezial':'Special'}</p>${S.map(row).join('')||`<p class="hint">${de?'Baue echte Spieler von Lichess oder Chess.com nach – oder erstelle eigene Gegner.':'Rebuild real players or create your own.'}</p>`}</div>`;
  el.querySelectorAll('[data-g2]').forEach(b=>b.onclick=()=>{if(b.disabled)return;closePicker();const id=b.dataset.g2;if(ctx=='spiel'){spGuard(()=>{SP.c=id;ls.set('ot-char',id);renderChars();setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})}else{openPrep(id);window.scrollTo({top:0,behavior:'smooth'})}});}
-function engHint(){if(!window.__SERVER||typeof api!='function'||engHint.done)return;engHint.done=1;api('/api/me').then(m=>{const ok=m&&m.engine&&m.engine.remote;const h=$('botengoff');if(h)h.classList.toggle('hide',!!ok)}).catch(()=>{})}
+/* 1.76.0 (04): geprüft → eingerichtet (ok), nicht eingerichtet (off), Prüfung fehlgeschlagen (fail).
+   Nur eine bestätigte Auskunft ohne Fehlerangabe gilt als „nicht eingerichtet“; ein fehlgeschlagener Abruf nicht. */
+function engHint(again){if(!window.__SERVER||typeof api!='function'){SPV.eng='none';return}if(engHint.done&&!again)return;engHint.done=1;SPV.eng='checking';spEngPaint()
+ // Verspätete Antworten älterer Prüfungen werden verworfen.
+ const n=engHint.seq=(engHint.seq||0)+1,cur=()=>n===engHint.seq
+ api('/api/me').then(m=>{if(!cur())return;const e=m&&m.engine;SPV.eng=!e?'fail':e.remote?'ok':e.error?'fail':'off'}).catch(()=>{if(cur())SPV.eng='fail'}).finally(()=>{if(!cur())return;spEngPaint();if(view==='spiel'&&SPV.d)spBotsUpdate()})}
 function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=>x.status!='ready');
  $('bbuild').innerHTML=b.length?'<h4>Im Bau</h4>'+b.map(x=>`<div class="bb"><b>${esc(x.name)}</b> <small>${x.site=='lichess'?'Lichess':'Chess.com'}</small><br><small>${x.status=='error'?icon('warn')+' '+esc(x.msg||'Fehler'):esc(x.msg||'Wartet …')}</small>${x.status=='error'?'':`<div class="bprog"><i data-ui="width" style="--ui-width:${x.progress||0}%"></i></div>`}</div>`).join(''):''}
 
@@ -79,7 +84,7 @@ function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=
 $('cedx').onclick=$('cedno').onclick=closeEditor;$('cedok').onclick=saveEditor;$('ceddel').onclick=resetEditor;
 $('ced').onclick=e=>{if(e.target.id=='ced')closeEditor()};
 $('bsite').querySelectorAll('button').forEach(b=>b.onclick=()=>{SP.site=b.dataset.s;$('bsite').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))});
-$('bgo').onclick=()=>{const n=$('bname').value.trim();if(!/^[A-Za-z0-9_-]{2,30}$/.test(n)){$('bmsg').textContent='Bitte einen gültigen Spielernamen eingeben (Buchstaben, Ziffern, _ oder -).';return}makeBot(SP.site,n)};
+$('bgo').onclick=()=>{if($('bgo').disabled)return;const n=$('bname').value.trim();if(!/^[A-Za-z0-9_-]{2,30}$/.test(n)){$('bmsg').textContent=T('sp.badName');return}makeBot(SP.site,n)};
 $('bname').onkeydown=e=>{if(e.key=='Enter')$('bgo').click()};
 function sfMove(fen,skill,ms){
  const job=SF.q.then(async()=>{const ok=await sfInit();if(!ok)return null;
