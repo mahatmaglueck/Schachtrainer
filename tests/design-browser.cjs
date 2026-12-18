@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',meldungen:'#bellSave',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -128,6 +128,12 @@ async function capture(browser,width,height,theme){
     for(const ms of [0,250,350,600]){if(ms)await page.waitForTimeout(ms)
      const hit=await page.evaluate(()=>{const b=document.querySelector('#zboard').getBoundingClientRect();return[...document.querySelectorAll('.cofly .cofav,.cofly .cofbub')].some(f=>{const r=f.getBoundingClientRect();return r.width&&r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top})})
      if(hit)failures.push([file,'Trainerbild über der Lösung nach '+ms+' ms'])}}
+   else if(tab==='meldungen'){
+    await page.evaluate(()=>{goTab('trainer');bellInit();$('bellSettings').open=true})
+    await page.locator('#bellSave').waitFor()
+    await page.locator('#bellPanel input[value=rival]').check()
+    await page.locator('#bellSettings').evaluate(el=>el.scrollIntoView({block:'center'}))
+   }
    else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
    else if(tab==='restplan')await page.locator('#tdgo').click()

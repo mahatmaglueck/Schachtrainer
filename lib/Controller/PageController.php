@@ -36,7 +36,7 @@ class PageController extends Controller {
 		$go = (string)$this->request->getParam('go', '');
 		$ref = (string)$this->request->getParam('review', '');
 		$ply = (string)$this->request->getParam('ply', '');
-		$target = preg_match('/^[a-z]{2,8}$/', $go) ? '#go=' . $go : '';
+		$target = preg_match('/^[a-z]{2,16}$/D', $go) ? '#go=' . $go : '';
 		if ($ref !== '') {
 			$target = preg_match('/^[a-f0-9]{48}$/D', $ref) && preg_match('/^[0-9]{1,6}$/D', $ply)
 				? '#review=' . $ref . '&ply=' . $ply : '#review=invalid';

@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Notification;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
+use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Texts;
 use OCP\IURLGenerator;
 use OCP\Notification\INotification;
@@ -31,6 +32,38 @@ class Notifier implements INotifier {
 	public function prepare(INotification $n, string $languageCode): INotification {
 		if ($n->getApp() !== Application::APP_ID) {
 			throw new UnknownNotificationException();
+		}
+		if ($n->getObjectType() === 'journey') {
+			$type = $n->getSubject();
+			$p = $n->getSubjectParameters();
+			$id = $p['id'] ?? '';
+			if (!in_array($type, JourneyPlan::TYPES, true)) {
+				throw new UnknownNotificationException();
+			}
+			if (!empty($p['expires']) && $p['expires'] <= time()) {
+				throw new \OCP\Notification\AlreadyProcessedException();
+			}
+			$key = $type === 'event' && $id === 'winter' ? 'winter' : $type;
+			$query = match ($type) {
+				'review' => ['review'=>$id, 'ply'=>$p['ply']],
+				'event', 'end' => ['go'=>'event'.$id],
+				'rival', 'coach' => ['go'=>$type.$id],
+				default => ['go'=>$type],
+			};
+			$text = $this->texts->t($languageCode, 'bell.msg.'.$key, ['n'=>JourneyPlan::NAMES[$id] ?? $id]);
+			$prompt = match ($type) {
+				'rival' => 'think.step4',
+				'review' => !empty($p['ply']) ? 'think.step1' : 'think.step2',
+				'goal' => 'think.step5',
+				default => null,
+			};
+			if ($prompt) {
+				$text .= ' '.$this->texts->t($languageCode, $prompt);
+			}
+			$n->setParsedSubject($text)
+				->setLink($this->urls->linkToRouteAbsolute('schachtrainer.page.index', $query))
+				->setIcon($this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg')));
+			return $n;
 		}
 		if ($n->getObjectType() === 'puzzle') {
 			$key = match ($n->getSubject()) {

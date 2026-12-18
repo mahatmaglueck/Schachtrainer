@@ -76,7 +76,7 @@ function rnCard(){
  const body=privateView?
   '<label for="rnText" class="hint">'+esc(T('rn.private'))+'</label><textarea rows="3" maxlength="2000" id="rnText" placeholder="'+esc(T('rn.prompt'))+'"></textarea>'+
   '<div class="rnActions">'+rnButton('rnSave','tour.save',true)+(notes[i]?rnButton('rnDelete','rn.delete'):'')+rnButton('rnShare','rn.share')+'</div><small role="status" id="rnStatus"></small>':
-  '<div class="rnText">'+esc(d.opponent||'')+'</div><button class="btn" type="button" data-rn="'+d.ply+'">'+esc(labels[d.ply])+'</button><div class="rnText">'+esc(d.question||'')+'</div>'
+  '<div class="rnText">'+esc(d.opponent||'')+'</div><button class="btn" type="button" data-rn="'+d.ply+'">'+esc(labels[d.ply])+'</button><div class="rnText">'+esc(d.question||T(d.ply?'think.step1':'think.step2'))+'</div>'
  $('otext').innerHTML='<section id="rnPanel">'+body+'<details id="rnMenu"><summary>'+esc(T('rn.moves'))+'</summary><div class="rnActions rnMoves">'+moves+'</div></details></section>'
  const menu=$('rnMenu')
  menu.open=!!r.open
