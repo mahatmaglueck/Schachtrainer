@@ -32,7 +32,7 @@ function alertMsg(e){MT.msg=String(e&&e.message||e);if(mode=='match')draw()}
 function mtSet(d){const old=MT.d&&MT.d.id==d.id?MT.d.uci.length:-1;MT.d=d;MT.id=d.id;
  if(old>=0&&d.uci.length==old+1&&MT.g.history().length==old){mvUci(MT.g,d.uci[old])}
  else if(old<0||d.uci.length!=MT.g.history().length){MT.g=new Chess();d.uci.forEach(u=>mvUci(MT.g,u));if(old>=0)prevKey=null}}
-async function mtOpen(id,d){if(!mtOK())return;mtStop();
+async function mtOpen(id,d){if(!mtOK())return;rnEpoch++;mtStop();
  if(!d){try{d=await api('/api/matches/'+id)}catch(e){MT.msg=e.message;return}}
  if(view!='spiel'){setView('spiel')}
  oTabOnly();extEnter('match');MT.d=null;MT.sure=false;MT.msg='';MT.g=new Chess();prevKey=null;mtSet(d);flip=(d.my||d.seat)=='b';
@@ -74,5 +74,6 @@ function mtCard(){const d=MT.d;if(!d)return;
  const last=d.uci.length?(()=>{const g=new Chess();d.uci.slice(0,-1).forEach(u=>mvUci(g,u));const n=d.uci.length-1;return`${Math.floor(n/2)+1}${n%2?'…':'.'} ${de(uciSan(g,d.uci[n]))}`})():'';
  let t=MT.msg?esc(MT.msg):d.status=='active'?(d.myTurn?T('mt.yourturn')+(last?` – ${esc(T('mt.last',{m:last}))}`:''):T('mt.wait',{n:esc(d.oppName)})):esc(mtStatus(d));
  $('otext').innerHTML=`<p data-ui="flush">${t}</p>`;
- extRow(MT.sure?T('mt.resign.q'):T('mt.resign'),T('mt.copy'));$('prepa').disabled=d.status!='active';$('prepb').disabled=false;tchSync()}
+ const review=rnMatch(d)
+ extRow(review?T('rn.title'):MT.sure?T('mt.resign.q'):T('mt.resign'),T('mt.copy'),review?'a':'b');$('prepa').disabled=!review&&d.status!='active';$('prepb').disabled=false;tchSync()}
 
