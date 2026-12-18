@@ -984,8 +984,8 @@ function closeEditor(){if($('ced').__done){$('ced').__close();return}$('ced').cl
 function saveEditor(){
  const id=SP.edit,base=allOpp().find(c=>c.id==id),isCustom=!base||base.custom;
  const n=$('cedn').value.trim().slice(0,30),elo=Math.round(+$('cedelo').value);
- if(!n){$('cedmsg').textContent='Bitte einen Namen eingeben.';return}
- if(!(elo>=400&&elo<=2800)){$('cedmsg').textContent='Elo bitte zwischen 400 und 2800.';return}
+ if(!n){$('cedmsg').textContent='Bitte einen Namen eingeben.';$('cedn').focus();return}
+ if(!(elo>=400&&elo<=2800)){$('cedmsg').textContent='Elo bitte zwischen 400 und 2800.';$('cedelo').focus();return}
  const say={};$('cedsay').querySelectorAll('[data-sk]').forEach(t=>{const k=t.dataset.sk;
   if(k=='move'){const m={};t.value.split('\n').forEach(l=>{const i=l.indexOf(':');if(i<1)return;const z=l.slice(0,i).trim().replace(/[+#]/g,''),x=l.slice(i+1).trim();if(z&&x)(m[z]=m[z]||[]).push(x.slice(0,200))});if(Object.keys(m).length)say.move=m;return}
   const v=textToSay(t.value);if(!v.length)return;if(k.includes('.')){const[a,b]=k.split('.');(say[a]=say[a]||{})[b]=v}else say[k]=v});
@@ -1018,8 +1018,8 @@ const PREF_ALL=[...PREFS.w,...PREFS.b];
 function normPref(p){if(PREF_ALL.some(([k])=>k==p))return p;const k=PREF_ALL.find(([k])=>k.startsWith(p)||p.startsWith(k.split(' ')[0]));return k?k[0]:p}
 function prefLines(prefs){const out=new Set();(prefs||[]).forEach(p=>{const e=PREF_ALL.find(([k])=>k==normPref(p));LINES.forEach(({l,g})=>{if(e?e[1](l,g):l.name.includes(p))out.add(l)})});return[...out]}
 function renderPrefChips(id,col,sel){const set=new Set((sel||[]).map(normPref)),list=PREFS[col].map(([k])=>k);const extra=[...set].filter(x=>!list.includes(x));
- $(id).innerHTML=[...list,...extra].map(k=>`<button type="button" class="chip pch${set.has(k)?' on':''}" data-p="${esc(k)}">${esc(k)}</button>`).join('');
- $(id).querySelectorAll('.pch').forEach(b=>b.onclick=()=>b.classList.toggle('on'))}
+ $(id).innerHTML=[...list,...extra].map(k=>`<button type="button" class="chip pch${set.has(k)?' on':''}" aria-pressed="${set.has(k)}" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+ $(id).querySelectorAll('.pch').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',String(b.classList.toggle('on'))))}
 function prefChipsVal(id){return[...$(id).querySelectorAll('.pch.on')].map(b=>b.dataset.p)}
 /* Lieblingsvarianten der eingebauten Gegner auf die Auswahlnamen umstellen */
 CHARS.forEach(c=>{c.ow=(c.ow||[]).map(normPref);c.ob=(c.ob||[]).map(normPref)});
@@ -1979,11 +1979,6 @@ function sfMove(fen,skill,ms){
    SF.onLine=l=>{if(l.startsWith('bestmove')){clearTimeout(to);SF.onLine=null;SF.w.postMessage('setoption name Skill Level value 20');const b=l.split(' ')[1];res(b&&b!='(none)'?b:null)}};
    SF.w.postMessage('setoption name Skill Level value '+skill);SF.w.postMessage('position fen '+fen);SF.w.postMessage('go movetime '+ms)})});
  SF.q=job.catch(()=>{});return job;
-}
-function charBook(c){
- const h=game.history({verbose:true}).map(m=>m.from+m.to),prefs=side=='w'?c.ob:c.ow,cands=[];
- DATA.forEach(d=>d.lines.forEach(l=>{if(!prefs.some(p=>l.name.includes(p)))return;if(l.uci.length<=h.length)return;if(h.every((u,i)=>l.uci[i].slice(0,4)==u))cands.push(l)}));
- if(!cands.length)return null;const l=cands[Math.floor(Math.random()*cands.length)];return{u:l.uci[h.length],l};
 }
 /* ================= Dein Schatten: gebaut aus deinen eigenen Partien =================
    Eröffnungen: deine Züge aus deinen Partien (erste 12 Züge), bevorzugt Wege, auf denen du
@@ -4976,7 +4971,15 @@ function hjModal(id,title,body,onDone){let w=$(id);if(!w){w=document.createEleme
  return hjBindDialog(w,opener,onDone)}
 function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
  const oldClick=w.onclick,oldDismiss=dismiss.onclick
- const others=[...document.body.children].filter(el=>el!==w&&!el.inert);others.forEach(el=>el.inert=true);
+ // Der Figureneditor liegt in main. Nur Geschwister entlang des Pfads sperren,
+ // sonst erbt der Dialog selbst inert. Vorherige Sperren bleiben erhalten.
+ const others=[]
+ for(let node=w;node&&node!==document.body;node=node.parentElement){
+  for(const el of node.parentElement.children){
+   if(el===node||el.inert)continue
+   others.push(el);el.inert=true
+  }
+ }
  w.classList.remove('hide');document.body.classList.add('modal-on');
  let mo=null;const done=()=>{if(!w.__done)return;w.__done=null;if(mo)mo.disconnect();others.forEach(el=>el.inert=false);document.body.classList.remove('modal-on');w.onkeydown=null;w.onclick=oldClick;dismiss.onclick=oldDismiss;if(onDone)onDone();if(opener&&opener.isConnected&&!opener.closest('.hide'))try{opener.focus()}catch(e){stErr(e)}};
  w.__done=done;

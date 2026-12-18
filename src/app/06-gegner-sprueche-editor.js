@@ -103,8 +103,8 @@ function closeEditor(){if($('ced').__done){$('ced').__close();return}$('ced').cl
 function saveEditor(){
  const id=SP.edit,base=allOpp().find(c=>c.id==id),isCustom=!base||base.custom;
  const n=$('cedn').value.trim().slice(0,30),elo=Math.round(+$('cedelo').value);
- if(!n){$('cedmsg').textContent='Bitte einen Namen eingeben.';return}
- if(!(elo>=400&&elo<=2800)){$('cedmsg').textContent='Elo bitte zwischen 400 und 2800.';return}
+ if(!n){$('cedmsg').textContent='Bitte einen Namen eingeben.';$('cedn').focus();return}
+ if(!(elo>=400&&elo<=2800)){$('cedmsg').textContent='Elo bitte zwischen 400 und 2800.';$('cedelo').focus();return}
  const say={};$('cedsay').querySelectorAll('[data-sk]').forEach(t=>{const k=t.dataset.sk;
   if(k=='move'){const m={};t.value.split('\n').forEach(l=>{const i=l.indexOf(':');if(i<1)return;const z=l.slice(0,i).trim().replace(/[+#]/g,''),x=l.slice(i+1).trim();if(z&&x)(m[z]=m[z]||[]).push(x.slice(0,200))});if(Object.keys(m).length)say.move=m;return}
   const v=textToSay(t.value);if(!v.length)return;if(k.includes('.')){const[a,b]=k.split('.');(say[a]=say[a]||{})[b]=v}else say[k]=v});

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.76.1 – 2026-12-18
+- Unter Spielen → Spezial lässt sich der Figureneditor wieder bedienen. Eröffnungen auswählen, Eingaben ändern, speichern und abbrechen funktioniert auch per Tastatur. Bei fehlendem Namen oder ungültiger Elo führt der Fokus zum betroffenen Feld.
+- Eigene Gegner berücksichtigen auch Eröffnungsgruppen wie „Königsbauer (1.e4) allgemein“ beim Spielen.
+
 ## 1.76.0 – 2026-12-18
 - Gegnerwahl: Reise und Spezial merken sich ihren zuletzt gewählten Gegner. Ein Wechsel behält Farbe und Zeit. Ohne spielbaren Gegner gibt es eine kurze Erklärung statt einer fremden Figur.
 - Importierte Spieler erscheinen unter Spezial sofort mit ihrem Stand: „Wartet auf Start“, „Wird erstellt · 65 %“ oder „Import fehlgeschlagen“ mit Ursache und „Erneut versuchen“. Fertige Gegner sind danach genau einmal wählbar.

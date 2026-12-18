@@ -411,6 +411,35 @@ async function capture(browser,width,height,theme){
   }
   if(tab==='restzeit')restzeit=await page.locator('#tddur').textContent()
   if(tab==='restplan'){const t=await page.locator('.tdph span').textContent();if(!restzeit||!t.endsWith(restzeit))failures.push([file,'Restzeit verschieden: '+restzeit+' / '+t])}
+  if(tab==='spleer'){
+   // Echte Browseraktionen prüfen die geerbte inert-Sperre, auch bei verschachtelten Dialogen.
+   const create=page.locator('[data-spbuild=create]'),name=page.locator('#cedn')
+   const white=page.locator('#cedow .pch').first(),black=page.locator('#cedob .pch').first()
+   for(const close of ['#cedno','#cedx','Escape']){
+    await create.click()
+    if(close==='Escape')await page.keyboard.press('Escape')
+    else await page.locator(close).click()
+    await page.locator('#ced').waitFor({state:'hidden'})
+    if(!await create.evaluate(b=>document.activeElement===b))throw Error('Fokus nach '+close)
+   }
+   await create.click()
+   await page.locator('#cedok').click()
+   await page.locator('#cedmsg').waitFor()
+   await name.fill('Probefigur')
+   await white.click()
+   if(await white.getAttribute('aria-pressed')!=='true')throw Error('Eröffnung nicht gewählt')
+   await white.click()
+   if(await white.getAttribute('aria-pressed')!=='false')throw Error('Abwahl fehlgeschlagen')
+   await white.press('Space')
+   await black.click()
+   await page.locator('#cedok').click()
+   await page.locator('#spsetup [data-spc][aria-pressed=true]').filter({hasText:'Probefigur'}).waitFor()
+   await page.evaluate(()=>{
+    const id=SPV.d.c,c=JSON.parse(ls.get('ot-chars','{}'))[id]
+    if(c?.ow?.[0]!==PREFS.w[0][0]||c?.ob?.[0]!==PREFS.b[0][0])throw Error('Eröffnungen fehlen')
+    delete CUST[id];saveCust();SPV.last.spezial=null;SPV.d.c=null
+   })
+  }
   if(tab==='spielpartie'){
    try{
     await page.locator('#board').focus()
