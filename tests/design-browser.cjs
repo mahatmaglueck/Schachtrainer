@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -35,6 +35,27 @@ async function capture(browser,width,height,theme){
      if(u.includes('lookIntoFuture=1'))return new Promise(()=>{})
      return f0(u,o)}
     setView('spiel');mtOpen(41,d);if(!TCH.open)document.getElementById('mtchatt').click();await new Promise(r=>setTimeout(r,50));document.getElementById('mtchat').scrollIntoView({block:'center'})})
+   else if(tab==='notizen'){
+    await page.evaluate(()=>{
+     const d={id:43,my:'w',opp:'anna',oppName:'Anna',uci:['e2e4','c7c5','g1f3','d7d6'],status:'done',result:'1-0'}
+     window.api=async u=>u.startsWith('/api/review/')?{moves:d.uci,notes:{1:'Ich wollte das Zentrum besetzen.'},shares:[],side:'w'}:u.startsWith('/api/players')?[{id:'anna',name:'Anna'}]:u==='/api/matches'?[d]:d
+     mtOpen(43,d)
+    })
+    await page.locator('#prepa').click()
+    await page.locator('#rnText').waitFor()
+    await page.locator('#bn').click()
+    await page.locator('#bn').click()
+    await page.locator('#rnText').fill('Ich hatte mit e5 gerechnet. Was ändert sich durch c5?')
+    await page.locator('#rnSave').click()
+    await page.locator('#rnMenu summary').click()
+   }
+   else if(tab==='freigabe'){
+    await page.locator('#rnShare').click()
+    await page.locator('#rnFind').fill('Anna')
+    await page.locator('#rnPeople button').click()
+    if(await page.locator('#rnAsk').inputValue())throw Error('Privater Text im Freigabedialog')
+    await page.locator('#rnAsk').fill('Wie würdest du hier das Zentrum sichern?')
+   }
    else if(tab==='herausforderung')await page.evaluate(async()=>{
     // 1.77.0: offene Herausforderung aus Sicht einer anderen Person
     setMode('learn');const d={id:42,status:'open',creator:'Anna Bergmann',seat:'b',uci:[],link:'https://cloud.example/apps/schachtrainer/match/42',canJoin:true}

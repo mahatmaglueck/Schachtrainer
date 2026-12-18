@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.78.0 – 2026-12-18
+- Nachbesprechung abgeschlossener Partien mit privaten Zugnotizen. Eine Stellung samt Partie und optionaler Frage gezielt für ein Konto freigeben, den Link kopieren und den Zugang wieder entziehen.
+
 ## 1.77.1 – 2026-12-18
 - Private Talk-Chats öffnen erst auf Wunsch. Entwürfe und Antworten bleiben beim richtigen Gegner. Die Suche verwirft veraltete Treffer. Offene Herausforderungen laufen nach sieben Tagen ab.
 

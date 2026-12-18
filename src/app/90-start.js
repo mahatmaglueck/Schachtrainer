@@ -9,6 +9,9 @@ if(window.__NC?.tournament){
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ rnEpoch++
+ if(mode==='match')tchLeave()
+ if(mode==='discuss'){rnClear();mode='learn'}
  JourneyAtlas.unmount();
  if(view==='game'&&v!=='game'){
   if(Z.busy||P.busy){Z.mode='plain';Z.busy=false;P.busy=false;Z.check=null;P.turn=null}
@@ -48,7 +51,7 @@ function setView0(v){
  allB=false;info();renderWhite();renderBlack();if(v=='man')pickOpen(BOOT?!ls.get('ot-pick',''):true);repLabel();BOOT=false;setMode(['drill','learn'].includes(mode)?mode:'learn',true);
 }
 $('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
-document.addEventListener('keydown',e=>{if(view==='training'||view==='heute'||mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('modal-on')||view==='training'||view==='heute'||mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
 
 {const sel=$('zlang');sel.innerHTML=L10N.langs.map(l=>`<option value="${l}"${l==LANG?' selected':''}>${esc(L10N.names[l]||l)}</option>`).join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{ls.set('ot-lang',sel.value);location.reload()}}
 document.documentElement.lang=LANG;applyT();
@@ -58,6 +61,10 @@ gInit();
 if(window.__NC){const zn=$('znav');if(zn&&!$('zflip2')){const b=document.createElement('button');b.className='zarr';b.id='zflip2';b.setAttribute('aria-label',T('menu.flip'));b.title=T('menu.flip');b.innerHTML='<svg class="ic" viewBox="0 0 24 24"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg>';b.onclick=()=>$('zflip').click();zn.appendChild(b)}}
 /* Beim Öffnen immer „Heute“ – außer ein Link führt woandershin */
 setView(/(match|go)=/.test(location.hash)&&['man','game','spiel','gegner','taktik','endspiel','coach','held'].includes(ls.get('ot-view','auto'))?ls.get('ot-view','auto'):'heute');
+if(location.hash.startsWith('#review=')){
+ const parts=/^#review=([a-f0-9]{48})&ply=(\d{1,6})$/.exec(location.hash)
+ if(parts)rnOpen(null,parts[1],+parts[2]);else rnError()
+}
 {const m=/match=(\d+)/.exec(location.hash);if(m)setTimeout(()=>mtOpen(+m[1]),300)}
 {const m=/go=([a-z]+)/.exec(location.hash);if(m)setTimeout(()=>{try{const g=m[1];
  if(g=='imp'){goPartien()}
