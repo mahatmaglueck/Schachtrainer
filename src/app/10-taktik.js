@@ -93,8 +93,12 @@ function tacCard(){
  if(TC.state=='solved')lb='✓ '+lb;
  $('onum').textContent='';$('olabel').innerHTML=TC.own?esc(lb):tacChips();$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st)st.bind($('otext'));tacRate();
  if(TC.state==='try')$('otext').querySelector('.clamp')?.classList.remove('clamp')
- if(TC.own&&['ownError','ownEmpty','ownDone'].includes(TC.state)){
+ if(TC.own&&(['ownError','ownEmpty','ownDone'].includes(TC.state)||TC.state==='off'&&hjMis('own'))){
   const action=TC.state==='ownError'?stT(['Erneut versuchen','Try again']):TC.state==='ownEmpty'?stT(['Meine Partien','My games']):T('train.back')
+  if(hjMis('own')?.k==='hoe1'){
+   extRow(T('learn.examples'),action,'a');if(TC.state==='off')$('prepb').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false
+   $('prepshare')?.classList.add('hide');return
+  }
   extRow('',action)
   $('prepa').classList.add('hide')
   $('prepshare')?.classList.add('hide')
@@ -119,17 +123,21 @@ function tacRecord(ok,from){
  // Weiter ohne Lösungsanzeige ist kein Beleg für eine Schwierigkeit.
  const p=TC.p
  if(!p||(!ok&&(from==null||p.own)))return
+ if(!p.own&&(!ok||TC.help||TC.hinted)){
+  try{studyRemember(p);hjSave()}catch(e){stErr(e)}
+ }
  const result=!ok?'shown':TC.help||TC.hinted?'help':'clean'
  tdEvent(ok?'tac':'tacShown',{puzzle:p.id,themes:p.themes?String(p.themes).split(' '):[],own:!!p.own,focus:TC.focus,result})
 }
 async function tacDone(ok,from){
  tacRecord(ok,from)
- TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p&&TC.p.own?'own':'tac')}catch(e){stErr(e)}
+ TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p?.own?'own':'tac',{id:TC.p?.own?TC.p.own.fen+'|'+TC.p.own.pre:TC.p?.id,focus:TC.focus,themes:String(TC.p?.themes||'').split(/\s+/).filter(Boolean)})}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
   TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();cofCancel();return}
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted})})}catch(e){stErr(e)}
  if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.help||TC.hinted?'Gelöst – mit Hilfe.':'Gelöst! Stark.'):'Das war die Lösung.';cofCancel();if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){
+ if(TC.own&&['off','ownError','ownEmpty','ownDone'].includes(TC.state)&&hjMis('own')?.k==='hoe1')return studyStart('hoe1')
  if(TC.state!=='try'||TC.busy)return
  const want=TC.sol[TC.step]
  if(!want)return

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.61.0 – 2026-12-18
+- Kurze Entscheidungen am Brett ohne Wertungsdruck. An einem späteren Tag kannst du dieselben Ideen mit Schwarz erproben.
+- Reiseaufgaben zählen passende Motive aus verschiedenen Stellungen und das geforderte Endspiel. Bei Fridolin gibt es Ersatzbeispiele, bei Vera zunächst drei Züge mit Schwarz.
+- Die letzte Taktik mit Hilfe und ein eigenes Damenmatt lassen sich unter Herausforderungen ohne neue Wertung nachspielen. Der Elo-Verlauf wird nach dem Trainingseintrag fortgeschrieben.
+- Eine fehlerfreie Lernprobe öffnet den nächsten verfügbaren Trainer. Das bisherige Duell bleibt eine Alternative.
+- Der Tagesplan zieht Schwarz früher heran und berücksichtigt laufende Partien und Reiseziele. Endspiele unterscheiden Übungsziel, Umwandlung und Partieergebnis.
+
 ## 1.60.0 – 2026-12-18
 - Erster Start: Der Rundgang durch die Reiter bleibt auf dem Handy vollständig sichtbar – der Hinweis steht über der unteren Navigation, „Weiter“ und „Überspringen“ sind immer erreichbar. Prolog und Rundgang lassen sich komplett mit der Tastatur bedienen, Escape überspringt sicher.
 - Heute und Tagesplan zeigen dieselbe Restzeit; angefangene Taktik nennt in ihrer Zeile „Noch 2 Min.“.

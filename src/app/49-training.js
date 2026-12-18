@@ -122,6 +122,7 @@ function trainingOptions(){
  const mot=TV.sk?.W?.mot||{}
  const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
  return [
+  ['study','target',T('learn.title'),studySummary(),()=>studyStart(studySet())],
   ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open')],
   ['taktik','puzzle',T('sub.tactics'),T('train.patterns'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')}],
   ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end')],
@@ -146,7 +147,7 @@ function trainingBar(v){
  trainingCurrent=null
  trainingCoach=trainingPending
  const bar=$('trainingBar')
- bar.classList.toggle('hide',!LVIEWS.includes(v)&&!UVIEWS.includes(v))
+ bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
@@ -178,6 +179,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
   extras.push({ic:'cal',t:HL(chapter,'t'),s:hjSideLbl(chapter),done:!hjSideActive(chapter),
    go:()=>{HJ.open=chapter.id;HJ.diary=false;HJ.read=null;goTab('held')}})
  }
+ studyExtras(extras)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
  const plan=tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>

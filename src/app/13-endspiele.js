@@ -20,13 +20,13 @@ function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{const t=(EG.msg?EG.msg+'<br>':'')+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
  extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
-function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end')}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end',{id:ENDG[EG.i].id})}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={help:EG.hinted&&(!prev||prev.help)};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
- if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(e.goal=='mate'||e.goal=='promote',e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
+ if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(true,e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
  const h=g.history({verbose:true}),last=h[h.length-1];
- if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,'Umgewandelt – gewonnen!');return true}if(e.goal=='draw'&&!mine){endFinish(false,'Der Bauer ist durch.');return true}}
- if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?`${e.lim} Züge gehalten – Remis!`:'Zu viele Züge gebraucht.');return true}
+ if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine){endFinish(false,'Der Bauer ist durch.');return true}}
+ if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?T('learn.held',{n:e.lim}):'Zu viele Züge gebraucht.');return true}
  return false}
 async function endTap(n){if(EG.state!='try')return;const r=extSel(n);if(!r)return;
  mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.msg='';if(endCheck())return;
@@ -45,7 +45,7 @@ async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveac
 const olT=(de,en)=>HJ_DE()?de:trRaw(de);
 function olActive(){return OTRAIN&&OTRAIN.name===line.name&&OTRAIN.side===side&&['learn','drill'].includes(mode)?OTRAIN:null}
 function olLimit(){const o=olActive();return o?ST_LEARNING.limit(line,side,o.count):line.san.length}
-function olSpec(only,mentor=coach().id){const x=ST_LEARNING.next(REP,lmGet(),mentor,Date.now(),only);return x?Object.assign({},x,{mentor,name:REP[x.rep].line.name,side:REP[x.rep].side}):null}
+function olSpec(only,mentor=coach().id,daily=false){const x=daily?ST_LEARNING.dailyOpening(REP,lmGet(),mentor,Date.now()):ST_LEARNING.next(REP,lmGet(),mentor,Date.now(),only);return x?Object.assign({},x,{mentor,name:REP[x.rep].line.name,side:REP[x.rep].side}):null}
 function olStage(o){return o.review?olT('Wiederholen','Review'):o.stage==='see'?olT('Kennenlernen','Discover'):o.stage==='guide'?olT('Mit Hilfe üben','Guided practice'):olT('Selbstständig spielen','Recall')}
 function olTitle(o){return olStage(o)+': '+trRaw(o.name)}
 function olDetail(o){return trRaw(o.side==='b'?'Schwarz':'Weiß')+' · '+olT('Die ersten {n} eigenen Züge','Your first {n} moves').replace('{n}',o.count)+' · '+(o.stage==='see'?olT('Zug für Zug mit Erklärung','Step by step with explanations'):o.stage==='guide'?olT('Hinweise erlaubt','Hints welcome'):olT('ohne Fehler und ohne Hinweise','without mistakes or hints'))}
@@ -77,9 +77,10 @@ function olStatus(){
   if(gap!=null)button(olT('Fehlende Züge ansehen','View skipped moves'),()=>{ply=gap;draw()});
  }
  if(o.done){
-  const next=olSpec(o.rep,o.mentor);
+  const mission=hjMis('line')
+  const next=mission?.task.count&&o.stage==='see'?{...o,stage:'recall'}:olSpec(o.rep,o.mentor);
   if(!o.passed)button(olT('Abschnitt wiederholen','Retry section'),()=>olStart(o,!!HJ.train));
-  else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next));
+  else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next,!!mission));
   else{
    const s=ST_LEARNING.segment(lmGet()[o.name],o.side,o.count);
    if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});

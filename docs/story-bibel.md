@@ -42,7 +42,7 @@ Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Ho
 
 ### Trainer (COACHES)
 
-| Trainer | Wesen | Lehrt vor allem | Prüfung (siehe 6) |
+| Trainer | Wesen | Lehrt vor allem | Freiwilliges Duell (siehe 6) |
 |---|---|---|---|
 | Gustav | blind, runde dunkle Brille, zählt Schritte, liebevoll unsicher | Vorstellungskraft, Mut | Blindschach-Light |
 | Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Gewinn durch Umwandlung |
@@ -90,7 +90,7 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
 | Format | Regel | Daten |
 |---|---|---|
-| **Trainer-Prüfung** | Neuen Trainer gibt es nur, wenn man den alten Lehrer schlägt und dabei seinen Aspekt erfüllt. Lehrer spielt auf eigener Elo + ~100. Teilerfolg: Aspekt erfüllt, aber nicht gewonnen. | Aspekt je Trainer (Tabelle 3) |
+| **Trainer-Prüfung** | Nach dem Reiseschritt genügt eine Lernprobe ohne Hilfe oder das bisherige Duell. Für Erna einen Turm retten, für Theo umwandeln, für Fridolin zwei Schlagentscheidungen treffen, für Irina die Drohung auf f7 abwehren und das Matt ausnutzen. Im Duell gilt der bisherige Aspekt. Lehrer spielt auf eigener Elo + ~100. Teilerfolg: Aspekt erfüllt, aber nicht gewonnen. | Aspekt je Trainer (Tabelle 3) |
 | **Rivalen kehren zurück** | Ein besiegter Boss kommt nach einiger Zeit **+200 Elo** stärker zurück („Ich habe geübt!“), mit neuer Lieblingseröffnung. | Figur, Stufe, neue Eröffnung |
 | **Jahreszeiten** | Je Saison ein Ort, eine Eröffnung, ein Minispiel, eine Saisonfigur. | wie Kapitel |
 | **Archiv der Meister** | Berühmte gemeinfreie Partien nachspielen, Schlüsselzüge finden. | PGN + 3–5 Schlüsselzüge |
