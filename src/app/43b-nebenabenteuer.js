@@ -31,7 +31,7 @@ function nbTile(e){
  if(e.kind==='mini'){
   const d=MG[e.id],ch=HCH[mgChIdx(e.id)],opp=CHARS.find(c=>c.id===d.opp)
   img=hjImg('p-'+(d.opp==='schatten'?'held':d.opp),icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'sm')
-  title=esc(mgT(d.t));status=esc((opp?opp.n:d.opp)+' · '+mgT(d.place));attr=`data-mg="${e.id}"`;stars=nbStars(mgStars(e.id))
+  title=esc(mgT(d.t));status=esc((opp?opp.n:d.opp)+' · '+mgT(d.place));attr=`data-mg="${e.id}"`;stars=`<small class="nbAim">${esc(T('mini.'+e.id))}</small>`+nbStars(mgStars(e.id))
   // Der Schatten schweigt: seine Zeile ist Erzählung, kein Zitat.
   if(d.line)stars=(d.opp==='schatten'?`<span class="nbLine">${esc(mgT(d.line))}</span>`:`<q class="nbLine">${esc(mgT(d.line))}</q>`)+stars
  }else if(e.kind==='rival'){

@@ -231,12 +231,14 @@ function hjEloGame(){
  let d=Math.round(K*(sc-E));if(!d&&sc!=E)d=sc>E?1:-1;
  HJ.s.elo=Math.max(100,R+d);HJ.s.eloN=(HJ.s.eloN||0)+1;HJ.s.eloBest=Math.max(HJ.s.eloBest||0,HJ.s.elo);
  if(won&&!CO.used&&!HJ.s.duel&&!EX.on)try{studyGame(game,side)}catch(e){stErr(e)}
+ let lesson=''
+ if(!CO.used&&!HJ.s.duel&&!EX.on)try{lesson=spLearningResult(game,side,spLearningGoal())}catch(e){stErr(e)}
  trainingRecord();
  (HJ.s.eloH=HJ.s.eloH||[]).push({t:Date.now(),r:HJ.s.elo,d,o:c.id,s:sc});if(HJ.s.eloH.length>60)HJ.s.eloH.splice(0,HJ.s.eloH.length-60);
  try{hjGameAch(won,draw,c,R)}catch(x){}
- const txt=(d>=0?'+':'−')+Math.abs(d)+' Elo → '+HJ.s.elo;HJ.eloT={s:txt,ts:Date.now()};hjSave();return{d,won,draw,n:c.n,txt}}
+ const txt=(d>=0?'+':'−')+Math.abs(d)+' Elo → '+HJ.s.elo;HJ.eloT={s:txt,ts:Date.now()};hjSave();return{d,won,draw,n:c.n,txt,lesson}}
 function hjGameEnd(){const dl=HJ.s.duel;let e=null;try{e=hjEloGame()}catch(x){}try{hjEnd()}catch(x){}
- if(e&&!dl){HJ.eloT=null;hjToast(HJT(e.won?'elowin':e.draw?'elodraw':'eloloss',{n:e.n}),e.txt)}}
+ if(e&&!dl){HJ.eloT=null;hjToast(HJT(e.won?'elowin':e.draw?'elodraw':'eloloss',{n:e.n}),e.txt+(e.lesson?' · '+e.lesson:''))}}
 function hjEloD(d){return d==null?'':(d>=0?'+':'−')+Math.abs(d)}
 
 /* ---------- Ansicht ---------- */

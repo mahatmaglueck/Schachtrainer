@@ -542,6 +542,10 @@ async function checkThinkB(w){
   assert.equal(run("tdReason({action:'study',set:'intro'})"),'')
   run("HJ.s.study=window.__prior174")
  }
+ assert.ok(run("MG_IDS.every(id=>nbTile({kind:'mini',id}).includes(T('mini.'+id)))"))
+ assert.equal(run("spLearningResult(new Chess(),'w','mate')"),'')
+ assert.equal(run("(()=>{const g=new Chess('6k1/8/n7/8/8/8/8/R5K1 w - - 0 1');mvUci(g,'a1a6');return spLearningResult(g,'w','take')})()"),run("T('bot.take',{sq:'a6'})"))
+ assert.equal(run("(()=>{const g=new Chess('6k1/1p6/n7/8/8/8/8/R5K1 w - - 0 1');mvUci(g,'a1a6');return spLearningResult(g,'w','take')})()"),'')
  // 06 · eine passende Leitfrage je Situation
  assert.equal(pick('k7/8/8/8/8/8/1q6/K7 w'),2,'Schach: Abwehr zuerst')
  assert.equal(pick('k7/8/8/3p4/4N3/8/8/K7 w'),2,'bedrohte Figur')
