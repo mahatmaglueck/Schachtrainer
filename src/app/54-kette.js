@@ -71,7 +71,7 @@ function chainCur(){const log=HJ.s.chain;return log?.cur&&log.items?.[log.cur]||
 function chainMake(x,g){
  return{t:x.t,fen:x.fen,pre:x.pre,best:x.best,mine:x.mine,color:g.my_color,game:g.id,at:g.played_at,day:hjToday()}
 }
-// Höchstens eine offene Kette. Eine neue entsteht erst, wenn die alte in einer Partie angewendet wurde.
+// Höchstens eine offene Kette. Eine neue entsteht erst, wenn alle Schritte abgeschlossen sind (chainNext = 'done').
 async function chainSync(){
  if(!window.__SERVER||!TV.data||CHAIN.busy||!HJ.s)return false
  const log=chainLog(),before=JSON.stringify(log)
@@ -79,7 +79,7 @@ async function chainSync(){
  const moved=JSON.stringify(log)!==before
  if(moved)hjSave()
  const cur=chainCur()
- if(cur&&!cur.app)return moved
+ if(cur&&chainNext(cur)!=='done')return moved
  const pick=chainPick()
  if(!pick?.games.length)return moved
  CHAIN.busy=true
@@ -99,28 +99,48 @@ async function chainSync(){
  return moved
 }
 /* Anwendung: nur weitere Partien nach dem Lösen der Originalstellung, mit Farbe und Analyse.
-   Eine erneut importierte Quellpartie (gleicher Zeitpunkt) zählt nicht. */
+   Eine erneut importierte Partie (gleicher Zeitpunkt wie die Quelle oder eine schon gezählte) zählt nicht.
+   Jede Beobachtung bleibt erhalten (item.apps); item.app bleibt die erste Beobachtung wie in 1.70.0. */
 function chainApply(log=HJ.s.chain){
  for(const item of Object.values(log?.items||{})){
-  if(item.app||!item.orig?.t)continue
+  if(!item.orig?.t)continue
+  const apps=item.apps||=(item.app?[{...item.app}]:[])
   const games=(TV.data?.games||[]).filter(g=>g&&g.id!==item.game&&!g.bad&&['w','b'].includes(g.my_color)&&
    g.played_at>item.at&&g.played_at*1000>item.orig.t).sort((a,b)=>a.played_at-b.played_at||a.id-b.id)
-  const none=new Set(item.none||[]),raw=new Set(item.raw||[])
+  // Frühere Einstufungen bleiben, solange die Partie nicht neu geliefert wird (die Liste ist begrenzt).
+  const ids=new Set(games.map(g=>g.id)),keep=x=>(item[x]||[]).filter(id=>!ids.has(id))
+  const seen=new Set(apps.map(x=>x.at)),none=keep('none'),raw=keep('raw'),when={...item.when}
+  for(const id of [...none,...raw])if(when[id])seen.add(when[id])
   for(const g of games){
+   if(seen.has(g.played_at))continue
+   seen.add(g.played_at)
    const occ=g.summary?.mot&&g.summary.occ?.[item.t]
-   if(!Array.isArray(occ)||occ.length!==2){raw.add(g.id);continue}
-   raw.delete(g.id)
-   if(occ[0]>0){item.app={game:g.id,at:g.played_at,n:occ[0],ok:Math.min(occ[0],occ[1])};break}
-   none.add(g.id)
+   if(!Array.isArray(occ)||occ.length!==2){raw.push(g.id);when[g.id]=g.played_at;continue}
+   if(occ[0]>0){apps.push({game:g.id,at:g.played_at,n:occ[0],ok:Math.min(occ[0],occ[1])});continue}
+   none.push(g.id);when[g.id]=g.played_at
   }
-  item.none=[...none];item.raw=[...raw]
+  apps.sort((a,b)=>a.at-b.at)
+  item.app||=apps[0]
+  if(!item.app)delete item.app
+  Object.assign(item,{none,raw,when})
  }
 }
+// Ab wann eine Anwendung zählt: nach der selbstständigen Wiederholung bzw. nach dem letzten erneuten Üben.
+function chainFrom(item){
+ if(!item.rep?.solo)return null
+ const [y,m,d]=(item.rep.day||'1970-01-01').split('-').map(Number)
+ return Math.max(item.rep.t||new Date(y,m-1,d).getTime(),item.again?.t||0)
+}
+function chainAppAfter(item){const t=chainFrom(item);return t==null?null:(item.apps||[]).find(x=>x.at*1000>t)||null}
+function chainEarly(item){const t=chainFrom(item);return(item.apps||[]).filter(x=>t==null||x.at*1000<=t)}
 function chainNext(item,today=hjToday()){
  if(!item.orig)return'orig'
  if(!item.cmp)return'cmp'
- if(!item.rep?.solo)return today>=item.rep.due?'rep':'wait'
- return item.app?'done':'game'
+ if(!item.rep?.solo)return item.rep&&today>=item.rep.due?'rep':'wait'
+ const r=chainAppAfter(item)
+ if(!r)return'game'
+ // Eine verpasste Gelegenheit ist kein Erfolg: erneut üben, dann auf die nächste Partie warten.
+ return r.ok>0?'done':'again'
 }
 // Originalstellung als offene Aufgabe: nur der Analysezug gilt sicher als gut, der eigene Partiezug als Fehler.
 function chainOpen(item){
@@ -133,18 +153,25 @@ function chainOpen(item){
 function chainRun(step){
  const item=chainCur()
  if(!item)return
- const id=step==='cmp'?CHAIN_CMP[item.t]+'-'+item.color:chainOpen(item)
+ const id=step==='cmp'?CHAIN_CMP[item.t]+'-'+item.color:['orig','rep','again'].includes(step)?chainOpen(item):null
  if(!id||!OPEN[id])return
  studyStart('chain',null,id)
  STUDY.chain={sig:HJ.s.chain.cur,step}
 }
+/* Bewertung der Originalstellung. Der belegte Analysezug gilt immer, der eigene Partiezug nie.
+   Andere Züge gelten nur, wenn sie das Ziel nachweislich erreichen: Matt; oder bei „Figur retten“/„Matt verhindern“
+   kein zugelassenes Matt und kein Materialverlust nach vollständigem Schlagabtausch. Sonst neutral (unclear). */
 function chainJudge(g,o,u){
  const c=o.chain,j=openJudge(g,{theme:o.theme},u)
  if(!j)return null
  if(u===c.best)return{r:'good',why:'best',reply:j.reply}
  if(u===c.mine)return{r:'bad',why:'mine',reply:j.reply}
  if(j.r==='good'&&j.why==='mate')return j
- if(j.r==='bad'&&(j.why==='mate'||j.why==='miss'&&c.mate1))return j
+ if(j.r==='bad')return j
+ if(o.theme==='save'||o.theme==='defend'){
+  const a=new Chess(g.fen());mvUci(a,u)
+  if(!openMate(a)&&openWorst(a).loss===0)return{r:'good',why:o.theme,reply:j.reply}
+ }
  return{r:'unclear',reply:j.reply}
 }
 // Abschluss eines Schritts. Ein Abbruch vor dem Lösen speichert nichts.
@@ -155,9 +182,10 @@ function chainDone(s){
  if(s.chain.step==='orig')item.orig||=rec
  else if(s.chain.step==='cmp')item.cmp||=rec
  else if(s.chain.step==='rep'&&item.rep&&today>=item.rep.due&&!item.rep.solo){
-  if(rec.solo)Object.assign(item.rep,{day:today,solo:true})
+  if(rec.solo)Object.assign(item.rep,{day:today,solo:true,t:rec.t})
   else Object.assign(item.rep,{due:studyAddDay(today,1),tries:(item.rep.tries||0)+1})
  }
+ else if(s.chain.step==='again'&&chainNext(item,today)==='again')item.again={day:today,solo:rec.solo,t:rec.t,n:(item.again?.n||0)+1}
  if(item.orig&&item.cmp&&!item.rep)item.rep={due:studyAddDay(item.orig.day>item.cmp.day?item.orig.day:item.cmp.day,STUDY_GAPS[1])}
  chainApply()
  hjSave()
@@ -166,20 +194,29 @@ function chainDate(at){try{return new Date(at*1000).toLocaleDateString(LANG||'de
 function chainDay(day){const [y,m,d]=day.split('-').map(Number);try{return new Date(y,m-1,d).toLocaleDateString(LANG||'de',{day:'numeric',month:'short'})}catch(e){return day}}
 function chainStepText(r){return r?T(r.solo?'chain.solo':'chain.help')+' · '+chainDay(r.day):T('chain.open')}
 // „Passende nächste Übung“ im Profil. Ohne Kette nichts, ohne Analyse keine Aussage zur Anwendung.
+function chainAppText(r){
+ return T(r.ok===r.n?'chain.app.ok':r.ok?'chain.app.part':'chain.app.miss',{d:chainDate(r.at),n:r.n,m:r.ok})
+}
 function chainHTML(){
  const item=chainCur()
  if(!item)return''
- const today=hjToday(),next=chainNext(item,today)
+ const today=hjToday(),next=chainNext(item,today),from=chainFrom(item),r=chainAppAfter(item)
+ const after=id=>from!=null&&(item.when?.[id]||0)*1000>from
  let app
- if(item.app)app=T(item.app.ok===item.app.n?'chain.app.ok':item.app.ok?'chain.app.part':'chain.app.miss',{d:chainDate(item.app.at),n:item.app.n,m:item.app.ok})
+ if(r)app=chainAppText(r)
  else if(!item.orig)app=T('chain.app.after')
- else if(item.none?.length)app=T('chain.app.none',{n:item.none.length})
+ else if(!item.rep?.solo)app=T('chain.app.later')
+ else if((item.none||[]).some(after))app=T('chain.app.none',{n:item.none.filter(after).length})
  else app=T('chain.app.wait')
- const raw=!item.app&&item.raw?.length?`<small>${esc(T('chain.app.raw',{n:item.raw.length}))}</small>`:''
+ const rawN=(item.raw||[]).filter(id=>from==null||after(id)).length
+ const extra=[...chainEarly(item).slice(-2).map(x=>T('chain.app.early',{t:chainAppText(x)})),
+  ...(next==='game'&&item.again?[T('chain.again.done',{d:chainDay(item.again.day)})]:[]),
+  ...(!r&&rawN?[T('chain.app.raw',{n:rawN})]:[])]
  const rep=item.rep?.solo?chainStepText({solo:true,day:item.rep.day}):item.rep?T('chain.rep.due',{d:chainDay(item.rep.due)}):T('chain.open')
  const rows=[['orig',chainStepText(item.orig)],['cmp',chainStepText(item.cmp)],['rep',rep],['app',app]]
- const go=['orig','cmp','rep'].includes(next)?`<button type="button" class="btn" id="chainGo" data-step="${next}">${esc(T('chain.go.'+next))} ${icon('chevron','devGo')}</button>`:''
+ const cur=next==='again'?'app':next
+ const go=['orig','cmp','rep','again'].includes(next)?`<button type="button" class="btn" id="chainGo" data-step="${next}">${esc(T('chain.go.'+next))} ${icon('chevron','devGo')}</button>`:''
  return`<div class="tvChain" data-next="${next}"><p><b>${esc(T('chain.title.'+item.t))}</b></p>
  <small>${esc(T('chain.source',{d:chainDate(item.at)}))}</small>
- <ol class="tvChainSteps">${rows.map(([k,v])=>`<li data-step="${k}"${k===next?' aria-current="step"':''}><span>${esc(T('chain.step.'+k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${raw}${go}</div>`
+ <ol class="tvChainSteps">${rows.map(([k,v])=>`<li data-step="${k}"${k===cur?' aria-current="step"':''}><span>${esc(T('chain.step.'+k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${extra.map(x=>`<small class="tvChainNote">${esc(x)}</small>`).join('')}${go}</div>`
 }

@@ -31,18 +31,46 @@ for(const x of OPEN_SRC){
  OPEN[x.id+'-b']={id:x.id+'-b',theme:x.theme,pre:openMirrorFen(pre),last:last&&openMirrorUci(last),good:x.good?x.good.map(openMirrorUci):null}
 }
 function openBoard(id){const o=OPEN[id],g=new Chess(o.pre);if(o.last)mvUci(g,o.last);return g}
-function openMate(g){return g.moves({verbose:true}).find(x=>{const c=new Chess(g.fen());c.move(x.san);return c.in_checkmate()})}
-// Größter Materialverlust durch einen legalen gegnerischen Schlag, mit eigenem Rückschlag verrechnet.
+// chess.js kennzeichnet Mattzüge in der SAN mit „#“.
+function openMate(g){return g.moves({verbose:true}).find(x=>x.san.endsWith('#'))}
+/* 1.71.0: Schlagabtausch auf einem Feld (SEE) mit legalen Zügen: der jeweils billigste Schläger zuerst, jede Seite darf aufhören.
+   Gefesselte Verteidiger zählen damit nicht. Ergebnis aus Sicht der Seite am Zug. */
+const OPEN_ORDER={p:1,n:3,b:3,r:5,q:9,k:100}
+function openSee(g,sq){
+ const caps=g.moves({verbose:true}).filter(x=>x.to===sq&&x.captured)
+ if(!caps.length)return 0
+ const x=caps.sort((p,q)=>OPEN_ORDER[p.piece]-OPEN_ORDER[q.piece])[0],b=new Chess(g.fen())
+ b.move(x.san)
+ return Math.max(0,OPEN_VAL[x.captured]-openSee(b,sq))
+}
+// Größter Materialgewinn des Gegners durch einen Schlag, mit allen Rückschlägen auf dem Feld verrechnet.
 function openWorst(a){
  let loss=0,line=null
  for(const x of a.moves({verbose:true}).filter(x=>x.captured)){
   const b=new Chess(a.fen());b.move(x.san)
-  const back=b.moves({verbose:true}).some(y=>y.to===x.to),gain=OPEN_VAL[x.captured]-(back?OPEN_VAL[x.piece]:0)
+  const gain=OPEN_VAL[x.captured]-openSee(b,x.to)
   if(gain>loss){loss=gain;line=x.from+x.to}
  }
  return{loss,line}
 }
-// good | bad | unclear, mit Grund und einer legalen Gegenantwort.
+// Bester eigener Gewinn mit einem Zug (Schlag oder Umwandlung), nach vollständigem Schlagabtausch.
+function openBack(b){
+ let best=0
+ for(const x of b.moves({verbose:true}).filter(x=>x.captured||x.promotion)){
+  const c=new Chess(b.fen());c.move(x.san)
+  const gain=(x.captured?OPEN_VAL[x.captured]:0)+(x.promotion?OPEN_VAL[x.promotion]-1:0)-openSee(c,x.to)
+  if(gain>best)best=gain
+ }
+ return best
+}
+// Erzwungenes Matt in zwei: jede legale Antwort erlaubt ein Matt in einem Zug.
+function openMate2(a){
+ const r=a.moves({verbose:true})
+ return r.length>0&&r.every(x=>{const b=new Chess(a.fen());b.move(x.san);return!!openMate(b)})
+}
+/* good | bad | unclear, mit Grund und – nur wenn belegt – einer Gegenantwort.
+   „bad“ nur bei sicherem Nachweis: zugelassenes Matt, verpasstes vorhandenes Matt oder Materialverlust nach vollständigem Schlagabtausch,
+   ohne eigene Mattantwort (Zwischenzug, Gegenangriff). Alles Übrige bleibt ohne Fehlwertung. */
 function openJudge(g,o,u){
  const a=new Chess(g.fen()),m=mvUci(a,u)
  if(!m)return null
@@ -50,19 +78,33 @@ function openJudge(g,o,u){
  const mt=openMate(a)
  if(mt)return{r:'bad',why:'mate',reply:mt.from+mt.to}
  const w=openWorst(a),net=(m.captured?OPEN_VAL[m.captured]:0)-w.loss
- const any=a.moves({verbose:true}).sort((x,y)=>(y.captured?1:0)-(x.captured?1:0))[0],reply=w.line||(any?any.from+any.to:null)
- if(o.theme==='mate')return{r:'bad',why:'miss',reply}
- if(w.loss>0&&net<0)return{r:'bad',why:'loss',reply:w.line}
+ // Opfer mit Mattfolge: jede Antwort erlaubt Matt.
+ if((net<0||o.theme==='mate')&&openMate2(a))return{r:'good',why:'mate'}
+ if(o.theme==='mate')return openMate(g)?{r:'bad',why:'miss',reply:w.line}:{r:'unclear',reply:w.line}
+ if(w.loss>0&&net<0){
+  // Nach dem besten Schlag des Gegners ein eigenes Matt oder ein Rückgewinn (Ablenkung, Zwischenzug, Umwandlung):
+  // zu verwickelt für ein sicheres Urteil.
+  // Schach und Umwandlung erzwingen Antworten, die ein Schlagabtausch nicht abbildet. Ebenso ein eigenes Schach danach.
+  const b=new Chess(a.fen());mvUci(b,w.line)
+  const far=m.piece==='p'&&(m.color==='w'?+m.to[1]>=6:+m.to[1]<=3)
+  if(a.in_check()||m.promotion||far||openMate(b)||net+openBack(b)>=0||b.moves({verbose:true}).some(x=>x.san.includes('+')))return{r:'unclear',reply:w.line}
+  return{r:'bad',why:'loss',reply:w.line}
+ }
+ const reply=w.line
  if(o.good)return o.good.includes(u)?{r:'good',why:o.theme,reply}:{r:'unclear',reply}
  if(o.theme==='defend'||o.theme==='save')return{r:'good',why:o.theme,reply}
  if(o.theme==='win')return net>0?{r:'good',why:'win',reply}:{r:'unclear',reply}
  if(o.theme==='exchange')return m.captured&&net>=0?{r:'good',why:'exchange',reply}:{r:'unclear',reply}
  return{r:'unclear',reply}
 }
+// Eine Entscheidung je Aufgabentyp – für Bewertung und Hilfe gleichermaßen (Partieketten: chainJudge).
+function openDecide(g,o,u){return o.chain?chainJudge(g,o,u):openJudge(g,o,u)}
 function openMoves(g){return g.moves({verbose:true}).map(x=>x.from+x.to+(x.promotion||''))}
 function openSplit(g,o){
  const out={good:[],bad:[],unclear:[]}
- for(const u of openMoves(g))out[openJudge(g,o,u).r].push(u)
+ for(const u of openMoves(g))out[openDecide(g,o,u).r].push(u)
+ // Ein belegter Analysezug steht vorn.
+ if(o.chain&&out.good.includes(o.chain.best))out.good=[o.chain.best,...out.good.filter(x=>x!==o.chain.best)]
  // Verlockende Fehler zuerst: Schläge und Schachgebote.
  const lure=u=>{const c=new Chess(g.fen()),m=mvUci(c,u);return m&&(m.captured||c.in_check())?0:1}
  out.bad.sort((x,y)=>lure(x)-lure(y))
@@ -78,7 +120,7 @@ function openAnswer(u){
  const s=STUDY,o=OPEN[s.id]
  if(s.done||s.follow)return
  sel=null
- const j=o.chain?chainJudge(s.g,o,u):openJudge(s.g,o,u)
+ const j=openDecide(s.g,o,u)
  if(!j)return
  // Erste eigene Entscheidung, unabhängig von späteren Versuchen. Partieketten speichern getrennt (HJ.s.chain).
  if(s.kind==='chain')s.chainFirst||=j.r
@@ -94,11 +136,14 @@ function openAnswer(u){
 }
 // Methodische Hilfe nur auf Wunsch. Jeder Mentor auf seine Art, die Bewertung bleibt dieselbe.
 function openHelp(){
- const s=STUDY,o=OPEN[s.id]
- if(s.done||s.follow||s.helped)return
+ const s=STUDY,o=OPEN[s?.id]
+ // Nur in Lernaufgaben, nie in Live- oder Freundespartien.
+ if(view!=='study'||!o||s.done||s.follow||s.helped)return
  s.help=s.helped=true
  const id=studyCoach().id,sp=openSplit(s.g,o),good=sp.good[0],m=studyMove
- if(id==='erna'){s.note=T('help.erna',{m:m(good)});hintSq=good.slice(0,2)}
+ // Ohne sicher gute Lösung keine erfundene Empfehlung: dann nur die Denkfrage.
+ if(!good)s.note=thinkText(s.g,'')
+ else if(id==='erna'){s.note=T('help.erna',{m:m(good)});hintSq=good.slice(0,2);s.shownMove=good}
  else if(id==='theo'){const pair=[good,sp.bad[0]||sp.good[1]||sp.unclear[0]].filter(Boolean).sort();s.note=T('help.theo',{a:m(pair[0]),b:m(pair[1]||pair[0])})}
  else if(id==='fridolin')s.note=T('help.fridolin',{a:m(sp.bad[0]||good)})
  else if(id==='gustav'&&s.g.history().length){const h=s.g.history({verbose:true}).pop();s.note=T('help.gustav',{m:m(h.from+h.to)})}
