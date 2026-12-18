@@ -42,13 +42,13 @@ Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Ho
 
 ### Trainer (COACHES)
 
-| Trainer | Wesen | Lehrt vor allem | Denkfrage am Brett | Freiwilliges Duell (siehe 6) |
-|---|---|---|---|---|
-| Gustav | blind, runde dunkle Brille, zählt Schritte, liebevoll unsicher | Vorstellungskraft, Mut | Veränderungen sehen: „Was ist jetzt anders als vor dem Zug?“ | Blindschach-Light |
-| Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Sicherheit: „Wer könnte deinen Turm danach schlagen?“ | Gewinn durch Umwandlung |
-| Theo | senfgelber Pullover, Bleistift hinterm Ohr, ehrlich | Taktik, saubere Züge | Kandidaten vergleichen: „Welche zwei Züge würdest du prüfen?“ (Zahl nur, wenn sie passt) | Gewinn ohne Patzer |
-| Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | Gegenantwort: „Welche Antwort könnte Ihren Plan widerlegen?“ | 8 Züge Repertoire, dann Sieg |
-| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“ | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | Gewinn im Endspiel |
+| Trainer | Wesen | Lehrt vor allem | Denkfrage am Brett | Lehrmethode bei Hilfe (offene Aufgaben) | Freiwilliges Duell (siehe 6) |
+|---|---|---|---|---|---|
+| Gustav | blind, runde dunkle Brille, zählt Schritte, liebevoll unsicher | Vorstellungskraft, Mut | Veränderungen sehen: „Was ist jetzt anders als vor dem Zug?“ | fragt nach der Veränderung durch den letzten Zug | Blindschach-Light |
+| Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Sicherheit: „Wer könnte deinen Turm danach schlagen?“ | führt einen Zug vor und lässt ihn selbst ausführen | Gewinn durch Umwandlung |
+| Theo | senfgelber Pullover, Bleistift hinterm Ohr, ehrlich | Taktik, saubere Züge | Kandidaten vergleichen: „Welche zwei Züge würdest du prüfen?“ (Zahl nur, wenn sie passt) | vergleicht zwei plausible Kandidaten | Gewinn ohne Patzer |
+| Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | Gegenantwort: „Welche Antwort könnte Ihren Plan widerlegen?“ | fragt in Sie-Form nach der Gegenantwort | 8 Züge Repertoire, dann Sieg |
+| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“ | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | lässt die Stellung selbst beurteilen | Gewinn im Endspiel |
 
 **Regel:** Eine neue Figur braucht ein Porträt (`img/hero/p-<id>.jpg`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
 
