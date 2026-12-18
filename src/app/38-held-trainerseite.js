@@ -27,13 +27,21 @@ function devPlan(r){let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch
  if(!same)return'conflict'
  if(!Array.isArray(p.ids)||p.ids.join()!==(r.ids||[]).join()||p.from!==r.from||p.to!==r.to)return'none'
  return'link'}
+function devMissing(n){const k=3-n;return k===1?T('prof.trend.missing1'):T('prof.trend.missing',{n:k})}
+function devHow(o){
+ const rows=[T('prof.how')]
+ if(o.state==='few')rows.push(T('dev.minimum',{n:o.n}))
+ if(o.other)rows.push(stT(['Es zählen analysierte Partien der letzten 28 Tage, in denen du eine eigene Farbe hattest und die Analyse Fehlermotive erkannt hat – höchstens die letzten fünf. Neue Partien holst du unter „Meine Partien“.','Analysed games from the last 28 days count if you played one of the colours and the analysis found mistake motifs – at most the last five. Fetch new games under “My games”.']))
+ return`<details class="tvFromWhy"><summary>${esc(T('prof.howTitle'))}</summary>${rows.map(r=>`<p>${esc(r)}</p>`).join('')}</details>`
+}
 function devHTML(){const o=devObs()
  if(o.state==='loading'||o.state==='none')return''
- if(o.state==='few')return`<section class="tvFrom"><p class="tvFromMin">${o.other?esc(stT(['Für einen Hinweis fehlen noch passende Analysen','A hint still needs suitable analyses']))+' · ':''}${esc(T('dev.minimum',{n:o.n}))}</p>${o.other?`<details class="tvFromWhy"><summary>${esc(stT(['Welche Partien zählen?','Which games count?']))}</summary><p>${esc(stT(['Es zählen analysierte Partien der letzten 28 Tage, in denen du eine eigene Farbe hattest und die Analyse Fehlermotive erkannt hat – höchstens die letzten fünf. Neue Partien holst du unter „Meine Partien“.','Analysed games from the last 28 days count if you played one of the colours and the analysis found mistake motifs – at most the last five. Fetch new games under “My games”.']))}</p></details>`:''}</section>`
+ // 1.76.0 (08): eine Aussage zur Datenlage; Berechnung hinter „Wie wird das ermittelt?“
+ if(o.state==='few')return`<section class="tvFrom"><p class="tvNeedWhy">${esc(devMissing(o.n))}</p>${devHow(o)}</section>`
  if(o.plan==='conflict')return''
  const r=o.r
  return`<section class="tvFrom" aria-labelledby="tvFromH"><div class="tvFromH"><h3 id="tvFromH">${esc(T('dev.fromGames'))}</h3><small>${esc(o.range)}</small></div>
-  <p>${esc(T('dev.'+r.motif,{n:r.hits,m:r.total}))}</p>
+  <p>${esc(T('dev.'+r.motif,{n:r.hits,m:r.total}))}</p>${devHow(o)}
   ${o.plan==='link'?`<div class="tvFromPlan"><b>${esc(T('dev.planned',{theme:tvTheme(r.theme)}))}</b><button type="button" class="btn" id="devPlan">${esc(T('train.preview'))} ${icon('chevron','devGo')}</button></div>`:''}</section>`}
 function tvDevelopment(){
  const block=$('tvDevelopment'),cards=[...$('tvprog').querySelectorAll('.tvpg')]
@@ -57,19 +65,23 @@ function tvDevelopment(){
  // 1.70.0: Reihenfolge belegte Fähigkeiten, Übungsbedarf, nächste Übung, Verlauf. Nur Lesen, kein Tagesplan.
  const part=(k,body,title='prof.part.'+k)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
  const groups=studyProfile(true)
- const skills=groups.solo+(groups.solo&&groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>`:'')+groups.practice||`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p>`
+ const chain=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()
+ // 1.76.0 (07): Gibt es eine konkrete Übung, steht ihr nächster Schritt zuerst; allgemeine Aufforderungen weichen einem Hinweis zur Datenlage.
+ const skills=groups.solo+(groups.solo&&groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>`:'')+groups.practice||`<p class="tvPartNote">${esc(T(chain?'prof.skills.noneShort':'prof.skills.none'))}</p>`
  const obs=(()=>{try{return devObs()}catch(e){stErr(e);return{state:'loading'}}})()
  const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
-  (obs.state==='few'?`<p class="tvPartNote tvNeedWhy">${esc(T('dev.missing',{n:3-obs.n}))}</p>`:obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>`:'')
- const chain=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()
+  (obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>${devHow(obs)}`:'')
  const start=!groups.solo&&!groups.practice&&!chain&&obs.state==='few'&&!obs.n
  const next=chain||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
+ const P={skills:part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle'),
+  need:part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`),next:part('next',next),
+  charts:part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
+  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}
+ // 08: aktueller Stand, belegte Veränderung, nächste Übung; Statistiken (Verlauf) zuletzt.
+ const order=chain?['next','skills','need']:['skills','need','next']
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
-  ${part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle')}
-  ${start?`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>`:''}
-  ${part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`)}${part('next',next)}${start?'</details>':''}
-  ${part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
-  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}`
+  ${start?P.skills+`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>${P.need}${P.next}</details>`:order.map(k=>P[k]).join('')}
+  ${P.charts}`
  {const b=$('profBegin');if(b)b.onclick=()=>studyStart(studySet())}
  {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
  if(TV.data&&CHAIN.data!==TV.data){CHAIN.data=TV.data;chainSync().then(ch=>{if(ch&&view==='coach')tvDevelopment()}).catch(stErr)}

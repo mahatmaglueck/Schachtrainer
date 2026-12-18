@@ -326,24 +326,25 @@ async function checkDevObservation(w){
  assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1})]'),/· 2\/3$/)
  assert.equal(q('#tvDevelopment .tvFrom h3'),null)
  // Historische Daten ohne Motive: vorhanden, aber nicht geeignet – kein Datenverlust-Eindruck
- assert.match(show("[Object.assign(__g(1,1,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}}),Object.assign(__g(2,2,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})]"),/^Für einen Hinweis fehlen noch passende Analysen · .*0\/3Welche Partien zählen\?/)
+ // 1.76.0 (08): eine Aussage zur Datenlage, Berechnung und Zähler hinter „Wie wird das ermittelt?“
+ assert.match(show("[Object.assign(__g(1,1,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}}),Object.assign(__g(2,2,{}),{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})]"),/^Für einen Trend fehlen noch 3 ausgewertete Partien\.Wie wird das ermittelt\?.*0\/3.*Meine Partien/)
  assert.ok(q('#tvDevelopment .tvFromWhy summary'))
  // Nur gültige Partien, aber zu wenige: nur der Zähler
- assert.equal(show('[__g(1,1,{mate:1})]').includes('fehlen noch'),false)
+ assert.equal(show('[__g(1,1,{mate:1})]').includes('Neue Partien holst du'),false)
  // Drei gültige ohne Muster: nichts
  assert.equal(show('[__g(1,1,{}),__g(2,2,{}),__g(3,3,{})]'),'')
  // Zwei Fehler in derselben Partie: keine Aussage
  assert.equal(show('[__g(1,1,{mate:2}),__g(2,2,{}),__g(3,3,{})]'),'')
  // Zwei Treffer in zwei von drei Partien
- assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/In 2 von 3 analysierten Partien hast du eine Mattchance verpasst\./)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/In 2 von 3 ausgewerteten Partien der letzten 28 Tage hast du eine Mattchance verpasst\./)
  // Sechs gültige Partien: nur die jüngsten fünf; Duplikat zählt einmal
  assert.match(show('[__g(1,1,{mate:1}),__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{}),__g(4,4,{}),__g(5,5,{}),__g(6,6,{mate:1})]'),/In 2 von 5 /)
  // Genau 28 Tage zählt, ältere, fehlerhafte und vor dem Reset nicht
  assert.match(show('[__g(1,1,{mate:1}),__g(2,27.999,{mate:1}),__g(3,3,{})]'),/In 2 von 3 /)
- assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen · .*· 2\/3Welche Partien zählen\?/)
- assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/fehlen noch passende Analysen.*· 2\/3/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,28.01,{mate:1}),__g(3,3,{})]'),/fehlt noch 1 ausgewertete Partie\..*· 2\/3.*Meine Partien/)
+ assert.match(show("[__g(1,1,{mate:1}),Object.assign(__g(2,2,{mate:1}),{bad:1}),__g(3,3,{})]"),/fehlt noch 1 ausgewertete Partie.*· 2\/3/)
  run('HJ.s.rst=Date.now()-2.5*864e5')
- assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/fehlen noch passende Analysen.*· 2\/3/)
+ assert.match(show('[__g(1,1,{mate:1}),__g(2,2,{mate:1}),__g(3,3,{})]'),/fehlt noch 1 ausgewertete Partie.*· 2\/3/)
  run('HJ.s.rst=0')
  // Planverweis nur bei belegter Übereinstimmung, Profilbesuch ändert ot-today nicht
  // Partien einmal anlegen: sonst kann ein Sekundenwechsel zwischen Plan und Anzeige played_at verschieben.
@@ -901,7 +902,8 @@ async function checkChain170(w){
  assert.equal(run('__calls170.length'),1)
  // Profil: nächste Übung mit Quelle; Profilbesuch erzeugt keinen Tagesplan
  run('tvRender()')
- assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['skills','need','next','charts'])
+ // 1.76.0 (07): Mit konkreter Übung steht ihr nächster Schritt zuerst
+ assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['next','skills','need','charts'])
  assert.equal(q('#tvDevelopment [data-part=next] .tvChain').dataset.next,'orig')
  assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.title.hang')")))
  assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.app.after')")),'ohne Originalstellung keine Anwendungsaussage')
@@ -995,7 +997,7 @@ async function checkProfile170(w){
  // Leeres Profil: feste Reihenfolge, fehlender Umfang erklärt, keine Aussage
  assert.equal(show('[]'),'skills,need,next,charts')
  assert.equal(q('[data-part=skills]').textContent.includes(run("T('prof.skills.none')")),true)
- assert.equal(q('.tvNeedWhy').textContent,run("T('dev.missing',{n:3})"))
+ assert.equal(q('.tvNeedWhy').textContent,run("devMissing(0)"))
  assert.ok(q('[data-part=next]').textContent.includes(run("T('prof.next.none')")))
  assert.equal(q('.tvNeedClear'),null)
  // Abschnitte stehen im Dokument nach Profilkopf und „Meine Partien“
@@ -1011,7 +1013,7 @@ async function checkProfile170(w){
  assert.equal(q('#tvPart-skills').textContent,run("T('prof.practisedTitle')"))
  assert.ok(!q('[data-part=skills]').textContent.includes(run("T('prof.part.skills')")))
  // Kleine Stichprobe
- show('[__G(1,1,{mate:1})]');assert.equal(q('.tvNeedWhy').textContent,run("T('dev.missing',{n:2})"))
+ show('[__G(1,1,{mate:1})]');assert.equal(q('.tvNeedWhy').textContent,run("devMissing(1)"))
  // Ausreichende Daten ohne Muster: Aussage mit Zeitraum
  show('[__G(1,1,{}),__G(2,2,{}),__G(3,3,{})]')
  assert.equal(q('.tvNeedWhy'),null);assert.ok(q('.tvNeedClear').textContent.includes(run('devObs().range')))
@@ -1834,6 +1836,53 @@ async function checkCoachRoles(w){
  // Lotte stammt aus Bauernhain
  assert.equal(run("spPlace(CHARS.find(c=>c.id=='lotte'))"),'Bauernhain')
 }
+// 1.76.0 (07/08): Einzelübung vor allgemeiner Aussage, verdichtetes Profil
+function checkProfile176(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)],txt=s=>(q(s)||{}).textContent||''
+ const keep={hero:run('JSON.stringify(HJ.s)'),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),tv:run('window.__tv176=TV.data;1'),view:run('view')}
+ try{
+ run(`ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));ls.set('ot-today','');HJ.s.rst=0;HJ.s.chain=undefined;HJ.s.study=undefined;setView('coach')`)
+ run(`window.__G=(id,days,mot,x)=>Object.assign({id,my_color:'w',played_at:Math.floor((Date.now()-days*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}},x||{})`)
+ const show=g=>{run(`TV.data={games:${g},tac:null};CHAIN.data=TV.data;tvRender()`);return all('#tvDevelopment .tvPart').map(e=>e.dataset.part).join()}
+ const btns=part=>all(`#tvDevelopment [data-part=${part}] .btn`).length
+ const chain=(at,extra={})=>run(`HJ.s.chain={cur:'k',items:{k:Object.assign({t:'mate',fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1',pre:'g8h8',best:'d1d8',mine:'h2h3',color:'w',game:1,at:${at},day:hjToday()},${JSON.stringify(extra)})}}`)
+ // Keine Daten, keine Übung: ein sinnvoller Einstieg
+ assert.equal(show('[]'),'skills,need,next,charts');assert.ok(q('#profBegin'))
+ assert.equal(all('#tvDevelopment > .btn, #tvDevelopment .tvPart .btn').length,1,'nur eine Aufforderung')
+ // Eine geeignete Partie mit konkreter Übung: Übung zuerst, darunter die Datenlage, keine konkurrierende Lernprobe
+ const at=run('Math.floor((Date.now()-864e5)/1000)');chain(at)
+ assert.equal(show('[__G(1,1,{mate:1})]'),'next,skills,need,charts')
+ assert.equal(txt('.tvChain .tvChainGo'),run(`T('prof.nextFrom',{d:chainDate(${at})})`))
+ assert.equal(txt('.tvNeedWhy'),run("T('prof.trend.missing',{n:2})"));assert.equal(q('#profBegin'),null)
+ assert.ok(!txt('#tvDevelopment').includes(run("T('prof.skills.none')")),'keine allgemeine Aufforderung „Löse eine Lernprobe“')
+ assert.ok(txt('[data-part=skills]').includes(run("T('prof.skills.noneShort')")))
+ for(const p of ['next','skills','need'])assert.ok(btns(p)<=1,'eine Hauptaktion je Gruppe: '+p)
+ // Datenlage: Duplikate, veraltete Partien, fehlende Farbe, fehlende Motivanalyse und Rücksetzung zählen nicht
+ show(`[__G(1,1,{mate:1}),__G(1,1,{mate:1}),__G(2,40,{mate:1}),__G(3,2,{mate:1},{my_color:null}),__G(4,3,{},{summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})]`)
+ assert.equal(txt('.tvNeedWhy'),run("T('prof.trend.missing',{n:2})"),'nur eine geeignete Partie')
+ run(`HJ.s.rst=Date.now()-0.5*864e5`);show('[__G(1,1,{mate:1}),__G(2,2,{mate:1}),__G(3,3,{})]');assert.equal(txt('.tvNeedWhy'),run("T('prof.trend.missing',{n:3})"),'zurückgesetzte Daten');run('HJ.s.rst=0')
+ // Drei Partien ohne wiederkehrendes Motiv – ein einzelner Fehler begründet keine Schwäche; die Übung bleibt erreichbar
+ show('[__G(1,1,{mate:1}),__G(2,2,{}),__G(3,3,{})]')
+ assert.equal(q('[data-part=need] .tvFrom'),null);assert.ok(q('.tvNeedClear'));assert.ok(q('#chainGo'))
+ assert.ok(!/Mattchance verpasst/.test(txt('#tvDevelopment')))
+ // Zwei von drei Partien mit verpasster Mattchance: dieselbe Stichprobe und Motivwahl wie der Tagesplan
+ show('[__G(1,1,{mate:1}),__G(2,2,{mate:1}),__G(3,3,{})]')
+ assert.ok(txt('[data-part=need] .tvFrom p').startsWith('In 2 von 3 ausgewerteten Partien der letzten 28 Tage hast du eine Mattchance verpasst.'))
+ assert.equal(run("devObs().r.motif"),run("ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data.games,tvPuzzleRating(),0).motif"))
+ assert.equal(run("ls.get('ot-today','')"),'','kein Tagesplan durch den Profilbesuch')
+ // Mit Hilfe gelöst bleibt sichtbar, die selbstständige Wiederholung steht getrennt
+ chain(at,{orig:{first:'bad',day:'2026-01-01',solo:false,t:1},cmp:{first:'good',day:'2026-01-01',solo:true,t:1},rep:{due:'2026-01-03'}});show('[__G(1,1,{mate:1})]')
+ assert.ok(txt('.tvChain [data-step=orig]').includes(run("T('chain.help')")));assert.ok(txt('.tvChain [data-step=rep]').includes(run("T('chain.rep.due',{d:chainDay('2026-01-03')})")))
+ // 08: Berechnung hinter „Wie wird das ermittelt?“, Verlauf zuletzt, Detailansicht setzt nichts zurück
+ assert.equal(all('#tvDevelopment .tvFromWhy summary').filter(x=>x.textContent===run("T('prof.howTitle')")).length,1)
+ assert.equal(all('#tvDevelopment .tvPart').pop().dataset.part,'charts')
+ const d=q('#tvDevelopment .tvFromWhy'),data=run('TV.data'),before=run('JSON.stringify(HJ.s.chain)')
+ d.open=true;d.dispatchEvent(new w.Event('toggle'))
+ assert.ok(run('TV.data')===data,'geladene Daten bleiben');assert.equal(run('JSON.stringify(HJ.s.chain)'),before);assert.ok(q('#tvDevelopment .tvFromWhy').open)
+ }finally{
+  run(`TV.data=window.__tv176;HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave();ls.set('ot-today',${JSON.stringify(keep.today)});ls.set('ot-training-events',${JSON.stringify(keep.ev)});setView(${JSON.stringify(keep.view)})`)
+ }
+}
 // 1.76.0 (06): Lernziele in den Untertiteln der freien Übungen
 function checkTiles176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -2588,7 +2637,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);checkTiles176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
