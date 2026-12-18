@@ -62,6 +62,15 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Bei einer Prüfung stehen Name, Bild und Denkfrage des Prüfers zusammen. Porträts bleiben beim Ausdruckswechsel gleich groß. Am Brett nennen Schlagentscheidungen die Zielfigur. Abgeschlossene Tagespläne lassen sich aufklappen. Zurückgelegte Wege bekommen eine Perlenlinie.
 - Praxistest und Auswertung stehen in [Lernprobe über vier Wochen](praxistest-165.md).
 
+### Aufgabenstufen und Wiederholung ab 1.68.0
+
+- Die 24 Grundstellungen und ihre IDs bleiben. Je Motiv folgt eine schwierigere Stufe mit plausibler Ablenkung in beiden Farben: günstiger Tausch trotz Deckung (`tradeW/B`, Schlagen ist richtig), scheinbar freie Figur, deren Schlag die Grundreihe öffnet (`tabooW/B`, Nicht schlagen ist richtig), freie Figur neben einem Matt in einem Zug (`mateXW/B`). Stufen: 1 freie Figur finden, 2 Deckung prüfen, 3 Abtausch bewerten, 4 Gegenantwort berechnen, 5 vollständige Stellung (offene Aufgabe, Paket B). Gespiegelte Farben allein sind keine höhere Stufe.
+- `studyInfo(id)` leitet Ziel, Farbe, Stufe, erlaubte Alternativen, typische Fehlentscheidung, legale Gegenantwort und Erklärung aus der Stellung ab. `studyValid` sortiert unklare Stellungen vor der Auswahl aus. Ein Test prüft jede Aufgabe.
+- Hinweise binden sich an den tatsächlich möglichen Gegenzug: Rückschlag (mit Figur und Feld), Matt oder keiner. Ohne gegnerischen Bauern keine Bauernfrage. „Folge zeigen“ spielt genau diesen Gegenzug.
+- Wiederholung je Motiv in `HJ.s.study.sched` (`next`, `step`, `lvl`, `last`, `day`): Lerntage 1, 2, 4, 8, 15, 30 (Abstände 1, 2, 4, 7, 15), gerechnet ab dem tatsächlichen lokalen Übungstag. Hilfe, Fehler oder Vorführung: am Folgetag wieder, Abstand von vorn. Ein Ergebnis je Motiv und Tag; Neustart, Doppelklick, Zusatzaufgaben und freiwillige richtige Lösungen verschieben nichts. Nach dem dritten richtigen Termin in Folge steigt die Stufe.
+- Auswahl: fällige Motive zuerst. Die Grundrunde bleibt bei drei Aufgaben (je Motiv eine) in einer Farbe, abwechselnd. Unbekannte Stellungen der aktuellen Stufe zuerst (Transfer), dann unbekannte der unteren Stufen, sonst die am längsten nicht gesehene bekannte Stellung. Die Tageszahl entscheidet nichts mehr.
+- Der Tagesplan enthält die Lernprobe nur an Tagen mit fälligen Motiven und bleibt nach dem Erstellen unverändert. Freies Training bietet an anderen Tagen eine freiwillige Runde. Alte Spielstände ohne Termine werden einmal mit „heute fällig, Grundstufe“ übernommen, ohne rückwirkende Nachweise.
+
 ### Denkroutine und Fehlererklärung
 
 - Pro Stellung höchstens eine Leitfrage aus fünf: Was hat der letzte Zug verändert? Was droht dir? Welche Figuren sind ungedeckt? Welche Schachgebote, Schlagzüge und Drohungen kommen infrage? Was kann dein Gegner danach tun? Ohne vorherigen Zug entfällt die erste. Prüfreihenfolge vor dem Schwerpunkt des Mentors ist Schach, eigener Mattzug, gegnerisches Matt im nächsten Zug, Materialgefahr, weitere Kandidaten.

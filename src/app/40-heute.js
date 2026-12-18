@@ -37,8 +37,9 @@ function tdCands(){
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
  const log=HJ.s.study
- if(st===0&&!log?.intro||log?.intro&&log.intro<hjToday()&&!log.later)
-  add({id:'study',ic:'tac',action:'study',set:studySet(),min:3})
+ // Lernprobe: erste Runde ganz am Anfang, danach nur an Tagen mit fälligen Motiven (1.68.0).
+ if(st===0&&!log?.intro||log?.intro&&log.intro<hjToday()&&studyDue().length)
+  add({id:'study',ic:'tac',action:'study',set:log?.intro?'due':'intro',min:3})
  const o=olSpec(undefined,co,true);if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
  if(st>=2){
   const rating=tvPuzzleRating()

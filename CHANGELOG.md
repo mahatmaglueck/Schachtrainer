@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.68.0 – 2026-12-18
+- Neue, schwierigere Lernproben je Motiv in beiden Farben: ein Tausch, der sich trotz Deckung lohnt, eine scheinbar freie Figur, deren Schlag Matt erlaubt, und ein Matt neben einer freien Figur. Die 24 bisherigen Stellungen bleiben.
+- Hinweise passen zum tatsächlich möglichen Gegenzug. Ohne gegnerischen Bauern fragt der Trainer nicht mehr nach einem Bauern.
+- Wiederholung nach Lernbedarf: Jedes Motiv kommt an den Lerntagen 1, 2, 4, 8, 15 und 30 wieder, nach Hilfe oder Fehler schon am nächsten Tag. Der Tagesplan zeigt die Lernprobe nur, wenn etwas fällig ist. An anderen Tagen gibt es eine freiwillige Runde im freien Training.
+- Neue Stellungen werden für den Transfer bevorzugt, bekannte bei Bedarf wiederholt. Alte Spielstände werden ohne rückwirkende Nachweise übernommen.
+
 ## 1.67.0 – 2026-12-18
 - Bei „Schlagen oder warten?“ fragt der Trainer zuerst nach der Gegenantwort. Dann lenkt er deinen Blick auf die Bauern. Erst beim dritten Fehlversuch erklärt er die Deckung.
 - Nach einer richtigen Entscheidung erfährst du am Brett, warum dein Zug funktioniert. Auch bei einer anderen sicheren Turmstellung oder Mattabwehr bezieht sich die Rückmeldung auf deinen Zug.

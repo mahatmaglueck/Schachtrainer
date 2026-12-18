@@ -1,4 +1,5 @@
 /* DOM integration test with real packaged scripts and mocked Nextcloud API. Requires jsdom. */
+process.env.TZ||='Europe/Berlin' // Zeitumstellung in den Datumsprüfungen
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[];
 // Synthetisches Beispiel im Chessnut-Format, mit FEN und Zeitstempeln.
@@ -655,6 +656,122 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
  run("goTab('heute')")
 }
+// Paket A (1.68.0): neue Entscheidungsstufen und Wiederholung nach Lernbedarf.
+async function checkRepeat168(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
+ const A=()=>q('#prepa').click(),B=()=>q('#prepb').click(),tap=sq=>run(`tap('${sq}')`)
+ const label=()=>txt('#olabel'),HELP=run("trRaw('Gelöst – mit Hilfe.')"),CLEAN=run("T('learn.clean')")
+ const keep={hero:run("JSON.stringify(HJ.s)"),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),now:'__now168'}
+ run("window.__now168=Date.now")
+ try{
+ // 06 · Jede Aufgabe: legale Stellung, Zugrecht, Stufe, Alternativen, typischer Fehler, Antwort, Erklärung
+ const ids=JSON.parse(run("JSON.stringify(Object.values(STUDY_TIERS).flat(2))"))
+ assert.equal(ids.length,30,'24 Grundstellungen und 6 neue')
+ for(const id of ids){
+  const i=JSON.parse(run(`JSON.stringify(studyInfo('${id}'))`))
+  assert.ok(i.valid,id);assert.equal(i.side,run(`new Chess(STUDY_BANK['${id}'][0]+' - - 0 1').turn()`),id)
+  assert.ok(i.lvl>=1&&i.lvl<=5,id);assert.ok(i.alts.length,id);assert.ok(i.wrong,id+' ohne typische Fehlentscheidung')
+  assert.ok(run(`T('${i.why}')!=='${i.why}'`),id+' ohne Erklärung')
+  if(i.goal!=='mate')assert.ok(i.reply&&run(`(()=>{const g=new Chess(STUDY_BANK['${id}'][0]+' - - 0 1');return!!mvUci(g,'${i.move}')&&!!mvUci(g,'${i.reply}')})()`),id+' Antwort')
+  run(`STUDY={kind:'free',base:['${id}'],ids:['${id}'],extra:[],res:[],phase:'base',i:0};studyLoad()`)
+  if(i.wrong!=='pass'||i.goal!=='hold')assert.ok(!run(`studyOk('${i.wrong}')`),id+' Fehlentscheidung wird nicht akzeptiert')
+  for(const u of i.alts)assert.ok(run(`studyOk('${u}')`),id+' Alternative '+u)
+ }
+ for(const g of ['take','hold','mate'])for(const side of ['w','b'])assert.ok(run(`STUDY_TIERS.${g}[1].some(id=>STUDY_BANK[id][0].endsWith(' ${side}'))`),g+side+' Aufgabe mit Ablenkung')
+ assert.ok(run("Object.values(STUDY_TIERS).every(t=>t[0].every(id=>!STUDY_META[id]))"),'alte IDs unverändert')
+ // Günstiger Tausch trotz Deckung wird akzeptiert
+ run("HJ.s.study={intro:'2026-01-01'};HJ.s.guidance={};studyStart('review',null,'tradeW')")
+ assert.equal(label(),run("T('learn.ask.trade')"));assert.equal(txt('#prepb'),run("T('skill.queen')"))
+ A();assert.equal(txt('#otext').split(/[.?]/)[0]+'?',run("T('why.count')"))
+ A();assert.ok(txt('#otext').startsWith(run("T('why.trade',{d:'b7'})")))
+ q('#otext .studyFollow').click();assert.equal(run("STUDY.g.get('a6').color"),'b');B()
+ tap('a1');tap('a3');assert.equal(txt('#otext'),run("T('learn.decide.q')"),'neutraler Zug')
+ B();assert.equal(label(),HELP);assert.ok(txt('#otext').includes(run("T('learn.trade')")))
+ run("studyStart('review',null,'tradeB')");B();assert.equal(label(),CLEAN)
+ // Scheinbar freie Figur, aber Matt nach dem Schlag
+ run("studyStart('review',null,'tabooW')");assert.equal(txt('#prepb'),run("T('skill.knight')"))
+ B();assert.equal(txt('#otext').split('\n')[0].replace(run("T('err.follow')"),''),run("T('think.q5')"))
+ B();assert.ok(txt('#otext').startsWith(run("T('why.mate',{m:'d8 → d1'})")),txt('#otext'))
+ q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'),'Folge legal bis zum Matt');B()
+ A();assert.equal(label(),HELP);assert.ok(txt('#otext').includes(run("T('learn.taboo')")))
+ run("studyStart('review',null,'tabooB')");A();assert.equal(label(),CLEAN)
+ // Freie Figur lenkt vom Matt ab
+ run("studyStart('review',null,'mateXW')");tap('d1');tap('a1');assert.ok(run('STUDY.help&&!STUDY.done'))
+ tap('d1');tap('d8');assert.equal(label(),HELP)
+ // Vorführung zählt erst nach eigener Ausführung, dann als unterstützt
+ run("HJ.s.study={intro:'2026-01-01',sched:{}};studyStart('review',null,'mateXB')");A();B()
+ assert.ok(run('STUDY.shown'));assert.equal(run("HJ.s.study.sched.mate"),undefined)
+ B();tap('d8');tap('d1');assert.equal(label(),HELP);assert.equal(run("HJ.s.study.sched.mate.last"),'help')
+
+ // 11 · Datumsrechnung lokal: Monatswechsel, Jahreswechsel, Zeitumstellung
+ for(const [a,n,b] of [['2026-03-28',1,'2026-03-29'],['2026-03-29',1,'2026-03-30'],['2026-10-24',1,'2026-10-25'],['2026-10-25',1,'2026-10-26'],['2026-01-31',1,'2026-02-01'],['2026-12-31',1,'2027-01-01'],['2026-03-20',15,'2026-04-04']])
+  assert.equal(run(`studyAddDay('${a}',${n})`),b)
+ const at=(d,h=12,mi=0)=>run(`Date.now=()=>new Date(2026,2,${19+d},${h},${mi}).getTime();hjToday()`)
+ assert.equal(at(11,0,30),'2026-03-30','00:30 nach der Umstellung');assert.equal(at(10,23,30),'2026-03-29')
+ // 30 Tage mit kontrollierter Uhr. Tag 1 = 20. März 2026 (Umstellung am 29., Monatswechsel am 1. April).
+ const plan=()=>{const P=JSON.parse(run("JSON.stringify(tdPlan().P)"));return P.tasks}
+ run("HJ.s.study={};HJ.s.guidance={};HJ.s.day={d:'',n:0};ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));ls.set('ot-today','')")
+ const S=g=>JSON.parse(run(`JSON.stringify(HJ.s.study.sched?.${g}||null)`))
+ const solve=(how={})=>{
+  for(let i=0;i<3;i++){
+   if(i)run('studyNext()')
+   const g=run('STUDY.goal'),mode=how[g]||'clean',good=run("STUDY.goal==='hold'?'pass':STUDY.move")
+   if(mode==='error')run("studyAnswer(STUDY.goal==='hold'?STUDY.move:STUDY.goal==='take'?'pass':STUDY.plan&&STUDY.g.moves({verbose:true}).map(m=>m.from+m.to).find(u=>!studyOk(u)))")
+   if(mode==='tip')run("STUDY.plan.tips.length?studyTip():studyAnswer(STUDY.goal==='hold'?STUDY.move:'pass')")
+   if(mode==='twice')run(`studyAnswer('${good}');studyAnswer('${good}')`);else run(`studyAnswer('${good}')`)
+   assert.ok(run('STUDY.done'),g+' '+mode)
+  }
+ }
+ const day=d=>{at(d);return run('hjToday()')}
+ const D=d=>run(`studyAddDay('2026-03-20',${d-1})`)
+ day(1);assert.equal(run('studySet()'),'intro')
+ run("studyStart(studySet())");solve()
+ for(const g of ['take','hold','mate'])assert.deepEqual([S(g).next,S(g).step,S(g).last],[D(2),1,'clean'])
+ assert.equal(run('HJ.s.day.n'),1)
+ run("studyStart('intro')");solve({take:'error'});assert.equal(S('take').next,D(2),'Neustart am selben Tag bucht nicht doppelt');assert.equal(run('HJ.s.day.n'),1)
+ day(2);assert.equal(run('studySet()'),'due');assert.ok(plan().some(t=>t.id==='study'&&t.set==='due'));assert.ok(plan().length<=3)
+ const p2=run("ls.get('ot-today','')")
+ run("studyStart(studySet())");assert.equal(run('STUDY.ids.length'),3);solve()
+ assert.deepEqual([S('take').next,S('take').step],[D(4),2]);assert.equal(run("ls.get('ot-today','')").length>0,true)
+ assert.equal(JSON.parse(run("ls.get('ot-today','')")).tasks.length,JSON.parse(p2).tasks.length,'Tagesplan bleibt stabil')
+ day(3);assert.equal(run('studySet()'),'free');assert.ok(!plan().some(t=>t.id==='study'),'nichts fällig: kein Planpunkt')
+ run("studyStart(studySet())");solve({mate:'twice'});assert.equal(S('mate').next,D(4),'freiwillige Runde verschiebt nichts')
+ day(4);run("studyStart(studySet())");solve()
+ for(const g of ['take','hold','mate'])assert.deepEqual([S(g).next,S(g).step,S(g).lvl],[D(8),3,1],g)
+ day(5);run("studyStart(studySet())");assert.ok(run("STUDY.ids.every(id=>studyLevel(id)>=3)"),'höhere Stufe nach drei richtigen Terminen');solve()
+ assert.ok(run("['take','hold','mate'].every(g=>thinkState(g).off)"),'fünf verschiedene selbstständige Lösungen')
+ day(6);run("studyStart(studySet())");solve({take:'error'})
+ assert.deepEqual([S('take').next,S('take').step,S('take').last],[D(7),0,'help'],'Fehler: am Folgetag wieder')
+ assert.equal(S('hold').next,D(8))
+ day(7);assert.deepEqual(JSON.parse(run('JSON.stringify(studyDue())')),['take']);run("studyStart(studySet())");solve()
+ assert.deepEqual([S('take').next,S('take').step],[D(8),1])
+ day(8);run("studyStart(studySet())");solve({hold:'error'})
+ assert.deepEqual([S('hold').next,S('hold').step,S('hold').last],[D(9),0,'help']);assert.equal(S('mate').next,D(15))
+ assert.ok(run("thinkState('hold').off"),'ein Fehler allein holt die Frage nicht zurück')
+ run("studyStart('review',null,'holdC');studyAnswer(STUDY.move);studyAnswer('pass')")
+ assert.ok(!run("thinkState('hold').off"),'zwei Fehler in drei Aufgaben')
+ run("studyStart('review',null,'mateC');studyTip();studyAnswer(STUDY.move)")
+ assert.ok(!run("thinkState('mate').off"),'Hilfe holt die Denkfrage zurück');assert.equal(S('mate').next,D(15),'zweite Runde am selben Tag bucht nicht')
+ // Tage 9–12 ausgelassen, Tag 13 ist der 1. April
+ day(13);assert.equal(run('hjToday()'),'2026-04-01');assert.deepEqual(JSON.parse(run('JSON.stringify(studyDue())')),['hold','take'])
+ run("studyStart(studySet())");solve()
+ assert.deepEqual([S('hold').next,S('take').next],[D(14),D(17)],'Abstand ab dem tatsächlichen Übungstag')
+ day(15);run("studyStart(studySet())");solve();assert.deepEqual([S('mate').next,S('mate').step],[D(30),5])
+ for(let d=16;d<=29;d++){day(d);if(run('studyDue().length')){run("studyStart(studySet())");solve()}}
+ day(30);assert.ok(run("studyDue().includes('mate')"));run("studyStart(studySet())");solve()
+ assert.deepEqual([S('mate').next,S('mate').step],[D(45),5])
+ day(31);run("HJ.s.study.unit={}")
+ // Altstand ohne Termine: heute fällig, keine rückwirkenden Nachweise
+ run("HJ.s.study={intro:'2026-01-01',later:'2026-01-02',clean:{take:'2026-01-01'}}")
+ assert.equal(run('studySet()'),'due');assert.deepEqual(JSON.parse(run('JSON.stringify(studyDue())')),['take','hold','mate'])
+ assert.ok(run("!HJ.s.study.transfer&&!HJ.s.study.repeated&&Object.keys(HJ.s.study.clean).join()==='take'"))
+ assert.ok(run("Object.values(HJ.s.study.sched).every(e=>e.step===0&&e.lvl===0&&e.last===null)"))
+ }finally{
+  run("Date.now=window.__now168")
+  run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave();ls.set('ot-today',${JSON.stringify(keep.today)});ls.set('ot-training-events',${JSON.stringify(keep.ev)})`)
+  run("goTab('heute')")
+ }
+}
 // Paket A (1.62.0): Rückmeldung je Stellung, Tipp und Lösung getrennt, neutrale Züge, Zählregel, feste Rundenlänge.
 async function checkStudyA(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
@@ -860,7 +977,8 @@ async function checkStudyA(w){
   assert.ok(!txt('#otext').includes('ungedeckt'))
   run("studyAnswer(STUDY.g.turn()==='w'?'a1a2':'h8h7')")
   assert.equal(run("STUDY.misses"),1)
-  wrong();assert.ok(txt('#otext').startsWith(run("T('why.pawn',{t:'"+t+"'})")))
+  // 1.68: Ohne gegnerischen Bauern keine Bauernfrage, sondern die belegte Wirkung.
+  wrong();assert.ok(txt('#otext').startsWith(run(hold?"T('why.pawn',{t:'"+t+"'})":"T('err.free',{t:'"+t+"'})")),txt('#otext'))
   wrong();assert.ok(txt('#otext').startsWith(run("STUDY.reply?errExplain(STUDY.g,STUDY.move).text:T('err.free',{t:'"+t+"'})")))
   assert.equal(fen(),f);assert.ok(run('!STUDY.done'))
   run("studyAnswer(STUDY.goal==='take'?STUDY.move:'pass')")
@@ -1758,7 +1876,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
