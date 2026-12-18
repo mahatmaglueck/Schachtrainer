@@ -138,6 +138,12 @@ function tdWhen(day){
 }
 function tdReason(item){
  try{
+  if(item.action==='study'&&item.set==='due'){
+   const sched=HJ.s.study?.sched
+   const goal=STUDY_GOALS.filter(k=>sched?.[k]?.next<=hjToday()&&['clean','help'].includes(sched[k].last))
+    .sort((a,b)=>sched[a].next.localeCompare(sched[b].next))[0]
+   if(goal)return T('reason.due.'+sched[goal].last,{goal:T('skill.'+goal)})
+  }
   if(item.action==='study'&&item.set==='later'){const w=tdWhen(HJ.s.study?.intro);if(w)return T('reason.study.'+w.k,{d:w.d||''})}
   if(item.action==='opening'&&item.lesson){
    const o=item.lesson,e=lmGet()[o.name],segs=Object.entries(e?.learning||{}).filter(([k])=>k.startsWith(o.side+':')).map(([,v])=>v.last||0)

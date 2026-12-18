@@ -86,8 +86,11 @@ function thinkText(g,mentor){
 }
 function thinkHTML(g,mentor){
  if(thinkState().off)return`<span class="thinkQ"><button type="button" class="btn thinkShow" data-think>${esc(T('think.show'))}</button></span>`
- const n=thinkStep(g,mentor)
- return`<span class="thinkQ" data-step="${n}">${esc(thinkText(g,mentor))}</span><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small>`
+ const state=thinkState(),n=thinkStep(g,mentor)
+ // Zwischen konkreter Frage und freier Entscheidung steht nur noch die kurze Selbstfrage.
+ const brief=state.positions.length>=3&&state.recent?.length===3&&state.recent.every(Boolean)
+ const question=brief?T('think.step'+n):thinkText(g,mentor)
+ return`<span class="thinkQ" data-step="${n}">${esc(question)}</span><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small>`
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-think]');if(!b)return;e.preventDefault();thinkOn();draw()})
 // Übersehene Wirkung eines Zugs, nur mit legalen Antworten aus der Bibliothek.

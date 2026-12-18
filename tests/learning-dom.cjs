@@ -536,6 +536,12 @@ async function checkThinkB(w){
  assert.ok(run("studyOk('h7h6')"))
  run("studyStart('irina');studyAnswer('d8g5');studyAnswer('g7g6');studyNext();studyAnswer('h5f7')")
  assert.ok(run("STUDY.retry"),'Fehler in der ersten Stellung verhindert Bestehen der Runde')
+ {
+  run("window.__prior174=HJ.s.study;HJ.s.study={sched:{hold:{next:hjToday(),last:'help'}}}")
+  assert.equal(run("tdReason({action:'study',set:'due'})"),run("T('reason.due.help',{goal:T('skill.hold')})"))
+  assert.equal(run("tdReason({action:'study',set:'intro'})"),'')
+  run("HJ.s.study=window.__prior174")
+ }
  // 06 · eine passende Leitfrage je Situation
  assert.equal(pick('k7/8/8/8/8/8/1q6/K7 w'),2,'Schach: Abwehr zuerst')
  assert.equal(pick('k7/8/8/3p4/4N3/8/8/K7 w'),2,'bedrohte Figur')
