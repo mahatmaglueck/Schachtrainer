@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.79.0 – 2026-12-18
+- Im Profil kannst du Nextcloud-Meldungen für Rivalen, Abenteuer, Trainer, Nachbesprechungen, Trainingspausen und Taktik-Erfolge einzeln aktivieren und Ruhezeiten festlegen.
+
 ## 1.78.0 – 2026-12-18
 - Nachbesprechung abgeschlossener Partien mit privaten Zugnotizen. Eine Stellung samt Partie und optionaler Frage gezielt für ein Konto freigeben, den Link kopieren und den Zugang wieder entziehen.
 

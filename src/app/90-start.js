@@ -74,4 +74,5 @@ if(location.hash.startsWith('#review=')){
  else if(g=='inbox'){goTab('trainer');setTimeout(async()=>{await soLoad();soInbox()},600)}
  else if(g=='daily'){(async()=>{await soLoad();soDaily()})()}
  else if(g=='log'){if(view!='game')setView('game');setTimeout(()=>sheet('zlogsheet'),200)}
+ else bellGo(g)
  history.replaceState(null,'',location.pathname+location.search)}catch(e){stErr(e)}},400)}

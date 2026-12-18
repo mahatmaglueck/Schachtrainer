@@ -1,0 +1,92 @@
+<?php
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Service;
+
+use DateTimeImmutable;
+use DateTimeZone;
+
+/** Reine Terminberechnung. Zeitgrenzen sind lokale Kalendertage, auch beim Zeitwechsel. */
+final class JourneyPlan {
+	public const TYPES = ['rival', 'event', 'end', 'coach', 'review', 'pause', 'goal'];
+	public const NAMES = ['lotte'=>'Lotte', 'ben'=>'Ben', 'mira'=>'Mira', 'kai'=>'Kai', 'vera'=>'Vera',
+		'erna'=>'Erna', 'theo'=>'Theo', 'fridolin'=>'Fridolin', 'irina'=>'Irina'];
+	private const DATES = ['quak'=>'01-13', 'pulli'=>'', 'narr'=>'03-29', 'kissen'=>'04-02',
+		'kroete'=>'05-23', 'panik'=>'06-18', 'welt'=>'07-20', 'faul'=>'08-10', 'pirat'=>'09-19',
+		'angst'=>'10-13', 'einhorn'=>'11-01', 'socke'=>'12-04', 'bett'=>'12-21', 'winter'=>'12-01'];
+
+	public static function settings(array $input): ?array {
+		$types = $input['types'] ?? null;
+		$tz = $input['zone'] ?? '';
+		if (!is_string($tz) || !in_array($tz, DateTimeZone::listIdentifiers(DateTimeZone::ALL_WITH_BC), true)
+			|| !is_array($types) || count($types) > count(self::TYPES)) {
+			return null;
+		}
+		foreach ($types as $type) {
+			if (!in_array($type, self::TYPES, true)) {
+				return null;
+			}
+		}
+		foreach (['from','until'] as $k) {
+			if (!is_int($input[$k] ?? null) || $input[$k] < 0 || $input[$k] > 23) {
+				return null;
+			}
+		}
+		return ['types'=>array_values(array_unique($types)), 'zone'=>$tz, 'from'=>$input['from'], 'until'=>$input['until']];
+	}
+
+	public static function quiet(int $hour, int $from, int $until): bool {
+		return $from > $until ? ($hour >= $from || $hour < $until) : ($hour >= $from && $hour < $until);
+	}
+
+	/** Schlüssel pro Vorkommen, mit getrenntem Start und letztem Tag. */
+	public static function events(array $h, DateTimeImmutable $now): array {
+		$out = [];
+		$year = (int)$now->format('Y');
+		foreach (self::DATES as $id => $date) {
+			$y = $id === 'winter' && (int)$now->format('n') < 3 ? $year - 1 : $year;
+			$start = new DateTimeImmutable($date ? "$y-$date" : "second friday of February $y", $now->getTimezone());
+			$end = $start->modify(match ($id) {
+				'winter' => '+3 months', 'bett' => '+4 days', default => '+7 days',
+			});
+			if ($now < $start || $now >= $end || ($h['nar'][$id] ?? 0) >= $start->getTimestamp() * 1000) {
+				continue;
+			}
+			$last = $now >= $end->modify('-1 day');
+			$kind = $last ? 'end' : 'event';
+			$out["$kind-$id-$y"] = [$kind, $id, $end->getTimestamp()];
+		}
+		foreach (['lotte','ben','mira','kai','vera'] as $id) {
+			$r = $h['riv'][$id] ?? [];
+			$next = $r['next'] ?? 0;
+			$level = $r['lv'] ?? -1;
+			if (is_int($next) && $next > 0 && $next <= $now->getTimestamp()*1000
+				&& is_int($level) && $level >= 0 && $level < 3 && empty($r['locked'])) {
+				$out["rival-$id-$next"] = ['rival', $id, 0];
+			}
+		}
+		foreach (['erna','theo','fridolin','irina'] as $id) {
+			if (($h['exam'][$id] ?? '') === 'ok') {
+				$out["coach-$id"] = ['coach', $id, 0];
+			}
+		}
+		$count = (int)($h['cnt']['tac'] ?? 0);
+		foreach ([10000,5000,2500,1000,500,250,100,50,10] as $n) {
+			if ($count >= $n) {
+				$out['goal-'.$n] = ['goal', (string)$n, 0];
+				break;
+			}
+		}
+		$day = $h['day']['d'] ?? '';
+		foreach ((array)($h['trainDays'] ?? []) as $index => $count) {
+			if (is_int($index) && $index > 0 && $index < 100000 && $count > 0) {
+				$day = max($day, gmdate('Y-m-d', $index * 86400));
+			}
+		}
+		if (is_string($day) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $day)
+			&& $day <= $now->modify('-7 days')->format('Y-m-d') && $day > $now->modify('-14 days')->format('Y-m-d')) {
+			$out['pause-'.$day] = ['pause', '', 0];
+		}
+		return $out;
+	}
+}
