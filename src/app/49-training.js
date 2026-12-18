@@ -122,13 +122,14 @@ function trainingOptions(){
  const mot=TV.sk?.W?.mot||{}
  const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
  return [
-  ['study','target',T('learn.title'),studySummary(),()=>studyStart(studySet())],
-  ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open')],
-  ['taktik','puzzle',T('sub.tactics'),T('train.patterns'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')}],
-  ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end')],
-  ['own','target',T('own.title'),mot[kind]?T('tv.l.mot.'+kind):T('tv.rec.games'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)}],
-  ['game','chart',stT(['Partieanalyse','Game analysis']),T('sub.mygames'),()=>tvGo('games')],
-  ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner')]
+  // Gruppe: basics = Grundlagen, apply = Anwendung, prep = Vorbereitung. Lernprobe und eigene Fehler mit verschiedenen Icons.
+  ['study','swords',T('learn.title'),studySummary(),()=>studyStart(studySet()),'basics'],
+  ['taktik','puzzle',T('sub.tactics'),T('train.patterns'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
+  ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
+  ['own','target',T('own.title'),mot[kind]?T('tv.l.mot.'+kind):T('tv.rec.games'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply'],
+  ['game','chart',stT(['Partieanalyse','Game analysis']),T('sub.mygames'),()=>tvGo('games'),'apply'],
+  ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],
+  ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner'),'prep']
  ]
 }
 function trainingLaunch(item){
@@ -179,32 +180,39 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
   extras.push({ic:'cal',t:HL(chapter,'t'),s:hjSideLbl(chapter),done:!hjSideActive(chapter),
    go:()=>{HJ.open=chapter.id;HJ.diary=false;HJ.read=null;goTab('held')}})
  }
- studyExtras(extras)
+ // Wiederholungen stehen direkt unter dem Plan, nicht bei den Herausforderungen.
+ const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
+ const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
  const plan=tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b>${tdRole(co)?`<small class="trRole">${esc(tdRole(co))}</small>`:''}<p>${esc(say)}</p></div></div></div>
  <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
- <ol class="tdlist">${tdRows(tasks,0,first)}</ol>
- </div></div><p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p></section>`:''
+ ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
+ </div></div></section>`:''
+ const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></div>`).join('')
+ const ext=tasks.length?'':jump
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
- ${plan}${trainingHero()}
- <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>
- <div class="trGrid">${options.map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>
- <section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length)}</ul></section>`
+ ${plan}${ext}
+ ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
+ <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
+ ${extras.length?`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length+repeats.length)}</ul></section>`:''}
+ ${trainingHero()}`
  trainingCalendar(el)
  stgApply()
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
- const entries=tasks.concat(extras)
+ const entries=tasks.concat(repeats,extras)
  el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
- const list=el.querySelector('.tdextras ul')
+ const free=el.querySelector('#trainingFree')
+ const challenges=()=>{let l=el.querySelector('.tdextras:not(.trRepeat) ul');if(!l){free.insertAdjacentHTML('afterend',`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist"></ul></section>`);l=el.querySelector('.tdextras:not(.trRepeat) ul')}return l}
  if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
   api('/api/daily').then(d=>{
-   if(!list.isConnected||view!=='training'||!d?.p)return
+   if(!free.isConnected||view!=='training'||!d?.p)return
+   const list=challenges()
    SO.daily=d
    const daily={ic:'tac',t:stT(['Tagesrätsel','Daily puzzle']),s:d.p.rating?'≈ '+d.p.rating:'',done:!!d.me?.ok,go:d.me?soReview:soDaily}
    list.insertAdjacentHTML('beforeend',tdRows([daily],entries.length))

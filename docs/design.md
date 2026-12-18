@@ -123,6 +123,15 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Zustands- und Rollentexte auf Bildern liegen auf einem verlässlichen dunklen Verlauf (mindestens 4,5:1). Bedienbare Segmente in `--ink`, Auswahl zusätzlich mit Kontur; `#sw` setzt `aria-current="page"` synchron zur Klasse `on`.
 - Taktik-Wertung ohne Statistik vor dem ersten gewerteten Versuch.
 
+### Orientierung (1.64.0)
+
+- Trainieren: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Herausforderungen und Kalender folgen dahinter. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
+- Belegter Grund (`tdReason`): Der Mentor nennt für die erste offene Aufgabe nur, was gespeichert ist – Datum der Lernprobe, letzter Übungstag einer Eröffnung (gleiche Farbe), Endspiel mit Hilfe oder noch ungelöst, Datum der laufenden Partie. „Gestern“ nur, wenn der lokale Tag genau gestern ist. Ohne Daten bleibt der Text neutral. Heute und Trainieren zeigen denselben Grund und starten dieselbe gespeicherte Aufgabe.
+- Lernprobe ab zwei Spalten (`body.brett2`): rechts Mentor (`#studyco`), Frage, Hilfe, Aktion und Rückmeldung als eine Gruppe; leere Zeilen ausgeblendet. Darunter bleibt die bisherige Anordnung.
+- Spielen: Zum gewählten Gegner die eigene Bilanz aus gespeicherten Ergebnissen, sonst der Vergleich mit der eigenen Wertung (ab 10 gewerteten Partien), sonst nichts. Keine Aussage über Spielstil. Eine laufende Partie hat Vorrang.
+- Karte: Schieben per Geste, Maus oder Pfeiltaste. Richtungstasten als kompakte Gruppe in Tastaturreihenfolge (links, oben, unten, rechts), Zoom, Standort und Vollbild als zweite Gruppe. Vollbild schließen erhält Ausschnitt und Fokus.
+- Minispiele: Jede Station hat eine Figurenzeile (`line`) aus der Story-Bibel. Auf schmalen Kacheln erscheint sie in der Detailansicht, sonst auf der Kachel. Der Standardgegner sagt sie beim Start. Der Schatten schweigt; seine Zeile ist Erzählung, kein Zitat.
+
 ### Trainerrollen
 
 - Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.

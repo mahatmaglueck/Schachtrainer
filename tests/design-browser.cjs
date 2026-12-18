@@ -285,6 +285,16 @@ async function capture(browser,width,height,theme){
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
+   // 1.64.0: Sprunglink ohne Scrollen, Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
+   if(tab==='training'){const r=await page.evaluate(()=>{scrollTo(0,0);const j=$('trJumpFree');if(!j)return'Sprunglink fehlt';const b=j.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(b.bottom>lim||b.top<0)return'Sprunglink nicht ohne Scrollen sichtbar';if(document.querySelectorAll('#trainingFree .trGroup').length!==3)return'Gruppen fehlen';return''});if(r)issues.push(r)
+    await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
+   if(['lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','lernabschluss'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
+     if(two!==!!vis(co))return'Mentorzeile '+(two?'fehlt':'überflüssig');if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
+     if(two){const bd=$('board').getBoundingClientRect(),c=co.getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
+   if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
+     if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
+     const a=document.querySelector('#hjAtlas .detail .btn.pri,#hjAtlas .detail .btn');if(a){const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
+     const ln=document.querySelector('.nbList .nbLine');if(ln&&(innerWidth<600)===!!ln.getClientRects().length)return'Figurenzeile bei '+innerWidth+' falsch';return''});if(r)issues.push(r)}
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Zahnrad bzw. Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
    heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#zmenub:not(.hide),#zentop:not(.hide)')})])
@@ -301,6 +311,11 @@ async function capture(browser,width,height,theme){
     if(Math.abs(await center()-before)>.01)failures.push([file,'Ausschnitt beim Aufklappen verschoben'])
     await page.keyboard.press('Escape')
     if(await page.evaluate(()=>document.activeElement?.dataset.a)!=='expand'||Math.abs(await center()-before)>.01)failures.push([file,'Rückkehr zur Karte fehlerhaft'])
+    // Tastatur, Maus und Geste verschieben dieselbe Karte
+    const sl=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>el.scrollLeft)
+    await page.locator('#hjAtlas .mapScroll').focus();let x0=await sl();await page.keyboard.press('ArrowLeft');await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Pfeiltaste verschiebt die Karte nicht'])
+    x0=await sl();await page.locator('#hjAtlas [data-a=pan-right]').click();await page.waitForTimeout(700);if(!(await sl()>x0))failures.push([file,'Richtungstaste verschiebt die Karte nicht'])
+    {const b=await page.locator('#hjAtlas .mapScroll').boundingBox();x0=await sl();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+80,b.y+b.height/2,{steps:6});await page.mouse.up();await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Ziehen verschiebt die Karte nicht'])}
    }catch(e){failures.push([file,e.message])}
   }
   if(tab==='erststart'){

@@ -57,7 +57,8 @@ const nextStops=id=>stations.filter(s=>s.from===id)
 const worldLeft=Math.min(...regions.map(r=>r.x)),worldTop=Math.min(...regions.map(r=>r.y))
 const worldWidth=Math.max(...regions.map(r=>r.x+r.w))-worldLeft
 const worldHeight=Math.max(...regions.map(r=>r.y+r.h))-worldTop
-const panVectors={left:[-1,0,'links'],right:[1,0,'rechts'],up:[0,-1,'oben'],down:[0,1,'unten']}
+// Reihenfolge wie auf der Tastatur: links, oben, unten, rechts.
+const panVectors={left:[-1,0,'links'],up:[0,-1,'oben'],down:[0,1,'unten'],right:[1,0,'rechts']}
 Object.assign(paths,{pan:'M4 12h16M13 5l7 7-7 7',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',reduce:'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6'})
 function visibleWindow(){
  // Eine Wiederholung öffnet die alte Etappe, ohne den eigentlichen Fortschritt zurückzusetzen.
@@ -109,9 +110,9 @@ function markup(){
  ${backgrounds}${hjLandscape(HJ.s,[worldLeft,worldTop,worldWidth,worldHeight].join(" "))}
  <svg class="paths" viewBox="${worldLeft} ${worldTop} ${worldWidth} ${worldHeight}" aria-hidden="true">${visible.filter(n=>showing.has(n.from)).map(n=>edge(n,recent.indexOf(n.from))).join('')}</svg>
  ${visible.map(n=>marker(n,recent.indexOf(n.id))).join('')}</div></div>
- <div class="mapTools"><div class="directions">${arrows}</div>
+ <div class="mapTools"><div class="directions" role="group" aria-label="${tr('Karte verschieben')}">${arrows}</div>
  <div class="overview" aria-hidden="true" data-ui="aspect-ratio" style="--ui-aspect-ratio:${worldWidth}/${worldHeight}">${backgrounds}<div></div></div>
- <div class="zoom">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div></div>
+ <div class="zoom" role="group" aria-label="${tr('Kartenansicht')}">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div></div>
  </div>
 `
  if(home)return map+`</div><div class="homeStep" aria-live="polite">

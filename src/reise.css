@@ -13,6 +13,8 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .stop span,#hjAtlas .zoom{display:flex;align-items:center;justify-content:center}
 #hjAtlas .mapTools{position:relative;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-2);background:var(--card);border-top:1px solid var(--line);padding:var(--sp-2)}
 #hjAtlas .mapTools :is(.directions,.zoom){display:flex;flex:1 0 calc(4 * var(--tap));max-width:calc(5 * var(--tap));background:var(--surf);border-radius:var(--r-m)}
+/* Schieben geht per Geste; die Richtungstasten bleiben als kompakte Gruppe, Zoom, Standort und Vollbild bekommen den Platz. */
+#hjAtlas .mapTools .directions{flex:0 0 auto;max-width:none}#hjAtlas .mapTools .directions button{flex:0 0 var(--tap);width:var(--tap)}#hjAtlas .mapTools .directions button+button{border-left:1px solid var(--line)}
 #hjAtlas .mapTools button{flex:1;min-width:var(--tap);height:var(--tap);border-radius:var(--r-m);color:var(--ink)}
 #hjAtlas .mapTools button:disabled{opacity:.42;cursor:default}
 #hjAtlas .mapTools button:enabled:is(:hover,:active,:focus-visible){background:var(--acc-soft);color:var(--acc)}
@@ -453,3 +455,14 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 /* Kartenwerkzeuge: Name bei Tastaturfokus sichtbar (zusätzlich zu aria-label/title) */
 .landscape .zoom button,.landscape .pan{position:relative}
 .landscape .zoom button:focus-visible::after,.landscape .pan:focus-visible::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + var(--sp-1));transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:var(--fw-b);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);pointer-events:none;z-index:5}
+/* 1.64.0 Orientierung: Gruppen im freien Training, Figurenzeile der Minispiele, Mentor neben der Lernprobe */
+.trGroup h4{margin:var(--sp-5) 0 0;font-size:var(--fs-xs);font-weight:var(--fw-b);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.trGroup .trGrid{margin-top:var(--sp-2)}
+.trSteps .trJump{margin:var(--sp-2) 0 var(--sp-1);text-align:center}
+.nbLine{display:none;margin-top:var(--sp-1);font-style:italic;color:var(--mute);font-size:var(--fs-s)}
+@media(min-width:600px){.nb .nbLine{display:block}}
+.nbLineD{font-style:italic}
+.studyCo{display:none;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
+body.brett2 .studyCo{display:flex;flex:0 0 100%;width:100%}
+.studyAv{width:var(--tap);height:var(--tap);border-radius:50%;background-size:cover;background-position:center;background-color:var(--surf);flex:none}
+body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}

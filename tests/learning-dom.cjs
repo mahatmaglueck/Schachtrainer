@@ -73,7 +73,7 @@ function checkHome(w,lang){
  assert.equal(w.eval('view'),'training')
  assert.ok(q('#sw [data-v="train"].on'))
  assert.equal(q('.tdhero'),null)
- assert.ok(q('.trainingTasks + .trainingHero'))
+ assert.ok(q('.trainingTasks')&&q('#trainingFree').compareDocumentPosition(q('.trainingHero'))&4,'Kalender hinter dem freien Training')
  assert.ok(portrait)
  assert.equal(q('.trPortrait').style.getPropertyValue('--ui-background-image'),portrait)
  assert.equal(w.document.activeElement.id,'trainingStart')
@@ -83,7 +83,7 @@ function checkHome(w,lang){
  assert.equal(q('.tdextras [aria-current=step]'),null)
  assert.equal(q('.trMentor p').textContent,w.eval("tdCue(tdMentor().id,tdPlan().tasks.find(t=>!t.done))"))
  assert.equal(!!q('.trArrival'),w.eval("fxLevel()==='voll'"))
- assert.ok(q('#trainingStart + .tdlist')||q('.trDone + .tdlist'))
+ assert.ok(q('#trainingStart + .trJump + .tdlist')||q('.trDone + .trJump + .tdlist'))
  assert.equal(w.document.querySelectorAll('.trTile').length,7)
  assert.ok(w.document.getElementById('free-study'))
  assert.equal(q('#free-endspiel').dataset.stg,'4')
@@ -408,6 +408,83 @@ async function checkPackC(w){
  run(`ls.set('ot-spsave',${JSON.stringify(save)})`);q('#spback').click();q('#scur [data-sp=resume]').click()
  assert.equal(run('SP.say'),'')
  run("reqId++;ls.set('ot-spsave','');setView('coach')")
+}
+// Paket C (1.64.0): Orientierung im Training, belegter Grund, Bilanz am Gegner, Karte, Figurenzeilen.
+async function checkOrientC(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),qa=s=>[...w.document.querySelectorAll(s)]
+ const keep={hero:run("JSON.stringify(HJ.s)"),lm:run("ls.get('ot-lm','{}')"),endg:run("ls.get('ot-endg','{}')"),sp:run("ls.get('ot-spsave','')")}
+ // 10 · Wiederholen, freies Training in drei Gruppen, Kalender dahinter, Sprunglink bei der Planaktion
+ run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
+ assert.deepEqual(qa('#trainingFree .trGroup h4').map(h=>h.textContent),[run("T('train.g.basics')"),run("T('train.g.apply')"),run("T('train.g.prep')")])
+ assert.deepEqual(qa('#trainingFree .trGroup').map(g=>[...g.querySelectorAll('.trTile')].map(b=>b.id.slice(5)).join()),['study,taktik,endspiel','own,game','auto,gegner'])
+ assert.equal(qa('.trTile').length,7)
+ assert.notEqual(q('#free-study svg').innerHTML,q('#free-own svg').innerHTML,'Lernprobe und eigene Fehler mit verschiedenen Icons')
+ assert.ok(q('.trRepeat .tdrow'));assert.ok(q('.trRepeat').compareDocumentPosition(q('#trainingFree'))&4,'Wiederholen vor dem freien Training')
+ assert.ok(q('.trainingHero'));assert.ok(q('#trainingFree').compareDocumentPosition(q('.trainingHero'))&4)
+ assert.ok(q('.trSteps #trJumpFree'),'Sprunglink bei der Planaktion');q('#trJumpFree').click();assert.equal(w.document.activeElement.id,'trainingFreeH')
+ q('.trRepeat .tdrow').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
+ run("delete HJ.s.study.retry;goTab('heute')")
+
+ // 11 · belegter Grund, neutral ohne Daten, „Gestern“ nur am passenden lokalen Tag
+ const R=o=>run(`tdReason(${JSON.stringify(o)})`)
+ run("HJ.s.study.intro=hjToday(1)");assert.equal(R({action:'study',set:'later'}),run("T('reason.study.yday')"))
+ run("HJ.s.study.intro=hjToday(2)");{const t=R({action:'study',set:'later'});assert.ok(t.startsWith('Am ')&&!t.includes('Gestern'),t)}
+ run("delete HJ.s.study.intro");assert.equal(R({action:'study',set:'later'}),'')
+ assert.equal(R({action:'study',set:'intro'}),'')
+ const lesson={name:'Italienisch (Giuoco Piano)',side:'w',count:3,stage:'guide'}
+ const lateYday=run("(()=>{const d=new Date();d.setDate(d.getDate()-1);d.setHours(23,59,0,0);return d.getTime()})()")
+ const earlyToday=run("(()=>{const d=new Date();d.setHours(0,1,0,0);return d.getTime()})()")
+ run(`ls.set('ot-lm',JSON.stringify({'${lesson.name}':{learning:{'w:3':{last:${lateYday}}}}}))`)
+ assert.equal(R({action:'opening',lesson}),run(`T('reason.open.yday',{line:trRaw('${lesson.name}')})`),'23:59 gestern ist gestern')
+ run(`ls.set('ot-lm',JSON.stringify({'${lesson.name}':{learning:{'w:3':{last:${earlyToday}}}}}))`)
+ assert.equal(R({action:'opening',lesson}),run(`T('reason.open.today',{line:trRaw('${lesson.name}')})`),'00:01 heute ist nicht gestern')
+ run(`ls.set('ot-lm',JSON.stringify({'${lesson.name}':{learning:{'b:3':{last:${lateYday}}}}}))`);assert.equal(R({action:'opening',lesson}),'','andere Farbe zählt nicht')
+ run("ls.set('ot-lm','{}')");assert.equal(R({action:'opening',lesson}),'')
+ run("ls.set('ot-endg',JSON.stringify({kq:{help:true}}))");assert.equal(R({action:'end',eg:'kq'}),run("T('reason.end.help')"))
+ run("ls.set('ot-endg',JSON.stringify({kq:{help:false}}))");assert.equal(R({action:'end',eg:'kq'}),'','gelöst ohne Hilfe: keine Behauptung')
+ run("ls.set('ot-endg','{}')");assert.equal(R({action:'end',eg:'kq'}),run("T('reason.end.new')"))
+ run(`ls.set('ot-spsave',JSON.stringify({c:'lotte',side:'w',m:['e2e4'],ck:null,tc:'off',ts:${lateYday}}))`)
+ assert.equal(R({action:'resume'}),run("T('reason.resume.yday',{n:allOpp().find(c=>c.id==='lotte').n})"))
+ run("ls.set('ot-spsave','')");assert.equal(R({action:'resume'}),'')
+ assert.equal(R({action:'game'}),'');assert.equal(R({action:'reise',step:'dorf1'}),'')
+ // Heute und Training nennen denselben Grund und starten dieselbe gespeicherte Aufgabe
+ const today0=run("ls.get('ot-today','')")
+ run("{const o=olSpec(undefined,tdMentor().id,true);ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'opening',ic:'rep',action:'opening',lesson:o,min:3}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))}")
+ {const P=JSON.parse(run("ls.get('ot-today','null')")),first=P.tasks.find(t=>!t.done)
+  assert.equal(first?.action,'opening','Testplan beginnt mit einer Eröffnung')
+  {
+   run(`ls.set('ot-lm',JSON.stringify({[${JSON.stringify(first.lesson.name)}]:{learning:{'${first.lesson.side}:${first.lesson.count}':{last:${lateYday}}}}}))`)
+   const why=run(`T('reason.open.yday',{line:trRaw(${JSON.stringify(first.lesson.name)})})`)
+   run("goTab('train');goTab('heute')");assert.ok(q('.tdsay p').textContent.includes(why),q('.tdsay p').textContent)
+   q('#tdgo').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
+  }}
+ run(`ls.set('ot-lm',${JSON.stringify(keep.lm)});ls.set('ot-endg',${JSON.stringify(keep.endg)});ls.set('ot-today',${JSON.stringify(today0)})`)
+
+ // 13 · Bilanz oder Wertungsvergleich am gewählten Gegner, sonst keine Behauptung; Fortsetzen hat Vorrang
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';SP.rec={};TV.rt={};setView('spiel')")
+ assert.equal(q('#scur #sprec'),null,'ohne Daten keine Aussage')
+ const cand=run('spCand().id'),cn=run('spCand().n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spCand())")
+ run(`SP.rec={[${JSON.stringify(key)}]:{w:2,d:1,l:3}};renderChars()`)
+ assert.equal(q('#scur #sprec').textContent,run(`T('sp.rec',{n:${JSON.stringify(cn)},w:2,d:1,l:3})`))
+ run("SP.rec={};TV.rt={li:{rapid:{r:2400,n:20}}};renderChars()");assert.ok(q('#scur #sprec').textContent.startsWith(run(`T('sp.cmp.down',{n:${JSON.stringify(cn)},r:''})`).split('(')[0]))
+ run("TV.rt={}")
+ // Gegnerwechsel in der Einrichtung aktualisiert den Text
+ run(`SP.rec={[${JSON.stringify(key)}]:{w:1,d:0,l:0}};spSetup('${cand}')`);assert.ok(q('#spsetup #sprec').textContent.includes(cn))
+ {const other=qa('#spsetup [data-spc]').find(b=>b.dataset.spc!==cand&&!b.disabled);if(other){other.click();assert.ok(!q('#spsetup #sprec')||!q('#spsetup #sprec').textContent.includes(cn+':'))}}
+ run("spSetupClose()")
+ run(`ls.set('ot-spsave',JSON.stringify({c:'${cand}',side:'w',m:['e2e4'],ck:null,tc:'off',ts:Date.now()}));renderChars()`)
+ assert.ok(q('#scur [data-sp=resume]'));assert.equal(q('#scur #sprec'),null,'Fortsetzen hat Vorrang')
+ assert.ok(run("ls.get('ot-spsave','')").includes('e2e4'),'Spielstand bleibt erhalten')
+ run(`ls.set('ot-spsave',${JSON.stringify(keep.sp)});SP.rec={};setView('coach')`)
+
+ // 15 · Figurenzeilen der fünf Minispiele, dieselbe Liste in Karte und Kapitel, Standardgegner sagt sie beim Start
+ assert.equal(run('MG_IDS.filter(id=>MG[id].line&&MG[id].line.length===2).length'),5)
+ assert.equal(run("mgT(MG.bauern.line)"),'Diesmal komme ich mit meinen Bauern durch!')
+ run("ls.set('ot-mgopp-bauern','');mgStart('bauern')");assert.equal(run('mode'),'mini');{assert.equal(run('MGS.opp'),'lotte');assert.equal(run('MGS.say'),'Diesmal komme ich mit meinen Bauern durch!')}
+ run("setView('coach')")
+ assert.ok(run("MG_IDS.every(id=>nbTile({kind:'mini',id}).includes('nbLine')&&nbTile({kind:'mini',id}).includes(esc(mgT(MG[id].line))))"))
+ run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
+ run("goTab('heute')")
 }
 // Vorher-Nachher-Bericht Paket B (nur mit BREPORT=1). Nutzt nur Schnittstellen, die es schon in 1.62.0 gab.
 async function reportB(w){
@@ -1345,7 +1422,8 @@ function checkAtlas(w,lang){
  assert.ok(q('#mgIntro'))
  assert.notEqual(run('mode'),'mini')
  assert.equal(w.document.querySelectorAll('#mgIntro .pri').length,0)
- assert.equal(w.document.querySelectorAll('#mgIntro .hjp').length,3)
+ assert.equal(w.document.querySelectorAll('#mgIntro .hjp:not(.nbLineD)').length,3)
+ assert.equal(q('#mgIntro .nbLineD q').textContent,run("mgT(MG.bauern.line)"))
  q('#hjback').click()
  assert.equal(run('!!(HJ.s.mg&&HJ.s.mg.bauern)'),false)
  assert.ok(q('#hview [data-mg=bauern]'))
@@ -1533,7 +1611,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkThinkB(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
