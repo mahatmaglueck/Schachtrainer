@@ -325,6 +325,10 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseuebung'){
     const b=page.locator('#zoptions')
     if(await page.locator('#zshare').isVisible()||await page.locator('#zchatb').isVisible())issues.push('Nebenaktionen nicht gebündelt')
+    if(await b.evaluate(el=>{
+     const node=el.firstChild,r=document.createRange()
+     return [...node.textContent.matchAll(/\S+/g)].some(m=>{r.setStart(node,m.index);r.setEnd(node,m.index+m[0].length);return r.getClientRects().length>1})
+    }))issues.push('Wort im Optionsknopf getrennt')
     await b.focus();await b.press('Enter');await page.locator('#puzOptions [data-puz=zchatb]').waitFor({state:'visible'})
     await page.keyboard.press('Escape')
     if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Optionen')
