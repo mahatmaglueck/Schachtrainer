@@ -25,7 +25,9 @@ out('Eigenständige Stellungen je Motiv (Weiß/Schwarz am Zug):')
 for(const t of OPEN_THEMES){out(`  ${t.padEnd(9)} ${count[t].w+count[t].b}  (${count[t].w}/${count[t].b})`);assert.ok(count[t].w+count[t].b>=10,t+': mindestens zehn');assert.ok(count[t].w>=4&&count[t].b>=4,t+': beide Farben')}
 const total=Object.keys(fam).length;out('  gesamt    '+total);assert.ok(total>=70)
 // 2. Dubletten (Stellung, auch über Spiegelungen) und gesperrte Prüfstellungen
+const practice=fs.readFileSync(path.join(ROOT,'docs/praxistest-aufgaben.pgn'),'utf8')
 const locked=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'data/praxistest-gesperrt.json'),'utf8')).map(key))
+for(const m of practice.matchAll(/\[FEN "([^"]+)"\]/g))locked.add(key(m[1]))
 const seen=new Map();let dup=0
 for(const o of Object.values(OPEN)){
  const g=ctx.openBoard(o.id),k=key(g.fen()),m=key(ctx.openMirrorFen(g.fen()))

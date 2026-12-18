@@ -13,6 +13,15 @@ use OCP\IDBConnection;
  * Beim ersten Aufruf (und nach einem App-Update mit neuer Auswahl) wird sie in die Datenbank übernommen.
  */
 class Puzzles {
+	// Für den vierwöchigen Praxistest reserviert. Alte Ergebnisse bleiben abrufbar.
+	private const RESERVED = [
+		'6hluP', 'nCMOR', 'DCxXE', 'zAhbM', 'lLbAP', 'C1277',
+		'qWa2H', 'ZfQ14', 'ANEcB', 'aHHcG', 'YED9k', 'Q5ymz',
+		'7uv2l', 'ccSPd', 'dpL6W', 'texi5', '1UZZG', 'wLb3V',
+		'ZRvLn', 'jAyc6', 'Q2LCN', 'PtPzK', 'fITKt', 'bIgWq',
+		'WY7Ft', 'pCpz0', 'fVD2D', 'tTDgT', 'hoOuu', 'eayzm',
+		'FrkRo', 'Z9sN8', 'tUVEY', '6CUlC', '5bA3P', 'ATEKw',
+	];
 	public const THEMES = [
 		'fork' => 'Gabel', 'pin' => 'Fesselung', 'skewer' => 'Spieß', 'discoveredAttack' => 'Abzugsangriff',
 		'mateIn1' => 'Matt in 1', 'mateIn2' => 'Matt in 2', 'mateIn3' => 'Matt in 3', 'backRankMate' => 'Grundreihenmatt',
@@ -88,7 +97,7 @@ class Puzzles {
 			$qb->andWhere($qb->expr()->like('themes', $qb->createNamedParameter('%' . $this->db->escapeLikeParameter($theme) . '%')));
 		}
 		$rows = array_values(array_filter($qb->executeQuery()->fetchAll(), function ($r) use ($done, $theme) {
-			return !isset($done[$r['id']]) && ($theme === '' || in_array($theme, explode(' ', $r['themes']), true));
+			return !in_array($r['id'], self::RESERVED, true) && !isset($done[$r['id']]) && ($theme === '' || in_array($theme, explode(' ', $r['themes']), true));
 		}));
 		return $rows ? $rows[random_int(0, count($rows) - 1)] : null;
 	}
