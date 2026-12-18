@@ -9,22 +9,46 @@ const STUDY_BANK={
  save:['6k1/1p6/R7/8/8/8/8/6K1 w','a6a5','save'],
  promote:['k7/4P3/4K3/8/8/8/8/8 w','e7e8q','promote'],
  defend:['r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b','g7g6','defend'],
- finish:['r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w','h5f7','mate']
+ finish:['r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w','h5f7','mate'],
+ // Prüfungsvarianten (1.63.0). Eine Liste statt eines Zugs ist eine feste Folge mit Gegenzug.
+ saveB:['7k/8/8/8/r7/1P6/8/7K b','a4a5','save'],
+ promote2:['k7/2K5/4P3/8/8/8/8/8 w',['e6e7','a8a7','e7e8q'],'promote'],
+ promote2B:['8/8/8/8/8/4p3/2k5/K7 b',['e3e2','a1a2','e2e1q'],'promote'],
+ take2:['6k1/8/8/8/8/8/2b5/2R3K1 w','c1c2','take'],
+ hold2:['6k1/8/8/8/8/3p4/2b5/2R3K1 w','c1c2','hold','d3c2'],
+ defend2:['6k1/5ppp/8/8/8/8/5PPP/4R1K1 b','h7h6','defend'],
+ finish2:['6k1/5ppp/8/8/8/8/5PPP/4R1K1 w','e1e8','mate']
 }
-const STUDY_SET={intro:['take','hold','mate'],later:['holdB','mateB','takeB'],hoe1:['hold','finish'],erna:['save'],theo:['promote'],fridolin:['holdB','takeB'],irina:['defend','finish']}
+const STUDY_SET={intro:['take','hold','mate'],later:['holdB','mateB','takeB'],hoe1:['hold','finish']}
+// Trainerprüfungen: mindestens zwei Varianten mit stabiler ID. Ein neuer Versuch nimmt die nächste Variante.
+const STUDY_EXAM={
+ erna:[['erna-1',['save']],['erna-2',['saveB']]],
+ theo:[['theo-1',['promote2']],['theo-2',['promote2B']]],
+ fridolin:[['fridolin-1',['holdB','takeB']],['fridolin-2',['hold2','take2']]],
+ irina:[['irina-1',['defend','finish']],['irina-2',['defend2','finish2']]]
+}
+// Zweite Irina-Aufgabe: ausdrücklich als Vergleich angekündigt.
+const STUDY_CMP={finish:'learn.compare.f7',finish2:'learn.compare.back'}
+const STUDY_LABEL={finish2:'learn.mate.any'}
+function studyVariant(kind){
+ const list=STUDY_EXAM[kind],seen=(HJ.s.exVar||={}),i=list.findIndex(v=>v[0]===seen[kind])
+ const v=list[(i+1)%list.length];seen[kind]=v[0];return v
+}
 // Vergleichsstellung in der anderen Farbe. Nur als freiwillige Zusatzaufgabe nach der Grundrunde.
 const STUDY_MIRROR={take:'takeB',hold:'holdB',mate:'mateB',takeB:'take',holdB:'hold',mateB:'mate'}
 let STUDY
 function studyStart(kind,entry){
  HJ.train=null;hjBackHide()
- const base=entry?[kind]:[...STUDY_SET[kind]]
- STUDY={kind,entry,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
+ const v=!entry&&STUDY_EXAM[kind]?studyVariant(kind):null
+ const base=entry?[kind]:[...(v?v[1]:STUDY_SET[kind])]
+ STUDY={kind,entry,variant:v?v[0]:null,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
  setView('study');window.scrollTo(0,0)
 }
 function studyLoad(){
- const s=STUDY,id=s.ids[s.i], [fen,move,goal,reply]=s.entry?[s.entry.fen,s.entry.line[0],id]:STUDY_BANK[id]
+ const s=STUDY,id=s.ids[s.i], [fen,mv,goal,reply]=s.entry?[s.entry.fen,s.entry.line,id]:STUDY_BANK[id]
+ const line=Array.isArray(mv)?mv:null,move=line?line[0]:mv
  // help, tried und shown gelten nur für diese Stellung. Die Prüfungsrunde steht getrennt in s.res.
- Object.assign(s,{id,move,goal,reply,step:0,g:new Chess(s.entry?fen:fen+' - - 0 1'),help:false,tried:false,shown:false,tip:0,note:'',show:false,done:false,actual:null})
+ Object.assign(s,{id,move,line,goal,reply,step:0,g:new Chess(s.entry?fen:fen+' - - 0 1'),help:false,tried:false,shown:false,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
  s.plan=studyPlan()
  flip=s.g.turn()==='b';sel=null;hintSq=null;draw()
 }
@@ -54,24 +78,26 @@ function studyPlan(){
  if(!p||['take','hold'].includes(s.goal))return{tips:[],sol:''}
  const me=p.color,foe=me==='w'?'b':'w',m=studyMove(s.move)
  const tryTip=T({q:'learn.tip.try.q',r:'learn.tip.try.r',p:'learn.tip.try.p'}[p.type]||'learn.tip.try',{sq:from})
- if(s.entry)return{tips:[tryTip],sol:T('learn.sol.next',{m})}
+ if(s.entry||s.line&&s.step)return{tips:[tryTip],sol:T('learn.sol.next',{m})}
  if(s.goal==='mate'){
   const prot=studyFind(g,(q,sq)=>q.color===me&&sq!==from&&studyHits(g,sq,to,from))[0],pt=prot&&g.get(prot).type
-  const cover=pt==='k'||pt==='b'?T('learn.tip.cover.'+pt,{sq:prot}):T('learn.tip.cover',{sq:to})
-  return{tips:[T('learn.tip.flight.'+foe),cover,tryTip],sol:p.type==='q'&&(pt==='k'||pt==='b')?T('learn.sol.mate.'+pt+'.'+foe,{to}):T('learn.sol.mate',{m})}
+  const k=studyFind(g,(q)=>q.type==='k'&&q.color===foe)[0],own=k&&STUDY_SQ.some(x=>studyHits(g,k,x)&&g.get(x)?.color===foe)
+  const cover=pt==='k'||pt==='b'?T('learn.tip.cover.'+pt,{sq:prot}):prot?T('learn.tip.cover',{sq:to}):own?T('learn.tip.block'):''
+  return{tips:[T('learn.tip.flight.'+foe),...(cover?[cover]:[]),tryTip],sol:p.type==='q'&&(pt==='k'||pt==='b')?T('learn.sol.mate.'+pt+'.'+foe,{to}):T('learn.sol.mate',{m})}
  }
  if(s.goal==='save'){
   const att=studyFind(g,(q,sq)=>q.color===foe&&studyHits(g,sq,from))[0]
   return{tips:[T('learn.tip.attacker',{sq:from}),...(att?[T('learn.tip.reach',{sq:att})]:[]),tryTip],sol:att?T('learn.sol.save',{m,sq:att}):T('learn.sol.next',{m})}
  }
- if(s.goal==='promote')return{tips:[T('learn.tip.promo'),T('learn.tip.king',{sq:to}),tryTip],sol:T('learn.sol.promote',{m})}
+ if(s.goal==='promote'){const fin=s.line?s.line[s.line.length-1]:s.move;return{tips:[T('learn.tip.promo'),T('learn.tip.king',{sq:fin.slice(2,4)}),tryTip],sol:T('learn.sol.promote',{m:studyMove(fin)})}}
  if(s.goal==='defend'){
-  // Die Drohung ist ein Schlag der gegnerischen Dame, den der Zug verstellt.
+  // Die Drohung ist ein Matt in einem Zug. Der Musterzug verstellt den Weg oder schafft ein Fluchtfeld.
   const t=new Chess(g.fen()),u=t.fen().split(' ');u[1]=foe;u[3]='-';t.load(u.join(' '))
-  const after=new Chess(g.fen());mvUci(after,s.move)
-  const hit=t.moves({verbose:true}).find(x=>x.piece==='q'&&x.captured&&!after.moves({verbose:true,square:x.from}).some(y=>y.to===x.to))
+  const hit=t.moves({verbose:true}).find(x=>{const b=new Chess(t.fen());b.move(x.san);return b.in_checkmate()})
   if(hit&&studyBetween(hit.from,hit.to).join()===to)
    return{tips:[T('learn.tip.threat',{sq:hit.from}),T('learn.tip.between',{a:hit.from,b:hit.to}),tryTip],sol:T('learn.sol.defend',{m,sq:hit.to})}
+  if(hit&&p.type==='p')
+   return{tips:[T('learn.tip.threat',{sq:hit.from}),T('learn.tip.luft'),tryTip],sol:T('learn.sol.luft',{m})}
   return{tips:[tryTip],sol:T('learn.sol.next',{m})}
  }
  return{tips:[tryTip],sol:T('learn.sol.next',{m})}
@@ -81,10 +107,16 @@ function studyCard(){
  $('otitle').textContent=exDef(s.kind)?T('learn.test'):s.entry?T('learn.'+s.kind):s.kind==='hoe1'?T('learn.examples'):T('learn.title')
  $('oprogtx').textContent=(extra?T('learn.extra')+' · ':'')+(s.i+1)+' / '+s.ids.length
  $('otrack').replaceChildren();$('onum').textContent=''
- $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T('learn.'+(choice?'ask':s.goal))
+ $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T(choice?'learn.ask':STUDY_LABEL[s.id]||'learn.'+s.goal)
  $('oside').textContent=trRaw(flip?'Schwarz':'Weiß')
  const reason=s.reply?studyMove(s.move)+' · '+studyMove(s.reply):studyMove(s.actual||s.move)
- $('otext').textContent=s.shown?plan.sol:s.done||s.show?reason+' · '+(s.done&&(s.goal==='mate'||s.goal==='game')?trRaw('Matt!'):s.done&&s.goal==='promote'?T('learn.promoted'):T('learn.'+s.goal)):s.note||T('learn.unrated')
+ const ot=$('otext')
+ if(s.follow){ot.textContent=s.err.map(studyMove).join(' · ');extRow('',T('err.back'),'b');$('prepa').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false;return}
+ if(s.shown)ot.textContent=plan.sol
+ else if(s.done)ot.textContent=reason+' · '+(s.alt?T('err.altmate'):s.goal==='mate'||s.goal==='game'?trRaw('Matt!'):s.goal==='promote'?T('learn.promoted'):T('learn.'+s.goal))
+ else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
+ else if(s.kind==='irina'&&STUDY_CMP[s.id])ot.textContent=T(STUDY_CMP[s.id])
+ else{ot.innerHTML=thinkHTML(s.g,coach().id);const u=document.createElement('small');u.textContent=T('learn.unrated');ot.append(u)}
  const offer=studyOffer()
  if(offer){const q=document.createElement('p');q.className='studyOffer';q.textContent=T('learn.extra.'+offer);$('otext').append(q)}
  const last=s.i+1===s.ids.length
@@ -102,13 +134,13 @@ function studyOffer(){
  return STUDY_BANK[s.extra[0]][0].split(' ')[1]
 }
 function studyTap(n){
- if(STUDY.done)return
+ if(STUDY.done||STUDY.follow)return
  const pick=extSel(n)
  if(pick)studyAnswer(pick.u)
 }
 function studyTip(){
  const s=STUDY,plan=s.plan
- if(s.done||s.tip>=plan.tips.length)return
+ if(s.done||s.follow||s.tip>=plan.tips.length)return
  // Der erste Tipp beendet den selbstständigen Versuch. Kein Brettzug, keine Wertung.
  s.help=s.tried=true;s.note=plan.tips[s.tip++]
  hintSq=s.tip===plan.tips.length?s.move.slice(0,2):null
@@ -118,8 +150,7 @@ function studyShow(){
  const s=STUDY
  if(s.done)return
  s.help=s.shown=true;s.actual=s.move;hintSq=null;sel=null
- const line=s.entry?s.entry.line.slice(s.step):[s.move]
- for(const u of line)mvUci(s.g,u)
+ for(const u of s.line?s.line.slice(s.step):[s.move])mvUci(s.g,u)
  studyFinish()
 }
 function studyAnswer(u){
@@ -132,26 +163,44 @@ function studyAnswer(u){
   const t=s.g.get(s.move.slice(2,4))?.type
   s.note=T(t==='b'?'learn.decide.b':'learn.decide.n');draw();return
  }
- s.tried=true
- const ok=s.goal==='hold'?u==='pass':s.goal==='save'?u.startsWith('a6')&&u!=='a6c6':u===s.move
+ s.tried=true;s.err=null
+ const final=!s.line||s.step+1>=s.line.length,ok=final?studyOk(u):u===s.move
  if(!ok){
-  s.help=true
-  if(choice){s.show=true;hintSq=s.move.slice(0,2)}else{s.note=T('learn.wrong');hintSq=null}
+  // Erst die übersehene Wirkung benennen, dann einen neuen Versuch zulassen.
+  s.help=true;hintSq=null
+  if(choice&&u==='pass')s.note=T('err.free',{t:s.move.slice(2,4)})
+  else{const x=errExplain(s.g,u);s.note=x?.text||T('learn.wrong');s.err=x?.line||null}
   draw();return
  }
  hintSq=null;s.actual=u
- if(u!=='pass')mvUci(s.g,u)
- if(s.entry){
-  const line=s.entry.line
-  if(s.step+1<line.length){
-   mvUci(s.g,line[s.step+1]);s.step+=2;s.move=line[s.step];s.show=false;s.actual=null;s.tip=0;s.note='';s.plan=studyPlan();draw();return
-  }
+ if(u!=='pass'){mvUci(s.g,u);s.alt=s.goal==='mate'&&u!==s.move}
+ if(!final){
+  mvUci(s.g,s.line[s.step+1]);s.step+=2;s.move=s.line[s.step];s.actual=null;s.tip=0;s.note='';s.plan=studyPlan();draw();return
  }
  studyFinish()
+}
+// Zielprüfung der letzten Entscheidung. Alle erlaubten Antworten zählen, nicht nur der Musterzug.
+function studyOk(u){
+ const s=STUDY
+ if(s.goal==='hold')return u==='pass'
+ if(u==='pass')return false
+ const a=new Chess(s.g.fen()),m=mvUci(a,u)
+ if(!m)return false
+ if(s.goal==='mate')return a.in_checkmate()
+ if(s.goal==='save')return m.from===s.move.slice(0,2)&&!a.moves({verbose:true}).some(x=>x.to===m.to)
+ if(s.goal==='defend')return!a.moves({verbose:true}).some(x=>{const b=new Chess(a.fen());b.move(x.san);return b.in_checkmate()})
+ return u===s.move
+}
+function studyFollow(){
+ // Nur legale Züge aus der Bibliothek, keine Wertung. Danach zurück zur Ausgangsstellung.
+ const s=STUDY,g=new Chess(s.g.fen())
+ if(!s.err||!s.err.every(u=>mvUci(g,u)))return
+ s.g0=s.g;s.g=g;s.follow=true;sel=null;draw()
 }
 function studyFinish(){
  const s=STUDY
  s.done=true;hintSq=null
+ try{thinkCount(!s.help)}catch(e){stErr(e)}
  if(s.entry){
   if(!s.help&&s.kind==='retry'&&HJ.s.study?.retry?.id===s.entry.id){delete HJ.s.study.retry;hjSave()}
   draw();return
@@ -189,11 +238,13 @@ function studyRound(log,today){
 }
 function studyA(){
  const s=STUDY
+ if(s.follow)return
  if(!s.done)return['take','hold'].includes(s.goal)?studyAnswer('pass'):studyTip()
  if(studyOffer()){s.phase='extra';s.ids=s.extra;s.i=0;return studyLoad()}
 }
 function studyNext(){
  const s=STUDY
+ if(s.follow){s.g=s.g0;s.g0=null;s.follow=false;draw();return}
  if(!s.done)return['take','hold'].includes(s.goal)?studyAnswer(s.move):studyShow()
  if(studyOffer())return goTab('train')
  if(s.i+1<s.ids.length){s.i++;return studyLoad()}

@@ -42,13 +42,13 @@ Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Ho
 
 ### Trainer (COACHES)
 
-| Trainer | Wesen | Lehrt vor allem | Freiwilliges Duell (siehe 6) |
-|---|---|---|---|
-| Gustav | blind, runde dunkle Brille, zählt Schritte, liebevoll unsicher | Vorstellungskraft, Mut | Blindschach-Light |
-| Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Gewinn durch Umwandlung |
-| Theo | senfgelber Pullover, Bleistift hinterm Ohr, ehrlich | Taktik, saubere Züge | Gewinn ohne Patzer |
-| Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | 8 Züge Repertoire, dann Sieg |
-| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“ | Endspiele, Präzision | Gewinn im Endspiel |
+| Trainer | Wesen | Lehrt vor allem | Denkfrage am Brett | Freiwilliges Duell (siehe 6) |
+|---|---|---|---|---|
+| Gustav | blind, runde dunkle Brille, zählt Schritte, liebevoll unsicher | Vorstellungskraft, Mut | Veränderungen sehen: „Was ist jetzt anders als vor dem Zug?“ | Blindschach-Light |
+| Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Sicherheit: „Wer könnte deinen Turm danach schlagen?“ | Gewinn durch Umwandlung |
+| Theo | senfgelber Pullover, Bleistift hinterm Ohr, ehrlich | Taktik, saubere Züge | Kandidaten vergleichen: „Welche zwei Züge würdest du prüfen?“ (Zahl nur, wenn sie passt) | Gewinn ohne Patzer |
+| Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | Gegenantwort: „Welche Antwort könnte Ihren Plan widerlegen?“ | 8 Züge Repertoire, dann Sieg |
+| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“ | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | Gewinn im Endspiel |
 
 **Regel:** Eine neue Figur braucht ein Porträt (`img/hero/p-<id>.jpg`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
 
@@ -90,7 +90,7 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
 | Format | Regel | Daten |
 |---|---|---|
-| **Trainer-Prüfung** | Nach dem Reiseschritt genügt eine Lernprobe ohne Hilfe oder das bisherige Duell. Für Erna einen Turm retten, für Theo umwandeln, für Fridolin zwei Schlagentscheidungen treffen, für Irina die Drohung auf f7 abwehren und das Matt ausnutzen. Im Duell gilt der bisherige Aspekt. Lehrer spielt auf eigener Elo + ~100. Teilerfolg: Aspekt erfüllt, aber nicht gewonnen. | Aspekt je Trainer (Tabelle 3) |
+| **Trainer-Prüfung** | Nach dem Reiseschritt genügt eine Lernprobe ohne Hilfe oder das bisherige Duell. Jede Prüfung hat mindestens zwei Varianten mit stabiler ID, ein neuer Versuch nimmt die nächste. Für Erna eine angegriffene Figur sicher retten, für Theo eine Umwandlung vorbereiten und durchführen, für Fridolin gedeckte und ungedeckte Ziele unterscheiden, für Irina eine Mattdrohung abwehren und danach in einer angekündigten Vergleichsstellung die Folgen einer anderen Verteidigung ausnutzen. Im Duell gilt der bisherige Aspekt. Lehrer spielt auf eigener Elo + ~100. Teilerfolg: Aspekt erfüllt, aber nicht gewonnen. | Aspekt je Trainer (Tabelle 3) |
 | **Rivalen kehren zurück** | Ein besiegter Boss kommt nach einiger Zeit **+200 Elo** stärker zurück („Ich habe geübt!“), mit neuer Lieblingseröffnung. | Figur, Stufe, neue Eröffnung |
 | **Jahreszeiten** | Je Saison ein Ort, eine Eröffnung, ein Minispiel, eine Saisonfigur. | wie Kapitel |
 | **Archiv der Meister** | Berühmte gemeinfreie Partien nachspielen, Schlüsselzüge finden. | PGN + 3–5 Schlüsselzüge |

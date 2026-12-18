@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.63.0 – 2026-12-18
+- Denken lernen: Zu jeder Übung stellt dein Trainer eine passende Leitfrage – Abwehr zuerst. Nach fünf selbstständigen Lösungen tritt sie zurück und lässt sich mit „Denkfrage zeigen“ wieder holen.
+- Jeder Mentor hat seinen Schwerpunkt: Gustav fragt nach Veränderungen, Erna nach Sicherheit, Theo nach Kandidaten, Fridolin nach der Gegenantwort und Irina nach der Bewertung. Die Lösung bleibt gleich.
+- Im Botspiel zeigt „Tipp“ zuerst die Denkfrage und verbraucht dabei keinen Tipp.
+- Fehler werden erklärt: Erst kommt die übersehene Wirkung, auf Wunsch die legale Folge auf dem Brett, dann ein neuer Versuch. Jedes Matt zählt, wenn Matt das Ziel ist. Repertoire-Abweichungen nennen die verlassene Variante.
+- Trainerprüfungen haben je zwei Varianten. Ein neuer Versuch bringt eine andere Stellung, auch mit Schwarz. Irina kündigt ihre zweite Aufgabe als Vergleichsstellung an.
+
 ## 1.62.0 – 2026-12-18
 - Verlässliche Rückmeldung am Brett: Ein Fehler in einer früheren Aufgabe färbt spätere Antworten nicht mehr ein. „Ohne Hilfe“ gilt je Stellung; Trainerprüfungen werten weiterhin die ganze Runde.
 - Tipp und Lösung sind getrennt. Tipps lenken die Aufmerksamkeit in Stufen, ohne einen Zug vorzuspielen. Erst „Lösung zeigen“ nennt Zug und Grund – eine gezeigte Lösung zählt nicht als selbstständig gelöst.
