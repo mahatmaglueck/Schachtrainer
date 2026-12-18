@@ -27,9 +27,11 @@ for(const x of OPEN_SRC){
  const g=new Chess(x.fen||START_FEN),moves=x.moves||[]
  for(const u of moves.slice(0,-1))mvUci(g,u)
  const pre=g.fen(),last=moves[moves.length-1]||null
- OPEN[x.id+'-w']={id:x.id+'-w',theme:x.theme,pre,last,good:x.good||null}
- OPEN[x.id+'-b']={id:x.id+'-b',theme:x.theme,pre:openMirrorFen(pre),last:last&&openMirrorUci(last),good:x.good?x.good.map(openMirrorUci):null}
+ OPEN[x.id+'-w']={id:x.id+'-w',theme:x.theme,pre,last,good:x.good||null,fam:x.id,lvl:1}
+ OPEN[x.id+'-b']={id:x.id+'-b',theme:x.theme,pre:openMirrorFen(pre),last:last&&openMirrorUci(last),good:x.good?x.good.map(openMirrorUci):null,fam:x.id,lvl:1}
 }
+// 1.72.0: eigenständige Stellungen (tools/offene-stellungen.cjs), ohne Farbspiegelung. Gesperrte Prüfstellungen fehlen dort bereits.
+for(const x of OPEN_MORE)OPEN[x.id]={id:x.id,theme:x.theme,pre:x.fen,last:null,good:x.good||null,fam:x.id,lvl:x.lvl,src:x.src}
 function openBoard(id){const o=OPEN[id],g=new Chess(o.pre);if(o.last)mvUci(g,o.last);return g}
 // chess.js kennzeichnet Mattzüge in der SAN mit „#“.
 function openMate(g){return g.moves({verbose:true}).find(x=>x.san.endsWith('#'))}
@@ -111,10 +113,33 @@ function openSplit(g,o){
  return out
 }
 // Drei Aufgaben mit gemischten Themen, Farben im Wechsel. Kein Thema im Titel.
-function openRound(){
- const log=HJ.s.study||={},n=log.mixedN||0
+/* 1.72.0: drei verschiedene Motive je Runde. Je Motiv zuerst eine unbekannte Stellung (niedrigste Stufe, Farbe im Wechsel),
+   im dritten Feld bewusst eine fällige Wiederholung (erste Entscheidung falsch, unklar oder mit Hilfe, seit mindestens zwei Tagen
+   nicht selbstständig gelöst). Stellungen aus der letzten Runde und von heute nur, wenn sonst nichts passt. Spiegelungen gelten als bekannt. */
+function openWhy(id,today=hjToday()){
+ const log=HJ.s.study||{},m=log.mixed||{},fam=OPEN[id].fam
+ const r=m[id],seen=Object.keys(m).some(k=>OPEN[k]?.fam===fam)
+ if(!seen)return'new'
+ if(r&&(r.first!=='good'||r.help)&&!(r.solo&&r.solo>r.day)&&r.day&&studyAddDay(r.day,2)<=today)return'due'
+ return'known'
+}
+function openRound(today=hjToday()){
+ const log=HJ.s.study||={},n=log.mixedN||0,last=new Set(log.mixedLast||[]),m=log.mixed||{}
  log.mixedN=n+1
- return[0,1,2].map(k=>OPEN_SRC[(n*3+k)%OPEN_SRC.length].id+'-'+((n+k)%2?'b':'w'))
+ const ids=[]
+ for(let k=0;k<3;k++){
+  const theme=OPEN_THEMES[(n*3+k)%OPEN_THEMES.length],side=(n+k)%2?'b':'w'
+  const pool=Object.keys(OPEN).filter(id=>OPEN[id].theme===theme&&!ids.includes(id))
+  const fresh=id=>!last.has(id)&&m[id]?.day!==today
+  const by=w=>pool.filter(id=>fresh(id)&&openWhy(id,today)===w)
+  const due=by('due').sort((a,b)=>m[a].day.localeCompare(m[b].day))
+  const nu=by('new').sort((a,b)=>(openBoard(a).turn()===side?0:1)-(openBoard(b).turn()===side?0:1)||OPEN[a].lvl-OPEN[b].lvl||a.localeCompare(b))
+  const old=pool.filter(fresh).sort((a,b)=>(m[a]?.day||'').localeCompare(m[b]?.day||''))
+  const id=(k===2&&due[0])||nu[0]||due[0]||old[0]||pool[0]
+  ids.push(id)
+ }
+ log.mixedLast=ids
+ return ids
 }
 function openAnswer(u){
  const s=STUDY,o=OPEN[s.id]

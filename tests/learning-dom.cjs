@@ -541,7 +541,7 @@ async function checkThinkB(w){
  assert.equal(pick('6k1/1p6/n7/8/8/8/8/R5K1 w'),5,'gedeckter Schlag: Gegenantwort')
  assert.equal(run("thinkPick(new Chess())"),4,'ohne vorherigen Zug keine Frage 1')
  assert.equal(run("(()=>{const g=new Chess();g.move('e4');return thinkPick(g)})()"),1)
- for(const id of ['gustav','erna','theo','fridolin','irina'])assert.equal(run(`thinkText(new Chess('k7/8/8/8/8/8/1q6/K7 w - - 0 1'),'${id}')`),run("T('think.q2')"),'Abwehr vor Schwerpunkt: '+id)
+ for(const id of ['gustav','erna','theo','fridolin','irina'])assert.equal(run(`thinkText(new Chess('k7/8/8/8/8/8/1q6/K7 w - - 0 1'),'${id}')`),run(id==='fridolin'?"T('think.q2.sie')":"T('think.q2')"),'Abwehr vor Schwerpunkt: '+id)
  // 07 · gleiche Stellung, verschiedene Mentoren, gleiche Lösung
  {const seen={}
   for(const id of ['gustav','erna','theo','fridolin','irina']){
@@ -658,6 +658,54 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  run("goTab('heute')")
 }
 // Paket B (1.69.0): offene Aufgaben und Lehrmethoden der Mentoren.
+// 1.72.0 – Paket B (TODO_2): 21 eigenständige offene Stellungen, 28 Denkroutine
+async function checkPackB172(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep={hero:run('JSON.stringify(HJ.s)'),coach:run("trainingCoach?trainingCoach.id:''")}
+ try{
+ // 21: Bericht (Zählung, Dubletten, gesperrte Prüfstellungen, legale Varianten, 30-Tage-Simulation)
+ assert.match(require('child_process').execFileSync('node',[require('path').join(__dirname,'open-report.cjs'),'--quiet'],{timeout:600000}).toString(),/PASS: offene Stellungen \(70 eigenständig/)
+ // Bestehende IDs und Ergebnisse bleiben, Spiegelungen gelten als bekannt
+ for(const id of ['o-mate-w','o-mate-b','o-defend-w','o-castle-b','o-develop-w'])assert.ok(run(`!!OPEN['${id}']`),id)
+ run("HJ.s.study={mixed:{'o-mate-w':{first:'good',day:'2026-01-01',help:false,solved:'2026-01-01',solo:'2026-01-01'}}}")
+ assert.equal(run("openWhy('o-mate-b','2026-01-05')"),'known','Spiegelung ist keine neue Stellung')
+ assert.equal(run("openWhy('o-mate-2','2026-01-05')"),'new')
+ // Fällig: falsche oder unterstützte erste Entscheidung nach zwei Tagen, nicht am selben Tag, nicht nach späterer Lösung ohne Hilfe
+ run("HJ.s.study.mixed['o-win-2']={first:'bad',day:'2026-01-01',help:false,solved:'2026-01-01'}")
+ assert.equal(run("openWhy('o-win-2','2026-01-02')"),'known');assert.equal(run("openWhy('o-win-2','2026-01-03')"),'due')
+ run("HJ.s.study.mixed['o-win-2'].solo='2026-01-04'");assert.equal(run("openWhy('o-win-2','2026-01-06')"),'known')
+ // Neue Aufgaben zuerst, eine fällige Wiederholung bewusst im dritten Feld
+ run("HJ.s.study={mixed:{},mixedN:0};for(const id of Object.keys(OPEN).filter(x=>OPEN[x].theme==='save'))HJ.s.study.mixed[id]={first:'bad',day:'2026-01-01',help:false}")
+ const ids=JSON.parse(run("JSON.stringify(openRound('2026-01-10'))"))
+ assert.deepEqual(ids.map(x=>run(`OPEN['${x}'].theme`)),['mate','defend','save'])
+ assert.equal(run(`openWhy('${ids[0]}','2026-01-10')`),'new');assert.equal(run(`openWhy('${ids[2]}','2026-01-10')`),'due')
+ // 28: Denkroutine – eine Frage je Situation, Mentoren mit Schwerpunkt, Bewertung bleibt gleich
+ const MENT=['gustav','erna','theo','fridolin','irina'],step=(f,m,mv)=>run(`(()=>{const g=new Chess('${f}');${mv?`g.move('${mv}');`:''}return thinkStep(g,'${m}')})()`)
+ const F='r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3'
+ assert.deepEqual(MENT.map(m=>step('rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2',m,'Nc6')),[1,5,3,4,5])
+ assert.notEqual(step(F,'gustav'),1,'ohne bekannten letzten Zug kein Schritt 1')
+ for(const m of MENT){
+  assert.equal(step('k7/8/8/8/8/8/1q6/K7 w - - 0 1',m),2,'Schach zuerst: '+m)
+  assert.equal(step('7k/8/5KQ1/8/8/8/8/8 w - - 0 1',m),3,'Matt zuerst: '+m)
+ }
+ assert.equal(run("thinkText(new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1'),'fridolin')"),run("T('think.q6.sie')"),'Fridolin siezt')
+ assert.ok(!/\b(du|dir|dein)\b/i.test(run("[1,2,3,4,5,6,7].map(k=>T('think.q'+k+'.sie')).join(' ')")),'keine Du-Form bei Fridolin')
+ // Gleiche Stellung, alle Mentoren: gleiche Bewertung und gleiche legale Lösungen; je eine Frage mit Schritt
+ run(`HJ.s.study=HJ.s.study||{};STUDY={kind:'open',base:['o-save-w'],ids:['o-save-w'],extra:[],res:[],phase:'base',i:0};setView('study')`)
+ const sp0=run("JSON.stringify(openSplit(STUDY.g,OPEN['o-save-w']))")
+ for(const m of MENT){
+  run(`trainingCoach=COACHES.find(c=>c.id==='${m}');draw()`)
+  assert.equal(run("JSON.stringify(openSplit(STUDY.g,OPEN['o-save-w']))"),sp0,'Bewertung unabhängig vom Mentor: '+m)
+  const h=run(`thinkHTML(STUDY.g,'${m}')`),d=w.document.createElement('div');d.innerHTML=h
+  assert.equal(d.querySelectorAll('.thinkQ').length,1);const n=+d.querySelector('.thinkQ').dataset.step
+  assert.ok(n>=1&&n<=5);assert.equal(d.querySelector('.thinkStep').textContent,run(`T('think.of',{n:${n}})`))
+ }
+ // Offene Aufgabe vor dem eigenen Versuch: keine Denkfrage, kein Motiv
+ assert.equal(q('#otext .thinkQ'),null)
+ }finally{
+  run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`);run(keep.coach?`trainingCoach=COACHES.find(c=>c.id==='${keep.coach}')`:'trainingCoach=null');run("goTab('heute')")
+ }
+}
 // 1.71.0 – Paket A (TODO_2): 19 Hilfe = Bewertung, 20 Lernweg vor vorzeitigem Wechsel schützen, 22 Zugbewertung, (23 in checkTodayTrain170)
 const JUDGE171=[
  // [FEN (Zugrecht in der FEN), Kandidat, Thema, erwartet, Begründung]
@@ -706,7 +754,8 @@ async function checkPackA171(w){
   return sp
  }
  const ids=JSON.parse(run('JSON.stringify(Object.keys(OPEN).filter(k=>k!=="c-orig"))'))
- for(const id of ids)for(const m of MENT){
+ // Gespiegelte Grundaufgaben mit allen Mentoren, eigenständige Stellungen mit Erna (vormachen) und Theo (vergleichen)
+ for(const id of ids)for(const m of /-(w|b)$/.test(id)?MENT:['erna','theo']){
   run(`HJ.s.study=HJ.s.study||{};STUDY={kind:'open',base:['${id}'],ids:['${id}'],extra:[],res:[],phase:'base',i:0};setView('study')`);mentor(m)
   const sp=helpCheck(id);run('openHelp()')
   if(m==='erna'&&sp.good.length){const u=run('STUDY.shownMove');assert.ok(sp.good.includes(u),id);run(`openAnswer('${u}')`);assert.equal(run('STUDY.done'),true,'Ernas Zug löst '+id);assert.equal(txt('#olabel'),run("trRaw('Gelöst – mit Hilfe.')"))}
@@ -1037,10 +1086,11 @@ async function checkOpen169(w){
  const split=id=>JSON.parse(run(`JSON.stringify(openSplit(openBoard('${id}'),OPEN['${id}']))`))
  try{
  // Alle Aufgaben: legale Stellung, mindestens ein guter Zug, beide Farben, Spiegel stimmt
- const ids=JSON.parse(run('JSON.stringify(Object.keys(OPEN))'))
- assert.equal(ids.length,14)
+ // 1.72.0: 14 gespiegelte Grundaufgaben plus eigenständige Stellungen (Bericht: tests/open-report.cjs)
+ const ids=JSON.parse(run('JSON.stringify(Object.keys(OPEN))')),base=ids.filter(id=>/-(w|b)$/.test(id))
+ assert.equal(base.length,14);assert.equal(ids.length,14+run('OPEN_MORE.length'));assert.ok(run('OPEN_MORE.length')>=63)
  assert.equal(new Set(JSON.parse(run('JSON.stringify(OPEN_THEMES)'))).size,7,'sieben verschiedene Themen')
- for(const id of ids){
+ for(const id of base){
   const g=run(`openBoard('${id}').turn()`);assert.equal(g,id.endsWith('-w')?'w':'b',id)
   assert.ok(!run(`openBoard('${id}').in_check()`),id)
   const sp=split(id),tw=id.replace(/-(w|b)$/,m=>m==='-w'?'-b':'-w'),so=split(tw)
@@ -1099,8 +1149,10 @@ async function checkOpen169(w){
  // Runde: drei gemischte Aufgaben, Farben im Wechsel, ein Trainingsschritt
  run("HJ.s.study={intro:'2026-01-01'};studyStart('open')")
  const r=JSON.parse(run('JSON.stringify(STUDY.ids)'));assert.equal(r.length,3);assert.equal(new Set(r.map(x=>run(`OPEN['${x}'].theme`))).size,3,'drei verschiedene Themen')
- assert.deepEqual(r.map(x=>x.slice(-1)),['w','b','w'])
- run("studyStart('open')");assert.deepEqual(JSON.parse(run('JSON.stringify(STUDY.ids)')).map(x=>x.slice(-1)),['b','w','b'])
+ const turn=x=>run(`openBoard('${x}').turn()`)
+ assert.deepEqual(r.map(turn),['w','b','w'])
+ run("studyStart('open')");const r2=JSON.parse(run('JSON.stringify(STUDY.ids)'));assert.deepEqual(r2.map(turn),['b','w','b'])
+ assert.ok(!r2.some(x=>r.includes(x)),'keine unmittelbare Wiederholung')
  }finally{
   run(keep.coach?`trainingCoach=COACHES.find(c=>c.id==='${keep.coach}')`:'trainingCoach=null')
   run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave();goTab('heute')`)
@@ -2326,7 +2378,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
