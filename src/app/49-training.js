@@ -128,6 +128,7 @@ function trainingOptions(){
   ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
   ['own','target',T('own.title'),mot[kind]?T('tv.l.mot.'+kind):T('tv.rec.games'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply'],
   ['game','chart',stT(['Partieanalyse','Game analysis']),T('sub.mygames'),()=>tvGo('games'),'apply'],
+  ['open','compass',T('open.tile'),T('open.sub'),()=>studyStart('open'),'apply'],
   ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],
   ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner'),'prep']
  ]

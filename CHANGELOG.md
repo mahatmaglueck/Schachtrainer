@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.69.0 – 2026-12-18
+- Neu im freien Training: „Gemischte Aufgaben“. Du bist am Zug und entscheidest selbst – ohne dass Titel oder Markierung das Thema verraten. Matt setzen und verhindern, Figur retten, Material gewinnen, Abtausch, Entwicklung und Königssicherheit, mit Weiß und Schwarz.
+- Gleichwertige gute Züge zählen alle. Wo sich ein Zug nicht sicher bewerten lässt, gibt es eine Erklärung statt eines Fehlers. Nach dem Zug kannst du dir die Antwort des Gegners auf dem Brett zeigen lassen.
+- Hilfe nur auf Wunsch, je nach Mentor anders: Gustav fragt nach dem letzten Zug, Erna macht vor, Theo vergleicht zwei Kandidaten, Fridolin fragt nach der Gegenantwort, Irina lässt dich selbst beurteilen. Die Bewertung bleibt dieselbe.
+
 ## 1.68.0 – 2026-12-18
 - Neue, schwierigere Lernproben je Motiv in beiden Farben: ein Tausch, der sich trotz Deckung lohnt, eine scheinbar freie Figur, deren Schlag Matt erlaubt, und ein Matt neben einer freien Figur. Die 24 bisherigen Stellungen bleiben.
 - Hinweise passen zum tatsächlich möglichen Gegenzug. Ohne gegnerischen Bauern fragt der Trainer nicht mehr nach einem Bauern.

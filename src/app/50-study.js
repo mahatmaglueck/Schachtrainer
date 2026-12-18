@@ -82,17 +82,17 @@ let STUDY
 function studyStart(kind,entry,review){
  HJ.train=null;hjBackHide()
  const v=!entry&&STUDY_EXAM[kind]?studyVariant(kind):null
- const base=review?[review]:entry?[kind]:kind==='due'||kind==='free'?studyRoundIds():[...(v?v[1]:STUDY_SET[kind])]
+ const base=review?[review]:entry?[kind]:kind==='open'?openRound():kind==='due'||kind==='free'?studyRoundIds():[...(v?v[1]:STUDY_SET[kind])]
  if(kind==='later'||(kind==='intro'&&HJ.s.study?.intro<hjToday()))for(let i=0;i<base.length;i++)base[i]=studyFresh(base[i])
  if(['intro','later','due','free'].includes(kind))(HJ.s.study||={}).side=STUDY_BANK[base[0]][0].slice(-1)
  STUDY={kind,entry,variant:v?v[0]:null,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
  setView('study');window.scrollTo(0,0)
 }
 function studyLoad(){
- const s=STUDY,id=s.ids[s.i], [fen,mv,goal,reply]=s.entry?[s.entry.fen,s.entry.line,id]:STUDY_BANK[id]
+ const s=STUDY,id=s.ids[s.i], [fen,mv,goal,reply]=s.entry?[s.entry.fen,s.entry.line,id]:OPEN[id]?[OPEN[id].pre,'a1a1','open']:STUDY_BANK[id]
  const line=Array.isArray(mv)?mv:null,move=line?line[0]:mv
  // help, tried und shown gelten nur für diese Stellung. Die Prüfungsrunde steht getrennt in s.res.
- Object.assign(s,{id,move,line,goal,reply,step:0,g:new Chess(s.entry?fen:fen+' - - 0 1'),help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
+ Object.assign(s,{id,move,line,goal,reply,step:0,g:OPEN[id]?openBoard(id):new Chess(s.entry?fen:fen+' - - 0 1'),theme:OPEN[id]?.theme||null,wrong:false,helped:false,why:null,help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
  s.position=thinkFen(s.g.fen())
  if(!s.entry){
   const log=HJ.s.study||={}
@@ -107,7 +107,7 @@ function studyLoad(){
   }
   if(s.firstView||STUDY_MIRROR[id])hjSave()
  }
- s.plan=studyPlan()
+ s.plan=goal==='open'?{tips:[],sol:''}:studyPlan()
  s.explain=!s.entry&&!thinkState(goal).off
  flip=s.g.turn()==='b';sel=null;hintSq=null;draw()
 }
@@ -211,6 +211,7 @@ function studyCard(){
  const mood=s.shown||s.tip&&!s.done?'nachdenklich':s.done?s.help?'stolz':'begeistert':s.help?'besorgt':''
  if(mood)co.firstChild.style.backgroundImage='url('+HJ_IMG+'p-'+c.id+'-'+mood+'.jpg),'+co.firstChild.style.backgroundImage
  }
+ if(s.goal==='open'){$('oprogtx').textContent=(s.i+1)+' / '+s.ids.length;$('otrack').replaceChildren();$('onum').textContent='';$('oside').textContent=trRaw(flip?'Schwarz':'Weiß');return openCard(s)}
  const exam=exDef(s.kind),practice=exam&&(s.help||s.res.some(r=>r.help))
  $('otitle').textContent=exam?T(practice?'exam.practice':'exam.title'):s.entry?T('learn.'+s.kind):s.kind==='hoe1'?T('learn.examples'):s.kind==='review'?T('train.repeat'):T('learn.title')
  $('oprogtx').textContent=(extra?T('learn.extra')+' · ':'')+(s.i+1)+' / '+s.ids.length
@@ -274,6 +275,7 @@ function studyShow(){
 }
 function studyAnswer(u){
  const s=STUDY
+ if(s.goal==='open')return openAnswer(u)
  if(s.done)return
  sel=null
  const choice=['take','hold'].includes(s.goal)
@@ -324,6 +326,14 @@ function studyFinish(){
  const s=STUDY
  if(s.done)return
  s.done=true;hintSq=null
+ if(s.goal==='open'){
+  const log=HJ.s.study||={},r=(log.mixed||={})[s.id]||={},today=hjToday()
+  // Späterer Erfolg getrennt von der ersten Entscheidung; ohne Hilfe nur, wenn auch kein Fehlversuch vorlag.
+  r.solved=today;if(!s.help&&!s.wrong)r.solo=today
+  s.res[s.i]={id:s.id,help:s.help||s.wrong,shown:false,tried:true}
+  if(s.i+1===s.base.length)studyRound(log,today)
+  hjSave();draw();return
+ }
  // Eine Vorführung beendet nur die Anzeige. Erst die eigene richtige Antwort schließt ab.
  if(s.shown){draw();return}
  try{if(!s.entry&&!s.help)thinkCount(true,s.goal,s.position)}catch(e){stErr(e)}
@@ -375,13 +385,13 @@ function studyRound(log,today){
 function studyA(){
  const s=STUDY
  if(s.follow)return
- if(!s.done)return['take','hold'].includes(s.goal)?studyAnswer('pass'):studyTip()
+ if(!s.done)return s.goal==='open'?openHelp():['take','hold'].includes(s.goal)?studyAnswer('pass'):studyTip()
  if(studyOffer()){s.phase='extra';s.ids=s.extra;s.i=0;return studyLoad()}
 }
 function studyNext(){
  const s=STUDY
  if(s.follow){s.g=s.g0;s.g0=null;s.follow=false;draw();return}
- if(!s.done)return['take','hold'].includes(s.goal)?studyAnswer(s.move):studyShow()
+ if(!s.done)return s.goal==='open'?undefined:['take','hold'].includes(s.goal)?studyAnswer(s.move):studyShow()
  if(s.shown&&!s.entry){
   studyLoad();s.help=true;draw();return
  }
