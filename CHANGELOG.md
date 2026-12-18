@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.67.0 – 2026-12-18
+- Bei „Schlagen oder warten?“ fragt der Trainer zuerst nach der Gegenantwort. Dann lenkt er deinen Blick auf die Bauern. Erst beim dritten Fehlversuch erklärt er die Deckung.
+- Nach einer richtigen Entscheidung erfährst du am Brett, warum dein Zug funktioniert. Auch bei einer anderen sicheren Turmstellung oder Mattabwehr bezieht sich die Rückmeldung auf deinen Zug.
+
 ## 1.66.0 – 2026-12-18
 - Bei „Schlagen oder warten?“ übst du jedes Motiv in acht Stellungen. Im Endspiel zählt die letzte eigene Entscheidung einer erfolgreichen Runde.
 - Nach einer Vorführung löst du die Aufgabe selbst, auch wenn du vorher schon einen Zug versucht hast. Das zählt als Übung mit Hilfe.

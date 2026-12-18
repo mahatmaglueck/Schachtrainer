@@ -496,6 +496,8 @@ async function reportB(w){
  run("studyStart('intro');STUDY.i=1;studyLoad()")
  out('06 Leitfrage in der Lernprobe',/\?/.test(txt('#otext')),txt('#otext'))
  tap('a1');tap('a6')
+ out('08 erst nach dem Rückschlag fragen',txt('#otext').startsWith('Wer könnte auf a6 zurückschlagen?'),txt('#otext'))
+ tap('a1');tap('a6');tap('a1');tap('a6')
  out('08 übersehene Wirkung zuerst benennen',txt('#otext').startsWith('Der Bauer auf b7 deckt a6'),txt('#otext'))
  run("studyStart('erna')");const a=run("JSON.stringify(STUDY.ids)");run("studyStart('erna')");const b=run("JSON.stringify(STUDY.ids)")
  out('09 neuer Versuch mit anderer Stellung',a!==b,a+' → '+b)
@@ -586,6 +588,7 @@ async function checkThinkB(w){
  // Falscher Zug in der Lernprobe: Erklärung, keine doppelte Buchung, neuer Versuch
  run("HJ.s.study={};ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));studyStart('erna')")
  {const v=run('STUDY.id'),fr=v==='save'?['a6','c6']:['a4','c4'],att=v==='save'?'b7':'b3'
+  tap(fr[0]);tap(fr[1]);assert.ok(txt('#otext').startsWith(run("T('why.attack',{t:'"+fr[1]+"'})")));assert.ok(!txt('#otext').includes(att))
   tap(fr[0]);tap(fr[1]);assert.ok(txt('#otext').startsWith(`Der Bauer auf ${att} greift ${fr[1]} an.`),txt('#otext'));assert.ok(run('!STUDY.done&&STUDY.help'))
   q('#otext .studyFollow').click();assert.equal(run("STUDY.g.history().length"),2);B();assert.equal(run("STUDY.g.history().length"),0)
   assert.equal(run("tdEvents().items.length"),0)}
@@ -763,7 +766,9 @@ async function checkStudyA(w){
  assert.equal(txt('#otext'),'Entscheide, ob dein Turm den Springer sicher schlagen kann.')
  assert.ok(!txt('#otext').includes('b7'),'verrät keine Lösung')
  key('a1');key('a3');assert.equal(fen(),f0,'Tastatur wie Touch');assert.ok(run('!STUDY.help'))
- key('a1');key('a6');assert.ok(run("STUDY.help&&!STUDY.done"));assert.ok(txt('#otext').startsWith('Der Bauer auf b7 deckt a6. Was passiert nach deinem Schlag?'),txt('#otext'))
+ key('a1');key('a6');assert.ok(run("STUDY.help&&!STUDY.done"));assert.ok(txt('#otext').startsWith('Wer könnte auf a6 zurückschlagen?'));assert.ok(!txt('#otext').includes('b7'))
+ key('a1');key('a6');assert.ok(txt('#otext').startsWith('Von wo könnte ein gegnerischer Bauer a6 angreifen?'))
+ key('a1');key('a6');assert.ok(txt('#otext').startsWith('Der Bauer auf b7 deckt a6. Was passiert nach deinem Schlag?'),txt('#otext'))
  assert.equal(fen(),f0,'Fehlversuch zieht nicht')
  // 08 · Folge auf dem Hauptbrett zeigen und zurück
  q('#otext .studyFollow').click();assert.ok(txt('#otext').includes('a1 → a6 · b7 → a6'),txt('#otext'))
@@ -844,6 +849,33 @@ async function checkStudyA(w){
   assert.ok(run("thinkState().off&&EG.state==='win'"))
  }finally{run("EG.i="+idx+";ls.set('ot-endg',"+JSON.stringify(prev)+");setView('training')")}
  })
+ sec("1.67 · Fragen, belegte Rückschläge und eigene Lösungen",()=>{
+ fresh([studyTask]);run("HJ.s.guidance={}")
+ for(const id of ['take','takeB','hold','holdB']){
+  run("studyStart('review',null,'"+id+"')")
+  const t=run('STUDY.move.slice(2)'),hold=id.startsWith('hold'),f=fen()
+  const wrong=()=>run("studyAnswer(STUDY.goal==='take'?'pass':STUDY.move)")
+  wrong();assert.ok(txt('#otext').startsWith(run("T('why.reply',{t:'"+t+"'})")))
+  assert.equal(!!q('.studyFollow'),hold)
+  assert.ok(!txt('#otext').includes('ungedeckt'))
+  run("studyAnswer(STUDY.g.turn()==='w'?'a1a2':'h8h7')")
+  assert.equal(run("STUDY.misses"),1)
+  wrong();assert.ok(txt('#otext').startsWith(run("T('why.pawn',{t:'"+t+"'})")))
+  wrong();assert.ok(txt('#otext').startsWith(run("STUDY.reply?errExplain(STUDY.g,STUDY.move).text:T('err.free',{t:'"+t+"'})")))
+  assert.equal(fen(),f);assert.ok(run('!STUDY.done'))
+  run("studyAnswer(STUDY.goal==='take'?STUDY.move:'pass')")
+  assert.ok(txt('#otext').includes(run("T('learn.'+STUDY.goal)")))
+  assert.equal(label(),HELP);assert.equal(goal(),0)
+ }
+ run("studyStart('review',null,'mate');studyAnswer('g6g7')")
+ assert.equal(txt('#otext'),run("T('learn.sol.mate.k.b',{to:'g7'})"))
+ run("studyStart('review',null,'save');studyAnswer('a6a4')")
+ assert.equal(txt('#otext'),run("T('why.safe',{m:'a6 → a4'})"))
+ run("studyStart('review',null,'defend');studyAnswer('d8e7')")
+ assert.equal(txt('#otext'),run("T('why.defend',{m:'d8 → e7'})"))
+ run("studyStart('review',null,'mateB');studyAnswer('b3a3');studyTip()")
+ assert.equal(txt('#otext'),run("T('learn.tip.cover.k',{sq:'c3'})"))
+ })
  sec("Erstkontakt und Transfer am Folgetag",()=>{
  fresh([studyTask,tac,end])
  run("HJ.s.study={intro:'2025-01-01',clean:{take:'2025-01-01'},extra:{takeB:'2025-01-01'}}")
@@ -893,7 +925,7 @@ async function checkStudyA(w){
  sec("Falscher Zug zeigt keine Lösung",()=>{
  // Falscher Zug zeigt keine Lösung
  run("STUDY.i=2;studyLoad()");tap('g6');tap('h6')
- assert.ok(run('STUDY.help&&!STUDY.done&&!STUDY.shown'));assert.equal(txt('#otext'),run("T('learn.wrong')"));assert.ok(!txt('#otext').includes('g7'))
+ assert.ok(run('STUDY.help&&!STUDY.done&&!STUDY.shown'));assert.equal(txt('#otext'),run("T('learn.tip.flight.b')"));assert.ok(!txt('#otext').includes('g7'))
  })
  sec("Hinweise passen zur jeweiligen Stellung",()=>{
  // Hinweise passen zur jeweiligen Stellung
@@ -928,7 +960,8 @@ async function checkStudyA(w){
  assert.equal(txt('#prepb'),run("T('learn.test')"));B()
  // 09 · neuer Versuch mit der zweiten Variante (stabile ID)
  assert.equal(run('STUDY.i'),0);assert.equal(run('STUDY.variant'),'fridolin-2');assert.equal(run("JSON.stringify(STUDY.ids)"),'["hold2","take2"]')
- tap('c1');tap('c2');assert.equal(txt('#otext').startsWith('Der Bauer auf d3 deckt c2.'),true,txt('#otext'));A();B();B();assert.equal(label(),CLEAN);assert.equal(run("exPassed('fridolin')"),false)
+ tap('c1');tap('c2');assert.ok(txt('#otext').startsWith('Wer könnte auf c2 zurückschlagen?'))
+ tap('c1');tap('c2');tap('c1');tap('c2');assert.equal(txt('#otext').startsWith('Der Bauer auf d3 deckt c2.'),true,txt('#otext'));A();B();B();assert.equal(label(),CLEAN);assert.equal(run("exPassed('fridolin')"),false)
  B();assert.equal(run('STUDY.variant'),'fridolin-1');A();B();tap('h8');tap('h3')
  assert.equal(run("exPassed('fridolin')"),true);assert.equal(run("exState().erna"),'alt','bereits freigeschaltete Trainer bleiben')
 
@@ -1732,6 +1765,10 @@ function checkAtlas(w,lang){
    assert.equal(probe('mode'),'study')
    assert.equal(probe("STUDY.g.get('a6').type"),'n')
    probe("tap('a1');tap('a6');$('prepb').click();$('prepb').click()")
+   assert.ok(probe("STUDY.help&&!STUDY.done&&!$('otext').textContent.includes('b7')&&$('otext').textContent.includes('a6')"))
+   probe("$('prepb').click()")
+   assert.ok(probe("$('otext').textContent.startsWith(T('why.pawn',{t:'a6'}))"))
+   probe("$('prepb').click()")
    assert.ok(probe("STUDY.help&&!STUDY.done&&$('otext').textContent.includes('b7')"))
    probe("$('prepa').click();$('prepb').click();tap('g6');tap('g7')")
    assert.ok(probe("STUDY.g.in_checkmate()&&!HJ.s.study.clean.hold"))

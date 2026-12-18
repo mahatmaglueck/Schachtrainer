@@ -71,7 +71,7 @@ function studyLoad(){
  const s=STUDY,id=s.ids[s.i], [fen,mv,goal,reply]=s.entry?[s.entry.fen,s.entry.line,id]:STUDY_BANK[id]
  const line=Array.isArray(mv)?mv:null,move=line?line[0]:mv
  // help, tried und shown gelten nur für diese Stellung. Die Prüfungsrunde steht getrennt in s.res.
- Object.assign(s,{id,move,line,goal,reply,step:0,g:new Chess(s.entry?fen:fen+' - - 0 1'),help:false,tried:false,shown:false,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
+ Object.assign(s,{id,move,line,goal,reply,step:0,g:new Chess(s.entry?fen:fen+' - - 0 1'),help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
  s.position=thinkFen(s.g.fen())
  if(!s.entry){
   const log=HJ.s.study||={}
@@ -87,6 +87,7 @@ function studyLoad(){
   if(s.firstView||STUDY_MIRROR[id])hjSave()
  }
  s.plan=studyPlan()
+ s.explain=!s.entry&&!thinkState(goal).off
  flip=s.g.turn()==='b';sel=null;hintSq=null;draw()
 }
 const studyMove=u=>u.slice(0,2)+' → '+u.slice(2,4)
@@ -139,6 +140,39 @@ function studyPlan(){
  }
  return{tips:[tryTip],sol:T('learn.sol.next',{m})}
 }
+// Nur die gerade geprüfte Entscheidung erklären. Die Stellung bleibt bis zur eigenen Lösung unverändert.
+function studyMistake(s,u,choice){
+ const n=++s.misses,t=(choice?s.move:u).slice(2,4)
+ const x=u==='pass'?null:errExplain(s.g,u)
+ s.err=x?.line||null
+ if(choice){
+  if(n===1)return T('why.reply',{t})
+  if(n===2)return T('why.pawn',{t})
+  if(x)return x.text
+  const g=new Chess(s.g.fen())
+  if(mvUci(g,s.move)&&!g.moves({verbose:true}).some(m=>m.to===t))return T('err.free',{t})
+ }else if(x){
+  return n===1?T('why.attack',{t}):x.text
+ }else if(!s.entry&&s.plan.tips.length>1){
+  // Die letzte Stufe (ziehende Figur) bleibt dem ausdrücklich angeforderten Tipp vorbehalten.
+  return s.plan.tips[Math.min(n-1,s.plan.tips.length-2)]
+ }
+ return T('learn.wrong')
+}
+function studySuccess(s){
+ const m=studyMove(s.actual||s.move)
+ if(s.alt)return m+' · '+T('err.altmate')
+ if(s.goal==='hold')return studyMove(s.move)+' · '+studyMove(s.reply)+' · '+T('learn.hold')
+ if(s.goal==='take')return m+' · '+T('learn.take')
+ if(s.entry)return m+' · '+(s.goal==='game'?trRaw('Matt!'):T('learn.'+s.goal))
+ if(s.goal==='save'||s.goal==='defend'){
+  if(s.actual===s.move)return s.plan.sol
+  return T(s.goal==='save'?'why.safe':'why.defend',{m})
+ }
+ if(s.goal==='promote')return T('learn.sol.promote',{m})
+ if(s.goal==='mate')return s.explain||s.help?s.plan.sol:m+' · '+trRaw('Matt!')
+ return m+' · '+T('learn.'+s.goal)
+}
 function studyCoach(){
  const id=exDef(STUDY.kind)?.by||(STUDY.kind==='hoe1'?'fridolin':null)
  return id?exCo(id):coach()
@@ -157,11 +191,10 @@ function studyCard(){
  $('otrack').replaceChildren();$('onum').textContent=''
  $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T(choice?'learn.ask':STUDY_LABEL[s.id]||'learn.'+s.goal)
  $('oside').textContent=trRaw(flip?'Schwarz':'Weiß')
- const reason=s.reply?studyMove(s.move)+' · '+studyMove(s.reply):studyMove(s.actual||s.move)
  const ot=$('otext')
  if(s.follow){ot.textContent=s.err.map(studyMove).join(' · ');extRow('',T('err.back'),'b');$('prepa').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false;return}
  if(s.shown)ot.textContent=plan.sol
- else if(s.done)ot.textContent=reason+' · '+(s.alt?T('err.altmate'):s.goal==='mate'||s.goal==='game'?trRaw('Matt!'):s.goal==='promote'?T('learn.promoted'):T('learn.'+s.goal))
+ else if(s.done)ot.textContent=studySuccess(s)
  else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
  else if(s.kind==='irina'&&STUDY_CMP[s.id])ot.textContent=T(STUDY_CMP[s.id])
  else{ot.innerHTML=thinkHTML(s.g,studyCoach().id);const u=document.createElement('small');if(!exam){u.textContent=T('learn.unrated');ot.append(u)}}
@@ -199,7 +232,10 @@ function studyTip(){
  const s=STUDY,plan=s.plan
  if(s.done||s.follow||s.tip>=plan.tips.length)return
  // Der erste Tipp beendet den selbstständigen Versuch. Kein Brettzug, keine Wertung.
- s.help=true;if(!s.entry)thinkOn();s.note=plan.tips[s.tip++]
+ s.help=true;if(!s.entry)thinkOn()
+ // Eine bereits sichtbare Leitfrage nicht unmittelbar als Tipp wiederholen.
+ while(s.tip+1<plan.tips.length&&s.note===plan.tips[s.tip])s.tip++
+ s.err=null;s.note=plan.tips[s.tip++]
  hintSq=s.tip===plan.tips.length?s.move.slice(0,2):null
  draw()
 }
@@ -226,14 +262,13 @@ function studyAnswer(u){
   // Erst die übersehene Wirkung benennen, dann einen neuen Versuch zulassen.
   if(!s.help&&!s.entry){thinkCount(false);hjSave()}
   s.help=true;hintSq=null
-  if(choice&&u==='pass')s.note=T('err.free',{t:s.move.slice(2,4)})
-  else{const x=errExplain(s.g,u);s.note=x?.text||T('learn.wrong');s.err=x?.line||null}
+  s.note=studyMistake(s,u,choice)
   draw();return
  }
  hintSq=null;s.actual=u
  if(u!=='pass'){mvUci(s.g,u);s.alt=s.goal==='mate'&&u!==s.move}
  if(!final){
-  mvUci(s.g,s.line[s.step+1]);s.step+=2;s.move=s.line[s.step];s.actual=null;s.tip=0;s.note='';s.plan=studyPlan();draw();return
+  mvUci(s.g,s.line[s.step+1]);s.step+=2;s.move=s.line[s.step];s.actual=null;s.tip=0;s.misses=0;s.note='';s.plan=studyPlan();draw();return
  }
  studyFinish()
 }
