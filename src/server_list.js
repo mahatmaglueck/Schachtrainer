@@ -4,7 +4,8 @@ async function api(path,opt){
  const r=await fetch(String(path).replace(/^\//,''),Object.assign({credentials:'same-origin',headers:{'Content-Type':'application/json'}},opt||{}));
  if(r.status==401){location.href='login';throw new Error('nicht angemeldet')}
  const j=await r.json().catch(()=>({}));
- if(!r.ok)throw new Error(j.detail||j.message||('Fehler '+r.status));
+ // 1.76.0: Statuscode mitgeben, damit Aufrufer Eingabefehler, Limits und fehlende Einrichtung unterscheiden.
+ if(!r.ok)throw Object.assign(new Error(j.detail||j.message||('Fehler '+r.status)),{status:r.status});
  return j;
 }
 const SRC={lichess:'Lichess',chesscom:'Chess.com',pgn:'PGN',trainer:'Trainer'};

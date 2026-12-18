@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.76.0 – 2026-12-18
+- Gegnerwahl: Reise und Spezial merken sich ihren zuletzt gewählten Gegner. Ein Wechsel behält Farbe und Zeit. Ohne spielbaren Gegner gibt es eine kurze Erklärung statt einer fremden Figur.
+- Importierte Spieler erscheinen unter Spezial sofort mit ihrem Stand: „Wartet auf Start“, „Wird erstellt · 65 %“ oder „Import fehlgeschlagen“ mit Ursache und „Erneut versuchen“. Fertige Gegner sind danach genau einmal wählbar.
+- Ist die Schachtrainer Engine nicht eingerichtet, steht das direkt bei „Gegner importieren“. Ein Import wird dann gar nicht erst versucht.
+- Auf dem Handy führt „Gegner wählen“ direkt zur Liste und nach der Wahl zu Farbe, Zeit und Start.
+- Freies Training: Die Kacheln nennen ihr Lernziel, etwa „Prüfe, ob du sicher schlagen kannst.“
+- Profil: Eine konkrete Übung aus deiner Partie steht zuerst. Fehlen Partien für eine allgemeine Aussage, steht das in einem Satz. Die Berechnung findest du unter „Wie wird das ermittelt?“.
+
 ## 1.75.0 – 2026-12-18
 - Unter Spielen → Bots → Spezial kannst du direkt Gegner von Lichess oder Chess.com nachbauen oder eine eigene Figur erstellen. Farbe und Bedenkzeit bleiben erhalten.
 

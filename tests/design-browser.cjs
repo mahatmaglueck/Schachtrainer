@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',trainer:'#tvDevTitle',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -75,6 +75,10 @@ async function capture(browser,width,height,theme){
      orig:{first:'bad',day:day(d(3)),solo:false,t:+d(3)},cmp:{first:'good',day:day(d(2)),solo:true,t:+d(2)},rep:{due:day(d(0))},none:[2],raw:[3]}}}
     tvDevelopment();document.querySelector('#tvDevelopment .tvChain').scrollIntoView({block:'center'})
    })
+   else if(tab==='profleer')await page.evaluate(()=>{
+    // 1.76.0 (07/08): leeres Profil – genau ein Einstieg, Datenlage hinter „Wie wird das ermittelt?“
+    window.__pk={chain:HJ.s.chain,study:HJ.s.study,data:TV.data};HJ.s.chain=undefined;HJ.s.study=undefined;TV.data={games:[],tac:null};CHAIN.data=TV.data;tvDevelopment()
+    document.querySelector('#tvDevelopment').scrollIntoView({block:'start'})})
    else if(tab==='kapitel')await page.evaluate(()=>{
     // Nur Nachweise eines bereits abgeschlossenen Kapitels ergänzen, der Reisefortschritt bleibt unverändert.
     HJ.s.proofs=HJ.s.proofs||{};HJ.s.proofs.bru1=[{id:'p1',theme:'hangingPiece',help:false},{id:'p2',theme:'defensiveMove',help:false}];HJ.s.stepHelp={...HJ.s.stepHelp,bru2:true}
@@ -102,8 +106,16 @@ async function capture(browser,width,height,theme){
     await page.locator('[data-spg=spezial]').click()
     await page.locator('[data-spbuild=create]').scrollIntoViewIfNeeded()
    }
+   else if(tab==='spimport')await page.evaluate(()=>{
+    // 1.76.0 (02/03): wartender, laufender und fehlgeschlagener Import neben einem fertigen Gegner
+    SP.bots.push({id:9002,site:'chesscom',name:'Turmwächterin_Langername',status:'running',progress:65},{id:9003,site:'lichess',name:'Max',status:'error',msg:'Zeitüberschreitung beim Laden der Partien'},{id:9004,site:'lichess',name:'Kasparow',status:'queued',progress:0})
+    SPV.eng='ok';spBotsUpdate();spRender();document.querySelector('[data-spbot="9002"]').scrollIntoView({block:'center'})})
+   else if(tab==='spleer')await page.evaluate(()=>{
+    // 1.76.0 (01/04): leere Kategorie, Engine bestätigt nicht eingerichtet
+    window.__bk=SP.bots;SP.bots=[];SPV.eng='off';spRender();document.querySelector('[data-spg=spezial]').click();scrollTo(0,0)})
    else if(tab==='spielpartie'){
-    await page.evaluate(()=>{SP.bots=SP.bots.filter(b=>b.id!==9001)})
+    await page.evaluate(()=>{SP.bots=(window.__bk||SP.bots).filter(b=>b.id<9001);SPV.eng='ok';spRender()})
+    await page.locator('[data-spg=reise]').click()
     await page.locator('#spsetup [data-sp=go]').click()
    }
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
@@ -313,6 +325,16 @@ async function capture(browser,width,height,theme){
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
     if(parts!=='skills,need,next,charts')issues.push('Reihenfolge im Profil: '+parts)
    }
+   if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .tbox > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
+     if(rows.slice(0,2).join()!=='import,create')return'Aktionen oben';if(!['9002','9003','9004'].every(id=>rows.indexOf(id)>=2&&rows.indexOf(id)<5))return'Aufträge direkt unter den Aktionen'
+     if(document.querySelectorAll('[data-spc="b9001"]').length!==1)return'fertiger Gegner genau einmal';const b=document.querySelector('[data-spretry]').getBoundingClientRect();if(b.height<40||b.right>innerWidth+1)return'Wiederholen-Schaltfläche'
+     if(document.querySelectorAll('#spsetup .btn.pri').length>1)return'zweite Hauptaktion';return''});if(r)issues.push('Spezial: '+r)}
+   if(tab==='spleer'){const r=await page.evaluate(()=>document.querySelector('#spsetup [data-sp=go]')?'Start ohne Gegner':document.querySelector('[data-spbuild=import] small').textContent!==T('sp.engOff')?'Engine-Hinweis fehlt':'');if(r)issues.push('Spezial leer: '+r)}
+   if(tab==='kette'){const r=await page.evaluate(()=>{const parts=[...document.querySelectorAll('#tvDevelopment .tvPart')].map(x=>x.dataset.part).join()
+     if(parts!=='next,skills,need,charts')return'Übung zuerst: '+parts
+     const g=document.querySelector('.tvChainGo').getBoundingClientRect().top,c=document.querySelector('#tvDevelopment [data-part=charts]').getBoundingClientRect().top;return g<c?'':'Lernziel nach den Statistiken'});if(r)issues.push('Profil: '+r)}
+   if(tab==='profleer'){const r=await page.evaluate(()=>{const n=document.querySelectorAll('#tvDevelopment .btn').length;const r=n!==1?'mehrere Aufforderungen: '+n:''
+     const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
    if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('[data-hjch=bruecke]');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
@@ -320,6 +342,7 @@ async function capture(browser,width,height,theme){
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(f.named?!!$('tdnext')||!document.querySelector('.tdsay p').textContent.includes(f.text):$('tdnext')?.querySelector('b')?.textContent!==first.t)}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
+   if(tab==='training'){const cut=await page.evaluate(()=>[...document.querySelectorAll('.trTile .tdtx b,.trTile .tdtx small')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));if(cut.length)issues.push('Kachel abgeschnitten: '+cut.join(' | '))}
    if(tab==='training'){const r=await page.evaluate(()=>{if(document.querySelector('.trAim')?.textContent!==tdGoal(tdPlan().tasks.find(t=>!t.done)))return'Lernziel passt nicht';if(document.querySelector('#today .trScene,#today .tdhi'))return'zweite Bildfläche oder Begrüßung';const f=document.querySelector('#trainingFirst');if(!f)return'erste Aktion fehlt'
      const lim=innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight;scrollTo(0,0);const b=f.getBoundingClientRect();return b.bottom>lim?'erste Aktion nicht ohne Scrollen sichtbar':''});if(r)issues.push('Trainieren: '+r)}
    if(['lernprobe','analyseuebung'].includes(tab)){

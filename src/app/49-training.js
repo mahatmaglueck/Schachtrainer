@@ -123,12 +123,13 @@ function trainingOptions(){
  const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
  return [
   // Gruppe: basics = Grundlagen, apply = Anwendung, prep = Vorbereitung. Lernprobe und eigene Fehler mit verschiedenen Icons.
-  ['study','swords',T('learn.title'),studySummary(),()=>studyStart(studySet()),'basics'],
-  ['taktik','puzzle',T('sub.tactics'),T('train.patterns'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
+  // 1.76.0 (06): Untertitel nennen das Lernziel; Zusatzangaben (Wertung, Fortschritt, Fehlerart) als zweite Zeile.
+  ['study','swords',T('learn.title'),T('tile.goal.study'),()=>studyStart(studySet()),'basics',studySummary()],
+  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
   ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
-  ['own','target',T('own.title'),mot[kind]?T('tv.l.mot.'+kind):T('tv.rec.games'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply'],
-  ['game','chart',stT(['Partieanalyse','Game analysis']),T('sub.mygames'),()=>tvGo('games'),'apply'],
-  ['open','compass',T('open.tile'),T('open.sub'),()=>studyStart('open'),'apply'],
+  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?T('tv.l.mot.'+kind):''],
+  ['game','chart',stT(['Partieanalyse','Game analysis']),T('tile.goal.game'),()=>tvGo('games'),'apply'],
+  ['open','compass',T('open.tile'),T('tile.goal.open'),()=>studyStart('open'),'apply',T('open.sub')],
   ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],
   ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner'),'prep']
  ]
@@ -198,7 +199,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
  ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
  </div></div></section>`:''
- const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></div>`).join('')
+ const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
  const ext=tasks.length?'':jump
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${plan}${ext}

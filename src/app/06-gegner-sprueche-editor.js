@@ -113,7 +113,7 @@ function saveEditor(){
  if(isCustom)o.custom=true;
  CUST[id]=o;saveCust();
  const select=$('ced').__done&&view==='spiel'&&SPV.d&&SPV.grp==='spezial';
- if(select){SPV.d.c=id;SPV.d.rv=false}
+ if(select){SPV.d.c=id;SPV.d.rv=false;SPV.last.spezial=id}
  closeEditor();renderChars();
  if(select)$('spsetup').querySelector('[data-spc="'+id+'"]')?.focus();if(view=='gegner'){if(PR.c&&PR.c.id==id)openPrep(id);else renderGegner()}if(SP.c==id){draw()}
  log('Gegner',`${n} gespeichert`);

@@ -2,7 +2,7 @@
    „Spielen“ öffnet zuerst die Auswahl (body.spsel, kein Brett). Erst Start, Fortsetzen oder eine
    konkrete Freundespartie zeigen #board. Ein gespeicherter Botstand (ot-spsave) wird beim Anzeigen
    nur gelesen; ersetzt wird er erst nach Bestätigung („Partie ersetzen“) und erfolgreichem Start. */
-const SPV={sel:true,d:null,grp:'reise',tab:'list',y:0,focus:0};
+const SPV={sel:true,d:null,grp:'reise',tab:'list',y:0,focus:0,last:{},eng:'checking',retry:{},sent:{},trigger:null};
 function spS(de,en,o){let s=stT([de,en]);if(o)for(const k in o)s=s.split('{'+k+'}').join(o[k]);return s}
 function spRaw(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;return R}catch(e){return null}}
 function spOpp(id){return id?allOpp().find(c=>c.id==id):null}
@@ -89,16 +89,44 @@ function spRow(c,cur){
  if(hjLocked(c.id))return`<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt','Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/,''))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',on=c.id==cur;
  return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span>${on?icon('check','spok'):''}</button>`}
+/* 1.76.0 (01): je Kategorie die letzte spielbare Auswahl merken; sonst der erste spielbare Gegner. Gesperrte,
+   fehlgeschlagene und unfertige Gegner sind keine Ersatzwahl. */
+function spPick(grp){
+ const L=spLists()[grp]||[],ok=id=>L.find(c=>c.id==id&&spOk(c))
+ return ok(SPV.last[grp])||L.find(spOk)||null
+}
+// Unfertige Importe (Spezial): wartend, im Bau oder fehlgeschlagen. Fertige erscheinen als normale Zeile.
+function spPending(){return(SP.bots||[]).filter(b=>b&&b.status!=='ready')}
+const spSite=s=>s==='lichess'?'Lichess':'Chess.com'
+function spBotState(b){
+ if(b.status==='error')return T('sp.failed')
+ if(b.status==='running'){const p=Number(b.progress);return p>0&&p<100?T('sp.buildingPct',{p:Math.round(p)}):T('sp.building')}
+ return T('sp.waiting')
+}
+// Vorübergehend: alles außer eindeutig dauerhaften Ursachen (Spieler unbekannt, keine Partien).
+function spTemp(b){return!/nicht gefunden|not found|keine (geeigneten )?partien|no games|unbekannt|unknown/i.test(String(b.msg||''))}
+function spPendRow(b){
+ const err=b.status==='error',busy=!!SPV.retry[b.site+':'+String(b.name).toLowerCase()];(SPV.botState||={})[b.id]=b.status
+ return`<div class="trow sprow sppend${err?' sperr':''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err?'warn':'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err&&b.msg?`<br><span class="spwhy">${esc(String(b.msg).slice(0,200))}</span>`:''}</small></span>${err&&spTemp(b)?`<button type="button" class="btn spretry" data-spretry="${esc(String(b.id))}"${busy?' disabled aria-busy="true"':''}>${esc(T('sp.retry'))}</button>`:''}</div>`
+}
 function spCanBuild(){return stgCur()>=STG_EL['#free-gegner']}
 function spBuildRows(){
  const locked=!spCanBuild()
  return [['import','link'],['create','plus']].map(([key,symbol])=>
-  `<button type="button" class="trow sprow" data-spbuild="${key}" aria-haspopup="dialog"${locked?' disabled':''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.'+key))}</b><small>${locked?icon('lock')+' '+esc(T('sp.buildLocked')):esc(key==='import'?'Lichess · Chess.com':T('sp.createHint'))}</small></span></button>`).join('')
+  `<button type="button" class="trow sprow" data-spbuild="${key}" aria-haspopup="dialog"${locked?' disabled':''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.'+key))}</b><small>${locked?icon('lock')+' '+esc(T('sp.buildLocked')):esc(key==='import'?spEngNote():T('sp.createHint'))}</small></span></button>`).join('')
 }
+// 1.76.0 (04): Engine-Zustand am Import – geprüft, eingerichtet, nicht eingerichtet, Prüfung fehlgeschlagen.
+function spEngNote(){return SPV.eng==='off'?T('sp.engOff'):SPV.eng==='checking'?T('sp.engCheck'):SPV.eng==='fail'?T('sp.engFail'):'Lichess · Chess.com'}
 function spBuildOpen(button){
  if(!spCanBuild()||SPV.grp!=='spezial'||!SPV.d)return
  const action=button.dataset.spbuild
  const back=()=>{if(!button.isConnected)$('spsetup').querySelector('[data-spbuild="'+action+'"]')?.focus()}
+ // Bestätigt fehlende Engine: Erklärung statt Formular, kein Startversuch.
+ if(action==='import'&&SPV.eng==='off'){
+  const w=hjModal('spImport',esc(T('sp.import')),`<p>${esc(T('sp.engOff'))}</p><p class="hint">${esc(T('sp.engOffWhy'))}</p>`,back)
+  setTimeout(()=>w.querySelector('[data-x]')?.focus(),0)
+  return
+ }
  if(action==='create'){
   openEditor(null)
   hjBindDialog($('ced'),button,()=>{SP.edit=null;back()},$('cedx'))
@@ -112,20 +140,28 @@ function spBuildOpen(button){
  $('botmake').classList.toggle('hide',!window.__SERVER)
  $('botmakeoff').classList.toggle('hide',!!window.__SERVER)
  renderBuild()
+ if(SPV.eng==='fail')engHint(true)
  if(window.__SERVER)$('bname').focus()
 }
-function spSetupHTML(){const d=SPV.d,c=spOpp(d.c),L=spLists(),list=L[SPV.grp];
+function spSetupHTML(){const d=SPV.d,L=spLists(),list=L[SPV.grp],c=list.some(x=>x.id==d.c)&&spOk(spOpp(d.c))?spOpp(d.c):null;
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
   (d.rv?'':spInvitation(c))+spRec(c)+
   (d.rv?`<p class="hint sprv">${icon('swords')} ${esc(spS('Rivalenbonus: +{e} Elo, gilt ab dem Start','Rival bonus: +{e} Elo, applies once you start',{e:spRvBonus(c.id)}))}</p>`:'')+
   `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
   `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button></div>`
-  :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3></div>`;
- const rows=`<div class="tbox">${SPV.grp==='spezial'?spBuildRows():''}${list.map(x=>spRow(x,d.c)).join('')}</div>`;
- return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial'].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}</div></div>`}
-function spSetup(id,o){const c=spOpp(id)||spCand();SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc,rv:!!(o&&o.rv)};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';SPV.focus=1;spRender();window.scrollTo(0,0)}
-function spSetupClose(){SPV.d=null;SPV.focus=0;spRender();try{$('sph').focus()}catch(e){stErr(e)}}
+  :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp==='spezial'?'sp.emptySpecialH':'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp==='spezial'?'sp.emptySpecial':'sp.emptyJourney'))}</p>${SPV.grp==='spezial'&&spCanBuild()?`<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>`:`<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise','To the journey'))}</button>`}</div>`;
+ const rows=`<div class="tbox">${SPV.grp==='spezial'?spBuildRows()+spPending().map(spPendRow).join(''):''}${list.map(x=>spRow(x,d.c)).join('')}</div>`;
+ return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial'].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}</div></div>`}
+function spSetup(id,o){const c=spOpp(id)||spCand(),rv=!!(o&&o.rv);
+ SPV.trigger=document.activeElement&&document.activeElement!==document.body?document.activeElement.dataset?.sp||null:null
+ // Revanchebonus gehört genau zu diesem Gegner (rvId) und wandert nie mit.
+ SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc,rv,rvId:rv&&c?c.id:null};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';if(c)SPV.last[SPV.grp]=c.id
+ // 05: Ausdrücklich geöffnet auf dem Handy – Überschrift und Kategorie ins Sichtfeld.
+ SPV.focus=spMobile()&&id==null&&!o?2:1;spRender();window.scrollTo(0,0);if(SPV.focus===2)spListFocus()}
+function spMobile(){return!!(window.matchMedia&&window.matchMedia('(max-width:780px)').matches)}
+function spListFocus(){const h=$('splisth');if(!h)return;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});SPV.focus=0}
+function spSetupClose(){const t=SPV.trigger;SPV.d=null;SPV.focus=0;SPV.trigger=null;spRender();try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}}
 
 /* Auswahl darstellen */
 function spRender(){if(view!='spiel')return;renderChars()}
@@ -140,11 +176,60 @@ function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').
  st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});
  st.querySelectorAll('[data-sptc]').forEach(b=>b.onclick=()=>{d.tc=b.dataset.sptc;keep(`[data-sptc="${d.tc}"]`)});
  st.querySelectorAll('[data-spbuild]').forEach(b=>b.onclick=()=>spBuildOpen(b));
- st.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{SPV.grp=b.dataset.spg;keep(`[data-spg="${SPV.grp}"]`)});
- st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;if(id!=d.c){d.c=id;d.rv=false}spRender();
+ // 01: Kategorie wechseln ändert nur den Entwurf; Farbe und Zeit bleiben.
+ st.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{const g=b.dataset.spg;if(g===SPV.grp)return keep(`[data-spg="${g}"]`)
+  if(d.c&&spLists()[SPV.grp].some(x=>x.id==d.c))SPV.last[SPV.grp]=d.c
+  SPV.grp=g;const c=spPick(g);d.c=c?c.id:null;d.rv=!!c&&c.id===d.rvId;keep(`[data-spg="${g}"]`)});
+ st.querySelectorAll('[data-spretry]').forEach(b=>b.onclick=()=>spRetry(b.dataset.spretry));
+ // Leere Kategorie: genau eine Hauptaktion – Figur erstellen (Spezial) oder zur Reise.
+ st.querySelectorAll('[data-spfirst]').forEach(b=>b.onclick=()=>{if(b.dataset.spfirst==='create'){const r=st.querySelector('[data-spbuild=create]');if(r)spBuildOpen(r)}else goTab('held')});
+ st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;if(id!=d.c){d.c=id;d.rv=id===d.rvId}SPV.last[SPV.grp]=id;spRender();
   const h=$('spcfgh');if(h&&window.matchMedia&&window.matchMedia('(max-width:780px)').matches){h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}else{const x=$('spsetup').querySelector(`[data-spc="${id}"]`);if(x)x.focus()}});
  const go=st.querySelector('[data-sp="go"]');if(go)go.onclick=()=>{const c=spOpp(d.c);if(!spOk(c)||go.disabled)return;spGuard(()=>spStart(c,d.col,d.tc,d.rv))};
- if(SPV.focus){SPV.focus=0;const h=$('spcfgh');if(h)h.focus({preventScroll:true})}}
+ if(SPV.focus===1){SPV.focus=0;const h=$('spcfgh');if(h)h.focus({preventScroll:true})}}
+/* 02: Laufende Importe aktualisieren, ohne Auswahl, Fokus oder Scrollposition zu verlieren.
+   Gleiche Zeilen werden anhand der Bot-ID ersetzt; Statuswechsel (nicht jeder Prozentpunkt) werden angesagt. */
+function spBotsUpdate(){
+ const st=$('spsetup')
+ if(view!=='spiel'||!SPV.d||!st||st.classList.contains('hide'))return renderChars()
+ const prev=SPV.botState||{},now={},say=[]
+ for(const b of SP.bots||[]){now[b.id]=b.status;if(prev[b.id]&&prev[b.id]!==b.status)say.push(b.status==='ready'?T('sp.ready',{n:b.name}):b.name+': '+spBotState(b))}
+ SPV.botState=now
+ const rows=[...st.querySelectorAll('[data-spbot]')].map(r=>r.dataset.spbot).join(),want=SPV.grp==='spezial'?spPending().map(b=>String(b.id)).join():rows
+ const readyIds=spLists().spezial.map(c=>c.id).join(),same=rows===want&&SPV.readyIds===readyIds
+ SPV.readyIds=readyIds
+ if(same&&SPV.grp==='spezial'){
+  for(const b of spPending()){
+   const r=st.querySelector(`[data-spbot="${CSS.escape(String(b.id))}"]`),x=r?.querySelector('.spstate')
+   if(x&&x.textContent!==spBotState(b))x.textContent=spBotState(b)
+   const rb=r?.querySelector('[data-spretry]'),busy=!!SPV.retry[b.site+':'+String(b.name).toLowerCase()]
+   if(rb){rb.disabled=busy;if(busy)rb.setAttribute('aria-busy','true');else rb.removeAttribute('aria-busy')}
+  }
+ }else if(!same){
+  const a=document.activeElement,key=a&&['spc','spbuild','spg','spretry','spcol','sptc','sp'].map(k=>a.dataset?.[k]!=null?`[data-${k}="${CSS.escape(a.dataset[k])}"]`:'').find(Boolean)
+  const y=window.scrollY;spRender();window.scrollTo(0,y)
+  const f=key&&$('spsetup')?.querySelector(key);if(f)f.focus({preventScroll:true})
+ }
+ spEngPaint()
+ if(say.length)spSay(say.join(' · '))
+}
+function spSay(t){let el=$('splive');if(!el){el=document.createElement('p');el.id='splive';el.className='vh';el.setAttribute('aria-live','polite');document.body.appendChild(el)}el.textContent=t}
+// 04: Hinweis am Importeintrag und im Formular nach dem Engine-Zustand.
+function spEngPaint(){
+ const r=$('spsetup')?.querySelector('[data-spbuild=import] small');if(r&&spCanBuild())r.textContent=spEngNote()
+ const h=$('botengoff');if(h)h.classList.toggle('hide',SPV.eng!=='off')
+ const g=$('bgo');if(g)g.disabled=SPV.eng==='off'||SPV.eng==='checking'||!!SPV.sent.form
+}
+// 03: Erneut versuchen mit ursprünglicher Plattform und ursprünglichem Namen; Mehrfachklicks blockiert.
+async function spRetry(id){
+ const b=(SP.bots||[]).find(x=>String(x.id)===String(id))
+ if(!b)return
+ const k=b.site+':'+String(b.name).toLowerCase()
+ if(SPV.retry[k])return
+ SPV.retry[k]=1;spBotsUpdate()
+ const btn=$('spsetup')?.querySelector(`[data-spretry="${CSS.escape(String(id))}"]`);if(btn){btn.disabled=true;btn.setAttribute('aria-busy','true')}
+ try{await makeBot(b.site,b.name,{row:b})}finally{delete SPV.retry[k];spBotsUpdate()}
+}
 
 /* Schutz laufender Partien: erst nach „Partie ersetzen“ starten */
 function spGuard(fn){const R=spRaw();if(!R){fn();return}

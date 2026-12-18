@@ -216,7 +216,8 @@ function chainHTML(){
  const rows=[['orig',chainStepText(item.orig)],['cmp',chainStepText(item.cmp)],['rep',rep],['app',app]]
  const cur=next==='again'?'app':next
  const go=['orig','cmp','rep','again'].includes(next)?`<button type="button" class="btn" id="chainGo" data-step="${next}">${esc(T('chain.go.'+next))} ${icon('chevron','devGo')}</button>`:''
- return`<div class="tvChain" data-next="${next}"><p><b>${esc(T('chain.title.'+item.t))}</b></p>
- <small>${esc(T('chain.source',{d:chainDate(item.at)}))}</small>
+ // 1.76.0 (07): konkrete Aufforderung mit Datum der Partie, Fehlerart darunter
+ return`<div class="tvChain" data-next="${next}"><p class="tvChainGo"><b>${esc(T(next==='done'?'chain.title.'+item.t:'prof.nextFrom',{d:chainDate(item.at)}))}</b></p>${next==='done'?'':`<small>${esc(T('chain.title.'+item.t))}</small>`}
+ ${next==='done'?`<small>${esc(T('chain.source',{d:chainDate(item.at)}))}</small>`:''}
  <ol class="tvChainSteps">${rows.map(([k,v])=>`<li data-step="${k}"${k===cur?' aria-current="step"':''}><span>${esc(T('chain.step.'+k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${extra.map(x=>`<small class="tvChainNote">${esc(x)}</small>`).join('')}${go}</div>`
 }
