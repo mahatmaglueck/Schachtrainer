@@ -19,6 +19,7 @@ class Application extends App implements IBootstrap {
 	public function register(IRegistrationContext $context): void {
 		$context->registerNotifierService(\OCA\Schachtrainer\Notification\Notifier::class);
 		$context->registerReferenceProvider(\OCA\Schachtrainer\Reference\MatchReferenceProvider::class);
+		$context->registerEventListener(\OCP\Collaboration\Reference\RenderReferenceEvent::class, \OCA\Schachtrainer\Listener\ReferenceListener::class);
 	}
 
 	public function boot(IBootContext $context): void {

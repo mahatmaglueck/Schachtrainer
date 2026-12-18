@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=6196b60ae5">
+<link rel="stylesheet" href="__STCSS__?v=27d476b489">
 </head><body><main>
 
 <div class="head" id="head">
@@ -121,6 +121,7 @@
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
+  <section class="mtchat hide" id="mtchat" aria-labelledby="mtchath"></section>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
@@ -2171,8 +2172,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:8eb5e5b965-->
-<script nonce="__NONCE__" src="__STJS__?v=a112d15eaa"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:011ce8bb99-->
+<script nonce="__NONCE__" src="__STJS__?v=26d949cac3"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

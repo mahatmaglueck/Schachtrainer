@@ -18,6 +18,8 @@ use OCP\Notification\IManager as NotificationManager;
  */
 class Matches {
 	public const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+	/** 1.77.0: freier Platz einer offenen Herausforderung. „*“ ist in Nextcloud-Benutzernamen nicht erlaubt. */
+	public const OPEN = '*';
 	private const UCI = '/^[a-h][1-8][a-h][1-8][qrbn]?$/';
 	private const FEN = '#^[pnbrqkPNBRQK1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#';
 
@@ -51,12 +53,28 @@ class Matches {
 	}
 
 	public function name(string $uid): string {
+		if ($uid === self::OPEN) {
+			return '';
+		}
 		$u = $this->users->get($uid);
 		return $u ? $u->getDisplayName() : $uid;
 	}
 
 	public function link(int $id): string {
 		return $this->urls->linkToRouteAbsolute('schachtrainer.page.match', ['id' => $id]);
+	}
+
+	public function isOpen(array $m): bool {
+		return $m['status'] === 'open';
+	}
+
+	/** Offene Herausforderung aus Sicht eines Nicht-Spielers: nur, wer herausfordert und mit welcher Farbe. */
+	public function openView(array $m): array {
+		$creator = (string)$m['created_by'];
+		return [
+			'id' => (int)$m['id'], 'status' => 'open', 'creator' => $this->name($creator),
+			'seat' => $m['white'] === self::OPEN ? 'w' : 'b', 'uci' => [], 'link' => $this->link((int)$m['id']), 'canJoin' => true,
+		];
 	}
 
 	/** Für die Oberfläche: Partie aus Sicht von $uid. */
@@ -86,8 +104,12 @@ class Matches {
 		return $out;
 	}
 
+	/** $opp = '' legt eine offene Herausforderung an: Wer zuerst annimmt, spielt mit. */
 	public function create(string $uid, string $opp, string $color): array {
-		if ($opp === $uid || !$this->users->userExists($opp)) {
+		$open = $opp === '';
+		if ($open) {
+			$opp = self::OPEN;
+		} elseif ($opp === $uid || !$this->users->userExists($opp)) {
 			throw new \InvalidArgumentException('Unbekannter Gegner');
 		}
 		if ($color !== 'w' && $color !== 'b') {
@@ -101,13 +123,66 @@ class Matches {
 			'created_by' => $qb->createNamedParameter($uid),
 			'uci' => $qb->createNamedParameter(''),
 			'fen' => $qb->createNamedParameter(self::START),
-			'status' => $qb->createNamedParameter('active'),
+			'status' => $qb->createNamedParameter($open ? 'open' : 'active'),
 			'created' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
 			'updated' => $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT),
 		])->executeStatement();
 		$id = $qb->getLastInsertId();
-		$this->notify($id, $opp, 'challenge', $uid);
+		if (!$open) {
+			$this->notify($id, $opp, 'challenge', $uid);
+		}
 		return $this->view($this->get($id), $uid);
+	}
+
+	/** Offene Herausforderung annehmen. Nur einmal: Die Bedingung im UPDATE verhindert zwei gleichzeitige Gegner. */
+	public function join(array $m, string $uid): array {
+		if (!$this->isOpen($m)) {
+			throw new \DomainException('Die Herausforderung ist schon vergeben.');
+		}
+		if ($uid === '' || $uid === $m['created_by'] || !$this->users->userExists($uid)) {
+			throw new \InvalidArgumentException('Du kannst deine eigene Herausforderung nicht annehmen.');
+		}
+		$seat = $m['white'] === self::OPEN ? 'white' : 'black';
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_matches')
+			->set($seat, $qb->createNamedParameter($uid))
+			->set('status', $qb->createNamedParameter('active'))
+			->set('updated', $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$m['id'], IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter('open')))
+			->andWhere($qb->expr()->eq($seat, $qb->createNamedParameter(self::OPEN)));
+		if ($qb->executeStatement() !== 1) {
+			throw new \DomainException('Die Herausforderung ist schon vergeben.');
+		}
+		$this->invalidate((int)$m['id']);
+		$this->notify((int)$m['id'], (string)$m['created_by'], 'joined', $uid);
+		return $this->view($this->get((int)$m['id']), $uid);
+	}
+
+	/** Offene Herausforderung zurückziehen (nur wer sie angelegt hat). */
+	public function withdraw(array $m, string $uid): array {
+		if (!$this->isOpen($m) || $uid !== $m['created_by']) {
+			throw new \DomainException('Die Herausforderung ist schon vergeben.');
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->update('st_matches')
+			->set('status', $qb->createNamedParameter('done'))
+			->set('reason', $qb->createNamedParameter('withdrawn'))
+			->set('updated', $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT))
+			->where($qb->expr()->eq('id', $qb->createNamedParameter((int)$m['id'], IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter('open')));
+		if ($qb->executeStatement() !== 1) {
+			throw new \DomainException('Die Herausforderung ist schon vergeben.');
+		}
+		$this->invalidate((int)$m['id']);
+		return $this->view($this->get((int)$m['id']), $uid);
+	}
+
+	private function invalidate(int $id): void {
+		try {
+			$this->refs->invalidateCache('schachtrainer-match-' . $id);
+		} catch (\Throwable $e) {
+		}
 	}
 
 	/** Zug speichern. $n = Zahl der Züge vor diesem Zug (Schutz gegen doppelte oder veraltete Züge). */

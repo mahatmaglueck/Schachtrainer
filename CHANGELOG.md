@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.77.0 – 2026-12-18
+- Nextcloud Talk: Im Chat „/“ tippen und „Schachpartie“ wählen. Du legst eine offene Herausforderung an oder wählst einen Gegner aus der Namensliste, dazu deine Farbe. Im Chat erscheint die Partie als Brett-Karte.
+- Offene Herausforderung: Wer den Link öffnet, sieht „Herausforderung annehmen“. Die erste Person, die annimmt, spielt mit. Du kannst eine offene Herausforderung zurückziehen.
+- Neben der Freundespartie steht der Talk-Chat mit deinem Gegner. Neue Nachrichten erscheinen sofort, zugeklappt zeigt eine Zahl die ungelesenen. „In Talk öffnen“ führt zur Unterhaltung. Auf dem Handy startet der Chat zugeklappt. Ohne Talk bleibt alles wie bisher.
+
 ## 1.76.1 – 2026-12-18
 - Unter Spielen → Spezial lässt sich der Figureneditor wieder bedienen. Eröffnungen auswählen, Eingaben ändern, speichern und abbrechen funktioniert auch per Tastatur. Bei fehlendem Namen oder ungültiger Elo führt der Fokus zum betroffenen Feld.
 - Eigene Gegner berücksichtigen auch Eröffnungsgruppen wie „Königsbauer (1.e4) allgemein“ beim Spielen.

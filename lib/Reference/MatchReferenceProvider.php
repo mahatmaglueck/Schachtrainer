@@ -7,15 +7,18 @@ namespace OCA\Schachtrainer\Reference;
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
 use OCA\Schachtrainer\Service\Texts;
+use OCP\Collaboration\Reference\ADiscoverableReferenceProvider;
 use OCP\Collaboration\Reference\IReference;
-use OCP\Collaboration\Reference\IReferenceProvider;
 use OCP\Collaboration\Reference\Reference;
 use OCP\IURLGenerator;
 use OCP\IUserSession;
 use OCP\L10N\IFactory;
 
-/** Macht aus einem Partie-Link (…/apps/schachtrainer/match/ID) eine Vorschau-Karte mit Brett, z. B. in Talk. */
-class MatchReferenceProvider implements IReferenceProvider {
+/**
+ * Macht aus einem Partie-Link (…/apps/schachtrainer/match/ID) eine Vorschau-Karte mit Brett, z. B. in Talk.
+ * 1.77.0: zugleich Eintrag „Schachpartie“ im Smart Picker („/“ in Talk). Die Auswahl dazu liefert js/st-reference.js.
+ */
+class MatchReferenceProvider extends ADiscoverableReferenceProvider {
 	public function __construct(
 		private Matches $matches,
 		private Texts $texts,
@@ -23,6 +26,23 @@ class MatchReferenceProvider implements IReferenceProvider {
 		private IUserSession $session,
 		private IFactory $l10n,
 	) {
+	}
+
+	public function getId(): string {
+		return 'schachtrainer-match';
+	}
+
+	public function getTitle(): string {
+		$u = $this->session->getUser();
+		return $this->texts->t($u ? $this->l10n->getUserLanguage($u) : 'de', 'pick.title');
+	}
+
+	public function getOrder(): int {
+		return 40;
+	}
+
+	public function getIconUrl(): string {
+		return $this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg'));
 	}
 
 	private function id(string $text): ?int {
@@ -45,6 +65,16 @@ class MatchReferenceProvider implements IReferenceProvider {
 		$uid = $u->getUID();
 		$lang = $this->l10n->getUserLanguage($u);
 		$r = new Reference($referenceText);
+		// 1.77.0: offene Herausforderung – alle, die den Link sehen, können annehmen.
+		if ($this->matches->isOpen($m)) {
+			$by = $this->matches->name((string)$m['created_by']);
+			$r->setTitle('♟ ' . $this->texts->t($lang, 'mt.open.title', ['n' => $by]));
+			$r->setDescription($this->texts->t($lang, $m['created_by'] === $uid ? 'mt.open.mine' : 'mt.open.join'));
+			$r->setImageUrl($this->urls->linkToRouteAbsolute('schachtrainer.match.board', ['id' => $id]) . '?v=open');
+			$r->setImageContentType('image/svg+xml');
+			$r->setUrl($this->matches->link($id));
+			return $r;
+		}
 		$w = $this->matches->name($m['white']);
 		$b = $this->matches->name($m['black']);
 		$r->setTitle('♟ ' . $this->texts->t($lang, 'mt.card.title', ['w' => $w, 'b' => $b]));

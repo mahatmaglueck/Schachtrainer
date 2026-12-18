@@ -59,6 +59,7 @@ class Notifier implements INotifier {
 			'challenge' => 'mt.n.challenge',
 			'move' => 'mt.n.move',
 			'end' => 'mt.n.end',
+			'joined' => 'mt.n.joined',
 			default => throw new UnknownNotificationException(),
 		};
 		if ($n->getSubject() === 'move' && ($m['status'] !== 'active' || $this->matches->toMove($m) !== $n->getUser())) {

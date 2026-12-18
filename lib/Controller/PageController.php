@@ -74,6 +74,10 @@ class PageController extends Controller {
 			'ui' => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true) ?: new \stdClass(),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
+			// 1.77.0: Chat neben der Freundespartie über die Talk-API desselben Servers
+			'uid' => $this->session->getUser()?->getUID() ?? '',
+			'talk' => $this->session->getUser() !== null && \OCP\Server::get(\OCP\App\IAppManager::class)->isEnabledForUser('spreed', $this->session->getUser()),
+			'webroot' => $this->urls->getWebroot(),
 		]);
 		// Sprachdatei parallel zum Programm laden (die App wählt dieselbe Sprache: eigene Einstellung, sonst Nextcloud)
 		$ui = json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true);

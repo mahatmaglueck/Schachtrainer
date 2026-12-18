@@ -154,6 +154,10 @@ cat = [{"n": l["name"], "g": x["label"], "u": l["uci"]} for x in json.loads(data
 wr("engine/app/catalog.json", json.dumps(cat, ensure_ascii=False))
 print("gebaut")
 
+# 1.77.0: Smart Picker „Schachpartie“ (Talk) – eigene kleine Datei mit ihren Texten aus texts.csv
+PICK = {k: v for k, v in TEXTS.items() if k.startswith("pick.")}
+wr("js/st-reference.js", rd("reference/picker.js").replace("/*TEXTS*/", json.dumps(PICK, ensure_ascii=False, separators=(",", ":"))))
+
 # Nextcloud-Turnier in eigener Seite mit denselben Grundwerten und Icons
 theme = tpl[tpl.index(':root{\n /* Farben'):tpl.index('*{box-sizing:border-box}')]
 tour = rd('turnier/index.html').replace('/*THEME*/',theme).replace('/*CSS*/',rd('turnier/style.css'))

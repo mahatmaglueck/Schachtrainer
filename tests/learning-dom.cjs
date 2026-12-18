@@ -1902,6 +1902,123 @@ function checkTiles176(w){
  }finally{run(`setView(${JSON.stringify(keep)})`)}
 }
 // 1.76.0 – TODO 3 A: Kategorie und Auswahl (01), laufender Import (02), Fehler und Wiederholung (03), Engine-Hinweis (04), mobile Auswahl (05)
+// 1.77.0: Talk-Picker (/ → Schachpartie), offene Herausforderung und Chat-Spalte neben der Freundespartie.
+async function checkPicker177(){
+ const src=fs.readFileSync(path.join(root,'js/st-reference.js'),'utf8')
+ const dom=new JSDOM('<!doctype html><html lang="de"><head></head><body><div id="host"></div></body></html>',{runScripts:'outside-only',pretendToBeVisual:true})
+ const w=dom.window,flush=()=>new Promise(r=>setTimeout(r,0)),calls=[];let fail=null
+ w.OC={generateUrl:p=>'/nc/index.php'+p,requestToken:'rt177'}
+ w.fetch=async(u,o)=>{calls.push({u,o});if(fail)return{ok:false,status:fail,json:async()=>({})};
+  if(String(u).includes('/api/players'))return{ok:true,status:200,json:async()=>[{id:'anna',name:'Anna'},{id:'ben',name:'Ben'}]}
+  return{ok:true,status:200,json:async()=>({id:9,link:'https://nc/apps/schachtrainer/match/9'})}}
+ w.eval(src)
+ const reg=w._vue_richtext_custom_picker_elements&&w._vue_richtext_custom_picker_elements['schachtrainer-match']
+ assert.ok(reg&&typeof reg.callback==='function','Picker ist bei Nextcloud registriert');assert.equal(reg.id,'schachtrainer-match')
+ const host=w.document.getElementById('host'),out=reg.callback(host,{providerId:'schachtrainer-match',accessible:true}),box=out.element
+ assert.equal(box.tagName,'DIV','kein Formular – natives submit darf Nextcloud nicht erreichen');assert.equal(host.firstChild,box)
+ const q=s=>box.querySelector(s),go=q('.stpick-go')
+ assert.equal(q('h3').textContent,'Schachpartie');assert.equal(q('input[value=open]').checked,true,'offene Herausforderung ist Standard')
+ assert.equal(q('.stpick-who').hidden,true);assert.equal(go.disabled,false)
+ const links=[];box.addEventListener('submit',e=>links.push(e.detail));let cancelled=0;box.addEventListener('cancel',()=>cancelled++)
+ // Offene Herausforderung: leerer Gegner, gewählte Farbe, Link an Nextcloud
+ const col=q('.stpick-col');col.value='b';col.dispatchEvent(new w.Event('change'))
+ go.click();go.click();await flush();await flush()
+ const posts=calls.filter(c=>c.o&&c.o.method==='POST')
+ assert.equal(posts.length,1,'kein doppeltes Anlegen');assert.equal(posts[0].u,'/nc/index.php/apps/schachtrainer/api/matches')
+ assert.deepEqual(JSON.parse(posts[0].o.body),{opponent:'',color:'b'});assert.equal(posts[0].o.headers.requesttoken,'rt177')
+ assert.deepEqual(links,['https://nc/apps/schachtrainer/match/9'])
+ // Gegner auswählen: ohne Auswahl kein Start, Suche ab zwei Zeichen, Auswahl markiert
+ const out2=reg.callback(host,{}),b2=out2.element,q2=s=>b2.querySelector(s),go2=q2('.stpick-go');const l2=[];b2.addEventListener('submit',e=>l2.push(e.detail))
+ const pick=q2('input[value=pick]');pick.checked=true;pick.dispatchEvent(new w.Event('change'))
+ assert.equal(q2('.stpick-who').hidden,false);assert.equal(go2.disabled,true,'ohne Gegner kein Start')
+ const inp=q2('.stpick-q');inp.value='a';inp.dispatchEvent(new w.Event('input'));await new Promise(r=>setTimeout(r,300))
+ assert.equal(calls.filter(c=>String(c.u).includes('/api/players')).length,0,'erst ab zwei Zeichen suchen')
+ inp.value='an';inp.dispatchEvent(new w.Event('input'));await new Promise(r=>setTimeout(r,300));await flush()
+ const opts=[...b2.querySelectorAll('[role=option]')];assert.deepEqual(opts.map(o=>o.textContent),['Anna','Ben'])
+ opts[0].click();assert.equal(go2.disabled,false);assert.equal(b2.querySelector('[role=option][aria-selected=true]').textContent,'Anna')
+ // Fehler: Meldung, Knopf wieder frei, kein Link
+ fail=404;go2.click();await flush();await flush()
+ assert.equal(q2('.stpick-msg').textContent,'Der Schachtrainer ist für dich nicht verfügbar.')
+ assert.equal(l2.length,0);assert.equal(go2.disabled,false)
+ fail=null;go2.click();await flush();await flush()
+ assert.deepEqual(JSON.parse(calls.filter(c=>c.o&&c.o.method==='POST').at(-1).o.body),{opponent:'anna',color:'r'});assert.equal(l2.length,1)
+ const b3=reg.callback(host,{}).element;let c3=0;b3.addEventListener('cancel',()=>c3++);b3.querySelector('.stpick-cancel').click();assert.equal(c3,1)
+ // Englische Oberfläche
+ w.document.documentElement.lang='en';w.eval(src);assert.equal(w.__stPickRender(host).element.querySelector('h3').textContent,'Chess game')
+ dom.window.close()
+}
+async function checkTalk177(w){
+ const run=s=>w.eval(s),rj=s=>JSON.parse(w.eval('JSON.stringify('+s+')')),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
+ const flush=()=>new Promise(r=>setTimeout(r,0)),until=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,10));assert.ok(f(),'Zustand nicht erreicht')}
+ run("window.__keep177={api,srv:window.__SERVER,nc:window.__NC,fetch:window.fetch,mm:window.matchMedia,view,MTd:MT.d,MTid:MT.id,list:MT.list}")
+ try{
+ run(`window.__SERVER=true;window.__NC=Object.assign({},window.__NC,{talk:true,uid:'tester',webroot:'/nc'});window.matchMedia=undefined
+  window.__mreq=[];window.__mdata={};api=async(u,o)=>{__mreq.push([u,o&&o.method||'GET']);if(u==='/api/matches')return[];const m=u.match(/^\\/api\\/matches\\/(\\d+)(\\/\\w+)?$/);if(m){if(window.__mfail&&m[2])throw Object.assign(new Error(window.__mfail),{status:409});return __mdata[m[1]+(m[2]||'')]||__mdata[m[1]]}return{}}
+  window.__treq=[];window.__tpoll=null;window.__tfail=false
+  window.fetch=(u,o)=>{u=String(u);const body=o&&o.body?JSON.parse(o.body):null;__treq.push({u,method:o&&o.method||'GET',body})
+   const ok=data=>Promise.resolve({ok:true,status:200,json:async()=>({ocs:{meta:{status:'ok'},data}})})
+   if(u.endsWith('/v4/room'))return ok({token:'tk7'})
+   if(/\\/chat\\/tk7$/.test(u)&&o&&o.method==='POST'){if(__tfail)return Promise.resolve({ok:false,status:500,json:async()=>({})});return ok({id:50,actorType:'users',actorId:'tester',actorDisplayName:'René',message:body.message})}
+   if(u.includes('lookIntoFuture=0'))return ok([{id:10,actorType:'users',actorId:'anna',actorDisplayName:'Anna',message:'Viel Glück!'},{id:11,systemMessage:'conversation_created',actorId:'anna',message:'{actor} hat die Unterhaltung erstellt'},{id:9,actorType:'users',actorId:'tester',actorDisplayName:'René',message:'Hallo {mention-user1}',messageParameters:{'mention-user1':{name:'Anna'}}}])
+   if(u.includes('lookIntoFuture=1'))return new Promise((res,rej)=>{window.__tpoll=data=>{window.__tpoll=null;data?ok(data).then(res):res({ok:true,status:304,json:async()=>null})};if(o&&o.signal)o.signal.addEventListener('abort',()=>{window.__tpoll=null;rej(Object.assign(new Error('abort'),{name:'AbortError'}))})})
+   return ok(null)}
+  __mdata['5']={id:5,my:'w',opp:'anna',oppName:'Anna',white:'René',black:'Anna',uci:['e2e4'],status:'active',myTurn:false,link:'https://nc/m/5'}`)
+ run("mtOpen(5,__mdata['5'])");await until(()=>run('!!window.__tpoll'))
+ // Chat-Spalte: Raum mit dem Gegner, Verlauf ohne Systemmeldungen, eigene Nachricht markiert
+ assert.equal(q('#mtchat').classList.contains('hide'),false,'Chat neben der Freundespartie sichtbar')
+ const room=rj('__treq[0]');assert.equal(room.u,'/nc/ocs/v2.php/apps/spreed/api/v4/room');assert.deepEqual(room.body,{roomType:1,invite:'anna'})
+ assert.ok(run('__treq[1].u').includes('setReadMarker=0'),'Verlauf setzt keinen Lesezeiger')
+ let items=[...w.document.querySelectorAll('#mtmsgs li')];assert.deepEqual(items.map(li=>li.lastChild.textContent),['Hallo Anna','Viel Glück!'])
+ assert.equal(items[0].className,'me');assert.equal(items[0].querySelector('small').textContent,run("T('chat.you')"))
+ assert.equal(txt('#mtchath'),run("T('chat.with',{n:'Anna'})"));assert.equal(q('#mtchatt').getAttribute('aria-expanded'),'true')
+ assert.equal(q('.mtchatx').getAttribute('href'),'/nc/index.php/call/tk7');assert.equal(q('.mtchatx').getAttribute('target'),'_top')
+ assert.ok(run('__treq.at(-1).u').includes('lastKnownMessageId=11'),'Langabruf ab der letzten Nachricht')
+ // Neue Nachricht kommt über den Langabruf
+ run("__tpoll([{id:12,actorType:'users',actorId:'anna',actorDisplayName:'Anna',message:'Dein Zug war stark'}])");await until(()=>w.document.querySelectorAll('#mtmsgs li').length===3)
+ // Zugeklappt: Zähler für Ungelesenes, Aufklappen setzt ihn zurück
+ q('#mtchatt').click();assert.equal(q('#mtchatt').getAttribute('aria-expanded'),'false');assert.ok(q('#mtchatb').classList.contains('hide'))
+ await until(()=>run('!!window.__tpoll'));run("__tpoll([{id:13,actorType:'users',actorId:'anna',actorDisplayName:'Anna',message:'Noch da?'}])");await until(()=>!!q('.mtunread'))
+ assert.equal(txt('.mtunread'),'1');assert.equal(q('.mtunread').getAttribute('aria-label'),run("T('chat.unread',{n:1})"))
+ q('#mtchatt').click();assert.equal(q('.mtunread'),null);assert.equal(run('TCH.unread'),0)
+ // Senden mit Enter, Umschalt+Enter sendet nicht
+ const ta=q('#mtchatin');ta.value='Gleich';ta.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',shiftKey:true,bubbles:true}));assert.equal(run("__treq.filter(r=>r.method==='POST'&&r.u.endsWith('/chat/tk7')).length"),0)
+ ta.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));await until(()=>run("__treq.some(r=>r.method==='POST'&&r.u.endsWith('/chat/tk7'))"))
+ await until(()=>[...w.document.querySelectorAll('#mtmsgs li')].some(li=>li.lastChild.textContent==='Gleich'))
+ assert.deepEqual(rj("__treq.find(r=>r.method==='POST'&&r.u.endsWith('/chat/tk7')).body"),{message:'Gleich'});assert.equal(q('#mtchatin').value,'')
+ // Fehler beim Senden: Hinweis, Text bleibt stehen
+ run('__tfail=true');q('#mtchatin').value='Nochmal';q('#mtchatf').dispatchEvent(new w.Event('submit',{cancelable:true}));await until(()=>txt('#mtchatb .hint')===run("T('chat.failed')"))
+ assert.equal(q('#mtchatin').value,'Nochmal');run('__tfail=false')
+ // Freundespartie verlassen: Langabruf endet, Chat verschwindet
+ run("setMode('learn')");await flush();assert.ok(q('#mtchat').classList.contains('hide'));assert.equal(run('window.__tpoll'),null,'kein Abruf im Hintergrund');assert.equal(run('TCH.opp'),null)
+ // Offene Herausforderung (Ersteller): kein Chat, Zurückziehen mit Rückfrage
+ run(`__mdata['6']={id:6,my:'b',opp:'*',oppName:'',uci:[],status:'open',myTurn:false,link:'https://nc/m/6'};__mdata['6/withdraw']={id:6,my:'b',opp:'*',oppName:'',uci:[],status:'done',reason:'withdrawn',result:'',link:'https://nc/m/6'};__treq=[]`)
+ run("mtOpen(6,__mdata['6'])");await flush()
+ assert.ok(q('#mtchat').classList.contains('hide'),'kein Chat ohne Gegner');assert.equal(run('__treq.length'),0,'kein Talk-Abruf ohne Gegner')
+ assert.equal(txt('#otitle'),'♟ '+run("T('mt.open.short')"));assert.equal(txt('#prepa'),run("T('mt.open.withdraw')"));assert.equal(txt('#otext'),run("T('mt.open.share')"))
+ q('#prepa').click();assert.equal(txt('#prepa'),run("T('mt.open.withdrawq')"));assert.equal(run("__mreq.filter(r=>r[0].endsWith('/withdraw')).length"),0,'erst nach Rückfrage')
+ q('#prepa').click();await until(()=>run("MT.d.status==='done'"));assert.equal(txt('#olabel'),run("T('mt.open.withdrawn')"))
+ // Offene Herausforderung (Fremder): annehmen, danach normale Partie mit Chat
+ run(`__mdata['7']={id:7,status:'open',creator:'Bert',seat:'w',uci:[],link:'https://nc/m/7',canJoin:true};__mdata['7/join']={id:7,my:'w',opp:'bert',oppName:'Bert',white:'René',black:'Bert',uci:[],status:'active',myTurn:true,link:'https://nc/m/7'}`)
+ run("mtOpen(7,__mdata['7'])");await flush()
+ assert.equal(txt('#otitle'),'♟ '+run("T('mt.open.title',{n:'Bert'})"));assert.equal(txt('#prepa'),run("T('mt.open.accept')"));assert.ok(q('#prepa').classList.contains('pri'),'Annehmen ist die Hauptaktion')
+ assert.ok(q('#mtchat').classList.contains('hide'))
+ q('#prepa').click();await until(()=>run("MT.d&&MT.d.status==='active'"));assert.equal(run("__mreq.filter(r=>r[0]==='/api/matches/7/join'&&r[1]==='POST').length"),1)
+ assert.equal(txt('#otitle'),'♟ '+run("T('mt.vs',{n:'Bert'})"));await until(()=>run('!!window.__tpoll'));assert.deepEqual(rj("__treq.find(r=>r.u.endsWith('/v4/room')).body"),{roomType:1,invite:'bert'})
+ // Annehmen scheitert (schon vergeben): Meldung, kein Wechsel
+ run("setMode('learn')");run(`__mdata['8']={id:8,status:'open',creator:'Clara',seat:'b',uci:[],link:'https://nc/m/8',canJoin:true};window.__mfail='Die Herausforderung ist schon vergeben.'`)
+ run("mtOpen(8,__mdata['8'])");await flush();q('#prepa').click();await until(()=>txt('#otext').includes('schon vergeben'));run('window.__mfail=null')
+ // Ohne Talk keine Chat-Spalte
+ run("setMode('learn');window.__NC=Object.assign({},window.__NC,{talk:false});__treq=[]");run("mtOpen(5,__mdata['5'])");await flush()
+ assert.ok(q('#mtchat').classList.contains('hide'));assert.equal(run('__treq.length'),0)
+ // Liste: offene Herausforderung mit eigenem Namen statt leerem Gegner
+ run("MT.list=[__mdata['6'].status?Object.assign({},__mdata['6']):null];mtRender()");assert.ok(txt('#so-friends').includes(run("T('mt.open.short')")))
+ // Mobile: zugeklappt starten
+ run("setMode('learn');window.__NC=Object.assign({},window.__NC,{talk:true});TCH.open=null;window.matchMedia=q=>({matches:/max-width/.test(q)})");run("mtOpen(5,__mdata['5'])");await until(()=>run('!!window.__tpoll'))
+ assert.equal(q('#mtchatt').getAttribute('aria-expanded'),'false');assert.ok(q('#mtchatb').classList.contains('hide'))
+ }finally{
+  run("try{setMode('learn')}catch(e){};TCH.open=null;api=__keep177.api;window.__SERVER=__keep177.srv;window.__NC=__keep177.nc;window.fetch=__keep177.fetch;window.matchMedia=__keep177.mm;MT.d=__keep177.MTd;MT.id=__keep177.MTid;MT.list=__keep177.list;mtStop();setView(__keep177.view)")
+ }
+}
 async function checkSpecial176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)],txt=s=>(q(s)||{}).textContent||''
  const keep={save:run("ls.get('ot-spsave','')"),cust:run("ls.get('ot-chars','{}')"),stg:run('stgAllOn()'),col:run("ls.get('ot-ngcol','w')"),tc:run('CK.tc'),hero:run('JSON.stringify(HJ.s)'),co:run('JSON.stringify({id:CO.id,on:CO.on})'),sc:run('SP.c'),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')")}
@@ -2648,7 +2765,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
