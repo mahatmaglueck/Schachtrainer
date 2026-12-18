@@ -7550,7 +7550,7 @@ function studyCard(){
  else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
  else if(s.kind==='irina'&&STUDY_CMP[s.id])ot.textContent=T(STUDY_CMP[s.id])
  else{ot.innerHTML=thinkHTML(s.g,studyCoach().id);const u=document.createElement('small');if(!exam){u.textContent=T('learn.unrated');ot.append(u)}}
- if(exam){
+ if(exam&&!(s.i>0&&STUDY_CMP[s.id]&&!s.note&&!s.done)){
   const info=document.createElement('p');info.className='hint'
   info.textContent=T(practice?'exam.again':'exam.rule')
   if(practice||!s.done)ot.append(info)

@@ -634,7 +634,7 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  // Irina: zweite Aufgabe ausdrücklich als Vergleichsstellung
  run("HJ.s.exVar={};studyStart('irina')");assert.equal(run('STUDY.variant'),'irina-1')
  tap('g7');tap('g6');assert.equal(txt('#olabel'),run("T('learn.clean')"));B()
- assert.equal(run('STUDY.id'),'finish');assert.ok(txt('#otext').startsWith('Vergleichsstellung: Schwarz hat die Drohung nicht abgewehrt, sondern den Springer nach f6 gezogen.'))
+ assert.equal(run('STUDY.id'),'finish');assert.equal(txt('#otitle'),run("T('exam.title')"));assert.ok(!txt('#otext').includes(run("T('exam.rule')")));assert.ok(txt('#otext').startsWith('Vergleichsstellung: Schwarz hat die Drohung nicht abgewehrt, sondern den Springer nach f6 gezogen.'))
  assert.equal(run("STUDY.g.get('f6').type+STUDY.g.get('g7').type"),'np');assert.equal(run('flip'),false)
  run("studyStart('irina')");assert.equal(run('STUDY.variant'),'irina-2');assert.equal(run('flip'),true)
  tap('g8');tap('f8');assert.equal(txt('#olabel'),run("T('learn.clean')"),'Königszug ist eine erlaubte Abwehr');B()
