@@ -35,8 +35,27 @@ const STUDY_BANK={
  take2:['6k1/8/8/8/8/8/2b5/2R3K1 w','c1c2','take'],
  hold2:['6k1/8/8/8/8/3p4/2b5/2R3K1 w','c1c2','hold','d3c2'],
  defend2:['6k1/5ppp/8/8/8/8/5PPP/4R1K1 b','h7h6','defend'],
- finish2:['6k1/5ppp/8/8/8/8/5PPP/4R1K1 w','e1e8','mate']
+ finish2:['6k1/5ppp/8/8/8/8/5PPP/4R1K1 w','e1e8','mate'],
+ // 1.68.0: schwierigere Entscheidungen mit plausibler Ablenkung, je Motiv in beiden Farben.
+ // Gedecktes Ziel, aber günstiger Tausch: Turm gegen Dame.
+ tradeW:['6k1/1p6/q7/8/8/8/8/R5K1 w','a1a6','take','b7a6'],
+ tradeB:['6kr/8/8/8/8/7Q/6P1/6K1 b','h8h3','take','g2h3'],
+ // Scheinbar freie Figur, doch der Schlag gibt die Grundreihe frei: Matt.
+ tabooW:['3r2k1/5ppp/8/8/8/n7/5PPP/R5K1 w','a1a3','hold','d8d1'],
+ tabooB:['r5k1/5ppp/N7/8/8/8/5PPP/3R2K1 b','a8a6','hold','d1d8'],
+ // Matt statt Figurengewinn: Die freie Figur in der Ecke lenkt ab.
+ mateXW:['6k1/5ppp/8/8/8/8/5PPP/n2R2K1 w','d1d8','mate'],
+ mateXB:['N2r2k1/5ppp/8/8/8/8/5PPP/6K1 b','d8d1','mate']
 }
+// Stufen: 1 freie Figur finden, 2 Deckung prüfen, 3 Abtausch bewerten, 4 Gegenantwort berechnen, 5 vollständige Stellung (Paket B).
+// Je Motiv eine Folge von Stufenlisten. Ohne Eintrag gilt die Grundstufe des Motivs.
+const STUDY_TIERS={
+ take:[['take','takeB','takeC','takeD','takeE','takeF','takeG','takeH'],['tradeW','tradeB']],
+ hold:[['hold','holdB','holdC','holdD','holdE','holdF','holdG','holdH'],['tabooW','tabooB']],
+ mate:[['mate','mateB','mateC','mateD','mateE','mateF','mateG','mateH'],['mateXW','mateXB']]
+}
+const STUDY_META={tradeW:{lvl:3,trade:1},tradeB:{lvl:3,trade:1},tabooW:{lvl:4,taboo:1},tabooB:{lvl:4,taboo:1},mateXW:{lvl:3,lure:'d1a1'},mateXB:{lvl:3,lure:'d8a8'}}
+function studyLevel(id){const m=STUDY_META[id];if(m)return m.lvl;const g=STUDY_BANK[id]?.[2];return g==='hold'?2:1}
 const STUDY_SET={intro:['take','hold','mate'],later:['holdB','mateB','takeB'],hoe1:['hold','finish']}
 // Trainerprüfungen: mindestens zwei Varianten mit stabiler ID. Ein neuer Versuch nimmt die nächste Variante.
 const STUDY_EXAM={
@@ -58,12 +77,14 @@ for(const goal of ['take','hold','mate'])for(const [w,b] of [['','B'],['C','D'],
  STUDY_MIRROR[goal+w]=goal+b
  STUDY_MIRROR[goal+b]=goal+w
 }
+for(const [a,b] of [['tradeW','tradeB'],['tabooW','tabooB'],['mateXW','mateXB']]){STUDY_MIRROR[a]=b;STUDY_MIRROR[b]=a}
 let STUDY
 function studyStart(kind,entry,review){
  HJ.train=null;hjBackHide()
  const v=!entry&&STUDY_EXAM[kind]?studyVariant(kind):null
- const base=review?[review]:entry?[kind]:[...(v?v[1]:STUDY_SET[kind])]
+ const base=review?[review]:entry?[kind]:kind==='due'||kind==='free'?studyRoundIds():[...(v?v[1]:STUDY_SET[kind])]
  if(kind==='later'||(kind==='intro'&&HJ.s.study?.intro<hjToday()))for(let i=0;i<base.length;i++)base[i]=studyFresh(base[i])
+ if(['intro','later','due','free'].includes(kind))(HJ.s.study||={}).side=STUDY_BANK[base[0]][0].slice(-1)
  STUDY={kind,entry,variant:v?v[0]:null,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
  setView('study');window.scrollTo(0,0)
 }
@@ -146,11 +167,16 @@ function studyMistake(s,u,choice){
  const x=u==='pass'?null:errExplain(s.g,u)
  s.err=x?.line||null
  if(choice){
+  // Hinweise nur zum tatsächlich möglichen Gegenzug: Rückschlag, Matt oder keiner.
+  const a=new Chess(s.g.fen());mvUci(a,s.move)
+  const val={p:1,n:3,b:3,r:5,q:9,k:99},rec=a.moves({verbose:true}).filter(m=>m.to===t).sort((x,y)=>val[x.piece]-val[y.piece])[0]
+  const mate=a.moves({verbose:true}).find(m=>{const c=new Chess(a.fen());c.move(m.san);return c.in_checkmate()})
+  const r=mate||rec;s.err=r?[s.move,r.from+r.to+(r.promotion||'')]:null
+  if(STUDY_META[s.id]?.trade)return n===1?T('why.count'):T('why.trade',{d:rec.from})
+  if(mate)return n===1?T('think.q5'):T('why.mate',{m:studyMove(mate.from+mate.to)})
   if(n===1)return T('why.reply',{t})
-  if(n===2)return T('why.pawn',{t})
-  if(x)return x.text
-  const g=new Chess(s.g.fen())
-  if(mvUci(g,s.move)&&!g.moves({verbose:true}).some(m=>m.to===t))return T('err.free',{t})
+  if(rec)return n===2&&rec.piece==='p'?T('why.pawn',{t}):T('err.cover.'+rec.piece,{d:rec.from,t})
+  return T('err.free',{t})
  }else if(x){
   return n===1?T('why.attack',{t}):x.text
  }else if(!s.entry&&s.plan.tips.length>1){
@@ -162,8 +188,8 @@ function studyMistake(s,u,choice){
 function studySuccess(s){
  const m=studyMove(s.actual||s.move)
  if(s.alt)return m+' · '+T('err.altmate')
- if(s.goal==='hold')return studyMove(s.move)+' · '+studyMove(s.reply)+' · '+T('learn.hold')
- if(s.goal==='take')return m+' · '+T('learn.take')
+ if(s.goal==='hold')return studyMove(s.move)+' · '+studyMove(s.reply)+' · '+T(STUDY_META[s.id]?.taboo?'learn.taboo':'learn.hold')
+ if(s.goal==='take')return STUDY_META[s.id]?.trade?m+' · '+studyMove(s.reply)+' · '+T('learn.trade'):m+' · '+T('learn.take')
  if(s.entry)return m+' · '+(s.goal==='game'?trRaw('Matt!'):T('learn.'+s.goal))
  if(s.goal==='save'||s.goal==='defend'){
   if(s.actual===s.move)return s.plan.sol
@@ -189,7 +215,7 @@ function studyCard(){
  $('otitle').textContent=exam?T(practice?'exam.practice':'exam.title'):s.entry?T('learn.'+s.kind):s.kind==='hoe1'?T('learn.examples'):s.kind==='review'?T('train.repeat'):T('learn.title')
  $('oprogtx').textContent=(extra?T('learn.extra')+' · ':'')+(s.i+1)+' / '+s.ids.length
  $('otrack').replaceChildren();$('onum').textContent=''
- $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T(choice?'learn.ask':STUDY_LABEL[s.id]||'learn.'+s.goal)
+ $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T(choice?(STUDY_META[s.id]?.trade?'learn.ask.trade':'learn.ask'):STUDY_LABEL[s.id]||'learn.'+s.goal)
  $('oside').textContent=trRaw(flip?'Schwarz':'Weiß')
  const ot=$('otext')
  if(s.follow){ot.textContent=s.err.map(studyMove).join(' · ');extRow('',T('err.back'),'b');$('prepa').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false;return}
@@ -211,7 +237,7 @@ function studyCard(){
  if(offer){const q=document.createElement('p');q.className='studyOffer';q.textContent=T('learn.extra.'+offer);$('otext').append(q)}
  const last=s.i+1===s.ids.length
  if(!s.done){
-  if(choice){extRow(T('learn.pass'),T(s.g.get(s.move.slice(2,4))?.type==='n'?'skill.knight':'skill.bishop'),'none')}
+  if(choice){extRow(T('learn.pass'),T({n:'skill.knight',q:'skill.queen'}[s.g.get(s.move.slice(2,4))?.type]||'skill.bishop'),'none')}
   else{extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
  }else if(offer){extRow(T('learn.extra.go'),T('train.back'),'a')}
  else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):T('train.back')):T('train.next'),'b');$('prepa').classList.add('hide')}
@@ -254,7 +280,7 @@ function studyAnswer(u){
  // Bei der Ja-Nein-Frage zählen nur der angebotene Schlag und „Nicht schlagen“.
  if(choice&&u!=='pass'&&u!==s.move){
   const t=s.g.get(s.move.slice(2,4))?.type
-  s.note=T(t==='b'?'learn.decide.b':'learn.decide.n');draw();return
+  s.err=null;s.note=T(t==='b'?'learn.decide.b':t==='q'?'learn.decide.q':'learn.decide.n');draw();return
  }
  s.tried=true;s.err=null
  const final=!s.line||s.step+1>=s.line.length,ok=final?studyOk(u):u===s.move
@@ -311,6 +337,7 @@ function studyFinish(){
  if(s.phase==='extra'){(log.extra||={})[s.id]||=today;hjSave();draw();return}
  const practised=log.practised||={}
  practised[s.goal]=today
+ if(s.phase==='base')studySchedule(s,log,today)
  s.res[s.i]={id:s.id,help:s.help,shown:s.shown,tried:s.tried}
  if(!s.help){
   const first=(log.clean||={})
@@ -367,8 +394,10 @@ function studyNext(){
  goTab(s.kind==='hoe1'?'held':'train')
 }
 function studySet(){
+ // Fällige Motive zuerst, sonst eine freiwillige Runde. Die Tageszahl entscheidet nichts mehr.
  const log=HJ.s.study
- return log?.intro&&log.intro<hjToday()&&(!log.later||Number(hjToday().slice(-2))%2===0)?'later':'intro'
+ if(!log?.intro)return'intro'
+ return studyDue().length?'due':'free'
 }
 function studySummary(){
  const log=HJ.s.study
@@ -406,7 +435,7 @@ function studySeen(log,pos){
 function studyFresh(id){
  const log=HJ.s.study||{},goal=STUDY_BANK[id][2]
  const side=STUDY_BANK[id][0].slice(-1)
- const pool=Object.keys(STUDY_MIRROR).filter(k=>STUDY_BANK[k][2]===goal&&STUDY_BANK[k][0].endsWith(side))
+ const pool=Object.keys(STUDY_MIRROR).filter(k=>STUDY_BANK[k][2]===goal&&STUDY_BANK[k][0].endsWith(side)&&studyLevel(k)<=2)
  if(!studySeen(log,studyPosition(id)))return id
  return pool.find(k=>!studySeen(log,studyPosition(k)))||pool.sort((a,b)=>
   (log.last?.[a]||'').localeCompare(log.last?.[b]||''))[0]||id
