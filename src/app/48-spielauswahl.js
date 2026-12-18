@@ -146,7 +146,7 @@ function spBuildOpen(button){
 function spSetupHTML(){const d=SPV.d,L=spLists(),list=L[SPV.grp],c=list.some(x=>x.id==d.c)&&spOk(spOpp(d.c))?spOpp(d.c):null;
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
   (d.rv?'':spInvitation(c))+spRec(c)+
-  (d.rv?`<p class="hint sprv">${icon('swords')} ${esc(spS('Rivalenbonus: +{e} Elo, gilt ab dem Start','Rival bonus: +{e} Elo, applies once you start',{e:spRvBonus(c.id)}))}</p>`:'')+
+  (d.rv?`<p class="hint sprv">${icon('swords')} ${esc(spS('Rivalenbonus: +{e} Elo, gilt ab dem Start','Rival bonus: +{e} Elo, applies once you start',{e:spRvBonus(c.id)}))}</p><p class="hint">${esc(coach().n)} · ${esc(mentorCue(coach().id))}</p>`:'')+
   `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
   `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button></div>`
@@ -250,15 +250,16 @@ function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
  SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
+ rnEpoch++;if(mode==='match')tchLeave()
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
  reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
  SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars()}
-function spBack(){const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
+function spBack(){if(mode==='discuss'&&!SPV.sel)return rnBack();const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sotabs').classList.toggle('hide',!sel);
-  if(!sel){$('so-list').classList.toggle('hide',mode=='match');$('so-friends').classList.toggle('hide',mode!='match');$('so-live').classList.add('hide');$('so-add').classList.add('hide')}}
+  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss');$('so-friends').classList.toggle('hide',mode!='match');$('so-live').classList.add('hide');$('so-add').classList.add('hide')}}
  try{syncTopAction()}catch(e){stErr(e)}}
 $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 
@@ -280,7 +281,7 @@ function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');
  const n=x=>Number(x).toLocaleString(LANG||'de');
  let h='';
  if(due.length)h+=`<section class="spsec"><h3 class="sph3">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</h3><div class="tbox">`+due.map(id=>{const c=L.find(x=>x.id==id),b=200*((R[id].lv||0)+1);
-  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(spS('Revanche mit {n}','Rematch with {n}',{n:c.n}))}</b><small>${esc(spS('{c} Elo · {b} stärker als sonst','{c} Elo · {b} stronger than usual',{c:n(c.elo+b),b:n(b)}))}</small></span></button>`}).join('')+`</div></section>`;
+  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(spS('Revanche mit {n}','Rematch with {n}',{n:c.n}))}</b><small>${esc(spS('{c} Elo · {b} stärker als sonst','{c} Elo · {b} stronger than usual',{c:n(c.elo+b),b:n(b)}))}</small><small>${esc(mentorCue(coach().id))}</small></span></button>`}).join('')+`</div></section>`;
  if(rec.length)h+=`<section class="spsec"><h3 class="sph3">${esc(spS('Zuletzt gespielt','Recently played'))}</h3><div class="tbox">`+rec.map(c=>`<button type="button" class="trow sprow" data-sprec="${esc(c.id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span></button>`).join('')+`</div></section>`;
  $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${h}</div>`);
  const el=$('spside');el.querySelectorAll('[data-sprv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.sprv));el.querySelectorAll('[data-sprec]').forEach(b=>b.onclick=()=>spSetup(b.dataset.sprec));

@@ -433,6 +433,24 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
+#bellSettings{order:5}
+#bellSettings summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-3);overflow-wrap:anywhere}
+#bellSettings summary:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.bellGroup>summary{font-weight:var(--fw-b)}
+.bellGroup>summary small{color:var(--mute);white-space:nowrap}
+.bellOption+.bellOption{border-top:1px solid var(--line)}
+.bellExample{padding-inline:var(--sp-3)}
+.bellExample summary{font-size:var(--fs-s);color:var(--ink)}
+.bellExample p{border-inline-start:var(--sp-1) solid var(--acc);padding-inline-start:var(--sp-2);overflow-wrap:anywhere}
+#bellPanel .row{flex-wrap:wrap;margin-top:var(--sp-3)}
+.bellGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-3)}
+.bellGroups fieldset{margin:0;padding:0;border:0;min-width:0}
+.bellGroup{align-self:start;padding:var(--sp-2);min-width:0;border:1px solid var(--line);border-radius:var(--r-m)}
+.bellGroups summary .ic{color:var(--acc)}
+.bellGroups .trow{white-space:normal;overflow-wrap:anywhere;align-items:center}
+#bellPanel select{min-height:var(--tap);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);font:inherit}
+#bellPanel label{min-height:var(--tap);cursor:pointer}
+#bellPanel input{width:auto;flex:none;accent-color:var(--acc)}
 #tview.pvon>:not(#pview){display:none!important}
 .pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
@@ -679,6 +697,15 @@ body.modal-on{overflow:hidden}
 #gsel{width:100%;padding:calc(var(--sp-1) * 2.5);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit}
 #botbox{border:1px solid var(--line);border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);margin-top:var(--sp-4)}#botbox summary{cursor:pointer;font-weight:var(--fw-b);padding:var(--sp-1) 0}
 #cedmsg:empty{display:none}#cedmsg{margin:var(--sp-2) var(--sp-4)}
+#rnPanel,.rnShare{display:grid;gap:var(--sp-2);min-width:0;overflow-wrap:anywhere}
+#rnPanel textarea,.rnShare textarea,.rnShare input:not([type=checkbox]){width:100%;min-width:0;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);padding:var(--sp-2);min-height:var(--tap)}
+.rnActions{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.rnActions button{white-space:normal;overflow-wrap:anywhere}
+.rnMoves{max-height:calc(var(--tap) * 4);overflow:auto;padding:var(--sp-1)}
+.rnMoves [aria-current=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.rnText{white-space:pre-wrap;overflow-wrap:anywhere}
+.rnShare label{display:block}
+.rnShare input[type=checkbox]{width:var(--sp-4);height:var(--sp-4)}
 .pchips{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin:var(--sp-1) 0 var(--sp-2)}.pch{padding:calc(var(--sp-1) * 1.5) calc(var(--sp-1) * 2.5);font-size:var(--fs-s);border-radius:var(--r-pill)}.pch.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
 .tsheet{position:fixed;left:0;right:0;bottom:0;z-index:250;background:var(--bg);border-top:1px solid var(--line);border-radius:var(--r-l) 18px 0 0;box-shadow:0 -8px 30px var(--art-grey0a85);max-height:62dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
 .tsh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);border-bottom:1px solid var(--line)}
@@ -1214,6 +1241,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 
 <div id="tview" class="tview hide">
  <button type="button" class="trow tvgames" id="tvgames"></button>
+ <details id="bellSettings" class="gcard hide"><summary data-i18n="bell.title"></summary><div id="bellPanel"></div></details>
  <section id="tvDevelopment" class="gcard" aria-labelledby="tvDevTitle"></section>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>

@@ -37,6 +37,9 @@ def issues(name, text, tokens):
     def blank(m):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name=='src/app/56-meldungen.js':
+        for m in re.finditer(r'\b(?:newBotGame|rvChallenge|trainingLaunch|studyStart|hjDuel|spStart)\s*\(',text):
+            yield 'Meldung startet ungefragt eine Aufgabe',m.start()
     if name=='src/trainer.html':
         text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)
     if name in ('src/trainer.html','src/reise.css','src/turnier/style.css'):

@@ -346,7 +346,15 @@ class ApiController extends Controller {
 		$qb->delete('st_games')
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
-		$qb->executeStatement();
+		if ($qb->executeStatement() === 1) {
+			foreach (['st_game_notes', 'st_game_shares'] as $table) {
+				$clean = $this->db->getQueryBuilder();
+				$clean->delete($table)
+					->where($clean->expr()->eq('owner_uid', $clean->createNamedParameter($this->uid)))
+					->andWhere($clean->expr()->eq('source_key', $clean->createNamedParameter('game-' . $id)));
+				$clean->executeStatement();
+			}
+		}
 		return new JSONResponse(['ok' => true]);
 	}
 

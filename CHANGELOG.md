@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.80.0 – 2026-12-18
+- Die Mentoren begleiten dich mit passenden Denkfragen. Im Profil siehst du vor der Auswahl Beispiele für die Meldungen. Nach einer Pause kannst du mit einer einzelnen Stellung zurückkehren.
+- Neu gelöste Vergleichsstellungen zählen als Lernfortschritt. Abgeschlossene Winterabenteuer und persönliche Fragen werden bei Erinnerungen berücksichtigt.
+
+## 1.79.0 – 2026-12-18
+- Im Profil kannst du Nextcloud-Meldungen für Rivalen, Abenteuer, Trainer, Nachbesprechungen, Trainingspausen und Taktik-Erfolge einzeln aktivieren und Ruhezeiten festlegen.
+
+## 1.78.0 – 2026-12-18
+- Nachbesprechung abgeschlossener Partien mit privaten Zugnotizen. Eine Stellung samt Partie und optionaler Frage gezielt für ein Konto freigeben, den Link kopieren und den Zugang wieder entziehen.
+
 ## 1.77.1 – 2026-12-18
 - Private Talk-Chats öffnen erst auf Wunsch. Entwürfe und Antworten bleiben beim richtigen Gegner. Die Suche verwirft veraltete Treffer. Offene Herausforderungen laufen nach sieben Tagen ab.
 

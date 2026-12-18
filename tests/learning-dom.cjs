@@ -981,6 +981,8 @@ async function checkChain170(w){
  assert.equal(run("ls.get('ot-today','')"),'','Profil und Empfehlung schreiben keinen Plan')
  // Serverseitige Bereinigung der Gelegenheiten
  assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'analyser_test.php')]).toString(),/PASS/)
+ assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'review_access.php')]).toString(),/PASS review access/)
+ assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'journey_alerts.php')]).toString(),/PASS journey alerts/)
  }finally{
   run(`Date.now=window.__now170;window.__SERVER=window.__srv170;api=window.__api170;TV.data=window.__tv170;delete OPEN['c-orig'];HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
   run(`ls.set('ot-today',${JSON.stringify(keep.today)});ls.set('ot-training-events',${JSON.stringify(keep.ev)});goTab('heute')`)
@@ -1949,6 +1951,81 @@ async function checkPicker177(){
  w.document.documentElement.lang='en';w.eval(src);assert.equal(w.__stPickRender(host).element.querySelector('h3').textContent,'Chess game')
  dom.window.close()
 }
+async function checkAlerts179(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ run("window.__hold179={api,nc:window.__NC,srv:window.__SERVER};window.__SERVER=true;window.__NC={uid:'a'};window.__sent179=null;api=async(u,o)=>{if(u!='/api/alerts')return {};if(o){__sent179=JSON.parse(o.body);return {ok:true}}return {settings:null}};bellInit()")
+ try{
+  await run("bellLoad($('bellSettings'))")
+  assert.equal(w.document.querySelectorAll('#bellPanel fieldset').length,3)
+  assert.equal(w.document.querySelectorAll('#bellPanel input:checked').length,0)
+  assert.equal(w.document.querySelectorAll('#bellPanel input').length,7)
+  assert.equal(w.document.querySelectorAll('#bellPanel .bellExample').length,7)
+  assert.equal(w.document.querySelectorAll('#bellPanel .bellGroup[open]').length,0)
+  assert.equal(run("bellExample('review','theo')"),run("T('bell.msg.review')"))
+  assert.equal(run("new Set(['gustav','erna','theo','fridolin','irina'].map(mentorCue)).size"),5)
+  assert.equal(run("bellExample('pause','fridolin').includes(T('think.fridolin'))"),true)
+  assert.equal(run("bellPracticeItem('invalid')"),null)
+  assert.equal(run("bellPracticeItem('hold').skill"),'hold')
+  assert.equal(run("studyLevel(bellPracticeItem('pause').position)<=2"),true)
+  assert.ok(run("studyValid(bellPracticeItem('pause').position)"))
+  q('#bellPanel input[value=rival]').click()
+  assert.equal(w.document.querySelectorAll('.bellGroup>summary small')[1].textContent,'1 / 2')
+  await q('#bellSave').onclick()
+  assert.equal(run("JSON.stringify(__sent179.types)"),'["rival"]')
+  assert.equal(run('__sent179.from'),22)
+  assert.equal(run('__sent179.until'),8)
+  assert.equal(q('#bellStatus').textContent,run("T('bell.saved')"))
+  run('api=async()=>{throw Error()}')
+  await q('#bellSave').onclick()
+  assert.equal(q('#bellStatus').textContent,run("T('rn.fail')"))
+  assert.equal(q('#bellSave').disabled,false)
+  const before=run("ls.get('ot-spsave','')")
+  await run("bellGo('rivalinvalid')")
+  assert.equal(run("ls.get('ot-spsave','')"),before)
+ }finally{
+  run("api=__hold179.api;window.__SERVER=__hold179.srv;window.__NC=__hold179.nc;delete $('bellSettings').dataset.loaded;$('bellPanel').replaceChildren()")
+ }
+}
+async function checkNotes178(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),wait=()=>new Promise(r=>setTimeout(r,10))
+ run(`window.__rnOld={api,nc:window.__NC,srv:window.__SERVER,view,confirm};window.__SERVER=true;window.__NC={uid:'a'};window.confirm=()=>true
+ window.__rnCalls=[];window.__rnData={moves:['e2e4','c7c5','g1f3'],side:'b',revision:'r',notes:{},shares:[]}
+ api=async(u,o)=>{
+  if(u.startsWith('/api/shared/'))return {moves:__rnData.moves,ply:2,from:'Anna',question:'Warum?'}
+  if(u.startsWith('/api/players'))return [{id:'ben',name:'Ben'}]
+  if(!u.startsWith('/api/review/'))return u==='/api/matches'?[]:{}
+  if(!o)return __rnData
+  const b=JSON.parse(o.body);__rnCalls.push(b)
+  if(b.action==='share')return {ref:'xyz',recipient:b.recipient,ply:b.ply,link:'https://cloud.example/'}
+  return {ok:true}
+ }`)
+ try{
+  assert.equal(run("rnMatch({status:'active',uci:['e2e4'],result:'1-0'})"),false)
+  assert.ok(run("rnReplay({fen:'7k/8/8/8/8/8/8/K7 b - - 0 14',moves:['h8g8']}).labels[1].startsWith('14…')"))
+  await run("rnOpen('game-12')")
+  assert.equal(run('mode'),'discuss');assert.ok(q('#rnText'))
+  q('#bn').click()
+  const type=v=>{q('#rnText').value=v;q('#rnText').dispatchEvent(new w.Event('input'))}
+  type('Privat');q('#bn').click();assert.equal(q('#rnText').value,'')
+  type('Zweiter Zug');q('#bp').click();assert.equal(q('#rnText').value,'Privat')
+  q('#rnSave').click();await wait();assert.equal(run('__rnCalls[0].ply'),1)
+  q('#flip').click();assert.equal(q('#rnText').value,'Privat')
+  q('#rnShare').click();assert.equal(q('#rnAsk').value,'')
+  q('#rnFind').value='Ben';q('#rnFind').dispatchEvent(new w.Event('input'));await new Promise(r=>setTimeout(r,300))
+  q('#rnPeople button').click();q('#rnAsk').value='Warum?';q('#rnGrant').click();await wait()
+  assert.equal(run('__rnCalls[1].text'),'Warum?');assert.ok(run('__rnCalls[1].hide'))
+  assert.ok(!run('JSON.stringify(__rnCalls[1])').includes('Privat'))
+  q('#rnLinks button:last-child').click();await wait();assert.equal(run('__rnCalls[2].action'),'revoke')
+  q('#rnDialog [data-x]').click();q('#rnDelete').click();await wait()
+  assert.equal(run('__rnCalls[3].action'),'delete');assert.equal(q('#rnText').value,'')
+  q('#bn').click();assert.equal(q('#rnText').value,'Zweiter Zug')
+  q('#spback').click();assert.ok(run("PV.on&&view==='coach'"))
+  await run("rnOpen(null,'x',2)");assert.equal(run('RN.i'),2);assert.equal(q('#rnText'),null);assert.equal(q('#rnShare'),null)
+  q('#spback').click();assert.equal(run('view'),'heute')
+ }finally{
+  run("api=__rnOld.api;window.__SERVER=__rnOld.srv;window.__NC=__rnOld.nc;window.confirm=__rnOld.confirm;rnDrafts.clear();PV.on=false;setView(__rnOld.view)")
+ }
+}
 async function checkTalk177(w){
  const run=s=>w.eval(s),rj=s=>JSON.parse(w.eval('JSON.stringify('+s+')')),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
  const flush=()=>new Promise(r=>setTimeout(r,0)),until=async f=>{for(let i=0;i<80&&!f();i++)await new Promise(r=>setTimeout(r,10));assert.ok(f(),'Zustand nicht erreicht')}
@@ -2776,7 +2853,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);await checkNotes178(w);await checkAlerts179(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")

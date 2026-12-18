@@ -6,6 +6,11 @@ class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
 
+    def test_alerts(self):
+        for call in ('rvChallenge(id)', 'trainingLaunch(first)', 'newBotGame(c)'):
+            self.assertIn('Meldung startet ungefragt eine Aufgabe',self.rules(call,'src/app/56-meldungen.js'))
+        self.assertFalse(self.rules("goTab('train')",'src/app/56-meldungen.js'))
+
     def test_scope(self):
         names = dict(sources())
         for path in ('src/app/40-heute.js','src/reise.css','src/turnier/style.css','src/turnier/app.js','templates/admin.php','css/main.css','js/personal.js'):

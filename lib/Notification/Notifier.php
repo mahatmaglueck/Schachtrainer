@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Notification;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Matches;
+use OCA\Schachtrainer\Service\JourneyPlan;
 use OCA\Schachtrainer\Service\Texts;
 use OCP\IURLGenerator;
 use OCP\Notification\INotification;
@@ -31,6 +32,50 @@ class Notifier implements INotifier {
 	public function prepare(INotification $n, string $languageCode): INotification {
 		if ($n->getApp() !== Application::APP_ID) {
 			throw new UnknownNotificationException();
+		}
+		if ($n->getObjectType() === 'journey') {
+			$type = $n->getSubject();
+			$p = $n->getSubjectParameters();
+			$id = $p['id'] ?? '';
+			if (!in_array($type, JourneyPlan::TYPES, true)) {
+				throw new UnknownNotificationException();
+			}
+			if (!empty($p['expires']) && $p['expires'] <= time()) {
+				throw new \OCP\Notification\AlreadyProcessedException();
+			}
+			$key = $type === 'event' && $id === 'winter' ? 'winter' : $type;
+			$query = match ($type) {
+				'review' => ['review'=>$id, 'ply'=>$p['ply']],
+				'event', 'end' => ['go'=>'event'.$id],
+				'rival', 'coach' => ['go'=>$type.$id],
+				'goal' => ['go'=>in_array($id, JourneyPlan::SKILLS, true) ? 'goal'.$id : 'goal'],
+				default => ['go'=>$type],
+			};
+			$mentor = $p['mentor'] ?? 'gustav';
+			if (!in_array($mentor, JourneyPlan::MENTORS, true)) {
+				$mentor = 'gustav';
+			}
+			$t = fn(string $k, array $vars = []) => $this->texts->t($languageCode, $k, $vars);
+			$voice = JourneyPlan::NAMES[$mentor].' · ';
+			$cue = $t($mentor === 'fridolin' ? 'think.fridolin' : 'lesson.'.$mentor);
+			// Auch bei bereits zugestellten Einladungen die private Frage nur am Brett zeigen.
+			$text = match ($key) {
+				'review' => $t('bell.msg.review'),
+				'rival' => $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,
+				'event' => $t('mentor.event'),
+				'pause' => $voice.$t('mentor.warm').'. '.$cue,
+				'coach' => in_array($id, JourneyPlan::MENTORS, true)
+					? JourneyPlan::NAMES[$id].' · '.$t('mentor.coach').'. '.$t($id === 'fridolin' ? 'think.fridolin' : 'lesson.'.$id)
+					: $t('mentor.coach'),
+				'goal' => in_array($id, JourneyPlan::SKILLS, true)
+					? $voice.$t('skill.'.$id).' · '.$t('mentor.transfer')
+					: $t('bell.msg.goal', ['n'=>$id]),
+				default => $t('bell.msg.'.$key),
+			};
+			$n->setParsedSubject($text)
+				->setLink($this->urls->linkToRouteAbsolute('schachtrainer.page.index', $query))
+				->setIcon($this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg')));
+			return $n;
 		}
 		if ($n->getObjectType() === 'puzzle') {
 			$key = match ($n->getSubject()) {
