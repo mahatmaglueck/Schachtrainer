@@ -189,7 +189,15 @@ function hjModal(id,title,body,onDone){let w=$(id);if(!w){w=document.createEleme
  return hjBindDialog(w,opener,onDone)}
 function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
  const oldClick=w.onclick,oldDismiss=dismiss.onclick
- const others=[...document.body.children].filter(el=>el!==w&&!el.inert);others.forEach(el=>el.inert=true);
+ // Der Figureneditor liegt in main. Nur Geschwister entlang des Pfads sperren,
+ // sonst erbt der Dialog selbst inert. Vorherige Sperren bleiben erhalten.
+ const others=[]
+ for(let node=w;node&&node!==document.body;node=node.parentElement){
+  for(const el of node.parentElement.children){
+   if(el===node||el.inert)continue
+   others.push(el);el.inert=true
+  }
+ }
  w.classList.remove('hide');document.body.classList.add('modal-on');
  let mo=null;const done=()=>{if(!w.__done)return;w.__done=null;if(mo)mo.disconnect();others.forEach(el=>el.inert=false);document.body.classList.remove('modal-on');w.onkeydown=null;w.onclick=oldClick;dismiss.onclick=oldDismiss;if(onDone)onDone();if(opener&&opener.isConnected&&!opener.closest('.hide'))try{opener.focus()}catch(e){stErr(e)}};
  w.__done=done;

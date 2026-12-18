@@ -2074,7 +2074,18 @@ async function checkPlaySelection(w){
  assert.equal(w.document.activeElement,q(imp))
  q(create).click()
  assert.equal(w.document.activeElement,q('#cedn'))
+ for(let e=q('#cedn');e;e=e.parentElement)assert.ok(!e.inert,'Editor darf keine Sperre erben')
+ assert.ok(run('PREF_ALL.every(([name])=>prefLines([name]).length>0)'))
+ assert.ok(run(`(()=>{const g=game,s=side;try{
+  game=new Chess();side='b'
+  if(charBook({ow:['Königsbauer (1.e4) allgemein']})?.u!=='e2e4')return false
+  game.move('e4');side='w'
+  return charBook({ob:['Sizilianisch']})?.u==='c7c5'
+ }finally{game=g;side=s}})()`))
+ const blocked=e=>e&&(e.inert||blocked(e.parentElement))
+ assert.ok(blocked(q(create)))
  q('#cedno').click()
+ assert.ok(!blocked(q(create)))
  assert.equal(w.document.activeElement,q(create))
  // 1.76.0 (01): Der Kategoriewechsel wählt den Gegner der Kategorie; Farbe, Zeit und Spielstand bleiben.
  const draft=x=>{const d=JSON.parse(x);delete d.c;delete d.rv;delete d.rvId;return JSON.stringify(d)}

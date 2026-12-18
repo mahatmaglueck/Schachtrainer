@@ -14,8 +14,8 @@ const PREF_ALL=[...PREFS.w,...PREFS.b];
 function normPref(p){if(PREF_ALL.some(([k])=>k==p))return p;const k=PREF_ALL.find(([k])=>k.startsWith(p)||p.startsWith(k.split(' ')[0]));return k?k[0]:p}
 function prefLines(prefs){const out=new Set();(prefs||[]).forEach(p=>{const e=PREF_ALL.find(([k])=>k==normPref(p));LINES.forEach(({l,g})=>{if(e?e[1](l,g):l.name.includes(p))out.add(l)})});return[...out]}
 function renderPrefChips(id,col,sel){const set=new Set((sel||[]).map(normPref)),list=PREFS[col].map(([k])=>k);const extra=[...set].filter(x=>!list.includes(x));
- $(id).innerHTML=[...list,...extra].map(k=>`<button type="button" class="chip pch${set.has(k)?' on':''}" data-p="${esc(k)}">${esc(k)}</button>`).join('');
- $(id).querySelectorAll('.pch').forEach(b=>b.onclick=()=>b.classList.toggle('on'))}
+ $(id).innerHTML=[...list,...extra].map(k=>`<button type="button" class="chip pch${set.has(k)?' on':''}" aria-pressed="${set.has(k)}" data-p="${esc(k)}">${esc(k)}</button>`).join('');
+ $(id).querySelectorAll('.pch').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',String(b.classList.toggle('on'))))}
 function prefChipsVal(id){return[...$(id).querySelectorAll('.pch.on')].map(b=>b.dataset.p)}
 /* Lieblingsvarianten der eingebauten Gegner auf die Auswahlnamen umstellen */
 CHARS.forEach(c=>{c.ow=(c.ow||[]).map(normPref);c.ob=(c.ob||[]).map(normPref)});
