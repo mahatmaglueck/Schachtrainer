@@ -61,11 +61,16 @@ function tvDevelopment(){
  const obs=(()=>{try{return devObs()}catch(e){stErr(e);return{state:'loading'}}})()
  const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
   (obs.state==='few'?`<p class="tvPartNote tvNeedWhy">${esc(T('dev.missing',{n:3-obs.n}))}</p>`:obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>`:'')
- const next=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
+ const chain=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()
+ const start=!groups.solo&&!groups.practice&&!chain&&obs.state==='few'&&!obs.n
+ const next=chain||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
-  ${part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle')}${part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`)}${part('next',next)}
+  ${part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle')}
+  ${start?`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>`:''}
+  ${part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`)}${part('next',next)}${start?'</details>':''}
   ${part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
   ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}`
+ {const b=$('profBegin');if(b)b.onclick=()=>studyStart(studySet())}
  {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
  if(TV.data&&CHAIN.data!==TV.data){CHAIN.data=TV.data;chainSync().then(ch=>{if(ch&&view==='coach')tvDevelopment()}).catch(stErr)}
  const replay=$('studyGameReplay')

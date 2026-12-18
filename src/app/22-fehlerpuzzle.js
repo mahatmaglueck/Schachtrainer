@@ -77,7 +77,14 @@ function pSolution(){
  tick();
 }
 function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}
+function puzzleOptions(){
+ const ids=['zshare','zchatb'].filter(id=>!$(id).classList.contains('hide'))
+ const w=hjModal('puzOptions',esc(T('puz.more')),ids.map(id=>`<button type="button" class="btn" data-puz="${id}">${esc(trRaw(id==='zshare'?'Teilen':'Trainer fragen'))}</button>`).join(' '))
+ for(const b of w.querySelectorAll('[data-puz]'))b.onclick=()=>{w.__close();$(b.dataset.puz).click()}
+}
 function renderPuzzle(){
+ $('zoptions').textContent=T('puz.more')
+ $('zoptions').onclick=puzzleOptions
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);

@@ -91,7 +91,7 @@ function zSetMode(m){
  $('zgo').disabled=false
  $('zen').classList.remove('reviewSummary')
  $('zeval').style.visibility='visible'
- Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
+ $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;

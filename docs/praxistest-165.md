@@ -31,3 +31,12 @@ Vor dem ersten Zug nur „Wie würdest du hier spielen und warum?“ fragen. Kei
 Pro Person und Termin richtige Erstentscheidungen und passende Begründungen getrennt von zwölf möglichen Punkten berichten. Bei Abbruch den tatsächlichen Nenner nennen. Unterschiedliche Trainingshäufigkeit mit angeben. In freien Partien „keine Gelegenheit“ gesondert markieren. Wiederkehrende Missverständnisse mit Stellung und Wortlaut dokumentieren.
 
 Der Praxistest beginnt erst mit echten Freiwilligen und vorbereiteten Aufgabensätzen. Hier sind noch keine Ergebnisse eingetragen.
+
+## Vorbereitung für 1.74.0
+
+- [Aufgaben als PGN](praxistest-aufgaben.pgn) enthalten jeweils zwölf Stellungen für A, B und C. Nur den aktuellen Satz in einem neutralen Brett ohne Engine und ohne Hinweise zeigen. A gehört zu Tag 1, B zu Tag 14, C zu Tag 28.
+- [Prüfbogen](praxistest-loesungen.md) nur für die Testleitung verwenden. Die Auswahl ist vorläufig. Die Puzzlewertungen sind eine Orientierung für vergleichbare Schwierigkeit, keine Einstufung der Teilnehmenden.
+- [Leere Auswertung](praxistest-auswertung.csv) pro Kürzel kopieren. Der erste Zug und die Erklärung zählen getrennt. Keine persönlichen Daten ins Repository hochladen.
+- Der reguläre Abruf überspringt die 36 reservierten IDs. Das schützt vor künftigen Zufallstreffern, schließt frühere Begegnungen aber nicht aus. Bereits bekannte Stellungen ersetzen und alle Varianten unabhängig prüfen, bevor die Erhebung startet.
+
+Die Vorbereitung ist keine Durchführung. Es liegen keine Testergebnisse vor.

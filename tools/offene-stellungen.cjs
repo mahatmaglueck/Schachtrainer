@@ -12,7 +12,9 @@ vm.createContext(ctx)
 vm.runInContext(fs.readFileSync(path.join(ROOT,'src/app/53-offen.js'),'utf8').replace(/\bconst (\w+)=/g,'var $1='),ctx)
 const J=ctx,PER=10,THEMES=['mate','defend','save','win','exchange','develop','castle']
 const key=f=>f.split(' ').slice(0,4).join(' ')
+const practice=fs.readFileSync(path.join(ROOT,'docs/praxistest-aufgaben.pgn'),'utf8')
 const locked=new Set(JSON.parse(fs.readFileSync(path.join(ROOT,'data/praxistest-gesperrt.json'),'utf8')).map(key))
+for(const m of practice.matchAll(/\[FEN "([^"]+)"\]/g))locked.add(key(m[1]))
 const known=new Set();for(const o of Object.values(J.OPEN)){const g=J.openBoard(o.id);known.add(key(g.fen()))}
 const lvl=r=>r<1100?1:r<1500?2:3
 const tempting=(g,u)=>{const c=new Chess(g.fen()),m=J.mvUci(c,u);return!!m&&(!!m.captured||c.in_check())}

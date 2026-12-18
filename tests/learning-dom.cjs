@@ -536,6 +536,16 @@ async function checkThinkB(w){
  assert.ok(run("studyOk('h7h6')"))
  run("studyStart('irina');studyAnswer('d8g5');studyAnswer('g7g6');studyNext();studyAnswer('h5f7')")
  assert.ok(run("STUDY.retry"),'Fehler in der ersten Stellung verhindert Bestehen der Runde')
+ {
+  run("window.__prior174=HJ.s.study;HJ.s.study={sched:{hold:{next:hjToday(),last:'help'}}}")
+  assert.equal(run("tdReason({action:'study',set:'due'})"),run("T('reason.due.help',{goal:T('skill.hold')})"))
+  assert.equal(run("tdReason({action:'study',set:'intro'})"),'')
+  run("HJ.s.study=window.__prior174")
+ }
+ assert.ok(run("MG_IDS.every(id=>nbTile({kind:'mini',id}).includes(T('mini.'+id)))"))
+ assert.equal(run("spLearningResult(new Chess(),'w','mate')"),'')
+ assert.equal(run("(()=>{const g=new Chess('6k1/8/n7/8/8/8/8/R5K1 w - - 0 1');mvUci(g,'a1a6');return spLearningResult(g,'w','take')})()"),run("T('bot.take',{sq:'a6'})"))
+ assert.equal(run("(()=>{const g=new Chess('6k1/1p6/n7/8/8/8/8/R5K1 w - - 0 1');mvUci(g,'a1a6');return spLearningResult(g,'w','take')})()"),'')
  // 06 · eine passende Leitfrage je Situation
  assert.equal(pick('k7/8/8/8/8/8/1q6/K7 w'),2,'Schach: Abwehr zuerst')
  assert.equal(pick('k7/8/8/3p4/4N3/8/8/K7 w'),2,'bedrohte Figur')
@@ -992,6 +1002,11 @@ async function checkProfile170(w){
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
  assert.ok(pos(q('#tvgames'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
  assert.equal(q('#tvPart-skills').textContent,run("T('prof.emptyTitle')"))
+ assert.ok(q('#profBegin'));assert.equal(q('[data-part=need]').closest('details').open,false)
+ run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-02',takeC:'2026-03-02'}};tvRender()")
+ assert.ok(!q('#profBegin')&&!q('#tvDevelopment').textContent.includes(run("T('prof.solid')")))
+ run("HJ.s.study.clean.takeC='2026-03-03';tvRender()")
+ assert.ok(q('#tvDevelopment').textContent.includes(run("T('prof.solid')")))
  run("HJ.s.study={practised:{hold:'2026-03-06'}};tvRender()")
  assert.equal(q('#tvPart-skills').textContent,run("T('prof.practisedTitle')"))
  assert.ok(!q('[data-part=skills]').textContent.includes(run("T('prof.part.skills')")))
@@ -1141,9 +1156,9 @@ async function checkOpen169(w){
  // Verlockender Fehlzug: Wirkung erklären, legale Gegenantwort am Hauptbrett, neuer Versuch
  load('o-defend-w');const f0=run('STUDY.g.fen()');tap('a1');tap('a6')
  assert.equal(txt('#otext').split(run("T('err.follow')"))[0],run("T('open.bad.mate',{m:'d8 → d1'})"));assert.equal(run('STUDY.g.fen()'),f0)
- q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'));B();assert.equal(run('STUDY.g.fen()'),f0)
+ q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'));assert.equal(txt('#otitle'),run("T('follow.title')"));assert.equal(txt('#olabel'),run("T('open.good.mate',{m:'d8 → d1'})"));B();assert.equal(run('STUDY.g.fen()'),f0)
  tap('h2');tap('h3');assert.equal(txt('#olabel'),HELP,'späterer Erfolg nach Fehlentscheidung')
- assert.deepEqual(JSON.parse(run("JSON.stringify(HJ.s.study.mixed['o-defend-w'])")),{first:'bad',day:run('hjToday()'),help:false,solved:run('hjToday()')},'erste Entscheidung, Hilfe und Erfolg getrennt')
+ assert.deepEqual(JSON.parse(run("JSON.stringify(HJ.s.study.mixed['o-defend-w'])")),{first:'bad',day:run('hjToday()'),help:false,solved:run('hjToday()'),last:run('hjToday()'),attempts:1,streak:0,due:run('studyAddDay(hjToday(),2)')},'erste Entscheidung, Hilfe und Erfolg getrennt')
  // 1.71.0 (22): Ohne belegte Widerlegung keine beliebige Gegenantwort
  assert.equal(q('#otext .studyFollow'),null,'keine beliebige legale Antwort als Gegenantwort');B()
  // Unklare Bewertung: Erklärung ohne Fehlwertung

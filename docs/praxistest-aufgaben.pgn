@@ -1,0 +1,251 @@
+[Event "A1"]
+[SetUp "1"]
+[FEN "r3r1k1/1p1n1pp1/p4n2/3p3p/P2P1RN1/1BN5/1PP3PP/4R2K b - - 0 26"]
+[Result "*"]
+
+*
+
+[Event "A2"]
+[SetUp "1"]
+[FEN "bk1rr3/2p3p1/1p1p1q1p/1P6/2n2P2/6P1/3N1PB1/R2R2K1 w - - 0 29"]
+[Result "*"]
+
+*
+
+[Event "A3"]
+[SetUp "1"]
+[FEN "rbb2rk1/1pq2ppp/pNn1p3/2Ppn3/1P6/P3PN2/1B2BPPP/R2Q1RK1 b - - 10 14"]
+[Result "*"]
+
+*
+
+[Event "A4"]
+[SetUp "1"]
+[FEN "8/p1Q2nqk/7p/3P4/8/2P1b1P1/P3r2P/5R1K w - - 1 33"]
+[Result "*"]
+
+*
+
+[Event "A5"]
+[SetUp "1"]
+[FEN "4r1k1/3r1pp1/p1q4p/P3p3/1PQ5/2P4P/3N1bP1/4RRK1 w - - 0 27"]
+[Result "*"]
+
+*
+
+[Event "A6"]
+[SetUp "1"]
+[FEN "2k4r/ppp2p2/P1n5/1Qp1p3/4P1q1/2PP4/1P3P2/R4K1R b - - 1 25"]
+[Result "*"]
+
+*
+
+[Event "A7"]
+[SetUp "1"]
+[FEN "r1b1r1k1/2pp1ppp/p1n5/1p1QP1q1/8/P1P1P3/BP4PP/RN2K2R w KQ - 0 14"]
+[Result "*"]
+
+*
+
+[Event "A8"]
+[SetUp "1"]
+[FEN "6k1/pp4pp/2p5/4Qbq1/2P5/3P2P1/PPK1N2P/8 b - - 0 24"]
+[Result "*"]
+
+*
+
+[Event "A9"]
+[SetUp "1"]
+[FEN "r2q1rnk/1ppbn3/1p3pPp/4p2N/3pP1Q1/P2P4/BPP3PP/R1B2RK1 b - - 0 18"]
+[Result "*"]
+
+*
+
+[Event "A10"]
+[SetUp "1"]
+[FEN "r2qkb1r/pp1bnppp/2n1p3/2p1P3/3pN3/5N2/PPPPBPPP/R1BQK2R w KQkq - 6 8"]
+[Result "*"]
+
+*
+
+[Event "A11"]
+[SetUp "1"]
+[FEN "2k1qb1r/p5p1/1pr1pn1p/1Q6/1N3B2/5P2/PPP3PP/2KRR3 b - - 2 22"]
+[Result "*"]
+
+*
+
+[Event "A12"]
+[SetUp "1"]
+[FEN "8/q4pkp/2p1p1p1/8/R2P4/1Q2P1P1/5P1P/r4bK1 w - - 0 38"]
+[Result "*"]
+
+*
+
+[Event "B1"]
+[SetUp "1"]
+[FEN "r1b1r1k1/ppp3pp/5p2/3qp2Q/8/3P4/PP3PPP/2R1B1K1 w - - 0 19"]
+[Result "*"]
+
+*
+
+[Event "B2"]
+[SetUp "1"]
+[FEN "r4rk1/pb3ppp/1p1ppB2/1B2n3/8/3PNP1P/P1P1K2R/3Q4 b - - 0 23"]
+[Result "*"]
+
+*
+
+[Event "B3"]
+[SetUp "1"]
+[FEN "3r4/5p2/6p1/3k3p/4R3/4K2P/6P1/8 w - - 0 45"]
+[Result "*"]
+
+*
+
+[Event "B4"]
+[SetUp "1"]
+[FEN "1rb2rk1/p2nqppp/4p3/1p6/2NPP3/2P3P1/P4PBP/1R1Q1RK1 b - - 0 16"]
+[Result "*"]
+
+*
+
+[Event "B5"]
+[SetUp "1"]
+[FEN "rnb2rk1/p4qpp/4p3/1p1pN3/1PpP2P1/2P1P2P/P3K3/R2Q1B1R b - - 2 16"]
+[Result "*"]
+
+*
+
+[Event "B6"]
+[SetUp "1"]
+[FEN "1n5k/4r1p1/1p5p/p4Bq1/1P6/P1PQp3/4b1P1/4R1K1 w - - 0 36"]
+[Result "*"]
+
+*
+
+[Event "B7"]
+[SetUp "1"]
+[FEN "2r3k1/5pr1/p2Q4/1p1p2Np/4p3/8/PP2R1PP/7K b - - 0 28"]
+[Result "*"]
+
+*
+
+[Event "B8"]
+[SetUp "1"]
+[FEN "3r2k1/pp3p1p/2n2p2/8/4r1b1/5N2/PP3PPP/R3R1K1 w - - 0 17"]
+[Result "*"]
+
+*
+
+[Event "B9"]
+[SetUp "1"]
+[FEN "2k3r1/Qp2pp2/3pP2p/1N1P4/6nq/8/PP4P1/6K1 w - - 8 32"]
+[Result "*"]
+
+*
+
+[Event "B10"]
+[SetUp "1"]
+[FEN "3rkb1r/p1p1q1pp/2p1p3/8/8/4Q3/PPP2PPP/RNB2K1R b k - 2 12"]
+[Result "*"]
+
+*
+
+[Event "B11"]
+[SetUp "1"]
+[FEN "7b/8/4k1P1/p2p3N/P1p2K2/8/2P5/8 w - - 1 46"]
+[Result "*"]
+
+*
+
+[Event "B12"]
+[SetUp "1"]
+[FEN "r2qk2r/pp1np1bb/n1p1p1B1/3p2P1/3P1P2/2P5/PP5R/RNBQK1N1 b Qkq - 0 14"]
+[Result "*"]
+
+*
+
+[Event "C1"]
+[SetUp "1"]
+[FEN "1kb2r2/1pq5/1QN5/7p/7b/1P3B1P/r1P3P1/3R1K1R b - - 3 28"]
+[Result "*"]
+
+*
+
+[Event "C2"]
+[SetUp "1"]
+[FEN "2r3k1/5p2/p7/3PpN2/3p2PP/1R6/1K3n2/8 w - - 0 33"]
+[Result "*"]
+
+*
+
+[Event "C3"]
+[SetUp "1"]
+[FEN "3r2k1/1b3pb1/3B3p/2Q5/2P1RNq1/1P6/P4PPP/3R2K1 b - - 0 25"]
+[Result "*"]
+
+*
+
+[Event "C4"]
+[SetUp "1"]
+[FEN "1r1qn2k/1p1b1rpB/p1pNp2p/2Pn4/1P1P4/P7/2Q2PPP/R4RK1 w - - 0 19"]
+[Result "*"]
+
+*
+
+[Event "C5"]
+[SetUp "1"]
+[FEN "1r6/5p2/r2pk1p1/2pN4/p3P1P1/1p1n3P/3N3R/KR6 w - - 4 44"]
+[Result "*"]
+
+*
+
+[Event "C6"]
+[SetUp "1"]
+[FEN "8/2Q2K2/p4P2/Pk6/7r/8/8/8 b - - 2 62"]
+[Result "*"]
+
+*
+
+[Event "C7"]
+[SetUp "1"]
+[FEN "r2qk2r/pppb1ppp/2np4/4N2n/2P1P3/2NP3P/PP2BbP1/R1BQK2R w KQkq - 0 9"]
+[Result "*"]
+
+*
+
+[Event "C8"]
+[SetUp "1"]
+[FEN "r1b1r1k1/ppp2pbp/5np1/2P1n3/3P4/P2p2NP/1P3PP1/R1BQKB1R b KQ - 0 13"]
+[Result "*"]
+
+*
+
+[Event "C9"]
+[SetUp "1"]
+[FEN "4k2r/ppp2ppp/2n1b3/2b5/6n1/1P6/PBPN1PPP/R3Q1K1 b k - 2 17"]
+[Result "*"]
+
+*
+
+[Event "C10"]
+[SetUp "1"]
+[FEN "3r2k1/pp3ppp/2pr4/8/2Q4P/6q1/PP4N1/5RK1 w - - 2 31"]
+[Result "*"]
+
+*
+
+[Event "C11"]
+[SetUp "1"]
+[FEN "r1b2rk1/pp1p1ppp/1q2pn2/1B6/3BP3/2P5/P1P2PPP/R2QR1K1 b - - 0 11"]
+[Result "*"]
+
+*
+
+[Event "C12"]
+[SetUp "1"]
+[FEN "8/1R4p1/1R6/3pkpK1/2pr2b1/P7/2r5/8 w - - 6 37"]
+[Result "*"]
+
+*

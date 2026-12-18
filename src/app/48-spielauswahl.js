@@ -31,6 +31,37 @@ function spInvitation(c){
  if(!c||c.bot||c.custom||!FX_ID.includes(c.id)||CUST[c.id]?.say?.start?.length)return ''
  return '<p class="spInvitation"><q>'+esc(T('invite.'+c.id))+'</q></p>'
 }
+// Nur in der freien Bot-Auswahl. Keine Hinweise während des Spiels.
+function spLearningGoal(){
+ const log=HJ.s?.study
+ if(!log)return ''
+ const day=k=>log.practised?.[k]||''
+ return ['mate','take','hold'].filter(k=>day(k)&&day(k)>=hjToday(7)&&day(k)<=hjToday())
+  .sort((a,b)=>day(b).localeCompare(day(a)))[0]||''
+}
+function spAim(){
+ const goal=spLearningGoal()
+ return goal?`<p class="hint spAim">${esc(T('bot.aim',{goal:T('skill.'+goal)}))}</p>`:''
+}
+function spLearningResult(g,my,goal){
+ if(!goal)return ''
+ const moves=g.history({verbose:true})
+ if(goal==='mate'){
+  const last=moves[moves.length-1]
+  return last?.color===my&&g.in_checkmate()?T('open.good.mate',{m:studyMove(last.from+last.to)}):''
+ }
+ const copy=new Chess(g.header().FEN||START_FEN)
+ let prev
+ for(const m of moves){
+  if(!copy.move(m))return ''
+  if(m.color===my&&m.captured){
+   if(goal==='hold'&&prev?.captured&&prev.to===m.to)return T('skill.hold')+' · '+studyMove(m.from+m.to)
+   if(goal==='take'&&m.captured!=='p'&&!copy.moves({verbose:true}).some(r=>r.to===m.to))return T('bot.take',{sq:m.to})
+  }
+  prev=m
+ }
+ return ''
+}
 function spCard(){
  const R=spRaw(),rc=R&&spOpp(R.c);
  if(R&&spOk(rc)){
@@ -43,7 +74,7 @@ function spCard(){
  const col=ls.get('ot-ngcol','w'),pl=spPlace(c);
  return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div>`+
   `<div class="ocur">${spAv(c,1)}<div class="sptx"><b class="spn">${esc(c.n)}</b><small>${esc([spElo(c),pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>`+
-  spInvitation(c)+spRec(c)+
+  spInvitation(c)+spRec(c)+spAim()+
   `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
 function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);

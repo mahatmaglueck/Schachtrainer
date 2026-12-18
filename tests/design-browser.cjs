@@ -314,6 +314,25 @@ async function capture(browser,width,height,theme){
     return first&&(f.named?!!$('tdnext')||!document.querySelector('.tdsay p').textContent.includes(f.text):$('tdnext')?.querySelector('b')?.textContent!==first.t)}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
    if(tab==='training'){const r=await page.evaluate(()=>{if(document.querySelector('.trAim')?.textContent!==tdGoal(tdPlan().tasks.find(t=>!t.done)))return'Lernziel passt nicht';if(document.querySelector('#today .trScene,#today .tdhi'))return'zweite Bildfläche oder Begrüßung';const f=document.querySelector('#trainingFirst');if(!f)return'erste Aktion fehlt'
      const lim=innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight;scrollTo(0,0);const b=f.getBoundingClientRect();return b.bottom>lim?'erste Aktion nicht ohne Scrollen sichtbar':''});if(r)issues.push('Trainieren: '+r)}
+   if(['lernprobe','analyseuebung'].includes(tab)){
+    const bad=await page.evaluate(()=>{
+     const el=document.querySelector(window.__TAB==='lernprobe'?'#board':'#zboard'),b=el.querySelector('cg-board').getBoundingClientRect()
+     const axes=el.querySelectorAll('coords coord')
+     return axes.length!==16||[...axes].some(c=>{const r=c.getBoundingClientRect();return r.right>b.left+1&&r.top<b.bottom-1})
+    })
+    if(bad)issues.push('Koordinaten in der Spielfläche')
+   }
+   if(tab==='analyseuebung'){
+    const b=page.locator('#zoptions')
+    if(await page.locator('#zshare').isVisible()||await page.locator('#zchatb').isVisible())issues.push('Nebenaktionen nicht gebündelt')
+    if(await b.evaluate(el=>{
+     const node=el.firstChild,r=document.createRange()
+     return [...node.textContent.matchAll(/\S+/g)].some(m=>{r.setStart(node,m.index);r.setEnd(node,m.index+m[0].length);return r.getClientRects().length>1})
+    }))issues.push('Wort im Optionsknopf getrennt')
+    await b.focus();await b.press('Enter');await page.locator('#puzOptions [data-puz=zchatb]').waitFor({state:'visible'})
+    await page.keyboard.press('Escape')
+    if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Optionen')
+   }
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')

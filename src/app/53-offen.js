@@ -113,30 +113,45 @@ function openSplit(g,o){
  return out
 }
 // Drei Aufgaben mit gemischten Themen, Farben im Wechsel. Kein Thema im Titel.
-/* 1.72.0: drei verschiedene Motive je Runde. Je Motiv zuerst eine unbekannte Stellung (niedrigste Stufe, Farbe im Wechsel),
-   im dritten Feld bewusst eine fällige Wiederholung (erste Entscheidung falsch, unklar oder mit Hilfe, seit mindestens zwei Tagen
-   nicht selbstständig gelöst). Stellungen aus der letzten Runde und von heute nur, wenn sonst nichts passt. Spiegelungen gelten als bekannt. */
+// Erster Versuch bleibt unverändert. Spätere Lerntage haben einen eigenen Verlauf.
+function openLast(r){return r?.last||[r?.day,r?.solved,r?.solo].filter(Boolean).sort().pop()||''}
+function openDue(r){
+ if(r?.due)return r.due
+ if(!openLast(r))return ''
+ return studyAddDay(openLast(r),r.solo&&r.solo>=openLast(r)||!r.help&&r.first==='good'?4:2)
+}
+function openRecord(r,day,solo){
+ if(r.last===day)return
+ r.last=day
+ r.attempts=(r.attempts||(r.day&&r.day<day?1:0))+1
+ r.streak=solo?Math.min(4,(r.streak||0)+1):0
+ r.due=studyAddDay(day,[2,4,8,16,30][r.streak])
+}
 function openWhy(id,today=hjToday()){
- const log=HJ.s.study||{},m=log.mixed||{},fam=OPEN[id].fam
- const r=m[id],seen=Object.keys(m).some(k=>OPEN[k]?.fam===fam)
- if(!seen)return'new'
- if(r&&(r.first!=='good'||r.help)&&!(r.solo&&r.solo>r.day)&&r.day&&studyAddDay(r.day,2)<=today)return'due'
- return'known'
+ const m=HJ.s.study?.mixed||{},fam=OPEN[id].fam
+ if(!Object.keys(m).some(k=>OPEN[k]?.fam===fam))return'new'
+ const due=openDue(m[id])
+ return due&&due<=today?'due':'known'
 }
 function openRound(today=hjToday()){
- const log=HJ.s.study||={},n=log.mixedN||0,last=new Set(log.mixedLast||[]),m=log.mixed||{}
+ const log=HJ.s.study||={},n=log.mixedN||0,m=log.mixed||{}
+ const prev=new Set((log.mixedLast||[]).map(id=>OPEN[id]?.fam)),recent=new Map()
+ for(const [id,r] of Object.entries(m)){
+  const fam=OPEN[id]?.fam
+  if(fam&&openLast(r)>(recent.get(fam)||''))recent.set(fam,openLast(r))
+ }
  log.mixedN=n+1
  const ids=[]
  for(let k=0;k<3;k++){
   const theme=OPEN_THEMES[(n*3+k)%OPEN_THEMES.length],side=(n+k)%2?'b':'w'
-  const pool=Object.keys(OPEN).filter(id=>OPEN[id].theme===theme&&!ids.includes(id))
-  const fresh=id=>!last.has(id)&&m[id]?.day!==today
-  const by=w=>pool.filter(id=>fresh(id)&&openWhy(id,today)===w)
-  const due=by('due').sort((a,b)=>m[a].day.localeCompare(m[b].day))
-  const nu=by('new').sort((a,b)=>(openBoard(a).turn()===side?0:1)-(openBoard(b).turn()===side?0:1)||OPEN[a].lvl-OPEN[b].lvl||a.localeCompare(b))
-  const old=pool.filter(fresh).sort((a,b)=>(m[a]?.day||'').localeCompare(m[b]?.day||''))
-  const id=(k===2&&due[0])||nu[0]||due[0]||old[0]||pool[0]
-  ids.push(id)
+  const pool=Object.keys(OPEN).filter(id=>OPEN[id].theme===theme&&!prev.has(OPEN[id].fam))
+  const last=id=>recent.get(OPEN[id].fam)||''
+  const oldest=(a,b)=>last(a).localeCompare(last(b))||openLast(m[a]).localeCompare(openLast(m[b]))
+  const ready=pool.filter(id=>!last(id)||studyAddDay(last(id),2)<=today)
+  const due=ready.filter(id=>openWhy(id,today)==='due').sort((a,b)=>openDue(m[a]).localeCompare(openDue(m[b]))||oldest(a,b))
+  const nu=ready.filter(id=>!last(id)).sort((a,b)=>(openBoard(a).turn()===side?0:1)-(openBoard(b).turn()===side?0:1)||OPEN[a].lvl-OPEN[b].lvl||a.localeCompare(b))
+  // Bei ausgeschöpftem Vorrat im freien Training zuerst die am längsten ruhende Stellung.
+  ids.push((k===2&&due[0])||nu[0]||due[0]||ready.sort(oldest)[0]||pool.sort(oldest)[0])
  }
  log.mixedLast=ids
  return ids
@@ -151,7 +166,8 @@ function openAnswer(u){
  if(s.kind==='chain')s.chainFirst||=j.r
  else{
   const log=HJ.s.study||={},r=(log.mixed||={})[s.id]||={}
-  if(!r.first){r.first=j.r;r.day=hjToday();r.help=!!s.help;hjSave()}
+  if(!r.first){r.first=j.r;r.day=hjToday();r.help=!!s.help}
+  if(r.last!==hjToday()){openRecord(r,hjToday(),j.r==='good'&&!s.help&&!s.wrong);hjSave()}
  }
  s.tried=true
  if(j.r==='good'){mvUci(s.g,u);s.actual=u;s.why=j.why;s.err=j.reply?[j.reply]:null;studyFinish();return}
@@ -181,7 +197,7 @@ function openCard(s){
  $('otitle').textContent=T('open.title')
  $('olabel').textContent=s.done?(solo?T('learn.clean'):trRaw('Gelöst – mit Hilfe.')):T('open.ask')
  const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=t;b.onclick=f;const p=document.createElement('p');p.append(b);ot.append(p)}
- if(s.follow){ot.textContent=s.err.map(studyMove).join(' · ');extRow('',T('err.back'),'b');$('prepa').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false;return}
+ if(s.follow)return studyPreview(s)
  if(s.done){
   ot.textContent=T('open.good.'+s.why,{m:studyMove(s.actual)})
   if(s.err)btn(T('open.reply'),studyFollow)
