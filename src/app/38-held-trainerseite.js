@@ -58,6 +58,9 @@ function tvDevelopment(){
   <span>${esc(T('profile.activeWeek',{n:count}))}</span></div>
   <div class="tvWeek">${week}</div>
   ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}${(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()}`
+ block.insertAdjacentHTML('beforeend',studyProfile())
+ const replay=$('studyGameReplay')
+ if(replay)replay.onclick=()=>studyStart('game',HJ.s.study.game)
  {const b=$('devPlan');if(b)b.onclick=tdGoPlan}
  block.querySelectorAll('[data-tvc]').forEach(button=>button.onclick=()=>{
   const card=cards[+button.dataset.tvc]

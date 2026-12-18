@@ -1,17 +1,44 @@
 /* Denkroutine (1.63.0): eine passende Leitfrage je Stellung, Mentoren mit eigenem Schwerpunkt, Fehler zuerst erklären.
    Nur für Übungen und Partien gegen Bots. Keine Zugberatung in Live- oder Freundespartien. */
 const THINK_FADE=5,THINK_VAL={p:1,n:3,b:3,r:5,q:9,k:99}
-function thinkState(){const S=HJ.s;if(!S)return{n:0,off:false};return S.think||(S.think={n:0,off:false})}
-// Nach wiederholt selbstständigen Lösungen tritt die Frage zurück. Ein Klick holt sie wieder.
-function thinkCount(solo){if(!HJ.s)return;const t=thinkState();if(solo){t.n=(t.n||0)+1;if(t.n>=THINK_FADE)t.off=true}else t.n=0}
-function thinkOn(){const t=thinkState();t.off=false;t.n=0;hjSave()}
+// Der alte globale Zähler bleibt Lesebestand. Je Motiv höchstens fünf verschiedene Stellungen.
+function thinkKey(){
+ if(mode==='study'&&STUDY)return STUDY.goal
+ if(mode==='endg')return 'end-'+ENDG[EG.i].id
+ if(mode==='tactic')return 'tac-'+String(TC.own?.t||TC.focus||TC.p?.themes||'mixed').split(' ')[0]
+ return 'game'
+}
+function thinkState(key=thinkKey()){
+ const all=HJ.s?.guidance
+ return all?.[key]||{positions:[],off:false}
+}
+function thinkFen(fen){return fen.split(' ').slice(0,4).join(' ')}
+function thinkCount(solo,key=thinkKey(),fen){
+ if(!HJ.s||key==='game')return
+ const all=HJ.s.guidance||={}
+ if(!solo){delete all[key];return}
+ if(!fen)return
+ const t=all[key]||={positions:[],off:false},pos=thinkFen(fen)
+ if(!t.off&&!t.positions.includes(pos))t.positions.push(pos)
+ t.off=t.positions.length>=THINK_FADE
+}
+function thinkOn(){thinkCount(false);hjSave()}
 function thinkTurn(g,c){const f=g.fen().split(' ');f[1]=c;f[3]='-';const t=new Chess();return t.load(f.join(' '))?t:null}
 function thinkDefended(g,sq){const p=g.get(sq);return!!p&&STUDY_SQ.some(x=>x!==sq&&g.get(x)?.color===p.color&&studyHits(g,x,sq))}
 // Situation: Schach und Drohungen zuerst, dann ungedeckte Ziele, gedeckte Schläge, letzter Zug, Kandidaten.
+// Auch beim Auswählen eines Feldes wird neu gezeichnet. Nur die letzte Stellung zwischenspeichern.
+let thinkLast
 function thinkPick(g){
+ const key=thinkFen(g.fen())+'|'+!!g.history().length
+ if(thinkLast?.key!==key)thinkLast={key,value:thinkQuestion(g)}
+ return thinkLast.value
+}
+function thinkQuestion(g){
  const me=g.turn(),foe=me==='w'?'b':'w'
  if(g.in_check())return 2
  const opp=thinkTurn(g,foe)
+ if(g.moves().some(m=>m.endsWith('#')))return 6
+ if(opp&&opp.moves().some(m=>m.endsWith('#')))return 7
  if(opp&&opp.moves({verbose:true}).some(m=>m.captured&&m.captured!=='k'&&(!thinkDefended(g,m.to)||THINK_VAL[m.piece]<THINK_VAL[m.captured])))return 2
  const caps=g.moves({verbose:true}).filter(m=>m.captured)
  if(caps.some(m=>!thinkDefended(g,m.to)))return 3
@@ -22,7 +49,7 @@ function thinkPick(g){
 function thinkText(g,mentor){
  const k=thinkPick(g)
  // Abwehr hat Vorrang, auch vor dem Schwerpunkt des Mentors.
- if(k===2||!mentor)return T('think.q'+k)
+ if(k===2||k===6||k===7||!mentor)return T('think.q'+k)
  const all=g.moves({verbose:true}),caps=all.filter(m=>m.captured)
  if(mentor==='gustav'&&g.history().length)return T('think.gustav')
  if(mentor==='erna'&&caps.length){const t=caps[0].piece;return T(t==='r'?'think.erna.r':t==='q'?'think.erna.q':'think.erna')}

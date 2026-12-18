@@ -58,11 +58,14 @@ async function tacNext(){
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.hintStage=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
- setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
+ setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
 }
 function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
  if(TC.p?.own)return T('own.find',{c})
+ const k=thinkPick(TC.g)
+ if(thinkState().off)return ''
+ if(k===6||k===7)return T('think.q'+k)
  if(coOnL()&&!TC.mt)return T(coach().id==='fridolin'&&TC.g.in_check()?'lesson.fridolin.check':'lesson.'+coach().id)
  return (TC.g.turn()==='w'?'Weiß':'Schwarz')+' am Zug – finde den besten Zug.'
 }
@@ -131,7 +134,7 @@ function tacRecord(ok,from){
 }
 async function tacDone(ok,from){
  tacRecord(ok,from)
- try{thinkCount(ok&&!TC.help&&!TC.hinted)}catch(e){stErr(e)}
+ try{thinkCount(ok&&!TC.help&&!TC.hinted,thinkKey(),TC.startFen);if(!ok)hjSave()}catch(e){stErr(e)}
  TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p?.own?'own':'tac',{id:TC.p?.own?TC.p.own.fen+'|'+TC.p.own.pre:TC.p?.id,focus:TC.focus,themes:String(TC.p?.themes||'').split(/\s+/).filter(Boolean)})}catch(e){stErr(e)}
  if(TC.p&&TC.p.own){const x=TC.p.own,g=new Chess(x.fen);mvUci(g,x.pre);const best=de(uciSan(g,x.best)),mine=de(uciSan(g,x.mine));
   TC.msg=(ok?(TC.alt?T('own.alt'):T('own.ok')):T('own.show',{best:`<strong>${esc(best)}</strong>`}))+' '+T('own.then',{opp:esc(x.opp||'?'),mine:`<strong>${esc(mine)}</strong>`});if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}if(ok){const hs=hjTrainSay('own');if(hs)TC.msg+='<br><em>'+esc(hs)+'</em>'}TC.alt=false;draw();cofCancel();return}

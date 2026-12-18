@@ -135,7 +135,7 @@ function trainingOptions(){
 function trainingLaunch(item){
  HJ.train=null
  hjBackHide()
- trainingPending=['opening','tac','end'].includes(item.action)?tdMentor():null
+ trainingPending=['opening','tac','end','study'].includes(item.action)?tdMentor():null
  try{item.go()}finally{trainingPending=null}
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
  if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
@@ -147,6 +147,10 @@ let trainingCurrent=null,trainingPending=null
 function trainingBar(v){
  trainingCurrent=null
  trainingCoach=trainingPending
+ if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
+  const step=hjStep(HJ.train)
+  if(step?.m)trainingCoach=hjMentor(step.m)
+ }
  const bar=$('trainingBar')
  bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
  bar.replaceChildren()
@@ -184,7 +188,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
  const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
- const plan=tasks.length?`<section class="trainingTasks">
+ const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trScene" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av}></span><div><b>${esc(co.n)}</b>${tdRole(co)?`<small class="trRole">${esc(tdRole(co))}</small>`:''}<p>${esc(say)}</p></div></div></div>
