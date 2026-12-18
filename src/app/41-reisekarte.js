@@ -90,7 +90,7 @@ function distance(age){
 }
 function edge(s,age){
  const a=at(s.from),d='M'+a.x+' '+a.y+' '+s.path
- return `<g class="${s.route} ${available(s)?'clear':''}" opacity="${1-.94*distance(age)}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
+ return `<g class="${s.route} ${s.done&&!s.c.steps.some(step=>HJ.s.skip?.[step.k])?'travelled':''} ${available(s)?'clear':''}" opacity="${1-.94*distance(age)}"><path class="rim" d="${d}"/><path class="line" d="${d}"/></g>`
 }
 function marker(s,age){
  const won=visited.has(s.id),open=available(s),chosen=pick===s.id,active=here===s.id

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.65.0 – 2026-12-18
+- Die Prüfung für Irina erkennt die eingestellte Dame. Schach, eigene Mattzüge und unmittelbare Mattdrohungen haben bei Denkfragen Vorrang.
+- Die Lernprobe unterscheidet Vorführung und eigenen Versuch. Denkfragen treten je Motiv erst nach fünf verschiedenen selbstständigen Lösungen zurück. Bei Hilfebedarf kehren sie zurück.
+- Neue Vergleichsstellungen, gezielte Wiederholungen und ein Überblick im Profil zeigen, was du geübt, selbst gelöst oder in einer neuen Stellung wiedererkannt hast.
+- Prüfende Mentoren mit passenden Porträts, verständliche Schlagentscheidungen, ein kompakter abgeschlossener Tagesplan und Spuren auf zurückgelegten Wegen.
+
 ## 1.64.0 – 2026-12-18
 - Trainieren ist übersichtlicher: Der Sprung zum freien Training steht direkt unter dem Startknopf, Wiederholungen kommen zuerst, das freie Training ist nach Grundlagen, Anwendung und Vorbereitung sortiert, der Kalender steht am Ende. Lernprobe und eigene Fehler haben verschiedene Symbole.
 - Dein Mentor nennt einen echten Grund für die erste Aufgabe, etwa „Gestern hast du Italienisch geübt“. Ohne gespeicherte Daten bleibt er neutral.

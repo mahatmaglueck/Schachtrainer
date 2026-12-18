@@ -1395,6 +1395,8 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .paths .rim{stroke:var(--art-amber14a170);stroke-width:11}
 #hjAtlas .paths .line{stroke:var(--art-amber91);stroke-dasharray:6 17;stroke-width:6.5}
 #hjAtlas .paths .clear .line{stroke:var(--art-amber73b);stroke-dasharray:none;stroke-width:7}
+#hjAtlas .paths .travelled .rim{stroke-width:14}
+#hjAtlas .paths .travelled .line{stroke-dasharray:1 10;stroke-width:8}
 #hjAtlas .paths .frost .rim{stroke:var(--art-sky18a212)}
 #hjAtlas .paths .frost .line{stroke:var(--art-teal81)}
 #hjAtlas .stop{position:absolute;--size:clamp(34px,4.7cqw,52px);height:var(--size);width:var(--size);transform:translate(-50%,-50%);border-radius:100%;color:var(--art-amber93bb)}
@@ -1750,6 +1752,9 @@ main:has(#today:not(.hide)){max-width:1350px}
 #today .trSteps .done b{text-decoration:none}
 #trainingStart{background:var(--action);color:var(--action-ink);width:100%;min-height:48px;font-weight:var(--fw-b);border:0}
 #trainingStart:hover{filter:brightness(1.07)}
+summary.trDone{min-height:var(--tap);cursor:pointer}
+summary.trDone::after{content:'⌄';margin-inline-start:auto}
+details[open]>summary.trDone::after{transform:rotate(180deg)}
 .trDone{display:flex;align-items:center;gap:var(--sp-2);color:var(--ok)}
 .trGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-4)}
 .trTile,#today .tdextras .tdrow{background:var(--card);border-radius:var(--r-l);border:1px solid var(--line);min-height:92px;display:flex;align-items:center;gap:var(--sp-4);padding:var(--sp-4);text-align:left;color:var(--ink);cursor:pointer}

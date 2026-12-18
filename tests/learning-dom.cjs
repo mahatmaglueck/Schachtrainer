@@ -517,6 +517,19 @@ async function checkThinkB(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),coach:run("trainingCoach?trainingCoach.id:''")}
  const tap=sq=>run(`tap('${sq}')`),A=()=>q('#prepa').click(),B=()=>q('#prepb').click()
  const pick=fen=>run(`thinkPick(new Chess('${fen} - - 0 1'))`)
+ // 1.65: Die Drohung und die tatsächliche Gegenantwort prüfen.
+ run("HJ.s.exVar={};studyStart('irina')")
+ assert.equal(run("studyOk('d8g5')"),false,'Dame kann ersatzlos geschlagen werden')
+ assert.equal(run("studyOk('d8h4')"),false)
+ assert.equal(run("thinkPick(STUDY.g)"),7)
+ assert.equal(txt('#studyco'),run("exCo('fridolin').n"))
+ tap('d8');tap('g5')
+ assert.ok(run("!STUDY.done&&STUDY.help&&STUDY.err.join()==='d8g5,h5g5'"))
+ run("studyStart('irina')")
+ assert.equal(run("thinkPick(STUDY.g)"),7)
+ assert.ok(run("studyOk('h7h6')"))
+ run("studyStart('irina');studyAnswer('d8g5');studyAnswer('g7g6');studyNext();studyAnswer('h5f7')")
+ assert.ok(run("STUDY.retry"),'Fehler in der ersten Stellung verhindert Bestehen der Runde')
  // 06 · eine passende Leitfrage je Situation
  assert.equal(pick('k7/8/8/8/8/8/1q6/K7 w'),2,'Schach: Abwehr zuerst')
  assert.equal(pick('k7/8/8/3p4/4N3/8/8/K7 w'),2,'bedrohte Figur')
@@ -537,17 +550,21 @@ async function checkThinkB(w){
   assert.equal(seen.gustav,run("T('think.q5')"),'Gustav ohne vorherigen Zug: Situationsfrage')
   assert.equal(new Set(Object.values(seen)).size,5)
   assert.equal(run("(()=>{const g=new Chess();g.move('e4');return thinkText(g,'gustav')})()"),'Was ist jetzt anders als vor dem Zug?')
-  assert.equal(run("thinkText(new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1'),'theo')"),'Welche zwei Züge würdest du prüfen?')
+  assert.equal(run("thinkText(new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1'),'theo')"),run("T('think.q6')"))
   assert.equal(run("thinkText(new Chess('k7/8/8/8/8/8/8/K6R w - - 0 1'),'theo')"),'Welche Züge würdest du prüfen?','Zahl nur, wenn sie passt')
   run(keep.coach?`trainingCoach=COACHES.find(c=>c.id==='${keep.coach}')`:'trainingCoach=null')
  }
  // 06 · Hilfen nach selbstständigen Lösungen zurücknehmen, auf Wunsch wieder einblenden
- run("HJ.s.think={n:0,off:false};studyStart('intro');STUDY.i=2;studyLoad()")
+ run("HJ.s.guidance={};studyStart('intro');STUDY.i=2;studyLoad()")
  for(let i=0;i<5;i++){run("STUDY.i=2;studyLoad()");tap('g6');tap('g7')}
- assert.equal(run('HJ.s.think.off'),true)
- run("STUDY.i=1;studyLoad()");assert.ok(q('#otext .thinkShow'));assert.equal(q('#otext .thinkQ').textContent,run("T('think.show')"))
- q('#otext .thinkShow').click();assert.equal(run('HJ.s.think.off'),false);assert.equal(txt('#otext .thinkQ'),run("thinkText(STUDY.g,coach().id)"))
- run("HJ.s.think.n=3");run("STUDY.i=2;studyLoad()");A();tap('g6');tap('g7');assert.equal(run('HJ.s.think.n'),0,'Hilfe setzt die Folge zurück')
+ assert.equal(run("thinkState('mate').off"),false,'dieselbe Stellung genügt nicht')
+ run("for(const id of ['mateB','finish','finish2','mateC'])thinkCount(true,'mate',STUDY_BANK[id][0]+' - - 0 1')")
+ assert.equal(run("thinkState('mate').off"),true)
+ run("STUDY.i=1;studyLoad()");assert.ok(!q('#otext .thinkShow'),'andere Fähigkeit bleibt sichtbar')
+ run("STUDY.i=2;studyLoad()");assert.ok(q('#otext .thinkShow'))
+ q('#otext .thinkShow').click();assert.equal(run("thinkState('mate').off"),false)
+ run("thinkState('mate').off=true;studyLoad()");A();tap('g6');tap('g7')
+ assert.equal(run("thinkState('mate').off"),false,'Hilfe reaktiviert die Frage')
  // Endspiel zeigt die Frage, solange kein Hinweis aktiv ist
  run("setView('endspiel')");assert.equal(run("EG.state"),'try');assert.ok(q('#otext .thinkQ'),txt('#otext'))
  // Trainer im Botspiel: erst die Denkfrage, sie verbraucht keinen Tipp
@@ -758,6 +775,41 @@ async function checkStudyA(w){
  assert.equal(run('STUDY.id'),'takeB');tap('h8');tap('h7')
  assert.equal(txt('#otext'),'Entscheide, ob dein Turm den Läufer sicher schlagen kann.')
 
+ })
+ sec("Tipp und Vorführung allein zählen nicht",()=>{
+ fresh([studyTask,tac,end])
+ run("studyStart('intro')");B();B();A();B();A();B()
+ assert.equal(label(),run("T('learn.shown')"));assert.equal(goal(),0);assert.equal(plan(),'0/3')
+ assert.ok(run("!HJ.s.study.intro"))
+ B();tap('g6');tap('g7')
+ assert.equal(label(),HELP);assert.equal(goal(),1);assert.equal(plan(),'1/3')
+ assert.ok(run("!HJ.s.study.clean.mate"))
+ })
+ sec("Erstkontakt und Transfer am Folgetag",()=>{
+ fresh([studyTask,tac,end])
+ run("HJ.s.study={intro:'2025-01-01',clean:{take:'2025-01-01'},extra:{takeB:'2025-01-01'}}")
+ assert.equal(run("studyFresh('takeB')"),'takeD')
+ run("studyStart('review',null,'takeB');studyAnswer('h8h3')")
+ assert.ok(!run('HJ.s.study.transfer?.take'),'bekannte Zusatzstellung zählt nicht')
+ run("studyStart('review',null,'takeD');studyAnswer('e8e3')")
+ assert.equal(run('HJ.s.study.transfer.take'),run('hjToday()'))
+ assert.ok(run("studyProfile().includes(T('skill.transfer'))"))
+ assert.equal(run("studySeen(HJ.s.study,studyPosition('takeD'))"),true)
+ run("studyStart('review',null,'holdD');studyStart('review',null,'holdD')")
+ assert.ok(run("!STUDY.firstView"),'Abbruch macht eine Stellung nicht neu')
+ assert.equal(run("thinkFen(START_FEN.replace('0 1','20 80'))"),run('thinkFen(START_FEN)'))
+ assert.notEqual(run("thinkFen(START_FEN.replace('KQkq','-'))"),run('thinkFen(START_FEN)'))
+ run("studyStart('review',null,'mateC');studyAnswer('b6b7');studyStart('review',null,'mateD');studyAnswer('g3g2')")
+ assert.ok(!run('HJ.s.study.transfer?.mate'),'am selben Tag kein Transfer')
+ run("studyStart('review',null,'holdC');studyAnswer('d1d6');studyAnswer('pass')")
+ assert.equal(run("HJ.s.study.review.hold.id"),'holdC')
+ run("setView('training');document.querySelector('.trRepeat .tdrow').click()")
+ assert.equal(run("STUDY.id"),'holdC')
+ A();B();assert.equal(run('view'),'training')
+ assert.ok(!run('HJ.s.study.review.hold'))
+ for(const id of ['mateC','mateD','mateE']){
+  assert.ok(run("(()=>{const [f,m]=STUDY_BANK['"+id+"'],g=new Chess(f+' - - 0 1');return !g.in_check()&&mvUci(g,m)&&g.in_checkmate()})()"),id)
+ }
  })
  sec("02 · Tipp und Lösung getrennt",()=>{
  // 02 · Tipp und Lösung getrennt

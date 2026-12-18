@@ -53,13 +53,22 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Die Grundrunde hat eine feste Länge. Fehler führen höchstens zu einer Vergleichsstellung je Motiv in der anderen Farbe. Sie wird nach der Runde als freiwillige Zusatzaufgabe angeboten („Zusatzaufgabe üben“ oder „Zurück zum Training“) und ändert weder Länge noch Bewertung der Grundrunde. Trainerprüfungen haben keine Zusatzaufgaben.
 - Eine vollständig bearbeitete Runde zählt einmal pro lokalem Kalendertag: ein Trainingstag, ein Schritt zum Tagesziel und genau der passende Planpunkt. Erneutes Öffnen, Doppelklick, Abbruch und Zusatzaufgaben vergeben nichts zusätzlich.
 
+### Lernnachweise und Wiederholung ab 1.65.0
+
+- Eine eigene bewertbare Entscheidung ist für jede Grundaufgabe erforderlich. Tipp und Vorführung allein setzen keinen Haken. Nach der Vorführung zählt der erneute Versuch als unterstützt. Freiwillige Wiederholungen und Zusatzaufgaben ändern die Tagesgutschrift nicht.
+- Beim ersten Anzeigen einer Lernstellung die Figuren, Zugrecht, Rochade und en passant speichern. Zugnummern und Halbzugzähler sind unerheblich. Bei alten Spielständen bekannte Lösungen, Zusatzaufgaben und abgeschlossene Grundrunden berücksichtigen.
+- Das Profil zeigt je Motiv die bisher höchste belegte Stufe. „In neuer Stellung bestätigt“ erfordert eine eigenständige Lösung an einem früheren lokalen Tag und eine beim ersten Kontakt selbstständig gelöste andere Stellung. Bekannte Stellungen bleiben zum Üben verfügbar. Ältere Erfolge bleiben erhalten und liefern keine rückwirkende Bestätigung nach den neuen Regeln.
+- Ein nachweisbares Damenmatt aus dem Botspiel ist als konkreter Anwendungsfall erneut spielbar. Keine allgemeine Beherrschung ableiten. Die Anzeige unter „Deine Entwicklung“ öffnet dieselbe Wiederholung wie der Trainingsbereich.
+- Bei einer Prüfung stehen Name, Bild und Denkfrage des Prüfers zusammen. Porträts bleiben beim Ausdruckswechsel gleich groß. Am Brett nennen Schlagentscheidungen die Zielfigur. Abgeschlossene Tagespläne lassen sich aufklappen. Zurückgelegte Wege bekommen eine Perlenlinie.
+- Praxistest und Auswertung stehen in [Lernprobe über vier Wochen](praxistest-165.md).
+
 ### Denkroutine und Fehlererklärung
 
-- Pro Stellung höchstens eine Leitfrage aus fünf: Was hat der letzte Zug verändert? Was droht dir? Welche Figuren sind ungedeckt? Welche Schachgebote, Schlagzüge und Drohungen kommen infrage? Was kann dein Gegner danach tun? Ohne vorherigen Zug entfällt die erste. Im Schach und bei bedrohten Figuren hat die Abwehr Vorrang, auch vor dem Schwerpunkt des Mentors.
+- Pro Stellung höchstens eine Leitfrage aus fünf: Was hat der letzte Zug verändert? Was droht dir? Welche Figuren sind ungedeckt? Welche Schachgebote, Schlagzüge und Drohungen kommen infrage? Was kann dein Gegner danach tun? Ohne vorherigen Zug entfällt die erste. Prüfreihenfolge vor dem Schwerpunkt des Mentors ist Schach, eigener Mattzug, gegnerisches Matt im nächsten Zug, Materialgefahr, weitere Kandidaten.
 - Mentoren setzen eigene Schwerpunkte (Story-Bibel, Tabelle 3): Gustav Veränderungen, Erna Sicherheit, Theo Kandidaten, Fridolin Gegenantwort (Sie-Form), Irina Bewertung. Eine Zahl nur nennen, wenn sie zur Stellung passt. Die Lösung hängt nie vom Mentor ab. Persönlicher Trainer und Kapitelmentor bleiben getrennt.
-- Nach fünf selbstständigen Lösungen in Folge tritt die Frage zurück und erscheint als Knopf „Denkfrage zeigen“. Hilfe setzt die Folge zurück. Gegen Bots zeigt „Tipp“ zuerst die Denkfrage, ohne einen Tipp zu verbrauchen. Keine Zugberatung in Live- und Freundespartien.
+- Ab fünf unterschiedlichen, selbstständig gelösten Stellungen desselben Motivs in Folge tritt die Frage zurück. „Denkfrage zeigen“, Hilfe oder eine unterstützte Lösung aktivieren sie für dieses Motiv wieder. Die persönliche Trainerwahl bleibt erhalten. Gegen Bots zeigt „Tipp“ zuerst die Denkfrage, ohne einen Tipp zu verbrauchen. Keine Zugberatung in Live- und Freundespartien.
 - Ein Fehler wird zuerst mit seiner übersehenen Wirkung benannt („Der Bauer auf b7 deckt a6. Was passiert nach deinem Schlag?“), danach ist ein neuer Versuch möglich. „Folge zeigen“ spielt nur legale Züge aus der Schachbibliothek auf dem Hauptbrett vor, „Zur Ausgangsstellung“ kehrt zurück. Ohne belegte Wirkung bleibt die Rückmeldung neutral. Keine Wertung, kein erfundener Gegenzug.
-- Ist das Ziel Matt, zählt jedes Matt. Prüfungen akzeptieren alle Züge, die das Ziel erfüllen (sichere Felder, jede Abwehr der Mattdrohung). Eine Abweichung im Repertoire nennt die verlassene Variante beim Namen.
+- Ist das Ziel Matt, zählt jedes Matt. Prüfungen akzeptieren alle Züge, die das Ziel erfüllen (sichere Felder, geprüfte Abwehr ohne vermeidbaren Damenverlust). Eine Abweichung im Repertoire nennt die verlassene Variante beim Namen.
 - Trainerprüfungen haben mindestens zwei Varianten mit stabiler ID (`erna-1`, `erna-2` …). Jeder neue Versuch nimmt die nächste Variante. Bei Irina wird die zweite Aufgabe ausdrücklich als „Vergleichsstellung“ angekündigt und erklärt.
 
 ### Persönliche Ansprache
