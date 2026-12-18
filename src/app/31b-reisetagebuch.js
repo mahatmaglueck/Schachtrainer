@@ -73,14 +73,27 @@ function hjStepSolo(s){
 }
 function hjChapterSkills(c){
  if(!hjChDone(c))return''
- const solo=[],help=[];let legacy=0
+ const solo=[],help=[];let legacy=false
+ function add(result,text){
+  if(result==null)legacy=true
+  else (result?solo:help).push(text)
+ }
  for(const s of c.steps){
   if(HJ.s.skip?.[s.k]||!HJ.s.done[s.k])continue
   const name=hjStepSkill(s);if(!name)continue
-  const r=hjStepSolo(s)
-  if(r===true)solo.push(name);else if(r===false)help.push(name);else legacy++
+  const t=s.task
+  if(t.th?.length){
+   // Ein Tipp zur Verteidigung ändert den Nachweis für eine andere Aufgabe nicht.
+   for(const theme of new Set(t.th)){
+    const hits=(HJ.s.proofs?.[s.k]||[]).filter(h=>h.theme===theme)
+    const result=hits.length&&hits.every(h=>typeof h.help==='boolean')?!hits.some(h=>h.help):null
+    add(result,['defensiveMove','hangingPiece','fork','pin'].includes(theme)?T('recap.'+theme):T('recap.task',{name:tvTheme(theme)}))
+   }
+  }else if(t.type==='duel'){
+   add(hjStepSolo(s),T('recap.win',{name:CHARS.find(x=>x.id===t.bot).n}))
+  }else add(hjStepSolo(s),T(t.m==='line'?'recap.line':'recap.task',{name}))
  }
- const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> ${esc(l.join(', '))}</small>`:''
+ const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> ${esc(l.join(' '))}</small>`:''
  const out=line('solo',solo)+line('practised',help)+(legacy?`<small data-skill="legacy">${esc(T('journey.legacy'))}</small>`:'')
  return out?`<span class="jrSkills">${out}</span>`:''
 }

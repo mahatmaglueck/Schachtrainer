@@ -158,18 +158,37 @@ function tdReason(item){
 }
 function hjDayOf(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 // Die Momentaufnahme des Tagesplans ist maßgeblich, auch nach einem Sprachwechsel.
-function tdFocus(item){
- if(!item)return ''
- const why=tdReason(item);if(why)return why
+// Die Ausgabe kennt die Aufgabe, wenn der Satz selbst die konkrete Übung benennt.
+function tdFocusInfo(item){
+ if(!item)return {text:'',named:false}
+ const why=tdReason(item)
+ if(why)return {text:why,named:item.action==='opening'&&!!item.lesson?.name}
  if(item.action==='opening'&&item.lesson){
   const o=item.lesson
   if(o.count>1&&['see','guide','recall'].includes(o.stage))
-   return T('focus.'+o.stage,{line:trRaw(o.name),n:o.count,side:trRaw(o.side==='b'?'Schwarz':'Weiß')})
+   return {text:T('focus.'+o.stage,{line:trRaw(o.name),n:o.count,side:trRaw(o.side==='b'?'Schwarz':'Weiß')}),named:!!o.name}
  }
  if(item.action==='tac'&&item.solved>0&&item.solved<item.target)
-  return T('focus.tactic',{theme:tvTheme(item.theme),done:item.solved,total:item.target})
- if(item.action==='end'&&item.s)return item.t+' · '+item.s
- return item.f||''
+  return {text:T('focus.tactic',{theme:tvTheme(item.theme),done:item.solved,total:item.target}),named:!!item.theme}
+ if(item.action==='end'&&item.s)return {text:item.t+' · '+item.s,named:true}
+ return {text:item.f||'',named:item.action==='tac'&&!!item.theme&&!!item.f}
+}
+function tdFocus(item){return tdFocusInfo(item).text}
+// Das Ziel stammt aus dem offenen Planpunkt. Eine Trainerfrage ist ergänzend.
+function tdGoal(item){
+ if(!item||item.done)return ''
+ if(item.action==='opening'){
+  const stage=item.lesson?.stage
+  return T('aim.'+(['see','guide','recall'].includes(stage)?stage:'guide'))
+ }
+ if(item.action==='tac'&&item.theme)return T('aim.tac',{theme:tvTheme(item.theme)})
+ if(item.action==='end'){
+  const e=ENDG.find(x=>x.id===item.eg)
+  if(e)return T('aim.'+e.goal)
+ }
+ if(item.action==='study')return T('aim.study')
+ if(item.action==='game'||item.action==='resume')return T('aim.game')
+ return item.s||item.t||''
 }
 // Der Plan ergänzt das Lernziel um eine Frage zur nächsten offenen Übung.
 function tdCue(id,item){
@@ -205,14 +224,14 @@ function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
  JourneyAtlas.unmount();
  const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
- const focus=tdFocus(first)
- const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus].filter(Boolean).join(' ')
+ const focus=tdFocusInfo(first)
+ const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus.text].filter(Boolean).join(' ')
  const mins=tdMinsLeft(open);
  let date='';try{date=new Date().toLocaleDateString(LANG=='zh'?'zh-CN':LANG,{weekday:'long',day:'numeric',month:'long'})}catch(e){}
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  if(view==='training'){
-  trainingRender(el,{tasks,extras,co,first,mins,say:tdCue(co.id,first)||say,date,scene,av})
+  trainingRender(el,{tasks,extras,co,first,mins,say:tdCue(co.id,first),date,scene,av})
   return
  }
  const a=hjActive(),chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;
@@ -225,7 +244,7 @@ function tdRender(){
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
  <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
- ${first?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}
+ ${first&&!focus.named?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">

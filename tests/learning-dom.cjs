@@ -82,6 +82,7 @@ function checkHome(w,lang){
  assert.equal(q('#trainingNext b').textContent,w.eval('tdPlan().tasks.find(t=>!t.done).t'))
  assert.equal(w.document.querySelectorAll('.tdrow[aria-current=step]').length,1)
  assert.equal(q('.tdextras [aria-current=step]'),null)
+ assert.equal(q('.trAim').textContent,w.eval("tdGoal(tdPlan().tasks.find(t=>!t.done))"),lang)
  assert.equal(q('.trMentor p').textContent,w.eval("tdCue(tdMentor().id,tdPlan().tasks.find(t=>!t.done))"))
  assert.equal(!!q('.trArrival'),w.eval("fxLevel()==='voll'"))
  assert.ok(q('#trainingStart + .trJump + .tdlist')||q('.trDone + .trJump + .tdlist'))
@@ -458,6 +459,7 @@ async function checkOrientC(w){
    run(`ls.set('ot-lm',JSON.stringify({[${JSON.stringify(first.lesson.name)}]:{learning:{'${first.lesson.side}:${first.lesson.count}':{last:${lateYday}}}}}))`)
    const why=run(`T('reason.open.yday',{line:trRaw(${JSON.stringify(first.lesson.name)})})`)
    run("goTab('train');goTab('heute')");assert.ok(q('.tdsay p').textContent.includes(why),q('.tdsay p').textContent)
+   assert.equal(q('#tdnext'),null,'Mentor nennt die Eröffnung bereits')
    q('#tdgo').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
   }}
  run(`ls.set('ot-lm',${JSON.stringify(keep.lm)});ls.set('ot-endg',${JSON.stringify(keep.endg)});ls.set('ot-today',${JSON.stringify(today0)})`)
@@ -989,6 +991,10 @@ async function checkProfile170(w){
  // Abschnitte stehen im Dokument nach Profilkopf und „Meine Partien“
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
  assert.ok(pos(q('#tvgames'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
+ assert.equal(q('#tvPart-skills').textContent,run("T('prof.emptyTitle')"))
+ run("HJ.s.study={practised:{hold:'2026-03-06'}};tvRender()")
+ assert.equal(q('#tvPart-skills').textContent,run("T('prof.practisedTitle')"))
+ assert.ok(!q('[data-part=skills]').textContent.includes(run("T('prof.part.skills')")))
  // Kleine Stichprobe
  show('[__G(1,1,{mate:1})]');assert.equal(q('.tvNeedWhy').textContent,run("T('dev.missing',{n:2})"))
  // Ausreichende Daten ohne Muster: Aussage mit Zeitraum
@@ -999,6 +1005,8 @@ async function checkProfile170(w){
  assert.match(q('[data-part=need] .tvFrom').textContent,/In 2 von 3 /);assert.ok(q('[data-part=need] .tvFrom small').textContent.length>3)
  // Belegte Fähigkeit: Nachweis, Stichprobe, Zeitraum
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-05'},practised:{hold:'2026-03-06'}};tvRender()")
+ assert.deepEqual(all('[data-part=skills] h3').map(e=>e.textContent),[run("T('prof.part.skills')"),run("T('prof.practisedTitle')")])
+ assert.equal(q('[data-part=skills] .tvSkillList li').dataset.goal,'take')
  const li=all('.tvSkillList li')
  assert.deepEqual(li.map(e=>e.dataset.goal),['take','hold'])
  assert.ok(li[0].textContent.includes(run("T('prof.proof',{n:2,a:chainDay('2026-03-02'),b:chainDay('2026-03-05')})")))
@@ -1042,6 +1050,13 @@ function checkChapters170(w){
  // Nachweis mit Hilfe-Kennzeichen; ohne Angabe bleibt das alte Format
  assert.equal(run("JSON.stringify(ST_LEARNING.missionHits({eg:'kpk',n:1},[],{id:'kpk',help:true}))"),'[{"id":"kpk","theme":null,"help":true}]')
  assert.equal(run("JSON.stringify(ST_LEARNING.missionHits({eg:'kpk',n:1},[],{id:'kpk'}))"),'[{"id":"kpk","theme":null}]')
+ run("HJ.s.done.bru1=HJ.s.done.bru2=1;delete HJ.s.skip.bru1;delete HJ.s.skip.bru2;HJ.s.proofs.bru1=[{theme:'defensiveMove',help:false},{theme:'hangingPiece',help:true}];HJ.s.stepHelp.bru2=true")
+ const bridge=w.document.createElement('div')
+ bridge.innerHTML=run("hjChapterSkills(HCH.find(c=>c.id==='bruecke'))")
+ assert.equal(sk(bridge,'solo').includes(run("T('recap.defensiveMove')")),true)
+ assert.ok(!sk(bridge,'solo').includes(run("T('recap.hangingPiece')")))
+ assert.ok(sk(bridge,'practised').includes(run("T('recap.hangingPiece')")))
+ assert.ok(sk(bridge,'practised').includes('Ben'))
  // Keine Medaillenleiste und keine zweite Nebenabenteuerliste in der Kapitelansicht
  run("HJ.diary=false;ls.set('ot-journey-view','classic');goTab('held')")
  assert.equal(w.document.querySelectorAll('.nbList').length,1)
@@ -1054,14 +1069,17 @@ function checkTodayTrain170(w){
  try{
  const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
  const tac=(solved,done)=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:'',done}),end=done=>({id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:'',done})
- const look=()=>{run("goTab('spielen');goTab('heute')");const h={next:(q('#tdnext b')||{}).textContent||'',dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
+ const look=()=>{run("goTab('spielen');goTab('heute')");const h={named:run('tdFocusInfo(tdPlan().tasks.find(x=>!x.done)).named'),say:q('.tdsay p').textContent,next:(q('#tdnext b')||{}).textContent||'',dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
   run("goTab('train')");const t={next:(q('#trainingFirst b')||{}).textContent||'',dur:(q('#trainingFirst .trFirstMin')||{}).textContent||'',row:(q('#trainingNext .tdmin')||{}).textContent||'',total:(q('.tdph span')||{}).textContent||'',
    greet:!!q('#today .tdhi'),scene:!!q('#today .trScene'),goal:(q('.trMentor b')||{}).textContent,cur:(q('#trainingNext .tdtx b')||{}).textContent||''};return{h,t}}
  for(let [tasks,next,m] of [[[tac(0),end()],'Taktik',10],[[tac(5,true),end()],'Endspiel',5]]){
   setPlan(tasks);const {h,t}=look(),want=run(`T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(x=>!x.done))})`)
   assert.ok(m>0)
   next=run("tdPlan().tasks.find(x=>!x.done).t");assert.equal(run("tdPlan().tasks.find(x=>!x.done).id"),tasks.find(x=>!x.done).id)
-  assert.equal(h.next,next);assert.equal(t.next,next,'gleiche nächste Aufgabe');assert.ok(t.cur.includes(next),t.cur)
+  if(h.named){assert.equal(h.next,'');assert.ok(h.say.includes(run('tdFocus(tdPlan().tasks.find(x=>!x.done))')))}
+  else assert.equal(h.next,next)
+  assert.equal(q('.trAim').textContent,run('tdGoal(tdPlan().tasks.find(x=>!x.done))'))
+  assert.equal(t.next,next,'gleiche nächste Aufgabe');assert.ok(t.cur.includes(next),t.cur)
   // 1.71.0 (23): Gesamtrestzeit auf Heute und im Plankopf, Einzelzeit bei erster Aktion und Aufgabenzeile
   assert.equal(h.dur,want);assert.ok(t.total.endsWith(want),'gleiche Gesamtrestzeit: '+t.total)
   assert.equal(t.dur,run('tdTaskMin(tdPlan().tasks.find(x=>!x.done))'));assert.equal(t.dur,t.row,'erste Aktion = Aufgabenzeile');assert.notEqual(t.dur,want)
@@ -1069,6 +1087,13 @@ function checkTodayTrain170(w){
   assert.equal(t.goal,run("T('train.goal')"))
   assert.ok(q('#trJumpFree'),'Sprunglink bleibt');assert.ok(q('#trainingStart'))
  }
+ for(const stage of ['see','guide','recall'])assert.equal(run("tdGoal({action:'opening',lesson:{stage:'"+stage+"'}})"),run("T('aim."+stage+"')"))
+ assert.equal(run("tdGoal({action:'end',eg:'kpk'})"),run("T('aim.promote')"))
+ assert.equal(run("tdGoal({action:'study',set:'due'})"),run("T('aim.study')"))
+ setPlan([{id:'study',action:'study',set:'due',min:3}])
+ const fallback=look()
+ assert.equal(fallback.h.next,fallback.t.next);assert.ok(fallback.h.next)
+ assert.equal(q('.trAim').textContent,run("T('aim.study')"))
  // Planabschluss: keine nächste Aufgabe, keine Restzeit
  setPlan([tac(5,true),end(true)]);const {h,t}=look()
  assert.equal(h.next,'');assert.equal(t.next,'');assert.equal(h.dur,'');assert.equal(q('#trainingFirst'),null)

@@ -55,14 +55,15 @@ function tvDevelopment(){
    <small>${card.dataset.meta?`<b>${esc(card.dataset.meta)}</b> `:''}${esc(card.dataset.range||dates.join(' – '))}</small></button>`
  }).join('')
  // 1.70.0: Reihenfolge belegte Fähigkeiten, Übungsbedarf, nächste Übung, Verlauf. Nur Lesen, kein Tagesplan.
- const part=(k,body)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T('prof.part.'+k))}</h3>${body}</section>`
- const skills=studyProfile()||`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p>`
+ const part=(k,body,title='prof.part.'+k)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
+ const groups=studyProfile(true)
+ const skills=groups.solo+(groups.solo&&groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>`:'')+groups.practice||`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p>`
  const obs=(()=>{try{return devObs()}catch(e){stErr(e);return{state:'loading'}}})()
  const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
   (obs.state==='few'?`<p class="tvPartNote tvNeedWhy">${esc(T('dev.missing',{n:3-obs.n}))}</p>`:obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>`:'')
  const next=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
-  ${part('skills',skills)}${part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`)}${part('next',next)}
+  ${part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle')}${part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`)}${part('next',next)}
   ${part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
   ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}`
  {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
