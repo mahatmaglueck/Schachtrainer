@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.66.0 – 2026-12-18
+- Bei „Schlagen oder warten?“ übst du jedes Motiv in acht Stellungen. Im Endspiel zählt die letzte eigene Entscheidung einer erfolgreichen Runde.
+- Nach einer Vorführung löst du die Aufgabe selbst, auch wenn du vorher schon einen Zug versucht hast. Das zählt als Übung mit Hilfe.
+- Nach einem Fehler oder Tipp wird aus der Trainerprüfung sichtbar eine Übungsrunde. Die Prüfung kannst du danach neu starten.
+- Ein einzelner Fehler löscht deinen Fortschritt bei Denkfragen nicht mehr. Nach zwei Fehlern in drei Aufgaben oder auf Wunsch kehrt die Frage zurück.
+
 ## 1.65.0 – 2026-12-18
 - Die Prüfung für Irina erkennt die eingestellte Dame. Schach, eigene Mattzüge und unmittelbare Mattdrohungen haben bei Denkfragen Vorrang.
 - Die Lernprobe unterscheidet Vorführung und eigenen Versuch. Denkfragen treten je Motiv erst nach fünf verschiedenen selbstständigen Lösungen zurück. Bei Hilfebedarf kehren sie zurück.
