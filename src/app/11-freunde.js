@@ -2,6 +2,7 @@
 const MT={id:null,d:null,g:new Chess(),list:null,pick:null,col:'r',busy:false,timer:null,res:[],q:'',sure:false,msg:''};
 function mtOK(){return !!window.__SERVER&&typeof api=='function'}
 function mtStatus(d){if(d.status=='open')return d.canJoin?T('mt.open.join'):T('mt.open.waiting');if(d.status=='active')return d.myTurn?T('mt.yourturn'):T('mt.theirturn',{n:d.oppName});
+ if(d.reason=='expired')return T('mt.open.expired');
  if(d.reason=='withdrawn')return T('mt.open.withdrawn');
  const win=(d.result=='1-0'&&d.my=='w')||(d.result=='0-1'&&d.my=='b');return (d.result=='1/2-1/2'?T('mt.draw'):win?T('mt.won'):T('mt.lost'))+' · '+T('mt.reason.'+(d.reason||'draw'))}
 async function mtList(){const el=$('so-friends');

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.77.1 – 2026-12-18
+- Private Talk-Chats öffnen erst auf Wunsch. Entwürfe und Antworten bleiben beim richtigen Gegner. Die Suche verwirft veraltete Treffer. Offene Herausforderungen laufen nach sieben Tagen ab.
+
 ## 1.77.0 – 2026-12-18
 - Nextcloud Talk: Im Chat „/“ tippen und „Schachpartie“ wählen. Du legst eine offene Herausforderung an oder wählst einen Gegner aus der Namensliste, dazu deine Farbe. Im Chat erscheint die Partie als Brett-Karte.
 - Offene Herausforderung: Wer den Link öffnet, sieht „Herausforderung annehmen“. Die erste Person, die annimmt, spielt mit. Du kannst eine offene Herausforderung zurückziehen.

@@ -32,28 +32,29 @@
 		kids.flat().forEach(c => c && e.appendChild(c))
 		return e
 	}
-	// Die Auswahl: offene Herausforderung (Standard) oder Gegner aus der Namensliste, dazu die Farbe.
+	// Die Auswahl: offene Herausforderung oder Gegner aus der Namensliste, dazu die Farbe.
 	function render(el) {
-		const S = { mode: 'open', pick: null, color: 'r', busy: false, res: [] }
+		const S = { mode: 'pick', pick: null, color: 'r', busy: false, res: [] }
 		// Bewusst kein <form>: ein natives „submit“ würde bis zu Nextcloud durchlaufen und dort einen leeren Link einfügen.
 		const box = h('div', { class: 'stpick', role: 'group', 'aria-label': t('pick.title') })
 		const msg = h('p', { class: 'stpick-msg', role: 'status', 'aria-live': 'polite' })
 		const list = h('div', { class: 'stpick-res', role: 'listbox', 'aria-label': t('pick.people') })
 		const q = h('input', { type: 'search', class: 'stpick-q', placeholder: t('pick.search'), 'aria-label': t('pick.search'), autocomplete: 'off' })
-		const who = h('div', { class: 'stpick-who', hidden: true }, q, list)
+		const who = h('div', { class: 'stpick-who', hidden: false }, q, list)
 		const go = h('button', { type: 'button', class: 'stpick-go', text: t('pick.create'), onclick: () => create() })
 		const modeRadio = (v, label, hint) => h('label', { class: 'stpick-opt' },
-			h('input', { type: 'radio', name: 'stpick-mode', value: v, checked: v === 'open', onchange: () => { S.mode = v; who.hidden = v !== 'pick'; sync(); if (v === 'pick') q.focus() } }),
+			h('input', { type: 'radio', name: 'stpick-mode', value: v, checked: v === 'pick', onchange: () => { S.mode = v; who.hidden = v !== 'pick'; sync(); if (v === 'pick') q.focus() } }),
 			h('span', {}, h('b', { text: label }), h('small', { text: hint })))
 		const colorSel = h('select', { class: 'stpick-col', 'aria-label': t('pick.color'), onchange: e => { S.color = e.target.value } },
 			...[['r', t('pick.random')], ['w', t('pick.white')], ['b', t('pick.black')]].map(([v, l]) => h('option', { value: v, text: l })))
 		box.append(
 			h('h3', { text: t('pick.title') }),
-			h('fieldset', { class: 'stpick-set' }, h('legend', { text: t('pick.who') }), modeRadio('open', t('pick.open'), t('pick.openHint')), modeRadio('pick', t('pick.choose'), t('pick.chooseHint')), who),
+			h('fieldset', { class: 'stpick-set' }, h('legend', { text: t('pick.who') }), modeRadio('open', t('pick.open'), t('pick.week')), modeRadio('pick', t('pick.choose'), t('pick.chooseHint')), who),
 			h('label', { class: 'stpick-row' }, h('span', { text: t('pick.color') }), colorSel),
 			msg,
 			h('div', { class: 'stpick-btns' }, h('button', { type: 'button', class: 'stpick-cancel', text: t('pick.cancel'), onclick: () => box.dispatchEvent(new CustomEvent('cancel')) }), go))
-		function sync() { go.disabled = S.busy || (S.mode === 'pick' && !S.pick) }
+		function sync() { go.textContent = S.mode === 'open' ? t('pick.open') : t('pick.create') + (S.pick ? ' · ' + S.pick.name : '')
+   go.disabled = S.busy || (S.mode === 'pick' && !S.pick) }
 		function show() {
 			list.replaceChildren(...S.res.map(u => h('button', { type: 'button', role: 'option', class: 'stpick-u' + (S.pick && S.pick.id === u.id ? ' on' : ''), 'aria-selected': String(!!(S.pick && S.pick.id === u.id)), text: u.name, onclick: () => { S.pick = u; show(); sync() } })))
 			if (!S.res.length && q.value.trim().length >= 2) list.append(h('small', { text: t('pick.nobody') }))
@@ -61,10 +62,12 @@
 		let tm = null, seq = 0
 		q.addEventListener('input', () => {
 			clearTimeout(tm)
+   const n = ++seq
+   S.pick = null; S.res = []; list.replaceChildren(); msg.textContent = ''; sync()
 			tm = setTimeout(async () => {
-				const v = q.value.trim(), n = ++seq
+				const v = q.value.trim()
 				if (v.length < 2) { S.res = []; show(); return }
-				try { const r = await call('/api/players?q=' + encodeURIComponent(v)); if (n === seq) { S.res = Array.isArray(r) ? r : []; show() } } catch (e) { if (n === seq) { S.res = []; show() } }
+				try { const r = await call('/api/players?q=' + encodeURIComponent(v)); if (n === seq) { S.res = Array.isArray(r) ? r : []; show() } } catch (e) { if (n === seq) { S.res = []; list.replaceChildren(); msg.textContent = t('pick.searchError') } }
 			}, 250)
 		})
 		async function create() {
@@ -81,7 +84,7 @@
 		}
 		sync()
 		el.replaceChildren(box)
-		setTimeout(() => { const r = box.querySelector('input[type=radio]'); if (r) r.focus() }, 0)
+		setTimeout(() => { const r = box.querySelector('input[type=radio]:checked'); if (r) r.focus() }, 0)
 		return { element: box, object: null }
 	}
 	const reg = window._vue_richtext_custom_picker_elements = window._vue_richtext_custom_picker_elements || {}

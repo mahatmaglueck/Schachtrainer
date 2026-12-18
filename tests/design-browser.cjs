@@ -34,7 +34,7 @@ async function capture(browser,width,height,theme){
      if(u.includes('lookIntoFuture=0'))return ok([{id:1,actorType:'users',actorId:'anna',actorDisplayName:'Anna Bergmann',message:'Viel Glück! Ich spiele heute mal Italienisch.'},{id:2,actorType:'users',actorId:'rene',actorDisplayName:'René',message:'Danke, bin gespannt 🙂'},{id:3,actorType:'users',actorId:'anna',actorDisplayName:'Anna Bergmann',message:'Sag Bescheid, wenn du über den nächsten Zug nachdenken willst – ich habe Zeit.'}])
      if(u.includes('lookIntoFuture=1'))return new Promise(()=>{})
      return f0(u,o)}
-    setView('spiel');mtOpen(41,d);await new Promise(r=>setTimeout(r,50));document.getElementById('mtchat').scrollIntoView({block:'center'})})
+    setView('spiel');mtOpen(41,d);if(!TCH.open)document.getElementById('mtchatt').click();await new Promise(r=>setTimeout(r,50));document.getElementById('mtchat').scrollIntoView({block:'center'})})
    else if(tab==='herausforderung')await page.evaluate(async()=>{
     // 1.77.0: offene Herausforderung aus Sicht einer anderen Person
     setMode('learn');const d={id:42,status:'open',creator:'Anna Bergmann',seat:'b',uci:[],link:'https://cloud.example/apps/schachtrainer/match/42',canJoin:true}
