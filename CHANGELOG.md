@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.73.0 – 2026-12-18
+- Dein Tagesplan zeigt, was du in der ersten offenen Aufgabe übst. Auf Heute nennt dein Mentor die nächste Aufgabe nur einmal.
+- Im Profil siehst du getrennt, was du selbst gelöst und was du mit Hilfe geübt hast.
+- Nach einem Kapitel erzählt dir die Reise in kurzen Sätzen, was dir gelungen ist. Auch innerhalb einer Aufgabe bleibt die Hilfe je Motiv nachvollziehbar.
+
 ## 1.72.0 – 2026-12-18
 - „Gemischte Aufgaben“ bieten jetzt 70 eigenständige Stellungen – zehn je Motiv, je fünf mit Weiß und Schwarz, in drei Schwierigkeitsstufen. Bisherige Aufgaben und Ergebnisse bleiben erhalten.
 - Neue Stellungen kommen zuerst. Fehlentscheidungen oder Aufgaben mit Hilfe kehren nach frühestens zwei Tagen bewusst wieder, bis du sie ohne Hilfe löst. Dieselbe Aufgabe kommt nicht zweimal hintereinander.

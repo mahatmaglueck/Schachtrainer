@@ -167,9 +167,16 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 - Abgeschlossene Kapitel nennen in der vorhandenen Kapitelkachel knapp „Selbst gelöst“ und „Geübt mit Hilfe“ (`hjChapterSkills`), getrennt nach Einzelnachweis: Nachweise mit `help` (`HJ.s.proofs`), sonst `HJ.s.stepHelp` (Partie ohne Trainerhilfe, Eröffnungslinie ohne Fehler). Ältere Spielstände ohne Einzelnachweis werden als solche benannt, freigeschaltete oder übersprungene Schritte belegen nichts. Keine Medaillenleiste, keine zweite Liste der Nebenabenteuer.
 
+### Lernziele und Nachweise ab 1.73.0
+
+- Heute entscheidet `tdFocusInfo` anhand der Aufgabendaten, ob der Mentor die Übung bereits nennt. Nur bei fehlender Nennung erscheint die zusätzliche Zeile. Keine Suche in übersetzten Sätzen.
+- Im Tagesplan beschreibt `.trAim` das Ziel der ersten offenen Aufgabe. Eröffnungsphase, Taktikmotiv, Endspielziel und Lernprobe stammen aus derselben Auswahl wie der Startknopf. Eine passende Trainerfrage oder belegte Vorgeschichte darf das Ziel ergänzen. Einzelzeit und Gesamtrestzeit bleiben getrennt.
+- Das Profil zeigt „Das kannst du schon“ nur über selbstständigen Nachweisen, „Das hast du geübt“ über unterstützten Übungen. Ohne Nachweis bleibt die Überschrift neutral. Zeitraum, Stichprobe und Verweisregeln bleiben erhalten.
+- Kapitelkacheln erzählen in kurzen Sätzen von belegten Schritten. Bei mehreren Taktikmotiven die Hilfe für jedes Motiv getrennt auswerten. Übernommene Spielstände ohne Angaben, übersprungene Aufgaben und reine Freischaltungen liefern keine eigenständige Leistung.
+
 ### Heute und Trainieren ab 1.70.0
 
-- Heute begrüßt und erklärt den Grund (Mentor), nennt die nächste Aufgabe (`#tdnext`) und die Restzeit. Trainieren zeigt ohne zweite Begrüßung und ohne zweite Bildfläche das Lernziel (`.trGoal`, kleines Mentorporträt), die erste Aktion mit Restzeit (`#trainingFirst`), den Start und die Aufgaben. Beide Ansichten nennen dieselbe nächste Aufgabe und dieselbe Restzeit. Sprunglink, Reisevorschau und Kopfzeile bleiben. Bei 390 × 844 sind Start, erste Aktion und Sprunglink ohne Scrollen sichtbar.
+- Heute begrüßt und erklärt den Grund (Mentor), nennt die nächste Aufgabe genau einmal (Mentortext oder `#tdnext`) und die Restzeit. Trainieren zeigt ohne zweite Begrüßung und ohne zweite Bildfläche das Lernziel (`.trGoal`, kleines Mentorporträt), die erste Aktion mit Restzeit (`#trainingFirst`), den Start und die Aufgaben. Beide Ansichten nennen dieselbe nächste Aufgabe und dieselbe Restzeit. Sprunglink, Reisevorschau und Kopfzeile bleiben. Bei 390 × 844 sind Start, erste Aktion und Sprunglink ohne Scrollen sichtbar.
 
 ### Prolog und Rundgang
 

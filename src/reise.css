@@ -382,6 +382,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trGoal p{margin:var(--sp-2) 0 0;font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);overflow-wrap:anywhere}
 .trMentor{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-wrap:anywhere}
 /* 1.70.0: Trainieren zeigt Lernziel, erste Aktion und Dauer ohne zweite Bildfläche und ohne zweite Begrüßung. */
+.trGoal .trAim{display:block;margin-top:var(--sp-1);font-weight:var(--fw-b)}
 .trGoal .trFirst{margin:0;font-family:var(--font-ui);font-size:var(--fs-s);line-height:1.4;color:var(--mute)}
 .trGoal .trFirst b{color:var(--ink);letter-spacing:0;text-transform:none;font-size:var(--fs-s)}
 .trPortrait{flex:0 0 var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--art-amber71b);background-size:cover;background-position:center}
