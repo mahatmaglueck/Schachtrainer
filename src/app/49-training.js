@@ -179,6 +179,17 @@ function trainingResult(){
  $('trainingBar').append(button)
 }
 
+// Der Link bietet genau eine Stellung an. Erst die bewusste Auswahl öffnet das Brett.
+let bellPractice=null
+function bellPracticeItem(kind){
+ const log=HJ.s.study||{}
+ const skill=kind==='pause'?STUDY_GOALS.find(k=>log.review?.[k])||'take':kind
+ if(!STUDY_GOALS.includes(skill))return null
+ const level=kind==='pause'?0:Math.max(0,Number(log.sched?.[skill]?.lvl)||0)
+ const id=studyPick(skill,level,log.side==='w'?'b':'w',log)
+ return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
+  s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
+}
 function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  // Nur tatsächlich geöffnete Saisonkapitel, bereits geplante Aufgaben nicht doppelt zeigen.
  if(stgCur()>=2)for(const chapter of hjSideOpen()){
@@ -202,6 +213,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
  const ext=tasks.length?'':jump
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
+ ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
  ${plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
@@ -209,6 +221,12 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  ${trainingHero()}`
  trainingCalendar(el)
  stgApply()
+ if($('bellPractice'))$('bellPractice').onclick=()=>{
+  const item=bellPractice
+  if(!item||view!=='training')return
+  bellPractice=null
+  trainingLaunch({go:()=>studyStart('review',null,item.position)})
+ }
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})

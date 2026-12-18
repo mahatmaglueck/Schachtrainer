@@ -27,7 +27,17 @@ checkAlert(!isset(eventsAt('2026-12-24',['nar'=>['bett'=>1798070400000]])['end-b
 $hero = ['riv'=>['ben'=>['lv'=>1,'next'=>123], 'kai'=>['lv'=>3,'next'=>123], 'vera'=>['lv'=>1,'next'=>123,'locked'=>true]],
 	'exam'=>['erna'=>'alt','theo'=>'ok'],'cnt'=>['tac'=>101],'day'=>['d'=>'2026-03-01']];
 $events = eventsAt('2026-03-08',$hero);
-checkAlert(array_keys($events) === ['rival-ben-123','coach-theo','goal-100','pause-2026-03-01'], 'eligible only');
+checkAlert(array_keys($events) === ['rival-ben-123','coach-theo','pause-2026-03-01'], 'eligible only');
 $hero['trainDays'] = [intdiv(strtotime('2026-03-07 UTC'),86400)=>1];
 checkAlert(!isset(eventsAt('2026-03-08',$hero)['pause-2026-03-01']), 'recent training');
+checkAlert(!isset(eventsAt('2026-02-28',['done'=>['win2'=>1]])['end-winter-2025']), 'completed winter');
+checkAlert(!isset(eventsAt('2026-01-02',['done'=>['win2'=>1]])['event-winter-2025']), 'winter start after completion');
+$transfer = ['study'=>['transfer'=>['mate'=>'2026-03-08','hold'=>'2026-03-01','take'=>'2026-03-09']]];
+checkAlert(array_keys(eventsAt('2026-03-08',$transfer)) === ['transfer-mate'], 'only recent evidence');
+checkAlert(!eventsAt('2026-03-08',['cnt'=>['tac'=>100]]), 'volume alone is not ability');
+$end = ['end','winter',0];
+$progress = ['goal','mate',0];
+checkAlert(Plan::priority($end,[]) > Plan::priority($progress,[]), 'progress before untouched event');
+checkAlert(Plan::priority($end,['done'=>['win1'=>1]]) < Plan::priority($progress,[]), 'last chance if started');
+checkAlert(Plan::priority(['pause','',0],[]) < Plan::priority(['event','bett',0],[]), 'return before event');
 echo "PASS journey alerts\n";

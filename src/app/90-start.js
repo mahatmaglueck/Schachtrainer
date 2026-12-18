@@ -9,6 +9,7 @@ if(window.__NC?.tournament){
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ if(view==='training'&&v!=='training')bellPractice=null
  rnEpoch++
  if(mode==='match')tchLeave()
  if(mode==='discuss'){rnClear();mode='learn'}

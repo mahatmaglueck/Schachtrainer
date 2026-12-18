@@ -48,18 +48,30 @@ class Notifier implements INotifier {
 				'review' => ['review'=>$id, 'ply'=>$p['ply']],
 				'event', 'end' => ['go'=>'event'.$id],
 				'rival', 'coach' => ['go'=>$type.$id],
+				'goal' => ['go'=>in_array($id, JourneyPlan::SKILLS, true) ? 'goal'.$id : 'goal'],
 				default => ['go'=>$type],
 			};
-			$text = $this->texts->t($languageCode, 'bell.msg.'.$key, ['n'=>JourneyPlan::NAMES[$id] ?? $id]);
-			$prompt = match ($type) {
-				'rival' => 'think.step4',
-				'review' => !empty($p['ply']) ? 'think.step1' : 'think.step2',
-				'goal' => 'think.step5',
-				default => null,
-			};
-			if ($prompt) {
-				$text .= ' '.$this->texts->t($languageCode, $prompt);
+			$mentor = $p['mentor'] ?? 'gustav';
+			if (!in_array($mentor, JourneyPlan::MENTORS, true)) {
+				$mentor = 'gustav';
 			}
+			$t = fn(string $k, array $vars = []) => $this->texts->t($languageCode, $k, $vars);
+			$voice = JourneyPlan::NAMES[$mentor].' · ';
+			$cue = $t($mentor === 'fridolin' ? 'think.fridolin' : 'lesson.'.$mentor);
+			// Auch bei bereits zugestellten Einladungen die private Frage nur am Brett zeigen.
+			$text = match ($key) {
+				'review' => $t('bell.msg.review'),
+				'rival' => $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,
+				'event' => $t('mentor.event'),
+				'pause' => $voice.$t('mentor.warm').'. '.$cue,
+				'coach' => in_array($id, JourneyPlan::MENTORS, true)
+					? JourneyPlan::NAMES[$id].' · '.$t('mentor.coach').'. '.$t($id === 'fridolin' ? 'think.fridolin' : 'lesson.'.$id)
+					: $t('mentor.coach'),
+				'goal' => in_array($id, JourneyPlan::SKILLS, true)
+					? $voice.$t('skill.'.$id).' · '.$t('mentor.transfer')
+					: $t('bell.msg.goal', ['n'=>$id]),
+				default => $t('bell.msg.'.$key),
+			};
 			$n->setParsedSubject($text)
 				->setLink($this->urls->linkToRouteAbsolute('schachtrainer.page.index', $query))
 				->setIcon($this->urls->getAbsoluteURL($this->urls->imagePath(Application::APP_ID, 'app-dark.svg')));

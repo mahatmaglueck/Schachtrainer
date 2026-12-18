@@ -1,18 +1,29 @@
-# Didaktik der Benachrichtigungen ab 1.79.0
+# Die Mentoren begleiten dich · 1.80.0
 
-Eine Nachricht lädt zu einer konkreten Entscheidung ein. Sie startet weder eine Prüfung noch eine Partie. Die Lernenden wählen selbst, ob und wann sie weitermachen.
+Eine Meldung benennt einen Anlass und bietet einen nächsten Schritt an. Erst die Person am Brett entscheidet, ob sie anfangen möchte. Die Wahl der Lehrperson bleibt erhalten.
 
-| Anlass | Lernschritt | Was die App vermeidet |
+## Fünf Stimmen
+
+| Mentor | Lernziel | Beispiel vor einer Revanche |
 |---|---|---|
-| Rückkehr eines Rivalen | Vor der Revanche eine plausible Antwort des Gegners überlegen. Dieselbe Frage steht in der Gegnerauswahl. | Automatischer Start oder Verlust einer laufenden Partie |
-| Neue oder auslaufende Episode | Die Geschichte öffnen und den Auftrag im Kapitel lesen. | Countdown mit falscher Restzeit |
-| Trainerprüfung bestanden | Die neue Lehrperson in der Auswahl kennenlernen. | Ungefragter Trainerwechsel |
-| Nachbesprechung | Die Frage der anderen Person hat Vorrang. Fehlt sie, nach der Veränderung durch den letzten Zug fragen. Ohne vorherigen Zug gilt die Drohungsfrage. | Private Notizen in der Benachrichtigung oder eine vorweggenommene Lösung |
-| Sieben Tage Pause | Mit einer Übung aus dem eigenen Tagesplan zurückkehren. | Schuldgefühle, verlorene Serien oder zusätzliche Pflichtaufgaben |
-| Taktikerfolg | Den erreichten Wert anerkennen und beim nächsten Zug die Sicherheit prüfen. | Aus der Aufgabenanzahl eine Spielstärke ableiten |
+| Gustav | Eine Veränderung auf dem Brett sehen | Stell dir den Zug vor. Was verändert sich danach? |
+| Oma Erna | Bedrohte Figuren erkennen | Ganz in Ruhe, Kind. Was greift die andere Seite an? |
+| Theo | Kandidatenzüge berechnen | Prüfe zuerst Schachgebote und Schlagzüge. |
+| Fridolin | Den eigenen Plan prüfen | Welche Antwort könnte Ihren Plan widerlegen? |
+| Irina | Selbstständig vorausrechnen | Rechne voraus. Was ist die stärkste Antwort? |
 
-## Wie oft?
+Die gespeicherte Trainerwahl prägt die Einladung und den Wiedereinstieg. Bei der Freischaltung spricht die neue Lehrperson. Am Brett haben konkrete Drohungen und die tatsächliche Fehlerursache Vorrang. Die allgemeine Mentorfrage kommt nur zum Einsatz, wenn kein passenderer Hinweis vorliegt.
 
-Alle sieben Kategorien sind freiwillig. Pro lokalem Tag ist höchstens ein automatischer Lernimpuls vorgesehen. Der letzte Tag eines Abenteuers hat Vorrang vor Trainerfreischaltung, neuem Abenteuer, Revanche, Meilenstein und Pausenerinnerung. Persönliche Einladungen zur Nachbesprechung zählen getrennt. Auch sie beachten die Ruhezeit.
+## Vom Anlass zur Übung
 
-Der Hintergrunddienst berücksichtigt nur synchronisierte Fortschritte. Er prüft die Termine in der gespeicherten Zeitzone. Eine Pause wird einmalig zwischen dem siebten und dreizehnten Tag angeboten. Eine neue Trainingseinheit beendet diese Pause.
+- **Revanche.** Der Rivale erinnert an die letzte Begegnung. Keine erfundenen Zugfolgen oder Behauptungen über frühere Fehler. Die Auswahl zeigt den Denkauftrag und den Bonus vor dem Start.
+- **Abenteuer.** Gustav lädt in das Kapitel ein. Der letzte Tag eines begonnenen Kapitels hat besondere Dringlichkeit. Nach dem Abschluss des Winterduells entfällt die Erinnerung.
+- **Nachbesprechung.** Die Glocke verrät weder die Stellung noch die Frage. Am Brett hat die persönliche Frage Vorrang. Fehlt sie, fragt die App nach der Wirkung des letzten Zuges oder bei der Ausgangsstellung nach einer Drohung.
+- **Pause.** Nach sieben Tagen ohne Training wird eine einzelne Stellung der Grundstufe angeboten. Wenn möglich greift sie ein zuvor schwieriges Motiv auf. Ein Klick öffnet den Trainingsbereich. Erst ein zweiter startet die Übung. Zurück führt zum Tagesplan.
+- **Lernfortschritt.** Eine eigenständig gelöste Aufgabe an einem früheren Tag und eine neue, ebenfalls ohne Hilfe gelöste Stellung zum gleichen Motiv belegen die Übertragung. Die Rückmeldung nennt das Motiv. Sie sagt nichts über die allgemeine Spielstärke aus. Erfasst werden ungedeckte Figuren, Gegenschläge und Matt in einem Zug. Ein passendes freiwilliges Angebot berücksichtigt die aktuelle Übungsstufe.
+
+## Reihenfolge und Grenzen
+
+Pro lokalem Tag höchstens ein automatischer Lernimpuls. Ein begonnenes Abenteuer am letzten Tag hat Vorrang. Danach folgen neu belegter Lernfortschritt, Trainerfreischaltung, Wiedereinstieg, Revanche, letzter Tag eines unberührten Abenteuers und neue Abenteuer. Nicht mehr passende Anlässe entfallen. Persönliche Einladungen zur Nachbesprechung werden getrennt zugestellt. Auch sie beachten die Ruhezeit.
+
+Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kann innerhalb von sieben Kalendertagen gemeldet werden, je Motiv nur einmal. Die Pausenerinnerung ist vom siebten bis zum dreizehnten Tag möglich. Eine erneute Trainingseinheit beendet die Pause.

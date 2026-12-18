@@ -47,7 +47,12 @@ class JourneyAlerts extends TimedJob {
 		if (JourneyPlan::quiet((int)$now->format('G'), $s['from'], $s['until'])) {
 			return;
 		}
-		$events = JourneyPlan::events($this->load($uid, 'hero'), $now);
+		$hero = $this->load($uid, 'hero');
+		$events = JourneyPlan::events($hero, $now);
+		$mentor = $this->load($uid, 'ui')['coach'] ?? 'gustav';
+		if (!in_array($mentor, JourneyPlan::MENTORS, true)) {
+			$mentor = 'gustav';
+		}
 		if (isset($s['since']['review'])) {
 			// Nur aktive Freigaben an dieses Konto, kein Text und keine Notizen.
 			$q = $this->db->getQueryBuilder();
@@ -64,8 +69,7 @@ class JourneyAlerts extends TimedJob {
 		$sent = array_filter($sent, static fn($expiry) => !$expiry || $expiry > time());
 		// Höchstens ein Lernimpuls pro lokalem Tag. Persönliche Einladungen separat.
 		$today = 'daily-'.$now->format('Y-m-d');
-		$priority = ['end'=>0, 'coach'=>1, 'event'=>2, 'rival'=>3, 'goal'=>4, 'pause'=>5, 'review'=>6];
-		uasort($events, static fn($a, $b) => $priority[$a[0]] <=> $priority[$b[0]]);
+		uasort($events, static fn($a, $b) => JourneyPlan::priority($a, $hero) <=> JourneyPlan::priority($b, $hero));
 		foreach ($events as $key => $event) {
 			[$type, $id, $expires] = $event;
 			if (($type !== 'review' && isset($sent[$today])) || !isset($s['since'][$type]) || in_array($key, $s['baseline'][$type], true) || isset($sent[$key])) {
@@ -74,7 +78,7 @@ class JourneyAlerts extends TimedJob {
 			$n = $this->notes->createNotification();
 			$n->setApp(Application::APP_ID)->setUser($uid)->setDateTime(\DateTime::createFromImmutable($now))
 				->setObject('journey', hash('sha256', $key))
-				->setSubject($type, ['id'=>$id, 'expires'=>$expires, 'ply'=>$event[3] ?? 0]);
+				->setSubject($type, ['id'=>$id, 'mentor'=>$mentor, 'expires'=>$expires, 'ply'=>$event[3] ?? 0]);
 			$this->notes->notify($n);
 			if ($type !== 'review') {
 				$sent[$today] = $now->modify('tomorrow')->getTimestamp();

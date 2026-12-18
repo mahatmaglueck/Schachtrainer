@@ -9,7 +9,9 @@ use DateTimeZone;
 /** Reine Terminberechnung. Zeitgrenzen sind lokale Kalendertage, auch beim Zeitwechsel. */
 final class JourneyPlan {
 	public const TYPES = ['rival', 'event', 'end', 'coach', 'review', 'pause', 'goal'];
-	public const NAMES = ['lotte'=>'Lotte', 'ben'=>'Ben', 'mira'=>'Mira', 'kai'=>'Kai', 'vera'=>'Vera',
+	public const MENTORS = ['gustav','erna','theo','fridolin','irina'];
+	public const SKILLS = ['take','hold','mate'];
+	public const NAMES = ['gustav'=>'Gustav', 'lotte'=>'Lotte', 'ben'=>'Ben', 'mira'=>'Mira', 'kai'=>'Kai', 'vera'=>'Vera',
 		'erna'=>'Erna', 'theo'=>'Theo', 'fridolin'=>'Fridolin', 'irina'=>'Irina'];
 	private const DATES = ['quak'=>'01-13', 'pulli'=>'', 'narr'=>'03-29', 'kissen'=>'04-02',
 		'kroete'=>'05-23', 'panik'=>'06-18', 'welt'=>'07-20', 'faul'=>'08-10', 'pirat'=>'09-19',
@@ -49,6 +51,10 @@ final class JourneyPlan {
 			$end = $start->modify(match ($id) {
 				'winter' => '+3 months', 'bett' => '+4 days', default => '+7 days',
 			});
+			// Das Winterkapitel speichert seinen Abschluss als win2, ohne Kalendersticker.
+			if ($id === 'winter' && !empty($h['done']['win2'])) {
+				continue;
+			}
 			if ($now < $start || $now >= $end || ($h['nar'][$id] ?? 0) >= $start->getTimestamp() * 1000) {
 				continue;
 			}
@@ -70,11 +76,12 @@ final class JourneyPlan {
 				$out["coach-$id"] = ['coach', $id, 0];
 			}
 		}
-		$count = (int)($h['cnt']['tac'] ?? 0);
-		foreach ([10000,5000,2500,1000,500,250,100,50,10] as $n) {
-			if ($count >= $n) {
-				$out['goal-'.$n] = ['goal', (string)$n, 0];
-				break;
+		// Nur ein belegter Transfer pro Motiv. Reine Mengenzähler beweisen keine Fähigkeit.
+		foreach (self::SKILLS as $skill) {
+			$date = $h['study']['transfer'][$skill] ?? null;
+			if (is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date)
+				&& $date <= $now->format('Y-m-d') && $date > $now->modify('-7 days')->format('Y-m-d')) {
+				$out['transfer-'.$skill] = ['goal', $skill, 0];
 			}
 		}
 		$day = $h['day']['d'] ?? '';
@@ -88,5 +95,18 @@ final class JourneyPlan {
 			$out['pause-'.$day] = ['pause', '', 0];
 		}
 		return $out;
+	}
+
+	/** Begonnene Kapitel am letzten Tag bevorzugen. Sonst hat persönlicher Fortschritt Vorrang. */
+	public static function priority(array $event, array $hero): int {
+		[$type, $id] = $event;
+		if ($type === 'end') {
+			$first = ['quak'=>'nq1', 'pulli'=>'np1', 'narr'=>'nv1', 'kissen'=>'nk1',
+				'kroete'=>'ns1', 'panik'=>'nn1', 'welt'=>'nw1', 'faul'=>'nf1',
+				'pirat'=>'nr1', 'angst'=>'na1', 'einhorn'=>'ne1', 'socke'=>'no1',
+				'bett'=>'nb1', 'winter'=>'win1'];
+			return isset($first[$id]) && !empty($hero['done'][$first[$id]]) ? 0 : 5;
+		}
+		return ['goal'=>1, 'coach'=>2, 'pause'=>3, 'rival'=>4, 'event'=>6, 'review'=>7][$type];
 	}
 }

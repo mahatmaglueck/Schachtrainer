@@ -434,12 +434,19 @@ body.spielv #stat{display:none}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
 #bellSettings{order:5}
-#bellSettings summary{cursor:pointer;min-height:var(--tap);line-height:var(--tap)}
+#bellSettings summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-3);overflow-wrap:anywhere}
+#bellSettings summary:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+.bellGroup>summary{font-weight:var(--fw-b)}
+.bellGroup>summary small{color:var(--mute);white-space:nowrap}
+.bellOption+.bellOption{border-top:1px solid var(--line)}
+.bellExample{padding-inline:var(--sp-3)}
+.bellExample summary{font-size:var(--fs-s);color:var(--ink)}
+.bellExample p{border-inline-start:var(--sp-1) solid var(--acc);padding-inline-start:var(--sp-2);overflow-wrap:anywhere}
 #bellPanel .row{flex-wrap:wrap;margin-top:var(--sp-3)}
 .bellGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-3)}
-.bellGroups fieldset{margin:0;padding:var(--sp-2);min-width:0;border:1px solid var(--line);border-radius:var(--r-m)}
-.bellGroups legend{font-weight:var(--fw-b);color:var(--ink);padding-inline:var(--sp-1)}
-.bellGroups legend .ic{color:var(--acc)}
+.bellGroups fieldset{margin:0;padding:0;border:0;min-width:0}
+.bellGroup{align-self:start;padding:var(--sp-2);min-width:0;border:1px solid var(--line);border-radius:var(--r-m)}
+.bellGroups summary .ic{color:var(--acc)}
 .bellGroups .trow{white-space:normal;overflow-wrap:anywhere;align-items:center}
 #bellPanel select{min-height:var(--tap);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);font:inherit}
 #bellPanel label{min-height:var(--tap);cursor:pointer}

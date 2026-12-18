@@ -92,7 +92,7 @@ function studyLoad(){
  const s=STUDY,id=s.ids[s.i], [fen,mv,goal,reply]=s.entry?[s.entry.fen,s.entry.line,id]:OPEN[id]?[OPEN[id].pre,'a1a1','open']:STUDY_BANK[id]
  const line=Array.isArray(mv)?mv:null,move=line?line[0]:mv
  // help, tried und shown gelten nur für diese Stellung. Die Prüfungsrunde steht getrennt in s.res.
- Object.assign(s,{id,move,line,goal,reply,step:0,g:OPEN[id]?openBoard(id):new Chess(s.entry?fen:fen+' - - 0 1'),theme:OPEN[id]?.theme||null,wrong:false,helped:false,why:null,help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
+ Object.assign(s,{id,move,line,goal,reply,newTransfer:false,step:0,g:OPEN[id]?openBoard(id):new Chess(s.entry?fen:fen+' - - 0 1'),theme:OPEN[id]?.theme||null,wrong:false,helped:false,why:null,help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
  s.position=thinkFen(s.g.fen())
  if(!s.entry){
   const log=HJ.s.study||={}
@@ -183,7 +183,7 @@ function studyMistake(s,u,choice){
   // Die letzte Stufe (ziehende Figur) bleibt dem ausdrücklich angeforderten Tipp vorbehalten.
   return s.plan.tips[Math.min(n-1,s.plan.tips.length-2)]
  }
- return T('learn.wrong')
+ return T('learn.wrong')+' '+mentorCue(studyCoach().id)
 }
 function studySuccess(s){
  const m=studyMove(s.actual||s.move)
@@ -222,7 +222,14 @@ function studyCard(){
  const ot=$('otext')
  if(s.follow)return studyPreview(s)
  if(s.shown)ot.textContent=plan.sol
- else if(s.done)ot.textContent=studySuccess(s)
+ else if(s.done){
+  ot.textContent=studySuccess(s)
+  if(s.newTransfer){
+   const proof=document.createElement('p');proof.className='hint'
+   proof.textContent=T('skill.'+s.goal)+' · '+T('mentor.transfer')
+   ot.append(proof)
+  }
+ }
  else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
  else if(s.kind==='irina'&&STUDY_CMP[s.id])ot.textContent=T(STUDY_CMP[s.id])
  else{ot.innerHTML=thinkHTML(s.g,studyCoach().id);const u=document.createElement('small');if(!exam){u.textContent=T('learn.unrated');ot.append(u)}}
@@ -364,6 +371,7 @@ function studyFinish(){
   const first=(log.clean||={})
   if(s.firstView&&log.seen?.[s.position]===today&&Object.keys(first).some(k=>STUDY_BANK[k]?.[2]===s.goal&&studyPosition(k)!==s.position&&first[k]<today)){
    const repeated=log.repeated||={},transfer=log.transfer||={}
+   s.newTransfer=!transfer[s.goal]&&STUDY_GOALS.includes(s.goal)
    repeated[s.goal]=today
    transfer[s.goal]=today
   }

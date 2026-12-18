@@ -5,6 +5,20 @@ function bellInit(){
  box.classList.remove('hide')
  box.ontoggle=()=>{if(box.open&&!box.dataset.loaded)bellLoad(box)}
 }
+function mentorCue(id){
+ return T(id==='fridolin'?'think.fridolin':'lesson.'+id)
+}
+function bellExample(key,mentor){
+ const name=exCo(mentor).n+' · '
+ switch(key){
+  case 'rival':return T('mentor.rival',{n:'Ben'})+' '+mentorCue(mentor)
+  case 'coach':return exCo('theo').n+' · '+T('mentor.coach')+'. '+mentorCue('theo')
+  case 'event':return T('mentor.event')
+  case 'goal':return name+T('skill.hold')+' · '+T('mentor.transfer')
+  case 'pause':return name+T('mentor.warm')+'. '+mentorCue(mentor)
+  default:return T('bell.msg.'+key)
+ }
+}
 async function bellLoad(box){
  const panel=$('bellPanel')
  box.dataset.loaded='1'
@@ -12,13 +26,20 @@ async function bellLoad(box){
  try{
   const {settings}=await api('/api/alerts')
   const s=settings||{types:[],from:22,until:8,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
-  const labels={rival:'bell.rival',event:'bell.event',end:'bell.end',coach:'tab.trainer',review:'rn.title',pause:'bell.pause',goal:'bell.goal'}
+  const labels={rival:'bell.rival',event:'bell.event',end:'bell.end',coach:'mentor.coach',review:'rn.title',pause:'bell.pause',goal:'mentor.progress'}
   const hours=k=>'<label class="row"><span>'+esc(T('bell.'+k))+'</span><select id="bell-'+k+'">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(s[k]===i?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select></label>'
   const groups=[['tab.hero','map',['event','end']],['tab.play','swords',['rival','review']],['tab.train','target',['coach','goal','pause']]]
-  const group=([title,ic,keys])=>'<fieldset><legend>'+icon(ic)+' '+esc(T(title))+'</legend>'+keys.map(k=>'<label class="trow"><input type="checkbox" value="'+k+'"'+(s.types.includes(k)?' checked':'')+'><span>'+esc(T(labels[k]))+'</span></label>').join('')+'</fieldset>'
-  panel.innerHTML='<div class="bellGroups">'+groups.map(group).join('')+'</div>'+
-   '<div class="row">'+hours('from')+hours('until')+'<small>'+esc(s.zone)+'</small></div><div class="row"><button id="bellSave" type="button" class="btn pri">'+esc(T('tour.save'))+'</button><span role="status" id="bellStatus"></span></div>'
-  panel.onchange=()=>$('bellStatus').textContent=''
+  const option=k=>'<div class="bellOption"><label class="trow"><input type="checkbox" value="'+k+'"'+(s.types.includes(k)?' checked':'')+'><span>'+esc(T(labels[k]))+'</span></label>'+
+   '<details class="bellExample"><summary>'+esc(T('mentor.preview'))+'</summary><p class="hint">'+esc(bellExample(k,coach().id))+'</p></details></div>'
+  const group=([title,ic,keys])=>'<details class="bellGroup"><summary>'+icon(ic)+' '+esc(T(title))+' <small></small></summary><fieldset aria-label="'+esc(T(title))+'">'+keys.map(option).join('')+'</fieldset></details>'
+  panel.innerHTML='<p class="hint">'+esc(T('mentor.rules'))+'</p><div class="bellGroups">'+groups.map(group).join('')+'</div>'+
+   '<div class="row">'+hours('from')+hours('until')+'<small>'+esc(s.zone)+'</small></div><p class="hint">'+esc(T('mentor.hours'))+'</p>'+
+   '<div class="row"><button id="bellSave" type="button" class="btn pri">'+esc(T('tour.save'))+'</button><span role="status" id="bellStatus"></span></div>'
+  const counts=()=>panel.querySelectorAll('.bellGroup').forEach(el=>{
+   el.querySelector('summary small').textContent=el.querySelectorAll('input:checked').length+' / '+el.querySelectorAll('input').length
+  })
+  counts()
+  panel.onchange=()=>{counts();$('bellStatus').textContent=T('rn.draft')}
   $('bellSave').onclick=async()=>{
    const inputs=Array.from(panel.querySelectorAll('input,select,button'))
    const types=inputs.filter(x=>x.checked).map(x=>x.value)
@@ -36,9 +57,9 @@ async function bellLoad(box){
  }
 }
 async function bellGo(g){
- if(!/^(event|rival|coach|goal$|pause$)/.test(g))return
+ if(!/^(?:event[a-z]+|rival[a-z]+|coach[a-z]+|goal(?:take|hold|mate)?|pause)$/.test(g))return
  const before=view
- if(/^(rival|coach)/.test(g))await hjSync()
+ await hjSync()
  if(view!==before||mode==='match'||mode==='discuss')return
  if(g.startsWith('event')){
   const id=g.slice(5)
@@ -50,9 +71,13 @@ async function bellGo(g){
  }else if(g.startsWith('coach')&&exDef(g.slice(5))){
   goTab('trainer');openCoaches()
   $('colist').children[COACHES.findIndex(c=>c.id===g.slice(5))]?.scrollIntoView?.({block:'nearest'})
- }else if(g==='goal'||g==='pause'){
+ }else if(g.startsWith('goal')||g==='pause'){
+  bellPractice=bellPracticeItem(g==='pause'?g:g.slice(4))
   goTab('train')
-  document.querySelector('#trainingStart')?.focus()
+  if(view==='training')tdRender()
+  if(view!=='training'){bellPractice=null;return}
+  const b=$('bellPractice')||$('trainingStart')
+  b?.focus()
  }
 }
 bellInit()

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.80.0 – 2026-12-18
+- Die Mentoren begleiten dich mit passenden Denkfragen. Im Profil siehst du vor der Auswahl Beispiele für die Meldungen. Nach einer Pause kannst du mit einer einzelnen Stellung zurückkehren.
+- Neu gelöste Vergleichsstellungen zählen als Lernfortschritt. Abgeschlossene Winterabenteuer und persönliche Fragen werden bei Erinnerungen berücksichtigt.
+
 ## 1.79.0 – 2026-12-18
 - Im Profil kannst du Nextcloud-Meldungen für Rivalen, Abenteuer, Trainer, Nachbesprechungen, Trainingspausen und Taktik-Erfolge einzeln aktivieren und Ruhezeiten festlegen.
 

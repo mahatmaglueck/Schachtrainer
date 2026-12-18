@@ -341,5 +341,12 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 
 - Der aufklappbare Bereich „Nextcloud-Benachrichtigungen“ ist nur in der Nextcloud sichtbar. Einstellungen erst beim Öffnen laden. Gruppen mit Legende und Symbol für Reise, Spielen und Trainieren. Jede Zeile ist als Ganzes bedienbar. Schmale Ansichten stapeln die Gruppen. Eine Speicheraktion, Status direkt daneben.
 - Keine vorausgewählten Kategorien. Ruhezeit in der angezeigten Zeitzone, ab einschließlich Start bis ausschließlich Ende. Gleiche Stunden deaktivieren die Ruhezeit. Spieleanfragen und Zugmeldungen behalten die bisherigen Regeln.
-- Ein Link startet keine Aufgabe und ersetzt keinen Spielstand. Rivalen führen zur Auswahl unter Bots. Kalender und Winter führen zum offenen Kapitel, nach Ablauf zur Reise. Neue Trainer öffnen die Auswahl. Eine Pause oder ein Taktikerfolg führt zum Tagesplan. Nachbesprechungen prüfen beim Öffnen erneut die Freigabe.
+- Ein Link startet keine Aufgabe und ersetzt keinen Spielstand. Rivalen führen zur Auswahl unter Bots. Kalender und Winter führen zum offenen Kapitel, nach Ablauf zur Reise. Neue Trainer öffnen die Auswahl. Eine Pause oder ein belegter Lernfortschritt führt zum Tagesplan. Nachbesprechungen prüfen beim Öffnen erneut die Freigabe.
 - [Didaktik der Meldungen](didaktik.md) beachten. Bei Änderungen die Profilansicht in beiden Farbschemata bei 390, 768 und 1280 Pixeln prüfen. Bei deaktivierten Kategorien darf auch während der nächsten Hintergrundläufe keine Meldung entstehen.
+
+## 1.80.0 – Vorschau und freiwilliger Wiedereinstieg
+
+- Unter Profil → Nextcloud-Benachrichtigungen beginnen Reise, Spielen und Trainieren eingeklappt. Jede Überschrift nennt die Zahl der gewählten Kategorien und die Gesamtzahl. Eine Beispielmeldung lässt sich vor der Aktivierung lesen. Aufklappen verändert keine Auswahl. Erst „Speichern“ übernimmt die Änderungen.
+- Ruhezeit, Zeitzone, Tageslimit und die Ausnahme für persönliche Einladungen direkt bei den Einstellungen erklären. Gleiche Anfangs- und Endzeiten deaktivieren die Ruhezeit. Speicherung und Fehler im selben Bereich melden.
+- Eine Meldung öffnet eine Ansicht. Aus einer Pause oder einer bestätigten Fähigkeit entsteht ein einmaliges, neutrales Angebot über dem Tagesplan. Nur die Übungszeile öffnet die Stellung. Die bisherige Hauptaktion des Tagesplans und der Rückweg bleiben erhalten.
+- Die Beispiele entsprechen den fünf Stimmen aus dem [Didaktikhandbuch](didaktik.md). Die Prüfung umfasst die aufgeklappte Vorschau und den Wiedereinstieg in drei Breiten und beiden Farbschemata. Beim Prüfen des Rückwegs sicherstellen, dass eine angefangene Partie erhalten bleibt.
