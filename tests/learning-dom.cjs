@@ -657,6 +657,237 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  run("goTab('heute')")
 }
 // Paket B (1.69.0): offene Aufgaben und Lehrmethoden der Mentoren.
+// 1.70.0 – Paket C: Partiefehler → Anwendung (13), Profil nach Fähigkeiten (15), Kapitelabschluss (16), Heute/Trainieren (17)
+async function checkChain170(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
+ const keep={hero:run('JSON.stringify(HJ.s)'),now:run('window.__now170=Date.now;1'),srv:run('window.__srv170=window.__SERVER;1'),api:run('window.__api170=api;1'),
+  today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),tv:run('window.__tv170=TV.data;1')}
+ try{
+ // Regelprüfung je Zug (chainOcc): genutzt / verpasst
+ const occ=(f,u)=>JSON.parse(run(`JSON.stringify(chainOcc('${f}','${u}'))`))
+ assert.deepEqual(occ('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','d1d8'),{mate:true})
+ assert.deepEqual(occ('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','h2h3'),{mate:false})
+ assert.equal(occ('3r2k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1','h2h3').mated,true)
+ assert.equal(occ('3r2k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1','g1h1').mated,false)
+ const HF='7k/5p1p/6p1/8/8/2n5/5PPP/3R2K1 w - - 1 2'
+ assert.equal(occ(HF,'d1d4').hang,true)
+ assert.equal(occ(HF,'h2h3').hang,false)
+ assert.deepEqual(occ('4k3/8/8/8/8/8/8/4K3 w - - 0 1','e1e2'),{},'ruhige Stellung: keine Gelegenheit')
+ assert.deepEqual(JSON.parse(run(`JSON.stringify(chainCount([['${HF}','d1d4'],['${HF}','h2h3'],['4k3/8/8/8/8/8/8/4K3 w - - 0 1','e1e2']]))`)),{hang:[2,1],mate:[0,0],mated:[0,0]})
+ // Legale Rekonstruktion: Farbe, gegnerischer Zug, Original- und Alternativzug
+ const X={t:'hang',fen:'7k/5p1p/6p1/1n6/8/8/5PPP/3R2K1 b - - 0 1',pre:'b5c3',best:'d1d4',mine:'h2h3',loss:5}
+ const ok=(x,c)=>run(`!!chainCheck(${JSON.stringify(x)},${JSON.stringify(c)})`)
+ assert.equal(ok(X,'w'),true)
+ assert.equal(ok(X,null),false,'fehlende Farbe')
+ assert.equal(ok(X,'b'),false,'falsche Farbe am Zug')
+ assert.equal(ok({...X,pre:'b4b2'},'w'),false,'illegaler Gegnerzug')
+ assert.equal(ok({...X,mine:'d1d4'},'w'),false,'Originalzug gleich Alternative')
+ assert.equal(ok({...X,best:'d1d9'},'w'),false,'Alternative nicht legal')
+ assert.equal(ok({...X,fen:'kaputt'},'w'),false)
+ // Synthetische Partien: dieselbe Auswahl wie der Tagesplan
+ const B=Date.now()
+ run(`Date.now=()=>${B};CHAIN.busy=false;HJ.s.chain=undefined;HJ.s.rst=0;ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));ls.set('ot-today','');window.__SERVER=true`)
+ run(`window.__G=(id,days,mot,extra)=>Object.assign({id,my_color:'w',played_at:Math.floor((${B}-days*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}},extra||{})`)
+ // Ohne Analyse: keine Kette
+ run(`window.__calls170=[];api=async u=>{__calls170.push(u);return __list170||[]};window.__list170=[];TV.data={games:[Object.assign(__G(1,3,{hang:1}),{summary:null})],tac:null}`)
+ assert.equal(await run('chainSync()'),false);assert.equal(run('Object.keys(HJ.s.chain?.items||{}).length'),0);assert.equal(run('__calls170.length'),0)
+ // Quelle (1), erneuter Import derselben Partie (5), fehlende Farbe (6)
+ run(`TV.data={games:[__G(1,3,{hang:1}),__G(5,3,{hang:1}),Object.assign(__G(6,2,{hang:1}),{my_color:null})],tac:null}`)
+ const L=[{...X,game:1,at:0},{...X,game:5,at:0},{...X,fen:'7k/5p1p/6p1/1n6/8/8/5PPP/2R3K1 b - - 0 1',mine:'h2h3',best:'c1c2',game:6,at:0}]
+ run(`window.__list170=${JSON.stringify(L)}`)
+ assert.equal(run('chainPick().motif'),'hang')
+ assert.equal(await run('chainSync()'),true)
+ assert.equal(run('__calls170[0]'),'/api/mistakes?type=hang&limit=60')
+ assert.equal(run('Object.keys(HJ.s.chain.items).length'),1,'erneuter Import erzeugt keine zweite Kette')
+ assert.equal(run('chainCur().color'),'w');assert.ok([1,5].includes(run('chainCur().game')))
+ assert.equal(await run('chainSync()'),false,'eine offene Kette, kein weiterer Abruf')
+ assert.equal(run('__calls170.length'),1)
+ // Profil: nächste Übung mit Quelle; Profilbesuch erzeugt keinen Tagesplan
+ run('tvRender()')
+ assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['skills','need','next','charts'])
+ assert.equal(q('#tvDevelopment [data-part=next] .tvChain').dataset.next,'orig')
+ assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.title.hang')")))
+ assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.app.after')")),'ohne Originalstellung keine Anwendungsaussage')
+ assert.equal(run("ls.get('ot-today','')"),'')
+ // Abbruch speichert nichts
+ q('#chainGo').click()
+ assert.equal(run('STUDY.kind'),'chain');assert.equal(run('view'),'study')
+ assert.equal(run('STUDY.g.fen().split(" ")[0]'),'7k/5p1p/6p1/8/8/2n5/5PPP/3R2K1')
+ assert.equal(q('#otitle').textContent,run("T('open.title')"))
+ assert.ok(!/ungedeckt|undefended/i.test(q('#olabel').textContent+q('#otext').textContent),'kein Motiv vor dem ersten Zug')
+ run("goTab('trainer')")
+ assert.equal(run('chainCur().orig'),undefined)
+ // Originalstellung: eigener Partiezug ist der Fehler, dann der Analysezug
+ run("chainRun('orig');openAnswer('h2h3')")
+ assert.equal(q('#otext').textContent.trim().startsWith(run("T('open.bad.mine')")),true)
+ assert.equal(run('STUDY.done'),false)
+ run("openAnswer('a2a3')")
+ run("openAnswer('d1d4')")
+ assert.equal(run('STUDY.done'),true)
+ assert.ok(q('#otext').textContent.includes(run("T('open.good.best',{m:'d1 → d4'})")))
+ assert.equal(run('JSON.stringify([chainCur().orig.first,chainCur().orig.solo])'),'["bad",false]')
+ assert.equal(q('#prepb').textContent,run("T('chain.back')"))
+ assert.equal(run('HJ.s.study?.mixed?.["c-orig"]'),undefined,'Kette getrennt von gemischten Aufgaben')
+ run('studyNext()');assert.equal(run('view'),'coach')
+ assert.equal(q('.tvChain').dataset.next,'cmp')
+ // Vergleichsstellung: neue Stellung derselben Fehlerart, eigene Farbe
+ q('#chainGo').click()
+ assert.equal(run('STUDY.id'),'o-save-w');assert.notEqual(run('STUDY.g.fen()'),run("chainCheck(chainCur(),'w').fen()"))
+ const good=JSON.parse(run("JSON.stringify(openSplit(STUDY.g,OPEN['o-save-w']).good)"))
+ run(`openAnswer('${good[0]}')`)
+ assert.equal(run('chainCur().cmp.solo'),true)
+ assert.equal(run("HJ.s.study?.mixed?.['o-save-w']"),undefined)
+ const due=run(`studyAddDay(hjToday(),2)`)
+ assert.equal(run('chainCur().rep.due'),due)
+ assert.equal(run('chainNext(chainCur())'),'wait')
+ run('goTab("trainer")');assert.equal(q('#chainGo'),null,'Wiederholung erst ab dem Fälligkeitstag')
+ assert.ok(q('.tvChain [data-step=rep]').textContent.includes(run(`T('chain.rep.due',{d:chainDay('${due}')})`)))
+ // Wiederholung zwei Tage später (Kalendertage, lokal)
+ run(`Date.now=()=>${B}+2*864e5`)
+ assert.equal(run('chainNext(chainCur())'),'rep')
+ run("chainRun('rep');openHelp();openAnswer('d1d4')")
+ assert.equal(run('chainCur().rep.solo'),undefined,'mit Hilfe: noch keine Wiederholung ohne Hilfe')
+ assert.equal(run('chainCur().rep.due'),run('studyAddDay(hjToday(),1)'))
+ run(`Date.now=()=>${B}+3*864e5;chainRun('rep');openAnswer('d1d4')`)
+ assert.equal(run('chainCur().rep.solo'),true)
+ assert.equal(run('chainNext(chainCur())'),'game')
+ // Anwendung: nur weitere, analysierte Partien nach der Originalstellung
+ const T0=Math.floor(B/1000)
+ const later=[
+  `Object.assign(__G(8,0,{}),{played_at:${T0}+86400,summary:{src:'app',acc:70,ph:{o:[0,0,0,1]}}})`,
+  `Object.assign(__G(9,0,{}),{played_at:${T0}+129600,summary:Object.assign(__G(9,0,{}).summary,{occ:{hang:[0,0],mate:[1,1],mated:[0,0]}})})`,
+  `Object.assign(__G(10,3,{hang:1}),{summary:Object.assign(__G(10,3,{hang:1}).summary,{occ:{hang:[1,1],mate:[0,0],mated:[0,0]}})})`,
+  `Object.assign(__G(11,0,{}),{played_at:${T0}+216000})`,
+  `Object.assign(__G(13,0,{}),{played_at:${T0}+230000,my_color:null,summary:Object.assign(__G(13,0,{}).summary,{occ:{hang:[1,1],mate:[0,0],mated:[0,0]}})})`]
+ run(`TV.data={games:[__G(1,3,{hang:1}),${later.join(',')}],tac:null};chainApply();tvRender()`)
+ assert.equal(run('chainCur().app'),undefined,'erneuter Import der Quellpartie und Partie ohne Farbe zählen nicht')
+ assert.equal(run('JSON.stringify(chainCur().none)'),'[9]','keine Gelegenheit getrennt von Erfolg und Fehler')
+ assert.deepEqual(JSON.parse(run('JSON.stringify(chainCur().raw)')).sort((a,b)=>a-b),[8,11],'ohne Analyse: keine Aussage')
+ const app=q('.tvChain [data-step=app]').textContent
+ assert.ok(app.includes(run("T('chain.app.none',{n:1})")),app)
+ assert.ok(q('.tvChain').textContent.includes(run("T('chain.app.raw',{n:2})")))
+ assert.ok(!/genutzt|verpasst/.test(app),'ohne Gelegenheit kein Erfolg und kein Fehler')
+ run(`TV.data.games.push(Object.assign(__G(12,0,{}),{played_at:${T0}+259200,summary:Object.assign(__G(12,0,{}).summary,{occ:{hang:[2,1],mate:[0,0],mated:[0,0]}})}));chainApply();tvRender()`)
+ assert.equal(run('JSON.stringify(chainCur().app)'),JSON.stringify({game:12,at:T0+259200,n:2,ok:1}))
+ assert.equal(q('.tvChain').dataset.next,'done')
+ assert.ok(q('.tvChain [data-step=app]').textContent.includes(run(`T('chain.app.part',{d:chainDate(${T0}+259200),n:2,m:1})`)))
+ // Abgeschlossene Kette: neue Kette nur aus einer anderen Fehlentscheidung
+ run(`TV.data={games:[__G(1,3,{hang:1})],tac:null}`)
+ assert.equal(await run('chainSync()'),false,'dieselbe Fehlentscheidung nicht doppelt');assert.equal(run('Object.keys(HJ.s.chain.items).length'),1)
+ // Empfehlung aus denselben Daten wie der Tagesplan (tacticFocus)
+ run(`TV.data={games:[__G(21,1,{mate:1}),__G(22,2,{mate:1}),__G(23,3,{hang:1})],tac:null}`)
+ assert.equal(run('chainPick().motif'),run("ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data.games,tvPuzzleRating(),0).motif"))
+ assert.equal(run('chainPick().motif'),'mate')
+ assert.equal(run("ls.get('ot-today','')"),'','Profil und Empfehlung schreiben keinen Plan')
+ // Serverseitige Bereinigung der Gelegenheiten
+ assert.match(require('child_process').execFileSync('php',[require('path').join(__dirname,'analyser_test.php')]).toString(),/PASS/)
+ }finally{
+  run(`Date.now=window.__now170;window.__SERVER=window.__srv170;api=window.__api170;TV.data=window.__tv170;delete OPEN['c-orig'];HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
+  run(`ls.set('ot-today',${JSON.stringify(keep.today)});ls.set('ot-training-events',${JSON.stringify(keep.ev)});goTab('heute')`)
+ }
+}
+async function checkProfile170(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
+ const keep={hero:run('JSON.stringify(HJ.s)'),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),tv:run('window.__tv170b=TV.data;1')}
+ try{
+ run(`ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));ls.set('ot-today','');HJ.s.rst=0;HJ.s.chain=undefined;HJ.s.study=undefined`)
+ run(`window.__G=(id,days,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-days*864e5)/1000),summary:{src:'app',mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})`)
+ run("setView('coach')")
+ const show=g=>{run(`TV.data={games:${g},tac:null};tvRender()`);return all('#tvDevelopment .tvPart').map(e=>e.dataset.part).join()}
+ // Leeres Profil: feste Reihenfolge, fehlender Umfang erklärt, keine Aussage
+ assert.equal(show('[]'),'skills,need,next,charts')
+ assert.equal(q('[data-part=skills]').textContent.includes(run("T('prof.skills.none')")),true)
+ assert.equal(q('.tvNeedWhy').textContent,run("T('dev.missing',{n:3})"))
+ assert.ok(q('[data-part=next]').textContent.includes(run("T('prof.next.none')")))
+ assert.equal(q('.tvNeedClear'),null)
+ // Abschnitte stehen im Dokument nach Profilkopf und „Meine Partien“
+ const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
+ assert.ok(pos(q('#tvgames'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
+ // Kleine Stichprobe
+ show('[__G(1,1,{mate:1})]');assert.equal(q('.tvNeedWhy').textContent,run("T('dev.missing',{n:2})"))
+ // Ausreichende Daten ohne Muster: Aussage mit Zeitraum
+ show('[__G(1,1,{}),__G(2,2,{}),__G(3,3,{})]')
+ assert.equal(q('.tvNeedWhy'),null);assert.ok(q('.tvNeedClear').textContent.includes(run('devObs().range')))
+ // Ausreichende Daten mit Muster: Stichprobe und Zeitraum
+ show('[__G(1,1,{mate:1}),__G(2,2,{mate:1}),__G(3,3,{})]')
+ assert.match(q('[data-part=need] .tvFrom').textContent,/In 2 von 3 /);assert.ok(q('[data-part=need] .tvFrom small').textContent.length>3)
+ // Belegte Fähigkeit: Nachweis, Stichprobe, Zeitraum
+ run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-05'},practised:{hold:'2026-03-06'}};tvRender()")
+ const li=all('.tvSkillList li')
+ assert.deepEqual(li.map(e=>e.dataset.goal),['take','hold'])
+ assert.ok(li[0].textContent.includes(run("T('prof.proof',{n:2,a:chainDay('2026-03-02'),b:chainDay('2026-03-05')})")))
+ assert.ok(li[1].textContent.includes(run("T('prof.practised',{d:chainDay('2026-03-06')})")))
+ // Abweichender Plan: kein Verweis; abgeschlossener Plan: Beobachtung ohne Verweis
+ run(`window.__r=ST_LEARNING.tacticFocus([],Date.now(),TV.data.games,tvPuzzleRating(),0)`)
+ const plan=done=>JSON.stringify({v:2,d:run('hjToday()'),coach:run('tdMentor().id'),tasks:[{id:'tac',action:'tac',theme:run('__r.theme'),practice:run('__r'),target:5,solved:done?5:0,done}],base:{games:0},seq:0,started:Date.now()})
+ run(`ls.set('ot-today',${JSON.stringify(plan(false))});tvRender()`);assert.ok(q('#devPlan'))
+ const fin=plan(true);run(`ls.set('ot-today',${JSON.stringify(fin)});tvRender()`)
+ assert.equal(q('#devPlan'),null,'erledigter Plan: kein Verweis');assert.match(q('[data-part=need]').textContent,/In 2 von 3 /)
+ assert.equal(run("ls.get('ot-today','')"),fin,'Profilbesuch ändert den Plan nicht')
+ const other=JSON.parse(plan(false));other.tasks[0].theme='fork';other.tasks[0].practice.motif='hang'
+ run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(other))});tvRender()`);assert.equal(q('#devPlan'),null,'abweichender Plan: kein Verweis')
+ }finally{
+  run(`TV.data=window.__tv170b;HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave();ls.set('ot-today',${JSON.stringify(keep.today)});ls.set('ot-training-events',${JSON.stringify(keep.ev)});goTab('heute')`)
+ }
+}
+function checkChapters170(w){
+ const run=s=>w.eval(s)
+ const keep=run('JSON.stringify(HJ.s)')
+ try{
+ const tile=()=>{const d=w.document.createElement('div');d.innerHTML=run("hjChapterTile(HCH.find(c=>c.id==='festung'),null)");return d}
+ const sk=(d,k)=>(d.querySelector(`[data-skill=${k}]`)||{}).textContent||''
+ run("for(const k of ['fes1','fes2']){delete HJ.s.done[k];delete HJ.s.skip[k]}HJ.s.proofs=HJ.s.proofs||{};delete HJ.s.proofs.fes1;HJ.s.stepHelp={}")
+ // Nur freigeschaltet: kein Nachweis
+ assert.equal(tile().querySelector('.jrSkills'),null)
+ // Ohne Hilfe
+ run("HJ.s.done.fes1=HJ.s.done.fes2=Date.now();HJ.s.proofs.fes1=[{id:'kpk',theme:null,help:false}];HJ.s.stepHelp={fes2:false}")
+ let d=tile()
+ assert.ok(sk(d,'solo').includes(run("trRaw('Bauer durchbringen')")));assert.ok(sk(d,'solo').includes('Mira'))
+ assert.equal(sk(d,'practised'),'');assert.equal(sk(d,'legacy'),'')
+ // Mit Hilfe: getrennt als geübt
+ run("HJ.s.proofs.fes1=[{id:'kpk',theme:null,help:true}]");d=tile()
+ assert.ok(sk(d,'practised').includes(run("trRaw('Bauer durchbringen')")));assert.ok(sk(d,'solo').includes('Mira'));assert.ok(!sk(d,'solo').includes(run("trRaw('Bauer durchbringen')")))
+ // Alter Spielstand ohne Einzelnachweis
+ run("HJ.s.proofs.fes1=[{id:'kpk',theme:null}];HJ.s.stepHelp={}");d=tile()
+ assert.equal(sk(d,'solo'),'');assert.equal(sk(d,'practised'),'');assert.equal(sk(d,'legacy'),run("T('journey.legacy')"))
+ // Übersprungen belegt nichts
+ run("HJ.s.skip.fes1=1;HJ.s.stepHelp={fes2:true}");d=tile()
+ assert.ok(!d.textContent.includes(run("trRaw('Bauer durchbringen')")));assert.ok(sk(d,'practised').includes('Mira'))
+ // Nachweis mit Hilfe-Kennzeichen; ohne Angabe bleibt das alte Format
+ assert.equal(run("JSON.stringify(ST_LEARNING.missionHits({eg:'kpk',n:1},[],{id:'kpk',help:true}))"),'[{"id":"kpk","theme":null,"help":true}]')
+ assert.equal(run("JSON.stringify(ST_LEARNING.missionHits({eg:'kpk',n:1},[],{id:'kpk'}))"),'[{"id":"kpk","theme":null}]')
+ // Keine Medaillenleiste und keine zweite Nebenabenteuerliste in der Kapitelansicht
+ run("HJ.diary=false;ls.set('ot-journey-view','classic');goTab('held')")
+ assert.equal(w.document.querySelectorAll('.nbList').length,1)
+ assert.equal(w.document.querySelectorAll('#hjJournal .jrSkills .hjstars,#hjJournal .jrSkills svg').length,0)
+ }finally{run(`HJ.s=JSON.parse(${JSON.stringify(keep)});hjSave();ls.set('ot-journey-view','map');goTab('heute')`)}
+}
+function checkTodayTrain170(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep=run("ls.get('ot-today','')")
+ try{
+ const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
+ const tac=(solved,done)=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:'',done}),end=done=>({id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:'',done})
+ const look=()=>{run("goTab('spielen');goTab('heute')");const h={next:(q('#tdnext b')||{}).textContent||'',dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
+  run("goTab('train')");const t={next:(q('#trainingFirst b')||{}).textContent||'',dur:/·\s*(.*)$/.exec((q('#trainingFirst')||{}).textContent||'')?.[1]||'',
+   greet:!!q('#today .tdhi'),scene:!!q('#today .trScene'),goal:(q('.trMentor b')||{}).textContent,cur:(q('#trainingNext .tdtx b')||{}).textContent||''};return{h,t}}
+ for(let [tasks,next,m] of [[[tac(0),end()],'Taktik',10],[[tac(5,true),end()],'Endspiel',5]]){
+  setPlan(tasks);const {h,t}=look(),want=run(`T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(x=>!x.done))})`)
+  assert.ok(m>0)
+  next=run("tdPlan().tasks.find(x=>!x.done).t");assert.equal(run("tdPlan().tasks.find(x=>!x.done).id"),tasks.find(x=>!x.done).id)
+  assert.equal(h.next,next);assert.equal(t.next,next,'gleiche nächste Aufgabe');assert.ok(t.cur.includes(next),t.cur)
+  assert.equal(h.dur,want);assert.equal(t.dur,want,'gleiche Restzeit')
+  assert.equal(h.greet,true);assert.equal(t.greet,false,'keine zweite Begrüßung');assert.equal(t.scene,false,'keine zweite Bildfläche')
+  assert.equal(t.goal,run("T('train.goal')"))
+  assert.ok(q('#trJumpFree'),'Sprunglink bleibt');assert.ok(q('#trainingStart'))
+ }
+ // Planabschluss: keine nächste Aufgabe, keine Restzeit
+ setPlan([tac(5,true),end(true)]);const {h,t}=look()
+ assert.equal(h.next,'');assert.equal(t.next,'');assert.equal(h.dur,'');assert.equal(q('#trainingFirst'),null)
+ // Ohne Vorgeschichte neutral: kein „gestern“
+ assert.equal(run("tdReason({action:'study',set:'later'})"),'')
+ }finally{run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)}
+}
 async function checkOpen169(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
  const A=()=>q('#prepa').click(),B=()=>q('#prepb').click(),tap=sq=>run(`tap('${sq}')`)
@@ -1955,7 +2186,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkThinkB(w);await checkOrientC(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")

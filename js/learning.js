@@ -143,7 +143,7 @@
    const quota=Array.from({length:task.n},(_,i)=>task.th[i%task.th.length]).filter(t=>t===theme).length;
    if(previous.filter(h=>h.theme===theme).length>=quota)return previous;
   }
-  return previous.concat({id:event.id,theme});
+  return previous.concat(typeof event.help==='boolean'?{id:event.id,theme,help:event.help}:{id:event.id,theme});
  }
  // Start the other colour before lengthening the first line. Due reviews keep priority.
  function dailyOpening(rep,lm,mentor,now){

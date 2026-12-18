@@ -220,6 +220,7 @@ function tdRender(){
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
  <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
+ ${first?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">

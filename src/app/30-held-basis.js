@@ -153,7 +153,8 @@ function hjCount(k,event){
  hjArm()
  const targets=[hjActive(),...(typeof hjSideAll=='function'?hjSideAll():[])].filter(a=>a&&a.task.type==='count'&&a.task.m===k)
  for(const a of targets){
-  if(!hjEvidence(a))continue
+  // 1.70.0: Schritte ohne Einzelnachweis merken sich nur, ob Hilfe im Spiel war.
+  if(!hjEvidence(a)){if(typeof event?.help==='boolean'){const h=HJ.s.stepHelp||={};h[a.k]=!!(h[a.k]||event.help)}continue}
   const hits=hjHits(a)
   HJ.s.proofs=HJ.s.proofs||{}
   HJ.s.proofs[a.k]=HJ.train&&HJ.train!==a.k?hits:ST_LEARNING.missionHits(a.task,hits,event)
@@ -207,6 +208,7 @@ function hjEnd(){
  const xp=won?100+20*st:draw?60:30;
  if(need=='play'||(need=='win'&&won)||need=='face'){
   if(need=='face'||s.k=='dorf4')HJ.s.res[s.k]=won?'win':draw?'draw':'loss';
+  (HJ.s.stepHelp||={})[s.k]=(CO.used||0)>0;
   if(need=='face'&&(won||draw)&&s.reward)HJ.s.title=HL(s,'reward');
   hjDone(s,xp,won?HJT('win',{n:nm}):need=='face'?HJT('faced'):HJT('played'));
  }else{HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();hjToast(draw?HJT('drawm'):HJT('lost'),xp)}

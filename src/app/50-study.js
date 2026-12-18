@@ -326,6 +326,7 @@ function studyFinish(){
  const s=STUDY
  if(s.done)return
  s.done=true;hintSq=null
+ if(s.goal==='open'&&s.kind==='chain'){chainDone(s);draw();return}
  if(s.goal==='open'){
   const log=HJ.s.study||={},r=(log.mixed||={})[s.id]||={},today=hjToday()
   // Späterer Erfolg getrennt von der ersten Entscheidung; ohne Hilfe nur, wenn auch kein Fehlversuch vorlag.
@@ -395,6 +396,7 @@ function studyNext(){
  if(s.shown&&!s.entry){
   studyLoad();s.help=true;draw();return
  }
+ if(s.kind==='chain')return goTab('trainer')
  if(studyOffer())return goTab('train')
  if(s.i+1<s.ids.length){s.i++;return studyLoad()}
  if(exDef(s.kind)){
@@ -469,16 +471,21 @@ function studyExtras(extras){
 {const e0=extEnter;extEnter=function(m){const r=e0.apply(this,arguments);if(m!=='study')$('studyco')?.remove();return r}}
 
 // Profilaussagen bleiben auf die drei tatsächlich geprüften Motive beschränkt.
+// Je Aussage: Nachweis (ohne Hilfe, neue Stellung), Stichprobe (Zahl der Stellungen) und Zeitraum.
 function studyProfile(){
  const log=HJ.s?.study
  if(!log)return ''
- const rows=[]
+ const rows=[],day=d=>{try{return chainDay(d)}catch(e){return d}}
  for(const goal of ['take','hold','mate']){
-  const clean=Object.keys(log.clean||{}).some(k=>STUDY_BANK[k]?.[2]===goal)
-  if(!clean&&!log.practised?.[goal])continue
-  const label=log.transfer?.[goal]?'skill.transfer':clean?'learn.clean':'skill.practice'
-  rows.push(`<p><b>${esc(T('skill.'+goal))}</b> · ${esc(T(label))}</p>`)
+  const ids=Object.keys(log.clean||{}).filter(k=>STUDY_BANK[k]?.[2]===goal)
+  if(!ids.length&&!log.practised?.[goal])continue
+  const label=log.transfer?.[goal]?'skill.transfer':ids.length?'learn.clean':'skill.practice'
+  const days=ids.map(k=>log.clean[k]).sort(),n=new Set(ids.map(studyPosition)).size
+  const proof=ids.length?T('prof.proof',{n,a:day(days[0]),b:day(days[days.length-1])}):T('prof.practised',{d:day(log.practised[goal])})
+  rows.push(`<li data-goal="${goal}"><b>${esc(T('skill.'+goal))}</b> · ${esc(T(label))}<small>${esc(proof)}</small></li>`)
  }
- if(log.game)rows.push(`<p>${esc(T('skill.used'))} · ${esc(log.game.day)}</p><button class="btn" type="button" id="studyGameReplay">${esc(T('learn.game'))}</button>`)
- return rows.length?`<details class="tbox"><summary>${esc(T('learn.title'))}</summary>${rows.join('')}</details>`:''
+ const solo=Object.values(log.mixed||{}).filter(r=>r.solo).map(r=>r.solo).sort()
+ if(solo.length)rows.push(`<li data-goal="open"><b>${esc(T('open.tile'))}</b> · ${esc(T('learn.clean'))}<small>${esc(T('prof.proof',{n:solo.length,a:day(solo[0]),b:day(solo[solo.length-1])}))}</small></li>`)
+ if(log.game)rows.push(`<li data-goal="game"><b>${esc(T('skill.used'))}</b><small>${esc(T('prof.game',{d:day(log.game.day)}))}</small><button class="btn" type="button" id="studyGameReplay">${esc(T('learn.game'))}</button></li>`)
+ return rows.length?`<ul class="tvSkillList">${rows.join('')}</ul>`:''
 }
