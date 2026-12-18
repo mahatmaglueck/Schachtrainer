@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.72.0 – 2026-12-18
+- „Gemischte Aufgaben“ bieten jetzt 70 eigenständige Stellungen – zehn je Motiv, je fünf mit Weiß und Schwarz, in drei Schwierigkeitsstufen. Bisherige Aufgaben und Ergebnisse bleiben erhalten.
+- Neue Stellungen kommen zuerst. Fehlentscheidungen oder Aufgaben mit Hilfe kehren nach frühestens zwei Tagen bewusst wieder, bis du sie ohne Hilfe löst. Dieselbe Aufgabe kommt nicht zweimal hintereinander.
+- Eine Denkroutine in fünf Schritten über alle Stufen: Was hat sich verändert? Was droht mir? Was kann ich gewinnen? Wie könnte mein Gegner antworten? Ist mein Zug danach sicher? Am Brett steht immer nur die passende Frage, mit ihrem Schritt in der Routine. Fridolin siezt dabei durchgehend.
+
 ## 1.71.0 – 2026-12-18
 - Hilfe und Bewertung passen jetzt immer zusammen: Wenn Oma Erna einen Zug vormacht, löst dieser Zug die Aufgabe – auch in Stellungen aus deinen eigenen Partien. Der Zug aus der Analyse wird bevorzugt, gleichwertig sichere Züge zählen ebenfalls.
 - Zuverlässigere Zugbewertung: Schlagabtausch, Fesselungen, Gegenangriffe, Ablenkungen und Opfer mit Mattfolge werden berücksichtigt. Ist ein Zug nicht sicher zu beurteilen, gibt es eine Erklärung statt eines Fehlers. Eine Gegenantwort wird nur gezeigt, wenn sie wirklich etwas widerlegt.

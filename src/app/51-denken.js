@@ -57,21 +57,37 @@ function thinkQuestion(g){
  if(g.history().length)return 1
  return 4
 }
+/* 1.72.0 (28): eine Denkroutine über alle Stufen.
+   1 Was hat sich durch den letzten Zug verändert? · 2 Was droht mir? · 3 Was kann ich gewinnen? · 4 Wie könnte mein Gegner antworten? · 5 Ist mein Zug danach sicher?
+   Je Situation genau eine Frage (thinkStep). Schach und Matt zuerst, ohne bekannten letzten Zug entfällt Schritt 1.
+   Mentoren setzen ihren Schwerpunkt innerhalb der Routine: Gustav 1, Theo 3, Fridolin 4 (Sie-Form), Erna und Irina 5. */
+const THINK_STEP={1:1,2:2,7:2,3:3,6:3,4:3,5:4}
+function thinkStep(g,mentor){
+ const k=thinkPick(g)
+ if(k===2||k===6||k===7||!mentor)return THINK_STEP[k]
+ const caps=g.moves({verbose:true}).some(m=>m.captured)
+ if(mentor==='gustav'&&g.history().length)return 1
+ if(mentor==='erna'&&caps)return 5
+ return{theo:3,fridolin:4,irina:5}[mentor]||THINK_STEP[k]
+}
+// Fridolin siezt – auch bei den allgemeinen Fragen.
+const thinkQ=(k,mentor)=>T('think.q'+k+(mentor==='fridolin'?'.sie':''))
 function thinkText(g,mentor){
  const k=thinkPick(g)
  // Abwehr hat Vorrang, auch vor dem Schwerpunkt des Mentors.
- if(k===2||k===6||k===7||!mentor)return T('think.q'+k)
+ if(k===2||k===6||k===7||!mentor)return thinkQ(k,mentor)
  const all=g.moves({verbose:true}),caps=all.filter(m=>m.captured)
  if(mentor==='gustav'&&g.history().length)return T('think.gustav')
  if(mentor==='erna'&&caps.length){const t=caps[0].piece;return T(t==='r'?'think.erna.r':t==='q'?'think.erna.q':'think.erna')}
  if(mentor==='theo')return T(all.filter(m=>m.captured||/[+#]/.test(m.san)).length>=2?'think.theo2':'think.theo')
  if(mentor==='fridolin')return T('think.fridolin')
  if(mentor==='irina')return T(caps.length?'think.irina.x':'think.irina')
- return T('think.q'+k)
+ return thinkQ(k,mentor)
 }
 function thinkHTML(g,mentor){
  if(thinkState().off)return`<span class="thinkQ"><button type="button" class="btn thinkShow" data-think>${esc(T('think.show'))}</button></span>`
- return`<span class="thinkQ">${esc(thinkText(g,mentor))}</span>`
+ const n=thinkStep(g,mentor)
+ return`<span class="thinkQ" data-step="${n}">${esc(thinkText(g,mentor))}</span><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small>`
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-think]');if(!b)return;e.preventDefault();thinkOn();draw()})
 // Übersehene Wirkung eines Zugs, nur mit legalen Antworten aus der Bibliothek.
