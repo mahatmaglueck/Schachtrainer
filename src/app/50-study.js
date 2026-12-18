@@ -492,8 +492,9 @@ function studyProfile(grouped=false){
   const label=log.transfer?.[goal]?'skill.transfer':ids.length?'learn.clean':'skill.practice'
   const days=ids.map(k=>log.clean[k]).sort(),n=new Set(ids.map(studyPosition)).size
   const proof=ids.length?T('prof.proof',{n,a:day(days[0]),b:day(days[days.length-1])}):T('prof.practised',{d:day(log.practised[goal])})
+  const solid=n>=3&&new Set(days).size>=2
   const group=ids.length?rows:practice
-  group.push(`<li data-goal="${goal}"><b>${esc(T('skill.'+goal))}</b> · ${esc(T(label))}<small>${esc(proof)}</small></li>`)
+  group.push(`<li data-goal="${goal}"><b>${esc(T('skill.'+goal))}</b> · ${esc(T(label))}${solid?' · '+esc(T('prof.solid')):''}<small>${esc(proof)}</small></li>`)
  }
  const solo=Object.values(log.mixed||{}).filter(r=>r.solo).map(r=>r.solo).sort()
  if(solo.length)rows.push(`<li data-goal="open"><b>${esc(T('open.tile'))}</b> · ${esc(T('learn.clean'))}<small>${esc(T('prof.proof',{n:solo.length,a:day(solo[0]),b:day(solo[solo.length-1])}))}</small></li>`)
