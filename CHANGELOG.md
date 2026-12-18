@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.62.0 – 2026-12-18
+- Verlässliche Rückmeldung am Brett: Ein Fehler in einer früheren Aufgabe färbt spätere Antworten nicht mehr ein. „Ohne Hilfe“ gilt je Stellung; Trainerprüfungen werten weiterhin die ganze Runde.
+- Tipp und Lösung sind getrennt. Tipps lenken die Aufmerksamkeit in Stufen, ohne einen Zug vorzuspielen. Erst „Lösung zeigen“ nennt Zug und Grund – eine gezeigte Lösung zählt nicht als selbstständig gelöst.
+- Bei „Schlagen oder warten?“ zählen nur der Schlag und „Nicht schlagen“. Andere Züge verraten nichts und erinnern an die Entscheidung.
+- Eine abgeschlossene Lernprobe zählt einmal am Tag für Tagesplan, Trainingstag und Tagesziel. Erneutes Öffnen gibt keinen weiteren Schritt.
+- Die Lernprobe bleibt bei 1/3 bis 3/3. Nach Fehlern gibt es danach eine freiwillige Zusatzaufgabe mit der anderen Farbe.
+
 ## 1.61.0 – 2026-12-18
 - Kurze Entscheidungen am Brett ohne Wertungsdruck. An einem späteren Tag kannst du dieselben Ideen mit Schwarz erproben.
 - Reiseaufgaben zählen passende Motive aus verschiedenen Stellungen und das geforderte Endspiel. Bei Fridolin gibt es Ersatzbeispiele, bei Vera zunächst drei Züge mit Schwarz.

@@ -409,6 +409,186 @@ async function checkPackC(w){
  assert.equal(run('SP.say'),'')
  run("reqId++;ls.set('ot-spsave','');setView('coach')")
 }
+// Paket A (1.62.0): Rückmeldung je Stellung, Tipp und Lösung getrennt, neutrale Züge, Zählregel, feste Rundenlänge.
+async function checkStudyA(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
+ const keep={hero:run("JSON.stringify(HJ.s)"),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),sp:run("ls.get('ot-spsave','')"),coach:run("ls.get('ot-coach','')")}
+ const tap=sq=>run(`tap('${sq}')`)
+ const key=sq=>{const b=q('#board');b.__kbSq=sq;b.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}
+ const A=()=>q('#prepa').click(),B=()=>q('#prepb').click()
+ const vis=id=>!q('#'+id).classList.contains('hide')
+ const label=()=>txt('#olabel'),HELP=run("trRaw('Gelöst – mit Hilfe.')"),CLEAN=run("T('learn.clean')")
+ const fresh=tasks=>{
+  run("HJ.s.study={};HJ.s.day={d:'',n:0};HJ.s.trainDays={};HJ.s.eloH=[];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));hjSave();window.__d0=trainingHistory(trainingDay(Date.now()))[trainingDay(Date.now())]||0")
+  run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:0,started:Date.now()}))`)
+ }
+ const studyTask={id:'study',ic:'tac',action:'study',set:'intro',min:3},tac={id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:0,min:5},end={id:'end',ic:'end',action:'end',eg:'kq',min:5}
+ const plan=()=>{const P=run("JSON.stringify(tdPlan().P)");const p=JSON.parse(P);return p.tasks.filter(t=>t.done).length+'/'+p.tasks.length}
+ const goal=()=>run("HJ.s.day.d===hjToday()?HJ.s.day.n:0"),days=()=>run("(HJ.s.trainDays||{})[trainingDay(Date.now())]||0")-run("__d0")
+ const fen=()=>run('STUDY.g.fen()')
+ // STUDY_REPORT=1 meldet jeden Abschnitt einzeln (Vorher-Nachher-Tabelle), sonst bricht der Test ab.
+ const sec=(n,f)=>{try{f();if(process.env.STUDY_REPORT)console.log('OK   '+n)}catch(e){if(!process.env.STUDY_REPORT)throw e;console.log('FAIL '+n+' · '+String(e.message).split('\n').filter(Boolean).slice(0,3).join(' ').slice(0,200))}}
+
+ sec("01 · Einzelaufgabe und Prüfungsrunde getrennt",()=>{
+ // 01 · Einzelaufgabe und Prüfungsrunde getrennt
+ fresh([studyTask,tac,end])
+ run("studyStart('intro')")
+ assert.equal(run('STUDY.id'),'take')
+ A();assert.equal(run('STUDY.help'),true,'Nicht schlagen bei freiem Springer ist ein Fehlversuch')
+ tap('a1');tap('a6');assert.equal(label(),HELP,'01 Schritt 1: mit Hilfe')
+ B();assert.equal(run('STUDY.id'),'hold');A()
+ assert.equal(label(),CLEAN,'01 Schritt 2: früherer Fehler verfälscht die Rückmeldung nicht')
+ B();assert.equal(run('STUDY.id'),'mate');tap('g6');tap('g7')
+ assert.ok(run('STUDY.g.in_checkmate()'));assert.equal(label(),CLEAN,'01 Schritt 3: ohne Hilfe')
+ assert.equal(run("JSON.stringify(Object.keys(HJ.s.study.clean).sort())"),'["hold","mate"]')
+ })
+ sec("05 · Länge der Grundrunde bleibt 3, Zusatzaufgabe getrennt",()=>{
+ fresh([studyTask,tac,end])
+ run("studyStart('intro')");A();tap('a1');tap('a6');B();A();B();tap('g6');tap('g7')
+ assert.ok(txt('#oprogtx').endsWith('3 / 3'),txt('#oprogtx'))
+ assert.equal(run("JSON.stringify(STUDY.extra)"),'["takeB"]')
+ assert.ok(txt('#otext').includes(run("T('learn.extra.b')")))
+ assert.equal(txt('#prepa'),run("T('learn.extra.go')"));assert.equal(txt('#prepb'),run("T('train.back')"))
+ assert.equal(w.document.querySelectorAll('#preprow .pri').length,1)
+ A();assert.equal(run('STUDY.phase'),'extra');assert.equal(run('STUDY.id'),'takeB')
+ assert.ok(txt('#oprogtx').startsWith(run("T('learn.extra')")),txt('#oprogtx'));assert.ok(txt('#oprogtx').endsWith('1 / 1'))
+ tap('h8');tap('h3');assert.equal(label(),CLEAN,'01 Zusatz: Turm h8 → h3 ohne Hilfe')
+ assert.ok(run("!!HJ.s.study.extra.takeB&&!HJ.s.study.clean.takeB&&!HJ.s.study.clean.take"),'Zusatzaufgabe ändert die ursprüngliche Bewertung nicht')
+ assert.equal(goal(),1);assert.equal(plan(),'1/3')
+ B();assert.equal(run('view'),'training')
+ // Mehrere Fehler: höchstens eine Zusatzstellung je Motiv, Ablehnen kostet nichts
+ fresh([studyTask,tac,end])
+ run("studyStart('intro')");A();tap('a1');tap('a6');B();tap('a1');tap('a6');tap('a1');tap('a6');A();B();tap('g6');tap('h6');tap('g6');tap('h6');tap('g6');tap('g7')
+ assert.ok(txt('#oprogtx').endsWith('3 / 3'),txt('#oprogtx'))
+ assert.equal(run("JSON.stringify(STUDY.extra)"),'["takeB","holdB","mateB"]')
+ B();assert.equal(run('view'),'training');assert.equal(plan(),'1/3');assert.equal(goal(),1)
+ })
+ sec("04 · Plan, Trainingstag und Tagesziel je einmal",()=>{
+ fresh([studyTask,tac,end])
+ run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7')
+ assert.equal(plan(),'1/3');assert.equal(goal(),1,'Tagesziel 1/3');assert.equal(days(),1)
+ B();assert.equal(run('view'),'training')
+ })
+ sec("Neuladen: gespeicherter Stand unverändert",()=>{
+ // Neuladen: gespeicherter Stand unverändert
+ run("HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))")
+ assert.equal(plan(),'1/3');assert.equal(goal(),1);assert.equal(days(),1)
+ })
+ sec("Erneutes Öffnen und Abschließen am selben Tag: kein zusätzlicher Schritt",()=>{
+ // Erneutes Öffnen und Abschließen am selben Tag: kein zusätzlicher Schritt
+ run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7');B();B()
+ assert.equal(goal(),1);assert.equal(days(),1);assert.equal(plan(),'1/3')
+ assert.equal(run("tdEvents().items.filter(e=>e.kind==='study').length"),1)
+ })
+ sec("Doppelklick auf die letzte Antwort",()=>{
+ // Doppelklick auf die letzte Antwort
+ run("HJ.s.study.unit={}");run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7');tap('g6');tap('g7');A();A()
+ assert.equal(goal(),2)
+ })
+ sec("Tageswechsel: neuer Tag, neuer Schritt",()=>{
+ // Tageswechsel: neuer Tag, neuer Schritt
+ run("HJ.s.study.unit.intro='2000-01-01';HJ.s.day={d:'2000-01-01',n:3}")
+ run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7')
+ assert.equal(goal(),1)
+ })
+ sec("Mentorwechsel: erledigter Planpunkt bleibt erledigt",()=>{
+ // Mentorwechsel: erledigter Planpunkt bleibt erledigt
+ run("{const P=JSON.parse(ls.get('ot-today','null'));P.coach='niemand';ls.set('ot-today',JSON.stringify(P))}")
+ {const p=JSON.parse(run("JSON.stringify(tdPlan().P)"));assert.ok(p.tasks.find(t=>t.id==='study')?.done)}
+ })
+ sec("Runde außerhalb des Plans und abgeschlossener Plan: nur Tagesziel und Trainingstag",()=>{
+ // Runde außerhalb des Plans und abgeschlossener Plan: nur Tagesziel und Trainingstag
+ fresh([tac,end]);run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7')
+ assert.equal(plan(),'0/2');assert.equal(goal(),1);assert.equal(days(),1)
+ fresh([Object.assign({},tac,{done:true}),Object.assign({},end,{done:true})]);run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7')
+ assert.equal(plan(),'2/2');assert.equal(goal(),1)
+ })
+ sec("Laufende Partie bleibt offen und gespeichert",()=>{
+ // Laufende Partie bleibt offen und gespeichert
+ run("ls.set('ot-spsave',JSON.stringify({c:'lotte',side:'w',m:['e2e4'],ck:0,tc:'',say:''}))")
+ fresh([{id:'resume',ic:'play',action:'resume',bot:'lotte',min:5},studyTask]);run("studyStart('intro')");tap('a1');tap('a6');B();A();B();tap('g6');tap('g7')
+ assert.equal(plan(),'1/2');assert.ok(JSON.parse(run("ls.get('ot-today','')")).tasks.find(t=>t.id==='resume').done!==true)
+ assert.ok(run("ls.get('ot-spsave','')").includes('e2e4'))
+
+ })
+ sec("03 · Neutrale Züge bei der Ja-Nein-Frage",()=>{
+ // 03 · Neutrale Züge bei der Ja-Nein-Frage
+ fresh([studyTask]);run("studyStart('intro');STUDY.i=1;studyLoad()")
+ const f0=fen();tap('a1');tap('a2')
+ assert.equal(fen(),f0,'Neutraler Zug lässt die Stellung unverändert')
+ assert.ok(run('!STUDY.help&&!STUDY.tried&&!STUDY.done&&!hintSq'))
+ assert.equal(txt('#otext'),'Entscheide, ob dein Turm den Springer sicher schlagen kann.')
+ assert.ok(!txt('#otext').includes('b7'),'verrät keine Lösung')
+ key('a1');key('a3');assert.equal(fen(),f0,'Tastatur wie Touch');assert.ok(run('!STUDY.help'))
+ key('a1');key('a6');assert.ok(run("STUDY.help&&!STUDY.done"));assert.ok(txt('#otext').includes('a1 → a6 · b7 → a6'),txt('#otext'))
+ A();assert.equal(label(),HELP);assert.equal(run("!!HJ.s.study.clean?.hold"),false)
+ run("STUDY.i=0;studyLoad()");tap('a1');tap('a6');assert.equal(label(),CLEAN,'Gegenrichtung: freie Schlagstellung')
+ run("studyStart('later');STUDY.i=2;studyLoad()")
+ assert.equal(run('STUDY.id'),'takeB');tap('h8');tap('h7')
+ assert.equal(txt('#otext'),'Entscheide, ob dein Turm den Läufer sicher schlagen kann.')
+
+ })
+ sec("02 · Tipp und Lösung getrennt",()=>{
+ // 02 · Tipp und Lösung getrennt
+ fresh([studyTask]);run("studyStart('intro');STUDY.i=2;studyLoad()")
+ const m0=fen(),ev0=run("tdEvents().items.length")
+ assert.equal(txt('#prepa'),run("trRaw('Tipp')"));assert.ok(!vis('prepb'),'Lösung erst nach dem ersten Tipp')
+ A();assert.equal(fen(),m0,'Tipp simuliert keinen Zug');assert.ok(run('STUDY.help&&!STUDY.done'))
+ assert.equal(txt('#otext'),'Welche Fluchtfelder hat der schwarze König?')
+ assert.ok(vis('prepb'));assert.equal(txt('#prepb'),'Lösung zeigen')
+ A();assert.equal(txt('#otext'),'Welche Felder deckt dein König auf f6?')
+ A();assert.equal(txt('#otext'),'Versuche es mit der Dame auf g6.');assert.equal(run('hintSq'),'g6');assert.ok(!vis('prepa'))
+ B();assert.ok(run('STUDY.done&&STUDY.shown&&STUDY.g.in_checkmate()'))
+ assert.equal(q('#otext').firstChild.textContent,'Dame g7 setzt matt. Dein König schützt die Dame. Der schwarze König hat kein Fluchtfeld.')
+ assert.equal(label(),run("T('learn.shown')"))
+ assert.ok(run("!HJ.s.study.clean?.mate"),'vorgespielte Lösung ist kein selbstständiger Erfolg')
+ assert.equal(run("tdEvents().items.filter(e=>e.kind==='tac').length"),0,'keine Taktikwertung')
+ })
+ sec("Tipp, danach selbst gezogen: mit Hilfe",()=>{
+ // Tipp, danach selbst gezogen: mit Hilfe
+ run("STUDY.i=2;studyLoad()");A();tap('g6');tap('g7');assert.equal(label(),HELP)
+ })
+ sec("Falscher Zug zeigt keine Lösung",()=>{
+ // Falscher Zug zeigt keine Lösung
+ run("STUDY.i=2;studyLoad()");tap('g6');tap('h6')
+ assert.ok(run('STUDY.help&&!STUDY.done&&!STUDY.shown'));assert.equal(txt('#otext'),run("T('learn.wrong')"));assert.ok(!txt('#otext').includes('g7'))
+ })
+ sec("Hinweise passen zur jeweiligen Stellung",()=>{
+ // Hinweise passen zur jeweiligen Stellung
+ for(const id of ['mate','mateB','finish','save','promote','defend']){
+  const r=JSON.parse(run(`(()=>{STUDY={kind:'intro',base:['${id}'],ids:['${id}'],extra:[],res:[],phase:'base',i:0};studyLoad();
+   const s=STUDY,g=s.g,from=s.move.slice(0,2),to=s.move.slice(2,4),me=g.get(from).color,foe=me==='w'?'b':'w',out={tips:s.plan.tips,sol:s.plan.sol,ok:[]}
+   const sq=t=>(t.match(/\\b[a-h][1-8]\\b/g)||[])
+   if(s.goal==='mate'){const k=studyFind(g,(p)=>p.type==='k'&&p.color===foe)[0];const c=sq(s.plan.tips[1])[0];out.ok.push(s.plan.tips[0]===T('learn.tip.flight.'+foe),!!k,g.get(c)?.color===me&&studyHits(g,c,to,from));const a=new Chess(g.fen());mvUci(a,s.move);out.ok.push(a.in_checkmate())}
+   if(s.goal==='save'){const att=sq(s.plan.tips[1])[0];out.ok.push(g.get(att)?.color===foe&&studyHits(g,att,from));const a=new Chess(g.fen());mvUci(a,s.move);out.ok.push(!studyHits(a,att,to))}
+   if(s.goal==='promote'){const k=studyFind(g,(p)=>p.type==='k'&&p.color===foe)[0];out.ok.push(to[1]==='8'&&Math.max(Math.abs(k.charCodeAt(0)-to.charCodeAt(0)),Math.abs(+k[1]-+to[1]))>1)}
+   if(s.goal==='defend'){const [a,b]=sq(s.plan.tips[1]);out.ok.push(g.get(a)?.type==='q'&&g.get(a).color===foe&&studyBetween(a,b).join()===to)}
+   out.ok.push(g.get(sq(s.plan.tips.at(-1))[0])?.color===me&&sq(s.plan.tips.at(-1))[0]===from)
+   return JSON.stringify(out)})()`))
+  assert.ok(r.ok.length>1&&r.ok.every(Boolean),id+': '+JSON.stringify(r))
+  assert.ok(r.tips.length>=1&&r.sol,id)
+ }
+
+ })
+ sec("01 · Fridolins zweiteilige Lernprobe, Freischaltung nur nach selbstständiger Runde",()=>{
+ // 01 · Fridolins zweiteilige Lernprobe, Freischaltung nur nach selbstständiger Runde
+ run("ls.set('ot-hjlock','1');for(const s of HSTEPS)HJ.s.done[s.k]=1;HJ.s.exam={__init:1,erna:'alt',theo:'ok'};HJ.s.exTry={}")
+ assert.equal(run("exReady('fridolin')"),true)
+ run("studyStart('fridolin')");assert.equal(run("JSON.stringify(STUDY.ids)"),'["holdB","takeB"]')
+ tap('h8');tap('h3');A();assert.equal(label(),HELP)
+ B();assert.equal(run('STUDY.id'),'takeB');tap('h8');tap('h3')
+ assert.equal(label(),CLEAN,'Teil zwei bekommt positives Feedback');assert.equal(run("exPassed('fridolin')"),false)
+ assert.equal(run("JSON.stringify(STUDY.extra)"),'[]','Prüfung ohne Zusatzaufgaben')
+ assert.ok(txt('#oprogtx').endsWith('2 / 2'))
+ assert.equal(txt('#prepb'),run("T('learn.test')"));B()
+ assert.equal(run('STUDY.i'),0);A();B();tap('h8');tap('h3')
+ assert.equal(run("exPassed('fridolin')"),true);assert.equal(run("exState().erna"),'alt','bereits freigeschaltete Trainer bleiben')
+
+ })
+ run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
+ for(const [k,v] of [['ot-today',keep.today],['ot-training-events',keep.ev],['ot-spsave',keep.sp]])run(`ls.set('${k}',${JSON.stringify(v)})`)
+ run("goTab('heute')")
+}
 async function checkPackD(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  // 13: klassische Reiseansicht – eigene Aktion „Zu den Kapiteln“, Reiterbeschriftung „Kapitel“ unverändert
@@ -1196,7 +1376,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);await checkStudyA(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
