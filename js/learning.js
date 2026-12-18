@@ -131,5 +131,31 @@
   }
   return best||pick;
  }
- return{tacticFocus,gameSample,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
+ // One piece of evidence per puzzle. Repeated single-theme missions still need distinct IDs.
+ function missionHits(task,previous,event){
+  if(!event?.id||previous.some(h=>h.id===event.id)||previous.length>=task.n)return previous;
+  let theme=null;
+  if(task.eg){if(task.eg!==event.id)return previous}
+  else if(task.th?.length){
+   const tags=event.themes||[];
+   theme=tags.includes(event.focus)?event.focus:tags.length===1?tags[0]:null;
+   if(!task.th.includes(theme))return previous;
+   const quota=Array.from({length:task.n},(_,i)=>task.th[i%task.th.length]).filter(t=>t===theme).length;
+   if(previous.filter(h=>h.theme===theme).length>=quota)return previous;
+  }
+  return previous.concat({id:event.id,theme});
+ }
+ // Start the other colour before lengthening the first line. Due reviews keep priority.
+ function dailyOpening(rep,lm,mentor,now){
+  const standard=next(rep,lm,mentor,now);
+  if(standard?.review)return standard;
+  const first=rep[0];
+  if(first&&segment(lm[first.line.name],first.side,3)?.days?.length){
+   const i=rep.findIndex(r=>r.side!==first.side);
+   if(i>=0&&!segment(lm[rep[i].line.name],rep[i].side,3)?.days?.length)
+    return next(rep,lm,mentor,now,i);
+  }
+  return standard;
+ }
+ return{missionHits,dailyOpening,tacticFocus,gameSample,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
 });

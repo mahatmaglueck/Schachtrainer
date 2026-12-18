@@ -109,3 +109,21 @@ test('Partien und Training gemeinsam auswerten, nach zwei Erfolgen neu gewichten
  assert.equal(focus(wins.map(e=>({...e,t:t-4*L.DAY}))).hits,2)
  assert.equal(focus(sample(['help','clean'],'hangingPiece')).hits,2)
 })
+
+test('Reise prüft Motiv, unterschiedliche Aufgaben und Endspiel-ID',()=>{
+ const task={m:'tac',th:['fork','pin'],n:2},a={id:'a',themes:['fork','pin'],focus:'fork'}
+ const hits=L.missionHits(task,[],a)
+ assert.deepEqual(hits,[{id:'a',theme:'fork'}])
+ for(const b of [{...a,focus:'pin'},{...a,id:'b'},{id:'b',themes:['mateIn1']},{id:'b',themes:a.themes}])
+  assert.deepEqual(L.missionHits(task,hits,b),hits)
+ assert.equal(L.missionHits(task,hits,{id:'b',themes:['pin']}).length,2)
+ const end={m:'end',n:1,eg:'kpk'}
+ assert.equal(L.missionHits(end,[],{id:'kqk'}).length,0)
+ assert.equal(L.missionHits(end,[],{id:'kpk'}).length,1)
+})
+test('Tagesplan bietet Schwarz nach dem ersten selbständigen Abruf an',()=>{
+ const e=rec(null,3,'recall')
+ assert.equal(L.dailyOpening(rep,{Italian:e},'erna',t).count,3)
+ assert.equal(L.dailyOpening(rep,{Italian:e},'erna',t).rep,1)
+ assert.equal(L.dailyOpening(rep,{Italian:e},'erna',t+2*L.DAY).review,true)
+})

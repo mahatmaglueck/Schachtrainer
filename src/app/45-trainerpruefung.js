@@ -1,5 +1,5 @@
 /* ================= Trainer-Prüfungen: der alte Lehrer als Gegner =================
-   Den nächsten Trainer gibt es erst, wenn du deinen bisherigen Lehrer schlägst und dabei seinen Aspekt erfüllst.
+   Alternativ zum Duell genügt eine fehlerfreie Lernprobe am Hauptbrett.
    Gilt nur für Trainer, die beim Update noch gesperrt waren (bereits freigeschaltete bleiben: HJ.s.exam[id]='alt').
    Der Lehrer spielt auf deiner Elo + 100 – die Hürde ist der Aspekt, nicht die Spielstärke.
    Nach drei Versuchen mit erfülltem Aspekt, aber ohne Sieg, reicht auch ein Remis. */
@@ -69,10 +69,10 @@ async function exAfter(){
 {const r0=renderCoaches;renderCoaches=function(){const r=r0.apply(this,arguments);try{exCoachList()}catch(e){stErr(e)}return r}}
 function exCoachList(){
  const el=$('colist');if(!el)return;
- EX_CHAIN.forEach(d=>{if(!exReady(d.id))return;const i=COACHES.findIndex(c=>c.id==d.id),row=el.children[i];if(!row)return;const T=exTries(d.id),old=exCo(d.by);
+ EX_CHAIN.forEach(d=>{if(!exReady(d.id))return;const i=COACHES.findIndex(c=>c.id==d.id),row=el.children[i];if(!row)return;const tries=exTries(d.id),old=exCo(d.by);
   row.classList.remove('lockd');row.classList.add('exready');const box=document.createElement('div');box.className='exbox';
-  box.innerHTML=`<p><b>${esc(stT(['Prüfung bei {n}','Exam with {n}']).replace('{n}',old.n))}:</b> ${esc(stT(d.t))}. ${esc(stT(d.r))}</p>${T.n?`<small>${esc(stT(['Versuche: {n}','Attempts: {n}']).replace('{n}',T.n))}</small>`:''}<div class="cobtns"><button class="btn pri" data-ex="${d.id}">${esc(stT(['Prüfung antreten','Take the exam']))}</button></div>`;
-  row.appendChild(box);box.querySelector('[data-ex]').onclick=e=>{e.stopPropagation();closeCoaches();exStart(d.id)}})}
+  box.innerHTML=`<p><b>${esc(stT(['Prüfung bei {n}','Exam with {n}']).replace('{n}',old.n))}</b></p><p>${esc(T('learn.'+({erna:'save',theo:'promote',fridolin:'ask',irina:'defend'})[d.id]))}</p><details><summary>${esc(T('learn.duel'))} · ${esc(stT(d.t))}</summary><p>${esc(stT(d.r))}</p></details>${tries.n?`<small>${esc(stT(['Versuche: {n}','Attempts: {n}']).replace('{n}',tries.n))}</small>`:''}<div class="cobtns"><button class="btn pri" data-study>${esc(T('learn.test'))}</button><button class="btn" data-ex="${d.id}">${esc(T('learn.duel'))}</button></div>`;
+  row.appendChild(box);box.querySelector('[data-study]').onclick=e=>{e.stopPropagation();closeCoaches();studyStart(d.id)};box.querySelector('[data-ex]').onclick=e=>{e.stopPropagation();closeCoaches();exStart(d.id)}})}
 /* Hinweis, sobald eine Prüfung neu möglich ist */
 {const s0=hjSave;hjSave=function(){const r=s0.apply(this,arguments);try{exAnnounce()}catch(e){stErr(e)}return r}}
 function exAnnounce(){const E=exState();EX_CHAIN.forEach(d=>{if(exReady(d.id)&&!(E.ann||{})[d.id]){E.ann=E.ann||{};E.ann[d.id]=1;const old=exCo(d.by),nw=exCo(d.id);

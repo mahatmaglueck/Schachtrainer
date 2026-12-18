@@ -41,6 +41,13 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Bei 390 px eine Spalte, ab Platz für zwei vollständige Kacheln zwei, höchstens zwei. Höhe nach Inhalt. Titel, Status und Ortsnamen umbrechen lassen. Keine Ellipsen und kein horizontaler Seitenlauf. Mindestens `--tap` je Aktion, sichtbarer `:focus-visible`-Rahmen. Status auch ohne Farbe eindeutig.
 - Kurze Du-Texte in allen elf Sprachen über `T` bzw. `stT`. Ganze Sätze mit Platzhaltern und lokalisierte Datumsformate verwenden.
 
+### Lernproben am Brett
+
+- „Schlagen oder warten?“ steht im freien Training und kann im Tagesplan erscheinen. Alle Aufgaben verwenden das Hauptbrett, die Aufgabenkarte und die Aktionszeile. Beide Entscheidungen sind neutral. Nach der Lösung führt eine Hauptaktion weiter.
+- Den ersten Versuch ohne Hilfe und das Wiedererkennen derselben Idee an einem späteren Tag in einer anderen Stellung getrennt zählen. Nach einem Tipp oder Fehlversuch bleibt die Aufgabe eine Übung. Niemals eine zweite Taktikwertung senden.
+- Unter Herausforderungen darf die letzte unterstützte Taktik erneut spielbar sein. Ein Damenmatt aus einer freien Partie erst nach legaler Rekonstruktion des tatsächlichen Mattzugs anbieten. Daraus keine Aussage über die allgemeine Spielstärke ableiten.
+- Bei Reiseaufgaben genau das Endspiel oder die geforderten Motive prüfen. Eine Stellung liefert höchstens einen Nachweis pro Aufgabe. Bereits abgeschlossene Schritte und gespeicherte Tagespläne bleiben erhalten.
+
 ### Persönliche Ansprache
 
 - Heute und Tagesplan verwenden dieselbe nächste offene Aufgabe. Eröffnungsname, Farbe, Abschnitt und gelöste Taktikaufgaben stammen aus dem gespeicherten Plan. Trainerhinweise zu Fehlern nur mit passender Auswertung und passender Übung anzeigen.

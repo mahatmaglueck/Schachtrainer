@@ -154,7 +154,7 @@ const HJ_TH={defensiveMove:['Erst fragen: Was droht er? Dann verteidigen.','Firs
  mateIn1:['Schachs zuerst – so findet man das Matt.','Checks first – that is how you find the mate.']};
 const HJ_MN={gustav:'Gustav',erna:'Erna',theo:'Theo',fridolin:'Fridolin',irina:'Irina'};
 function hjMis(m){try{const k=HJ.train;if(!k||HJ.s.done[k])return null;const s=hjStep(k);return s&&s.task.type=='count'&&s.task.m==m?s:null}catch(e){return null}}
-function hjMisTheme(){const s=hjMis('tac');if(!s||!s.task.th)return null;const th=s.task.th;return th[(hjProg(s)||0)%th.length]}
+function hjMisTheme(){const s=hjMis('tac');if(!s||!s.task.th)return null;const th=s.task.th,hits=hjHits(s);return th.find(t=>!hits.some(h=>h.theme===t))||th[0]}
 function hjMisHint(th){const h=HJ_TH[th];return h?hjI(h):''}
 function hjMisWho(){const s=hjMis('tac');return s?(HJ_MN[s.m]||''):''}
 function hjMisChip(m){const s=hjMis(m);return s?`${HJ_MN[s.m]||'📖'} ${hjProg(s)||0}/${s.task.n}`:''}
@@ -167,10 +167,13 @@ function hjGo(g){
  const st=HJ.train&&hjStep(HJ.train),tk=(st&&st.task)||{};
  if(g=='open'&&tk.rep===0&&tk.mode==='learn'){olStart({rep:0,count:3,stage:'see'},true);return}
  if(g=='open'&&tk.rep!=null){
-  const r=REP[tk.rep];olStart({rep:tk.rep,count:ST_LEARNING.ownCount(r.line,r.side),stage:'recall'},true);return
+  const r=REP[tk.rep],count=tk.count||ST_LEARNING.ownCount(r.line,r.side)
+  const prior=ST_LEARNING.state(lmGet()[r.line.name],r.line,r.side,count)
+  olStart({rep:tk.rep,count,mentor:st.m,stage:tk.count&&!prior.seen?'see':'recall'},true);return
  }
  if(g=='endspiel'&&tk.eg){const i=ENDG.findIndex(e=>e.id==tk.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}}
  if(g=='open'){ls.set('ot-lsub','open');goTab('lernen');return}
+ if(g==='taktik'){TC.own=null;TC.inject=null;TC.state='idle'}
  if(g=='mist'){tvGo('mist:hang');return}
  tvGo(g=='taktik'?'tac':g=='endspiel'?'end':g);
 }
