@@ -15,6 +15,15 @@ const STUDY_BANK={
  takeE:['1kr5/8/8/8/8/2N5/8/6K1 b','c8c3','take'],
  holdE:['1kr5/8/8/8/8/2N5/1P6/6K1 b','c8c3','hold','b2c3'],
  mateE:['8/8/8/8/8/5k2/4q3/7K b','e2g2','mate'],
+ takeF:['6k1/8/1n6/8/8/8/8/1R4K1 w','b1b6','take'],
+ holdF:['6k1/2p5/1n6/8/8/8/8/1R4K1 w','b1b6','hold','c7b6'],
+ mateF:['7k/4Q3/5K2/8/8/8/8/8 w','e7g7','mate'],
+ takeG:['1k1r4/8/8/8/8/3N4/8/6K1 b','d8d3','take'],
+ holdG:['1k1r4/8/8/8/8/3N4/4P3/6K1 b','d8d3','hold','e2d3'],
+ mateG:['8/8/8/8/8/2k5/3q4/K7 b','d2b2','mate'],
+ takeH:['1k6/8/5b2/8/8/8/8/1K3R2 w','f1f6','take'],
+ holdH:['1k6/4p3/5b2/8/8/8/8/1K3R2 w','f1f6','hold','e7f6'],
+ mateH:['k7/3Q4/2K5/8/8/8/8/8 w','d7b7','mate'],
  save:['6k1/1p6/R7/8/8/8/8/6K1 w','a6a5','save'],
  promote:['k7/4P3/4K3/8/8/8/8/8 w','e7e8q','promote'],
  defend:['r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b','g7g6','defend'],
@@ -44,13 +53,17 @@ function studyVariant(kind){
  const v=list[(i+1)%list.length];seen[kind]=v[0];return v
 }
 // Vergleichsstellung in der anderen Farbe. Nur als freiwillige Zusatzaufgabe nach der Grundrunde.
-const STUDY_MIRROR={take:'takeB',hold:'holdB',mate:'mateB',takeB:'take',holdB:'hold',mateB:'mate',takeC:'takeD',takeD:'takeC',holdC:'holdD',holdD:'holdC',mateC:'mateD',mateD:'mateC',takeE:'takeC',holdE:'holdC',mateE:'mateC'}
+const STUDY_MIRROR={}
+for(const goal of ['take','hold','mate'])for(const [w,b] of [['','B'],['C','D'],['F','E'],['H','G']]){
+ STUDY_MIRROR[goal+w]=goal+b
+ STUDY_MIRROR[goal+b]=goal+w
+}
 let STUDY
 function studyStart(kind,entry,review){
  HJ.train=null;hjBackHide()
  const v=!entry&&STUDY_EXAM[kind]?studyVariant(kind):null
  const base=review?[review]:entry?[kind]:[...(v?v[1]:STUDY_SET[kind])]
- if(kind==='later')for(let i=0;i<base.length;i++)base[i]=studyFresh(base[i])
+ if(kind==='later'||(kind==='intro'&&HJ.s.study?.intro<hjToday()))for(let i=0;i<base.length;i++)base[i]=studyFresh(base[i])
  STUDY={kind,entry,variant:v?v[0]:null,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
  setView('study');window.scrollTo(0,0)
 }
@@ -62,12 +75,16 @@ function studyLoad(){
  s.position=thinkFen(s.g.fen())
  if(!s.entry){
   const log=HJ.s.study||={}
+  if(STUDY_MIRROR[id]){
+   const last=log.last||={}
+   last[id]=hjToday()
+  }
   s.firstView=!studySeen(log,s.position)
   if(s.firstView){
    const seen=log.seen||={}
    seen[s.position]=hjToday()
-   hjSave()
   }
+  if(s.firstView||STUDY_MIRROR[id])hjSave()
  }
  s.plan=studyPlan()
  flip=s.g.turn()==='b';sel=null;hintSq=null;draw()
@@ -134,7 +151,8 @@ function studyCard(){
  const mood=s.shown||s.tip&&!s.done?'nachdenklich':s.done?s.help?'stolz':'begeistert':s.help?'besorgt':''
  if(mood)co.firstChild.style.backgroundImage='url('+HJ_IMG+'p-'+c.id+'-'+mood+'.jpg),'+co.firstChild.style.backgroundImage
  }
- $('otitle').textContent=exDef(s.kind)?T('learn.test'):s.entry?T('learn.'+s.kind):s.kind==='hoe1'?T('learn.examples'):s.kind==='review'?T('train.repeat'):T('learn.title')
+ const exam=exDef(s.kind),practice=exam&&(s.help||s.res.some(r=>r.help))
+ $('otitle').textContent=exam?T(practice?'exam.practice':'exam.title'):s.entry?T('learn.'+s.kind):s.kind==='hoe1'?T('learn.examples'):s.kind==='review'?T('train.repeat'):T('learn.title')
  $('oprogtx').textContent=(extra?T('learn.extra')+' · ':'')+(s.i+1)+' / '+s.ids.length
  $('otrack').replaceChildren();$('onum').textContent=''
  $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T(choice?'learn.ask':STUDY_LABEL[s.id]||'learn.'+s.goal)
@@ -146,8 +164,13 @@ function studyCard(){
  else if(s.done)ot.textContent=reason+' · '+(s.alt?T('err.altmate'):s.goal==='mate'||s.goal==='game'?trRaw('Matt!'):s.goal==='promote'?T('learn.promoted'):T('learn.'+s.goal))
  else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
  else if(s.kind==='irina'&&STUDY_CMP[s.id])ot.textContent=T(STUDY_CMP[s.id])
- else{ot.innerHTML=thinkHTML(s.g,studyCoach().id);const u=document.createElement('small');u.textContent=T('learn.unrated');ot.append(u)}
- if(s.done&&s.shown&&!s.tried&&!s.entry&&s.phase==='base'){
+ else{ot.innerHTML=thinkHTML(s.g,studyCoach().id);const u=document.createElement('small');if(!exam){u.textContent=T('learn.unrated');ot.append(u)}}
+ if(exam){
+  const info=document.createElement('p');info.className='hint'
+  info.textContent=T(practice?'exam.again':'exam.rule')
+  if(practice||!s.done)ot.append(info)
+ }
+ if(s.done&&s.shown&&!s.entry){
   const p=document.createElement('p');p.className='hint';p.textContent=T('skill.round');ot.append(p)
   extRow('',T('skill.retry'),'b');$('prepa').classList.add('hide');return
  }
@@ -176,7 +199,7 @@ function studyTip(){
  const s=STUDY,plan=s.plan
  if(s.done||s.follow||s.tip>=plan.tips.length)return
  // Der erste Tipp beendet den selbstständigen Versuch. Kein Brettzug, keine Wertung.
- s.help=true;thinkCount(false);s.note=plan.tips[s.tip++]
+ s.help=true;if(!s.entry)thinkOn();s.note=plan.tips[s.tip++]
  hintSq=s.tip===plan.tips.length?s.move.slice(0,2):null
  draw()
 }
@@ -201,7 +224,8 @@ function studyAnswer(u){
  const final=!s.line||s.step+1>=s.line.length,ok=final?studyOk(u):u===s.move
  if(!ok){
   // Erst die übersehene Wirkung benennen, dann einen neuen Versuch zulassen.
-  s.help=true;thinkCount(false);hintSq=null
+  if(!s.help&&!s.entry){thinkCount(false);hjSave()}
+  s.help=true;hintSq=null
   if(choice&&u==='pass')s.note=T('err.free',{t:s.move.slice(2,4)})
   else{const x=errExplain(s.g,u);s.note=x?.text||T('learn.wrong');s.err=x?.line||null}
   draw();return
@@ -237,8 +261,11 @@ function studyFollow(){
 }
 function studyFinish(){
  const s=STUDY
+ if(s.done)return
  s.done=true;hintSq=null
- try{if(!s.entry)thinkCount(!s.help,s.goal,s.position)}catch(e){stErr(e)}
+ // Eine Vorführung beendet nur die Anzeige. Erst die eigene richtige Antwort schließt ab.
+ if(s.shown){draw();return}
+ try{if(!s.entry&&!s.help)thinkCount(true,s.goal,s.position)}catch(e){stErr(e)}
  if(s.entry){
   if(!s.help&&s.kind==='retry'&&HJ.s.study?.retry?.id===s.entry.id){delete HJ.s.study.retry;hjSave()}
   draw();return
@@ -293,7 +320,7 @@ function studyNext(){
  const s=STUDY
  if(s.follow){s.g=s.g0;s.g0=null;s.follow=false;draw();return}
  if(!s.done)return['take','hold'].includes(s.goal)?studyAnswer(s.move):studyShow()
- if(s.shown&&!s.tried&&!s.entry&&s.phase==='base'){
+ if(s.shown&&!s.entry){
   studyLoad();s.help=true;draw();return
  }
  if(studyOffer())return goTab('train')
@@ -343,9 +370,11 @@ function studySeen(log,pos){
 }
 function studyFresh(id){
  const log=HJ.s.study||{},goal=STUDY_BANK[id][2]
- if(!studySeen(log,studyPosition(id)))return id
  const side=STUDY_BANK[id][0].slice(-1)
- return [goal+'D',goal+'C',goal+'E'].find(k=>STUDY_BANK[k]?.[0].endsWith(side)&&!studySeen(log,studyPosition(k)))||id
+ const pool=Object.keys(STUDY_MIRROR).filter(k=>STUDY_BANK[k][2]===goal&&STUDY_BANK[k][0].endsWith(side))
+ if(!studySeen(log,studyPosition(id)))return id
+ return pool.find(k=>!studySeen(log,studyPosition(k)))||pool.sort((a,b)=>
+  (log.last?.[a]||'').localeCompare(log.last?.[b]||''))[0]||id
 }
 function studyExtras(extras){
  for(const [goal,r] of Object.entries(HJ.s.study?.review||{})){

@@ -785,6 +785,65 @@ async function checkStudyA(w){
  assert.equal(label(),HELP);assert.equal(goal(),1);assert.equal(plan(),'1/3')
  assert.ok(run("!HJ.s.study.clean.mate"))
  })
+ sec("1.66 · Fehlversuch und Vorführung verlangen eine eigene Lösung",()=>{
+ fresh([studyTask,tac,end])
+ run("studyStart('intro')");B();B();A();B();tap('g6');tap('h6');A();B()
+ assert.ok(run("STUDY.shown&&STUDY.tried&&!STUDY.res[2]"))
+ assert.equal(goal(),0);assert.equal(plan(),'0/3')
+ B();assert.ok(run("STUDY.help&&!STUDY.done&&STUDY.g.get('g6').type==='q'"))
+ tap('g6');tap('g7');assert.equal(label(),HELP);assert.equal(goal(),1);assert.equal(plan(),'1/3')
+ run("HJ.s.exVar={};studyStart('theo');studyAnswer('e6e7');studyTip();studyShow()")
+ assert.equal(txt('#otitle'),run("T('exam.practice')"))
+ assert.ok(!run('STUDY.res.length'))
+ B();assert.equal(run('STUDY.step'),0);assert.equal(txt('#otitle'),run("T('exam.practice')"))
+ run("studyAnswer('e6e7');studyAnswer('e7e8q')")
+ assert.ok(run("STUDY.retry"))
+ })
+ sec("1.66 · Acht Trainingstage mit drei Motiven und beiden Farben",()=>{
+ fresh([studyTask])
+ run("HJ.s.guidance={};window.__clock166=Date.now")
+ const ids=new Set()
+ try{
+  for(let day=1;day<=8;day++){
+   run("Date.now=()=>new Date(2026,2,"+day+",12).getTime();studyStart(studySet())")
+   for(let i=0;i<3;i++){
+    if(i)run('studyNext()')
+    const id=run('STUDY.id')
+    assert.ok(!ids.has(id),id);ids.add(id)
+    assert.equal(run("STUDY.g.turn()"),day%2?'w':'b')
+    assert.ok(run("!STUDY.g.in_check()"))
+    assert.ok(run("(()=>{const s=STUDY,g=new Chess(s.g.fen());if(!mvUci(g,s.move))return false;return s.goal==='mate'?g.in_checkmate():s.reply?!!mvUci(g,s.reply):!g.moves({verbose:true}).some(m=>m.to===s.move.slice(2))})()"),id)
+    run("studyAnswer(STUDY.goal==='hold'?'pass':STUDY.move)")
+    assert.ok(run("STUDY.done&&!STUDY.help"))
+   }
+   for(const k of ['take','hold','mate'])assert.equal(run("thinkState('"+k+"').off"),day>=5)
+  }
+ }finally{run("Date.now=window.__clock166")}
+ assert.equal(ids.size,24)
+ run("studyStart('review',null,'hold');studyAnswer(STUDY.move);studyAnswer(STUDY.move);studyAnswer('pass')")
+ assert.ok(run("thinkState('hold').off"),'ein Fehler pro Aufgabe')
+ run("studyStart('review',null,'holdB');studyAnswer('pass');studyStart('review',null,'holdD');studyAnswer(STUDY.move)")
+ assert.ok(run("!thinkState('hold').off&&thinkState('take').off"))
+ run("studyAnswer('pass');studyStart('review',null,'holdE');studyAnswer('pass')")
+ assert.ok(run("!thinkState('hold').off"))
+ run("studyStart('review',null,'holdH');studyAnswer('pass')")
+ assert.ok(run("thinkState('hold').off"))
+ })
+ sec("1.66 · Endspiel zählt je Sieg die letzte eigene Entscheidung",()=>{
+ const prev=run("ls.get('ot-endg','{}')"),idx=run("EG.i")
+ fresh([end]);run("HJ.s.guidance={};EG.i=0;setView('endspiel')")
+ try{
+  for(const id of ['mate','mate','mateC','mateF','mateH']){
+   run("endStart();EG.g=new Chess(STUDY_BANK['"+id+"'][0]+' - - 0 1');draw()")
+   const move=run("STUDY_BANK['"+id+"'][1]");tap(move.slice(0,2));tap(move.slice(2))
+   assert.equal(run("EG.state"),'win')
+  }
+  assert.equal(run("thinkState().positions.length"),4)
+  run("endStart();EG.g=new Chess('7k/8/5K2/6Q1/8/8/8/8 w - - 0 1');draw()")
+  tap('g5');tap('g7')
+  assert.ok(run("thinkState().off&&EG.state==='win'"))
+ }finally{run("EG.i="+idx+";ls.set('ot-endg',"+JSON.stringify(prev)+");setView('training')")}
+ })
  sec("Erstkontakt und Transfer am Folgetag",()=>{
  fresh([studyTask,tac,end])
  run("HJ.s.study={intro:'2025-01-01',clean:{take:'2025-01-01'},extra:{takeB:'2025-01-01'}}")
@@ -858,8 +917,11 @@ async function checkStudyA(w){
  run("ls.set('ot-hjlock','1');for(const s of HSTEPS)HJ.s.done[s.k]=1;HJ.s.exam={__init:1,erna:'alt',theo:'ok'};HJ.s.exTry={}")
  assert.equal(run("exReady('fridolin')"),true)
  run("studyStart('fridolin')");assert.equal(run("JSON.stringify(STUDY.ids)"),'["holdB","takeB"]')
+ assert.equal(txt('#otitle'),run("T('exam.title')"))
+ assert.ok(txt('#otext').includes(run("T('exam.rule')")))
  tap('h8');tap('h3');A();assert.equal(label(),HELP)
- B();assert.equal(run('STUDY.id'),'takeB');tap('h8');tap('h3')
+ assert.equal(txt('#otitle'),run("T('exam.practice')"))
+ B();assert.equal(run('STUDY.id'),'takeB');assert.ok(txt('#otext').includes(run("T('exam.again')")));tap('h8');tap('h3')
  assert.equal(label(),CLEAN,'Teil zwei bekommt positives Feedback');assert.equal(run("exPassed('fridolin')"),false)
  assert.equal(run("JSON.stringify(STUDY.extra)"),'[]','Prüfung ohne Zusatzaufgaben')
  assert.ok(txt('#oprogtx').endsWith('2 / 2'))

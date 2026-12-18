@@ -16,13 +16,24 @@ function thinkFen(fen){return fen.split(' ').slice(0,4).join(' ')}
 function thinkCount(solo,key=thinkKey(),fen){
  if(!HJ.s||key==='game')return
  const all=HJ.s.guidance||={}
- if(!solo){delete all[key];return}
- if(!fen)return
- const t=all[key]||={positions:[],off:false},pos=thinkFen(fen)
+ if(solo&&!fen)return
+ const t=all[key]||={positions:[],off:false}
+ // Ein Ergebnis pro Aufgabe. Zwei Fehler in den letzten drei aktivieren die Frage erneut.
+ t.recent=[...(t.recent||[]),solo].slice(-3)
+ if(!solo){
+  if(t.recent.filter(ok=>!ok).length>=2)thinkRestore(t)
+  return
+ }
+ const pos=thinkFen(fen)
  if(!t.off&&!t.positions.includes(pos))t.positions.push(pos)
  t.off=t.positions.length>=THINK_FADE
 }
-function thinkOn(){thinkCount(false);hjSave()}
+function thinkRestore(t){
+ t.off=false
+ t.positions=t.positions.slice(-3)
+ t.recent=[]
+}
+function thinkOn(){thinkRestore(thinkState());hjSave()}
 function thinkTurn(g,c){const f=g.fen().split(' ');f[1]=c;f[3]='-';const t=new Chess();return t.load(f.join(' '))?t:null}
 function thinkDefended(g,sq){const p=g.get(sq);return!!p&&STUDY_SQ.some(x=>x!==sq&&g.get(x)?.color===p.color&&studyHits(g,x,sq))}
 // Situation: Schach und Drohungen zuerst, dann ungedeckte Ziele, gedeckte Schläge, letzter Zug, Kandidaten.
