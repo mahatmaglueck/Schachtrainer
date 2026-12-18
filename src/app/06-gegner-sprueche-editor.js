@@ -99,7 +99,7 @@ function openEditor(id){
  $('ceddel').textContent=c.custom?'Löschen':'Zurücksetzen';$('ceddel').classList.toggle('hide',isNew||(!c.custom&&!CUST[c.id]));$('cedmsg').textContent='';
  $('ced').classList.remove('hide');document.body.classList.add('modal-on');$('cedn').focus();
 }
-function closeEditor(){$('ced').classList.add('hide');document.body.classList.remove('modal-on');SP.edit=null}
+function closeEditor(){if($('ced').__done){$('ced').__close();return}$('ced').classList.add('hide');document.body.classList.remove('modal-on');SP.edit=null}
 function saveEditor(){
  const id=SP.edit,base=allOpp().find(c=>c.id==id),isCustom=!base||base.custom;
  const n=$('cedn').value.trim().slice(0,30),elo=Math.round(+$('cedelo').value);
@@ -111,7 +111,11 @@ function saveEditor(){
  const o={e:($('cede').value.trim()||'🙂').slice(0,4),n,elo,d:$('cedd').value.trim().slice(0,300),say};
  if(!base||!base.bot){o.ow=prefChipsVal('cedow').slice(0,10);o.ob=prefChipsVal('cedob').slice(0,10)}
  if(isCustom)o.custom=true;
- CUST[id]=o;saveCust();closeEditor();renderChars();if(view=='gegner'){if(PR.c&&PR.c.id==id)openPrep(id);else renderGegner()}if(SP.c==id){draw()}
+ CUST[id]=o;saveCust();
+ const select=$('ced').__done&&view==='spiel'&&SPV.d&&SPV.grp==='spezial';
+ if(select){SPV.d.c=id;SPV.d.rv=false}
+ closeEditor();renderChars();
+ if(select)$('spsetup').querySelector('[data-spc="'+id+'"]')?.focus();if(view=='gegner'){if(PR.c&&PR.c.id==id)openPrep(id);else renderGegner()}if(SP.c==id){draw()}
  log('Gegner',`${n} gespeichert`);
 }
 function resetEditor(){const id=SP.edit;if(!id)return;const b=$('ceddel');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent=CUST[id]&&CUST[id].custom?'Wirklich löschen?':'Wirklich zurücksetzen?';return}

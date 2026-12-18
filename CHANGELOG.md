@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.75.0 – 2026-12-18
+- Unter Spielen → Bots → Spezial kannst du direkt Gegner von Lichess oder Chess.com nachbauen oder eine eigene Figur erstellen. Farbe und Bedenkzeit bleiben erhalten.
+
 ## 1.74.0 – 2026-12-18
 - Gemischte Aufgaben wechseln auch nach vielen Wochen. Der erste Versuch bleibt erhalten, spätere Lerntage bestimmen die Wiederholung.
 - Koordinaten am Brettrand, weniger Nebenaktionen bei Fehler-Puzzles und verständlichere Zugfolgen.
