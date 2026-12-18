@@ -409,6 +409,155 @@ async function checkPackC(w){
  assert.equal(run('SP.say'),'')
  run("reqId++;ls.set('ot-spsave','');setView('coach')")
 }
+// Vorher-Nachher-Bericht Paket B (nur mit BREPORT=1). Nutzt nur Schnittstellen, die es schon in 1.62.0 gab.
+async function reportB(w){
+ if(!process.env.BREPORT)return
+ const run=s=>{try{return w.eval(s)}catch(e){return'ERR '+e.message}},q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
+ const out=(n,ok,info)=>console.log((ok?'OK   ':'FAIL ')+n+' · '+String(info).slice(0,160))
+ const tap=sq=>run(`tap('${sq}')`)
+ run("ls.set('ot-hjlock','1');for(const s of HSTEPS)HJ.s.done[s.k]=1;HJ.s.exam={__init:1};HJ.s.study={}")
+ run("studyStart('intro');STUDY.i=1;studyLoad()")
+ out('06 Leitfrage in der Lernprobe',/\?/.test(txt('#otext')),txt('#otext'))
+ tap('a1');tap('a6')
+ out('08 übersehene Wirkung zuerst benennen',txt('#otext').startsWith('Der Bauer auf b7 deckt a6'),txt('#otext'))
+ run("studyStart('erna')");const a=run("JSON.stringify(STUDY.ids)");run("studyStart('erna')");const b=run("JSON.stringify(STUDY.ids)")
+ out('09 neuer Versuch mit anderer Stellung',a!==b,a+' → '+b)
+ run("studyStart('irina')");if(run('STUDY.id')!=='defend')run("studyStart('irina')")
+ tap('d8');tap('e7')
+ out('09 andere erlaubte Abwehr (Dame e7) zählt',run('STUDY.done&&!STUDY.help')===true,txt('#olabel'))
+ run("studyStart('irina')");if(run('STUDY.id')!=='defend')run("studyStart('irina')");tap('g7');tap('g6');q('#prepb').click()
+ out('09 Vergleichsstellung angekündigt',txt('#otext').includes('Vergleichsstellung'),txt('#otext'))
+ run("STUDY_BANK.__alt=['6k1/5ppp/8/8/8/8/8/R3R1K1 w','e1e8','mate'];studyStart('intro');STUDY.ids=STUDY.base=['__alt'];STUDY.i=0;studyLoad()")
+ tap('a1');tap('a8');out('08 alternatives Matt anerkannt',run('STUDY.done&&!STUDY.help')===true,txt('#olabel'));run("delete STUDY_BANK.__alt")
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ run("CO.on=true;CO.used=0;window.__ev=evalPos;evalPos=()=>Promise.resolve({best:'e2e4',src:'test'});coUi()");q('#cohint').click();await new Promise(r=>setTimeout(r,20))
+ out('06 Botspiel: erst Denkfrage, kein Tipp verbraucht',run('CO.used')===0,'CO.used='+run('CO.used')+' · '+txt('#cotext'))
+ run("evalPos=window.__ev;reqId++;ls.set('ot-spsave','');setView('coach')")
+}
+// Paket B (1.63.0): Denkroutine, Mentoren, Fehler erklären, Trainerprüfungen mit Varianten.
+async function checkThinkB(w){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
+ const keep={hero:run("JSON.stringify(HJ.s)"),coach:run("trainingCoach?trainingCoach.id:''")}
+ const tap=sq=>run(`tap('${sq}')`),A=()=>q('#prepa').click(),B=()=>q('#prepb').click()
+ const pick=fen=>run(`thinkPick(new Chess('${fen} - - 0 1'))`)
+ // 06 · eine passende Leitfrage je Situation
+ assert.equal(pick('k7/8/8/8/8/8/1q6/K7 w'),2,'Schach: Abwehr zuerst')
+ assert.equal(pick('k7/8/8/3p4/4N3/8/8/K7 w'),2,'bedrohte Figur')
+ assert.equal(pick('6k1/8/n7/8/8/8/8/R5K1 w'),3,'ungedecktes Ziel')
+ assert.equal(pick('6k1/1p6/n7/8/8/8/8/R5K1 w'),5,'gedeckter Schlag: Gegenantwort')
+ assert.equal(run("thinkPick(new Chess())"),4,'ohne vorherigen Zug keine Frage 1')
+ assert.equal(run("(()=>{const g=new Chess();g.move('e4');return thinkPick(g)})()"),1)
+ for(const id of ['gustav','erna','theo','fridolin','irina'])assert.equal(run(`thinkText(new Chess('k7/8/8/8/8/8/1q6/K7 w - - 0 1'),'${id}')`),run("T('think.q2')"),'Abwehr vor Schwerpunkt: '+id)
+ // 07 · gleiche Stellung, verschiedene Mentoren, gleiche Lösung
+ {const seen={}
+  for(const id of ['gustav','erna','theo','fridolin','irina']){
+   run(`studyStart('intro');trainingCoach=COACHES.find(c=>c.id==='${id}');STUDY.i=1;studyLoad()`)
+   seen[id]=txt('#otext .thinkQ')
+   assert.equal(run('STUDY.move'),'a1a6');assert.equal(run('STUDY.plan.sol'),'')
+  }
+  assert.equal(seen.erna,'Wer könnte deinen Turm danach schlagen?');assert.equal(seen.theo,'Welche Züge würdest du prüfen?')
+  assert.equal(seen.fridolin,'Welche Antwort könnte Ihren Plan widerlegen?');assert.equal(seen.irina,'Welche Stellung möchtest du nach dem Tausch erreichen?')
+  assert.equal(seen.gustav,run("T('think.q5')"),'Gustav ohne vorherigen Zug: Situationsfrage')
+  assert.equal(new Set(Object.values(seen)).size,5)
+  assert.equal(run("(()=>{const g=new Chess();g.move('e4');return thinkText(g,'gustav')})()"),'Was ist jetzt anders als vor dem Zug?')
+  assert.equal(run("thinkText(new Chess('7k/8/5KQ1/8/8/8/8/8 w - - 0 1'),'theo')"),'Welche zwei Züge würdest du prüfen?')
+  assert.equal(run("thinkText(new Chess('k7/8/8/8/8/8/8/K6R w - - 0 1'),'theo')"),'Welche Züge würdest du prüfen?','Zahl nur, wenn sie passt')
+  run(keep.coach?`trainingCoach=COACHES.find(c=>c.id==='${keep.coach}')`:'trainingCoach=null')
+ }
+ // 06 · Hilfen nach selbstständigen Lösungen zurücknehmen, auf Wunsch wieder einblenden
+ run("HJ.s.think={n:0,off:false};studyStart('intro');STUDY.i=2;studyLoad()")
+ for(let i=0;i<5;i++){run("STUDY.i=2;studyLoad()");tap('g6');tap('g7')}
+ assert.equal(run('HJ.s.think.off'),true)
+ run("STUDY.i=1;studyLoad()");assert.ok(q('#otext .thinkShow'));assert.equal(q('#otext .thinkQ').textContent,run("T('think.show')"))
+ q('#otext .thinkShow').click();assert.equal(run('HJ.s.think.off'),false);assert.equal(txt('#otext .thinkQ'),run("thinkText(STUDY.g,coach().id)"))
+ run("HJ.s.think.n=3");run("STUDY.i=2;studyLoad()");A();tap('g6');tap('g7');assert.equal(run('HJ.s.think.n'),0,'Hilfe setzt die Folge zurück')
+ // Endspiel zeigt die Frage, solange kein Hinweis aktiv ist
+ run("setView('endspiel')");assert.equal(run("EG.state"),'try');assert.ok(q('#otext .thinkQ'),txt('#otext'))
+ // Trainer im Botspiel: erst die Denkfrage, sie verbraucht keinen Tipp
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ run("CO.on=true;CO.used=0;CO.qf=null;window.__ev=evalPos;evalPos=()=>Promise.resolve({best:'e2e4',src:'test'});coUi()")
+ assert.ok(run("game.turn()===side&&!$('cohint').disabled"));{
+  q('#cohint').click();assert.equal(txt('#cotext'),run("thinkText(game,coach().id)"));assert.equal(run('CO.used'),0)
+  q('#cohint').click();await new Promise(r=>setTimeout(r,20));assert.equal(run('CO.used'),1)
+ }
+ run("evalPos=window.__ev;reqId++;ls.set('ot-spsave','');setView('coach')")
+
+ // 08 · übersehene Wirkung benennen, legal nachspielbar, Gegenprobe ohne Deckung
+ const ex=(fen,u)=>JSON.parse(run(`JSON.stringify(errExplain(new Chess('${fen} - - 0 1'),'${u}'))`))
+ {const x=ex('6k1/1p6/n7/8/8/8/8/R5K1 w','a1a6');assert.equal(x.text,'Der Bauer auf b7 deckt a6. Was passiert nach deinem Schlag?');assert.equal(x.line.join(),'a1a6,b7a6')
+  assert.ok(run(`(()=>{const g=new Chess('6k1/1p6/n7/8/8/8/8/R5K1 w - - 0 1');return ${JSON.stringify(x.line)}.every(u=>mvUci(g,u))})()`))}
+ assert.equal(ex('6k1/8/n7/8/8/8/8/R5K1 w','a1a6'),null,'ohne deckenden Bauern keine Behauptung')
+ assert.equal(ex('6k1/1p6/R7/8/8/8/8/6K1 w','a6c6').text,'Der Bauer auf b7 greift c6 an. Was passiert nach deinem Zug?')
+ assert.equal(ex('6k1/8/8/8/8/8/1q6/K7 b','b2b1').text,'Der König auf a1 greift b1 an. Was passiert nach deinem Zug?')
+ // Falscher Zug in der Lernprobe: Erklärung, keine doppelte Buchung, neuer Versuch
+ run("HJ.s.study={};ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));studyStart('erna')")
+ {const v=run('STUDY.id'),fr=v==='save'?['a6','c6']:['a4','c4'],att=v==='save'?'b7':'b3'
+  tap(fr[0]);tap(fr[1]);assert.ok(txt('#otext').startsWith(`Der Bauer auf ${att} greift ${fr[1]} an.`),txt('#otext'));assert.ok(run('!STUDY.done&&STUDY.help'))
+  q('#otext .studyFollow').click();assert.equal(run("STUDY.g.history().length"),2);B();assert.equal(run("STUDY.g.history().length"),0)
+  assert.equal(run("tdEvents().items.length"),0)}
+ // Alternatives Matt wird anerkannt, wenn das Ziel Matt lautet
+ run("STUDY_BANK.__alt=['6k1/5ppp/8/8/8/8/8/R3R1K1 w','e1e8','mate'];STUDY={kind:'intro',base:['__alt'],ids:['__alt'],extra:[],res:[],phase:'base',i:0};setView('study');HJ.s.study={}")
+ tap('a1');tap('a8');assert.ok(run('STUDY.done&&!STUDY.help&&STUDY.g.in_checkmate()'));assert.ok(txt('#otext').includes(run("T('err.altmate')")))
+ assert.equal(txt('#olabel'),run("T('learn.clean')"))
+ run("delete STUDY_BANK.__alt")
+ // Repertoireabweichung klar benennen
+ run("side='w';setMode('drill',true)")
+ for(let i=0;i<50&&!run('myDrill()&&!busy');i++)await new Promise(r=>setTimeout(r,20))
+ assert.ok(run('myDrill()&&!busy'));{
+const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return g.moves({verbose:true}).map(m=>m.from+m.to).find(x=>x!=='${u.slice(0,4)}')})()`.replace('new Chess(curFen())',"new Chess(curFen()+' '+(ply%2?'b':'w')+' - - 0 1')"))
+  run(`tap('${wrong.slice(0,2)}',parse(curFen()));tap('${wrong.slice(2,4)}',parse(curFen()))`)
+  assert.equal(txt('#msg'),run("T('err.rep',{v:trRaw(line.name)})"))
+ }
+ run("setMode('learn',true)")
+
+ // 09 · Trainerprüfungen: zwei Varianten, stabile IDs, alle erlaubten Antworten, beide Farben
+ const variants=JSON.parse(run('JSON.stringify(STUDY_EXAM)'))
+ for(const [k,list] of Object.entries(variants)){
+  assert.ok(list.length>=2,k);assert.equal(new Set(list.map(v=>v[0])).size,list.length)
+  assert.ok(list.every(v=>v[0].startsWith(k+'-')))
+ }
+ const ok=(id,u,step=0)=>run(`(()=>{STUDY={kind:'erna',base:['${id}'],ids:['${id}'],extra:[],res:[],phase:'base',i:0};studyLoad();for(let i=0;i<${step};i++){mvUci(STUDY.g,STUDY.line[STUDY.step]);mvUci(STUDY.g,STUDY.line[STUDY.step+1]);STUDY.step+=2;STUDY.move=STUDY.line[STUDY.step]}return studyOk('${u}')})()`)
+ const legal=(id)=>JSON.parse(run(`JSON.stringify(new Chess(STUDY_BANK['${id}'][0]+' - - 0 1').moves({verbose:true}).map(m=>m.from+m.to+(m.promotion||'')))`))
+ const accepted=id=>legal(id).filter(u=>ok(id,u)).sort().join()
+ assert.equal(accepted('save'),'a6a1,a6a2,a6a3,a6a4,a6a5,a6a7,a6a8,a6b6,a6d6,a6e6,a6f6,a6g6,a6h6')
+ assert.equal(accepted('saveB'),'a4a1,a4a2,a4a3,a4a5,a4a6,a4a7,a4a8,a4b4,a4d4,a4e4,a4f4,a4g4,a4h4')
+ assert.equal(accepted('defend2'),'f7f5,f7f6,g7g5,g7g6,g8f8,h7h5,h7h6')
+ {const d=accepted('defend').split(',');for(const u of ['g7g6','d8e7','d8f6','g8h6'])assert.ok(d.includes(u),u);for(const u of ['a7a6','g8f6','b7b6'])assert.ok(!d.includes(u),u)}
+ assert.equal(accepted('finish'),'h5f7');assert.equal(accepted('finish2'),'e1e8')
+ for(const id of ['promote2','promote2B']){
+  const line=run(`JSON.stringify(STUDY_BANK['${id}'][1])`),L=JSON.parse(line)
+  assert.ok(run(`(()=>{const g=new Chess(STUDY_BANK['${id}'][0]+' - - 0 1');for(let i=0;i<${L.length};i++){if(i===1&&g.moves().length!==1)return false;if(!mvUci(g,${line}[i]))return false}return!g.in_stalemate()&&!g.in_draw()})()`),id+': Gegenzug erzwungen, keine Pattfalle')
+  assert.ok(ok(id,L[2],1));assert.ok(!ok(id,L[0].slice(0,2)+'xx',1))
+ }
+ // Orientierung beider Farben und Wechsel der Variante bei jedem Versuch
+ run("ls.set('ot-hjlock','1');for(const s of HSTEPS)HJ.s.done[s.k]=1;HJ.s.exam={__init:1};HJ.s.exVar={}")
+ for(const k of Object.keys(variants)){
+  const seen=[]
+  for(let i=0;i<3;i++){run(`studyStart('${k}')`);seen.push(run('STUDY.variant')+':'+run('flip'));assert.equal(run('flip'),run("STUDY.g.turn()==='b'"))}
+  assert.notEqual(seen[0].split(':')[0],seen[1].split(':')[0],k);assert.equal(seen[0].split(':')[0],seen[2].split(':')[0])
+  assert.equal(run('HJ.s.exVar.'+k),seen[2].split(':')[0])
+ }
+ // Irina: zweite Aufgabe ausdrücklich als Vergleichsstellung
+ run("HJ.s.exVar={};studyStart('irina')");assert.equal(run('STUDY.variant'),'irina-1')
+ tap('g7');tap('g6');assert.equal(txt('#olabel'),run("T('learn.clean')"));B()
+ assert.equal(run('STUDY.id'),'finish');assert.ok(txt('#otext').startsWith('Vergleichsstellung: Schwarz hat die Drohung nicht abgewehrt, sondern den Springer nach f6 gezogen.'))
+ assert.equal(run("STUDY.g.get('f6').type+STUDY.g.get('g7').type"),'np');assert.equal(run('flip'),false)
+ run("studyStart('irina')");assert.equal(run('STUDY.variant'),'irina-2');assert.equal(run('flip'),true)
+ tap('g8');tap('f8');assert.equal(txt('#olabel'),run("T('learn.clean')"),'Königszug ist eine erlaubte Abwehr');B()
+ assert.ok(txt('#otext').startsWith('Vergleichsstellung: Schwarz hat seinem König kein Fluchtfeld geschaffen.'));assert.equal(txt('#olabel'),'Setz in einem Zug matt.')
+ // Hinweise bei Irina 2 und Theo stimmen mit der Stellung
+ run("STUDY={kind:'irina',base:['defend2'],ids:['defend2'],extra:[],res:[],phase:'base',i:0};studyLoad()")
+ assert.equal(run('JSON.stringify(STUDY.plan.tips)'),JSON.stringify(['Was droht die Figur auf e1?','Welches Feld fehlt dem König zur Flucht?','Versuche es mit dem Bauern auf h7.']))
+ run("STUDY={kind:'irina',base:['finish2'],ids:['finish2'],extra:[],res:[],phase:'base',i:0};studyLoad()")
+ assert.equal(run('JSON.stringify(STUDY.plan.tips)'),JSON.stringify(['Welche Fluchtfelder hat der schwarze König?','Welche Fluchtfelder versperren dem König seine eigenen Figuren?','Versuche es mit dem Turm auf e1.']))
+ run("STUDY={kind:'theo',base:['promote2'],ids:['promote2'],extra:[],res:[],phase:'base',i:0};studyLoad()")
+ assert.equal(run('JSON.stringify(STUDY.plan.tips)'),JSON.stringify(['Welches Feld braucht dein Bauer noch zur Umwandlung?','Erreicht der gegnerische König das Feld e8 rechtzeitig?','Versuche es mit dem Bauern auf e6.']))
+ tap('e6');tap('e7');assert.equal(run('STUDY.g.fen().split(" ")[0]'),'8/k1K1P3/8/8/8/8/8/8','Gegenzug Ka7 aus der Bibliothek')
+ assert.equal(run("STUDY.move"),'e7e8q');tap('e7');tap('e8');assert.ok(run("STUDY.done&&STUDY.g.get('e8').type==='q'"))
+
+ run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
+ run("goTab('heute')")
+}
 // Paket A (1.62.0): Rückmeldung je Stellung, Tipp und Lösung getrennt, neutrale Züge, Zählregel, feste Rundenlänge.
 async function checkStudyA(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
@@ -520,7 +669,12 @@ async function checkStudyA(w){
  assert.equal(txt('#otext'),'Entscheide, ob dein Turm den Springer sicher schlagen kann.')
  assert.ok(!txt('#otext').includes('b7'),'verrät keine Lösung')
  key('a1');key('a3');assert.equal(fen(),f0,'Tastatur wie Touch');assert.ok(run('!STUDY.help'))
- key('a1');key('a6');assert.ok(run("STUDY.help&&!STUDY.done"));assert.ok(txt('#otext').includes('a1 → a6 · b7 → a6'),txt('#otext'))
+ key('a1');key('a6');assert.ok(run("STUDY.help&&!STUDY.done"));assert.ok(txt('#otext').startsWith('Der Bauer auf b7 deckt a6. Was passiert nach deinem Schlag?'),txt('#otext'))
+ assert.equal(fen(),f0,'Fehlversuch zieht nicht')
+ // 08 · Folge auf dem Hauptbrett zeigen und zurück
+ q('#otext .studyFollow').click();assert.ok(txt('#otext').includes('a1 → a6 · b7 → a6'),txt('#otext'))
+ assert.equal(run("STUDY.g.get('a6').type+STUDY.g.get('a6').color"),'pb');tap('a2');assert.equal(run('STUDY.follow'),true)
+ assert.equal(txt('#prepb'),run("T('err.back')"));B();assert.equal(fen(),f0);assert.ok(run('!STUDY.follow&&!STUDY.done'))
  A();assert.equal(label(),HELP);assert.equal(run("!!HJ.s.study.clean?.hold"),false)
  run("STUDY.i=0;studyLoad()");tap('a1');tap('a6');assert.equal(label(),CLEAN,'Gegenrichtung: freie Schlagstellung')
  run("studyStart('later');STUDY.i=2;studyLoad()")
@@ -581,7 +735,10 @@ async function checkStudyA(w){
  assert.equal(run("JSON.stringify(STUDY.extra)"),'[]','Prüfung ohne Zusatzaufgaben')
  assert.ok(txt('#oprogtx').endsWith('2 / 2'))
  assert.equal(txt('#prepb'),run("T('learn.test')"));B()
- assert.equal(run('STUDY.i'),0);A();B();tap('h8');tap('h3')
+ // 09 · neuer Versuch mit der zweiten Variante (stabile ID)
+ assert.equal(run('STUDY.i'),0);assert.equal(run('STUDY.variant'),'fridolin-2');assert.equal(run("JSON.stringify(STUDY.ids)"),'["hold2","take2"]')
+ tap('c1');tap('c2');assert.equal(txt('#otext').startsWith('Der Bauer auf d3 deckt c2.'),true,txt('#otext'));A();B();B();assert.equal(label(),CLEAN);assert.equal(run("exPassed('fridolin')"),false)
+ B();assert.equal(run('STUDY.variant'),'fridolin-1');A();B();tap('h8');tap('h3')
  assert.equal(run("exPassed('fridolin')"),true);assert.equal(run("exState().erna"),'alt','bereits freigeschaltete Trainer bleiben')
 
  })
@@ -1376,7 +1533,7 @@ function checkAtlas(w,lang){
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
  assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
- checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);await checkStudyA(w);
+ checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkThinkB(w);
   {
    const probe=code=>w.eval(code)
    probe("setView('training');$('free-study').click()")
@@ -1392,7 +1549,7 @@ function checkAtlas(w,lang){
    assert.ok(probe("HJ.s.study.repeated.mate&&STUDY.g.in_checkmate()"))
    assert.ok(probe(`Object.values(STUDY_BANK).every(([fen,u,goal,r])=>{
     const g=new Chess(fen+' - - 0 1')
-    return mvUci(g,u)&&(!r||mvUci(g,r))&&(goal!=='mate'||g.in_checkmate())
+    return [].concat(u).every(x=>mvUci(g,x))&&(!r||mvUci(g,r))&&(goal!=='mate'||g.in_checkmate())
    })`))
    probe("window.exampleGame=new Chess(STUDY_BANK.mate[0]+' - - 0 1');mvUci(exampleGame,'g6g7');studyGame(exampleGame,'w');studyStart('game',HJ.s.study.game);studyAnswer('g6g7')")
    assert.ok(probe("STUDY.g.in_checkmate()&&STUDY.done&&exampleGame.in_checkmate()"))
@@ -1400,7 +1557,8 @@ function checkAtlas(w,lang){
    assert.ok(probe("STUDY.done&&!HJ.s.study.retry"))
    probe("ls.set('ot-hjlock','1');HJ.s.exam={__init:1};HJ.s.done.dorf2=1;openCoaches();document.querySelector('[data-study]').click();studyAnswer('pass');studyAnswer('a6a5')")
    assert.equal(probe("exPassed('erna')"),false)
-   probe("studyNext();tap('a6');tap('a5')")
+   probe("studyNext();tap('a4');tap('a5')")
+   assert.equal(probe("STUDY.variant+flip"),'erna-2true')
    assert.equal(probe("exPassed('erna')"),true)
    probe("HJ.s.done={};for(const s of HSTEPS){if(s.k==='fes1')break;HJ.s.done[s.k]=1};HJ.train=null;hjCount('end',{id:'kqk'})")
    assert.ok(probe("hjActive().k==='fes1'&&!hjProg(hjActive())"))
