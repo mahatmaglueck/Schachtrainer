@@ -188,6 +188,7 @@ function studyMistake(s,u,choice){
 function studySuccess(s){
  const m=studyMove(s.actual||s.move)
  if(s.alt)return m+' · '+T('err.altmate')
+ if(s.goal==='hold'&&!STUDY_META[s.id]?.taboo&&!s.help&&s.g.get(s.reply.slice(0,2))?.type==='p')return T('learn.keep',{d:s.reply.slice(0,2),t:s.move.slice(2,4)})
  if(s.goal==='hold')return studyMove(s.move)+' · '+studyMove(s.reply)+' · '+T(STUDY_META[s.id]?.taboo?'learn.taboo':'learn.hold')
  if(s.goal==='take')return STUDY_META[s.id]?.trade?m+' · '+studyMove(s.reply)+' · '+T('learn.trade'):m+' · '+T('learn.take')
  if(s.entry)return m+' · '+(s.goal==='game'?trRaw('Matt!'):T('learn.'+s.goal))
@@ -196,7 +197,7 @@ function studySuccess(s){
   return T(s.goal==='save'?'why.safe':'why.defend',{m})
  }
  if(s.goal==='promote')return T('learn.sol.promote',{m})
- if(s.goal==='mate')return s.explain||s.help?s.plan.sol:m+' · '+trRaw('Matt!')
+ if(s.goal==='mate')return s.plan.sol
  return m+' · '+T('learn.'+s.goal)
 }
 function studyCoach(){
@@ -219,7 +220,7 @@ function studyCard(){
  $('olabel').textContent=s.done?(s.shown?T('learn.shown'):s.help?trRaw('Gelöst – mit Hilfe.'):T('learn.clean')):T(choice?(STUDY_META[s.id]?.trade?'learn.ask.trade':'learn.ask'):STUDY_LABEL[s.id]||'learn.'+s.goal)
  $('oside').textContent=trRaw(flip?'Schwarz':'Weiß')
  const ot=$('otext')
- if(s.follow){ot.textContent=s.err.map(studyMove).join(' · ');extRow('',T('err.back'),'b');$('prepa').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false;return}
+ if(s.follow)return studyPreview(s)
  if(s.shown)ot.textContent=plan.sol
  else if(s.done)ot.textContent=studySuccess(s)
  else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
@@ -315,6 +316,15 @@ function studyOk(u){
   return !!allowed[s.id]?.includes(u)&&!a.moves().some(x=>x.endsWith('#'))
  }
  return u===s.move
+}
+function studyPreview(s){
+ const moves=s.g.history({verbose:true}),last=moves[moves.length-1],prev=moves[moves.length-2]
+ $('otitle').textContent=T('follow.title')
+ $('oside').textContent=''
+ $('olabel').textContent=s.g.in_checkmate()?T('open.good.mate',{m:studyMove(s.err[s.err.length-1])}):
+  last?.captured&&prev?.to===last.to?T('follow.capture',{sq:last.to}):s.note||T('learn.shown')
+ $('otext').textContent=s.err.map(studyMove).join(' · ')
+ extRow('',T('err.back'),'b');$('prepa').classList.add('hide');$('prepa').disabled=$('prepb').disabled=false
 }
 function studyFollow(){
  // Nur legale Züge aus der Bibliothek, keine Wertung. Danach zurück zur Ausgangsstellung.

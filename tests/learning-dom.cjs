@@ -1141,7 +1141,7 @@ async function checkOpen169(w){
  // Verlockender Fehlzug: Wirkung erklären, legale Gegenantwort am Hauptbrett, neuer Versuch
  load('o-defend-w');const f0=run('STUDY.g.fen()');tap('a1');tap('a6')
  assert.equal(txt('#otext').split(run("T('err.follow')"))[0],run("T('open.bad.mate',{m:'d8 → d1'})"));assert.equal(run('STUDY.g.fen()'),f0)
- q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'));B();assert.equal(run('STUDY.g.fen()'),f0)
+ q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'));assert.equal(txt('#otitle'),run("T('follow.title')"));assert.equal(txt('#olabel'),run("T('open.good.mate',{m:'d8 → d1'})"));B();assert.equal(run('STUDY.g.fen()'),f0)
  tap('h2');tap('h3');assert.equal(txt('#olabel'),HELP,'späterer Erfolg nach Fehlentscheidung')
  assert.deepEqual(JSON.parse(run("JSON.stringify(HJ.s.study.mixed['o-defend-w'])")),{first:'bad',day:run('hjToday()'),help:false,solved:run('hjToday()'),last:run('hjToday()'),attempts:1,streak:0,due:run('studyAddDay(hjToday(),2)')},'erste Entscheidung, Hilfe und Erfolg getrennt')
  // 1.71.0 (22): Ohne belegte Widerlegung keine beliebige Gegenantwort

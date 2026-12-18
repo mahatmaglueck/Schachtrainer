@@ -1098,11 +1098,17 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .cgb cg-board square.oc.move-dest{background:radial-gradient(transparent 0%,transparent 79%,var(--b-dest) 80%)}
 .cgb cg-board square.check{background:radial-gradient(ellipse at center,var(--art-red58) 0%,var(--art-red45b) 25%,var(--art-red33a0) 89%,var(--art-red31a0) 100%)}
 .cgb cg-board square.hint{box-shadow:inset 0 0 0 4px var(--b-hint);background:color-mix(in srgb,var(--b-hint) 14%,transparent)}.cgb cg-board square.err{background-color:var(--b-err)}
-/* Koordinaten: kräftiger, jeweils in der Gegenfarbe des Feldes */
-.cgb coords{font-size:clamp(11px,3.4cqw,14px);font-weight:var(--fw-x);font-variant-numeric:tabular-nums;letter-spacing:0}.cgb coords.ranks{left:3px;top:2px;flex-direction:column-reverse}.cgb coords.ranks coord{transform:none;text-align:left;padding-left:calc(var(--sp-1) * 0.25)}.cgb coords.files{bottom:1px;left:0;text-transform:none}.cgb coords.files coord{text-align:right;padding-right:var(--sp-1)}
-.cgb coords coord{opacity:1}
-.cgb coords coord:nth-child(odd),.cgb coords.black coord:nth-child(even){color:var(--art-white)!important;text-shadow:0 1px 1.5px var(--art-grey0a102)!important}
-.cgb coords coord:nth-child(even),.cgb coords.black coord:nth-child(odd){color:color-mix(in srgb,var(--dark) 45%,var(--art-black))!important;text-shadow:none!important}
+/* Beide Achsen liegen im Rahmen. Spielfläche und Markierungen behalten dieselbe Bezugsfläche. */
+.bbox,.zbbox{--axis:calc(var(--fs-s) + var(--sp-1))}
+.cgb + .ov{left:var(--axis);width:calc(100% - var(--axis));height:calc(100% - var(--axis))}
+:is(#board,#zboard).cgb{box-sizing:border-box;border-left:var(--axis) solid var(--card);border-bottom:var(--axis) solid var(--card);background:var(--card)}
+.cgb coords{opacity:1;color:var(--ink);font-size:var(--fs-s);font-weight:var(--fw-b);font-variant-numeric:tabular-nums;line-height:1}
+.cgb coords coord{display:grid;place-items:center;transform:none}
+:is(#board,#zboard).cgb coords.ranks{left:calc(-1 * var(--axis));top:0;width:var(--axis)}
+:is(#board,#zboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
+.cgb coords.ranks coord{transform:none}
+#zen.zPuzzle #zshare,#zen.zPuzzle #zchatb,#zen:not(.zPuzzle) #zoptions{display:none}
+#zoptions{min-height:var(--tap);white-space:normal;overflow-wrap:anywhere}
 /* Rückmeldung bei einem richtigen Zug */
 .cgfx{position:absolute;inset:0;pointer-events:none;z-index:7}.cgok{position:absolute;width:12.5%;height:12.5%;border-radius:var(--r-xs);box-shadow:inset 0 0 0 3px var(--b-good);background:color-mix(in srgb,var(--b-good) 22%,transparent);animation:cgok .95s var(--ease) forwards}
 .cgok i{position:absolute;right:-12%;top:-12%;width:46%;height:46%;border-radius:50%;background:var(--b-good);color:var(--art-white);display:grid;place-items:center;box-shadow:0 2px 6px var(--art-grey0a85)}.cgok i .ic{width:70%;height:70%;stroke-width:3}
@@ -1167,7 +1173,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
-  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
+  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button type="button" aria-haspopup="dialog" id="zoptions"></button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen"><span data-symbol="x"></span></button></div>
    <div id="gchat" class="hide">
