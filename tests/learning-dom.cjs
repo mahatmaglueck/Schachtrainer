@@ -1992,6 +1992,8 @@ async function checkAlerts179(w){
   assert.equal(w.document.querySelectorAll('#bellPanel fieldset').length,3)
   assert.equal(w.document.querySelectorAll('#bellPanel input:checked').length,0)
   assert.equal(w.document.querySelectorAll('#bellPanel input').length,7)
+  assert.equal(q('#bell-from').closest('label').querySelector('span').textContent,'Ruhezeit ab')
+  assert.equal(q('#bellSave').textContent,'Speichern')
   assert.equal(w.document.querySelectorAll('#bellPanel .bellExample').length,7)
   assert.equal(w.document.querySelectorAll('#bellPanel .bellGroup[open]').length,0)
   assert.equal(run("bellExample('review','theo')"),run("T('bell.msg.review')"))
@@ -2970,6 +2972,10 @@ function checkAtlas(w,lang){
   state={lm:{},endg:{}};hero=null;dom=await JSDOM.fromURL(url,options(lang,snapshot));const lw=dom.window;
   await wait(()=>lw.document.querySelector('#tdgo'));
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
+  for(const key of ['bell.quiet','bell.until','tour.save']){
+   assert.ok(d.t[key]&&d.t[key]!==key,lang+' '+key)
+   assert.equal(lw.eval('T('+JSON.stringify(key)+')'),d.t[key])
+  }
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
   lw.document.querySelector('#tdgo').click()
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
