@@ -7,7 +7,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
 | Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor und Trainingsstart | Reisevorschau |
-| Trainieren | Was möchte ich verbessern? | Tagesplan, nächste Übung und Jahreskalender | Freies Training, Herausforderungen und gewählte Übung am Brett |
+| Trainieren | Was möchte ich verbessern? | Lernziel und eine startbare Übung | Jahreskalender, freies Training, Herausforderungen und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielart und spielbereiter Gegner oder laufende Partie | Gegnerwahl, Farbe, Bedenkzeit, Rivalen, Fernschach, Live und Turnierleitung |
 | Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
 | Profil | Was habe ich gelernt? | Profilkopf, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
@@ -352,3 +352,15 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Ruhezeit, Zeitzone, Tageslimit und die Ausnahme für persönliche Einladungen direkt bei den Einstellungen erklären. Gleiche Anfangs- und Endzeiten deaktivieren die Ruhezeit. Speicherung und Fehler im selben Bereich melden.
 - Eine Meldung öffnet eine Ansicht. Aus einer Pause oder einer bestätigten Fähigkeit entsteht ein einmaliges, neutrales Angebot über dem Tagesplan. Nur die Übungszeile öffnet die Stellung. Die bisherige Hauptaktion des Tagesplans und der Rückweg bleiben erhalten.
 - Die Beispiele entsprechen den fünf Stimmen aus dem [Didaktikhandbuch](didaktik.md). Die Prüfung umfasst die aufgeklappte Vorschau und den Wiedereinstieg in drei Breiten und beiden Farbschemata. Beim Prüfen des Rückwegs sicherstellen, dass eine angefangene Partie erhalten bleibt.
+
+### Vorgaben und Lernpartien
+
+„Schritt für Schritt“ steht ausschließlich unter „Trainieren“ → „Freies Training“ → „Anwendung“. Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheint die Übung eingeklappt. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
+
+### 1.82 · Eine Hauptaufgabe je Ansicht
+
+- Heute nennt die Aufgabe vor dem Weg zum Tagesplan. Nur der Name öffnet die Trainerwahl. Das Porträt ist dekorativ.
+- Trainieren zeigt die nächste Aufgabe mit Dauer und Beschreibung genau einmal. Nur der Startknopf öffnet diese Aufgabe. Andere Aufgaben behalten ihren ursprünglichen Index. Nach einem Erinnerungslink ist die Einzelstellung die Hauptaktion, bis der Tagesplan geöffnet wird.
+- Spielen zeigt vor dem Start entweder die passende Lernfrage oder die Einladung des Gegners. Die Bilanz folgt unter der Auswahl. Fortsetzen hat Vorrang.
+- Reise betont auf der Karte die gewählte Station. Nach Abschluss der Reise bleibt der Neustart auf der Karte eine Nebenaktion.
+- Profil hebt höchstens eine konkrete Übung in der Entwicklung hervor. Die Wochenbilanz bleibt in der Überschrift des aufklappbaren Verlaufs sichtbar. Aktualisierungen erhalten dessen offenen Zustand.

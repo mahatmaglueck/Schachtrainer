@@ -170,6 +170,11 @@ async function capture(browser,width,height,theme){
     await page.locator('#spsetup [data-sp=go]').click()
    }
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
+   if(tab==='entwicklung'){
+    const history=page.locator('#tvHistory')
+    if(await history.evaluate(el=>el.open))throw Error('Verlauf ist vor der Auswahl offen')
+    await history.locator('summary').click()
+   }
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
    await page.evaluate(async()=>{
@@ -313,6 +318,11 @@ async function capture(browser,width,height,theme){
     }
     const tasks=document.querySelector('#tvtiles .tvmh'),profile=document.querySelector('#tvBreakdown')
     if(tasks&&profile&&visible(tasks)&&visible(profile)&&tasks.getBoundingClientRect().top<profile.getBoundingClientRect().bottom-1)problems.push('Aufgabenüberschrift steht vor der Profilauswertung')
+    const focusActions=selector=>[...document.querySelectorAll(selector)].filter(visible)
+    if(focusActions('#tvDevelopment .pri').length>1)problems.push('Mehrere Hauptaktionen im Profil')
+    if(focusActions('#trainingStart.pri,#bellPractice.pri').length>1)problems.push('Zwei Trainingsstarts')
+    if(focusActions('#scur .spInvitation,#scur .spAim').length>1)problems.push('Mehrere Ansprachen vor dem Spiel')
+    if(focusActions('#hjngpb.pri,#hjAtlas .atlasGo').length>1)problems.push('Zwei Hauptaktionen auf der Karte')
     const start=document.querySelector('#trainingStart')
     if(start&&visible(start)){
      const mentor=document.querySelector('.trMentor'),portrait=mentor?.querySelector('.trPortrait')
@@ -508,6 +518,15 @@ async function capture(browser,width,height,theme){
   if(tab==='wiedereinstieg'){
    try{
     const before=await page.evaluate(()=>ls.get('ot-spsave',''))
+    if(await page.locator('#trainingStart').isVisible())throw Error('Tagesplan vor Einzelstellung')
+    const summary=page.locator('.trAlternative > summary')
+    if(await summary.count()){
+     await summary.click()
+     await page.locator('#trainingStart').waitFor()
+     await page.waitForFunction(()=>!$('bellPractice').classList.contains('pri'))
+     await summary.click()
+     await page.locator('#bellPractice.pri').waitFor()
+    }
     await page.locator('#bellPractice').click()
     await page.locator('#trainingBack').waitFor()
     if(!await page.evaluate(()=>view==='study'&&STUDY.ids.length===1))failures.push([file,'Keine Einzelstellung'])
@@ -526,6 +545,23 @@ async function capture(browser,width,height,theme){
   }
  }
  if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
+ if(!process.env.ONLY)try{
+  await page.evaluate(()=>{
+   ls.set('ot-hjlock','0');ls.set('ot-spsave','');HJ.s.elo=800;SP.c='vera'
+   setView('spiel');renderChars();renderChars()
+   if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
+   if(document.querySelector('#scur .vgbox,#scur [data-vg]'))throw Error('Übung in der Spielauswahl')
+   goTab('train')
+  })
+  const box=page.locator('#trainingFree [data-group=apply] .vgbox')
+  if(await box.count()!==1||await box.evaluate(el=>el.open))throw Error('Trainingsgruppe fehlt oder offen')
+  await box.locator('summary').click()
+  if(await box.locator('[data-vg]:visible').count()!==4||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Stufen unvollständig oder zu breit')
+  await box.locator('[data-vg=n]').click()
+  await page.locator('#ngno').click()
+  await page.evaluate(()=>{goTab('spielen');renderChars()})
+  if(await page.locator('#scur [data-vg]').count())throw Error('Übung nach Rückkehr in Spielen')
+ }catch(e){failures.push(['Vera-'+width+'-'+theme,e.message])}
  await page.close()
 }
 // Echter Prolog mit frischem Stand: kein abgeschlossener Prolog, keine Kapitel, keine erzwungene Freischaltung.

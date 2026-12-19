@@ -14,7 +14,7 @@ function hjOverview(el){
  ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
  if(tab==='diary')html+=hjDiary()
  else{
-  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
+  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn${tab==='map'?'':' pri'}" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
   if(tab==='map')html+='<section id="hjAtlas" class="hjAtlas"></section>'
   else html+=`<div id="hjJournal" class="hjmap">${HCH.filter(hjChOpen).reverse().map(c=>hjChapterTile(c,a)).join('')}</div>`
   const sk=HCH.find(hjCanSkip)

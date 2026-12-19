@@ -6,6 +6,18 @@ class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
 
+    def test_focus(self):
+        for name in ('tdcoach','trainingNext'):
+            self.assertIn('Kein doppelter Einstieg', self.rules(f'<button id="{name}">'))
+            self.assertFalse(self.rules(f'<div id="{name}">'))
+        self.assertFalse(self.rules('<button id="tdcoachname"><button id="trainingStart">'))
+
+    def test_odds(self):
+        for path in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js'):
+            for code in ('vgCard()', 'vgTraining(el)', '<button data-vg="n">'):
+                self.assertIn('Vorgaben nur im freien Training', self.rules(code,path))
+        self.assertFalse(self.rules('vgTraining(el)','src/app/49-training.js'))
+
     def test_choice(self):
         path='src/app/32-held-portraits-chat.js'
         self.assertIn('Kapitel überschreibt Trainerwahl',self.rules("ls.set('ot-coach',s.m)",path))

@@ -63,7 +63,10 @@ function tvDevelopment(){
    <small>${card.dataset.meta?`<b>${esc(card.dataset.meta)}</b> `:''}${esc(card.dataset.range||dates.join(' – '))}</small></button>`
  }).join('')
  // 1.70.0: Reihenfolge belegte Fähigkeiten, Übungsbedarf, nächste Übung, Verlauf. Nur Lesen, kein Tagesplan.
- const part=(k,body,title='prof.part.'+k)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
+ const historyOpen=block.querySelector('#tvHistory')?.open
+ const part=(k,body,title='prof.part.'+k)=>k==='charts'
+  ?`<details class="tvPart" id="tvHistory" data-part="charts"${historyOpen?' open':''}><summary id="tvPart-charts">${esc(T(title))} · ${esc(T('profile.activeWeek',{n:count}))}</summary>${body}</details>`
+  :`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
  const groups=studyProfile(true)
  const chain=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()
  // 1.76.0 (07): Gibt es eine konkrete Übung, steht ihr nächster Schritt zuerst; allgemeine Aufforderungen weichen einem Hinweis zur Datenlage.
@@ -80,13 +83,15 @@ function tvDevelopment(){
  const next=chain||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
  const P={skills:part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle'),
   need:part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`),next:part('next',next),
-  charts:part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
+  charts:part('charts',`<div class="tvWeek">${week}</div>
   ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}
  // 08: aktueller Stand, belegte Veränderung, nächste Übung; Statistiken (Verlauf) zuletzt.
  const order=chain?['next','skills','need']:['skills','need','next']
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
   ${start?P.skills+`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>${P.need}${P.next}</details>`:order.map(k=>P[k]).join('')}
   ${P.charts}`
+ const action=$('chainGo')||$('profBegin')||$('devPlan')||$('profPractice')
+ action?.classList.add('pri')
  {const b=$('profPractice');if(b)b.onclick=()=>{
   const item=bellPracticeItem(skill)
   if(item)studyStart('review',null,item.position,true)

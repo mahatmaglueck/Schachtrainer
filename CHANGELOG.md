@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.82.0 – 2026-12-19
+- Die nächste Übung erscheint im Tagesplan einmal mit einem Startknopf. Bei einer Erinnerung steht die Einzelstellung zuerst. Der Tagesplan bleibt aufklappbar.
+- Die Spielauswahl zeigt den Start vor der Bilanz. Im Profil bleibt die Wochenaktivität sichtbar, den Verlauf kannst du aufklappen. Die Karte stellt die gewählte Station in den Vordergrund.
+- „Schritt für Schritt“ und Lernpartien findest du bei deutlich stärkeren Gegnern unter „Trainieren“ im freien Training bei „Anwendung“. Die Spielauswahl bleibt auf Handy und Desktop frei von Trainingsstufen.
+- Abgebrochene Trainingsstarts beeinflussen die nächste Partie nicht. Vorgaben bleiben beim Fortsetzen erhalten. Beide Übungsarten sind ohne Elo-Wertung.
+
 ## 1.81.0 – 2026-12-19
 - Der Tagesplan unterscheidet selbstständig und mit Hilfe bearbeitete Aufgaben. Eine selbst bearbeitete Einzelübung zählt als Trainingstag. Deine Trainerwahl bleibt beim Kapitelwechsel erhalten.
 - Erklärungen am Brett sind aufklappbar. Das Profil zeigt den nächsten Lernschritt, die Reise erinnert an frühere Begegnungen.

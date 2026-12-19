@@ -37,6 +37,12 @@ def issues(name, text, tokens):
     def blank(m):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name in ('src/app/40-heute.js','src/app/49-training.js'):
+        for m in re.finditer(r'''<button\b[^>]*\bid=["'](?:tdcoach|trainingNext)["']''',text):
+            yield 'Kein doppelter Einstieg',m.start()
+    if name in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js'):
+        for m in re.finditer(r'\b(?:vgCard|vgTraining)\s*\(|data-vg\b',text):
+            yield 'Vorgaben nur im freien Training',m.start()
     if name=='src/app/32-held-portraits-chat.js':
         for m in re.finditer(r'''ls\.set\(\s*['"]ot-coach(?:-on)?['"]''',text):
             yield 'Kapitel überschreibt Trainerwahl',m.start()

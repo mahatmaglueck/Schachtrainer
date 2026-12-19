@@ -24,7 +24,7 @@ function setView0(v){
   $('mgOpponent').replaceChildren()
  }
  OTRAIN=null;
- try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
+ try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v==='study'?'training':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);

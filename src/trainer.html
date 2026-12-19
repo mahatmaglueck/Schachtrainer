@@ -492,6 +492,9 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1f
 .spch{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3)}.spch h3{margin:0;font-size:var(--fs-l)}.spch .ic{width:20px;height:20px;color:var(--acc)}
 .spInvitation{margin:var(--sp-3) 0;padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--acc);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);color:var(--ink);overflow-wrap:anywhere}
 .sptx{display:flex;flex-direction:column;min-width:0;gap:var(--sp-1)}.sptx .spn{font-size:var(--fs-xl);margin:0}.sptx small{color:var(--mute);font-size:var(--fs-s)}.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
+#scur .spbtns [data-sp="setup"]{background:transparent;border-color:transparent;color:var(--ink);font-weight:var(--fw-m)}
+#scur .spbtns [data-sp="setup"]:hover{background:var(--surf2)}
+#scur .sprec{margin:var(--sp-2) 0 0;border-top:1px solid var(--line);padding-top:var(--sp-3)}
 .spbtns{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-4)}.spbtns .btn{min-height:var(--tap);width:100%}
 .spset{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start}.spset>.spcfg{grid-column:2;grid-row:1;margin:0}.spset>.splist{grid-column:1;grid-row:1}
 @media(max-width:780px){.spset{grid-template-columns:minmax(0,1fr)}.spset>.spcfg,.spset>.splist{grid-column:1;grid-row:auto}}
@@ -1015,6 +1018,8 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 #tvDevelopment .hint{margin:var(--sp-3) 0 0}
 /* 1.70.0: Abschnitte in fester Reihenfolge, jede Aussage mit Nachweis, Stichprobe und Zeitraum. */
 #tvDevelopment .tvPart{border-top:1px solid var(--line);margin-top:var(--sp-4);padding-top:var(--sp-4)}
+#tvHistory>summary{min-height:var(--tap);cursor:pointer;font-weight:var(--fw-m);overflow-wrap:anywhere}
+#tvDevelopment .btn.pri{background:var(--action);color:var(--action-ink);white-space:normal;overflow-wrap:anywhere}
 #tvDevelopment .tvPart>h3{margin:0;font-size:var(--fs-m);font-weight:var(--fw-b)}
 #tvDevelopment .tvPart .tvSkillList+h3{margin-top:var(--sp-3)}
 #tvDevelopment .tvPart .tvFrom{border-top:0;margin-top:var(--sp-2);padding-top:0}

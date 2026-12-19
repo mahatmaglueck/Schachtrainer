@@ -189,7 +189,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 .tdhero .tdhi{font-family:var(--font-story);font-size:clamp(var(--fs-3xl),4.6vw,calc(2 * var(--fs-3xl)));font-weight:var(--fw-r);margin:calc(var(--sp-1) * 2.5) 0 0;max-width:68%;overflow-wrap:anywhere}
 .tdhero em{color:var(--art-amber70bb)}
 .tdhero .tdco{align-items:flex-start;width:min(46%,445px)}
-.tdhero .tdav{flex:0 0 64px;height:64px;border:2px solid var(--art-amber70bb);border-radius:50%;cursor:pointer;padding:0}
+.tdhero .tdav{flex:0 0 64px;height:64px;border:2px solid var(--art-amber70bb);border-radius:50%;padding:0}
 .tdhero .tdsay{background:none;padding:0;min-width:0}
 .tdhero .tdsay:before{display:none}
 #tdcoachname{padding:0;background:none;color:var(--art-amber74bb);font-weight:var(--fw-b);border:0;cursor:pointer}
@@ -224,7 +224,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas .stop b{overflow-wrap:anywhere}
 @media(max-width:620px){#hjAtlas .stop b{max-width:108px}#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 #tdcoachname svg{width:16px;height:16px;vertical-align:middle;transform:rotate(90deg)}
-#today .tdco .tdav.stgl,#today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
+#today .tdco #tdcoachname.stgl{opacity:1;filter:none;cursor:default}
 #today .tdco .stgl:after,#today .tdco .stgl svg{display:none}
 
 
@@ -383,11 +383,15 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trMentor{display:flex;align-items:flex-start;gap:var(--sp-3);overflow-wrap:anywhere}
 /* 1.70.0: Trainieren zeigt Lernziel, erste Aktion und Dauer ohne zweite Bildfläche und ohne zweite Begrüßung. */
 .trGoal .trAim{display:block;margin-top:var(--sp-1);font-weight:var(--fw-b)}
-.trGoal .trFirst{margin:0;font-family:var(--font-ui);font-size:var(--fs-s);line-height:1.4;color:var(--mute)}
-.trGoal .trFirst b{color:var(--ink);letter-spacing:0;text-transform:none;font-size:var(--fs-s)}
+#today .trSteps #trainingNext{min-height:var(--tap);padding:0;cursor:default;border:0;background:transparent}
+#trainingNext .tdtx{gap:var(--sp-1)}
+#trainingNext .tdmin{white-space:normal}
+.trSteps .tdlist:empty{display:none}
+.trAlternative>summary{padding:var(--sp-3) 0;min-height:var(--tap);cursor:pointer;font-weight:var(--fw-b)}
+#today #bellPractice.pri,#today #bellPractice.pri :is(b,small,.ic){background:var(--action);color:var(--action-ink)}
 .trPortrait{flex:0 0 var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--art-amber71b);background-size:cover;background-position:center}
 .trNextLabel{display:block;color:var(--acc);font-size:var(--fs-xs);font-weight:var(--fw-b);margin-bottom:var(--sp-1)}
-#today .trSteps .tdrow[aria-current=step] .tdic{box-shadow:inset 0 0 0 1px var(--acc)}
+
 @media(prefers-reduced-motion:no-preference){
  .trArrival .trMentor{animation:trArrival .2s ease-out}
  @keyframes trArrival{from{opacity:.6;transform:translateY(var(--sp-1))}to{opacity:1;transform:none}}

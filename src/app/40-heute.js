@@ -241,7 +241,8 @@ function tdCue(id,item){
  return tdFocus(item)
 }
 function tdRows(items,offset=0,current=null){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${tdTaskMin(t)?`<span class="tdmin">${esc(tdTaskMin(t))}</span>`:''}${tdIc('go')}</button></li>`).join('')
+ // Die aktuelle Aufgabe hat bereits einen Startknopf. Die übrigen behalten ihren Planindex.
+ return items.map((t,i)=>t===current?'':`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${tdTaskMin(t)?`<span class="tdmin">${esc(tdTaskMin(t))}</span>`:''}${tdIc('go')}</button></li>`).join('')
 }
 /* 1.71.0: Einzelzeit einer Aufgabe, identisch in Aufgabenzeile und erster Aktion. Unbekannt oder erledigt: leer. */
 function tdTaskMin(t){
@@ -281,11 +282,11 @@ function tdRender(){
 <section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  <section class="tdco" aria-label="${esc(co.n)}">
- <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
+ <span class="tdav" id="tdcoach" ${av} aria-hidden="true"></span>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
  ${first&&!focus.named?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
@@ -294,7 +295,7 @@ function tdRender(){
 </div>
 `;
  stgApply()
- $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
+ $('tdcoachname').onclick=openCoaches;
  $('tdgo').onclick=tdGoPlan
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }

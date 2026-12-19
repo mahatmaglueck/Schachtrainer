@@ -771,7 +771,8 @@ async function playDraw(){if(!game||PG.over||thinking)return;const h=game.histor
  else SP.say=h<20?'Remis? Wir haben doch gerade erst angefangen!':adv>200?'Remis? Nicht mit mir – ich stehe besser!':'Remis? Nein, ich spiele weiter.';
  draw()}
 /* ---------- Modi ---------- */
-function setMode(m,keepSide){
+function setMode(m,keepSide,practice){
+ vgRestore()
  if(OTRAIN){if(OTRAIN.name!==line.name||OTRAIN.side!==side||m!==(OTRAIN.stage==='see'?'learn':'drill'))OTRAIN=null;else{OTRAIN.done=false;OTRAIN.passed=false;OTRAIN.feedback='';OTRAIN.visited=new Set();OTRAIN.solved=new Set();OTRAIN.hinted=new Set();OTRAIN.mistakes={}}}openingHints=0;
  PG.over=null;PG.drawAt=-99;ckReset();
  const prevMode=mode;mode=m;reqId++;$('tacrate').classList.add('hide');thinking=false;busy=false;ply=0;sel=null;errs=0;hintSq=errSq=null;pendingPromo=null;msg('');$('trace').textContent='';$('promo').classList.add('hide');$('confirm').classList.add('hide');
@@ -788,6 +789,7 @@ function setMode(m,keepSide){
  if(m=='play'){
   if(!HAS_CHESS){msg('Spielmodus nicht verfügbar: Schachregeln konnten nicht geladen werden.','bad');setMode('learn');return}
   game=new Chess();if(view=='spiel'){try{coReset()}catch(e){stErr(e)}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
+   if(practice||SP.resume?.practice)vgApply(SP.resume?.practice||practice,c0)
    if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say='';/* Fortsetzen: kein erneuter Begrüßungssatz */SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
  draw();
 }
@@ -801,7 +803,7 @@ function autoDrill(){if(mode!='drill')return;const o=olActive(),end=olLimit();if
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
 function spSave(){try{if(view!='spiel'||mode!='play'||!game||!chosen())return;const h=game.history({verbose:true});if(!h.length||game.game_over()||PG.over){ls.set('ot-spsave','');return}
- ls.set('ot-spsave',JSON.stringify({c:SP.c,side,m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:CK.t,tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,ts:Date.now()}))}catch(e){stErr(e)}}
+ ls.set('ot-spsave',JSON.stringify({c:SP.c,side,practice:game.__odds||(game.__learn?'learn':undefined),m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:CK.t,tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,ts:Date.now()}))}catch(e){stErr(e)}}
 window.addEventListener('pagehide',()=>{try{spSave()}catch(e){stErr(e)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)try{spSave()}catch(e){stErr(e)}});
 function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;if(!allOpp().some(c=>c.id==R.c))return null;return R}catch(e){return null}}
 function afterMove(){setTimeout(spSave,0);
@@ -4658,7 +4660,7 @@ function hjOverview(el){
  ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
  if(tab==='diary')html+=hjDiary()
  else{
-  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
+  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn${tab==='map'?'':' pri'}" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
   if(tab==='map')html+='<section id="hjAtlas" class="hjAtlas"></section>'
   else html+=`<div id="hjJournal" class="hjmap">${HCH.filter(hjChOpen).reverse().map(c=>hjChapterTile(c,a)).join('')}</div>`
   const sk=HCH.find(hjCanSkip)
@@ -5705,7 +5707,10 @@ function tvDevelopment(){
    <small>${card.dataset.meta?`<b>${esc(card.dataset.meta)}</b> `:''}${esc(card.dataset.range||dates.join(' – '))}</small></button>`
  }).join('')
  // 1.70.0: Reihenfolge belegte Fähigkeiten, Übungsbedarf, nächste Übung, Verlauf. Nur Lesen, kein Tagesplan.
- const part=(k,body,title='prof.part.'+k)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
+ const historyOpen=block.querySelector('#tvHistory')?.open
+ const part=(k,body,title='prof.part.'+k)=>k==='charts'
+  ?`<details class="tvPart" id="tvHistory" data-part="charts"${historyOpen?' open':''}><summary id="tvPart-charts">${esc(T(title))} · ${esc(T('profile.activeWeek',{n:count}))}</summary>${body}</details>`
+  :`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
  const groups=studyProfile(true)
  const chain=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()
  // 1.76.0 (07): Gibt es eine konkrete Übung, steht ihr nächster Schritt zuerst; allgemeine Aufforderungen weichen einem Hinweis zur Datenlage.
@@ -5722,13 +5727,15 @@ function tvDevelopment(){
  const next=chain||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
  const P={skills:part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle'),
   need:part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`),next:part('next',next),
-  charts:part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
+  charts:part('charts',`<div class="tvWeek">${week}</div>
   ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}
  // 08: aktueller Stand, belegte Veränderung, nächste Übung; Statistiken (Verlauf) zuletzt.
  const order=chain?['next','skills','need']:['skills','need','next']
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
   ${start?P.skills+`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>${P.need}${P.next}</details>`:order.map(k=>P[k]).join('')}
   ${P.charts}`
+ const action=$('chainGo')||$('profBegin')||$('devPlan')||$('profPractice')
+ action?.classList.add('pri')
  {const b=$('profPractice');if(b)b.onclick=()=>{
   const item=bellPracticeItem(skill)
   if(item)studyStart('review',null,item.position,true)
@@ -5908,7 +5915,7 @@ const STG=[null,
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
 const STG_EL={'#free-game':1,'#free-taktik':2,'#free-own':2,'#free-endspiel':4,'#free-gegner':6,'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
- '#swtr':3,'#tdcoach':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+ '#swtr':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;
@@ -6207,7 +6214,8 @@ function tdCue(id,item){
  return tdFocus(item)
 }
 function tdRows(items,offset=0,current=null){
- return items.map((t,i)=>`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"${t===current?' aria-current="step" id="trainingNext"':''}><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx">${t===current?'<span class="trNextLabel">'+esc(T('train.next'))+'</span>':''}<b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${tdTaskMin(t)?`<span class="tdmin">${esc(tdTaskMin(t))}</span>`:''}${tdIc('go')}</button></li>`).join('')
+ // Die aktuelle Aufgabe hat bereits einen Startknopf. Die übrigen behalten ihren Planindex.
+ return items.map((t,i)=>t===current?'':`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${tdTaskMin(t)?`<span class="tdmin">${esc(tdTaskMin(t))}</span>`:''}${tdIc('go')}</button></li>`).join('')
 }
 /* 1.71.0: Einzelzeit einer Aufgabe, identisch in Aufgabenzeile und erster Aktion. Unbekannt oder erledigt: leer. */
 function tdTaskMin(t){
@@ -6247,11 +6255,11 @@ function tdRender(){
 <section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  <section class="tdco" aria-label="${esc(co.n)}">
- <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
+ <span class="tdav" id="tdcoach" ${av} aria-hidden="true"></span>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
- <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
  ${first&&!focus.named?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
@@ -6260,7 +6268,7 @@ function tdRender(){
 </div>
 `;
  stgApply()
- $('tdcoach').onclick=$('tdcoachname').onclick=openCoaches;
+ $('tdcoachname').onclick=openCoaches;
  $('tdgo').onclick=tdGoPlan
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
@@ -6407,7 +6415,7 @@ function details(s){
  if(!s.open)return `<div class="detailText"><div class="atlasTag">${icon('lock')} ${no}</div><h2>${s.label}</h2><p>${caption}</p>${link}</div>`
  return `<div class="cover"><img class="scene" alt="" src="${esc(HJ_IMG+step.k)}.jpg"><div class="actor">${face(actor.id,'',38)}${esc(actor.n)}</div></div>
  <div class="detailText ${route}" style="--portrait:url('${esc(HJ_IMG)}p-${actor.id}.jpg')">
- <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${esc(hjTaskLabel(c))}</div><h2>${s.label}</h2><p>${caption}</p>${link}${fork}</div>`
+ <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${esc(hjTaskLabel(c))}</div><h2>${s.label}</h2>${s.done?link:''}<p>${caption}</p>${s.done?'':link}${fork}</div>`
 }
 let observer,drag,suppressClick=false
 const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))
@@ -7246,7 +7254,7 @@ function exAnnounce(){const E=exState();EX_CHAIN.forEach(d=>{if(exReady(d.id)&&!
  try{hjToast(stT(['{a} wartet auf dich – erst nach der Prüfung bei {b}. Trainer → {a}.','{a} is waiting for you – after the exam with {b}. Trainer → {a}.']).replace(/\{a\}/g,nw.n).replace('{b}',old.n))}catch(e){stErr(e)}}})}
 {const t0=hjLockTx;hjLockTx=function(id){try{if(exReady(id))return stT(['Erst nach der Prüfung bei {n}','Only after the exam with {n}']).replace('{n}',exCo(exDef(id).by).n)}catch(e){stErr(e)}return t0.apply(this,arguments)}}
 /* ================= Vorgabe-Treppe und Lernpartie gegen starke Gegner =================
-   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), bietet seine Karte unter „Spielen“ eine Treppe an:
+   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Trainieren“ → „Anwendung“:
    er spielt ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll. Jede gewonnene Stufe wird gemerkt (HJ.s.odds).
    Vorgabe-Partien zählen nicht für die Elo. Lernpartie: Der Trainer bietet nach Fehlern das Zurücknehmen an;
    je öfter du sie gegen diesen Gegner spielst, desto seltener (nur noch größere Fehler). */
@@ -7259,26 +7267,38 @@ function oddsFen(k,bot){const o=oddsOf(k),g=new Chess();o.sq.forEach(q=>{const p
  const f=g.fen().split(' ');if(k=='n'){/* Rochade bleibt erlaubt */}return f.join(' ')}
 const oddsDone=id=>((HJ.s&&HJ.s.odds)||{})[id]||0;   /* Anzahl geschaffter Stufen von oben (0…3) */
 const oddsShow=c=>!!c&&!c.bot&&!String(c.id).startsWith('ex_')&&(c.elo||0)>=((HJ.s&&HJ.s.elo)||800)+150;
-const VG={odds:null,learn:false,lp:null};
-/* Karte unter „Spielen“ um die Treppe ergänzen */
-{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{vgCard()}catch(e){stErr(e)}return r}}
-function vgCard(){
- const el=$('scur');if(!el||!chosen())return;const c=curChar();if(!oddsShow(c))return;const done=oddsDone(c.id);
+const VG={lp:null}
+function vgTraining(el){
+ const c=chosen()&&curChar()
+ if(!el||!oddsShow(c))return
+ const done=oddsDone(c.id)
  const chip=(k,t,i)=>`<button type="button" class="chip${i<done?' done':''}" data-vg="${k}">${i<done?icon('check')+' ':''}${esc(t)}</button>`;
- const h=`<div class="vgbox"><div class="gplayers">${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</div>
+ const h=`<details class="vgbox openingMore"><summary>${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</summary>
   <p class="hint">${esc(stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n))}</p>
-  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></div>`;
+  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></details>`;
  el.insertAdjacentHTML('beforeend',h);
- el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{const k=b.dataset.vg;if(k=='learn'){VG.learn=true;VG.odds=null}else{VG.odds=k;VG.learn=false}VG.t=Date.now();newBotGame(c)})}
-/* Partie mit Vorgabe/Lernpartie starten */
-{const s0=setMode;setMode=function(m){vgRestore();const r=s0.apply(this,arguments);try{vgApply(m)}catch(e){stErr(e)}return r}}
-function vgApply(m){
- if(m!='play'||view!='spiel'||!game||Date.now()-(VG.t||0)>120000){VG.odds=null;VG.learn=false;return}const c=curChar();
- if(VG.odds){const k=VG.odds;VG.odds=null;const f=oddsFen(k,side=='w'?'b':'w');game.load(f);game.__start=f;game.__odds=k;game.__elo=1;game.__archive=null;prevKey=null;
-  SP.say=stT(['Heute spiele ich {o}. Zeig mir, dass du den Vorteil nutzen kannst.','Today I’m playing {o}. Show me you can use the advantage.']).replace('{o}',stT(oddsOf(k).t));draw()}
- if(VG.learn){VG.learn=false;const S=HJ.s;S.lp=S.lp||{};const n=S.lp[c.id]||0,co=coach();
-  VG.lp={id:co.id,take:co.take,crit:co.crit,on:CO.on};co.take=true;co.crit=[.12,.2,.3][Math.min(n,2)];CO.on=true;game.__learn=1;
-  coSay(stT(['Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.','Learning game: if you make a mistake, I’ll stop and you may take it back.']),'',[],{force:true});draw()}}
+ el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{
+  const valid=()=>view==='training'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
+  if(!valid())return
+  const k=b.dataset.vg
+  ngOpen({title:T('ng.vs',{n:c.n}),hint:b.textContent.trim(),go:(col,choice)=>{
+   if(!valid())return
+   spGuard(()=>{
+    if(!valid()||!HAS_CHESS)return
+    setView('spiel')
+    spStart(c,choice||col,CK.tc,false,k)
+   })
+  }})
+ })
+}
+// Die Variante steht vor dem ersten Computerzug fest.
+function vgApply(k,c){
+ if(oddsOf(k)){const f=oddsFen(k,side==='w'?'b':'w');game.load(f);game.__start=f;game.__odds=k;game.__elo=1;game.__archive=null;prevKey=null
+  SP.say=stT(['Heute spiele ich {o}. Zeig mir, dass du den Vorteil nutzen kannst.','Today I’m playing {o}. Show me you can use the advantage.']).replace('{o}',stT(oddsOf(k).t))
+ }
+ if(k==='learn'){const S=HJ.s;S.lp=S.lp||{};const n=S.lp[c.id]||0,co=coach();
+  VG.lp={id:co.id,take:co.take,crit:co.crit,on:CO.on};co.take=true;co.crit=[.12,.2,.3][Math.min(n,2)];CO.on=true;game.__learn=1;game.__elo=1;
+  coSay(stT(['Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.','Learning game: if you make a mistake, I’ll stop and you may take it back.']),'',[],{force:true})}}
 function vgRestore(){const L=VG.lp;if(!L)return;const co=COACHES.find(x=>x.id==L.id);if(co){co.take=L.take;co.crit=L.crit}CO.on=L.on;VG.lp=null}
 /* Ergebnis merken */
 {const ce=coEnd;coEnd=function(){const g=game,r=ce.apply(this,arguments);try{vgAfter(g)}catch(e){stErr(e)}return r}}
@@ -7434,8 +7454,8 @@ function spCard(){
  const col=ls.get('ot-ngcol','w'),pl=spPlace(c);
  return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div>`+
   `<div class="ocur">${spAv(c,1)}<div class="sptx"><b class="spn">${esc(c.n)}</b><small>${esc([spElo(c),pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>`+
-  spInvitation(c)+spRec(c)+spAim()+
-  `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`}
+  (spAim()||spInvitation(c))+
+  `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`+spRec(c)}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
 function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).slice(0,10);
  // Name und Stärke stehen bereits in der Gegnerzeile über dem Brett und in der Sprechblase: hier nur die eigene Funktion (bisherige Ergebnisse).
@@ -7601,15 +7621,16 @@ function spGuard(fn){const R=spRaw();if(!R){fn();return}
  setTimeout(()=>{const b=w.querySelector('[data-spno]');if(b)b.focus()},0)}
 
 /* Start, Fortsetzen, Rückweg */
-function spStart(c,col,tc,rv){
+function spStart(c,col,tc,rv,practice){
  ls.set('ot-ngcol',col);CK.tc=tc;ls.set('ot-tc',tc);SP.c=c.id;ls.set('ot-char',c.id);side=col=='r'?(Math.random()<.5?'w':'b'):col;SP.resume=null;SP.startMoves=null;SPV.d=null;
  try{if(rv){RV.active=c.id;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
- SPV.y=window.scrollY||0;setMode('play',true);window.scrollTo(0,0)}
+ SPV.y=window.scrollY||0;setMode('play',true,practice);window.scrollTo(0,0)}
 function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
  SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
+ vgRestore()
  rnEpoch++;if(mode==='match')tchLeave()
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
@@ -7628,7 +7649,7 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const e0=extEnter;extEnter=function(m){if(view=='spiel')SPV.sel=false;const r=e0.apply(this,arguments);try{if(view=='spiel')spSync()}catch(e){stErr(e)}return r}}
 {const k0=ckOn;ckOn=function(){return!(view=='spiel'&&SPV.sel)&&k0()}}
 {const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
-{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();if(SPV.sel&&!SPV.d&&!spRaw())vgCard();coPlace()}}catch(e){stErr(e)}return r}}
+{const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
 rvChallenge=function(id){if(!allOpp().some(x=>x.id==id))return;if(view!='spiel')goTab('spielen');spSetup(id,{rv:1})};
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
 /* Rechte Spalte der Spielauswahl: fällige Rivalen und „Zuletzt gespielt“ (aus SP.recent, kein eigener Speicher) */
@@ -7863,35 +7884,45 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
  <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span>${say?`<p>${esc(say)}</p>`:''}</div></div>
- ${first?`<p class="trFirst" id="trainingFirst"><span>${esc(T('train.first'))}</span> <b>${esc(first.t)}</b>${tdTaskMin(first)?` · <span class="trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</p>`:''}</div>
+ </div>
  <div class="trSteps">
- ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
+ <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" aria-current="step">
+ <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
+ <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
+ <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
  ${reason&&!say.includes(reason)?`<details class="openingMore"><summary>${esc(T('path.reason'))}</summary>${esc(reason)}</details>`:''}
  ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
  </div></div></section>`:''
- const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
+ const groups=['basics','apply','prep'].map(g=>`<div class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
  const ext=tasks.length?'':jump
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
- ${plan}${ext}
+ ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
  ${extras.length?`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length+repeats.length)}</ul></section>`:''}
  ${trainingHero()}`
  trainingCalendar(el)
  stgApply()
- if($('bellPractice'))$('bellPractice').onclick=()=>{
-  const item=bellPractice
-  if(!item||view!=='training')return
-  bellPractice=null
-  trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
+ if($('bellPractice')){
+  const alternative=el.querySelector('.trAlternative')
+  const entry=$('bellPractice'),sync=()=>entry.classList.toggle('pri',!alternative?.open)
+  if(alternative)alternative.ontoggle=sync
+  sync()
+  $('bellPractice').onclick=()=>{
+   const item=bellPractice
+   if(!item||view!=='training')return
+   bellPractice=null
+   trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
+  }
  }
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
  const entries=tasks.concat(repeats,extras)
- el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
+ el.querySelectorAll('button.tdrow[data-i]').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
  const free=el.querySelector('#trainingFree')
+ vgTraining(free.querySelector('[data-group="apply"]'))
  const challenges=()=>{let l=el.querySelector('.tdextras:not(.trRepeat) ul');if(!l){free.insertAdjacentHTML('afterend',`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist"></ul></section>`);l=el.querySelector('.tdextras:not(.trRepeat) ul')}return l}
  if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
   api('/api/daily').then(d=>{
@@ -9416,7 +9447,7 @@ function setView0(v){
   $('mgOpponent').replaceChildren()
  }
  OTRAIN=null;
- try{if(view=='spiel'&&v!='spiel')spSave()}catch(e){stErr(e)}
+ try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v==='study'?'training':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
  const tab=tabOf(v);if(LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
