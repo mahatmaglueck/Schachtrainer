@@ -263,13 +263,15 @@ article[hidden],[hidden]{display:none}
 section{min-width:0}
 select,textarea,button{padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--r-s);font:inherit;background:var(--card);color:var(--ink);min-height:44px}
 select,textarea{width:100%}
+select{margin-bottom:var(--sp-3);font-weight:var(--fw-b)}
 textarea{resize:vertical}
 button:disabled{opacity:.55}
 #moves{display:flex;gap:var(--sp-1);flex-wrap:wrap;max-height:24vh;overflow:auto;margin-block:var(--sp-2)}
 #moves button{border:0}
 #moves button[aria-current=true],#save{background:var(--acc);color:var(--acc-ink)}
 #notes button{width:100%;margin-bottom:var(--sp-1);text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
-#notes button[aria-pressed=true]{border-color:var(--acc)}
+#notes button:disabled{opacity:1;cursor:default}
+#notes button:not(:disabled):hover{border-color:var(--acc)}
 label,summary{display:block;color:var(--mute);padding-block:var(--sp-2)}
 summary{cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -2089,7 +2091,8 @@ function pgnReplay(game){
 function pgnChange(source,step,n,text){
  if(/[{}]/.test(text))throw Error('PGN')
  const note=step.notes[n],at=note?note.start:step.pos
- return source.slice(0,at)+(text.trim()?(note?'':' ')+'{'+text.trim()+'} ':'')+source.slice(note?note.end:at)
+ const gap=note?'':step.san?' ':source.includes('\r\n')?'\r\n\r\n':'\n\n'
+ return source.slice(0,at)+(text.trim()?gap+'{'+text.trim()+'}'+(note?'':' '):'')+source.slice(note?note.end:at)
 }
 
 const find=s=>document.querySelector(s),board=find('#board'),title=find('h1'),msg=find('p')
@@ -2106,7 +2109,7 @@ function button(parent,text,fn){
 }
 function editNote(n){
  edit=n;comment.value=current().notes[n]?.text||''
- for(const [i,b] of [...find('#notes').children].entries())b.setAttribute('aria-pressed',String(i===n))
+ for(const [i,b] of [...find('#notes').children].entries())b.hidden=i===n
  save.disabled=!comment.value.trim()&&n===-1
  save.textContent=n>=0&&!comment.value.trim()?t('rn.delete'):t('tour.save')
  find('#cancel').hidden=n===-1&&!dirty()
@@ -2148,6 +2151,7 @@ function gameName(g){
 function openGame(i,ply=0){
  index=i;select.value=String(i)
  const game=games[i]
+ title.hidden=games.length>1
  title.textContent=gameName(game)
  find('article').hidden=true
  try{

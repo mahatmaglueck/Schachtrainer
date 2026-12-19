@@ -47,5 +47,6 @@ function pgnReplay(game){
 function pgnChange(source,step,n,text){
  if(/[{}]/.test(text))throw Error('PGN')
  const note=step.notes[n],at=note?note.start:step.pos
- return source.slice(0,at)+(text.trim()?(note?'':' ')+'{'+text.trim()+'} ':'')+source.slice(note?note.end:at)
+ const gap=note?'':step.san?' ':source.includes('\r\n')?'\r\n\r\n':'\n\n'
+ return source.slice(0,at)+(text.trim()?gap+'{'+text.trim()+'}'+(note?'':' '):'')+source.slice(note?note.end:at)
 }

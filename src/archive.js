@@ -30,6 +30,7 @@ function pgnArchiveClient(base){
   revisions.set(d.id,stamp)
  }
  let pending=false,running=false,includeMatches=false
+ const changed=new Set()
  function problem(e){
   stErr(e,'PGN')
   if(!$('glmsg')||$('pgnArchiveStatus'))return
@@ -40,15 +41,20 @@ function pgnArchiveClient(base){
   $('glmsg').after(el)
  }
  async function queue(matches=false){
-  pending=true;includeMatches||=matches
+  pending=true
+  if(matches===true)includeMatches=true
+  else if(Number.isSafeInteger(matches)&&matches>0)changed.add(matches)
   if(running)return
   running=true
   try{
-   while(pending){
-    let after=includeMatches?0:-1,games=true
+   while(pending||changed.size){
+    const only=includeMatches?0:changed.values().next().value||0
+    if(includeMatches)changed.clear()
+    else changed.delete(only)
+    let after=includeMatches||only?0:-1,games=true
     pending=includeMatches=false
     do{
-     const page=await base('api/archive',{method:'POST',body:JSON.stringify({after,games})})
+     const page=await base('api/archive',{method:'POST',body:JSON.stringify({after,games,only})})
      for(const d of page.matches)try{await match(d)}catch(e){problem(e)}
      after=page.next;games=page.more
      if(games||after>=0)await new Promise(r=>setTimeout(r,150))

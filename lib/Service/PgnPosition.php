@@ -54,8 +54,9 @@ final class PgnPosition {
 	}
 
 	public static function read(string $pgn): ?array {
+		if (strlen($pgn) > 2097152) return null;
 		$clean = preg_replace('/\{[^}]*\}|;[^\n\r]*/',' ', $pgn);
-		if ($clean === null) return null;
+		if ($clean === null || trim($clean) === '') return null;
 		$clean = trim(str_replace("\xEF\xBB\xBF", '', $clean));
 		$count = preg_match_all('/^[ \t]*\[Event\s+"/m', $clean);
 		$parts = preg_split('/\n(?=[ \t]*\[Event\s+")/', $clean, 2, PREG_SPLIT_NO_EMPTY);

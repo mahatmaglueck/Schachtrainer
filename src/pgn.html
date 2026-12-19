@@ -12,13 +12,15 @@ article[hidden],[hidden]{display:none}
 section{min-width:0}
 select,textarea,button{padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--r-s);font:inherit;background:var(--card);color:var(--ink);min-height:44px}
 select,textarea{width:100%}
+select{margin-bottom:var(--sp-3);font-weight:var(--fw-b)}
 textarea{resize:vertical}
 button:disabled{opacity:.55}
 #moves{display:flex;gap:var(--sp-1);flex-wrap:wrap;max-height:24vh;overflow:auto;margin-block:var(--sp-2)}
 #moves button{border:0}
 #moves button[aria-current=true],#save{background:var(--acc);color:var(--acc-ink)}
 #notes button{width:100%;margin-bottom:var(--sp-1);text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
-#notes button[aria-pressed=true]{border-color:var(--acc)}
+#notes button:disabled{opacity:1;cursor:default}
+#notes button:not(:disabled):hover{border-color:var(--acc)}
 label,summary{display:block;color:var(--mute);padding-block:var(--sp-2)}
 summary{cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}

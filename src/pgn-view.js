@@ -12,7 +12,7 @@ function button(parent,text,fn){
 }
 function editNote(n){
  edit=n;comment.value=current().notes[n]?.text||''
- for(const [i,b] of [...find('#notes').children].entries())b.setAttribute('aria-pressed',String(i===n))
+ for(const [i,b] of [...find('#notes').children].entries())b.hidden=i===n
  save.disabled=!comment.value.trim()&&n===-1
  save.textContent=n>=0&&!comment.value.trim()?t('rn.delete'):t('tour.save')
  find('#cancel').hidden=n===-1&&!dirty()
@@ -43,6 +43,7 @@ function gameName(g){
 function openGame(i,ply=0){
  index=i;select.value=String(i)
  const game=games[i]
+ title.hidden=games.length>1
  title.textContent=gameName(game)
  find('article').hidden=true
  try{

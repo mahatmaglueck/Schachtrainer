@@ -23,7 +23,7 @@ final class ArchiveController extends Controller {
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'POST', url: '/api/archive')]
-	public function sync(int $after = 0, bool $games = true): JSONResponse {
+	public function sync(int $after = 0, bool $games = true, int $only = 0): JSONResponse {
 		$uid = $this->session->getUser()?->getUID() ?? '';
 		if ($uid === '') {
 			return new JSONResponse([], 403);
@@ -38,6 +38,9 @@ final class ArchiveController extends Controller {
 					->where($q->expr()->orX($q->expr()->eq('white',$q->createNamedParameter($uid)), $q->expr()->eq('black',$q->createNamedParameter($uid))))
 					->andWhere($q->expr()->gt('id',$q->createNamedParameter($after, IQueryBuilder::PARAM_INT)))
 					->orderBy('id','ASC')->setMaxResults(20);
+				if ($only > 0) {
+					$q->andWhere($q->expr()->eq('id',$q->createNamedParameter($only, IQueryBuilder::PARAM_INT)));
+				}
 				$rows = $q->executeQuery()->fetchAll();
 				$checked = [];
 				foreach ($rows as $m) {

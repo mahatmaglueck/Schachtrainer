@@ -112,6 +112,6 @@
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
   const data=await base(path,opt)
-  if(/^api\/matches(\/|$)/.test(p)&&data&&(m==='POST'||(data.rev!=null&&data.rev!==MT.d?.rev)))archive(true)
+  if(/^api\/matches(\/|$)/.test(p)&&data&&(m==='POST'||(data.rev!=null&&data.rev!==MT.d?.rev)))archive(data.id||true)
   return data};
 })();
