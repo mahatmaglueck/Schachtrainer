@@ -136,7 +136,10 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
  const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today)
- const tac=TV.data?.tac,score=tac?.n&&Number.isFinite(tac.rating)?Math.round(tac.rating):'–'
+ const tac=TV.data?.tac
+ const recent=Object.entries(tac?.hist||{}).filter(([date,r])=>Number.isFinite(Date.parse(date))&&Number.isFinite(r)).sort(([a],[b])=>a.localeCompare(b)).at(-1)?.[1]
+ const rating=tac?.n&&Number.isFinite(tac.rating)?tac.rating:recent
+ const score=Number.isFinite(rating)?Math.round(rating):'–'
  const avatar=window.__NC?.uid?`<img alt="" width="32" height="32" src="${esc(window.__NC.webroot||'')}/index.php/avatar/${encodeURIComponent(window.__NC.uid)}/64">`:''
  let h=`<p class="gl-h"><span class="tvDesktop">${esc(T('tab.profile'))}</span><span class="trMobile tvPlayer">${avatar}${esc(hjName())}</span></p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));

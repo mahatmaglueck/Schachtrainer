@@ -1963,12 +1963,19 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
  #trainingFree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
  #trainingFree :is(.trGroup,.trGrid){display:contents}
  #trainingFree h4{display:none}
- #trainingFree h3,#trainingFree .vgbox{grid-column:1/-1}
+ #trainingFree h3{align-self:center;overflow-wrap:anywhere}
+ #trainingFree .vgbox{grid-column:1/-1}
+ #trainingFree #trExplain{display:flex;align-items:center;justify-content:flex-end;min-height:44px;padding:0;gap:var(--sp-1);font-size:var(--fs-s);color:var(--mute);white-space:normal;overflow-wrap:anywhere}
+ #trExplain[aria-expanded="true"] svg{transform:rotate(180deg)}
+ #today #trJumpFree .tvDesktop{display:none}
+ #today #trJumpFree .trMobile{display:inline-flex;align-items:center;gap:var(--sp-1)}
  #trainingFree .vgbox{order:1}
  #trainingFree .trTile{min-height:68px;padding:var(--sp-2);gap:var(--sp-2);border-radius:var(--r-m);overflow-wrap:anywhere;hyphens:auto}
  #trainingFree .trTile .ic{width:20px;height:20px;padding:0;background:transparent}
  #trainingFree .trTile b{white-space:normal;font-size:var(--fs-s);line-height:1.35}
- #trainingFree .trTile small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #trainingFree:has(#trExplain[aria-expanded="false"]) .trTile small{display:none}
+ #trainingFree:has(#trExplain[aria-expanded="true"]) .trTile{grid-column:1/-1;flex-direction:row;text-align:start;padding:var(--sp-3)}
+ #trainingFree:has(#trExplain[aria-expanded="true"]) .trTile .tdtx{flex:1}
  #today .trainingHero{gap:var(--sp-2)}
  #today .trainingFire{display:flex;justify-content:center;gap:var(--sp-2)}
  #today .trainingFire strong{font-size:var(--fs-xl)}

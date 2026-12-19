@@ -222,7 +222,7 @@ function bellPracticeItem(kind){
 function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
- const jump=`<p class="trJump">${first?`<button type="button" class="pvlink trMobile" id="trPlanToggle" aria-expanded="false" aria-controls="trPlanList trCue">${esc(T('train.plan'))} ${icon('chevron')}</button>`:''}<button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
+ const jump=`<p class="trJump">${first?`<button type="button" class="pvlink trMobile" id="trPlanToggle" aria-expanded="false" aria-controls="trPlanList trCue">${esc(T('train.plan'))} ${icon('chevron')}</button>`:''}<button type="button" class="pvlink" id="trJumpFree"><span class="tvDesktop">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</span><span class="trMobile">${esc(T('train.free'))} ${icon('chevron')}</span></button></p>`
  const reason=first&&(first.practice?first.f:tdReason(first))
  const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
@@ -243,7 +243,7 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
  ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
- <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
+ <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3><button type="button" class="trMobile pvlink" id="trExplain" aria-expanded="false">${esc(trRaw('Beschreibung'))} ${icon('chevron')}</button>${groups}</section>
  ${trainingHero(true)}`
  trainingCalendar(el)
  stgApply()
@@ -263,6 +263,8 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
    trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
   }
  }
+ const explain=$('trExplain')
+ explain.onclick=()=>explain.setAttribute('aria-expanded',String(explain.getAttribute('aria-expanded')!=='true'))
  const toggle=$('trPlanToggle')
  if(toggle)toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)

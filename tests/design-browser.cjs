@@ -402,6 +402,7 @@ async function capture(browser,width,height,theme){
     const values=await page.locator('#tvDevelopment [data-tvc] .tvValues').allTextContents()
     const rows=await page.locator('#tvDevelopment [data-tvc]').evaluateAll(cards=>new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top))).size)
     if(width<600){
+     if(await page.locator('#tvgrid .tvMetric b').first().innerText()!=='1030')issues.push('Letzte Taktikwertung fehlt')
      for(const key of ['acc','tac','elo']){
       await page.locator('[data-series="'+key+'"]').click()
       const current=page.locator('#tvDevelopment [data-tvc]:visible')
@@ -477,6 +478,11 @@ async function capture(browser,width,height,theme){
       if(bad)issues.push('Mobiles Trainingsraster '+w)
      }
      await page.setViewportSize({width,height})
+     const explain=page.locator('#trExplain')
+     await explain.click()
+     if(await page.locator('.trTile small:visible').count()<8||await page.evaluate(()=>[...document.querySelectorAll('.trTile small')].some(e=>e.scrollWidth>e.clientWidth+1)))issues.push('Beschreibung unvollständig')
+     await explain.click()
+     if(await page.locator('.trTile small:visible').count())issues.push('Beschreibung bleibt offen')
      const plan=page.locator('#trPlanList')
      if(await plan.isVisible())issues.push('Plan startet aufgeklappt')
      await page.locator('#trPlanToggle').click()
