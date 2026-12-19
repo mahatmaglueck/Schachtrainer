@@ -150,10 +150,30 @@ function chainOpen(item){
   chain:{best:item.best,mine:item.mine,mate1:!!openMate(g)}}
  return'c-orig'
 }
+// Zusätzlicher Transfer nach der Wiederholung. Eine bekannte Stellung liefert keinen neuen Nachweis.
+function chainFresh(item,now=Date.now()){
+ if(!item?.rep?.solo||item.transfer||!item.cmp?.t||now-item.cmp.t<48*3600000)return null
+ const log=HJ.s.study||{},original=chainCheck(item,item.color)
+ if(!original)return null
+ const before=thinkFen(original.fen())
+ return OPEN_MORE.filter(x=>x.theme===CHAIN_THEME[item.t]&&OPEN[x.id]&&x.fen.split(' ')[1]===item.color)
+  .sort((a,b)=>a.lvl-b.lvl).find(x=>{
+   const pos=thinkFen(x.fen)
+   return pos!==before&&!studySeen(log,pos)&&!log.mixed?.[x.id]
+  })?.id||null
+}
+function chainProgress(item){
+ if(item.transfer?.solo)return T('proof.fresh')
+ if(item.transfer)return T('proof.assisted')
+ if(item.rep?.solo)return T('proof.repeat')
+ if(item.cmp?.solo)return T('proof.compare')
+ if(item.orig)return T(item.orig.solo?'proof.original':'proof.assisted')
+ return ''
+}
 function chainRun(step){
  const item=chainCur()
  if(!item)return
- const id=step==='cmp'?CHAIN_CMP[item.t]+'-'+item.color:['orig','rep','again'].includes(step)?chainOpen(item):null
+ const id=step==='transfer'?chainFresh(item):step==='cmp'?CHAIN_CMP[item.t]+'-'+item.color:['orig','rep','again'].includes(step)?chainOpen(item):null
  if(!id||!OPEN[id])return
  studyStart('chain',null,id)
  STUDY.chain={sig:HJ.s.chain.cur,step}
@@ -179,7 +199,11 @@ function chainDone(s){
  const item=HJ.s.chain?.items?.[s.chain?.sig]
  if(!item)return
  const today=hjToday(),rec={first:s.chainFirst||null,day:today,solo:!s.help&&!s.wrong,t:Date.now()}
- if(s.chain.step==='orig')item.orig||=rec
+ if(s.chain.step==='transfer'){
+  if(!s.firstView||!item.rep?.solo||!item.cmp?.t||rec.t-item.cmp.t<48*3600000)return
+  item.transfer||={...rec,id:s.id,solo:rec.solo&&rec.first==='good'}
+ }
+ else if(s.chain.step==='orig')item.orig||=rec
  else if(s.chain.step==='cmp')item.cmp||=rec
  else if(s.chain.step==='rep'&&item.rep&&today>=item.rep.due&&!item.rep.solo){
   if(rec.solo)Object.assign(item.rep,{day:today,solo:true,t:rec.t})
@@ -215,9 +239,12 @@ function chainHTML(){
  const rep=item.rep?.solo?chainStepText({solo:true,day:item.rep.day}):item.rep?T('chain.rep.due',{d:chainDay(item.rep.due)}):T('chain.open')
  const rows=[['orig',chainStepText(item.orig)],['cmp',chainStepText(item.cmp)],['rep',rep],['app',app]]
  const cur=next==='again'?'app':next
+ const fresh=next==='game'&&chainFresh(item)
+ const progress=chainProgress(item)
  const go=['orig','cmp','rep','again'].includes(next)?`<button type="button" class="btn" id="chainGo" data-step="${next}">${esc(T('chain.go.'+next))} ${icon('chevron','devGo')}</button>`:''
  // 1.76.0 (07): konkrete Aufforderung mit Datum der Partie, Fehlerart darunter
  return`<div class="tvChain" data-next="${next}"><p class="tvChainGo"><b>${esc(T(next==='done'?'chain.title.'+item.t:'prof.nextFrom',{d:chainDate(item.at)}))}</b></p>${next==='done'?'':`<small>${esc(T('chain.title.'+item.t))}</small>`}
  ${next==='done'?`<small>${esc(T('chain.source',{d:chainDate(item.at)}))}</small>`:''}
- ${go}<ol class="tvChainSteps">${rows.map(([k,v])=>`<li data-step="${k}"${k===cur?' aria-current="step"':''}><span>${esc(T('chain.step.'+k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${extra.map(x=>`<small class="tvChainNote">${esc(x)}</small>`).join('')}</div>`
+ ${progress?`<p class="tvChainNote">${esc(progress)}</p>`:''}
+ ${go}${fresh?`<button type="button" class="btn" id="chainGo" data-step="transfer">${esc(T('proof.go'))} ${icon('chevron','devGo')}</button>`:''}<ol class="tvChainSteps">${rows.map(([k,v])=>`<li data-step="${k}"${k===cur?' aria-current="step"':''}><span>${esc(T('chain.step.'+k))}</span><small>${esc(v)}</small></li>`).join('')}</ol>${extra.map(x=>`<small class="tvChainNote">${esc(x)}</small>`).join('')}</div>`
 }

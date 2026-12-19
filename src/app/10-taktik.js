@@ -124,15 +124,16 @@ function tacPrompt(){
 }
 // Den Lösungszug nur auf einer Kopie prüfen. Die Aufgabe bleibt unverändert.
 function tacClue(want){
- if(!coOnL())return ''
- const id=coach().id
- if(id==='erna')return ''
- if(id==='gustav')return T('lesson.file',{file:want[2]})
- const copy=new Chess(TC.g.fen()),move=mvUci(copy,want)
+ return coOnL()?mentorClue(TC.g,want,coach().id):''
+}
+function mentorClue(g,want,id){
+ const copy=new Chess(g.fen()),move=mvUci(copy,want)
  if(!move)return ''
+ if(id==='erna')return thinkText(g,id)
+ if(id==='gustav')return T('lesson.file',{file:move.to[0]})
  if(id==='theo')return T(copy.in_check()?'lesson.check':move.captured?'lesson.take':'lesson.quiet')
  if(id==='fridolin'){
-  const alternatives=TC.g.moves({verbose:true}).filter(m=>m.from===move.from)
+  const alternatives=g.moves({verbose:true}).filter(m=>m.from===move.from)
   return T(alternatives.length===1?'lesson.options1':'lesson.options',{n:alternatives.length})
  }
  if(id==='irina'){const n=copy.moves().length;return T(n===0?'lesson.answers0':n===1?'lesson.answers1':'lesson.answers',{n})}

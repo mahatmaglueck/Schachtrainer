@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict')
 module.exports=async function(browser,out){
- for(const [width,theme] of [[390,'dark'],[1280,'light']]){
+ for(const [width,theme] of [[320,'light'],[390,'dark'],[430,'light'],[1280,'light']]){
   const page=await browser.newPage({viewport:{width,height:844},colorScheme:theme})
   page.setDefaultTimeout(5000)
   const html=fs.readFileSync(path.join(__dirname,'../templates/pgn.html'),'utf8').replace('__PGNCFG__',JSON.stringify({lang:'de',token:'test',dav:'/dav',files:'/files'}))
@@ -34,6 +34,10 @@ module.exports=async function(browser,out){
    await page.locator('#save').click()
    await page.getByText('Notiz gespeichert',{exact:true}).waitFor()
    assert.ok(source.includes('Nf3 {Neue Idee}')&&source.includes('(2... d6)')&&source.includes('[Event "B"]'))
+   await page.reload()
+   await page.locator('#moves button').nth(3).click()
+   await page.locator('#notes button').click()
+   assert.equal(await page.locator('#comment').inputValue(),'Neue Idee')
    await page.locator('#games').selectOption('1')
    assert.equal(await page.locator('#moves button').count(),3)
    await page.locator('#comment').fill('Konflikt')

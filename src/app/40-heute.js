@@ -285,7 +285,8 @@ function tdRender(){
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
  ${first&&!focus.named?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}
- <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
+ <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?(first.solved||tasks.some(t=>t.done)?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
+ ${first?`<button type="button" class="btn sm" id="tdPreview">${esc(T('train.preview'))}</button>`:''}
 </section>
 <div class="tdcolumns">
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 25%,var(--art-sky8a230)),url('${esc(HJ_IMG)}atlas-s.jpg')">
@@ -295,7 +296,12 @@ function tdRender(){
 `;
  stgApply()
  $('tdcoachname').onclick=openCoaches;
- $('tdgo').onclick=tdGoPlan
+ $('tdgo').onclick=()=>{
+  const task=tdPlan().tasks.find(t=>!t.done)
+  if(!task||task.id!==first?.id)return tdGoPlan()
+  trainingLaunch(task)
+ }
+ if(first)$('tdPreview').onclick=tdGoPlan
  const r=$('tdreise');if(r)r.onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){

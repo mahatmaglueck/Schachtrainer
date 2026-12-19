@@ -108,7 +108,9 @@ function tvDevelopment(){
   STUDY_GOALS.find(k=>log.practised?.[k]&&!Object.keys(log.clean||{}).some(id=>STUDY_BANK[id]?.[2]===k))||
   STUDY_GOALS.find(k=>log.practised?.[k]&&!log.transfer?.[k]))
  const next=chain||(obs.plan==='link'?`<button type="button" class="btn" id="profPlan">${esc(T('train.preview'))} · ${esc(tvTheme(obs.r.theme))}</button>`:'')||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
- const milestones=tvMilestones(log)
+ const old=HCH.map(c=>hjChapterSkills(c,true)).filter(Boolean)
+ const transfers=Object.values(HJ.s.chain?.items||{}).filter(x=>x.transfer).sort((a,b)=>b.transfer.t-a.transfer.t).slice(0,3)
+ const milestones=transfers.map(x=>`<p class="tvPartNote"><b>${esc(T('chain.title.'+x.t))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`).join('')+tvMilestones(log)+(old.length?`<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`:'')
  const progress=milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
  const begin=`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p><button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button>`
  const panels={

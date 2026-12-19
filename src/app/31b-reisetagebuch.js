@@ -88,7 +88,7 @@ function hjStepSolo(s){
  const h=HJ.s.stepHelp?.[s.k]
  return typeof h==='boolean'?!h:null
 }
-function hjChapterSkills(c){
+function hjChapterSkills(c,profile=false){
  if(!hjChDone(c))return''
  const solo=[],help=[];let legacy=false
  function add(result,text){
@@ -111,7 +111,9 @@ function hjChapterSkills(c){
   }else add(hjStepSolo(s),T(t.m==='line'?'recap.line':'recap.task',{name}))
  }
  const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> <span class="jrProofCount">${l.length}</span><span class="jrProofText">${esc(l.join(' '))}</span></small>`:''
- const out=line('solo',solo)+line('practised',help)+(legacy?`<small data-skill="legacy">${esc(T('journey.legacy'))}</small>`:'')
+ if(profile)return legacy?HL(c,'t'):''
+ const memory=legacy&&!solo.length&&!help.length?c.steps.find(s=>!HJ.s.skip[s.k]&&HJ.s.done[s.k]&&s.task.bot):null
+ const out=line('solo',solo)+line('practised',help)+(memory?`<small data-memory-name>${esc(T('meet.chapter',{n:epName(memory.task.bot)}))}</small>`:'')
  return out?`<span class="jrSkills">${out}</span>`:''
 }
 function hjTaskLabel(c){
@@ -152,12 +154,13 @@ function hjDiary(){
   if(s.task.bot)people.add(s.task.bot)
   if(entries[s.k].won)wins.add(s.task.bot)
  }
+ for(const c of CHARS)if(HJ.s.opp?.[c.id]?.firstWin&&FX_ID.includes(c.id)){people.add(c.id);wins.add(c.id)}
  const active=hjActive()
  if(active)people.add(active.m)
  const stamp=id=>{
   const p=COACHES.find(c=>c.id===id)||CHARS.find(c=>c.id===id)
-  const name=esc(p?.n||id)
-  return `<span class="jrPerson"><span class="hjav"${hjAv(id)}>${HJ_PORT.includes(id)?'':esc(p?.e||'♟')}</span>${name}${wins.has(id)?`<span class="jrWon">${icon('trophy')} ${esc(T('journey.won'))}</span>`:''}</span>`
+  const name=esc(p?.n||id),win=HJ.s.opp?.[id]?.firstWin
+  return `<span class="jrPerson"><span class="hjav"${hjAv(id)}>${HJ_PORT.includes(id)?'':esc(p?.e||'♟')}</span>${name}${wins.has(id)?`<span class="jrWon">${icon('trophy')} ${esc(win?T('meet.first',{d:chainDate(win/1000)}):T('journey.won'))}</span>`:''}</span>`
  }
  const crests=tvLearningGoals().filter(g=>g.best)
  tvRecordCrests(crests)

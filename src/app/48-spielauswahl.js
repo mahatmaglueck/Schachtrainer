@@ -29,7 +29,9 @@ function spRec(c){
 /* Erste Karte: laufende Partie fortsetzen oder Schnellstart gegen den benannten Gegner */
 function spInvitation(c){
  if(!c||c.bot||c.custom||!FX_ID.includes(c.id)||CUST[c.id]?.say?.start?.length)return ''
- return '<p class="spInvitation"><q>'+esc(T('invite.'+c.id))+'</q></p>'
+ const o=c.n&&HJ.s?.opp?.[c.id]
+ const text=o?.firstWin?T('meet.win',{d:chainDate(o.firstWin/1000)}):o?.l>=2&&!o.w?T('meet.again'):T('invite.'+c.id)
+ return '<p class="spInvitation"><q>'+esc(text)+'</q></p>'
 }
 // Nur in der freien Bot-Auswahl. Keine Hinweise während des Spiels.
 function spLearningGoal(){

@@ -75,7 +75,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='pruefungshilfe')await page.evaluate(()=>{HJ.s.exVar={};studyStart('irina');studyTip()})
    else if(tab==='vergleich')await page.evaluate(()=>{ls.set('ot-hjlock','1');HSTEPS.forEach(s=>HJ.s.done[s.k]=1);HJ.s.exam={__init:1,ann:{erna:1,theo:1,fridolin:1,irina:1}};HJ.s.exVar={};document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove());studyStart('irina');tap('g7');tap('g6');studyNext()})
    else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();studyA();studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
-   else if(tab==='training')await page.locator('#tdgo').click()
+   else if(tab==='training')await page.locator('#tdPreview').click()
    else if(tab==='taktikplan')await page.evaluate(require('./tactic-fixture.cjs'))
    else if(tab==='partieplan')await page.evaluate(require('./game-plan-fixture.cjs'))
    else if(tab==='denkanstoss'){
@@ -161,7 +161,7 @@ async function capture(browser,width,height,theme){
    }
    else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
-   else if(tab==='restplan')await page.locator('#tdgo').click()
+   else if(tab==='restplan')await page.locator('#tdPreview').click()
    else if(tab==='beobachtung')await page.evaluate(async()=>{goTab('trainer');if(typeof PV!=='undefined'&&PV.on)pvBack();for(let i=0;i<60&&!TV.data;i++)await new Promise(r=>setTimeout(r,50));const g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',acc:70,mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})
      const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
      const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
@@ -481,6 +481,10 @@ async function capture(browser,width,height,theme){
     })
     if(bad)issues.push('Koordinaten in der Spielfläche')
    }
+   if(['analyse','analyseuebung','analyseloesung'].includes(tab)&&width<600){
+    const clipped=await page.evaluate(()=>[...document.querySelectorAll('#ztools button span')].some(s=>s.clientWidth&&s.scrollWidth>s.clientWidth+1))
+    if(clipped)issues.push('Beschriftung am Brett abgeschnitten')
+   }
    if(tab==='analyseuebung'){
     if(await page.evaluate(()=>{
      const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
@@ -754,12 +758,12 @@ async function breiten(browser){
  await page.clock.setFixedTime(now)
  await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
  try{
-  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').click()
+  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdPreview').click()
   await page.locator('#free-taktik').click();await page.waitForFunction(()=>TC.state==='try')
   const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
   await page.locator('#prepa').focus()
   const s0=await st()
-  for(const [w,h] of [[320,660],[390,844],[410,890],[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
+  for(const [w,h] of [[320,568],[320,660],[390,660],[390,844],[410,890],[430,740],[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
    await page.setViewportSize({width:w,height:h});await page.waitForTimeout(120)
    const s1=await st()
    for(const k of ['fen','flip','turn','focus'])if(s1[k]!==s0[k])failures.push(['breiten-'+w+'x'+h,k+' geändert: '+s0[k]+' → '+s1[k]])

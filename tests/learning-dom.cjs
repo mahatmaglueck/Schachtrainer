@@ -71,9 +71,9 @@ function checkHome(w,lang){
  assert.ok(w.eval("FX_ID.every(id=>spInvitation({id}).includes(T('invite.'+id))&&T('invite.'+id)!=='invite.'+id)"))
  assert.equal(w.eval("spInvitation({id:'schatten'})"),'')
  assert.equal(w.eval("spInvitation({id:'lotte',bot:true})"),'')
- assert.equal(q('#tdgo span').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?T('train.preview'):T('tab.train')"))
+ assert.equal(q('#tdgo span').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?(tdPlan().tasks.some(t=>t.done)||tdPlan().tasks.find(t=>!t.done).solved?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train')"))
  assert.equal(q('.tdrow'),null)
- q('#tdgo').click()
+ q('#tdPreview').click()
  assert.equal(w.eval('view'),'training')
  assert.ok(q('#sw [data-v="train"].on'))
  assert.equal(q('.tdhero'),null)
@@ -472,7 +472,7 @@ async function checkOrientC(w){
    const why=run(`T('reason.open.yday',{line:trRaw(${JSON.stringify(first.lesson.name)})})`)
    run("goTab('train');goTab('heute')");assert.ok(q('.tdsay p').textContent.includes(why),q('.tdsay p').textContent)
    assert.equal(q('#tdnext'),null,'Mentor nennt die Eröffnung bereits')
-   q('#tdgo').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
+   q('#tdPreview').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
   }}
  run(`ls.set('ot-lm',${JSON.stringify(keep.lm)});ls.set('ot-endg',${JSON.stringify(keep.endg)});ls.set('ot-today',${JSON.stringify(today0)})`)
 
@@ -970,6 +970,17 @@ async function checkChain170(w){
  run(`Date.now=()=>${B}+3*864e5;chainRun('rep');openAnswer('d1d4')`)
  assert.equal(run('chainCur().rep.solo'),true)
  assert.equal(run('chainNext(chainCur())'),'game')
+ // Der zusätzliche Nachweis braucht 48 Stunden und eine ungesehene Stellung.
+ assert.equal(run("chainFresh(chainCur(),chainCur().cmp.t+48*3600000-1)"),null)
+ const probe=run("chainFresh(chainCur())")
+ assert.ok(probe&&probe!=='o-save-w')
+ run("chainRun('transfer')")
+ assert.equal(run('STUDY.id'),probe)
+ assert.equal(run("STUDY.firstView"),true)
+ run("openAnswer(openSplit(STUDY.g,OPEN[STUDY.id]).good[0])")
+ assert.equal(run('chainCur().transfer.solo'),true)
+ assert.equal(run('chainFresh(chainCur())'),null)
+ assert.equal(run('chainNext(chainCur())'),'game')
  // Anwendung: nur weitere, analysierte Partien nach der Originalstellung
  // 1.71.0 (20): Anwendung zählt nach der selbstständigen Wiederholung (B+3 Tage).
  const T0=Math.floor(B/1000)+3*86400
@@ -1088,7 +1099,8 @@ function checkChapters170(w){
  assert.ok(sk(d,'practised').includes(run("trRaw('Bauer durchbringen')")));assert.ok(sk(d,'solo').includes('Mira'));assert.ok(!sk(d,'solo').includes(run("trRaw('Bauer durchbringen')")))
  // Alter Spielstand ohne Einzelnachweis
  run("HJ.s.proofs.fes1=[{id:'kpk',theme:null}];HJ.s.stepHelp={}");d=tile()
- assert.equal(sk(d,'solo'),'');assert.equal(sk(d,'practised'),'');assert.equal(sk(d,'legacy'),run("T('journey.legacy')"))
+ assert.equal(sk(d,'solo'),'');assert.equal(sk(d,'practised'),'');assert.equal(sk(d,'legacy'),'');assert.ok(d.querySelector('[data-memory-name]')?.textContent.includes('Mira'))
+ assert.ok(run("hjChapterSkills(HCH.find(c=>c.id==='festung'),true)"))
  // Übersprungen belegt nichts
  run("HJ.s.skip.fes1=1;HJ.s.stepHelp={fes2:true}");d=tile()
  assert.ok(!d.textContent.includes(run("trRaw('Bauer durchbringen')")));assert.ok(sk(d,'practised').includes('Mira'))
@@ -2524,6 +2536,20 @@ async function checkReview(w){
  assert.equal(w.__capture.marks.d5,'hint')
  assert.equal(w.__illegal.marks,undefined)
  assert.equal(w.__uncertain.besser,'')
+ assert.equal(run("new Set(['erna','gustav','theo','fridolin','irina'].map(id=>mentorClue(new Chess(GV.fens[3]),'d8h4',id))).size"),5)
+ // Mission und Elo melden den gleichen Abschluss. Ein früherer Sieg bleibt ohne erfundenes Datum.
+ assert.equal(run(`(()=>{
+  const backup=HJ.s.opp,board=game,c={id:'vera',n:'Vera'}
+  try{
+   game=new Chess();HJ.s.opp={}
+   recordEncounter(c,true,false);recordEncounter(c,true,false)
+   const o=HJ.s.opp.vera
+   if(o.w!==1||o.g!==1||!o.firstWin||!hjDiary().includes(T('meet.first',{d:chainDate(o.firstWin/1000)})))return false
+   game=new Chess();HJ.s.opp.vera={w:1}
+   recordEncounter(c,true,false)
+   return !HJ.s.opp.vera.firstWin&&HJ.s.opp.vera.w===2
+  }finally{HJ.s.opp=backup;game=board}
+ })()`),true)
  // Freier Erstversuch vor jeder Erklärung.
  q('#zshow').click()
  assert.equal(run("P.fen===GV.fens[3]"),true)
@@ -2748,6 +2774,7 @@ async function checkSpecialJourney(w,wait){
  localStorage.removeItem('ot-epi');TC.theme='pin';setView('held');hjRender()`)
  assert.equal(run("epRolls('ep2026-12-19').join()"),'5,0,0,0')
  const episode='#jrSpecial [data-special=episode]'
+ assert.ok(q(episode+' .jrTeaser')?.textContent)
  assert.match(q(episode).textContent,/Lotte an der Pappelallee/)
  assert.equal(q('#epHead').textContent.trim(),'Sonderaufgaben')
  assert.equal(q('.nbList .nb-season'),null)
@@ -3024,7 +3051,7 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
  w.localStorage.setItem('ot-fx','aus')
  checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelector('#today .tdrow'),null);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
- click('#tdgo');click('#trainingStart');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
+ click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
  assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));click('#trainingBack');await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
  assert.equal(w.document.querySelector('.tdrow.done[aria-current=step]'),null)
  assert.equal(w.document.querySelector('#trainingNext b')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
@@ -3200,7 +3227,7 @@ function checkAtlas(w,lang){
    assert.equal(lw.eval('T('+JSON.stringify(key)+')'),d.t[key])
   }
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
-  lw.document.querySelector('#tdgo').click()
+  lw.document.querySelector('#tdPreview').click()
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
   const planRows=[...lw.document.querySelectorAll('.trainingTasks .tdrow')]
   const expected=lw.eval('tdPlan().tasks')

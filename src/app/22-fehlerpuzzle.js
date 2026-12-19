@@ -104,7 +104,7 @@ function pHint(){
  if(P.state!='try'||P.busy)return;const u=P.pv[P.step];if(!u)return;
  if(P.hint){pSolution();return}
  pHelp();P.bad=false
- if(!P.hinted){P.hinted=true;P.msg=thinkText(new Chess(P.fen),coach().id)||T('think.q4')}
+ if(!P.hinted){P.hinted=true;const g=new Chess(P.fen),id=coach().id;P.msg=mentorClue(g,u,id)||thinkText(g,id)||T('think.q4')}
  else{P.hint=u.slice(0,2);P.msg=T('lesson.square',{sq:P.hint})}
  renderPuzzle()
 }

@@ -61,11 +61,13 @@ function wmScan2(moves,my,type){const g=new Chess(),mv=[];for(const u of moves){
  if(type=='clean'){if(mv.length<20)return 0;const t=new Chess();for(const r of mv){const before=r.color==my?wmHang(wmFlip(t)||t,my):0;t.move(r);if(r.color==my&&wmHang(t,my)>before)return 0}return 1}
  return 0}
 /* Ende einer Partie gegen einen Bot: Mission und Gegner-Statistik */
-function wmGameEnd(){try{if(view!='spiel'||!game)return;const h=game.history({verbose:true});if(h.length<4)return;
+function wmGameEnd(){try{if(view!='spiel'||!game)return;const h=game.history({verbose:true});if(h.length<4||game.__oppStats)return;
  const M=wmEnsure();if(M)wmAdd(wmScan(h,side,M.type),'game');
  const c=curChar();let res=PG.over&&PG.over.res;if(!res)res=game.in_checkmate()?(game.turn()=='w'?'0-1':'1-0'):'1/2-1/2';
  const me=side=='w'?'1-0':'0-1',O=(HJ.s.opp=HJ.s.opp||{}),o=O[c.id]||(O[c.id]={w:0,d:0,l:0,g:0,acc:[],blun:0,last:0});
- o.g++;if(res==me)o.w++;else if(res=='1/2-1/2')o.d++;else o.l++;o.last=Date.now();
+ if(!hjEloRes())return
+ recordEncounter(c,res===me,res==='1/2-1/2')
+ o.acc||=[];o.blun||=0
  const s=CO.stats;if(coachOn()&&s){if(s.acc.length)o.acc=[...o.acc,Math.round(s.acc.reduce((a,b)=>a+b,0)/s.acc.length)].slice(-10);o.blun+=s.blun||0;o.cg=(o.cg||0)+1}
  if(res==me)hjBest();hjSave()}catch(e){stErr(e)}}
 /* Importierte Partien dieser Woche nachzählen */
@@ -92,8 +94,18 @@ function hjTh(themes){if(!themes)return;HJ.s.th=HJ.s.th||{};String(themes).split
 /* ================= Errungenschaften: mehrfach freischaltbar, mit Erklärung ================= */
 function hjAcc(k,n){const S=HJ.s;S.ac=S.ac||{};S.ac[k]=(S.ac[k]||0)+(n||1);hjSave();clearTimeout(HJ.achT);HJ.achT=setTimeout(hjAchCheck,600)}
 function hjAcN(k){return(HJ.s.ac||{})[k]||0}
+// Mission und Elo melden dieselbe Partie. Den Ausgang genau einmal speichern.
+function recordEncounter(c,won,draw){
+ if(game.__oppStats)return
+ game.__oppStats=true
+ const o=((HJ.s.opp||={})[c.id]||={}),now=Date.now()
+ const key=won?'w':draw?'d':'l'
+ if(won&&!o.w)o.firstWin=now
+ o[key]=(Number(o[key])||0)+1
+ o.g=(o.g||0)+1;o.last=now
+}
 function hjGameAch(won,draw,c,R){const hv=game.history({verbose:true}),my=hv.filter(m=>m.color==side),pl=hv.length;
- {const O=HJ.s.opp=HJ.s.opp||{},o=O[c.id]=O[c.id]||{};if(o.w===true)o.w=1;if(won)o.w=(o.w||0)+1;else if(draw)o.d=(o.d||0)+1;else o.l=(o.l||0)+1}
+ recordEncounter(c,won,draw)
  hjAcc(won?'win':draw?'draw':'loss');if(won&&c.elo-R>=200)hjAcc('upset');if(won&&pl<=50)hjAcc('fast');if(pl>=120)hjAcc('long');
  if(won&&game.in_checkmate()){const l=hv[hv.length-1];if(l&&l.color==side)hjAcc('mate_'+l.piece)}
  const pr=my.filter(m=>m.flags.includes('p')).length;if(pr)hjAcc('promo',pr);

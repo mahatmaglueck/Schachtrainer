@@ -32,11 +32,11 @@ let epRun=null
 function epTasks(){
  const out=[],E=epToday(),o=epLoad('ot-epi',E.d);
  epCount(o,E.th,2,'ot-epi',20,()=>hjToast(stT(['Episode geschafft!','Episode done!']),20));
- out.push({kind:'episode',who:E.wer,th:E.th,plot:E.plot,key:E.d,solved:o.solved,done:o.done,t:stT(['Episode: {n} {o}','Episode: {n} {o}']).replace('{n}',epName(E.wer)).replace('{o}',stT(E.ort)),
+ out.push({kind:'episode',teaser:stT(E.prob),who:E.wer,th:E.th,plot:E.plot,key:E.d,solved:o.solved,done:o.done,t:stT(['Episode: {n} {o}','Episode: {n} {o}']).replace('{n}',epName(E.wer)).replace('{o}',stT(E.ort)),
   s:`${stT(E.prob)} ${stT(['2 Aufgaben: {t}','2 puzzles: {t}']).replace('{t}',tvTheme(E.th))}${o.solved?' · '+stT(['Gelöst: {n} von {m}','Solved: {n} of {m}']).replace('{n}',Math.min(o.solved,2)).replace('{m}',2):''}`});
  const W=qWeak();if(W){const q=epLoad('ot-quest',epWeek()+':'+W.k);
   epCount(q,W.th,3,'ot-quest',30,()=>hjToast(stT(['Persönliche Quest geschafft!','Personal quest done!']),30));
-  out.push({kind:'quest',who:W.who,th:W.th,key:q.key,solved:q.solved,done:q.done,t:stT(['Deine Quest der Woche','Your quest of the week']),s:`${stT(Q_TX[W.k][0])}${q.solved?' · '+stT(['Gelöst: {n} von {m}','Solved: {n} of {m}']).replace('{n}',Math.min(q.solved,3)).replace('{m}',3):''}`})}
+  out.push({kind:'quest',teaser:T('meet.quest',{n:epName(W.who)}),who:W.who,th:W.th,key:q.key,solved:q.solved,done:q.done,t:stT(['Deine Quest der Woche','Your quest of the week']),s:`${stT(Q_TX[W.k][0])}${q.solved?' · '+stT(['Gelöst: {n} von {m}','Solved: {n} of {m}']).replace('{n}',Math.min(q.solved,3)).replace('{m}',3):''}`})}
  return out}
 
 function epPart(item,index){
@@ -104,7 +104,7 @@ function epList(el){
  function add(item){
   const button=document.createElement('button')
   button.type='button';button.className='hjch nb';button.dataset.special=item.kind
-  button.innerHTML=`${item.who?epPortrait(item):icon('puzzle')}<span class="hjcht"><b>${item.done?icon('check')+' ':''}${esc(item.t)}</b><small>${esc(item.s)}</small></span>`
+  button.innerHTML=`${item.who?epPortrait(item):icon('puzzle')}<span class="hjcht"><b>${item.done?icon('check')+' ':''}${esc(item.t)}</b><small>${esc(item.s)}</small>${item.teaser&&!item.done?`<small class="jrTeaser">${esc(item.teaser)}</small>`:''}</span>`
   button.onclick=()=>item.kind==='episode'?epRead(item):epStart(item)
   list.appendChild(button)
  }

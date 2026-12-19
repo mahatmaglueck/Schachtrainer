@@ -162,7 +162,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Verbindliche Regeln für Heute
 
-- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben „Tagesplan ansehen“, sonst „Trainieren“. Sie öffnet die Planübersicht (`tdGoPlan`) und fokussiert `#trainingStart`, ohne eine Übung zu starten.
+- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben startet sie die nächste Übung direkt. Der sekundäre Link „Tagesplan ansehen“ öffnet die Übersicht und fokussiert `#trainingStart`. Bei abgeschlossenem Plan führt die Hauptaktion zu „Trainieren“.
 - Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
 - `#tdreise` ist genau ein neutraler Knopf über die ganze Vorschau. Nach dem Finale keine Kapitelnummer.
 
@@ -287,6 +287,13 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - „Üben“ öffnet die vorhandenen Fehler-Puzzles vor dem gespielten Zug. Noch offene und mit Hilfe gelöste Stellungen haben Vorrang. Während der Suche bleiben Bewertung und Lösung verborgen. Gibt es keine geeignete Stellung, führt die Hauptaktion zu den Momenten oder zum Nachspielen. Kein inaktiver Übungsknopf.
 - „Lösen“ öffnet das Fehler-Puzzle beim gleichen Halbzug. Die Analyse erklärt den gespielten Zug, die belegte Folge, eine Alternative und eine Prüffrage. Nur nachspielbare Folgen markieren. Bei unsicherer Ursache neutral bleiben.
 - Für die Rundenbilanz zählt je Stellung der erste Abschluss der aktuellen Runde. Selbstständig, nach Fehlversuchen, mit Hilfe, Lösung angesehen und übersprungen getrennt ausweisen. Überspringen verändert den Verlauf nicht. Nach eingeblendeter Lösung, Tipp, geöffneter Partiehilfe oder gestellter Trainerfrage gilt eine Wiederholung lokal 24 Stunden als unterstützt. Fehlversuche gehen beim Blättern nicht verloren. Nach dem letzten Moment und nach der Übungsrunde kommt wieder der Überblick. „Meine Partien“ führt zur gewählten Zeile zurück. Eine verspätete Prüfung darf keine andere Stellung bewerten.
+
+### Persönliche Rückmeldungen am Brett
+
+- Eine Partie hat genau einen Ausgang, auch wenn Mission und Wertung sie auswerten. Nur beobachtete erste Siege erhalten ein Datum. Frühere Siege ohne Zeitstempel bleiben undatiert.
+- In der Reise stehen Begegnungen und der Einstieg in die Geschichte im Vordergrund. Hinweise zu älteren Spielständen stehen unter Profil → Deine Entwicklung → Fortschritte.
+- Die erste Puzzle-Hilfe folgt der Unterrichtsmethode des Trainers. Fragen werden auf einer Brettkopie gebildet. Die Lösung und die Wertung bleiben für alle Trainer gleich.
+- Die zusätzliche Probe setzt eine selbstständige Wiederholung und mindestens 48 Stunden Abstand zur Vergleichsaufgabe voraus. Nur eine unbekannte Stellung derselben Farbe und desselben Motivs anbieten. Übung und Anwendung in einer Partie getrennt ausweisen.
 
 ## 2. Bausteinkatalog
 

@@ -697,3 +697,10 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
  #hjAtlas .detailText{padding:var(--sp-2) var(--sp-3)}
  #hjAtlas .detailText :is(.alternate,.atlasGo){min-height:44px}
 }
+
+#today .tdhero #tdPreview{display:block;margin-top:var(--sp-1);min-height:44px;background:transparent;color:inherit;text-decoration:underline}
+#hview .jrTeaser{display:none}
+@media(max-width:599px){
+ #hview .mobileChoices:not(.withDetails) .jrTeaser{display:block}
+ #zen #ztools button span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+}
