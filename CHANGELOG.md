@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.82.1 – 2026-12-19
+- In Taktik und Fehler-Puzzles stellt jeder Trainer eigene Rückfragen zum Zug. Ohne KI bietet der Chat eine lokale Feldaufgabe. Erst das Aufdecken zählt in offenen Aufgaben als Tipp.
 - Freundespartien in Nextcloud bündeln Ende, Chat, Notizen und Teilen. Remisangebote und Zuschauerfreigaben werden pro Partie gespeichert. Beide Spieler müssen der Live-Ansicht zustimmen.
 - Private Zugnotizen bleiben bei der Nachbesprechung erhalten. PGN-Export mit Kommentaren nur nach Auswahl.
 

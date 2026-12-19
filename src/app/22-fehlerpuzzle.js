@@ -60,7 +60,7 @@ async function pTap(n){
  P.sel=null;
  const expected=P.pv[P.step];let ok=u==expected||g.in_checkmate();
  if(!ok&&isBook(P.k)&&u!=GV.uci[P.k]){pMiss();P.msg=`${de(m.san)} ist nicht der Theoriezug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();return}
- if(!ok&&P.step==0&&u==GV.uci[P.k]){pMiss();P.msg='Das war dein Zug aus der Partie – such einen besseren.';P.bad=true;renderPuzzle();return}
+ if(!ok&&P.step==0&&u==GV.uci[P.k]){pMiss();P.msg=trRaw('Das war dein Zug aus der Partie – such einen besseren.')+' '+mentorRetry(P.fen,u,coach().id);P.bad=true;renderPuzzle();return}
  if(!ok){
   P.busy=true;P.msg='Prüfe deinen Zug …';P.bad=false;renderPuzzle();
   const turn=P.turn
@@ -74,7 +74,7 @@ async function pTap(n){
   else if(ref)ok=pov(ref,me)-pov(e,me)<0.08;
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
- if(!ok){pMiss();P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
+ if(!ok){pMiss();P.msg=mentorRetry(P.fen,u,coach().id);P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
  const r=pApply(u);P.step++;P.hinted=false;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
  if(!pMate()||r.g.in_checkmate()){pDone(true);return}
  if(P.step>=P.pv.length){P.msg=T('audit.incomplete');P.state='incomplete';renderPuzzle();return}
@@ -153,6 +153,7 @@ function renderPuzzle(){
    const c=isBook(P.k)?GV.cm[P.k]:null,cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
    const lehr=pMateLesson(pEndFen())
    renderCommentP(tx,{kurz:cc.kurz,lehr,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum===lehr?'':cc.warum});
+   if(!isBook(P.k))mentorRecap(tx,fen0,P.pv[0])
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
   }
  }
@@ -182,7 +183,7 @@ function renderCommentP(el,c){
 }
 
 let SAMPLE=null;
-(async()=>{try{const c=window.claude;if(c&&c.use){SAMPLE=await c.use('sample')}}catch(e){SAMPLE=null}$('gchat').classList.toggle('hide',!SAMPLE);$('gchatoff').classList.toggle('hide',!!SAMPLE);$('zchatb').classList.toggle('dim',!SAMPLE)})();
+(async()=>{try{const c=window.claude;if(c&&c.use){SAMPLE=await c.use('sample')}}catch(e){SAMPLE=null}$('gchat').classList.toggle('hide',!SAMPLE);$('gchatoff').classList.toggle('hide',!!SAMPLE)})();
 function asciiBoard(fen){const B=parse(fen.split(' ')[0]);let s='';for(let r=7;r>=0;r--){s+=(r+1)+' ';for(let f=0;f<8;f++)s+=(B[sqn(f,r)]||'.')+' ';s+='\n'}return s+'  a b c d e f g h'}
 function gContext(){
  const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,fen=GV.fens[i],a=GV.an[i];
@@ -239,7 +240,7 @@ async function ask(q){
   const code=e&&e.code;
   if(timedOut||code=='aborted'||(e&&e.name=='AbortError')){ans.content=ans.shown=='Denke nach …'?'':ans.shown;ans.shown=(ans.content||'')+(timedOut?' (Ich habe zu lange gebraucht – frag gern nochmal.)':' (Abgebrochen.)');log('Claude',timedOut?'Zeitüberschreitung (60 s)':'vom Nutzer abgebrochen')}
   else{log('Claude',`Fehler: ${code||'unbekannt'}`);
-   if(code=='not_granted'){GV.chat.pop();GV.chat.pop();$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
+   if(code=='not_granted'){GV.chat.pop();GV.chat.pop();SAMPLE=null;$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
    else{ans.failed=true;GV.chat[GV.chat.length-2].failed=true;ans.content='';ans.shown=code=='rate_limited'?'Gerade ist viel los – frag gleich nochmal.':coach().off}}
  }
  clearTimeout(to);ans.pending=false;chatAbort=null;renderChat();
@@ -248,6 +249,12 @@ function renderChat(streaming){
  const el=$('gmsgs');el.innerHTML='';
  const key=ctxKey(),left=qLeft();
  $('gtitle').textContent=`${coach().e} ${coach().n}`;
+ if(!SAMPLE){
+  $('gleft').textContent=''
+  const puzzle=Z.open&&Z.mode==='puzzle',fen=puzzle?P.fen:ZV?.g?.fen()||zFen()
+  if(fen)mentorPractice($('gchatoff'),fen,puzzle&&P.state==='try'?pHelp:null,puzzle?P.turn:null)
+  return
+ }
  GV.chat.filter(m=>m.key==key).forEach(m=>{
   if(m.role=='user'){const u=document.createElement('p');u.className='cqu';u.textContent='Du ('+m.where+'): '+m.shown;el.appendChild(u);return}
   const w=document.createElement('div');w.innerHTML=coBubHTML(esc(m.shown),m.pending?'think':'');const d=w.firstChild.querySelector('.cotx');

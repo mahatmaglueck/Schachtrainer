@@ -704,3 +704,8 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
  #hview .mobileChoices:not(.withDetails) .jrTeaser{display:block}
  #zen #ztools button span{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
 }
+
+/* Lokale Trainerfragen teilen sich den vorhandenen Chat und die Rückmeldung. */
+#gchatoff{overflow:auto;min-height:0}
+#gchatoff button,.tacReply button{min-height:var(--tap);white-space:normal;height:auto}
+.mentorRecap p,#gchatoff p,.tacReply p{overflow-wrap:anywhere;margin:var(--sp-2) 0}

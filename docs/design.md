@@ -244,7 +244,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Am Brett steht die aktuelle Handlung vor den Eröffnungsplänen. Repertoire und Hintergrund lassen sich getrennt öffnen. Die Zahl der Aufgaben bleibt sichtbar. Die fünf Denkfragen erscheinen mit dem aktiven Schritt erst auf Wunsch.
 - Beim Rückblick gilt der gespeicherte Ausgang der Station. Übersprungene Schritte erhalten keine Siegesgeschichte. Ein früherer Sieg über einen Rivalen sagt nichts über das Ergebnis der letzten Begegnung aus.
 
-- Im Taktiktraining stellt der aktive Trainer eine kurze Leitfrage. Missionshinweise und „Deine Fehler“ behalten ihren eigenen Einstieg. Gustav nennt die Ziellinie, Erna markiert gleich die Figur, Theo unterscheidet Schach, Schlagzug und ruhigen Zug. Fridolin siezt und nennt die Zahl der legalen Züge mit der gesuchten Figur. Irina nennt die Zahl der legalen Antworten. Alle Hinweise beziehen sich auf die hinterlegte Variante.
+- Im Taktiktraining stellt der aktive Trainer eine kurze Leitfrage. Missionshinweise und „Deine Fehler“ behalten ihren eigenen Einstieg. Gustav nennt die Ziellinie, Erna stellt eine Leitfrage, Theo unterscheidet Schach, Schlagzug und ruhigen Zug. Fridolin siezt und nennt die Zahl der legalen Züge mit der gesuchten Figur. Irina nennt die Zahl der legalen Antworten. Alle Hinweise beziehen sich auf die hinterlegte Variante.
 - Nach dem Denkanstoß führt „Figur zeigen“ zur Markierung, erst „Lösung“ spielt die Variante vor. Ohne Trainer direkt markieren. Jede neue eigene Stellung beginnt ohne Hinweis. Bereits genutzte Hilfe zählt für die ganze Aufgabe. Keine Hilfe während einer ausstehenden Antwort. Die Sprechblase am Hauptbrett muss den ganzen Hinweis zeigen.
 
 ### Verbindliche Regeln für Spielen
@@ -407,3 +407,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Spielen zeigt vor dem Start entweder die passende Lernfrage oder die Einladung des Gegners. Die Bilanz folgt unter der Auswahl. Fortsetzen hat Vorrang.
 - Reise betont auf der Karte die gewählte Station. Nach Abschluss der Reise bleibt der Neustart auf der Karte eine Nebenaktion.
 - Profil hebt höchstens eine konkrete Übung in der Entwicklung hervor. Die Wochenbilanz bleibt in der Überschrift des aufklappbaren Verlaufs sichtbar. Aktualisierungen erhalten dessen offenen Zustand.
+
+### Persönlicher Unterricht in Taktik und Fehler-Puzzles
+- Die Rückfrage nach einem Versuch bezieht sich nur auf den versuchten Zug. Nach der Lösung führt eine aufklappbare Frage zum ersten eigenen Lösungszug. Erna prüft Schläge auf das Zielfeld, Gustav das frei gewordene Feld, Theo Schachgebote, Fridolin andere legale Züge derselben Figur und Irina die Zahl legaler Antworten. Legal bedeutet nicht gleich gut.
+- Ohne KI gibt es im Chat eine lokale Feldaufgabe zum sichtbaren Brett. Sie liest keine Lösungsvariante. Nur das bewusste Aufdecken in einer offenen Übung zählt als Hilfe. Bei Stellungswechsel oder neuem Versuch die Antwort verbergen. Kein Zugriff aus laufenden Fernpartien.
