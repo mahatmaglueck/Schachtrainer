@@ -136,7 +136,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='meldungen'){
     await page.evaluate(()=>goTab('trainer'))
     const fixture=require('./personal-fixture.cjs')
-    const prefs=await page.context().newPage()
+    const prefs=await browser.newPage({viewport:{width,height},colorScheme:theme,locale:'de-DE',timezoneId:'Europe/Berlin'})
     try{
      prefs.setDefaultTimeout(5000)
      await prefs.route('**/personal',route=>route.fulfill({contentType:'text/html',body:fixture.html}))
