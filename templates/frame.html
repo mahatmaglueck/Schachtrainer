@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=d065b3f2bd">
+<link rel="stylesheet" href="__STCSS__?v=541d9e5492">
 </head><body><main>
 
 <div class="head" id="head">
@@ -28,7 +28,7 @@
 <div id="trainingBar" class="hide"></div>
 <div id="gwrap" class="gwrap">
 <div id="zen" class="zen inline plain hide" aria-label="Partieansicht">
- <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen"><span data-symbol="x"></span></button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
+ <div class="ztop"><div class="gbig hide"><button class="btn pri big" id="gstart">Fehleranalyse</button><button class="btn big" id="gpuzzle">Fehler-Puzzle</button></div><button class="zbtn" id="zx" aria-label="Analyse schließen"><span data-symbol="x"></span></button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
@@ -36,7 +36,7 @@
   <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
-  <div class="zbtns"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button type="button" aria-haspopup="dialog" id="zoptions"></button><button class="pri" id="zgo">Weiter</button></div>
+  <div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen"><span data-symbol="x"></span></button></div>
    <div id="gchat" class="hide">
@@ -90,7 +90,6 @@
    <div class="hide"><div id="gplayers"></div><div id="gmeta"></div></div>
    <p class="glabel">Welche Farbe hattest du?</p>
    <div class="seg tabs" id="gcolor" data-ui="no-top"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div>
-   <div class="gbig"><button class="btn pri big" id="gstart">Fehleranalyse</button><button class="btn big" id="gpuzzle">Fehler-Puzzle</button></div>
    <p class="hint" id="gstarthint"></p>
    <div id="gprog" class="hide"><div class="prog"><i id="gprogbar"></i></div><div class="row" data-ui="aligned"><div class="stat" id="gprogtx" data-ui="grow"></div><button class="btn" id="gstop" data-ui="fixed">Abbrechen</button></div></div>
    <div class="gstats" id="gstats"></div>
@@ -2189,7 +2188,7 @@ var ENG = (function () {
 })();
 </script>
 <!--STLANG:6405468b02-->
-<script nonce="__NONCE__" src="__STJS__?v=2d77cb47a8"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<script nonce="__NONCE__" src="__STJS__?v=a1d3e98780"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){
@@ -2260,7 +2259,7 @@ var ENG = (function () {
     const v=check(g.pgn);if(!v){skipped++;continue}
     const w=g.white||{},b=g.black||{},mo=g.pgn.match(/\[ECOUrl "[^"]*\/openings\/([^"]+)"\]/);
     recs.push(rec('chesscom','cc:'+(g.url||g.uuid||''),g.pgn,v,{white:w.username,black:b.username,white_elo:String(w.rating||''),black_elo:String(b.rating||''),
-     result:w.result=='win'?'1-0':b.result=='win'?'0-1':'1/2-1/2',played_at:g.end_time,time_control:g.time_class,opening:mo?mo[1].replace(/-/g,' '):null}));
+     result:w.result=='win'?'1-0':b.result=='win'?'0-1':'1/2-1/2',played_at:g.start_time||g.end_time,time_control:g.time_class,opening:mo?mo[1].replace(/-/g,' '):null}));
     seen++;newest=Math.max(newest,g.end_time||0)}
    if(!since&&seen>=200)break}
   return (await send(recs,skipped,newest?{source:'chesscom',last_ts:newest}:null)).new}

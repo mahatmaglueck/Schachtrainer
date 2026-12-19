@@ -2116,7 +2116,7 @@ async function checkTalk177(w){
   const key=JSON.stringify(['tester',d.id])
   try{
    ls.set('ot-match-etag-'+key,'oldtxt')
-   ls.set('ot-match-export-etag-'+key,'')
+   ls.set('ot-match-timed-export-etag-'+key,'')
    window.fetch=async(path,o)=>{
     if(o.method==='MKCOL')return {status:405}
     puts.push({path,headers:o.headers,body:o.body})
@@ -2126,9 +2126,9 @@ async function checkTalk177(w){
    await mtFile(d,pgn)
    const status=await mtFile(d,pgn)
    return {puts,conflict:status===T('mx.conflict')}
-  }finally{window.fetch=orig;ls.set('ot-match-etag-'+key,'');ls.set('ot-match-export-etag-'+key,'')}
+  }finally{window.fetch=orig;ls.set('ot-match-etag-'+key,'');ls.set('ot-match-timed-export-etag-'+key,'')}
  })()`)
- assert.equal(dav.puts[0].path,'/nc/remote.php/dav/files/tester/Schachtrainer/Partien/2026/01/Export-75432.pgn')
+ assert.equal(dav.puts[0].path,'/nc/remote.php/dav/files/tester/Schachtrainer/Partien/2026/01/2026_01_01_00_00 Export-75432.pgn')
  assert.equal(dav.puts[0].headers['If-None-Match'],'*')
  assert.equal(dav.puts[0].headers['Content-Type'],'application/x-chess-pgn;charset=utf-8')
  assert.ok(dav.puts[0].body.includes('1. e4 {privat}'))
@@ -2493,6 +2493,13 @@ async function checkReview(w){
  assert.match(q('#ztext').textContent,/2.*Matt/)
  assert.doesNotMatch(q('#ztext').textContent,/h4/)
  assert.equal(q('#zen .zbtns .pri').id,'zshow')
+ run("Z.solve=true")
+ q('#gstart').click()
+ assert.equal(run('Z.st'),'view')
+ assert.ok(q('#ztext .zw:not(.hide)'))
+ assert.match(q('#ztext').textContent,/h4/)
+ assert.equal(run('Z.i'),4)
+ run("Z.solve=false;openZen(true)")
  q('#zshow').click()
  assert.equal(run('P.k'),3)
  assert.equal(run('P.fen===GV.fens[3]'),true)

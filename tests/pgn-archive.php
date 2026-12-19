@@ -7,7 +7,7 @@ namespace OCP\DB\QueryBuilder {
 namespace OCP {
 	class IConfig {
 		public int $cursor=0;
-		function getUserValue(...$args){return $this->cursor;}
+		function getUserValue(...$args){return $args[2]==='timezone'?'UTC':$this->cursor;}
 		function setUserValue($id,$app,$key,$value){$this->cursor=(int)$value;}
 	}
 	class IDBConnection {
@@ -64,6 +64,12 @@ namespace {
 	if (count($dir->entries)!==1 || $dir->entries[$name]->content!==$row['pgn'] || $c->cursor!==3 || count($a->folder('rene','Importe/2026/01')->entries)!==1) {
 		throw new RuntimeException('Falsche Zuordnung');
 	}
+	$legacy=basename(PgnArchive::path($row,null,true));
+	unset($dir->entries[$name]);
+	$dir->newFile($legacy,'1. e4 {eigene Notiz} *');
+	$a->batch('rene');
+	if ($dir->nodeExists($name) || $dir->get($legacy)->getContent()!=='1. e4 {eigene Notiz} *') throw new RuntimeException('Alte PGN dupliziert');
+	unset($dir->entries[$legacy]);
 	$dir->entries[$name]='manuell';
 	$a->batch('rene');
 	if ($dir->entries[$name]!=='manuell') throw new RuntimeException('Änderung überschrieben');
@@ -78,7 +84,7 @@ namespace {
 	$head=PgnArchive::header($m,'A','B');
 	$a->saveMatch('rene',$m,$head,'');
 	$a->saveMatch('rene',$m,$head,'1. e4');
-	$f=$dir->get('Match-9.pgn');
+	$f=$dir->get('2026_01_01_00_00 Match-9.pgn');
 	$expected=$head."[Result \"*\"]\n\n1. e4 *\n";
 	if ($f->content!==$expected) throw new RuntimeException('Fortsetzung');
 	$a->saveMatch('rene',$m,$head,'');

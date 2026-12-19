@@ -472,15 +472,16 @@ async function capture(browser,width,height,theme){
     if(bad)issues.push('Koordinaten in der Spielfläche')
    }
    if(tab==='analyseuebung'){
-    const b=page.locator('#zoptions')
-    if(await page.locator('#zshare').isVisible()||await page.locator('#zchatb').isVisible())issues.push('Nebenaktionen nicht gebündelt')
-    if(await b.evaluate(el=>{
-     const node=el.firstChild,r=document.createRange()
-     return [...node.textContent.matchAll(/\S+/g)].some(m=>{r.setStart(node,m.index);r.setEnd(node,m.index+m[0].length);return r.getClientRects().length>1})
-    }))issues.push('Wort im Optionsknopf getrennt')
-    await b.focus();await b.press('Enter');await page.locator('#puzOptions [data-puz=zchatb]').waitFor({state:'visible'})
+    if(await page.evaluate(()=>{
+     const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
+     return tools.map(el=>el.id).join()!=='zshow,zshare,zchatb,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
+      ||document.querySelector('#gpuzzle').getBoundingClientRect().bottom>document.querySelector('#zboard').getBoundingClientRect().top+1
+    }))issues.push('Puzzle-Werkzeuge oder Moduswahl')
+    const b=page.locator('#zshare')
+    await b.focus();await b.press('Enter');await page.locator('#sow #soq').waitFor({state:'visible'})
+    if((await page.locator('#sow').innerText()).includes('h4'))issues.push('Lösung beim Teilen verraten')
     await page.keyboard.press('Escape')
-    if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Optionen')
+    if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Teilen')
    }
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')

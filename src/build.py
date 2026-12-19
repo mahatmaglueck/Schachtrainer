@@ -174,13 +174,12 @@ theme = theme[theme.index(":root{"):theme.index(".hide{display:none!important}")
 watch_words = {k:v for k,v in TEXTS.items() if k in ("mt.theirturn","rn.share","rn.unavailable","mx.start","mx.live","mx.delay","mx.prev","mx.next")}
 wr("templates/watch.html",rd("watch.html").replace("/*THEME*/",theme).replace("/*CHESS*/",rd("vendor/chess.js")).replace("/*WORDS*/",json.dumps(watch_words,ensure_ascii=False).replace("<",r"\u003c")))
 
-# Dateiansicht mit denselben Brettfarben, Figuren und Übersetzungen wie die Liveansicht.
-watch = rd('watch.html')
-board_css = watch[watch.index('main{'):watch.index('</style>')]
-cells = watch[watch.index('board.replaceChildren()'):watch.index("find('output')")].rstrip()
+# Dateiansicht mit dem Chessground-Brett und den Koordinaten der Analyse.
+trainer = rd('trainer.html')
+board_css = rd('vendor/chessground.css') + trainer[trainer.index('.board.cgb{'):trainer.index('\n',trainer.index(':is(#board,#zboard).cgb coords.files{'))]
 pgn_words = {k:(TOUR['back'] if k=='tour.back' else TEXTS[k]) for k in ('rn.unavailable','rn.draft','rn.fail','rn.saved','rn.delete','mx.notes','mx.start','mx.prev','mx.next','mx.conflict','tour.save','tour.back','pick.cancel')}
 viewer = rd('pgn.html').replace('/*THEME*/',theme).replace('/*BOARD*/',board_css)
-viewer = viewer.replace('/*CHESS*/',rd('vendor/chess.js')).replace('/*WORDS*/',json.dumps(pgn_words,ensure_ascii=False).replace('<',r'\u003c'))
-viewer = viewer.replace('/*READER*/',rd('pgn-reader.js')).replace('/*APP*/',rd('pgn-view.js').replace('/*CELLS*/',cells))
+viewer = viewer.replace('/*CHESS*/',rd('vendor/chess.js') + '\n;\n' + rd('vendor/chessground.js')).replace('/*WORDS*/',json.dumps(pgn_words,ensure_ascii=False).replace('<',r'\u003c'))
+viewer = viewer.replace('/*READER*/',rd('pgn-reader.js')).replace('/*APP*/',rd('pgn-view.js'))
 wr('templates/pgn.html',viewer)
 wr('js/st-pgn.js',rd('pgn-action.js'))

@@ -4,7 +4,13 @@
 <style>
 /*THEME*/
 /*BOARD*/
-main{max-width:1080px}
+main{max-width:1080px;margin:auto;padding:var(--sp-3);overflow-wrap:anywhere}
+h1{font:var(--fs-xl)/1.2 var(--font-story);margin-block:var(--sp-3)}
+#board{aspect-ratio:1;width:100%;border-radius:var(--r-s)}
+article section:first-child{width:min(100%,max(280px,100dvh - 13rem));margin-inline:auto}
+nav{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)}
+nav button{min-width:44px}
+output{flex:1;text-align:center}
 header,footer{display:flex;align-items:center;gap:var(--sp-3);margin-block:var(--sp-3)}
 header small{overflow-wrap:anywhere}
 article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--sp-4)}
@@ -24,14 +30,14 @@ button:disabled{opacity:.55}
 label,summary{display:block;color:var(--mute);padding-block:var(--sp-2)}
 summary{cursor:pointer}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:720px){article{display:block}#board{max-width:55vh;margin:auto}#moves{max-height:16vh}}
+@media(max-width:720px){article{display:block}#moves{max-height:16vh}}
 </style></head>
 <body><main>
 <header><button id="back"></button><small></small></header>
 <select id="games" aria-label="PGN" hidden></select>
 <h1></h1>
 <article hidden>
-<section><div id="board" role="img"></div><nav><button id="prev">◀</button><output></output><button id="next">▶</button></nav></section>
+<section class="zbbox"><div id="board" class="board cgb" role="img"><div class="cg-wrap"></div></div><nav><button id="prev">◀</button><output></output><button id="next">▶</button></nav></section>
 <section><div id="moves"></div><div id="notes"></div>
 <div id="editor" hidden><label for="comment"></label><textarea rows="3" maxlength="4000" id="comment"></textarea>
 <footer><button id="save"></button><button id="cancel"></button></footer></div>

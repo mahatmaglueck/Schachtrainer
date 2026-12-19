@@ -77,14 +77,7 @@ function pSolution(){
  tick();
 }
 function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}
-function puzzleOptions(){
- const ids=['zshare','zchatb'].filter(id=>!$(id).classList.contains('hide'))
- const w=hjModal('puzOptions',esc(T('puz.more')),ids.map(id=>`<button type="button" class="btn" data-puz="${id}">${esc(trRaw(id==='zshare'?'Teilen':'Trainer fragen'))}</button>`).join(' '))
- for(const b of w.querySelectorAll('[data-puz]'))b.onclick=()=>{w.__close();$(b.dataset.puz).click()}
-}
 function renderPuzzle(){
- $('zoptions').textContent=T('puz.more')
- $('zoptions').onclick=puzzleOptions
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
@@ -132,6 +125,7 @@ function renderPuzzle(){
  $('zshow').textContent=done?'Alle nochmal':(P.hinted?'Lösung':'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':(t?'Überspringen':(P.n+1<N?'Nächstes':'Fertig'));
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
+ zTools(done?'undo':'bulb',done?'x':t?'skip':'forward',done)
 }
 /* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
    Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */

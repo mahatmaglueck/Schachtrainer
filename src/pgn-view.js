@@ -2,7 +2,7 @@ const find=s=>document.querySelector(s),board=find('#board'),title=find('h1'),ms
 const comment=find('#comment'),select=find('#games'),save=find('#save'),editor=find('#editor')
 const headers={requesttoken:cfg.token,'X-Requested-With':'XMLHttpRequest'}
 const options={headers,redirect:'error',cache:'no-store',mode:'same-origin'}
-let games,source,url,index=0,k=0,edit=-1,etag,busy=false,writable=false
+let ground,games,source,url,index=0,k=0,edit=-1,etag,busy=false,writable=false
 const current=()=>games[index].steps[k]
 const dirty=()=>!find('article').hidden&&!editor.hidden&&comment.value!==(current().notes[edit]?.text||'')
 const allow=()=>!busy&&(!dirty()||confirm(t('rn.draft')+' · '+t('pick.cancel')+'?'))
@@ -19,7 +19,9 @@ function editNote(n){
 }
 function draw(){
  const step=current(),g=new Chess(step.fen),last=step.last||''
- /*CELLS*/
+ if(!ground)ground=Chessground(board.firstElementChild,{viewOnly:true,coordinates:true,drawable:{enabled:false,visible:false},animation:{enabled:!matchMedia('(prefers-reduced-motion: reduce)').matches,duration:200}})
+ ground.set({fen:step.fen,turnColor:g.turn()==='w'?'white':'black',check:g.in_check(),lastMove:last?[last.slice(0,2),last.slice(2,4)]:undefined})
+ board.setAttribute('aria-label',(step.label||t('mx.start'))+' · '+step.fen)
  find('output').textContent=step.label||t('mx.start')
  find('#prev').disabled=k===0
  find('#next').disabled=k===games[index].steps.length-1

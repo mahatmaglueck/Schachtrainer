@@ -43,6 +43,7 @@ class PageController extends Controller {
 		$csp->useJsNonce($nonce);
 		$csp->addAllowedScriptDomain("'self'");
 		$csp->addAllowedConnectDomain("'self'");
+		$csp->addAllowedImageDomain('data:');
 		$csp->allowInlineStyle(true);
 		$csp->addAllowedFrameAncestorDomain("'self'");
 		$r = new DataDisplayResponse($html,200,['Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>'private, no-store','Referrer-Policy'=>'no-referrer']);

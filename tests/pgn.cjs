@@ -13,6 +13,10 @@ assert.equal(scope.pgnChange(source,games[0].steps[2],-1,'Zwei'),source.replace(
 assert.throws(()=>scope.pgnChange(source,games[0].steps[1],0,'} e6 {'))
 assert.throws(()=>scope.pgnReplay(scope.pgnParts('1. e6 *')[0]))
 const view=read('templates/pgn.html')
+assert.match(view,/Chessground\(board.firstElementChild/)
+assert.match(view,/\.cg-wrap piece.pawn.white/)
+assert.match(view,/\.cgb coords.files/)
+assert.equal(games[0].steps[1].last,'e2e4')
 for(const m of view.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1])
 const window={},location={assign:url=>{location.url=url}}
 vm.runInNewContext(read('js/st-pgn.js'),{window,location})

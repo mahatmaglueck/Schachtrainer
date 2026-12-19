@@ -69,7 +69,7 @@
     const v=check(g.pgn);if(!v){skipped++;continue}
     const w=g.white||{},b=g.black||{},mo=g.pgn.match(/\[ECOUrl "[^"]*\/openings\/([^"]+)"\]/);
     recs.push(rec('chesscom','cc:'+(g.url||g.uuid||''),g.pgn,v,{white:w.username,black:b.username,white_elo:String(w.rating||''),black_elo:String(b.rating||''),
-     result:w.result=='win'?'1-0':b.result=='win'?'0-1':'1/2-1/2',played_at:g.end_time,time_control:g.time_class,opening:mo?mo[1].replace(/-/g,' '):null}));
+     result:w.result=='win'?'1-0':b.result=='win'?'0-1':'1/2-1/2',played_at:g.start_time||g.end_time,time_control:g.time_class,opening:mo?mo[1].replace(/-/g,' '):null}));
     seen++;newest=Math.max(newest,g.end_time||0)}
    if(!since&&seen>=200)break}
   return (await send(recs,skipped,newest?{source:'chesscom',last_ts:newest}:null)).new}

@@ -17,9 +17,16 @@ module.exports=async function(browser,out){
   const visit=async write=>page.goto('https://cloud.example/pgn#'+encodeURIComponent(JSON.stringify(['/Vera.pgn',write])))
   try{
    await visit(true)
-   await page.locator('#board span').first().waitFor()
-   assert.equal(await page.locator('#board span').count(),64)
+   await page.locator('#board cg-board piece').first().waitFor()
+   assert.equal(await page.locator('#board cg-board piece').count(),32)
+   assert.equal(await page.locator('#board coords coord').count(),16)
+   assert.ok(await page.locator('#board cg-board').evaluate(b=>{
+    const rect=b.getBoundingClientRect(),piece=b.querySelector('piece')
+    return rect.width>200&&Math.abs(rect.width-rect.height)<2&&getComputedStyle(piece).backgroundImage.includes('svg')
+   }))
    await page.locator('#moves button').nth(3).click()
+   await page.locator('#board square.last-move').first().waitFor()
+   assert.equal(await page.locator('#board square.last-move').count(),2)
    await page.locator('#notes button').click()
    assert.equal(await page.locator('#comment').inputValue(),'Der Springer greift e5 an.')
    await page.screenshot({path:path.join(out,'pgn-'+width+'-'+theme+'.jpg'),fullPage:true})
@@ -36,7 +43,7 @@ module.exports=async function(browser,out){
    await page.locator('#comment').fill('')
    await page.goto('about:blank')
    await visit(false)
-   await page.locator('#board span').first().waitFor()
+   await page.locator('#board cg-board piece').first().waitFor()
    assert.ok(await page.locator('#editor').isHidden())
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }finally{await page.close()}

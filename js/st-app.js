@@ -389,6 +389,8 @@ let game=null,book=true,thinking=false,pendingPromo=null,popOn=ls.get('ot-pop','
    24er-Raster, 2 px Strich, runde Enden. icon('lock') liefert ein <svg>, icx('🔒') übersetzt ein
    früheres Emoji in das passende Icon (unbekannte Zeichen bleiben, wie sie sind). */
 const ICN={
+ skip:'<path d="M5 5l10 7-10 7zM19 5v14"/>',
+ forward:'<path d="M5 12h14m-6-6 6 6-6 6"/>',
  bulb:'<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9H9Zm1 4h4"/>',
  flag:'<path d="M5 22V4m0 0c5-5 9 4 15-1v11c-6 5-10-4-15 1"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
@@ -1939,7 +1941,7 @@ function mtPGN(d,notes={},fen='',comment=''){
 async function mtFile(d,pgn){
  const nc=window.__NC,base=(nc.webroot||'')+'/remote.php/dav/files/'+encodeURIComponent(nc.uid)+'/Schachtrainer'
  const day=new Date((d.created||Date.now()/1000)*1000).toISOString().slice(0,7)
- const folder='/Partien/'+day.replace('-','/'),name='/Export-'+d.id+'.pgn'
+ const folder='/Partien/'+day.replace('-','/'),name='/'+new Date(d.created*1000).toISOString().slice(0,16).replace(/[-T:]/g,'_')+' Export-'+d.id+'.pgn'
  const headers={requesttoken:nc.rt,'X-Requested-With':'XMLHttpRequest'}
  let path=base
  for(const part of ['',...folder.slice(1).split('/')]){
@@ -1947,7 +1949,7 @@ async function mtFile(d,pgn){
   const r=await fetch(path,{method:'MKCOL',headers,credentials:'same-origin',redirect:'error'})
   if(![201,405].includes(r.status))throw Error('DAV')
  }
- const key='ot-match-export-etag-'+JSON.stringify([nc.uid,d.id]),etag=ls.get(key,'')
+ const key='ot-match-timed-export-etag-'+JSON.stringify([nc.uid,d.id]),etag=ls.get(key,'')
  const r=await fetch(path+name,{method:'PUT',credentials:'same-origin',redirect:'error',headers:{...headers,'Content-Type':'application/x-chess-pgn;charset=utf-8',[etag?'If-Match':'If-None-Match']:etag||'*'},body:pgn})
  if(r.status===412)return T('mx.conflict')
  if(![201,204].includes(r.status))throw Error('DAV')
@@ -3650,6 +3652,7 @@ function gRender(){
  $('gcolor').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==me));
  {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');document.querySelector('.gbig').classList.toggle('hide',!sh)}
  const ready=!!GV.cls.length;
+ $('gpuzzle').classList.toggle('hide',ready&&!puzzleList().length)
  $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
  {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
  $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
@@ -3726,24 +3729,29 @@ function zSetMode(m){
  $('zshow').classList.remove('hide','pri')
  $('zgo').classList.add('pri')
  $('zgo').disabled=false
+ sheet(null)
  $('zen').classList.remove('reviewSummary')
+ for(const [id,mode] of [['gstart','analysis'],['gpuzzle','puzzle']]){
+  $(id).setAttribute('aria-pressed',String(m===mode))
+  $(id).classList.toggle('pri',m===mode||m==='plain'&&mode==='analysis')
+ }
  $('zeval').style.visibility='visible'
  $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;
- const keys=keyMoves();if(passive||!Z.solve||!keys.length){Z.open=true;goPos(0);Z.open=view=='game';return}goMove(keys[0]);
+ const keys=keyMoves();if(passive||!keys.length){Z.open=true;goPos(0);Z.open=view=='game';return}goMove(keys[0]);
  log('Fokus','Fehleranalyse geöffnet');
 }
 function closeZen(){
  if(chatAbort)chatAbort.abort();
  P.busy=false;sheet(null);if(GV.cls.length&&GV.myKnown)openZen(true);else zPlain();gRender();
 }
-function goMove(k){ZV=null;Z.summary=false;Z.check=null;Z.busy=false;Z.hinted=false;Z.why=false;Z.hint=null;Z.st='view';Z.k=k;Z.i=k+1;Z.sel=null;Z.tries=0;Z.msg='';Z.fen=null;renderZen();if(isErr(k)||kind(k)=='great')claudeComment(k);if(Z.solve&&Z.mode=='analysis'&&isErr(k)&&tgt(k))zBetter()}
+function goMove(k){ZV=null;Z.summary=false;Z.check=null;Z.busy=false;Z.hinted=false;Z.why=true;Z.hint=null;Z.st='view';Z.k=k;Z.i=k+1;Z.sel=null;Z.tries=0;Z.msg='';Z.fen=null;renderZen();if(isErr(k)||kind(k)=='great')claudeComment(k)}
 function zNavLbl(){if(ZV){$('zprev').disabled=false;$('zfirst').disabled=false;$('znext').disabled=true;$('zlast').disabled=false;$('zvlbl').textContent=T('var.lbl',{n:ZV.g.history().length});return}$('zfirst').disabled=$('zprev').disabled;$('zlast').disabled=$('znext').disabled;
  let t='';if(Z.mode=='puzzle'){const N=(P.list||[]).length;t=N?`Puzzle ${P.n+1} / ${N}`:''}else{const i=Z.i||0;t=i?`${Math.floor((i-1)/2)+1}${(i-1)%2?'…':'.'} ${de(GV.san[i-1]||'')}`:'Start'}
  $('zvlbl').textContent=t}
-function goPos(i,summary=false){ZV=null;Z.summary=summary;Z.check=null;Z.busy=false;Z.why=false;Z.hinted=false;Z.hint=null;i=Math.max(0,Math.min(GV.san.length,i));Z.st='view';Z.i=i;Z.k=i>0?i-1:null;Z.sel=null;Z.msg='';Z.fen=null;renderZen()}
+function goPos(i,summary=false){ZV=null;Z.summary=summary;Z.check=null;Z.busy=false;Z.why=true;Z.hinted=false;Z.hint=null;i=Math.max(0,Math.min(GV.san.length,i));Z.st='view';Z.i=i;Z.k=i>0?i-1:null;Z.sel=null;Z.msg='';Z.fen=null;renderZen()}
 const START_FEN='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 function zPlain(){if(chatAbort)chatAbort.abort();sheet(null);zSetMode('plain');Z.st='view';Z.k=null;Z.fen=null;Z.sel=null;Z.flip=GV.my=='b';Z.i=Math.max(0,Math.min(GV.loaded?GV.san.length:0,Z.i||0));Z.open=view=='game';renderPlain()}
 function zSync(){
@@ -3765,8 +3773,7 @@ function renderPlain(){
  else if(!GV.myKnown){lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Welche Farbe hattest du?';tx.innerHTML=`${Z.i>0?'Welche Farbe hattest du? ':''}Dann analysiert Stockfish deine Züge.<div class="zplainbtns"><button class="btn" data-zc="w">♔ Weiß</button><button class="btn" data-zc="b">♚ Schwarz</button></div>`;
   tx.querySelectorAll('[data-zc]').forEach(b=>b.onclick=()=>{const t=$('gcolor').querySelector(`[data-c=${b.dataset.zc}]`);if(t)t.click()})}
  else if(GV.busy){lb.textContent='Stockfish analysiert …';tx.textContent='Das dauert beim ersten Mal ca. 30–60 Sekunden. Den Fortschritt siehst du unten.'}
- else{lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Startstellung';tx.innerHTML=`Mit ‹ › gehst du durch die Partie.<div class="zplainbtns"><button class="btn pri" data-za="a">Fehleranalyse starten</button><button class="btn" data-za="p">Fehler-Puzzle</button></div>`;
-  tx.querySelectorAll('[data-za]').forEach(b=>b.onclick=()=>$(b.dataset.za=='a'?'gstart':'gpuzzle').click())}
+ else{lb.textContent=Z.i>0?de(GV.san[Z.i-1]):'Startstellung';tx.innerHTML=`Mit ‹ › gehst du durch die Partie.`}
  $('ztrack').innerHTML=`<i class="zline"></i>`+(has?`<span class="zcur" data-ui="left" style="--ui-left:${n?Z.i/n*100:0}%"></span>`:'');
  $('zprev').disabled=!has||Z.i==0;$('znext').disabled=!has||Z.i==n;zNavLbl();
 }
@@ -3838,20 +3845,32 @@ function renderZen(){
  $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>goMove(+b.dataset.k));
  // Knöpfe
  $('zbetter').classList.add('hide')
- $('zsolvet').textContent=Z.solve?T('menu.solve.off'):T('menu.solve.on')
+ $('zsolvet').textContent=trRaw('Fehler-Puzzle')
  if(zOverview())zReviewCard(keys)
  else{
   const canTry=isErr(Z.k)&&!!tgt(Z.k)&&Z.st!=='solved'
   $('zshow').classList.toggle('hide',!canTry)
   $('zshow').classList.remove('pri')
   $('zshow').disabled=!canTry||!!Z.busy
-  $('zshow').textContent=Z.st==='show'?(Z.solve?'Nochmal':'Zurück'):Z.st==='try'?(Z.hinted?'Lösung':'Tipp'):T('review.try')
+  $('zshow').textContent=Z.st==='show'?'Zurück':Z.st==='try'?(Z.hinted?'Lösung':'Tipp'):T('review.try')
   $('zgo').classList.toggle('pri',Z.st!=='try')
   $('zgo').textContent=Z.st==='try'?stT(['Überspringen','Skip']):nextKey()===null?stT(['Zur Übersicht','Back to overview']):stT(['Weiter','Next'])
   const index=keys.indexOf(Z.k)
   if(index>=0)$('znum').textContent=T('review.index',{n:index+1,m:keys.length})+' · '+$('znum').textContent
  }
+ zTools(zOverview()?'puzzle':Z.st==='try'?'bulb':'target',Z.st==='try'?'skip':'forward')
  $('zprev').disabled=Z.st!='view'||Z.i==0;$('znext').disabled=Z.st!='view'||Z.i==n;zNavLbl();
+}
+function zTools(first,last,done=false){
+ const tools=[['zshow',first],['zshare','link'],['zchatb','message'],['zbetter','undo'],['zgo',last]]
+ for(const [id,symbol] of tools){
+  const b=$(id)
+  if(id==='zshare'||id==='zchatb')b.classList.toggle('hide',done||(id==='zshare'&&!window.__SERVER))
+  if(b.classList.contains('hide'))continue
+  const label=id==='zshare'?trRaw('Teilen'):id==='zchatb'?T('mx.chat'):trRaw(b.textContent)
+  b.title=b.ariaLabel=id==='zchatb'?trRaw('Trainer fragen'):label
+  b.innerHTML=icon(symbol)+'<span>'+esc(label)+'</span>'
+ }
 }
 function zCard(){
  const k=Z.k,ic=$('zicon'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc'),num=$('znum'),ev=$('zev');
@@ -4012,14 +4031,7 @@ function pSolution(){
  tick();
 }
 function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}
-function puzzleOptions(){
- const ids=['zshare','zchatb'].filter(id=>!$(id).classList.contains('hide'))
- const w=hjModal('puzOptions',esc(T('puz.more')),ids.map(id=>`<button type="button" class="btn" data-puz="${id}">${esc(trRaw(id==='zshare'?'Teilen':'Trainer fragen'))}</button>`).join(' '))
- for(const b of w.querySelectorAll('[data-puz]'))b.onclick=()=>{w.__close();$(b.dataset.puz).click()}
-}
 function renderPuzzle(){
- $('zoptions').textContent=T('puz.more')
- $('zoptions').onclick=puzzleOptions
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
@@ -4067,6 +4079,7 @@ function renderPuzzle(){
  $('zshow').textContent=done?'Alle nochmal':(P.hinted?'Lösung':'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':(t?'Überspringen':(P.n+1<N?'Nächstes':'Fertig'));
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
+ zTools(done?'undo':'bulb',done?'x':t?'skip':'forward',done)
 }
 /* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
    Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */
@@ -4234,8 +4247,8 @@ function gInit(){
  $('gexpcur').onclick=async()=>{if(!GV.loaded){$('gexpmsg').textContent='Es ist keine Partie geöffnet.';return}const p=curPgn();$('gexptx').value=p;
   try{await navigator.clipboard.writeText(p);$('gexpmsg').textContent='Kopiert ✓'}catch(err){$('gexptx').classList.remove('hide');$('gexptx').focus();$('gexptx').select();$('gexpmsg').textContent='Markiert – jetzt kopieren.'}};
  $('gcolor').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(GV.busy)return;GV.my=b.dataset.c;GV.myKnown=true;ls.set('ot-my',GV.my);const H=GV.headers,nm=GV.my=='w'?H.White:H.Black;if(nm)ls.set('ot-myname',nm);GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');if(GV.an.length)classify();if(window.__SERVER)srvSave({my_color:GV.my,summary:GV.cls.length?srvSummary():undefined});gRender()});
- $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){openZen();return}GV.intent='analysis';analyse()};
- $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){openPuzzle();return}GV.intent='puzzle';analyse()};
+ $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.mode==='puzzle'?P.k:null;openZen(true);if(k!=null)goMove(k);else if(keyMoves().length)goMove(keyMoves()[0]);return}GV.intent='analysis';analyse()};
+ $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.k;openPuzzle();if(P.list.indexOf(k)>0)startP(P.list.indexOf(k));return}GV.intent='puzzle';analyse()};
  $('gstop').onclick=()=>{anStop=true};
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;
@@ -4243,8 +4256,7 @@ function gInit(){
  $('zfirst').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
 $('zprev').onclick=()=>{if(ZV){ZV.g.undo();ZV.ev=null;ZV.sel=null;if(!ZV.g.history().length){zVarExit();return}zVarEval();renderZen();return}if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
  $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
- $('zsolvet').onclick=()=>{Z.solve=!Z.solve;ls.set('ot-zsolve',Z.solve?'1':'0');$('zmenu').classList.add('hide');if(Z.mode!='analysis')return;if(!Z.solve&&Z.k!==null&&Z.st!='view')goMove(Z.k);else if(Z.solve&&!zOverview()&&Z.st=='view'&&isErr(Z.k))zBetter();else renderZen()};
-Z.solve=ls.get('ot-zsolve','0')=='1';
+ $('zsolvet').onclick=()=>{$('zmenu').classList.add('hide');$('gpuzzle').click()};
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
@@ -5716,20 +5728,35 @@ function soInbox(){const de=HJ_DE(),I=SO.inbox||{in:[],sent:[]},d=ts=>new Date(t
 /* Aus der Analyse: aktuelle Stellung als Rätsel verschicken */
 async function soShareOpen(){const de=HJ_DE();
  if(!window.__SERVER){alert(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.');return}
- if(mode=='tactic'&&TC.p&&TC.p.fen&&TC.p.moves)return soShareTac();
- if(Z.fen||!(Z.i>0)){msg(de?'Wähle eine Stellung aus der Partie (nicht aus einer eigenen Variante).':'Pick a position from the game.');return}
- const fen=GV.fens[Z.i],base=GV.fens[Z.i-1],g=new Chess(base);let pre=null;
- for(const m of g.moves({verbose:true})){g.move(m);if(g.fen().split(' ')[0]==fen.split(' ')[0]){pre=m.from+m.to+(m.promotion||'')}g.undo();if(pre)break}
- if(!pre){msg('?');return}
- const w=hjModal('sow',icon('puzzle')+' '+(de?'Stellung als Rätsel schicken':'Send position as a puzzle'),`<p class="hint">${de?'Stockfish sucht die Lösung …':'Stockfish is looking for the solution …'}</p>`);
- const e=await evalPos(fen,1500);const pv=(e.pv||[]).filter(Boolean);let n=1;if(e.mate&&e.mate>0&&e.mate<=3)n=Math.min(pv.length,2*e.mate-1);
- const sol=pv.slice(0,Math.max(1,n));if(!sol.length){w.querySelector('.ced-b').innerHTML=`<p class="hint">${de?'Hier gibt es keinen Zug zu finden.':'Nothing to find here.'}</p>`;return}
- const sg=new Chess(fen);const sans=sol.map(u=>{const m=sg.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});return m?de2(m.san):u});
- function de2(s){try{return de(s)}catch(x){return s}}
- soShareDlg(w,base,[pre,...sol],sans)}
+ if(!Z.open&&mode=='tactic'&&TC.p&&TC.p.fen&&TC.p.moves)return soShareTac()
+ const puzzle=Z.mode==='puzzle',hidden=puzzle?P.state==='try':Z.st==='try'
+ // Für die Aufgabe immer die Stellung vor der Entscheidung verwenden.
+ const i=puzzle?P.k:hidden?Z.k:Z.i
+ const fen=ZV?ZV.g.fen():puzzle?GV.fens[i]:zFen()
+ const w=hjModal('sow',icon('link')+' '+esc(trRaw('Teilen')),'<p class="hint">'+esc(T('mx.start'))+'</p>')
+ const base=GV.fens[i-1],pre=GV.uci[i-1]
+ const copy=()=>{
+  const area=document.createElement('textarea'),b=document.createElement('button')
+  area.readOnly=true;area.value=mtPGN({created:0}, {},fen)
+  area.ariaLabel='PGN';b.type='button';b.className='btn';b.textContent=trRaw('PGN kopieren')
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(area.value);b.textContent=T('mx.copied')}catch(e){area.focus();area.select()}}
+  w.querySelector('.ced-b').append(area,b)
+ }
+ try{
+  if(!base||!pre||fen!==GV.fens[i]||new Chess(fen).game_over()){w.querySelector('.ced-b').replaceChildren();copy();return}
+  const known=puzzle?(isBook(i)?GV.op.line.uci.slice(i):GV.an[i]?.pv):GV.an[i]?.pv
+  w.querySelector('.ced-b').textContent=trRaw('Stockfish analysiert …')
+  const e=known?.length?GV.an[i]:await evalPos(fen,1500)
+  const pv=known?.length?known:e.pv||[]
+  const sol=pv.slice(0,puzzle&&isBook(i)?1:e.mate>0&&e.mate<=3?2*e.mate-1:1)
+  const sg=new Chess(fen),sans=sol.map(u=>mvUci(sg,u).san)
+  if(!sol.length)throw Error('PGN')
+  soShareDlg(w,base,[pre,...sol],hidden?null:sans)
+ }catch(e){w.querySelector('.ced-b').textContent=T('rn.unavailable');copy()}
+}
 function soShareDlg(w,base,moves,sans){const de=HJ_DE();
  const sel=new Map();
- w.querySelector('.ced-b').innerHTML=`<p>${de?'Lösung':'Solution'}: <b>${esc(sans.join(' '))}</b></p><label>${de?'An wen?':'To whom?'}<input id="soq" placeholder="${de?'Name suchen …':'Search name …'}" autocomplete="off"></label><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><label>${de?'Nachricht (optional)':'Message (optional)'}<input id="sonote" maxlength="200" placeholder="${de?'Findest du den Zug, den ich übersehen habe?':'Can you find the move I missed?'}"></label><div class="cobtns opbtns"><button class="btn pri" id="sogo" disabled>${de?'Verschicken':'Send'}</button></div><p class="hint" id="somsg"></p>`;
+ w.querySelector('.ced-b').innerHTML=(sans?`<p>${de?'Lösung':'Solution'}: <b>${esc(sans.join(' '))}</b></p>`:'')+`<label>${de?'An wen?':'To whom?'}<input id="soq" placeholder="${de?'Name suchen …':'Search name …'}" autocomplete="off"></label><div id="sores" class="chips"></div><div id="sosel" class="chips"></div><label>${de?'Nachricht (optional)':'Message (optional)'}<input id="sonote" maxlength="200" placeholder="${de?'Findest du den Zug, den ich übersehen habe?':'Can you find the move I missed?'}"></label><div class="cobtns opbtns"><button class="btn pri" id="sogo" disabled>${de?'Verschicken':'Send'}</button></div><p class="hint" id="somsg"></p>`;
  const draw2=()=>{$('sosel').innerHTML=[...sel].map(([id,n])=>`<button class="chip on" data-rm="${esc(id)}">${esc(n)} ${icon('x')}</button>`).join('');$('sosel').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{sel.delete(b.dataset.rm);draw2()});$('sogo').disabled=!sel.size};
  let qt=0;$('soq').oninput=()=>{clearTimeout(qt);qt=setTimeout(async()=>{const q=$('soq').value.trim();if(q.length<2){$('sores').innerHTML='';return}let L=[];try{L=await api('/api/players?q='+encodeURIComponent(q))}catch(x){}
   $('sores').innerHTML=L.map(u=>`<button class="chip" data-u="${esc(u.id)}" data-n="${esc(u.name)}">+ ${esc(u.name)}</button>`).join('');$('sores').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{sel.set(b.dataset.u,b.dataset.n);$('soq').value='';$('sores').innerHTML='';draw2()})},300)};
@@ -10047,7 +10074,7 @@ if(window.__NC?.tournament){
  tile.querySelector('.oav').innerHTML=icon('trophy');
  tile.classList.remove('hide');
 }
-{const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
+{const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{soShareOpen().catch(e=>{stErr(e);rnError()})}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
  if(epRun&&v!=='taktik'){
