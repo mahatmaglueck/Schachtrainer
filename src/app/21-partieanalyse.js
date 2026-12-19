@@ -41,18 +41,52 @@ const isErr=k=>k!==null&&k>=0&&myMove(k)&&['book','mmate','blun','mist','inacc']
 
 /* ---- Kommentare: sofort automatisch aus Stockfish-Daten, dann (optional) von Claude ---- */
 GV.cm={};
+// Nur legale, durch die konkrete Variante belegte Folgen benennen.
+function reviewLine(fen,e,limit=4){
+ const g=new Chess(fen),moves=[]
+ if(e?.best&&e.src!=='keine'){
+  const line=e.pv?.[0]===e.best?e.pv:[e.best]
+  for(const u of line.slice(0,limit)){
+   if(typeof u!=='string'||!/^([a-h][1-8]){2}[qrbn]?$/.test(u))break
+   const m=mvUci(g,u)
+   if(!m)break
+   moves.push(m)
+   if(g.in_checkmate())break
+  }
+ }
+ return{g,m:moves[0],san:sanNum(fen,moves.map(m=>m.san))}
+}
+function reviewLesson(k){
+ const fen=GV.fens[k],played=sanNum(fen,[GV.san[k]])
+ const best=reviewLine(fen,GV.an[k]),after=reviewLine(GV.fens[k+1],GV.an[k+1],1)
+ const neutral={kurz:played,warum:T('audit.compare'),besser:''}
+ if(GV.cls[k]?.unsure||!best.m)return neutral
+ const mate=kind(k)==='mmate'
+ const c={kurz:T(mate?'audit.missed':'audit.played',{move:played}),besser:best.san,warum:T('audit.compare')}
+ if(mate){
+  c.warum=(best.g.in_checkmate()?pMateLesson(best.g.fen()):'')||T('audit.checks')
+  return c
+ }
+ const m=after.m
+ if(!m)return c
+ const key=after.g.in_checkmate()?'mate':after.g.in_check()?'check':m.captured?'capture':'reply'
+ const before=new Chess(fen),now=new Chess(GV.fens[k+1])
+ const from=GV.uci[k].slice(0,2),to=GV.uci[k].slice(2,4)
+ const lost=m.captured&&before.get(m.to)?.color===before.turn()&&now.get(m.to)?.color===before.turn()
+  &&studyHits(before,from,m.to)&&!studyHits(now,to,m.to)
+ const alternative=reviewLine(fen,GV.an[k],1).g
+ const prevented=!mvUci(alternative,GV.an[k+1].best)
+ c.warum=[lost?T('audit.lost',{from,sq:m.to}):'',T('audit.'+key,{move:after.san,sq:m.to}),
+  prevented?T('audit.prevent'):'',T(m.captured?'audit.guard':'audit.compare')].filter(Boolean).join(' ')
+ if(key!=='reply')c.marks={[m.from]:'hint',[m.to]:'hint'}
+ return c
+}
 function autoComment(k){
  if(isBook(k)){const L=GV.op.line,ex=L.ch?L.ch.m[k]:null;return{label:'Theorie',kurz:`Hier verlässt du die Hauptvariante ${L.name}.`,besser:theoryLine(k,3),warum:ex?`Der Theoriezug: ${ex}`:`Die Theorie spielt hier ${sanNum(GV.fens[k],[L.san[k]])}. Lern die Fortsetzung im Repertoire oder Katalog.`}}
- const kd=kind(k),a=GV.an[k],b=GV.an[k+1],fen=GV.fens[k],me=fen.split(' ')[1],played=sanNum(fen,[GV.san[k]]);
- const best=a&&a.best?sanNum(fen,pvSan(fen,[a.best],1)):null,line=a?.pv?.length?sanNum(fen,pvSan(fen,a.pv||[a.best],5)):best||'';
- const reply=b&&b.best?sanNum(GV.fens[k+1],pvSan(GV.fens[k+1],b.pv||[b.best],1)):null;
+ if(isErr(k))return reviewLesson(k)
+ const kd=kind(k),b=GV.an[k+1],fen=GV.fens[k],me=fen.split(' ')[1],played=sanNum(fen,[GV.san[k]]);
  const ev=x=>{const v=pov(x,me);return v>0.6?'klar besser':v>0.2?'etwas besser':v>-0.2?'ausgeglichen':v>-0.6?'etwas schlechter':'klar schlechter'};
- if(kd=='mmate')return{kurz:'Hier hattest du ein Matt.',besser:line,warum:`Mit ${played} lässt du das forcierte Matt aus.`};
  if(kd=='great')return{kurz:`Stark! ${played} bestraft den Fehler deines Gegners.`,besser:'',warum:`Deine Stellung ist jetzt ${ev(b)}.`};
- if(['blun','mist','inacc'].includes(kd)){
-  const w=kd=='blun'?'ein grober Fehler':kd=='mist'?'ein Fehler':'ungenau';
-  return{kurz:`${played} ist ${w}.`,besser:best||'',warum:`Vorher stand es für dich ${ev(a)}, danach ${ev(b)}.`+(reply?` Der Gegner kann jetzt ${reply} spielen.`:'')};
- }
  return{kurz:kd=='best'?`${played} ist der beste Zug.`:`${played} ist solide.`,besser:'',warum:''};
 }
 /* Kürzt auf ganze Sätze innerhalb einer Zeichengrenze (feste Regel außerhalb des Modells) */
@@ -108,7 +142,7 @@ function closeZen(){
  if(chatAbort)chatAbort.abort();
  P.busy=false;sheet(null);if(GV.cls.length&&GV.myKnown)openZen(true);else zPlain();gRender();
 }
-function goMove(k){ZV=null;Z.summary=false;Z.check=null;Z.busy=false;Z.hinted=false;Z.why=true;Z.hint=null;Z.st='view';Z.k=k;Z.i=k+1;Z.sel=null;Z.tries=0;Z.msg='';Z.fen=null;renderZen();if(isErr(k)||kind(k)=='great')claudeComment(k)}
+function goMove(k){ZV=null;Z.summary=false;Z.check=null;Z.busy=false;Z.hinted=false;Z.why=true;Z.hint=null;Z.st='view';Z.k=k;Z.i=k+1;Z.sel=null;Z.tries=0;Z.msg='';Z.fen=null;renderZen();if(isBook(k)||kind(k)=='great')claudeComment(k)}
 function zNavLbl(){if(ZV){$('zprev').disabled=false;$('zfirst').disabled=false;$('znext').disabled=true;$('zlast').disabled=false;$('zvlbl').textContent=T('var.lbl',{n:ZV.g.history().length});return}$('zfirst').disabled=$('zprev').disabled;$('zlast').disabled=$('znext').disabled;
  let t='';if(Z.mode=='puzzle'){const N=(P.list||[]).length;t=N?`Puzzle ${P.n+1} / ${N}`:''}else{const i=Z.i||0;t=i?`${Math.floor((i-1)/2)+1}${(i-1)%2?'…':'.'} ${de(GV.san[i-1]||'')}`:'Start'}
  $('zvlbl').textContent=t}
@@ -147,22 +181,22 @@ function zOverview(){
 function zReviewCard(keys){
  const list=puzzleList()
  loadPRes()
- const next=list.find(k=>P.res[k]!=='ok')
- const message=!list.length?'clear':next===undefined?'clean':isBook(next)?'book':kind(next)==='mmate'?'mate':'focus'
+ const next=list.find(k=>P.res[k]!=='ok')??list[0]
+ const message=!list.length?'clear':isBook(next)?'book':kind(next)==='mmate'?'mate':'focus'
  $('zicon').innerHTML=icon('chart')
  $('zicon').style.background='transparent'
  $('znum').textContent=''
  $('zlabel').textContent=T('review.title')
  $('zev').textContent=''
  $('ztext').className='ztext'
- $('ztext').textContent=T('review.'+message,{n:next===undefined?'':GV.fens[next].split(' ')[5]})
+ $('ztext').textContent=T((message==='clear'?'review.':'audit.overview.')+message,{n:next===undefined?'':GV.fens[next].split(' ')[5]})
  $('zsrc').textContent=T('review.count',{n:keys.length,m:list.length})
  $('zshow').classList.toggle('hide',!list.length)
  $('zshow').classList.toggle('pri',!!list.length)
  $('zshow').disabled=!list.length
- $('zshow').textContent=T('review.practice')
+ $('zshow').textContent=T('audit.practice')
  $('zgo').classList.toggle('pri',!list.length)
- $('zgo').textContent=T(keys.length?'review.moments':'review.replay')
+ $('zgo').textContent=trRaw('Weiter')
 }
 function zAdvance(){
  if(zOverview()){
@@ -185,7 +219,8 @@ function renderZen(){
  const fen=zFen(),B=parse(fen.split(' ')[0]),last=zLast();
  // Brett
  const badgeSq=(!zOverview()&&Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
- const mk={};if(Z.hint)mk[Z.hint]='hint';
+ const lesson=!zOverview()&&isErr(Z.k)&&!isBook(Z.k)?reviewLesson(Z.k):null
+ const mk=lesson?.marks||{};
  renderAnalysisBoard({fen,flip:Z.flip,last,sel:Z.sel,marks:mk,badges:bdg,onTap:zTap});const zb=$('zboard');
  zAnimate();
  // Pfeile
@@ -199,7 +234,7 @@ function renderZen(){
  if(e){const v=pov(e,GV.my);$('zevalfill').style.width=((v+1)/2*100)+'%';const mine={cp:e.cp===null||e.cp===undefined?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate===null||e.mate===undefined?null:(GV.my=='w'?e.mate:-e.mate)};$('zevaltx').textContent=fmtEval(mine)}
  // Karte
  $('zen').classList.toggle('reviewSummary',zOverview())
- if(!zOverview())zCard();
+ if(!zOverview())zCard(lesson);
  // Zeitleiste
  const n=GV.san.length,keys=keyMoves();
  $('ztrack').innerHTML=`<i class="zline"></i>`+keys.map(k=>`<button class="zdot" data-k="${k}" data-ui="left background" style="--ui-left:${(k+1)/n*100}%;--ui-background:${BADGE[kind(k)][1]}" aria-label="Zug ${GV.fens[k].split(' ')[5]}: ${LABEL[kind(k)]}"></button>`).join('')+`<span class="zcur" data-ui="left" style="--ui-left:${Z.i/n*100}%"></span>`;
@@ -209,17 +244,17 @@ function renderZen(){
  $('zsolvet').textContent=trRaw('Fehler-Puzzle')
  if(zOverview())zReviewCard(keys)
  else{
-  const canTry=isErr(Z.k)&&!!tgt(Z.k)&&Z.st!=='solved'
+  const canTry=puzzleList().includes(Z.k)
   $('zshow').classList.toggle('hide',!canTry)
   $('zshow').classList.remove('pri')
   $('zshow').disabled=!canTry||!!Z.busy
-  $('zshow').textContent=Z.st==='show'?'Zurück':Z.st==='try'?(Z.hint?'Lösung':Z.hinted?T('lesson.piece'):'Tipp'):trRaw('Lösen')
-  $('zgo').classList.toggle('pri',Z.st!=='try')
+  $('zshow').textContent=trRaw('Lösen')
+  $('zgo').classList.add('pri')
   $('zgo').textContent=trRaw('Weiter')
   const index=keys.indexOf(Z.k)
   if(index>=0)$('znum').textContent=T('review.index',{n:index+1,m:keys.length})+' · '+$('znum').textContent
  }
- zTools(zOverview()?'puzzle':Z.st==='try'?'bulb':'target',Z.st==='try'?'skip':'forward')
+ zTools('puzzle','forward')
  $('zprev').disabled=Z.st!='view'||Z.i==0;$('znext').disabled=Z.st!='view'||Z.i==n;zNavLbl();
 }
 function zTools(first,last,done=false){
@@ -234,7 +269,7 @@ function zTools(first,last,done=false){
   toolCaption(id,symbol,label,detail)
  }
 }
-function zCard(){
+function zCard(lesson){
  const k=Z.k,ic=$('zicon'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc'),num=$('znum'),ev=$('zev');
  if(k===null||Z.summary)return
  const kd=kind(k)||'good',fen=GV.fens[k],mine=myMove(k);
@@ -242,11 +277,11 @@ function zCard(){
  ic.textContent=BADGE[kd][0];ic.style.background=BADGE[kd][1];
  lb.textContent=mine?LABEL[kd]:'Zug des Gegners';
  ev.textContent=Z.st=='view'&&GV.an[k+1]?fmtEval({cp:GV.an[k+1].cp===null?null:(GV.my=='w'?GV.an[k+1].cp:-GV.an[k+1].cp),mate:GV.an[k+1].mate===null?null:(GV.my=='w'?GV.an[k+1].mate:-GV.an[k+1].mate)}):'';
- if(Z.st=='try'){lb.textContent=isBook(k)?T('review.try'):'Finde den besseren Zug';tx.textContent=(Z.msg||(isBook(k)?T('review.book',{n:fen.split(' ')[5]}):`In der Partie hast du ${de(GV.san[k])} gespielt. Welcher Zug ist besser?`));src.textContent=Z.tries?`${Z.tries} Versuch${Z.tries>1?'e':''}`:'';tx.className='ztext'+(Z.msgBad?' bad':'');return}
  tx.className='ztext';
- if(Z.st=='solved'||Z.st=='show'){const a=GV.an[k];if(Z.st=='solved'){lb.textContent='Gelöst';ic.textContent='✓';ic.style.background='var(--art-success)'}renderComment(tx,{label:isBook(k)?'Theorie':'',kurz:Z.msg||(isBook(k)?'So geht die Theorie:':'So geht es besser:'),besser:isBook(k)?theoryLine(k,4):sanNum(fen,pvSan(fen,a.pv||[a.best],4)),warum:''});src.textContent='Stockfish';return}
  if(!mine){tx.textContent=`${sanNum(fen,[GV.san[k]])}${GV.op&&GV.op.dev===k?' – dein Gegner verlässt hier die Hauptvariante '+GV.op.line.name+'.':''}${GV.cls[k]&&['blun','mist','mmate'].includes(GV.cls[k].k)?' – ein Fehler deines Gegners. Achte darauf, ihn zu bestrafen.':''}`;src.textContent='';return}
- const c=GV.cm[k],cc=c&&c.src=='claude'?{...c,label:isBook(k)?'Theorie':''}:autoComment(k);renderComment(tx,cc);
+ const c=lesson?null:GV.cm[k],cc=lesson||(c&&c.src=='claude'?{...c,label:isBook(k)?'Theorie':''}:autoComment(k))
+ if(cc.besser&&isErr(k)&&Z.open)pRemember(k,'help')
+ renderComment(tx,cc);
  if(c&&c.src=='claude'){src.textContent='Kommentar: Claude · geprüft mit Stockfish'}
  else{src.textContent=GV.cmPending===k?'Claude schreibt einen Kommentar …':(GV.cls[k]&&GV.cls[k].unsure?'Automatischer Kommentar · Bewertung unsicher':'Automatischer Kommentar aus Stockfish-Daten')}
 }
@@ -271,52 +306,12 @@ function zAnimate(){
  sq.style.overflow='visible';sq.style.zIndex=5;p.style.transition='none';p.style.transform=`translate(${(col(from)-col(to))*size}px,${(row(from)-row(to))*size}px)`;void p.offsetWidth;
  p.style.transition='transform .28s cubic-bezier(.25,.8,.25,1)';p.style.transform='translate(0,0)';p.addEventListener('transitionend',()=>{sq.style.overflow='';sq.style.zIndex=''},{once:true});
 }
-/* Zeigen / Besser */
-function zShow(){
- if(!isErr(Z.k))return;
- if(Z.st=='show'){goMove(Z.k);return}
- const b0=tgt(Z.k),g=new Chess(GV.fens[Z.k]);g.move({from:b0.slice(0,2),to:b0.slice(2,4),promotion:b0[4]});
- if(Z.st=='try')zRecord(Z.k,'fail');Z.st='show';Z.u=b0;Z.fen=g.fen();Z.i=Z.k;Z.msg='';renderZen();
-}
+// Eine einzige Eingabe- und Wertungslogik, auch nach dem Wechsel aus der Analyse.
 function zBetter(){
- if(zOverview()){if(puzzleList().length){ZV=null;openPuzzle(true)}return}
- if(!isErr(Z.k)||!tgt(Z.k))return;
- if(Z.st==='try'){
-  if(Z.hint){zShow();return}
-  Z.msgBad=false
-  if(!Z.hinted){Z.hinted=true;Z.msg=thinkText(new Chess(GV.fens[Z.k]),coach().id)||T('think.q4')}
-  else{Z.hint=tgt(Z.k).slice(0,2);Z.msg=T('lesson.square',{sq:Z.hint})}
-  renderZen();return
- }
- if(Z.st==='show'){goMove(Z.k);return}
- Z.hinted=false;
- Z.st='try';Z.fen=GV.fens[Z.k];Z.i=Z.k;Z.sel=null;Z.tries=0;Z.hint=null;Z.msg='';Z.msgBad=false;renderZen();
+ if(zOverview())openPuzzle(true)
+ else if(puzzleList().includes(Z.k))openPuzzle(false,Z.k)
 }
-async function zTap(n){
- if(Z.st=='view'&&!Z.busy){zVarTap(n);return}
- if(Z.st!='try'||Z.busy)return;
- const g=new Chess(Z.fen),p=g.get(n);
- if(p&&p.color==g.turn()){Z.sel=Z.sel==n?null:n;renderZen();return}
- if(!Z.sel)return;
- const legal=g.moves({square:Z.sel,verbose:true}).filter(m=>m.to==n);if(!legal.length){Z.sel=null;renderZen();return}
- const m=g.move({from:Z.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined}),u=m.from+m.to+(m.promotion||''),k=Z.k,a=GV.an[k],me=GV.fens[k].split(' ')[1];
- Z.sel=null;Z.tries++;
- if(u==tgt(k)){zSolved(u,isBook(k)?'Richtig – das ist der Theoriezug!':'Richtig – das ist der beste Zug!');return}
- if(isBook(k)&&u!=GV.uci[k]){Z.msg=`${de(m.san)} ist nicht der Theoriezug. Versuch es nochmal${Z.tries>=2?' oder nimm einen Tipp':''}.`;Z.msgBad=true;renderZen();return}
- if(u==GV.uci[k]){Z.msg='Das ist der Zug aus deiner Partie – such einen besseren.';Z.msgBad=true;renderZen();return}
- Z.busy=true;Z.msg='Prüfe deinen Zug …';Z.msgBad=false;renderZen();
- const check=Z.check={}
- let e
- try{e=await evalPos(g.fen(),500)}catch(err){stErr(err)}
- if(Z.check!==check||!Z.open||Z.mode!=='analysis'||Z.st!=='try'||Z.k!==k)return
- Z.busy=false;Z.check=null;
- if(!e||e.src=='keine'||(e.depth<8&&e.src!='Regel')){Z.msg='Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.';Z.msgBad=true;log('Üben','Prüfung unsicher → nicht gewertet');renderZen();return}
- const drop=pov(a,me)-pov(e,me),ok=isMateFor(a,me)?(isMateFor(e,me)||e.mate===0):drop<0.08;
- if(ok){zSolved(u,'Auch gut – fast so stark wie der beste Zug.');return}
- Z.msg=`${de(m.san)} ist nicht besser (${fmtEval(e)}). Versuch es nochmal${Z.tries>=2?' oder nimm einen Tipp':''}.`;Z.msgBad=true;renderZen();
-}
-function zRecord(k,r){if(!puzzleList().includes(k))return;loadPRes();P.res[k]=r;savePRes()}
-function zSolved(u,text){setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);zRecord(Z.k,Z.hinted||Z.tries>1?'retry':'ok');Z.hint=null;const g=new Chess(GV.fens[Z.k]);g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});Z.st='solved';Z.u=u;Z.fen=g.fen();Z.msg=text+(Z.tries>1?` (${Z.tries} Versuche)`:'');log('Üben',`Zug ${Z.k+1}: gelöst nach ${Z.tries} Versuch(en)`);renderZen()}
+function zTap(n){if(!Z.busy)zVarTap(n)}
 /* Bodenblätter: Chat, Protokoll */
 function sheet(id){$('zlogsheet').classList.toggle('hide',id!='zlogsheet');$('zsheet').classList.toggle('hide',id!='zsheet');$('zen').classList.toggle('chat-on',id=='zsheet');$('zmenu').classList.add('hide');if(id=='zlogsheet'){renderLog();if(window.__SERVER)srvUsage()}if(id=='zsheet')renderChat();}
 

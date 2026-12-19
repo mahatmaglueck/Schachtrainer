@@ -284,8 +284,9 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 ### Partieanalyse und Übung
 
 - „Meine Partien“ öffnet die gewählte Partie im vorhandenen Analysebereich. Der Überblick nennt die Zahl der eigenen wichtigen Momente und die Zahl der Übungsstellungen getrennt. Nur verlässliche Fehler mit einer passenden Fortsetzung und bekannte Theorieabweichungen gehören in die Übungsrunde. Theorieabweichungen sind kein Beleg für schlechte Züge.
-- „Stellungen üben“ öffnet die vorhandenen Fehler-Puzzles vor dem gespielten Zug. Noch offene und mit Hilfe gelöste Stellungen haben Vorrang. Während der Suche bleiben Bewertung und Lösung verborgen. Gibt es keine geeignete Stellung, führt die Hauptaktion zu den Momenten oder zum Nachspielen. Kein inaktiver Übungsknopf.
-- „Selbst versuchen“ verändert die dauerhafte Einstellung zum Selbstlösen nicht. Nach dem letzten Moment und nach der Übungsrunde kommt wieder der Überblick. „Meine Partien“ führt zur gewählten Zeile zurück. Eine verspätete Prüfung darf keine andere Stellung bewerten.
+- „Üben“ öffnet die vorhandenen Fehler-Puzzles vor dem gespielten Zug. Noch offene und mit Hilfe gelöste Stellungen haben Vorrang. Während der Suche bleiben Bewertung und Lösung verborgen. Gibt es keine geeignete Stellung, führt die Hauptaktion zu den Momenten oder zum Nachspielen. Kein inaktiver Übungsknopf.
+- „Lösen“ öffnet das Fehler-Puzzle beim gleichen Halbzug. Die Analyse erklärt den gespielten Zug, die belegte Folge, eine Alternative und eine Prüffrage. Nur nachspielbare Folgen markieren. Bei unsicherer Ursache neutral bleiben.
+- Für die Rundenbilanz zählt je Stellung der erste Abschluss der aktuellen Runde. Selbstständig, nach Fehlversuchen, mit Hilfe, Lösung angesehen und übersprungen getrennt ausweisen. Überspringen verändert den Verlauf nicht. Nach eingeblendeter Lösung, Tipp, geöffneter Partiehilfe oder gestellter Trainerfrage gilt eine Wiederholung lokal 24 Stunden als unterstützt. Fehlversuche gehen beim Blättern nicht verloren. Nach dem letzten Moment und nach der Übungsrunde kommt wieder der Überblick. „Meine Partien“ führt zur gewählten Zeile zurück. Eine verspätete Prüfung darf keine andere Stellung bewerten.
 
 ## 2. Bausteinkatalog
 
