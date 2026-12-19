@@ -389,6 +389,8 @@ let game=null,book=true,thinking=false,pendingPromo=null,popOn=ls.get('ot-pop','
    24er-Raster, 2 px Strich, runde Enden. icon('lock') liefert ein <svg>, icx('🔒') übersetzt ein
    früheres Emoji in das passende Icon (unbekannte Zeichen bleiben, wie sie sind). */
 const ICN={
+ bulb:'<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9H9Zm1 4h4"/>',
+ flag:'<path d="M5 22V4m0 0c5-5 9 4 15-1v11c-6 5-10-4-15 1"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
  plus:'<path d="M12 4v16M4 12h16"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -761,8 +763,18 @@ function pop(){
  $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" data-ui="left" style="--ui-left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};
-async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}
- b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
+function playResign(){
+ if(!game||PG.over||thinking||game.game_over())return
+ const current=game,position=game.fen()
+ const w=hjModal('resignDialog',esc(T('mt.resign.q')),`<button type="button" class="btn" id="resignCancel">${esc(trRaw('Abbrechen'))}</button><button type="button" class="btn" id="resignConfirm">${icon('flag')} ${esc(T('mt.resign'))}</button>`)
+ $('resignCancel').onclick=w.__close
+ $('resignCancel').focus()
+ $('resignConfirm').onclick=()=>{
+  if(w.classList.contains('hide'))return
+  w.__close()
+  if(game!==current||view!=='spiel'||mode!=='play'||thinking||PG.over||game.game_over()||game.fen()!==position)return
+  reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
+}
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;
  SP.say='Remis? Moment, ich schau mal …';draw();const f=game.fen();let e=null;try{e=await evalPos(f,400)}catch(x){}if(!game||game.fen()!=f||PG.over)return;
@@ -1849,7 +1861,7 @@ function syncTopAction(){
  const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
- $('zmenub').classList.toggle('hide',focus)
+ $('zmenub').setAttribute('aria-haspopup',window.__NC?'dialog':'true')
  $('zmenub').title=trRaw('Einstellungen')
  $('zmenub').setAttribute('aria-label',$('zmenub').title)
  $('zmenu').classList.add('hide')
@@ -1858,8 +1870,8 @@ function syncTopAction(){
  if(!window.__NC){
   const more=$('zmore')
   if(more){
-   more.classList.toggle('hide',!focus)
-   if(focus)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
+   more.classList.toggle('hide',!board)
+   if(board)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
   }
  }
 }
@@ -2368,7 +2380,7 @@ function coUi(){
  r.classList.toggle('hide',!(prepV||view=='spiel'&&mode=='play'));
  $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
- $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').textContent='Tipp'+left;$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
+ $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
  if(on&&!c.take)$('undo').disabled=true;
  if(!on&&!CO.chat||view=='gegner'&&!CO.chat)$('cobub').classList.add('hide');
 }
@@ -4468,7 +4480,7 @@ function hjProScenes(){const n=esc(hjName());return[
    ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
    ['train','<strong>'+esc(T('tab.train'))+'</strong> – '+esc(T('train.tour'))],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
- {spot:'#zmenub',t:hjProT('Deine Werkzeuge','Your tools'),p:[esc(T('header.tools'))]},
+ {spot:'#sw [data-v="trainer"]',t:esc(T('tab.profile')),p:[esc([T('tab.profile'),trRaw('Einstellungen'),window.__NC?T('bell.title'):T('menu.lang')].join(' → '))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
 /* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
@@ -4828,7 +4840,11 @@ function hjSettings(){
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
  const zen=window.__NC?`<label class="hjpub"><input type="checkbox" id="jrZen"${zenAllowed()?' checked':''}> ${esc(T('menu.zen'))}</label>`:''
- hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
+ const bell=$('bellSettings')
+ const dialog=hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`,()=>{
+  if(bell){bell.open=false;$('bellDock').appendChild(bell)}
+ })
+ if(window.__NC&&window.__SERVER&&bell)dialog.querySelector('.ced-b').appendChild(bell)
  if($('jrZen'))$('jrZen').onchange=e=>setZenAllowed(e.target.checked)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
@@ -5135,7 +5151,7 @@ function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
  try{mo=new MutationObserver(()=>{if(w.classList.contains('hide'))done()});mo.observe(w,{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
  dismiss.onclick=close;w.onclick=e=>{if(e.target===w)close()};
  w.onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close();return}
-  if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+  if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],summary,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
  // Sicherer Startpunkt: Schließen. Aufrufer dürfen den Fokus gezielt auf eine neutrale Aktion setzen, nie auf eine Löschaktion.
  try{dismiss.focus({preventScroll:true})}catch(e){stErr(e)}

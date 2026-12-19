@@ -394,7 +394,18 @@ body.zen-on{overflow:hidden}
 .ztl{display:flex;align-items:center;gap:calc(var(--sp-1) * 1.5)}
 .zarr{border:0;background:none;font-size:var(--fs-2xl);line-height:1;width:var(--tap);height:var(--tap);cursor:pointer;color:var(--ink)}.zarr:disabled{opacity:.25}
 .vnav .navnext{flex:1;min-width:var(--tap);height:var(--tap);font-weight:var(--fw-b)}.vnav .navnext small{font-weight:var(--fw-m);opacity:.8;margin-left:var(--sp-1)}.vnav{gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-1)}#znav{margin:var(--sp-2) 0 var(--sp-1)}#znav .ztrack{flex:1}#znav .vlbl{flex:0 0 auto;min-width:70px}.vnav .zarr{flex:0 0 40px;width:var(--tap);height:var(--tap);font-size:var(--fs-s);border:1px solid var(--line);border-radius:var(--r-s)}.vnav .ztrack{min-width:40px}.vnav .vlbl{flex:1;text-align:center;font-size:var(--fs-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vnav .vlbl small{color:var(--mute);font-size:var(--fs-xs)}.vnav.trk .vlbl{flex:0 0 auto}.vnav:not(.trk) .ztrack{display:none}.vnav .vlbl.view{color:var(--acc)}
-#playrow.p4{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp-1) * 1.5)}#playrow.p4 .btn{margin:0;padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 1.5);font-size:var(--fs-s)}#playrow.p4 .btn.hide{display:none}#presign{color:var(--bad)}#playrow.p4 #playan{grid-column:1/-1}
+body #playrow.row{display:flex;flex-flow:row nowrap;gap:var(--sp-2);align-items:center}
+body #playrow.row .btn{flex:1 1 0;min-width:var(--tap);min-height:44px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1)}
+body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
+#playrow [data-symbol]{display:inline-flex}
+#playrow .ic{width:21px;height:21px;flex:none}
+#playrow .hintCount{font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+#playrow #presign{color:var(--bad)}
+#playrow .btn:disabled{opacity:.45}
+#resignDialog .ced-b{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+#resignDialog .btn{min-height:44px}
+#resignConfirm{color:var(--bad)}
+
 .obst{display:block;margin-top:var(--sp-1);font-size:var(--fs-s);color:var(--mute)}.obst.me{color:var(--ink);font-weight:var(--fw-b)}.obst.me::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:var(--sp-1);vertical-align:1px}
 body.spielv #stat{display:none}
 .ztrack{position:relative;flex:1;height:28px}
@@ -433,7 +444,14 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
-#bellSettings{order:5}
+#jrPrefs #bellSettings{margin-top:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);color:var(--ink)}
+#jrPrefs #bellPanel label{display:flex;align-items:center;gap:var(--sp-2);font:inherit;margin:0}
+#jrPrefs #bellPanel input{margin:0;width:var(--fs-l);height:var(--fs-l)}
+#jrPrefs #bellPanel .row{gap:var(--sp-2)}
+#zmenub>[data-symbol]{display:flex}
+#zmenub>[data-symbol=gear] .ic{transform:none}
+#boardAction{flex:none;width:44px;height:44px}
+
 #bellSettings summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-3);overflow-wrap:anywhere}
 #bellSettings summary:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .bellGroup>summary{font-weight:var(--fw-b)}
@@ -871,10 +889,10 @@ body.zfocus .zk:not(.zkeep)>:not(.zk){opacity:0;pointer-events:none}
 body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
 @media(max-width:699px){
  .head,.top{margin:0}
- .top .ztopb{position:absolute;top:0;right:0;z-index:5}
+ .top #boardAction{position:absolute;top:0;right:0;z-index:5}
+ #boardAction:has(.hide){pointer-events:none}
  .head:has(~ #gwrap #today:not(.hide)) .ztopb{background:var(--art-grey10a221);color:var(--art-white)}
- #hview .jrHero{padding-right:calc(calc(var(--sp-1) * 11) + var(--sp-2))}
- #hview .hjback{max-width:calc(100% - 52px);min-height:44px}
+ #hview .hjback{max-width:100%;min-height:44px}
  #tview #tvgrid>.gl-h:first-child{min-height:44px;margin-top:0;padding-right:calc(var(--sp-1) * 13);display:flex;align-items:center}
  .bwrap .otop,#gwrap .zen.inline .ztop{min-height:44px;padding-right:calc(var(--sp-1) * 13)}
 }
@@ -1967,7 +1985,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 
 <div class="head" id="head">
  <div class="top">
-  <nav class="seg" id="sw" aria-label="Navigation"><button data-v="heute"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="tab.today">Heute</span></button><button data-v="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg><span data-i18n="tab.train">Trainieren</span></button><button data-v="spielen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M9.5 9.5 9 13h6l-.5-3.5M8 13h8l1 5H7zM6 21h12"/></svg><span data-i18n="tab.play">Spielen</span></button><button data-v="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="tab.hero">Reise</span></button><button data-v="trainer" id="swtr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab.profile">Profil</span></button></nav><button type="button" class="ztopb" id="zmenub" aria-label="Einstellungen" title="Einstellungen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" class="ztopb hide" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+  <nav class="seg" id="sw" aria-label="Navigation"><button data-v="heute"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg><span data-i18n="tab.today">Heute</span></button><button data-v="train"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a1 1 0 0 1 1-1h11l4 4v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M8 9h6M8 13h8M8 17h5"/></svg><span data-i18n="tab.train">Trainieren</span></button><button data-v="spielen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M9.5 9.5 9 13h6l-.5-3.5M8 13h8l1 5H7zM6 21h12"/></svg><span data-i18n="tab.play">Spielen</span></button><button data-v="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span data-i18n="tab.hero">Reise</span></button><button data-v="trainer" id="swtr"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="tab.profile">Profil</span></button></nav><span id="boardAction"><button type="button" class="ztopb hide" id="zentop" aria-label="Zen-Modus" title="Zen-Modus: nur das Brett"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></span></div>
 <div class="zmenu hide" id="zmenu"><button type="button" id="zjourney" data-i18n="tab.hero">Reise</button><button data-i18n="menu.solve" id="zsolvet">Lösen-Modus</button><button data-i18n="menu.flip" id="zflip">Brett drehen</button><button data-i18n="menu.export" id="zexp">Partien exportieren</button><button data-i18n="menu.sync" id="zsync">Auswertung &amp; Lichess-Abgleich</button><button data-i18n="menu.log" id="zlog">Protokoll &amp; Transparenz</button><button data-i18n="menu.expopt" id="zexpo">Eröffnung exportieren &amp; Optionen</button><button id="zcoach">Dein Trainer</button><label class="zlang zzen"><input type="checkbox" id="zzenon"> <span data-i18n="menu.zen">Zen-Modus beim Zug</span></label><label class="zlang zzen"><input type="checkbox" id="zhjlock"> <span data-i18n="menu.hjlock">Gegner &amp; Trainer über die Reise freischalten</span></label><label class="zlang zzen"><input type="checkbox" id="zstgall"> <span>Alle Funktionen sofort anzeigen</span></label><button id="zreset">Fortschritt zurücksetzen …</button><label class="zlang"><span data-symbol="globe"></span> <span data-i18n="menu.lang">Sprache</span> <select id="zlang"></select></label></div>
 </div>
 
@@ -2003,7 +2021,8 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 
 <div id="tview" class="tview hide">
  <button type="button" class="trow tvgames" id="tvgames"></button>
- <details id="bellSettings" class="gcard hide"><summary data-i18n="bell.title"></summary><div id="bellPanel"></div></details>
+ <button type="button" id="zmenub" class="trow tvgames"><span data-symbol="gear"></span><span class="tgh"><b>Einstellungen</b></span><span data-symbol="chevron"></span></button>
+ <div id="bellDock" hidden><details id="bellSettings" class="gcard hide"><summary data-i18n="bell.title"></summary><div id="bellPanel"></div></details></div>
  <section id="tvDevelopment" class="gcard" aria-labelledby="tvDevTitle"></section>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>
@@ -2072,7 +2091,15 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
-  <div class="row hide" id="playrow"><button class="btn hide" id="cohint">Tipp</button><button class="btn" id="undo">Zurücknehmen</button><button class="btn hide" id="pdraw">½ Remis anbieten</button><button class="btn hide" id="presign">Aufgeben</button><button class="btn" id="newgame">Neue Partie</button><button class="btn hide" id="playchat" aria-label="Mit dem Trainer über die Partie sprechen">Trainer fragen</button><button class="btn pri" id="playan">Analysieren</button></div>
+  <div class="row hide" id="playrow" role="group" aria-label="Spielen">
+   <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span></button>
+   <button type="button" class="btn" id="undo" aria-label="Zurücknehmen" title="Zurücknehmen"><span data-symbol="undo"></span></button>
+   <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
+   <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
+   <button type="button" class="btn" id="newgame" aria-label="Neue Partie" title="Neue Partie"><span data-symbol="plus"></span></button>
+   <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
+   <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
+  </div>
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
   <div class="stat" id="stat"></div>
@@ -4509,6 +4536,8 @@ let game=null,book=true,thinking=false,pendingPromo=null,popOn=ls.get('ot-pop','
    24er-Raster, 2 px Strich, runde Enden. icon('lock') liefert ein <svg>, icx('🔒') übersetzt ein
    früheres Emoji in das passende Icon (unbekannte Zeichen bleiben, wie sie sind). */
 const ICN={
+ bulb:'<path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9H9Zm1 4h4"/>',
+ flag:'<path d="M5 22V4m0 0c5-5 9 4 15-1v11c-6 5-10-4-15 1"/>',
  link:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
  plus:'<path d="M12 4v16M4 12h16"/>',
  lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
@@ -4881,8 +4910,18 @@ function pop(){
  $('otrack').innerHTML=`<i class="zline"></i><span class="zcur" data-ui="left" style="--ui-left:${n?cur/n*100:0}%"></span>`;
 }
 const PG={over:null,drawAt:-99};
-async function playResign(){if(!game||PG.over||thinking)return;const b=$('presign');if(b.dataset.sure!='1'){b.dataset.sure='1';b.textContent='Wirklich aufgeben?';setTimeout(()=>{b.dataset.sure='';b.textContent='Aufgeben'},3500);return}
- b.dataset.sure='';b.textContent='Aufgeben';reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
+function playResign(){
+ if(!game||PG.over||thinking||game.game_over())return
+ const current=game,position=game.fen()
+ const w=hjModal('resignDialog',esc(T('mt.resign.q')),`<button type="button" class="btn" id="resignCancel">${esc(trRaw('Abbrechen'))}</button><button type="button" class="btn" id="resignConfirm">${icon('flag')} ${esc(T('mt.resign'))}</button>`)
+ $('resignCancel').onclick=w.__close
+ $('resignCancel').focus()
+ $('resignConfirm').onclick=()=>{
+  if(w.classList.contains('hide'))return
+  w.__close()
+  if(game!==current||view!=='spiel'||mode!=='play'||thinking||PG.over||game.game_over()||game.fen()!==position)return
+  reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
+}
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;
  SP.say='Remis? Moment, ich schau mal …';draw();const f=game.fen();let e=null;try{e=await evalPos(f,400)}catch(x){}if(!game||game.fen()!=f||PG.over)return;
@@ -5969,7 +6008,7 @@ function syncTopAction(){
  const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
- $('zmenub').classList.toggle('hide',focus)
+ $('zmenub').setAttribute('aria-haspopup',window.__NC?'dialog':'true')
  $('zmenub').title=trRaw('Einstellungen')
  $('zmenub').setAttribute('aria-label',$('zmenub').title)
  $('zmenu').classList.add('hide')
@@ -5978,8 +6017,8 @@ function syncTopAction(){
  if(!window.__NC){
   const more=$('zmore')
   if(more){
-   more.classList.toggle('hide',!focus)
-   if(focus)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
+   more.classList.toggle('hide',!board)
+   if(board)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
   }
  }
 }
@@ -6488,7 +6527,7 @@ function coUi(){
  r.classList.toggle('hide',!(prepV||view=='spiel'&&mode=='play'));
  $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
- $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').textContent='Tipp'+left;$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
+ $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
  if(on&&!c.take)$('undo').disabled=true;
  if(!on&&!CO.chat||view=='gegner'&&!CO.chat)$('cobub').classList.add('hide');
 }
@@ -8588,7 +8627,7 @@ function hjProScenes(){const n=esc(hjName());return[
    ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
    ['train','<strong>'+esc(T('tab.train'))+'</strong> – '+esc(T('train.tour'))],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
- {spot:'#zmenub',t:hjProT('Deine Werkzeuge','Your tools'),p:[esc(T('header.tools'))]},
+ {spot:'#sw [data-v="trainer"]',t:esc(T('tab.profile')),p:[esc([T('tab.profile'),trRaw('Einstellungen'),window.__NC?T('bell.title'):T('menu.lang')].join(' → '))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
 /* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
@@ -8948,7 +8987,11 @@ function hjSettings(){
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
  const zen=window.__NC?`<label class="hjpub"><input type="checkbox" id="jrZen"${zenAllowed()?' checked':''}> ${esc(T('menu.zen'))}</label>`:''
- hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
+ const bell=$('bellSettings')
+ const dialog=hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`,()=>{
+  if(bell){bell.open=false;$('bellDock').appendChild(bell)}
+ })
+ if(window.__NC&&window.__SERVER&&bell)dialog.querySelector('.ced-b').appendChild(bell)
  if($('jrZen'))$('jrZen').onchange=e=>setZenAllowed(e.target.checked)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
@@ -9255,7 +9298,7 @@ function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
  try{mo=new MutationObserver(()=>{if(w.classList.contains('hide'))done()});mo.observe(w,{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
  dismiss.onclick=close;w.onclick=e=>{if(e.target===w)close()};
  w.onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close();return}
-  if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+  if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],summary,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
  // Sicherer Startpunkt: Schließen. Aufrufer dürfen den Fokus gezielt auf eine neutrale Aktion setzen, nie auf eine Löschaktion.
  try{dismiss.focus({preventScroll:true})}catch(e){stErr(e)}

@@ -388,7 +388,18 @@ body.zen-on{overflow:hidden}
 .ztl{display:flex;align-items:center;gap:calc(var(--sp-1) * 1.5)}
 .zarr{border:0;background:none;font-size:var(--fs-2xl);line-height:1;width:var(--tap);height:var(--tap);cursor:pointer;color:var(--ink)}.zarr:disabled{opacity:.25}
 .vnav .navnext{flex:1;min-width:var(--tap);height:var(--tap);font-weight:var(--fw-b)}.vnav .navnext small{font-weight:var(--fw-m);opacity:.8;margin-left:var(--sp-1)}.vnav{gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-1)}#znav{margin:var(--sp-2) 0 var(--sp-1)}#znav .ztrack{flex:1}#znav .vlbl{flex:0 0 auto;min-width:70px}.vnav .zarr{flex:0 0 40px;width:var(--tap);height:var(--tap);font-size:var(--fs-s);border:1px solid var(--line);border-radius:var(--r-s)}.vnav .ztrack{min-width:40px}.vnav .vlbl{flex:1;text-align:center;font-size:var(--fs-s);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vnav .vlbl small{color:var(--mute);font-size:var(--fs-xs)}.vnav.trk .vlbl{flex:0 0 auto}.vnav:not(.trk) .ztrack{display:none}.vnav .vlbl.view{color:var(--acc)}
-#playrow.p4{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sp-1) * 1.5)}#playrow.p4 .btn{margin:0;padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 1.5);font-size:var(--fs-s)}#playrow.p4 .btn.hide{display:none}#presign{color:var(--bad)}#playrow.p4 #playan{grid-column:1/-1}
+body #playrow.row{display:flex;flex-flow:row nowrap;gap:var(--sp-2);align-items:center}
+body #playrow.row .btn{flex:1 1 0;min-width:var(--tap);min-height:44px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1)}
+body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
+#playrow [data-symbol]{display:inline-flex}
+#playrow .ic{width:21px;height:21px;flex:none}
+#playrow .hintCount{font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+#playrow #presign{color:var(--bad)}
+#playrow .btn:disabled{opacity:.45}
+#resignDialog .ced-b{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+#resignDialog .btn{min-height:44px}
+#resignConfirm{color:var(--bad)}
+
 .obst{display:block;margin-top:var(--sp-1);font-size:var(--fs-s);color:var(--mute)}.obst.me{color:var(--ink);font-weight:var(--fw-b)}.obst.me::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:var(--sp-1);vertical-align:1px}
 body.spielv #stat{display:none}
 .ztrack{position:relative;flex:1;height:28px}
@@ -427,7 +438,14 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
-#bellSettings{order:5}
+#jrPrefs #bellSettings{margin-top:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);color:var(--ink)}
+#jrPrefs #bellPanel label{display:flex;align-items:center;gap:var(--sp-2);font:inherit;margin:0}
+#jrPrefs #bellPanel input{margin:0;width:var(--fs-l);height:var(--fs-l)}
+#jrPrefs #bellPanel .row{gap:var(--sp-2)}
+#zmenub>[data-symbol]{display:flex}
+#zmenub>[data-symbol=gear] .ic{transform:none}
+#boardAction{flex:none;width:44px;height:44px}
+
 #bellSettings summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-3);overflow-wrap:anywhere}
 #bellSettings summary:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .bellGroup>summary{font-weight:var(--fw-b)}
@@ -865,10 +883,10 @@ body.zfocus .zk:not(.zkeep)>:not(.zk){opacity:0;pointer-events:none}
 body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
 @media(max-width:699px){
  .head,.top{margin:0}
- .top .ztopb{position:absolute;top:0;right:0;z-index:5}
+ .top #boardAction{position:absolute;top:0;right:0;z-index:5}
+ #boardAction:has(.hide){pointer-events:none}
  .head:has(~ #gwrap #today:not(.hide)) .ztopb{background:var(--art-grey10a221);color:var(--art-white)}
- #hview .jrHero{padding-right:calc(calc(var(--sp-1) * 11) + var(--sp-2))}
- #hview .hjback{max-width:calc(100% - 52px);min-height:44px}
+ #hview .hjback{max-width:100%;min-height:44px}
  #tview #tvgrid>.gl-h:first-child{min-height:44px;margin-top:0;padding-right:calc(var(--sp-1) * 13);display:flex;align-items:center}
  .bwrap .otop,#gwrap .zen.inline .ztop{min-height:44px;padding-right:calc(var(--sp-1) * 13)}
 }

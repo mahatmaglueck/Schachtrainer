@@ -205,7 +205,7 @@ function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
  try{mo=new MutationObserver(()=>{if(w.classList.contains('hide'))done()});mo.observe(w,{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
  dismiss.onclick=close;w.onclick=e=>{if(e.target===w)close()};
  w.onkeydown=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();close();return}
-  if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+  if(e.key!='Tab')return;const f=[...w.querySelectorAll('button,[href],summary,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
   const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}};
  // Sicherer Startpunkt: Schließen. Aufrufer dürfen den Fokus gezielt auf eine neutrale Aktion setzen, nie auf eine Löschaktion.
  try{dismiss.focus({preventScroll:true})}catch(e){stErr(e)}

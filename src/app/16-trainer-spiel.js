@@ -51,7 +51,7 @@ function coUi(){
  r.classList.toggle('hide',!(prepV||view=='spiel'&&mode=='play'));
  $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
- $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').textContent='Tipp'+left;$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
+ $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
  if(on&&!c.take)$('undo').disabled=true;
  if(!on&&!CO.chat||view=='gegner'&&!CO.chat)$('cobub').classList.add('hide');
 }

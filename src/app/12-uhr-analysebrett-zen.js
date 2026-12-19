@@ -88,7 +88,7 @@ function syncTopAction(){
  const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
- $('zmenub').classList.toggle('hide',focus)
+ $('zmenub').setAttribute('aria-haspopup',window.__NC?'dialog':'true')
  $('zmenub').title=trRaw('Einstellungen')
  $('zmenub').setAttribute('aria-label',$('zmenub').title)
  $('zmenu').classList.add('hide')
@@ -97,8 +97,8 @@ function syncTopAction(){
  if(!window.__NC){
   const more=$('zmore')
   if(more){
-   more.classList.toggle('hide',!focus)
-   if(focus)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
+   more.classList.toggle('hide',!board)
+   if(board)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
   }
  }
 }

@@ -134,7 +134,9 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>view!=='training'||!bellPractice||!studyValid(bellPractice.position)))throw Error('Wiedereinstieg ohne passende Stellung')
    }
    else if(tab==='meldungen'){
-    await page.evaluate(()=>{goTab('trainer');bellInit();$('bellSettings').open=true})
+    await page.evaluate(()=>{goTab('trainer');bellInit()})
+    await page.locator('#tview #zmenub').click()
+    await page.locator('#jrPrefs #bellSettings > summary').click()
     await page.locator('#bellSave').waitFor()
     await page.locator('.bellGroup').nth(1).locator('summary').first().click()
     await page.locator('#bellPanel input[value=rival]').check()
@@ -199,7 +201,11 @@ async function capture(browser,width,height,theme){
      if(document.querySelector('#tacrate').textContent.includes('{n}'))problems.push('Taktikwertung ohne Zahl')
     }
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#bellSettings summary,#bellPanel label,#bellPanel select,#bellSave,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    if(document.querySelector('#head #zmenub')||!$('tview').contains($('zmenub')))problems.push('Einstellungen außerhalb des Profils')
+    const actions=[...document.querySelectorAll('#playrow button')].filter(visible)
+    if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
+    for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
+    const controls='#playrow button,#zmenub,#bellSettings summary,#bellPanel label,#bellPanel select,#bellSave,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -442,7 +448,7 @@ async function capture(browser,width,height,theme){
      const ln=document.querySelector('.nbList .nbLine');if(ln&&(innerWidth<600)===!!ln.getClientRects().length)return'Figurenzeile bei '+innerWidth+' falsch';return''});if(r)issues.push(r)}
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Zahnrad bzw. Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
-   heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#zmenub:not(.hide),#zentop:not(.hide)')})])
+   heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#boardAction')})])
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
@@ -514,6 +520,10 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>document.activeElement?.id)!=='sph')failures.push([file,'Fokus nicht auf der Spielauswahl'])
     if(await page.evaluate(()=>!!document.querySelector('#board').getClientRects().length))failures.push([file,'Brett nach Rückweg sichtbar'])
    }catch(e){failures.push([file,e.message])}
+  }
+  if(tab==='meldungen'){
+   await page.locator('#jrPrefs [data-x]').click()
+   await page.locator('#bellDock[hidden] #bellSettings').waitFor({state:'attached'})
   }
   if(tab==='wiedereinstieg'){
    try{
