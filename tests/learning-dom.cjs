@@ -2110,6 +2110,30 @@ async function checkTalk177(w){
  q('#prepb').click();assert.equal(q('#mxNotes').checked,false)
  assert.ok(q('[data-mx=live]')===null&&q('[data-mx=propose]'))
  assert.ok(!run("mtPGN(MT.d)").includes('privat'))
+ // Echte PGN, kein Überschreiben einer fremden Datei oder Nutzung der alten TXT-Kennung.
+ const dav=await run(`(async()=>{
+  const orig=window.fetch,puts=[],d={...MT.d,id:75432,created:1767225600}
+  const key=JSON.stringify(['tester',d.id])
+  try{
+   ls.set('ot-match-etag-'+key,'oldtxt')
+   ls.set('ot-match-pgn-etag-'+key,'')
+   window.fetch=async(path,o)=>{
+    if(o.method==='MKCOL')return {status:405}
+    puts.push({path,headers:o.headers,body:o.body})
+    return {status:puts.length===1?201:412,headers:{get:()=> 'first'}}
+   }
+   const pgn=mtPGN(d,{1:'privat'})
+   await mtFile(d,pgn)
+   const status=await mtFile(d,pgn)
+   return {puts,conflict:status===T('mx.conflict')}
+  }finally{window.fetch=orig;ls.set('ot-match-etag-'+key,'');ls.set('ot-match-pgn-etag-'+key,'')}
+ })()`)
+ assert.equal(dav.puts[0].path,'/nc/remote.php/dav/files/tester/Schachtrainer/Partien/2026/01/Match-75432.pgn')
+ assert.equal(dav.puts[0].headers['If-None-Match'],'*')
+ assert.equal(dav.puts[0].headers['Content-Type'],'application/x-chess-pgn;charset=utf-8')
+ assert.ok(dav.puts[0].body.includes('1. e4 {privat}'))
+ assert.equal(dav.puts[1].headers['If-Match'],'first')
+ assert.ok(dav.conflict)
  assert.ok(run("mtPGN(MT.d,{1:'privat'})").includes('1. e4 {privat}'))
  assert.ok(run("mtPGN(MT.d,{},mtReplay().positions[1],'Frage')").includes('[SetUp "1"]'))
  assert.ok(run("mtMessage('[♟ 5/1 · 1. e4] Hallo')").includes('data-jump="1"'))
