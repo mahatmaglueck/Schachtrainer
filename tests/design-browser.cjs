@@ -523,7 +523,7 @@ async function capture(browser,width,height,theme){
     if(await summary.count()){
      await summary.click()
      await page.locator('#trainingStart').waitFor()
-     await page.waitForFunction(()=>!$('bellPractice').classList.contains('pri'))
+     await page.waitForFunction(()=>!$('bellPractice').classList.contains('pri')&&$('trainingStart').classList.contains('pri'))
      await summary.click()
      await page.locator('#bellPractice.pri').waitFor()
     }
@@ -546,6 +546,9 @@ async function capture(browser,width,height,theme){
  }
  if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
  if(!process.env.ONLY)try{
+  // Der letzte Test zeigt den Freigabedialog. Wie beim normalen Wechsel zuerst schließen.
+  const close=page.locator('#rnDialog [data-x]').first()
+  if(await close.isVisible())await close.click()
   await page.evaluate(()=>{
    ls.set('ot-hjlock','0');ls.set('ot-spsave','');HJ.s.elo=800;SP.c='vera'
    setView('spiel');renderChars();renderChars()

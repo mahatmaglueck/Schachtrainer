@@ -387,6 +387,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 #trainingNext .tdtx{gap:var(--sp-1)}
 #trainingNext .tdmin{white-space:normal}
 .trSteps .tdlist:empty{display:none}
+.trAlternative:not([open])>.trainingTasks{display:none}
 .trAlternative>summary{padding:var(--sp-3) 0;min-height:var(--tap);cursor:pointer;font-weight:var(--fw-b)}
 #today #bellPractice.pri,#today #bellPractice.pri :is(b,small,.ic){background:var(--action);color:var(--action-ink)}
 .trPortrait{flex:0 0 var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--art-amber71b);background-size:cover;background-position:center}

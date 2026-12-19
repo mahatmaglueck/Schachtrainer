@@ -7906,7 +7906,11 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  stgApply()
  if($('bellPractice')){
   const alternative=el.querySelector('.trAlternative')
-  const entry=$('bellPractice'),sync=()=>entry.classList.toggle('pri',!alternative?.open)
+  const entry=$('bellPractice'),start=$('trainingStart')
+  const sync=()=>{
+   entry.classList.toggle('pri',!alternative?.open)
+   start?.classList.toggle('pri',!!alternative?.open)
+  }
   if(alternative)alternative.ontoggle=sync
   sync()
   $('bellPractice').onclick=()=>{
