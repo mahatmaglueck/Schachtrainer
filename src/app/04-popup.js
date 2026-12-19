@@ -19,15 +19,18 @@ function pop(){
   if(!h.length){tx=ob(SP.say?esc(SP.say):'')}
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}
   $('onum').textContent=num;$('olabel').textContent=lb;if(ckh)$('oside').innerHTML=ckh;else $('oside').textContent=sd;$('otext').innerHTML=tx;return}
+ let background=''
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
- else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=olLead()+`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')}
+ else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=olLead();background=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')}
  else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
  const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
  if(testing){lb=trRaw(side==='w'?'Weiß':'Schwarz');num=sd='';tx=olDetail(lesson)}
  if(!testing&&line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
  const nmb=!testing&&line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
- if(coOnL()&&tx)tx=coBubHTML(tx,'',nmb);else if(tx)tx+=nmb;
+ const more=background&&!testing&&!NMV.on
+ const extra=more?`<details class="openingMore"><summary>${esc(T('path.background'))}</summary>${background}${nmb}</details>`:nmb
+ if(coOnL()&&tx)tx=coBubHTML(tx,'',extra);else if(tx)tx+=extra;
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
  {const b=$('otext').querySelector('[data-nm]');if(b)b.onclick=e=>{e.stopPropagation();NMV.on=!NMV.on;pop()}}
  // Kopf + Fortschritt + Zeitleiste

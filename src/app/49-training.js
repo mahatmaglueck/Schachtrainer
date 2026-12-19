@@ -137,7 +137,7 @@ function trainingOptions(){
 function trainingLaunch(item){
  HJ.train=null
  hjBackHide()
- trainingPending=['opening','tac','end','study'].includes(item.action)?tdMentor():null
+ trainingPending=['opening','tac','end','study'].includes(item.action)?tdMethod():null
  try{item.go()}finally{trainingPending=null}
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
  if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
@@ -151,7 +151,7 @@ function trainingBar(v){
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
   const step=hjStep(HJ.train)
-  if(step?.m)trainingCoach=hjMentor(step.m)
+  if(step?.m)trainingCoach=tdMethod()
  }
  const bar=$('trainingBar')
  bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
@@ -171,6 +171,10 @@ function trainingResult(){
  label.classList.add('trSuccess')
  if(fxLevel()==='voll')label.classList.add('trCelebrate')
  label.innerHTML=icon('check')+'<span>'+esc(T('train.progress',{n:tasks.filter(t=>t.done).length,m:tasks.length}))+'</span>'
+ if(current.action==='tac'&&current.solved){
+  const detail=document.createElement('span')
+  detail.textContent=tdPracticeText(current);label.append(detail)
+ }
  if(!next)return
  const button=document.createElement('button')
  button.className='btn'
@@ -201,6 +205,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
  const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
+ const reason=first&&(first.practice?first.f:tdReason(first))
  const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
@@ -208,6 +213,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  ${first?`<p class="trFirst" id="trainingFirst"><span>${esc(T('train.first'))}</span> <b>${esc(first.t)}</b>${tdTaskMin(first)?` · <span class="trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</p>`:''}</div>
  <div class="trSteps">
  ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
+ ${reason&&!say.includes(reason)?`<details class="openingMore"><summary>${esc(T('path.reason'))}</summary>${esc(reason)}</details>`:''}
  ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
  </div></div></section>`:''
  const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
@@ -225,7 +231,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
   const item=bellPractice
   if(!item||view!=='training')return
   bellPractice=null
-  trainingLaunch({go:()=>studyStart('review',null,item.position)})
+  trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
  }
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}

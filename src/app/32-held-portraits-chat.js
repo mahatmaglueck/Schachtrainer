@@ -9,7 +9,10 @@ function hjLockTx(id){try{const s=hjStep(HJ_GATE[id]),c=HCH.find(x=>x.id==s.ch),
 {const i=new Image();i.onload=()=>HJ_PORT.forEach(id=>document.documentElement.classList.add('av-'+id));i.src=HJ_IMG+'p-held.jpg'}
 function hjAvEl(el,id){const p=id=='schatten'?'held':id;if(el&&HJ_PORT.includes(p)){el.dataset.av=p;el.style.backgroundImage=`url(${HJ_IMG}p-${p}.jpg)`;el.style.filter=id=='schatten'?'grayscale(1) brightness(.4) contrast(1.2)':''}else if(el){delete el.dataset.av;el.style.backgroundImage='';el.style.filter=''}}
 /* Mentor der aktuellen Szene berät auch im Training und im Duell */
-function hjUseMentor(s){try{if(!s||!s.m||hjLocked(s.m))return;CO.id=s.m;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');coMenu();coUi()}catch(e){stErr(e)}}
+function hjUseMentor(s){
+ // Die Kapitelstimme bleibt Teil der Geschichte. Keine Änderung der Trainerwahl.
+ if(s?.m){coMenu();coUi()}
+}
 function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id))}"`;if(!HJ_PORT.includes(p))return cp;return cp+` data-av="${p}" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${p}.jpg)"`}
 {const st=document.createElement('style');st.textContent=HJ_PORT.map(id=>`html:not(.av-${id}) [data-av="${id}"]{background-image:none!important;color:inherit!important;font-size:revert!important}`).join('');document.head.appendChild(st)}
 {const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){stErr(e)}}}}

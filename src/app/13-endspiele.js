@@ -50,6 +50,7 @@ function olStage(o){return o.review?olT('Wiederholen','Review'):o.stage==='see'?
 function olTitle(o){return olStage(o)+': '+trRaw(o.name)}
 function olDetail(o){return trRaw(o.side==='b'?'Schwarz':'Weiß')+' · '+olT('Die ersten {n} eigenen Züge','Your first {n} moves').replace('{n}',o.count)+' · '+(o.stage==='see'?olT('Zug für Zug mit Erklärung','Step by step with explanations'):o.stage==='guide'?olT('Hinweise erlaubt','Hints welcome'):olT('ohne Fehler und ohne Hinweise','without mistakes or hints'))}
 function olStart(spec,story){
+ $('repChoice').open=false
  guard(()=>{
   const r=REP[spec.rep];if(!r)return;
   if(!story){HJ.train=null;hjBackHide()}
@@ -139,7 +140,7 @@ function renderRepList(){
  const curRep=view=='auto'?REP.findIndex(r=>r.line===line):-1;
  $('replist').innerHTML=REP.map((r,i)=>{const e=m[r.line.name];return`<button class="chr eg${i==curRep?' on':''}" data-r="${i}"><span class="ce">${mark(e,r.side=='w'?'♔':'♚')}</span><span><b>${esc(trRaw(r.line.name))}</b><small>${esc(T(r.side=='w'?'tv.l.white':'tv.l.black'))} · ${srsDue(e)?`<span class="srsd">${esc(srsLbl(e))}</span>`:esc(srsLbl(e))}${e?' · '+esc(olProgress(e,r)):''}</small></span></button>`}).join('')+
   `<button class="chr eg${view=='man'?' on':''}" data-r="custom"><span class="ce">${view=='man'?mark(m[line.name],icon('edit')):icon('edit')}</span><span><b>${view=='man'?esc(line.name):'Individuell'}</b><small>${view=='man'?'aus dem Katalog · tippen zum Ändern':`Eine der ${DATA.reduce((a,d)=>a+d.lines.length,0)} Varianten aus dem Katalog wählen`}</small></span></button>`;
- $('replist').querySelectorAll('.chr').forEach(b=>b.onclick=()=>{const v=b.dataset.r;if(v=='custom'&&view=='man'){pickOpen(true);$('manbox').scrollIntoView({behavior:'smooth',block:'start'});return}$('rep').value=v;$('rep').onchange();if(v=='custom')setTimeout(()=>$('manbox').scrollIntoView({behavior:'smooth',block:'start'}),100);else window.scrollTo({top:0,behavior:'smooth'})});
+ $('replist').querySelectorAll('.chr').forEach(b=>b.onclick=()=>{$('repChoice').open=false;const v=b.dataset.r;if(v=='custom'&&view=='man'){pickOpen(true);$('manbox').scrollIntoView({behavior:'smooth',block:'start'});return}$('rep').value=v;$('rep').onchange();if(v=='custom')setTimeout(()=>$('manbox').scrollIntoView({behavior:'smooth',block:'start'}),100);else window.scrollTo({top:0,behavior:'smooth'})});
  const learned=REP.filter(r=>m[r.line.name]&&m[r.line.name].n>0).length;
  const next=olSpec(),bt=$('olNext');bt.classList.toggle('hide',!next);
  if(next){bt.textContent=olStage(next)+' · '+trRaw(next.name);bt.onclick=()=>olStart(next)}

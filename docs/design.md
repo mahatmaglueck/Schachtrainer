@@ -206,7 +206,9 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Trainerrollen
 
-- Der persönliche Trainer (`coach()`) begleitet Brett, Profil und Partien. Der Tagesplan in Heute und Trainieren folgt dem Mentor des aktiven Reisekapitels (`tdMentor()`). Weicht er vom persönlichen Trainer ab, nennt die Oberfläche seine Rolle über `tdRole()` („Mentor in Kapitel 3“), und das Profil zeigt beim persönlichen Trainer, wer heute den Tagesplan begleitet. Kein Trainerwechsel ohne sichtbare Rolle.
+- Die gewählte Lehrperson bestimmt die Aufgabenmenge und den Denkanstoß im Tagesplan. Ohne gespeicherte Wahl übernimmt der Kapitelmentor. Heute und Profil benennen bei unterschiedlichen Personen beide Rollen. Ein Kapitelwechsel lässt die persönliche Wahl und die Einstellung für Hilfen unangetastet.
+- Am Brett steht die aktuelle Handlung vor den Eröffnungsplänen. Repertoire und Hintergrund lassen sich getrennt öffnen. Die Zahl der Aufgaben bleibt sichtbar. Die fünf Denkfragen erscheinen mit dem aktiven Schritt erst auf Wunsch.
+- Beim Rückblick gilt der gespeicherte Ausgang der Station. Übersprungene Schritte erhalten keine Siegesgeschichte. Ein früherer Sieg über einen Rivalen sagt nichts über das Ergebnis der letzten Begegnung aus.
 
 - Im Taktiktraining stellt der aktive Trainer eine kurze Leitfrage. Missionshinweise und „Deine Fehler“ behalten ihren eigenen Einstieg. Gustav nennt die Ziellinie, Erna markiert gleich die Figur, Theo unterscheidet Schach, Schlagzug und ruhigen Zug. Fridolin siezt und nennt die Zahl der legalen Züge mit der gesuchten Figur. Irina nennt die Zahl der legalen Antworten. Alle Hinweise beziehen sich auf die hinterlegte Variante.
 - Nach dem Denkanstoß führt „Figur zeigen“ zur Markierung, erst „Lösung“ spielt die Variante vor. Ohne Trainer direkt markieren. Jede neue eigene Stellung beginnt ohne Hinweis. Bereits genutzte Hilfe zählt für die ganze Aufgabe. Keine Hilfe während einer ausstehenden Antwort. Die Sprechblase am Hauptbrett muss den ganzen Hinweis zeigen.

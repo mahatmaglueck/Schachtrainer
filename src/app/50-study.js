@@ -79,13 +79,13 @@ for(const goal of ['take','hold','mate'])for(const [w,b] of [['','B'],['C','D'],
 }
 for(const [a,b] of [['tradeW','tradeB'],['tabooW','tabooB'],['mateXW','mateXB']]){STUDY_MIRROR[a]=b;STUDY_MIRROR[b]=a}
 let STUDY
-function studyStart(kind,entry,review){
+function studyStart(kind,entry,review,fromReminder=false){
  HJ.train=null;hjBackHide()
  const v=!entry&&STUDY_EXAM[kind]?studyVariant(kind):null
  const base=review?[review]:entry?[kind]:kind==='open'?openRound():kind==='due'||kind==='free'?studyRoundIds():[...(v?v[1]:STUDY_SET[kind])]
  if(kind==='later'||(kind==='intro'&&HJ.s.study?.intro<hjToday()))for(let i=0;i<base.length;i++)base[i]=studyFresh(base[i])
  if(['intro','later','due','free'].includes(kind))(HJ.s.study||={}).side=STUDY_BANK[base[0]][0].slice(-1)
- STUDY={kind,entry,variant:v?v[0]:null,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
+ STUDY={kind,entry,fromReminder,variant:v?v[0]:null,base,ids:base,extra:[],res:[],phase:'base',i:0,retry:false}
  setView('study');window.scrollTo(0,0)
 }
 function studyLoad(){
@@ -224,6 +224,10 @@ function studyCard(){
  if(s.shown)ot.textContent=plan.sol
  else if(s.done){
   ot.textContent=studySuccess(s)
+  if(s.returned&&!s.newTransfer){
+   const note=document.createElement('p');note.className='hint'
+   note.textContent=T('path.return');ot.append(note)
+  }
   if(s.newTransfer){
    const proof=document.createElement('p');proof.className='hint'
    proof.textContent=T('skill.'+s.goal)+' · '+T('mentor.transfer')
@@ -395,7 +399,16 @@ function studyRound(log,today){
   const a=hjActive()
   if(a?.k==='hoe1'){log.examples=today;hjDone(a,20)}
  }else if(s.kind!=='review')log[s.kind]||=today
- if(!active||s.kind==='review')return
+ if(!active)return
+ if(s.kind==='review'){
+  // Ein selbst bearbeiteter Wiedereinstieg beendet die Pause, ohne eine
+  // ganze Lernrunde oder eine Prüfung gutzuschreiben.
+  if(s.fromReminder&&log.reminderDay!==today){
+   log.reminderDay=today
+   trainingRecord();hjTick();s.returned=true
+  }
+  return
+ }
  const unit=log.unit||={}
  if(unit[s.kind]===today)return
  unit[s.kind]=today

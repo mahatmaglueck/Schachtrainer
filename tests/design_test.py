@@ -37,6 +37,9 @@ def issues(name, text, tokens):
     def blank(m):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name=='src/app/32-held-portraits-chat.js':
+        for m in re.finditer(r'''ls\.set\(\s*['"]ot-coach(?:-on)?['"]''',text):
+            yield 'Kapitel überschreibt Trainerwahl',m.start()
     if name=='src/app/56-meldungen.js':
         for m in re.finditer(r'\b(?:newBotGame|rvChallenge|trainingLaunch|studyStart|hjDuel|spStart)\s*\(',text):
             yield 'Meldung startet ungefragt eine Aufgabe',m.start()
