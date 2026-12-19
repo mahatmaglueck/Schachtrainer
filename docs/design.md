@@ -2,6 +2,8 @@
 
 Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln. Vor der Umsetzung festlegen, welche Aufgabe die Seite erfüllt und welche Aktion als Nächstes sinnvoll ist.
 
+In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeile. Nur zusätzlicher Inhalt wie der Episodenfortschritt bekommt eine weitere Zeile. Die acht Spielfelder je Reihe liegen mittig in der Brettspalte. Die Randzahlen zählen beim Zentrieren nicht mit. Zugpunkte bleiben auch bei Berührung und Hinweisen sichtbar.
+
 ## 1. Aufgaben und Reihenfolge
 
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |

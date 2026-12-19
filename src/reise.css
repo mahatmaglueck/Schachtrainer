@@ -423,6 +423,23 @@ details[open]>summary.trDone::after{transform:rotate(180deg)}
  #trainingLabel.trCelebrate svg{animation:trCheck .24s ease-out}
  @keyframes trCheck{from{transform:scale(.7);opacity:.5}to{transform:scale(1);opacity:1}}
 }
+/* Taktik: freie Mitte zwischen Zurück und Fokus, eigene Zeile nur für Fortschritt. */
+#trainingBar:has(#tacHeading){--back-size:max(44px,var(--tap));padding:0;gap:var(--sp-2);margin-bottom:var(--sp-2)}
+#trainingBar:has(#tacHeading) #trainingBack{width:var(--back-size);height:var(--back-size);padding:0;display:grid;place-items:center}
+#trainingBar:has(#tacHeading) #trainingBack svg{transform:rotate(90deg)}
+#tacHeading{display:flex;flex:1;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2);margin-right:calc(var(--back-size) + var(--sp-2));min-width:0;overflow-wrap:anywhere}
+#tacHeading #otitle{flex:none;max-width:100%}
+#tacHeading #oprogtx{font-size:var(--fs-s);color:var(--mute)}
+#tacHeading + #trainingLabel{flex-basis:100%;order:0}
+#tacHeading + #trainingLabel:empty,body:has(#tacHeading) .bwrap>:is(.otop,.zeval){display:none}
+body.brett2 #trainingBar:has(#tacHeading){max-width:var(--bk,560px);margin-left:0}
+/* Die linke Achse aus der Mitte herausrechnen. Chessground rastert in acht Feldern. */
+body.tacticView .bwrap>.bbox{left:calc(var(--axis) / -2)}
+@supports (width:round(down,100%,8px)){
+ body.tacticView .bwrap>.bbox{--squares:round(down,calc(100% - var(--axis)),8px)}
+ body.tacticView #board.cgb{width:calc(var(--squares) + var(--axis));margin-inline:auto}
+ body.tacticView #board.cgb + .ov{left:calc((100% - var(--squares) + var(--axis)) / 2);width:var(--squares)}
+}
 .zfocus #trainingBar{display:none}
 @media(max-width:980px){
  .trGrid{grid-template-columns:repeat(2,minmax(0,1fr))}

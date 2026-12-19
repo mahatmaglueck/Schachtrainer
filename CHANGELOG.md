@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.82.0 – 2026-12-19
+- In Nextcloud stehen Taktiktitel und Stufe gemeinsam über dem zentrierten Brett. Zugpunkte bleiben beim Berühren sichtbar. Eröffnungsübungen berücksichtigen die Rochaderechte der Zugfolge.
 - Unter „Reise → Sonderaufgaben“ findest du die Episode, die persönliche Wochenquest, das Saisonkapitel und das Tagesrätsel. Die Episode erzählt den Anfang, eine erste Spur und die Auflösung.
 - „Deine Fehler“ fragt nach dem besten Zug und vergleicht danach beide Züge am Brett. Neue Analysen prüfen vor der Zuordnung einer ungedeckten Figur, ob ein direkter Rückschlag möglich ist.
 - Das Zahnrad oben entfällt. Unter „Persönliche Einstellungen → Schachtrainer“ in Nextcloud findest du auch die Kartenanimation und die Benachrichtigungen. In Botpartien stehen die Aktionen in einer Symbolzeile. Die Fahne fragt vor dem Aufgeben nach.

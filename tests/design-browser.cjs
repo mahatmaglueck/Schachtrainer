@@ -673,11 +673,39 @@ async function breiten(browser){
   const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
   await page.locator('#prepa').focus()
   const s0=await st()
-  for(const [w,h] of [[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
+  for(const [w,h] of [[320,660],[390,844],[410,890],[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
    await page.setViewportSize({width:w,height:h});await page.waitForTimeout(120)
    const s1=await st()
    for(const k of ['fen','flip','turn','focus'])if(s1[k]!==s0[k])failures.push(['breiten-'+w+'x'+h,k+' geändert: '+s0[k]+' → '+s1[k]])
+   const geometry=await page.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect(),mid=s=>rect(s).left+rect(s).width/2
+    return [mid('#board cg-board')-mid('.bwrap'),mid('#tacHeading')-mid('.bwrap'),rect('#trainingBar').height,rect('#board cg-board').width-rect('#board cg-board').height]
+   })
+   if(geometry.some((n,i)=>Math.abs(n)>(i===2?52:1)))failures.push(['breiten-'+w,'Taktik: Brettmitte, Titelmitte, Kopfhöhe, Quadrat '+geometry])
    const t1=await st();if(t1.k!==s1.k)failures.push(['breiten-'+w+'x'+h,'Brett springt ohne Größenänderung'])
+  }
+  const valid=await page.evaluate(()=>{
+   const uci=['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6','e1e2','f6g8','e2e1','g8f6']
+   const g=new Chess(),l={uci,fen:[g.fen().split(' ')[0]]}
+   for(const u of uci){mvUci(g,u);l.fen.push(g.fen().split(' ')[0])}
+   return l.fen[6]===l.fen[10]&&cgInfo(lineFullFen(l,6)).d.get('e1').includes('g1')&&!cgInfo(lineFullFen(l,10)).d.get('e1').includes('g1')
+  })
+  if(!valid)failures.push(['breiten','Rochaderecht der Eröffnungsfolge'])
+  for(const [color,rights] of [['w','KQkq'],['w','-'],['b','KQkq'],['b','-']]){
+   const rank=color==='w'?1:8
+   await page.evaluate(({color,rights,rank})=>{
+    cgRender($('board'),{fen:'r3k2r/8/8/8/8/8/8/R3K2R '+color+' '+rights+' - 0 1',flip:color==='b',sel:'e'+rank,marks:{['g'+rank]:'hint'},onTap:()=>{}})
+   },{color,rights,rank})
+   await page.waitForTimeout(100)
+   const files=await page.locator('#board cg-board').evaluate((b,color)=>{
+    const box=b.getBoundingClientRect()
+    return [...b.querySelectorAll('square.move-dest')].flatMap(el=>{
+     const r=el.getBoundingClientRect(),s=getComputedStyle(el,'::after')
+     if(r.top<box.top+box.height*.85||s.content==='none'||s.backgroundColor==='rgba(0, 0, 0, 0)')return []
+     return (color==='w'?'abcdefgh':'hgfedcba')[Math.floor(8*(r.left+r.width/2-box.left)/box.width)]
+    })
+   },color)
+   if(['c','g'].some(f=>files.includes(f)!==(rights!=='-')))failures.push(['Rochade',color,rights,files])
   }
  }catch(e){failures.push(['breiten',e.message])}
  await page.close()

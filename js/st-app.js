@@ -605,7 +605,7 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  const can=!!o.onTap&&o.move!==false;
  el.__cgCfg={fen:place,orientation:o.flip?'black':'white',turnColor:turn,check:I.check,lastMove:last,selected:o.sel||undefined,highlight:{custom:hl},movable:{color:can?turn:undefined,dests:can?(o.dests||I.d):new Map()}};
  el.__cgTap=o.onTap||null;el.__cgB=parse(place);el.__cgFlip=!!o.flip;el.__cgFen=place;el.__cgLast=null;if(el.__kbOn)try{cgKbdDraw(el)}catch(e){stErr(e)}
- const key=[place,o.flip?1:0,last?last.join(''):'',o.sel||'',[...hl].join(),turn,can?1:0,o.dests?[...o.dests].map(([k,v])=>k+v.join('')).join():''].join('|');
+ const key=[full,o.flip?1:0,last?last.join(''):'',o.sel||'',[...hl].join(),turn,can?1:0,o.dests?[...o.dests].map(([k,v])=>k+v.join('')).join():''].join('|');
  if(cg.state.draggable.current)el.__cgPend=1;else if(key!==el.__cgKey||el.__cgPend||cg.getFen()!==place){el.__cgPend=0;cg.set(el.__cgCfg)}el.__cgKey=key;
  let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
  if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}
@@ -615,7 +615,25 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
 function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=el.querySelector(':scope>.cgfx');if(!fx){fx=document.createElement('div');fx.className='cgfx';el.appendChild(fx)}
  const f=sq.charCodeAt(0)-97,r=+sq[1]-1,fl=!!el.__cgFlip,x=fl?7-f:f,y=fl?r:7-r,d=document.createElement('span');d.className='cgok';d.style.left=x*12.5+'%';d.style.top=y*12.5+'%';d.innerHTML='<i>'+icon('check')+'</i>';
  fx.appendChild(d);setTimeout(()=>d.remove(),1000)}catch(e){stErr(e)}}
-function curFullFen(){try{if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){stErr(e)}return cgFull(curFen(),ply%2?'b':'w')}
+// Eröffnungsdaten speichern nur die Figuren. Rochaderechte aus der Zugfolge ermitteln.
+const linePositions=new WeakMap()
+function lineFullFen(l,k){
+ const place=l.fen[k]
+ if(place.includes(' '))return place
+ let positions=linePositions.get(l)
+ if(!positions){
+  const g=new Chess()
+  if(l.fen[0].includes(' '))g.load(l.fen[0])
+  positions=[g.fen()]
+  for(const u of l.uci){
+   if(!mvUci(g,u))break
+   positions.push(g.fen())
+  }
+  linePositions.set(l,positions)
+ }
+ return positions[k]?.split(' ')[0]===place?positions[k]:cgFull(place,k%2?'b':'w')
+}
+function curFullFen(){try{if(mode==='learn'||mode==='drill')return lineFullFen(line,vwOk()?VW.k:ply);if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen();if(mode=='game')return gCur();if(mode=='play'&&game)return game.fen()}catch(e){stErr(e)}return cgFull(curFen(),ply%2?'b':'w')}
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 /* Reise: „einmal mit Erklärung durchspielen“ zählt, sobald das Ende der Variante erreicht ist */
 let hjLearnKey=null;function hjLearnEnd(){try{if(olActive()){olLearnEnd();return}if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line',{help:true})}catch(e){stErr(e)}}
@@ -7981,7 +7999,7 @@ function trainingLaunch(item){
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
  if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
   trainingCurrent=item.id
-  $('trainingLabel').textContent=item.t
+  if(item.action!=='tac')$('trainingLabel').textContent=item.t
  }
 }
 let trainingCurrent=null,trainingPending=null
@@ -7994,6 +8012,11 @@ function trainingBar(v){
  }
  const bar=$('trainingBar')
  bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
+ if($('tacHeading')){
+  document.querySelector('.bwrap .otop').prepend($('otitle'))
+  document.querySelector('.bwrap .zeval').append($('oprogtx'))
+ }
+ document.body.classList.toggle('tacticView',v==='taktik')
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
@@ -8002,13 +8025,21 @@ function trainingBar(v){
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
  }else $('trainingBack').onclick=()=>goTab('train')
+ if(v==='taktik'&&window.__NC){
+  const back=$('trainingBack'),heading=document.createElement('div')
+  back.title=back.textContent
+  back.innerHTML=icon('chevron')+'<span class="vh">'+esc(back.title)+'</span>'
+  heading.id='tacHeading'
+  heading.append($('otitle'),$('oprogtx'))
+  back.after(heading)
+ }
 }
 function trainingResult(){
  if(!trainingCurrent)return
  const {tasks}=tdPlan(),current=tasks.find(t=>t.id===trainingCurrent)
  if(!current)return
  const label=$('trainingLabel')
- if(!current.done){label.textContent=current.t+(current.s?' · '+current.s:'');return}
+ if(!current.done){label.textContent=current.action==='tac'?(current.s||''):current.t+(current.s?' · '+current.s:'');return}
  trainingCurrent=null
  const next=tasks.find(t=>!t.done)
  label.classList.add('trSuccess')

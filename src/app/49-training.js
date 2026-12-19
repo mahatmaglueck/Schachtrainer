@@ -142,7 +142,7 @@ function trainingLaunch(item){
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
  if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
   trainingCurrent=item.id
-  $('trainingLabel').textContent=item.t
+  if(item.action!=='tac')$('trainingLabel').textContent=item.t
  }
 }
 let trainingCurrent=null,trainingPending=null
@@ -155,6 +155,11 @@ function trainingBar(v){
  }
  const bar=$('trainingBar')
  bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
+ if($('tacHeading')){
+  document.querySelector('.bwrap .otop').prepend($('otitle'))
+  document.querySelector('.bwrap .zeval').append($('oprogtx'))
+ }
+ document.body.classList.toggle('tacticView',v==='taktik')
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
@@ -163,13 +168,21 @@ function trainingBar(v){
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
  }else $('trainingBack').onclick=()=>goTab('train')
+ if(v==='taktik'&&window.__NC){
+  const back=$('trainingBack'),heading=document.createElement('div')
+  back.title=back.textContent
+  back.innerHTML=icon('chevron')+'<span class="vh">'+esc(back.title)+'</span>'
+  heading.id='tacHeading'
+  heading.append($('otitle'),$('oprogtx'))
+  back.after(heading)
+ }
 }
 function trainingResult(){
  if(!trainingCurrent)return
  const {tasks}=tdPlan(),current=tasks.find(t=>t.id===trainingCurrent)
  if(!current)return
  const label=$('trainingLabel')
- if(!current.done){label.textContent=current.t+(current.s?' · '+current.s:'');return}
+ if(!current.done){label.textContent=current.action==='tac'?(current.s||''):current.t+(current.s?' · '+current.s:'');return}
  trainingCurrent=null
  const next=tasks.find(t=>!t.done)
  label.classList.add('trSuccess')
