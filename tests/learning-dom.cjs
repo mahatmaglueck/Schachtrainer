@@ -2972,8 +2972,15 @@ function checkAtlas(w,lang){
   const file=fs.readFileSync(path.join(root,'js/lang-'+lang+'.js'),'utf8'),d=JSON.parse(file.slice(file.indexOf('=')+1,file.lastIndexOf(';')));
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
   lw.document.querySelector('#tdgo').click()
-  assert.ok(lw.document.querySelector('.tdrow b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title: '+lw.document.querySelector('.tdrow b').textContent+' | '+d.ui['Kennenlernen']);
-  assert.ok(lw.document.querySelector('.tdrow small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
+  // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
+  const planRows=[...lw.document.querySelectorAll('.trainingTasks .tdrow')]
+  const expected=lw.eval('tdPlan().tasks')
+  assert.deepEqual(planRows.map(b=>Number(b.dataset.i)).sort(),Array.from(expected,(_,i)=>i))
+  assert.equal(planRows[0].querySelector('b').textContent,expected.find(t=>!t.done).t)
+  const opening=lw.document.querySelector('.trainingTasks .tdrow[data-i="0"]')
+  assert.equal(expected[0].action,'opening')
+  assert.ok(opening.querySelector('b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title: '+opening.querySelector('b').textContent+' | '+d.ui['Kennenlernen']);
+  assert.ok(opening.querySelector('small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
   assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang)
   lw.eval("setView('training')")
   const reason=lw.eval('('+require('./tactic-fixture.cjs').toString()+')()')

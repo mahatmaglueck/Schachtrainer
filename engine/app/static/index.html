@@ -12006,7 +12006,7 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span>${say?`<p>${esc(say)}</p>`:''}</div></div>
  </div>
  <div class="trSteps">
- <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" aria-current="step">
+ <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
  <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
  <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
  <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
