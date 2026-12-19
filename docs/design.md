@@ -4,7 +4,7 @@
 
 Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Unter 600 px stehen die freien Übungen, Wiederholungen, Sonderaufgaben, Nebenabenteuer und die Kapitelübersicht in zwei gleich breiten Spalten. Die aktuelle Station und die wichtigste Planaktion dürfen beide Spalten nutzen. Das Brett bleibt quadratisch und so groß wie möglich.
 
-- Touchziele mindestens 44 × 44 px. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. Keine feste Maximalhöhe, kein Abschneiden. Für die deutschen Testdaten maximal 96 px pro freier Übung und unter 200 px pro regulärer Reisekarte prüfen.
+- Touchziele mindestens 44 × 44 px. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. In Kapiteln die Anzahl selbst gelöster und mit Hilfe geübter Inhalte getrennt zeigen. Die vollständigen Nachweise sind über „Beschreibung“ erreichbar. Keine feste Maximalhöhe, kein Abschneiden. Für die deutschen Testdaten maximal 96 px pro freier Übung und unter 200 px pro regulärer Reisekarte prüfen.
 - „Beschreibung“ öffnet die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
 - Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Bei einer deaktivierten Talk-Integration bleibt Platz zwei frei. Beim Abschluss sind passende Folgeaktionen erlaubt.
 

@@ -2091,7 +2091,11 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 .tacAsk input{min-width:0;flex:1}
 .tacReply{overflow-wrap:anywhere}
 .mobileHeading{display:contents}
-.mobileDetails{display:none}
+.mobileDetails,.jrProofCount{display:none}
+#zen:not(.plain) #ztools:has(#zbetter.hide){grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row}
+#ztools:has(#zbetter.hide) #zchatb{grid-column:2}
+#ztools:has(#zbetter.hide) #zshare{grid-column:3}
+#ztools:has(#zbetter.hide) #zgo{grid-column:4}
 @media(max-width:599px){
  #today:has(#trainingFree){gap:var(--sp-2)}
  #today .trHead{gap:var(--sp-1)}
@@ -2101,7 +2105,7 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
  #today .trSteps{gap:var(--sp-1)}
  #today .trSteps .tdrow{padding-block:var(--sp-2);min-height:44px}
  #today .trSteps .trFirst{display:flex;align-items:center}
- #today .trSteps #trainingNext{min-height:0}
+ #today .trSteps #trainingNext{min-height:44px}
  #today .trSteps #trainingNext b{font-size:var(--fs-m);line-height:1.35}
  #today .trSteps:has(#trPlanToggle[aria-expanded="false"]) .openingMore{display:none}
  #today .trSteps .openingMore summary{display:flex;align-items:center;min-height:44px}
@@ -2133,7 +2137,10 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
  #hview .mobileChoices:not(.withDetails) .hjch:not(.cur){flex-direction:column;align-items:flex-start;justify-content:flex-start}
  #hview .mobileChoices:not(.withDetails) .hjch:not(.cur) .hjimg{align-self:flex-start}
  #hview .mobileChoices:not(.withDetails) .hjcht{width:100%;flex:auto}
- #hview .mobileChoices:not(.withDetails) :is(.jrTip,.jrSkills,.nbAim,.nb-mini .nbkind,.nb-mini b+small,[data-special] b+small,.hjch:not(.nb):not(.cur) .hjcht>small:first-child){display:none}
+ #hview .mobileChoices:not(.withDetails) :is(.jrTip,.jrProofText,.nbAim,.nb-mini .nbkind,.nb-mini b+small,[data-special] b+small,.hjch:not(.nb):not(.cur) .hjcht>small:first-child){display:none}
+ #hjJournal:not(.withDetails) .jrProofCount{display:inline}
+ #hjJournal:not(.withDetails) .jrSkills b{font-size:inherit}
+ #hjJournal:not(.withDetails) .hjch:has(.jrSkills) .hjimg{display:none}
  #hview .mobileChoices.withDetails .nbLine{display:block}
  #hview .jrHero .hjav{width:40px;height:40px}
  #hview .jrTabs button{min-height:44px}
@@ -9731,7 +9738,7 @@ function hjChapterSkills(c){
    add(hjStepSolo(s),T('recap.win',{name:CHARS.find(x=>x.id===t.bot).n}))
   }else add(hjStepSolo(s),T(t.m==='line'?'recap.line':'recap.task',{name}))
  }
- const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> ${esc(l.join(' '))}</small>`:''
+ const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> <span class="jrProofCount">${l.length}</span><span class="jrProofText">${esc(l.join(' '))}</span></small>`:''
  const out=line('solo',solo)+line('practised',help)+(legacy?`<small data-skill="legacy">${esc(T('journey.legacy'))}</small>`:'')
  return out?`<span class="jrSkills">${out}</span>`:''
 }

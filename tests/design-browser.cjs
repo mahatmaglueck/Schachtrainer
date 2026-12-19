@@ -457,6 +457,14 @@ async function capture(browser,width,height,theme){
      const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
+   if(tab==='kapitel'&&width<600){
+    const proof=page.locator('#hjJournal [data-hjch=bruecke] .jrSkills')
+    if(await proof.locator('.jrProofCount:visible').count()!==2||await proof.locator('.jrProofText:visible').count())issues.push('Nachweise nicht kompakt')
+    const toggle=page.locator('.mobileDetails[aria-controls="hjJournal"]')
+    await toggle.click()
+    if(await proof.locator('.jrProofText:visible').count()!==2)issues.push('Nachweisdetails fehlen')
+    await toggle.click()
+   }
    if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('[data-hjch=bruecke]');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
      if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt';if(document.querySelectorAll('.nbList').length!==1)return'Nebenabenteuer doppelt'
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}

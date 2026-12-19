@@ -110,7 +110,7 @@ function hjChapterSkills(c){
    add(hjStepSolo(s),T('recap.win',{name:CHARS.find(x=>x.id===t.bot).n}))
   }else add(hjStepSolo(s),T(t.m==='line'?'recap.line':'recap.task',{name}))
  }
- const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> ${esc(l.join(' '))}</small>`:''
+ const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> <span class="jrProofCount">${l.length}</span><span class="jrProofText">${esc(l.join(' '))}</span></small>`:''
  const out=line('solo',solo)+line('practised',help)+(legacy?`<small data-skill="legacy">${esc(T('journey.legacy'))}</small>`:'')
  return out?`<span class="jrSkills">${out}</span>`:''
 }
