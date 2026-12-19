@@ -75,7 +75,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='pruefungshilfe')await page.evaluate(()=>{HJ.s.exVar={};studyStart('irina');studyTip()})
    else if(tab==='vergleich')await page.evaluate(()=>{ls.set('ot-hjlock','1');HSTEPS.forEach(s=>HJ.s.done[s.k]=1);HJ.s.exam={__init:1,ann:{erna:1,theo:1,fridolin:1,irina:1}};HJ.s.exVar={};document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove());studyStart('irina');tap('g7');tap('g6');studyNext()})
    else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();studyA();studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
-   else if(tab==='training')await page.locator('#tdgo').click()
+   else if(tab==='training')await page.locator('#tdPreview').click()
    else if(tab==='taktikplan')await page.evaluate(require('./tactic-fixture.cjs'))
    else if(tab==='partieplan')await page.evaluate(require('./game-plan-fixture.cjs'))
    else if(tab==='denkanstoss'){
@@ -134,17 +134,34 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>view!=='training'||!bellPractice||!studyValid(bellPractice.position)))throw Error('Wiedereinstieg ohne passende Stellung')
    }
    else if(tab==='meldungen'){
-    await page.evaluate(()=>{goTab('trainer');bellInit();$('bellSettings').open=true})
-    await page.locator('#bellSave').waitFor()
-    await page.locator('.bellGroup').nth(1).locator('summary').first().click()
-    await page.locator('#bellPanel input[value=rival]').check()
-    await page.locator('.bellGroup').nth(1).locator('.bellExample summary').first().click()
-    await page.locator('.bellGroup').nth(1).getByText(/Ben möchte/).waitFor()
-    await page.locator('#bellSettings').evaluate(el=>el.scrollIntoView({block:'center'}))
+    await page.evaluate(()=>goTab('trainer'))
+    const fixture=require('./personal-fixture.cjs')
+    const prefs=await browser.newPage({viewport:{width,height},colorScheme:theme,locale:'de-DE',timezoneId:'Europe/Berlin'})
+    try{
+     prefs.setDefaultTimeout(5000)
+     await prefs.route('**/personal',route=>route.fulfill({contentType:'text/html',body:fixture.html}))
+     await prefs.goto('http://127.0.0.1:'+server.address().port+'/personal')
+     await prefs.addStyleTag({content:'html{color-scheme:light dark;font:16px sans-serif}'+fixture.css})
+     await prefs.evaluate(()=>{
+      window.OC={generateUrl:p=>p,requestToken:'test'}
+      window.fetch=async()=>({ok:true,json:async()=>({settings:null})})
+     })
+     for(const content of fixture.scripts)await prefs.addScriptTag({content})
+     await prefs.locator('#bellSettings > summary').click()
+     await prefs.locator('#bellSave').waitFor()
+     await prefs.locator('.bellGroup').nth(1).locator('summary').first().click()
+     await prefs.locator('#bellPanel input[value=rival]').check()
+     await prefs.locator('.bellGroup').nth(1).locator('.bellExample summary').first().click()
+     await prefs.locator('.bellGroup').nth(1).getByText(/Ben möchte/).waitFor()
+     if(await prefs.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('#bellSettings summary,#bellPanel label,#bellPanel select,#bellSave')].some(e=>e.getClientRects().length&&Math.min(e.offsetHeight,e.offsetWidth)<40)))throw Error('Meldungen zu breit oder Bedienelement zu klein')
+     await prefs.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
+     gallery.push(file)
+    }finally{await prefs.close()}
+    continue
    }
    else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
-   else if(tab==='restplan')await page.locator('#tdgo').click()
+   else if(tab==='restplan')await page.locator('#tdPreview').click()
    else if(tab==='beobachtung')await page.evaluate(async()=>{goTab('trainer');if(typeof PV!=='undefined'&&PV.on)pvBack();for(let i=0;i<60&&!TV.data;i++)await new Promise(r=>setTimeout(r,50));const g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',acc:70,mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})
      const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
      const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
@@ -170,6 +187,21 @@ async function capture(browser,width,height,theme){
     await page.locator('#spsetup [data-sp=go]').click()
    }
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
+   if(tab==='beobachtung'){
+    await page.locator('.tvChoices [data-panel="need"]').click()
+    if(await page.locator('.tvLearning [data-part=next]').isVisible())throw Error('Aufgabe verdeckt den Übungsbedarf')
+   }
+   if(tab==='entwicklung'){
+    const history=page.locator('#tvHistory')
+    if(await history.evaluate(el=>el.open))throw Error('Verlauf ist vor der Auswahl offen')
+    for(const key of ['skills','gains','need','next']){
+     const choice=page.locator('.tvChoices [data-panel="'+key+'"]')
+     await choice.click()
+     const panel=page.locator('.tvLearning .tvPart:visible')
+     if(await panel.count()!==1||await panel.getAttribute('data-part')!==key||await choice.getAttribute('aria-pressed')!=='true'||await page.locator('.tvChoices [aria-pressed=true]').count()!==1)throw Error('Profilwahl '+key)
+    }
+    await page.locator('#tvPart-charts').click()
+   }
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
    await page.evaluate(async()=>{
@@ -189,12 +221,27 @@ async function capture(browser,width,height,theme){
     if(mode==='tactic'&&TC.state==='try'&&visible(document.querySelector('#prepa'))){
      const bar=document.querySelector('#sw').getBoundingClientRect()
      const row=document.querySelector('#preprow').getBoundingClientRect()
+     const actions=[...document.querySelectorAll('#preprow button')].filter(visible)
+     if(actions.map(b=>b.id).join()!=='prepa,tacChat,prepshare,prepb'||new Set(actions.map(b=>b.offsetTop)).size!==1||actions.some(b=>!b.querySelector('svg')))problems.push('Taktik-Werkzeugleiste')
      if(innerWidth===390&&row.bottom>bar.top)problems.push('Taktikhilfe durch Navigation verdeckt')
      if(document.querySelector('#otext .comore'))problems.push('Kurzer Hinweis mit Klappknopf')
      if(document.querySelector('#tacrate').textContent.includes('{n}'))problems.push('Taktikwertung ohne Zahl')
     }
     const size=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap'))
-    const controls='#bellSettings summary,#bellPanel label,#bellPanel select,#bellSave,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    if(document.querySelector('#zmenub,#bellSettings,#jrPrefs'))problems.push('Doppelte Nextcloud-Einstellungen')
+    const actions=[...document.querySelectorAll('#playrow button')].filter(visible)
+    if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
+    for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
+    if(window.__TAB==='spielpartie'){
+     if(actions.map(b=>b.id).join()!=='botEnd,cohint,botShare,botNotes')problems.push('Werkzeugleiste der Botpartie')
+     if(actions.some(b=>!b.lastElementChild.textContent.trim()))problems.push('Fehlende Beschriftung der Botaktion')
+    }
+    if(window.__TAB==='freundchat'){
+     const tools=[...document.querySelectorAll('#preprow>button')].filter(visible)
+     if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
+     if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
+    }
+    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -272,6 +319,7 @@ async function capture(browser,width,height,theme){
       if(!el||getComputedStyle(el)[prop]!==getComputedStyle(probe).color)problems.push([el?.className,prop,token])
      }
      if(journey.querySelector('#hjAtlas,#hjJournal')){
+      if(journey.querySelectorAll('#jrSpecial [data-special=episode]').length!==1||journey.querySelector('.nbList .nb-season'))problems.push('Sonderaufgaben falsch einsortiert')
       const lists=journey.querySelectorAll('.nbList'),tiles=journey.querySelectorAll('.nbList .hjch')
       if(lists.length!==1)problems.push('Nebenabenteuer fehlen oder sind doppelt')
       const minis=Array.from(journey.querySelectorAll('.nbList [data-mg]'),t=>t.dataset.mg)
@@ -313,6 +361,11 @@ async function capture(browser,width,height,theme){
     }
     const tasks=document.querySelector('#tvtiles .tvmh'),profile=document.querySelector('#tvBreakdown')
     if(tasks&&profile&&visible(tasks)&&visible(profile)&&tasks.getBoundingClientRect().top<profile.getBoundingClientRect().bottom-1)problems.push('Aufgabenüberschrift steht vor der Profilauswertung')
+    const focusActions=selector=>[...document.querySelectorAll(selector)].filter(visible)
+    if(focusActions('#tvDevelopment .pri').length>1)problems.push('Mehrere Hauptaktionen im Profil')
+    if(focusActions('#trainingStart.pri,#bellPractice.pri').length>1)problems.push('Zwei Trainingsstarts')
+    if(focusActions('#scur .spInvitation,#scur .spAim').length>1)problems.push('Mehrere Ansprachen vor dem Spiel')
+    if(focusActions('#hjngpb.pri,#hjAtlas .atlasGo').length>1)problems.push('Zwei Hauptaktionen auf der Karte')
     const start=document.querySelector('#trainingStart')
     if(start&&visible(start)){
      const mentor=document.querySelector('.trMentor'),portrait=mentor?.querySelector('.trPortrait')
@@ -369,12 +422,28 @@ async function capture(browser,width,height,theme){
    if(tab==='entwicklung'){
     const values=await page.locator('#tvDevelopment [data-tvc] .tvValues').allTextContents()
     const rows=await page.locator('#tvDevelopment [data-tvc]').evaluateAll(cards=>new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top))).size)
-    if(rows!==(width===390?3:1))issues.push('Unerwartete Zeilenzahl der Entwicklung: '+rows)
+    if(width<600){
+     if(await page.locator('#tvgrid .tvMetric b').first().innerText()!=='1030')issues.push('Letzte Taktikwertung fehlt')
+     for(const key of ['acc','tac','elo']){
+      await page.locator('[data-series="'+key+'"]').click()
+      const current=page.locator('#tvDevelopment [data-tvc]:visible')
+      if(await current.count()!==1||await current.getAttribute('data-curve')!==key||await page.locator('[data-series][aria-pressed=true]').count()!==1)issues.push('Kurvenwechsel '+key)
+     }
+     await page.locator('#tvYear summary').click()
+     await page.locator('#tvYear .trChosen').waitFor()
+     if(await page.locator('#tvYear [data-day]').count()!==365)issues.push('Mobiler Jahreskalender')
+     await page.locator('#tvYear [data-dd="-1"]').click()
+     if(await page.locator('#tvYear .trChosen[aria-current]').count())issues.push('Kalender bleibt auf heute')
+     await page.locator('#tvYear summary').click()
+     await page.evaluate(()=>scrollTo(0,0))
+    }else if(rows!==1||await page.locator('#tvDevelopment [data-tvc]:visible').count()!==3)issues.push('Entwicklung nicht nebeneinander: '+rows)
     if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
+    await page.locator('#tvPart-charts').click()
+    if(await page.locator('#tvHistory .tvWeek').isVisible())issues.push('Statistik bleibt offen')
     const head=await page.evaluate(()=>{const b=document.querySelector('#tvc-elo b');return b?b.firstChild.textContent.trim():''})
     if(head!=='834')issues.push('Profilwert weicht vom letzten Verlaufswert ab: '+head)
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
-    if(parts!=='skills,need,next,charts')issues.push('Reihenfolge im Profil: '+parts)
+    if(parts!=='skills,gains,need,next,charts')issues.push('Reihenfolge im Profil: '+parts)
    }
    if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .tbox > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
      if(rows.slice(0,2).join()!=='import,create')return'Aktionen oben';if(!['9002','9003','9004'].every(id=>rows.indexOf(id)>=2&&rows.indexOf(id)<5))return'Aufträge direkt unter den Aktionen'
@@ -382,12 +451,20 @@ async function capture(browser,width,height,theme){
      if(document.querySelectorAll('#spsetup .btn.pri').length>1)return'zweite Hauptaktion';return''});if(r)issues.push('Spezial: '+r)}
    if(tab==='spleer'){const r=await page.evaluate(()=>document.querySelector('#spsetup [data-sp=go]')?'Start ohne Gegner':document.querySelector('[data-spbuild=import] small').textContent!==T('sp.engOff')?'Engine-Hinweis fehlt':'');if(r)issues.push('Spezial leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const parts=[...document.querySelectorAll('#tvDevelopment .tvPart')].map(x=>x.dataset.part).join()
-     if(parts!=='next,skills,need,charts')return'Übung zuerst: '+parts
+     if(parts!=='next,skills,gains,need,charts')return'Übung zuerst: '+parts
      const g=document.querySelector('.tvChainGo').getBoundingClientRect().top,c=document.querySelector('#tvDevelopment [data-part=charts]').getBoundingClientRect().top;return g<c?'':'Lernziel nach den Statistiken'});if(r)issues.push('Profil: '+r)}
    if(tab==='profleer'){const r=await page.evaluate(()=>{const n=document.querySelectorAll('#tvDevelopment .btn').length;const r=n!==1?'mehrere Aufforderungen: '+n:''
      const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
-     const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
+     const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
+   if(tab==='kapitel'&&width<600){
+    const proof=page.locator('#hjJournal [data-hjch=bruecke] .jrSkills')
+    if(await proof.locator('.jrProofCount:visible').count()!==2||await proof.locator('.jrProofText:visible').count())issues.push('Nachweise nicht kompakt')
+    const toggle=page.locator('.mobileDetails[aria-controls="hjJournal"]')
+    await toggle.click()
+    if(await proof.locator('.jrProofText:visible').count()!==2)issues.push('Nachweisdetails fehlen')
+    await toggle.click()
+   }
    if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('[data-hjch=bruecke]');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
      if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt';if(document.querySelectorAll('.nbList').length!==1)return'Nebenabenteuer doppelt'
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
@@ -404,22 +481,50 @@ async function capture(browser,width,height,theme){
     })
     if(bad)issues.push('Koordinaten in der Spielfläche')
    }
+   if(['analyse','analyseuebung','analyseloesung'].includes(tab)&&width<600){
+    const clipped=await page.evaluate(()=>[...document.querySelectorAll('#ztools button span')].some(s=>s.clientWidth&&s.scrollWidth>s.clientWidth+1))
+    if(clipped)issues.push('Beschriftung am Brett abgeschnitten')
+   }
    if(tab==='analyseuebung'){
-    const b=page.locator('#zoptions')
-    if(await page.locator('#zshare').isVisible()||await page.locator('#zchatb').isVisible())issues.push('Nebenaktionen nicht gebündelt')
-    if(await b.evaluate(el=>{
-     const node=el.firstChild,r=document.createRange()
-     return [...node.textContent.matchAll(/\S+/g)].some(m=>{r.setStart(node,m.index);r.setEnd(node,m.index+m[0].length);return r.getClientRects().length>1})
-    }))issues.push('Wort im Optionsknopf getrennt')
-    await b.focus();await b.press('Enter');await page.locator('#puzOptions [data-puz=zchatb]').waitFor({state:'visible'})
+    if(await page.evaluate(()=>{
+     const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
+     return tools.map(el=>el.id).join()!=='zshow,zchatb,zshare,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
+      ||document.querySelector('#gpuzzle').getBoundingClientRect().bottom>document.querySelector('#zboard').getBoundingClientRect().top+1
+    }))issues.push('Puzzle-Werkzeuge oder Moduswahl')
+    const b=page.locator('#zshare')
+    await b.focus();await b.press('Enter');await page.locator('#sow #soq').waitFor({state:'visible'})
+    if((await page.locator('#sow').innerText()).includes('h4'))issues.push('Lösung beim Teilen verraten')
     await page.keyboard.press('Escape')
-    if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Optionen')
+    if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Teilen')
    }
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
    // 1.64.0: Sprunglink ohne Scrollen, Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
    if(tab==='training'){const r=await page.evaluate(()=>{scrollTo(0,0);const j=$('trJumpFree');if(!j)return'Sprunglink fehlt';const b=j.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(b.bottom>lim||b.top<0)return'Sprunglink nicht ohne Scrollen sichtbar';if(document.querySelectorAll('#trainingFree .trGroup').length!==3)return'Gruppen fehlen';return''});if(r)issues.push(r)
+    if(width<600){
+     for(const w of [320,390,430]){
+      await page.setViewportSize({width:w,height})
+      const bad=await page.evaluate(()=>{
+       const tiles=[...document.querySelectorAll('#trainingFree .trTile')].filter(e=>e.getClientRects().length)
+       return tiles.length!==8||new Set(tiles.map(e=>e.getBoundingClientRect().left)).size!==2||
+        tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44||e.offsetHeight>96)||document.documentElement.scrollWidth>innerWidth+1||
+        document.querySelector('#today .trainingYear').offsetHeight||document.querySelectorAll('.trWeek>span').length!==7
+      })
+      if(bad)issues.push('Mobiles Trainingsraster '+w)
+     }
+     await page.setViewportSize({width,height})
+     const explain=page.locator('#trExplain')
+     await explain.click()
+     if(await page.locator('.trTile small:visible').count()<8||await page.evaluate(()=>[...document.querySelectorAll('.trTile small')].some(e=>e.scrollWidth>e.clientWidth+1)))issues.push('Beschreibung unvollständig')
+     await explain.click()
+     if(await page.locator('.trTile small:visible').count())issues.push('Beschreibung bleibt offen')
+     const plan=page.locator('#trPlanList')
+     if(await plan.isVisible())issues.push('Plan startet aufgeklappt')
+     await page.locator('#trPlanToggle').click()
+     if(!await plan.isVisible()||!await page.locator('#trCue').isVisible())issues.push('Plan bleibt verborgen')
+     await page.locator('#trPlanToggle').click()
+    }
     await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
@@ -431,11 +536,40 @@ async function capture(browser,width,height,theme){
      const a=document.querySelector('#hjAtlas .detail .btn.pri,#hjAtlas .detail .btn');if(a){const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
      const ln=document.querySelector('.nbList .nbLine');if(ln&&(innerWidth<600)===!!ln.getClientRects().length)return'Figurenzeile bei '+innerWidth+' falsch';return''});if(r)issues.push(r)}
    if(issues.length)failures.push([file,issues])
-   // Kopfzeile: Navigation und Zahnrad bzw. Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
-   heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#zmenub:not(.hide),#zentop:not(.hide)')})])
+   // Kopfzeile: Navigation und Platz für den Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
+   heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#boardAction')})])
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
+  if(tab==='stationen'){
+   try{
+    if(width<600){
+     for(const w of [320,390,430]){
+      await page.setViewportSize({width:w,height})
+      for(const id of ['specialChoices','nbChoices','hjJournal']){
+       const list=page.locator('#'+id)
+       if(!await list.count())continue
+       const toggle=page.locator('.mobileDetails[aria-controls="'+id+'"]')
+       const compact=await list.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length===2&&
+        [...el.querySelectorAll('.hjch:not(.cur)')].every(b=>b.offsetHeight>=44&&b.offsetHeight<200&&b.scrollWidth<=b.clientWidth+1))
+       if(!compact)failures.push([file,'Reisekarten zu groß',w,id])
+       await toggle.click()
+       if(!await list.evaluate(el=>el.classList.contains('withDetails')&&[...el.querySelectorAll('.hjch')].every(b=>b.offsetWidth>=el.clientWidth-1)))failures.push([file,'Reisedetails',w,id])
+       await toggle.click()
+      }
+     }
+     await page.setViewportSize({width,height})
+    }
+    await page.locator('#jrSpecial [data-special=episode]').click()
+    await page.locator('#epGo').waitFor()
+    if(await page.evaluate(()=>$('epBook').querySelector('.ced-b').scrollWidth>$('epBook').querySelector('.ced-b').clientWidth+1))failures.push([file,'Episode zu breit'])
+    const story='episode-'+width+'-'+theme+'.jpg'
+    await page.screenshot({path:path.join(out,story),animations:'disabled',quality:82})
+    gallery.push(story)
+    await page.keyboard.press('Escape')
+    await page.locator('#epBook').waitFor({state:'hidden'})
+   }catch(e){failures.push([file,e.message])}
+  }
   if(tab==='held'){
    try{
     const center=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>(el.scrollLeft+el.clientWidth/2)/el.scrollWidth)
@@ -508,6 +642,15 @@ async function capture(browser,width,height,theme){
   if(tab==='wiedereinstieg'){
    try{
     const before=await page.evaluate(()=>ls.get('ot-spsave',''))
+    if(await page.locator('#trainingStart').isVisible())throw Error('Tagesplan vor Einzelstellung')
+    const summary=page.locator('.trAlternative > summary')
+    if(await summary.count()){
+     await summary.click()
+     await page.locator('#trainingStart').waitFor()
+     await page.waitForFunction(()=>!$('bellPractice').classList.contains('pri')&&$('trainingStart').classList.contains('pri'))
+     await summary.click()
+     await page.locator('#bellPractice.pri').waitFor()
+    }
     await page.locator('#bellPractice').click()
     await page.locator('#trainingBack').waitFor()
     if(!await page.evaluate(()=>view==='study'&&STUDY.ids.length===1))failures.push([file,'Keine Einzelstellung'])
@@ -526,6 +669,26 @@ async function capture(browser,width,height,theme){
   }
  }
  if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
+ if(!process.env.ONLY)try{
+  // Der letzte Test zeigt den Freigabedialog. Wie beim normalen Wechsel zuerst schließen.
+  const close=page.locator('#rnDialog [data-x]').first()
+  if(await close.isVisible())await close.click()
+  await page.evaluate(()=>{
+   ls.set('ot-hjlock','0');ls.set('ot-spsave','');HJ.s.elo=800;SP.c='vera'
+   setView('spiel');renderChars();renderChars()
+   if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
+   if(document.querySelector('#scur .vgbox,#scur [data-vg]'))throw Error('Übung in der Spielauswahl')
+   goTab('train')
+  })
+  const box=page.locator('#trainingFree [data-group=apply] .vgbox')
+  if(await box.count()!==1||await box.evaluate(el=>el.open))throw Error('Trainingsgruppe fehlt oder offen')
+  await box.locator('summary').click()
+  if(await box.locator('[data-vg]:visible').count()!==4||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Stufen unvollständig oder zu breit')
+  await box.locator('[data-vg=n]').click()
+  await page.locator('#ngno').click()
+  await page.evaluate(()=>{goTab('spielen');renderChars()})
+  if(await page.locator('#scur [data-vg]').count())throw Error('Übung nach Rückkehr in Spielen')
+ }catch(e){failures.push(['Vera-'+width+'-'+theme,e.message])}
  await page.close()
 }
 // Echter Prolog mit frischem Stand: kein abgeschlossener Prolog, keine Kapitel, keine erzwungene Freischaltung.
@@ -595,16 +758,44 @@ async function breiten(browser){
  await page.clock.setFixedTime(now)
  await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
  try{
-  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').click()
+  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdPreview').click()
   await page.locator('#free-taktik').click();await page.waitForFunction(()=>TC.state==='try')
   const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
   await page.locator('#prepa').focus()
   const s0=await st()
-  for(const [w,h] of [[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
+  for(const [w,h] of [[320,568],[320,660],[390,660],[390,844],[410,890],[430,740],[959,900],[960,900],[781,1024],[780,1024],[700,1024],[699,1024],[1024,768],[768,1024],[1280,900]]){
    await page.setViewportSize({width:w,height:h});await page.waitForTimeout(120)
    const s1=await st()
    for(const k of ['fen','flip','turn','focus'])if(s1[k]!==s0[k])failures.push(['breiten-'+w+'x'+h,k+' geändert: '+s0[k]+' → '+s1[k]])
+   const geometry=await page.evaluate(()=>{
+    const rect=s=>document.querySelector(s).getBoundingClientRect(),mid=s=>rect(s).left+rect(s).width/2
+    return [mid('#board cg-board')-mid('.bwrap'),mid('#tacHeading')-mid('.bwrap'),rect('#trainingBar').height,rect('#board cg-board').width-rect('#board cg-board').height]
+   })
+   if(geometry.some((n,i)=>Math.abs(n)>(i===2?52:1)))failures.push(['breiten-'+w,'Taktik: Brettmitte, Titelmitte, Kopfhöhe, Quadrat '+geometry])
    const t1=await st();if(t1.k!==s1.k)failures.push(['breiten-'+w+'x'+h,'Brett springt ohne Größenänderung'])
+  }
+  const valid=await page.evaluate(()=>{
+   const uci=['e2e4','e7e5','g1f3','b8c6','f1c4','g8f6','e1e2','f6g8','e2e1','g8f6']
+   const g=new Chess(),l={uci,fen:[g.fen().split(' ')[0]]}
+   for(const u of uci){mvUci(g,u);l.fen.push(g.fen().split(' ')[0])}
+   return l.fen[6]===l.fen[10]&&cgInfo(lineFullFen(l,6)).d.get('e1').includes('g1')&&!cgInfo(lineFullFen(l,10)).d.get('e1').includes('g1')
+  })
+  if(!valid)failures.push(['breiten','Rochaderecht der Eröffnungsfolge'])
+  for(const [color,rights] of [['w','KQkq'],['w','-'],['b','KQkq'],['b','-']]){
+   const rank=color==='w'?1:8
+   await page.evaluate(({color,rights,rank})=>{
+    cgRender($('board'),{fen:'r3k2r/8/8/8/8/8/8/R3K2R '+color+' '+rights+' - 0 1',flip:color==='b',sel:'e'+rank,marks:{['g'+rank]:'hint'},onTap:()=>{}})
+   },{color,rights,rank})
+   await page.waitForTimeout(100)
+   const files=await page.locator('#board cg-board').evaluate((b,color)=>{
+    const box=b.getBoundingClientRect()
+    return [...b.querySelectorAll('square.move-dest')].flatMap(el=>{
+     const r=el.getBoundingClientRect(),s=getComputedStyle(el,'::after')
+     if(r.top<box.top+box.height*.85||s.content==='none'||s.backgroundColor==='rgba(0, 0, 0, 0)')return []
+     return (color==='w'?'abcdefgh':'hgfedcba')[Math.floor(8*(r.left+r.width/2-box.left)/box.width)]
+    })
+   },color)
+   if(['c','g'].some(f=>files.includes(f)!==(rights!=='-')))failures.push(['Rochade',color,rights,files])
   }
  }catch(e){failures.push(['breiten',e.message])}
  await page.close()
@@ -615,6 +806,7 @@ async function breiten(browser){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
+  await require('./pgn-browser.cjs')(browser,out)
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
   if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')

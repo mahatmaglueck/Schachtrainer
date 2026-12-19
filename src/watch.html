@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schachtrainer</title>
+<style>
+/*THEME*/
+main{max-width:620px;overflow-wrap:anywhere}
+h1{font:var(--fs-2xl)/1.2 var(--font-story);margin-block:var(--sp-3)}
+#board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;container-type:inline-size}
+#board span{display:grid;place-items:center;line-height:1;font-size:10cqw;background:var(--light);color:var(--art-black);font-family:"DejaVu Sans",serif}
+#board .dark{background:var(--dark)}
+#board .white{color:var(--art-white);-webkit-text-stroke:0.22cqw var(--art-black)}
+#board .last{box-shadow:inset 0 0 0 100vmax var(--b-last)}
+nav{display:flex;gap:var(--sp-2);align-items:center;margin-top:var(--sp-2)}
+nav[hidden],#board[hidden]{display:none}
+button{min-width:44px;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-s);cursor:pointer}
+output{flex:1;text-align:center}
+p{white-space:pre-wrap}
+small{color:var(--acc)}
+</style></head>
+<body><main><small>Schachtrainer</small><h1></h1><div id="board" role="img"></div>
+<nav hidden><button id="prev">◀</button><output></output><button id="next">▶</button><button id="now">●</button></nav>
+<p role="status"></p><div id="moves"></div></main>
+<script nonce="__NONCE__">/*CHESS*/</script>
+<script nonce="__NONCE__">
+'use strict'
+const words=/*WORDS*/,lang=navigator.language.slice(0,2),t=k=>words[k][lang]||words[k].en
+document.documentElement.lang=lang
+const find=s=>document.querySelector(s),board=find('#board'),title=find('h1'),msg=find('p')
+const data=location.hash.slice(1),live=/^m=(\d{1,18})\.([a-f0-9]{64})$/.exec(data)
+let cursor=null,positions=[],san=[],moves=[]
+function show(){
+ const k=cursor??moves.length,g=new Chess(positions[k]),last=moves[k-1]||''
+ board.replaceChildren()
+ board.setAttribute('aria-label',g.fen())
+ g.board().flat().forEach((piece,i)=>{
+  const cell=document.createElement('span'),square='abcdefgh'[i%8]+(8-Math.floor(i/8))
+  if((Math.floor(i/8)+i)%2)cell.classList.add('dark')
+  if(last.slice(0,2)===square||last.slice(2,4)===square)cell.classList.add('last')
+  if(piece){
+   cell.textContent={p:'♟',r:'♜',n:'♞',b:'♝',q:'♛',k:'♚'}[piece.type]+'\uFE0E'
+   if(piece.color==='w')cell.classList.add('white')
+  }
+  board.append(cell)
+ })
+ find('output').textContent=k?san[k-1]:t('mx.start')
+ find('#prev').disabled=!k;find('#next').disabled=find('#now').disabled=k===moves.length
+}
+find('#prev').onclick=()=>{cursor=(cursor??moves.length)-1;show()}
+find('#next').onclick=()=>{cursor=cursor+1===moves.length?null:cursor+1;show()}
+find('#now').onclick=()=>{cursor=null;show()}
+for(const [id,key] of [['prev','mx.prev'],['next','mx.next'],['now','mx.live']])find('#'+id).setAttribute('aria-label',t(key))
+function unavailable(){
+ title.textContent=t('rn.unavailable');board.replaceChildren();board.hidden=true;find('nav').hidden=true
+ msg.textContent=find('#moves').textContent='';positions=[];moves=[];san=[]
+}
+async function refresh(){
+ try{
+  const url=new URL(location.href);url.hash='';url.pathname+='/'+live[1]
+  const r=await fetch(url,{headers:{'X-Chess-View':live[2]},cache:'no-store',redirect:'error'})
+  if(!r.ok){unavailable();return}
+  const d=await r.json(),g=new Chess()
+  moves=d.moves;positions=[g.fen()]
+  san=moves.map((u,i)=>{
+   const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})
+   if(!m)throw Error('PGN')
+   positions.push(g.fen());return (Math.floor(i/2)+1)+(i%2?'… ':'. ')+m.san
+  })
+  if(cursor>=moves.length)cursor=null
+  title.textContent=d.white+' – '+d.black
+  msg.textContent=d.result==='*'?(d.delay?t('mx.delay'):t('mt.theirturn').replace('{n}',g.turn()==='w'?d.white:d.black)):d.result
+  find('#moves').textContent=san.join('  ');find('nav').hidden=false
+  board.hidden=false;show()
+ }catch(e){unavailable();cursor=null}
+ setTimeout(refresh,6000)
+}
+if(live)refresh()
+else try{
+ if(!data.startsWith('p=')||data.length>16000)throw Error('URL')
+ const [fen,text]=JSON.parse(decodeURIComponent(data.slice(2)))
+ if(typeof fen!=='string'||fen.length>120||!new Chess().load(fen)||typeof text!=='string')throw Error('FEN')
+ positions=[fen];title.textContent=t('rn.share');msg.textContent=text.slice(0,1000);show()
+}catch(e){unavailable()}
+</script></body></html>

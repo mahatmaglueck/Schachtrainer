@@ -5,6 +5,28 @@ const root = path.join(__dirname, '..');
 const ctx = { console, Date }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, 'src/vendor/chess.js'), 'utf8') + '\n;this.Chess=Chess;', ctx);
 vm.runInContext(fs.readFileSync(process.argv[2] || path.join(root, 'src/engine.js'), 'utf8') + '\n;this.ENG=ENG;', ctx);
+// Die tatsächlichen Funktionen der Übungsansicht gegen legale Stellungen prüfen.
+{
+ const assert = require('node:assert/strict')
+ const read = file=>fs.readFileSync(path.join(root,'src/app',file),'utf8')
+ const tac=read('10-taktik.js'),study=read('50-study.js')
+ vm.runInContext(`
+  function mvUci(g,u){return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
+  ${study.slice(study.indexOf('const STUDY_SQ='),study.indexOf('function studyHits'))}
+  function studyFind(g,test){return STUDY_SQ.filter(sq=>g.get(sq)&&test(g.get(sq),sq))}
+  ${tac.slice(tac.indexOf('function ownLoose'),tac.indexOf('function ownCompare'))}
+ `,ctx)
+ const hanging=(fen,move,reply)=>{
+  const g=new ctx.Chess(fen)
+  assert.ok(ctx.mvUci(g,move))
+  return ctx.ownHang(fen,g.fen(),reply)
+ }
+ assert.equal(hanging('4k3/8/8/3p4/8/8/5N2/4K3 w - - 0 1','f2e4','d5e4'),true)
+ assert.equal(hanging('4k3/8/8/3p4/8/3P4/5N2/4K3 w - - 0 1','f2e4','d5e4'),false)
+ assert.equal(hanging('4k3/8/8/3p4/8/8/4P3/4K3 w - - 0 1','e2e4','d5e4'),false)
+ assert.equal(hanging('4k3/8/8/3p4/4b3/8/5N2/4K3 w - - 0 1','f2e4','d5e4'),false)
+ assert.equal(hanging('4k3/8/8/3p4/8/8/5N2/4K3 w - - 0 1','f2e4','d5d4'),false)
+}
 const CASES = [
  {
   "name": "Matt in 1 (Grundreihe)",

@@ -13,12 +13,14 @@ class AnalyseGames extends TimedJob {
 	public function __construct(
 		ITimeFactory $time,
 		private Analyser $analyser,
+		private \OCA\Schachtrainer\Service\PgnSync $pgnSync,
 	) {
 		parent::__construct($time);
 		$this->setInterval(300);
 	}
 
 	protected function run($argument): void {
+		$this->pgnSync->backfill();
 		if (in_array($this->analyser->backend(), ['off', 'none'], true)) {
 			return;
 		}

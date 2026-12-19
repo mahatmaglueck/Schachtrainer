@@ -34,7 +34,7 @@ async function gtAnalyse(e,isCur){
  for(let i=0;i<sans.length;i++){const a=ev[i],b=ev[i+1],mover=fens[i].split(' ')[1];if(!a||!b||a.src=='keine'||b.src=='keine'){dd.push(0);continue}
   const d=pov(a,mover)-pov(b,mover);dd.push(d);if(d<.15||!a.best)continue;
   const mine=mover==e.my,best=uciSan(new Chess(fens[i]),a.best),ph=gtPh(i,fens[i]);
-  if(mine){let hang=false;try{if(b.best){const t=new Chess(fens[i+1]),m=t.move({from:b.best.slice(0,2),to:b.best.slice(2,4),promotion:'q'});hang=!!(m&&m.captured)}}catch(x){}
+  if(mine){const hang=ownHang(fens[i],fens[i+1],b.best)
    me.push({kind:'me',fen:fens[i],san:sans[i],refute:a.best,best,loss:Math.round(d*100),ph,hang,i})}
   else if(b.best)his.push({kind:'his',fen:fens[i+1],san:sans[i],refute:b.best,best,loss:Math.round(d*100),ph,i:i+1})}
  his.forEach(x=>{x.missed=(dd[x.i]||0)>=.12});

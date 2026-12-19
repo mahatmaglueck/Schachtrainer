@@ -1,5 +1,21 @@
 /* Die Karte und die Kapitelliste teilen Freischaltung, Fortschritt und Einstieg.
    Das Buch ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
+// Kompakte Listen haben einen ausdrücklichen Zugang zu allen Beschreibungen.
+function mobileDetails(list,id,heading){
+ list.id=id
+ list.classList.add('mobileChoices')
+ const toggle=document.createElement('button')
+ toggle.type='button';toggle.className='pvlink mobileDetails'
+ toggle.setAttribute('aria-controls',id)
+ toggle.setAttribute('aria-expanded','false')
+ toggle.innerHTML=esc(trRaw('Beschreibung'))+' '+icon('chevron')
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(list.classList.toggle('withDetails')))
+ if(heading){
+  const row=document.createElement('div')
+  row.className='mobileHeading'
+  heading.before(row);row.append(heading,toggle)
+ }else list.before(toggle)
+}
 function hjOverview(el){
  const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1
  const progress=HCH.filter(hjChDone).length/HCH.length
@@ -14,7 +30,7 @@ function hjOverview(el){
  ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
  if(tab==='diary')html+=hjDiary()
  else{
-  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn pri" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
+  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn${tab==='map'?'':' pri'}" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
   if(tab==='map')html+='<section id="hjAtlas" class="hjAtlas"></section>'
   else html+=`<div id="hjJournal" class="hjmap">${HCH.filter(hjChOpen).reverse().map(c=>hjChapterTile(c,a)).join('')}</div>`
   const sk=HCH.find(hjCanSkip)
@@ -22,7 +38,8 @@ function hjOverview(el){
  }
  el.innerHTML=html
  /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
- if(tab!=='diary')nbList(el)
+ if(tab!=='diary'){epList(el);nbList(el)}
+ if(tab==='chapters')mobileDetails($('hjJournal'),'hjJournal')
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey
@@ -71,7 +88,7 @@ function hjStepSolo(s){
  const h=HJ.s.stepHelp?.[s.k]
  return typeof h==='boolean'?!h:null
 }
-function hjChapterSkills(c){
+function hjChapterSkills(c,profile=false){
  if(!hjChDone(c))return''
  const solo=[],help=[];let legacy=false
  function add(result,text){
@@ -93,8 +110,10 @@ function hjChapterSkills(c){
    add(hjStepSolo(s),T('recap.win',{name:CHARS.find(x=>x.id===t.bot).n}))
   }else add(hjStepSolo(s),T(t.m==='line'?'recap.line':'recap.task',{name}))
  }
- const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> ${esc(l.join(' '))}</small>`:''
- const out=line('solo',solo)+line('practised',help)+(legacy?`<small data-skill="legacy">${esc(T('journey.legacy'))}</small>`:'')
+ const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> <span class="jrProofCount">${l.length}</span><span class="jrProofText">${esc(l.join(' '))}</span></small>`:''
+ if(profile)return legacy?HL(c,'t'):''
+ const memory=legacy&&!solo.length&&!help.length?c.steps.find(s=>!HJ.s.skip[s.k]&&HJ.s.done[s.k]&&s.task.bot):null
+ const out=line('solo',solo)+line('practised',help)+(memory?`<small data-memory-name>${esc(T('meet.chapter',{n:epName(memory.task.bot)}))}</small>`:'')
  return out?`<span class="jrSkills">${out}</span>`:''
 }
 function hjTaskLabel(c){
@@ -135,12 +154,13 @@ function hjDiary(){
   if(s.task.bot)people.add(s.task.bot)
   if(entries[s.k].won)wins.add(s.task.bot)
  }
+ for(const c of CHARS)if(HJ.s.opp?.[c.id]?.firstWin&&FX_ID.includes(c.id)){people.add(c.id);wins.add(c.id)}
  const active=hjActive()
  if(active)people.add(active.m)
  const stamp=id=>{
   const p=COACHES.find(c=>c.id===id)||CHARS.find(c=>c.id===id)
-  const name=esc(p?.n||id)
-  return `<span class="jrPerson"><span class="hjav"${hjAv(id)}>${HJ_PORT.includes(id)?'':esc(p?.e||'♟')}</span>${name}${wins.has(id)?`<span class="jrWon">${icon('trophy')} ${esc(T('journey.won'))}</span>`:''}</span>`
+  const name=esc(p?.n||id),win=HJ.s.opp?.[id]?.firstWin
+  return `<span class="jrPerson"><span class="hjav"${hjAv(id)}>${HJ_PORT.includes(id)?'':esc(p?.e||'♟')}</span>${name}${wins.has(id)?`<span class="jrWon">${icon('trophy')} ${esc(win?T('meet.first',{d:chainDate(win/1000)}):T('journey.won'))}</span>`:''}</span>`
  }
  const crests=tvLearningGoals().filter(g=>g.best)
  tvRecordCrests(crests)
@@ -179,11 +199,10 @@ function hjDiaryBind(el){
  })
 }
 function hjSettings(){
+ if(window.__NC)return
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
- const zen=window.__NC?`<label class="hjpub"><input type="checkbox" id="jrZen"${zenAllowed()?' checked':''}> ${esc(T('menu.zen'))}</label>`:''
- hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
- if($('jrZen'))$('jrZen').onchange=e=>setZenAllowed(e.target.checked)
+ hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
   if($('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
@@ -201,4 +220,7 @@ function hjSettings(){
   }
  }
 }
+if(window.__NC)window.addEventListener('storage',e=>{
+ if(e.key==='ot-journey-motion'&&$('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
+})
 function hjMapMotion(){return ls.get('ot-journey-motion','1')==='1'&&fxLevel()!=='aus'}

@@ -46,11 +46,11 @@ for r in rows[1:]:
         if txt and set(ph.findall(txt)) != ref:
             raise SystemExit(f"Platzhalter passen nicht: {k} ({lang})")
     TEXTS[k] = {lang: txt for lang, txt in zip(LANGS, r[1:]) if txt}
-# Turnierseite erst beim Öffnen laden. Im Trainer selbst bleiben nur Titel und Unterzeile.
+# Turnierseite erst beim Öffnen laden. Im Trainer selbst bleiben Titel, Unterzeile und die gemeinsame Speichern-Beschriftung.
 TOUR = {k[5:]: v for k, v in TEXTS.items() if k.startswith("tour.")}
 for key in ("own.white", "own.black", "mt.draw", "ng.time"):
     TOUR[key] = TEXTS[key]
-TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle")}
+TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save")}
 L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
 wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
@@ -110,6 +110,8 @@ wr("engine/app/static/index.html", s)
 # --- Nextcloud-Variante: Skripte mit Nonce, Partien prüft der Browser, Sicherheitstoken bei jeder Anfrage ---
 n = s.replace("location.href='login'", "window.top.location.reload()", 1)
 n = n.replace("new Worker('stockfish-19-lite-single.js')", "new Worker(window.__NC&&__NC.sf||'stockfish-19-lite-single.js')", 1)
+# Nur die eigenständige Variante braucht ein Einstellungsmenü im Profil.
+n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
@@ -165,3 +167,19 @@ tour = tour.replace('/*QR*/',rd('vendor/qrcode.js')).replace('/*ICONS*/',rd('app
 tour = tour.replace('/*LANGS*/',json.dumps(TOUR,ensure_ascii=False,separators=(',',':')))
 tour = tour.replace('/*LOGIC*/',rd('turnier/pairing.js')+rd('turnier/app.js')+rd('turnier/clock.js'))
 wr('templates/turnier.html',tour)
+
+# Zuschaueransicht ohne App-Sitzungsdaten, Stockfish oder privaten Chat.
+theme = rd("trainer.html")
+theme = theme[theme.index(":root{"):theme.index(".hide{display:none!important}")]
+watch_words = {k:v for k,v in TEXTS.items() if k in ("mt.theirturn","rn.share","rn.unavailable","mx.start","mx.live","mx.delay","mx.prev","mx.next")}
+wr("templates/watch.html",rd("watch.html").replace("/*THEME*/",theme).replace("/*CHESS*/",rd("vendor/chess.js")).replace("/*WORDS*/",json.dumps(watch_words,ensure_ascii=False).replace("<",r"\u003c")))
+
+# Dateiansicht mit dem Chessground-Brett und den Koordinaten der Analyse.
+trainer = rd('trainer.html')
+board_css = rd('vendor/chessground.css') + trainer[trainer.index('.board.cgb{'):trainer.index('\n',trainer.index(':is(#board,#zboard).cgb coords.files{'))]
+pgn_words = {k:(TOUR['back'] if k=='tour.back' else TEXTS[k]) for k in ('rn.unavailable','rn.draft','rn.fail','rn.saved','rn.delete','mx.notes','mx.start','mx.prev','mx.next','mx.conflict','tour.save','tour.back','pick.cancel')}
+viewer = rd('pgn.html').replace('/*THEME*/',theme).replace('/*BOARD*/',board_css)
+viewer = viewer.replace('/*CHESS*/',rd('vendor/chess.js') + '\n;\n' + rd('vendor/chessground.js')).replace('/*WORDS*/',json.dumps(pgn_words,ensure_ascii=False).replace('<',r'\u003c'))
+viewer = viewer.replace('/*READER*/',rd('pgn-reader.js')).replace('/*APP*/',rd('pgn-view.js'))
+wr('templates/pgn.html',viewer)
+wr('js/st-pgn.js',rd('pgn-action.js'))

@@ -74,10 +74,12 @@ async function tchPoll(run){
 }
 async function tchSend(){
  const ta=$('mtchatin');if(!ta||TCH.busy||!TCH.token)return
- const text=ta.value.trim();if(!text)return
+ const body=ta.value.trim();if(!body)return
+ const ref=$('mtRef')?.checked?Number($('mtRef').value):null
+ const text=ref==null?body:`[♟ ${MT.id}/${ref} · ${mtReplay().labels[ref]}] ${body}`
  const run=TCH.run,raw=ta.value
  TCH.draft=raw;TCH.busy=true;tchRender()
- try{const m=await tchApi('v1/chat/'+encodeURIComponent(TCH.token),{method:'POST',body:JSON.stringify({message:text.slice(0,32000)})});if(run!==TCH.run)return;if(TCH.draft===raw)TCH.draft='';tchAdd(m?[m]:[]);TCH.err=''}
+ try{const m=await tchApi('v1/chat/'+encodeURIComponent(TCH.token),{method:'POST',body:JSON.stringify({message:text.slice(0,32000)})});if(run!==TCH.run)return;if(TCH.draft===raw){TCH.draft='';if($('mtRef'))$('mtRef').checked=false}tchAdd(m?[m]:[]);TCH.err=''}
  catch(e){if(run!==TCH.run)return;TCH.err=T('chat.failed')}
  TCH.busy=false;tchRender(true)
 }
@@ -86,13 +88,23 @@ function tchRender(scroll){
  const d=MT.d,name=d&&d.oppName||'',keep=document.activeElement&&document.activeElement.id==='mtchatin'
 
  const talk=((window.__NC||{}).webroot||'')+'/index.php/call/'+encodeURIComponent(TCH.token||'')
- const list=TCH.msgs.map(m=>`<li class="${m.me?'me':''}"><small>${esc(m.me?T('chat.you'):m.name)}</small><span>${esc(m.text)}</span></li>`).join('')
- el.innerHTML=`<div class="mtchath"><button type="button" class="btn" id="mtchatt" aria-expanded="${TCH.open?'true':'false'}" aria-controls="mtchatb">${icon('message')} <span id="mtchath">${esc(T('chat.with',{n:name}))}</span>${TCH.unread&&!TCH.open?` <em class="mtunread" aria-label="${esc(T('chat.unread',{n:TCH.unread}))}">${TCH.unread}</em>`:''}</button>${TCH.token?`<a class="mtchatx" href="${esc(talk)}" target="_top" rel="noopener">${esc(T('chat.inTalk'))}</a>`:''}</div>
+ const list=TCH.msgs.map(m=>`<li class="${m.me?'me':''}"><small>${esc(m.me?T('chat.you'):m.name)}</small><span>${mtMessage(m.text)}</span></li>`).join('')
+ const chat=$('mtchatt')
+ if(!chat)return
+ chat.setAttribute('aria-expanded',String(!!TCH.open))
+ chat.querySelector('.mtunread')?.remove()
+ if(TCH.unread&&!TCH.open)chat.insertAdjacentHTML('beforeend',`<em class="mtunread" aria-label="${esc(T('chat.unread',{n:TCH.unread}))}">${TCH.unread}</em>`)
+ const ref=$('mtRef')?.checked?Number($('mtRef').value):null
+ const ply=ref??mtPly()
+ el.classList.toggle('mtClosed',!TCH.open)
+ el.innerHTML=`<div class="mtchath"><b id="mtchath">${esc(T('chat.with',{n:name}))}</b>${TCH.token?`<a class="mtchatx" href="${esc(talk)}" target="_top" rel="noopener">${esc(T('chat.inTalk'))}</a>`:''}</div>
  <div class="mtchatb${TCH.open?'':' hide'}" id="mtchatb">${TCH.err?`<p class="hint" role="status">${esc(TCH.err)}</p>`:''}
  <ol class="mtmsgs" id="mtmsgs" aria-live="polite" aria-label="${esc(T('chat.with',{n:name}))}">${list||`<li class="mtnone"><small>${esc(TCH.loaded?T('chat.empty'):T('chat.loading'))}</small></li>`}</ol>
- <form class="mtchatf" id="mtchatf"><label class="vh" for="mtchatin">${esc(T('chat.write'))}</label><textarea id="mtchatin" rows="2" maxlength="32000" placeholder="${esc(T('chat.write'))}"${TCH.token?'':' disabled'}></textarea><button type="submit" class="btn" id="mtchatgo"${TCH.busy||!TCH.token?' disabled':''}>${esc(T('chat.send'))}</button></form></div>`
+ <label class="mtCheck"><input type="checkbox" id="mtRef" value="${ply}"${ref==null?'':' checked'}>${icon('link')} ${esc(mtReplay().labels[ply]||'')}</label>
+ <form class="mtchatf"  id="mtchatf"><label class="vh" for="mtchatin">${esc(T('chat.write'))}</label><textarea id="mtchatin" rows="2" maxlength="32000" placeholder="${esc(T('chat.write'))}"${TCH.token?'':' disabled'}></textarea><button type="submit" class="btn" id="mtchatgo"${TCH.busy||!TCH.token?' disabled':''}>${esc(T('chat.send'))}</button></form></div>`
  const nt=$('mtchatin');nt.value=TCH.draft||'';nt.oninput=()=>{if(nt===$('mtchatin'))TCH.draft=nt.value};if(keep)nt.focus()
- $('mtchatt').onclick=()=>{TCH.open=!TCH.open
+ el.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>vwSet(+b.dataset.jump))
+ $('mtchatt').onclick=()=>{mtPanel('');TCH.open=!TCH.open
  if(!tchSmall())ls.set('ot-talk-open',TCH.open?TCH.key:'')
  if(TCH.open){TCH.unread=0;if(!TCH.token&&!TCH.connecting)tchConnect(TCH.opp)}
  tchRender(true);$(TCH.open&&TCH.token?'mtchatin':'mtchatt')?.focus()}
@@ -101,6 +113,6 @@ function tchRender(scroll){
  const ol=$('mtmsgs');if(ol&&(scroll||TCH.open))ol.scrollTop=ol.scrollHeight
 }
 // Beim Verlassen der Freundespartie den Chat schließen (kein Abruf im Hintergrund).
-function tchLeave(){tchReset();const el=$('mtchat');if(el)el.classList.add('hide')}
+function tchLeave(){mtToolsReset();tchReset();const el=$('mtchat');if(el)el.classList.add('hide')}
 {const e0=extEnter;extEnter=function(m){if(m!=='match')tchLeave();return e0.apply(this,arguments)}}
 {const s0=setMode;setMode=function(m){if(m!=='match')tchLeave();return s0.apply(this,arguments)}}

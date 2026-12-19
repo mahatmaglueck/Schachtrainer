@@ -6,6 +6,33 @@ class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
 
+    def test_toolbar(self):
+        path='src/app/07-reiter.js'
+        self.assertIn('Vier Brettaktionen mit Teilen auf Platz drei',self.rules("bot:['botEnd','cohint','botNotes','botShare']",path))
+        self.assertFalse(self.rules("bot:['botEnd','cohint','botShare','botNotes']",path))
+
+    def test_profile(self):
+        path='src/app/38-held-trainerseite.js'
+        self.assertIn('Profilwahl mit Ziel und Zustand',self.rules('<button data-panel="skills">',path))
+        self.assertFalse(self.rules('<button data-panel="skills" aria-pressed="true" aria-controls="skills">',path))
+
+    def test_series(self):
+        path='src/app/38-held-trainerseite.js'
+        self.assertIn('Aktive Verlaufskurve kennzeichnen',self.rules('<button data-series="elo">',path))
+        self.assertFalse(self.rules('<button aria-pressed="true" data-series="elo">',path))
+
+    def test_focus(self):
+        for name in ('tdcoach','trainingNext'):
+            self.assertIn('Kein doppelter Einstieg', self.rules(f'<button id="{name}">'))
+            self.assertFalse(self.rules(f'<div id="{name}">'))
+        self.assertFalse(self.rules('<button id="tdcoachname"><button id="trainingStart">'))
+
+    def test_odds(self):
+        for path in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js'):
+            for code in ('vgCard()', 'vgTraining(el)', '<button data-vg="n">'):
+                self.assertIn('Vorgaben nur im freien Training', self.rules(code,path))
+        self.assertFalse(self.rules('vgTraining(el)','src/app/49-training.js'))
+
     def test_choice(self):
         path='src/app/32-held-portraits-chat.js'
         self.assertIn('Kapitel überschreibt Trainerwahl',self.rules("ls.set('ot-coach',s.m)",path))
@@ -37,6 +64,12 @@ class DesignTest(unittest.TestCase):
         self.assertIn('Fremde Stationsfarbe',self.rules('.mgcard:hover{background:var(--art-white)}','src/reise.css'))
         self.assertFalse(self.rules('.mgcard{color:var(--ink)}','src/reise.css'))
         self.assertIn('Keine Minispiel-Leiste',self.rules('mgReiseCard(el)'))
+        self.assertIn('Benachrichtigungen nur in Nextcloud-Einstellungen',self.rules('<details id="bellSettings"></details>','src/trainer.html'))
+        self.assertFalse(self.rules('<details id="bellSettings"></details>','templates/personal.php'))
+        self.assertIn('Sonderaufgaben nur in Reise',self.rules("api('/api/daily')",'src/app/49-training.js'))
+        self.assertFalse(self.rules("api('/api/daily')",'src/app/48-episoden.js'))
+        self.assertIn('Zahnrad in der Kopfzeile',self.rules('<div id="head"><button id="zmenub"></button></div>','src/trainer.html'))
+        self.assertFalse(self.rules('<div id="tview"><button id="zmenub"></button></div>','src/trainer.html'))
         self.assertIn('Import nur in Meine Partien',self.rules('<button id="zimp">Partien importieren</button>','src/trainer.html'))
         self.assertIn('Segmenttext zu schwach',self.rules('.seg button{border:0;color:var(--mute)}','src/trainer.html'))
         self.assertFalse(self.rules('.seg button{color:var(--ink)}','src/trainer.html'))

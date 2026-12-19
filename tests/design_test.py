@@ -37,13 +37,39 @@ def issues(name, text, tokens):
     def blank(m):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name == 'src/app/07-reiter.js':
+        for m in re.finditer(r"^\s*(bot|match|review|tactic):\[([^\]]+)\]",text,re.M):
+            expected={'bot':'botShare','match':'prepb','review':'zshare','tactic':'prepshare'}
+            ids=re.findall(r"'(\w+)'",m[2])
+            if len(ids)!=4 or ids[2]!=expected[m[1]]:
+                yield 'Vier Brettaktionen mit Teilen auf Platz drei',m.start()
+    if name == 'src/app/38-held-trainerseite.js':
+        for m in re.finditer(r'<button\b[^>]*\bdata-panel=[^>]*>',text):
+            if 'aria-controls=' not in m.group() or 'aria-pressed=' not in m.group():
+                yield 'Profilwahl mit Ziel und Zustand',m.start()
+        for m in re.finditer(r'<button\b[^>]*\bdata-series=',text):
+            if 'aria-pressed=' not in text[m.start():text.find('>',m.start())]:
+                yield 'Aktive Verlaufskurve kennzeichnen',m.start()
+    if name in ('src/app/40-heute.js','src/app/49-training.js'):
+        for m in re.finditer(r'''<button\b[^>]*\bid=["'](?:tdcoach|trainingNext)["']''',text):
+            yield 'Kein doppelter Einstieg',m.start()
+    if name in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js'):
+        for m in re.finditer(r'\b(?:vgCard|vgTraining)\s*\(|data-vg\b',text):
+            yield 'Vorgaben nur im freien Training',m.start()
     if name=='src/app/32-held-portraits-chat.js':
         for m in re.finditer(r'''ls\.set\(\s*['"]ot-coach(?:-on)?['"]''',text):
             yield 'Kapitel überschreibt Trainerwahl',m.start()
     if name=='src/app/56-meldungen.js':
         for m in re.finditer(r'\b(?:newBotGame|rvChallenge|trainingLaunch|studyStart|hjDuel|spStart)\s*\(',text):
             yield 'Meldung startet ungefragt eine Aufgabe',m.start()
+    if name=='src/app/49-training.js':
+        for m in re.finditer(r'train\.challenges|<h3>.*journey\.special|/api/daily|epTasks\(',text):
+            yield 'Sonderaufgaben nur in Reise',m.start()
     if name=='src/trainer.html':
+        for m in re.finditer(r'id="bellSettings"',text):
+            yield 'Benachrichtigungen nur in Nextcloud-Einstellungen',m.start()
+        for m in re.finditer(r'id="head"(?:(?!id="zmenu").)*?id="zmenub"',text,re.S):
+            yield 'Zahnrad in der Kopfzeile',m.start()
         text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)
     if name in ('src/trainer.html','src/reise.css','src/turnier/style.css'):
         for m in re.finditer(r'(?i)\bGeorgia\b',text):

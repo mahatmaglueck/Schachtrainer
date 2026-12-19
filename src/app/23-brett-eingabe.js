@@ -72,22 +72,21 @@ function gInit(){
  $('gexpcur').onclick=async()=>{if(!GV.loaded){$('gexpmsg').textContent='Es ist keine Partie geöffnet.';return}const p=curPgn();$('gexptx').value=p;
   try{await navigator.clipboard.writeText(p);$('gexpmsg').textContent='Kopiert ✓'}catch(err){$('gexptx').classList.remove('hide');$('gexptx').focus();$('gexptx').select();$('gexpmsg').textContent='Markiert – jetzt kopieren.'}};
  $('gcolor').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(GV.busy)return;GV.my=b.dataset.c;GV.myKnown=true;ls.set('ot-my',GV.my);const H=GV.headers,nm=GV.my=='w'?H.White:H.Black;if(nm)ls.set('ot-myname',nm);GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');if(GV.an.length)classify();if(window.__SERVER)srvSave({my_color:GV.my,summary:GV.cls.length?srvSummary():undefined});gRender()});
- $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){openZen();return}GV.intent='analysis';analyse()};
- $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){openPuzzle();return}GV.intent='puzzle';analyse()};
+ $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.mode==='puzzle'?P.k:null;openZen(true);if(k!=null)goMove(k);else if(keyMoves().length)goMove(keyMoves()[0]);return}GV.intent='analysis';analyse()};
+ $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?null:Z.k);return}GV.intent='puzzle';analyse()};
  $('gstop').onclick=()=>{anStop=true};
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;
- $('zgo').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done'){closeZen();return}if(P.state=='try')P.res[P.k]=P.res[P.k]||'fail',savePRes();pNext();return}zAdvance()};
+ $('zgo').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done'){closeZen();return}pNext();return}zAdvance()};
  $('zfirst').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
 $('zprev').onclick=()=>{if(ZV){ZV.g.undo();ZV.ev=null;ZV.sel=null;if(!ZV.g.history().length){zVarExit();return}zVarEval();renderZen();return}if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
- $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
- $('zsolvet').onclick=()=>{Z.solve=!Z.solve;ls.set('ot-zsolve',Z.solve?'1':'0');$('zmenu').classList.add('hide');if(Z.mode!='analysis')return;if(!Z.solve&&Z.k!==null&&Z.st!='view')goMove(Z.k);else if(Z.solve&&!zOverview()&&Z.st=='view'&&isErr(Z.k))zBetter();else renderZen()};
-Z.solve=ls.get('ot-zsolve','0')=='1';
+ $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true,null,true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
+ $('zsolvet').onclick=()=>{$('zmenu').classList.add('hide');$('gpuzzle').click()};
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
- $('zjourney').onclick=()=>{$('zmenu').classList.add('hide');hjSettings()}
  if(!window.__NC){
+  $('zjourney').onclick=()=>{$('zmenu').classList.add('hide');hjSettings()}
   const b=document.createElement('button')
   b.type='button'
   b.id='zmore'
@@ -97,7 +96,7 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
   b.onclick=()=>$('zmenub').click()
   document.querySelector('.otop').appendChild(b)
  }
- $('zmenub').onclick=e=>{e.stopPropagation();if(window.__NC){hjSettings();return}const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
+ if($('zmenub'))$('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
  $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};

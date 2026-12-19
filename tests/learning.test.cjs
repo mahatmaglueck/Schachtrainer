@@ -143,3 +143,33 @@ test('daily evidence separates practice, shown solutions and independent attempt
  assert.equal(c.tdEvidenceText(t),'path.split{"n":1,"h":2}')
  assert.equal(c.tdEvidenceText({solved:1}),'')
 })
+test('Vera – Training ab 150 Elo Abstand, Abbruch und Start für beide Farben',()=>{
+ const {Chess}=require('../src/vendor/chess.js')
+ const c={id:'vera',n:'Vera',elo:1900}
+ const button={dataset:{vg:'n'},textContent:'ohne Springer'}
+ const el={isConnected:true,insertAdjacentHTML(_,html){this.html=html},querySelectorAll:()=>[button]}
+ const ctx={Chess,game:new Chess(),SP:{},HJ:{s:{elo:1751}},coEnd(){},chosen:()=>true,curChar:()=>c,
+  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',view:'training',ngOpen:o=>ctx.dialog=o,
+  HAS_CHESS:true,CK:{tc:'off'},setView:v=>ctx.view=v,spGuard:fn=>ctx.confirm=fn,
+  spStart:(op,col,tc,rv,k)=>{ctx.side=col;ctx.vgApply(k,op)}}
+ vm.createContext(ctx)
+ vm.runInContext(fs.readFileSync(require.resolve('../src/app/46-vorgabe.js'),'utf8'),ctx)
+ ctx.vgTraining(el);assert.equal(el.html,undefined)
+ ctx.HJ.s.elo=1750
+ ctx.vgTraining(el)
+ assert.match(el.html,/Schritt für Schritt gegen Vera/)
+ assert.equal(el.html.match(/data-vg=/g).length,4)
+ button.onclick()
+ assert.equal(ctx.game.fen(),new Chess().fen())
+ ctx.dialog.go('w')
+ assert.equal(ctx.game.__odds,undefined)
+ ctx.view='spiel';ctx.confirm()
+ assert.equal(ctx.game.__odds,undefined,'verspätete Zusage nach Tabwechsel')
+ for(const side of ['w','b']){
+  ctx.game=new Chess();ctx.view='training'
+  button.onclick();ctx.dialog.go(side);ctx.confirm()
+  assert.equal(ctx.game.__elo,1)
+  assert.equal(ctx.game.get(side==='w'?'b8':'b1'),null)
+  assert.equal(ctx.game.get(side==='w'?'b1':'b8').type,'n')
+ }
+})

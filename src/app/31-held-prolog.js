@@ -12,7 +12,7 @@ function hjProScenes(){const n=esc(hjName());return[
    ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
    ['train','<strong>'+esc(T('tab.train'))+'</strong> – '+esc(T('train.tour'))],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
- {spot:'#zmenub',t:hjProT('Deine Werkzeuge','Your tools'),p:[esc(T('header.tools'))]},
+ {spot:'#sw [data-v="trainer"]',t:esc(T('tab.profile')),p:[esc((window.__NC?[T('tab.profile'),trRaw('Meine Partien')]:[T('tab.profile'),trRaw('Einstellungen'),T('menu.lang')]).join(' → '))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
 /* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
@@ -98,8 +98,9 @@ function hjProSpot(sc){
 function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
+ const special=el.querySelector('[data-special]:focus')?.dataset.special
  const focused=el.querySelector('[data-mg]:focus')?.dataset.mg
- const restore=()=>{if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
+ const restore=()=>{if(special)el.querySelector('[data-special="'+special+'"]')?.focus({preventScroll:true});if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
  if(HJ.mgIntro&&MG[HJ.mgIntro]){nbIntro(el,HJ.mgIntro);return}
  HJ.mgIntro=null
  if(HJ.open){
@@ -139,7 +140,10 @@ function hjRenderCh(el,c){
   if(winter&&!hjChDone(winter))h+=`<button class="btn hjnext" data-hjch="winter">${esc(HL(winter,'t'))}</button>`
  }
  el.innerHTML=h;hjImgs(el);hjBind(el);
- $('hjback').onclick=()=>{HJ.open=null;hjRender()};
+ $('hjback').onclick=()=>{
+  HJ.open=null;hjRender()
+  if(c.side&&!c.nar)$('jrSpecial')?.querySelector('[data-hjch="'+c.id+'"]')?.focus()
+ };
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
  el.querySelectorAll('[data-hjagain]').forEach(b=>b.onclick=e=>{e.stopPropagation();hjDuel(hjStep(b.dataset.hjagain),false,true)});

@@ -1,0 +1,53 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schachtrainer · PGN</title>
+<style>
+/*THEME*/
+/*BOARD*/
+main{max-width:1080px;margin:auto;padding:var(--sp-3);overflow-wrap:anywhere}
+h1{font:var(--fs-xl)/1.2 var(--font-story);margin-block:var(--sp-3)}
+#board{aspect-ratio:1;width:100%;border-radius:var(--r-s)}
+article section:first-child{width:min(100%,max(280px,100dvh - 13rem));margin-inline:auto}
+nav{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-2)}
+nav button{min-width:44px}
+output{flex:1;text-align:center}
+header,footer{display:flex;align-items:center;gap:var(--sp-3);margin-block:var(--sp-3)}
+header small{overflow-wrap:anywhere}
+article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--sp-4)}
+article[hidden],[hidden]{display:none}
+section{min-width:0}
+select,textarea,button{padding:var(--sp-2);border:1px solid var(--line);border-radius:var(--r-s);font:inherit;background:var(--card);color:var(--ink);min-height:44px}
+select,textarea{width:100%}
+select{margin-bottom:var(--sp-3);font-weight:var(--fw-b)}
+textarea{resize:vertical}
+button:disabled{opacity:.55}
+#moves{display:flex;gap:var(--sp-1);flex-wrap:wrap;max-height:24vh;overflow:auto;margin-block:var(--sp-2)}
+#moves button{border:0}
+#moves button[aria-current=true],#save{background:var(--acc);color:var(--acc-ink)}
+#notes button{width:100%;margin-bottom:var(--sp-1);text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+#notes button:disabled{opacity:1;cursor:default}
+#notes button:not(:disabled):hover{border-color:var(--acc)}
+label,summary{display:block;color:var(--mute);padding-block:var(--sp-2)}
+summary{cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:720px){article{display:block}#moves{max-height:16vh}}
+</style></head>
+<body><main>
+<header><button id="back"></button><small></small></header>
+<select id="games" aria-label="PGN" hidden></select>
+<h1></h1>
+<article hidden>
+<section class="zbbox"><div id="board" class="board cgb" role="img"><div class="cg-wrap"></div></div><nav><button id="prev">◀</button><output></output><button id="next">▶</button></nav></section>
+<section><div id="moves"></div><div id="notes"></div>
+<div id="editor" hidden><label for="comment"></label><textarea rows="3" maxlength="4000" id="comment"></textarea>
+<footer><button id="save"></button><button id="cancel"></button></footer></div>
+<details><summary>PGN</summary><pre></pre></details>
+</section></article><p role="status"></p></main>
+<script nonce="__NONCE__">/*CHESS*/</script>
+<script nonce="__NONCE__">
+'use strict'
+const cfg=__PGNCFG__,words=/*WORDS*/,lang=cfg.lang.slice(0,2),t=k=>words[k][lang]||words[k].en
+document.documentElement.lang=lang
+/*READER*/
+/*APP*/
+</script></body></html>

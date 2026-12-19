@@ -135,7 +135,7 @@ function details(s){
  if(!s.open)return `<div class="detailText"><div class="atlasTag">${icon('lock')} ${no}</div><h2>${s.label}</h2><p>${caption}</p>${link}</div>`
  return `<div class="cover"><img class="scene" alt="" src="${esc(HJ_IMG+step.k)}.jpg"><div class="actor">${face(actor.id,'',38)}${esc(actor.n)}</div></div>
  <div class="detailText ${route}" style="--portrait:url('${esc(HJ_IMG)}p-${actor.id}.jpg')">
- <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${esc(hjTaskLabel(c))}</div><h2>${s.label}</h2><p>${caption}</p>${link}${fork}</div>`
+ <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${esc(hjTaskLabel(c))}</div><h2>${s.label}</h2>${s.done?link:''}<p>${caption}</p>${s.done?'':link}${fork}</div>`
 }
 let observer,drag,suppressClick=false
 const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))

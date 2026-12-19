@@ -69,7 +69,7 @@
     const v=check(g.pgn);if(!v){skipped++;continue}
     const w=g.white||{},b=g.black||{},mo=g.pgn.match(/\[ECOUrl "[^"]*\/openings\/([^"]+)"\]/);
     recs.push(rec('chesscom','cc:'+(g.url||g.uuid||''),g.pgn,v,{white:w.username,black:b.username,white_elo:String(w.rating||''),black_elo:String(b.rating||''),
-     result:w.result=='win'?'1-0':b.result=='win'?'0-1':'1/2-1/2',played_at:g.end_time,time_control:g.time_class,opening:mo?mo[1].replace(/-/g,' '):null}));
+     result:w.result=='win'?'1-0':b.result=='win'?'0-1':'1/2-1/2',played_at:g.start_time||g.end_time,time_control:g.time_class,opening:mo?mo[1].replace(/-/g,' '):null}));
     seen++;newest=Math.max(newest,g.end_time||0)}
    if(!since&&seen>=200)break}
   return (await send(recs,skipped,newest?{source:'chesscom',last_ts:newest}:null)).new}
@@ -100,7 +100,8 @@
  async function ncAdd(b){
   const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
-  return base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})}
+  const saved=await base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})
+  return saved}
  /* Externe Partien holt ausschließlich der Browser – nur dann darf „Meine Partien“ automatisch abrufen */
  window.__NCIMP=true;
  api=async function(path,opt){
@@ -109,5 +110,6 @@
   if(p=='api/import/resync'&&m=='POST')return ncResync();
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
-  return base(path,opt)};
+  const data=await base(path,opt)
+  return data};
 })();

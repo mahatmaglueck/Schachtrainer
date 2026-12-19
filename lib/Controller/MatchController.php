@@ -12,6 +12,9 @@ use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\DataDisplayResponse;
 use OCP\AppFramework\Http\JSONResponse;
+use OCA\Schachtrainer\Service\Broadcast;
+use OCP\AppFramework\Http\Attribute\PublicPage;
+use OCP\AppFramework\Http\EmptyContentSecurityPolicy;
 use OCP\IGroupManager;
 use OCP\IConfig;
 use OCP\IRequest;
@@ -159,6 +162,98 @@ class MatchController extends Controller {
 		} catch (\DomainException $e) {
 			return $this->err(409, $e->getMessage());
 		}
+	}
+
+	private function canStream(array $v, array $m): bool {
+		$target = $v['target'] ?? '';
+		if (!is_string($target) || strlen($target)>255 || $this->config->getAppValue('core','shareapi_enabled','yes') !== 'yes') {
+			return false;
+		}
+		$restricted = $this->config->getAppValue('core','shareapi_only_share_with_group_members','no') === 'yes';
+		$players = [$this->users->get($m['white']), $this->users->get($m['black'])];
+		if (!$players[0] || !$players[1]) {
+			return false;
+		}
+		if ($v['scope'] === 'group') {
+			return $this->config->getAppValue('core','shareapi_allow_group_sharing','yes') === 'yes'
+				&& in_array($target, $this->groups->getUserGroupIds($players[0]), true)
+				&& in_array($target, $this->groups->getUserGroupIds($players[1]), true);
+		}
+		if ($v['scope'] === 'user') {
+			$user = $this->users->get($target);
+			if (!$user || !$user->isEnabled() || $user->getUID() !== $target) {
+				return false;
+			}
+			foreach ($players as $player) {
+				if ($restricted && !array_intersect($this->groups->getUserGroupIds($user), $this->groups->getUserGroupIds($player))) {
+					return false;
+				}
+			}
+			return true;
+		}
+		return !$restricted && ($v['scope'] === 'cloud' || ($v['scope'] === 'public'
+			&& $this->config->getAppValue('core','shareapi_allow_links','yes') === 'yes'
+			&& $this->config->getAppValue('core','shareapi_enforce_links_password','no') !== 'yes'));
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/matches/{id}/action', requirements: ['id' => '\d+'])]
+	public function action(int $id): JSONResponse {
+		$m = $this->mine($id);
+		if (!$m) {
+			return $this->err(404, 'Partie nicht gefunden');
+		}
+		$b = $this->body();
+		if (($b['action'] ?? '') === 'propose') {
+			$b['scope'] ??= '';
+			$b['target'] = in_array($b['scope'], ['user','group'], true) ? ($b['target'] ?? '') : '';
+			if (!$this->canStream($b, $m)) {
+				return $this->err(403, 'Freigabe nicht möglich');
+			}
+		}
+		if (($b['action'] ?? '') === 'approve' && ($v = Broadcast::summary($m)) && !$this->canStream($v, $m)) {
+			return $this->err(403, 'Freigabe nicht möglich');
+		}
+		try {
+			return new JSONResponse($this->matches->action($m, $this->uid, $b));
+		} catch (\DomainException $e) {
+			return $this->err(409, 'Partie geändert');
+		}
+	}
+
+	#[PublicPage]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/watch')]
+	public function watch(): DataDisplayResponse {
+		$nonce = base64_encode(random_bytes(18));
+		$html = str_replace('__NONCE__', $nonce, file_get_contents(__DIR__.'/../../templates/watch.html'));
+		$csp = new EmptyContentSecurityPolicy();
+		$csp->addAllowedScriptDomain("'self'");
+		$csp->useJsNonce($nonce);
+		$csp->allowInlineStyle(true);
+		$csp->addAllowedConnectDomain("'self'");
+		$csp->addAllowedFrameAncestorDomain("'self'");
+		$r = new DataDisplayResponse($html, 200, ['Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>'no-store','Referrer-Policy'=>'no-referrer']);
+		$r->setContentSecurityPolicy($csp);
+		return $r;
+	}
+
+	#[PublicPage]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/watch/{id}', requirements: ['id' => '\d+'])]
+	public function stream(int $id): JSONResponse {
+		$ticket = (string)$this->request->getHeader('X-Chess-View');
+		$m = $this->matches->get($id);
+		$v = $m ? Broadcast::summary($m) : null;
+		$user = $this->uid !== '' ? $this->users->get($this->uid) : null;
+		$groups = $user && ($v['scope'] ?? '') === 'group' ? $this->groups->getUserGroupIds($user) : [];
+		if (!Broadcast::permits($v, $ticket, $this->uid, $groups) || !$this->canStream($v, $m)) {
+			return $this->err(404, '–');
+		}
+		$r = new JSONResponse(Broadcast::snapshot($m, $this->matches->moves($m),
+			$this->matches->name($m['white']), $this->matches->name($m['black'])));
+		$r->addHeader('Cache-Control', 'private, no-store');
+		return $r;
 	}
 
 	/** Gegnersuche. Hält sich an die Freigabe-Einstellungen: nur Gruppenmitglieder, wenn die Verwaltung das so eingestellt hat. */

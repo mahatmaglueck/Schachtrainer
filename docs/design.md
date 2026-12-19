@@ -1,20 +1,52 @@
 # Designhandbuch Schachtrainer
 
+## Verbindlich für die mobile Hauptansicht
+
+Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Unter 600 px stehen die freien Übungen, Wiederholungen, Sonderaufgaben, Nebenabenteuer und die Kapitelübersicht in zwei gleich breiten Spalten. Die aktuelle Station und die wichtigste Planaktion dürfen beide Spalten nutzen. Das Brett bleibt quadratisch und so groß wie möglich.
+
+- Touchziele mindestens 44 × 44 px. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. In Kapiteln die Anzahl selbst gelöster und mit Hilfe geübter Inhalte getrennt zeigen. Die vollständigen Nachweise sind über „Beschreibung“ erreichbar. Keine feste Maximalhöhe, kein Abschneiden. Für die deutschen Testdaten maximal 96 px pro freier Übung und unter 200 px pro regulärer Reisekarte prüfen.
+- „Beschreibung“ öffnet die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
+- Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Bei einer deaktivierten Talk-Integration bleibt Platz zwei frei. Beim Abschluss sind passende Folgeaktionen erlaubt.
+
+| Ansicht | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Bot | Ende | Tipp | Teilen | Notizen |
+| Nextcloud | Ende | Chat | Teilen | Notizen |
+| Fehleranalyse am Fehler | Lösen | Chat | Teilen | Weiter |
+| Fehler-Puzzle, Taktik, Tagesrätsel, eigene Fehler | Tipp | Chat | Teilen | Weiter |
+
+„Weiter“ ohne Lösung gibt keinen Lösungsnachweis. Ein Tipp führt von der Denkfrage über das markierte Ausgangsfeld zur Lösung. Die kostenfreie Denkfrage der Botpartie respektiert die Einstellung zur Denkroutine. Für die Lösung derselben Stellung wird kein zweiter Bot-Tipp abgezogen.
+
+
 Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln. Vor der Umsetzung festlegen, welche Aufgabe die Seite erfüllt und welche Aktion als Nächstes sinnvoll ist.
+
+In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeile. Nur zusätzlicher Inhalt wie der Episodenfortschritt bekommt eine weitere Zeile. Die acht Spielfelder je Reihe liegen mittig in der Brettspalte. Die Randzahlen zählen beim Zentrieren nicht mit. Zugpunkte bleiben auch bei Berührung und Hinweisen sichtbar.
+
+Unter 600 px zeigt das Profil Spielername, Elo, Taktikwertung und Trainingsserie. Zeitreihen im Verlauf sind einzeln umschaltbar, ab 600 px gemeinsam sichtbar. Mobile Bedienelemente mindestens 44 px hoch. Beschriftungen dürfen umbrechen.
+
+### Laufende Botpartien
+
+Unter dem Spielstatus steht dieselbe Werkzeugleiste wie bei Freundespartien. Ende, Tipp, Teilen und Notizen behalten ihre Plätze. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
+Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
+
+### Freundespartien in Nextcloud
+
+Unter dem Spielstatus steht eine einzige Zeile mit Ende, Chat (bei aktivem Talk), Teilen und Notizen. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
+Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Züge und Ergebnis. Die Verzögerung hält zwei Halbzüge und nach Ende 60 Sekunden zurück. Freigaben können beide Seiten entziehen. Ein kopierter Stellungslink ist eine statische Kopie einschließlich des bewusst eingegebenen Kommentars. Private Notizen verlassen die App nur nach ausdrücklicher Auswahl. Dateien sind Exporte, externe Änderungen haben Vorrang.
 
 ## 1. Aufgaben und Reihenfolge
 
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
 | Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor und Trainingsstart | Reisevorschau |
-| Trainieren | Was möchte ich verbessern? | Tagesplan, nächste Übung und Jahreskalender | Freies Training, Herausforderungen und gewählte Übung am Brett |
+| Trainieren | Was möchte ich verbessern? | Lernziel und eine startbare Übung | Jahreskalender, freies Training und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielart und spielbereiter Gegner oder laufende Partie | Gegnerwahl, Farbe, Bedenkzeit, Rivalen, Fernschach, Live und Turnierleitung |
-| Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
+| Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter Sonderaufgaben und einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
 | Profil | Was habe ich gelernt? | Profilkopf, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
 
 - **Heute** führt über „Tagesplan ansehen“ in denselben Bereich wie der Reiter „Trainieren“. Die Zugnavigation am Brett entfällt, wenn beide Richtungen gesperrt sind. Die Startaktion steht vor den Aufgaben und dem Kalender. Der Kalender nutzt Goldstufen, die Flamme bleibt grün. Höchstens drei Aufgaben zählen für den Tagesplan. Freies Training und Herausforderungen sind getrennt erreichbar. Erst die Wahl einer Übung öffnet das Brett. Der Rückweg führt zur Trainingsübersicht.
 - **Eine Entscheidung je Bereich.** Eine zusammengehörige Gruppe wie eine Aktionszeile, ein Dialog oder eine Karte hat höchstens eine sichtbare Hauptaktion. Gleichwertige Alternativen bleiben neutral. Kein zweiter hervorgehobener Startknopf für dasselbe Ziel.
-- **Feste Kopfzeile.** Navigation (`#sw`) und Zahnrad bzw. Fokus-Knopf stehen in jeder Ansicht an derselben Stelle und in derselben Größe. Breitere Inhalte wie „Heute“ verbreitern nur den Inhalt, nie die Kopfzeile (`.top` max. 960 px minus Seitenrand). Die Browserprüfung vergleicht die Position in allen Ansichten („Menü springt“).
+- **Feste Kopfzeile.** Navigation (`#sw`) und Platz für den Fokus-Knopf (`#boardAction`) stehen in jeder Ansicht an derselben Stelle und in derselben Größe. Breitere Inhalte wie „Heute“ verbreitern nur den Inhalt, nie die Kopfzeile (`.top` max. 960 px minus Seitenrand). Die Browserprüfung vergleicht die Position in allen Ansichten („Menü springt“).
 - **Platz auf kleinen Geräten.** Bei 390 px die Hauptinhalte untereinander anordnen. Lange Namen und übersetzte Texte dürfen umbrechen. Nur klar erkennbare Teilbereiche wie eine Reiterleiste oder die Karte dürfen horizontal scrollen. Die untere Navigation darf das Ende der Seite nicht verdecken.
 - **Zusatzinformationen** erst nach der Hauptaufgabe zeigen. Eine lange Liste durch Filter, eine Detailansicht oder ein aufklappbares Element gliedern. Neue Inhalte ersetzen vorhandene Bausteine am selben Ort, wenn sich die Ansichten gegenseitig ausschließen.
 
@@ -22,6 +54,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 - Bei jeder Breite stehen Richtungspfeile und Kartenwerkzeuge in zwei Gruppen unter der Karte. Über 620 px zeigt die Übersicht zwischen den Gruppen den Kartenausschnitt. Bei Platzmangel umbrechen, Tippflächen erhalten. Beim Auf- und Zuklappen bleibt die Kartenmitte soweit am Kartenrand möglich erhalten. Der Fokus folgt dem Umschaltknopf. Escape klappt die Karte nur bei Fokus innerhalb der Karte ein.
 - Held, Kapitelfortschritt und der nächste Reiseschritt bleiben vorn. Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste „Nebenabenteuer“ genau einmal (`nbList`). Eine gemeinsame Datenquelle (`nbItems`) bestimmt Sichtbarkeit, Reihenfolge und Status. Im geöffneten Kapitel erscheinen nur zugehörige freigegebene Abenteuer, niemals zusätzlich die Gesamtliste. Ohne Einträge entfällt die Überschrift. Das Tagebuch bleibt frei von dieser Liste.
+- „Reise → Sonderaufgaben“ steht unter Karte bzw. Kapiteln vor den Nebenabenteuern. Tagesepisode und persönliche Wochenquest ab Taktikfreigabe, Saisonkapitel ausschließlich hier, Tagesrätsel ab Stufe 6. Kurze Kalenderabenteuer, Rivalen und Minispiele bleiben bei den Nebenabenteuern. Die Episode öffnet zuerst die Geschichte. Nach zwei verschiedenen gelösten Aufgaben bleibt die Auflösung für den Tag lesbar. Auf dem Brett bleibt „Reise“ aktiv. Rückkehr über „Sonderaufgaben“.
 - Minispiele sind Nebenabenteuer der Reise. Eine separate Leiste „Minispiel-Stationen“ gibt es nicht (Prüfung „Keine Minispiel-Leiste“). Kein weiterer Einstieg unter Spielen, Training, Tagebuch oder am Brett. Spielen behält Bots, Freunde und Live. Die Karte zeigt keine zusätzlichen Abzweig-Knöpfe für Nebenabenteuer.
 - Für alle Arten dieselbe Kachel `nbTile`: `.hjch.nb` mit `.hjcht` in `.jrExtra`, wie `hjChapterTile`. Links steht das vorhandene Szenenbild oder Porträt, ersatzweise ein vorhandenes Symbol. Rechts folgen Art mit `icon(name)`, Titel und Status. Jedes Abenteuer hat genau einen neutralen Button über die gesamte Fläche. Keine verschachtelten Aktionen. Nur der nächste Hauptschritt erhält `.btn.pri`.
 - Die Tabelle legt die Reihenfolge fest. Auch bei zwei Spalten gilt zeilenweise dieselbe Lese- und Fokusfolge. Bei Gleichstand entscheidet die Reihenfolge im Kapitel- bzw. Ereigniskatalog.
@@ -29,7 +62,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 | Art | Symbol | Inhalt und Reihenfolge innerhalb der Art |
 |---|---|---|
 | Nur kurz | `cal` | Kalenderblatt und Restzeit, z. B. „noch 3 Tage“. Kürzeste Restzeit zuerst. Am letzten Tag „nur heute“. |
-| Jahreszeit | `snow` im Winter | „Der gefrorene See“ und „1 von 2 Aufgaben erledigt“, aus den erledigten Schritten berechnet. |
+| Jahreszeit (Sonderaufgaben) | `snow` im Winter | „Der gefrorene See“ und „1 von 2 Aufgaben erledigt“, aus den erledigten Schritten berechnet. |
 | Rivale | `swords` | Kapitel-Revanche (`hjRevs`): Name und wirksamer Bonus, z. B. „Kai · +100 Elo“, Status „Revanche“. Je Figur höchstens eine, in Reiseabfolge. Die „Rivalen sind zurück“-Karte bleibt unter Spielen → Bots. |
 | Minispiel | `puzzle` | Spielname, Standardgegner und Ort, danach ★★☆. Nur mit `mgOpen` freigegebene Spiele in Kapitelfolge. Sterne über `mgStars` aus `HJ.s.mg[id].st`, fehlender Wert entspricht ☆☆☆. Zugänglicher Text „2 von 3 Sternen“. |
 | Bald verfügbar | `cal` und `lock` | Titel und „Gesperrt · ab 21. Dez.“. Frühester Beginn zuerst. Nativ deaktivierter Button ohne Startfunktion. Titel, Datum und Schloss bleiben lesbar. |
@@ -45,7 +78,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 - „Schlagen oder warten?“ steht im freien Training und kann im Tagesplan erscheinen. Alle Aufgaben verwenden das Hauptbrett, die Aufgabenkarte und die Aktionszeile. Beide Entscheidungen sind neutral. Nach der Lösung führt eine Hauptaktion weiter.
 - Den ersten Versuch ohne Hilfe und das Wiedererkennen derselben Idee an einem späteren Tag in einer anderen Stellung getrennt zählen. Nach einem Tipp oder Fehlversuch bleibt die Aufgabe eine Übung. Niemals eine zweite Taktikwertung senden.
-- Unter Herausforderungen darf die letzte unterstützte Taktik erneut spielbar sein. Ein Damenmatt aus einer freien Partie erst nach legaler Rekonstruktion des tatsächlichen Mattzugs anbieten. Daraus keine Aussage über die allgemeine Spielstärke ableiten.
+- Unter „Wiederholen“ darf die letzte unterstützte Taktik erneut spielbar sein. Ein Damenmatt aus einer freien Partie erst nach legaler Rekonstruktion des tatsächlichen Mattzugs anbieten. Daraus keine Aussage über die allgemeine Spielstärke ableiten.
 - Bei Reiseaufgaben genau das Endspiel oder die geforderten Motive prüfen. Eine Stellung liefert höchstens einen Nachweis pro Aufgabe. Bereits abgeschlossene Schritte und gespeicherte Tagespläne bleiben erhalten.
 - Die sichtbare Rückmeldung („Ohne Hilfe“, „Gelöst – mit Hilfe.“, „Lösung angesehen.“) beruht nur auf Tipps und Fehlversuchen dieser Stellung. Die Information über die ganze Runde wird getrennt geführt und entscheidet allein über Trainerprüfungen. Eine Prüfung schaltet erst nach einer vollständig selbstständigen Runde frei.
 - Tipp und Lösung sind getrennte Aktionen. Tipps lenken die Aufmerksamkeit in Stufen (Fluchtfelder, deckende Figur, ziehende Figur) und simulieren keinen Zug. „Lösung zeigen“ erscheint erst nach dem ersten Tipp und nennt Zug und Grund. Jede Aussage wird aus der Stellung abgeleitet und im Test an der Stellung geprüft. Der erste Tipp beendet den selbstständigen Versuch. Eine vorgespielte Lösung ist kein Erfolg ohne Hilfe.
@@ -99,6 +132,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Reisegegner dürfen vor der freien Partie einen kurzen Satz sagen. Beim Fortsetzen, für eigene Bots und für den Schatten entfällt die Einladung. Begrüßungen verdecken das Brett nie. Ergebnisbilder bleiben an die beendete Partie gebunden.
 
 - Beim selbstständigen Wiederholen von Eröffnungen Tipp, Abweichung von der Variante und fehlerfreien Versuch unterscheiden. Nur die gleiche Variante, Farbe und Abschnittslänge vergleichen. Eine abweichende Fortsetzung ist kein Beleg für einen schlechten Schachzug. Fortschritt als Text mit Haken anzeigen, ohne das Brett zu verdecken.
+- „Deine Fehler“ trennt die frühere Fehlerart vom aktuellen Auftrag „Finde den besten Zug“. Die Überschrift bleibt bei Hinweisen neutral. Vergleiche den damaligen Zug mit dem tatsächlich gespielten oder gezeigten Lösungszug aus identischer Stellung. Nenne nur überprüfbare Folgen. Keine erfundene Gegnerantwort bei Altbeständen. Als ungedeckte Figur zählt hier nur eine geschlagene Leicht- oder Schwerfigur ohne legalen direkten Rückschlag und ohne eigenen Schlag unmittelbar davor.
 - „Deine Fehler“ unterscheidet leere Ergebnisse („Meine Partien“), fehlgeschlagene Abrufe („Erneut versuchen“) und abgeschlossene Aufgabenserien („Zurück zum Training“). Verspätete Ergebnisse dürfen die neue Auswahl nicht ersetzen.
 
 ### Wertung, Brett und Dialoge
@@ -128,7 +162,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Verbindliche Regeln für Heute
 
-- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben „Tagesplan ansehen“, sonst „Trainieren“. Sie öffnet die Planübersicht (`tdGoPlan`) und fokussiert `#trainingStart`, ohne eine Übung zu starten.
+- `#tdgo` ist die einzige goldene Aktion. Bei offenen Aufgaben startet sie die nächste Übung direkt. Der sekundäre Link „Tagesplan ansehen“ öffnet die Übersicht und fokussiert `#trainingStart`. Bei abgeschlossenem Plan führt die Hauptaktion zu „Trainieren“.
 - Daneben die Restdauer (`tdMinsLeft`): Summe der offenen `min`, angefangene Taktik anteilig nach `target`/`solved`, einmal aufgerundet. Bei unbekannter Dauer keine Schätzung, nach Abschluss keine Dauer.
 - `#tdreise` ist genau ein neutraler Knopf über die ganze Vorschau. Nach dem Finale keine Kapitelnummer.
 
@@ -140,10 +174,10 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Profil nach Fähigkeiten und Partiefehler ab 1.70.0
 
-- „Deine Entwicklung“ gliedert sich in fester Reihenfolge: belegte Fähigkeiten (`studyProfile`), aktueller Übungsbedarf (`devHTML`), passende nächste Übung (`chainHTML`), Verlauf (Woche und Kurven). Auszeichnungen folgen darunter. Jede Aussage nennt Nachweis, Stichprobe und Zeitraum (`prof.proof`, `prof.practised`, `dev.*`, `chain.source`).
+- „Deine Entwicklung“ zeigt genau eine Auswahl aus „Meine Stärken“, „Fortschritte“, „Übungsbedarf“ und „Nächster Schritt“. Mobil stehen die vier Schaltflächen in zwei Spalten. Eine konkrete Partieübung oder die erste Lernprobe öffnet den nächsten Schritt. Unter Stärken stehen selbstständige Nachweise. Fortschritte zeigen die erste selbstständige Lösung je Motiv, datierte Übertragung und separat Übungen mit Hilfe. „Statistik und Verlauf“ öffnet unabhängig davon Woche, Kurven, Bilanz abgeschlossener Partien mit eigener Farbe und Kalender. Auszeichnungen folgen darunter. Jede Aussage nennt Nachweis, Stichprobe und Zeitraum (`prof.proof`, `prof.practised`, `dev.*`, `chain.source`).
 - Unter drei analysierten Partien erklärt `dev.missing`, wie viele noch fehlen. Mit ausreichenden Daten ohne Muster nennt `dev.clear` den Zeitraum. Profilwert und Verlauf werden nur aus derselben Quelle und demselben Stichtag verglichen (Elo im Profilkopf = letzter Wert in `HJ.s.eloH`).
 - Partiefehler-Kette (`HJ.s.chain`): eine eigene, legal rekonstruierte Fehlentscheidung (`chainCheck`: Stellung, gegnerischer Zug, eigene Farbe am Zug, Original- und Analysezug verschieden und legal) aus der Stichprobe des Tagesplans (`chainPick` über `gameSample`/`tacticFocus`). Schritte: Originalstellung, neue Vergleichsstellung derselben Fehlerart (`OPEN` `o-save`/`o-mate`/`o-defend` in eigener Farbe), Wiederholung frühestens zwei Kalendertage später, nach Hilfe am nächsten Tag erneut, Anwendung in einer weiteren Partie.
-- Doppelte Importe zählen nicht: gleiche Stellung, gleicher Gegnerzug und gleicher eigener Zug ergeben dieselbe Kette (`chainSig`); die Quellpartie und Partien mit demselben Zeitpunkt sind keine weitere Partie. Höchstens eine offene Kette.
+- Doppelte Importe zählen nicht: gleiche Stellung, gleicher Gegnerzug und gleicher eigener Zug ergeben dieselbe Kette (`chainSig`); die Quellpartie und Partien mit demselben Zeitpunkt sind keine weitere Partie. Höchstens eine offene Kette je Motiv. Unter „Nächster Schritt“ genau eine Hauptaktion anzeigen. Wartende Motive bleiben unter „Fortschritte“ sichtbar.
 - Anwendung nur aus Partien nach dem Lösen der Originalstellung, mit Farbe und Analyse. `summary.occ` zählt je Fehlerart Gelegenheiten und genutzte Gelegenheiten in sicher bewerteten eigenen Zügen (Regelprüfung ohne Engine-Tiefe, `chainOcc`). „Keine Gelegenheit“ (`chain.app.none`) steht getrennt von genutzt und verpasst. Partien ohne passende Analyse werden nur gezählt (`chain.app.raw`), nie bewertet.
 - Die Kette läuft als offene Aufgabe am Hauptbrett ohne Motiv vor dem ersten Zug. Nur der Analysezug gilt sicher als gut, der eigene Partiezug als Fehler; andere Züge nur bei Matt oder zugelassenem Matt bewertet, sonst ohne Wertung. Rückweg ins Profil. Ein Abbruch speichert nichts. Keine Einträge in `HJ.s.study.mixed`.
 
@@ -152,7 +186,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Bewertung und Hilfe nutzen dieselbe Entscheidung je Aufgabentyp (`openDecide`: offene Aufgaben `openJudge`, Partieketten `chainJudge`). Erna führt nur einen Zug vor, den die Aufgabe als gut wertet; bei Partieketten zuerst den belegten Analysezug. Ohne sicher gute Lösung gibt es nur die Denkfrage, keine erfundene Empfehlung. Theo darf einen falschen Kandidaten als Auswahl neben einen guten stellen.
 - „Fehler“ nur mit sicherem Nachweis: zugelassenes Matt in einem Zug, verpasstes vorhandenes Matt in einem Zug oder Materialverlust nach vollständigem Schlagabtausch auf dem Feld (`openSee`, legale Züge, Fesselungen eingeschlossen). Schach, Umwandlung, Bauernvorstoß ab der sechsten Reihe, eigenes Matt, eigenes Schach oder ein Rückgewinn nach dem Schlag (`openBack`) machen den Fall unklar. Erzwungenes Matt in zwei (`openMate2`) gilt auch bei Materialopfer als gut. Unklare Züge zählen weder als Fehler noch als Versuch mit Hilfe.
 - Eine Gegenantwort erscheint nur, wenn sie belegt ist (Schlag mit Materialgewinn oder Matt), nie ein beliebiger legaler Zug. Keine Zugberatung außerhalb der Lernaufgaben (`openHelp` nur in `view==='study'`).
-- Partiekette: Anwendung zählt erst nach der selbstständigen Wiederholung (`chainFrom`), frühere Beobachtungen bleiben getrennt sichtbar (`item.apps`, `chain.app.early`). Eine verpasste Gelegenheit führt zu „erneut üben“ (`again`), danach zählt die nächste Partie. Gewechselt wird erst bei `chainNext = 'done'`. `item.app` bleibt die erste Beobachtung wie in 1.70.0.
+- Partiekette: Anwendung zählt erst nach der selbstständigen Wiederholung (`chainFrom`), frühere Beobachtungen bleiben getrennt sichtbar (`item.apps`, `chain.app.early`). Für den Nachweis zählen mindestens drei Gelegenheiten mit mindestens zwei Dritteln Erfolgen insgesamt und Treffern in zwei verschiedenen Partien. Eine Partie ohne Treffer bei vorhandener Gelegenheit oder eine zu geringe Quote ab drei Chancen führt zu „erneut üben“. Danach zählen neue Partien. Ein abgeschlossener Nachweis bleibt als datierter Meilenstein erhalten. Eine ausstehende Partie oder spätere Wiederholung darf andere Motive nicht blockieren. Begonnene Vergleiche und fällige Wiederholungen haben Vorrang. Selbstkorrektur ohne Tipp separat ausweisen. Bei alten uneindeutigen Einträgen keine Hilfe unterstellen. `item.app` bleibt die erste Beobachtung wie in 1.70.0.
 - Tagesplan: Gesamtrestzeit (`tdMinsLeft`) auf Heute und im Plankopf, Einzelzeit (`tdTaskMin`) in Aufgabenzeile und erster Aktion. Unbekannte Zeiten entfallen.
 
 ### Offene Stellungen und Denkroutine ab 1.72.0
@@ -197,7 +231,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 ### Orientierung (1.64.0)
 
-- Trainieren: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Herausforderungen und Kalender folgen dahinter. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
+- Trainieren: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Unter 600 px stehen die acht freigeschalteten Angebote in zwei Spalten. Der Plan öffnet Hinweise und weitere Übungen auf Wunsch. „Beschreibung“ wechselt zur einspaltigen Liste mit Erklärungen. Die Wochenleiste schließt das Training ab. Der Jahreskalender öffnet im Profil unter der Anzahl aktiver Tage. Größere Ansichten behalten den Kalender im Training. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
 - Belegter Grund (`tdReason`): Der Mentor nennt für die erste offene Aufgabe nur, was gespeichert ist – Datum der Lernprobe, letzter Übungstag einer Eröffnung (gleiche Farbe), Endspiel mit Hilfe oder noch ungelöst, Datum der laufenden Partie. „Gestern“ nur, wenn der lokale Tag genau gestern ist. Ohne Daten bleibt der Text neutral. Heute und Trainieren zeigen denselben Grund und starten dieselbe gespeicherte Aufgabe.
 - Lernprobe ab zwei Spalten (`body.brett2`): rechts Mentor (`#studyco`), Frage, Hilfe, Aktion und Rückmeldung als eine Gruppe; leere Zeilen ausgeblendet. Darunter bleibt die bisherige Anordnung.
 - Spielen: Zum gewählten Gegner die eigene Bilanz aus gespeicherten Ergebnissen, sonst der Vergleich mit der eigenen Wertung (ab 10 gewerteten Partien), sonst nichts. Keine Aussage über Spielstil. Eine laufende Partie hat Vorrang.
@@ -210,12 +244,13 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Am Brett steht die aktuelle Handlung vor den Eröffnungsplänen. Repertoire und Hintergrund lassen sich getrennt öffnen. Die Zahl der Aufgaben bleibt sichtbar. Die fünf Denkfragen erscheinen mit dem aktiven Schritt erst auf Wunsch.
 - Beim Rückblick gilt der gespeicherte Ausgang der Station. Übersprungene Schritte erhalten keine Siegesgeschichte. Ein früherer Sieg über einen Rivalen sagt nichts über das Ergebnis der letzten Begegnung aus.
 
-- Im Taktiktraining stellt der aktive Trainer eine kurze Leitfrage. Missionshinweise und „Deine Fehler“ behalten ihren eigenen Einstieg. Gustav nennt die Ziellinie, Erna markiert gleich die Figur, Theo unterscheidet Schach, Schlagzug und ruhigen Zug. Fridolin siezt und nennt die Zahl der legalen Züge mit der gesuchten Figur. Irina nennt die Zahl der legalen Antworten. Alle Hinweise beziehen sich auf die hinterlegte Variante.
+- Im Taktiktraining stellt der aktive Trainer eine kurze Leitfrage. Missionshinweise und „Deine Fehler“ behalten ihren eigenen Einstieg. Gustav nennt die Ziellinie, Erna stellt eine Leitfrage, Theo unterscheidet Schach, Schlagzug und ruhigen Zug. Fridolin siezt und nennt die Zahl der legalen Züge mit der gesuchten Figur. Irina nennt die Zahl der legalen Antworten. Alle Hinweise beziehen sich auf die hinterlegte Variante.
 - Nach dem Denkanstoß führt „Figur zeigen“ zur Markierung, erst „Lösung“ spielt die Variante vor. Ohne Trainer direkt markieren. Jede neue eigene Stellung beginnt ohne Hinweis. Bereits genutzte Hilfe zählt für die ganze Aufgabe. Keine Hilfe während einer ausstehenden Antwort. Die Sprechblase am Hauptbrett muss den ganzen Hinweis zeigen.
 
 ### Verbindliche Regeln für Spielen
 
-- Der reguläre Einstieg öffnet die Spielauswahl ohne Brett und ohne Brettaktionen (`body.spsel`). `#sotabs` verwendet `.seg.tabs` für Bots, Freunde und Live. Freischaltungen bleiben wirksam. Die Kopfzeile `.top` mit `#sw` und Zahnrad bzw. Fokusknopf bleibt in jeder Ansicht gleich groß und gleich positioniert.
+- Botpartien zeigen unter dem Brett eine einzelne Zeile mit Symbolen, übersetzten zugänglichen Namen und mindestens 40 px großen Zielen. Die Fahne öffnet eine Rückfrage mit Fokus auf Abbrechen.
+- Der reguläre Einstieg öffnet die Spielauswahl ohne Brett und ohne Brettaktionen (`body.spsel`). `#sotabs` verwendet `.seg.tabs` für Bots, Freunde und Live. Freischaltungen bleiben wirksam. Die Kopfzeile `.top` mit `#sw` und Platz für den Fokusknopf bleibt in jeder Ansicht gleich groß und gleich positioniert.
 - Die erste `.gcard` (`#scur`) bietet bei gültigem Botstand „Partie fortsetzen“, sonst den Start gegen den sichtbar benannten, verfügbaren Gegner. Einstellungen und alternative Ziele sind neutral. Je Gruppe höchstens eine `.btn.pri`. Bei 390 px bleibt die wichtigste verfügbare Aktion ohne Scrollen erreichbar.
 - Gegner, Farbe und Bedenkzeit stehen in einer gemeinsamen Ansicht (`#spsetup`). `.tbox` und `.trow` für Listen, `.seg` für Auswahlen, `.hint` für Hilfen. Sichtbarer Fokus, mindestens `--tap` je Aktion, Auswahl mit `aria-pressed` kennzeichnen. Gesperrte Figuren mit Schloss und Freischaltziel zeigen. Keine Auswahl startet eine Partie ohne Startaktion.
 - Nur Start, Fortsetzen oder Öffnen einer konkreten Partie aktiviert das vorhandene `#board`. Bestehende Modi verwenden, Erweiterungen über `EXTM` mit `extG`, `extTap` und `extCard`. Kein zweites Brett. „Zur Spielauswahl“ (`#spback`) bewahrt Partie, Reiter und Rückkehrposition. Vor einem tatsächlichen Verlust einer laufenden Partie mit `hjModal` bestätigen (`spGuard`).
@@ -233,7 +268,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - „Deine Entwicklung“ folgt auf „Meine Partien“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
 - Profilkopf und persönliche Empfehlung bleiben sichtbar. Spielstärke und Repertoire sowie Trophäen sind aufklappbar. Nur gemessene Trends zeigen. Die Bereichswahl bleibt auch ohne Messwerte verfügbar. Profiltexte umbrechen lassen.
 - Ohne gespeicherte Partien entfallen die Quellenfilter. Bei einem leeren Filterergebnis bleiben sie sichtbar.
-- Ab 1.76.0: Gibt es eine konkrete Übung aus einer eigenen Partie (`chainCur`), steht „Deine nächste Aufgabe“ mit „Übe die Stellung aus deiner Partie vom …“ zuerst, sonst gilt die Reihenfolge aktueller Stand („Selbst gelöst“ bzw. „Das hast du geübt“), belegte Veränderung („Das üben wir als Nächstes“), nächste Aufgabe. Der Verlauf mit Statistiken folgt zuletzt. Je Gruppe höchstens eine Aktion. Konkurrierende allgemeine Aufforderungen („Löse eine Lernprobe“) weichen bei vorhandener Übung einem knappen Hinweis.
+- Ab 1.76.0: Gibt es eine konkrete Übung aus einer eigenen Partie (`chainCur`), steht „Deine nächste Aufgabe“ mit „Übe die Stellung aus deiner Partie vom …“ zuerst, sonst gilt ab 1.82.0 die Auswahlregel aus dem Abschnitt „Profil nach Fähigkeiten“. Der Verlauf mit Statistiken folgt zuletzt. Je Gruppe höchstens eine Aktion. Konkurrierende allgemeine Aufforderungen („Löse eine Lernprobe“) weichen bei vorhandener Übung einem knappen Hinweis.
 - Aussagen aus Partien nutzen ausschließlich `devObs` (dieselbe Stichprobe und Motivwahl wie der Tagesplan: `gameSample`, `tacticFocus`). Die Datenlage steht in einem Satz („Für einen Trend fehlen noch n ausgewertete Partien.“), Zähler und Regeln stehen hinter „Wie wird das ermittelt?“. Ein einzelner Fehler begründet keine Schwäche. Ein bestehender Tagesplan bleibt unverändert, Detailansichten setzen nichts zurück.
 
 ### Verbindliche Regeln für Meine Partien
@@ -249,8 +284,16 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 ### Partieanalyse und Übung
 
 - „Meine Partien“ öffnet die gewählte Partie im vorhandenen Analysebereich. Der Überblick nennt die Zahl der eigenen wichtigen Momente und die Zahl der Übungsstellungen getrennt. Nur verlässliche Fehler mit einer passenden Fortsetzung und bekannte Theorieabweichungen gehören in die Übungsrunde. Theorieabweichungen sind kein Beleg für schlechte Züge.
-- „Stellungen üben“ öffnet die vorhandenen Fehler-Puzzles vor dem gespielten Zug. Noch offene und mit Hilfe gelöste Stellungen haben Vorrang. Während der Suche bleiben Bewertung und Lösung verborgen. Gibt es keine geeignete Stellung, führt die Hauptaktion zu den Momenten oder zum Nachspielen. Kein inaktiver Übungsknopf.
-- „Selbst versuchen“ verändert die dauerhafte Einstellung zum Selbstlösen nicht. Nach dem letzten Moment und nach der Übungsrunde kommt wieder der Überblick. „Meine Partien“ führt zur gewählten Zeile zurück. Eine verspätete Prüfung darf keine andere Stellung bewerten.
+- „Üben“ öffnet die vorhandenen Fehler-Puzzles vor dem gespielten Zug. Noch offene und mit Hilfe gelöste Stellungen haben Vorrang. Während der Suche bleiben Bewertung und Lösung verborgen. Gibt es keine geeignete Stellung, führt die Hauptaktion zu den Momenten oder zum Nachspielen. Kein inaktiver Übungsknopf.
+- „Lösen“ öffnet das Fehler-Puzzle beim gleichen Halbzug. Die Analyse erklärt den gespielten Zug, die belegte Folge, eine Alternative und eine Prüffrage. Nur nachspielbare Folgen markieren. Bei unsicherer Ursache neutral bleiben.
+- Für die Rundenbilanz zählt je Stellung der erste Abschluss der aktuellen Runde. Selbstständig, nach Fehlversuchen, mit Hilfe, Lösung angesehen und übersprungen getrennt ausweisen. Überspringen verändert den Verlauf nicht. Nach eingeblendeter Lösung, Tipp, geöffneter Partiehilfe oder gestellter Trainerfrage gilt eine Wiederholung lokal 24 Stunden als unterstützt. Fehlversuche gehen beim Blättern nicht verloren. Nach dem letzten Moment und nach der Übungsrunde kommt wieder der Überblick. „Meine Partien“ führt zur gewählten Zeile zurück. Eine verspätete Prüfung darf keine andere Stellung bewerten.
+
+### Persönliche Rückmeldungen am Brett
+
+- Eine Partie hat genau einen Ausgang, auch wenn Mission und Wertung sie auswerten. Nur beobachtete erste Siege erhalten ein Datum. Frühere Siege ohne Zeitstempel bleiben undatiert.
+- In der Reise stehen Begegnungen und der Einstieg in die Geschichte im Vordergrund. Hinweise zu älteren Spielständen stehen unter Profil → Deine Entwicklung → Fortschritte.
+- Die erste Puzzle-Hilfe folgt der Unterrichtsmethode des Trainers. Fragen werden auf einer Brettkopie gebildet. Die Lösung und die Wertung bleiben für alle Trainer gleich.
+- Die zusätzliche Probe setzt eine selbstständige Wiederholung und mindestens 48 Stunden Abstand zur Vergleichsaufgabe voraus. Nur eine unbekannte Stellung derselben Farbe und desselben Motivs anbieten. Übung und Anwendung in einer Partie getrennt ausweisen.
 
 ## 2. Bausteinkatalog
 
@@ -319,7 +362,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 ## Ergänzungen für 1.74.0
 
 - Bei gemischten Aufgaben bleiben erste Entscheidung und Übungsdatum erhalten. Pro Lerntag zählt der erste Versuch. Die Richtwerte für die nächste Wiederholung sind 2 Tage nach Hilfe oder Fehler, sonst 4, 8, 16 und 30 Tage. Bei erschöpftem Vorrat darf freies Üben früher auf die am längsten ruhende Stellung zurückgreifen. Spiegelungen teilen die Pause. Der 90-Tage-Test prüft Abwechslung auch nach der ersten Runde durch den Vorrat.
-- Feldkoordinaten liegen auf dem Kartenhintergrund außerhalb der Spielfläche. Pfeile, Tastaturfokus und Zugmarkierungen beziehen sich auf dieselben acht Felder. Im Fehler-Puzzle bleiben Hilfe und Überspringen erreichbar. Weitere Optionen öffnen den gemeinsamen Dialog.
+- Feldkoordinaten liegen auf dem Kartenhintergrund außerhalb der Spielfläche. Pfeile, Tastaturfokus und Zugmarkierungen beziehen sich auf dieselben acht Felder. Analyse und Fehler-Puzzle stehen im Kopf der Brettansicht. Die Analyse erklärt den gespielten Zug sofort. Das Puzzle beginnt vor dem Zug und hält die Lösung auch im Teilen-Dialog zurück. Tipp, Trainerchat, Teilen und Weiter stehen direkt in einer Symbolleiste wie bei den Spielpartien. Die PGN-Ansicht in Dateien verwendet Chessground mit denselben Figuren und Koordinaten.
 - Während einer Zugfolge ersetzt die sichtbare Wirkung die ursprüngliche Frage. Nach der Rückkehr gilt wieder die Ausgangsstellung. Bei selbstständigen Lösungen den tatsächlichen Zug und seine Wirkung erklären.
 - Selbst gelöst bezeichnet einzelne belegte Lösungen. Gefestigt gilt vorläufig ab drei verschiedenen Stellungen desselben Motivs an mindestens zwei Tagen. Für die Anwendung ist ein Beleg in einer Partie nötig. Ohne Nachweise die Lernprobe anbieten und ergänzende Informationen einklappen.
 - Nach drei verschiedenen Stellungen und drei selbstständigen Erfolgen zuletzt steht nur noch die kurze Selbstfrage. Nach fünf bleibt die Frage auf Wunsch abrufbar. Die bestehende Rückkehr bei Schwierigkeiten bleibt erhalten. Der Tagesplan erklärt die älteste fällige Wiederholung nur anhand eines gespeicherten Ergebnisses.
@@ -341,7 +384,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 
 ## 1.79.0 – Benachrichtigungen im Profil
 
-- Der aufklappbare Bereich „Nextcloud-Benachrichtigungen“ ist nur in der Nextcloud sichtbar. Einstellungen erst beim Öffnen laden. Gruppen mit Legende und Symbol für Reise, Spielen und Trainieren. Jede Zeile ist als Ganzes bedienbar. Schmale Ansichten stapeln die Gruppen. Eine Speicheraktion, Status direkt daneben.
+- Unter „Nextcloud → Persönliche Einstellungen → Schachtrainer“ liegt der aufklappbare Bereich „Nextcloud-Benachrichtigungen“. Er ist nur in der Nextcloud sichtbar. Einstellungen erst beim Öffnen laden. Gruppen mit Legende und Symbol für Reise, Spielen und Trainieren. Jede Zeile ist als Ganzes bedienbar. Schmale Ansichten stapeln die Gruppen. Eine Speicheraktion, Status direkt daneben.
 - Keine vorausgewählten Kategorien. Ruhezeit in der angezeigten Zeitzone, ab einschließlich Start bis ausschließlich Ende. Gleiche Stunden deaktivieren die Ruhezeit. Spieleanfragen und Zugmeldungen behalten die bisherigen Regeln.
 - Ein Link startet keine Aufgabe und ersetzt keinen Spielstand. Rivalen führen zur Auswahl unter Bots. Kalender und Winter führen zum offenen Kapitel, nach Ablauf zur Reise. Neue Trainer öffnen die Auswahl. Eine Pause oder ein belegter Lernfortschritt führt zum Tagesplan. Nachbesprechungen prüfen beim Öffnen erneut die Freigabe.
 - [Didaktik der Meldungen](didaktik.md) beachten. Bei Änderungen die Profilansicht in beiden Farbschemata bei 390, 768 und 1280 Pixeln prüfen. Bei deaktivierten Kategorien darf auch während der nächsten Hintergrundläufe keine Meldung entstehen.
@@ -352,3 +395,19 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Ruhezeit, Zeitzone, Tageslimit und die Ausnahme für persönliche Einladungen direkt bei den Einstellungen erklären. Gleiche Anfangs- und Endzeiten deaktivieren die Ruhezeit. Speicherung und Fehler im selben Bereich melden.
 - Eine Meldung öffnet eine Ansicht. Aus einer Pause oder einer bestätigten Fähigkeit entsteht ein einmaliges, neutrales Angebot über dem Tagesplan. Nur die Übungszeile öffnet die Stellung. Die bisherige Hauptaktion des Tagesplans und der Rückweg bleiben erhalten.
 - Die Beispiele entsprechen den fünf Stimmen aus dem [Didaktikhandbuch](didaktik.md). Die Prüfung umfasst die aufgeklappte Vorschau und den Wiedereinstieg in drei Breiten und beiden Farbschemata. Beim Prüfen des Rückwegs sicherstellen, dass eine angefangene Partie erhalten bleibt.
+
+### Vorgaben und Lernpartien
+
+„Schritt für Schritt“ steht ausschließlich unter „Trainieren“ → „Freies Training“ → „Anwendung“. Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheint die Übung eingeklappt. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
+
+### 1.82 · Eine Hauptaufgabe je Ansicht
+
+- Heute nennt die Aufgabe vor dem Weg zum Tagesplan. Nur der Name öffnet die Trainerwahl. Das Porträt ist dekorativ.
+- Trainieren zeigt die nächste Aufgabe mit Dauer und Beschreibung genau einmal. Nur der Startknopf öffnet diese Aufgabe. Andere Aufgaben behalten ihren ursprünglichen Index. Nach einem Erinnerungslink ist die Einzelstellung die Hauptaktion, bis der Tagesplan geöffnet wird.
+- Spielen zeigt vor dem Start entweder die passende Lernfrage oder die Einladung des Gegners. Die Bilanz folgt unter der Auswahl. Fortsetzen hat Vorrang.
+- Reise betont auf der Karte die gewählte Station. Nach Abschluss der Reise bleibt der Neustart auf der Karte eine Nebenaktion.
+- Profil hebt höchstens eine konkrete Übung in der Entwicklung hervor. Die Wochenbilanz bleibt in der Überschrift des aufklappbaren Verlaufs sichtbar. Aktualisierungen erhalten dessen offenen Zustand.
+
+### Persönlicher Unterricht in Taktik und Fehler-Puzzles
+- Die Rückfrage nach einem Versuch bezieht sich nur auf den versuchten Zug. Nach der Lösung führt eine aufklappbare Frage zum ersten eigenen Lösungszug. Erna prüft Schläge auf das Zielfeld, Gustav das frei gewordene Feld, Theo Schachgebote, Fridolin andere legale Züge derselben Figur und Irina die Zahl legaler Antworten. Legal bedeutet nicht gleich gut.
+- Ohne KI gibt es im Chat eine lokale Feldaufgabe zum sichtbaren Brett. Sie liest keine Lösungsvariante. Nur das bewusste Aufdecken in einer offenen Übung zählt als Hilfe. Bei Stellungswechsel oder neuem Versuch die Antwort verbergen. Kein Zugriff aus laufenden Fernpartien.

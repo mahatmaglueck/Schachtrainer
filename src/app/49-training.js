@@ -35,7 +35,14 @@ function trainingStreak(days,today){
  while(days[last-n])n++
  return n
 }
-function trainingHero(){
+function trainingWeek(today,history){
+ const weekday=new Intl.DateTimeFormat(LANG,{weekday:'short',timeZone:'UTC'})
+ return Array.from({length:7},(_,i)=>{
+  const day=today-6+i
+  return `<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`
+ }).join('')
+}
+function trainingHero(compact=false){
  const today=trainingDay(Date.now()),days=trainingHistory(today),n=trainingStreak(days,today)
  const date=i=>new Date(i*86400000)
  const format=opts=>new Intl.DateTimeFormat(LANG,{timeZone:'UTC',...opts})
@@ -57,6 +64,7 @@ function trainingHero(){
  <div class="trainingFire">${icon('flame')}<strong>${n===365?'365+':n}</strong>
  <b>${esc(n===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</b>
  <span>${esc(T('train.record'))} · ${record}</span></div>
+ ${compact?`<div class="trWeek trMobile">${trainingWeek(today,days)}</div>`:''}
  <div class="trainingYear"><b>${esc(summary)}</b>
  <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({length:7},(_,i)=>`<small>${i%2?'':esc(weekday.format(date(monday+i)))}</small>`).join('')}</div>
  <div class="trainingScroll" tabindex="0" role="region" aria-label="${esc(summary)}">${weeks}</div></div>
@@ -127,7 +135,7 @@ function trainingOptions(){
   ['study','swords',T('learn.title'),T('tile.goal.study'),()=>studyStart(studySet()),'basics',studySummary()],
   ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
   ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
-  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?T('tv.l.mot.'+kind):''],
+  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?ownFilter(kind):''],
   ['game','chart',stT(['Partieanalyse','Game analysis']),T('tile.goal.game'),()=>tvGo('games'),'apply'],
   ['open','compass',T('open.tile'),T('tile.goal.open'),()=>studyStart('open'),'apply',T('open.sub')],
   ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],
@@ -142,7 +150,7 @@ function trainingLaunch(item){
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
  if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
   trainingCurrent=item.id
-  $('trainingLabel').textContent=item.t
+  if(item.action!=='tac')$('trainingLabel').textContent=item.t
  }
 }
 let trainingCurrent=null,trainingPending=null
@@ -155,17 +163,34 @@ function trainingBar(v){
  }
  const bar=$('trainingBar')
  bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
+ if($('tacHeading')){
+  document.querySelector('.bwrap .otop').prepend($('otitle'))
+  document.querySelector('.bwrap .zeval').append($('oprogtx'))
+ }
+ document.body.classList.toggle('tacticView',v==='taktik')
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- $('trainingBack').onclick=()=>goTab('train')
+ if(v==='taktik'&&epRun){
+  $('trainingBack').textContent=T('journey.special')
+  $('trainingBack').onclick=epBack
+  $('trainingLabel').textContent=epRun.t
+ }else $('trainingBack').onclick=()=>goTab('train')
+ if(v==='taktik'&&window.__NC){
+  const back=$('trainingBack'),heading=document.createElement('div')
+  back.title=back.textContent
+  back.innerHTML=icon('chevron')+'<span class="vh">'+esc(back.title)+'</span>'
+  heading.id='tacHeading'
+  heading.append($('otitle'),$('oprogtx'))
+  back.after(heading)
+ }
 }
 function trainingResult(){
  if(!trainingCurrent)return
  const {tasks}=tdPlan(),current=tasks.find(t=>t.id===trainingCurrent)
  if(!current)return
  const label=$('trainingLabel')
- if(!current.done){label.textContent=current.t+(current.s?' · '+current.s:'');return}
+ if(!current.done){label.textContent=current.action==='tac'?(current.s||''):current.t+(current.s?' · '+current.s:'');return}
  trainingCurrent=null
  const next=tasks.find(t=>!t.done)
  label.classList.add('trSuccess')
@@ -194,60 +219,60 @@ function bellPracticeItem(kind){
  return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
   s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
 }
-function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
- // Nur tatsächlich geöffnete Saisonkapitel, bereits geplante Aufgaben nicht doppelt zeigen.
- if(stgCur()>=2)for(const chapter of hjSideOpen()){
-  if(tasks.some(t=>t.nar===chapter.id))continue
-  extras.push({ic:'cal',t:HL(chapter,'t'),s:hjSideLbl(chapter),done:!hjSideActive(chapter),
-   go:()=>{HJ.open=chapter.id;HJ.diary=false;HJ.read=null;goTab('held')}})
- }
- // Wiederholungen stehen direkt unter dem Plan, nicht bei den Herausforderungen.
+function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
- const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
+ const jump=`<p class="trJump">${first?`<button type="button" class="pvlink trMobile" id="trPlanToggle" aria-expanded="false" aria-controls="trPlanList trCue">${esc(T('train.plan'))} ${icon('chevron')}</button>`:''}<button type="button" class="pvlink" id="trJumpFree"><span class="tvDesktop">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</span><span class="trMobile">${esc(T('train.free'))} ${icon('chevron')}</span></button></p>`
  const reason=first&&(first.practice?first.f:tdReason(first))
  const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span>${say?`<p>${esc(say)}</p>`:''}</div></div>
- ${first?`<p class="trFirst" id="trainingFirst"><span>${esc(T('train.first'))}</span> <b>${esc(first.t)}</b>${tdTaskMin(first)?` · <span class="trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</p>`:''}</div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
+ </div>
  <div class="trSteps">
- ${first?`<button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>`:`<p class="trDone">${icon('check')} ${esc(stT(['erledigt','done']))}</p>`}
+ <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
+ <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
+ <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
+ <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
  ${reason&&!say.includes(reason)?`<details class="openingMore"><summary>${esc(T('path.reason'))}</summary>${esc(reason)}</details>`:''}
- ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
+ ${jump}<ol class="tdlist" id="trPlanList">${tdRows(tasks,0,first)}</ol>
  </div></div></section>`:''
- const groups=['basics','apply','prep'].map(g=>`<div class="trGroup"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
+ const groups=['basics','apply','prep'].map(g=>`<div class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
  const ext=tasks.length?'':jump
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
- ${plan}${ext}
+ ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
- <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
- ${extras.length?`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length+repeats.length)}</ul></section>`:''}
- ${trainingHero()}`
+ <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3><button type="button" class="trMobile pvlink" id="trExplain" aria-expanded="false">${esc(trRaw('Beschreibung'))} ${icon('chevron')}</button>${groups}</section>
+ ${trainingHero(true)}`
+ if(repeats.length)mobileDetails(el.querySelector('.trRepeat .tdlist'),'trRepeatChoices',el.querySelector('.trRepeat h3'))
  trainingCalendar(el)
  stgApply()
- if($('bellPractice'))$('bellPractice').onclick=()=>{
-  const item=bellPractice
-  if(!item||view!=='training')return
-  bellPractice=null
-  trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
+ if($('bellPractice')){
+  const alternative=el.querySelector('.trAlternative')
+  const entry=$('bellPractice'),start=$('trainingStart')
+  const sync=()=>{
+   entry.classList.toggle('pri',!alternative?.open)
+   start?.classList.toggle('pri',!!alternative?.open)
+  }
+  if(alternative)alternative.ontoggle=sync
+  sync()
+  $('bellPractice').onclick=()=>{
+   const item=bellPractice
+   if(!item||view!=='training')return
+   bellPractice=null
+   trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
+  }
  }
+ const explain=$('trExplain')
+ explain.onclick=()=>explain.setAttribute('aria-expanded',String(explain.getAttribute('aria-expanded')!=='true'))
+ const toggle=$('trPlanToggle')
+ if(toggle)toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
- const entries=tasks.concat(repeats,extras)
- el.querySelectorAll('.tdrow').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
+ const entries=tasks.concat(repeats)
+ el.querySelectorAll('button.tdrow[data-i]').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
  const free=el.querySelector('#trainingFree')
- const challenges=()=>{let l=el.querySelector('.tdextras:not(.trRepeat) ul');if(!l){free.insertAdjacentHTML('afterend',`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist"></ul></section>`);l=el.querySelector('.tdextras:not(.trRepeat) ul')}return l}
- if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
-  api('/api/daily').then(d=>{
-   if(!free.isConnected||view!=='training'||!d?.p)return
-   const list=challenges()
-   SO.daily=d
-   const daily={ic:'tac',t:stT(['Tagesrätsel','Daily puzzle']),s:d.p.rating?'≈ '+d.p.rating:'',done:!!d.me?.ok,go:d.me?soReview:soDaily}
-   list.insertAdjacentHTML('beforeend',tdRows([daily],entries.length))
-   list.lastElementChild.querySelector('button').onclick=()=>trainingLaunch(daily)
-  }).catch(stErr)
- }
+ vgTraining(free.querySelector('[data-group="apply"]'))
 }

@@ -41,7 +41,7 @@ async function tvQuick(pgn,my){
  for(let i=0;i<h.length;i++){if((i%2==0)!=(my=='w'))continue;const a=ev[i],b=ev[i+1];if(!a||!b||a.src=='keine'||b.src=='keine')continue;
   const b0=fens[i].split(' ')[0],k=i<20?'o':(b0.match(/[qrbnQRBN]/g)||[]).length<=6?'e':'m',p=ph[k];p[3]++;
   let d=pov(a,my)-pov(b,my);const miss=isMateFor(a,my)&&!isMateFor(b,my)&&b.mate!==0;
-  if(miss)mot.mate++;else if(d>=.2){if(isMateFor(b,opp))mot.mated++;else{let own=false;try{const t=new Chess(fens[i+1]),pc=b.best?t.get(b.best.slice(2,4)):null;own=!!pc&&pc.color==my}catch(e){stErr(e)}mot[own?'hang':'other']++}}
+  if(miss)mot.mate++;else if(d>=.2){if(isMateFor(b,opp))mot.mated++;else mot[ownHang(fens[i],fens[i+1],b.best)?'hang':'other']++}
   if(miss){s.mmate++;p[0]++}else if(d>=.3){s.blun++;p[0]++}else if(d>=.2){s.mist++;p[1]++}else if(d>=.1){s.inacc++;p[2]++}
   acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,d)*50)-3.1669)))}
  s.ph=ph;s.mot=mot;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length);return s;

@@ -128,13 +128,12 @@ function srvMotifs(s){
   else if(c.k==='blun'||c.k==='mist'){
    if(isMateFor(b,GV.my==='w'?'b':'w'))type='mated'
    else{
-    const target=b.best&&new Chess(GV.fens[i+1]).get(b.best.slice(2,4))
-    type=target?.color===GV.my?'hang':'other'
+    type=ownHang(GV.fens[i],GV.fens[i+1],b.best)?'hang':'other'
    }
   }else return
   mot[type]++
   if(i>0&&a.best&&a.best===a.pv?.[0]&&a.best!==GV.uci[i]&&ex.length<12)
-   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],loss:Math.round(Math.max(0,c.drop)*50)})
+   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],...(b.best?{reply:b.best}:{}),loss:Math.round(Math.max(0,c.drop)*50)})
  })
  if(assessed)Object.assign(s,{src:'app',mot})
  if(ex.length)s.ex=ex
@@ -198,6 +197,7 @@ function srvStoreGame(data){
   try{
    const j=await api('api/games',{method:'POST',body:JSON.stringify(item.data)})
    if(!(Number(j.id)>0))throw new Error(T('game.noConfirmation'))
+   if(window.__NC&&item.data.botNotes)await botFinishNotes(j.id,item.data.botNotes)
    gameWrites.delete(data.pgn)
    if(item.key)try{localStorage.removeItem(item.key)}catch(e){stErr(e)}
    return j
@@ -213,8 +213,10 @@ function srvStoreGame(data){
  })()
  return item.sending
 }
-async function srvArchiveTrainer(pgn,color,archive){
- const saved=await srvStoreGame({pgn,source:'trainer',my_color:color})
+async function srvArchiveTrainer(pgn,color,archive,notes){
+ const data={pgn,source:'trainer',my_color:color}
+ if(window.__NC&&notes&&Object.keys(notes).length)data.botNotes=notes
+ const saved=await srvStoreGame(data)
  if(!saved)return
  archive.saved=saved
  srvShowSource('trainer')

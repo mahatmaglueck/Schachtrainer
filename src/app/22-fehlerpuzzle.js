@@ -1,20 +1,50 @@
 /* ================= Fehler-Puzzle (gleicher Fokus-Rahmen wie die Analyse) ================= */
 const P={list:[],n:0,res:{},k:null,fen:null,pv:[],step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:null,anim:null,why:false};
-function puzzleList(){return GV.cls.map((c,k)=>k).filter(k=>myMove(k)&&GV.cls[k]&&(isBook(k)||(!GV.cls[k].unsure&&['mmate','blun','mist'].includes(kind(k))&&GV.an[k]?.best&&GV.an[k].pv?.[0]===GV.an[k].best)))}
+function puzzleList(){return GV.cls.map((c,k)=>k).filter(k=>myMove(k)&&GV.cls[k]&&(isBook(k)||(!GV.cls[k].unsure&&['mmate','blun','mist'].includes(kind(k))&&GV.an[k]?.best&&GV.an[k].pv?.[0]===GV.an[k].best&&reviewLine(GV.fens[k],GV.an[k],1).m)))}
 function loadPRes(){try{P.res=JSON.parse(ls.get('ot-pz-'+GV.id,'{}'))||{}}catch(e){P.res={}}}
 function savePRes(){ls.set('ot-pz-'+GV.id,JSON.stringify(P.res));if(window.__SERVER)srvSave({puzzles:P.res,summary:srvSummary()})}
-function openPuzzle(onlyFailed){
- if(!GV.cls.length)return;
- loadPRes();let L=puzzleList();if(onlyFailed){const f=L.filter(k=>P.res[k]!='ok');if(f.length)L=f}
+// Hilfen und Fehlversuche über Navigation und Neuladen hinweg erhalten.
+// Die Sperre gilt lokal 24 Stunden je Partie und Halbzug, unabhängig vom Langzeitstand.
+function pRecent(k){
+ const key='ot-pz-context-'+GV.id+'-'+k
+ const [at,status]=ls.get(key,'').split('|')
+ return Date.now()-Number(at)<86400000?status:null
+}
+function pRemember(k,status){
+ if(status==='retry'&&pRecent(k)==='help')return
+ ls.set('ot-pz-context-'+GV.id+'-'+k,Date.now()+'|'+status)
+}
+function pHelp(){P.usedHelp=true;pRemember(P.k,'help')}
+function pMiss(){P.tries++;pRemember(P.k,'retry')}
+function pResult(){return P.usedHelp?'help':P.tries||P.previousMiss?'retry':'ok'}
+const pStates=['ok','retry','help','seen','skip']
+function pSummary(){
+ const counts={ok:0,retry:0,help:0,seen:0,skip:0}
+ for(const k of P.list)counts[P.round[k]||'skip']++
+ return pStates.filter(r=>counts[r]).map(r=>T('audit.result.'+r)+' × '+counts[r]).join(' · ')
+}
+function openPuzzle(onlyFailed,k=null,repeat=false){
+ if(!GV.cls.length)return
+ loadPRes()
+ let L=puzzleList()
+ if(onlyFailed){
+  const f=repeat?P.list.filter(i=>!['ok','retry','help'].includes(P.round[i])&&L.includes(i)):L.filter(i=>P.res[i]!=='ok')
+  if(f.length)L=f
+ }
  if(!L.length){$('gstarthint').textContent='Keine Fehler-Puzzles – in dieser Partie gibt es keine klaren Fehler.';return}
- zSetMode('puzzle');Z.open=true;Z.flip=GV.my=='b';
- P.list=L;startP(0);log('Puzzle',`${L.length} Puzzles gestartet${onlyFailed?' (nur nicht gelöste)':''}`);
+ // Ein gezielter Einstieg beginnt beim gewählten Zug und lässt keine früheren Aufgaben aus.
+ const i=L.indexOf(k)
+ if(i>0)L=L.slice(i).concat(L.slice(0,i))
+ zSetMode('puzzle');Z.open=true;Z.flip=GV.my=='b'
+ P.list=L;P.round={};startP(0);log('Puzzle',`${L.length} Puzzles gestartet`)
 }
 // Jede geöffnete Aufgabe erhält eine eigene Kennung für verspätete Antworten.
 function pCurrent(turn){return P.turn===turn&&Z.open&&Z.mode==='puzzle'&&P.state==='try'}
 function startP(n){
  P.turn={}
  const k=P.list[n];Object.assign(P,{hinted:false,n,k,fen:GV.fens[k],pv:isBook(k)?GV.op.line.uci.slice(k):GV.an[k].pv.slice(),step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:k>0?GV.uci[k-1]:null,anim:null,why:false});
+ P.usedHelp=pRecent(k)==='help'
+ P.previousMiss=pRecent(k)==='retry'
  renderPuzzle();
 }
 const pMe=()=>GV.fens[P.k].split(' ')[1];
@@ -29,8 +59,8 @@ async function pTap(n){
  const m=g.move({from:P.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined}),u=m.from+m.to+(m.promotion||'');
  P.sel=null;
  const expected=P.pv[P.step];let ok=u==expected||g.in_checkmate();
- if(!ok&&isBook(P.k)&&u!=GV.uci[P.k]){P.tries++;P.msg=`${de(m.san)} ist nicht der Theoriezug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();return}
- if(!ok&&P.step==0&&u==GV.uci[P.k]){P.tries++;P.msg='Das war dein Zug aus der Partie – such einen besseren.';P.bad=true;renderPuzzle();return}
+ if(!ok&&isBook(P.k)&&u!=GV.uci[P.k]){pMiss();P.msg=`${de(m.san)} ist nicht der Theoriezug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();return}
+ if(!ok&&P.step==0&&u==GV.uci[P.k]){pMiss();P.msg=trRaw('Das war dein Zug aus der Partie – such einen besseren.')+' '+mentorRetry(P.fen,u,coach().id);P.bad=true;renderPuzzle();return}
  if(!ok){
   P.busy=true;P.msg='Prüfe deinen Zug …';P.bad=false;renderPuzzle();
   const turn=P.turn
@@ -44,47 +74,50 @@ async function pTap(n){
   else if(ref)ok=pov(ref,me)-pov(e,me)<0.08;
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
- if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
- const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
- if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
+ if(!ok){pMiss();P.msg=mentorRetry(P.fen,u,coach().id);P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
+ const r=pApply(u);P.step++;P.hinted=false;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
+ if(!pMate()||r.g.in_checkmate()){pDone(true);return}
+ if(P.step>=P.pv.length){P.msg=T('audit.incomplete');P.state='incomplete';renderPuzzle();return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();
  const turn=P.turn
  setTimeout(async()=>{
   if(!pCurrent(turn))return
   let rep=P.pv[P.step];if(!rep){const e=await evalPos(P.fen,400);if(!pCurrent(turn))return;rep=e.best;P.pv=P.pv.concat(e.pv||[])}
-  if(rep){pApply(rep);P.step++}
+  if(!rep||!pApply(rep)||!P.pv[++P.step]){P.busy=false;P.state='incomplete';P.msg=T('audit.incomplete');renderPuzzle();return}
   P.busy=false;P.msg='Und jetzt?';renderPuzzle();
  },550);
 }
 function pDone(solved){
- P.state=solved?'solved':'failed';P.why=false;try{cofCancel();P.mood=solved?(P.tries||P.usedHelp?'stolz':'begeistert'):'besorgt'}catch(e){stErr(e)}
- P.res[P.k]=!solved?'fail':(P.tries||P.usedHelp)?'retry':'ok';savePRes();
- log('Puzzle',`Puzzle ${P.n+1}: ${P.res[P.k]=='ok'?'auf Anhieb gelöst':P.res[P.k]=='retry'?'mit Versuchen gelöst':'Lösung angesehen'}`);
- renderPuzzle();claudeComment(P.k);
+ P.state=solved?'solved':'failed';P.why=false;try{cofCancel();P.mood=solved?(pResult()!=='ok'?'stolz':'begeistert'):'besorgt'}catch(e){stErr(e)}
+ const result=solved?pResult():'seen'
+ // Pro Stellung zählt das erste abgeschlossene Ergebnis dieser Runde.
+ P.round[P.k]??=result
+ P.result=result
+ pRemember(P.k,result==='seen'||result==='help'?'help':'retry')
+ P.res[P.k]=result==='seen'?'fail':result==='ok'?'ok':'retry'
+ savePRes()
+ log('Puzzle',`Puzzle ${P.n+1} · ${T('audit.result.'+result)}`)
+ renderPuzzle();if(isBook(P.k))claudeComment(P.k);
 }
 function pHint(){
  if(P.state!='try'||P.busy)return;const u=P.pv[P.step];if(!u)return;
- if(P.hinted){pSolution();return}
- P.usedHelp=true;P.hinted=true;P.hint=u.slice(0,2);P.msg='Tipp: Diese Figur zieht. Nochmal tippen zeigt die Lösung.';P.bad=false;renderPuzzle();
+ if(P.hint){pSolution();return}
+ pHelp();P.bad=false
+ if(!P.hinted){P.hinted=true;const g=new Chess(P.fen),id=coach().id;P.msg=mentorClue(g,u,id)||thinkText(g,id)||T('think.q4')}
+ else{P.hint=u.slice(0,2);P.msg=T('lesson.square',{sq:P.hint})}
+ renderPuzzle()
 }
 function pSolution(){
  if(P.state!='try'||P.busy)return;
- P.busy=true;P.hint=null;P.sel=null;
+ pHelp();P.busy=true;P.hint=null;P.sel=null;
  const steps=pMate()?P.pv.slice(P.step):[P.pv[P.step]];let i=0;
  const turn=P.turn
  const tick=()=>{if(!pCurrent(turn))return;if(i>=steps.length){P.busy=false;pDone(false);return}if(!pApply(steps[i])){P.busy=false;pDone(false);return}P.step++;i++;renderPuzzle();setTimeout(tick,650)};
  tick();
 }
 function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}
-function puzzleOptions(){
- const ids=['zshare','zchatb'].filter(id=>!$(id).classList.contains('hide'))
- const w=hjModal('puzOptions',esc(T('puz.more')),ids.map(id=>`<button type="button" class="btn" data-puz="${id}">${esc(trRaw(id==='zshare'?'Teilen':'Trainer fragen'))}</button>`).join(' '))
- for(const b of w.querySelectorAll('[data-puz]'))b.onclick=()=>{w.__close();$(b.dataset.puz).click()}
-}
 function renderPuzzle(){
- $('zoptions').textContent=T('puz.more')
- $('zoptions').onclick=puzzleOptions
  if(!Z.open||Z.mode!='puzzle')return;
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
@@ -101,12 +134,12 @@ function renderPuzzle(){
  const ic=$('zicon'),lb=$('zlabel'),tx=$('ztext'),src=$('zsrc'),num=$('znum');$('zev').textContent='';
  const N=P.list.length;
  if(done){
-  const ok=P.list.filter(k=>P.res[k]=='ok').length,retry=P.list.filter(k=>P.res[k]=='retry').length;
-  ic.textContent='🏁';ic.style.background='var(--art-success)';num.textContent='';lb.textContent='Runde geschafft';
-  renderCommentP(tx,{kurz:`${ok} von ${N} auf Anhieb gelöst${retry?`, ${retry} mit Hilfe`:''}.`,besser:'',warum:''});src.textContent='';
+  $('zcoav')?.classList.add('hide')
+  ic.innerHTML=icon('chart');ic.style.background='transparent';num.textContent='';lb.textContent=T('audit.end')
+  renderCommentP(tx,{kurz:pSummary()});src.textContent=''
  }else{
   num.textContent=`${P.n+1}/${N}`;const me=pMe()=='w'?'Weiß':'Schwarz';
-  if(P.state=='try'){
+  if(P.state==='incomplete'){lb.textContent=P.msg;tx.textContent='';src.textContent=''}else if(P.state=='try'){
    ic.textContent='?';ic.style.background='var(--art-info)';lb.textContent=`${me} am Zug`;
    const a=GV.an[P.k],mate=pMate()&&a.mate?Math.abs(a.mate):0;
    {const av=$('zcoav');if(av)av.classList.add('hide')}
@@ -114,24 +147,27 @@ function renderPuzzle(){
    src.textContent=P.tries?`${P.tries} Fehlversuch${P.tries>1?'e':''}`:'';
   }else{
    const s=P.state=='solved';ic.textContent=s?'✓':'✗';ic.style.background=s?ART.success:ART.error;
-   lb.textContent=s?(P.res[P.k]=='ok'?'Gelöst!':'Gelöst'):'Lösung angesehen';
+   lb.textContent=T('audit.result.'+P.result);
    // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
    {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
-   const c=GV.cm[P.k],cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
-   renderCommentP(tx,{kurz:cc.kurz,lehr:s?pMateLesson(pEndFen()):'',besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum});
+   const c=isBook(P.k)?GV.cm[P.k]:null,cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
+   const lehr=pMateLesson(pEndFen())
+   renderCommentP(tx,{kurz:cc.kurz,lehr,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum===lehr?'':cc.warum});
+   if(!isBook(P.k))mentorRecap(tx,fen0,P.pv[0])
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
   }
  }
  // Fortschritt
- const col={ok:ART.success,retry:ART.gold,fail:ART.error};
- $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" data-ui="left background opacity" style="--ui-left:${N==1?50:(i/(N-1))*100}%;--ui-background:${col[P.res[k]]||'var(--mute)'};--ui-opacity:${P.res[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" data-ui="left" style="--ui-left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
+ const col={ok:ART.success,retry:ART.gold,help:ART.gold,seen:ART.info};
+ $('ztrack').innerHTML=`<i class="zline"></i>`+P.list.map((k,i)=>`<button class="zdot pz" data-n="${i}" data-ui="left background opacity" style="--ui-left:${N==1?50:(i/(N-1))*100}%;--ui-background:${col[P.round[k]]||'var(--mute)'};--ui-opacity:${P.round[k]?1:.35}" aria-label="Puzzle ${i+1}"></button>`).join('')+(done?'':`<span class="zcur" data-ui="left" style="--ui-left:${N==1?50:(P.n/(N-1))*100}%"></span>`);
  $('ztrack').querySelectorAll('.zdot').forEach(b=>b.onclick=()=>{if(!P.busy)startP(+b.dataset.n)});
  $('zprev').disabled=done||P.n==0||P.busy;$('znext').disabled=done||P.n>=N-1||P.busy;zNavLbl();
  // Knöpfe
  const t=P.state=='try';
- $('zshow').textContent=done?'Alle nochmal':(P.hinted?'Lösung':'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':(t?'Überspringen':(P.n+1<N?'Nächstes':'Fertig'));
- $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
+ $('zshow').textContent=done?'Alle nochmal':(P.hint?'Lösung':P.hinted?T('lesson.piece'):'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':trRaw('Weiter');
+ $('zbetter').classList.toggle('hide',!done||P.list.every(k=>['ok','retry','help'].includes(P.round[k])));$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
+ zTools(done?'undo':'bulb',done?'x':t?'skip':'forward',done)
 }
 /* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
    Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */
@@ -143,11 +179,11 @@ function renderCommentP(el,c){
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
  if(c.lehr){const l=document.createElement('p');l.className='zlehr';l.textContent=c.lehr;el.appendChild(l)}
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
- if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
+ if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{if(P.state==='try')pHelp();P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
 }
 
 let SAMPLE=null;
-(async()=>{try{const c=window.claude;if(c&&c.use){SAMPLE=await c.use('sample')}}catch(e){SAMPLE=null}$('gchat').classList.toggle('hide',!SAMPLE);$('gchatoff').classList.toggle('hide',!!SAMPLE);$('zchatb').classList.toggle('dim',!SAMPLE)})();
+(async()=>{try{const c=window.claude;if(c&&c.use){SAMPLE=await c.use('sample')}}catch(e){SAMPLE=null}$('gchat').classList.toggle('hide',!SAMPLE);$('gchatoff').classList.toggle('hide',!!SAMPLE)})();
 function asciiBoard(fen){const B=parse(fen.split(' ')[0]);let s='';for(let r=7;r>=0;r--){s+=(r+1)+' ';for(let f=0;f<8;f++)s+=(B[sqn(f,r)]||'.')+' ';s+='\n'}return s+'  a b c d e f g h'}
 function gContext(){
  const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,fen=GV.fens[i],a=GV.an[i];
@@ -183,6 +219,7 @@ async function ask(q){
  q=(q||'').trim();if(!q||!SAMPLE||chatAbort)return;if(qLeft()<=0){renderChat();return}
  if(q.length>600)q=q.slice(0,600);
  const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,where=i>0?'nach '+sanNum(GV.fens[i-1],[GV.san[i-1]]):'Startstellung';
+ if(Z.open&&Z.mode==='puzzle'&&P.state==='try')pHelp()
  const key=ctxKey();GV.chat.push({role:'user',content:q,shown:q.replace(/^\(Puzzle-Modus:[^)]*\)\s*/,''),where,key});
  const ctx=gContext(),hist=GV.chat.filter(m=>m.key==key).slice(-6);
  const msgs=hist.map((m,k)=>({role:m.role,content:m.role=='user'&&k==hist.length-1?`${SYS}${coPersona()}\n\n--- Partie-Kontext ---\n${ctx}\n--- Frage ---\n${m.content}`:(m.role=='assistant'?m.content.slice(0,400):m.content)}));
@@ -203,7 +240,7 @@ async function ask(q){
   const code=e&&e.code;
   if(timedOut||code=='aborted'||(e&&e.name=='AbortError')){ans.content=ans.shown=='Denke nach …'?'':ans.shown;ans.shown=(ans.content||'')+(timedOut?' (Ich habe zu lange gebraucht – frag gern nochmal.)':' (Abgebrochen.)');log('Claude',timedOut?'Zeitüberschreitung (60 s)':'vom Nutzer abgebrochen')}
   else{log('Claude',`Fehler: ${code||'unbekannt'}`);
-   if(code=='not_granted'){GV.chat.pop();GV.chat.pop();$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
+   if(code=='not_granted'){GV.chat.pop();GV.chat.pop();SAMPLE=null;$('gchat').classList.add('hide');$('gchatoff').classList.remove('hide');}
    else{ans.failed=true;GV.chat[GV.chat.length-2].failed=true;ans.content='';ans.shown=code=='rate_limited'?'Gerade ist viel los – frag gleich nochmal.':coach().off}}
  }
  clearTimeout(to);ans.pending=false;chatAbort=null;renderChat();
@@ -212,6 +249,12 @@ function renderChat(streaming){
  const el=$('gmsgs');el.innerHTML='';
  const key=ctxKey(),left=qLeft();
  $('gtitle').textContent=`${coach().e} ${coach().n}`;
+ if(!SAMPLE){
+  $('gleft').textContent=''
+  const puzzle=Z.open&&Z.mode==='puzzle',fen=puzzle?P.fen:ZV?.g?.fen()||zFen()
+  if(fen)mentorPractice($('gchatoff'),fen,puzzle&&P.state==='try'?pHelp:null,puzzle?P.turn:null)
+  return
+ }
  GV.chat.filter(m=>m.key==key).forEach(m=>{
   if(m.role=='user'){const u=document.createElement('p');u.className='cqu';u.textContent='Du ('+m.where+'): '+m.shown;el.appendChild(u);return}
   const w=document.createElement('div');w.innerHTML=coBubHTML(esc(m.shown),m.pending?'think':'');const d=w.firstChild.querySelector('.cotx');

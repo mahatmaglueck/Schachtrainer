@@ -129,11 +129,11 @@ Jedes Minispiel in `MG` (`43-minispiele.js`) trägt seine kleine Geschichte selb
 | 1 | Wirtshaus | Lotte | Ein Brett ist verschwunden | Gabel | Der Dieb war ein Rabe |
 | 2 | Brücke | Ben | Jemand blockiert den Weg | Fesselung | Der Gegner ist ein alter Freund |
 | 3 | Festungshof | Mira | Ein Streit um eine Regel | Bauernendspiel | Beide hatten recht |
-| 4 | Donnerpass | Kai | Ein Sturm zieht auf | Mattangriff | Es war nur ein Test |
+| 4 | Donnerpass | Kai | Ein Sturm zieht auf | Mattangriff | Die Rätsel werden aus dem Gedächtnis gerettet |
 | 5 | Bibliothek | Fridolin | Ein Buch hat leere Seiten | Eröffnungsfalle | Die Lösung steht im Rand |
 | 6 | Pappelallee | Vera | Die Karte stimmt nicht | Turmendspiel | Der Umweg ist kürzer |
 
-6⁵ = 7776 Kombinationen. Episode = Auftraggeber stellt das Problem → 1–2 Aufgaben zum Thema → Wendung als Schlusssatz.
+Vier Würfe bestimmen Ort, Figur, Problem und Thema. Die Wendung gehört zum Problem derselben Tabellenzeile. Unter „Reise → Sonderaufgaben“ erzählt die Figur den Anfang. Die erste gelöste Stellung gibt eine Spur, die zweite führt zur Auflösung. Beim erneuten Öffnen bleiben freigespielte Abschnitte bis zum Tageswechsel lesbar.
 
 ### Persönliche Quests (Motiv → Auftraggeber)
 

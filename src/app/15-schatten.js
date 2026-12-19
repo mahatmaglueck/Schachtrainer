@@ -151,7 +151,9 @@ function doHuman(m){
  if(coachOn()){coReview(fb,r).then(pause=>{if(!pause&&game&&!game.game_over()&&game.turn()!=side&&!thinking)computer()});return}
  computer();
 }
-$('undo').onclick=()=>{if(!game||thinking)return;if(view=='spiel'&&CK.tc!='off'&&!PG.over&&!game.game_over()){msg(LANG=='de'?'Mit Uhr gibt es kein Zurücknehmen.':'No takebacks with a clock.');return}if(coachOn()&&!coach().take)return;CO.gen++;CO.busy=CO.wait=false;CO.arrows=[];coSay('');reqId++;game.undo();if(game.turn()!=side)game.undo();if(game.history().length===0&&side=='b'){draw();computer();return}book=bookMatches();sel=null;msg('Zug zurückgenommen.');trace('');draw()};
+$('undo').onclick=()=>{if(!game||thinking)return;if(view=='spiel'&&CK.tc!='off'&&!PG.over&&!game.game_over()){msg(LANG=='de'?'Mit Uhr gibt es kein Zurücknehmen.':'No takebacks with a clock.');return}if(coachOn()&&!coach().take)return;CO.gen++;CO.busy=CO.wait=false;CO.arrows=[];coSay('');reqId++;game.undo();if(game.turn()!=side)game.undo();if(game.__notes)game.__notes=botValidNotes(game.__notes,game.history().length)
+ game.__botDrafts={};spSave()
+ if(game.history().length===0&&side=='b'){draw();computer();return}book=bookMatches();sel=null;msg('Zug zurückgenommen.');trace('');draw()};
 $('pdraw').onclick=playDraw;$('presign').onclick=playResign;
 // Ergebnis und Züge vor dem Wechsel der Ansicht festhalten. Die Analyse
 // derselben Schlussstellung verwendet exakt dasselbe PGN (Server-Duplikatschutz).
@@ -181,7 +183,7 @@ function finishTrainerGame(){
  ls.set('ot-spsave','')
  if(window.__SERVER&&finished.history().length){
   const pgn=trainerPgn()
-  srvArchiveTrainer(pgn,side,finished.__archive)
+  srvArchiveTrainer(pgn,side,finished.__archive,finished.__notes)
  }
 }
 $('playan').onclick=()=>{

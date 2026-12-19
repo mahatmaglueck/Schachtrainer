@@ -27,6 +27,30 @@ class PageController extends Controller {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/pgn')]
+	public function pgn(): DataDisplayResponse {
+		$nonce = base64_encode(random_bytes(18));
+		$config = json_encode([
+			'dav'=>$this->urls->getWebroot().'/remote.php/dav/files/'.rawurlencode($this->session->getUser()->getUID()),
+			'files'=>$this->urls->linkToRoute('files.view.index'),
+			'token'=>Util::callRegister(),
+			'lang'=>\OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
+		], JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+		$html = str_replace(['__NONCE__','__PGNCFG__'], [$nonce,$config], file_get_contents(__DIR__.'/../../templates/pgn.html'));
+		$csp = new EmptyContentSecurityPolicy();
+		$csp->useJsNonce($nonce);
+		$csp->addAllowedScriptDomain("'self'");
+		$csp->addAllowedConnectDomain("'self'");
+		$csp->addAllowedImageDomain('data:');
+		$csp->allowInlineStyle(true);
+		$csp->addAllowedFrameAncestorDomain("'self'");
+		$r = new DataDisplayResponse($html,200,['Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>'private, no-store','Referrer-Policy'=>'no-referrer']);
+		$r->setContentSecurityPolicy($csp);
+		return $r;
+	}
+
 	/** Nextcloud-Seite mit Kopfleiste; der Trainer läuft darin in einem eigenen Rahmen. */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]

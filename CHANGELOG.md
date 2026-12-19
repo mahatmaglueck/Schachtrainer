@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.82.1 – 2026-12-19
+- Eigene Partiefehler unterscheiden Selbstkorrektur und Hilfe. Das Profil zeigt genutzte Chancen und bestätigt eine Anwendung erst über mehrere Partien. Während eine Wiederholung oder Partie aussteht, können weitere Motive drankommen.
+- In Taktik und Fehler-Puzzles stellt jeder Trainer eigene Rückfragen zum Zug. Ohne KI bietet der Chat eine lokale Feldaufgabe. Erst das Aufdecken zählt in offenen Aufgaben als Tipp.
+- Freundespartien in Nextcloud bündeln Ende, Chat, Notizen und Teilen. Remisangebote und Zuschauerfreigaben werden pro Partie gespeichert. Beide Spieler müssen der Live-Ansicht zustimmen.
+- Private Zugnotizen bleiben bei der Nachbesprechung erhalten. PGN-Export mit Kommentaren nur nach Auswahl.
+
+## 1.82.0 – 2026-12-19
+- Im Profil zeigt „Deine Entwicklung“ wahlweise Stärken, Fortschritte, Übungsbedarf oder den nächsten Schritt. „Statistik und Verlauf“ bündelt Kurven, Partiebilanz und Jahreskalender.
+- Auf dem Handy zeigt das freie Training zwei Angebote pro Zeile. Der Tagesplan ist aufklappbar. Das Profil bündelt die Werte, zeigt jeweils eine ausgewählte Kurve und öffnet die Jahresansicht über die aktiven Tage.
+- In Nextcloud stehen Taktiktitel und Stufe gemeinsam über dem zentrierten Brett. Zugpunkte bleiben beim Berühren sichtbar. Eröffnungsübungen berücksichtigen die Rochaderechte der Zugfolge.
+- Unter „Reise → Sonderaufgaben“ findest du die Episode, die persönliche Wochenquest, das Saisonkapitel und das Tagesrätsel. Die Episode erzählt den Anfang, eine erste Spur und die Auflösung.
+- „Deine Fehler“ fragt nach dem besten Zug und vergleicht danach beide Züge am Brett. Neue Analysen prüfen vor der Zuordnung einer ungedeckten Figur, ob ein direkter Rückschlag möglich ist.
+- Das Zahnrad oben entfällt. Unter „Persönliche Einstellungen → Schachtrainer“ in Nextcloud findest du auch die Kartenanimation und die Benachrichtigungen. In Botpartien stehen die Aktionen in einer Symbolzeile. Die Fahne fragt vor dem Aufgeben nach.
+- Die Ruhezeit und die Schaltfläche zum Speichern erscheinen in der gewählten Sprache.
+- Die nächste Übung erscheint im Tagesplan einmal mit einem Startknopf. Bei einer Erinnerung steht die Einzelstellung zuerst. Der Tagesplan bleibt aufklappbar.
+- Die Spielauswahl zeigt den Start vor der Bilanz. Im Profil bleibt die Wochenaktivität sichtbar, den Verlauf kannst du aufklappen. Die Karte stellt die gewählte Station in den Vordergrund.
+- „Schritt für Schritt“ und Lernpartien findest du bei deutlich stärkeren Gegnern unter „Trainieren“ im freien Training bei „Anwendung“. Die Spielauswahl bleibt auf Handy und Desktop frei von Trainingsstufen.
+- Abgebrochene Trainingsstarts beeinflussen die nächste Partie nicht. Vorgaben bleiben beim Fortsetzen erhalten. Beide Übungsarten sind ohne Elo-Wertung.
+
 ## 1.81.0 – 2026-12-19
 - Der Tagesplan unterscheidet selbstständig und mit Hilfe bearbeitete Aufgaben. Eine selbst bearbeitete Einzelübung zählt als Trainingstag. Deine Trainerwahl bleibt beim Kapitelwechsel erhalten.
 - Erklärungen am Brett sind aufklappbar. Das Profil zeigt den nächsten Lernschritt, die Reise erinnert an frühere Begegnungen.

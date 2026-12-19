@@ -43,31 +43,61 @@ function devHTML(){const o=devObs()
  return`<section class="tvFrom" aria-labelledby="tvFromH"><div class="tvFromH"><h3 id="tvFromH">${esc(T('dev.fromGames'))}</h3><small>${esc(o.range)}</small></div>
   <p>${esc(T('dev.'+r.motif,{n:r.hits,m:r.total}))}</p>${devHow(o)}
   ${o.plan==='link'?`<div class="tvFromPlan"><b>${esc(T('dev.planned',{theme:tvTheme(r.theme)}))}</b><button type="button" class="btn" id="devPlan">${esc(T('train.preview'))} ${icon('chevron','devGo')}</button></div>`:''}</section>`}
+function tvMilestones(log){
+ const entries=[]
+ for(const goal of STUDY_GOALS){
+  const first=Object.keys(log.clean||{}).filter(id=>STUDY_BANK[id]?.[2]===goal).map(id=>log.clean[id]).sort()[0]
+  if(first)entries.push([first,T('skill.'+goal),T('profile.first')])
+  if(first&&log.transfer?.[goal]>first)entries.push([log.transfer[goal],T('skill.'+goal),T('skill.transfer')])
+ }
+ const mixed=Object.values(log.mixed||{}).map(r=>r.solo).filter(Boolean).sort()[0]
+ if(mixed)entries.push([mixed,T('open.tile'),T('profile.first')])
+ if(log.game?.day)entries.push([log.game.day,T('skill.used'),T('prof.game',{d:chainDay(log.game.day)}),true])
+ const rows=entries.sort(([a],[b])=>b.localeCompare(a)).map(([day,name,label,dated])=>
+  `<li><b>${esc(name)}</b><small>${esc(label)}${dated?'':' · '+esc(chainDay(day))}</small></li>`)
+ return rows.length?`<ol class="tvSteps">${rows.join('')}</ol>`:''
+}
+function tvResults(games){
+ const seen=new Set(),results=[]
+ for(const g of games){
+  if(!['w','b'].includes(g.my_color)||!['1-0','0-1','1/2-1/2'].includes(g.result)||!(g.played_at*1000>=(HJ.s.rst||0)))continue
+  if(g.id!=null&&seen.has(g.id))continue
+  seen.add(g.id)
+  results.push([tvScore(g),g.played_at*1000])
+ }
+ if(!results.length)return ''
+ const n=x=>results.filter(([v])=>v===x).length,dates=results.map(r=>r[1])
+ return `<p class="tvResults">${esc(T('profile.results',{w:n(1),d:n(.5),l:n(0)}))}<small>${esc(tvRange(Math.min(...dates),Math.max(...dates)))}</small></p>`
+}
 function tvDevelopment(){
  const block=$('tvDevelopment'),cards=[...$('tvprog').querySelectorAll('.tvpg')]
  const today=trainingDay(Date.now()),history=trainingHistory(today)
  const days=Array.from({length:7},(_,i)=>today-6+i)
  const count=days.filter(day=>history[day]).length
- const weekday=new Intl.DateTimeFormat(LANG,{weekday:'short',timeZone:'UTC'})
- const week=days.map(day=>`<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`).join('')
+ const week=trainingWeek(today,history)
+ const active=block.querySelector('[data-series][aria-pressed="true"]')?.dataset.series
+ const titles=cards.map(c=>c.querySelector('.tvpgh span').textContent)
+ const keys=titles.map(t=>t===T('prog.acc')?'acc':t===T('prog.tac')?'tac':'elo')
+ const selected=keys.includes(active)?active:keys[0]
+ const switcher=cards.length>1?`<div class="tvPick" role="group" aria-label="${esc(T('prof.part.charts'))}">${keys.map(k=>`<button type="button" aria-pressed="${k===selected}" data-series="${k}">${esc(k==='elo'?'Elo':T('tv.net.'+k))}</button>`).join('')}</div>`:''
  const rows=cards.map((card,i)=>{
   const title=card.querySelector('.tvpgh span').textContent
   const last=card.dataset.last
   const dates=[...card.querySelectorAll('.tvpgx span')].map(e=>e.textContent)
   const chart=card.querySelector('svg').cloneNode(true)
   chart.setAttribute('aria-hidden','true')
-  return `<button type="button" class="tvmt" data-tvc="${i}" aria-haspopup="dialog">
+  return `<button type="button" class="tvmt" data-curve="${keys[i]}" data-tvc="${i}" aria-haspopup="dialog">
    <span class="tvSeriesName">${esc(title)} ${icon('chevron')}</span>
    <span class="tvValues">${esc(card.dataset.start)} → <b>${esc(last)}</b></span>
    <span class="tvmsv">${chart.outerHTML}</span>
    <small>${card.dataset.meta?`<b>${esc(card.dataset.meta)}</b> `:''}${esc(card.dataset.range||dates.join(' – '))}</small></button>`
  }).join('')
- // 1.70.0: Reihenfolge belegte Fähigkeiten, Übungsbedarf, nächste Übung, Verlauf. Nur Lesen, kein Tagesplan.
- const part=(k,body,title='prof.part.'+k)=>`<section class="tvPart" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
+ const historyOpen=$('tvHistory')?.open,yearOpen=$('tvYear')?.open
+ const part=(k,body,title)=>`<section class="tvPart" id="tvPanel-${k}" data-part="${k}" aria-labelledby="tvPart-${k}"><h3 id="tvPart-${k}">${esc(T(title))}</h3>${body}</section>`
  const groups=studyProfile(true)
  const chain=(()=>{try{return chainHTML()}catch(e){stErr(e);return''}})()
  // 1.76.0 (07): Gibt es eine konkrete Übung, steht ihr nächster Schritt zuerst; allgemeine Aufforderungen weichen einem Hinweis zur Datenlage.
- const skills=groups.solo+(groups.solo&&groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>`:'')+groups.practice||`<p class="tvPartNote">${esc(T(chain?'prof.skills.noneShort':'prof.skills.none'))}</p>`
+ const skills=groups.solo||`<p class="tvPartNote">${esc(T('prof.skills.noneShort'))}</p>`
  const obs=(()=>{try{return devObs()}catch(e){stErr(e);return{state:'loading'}}})()
  const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
   (obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>${devHow(obs)}`:'')
@@ -77,26 +107,73 @@ function tvDevelopment(){
   STUDY_GOALS.find(k=>log.review?.[k])||
   STUDY_GOALS.find(k=>log.practised?.[k]&&!Object.keys(log.clean||{}).some(id=>STUDY_BANK[id]?.[2]===k))||
   STUDY_GOALS.find(k=>log.practised?.[k]&&!log.transfer?.[k]))
- const next=chain||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
- const P={skills:part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle'),
-  need:part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`),next:part('next',next),
-  charts:part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
-  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}
- // 08: aktueller Stand, belegte Veränderung, nächste Übung; Statistiken (Verlauf) zuletzt.
- const order=chain?['next','skills','need']:['skills','need','next']
- block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
-  ${start?P.skills+`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>${P.need}${P.next}</details>`:order.map(k=>P[k]).join('')}
-  ${P.charts}`
+ const next=chain||(obs.plan==='link'?`<button type="button" class="btn" id="profPlan">${esc(T('train.preview'))} · ${esc(tvTheme(obs.r.theme))}</button>`:'')||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
+ const old=HCH.map(c=>hjChapterSkills(c,true)).filter(Boolean)
+ const transfers=Object.values(HJ.s.chain?.items||{}).filter(x=>x.transfer).sort((a,b)=>b.transfer.t-a.transfer.t).slice(0,3)
+ const milestones=chainHistory()+transfers.map(x=>`<p class="tvPartNote"><b>${esc(chainTopic(x))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`).join('')+tvMilestones(log)+(old.length?`<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`:'')
+ const progress=milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
+ const begin=`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p><button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button>`
+ const panels={
+  skills:part('skills',skills,groups.solo?'prof.part.skills':'prof.emptyTitle'),
+  gains:part('gains',progress,'profile.gains'),
+  need:part('need',need||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`,'dev.fromGames'),
+  next:part('next',start?begin:next,start?'prof.emptyTitle':'prof.part.next')
+ }
+ const nav=[['skills','target','profile.skillsNav'],['gains','chart','profile.gains'],['need','compass','profile.need'],['next','flag','profile.next']]
+ const initial=chain||start||skill?'next':obs.plan==='link'?'need':groups.solo?'skills':groups.practice?'gains':'need'
+ const previous=block.querySelector('[data-panel][aria-pressed="true"]')
+ const chosen=previous?.dataset.chosen==='yes'&&block.dataset.initial===initial?previous.dataset.panel:null
+ const focused=block.contains(document.activeElement)?document.activeElement?.dataset.panel:null
+ block.dataset.initial=initial
+ const order=chain?['next','skills','gains','need']:['skills','gains','need','next']
+ block.innerHTML=`<section class="tvLearning" aria-labelledby="tvDevTitle"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2>
+  <div class="tvChoices" role="group" aria-labelledby="tvDevTitle">${nav.map(([key,ic,label])=>`<button type="button" data-panel="${key}" aria-controls="tvPanel-${key}" aria-pressed="false">${icon(ic)}<span>${esc(T(label))}</span></button>`).join('')}</div>
+  ${order.map(k=>panels[k]).join('')}</section>
+  <details class="tvPart" id="tvHistory" data-part="charts"${historyOpen?' open':''}><summary id="tvPart-charts">${esc(T('profile.stats'))}</summary>
+  <div class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</div><div class="tvWeek">${week}</div>
+  ${rows?`${switcher}<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}
+  ${tvResults(TV.data?.games||[])}
+  <details id="tvYear"${yearOpen?' open':''}><summary>${esc(T('train.active',{n:Object.keys(history).length}))}</summary></details></details>`
+ function selectPanel(key,explicit){
+  block.querySelectorAll('[data-panel]').forEach(btn=>{
+   btn.setAttribute('aria-pressed',String(btn.dataset.panel===key))
+   btn.dataset.chosen=explicit?'yes':'no'
+  })
+  block.querySelectorAll('.tvLearning [data-part]').forEach(el=>el.hidden=el.dataset.part!==key)
+ }
+ block.querySelectorAll('[data-panel]').forEach(btn=>btn.onclick=()=>selectPanel(btn.dataset.panel,true))
+ selectPanel(chosen||initial,!!chosen)
+ if(focused)block.querySelector(`[data-panel="${focused}"]`)?.focus({preventScroll:true})
+ const year=$('tvYear')
+ year.ontoggle=()=>{
+  if(!year.open||!year.isConnected)return
+  if(!year.querySelector('.trainingHero')){
+   year.insertAdjacentHTML('beforeend',trainingHero())
+   trainingCalendar(year)
+  }
+ }
+ function showSeries(k){
+  block.querySelectorAll('[data-series]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.series===k)))
+  block.querySelectorAll('[data-curve]').forEach(card=>card.classList.toggle('tvOther',card.dataset.curve!==k))
+ }
+ block.querySelectorAll('[data-series]').forEach(btn=>btn.onclick=()=>showSeries(btn.dataset.series))
+ showSeries(selected)
+ const action=$('chainGo')||$('chainOther')||$('profBegin')||$('devPlan')||$('profPractice')
+ action?.classList.add('pri')
  {const b=$('profPractice');if(b)b.onclick=()=>{
   const item=bellPracticeItem(skill)
   if(item)studyStart('review',null,item.position,true)
  }}
  {const b=$('profBegin');if(b)b.onclick=()=>studyStart(studySet())}
  {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
- if(TV.data&&CHAIN.data!==TV.data){CHAIN.data=TV.data;chainSync().then(ch=>{if(ch&&view==='coach')tvDevelopment()}).catch(stErr)}
+ {const b=$('chainOther');if(b)b.onclick=b.dataset.target==='tab.play'?()=>goTab('spielen'):tdGoPlan}
+ if(TV.data&&!CHAIN.busy&&(CHAIN.data!==TV.data||CHAIN.day!==hjToday())){
+  CHAIN.data=TV.data;CHAIN.day=hjToday()
+  chainSync().then(ch=>{if(view==='coach'&&(ch||CHAIN.data!==TV.data))tvDevelopment()}).catch(stErr)
+ }
  const replay=$('studyGameReplay')
  if(replay)replay.onclick=()=>studyStart('game',HJ.s.study.game)
- {const b=$('devPlan');if(b)b.onclick=tdGoPlan}
+ for(const b of block.querySelectorAll('#devPlan,#profPlan'))b.onclick=tdGoPlan
  block.querySelectorAll('[data-tvc]').forEach(button=>button.onclick=()=>{
   const card=cards[+button.dataset.tvc]
   const popup=tvPop(esc(card.querySelector('.tvpgh span').textContent),[card],null,button)
@@ -111,8 +188,16 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const ext=[li?'Lichess '+(li.r||li):'',cc?'Chess.com '+(cc.r||cc):''].filter(Boolean).join(' · ')||(de?'nur Schachtrainer':'Schachtrainer only');
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
- let h=`<p class="gl-h">${esc(T('tab.profile'))}</p><div class="tvmini">`;
+ const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today)
+ const tac=TV.data?.tac
+ const recent=Object.entries(tac?.hist||{}).filter(([date,r])=>Number.isFinite(Date.parse(date))&&Number.isFinite(r)).sort(([a],[b])=>a.localeCompare(b)).at(-1)?.[1]
+ const rating=tac?.n&&Number.isFinite(tac.rating)?tac.rating:recent
+ const score=Number.isFinite(rating)?Math.round(rating):'–'
+ const avatar=window.__NC?.uid?`<img alt="" width="32" height="32" src="${esc(window.__NC.webroot||'')}/index.php/avatar/${encodeURIComponent(window.__NC.uid)}/64">`:''
+ let h=`<p class="gl-h"><span class="tvDesktop">${esc(T('tab.profile'))}</span><span class="trMobile tvPlayer">${avatar}${esc(hjName())}</span></p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
+ h+=`<span class="trMobile tvMetric"><small>${esc(T('sub.tactics'))}</small><b>${score}</b></span>
+ <span class="trMobile tvMetric"><small>${esc(streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</small><b>${streak===365?'365+':streak}</b></span>`
  h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small>${(()=>{const m=tdMentor();return m.id!==co.id?`<small>${esc(T('path.role',{n:m.n}))}</small>`:''})()}</span></button>`;
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
@@ -135,6 +220,11 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  $('tvskills').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
  if(window.__SERVER&&!$('tvc-cloud'))g.insertAdjacentHTML("afterend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button><div id="hjboard" hidden></div></section>`)
  g.innerHTML=h;
+ const photo=g.querySelector('.tvPlayer img')
+ if(photo){
+  photo.onerror=()=>photo.remove()
+  if(photo.complete&&!photo.naturalWidth)photo.remove()
+ }
  const details=$('tvBreakdown')
  details.querySelector('summary').textContent=T('profile.skills')
  const measured=$('tvskills').querySelector('[data-measured="yes"]')

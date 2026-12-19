@@ -47,7 +47,7 @@ class ReviewController extends Controller {
 	}
 
 	/** Nur Zugfolge und Startstellung, keine PGN-Metadaten, Kommentare oder Bewertungen übertragen. */
-	private function source(string $key, string $owner): ?array {
+	private function source(string $key, string $owner, bool $journal = false): ?array {
 		if ($owner === '' || !preg_match('/^(game|match)-([1-9]\d{0,17})$/D', $key, $parts)) {
 			return null;
 		}
@@ -55,7 +55,7 @@ class ReviewController extends Controller {
 		$fen = '';
 		if ($parts[1] === 'match') {
 			$m = $this->matches->get($id);
-			if (!$m || !$this->matches->isPlayer($m, $owner) || $m['status'] !== 'done') {
+			if (!$m || !$this->matches->isPlayer($m, $owner) || ($m['status'] !== 'done' && !($journal && $m['status'] === 'active'))) {
 				return null;
 			}
 			$side = $m['white'] === $owner ? 'w' : 'b';
@@ -79,11 +79,12 @@ class ReviewController extends Controller {
 			$opponent = $side === 'w' ? $m['black'] : ($side === 'b' ? $m['white'] : '');
 		}
 		$uci = trim((string)$m['uci']);
-		if (!in_array($m['result'], ['1-0','0-1','1/2-1/2'], true)
-			|| !preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?(?: [a-h][1-8][a-h][1-8][qrbn]?)*$/D', $uci)) {
+		$privateMatch = $journal && $parts[1] === 'match';
+		if ((!$privateMatch && !in_array($m['result'], ['1-0','0-1','1/2-1/2'], true))
+			|| (!($privateMatch && $uci === '') && !preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?(?: [a-h][1-8][a-h][1-8][qrbn]?)*$/D', $uci))) {
 			return null;
 		}
-		return ['moves' => explode(' ', $uci), 'fen' => $fen, 'side' => $side, 'opponent' => $opponent,
+		return ['moves' => $uci === '' ? [] : explode(' ', $uci), 'fen' => $fen, 'side' => $side, 'opponent' => $opponent,
 			'revision' => hash('sha256', $fen . '|' . $uci)];
 	}
 
@@ -128,7 +129,17 @@ class ReviewController extends Controller {
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/review/{key}')]
 	public function read(string $key): JSONResponse {
-		$s = $this->source($key, $this->uid);
+		return $this->loadNotes($key, false);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/journal/{key}')]
+	public function journal(string $key): JSONResponse {
+		return $this->loadNotes($key, true);
+	}
+
+	private function loadNotes(string $key, bool $journal): JSONResponse {
+		$s = $this->source($key, $this->uid, $journal);
 		if (!$s) {
 			return $this->reply([], 404);
 		}
@@ -137,7 +148,8 @@ class ReviewController extends Controller {
 		foreach (['st_game_notes', 'st_game_shares'] as $table) {
 			$rows = $this->mine($table, $key)->executeQuery()->fetchAll();
 			foreach ($rows as $row) {
-				if ($row['owner_uid'] !== $this->uid || $row['revision'] !== $s['revision']) {
+				if ($row['owner_uid'] !== $this->uid || ($row['revision'] !== $s['revision']
+					&& !($table === 'st_game_notes' && str_starts_with($key, 'match-') && $row['revision'] === 'journal'))) {
 					continue;
 				}
 				$i = (int)$row['ply'];
@@ -174,7 +186,7 @@ class ReviewController extends Controller {
 	#[FrontpageRoute(verb: 'POST', url: '/api/review/{key}')]
 	public function write(string $key): JSONResponse {
 		$b = json_decode((string)file_get_contents('php://input', false, null, 0, 16384), true);
-		$s = $this->source($key, $this->uid);
+		$s = $this->source($key, $this->uid, in_array($b['action'] ?? '', ['save','delete'], true));
 		if (!is_array($b) || !$s || $s['revision'] !== ($b['revision'] ?? null)) {
 			return $this->reply([], 409);
 		}
@@ -200,7 +212,15 @@ class ReviewController extends Controller {
 			$this->change('st_game_shares', [], ['ref' => $b['ref'], 'owner_uid' => $this->uid, 'source_key' => $key]);
 			return $this->reply(['ok' => true]);
 		}
-		$ref = hash('sha256', json_encode([$this->uid, $key, $s['revision'], $ply]));
+		if (str_starts_with($key, 'match-')) {
+			$legacy = hash('sha256', json_encode([$this->uid, $key, $s['revision'], $ply]));
+			$check = $this->mine('st_game_notes', $key);
+			$check->andWhere($check->expr()->eq('ref', $check->createNamedParameter($legacy)));
+			if (!$check->executeQuery()->fetch()) {
+				$data['revision'] = 'journal';
+			}
+		}
+		$ref = hash('sha256', json_encode([$this->uid, $key, $data['revision'], $ply]));
 		if ($action === 'delete') {
 			$this->change('st_game_notes', [], ['ref' => $ref]);
 		} elseif ($action === 'save' && trim($text) !== '') {
