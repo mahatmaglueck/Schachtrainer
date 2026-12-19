@@ -80,6 +80,17 @@ namespace OCA\Schachtrainer\Controller {
 	$a=$ctrl('a');$b=$ctrl('b');$c=$ctrl('c');
 	$db->tables['st_games']=[['id'=>1,'user_id'=>'a','white'=>'a','black'=>'hidden','my_color'=>'w','result'=>'1-0','uci'=>'e2e4 c7c5','pgn'=>'private']];
 	verify($a->read('match-1')->status===404,'running');
+	verify($c->journal('match-1')->status===404,'no outsider journal');
+	$body=['action'=>'save','revision'=>$a->journal('match-1')->data['revision'],'text'=>'personal','ply'=>1];
+	verify($a->write('match-1')->status===200 && !$b->journal('match-1')->data['notes'],'private match');
+	$body['action']='share';
+	verify($a->write('match-1')->status===409,'no live review share');
+	$m->match['uci']='e2e4 c7c5';
+	verify($a->journal('match-1')->data['notes'][1]==='personal','note survives reply');
+	$m->match['status']='done';
+	verify($a->read('match-1')->data['notes'][1]==='personal','note in review');
+	$body=['action'=>'delete','revision'=>$a->read('match-1')->data['revision'],'ply'=>1];
+	verify($a->write('match-1')->status===200,'remove note');
 	verify($b->read('game-1')->status===404,'owner');
 	$m->match['status']='done';
 	verify($a->read('match-1')->status===200 && $c->read('match-1')->status===404,'finished');

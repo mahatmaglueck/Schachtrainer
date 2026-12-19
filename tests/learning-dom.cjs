@@ -2105,6 +2105,15 @@ async function checkTalk177(w){
    return ok(null)}
   __mdata['5']={id:5,my:'w',opp:'anna',oppName:'Anna',white:'René',black:'Anna',uci:['e2e4'],status:'active',myTurn:false,link:'https://nc/m/5'}`)
  run("mtOpen(5,__mdata['5'])");await flush()
+ assert.deepEqual([...q('#preprow').querySelectorAll('button:not(.hide)')].map(e=>e.id),['prepa','mtchatt','mtNotes','prepb'])
+ q('#prepa').click();assert.ok(q('[data-mx=offer]')&&q('[data-mx=resign]'))
+ q('#prepb').click();assert.equal(q('#mxNotes').checked,false)
+ assert.ok(q('[data-mx=live]')===null&&q('[data-mx=propose]'))
+ assert.ok(!run("mtPGN(MT.d)").includes('privat'))
+ assert.ok(run("mtPGN(MT.d,{1:'privat'})").includes('1. e4 {privat}'))
+ assert.ok(run("mtPGN(MT.d,{},mtReplay().positions[1],'Frage')").includes('[SetUp "1"]'))
+ assert.ok(run("mtMessage('[♟ 5/1 · 1. e4] Hallo')").includes('data-jump="1"'))
+ assert.ok(!run("mtMessage('[♟ 6/1 · 1. e4] Hallo')").includes('data-jump'))
  assert.equal(run('__treq.length'),0);q('#mtchatt').click();await until(()=>run('!!window.__tpoll'))
  // Chat-Spalte: Raum mit dem Gegner, Verlauf ohne Systemmeldungen, eigene Nachricht markiert
  assert.equal(q('#mtchat').classList.contains('hide'),false,'Chat neben der Freundespartie sichtbar')

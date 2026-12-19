@@ -167,3 +167,9 @@ tour = tour.replace('/*QR*/',rd('vendor/qrcode.js')).replace('/*ICONS*/',rd('app
 tour = tour.replace('/*LANGS*/',json.dumps(TOUR,ensure_ascii=False,separators=(',',':')))
 tour = tour.replace('/*LOGIC*/',rd('turnier/pairing.js')+rd('turnier/app.js')+rd('turnier/clock.js'))
 wr('templates/turnier.html',tour)
+
+# Zuschaueransicht ohne App-Sitzungsdaten, Stockfish oder privaten Chat.
+theme = rd("trainer.html")
+theme = theme[theme.index(":root{"):theme.index(".hide{display:none!important}")]
+watch_words = {k:v for k,v in TEXTS.items() if k in ("mt.theirturn","rn.share","rn.unavailable","mx.start","mx.live","mx.delay","mx.prev","mx.next")}
+wr("templates/watch.html",rd("watch.html").replace("/*THEME*/",theme).replace("/*CHESS*/",rd("vendor/chess.js")).replace("/*WORDS*/",json.dumps(watch_words,ensure_ascii=False).replace("<",r"\u003c")))

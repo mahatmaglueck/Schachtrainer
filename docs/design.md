@@ -6,6 +6,11 @@ In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeil
 
 Unter 600 px zeigt das Profil Spielername, Elo, Taktikwertung und Trainingsserie. Zeitreihen im Verlauf sind einzeln umschaltbar, ab 600 px gemeinsam sichtbar. Mobile Bedienelemente mindestens 44 px hoch. Beschriftungen dürfen umbrechen.
 
+### Freundespartien in Nextcloud
+
+Unter dem Spielstatus steht eine einzige Zeile mit Ende, Chat (bei aktivem Talk), Notizen und Teilen. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
+Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Züge und Ergebnis. Die Verzögerung hält zwei Halbzüge und nach Ende 60 Sekunden zurück. Freigaben können beide Seiten entziehen. Ein kopierter Stellungslink ist eine statische Kopie einschließlich des bewusst eingegebenen Kommentars. Private Notizen verlassen die App nur nach ausdrücklicher Auswahl. Dateien sind Exporte, externe Änderungen haben Vorrang.
+
 ## 1. Aufgaben und Reihenfolge
 
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |

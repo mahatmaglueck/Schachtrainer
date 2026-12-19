@@ -2029,6 +2029,32 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
  #trainingFree .trTile .tdtx{flex:none}
 }
 
+/* Freundespartie in Nextcloud */
+body:has(.mtBar) #ocard{min-height:0}
+body:has(.mtBar) #otext:empty,.mtClosed,#mtTools [hidden]{display:none}
+#preprow.mtBar{gap:var(--sp-1);padding:var(--sp-1);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
+#preprow.mtBar>button:not(.hide){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--sp-1);background:transparent;position:relative;min-width:0;min-height:52px;padding:var(--sp-1);font-size:var(--fs-s);line-height:1.2;font-weight:var(--fw-m);overflow-wrap:anywhere;white-space:normal;border:0;border-radius:var(--r-m)}
+#preprow.mtBar>button[aria-expanded=true],#preprow.mtBar>button:hover,#mtTools [aria-pressed=true]{color:var(--acc);background:var(--acc-soft)}
+.mtBar .mtunread,.mtBar .mtDot::after{position:absolute;top:var(--sp-1);right:var(--sp-2);background:var(--action);color:var(--action-ink);border-radius:var(--r-pill)}
+.mtBar .mtDot::after{content:'';width:8px;height:8px}
+.mtBar svg{width:20px;height:20px}
+#mtTools{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);overflow-wrap:anywhere}
+#mtTools summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
+#mtTools details+details{border-top:1px solid var(--line)}
+#mtTools div,.mtCheck{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+#mtTools :is(.btn,select,input[type=text],textarea),.mxEntry,#mtCurrent,.mtchatb .pvlink{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+#mtTools textarea,#mtTools select,#mtTools input[type=text],.mxEntry{font:inherit;width:100%;padding:var(--sp-2);background:var(--surf);color:var(--ink);border-radius:var(--r-m);border:1px solid var(--line)}
+#mtTools textarea{height:auto;resize:vertical;margin-block:var(--sp-2)}
+.mxEntry{text-align:left;cursor:pointer}
+#mtTools [data-mx=resign]{color:var(--bad)}
+.mtCheck input[type=checkbox]{width:18px;height:18px;margin:0}
+#mtTools .mxMoves{max-height:30vh;overflow:auto}
+#mtTools .mxMoves svg{color:var(--acc)}
+#mtTools #mxStatus:empty{display:none}
+#mtchat .mtchath{padding-inline:var(--sp-3);cursor:default}
+#mtchat .mtmsgs span{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:599px){#preprow.mtBar>button:not(.hide){font-size:var(--fs-xs)}}
+
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}
 :root body [data-ui~="background"]{background:var(--ui-background)}

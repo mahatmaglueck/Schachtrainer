@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.82.1 – 2026-12-19
+- Freundespartien in Nextcloud bündeln Ende, Chat, Notizen und Teilen. Remisangebote und Zuschauerfreigaben werden pro Partie gespeichert. Beide Spieler müssen der Live-Ansicht zustimmen.
+- Private Zugnotizen bleiben bei der Nachbesprechung erhalten. PGN-Export mit Kommentaren nur nach Auswahl.
+
 ## 1.82.0 – 2026-12-19
 - Im Profil zeigt „Deine Entwicklung“ wahlweise Stärken, Fortschritte, Übungsbedarf oder den nächsten Schritt. „Statistik und Verlauf“ bündelt Kurven, Partiebilanz und Jahreskalender.
 - Auf dem Handy zeigt das freie Training zwei Angebote pro Zeile. Der Tagesplan ist aufklappbar. Das Profil bündelt die Werte, zeigt jeweils eine ausgewählte Kurve und öffnet die Jahresansicht über die aktiven Tage.

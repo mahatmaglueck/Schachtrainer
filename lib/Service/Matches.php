@@ -89,6 +89,9 @@ class Matches {
 		return [
 			'id' => (int)$m['id'], 'my' => $my, 'opp' => $opp, 'oppName' => $this->name($opp),
 			'white' => $this->name($m['white']), 'black' => $this->name($m['black']),
+			'rev' => (int)($m['match_rev'] ?? 0), 'created' => (int)$m['created'],
+			'draw' => $m['status'] === 'active' ? ($m['draw_side'] ?? '-') : '-',
+			'live' => Broadcast::summary($m),
 			'uci' => $mv, 'fen' => $m['fen'] ?: self::START, 'status' => $m['status'],
 			'result' => $m['result'], 'reason' => $m['reason'], 'myTurn' => $m['status'] === 'active' && $this->toMove($m) === $uid,
 			'updated' => (int)$m['updated'], 'link' => $this->link((int)$m['id']),
@@ -212,7 +215,10 @@ class Matches {
 			$set['result'] = $end['result'];
 			$set['reason'] = in_array($end['reason'] ?? '', ['mate', 'stalemate', 'draw'], true) ? $end['reason'] : 'draw';
 		}
-		$this->update((int)$m['id'], $set, count($mv) - 1);
+		if (($m['draw_side'] ?? '-') !== ($m['white'] === $uid ? 'w' : 'b')) {
+			$set['draw_side'] = '-';
+		}
+		$this->update($m, $set);
 		$opp = $m['white'] === $uid ? $m['black'] : $m['white'];
 		$this->notify((int)$m['id'], $opp, isset($set['status']) ? 'end' : 'move', $uid);
 		return $this->view($this->get((int)$m['id']), $uid);
@@ -223,25 +229,42 @@ class Matches {
 			throw new \DomainException('Die Partie ist beendet.');
 		}
 		$res = $m['white'] === $uid ? '0-1' : '1-0';
-		$this->update((int)$m['id'], ['status' => 'done', 'result' => $res, 'reason' => 'resign', 'updated' => time()], count($this->moves($m)));
+		$this->update($m, ['status' => 'done', 'result' => $res, 'reason' => 'resign', 'updated' => time()]);
 		$opp = $m['white'] === $uid ? $m['black'] : $m['white'];
 		$this->notify((int)$m['id'], $opp, 'end', $uid);
 		return $this->view($this->get((int)$m['id']), $uid);
 	}
 
-	/** $n schützt gegen gleichzeitige Züge: nur speichern, wenn die Zugzahl noch stimmt. */
-	private function update(int $id, array $set, int $n): void {
+	public function action(array $m, string $uid, array $b): array {
+		if (!$this->isPlayer($m, $uid) || ($b['rev'] ?? null) !== (int)$m['match_rev']) {
+			throw new \DomainException('Partie geändert');
+		}
+		$side = $uid === $m['white'] ? 'w' : 'b';
+		$set = Broadcast::change($m, $side, $b);
+		$this->update($m, $set);
+		if (isset($set['result'])) {
+			$this->notify((int)$m['id'], $side === 'w' ? $m['black'] : $m['white'], 'end', $uid);
+		}
+		return $this->view($this->get((int)$m['id']), $uid);
+	}
+
+	// Dieselbe Revision schützt Züge, Aufgabe, Remis und Freigabe vor konkurrierenden Änderungen.
+	private function update(array $m, array $set): void {
+		$id = (int)$m['id'];
+		$revision = (int)$m['match_rev'];
+		$set['match_rev'] = $revision + 1;
+		$set['updated'] = time();
 		$qb = $this->db->getQueryBuilder();
 		$qb->update('st_matches');
 		foreach ($set as $k => $v) {
 			$qb->set($k, $qb->createNamedParameter($v, is_int($v) ? IQueryBuilder::PARAM_INT : IQueryBuilder::PARAM_STR));
 		}
-		$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)));
-		$old = $this->get($id);
-		if ($old && count($this->moves($old)) !== $n) {
+		$qb->where($qb->expr()->eq('id', $qb->createNamedParameter($id, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('match_rev', $qb->createNamedParameter($revision, IQueryBuilder::PARAM_INT)))
+			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter($m['status'])));
+		if ($qb->executeStatement() !== 1) {
 			throw new \DomainException('Die Partie hat sich geändert – bitte neu laden.');
 		}
-		$qb->executeStatement();
 		try {
 			$this->refs->invalidateCache('schachtrainer-match-' . $id);
 		} catch (\Throwable $e) {
