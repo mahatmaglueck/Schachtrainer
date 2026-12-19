@@ -1338,13 +1338,20 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div class="row hide" id="playrow" role="group" aria-label="Spielen">
-   <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span></button>
+   <button type="button" class="btn hide" id="botEnd" aria-controls="botTools"><span data-symbol="flag"></span><span></span></button>
+   <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span><span class="botHintLabel"></span></button>
+   <button type="button" class="btn hide" id="botNotes" aria-controls="botTools"><span data-symbol="edit"></span><span></span></button>
+   <button type="button" class="btn hide" id="botShare" aria-controls="botTools"><span data-symbol="link"></span><span></span></button>
    <button type="button" class="btn" id="undo" aria-label="Zurücknehmen" title="Zurücknehmen"><span data-symbol="undo"></span></button>
    <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
    <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
    <button type="button" class="btn" id="newgame" aria-label="Neue Partie" title="Neue Partie"><span data-symbol="plus"></span></button>
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
+  </div>
+  <div id="botTools" class="hide">
+   <div id="botEndPanel" class="hide"></div>
+   <section id="botDetail"></section>
   </div>
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>

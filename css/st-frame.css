@@ -2031,30 +2031,44 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
 
 /* Freundespartie in Nextcloud */
 body:has(.mtBar) #ocard{min-height:0}
-body:has(.mtBar) #otext:empty,.mtClosed,#mtTools [hidden]{display:none}
-#preprow.mtBar{gap:var(--sp-1);padding:var(--sp-1);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
-#preprow.mtBar>button:not(.hide){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--sp-1);background:transparent;position:relative;min-width:0;min-height:52px;padding:var(--sp-1);font-size:var(--fs-s);line-height:1.2;font-weight:var(--fw-m);overflow-wrap:anywhere;white-space:normal;border:0;border-radius:var(--r-m)}
-#preprow.mtBar>button[aria-expanded=true],#preprow.mtBar>button:hover,#mtTools [aria-pressed=true]{color:var(--acc);background:var(--acc-soft)}
+body:has(.mtBar) #otext:empty,.mtClosed,:is(#mtTools,#botTools) [hidden]{display:none}
+:is(#preprow,body #playrow.row).mtBar{gap:var(--sp-1);padding:var(--sp-1);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card)}
+:is(#preprow,body #playrow.row).mtBar>button:not(.hide){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--sp-1);background:transparent;position:relative;min-width:0;min-height:52px;padding:var(--sp-1);font-size:var(--fs-s);line-height:1.2;font-weight:var(--fw-m);overflow-wrap:anywhere;white-space:normal;border:0;border-radius:var(--r-m)}
+:is(#preprow,body #playrow.row).mtBar>button[aria-expanded=true],:is(#preprow,body #playrow.row).mtBar>button:hover,:is(#mtTools,#botTools) [aria-pressed=true]{color:var(--acc);background:var(--acc-soft)}
 .mtBar .mtunread,.mtBar .mtDot::after{position:absolute;top:var(--sp-1);right:var(--sp-2);background:var(--action);color:var(--action-ink);border-radius:var(--r-pill)}
 .mtBar .mtDot::after{content:'';width:8px;height:8px}
 .mtBar svg{width:20px;height:20px}
-#mtTools{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);overflow-wrap:anywhere}
-#mtTools pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
-#mtOthers summary,#mtTools summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
-#mtTools details+details{border-top:1px solid var(--line)}
-#mtTools div,.mtCheck{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
-#mtTools :is(.btn,select,input[type=text],textarea),.mxEntry,#mtCurrent,.mtchatb .pvlink{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
-#mtTools textarea,#mtTools select,#mtTools input[type=text],.mxEntry{font:inherit;width:100%;padding:var(--sp-2);background:var(--surf);color:var(--ink);border-radius:var(--r-m);border:1px solid var(--line)}
-#mtTools textarea{height:auto;resize:vertical;margin-block:var(--sp-2)}
+:is(#mtTools,#botTools){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);overflow-wrap:anywhere}
+:is(#mtTools,#botTools) pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+#mtOthers summary,:is(#mtTools,#botTools) summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
+:is(#mtTools,#botTools) details+details{border-top:1px solid var(--line)}
+:is(#mtTools,#botTools) div,.mtCheck{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+:is(#mtTools,#botTools) :is(.btn,select,input[type=text],textarea),.mxEntry,#mtCurrent,.mtchatb .pvlink{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+:is(#mtTools,#botTools) textarea,:is(#mtTools,#botTools) select,:is(#mtTools,#botTools) input[type=text],.mxEntry{font:inherit;width:100%;padding:var(--sp-2);background:var(--surf);color:var(--ink);border-radius:var(--r-m);border:1px solid var(--line)}
+:is(#mtTools,#botTools) textarea{height:auto;resize:vertical;margin-block:var(--sp-2)}
 .mxEntry{text-align:left;cursor:pointer}
-#mtTools [data-mx=resign]{color:var(--bad)}
+:is(#mtTools,#botTools) [data-mx=resign]{color:var(--bad)}
 .mtCheck input[type=checkbox]{width:18px;height:18px;margin:0}
-#mtTools .mxMoves{max-height:30vh;overflow:auto}
-#mtTools .mxMoves svg{color:var(--acc)}
-#mtTools #mxStatus:empty{display:none}
+:is(#mtTools,#botTools) .mxMoves{max-height:30vh;overflow:auto}
+:is(#mtTools,#botTools) .mxMoves svg{color:var(--acc)}
+:is(#mtTools,#botTools) #mxStatus:empty{display:none}
 #mtchat .mtchath{padding-inline:var(--sp-3);cursor:default}
 #mtchat .mtmsgs span{white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:599px){#preprow.mtBar>button:not(.hide){font-size:var(--fs-xs)}}
+@media(max-width:599px){:is(#preprow,body #playrow.row).mtBar>button:not(.hide){font-size:var(--fs-xs)}}
+
+/* Gemeinsame Werkzeugleiste für laufende Bot- und Freundespartien. */
+body #playrow.row.mtBar{align-items:stretch}
+body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto}
+#playrow:not(.mtBar) .botHintLabel,body:has(#playrow.hide) #botTools,body.spsel #botTools,#botDetail:empty{display:none}
+#playrow.mtBar .hintCount{position:absolute;top:var(--sp-1);right:var(--sp-2);color:var(--acc)}
+#botTools #presign{color:var(--bad)}
+#botTools label{display:block}
+#botTools #botEndPanel .btn{display:flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2)}
+#botTools #botEndPanel .ic{width:20px;height:20px}
+#botTools #botStatus{display:block;margin-top:var(--sp-1)}
+#botTools #botStatus:empty{display:none}
+#pgnArchiveStatus{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);margin-block:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
+#pgnArchiveStatus .btn{min-height:44px}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

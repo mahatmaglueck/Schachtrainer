@@ -906,3 +906,9 @@ mx.copied,Kopiert,Copied,Copiado,Copié,Copiado,已复制,Скопировано
 mx.start,Start,Start,Inicio,Début,Início,开始,Начало,Start,Inizio,Początek,開始
 mx.prev,Voriger Zug,Previous move,Jugada anterior,Coup précédent,Lance anterior,上一步,Предыдущий ход,Vorige zet,Mossa precedente,Poprzedni ruch,前の手
 mx.next,Nächster Zug,Next move,Jugada siguiente,Coup suivant,Lance seguinte,下一步,Следующий ход,Volgende zet,Mossa successiva,Następny ruch,次の手
+archive.label,PGN-Ablage in Dateien,PGN archive in Files,Archivo PGN en Archivos,Archive PGN dans Fichiers,Arquivo PGN em Ficheiros,文件中的 PGN 存档,Архив PGN в Файлах,PGN-archief in Bestanden,Archivio PGN in File,Archiwum PGN w Plikach,ファイルの PGN 保存
+archive.private,Der Archivordner muss privat sein.,The archive folder must be private.,La carpeta debe ser privada.,Le dossier doit être privé.,A pasta deve ser privada.,存档文件夹必须为私有。,Папка архива должна быть закрытой.,De archiefmap moet privé zijn.,La cartella deve essere privata.,Folder archiwum musi być prywatny.,保存先は非公開にしてください。
+archive.write,Schreibzugriff fehlt.,No write access.,Sin permiso de escritura.,Écriture non autorisée.,Sem permissão para escrever.,没有写入权限。,Нет прав на запись.,Geen schrijfrechten.,Scrittura non consentita.,Brak uprawnień do zapisu.,書き込み権限がありません。
+archive.space,Nicht genug Speicherplatz.,Not enough storage.,No hay espacio suficiente.,Espace insuffisant.,Sem espaço suficiente.,存储空间不足。,Недостаточно места.,Onvoldoende opslagruimte.,Spazio insufficiente.,Za mało miejsca.,空き容量が不足しています。
+archive.network,Verbindung unterbrochen.,Connection interrupted.,Conexión interrumpida.,Connexion interrompue.,Ligação interrompida.,连接中断。,Соединение прервано.,Verbinding verbroken.,Connessione interrotta.,Połączenie przerwane.,接続が切れました。
+archive.pending,Speicherung ausstehend.,Save pending.,Guardado pendiente.,Enregistrement en attente.,Gravação pendente.,等待保存。,Ожидает сохранения.,Opslaan in behandeling.,Salvataggio in sospeso.,Oczekiwanie na zapis.,保存待ちです。

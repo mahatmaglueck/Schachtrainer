@@ -3,6 +3,7 @@ function pgnArchiveClient(base){
  const nc=window.__NC
  if(!nc?.archive)return ()=>{}
  const revisions=new Map()
+ const httpError=status=>Object.assign(Error('PGN'),{status})
  async function match(d){
   const stamp=JSON.stringify([d.rev,d.uci.length,d.result])
   if(revisions.get(d.id)===stamp)return
@@ -22,10 +23,10 @@ function pgnArchiveClient(base){
    if(n>d.uci.length||text!==mtPGN({...d,result:'*',uci:d.uci.slice(0,n)}))throw Error(T('mx.conflict'))
    headers['If-Match']=tag
   }else if(file.status===404)headers['If-None-Match']='*'
-  else throw Error('PGN')
+  else throw httpError(file.status)
   headers['Content-Type']='application/x-chess-pgn;charset=utf-8'
   const saved=await fetch(url,{...opt,method:'PUT',body})
-  if(!saved.ok)throw Error(T('mx.conflict'))
+  if(!saved.ok)throw saved.status===412?Error(T('mx.conflict')):httpError(saved.status)
   ls.set(key,saved.headers.get('ETag')||'')
   revisions.set(d.id,stamp)
  }
@@ -34,11 +35,28 @@ function pgnArchiveClient(base){
  function problem(e){
   stErr(e,'PGN')
   if(!$('glmsg')||$('pgnArchiveStatus'))return
-  const el=document.createElement('button')
-  el.type='button';el.className='btn';el.id='pgnArchiveStatus'
-  el.textContent='PGN · '+(e.message===T('mx.conflict')?e.message:T('rn.fail'))
-  el.onclick=()=>{el.remove();queue(true)}
-  $('glmsg').after(el)
+  const el=document.createElement('div'),retry=document.createElement('button')
+  el.id='pgnArchiveStatus';el.setAttribute('role','status')
+  const code=e.status||0
+  const reason=e.message===T('mx.conflict')?'mx.conflict':
+   ['archive.private','archive.write','archive.space'].includes(e.message)?e.message:
+   code===507?'archive.space':code===403?'archive.write':e instanceof TypeError?'archive.network':'archive.pending'
+  el.textContent=T('archive.label')+' · '+T(reason)+(code?' ('+code+')':'')
+  retry.type='button';retry.className='btn';retry.textContent=T('game.retry')
+  retry.onclick=()=>{el.remove();queue(true)}
+  el.append(retry);$('glmsg').after(el)
+ }
+ async function request(args){
+  for(let n=0;;n++){
+   try{
+    const page=await base('api/archive',{method:'POST',body:JSON.stringify(args)})
+    if(!Array.isArray(page.matches)||!Number.isInteger(page.next)||page.next>=0&&page.next<=args.after)throw Error('PGN')
+    return page
+   }catch(e){
+    if(n>=2||!(e instanceof TypeError||[423,502,503,504].includes(e.status)))throw e
+    await new Promise(resolve=>setTimeout(resolve,500*(n+1)))
+   }
+  }
  }
  async function queue(matches=false){
   pending=true
@@ -53,14 +71,25 @@ function pgnArchiveClient(base){
     else changed.delete(only)
     let after=includeMatches||only?0:-1,games=true
     pending=includeMatches=false
-    do{
-     const page=await base('api/archive',{method:'POST',body:JSON.stringify({after,games,only})})
+    // Ein Fehler der Freundespartien darf die nächsten Importseiten nicht verhindern.
+    while(games){
+     try{games=(await request({after:-1,games:true,only:0})).more}
+     catch(e){problem(e);break}
+     if(games)await new Promise(r=>setTimeout(r,150))
+    }
+    while(after>=0){
+     const page=await request({after,games:false,only})
      for(const d of page.matches)try{await match(d)}catch(e){problem(e)}
-     after=page.next;games=page.more
-     if(games||after>=0)await new Promise(r=>setTimeout(r,150))
-    }while(games||after>=0)
+     after=page.next
+     if(after>=0)await new Promise(r=>setTimeout(r,150))
+    }
    }
   }catch(e){problem(e)}finally{running=false}
+ }
+ if(typeof document!=='undefined'){
+  const resume=()=>{if(!document.hidden&&navigator.onLine!==false&&$('pgnArchiveStatus')){$('pgnArchiveStatus').remove();queue(true)}}
+  document.addEventListener('visibilitychange',resume)
+  window.addEventListener('online',resume)
  }
  setTimeout(()=>queue(true),600)
  return queue

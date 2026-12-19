@@ -63,7 +63,7 @@ namespace {
 	foreach ([['public'=>true],['users'=>['rene','anna']],['remote'=>true],['mail'=>['example']]] as $access) {
 		$shares->access=$access;
 		$db->rows=[['id'=>4]+$row];
-		try { $a->batch('rene'); } catch (RuntimeException $e) { if ($c->cursor===3) continue; }
+		try { $a->batch('rene'); } catch (DomainException $e) { if ($c->cursor===3) continue; }
 		throw new RuntimeException('Unzulässige Freigabe');
 	}
 	echo "Archiv, Wiederholung, Fremdzugriff und Freigaben OK\n";

@@ -51,7 +51,10 @@ function coUi(){
  r.classList.toggle('hide',!(prepV||view=='spiel'&&mode=='play'));
  $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
- $('cohint').classList.toggle('hide',!on||c.hints<=0);$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!my||CO.used>=c.hints||CO.wait;
+ const tools=view==='spiel'&&mode==='play'&&game&&!PG.over&&!game.game_over()
+ $('cohint').classList.toggle('hide',!tools&&(!on||c.hints<=0));$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!on||!my||CO.used>=c.hints||CO.wait||vwOk();
+ if(tools&&(!on||c.hints<=0))$('cohint').querySelector('.hintCount').textContent=''
+ if(tools&&CK.tc!=='off')$('undo').disabled=true
  if(on&&!c.take)$('undo').disabled=true;
  if(!on&&!CO.chat||view=='gegner'&&!CO.chat)$('cobub').classList.add('hide');
 }

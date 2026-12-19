@@ -17,7 +17,7 @@ use OCP\IUserSession;
 
 final class ArchiveController extends Controller {
 	public function __construct(IRequest $request, private IUserSession $session, private PgnArchive $archive,
-		private Matches $matches, private IDBConnection $db) {
+		private Matches $matches, private IDBConnection $db, private \Psr\Log\LoggerInterface $logger) {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
@@ -54,7 +54,7 @@ final class ArchiveController extends Controller {
 					if ($checked[$folder]->nodeExists($file)) {
 						try {
 							$this->archive->checkAccess($uid, $checked[$folder]->get($file));
-						} catch (\RuntimeException $e) {
+						} catch (\DomainException $e) {
 							continue;
 						}
 					}
@@ -67,7 +67,17 @@ final class ArchiveController extends Controller {
 			}
 			return new JSONResponse(['more'=>$more,'next'=>$next,'matches'=>$list]);
 		} catch (\Throwable $e) {
-			return new JSONResponse(['detail'=>'PGN'], 409);
+			$code = match (true) {
+				$e instanceof \DomainException => 'private',
+				$e instanceof \OCP\Files\NotPermittedException => 'write',
+				$e instanceof \OCP\Files\NotEnoughSpaceException => 'space',
+				$e instanceof \OCP\Lock\LockedException => 'locked',
+				default => 'pending',
+			};
+			$this->logger->warning('PGN-Archivierung unterbrochen', [
+				'app'=>Application::APP_ID, 'reason'=>$code, 'exception'=>$e,
+			]);
+			return new JSONResponse(['detail'=>'archive.'.$code], $code === 'locked' ? 423 : 409);
 		}
 	}
 }

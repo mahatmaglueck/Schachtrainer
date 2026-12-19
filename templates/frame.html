@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=4e52956684">
+<link rel="stylesheet" href="__STCSS__?v=a351cb78eb">
 </head><body><main>
 
 <div class="head" id="head">
@@ -127,13 +127,20 @@
   <div class="row hide" id="drillrow"><button class="btn" id="hint">Tipp</button><button class="btn" id="restart">Neu starten</button><button class="btn" id="rnd">Zufällig</button></div>
   <div class="row hide" id="corow"><label class="cochk"><input type="checkbox" id="coon"><span id="colbl">Trainer schaut über die Schulter</span></label><button class="btn hide" id="cochg">ändern</button></div>
   <div class="row hide" id="playrow" role="group" aria-label="Spielen">
-   <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span></button>
+   <button type="button" class="btn hide" id="botEnd" aria-controls="botTools"><span data-symbol="flag"></span><span></span></button>
+   <button type="button" class="btn hide" id="cohint" aria-label="Tipp" title="Tipp"><span data-symbol="bulb"></span><span class="hintCount" aria-hidden="true"></span><span class="botHintLabel"></span></button>
+   <button type="button" class="btn hide" id="botNotes" aria-controls="botTools"><span data-symbol="edit"></span><span></span></button>
+   <button type="button" class="btn hide" id="botShare" aria-controls="botTools"><span data-symbol="link"></span><span></span></button>
    <button type="button" class="btn" id="undo" aria-label="Zurücknehmen" title="Zurücknehmen"><span data-symbol="undo"></span></button>
    <button type="button" class="btn hide" id="pdraw" aria-label="½ Remis anbieten" title="½ Remis anbieten"><span data-symbol="handshake"></span></button>
    <button type="button" class="btn hide" id="presign" aria-label="Aufgeben" title="Aufgeben"><span data-symbol="flag"></span></button>
    <button type="button" class="btn" id="newgame" aria-label="Neue Partie" title="Neue Partie"><span data-symbol="plus"></span></button>
    <button type="button" class="btn hide" id="playchat" aria-label="Trainer fragen" title="Trainer fragen"><span data-symbol="message"></span></button>
    <button type="button" class="btn pri" id="playan" aria-label="Analysieren" title="Analysieren"><span data-symbol="chart"></span></button>
+  </div>
+  <div id="botTools" class="hide">
+   <div id="botEndPanel" class="hide"></div>
+   <section id="botDetail"></section>
   </div>
   <div class="row hide" id="promo"></div>
   <div class="msg" id="msg"></div>
@@ -2181,12 +2188,13 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:e327c525f4-->
-<script nonce="__NONCE__" src="__STJS__?v=adf113ca87"></script><script nonce="__NONCE__">/* Automatische Ablage, getrennt vom manuellen Export mit privaten Kommentaren. */
+<!--STLANG:6405468b02-->
+<script nonce="__NONCE__" src="__STJS__?v=9bfddc54bf"></script><script nonce="__NONCE__">/* Automatische Ablage, getrennt vom manuellen Export mit privaten Kommentaren. */
 function pgnArchiveClient(base){
  const nc=window.__NC
  if(!nc?.archive)return ()=>{}
  const revisions=new Map()
+ const httpError=status=>Object.assign(Error('PGN'),{status})
  async function match(d){
   const stamp=JSON.stringify([d.rev,d.uci.length,d.result])
   if(revisions.get(d.id)===stamp)return
@@ -2206,10 +2214,10 @@ function pgnArchiveClient(base){
    if(n>d.uci.length||text!==mtPGN({...d,result:'*',uci:d.uci.slice(0,n)}))throw Error(T('mx.conflict'))
    headers['If-Match']=tag
   }else if(file.status===404)headers['If-None-Match']='*'
-  else throw Error('PGN')
+  else throw httpError(file.status)
   headers['Content-Type']='application/x-chess-pgn;charset=utf-8'
   const saved=await fetch(url,{...opt,method:'PUT',body})
-  if(!saved.ok)throw Error(T('mx.conflict'))
+  if(!saved.ok)throw saved.status===412?Error(T('mx.conflict')):httpError(saved.status)
   ls.set(key,saved.headers.get('ETag')||'')
   revisions.set(d.id,stamp)
  }
@@ -2218,11 +2226,28 @@ function pgnArchiveClient(base){
  function problem(e){
   stErr(e,'PGN')
   if(!$('glmsg')||$('pgnArchiveStatus'))return
-  const el=document.createElement('button')
-  el.type='button';el.className='btn';el.id='pgnArchiveStatus'
-  el.textContent='PGN · '+(e.message===T('mx.conflict')?e.message:T('rn.fail'))
-  el.onclick=()=>{el.remove();queue(true)}
-  $('glmsg').after(el)
+  const el=document.createElement('div'),retry=document.createElement('button')
+  el.id='pgnArchiveStatus';el.setAttribute('role','status')
+  const code=e.status||0
+  const reason=e.message===T('mx.conflict')?'mx.conflict':
+   ['archive.private','archive.write','archive.space'].includes(e.message)?e.message:
+   code===507?'archive.space':code===403?'archive.write':e instanceof TypeError?'archive.network':'archive.pending'
+  el.textContent=T('archive.label')+' · '+T(reason)+(code?' ('+code+')':'')
+  retry.type='button';retry.className='btn';retry.textContent=T('game.retry')
+  retry.onclick=()=>{el.remove();queue(true)}
+  el.append(retry);$('glmsg').after(el)
+ }
+ async function request(args){
+  for(let n=0;;n++){
+   try{
+    const page=await base('api/archive',{method:'POST',body:JSON.stringify(args)})
+    if(!Array.isArray(page.matches)||!Number.isInteger(page.next)||page.next>=0&&page.next<=args.after)throw Error('PGN')
+    return page
+   }catch(e){
+    if(n>=2||!(e instanceof TypeError||[423,502,503,504].includes(e.status)))throw e
+    await new Promise(resolve=>setTimeout(resolve,500*(n+1)))
+   }
+  }
  }
  async function queue(matches=false){
   pending=true
@@ -2237,14 +2262,25 @@ function pgnArchiveClient(base){
     else changed.delete(only)
     let after=includeMatches||only?0:-1,games=true
     pending=includeMatches=false
-    do{
-     const page=await base('api/archive',{method:'POST',body:JSON.stringify({after,games,only})})
+    // Ein Fehler der Freundespartien darf die nächsten Importseiten nicht verhindern.
+    while(games){
+     try{games=(await request({after:-1,games:true,only:0})).more}
+     catch(e){problem(e);break}
+     if(games)await new Promise(r=>setTimeout(r,150))
+    }
+    while(after>=0){
+     const page=await request({after,games:false,only})
      for(const d of page.matches)try{await match(d)}catch(e){problem(e)}
-     after=page.next;games=page.more
-     if(games||after>=0)await new Promise(r=>setTimeout(r,150))
-    }while(games||after>=0)
+     after=page.next
+     if(after>=0)await new Promise(r=>setTimeout(r,150))
+    }
    }
   }catch(e){problem(e)}finally{running=false}
+ }
+ if(typeof document!=='undefined'){
+  const resume=()=>{if(!document.hidden&&navigator.onLine!==false&&$('pgnArchiveStatus')){$('pgnArchiveStatus').remove();queue(true)}}
+  document.addEventListener('visibilitychange',resume)
+  window.addEventListener('online',resume)
  }
  setTimeout(()=>queue(true),600)
  return queue

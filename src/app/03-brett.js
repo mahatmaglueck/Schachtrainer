@@ -136,6 +136,7 @@ function draw(){olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd
   if(sp)$('colrow').classList.add('hide');document.querySelectorAll('.tch').forEach(x=>x.classList.add('hide'))}
  try{coUi()}catch(e){stErr(e)}
  if(mode=='play'&&game&&(PG.over||game.game_over()))$('cohint').classList.add('hide');
+ botToolbar()
  try{navUi()}catch(e){stErr(e)}
  try{zenDone()}catch(e){stErr(e)}
  try{ckSync()}catch(e){stErr(e)}

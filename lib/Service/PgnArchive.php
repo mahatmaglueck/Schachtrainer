@@ -30,10 +30,15 @@ final class PgnArchive {
 			if (!$dir->nodeExists($segment) && $dir !== $home) {
 				$this->checkAccess($uid, $dir);
 			}
-			$dir = $dir->nodeExists($segment) ? $dir->get($segment) : $dir->newFolder($segment);
+			try {
+				$dir = $dir->nodeExists($segment) ? $dir->get($segment) : $dir->newFolder($segment);
+			} catch (\OCP\Files\AlreadyExistsException $e) {
+				// Zwei Geräte können denselben Monat gleichzeitig anlegen.
+				$dir = $dir->get($segment);
+			}
 			if (!$dir instanceof Folder || $dir->getStorage()->getId() !== $home->getStorage()->getId()
 				|| $dir->getOwner()?->getUID() !== $uid || $dir->isShared()) {
-				throw new \RuntimeException('Archivordner nicht privat');
+				throw new \DomainException('Archivordner nicht privat');
 			}
 		}
 		$this->checkAccess($uid, $dir);
@@ -44,7 +49,7 @@ final class PgnArchive {
 		$access = $this->shares->getAccessList($node, true);
 		if ($node->getOwner()?->getUID() !== $uid || $node->isShared() || !empty($access['public'])
 			|| !empty($access['remote']) || !empty($access['mail']) || array_diff($access['users'] ?? [], [$uid])) {
-			throw new \RuntimeException('Freigegebener Archivpfad');
+			throw new \DomainException('Freigegebener Archivpfad');
 		}
 	}
 

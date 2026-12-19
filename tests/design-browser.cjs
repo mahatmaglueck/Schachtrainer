@@ -230,6 +230,10 @@ async function capture(browser,width,height,theme){
     const actions=[...document.querySelectorAll('#playrow button')].filter(visible)
     if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
     for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
+    if(window.__TAB==='spielpartie'){
+     if(actions.map(b=>b.id).join()!=='botEnd,cohint,botNotes,botShare')problems.push('Werkzeugleiste der Botpartie')
+     if(actions.some(b=>!b.lastElementChild.textContent.trim()))problems.push('Fehlende Beschriftung der Botaktion')
+    }
     if(window.__TAB==='freundchat'){
      const tools=[...document.querySelectorAll('#preprow>button')].filter(visible)
      if(tools.map(b=>b.id).join()!=='prepa,mtchatt,mtNotes,prepb'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')

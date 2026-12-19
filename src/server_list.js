@@ -197,6 +197,7 @@ function srvStoreGame(data){
   try{
    const j=await api('api/games',{method:'POST',body:JSON.stringify(item.data)})
    if(!(Number(j.id)>0))throw new Error(T('game.noConfirmation'))
+   if(window.__NC&&item.data.botNotes)await botFinishNotes(j.id,item.data.botNotes)
    gameWrites.delete(data.pgn)
    if(item.key)try{localStorage.removeItem(item.key)}catch(e){stErr(e)}
    return j
@@ -212,8 +213,10 @@ function srvStoreGame(data){
  })()
  return item.sending
 }
-async function srvArchiveTrainer(pgn,color,archive){
- const saved=await srvStoreGame({pgn,source:'trainer',my_color:color})
+async function srvArchiveTrainer(pgn,color,archive,notes){
+ const data={pgn,source:'trainer',my_color:color}
+ if(window.__NC&&notes&&Object.keys(notes).length)data.botNotes=notes
+ const saved=await srvStoreGame(data)
  if(!saved)return
  archive.saved=saved
  srvShowSource('trainer')

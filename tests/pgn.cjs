@@ -46,5 +46,15 @@ vm.runInNewContext(part.slice(part.indexOf('function mtPGN'),part.indexOf('async
  assert.ok(text.includes('1. e4 e5 *'))
  text=text.replace('e4','e4 {extern}');d.uci.push('g1f3')
  await run(true);assert.equal(calls,2);assert.equal(errors,1)
+ const phases=[]
+ env.setTimeout=(fn,ms)=>{if(ms!==600)fn()}
+ const split=env.pgnArchiveClient(async(_,opt)=>{
+  const {games}=JSON.parse(opt.body);phases.push(games)
+  if(phases.length===1)throw Object.assign(Error('locked'),{status:423})
+  if(games)return {more:phases.length===2,next:-1,matches:[]}
+  throw Object.assign(Error('archive.private'),{status:409})
+ })
+ await split(true)
+ assert.deepEqual(phases,[true,true,true,false]);assert.equal(errors,2)
  console.log('PGN-Dateiaktion, Kommentare und Archiv synchronisiert')
 })().catch(e=>{console.error(e);process.exitCode=1})
