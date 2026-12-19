@@ -36,7 +36,7 @@ let trainingCoach=null
 const coach=()=>trainingCoach||COACHES.find(c=>c.id==CO.id&&!hjLocked(c.id))||COACHES.find(c=>!hjLocked(c.id))||COACHES[0];
 const coachOn=()=>CO.on&&view=='spiel';
 const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
-function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
+function coReset(){CO.qf=null;CO.pendingTip=null;CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
 function coSay(t,kind,btns,o){
  o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&(view=='spiel'||view=='gegner'))||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
  const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
@@ -52,7 +52,7 @@ function coUi(){
  $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
  const tools=view==='spiel'&&mode==='play'&&game&&!PG.over&&!game.game_over()
- $('cohint').classList.toggle('hide',!tools&&(!on||c.hints<=0));$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!on||!my||CO.used>=c.hints||CO.wait||vwOk();
+ $('cohint').classList.toggle('hide',!tools&&(!on||c.hints<=0));$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!on||!my||(CO.used>=c.hints&&!botTipReady())||CO.wait||vwOk();
  if(tools&&(!on||c.hints<=0))$('cohint').querySelector('.hintCount').textContent=''
  if(tools&&CK.tc!=='off')$('undo').disabled=true
  if(on&&!c.take)$('undo').disabled=true;

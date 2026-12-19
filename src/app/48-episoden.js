@@ -113,6 +113,7 @@ function epList(el){
   list.insertAdjacentHTML('beforeend',nbTile(entry))
  }
  if(!list.children.length)return
+ mobileDetails(list,'specialChoices',section.querySelector('h3'))
  el.appendChild(section)
  if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
   api('/api/daily').then(d=>{

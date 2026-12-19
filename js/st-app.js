@@ -1092,14 +1092,46 @@ document.querySelectorAll('.tsub button').forEach(b=>b.onclick=()=>{
  if(b.dataset.u){const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v));return}
  let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
 function infoBlocks(v){[...$('info').children].forEach(el=>{const vw=(el.dataset.vw||'auto man').split(' ');el.classList.toggle('hide',!vw.includes(v))})}
+// DOM-Reihenfolge ist auch die Tab-Reihenfolge. Bestehende Handler und Fokus bewahren.
+const BOARD_TOOLS={
+ bot:['botEnd','cohint','botShare','botNotes'],
+ match:['prepa','mtchatt','prepb','mtNotes'],
+ review:['zshow','zchatb','zshare','zgo'],
+ tactic:['prepa','tacChat','prepshare','prepb']
+}
+function boardTools(row,kind){
+ row.classList.toggle('mtBar',!!kind)
+ if(!kind){delete row.dataset.tools;return}
+ row.dataset.tools=kind
+ for(const [i,id] of BOARD_TOOLS[kind].entries()){
+  const b=$(id)
+  if(row.children[i]!==b)row.insertBefore(b,row.children[i]||null)
+ }
+}
+function toolCaption(id,symbol,label,description=label){
+ const b=$(id)
+ b.title=description;b.setAttribute('aria-label',description)
+ b.innerHTML=icon(symbol)+'<span>'+esc(label)+'</span>'
+}
+function clearTacticTools(){
+ const r=$('preprow')
+ if(r.dataset.tools!=='tactic')return
+ boardTools(r,null)
+ $('tacChat').remove()
+ for(const id of ['prepa','prepb']){
+  $(id).removeAttribute('aria-label');$(id).removeAttribute('title')
+ }
+ $('prepshare').classList.add('hide')
+}
 function extRow(a,b,primary='b'){
+ if(mode!=='tactic'||!TC.p||!['try','show','solved'].includes(TC.state))clearTacticTools()
  $('prepb').classList.remove('hide');$('prepa').classList.remove('hide')
  $('prepa').classList.toggle('pri',primary==='a')
  $('prepb').classList.toggle('pri',primary==='b')
  $('preprow').classList.remove('hide');$('prepa').textContent=a;$('prepb').textContent=b;const sh=$('prepshare');if(sh){sh.classList.toggle('hide',!(mode=='tactic'&&window.__SERVER));sh.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 $('prepa').onclick=()=>{if(mode==='study')return studyA();if(mode=='match'&&rnMatch(MT.d))return rnOpen('match-'+MT.id);if(mode=='match'&&mtHasBar())mtPanel('end');else if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};
 $('prepb').onclick=()=>{if(mode==='study')return studyNext();if(mode=='match'&&mtHasBar())mtPanel('share');else if(mode=='match')mtCopy();else if(mode=='prep')prepB();else if(mode=='tactic')tacB();else if(mode=='endg')endB()};
-function extEnter(m){if(m!='tactic')$('tacrate').classList.add('hide');mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
+function extEnter(m){clearTacticTools();if(m!='tactic')$('tacrate').classList.add('hide');mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
  ['colrow','drillrow','playrow','promo','nav'].forEach(x=>$(x).classList.add('hide'));$('confirm').classList.add('hide');msg('');trace('')}
 function extArrows(){return mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
 function extTap(n){if(mode==='study')return studyTap(n);if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
@@ -1568,7 +1600,59 @@ function tacCard(){
   $('prepb').disabled=false
   return
  }
- {const skip=TC.state=='try'&&!TC.done&&!TC.own;extRow(TC.state=='try'?(TC.hintStage===2?'Lösung':TC.hintStage===1?T('lesson.piece'):'Tipp'):'Tipp',epRun?.done?T('journey.special'):skip?'Überspringen':'Nächste Aufgabe',skip?'none':'b')}$('prepa').disabled=TC.state!='try'||TC.busy;$('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy;
+ const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
+ const next=epRun?.done?T('journey.special'):trRaw('Weiter')
+ extRow(label,next,active?null:'b')
+ $('prepa').disabled=!active||TC.busy
+ $('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy
+ if(!TC.p||!['try','show','solved'].includes(TC.state)){$('prepshare').classList.add('hide');return}
+ if(!$('tacChat')){
+  const chat=document.createElement('button')
+  chat.type='button';chat.id='tacChat';chat.onclick=tacticDialog
+  $('preprow').append(chat)
+ }
+ boardTools($('preprow'),'tactic')
+ toolCaption('prepa','bulb',label)
+ toolCaption('tacChat','message',T('mx.chat'),trRaw('Trainer fragen'))
+ toolCaption('prepshare','link',trRaw('Teilen'))
+ toolCaption('prepb',active?'skip':'forward',next,active?next+' · '+trRaw('Überspringen'):next)
+ $('tacChat').disabled=$('prepshare').disabled=!!TC.busy
+ $('prepshare').onclick=()=>soShareTac()
+}
+// Nur die sichtbare Stellung übermitteln. Keine Namen, privaten Kommentare oder Lösungszüge.
+function tacticDialog(){
+ const g=TC.vg||TC.g,fen=g.fen(),p=TC.p,c=coach(),open=TC.state==='try'
+ const tip=thinkText(g,c.id)||T('think.q4'),service=SAMPLE
+ const controller=new AbortController()
+ const w=hjModal('tacDialog',icon('message')+' '+esc(c.n),
+  `<p>${esc(tip)}</p><div class="tacReply" aria-live="polite"></div>`+
+  (service?`<form class="tacAsk"><input maxlength="600" required aria-label="${esc(trRaw('Trainer fragen'))}" autocomplete="off"><button type="submit" class="btn pri">${esc(trRaw('Fragen'))}</button></form>`:
+  `<p class="hint">${esc(trRaw('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.'))}</p>`),()=>controller.abort())
+ const form=w.querySelector('form')
+ if(!form)return
+ const input=form.querySelector('input'),send=form.querySelector('button'),log=w.querySelector('.tacReply'),history=[]
+ input.focus()
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const q=input.value.trim()
+  if(!q||send.disabled||TC.p!==p||mode!=='tactic'||(TC.vg||TC.g).fen()!==fen)return
+  if(open){TC.hinted=true;TC.help=true}
+  input.value='';send.disabled=true
+  const prompt=document.createElement('b'),reply=document.createElement('p')
+  prompt.textContent=q;reply.textContent=trRaw('Denke nach …');log.append(prompt,reply)
+  const context=aiLang('Antworte auf Deutsch als Schachtrainer in zwei kurzen Sätzen. Stelle eine Denkfrage. Verrate keine Lösung und erfinde keine Züge.')+coPersona()
+  history.push({role:'user',content:(history.length?'':context+'\nFEN: '+fen+'\n')+q})
+  try{
+   const r=await service(history,{signal:controller.signal,cache:false,modelTier:'default'})
+   if(controller.signal.aborted)return
+   reply.textContent=r.text
+   history.push({role:'assistant',content:r.text})
+  }catch(err){history.pop();reply.textContent=T('rn.unavailable')}
+  if(history.length>=6){form.hidden=true;return}
+  send.disabled=false
+  if(!controller.signal.aborted)input.focus()
+ }
+
 }
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return;const want=TC.sol[TC.step];
@@ -1616,7 +1700,7 @@ function tacA(){
  if(!TC.hinted)thinkOn()
  TC.hinted=true
  if(!TC.hintStage){
-  const clue=tacClue(want)
+  const clue=tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
   if(clue){
    TC.hintStage=1
    TC.msg=clue
@@ -1670,7 +1754,7 @@ function tacB(){
  if(TC.own&&TC.state==='ownEmpty')return goPartien()
  if(TC.own&&TC.state==='ownDone')return goTab('train')
  // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
- if(TC.state=='try'&&!TC.done){if(TC.own){TC.help=true;tacDone(false).then(tacNext);return}tacNext();return}tacNext()}
+ tacNext()}
 /* ================= Spielen → Freunde: Fernschach gegen andere Nextcloud-Benutzer ================= */
 const MT={id:null,d:null,g:new Chess(),list:null,pick:null,col:'r',busy:false,timer:null,res:[],q:'',sure:false,msg:''};
 function mtOK(){return !!window.__SERVER&&typeof api=='function'}
@@ -1760,7 +1844,7 @@ function mtCard(){const d=MT.d;if(!d)return;
 /* Vier Werkzeuge, eine Partie. Privater Entwurf und Exportkommentar sind getrennt. */
 let MTool={panel:''}
 const mtDrafts=new Map()
-function mtHasBar(){return $('preprow').classList.contains('mtBar')}
+function mtHasBar(){return $('preprow').dataset.tools==='match'}
 function mtPly(){return Math.min(vwOk()?VW.k:MT.d.uci.length,MT.d.uci.length)}
 function mtReplay(){
  const u=MT.d.uci
@@ -1779,7 +1863,7 @@ function mtToolsReset(){
  MTool={panel:''}
  $('mtTools').classList.add('hide')
  $('mtTools').replaceChildren()
- $('preprow').classList.remove('mtBar')
+ clearTacticTools();boardTools($('preprow'),null)
  for(const id of ['mtchatt','mtNotes'])$(id)?.remove()
  for(const id of ['prepa','prepb']){
   $(id).removeAttribute('aria-expanded')
@@ -1791,8 +1875,9 @@ function mtToolsReset(){
 function mtToolbar(d){
  const row=$('preprow'),a=$('prepa'),b=$('prepb')
  if(!mtHasBar()){
-  row.classList.add('mtBar')
+  clearTacticTools()
   a.insertAdjacentHTML('afterend',`<button type="button" id="mtchatt" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`)
+  boardTools(row,'match')
   $('mtNotes').onclick=()=>mtPanel('notes')
   b.innerHTML=icon('link')+'<span>'+esc(trRaw('Teilen'))+'</span>'
   b.setAttribute('aria-controls','mtTools')
@@ -2710,7 +2795,7 @@ function botToolbar(){
  const active=view==='spiel'&&mode==='play'&&game&&!PG.over&&!game.game_over()
  const buttons={botEnd:T('mx.end'),botNotes:T('mx.notes'),botShare:trRaw('Teilen')}
  const panel=active?game.__panel||'':''
- row.classList.toggle('mtBar',!!active)
+ boardTools(row,active?'bot':null)
  box.classList.toggle('hide',!panel)
  end.classList.toggle('hide',panel!=='botEnd')
  for(const [id,name] of Object.entries(buttons)){
@@ -2720,7 +2805,9 @@ function botToolbar(){
   b.setAttribute('aria-expanded',String(panel===id))
   b.onclick=()=>{game.__panel=panel===id?'':id;botToolbar()}
  }
- $('cohint').lastElementChild.textContent=active?trRaw('Tipp'):''
+ const tipLabel=active&&botTipReady()?trRaw('Lösung'):trRaw('Tipp')
+ $('cohint').lastElementChild.textContent=active?tipLabel:''
+ if(active&&botTipReady())$('cohint').title=$('cohint').ariaLabel=tipLabel
  const undo=$('undo')
  if(active){
   if(undo.parentNode!==end)end.append($('pdraw'),$('presign'),undo)
@@ -2842,7 +2929,7 @@ let trainingCoach=null
 const coach=()=>trainingCoach||COACHES.find(c=>c.id==CO.id&&!hjLocked(c.id))||COACHES.find(c=>!hjLocked(c.id))||COACHES[0];
 const coachOn=()=>CO.on&&view=='spiel';
 const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
-function coReset(){CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
+function coReset(){CO.qf=null;CO.pendingTip=null;CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
 function coSay(t,kind,btns,o){
  o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&(view=='spiel'||view=='gegner'))||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
  const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
@@ -2858,7 +2945,7 @@ function coUi(){
  $('coon').checked=CO.on;if(CO.on){let a='';try{a=hjAv(c.id)}catch(x){}$('colbl').innerHTML=`Trainer: <span class="tabav"${a}>${c.e}</span> ${esc(c.n)}`}else $('colbl').textContent='Trainer schaut über die Schulter';$('cochg').classList.toggle('hide',!CO.on);
  const left=c.hints>=99?'':` (${Math.max(0,c.hints-CO.used)})`;
  const tools=view==='spiel'&&mode==='play'&&game&&!PG.over&&!game.game_over()
- $('cohint').classList.toggle('hide',!tools&&(!on||c.hints<=0));$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!on||!my||CO.used>=c.hints||CO.wait||vwOk();
+ $('cohint').classList.toggle('hide',!tools&&(!on||c.hints<=0));$('cohint').title=trRaw('Tipp')+left;$('cohint').setAttribute('aria-label',$('cohint').title);$('cohint').querySelector('.hintCount').textContent=left?String(Math.max(0,c.hints-CO.used)):'';$('cohint').disabled=!on||!my||(CO.used>=c.hints&&!botTipReady())||CO.wait||vwOk();
  if(tools&&(!on||c.hints<=0))$('cohint').querySelector('.hintCount').textContent=''
  if(tools&&CK.tc!=='off')$('undo').disabled=true
  if(on&&!c.take)$('undo').disabled=true;
@@ -3402,11 +3489,29 @@ function closeCoaches(){$('coachw').classList.add('hide');document.body.classLis
 $('coon').onchange=e=>{if(e.target.checked){e.target.checked=CO.on;openCoaches()}else{CO.on=false;ls.set('ot-coach-on','0');CO.arrows=[];CO.wait=false;coSay('');draw()}};
 $('zexpo').onclick=()=>{$('zmenu').classList.add('hide');$('expw').classList.remove('hide');document.body.classList.add('modal-on')};$('expx').onclick=()=>{$('expw').classList.add('hide');document.body.classList.remove('modal-on')};$('expw').onclick=e=>{if(e.target.id=='expw')$('expx').click()};
 $('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add('hide');openCoaches()};coMenu();$('cowx').onclick=closeCoaches;$('cowoff').onclick=()=>{CO.on=false;ls.set('ot-coach-on','0');closeCoaches();coSay('');draw();coMenu()};
-$('cohint').onclick=async()=>{const c=coach();if(!game||game.turn()!=side||CO.used>=c.hints)return;
- // Zuerst eine Denkfrage zur Stellung. Sie verbraucht keinen Tipp und verrät keinen Zug.
- if(CO.qf!==game.fen()&&!thinkState().off){CO.qf=game.fen();coSay(thinkText(game,c.id),'think');return}
- CO.used++;coSay(`${c.n} überlegt …`,'think');coUi();const f=game.fen(),e=await evalPos(f,500);if(!game||game.fen()!=f)return;
- if(e&&e.best){CO.arrows=[['b',e.best]];coSay(coPick(c.hi).replace('{best}',de(uciSan(new Chess(f),e.best))),'')}else coSay('Mir fällt gerade nichts ein.','');draw()};
+function botTipReady(){
+ return !!game&&CO.pendingTip?.game===game&&CO.pendingTip.fen===game.fen()&&CO.pendingTip.coach===coach().id
+}
+$('cohint').onclick=async()=>{
+ const c=coach(),g=game
+ if(!g||g.turn()!==side||vwOk()||!coachOn())return
+ if(botTipReady()){
+  const u=CO.pendingTip.best
+  CO.pendingTip=null;hintSq=null;CO.arrows=[['b',u]]
+  coSay(coPick(c.hi).replace('{best}',de(uciSan(g,u))),'');draw();return
+ }
+ if(CO.used>=c.hints)return
+ const f=g.fen()
+ if(CO.qf!==f&&!thinkState().off){CO.qf=f;coSay(thinkText(g,c.id),'think');return}
+ CO.used++;coSay(`${c.n} überlegt …`,'think');coUi()
+ const e=await evalPos(f,500)
+ if(game!==g||g.fen()!==f||view!=='spiel'||coach().id!==c.id||!coachOn()||vwOk())return
+ if(e?.best){
+  CO.pendingTip={game:g,fen:f,coach:c.id,best:e.best}
+  CO.arrows=[];hintSq=e.best.slice(0,2);coSay(T('lesson.square',{sq:hintSq}),'')
+ }else coSay('Mir fällt gerade nichts ein.','')
+ draw()
+}
 
 $('newgame').onclick=()=>{if(view=='spiel'&&chosen()){newBotGame(curChar());return}guard(()=>{reqId++;thinking=false;setMode('play',true)})};
 /* ===== Profil → Meine Partien: der einzige Ort für Spielkonten, Import und Partienliste =====
@@ -3852,9 +3957,9 @@ function renderZen(){
   $('zshow').classList.toggle('hide',!canTry)
   $('zshow').classList.remove('pri')
   $('zshow').disabled=!canTry||!!Z.busy
-  $('zshow').textContent=Z.st==='show'?'Zurück':Z.st==='try'?(Z.hinted?'Lösung':'Tipp'):T('review.try')
+  $('zshow').textContent=Z.st==='show'?'Zurück':Z.st==='try'?(Z.hint?'Lösung':Z.hinted?T('lesson.piece'):'Tipp'):trRaw('Lösen')
   $('zgo').classList.toggle('pri',Z.st!=='try')
-  $('zgo').textContent=Z.st==='try'?stT(['Überspringen','Skip']):nextKey()===null?stT(['Zur Übersicht','Back to overview']):stT(['Weiter','Next'])
+  $('zgo').textContent=trRaw('Weiter')
   const index=keys.indexOf(Z.k)
   if(index>=0)$('znum').textContent=T('review.index',{n:index+1,m:keys.length})+' · '+$('znum').textContent
  }
@@ -3862,14 +3967,15 @@ function renderZen(){
  $('zprev').disabled=Z.st!='view'||Z.i==0;$('znext').disabled=Z.st!='view'||Z.i==n;zNavLbl();
 }
 function zTools(first,last,done=false){
+ boardTools($('ztools'),'review')
  const tools=[['zshow',first],['zshare','link'],['zchatb','message'],['zbetter','undo'],['zgo',last]]
  for(const [id,symbol] of tools){
   const b=$(id)
   if(id==='zshare'||id==='zchatb')b.classList.toggle('hide',done||(id==='zshare'&&!window.__SERVER))
   if(b.classList.contains('hide'))continue
   const label=id==='zshare'?trRaw('Teilen'):id==='zchatb'?T('mx.chat'):trRaw(b.textContent)
-  b.title=b.ariaLabel=id==='zchatb'?trRaw('Trainer fragen'):label
-  b.innerHTML=icon(symbol)+'<span>'+esc(label)+'</span>'
+  const detail=id==='zchatb'?trRaw('Trainer fragen'):id==='zgo'&&last==='skip'?label+' · '+trRaw('Überspringen'):label
+  toolCaption(id,symbol,label,detail)
  }
 }
 function zCard(){
@@ -3919,8 +4025,14 @@ function zShow(){
 function zBetter(){
  if(zOverview()){if(puzzleList().length){ZV=null;openPuzzle(true)}return}
  if(!isErr(Z.k)||!tgt(Z.k))return;
- if(Z.st=='try'){if(Z.hinted){zShow();return}const b=tgt(Z.k);Z.hinted=true;Z.hint=b.slice(0,2);Z.msg='Tipp: Diese Figur zieht. Nochmal tippen zeigt die Lösung.';Z.msgBad=false;renderZen();return}
- if(Z.st=='show'){goMove(Z.k);return}
+ if(Z.st==='try'){
+  if(Z.hint){zShow();return}
+  Z.msgBad=false
+  if(!Z.hinted){Z.hinted=true;Z.msg=thinkText(new Chess(GV.fens[Z.k]),coach().id)||T('think.q4')}
+  else{Z.hint=tgt(Z.k).slice(0,2);Z.msg=T('lesson.square',{sq:Z.hint})}
+  renderZen();return
+ }
+ if(Z.st==='show'){goMove(Z.k);return}
  Z.hinted=false;
  Z.st='try';Z.fen=GV.fens[Z.k];Z.i=Z.k;Z.sel=null;Z.tries=0;Z.hint=null;Z.msg='';Z.msgBad=false;renderZen();
 }
@@ -3999,7 +4111,7 @@ async function pTap(n){
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
  if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
- const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
+ const r=pApply(u);P.step++;P.hinted=false;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
  if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();
@@ -4019,8 +4131,11 @@ function pDone(solved){
 }
 function pHint(){
  if(P.state!='try'||P.busy)return;const u=P.pv[P.step];if(!u)return;
- if(P.hinted){pSolution();return}
- P.usedHelp=true;P.hinted=true;P.hint=u.slice(0,2);P.msg='Tipp: Diese Figur zieht. Nochmal tippen zeigt die Lösung.';P.bad=false;renderPuzzle();
+ if(P.hint){pSolution();return}
+ P.usedHelp=true;P.bad=false
+ if(!P.hinted){P.hinted=true;P.msg=thinkText(new Chess(P.fen),coach().id)||T('think.q4')}
+ else{P.hint=u.slice(0,2);P.msg=T('lesson.square',{sq:P.hint})}
+ renderPuzzle()
 }
 function pSolution(){
  if(P.state!='try'||P.busy)return;
@@ -4076,7 +4191,7 @@ function renderPuzzle(){
  $('zprev').disabled=done||P.n==0||P.busy;$('znext').disabled=done||P.n>=N-1||P.busy;zNavLbl();
  // Knöpfe
  const t=P.state=='try';
- $('zshow').textContent=done?'Alle nochmal':(P.hinted?'Lösung':'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':(t?'Überspringen':(P.n+1<N?'Nächstes':'Fertig'));
+ $('zshow').textContent=done?'Alle nochmal':(P.hint?'Lösung':P.hinted?T('lesson.piece'):'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':trRaw('Weiter');
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
  zTools(done?'undo':'bulb',done?'x':t?'skip':'forward',done)
@@ -4252,7 +4367,7 @@ function gInit(){
  $('gstop').onclick=()=>{anStop=true};
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;
- $('zgo').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done'){closeZen();return}if(P.state=='try')P.res[P.k]=P.res[P.k]||'fail',savePRes();pNext();return}zAdvance()};
+ $('zgo').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done'){closeZen();return}pNext();return}zAdvance()};
  $('zfirst').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
 $('zprev').onclick=()=>{if(ZV){ZV.g.undo();ZV.ev=null;ZV.sel=null;if(!ZV.g.history().length){zVarExit();return}zVarEval();renderZen();return}if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
  $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
@@ -5154,6 +5269,22 @@ function hjBoardHTML(){
 }
 /* Die Karte und die Kapitelliste teilen Freischaltung, Fortschritt und Einstieg.
    Das Buch ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
+// Kompakte Listen haben einen ausdrücklichen Zugang zu allen Beschreibungen.
+function mobileDetails(list,id,heading){
+ list.id=id
+ list.classList.add('mobileChoices')
+ const toggle=document.createElement('button')
+ toggle.type='button';toggle.className='pvlink mobileDetails'
+ toggle.setAttribute('aria-controls',id)
+ toggle.setAttribute('aria-expanded','false')
+ toggle.innerHTML=esc(trRaw('Beschreibung'))+' '+icon('chevron')
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(list.classList.toggle('withDetails')))
+ if(heading){
+  const row=document.createElement('div')
+  row.className='mobileHeading'
+  heading.before(row);row.append(heading,toggle)
+ }else list.before(toggle)
+}
 function hjOverview(el){
  const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1
  const progress=HCH.filter(hjChDone).length/HCH.length
@@ -5177,6 +5308,7 @@ function hjOverview(el){
  el.innerHTML=html
  /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
  if(tab!=='diary'){epList(el);nbList(el)}
+ if(tab==='chapters')mobileDetails($('hjJournal'),'hjJournal')
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey
@@ -6061,7 +6193,7 @@ function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min
 /* Taktik-Aufgabe teilen: Ausgangsstellung + komplette Lösung aus der Aufgabe */
 function soShareTac(){const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
  mv.forEach((u,i)=>{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(i>0&&m)sans.push(typeof de2s=='function'?de2s(m.san):m.san)});
- const w=hjModal('sow',icon('puzzle')+' '+(de?'Aufgabe als Rätsel schicken':'Send puzzle'),'');soShareDlg(w,TC.p.fen,mv,sans)}
+ const w=hjModal('sow',icon('puzzle')+' '+(de?'Aufgabe als Rätsel schicken':'Send puzzle'),'');soShareDlg(w,TC.p.fen,mv,TC.state==='try'?null:sans)}
 function de2s(s){try{return de(s)}catch(x){return s}}
 
 /* ================= Zugqualität, Stufen, Signaturzüge, Sterbe-Ebene, Drama-Leiste ================= */
@@ -7593,6 +7725,7 @@ function nbList(el,chId){
  const box=document.createElement('section')
  box.className='nbList'
  box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
+ mobileDetails(box.querySelector('.jrExtra'),'nbChoices',box.querySelector('h3'))
  el.appendChild(box)
  hjImgs(box)
  box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
@@ -8057,6 +8190,7 @@ function epList(el){
   list.insertAdjacentHTML('beforeend',nbTile(entry))
  }
  if(!list.children.length)return
+ mobileDetails(list,'specialChoices',section.querySelector('h3'))
  el.appendChild(section)
  if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
   api('/api/daily').then(d=>{
@@ -8606,6 +8740,7 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3><button type="button" class="trMobile pvlink" id="trExplain" aria-expanded="false">${esc(trRaw('Beschreibung'))} ${icon('chevron')}</button>${groups}</section>
  ${trainingHero(true)}`
+ if(repeats.length)mobileDetails(el.querySelector('.trRepeat .tdlist'),'trRepeatChoices',el.querySelector('.trRepeat h3'))
  trainingCalendar(el)
  stgApply()
  if($('bellPractice')){

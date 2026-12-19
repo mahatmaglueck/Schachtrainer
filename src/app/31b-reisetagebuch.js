@@ -1,5 +1,21 @@
 /* Die Karte und die Kapitelliste teilen Freischaltung, Fortschritt und Einstieg.
    Das Buch ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
+// Kompakte Listen haben einen ausdrücklichen Zugang zu allen Beschreibungen.
+function mobileDetails(list,id,heading){
+ list.id=id
+ list.classList.add('mobileChoices')
+ const toggle=document.createElement('button')
+ toggle.type='button';toggle.className='pvlink mobileDetails'
+ toggle.setAttribute('aria-controls',id)
+ toggle.setAttribute('aria-expanded','false')
+ toggle.innerHTML=esc(trRaw('Beschreibung'))+' '+icon('chevron')
+ toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(list.classList.toggle('withDetails')))
+ if(heading){
+  const row=document.createElement('div')
+  row.className='mobileHeading'
+  heading.before(row);row.append(heading,toggle)
+ }else list.before(toggle)
+}
 function hjOverview(el){
  const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1
  const progress=HCH.filter(hjChDone).length/HCH.length
@@ -23,6 +39,7 @@ function hjOverview(el){
  el.innerHTML=html
  /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
  if(tab!=='diary'){epList(el);nbList(el)}
+ if(tab==='chapters')mobileDetails($('hjJournal'),'hjJournal')
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey

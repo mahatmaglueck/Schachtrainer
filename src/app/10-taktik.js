@@ -162,7 +162,59 @@ function tacCard(){
   $('prepb').disabled=false
   return
  }
- {const skip=TC.state=='try'&&!TC.done&&!TC.own;extRow(TC.state=='try'?(TC.hintStage===2?'Lösung':TC.hintStage===1?T('lesson.piece'):'Tipp'):'Tipp',epRun?.done?T('journey.special'):skip?'Überspringen':'Nächste Aufgabe',skip?'none':'b')}$('prepa').disabled=TC.state!='try'||TC.busy;$('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy;
+ const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
+ const next=epRun?.done?T('journey.special'):trRaw('Weiter')
+ extRow(label,next,active?null:'b')
+ $('prepa').disabled=!active||TC.busy
+ $('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy
+ if(!TC.p||!['try','show','solved'].includes(TC.state)){$('prepshare').classList.add('hide');return}
+ if(!$('tacChat')){
+  const chat=document.createElement('button')
+  chat.type='button';chat.id='tacChat';chat.onclick=tacticDialog
+  $('preprow').append(chat)
+ }
+ boardTools($('preprow'),'tactic')
+ toolCaption('prepa','bulb',label)
+ toolCaption('tacChat','message',T('mx.chat'),trRaw('Trainer fragen'))
+ toolCaption('prepshare','link',trRaw('Teilen'))
+ toolCaption('prepb',active?'skip':'forward',next,active?next+' · '+trRaw('Überspringen'):next)
+ $('tacChat').disabled=$('prepshare').disabled=!!TC.busy
+ $('prepshare').onclick=()=>soShareTac()
+}
+// Nur die sichtbare Stellung übermitteln. Keine Namen, privaten Kommentare oder Lösungszüge.
+function tacticDialog(){
+ const g=TC.vg||TC.g,fen=g.fen(),p=TC.p,c=coach(),open=TC.state==='try'
+ const tip=thinkText(g,c.id)||T('think.q4'),service=SAMPLE
+ const controller=new AbortController()
+ const w=hjModal('tacDialog',icon('message')+' '+esc(c.n),
+  `<p>${esc(tip)}</p><div class="tacReply" aria-live="polite"></div>`+
+  (service?`<form class="tacAsk"><input maxlength="600" required aria-label="${esc(trRaw('Trainer fragen'))}" autocomplete="off"><button type="submit" class="btn pri">${esc(trRaw('Fragen'))}</button></form>`:
+  `<p class="hint">${esc(trRaw('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.'))}</p>`),()=>controller.abort())
+ const form=w.querySelector('form')
+ if(!form)return
+ const input=form.querySelector('input'),send=form.querySelector('button'),log=w.querySelector('.tacReply'),history=[]
+ input.focus()
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const q=input.value.trim()
+  if(!q||send.disabled||TC.p!==p||mode!=='tactic'||(TC.vg||TC.g).fen()!==fen)return
+  if(open){TC.hinted=true;TC.help=true}
+  input.value='';send.disabled=true
+  const prompt=document.createElement('b'),reply=document.createElement('p')
+  prompt.textContent=q;reply.textContent=trRaw('Denke nach …');log.append(prompt,reply)
+  const context=aiLang('Antworte auf Deutsch als Schachtrainer in zwei kurzen Sätzen. Stelle eine Denkfrage. Verrate keine Lösung und erfinde keine Züge.')+coPersona()
+  history.push({role:'user',content:(history.length?'':context+'\nFEN: '+fen+'\n')+q})
+  try{
+   const r=await service(history,{signal:controller.signal,cache:false,modelTier:'default'})
+   if(controller.signal.aborted)return
+   reply.textContent=r.text
+   history.push({role:'assistant',content:r.text})
+  }catch(err){history.pop();reply.textContent=T('rn.unavailable')}
+  if(history.length>=6){form.hidden=true;return}
+  send.disabled=false
+  if(!controller.signal.aborted)input.focus()
+ }
+
 }
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return;const want=TC.sol[TC.step];
@@ -210,7 +262,7 @@ function tacA(){
  if(!TC.hinted)thinkOn()
  TC.hinted=true
  if(!TC.hintStage){
-  const clue=tacClue(want)
+  const clue=tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
   if(clue){
    TC.hintStage=1
    TC.msg=clue
@@ -264,4 +316,4 @@ function tacB(){
  if(TC.own&&TC.state==='ownEmpty')return goPartien()
  if(TC.own&&TC.state==='ownDone')return goTab('train')
  // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
- if(TC.state=='try'&&!TC.done){if(TC.own){TC.help=true;tacDone(false).then(tacNext);return}tacNext();return}tacNext()}
+ tacNext()}

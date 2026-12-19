@@ -1,7 +1,7 @@
 /* Vier Werkzeuge, eine Partie. Privater Entwurf und Exportkommentar sind getrennt. */
 let MTool={panel:''}
 const mtDrafts=new Map()
-function mtHasBar(){return $('preprow').classList.contains('mtBar')}
+function mtHasBar(){return $('preprow').dataset.tools==='match'}
 function mtPly(){return Math.min(vwOk()?VW.k:MT.d.uci.length,MT.d.uci.length)}
 function mtReplay(){
  const u=MT.d.uci
@@ -20,7 +20,7 @@ function mtToolsReset(){
  MTool={panel:''}
  $('mtTools').classList.add('hide')
  $('mtTools').replaceChildren()
- $('preprow').classList.remove('mtBar')
+ clearTacticTools();boardTools($('preprow'),null)
  for(const id of ['mtchatt','mtNotes'])$(id)?.remove()
  for(const id of ['prepa','prepb']){
   $(id).removeAttribute('aria-expanded')
@@ -32,8 +32,9 @@ function mtToolsReset(){
 function mtToolbar(d){
  const row=$('preprow'),a=$('prepa'),b=$('prepb')
  if(!mtHasBar()){
-  row.classList.add('mtBar')
+  clearTacticTools()
   a.insertAdjacentHTML('afterend',`<button type="button" id="mtchatt" aria-controls="mtchatb" aria-expanded="false">${icon('message')}<span>${esc(T('mx.chat'))}</span></button><button type="button" id="mtNotes" aria-controls="mtTools">${icon('edit')}<span>${esc(T('mx.notes'))}</span></button>`)
+  boardTools(row,'match')
   $('mtNotes').onclick=()=>mtPanel('notes')
   b.innerHTML=icon('link')+'<span>'+esc(trRaw('Teilen'))+'</span>'
   b.setAttribute('aria-controls','mtTools')

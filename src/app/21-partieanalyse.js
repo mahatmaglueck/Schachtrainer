@@ -213,9 +213,9 @@ function renderZen(){
   $('zshow').classList.toggle('hide',!canTry)
   $('zshow').classList.remove('pri')
   $('zshow').disabled=!canTry||!!Z.busy
-  $('zshow').textContent=Z.st==='show'?'Zurück':Z.st==='try'?(Z.hinted?'Lösung':'Tipp'):T('review.try')
+  $('zshow').textContent=Z.st==='show'?'Zurück':Z.st==='try'?(Z.hint?'Lösung':Z.hinted?T('lesson.piece'):'Tipp'):trRaw('Lösen')
   $('zgo').classList.toggle('pri',Z.st!=='try')
-  $('zgo').textContent=Z.st==='try'?stT(['Überspringen','Skip']):nextKey()===null?stT(['Zur Übersicht','Back to overview']):stT(['Weiter','Next'])
+  $('zgo').textContent=trRaw('Weiter')
   const index=keys.indexOf(Z.k)
   if(index>=0)$('znum').textContent=T('review.index',{n:index+1,m:keys.length})+' · '+$('znum').textContent
  }
@@ -223,14 +223,15 @@ function renderZen(){
  $('zprev').disabled=Z.st!='view'||Z.i==0;$('znext').disabled=Z.st!='view'||Z.i==n;zNavLbl();
 }
 function zTools(first,last,done=false){
+ boardTools($('ztools'),'review')
  const tools=[['zshow',first],['zshare','link'],['zchatb','message'],['zbetter','undo'],['zgo',last]]
  for(const [id,symbol] of tools){
   const b=$(id)
   if(id==='zshare'||id==='zchatb')b.classList.toggle('hide',done||(id==='zshare'&&!window.__SERVER))
   if(b.classList.contains('hide'))continue
   const label=id==='zshare'?trRaw('Teilen'):id==='zchatb'?T('mx.chat'):trRaw(b.textContent)
-  b.title=b.ariaLabel=id==='zchatb'?trRaw('Trainer fragen'):label
-  b.innerHTML=icon(symbol)+'<span>'+esc(label)+'</span>'
+  const detail=id==='zchatb'?trRaw('Trainer fragen'):id==='zgo'&&last==='skip'?label+' · '+trRaw('Überspringen'):label
+  toolCaption(id,symbol,label,detail)
  }
 }
 function zCard(){
@@ -280,8 +281,14 @@ function zShow(){
 function zBetter(){
  if(zOverview()){if(puzzleList().length){ZV=null;openPuzzle(true)}return}
  if(!isErr(Z.k)||!tgt(Z.k))return;
- if(Z.st=='try'){if(Z.hinted){zShow();return}const b=tgt(Z.k);Z.hinted=true;Z.hint=b.slice(0,2);Z.msg='Tipp: Diese Figur zieht. Nochmal tippen zeigt die Lösung.';Z.msgBad=false;renderZen();return}
- if(Z.st=='show'){goMove(Z.k);return}
+ if(Z.st==='try'){
+  if(Z.hint){zShow();return}
+  Z.msgBad=false
+  if(!Z.hinted){Z.hinted=true;Z.msg=thinkText(new Chess(GV.fens[Z.k]),coach().id)||T('think.q4')}
+  else{Z.hint=tgt(Z.k).slice(0,2);Z.msg=T('lesson.square',{sq:Z.hint})}
+  renderZen();return
+ }
+ if(Z.st==='show'){goMove(Z.k);return}
  Z.hinted=false;
  Z.st='try';Z.fen=GV.fens[Z.k];Z.i=Z.k;Z.sel=null;Z.tries=0;Z.hint=null;Z.msg='';Z.msgBad=false;renderZen();
 }

@@ -41,14 +41,46 @@ document.querySelectorAll('.tsub button').forEach(b=>b.onclick=()=>{
  if(b.dataset.u){const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v));return}
  let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});
 function infoBlocks(v){[...$('info').children].forEach(el=>{const vw=(el.dataset.vw||'auto man').split(' ');el.classList.toggle('hide',!vw.includes(v))})}
+// DOM-Reihenfolge ist auch die Tab-Reihenfolge. Bestehende Handler und Fokus bewahren.
+const BOARD_TOOLS={
+ bot:['botEnd','cohint','botShare','botNotes'],
+ match:['prepa','mtchatt','prepb','mtNotes'],
+ review:['zshow','zchatb','zshare','zgo'],
+ tactic:['prepa','tacChat','prepshare','prepb']
+}
+function boardTools(row,kind){
+ row.classList.toggle('mtBar',!!kind)
+ if(!kind){delete row.dataset.tools;return}
+ row.dataset.tools=kind
+ for(const [i,id] of BOARD_TOOLS[kind].entries()){
+  const b=$(id)
+  if(row.children[i]!==b)row.insertBefore(b,row.children[i]||null)
+ }
+}
+function toolCaption(id,symbol,label,description=label){
+ const b=$(id)
+ b.title=description;b.setAttribute('aria-label',description)
+ b.innerHTML=icon(symbol)+'<span>'+esc(label)+'</span>'
+}
+function clearTacticTools(){
+ const r=$('preprow')
+ if(r.dataset.tools!=='tactic')return
+ boardTools(r,null)
+ $('tacChat').remove()
+ for(const id of ['prepa','prepb']){
+  $(id).removeAttribute('aria-label');$(id).removeAttribute('title')
+ }
+ $('prepshare').classList.add('hide')
+}
 function extRow(a,b,primary='b'){
+ if(mode!=='tactic'||!TC.p||!['try','show','solved'].includes(TC.state))clearTacticTools()
  $('prepb').classList.remove('hide');$('prepa').classList.remove('hide')
  $('prepa').classList.toggle('pri',primary==='a')
  $('prepb').classList.toggle('pri',primary==='b')
  $('preprow').classList.remove('hide');$('prepa').textContent=a;$('prepb').textContent=b;const sh=$('prepshare');if(sh){sh.classList.toggle('hide',!(mode=='tactic'&&window.__SERVER));sh.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
 $('prepa').onclick=()=>{if(mode==='study')return studyA();if(mode=='match'&&rnMatch(MT.d))return rnOpen('match-'+MT.id);if(mode=='match'&&mtHasBar())mtPanel('end');else if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};
 $('prepb').onclick=()=>{if(mode==='study')return studyNext();if(mode=='match'&&mtHasBar())mtPanel('share');else if(mode=='match')mtCopy();else if(mode=='prep')prepB();else if(mode=='tactic')tacB();else if(mode=='endg')endB()};
-function extEnter(m){if(m!='tactic')$('tacrate').classList.add('hide');mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
+function extEnter(m){clearTacticTools();if(m!='tactic')$('tacrate').classList.add('hide');mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
  ['colrow','drillrow','playrow','promo','nav'].forEach(x=>$(x).classList.add('hide'));$('confirm').classList.add('hide');msg('');trace('')}
 function extArrows(){return mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
 function extTap(n){if(mode==='study')return studyTap(n);if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}

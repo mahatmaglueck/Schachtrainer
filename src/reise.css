@@ -626,3 +626,67 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #zen #ztools button{margin:0;width:100%;height:auto}
 #ztools button span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #zen .zsrc:empty{display:none}
+
+/* Die vier Plätze bleiben auch mit ausgeschaltetem Talk stabil. */
+body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch
+}
+#preprow[data-tools="match"] #prepb{grid-column:3}
+#preprow[data-tools="tactic"] #prepb{grid-column:4}
+#preprow.mtBar[data-tools] button{width:100%;margin:0}
+.mtBar[data-tools] button>span:not(.hintCount){max-width:100%;overflow-wrap:anywhere}
+.tacAsk:not([hidden]){display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
+.tacAsk input{min-width:0;flex:1}
+.tacReply{overflow-wrap:anywhere}
+.mobileHeading{display:contents}
+.mobileDetails{display:none}
+@media(max-width:599px){
+ #today:has(#trainingFree){gap:var(--sp-2)}
+ #today .trHead{gap:var(--sp-1)}
+ #today .trHead h2{font-size:var(--fs-xl)}
+ #today .trGoal,#today .trSteps{padding:var(--sp-2) var(--sp-3)}
+ #today .trPortrait{flex-basis:32px;height:32px}
+ #today .trSteps{gap:var(--sp-1)}
+ #today .trSteps .tdrow{padding-block:var(--sp-2);min-height:44px}
+ #today .trSteps .trFirst{display:flex;align-items:center}
+ #today .trSteps #trainingNext{min-height:0}
+ #today .trSteps #trainingNext b{font-size:var(--fs-m);line-height:1.35}
+ #today .trSteps:has(#trPlanToggle[aria-expanded="false"]) .openingMore{display:none}
+ #today .trSteps .openingMore summary{display:flex;align-items:center;min-height:44px}
+ #today #trainingFree .trTile{min-height:56px;padding:var(--sp-2)}
+ #today .trainingHero{padding:var(--sp-2)}
+ #today .trRepeat .tdlist{margin:0}
+ .mobileHeading{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+ .mobileHeading h3.gl-h{margin:0;min-width:0;overflow-wrap:anywhere}
+ .mobileDetails{display:flex;align-items:center;justify-content:flex-end;min-height:44px;min-width:44px;margin-inline-start:auto;gap:var(--sp-1);padding:0;font-size:var(--fs-s);color:var(--mute);white-space:normal;overflow-wrap:anywhere}
+ .mobileDetails[aria-expanded="true"] svg{transform:rotate(180deg)}
+ #today .trRepeat .mobileChoices,#hview .jrExtra.mobileChoices,#hjJournal.mobileChoices{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)
+ }
+ #today .trRepeat .tdrow,#hview .mobileChoices .hjch{
+  gap:var(--sp-2);padding:var(--sp-2);min-width:0;min-height:52px;border-radius:var(--r-m);overflow-wrap:anywhere;hyphens:auto
+ }
+ #today .trRepeat .tdrow{align-items:center}
+ #today .trRepeat .tdic{flex:0 0 24px;height:24px}
+ #today .trRepeat li{min-width:0}
+ #today .trRepeat .mobileChoices:not(.withDetails) :is(.tdmin,.tdtx small,.tdrow>.ic){display:none}
+ #today .trRepeat .tdtx b,#hview .mobileChoices .hjcht b{font-size:var(--fs-s);line-height:1.3;white-space:normal}
+ #today .trRepeat .withDetails li,#hview .mobileChoices.withDetails .hjch{grid-column:1/-1}
+ #hview .nbList,#hview #jrSpecial{margin-top:var(--sp-3)}
+ #hview #hjJournal.mobileChoices{margin-top:0}
+ #hview #hjJournal .hjch.cur{flex-direction:row;align-items:center}
+ #hview .mobileChoices .hjch .hjimg.sm{width:36px;height:36px;flex:0 0 36px;align-self:center}
+ #hview .mobileChoices .hjcht{min-width:0;gap:var(--sp-1)}
+ #hview .mobileChoices .hjcht small{font-size:var(--fs-xs);line-height:1.3}
+ #hview .mobileChoices:not(.withDetails) .hjch:not(.cur){flex-direction:column;align-items:flex-start;justify-content:flex-start}
+ #hview .mobileChoices:not(.withDetails) .hjch:not(.cur) .hjimg{align-self:flex-start}
+ #hview .mobileChoices:not(.withDetails) .hjcht{width:100%;flex:auto}
+ #hview .mobileChoices:not(.withDetails) :is(.jrTip,.jrSkills,.nbAim,.nb-mini .nbkind,.nb-mini b+small,[data-special] b+small,.hjch:not(.nb):not(.cur) .hjcht>small:first-child){display:none}
+ #hview .mobileChoices.withDetails .nbLine{display:block}
+ #hview .jrHero .hjav{width:40px;height:40px}
+ #hview .jrTabs button{min-height:44px}
+ #hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(196px,28dvh,248px)}
+ #hjAtlas .atlas:not(.wide) .detail .cover{height:56px}
+ #hjAtlas .detailText{padding:var(--sp-2) var(--sp-3)}
+ #hjAtlas .detailText :is(.alternate,.atlasGo){min-height:44px}
+}

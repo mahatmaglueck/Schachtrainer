@@ -221,6 +221,8 @@ async function capture(browser,width,height,theme){
     if(mode==='tactic'&&TC.state==='try'&&visible(document.querySelector('#prepa'))){
      const bar=document.querySelector('#sw').getBoundingClientRect()
      const row=document.querySelector('#preprow').getBoundingClientRect()
+     const actions=[...document.querySelectorAll('#preprow button')].filter(visible)
+     if(actions.map(b=>b.id).join()!=='prepa,tacChat,prepshare,prepb'||new Set(actions.map(b=>b.offsetTop)).size!==1||actions.some(b=>!b.querySelector('svg')))problems.push('Taktik-Werkzeugleiste')
      if(innerWidth===390&&row.bottom>bar.top)problems.push('Taktikhilfe durch Navigation verdeckt')
      if(document.querySelector('#otext .comore'))problems.push('Kurzer Hinweis mit Klappknopf')
      if(document.querySelector('#tacrate').textContent.includes('{n}'))problems.push('Taktikwertung ohne Zahl')
@@ -231,12 +233,12 @@ async function capture(browser,width,height,theme){
     if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
     for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
     if(window.__TAB==='spielpartie'){
-     if(actions.map(b=>b.id).join()!=='botEnd,cohint,botNotes,botShare')problems.push('Werkzeugleiste der Botpartie')
+     if(actions.map(b=>b.id).join()!=='botEnd,cohint,botShare,botNotes')problems.push('Werkzeugleiste der Botpartie')
      if(actions.some(b=>!b.lastElementChild.textContent.trim()))problems.push('Fehlende Beschriftung der Botaktion')
     }
     if(window.__TAB==='freundchat'){
      const tools=[...document.querySelectorAll('#preprow>button')].filter(visible)
-     if(tools.map(b=>b.id).join()!=='prepa,mtchatt,mtNotes,prepb'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
+     if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
      if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
     }
     const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
@@ -474,7 +476,7 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseuebung'){
     if(await page.evaluate(()=>{
      const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
-     return tools.map(el=>el.id).join()!=='zshow,zshare,zchatb,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
+     return tools.map(el=>el.id).join()!=='zshow,zchatb,zshare,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
       ||document.querySelector('#gpuzzle').getBoundingClientRect().bottom>document.querySelector('#zboard').getBoundingClientRect().top+1
     }))issues.push('Puzzle-Werkzeuge oder Moduswahl')
     const b=page.locator('#zshare')
@@ -494,7 +496,7 @@ async function capture(browser,width,height,theme){
       const bad=await page.evaluate(()=>{
        const tiles=[...document.querySelectorAll('#trainingFree .trTile')].filter(e=>e.getClientRects().length)
        return tiles.length!==8||new Set(tiles.map(e=>e.getBoundingClientRect().left)).size!==2||
-        tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)||document.documentElement.scrollWidth>innerWidth+1||
+        tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44||e.offsetHeight>96)||document.documentElement.scrollWidth>innerWidth+1||
         document.querySelector('#today .trainingYear').offsetHeight||document.querySelectorAll('.trWeek>span').length!==7
       })
       if(bad)issues.push('Mobiles Trainingsraster '+w)
@@ -529,6 +531,23 @@ async function capture(browser,width,height,theme){
   gallery.push(file)
   if(tab==='stationen'){
    try{
+    if(width<600){
+     for(const w of [320,390,430]){
+      await page.setViewportSize({width:w,height})
+      for(const id of ['specialChoices','nbChoices','hjJournal']){
+       const list=page.locator('#'+id)
+       if(!await list.count())continue
+       const toggle=page.locator('.mobileDetails[aria-controls="'+id+'"]')
+       const compact=await list.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length===2&&
+        [...el.querySelectorAll('.hjch:not(.cur)')].every(b=>b.offsetHeight>=44&&b.offsetHeight<200&&b.scrollWidth<=b.clientWidth+1))
+       if(!compact)failures.push([file,'Reisekarten zu groß',w,id])
+       await toggle.click()
+       if(!await list.evaluate(el=>el.classList.contains('withDetails')&&[...el.querySelectorAll('.hjch')].every(b=>b.offsetWidth>=el.clientWidth-1)))failures.push([file,'Reisedetails',w,id])
+       await toggle.click()
+      }
+     }
+     await page.setViewportSize({width,height})
+    }
     await page.locator('#jrSpecial [data-special=episode]').click()
     await page.locator('#epGo').waitFor()
     if(await page.evaluate(()=>$('epBook').querySelector('.ced-b').scrollWidth>$('epBook').querySelector('.ced-b').clientWidth+1))failures.push([file,'Episode zu breit'])

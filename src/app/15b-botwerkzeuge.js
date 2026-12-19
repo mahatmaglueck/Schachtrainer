@@ -23,7 +23,7 @@ function botToolbar(){
  const active=view==='spiel'&&mode==='play'&&game&&!PG.over&&!game.game_over()
  const buttons={botEnd:T('mx.end'),botNotes:T('mx.notes'),botShare:trRaw('Teilen')}
  const panel=active?game.__panel||'':''
- row.classList.toggle('mtBar',!!active)
+ boardTools(row,active?'bot':null)
  box.classList.toggle('hide',!panel)
  end.classList.toggle('hide',panel!=='botEnd')
  for(const [id,name] of Object.entries(buttons)){
@@ -33,7 +33,9 @@ function botToolbar(){
   b.setAttribute('aria-expanded',String(panel===id))
   b.onclick=()=>{game.__panel=panel===id?'':id;botToolbar()}
  }
- $('cohint').lastElementChild.textContent=active?trRaw('Tipp'):''
+ const tipLabel=active&&botTipReady()?trRaw('Lösung'):trRaw('Tipp')
+ $('cohint').lastElementChild.textContent=active?tipLabel:''
+ if(active&&botTipReady())$('cohint').title=$('cohint').ariaLabel=tipLabel
  const undo=$('undo')
  if(active){
   if(undo.parentNode!==end)end.append($('pdraw'),$('presign'),undo)

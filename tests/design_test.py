@@ -37,6 +37,12 @@ def issues(name, text, tokens):
     def blank(m):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name == 'src/app/07-reiter.js':
+        for m in re.finditer(r"^\s*(bot|match|review|tactic):\[([^\]]+)\]",text,re.M):
+            expected={'bot':'botShare','match':'prepb','review':'zshare','tactic':'prepshare'}
+            ids=re.findall(r"'(\w+)'",m[2])
+            if len(ids)!=4 or ids[2]!=expected[m[1]]:
+                yield 'Vier Brettaktionen mit Teilen auf Platz drei',m.start()
     if name == 'src/app/38-held-trainerseite.js':
         for m in re.finditer(r'<button\b[^>]*\bdata-panel=[^>]*>',text):
             if 'aria-controls=' not in m.group() or 'aria-pressed=' not in m.group():

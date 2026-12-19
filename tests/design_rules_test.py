@@ -6,6 +6,11 @@ class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
 
+    def test_toolbar(self):
+        path='src/app/07-reiter.js'
+        self.assertIn('Vier Brettaktionen mit Teilen auf Platz drei',self.rules("bot:['botEnd','cohint','botNotes','botShare']",path))
+        self.assertFalse(self.rules("bot:['botEnd','cohint','botShare','botNotes']",path))
+
     def test_profile(self):
         path='src/app/38-held-trainerseite.js'
         self.assertIn('Profilwahl mit Ziel und Zustand',self.rules('<button data-panel="skills">',path))

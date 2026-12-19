@@ -45,7 +45,7 @@ async function pTap(n){
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
  if(!ok){P.tries++;P.msg=`${de(m.san)} ist nicht der richtige Zug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
- const r=pApply(u);P.step++;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
+ const r=pApply(u);P.step++;P.hinted=false;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
  if(!pMate()||r.g.in_checkmate()||P.step>=P.pv.length){pDone(true);return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();
@@ -65,8 +65,11 @@ function pDone(solved){
 }
 function pHint(){
  if(P.state!='try'||P.busy)return;const u=P.pv[P.step];if(!u)return;
- if(P.hinted){pSolution();return}
- P.usedHelp=true;P.hinted=true;P.hint=u.slice(0,2);P.msg='Tipp: Diese Figur zieht. Nochmal tippen zeigt die Lösung.';P.bad=false;renderPuzzle();
+ if(P.hint){pSolution();return}
+ P.usedHelp=true;P.bad=false
+ if(!P.hinted){P.hinted=true;P.msg=thinkText(new Chess(P.fen),coach().id)||T('think.q4')}
+ else{P.hint=u.slice(0,2);P.msg=T('lesson.square',{sq:P.hint})}
+ renderPuzzle()
 }
 function pSolution(){
  if(P.state!='try'||P.busy)return;
@@ -122,7 +125,7 @@ function renderPuzzle(){
  $('zprev').disabled=done||P.n==0||P.busy;$('znext').disabled=done||P.n>=N-1||P.busy;zNavLbl();
  // Knöpfe
  const t=P.state=='try';
- $('zshow').textContent=done?'Alle nochmal':(P.hinted?'Lösung':'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':(t?'Überspringen':(P.n+1<N?'Nächstes':'Fertig'));
+ $('zshow').textContent=done?'Alle nochmal':(P.hint?'Lösung':P.hinted?T('lesson.piece'):'Tipp');$('zbetter').textContent=done?'Nur ungelöste':'Chat';$('zgo').textContent=done?'Schließen':trRaw('Weiter');
  $('zbetter').classList.toggle('hide',!done);$('zshow').disabled=!done&&(!t||P.busy);$('zbetter').disabled=!done&&!SAMPLE;$('zbetter').classList.toggle('on',!done&&!$('zsheet').classList.contains('hide'));$('zgo').disabled=P.busy;
  $('zgo').classList.toggle('pri',!t||done);
  zTools(done?'undo':'bulb',done?'x':t?'skip':'forward',done)

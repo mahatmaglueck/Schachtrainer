@@ -1,5 +1,23 @@
 # Designhandbuch Schachtrainer
 
+## Verbindlich für die mobile Hauptansicht
+
+Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Unter 600 px stehen die freien Übungen, Wiederholungen, Sonderaufgaben, Nebenabenteuer und die Kapitelübersicht in zwei gleich breiten Spalten. Die aktuelle Station und die wichtigste Planaktion dürfen beide Spalten nutzen. Das Brett bleibt quadratisch und so groß wie möglich.
+
+- Touchziele mindestens 44 × 44 px. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. Keine feste Maximalhöhe, kein Abschneiden. Für die deutschen Testdaten maximal 96 px pro freier Übung und unter 200 px pro regulärer Reisekarte prüfen.
+- „Beschreibung“ öffnet die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
+- Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Bei einer deaktivierten Talk-Integration bleibt Platz zwei frei. Beim Abschluss sind passende Folgeaktionen erlaubt.
+
+| Ansicht | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Bot | Ende | Tipp | Teilen | Notizen |
+| Nextcloud | Ende | Chat | Teilen | Notizen |
+| Fehleranalyse am Fehler | Lösen | Chat | Teilen | Weiter |
+| Fehler-Puzzle, Taktik, Tagesrätsel, eigene Fehler | Tipp | Chat | Teilen | Weiter |
+
+„Weiter“ ohne Lösung gibt keinen Lösungsnachweis. Ein Tipp führt von der Denkfrage über das markierte Ausgangsfeld zur Lösung. Die kostenfreie Denkfrage der Botpartie respektiert die Einstellung zur Denkroutine. Für die Lösung derselben Stellung wird kein zweiter Bot-Tipp abgezogen.
+
+
 Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln. Vor der Umsetzung festlegen, welche Aufgabe die Seite erfüllt und welche Aktion als Nächstes sinnvoll ist.
 
 In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeile. Nur zusätzlicher Inhalt wie der Episodenfortschritt bekommt eine weitere Zeile. Die acht Spielfelder je Reihe liegen mittig in der Brettspalte. Die Randzahlen zählen beim Zentrieren nicht mit. Zugpunkte bleiben auch bei Berührung und Hinweisen sichtbar.
@@ -8,12 +26,12 @@ Unter 600 px zeigt das Profil Spielername, Elo, Taktikwertung und Trainingsserie
 
 ### Laufende Botpartien
 
-Unter dem Spielstatus steht dieselbe Werkzeugleiste wie bei Freundespartien. Ende, Tipp, Notizen und Teilen behalten ihre Plätze. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
+Unter dem Spielstatus steht dieselbe Werkzeugleiste wie bei Freundespartien. Ende, Tipp, Teilen und Notizen behalten ihre Plätze. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
 Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
 
 ### Freundespartien in Nextcloud
 
-Unter dem Spielstatus steht eine einzige Zeile mit Ende, Chat (bei aktivem Talk), Notizen und Teilen. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
+Unter dem Spielstatus steht eine einzige Zeile mit Ende, Chat (bei aktivem Talk), Teilen und Notizen. Nur ein Werkzeug ist geöffnet. Nach Abschluss ersetzt die Analyse das Ende, wenn Züge vorhanden sind. Die Aufgabe erfordert eine Bestätigung. Zugbezüge verwenden Partie-ID und Halbzug. Der private Talk öffnet sich erst auf Wunsch. Die Zugliste unter Notizen zeigt Notizen und geladene Chatverweise.
 Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Züge und Ergebnis. Die Verzögerung hält zwei Halbzüge und nach Ende 60 Sekunden zurück. Freigaben können beide Seiten entziehen. Ein kopierter Stellungslink ist eine statische Kopie einschließlich des bewusst eingegebenen Kommentars. Private Notizen verlassen die App nur nach ausdrücklicher Auswahl. Dateien sind Exporte, externe Änderungen haben Vorrang.
 
 ## 1. Aufgaben und Reihenfolge
@@ -336,7 +354,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 ## Ergänzungen für 1.74.0
 
 - Bei gemischten Aufgaben bleiben erste Entscheidung und Übungsdatum erhalten. Pro Lerntag zählt der erste Versuch. Die Richtwerte für die nächste Wiederholung sind 2 Tage nach Hilfe oder Fehler, sonst 4, 8, 16 und 30 Tage. Bei erschöpftem Vorrat darf freies Üben früher auf die am längsten ruhende Stellung zurückgreifen. Spiegelungen teilen die Pause. Der 90-Tage-Test prüft Abwechslung auch nach der ersten Runde durch den Vorrat.
-- Feldkoordinaten liegen auf dem Kartenhintergrund außerhalb der Spielfläche. Pfeile, Tastaturfokus und Zugmarkierungen beziehen sich auf dieselben acht Felder. Analyse und Fehler-Puzzle stehen im Kopf der Brettansicht. Die Analyse erklärt den gespielten Zug sofort. Das Puzzle beginnt vor dem Zug und hält die Lösung auch im Teilen-Dialog zurück. Tipp, Teilen, Trainerchat und Überspringen stehen direkt in einer Symbolleiste wie bei den Spielpartien. Die PGN-Ansicht in Dateien verwendet Chessground mit denselben Figuren und Koordinaten.
+- Feldkoordinaten liegen auf dem Kartenhintergrund außerhalb der Spielfläche. Pfeile, Tastaturfokus und Zugmarkierungen beziehen sich auf dieselben acht Felder. Analyse und Fehler-Puzzle stehen im Kopf der Brettansicht. Die Analyse erklärt den gespielten Zug sofort. Das Puzzle beginnt vor dem Zug und hält die Lösung auch im Teilen-Dialog zurück. Tipp, Trainerchat, Teilen und Weiter stehen direkt in einer Symbolleiste wie bei den Spielpartien. Die PGN-Ansicht in Dateien verwendet Chessground mit denselben Figuren und Koordinaten.
 - Während einer Zugfolge ersetzt die sichtbare Wirkung die ursprüngliche Frage. Nach der Rückkehr gilt wieder die Ausgangsstellung. Bei selbstständigen Lösungen den tatsächlichen Zug und seine Wirkung erklären.
 - Selbst gelöst bezeichnet einzelne belegte Lösungen. Gefestigt gilt vorläufig ab drei verschiedenen Stellungen desselben Motivs an mindestens zwei Tagen. Für die Anwendung ist ein Beleg in einer Partie nötig. Ohne Nachweise die Lernprobe anbieten und ergänzende Informationen einklappen.
 - Nach drei verschiedenen Stellungen und drei selbstständigen Erfolgen zuletzt steht nur noch die kurze Selbstfrage. Nach fünf bleibt die Frage auf Wunsch abrufbar. Die bestehende Rückkehr bei Schwierigkeiten bleibt erhalten. Der Tagesplan erklärt die älteste fällige Wiederholung nur anhand eines gespeicherten Ergebnisses.
