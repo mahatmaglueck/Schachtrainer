@@ -37,6 +37,10 @@ def issues(name, text, tokens):
     def blank(m):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
+    if name == 'src/app/38-held-trainerseite.js':
+        for m in re.finditer(r'<button\b[^>]*\bdata-series=',text):
+            if 'aria-pressed=' not in text[m.start():text.find('>',m.start())]:
+                yield 'Aktive Verlaufskurve kennzeichnen',m.start()
     if name in ('src/app/40-heute.js','src/app/49-training.js'):
         for m in re.finditer(r'''<button\b[^>]*\bid=["'](?:tdcoach|trainingNext)["']''',text):
             yield 'Kein doppelter Einstieg',m.start()

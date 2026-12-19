@@ -1023,10 +1023,10 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .tvNeedClear,.tvWeekH,#tvDevelopment .tvPartNote{margin:var(--sp-2) 0 0}
 #tvDevelopment .tvPartNote{font-size:var(--fs-s);color:var(--mute)}
 .tvWeekH{font-size:var(--fs-s);color:var(--mute)}
-.tvWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-1);margin-top:var(--sp-3)}
-.tvWeek span{display:grid;justify-items:center;gap:var(--sp-1)}
-.tvWeek i{display:grid;place-items:center;width:100%;min-height:var(--sp-5);background:var(--surf);border-radius:var(--r-s);font-style:normal;color:var(--mute)}
-.tvWeek i:has(svg){background:var(--acc-soft);color:var(--acc)}
+:is(.tvWeek,.trWeek){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-1);margin-top:var(--sp-3)}
+:is(.tvWeek,.trWeek) span{display:grid;justify-items:center;gap:var(--sp-1)}
+:is(.tvWeek,.trWeek) i{display:grid;place-items:center;width:100%;min-height:var(--sp-5);background:var(--surf);border-radius:var(--r-s);font-style:normal;color:var(--mute)}
+:is(.tvWeek,.trWeek) i:has(svg){background:var(--acc-soft);color:var(--acc)}
 .tvSeries{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-4)}
 #tvDevelopment .tvmt{flex:1 1 12.5rem;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-1);padding:var(--sp-3);text-align:start;background:var(--surf);color:var(--ink);font-family:var(--font-ui);font-variant-numeric:tabular-nums}
 #tvDevelopment .tvmt:hover{box-shadow:inset 0 0 0 1px var(--acc)}
@@ -1942,6 +1942,69 @@ body.brett2 .studyCo{display:flex;flex:0 0 100%;width:100%}
 body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
 
 .nb .nbAim{display:block;color:var(--ink);font-size:var(--fs-s);margin-top:var(--sp-1);white-space:normal;overflow-wrap:anywhere}
+
+/* Handy: voller Zugriff auf Plan und Verlauf, kompakter Einstieg. */
+.trMobile,#trCue:empty,.tvPick{display:none}
+@media(max-width:599px){
+ #today:has(#trainingFree){gap:var(--sp-3)}
+ #today .trHead h2{font-size:var(--fs-2xl)}
+ #today .trainingTasks .tdph h3,#today .trainingYear,#today .trainingFire span,.trGoal b,#trainingNext .trNextLabel{display:none}
+ #today .trainingTasks .tdph{margin:0}
+ #today .trainingTasks .tdplan{margin-top:var(--sp-2)}
+ #today .trGoal,#today .trSteps{padding:var(--sp-3)}
+ #today .trSteps{gap:var(--sp-2)}
+ #today .trMentor{align-items:center}
+ #today .trAim{margin:0;font-size:var(--fs-s);font-weight:var(--fw-m)}
+ #today .trPlan:has(#trPlanToggle[aria-expanded="false"]) :is(#trCue,#trPlanList,#trainingNext small){display:none}
+ #today .trJump{display:flex;align-items:center;justify-content:space-between;margin:0;gap:var(--sp-2)}
+ #today .trJump button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:var(--fs-s);padding:0;gap:var(--sp-1);overflow-wrap:anywhere;white-space:normal}
+ #trPlanToggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+ #today #trainingStart{min-height:44px}
+ #trainingFree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+ #trainingFree :is(.trGroup,.trGrid){display:contents}
+ #trainingFree h4{display:none}
+ #trainingFree h3,#trainingFree .vgbox{grid-column:1/-1}
+ #trainingFree .vgbox{order:1}
+ #trainingFree .trTile{min-height:68px;padding:var(--sp-2);gap:var(--sp-2);border-radius:var(--r-m);overflow-wrap:anywhere;hyphens:auto}
+ #trainingFree .trTile .ic{width:20px;height:20px;padding:0;background:transparent}
+ #trainingFree .trTile b{white-space:normal;font-size:var(--fs-s);line-height:1.35}
+ #trainingFree .trTile small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #today .trainingHero{gap:var(--sp-2)}
+ #today .trainingFire{display:flex;justify-content:center;gap:var(--sp-2)}
+ #today .trainingFire strong{font-size:var(--fs-xl)}
+ #today .trainingFire .ic{height:1.4em;width:1.4em}
+ #today .trWeek{display:grid;margin:0}
+ #today .trWeek small,.tvMetric small{font-size:var(--fs-s);color:var(--mute)}
+ #tview .tvDesktop,#tview #tvgrid #tvc-elo>:not(.tvmtx),#tview #tvc-elo small:last-child,#tview #tvc-co small:nth-of-type(2){display:none}
+ #tview .tvPlayer{display:flex;align-items:center;gap:var(--sp-2);overflow-wrap:anywhere}
+ .tvPlayer img{border-radius:50%}
+ #tview #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);border-radius:var(--r-l)}
+ #tview #tvgrid #tvc-elo,#tview #tvgrid .tvMetric{display:flex;align-items:center;justify-content:flex-start;flex-direction:column;text-align:center;padding:var(--sp-2);overflow-wrap:anywhere;background:transparent}
+ #tview #tvgrid #tvc-elo .tvmtx{width:100%}
+ #tview #tvgrid .tvMetric small{line-height:1.4}
+ #tview #tvgrid .tvMetric b,#tview #tvc-elo b{font-size:var(--fs-xl)}
+ #tview #tvgrid #tvc-co{grid-column:1/-1;padding:var(--sp-2) var(--sp-3)}
+ #tview #tvc-co .tvmtx{display:flex;flex-flow:row wrap;gap:0 var(--sp-2);align-items:baseline}
+ #tview #tvtiles .tvmt{min-height:52px;padding:var(--sp-2) var(--sp-3)}
+ #tview #tvtiles .crest{width:28px;height:32px;flex-basis:28px}
+ #tview #tvtiles .tvmtx{display:flex;flex-flow:row wrap;align-items:baseline;gap:0 var(--sp-2)}
+ #tview #tvtiles .tvmpr{display:none}
+ #tview #tvBreakdown,#tview #tvtro{padding:var(--sp-1) var(--sp-3);margin-block:var(--sp-1)}
+ #tview details>summary,#tview .trDayNav button{min-height:44px}
+ #tvDevelopment{padding:var(--sp-3)}
+ #tvDevelopment .tvPart,#tvYear{margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--line)}
+ #tvYear{display:block}
+ #tvYear .trainingHero{padding:0;border:0}
+ #tvYear .trainingYear>b,#tvYear .trainingFire,#tvDevelopment .tvmt.tvOther{display:none}
+ #tvDevelopment .tvSeries{margin-top:var(--sp-2)}
+ .tvPick{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin-top:var(--sp-3)}
+ .tvPick button{flex:1 1 auto;min-height:44px;border:0;border-radius:var(--r-m);background:var(--surf);color:var(--ink);font:inherit;font-size:var(--fs-s);overflow-wrap:anywhere;cursor:pointer}
+ .tvPick button[aria-pressed="true"]{background:var(--acc-soft);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+}
+@media(max-width:359px){
+ #trainingFree .trTile{flex-direction:column;justify-content:center;text-align:center;gap:var(--sp-1)}
+ #trainingFree .trTile .tdtx{flex:none}
+}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

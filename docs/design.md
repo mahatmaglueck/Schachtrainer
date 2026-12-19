@@ -4,6 +4,8 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeile. Nur zusätzlicher Inhalt wie der Episodenfortschritt bekommt eine weitere Zeile. Die acht Spielfelder je Reihe liegen mittig in der Brettspalte. Die Randzahlen zählen beim Zentrieren nicht mit. Zugpunkte bleiben auch bei Berührung und Hinweisen sichtbar.
 
+Unter 600 px zeigt das Profil Spielername, Elo, Taktikwertung und Trainingsserie. Zeitreihen im Verlauf sind einzeln umschaltbar, ab 600 px gemeinsam sichtbar. Mobile Bedienelemente mindestens 44 px hoch. Beschriftungen dürfen umbrechen.
+
 ## 1. Aufgaben und Reihenfolge
 
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
@@ -201,7 +203,7 @@ In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeil
 
 ### Orientierung (1.64.0)
 
-- Trainieren: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Den Abschluss bildet der Kalender. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
+- Trainieren: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Unter 600 px stehen die acht freigeschalteten Angebote in zwei Spalten. Der Plan öffnet Hinweise und weitere Übungen auf Wunsch. Die Wochenleiste schließt das Training ab. Der Jahreskalender öffnet im Profil unter der Anzahl aktiver Tage. Größere Ansichten behalten den Kalender im Training. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
 - Belegter Grund (`tdReason`): Der Mentor nennt für die erste offene Aufgabe nur, was gespeichert ist – Datum der Lernprobe, letzter Übungstag einer Eröffnung (gleiche Farbe), Endspiel mit Hilfe oder noch ungelöst, Datum der laufenden Partie. „Gestern“ nur, wenn der lokale Tag genau gestern ist. Ohne Daten bleibt der Text neutral. Heute und Trainieren zeigen denselben Grund und starten dieselbe gespeicherte Aufgabe.
 - Lernprobe ab zwei Spalten (`body.brett2`): rechts Mentor (`#studyco`), Frage, Hilfe, Aktion und Rückmeldung als eine Gruppe; leere Zeilen ausgeblendet. Darunter bleibt die bisherige Anordnung.
 - Spielen: Zum gewählten Gegner die eigene Bilanz aus gespeicherten Ergebnissen, sonst der Vergleich mit der eigenen Wertung (ab 10 gewerteten Partien), sonst nichts. Keine Aussage über Spielstil. Eine laufende Partie hat Vorrang.

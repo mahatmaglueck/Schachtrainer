@@ -5792,15 +5792,19 @@ function tvDevelopment(){
  const today=trainingDay(Date.now()),history=trainingHistory(today)
  const days=Array.from({length:7},(_,i)=>today-6+i)
  const count=days.filter(day=>history[day]).length
- const weekday=new Intl.DateTimeFormat(LANG,{weekday:'short',timeZone:'UTC'})
- const week=days.map(day=>`<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`).join('')
+ const week=trainingWeek(today,history)
+ const active=block.querySelector('[data-series][aria-pressed="true"]')?.dataset.series
+ const titles=cards.map(c=>c.querySelector('.tvpgh span').textContent)
+ const keys=titles.map(t=>t===T('prog.acc')?'acc':t===T('prog.tac')?'tac':'elo')
+ const selected=keys.includes(active)?active:keys[0]
+ const switcher=cards.length>1?`<div class="tvPick" role="group" aria-label="${esc(T('prof.part.charts'))}">${keys.map(k=>`<button type="button" aria-pressed="${k===selected}" data-series="${k}">${esc(k==='elo'?'Elo':T('tv.net.'+k))}</button>`).join('')}</div>`:''
  const rows=cards.map((card,i)=>{
   const title=card.querySelector('.tvpgh span').textContent
   const last=card.dataset.last
   const dates=[...card.querySelectorAll('.tvpgx span')].map(e=>e.textContent)
   const chart=card.querySelector('svg').cloneNode(true)
   chart.setAttribute('aria-hidden','true')
-  return `<button type="button" class="tvmt" data-tvc="${i}" aria-haspopup="dialog">
+  return `<button type="button" class="tvmt" data-curve="${keys[i]}" data-tvc="${i}" aria-haspopup="dialog">
    <span class="tvSeriesName">${esc(title)} ${icon('chevron')}</span>
    <span class="tvValues">${esc(card.dataset.start)} → <b>${esc(last)}</b></span>
    <span class="tvmsv">${chart.outerHTML}</span>
@@ -5828,12 +5832,27 @@ function tvDevelopment(){
  const P={skills:part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle'),
   need:part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`),next:part('next',next),
   charts:part('charts',`<div class="tvWeek">${week}</div>
-  ${rows?`<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}
+  ${rows?`${switcher}<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}`)}
  // 08: aktueller Stand, belegte Veränderung, nächste Übung; Statistiken (Verlauf) zuletzt.
  const order=chain?['next','skills','need']:['skills','need','next']
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
   ${start?P.skills+`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>${P.need}${P.next}</details>`:order.map(k=>P[k]).join('')}
-  ${P.charts}`
+  ${P.charts}
+  <details id="tvYear" class="trMobile"><summary>${esc(T('train.active',{n:Object.keys(history).length}))}</summary></details>`
+ const year=$('tvYear')
+ year.ontoggle=()=>{
+  if(!year.open)return
+  if(!year.querySelector('.trainingHero')){
+   year.insertAdjacentHTML('beforeend',trainingHero())
+   trainingCalendar(year)
+  }
+ }
+ function showSeries(k){
+  block.querySelectorAll('[data-series]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.series===k)))
+  block.querySelectorAll('[data-curve]').forEach(card=>card.classList.toggle('tvOther',card.dataset.curve!==k))
+ }
+ block.querySelectorAll('[data-series]').forEach(btn=>btn.onclick=()=>showSeries(btn.dataset.series))
+ showSeries(selected)
  const action=$('chainGo')||$('profBegin')||$('devPlan')||$('profPractice')
  action?.classList.add('pri')
  {const b=$('profPractice');if(b)b.onclick=()=>{
@@ -5860,8 +5879,13 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const ext=[li?'Lichess '+(li.r||li):'',cc?'Chess.com '+(cc.r||cc):''].filter(Boolean).join(' · ')||(de?'nur Schachtrainer':'Schachtrainer only');
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
- let h=`<p class="gl-h">${esc(T('tab.profile'))}</p><div class="tvmini">`;
+ const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today)
+ const tac=TV.data?.tac,score=tac?.n&&Number.isFinite(tac.rating)?Math.round(tac.rating):'–'
+ const avatar=window.__NC?.uid?`<img alt="" width="32" height="32" src="${esc(window.__NC.webroot||'')}/index.php/avatar/${encodeURIComponent(window.__NC.uid)}/64">`:''
+ let h=`<p class="gl-h"><span class="tvDesktop">${esc(T('tab.profile'))}</span><span class="trMobile tvPlayer">${avatar}${esc(hjName())}</span></p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
+ h+=`<span class="trMobile tvMetric"><small>${esc(T('sub.tactics'))}</small><b>${score}</b></span>
+ <span class="trMobile tvMetric"><small>${esc(streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</small><b>${streak===365?'365+':streak}</b></span>`
  h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small>${(()=>{const m=tdMentor();return m.id!==co.id?`<small>${esc(T('path.role',{n:m.n}))}</small>`:''})()}</span></button>`;
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
@@ -5884,6 +5908,11 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  $('tvskills').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
  if(window.__SERVER&&!$('tvc-cloud'))g.insertAdjacentHTML("afterend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button><div id="hjboard" hidden></div></section>`)
  g.innerHTML=h;
+ const photo=g.querySelector('.tvPlayer img')
+ if(photo){
+  photo.onerror=()=>photo.remove()
+  if(photo.complete&&!photo.naturalWidth)photo.remove()
+ }
  const details=$('tvBreakdown')
  details.querySelector('summary').textContent=T('profile.skills')
  const measured=$('tvskills').querySelector('[data-measured="yes"]')
@@ -7892,7 +7921,14 @@ function trainingStreak(days,today){
  while(days[last-n])n++
  return n
 }
-function trainingHero(){
+function trainingWeek(today,history){
+ const weekday=new Intl.DateTimeFormat(LANG,{weekday:'short',timeZone:'UTC'})
+ return Array.from({length:7},(_,i)=>{
+  const day=today-6+i
+  return `<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`
+ }).join('')
+}
+function trainingHero(compact=false){
  const today=trainingDay(Date.now()),days=trainingHistory(today),n=trainingStreak(days,today)
  const date=i=>new Date(i*86400000)
  const format=opts=>new Intl.DateTimeFormat(LANG,{timeZone:'UTC',...opts})
@@ -7914,6 +7950,7 @@ function trainingHero(){
  <div class="trainingFire">${icon('flame')}<strong>${n===365?'365+':n}</strong>
  <b>${esc(n===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</b>
  <span>${esc(T('train.record'))} · ${record}</span></div>
+ ${compact?`<div class="trWeek trMobile">${trainingWeek(today,days)}</div>`:''}
  <div class="trainingYear"><b>${esc(summary)}</b>
  <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({length:7},(_,i)=>`<small>${i%2?'':esc(weekday.format(date(monday+i)))}</small>`).join('')}</div>
  <div class="trainingScroll" tabindex="0" role="region" aria-label="${esc(summary)}">${weeks}</div></div>
@@ -8071,12 +8108,12 @@ function bellPracticeItem(kind){
 function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
- const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
+ const jump=`<p class="trJump">${first?`<button type="button" class="pvlink trMobile" id="trPlanToggle" aria-expanded="false" aria-controls="trPlanList trCue">${esc(T('train.plan'))} ${icon('chevron')}</button>`:''}<button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
  const reason=first&&(first.practice?first.f:tdReason(first))
  const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span>${say?`<p>${esc(say)}</p>`:''}</div></div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
  </div>
  <div class="trSteps">
  <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
@@ -8084,16 +8121,16 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
  <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
  ${reason&&!say.includes(reason)?`<details class="openingMore"><summary>${esc(T('path.reason'))}</summary>${esc(reason)}</details>`:''}
- ${jump}<ol class="tdlist">${tdRows(tasks,0,first)}</ol>
+ ${jump}<ol class="tdlist" id="trPlanList">${tdRows(tasks,0,first)}</ol>
  </div></div></section>`:''
- const groups=['basics','apply','prep'].map(g=>`<div class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
+ const groups=['basics','apply','prep'].map(g=>`<div class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
  const ext=tasks.length?'':jump
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
  ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
- ${trainingHero()}`
+ ${trainingHero(true)}`
  trainingCalendar(el)
  stgApply()
  if($('bellPractice')){
@@ -8112,6 +8149,8 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
    trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
   }
  }
+ const toggle=$('trPlanToggle')
+ if(toggle)toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})

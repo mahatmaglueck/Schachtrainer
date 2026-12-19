@@ -6,6 +6,11 @@ class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
 
+    def test_series(self):
+        path='src/app/38-held-trainerseite.js'
+        self.assertIn('Aktive Verlaufskurve kennzeichnen',self.rules('<button data-series="elo">',path))
+        self.assertFalse(self.rules('<button aria-pressed="true" data-series="elo">',path))
+
     def test_focus(self):
         for name in ('tdcoach','trainingNext'):
             self.assertIn('Kein doppelter Einstieg', self.rules(f'<button id="{name}">'))

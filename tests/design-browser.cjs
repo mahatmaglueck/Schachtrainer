@@ -401,7 +401,20 @@ async function capture(browser,width,height,theme){
    if(tab==='entwicklung'){
     const values=await page.locator('#tvDevelopment [data-tvc] .tvValues').allTextContents()
     const rows=await page.locator('#tvDevelopment [data-tvc]').evaluateAll(cards=>new Set(cards.map(el=>Math.round(el.getBoundingClientRect().top))).size)
-    if(rows!==(width===390?3:1))issues.push('Unerwartete Zeilenzahl der Entwicklung: '+rows)
+    if(width<600){
+     for(const key of ['acc','tac','elo']){
+      await page.locator('[data-series="'+key+'"]').click()
+      const current=page.locator('#tvDevelopment [data-tvc]:visible')
+      if(await current.count()!==1||await current.getAttribute('data-curve')!==key||await page.locator('[data-series][aria-pressed=true]').count()!==1)issues.push('Kurvenwechsel '+key)
+     }
+     await page.locator('#tvYear summary').click()
+     await page.locator('#tvYear .trChosen').waitFor()
+     if(await page.locator('#tvYear [data-day]').count()!==365)issues.push('Mobiler Jahreskalender')
+     await page.locator('#tvYear [data-dd="-1"]').click()
+     if(await page.locator('#tvYear .trChosen[aria-current]').count())issues.push('Kalender bleibt auf heute')
+     await page.locator('#tvYear summary').click()
+     await page.evaluate(()=>scrollTo(0,0))
+    }else if(rows!==1||await page.locator('#tvDevelopment [data-tvc]:visible').count()!==3)issues.push('Entwicklung nicht nebeneinander: '+rows)
     if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
     const head=await page.evaluate(()=>{const b=document.querySelector('#tvc-elo b');return b?b.firstChild.textContent.trim():''})
     if(head!=='834')issues.push('Profilwert weicht vom letzten Verlaufswert ab: '+head)
@@ -452,6 +465,24 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
    // 1.64.0: Sprunglink ohne Scrollen, Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
    if(tab==='training'){const r=await page.evaluate(()=>{scrollTo(0,0);const j=$('trJumpFree');if(!j)return'Sprunglink fehlt';const b=j.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(b.bottom>lim||b.top<0)return'Sprunglink nicht ohne Scrollen sichtbar';if(document.querySelectorAll('#trainingFree .trGroup').length!==3)return'Gruppen fehlen';return''});if(r)issues.push(r)
+    if(width<600){
+     for(const w of [320,390,430]){
+      await page.setViewportSize({width:w,height})
+      const bad=await page.evaluate(()=>{
+       const tiles=[...document.querySelectorAll('#trainingFree .trTile')].filter(e=>e.getClientRects().length)
+       return tiles.length!==8||new Set(tiles.map(e=>e.getBoundingClientRect().left)).size!==2||
+        tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)||document.documentElement.scrollWidth>innerWidth+1||
+        document.querySelector('#today .trainingYear').offsetHeight||document.querySelectorAll('.trWeek>span').length!==7
+      })
+      if(bad)issues.push('Mobiles Trainingsraster '+w)
+     }
+     await page.setViewportSize({width,height})
+     const plan=page.locator('#trPlanList')
+     if(await plan.isVisible())issues.push('Plan startet aufgeklappt')
+     await page.locator('#trPlanToggle').click()
+     if(!await plan.isVisible()||!await page.locator('#trCue').isVisible())issues.push('Plan bleibt verborgen')
+     await page.locator('#trPlanToggle').click()
+    }
     await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
