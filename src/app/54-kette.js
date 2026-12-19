@@ -38,8 +38,11 @@ function chainOcc(fen,u){
  if(openMate(g))out.mate=mate
  const n=chainNull(g)
  if(n){
-  if(openMate(n))out.mated=mate||!openMate(a)
-  if(openWorst(n).loss>=2)out.hang=mate||(m.captured?OPEN_VAL[m.captured]:0)-openWorst(a).loss>=0
+  const danger=!!openMate(n),hanging=openWorst(n).loss>=2
+  // Eine gerettete Figur ist kein Erfolg, wenn die Antwort sofort mattsetzt.
+  const safe=mate||(!(danger||hanging)||!openMate(a))
+  if(danger)out.mated=safe
+  if(hanging)out.hang=mate||(safe&&(m.captured?OPEN_VAL[m.captured]:0)-openWorst(a).loss>=0)
  }
  return out
 }

@@ -890,6 +890,20 @@ async function checkChain170(w){
  assert.deepEqual(occ('6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','h2h3'),{mate:false})
  assert.equal(occ('3r2k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1','h2h3').mated,true)
  assert.equal(occ('3r2k1/5ppp/8/8/8/8/5PPP/6K1 w - - 0 1','g1h1').mated,false)
+ const fork='3r2k1/5ppp/8/8/2n5/R7/5PPP/6K1 w - - 0 1'
+ assert.deepEqual(occ(fork,'a3a4'),{mated:false,hang:false},'Ta4 erlaubt Td1 matt')
+ assert.deepEqual(occ(fork,'a3a1'),{mated:true,hang:true},'Ta1 schützt die Grundreihe und rettet den Turm')
+ assert.deepEqual(occ(fork,'a3d3'),{mated:true,hang:false},'Td3 verhindert Matt, verliert aber den Turm')
+ const proof=run(`(()=>{
+  const old={...GV},s={}
+  try{
+   Object.assign(GV,{myKnown:true,my:'w',fens:Array(3).fill('${fork}'),uci:['a3a1','a3a4','a3a1'],
+    an:Array(4).fill({depth:10}),cls:[{k:'best',unsure:true},{k:'ok'},null]})
+   srvMotifs(s)
+   return JSON.stringify(s.occ)
+  }finally{Object.assign(GV,old)}
+ })()`)
+ assert.deepEqual(JSON.parse(proof),{hang:[1,0],mated:[1,0],mate:[0,0]},'unsichere und fehlende Einstufungen zählen nicht')
  const HF='7k/5p1p/6p1/8/8/2n5/5PPP/3R2K1 w - - 1 2'
  assert.equal(occ(HF,'d1d4').hang,true)
  assert.equal(occ(HF,'h2h3').hang,false)

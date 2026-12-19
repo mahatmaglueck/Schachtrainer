@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.82.2 – 2026-12-20
+- Bei neuen Partieanalysen zählt eine gerettete Figur nur dann als Erfolg, wenn der Gegner nicht sofort mattsetzen kann. Unsichere und fehlende Zugbewertungen bleiben aus der Lernbilanz heraus.
+
 ## 1.82.1 – 2026-12-19
 - Eigene Partiefehler unterscheiden Selbstkorrektur und Hilfe. Das Profil zeigt genutzte Chancen und bestätigt eine Anwendung erst über mehrere Partien. Während eine Wiederholung oder Partie aussteht, können weitere Motive drankommen.
 - In Taktik und Fehler-Puzzles stellt jeder Trainer eigene Rückfragen zum Zug. Ohne KI bietet der Chat eine lokale Feldaufgabe. Erst das Aufdecken zählt in offenen Aufgaben als Tipp.

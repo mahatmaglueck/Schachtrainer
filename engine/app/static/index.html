@@ -9024,12 +9024,12 @@ function srvSave(part){
 function srvMotifs(s){
  if(!GV.myKnown)return
  const mot={hang:0,mate:0,mated:0,other:0},ex=[]
- let assessed=0
+ const checked=[]
  GV.cls.forEach((c,i)=>{
   if(!c||c.unsure||!myMove(i))return
   const a=GV.an[i],b=GV.an[i+1]
   if(![a,b].every(e=>e&&(e.src==='Regel'||e.depth>=10)))return
-  assessed++
+  if(GV.uci[i])checked.push([GV.fens[i],GV.uci[i]])
   let type
   if(c.k==='mmate')type='mate'
   else if(c.k==='blun'||c.k==='mist'){
@@ -9042,12 +9042,10 @@ function srvMotifs(s){
   if(i>0&&a.best&&a.best===a.pv?.[0]&&a.best!==GV.uci[i]&&ex.length<12)
    ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],...(b.best?{reply:b.best}:{}),loss:Math.round(Math.max(0,c.drop)*50)})
  })
- if(assessed)Object.assign(s,{src:'app',mot})
+ if(checked.length)Object.assign(s,{src:'app',mot})
  if(ex.length)s.ex=ex
- // 1.70.0: Gelegenheiten je Fehlerart in sicher bewerteten eigenen Zügen (für die Anwendung in späteren Partien).
- const checked=[]
- GV.uci.forEach((u,i)=>{if(!myMove(i)||!GV.fens[i])return;const a=GV.an[i],b=GV.an[i+1];if([a,b].every(e=>e&&(e.src==='Regel'||e.depth>=10)))checked.push([GV.fens[i],u])})
- if(assessed&&checked.length)try{s.occ=chainCount(checked)}catch(e){stErr(e)}
+ // Für Motive und Anwendung gelten dieselben sicher bewerteten eigenen Züge.
+ if(checked.length)try{s.occ=chainCount(checked)}catch(e){stErr(e)}
 }
 function srvSummary(){const c=countMine();const s={mmate:c.mmate||0,blun:c.blun||0,mist:c.mist||0,inacc:c.inacc||0};
  {const L=puzzleList(),r=P.res||{};s.pz=L.length;s.ok=L.filter(k=>r[k]=='ok').length;s.retry=L.filter(k=>r[k]=='retry').length;s.fail=L.filter(k=>r[k]=='fail').length}
@@ -14335,8 +14333,11 @@ function chainOcc(fen,u){
  if(openMate(g))out.mate=mate
  const n=chainNull(g)
  if(n){
-  if(openMate(n))out.mated=mate||!openMate(a)
-  if(openWorst(n).loss>=2)out.hang=mate||(m.captured?OPEN_VAL[m.captured]:0)-openWorst(a).loss>=0
+  const danger=!!openMate(n),hanging=openWorst(n).loss>=2
+  // Eine gerettete Figur ist kein Erfolg, wenn die Antwort sofort mattsetzt.
+  const safe=mate||(!(danger||hanging)||!openMate(a))
+  if(danger)out.mated=safe
+  if(hanging)out.hang=mate||(safe&&(m.captured?OPEN_VAL[m.captured]:0)-openWorst(a).loss>=0)
  }
  return out
 }
