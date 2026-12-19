@@ -50,6 +50,8 @@ def issues(name, text, tokens):
         for m in re.finditer(r'\b(?:newBotGame|rvChallenge|trainingLaunch|studyStart|hjDuel|spStart)\s*\(',text):
             yield 'Meldung startet ungefragt eine Aufgabe',m.start()
     if name=='src/trainer.html':
+        for m in re.finditer(r'id="bellSettings"',text):
+            yield 'Benachrichtigungen nur in Nextcloud-Einstellungen',m.start()
         for m in re.finditer(r'id="head"(?:(?!id="zmenu").)*?id="zmenub"',text,re.S):
             yield 'Zahnrad in der Kopfzeile',m.start()
         text=re.sub(r':root(?:\.th-\w+)?(?:\:not\([^)]*\))?\s*\{[^{}]*\}',blank,text)

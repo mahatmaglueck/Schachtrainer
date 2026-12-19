@@ -110,6 +110,8 @@ wr("engine/app/static/index.html", s)
 # --- Nextcloud-Variante: Skripte mit Nonce, Partien prüft der Browser, Sicherheitstoken bei jeder Anfrage ---
 n = s.replace("location.href='login'", "window.top.location.reload()", 1)
 n = n.replace("new Worker('stockfish-19-lite-single.js')", "new Worker(window.__NC&&__NC.sf||'stockfish-19-lite-single.js')", 1)
+# Nur die eigenständige Variante braucht ein Einstellungsmenü im Profil.
+n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
 n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)

@@ -86,8 +86,8 @@ Z.solve=ls.get('ot-zsolve','0')=='1';
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
- $('zjourney').onclick=()=>{$('zmenu').classList.add('hide');hjSettings()}
  if(!window.__NC){
+  $('zjourney').onclick=()=>{$('zmenu').classList.add('hide');hjSettings()}
   const b=document.createElement('button')
   b.type='button'
   b.id='zmore'
@@ -97,7 +97,7 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
   b.onclick=()=>$('zmenub').click()
   document.querySelector('.otop').appendChild(b)
  }
- $('zmenub').onclick=e=>{e.stopPropagation();if(window.__NC){hjSettings();return}const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
+ if($('zmenub'))$('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
  $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};

@@ -444,31 +444,10 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
-#jrPrefs #bellSettings{margin-top:var(--sp-3);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);color:var(--ink)}
-#jrPrefs #bellPanel label{display:flex;align-items:center;gap:var(--sp-2);font:inherit;margin:0}
-#jrPrefs #bellPanel input{margin:0;width:var(--fs-l);height:var(--fs-l)}
-#jrPrefs #bellPanel .row{gap:var(--sp-2)}
 #zmenub>[data-symbol]{display:flex}
 #zmenub>[data-symbol=gear] .ic{transform:none}
 #boardAction{flex:none;width:44px;height:44px}
 
-#bellSettings summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-3);overflow-wrap:anywhere}
-#bellSettings summary:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
-.bellGroup>summary{font-weight:var(--fw-b)}
-.bellGroup>summary small{color:var(--mute);white-space:nowrap}
-.bellOption+.bellOption{border-top:1px solid var(--line)}
-.bellExample{padding-inline:var(--sp-3)}
-.bellExample summary{font-size:var(--fs-s);color:var(--ink)}
-.bellExample p{border-inline-start:var(--sp-1) solid var(--acc);padding-inline-start:var(--sp-2);overflow-wrap:anywhere}
-#bellPanel .row{flex-wrap:wrap;margin-top:var(--sp-3)}
-.bellGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-3)}
-.bellGroups fieldset{margin:0;padding:0;border:0;min-width:0}
-.bellGroup{align-self:start;padding:var(--sp-2);min-width:0;border:1px solid var(--line);border-radius:var(--r-m)}
-.bellGroups summary .ic{color:var(--acc)}
-.bellGroups .trow{white-space:normal;overflow-wrap:anywhere;align-items:center}
-#bellPanel select{min-height:var(--tap);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);font:inherit}
-#bellPanel label{min-height:var(--tap);cursor:pointer}
-#bellPanel input{width:auto;flex:none;accent-color:var(--acc)}
 #tview.pvon>:not(#pview){display:none!important}
 .pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
@@ -1272,7 +1251,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 <div id="tview" class="tview hide">
  <button type="button" class="trow tvgames" id="tvgames"></button>
  <button type="button" id="zmenub" class="trow tvgames"><span data-symbol="gear"></span><span class="tgh"><b>Einstellungen</b></span><span data-symbol="chevron"></span></button>
- <div id="bellDock" hidden><details id="bellSettings" class="gcard hide"><summary data-i18n="bell.title"></summary><div id="bellPanel"></div></details></div>
  <section id="tvDevelopment" class="gcard" aria-labelledby="tvDevTitle"></section>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>

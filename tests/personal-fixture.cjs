@@ -1,0 +1,11 @@
+// Kleine Nextcloud-Hülle mit den statischen Feldern der persönlichen Einstellungen.
+const fs=require('node:fs'),path=require('node:path')
+const read=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8')
+const template=read('templates/personal.php')
+const html='<html lang="de"><body><div id="schachtrainer-personal">'+
+ '<select id="stp-lang"><option value="de">Deutsch</option></select>'+
+ '<select id="stp-coach"><option value="erna">Oma Erna</option><option value="fridolin">Fridolin</option></select>'+
+ '<input type="checkbox" id="stp-zen" data-k="zen" checked><label for="stp-zen"></label>'+
+ template.match(/<p>\s*<input id="stp-motion"[\s\S]*?<\/p>/)[0]+
+ template.match(/<details id="bellSettings">[\s\S]*?<\/details>/)[0]+'<p id="stp-msg"></p></div></body></html>'
+module.exports={html,css:read('css/settings.css'),scripts:['js/l10n-texts.js','js/personal.js'].map(read)}

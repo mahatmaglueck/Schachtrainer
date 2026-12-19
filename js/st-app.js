@@ -1861,9 +1861,11 @@ function syncTopAction(){
  const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
- $('zmenub').setAttribute('aria-haspopup',window.__NC?'dialog':'true')
- $('zmenub').title=trRaw('Einstellungen')
- $('zmenub').setAttribute('aria-label',$('zmenub').title)
+ if($('zmenub')){
+  $('zmenub').setAttribute('aria-haspopup','true')
+  $('zmenub').title=trRaw('Einstellungen')
+  $('zmenub').setAttribute('aria-label',$('zmenub').title)
+ }
  $('zmenu').classList.add('hide')
  zenLabel()
  // Die eigenständige Version hat zusätzliche Werkzeuge im Brettmenü.
@@ -3770,8 +3772,8 @@ Z.solve=ls.get('ot-zsolve','0')=='1';
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
- $('zjourney').onclick=()=>{$('zmenu').classList.add('hide');hjSettings()}
  if(!window.__NC){
+  $('zjourney').onclick=()=>{$('zmenu').classList.add('hide');hjSettings()}
   const b=document.createElement('button')
   b.type='button'
   b.id='zmore'
@@ -3781,7 +3783,7 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
   b.onclick=()=>$('zmenub').click()
   document.querySelector('.otop').appendChild(b)
  }
- $('zmenub').onclick=e=>{e.stopPropagation();if(window.__NC){hjSettings();return}const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
+ if($('zmenub'))$('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
  $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
@@ -4480,7 +4482,7 @@ function hjProScenes(){const n=esc(hjName());return[
    ['heute',hjProT('<strong>Heute</strong> – dein Trainer sagt dir jeden Tag, was sich lohnt. Ein paar Minuten genügen.','<strong>Today</strong> – your coach tells you every day what is worth doing. A few minutes are enough.')],
    ['train','<strong>'+esc(T('tab.train'))+'</strong> – '+esc(T('train.tour'))],
    ['spielen',hjProT('<strong>Spielen</strong> – richtige Partien gegen Gegner mit Charakter. Ein Trainer schaut dir über die Schulter.','<strong>Play</strong> – real games against opponents with character. A coach watches over your shoulder.')]]},
- {spot:'#sw [data-v="trainer"]',t:esc(T('tab.profile')),p:[esc([T('tab.profile'),trRaw('Einstellungen'),window.__NC?T('bell.title'):T('menu.lang')].join(' → '))]},
+ {spot:'#sw [data-v="trainer"]',t:esc(T('tab.profile')),p:[esc((window.__NC?[T('tab.profile'),trRaw('Meine Partien')]:[T('tab.profile'),trRaw('Einstellungen'),T('menu.lang')]).join(' → '))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
 /* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
@@ -4837,15 +4839,10 @@ function hjDiaryBind(el){
  })
 }
 function hjSettings(){
+ if(window.__NC)return
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
- const zen=window.__NC?`<label class="hjpub"><input type="checkbox" id="jrZen"${zenAllowed()?' checked':''}> ${esc(T('menu.zen'))}</label>`:''
- const bell=$('bellSettings')
- const dialog=hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`,()=>{
-  if(bell){bell.open=false;$('bellDock').appendChild(bell)}
- })
- if(window.__NC&&window.__SERVER&&bell)dialog.querySelector('.ced-b').appendChild(bell)
- if($('jrZen'))$('jrZen').onchange=e=>setZenAllowed(e.target.checked)
+ hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
   if($('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
@@ -4863,6 +4860,9 @@ function hjSettings(){
   }
  }
 }
+if(window.__NC)window.addEventListener('storage',e=>{
+ if(e.key==='ot-journey-motion'&&$('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
+})
 function hjMapMotion(){return ls.get('ot-journey-motion','1')==='1'&&fxLevel()!=='aus'}
 /* ---------- Porträts und Freischaltung über die Reise ---------- */
 const HJ_PORT=['held','gustav','erna','theo','fridolin','irina','lotte','ben','mira','kai','vera','turm'];
@@ -9358,63 +9358,8 @@ function rnShare(r,i){
   finally{busy=false;find.disabled=false;ask.disabled=false}
  }
 }
-/* Nextcloud-Glocke. Nur nach dem Aufklappen laden, keine Daten im lokalen Profil. */
-function bellInit(){
- const box=$('bellSettings')
- if(!box||!window.__NC||!window.__SERVER)return
- box.classList.remove('hide')
- box.ontoggle=()=>{if(box.open&&!box.dataset.loaded)bellLoad(box)}
-}
 function mentorCue(id){
  return T(id==='fridolin'?'think.fridolin':'lesson.'+id)
-}
-function bellExample(key,mentor){
- const name=exCo(mentor).n+' · '
- switch(key){
-  case 'rival':return T('mentor.rival',{n:'Ben'})+' '+mentorCue(mentor)
-  case 'coach':return exCo('theo').n+' · '+T('mentor.coach')+'. '+mentorCue('theo')
-  case 'event':return T('mentor.event')
-  case 'goal':return name+T('skill.hold')+' · '+T('mentor.transfer')
-  case 'pause':return name+T('mentor.warm')+'. '+mentorCue(mentor)
-  default:return T('bell.msg.'+key)
- }
-}
-async function bellLoad(box){
- const panel=$('bellPanel')
- box.dataset.loaded='1'
- panel.textContent='…'
- try{
-  const {settings}=await api('/api/alerts')
-  const s=settings||{types:[],from:22,until:8,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
-  const labels={rival:'bell.rival',event:'bell.event',end:'bell.end',coach:'mentor.coach',review:'rn.title',pause:'bell.pause',goal:'mentor.progress'}
-  const hours=k=>'<label class="row"><span>'+esc(T(k==='from'?'bell.quiet':'bell.until'))+'</span><select id="bell-'+k+'">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(s[k]===i?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select></label>'
-  const groups=[['tab.hero','map',['event','end']],['tab.play','swords',['rival','review']],['tab.train','target',['coach','goal','pause']]]
-  const option=k=>'<div class="bellOption"><label class="trow"><input type="checkbox" value="'+k+'"'+(s.types.includes(k)?' checked':'')+'><span>'+esc(T(labels[k]))+'</span></label>'+
-   '<details class="bellExample"><summary>'+esc(T('mentor.preview'))+'</summary><p class="hint">'+esc(bellExample(k,coach().id))+'</p></details></div>'
-  const group=([title,ic,keys])=>'<details class="bellGroup"><summary>'+icon(ic)+' '+esc(T(title))+' <small></small></summary><fieldset aria-label="'+esc(T(title))+'">'+keys.map(option).join('')+'</fieldset></details>'
-  panel.innerHTML='<p class="hint">'+esc(T('mentor.rules'))+'</p><div class="bellGroups">'+groups.map(group).join('')+'</div>'+
-   '<div class="row">'+hours('from')+hours('until')+'<small>'+esc(s.zone)+'</small></div><p class="hint">'+esc(T('mentor.hours'))+'</p>'+
-   '<div class="row"><button id="bellSave" type="button" class="btn pri">'+esc(T('tour.save'))+'</button><span role="status" id="bellStatus"></span></div>'
-  const counts=()=>panel.querySelectorAll('.bellGroup').forEach(el=>{
-   el.querySelector('summary small').textContent=el.querySelectorAll('input:checked').length+' / '+el.querySelectorAll('input').length
-  })
-  counts()
-  panel.onchange=()=>{counts();$('bellStatus').textContent=T('rn.draft')}
-  $('bellSave').onclick=async()=>{
-   const inputs=Array.from(panel.querySelectorAll('input,select,button'))
-   const types=inputs.filter(x=>x.checked).map(x=>x.value)
-   const data={types,zone:s.zone,from:Number($('bell-from').value),until:Number($('bell-until').value)}
-   inputs.forEach(x=>x.disabled=true)
-   try{
-    const reply=await api('/api/alerts',{method:'PUT',body:JSON.stringify(data)})
-    $('bellStatus').textContent=T(reply.ok?'bell.saved':'rn.fail')
-   }catch(e){$('bellStatus').textContent=T('rn.fail')}
-   finally{inputs.forEach(x=>x.disabled=false)}
-  }
- }catch(e){
-  panel.innerHTML='<button class="btn" type="button">'+esc(T('skill.retry'))+'</button>'
-  panel.firstChild.onclick=()=>bellLoad(box)
- }
 }
 async function bellGo(g){
  if(!/^(?:event[a-z]+|rival[a-z]+|coach[a-z]+|goal(?:take|hold|mate)?|pause)$/.test(g))return
@@ -9440,7 +9385,6 @@ async function bellGo(g){
   b?.focus()
  }
 }
-bellInit()
 if(window.__NC?.tournament){
  const tile=$('tournament');
  const destination=new URL(window.__NC.tournament,location.origin);

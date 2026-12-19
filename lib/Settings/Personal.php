@@ -25,6 +25,7 @@ class Personal implements ISettings {
 		$uid = $this->session->getUser()?->getUID() ?? '';
 		$ui = json_decode($this->config->getUserValue($uid, Application::APP_ID, 'ui', '{}'), true);
 		$hero = json_decode($this->config->getUserValue($uid, Application::APP_ID, 'hero', '{}'), true);
+		Util::addScript(Application::APP_ID, 'l10n-texts');
 		Util::addScript(Application::APP_ID, 'personal');
 		return new TemplateResponse(Application::APP_ID, 'personal', [
 			'ui' => is_array($ui) ? $ui : [],

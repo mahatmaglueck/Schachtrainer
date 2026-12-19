@@ -16,3 +16,20 @@
 [data-st="account"]{width:18em}
 [data-st="reset"]{color:var(--color-error)}
 [data-st="edit-text"][data-edited="true"]{border-color:var(--color-primary-element)}
+
+#schachtrainer-personal{--sp-2:8px;--sp-5:20px;--tap:40px}
+#schachtrainer-personal #bellSettings{max-width:52rem;margin-block:var(--sp-5)}
+#bellSettings summary,#bellPanel label,#bellPanel select,#bellSave{min-height:var(--tap);cursor:pointer}
+#bellSettings summary{box-sizing:border-box;padding-block:var(--sp-2);overflow-wrap:anywhere}
+#bellSettings>summary,.bellGroup>summary{font-weight:bold}
+#bellSettings svg{vertical-align:middle}
+#bellPanel .bellGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:var(--sp-2)}
+#bellPanel fieldset{margin:0;padding:0;border:0;min-width:0}
+#bellPanel .bellGroup{align-self:start;padding:var(--sp-2);min-width:0;border:1px solid var(--color-border);border-radius:var(--sp-2)}
+#bellPanel .bellOption+.bellOption{border-top:1px solid var(--color-border)}
+#bellPanel .bellExample{padding-inline-start:var(--sp-2)}
+#bellPanel .bellExample p{border-inline-start:2px solid var(--color-primary-element);padding-inline-start:var(--sp-2)}
+#bellPanel label,#bellPanel .row{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
+#bellPanel .trow{flex-wrap:nowrap;white-space:normal;overflow-wrap:anywhere}
+#bellPanel input{flex:none}
+#bellPanel>.row{margin-top:var(--sp-2)}

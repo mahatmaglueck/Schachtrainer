@@ -11,7 +11,7 @@ style('schachtrainer', 'settings');
 ?>
 <div id="schachtrainer-personal" class="section">
 	<h2>Schachtrainer</h2>
-	<p class="settings-hint">Diese Einstellungen gelten auf allen deinen Geräten. Änderungen werden sofort gespeichert.</p>
+	<p class="settings-hint">Änderungen werden sofort gespeichert. Für Benachrichtigungen bitte „Speichern“ wählen.</p>
 
 	<h3>Darstellung</h3>
 	<p>
@@ -24,8 +24,8 @@ style('schachtrainer', 'settings');
 	</p>
 	<p>
 		<input id="stp-zen" type="checkbox" class="checkbox" data-k="zen" <?php if ($on('zen', '1')) { print_unescaped('checked'); } ?>>
-		<label for="stp-zen">Zen-Modus beim Zug</label><br>
-		<span class="settings-hint">Sobald du ziehst, blendet sich alles außer Brett, Zugleiste und Kommentar aus – auch die Nextcloud-Leiste.</span>
+		<label for="stp-zen">Zen-Knopf am Brett zeigen</label><br>
+		<span class="settings-hint">Wenn du den Zen-Modus aktivierst, blendet sich alles außer Brett, Zugleiste und Kommentar aus – auch die Nextcloud-Leiste.</span>
 	</p>
 	<p>
 		<input id="stp-solve" type="checkbox" class="checkbox" data-k="solve" <?php if ($on('solve', '0')) { print_unescaped('checked'); } ?>>
@@ -60,6 +60,10 @@ style('schachtrainer', 'settings');
 
 	<h3>Heldenreise</h3>
 	<p>
+		<input id="stp-motion" type="checkbox" class="checkbox" disabled>
+		<label for="stp-motion">Karte auf diesem Gerät animieren</label>
+	</p>
+	<p>
 		<input id="stp-lock" type="checkbox" class="checkbox" data-k="hjlock" <?php if ($on('hjlock', '1')) { print_unescaped('checked'); } ?>>
 		<label for="stp-lock">Gegner &amp; Trainer über die Reise freischalten</label>
 	</p>
@@ -76,6 +80,11 @@ style('schachtrainer', 'settings');
 		<input id="stp-prof" type="checkbox" class="checkbox" data-k="prof" <?php if (!empty($_['prof'])) { print_unescaped('checked'); } ?>>
 		<label for="stp-prof">Meine Charakterseite für andere zeigen (Elo-Verlauf, Bilanz, Errungenschaften, Spruch)</label>
 	</p>
+
+	<details id="bellSettings">
+		<summary>Nextcloud-Benachrichtigungen</summary>
+		<div id="bellPanel"></div>
+	</details>
 
 	<h3>Konten</h3>
 	<p class="settings-hint">Damit die App deine Partien und Wertungen findet.</p>

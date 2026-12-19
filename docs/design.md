@@ -342,7 +342,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 
 ## 1.79.0 – Benachrichtigungen im Profil
 
-- Unter „Profil → Einstellungen“ liegt der aufklappbare Bereich „Nextcloud-Benachrichtigungen“. Er ist nur in der Nextcloud sichtbar. Einstellungen erst beim Öffnen laden. Gruppen mit Legende und Symbol für Reise, Spielen und Trainieren. Jede Zeile ist als Ganzes bedienbar. Schmale Ansichten stapeln die Gruppen. Eine Speicheraktion, Status direkt daneben.
+- Unter „Nextcloud → Persönliche Einstellungen → Schachtrainer“ liegt der aufklappbare Bereich „Nextcloud-Benachrichtigungen“. Er ist nur in der Nextcloud sichtbar. Einstellungen erst beim Öffnen laden. Gruppen mit Legende und Symbol für Reise, Spielen und Trainieren. Jede Zeile ist als Ganzes bedienbar. Schmale Ansichten stapeln die Gruppen. Eine Speicheraktion, Status direkt daneben.
 - Keine vorausgewählten Kategorien. Ruhezeit in der angezeigten Zeitzone, ab einschließlich Start bis ausschließlich Ende. Gleiche Stunden deaktivieren die Ruhezeit. Spieleanfragen und Zugmeldungen behalten die bisherigen Regeln.
 - Ein Link startet keine Aufgabe und ersetzt keinen Spielstand. Rivalen führen zur Auswahl unter Bots. Kalender und Winter führen zum offenen Kapitel, nach Ablauf zur Reise. Neue Trainer öffnen die Auswahl. Eine Pause oder ein belegter Lernfortschritt führt zum Tagesplan. Nachbesprechungen prüfen beim Öffnen erneut die Freigabe.
 - [Didaktik der Meldungen](didaktik.md) beachten. Bei Änderungen die Profilansicht in beiden Farbschemata bei 390, 768 und 1280 Pixeln prüfen. Bei deaktivierten Kategorien darf auch während der nächsten Hintergrundläufe keine Meldung entstehen.

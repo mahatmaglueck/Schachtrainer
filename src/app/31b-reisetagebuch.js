@@ -179,15 +179,10 @@ function hjDiaryBind(el){
  })
 }
 function hjSettings(){
+ if(window.__NC)return
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
- const zen=window.__NC?`<label class="hjpub"><input type="checkbox" id="jrZen"${zenAllowed()?' checked':''}> ${esc(T('menu.zen'))}</label>`:''
- const bell=$('bellSettings')
- const dialog=hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`${zen}<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`,()=>{
-  if(bell){bell.open=false;$('bellDock').appendChild(bell)}
- })
- if(window.__NC&&window.__SERVER&&bell)dialog.querySelector('.ced-b').appendChild(bell)
- if($('jrZen'))$('jrZen').onchange=e=>setZenAllowed(e.target.checked)
+ hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
   if($('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
@@ -205,4 +200,7 @@ function hjSettings(){
   }
  }
 }
+if(window.__NC)window.addEventListener('storage',e=>{
+ if(e.key==='ot-journey-motion'&&$('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
+})
 function hjMapMotion(){return ls.get('ot-journey-motion','1')==='1'&&fxLevel()!=='aus'}

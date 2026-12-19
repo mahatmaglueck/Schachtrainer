@@ -1,4 +1,4 @@
-/* Schachtrainer – persönliche Einstellungen: jede Änderung wird sofort gespeichert */
+/* Schachtrainer – persönliche Einstellungen: Benachrichtigungen gesammelt speichern */
 (function () {
 	const root = document.getElementById('schachtrainer-personal')
 	if (!root) return
@@ -20,4 +20,100 @@
 		if (el.type === 'text') el.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => save(el), 700) })
 		else el.addEventListener('change', () => save(el))
 	})
+	const $ = id => document.getElementById(id)
+	const language = $('stp-lang').value || document.documentElement.lang || 'de'
+	const lang = language.toLowerCase().split(/[-_]/)[0]
+	const T = (key, vars = {}) => {
+		const row = window.ST_L10N.t[key] || {}
+		return (row[lang] || row.en || row.de || key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? _)
+	}
+	const esc = value => {
+		const span = document.createElement('span')
+		span.textContent = value
+		return span.innerHTML.replace(/"/g, '&quot;')
+	}
+	const api = async (path, options = {}) => {
+		const response = await fetch(OC.generateUrl('/apps/schachtrainer' + path), {
+			...options, headers: { 'Content-Type': 'application/json', requesttoken: OC.requestToken }
+		})
+		if (!response.ok) throw new Error(String(response.status))
+		return response.json()
+	}
+	const motion = $('stp-motion')
+	motion.labels[0].textContent = T('journey.motion')
+	$('stp-zen').labels[0].textContent = T('menu.zen')
+	try {
+		motion.checked = localStorage.getItem('ot-journey-motion') !== '0'
+		motion.disabled = false
+		motion.onchange = () => {
+			try {
+				localStorage.setItem('ot-journey-motion', motion.checked ? '1' : '0')
+				msg.textContent = T('bell.saved')
+			} catch {
+				motion.checked = !motion.checked
+				msg.textContent = T('rn.fail')
+			}
+		}
+	} catch { motion.disabled = true }
+	const box = $('bellSettings')
+	box.querySelector('summary').textContent = T('bell.title')
+	box.ontoggle = () => { if (box.open && !box.dataset.loaded) return bellLoad(box) }
+	const mentorName = id => Array.from($('stp-coach').options).find(o => o.value === id)?.textContent.split(' · ')[0] || ''
+	const icons = {
+		map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>',
+		swords:'<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2M9.5 6.5 18 15M14 4l1-1h3v3l-1 1M5 19l3-3M3 21l2-2"/>',
+		target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+	}
+	const icon = key => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${icons[key]}</svg>`
+	function mentorCue(id){
+	 return T(id==='fridolin'?'think.fridolin':'lesson.'+id)
+	}
+	function bellExample(key,mentor){
+	 const name=mentorName(mentor)+' · '
+	 switch(key){
+	  case 'rival':return T('mentor.rival',{n:'Ben'})+' '+mentorCue(mentor)
+	  case 'coach':return mentorName('theo')+' · '+T('mentor.coach')+'. '+mentorCue('theo')
+	  case 'event':return T('mentor.event')
+	  case 'goal':return name+T('skill.hold')+' · '+T('mentor.transfer')
+	  case 'pause':return name+T('mentor.warm')+'. '+mentorCue(mentor)
+	  default:return T('bell.msg.'+key)
+	 }
+	}
+	async function bellLoad(box){
+	 const panel=$('bellPanel')
+	 box.dataset.loaded='1'
+	 panel.textContent='…'
+	 try{
+	  const {settings}=await api('/api/alerts')
+	  const s=settings||{types:[],from:22,until:8,zone:Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}
+	  const labels={rival:'bell.rival',event:'bell.event',end:'bell.end',coach:'mentor.coach',review:'rn.title',pause:'bell.pause',goal:'mentor.progress'}
+	  const hours=k=>'<label class="row"><span>'+esc(T(k==='from'?'bell.quiet':'bell.until'))+'</span><select id="bell-'+k+'">'+Array.from({length:24},(_,i)=>'<option value="'+i+'"'+(s[k]===i?' selected':'')+'>'+String(i).padStart(2,'0')+':00</option>').join('')+'</select></label>'
+	  const groups=[['tab.hero','map',['event','end']],['tab.play','swords',['rival','review']],['tab.train','target',['coach','goal','pause']]]
+	  const option=k=>'<div class="bellOption"><label class="trow"><input type="checkbox" value="'+k+'"'+(s.types.includes(k)?' checked':'')+'><span>'+esc(T(labels[k]))+'</span></label>'+
+	   '<details class="bellExample"><summary>'+esc(T('mentor.preview'))+'</summary><p class="settings-hint">'+esc(bellExample(k,$('stp-coach').value))+'</p></details></div>'
+	  const group=([title,ic,keys])=>'<details class="bellGroup"><summary>'+icon(ic)+' '+esc(T(title))+' <small></small></summary><fieldset aria-label="'+esc(T(title))+'">'+keys.map(option).join('')+'</fieldset></details>'
+	  panel.innerHTML='<p class="settings-hint">'+esc(T('mentor.rules'))+'</p><div class="bellGroups">'+groups.map(group).join('')+'</div>'+
+	   '<div class="row">'+hours('from')+hours('until')+'<small>'+esc(s.zone)+'</small></div><p class="settings-hint">'+esc(T('mentor.hours'))+'</p>'+
+	   '<div class="row"><button id="bellSave" type="button" class="primary">'+esc(T('tour.save'))+'</button><span role="status" id="bellStatus"></span></div>'
+	  const counts=()=>panel.querySelectorAll('.bellGroup').forEach(el=>{
+	   el.querySelector('summary small').textContent=el.querySelectorAll('input:checked').length+' / '+el.querySelectorAll('input').length
+	  })
+	  counts()
+	  panel.onchange=()=>{counts();$('bellStatus').textContent=T('rn.draft')}
+	  $('bellSave').onclick=async()=>{
+	   const inputs=Array.from(panel.querySelectorAll('input,select,button'))
+	   const types=inputs.filter(x=>x.checked).map(x=>x.value)
+	   const data={types,zone:s.zone,from:Number($('bell-from').value),until:Number($('bell-until').value)}
+	   inputs.forEach(x=>x.disabled=true)
+	   try{
+	    const reply=await api('/api/alerts',{method:'PUT',body:JSON.stringify(data)})
+	    $('bellStatus').textContent=T(reply.ok?'bell.saved':'rn.fail')
+	   }catch(e){$('bellStatus').textContent=T('rn.fail')}
+	   finally{inputs.forEach(x=>x.disabled=false)}
+	  }
+	 }catch(e){
+	  panel.innerHTML='<button class="button" type="button">'+esc(T('skill.retry'))+'</button>'
+	  panel.firstChild.onclick=()=>bellLoad(box)
+	 }
+	}
 })()

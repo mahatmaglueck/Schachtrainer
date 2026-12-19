@@ -88,9 +88,11 @@ function syncTopAction(){
  const board=(!$('grid').classList.contains('hide')&&!document.body.classList.contains('spsel'))||!$('zen').classList.contains('hide')
  const focus=board&&zenAllowed()
  $('zentop').classList.toggle('hide',!focus)
- $('zmenub').setAttribute('aria-haspopup',window.__NC?'dialog':'true')
- $('zmenub').title=trRaw('Einstellungen')
- $('zmenub').setAttribute('aria-label',$('zmenub').title)
+ if($('zmenub')){
+  $('zmenub').setAttribute('aria-haspopup','true')
+  $('zmenub').title=trRaw('Einstellungen')
+  $('zmenub').setAttribute('aria-label',$('zmenub').title)
+ }
  $('zmenu').classList.add('hide')
  zenLabel()
  // Die eigenständige Version hat zusätzliche Werkzeuge im Brettmenü.

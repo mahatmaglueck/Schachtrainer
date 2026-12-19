@@ -40,7 +40,7 @@ function checkTop(w,expected){
  assert.equal(q('#head #zmenub,#head .brand,#head h1,#jrSettings,#tvc-prefs'),null)
  const buttons=[...w.document.querySelectorAll('#head .ztopb:not(.hide)')]
  assert.deepEqual(buttons.map(b=>b.id),expected?[expected]:[])
- assert.ok(q('#tview #zmenub').textContent.trim())
+ assert.equal(q('#zmenub,#bellSettings,#jrPrefs'),null)
  if(expected)assert.ok(buttons[0].getAttribute('aria-label'))
 }
 function checkHome(w,lang){
@@ -1986,32 +1986,53 @@ async function checkPicker177(){
  dom.window.close()
 }
 async function checkAlerts179(w){
- const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
- run("window.__hold179={api,nc:window.__NC,srv:window.__SERVER};window.__SERVER=true;window.__NC={uid:'a'};window.__sent179=null;api=async(u,o)=>{if(u!='/api/alerts')return {};if(o){__sent179=JSON.parse(o.body);return {ok:true}}return {settings:null}};bellInit()")
+ const fixture=require('./personal-fixture.cjs')
+ const dom=new JSDOM(fixture.html,{url:'https://cloud.example/settings',runScripts:'outside-only'})
+ const win=dom.window,run=s=>w.eval(s),q=s=>win.document.querySelector(s)
+ let sent=null,fail=false,reads=0,zen=null
+ win.OC={generateUrl:p=>'/nc'+p,requestToken:'test'}
+ win.fetch=async(url,o)=>{
+  assert.equal(o.headers.requesttoken,'test')
+  if(url==='/nc/apps/schachtrainer/api/ui')zen=JSON.parse(o.body).zen
+  else{
+   assert.equal(url,'/nc/apps/schachtrainer/api/alerts')
+   if(o.method==='PUT')sent=JSON.parse(o.body)
+   else reads++
+  }
+  return {ok:!fail,json:async()=>({ok:true,settings:null})}
+ }
  try{
-  await run("bellLoad($('bellSettings'))")
-  assert.equal(w.document.querySelectorAll('#bellPanel fieldset').length,3)
-  assert.equal(w.document.querySelectorAll('#bellPanel input:checked').length,0)
-  assert.equal(w.document.querySelectorAll('#bellPanel input').length,7)
+  fixture.scripts.forEach(code=>win.eval(code))
+  assert.equal(reads,0)
+  q('#stp-zen').click()
+  assert.equal(zen,'0')
+  q('#stp-motion').click()
+  assert.equal(win.localStorage.getItem('ot-journey-motion'),'0')
+  q('#bellSettings').open=true
+  await q('#bellSettings').ontoggle()
+  assert.equal(reads,1)
+  assert.equal(win.document.querySelectorAll('#bellPanel fieldset').length,3)
+  assert.equal(win.document.querySelectorAll('#bellPanel input:checked').length,0)
+  assert.equal(win.document.querySelectorAll('#bellPanel input').length,7)
   assert.equal(q('#bell-from').closest('label').querySelector('span').textContent,'Ruhezeit ab')
   assert.equal(q('#bellSave').textContent,'Speichern')
-  assert.equal(w.document.querySelectorAll('#bellPanel .bellExample').length,7)
-  assert.equal(w.document.querySelectorAll('#bellPanel .bellGroup[open]').length,0)
-  assert.equal(run("bellExample('review','theo')"),run("T('bell.msg.review')"))
+  assert.equal(win.document.querySelectorAll('#bellPanel .bellExample').length,7)
+  assert.equal(win.document.querySelectorAll('#bellPanel .bellGroup[open]').length,0)
+  assert.equal(q('input[value=review]').closest('.bellOption').querySelector('p').textContent,run("T('bell.msg.review')"))
   assert.equal(run("new Set(['gustav','erna','theo','fridolin','irina'].map(mentorCue)).size"),5)
-  assert.equal(run("bellExample('pause','fridolin').includes(T('think.fridolin'))"),true)
+  assert.ok(q('input[value=pause]').closest('.bellOption').querySelector('p').textContent.includes(run("T('lesson.erna')")))
   assert.equal(run("bellPracticeItem('invalid')"),null)
   assert.equal(run("bellPracticeItem('hold').skill"),'hold')
   assert.equal(run("studyLevel(bellPracticeItem('pause').position)<=2"),true)
   assert.ok(run("studyValid(bellPracticeItem('pause').position)"))
   q('#bellPanel input[value=rival]').click()
-  assert.equal(w.document.querySelectorAll('.bellGroup>summary small')[1].textContent,'1 / 2')
+  assert.equal(win.document.querySelectorAll('.bellGroup>summary small')[1].textContent,'1 / 2')
   await q('#bellSave').onclick()
-  assert.equal(run("JSON.stringify(__sent179.types)"),'["rival"]')
-  assert.equal(run('__sent179.from'),22)
-  assert.equal(run('__sent179.until'),8)
+  assert.equal(JSON.stringify(sent.types),'["rival"]')
+  assert.equal(sent.from,22)
+  assert.equal(sent.until,8)
   assert.equal(q('#bellStatus').textContent,run("T('bell.saved')"))
-  run('api=async()=>{throw Error()}')
+  fail=true
   await q('#bellSave').onclick()
   assert.equal(q('#bellStatus').textContent,run("T('rn.fail')"))
   assert.equal(q('#bellSave').disabled,false)
@@ -2019,7 +2040,7 @@ async function checkAlerts179(w){
   await run("bellGo('rivalinvalid')")
   assert.equal(run("ls.get('ot-spsave','')"),before)
  }finally{
-  run("api=__hold179.api;window.__SERVER=__hold179.srv;window.__NC=__hold179.nc;delete $('bellSettings').dataset.loaded;$('bellPanel').replaceChildren()")
+  dom.window.close()
  }
 }
 async function checkNotes178(w){
@@ -2707,12 +2728,12 @@ function checkAtlas(w,lang){
  assert.equal(run("tdMentor().id"),'gustav')
  assert.equal(q('[data-journey=map]').getAttribute('aria-pressed'),'true')
  if(lang!=='de')assert.notEqual(q('[data-journey=diary]').textContent.trim(),'Reisetagebuch',lang)
- run('hjSettings()')
+ assert.equal(q('#jrPrefs,#zmenub'),null)
  const pub=run('HJ.s.pub')
- q('#jrMotion').click()
+ run("ls.set('ot-journey-motion','0')")
+ w.dispatchEvent(new w.StorageEvent('storage',{key:'ot-journey-motion',newValue:'0'}))
  assert.ok(map.classList.contains('still'))
  assert.equal(run('HJ.s.pub'),pub)
- q('#jrPrefs [data-x]').click()
  tab('diary')
  assert.equal(q('#hview .nbList'),null)
  assert.ok(q('#hjprolb')&&q('#hjfigb'))
@@ -2906,16 +2927,10 @@ function checkAtlas(w,lang){
  assert.match(w.document.querySelector('.tdhero').getAttribute('style'),/gew1/)
  ev("setView('held')")
  checkTop(w,null)
- ev("setView('coach')")
- click('#zmenub')
- click('#jrZen')
- click('#jrPrefs [data-x]')
+ ev("setZenAllowed(false)")
  ev("setView('auto')")
  checkTop(w,null)
- ev("setView('coach')")
- click('#zmenub')
- click('#jrZen')
- click('#jrPrefs [data-x]')
+ ev("setZenAllowed(true)")
  ev("setView('auto')")
  checkTop(w,'zentop')
  ev("setView('game')")

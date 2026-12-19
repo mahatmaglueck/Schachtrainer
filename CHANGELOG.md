@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.82.0 – 2026-12-19
-- Das Zahnrad oben entfällt. Unter „Profil → Einstellungen“ findest du auch die Nextcloud-Benachrichtigungen. In Botpartien stehen die Aktionen in einer Symbolzeile. Die Fahne fragt vor dem Aufgeben nach.
+- Das Zahnrad oben entfällt. Unter „Persönliche Einstellungen → Schachtrainer“ in Nextcloud findest du auch die Kartenanimation und die Benachrichtigungen. In Botpartien stehen die Aktionen in einer Symbolzeile. Die Fahne fragt vor dem Aufgeben nach.
 - Die Ruhezeit und die Schaltfläche zum Speichern erscheinen in der gewählten Sprache.
 - Die nächste Übung erscheint im Tagesplan einmal mit einem Startknopf. Bei einer Erinnerung steht die Einzelstellung zuerst. Der Tagesplan bleibt aufklappbar.
 - Die Spielauswahl zeigt den Start vor der Bilanz. Im Profil bleibt die Wochenaktivität sichtbar, den Verlauf kannst du aufklappen. Die Karte stellt die gewählte Station in den Vordergrund.
