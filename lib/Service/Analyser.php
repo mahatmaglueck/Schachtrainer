@@ -75,7 +75,8 @@ class Analyser {
 				if (is_array($e) && in_array($e['t'] ?? '', ['hang', 'mate', 'mated', 'other'], true)
 					&& is_string($e['fen'] ?? null) && preg_match('#^[1-8pnbrqkPNBRQK/]+ [wb] [KQkq-]+ [a-h1-8-]+ \d+ \d+$#', $e['fen'])
 					&& preg_match($u, (string)($e['pre'] ?? '')) && preg_match($u, (string)($e['best'] ?? '')) && preg_match($u, (string)($e['mine'] ?? ''))) {
-					$o['ex'][] = ['t' => $e['t'], 'ply' => (int)($e['ply'] ?? 0), 'fen' => $e['fen'], 'pre' => $e['pre'], 'best' => $e['best'], 'mine' => $e['mine'], 'loss' => (int)($e['loss'] ?? 0)];
+					$reply = is_string($e['reply'] ?? null) && preg_match($u, $e['reply']) ? ['reply' => $e['reply']] : [];
+					$o['ex'][] = $reply + ['t' => $e['t'], 'ply' => (int)($e['ply'] ?? 0), 'fen' => $e['fen'], 'pre' => $e['pre'], 'best' => $e['best'], 'mine' => $e['mine'], 'loss' => (int)($e['loss'] ?? 0)];
 				}
 			}
 		}
@@ -182,15 +183,25 @@ class Analyser {
 					$fa = $b['best'] ? $sf->fen(array_slice($uci, 0, $i + 1)) : null;
 					$pc = $fa ? self::pieceAt($fa, substr($b['best'], 2, 2)) : null;
 					$mine = $pc !== null && ($my === 'w' ? ctype_upper($pc) : ctype_lower($pc));
-					$type = $mine ? 'hang' : 'other';
+					$type = 'other';
+					if ($mine && str_contains('qrbn', strtolower($pc))) {
+						$before = $sf->fen(array_slice($uci, 0, $i));
+						$line = array_slice($uci, 0, $i + 1);
+						$line[] = $b['best'];
+						// Kein eigener Schlag davor und kein legaler Rückschlag danach.
+						if ($before && preg_match_all('/[a-zA-Z]/', explode(' ', $before)[0]) === preg_match_all('/[a-zA-Z]/', explode(' ', $fa)[0])
+							&& $sf->canRecapture($line, substr($b['best'], 2, 2)) === false) {
+							$type = 'hang';
+						}
+					}
 					$mot[$type]++;
 				}
 			}
 			// Stellung für „Deine Fehler üben“: vor dem letzten Gegnerzug, Lösung = Gegnerzug + bester Zug
-			if ($type !== null && $i >= 1 && $a['best'] && count($ex) < 12) {
+			if ($type !== null && $i >= 1 && $a['best'] && $a['best'] !== $uci[$i] && count($ex) < 12) {
 				$fp = $sf->fen(array_slice($uci, 0, $i - 1));
 				if ($fp) {
-					$ex[] = ['t' => $type, 'ply' => $i, 'fen' => $fp, 'pre' => $uci[$i - 1], 'best' => $a['best'], 'mine' => $uci[$i], 'loss' => (int)round(max(0, $d) * 50)];
+					$ex[] = ['t' => $type, 'ply' => $i, 'fen' => $fp, 'pre' => $uci[$i - 1], 'best' => $a['best'], 'mine' => $uci[$i], 'reply' => $b['best'] ?? null, 'loss' => (int)round(max(0, $d) * 50)];
 				}
 			}
 			if ($miss) {

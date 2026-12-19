@@ -99,6 +99,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 - Reisegegner dürfen vor der freien Partie einen kurzen Satz sagen. Beim Fortsetzen, für eigene Bots und für den Schatten entfällt die Einladung. Begrüßungen verdecken das Brett nie. Ergebnisbilder bleiben an die beendete Partie gebunden.
 
 - Beim selbstständigen Wiederholen von Eröffnungen Tipp, Abweichung von der Variante und fehlerfreien Versuch unterscheiden. Nur die gleiche Variante, Farbe und Abschnittslänge vergleichen. Eine abweichende Fortsetzung ist kein Beleg für einen schlechten Schachzug. Fortschritt als Text mit Haken anzeigen, ohne das Brett zu verdecken.
+- „Deine Fehler“ trennt die frühere Fehlerart vom aktuellen Auftrag „Finde den besten Zug“. Die Überschrift bleibt bei Hinweisen neutral. Vergleiche den damaligen Zug mit dem tatsächlich gespielten oder gezeigten Lösungszug aus identischer Stellung. Nenne nur überprüfbare Folgen. Keine erfundene Gegnerantwort bei Altbeständen. Als ungedeckte Figur zählt hier nur eine geschlagene Leicht- oder Schwerfigur ohne legalen direkten Rückschlag und ohne eigenen Schlag unmittelbar davor.
 - „Deine Fehler“ unterscheidet leere Ergebnisse („Meine Partien“), fehlgeschlagene Abrufe („Erneut versuchen“) und abgeschlossene Aufgabenserien („Zurück zum Training“). Verspätete Ergebnisse dürfen die neue Auswahl nicht ersetzen.
 
 ### Wertung, Brett und Dialoge

@@ -127,7 +127,7 @@ function trainingOptions(){
   ['study','swords',T('learn.title'),T('tile.goal.study'),()=>studyStart(studySet()),'basics',studySummary()],
   ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
   ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
-  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?T('tv.l.mot.'+kind):''],
+  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?ownFilter(kind):''],
   ['game','chart',stT(['Partieanalyse','Game analysis']),T('tile.goal.game'),()=>tvGo('games'),'apply'],
   ['open','compass',T('open.tile'),T('tile.goal.open'),()=>studyStart('open'),'apply',T('open.sub')],
   ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],

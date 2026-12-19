@@ -112,6 +112,29 @@ class Stockfish {
 		$this->send('position startpos' . ($moves ? ' moves ' . implode(' ', $moves) : ''));
 	}
 
+	/** Nur legale Rückschläge zählen, auch bei Fesselung oder Schach. */
+	public function canRecapture(array $moves, string $square): ?bool {
+		$this->position($moves);
+		$this->send('go perft 1');
+		$lines = $this->waitFor('Nodes searched:', 3);
+		return $lines === null ? null : self::recaptureResult($lines, $square);
+	}
+
+	public static function recaptureResult(array $lines, string $square): ?bool {
+		$count = 0;
+		foreach ($lines as $line) {
+			if (preg_match('/^([a-h][1-8])([a-h][1-8])[qrbn]?:\s+1\s*$/', $line, $move)) {
+				if ($move[2] === $square) {
+					return true;
+				}
+				$count++;
+			} elseif (preg_match('/^Nodes searched:\s+(\d+)\s*$/', $line, $total)) {
+				return $count === (int)$total[1] ? false : null;
+			}
+		}
+		return null;
+	}
+
 	/** FEN der Stellung nach den Zügen. */
 	public function fen(array $moves): ?string {
 		$this->position($moves);

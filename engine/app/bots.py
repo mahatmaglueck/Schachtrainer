@@ -417,6 +417,7 @@ async def analyse_uci(moves, color, t=0.12):
         mine = board.turn == me
         k = {"eroeffnung": "o", "mittelspiel": "m", "endspiel": "e"}[phase_of(board, i)]
         best_here = best.get(board.fen())
+        took = board.is_capture(chess.Move.from_uci(mv))
         board.push_uci(mv)
         fens.append(board.fen())
         cur = await ev(board)
@@ -435,12 +436,18 @@ async def analyse_uci(moves, color, t=0.12):
                 else:
                     bm = best.get(board.fen())
                     pc = board.piece_at(bm.to_square) if bm else None
-                    typ = "hang" if pc is not None and pc.color == me else "other"
+                    typ = "other"
+                    if not took and pc and pc.color == me and pc.piece_type not in (chess.PAWN, chess.KING):
+                        after = board.copy(stack=False)
+                        after.push(bm)
+                        if not any(r.to_square == bm.to_square for r in after.legal_moves):
+                            typ = "hang"
             if typ:
                 mot[typ] += 1
-                if i >= 1 and best_here is not None and len(ex) < 12:
+                if i >= 1 and best_here is not None and best_here.uci() != mv and len(ex) < 12:
+                    reply = best.get(board.fen())
                     ex.append({"t": typ, "ply": i, "fen": fens[i - 1], "pre": moves[i - 1], "best": best_here.uci(),
-                               "mine": mv, "loss": round(max(0.0, d) * 50)})
+                               "mine": mv, "reply": reply.uci() if reply else None, "loss": round(max(0.0, d) * 50)})
             if missed:
                 s["mmate"] += 1
                 p[0] += 1

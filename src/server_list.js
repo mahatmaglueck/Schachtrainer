@@ -128,13 +128,12 @@ function srvMotifs(s){
   else if(c.k==='blun'||c.k==='mist'){
    if(isMateFor(b,GV.my==='w'?'b':'w'))type='mated'
    else{
-    const target=b.best&&new Chess(GV.fens[i+1]).get(b.best.slice(2,4))
-    type=target?.color===GV.my?'hang':'other'
+    type=ownHang(GV.fens[i],GV.fens[i+1],b.best)?'hang':'other'
    }
   }else return
   mot[type]++
   if(i>0&&a.best&&a.best===a.pv?.[0]&&a.best!==GV.uci[i]&&ex.length<12)
-   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],loss:Math.round(Math.max(0,c.drop)*50)})
+   ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],...(b.best?{reply:b.best}:{}),loss:Math.round(Math.max(0,c.drop)*50)})
  })
  if(assessed)Object.assign(s,{src:'app',mot})
  if(ex.length)s.ex=ex
