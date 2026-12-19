@@ -835,7 +835,7 @@ async function checkPackA171(w){
  assert.equal(run('HJ.s.chain.cur'),sig,'kein Wechsel vor dem Vergleich');assert.equal(run('chainNext(chainCur())'),'cmp')
  run("setView('coach');TV.data={games:__g171,tac:null};tvDevelopment()");assert.equal(q('#chainGo').dataset.step,'cmp','Vergleich bleibt erreichbar')
  assert.ok(txt('.tvChain').includes(run(`T('chain.app.early',{t:chainAppText(chainCur().apps[0])})`)),'frühe Anwendung getrennt erhalten')
- assert.ok(txt('.tvChain [data-step=app]').includes(run("T('chain.app.later')")))
+ assert.ok(txt('.tvChainSteps li[data-step=app]').includes(run("T('chain.app.later')")))
  // Neustart: Zustand bleibt
  run('HJ.s=JSON.parse(JSON.stringify(HJ.s))');assert.equal(run('chainNext(chainCur())'),'cmp')
  // Vergleich, Fälligkeit, Wiederholung mit Hilfe, dann selbstständig
@@ -850,12 +850,12 @@ async function checkPackA171(w){
  // Gegenproben: ohne Gelegenheit, ohne Analyse, erneuter Import
  run(`TV.data={games:__g171,tac:null};__g171.push(${G(3,6.5,[0,0])},${G(4,6.6,null)},${G(5,6.5,[1,1])});chainApply()`)
  assert.equal(run('chainNext(chainCur())'),'game','erneuter Import (gleicher Zeitpunkt) und fehlende Analyse zählen nicht')
- run("tvDevelopment()");assert.ok(txt('.tvChain [data-step=app]').includes(run("T('chain.app.none',{n:1})")))
+ run("tvDevelopment()");assert.ok(txt('.tvChainSteps li[data-step=app]').includes(run("T('chain.app.none',{n:1})")))
  assert.ok(txt('.tvChain').includes(run("T('chain.app.raw',{n:1})")))
  // Verpasste Gelegenheit: kein Erfolg, erneuter Übungsweg
  run(`TV.data={games:__g171,tac:null};__g171.push(${G(6,7,[1,0])});chainApply();tvDevelopment()`)
  assert.equal(run('chainNext(chainCur())'),'again');assert.equal(q('#chainGo').dataset.step,'again')
- assert.ok(txt('.tvChain [data-step=app]').includes(run(`T('chain.app.miss',{d:chainDate(${T(7)}),n:1,m:0})`)))
+ assert.ok(txt('.tvChainSteps li[data-step=app]').includes(run(`T('chain.app.miss',{d:chainDate(${T(7)}),n:1,m:0})`)))
  await run('chainSync()');assert.equal(run('HJ.s.chain.cur'),sig,'verpasst: kein Wechsel')
  run(`Date.now=()=>${B}+8*864e5`);q('#chainGo').click();run("openAnswer('d1d4')");assert.equal(run('chainNext(chainCur())'),'game')
  // Genutzte Anwendung nach allen Schritten: erst jetzt Wechsel zum zweiten Fehler
@@ -955,7 +955,7 @@ async function checkChain170(w){
  assert.equal(run('chainCur().rep.due'),due)
  assert.equal(run('chainNext(chainCur())'),'wait')
  run('goTab("trainer")');assert.equal(q('#chainGo'),null,'Wiederholung erst ab dem Fälligkeitstag')
- assert.ok(q('.tvChain [data-step=rep]').textContent.includes(run(`T('chain.rep.due',{d:chainDay('${due}')})`)))
+ assert.ok(q('.tvChainSteps li[data-step=rep]').textContent.includes(run(`T('chain.rep.due',{d:chainDay('${due}')})`)))
  // Wiederholung zwei Tage später (Kalendertage, lokal)
  run(`Date.now=()=>${B}+2*864e5`)
  assert.equal(run('chainNext(chainCur())'),'rep')
@@ -978,14 +978,14 @@ async function checkChain170(w){
  assert.equal(run('chainCur().app'),undefined,'erneuter Import der Quellpartie und Partie ohne Farbe zählen nicht')
  assert.equal(run('JSON.stringify(chainCur().none)'),'[9]','keine Gelegenheit getrennt von Erfolg und Fehler')
  assert.deepEqual(JSON.parse(run('JSON.stringify(chainCur().raw)')).sort((a,b)=>a-b),[8,11],'ohne Analyse: keine Aussage')
- const app=q('.tvChain [data-step=app]').textContent
+ const app=q('.tvChainSteps li[data-step=app]').textContent
  assert.ok(app.includes(run("T('chain.app.none',{n:1})")),app)
  assert.ok(q('.tvChain').textContent.includes(run("T('chain.app.raw',{n:2})")))
  assert.ok(!/genutzt|verpasst/.test(app),'ohne Gelegenheit kein Erfolg und kein Fehler')
  run(`TV.data.games.push(Object.assign(__G(12,0,{}),{played_at:${T0}+259200,summary:Object.assign(__G(12,0,{}).summary,{occ:{hang:[2,1],mate:[0,0],mated:[0,0]}})}));chainApply();tvRender()`)
  assert.equal(run('JSON.stringify(chainCur().app)'),JSON.stringify({game:12,at:T0+259200,n:2,ok:1}))
  assert.equal(q('.tvChain').dataset.next,'done')
- assert.ok(q('.tvChain [data-step=app]').textContent.includes(run(`T('chain.app.part',{d:chainDate(${T0}+259200),n:2,m:1})`)))
+ assert.ok(q('.tvChainSteps li[data-step=app]').textContent.includes(run(`T('chain.app.part',{d:chainDate(${T0}+259200),n:2,m:1})`)))
  // Abgeschlossene Kette: neue Kette nur aus einer anderen Fehlentscheidung
  run(`TV.data={games:[__G(1,3,{hang:1})],tac:null}`)
  assert.equal(await run('chainSync()'),false,'dieselbe Fehlentscheidung nicht doppelt');assert.equal(run('Object.keys(HJ.s.chain.items).length'),1)
@@ -1913,7 +1913,7 @@ function checkProfile176(w){
  assert.equal(run("ls.get('ot-today','')"),'','kein Tagesplan durch den Profilbesuch')
  // Mit Hilfe gelöst bleibt sichtbar, die selbstständige Wiederholung steht getrennt
  chain(at,{orig:{first:'bad',day:'2026-01-01',solo:false,t:1},cmp:{first:'good',day:'2026-01-01',solo:true,t:1},rep:{due:'2026-01-03'}});show('[__G(1,1,{mate:1})]')
- assert.ok(txt('.tvChain [data-step=orig]').includes(run("T('chain.help')")));assert.ok(txt('.tvChain [data-step=rep]').includes(run("T('chain.rep.due',{d:chainDay('2026-01-03')})")))
+ assert.ok(txt('.tvChainSteps li[data-step=orig]').includes(run("T('chain.help')")));assert.ok(txt('.tvChainSteps li[data-step=rep]').includes(run("T('chain.rep.due',{d:chainDay('2026-01-03')})")))
  // 08: Berechnung hinter „Wie wird das ermittelt?“, Verlauf zuletzt, Detailansicht setzt nichts zurück
  assert.equal(all('#tvDevelopment .tvFromWhy summary').filter(x=>x.textContent===run("T('prof.howTitle')")).length,1)
  assert.equal(all('#tvDevelopment .tvPart').pop().dataset.part,'charts')
