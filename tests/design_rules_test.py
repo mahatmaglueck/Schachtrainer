@@ -6,6 +6,11 @@ class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
 
+    def test_profile(self):
+        path='src/app/38-held-trainerseite.js'
+        self.assertIn('Profilwahl mit Ziel und Zustand',self.rules('<button data-panel="skills">',path))
+        self.assertFalse(self.rules('<button data-panel="skills" aria-pressed="true" aria-controls="skills">',path))
+
     def test_series(self):
         path='src/app/38-held-trainerseite.js'
         self.assertIn('Aktive Verlaufskurve kennzeichnen',self.rules('<button data-series="elo">',path))

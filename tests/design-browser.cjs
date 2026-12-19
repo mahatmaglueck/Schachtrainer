@@ -190,7 +190,13 @@ async function capture(browser,width,height,theme){
    if(tab==='entwicklung'){
     const history=page.locator('#tvHistory')
     if(await history.evaluate(el=>el.open))throw Error('Verlauf ist vor der Auswahl offen')
-    await history.locator('summary').click()
+    for(const key of ['skills','gains','need','next']){
+     const choice=page.locator('.tvChoices [data-panel="'+key+'"]')
+     await choice.click()
+     const panel=page.locator('.tvLearning .tvPart:visible')
+     if(await panel.count()!==1||await panel.getAttribute('data-part')!==key||await choice.getAttribute('aria-pressed')!=='true'||await page.locator('.tvChoices [aria-pressed=true]').count()!==1)throw Error('Profilwahl '+key)
+    }
+    await page.locator('#tvPart-charts').click()
    }
    await page.locator(ready).waitFor()
    await page.mouse.move(0,0)
@@ -220,7 +226,7 @@ async function capture(browser,width,height,theme){
     const actions=[...document.querySelectorAll('#playrow button')].filter(visible)
     if(new Set(actions.map(b=>Math.round(b.getBoundingClientRect().top))).size>1)problems.push('Mehrzeilige Partieaktionen')
     for(const b of actions)if(!b.querySelector('svg.ic')||!b.title||!b.getAttribute('aria-label'))problems.push('Fehlendes Symbol oder Name '+b.id)
-    const controls='#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -417,10 +423,12 @@ async function capture(browser,width,height,theme){
      await page.evaluate(()=>scrollTo(0,0))
     }else if(rows!==1||await page.locator('#tvDevelopment [data-tvc]:visible').count()!==3)issues.push('Entwicklung nicht nebeneinander: '+rows)
     if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
+    await page.locator('#tvPart-charts').click()
+    if(await page.locator('#tvHistory .tvWeek').isVisible())issues.push('Statistik bleibt offen')
     const head=await page.evaluate(()=>{const b=document.querySelector('#tvc-elo b');return b?b.firstChild.textContent.trim():''})
     if(head!=='834')issues.push('Profilwert weicht vom letzten Verlaufswert ab: '+head)
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
-    if(parts!=='skills,need,next,charts')issues.push('Reihenfolge im Profil: '+parts)
+    if(parts!=='skills,gains,need,next,charts')issues.push('Reihenfolge im Profil: '+parts)
    }
    if(tab==='spimport'){const r=await page.evaluate(()=>{const rows=[...document.querySelectorAll('#spsetup .tbox > *')].map(e=>e.dataset.spbuild||e.dataset.spbot||e.dataset.spc)
      if(rows.slice(0,2).join()!=='import,create')return'Aktionen oben';if(!['9002','9003','9004'].every(id=>rows.indexOf(id)>=2&&rows.indexOf(id)<5))return'Aufträge direkt unter den Aktionen'
@@ -428,7 +436,7 @@ async function capture(browser,width,height,theme){
      if(document.querySelectorAll('#spsetup .btn.pri').length>1)return'zweite Hauptaktion';return''});if(r)issues.push('Spezial: '+r)}
    if(tab==='spleer'){const r=await page.evaluate(()=>document.querySelector('#spsetup [data-sp=go]')?'Start ohne Gegner':document.querySelector('[data-spbuild=import] small').textContent!==T('sp.engOff')?'Engine-Hinweis fehlt':'');if(r)issues.push('Spezial leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const parts=[...document.querySelectorAll('#tvDevelopment .tvPart')].map(x=>x.dataset.part).join()
-     if(parts!=='next,skills,need,charts')return'Übung zuerst: '+parts
+     if(parts!=='next,skills,gains,need,charts')return'Übung zuerst: '+parts
      const g=document.querySelector('.tvChainGo').getBoundingClientRect().top,c=document.querySelector('#tvDevelopment [data-part=charts]').getBoundingClientRect().top;return g<c?'':'Lernziel nach den Statistiken'});if(r)issues.push('Profil: '+r)}
    if(tab==='profleer'){const r=await page.evaluate(()=>{const n=document.querySelectorAll('#tvDevelopment .btn').length;const r=n!==1?'mehrere Aufforderungen: '+n:''
      const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}

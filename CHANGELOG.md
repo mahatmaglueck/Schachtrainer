@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.82.0 – 2026-12-19
+- Im Profil zeigt „Deine Entwicklung“ wahlweise Stärken, Fortschritte, Übungsbedarf oder den nächsten Schritt. „Statistik und Verlauf“ bündelt Kurven, Partiebilanz und Jahreskalender.
 - Auf dem Handy zeigt das freie Training zwei Angebote pro Zeile. Der Tagesplan ist aufklappbar. Das Profil bündelt die Werte, zeigt jeweils eine ausgewählte Kurve und öffnet die Jahresansicht über die aktiven Tage.
 - In Nextcloud stehen Taktiktitel und Stufe gemeinsam über dem zentrierten Brett. Zugpunkte bleiben beim Berühren sichtbar. Eröffnungsübungen berücksichtigen die Rochaderechte der Zugfolge.
 - Unter „Reise → Sonderaufgaben“ findest du die Episode, die persönliche Wochenquest, das Saisonkapitel und das Tagesrätsel. Die Episode erzählt den Anfang, eine erste Spur und die Auflösung.

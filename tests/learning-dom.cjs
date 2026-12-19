@@ -918,7 +918,7 @@ async function checkChain170(w){
  // Profil: nächste Übung mit Quelle; Profilbesuch erzeugt keinen Tagesplan
  run('tvRender()')
  // 1.76.0 (07): Mit konkreter Übung steht ihr nächster Schritt zuerst
- assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['next','skills','need','charts'])
+ assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['next','skills','gains','need','charts'])
  assert.equal(q('#tvDevelopment [data-part=next] .tvChain').dataset.next,'orig')
  assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.title.hang')")))
  assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.app.after')")),'ohne Originalstellung keine Anwendungsaussage')
@@ -1012,22 +1012,24 @@ async function checkProfile170(w){
  run("setView('coach')")
  const show=g=>{run(`TV.data={games:${g},tac:null};tvRender()`);return all('#tvDevelopment .tvPart').map(e=>e.dataset.part).join()}
  // Leeres Profil: feste Reihenfolge, fehlender Umfang erklärt, keine Aussage
- assert.equal(show('[]'),'skills,need,next,charts')
- assert.equal(q('[data-part=skills]').textContent.includes(run("T('prof.skills.none')")),true)
+ assert.equal(show('[]'),'skills,gains,need,next,charts')
+ assert.equal(q('[data-part=next]').textContent.includes(run("T('prof.skills.none')")),true)
  assert.equal(q('.tvNeedWhy').textContent,run("devMissing(0)"))
- assert.ok(q('[data-part=next]').textContent.includes(run("T('prof.next.none')")))
+ assert.equal(q('.tvChoices [aria-pressed=true]').dataset.panel,'next')
+ assert.equal(q('[data-part=next]').hidden,false)
+ assert.ok(q('[data-part=gains]').textContent.includes(run("T('profile.noGains')")))
  assert.equal(q('.tvNeedClear'),null)
  // Abschnitte stehen im Dokument nach Profilkopf und „Meine Partien“
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
  assert.ok(pos(q('#tvgames'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
  assert.equal(q('#tvPart-skills').textContent,run("T('prof.emptyTitle')"))
- assert.ok(q('#profBegin'));assert.equal(q('[data-part=need]').closest('details').open,false)
+ assert.ok(q('#profBegin'));assert.equal(q('[data-part=need]').hidden,true)
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-02',takeC:'2026-03-02'}};tvRender()")
  assert.ok(!q('#profBegin')&&!q('#tvDevelopment').textContent.includes(run("T('prof.solid')")))
  run("HJ.s.study.clean.takeC='2026-03-03';tvRender()")
  assert.ok(q('#tvDevelopment').textContent.includes(run("T('prof.solid')")))
  run("HJ.s.study={practised:{hold:'2026-03-06'}};tvRender()")
- assert.equal(q('#tvPart-skills').textContent,run("T('prof.practisedTitle')"))
+ assert.equal(q('[data-part=gains] h3:last-of-type').textContent,run("T('prof.practisedTitle')"))
  assert.ok(!q('[data-part=skills]').textContent.includes(run("T('prof.part.skills')")))
  // Kleine Stichprobe
  show('[__G(1,1,{mate:1})]');assert.equal(q('.tvNeedWhy').textContent,run("devMissing(1)"))
@@ -1039,8 +1041,12 @@ async function checkProfile170(w){
  assert.match(q('[data-part=need] .tvFrom').textContent,/In 2 von 3 /);assert.ok(q('[data-part=need] .tvFrom small').textContent.length>3)
  // Belegte Fähigkeit: Nachweis, Stichprobe, Zeitraum
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-05'},practised:{hold:'2026-03-06'}};tvRender()")
- assert.deepEqual(all('[data-part=skills] h3').map(e=>e.textContent),[run("T('prof.part.skills')"),run("T('prof.practisedTitle')")])
+ assert.deepEqual(all('[data-part=skills] h3, [data-part=gains] h3:not(:first-child)').map(e=>e.textContent),[run("T('prof.part.skills')"),run("T('prof.practisedTitle')")])
  assert.equal(q('[data-part=skills] .tvSkillList li').dataset.goal,'take')
+ assert.equal(q('[data-part=skills] [data-goal=hold]'),null)
+ assert.equal(all('.tvSteps li').length,1)
+ assert.ok(q('.tvSteps').textContent.includes(run("chainDay('2026-03-02')")))
+ assert.equal(run("tvResults([{id:1,my_color:'w',result:'1-0',played_at:1},{id:1,my_color:'w',result:'1-0',played_at:1},{id:2,my_color:'b',result:'*',played_at:1}]).includes(T('profile.results',{w:1,d:0,l:0}))"),true)
  const li=all('.tvSkillList li')
  assert.deepEqual(li.map(e=>e.dataset.goal),['take','hold'])
  assert.ok(li[0].textContent.includes(run("T('prof.proof',{n:2,a:chainDay('2026-03-02'),b:chainDay('2026-03-05')})")))
@@ -1880,11 +1886,11 @@ function checkProfile176(w){
  const btns=part=>all(`#tvDevelopment [data-part=${part}] .btn`).length
  const chain=(at,extra={})=>run(`HJ.s.chain={cur:'k',items:{k:Object.assign({t:'mate',fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1',pre:'g8h8',best:'d1d8',mine:'h2h3',color:'w',game:1,at:${at},day:hjToday()},${JSON.stringify(extra)})}}`)
  // Keine Daten, keine Übung: ein sinnvoller Einstieg
- assert.equal(show('[]'),'skills,need,next,charts');assert.ok(q('#profBegin'))
+ assert.equal(show('[]'),'skills,gains,need,next,charts');assert.ok(q('#profBegin'))
  assert.equal(all('#tvDevelopment > .btn, #tvDevelopment .tvPart .btn').length,1,'nur eine Aufforderung')
  // Eine geeignete Partie mit konkreter Übung: Übung zuerst, darunter die Datenlage, keine konkurrierende Lernprobe
  const at=run('Math.floor((Date.now()-864e5)/1000)');chain(at)
- assert.equal(show('[__G(1,1,{mate:1})]'),'next,skills,need,charts')
+ assert.equal(show('[__G(1,1,{mate:1})]'),'next,skills,gains,need,charts')
  assert.equal(q('#tvDevelopment .pri'),q('#chainGo'))
  assert.equal(all('#tvDevelopment .pri').length,1)
  assert.equal(txt('.tvChain .tvChainGo'),run(`T('prof.nextFrom',{d:chainDate(${at})})`))

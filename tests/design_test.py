@@ -38,6 +38,9 @@ def issues(name, text, tokens):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
     if name == 'src/app/38-held-trainerseite.js':
+        for m in re.finditer(r'<button\b[^>]*\bdata-panel=[^>]*>',text):
+            if 'aria-controls=' not in m.group() or 'aria-pressed=' not in m.group():
+                yield 'Profilwahl mit Ziel und Zustand',m.start()
         for m in re.finditer(r'<button\b[^>]*\bdata-series=',text):
             if 'aria-pressed=' not in text[m.start():text.find('>',m.start())]:
                 yield 'Aktive Verlaufskurve kennzeichnen',m.start()
