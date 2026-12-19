@@ -5995,7 +5995,7 @@ function tdEvent(kind,payload){
 // Das Kapitel liefert das Thema. Die ausdrücklich gewählte Lehrperson bestimmt die Methode.
 function tdMethod(){
  const selected=ls.get('ot-coach','')
- return selected&&!hjLocked(selected)&&COACHES.some(c=>c.id===selected)?coach():tdMentor()
+ return selected&&selected===CO.id&&!hjLocked(selected)?COACHES.find(c=>c.id===selected)||tdMentor():tdMentor()
 }
 function tdGuide(){
  const m=tdMentor(),teacher=tdMethod()
@@ -6202,7 +6202,7 @@ function tdCue(id,item){
  if(!item||item.done)return ''
  if(item.action==='opening'&&item.lesson&&['gustav','erna','theo','fridolin','irina'].includes(id))
   return[T('guide.'+id),tdReason(item)].filter(Boolean).join(' ')
- if(item.practice)return item.solved?tdFocus(item):T('lesson.'+id)
+ if(item.practice)return tdFocus(item)
  if(id==='theo'&&item.action==='tac'&&item.theme==='hangingPiece'&&!item.solved)return T('guide.hanging')
  return tdFocus(item)
 }
