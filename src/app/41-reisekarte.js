@@ -126,7 +126,9 @@ function details(s){
  const {step,c,route}=s
  const actor=hjMentor(step.m)
  const no=c.side?esc(HL(c,'act')):esc(HJT('chapter'))+' '+(HCH.indexOf(c)+1)
- const caption=s.done?esc(HJT('done')):s.open?hjNm(esc(HL(step.task,'say')||HL(step,'t'))):esc(HJT('locked'))
+ const entry=s.done&&hjEntries()[step.k]
+ const ending=entry&&!HJ.s.skip?.[step.k]&&HL(step,step.outOther&&['loss','draw'].includes(entry.result)?'outOther':step.task.need==='face'&&entry.result==='loss'?'outLose':'out')
+ const caption=s.done?(ending?hjNm(esc(ending)):esc(HJT('done'))):s.open?hjNm(esc(HL(step.task,'say')||HL(step,'t'))):esc(HJT('locked'))
  const link=s.open?button(icon('book',18)+(s.done?tr('Geschichte lesen'):esc(T('journey.resume'))),'enter','atlasGo'):button(icon('locate',18)+tr('Zum Standort'),'locate','atlasGo')
  const other=stations.find(n=>n.open&&!n.done&&n.route!==route)
  const fork=s.open&&other?button(icon(routes[other.route].symbol,17)+other.label,'visit-'+other.id,'alternate'):''

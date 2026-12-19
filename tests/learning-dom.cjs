@@ -396,6 +396,8 @@ async function checkPackC(w){
   const cur=all('#sw [aria-current="page"]'),on=all('#sw button.on');assert.equal(cur.length,1,v);assert.equal(cur[0],on[0],v)}
  // 08: erste Handlung nach Modus und Farbe, vor der Namensgeschichte
  run("goTab('train');setView('auto');side='w';setMode('learn',true);ply=0;draw()")
+ assert.equal(q('#otext details.openingMore').open,false)
+ assert.equal(q('#repChoice').open,false)
  {const t=q('#otext').textContent;assert.ok(t.startsWith('Schau dir den ersten Zug an'),t.slice(0,60));const nm=t.indexOf('Woher kommt der Name');if(nm>=0)assert.ok(nm>t.indexOf('ersten Zug'))}
  run("side='w';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Weiß. Zieh den ersten Zug.'))
  run("side='b';setMode('drill',true)");assert.ok(q('#otext').textContent.includes('Du spielst Schwarz. Weiß zieht zuerst'))
@@ -711,6 +713,9 @@ async function checkPackB172(w){
   assert.equal(run("JSON.stringify(openSplit(STUDY.g,OPEN['o-save-w']))"),sp0,'Bewertung unabhängig vom Mentor: '+m)
   const h=run(`thinkHTML(STUDY.g,'${m}')`),d=w.document.createElement('div');d.innerHTML=h
   assert.equal(d.querySelectorAll('.thinkQ').length,1);const n=+d.querySelector('.thinkQ').dataset.step
+  assert.equal(d.querySelector('.thinkStep').closest('details').open,false)
+  assert.equal(d.querySelectorAll('details li').length,5)
+  assert.equal(d.querySelector('li[aria-current="step"]').textContent,run("T('think.step'+"+n+")"))
   assert.ok(n>=1&&n<=5);assert.equal(d.querySelector('.thinkStep').textContent,run(`T('think.of',{n:${n}})`))
  }
  // Offene Aufgabe vor dem eigenen Versuch: keine Denkfrage, kein Motiv
@@ -1338,6 +1343,17 @@ async function checkStudyA(w){
  // STUDY_REPORT=1 meldet jeden Abschnitt einzeln (Vorher-Nachher-Tabelle), sonst bricht der Test ab.
  const sec=(n,f)=>{try{f();if(process.env.STUDY_REPORT)console.log('OK   '+n)}catch(e){if(!process.env.STUDY_REPORT)throw e;console.log('FAIL '+n+' · '+String(e.message).split('\n').filter(Boolean).slice(0,3).join(' ').slice(0,200))}}
 
+ sec("Wiedereinstieg zählt einmal und ersetzt keine Runde",()=>{
+  fresh([studyTask,tac,end])
+  run("studyStart('review',null,'take',true);studyShow()")
+  assert.equal(days(),0)
+  run("studyStart('review',null,'take');studyAnswer('a1a6')")
+  assert.equal(days(),0)
+  for(let i=0;i<2;i++){
+   run("studyStart('review',null,'take',true);studyAnswer('a1a6')")
+   assert.equal(days(),1);assert.equal(goal(),1);assert.equal(plan(),'0/3')
+  }
+ })
  sec("01 · Einzelaufgabe und Prüfungsrunde getrennt",()=>{
  // 01 · Einzelaufgabe und Prüfungsrunde getrennt
  fresh([studyTask,tac,end])
@@ -1831,6 +1847,11 @@ async function checkCoachRoles(w){
   run(`CO.id=${JSON.stringify(other)};goTab('heute')`)
   if(run('tdMentor().id!==coach().id')){
    assert.match(q('#tdcoachname').textContent,/Mentor/)
+   const previous=run("ls.get('ot-coach','')")
+   run("ls.set('ot-coach',CO.id);hjUseMentor({m:tdMentor().id})")
+   assert.equal(run("ls.get('ot-coach','')"),other)
+   assert.equal(run("tdMethod().id"),other)
+   run("ls.set('ot-coach',"+JSON.stringify(previous)+")")
    assert.match(run("tdRole(tdMentor())"),/Kapitel \d+|Reise/)
   }
  }

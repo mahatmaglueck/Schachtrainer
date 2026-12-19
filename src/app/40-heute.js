@@ -26,14 +26,22 @@ function tdEvent(kind,payload){
  if(typeof trainingRecord==='function'&&(kind==='tac'||kind==='end'||(kind==='opening'&&payload.passed)))trainingRecord()
  if(typeof trainingResult==='function')queueMicrotask(trainingResult)
  const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
-// Der Tagesplan folgt der Hauptgeschichte. Die freie Trainerwahl bleibt davon unabhängig.
+// Das Kapitel liefert das Thema. Die ausdrücklich gewählte Lehrperson bestimmt die Methode.
+function tdMethod(){
+ const selected=ls.get('ot-coach','')
+ return selected&&selected===CO.id&&!hjLocked(selected)?COACHES.find(c=>c.id===selected)||tdMentor():tdMentor()
+}
+function tdGuide(){
+ const m=tdMentor(),teacher=tdMethod()
+ return T('train.guide',{name:teacher.n})+(m.id!==teacher.id?' · '+m.n+' · '+tdRole(m):tdRole(m)?' · '+tdRole(m):'')
+}
 function tdRole(co){try{if(!co||co.id===coach().id)return'';const a=hjActive(),k=a?HCH.findIndex(c=>c.id==a.ch)+1:0;return k?stT(['Mentor in Kapitel {k}','Mentor in chapter {k}']).replace('{k}',k):stT(['Mentor auf der Reise','Mentor on the journey'])}catch(e){stErr(e);return''}}
 function tdMentor(){
  const step=hjActive()
  return step?.m?hjMentor(step.m):coach()
 }
 function tdCands(){
- const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMentor().id;
+ const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
  const log=HJ.s.study
@@ -59,6 +67,10 @@ function tdCands(){
   const i=out.findIndex(t=>t.id==='reise')
   out.splice(2,0,...out.splice(i,1))
  }
+ // Ein belegtes Muster aus eigenen Partien hat Vorrang vor einer neuen Eröffnung.
+ const personal=out.findIndex(t=>t.practice?.motif)
+ const intro=out.findIndex(t=>t.action==='opening'&&t.lesson.stage==='see')
+ if(intro>=0&&personal>intro)out.splice(intro,0,...out.splice(personal,1))
  return out;
 }
 function tdGo(t){
@@ -70,6 +82,29 @@ function tdGo(t){
  if(t.action==='nar'){HJ.open=t.nar;goTab('held');return}
  goTab('spielen');if(t.action==='resume')spResume();
 }
+// Pro Aufgaben-ID zählt der erste bearbeitete Versuch. Vorführen und danach
+// nachspielen ist Übung mit Hilfe. Unbekannte Altdaten bleiben ohne Einstufung.
+function tdTacticEvidence(t,events){
+ const records=t.evidence||=[],seen=new Set(records.map(r=>r.id))
+ const shown=new Set()
+ for(const e of events){
+  if(e.own||!Array.isArray(e.themes)||!e.themes.includes(t.theme))continue
+  const id=String(e.puzzle||'seq-'+e.seq)
+  if(e.kind==='tacShown'){shown.add(id);continue}
+  if(e.kind!=='tac'||seen.has(id)||records.length>=t.target)continue
+  seen.add(id)
+  records.push({id,result:shown.has(id)||e.result==='help'?'help':e.result==='clean'?'clean':'unknown'})
+ }
+ t.solved=Math.max(t.solved||0,records.length)
+ t.done=t.solved>=t.target
+}
+function tdEvidenceText(t){
+ const list=t.evidence||[],n=list.filter(x=>x.result==='clean').length,h=list.filter(x=>x.result==='help').length
+ return n+h===t.solved&&t.solved?T('path.split',{n,h}):''
+}
+function tdPracticeText(t){
+ return [T('path.count',{n:Math.min(t.solved,t.target),m:t.target}),tdEvidenceText(t)].filter(Boolean).join(' · ')
+}
 function tdText(t){
  const x=Object.assign({},t);
  if(t.action==='study')return Object.assign(x,{t:T('learn.title'),s:T('learn.unrated'),f:T('learn.ask')})
@@ -77,7 +112,7 @@ function tdText(t){
  if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
  if(t.action==='tac'&&t.practice?.theme===t.theme)
   x.f=t.practice.motif?T('focus.game.'+t.practice.motif,{n:t.practice.hits,m:t.practice.total,theme:tvTheme(t.theme)}):T('focus.practice',{theme:tvTheme(t.theme),n:t.practice.clean,m:t.practice.total})
- if(t.action==='tac'&&t.solved)x.s+=' · '+olT('Gelöst: {n} von {m}','Solved: {n} of {m}').replace('{n}',Math.min(t.solved,t.target)).replace('{m}',t.target);
+ if(t.action==='tac'&&t.solved)x.s=tvTheme(t.theme)+' · '+tdPracticeText(t)
  if(t.action==='end'){x.t=olT('Endspiel üben','Practise an endgame');const e=ENDG.find(e=>e.id===t.eg);x.s=e?trRaw(e.t):'';x.f=olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')}
  if(t.action==='game'){x.t=olT('Eine Partie spielen','Play a game');x.s=olT('Gelerntes anwenden','Apply what you learned');x.f=olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')}
  if(t.action==='resume'){x.t=olT('Partie fortsetzen','Resume your game');x.f=olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')}
@@ -86,20 +121,20 @@ function tdText(t){
  return x;
 }
 function tdPlan(){
- const d=hjToday(),co=tdMentor().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
- if(!P||P.v!==2||P.d!==d||P.coach!==co||!Array.isArray(P.tasks)){
+ const d=hjToday(),co=tdMentor().id,method=tdMethod().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
+ if(!P||P.v!==2||P.d!==d||P.coach!==co||P.method&&P.method!==method||!Array.isArray(P.tasks)){
   const old=P?.v===2&&P.d===d&&Array.isArray(P.tasks)?P:null;
   const kept=(old?.tasks||[]).filter(t=>t.done||t.solved>0);
   const tasks=kept.concat(tdCands().filter(t=>!kept.some(k=>k.id===t.id))).slice(0,3);
-  P={v:2,d,coach:co,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
+  P={v:2,d,coach:co,method,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
  }
+ P.method=method
  const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
  for(const t of P.tasks){if(t.done)continue;switch(t.action){
   case'study':t.done=events.some(e=>e.kind==='study'&&e.set===t.set);break;
   case'opening':t.done=ST_LEARNING.completed(t.lesson,E.items,P.seq,lmGet()[t.lesson.name],P.started);break;
   case'tac':{
-   const solved=new Set(events.filter(e=>e.kind==='tac'&&!e.own&&e.themes.includes(t.theme)).map(e=>e.puzzle||e.seq));
-   t.solved=Math.max(t.solved||0,solved.size);t.done=t.solved>=t.target;break;
+   tdTacticEvidence(t,events);break;
   }
   case'end':t.done=events.some(e=>e.kind==='end'&&e.id===t.eg);break;
   case'game':case'resume':t.done=now.games>P.base.games;break;
@@ -175,7 +210,7 @@ function tdFocusInfo(item){
    return {text:T('focus.'+o.stage,{line:trRaw(o.name),n:o.count,side:trRaw(o.side==='b'?'Schwarz':'Weiß')}),named:!!o.name}
  }
  if(item.action==='tac'&&item.solved>0&&item.solved<item.target)
-  return {text:T('focus.tactic',{theme:tvTheme(item.theme),done:item.solved,total:item.target}),named:!!item.theme}
+  return {text:tvTheme(item.theme)+' · '+tdPracticeText(item),named:!!item.theme}
  if(item.action==='end'&&item.s)return {text:item.t+' · '+item.s,named:true}
  return {text:item.f||'',named:item.action==='tac'&&!!item.theme&&!!item.f}
 }
@@ -229,7 +264,7 @@ function tdGoPlan(){
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
  JourneyAtlas.unmount();
- const{tasks,extras}=tdPlan(),co=tdMentor(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
+ const{tasks,extras}=tdPlan(),co=tdMethod(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const focus=tdFocusInfo(first)
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus.text].filter(Boolean).join(' ')
  const mins=tdMinsLeft(open);
@@ -247,7 +282,7 @@ function tdRender(){
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  <section class="tdco" aria-label="${esc(co.n)}">
  <button type="button" class="tdav" id="tdcoach" ${av} aria-label="${esc(co.n)}"></button>
- <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(T('train.guide',{name:co.n}))}${tdRole(co)?' · '+esc(tdRole(co)):''}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
+ <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><p>${esc(say)}</p></div>
  </section>
  <div class="tdgorow"><button type="button" class="btn pri tdgo" id="tdgo"><span>${esc(first?T('train.preview'):T('tab.train'))}</span> ${tdIc('go')}</button>${first&&mins?`<span class="tddur" id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</div>
  ${first&&!focus.named?`<p class="tdnext" id="tdnext">${esc(T('today.next'))} <b>${esc(first.t)}</b></p>`:''}

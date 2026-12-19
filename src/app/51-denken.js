@@ -90,7 +90,8 @@ function thinkHTML(g,mentor){
  // Zwischen konkreter Frage und freier Entscheidung steht nur noch die kurze Selbstfrage.
  const brief=state.positions.length>=3&&state.recent?.length===3&&state.recent.every(Boolean)
  const question=brief?T('think.step'+n):thinkText(g,mentor)
- return`<span class="thinkQ" data-step="${n}">${esc(question)}</span><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small>`
+ const steps=[1,2,3,4,5].map(i=>`<li${i===n?' aria-current="step"':''}>${esc(T('think.step'+i))}</li>`).join('')
+ return`<details class="openingMore thinkRoutine"><summary title="${esc(T('path.routine'))}"><span class="thinkQ" data-step="${n}">${esc(question)}</span></summary><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small><ol>${steps}</ol></details>`
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-think]');if(!b)return;e.preventDefault();thinkOn();draw()})
 // Übersehene Wirkung eines Zugs, nur mit legalen Antworten aus der Bibliothek.

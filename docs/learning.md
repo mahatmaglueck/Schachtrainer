@@ -37,3 +37,9 @@ Die DOM-Prüfung lädt die ausgelieferten Skripte und Schachregeln mit nachgebil
 Die GitHub-Testversion enthält eine Auswahl aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0), erzeugt mit `tools/make_puzzles.py`. Der bestehende Release-Workflow erzeugt seine eigene Auswahl. Der Installationstest simuliert Proxmox und die Nextcloud-Befehle und prüft die tatsächlichen Dateien auf dem Dateisystem.
 
 Die Änderungen werden ohne Release-Tag vorbereitet. Die App-/Engine-Version und Veröffentlichung werden erst nach dem Installationstest aktualisiert.
+
+## 1.81.0
+
+Der Plan behält die Kapitelkennung in `coach` und die Lehrmethode in `method`. Ein Wechsel erhält erledigte und bereits bearbeitete Taktikaufgaben. Neue Pläne priorisieren ein wiederkehrendes Partiemotiv vor dem ersten Kennenlernen einer Eröffnung. Die Gründe stammen aus der gespeicherten Auswahl.
+
+`tdTacticEvidence` ordnet die erste abgeschlossene Bearbeitung einer Aufgaben-ID ein. `tacShown` allein erhöht den Zähler nicht. Der Wiedereinstieg verwendet `study.reminderDay` als Tagesgrenze und löst kein Ereignis für den Abschluss einer Lernrunde aus.

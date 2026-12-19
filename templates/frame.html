@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=6c3fe172ff">
+<link rel="stylesheet" href="__STCSS__?v=6d65c80ffe">
 </head><body><main>
 
 <div class="head" id="head">
@@ -163,8 +163,8 @@
  <p class="tstat" id="ostat"></p>
  <div class="seg omode" id="mode"><button data-m="learn">Erklärt</button><button data-m="drill">Selbst ziehen</button></div>
  <p class="hint" data-ui="label">„Erklärt“ zeigt dir die Züge mit Begründung, bei „Selbst ziehen“ spielst du deine Seite aus dem Kopf.</p>
- <h3 class="gl-h">Mein Repertoire</h3>
- <div class="charlist" id="replist"></div>
+ <details class="openingMore" id="repChoice"><summary data-i18n="train.repertoire">Dein Repertoire</summary>
+ <div class="charlist" id="replist"></div></details>
  <div id="autobox" class="hide"><select id="rep" aria-label="Repertoire-Variante"></select></div>
  <div class="cat hide" id="manbox">
   <div class="picksum hide" id="picksum"><div class="ps-tx"><small>Individuell</small><b id="picksumtx"></b></div><button class="btn" id="pickedit">Ändern</button></div>
@@ -2173,8 +2173,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:e0efbe34b4-->
-<script nonce="__NONCE__" src="__STJS__?v=315ca535df"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:66f74cb673-->
+<script nonce="__NONCE__" src="__STJS__?v=ade7be47b3"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

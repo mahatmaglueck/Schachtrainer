@@ -20,7 +20,7 @@ function devObs(){
  return{state:'obs',r,range,plan:devPlan(r)}
 }
 function devPlan(r){let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){return'none'}
- if(!P||P.v!==2||P.d!==hjToday()||P.coach!==tdMentor().id||!Array.isArray(P.tasks))return'none'
+ if(!P||P.v!==2||P.d!==hjToday()||P.coach!==tdMentor().id||P.method&&P.method!==tdMethod().id||!Array.isArray(P.tasks))return'none'
  const t=P.tasks.find(t=>t.action==='tac'&&!t.done),p=t&&t.practice;if(!t||!p||!p.motif)return'none'
  if(p.motif!==r.motif||t.theme!==r.theme)return'none'
  const same=p.hits===r.hits&&p.total===r.total&&p.last===r.last
@@ -72,7 +72,12 @@ function tvDevelopment(){
  const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
   (obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>${devHow(obs)}`:'')
  const start=!groups.solo&&!groups.practice&&!chain&&obs.state==='few'&&!obs.n
- const next=chain||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
+ const log=HJ.s.study||{}
+ const skill=!chain&&!start&&obs.state!=='obs'&&(
+  STUDY_GOALS.find(k=>log.review?.[k])||
+  STUDY_GOALS.find(k=>log.practised?.[k]&&!Object.keys(log.clean||{}).some(id=>STUDY_BANK[id]?.[2]===k))||
+  STUDY_GOALS.find(k=>log.practised?.[k]&&!log.transfer?.[k]))
+ const next=chain||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
  const P={skills:part('skills',skills,groups.solo?'prof.part.skills':groups.practice?'prof.practisedTitle':'prof.emptyTitle'),
   need:part('need',need||`<p class="tvPartNote">${esc(T('prof.next.load'))}</p>`),next:part('next',next),
   charts:part('charts',`<p class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</p><div class="tvWeek">${week}</div>
@@ -82,6 +87,10 @@ function tvDevelopment(){
  block.innerHTML=`<div class="tvDevHead"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2></div>
   ${start?P.skills+`<button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button><details class="tvFromWhy"><summary>${esc(T('prof.details'))}</summary>${P.need}${P.next}</details>`:order.map(k=>P[k]).join('')}
   ${P.charts}`
+ {const b=$('profPractice');if(b)b.onclick=()=>{
+  const item=bellPracticeItem(skill)
+  if(item)studyStart('review',null,item.position,true)
+ }}
  {const b=$('profBegin');if(b)b.onclick=()=>studyStart(studySet())}
  {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
  if(TV.data&&CHAIN.data!==TV.data){CHAIN.data=TV.data;chainSync().then(ch=>{if(ch&&view==='coach')tvDevelopment()}).catch(stErr)}
@@ -104,7 +113,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
  let h=`<p class="gl-h">${esc(T('tab.profile'))}</p><div class="tvmini">`;
  h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${HJ.s.elo||'–'}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
- h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small>${(()=>{const m=tdMentor();return m.id!==co.id?`<small>${esc(stT(['Heute im Tagesplan: {n}, {r}','Today\'s plan: {n}, {r}']).replace('{n}',m.n).replace('{r}',tdRole(m)))}</small>`:''})()}</span></button>`;
+ h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small>${(()=>{const m=tdMentor();return m.id!==co.id?`<small>${esc(T('path.role',{n:m.n}))}</small>`:''})()}</span></button>`;
  h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
  let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];

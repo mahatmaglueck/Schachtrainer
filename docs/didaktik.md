@@ -1,4 +1,4 @@
-# Die Mentoren begleiten dich · 1.80.0
+# Die Mentoren begleiten dich · 1.81.0
 
 Eine Meldung benennt einen Anlass und bietet einen nächsten Schritt an. Erst die Person am Brett entscheidet, ob sie anfangen möchte. Die Wahl der Lehrperson bleibt erhalten.
 
@@ -27,3 +27,13 @@ Die gespeicherte Trainerwahl prägt die Einladung und den Wiedereinstieg. Bei de
 Pro lokalem Tag höchstens ein automatischer Lernimpuls. Ein begonnenes Abenteuer am letzten Tag hat Vorrang. Danach folgen neu belegter Lernfortschritt, Trainerfreischaltung, Wiedereinstieg, Revanche, letzter Tag eines unberührten Abenteuers und neue Abenteuer. Nicht mehr passende Anlässe entfallen. Persönliche Einladungen zur Nachbesprechung werden getrennt zugestellt. Auch sie beachten die Ruhezeit.
 
 Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kann innerhalb von sieben Kalendertagen gemeldet werden, je Motiv nur einmal. Die Pausenerinnerung ist vom siebten bis zum dreizehnten Tag möglich. Eine erneute Trainingseinheit beendet die Pause.
+
+## Was als Fortschritt zählt
+
+Eine mit Hilfe beendete Taktikaufgabe zählt zum Übungsziel. Wer sich eine Lösung nur ansieht, hat die Aufgabe noch offen. Wer sie anschließend nachspielt, hat mit Hilfe geübt. Pro Stellung zählt das erste abgeschlossene Ergebnis im Tagesplan. Fehlen alte Angaben, entfällt die Aufteilung.
+
+Eine selbst bearbeitete Einzelstellung aus einer Erinnerung oder dem Profil zählt einmal am Tag für Kalender und Tagesziel. Die Lernrunde und die Prüfung bleiben offen. Für den Transfer gilt weiterhin die eigenständige Lösung einer neuen Vergleichsstellung.
+
+Im Profil geht ein konkreter Partiefehler vor. Fehlt eine solche Übung und liegt keine wiederkehrende Partieauffälligkeit vor, führt der nächste Schritt zuerst zur Wiederholung, dann zu einem bisher nur geübten Motiv und danach zu einem Motiv ohne Transferbeleg.
+
+Die Verständlichkeit prüfen wir im [Praxistest](praxistest-181.md).
