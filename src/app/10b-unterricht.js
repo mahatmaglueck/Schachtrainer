@@ -50,6 +50,16 @@ function mentorRetry(fen,u,id){
    return T('audit.missed',{move})+' '+prompt[id]
   }
  }
+ if(id==='fridolin'){
+  const pos=new Chess(fen),move=mvUci(pos,u)
+  if(!move)return T('learn.wrong')
+  const replies=pos.moves({verbose:true})
+  const finish=replies.find(x=>x.san.endsWith('#'))
+  if(finish)return T('open.bad.mate',{m:de(finish.san)})
+  const danger=errExplain(new Chess(fen),u)
+  if(danger)return danger.text
+  return replies.some(x=>x.san.includes('+'))?T('look.theo',{m:de(move.san)}):T('lesson.fridolin')
+ }
  const look=mentorLook(fen,u,id)
  return look?look.question:T('learn.wrong')
 }

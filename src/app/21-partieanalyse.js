@@ -3,12 +3,23 @@
 function gCur(){return GV.loaded?GV.fens[0]:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1'}
 function gOverlayItems(){return[]}
 function gameTap(){}
+function analysisSides(){
+ const box=$('gplayers'),h=GV.headers||{}
+ box.replaceChildren()
+ if(!GV.loaded)return
+ for(const [color,key] of [['w','White'],['b','Black']]){
+  const el=document.createElement(GV.myKnown&&GV.my===color?'strong':'span')
+  el.textContent=T(color==='w'?'pick.white':'pick.black')+' · '+(h[key]||'?')+(h[key+'Elo']?' ('+h[key+'Elo']+')':'')
+  box.append(el)
+ }
+}
 function gRender(){
+ analysisSides()
  const has=GV.loaded;
  $('gready').classList.toggle('hide',!has);$('gempty').classList.toggle('hide',has);
  if(!has){zSync();return}
  const H=GV.headers,me=GV.myKnown?GV.my:null;
- $('gplayers').textContent=`${H.White||'Weiß'}${H.WhiteElo?' ('+H.WhiteElo+')':''} – ${H.Black||'Schwarz'}${H.BlackElo?' ('+H.BlackElo+')':''}`;
+
  $('gmeta').textContent=[H.Result,GV.op?`Eröffnung: ${GV.op.line.name} – ${GV.op.dev===null?'Hauptvariante bis zum Ende gespielt':'Theorie verlassen in Zug '+GV.fens[GV.op.dev].split(' ')[5]+(myMove(GV.op.dev)?' (von dir)':' (vom Gegner)')}`:H.Opening,`${Math.ceil(GV.san.length/2)} Züge`].filter(Boolean).join(' · ');
  $('gcolor').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==me));
  {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');document.querySelector('.gbig').classList.toggle('hide',!sh)}
@@ -74,10 +85,12 @@ function reviewLesson(k){
  const from=GV.uci[k].slice(0,2),to=GV.uci[k].slice(2,4)
  const lost=m.captured&&before.get(m.to)?.color===before.turn()&&now.get(m.to)?.color===before.turn()
   &&studyHits(before,from,m.to)&&!studyHits(now,to,m.to)
+ // Einen legalen Rückschlag konkret zeigen, ohne damit den Tausch zu bewerten.
+ const back=m.captured&&after.g.moves({verbose:true}).find(x=>x.captured&&x.to===m.to)
  const alternative=reviewLine(fen,GV.an[k],1).g
  const prevented=!mvUci(alternative,GV.an[k+1].best)
  c.warum=[lost?T('audit.lost',{from,sq:m.to}):'',T('audit.'+key,{move:after.san,sq:m.to}),
-  prevented?T('audit.prevent'):'',T(m.captured?'audit.guard':'audit.compare')].filter(Boolean).join(' ')
+  back?T('audit.back',{m:de(back.san)}):'',prevented?T('audit.prevent'):'',T(m.captured?'audit.guard':'audit.compare')].filter(Boolean).join(' ')
  if(key!=='reply')c.marks={[m.from]:'hint',[m.to]:'hint'}
  return c
 }
@@ -120,6 +133,7 @@ async function claudeComment(k){
 /* ---- Fokus-Modus ---- */
 const Z={open:false,i:0,st:'view',k:null,sel:null,tries:0,fen:null,flip:false,prev:null,msg:''};
 function zSetMode(m){
+ analysisSides()
  Z.summary=false;Z.busy=false;Z.check=null;ZV=null
  $('zshow').classList.remove('hide','pri')
  $('zgo').classList.add('pri')

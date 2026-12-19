@@ -385,6 +385,9 @@ body.zen-on{overflow:hidden}
 .ztext .zbt{margin-top:calc(var(--sp-1) * 2.5);font-size:var(--fs-m);display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap}.zl{font-size:var(--fs-xs);font-weight:var(--fw-x);text-transform:uppercase;letter-spacing:.06em;color:var(--art-white);background:var(--art-success);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.5) calc(var(--sp-1) * 1.75)}
 .zwhy{margin-top:calc(var(--sp-1) * 2.5);border:0;background:none;padding:0;color:var(--acc);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
 .ztext .zw{margin-top:calc(var(--sp-1) * 1.5);font-size:var(--fs-m);line-height:1.5;color:var(--ink);opacity:.85}
+#gplayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow-wrap:anywhere}
+#gplayers:not(:empty){margin-bottom:var(--sp-2)}
+#gplayers strong{color:var(--acc)}
 .zhead{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);flex-wrap:wrap}
 .zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
 .znum{color:var(--mute);font-variant-numeric:tabular-nums}.zhead b{font-size:var(--fs-l)}.zev{color:var(--mute);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
@@ -1041,6 +1044,10 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .tvSkillList .btn,.tvChain .btn{margin-top:var(--sp-2)}
 .tvChain p{margin:var(--sp-2) 0 0}
 .tvChainSteps{margin:var(--sp-3) 0 0;padding-inline-start:var(--sp-5);display:grid;gap:var(--sp-2)}
+@media(max-width:600px){
+ .tvChainSteps{padding-inline-start:0;list-style-position:inside;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+ .tvChainSteps li{font-size:var(--fs-s)}
+}
 .tvChainSteps li[aria-current=step]>span{color:var(--acc);font-weight:var(--fw-b)}
 .tvNeedClear,.tvWeekH,#tvDevelopment .tvPartNote{margin:var(--sp-2) 0 0}
 #tvDevelopment .tvPartNote{font-size:var(--fs-s);color:var(--mute)}
@@ -1241,7 +1248,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
-  <div class="zcard"><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
+  <div class="zcard"><div class="hint" id="gplayers"></div><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
   <div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
@@ -1296,7 +1303,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div id="gt-list">
   <button type="button" class="btn sm gback hide" id="gback">Meine Partien</button>
   <div id="gready" class="hide">
-   <div class="hide"><div id="gplayers"></div><div id="gmeta"></div></div>
+   <div class="hide" id="gmeta"></div>
    <p class="glabel">Welche Farbe hattest du?</p>
    <div class="seg tabs" id="gcolor" data-ui="no-top"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div>
    <p class="hint" id="gstarthint"></p>

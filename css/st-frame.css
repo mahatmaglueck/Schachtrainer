@@ -379,6 +379,9 @@ body.zen-on{overflow:hidden}
 .ztext .zbt{margin-top:calc(var(--sp-1) * 2.5);font-size:var(--fs-m);display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap}.zl{font-size:var(--fs-xs);font-weight:var(--fw-x);text-transform:uppercase;letter-spacing:.06em;color:var(--art-white);background:var(--art-success);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.5) calc(var(--sp-1) * 1.75)}
 .zwhy{margin-top:calc(var(--sp-1) * 2.5);border:0;background:none;padding:0;color:var(--acc);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
 .ztext .zw{margin-top:calc(var(--sp-1) * 1.5);font-size:var(--fs-m);line-height:1.5;color:var(--ink);opacity:.85}
+#gplayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow-wrap:anywhere}
+#gplayers:not(:empty){margin-bottom:var(--sp-2)}
+#gplayers strong{color:var(--acc)}
 .zhead{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);flex-wrap:wrap}
 .zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
 .znum{color:var(--mute);font-variant-numeric:tabular-nums}.zhead b{font-size:var(--fs-l)}.zev{color:var(--mute);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
@@ -1035,6 +1038,10 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .tvSkillList .btn,.tvChain .btn{margin-top:var(--sp-2)}
 .tvChain p{margin:var(--sp-2) 0 0}
 .tvChainSteps{margin:var(--sp-3) 0 0;padding-inline-start:var(--sp-5);display:grid;gap:var(--sp-2)}
+@media(max-width:600px){
+ .tvChainSteps{padding-inline-start:0;list-style-position:inside;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+ .tvChainSteps li{font-size:var(--fs-s)}
+}
 .tvChainSteps li[aria-current=step]>span{color:var(--acc);font-weight:var(--fw-b)}
 .tvNeedClear,.tvWeekH,#tvDevelopment .tvPartNote{margin:var(--sp-2) 0 0}
 #tvDevelopment .tvPartNote{font-size:var(--fs-s);color:var(--mute)}

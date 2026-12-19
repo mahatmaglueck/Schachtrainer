@@ -78,7 +78,7 @@ const FAVS=new Set((()=>{try{return JSON.parse(ls.get('ot-favs','[]'))}catch(e){
 function botChar(b){const p=b.profile||{},fw=(p.fav_w||[]).map(x=>x[0]),fb=(p.fav_b||[]).map(x=>x[0]);
  return{id:'b'+b.id,bot:b.id,e:'👤',n:b.name,elo:p.elo||0,status:b.status,progress:b.progress,msg:b.msg,site:b.site,
   d:p.desc||'',sub:p.elo?`${b.site=='lichess'?'Lichess':'Chess.com'}${p.speed?' '+p.speed:''} · ${p.games} Partien (${p.span||''})`:'',
-  fav:[...fw.slice(0,2),...fb.slice(0,2)],ow:[],ob:[]}}
+  fav:[...fw.slice(0,2).map(x=>T('pick.white')+' · '+x),...fb.slice(0,2).map(x=>T('pick.black')+' · '+x)],ow:[],ob:[]}}
 const allOpp=()=>[...SP.bots.map(botChar).map(mergeChar),...customChars().map(mergeChar),...CHARS.map(mergeChar)];
 const chosen=()=>!!SP.c&&allOpp().some(c=>c.id==SP.c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id));
 const curChar=()=>allOpp().find(c=>c.id==SP.c&&(!c.bot||c.status=='ready')&&!hjLocked(c.id))||mergeChar(CHARS.find(c=>!hjLocked(c.id))||CHARS[0]);

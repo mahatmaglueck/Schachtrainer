@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.82.3 – 2026-12-20
+- Die Analyse zeigt Weiß und Schwarz sowie mögliche Rückschläge. In der Vorbereitung steht die Farbe beim Namen. Fridolin prüft gegnerische Antworten nach Fehlzügen.
+- Nach erneutem Üben mit Hilfe oder Selbstkorrektur folgt eine spätere Wiederholung. Trainer geben bei wiederholten Fehlern einen persönlichen Denkanstoß. Im Profil stehen die vier Schritte mobil in zwei Spalten. Das Tagebuch erinnert an die letzte in mehreren Partien bestätigte Anwendung.
+
 ## 1.82.2 – 2026-12-20
 - Bei neuen Partieanalysen zählt eine gerettete Figur nur dann als Erfolg, wenn der Gegner nicht sofort mattsetzen kann. Unsichere und fehlende Zugbewertungen bleiben aus der Lernbilanz heraus.
 

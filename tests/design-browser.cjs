@@ -456,6 +456,8 @@ async function capture(browser,width,height,theme){
    if(tab==='profleer'){const r=await page.evaluate(()=>{const n=document.querySelectorAll('#tvDevelopment .btn').length;const r=n!==1?'mehrere Aufforderungen: '+n:''
      const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
+     const steps=c.querySelectorAll('.tvChainSteps li')
+     if(innerWidth<=600&&(steps[0].offsetTop!==steps[1].offsetTop||steps[2].offsetTop<=steps[0].offsetTop))return'Fortschritt braucht zwei Spalten'
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
    if(tab==='kapitel'&&width<600){
     const proof=page.locator('#hjJournal [data-hjch=bruecke] .jrSkills')

@@ -958,6 +958,8 @@ async function checkChain170(w){
  assert.equal(q('#otext').textContent.trim().startsWith(run("T('open.bad.mine')")),true)
  assert.equal(run('STUDY.done'),false)
  run("openAnswer('a2a3')")
+ run("openAnswer('h2h3')")
+ assert.ok(q('#otext').textContent.includes(run('mentorCue(studyCoach().id)')))
  run("openAnswer('d1d4')")
  assert.equal(run('STUDY.done'),true)
  assert.ok(q('#otext').textContent.includes(run("T('open.good.best',{m:'d1 → d4'})")))
@@ -1038,6 +1040,11 @@ async function checkChain170(w){
  // Keine Hilfe aus Altdaten ableiten. Bei echter Hilfe hat sie Vorrang.
  assert.equal(run("chainOutcome({first:'bad',solo:false})"),run("T('proof.assisted')"))
  assert.equal(run("chainOutcome({corrected:true,help:true})"),run("T('chain.help')"))
+ const pending={orig:{},cmp:{},rep:{solo:true,t:1000},again:{help:true,t:1500,due:'2026-01-03'},apps:[{game:2,at:2,n:2,ok:2},{game:3,at:3,n:1,ok:1}]}
+ assert.equal(run(`chainNext(${JSON.stringify(pending)},'2026-01-02')`),'wait')
+ assert.equal(run(`chainNext(${JSON.stringify(pending)},'2026-01-03')`),'again')
+ assert.equal(run(`chainEvidence(${JSON.stringify(pending)}).done`),false)
+ assert.ok(run('hjGameMemory()').includes(run('chainTopic(chainCur())')))
  const evidence=apps=>run(`chainNext({orig:{},cmp:{},rep:{solo:true,t:1000},apps:${JSON.stringify(apps)}})`)
  const game=(game,n,ok,at=game)=>({game,n,ok,at})
  assert.equal(evidence([game(2,5,1)]),'again')
@@ -2584,11 +2591,17 @@ async function checkReview(w){
    GV.fens=[g.fen()];GV.uci=['d2f3'];GV.san=[mvUci(g,GV.uci[0]).san];GV.fens.push(g.fen())
    GV.an=['c4d5','d5c4'].map(best=>({best,pv:[best]}));GV.cls=[{k:'mist'}]
    window.__capture=reviewLesson(0)
+   const pos=GV.fens
+   GV.fens=pos.map(f=>f.replace('2B5/8/','2B5/1P6/').replace('2B5/5N2/','2B5/1P3N2/'))
+   window.__back=reviewLesson(0)
+   GV.fens=pos
    GV.an[1].best='a3a2';window.__illegal=reviewLesson(0)
    GV.cls[0].unsure=true;window.__uncertain=reviewLesson(0)
   }finally{Object.assign(GV,old)}
  })()`)
  assert.match(w.__capture.warum,/c4.*d2.*Deckung.*schlagen/)
+ assert.doesNotMatch(w.__capture.warum,/zurückschlagen/)
+ assert.match(w.__back.warum,/zurückschlagen/)
  assert.equal(w.__capture.marks.d5,'hint')
  assert.equal(w.__illegal.marks,undefined)
  assert.equal(w.__uncertain.besser,'')
@@ -2662,6 +2675,24 @@ async function checkReview(w){
  // Die lokale Trainerstunde kennt nur die Brettstellung. Vor dem Aufdecken keine Hilfe buchen.
  const ids=['erna','gustav','theo','fridolin','irina']
  const board=run('GV.fens[3]')
+ assert.equal(run("botChar({id:42,site:'chesscom',profile:{fav_w:[['A',40]],fav_b:[['B',80]]}}).fav.join('|')"),'Weiß · A|Schwarz · B')
+ assert.equal(run("botChar({id:43,profile:{fav_b:[['B',80]]}}).fav.join('|')"),'Schwarz · B')
+ const wrong=run("mentorRetry('6k1/8/8/8/1b6/8/1P6/6K1 b - - 0 1','b4c3','fridolin')")
+ assert.match(wrong,/b2.*c3/)
+ assert.doesNotMatch(wrong,/derselben Figur/)
+ assert.doesNotMatch(run("mentorRetry(START_FEN,'e2e4','fridolin')"),/derselben Figur/)
+ assert.ok(q('#gplayers').textContent.includes('Weiß · '+run('GV.headers.White')))
+ assert.ok(q('#gplayers').textContent.includes('Schwarz · '+run('GV.headers.Black')))
+ assert.ok(q('#gplayers').closest('.zcard'))
+ assert.equal(run(`(()=>{
+  const saved={...PR}
+  try{
+   Object.assign(PR,{c:{n:'Vera',ow:['A'],ob:['B']},data:null,drill:null,mode:'quiz',q:{col:'b'}})
+   const black=prepSide(),summary=prepSummary()
+   PR.mode='rep';PR.q={his:'w'}
+   return [black,prepSide(),summary].join('|')
+  }finally{Object.assign(PR,saved)}
+ })()`),'Schwarz · Vera|Weiß · Vera|Weiß · Vera – A. Schwarz · Vera – B.')
  const retry=ids.map(id=>run(`mentorRetry(GV.fens[3],'b8c6','${id}')`))
  assert.equal(new Set(retry).size,5)
  for(const prompt of retry){
