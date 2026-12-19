@@ -18,8 +18,7 @@ function mtSharing(d,k,label){
  <div>${b('position',trRaw('PGN kopieren'))}${b('fen','FEN')}${b('snapshot',T('mt.copy'))}${tchOn()?b('talk',T('mx.chat')):''}</div></details>
  <details name="mtShare"><summary>${esc(trRaw('Partie'))} · PGN</summary>
  <label class="mtCheck"><input type="checkbox" id="mxNotes"${MTool.notes?'':' disabled'}>${esc(T('mx.include'))}</label>
- <div>${b('pgn',trRaw('PGN kopieren'))}${b('download',T('mx.download'))}${b('archive',T('mx.file'))}${tchOn()?b('sendPGN',T('mx.chat')):''}</div></details>
- ${b('playerLink',T('mx.playerLink'))}`
+ <div>${b('pgn',trRaw('PGN kopieren'))}${b('download',T('mx.download'))}${b('playerLink',T('mx.playerLink'))}${b('archive',T('mx.file'))}${tchOn()?b('sendPGN',T('mx.chat')):''}</div></details>`
 }
 async function mtExport(cmd,d,k,s,report){
  const fen=mtReplay().positions[k],comment=$('mxComment').value.trim()

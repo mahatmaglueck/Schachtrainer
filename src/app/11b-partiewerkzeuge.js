@@ -109,7 +109,7 @@ function mtContent(){
   html=`<label for="mtNote">${esc(T('rn.note',{m:label}))} · ${esc(T('rn.private'))}</label>
    <textarea id="mtNote" maxlength="2000" rows="3" placeholder="${esc(T('rn.prompt'))}">${esc(text)}</textarea>
    <div>${button('save',T('tour.save'))}${s.notes[k]?button('delete',T('rn.delete')):''}</div>
-   <details><summary>${esc(T('rn.moves'))} · PGN</summary><div class="mxMoves">${mtReplay().labels.map((l,i)=>`<button type="button" class="btn" data-jump="${i}" aria-pressed="${i===k}">${esc(l)}${s.notes[i]?icon('edit'):''}${TCH.msgs.some(m=>m.text.startsWith('[♟ '+d.id+'/'+i+' · '))?icon('message'):''}</button>`).join('')}</div></details>
+   <details><summary>${esc(T('rn.moves'))} · PGN</summary><div class="mxMoves">${mtReplay().labels.map((l,i)=>`<button type="button" class="btn" data-jump="${i}" aria-pressed="${i===k}">${esc(l)}${s.notes[i]?icon('edit'):''}${TCH.msgs.some(m=>m.text.startsWith('[♟ '+d.id+'/'+i+' · '))?icon('message'):''}</button>`).join('')}</div><pre>${esc(mtPGN(d,s.notes))}</pre></details>
    ${Object.keys(s.notes).map(i=>`<button class="mxEntry" type="button" data-jump="${+i}"><b>${esc(mtReplay().labels[i])}</b> ${esc(s.notes[i])}</button>`).join('')}
    ${button('file',T('mx.file'))}`
  }else if(s.panel==='share'){

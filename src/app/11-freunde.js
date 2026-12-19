@@ -17,6 +17,9 @@ function mtRender(){const el=$('so-friends');if(!el)return;const L=(MT.list||[])
   `<button class="btn pri" id="mtgo"${MT.pick?'':' disabled'}>${esc(MT.pick?T('mt.start',{n:MT.pick.name}):T('mt.startx'))}</button></div>`;
  h+=L.length?`<div class="charlist">`+L.map(d=>`<button class="chr${d.status=='active'&&d.myTurn?' turn':''}${d.id==MT.id&&mode=='match'?' on':''}" data-m="${d.id}"><span class="ce">${d.my=='w'?'♔':'♚'}</span><span><b>${esc(d.oppName||T('mt.open.short'))}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move',{n:Math.floor(d.uci.length/2)+1}))}</span></span></button>`).join('')+`</div>`:`<p class="hint">${esc(T('mt.none'))}</p>`;
  h+=`<p class="mthint">${esc(T('mt.fair'))}</p>`;
+ if(mode==='match'&&mtHasBar()&&L.length){
+  h=`<details id="mtOthers"${open||$('mtOthers')?.open?' open':''}><summary>${esc(trRaw('Deine Partien'))} · ${L.length}</summary>${h}</details>`
+ }
  el.innerHTML=h;
  if($('mtplus'))$('mtplus').onclick=()=>{MT.newOpen=true;mtRender();$('mtq').focus()};
  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mtOpen(+b.dataset.m);window.scrollTo({top:0,behavior:'smooth'})});

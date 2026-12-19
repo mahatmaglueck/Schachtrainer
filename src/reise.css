@@ -589,7 +589,8 @@ body:has(.mtBar) #otext:empty,.mtClosed,#mtTools [hidden]{display:none}
 .mtBar .mtDot::after{content:'';width:8px;height:8px}
 .mtBar svg{width:20px;height:20px}
 #mtTools{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);overflow-wrap:anywhere}
-#mtTools summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
+#mtTools pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+#mtOthers summary,#mtTools summary,.mtCheck,.mtchath{min-height:44px;padding:var(--sp-2);cursor:pointer}
 #mtTools details+details{border-top:1px solid var(--line)}
 #mtTools div,.mtCheck{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 #mtTools :is(.btn,select,input[type=text],textarea),.mxEntry,#mtCurrent,.mtchatb .pvlink{min-height:44px;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}

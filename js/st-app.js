@@ -1686,6 +1686,9 @@ function mtRender(){const el=$('so-friends');if(!el)return;const L=(MT.list||[])
   `<button class="btn pri" id="mtgo"${MT.pick?'':' disabled'}>${esc(MT.pick?T('mt.start',{n:MT.pick.name}):T('mt.startx'))}</button></div>`;
  h+=L.length?`<div class="charlist">`+L.map(d=>`<button class="chr${d.status=='active'&&d.myTurn?' turn':''}${d.id==MT.id&&mode=='match'?' on':''}" data-m="${d.id}"><span class="ce">${d.my=='w'?'♔':'♚'}</span><span><b>${esc(d.oppName||T('mt.open.short'))}</b><span class="mts">${esc(mtStatus(d))} · ${esc(T('mt.card.move',{n:Math.floor(d.uci.length/2)+1}))}</span></span></button>`).join('')+`</div>`:`<p class="hint">${esc(T('mt.none'))}</p>`;
  h+=`<p class="mthint">${esc(T('mt.fair'))}</p>`;
+ if(mode==='match'&&mtHasBar()&&L.length){
+  h=`<details id="mtOthers"${open||$('mtOthers')?.open?' open':''}><summary>${esc(trRaw('Deine Partien'))} · ${L.length}</summary>${h}</details>`
+ }
  el.innerHTML=h;
  if($('mtplus'))$('mtplus').onclick=()=>{MT.newOpen=true;mtRender();$('mtq').focus()};
  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mtOpen(+b.dataset.m);window.scrollTo({top:0,behavior:'smooth'})});
@@ -1861,7 +1864,7 @@ function mtContent(){
   html=`<label for="mtNote">${esc(T('rn.note',{m:label}))} · ${esc(T('rn.private'))}</label>
    <textarea id="mtNote" maxlength="2000" rows="3" placeholder="${esc(T('rn.prompt'))}">${esc(text)}</textarea>
    <div>${button('save',T('tour.save'))}${s.notes[k]?button('delete',T('rn.delete')):''}</div>
-   <details><summary>${esc(T('rn.moves'))} · PGN</summary><div class="mxMoves">${mtReplay().labels.map((l,i)=>`<button type="button" class="btn" data-jump="${i}" aria-pressed="${i===k}">${esc(l)}${s.notes[i]?icon('edit'):''}${TCH.msgs.some(m=>m.text.startsWith('[♟ '+d.id+'/'+i+' · '))?icon('message'):''}</button>`).join('')}</div></details>
+   <details><summary>${esc(T('rn.moves'))} · PGN</summary><div class="mxMoves">${mtReplay().labels.map((l,i)=>`<button type="button" class="btn" data-jump="${i}" aria-pressed="${i===k}">${esc(l)}${s.notes[i]?icon('edit'):''}${TCH.msgs.some(m=>m.text.startsWith('[♟ '+d.id+'/'+i+' · '))?icon('message'):''}</button>`).join('')}</div><pre>${esc(mtPGN(d,s.notes))}</pre></details>
    ${Object.keys(s.notes).map(i=>`<button class="mxEntry" type="button" data-jump="${+i}"><b>${esc(mtReplay().labels[i])}</b> ${esc(s.notes[i])}</button>`).join('')}
    ${button('file',T('mx.file'))}`
  }else if(s.panel==='share'){
@@ -1969,8 +1972,7 @@ function mtSharing(d,k,label){
  <div>${b('position',trRaw('PGN kopieren'))}${b('fen','FEN')}${b('snapshot',T('mt.copy'))}${tchOn()?b('talk',T('mx.chat')):''}</div></details>
  <details name="mtShare"><summary>${esc(trRaw('Partie'))} · PGN</summary>
  <label class="mtCheck"><input type="checkbox" id="mxNotes"${MTool.notes?'':' disabled'}>${esc(T('mx.include'))}</label>
- <div>${b('pgn',trRaw('PGN kopieren'))}${b('download',T('mx.download'))}${b('archive',T('mx.file'))}${tchOn()?b('sendPGN',T('mx.chat')):''}</div></details>
- ${b('playerLink',T('mx.playerLink'))}`
+ <div>${b('pgn',trRaw('PGN kopieren'))}${b('download',T('mx.download'))}${b('playerLink',T('mx.playerLink'))}${b('archive',T('mx.file'))}${tchOn()?b('sendPGN',T('mx.chat')):''}</div></details>`
 }
 async function mtExport(cmd,d,k,s,report){
  const fen=mtReplay().positions[k],comment=$('mxComment').value.trim()

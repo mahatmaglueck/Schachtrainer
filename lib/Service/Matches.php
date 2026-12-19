@@ -106,7 +106,9 @@ class Matches {
 		$out = [];
 		$res = $qb->executeQuery();
 		while ($r = $res->fetch()) {
-			$out[] = $this->view($r, $uid);
+			if ($this->isPlayer($r, $uid)) {
+				$out[] = $this->view($r, $uid);
+			}
 		}
 		return $out;
 	}
