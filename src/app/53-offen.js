@@ -195,7 +195,7 @@ function openHelp(){
 function openCard(s){
  const ot=$('otext'),last=s.i+1===s.ids.length,solo=!s.help&&!s.wrong
  $('otitle').textContent=T('open.title')
- $('olabel').textContent=s.done?(solo?T('learn.clean'):trRaw('Gelöst – mit Hilfe.')):T('open.ask')
+ $('olabel').textContent=s.done?(solo?T('learn.clean'):s.help?trRaw('Gelöst – mit Hilfe.'):T('proof.corrected')):T('open.ask')
  const btn=(t,f)=>{const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=t;b.onclick=f;const p=document.createElement('p');p.append(b);ot.append(p)}
  if(s.follow)return studyPreview(s)
  if(s.done){

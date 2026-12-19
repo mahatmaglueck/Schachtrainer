@@ -110,7 +110,7 @@ function tvDevelopment(){
  const next=chain||(obs.plan==='link'?`<button type="button" class="btn" id="profPlan">${esc(T('train.preview'))} · ${esc(tvTheme(obs.r.theme))}</button>`:'')||(skill?`<button type="button" class="btn" id="profPractice">${esc(T('path.next'))} · ${esc(T('skill.'+skill))}</button>`:'')||`<p class="tvPartNote">${esc(T(obs.state==='loading'?'prof.next.load':'prof.next.none'))}</p>`
  const old=HCH.map(c=>hjChapterSkills(c,true)).filter(Boolean)
  const transfers=Object.values(HJ.s.chain?.items||{}).filter(x=>x.transfer).sort((a,b)=>b.transfer.t-a.transfer.t).slice(0,3)
- const milestones=transfers.map(x=>`<p class="tvPartNote"><b>${esc(T('chain.title.'+x.t))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`).join('')+tvMilestones(log)+(old.length?`<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`:'')
+ const milestones=chainHistory()+transfers.map(x=>`<p class="tvPartNote"><b>${esc(chainTopic(x))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`).join('')+tvMilestones(log)+(old.length?`<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`:'')
  const progress=milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
  const begin=`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p><button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button>`
  const panels={
@@ -158,7 +158,7 @@ function tvDevelopment(){
  }
  block.querySelectorAll('[data-series]').forEach(btn=>btn.onclick=()=>showSeries(btn.dataset.series))
  showSeries(selected)
- const action=$('chainGo')||$('profBegin')||$('devPlan')||$('profPractice')
+ const action=$('chainGo')||$('chainOther')||$('profBegin')||$('devPlan')||$('profPractice')
  action?.classList.add('pri')
  {const b=$('profPractice');if(b)b.onclick=()=>{
   const item=bellPracticeItem(skill)
@@ -166,7 +166,11 @@ function tvDevelopment(){
  }}
  {const b=$('profBegin');if(b)b.onclick=()=>studyStart(studySet())}
  {const b=$('chainGo');if(b)b.onclick=()=>chainRun(b.dataset.step)}
- if(TV.data&&CHAIN.data!==TV.data){CHAIN.data=TV.data;chainSync().then(ch=>{if(ch&&view==='coach')tvDevelopment()}).catch(stErr)}
+ {const b=$('chainOther');if(b)b.onclick=b.dataset.target==='tab.play'?()=>goTab('spielen'):tdGoPlan}
+ if(TV.data&&!CHAIN.busy&&(CHAIN.data!==TV.data||CHAIN.day!==hjToday())){
+  CHAIN.data=TV.data;CHAIN.day=hjToday()
+  chainSync().then(ch=>{if(view==='coach'&&(ch||CHAIN.data!==TV.data))tvDevelopment()}).catch(stErr)
+ }
  const replay=$('studyGameReplay')
  if(replay)replay.onclick=()=>studyStart('game',HJ.s.study.game)
  for(const b of block.querySelectorAll('#devPlan,#profPlan'))b.onclick=tdGoPlan
