@@ -462,6 +462,9 @@ body.spielv #stat{display:none}
 .openingMore>summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-2);font-weight:var(--fw-m)}
 .openingMore ol{margin:0;padding-inline-start:var(--sp-5)}
 .openingMore li[aria-current]{font-weight:var(--fw-b);text-decoration:underline}
+.openingMore.thinkRoutine{margin:0;font-size:inherit}
+.thinkRoutine>summary{padding-block:var(--sp-1)}
+.thinkRoutine .thinkQ{display:inline}
 .thinkQ{display:block;margin:0 0 var(--sp-2);font-weight:var(--fw-m);color:var(--ink)}.thinkStep{display:block;margin:calc(var(--sp-1) * -1) 0 var(--sp-2);font-size:var(--fs-xs);color:var(--mute)}.ztext .studyFollow{margin-top:var(--sp-2)}
 .notex summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center;font-weight:var(--fw-b)}.notex p{margin:var(--sp-2) 0 0}.trRole{display:block;color:var(--mute);font-size:var(--fs-s)}
 .sphead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-3)}.sphead .btn{min-height:var(--tap)}
@@ -12630,7 +12633,7 @@ function thinkHTML(g,mentor){
  const brief=state.positions.length>=3&&state.recent?.length===3&&state.recent.every(Boolean)
  const question=brief?T('think.step'+n):thinkText(g,mentor)
  const steps=[1,2,3,4,5].map(i=>`<li${i===n?' aria-current="step"':''}>${esc(T('think.step'+i))}</li>`).join('')
- return`<span class="thinkQ" data-step="${n}">${esc(question)}</span><details class="openingMore"><summary>${esc(T('path.routine'))}</summary><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small><ol>${steps}</ol></details>`
+ return`<details class="openingMore thinkRoutine"><summary title="${esc(T('path.routine'))}"><span class="thinkQ" data-step="${n}">${esc(question)}</span></summary><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small><ol>${steps}</ol></details>`
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-think]');if(!b)return;e.preventDefault();thinkOn();draw()})
 // Übersehene Wirkung eines Zugs, nur mit legalen Antworten aus der Bibliothek.

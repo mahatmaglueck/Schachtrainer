@@ -91,7 +91,7 @@ function thinkHTML(g,mentor){
  const brief=state.positions.length>=3&&state.recent?.length===3&&state.recent.every(Boolean)
  const question=brief?T('think.step'+n):thinkText(g,mentor)
  const steps=[1,2,3,4,5].map(i=>`<li${i===n?' aria-current="step"':''}>${esc(T('think.step'+i))}</li>`).join('')
- return`<span class="thinkQ" data-step="${n}">${esc(question)}</span><details class="openingMore"><summary>${esc(T('path.routine'))}</summary><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small><ol>${steps}</ol></details>`
+ return`<details class="openingMore thinkRoutine"><summary title="${esc(T('path.routine'))}"><span class="thinkQ" data-step="${n}">${esc(question)}</span></summary><small class="thinkStep" title="${esc(T('think.step'+n))}">${esc(T('think.of',{n}))}</small><ol>${steps}</ol></details>`
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-think]');if(!b)return;e.preventDefault();thinkOn();draw()})
 // Übersehene Wirkung eines Zugs, nur mit legalen Antworten aus der Bibliothek.
