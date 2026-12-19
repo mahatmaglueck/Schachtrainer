@@ -187,6 +187,10 @@ async function capture(browser,width,height,theme){
     await page.locator('#spsetup [data-sp=go]').click()
    }
    else if(tab!=='heute')await page.locator('#sw [data-v="'+tab+'"]').click()
+   if(tab==='beobachtung'){
+    await page.locator('.tvChoices [data-panel="need"]').click()
+    if(await page.locator('.tvLearning [data-part=next]').isVisible())throw Error('Aufgabe verdeckt den Übungsbedarf')
+   }
    if(tab==='entwicklung'){
     const history=page.locator('#tvHistory')
     if(await history.evaluate(el=>el.open))throw Error('Verlauf ist vor der Auswahl offen')
@@ -441,7 +445,7 @@ async function capture(browser,width,height,theme){
    if(tab==='profleer'){const r=await page.evaluate(()=>{const n=document.querySelectorAll('#tvDevelopment .btn').length;const r=n!==1?'mehrere Aufforderungen: '+n:''
      const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
-     const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
+     const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
    if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('[data-hjch=bruecke]');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
      if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt';if(document.querySelectorAll('.nbList').length!==1)return'Nebenabenteuer doppelt'
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
