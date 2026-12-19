@@ -29,6 +29,7 @@ class Matches {
 		private NotificationManager $notes,
 		private IURLGenerator $urls,
 		private IReferenceManager $refs,
+		private PgnSync $pgnSync,
 	) {
 	}
 
@@ -138,6 +139,7 @@ class Matches {
 		])->executeStatement();
 		$id = $qb->getLastInsertId();
 		if (!$open) {
+			$this->pgnSync->gameMatch($id);
 			$this->notify($id, $opp, 'challenge', $uid);
 		}
 		return $this->view($this->get($id), $uid);
@@ -164,6 +166,7 @@ class Matches {
 		if ($qb->executeStatement() !== 1) {
 			throw new \DomainException('Die Herausforderung ist schon vergeben.');
 		}
+		$this->pgnSync->gameMatch((int)$m['id']);
 		$this->invalidate((int)$m['id']);
 		$this->notify((int)$m['id'], (string)$m['created_by'], 'joined', $uid);
 		return $this->view($this->get((int)$m['id']), $uid);
@@ -267,10 +270,10 @@ class Matches {
 		if ($qb->executeStatement() !== 1) {
 			throw new \DomainException('Die Partie hat sich geändert – bitte neu laden.');
 		}
-		try {
-			$this->refs->invalidateCache('schachtrainer-match-' . $id);
-		} catch (\Throwable $e) {
+		if (isset($set['uci']) || isset($set['result'])) {
+			$this->pgnSync->gameMatch($id);
 		}
+		$this->invalidate($id);
 	}
 
 	private function notify(int $id, string $to, string $subject, string $from): void {

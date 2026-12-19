@@ -53,6 +53,73 @@ final class PgnPosition {
 		return true;
 	}
 
+	/** Hauptvariante der Fernpartie aus den gespeicherten Koordinatenzügen. */
+	public static function notation(string $uci, bool $mate = false): string {
+		$uci = trim($uci);
+		if ($uci === '') return '';
+		if (strlen($uci) > 32768) throw new \DomainException('Partie zu lang');
+		$moves = explode(' ', $uci);
+		$b = self::read('*')['board'];
+		$out = [];
+		$ep = -1;
+		foreach ($moves as $i => $move) {
+			if (!preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?$/D', $move)) throw new \DomainException('UCI');
+			$from = self::square($move);
+			$dest = substr($move, 2, 2);
+			$to = self::square($dest);
+			$white = $i % 2 === 0;
+			$p = $b[$from] ?? '';
+			$type = strtoupper($p);
+			if (!$p || ctype_upper($p) !== $white || (isset($b[$to]) && ctype_upper($b[$to]) === $white)) {
+				throw new \DomainException('Zugfolge');
+			}
+			if ($white) $out[] = (intdiv($i, 2) + 1) . '.';
+			$capture = isset($b[$to]) || ($type === 'P' && $to === $ep);
+			$promotion = strtoupper($move[4] ?? '');
+			if (($promotion !== '') !== ($type === 'P' && intdiv($to, 8) === ($white ? 7 : 0))) {
+				throw new \DomainException('Umwandlung');
+			}
+			if ($type === 'K' && $from === ($white ? 4 : 60) && abs($to - $from) === 2) {
+				$short = $to > $from;
+				$rook = $from + ($short ? 3 : -4);
+				if (($b[$rook] ?? '') !== ($white ? 'R' : 'r') || !self::reaches($b, $rook, $from, false)) {
+					throw new \DomainException('Rochade');
+				}
+				$b[intdiv($from + $to, 2)] = $b[$rook];
+				unset($b[$rook]);
+				$san = $short ? 'O-O' : 'O-O-O';
+			} else {
+				if (!self::reaches($b, $from, $to, $capture)) throw new \DomainException('Zug');
+				$san = $type;
+				if ($type === 'P') {
+					$san = $capture ? $move[0] : '';
+					if ($to === $ep) unset($b[$to + ($white ? -8 : 8)]);
+				} else {
+					$ambiguous = $sameFile = $sameRank = false;
+					foreach ($b as $sq => $other) {
+						if ($sq === $from || $other !== $p || !self::reaches($b, $sq, $to, $capture)) continue;
+						$test = $b;
+						unset($test[$sq]);
+						$test[$to] = $p;
+						if (!self::safe($test, $white)) continue;
+						$ambiguous = true;
+						$sameFile = $sameFile || $sq % 8 === $from % 8;
+						$sameRank = $sameRank || intdiv($sq, 8) === intdiv($from, 8);
+					}
+					if ($ambiguous) $san .= !$sameFile ? $move[0] : (!$sameRank ? $move[1] : substr($move, 0, 2));
+				}
+				$san .= ($capture ? 'x' : '') . $dest . ($promotion ? '=' . $promotion : '');
+			}
+			unset($b[$from]);
+			$b[$to] = $promotion ? ($white ? $promotion : strtolower($promotion)) : $p;
+			$ep = $type === 'P' && abs($to - $from) === 16 ? intdiv($from + $to, 2) : -1;
+			if (!self::safe($b, $white)) throw new \DomainException('König im Schach');
+			if (!self::safe($b, !$white)) $san .= $mate && $i === count($moves) - 1 ? '#' : '+';
+			$out[] = $san;
+		}
+		return implode(' ', $out);
+	}
+
 	public static function read(string $pgn): ?array {
 		if (strlen($pgn) > 2097152) return null;
 		$clean = preg_replace('/\{[^}]*\}|;[^\n\r]*/',' ', $pgn);

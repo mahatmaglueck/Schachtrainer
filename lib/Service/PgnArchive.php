@@ -53,7 +53,56 @@ final class PgnArchive {
 		}
 	}
 
-	/** In kleinen Schritten nach dem Import und beim nächsten App-Aufruf nachholen. */
+	public function saveGame(array $row, array &$folders): void {
+		$path = self::path($row);
+		$uid = $row['user_id'];
+		$dir = $folders[$uid][dirname($path)] ??= $this->folder($uid, dirname($path));
+		$name = basename($path);
+		if (!$dir->nodeExists($name)) {
+			$dir->newFile($name, $row['pgn']);
+		}
+	}
+
+	public static function header(array $m, string $white, string $black): string {
+		$tags = ['Event'=>'Schachtrainer', 'Site'=>'Nextcloud', 'Date'=>gmdate('Y.m.d', (int)$m['created']),
+			'Round'=>'-', 'White'=>$white, 'Black'=>$black];
+		$header = '';
+		foreach ($tags as $tag => $value) {
+			$value = trim(str_replace(["\r","\n",'{','}'], ' ', $value));
+			$header .= '[' . $tag . ' "' . addcslashes($value, "\\\"") . "\"]\n";
+		}
+		return $header;
+	}
+
+	public function saveMatch(string $uid, array $m, string $header, string $moves): void {
+		$dir = $this->folder($uid, 'Partien/' . gmdate('Y/m', (int)$m['created']));
+		$name = 'Match-' . (int)$m['id'] . '.pgn';
+		$result = $m['status'] === 'done' ? $m['result'] : '*';
+		if (!in_array($result, ['*','1-0','0-1','1/2-1/2'], true)) return;
+		$body = $moves === '' ? '' : $moves . ' ';
+		$pgn = $header . '[Result "' . $result . "\"]\n\n" . $body . $result . "\n";
+		if (!$dir->nodeExists($name)) {
+			$dir->newFile($name, $pgn);
+			return;
+		}
+		$file = $dir->get($name);
+		if (!$file instanceof \OCP\Files\File || $file->getStorage()->getId() !== $dir->getStorage()->getId()) return;
+		$this->checkAccess($uid, $file);
+		// Nur eine bytegenaue, noch laufende Vorversion darf fortgeschrieben werden.
+		$prefix = $header . "[Result \"*\"]\n\n";
+		$etag = $file->getEtag();
+		if ($file->getSize() > strlen($pgn)) return;
+		$old = $file->getContent();
+		if ($old === $pgn || !str_starts_with($old, $prefix) || !str_ends_with($old, "*\n")) return;
+		$prior = substr($old, strlen($prefix), -2);
+		if ($prior !== '' && (!str_ends_with($prior, ' ') || !str_starts_with($body, $prior))) return;
+		$current = $dir->get($name);
+		if ($current->getId() === $file->getId() && $current->getEtag() === $etag) {
+			$current->putContent($pgn);
+		}
+	}
+
+	/** In kleinen Schritten per Cron nachholen. */
 	public function batch(string $uid): bool {
 		$key = 'pgn_cursor';
 		$after = (int)$this->config->getUserValue($uid, 'schachtrainer', $key, '0');
@@ -68,12 +117,7 @@ final class PgnArchive {
 		try {
 			foreach ($rows as $row) {
 				if ($row['user_id'] === $uid) {
-					$path = self::path($row);
-					$dir = $folders[dirname($path)] ??= $this->folder($uid, dirname($path));
-					$name = basename($path);
-					if (!$dir->nodeExists($name)) {
-						$dir->newFile($name, $row['pgn']);
-					}
+					$this->saveGame($row, $folders);
 				}
 				$last = (int)$row['id'];
 			}

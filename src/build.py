@@ -114,7 +114,7 @@ n = n.replace("new Worker('stockfish-19-lite-single.js')", "new Worker(window.__
 n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
-n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("archive.js") + "\n" + rd("nc_shim.js") + "</script>\n</body>", 1)
+n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
 assert n.count("__NONCE__") == 7 and "__NCCFG__" in n
 
 # Großes Hauptskript und Stile als eigene Dateien: Der Browser speichert sie zwischen (?v=Prüfsumme),

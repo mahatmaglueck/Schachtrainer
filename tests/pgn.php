@@ -24,3 +24,8 @@ verify(PgnArchive::path($row)==='Partien/2026/01/2026-01-01 Rene – Anna (42).p
 $row['source']='lichess';
 verify(str_starts_with(PgnArchive::path($row),'Importe/'));
 echo "PGN-Vorschau und Archivnamen OK\n";
+verify(PgnPosition::notation('e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 e1g1') === '1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. O-O');
+verify(PgnPosition::notation('e2e4 a7a6 e4e5 d7d5 e5d6') === '1. e4 a6 2. e5 d5 3. exd6');
+verify(PgnPosition::notation('f2f3 e7e5 g2g4 d8h4', true) === '1. f3 e5 2. g4 Qh4#');
+verify(PgnPosition::notation('d2d4 d7d5 g1f3 g8f6 b1d2') === '1. d4 d5 2. Nf3 Nf6 3. Nbd2');
+verify(PgnPosition::notation('a2a4 h7h5 a4a5 h5h4 a5a6 h4h3 a6b7 h3g2 b7a8q') === '1. a4 h5 2. a5 h4 3. a6 h3 4. axb7 hxg2 5. bxa8=Q');

@@ -45,6 +45,7 @@ class ApiController extends Controller {
 		private Analyser $analyser,
 		private TaskManager $tasks,
 		private LoggerInterface $logger,
+		private \OCA\Schachtrainer\Service\PgnSync $pgnSync,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$u = $session->getUser();
@@ -244,6 +245,9 @@ class ApiController extends Controller {
 		if ($st === 'bad') {
 			return $this->err(400, 'Das PGN enthält keine gültige Partie.');
 		}
+		if ($st === 'new') {
+			$this->pgnSync->games($this->uid, [$id]);
+		}
 		return new JSONResponse(['id' => $id, 'new' => $st === 'new']);
 	}
 
@@ -256,12 +260,17 @@ class ApiController extends Controller {
 		}
 		$recs = is_array($b['records'] ?? null) ? array_slice($b['records'], 0, 1000) : [];
 		$c = ['new' => 0, 'dup' => 0, 'upd' => 0, 'skipped' => (int)($b['skipped'] ?? 0)];
+		$ids = [];
 		$this->db->beginTransaction();
 		try {
 			foreach ($recs as $r) {
-				[, $st] = is_array($r) ? $this->storeRecord($r) : [null, 'bad'];
+				[$id, $st] = is_array($r) ? $this->storeRecord($r) : [null, 'bad'];
+				if ($st === 'new' && count($ids) < 12) {
+					$ids[] = $id;
+				}
 				if ($st === 'full') {
 					$this->db->commit();
+					$this->pgnSync->games($this->uid, $ids);
 					return new JSONResponse(['detail' => 'Speicher voll (' . self::MAX_GAMES . ' Partien).'] + $c, 409);
 				}
 				$c[$st === 'bad' ? 'skipped' : $st]++;
@@ -271,6 +280,7 @@ class ApiController extends Controller {
 			$this->db->rollBack();
 			throw $e;
 		}
+		$this->pgnSync->games($this->uid, $ids);
 		$imp = $b['import'] ?? null;
 		if (is_array($imp) && in_array($imp['source'] ?? '', ['lichess', 'chesscom'], true) && (int)($imp['last_ts'] ?? 0) > 0) {
 			$this->setPref('imp_' . $imp['source'], (string)(int)$imp['last_ts']);

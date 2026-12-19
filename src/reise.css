@@ -617,5 +617,3 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #botTools #botEndPanel .ic{width:20px;height:20px}
 #botTools #botStatus{display:block;margin-top:var(--sp-1)}
 #botTools #botStatus:empty{display:none}
-#pgnArchiveStatus{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);margin-block:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
-#pgnArchiveStatus .btn{min-height:44px}

@@ -182,7 +182,7 @@ function mtPGN(d,notes={},fen='',comment=''){
 async function mtFile(d,pgn){
  const nc=window.__NC,base=(nc.webroot||'')+'/remote.php/dav/files/'+encodeURIComponent(nc.uid)+'/Schachtrainer'
  const day=new Date((d.created||Date.now()/1000)*1000).toISOString().slice(0,7)
- const folder='/Partien/'+day.replace('-','/'),name='/Match-'+d.id+'.pgn'
+ const folder='/Partien/'+day.replace('-','/'),name='/Export-'+d.id+'.pgn'
  const headers={requesttoken:nc.rt,'X-Requested-With':'XMLHttpRequest'}
  let path=base
  for(const part of ['',...folder.slice(1).split('/')]){
@@ -190,7 +190,7 @@ async function mtFile(d,pgn){
   const r=await fetch(path,{method:'MKCOL',headers,credentials:'same-origin',redirect:'error'})
   if(![201,405].includes(r.status))throw Error('DAV')
  }
- const key='ot-match-pgn-etag-'+JSON.stringify([nc.uid,d.id]),etag=ls.get(key,'')
+ const key='ot-match-export-etag-'+JSON.stringify([nc.uid,d.id]),etag=ls.get(key,'')
  const r=await fetch(path+name,{method:'PUT',credentials:'same-origin',redirect:'error',headers:{...headers,'Content-Type':'application/x-chess-pgn;charset=utf-8',[etag?'If-Match':'If-None-Match']:etag||'*'},body:pgn})
  if(r.status===412)return T('mx.conflict')
  if(![201,204].includes(r.status))throw Error('DAV')

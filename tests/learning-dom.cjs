@@ -2116,7 +2116,7 @@ async function checkTalk177(w){
   const key=JSON.stringify(['tester',d.id])
   try{
    ls.set('ot-match-etag-'+key,'oldtxt')
-   ls.set('ot-match-pgn-etag-'+key,'')
+   ls.set('ot-match-export-etag-'+key,'')
    window.fetch=async(path,o)=>{
     if(o.method==='MKCOL')return {status:405}
     puts.push({path,headers:o.headers,body:o.body})
@@ -2126,9 +2126,9 @@ async function checkTalk177(w){
    await mtFile(d,pgn)
    const status=await mtFile(d,pgn)
    return {puts,conflict:status===T('mx.conflict')}
-  }finally{window.fetch=orig;ls.set('ot-match-etag-'+key,'');ls.set('ot-match-pgn-etag-'+key,'')}
+  }finally{window.fetch=orig;ls.set('ot-match-etag-'+key,'');ls.set('ot-match-export-etag-'+key,'')}
  })()`)
- assert.equal(dav.puts[0].path,'/nc/remote.php/dav/files/tester/Schachtrainer/Partien/2026/01/Match-75432.pgn')
+ assert.equal(dav.puts[0].path,'/nc/remote.php/dav/files/tester/Schachtrainer/Partien/2026/01/Export-75432.pgn')
  assert.equal(dav.puts[0].headers['If-None-Match'],'*')
  assert.equal(dav.puts[0].headers['Content-Type'],'application/x-chess-pgn;charset=utf-8')
  assert.ok(dav.puts[0].body.includes('1. e4 {privat}'))

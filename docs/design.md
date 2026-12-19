@@ -9,7 +9,7 @@ Unter 600 px zeigt das Profil Spielername, Elo, Taktikwertung und Trainingsserie
 ### Laufende Botpartien
 
 Unter dem Spielstatus steht dieselbe Werkzeugleiste wie bei Freundespartien. Ende, Tipp, Notizen und Teilen behalten ihre Plätze. Ende enthält Remis und die bestätigungspflichtige Aufgabe. Zurücknehmen ist nur ohne Uhr und mit Erlaubnis des Trainers erreichbar. Die Pfeile zum Nachspielen bleiben unabhängig davon verfügbar. Ein Tipp zur aktuellen Stellung ist beim Nachspielen deaktiviert.
-Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage in Nextcloud Dateien meldet Probleme getrennt vom Abruf der Spielkonten.
+Private Notizen gehören zum gewählten Halbzug. Beim Teilen ist ihre Aufnahme in die PGN ausdrücklich zu wählen. Die automatische Ablage erfolgt nach dem Speichern auf dem Server. Cron ergänzt ältere Partien auch ohne geöffneten Browser. Ablagefehler stehen im Nextcloud-Protokoll und ändern den Importstatus nicht. Automatische Fernpartien (Match-ID.pgn) enthalten keine privaten Notizen. Bewusste Exporte (Export-ID.pgn) bleiben getrennt.
 
 ### Freundespartien in Nextcloud
 

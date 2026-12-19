@@ -1,6 +1,6 @@
 /* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
- const base=api,archive=pgnArchiveClient(base);
+ const base=api;
  async function sha(s){
   try{const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,20)}
   catch(e){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
@@ -26,7 +26,6 @@
   for(let i=0;i<records.length||i==0;i+=100){
    const part=records.slice(i,i+100),last=i+100>=records.length;
    const j=await base('api/games/bulk',{method:'POST',body:JSON.stringify({records:part,skipped:i==0?out.skipped:0,import:last?imp:null})});
-   if(j.new)archive()
    out.new+=j.new;out.dup+=j.dup;out.upd+=j.upd||0;if(i==0)out.skipped=j.skipped;else out.skipped+=j.skipped;
    if(!records.length)break}
   return out}
@@ -102,7 +101,7 @@
   const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
   const saved=await base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})
-  archive();return saved}
+  return saved}
  /* Externe Partien holt ausschließlich der Browser – nur dann darf „Meine Partien“ automatisch abrufen */
  window.__NCIMP=true;
  api=async function(path,opt){
@@ -112,6 +111,5 @@
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
   const data=await base(path,opt)
-  if(/^api\/matches(\/|$)/.test(p)&&data&&(m==='POST'||(data.rev!=null&&data.rev!==MT.d?.rev)))archive(data.id||true)
   return data};
 })();
