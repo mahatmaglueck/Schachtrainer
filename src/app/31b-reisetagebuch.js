@@ -22,7 +22,7 @@ function hjOverview(el){
  }
  el.innerHTML=html
  /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
- if(tab!=='diary')nbList(el)
+ if(tab!=='diary'){epList(el);nbList(el)}
  if(tab==='map')JourneyAtlas.mount()
  el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
   const selected=b.dataset.journey

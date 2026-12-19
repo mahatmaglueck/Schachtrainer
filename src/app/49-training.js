@@ -158,7 +158,11 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- $('trainingBack').onclick=()=>goTab('train')
+ if(v==='taktik'&&epRun){
+  $('trainingBack').textContent=T('journey.special')
+  $('trainingBack').onclick=epBack
+  $('trainingLabel').textContent=epRun.t
+ }else $('trainingBack').onclick=()=>goTab('train')
 }
 function trainingResult(){
  if(!trainingCurrent)return
@@ -194,14 +198,7 @@ function bellPracticeItem(kind){
  return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
   s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
 }
-function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
- // Nur tatsächlich geöffnete Saisonkapitel, bereits geplante Aufgaben nicht doppelt zeigen.
- if(stgCur()>=2)for(const chapter of hjSideOpen()){
-  if(tasks.some(t=>t.nar===chapter.id))continue
-  extras.push({ic:'cal',t:HL(chapter,'t'),s:hjSideLbl(chapter),done:!hjSideActive(chapter),
-   go:()=>{HJ.open=chapter.id;HJ.diary=false;HJ.read=null;goTab('held')}})
- }
- // Wiederholungen stehen direkt unter dem Plan, nicht bei den Herausforderungen.
+function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
  const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</button></p>`
@@ -226,7 +223,6 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3>${groups}</section>
- ${extras.length?`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist">${tdRows(extras,tasks.length+repeats.length)}</ul></section>`:''}
  ${trainingHero()}`
  trainingCalendar(el)
  stgApply()
@@ -249,19 +245,8 @@ function trainingRender(el,{tasks,extras,co,first,mins,say,date,scene,av}){
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
- const entries=tasks.concat(repeats,extras)
+ const entries=tasks.concat(repeats)
  el.querySelectorAll('button.tdrow[data-i]').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
  const free=el.querySelector('#trainingFree')
  vgTraining(free.querySelector('[data-group="apply"]'))
- const challenges=()=>{let l=el.querySelector('.tdextras:not(.trRepeat) ul');if(!l){free.insertAdjacentHTML('afterend',`<section class="tdextras"><h3>${esc(T('train.challenges'))}</h3><ul class="tdlist"></ul></section>`);l=el.querySelector('.tdextras:not(.trRepeat) ul')}return l}
- if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
-  api('/api/daily').then(d=>{
-   if(!free.isConnected||view!=='training'||!d?.p)return
-   const list=challenges()
-   SO.daily=d
-   const daily={ic:'tac',t:stT(['Tagesrätsel','Daily puzzle']),s:d.p.rating?'≈ '+d.p.rating:'',done:!!d.me?.ok,go:d.me?soReview:soDaily}
-   list.insertAdjacentHTML('beforeend',tdRows([daily],entries.length))
-   list.lastElementChild.querySelector('button').onclick=()=>trainingLaunch(daily)
-  }).catch(stErr)
- }
 }

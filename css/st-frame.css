@@ -1881,7 +1881,13 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 
 /* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
 /* Nebenabenteuer: eine Liste, eine Kachelart (hjch.nb) unter Karte und Kapitel */
-.nbList{margin-top:var(--sp-5)}
+.nbList,#jrSpecial{margin-top:var(--sp-5)}
+#epHead,.epLead{display:flex;align-items:center;gap:var(--sp-2)}
+#epBook .ced-b>p{margin-block:var(--sp-3);line-height:1.55;overflow-wrap:anywhere}
+#epBook .epLead{color:var(--acc)}
+#epGo{width:100%}
+#jrSpecial .hjcht b .ic{color:var(--ok);vertical-align:middle}
+#jrSpecial button:focus-visible,#epHead:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 .nbList .gl-h{display:flex;align-items:center;gap:var(--sp-2)}
 .jrExtra .hjch.nb{align-items:flex-start;min-height:var(--tap);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
 .jrExtra .hjch.nb .hjcht{display:grid;gap:var(--sp-1);flex:1;line-height:1.35}

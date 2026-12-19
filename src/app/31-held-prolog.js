@@ -98,8 +98,9 @@ function hjProSpot(sc){
 function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
+ const special=el.querySelector('[data-special]:focus')?.dataset.special
  const focused=el.querySelector('[data-mg]:focus')?.dataset.mg
- const restore=()=>{if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
+ const restore=()=>{if(special)el.querySelector('[data-special="'+special+'"]')?.focus({preventScroll:true});if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
  if(HJ.mgIntro&&MG[HJ.mgIntro]){nbIntro(el,HJ.mgIntro);return}
  HJ.mgIntro=null
  if(HJ.open){
@@ -139,7 +140,10 @@ function hjRenderCh(el,c){
   if(winter&&!hjChDone(winter))h+=`<button class="btn hjnext" data-hjch="winter">${esc(HL(winter,'t'))}</button>`
  }
  el.innerHTML=h;hjImgs(el);hjBind(el);
- $('hjback').onclick=()=>{HJ.open=null;hjRender()};
+ $('hjback').onclick=()=>{
+  HJ.open=null;hjRender()
+  if(c.side&&!c.nar)$('jrSpecial')?.querySelector('[data-hjch="'+c.id+'"]')?.focus()
+ };
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));
  el.querySelectorAll('[data-hjagain]').forEach(b=>b.onclick=e=>{e.stopPropagation();hjDuel(hjStep(b.dataset.hjagain),false,true)});

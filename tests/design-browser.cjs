@@ -298,6 +298,7 @@ async function capture(browser,width,height,theme){
       if(!el||getComputedStyle(el)[prop]!==getComputedStyle(probe).color)problems.push([el?.className,prop,token])
      }
      if(journey.querySelector('#hjAtlas,#hjJournal')){
+      if(journey.querySelectorAll('#jrSpecial [data-special=episode]').length!==1||journey.querySelector('.nbList .nb-season'))problems.push('Sonderaufgaben falsch einsortiert')
       const lists=journey.querySelectorAll('.nbList'),tiles=journey.querySelectorAll('.nbList .hjch')
       if(lists.length!==1)problems.push('Nebenabenteuer fehlen oder sind doppelt')
       const minis=Array.from(journey.querySelectorAll('.nbList [data-mg]'),t=>t.dataset.mg)
@@ -467,6 +468,18 @@ async function capture(browser,width,height,theme){
   }catch(e){failures.push([file,e.message])}
   await page.screenshot({path:path.join(out,file),fullPage:true,animations:'disabled',quality:82})
   gallery.push(file)
+  if(tab==='stationen'){
+   try{
+    await page.locator('#jrSpecial [data-special=episode]').click()
+    await page.locator('#epGo').waitFor()
+    if(await page.evaluate(()=>$('epBook').querySelector('.ced-b').scrollWidth>$('epBook').querySelector('.ced-b').clientWidth+1))failures.push([file,'Episode zu breit'])
+    const story='episode-'+width+'-'+theme+'.jpg'
+    await page.screenshot({path:path.join(out,story),animations:'disabled',quality:82})
+    gallery.push(story)
+    await page.keyboard.press('Escape')
+    await page.locator('#epBook').waitFor({state:'hidden'})
+   }catch(e){failures.push([file,e.message])}
+  }
   if(tab==='held'){
    try{
     const center=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>(el.scrollLeft+el.clientWidth/2)/el.scrollWidth)

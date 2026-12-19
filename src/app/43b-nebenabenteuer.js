@@ -52,7 +52,7 @@ function nbTile(e){
 }
 /* Liste unter Karte bzw. Kapitel. chId: nur die Abenteuer dieses Kapitels */
 function nbList(el,chId){
- const items=nbItems(chId);if(!items.length)return
+ const items=nbItems(chId).filter(e=>e.kind!=='season');if(!items.length)return
  const box=document.createElement('section')
  box.className='nbList'
  box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`

@@ -51,6 +51,8 @@ class DesignTest(unittest.TestCase):
         self.assertIn('Keine Minispiel-Leiste',self.rules('mgReiseCard(el)'))
         self.assertIn('Benachrichtigungen nur in Nextcloud-Einstellungen',self.rules('<details id="bellSettings"></details>','src/trainer.html'))
         self.assertFalse(self.rules('<details id="bellSettings"></details>','templates/personal.php'))
+        self.assertIn('Sonderaufgaben nur in Reise',self.rules("api('/api/daily')",'src/app/49-training.js'))
+        self.assertFalse(self.rules("api('/api/daily')",'src/app/48-episoden.js'))
         self.assertIn('Zahnrad in der Kopfzeile',self.rules('<div id="head"><button id="zmenub"></button></div>','src/trainer.html'))
         self.assertFalse(self.rules('<div id="tview"><button id="zmenub"></button></div>','src/trainer.html'))
         self.assertIn('Import nur in Meine Partien',self.rules('<button id="zimp">Partien importieren</button>','src/trainer.html'))

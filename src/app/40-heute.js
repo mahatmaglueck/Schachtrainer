@@ -143,9 +143,8 @@ function tdPlan(){
  }}
  ls.set('ot-today',JSON.stringify(P));
  // Zusatzziele bei Trainingsereignissen mitwerten, aber getrennt vom Plan speichern.
- let extras=[]
- try{if(typeof epTasks==="function")extras=epTasks()}catch(e){stErr(e)}
- return{P,extras,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
+ try{if(typeof epTasks==="function")epTasks()}catch(e){stErr(e)}
+ return{P,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
 }
 
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
@@ -265,7 +264,7 @@ function tdGoPlan(){
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
  JourneyAtlas.unmount();
- const{tasks,extras}=tdPlan(),co=tdMethod(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
+ const{tasks}=tdPlan(),co=tdMethod(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const focus=tdFocusInfo(first)
  const say=all?stT(TD_DONE[co.id]||TD_DONE.gustav):[tdWelcome(co.id,weak,first),focus.text].filter(Boolean).join(' ')
  const mins=tdMinsLeft(open);
@@ -273,7 +272,7 @@ function tdRender(){
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  if(view==='training'){
-  trainingRender(el,{tasks,extras,co,first,mins,say:tdCue(co.id,first),date,scene,av})
+  trainingRender(el,{tasks,co,first,mins,say:tdCue(co.id,first),date,scene,av})
   return
  }
  const a=hjActive(),chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;

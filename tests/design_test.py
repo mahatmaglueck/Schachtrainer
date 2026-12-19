@@ -49,6 +49,9 @@ def issues(name, text, tokens):
     if name=='src/app/56-meldungen.js':
         for m in re.finditer(r'\b(?:newBotGame|rvChallenge|trainingLaunch|studyStart|hjDuel|spStart)\s*\(',text):
             yield 'Meldung startet ungefragt eine Aufgabe',m.start()
+    if name=='src/app/49-training.js':
+        for m in re.finditer(r'train\.challenges|<h3>.*journey\.special|/api/daily|epTasks\(',text):
+            yield 'Sonderaufgaben nur in Reise',m.start()
     if name=='src/trainer.html':
         for m in re.finditer(r'id="bellSettings"',text):
             yield 'Benachrichtigungen nur in Nextcloud-Einstellungen',m.start()
