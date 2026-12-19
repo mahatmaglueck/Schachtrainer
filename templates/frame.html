@@ -2182,9 +2182,71 @@ var ENG = (function () {
 })();
 </script>
 <!--STLANG:e327c525f4-->
-<script nonce="__NONCE__" src="__STJS__?v=adf113ca87"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<script nonce="__NONCE__" src="__STJS__?v=adf113ca87"></script><script nonce="__NONCE__">/* Automatische Ablage, getrennt vom manuellen Export mit privaten Kommentaren. */
+function pgnArchiveClient(base){
+ const nc=window.__NC
+ if(!nc?.archive)return ()=>{}
+ const revisions=new Map()
+ async function match(d){
+  const stamp=JSON.stringify([d.rev,d.uci.length,d.result])
+  if(revisions.get(d.id)===stamp)return
+  const path='/Schachtrainer/Partien/'+new Date(d.created*1000).toISOString().slice(0,7).replace('-','/')+'/Match-'+d.id+'.pgn'
+  const url=nc.webroot+'/remote.php/dav/files/'+encodeURIComponent(nc.uid)+path
+  const headers={'X-Requested-With':'XMLHttpRequest'},opt={headers,redirect:'error',cache:'no-store'}
+  const body=mtPGN(d),key='ot-match-pgn-etag-'+JSON.stringify([nc.uid,d.id])
+  const file=await fetch(url,opt)
+  if(file.ok){
+   if(Number(file.headers.get('Content-Length'))>100000)throw Error('PGN')
+   const text=await file.text(),tag=file.headers.get('ETag')
+   if(text===body){revisions.set(d.id,stamp);if(tag)ls.set(key,tag);return}
+   // Nur eine unveränderte, noch laufende Vorversion aus dieser Partie ersetzen.
+   const old=new Chess()
+   if(!tag||!old.load_pgn(text,{sloppy:true}))throw Error(T('mx.conflict'))
+   const n=old.history().length
+   if(n>d.uci.length||text!==mtPGN({...d,result:'*',uci:d.uci.slice(0,n)}))throw Error(T('mx.conflict'))
+   headers['If-Match']=tag
+  }else if(file.status===404)headers['If-None-Match']='*'
+  else throw Error('PGN')
+  headers['Content-Type']='application/x-chess-pgn;charset=utf-8'
+  const saved=await fetch(url,{...opt,method:'PUT',body})
+  if(!saved.ok)throw Error(T('mx.conflict'))
+  ls.set(key,saved.headers.get('ETag')||'')
+  revisions.set(d.id,stamp)
+ }
+ let pending=false,running=false,includeMatches=false
+ function problem(e){
+  stErr(e,'PGN')
+  if(!$('glmsg')||$('pgnArchiveStatus'))return
+  const el=document.createElement('button')
+  el.type='button';el.className='btn';el.id='pgnArchiveStatus'
+  el.textContent='PGN · '+(e.message===T('mx.conflict')?e.message:T('rn.fail'))
+  el.onclick=()=>{el.remove();queue(true)}
+  $('glmsg').after(el)
+ }
+ async function queue(matches=false){
+  pending=true;includeMatches||=matches
+  if(running)return
+  running=true
+  try{
+   while(pending){
+    let after=includeMatches?0:-1,games=true
+    pending=includeMatches=false
+    do{
+     const page=await base('api/archive',{method:'POST',body:JSON.stringify({after,games})})
+     for(const d of page.matches)try{await match(d)}catch(e){problem(e)}
+     after=page.next;games=page.more
+     if(games||after>=0)await new Promise(r=>setTimeout(r,150))
+    }while(games||after>=0)
+   }
+  }catch(e){problem(e)}finally{running=false}
+ }
+ setTimeout(()=>queue(true),600)
+ return queue
+}
+
+/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
- const base=api;
+ const base=api,archive=pgnArchiveClient(base);
  async function sha(s){
   try{const b=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,20)}
   catch(e){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
@@ -2210,6 +2272,7 @@ var ENG = (function () {
   for(let i=0;i<records.length||i==0;i+=100){
    const part=records.slice(i,i+100),last=i+100>=records.length;
    const j=await base('api/games/bulk',{method:'POST',body:JSON.stringify({records:part,skipped:i==0?out.skipped:0,import:last?imp:null})});
+   if(j.new)archive()
    out.new+=j.new;out.dup+=j.dup;out.upd+=j.upd||0;if(i==0)out.skipped=j.skipped;else out.skipped+=j.skipped;
    if(!records.length)break}
   return out}
@@ -2284,7 +2347,8 @@ var ENG = (function () {
  async function ncAdd(b){
   const pgn=(b.pgn||'').trim();if(!pgn)throw new Error('PGN fehlt');const v=imported(pgn);if(!v)throw new Error('Das PGN enthält keine gültige Partie.');
   const source=['pgn','trainer'].includes(b.source)?b.source:'pgn';
-  return base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})}
+  const saved=await base('api/games',{method:'POST',body:JSON.stringify({record:rec(source,'h:'+await sha(pgn.replace(/\s+/g,' ')),pgn,v,{my_color:b.my_color||null})})})
+  archive();return saved}
  /* Externe Partien holt ausschließlich der Browser – nur dann darf „Meine Partien“ automatisch abrufen */
  window.__NCIMP=true;
  api=async function(path,opt){
@@ -2293,7 +2357,9 @@ var ENG = (function () {
   if(p=='api/import/resync'&&m=='POST')return ncResync();
   if(p=='api/games/bulk'&&m=='POST')return ncBulk(JSON.parse(opt.body).pgn||'');
   if(p=='api/games'&&m=='POST')return ncAdd(JSON.parse(opt.body));
-  return base(path,opt)};
+  const data=await base(path,opt)
+  if(/^api\/matches(\/|$)/.test(p)&&data&&(m==='POST'||(data.rev!=null&&data.rev!==MT.d?.rev)))archive(true)
+  return data};
 })();
 </script>
 </body></html>

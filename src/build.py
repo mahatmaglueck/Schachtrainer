@@ -114,7 +114,7 @@ n = n.replace("new Worker('stockfish-19-lite-single.js')", "new Worker(window.__
 n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
 n = n.replace("<head>", '<head>\n<script nonce="__NONCE__">window.__NC=__NCCFG__;\n' + rd("nc_head.js") + "</script>", 1)
-n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("nc_shim.js") + "</script>\n</body>", 1)
+n = n.replace("</body>", '<script nonce="__NONCE__">' + rd("archive.js") + "\n" + rd("nc_shim.js") + "</script>\n</body>", 1)
 assert n.count("__NONCE__") == 7 and "__NCCFG__" in n
 
 # Großes Hauptskript und Stile als eigene Dateien: Der Browser speichert sie zwischen (?v=Prüfsumme),
@@ -173,3 +173,14 @@ theme = rd("trainer.html")
 theme = theme[theme.index(":root{"):theme.index(".hide{display:none!important}")]
 watch_words = {k:v for k,v in TEXTS.items() if k in ("mt.theirturn","rn.share","rn.unavailable","mx.start","mx.live","mx.delay","mx.prev","mx.next")}
 wr("templates/watch.html",rd("watch.html").replace("/*THEME*/",theme).replace("/*CHESS*/",rd("vendor/chess.js")).replace("/*WORDS*/",json.dumps(watch_words,ensure_ascii=False).replace("<",r"\u003c")))
+
+# Dateiansicht mit denselben Brettfarben, Figuren und Übersetzungen wie die Liveansicht.
+watch = rd('watch.html')
+board_css = watch[watch.index('main{'):watch.index('</style>')]
+cells = watch[watch.index('board.replaceChildren()'):watch.index("find('output')")].rstrip()
+pgn_words = {k:(TOUR['back'] if k=='tour.back' else TEXTS[k]) for k in ('rn.unavailable','rn.draft','rn.fail','rn.saved','rn.delete','mx.notes','mx.start','mx.prev','mx.next','mx.conflict','tour.save','tour.back','pick.cancel')}
+viewer = rd('pgn.html').replace('/*THEME*/',theme).replace('/*BOARD*/',board_css)
+viewer = viewer.replace('/*CHESS*/',rd('vendor/chess.js')).replace('/*WORDS*/',json.dumps(pgn_words,ensure_ascii=False).replace('<',r'\u003c'))
+viewer = viewer.replace('/*READER*/',rd('pgn-reader.js')).replace('/*APP*/',rd('pgn-view.js').replace('/*CELLS*/',cells))
+wr('templates/pgn.html',viewer)
+wr('js/st-pgn.js',rd('pgn-action.js'))

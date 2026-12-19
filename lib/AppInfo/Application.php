@@ -17,11 +17,19 @@ class Application extends App implements IBootstrap {
 	}
 
 	public function register(IRegistrationContext $context): void {
+		$context->registerEventListener(\OCA\Files\Event\LoadAdditionalScriptsEvent::class, \OCA\Schachtrainer\Listener\PgnListener::class);
+		$context->registerPreviewProvider(\OCA\Schachtrainer\Service\PgnPreview::class, \OCA\Schachtrainer\Service\PgnPreview::MIME);
 		$context->registerNotifierService(\OCA\Schachtrainer\Notification\Notifier::class);
 		$context->registerReferenceProvider(\OCA\Schachtrainer\Reference\MatchReferenceProvider::class);
 		$context->registerEventListener(\OCP\Collaboration\Reference\RenderReferenceEvent::class, \OCA\Schachtrainer\Listener\ReferenceListener::class);
 	}
 
 	public function boot(IBootContext $context): void {
+		$context->injectFn(static function (\OCP\Files\IMimeTypeDetector $detector): void {
+			// Erst Standardzuordnungen laden. Bestehende Admin-Zuordnungen respektieren.
+			if (method_exists($detector, 'registerType') && !isset($detector->getAllMappings()['pgn'])) {
+				$detector->registerType('pgn', 'application/x-chess-pgn');
+			}
+		});
 	}
 }
