@@ -305,16 +305,102 @@ dialog::backdrop{background:var(--art-red11a207)}
 #clock.flipped #cb{order:1;transform:none}
 @media(prefers-color-scheme:dark){body{--ok:var(--art-pine62);--bad:var(--art-red77b)}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.top{grid-template-columns:1fr 1fr}}
-@media(max-width:650px){.top{grid-template-columns:1fr}main,article{padding:var(--sp-3)}.code{flex-basis:125px}td,th{padding:var(--sp-2) var(--sp-1)}header{min-height:135px}h1{font-size:var(--fs-2xl)}}
+@media(max-width:650px){.grid th:nth-child(7),.grid td:nth-child(7){display:none}.top{grid-template-columns:1fr}main,article{padding:var(--sp-3)}.code{flex-basis:125px}td,th{padding:var(--sp-2) var(--sp-1)}header{min-height:135px}h1{font-size:var(--fs-2xl)}}
 @media(orientation:landscape) and (max-height:540px){#clock[open]{width:100%;flex-direction:row}.center{align-self:center;max-width:150px}.dial strong{font-size:10vw}}
 
 .attendance{display:block;margin-top:var(--sp-1);padding:var(--sp-1) var(--sp-2);min-height:40px;font-size:var(--fs-xs);text-align:left}
 .awayNote{display:block;color:var(--acc);font-weight:var(--fw-b)}
 .absent{color:var(--mute)}
 .absent .attendance{color:var(--acc);border-color:currentColor}
+
+/* 1.83.0: wie im eigenständigen Schachturnier – Gewinnchance, Zuschauer, Wertungshilfe, Spieleransicht, Zen-Modus, Siegerehrung, Urkunden */
+.hint{display:block;flex-basis:100%}
+.odds{margin:var(--sp-1) 0}
+.chance{display:block;height:var(--sp-2);border-radius:var(--r-pill);background:var(--art-grey18);border:1px solid var(--mute);overflow:hidden}
+.chance span{display:block;height:100%;width:var(--ui-width);background:white}
+.votebar{grid-column:1/-1;border-color:var(--line);background:var(--surf)}
+.votebar span{background:var(--gold)}
+.tag{font-weight:var(--fw-b)}
+.tag.tense{color:var(--ok)}.tag.fav{color:var(--acc)}
+.watchers{color:var(--mute);font-size:var(--fs-s);padding-top:var(--sp-2);border-top:1px solid var(--line);margin:var(--sp-2) 0 0}
+.pend{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);justify-content:space-between;padding:var(--sp-2) var(--sp-3);margin:var(--sp-2) 0;border-radius:var(--r-m);background:var(--acc-soft);font-weight:var(--fw-b)}
+.legend{box-shadow:none;margin-top:var(--sp-3)}
+.legend p{margin:var(--sp-2) 0 0;color:var(--mute);font-size:var(--fs-s)}
+.row3{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
+.row3 span{flex:1;text-align:center;border:1px solid var(--line);border-radius:var(--r-m);padding:var(--sp-1);font-size:var(--fs-s)}
+.row3 b{display:block;font:var(--fw-x) var(--fs-xl)/1.1 var(--font-ui)}
+.plist{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-3) 0}
+.prow{display:flex;gap:var(--sp-2);align-items:center}
+.prow input{width:auto;margin:0}
+.prow input[data-f=name]{flex:1 1 0}
+.prow input[data-f=elo]{flex:0 0 96px}
+label select{width:100%;margin-top:var(--sp-2)}
+#scoring label{flex-basis:200px}
+.prow.absent input[data-f=name]{text-decoration:line-through}
+#scoring,#setup{border-top:1px solid var(--line);padding-top:var(--sp-3)}
+tr.me td{background:var(--acc-soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1);margin:var(--sp-3) 0}
+.tabs button{padding:var(--sp-1)}
+.vsline{font-weight:var(--fw-b)}
+.vsline i,.mine i,.zg i{display:inline-block;width:.85em;height:.85em;border:1px solid var(--mute);border-radius:50%;margin-right:var(--sp-1);vertical-align:-1px}
+.mine{text-align:left;font-size:var(--fs-m)}
+.mine td:nth-child(n+3){text-align:right}
+.myplace{font:var(--fw-r) var(--fs-xl)/1.3 var(--font-story)}
+.votes{display:flex;flex-direction:column;gap:var(--sp-2)}
+.votes button{text-align:left;min-height:56px}
+.votes small{display:block;color:inherit}
+.potn{border:2px solid var(--gold);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4);margin:var(--sp-3) 0}
+.potn h3{margin:0;font:var(--fw-r) var(--fs-l)/1.3 var(--font-story)}
+.potn ol{list-style:none;margin:var(--sp-2) 0 0;padding:0}
+.potn li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-1) var(--sp-2);padding:var(--sp-2) 0;border-top:1px solid var(--line)}
+.podium{display:flex;align-items:flex-end;gap:var(--sp-2);margin:var(--sp-3) 0}
+.podium div{flex:1 1 0;min-width:0;text-align:center;border:1px solid var(--line);border-radius:var(--r-l) var(--r-l) 0 0;padding:var(--sp-3) var(--sp-2);background:var(--surf)}
+.podium .p1{min-height:200px;border-color:var(--gold);background:var(--acc-soft)}
+.podium .p2{min-height:160px}.podium .p3{min-height:130px}
+.podium b{display:block;font:var(--fw-x) var(--fs-3xl)/1 var(--font-ui);color:var(--gold)}
+.podium span{display:block;font-size:var(--fs-l);font-weight:var(--fw-b);margin-top:var(--sp-1);overflow-wrap:anywhere}
+/* Zen-Modus: große Schrift für den Fernseher */
+.zenmode main{max-width:1800px}
+.zen .zt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:var(--sp-3)}
+.zen h1{font-size:calc(var(--fs-3xl)*2);margin:0;line-height:1}
+.zen .lead{font:var(--fw-r) var(--fs-2xl)/1.3 var(--font-story);color:var(--acc);margin:var(--sp-3) 0 var(--sp-4)}
+.zl{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,30%);gap:var(--sp-5);align-items:start}
+.zb{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:var(--sp-3)}
+.zg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--sp-1) var(--sp-4);align-items:center;border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4);background:var(--card);font-size:var(--fs-2xl);overflow-wrap:anywhere}
+.zg .bn{grid-row:span 3;color:var(--mute);font-size:var(--fs-3xl)}
+.zg small{grid-column:2;color:var(--acc);font-weight:var(--fw-b)}
+.zg.fresh{animation:zin var(--dur) var(--ease) both}
+.zg.fresh:nth-child(2){animation-delay:.15s}.zg.fresh:nth-child(3){animation-delay:.3s}.zg.fresh:nth-child(4){animation-delay:.45s}.zg.fresh:nth-child(n+5){animation-delay:.6s}
+@keyframes zin{from{opacity:0;transform:translateY(var(--sp-4)) scale(.96)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.zg.fresh{animation:none}}
+.zs{background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);padding:var(--sp-4)}
+.zs table{font-size:var(--fs-l)}
+.zenmode .invite{margin-top:var(--sp-4)}
+.zen .watchers{font-size:var(--fs-l)}
+@media(max-width:900px){.zl{grid-template-columns:1fr}.zen h1{font-size:var(--fs-3xl)}.zg{font-size:var(--fs-xl)}}
+/* Urkunden */
+#certs{position:fixed;inset:0;z-index:5;overflow:auto;background:var(--bg);padding:var(--sp-4)}
+#certs[hidden]{display:none}
+.cert{position:relative;max-width:780px;min-height:520px;margin:0 auto var(--sp-4);text-align:center;border:var(--sp-2) double var(--gold);display:flex;flex-direction:column;justify-content:center;gap:var(--sp-1)}
+.cert h1{font-size:calc(var(--fs-3xl)*1.5);letter-spacing:.08em}
+.cert p{margin:0}
+.cert .tt{font-size:var(--fs-xl);color:var(--acc)}
+.cert .nm{font:var(--fw-r) calc(var(--fs-3xl)*1.2)/1.2 var(--font-story);margin:var(--sp-2) 0}
+.cert .pl{font-size:var(--fs-xl);font-weight:var(--fw-b)}
+.cert .best{color:var(--mute)}
+.cert .sig{display:flex;justify-content:space-around;margin-top:var(--sp-5);color:var(--mute)}
+.cert .sig span{border-top:1px solid var(--mute);padding-top:var(--sp-1);min-width:160px}
+.seal{position:absolute;top:var(--sp-4);right:var(--sp-4);display:flex;flex-direction:column;align-items:center;color:var(--gold)}
+.seal .ic{width:3em;height:3em}
+.seal b{font-size:var(--fs-xl)}
+@media print{
+ body.printing main,body.printing dialog,.noprint{display:none!important}
+ body.printing #certs{position:static;padding:0;background:white;color:black}
+ .cert{break-after:page;box-shadow:none;margin:0 auto}
+}
 </style></head>
 <body><main><nav id="nav"></nav><div id="status" role="status"></div><section id="page"></section></main>
-<dialog id="modal"></dialog><dialog id="clock"></dialog>
+<section id="certs" hidden></section><dialog id="modal"></dialog><dialog id="clock"></dialog>
 <script nonce="__NONCE__">
 
 //---------------------------------------------------------------------
@@ -2620,7 +2706,7 @@ qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
 </script>
 <script nonce="__NONCE__">
 'use strict';
-const cfg=__CONFIG__,words={"title":{"de":"Turnier","en":"Tournament","es":"Torneo","fr":"Tournoi","pt":"Torneio","zh":"锦标赛","ru":"Турнир","nl":"Toernooi","it":"Torneo","pl":"Turniej","ja":"大会"},"subtitle":{"de":"Vor Ort spielen und per QR-Code beitreten","en":"Play in person and join by QR code","es":"Juega en persona y únete por QR","fr":"Jouer sur place et rejoindre par QR code","pt":"Jogar presencialmente e entrar por QR","zh":"线下对弈，扫码加入","ru":"Очная игра и вход по QR-коду","nl":"Speel ter plekke en doe mee via QR-code","it":"Gioca dal vivo e partecipa tramite QR","pl":"Graj na miejscu i dołącz kodem QR","ja":"会場で対局、QRコードで参加"},"player":{"de":"Spieler","en":"Players","es":"Jugadores","fr":"Joueurs","pt":"Jogadores","zh":"棋手","ru":"Игроки","nl":"Spelers","it":"Giocatori","pl":"Gracze","ja":"参加者"},"name":{"de":"Dein Name","en":"Your name","es":"Tu nombre","fr":"Ton nom","pt":"Seu nome","zh":"你的名字","ru":"Ваше имя","nl":"Je naam","it":"Il tuo nome","pl":"Twoje imię","ja":"名前"},"play":{"de":"Mitspielen","en":"Join","es":"Participar","fr":"Participer","pt":"Participar","zh":"加入","ru":"Участвовать","nl":"Meedoen","it":"Partecipa","pl":"Dołącz","ja":"参加する"},"guest":{"de":"Kein Nextcloud-Konto nötig","en":"No Nextcloud account needed","es":"No necesitas cuenta de Nextcloud","fr":"Aucun compte Nextcloud requis","pt":"Sem conta Nextcloud","zh":"无需 Nextcloud 帐号","ru":"Аккаунт Nextcloud не нужен","nl":"Geen Nextcloud-account nodig","it":"Nessun account Nextcloud richiesto","pl":"Konto Nextcloud nie jest wymagane","ja":"Nextcloudアカウント不要"},"qr":{"de":"Spieler-QR","en":"Player QR code","es":"QR de jugadores","fr":"QR des joueurs","pt":"QR dos jogadores","zh":"棋手二维码","ru":"QR-код игроков","nl":"QR voor spelers","it":"QR giocatori","pl":"QR graczy","ja":"参加用QR"},"invite":{"de":"Anmeldung öffnen","en":"Open registration","es":"Abrir inscripción","fr":"Ouvrir les inscriptions","pt":"Abrir inscrições","zh":"开放报名","ru":"Открыть регистрацию","nl":"Inschrijving openen","it":"Apri iscrizioni","pl":"Otwórz zapisy","ja":"受付開始"},"stop":{"de":"Anmeldung schließen","en":"Close registration","es":"Cerrar inscripción","fr":"Fermer les inscriptions","pt":"Fechar inscrições","zh":"关闭报名","ru":"Закрыть регистрацию","nl":"Inschrijving sluiten","it":"Chiudi iscrizioni","pl":"Zamknij zapisy","ja":"受付終了"},"until":{"de":"Gültig bis","en":"Valid until","es":"Válido hasta","fr":"Valable jusqu’au","pt":"Válido até","zh":"有效期至","ru":"Действует до","nl":"Geldig tot","it":"Valido fino a","pl":"Ważny do","ja":"有効期限"},"tv":{"de":"TV-Ansicht","en":"TV display","es":"Pantalla de TV","fr":"Affichage TV","pt":"Tela de TV","zh":"电视显示","ru":"Экран ТВ","nl":"Tv-weergave","it":"Vista TV","pl":"Widok TV","ja":"テレビ表示"},"renew":{"de":"Link erneuern","en":"Replace link","es":"Renovar enlace","fr":"Renouveler le lien","pt":"Renovar link","zh":"更新链接","ru":"Обновить ссылку","nl":"Link vernieuwen","it":"Rinnova link","pl":"Odnów link","ja":"リンクを更新"},"copy":{"de":"Link kopieren","en":"Copy link","es":"Copiar enlace","fr":"Copier le lien","pt":"Copiar link","zh":"复制链接","ru":"Копировать ссылку","nl":"Link kopiëren","it":"Copia link","pl":"Kopiuj link","ja":"リンクをコピー"},"local":{"de":"Bitte die Nextcloud-Adresse öffnen","en":"Open your Nextcloud address","es":"Abre tu dirección de Nextcloud","fr":"Ouvrez votre adresse Nextcloud","pt":"Abra o endereço do Nextcloud","zh":"请打开 Nextcloud 地址","ru":"Откройте адрес Nextcloud","nl":"Open je Nextcloud-adres","it":"Apri il tuo indirizzo Nextcloud","pl":"Otwórz adres Nextcloud","ja":"Nextcloudのアドレスを開いてください"},"round":{"de":"Runde","en":"Round","es":"Ronda","fr":"Ronde","pt":"Rodada","zh":"轮次","ru":"Тур","nl":"Ronde","it":"Turno","pl":"Runda","ja":"ラウンド"},"board":{"de":"Brett","en":"Board","es":"Tablero","fr":"Échiquier","pt":"Tabuleiro","zh":"棋盘","ru":"Доска","nl":"Bord","it":"Scacchiera","pl":"Szachownica","ja":"対局台"},"boards":{"de":"Bretter (0 = alle)","en":"Boards (0 = all)","es":"Tableros (0 = todos)","fr":"Échiquiers (0 = tous)","pt":"Tabuleiros (0 = todos)","zh":"棋盘数（0 为全部）","ru":"Доски (0 = все)","nl":"Borden (0 = alle)","it":"Scacchiere (0 = tutte)","pl":"Szachownice (0 = wszystkie)","ja":"台数（0＝すべて）"},"draw":{"de":"Nächste Runde auslosen","en":"Pair next round","es":"Sortear siguiente ronda","fr":"Tirer la ronde suivante","pt":"Sortear próxima rodada","zh":"下一轮配对","ru":"Жеребьёвка следующего тура","nl":"Volgende ronde indelen","it":"Abbina prossimo turno","pl":"Losuj kolejną rundę","ja":"次の組み合わせ"},"standings":{"de":"Rangliste","en":"Standings","es":"Clasificación","fr":"Classement","pt":"Classificação","zh":"排名","ru":"Таблица","nl":"Ranglijst","it":"Classifica","pl":"Ranking","ja":"順位表"},"points":{"de":"Punkte","en":"Points","es":"Puntos","fr":"Points","pt":"Pontos","zh":"积分","ru":"Очки","nl":"Punten","it":"Punti","pl":"Punkty","ja":"得点"},"settings":{"de":"Spieler und Einstellungen","en":"Players and settings","es":"Jugadores y ajustes","fr":"Joueurs et réglages","pt":"Jogadores e ajustes","zh":"棋手和设置","ru":"Игроки и настройки","nl":"Spelers en instellingen","it":"Giocatori e impostazioni","pl":"Gracze i ustawienia","ja":"参加者と設定"},"fair":{"de":"Ähnliche Spielstärke","en":"Similar strength","es":"Nivel similar","fr":"Niveau similaire","pt":"Nível semelhante","zh":"实力相近","ru":"Близкая сила","nl":"Gelijke sterkte","it":"Livello simile","pl":"Podobny poziom","ja":"同程度の棋力"},"swiss":{"de":"Schweizer System","en":"Swiss system","es":"Sistema suizo","fr":"Système suisse","pt":"Sistema suíço","zh":"瑞士制","ru":"Швейцарская система","nl":"Zwitsers systeem","it":"Sistema svizzero","pl":"System szwajcarski","ja":"スイス式"},"rr":{"de":"Jeder gegen jeden","en":"Round robin","es":"Todos contra todos","fr":"Toutes rondes","pt":"Todos contra todos","zh":"单循环","ru":"Круговая система","nl":"Iedereen tegen iedereen","it":"Girone all’italiana","pl":"Każdy z każdym","ja":"総当たり"},"add":{"de":"Hinzufügen","en":"Add","es":"Añadir","fr":"Ajouter","pt":"Adicionar","zh":"添加","ru":"Добавить","nl":"Toevoegen","it":"Aggiungi","pl":"Dodaj","ja":"追加"},"save":{"de":"Speichern","en":"Save","es":"Guardar","fr":"Enregistrer","pt":"Salvar","zh":"保存","ru":"Сохранить","nl":"Opslaan","it":"Salva","pl":"Zapisz","ja":"保存"},"archive":{"de":"Frühere Runden","en":"Previous rounds","es":"Rondas anteriores","fr":"Rondes précédentes","pt":"Rodadas anteriores","zh":"往轮","ru":"Прошлые туры","nl":"Eerdere rondes","it":"Turni precedenti","pl":"Poprzednie rundy","ja":"過去のラウンド"},"undo":{"de":"Runde zurücknehmen","en":"Undo round","es":"Deshacer ronda","fr":"Annuler la ronde","pt":"Desfazer rodada","zh":"撤销该轮","ru":"Отменить тур","nl":"Ronde terugdraaien","it":"Annulla turno","pl":"Cofnij rundę","ja":"ラウンドを取り消す"},"end":{"de":"Turnierdaten löschen und neu starten","en":"Delete tournament data and restart","es":"Borrar el torneo y reiniciar","fr":"Supprimer le tournoi et recommencer","pt":"Apagar torneio e reiniciar","zh":"清除赛事数据并重启","ru":"Удалить данные турнира и начать заново","nl":"Toernooigegevens wissen en opnieuw beginnen","it":"Elimina i dati e ricomincia","pl":"Usuń dane turnieju i zacznij od nowa","ja":"大会データを削除して再開"},"export":{"de":"Statistik herunterladen","en":"Download statistics","es":"Descargar estadísticas","fr":"Télécharger les statistiques","pt":"Baixar estatísticas","zh":"下载统计","ru":"Скачать статистику","nl":"Statistieken downloaden","it":"Scarica statistiche","pl":"Pobierz statystyki","ja":"統計をダウンロード"},"bye":{"de":"Freilos","en":"Bye","es":"Descanso","fr":"Exemption","pt":"Folga","zh":"轮空","ru":"Свободный тур","nl":"Vrijstelling","it":"Riposo","pl":"Wolny los","ja":"不戦勝"},"watch":{"de":"Wartesaal","en":"Waiting room","es":"Sala de espera","fr":"Salle d’attente","pt":"Sala de espera","zh":"等候室","ru":"Зал ожидания","nl":"Wachtkamer","it":"Sala d’attesa","pl":"Poczekalnia","ja":"待合室"},"win":{"de":"Gewonnen","en":"Won","es":"Victoria","fr":"Victoire","pt":"Vitória","zh":"胜","ru":"Победа","nl":"Gewonnen","it":"Vittoria","pl":"Wygrana","ja":"勝ち"},"loss":{"de":"Verloren","en":"Lost","es":"Derrota","fr":"Défaite","pt":"Derrota","zh":"负","ru":"Поражение","nl":"Verloren","it":"Sconfitta","pl":"Przegrana","ja":"負け"},"confirm":{"de":"Bestätigen","en":"Confirm","es":"Confirmar","fr":"Confirmer","pt":"Confirmar","zh":"确认","ru":"Подтвердить","nl":"Bevestigen","it":"Conferma","pl":"Potwierdź","ja":"確定"},"report":{"de":"Gemeldet","en":"Reported","es":"Comunicado","fr":"Signalé","pt":"Informado","zh":"已上报","ru":"Сообщено","nl":"Gemeld","it":"Segnalato","pl":"Zgłoszono","ja":"報告済み"},"clock":{"de":"Schachuhr","en":"Chess clock","es":"Reloj de ajedrez","fr":"Pendule","pt":"Relógio de xadrez","zh":"棋钟","ru":"Шахматные часы","nl":"Schaakklok","it":"Orologio","pl":"Zegar szachowy","ja":"対局時計"},"rotate":{"de":"Drehen","en":"Rotate","es":"Girar","fr":"Retourner","pt":"Girar","zh":"旋转","ru":"Повернуть","nl":"Draaien","it":"Ruota","pl":"Obróć","ja":"回転"},"pause":{"de":"Pause","en":"Pause","es":"Pausa","fr":"Pause","pt":"Pausa","zh":"暂停","ru":"Пауза","nl":"Pauze","it":"Pausa","pl":"Pauza","ja":"一時停止"},"start":{"de":"Start","en":"Start","es":"Iniciar","fr":"Démarrer","pt":"Iniciar","zh":"开始","ru":"Старт","nl":"Start","it":"Avvia","pl":"Start","ja":"開始"},"reset":{"de":"Zurücksetzen","en":"Reset","es":"Restablecer","fr":"Réinitialiser","pt":"Redefinir","zh":"重置","ru":"Сбросить","nl":"Herstellen","it":"Reimposta","pl":"Resetuj","ja":"リセット"},"tap":{"de":"Nach dem Zug antippen","en":"Tap after moving","es":"Toca tras mover","fr":"Toucher après le coup","pt":"Toque após jogar","zh":"落子后点击","ru":"Нажмите после хода","nl":"Tik na je zet","it":"Tocca dopo la mossa","pl":"Dotknij po ruchu","ja":"指した後にタップ"},"flag":{"de":"Zeit abgelaufen","en":"Time is up","es":"Tiempo agotado","fr":"Temps écoulé","pt":"Tempo esgotado","zh":"超时","ru":"Время вышло","nl":"Tijd voorbij","it":"Tempo scaduto","pl":"Koniec czasu","ja":"時間切れ"},"back":{"de":"Zurück","en":"Back","es":"Volver","fr":"Retour","pt":"Voltar","zh":"返回","ru":"Назад","nl":"Terug","it":"Indietro","pl":"Wstecz","ja":"戻る"},"expired":{"de":"Zugang abgelaufen. Bitte erneut scannen.","en":"Access expired. Scan again.","es":"Acceso caducado. Escanea de nuevo.","fr":"Accès expiré. Scannez à nouveau.","pt":"Acesso expirado. Leia novamente.","zh":"访问已过期，请重新扫码。","ru":"Доступ истёк. Отсканируйте снова.","nl":"Toegang verlopen. Scan opnieuw.","it":"Accesso scaduto. Scansiona di nuovo.","pl":"Dostęp wygasł. Zeskanuj ponownie.","ja":"期限切れです。再度読み取ってください。"},"changed":{"de":"Stand geändert. Bitte erneut prüfen.","en":"State changed. Check again.","es":"Cambios recientes. Revisa de nuevo.","fr":"Situation modifiée. Vérifiez à nouveau.","pt":"Alteração recente. Confira novamente.","zh":"状态已改变，请重新检查。","ru":"Данные изменились. Проверьте снова.","nl":"Gewijzigd. Controleer opnieuw.","it":"Dati aggiornati. Ricontrolla.","pl":"Dane zmienione. Sprawdź ponownie.","ja":"更新されました。再確認してください。"},"duplicate":{"de":"Name schon vergeben","en":"Name already taken","es":"Nombre en uso","fr":"Nom déjà utilisé","pt":"Nome em uso","zh":"名字已被使用","ru":"Имя занято","nl":"Naam al in gebruik","it":"Nome già in uso","pl":"Nazwa zajęta","ja":"使用中の名前"},"invalid":{"de":"Eingabe prüfen","en":"Check your input","es":"Revisa los datos","fr":"Vérifiez la saisie","pt":"Confira os dados","zh":"请检查输入","ru":"Проверьте ввод","nl":"Controleer de invoer","it":"Controlla i dati","pl":"Sprawdź dane","ja":"入力を確認"},"limit":{"de":"Grenze erreicht","en":"Limit reached","es":"Límite alcanzado","fr":"Limite atteinte","pt":"Limite atingido","zh":"达到上限","ru":"Достигнут лимит","nl":"Limiet bereikt","it":"Limite raggiunto","pl":"Osiągnięto limit","ja":"上限に達しました"},"unfinished":{"de":"Ergebnisse fehlen","en":"Missing results","es":"Faltan resultados","fr":"Résultats manquants","pt":"Faltam resultados","zh":"尚缺赛果","ru":"Не все результаты","nl":"Resultaten ontbreken","it":"Risultati mancanti","pl":"Brak wyników","ja":"未入力の結果あり"},"offline":{"de":"Verbindung prüfen","en":"Check connection","es":"Comprueba la conexión","fr":"Vérifiez la connexion","pt":"Verifique a conexão","zh":"请检查网络","ru":"Проверьте соединение","nl":"Controleer verbinding","it":"Verifica connessione","pl":"Sprawdź połączenie","ja":"接続を確認"},"leave":{"de":"Abmelden","en":"Sign out","es":"Salir","fr":"Déconnexion","pt":"Sair","zh":"退出","ru":"Выйти","nl":"Afmelden","it":"Esci","pl":"Wyloguj","ja":"ログアウト"},"markAway":{"de":"Abwesend melden","en":"Mark absent","es":"Marcar ausente","fr":"Signaler absent","pt":"Marcar ausência","zh":"标记缺席","ru":"Отметить отсутствие","nl":"Afwezig melden","it":"Segna assente","pl":"Oznacz nieobecność","ja":"欠席にする"},"absent":{"de":"Abwesend","en":"Absent","es":"Ausente","fr":"Absent","pt":"Ausente","zh":"缺席","ru":"Отсутствует","nl":"Afwezig","it":"Assente","pl":"Nieobecność","ja":"欠席中"},"return":{"de":"Wieder dabei","en":"Mark present","es":"Reincorporar","fr":"Réintégrer","pt":"Reintegrar","zh":"恢复参赛","ru":"Вернуть в игру","nl":"Weer aanwezig","it":"Riammetti","pl":"Przywróć do gry","ja":"参加に戻す"},"nextDraw":{"de":"Änderungen gelten ab der nächsten Auslosung.","en":"Changes apply from the next draw.","es":"Los cambios se aplican al próximo sorteo.","fr":"Les changements prennent effet au prochain tirage.","pt":"As alterações valem a partir do próximo sorteio.","zh":"更改从下一轮配对起生效。","ru":"Изменения вступят в силу со следующей жеребьёвки.","nl":"Wijzigingen gelden vanaf de volgende loting.","it":"Le modifiche valgono dal prossimo sorteggio.","pl":"Zmiany obowiązują od następnego losowania.","ja":"変更は次の組み合わせから適用されます。"},"own.white":{"de":"Weiß","en":"White","es":"blancas","fr":"Blancs","pt":"brancas","zh":"白方","ru":"белых","nl":"Wit","it":"Bianco","pl":"Białe","ja":"白"},"own.black":{"de":"Schwarz","en":"Black","es":"negras","fr":"Noirs","pt":"pretas","zh":"黑方","ru":"чёрных","nl":"Zwart","it":"Nero","pl":"Czarne","ja":"黒"},"mt.draw":{"de":"Remis","en":"Draw","es":"Tablas","fr":"Nulle","pt":"Empate","zh":"和棋","ru":"Ничья","nl":"Remise","it":"Patta","pl":"Remis","ja":"引き分け"},"ng.time":{"de":"Bedenkzeit","en":"Time control","es":"Ritmo de juego","fr":"Cadence","pt":"Ritmo","zh":"用时","ru":"Контроль времени","nl":"Bedenktijd","it":"Tempo di riflessione","pl":"Tempo gry","ja":"持ち時間"}};
+const cfg=__CONFIG__,words={"title":{"de":"Turnier","en":"Tournament","es":"Torneo","fr":"Tournoi","pt":"Torneio","zh":"锦标赛","ru":"Турнир","nl":"Toernooi","it":"Torneo","pl":"Turniej","ja":"大会"},"subtitle":{"de":"Vor Ort spielen und per QR-Code beitreten","en":"Play in person and join by QR code","es":"Juega en persona y únete por QR","fr":"Jouer sur place et rejoindre par QR code","pt":"Jogar presencialmente e entrar por QR","zh":"线下对弈，扫码加入","ru":"Очная игра и вход по QR-коду","nl":"Speel ter plekke en doe mee via QR-code","it":"Gioca dal vivo e partecipa tramite QR","pl":"Graj na miejscu i dołącz kodem QR","ja":"会場で対局、QRコードで参加"},"player":{"de":"Spieler","en":"Players","es":"Jugadores","fr":"Joueurs","pt":"Jogadores","zh":"棋手","ru":"Игроки","nl":"Spelers","it":"Giocatori","pl":"Gracze","ja":"参加者"},"name":{"de":"Dein Name","en":"Your name","es":"Tu nombre","fr":"Ton nom","pt":"Seu nome","zh":"你的名字","ru":"Ваше имя","nl":"Je naam","it":"Il tuo nome","pl":"Twoje imię","ja":"名前"},"play":{"de":"Mitspielen","en":"Join","es":"Participar","fr":"Participer","pt":"Participar","zh":"加入","ru":"Участвовать","nl":"Meedoen","it":"Partecipa","pl":"Dołącz","ja":"参加する"},"guest":{"de":"Kein Nextcloud-Konto nötig","en":"No Nextcloud account needed","es":"No necesitas cuenta de Nextcloud","fr":"Aucun compte Nextcloud requis","pt":"Sem conta Nextcloud","zh":"无需 Nextcloud 帐号","ru":"Аккаунт Nextcloud не нужен","nl":"Geen Nextcloud-account nodig","it":"Nessun account Nextcloud richiesto","pl":"Konto Nextcloud nie jest wymagane","ja":"Nextcloudアカウント不要"},"qr":{"de":"Spieler-QR","en":"Player QR code","es":"QR de jugadores","fr":"QR des joueurs","pt":"QR dos jogadores","zh":"棋手二维码","ru":"QR-код игроков","nl":"QR voor spelers","it":"QR giocatori","pl":"QR graczy","ja":"参加用QR"},"invite":{"de":"Anmeldung öffnen","en":"Open registration","es":"Abrir inscripción","fr":"Ouvrir les inscriptions","pt":"Abrir inscrições","zh":"开放报名","ru":"Открыть регистрацию","nl":"Inschrijving openen","it":"Apri iscrizioni","pl":"Otwórz zapisy","ja":"受付開始"},"stop":{"de":"Anmeldung schließen","en":"Close registration","es":"Cerrar inscripción","fr":"Fermer les inscriptions","pt":"Fechar inscrições","zh":"关闭报名","ru":"Закрыть регистрацию","nl":"Inschrijving sluiten","it":"Chiudi iscrizioni","pl":"Zamknij zapisy","ja":"受付終了"},"until":{"de":"Gültig bis","en":"Valid until","es":"Válido hasta","fr":"Valable jusqu’au","pt":"Válido até","zh":"有效期至","ru":"Действует до","nl":"Geldig tot","it":"Valido fino a","pl":"Ważny do","ja":"有効期限"},"tv":{"de":"TV-Ansicht","en":"TV display","es":"Pantalla de TV","fr":"Affichage TV","pt":"Tela de TV","zh":"电视显示","ru":"Экран ТВ","nl":"Tv-weergave","it":"Vista TV","pl":"Widok TV","ja":"テレビ表示"},"renew":{"de":"Link erneuern","en":"Replace link","es":"Renovar enlace","fr":"Renouveler le lien","pt":"Renovar link","zh":"更新链接","ru":"Обновить ссылку","nl":"Link vernieuwen","it":"Rinnova link","pl":"Odnów link","ja":"リンクを更新"},"copy":{"de":"Link kopieren","en":"Copy link","es":"Copiar enlace","fr":"Copier le lien","pt":"Copiar link","zh":"复制链接","ru":"Копировать ссылку","nl":"Link kopiëren","it":"Copia link","pl":"Kopiuj link","ja":"リンクをコピー"},"local":{"de":"Bitte die Nextcloud-Adresse öffnen","en":"Open your Nextcloud address","es":"Abre tu dirección de Nextcloud","fr":"Ouvrez votre adresse Nextcloud","pt":"Abra o endereço do Nextcloud","zh":"请打开 Nextcloud 地址","ru":"Откройте адрес Nextcloud","nl":"Open je Nextcloud-adres","it":"Apri il tuo indirizzo Nextcloud","pl":"Otwórz adres Nextcloud","ja":"Nextcloudのアドレスを開いてください"},"round":{"de":"Runde","en":"Round","es":"Ronda","fr":"Ronde","pt":"Rodada","zh":"轮次","ru":"Тур","nl":"Ronde","it":"Turno","pl":"Runda","ja":"ラウンド"},"board":{"de":"Brett","en":"Board","es":"Tablero","fr":"Échiquier","pt":"Tabuleiro","zh":"棋盘","ru":"Доска","nl":"Bord","it":"Scacchiera","pl":"Szachownica","ja":"対局台"},"boards":{"de":"Bretter (0 = alle)","en":"Boards (0 = all)","es":"Tableros (0 = todos)","fr":"Échiquiers (0 = tous)","pt":"Tabuleiros (0 = todos)","zh":"棋盘数（0 为全部）","ru":"Доски (0 = все)","nl":"Borden (0 = alle)","it":"Scacchiere (0 = tutte)","pl":"Szachownice (0 = wszystkie)","ja":"台数（0＝すべて）"},"draw":{"de":"Nächste Runde auslosen","en":"Pair next round","es":"Sortear siguiente ronda","fr":"Tirer la ronde suivante","pt":"Sortear próxima rodada","zh":"下一轮配对","ru":"Жеребьёвка следующего тура","nl":"Volgende ronde indelen","it":"Abbina prossimo turno","pl":"Losuj kolejną rundę","ja":"次の組み合わせ"},"standings":{"de":"Rangliste","en":"Standings","es":"Clasificación","fr":"Classement","pt":"Classificação","zh":"排名","ru":"Таблица","nl":"Ranglijst","it":"Classifica","pl":"Ranking","ja":"順位表"},"points":{"de":"Punkte","en":"Points","es":"Puntos","fr":"Points","pt":"Pontos","zh":"积分","ru":"Очки","nl":"Punten","it":"Punti","pl":"Punkty","ja":"得点"},"settings":{"de":"Spieler und Einstellungen","en":"Players and settings","es":"Jugadores y ajustes","fr":"Joueurs et réglages","pt":"Jogadores e ajustes","zh":"棋手和设置","ru":"Игроки и настройки","nl":"Spelers en instellingen","it":"Giocatori e impostazioni","pl":"Gracze i ustawienia","ja":"参加者と設定"},"fair":{"de":"Ähnliche Spielstärke","en":"Similar strength","es":"Nivel similar","fr":"Niveau similaire","pt":"Nível semelhante","zh":"实力相近","ru":"Близкая сила","nl":"Gelijke sterkte","it":"Livello simile","pl":"Podobny poziom","ja":"同程度の棋力"},"swiss":{"de":"Schweizer System","en":"Swiss system","es":"Sistema suizo","fr":"Système suisse","pt":"Sistema suíço","zh":"瑞士制","ru":"Швейцарская система","nl":"Zwitsers systeem","it":"Sistema svizzero","pl":"System szwajcarski","ja":"スイス式"},"rr":{"de":"Jeder gegen jeden","en":"Round robin","es":"Todos contra todos","fr":"Toutes rondes","pt":"Todos contra todos","zh":"单循环","ru":"Круговая система","nl":"Iedereen tegen iedereen","it":"Girone all’italiana","pl":"Każdy z każdym","ja":"総当たり"},"add":{"de":"Hinzufügen","en":"Add","es":"Añadir","fr":"Ajouter","pt":"Adicionar","zh":"添加","ru":"Добавить","nl":"Toevoegen","it":"Aggiungi","pl":"Dodaj","ja":"追加"},"save":{"de":"Speichern","en":"Save","es":"Guardar","fr":"Enregistrer","pt":"Salvar","zh":"保存","ru":"Сохранить","nl":"Opslaan","it":"Salva","pl":"Zapisz","ja":"保存"},"archive":{"de":"Frühere Runden","en":"Previous rounds","es":"Rondas anteriores","fr":"Rondes précédentes","pt":"Rodadas anteriores","zh":"往轮","ru":"Прошлые туры","nl":"Eerdere rondes","it":"Turni precedenti","pl":"Poprzednie rundy","ja":"過去のラウンド"},"undo":{"de":"Runde zurücknehmen","en":"Undo round","es":"Deshacer ronda","fr":"Annuler la ronde","pt":"Desfazer rodada","zh":"撤销该轮","ru":"Отменить тур","nl":"Ronde terugdraaien","it":"Annulla turno","pl":"Cofnij rundę","ja":"ラウンドを取り消す"},"end":{"de":"Turnierdaten löschen und neu starten","en":"Delete tournament data and restart","es":"Borrar el torneo y reiniciar","fr":"Supprimer le tournoi et recommencer","pt":"Apagar torneio e reiniciar","zh":"清除赛事数据并重启","ru":"Удалить данные турнира и начать заново","nl":"Toernooigegevens wissen en opnieuw beginnen","it":"Elimina i dati e ricomincia","pl":"Usuń dane turnieju i zacznij od nowa","ja":"大会データを削除して再開"},"export":{"de":"Statistik herunterladen","en":"Download statistics","es":"Descargar estadísticas","fr":"Télécharger les statistiques","pt":"Baixar estatísticas","zh":"下载统计","ru":"Скачать статистику","nl":"Statistieken downloaden","it":"Scarica statistiche","pl":"Pobierz statystyki","ja":"統計をダウンロード"},"bye":{"de":"Freilos","en":"Bye","es":"Descanso","fr":"Exemption","pt":"Folga","zh":"轮空","ru":"Свободный тур","nl":"Vrijstelling","it":"Riposo","pl":"Wolny los","ja":"不戦勝"},"watch":{"de":"Wartesaal","en":"Waiting room","es":"Sala de espera","fr":"Salle d’attente","pt":"Sala de espera","zh":"等候室","ru":"Зал ожидания","nl":"Wachtkamer","it":"Sala d’attesa","pl":"Poczekalnia","ja":"待合室"},"win":{"de":"Gewonnen","en":"Won","es":"Victoria","fr":"Victoire","pt":"Vitória","zh":"胜","ru":"Победа","nl":"Gewonnen","it":"Vittoria","pl":"Wygrana","ja":"勝ち"},"loss":{"de":"Verloren","en":"Lost","es":"Derrota","fr":"Défaite","pt":"Derrota","zh":"负","ru":"Поражение","nl":"Verloren","it":"Sconfitta","pl":"Przegrana","ja":"負け"},"confirm":{"de":"Bestätigen","en":"Confirm","es":"Confirmar","fr":"Confirmer","pt":"Confirmar","zh":"确认","ru":"Подтвердить","nl":"Bevestigen","it":"Conferma","pl":"Potwierdź","ja":"確定"},"report":{"de":"Gemeldet","en":"Reported","es":"Comunicado","fr":"Signalé","pt":"Informado","zh":"已上报","ru":"Сообщено","nl":"Gemeld","it":"Segnalato","pl":"Zgłoszono","ja":"報告済み"},"clock":{"de":"Schachuhr","en":"Chess clock","es":"Reloj de ajedrez","fr":"Pendule","pt":"Relógio de xadrez","zh":"棋钟","ru":"Шахматные часы","nl":"Schaakklok","it":"Orologio","pl":"Zegar szachowy","ja":"対局時計"},"rotate":{"de":"Drehen","en":"Rotate","es":"Girar","fr":"Retourner","pt":"Girar","zh":"旋转","ru":"Повернуть","nl":"Draaien","it":"Ruota","pl":"Obróć","ja":"回転"},"pause":{"de":"Pause","en":"Pause","es":"Pausa","fr":"Pause","pt":"Pausa","zh":"暂停","ru":"Пауза","nl":"Pauze","it":"Pausa","pl":"Pauza","ja":"一時停止"},"start":{"de":"Start","en":"Start","es":"Iniciar","fr":"Démarrer","pt":"Iniciar","zh":"开始","ru":"Старт","nl":"Start","it":"Avvia","pl":"Start","ja":"開始"},"reset":{"de":"Zurücksetzen","en":"Reset","es":"Restablecer","fr":"Réinitialiser","pt":"Redefinir","zh":"重置","ru":"Сбросить","nl":"Herstellen","it":"Reimposta","pl":"Resetuj","ja":"リセット"},"tap":{"de":"Nach dem Zug antippen","en":"Tap after moving","es":"Toca tras mover","fr":"Toucher après le coup","pt":"Toque após jogar","zh":"落子后点击","ru":"Нажмите после хода","nl":"Tik na je zet","it":"Tocca dopo la mossa","pl":"Dotknij po ruchu","ja":"指した後にタップ"},"flag":{"de":"Zeit abgelaufen","en":"Time is up","es":"Tiempo agotado","fr":"Temps écoulé","pt":"Tempo esgotado","zh":"超时","ru":"Время вышло","nl":"Tijd voorbij","it":"Tempo scaduto","pl":"Koniec czasu","ja":"時間切れ"},"back":{"de":"Zurück","en":"Back","es":"Volver","fr":"Retour","pt":"Voltar","zh":"返回","ru":"Назад","nl":"Terug","it":"Indietro","pl":"Wstecz","ja":"戻る"},"expired":{"de":"Zugang abgelaufen. Bitte erneut scannen.","en":"Access expired. Scan again.","es":"Acceso caducado. Escanea de nuevo.","fr":"Accès expiré. Scannez à nouveau.","pt":"Acesso expirado. Leia novamente.","zh":"访问已过期，请重新扫码。","ru":"Доступ истёк. Отсканируйте снова.","nl":"Toegang verlopen. Scan opnieuw.","it":"Accesso scaduto. Scansiona di nuovo.","pl":"Dostęp wygasł. Zeskanuj ponownie.","ja":"期限切れです。再度読み取ってください。"},"changed":{"de":"Stand geändert. Bitte erneut prüfen.","en":"State changed. Check again.","es":"Cambios recientes. Revisa de nuevo.","fr":"Situation modifiée. Vérifiez à nouveau.","pt":"Alteração recente. Confira novamente.","zh":"状态已改变，请重新检查。","ru":"Данные изменились. Проверьте снова.","nl":"Gewijzigd. Controleer opnieuw.","it":"Dati aggiornati. Ricontrolla.","pl":"Dane zmienione. Sprawdź ponownie.","ja":"更新されました。再確認してください。"},"duplicate":{"de":"Name schon vergeben","en":"Name already taken","es":"Nombre en uso","fr":"Nom déjà utilisé","pt":"Nome em uso","zh":"名字已被使用","ru":"Имя занято","nl":"Naam al in gebruik","it":"Nome già in uso","pl":"Nazwa zajęta","ja":"使用中の名前"},"invalid":{"de":"Eingabe prüfen","en":"Check your input","es":"Revisa los datos","fr":"Vérifiez la saisie","pt":"Confira os dados","zh":"请检查输入","ru":"Проверьте ввод","nl":"Controleer de invoer","it":"Controlla i dati","pl":"Sprawdź dane","ja":"入力を確認"},"limit":{"de":"Grenze erreicht","en":"Limit reached","es":"Límite alcanzado","fr":"Limite atteinte","pt":"Limite atingido","zh":"达到上限","ru":"Достигнут лимит","nl":"Limiet bereikt","it":"Limite raggiunto","pl":"Osiągnięto limit","ja":"上限に達しました"},"unfinished":{"de":"Ergebnisse fehlen","en":"Missing results","es":"Faltan resultados","fr":"Résultats manquants","pt":"Faltam resultados","zh":"尚缺赛果","ru":"Не все результаты","nl":"Resultaten ontbreken","it":"Risultati mancanti","pl":"Brak wyników","ja":"未入力の結果あり"},"offline":{"de":"Verbindung prüfen","en":"Check connection","es":"Comprueba la conexión","fr":"Vérifiez la connexion","pt":"Verifique a conexão","zh":"请检查网络","ru":"Проверьте соединение","nl":"Controleer verbinding","it":"Verifica connessione","pl":"Sprawdź połączenie","ja":"接続を確認"},"leave":{"de":"Abmelden","en":"Sign out","es":"Salir","fr":"Déconnexion","pt":"Sair","zh":"退出","ru":"Выйти","nl":"Afmelden","it":"Esci","pl":"Wyloguj","ja":"ログアウト"},"markAway":{"de":"Abwesend melden","en":"Mark absent","es":"Marcar ausente","fr":"Signaler absent","pt":"Marcar ausência","zh":"标记缺席","ru":"Отметить отсутствие","nl":"Afwezig melden","it":"Segna assente","pl":"Oznacz nieobecność","ja":"欠席にする"},"absent":{"de":"Abwesend","en":"Absent","es":"Ausente","fr":"Absent","pt":"Ausente","zh":"缺席","ru":"Отсутствует","nl":"Afwezig","it":"Assente","pl":"Nieobecność","ja":"欠席中"},"return":{"de":"Wieder dabei","en":"Mark present","es":"Reincorporar","fr":"Réintégrer","pt":"Reintegrar","zh":"恢复参赛","ru":"Вернуть в игру","nl":"Weer aanwezig","it":"Riammetti","pl":"Przywróć do gry","ja":"参加に戻す"},"nextDraw":{"de":"Änderungen gelten ab der nächsten Auslosung.","en":"Changes apply from the next draw.","es":"Los cambios se aplican al próximo sorteo.","fr":"Les changements prennent effet au prochain tirage.","pt":"As alterações valem a partir do próximo sorteio.","zh":"更改从下一轮配对起生效。","ru":"Изменения вступят в силу со следующей жеребьёвки.","nl":"Wijzigingen gelden vanaf de volgende loting.","it":"Le modifiche valgono dal prossimo sorteggio.","pl":"Zmiany obowiązują od następnego losowania.","ja":"変更は次の組み合わせから適用されます。"},"defaultTitle":{"de":"Schachturnier","en":"Chess tournament","es":"Torneo de ajedrez","fr":"Tournoi d’échecs","pt":"Torneio de xadrez","zh":"国际象棋比赛","ru":"Шахматный турнир","nl":"Schaaktoernooi","it":"Torneo di scacchi","pl":"Turniej szachowy","ja":"チェス大会"},"eloKnown":{"de":"Elo (falls bekannt)","en":"Elo (if known)","es":"Elo (si la tienes)","fr":"Elo (si connu)","pt":"Elo (se souber)","zh":"Elo（如有）","ru":"Эло (если есть)","nl":"Elo (indien bekend)","it":"Elo (se nota)","pl":"Elo (jeśli znasz)","ja":"Elo（わかれば）"},"level":{"de":"… sonst: Wie stark spielst du?","en":"… otherwise: how strong are you?","es":"… si no: ¿qué nivel tienes?","fr":"… sinon : quel est ton niveau ?","pt":"… senão: qual é o seu nível?","zh":"……否则：你的水平如何？","ru":"… иначе: насколько сильно вы играете?","nl":"… anders: hoe sterk speel je?","it":"… altrimenti: quanto sei forte?","pl":"… inaczej: jak mocno grasz?","ja":"…なければ：あなたの棋力は？"},"eloHint":{"de":"Elo bekannt (Verein, DWZ)? Eintragen. Sonst die Spielstärke wählen, dann wird geschätzt. Online-Zahlen liegen meist höher als eine echte Elo.","en":"Know your Elo (club, federation)? Enter it. Otherwise pick a level and it will be estimated. Online ratings are usually higher than a real Elo.","es":"¿Conoces tu Elo (club, federación)? Escríbelo. Si no, elige un nivel y se estimará. Las puntuaciones online suelen ser más altas que un Elo real.","fr":"Tu connais ton Elo (club, fédération) ? Saisis-le. Sinon, choisis un niveau pour une estimation. Les classements en ligne sont souvent plus élevés qu’un vrai Elo.","pt":"Sabe seu Elo (clube, federação)? Digite. Senão, escolha um nível para estimar. Ratings online costumam ser mais altos que um Elo real.","zh":"知道自己的等级分（俱乐部、协会）？请填写。否则选择水平进行估算。网络积分通常高于真实等级分。","ru":"Знаете своё Эло (клуб, федерация)? Впишите. Иначе выберите уровень — он будет оценён. Онлайн-рейтинги обычно выше настоящего Эло.","nl":"Ken je je Elo (club, bond)? Vul hem in. Kies anders een niveau, dan wordt het geschat. Online-ratings liggen meestal hoger dan een echte Elo.","it":"Conosci il tuo Elo (club, federazione)? Inseriscilo. Altrimenti scegli un livello e verrà stimato. I punteggi online sono di solito più alti di un vero Elo.","pl":"Znasz swój ranking Elo (klub, związek)? Wpisz go. Inaczej wybierz poziom, a zostanie oszacowany. Rankingi online są zwykle wyższe niż prawdziwe Elo.","ja":"Elo（クラブ・連盟）がわかれば入力。なければ棋力を選ぶと推定します。オンラインのレーティングは実際のEloより高めです。"},"lv0":{"de":"Stärke schätzen …","en":"Estimate strength …","es":"Estimar nivel …","fr":"Estimer le niveau …","pt":"Estimar nível …","zh":"估算水平……","ru":"Оценить силу …","nl":"Sterkte schatten …","it":"Stima il livello …","pl":"Oszacuj siłę …","ja":"棋力を推定…"},"lv600":{"de":"Anfänger: kennt die Regeln","en":"Beginner: knows the rules","es":"Principiante: conoce las reglas","fr":"Débutant : connaît les règles","pt":"Iniciante: conhece as regras","zh":"新手：懂规则","ru":"Новичок: знает правила","nl":"Beginner: kent de regels","it":"Principiante: conosce le regole","pl":"Początkujący: zna zasady","ja":"初心者：ルールを知っている"},"lv800":{"de":"Kind / spielt selten","en":"Child / plays rarely","es":"Niño / juega poco","fr":"Enfant / joue rarement","pt":"Criança / joga pouco","zh":"儿童／很少下棋","ru":"Ребёнок / играет редко","nl":"Kind / speelt zelden","it":"Bambino / gioca di rado","pl":"Dziecko / gra rzadko","ja":"子ども／たまに指す"},"lv1000":{"de":"Hobby: spielt ab und zu","en":"Hobby: plays now and then","es":"Aficionado: juega de vez en cuando","fr":"Loisir : joue de temps en temps","pt":"Hobby: joga de vez em quando","zh":"业余：偶尔下棋","ru":"Любитель: играет иногда","nl":"Hobby: speelt af en toe","it":"Hobby: gioca ogni tanto","pl":"Hobby: gra od czasu do czasu","ja":"趣味：ときどき指す"},"lv1200":{"de":"Regelmäßig, auch online","en":"Regularly, also online","es":"Con regularidad, también online","fr":"Régulièrement, aussi en ligne","pt":"Regularmente, também online","zh":"经常下，也在网上","ru":"Регулярно, в том числе онлайн","nl":"Regelmatig, ook online","it":"Regolarmente, anche online","pl":"Regularnie, także online","ja":"定期的に、オンラインでも"},"lv1450":{"de":"Vereinsspieler","en":"Club player","es":"Jugador de club","fr":"Joueur de club","pt":"Jogador de clube","zh":"俱乐部棋手","ru":"Клубный игрок","nl":"Clubspeler","it":"Giocatore di club","pl":"Zawodnik klubowy","ja":"クラブ所属"},"lv1700":{"de":"Starker Vereinsspieler","en":"Strong club player","es":"Jugador de club fuerte","fr":"Bon joueur de club","pt":"Jogador de clube forte","zh":"强俱乐部棋手","ru":"Сильный клубный игрок","nl":"Sterke clubspeler","it":"Giocatore di club forte","pl":"Silny zawodnik klubowy","ja":"強いクラブ所属"},"lv2000":{"de":"Sehr stark","en":"Very strong","es":"Muy fuerte","fr":"Très fort","pt":"Muito forte","zh":"非常强","ru":"Очень сильно","nl":"Zeer sterk","it":"Molto forte","pl":"Bardzo silny","ja":"とても強い"},"chance":{"de":"Gewinnchance Weiß {n} %","en":"White wins {n} %","es":"Victoria blancas {n} %","fr":"Chances des Blancs {n} %","pt":"Chance das brancas {n} %","zh":"白方胜率 {n}%","ru":"Шансы белых {n} %","nl":"Winkans wit {n} %","it":"Vittoria bianco {n} %","pl":"Szansa białych {n} %","ja":"白の勝率 {n}%"},"tense":{"de":"spannend","en":"close","es":"reñida","fr":"serrée","pt":"equilibrada","zh":"势均力敌","ru":"напряжённо","nl":"spannend","it":"combattuta","pl":"wyrównana","ja":"接戦"},"open":{"de":"offen","en":"open","es":"abierta","fr":"ouverte","pt":"aberta","zh":"有悬念","ru":"открыто","nl":"open","it":"aperta","pl":"otwarta","ja":"互角寄り"},"fav":{"de":"klarer Favorit","en":"clear favourite","es":"favorito claro","fr":"net favori","pt":"favorito claro","zh":"明显占优","ru":"явный фаворит","nl":"duidelijke favoriet","it":"netto favorito","pl":"wyraźny faworyt","ja":"本命あり"},"watching":{"de":"Schauen diese Runde zu: {names}","en":"Watching this round: {names}","es":"Miran esta ronda: {names}","fr":"Regardent cette ronde : {names}","pt":"Assistem nesta rodada: {names}","zh":"本轮观战：{names}","ru":"В этом туре смотрят: {names}","nl":"Kijken deze ronde: {names}","it":"Guardano questo turno: {names}","pl":"Oglądają tę rundę: {names}","ja":"このラウンドは観戦：{names}"},"pending":{"de":"Warten auf Bestätigung: {n}","en":"Awaiting confirmation: {n}","es":"Pendientes de confirmar: {n}","fr":"En attente de confirmation : {n}","pt":"Aguardando confirmação: {n}","zh":"待确认：{n}","ru":"Ждут подтверждения: {n}","nl":"Wachten op bevestiging: {n}","it":"In attesa di conferma: {n}","pl":"Czeka na potwierdzenie: {n}","ja":"確認待ち：{n}"},"confirmAll":{"de":"Alle {n} übereinstimmenden bestätigen","en":"Confirm all {n} matching","es":"Confirmar las {n} coincidentes","fr":"Confirmer les {n} concordants","pt":"Confirmar os {n} coincidentes","zh":"确认全部 {n} 个一致结果","ru":"Подтвердить все {n} совпадающих","nl":"Alle {n} overeenkomende bevestigen","it":"Conferma tutti i {n} concordi","pl":"Potwierdź wszystkie {n} zgodne","ja":"一致した {n} 件をすべて確認"},"bhz":{"de":"Bhz","en":"Bhz","es":"Bhz","fr":"Bhz","pt":"Bhz","zh":"布赫","ru":"Бх","nl":"Bhz","it":"Bhz","pl":"Bhz","ja":"Bhz"},"bhzLong":{"de":"Buchholz: Summe der Punkte aller Gegner","en":"Buchholz: sum of all opponents’ points","es":"Buchholz: suma de puntos de los rivales","fr":"Buchholz : somme des points des adversaires","pt":"Buchholz: soma dos pontos dos adversários","zh":"布赫霍尔茨：所有对手积分之和","ru":"Бухгольц: сумма очков всех соперников","nl":"Buchholz: som van de punten van alle tegenstanders","it":"Buchholz: somma dei punti degli avversari","pl":"Buchholz: suma punktów wszystkich rywali","ja":"ブッフホルツ：全対戦相手の得点合計"},"games":{"de":"Partien","en":"Games","es":"Partidas","fr":"Parties","pt":"Partidas","zh":"对局","ru":"Партии","nl":"Partijen","it":"Partite","pl":"Partie","ja":"対局"},"hintFair":{"de":"Punkte · Siege · Elo","en":"Points · wins · Elo","es":"Puntos · victorias · Elo","fr":"Points · victoires · Elo","pt":"Pontos · vitórias · Elo","zh":"积分 · 胜局 · 等级分","ru":"Очки · победы · Эло","nl":"Punten · winst · Elo","it":"Punti · vittorie · Elo","pl":"Punkty · wygrane · Elo","ja":"得点・勝数・Elo"},"hintSwiss":{"de":"Punkte · Buchholz · Elo","en":"Points · Buchholz · Elo","es":"Puntos · Buchholz · Elo","fr":"Points · Buchholz · Elo","pt":"Pontos · Buchholz · Elo","zh":"积分 · 布赫霍尔茨 · 等级分","ru":"Очки · Бухгольц · Эло","nl":"Punten · Buchholz · Elo","it":"Punti · Buchholz · Elo","pl":"Punkty · Buchholz · Elo","ja":"得点・ブッフホルツ・Elo"},"legend":{"de":"So gibt es Punkte","en":"How points work","es":"Así se puntúa","fr":"Comment on marque","pt":"Como pontuar","zh":"积分规则","ru":"Как начисляются очки","nl":"Zo krijg je punten","it":"Come si fanno punti","pl":"Jak zdobywa się punkty","ja":"得点のしくみ"},"bonusText":{"de":"Mut-Bonus: Gegen Stärkere gibt es je 100 Elo Unterschied +1 beim Sieg und +½ beim Remis (höchstens +3 / +1½). Ein Sieg gegen viel Stärkere bringt bis zu 5 Punkte.","en":"Courage bonus: against stronger players you get +1 per 100 Elo difference for a win and +½ for a draw (max +3 / +1½). A win against much stronger players earns up to 5 points.","es":"Bonus de valor: contra rivales más fuertes, +1 por cada 100 Elo de diferencia al ganar y +½ al empatar (máx. +3 / +1½). Ganar a alguien mucho más fuerte da hasta 5 puntos.","fr":"Bonus de courage : contre plus fort, +1 par tranche de 100 Elo d’écart en cas de victoire et +½ en cas de nulle (max. +3 / +1½). Battre bien plus fort rapporte jusqu’à 5 points.","pt":"Bônus de coragem: contra mais fortes, +1 a cada 100 Elo de diferença na vitória e +½ no empate (máx. +3 / +1½). Vencer alguém bem mais forte vale até 5 pontos.","zh":"勇气加分：对阵更强对手时，每相差100分，胜局+1，和局+½（最多+3／+1½）。战胜强得多的对手最多得5分。","ru":"Бонус за смелость: против более сильных за каждые 100 Эло разницы +1 за победу и +½ за ничью (максимум +3 / +1½). Победа над гораздо более сильным даёт до 5 очков.","nl":"Moedbonus: tegen sterkeren krijg je per 100 Elo verschil +1 bij winst en +½ bij remise (maximaal +3 / +1½). Winst tegen veel sterkeren levert tot 5 punten op.","it":"Bonus coraggio: contro avversari più forti, +1 ogni 100 Elo di differenza in caso di vittoria e +½ in caso di patta (max +3 / +1½). Battere uno molto più forte vale fino a 5 punti.","pl":"Premia za odwagę: z silniejszymi za każde 100 Elo różnicy +1 za wygraną i +½ za remis (maks. +3 / +1½). Wygrana z dużo silniejszym daje do 5 punktów.","ja":"勇気ボーナス：格上相手には Elo差100ごとに勝ちで+1、引き分けで+½（最大+3／+1½）。格上に勝てば最大5点。"},"eloTitle":{"de":"So rechnet die Elo","en":"How Elo is calculated","es":"Así se calcula el Elo","fr":"Comment l’Elo est calculé","pt":"Como o Elo é calculado","zh":"等级分如何计算","ru":"Как считается Эло","nl":"Zo wordt de Elo berekend","it":"Come si calcola l’Elo","pl":"Jak liczy się Elo","ja":"Eloの計算方法"},"eloText":{"de":"Vor jeder Partie wird erwartet: E = 1 / (1 + 10^((Gegner − eigene Elo) / 400)). Danach ändert sich die Elo um {k} × (Ergebnis − E), mit Sieg = 1, Remis = ½, Niederlage = 0. Ein Freilos bringt Punkte, aber keine Elo.","en":"Before each game the expectation is E = 1 / (1 + 10^((opponent − own Elo) / 400)). Afterwards Elo changes by {k} × (result − E), with win = 1, draw = ½, loss = 0. A bye gives points but no Elo.","es":"Antes de cada partida se espera E = 1 / (1 + 10^((rival − Elo propio) / 400)). Después el Elo cambia {k} × (resultado − E), con victoria = 1, tablas = ½, derrota = 0. Un descanso da puntos pero no Elo.","fr":"Avant chaque partie, on attend E = 1 / (1 + 10^((adversaire − Elo propre) / 400)). Ensuite l’Elo varie de {k} × (résultat − E), avec victoire = 1, nulle = ½, défaite = 0. Une exemption donne des points mais pas d’Elo.","pt":"Antes de cada partida espera-se E = 1 / (1 + 10^((adversário − Elo próprio) / 400)). Depois o Elo muda {k} × (resultado − E), com vitória = 1, empate = ½, derrota = 0. Uma folga dá pontos, mas não Elo.","zh":"每局前的期望值：E = 1 / (1 + 10^((对手 − 自己) / 400))。赛后等级分变化 {k} × (结果 − E)，胜 = 1，和 = ½，负 = 0。轮空得分但不计等级分。","ru":"Перед каждой партией ожидание E = 1 / (1 + 10^((соперник − своё Эло) / 400)). После Эло меняется на {k} × (результат − E): победа = 1, ничья = ½, поражение = 0. Свободный тур даёт очки, но не Эло.","nl":"Voor elke partij is de verwachting E = 1 / (1 + 10^((tegenstander − eigen Elo) / 400)). Daarna verandert de Elo met {k} × (resultaat − E), met winst = 1, remise = ½, verlies = 0. Een vrije ronde geeft punten maar geen Elo.","it":"Prima di ogni partita l’attesa è E = 1 / (1 + 10^((avversario − proprio Elo) / 400)). Poi l’Elo cambia di {k} × (risultato − E), con vittoria = 1, patta = ½, sconfitta = 0. Un turno di riposo dà punti ma non Elo.","pl":"Przed każdą partią oczekiwanie to E = 1 / (1 + 10^((rywal − własne Elo) / 400)). Potem Elo zmienia się o {k} × (wynik − E): wygrana = 1, remis = ½, porażka = 0. Wolny los daje punkty, ale nie Elo.","ja":"各対局前の期待値：E = 1 / (1 + 10^((相手 − 自分のElo) / 400))。対局後 Elo は {k} × (結果 − E) だけ変化（勝ち = 1、引き分け = ½、負け = 0）。不戦勝は得点のみで Elo は変わりません。"},"scoring":{"de":"Punkte-Wertung","en":"Scoring","es":"Puntuación","fr":"Barème","pt":"Pontuação","zh":"计分方式","ru":"Начисление очков","nl":"Puntentelling","it":"Punteggio","pl":"Punktacja","ja":"得点方式"},"bonus":{"de":"Mit Mut-Bonus gegen Stärkere","en":"With courage bonus against stronger players","es":"Con bonus de valor contra más fuertes","fr":"Avec bonus de courage contre plus fort","pt":"Com bônus de coragem contra mais fortes","zh":"对强者有勇气加分","ru":"С бонусом за смелость против сильных","nl":"Met moedbonus tegen sterkeren","it":"Con bonus coraggio contro i più forti","pl":"Z premią za odwagę z silniejszymi","ja":"格上相手に勇気ボーナス"},"classic":{"de":"Klassisch 1 – ½ – 0","en":"Classic 1 – ½ – 0","es":"Clásica 1 – ½ – 0","fr":"Classique 1 – ½ – 0","pt":"Clássica 1 – ½ – 0","zh":"经典 1 – ½ – 0","ru":"Классика 1 – ½ – 0","nl":"Klassiek 1 – ½ – 0","it":"Classico 1 – ½ – 0","pl":"Klasyczna 1 – ½ – 0","ja":"クラシック 1 – ½ – 0"},"kf":{"de":"K-Faktor (Elo-Tempo)","en":"K-factor (Elo speed)","es":"Factor K (velocidad Elo)","fr":"Facteur K (vitesse Elo)","pt":"Fator K (velocidade do Elo)","zh":"K 系数（等级分变化速度）","ru":"Коэффициент K (скорость Эло)","nl":"K-factor (Elo-tempo)","it":"Fattore K (velocità Elo)","pl":"Współczynnik K (tempo Elo)","ja":"K係数（Elo変動の速さ）"},"startElo":{"de":"Standard-Elo (ohne Angabe)","en":"Default Elo (if none given)","es":"Elo por defecto (sin dato)","fr":"Elo par défaut (sans saisie)","pt":"Elo padrão (sem informação)","zh":"默认等级分（未填写时）","ru":"Эло по умолчанию (если не указано)","nl":"Standaard-Elo (zonder opgave)","it":"Elo predefinito (se non indicato)","pl":"Domyślne Elo (bez podania)","ja":"既定のElo（未入力時）"},"tname":{"de":"Turniername (für Urkunden)","en":"Tournament name (for certificates)","es":"Nombre del torneo (para diplomas)","fr":"Nom du tournoi (pour les diplômes)","pt":"Nome do torneio (para certificados)","zh":"比赛名称（用于奖状）","ru":"Название турнира (для грамот)","nl":"Toernooinaam (voor oorkondes)","it":"Nome del torneo (per gli attestati)","pl":"Nazwa turnieju (na dyplomy)","ja":"大会名（賞状用）"},"remove":{"de":"Entfernen","en":"Remove","es":"Quitar","fr":"Retirer","pt":"Remover","zh":"移除","ru":"Удалить","nl":"Verwijderen","it":"Rimuovi","pl":"Usuń","ja":"削除"},"played":{"de":"Hat schon gespielt – bitte abwesend melden","en":"Has already played – mark as absent instead","es":"Ya ha jugado: márcalo como ausente","fr":"A déjà joué – le signaler absent","pt":"Já jogou – marque como ausente","zh":"已有对局——请标记为缺席","ru":"Уже играл(а) — отметьте как отсутствующего","nl":"Heeft al gespeeld – meld als afwezig","it":"Ha già giocato – segnalalo assente","pl":"Już grał(a) – oznacz jako nieobecny","ja":"対局済みです。欠席にしてください"},"finished":{"de":"Die Siegerehrung läuft","en":"The awards ceremony is on","es":"La entrega de premios está en curso","fr":"La remise des prix est en cours","pt":"A premiação está em andamento","zh":"颁奖进行中","ru":"Идёт награждение","nl":"De prijsuitreiking loopt","it":"La premiazione è in corso","pl":"Trwa ceremonia wręczenia nagród","ja":"表彰式の最中です"},"tabGame":{"de":"Mein Spiel","en":"My game","es":"Mi partida","fr":"Ma partie","pt":"Minha partida","zh":"我的对局","ru":"Моя партия","nl":"Mijn partij","it":"La mia partita","pl":"Moja partia","ja":"自分の対局"},"tabGames":{"de":"Meine Partien","en":"My games","es":"Mis partidas","fr":"Mes parties","pt":"Minhas partidas","zh":"我的全部对局","ru":"Мои партии","nl":"Mijn partijen","it":"Le mie partite","pl":"Moje partie","ja":"自分の全対局"},"place":{"de":"Platz {n} von {m}","en":"Place {n} of {m}","es":"Puesto {n} de {m}","fr":"Place {n} sur {m}","pt":"Lugar {n} de {m}","zh":"第 {n} 名／共 {m} 人","ru":"Место {n} из {m}","nl":"Plaats {n} van {m}","it":"Posto {n} di {m}","pl":"Miejsce {n} z {m}","ja":"{m} 人中 {n} 位"},"youPlay":{"de":"Du spielst {c}","en":"You play {c}","es":"Juegas con {c}","fr":"Tu joues les {c}","pt":"Você joga com as {c}","zh":"你执{c}","ru":"Вы играете за {c}","nl":"Je speelt met {c}","it":"Giochi con il {c}","pl":"Twoje bierki: {c}","ja":"あなたは{c}"},"vs":{"de":"gegen {n}","en":"vs {n}","es":"contra {n}","fr":"contre {n}","pt":"contra {n}","zh":"对手 {n}","ru":"против {n}","nl":"tegen {n}","it":"contro {n}","pl":"przeciw {n}","ja":"相手 {n}"},"noGames":{"de":"Noch keine Partie","en":"No games yet","es":"Aún no hay partidas","fr":"Pas encore de partie","pt":"Nenhuma partida ainda","zh":"还没有对局","ru":"Партий пока нет","nl":"Nog geen partij","it":"Ancora nessuna partita","pl":"Jeszcze brak partii","ja":"まだ対局はありません"},"zen":{"de":"Zen-Modus","en":"Zen mode","es":"Modo zen","fr":"Mode zen","pt":"Modo zen","zh":"禅模式","ru":"Дзен-режим","nl":"Zen-modus","it":"Modalità zen","pl":"Tryb zen","ja":"禅モード"},"zenOff":{"de":"Zen-Modus verlassen","en":"Leave zen mode","es":"Salir del modo zen","fr":"Quitter le mode zen","pt":"Sair do modo zen","zh":"退出禅模式","ru":"Выйти из дзен-режима","nl":"Zen-modus verlaten","it":"Esci dalla modalità zen","pl":"Wyjdź z trybu zen","ja":"禅モードを終了"},"full":{"de":"Vollbild","en":"Full screen","es":"Pantalla completa","fr":"Plein écran","pt":"Tela cheia","zh":"全屏","ru":"Полный экран","nl":"Volledig scherm","it":"Schermo intero","pl":"Pełny ekran","ja":"全画面"},"leader":{"de":"Die meisten Siege: {names} – {n}","en":"Most wins: {names} – {n}","es":"Más victorias: {names} – {n}","fr":"Le plus de victoires : {names} – {n}","pt":"Mais vitórias: {names} – {n}","zh":"胜局最多：{names} – {n}","ru":"Больше всех побед: {names} – {n}","nl":"Meeste overwinningen: {names} – {n}","it":"Più vittorie: {names} – {n}","pl":"Najwięcej wygranych: {names} – {n}","ja":"最多勝：{names} – {n}"},"noWin":{"de":"Noch keine Partie gewonnen.","en":"No game won yet.","es":"Aún nadie ha ganado.","fr":"Aucune partie gagnée pour l’instant.","pt":"Ninguém venceu ainda.","zh":"还没有人获胜。","ru":"Побед пока нет.","nl":"Nog niemand heeft gewonnen.","it":"Nessuna partita vinta finora.","pl":"Nikt jeszcze nie wygrał.","ja":"まだ勝者はいません。"},"roundDone":{"de":"Runde {n} beendet","en":"Round {n} finished","es":"Ronda {n} terminada","fr":"Ronde {n} terminée","pt":"Rodada {n} encerrada","zh":"第 {n} 轮结束","ru":"Тур {n} завершён","nl":"Ronde {n} klaar","it":"Turno {n} concluso","pl":"Runda {n} zakończona","ja":"第{n}ラウンド終了"},"gong":{"de":"Gong einschalten","en":"Turn on gong","es":"Activar gong","fr":"Activer le gong","pt":"Ligar gongo","zh":"开启锣声","ru":"Включить гонг","nl":"Gong aanzetten","it":"Attiva gong","pl":"Włącz gong","ja":"ゴングをオン"},"gongOn":{"de":"Gong an","en":"Gong on","es":"Gong activado","fr":"Gong activé","pt":"Gongo ligado","zh":"锣声已开","ru":"Гонг включён","nl":"Gong aan","it":"Gong attivo","pl":"Gong włączony","ja":"ゴング オン"},"ceremony":{"de":"Siegerehrung","en":"Awards ceremony","es":"Entrega de premios","fr":"Remise des prix","pt":"Premiação","zh":"颁奖","ru":"Награждение","nl":"Prijsuitreiking","it":"Premiazione","pl":"Dekoracja","ja":"表彰式"},"unfinish":{"de":"Siegerehrung zurücknehmen","en":"Undo awards ceremony","es":"Deshacer entrega de premios","fr":"Annuler la remise des prix","pt":"Desfazer premiação","zh":"撤销颁奖","ru":"Отменить награждение","nl":"Prijsuitreiking terugdraaien","it":"Annulla premiazione","pl":"Cofnij dekorację","ja":"表彰式を取り消す"},"congrats":{"de":"Herzlichen Glückwunsch!","en":"Congratulations!","es":"¡Enhorabuena!","fr":"Félicitations !","pt":"Parabéns!","zh":"恭喜！","ru":"Поздравляем!","nl":"Gefeliciteerd!","it":"Congratulazioni!","pl":"Gratulacje!","ja":"おめでとうございます！"},"potn":{"de":"Partie des Abends","en":"Game of the evening","es":"Partida de la noche","fr":"Partie de la soirée","pt":"Partida da noite","zh":"今晚最佳对局","ru":"Партия вечера","nl":"Partij van de avond","it":"Partita della serata","pl":"Partia wieczoru","ja":"今夜のベストゲーム"},"potnAsk":{"de":"Welche Partie war heute am spannendsten?","en":"Which game was the most exciting today?","es":"¿Qué partida fue la más emocionante hoy?","fr":"Quelle partie était la plus passionnante ?","pt":"Qual partida foi a mais emocionante hoje?","zh":"今天哪盘棋最精彩？","ru":"Какая партия сегодня была самой захватывающей?","nl":"Welke partij was vandaag het spannendst?","it":"Quale partita è stata la più emozionante oggi?","pl":"Która partia była dziś najciekawsza?","ja":"今日いちばん面白かった対局は？"},"votes":{"de":"Stimmen: {n}","en":"Votes: {n}","es":"Votos: {n}","fr":"Votes : {n}","pt":"Votos: {n}","zh":"票数：{n}","ru":"Голосов: {n}","nl":"Stemmen: {n}","it":"Voti: {n}","pl":"Głosy: {n}","ja":"投票数：{n}"},"voteNow":{"de":"Jetzt am Handy abstimmen!","en":"Vote on your phone now!","es":"¡Vota ahora en el móvil!","fr":"Votez maintenant sur votre téléphone !","pt":"Vote agora no celular!","zh":"现在用手机投票！","ru":"Голосуйте на телефоне!","nl":"Stem nu op je telefoon!","it":"Vota ora dal telefono!","pl":"Głosuj teraz na telefonie!","ja":"スマホで投票しよう！"},"ownGame":{"de":"deine Partie","en":"your game","es":"tu partida","fr":"ta partie","pt":"sua partida","zh":"你的对局","ru":"ваша партия","nl":"jouw partij","it":"la tua partita","pl":"twoja partia","ja":"自分の対局"},"thanks":{"de":"Danke für deine Stimme!","en":"Thanks for your vote!","es":"¡Gracias por tu voto!","fr":"Merci pour ton vote !","pt":"Obrigado pelo seu voto!","zh":"感谢投票！","ru":"Спасибо за ваш голос!","nl":"Bedankt voor je stem!","it":"Grazie per il voto!","pl":"Dzięki za głos!","ja":"投票ありがとう！"},"yourPlace":{"de":"Du bist {n}. geworden","en":"You finished in place {n}","es":"Has quedado en el puesto {n}","fr":"Tu termines {n}ᵉ","pt":"Você ficou em {n}º lugar","zh":"你获得第 {n} 名","ru":"Вы заняли {n}-е место","nl":"Je bent {n}e geworden","it":"Sei arrivato {n}°","pl":"Zająłeś {n}. miejsce","ja":"あなたは {n} 位でした"},"certs":{"de":"Urkunden drucken","en":"Print certificates","es":"Imprimir diplomas","fr":"Imprimer les diplômes","pt":"Imprimir certificados","zh":"打印奖状","ru":"Печать грамот","nl":"Oorkondes afdrukken","it":"Stampa attestati","pl":"Drukuj dyplomy","ja":"賞状を印刷"},"cert":{"de":"Urkunde","en":"Certificate","es":"Diploma","fr":"Diplôme","pt":"Certificado","zh":"奖状","ru":"Грамота","nl":"Oorkonde","it":"Attestato","pl":"Dyplom","ja":"賞状"},"awarded":{"de":"verliehen an","en":"awarded to","es":"otorgado a","fr":"décerné à","pt":"concedido a","zh":"授予","ru":"вручается","nl":"uitgereikt aan","it":"conferito a","pl":"przyznany dla","ja":"授与"},"placeN":{"de":"{n}. Platz von {m}","en":"Place {n} of {m}","es":"Puesto {n} de {m}","fr":"{n}ᵉ place sur {m}","pt":"{n}º lugar de {m}","zh":"第 {n} 名（共 {m} 人）","ru":"{n}-е место из {m}","nl":"{n}e plaats van {m}","it":"{n}° posto su {m}","pl":"{n}. miejsce z {m}","ja":"{m} 人中 {n} 位"},"bestWin":{"de":"Schönster Sieg: gegen {n}","en":"Best win: against {n}","es":"Mejor victoria: contra {n}","fr":"Plus belle victoire : contre {n}","pt":"Melhor vitória: contra {n}","zh":"最佳胜局：对 {n}","ru":"Лучшая победа: над {n}","nl":"Mooiste overwinning: tegen {n}","it":"Vittoria più bella: contro {n}","pl":"Najładniejsza wygrana: z {n}","ja":"ベストな勝利：対 {n}"},"potnWith":{"de":"Partie des Abends: gegen {n}","en":"Game of the evening: against {n}","es":"Partida de la noche: contra {n}","fr":"Partie de la soirée : contre {n}","pt":"Partida da noite: contra {n}","zh":"今晚最佳对局：对 {n}","ru":"Партия вечера: против {n}","nl":"Partij van de avond: tegen {n}","it":"Partita della serata: contro {n}","pl":"Partia wieczoru: z {n}","ja":"今夜のベストゲーム：対 {n}"},"signature":{"de":"Turnierleitung","en":"Tournament director","es":"Dirección del torneo","fr":"Direction du tournoi","pt":"Direção do torneio","zh":"比赛组委会","ru":"Судейская коллегия","nl":"Toernooileiding","it":"Direzione del torneo","pl":"Kierownictwo turnieju","ja":"大会運営"},"print":{"de":"Drucken / als PDF speichern","en":"Print / save as PDF","es":"Imprimir / guardar como PDF","fr":"Imprimer / enregistrer en PDF","pt":"Imprimir / salvar como PDF","zh":"打印／存为 PDF","ru":"Печать / сохранить как PDF","nl":"Afdrukken / als pdf opslaan","it":"Stampa / salva come PDF","pl":"Drukuj / zapisz jako PDF","ja":"印刷／PDFで保存"},"own.white":{"de":"Weiß","en":"White","es":"blancas","fr":"Blancs","pt":"brancas","zh":"白方","ru":"белых","nl":"Wit","it":"Bianco","pl":"Białe","ja":"白"},"own.black":{"de":"Schwarz","en":"Black","es":"negras","fr":"Noirs","pt":"pretas","zh":"黑方","ru":"чёрных","nl":"Zwart","it":"Nero","pl":"Czarne","ja":"黒"},"mt.draw":{"de":"Remis","en":"Draw","es":"Tablas","fr":"Nulle","pt":"Empate","zh":"和棋","ru":"Ничья","nl":"Remise","it":"Patta","pl":"Remis","ja":"引き分け"},"ng.time":{"de":"Bedenkzeit","en":"Time control","es":"Ritmo de juego","fr":"Cadence","pt":"Ritmo","zh":"用时","ru":"Контроль времени","nl":"Bedenktijd","it":"Tempo di riflessione","pl":"Tempo gry","ja":"持ち時間"}};
 /* ================= Icons: eine Linien-Icon-Familie für die ganze Oberfläche =================
    24er-Raster, 2 px Strich, runde Enden. icon('lock') liefert ein <svg>, icx('🔒') übersetzt ein
    früheres Emoji in das passende Icon (unbekannte Zeichen bleiben, wie sie sind). */
@@ -2700,33 +2786,58 @@ function icIn(n,cx,cy,s,col){const p=ICN[n];if(!p)return'';const k=s/24;return`<
 document.querySelectorAll('[data-symbol]').forEach(el=>{el.innerHTML=icon(el.dataset.symbol)})
 
 // Auslosung und Wertung aus dem eigenständigen Schachturnier.
+// Mut-Bonus: je 100 Elo, die der Gegner stärker ist, +1 beim Sieg und +½ beim Remis (höchstens +3 / +1½).
+const steps=(own,opp)=>Math.max(0,Math.min(3,Math.floor((opp-own)/100)));
+function ptsFor(sa,own,opp){
+  if(T.scoring==='classic')return sa;
+  const st=steps(own,opp);
+  return sa===1?2+st:sa===.5?1+st/2:0;
+}
+// Angezeigte Punkte: bei „Ähnliche Spielstärke“ die Wertungspunkte, sonst klassische Punkte.
+const shown=s=>T.mode==='fair'?s.tp:s.pts;
 function calc(){
-  const S={};
-  T.players.forEach(p=>S[p.id]={...p,elo:eloOf(p),pts:0,opp:[],w:0,d:0,l:0,white:0,black:0,last:'',bye:0,delta:0,games:0,watch:0,lastWatch:-9,lastOpp:null});
+  const S={},K=T.k||32;
+  T.players.forEach(p=>S[p.id]={...p,elo:eloOf(p),tp:0,best:null,hist:[],pts:0,opp:[],w:0,d:0,l:0,white:0,black:0,last:'',bye:0,delta:0,games:0,watch:0,lastWatch:-9,lastOpp:null});
   const snaps=[];
   T.rounds.forEach((round,ri)=>{
     const snap={};Object.values(S).forEach(s=>snap[s.id]=s.elo);snaps.push(snap);
     round.forEach(g=>{
       const a=S[g.w];if(!a)return;
       if(g.r==='watch'){a.watch++;a.lastWatch=ri;return}
-      if(!g.b){a.pts+=1;a.bye++;return}
+      if(!g.b){a.pts+=1;a.tp+=ptsFor(1,0,0);a.bye++;return}
       const b=S[g.b];if(!b)return;
       a.opp.push(b.id);b.opp.push(a.id);a.games++;b.games++;a.lastOpp=ri===T.rounds.length-1?b.id:a.lastOpp;b.lastOpp=ri===T.rounds.length-1?a.id:b.lastOpp;a.white++;b.black++;a.last='w';b.last='b';
       if(!g.r)return;
       const sa=g.r==='1'?1:g.r==='h'?.5:0;
       a.pts+=sa;b.pts+=1-sa;
+      const ga=ptsFor(sa,snap[a.id],snap[b.id]),gb=ptsFor(1-sa,snap[b.id],snap[a.id]);a.tp+=ga;b.tp+=gb;
+      a.hist.push({ri,o:b.name,c:'w',s:sa,p:ga});b.hist.push({ri,o:a.name,c:'b',s:1-sa,p:gb});
+      if(sa===1&&(!a.best||ga>a.best.p))a.best={p:ga,o:b.name};
+      if(sa===0&&(!b.best||gb>b.best.p))b.best={p:gb,o:a.name};
       if(sa===1){a.w++;b.l++}else if(sa===0){a.l++;b.w++}else{a.d++;b.d++}
       const ea=1/(1+10**((snap[b.id]-snap[a.id])/400));
-      const dA=32*(sa-ea);
+      const dA=K*(sa-ea);
       a.elo+=dA;b.elo-=dA;a.delta+=dA;b.delta-=dA;
     });
   });
   Object.values(S).forEach(s=>s.bhz=s.opp.reduce((t,o)=>t+(S[o]?S[o].pts:0),0));
   const fair=T.mode==='fair';
-  const list=Object.values(S).sort((x,y)=>fair?(y.elo-x.elo||y.pts-x.pts):(y.pts-x.pts||y.bhz-x.bhz||y.elo-x.elo)||x.name.localeCompare(y.name));
+  const list=Object.values(S).sort((x,y)=>(fair?(y.tp-x.tp||y.w-x.w||y.elo-x.elo):(y.pts-x.pts||y.bhz-x.bhz||y.elo-x.elo))||x.name.localeCompare(y.name));
   return {S,list,snaps};
 }
 const half=v=>String(v).replace(/^0\.5$/,'½').replace('.5','½');
+// Gewinnchance von Weiß zu Rundenbeginn und ihr Etikett.
+function chance(g,ri,snaps,S){
+  const sn=snaps[ri]||{},a=S[g.w],b=S[g.b];
+  const pc=Math.round(100/(1+10**(((sn[b.id]??b.elo)-(sn[a.id]??a.elo))/400)));
+  return {pc,tag:pc>=40&&pc<=60?'tense':pc>=25&&pc<=75?'open':'fav'};
+}
+// Partie des Abends: Summe je Partie, sortiert. Gleichstand an der Spitze ergibt keinen Sieger.
+function tally(S){
+  return Object.entries(T.tally||{}).map(([k,n])=>{const [ri,gi]=k.split('-').map(Number),g=(T.rounds[ri]||[])[gi];
+    return g&&g.b&&S[g.w]&&S[g.b]?{k,n,ri,g,a:S[g.w],b:S[g.b]}:null}).filter(Boolean).sort((x,y)=>y.n-x.n||x.ri-y.ri);
+}
+function potnWinner(S){const t=tally(S);return t.length&&(t.length===1||t[0].n>t[1].n)?t[0]:null}
 
 
 function pairSwiss(S){
@@ -2823,22 +2934,28 @@ function pairRR(){
 const $=id=>document.getElementById(id);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const lang=(new URLSearchParams(location.search).get('lang')||navigator.language).slice(0,2).toLowerCase();
-const t=k=>words[k]?.[lang]||words[k]?.en||k;
-const eloOf=p=>p.elo||1200;
+const t=(k,v={})=>(words[k]?.[lang]||words[k]?.en||k).replace(/\{(\w+)\}/g,(_,x)=>v[x]??'');
+// Ohne eigene Angabe gilt die Standard-Elo des Turniers.
+const eloOf=p=>p.elo??T?.start??1200;
 const scores={'1':'1 – 0','h':'½ – ½','0':'0 – 1'};
-const btn=(op,text,key='',cls='')=>`<button type="button" class="${cls}" data-op="${op}" data-key="${esc(key)}">${text}</button>`;
+// Spielstärke schätzen, wenn keine Elo bekannt ist (wie im eigenständigen Schachturnier).
+const LEVELS=[600,800,1000,1200,1450,1700,2000];
+const btn=(op,text,key='',cls='',extra='')=>`<button type="button" class="${cls}" data-op="${op}" data-key="${esc(key)}"${extra}>${text}</button>`;
 const params=new URLSearchParams(location.hash.slice(1));
 let room=params.get('room'), pass=params.get('join'), token=params.get('tv'), role, pid, T, busy=false, showElo=true;
+let zen=false, tab='game', seenRounds=-1, gongOn=false, audio=null;
 const storageKey='schachtrainer.tour.'+room;
 const tvSession=!!token;
 if(cfg.guest && !tvSession){
   try{token=localStorage.getItem(storageKey)}catch{}
 }
+try{tab=sessionStorage.getItem(storageKey+'.tab')||'game'}catch{}
 document.title=t('title')+' · Schachtrainer';
 document.documentElement.lang=lang;
 document.documentElement.style.setProperty('--scene','url("'+cfg.img+'")');
 const message=k=>{$('status').textContent=k?t(k):''};
 const local=['127.0.0.1','localhost','[::1]','0.0.0.0'].includes(location.hostname);
+const title=()=>T.title||t('defaultTitle');
 function link(type){
   const u=new URL(cfg.join,location.origin);
   u.hash=new URLSearchParams({room,[type]:T[type]});
@@ -2896,21 +3013,31 @@ function showCode(type){
     <div class="row">${btn(type==='tv'?'tv':'invite',t('renew'))}${type==='join'?btn('stop',t('stop')):''}</div>`;
   if(!modal.open)modal.showModal();
 }
+function levels(sel=''){
+  return `<option value="">${t('lv0')}</option>`+LEVELS.map(v=>`<option value="${v}" ${String(sel)===String(v)?'selected':''}>${t('lv'+v)} (~${v})</option>`).join('');
+}
 function fields(){
   return `<form id="signup"><label>${t('name')}<input name="name" maxlength="30" autocomplete="nickname" required></label>
-    <label>Elo<input name="elo" type="number" inputmode="numeric" min="100" max="3000" placeholder="1200"></label>
-    <button class="primary">${t(cfg.guest?'play':'add')}</button></form>`;
+    <label>${t('eloKnown')}<input name="elo" type="number" inputmode="numeric" min="100" max="3000"></label>
+    <label>${t('level')}<select name="lvl">${levels()}</select></label>
+    <button class="primary">${t(cfg.guest?'play':'add')}</button><small class="hint">${t('eloHint')}</small></form>`;
 }
 function registration(){
   $('nav').innerHTML='';
   $('page').innerHTML=`<article class="welcome"><header><h1>${t('title')}</h1>${t('guest')}</header>${fields()}</article>`;
 }
-function game(g,i,S,admin,current){
+function bar(g,ri,S,snaps){
+  const c=chance(g,ri,snaps,S);
+  return `<div class="odds"><span class="chance" style="--ui-width:${c.pc}%" role="img" aria-label="${t('chance',{n:c.pc})}"><span></span></span>
+    <small>${t('chance',{n:c.pc})} · <b class="tag ${c.tag}">${t(c.tag)}</b></small></div>`;
+}
+function game(g,i,S,admin,current,ri,snaps){
   const name=id=>esc(S[id].name);
-  if(!g.b)return `<p>${name(g.w)} · ${t(g.r)}</p>`;
+  if(g.r==='watch')return '';
+  if(!g.b)return `<p class="game">${name(g.w)} · ${t(g.r)}</p>`;
   const player=id=>`<span><i class="${id===g.w?'white':'black'}"></i>${name(id)} ${showElo?`<small>${Math.round(S[id].elo)}</small>`:''}</span>`;
   let actions='';
-  if(current&&!g.r&&role!=='tv')actions=btn('clock',t('clock'),g.gid);
+  if(current&&!g.r&&role!=='tv'&&!T.finished)actions=btn('clock',t('clock'),g.gid);
   if(admin){
     for(const v of ['1','h','0'])actions+=btn('result',scores[v],g.gid+':'+(g.r===v?'':v),g.r===v?'primary':'');
   }else if(g.r)actions=`<b>${scores[g.r]}</b>`;
@@ -2924,7 +3051,20 @@ function game(g,i,S,admin,current){
     if(admin&&reports.every(([,v])=>v===reports[0][1]))actions+=btn('result',t('confirm'),g.gid+':'+reports[0][1],'primary');
   }
   return `<div class="game"><small>${t('board')} ${i+1}</small><div class="duo">${player(g.w)}${player(g.b)}</div>
-    <div class="row">${actions}</div></div>`;
+    ${current&&!g.r?bar(g,ri,S,snaps):''}<div class="row">${actions}</div></div>`;
+}
+function watchers(round,S){
+  const names=round.filter(g=>g.r==='watch'&&S[g.w]).map(g=>esc(S[g.w].name));
+  return names.length?`<p class="watchers">${t('watching',{names:names.join(', ')})}</p>`:'';
+}
+function round(r,S,admin,ri,snaps){
+  return r.map((g,i)=>game(g,i,S,admin,true,ri,snaps)).join('')+watchers(r,S);
+}
+function pending(r){
+  const open=r.filter(g=>g.b&&!g.r&&Object.keys(g.p||{}).length);
+  const agreed=open.filter(g=>{const v=Object.values(g.p);return v.length===2&&v[0]===v[1]});
+  if(!open.length)return '';
+  return `<div class="pend" role="status"><span>${t('pending',{n:open.length})}</span>${agreed.length>1?btn('confirmAll',t('confirmAll',{n:agreed.length}),'','primary'):''}</div>`;
 }
 function controls(){
   const admin=role==='admin';
@@ -2934,20 +3074,113 @@ function controls(){
    <small>${t('guest')}</small><small>${t('until')} ${new Date(T.expires-1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</small>
    ${admin?btn('code',t('qr'),'join'):''}</div></article>`;
 }
+function legend(){
+  const row=T.scoring==='classic'?['1','½','0']:['2','1','0'];
+  return `<details class="legend"><summary>${t('legend')}</summary><div class="row3">${row.map((v,n)=>`<span><b>${v}</b>${t(['win','mt.draw','loss'][n])}</span>`).join('')}</div>
+    ${T.scoring==='classic'?'':`<p>${t('bonusText')}</p>`}</details>
+    <details class="legend"><summary>${t('eloTitle')}</summary><p>${t('eloText',{k:T.k||32})}</p></details>`;
+}
 function settings(){
   const mode=T.rounds.length?'':`<form id="setup">
    <select name="mode" aria-label="${t('settings')}">${['fair','swiss','rr'].map(k=>`<option value="${k}" ${T.mode===k?'selected':''}>${t(k)}</option>`).join('')}</select>
    <label>${t('boards')}<input type="number" name="boards" value="${T.boards}" min="0" max="32"></label>
    <label>${t('round')}<input type="number" name="total" value="${T.total}" min="1" max="64"></label>
    <button>${t('save')}</button></form>`;
-  return `<details id="settings"><summary>${t('settings')}</summary>${fields()}
-    ${mode}<div class="row">${T.rounds.length?btn('undo',t('undo')):''}${btn('end',t('end'),'','danger')}</div></details>`;
+  const rows=T.players.map(p=>`<div class="prow${p.away?' absent':''}" data-id="${p.id}">
+    <input data-f="name" value="${esc(p.name)}" maxlength="30" aria-label="${t('name')}">
+    <input data-f="elo" type="number" inputmode="numeric" min="100" max="3000" value="${p.elo??''}" placeholder="${T.start||1200}" aria-label="Elo">
+    ${btn('remove',t('remove'),p.id,'danger',` aria-label="${esc(p.name)} · ${t('remove')}"`)}</div>`).join('');
+  return `<details id="settings"><summary>${t('settings')}</summary><div class="plist">${rows}</div>${fields()}
+    ${mode}<form id="scoring">
+     <label>${t('scoring')}<select name="scoring">${['bonus','classic'].map(k=>`<option value="${k}" ${(T.scoring||'bonus')===k?'selected':''}>${t(k)}</option>`).join('')}</select></label>
+     <label>${t('kf')}<input type="number" name="k" value="${T.k||32}" min="10" max="60"></label>
+     <label>${t('startElo')}<input type="number" name="start" value="${T.start||1200}" min="100" max="3000" step="50"></label>
+     <label>${t('tname')}<input name="title" value="${esc(T.title||'')}" maxlength="60" placeholder="${esc(t('defaultTitle'))}"></label>
+     <button>${t('save')}</button></form>
+    <div class="row">${T.rounds.length&&!T.finished?btn('undo',t('undo')):''}${btn('end',t('end'),'','danger')}</div></details>`;
+}
+function table(list,compact=false){
+  const fair=T.mode==='fair',elo=showElo&&!compact;
+  const head=`<th>#</th><th>${t('player')}</th>`+(fair?`${elo?'<th>Elo</th><th>±</th>':''}<th>${t('points')}</th>`:
+    `<th>${t('points')}</th><th title="${t('bhzLong')}">${t('bhz')}</th>${elo?'<th>Elo</th><th>±</th>':''}`)+
+    (compact?'':`<th title="${t('win')} / ${t('mt.draw')} / ${t('loss')}">1 / ½ / 0</th>${fair?`<th>${t('games')}</th>`:''}`);
+  const admin=role==='admin'&&!compact&&!zen;
+  const rows=list.map((p,i)=>{
+    const d=Math.round(p.delta);
+    const label=t(p.away?'return':'markAway');
+    const toggle=admin?`<button class="attendance" data-op="away" data-key="${p.id}" aria-label="${esc(p.name)} · ${label}">${label}</button>`:'';
+    const eloCells=elo?`<td>${Math.round(p.elo)}</td><td class="${d<0?'negative':'positive'}">${d>0?'+':''}${d}</td>`:'';
+    return `<tr class="${p.away?'absent':''}${p.id===pid?' me':''}"><td>${i+1}</td><td>${esc(p.name)}${p.away?`<small class="awayNote">${t('absent')}</small>`:''}${toggle}</td>`+
+      (fair?`${eloCells}<td>${half(p.tp)}</td>`:`<td>${half(p.pts)}</td><td>${half(p.bhz)}</td>${eloCells}`)+
+      (compact?'':`<td>${p.w}/${p.d}/${p.l}</td>${fair?`<td>${p.games}</td>`:''}`)+`</tr>`;
+  }).join('');
+  return `<div class="scroll"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function leader(list){
+  const top=Math.max(0,...list.map(s=>s.w));
+  if(!top)return t('noWin');
+  return t('leader',{names:list.filter(s=>s.w===top).map(s=>esc(s.name)).join(' & '),n:top});
+}
+function potn(S,mine){
+  const all=tally(S);
+  const rows=all.slice(0,3).map(x=>`<li><span>${t('round')} ${x.ri+1}: ${esc(x.a.name)} – ${esc(x.b.name)} <small>${scores[x.g.r]||''}</small></span><b>${x.n}</b>
+    <span class="chance votebar" style="--ui-width:${Math.round(100*x.n/Math.max(1,all[0].n))}%"><span></span></span></li>`).join('');
+  return `<section class="potn"><h3>${icon('star')} ${t('potn')}</h3><small>${t('votes',{n:T.voters||0})}${mine?'':' · '+t('voteNow')}</small><ol>${rows}</ol></section>`;
+}
+function podium(list){
+  return `<div class="podium">${[1,0,2].map(i=>list[i]?`<div class="p${i+1}"><b>${i+1}.</b><span>${esc(list[i].name)}</span><small>${half(shown(list[i]))} ${t('points')}</small></div>`:'').join('')}</div>`;
+}
+// Großanzeige für Fernseher und Zen-Modus der Leitung: Runde, Führung, Partien, Stand.
+function renderZen(S,list,r,n,snaps){
+  const done=r.length&&!r.some(g=>g.b&&!g.r),fin=T.finished;
+  const head=fin?t('ceremony'):n?(done?t('roundDone',{n}):`${t('round')} ${n}`):t('watch');
+  const fresh=n>seenRounds&&seenRounds>=0;
+  if(n>seenRounds){if(fresh)gong();seenRounds=n}
+  const games=r.filter(g=>g.b).map((g,i)=>{
+    const c=chance(g,n-1,snaps,S);
+    return `<div class="zg${fresh?' fresh':''}"><b class="bn">${i+1}</b><span><i class="white"></i>${esc(S[g.w].name)}</span><span><i class="black"></i>${esc(S[g.b].name)}</span>
+      <small>${g.r?scores[g.r]:t(c.tag)}</small></div>`}).join('');
+  const byes=r.filter(g=>!g.b&&g.r==='bye'&&S[g.w]).map(g=>`<p class="watchers">${esc(S[g.w].name)} · ${t('bye')}</p>`).join('');
+  $('page').innerHTML=`<div class="zen"><div class="zt"><h1>${head}</h1><div class="row">
+      ${btn('gong',icon('bolt')+(gongOn?t('gongOn'):t('gong')),'',gongOn?'primary':'',` aria-pressed="${gongOn}"`)}${btn('full',t('full'))}${role==='admin'?btn('zen',t('zenOff')):''}</div></div>
+    <p class="lead">${fin?esc(title())+' · '+t('congrats'):leader(list)}</p>
+    <div class="zl"><div>${fin?podium(list)+potn(S,true):`<div class="zb">${games}</div>${byes}${done?'':watchers(r,S)}${controls()}`}</div>
+    <aside class="zs"><h2>${icon('trophy')} ${t('standings')}</h2>${table(list,true)}${legend()}</aside></div></div>`;
+}
+function myGames(me){
+  if(!me.hist.length)return `<p>${t('noGames')}</p>`;
+  return `<table class="mine"><tbody>${me.hist.map(h=>`<tr><td>${h.ri+1}</td><td><i class="${h.c==='w'?'white':'black'}"></i>${esc(h.o)}</td>
+    <td class="${h.s===1?'positive':h.s===0?'negative':''}">${h.s===1?'1':h.s===0?'0':'½'}</td><td>+${half(h.p)}</td></tr>`).join('')}</tbody></table>`;
+}
+function renderPlayer(S,list,r,n,snaps){
+  const me=S[pid];
+  if(!me){$('page').innerHTML=`<article class="welcome"><h1>${t('expired')}</h1>${btn('leave',t('leave'),'','primary')}</article>`;return}
+  const place=list.indexOf(me)+1,i=r.findIndex(g=>g.b&&(g.w===pid||g.b===pid));
+  const tabs=[['game',T.finished?t('ceremony'):t('tabGame')],['stand',t('standings')],['games',t('tabGames')]];
+  let body='';
+  if(tab==='stand')body=table(list,true)+legend();
+  else if(tab==='games')body=myGames(me);
+  else if(T.finished){
+    const played=[];T.rounds.forEach((rd,ri)=>rd.forEach((g,gi)=>{if(g.b&&g.r)played.push({g,ri,gi})}));
+    body=`<p class="myplace">${t('yourPlace',{n:place})}</p>${potn(S,true)}<h3>${t('potnAsk')}</h3><div class="votes">${played.map(x=>{
+      const k=x.ri+'-'+x.gi,own=x.g.w===pid||x.g.b===pid,on=T.myVote===k;
+      return btn('vote',`<small>${t('round')} ${x.ri+1}${own?' · '+t('ownGame'):''}</small>${esc(S[x.g.w].name)} – ${esc(S[x.g.b].name)} <b>${scores[x.g.r]}</b>`,on?'':k,on?'primary':'',`${own?' disabled':''} aria-pressed="${on}"`)}).join('')}</div>
+      ${T.myVote?`<p class="positive">${t('thanks')}</p>`:''}`;
+  }else if(i<0)body=`<h2>${t('watch')}</h2>${watchers(r,S)}`;
+  else{
+    const g=r[i],opp=S[g.w===pid?g.b:g.w];
+    body=`<p class="vsline"><i class="${g.w===pid?'white':'black'}"></i>${t('youPlay',{c:t(g.w===pid?'own.white':'own.black')})} · ${t('vs',{n:esc(opp.name)})} · ${t('board')} ${i+1}</p>${game(g,i,S,false,true,n-1,snaps)}`;
+  }
+  $('page').innerHTML=`<article class="welcome"><header>${t('round')} ${n}<h1>${esc(me.name)}</h1>${half(shown(me))} ${t('points')} · ${t('place',{n:place,m:list.length})} · ${me.games} ${t('games')}${showElo?' · '+Math.round(me.elo)+' Elo':''}</header>
+    ${me.away?`<p class="awayNote">${t('absent')} · ${t('nextDraw')}</p>`:''}
+    <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button type="button" role="tab" data-op="tab" data-key="${k}" aria-selected="${tab===k}" class="${tab===k?'primary':''}">${l}</button>`).join('')}</div>
+    <div class="tabbody">${body}</div></article>`;
 }
 function render(){
   const admin=role==='admin',tv=role==='tv',r=T.rounds.at(-1)||[],n=T.rounds.length;
-  const {S,list}=calc(),players=T.players.filter(p=>!p.away);
+  const {S,list,snaps}=calc(),players=T.players.filter(p=>!p.away);
   const old=$('settings')?.open, archive=$('archive')?.open;
-  const form=$('signup')||$('setup');
+  const form=$('signup');
   const draft=form&&new FormData(form);
   if(active&&!r.some(g=>g.gid===active.gid&&!g.r))stopClock();
   const dialog=$('modal');
@@ -2955,46 +3188,60 @@ function render(){
     if(!T[dialog.dataset.type])dialog.close();
     else showCode(dialog.dataset.type);
   }
-  document.body.className=role;
-  $('nav').innerHTML=admin?`<a href="${esc(cfg.home)}">‹ Schachtrainer</a>${local?'':btn(T.tv?'code':'tv',t('tv'),'tv')}`:
-    (tv?btn('full',t('tv')):btn('leave',t('leave')));
-  if(role==='player'){
-    const me=S[pid],i=r.findIndex(g=>g.w===pid||g.b===pid);
-    $('page').innerHTML=`<article class="welcome"><header>${t('round')} ${n}<h1>${esc(me.name)}</h1>${half(me.pts)} ${t('points')} · ${Math.round(me.elo)} Elo</header>
-      ${me.away?`<p class="awayNote">${t('absent')} · ${t('nextDraw')}</p>`:''}
-      ${i<0?`<h2>${t('watch')}</h2>`:game(r[i],i,S,false,true)}</article>`;
-    return;
-  }
-  const ready=players.length>=2&&!T.rounds.some(rd=>rd.some(g=>!g.r))&&n<(T.mode==='fair'?64:T.total);
-  const rows=list.map((p,i)=>{
-    const d=Math.round(p.delta);
-    const label=t(p.away?'return':'markAway');
-    const toggle=admin?`<button class="attendance" data-op="away" data-key="${p.id}" aria-label="${esc(p.name)} · ${label}">${label}</button>`:'';
-    return `<tr class="${p.away?'absent':''}"><td>${i+1}</td><td>${esc(p.name)}${p.away?`<small class="awayNote">${t('absent')}</small>`:''}${toggle}</td><td>${half(p.pts)}</td>
-      ${showElo?`<td>${Math.round(p.elo)}</td><td class="${d<0?'negative':'positive'}">${d>0?'+':''}${d}</td>`:''}
-      <td>${p.w}/${p.d}/${p.l}</td></tr>`;
-  }).join('');
-  $('page').innerHTML=`<div class="top"><header><div>${icon('trophy')} ${t(T.mode)}</div><h1>${t('title')}</h1>
+  document.body.className=role+(tv||zen?' zenmode':'');
+  $('nav').innerHTML=admin?(zen?'':`<a href="${esc(cfg.home)}">‹ Schachtrainer</a><span class="row">${btn('zen',t('zen'))}${local?'':btn(T.tv?'code':'tv',t('tv'),'tv')}</span>`):
+    (tv?'':btn('leave',t('leave')));
+  if(role==='player')return renderPlayer(S,list,r,n,snaps);
+  if(tv||zen)return renderZen(S,list,r,n,snaps);
+  const open=T.rounds.some(rd=>rd.some(g=>!g.r));
+  const ready=players.length>=2&&!open&&!T.finished&&n<(T.mode==='fair'?64:T.total);
+  const head=T.finished?`${icon('trophy')} ${t('ceremony')}`:`${icon('swords')} ${t('round')} ${n||1}`;
+  const finishBtn=T.finished?btn('finish',t('unfinish'))+btn('certs',icon('medal')+t('certs'),'','primary'):(n&&!open?btn('finish',icon('trophy')+t('ceremony')):'');
+  $('page').innerHTML=`<div class="top"><header><div>${icon('trophy')} ${t(T.mode)}</div><h1>${esc(title())}</h1>
    ${players.length} ${t('player')} · ${t('round')} ${n} · ${r.filter(g=>g.b&&g.r).length} / ${r.filter(g=>g.b).length}</header>${controls()}</div>
-   <div class="grid"><article><div class="row"><h2>${icon('swords')} ${t('round')} ${n||1}</h2>${admin?btn('add','+ '+t('player')):''}</div>
-   ${r.map((g,i)=>game(g,i,S,admin,true)).join('')||t('watch')}
-   ${admin?`<button data-op="draw" class="primary wide" ${ready?'':'disabled'}>${t('draw')}</button>`:''}</article>
-   <article><div class="row"><h2>${icon('trophy')} ${t('standings')}</h2>${admin?btn('elo','Elo'):''}</div>
-   ${admin&&list.length?`<small>${t('nextDraw')}</small>`:''}
-   <div class="scroll"><table><thead><tr><th>#</th><th>${t('player')}</th><th>${t('points')}</th>${showElo?'<th>Elo</th><th>±</th>':''}
-   <th title="${t('win')} / ${t('mt.draw')} / ${t('loss')}">1 / ½ / 0</th></tr></thead><tbody>${rows}</tbody></table></div>
-   ${admin?btn('export',icon('download')+t('export')):''}</article></div>
-   ${admin?`<details id="archive"><summary>${t('archive')}</summary>${T.rounds.slice(0,-1).map((rd,j)=>`<h3>${t('round')} ${j+1}</h3>${rd.map((g,i)=>game(g,i,S,true,false)).join('')}`).join('')}</details>${settings()}`:''}`;
+   <div class="grid"><article><div class="row"><h2>${head}</h2>${admin?btn('add','+ '+t('player')):''}</div>
+   ${T.finished?podium(list)+potn(S,true):''}
+   ${admin?pending(r):''}
+   ${round(r,S,admin,n-1,snaps)||t('watch')}
+   ${admin?`<div class="row">${T.finished?'':`<button data-op="draw" class="primary wide" ${ready?'':'disabled'}>${t('draw')}</button>`}${finishBtn}</div>`:''}</article>
+   <article><div class="row"><h2>${icon('trophy')} ${t('standings')}</h2>${admin?btn('elo','Elo',``,'',` aria-pressed="${showElo}"`):''}</div>
+   <small class="rankhint">${t(T.mode==='fair'?'hintFair':'hintSwiss')}${admin&&list.length?' · '+t('nextDraw'):''}</small>
+   ${table(list)}
+   ${admin?btn('export',icon('download')+t('export')):''}${legend()}</article></div>
+   ${admin?`<details id="archive"><summary>${t('archive')}</summary>${T.rounds.slice(0,-1).map((rd,j)=>`<h3>${t('round')} ${j+1}</h3>${rd.map((g,i)=>game(g,i,S,true,false,j,snaps)).join('')}`).join('')}</details>${settings()}`:''}`;
   if(admin){
     $('settings').open=!!old;$('archive').open=!!archive;
     if(draft)for(const [k,v] of draft)$('signup').elements[k].value=v;
   }
 }
+// Urkunden für alle Spieler, gedruckt über den Browser (auch als PDF).
+function certificates(){
+  const {S,list}=calc(),w=potnWinner(S),date=new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'});
+  $('certs').innerHTML=`<div class="row noprint">${btn('print',t('print'),'','primary')}${btn('certsClose',t('back'))}</div>`+list.map((s,i)=>{
+    const d=Math.round(s.delta),star=w&&(w.g.w===s.id||w.g.b===s.id)?`<p class="best">${icon('star')} ${t('potnWith',{n:esc(w.g.w===s.id?w.b.name:w.a.name)})}</p>`:'';
+    return `<article class="cert">${i<3?`<div class="seal p${i+1}">${icon(i?'medal':'trophy')}<b>${i+1}.</b></div>`:''}<h1>${t('cert')}</h1><p class="tt">${esc(title())}</p>
+      <p>${t('awarded')}</p><p class="nm">${esc(s.name)}</p><p class="pl">${t('placeN',{n:i+1,m:list.length})}</p>
+      <p>${half(shown(s))} ${t('points')} · 1 / ½ / 0: ${s.w} / ${s.d} / ${s.l}</p>
+      <p>Elo ${Math.round(eloOf(T.players.find(p=>p.id===s.id)||s))} → ${Math.round(s.elo)} (${d>0?'+':''}${d})</p>
+      ${s.best?`<p class="best">${t('bestWin',{n:esc(s.best.o)})}</p>`:''}${star}
+      <div class="sig"><span>${date}</span><span>${t('signature')}</span></div></article>`}).join('');
+  $('certs').hidden=false;document.body.classList.add('printing');
+}
+function gong(){
+  if(!gongOn||!audio)return;
+  try{
+    const now=audio.currentTime;
+    [196,392,588].forEach((f,i)=>{const o=audio.createOscillator(),v=audio.createGain();o.frequency.value=f;o.type='sine';
+      v.gain.setValueAtTime(.0001,now);v.gain.exponentialRampToValueAtTime(.3/(i+1),now+.02);v.gain.exponentialRampToValueAtTime(.0001,now+2.4);
+      o.connect(v).connect(audio.destination);o.start(now);o.stop(now+2.5)});
+  }catch{}
+}
 function download(){
   const {S,list}=calc();
   const safe=s=>s.replace(/^[=+\-@]/,"'$&").replaceAll(';',',');
-  const lines=[['#',t('player'),t('points'),t('win'),t('mt.draw'),t('loss'),'Elo','±'].join(';'),
-    ...list.map((p,i)=>[i+1,safe(p.name),p.pts,p.w,p.d,p.l,Math.round(p.elo),Math.round(p.delta)].join(';'))];
+  const fair=T.mode==='fair';
+  const lines=[safe(title()),['#',t('player'),t('points'),...(fair?[]:[t('bhz')]),t('win'),t('mt.draw'),t('loss'),'Elo','±'].join(';'),
+    ...list.map((p,i)=>[i+1,safe(p.name),shown(p),...(fair?[]:[p.bhz]),p.w,p.d,p.l,Math.round(p.elo),Math.round(p.delta)].join(';'))];
   T.rounds.forEach((rd,j)=>{
     lines.push(t('round')+' '+(j+1));
     rd.forEach(g=>lines.push([safe(S[g.w].name),g.b?safe(S[g.b].name):'',scores[g.r]||(g.r?t(g.r):'')].join(';')));
@@ -3003,16 +3250,26 @@ function download(){
   a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
   a.download='Schachturnier.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
+const num=v=>v===''||v==null?null:+v;
 document.addEventListener('submit',async e=>{
   e.preventDefault();
   const data=Object.fromEntries(new FormData(e.target));
   if(e.target.id==='setup')return act('settings',{...data,boards:+data.boards,total:+data.total});
+  if(e.target.id==='scoring')return act('settings',{scoring:data.scoring,k:+data.k,start:+data.start,title:data.title});
   const v=T?.v;
-  await act(cfg.guest?'join':'add',{name:data.name,elo:+data.elo||1200});
+  await act(cfg.guest?'join':'add',{name:data.name,elo:num(data.elo)??num(data.lvl)});
   if(T&&T.v!==v&&$('signup'))$('signup').reset();
 });
+// Namen und Elo direkt in der Spielerliste ändern.
+document.addEventListener('change',e=>{
+  const f=e.target.dataset?.f,row=e.target.closest('.prow');
+  if(!f||!row||role!=='admin')return;
+  const v=e.target.value.trim();
+  if(f==='name'&&v)act('edit',{id:+row.dataset.id,name:v});
+  if(f==='elo'&&(v===''||(+v>=100&&+v<=3000)))act('edit',{id:+row.dataset.id,elo:num(v)});
+});
 document.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-op]');if(!b)return;
+  const b=e.target.closest('[data-op]');if(!b||b.disabled)return;
   const {op,key}=b.dataset;
   if(op==='back')return $('modal').close();
   if(op==='copy'){
@@ -3023,6 +3280,15 @@ document.addEventListener('click',async e=>{
   if(op==='full')return document.documentElement.requestFullscreen?.();
   if(op==='code')return showCode(key);
   if(op==='clock')return openClock(key);
+  if(op==='tab'){tab=key;try{sessionStorage.setItem(storageKey+'.tab',tab)}catch{}return render()}
+  if(op==='zen'){zen=!zen;seenRounds=T.rounds.length;return render()}
+  if(op==='gong'){
+    try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume?.()}catch{}
+    gongOn=!gongOn;if(gongOn)gong();return render();
+  }
+  if(op==='certs')return certificates();
+  if(op==='print')return window.print();
+  if(op==='certsClose'){$('certs').hidden=true;$('certs').innerHTML='';document.body.classList.remove('printing');return}
   if(op==='leave'){
     if(!tvSession)try{localStorage.removeItem(storageKey)}catch{}
     return location.replace(location.pathname);
@@ -3044,6 +3310,13 @@ document.addEventListener('click',async e=>{
   if(op==='result'||op==='report'){
     const [gid,r]=key.split(':');return act(op,{gid,r:r||null});
   }
+  if(op==='vote')return act(op,{key:key||null});
+  if(op==='remove'){
+    const p=T.players.find(p=>p.id===+key);
+    if(p&&confirm(t('remove')+': '+p.name+'?'))return act(op,{id:p.id});
+    return;
+  }
+  if(op==='finish')return act(op,{on:!T.finished});
   if(['end','undo','stop'].includes(op)&&!confirm(t(op)+'?'))return;
   if((op==='tv'&&T.tv||op==='invite'&&T.join)&&!confirm(t('renew')+'?'))return;
   if(op==='end'&&T.players.length)download();

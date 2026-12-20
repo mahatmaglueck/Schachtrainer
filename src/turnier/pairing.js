@@ -1,31 +1,56 @@
 // Auslosung und Wertung aus dem eigenständigen Schachturnier.
+// Mut-Bonus: je 100 Elo, die der Gegner stärker ist, +1 beim Sieg und +½ beim Remis (höchstens +3 / +1½).
+const steps=(own,opp)=>Math.max(0,Math.min(3,Math.floor((opp-own)/100)));
+function ptsFor(sa,own,opp){
+  if(T.scoring==='classic')return sa;
+  const st=steps(own,opp);
+  return sa===1?2+st:sa===.5?1+st/2:0;
+}
+// Angezeigte Punkte: bei „Ähnliche Spielstärke“ die Wertungspunkte, sonst klassische Punkte.
+const shown=s=>T.mode==='fair'?s.tp:s.pts;
 function calc(){
-  const S={};
-  T.players.forEach(p=>S[p.id]={...p,elo:eloOf(p),pts:0,opp:[],w:0,d:0,l:0,white:0,black:0,last:'',bye:0,delta:0,games:0,watch:0,lastWatch:-9,lastOpp:null});
+  const S={},K=T.k||32;
+  T.players.forEach(p=>S[p.id]={...p,elo:eloOf(p),tp:0,best:null,hist:[],pts:0,opp:[],w:0,d:0,l:0,white:0,black:0,last:'',bye:0,delta:0,games:0,watch:0,lastWatch:-9,lastOpp:null});
   const snaps=[];
   T.rounds.forEach((round,ri)=>{
     const snap={};Object.values(S).forEach(s=>snap[s.id]=s.elo);snaps.push(snap);
     round.forEach(g=>{
       const a=S[g.w];if(!a)return;
       if(g.r==='watch'){a.watch++;a.lastWatch=ri;return}
-      if(!g.b){a.pts+=1;a.bye++;return}
+      if(!g.b){a.pts+=1;a.tp+=ptsFor(1,0,0);a.bye++;return}
       const b=S[g.b];if(!b)return;
       a.opp.push(b.id);b.opp.push(a.id);a.games++;b.games++;a.lastOpp=ri===T.rounds.length-1?b.id:a.lastOpp;b.lastOpp=ri===T.rounds.length-1?a.id:b.lastOpp;a.white++;b.black++;a.last='w';b.last='b';
       if(!g.r)return;
       const sa=g.r==='1'?1:g.r==='h'?.5:0;
       a.pts+=sa;b.pts+=1-sa;
+      const ga=ptsFor(sa,snap[a.id],snap[b.id]),gb=ptsFor(1-sa,snap[b.id],snap[a.id]);a.tp+=ga;b.tp+=gb;
+      a.hist.push({ri,o:b.name,c:'w',s:sa,p:ga});b.hist.push({ri,o:a.name,c:'b',s:1-sa,p:gb});
+      if(sa===1&&(!a.best||ga>a.best.p))a.best={p:ga,o:b.name};
+      if(sa===0&&(!b.best||gb>b.best.p))b.best={p:gb,o:a.name};
       if(sa===1){a.w++;b.l++}else if(sa===0){a.l++;b.w++}else{a.d++;b.d++}
       const ea=1/(1+10**((snap[b.id]-snap[a.id])/400));
-      const dA=32*(sa-ea);
+      const dA=K*(sa-ea);
       a.elo+=dA;b.elo-=dA;a.delta+=dA;b.delta-=dA;
     });
   });
   Object.values(S).forEach(s=>s.bhz=s.opp.reduce((t,o)=>t+(S[o]?S[o].pts:0),0));
   const fair=T.mode==='fair';
-  const list=Object.values(S).sort((x,y)=>fair?(y.elo-x.elo||y.pts-x.pts):(y.pts-x.pts||y.bhz-x.bhz||y.elo-x.elo)||x.name.localeCompare(y.name));
+  const list=Object.values(S).sort((x,y)=>(fair?(y.tp-x.tp||y.w-x.w||y.elo-x.elo):(y.pts-x.pts||y.bhz-x.bhz||y.elo-x.elo))||x.name.localeCompare(y.name));
   return {S,list,snaps};
 }
 const half=v=>String(v).replace(/^0\.5$/,'½').replace('.5','½');
+// Gewinnchance von Weiß zu Rundenbeginn und ihr Etikett.
+function chance(g,ri,snaps,S){
+  const sn=snaps[ri]||{},a=S[g.w],b=S[g.b];
+  const pc=Math.round(100/(1+10**(((sn[b.id]??b.elo)-(sn[a.id]??a.elo))/400)));
+  return {pc,tag:pc>=40&&pc<=60?'tense':pc>=25&&pc<=75?'open':'fav'};
+}
+// Partie des Abends: Summe je Partie, sortiert. Gleichstand an der Spitze ergibt keinen Sieger.
+function tally(S){
+  return Object.entries(T.tally||{}).map(([k,n])=>{const [ri,gi]=k.split('-').map(Number),g=(T.rounds[ri]||[])[gi];
+    return g&&g.b&&S[g.w]&&S[g.b]?{k,n,ri,g,a:S[g.w],b:S[g.b]}:null}).filter(Boolean).sort((x,y)=>y.n-x.n||x.ri-y.ri);
+}
+function potnWinner(S){const t=tally(S);return t.length&&(t.length===1||t[0].n>t[1].n)?t[0]:null}
 
 
 function pairSwiss(S){

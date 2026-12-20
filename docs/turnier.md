@@ -9,7 +9,9 @@ Vor dem Einspielen die Nextcloud einschließlich Datenbank sichern. Die Version 
 5. Als Leitung auslosen. Schachuhr öffnen, 3+2 wählen, starten und nach einem Zug tippen. Weiß erhält den Zuschlag einmal, Schwarz läuft. Mit dem zweiten Gerät kontrollieren. Für Blitzpartien empfiehlt sich ein gemeinsames Handy. Die Uhr läuft auch bei geschlossener Ansicht auf Basis der Serverzeit weiter. Bedienung und Abgleich brauchen eine Verbindung.
 6. Beide Spieler melden das Ergebnis, die Leitung bestätigt es. Bis zur Bestätigung ist die nächste Runde gesperrt. Widersprüche am Brett klären. Beim Löschen und Neustart verfällt der Zugang für Gäste und TV. Statistik vorher herunterladen.
 
-Die Turnier-Elo dient nur diesem Turnier. Höchstens 64 Spieler und 64 Runden, K-Faktor 32. Das Schweizer System vermeidet Wiederholungen, solange die Suche eine passende Paarung findet. Die Funktion ist in der Nextcloud-App verfügbar. Die separate Engine hat keine Turnierverwaltung.
+7. Am Ende „Siegerehrung“ wählen. Spieler stimmen am Handy über die „Partie des Abends“ ab. „Urkunden drucken“ öffnet die Urkunden zum Drucken oder Speichern als PDF. „Siegerehrung zurücknehmen“ erlaubt weitere Runden.
+
+Die Turnier-Elo dient nur diesem Turnier. Höchstens 64 Spieler und 64 Runden. K-Faktor (Standard 32), Standard-Elo für Spieler ohne Angabe und Turniername stehen unter „Spieler und Einstellungen“ und gelten rückwirkend für die Rangliste. Bei „Ähnliche Spielstärke“ zählt die Wertung mit Mut-Bonus: Sieg 2, Remis 1, gegen Stärkere je 100 Elo +1 beim Sieg und +½ beim Remis (höchstens +3 / +1½). Alternativ klassisch 1 – ½ – 0. Gleicher Name bei erneuter Anmeldung bleibt derselbe Spieler. Wer schon gespielt hat, kann nicht entfernt, nur abwesend gemeldet werden. Das Schweizer System vermeidet Wiederholungen, solange die Suche eine passende Paarung findet. Die Funktion ist in der Nextcloud-App verfügbar. Die separate Engine hat keine Turnierverwaltung.
 
 ## Zusätzliche Prüfungen
 
