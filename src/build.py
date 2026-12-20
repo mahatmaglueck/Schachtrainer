@@ -97,6 +97,8 @@ learning = rd("learning.js")
 wr("js/learning.js", learning)
 with open(os.path.join(ROOT, "data", "skills.json"), encoding="utf-8") as f:
     learning += "\nconst LP_SKILLS=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
+with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as f:
+    learning += "const LP_DECK=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))

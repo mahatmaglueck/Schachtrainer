@@ -115,3 +115,4 @@ if (bad) { console.error(bad + ' Engine-Test(s) fehlgeschlagen'); process.exit(1
 console.log('Alle Engine-Tests bestanden');
 require('./content184.cjs')
 require('./diagnose184.cjs')
+require('./cards184.cjs')

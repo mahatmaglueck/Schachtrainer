@@ -98,7 +98,7 @@ class HeroController extends Controller {
 	}
 
 	/** Geräteübergreifend: Eröffnungs-Wiederholung (lm), Endspiel-Ergebnisse (endg) und Abrufstatus „Meine Partien“ (imp). */
-	private const STATE_KEYS = ['lm', 'endg', 'imp'];
+	private const STATE_KEYS = ['lm', 'endg', 'imp', 'lp'];
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/state')]
