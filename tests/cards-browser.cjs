@@ -22,7 +22,7 @@ module.exports=async function cards(browser){
    await p.locator('#trainingFree').evaluate(el=>el.lastElementChild.remove())
   }
   await p.locator('#classWeek').click()
-  assert.equal(await p.locator('#classYear [data-heat]').count(),365)
+  assert.equal(await p.locator('#classYear .trainingScroll [data-day][data-heat]').count(),365)
   await p.keyboard.press('Escape')
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})

@@ -514,14 +514,14 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
 @media(max-width:599px){
  #today:has(#trainingFree){gap:var(--sp-3)}
  #today .trHead h2{font-size:var(--fs-2xl)}
- #today .trainingTasks .tdph h3,#today .trainingYear,#today .trainingFire span,.trGoal b,#trainingNext .trNextLabel{display:none}
+ #today .trainingTasks .tdph h3,#today .trainingYear,#today .trainingFire span,#trainingNext .trNextLabel{display:none}
  #today .trainingTasks .tdph{margin:0}
  #today .trainingTasks .tdplan{margin-top:var(--sp-2)}
  #today .trGoal,#today .trSteps{padding:var(--sp-3)}
  #today .trSteps{gap:var(--sp-2)}
  #today .trMentor{align-items:center}
  #today .trAim{margin:0;font-size:var(--fs-s);font-weight:var(--fw-m)}
- #today .trPlan:has(#trPlanToggle[aria-expanded="false"]) :is(#trCue,#trPlanList,#trainingNext small){display:none}
+ #today .trGoal b{display:block;letter-spacing:normal}
  #today .trJump{display:flex;align-items:center;justify-content:space-between;margin:0;gap:var(--sp-2)}
  #today .trJump button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:var(--fs-s);padding:0;gap:var(--sp-1);overflow-wrap:anywhere;white-space:normal}
  #trPlanToggle[aria-expanded="true"] svg{transform:rotate(180deg)}

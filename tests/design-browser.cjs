@@ -816,7 +816,7 @@ async function breiten(browser){
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
   if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
   if(!process.env.ONLY){await prologue(browser,390,844,'dark')
-  await breiten(browser);await require('./cards-browser.cjs')(browser)}
+  await breiten(browser);try{await require('./cards-browser.cjs')(browser)}catch(e){failures.push(['Unterricht',e.stack])}}
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))
