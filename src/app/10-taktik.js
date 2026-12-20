@@ -113,6 +113,13 @@ function ownCompare(x,u){
 }
 function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
+ const card=TC.p?.lp
+ if(card?.pace)return T('lp.pace')
+ if(card?.directed)return T('lp.destination',{p:T(card.rule!=null?'lp.rule'+card.rule:LP_SKILLS[card.id-1].label),t:TC.sol[TC.step].slice(2,4)})
+ if(card?.rule!=null)return T('lp.rule'+card.rule)
+ if(TC.p?.lp&&TC.p.lp.id>6&&TC.p.lp.id!==10){
+  return coOnL()?T('think.'+coach().id):T('own.find',{c:T(TC.g.turn()==='w'?'own.white':'own.black')})
+ }
  if(TC.p?.lp?.id===10)return T('lp.destination',{p:T('skill.special.castle'),t:TC.sol[1].slice(2,4)})
  if(TC.p?.lp?.id<=6)return T('lp.destination',{p:T(LP_SKILLS[TC.p.lp.id-1].label),t:TC.sol[1].slice(2,4)})
  if(TC.p?.own){
@@ -147,13 +154,13 @@ function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}c
  return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
 function tacCard(){
- const p=TC.p;$('otitle').textContent=TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
+ const p=TC.p;$('otitle').textContent=p?.lp?T(p.lp.probe?'lp.probe':'lp.deck'):TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=p?.lp?p.lp.number+'/'+p.lp.total:TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
  let lb='Taktik',tx=TC.msg||'';
  if(TC.state=='off')tx='Taktik-Aufgaben gibt es auf deinem Server.';
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
  if(p?.own)lb=TC.done?T('own.compare'):T('own.goal')
  if(TC.state=='solved')lb='✓ '+lb;
- $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T('learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
+ $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
   st.bind($('otext'))
   if(coOnL()&&TC.vi===TC.vh.length&&TC.vh[1]?.c===TC.me)mentorRecap($('otext'),TC.startFen,TC.vh[1].u)
  }
@@ -172,7 +179,7 @@ function tacCard(){
   return
  }
  const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
- const next=epRun?.done?T('journey.special'):trRaw('Weiter')
+ const next=p?.lp&&TC.state==='show'?T('skill.retry'):epRun?.done?T('journey.special'):trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
  $('prepb').disabled=!window.__SERVER||TC.state==='load'||TC.busy
@@ -257,7 +264,7 @@ function tacAttempt(r){
  const t=new Chess(TC.g.fen());const m=mvUci(t,r.u);const mate=m&&t.in_checkmate();
  if(TC.p?.lp?.id<=6){
   const valid=m&&m.piece==='rbnpqk'[TC.p.lp.id-1]&&m.to===want.slice(2,4)
-  if(!valid){TC.help=true;TC.msg=tacPrompt();draw();return}
+  if(!valid){TC.help=true;TC.msg=esc(T('skill.retry'))+' · '+tacPrompt();draw();return}
   TC.sol[TC.step]=r.u;mvUci(TC.g,r.u);TC.step++;tacDone(true);return
  }
  if(r.u===want||mate){mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
@@ -287,8 +294,11 @@ async function tacDone(ok,from){
  if(TC.p?.lp){
   if(TC.done)return
   TC.state=ok?'solved':'show';TC.done=true;tacVInit(from)
-  lpRecord(TC.p,!ok||TC.help?1:TC.hinted?2:3)
-  TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label));draw();return
+  TC.lpOutcome=lpRecord(TC.p,!ok||TC.help?1:TC.hinted?2:3,!ok?'shown':TC.hinted?'help':TC.help?'retry':'ok')
+  if(TC.lpOutcome==='shown')TC.lpOutcome='seen'
+  TC.msg=esc(T(TC.p.lp.rule!=null?'lp.rule'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
+  if(TC.p.lp.pace)TC.msg+=' · '+Math.round((Date.now()-TC.t0)/1000)+' s / 30 s'
+  draw();return
  }
  tacRecord(ok,from)
  const special=epRun,serial=TC.request
@@ -374,6 +384,8 @@ document.addEventListener('keydown',e=>{if(mode!='tactic'||!TC.vh||!tacStep()||/
 function tacB(){
  if(TC.busy)return
  if(TC.p?.lp){
+  tacStop()
+  if(TC.p.lp.rule!=null)return goTab('train')
   const task=tdPlan().tasks.find(t=>t.action==='lp')
   if(!TC.done||!task||task.done)return goTab('train')
   return lpLaunch(task)

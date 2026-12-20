@@ -35,5 +35,6 @@ for(const group of require('../src/openings.json'))for(const line of group.lines
  }
 }
 if(castles.length>=30)deck[10]=castles
+require('./lernstellungen.cjs')(deck,pool,reserved)
 fs.writeFileSync('data/learning-deck.json',JSON.stringify(deck)+'\n')
 console.log(Object.entries(deck).map(([k,a])=>k+'='+a.length).join(' '))

@@ -195,3 +195,4 @@ require('./cards184.cjs')
  `,env)
  console.log('ok   Bot-Uhr, Vera 10+5 und 10+0, Zeitnot und verspätete Züge')
 }
+require('./plan185.cjs')

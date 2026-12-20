@@ -44,7 +44,7 @@ function tdCands(){
  const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
- const cards=typeof lpTask==='function'&&lpTask();if(cards)add(cards)
+ const cards=typeof lpTask==='function'&&lpTask();if(cards)out.unshift(cards)
  const log=HJ.s.study
  // Lernprobe: erste Runde ganz am Anfang, danach nur an Tagen mit fälligen Motiven (1.68.0).
  if(st===0&&!log?.intro||log?.intro&&log.intro<hjToday()&&studyDue().length)
@@ -111,7 +111,11 @@ function tdPracticeText(t){
 }
 function tdText(t){
  const x=Object.assign({},t);
- if(t.action==='lp')return {...x,t:T('lp.deck'),s:T('train.progress',{n:t.solved,m:t.target}),f:T('learn.unrated')}
+ if(t.action==='lp'){
+  const c=t.cards[t.solved],skill=c?.id&&LP_SKILLS[c.id-1],label=t.probe?T('lp.probe'):T('lp.deck')
+  const detail=skill&&!t.probe?T(skill.label):''
+  return {...x,t:label,s:[T('path.count',{n:t.solved,m:t.target}),detail].filter(Boolean).join(' · '),f:detail||T('learn.unrated')}
+ }
  if(t.action==='study')return Object.assign(x,{t:T('learn.title'),s:T('learn.unrated'),f:T('learn.ask')})
  if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
  if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
@@ -129,7 +133,7 @@ function tdPlan(){
  const d=hjToday(),co=tdMentor().id,method=tdMethod().id,E=tdEvents();let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){}
  if(!P||P.v!==2||P.d!==d||P.coach!==co||P.method&&P.method!==method||!Array.isArray(P.tasks)){
   const old=P?.v===2&&P.d===d&&Array.isArray(P.tasks)?P:null;
-  const kept=(old?.tasks||[]).filter(t=>t.done||t.solved>0);
+  const kept=(old?.tasks||[]).filter(t=>t.done||t.solved>0||t.probe);
   const tasks=kept.concat(tdCands().filter(t=>!kept.some(k=>k.id===t.id))).slice(0,3);
   P={v:2,d,coach:co,method,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
  }
@@ -137,7 +141,7 @@ function tdPlan(){
  const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
  for(const t of P.tasks){if(t.done)continue;switch(t.action){
   case'lp':{
-   const keys=new Set(events.filter(e=>e.kind==='lp').map(e=>e.key))
+   const keys=new Set(events.filter(e=>e.kind==='lp'&&e.outcome!=='shown').map(e=>e.key))
    while(t.solved<t.target&&keys.has(t.cards[t.solved].key))t.solved++
    t.done=t.solved>=t.target;break
   }
@@ -154,7 +158,8 @@ function tdPlan(){
  ls.set('ot-today',JSON.stringify(P));
  // Zusatzziele bei Trainingsereignissen mitwerten, aber getrennt vom Plan speichern.
  try{if(typeof epTasks==="function")epTasks()}catch(e){stErr(e)}
- return{P,tasks:P.tasks.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
+ const visible=typeof lpBudget==='function'?lpBudget(P.tasks):P.tasks
+ return{P,tasks:visible.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
 }
 
 function tdMood(tasks,weak){if(tasks.length&&tasks.every(t=>t.done))return'begeistert';if(hjStreak()>=2)return'stolz';if(weak)return'besorgt';return'nachdenklich'}
@@ -236,6 +241,7 @@ function tdGoal(item){
   const e=ENDG.find(x=>x.id===item.eg)
   if(e)return T('aim.'+e.goal)
  }
+ if(item.action==='lp')return item.f
  if(item.action==='study')return T('aim.study')
  if(item.action==='game'||item.action==='resume')return T('aim.game')
  return item.s||item.t||''

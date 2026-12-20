@@ -76,7 +76,7 @@
   const groups=new Map(),seen=new Set();
   for(const e of events){
    if(!e||e.own||!e.puzzle||!Number.isFinite(e.t)||e.t>now||now-e.t>28*DAY)continue;
-   if(e.kind==='tac'?!['clean','help'].includes(e.result):e.kind!=='tacShown'||e.result!=='shown')continue;
+   if(e.kind==='tac'?!['clean','retry','clue','piece','help'].includes(e.result):e.kind!=='tacShown'||e.result!=='shown')continue;
    const tags=Array.isArray(e.themes)?e.themes.filter(k=>motifs.has(k)):[];
    const theme=tags.includes(e.focus)?e.focus:tags.length===1?tags[0]:null;
    const id=String(e.puzzle);

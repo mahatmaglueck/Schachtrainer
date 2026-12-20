@@ -4,6 +4,7 @@
 - Bedenkzeit, Fehler und sichtbare Überlegungen der Bots orientieren sich an der Uhr und Spielstärke.
 - Trainerhinweise, Unterverwandlung und getrennte Ergebnisse für Erstversuch, Selbstkorrektur, Hilfe und Vorführung.
 - Spielerfarben in Analyse und Vorbereitung, Wiederholungen und persönliche Erfolge im Tagebuch.
+- 48 Fähigkeiten mit je 30 Karteneinträgen, 22 Faustregeln mit Übungsstellungen und freiwillige Zeitnotübung.
 - Persönliche Trainingszeit, unterbrechbare Lernprobe und Nachweise über mehrere Tage.
 
 ## 1.84.0 – 2026-12-20

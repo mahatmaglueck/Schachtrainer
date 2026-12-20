@@ -12,7 +12,7 @@ function lpSchedule(old,grade,day){
   else s=S*(1+Math.exp(w[8])*(11-D)*S**(-w[9])*(Math.exp(w[10]*(1-r))-1)*(grade===2?w[15]:1)*(grade===4?w[16]:1))
  }
  s=Math.min(36500,Math.max(.001,s))
- return {s,d,day,next:studyAddDay(day,Math.max(1,Math.round(s)))}
+ return {s:+s.toFixed(6),d:+d.toFixed(6),day,next:studyAddDay(day,Math.max(1,Math.round(s)))}
 }
 // Glicko-2, eine neue Stellung pro Periode, konstante Aufgaben-RD 60.
 function lpRating({r=1200,rd=350,sigma=.06}={},rating,result){
@@ -35,13 +35,14 @@ function lpStore(s){
  ls.set('ot-lp',JSON.stringify(s));stPush('lp')
 }
 function lpReady(rec){
+ if(rec?.qualified)return true
  const a=rec?.attempts||[]
  return a.length===5&&a.filter(x=>x.ok).length>=4&&new Set(a.map(x=>x.day)).size>=3&&a.at(-1).time-a[0].time>=172800000
 }
 function lpAvailable(s,id){
  return LP_SKILLS[id-1].requires.every(k=>{
   const n=1+LP_SKILLS.findIndex(x=>x.id===k)
-  return lpReady(s.skills[n])||s.skills[n]?.placed
+  return lpReady(s.skills[n])||s.skills[n]?.placed||s.skills[n]?.reviewed
  })
 }
 function lpPlan(s,today,needs){
@@ -52,26 +53,32 @@ function lpPlan(s,today,needs){
   if(!/^(assigned|tournament):[^:]{1,128}$/.test(a.source)||a.until<today||a.from>today)continue
   if(!priority.has(a.source)||a.loss>priority.get(a.source).loss)priority.set(a.source,a)
  }
- const assigned=[],due=[],focus=[],fresh=[],done=new Set()
+ const assigned=[],due=[],focus=[],fresh=[],done=new Set(),counts={}
+ const blocked=new Set(s.blocked||[])
+ for(const x of Object.values(s.cards))if(x.first===today)counts[x.id]=(counts[x.id]||0)+1
  for(const id of available){
-  const skill=s.skills[id],rating=skill?.rating?.r||1100
+  const skill=s.skills[id],history=skill?.attempts||[]
+  const rate=history.length?history.filter(x=>x.ok).length/history.length:.7
+  const rating=(skill?.rating?.r||1100)+(rate<.6?-180:rate>.85?80:0)-(s.cause==='rush'?120:0)
   for(const [i,[key,,,level]] of LP_DECK[id].entries()){
-   if((s.blocked||[]).includes(key))continue
+   if(blocked.has(key)&&!s.cards[key])continue
    const old=s.cards[key],card={id,i,key,diff:Math.abs(rating-level),next:old?.next}
    if(old?.day===today||old&&old.id!==id)continue
    if(old){if(old.next<=today)due.push(card);continue}
+   if((counts[id]||0)>=3)continue
    const item=[...priority.values()].find(x=>x.skill===LP_SKILLS[id-1].id&&(!x.key||x.key===key))
    if(item){assigned.push({...card,source:item.source});priority.delete(item.source)}
-   else if(needs.some(x=>x.id===id))focus.push(card)
-   else if(!skill?.placed&&!lpReady(skill))fresh.push(card)
+   else if(needs.some(x=>x.id===id)||({miss:[8,13],calc:[14,43],rule:[10,11,12],rush:[7,8,9]})[s.cause]?.includes(id))focus.push(card)
+   else if(!skill?.placed&&!skill?.qualified&&!lpReady(skill))fresh.push(card)
   }
  }
  due.sort((a,b)=>a.next.localeCompare(b.next))
  for(const group of [focus,fresh])group.sort((a,b)=>LP_SKILLS[a.id-1].stage-LP_SKILLS[b.id-1].stage||a.diff-b.diff)
  const selected=[],limit=Math.min(60,Math.max(1,Math.round(s.minutes*60/(s.seconds||60))))
  const take=group=>{
-  const k=group.findIndex(c=>!done.has(c.key)&&c.id!==selected.at(-1)?.id)
-  const c=k<0?group.find(x=>!done.has(x.key)):group[k]
+  const eligible=c=>!done.has(c.key)&&(c.next||(counts[c.id]||0)<3)
+  const c=group.find(x=>eligible(x)&&x.id!==selected.at(-1)?.id)||group.find(eligible)
+  if(c&&!c.next)counts[c.id]=(counts[c.id]||0)+1
   if(c){selected.push({id:c.id,i:c.i,key:c.key,source:c.source});done.add(c.key)}
  }
  for(let i=0;i<limit;i++){
@@ -80,9 +87,20 @@ function lpPlan(s,today,needs){
  }
  return selected
 }
+function lpCause(){
+ try{
+  const cause=JSON.parse(ls.get('ot-lp-cause','null'))
+  if(cause&&Date.now()-cause.at<7*86400000&&['rush','miss','calc','rule'].includes(cause.k))return cause.k
+ }catch(e){stErr(e)}
+ return ''
+}
 function lpTask(){
  const s=lpLoad()
- if(!s.minutes||!window.__SERVER)return null
+ if(!window.__SERVER)return null
+ if(s.probe?.active)return lpProbeTask(s.probe)
+ if(!s.minutes)return null
+ const cause=lpCause()
+ s.cause=cause
  s.blocked=tdEvents().items.filter(e=>e.kind==='tac'&&e.puzzle).map(e=>e.puzzle)
  const cards=lpPlan(s,hjToday(),lpNeeds())
  const own=chainCur(),step=own&&chainNext(own)
@@ -90,7 +108,7 @@ function lpTask(){
   cards.unshift({own:HJ.s.chain.cur,step,key:'own:'+own.game+':'+step})
   if(cards.length>Math.min(60,Math.max(1,Math.round(s.minutes*60/(s.seconds||60)))))cards.pop()
  }
- return cards.length?{id:'lp',ic:'tac',action:'lp',cards,target:cards.length,min:s.minutes,solved:0}:null
+ return cards.length?{id:'lp',ic:'tac',action:'lp',cards,target:cards.length,min:Math.min(s.minutes,Math.ceil(cards.length*(s.seconds||60)/60)),solved:0}:null
 }
 function lpLaunch(t){
  const c=t.cards[t.solved]
@@ -102,41 +120,125 @@ function lpLaunch(t){
   }else{tdEvent('lp',{key:c.key});goTab('train')}
   return
  }
- const [id,fen,moves,rating]=LP_DECK[c.id][c.i]
+ const row=LP_DECK[c.id]?.find(r=>r[0]===c.key)
+ if(!row)return goTab('train')
+ const [id,fen,moves,rating]=row
  TC.state='idle';TC.mt=null;TC.p=null
- soPlay({id,fen,moves,rating,lp:c,review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
+ soPlay({id,fen,moves,rating,lp:{...c,directed:id.startsWith('drill-'),number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
 }
-function lpRecord(p,grade){
+function lpRecord(p,grade,outcome){
+ if(p.lp.rule!=null)return outcome
+ // Eine Vorführung beendet keinen Planpunkt. Eine spätere eigene Lösung bleibt unterstützt.
  const s=lpLoad(),id=p.lp.id,day=hjToday(),time=Date.now(),old=s.cards[p.id]
  const elapsed=(time-TC.t0)/1000
  if(elapsed>=3&&elapsed<=300)s.seconds=.8*(s.seconds||60)+.2*Math.min(180,Math.max(20,elapsed))
- const rec=s.skills[id]||={start:time,attempts:[]}
+ const rec=s.skills[id]||={attempts:[]}
+ const shown=outcome==='shown',replay=old?.shown===day
+ if(replay){grade=1;if(!shown)outcome='help'}
  if(p.lp.probe){
-  rec.placed=grade===3
   rec.probe=true
- }else if(!old){
-  rec.attempts.push({day,time,ok:grade===3})
-  rec.attempts=rec.attempts.slice(-5)
-  if(id>6&&id!==10)rec.rating=lpRating(rec.rating,p.rating,[0,0,.5,1][grade])
+  if(!shown){
+   rec.placed=grade===3&&!old
+   if(s.probe?.cards[s.probe.solved]?.key===p.id){
+    s.probe.solved++
+    if(s.probe.solved>=s.probe.cards.length){s.probe.active=false;s.probe.finished=day}
+   }
+  }
+ }else{
+  rec.start||=time
+  rec.last=outcome
+  // Bei älteren, ausgeschöpften Kartenbeständen nur den Zugang öffnen.
+  // Wiederholungen sind kein Nachweis für neue Stellungen.
+  if(old&&!rec.reviewed&&!lpReady(rec)&&LP_DECK[id].every(row=>s.cards[row[0]])){
+   if(grade!==3)rec.reviews=[]
+   else if(!rec.reviews?.some(x=>x.day===day||x.key===p.id)){
+    ;(rec.reviews||=[]).push({day,key:p.id})
+    if(rec.reviews.length>=3)rec.reviewed=day
+   }
+  }
+  if(!old){
+   // Maximal zwei Belege je Kalendertag. Der erste Versuch bleibt erhalten.
+   if(rec.attempts.filter(x=>x.day===day).length<2){
+    rec.attempts.push({day,time,ok:grade===3})
+    rec.attempts=rec.attempts.slice(-5)
+    if(lpReady(rec))rec.qualified=day
+   }
+   if(id>6&&id!==10&&!p.lp.directed)rec.rating=lpRating(rec.rating,p.rating,[0,0,.5,1][grade])
+  }
  }
- s.cards[p.id]={id,...lpSchedule(old,grade,day)}
+ const schedule=old?.day===day?old:lpSchedule(old,grade,day)
+ s.cards[p.id]={...schedule,id,first:old?.first||old?.day||day,...(shown?{shown:day}:{})}
  lpStore(s)
- tdEvent('lp',{key:p.id,grade})
+ if(!shown){
+  tdEvent('lp',{key:p.id,grade,outcome})
+  if(tdEvents().items.filter(e=>e.kind==='lp'&&hjDayOf(e.t)===day).length===1)trainingRecord()
+ }
+ return outcome
+}
+function lpProbeTask(probe){
+ return {id:'lp',ic:'tac',action:'lp',cards:probe.cards,target:probe.cards.length,min:probe.cards.length,solved:probe.solved,probe:true}
+}
+// Dieselbe Auswahl für Heute und Training. Aufgaben außerhalb der Zeit bleiben im gespeicherten Plan.
+function lpBudget(tasks){
+ const s=lpLoad(),probe=tasks.find(t=>t.probe)
+ if(probe)return [probe]
+ if(!s.minutes)return tasks
+ let left=s.minutes
+ const result=[]
+ for(const t of tasks.slice().sort((a,b)=>Number(b.action==='lp')-Number(a.action==='lp'))){
+  const min=t.min
+  if(!(min>0)||min>left)continue
+  result.push(t);left-=min
+ }
+ return result.length?result:tasks.filter(t=>t.done)
 }
 function lpOptions(){
- const s=lpLoad()
- return '<details class="openingMore"><summary>'+esc(T('lp.deck'))+'</summary>'+[0,5,10,20].map(n=>'<button type="button" class="btn sm" data-lpmin="'+n+'" aria-pressed="'+(s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join(' ')+(!Object.values(s.skills).some(x=>x.probe)&&lpPlacement(s)?' <button type="button" class="btn sm" data-lpmin="12">'+esc(T('prof.begin'))+' · 12</button>':'')+'<p>'+esc(T('learn.unrated'))+'</p><details data-lprules><summary>'+esc(T('lp.rules'))+'</summary><div aria-live="polite"></div></details></details>'
+ const s=lpLoad(),probe=s.probe
+ const active=probe?.active
+ const status=probe&&!probe.finished?' · '+probe.solved+'/'+probe.cards.length:''
+ const title=probe&&!probe.finished?T('lp.resume'):T('prof.begin')
+ const label=active?T('lp.probe')+status:s.minutes?s.minutes+' min':trRaw('Aus')
+ return '<details class="openingMore lpBudget"><summary>'+esc(T('lp.time')+' · '+label)+'</summary><div class="lpTimes">'+[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')+'</div>'+
+  (lpCause()==='rush'?'<button type="button" class="btn" data-lppace>'+esc(T('lp.pace'))+'</button>':'')+
+  (probe&&!probe.finished||lpPlacement(s)?'<button type="button" class="btn" data-lpmin="12">'+esc(title+status+(status?'':' · 12'))+'</button>':'')+
+  '<p class="hint">'+esc(T('lp.info'))+'</p><details data-lprules><summary>'+esc(T('lp.rules'))+'</summary><div aria-live="polite"></div></details></details>'
 }
 function lpOptionsBind(el){
+ const pace=el.querySelector('[data-lppace]')
+ if(pace)pace.onclick=()=>lpExample(11,true)
  const rules=el.querySelector('[data-lprules]')
  if(rules)rules.ontoggle=()=>{if(rules.open)lpRule(rules.querySelector('div'))}
  el.querySelectorAll('[data-lpmin]').forEach(b=>b.onclick=()=>{
-  const s=lpLoad(),n=Number(b.dataset.lpmin)
-  s.minutes=n===12?s.minutes||10:n;lpStore(s)
-  const {P}=tdPlan(),task=n===12?lpPlacement(s):lpTask()
+  const {P}=tdPlan(),s=lpLoad(),n=Number(b.dataset.lpmin)
+  const prev=P.tasks.find(t=>t.action==='lp')
+  if(!s.probe&&prev?.cards[0]?.probe)s.probe={cards:prev.cards,solved:prev.solved,finished:prev.done?hjToday():null}
+  if(n===12){
+   if(!s.probe||s.probe.finished){
+    const t=lpPlacement(s)
+    if(!t)return
+    s.probe={cards:t.cards,solved:0}
+   }
+   s.probe.active=true
+  }else{
+   if(s.probe)s.probe.active=false
+   s.minutes=n
+  }
+  lpStore(s)
   P.tasks=P.tasks.filter(t=>t.action!=='lp')
-  if(task)P.tasks.splice(P.tasks.filter(t=>t.done||t.solved).length,0,task)
+  if(prev&&!prev.cards[0]?.probe)P.lpSaved=prev
+  let task=lpTask()
+  if(n!==12&&n&&P.lpSaved){
+   const old=P.lpSaved,prefix=old.cards.slice(0,old.solved)
+   const queue=(task?.cards||[]).filter(c=>!prefix.some(x=>x.key===c.key)).slice(0,Math.max(0,Math.round(n*60/(s.seconds||60))-prefix.length))
+   if(prefix.length||queue.length)task={...old,cards:prefix.concat(queue),target:prefix.length+queue.length,done:!queue.length,min:n}
+  }
+  if(task)P.tasks.unshift(task)
+  if(!n){
+   for(const t of tdCands())if(P.tasks.length<3&&!P.tasks.some(x=>x.id===t.id))P.tasks.push(t)
+  }
   ls.set('ot-today',JSON.stringify(P));tdRender()
+  const box=el.querySelector('.lpBudget')
+  if(box){box.open=true;(box.querySelector('[data-lpmin="'+n+'"]')||box.querySelector('summary')).focus({preventScroll:true})}
  })
 }
 function lpPlacement(s){
@@ -174,8 +276,43 @@ function lpRule(box){
    box.replaceChildren(q)
    const next=document.createElement('button')
    next.type='button';next.className='btn sm';next.textContent=T('train.next');next.onclick=()=>lpRule(box)
-   box.append(next);next.focus()
+   const play=document.createElement('button')
+   play.type='button';play.className='btn sm';play.textContent=T('audit.practice')
+   play.onclick=()=>lpExample(i)
+   box.append(play,next);play.focus()
   }
   const p=document.createElement('p');p.append(b);box.append(p)
  }
+}
+
+// Unbewertete Brettbeispiele. Eröffnungszüge sind Aufträge mit Zielfeld,
+// keine Behauptung, dass es nur einen guten Entwicklungszug gibt.
+function lpExample(i,pace=false){
+ const examples=[
+  'd4 d5 Nf3','e4 e5 Nf3 Nc6','e4 e5 Qh5 a6 Qxe5+','d4 d5 c4','e4 e5 Nf3 Nc6 Bc4',
+  'e4 e5 Nf3 Nc6 Nc3','e4 d5 exd5 Qxd5 Nc3 Qa5','e4 e5 Nf3 Nc6 Bc4 Bc5 O-O',
+  'e4 c5 Nf3',['7k/7p/8/8/8/8/P7/4K3 b - - 0 1','h7h6 e1e2'],
+  ['7k/p7/6K1/8/8/8/8/4R3 b - - 0 1','a7a6 e1e8'],
+  'e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#','e4 d5 exd5 Qxd5','e4 e5 Nf3','e4 c5 Nc3',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 Nc3',
+  'e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 d3 Nf6 Nc3 O-O Be3 Bb6 Qd2',
+  ['7k/pp4pp/8/8/8/8/PP4PP/R5K1 b - - 0 1','h7h6 a1e1'],
+  ['7k/pp4pp/4r3/8/8/8/PP4PP/3RR1K1 b - - 0 1','e6e5 e1e5'],
+  'e4 e5 Nf3',['8/1P6/6k1/8/8/8/6K1/8 b - - 0 1','g6g5 b7b8q'],
+  ['7k/8/8/1p6/8/8/5K2/8 b - - 0 1','b5b4 f2e2']
+ ]
+ const item=examples[i]
+ let fen,moves
+ if(pace){
+  const pool=LP_DECK[9]
+  ;[,fen,moves]=pool[Math.floor(Math.random()*pool.length)]
+ }else if(Array.isArray(item)) [fen,moves]=item
+ else{
+  const g=new Chess(),san=item.split(' ')
+  for(const u of san.slice(0,-2))g.move(u)
+  fen=g.fen()
+  moves=san.slice(-2).map(u=>{const m=g.move(u);return m.from+m.to}).join(' ')
+ }
+ TC.state='idle';TC.mt=null;TC.p=null
+ soPlay({id:'example-'+i,fen,moves,lp:{rule:i,id:9,pace,directed:!pace&&![10,11].includes(i),number:1,total:1},review:1,themes_de:[T('lp.rule'+i)]})
 }

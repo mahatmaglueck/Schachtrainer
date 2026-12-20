@@ -42,7 +42,7 @@ function lpGains(){
   const detail=r.low==null?T('lp.few',{a:r.n[0],b:r.n[1],g:r.count[0],h:r.count[1]}):
    T('lp.rate',{a:r.before.toFixed(1),b:r.after.toFixed(1),l:r.low.toFixed(2),h:r.high.toFixed(2),n:r.success,m:r.chances})
   const safe=lpReady(x)&&r.transfer&&!skill.mastery.trainer
-  return '<p class="tvPartNote"><b>'+esc(T(skill.label))+'</b> · '+esc(T('train.progress',{n:x.attempts.filter(y=>y.ok).length,m:5}))+
+  return '<p class="tvPartNote"><b>'+esc(T(skill.label))+'</b> · '+esc(T('learn.clean')+' '+x.attempts.filter(y=>y.ok).length+'/'+x.attempts.length+' · '+T(lpReady(x)?'lp.solid':'lp.practice'))+
    (safe?' · '+esc(T('mentor.transfer')):'')+(+id>7?'<br>'+esc(r.group+' '+detail):'')+'</p>'
  }).join('')
 }
