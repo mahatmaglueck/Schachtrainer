@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#tvDevTitle',meldungen:'#bellSave',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#tvDevTitle',meldungen:'#bellSave',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -62,9 +62,9 @@ async function capture(browser,width,height,theme){
     window.api=async u=>u==='/api/matches'?[]:u.startsWith('/api/matches/')?d:{}
     setView('spiel');mtOpen(42,d);await new Promise(r=>setTimeout(r,50));scrollTo(0,0)})
    else if(tab==='lernprobe')await page.evaluate(()=>studyStart('intro'))
-   else if(tab==='lernfehler')await page.evaluate(()=>{studyStart('intro');studyA()})
-   else if(tab==='lernfrage'||tab==='lernantwort')await page.evaluate(last=>{studyStart('intro');studyA();studyA();if(last)studyA()},tab==='lernantwort')
-   else if(tab==='lernfolge')await page.evaluate(()=>{studyStart('intro');studyA();tap('a1');tap('a6');studyNext();studyA()})
+   else if(tab==='lernfehler')await page.evaluate(()=>{studyStart('intro');studyAnswer('pass')})
+   else if(tab==='lernfrage'||tab==='lernantwort')await page.evaluate(last=>{studyStart('intro');studyAnswer('pass');studyAnswer('pass');if(last)studyAnswer('pass')},tab==='lernantwort')
+   else if(tab==='lernfolge')await page.evaluate(()=>{studyStart('intro');studyA();tap('a1');tap('a6');studyNext();tap('a1');tap('a3')})
    else if(tab==='lerntipp')await page.evaluate(()=>{studyStart('intro');STUDY.i=2;studyLoad();studyA();studyA()})
    else if(tab==='lernloesung')await page.evaluate(()=>{studyA();studyNext()})
    else if(tab==='offen')await page.evaluate(()=>{HJ.s.study=HJ.s.study||{};HJ.s.study.mixedN=0;studyStart('open')})
@@ -216,7 +216,7 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     if(view==='study'&&(![$('prepa'),$('prepb')].some(visible)||!visible($('board'))||$('preprow').getBoundingClientRect().bottom>(innerWidth===390?$('sw').getBoundingClientRect().top:innerHeight)))problems.push('Lernprobe oder Aktionen verdeckt')
-    if(view==='study'){const lb=$('olabel').textContent,tx=$('otext').textContent,want={pruefungshilfe:()=>STUDY.help&&$('otitle').textContent===T('exam.practice')&&tx.includes(T('exam.again')),lernfehler:()=>STUDY.help&&!STUDY.done&&tx===T('why.reply',{t:'a6'}),lernfrage:()=>!STUDY.done&&tx===T('err.free',{t:'a6'})&&!tx.includes(T('why.pawn',{t:'a6'})),lernantwort:()=>STUDY.help&&!STUDY.done&&tx===T('err.free',{t:'a6'}),offen:()=>!STUDY.done&&lb===T('open.ask')&&tx===''&&!hintSq&&STUDY.goal==='open',offenzug:()=>STUDY.follow&&STUDY.g.in_checkmate(),tausch:()=>!STUDY.done&&tx.startsWith(T('why.trade',{d:'b7'}))&&lb===T('learn.ask.trade')&&$('prepb').textContent===T('skill.queen'),tabu:()=>STUDY.follow&&STUDY.g.in_checkmate()&&tx==='a8 → a6 · d1 → d8'&&flip,fehlerfolge:()=>STUDY.follow&&tx==='a1 → a6 · b7 → a6'&&$('prepb').textContent===T('err.back'),vergleich:()=>STUDY.id==='finish'&&tx.startsWith(T('learn.compare.f7').slice(0,20))&&!flip,lernfolge:()=>STUDY.done&&lb===T('learn.clean'),lerntipp:()=>!STUDY.done&&tx===T('learn.tip.cover.k',{sq:'f6'})&&STUDY.g.fen().startsWith('7k/8/5KQ1'),lernloesung:()=>STUDY.shown&&lb===T('learn.shown'),lernabschluss:()=>STUDY.done&&tx.startsWith(T('learn.sol.mate.k.b',{to:'g7'}))&&!!document.querySelector('#otext .studyOffer')&&lb===trRaw('Gelöst – mit Hilfe.')}[window.__TAB]
+    if(view==='study'){const lb=$('olabel').textContent,tx=$('otext').textContent,want={pruefungshilfe:()=>STUDY.help&&$('otitle').textContent===T('exam.practice')&&tx.includes(T('exam.again')),lernfehler:()=>STUDY.help&&!STUDY.done&&tx===T('why.reply',{t:'a6'}),lernfrage:()=>!STUDY.done&&tx===T('err.free',{t:'a6'})&&!tx.includes(T('why.pawn',{t:'a6'})),lernantwort:()=>STUDY.help&&!STUDY.done&&tx===T('err.free',{t:'a6'}),offen:()=>!STUDY.done&&lb===T('open.ask')&&tx===''&&!hintSq&&STUDY.goal==='open',offenzug:()=>STUDY.follow&&STUDY.g.in_checkmate(),tausch:()=>!STUDY.done&&tx.startsWith(T('why.trade',{d:'b7'}))&&lb===T('learn.ask.trade')&&$('prepa').textContent===trRaw('Tipp')&&$('prepb').classList.contains('hide'),tabu:()=>STUDY.follow&&STUDY.g.in_checkmate()&&tx==='a8 → a6 · d1 → d8'&&flip,fehlerfolge:()=>STUDY.follow&&tx==='a1 → a6 · b7 → a6'&&$('prepb').textContent===T('err.back'),vergleich:()=>STUDY.id==='finish'&&tx.startsWith(T('learn.compare.f7').slice(0,20))&&!flip,lernfolge:()=>STUDY.done&&lb===T('learn.clean'),lerntipp:()=>!STUDY.done&&tx===T('learn.tip.cover.k',{sq:'f6'})&&STUDY.g.fen().startsWith('7k/8/5KQ1'),lernloesung:()=>STUDY.shown&&lb===T('learn.shown'),lernabschluss:()=>STUDY.done&&tx.startsWith(T('learn.sol.mate.k.b',{to:'g7'}))&&!!document.querySelector('#otext .studyOffer')&&lb===trRaw('Gelöst – mit Hilfe.')}[window.__TAB]
      if(want&&!want())problems.push('Lernprobe-Zustand falsch: '+lb+' / '+tx)}
     if(mode==='tactic'&&TC.state==='try'&&visible(document.querySelector('#prepa'))){
      const bar=document.querySelector('#sw').getBoundingClientRect()
@@ -515,28 +515,6 @@ async function capture(browser,width,height,theme){
      if(bad)issues.push('Unterricht '+w)
     }
     await page.setViewportSize({width,height})
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');

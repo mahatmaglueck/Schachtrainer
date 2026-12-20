@@ -96,8 +96,6 @@ function checkHome(w,lang){
  assert.ok(q('#free-study'));assert.equal(q('#trainingFree select'),null)
  q('#classWeek').click()
 
-
-
  assert.ok(q('#grid.hide'))
  q('.trainingScroll [aria-current]').click()
  assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
@@ -448,8 +446,6 @@ async function checkOrientC(w){
  assert.deepEqual(qa('.classForms button').map(b=>b.id),['lpStart','classRule','free-study'])
  assert.equal(q('#trainingFree :is(details,select,[role=menu])'),null)
  for(const id of ['lpStart','classRule','free-study','lpProbe']){
-
-
 
   assert(q('#'+id)&&!q('#'+id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  }
@@ -2093,13 +2089,6 @@ function checkTiles176(w){
  assert.deepEqual([...w.document.querySelectorAll('#trainingFree .classLinks [id^=free-]')].map(b=>b.id),['free-own','free-game','free-auto','free-gegner'])
  for(const id of ['free-own','free-game','free-auto','free-gegner'])assert.ok(q('#'+id).title)
  assert.equal(q('#free-taktik,#free-endspiel,#free-open'),null)
-
-
-
-
-
-
-
 
  // Ziele der Aktionen bleiben
  assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'study:basics,taktik:basics,endspiel:basics,own:apply,game:apply,open:apply,auto:prep,gegner:prep')
