@@ -45,6 +45,7 @@ cmp data/puzzles.json "$app/data/puzzles.json"
 php "$PWD/tests/tournament-page.php" "$app"
 # Turnierlogik und Turnierseite (seit 1.83.0 auch in CI)
 php "$PWD/tests/tournament.php"
+php "$PWD/tests/tournament-archive.php"
 node "$PWD/tests/tournament-dom.cjs"
 php "$PWD/tests/analyser_test.php" "$app"
 php "$PWD/tests/review_access.php"

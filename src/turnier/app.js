@@ -9,7 +9,7 @@ const scores={'1':'1 – 0','h':'½ – ½','0':'0 – 1'};
 const LEVELS=[600,800,1000,1200,1450,1700,2000];
 const btn=(op,text,key='',cls='',extra='')=>`<button type="button" class="${cls}" data-op="${op}" data-key="${esc(key)}"${extra}>${text}</button>`;
 const params=new URLSearchParams(location.hash.slice(1));
-let room=params.get('room'), pass=params.get('join'), token=params.get('tv'), role, pid, T, busy=false, showElo=true;
+let room=params.get('room'), pass=params.get('join'), login=params.get('login'), token=params.get('tv'), role, pid, T, busy=false, showElo=true, loginFor=null;
 let zen=false, tab='game', seenRounds=-1, gongOn=false, audio=null;
 const storageKey='schachtrainer.tour.'+room;
 const tvSession=!!token;
@@ -32,7 +32,7 @@ async function request(op,body={}){
   const headers={'Content-Type':'application/json','X-Tournament':'1'};
   if(!cfg.guest)headers.requesttoken=cfg.rt;
   const r=await fetch(cfg.api,{method:'POST',headers,credentials:cfg.guest?'omit':'same-origin',
-    body:JSON.stringify({op,v:T?.v,room,token:op==='join'?pass:token,...body}),cache:'no-store',signal:AbortSignal.timeout(9000)});
+    body:JSON.stringify({op,v:T?.v,room,token:op==='join'?pass:op==='relogin'?login:token,...body}),cache:'no-store',signal:AbortSignal.timeout(9000)});
   const data=await r.json();
   if(!r.ok)throw Object.assign(new Error(data.error||'offline'),{status:r.status});
   return data;
@@ -47,7 +47,7 @@ async function act(op,body={}){
     const data=await request(op,body);
     room=data.room;pid=data.pid;role=data.role;
     if(data.ticket){
-      token=data.ticket;
+      token=data.ticket;login=null;
       try{localStorage.setItem(storageKey,token);history.replaceState(null,'','#room='+room)}catch{}
     }
     const changed=!T||T.v!==data.state.v||!!T.join!==!!data.state.join;
@@ -55,14 +55,16 @@ async function act(op,body={}){
     if(op!=='sync'||$('status').textContent===t('offline'))message('');
     if(changed||op!=='sync')render();
     if(op==='invite'||op==='tv')showCode(op==='tv'?'tv':'join');
+    if(data.code)showLogin(loginFor,data.code);
   }catch(e){
+    if(op==='relogin'){login=null;try{history.replaceState(null,'','#room='+room)}catch{}}
     if(e.status===403&&cfg.guest){
       token=null;T=null;stopClock();$('modal').close();
       if(!tvSession)try{localStorage.removeItem(storageKey)}catch{}
       if(pass&&op!=='join'){registration();return}
       $('page').innerHTML='';$('nav').innerHTML='';
     }
-    message(e.message in words?e.message:'offline');
+    message(op==='relogin'&&e.status===403?'loginUsed':e.message in words?e.message:'offline');
     if(e.status===409&&op!=='sync'&&T)setTimeout(()=>act('sync'),50);
   }finally{busy=false}
 }
@@ -78,6 +80,16 @@ function showCode(type){
   modal.innerHTML=`<h2>${t(type==='tv'?'tv':'qr')}</h2><div class="big">${qr(url)}</div>
     <input readonly value="${esc(url)}" aria-label="${t('copy')}"><div class="row">${btn('copy',t('copy'),type,'primary')}${btn('back',t('back'))}</div>
     <div class="row">${btn(type==='tv'?'tv':'invite',t('renew'))}${type==='join'?btn('stop',t('stop')):''}</div>`;
+  if(!modal.open)modal.showModal();
+}
+// Persönlicher QR-Login: einmal gültig, nur in diesem Fenster sichtbar, nie gespeichert.
+function showLogin(id,code){
+  const p=T.players.find(p=>p.id===id),modal=$('modal');if(!p)return;
+  const u=new URL(cfg.join,location.origin);u.hash=new URLSearchParams({room,login:code});
+  modal.dataset.type='login';
+  modal.innerHTML=`<h2>${t('loginTitle',{n:esc(p.name)})}</h2><div class="big">${qr(u.href)}</div>
+    <input readonly value="${esc(u.href)}" aria-label="${t('copy')}"><small>${t('loginNote',{n:esc(p.name)})}</small>
+    <div class="row">${btn('copyLogin',t('copy'),'','primary')}${btn('back',t('back'))}</div>`;
   if(!modal.open)modal.showModal();
 }
 function levels(sel=''){
@@ -153,10 +165,14 @@ function settings(){
    <label>${t('boards')}<input type="number" name="boards" value="${T.boards}" min="0" max="32"></label>
    <label>${t('round')}<input type="number" name="total" value="${T.total}" min="1" max="64"></label>
    <button>${t('save')}</button></form>`;
+  const {S}=calc(),online=new Set(T.online||[]);
   const rows=T.players.map(p=>`<div class="prow${p.away?' absent':''}" data-id="${p.id}">
     <input data-f="name" value="${esc(p.name)}" maxlength="30" aria-label="${t('name')}">
     <input data-f="elo" type="number" inputmode="numeric" min="100" max="3000" value="${p.elo??''}" placeholder="${T.start||1200}" aria-label="Elo">
-    ${btn('remove',t('remove'),p.id,'danger',` aria-label="${esc(p.name)} · ${t('remove')}"`)}</div>`).join('');
+    <div class="pact">${online.has(p.id)?`<small class="online">${t('online')}</small>`:''}
+    ${local?'':btn('login',t('loginQr'),p.id,'',` aria-label="${esc(p.name)} · ${t('loginQr')}"`)}
+    ${online.has(p.id)?btn('kick',t('kick'),p.id,'danger',` aria-label="${esc(p.name)} · ${t('kick')}"`):''}
+    ${S[p.id]?.games||S[p.id]?.bye?'':btn('remove',t('remove'),p.id,'danger',` aria-label="${esc(p.name)} · ${t('remove')}"`)}</div></div>`).join('');
   return `<details id="settings"><summary>${t('settings')}</summary><div class="plist">${rows}</div>${fields()}
     ${mode}<form id="scoring">
      <label>${t('scoring')}<select name="scoring">${['bonus','classic'].map(k=>`<option value="${k}" ${(T.scoring||'bonus')===k?'selected':''}>${t(k)}</option>`).join('')}</select></label>
@@ -251,7 +267,7 @@ function render(){
   const draft=form&&new FormData(form);
   if(active&&!r.some(g=>g.gid===active.gid&&!g.r))stopClock();
   const dialog=$('modal');
-  if(dialog.open){
+  if(dialog.open&&dialog.dataset.type!=='login'){
     if(!T[dialog.dataset.type])dialog.close();
     else showCode(dialog.dataset.type);
   }
@@ -263,7 +279,8 @@ function render(){
   const open=T.rounds.some(rd=>rd.some(g=>!g.r));
   const ready=players.length>=2&&!open&&!T.finished&&n<(T.mode==='fair'?64:T.total);
   const head=T.finished?`${icon('trophy')} ${t('ceremony')}`:`${icon('swords')} ${t('round')} ${n||1}`;
-  const finishBtn=T.finished?btn('finish',t('unfinish'))+btn('certs',icon('medal')+t('certs'),'','primary'):(n&&!open?btn('finish',icon('trophy')+t('ceremony')):'');
+  const saveBtn=n&&!local?btn('save',icon('download')+t('saveNc')):'';
+  const finishBtn=saveBtn+(T.finished?btn('finish',t('unfinish'))+btn('certs',icon('medal')+t('certs'),'','primary'):(n&&!open?btn('finish',icon('trophy')+t('ceremony')):''));
   $('page').innerHTML=`<div class="top"><header><div>${icon('trophy')} ${t(T.mode)}</div><h1>${esc(title())}</h1>
    ${players.length} ${t('player')} · ${t('round')} ${n} · ${r.filter(g=>g.b&&g.r).length} / ${r.filter(g=>g.b).length}</header>${controls()}</div>
    <div class="grid"><article><div class="row"><h2>${head}</h2>${admin?btn('add','+ '+t('player')):''}</div>
@@ -303,7 +320,7 @@ function gong(){
       o.connect(v).connect(audio.destination);o.start(now);o.stop(now+2.5)});
   }catch{}
 }
-function download(){
+function statsText(){
   const {S,list}=calc();
   const safe=s=>s.replace(/^[=+\-@]/,"'$&").replaceAll(';',',');
   const fair=T.mode==='fair';
@@ -313,9 +330,111 @@ function download(){
     lines.push(t('round')+' '+(j+1));
     rd.forEach(g=>lines.push([safe(S[g.w].name),g.b?safe(S[g.b].name):'',scores[g.r]||(g.r?t(g.r):'')].join(';')));
   });
+  return lines.join('\n')+'\n';
+}
+function download(){
   const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));
+  a.href=URL.createObjectURL(new Blob([statsText()],{type:'text/plain;charset=utf-8'}));
   a.download='Schachturnier.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+// Ablage in Nextcloud: Schachtrainer/Turniere/<Datum_Uhrzeit_Titel>_Dokumente (Ordner legt der Server an).
+const md=v=>String(v).replace(/[|\\*_`#[\]<>]/g,c=>'\\'+c);
+function summary(){
+  const {S,list}=calc(),fair=T.mode==='fair',w=potnWinner(S);
+  const date=T.started?new Date(T.started).toLocaleString(lang,{dateStyle:'long',timeStyle:'short',timeZone:'Europe/Berlin'}):'';
+  const head=['#',t('player'),t('points'),...(fair?[]:[t('bhz')]),'1 / ½ / 0','Elo','±'];
+  const out=[`# ${md(title())}`,'',`${t('summary')} · ${date}`,'',
+    `- ${t(T.mode)} · ${T.players.length} ${t('player')} · ${t('round')}: ${T.rounds.length}`,
+    `- ${t('scoring')}: ${t(T.scoring==='classic'?'classic':'bonus')}`,`- ${t('kf')}: ${T.k||32} · ${t('startElo')}: ${T.start||1200}`,'',
+    `## ${t('standings')}`,'','| '+head.join(' | ')+' |','|'+head.map(()=>'---').join('|')+'|',
+    ...list.map((p,i)=>{const d=Math.round(p.delta);return '| '+[i+1,md(p.name),half(shown(p)),...(fair?[]:[half(p.bhz)]),`${p.w} / ${p.d} / ${p.l}`,Math.round(p.elo),(d>0?'+':'')+d].join(' | ')+' |'})];
+  if(w)out.push('',`## ${t('potn')}`,'',`${t('round')} ${w.ri+1}: ${md(w.a.name)} – ${md(w.b.name)} ${scores[w.g.r]||''} · ${t('votes',{n:w.n})}`);
+  T.rounds.forEach((rd,j)=>{
+    out.push('',`## ${t('round')} ${j+1}`,'');
+    rd.forEach((g,i)=>{if(!S[g.w])return;
+      if(g.b&&S[g.b])out.push(`- ${t('board')} ${i+1}: ${md(S[g.w].name)} – ${md(S[g.b].name)} ${scores[g.r]||'–'}`);
+      else out.push(`- ${md(S[g.w].name)} · ${t(g.r==='watch'?'watch':'bye')}`)});
+  });
+  return out.join('\n')+'\n';
+}
+// Urkunden als Bilder auf A4 quer, zusammengefasst in einem PDF ohne fremde Bibliothek.
+function drawCert(c,s,i,total,w){
+  const x=c.getContext('2d');if(!x)return false;
+  const W=c.width,H=c.height,cs=getComputedStyle(document.documentElement),v=(k,d)=>cs.getPropertyValue(k).trim()||d;
+  const gold=v('--gold','goldenrod'),story=v('--font-story','serif'),ui=v('--font-ui','sans-serif');
+  x.fillStyle='white';x.fillRect(0,0,W,H);
+  x.strokeStyle=gold;x.lineWidth=16;x.strokeRect(44,44,W-88,H-88);x.lineWidth=4;x.strokeRect(78,78,W-156,H-156);
+  x.textAlign='center';x.textBaseline='middle';
+  const line=(text,y,size,font,color='black',weight='')=>{let f=size;
+    do{x.font=`${weight} ${f}px ${font}`.trim();f-=4}while(f>20&&x.measureText(text).width>W-320);
+    x.fillStyle=color;x.fillText(text,W/2,y)};
+  if(i<3){x.fillStyle=gold;x.beginPath();x.arc(W-230,230,96,0,Math.PI*2);x.fill();
+    x.fillStyle='white';x.font=`bold 84px ${ui}`;x.fillText(`${i+1}.`,W-230,236)}
+  const d=Math.round(s.delta),start=Math.round(eloOf(T.players.find(p=>p.id===s.id)||s));
+  line(t('cert'),230,128,story);
+  line(title(),350,56,ui,gold,'bold');
+  line(t('awarded'),440,40,ui,'dimgray');
+  line(s.name,560,120,story);
+  line(t('placeN',{n:i+1,m:total}),690,60,ui,'black','bold');
+  line(`${half(shown(s))} ${t('points')} · 1 / ½ / 0: ${s.w} / ${s.d} / ${s.l}`,780,40,ui);
+  line(`Elo ${start} → ${Math.round(s.elo)} (${d>0?'+':''}${d})`,840,40,ui);
+  let y=905;
+  if(s.best){line(t('bestWin',{n:s.best.o}),y,38,ui,'dimgray');y+=60}
+  if(w&&(w.g.w===s.id||w.g.b===s.id))line('★ '+t('potnWith',{n:w.g.w===s.id?w.b.name:w.a.name})+' ★',y,38,ui,gold,'bold');
+  x.strokeStyle='dimgray';x.lineWidth=2;x.font=`34px ${ui}`;x.fillStyle='dimgray';
+  [[W*.3,new Date().toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'})],[W*.7,t('signature')]].forEach(([cx,text])=>{
+    x.beginPath();x.moveTo(cx-200,1080);x.lineTo(cx+200,1080);x.stroke();x.fillText(text,cx,1120)});
+  return true;
+}
+const bytes=blob=>new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(new Uint8Array(r.result));r.onerror=fail;r.readAsArrayBuffer(blob)});
+function pdf(pages,W,H){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);len+=b.length};
+  const obj=(n,body)=>{offs[n]=len;push(n+' 0 obj\n');body();push('\nendobj\n')};
+  push('%PDF-1.4\n%\u00e2\u00e3\n');
+  obj(1,()=>push('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2,()=>push(`<< /Type /Pages /Kids [${pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')}] /Count ${pages.length} >>`));
+  const draw='q 842 0 0 595 0 0 cm /Im0 Do Q';
+  pages.forEach((jpg,i)=>{const n=3+i*3;
+    obj(n,()=>push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 ${n+1} 0 R >> >> /Contents ${n+2} 0 R >>`));
+    obj(n+1,()=>{push(`<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpg.length} >>\nstream\n`);push(jpg);push('\nendstream')});
+    obj(n+2,()=>push(`<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`));
+  });
+  const size=3+pages.length*3,xref=len;
+  push(`xref\n0 ${size}\n0000000000 65535 f \n`+offs.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join(''));
+  push(`trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  const out=new Uint8Array(len);let at=0;parts.forEach(b=>{out.set(b,at);at+=b.length});
+  return out;
+}
+async function certPdf(){
+  const {S,list}=calc(),w=potnWinner(S),pages=[];
+  for(const [i,s] of list.entries()){
+    const c=document.createElement('canvas');c.width=1754;c.height=1240;
+    if(!drawCert(c,s,i,list.length,w))return null;
+    const blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));
+    if(!blob)return null;
+    pages.push(await bytes(blob));
+  }
+  return pages.length?pdf(pages,1754,1240):null;
+}
+let saving=false;
+async function saveArchive(){
+  if(saving||!cfg.archive||!T.rounds.length)return false;
+  saving=true;$('status').textContent=t('saving');
+  try{
+    const send=async(file,body,type)=>{
+      const r=await fetch(cfg.archive+'?file='+encodeURIComponent(file),{method:'POST',credentials:'same-origin',cache:'no-store',
+        headers:{'Content-Type':type,'X-Tournament':'1',requesttoken:cfg.rt},body});
+      const data=await r.json();if(!r.ok)throw new Error(data.error||'offline');return data.path;
+    };
+    let path=await send('Zusammenfassung.md',summary(),'text/markdown;charset=utf-8');
+    path=await send('Rangliste.csv',statsText(),'text/csv;charset=utf-8');
+    const doc=await certPdf();
+    if(doc)path=await send('Urkunden.pdf',new Blob([doc],{type:'application/pdf'}),'application/pdf');
+    $('status').innerHTML=`${t('saved',{path:esc(path)})}${cfg.files?` · <a href="${esc(cfg.files+'?dir='+encodeURIComponent('/'+path))}" target="_top">${t('openNc')}</a>`:''}${doc?'':' · '+t('noCerts')}`;
+    return true;
+  }catch(e){$('status').textContent=t('saveFailed');return false}
+  finally{saving=false}
 }
 const num=v=>v===''||v==null?null:+v;
 document.addEventListener('submit',async e=>{
@@ -356,6 +475,19 @@ document.addEventListener('click',async e=>{
   if(op==='certs')return certificates();
   if(op==='print')return window.print();
   if(op==='certsClose'){$('certs').hidden=true;$('certs').innerHTML='';document.body.classList.remove('printing');return}
+  if(op==='login'){loginFor=+key;return act(op,{id:+key})}
+  if(op==='copyLogin'){
+    const input=$('modal').querySelector('input');
+    try{await navigator.clipboard.writeText(input.value);b.textContent='✓ '+t('copy')}catch{input.select()}
+    return;
+  }
+  if(op==='kick'){
+    const p=T.players.find(p=>p.id===+key);
+    if(p&&confirm(t('kickq',{n:p.name})))return act(op,{id:p.id});
+    return;
+  }
+  if(op==='save')return saveArchive();
+  if(op==='leave'&&!confirm(t('leaveq')))return;
   if(op==='leave'){
     if(!tvSession)try{localStorage.removeItem(storageKey)}catch{}
     return location.replace(location.pathname);
@@ -383,9 +515,17 @@ document.addEventListener('click',async e=>{
     if(p&&confirm(t('remove')+': '+p.name+'?'))return act(op,{id:p.id});
     return;
   }
-  if(op==='finish')return act(op,{on:!T.finished});
+  if(op==='finish'){
+    const on=!T.finished;await act(op,{on});
+    if(on&&T.finished)await saveArchive();
+    return;
+  }
   if(['end','undo','stop'].includes(op)&&!confirm(t(op)+'?'))return;
   if((op==='tv'&&T.tv||op==='invite'&&T.join)&&!confirm(t('renew')+'?'))return;
-  if(op==='end'&&T.players.length)download();
+  if(op==='end'&&T.players.length){
+    // Vor dem Löschen in Nextcloud sichern. Klappt das nicht, entscheidet die Leitung.
+    if(T.rounds.length&&cfg.archive&&!local&&!await saveArchive()&&!confirm(t('endNoSave')))return;
+    download();
+  }
   await act(op);
 });

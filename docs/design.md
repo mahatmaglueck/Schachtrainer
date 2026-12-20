@@ -418,4 +418,6 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Spieler-Handy: drei gleich breite Reiter „Mein Spiel / Rangliste / Meine Partien“ mit `role="tab"` und `aria-selected`. Siegerehrung: Platz, „Partie des Abends“ und Abstimmungsknöpfe mit `aria-pressed`, die eigene Partie ist deaktiviert.
 - Zen-Modus (Fernseher und Leitung): Grundwerte des Themes, große Schrift, Stand rechts, unter 900 px untereinander. Neue Paarungen blenden gestaffelt ein, bei `prefers-reduced-motion` ohne Bewegung. Gong nur nach Antippen.
 - Urkunden als eigene Druckansicht mit Icons statt Schachsymbolen. Breiten aus Daten nur über `--ui-width`.
+- Spielerliste der Leitung: je Spieler Name und Elo, darunter rechtsbündig „angemeldet“, „QR-Login“, „Rauswerfen“ (nur angemeldet) und „Entfernen“ (nur ohne Partie). Rauswerfen und Entfernen mit Rückfrage. Der persönliche QR erscheint im bestehenden Dialog und wird nie gespeichert.
+- „In Nextcloud sichern“ steht neben der Siegerehrung, die Rückmeldung mit Link „Ordner öffnen“ in der Statuszeile. Urkunden-PDF zeichnet weiße Seiten mit `--gold` und benannten Grautönen, unabhängig vom Farbschema.
 

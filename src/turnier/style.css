@@ -161,3 +161,10 @@ tr.me td{background:var(--acc-soft)}
  body.printing #certs{position:static;padding:0;background:white;color:black}
  .cert{break-after:page;box-shadow:none;margin:0 auto}
 }
+/* Persönlicher QR-Login und Rauswerfen in der Spielerliste */
+.prow{flex-wrap:wrap}
+.pact{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 100%;justify-content:flex-end}
+.pact button{min-height:40px;padding:var(--sp-1) var(--sp-2);font-size:var(--fs-xs)}
+.online{margin-right:auto;color:var(--ok);font-weight:var(--fw-b)}
+#modal small{display:block;margin:var(--sp-2) 0}
+#status a{margin-left:var(--sp-1)}

@@ -76,7 +76,8 @@ async function tick(action='read',side){
 setInterval(()=>{if(active&&!document.hidden)paint()},100);
 setInterval(()=>{if(active&&!document.hidden)tick()},900);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active){tick();awake()}});
-if(cfg.guest&&!token){
+if(cfg.guest&&login&&room)act('relogin');
+else if(cfg.guest&&!token){
   if(pass&&room)registration();else message('expired');
 }else act('sync');
 setInterval(()=>{

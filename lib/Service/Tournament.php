@@ -11,10 +11,27 @@ final class Tournament {
         return ['players'=>[], 'rounds'=>[], 'mode'=>'fair', 'boards'=>0, 'total'=>5, 'start'=>1200,
             'k'=>32, 'next'=>1, 'v'=>0, 'join'=>'', 'expires'=>0, 'tv'=>'', 'tickets'=>[], 'clocks'=>[],
             // 1.83.0: wie im eigenständigen Schachturnier – Wertung mit Mut-Bonus, Turniername, Siegerehrung und Abstimmung
-            'scoring'=>'bonus', 'title'=>'', 'finished'=>false, 'votes'=>[]];
+            'scoring'=>'bonus', 'title'=>'', 'finished'=>false, 'votes'=>[],
+            // Persönliche Wiedereinstiegs-Codes (nur als Hash) und Beginn der ersten Runde für die Ablage in Nextcloud.
+            'logins'=>[], 'started'=>0];
     }
     /** Spielerkarten bleiben 48 Stunden gültig, auch wenn die Anmeldung um Mitternacht schließt. */
     private const TICKET_MS = 48*3600*1000;
+    /** Ein persönlicher QR-Login der Leitung gilt einmal und höchstens 24 Stunden. */
+    private const LOGIN_MS = 24*3600*1000;
+
+    /** Alle Zugänge eines Spielers ungültig machen (Abmelden erzwingen, neuer persönlicher QR). */
+    private function revoke(array &$s, int $id): void {
+        $s['tickets'] = array_filter($s['tickets'], fn($t)=>$t['id'] !== $id);
+        $s['logins'] = array_filter($s['logins'], fn($t)=>$t['id'] !== $id);
+    }
+
+    private function ticket(array &$s, int $pid, int $now): string {
+        $token = bin2hex(random_bytes(24));
+        $s['tickets'] = array_filter($s['tickets'], fn($t)=>$t['exp'] > $now);
+        $s['tickets'][hash('sha256',$token)] = ['id'=>$pid,'exp'=>$now + self::TICKET_MS];
+        return $token;
+    }
 
     private function cleanName($raw): string {
         return is_string($raw) ? trim(preg_replace('/[\p{C}\s]+/u',' ', $raw)) : '';
@@ -36,7 +53,8 @@ final class Tournament {
     private function played(array $s, int $id): bool {
         foreach ($s['rounds'] as $round) {
             foreach ($round as $g) {
-                if ($g['w']===$id || $g['b']===$id) {
+                // Nur zugeschaut zählt nicht als gespielt.
+                if (($g['w']===$id || $g['b']===$id) && $g['r']!=='watch') {
                     return true;
                 }
             }
@@ -63,10 +81,13 @@ final class Tournament {
         return $id;
     }
 
-    private function draw(array &$s, array $in): void {
+    private function draw(array &$s, array $in, int $now): void {
         $ri = count($s['rounds']);
         $this->requireThat(!$s['finished'], 'finished', 409);
         $this->requireThat($ri < 64 && ($s['mode']==='fair' || $ri < $s['total']), 'limit');
+        if (!$ri) {
+            $s['started'] = $now;
+        }
         foreach ($s['rounds'] as $round) {
             foreach ($round as $game) {
                 $this->requireThat($game['r'] !== null, 'unfinished');
@@ -146,6 +167,11 @@ final class Tournament {
 
     public function handle(array &$s, bool $owner, array $in, int $now): array {
         $s += self::fresh();
+        // Ältere Turniere ohne Startzeit bekommen sie einmalig, damit der Ordnername gleich bleibt.
+        if ($s['rounds'] && !$s['started']) {
+            $s['started'] = $now;
+        }
+        $code = null;
         $op = $in['op'] ?? 'sync';
         $token = $in['token'] ?? '';
         $role = $owner ? 'admin' : 'guest';
@@ -160,20 +186,23 @@ final class Tournament {
             } elseif (isset($s['tickets'][$hash]) && $s['tickets'][$hash]['exp'] > $now) {
                 $role = 'player';
                 $pid = $s['tickets'][$hash]['id'];
+            } elseif ($op==='relogin' && isset($s['logins'][$hash]) && $s['logins'][$hash]['exp'] > $now) {
+                // Wiedereinstieg nur über den persönlichen QR der Leitung. Der Code gilt genau einmal.
+                $pid = $s['logins'][$hash]['id'];
+                unset($s['logins'][$hash]);
+                $s['players'][$this->index($s,$pid)]['away'] = false;
+                $newToken = $this->ticket($s, $pid, $now);
+                $role = 'player';
+                $s['v']++;
+                $op = 'sync';
             } elseif ($op==='join' && $open && hash_equals($s['join'],$token)) {
-                // Wer sich mit demselben Namen erneut anmeldet (neues Handy, abgemeldet), bleibt derselbe Spieler.
+                // Der allgemeine Spieler-QR gilt nur für neue Namen. Bekannte Spieler brauchen ihren persönlichen QR.
                 $name = $this->cleanName($in['name'] ?? null);
-                $pid = null;
-                foreach ($s['players'] as $i=>$p) {
-                    if ($name !== '' && mb_strtolower($name)===mb_strtolower($p['name'])) {
-                        $pid = $p['id'];
-                        unset($s['players'][$i]['away']);
-                    }
+                foreach ($s['players'] as $p) {
+                    $this->requireThat($name === '' || mb_strtolower($name) !== mb_strtolower($p['name']), 'taken', 409);
                 }
-                $pid ??= $this->add($s, $in);
-                $newToken = bin2hex(random_bytes(24));
-                $s['tickets'] = array_filter($s['tickets'], fn($t)=>$t['exp'] > $now);
-                $s['tickets'][hash('sha256',$newToken)] = ['id'=>$pid,'exp'=>$now + self::TICKET_MS];
+                $pid = $this->add($s, $in);
+                $newToken = $this->ticket($s, $pid, $now);
                 $role = 'player';
                 $s['v']++;
                 $op = 'sync';
@@ -263,13 +292,26 @@ final class Tournament {
                         $s['players'][$index]['elo'] = $this->cleanElo($in);
                     }
                     break;
+                case 'login':
+                    // Neuer persönlicher QR: alte Codes und laufende Anmeldungen dieses Spielers enden.
+                    $id = $s['players'][$this->index($s, $in['id'] ?? null)]['id'];
+                    $this->revoke($s, $id);
+                    $code = bin2hex(random_bytes(24));
+                    $s['logins'][hash('sha256',$code)] = ['id'=>$id,'exp'=>$now + self::LOGIN_MS];
+                    break;
+                case 'kick':
+                    // Rauswerfen: abmelden und für die nächste Auslosung abwesend. Zurück nur per persönlichem QR.
+                    $index = $this->index($s, $in['id'] ?? null);
+                    $this->revoke($s, $s['players'][$index]['id']);
+                    $s['players'][$index]['away'] = true;
+                    break;
                 case 'remove':
                     // Wer schon gespielt hat, bleibt in der Wertung und wird nur abwesend gemeldet.
                     $index = $this->index($s, $in['id'] ?? null);
                     $this->requireThat(!$this->played($s, $s['players'][$index]['id']), 'played', 409);
                     $id = $s['players'][$index]['id'];
                     array_splice($s['players'], $index, 1);
-                    $s['tickets'] = array_filter($s['tickets'], fn($t)=>$t['id'] !== $id);
+                    $this->revoke($s, $id);
                     unset($s['votes'][$id]);
                     break;
                 case 'confirmAll':
@@ -337,7 +379,7 @@ final class Tournament {
                         $n = count(array_filter($s['players'],fn($p)=>empty($p['away'])));
                         $s['total'] = $n%2 ? $n : $n-1;
                     }
-                    $this->draw($s,$in);
+                    $this->draw($s,$in,$now);
                     break;
                 case 'result':
                     $game['r']=$in['r'];
@@ -358,7 +400,12 @@ final class Tournament {
             $s['v']++;
         }
         $view = $s;
-        unset($view['tickets'],$view['clocks'],$view['next'],$view['votes']);
+        unset($view['tickets'],$view['clocks'],$view['next'],$view['votes'],$view['logins']);
+        if ($owner) {
+            // Nur die Leitung sieht, wer gerade angemeldet ist.
+            $view['online'] = array_values(array_unique(array_map(fn($t)=>$t['id'],
+                array_filter($s['tickets'], fn($t)=>$t['exp'] > $now))));
+        }
         // Abstimmung: alle sehen nur die Summe je Partie, Spieler zusätzlich ihre eigene Stimme.
         $view['tally'] = array_count_values(array_values($s['votes']));
         $view['voters'] = count($s['votes']);
@@ -380,6 +427,6 @@ final class Tournament {
         if ($s['expires'] <= $now || $role==='player') {
             unset($view['join']);
         }
-        return ['state'=>$view, 'role'=>$role, 'pid'=>$pid, 'ticket'=>$newToken];
+        return ['state'=>$view, 'role'=>$role, 'pid'=>$pid, 'ticket'=>$newToken] + ($code ? ['code'=>$code] : []);
     }
 }
