@@ -120,10 +120,25 @@ console.log('Alle Engine-Tests bestanden');
  const source = name => fs.readFileSync(path.join(root,'src/app',name+'.js'),'utf8')
  const clock=source('12-uhr-analysebrett-zen'),bot=source('15-schatten')
  const code=clock.slice(clock.indexOf('function ckBotBudget'),clock.indexOf('function ckFmt'))+
-  bot.slice(bot.indexOf('function charMove'),bot.indexOf('function trace('))
+  bot.slice(bot.indexOf('function botRushChance'),bot.indexOf('function trace('))
  const env={assert,Chess:ctx.Chess}
  vm.runInNewContext(code+`
  Math.random=()=>.5
+ assert.equal(botRushChance(60000,0,600),0)
+ for(const elo of [600,1200,1900,2400]){
+  assert.ok(botRushChance(5000,0,elo)>botRushChance(30000,0,elo))
+  assert.ok(botRushChance(5000,0,elo)>botRushChance(5000,5000,elo))
+  assert.ok(botRushChance(5000,5000,elo)>botRushChance(5000,5000,elo+100))
+ }
+ const start=new Chess(),rush=botRushMove(start.fen(),'e2e4',1900)
+ assert.notEqual(rush,'e2e4')
+ assert.ok(start.move(rush))
+ const mate=new Chess()
+ for(const move of ['f3','e5','g4'])mate.move(move)
+ assert.equal(botRushMove(mate.fen(),'d8h4',600),'d8h4')
+ const forced=new Chess('7k/8/6K1/8/8/8/8/7R b - - 0 1')
+ assert.equal(forced.moves().length,1)
+ assert.equal(botRushMove(forced.fen(),'h8g8',600),'h8g8')
  const budget=(left,ply,choices,check=false,book=false)=>ckBotBudget(left,5000,ply,choices,check,book,'vera')
  for(const inc of [0,5000]){
   let left=600000
@@ -136,10 +151,12 @@ console.log('Alle Engine-Tests bestanden');
  assert.ok(budget(300000,31,1)<budget(300000,31,24))
  assert.ok(budget(300000,31,24)<budget(300000,31,24,true))
  assert.ok(budget(2000,81,35)<=500)
+ let book=true
  const SP={said:{}},PG={},CK={run:'b',last:0,t:{b:600000},inc:5000},window={}
- const mode='play',view='spiel',curChar=()=>({id:'vera'}),charBook=()=>({u:'e7e5',l:{name:'Buch'}})
+ const mode='play',view='spiel',curChar=()=>({id:'vera',elo:1900,bl:0}),charBook=()=>book?{u:'e7e5',l:{name:'Buch'}}:null
  let game,thinking,now,timed,expired
  const queue=[],setTimeout=(fn,ms)=>queue.push([fn,ms]),performance={now:()=>now}
+ const ckFmt=String,$=()=>({textContent:''}),think=(fen,ms,callback)=>callback('e7e5')
  const ckOn=()=>timed,ckLeft=()=>CK.t.b-now,ckTick=()=>{expired=true}
  const pickSay=()=>'',trace=()=>{},afterMove=()=>true
  function tick(){const [fn,ms]=queue.shift();now+=ms;fn()}
@@ -155,6 +172,15 @@ console.log('Alle Engine-Tests bestanden');
   assert.equal(game.history().length,state==='normal'?2:1)
   if(state==='normal')assert.equal(now,budget(600000,1,20,false,true))
   if(state==='expired')assert.equal(expired,true)
+ }
+ book=false
+ for(const [clock,remaining,roll,change] of [[false,5000,0,false],[true,120000,0,false],[true,5000,.8,false],[true,5000,.01,true]]){
+  game=new Chess();game.move('e4');thinking=true;now=0;timed=clock;CK.t.b=remaining
+  Math.random=()=>roll
+  charMove()
+  while(queue.length)tick()
+  assert.equal(game.history().length,2)
+  assert.equal(game.history()[1]!=='e5',change)
  }
  `,env)
  console.log('ok   Bot-Uhr, Vera 10+5 und 10+0, Zeitnot und verspätete Züge')

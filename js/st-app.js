@@ -2794,6 +2794,36 @@ function shDebrief(){
   const last=(game.history({verbose:true}).slice(-1)[0]||{}).to||'e4';
   setTimeout(()=>coAsk(won?'matt':'jubel',last,lines.join(' '),[{t:de?'Analysieren':'Analyse',f:()=>{try{$('playan').click()}catch(e){stErr(e)}}},{t:de?'Nochmal':'Again',pri:true,f:()=>{try{newBotGame(curChar())}catch(e){stErr(e)}}},{t:de?'Schließen':'Close',sm:true,f:()=>{}}],{id:'schatten',n:de?'Dein Schatten':'Your shadow',e:'👤'}),1800);
  }catch(e){stErr(e,'Schatten-Auswertung')}}
+// Zusätzliche Chance auf eine flüchtige Zugwahl. Das ist ein Spielmodell,
+// keine empirische Fehlerquote. Ein Zuschlag entschärft die Zeitnot.
+function botRushChance(left,inc,elo){
+ const pressure=Math.max(0,1-left/60000)
+ const skill=Math.max(0,Math.min(1,((elo||1200)-600)/2000))
+ return pressure*pressure*(.56-.48*skill)/(1+inc/5000)
+}
+function botRushMove(fen,mv,elo){
+ const g=new Chess(fen),moves=g.moves({verbose:true})
+ const key=m=>m.from+m.to+(m.promotion||'')
+ const u=typeof mv==='string'?mv:key(mv)
+ const planned=moves.find(m=>key(m)===u)
+ if(!planned||moves.length<2||planned.san.endsWith('#')||planned.promotion)return mv
+ // Nur wenige naheliegende Alternativen prüfen. Unter Zeitdruck fallen etwa
+ // ein ruhiger Zwischenzug oder eine bessere Deckung aus der Berechnung.
+ const value={p:1,n:3,b:3,r:5,q:9,k:0}
+ const candidates=moves.filter(m=>key(m)!==u&&!m.promotion)
+ const rank=m=>(value[m.captured]||0)+(m.san.includes('+')?1:0)+(m.from===planned.from ? .5 : 0)
+ const pool=candidates.map(m=>({m,score:rank(m)+Math.random()})).sort((a,b)=>b.score-a.score)
+ for(const {m} of pool.slice(0,5)){
+  g.move(m)
+  const replies=g.moves({verbose:true})
+  g.undo()
+  if(!replies.length||replies.some(r=>r.san.endsWith('#')))continue
+  const loss=Math.max(0,...replies.map(r=>value[r.captured]||0))-(value[m.captured]||0)
+  if(loss>(elo>=1800?1:elo>=1200?3:5))continue
+  return m
+ }
+ return mv
+}
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
  const token=SP.moveToken={},fen0=game.fen(),color=game.turn()
@@ -2804,6 +2834,10 @@ function charMove(){
  const play=(mv,info,say,bookMove=false)=>{
   if(!active())return
   const target=timed?ckBotBudget(CK.t[color],CK.inc,ply,choices,game.in_check(),bookMove,c.id):0
+  if(timed&&!bookMove&&choices>1&&Math.random()<botRushChance(ckLeft(color),CK.inc,c.elo)){
+   const rushed=botRushMove(fen0,mv,c.elo)
+   if(rushed!==mv){mv=rushed;say='';info=c.n+' · '+ckFmt(ckLeft(color))}
+  }
   const delay=target-(performance.now()-start)
   if(delay>0)setTimeout(()=>commit(mv,info,say),delay)
   else commit(mv,info,say)
