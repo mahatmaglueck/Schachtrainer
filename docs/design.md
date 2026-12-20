@@ -411,3 +411,13 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 ### Persönlicher Unterricht in Taktik und Fehler-Puzzles
 - Die Rückfrage nach einem Versuch bezieht sich nur auf den versuchten Zug. Nach der Lösung führt eine aufklappbare Frage zum ersten eigenen Lösungszug. Erna prüft Schläge auf das Zielfeld, Gustav das frei gewordene Feld, Theo Schachgebote, Fridolin andere legale Züge derselben Figur und Irina die Zahl legaler Antworten. Legal bedeutet nicht gleich gut.
 - Ohne KI gibt es im Chat eine lokale Feldaufgabe zum sichtbaren Brett. Sie liest keine Lösungsvariante. Nur das bewusste Aufdecken in einer offenen Übung zählt als Hilfe. Bei Stellungswechsel oder neuem Versuch die Antwort verbergen. Kein Zugriff aus laufenden Fernpartien.
+
+## Ergänzungen für 1.83.0 (Turnier)
+
+- Die Turnierseite übernimmt die Bedienung des eigenständigen Schachturniers: Gewinnchance als Balken mit Etikett unter jeder offenen Partie, Zuschauerzeile, Sammelbestätigung als Hinweiszeile mit einer Hauptaktion, Spielerliste mit Name, Elo und „Entfernen“ in einer Zeile.
+- Spieler-Handy: drei gleich breite Reiter „Mein Spiel / Rangliste / Meine Partien“ mit `role="tab"` und `aria-selected`. Siegerehrung: Platz, „Partie des Abends“ und Abstimmungsknöpfe mit `aria-pressed`, die eigene Partie ist deaktiviert.
+- Zen-Modus (Fernseher und Leitung): Grundwerte des Themes, große Schrift, Stand rechts, unter 900 px untereinander. Neue Paarungen blenden gestaffelt ein, bei `prefers-reduced-motion` ohne Bewegung. Gong nur nach Antippen.
+- Urkunden als eigene Druckansicht mit Icons statt Schachsymbolen. Breiten aus Daten nur über `--ui-width`.
+- Spielerliste der Leitung: je Spieler Name und Elo, darunter rechtsbündig „angemeldet“, „QR-Login“, „Rauswerfen“ (nur angemeldet) und „Entfernen“ (nur ohne Partie). Rauswerfen und Entfernen mit Rückfrage. Der persönliche QR erscheint im bestehenden Dialog und wird nie gespeichert.
+- „In Nextcloud sichern“ steht neben der Siegerehrung, die Rückmeldung mit Link „Ordner öffnen“ in der Statuszeile. Urkunden-PDF zeichnet weiße Seiten mit `--gold` und benannten Grautönen, unabhängig vom Farbschema.
+

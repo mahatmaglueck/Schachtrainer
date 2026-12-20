@@ -5,6 +5,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Tournament;
+use OCA\Schachtrainer\Service\TournamentArchive;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -23,7 +24,7 @@ final class TournamentController extends Controller {
     private const TABLE = 'st_tournaments';
 
     public function __construct(IRequest $request, private IURLGenerator $urls, private IUserSession $session,
-        private IDBConnection $db, private Tournament $tournament) {
+        private IDBConnection $db, private Tournament $tournament, private TournamentArchive $archive) {
         parent::__construct(Application::APP_ID, $request);
     }
 
@@ -51,6 +52,11 @@ final class TournamentController extends Controller {
             'home'=>$this->urls->linkToRoute('schachtrainer.page.index'),
             'img'=>$this->urls->linkTo(Application::APP_ID,'img/hero/dorf4.jpg'),
         ];
+        if (!$guest) {
+            // Ablage in Nextcloud nur für die Leitung.
+            $cfg['archive'] = $this->urls->linkToRoute('schachtrainer.tournament.archive');
+            $cfg['files'] = $this->urls->linkToRoute('files.view.index');
+        }
         $html = strtr(file_get_contents(__DIR__.'/../../templates/turnier.html'), [
             '__NONCE__'=>$nonce,
             '__CONFIG__'=>json_encode($cfg, JSON_HEX_TAG|JSON_THROW_ON_ERROR),
@@ -85,6 +91,39 @@ final class TournamentController extends Controller {
     #[FrontpageRoute(verb: 'POST', url: '/turnier/spiel')]
     public function play(): JSONResponse {
         return $this->run(null);
+    }
+
+    /**
+     * Speichert eine Datei der Turnierablage (Zusammenfassung, Rangliste, Urkunden) im Ordner
+     * Schachtrainer/Turniere/<Datum_Zeit_Titel>_Dokumente der angemeldeten Leitung.
+     */
+    #[NoAdminRequired]
+    #[FrontpageRoute(verb: 'POST', url: '/turnier/ablage')]
+    public function archive(string $file = ''): JSONResponse {
+        $uid = $this->session->getUser()?->getUID();
+        if (!$uid) {
+            return new JSONResponse(['error'=>'expired'],403);
+        }
+        if ($this->request->getHeader('X-Tournament')!=='1') {
+            return new JSONResponse(['error'=>'invalid'],400);
+        }
+        $q = $this->db->getQueryBuilder();
+        $q->select('payload')->from(self::TABLE)
+            ->where($q->expr()->eq('owner_hash',$q->createNamedParameter(hash('sha256',$uid))));
+        $result = $q->executeQuery();
+        $row = $result->fetch();
+        $result->closeCursor();
+        if (!$row) {
+            return new JSONResponse(['error'=>'unfinished'],409);
+        }
+        $s = json_decode($row['payload'],true,32,JSON_THROW_ON_ERROR) + Tournament::fresh();
+        $data = (string)file_get_contents('php://input',false,null,0,TournamentArchive::MAX_BYTES+1);
+        try {
+            $path = $this->archive->save($uid, $s, $file, $data);
+        } catch (\DomainException $e) {
+            return new JSONResponse(['error'=>$e->getMessage()],$e->getCode() ?: 400);
+        }
+        return new JSONResponse(['path'=>$path],200,['Cache-Control'=>'no-store']);
     }
 
     private function run(?string $owner): JSONResponse {

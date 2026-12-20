@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.83.0 – 2026-12-20
+- Turnier wie im eigenständigen Schachturnier: Punkte mit Mut-Bonus gegen Stärkere (oder klassisch 1 – ½ – 0), Rangliste nach Punkten, Siegen und Elo, im Schweizer System mit Buchholz. K-Faktor, Standard-Elo und Turniername sind einstellbar, die Erklärungen „So gibt es Punkte“ und „So rechnet die Elo“ stehen unter der Rangliste.
+- Anmeldung mit Spielstärke statt Elo („Wie stark spielst du?“). Spielerkarten gelten 48 Stunden.
+- Persönlicher QR-Login: Der allgemeine Spieler-QR nimmt nur neue Namen an. Wer abgemeldet oder rausgeworfen wurde, kommt nur mit dem persönlichen QR der Leitung zurück (einmal gültig, 24 Stunden). Die Leitung sieht, wer angemeldet ist, und kann Spieler rauswerfen. „Abwesend melden“ bleibt davon getrennt.
+- Ablage in Nextcloud: Zusammenfassung (Markdown), Rangliste (CSV) und alle Urkunden als PDF landen in „Schachtrainer/Turniere/2026-12-20_09_20_Titel_Dokumente“ – automatisch bei der Siegerehrung, vor dem Löschen und jederzeit über „In Nextcloud sichern“.
+- Jede Partie zeigt die Gewinnchance von Weiß mit „spannend“, „offen“ oder „klarer Favorit“. Unter der Runde steht, wer zuschaut. Die Leitung sieht, wie viele Meldungen warten, und bestätigt übereinstimmende auf einmal. Namen und Elo lassen sich in der Spielerliste ändern, Spieler ohne Partie entfernen.
+- Spieler sehen „Mein Spiel“, „Rangliste“ und „Meine Partien“ mit Platz und eigener Farbe.
+- Zen-Modus für den Fernseher: große Runde, die meisten Siege, Stand daneben, Gong und eingeblendete Paarungen bei neuer Runde.
+- Siegerehrung mit Podest, Abstimmung „Partie des Abends“ am Handy und Urkunden zum Drucken oder als PDF.
+
 ## 1.82.1 – 2026-12-19
 - Eigene Partiefehler unterscheiden Selbstkorrektur und Hilfe. Das Profil zeigt genutzte Chancen und bestätigt eine Anwendung erst über mehrere Partien. Während eine Wiederholung oder Partie aussteht, können weitere Motive drankommen.
 - In Taktik und Fehler-Puzzles stellt jeder Trainer eigene Rückfragen zum Zug. Ohne KI bietet der Chat eine lokale Feldaufgabe. Erst das Aufdecken zählt in offenen Aufgaben als Tipp.

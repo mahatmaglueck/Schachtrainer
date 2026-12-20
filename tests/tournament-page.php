@@ -8,12 +8,15 @@ namespace OCP {
     class IUserSession {}
     class IDBConnection {}
     class IURLGenerator {
-        public function linkToRoute(string $route): string { return '/' . $route; }
+        public function linkToRoute(string $route, array $params = []): string { return '/' . $route; }
         public function linkTo(string $app, string $file): string { return "/$app/$file"; }
     }
     class Util {
         public static function callRegister(): string { return 'test-request-token'; }
     }
+}
+namespace OCP\Files {
+    class IRootFolder {}
 }
 namespace OCP\AppFramework {
     class Controller {
@@ -56,10 +59,12 @@ namespace OCP\AppFramework\Http {
 namespace {
     $app = $argv[1] ?? dirname(__DIR__);
     require $app . '/lib/Service/Tournament.php';
+    require $app . '/lib/Service/TournamentArchive.php';
     require $app . '/lib/Controller/TournamentController.php';
     $controller = new \OCA\Schachtrainer\Controller\TournamentController(
         new \OCP\IRequest(), new \OCP\IURLGenerator(), new \OCP\IUserSession(),
-        new \OCP\IDBConnection(), new \OCA\Schachtrainer\Service\Tournament()
+        new \OCP\IDBConnection(), new \OCA\Schachtrainer\Service\Tournament(),
+        new \OCA\Schachtrainer\Service\TournamentArchive(new \OCP\Files\IRootFolder())
     );
     foreach (['index', 'guest'] as $action) {
         $response = $controller->$action();
@@ -72,6 +77,10 @@ namespace {
             if (!str_contains($tag, 'nonce="' . $match[1] . '"')) {
                 throw new \RuntimeException("Falsche Nonce ($action)");
             }
+        }
+        // Die Ablage in Nextcloud steht nur der Leitung zur Verfügung.
+        if (str_contains($response->html, 'schachtrainer.tournament.archive') !== ($action === 'index')) {
+            throw new \RuntimeException("Ablage falsch zugeordnet ($action)");
         }
         if (str_contains($response->html, 'test-request-token') !== ($action === 'index')) {
             throw new \RuntimeException("Falsche Zuordnung des Sitzungstokens ($action)");
