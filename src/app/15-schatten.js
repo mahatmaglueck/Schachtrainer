@@ -28,7 +28,7 @@ function shadowMove(d,play){
  // 1) Deine Eröffnungszüge – lieber dorthin, wo du mit der anderen Farbe schlecht stehst
  const b=d.book[k];
  if(b){const c=Object.entries(b).map(([u,n])=>{const t=after(u);if(!t)return null;const k2=prepKey(t),r=d.sc[k2];let w=n*(r&&r[0]>=2?1.6-r[1]/r[0]:1);if(d.traps.has(k2))w*=4;return[u,w]}).filter(Boolean);
-  if(c.length){const u=weighted(c);SH.g.book++;return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`),450)}}
+  if(c.length){const u=weighted(c);SH.g.book++;return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`,'',true),450)}}
  // 2) Fallen: Stellungen, in denen du schon danebenlagst
  const tr=ms.filter(m=>{const t=after(m);return t&&d.traps.has(prepKey(t))});
  if(tr.length&&Math.random()<.75&&++SH.g.trap)return setTimeout(()=>play(tr[0],'Schatten: steuert in eine Stellung, in der du schon einmal danebenlagst',ply>2&&!SP.said.trap?(SP.said.trap=1,'Diese Stellung kennst du doch.'):''),500);
@@ -64,24 +64,93 @@ function shDebrief(){
   const last=(game.history({verbose:true}).slice(-1)[0]||{}).to||'e4';
   setTimeout(()=>coAsk(won?'matt':'jubel',last,lines.join(' '),[{t:de?'Analysieren':'Analyse',f:()=>{try{$('playan').click()}catch(e){stErr(e)}}},{t:de?'Nochmal':'Again',pri:true,f:()=>{try{newBotGame(curChar())}catch(e){stErr(e)}}},{t:de?'Schließen':'Close',sm:true,f:()=>{}}],{id:'schatten',n:de?'Dein Schatten':'Your shadow',e:'👤'}),1800);
  }catch(e){stErr(e,'Schatten-Auswertung')}}
+// Zusätzliche Chance auf eine flüchtige Zugwahl. Das ist ein Spielmodell,
+// keine empirische Fehlerquote. Ein Zuschlag entschärft die Zeitnot.
+function botRushChance(left,inc,elo){
+ const pressure=Math.max(0,1-left/60000)
+ const skill=Math.max(0,Math.min(1,((elo||1200)-600)/2000))
+ return pressure*pressure*(.56-.48*skill)/(1+inc/5000)
+}
+function botRushMove(fen,mv,elo){
+ const g=new Chess(fen),moves=g.moves({verbose:true})
+ const key=m=>m.from+m.to+(m.promotion||'')
+ const u=typeof mv==='string'?mv:key(mv)
+ const planned=moves.find(m=>key(m)===u)
+ if(!planned||moves.length<2||planned.san.endsWith('#')||planned.promotion)return mv
+ // Nur wenige naheliegende Alternativen prüfen. Unter Zeitdruck fallen etwa
+ // ein ruhiger Zwischenzug oder eine bessere Deckung aus der Berechnung.
+ const value={p:1,n:3,b:3,r:5,q:9,k:0}
+ const candidates=moves.filter(m=>key(m)!==u&&!m.promotion)
+ const rank=m=>(value[m.captured]||0)+(m.san.includes('+')?1:0)+(m.from===planned.from ? .5 : 0)
+ const pool=candidates.map(m=>({m,score:rank(m)+Math.random()})).sort((a,b)=>b.score-a.score)
+ for(const {m} of pool.slice(0,5)){
+  g.move(m)
+  const replies=g.moves({verbose:true})
+  g.undo()
+  if(!replies.length||replies.some(r=>r.san.endsWith('#')))continue
+  const loss=Math.max(0,...replies.map(r=>value[r.captured]||0))-(value[m.captured]||0)
+  if(loss>(elo>=1800?1:elo>=1200?3:5))continue
+  return m
+ }
+ return mv
+}
+// Eigene, rein visuelle Auswahl ohne Zugriff auf den berechneten Zug.
+function botLookChance(elo,hard,left,inc){
+ const novice=Math.max(0,Math.min(1,(1900-(elo||1200))/1300))
+ const rush=Math.max(0,1-left/60000)/(1+inc/10000)
+ return Math.min(.9,.06*Number(hard)+.43*novice+.11*Number(hard)*novice+.55*rush)
+}
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
- const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
- if(c.id=='schatten'&&(!SH.none||Date.now()-SH.t>3e5)&&window.__SERVER&&typeof api=='function'){shLoad().then(d=>{if(mode!='play'||game!==g0)return;if(d&&!SH.none)shadowMove(d,play);else{SH.none=true;SH.t=SH.t||Date.now();charMove()}});return}
+ const token=SP.moveToken={},fen0=game.fen(),color=game.turn()
+ const active=()=>mode==='play'&&view==='spiel'&&game===g0&&SP.moveToken===token&&thinking&&!PG.over&&game.turn()===color&&game.fen()===fen0
+ const timed=ckOn()&&CK.run===color
+ const start=timed?CK.last:t0,ply=game.history().length
+ const choices=timed?game.moves().length:0
+ const play=(mv,info,say,bookMove=false)=>{
+  if(!active())return
+  const target=timed?ckBotBudget(CK.t[color],CK.inc,ply,choices,game.in_check(),bookMove,c.id):0
+  if(timed&&!bookMove&&choices>1&&Math.random()<botRushChance(ckLeft(color),CK.inc,c.elo)){
+   const rushed=botRushMove(fen0,mv,c.elo)
+   if(rushed!==mv){mv=rushed;say='';info=c.n+' · '+ckFmt(ckLeft(color))}
+  }
+  const delay=target-(performance.now()-start)
+  if(timed&&delay>=600&&choices>1&&!bookMove){
+   const left=ckLeft(color),hard=game.in_check()||choices>=36||game.moves().filter(s=>/[x+]/.test(s)).length>=4
+   if(Math.random()<botLookChance(c.elo,hard,left,CK.inc)){
+    const duration=Math.min(left<15000?480:1150,delay*.53)
+    const wait=Math.min(delay*.32,4000)
+    setTimeout(()=>{
+     if(active()&&performance.now()+duration<start+target&&ckLeft(color)>duration)
+      botLook(game,duration)
+    },wait)
+   }
+  }
+  if(delay>0)setTimeout(()=>commit(mv,info,say),delay)
+  else commit(mv,info,say)
+ }
+ const commit=(mv,info,say)=>{
+  if(!active())return
+  if(SP.look)SP.look()
+  if(timed&&ckLeft(color)<=0){ckTick();return}
+  const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
+ if(c.id=='schatten'&&(!SH.none||Date.now()-SH.t>3e5)&&window.__SERVER&&typeof api=='function'){shLoad().then(d=>{if(!active())return;if(d&&!SH.none)shadowMove(d,play);else{SH.none=true;SH.t=SH.t||Date.now();charMove()}});return}
  const bk=c.bot?null:charBook(c);
  if(!bk&&window.__SERVER&&typeof api=='function'){
   const moves=game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));
   api('/api/play/move',{method:'POST',body:JSON.stringify(c.bot?Object.assign({moves,bot:c.bot},CUST[c.id]&&CUST[c.id].elo?{elo:c.elo}:{}):{moves,elo:c.elo})}).then(j=>{
+   if(!active())return
    const say=j.src=='buch'&&!SP.said.book?(SP.said.book=1,`So spiele ich das auch im echten Leben (${j.note}).`):'';
-   setTimeout(()=>play(j.uci,`${c.n}: ${j.src=='maia'?'Maia (menschlicher Zug)':j.src} · ${j.ms} ms`,say),Math.max(0,350-j.ms))
+   setTimeout(()=>play(j.uci,`${c.n}: ${j.src=='maia'?'Maia (menschlicher Zug)':j.src} · ${j.ms} ms`,say,j.src==='buch'),Math.max(0,350-j.ms))
   }).catch(e=>{log('Spiel','Server-Zug fehlgeschlagen: '+e.message+' → lokale Engine');localMove()});
   return}
  localMove();
  function localMove(){
- if(bk){setTimeout(()=>{if(!game)return;const nm=bk.l.name;let say='';if(game.history().length>=2&&!SP.said[nm]){SP.said[nm]=1;say=`${nm} – meine Lieblingseröffnung.`}play(bk.u,`${c.n}: Buchzug · ${Math.round(performance.now()-t0)} ms`,say)},500);return}
+ if(!active())return
+ if(bk){setTimeout(()=>{if(!active())return;const nm=bk.l.name;let say='';if(game.history().length>=2&&!SP.said[nm]){SP.said[nm]=1;say=`${nm} – meine Lieblingseröffnung.`}play(bk.u,`${c.n}: Buchzug · ${Math.round(performance.now()-t0)} ms`,say,true)},500);return}
  const fen=game.fen(),ms=new Chess(fen).moves({verbose:true}),bl=c.bl!==undefined?c.bl:Math.max(.02,(1800-c.elo)/3000);
  if(bl&&Math.random()<bl&&ms.length>1){setTimeout(()=>{const m=ms[Math.floor(Math.random()*ms.length)];play(m,`${c.n}: unbedachter Zug (Spielstärke ≈ ${c.elo})`)},500);return}
- if(c.sf&&!GV.busy){sfMove(fen,c.sf,c.ms).then(u=>{if(u)play(u,`${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now()-t0)} ms`);else think(fen,c.ms,mv=>play(mv,$('trace').textContent))});return}
+ if(c.sf&&!GV.busy){sfMove(fen,c.sf,c.ms).then(u=>{if(!active())return;if(u)play(u,`${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now()-t0)} ms`);else think(fen,c.ms,mv=>play(mv,$('trace').textContent))});return}
  think(fen,c.ms||Math.min(1500,Math.max(150,(c.elo-400)/1.5)),mv=>play(mv,$('trace').textContent));
  }
 }
@@ -142,6 +211,7 @@ function askPromo(from,to){
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;el.classList.add('hide');const pp=pendingPromo;pendingPromo=null;if(!p){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})});
 }
 function doHuman(m){
+ if(ckOn()&&CK.run===side&&ckLeft(side)<=0){ckTick();return}
  cofCancel();const fb=game.fen(),r=game.move(m);sel=null;if(!r){draw();return}
  draw(); // Brett sofort auf den neuen Stand – sonst setzt das Nachsynchronisieren die gezogene Figur kurz zurück
  CO.arrows=[];

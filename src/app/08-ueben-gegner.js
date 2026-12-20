@@ -24,10 +24,10 @@ function renderTrainList(){
  const bt=(k,t)=>`<button class="btn tl sm${k==cur?' on':''}" data-t="${k}">${t}</button>`;
  const grp=(t,sub,btns,ex)=>`<div class="trow"><div class="tgh"><b>${t}</b><small>${esc(sub)}${ex?' · '+ex:''}</small></div><div class="tgb">${btns}</div></div>`;
  $('gtrain').innerHTML=
-  '<div class="tbox">'+(hasCol('w')?grp('Seine Eröffnungen','er Weiß',bt('quiz:w','Lernen')+bt('rep:b','Üben'),sx('quiz:w','rep:b')):'')+
-  (hasCol('b')?grp('Seine Verteidigungen','er Schwarz',bt('quiz:b','Lernen')+bt('rep:w','Üben'),sx('quiz:b','rep:w')):'')+
-  (c.bot?grp('Seine Fehler',ms.length?`${ms.length} Stellungen`:'Bot neu bauen',bt('drill','Bestrafen')):'')+'</div>'+
-  `<p class="hint tgx">Lernen: Du tippst, was ${esc(c.n)} spielt. · Üben: Du spielst gegen sein Repertoire.</p>`;
+  '<div class="tbox">'+(hasCol('w')?grp(esc(T('sub.openings')),T('pick.white')+' · '+c.n,bt('quiz:w','Lernen')+bt('rep:b','Üben'),sx('quiz:w','rep:b')):'')+
+  (hasCol('b')?grp(esc(T('theme.defensiveMove')),T('pick.black')+' · '+c.n,bt('quiz:b','Lernen')+bt('rep:w','Üben'),sx('quiz:b','rep:w')):'')+
+  (c.bot?grp(esc(T('prep.errors',{n:c.n})),ms.length?`${ms.length} Stellungen`:'Bot neu bauen',bt('drill','Bestrafen')):'')+'</div>'+
+  `<p class="hint tgx">Lernen: Du tippst, was ${esc(c.n)} spielt. · Üben: Du spielst gegen das Repertoire.</p>`;
  $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='trainer'){openTrainer();return}if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
 }
 async function openPrep(id){
@@ -52,10 +52,15 @@ function prepArrows(){
  if(PR.drill){const d=PR.drill,x=d.list[d.i];if(!x)return[];return d.state=='show'||d.state=='ok'?[['b',x.refute.slice(0,4)]]:[]}
  if(PR.mode=='quiz'||PR.mode=='rep'){const q=PR.q;return q.arrow?[[q.arrowK||'b',q.arrow.slice(0,4)]]:[]}
  const st=prepStats();if(!st)return[];return st.list.slice(0,4).map(m=>[st.his?'x':'b',m.u.slice(0,4),Math.max(.06,.22*m.p)])}
+function prepSide(){
+ const x=PR.drill?.list[PR.drill.i]
+ const col=x?(x.fen.split(' ')[1]==='w'?'b':'w'):hisCol()
+ return T(col==='w'?'pick.white':'pick.black')+' · '+PR.c.n
+}
 function prepCard(){
  const c=PR.c,g=PR.g,h=g.history();if(!c)return;
  if(CO.chat&&(PR.mode!='explore'||PR.drill||CO.cfen!=g.fen()))coSay('');
- $('otitle').textContent=`${c.e} ${c.n}`;$('oprogtx').textContent=h.length?`Zug ${Math.ceil(h.length/2)}`:'';$('otrack').innerHTML='';
+ $('otitle').textContent=prepSide();$('oprogtx').textContent=h.length?`Zug ${Math.ceil(h.length/2)}`:'';$('otrack').innerHTML='';
  let num='',lb='',sd='',tx='';
  if(h.length){const i=h.length-1;num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(h[i])}else lb='Startstellung';
  if(PR.drill){drillCard();return}
@@ -72,9 +77,9 @@ function prepCard(){
  if(h.length)PR.greet=0;
  if(!PR.data)tx='Lade Daten …';
  else{const st=prepStats(),his=g.turn()==hisCol();sd=his?c.n:'Du';
-  if(!st)tx=his?`Hier hat ${esc(c.n)} keine Partien mehr – ab hier spielt sein Bot nach Gefühl.`:'Dazu gibt es in seinen Partien keine Daten. Zieh selbst auf dem Brett.';
+  if(!st)tx=his?`Hier hat ${esc(c.n)} keine Partien mehr – ab hier spielt der Bot nach Gefühl.`:'Dazu gibt es in den Partien keine Daten. Zieh selbst auf dem Brett.';
   else if(st.his)tx=`${esc(c.n)} spielt hier${c.bot?` (${st.tot} Partien)`:''}: `+st.list.slice(0,5).map(m=>`<button class="pmv" data-u="${m.u}">${esc(de(uciSan(g,m.u)))} <small>${Math.round(m.p*100)} %</small></button>`).join(' ');
-  else tx=coPrepHTML(c,`${c.bot?` (${st.tot} Partien)`:''}: `+st.list.slice(0,5).map(m=>`<button class="pmv" data-u="${m.u}">${esc(de(uciSan(g,m.u)))} <small>${c.bot?`${m.n}× · er holte ${Math.round((m.score||0)*100)} %`:''}</small></button>`).join(' '),'<br><small>Oder zieh selbst auf dem Brett.</small>')}
+  else tx=coPrepHTML(c,`${c.bot?` (${st.tot} Partien)`:''}: `+st.list.slice(0,5).map(m=>`<button class="pmv" data-u="${m.u}">${esc(de(uciSan(g,m.u)))} <small>${c.bot?`${m.n}× · ${esc(c.n)} ${Math.round((m.score||0)*100)} %`:''}</small></button>`).join(' '),'<br><small>Oder zieh selbst auf dem Brett.</small>')}
  if(PR.greet&&PR.data)tx=prepGreet()+(CO.on&&tx&&!/^<p/.test(tx)?`<p class="pmoves">${tx}</p>`:tx);
  else if(CO.on&&tx&&!/^<p/.test(tx))tx=`<p class="pmoves">${tx}</p>`;
  if(CO.on&&tx){const co=coach(),ask=SAMPLE&&PR.data?`<div class="coask pq"><input id="pqin" placeholder="Frag ${esc(co.n)} …" autocomplete="off"><button class="btn" id="pqgo">Fragen</button></div><button type="button" class="pqx" id="pqx">Erklär mir die Züge</button>`:'';
@@ -107,28 +112,28 @@ function prepB(){
 function startQuiz(col){PR.drill=null;PR.mode='quiz';PR.g=new Chess();PR.redo=[];PR.q={col,state:'wait',hinted:false,msg:'',ok:0,n:0,title:`Was spielt ${PR.c.n} hier?`};flip=col=='b';hintSq=null;$('nav').classList.add('hide');draw();setTimeout(quizStep,300)}
 function quizStep(){
  const q=PR.q,g=PR.g;if(PR.mode!='quiz'||PR.q!==q)return;q.arrow=null;
- if(g.turn()!=q.col){const o=bookStats(g,false);if(!o||!o.list.length){quizEnd('Hier enden die Partien gegen ihn.');return}
+ if(g.turn()!=q.col){const o=bookStats(g,false);if(!o||!o.list.length){quizEnd('Hier enden die Partien zu dieser Stellung.');return}
   const u=weighted(o.list.map(m=>[m.u,m.n]));setTimeout(()=>{if(PR.q!==q)return;mvUci(g,u);draw();quizStep()},450);return}
  const st=bookStats(g,true);if(!st||st.tot<(PR.c.bot?2:1)){quizEnd(`Ab hier hat ${PR.c.n} zu wenige Partien – Runde geschafft.`);return}
- q.state='try';q.k='ask';q.hinted=false;q.counted=false;q.msg=`${g.turn()=='w'?'Weiß':'Schwarz'} (${esc(PR.c.n)}) ist am Zug. Tippe seinen Lieblingszug.`;hintSq=null;draw();
+ q.state='try';q.k='ask';q.hinted=false;q.counted=false;q.msg=`${g.turn()=='w'?'Weiß':'Schwarz'} (${esc(PR.c.n)}) ist am Zug. Tippe den häufigsten Zug.`;hintSq=null;draw();
 }
 function quizEnd(t){const q=PR.q;q.state='end';q.k='end';q.arrow=null;q.msg=`${esc(t)}<br><b>${q.ok} von ${q.n}</b> richtig erkannt.`;gstatAdd('quiz:'+q.col,q.n&&q.ok/q.n>=.7);renderTrainList();draw()}
 function quizTap(n){
  const q=PR.q;if(q.state!='try')return;const r=extSel(n);if(!r)return;
  const st=bookStats(PR.g,true),f=st.list.find(m=>m.u.slice(0,4)==r.u.slice(0,4)),top=st.list[0],san=de(r.mv.san);
  if(!q.counted){q.n++;q.counted=true}
- if(f&&(f.p>=.2||f===top)){q.ok+=q.hinted?0:1;q.state='ok';q.k='ok';hintSq=null;q.msg=`<b>${esc(san)}</b> spielt er in ${Math.round(f.p*100)} %${f!==top?` – noch häufiger: ${esc(de(uciSan(PR.g,top.u)))} (${Math.round(top.p*100)} %)`:''}.`;mvUci(PR.g,r.u);draw();setTimeout(()=>{if(PR.q===q){q.state='wait';quizStep()}},900);return}
- q.k='bad';q.msg=`${esc(san)} spielt er ${f?`nur in ${Math.round(f.p*100)} %`:'hier nie'}. Versuch es nochmal oder nimm einen Tipp.`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:f?L2('Spielt er selten – nochmal?','He rarely plays that – again?'):L2('Spielt er nie – nochmal?','He never plays that – again?')});
+ if(f&&(f.p>=.2||f===top)){q.ok+=q.hinted?0:1;q.state='ok';q.k='ok';hintSq=null;q.msg=`<b>${esc(san)}</b> spielt ${esc(PR.c.n)} in ${Math.round(f.p*100)} %${f!==top?` – noch häufiger: ${esc(de(uciSan(PR.g,top.u)))} (${Math.round(top.p*100)} %)`:''}.`;mvUci(PR.g,r.u);draw();setTimeout(()=>{if(PR.q===q){q.state='wait';quizStep()}},900);return}
+ q.k='bad';q.msg=`${esc(san)} spielt ${esc(PR.c.n)} ${f?`nur in ${Math.round(f.p*100)} %`:'hier nie'}. Versuch es nochmal oder nimm einen Tipp.`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:f?L2('Selten gespielt – nochmal?','Rarely played – again?'):L2('Noch nie gespielt – nochmal?','Never played – again?')});
 }
 function quizA(){const q=PR.q;if(q.state!='try')return;const top=bookStats(PR.g,true).list[0];
- if(!q.hinted){q.hinted=true;q.k='hint';hintSq=top.u.slice(0,2);q.msg='Tipp: Diese Figur zieht er am häufigsten.';draw();return}
- if(!q.counted){q.n++;q.counted=true}q.state='show';q.k='show';hintSq=null;q.arrow=top.u;q.arrowK='x';q.shown=top.u;q.msg=`Er spielt hier meist <b>${esc(de(uciSan(PR.g,top.u)))}</b> (${Math.round(top.p*100)} %).`;draw()}
+ if(!q.hinted){q.hinted=true;q.k='hint';hintSq=top.u.slice(0,2);q.msg='Tipp: Diese Figur zieht am häufigsten.';draw();return}
+ if(!q.counted){q.n++;q.counted=true}q.state='show';q.k='show';hintSq=null;q.arrow=top.u;q.arrowK='x';q.shown=top.u;q.msg=`Am häufigsten gespielt <b>${esc(de(uciSan(PR.g,top.u)))}</b> (${Math.round(top.p*100)} %).`;draw()}
 function quizAdvance(u){hintSq=null;PR.q.arrow=null;mvUci(PR.g,u);draw();setTimeout(quizStep,300)}
 /* --- Eigene Eröffnung/Verteidigung gegen seine Züge üben --- */
-function startRep(my){PR.drill=null;PR.mode='rep';PR.g=new Chess();PR.redo=[];PR.q={my,his:my=='w'?'b':'w',state:'wait',hinted:false,msg:'',ok:0,n:0,title:my=='w'?`Du eröffnest – ${PR.c.n} verteidigt wie in seinen Partien.`:`${PR.c.n} eröffnet wie in seinen Partien – du antwortest.`};flip=my=='b';hintSq=null;$('nav').classList.add('hide');draw();setTimeout(repStep,300)}
+function startRep(my){PR.drill=null;PR.mode='rep';PR.g=new Chess();PR.redo=[];PR.q={my,his:my=='w'?'b':'w',state:'wait',hinted:false,msg:'',ok:0,n:0,title:my=='w'?`Du eröffnest – ${PR.c.n} verteidigt wie in den Partien.`:`${PR.c.n} eröffnet wie in den Partien – du antwortest.`};flip=my=='b';hintSq=null;$('nav').classList.add('hide');draw();setTimeout(repStep,300)}
 function repStep(){
  const q=PR.q,g=PR.g;if(PR.mode!='rep'||PR.q!==q)return;q.arrow=null;
- if(g.history().length>=24){repEnd('Stark – 12 Züge gegen seine Lieblingswege geschafft.');return}
+ if(g.history().length>=24){repEnd('Stark – 12 Züge gegen das Repertoire geschafft.');return}
  if(g.turn()==q.his){const st=bookStats(g,true);if(!st||!st.list.length){repEnd(`Ab hier hat ${PR.c.n} keine Partien mehr – Runde geschafft.`);return}
   const u=weighted(st.list.map(m=>[m.u,m.n]));setTimeout(()=>{if(PR.q!==q)return;const m=mvUci(g,u);q.lastHis=m&&m.san;draw();repStep()},500);return}
  q.state='try';q.k='ask';q.hinted=false;q.counted=false;q.msg=(q.lastHis?`${esc(PR.c.n)} spielt <b>${esc(de(q.lastHis))}</b>. `:'')+'Dein Zug.';hintSq=null;draw();
@@ -165,7 +170,7 @@ function startPdrill(){const ms=(PR.data&&PR.data.profile&&PR.data.profile.analy
 function pdLoad(){const d=PR.drill,x=d.list[d.i];d.state='try';d.hinted=false;d.msg='';hintSq=null;sel=null;if(x){PR.g=new Chess(x.fen);flip=PR.g.turn()=='b'}draw()}
 function drillCard(){const c=PR.c,d=PR.drill,x=d.list[d.i];let num='',lb,sd='',tx;
  if(!x){lb='Keine Fehlerstellungen';tx='Für diesen Gegner sind noch keine Fehlerstellungen gespeichert. Baue ihn unten neu, dann sammelt der Server sie bei der Analyse.'}
- else{num=`${d.i+1}/${d.list.length}`;lb=d.state=='ok'?'Richtig!':d.state=='show'?'Lösung':'Bestrafe seinen Fehler';sd={eroeffnung:'Eröffnung',mittelspiel:'Mittelspiel',endspiel:'Endspiel'}[x.ph]||'';
+ else{num=`${d.i+1}/${d.list.length}`;lb=d.state=='ok'?'Richtig!':d.state=='show'?'Lösung':'Nutze den Fehler';sd={eroeffnung:'Eröffnung',mittelspiel:'Mittelspiel',endspiel:'Endspiel'}[x.ph]||'';
   tx=`In einer echten Partie spielte ${esc(c.n)} hier <b>${esc(de(x.san||'?'))}</b> (Verlust ≈ ${x.loss} % Gewinnchance)${x.best?`; besser war ${esc(de(x.best))}`:''}. `+
    (d.state=='ok'?`Genau: <b>${esc(de(uciSan(new Chess(x.fen),x.refute)))}</b> nutzt das aus.`:d.state=='show'?`Die Strafe wäre <b>${esc(de(uciSan(new Chess(x.fen),x.refute)))}</b>.`:'Finde den Zug, der das ausnutzt.')+(d.msg?`<br><small>${esc(d.msg)}</small>`:'')}
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=CO.on?coBubHTML(tx,d.state=='ok'?'praise':''):tx;
@@ -217,14 +222,17 @@ function prepEvidence(P){
 }
 function prepSummary(){
  const c=PR.c,P=PR.data?.profile
- if(!P)return esc(c.d||'')
- return [prepEvidence(P),...[['Als Weiß',P.fav_w],['Als Schwarz',P.fav_b]].map(([k,l])=>l?.length?trRaw(k)+' · '+l[0][0]:'')].filter(Boolean).map(esc).join('<br>')
+ const out=[P?prepEvidence(P):c.d]
+ for(const [side,list] of [['white',P?P.fav_w?.map(x=>x[0]):c.ow],['black',P?P.fav_b?.map(x=>x[0]):c.ob]]){
+  if(list?.length)out.push(T('pick.'+side)+' · '+c.n+' – '+list.slice(0,2).join(', ')+'.')
+ }
+ return out.filter(Boolean).map(esc).join(' ')
 }
 function prepGreet(){
  renderPrepInfo();const c=PR.c,co=coach(),st=PR.greet,both=hasCol('w')&&hasCol('b');
  let q,btns;
- if(st==1){q=`Möchtest du seine Züge lernen oder gegen ihn üben?`;btns=[['l','Lernen',1],['u','Üben',0]]}
- else{q=`Wenn ${esc(c.n)} Weiß hat oder wenn er Schwarz hat?`;btns=[...(hasCol('w')?[['w',`${esc(c.n)} hat Weiß`,1]]:[]),...(hasCol('b')?[['b',`${esc(c.n)} hat Schwarz`,0]]:[]),['x','← Zurück',0]]}
+ if(st==1){q=`Möchtest du typische Züge lernen oder dagegen üben?`;btns=[['l','Lernen',1],['u','Üben',0]]}
+ else{q=`Welche Farbe hat ${esc(c.n)}?`;btns=[...(hasCol('w')?[['w',`${esc(c.n)} hat Weiß`,1]]:[]),...(hasCol('b')?[['b',`${esc(c.n)} hat Schwarz`,0]]:[]),['x','← Zurück',0]]}
  const body=`<p class="clamp">${st==1?esc(co.intro.replace('{n}',c.n))+' ':''}${st==1?prepSummary():''}</p>`.replace('<p class="clamp"></p>','')+
   `<p>${q}</p><div class="cobtns">${btns.map(([k,t,pri])=>`<button class="btn${pri?' pri':''}" data-cta="${k}">${t}</button>`).join('')}</div>`+
   (st==1?`<details class="cdet"><summary>Alle Zahlen</summary>${$('prepinfo').innerHTML}</details>`:'');
@@ -262,13 +270,13 @@ function trainerCtx(){
  if(TS.mode=='play')return playCtx();
  const c=PR.c,g=PR.g,his=g.turn()==hisCol(),st=bookStats(g,his),P=PR.data&&PR.data.profile,R=P&&P.analysis&&P.analysis.rates;
  const mv=g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';
- let s=`Gegner: ${c.n} (Elo ≈ ${c.elo}). ${P?prepEvidence(P):c.d||''}\n`;
- if(P&&P.fav_w)s+=`Seine Eröffnungen als Weiß: ${P.fav_w.map(x=>x[0]+' '+x[1]+'%').join(', ')}. Als Schwarz: ${(P.fav_b||[]).map(x=>x[0]+' '+x[1]+'%').join(', ')}.\n`;
+ let s=`Verwende den Namen ohne Geschlechtsannahme. ${prepSide()} (Elo ≈ ${c.elo}). ${P?prepEvidence(P):c.d||''}\n`;
+ if(P&&P.fav_w)s+=`Eröffnungen als Weiß: ${P.fav_w.map(x=>x[0]).join(', ')}. Als Schwarz: ${(P.fav_b||[]).map(x=>x[0]).join(', ')}.\n`;
  else s+=`Lieblingseröffnungen: Weiß ${(c.ow||[]).join(', ')}; Schwarz ${(c.ob||[]).join(', ')}.\n`;
- if(R)s+=`Fehlerquote: Ungenau ${Math.round(R.inacc*100)} %, Fehler ${Math.round(R.mist*100)} %, Patzer ${Math.round(R.blun*100)} % seiner Züge.\n`;
+ if(R)s+=`Fehlerquote: Ungenau ${Math.round(R.inacc*100)} %, Fehler ${Math.round(R.mist*100)} %, Patzer ${Math.round(R.blun*100)} % der Züge.\n`;
  s+=`Der Schüler spielt ${hisCol()=='w'?'Schwarz':'Weiß'}.\nZugfolge: ${mv||'(Startstellung)'}\nStellung (FEN): ${g.fen()}\n${asciiBoard(g.fen())}\nAm Zug: ${g.turn()=='w'?'Weiß':'Schwarz'} (${his?c.n:'der Schüler'}).\n`;
- if(st)s+=his?`Was ${c.n} hier spielt: ${st.list.slice(0,5).map(m=>uciSan(g,m.u)+' '+Math.round(m.p*100)+'%').join(', ')}.\n`:`Was gegen ihn hier gespielt wurde: ${st.list.slice(0,5).map(m=>uciSan(g,m.u)+' '+m.n+'× (er holte '+Math.round((m.score||0)*100)+'%)').join(', ')}.\n`;
- else s+='Für diese Stellung gibt es keine Daten aus seinen Partien.\n';
+ if(st)s+=his?`Was ${c.n} hier spielt: ${st.list.slice(0,5).map(m=>uciSan(g,m.u)+' '+Math.round(m.p*100)+'%').join(', ')}.\n`:`Was gegen ${c.n} hier gespielt wurde: ${st.list.slice(0,5).map(m=>uciSan(g,m.u)+' '+m.n+'× ('+Math.round((m.score||0)*100)+'%)').join(', ')}.\n`;
+ else s+='Für diese Stellung gibt es keine Daten aus den Partien.\n';
  return s;
 }
 const coPersona=()=>{try{const c=coach();return ` Sprich dabei in der Rolle von „${c.n}“ (${c.lv}): ${c.d} Typischer Ton: ${c.q}`}catch(e){return''}};
@@ -290,7 +298,7 @@ async function tAsk(q){
 function renderTrainer(){
  const key=tKey(),list=TS.msgs.filter(m=>m.key==key);
  $('tbody').innerHTML=!SAMPLE?'<p class="hint">Der Trainer braucht eine KI – in der Nextcloud eingerichtet (Verwaltung → Künstliche Intelligenz) oder auf deinem Server mit API-Schlüssel. Alles andere funktioniert ohne.</p>':
-  (list.length?list.map(m=>m.role=='user'?`<p class="cqu">Du: ${esc(m.content)}</p>`:coBubHTML(esc(m.content),m.pending?'think':'')).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war sein letzter Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich seine Lieblingsvariante?“ oder „Was ist hier sein typischer Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
+  (list.length?list.map(m=>m.role=='user'?`<p class="cqu">Du: ${esc(m.content)}</p>`:coBubHTML(esc(m.content),m.pending?'think':'')).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war der letzte Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich die Lieblingsvariante?“ oder „Was ist hier der typische Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
  $('ttitle').textContent=`${coach().e} ${coach().n}`;TS.note='';$('tq').disabled=$('tsend').disabled=!SAMPLE||TS.busy;$('tbody').scrollTop=1e6;
 }
 $('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$('tq').value='';tAsk(v)};$('tq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('tsend').click()}};

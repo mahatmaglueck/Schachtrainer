@@ -67,7 +67,7 @@ async function lpInbox(fen,move,text,ply){
   const group=field('select',T('lp.group'))
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
-  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.84.0',text:text+'\n'+note.value}))
+  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.85.0',text:text+'\n'+note.value}))
   if(ply!==null)action('PGN · '+T('lp.note'),()=>{
    const value=note.value.trim().replace(/[{}\r\n]/g,' ')
    if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
@@ -75,7 +75,7 @@ async function lpInbox(fen,move,text,ply){
    ;(notes[ply]||=[]).push('[%trainer PGN, '+hjToday()+'] '+value)
    w.__close();renderZen()
   })
-  const draft=fen+'\n'+move+'\n1.84.0'
+  const draft=fen+'\n'+move+'\n1.85.0'
   action(T('lp.github'),()=>window.open('https://github.com/mahatmaglueck/Schachtrainer/issues/new?body='+encodeURIComponent(draft),'_blank','noopener,noreferrer'))
   const render=items=>{
    for(const row of items){

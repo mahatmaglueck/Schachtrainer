@@ -456,6 +456,8 @@ async function capture(browser,width,height,theme){
    if(tab==='profleer'){const r=await page.evaluate(()=>{const n=document.querySelectorAll('#tvDevelopment .btn').length;const r=n!==1?'mehrere Aufforderungen: '+n:''
      const p=window.__pk;HJ.s.chain=p.chain;HJ.s.study=p.study;TV.data=p.data;return r});if(r)issues.push('Profil leer: '+r)}
    if(tab==='kette'){const r=await page.evaluate(()=>{const c=document.querySelector('.tvChain');if(c.dataset.next!=='rep')return'nächster Schritt falsch';if(c.querySelectorAll('li').length!==4)return'vier Schritte erwartet'
+     const steps=c.querySelectorAll('.tvChainSteps li')
+     if(innerWidth<=600&&(steps[0].offsetTop!==steps[1].offsetTop||steps[2].offsetTop<=steps[0].offsetTop))return'Fortschritt braucht zwei Spalten'
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
    if(tab==='kapitel'&&width<600){
     const proof=page.locator('#hjJournal [data-hjch=bruecke] .jrSkills')
@@ -497,6 +499,7 @@ async function capture(browser,width,height,theme){
     await page.keyboard.press('Escape')
     if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Teilen')
    }
+   if(tab==='analyse'&&await page.evaluate(()=>zFen()!==GV.fens[3]||$('ztext').textContent.includes('h4')||$('zgo').textContent!==T('review.explain')))issues.push('Überblick passt nicht zum Fehler')
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
@@ -688,6 +691,28 @@ async function capture(browser,width,height,theme){
   await page.locator('#ngno').click()
   await page.evaluate(()=>{goTab('spielen');renderChars()})
   if(await page.locator('#scur [data-vg]').count())throw Error('Übung nach Rückkehr in Spielen')
+  await page.evaluate(async()=>{
+   ls.set('ot-fx','voll')
+   setView('spiel')
+   spStart(spOpp('vera'),'w','10+5',false)
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+   game.move('e4');draw()
+   for(const orientation of [false,true]){
+    flip=orientation;draw()
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const board=$('board'),fen=game.fen()
+    botLook(game,900)
+    const touch=board.querySelector('.botTouch'),dot=board.querySelector('.botReach')
+    if(!touch||!dot||getComputedStyle(touch).pointerEvents!=='none'||board.querySelector('.botLift'))throw Error('Denkzeichen bei reduzierter Bewegung')
+    const box=touch.getBoundingClientRect()
+    if(!box.width||![...board.querySelectorAll('cg-board piece.black')].some(piece=>{
+     const r=piece.getBoundingClientRect()
+     return Math.abs(r.left-box.left)<2&&Math.abs(r.top-box.top)<2
+    }))throw Error('Denkzeichen liegt neben der Figur '+JSON.stringify([orientation,view,mode,box,board.getBoundingClientRect(),touch.parentElement.className,touch.parentElement.getBoundingClientRect()]))
+    SP.look()
+    if(board.querySelector('.botLook,.botTouch')||game.fen()!==fen)throw Error('Denkzeichen blieb stehen oder änderte das Brett')
+   }
+  })
  }catch(e){failures.push(['Vera-'+width+'-'+theme,e.message])}
  await page.close()
 }

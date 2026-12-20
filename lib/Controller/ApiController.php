@@ -583,14 +583,20 @@ class ApiController extends Controller {
 	public function tacStatus(): JSONResponse {
 		$cnt = $this->puzzles->ensureLoaded();
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('ok', 'help')->from('st_pres')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
+		$qb->select('ok', 'help', 'outcome')->from('st_pres')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)));
 		$res = $qb->executeQuery()->fetchAll();
 		$ok = count(array_filter($res, fn ($r) => $r['ok'] && !$r['help']));
-		$help = count(array_filter($res, fn ($r) => $r['ok'] && $r['help']));
+		// Ältere Clients fassten Hilfe und Fehlversuche zusammen.
+		$outcomes = array_fill_keys(['clean', 'retry', 'clue', 'piece', 'shown', 'legacy'], 0);
+		foreach ($res as $r) {
+			$key = $r['outcome'] ?? (!$r['ok'] ? 'shown' : ($r['help'] ? 'legacy' : 'clean'));
+			$outcomes[$key]++;
+		}
+		$help = $outcomes['clue'] + $outcomes['piece'];
 		[$rating] = $this->tacRating();
 		return new JSONResponse(['count' => $cnt, 'job' => ['running' => false, 'progress' => 100, 'msg' => '', 'error' => null],
 			'themes' => Puzzles::THEMES, 'levels' => array_keys(Puzzles::LEVELS),
-			'me' => ['rating' => (int)round($rating), 'n' => count($res), 'ok' => $ok, 'help' => $help]]);
+			'me' => ['rating' => (int)round($rating), 'n' => count($res), 'ok' => $ok, 'help' => $help, 'outcomes' => $outcomes]]);
 	}
 
 	#[NoAdminRequired]
@@ -656,6 +662,15 @@ class ApiController extends Controller {
 		$pid = mb_substr((string)($b['id'] ?? ''), 0, 12);
 		$ok = !empty($b['ok']);
 		$helped = !empty($b['help']);
+		// help bleibt das bisherige Wertungsmerkmal (kein fehlerfreier Erstversuch).
+		$outcome = $b['outcome'] ?? null;
+		if (!$ok) {
+			$outcome = 'shown';
+		} elseif (!$helped) {
+			$outcome = 'clean';
+		} elseif (!in_array($outcome, ['retry', 'clue', 'piece'], true)) {
+			$outcome = null;
+		}
 		$pr = $this->puzzles->rating($pid);
 		if ($pr === null) {
 			return $this->err(404, 'Aufgabe unbekannt');
@@ -663,6 +678,7 @@ class ApiController extends Controller {
 		[$rating, $n] = $this->tacRating();
 		$qb = $this->db->getQueryBuilder();
 		$qb->insert('st_pres')->values([
+			'outcome' => $qb->createNamedParameter($outcome),
 			'user_id' => $qb->createNamedParameter($this->uid), 'pid' => $qb->createNamedParameter($pid),
 			'ok' => $qb->createNamedParameter((int)$ok, IQueryBuilder::PARAM_INT), 'help' => $qb->createNamedParameter((int)$helped, IQueryBuilder::PARAM_INT),
 			'ts' => $qb->createNamedParameter(time(), IQueryBuilder::PARAM_INT),
