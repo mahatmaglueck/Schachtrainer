@@ -4,6 +4,8 @@ Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanle
 
 ## Verbindliche Regeln für Änderungen der Oberfläche
 
+- Für den Umbau von „Trainieren“ gilt vorrangig [Trainerunterricht ohne Dropdowns](docs/design.md#trainerunterricht-ohne-dropdowns). Drei sichtbare Kacheln für Lernkarten, Faustregel und „Schlagen oder warten?“ öffnen die passende Brettansicht. Keine Dropdowns, Comboboxen, Akkordeons oder versteckten Themenkataloge für Aufgaben und Unterrichtssteuerung. Der Trainer filtert vor. Den Jahreskalender als Dialog öffnen. Auf Lernkarten und bei Faustregeln steht die private Notiz anstelle von Chat. Freies Spielen liegt ungewertet unter Reise → Nebenabenteuer. Vor dem Entfernen bestehender Wege Ersatz und Gegenproben nach [docs/todo.md](docs/todo.md) belegen.
+
 - Bestehende Navigation, Bausteine und Farbrollen beibehalten. Jede Funktion hat einen eindeutigen Einstieg. „Heute“ und „Trainieren“ teilen sich dieselbe Trainingsübersicht. Minispiele ausschließlich in der gemeinsamen Liste „Nebenabenteuer“ unter „Reise“ anbieten. Auch am Hauptbrett bleibt „Reise“ aktiv. Keine Minispiele unter „Spielen“, im Tagebuch, als eigene Leiste oder als zweite Liste am Brett.
 - Tagesepisode, persönliche Wochenquest, Saisonkapitel und Tagesrätsel gehören unter „Reise → Sonderaufgaben“. Den Weg von der Geschichte zum Brett und zurück einschließlich Fortschritt und einmaliger Belohnung prüfen.
 - Die Kachel der Nebenabenteuer (`nbTile`) und Theme-Variablen gemäß Designhandbuch verwenden. Stationsstile nur in `src/reise.css`. Bei Navigation auch Prolog und Freischaltungen prüfen. Gespeicherte Spielstände bewahren.

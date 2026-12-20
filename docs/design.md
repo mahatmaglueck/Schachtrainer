@@ -1,18 +1,78 @@
 # Designhandbuch Schachtrainer
 
+## Trainerunterricht ohne Dropdowns
+
+**Verbindliches Ziel für die nächste Überarbeitung von „Trainieren“.** Grundlage ist die Excalidraw-Skizze „Website Aufbau“, Bereich „Neue Version“. Für die Trainingsübersicht, den Kalenderzugang und die drei Unterrichtsformen haben diese Regeln Vorrang vor den älteren Vorgaben zum freien Trainingsraster, zu aufklappbaren Aufgaben und zur Aktionsleiste. Diese Vorgabe ersetzt auch die in PR #71 vorgesehene freie Auswahl aller 48 Themen. Die bisherigen Wege bleiben während der Umstellung benutzbar. Die [Aufgabenliste](todo.md) trennt Zielbild und bereits umgesetzte Funktionen.
+
+### Was auf der Seite zuerst sichtbar ist
+
+| Reihenfolge | Inhalt | Verhalten |
+|---|---|---|
+| 1 · Dein Tagesplan | Trainerporträt, ein konkretes Lernziel, ein Satz zum Anlass, Dauer, Fortschritt | Genau eine hervorgehobene Aktion „Unterricht beginnen“ oder „Fortsetzen“. „Heute“ führt zum selben Stand. |
+| 2 · Deine Woche | Kompakte Wochenleiste und Serie beim Tagesplan | Die beschriftete Schaltfläche „Kalender öffnen“ zeigt den Jahreskalender als Dialog. Schließen stellt Fokus, Scrollposition und laufenden Plan wieder her. |
+| 3 · Wiederholen | Fällige, betitelte Aufgaben mit einem persönlichen Kommentar | Jede Aufgabe öffnet ihre Stellung direkt. Ohne fällige Wiederholung entfällt der Abschnitt. |
+| 4 · Mit deinem Trainer üben | Drei gleichrangige, beschriftete Kacheln **Lernkarten**, **Faustregel**, **Schlagen oder warten?** | Jede Kachel wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
+| 5 · Grundfunktionen | Wenige direkte Wege etwa zu Repertoire, Partien und Vorbereitung | Optional als Favoriten erproben. Verweise öffnen den bestehenden Zielort. „Meine Partien“ bleibt im Profil. |
+
+Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführte Auswahl verwenden wir den Arbeitsnamen „Mit deinem Trainer üben“. Freie Spiele, insbesondere „Zeitdruck“, liegen unter **Reise → Nebenabenteuer** beim jeweiligen Mentor. Vor dem Start steht „Ohne Wertung“. Nur ein gezielter Auftrag des Trainers kann dasselbe Spiel als Unterricht einsetzen. Reguläre Partien bleiben unter „Spielen“.
+
+### Kein Dropdown als Weg zur Aufgabe
+
+**Thema, Schwierigkeit, Aufgabengruppe, Trainerauftrag, Lernprobe und Trainingsdauer dürfen im Unterricht weder über ein Dropdown ausgewählt noch in einer Aufklappliste versteckt werden.** Das gilt für die Übersicht, die einzelnen Aufgaben und ihre mobilen Varianten.
+
+| Verboten | Verbindliche Alternative |
+|---|---|
+| Eine Liste aller 48 Themen als HTML-Select, Combobox, Menü oder nachgebauter Auswahlknopf | Der Trainer wählt vorab passende Aufgaben. Sichtbar sind konkrete Titel und kurze Kommentare. |
+| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe direkt starten, Zeit bei Bedarf über sichtbare Minutentasten ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
+| „Thema und Schwierigkeit“ aufklappen, um eine Aufgabe überhaupt zu verstehen oder zu beginnen | Der Trainer legt das Niveau fest. Bei einer zulässigen Wahl stehen wenige beschriftete Tasten sichtbar nebeneinander oder umbrechend. Die aktive Wahl ist auch ohne Farbe erkennbar. |
+| Ein Akkordeon, schwebendes Menü oder Dialog mit demselben Gesamtkatalog | Direkt zur nächsten Aufgabe wechseln. Bei mehreren passenden Karten zeigt die eigene Ansicht eine kleine Auswahl mit Titel und Lernanlass. |
+| Titel, Auftrag oder Erklärung nur im Tooltip, hinter einem Pfeil oder ausschließlich im Chat | Fester Titel und Auftrag auf der Vorderseite. Die Rückseite erklärt den Zug und zeigt die konkrete Antwort am Brett. |
+
+Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`, wenn sie diese Inhalte verbergen. Der Kalenderdialog, ein Notizeditor, die bewusste Kartenwendung und die Auswahl der Umwandlungsfigur erfüllen andere Zwecke. Einstellungen und administrative Formulare außerhalb des Unterrichts bleiben von dieser Regel unberührt.
+
+### Drei Ansichtswechsel und ein Dialog
+
+| Einstieg | Schüler sieht unmittelbar | Auflösung |
+|---|---|---|
+| Lernkarten | Persönlichen Titel, Trainerkommentar, Brett, Farbe am Zug und eine Frage | Nach dem Versuch erklärt die Rückseite den eigenen Zug und die gegnerische Antwort. „Lösung ansehen“ ist jederzeit als Hilfe erkennbar. |
+| Faustregel | Einen Grundsatz und eine konkrete Stellung mit Auftrag | Die Rückseite zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
+| Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
+| Wochenleiste | Den Jahreskalender als benannten Dialog | Escape oder „Schließen“ führt zum Auslöser zurück. |
+
+Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen Bildschirmen steht links das Brett und rechts die Unterrichtskarte mit Trainer. Auf dem Handy stehen Titel und Auftrag unmittelbar am Brett, darunter Aktionen und Rückmeldung. Keine zweite Brettkopie, keine leere Zwischenansicht. „Zurück“ führt zur auslösenden Kachel oder zur begonnenen Einheit. Auf der Reise bleibt der Rückweg beim jeweiligen Mentor.
+
+**Werkzeugleiste für Lernkarten und Faustregeln**
+
+Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der Stellung zugeordnet und privat. Eine gezielte Freigabe an den Trainer erfordert eine ausdrückliche Auswahl. Geteilte Stellungen, Standardexport und Zuschaueransicht enthalten keine privaten Notizen. Die Vorgaben zu Talk in Freundespartien bleiben unverändert.
+
+### Auswahl, Daten und Schwierigkeit
+
+- Jede angebotene Karte hat einen Titel, eine kurze Begründung und einen Arbeitsauftrag. Erst eine verlässliche Analyse rechtfertigt den Hinweis „aus deiner Partie“. Ohne passende Partie greift der Trainer auf fachlich geprüfte Beispiele zurück.
+- Aufgaben aus eigenen Spielen nach Gruppe filtern und im persönlichen Nextcloud-Bereich speichern. Eigene Aufgaben lassen sich validiert einspielen und später wiederfinden. Quelle und Gruppe bleiben nachvollziehbar. Kein zweiter Partienimport auf der Trainingsseite.
+- Oma Erna begleitet einfache, übersichtliche Übungen. Fridolin verlangt die Prüfung einer Gegenantwort und einer Alternative. Die Auswahl der freien Reiseübungen folgt ebenfalls dem Mentor. Beispiele, Grundregeln und freie Spiele verändern keine Elo.
+- Die Wochenleiste darf keine Lernkarte ersetzen. Favoriten dürfen keinen weiteren Themenkatalog erzeugen. Das System zeigt den nächsten sinnvollen Schritt auch ohne Favoriten.
+
+### Verbindliche Gegenproben für die UI-Umsetzung
+
+1. Im Ausgangszustand mit Tastatur und Touch jede der drei Kacheln erreichen. Eine Aktivierung öffnet die passende Ansicht. Kein vorgeschalteter Filter und kein Aufklappen. Titel, Auftrag, Stellung und Zugrecht vor der ersten Eingabe prüfen.
+2. In Übersicht und Lernansicht sichtbare und versteckte Auswahlpfade untersuchen. Eine native Themenliste, ein nachgebautes Dropdown sowie ein Akkordeon mit verstecktem Auftrag müssen den Verhaltenstest jeweils scheitern lassen. Kalender und Notizen müssen weiterhin funktionieren.
+3. Bei 320, 390, 430 und 1.280 CSS-Pixeln in beiden Farbschemata prüfen. Auf dem Desktop stehen die drei Kacheln in einer Reihe. Mobil dürfen sie umbrechen. Im zweispaltigen Raster nutzt die dritte Kachel bei Bedarf beide Spalten. Vollständige Titel, sichtbarer Tastaturfokus und mindestens 44 × 44 Pixel große Ziele sind Pflicht.
+4. Eine eigene Aufgabe speichern, erneut laden und ohne private Notiz teilen. Dieselbe Übungsform frei auf der Reise und als Trainerauftrag öffnen. Nur der Unterricht darf den Lernplan verändern. Den Unterschied vor dem ersten Zug anzeigen.
+
 ## Verbindlich für die mobile Hauptansicht
 
 Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Unter 600 px stehen die freien Übungen, Wiederholungen, Sonderaufgaben, Nebenabenteuer und die Kapitelübersicht in zwei gleich breiten Spalten. Die aktuelle Station und die wichtigste Planaktion dürfen beide Spalten nutzen. Das Brett bleibt quadratisch und so groß wie möglich.
 
 - Touchziele mindestens 44 × 44 px. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. In Kapiteln die Anzahl selbst gelöster und mit Hilfe geübter Inhalte getrennt zeigen. Die vollständigen Nachweise sind über „Beschreibung“ erreichbar. Keine feste Maximalhöhe, kein Abschneiden. Für die deutschen Testdaten maximal 96 px pro freier Übung und unter 200 px pro regulärer Reisekarte prüfen.
 - „Beschreibung“ öffnet die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
-- Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Bei einer deaktivierten Talk-Integration bleibt Platz zwei frei. Beim Abschluss sind passende Folgeaktionen erlaubt.
+- Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Ist Platz zwei für Talk vorgesehen, bleibt er bei deaktiviertem Talk frei. Die Notiz auf Unterrichtskarten funktioniert unabhängig von Talk. Beim Abschluss sind passende Folgeaktionen erlaubt.
 
 | Ansicht | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
 | Bot | Ende | Tipp | Teilen | Notizen |
 | Nextcloud | Ende | Chat | Teilen | Notizen |
 | Fehleranalyse am Fehler | Lösen | Chat | Teilen | Weiter |
+| Lernkarte und Faustregel | Tipp | Notiz | Teilen | Weiter |
 | Fehler-Puzzle, Taktik, Tagesrätsel, eigene Fehler | Tipp | Chat | Teilen | Weiter |
 
 „Weiter“ ohne Lösung gibt keinen Lösungsnachweis. Ein Tipp führt von der Denkfrage über das markierte Ausgangsfeld zur Lösung. Die kostenfreie Denkfrage der Botpartie respektiert die Einstellung zur Denkroutine. Für die Lösung derselben Stellung wird kein zweiter Bot-Tipp abgezogen.
@@ -212,7 +272,9 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 - Heute begrüßt und erklärt den Grund (Mentor), nennt die nächste Aufgabe genau einmal (Mentortext oder `#tdnext`) und die Restzeit. Trainieren zeigt ohne zweite Begrüßung und ohne zweite Bildfläche das Lernziel (`.trGoal`, kleines Mentorporträt), die erste Aktion mit Restzeit (`#trainingFirst`), den Start und die Aufgaben. Beide Ansichten nennen dieselbe nächste Aufgabe und dieselbe Restzeit. Sprunglink, Reisevorschau und Kopfzeile bleiben. Bei 390 × 844 sind Start, erste Aktion und Sprunglink ohne Scrollen sichtbar.
 
-### Freies Training ab 1.76.0
+### Bisheriges freies Training ab 1.76.0
+
+Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-ohne-dropdowns). Die bisherige Gruppierung dient zur Kontrolle der Ersatzwege.
 
 - Die Untertitel der Kacheln nennen das Lernziel: „Prüfe, ob du sicher schlagen kannst.“, „Übe ein bestimmtes Motiv.“, „Löse Stellungen aus deinen Partien noch einmal.“, „Erkenne das Motiv ohne Hinweis.“, „Untersuche deine Partie Zug für Zug.“ (`tile.goal.*`). Zusatzangaben wie „Ohne Wertung“, Fortschritt oder Fehlerart stehen als zweite Zeile (`.trMeta`) im selben Knopf. Reihenfolge, Gruppen, Freischaltungen und Ziele der Aktionen bleiben. Kein Text wird abgeschnitten.
 
@@ -231,7 +293,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Orientierung (1.64.0)
 
-- Trainieren: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Unter 600 px stehen die acht freigeschalteten Angebote in zwei Spalten. Der Plan öffnet Hinweise und weitere Übungen auf Wunsch. „Beschreibung“ wechselt zur einspaltigen Liste mit Erklärungen. Die Wochenleiste schließt das Training ab. Der Jahreskalender öffnet im Profil unter der Anzahl aktiver Tage. Größere Ansichten behalten den Kalender im Training. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
+- Bisheriger Stand von „Trainieren“ vor der Designrunde: Tagesplan mit dem Sprunglink „Direkt zum freien Training“ direkt unter der Planaktion (bei 390 × 844 ohne Scrollen sichtbar, Fokus auf die Überschrift). Danach „Wiederholen“ (gespeicherte Wiederholungen), dann das freie Training in drei Gruppen: Grundlagen (Lernprobe, Taktik, Endspiele), Anwendung (Deine Fehler, Partieanalyse), Vorbereitung (Eröffnungen, Gegner vorbereiten). Unter 600 px stehen die acht freigeschalteten Angebote in zwei Spalten. Der Plan öffnet Hinweise und weitere Übungen auf Wunsch. „Beschreibung“ wechselt zur einspaltigen Liste mit Erklärungen. Die Wochenleiste schließt das Training ab. Der Jahreskalender öffnet im Profil unter der Anzahl aktiver Tage. Größere Ansichten behalten den Kalender im Training. Lernprobe (`swords`) und Deine Fehler (`target`) haben verschiedene Icons.
 - Belegter Grund (`tdReason`): Der Mentor nennt für die erste offene Aufgabe nur, was gespeichert ist – Datum der Lernprobe, letzter Übungstag einer Eröffnung (gleiche Farbe), Endspiel mit Hilfe oder noch ungelöst, Datum der laufenden Partie. „Gestern“ nur, wenn der lokale Tag genau gestern ist. Ohne Daten bleibt der Text neutral. Heute und Trainieren zeigen denselben Grund und starten dieselbe gespeicherte Aufgabe.
 - Lernprobe ab zwei Spalten (`body.brett2`): rechts Mentor (`#studyco`), Frage, Hilfe, Aktion und Rückmeldung als eine Gruppe; leere Zeilen ausgeblendet. Darunter bleibt die bisherige Anordnung.
 - Spielen: Zum gewählten Gegner die eigene Bilanz aus gespeicherten Ergebnissen, sonst der Vergleich mit der eigenen Wertung (ab 10 gewerteten Partien), sonst nichts. Keine Aussage über Spielstil. Eine laufende Partie hat Vorrang.
