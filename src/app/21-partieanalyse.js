@@ -236,7 +236,7 @@ function zAdvance(){
   return
  }
  const next=nextKey()
- if(next===null)goPos(GV.san.length,true)
+ if(next===null)goPos(zReviewTarget()??GV.san.length,true)
  else goMove(next)
 }
 function renderZen(){
@@ -280,7 +280,7 @@ function renderZen(){
   $('zshow').disabled=!canTry||!!Z.busy
   $('zshow').textContent=trRaw('Lösen')
   $('zgo').classList.add('pri')
-  $('zgo').textContent=trRaw('Weiter')
+  $('zgo').textContent=nextKey()===null?T('review.title'):trRaw('Weiter')
   const index=keys.indexOf(Z.k)
   if(index>=0)$('znum').textContent=T('review.index',{n:index+1,m:keys.length})+' · '+$('znum').textContent
  }
@@ -312,6 +312,7 @@ function zCard(lesson){
  const c=lesson?null:GV.cm[k],cc=lesson||(c&&c.src=='claude'?{...c,label:isBook(k)?'Theorie':''}:autoComment(k))
  if(cc.besser&&isErr(k)&&Z.open)pRemember(k,'help')
  renderComment(tx,cc);
+ if(lesson&&cc.besser)mentorRecap(tx,fen,GV.uci[k])
  if(c&&c.src=='claude'){src.textContent='Kommentar: Claude · geprüft mit Stockfish'}
  else{src.textContent=GV.cmPending===k?'Claude schreibt einen Kommentar …':(GV.cls[k]&&GV.cls[k].unsure?'Automatischer Kommentar · Bewertung unsicher':'Automatischer Kommentar aus Stockfish-Daten')}
 }
@@ -320,7 +321,7 @@ function renderComment(el,c){
  const p=document.createElement('p');p.className='zk';p.textContent=c.kurz;el.appendChild(p);
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent=c.label||'Besser';b.appendChild(l);b.appendChild(document.createTextNode(c.besser.replace(/^besser( war)?:?\s*/i,'')));el.appendChild(b)}
  if(c.warum){const open=Z.why;const w=document.createElement('p');w.className='zw'+(open?'':' hide');w.textContent=c.warum;
-  const t=document.createElement('button');t.className='zwhy';t.setAttribute('aria-expanded',String(!!open));t.textContent=open?'Weniger':'Warum?';t.onclick=()=>{Z.why=!Z.why;renderComment(el,c);el.querySelector('.zwhy')?.focus({preventScroll:true})};if(open){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
+  const t=document.createElement('button');t.className='zwhy';t.setAttribute('aria-expanded',String(!!open));t.textContent=open?'Weniger':'Warum?';t.onclick=()=>{Z.why=!Z.why;const recap=el.querySelector('.mentorRecap');renderComment(el,c);if(recap)el.append(recap);el.querySelector('.zwhy')?.focus({preventScroll:true})};if(open){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
 }
 function nextKey(){const keys=keyMoves();const cur=Z.k===null?-1:Z.k;const nx=keys.find(k=>k>cur);return nx===undefined?null:nx}
 /* Animation für den Fokus-Modus */

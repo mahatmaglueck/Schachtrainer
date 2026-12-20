@@ -61,7 +61,7 @@ async function tacNext(){
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.pieceShown=false;TC.hintStage=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
- setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();if(TC.mt){try{const w=hjMisWho(),h=hjMisHint(TC.mt);if(h)TC.msg+=` ${w?w+': ':''}„${h}“`}catch(e){stErr(e)}}draw()},700);
+ setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();draw()},700);
 }
 // Der Filter beschreibt die frühere Partie, nicht die Aufgabe. Nur legale
 // Schlagzüge ohne direkten Rückschlag auf eine Schwer- oder Leichtfigur zählen.
@@ -208,7 +208,6 @@ function tacticDialog(){
   e.preventDefault()
   const q=input.value.trim()
   if(!q||send.disabled||TC.p!==p||mode!=='tactic'||(TC.vg||TC.g).fen()!==fen)return
-  if(open){TC.hinted=true;TC.help=true}
   input.value='';send.disabled=true
   const prompt=document.createElement('b'),reply=document.createElement('p')
   prompt.textContent=q;reply.textContent=trRaw('Denke nach …');log.append(prompt,reply)
@@ -216,8 +215,10 @@ function tacticDialog(){
   history.push({role:'user',content:(history.length?'':context+'\nFEN: '+fen+'\n')+q})
   try{
    const r=await service(history,{signal:controller.signal,cache:false,modelTier:'default'})
-   if(controller.signal.aborted)return
+   if(controller.signal.aborted||TC.p!==p||mode!=='tactic'||(TC.vg||TC.g).fen()!==fen)return
+   if(!r.text?.trim())throw new Error('Empty reply')
    reply.textContent=r.text
+   if(open&&TC.state==='try'){TC.hinted=true;TC.help=true}
    history.push({role:'assistant',content:r.text})
   }catch(err){history.pop();reply.textContent=T('rn.unavailable')}
   if(history.length>=6){form.hidden=true;return}
@@ -226,10 +227,32 @@ function tacticDialog(){
  }
 
 }
+// Am Übungsbrett keine Vorauswahl und keine Empfehlung zur Umwandlung.
+function lessonPromotion(moves,choose){
+ const names={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'}
+ const w=hjModal('lessonPromotion',esc(trRaw('Umwandlung')),Object.entries(names).map(([k,name])=>
+  `<button type="button" class="btn" data-promote="${k}">${esc(trRaw(name))}</button>`).join(''))
+ for(const b of w.querySelectorAll('[data-promote]'))b.onclick=()=>{
+  const move=moves.find(m=>m.promotion===b.dataset.promote)
+  if(!w.__done||!move)return
+  w.__close();choose(move)
+ }
+}
 function tacTap(n){
- if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return;const want=TC.sol[TC.step];
+ if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return
+ if(r.mv.promotion){
+  const g=TC.g,fen=g.fen(),request=TC.request
+  return lessonPromotion(g.moves({square:r.mv.from,verbose:true}).filter(m=>m.to===n),mv=>{
+   if(mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.request===request&&TC.g===g&&g.fen()===fen)
+    tacAttempt({mv,u:mv.from+mv.to+mv.promotion})
+  })
+ }
+ tacAttempt(r)
+}
+function tacAttempt(r){
+ const want=TC.sol[TC.step];
  const t=new Chess(TC.g.fen());const m=mvUci(t,r.u);const mate=m&&t.in_checkmate();
- if(r.u.slice(0,4)==want.slice(0,4)||mate){mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
+ if(r.u===want||mate){mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
   if(TC.step>=TC.sol.length||mate){tacDone(true);return}
   TC.msg='Richtig! Weiter …';TC.busy=true;draw();const serial=TC.request;setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;TC.busy=false;mvUci(TC.g,TC.sol[TC.step]);TC.step++;TC.hintStage=0;TC.msg='Und jetzt?';draw()},500);return}
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const serial=TC.request,fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
@@ -276,7 +299,7 @@ function tacA(){
  if(!TC.hinted)thinkOn()
  TC.hinted=true
  if(!TC.hintStage){
-  const clue=tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
+  const clue=(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
   if(clue){
    TC.hintStage=1
    TC.msg=clue

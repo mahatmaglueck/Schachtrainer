@@ -940,6 +940,11 @@ async function checkChain170(w){
   g.summary.occ={hang:[2,0]}
   if(chainRecent(i,e,[g,g])!==T('proof.recent',{ok:0,n:2,g:1}))return false
   if(chainRecent(i,{...e,last:{at:g.played_at}},[g])||chainRecent(i,{...e,done:false},[g]))return false
+  const late={done:true,last:{at:g.played_at-30*86400}}
+  if(chainRetention(i,late,[g]))return false
+  g.summary.occ.hang=[1,1]
+  if(!chainRetention(i,late,[g])||chainRetention(i,e,[g]))return false
+  if(chainRetention({...i,game:g.id},late,[g]))return false
   g.summary.occ.hang=[1,2]
   return !chainRecent(i,e,[g])
  })()`),true)
@@ -1946,6 +1951,36 @@ async function checkTacticTeachers(w){
  assert.equal(q('#otext .cobub'),null)
  assert.deepEqual([...q('#preprow').children].map(b=>b.id),['prepa','tacChat','prepshare','prepb'])
  run("TC.hinted=false;TC.help=false")
+ run("window.__priorSample=SAMPLE;SAMPLE=async()=>{throw Error('offline')};tacticDialog()")
+ q('#tacDialog input').value='?'
+ await q('#tacDialog form').onsubmit({preventDefault(){}})
+ assert.equal(run('TC.hinted||TC.help'),false)
+ q('#tacDialog [data-x]').click()
+ run("SAMPLE=__priorSample")
+ const under=require('../data/puzzles.json').filter(row=>row[2].split(' ').some((u,i)=>i%2&&/[nbr]$/.test(u)))
+ assert.equal(under.length,14)
+ w.__under=under
+ run(`(()=>{
+  const old={...TC},finish=tacDone,paint=draw,fly=coFly,mark=boardOk,selected=sel
+  try{
+   draw=coFly=boardOk=()=>{}
+   for(const [id,fen,line] of __under){
+    const g=new Chess(fen),sol=line.split(' '),step=sol.findIndex((u,i)=>i%2&&/[nbr]$/.test(u))
+    for(const u of sol.slice(0,step))mvUci(g,u)
+    const u=sol[step],start=g.fen()
+    let solved=false
+    tacDone=()=>{solved=true}
+    Object.assign(TC,{p:{id},g,sol:sol.slice(0,step+1),step,state:'try',busy:false,vg:null,help:false})
+    for(const piece of ['q',u[4]]){
+     sel=null;tacTap(u.slice(0,2));tacTap(u.slice(2,4))
+     document.querySelector('#lessonPromotion [data-promote='+piece+']').click()
+     if(piece==='q'&&(solved||!TC.help||g.fen()!==start))throw Error(id+' queen')
+    }
+    if(!solved||g.get(u.slice(2,4)).type!==u[4])throw Error(id+' promotion')
+   }
+  }finally{Object.assign(TC,old);tacDone=finish;draw=paint;coFly=fly;boardOk=mark;sel=selected}
+ })()`)
+ delete w.__under
  q('#tacChat').click()
  assert.equal(run('TC.hinted||TC.help'),false)
  assert.ok(q('#tacDialog .tacReply'))
@@ -2776,8 +2811,12 @@ async function checkReview(w){
  q('#zgo').click()
  q('#zgo').click()
  assert.equal(run('Z.k'),3)
+ const evidence=run('JSON.stringify(P.res)')
+ q('#ztext .mentorRecap summary').click()
+ assert.equal(run('JSON.stringify(P.res)'),evidence)
  q('#zgo').click()
  assert.equal(run('Z.summary'),true)
+ assert.equal(run('Z.i===zReviewTarget()&&zFen()===GV.fens[Z.i]'),true)
  assert.equal(q('#zlabel').textContent,'Deine Partie im Überblick')
  run("GV.cls[3].unsure=true;openZen(true)")
  assert.equal(run('puzzleList().length'),0)

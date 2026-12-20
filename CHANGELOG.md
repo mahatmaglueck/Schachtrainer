@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.82.5 – 2026-12-20
+- Taktik und Fehler-Puzzles lassen die Umwandlungsfigur wählen. Motivhinweise erscheinen auf Wunsch. Fehlgeschlagene Anfragen ohne Antwort zählen nicht als Hilfe.
+- Die Analyse kehrt nach dem letzten Fehler zur passenden Übungsstellung zurück. Eine freiwillige Trainerfrage vertieft den gespielten Zug ohne Wertung.
+- Das Profil zeigt einen separaten Nachweis für eine spätere Anwendung nach mindestens 30 Tagen.
+
 ## 1.82.4 – 2026-12-20
 - Die Nachbesprechung erklärt Mattstellungen und zeigt Angriffswege. Der Überblick beginnt vor dem kritischen Zug. Erklären und Üben führen zur gleichen Entscheidung.
 - Neue Taktikergebnisse trennen Erstversuch, Selbstkorrektur, Denkhinweis, Figurenhinweis und gezeigte Lösung. Die Wertung bleibt unverändert. Thema und Schwierigkeit lassen sich aufklappen.

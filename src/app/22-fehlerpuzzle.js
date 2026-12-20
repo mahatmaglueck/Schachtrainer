@@ -50,13 +50,19 @@ function startP(n){
 const pMe=()=>GV.fens[P.k].split(' ')[1];
 const pMate=()=>kind(P.k)=='mmate';
 function pApply(u){const g=new Chess(P.fen);const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)return null;P.fen=g.fen();P.last=u;P.anim=u;return{g,m}}
-async function pTap(n){
+async function pTap(n,promotion){
  if(P.state!='try'||P.busy)return;
  const g=new Chess(P.fen),p=g.get(n);
  if(p&&p.color==g.turn()){P.sel=P.sel==n?null:n;renderPuzzle();return}
  if(!P.sel)return;
  const legal=g.moves({square:P.sel,verbose:true}).filter(m=>m.to==n);if(!legal.length){P.sel=null;renderPuzzle();return}
- const m=g.move({from:P.sel,to:n,promotion:legal.some(x=>x.promotion)?'q':undefined}),u=m.from+m.to+(m.promotion||'');
+ if(!promotion&&legal.some(x=>x.promotion)){
+  const turn=P.turn,from=P.sel,fen=P.fen
+  return lessonPromotion(legal,m=>{
+   if(pCurrent(turn)&&P.sel===from&&P.fen===fen)pTap(n,m.promotion)
+  })
+ }
+ const m=g.move({from:P.sel,to:n,promotion}),u=m.from+m.to+(m.promotion||'');
  P.sel=null;
  const expected=P.pv[P.step];let ok=u==expected||g.in_checkmate();
  if(!ok&&isBook(P.k)&&u!=GV.uci[P.k]){pMiss();P.msg=`${de(m.san)} ist nicht der Theoriezug.${P.tries>=2?' Nimm einen Tipp.':' Versuch es nochmal.'}`;P.bad=true;renderPuzzle();return}
@@ -244,7 +250,10 @@ async function ask(q){
  q=(q||'').trim();if(!q||!SAMPLE||chatAbort)return;if(qLeft()<=0){renderChat();return}
  if(q.length>600)q=q.slice(0,600);
  const i=GV.sub=='drill'&&GV.drill?GV.drill.i:GV.i,where=i>0?'nach '+sanNum(GV.fens[i-1],[GV.san[i-1]]):'Startstellung';
- if(Z.open&&Z.mode==='puzzle'&&P.state==='try')pHelp()
+ const turn=P.turn,fen=P.fen,puzzle=pCurrent(turn)
+ const visibleHelp=text=>{
+  if(puzzle&&pCurrent(turn)&&P.fen===fen&&text?.trim()&&!$('zsheet').classList.contains('hide'))pHelp()
+ }
  const key=ctxKey();GV.chat.push({role:'user',content:q,shown:q.replace(/^\(Puzzle-Modus:[^)]*\)\s*/,''),where,key});
  const ctx=gContext(),hist=GV.chat.filter(m=>m.key==key).slice(-6);
  const msgs=hist.map((m,k)=>({role:m.role,content:m.role=='user'&&k==hist.length-1?`${SYS}${coPersona()}\n\n--- Partie-Kontext ---\n${ctx}\n--- Frage ---\n${m.content}`:(m.role=='assistant'?m.content.slice(0,400):m.content)}));
@@ -254,8 +263,9 @@ async function ask(q){
  const to=setTimeout(()=>{timedOut=true;chatAbort&&chatAbort.abort()},180000);
  log('Claude',`Frage gesendet · ${ctxChars} Zeichen Kontext · ${hist.length} Nachrichten`);
  try{
-  const r=await SAMPLE(msgs,{signal:chatAbort.signal,cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.shown=text;renderChat(true)}});
-  ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,2).join('')),280);ans.shown=ans.content;
+  const r=await SAMPLE(msgs,{signal:chatAbort.signal,cache:false,tools:chatTools,modelTier:'default',onText:({text})=>{ans.shown=text;renderChat(true);visibleHelp(text)}});
+  if(!r.text?.trim())throw new Error('Empty reply')
+  ans.content=clip(((r.text.replace(/\s+/g,' ').match(/[^.!?]+[.!?]+/g)||[r.text]).slice(0,2).join('')),280);ans.shown=ans.content;visibleHelp(ans.content)
   const v=verifyMoves(r.text,i);ans.check=v;
   const dt=((performance.now()-t0)/1000).toFixed(1).replace('.',',');
   ans.meta=`${dt} s · ${GV.toolCalls} Engine-Abfrage${GV.toolCalls==1?'':'n'} · ${ctxChars} Zeichen Kontext${r.modelApplied?' · '+r.modelApplied:''}`;

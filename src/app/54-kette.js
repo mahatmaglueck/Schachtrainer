@@ -328,6 +328,18 @@ function chainRecent(i,e,games=TV.data?.games,now=Date.now()){
  }
  return n?T('proof.recent',{ok,n,g:dates.size}):''
 }
+// Einzelne spätere Anwendung, unabhängig von der aktuellen 28-Tage-Bilanz.
+function chainRetention(i,e,games=TV.data?.games,now=Date.now()){
+ if(!e.done||!e.last)return ''
+ const since=e.last.at+30*86400,seen=new Set([i.game,...(i.apps||[]).filter(a=>a.at<=e.last.at).map(a=>a.game)])
+ const later=(games||[]).filter(g=>g?.played_at>=since&&!seen.has(g.id))
+ for(const g of ST_LEARNING.gameSample(later,now,HJ.s.rst||0)){
+  const a=g.summary.occ?.[i.t]
+  if(Array.isArray(a)&&a.length===2&&a.every(Number.isSafeInteger)&&a[1]>0&&a[1]<=a[0])
+   return T('proof.retained',{d:chainDate(g.played_at)})
+ }
+ return ''
+}
 function chainHistory(){
  const log=HJ.s.chain
  if(!log)return ''
@@ -340,7 +352,7 @@ function chainHistory(){
  return pending+Object.values(log.items||{}).filter(i=>i.rep?.solo).map(i=>({i,e:chainEvidence(i)}))
   .filter(({i,e})=>e.last&&(e.done||i===chainCur())).sort((a,b)=>b.e.last.at-a.e.last.at).slice(0,3)
   .map(({i,e})=>{
-   const recent=chainRecent(i,e)
-   return `<p class="tvPartNote"><b>${esc(chainTopic(i))}</b> · ${esc(chainDate(e.last.at))}<br>${esc(chainNumbers(e))} · ${esc(T(e.done?'proof.earned':chainNext(i)==='again'?'proof.review':'chain.app.wait'))}${recent?'<br>'+esc(recent):''}</p>`
+   const recent=chainRecent(i,e),retained=chainRetention(i,e)
+   return `<p class="tvPartNote"><b>${esc(chainTopic(i))}</b> · ${esc(chainDate(e.last.at))}<br>${esc(chainNumbers(e))} · ${esc(T(e.done?'proof.earned':chainNext(i)==='again'?'proof.review':'chain.app.wait'))}${recent?'<br>'+esc(recent):''}${retained?'<br>'+esc(retained):''}</p>`
   }).join('')
 }
