@@ -12,15 +12,17 @@ function lessonCards(){
  if(task)return trainingLaunch(task)
  const ids=lessonTopics(),due=Object.values(s.cards).filter(c=>c.next<=hjToday()&&ids.includes(c.id)).sort((a,b)=>a.next.localeCompare(b.next))[0]
  const own=chainCur()
- if(!due&&own&&chainCheck(own,own.color)){
+ if(!due&&own&&chainNext(own)==='orig'&&chainCheck(own,own.color)){
   const id=({hang:8,mate:9,mated:21})[own.t]||43
   return lessonStart({id:'own-'+own.game,fen:own.fen,moves:own.pre+' '+own.best,
-   lp:{id,privateCard:true,source:String(own.game),mine:own.mine,number:1,total:1}})
+   lp:{id,privateCard:true,source:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)}),mine:own.mine,number:1,total:1}})
  }
  lpFree(due?.id||ids.find(id=>lpRefresh(s.skills[id]))||ids.find(id=>!lpReady(s.skills[id]))||ids[0])
 }
 function lessonRule(){
  const s=lpLoad(),i=s.ruleIndex||0
+ const due=Object.keys(s.rules||{}).filter(k=>+k>=0&&+k<22&&s.rules[k].next<=hjToday()).sort((a,b)=>s.rules[a].next.localeCompare(s.rules[b].next))
+ if(due.length)return +due[0]
  const start=({erna:2,gustav:1,theo:3,fridolin:12,irina:17})[tdMethod().id]||0
  return (start+i)%22
 }
@@ -30,6 +32,7 @@ function lessonStart(p){
 }
 function lessonTitle(p){
  const c=p.lp
+ if(c.privateCard&&c.title)return c.title
  if(c.capture)return T('learn.title')
  if(c.probe)return T('lp.probe')+' · '+c.number
  if(c.rule!=null&&!c.pace)return T('lp.rule'+c.rule)
@@ -61,9 +64,10 @@ function lessonCapture(index=0){
   ['6k1/8/np6/8/R7/8/8/6K1 b - - 0 1','b6b5','a4a6','take'],
   ['6k1/1p6/np6/8/R7/8/8/6K1 b - - 0 1','b6b5','a4a3','hold','b7a6'],
   ['6k1/1p6/qp6/8/R7/8/8/6K1 b - - 0 1','b6b5','a4a6','trade','b7a6'],
-  ['6k1/8/8/7r/8/6PB/6P1/6K1 w - - 0 1','g3g4','h5h4','hold','g2h3']
+  ['6k1/8/8/7r/8/6PB/6P1/6K1 w - - 0 1','g3g4','h5h4','hold','g2h3'],
+  ['1k6/1p5p/n7/8/R7/8/8/1R4K1 b - - 0 1','h7h6','a4a6','pin']
  ]
- const order=advanced?[1,2,0,3]:[0,1,3],n=order[index]
+ const order=advanced?[1,2,4,3]:[0,1,3],n=order[index]
  const [fen,pre,move,capture,reply]=pair[n]
  lessonStart({id:'capture-'+n,fen,moves:pre+' '+move,lp:{id:14,capture,reply,number:index+1,total:order.length}})
 }
@@ -103,4 +107,66 @@ function lessonNote(){
   lpStore(s);dlg.querySelector('[data-x]').click()
  }
  field.focus()
+}
+
+// Importformat: eine Aufgabe mit gegnerischem Vorzug und einer legalen Antwortfolge.
+// Freitext wird ausschließlich als Text ausgegeben. Kein fremder Auswertungsstatus.
+function lessonParse(raw){
+ const {fen,moves,title,question,explanation,source,skill}=JSON.parse(raw)
+ const g=new Chess()
+ if(typeof fen!=='string'||fen.length>100||!g.validate_fen(fen).valid||!g.load(fen))return null
+ const board=fen.split(' ')[0],ranks=board.split('/')
+ if((board.match(/k/g)||[]).length!==1||(board.match(/K/g)||[]).length!==1||/[pP]/.test(ranks[0]+ranks[7]))return null
+ if(thinkTurn(g,g.turn()==='w'?'b':'w').in_check())return null
+ if(![title,question,explanation,source].every(x=>typeof x==='string'&&x.trim()&&x.length<=300))return null
+ const id=LP_SKILLS.findIndex(s=>s.id===skill)+1
+ if(!id||typeof moves!=='string'||moves.length>90)return null
+ const line=moves.split(' ')
+ if(!line.length||line.length%2||!line.every(u=>/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u)&&!g.game_over()&&mvUci(g,u)))return null
+ const start=new Chess(fen)
+ mvUci(start,line[0])
+ return {id:'private-'+thinkFen(start.fen()),fen,moves,lp:{id,privateCard:true,source,title,question,explanation,number:1,total:1}}
+}
+function lessonImports(el){
+ const file=el.querySelector('#classFile'),message=el.querySelector('#classStatus')
+ el.querySelector('#classImport').onclick=()=>file.click()
+ const deck=()=>lpLoad().personal||[]
+ const open=p=>{if(p)lessonStart(p)}
+ file.onchange=async()=>{
+  try{
+   const f=file.files[0]
+   if(!f)return
+   if(f.size>8192)throw Error()
+   const p=lessonParse(await f.text())
+   if(!p||!el.contains(file)||view!=='training')throw Error()
+   const s=lpLoad(),items=s.personal||=[]
+   if(items.some(x=>x.id===p.id)){
+    message.textContent=trRaw('· {0} schon vorhanden').replace('{0}','1');return
+   }
+   items.push(p)
+   if(new Blob([JSON.stringify(s)]).size>370000)throw Error()
+   lpStore(s);open(p)
+  }catch(e){message.textContent=T('sp.failed')+' · '+T('tour.invalid')+' (JSON, FEN, UCI)'}
+  finally{file.value=''}
+ }
+ const next=el.querySelector('#classOwn')
+ if(next)next.onclick=()=>{
+  const s=lpLoad(),items=deck()
+  if(!items.length)return
+  const i=(s.cursor||0)%items.length
+  s.cursor=i+1;lpStore(s);open(items[i])
+ }
+}
+
+// Richtzeit. Auch nach Ablauf darf der Schüler weiterrechnen.
+function lessonTimer(c){
+ clearTimeout(TC.lessonTick)
+ const label=$('olabel'),base=label.textContent,serial=TC.request
+ function tick(){
+  if(mode!=='tactic'||TC.request!==serial||TC.p?.lp!==c||TC.state!=='try')return
+  const left=Math.max(0,c.pace-Math.floor((Date.now()-TC.t0)/1000))
+  label.textContent=base+' · '+left+' s'
+  if(left)TC.lessonTick=setTimeout(tick,1000)
+ }
+ tick()
 }

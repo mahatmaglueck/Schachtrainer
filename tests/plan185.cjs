@@ -128,3 +128,48 @@ for(const minutes of [5,10,20]){
  assert.equal(Object.values(a.skills).filter(x=>ctx.lpReady(x)).length,48)
  console.log(minutes,'Minuten mit Fehlern und Pause · alle 48 Themen erreicht')
 }
+
+// Unterricht und Reise dürfen denselben Datensatz verwenden, aber nicht verbuchen.
+Object.assign(ctx,{
+ mvUci:(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}),
+ thinkFen:f=>f.split(' ').slice(0,4).join(' '),
+ thinkTurn:(g,c)=>{const a=g.fen().split(' ');a[1]=c;a[3]='-';return new Chess(a.join(' '))}
+})
+for(const f of ['58-diagnose','61-unterricht'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
+for(const [id,fen,best] of [[10,'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1','e1g1'],[11,'7k/8/8/3pP3/8/8/8/K7 w - d6 0 2','e5d6']]){
+ assert.equal(ctx.lpMotif(fen,{best,pv:[best]}),id)
+ assert.equal(ctx.lpMotif(fen,{best,pv:[]}),0)
+ assert.equal(ctx.lpMotif(fen,{best:'a2a3',pv:['a2a3']}),0)
+ assert(ctx.lpMeasurable(id))
+ for(const loss of [0,200]){
+  const v={my:'w',an:[{best,pv:[best],depth:12,cp:loss},{depth:12,cp:0}],cls:[{}],uci:[loss?'other':best],fens:[fen,fen]}
+  const r=ctx.lpAnalyse(v,()=>true)
+  assert.equal(r.events[0].id,id);assert.equal(r.events[0].loss,loss)
+  v.an[1].depth=2;assert.equal(ctx.lpAnalyse(v,()=>true).events.length,0)
+ }
+}
+for(const mentor of ['erna','gustav','theo','fridolin','irina']){
+ ctx.tdMethod=()=>({id:mentor})
+ const before=JSON.stringify([a,events])
+ for(const id of ctx.lessonTopics()){
+  ctx.lessonTravel(id,30)
+  assert(example.lp.travel)
+  ctx.lpRecord(example,1,'shown');ctx.lpRecord(example,3,'ok')
+ }
+ assert.equal(JSON.stringify([a,events]),before)
+ ctx.lessonCapture()
+ const n=example.lp.total
+ for(let i=0;i<n;i++){
+  ctx.lessonCapture(i)
+  const g=new Chess(example.fen)
+  for(const u of example.moves.split(' '))assert(ctx.mvUci(g,u))
+  if(example.lp.capture==='trade')assert.equal(ctx.mvUci(g,example.lp.reply).captured,'r')
+  if(example.lp.capture==='hold')assert(!g.moves({verbose:true}).some(m=>m.captured==='r'))
+ }
+}
+const imported={fen:'6k1/8/np6/8/R7/8/8/6K1 b - - 0 1',moves:'b6b5 a4a6',title:'Turm',question:'Was ziehst du?',explanation:'Kein Rückschlag',source:'A',skill:'piece.rook'}
+const parseLesson=x=>ctx.lessonParse(JSON.stringify({...imported,...x}))
+assert(parseLesson({}))
+assert.equal(parseLesson({}).id,parseLesson({source:'B'}).id)
+for(const x of [{fen:'8/8/8/8/8/8/8/8 w - - 0 1'},{moves:'b6b5 a4b6'},{moves:'b6b5'},{skill:'xyz'},{question:''}])assert.equal(parseLesson(x),null)
+console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochade und en passant')

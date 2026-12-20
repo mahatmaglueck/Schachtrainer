@@ -30,7 +30,17 @@ function lpStorageKey(){
  return typeof window!=='undefined'&&window.__NC?.uid?'ot-lp:'+window.__NC.uid:'ot-lp'
 }
 function lpLoad(){
- try{const x=JSON.parse(ls.get(lpStorageKey(),ls.get('ot-lp','null')));if(x?.v===1&&x.cards&&x.skills)return x}catch(e){stErr(e)}
+ try{
+  const raw=ls.get(lpStorageKey(),null)
+  const x=JSON.parse(raw??ls.get('ot-lp','null'))
+  if(x?.v===1&&x.cards&&x.skills){
+   // Stand vor 1.86 ohne private Inhalte übernehmen.
+   if(raw===null&&lpStorageKey()!=='ot-lp'){
+    delete x.notes;delete x.personal;delete x.cursor
+   }
+   return x
+  }
+ }catch(e){stErr(e)}
  return {v:1,minutes:0,cards:{},skills:{}}
 }
 function lpStore(s){
@@ -150,8 +160,9 @@ function lpLaunch(t){
  const scaffold=!c.probe&&lpRefresh(rec)&&!rec.scaffold&&(!state.cards[id]||state.cards[id].day!==hjToday())
  const directed=scaffold||c.id<=6&&!kind
  const cause=lpCause()
+ const pace=!c.probe&&!c.free&&cause==='rush'&&t.cards.slice(0,t.solved).some(x=>x.id===c.id)?30:0
  TC.state='idle';TC.mt=null;TC.p=null
- soPlay({id,fen,moves,rating,lp:{...c,directed,kind,answers,scaffold,cause,number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
+ soPlay({id,fen,moves,rating,lp:{...c,directed,kind,answers,scaffold,cause,pace,number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
 }
 function lpRecord(p,grade,outcome){
  if(p.lp.travel||p.lp.capture||p.lp.rule!=null||p.lp.privateCard)return outcome
@@ -162,6 +173,7 @@ function lpRecord(p,grade,outcome){
  if(!p.lp.free&&!p.lp.probe&&elapsed>=3&&elapsed<=300)s.seconds=.8*(s.seconds||60)+.2*Math.min(180,Math.max(20,elapsed))
  const rec=s.skills[id]||={attempts:[]}
  const shown=outcome==='shown',replay=old?.shown===day||!!s.familiar?.[p.id]
+ if(s.familiar?.[p.id])delete s.familiar[p.id]
  if(p.lp.directed||replay){grade=1;if(!shown)outcome='help'}
  if(!p.lp.probe&&old?.day!==day){
   rec.recent=[...(rec.recent||[]),grade===3].slice(-5)
@@ -236,7 +248,7 @@ function lpFree(id){
  const rows=pool.filter(r=>!s.cards[r[0]]||s.cards[r[0]].id===id)
  // Ein bereits in einem anderen Thema belegtes Motiv nur frei wiederholen.
  if(!rows.length)rows.push(...pool)
- const priority=r=>s.cards[r[0]]?.day===day?3:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
+ const priority=r=>s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
  rows.sort((a,b)=>priority(a)-priority(b)||a[3]-b[3])
  const cards=rows.slice(0,3).map(r=>({id,key:r[0],free:true}))
  if(!cards.length){
@@ -263,9 +275,13 @@ function lpOptions(){
  ${recap?'<p role="status">'+esc(recap)+'</p>':''}
  <div class="classLinks"><button type="button" class="pvlink" id="classTrip">${esc(T('journey.side'))} · ${esc(T('learn.unrated'))}</button>
  ${probe&&!probe.finished||lpPlacement(s)?'<button type="button" class="btn" id="lpProbe" data-lpmin="12">'+esc(title+status+(status?'':' · 12'))+'</button>':''}</div>
- <div class="lpBudget"><p>${esc(T('lp.time'))}</p><div class="lpTimes">${[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')}</div></div></div>`
+ <div class="lpBudget"><p>${esc(T('lp.time'))}</p><div class="lpTimes">${[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')}</div></div>
+ <div class="classLinks"><button type="button" class="pvlink" id="classImport">${icon('plus')} ${esc(T('class.cards'))} · JSON</button><input type="file" id="classFile" hidden accept=".json,application/json">
+ ${s.personal?.length?'<button type="button" class="btn" id="classOwn">'+esc(s.personal[(s.cursor||0)%s.personal.length].lp.title)+'</button>':''}
+ <span role="status" id="classStatus"></span></div></div>`
 }
 function lpOptionsBind(el){
+ lessonImports(el)
  $('lpStart').onclick=()=>lessonCards()
  $('classRule').onclick=()=>lpExample(lessonRule())
  $('free-study').onclick=()=>lessonCapture()
@@ -301,8 +317,6 @@ function lpOptionsBind(el){
   ls.set('ot-today',JSON.stringify(P));tdRender()
   const box=el.querySelector('.lpBudget')
   if(n===12){
-   const more=el.querySelector('.trAlternative')
-   if(more)more.open=true
    $('trainingStart')?.focus()
    return
   }
@@ -310,7 +324,7 @@ function lpOptionsBind(el){
  })
 }
 function lpPlacement(s){
- const cards=[],seen=new Set([...Object.keys(s.cards),...tdEvents().items.map(e=>e.puzzle)])
+ const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])
  for(const id of [1,2,3,4,5,6,7,8,9,12,16,20]){
   const i=LP_DECK[id].findIndex(x=>lpActive(id,x)&&!seen.has(x[0]))
   if(i<0)return null
@@ -319,40 +333,6 @@ function lpPlacement(s){
  }
  return {id:'lp',ic:'tac',action:'lp',cards,target:12,min:12,solved:0}
 }
-/* Regelwissen bleibt getrennt vom selbständigen Finden eines Zuges. */
-function lpRule(box){
- const s=lpLoad(),today=hjToday(),log=s.rules||{}
- const order=Array.from({length:22},(_,i)=>i).filter(i=>!log[i]||log[i].next<=today)
- order.sort((a,b)=>(log[a]?.next||'z').localeCompare(log[b]?.next||'z'))
- box.replaceChildren()
- const i=order[0]
- if(i==null){box.textContent=T('train.done');return}
- const q=document.createElement('p');q.textContent=T('lp.rule'+i)+' · '+T('lp.exception');box.append(q)
- const options=[i,(i+5)%22,(i+13)%22]
- for(let j=2;j>0;j--){
-  const k=Math.floor(Math.random()*(j+1))
-  ;[options[j],options[k]]=[options[k],options[j]]
- }
- for(const n of options){
-  const b=document.createElement('button')
-  b.type='button';b.className='btn sm';b.textContent=T('lp.limit'+n)
-  b.onclick=()=>{
-   const state=lpLoad(),rules=state.rules||={}
-   rules[i]=lpSchedule(rules[i],i===n?3:1,today)
-   lpStore(state)
-   q.textContent=(i===n?'✓ ':'✗ ')+T('lp.rule'+i)+' · '+T('lp.limit'+i)
-   box.replaceChildren(q)
-   const next=document.createElement('button')
-   next.type='button';next.className='btn sm';next.textContent=T('train.next');next.onclick=()=>lpRule(box)
-   const play=document.createElement('button')
-   play.type='button';play.className='btn sm';play.textContent=T('audit.practice')
-   play.onclick=()=>lpExample(i)
-   box.append(play,next);play.focus()
-  }
-  const p=document.createElement('p');p.append(b);box.append(p)
- }
-}
-
 // Unbewertete Brettbeispiele. Eröffnungszüge sind Aufträge mit Zielfeld,
 // keine Behauptung, dass es nur einen guten Entwicklungszug gibt.
 function lpExample(i,pace=false){

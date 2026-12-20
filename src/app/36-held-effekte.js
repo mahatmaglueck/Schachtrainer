@@ -98,7 +98,7 @@ function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min
 .hjsparkw{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;align-self:center}.hjsparkw small{font-size:var(--fs-xs);color:var(--mute)}`;document.head.appendChild(st)}
 
 /* Taktik-Aufgabe teilen: Ausgangsstellung + komplette Lösung aus der Aufgabe */
-function soShareTac(){const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
+function soShareTac(){if(TC.p?.lp?.privateCard)return;const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
  mv.forEach((u,i)=>{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(i>0&&m)sans.push(typeof de2s=='function'?de2s(m.san):m.san)});
  const w=hjModal('sow',icon('puzzle')+' '+(de?'Aufgabe als Rätsel schicken':'Send puzzle'),'');soShareDlg(w,TC.p.fen,mv,TC.state==='try'?null:sans)}
 function de2s(s){try{return de(s)}catch(x){return s}}
