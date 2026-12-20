@@ -732,3 +732,19 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #trainingFree [data-lppace] .lpTimes{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:599px){.lpChoice .btn{width:100%}}
 #trainingFree #lpProbe{margin-bottom:var(--sp-2);max-width:100%}
+
+/* Unterricht: alle drei Wege bleiben ohne weitere Auswahl erreichbar. */
+#today #classWeek{width:100%;font:inherit;color:var(--ink);cursor:pointer;align-items:center}
+#classWeek .trWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+#classWeek .trWeek span{display:grid;gap:var(--sp-1)}
+#classYear .hjmod{width:min(96vw,65rem)}
+#classYear .trainingYear{display:block;min-width:0}
+.classBox,.classLinks,.classSide{grid-column:1/-1;min-width:0}
+.classForms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.classLinks{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-block:var(--sp-3);align-items:center}
+.classLinks .vgbox{width:100%}
+.classForms .btn,.classLinks :is(.btn,.pvlink){min-width:0;max-width:100%;white-space:normal;height:auto;min-height:var(--tap);overflow-wrap:anywhere;padding:var(--sp-2)}
+.classForms .btn{min-height:4rem;font-weight:var(--fw-b)}
+#classNote textarea{width:100%;color:var(--ink);background:var(--card);font:inherit}
+#tacHeading #otitle{white-space:normal;overflow-wrap:anywhere;height:auto}
+@media(max-width:359px){.classForms{grid-template-columns:1fr}}

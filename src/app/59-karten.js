@@ -151,14 +151,14 @@ function lpLaunch(t){
  soPlay({id,fen,moves,rating,lp:{...c,directed,kind,answers,scaffold,cause,number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
 }
 function lpRecord(p,grade,outcome){
- if(p.lp.rule!=null)return outcome
+ if(p.lp.travel||p.lp.capture||p.lp.rule!=null||p.lp.privateCard)return outcome
  // Eine Vorführung beendet keinen Planpunkt. Eine spätere eigene Lösung bleibt unterstützt.
  const s=lpLoad(),id=p.lp.id,day=hjToday(),time=Date.now(),old=s.cards[p.id]
  if(p.lp.free&&old&&old.id!==id)return outcome
  const elapsed=(time-TC.t0)/1000
  if(!p.lp.free&&!p.lp.probe&&elapsed>=3&&elapsed<=300)s.seconds=.8*(s.seconds||60)+.2*Math.min(180,Math.max(20,elapsed))
  const rec=s.skills[id]||={attempts:[]}
- const shown=outcome==='shown',replay=old?.shown===day
+ const shown=outcome==='shown',replay=old?.shown===day||!!s.familiar?.[p.id]
  if(p.lp.directed||replay){grade=1;if(!shown)outcome='help'}
  if(!p.lp.probe&&old?.day!==day){
   rec.recent=[...(rec.recent||[]),grade===3].slice(-5)
@@ -253,32 +253,20 @@ function lpOptions(){
  const active=probe?.active
  const status=probe&&!probe.finished?' · '+probe.solved+'/'+probe.cards.length:''
  const title=probe&&!probe.finished?T('lp.resume'):T('prof.begin')
- const label=active?T('lp.probe')+status:s.minutes?s.minutes+' min':trRaw('Aus')
- const pick=Object.keys(s.skills).find(k=>lpRefresh(s.skills[k]))||Object.keys(LP_DECK).find(k=>lpAvailable(s,+k)&&!lpReady(s.skills[k])&&!s.skills[k]?.placed)||1
- const choices=LP_SKILLS.map((x,i)=>'<option value="'+(i+1)+'"'+(+pick===i+1?' selected':'')+'>'+esc(T(x.label))+'</option>').join('')
  const recap=s.summary?.day===hjToday()?T('lp.round',{a:s.summary.ok,b:s.summary.n,c:s.summary.n-s.summary.ok}):''
- return '<section class="lpHome" aria-labelledby="lpTitle"><h4 id="lpTitle">'+esc(T('lp.deck'))+'</h4>'+
- (lpPause(s)>=14?'<p>'+esc(T('lp.return'))+'</p>':'')+
- (recap?'<p role="status">'+esc(recap)+'</p>':'')+
- '<div class="lpChoice"><select id="lpTopic" aria-label="'+esc(T('lp.pick'))+'">'+choices+'</select><button class="btn" type="button" id="lpStart">'+esc(T('lp.start'))+'</button></div>'+
- '<p class="hint" id="lpIntro" aria-live="polite">'+esc(lpIntroduction(+pick))+'</p>'+
- (probe&&!probe.finished||lpPlacement(s)?'<button type="button" class="btn" id="lpProbe" data-lpmin="12">'+esc(title+status+(status?'':' · 12'))+'</button>':'')+
- '<details class="openingMore lpBudget"><summary>'+esc(T('lp.time')+' · '+label)+'</summary><div class="lpTimes">'+[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')+'</div>'+
-
-  '<p class="hint">'+esc(T('lp.info'))+'</p></details>'+
-  '<details data-lprules><summary>'+esc(T('lp.rules'))+'</summary><div aria-live="polite"></div></details>'+
-  '<details data-lppace><summary>'+esc(T('lp.rush'))+'</summary><div class="lpTimes">'+[9,21,13,20].map(id=>'<button type="button" class="btn" data-speed="'+id+'">'+esc(T(LP_SKILLS[id-1].label))+' · '+(id===9?10:30)+' s</button>').join('')+'</div></details></section>'
+ return `<div class="classBox">
+ <div class="classForms">${[['lpStart','class.cards'],['classRule','class.rule'],['free-study','learn.title']].map(([key,k])=>`<button type="button" class="btn" id="${key}">${esc(T(k))}</button>`).join('')}</div>
+ ${lpPause(s)>=14?'<p>'+esc(T('lp.return'))+'</p>':''}
+ ${recap?'<p role="status">'+esc(recap)+'</p>':''}
+ <div class="classLinks"><button type="button" class="pvlink" id="classTrip">${esc(T('journey.side'))} · ${esc(T('learn.unrated'))}</button>
+ ${probe&&!probe.finished||lpPlacement(s)?'<button type="button" class="btn" id="lpProbe" data-lpmin="12">'+esc(title+status+(status?'':' · 12'))+'</button>':''}</div>
+ <div class="lpBudget"><p>${esc(T('lp.time'))}</p><div class="lpTimes">${[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')}</div></div></div>`
 }
 function lpOptionsBind(el){
- const start=el.querySelector('#lpStart')
- if(start){
-  const topic=el.querySelector('#lpTopic')
-  topic.onchange=()=>{el.querySelector('#lpIntro').textContent=lpIntroduction(+topic.value)}
-  start.onclick=()=>lpFree(+topic.value)
- }
- el.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>lpExample(11,Number(b.dataset.speed)))
- const rules=el.querySelector('[data-lprules]')
- if(rules)rules.ontoggle=()=>{if(rules.open)lpRule(rules.querySelector('div'))}
+ $('lpStart').onclick=()=>lessonCards()
+ $('classRule').onclick=()=>lpExample(lessonRule())
+ $('free-study').onclick=()=>lessonCapture()
+ $('classTrip').onclick=()=>{HJ.open=null;goTab('held');$('nbHead')?.focus()}
  el.querySelectorAll('[data-lpmin]').forEach(b=>b.onclick=()=>{
   const {P}=tdPlan(),s=lpLoad(),n=Number(b.dataset.lpmin)
   const prev=P.tasks.find(t=>t.action==='lp')
@@ -315,7 +303,7 @@ function lpOptionsBind(el){
    $('trainingStart')?.focus()
    return
   }
-  if(box){box.open=true;(box.querySelector('[data-lpmin="'+n+'"]')||box.querySelector('summary')).focus({preventScroll:true})}
+  box?.querySelector('[data-lpmin="'+n+'"]')?.focus({preventScroll:true})
  })
 }
 function lpPlacement(s){

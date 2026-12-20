@@ -74,12 +74,12 @@ async function capture(browser,width,height,theme){
    else if(tab==='fehlerfolge')await page.evaluate(()=>{studyStart('intro');STUDY.i=1;studyLoad();tap('a1');tap('a6');document.querySelector('#otext .studyFollow').click()})
    else if(tab==='pruefungshilfe')await page.evaluate(()=>{HJ.s.exVar={};studyStart('irina');studyTip()})
    else if(tab==='vergleich')await page.evaluate(()=>{ls.set('ot-hjlock','1');HSTEPS.forEach(s=>HJ.s.done[s.k]=1);HJ.s.exam={__init:1,ann:{erna:1,theo:1,fridolin:1,irina:1}};HJ.s.exVar={};document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove());studyStart('irina');tap('g7');tap('g6');studyNext()})
-   else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();studyA();studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
+   else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();tap('a1');tap('a3');studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
    else if(tab==='training')await page.locator('#tdPreview').click()
    else if(tab==='taktikplan')await page.evaluate(require('./tactic-fixture.cjs'))
    else if(tab==='partieplan')await page.evaluate(require('./game-plan-fixture.cjs'))
    else if(tab==='denkanstoss'){
-    await page.locator('#free-taktik').click()
+    await page.evaluate(()=>tvGo('tac'))
     await page.waitForFunction(()=>TC.state==='try')
     await page.evaluate(()=>{
      CO.on=true
@@ -504,34 +504,44 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
    // 1.64.0: Sprunglink ohne Scrollen, Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
-   if(tab==='training'){const r=await page.evaluate(()=>{scrollTo(0,0);const j=$('trJumpFree');if(!j)return'Sprunglink fehlt';const b=j.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(b.bottom>lim||b.top<0)return'Sprunglink nicht ohne Scrollen sichtbar';if(document.querySelectorAll('#trainingFree .trGroup').length!==3)return'Gruppen fehlen';return''});if(r)issues.push(r)
-    if(width<600){
-     for(const w of [320,390,430]){
-      await page.setViewportSize({width:w,height})
-      const bad=await page.evaluate(()=>{
-       const tiles=[...document.querySelectorAll('#trainingFree .trTile')].filter(e=>e.getClientRects().length)
-       return tiles.length!==8||new Set(tiles.map(e=>e.getBoundingClientRect().left)).size!==2||
-        tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44||e.offsetHeight>96)||document.documentElement.scrollWidth>innerWidth+1||
-        document.querySelector('#today .trainingYear').offsetHeight||document.querySelectorAll('.trWeek>span').length!==7
-      })
-      if(bad)issues.push('Mobiles Trainingsraster '+w)
-     }
-     await page.setViewportSize({width,height})
-     const explain=page.locator('#trExplain')
-     await explain.click()
-     if(await page.locator('.trTile small:visible').count()<8||await page.evaluate(()=>[...document.querySelectorAll('.trTile small')].some(e=>e.scrollWidth>e.clientWidth+1)))issues.push('Beschreibung unvollständig')
-     await explain.click()
-     if(await page.locator('.trTile small:visible').count())issues.push('Beschreibung bleibt offen')
-     const plan=page.locator('#trPlanList')
-     if(await plan.isVisible())issues.push('Plan startet aufgeklappt')
-     await page.locator('#trPlanToggle').click()
-     if(!await plan.isVisible()||!await page.locator('#trCue').isVisible())issues.push('Plan bleibt verborgen')
-     await page.locator('#trPlanToggle').click()
+   if(tab==='training'){
+    for(const w of width<600?[320,390,430]:[width]){
+     await page.setViewportSize({width:w,height})
+     const bad=await page.evaluate(()=>{
+      const tiles=[...document.querySelectorAll('#trainingFree .classForms button')]
+      return tiles.length!==3||tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)||document.documentElement.scrollWidth>innerWidth+1||
+       !!document.querySelector('#trainingFree :is(details,select,[role=menu])')||document.querySelectorAll('#classWeek .trWeek>span').length!==7
+     })
+     if(bad)issues.push('Unterricht '+w)
     }
+    await page.setViewportSize({width,height})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
-     if(STUDY.id==='take'&&!STUDY.done&&$('prepb').textContent!==T('skill.knight'))return'Springer fehlt'
+     if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
      if(two!==!!vis(co))return'Mentorzeile '+(two?'fehlt':'überflüssig');if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
      if(two){const bd=$('board').getBoundingClientRect(),c=co.getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
    if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
@@ -684,8 +694,8 @@ async function capture(browser,width,height,theme){
    goTab('train')
   })
   const box=page.locator('#trainingFree [data-group=apply] .vgbox')
-  if(await box.count()!==1||await box.evaluate(el=>el.open))throw Error('Trainingsgruppe fehlt oder offen')
-  await box.locator('summary').click()
+  if(await box.count()!==1||await box.evaluate(el=>!!el.closest('details')))throw Error('Trainingsgruppe fehlt oder versteckt')
+
   if(await box.locator('[data-vg]:visible').count()!==4||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Stufen unvollständig oder zu breit')
   await box.locator('[data-vg=n]').click()
   await page.locator('#ngno').click()
@@ -784,7 +794,7 @@ async function breiten(browser){
  await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdPreview').click()
-  await page.locator('#free-taktik').click();await page.waitForFunction(()=>TC.state==='try')
+  await page.evaluate(()=>tvGo('tac'));await page.waitForFunction(()=>TC.state==='try')
   const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
   await page.locator('#prepa').focus()
   const s0=await st()

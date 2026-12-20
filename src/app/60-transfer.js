@@ -44,7 +44,7 @@ function lpCompare(games,id,start){
  return {...result,before:rate(before),after:rate(after),low,high,transfer:success>=.8*result.chances&&high<0}
 }
 // Nur Motive mit einem Ereignis in lpMotif auswerten.
-function lpMeasurable(id){return [8,9,12,16,17,18,19,20,26,27,29,38].includes(id)}
+function lpMeasurable(id){return [8,9,10,11,12,16,17,18,19,20,26,27,29,38].includes(id)}
 function lpGains(){
  const s=lpLoad(),games=lpGames()
  return Object.entries(s.skills).filter(([id,x])=>LP_SKILLS[id-1]&&(x.start||x.placed)).map(([id,x])=>{

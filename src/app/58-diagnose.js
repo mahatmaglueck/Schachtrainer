@@ -26,6 +26,8 @@ function lpMotif(fen,a){
  const squares=g.SQUARES,king=squares.find(t=>g.get(t)?.type==='k'&&g.get(t).color===g.turn())
  if(!king)return 0
  if(g.in_checkmate())return 'rq'.includes(m.piece)&&king[1]===m.to[1]&&king[1]===(g.turn()==='w'?'1':'8')?19:9
+ if(m.flags.includes('k')||m.flags.includes('q'))return 10
+ if(m.flags.includes('e'))return 11
  if(m.promotion)return 12
  if(Math.abs(a.mate)===2&&a.pv.length>=3){
   const copy=new Chess(g.fen())

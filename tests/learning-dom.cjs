@@ -77,13 +77,13 @@ function checkHome(w,lang){
  assert.equal(w.eval('view'),'training')
  assert.ok(q('#sw [data-v="train"].on'))
  assert.equal(q('.tdhero'),null)
- assert.ok(q('.trainingTasks')&&q('#trainingFree').compareDocumentPosition(q('.trainingHero'))&4,'Kalender hinter dem freien Training')
+ assert.ok(q('.trainingTasks')&&q('#classWeek').compareDocumentPosition(q('#trainingFree'))&4)
  assert.ok(portrait)
  assert.equal(q('.trPortrait').style.getPropertyValue('--ui-background-image'),portrait)
  assert.equal(w.document.activeElement.id,'trainingStart')
  assert.equal(q('#trainingNext').closest('button'),null)
  assert.equal(q('#trainingFirst #trainingNext'),q('#trainingNext'))
- assert.equal(w.document.querySelectorAll('.trPlan button.tdrow').length,w.eval('tdPlan().tasks.length-1'))
+ assert.equal(w.document.querySelectorAll('.trPlan button.tdrow').length,0)
  assert.equal(q('#trainingStart').getAttribute('aria-describedby'),'trainingNext')
  assert.equal(q('#trainingNext b').textContent,w.eval('tdPlan().tasks.find(t=>!t.done).t'))
  assert.equal(w.document.querySelectorAll('.tdrow[aria-current=step]').length,1)
@@ -91,10 +91,13 @@ function checkHome(w,lang){
  assert.equal(q('.trAim').textContent,w.eval("tdGoal(tdPlan().tasks.find(t=>!t.done))"),lang)
  assert.equal(q('.trMentor p').textContent,w.eval("tdCue(tdMentor().id,tdPlan().tasks.find(t=>!t.done))"))
  assert.equal(!!q('.trArrival'),w.eval("fxLevel()==='voll'"))
- assert.ok(q('#trainingStart + .trJump + .tdlist')||q('.trDone + .trJump + .tdlist'))
- assert.equal(w.document.querySelectorAll('.trTile').length,8)
- assert.ok(w.document.getElementById('free-study'))
- assert.equal(q('#free-endspiel').dataset.stg,'4')
+ assert.ok(q('#trainingStart + .trJump'))
+ assert.equal(w.document.querySelectorAll('.classForms button').length,3)
+ assert.ok(q('#free-study'));assert.equal(q('#trainingFree select'),null)
+ q('#classWeek').click()
+
+
+
  assert.ok(q('#grid.hide'))
  q('.trainingScroll [aria-current]').click()
  assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
@@ -103,10 +106,10 @@ function checkHome(w,lang){
  assert.ok(q('#trainingDetail [data-x]'))
  q('#trainingDetail [data-x]').click()
  assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
- assert.ok(q('#today .trainingTasks .tdplan .tdrow'))
+ q('#classYear [data-x]').click();assert.ok(q('#today .trainingTasks .tdplan .tdrow'))
  const plan=w.eval('tdPlan()')
  assert.ok(plan.tasks.length<=3 && !plan.extras)
- assert.equal(w.document.querySelectorAll('.trainingTasks .tdplan:not(.tdextras) .tdrow').length,plan.tasks.length)
+ assert.equal(w.document.querySelectorAll('.trainingTasks .tdplan:not(.tdextras) .tdrow').length,1)
  assert.equal(q('#today .tdextras:not(.trRepeat),#today [data-special]'),null)
  assert.ok(!q('#today').textContent.includes(w.eval("T('train.challenges')")))
  assert.equal(q('.tdextras .tdmin'),null)
@@ -442,16 +445,18 @@ async function checkOrientC(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),lm:run("ls.get('ot-lm','{}')"),endg:run("ls.get('ot-endg','{}')"),sp:run("ls.get('ot-spsave','')")}
  // 10 · Wiederholen, freies Training in drei Gruppen, Kalender dahinter, Sprunglink bei der Planaktion
  run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
- assert.deepEqual(qa('#trainingFree .trGroup h4').map(h=>h.textContent),[run("T('train.g.basics')"),run("T('train.g.apply')"),run("T('train.g.prep')")])
- assert.deepEqual(qa('#trainingFree .trGroup').map(g=>[...g.querySelectorAll('.trTile')].map(b=>b.id.slice(5)).join()),['study,taktik,endspiel','own,game,open','auto,gegner'])
- assert.equal(qa('#lpTopic option').length,48)
- for(const id of ['lpStart','lpTopic','lpProbe']){
+ assert.deepEqual(qa('.classForms button').map(b=>b.id),['lpStart','classRule','free-study'])
+ assert.equal(q('#trainingFree :is(details,select,[role=menu])'),null)
+ for(const id of ['lpStart','classRule','free-study','lpProbe']){
+
+
+
   assert(q('#'+id)&&!q('#'+id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  }
- assert.equal(qa('.trTile').length,8,'sieben bisherige Angebote und gemischte Aufgaben')
- assert.notEqual(q('#free-study svg').innerHTML,q('#free-own svg').innerHTML,'Lernprobe und eigene Fehler mit verschiedenen Icons')
+ assert.ok(q('#classTrip'))
+
  assert.ok(q('.trRepeat .tdrow'));assert.ok(q('.trRepeat').compareDocumentPosition(q('#trainingFree'))&4,'Wiederholen vor dem freien Training')
- assert.ok(q('.trainingHero'));assert.ok(q('#trainingFree').compareDocumentPosition(q('.trainingHero'))&4)
+ assert.ok(q('#classWeek').compareDocumentPosition(q('#trainingFree'))&4)
  assert.ok(q('.trSteps #trJumpFree'),'Sprunglink bei der Planaktion');q('#trJumpFree').click();assert.equal(w.document.activeElement.id,'trainingFreeH')
  q('.trRepeat .tdrow').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
  run("delete HJ.s.study.retry;goTab('heute')")
@@ -1227,7 +1232,7 @@ function checkTodayTrain170(w){
   assert.equal(h.dur,want);assert.ok(t.total.endsWith(want),'gleiche Gesamtrestzeit: '+t.total)
   assert.equal(t.dur,run('tdTaskMin(tdPlan().tasks.find(x=>!x.done))'));assert.equal(t.dur,t.row,'erste Aktion = Aufgabenzeile');assert.notEqual(t.dur,want)
   assert.equal(h.greet,true);assert.equal(t.greet,false,'keine zweite Begrüßung');assert.equal(t.scene,false,'keine zweite Bildfläche')
-  assert.equal(t.goal,run("T('train.goal')"))
+  assert.ok(t.goal.endsWith(run("T('train.goal')")))
   assert.ok(q('#trJumpFree'),'Sprunglink bleibt');assert.ok(q('#trainingStart'))
  }
  for(const stage of ['see','guide','recall'])assert.equal(run("tdGoal({action:'opening',lesson:{stage:'"+stage+"'}})"),run("T('aim."+stage+"')"))
@@ -1351,7 +1356,7 @@ async function checkRepeat168(w){
  assert.ok(run("Object.values(STUDY_TIERS).every(t=>t[0].every(id=>!STUDY_META[id]))"),'alte IDs unverändert')
  // Günstiger Tausch trotz Deckung wird akzeptiert
  run("HJ.s.study={intro:'2026-01-01'};HJ.s.guidance={};studyStart('review',null,'tradeW')")
- assert.equal(label(),run("T('learn.ask.trade')"));assert.equal(txt('#prepb'),run("T('skill.queen')"))
+ assert.equal(label(),run("T('learn.ask.trade')"));assert.equal(txt('#prepb'),run("T('learn.showsol')"))
  A();assert.equal(txt('#otext').split(/[.?]/)[0]+'?',run("T('why.count')"))
  A();assert.ok(txt('#otext').startsWith(run("T('why.trade',{d:'b7'})")))
  q('#otext .studyFollow').click();assert.equal(run("STUDY.g.get('a6').color"),'b');B()
@@ -1359,7 +1364,7 @@ async function checkRepeat168(w){
  B();assert.equal(label(),HELP);assert.ok(txt('#otext').includes(run("T('learn.trade')")))
  run("studyStart('review',null,'tradeB')");B();assert.equal(label(),CLEAN)
  // Scheinbar freie Figur, aber Matt nach dem Schlag
- run("studyStart('review',null,'tabooW')");assert.equal(txt('#prepb'),run("T('skill.knight')"))
+ run("studyStart('review',null,'tabooW')");assert.equal(txt('#prepb'),run("T('learn.showsol')"))
  B();assert.equal(txt('#otext').split('\n')[0].replace(run("T('err.follow')"),''),run("T('think.q5')"))
  B();assert.ok(txt('#otext').startsWith(run("T('why.mate',{m:'d8 → d1'})")),txt('#otext'))
  q('#otext .studyFollow').click();assert.ok(run('STUDY.g.in_checkmate()'),'Folge legal bis zum Matt');B()
@@ -2083,15 +2088,17 @@ function checkTiles176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run('view');run("setView('training')")
  try{
- const ids=[...w.document.querySelectorAll('.trTile')].map(b=>b.id)
- assert.deepEqual(ids,['free-study','free-taktik','free-endspiel','free-own','free-game','free-open','free-auto','free-gegner'],'Reihenfolge bleibt')
- const goal=id=>q('#'+id+' .tdtx small').textContent
- const want={'free-study':'tile.goal.study','free-taktik':'tile.goal.tactics','free-own':'tile.goal.own','free-open':'tile.goal.open','free-game':'tile.goal.game'}
- for(const [id,k] of Object.entries(want))assert.equal(goal(id),run(`T('${k}')`),id)
- assert.equal(new Set(Object.keys(want).map(goal)).size,5,'fünf unterscheidbare Ziele')
- // Zusatzangaben bleiben zugänglich (Teil des Schaltflächentexts)
- assert.ok(q('#free-study').textContent.includes(run('studySummary()')))
- assert.ok(q('#free-open').textContent.includes(run("T('open.sub')")))
+ assert.deepEqual([...w.document.querySelectorAll('#trainingFree .classLinks [id^=free-]')].map(b=>b.id),['free-own','free-game','free-auto','free-gegner'])
+ for(const id of ['free-own','free-game','free-auto','free-gegner'])assert.ok(q('#'+id).title)
+ assert.equal(q('#free-taktik,#free-endspiel,#free-open'),null)
+
+
+
+
+
+
+
+
  // Ziele der Aktionen bleiben
  assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'study:basics,taktik:basics,endspiel:basics,own:apply,game:apply,open:apply,auto:prep,gegner:prep')
  }finally{run(`setView(${JSON.stringify(keep)})`)}
@@ -3281,7 +3288,7 @@ function checkAtlas(w,lang){
  w.localStorage.setItem('ot-fx','aus')
  checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelector('#today .tdrow'),null);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
- assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));click('#trainingBack');await wait(()=>w.document.querySelector('.tdrow.done'));assert.match(w.document.querySelector('.tdrow.done').textContent,/Kennenlernen/);
+ assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));click('#trainingBack');await wait(()=>w.document.querySelector('#trainingNext'));assert.ok(ev('tdPlan().tasks[0].done'));
  assert.equal(w.document.querySelector('.tdrow.done[aria-current=step]'),null)
  assert.equal(w.document.querySelector('#trainingNext b')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
@@ -3398,16 +3405,16 @@ function checkAtlas(w,lang){
  checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);await checkNotes178(w);await checkAlerts179(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)
-   probe("setView('training');$('free-study').click()")
+   probe("setView('training');studyStart('intro')")
    assert.equal(probe('mode'),'study')
    assert.equal(probe("STUDY.g.get('a6').type"),'n')
-   probe("tap('a1');tap('a6');$('prepb').click();$('prepb').click()")
+   probe("tap('a1');tap('a6');studyNext();tap('a1');tap('a6')")
    assert.ok(probe("STUDY.help&&!STUDY.done&&!$('otext').textContent.includes('b7')&&$('otext').textContent.includes('a6')"))
-   probe("$('prepb').click()")
+   probe("tap('a1');tap('a6')")
    assert.ok(probe("$('otext').textContent.startsWith(T('why.pawn',{t:'a6'}))"))
-   probe("$('prepb').click()")
+   probe("tap('a1');tap('a6')")
    assert.ok(probe("STUDY.help&&!STUDY.done&&$('otext').textContent.includes('b7')"))
-   probe("$('prepa').click();$('prepb').click();tap('g6');tap('g7')")
+   probe("tap('a1');tap('a3');studyNext();tap('g6');tap('g7')")
    assert.ok(probe("STUDY.g.in_checkmate()&&!HJ.s.study.clean.hold"))
    probe("studyNext();studyAnswer('pass')")
    assert.ok(probe("HJ.s.study.intro&&!HJ.s.study.repeated"))
@@ -3460,7 +3467,7 @@ function checkAtlas(w,lang){
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
   const planRows=[...lw.document.querySelectorAll('.trainingTasks .tdrow')]
   const expected=lw.eval('tdPlan().tasks')
-  assert.deepEqual(planRows.map(b=>Number(b.dataset.i)).sort(),Array.from(expected,(_,i)=>i))
+  assert.deepEqual(planRows.map(b=>Number(b.dataset.i)),[expected.findIndex(t=>!t.done)])
   assert.equal(planRows[0].querySelector('b').textContent,expected.find(t=>!t.done).t)
   const opening=lw.document.querySelector('.trainingTasks .tdrow[data-i="0"]')
   assert.equal(expected[0].action,'opening')

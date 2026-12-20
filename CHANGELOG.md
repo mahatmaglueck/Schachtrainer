@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.86.0 – 2026-12-20
+- Unterricht mit drei direkten Brettaufgaben, Wochenleiste und Kalenderdialog.
+- Persönliche Notizen, Schlagentscheidungen am Brett und freie Übungen auf der Reise.
+- Rochade und en passant als zusätzliche Motive in neuen Analysen.
+
 ## 1.85.0 – 2026-12-20
 - Bedenkzeit, Fehler und sichtbare Überlegungen der Bots orientieren sich an der Uhr und Spielstärke.
 - Trainerhinweise, Unterverwandlung und getrennte Ergebnisse für Erstversuch, Selbstkorrektur, Hilfe und Vorführung.

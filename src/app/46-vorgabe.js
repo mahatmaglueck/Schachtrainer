@@ -18,9 +18,9 @@ function vgTraining(el){
  if(!el||!oddsShow(c))return
  const done=oddsDone(c.id)
  const chip=(k,t,i)=>`<button type="button" class="chip${i<done?' done':''}" data-vg="${k}">${i<done?icon('check')+' ':''}${esc(t)}</button>`;
- const h=`<details class="vgbox openingMore"><summary>${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</summary>
+ const h=`<section class="vgbox"><h4>${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</h4>
   <p class="hint">${esc(stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n))}</p>
-  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></details>`;
+  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></section>`;
  el.insertAdjacentHTML('beforeend',h);
  el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{
   const valid=()=>view==='training'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
