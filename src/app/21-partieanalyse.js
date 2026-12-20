@@ -67,6 +67,16 @@ function reviewLine(fen,e,limit=4){
  }
  return{g,m:moves[0],san:sanNum(fen,moves.map(m=>m.san))}
 }
+// Angriffe beschreiben, ohne aus einer Gabel einen Materialgewinn abzuleiten.
+function reviewIdea(g,m,before){
+ const targets=studyFind(g,(p,s)=>p.color!==m.color&&p.type!=='p'&&studyHits(g,m.to,s))
+ if(targets.length>=2)return T('why.forkFrom',{a:m.to,b:targets.join(', ')})
+ if(m.piece==='k'&&/[kq]/.test(m.flags))return T('open.good.castle',{m:de(m.san)})
+ if('nb'.includes(m.piece)&&m.from[1]===(m.color==='w'?'1':'8')&&m.to[1]!==m.from[1])
+  return T('open.good.develop',{m:de(m.san)})
+ const sq=['e4','d4','e5','d5'].find(s=>studyHits(g,m.to,s)&&!studyHits(before,m.from,s))
+ return sq?T('own.controls',{a:m.to,b:sq}):''
+}
 function reviewLesson(k){
  const fen=GV.fens[k],played=sanNum(fen,[GV.san[k]])
  const best=reviewLine(fen,GV.an[k]),after=reviewLine(GV.fens[k+1],GV.an[k+1],1)
@@ -75,7 +85,8 @@ function reviewLesson(k){
  const mate=kind(k)==='mmate'
  const c={kurz:T(mate?'audit.missed':'audit.played',{move:played}),besser:best.san,warum:T('audit.compare')}
  if(mate){
-  c.warum=(best.g.in_checkmate()?pMateLesson(best.g.fen()):'')||T('audit.checks')
+  const finish=reviewLine(fen,GV.an[k],32)
+  c.warum=mateExplanation(finish.g.fen())||T('audit.checks')
   return c
  }
  const m=after.m
@@ -88,9 +99,10 @@ function reviewLesson(k){
  // Einen legalen Rückschlag konkret zeigen, ohne damit den Tausch zu bewerten.
  const back=m.captured&&after.g.moves({verbose:true}).find(x=>x.captured&&x.to===m.to)
  const alternative=reviewLine(fen,GV.an[k],1).g
+ const idea=reviewIdea(alternative,best.m,before)
  const prevented=!mvUci(alternative,GV.an[k+1].best)
  c.warum=[lost?T('audit.lost',{from,sq:m.to}):'',T('audit.'+key,{move:after.san,sq:m.to}),
-  back?T('audit.back',{m:de(back.san)}):'',prevented?T('audit.prevent'):'',T(m.captured?'audit.guard':'audit.compare')].filter(Boolean).join(' ')
+  back?T('audit.back',{m:de(back.san)}):'',prevented?T('audit.prevent'):'',idea||T(m.captured?'audit.guard':'audit.compare')].filter(Boolean).join(' ')
  if(key!=='reply')c.marks={[m.from]:'hint',[m.to]:'hint'}
  return c
 }
@@ -149,7 +161,9 @@ function zSetMode(m){
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;
- const keys=keyMoves();if(passive||!keys.length){Z.open=true;goPos(0);Z.open=view=='game';return}goMove(keys[0]);
+ const keys=keyMoves(),target=zReviewTarget()
+ if(passive||!keys.length){Z.open=true;goPos(target??0,true);Z.open=view=='game';return}
+ goMove(target??keys[0]);
  log('Fokus','Fehleranalyse geöffnet');
 }
 function closeZen(){
@@ -192,10 +206,12 @@ function zLast(){if(Z.st=='try')return null;if(Z.st=='show'||Z.st=='solved')retu
 function zOverview(){
  return Z.mode==='analysis'&&(Z.k===null||Z.summary)
 }
-function zReviewCard(keys){
- const list=puzzleList()
+function zReviewTarget(list=puzzleList()){
  loadPRes()
- const next=list.find(k=>P.res[k]!=='ok')??list[0]
+ return list.find(k=>P.res[k]!=='ok')??list[0]
+}
+function zReviewCard(keys){
+ const list=puzzleList(),next=zReviewTarget(list)
  const message=!list.length?'clear':isBook(next)?'book':kind(next)==='mmate'?'mate':'focus'
  $('zicon').innerHTML=icon('chart')
  $('zicon').style.background='transparent'
@@ -210,11 +226,11 @@ function zReviewCard(keys){
  $('zshow').disabled=!list.length
  $('zshow').textContent=T('audit.practice')
  $('zgo').classList.toggle('pri',!list.length)
- $('zgo').textContent=trRaw('Weiter')
+ $('zgo').textContent=list.length?T('review.explain'):trRaw('Weiter')
 }
 function zAdvance(){
  if(zOverview()){
-  const first=keyMoves()[0]
+  const first=zReviewTarget()??keyMoves()[0]
   if(first!==undefined)goMove(first)
   else goPos(1)
   return
@@ -243,7 +259,7 @@ function renderZen(){
  const sv=$('zov');
  sv.innerHTML=arrows.length?'<defs>'+['x','b'].map(k=>`<marker id="z${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${COL[k]}"/></marker>`).join('')+'</defs>'+arrows.map(([k,v])=>{const p=s=>{const f=s.charCodeAt(0)-97,r=+s[1]-1;return[(Z.flip?7-f:f)+.5,(Z.flip?r:7-r)+.5]};const[x1,y1]=p(v.slice(0,2)),[x2,y2]=p(v.slice(2,4)),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);return`<line x1="${x1}" y1="${y1}" x2="${x2-dx/L*.3}" y2="${y2-dy/L*.3}" stroke="${COL[k]}" stroke-width=".14" stroke-linecap="round" opacity=".85" marker-end="url(#z${k})"/>`}).join(''):'';
  // Bewertung (aus deiner Sicht)
- $('zeval').style.visibility=Z.st==='try'?'hidden':'visible'
+ $('zeval').style.visibility=Z.st==='try'||zOverview()&&Z.i===zReviewTarget()?'hidden':'visible'
  const e=Z.st=='try'?GV.an[Z.k]:GV.an[Z.i];
  if(e){const v=pov(e,GV.my);$('zevalfill').style.width=((v+1)/2*100)+'%';const mine={cp:e.cp===null||e.cp===undefined?null:(GV.my=='w'?e.cp:-e.cp),mate:e.mate===null||e.mate===undefined?null:(GV.my=='w'?e.mate:-e.mate)};$('zevaltx').textContent=fmtEval(mine)}
  // Karte

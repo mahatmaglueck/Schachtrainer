@@ -151,7 +151,7 @@ function renderPuzzle(){
    // Reaktion des Trainers im Ergebnisfeld neben „Gelöst!“ – nie über der Stellung.
    {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
    const c=isBook(P.k)?GV.cm[P.k]:null,cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
-   const lehr=pMateLesson(pEndFen())
+   const lehr=mateExplanation(pEndFen())
    renderCommentP(tx,{kurz:cc.kurz,lehr,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum===lehr?'':cc.warum});
    if(!isBook(P.k))mentorRecap(tx,fen0,P.pv[0])
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
@@ -174,6 +174,31 @@ function renderPuzzle(){
 function pMateLesson(fen){try{const g=new Chess(fen);if(!g.in_checkmate()||g.turn()!=='w')return'';const q=g.get('h4'),k=g.get('e1');
  if(!q||q.type!=='q'||q.color!=='b'||!k||k.type!=='k'||k.color!=='w'||g.get('g3')||g.get('f2'))return'';
  return stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','The queen gives check on h4. On the diagonal to the king, f2 is free.'])}catch(e){stErr(e);return''}}
+// Erst nach bestätigtem Matt. Beim Königszug wird das Ausgangsfeld frei.
+function mateExplanation(fen){
+ const g=new Chess()
+ if(!fen||!g.load(fen)||!g.in_checkmate())return ''
+ const side=g.turn(),king=studyFind(g,p=>p.color===side&&p.type==='k')[0]
+ if(!king)return ''
+ const attackers=studyFind(g,(p,s)=>p.color!==side&&studyHits(g,s,king))
+ if(!attackers.length)return ''
+ const paths=attackers.map(s=>[s,...studyBetween(s,king),king].join(' → ')).join(' · ')
+ const lines=[pMateLesson(fen)||T('why.matePath',{path:paths})]
+ for(const a of attackers){
+  if(!studyHits(g,king,a))continue
+  const defenders=studyFind(g,(p,s)=>p.color!==side&&studyHits(g,s,a,king))
+  if(defenders.length)lines.push(T('why.mateGuard',{a,b:defenders[0]}))
+ }
+ const blocked=[],covered=[]
+ for(const s of STUDY_SQ){
+  if(!studyHits(g,king,s))continue
+  if(g.get(s)?.color===side)blocked.push(s)
+  else if(studyFind(g,(p,t)=>p.color!==side&&studyHits(g,t,s,king)).length)covered.push(s)
+ }
+ if(blocked.length)lines.push(T('why.mateBlock',{s:blocked.join(', ')}))
+ if(covered.length)lines.push(T('why.mateCover',{s:covered.join(', ')}))
+ return lines.join(' ')
+}
 function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}
 function renderCommentP(el,c){
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);

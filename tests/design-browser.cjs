@@ -499,6 +499,7 @@ async function capture(browser,width,height,theme){
     await page.keyboard.press('Escape')
     if(!await b.evaluate(el=>document.activeElement===el))issues.push('Fokus nach Teilen')
    }
+   if(tab==='analyse'&&await page.evaluate(()=>zFen()!==GV.fens[3]||$('ztext').textContent.includes('h4')||$('zgo').textContent!==T('review.explain')))issues.push('Überblick passt nicht zum Fehler')
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')

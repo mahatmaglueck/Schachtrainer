@@ -411,3 +411,9 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 ### Persönlicher Unterricht in Taktik und Fehler-Puzzles
 - Die Rückfrage nach einem Versuch bezieht sich nur auf den versuchten Zug. Nach der Lösung führt eine aufklappbare Frage zum ersten eigenen Lösungszug. Erna prüft Schläge auf das Zielfeld, Gustav das frei gewordene Feld, Theo Schachgebote, Fridolin andere legale Züge derselben Figur und Irina die Zahl legaler Antworten. Legal bedeutet nicht gleich gut.
 - Ohne KI gibt es im Chat eine lokale Feldaufgabe zum sichtbaren Brett. Sie liest keine Lösungsvariante. Nur das bewusste Aufdecken in einer offenen Übung zählt als Hilfe. Bei Stellungswechsel oder neuem Versuch die Antwort verbergen. Kein Zugriff aus laufenden Fernpartien.
+
+### Rückmeldung am Brett und im Profil
+
+- Der Analyseüberblick zeigt die Stellung vor der Entscheidung. „Üben“ startet dort ohne Lösung oder Wertungsbalken. „Erklären“ zeigt den tatsächlich gespielten Zug und seine Folge. Bei Matt werden Angriffsweg und Fluchtfelder aus der Endstellung bestimmt.
+- Während des Taktikversuchs bleibt die Ergebnisbilanz verborgen. Thema und Schwierigkeit sind aufklappbar. Nach dem Versuch zählen Ersttreffer, Selbstkorrektur, Denkhinweis, gezeigte Figur und aufgedeckte Lösung getrennt. Bei älteren mehrdeutigen Ergebnissen bleibt die Zuordnung offen.
+- Ein erreichter Meilenstein behält sein Datum. Für die spätere Anwendung nur belegte Chancen aus den letzten fünf auswertbaren Partien innerhalb von 28 Tagen zeigen. Ohne spätere Gelegenheit keine Quote anzeigen.

@@ -101,6 +101,7 @@ function recordEncounter(c,won,draw){
  const o=((HJ.s.opp||={})[c.id]||={}),now=Date.now()
  const key=won?'w':draw?'d':'l'
  if(won&&!o.w)o.firstWin=now
+ if(draw&&!o.d&&!o.w&&o.l>=2)o.firstStand=now
  o[key]=(Number(o[key])||0)+1
  o.g=(o.g||0)+1;o.last=now
 }

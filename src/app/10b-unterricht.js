@@ -27,10 +27,12 @@ function mentorLook(fen,u,id){
   const paths=attackers.map(s=>[s,...studyBetween(s,king),king].join(' → '))
   return {question,answer:(id==='erna'?attackers:paths).join(' · ')}
  }
+ if(id==='fridolin'&&mate)return {question:T('look.finish',{m:de(m.san)}),answer:mateExplanation(g.fen())}
  let list
  if(id==='fridolin'||mate){
   list=new Chess(fen).moves({verbose:true}).filter(x=>x.san!==m.san&&(
    id==='fridolin'?x.from===m.from:id==='theo'?/[+#]/.test(x.san):x.san.endsWith('#')))
+  if(id==='fridolin'&&!list.length)return {question:T('scan.fridolin'),answer:mentorScan(fen,id).squares.join(' · ')}
  }else if(id==='irina')return {question,answer:String(moves.length)}
  else if(id==='theo')list=moves.filter(x=>/[+#]/.test(x.san))
  else if(id==='gustav')list=moves.filter(x=>x.to===m.from)
@@ -47,7 +49,7 @@ function mentorRetry(fen,u,id){
    const move=de(m.san)
    const prompt={erna:thinkQ(6,id),gustav:T('help.gustav',{m:move}),theo:T('lesson.theo'),
     fridolin:T('help.fridolin',{a:move}),irina:T('look.irina',{m:move})}
-   return T('audit.missed',{move})+' '+prompt[id]
+   return (id==='fridolin'?T('look.miss',{m:move}):T('audit.missed',{move}))+' '+prompt[id]
   }
  }
  if(id==='fridolin'){
@@ -55,10 +57,10 @@ function mentorRetry(fen,u,id){
   if(!move)return T('learn.wrong')
   const replies=pos.moves({verbose:true})
   const finish=replies.find(x=>x.san.endsWith('#'))
-  if(finish)return T('open.bad.mate',{m:de(finish.san)})
+  if(finish)return T('look.mated',{m:de(finish.san)})
   const danger=errExplain(new Chess(fen),u)
-  if(danger)return danger.text
-  return replies.some(x=>x.san.includes('+'))?T('look.theo',{m:de(move.san)}):T('lesson.fridolin')
+  if(danger)return T('look.take',{a:danger.line[1].slice(0,2),b:move.to})
+  return replies.some(x=>x.san.includes('+'))?thinkQ(5,id):T('lesson.fridolin')
  }
  const look=mentorLook(fen,u,id)
  return look?look.question:T('learn.wrong')

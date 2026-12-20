@@ -314,6 +314,20 @@ function chainHTML(){
 }
 
 function chainNumbers(e){return T('proof.total',{ok:e.ok,n:e.n,g:e.count})}
+// Der alte Meilenstein bleibt bestehen. Für die aktuelle Bilanz nur spätere
+// Partien aus derselben Stichprobe wie im Profil, ohne erneuten Import.
+function chainRecent(i,e,games=TV.data?.games,now=Date.now()){
+ if(!e.done||!games)return ''
+ const dates=new Set(),ids=new Set([i.game,...(i.apps||[]).filter(a=>a.at<=e.last.at).map(a=>a.game)])
+ let ok=0,n=0
+ for(const g of ST_LEARNING.gameSample(games,now,HJ.s.rst||0)){
+  const a=g.summary.occ?.[i.t]
+  if(g.played_at<=e.last.at||dates.has(g.played_at)||ids.has(g.id)||!Array.isArray(a)||a.length!==2||
+    !a.every(Number.isSafeInteger)||a[0]<1||a[1]<0||a[1]>a[0])continue
+  dates.add(g.played_at);ids.add(g.id);n+=a[0];ok+=a[1]
+ }
+ return n?T('proof.recent',{ok,n,g:dates.size}):''
+}
 function chainHistory(){
  const log=HJ.s.chain
  if(!log)return ''
@@ -325,5 +339,8 @@ function chainHistory(){
  }).join('')
  return pending+Object.values(log.items||{}).filter(i=>i.rep?.solo).map(i=>({i,e:chainEvidence(i)}))
   .filter(({i,e})=>e.last&&(e.done||i===chainCur())).sort((a,b)=>b.e.last.at-a.e.last.at).slice(0,3)
-  .map(({i,e})=>`<p class="tvPartNote"><b>${esc(chainTopic(i))}</b> · ${esc(chainDate(e.last.at))}<br>${esc(chainNumbers(e))} · ${esc(T(e.done?'proof.earned':chainNext(i)==='again'?'proof.review':'chain.app.wait'))}</p>`).join('')
+  .map(({i,e})=>{
+   const recent=chainRecent(i,e)
+   return `<p class="tvPartNote"><b>${esc(chainTopic(i))}</b> · ${esc(chainDate(e.last.at))}<br>${esc(chainNumbers(e))} · ${esc(T(e.done?'proof.earned':chainNext(i)==='again'?'proof.review':'chain.app.wait'))}${recent?'<br>'+esc(recent):''}</p>`
+  }).join('')
 }

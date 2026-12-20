@@ -30,7 +30,7 @@ function spRec(c){
 function spInvitation(c){
  if(!c||c.bot||c.custom||!FX_ID.includes(c.id)||CUST[c.id]?.say?.start?.length)return ''
  const o=c.n&&HJ.s?.opp?.[c.id]
- const text=o?.firstWin?T('meet.win',{d:chainDate(o.firstWin/1000)}):o?.l>=2&&!o.w?T('meet.again'):T('invite.'+c.id)
+ const text=o?.firstWin?T('meet.win',{d:chainDate(o.firstWin/1000)}):o?.firstStand&&!o.w?T('meet.stand',{d:chainDate(o.firstStand/1000)}):o?.l>=2&&!o.w?T('meet.again'):T('invite.'+c.id)
  return '<p class="spInvitation"><q>'+esc(text)+'</q></p>'
 }
 // Nur in der freien Bot-Auswahl. Keine Hinweise während des Spiels.

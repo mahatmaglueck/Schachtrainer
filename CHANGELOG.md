@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.82.4 – 2026-12-20
+- Die Nachbesprechung erklärt Mattstellungen und zeigt Angriffswege. Der Überblick beginnt vor dem kritischen Zug. Erklären und Üben führen zur gleichen Entscheidung.
+- Neue Taktikergebnisse trennen Erstversuch, Selbstkorrektur, Denkhinweis, Figurenhinweis und gezeigte Lösung. Die Wertung bleibt unverändert. Thema und Schwierigkeit lassen sich aufklappen.
+- Im Profil bleiben erreichte Meilensteine neben späteren Chancen sichtbar. Nach mehreren Niederlagen erinnert sich das Gegenüber an das erste Remis. Fridolin berücksichtigt unmittelbare Mattdrohungen.
+
 ## 1.82.3 – 2026-12-20
 - Die Analyse zeigt Weiß und Schwarz sowie mögliche Rückschläge. In der Vorbereitung steht die Farbe beim Namen. Fridolin prüft gegnerische Antworten nach Fehlzügen.
 - Nach erneutem Üben mit Hilfe oder Selbstkorrektur folgt eine spätere Wiederholung. Trainer geben bei wiederholten Fehlern einen persönlichen Denkanstoß. Im Profil stehen die vier Schritte mobil in zwei Spalten. Das Tagebuch erinnert an die letzte in mehreren Partien bestätigte Anwendung.

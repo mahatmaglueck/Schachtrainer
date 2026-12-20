@@ -93,14 +93,16 @@ function tdTacticEvidence(t,events){
   if(e.kind==='tacShown'){shown.add(id);continue}
   if(e.kind!=='tac'||seen.has(id)||records.length>=t.target)continue
   seen.add(id)
-  records.push({id,result:shown.has(id)||e.result==='help'?'help':e.result==='clean'?'clean':'unknown'})
+  records.push({id,result:shown.has(id)?'help':['clean','retry','clue','piece','help'].includes(e.result)?e.result:'unknown'})
  }
  t.solved=Math.max(t.solved||0,records.length)
  t.done=t.solved>=t.target
 }
 function tdEvidenceText(t){
- const list=t.evidence||[],n=list.filter(x=>x.result==='clean').length,h=list.filter(x=>x.result==='help').length
- return n+h===t.solved&&t.solved?T('path.split',{n,h}):''
+ const list=t.evidence||[],n=list.filter(x=>x.result==='clean').length,h=list.filter(x=>['help','clue','piece'].includes(x.result)).length
+ const r=list.filter(x=>x.result==='retry').length
+ if(!t.solved||n+h+r!==t.solved)return ''
+ return T('path.split',{n,h})+(r?' · '+T('proof.corrected')+' · '+r:'')
 }
 function tdPracticeText(t){
  return [T('path.count',{n:Math.min(t.solved,t.target),m:t.target}),tdEvidenceText(t)].filter(Boolean).join(' · ')
