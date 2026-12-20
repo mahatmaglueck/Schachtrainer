@@ -55,6 +55,7 @@ function lessonSide(box){
  '<button class="btn" type="button" data-speed="'+speed+'">'+esc(T('lp.rush')+' · '+T(LP_SKILLS[speed-1].label))+' · '+seconds+' s</button></div>'
  row.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>lessonTravel(+b.dataset.trip))
  row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
+ timedOffer(row)
  box.querySelector('h3').after(row)
 }
 function lessonCapture(index=0){

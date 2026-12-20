@@ -173,3 +173,39 @@ assert(parseLesson({}))
 assert.equal(parseLesson({}).id,parseLesson({source:'B'}).id)
 for(const x of [{fen:'8/8/8/8/8/8/8/8 w - - 0 1'},{moves:'b6b5 a4b6'},{moves:'b6b5'},{skill:'xyz'},{question:''}])assert.equal(parseLesson(x),null)
 console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochade und en passant')
+
+// Echte Schachuhr, mit kontrollierter Zeit und ohne Server.
+{
+ let stamp=0,stored=null
+ const clock={window:{addEventListener(){}},Chess,Date:{now:()=>stamp},
+  ENDG:[{t:'Dame'},{t:'Turm'}],T:k=>k,trRaw:k=>k,draw:()=>{},$:()=>({}),
+  mvUci:ctx.mvUci,lpStorageKey:()=> 'account',EG:{},clearInterval(){},
+  ls:{set:(k,v)=>{stored=v},get:()=>stored}}
+ vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/62-zeitendspiel.js','utf8'),clock)
+ for(const [mentor,side] of [['erna','w'],['fridolin','b']]){
+  clock.tdMethod=()=>({id:mentor})
+  const setup=clock.timedSetup()
+  clock.EG.g=new Chess(setup.fen)
+  assert.equal(clock.EG.g.turn(),side)
+  const t=clock.t={x:{...setup,moves:[],w:60000,b:60000},last:stamp,me:side,result:''}
+  vm.runInNewContext('timedEnd=t',clock)
+  stamp+=1500
+  const m=clock.EG.g.moves({verbose:true})[0]
+  assert(clock.timedMove(t,m.from+m.to))
+  assert.equal(t.x[side],60500)
+  assert.equal(clock.timedRead().moves[0],m.from+m.to)
+  stamp+=61000
+  assert(!clock.timedTick(t))
+  assert.equal(t.result,'Zeit abgelaufen – du gewinnst!')
+  assert.equal(clock.timedRead(),null)
+ }
+ for(const [fen,move,result] of [
+  ['7k/8/5KQ1/8/8/8/8/8 w - - 0 1','g6g7','Matt!'],
+  ['7k/8/5K2/6Q1/8/8/8/8 w - - 0 1','g5g6','Remis']]){
+  clock.EG.g=new Chess(fen)
+  const t=clock.t={x:{w:10000,b:10000,inc:2,moves:[]},me:'w',last:stamp,result:''}
+  vm.runInNewContext('timedEnd=t',clock)
+  assert(!clock.timedMove(t,move))
+  assert.equal(t.result,result)
+ }
+}

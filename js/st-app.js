@@ -2643,13 +2643,13 @@ const ENDG=[
  {id:'philidor',t:'Philidor-Stellung',fen:'4k3/8/r7/4PK2/8/8/8/7R b - - 0 1',goal:'draw',lim:30,tx:'Die wichtigste Remis-Technik: Halte deinen Turm auf der 6. Reihe, bis der weiße Bauer vorrückt. Dann geh mit dem Turm nach hinten und gib Schach von hinten.'}];
 const EG={i:+ls.get('ot-egi','0')||0,g:new Chess(),state:'idle',hinted:false,msg:'',arrow:null,my:'w',plies:0};
 function egRes(){try{return JSON.parse(ls.get('ot-endg','{}'))||{}}catch(e){return{}}}
-function endOpen(){extEnter('endg');renderEnd();endStart()}
+function endOpen(){extEnter('endg');if(timedEnd)return timedOpen();renderEnd();endStart()}
 function renderEnd(){const R=egRes();
  $('endbody').innerHTML=`<div class="charlist">`+ENDG.map((e,i)=>{const r=R[e.id];return`<button class="chr eg${i==EG.i?' on':''}" data-i="${i}"><span class="ce">${r?`<span class="chkd" data-ui="background" style="--ui-background:${r.help?ART.gold:ART.success}">${icon('check')}</span>`:'♜'}</span><span><b>${esc(e.t)}</b><small>Ziel: ${e.goal=='mate'?`Matt in höchstens ${e.lim} Zügen`:e.goal=='promote'?'Bauer umwandeln':`Remis halten (${e.lim} Züge)`} · du spielst ${e.fen.split(' ')[1]=='w'?'Weiß':'Schwarz'}</small></span></button>`}).join('')+`</div>`;
  $('endbody').querySelectorAll('.eg').forEach(b=>b.onclick=()=>{EG.i=+b.dataset.i;ls.set('ot-egi',String(EG.i));renderEnd();endStart();window.scrollTo({top:0,behavior:'smooth'})})}
 function endStart(){const e=ENDG[EG.i];EG.g=new Chess(e.fen);EG.decision=null;EG.my=EG.g.turn();EG.state='try';EG.hinted=false;EG.msg='';EG.arrow=null;EG.plies=0;flip=EG.my=='b';hintSq=null;sel=null;draw()}
 function endArrows(){return EG.arrow?[['b',EG.arrow.slice(0,4)]]:[]}
-function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
+function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('otitle').textContent='♜ '+e.t;$('oprogtx').textContent=EG.state=='try'||EG.state=='think'?`Zug ${n}/${e.lim}`:'';$('otrack').innerHTML='';
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{let q='';if(EG.state=='try'&&!EG.msg)try{q=thinkHTML(EG.g,coOnL()?coach().id:'')+'<br>'}catch(x){stErr(x)}const t=(EG.msg?EG.msg+'<br>':q)+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
@@ -2662,12 +2662,12 @@ function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine){endFinish(false,'Der Bauer ist durch.');return true}}
  if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?T('learn.held',{n:e.lim}):'Zu viele Züge gebraucht.');return true}
  return false}
-async function endTap(n){if(EG.state!='try')return;const r=extSel(n);if(!r)return;
+async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')return;const r=extSel(n);if(!r)return;
  EG.decision=EG.g.fen();mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.msg='';if(endCheck())return;
  EG.state='think';draw();const e0=EG.g;const a=await evalPos(EG.g.fen(),500);if(EG.g!==e0||mode!='endg')return;
  if(a&&a.best){mvUci(EG.g,a.best);EG.plies++}EG.state='try';if(!endCheck())draw()}
 async function endA(){if(EG.state!='try')return;EG.hinted=true;thinkOn();EG.msg='Stockfish schlägt vor …';draw();const a=await evalPos(EG.g.fen(),600);if(a&&a.best){EG.arrow=a.best;EG.msg=`Tipp: ${de(uciSan(EG.g,a.best))}`}else EG.msg='Kein Tipp verfügbar.';draw()}
-function endB(){endStart()}
+function endB(){if(timedEnd)return timedStop();endStart()}
 
 async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveacc').textContent='';return}
  try{const j=await api('/api/me');const a=[];if(j.user.lichess)a.push('Lichess: '+j.user.lichess);if(j.user.chesscom)a.push('Chess.com: '+j.user.chesscom);
@@ -7230,7 +7230,7 @@ function stgResetAsk(){const de=HJ_DE();
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
   const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
-  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set('ot-lp-cause','null');
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
@@ -11634,6 +11634,7 @@ function lessonSide(box){
  '<button class="btn" type="button" data-speed="'+speed+'">'+esc(T('lp.rush')+' · '+T(LP_SKILLS[speed-1].label))+' · '+seconds+' s</button></div>'
  row.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>lessonTravel(+b.dataset.trip))
  row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
+ timedOffer(row)
  box.querySelector('h3').after(row)
 }
 function lessonCapture(index=0){
@@ -11749,6 +11750,116 @@ function lessonTimer(c){
  }
  tick()
 }
+// Freie Endspielpartie mit eigener Uhr. Sie benutzt nur das Brett von EG.
+// Ein gespeicherter Zug wird beim Laden legal nachgespielt, auch für die dreifache Wiederholung.
+let timedEnd=null
+function timedKey(){return lpStorageKey()+':endgame'}
+function timedSetup(){
+ const simple=['erna','gustav'].includes(tdMethod().id)
+ const black=['gustav','fridolin'].includes(tdMethod().id)
+ const piece=simple?'Q':'R'
+ return {fen:black?'4k2'+piece.toLowerCase()+'/8/8/8/4K3/8/8/8 b - - 0 1':'8/8/8/4k3/8/8/8/4K2'+piece+' w - - 0 1',
+  label:simple?ENDG[0].t:ENDG[1].t,seconds:simple?180:60,inc:2}
+}
+function timedRead(){
+ try{
+  const x=JSON.parse(ls.get(timedKey(),'null'))
+  if(!x||!Array.isArray(x.moves)||![x.w,x.b].every(t=>Number.isFinite(t)&&t>0))return null
+  if(![60,180].includes(x.seconds)||x.inc!==2||x.moves.length>1000)return null
+  const g=new Chess()
+  if(!g.load(x.fen)||!x.moves.every(u=>mvUci(g,u))||g.game_over())return null
+  return x
+ }catch(e){return null}
+}
+function timedOffer(row){
+ const saved=timedRead(),setup=saved||timedSetup(),b=document.createElement('button')
+ b.type='button';b.className='btn';b.dataset.clock='end'
+ b.textContent=[saved?trRaw('Partie fortsetzen'):T('lp.rush'),trRaw(setup.label),T(setup.fen.includes(' w ')?'own.white':'own.black'),trRaw('Bedenkzeit')+' '+setup.seconds/60+'+'+setup.inc].join(' · ')
+ b.onclick=()=>{
+  const x=timedRead()||{...setup,w:setup.seconds*1000,b:setup.seconds*1000,moves:[]}
+  timedEnd={x,me:new Chess(x.fen).turn(),last:Date.now(),result:''}
+  setView('endspiel')
+ }
+ row.querySelector('.classLinks').append(b)
+}
+function timedOpen(){
+ const t=timedEnd
+ $('endbody').replaceChildren()
+ EG.g=new Chess(t.x.fen)
+ for(const u of t.x.moves)mvUci(EG.g,u)
+ EG.my=t.me;EG.arrow=null;EG.hinted=false;EG.state='clock';flip=t.me==='b'
+ t.last=Date.now()
+ t.timer=setInterval(()=>timedTick(t),200)
+ $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ $('trainingBack').textContent=T('journey.side')
+ draw();timedTick(t);timedSave()
+ if(EG.g.turn()!==t.me)timedReply(t)
+}
+function timedSave(){
+ if(!timedEnd)return
+ const {x,result}=timedEnd
+ ls.set(timedKey(),result?'null':JSON.stringify(x))
+}
+function timedLeave(){
+ const t=timedEnd
+ if(!t)return
+ timedTick(t);timedSave();clearInterval(t.timer);timedEnd=null
+}
+window.addEventListener('pagehide',()=>{if(timedEnd){timedTick(timedEnd);timedSave()}})
+function timedFinish(t,result){
+ if(t!==timedEnd||t.result)return
+ clearInterval(t.timer);t.result=result;sel=null;timedSave();draw()
+}
+function timedTick(t){
+ if(t!==timedEnd||t.result)return false
+ const side=EG.g.turn(),now=Date.now()
+ t.x[side]=Math.max(0,t.x[side]-Math.max(0,now-t.last));t.last=now
+ const show=c=>T(c==='w'?'own.white':'own.black')+' '+Math.ceil(t.x[c]/1000)+' s'
+ $('oprogtx').textContent=show('w')+' · '+show('b')
+ if(t.x[side]>0)return true
+ // Der einzelne König kann auf keinem legalen Weg mattsetzen.
+ timedFinish(t,side===t.me?trRaw('Remis'):trRaw('Zeit abgelaufen – du gewinnst!'))
+ return false
+}
+function timedCard(){
+ const t=timedEnd
+ $('otitle').textContent=trRaw(t.x.label)
+ $('otrack').replaceChildren();$('onum').textContent=''
+ $('olabel').textContent=t.result||trRaw('Setz matt')
+ $('oside').textContent=T(t.me==='w'?'own.white':'own.black')
+ $('otext').textContent=T('learn.unrated')
+ extRow('',t.result?T('journey.side'):trRaw('Aufgeben'),'none')
+ $('prepa').classList.add('hide');$('prepb').disabled=false
+}
+function timedMove(t,u){
+ if(!timedTick(t))return false
+ const m=mvUci(EG.g,u)
+ if(!m)return false
+ t.x[m.color]+=t.x.inc*1000;t.x.moves.push(u)
+ if(EG.g.in_checkmate()||EG.g.in_draw()){
+  timedFinish(t,trRaw(EG.g.in_checkmate()?'Matt!':'Remis'));return false
+ }
+ timedSave();draw();return true
+}
+function timedTap(n){
+ const t=timedEnd
+ if(t.result||EG.g.turn()!==t.me)return
+ const pick=extSel(n)
+ if(pick&&timedMove(t,pick.u))timedReply(t)
+}
+async function timedReply(t){
+ const g=EG.g
+ let a
+ try{a=await evalPos(g.fen(),500)}catch(e){stErr(e)}
+ if(t!==timedEnd||t.result||EG.g!==g||g.turn()===t.me)return
+ const legal=g.moves({verbose:true}).map(m=>m.from+m.to)
+ timedMove(t,legal.includes(a?.best)?a.best:legal[0])
+}
+function timedStop(){
+ const t=timedEnd
+ if(t.result){goTab('held');$('nbHead')?.focus();return}
+ if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
+}
 if(window.__NC?.tournament){
  const tile=$('tournament');
  const destination=new URL(window.__NC.tournament,location.origin);
@@ -11760,6 +11871,7 @@ if(window.__NC?.tournament){
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{soShareOpen().catch(e=>{stErr(e);rnError()})}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ if(view==='endspiel'&&timedEnd)timedLeave()
  if(epRun&&v!=='taktik'){
   TC.request=(TC.request||0)+1;TC.state='idle';TC.busy=false;TC.inject=null
   TC.theme=epRun.previous;TC.level=epRun.level
@@ -11785,7 +11897,7 @@ function setView0(v){
  OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v==='study'?'training':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
- const tab=v==='taktik'&&(epRun||TC.inject?.lp?.travel||TC.p?.lp?.travel)?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
+ const tab=v==='endspiel'&&timedEnd?'held':v==='taktik'&&(epRun||TC.inject?.lp?.travel||TC.p?.lp?.travel)?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
