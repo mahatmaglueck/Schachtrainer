@@ -83,7 +83,9 @@ function lpNeeds(){
  return [...stats.values()].filter(r=>r.games.size>=2).sort((a,b)=>b.games.size-a.games.size||b.n-a.n).slice(0,3)
 }
 function lpProfile(){
- return lpNeeds().map(r=>'<p><button class="btn" type="button" data-lpg="'+Number(r.game)+'" data-ply="'+r.ply+'">'+esc(T(LP_SKILLS[r.id-1].label))+' · '+esc(T('lp.cases',{n:r.n,g:r.games.size}))+(r.low?' · ⏱ '+r.low:'')+'</button></p>').join('')
+ const errors=lpGames().slice(0,30).flatMap(g=>g.summary.mot2.events).filter(e=>e.loss>=150&&[0,1].includes(e.pressure))
+ const clock=errors.length?'<p>'+esc(T('lp.timegame',{a:errors.filter(e=>e.pressure).length,b:errors.length}))+'</p>':''
+ return clock+lpNeeds().map(r=>'<p><button class="btn" type="button" data-lpg="'+Number(r.game)+'" data-ply="'+r.ply+'">'+esc(T(LP_SKILLS[r.id-1].label))+' · '+esc(T('lp.cases',{n:r.n,g:r.games.size}))+(r.low?' · ⏱ '+r.low:'')+'</button></p>').join('')
 }
 function lpBind(el){
  el.querySelectorAll('[data-lpg]').forEach(b=>b.onclick=async()=>{
@@ -92,16 +94,17 @@ function lpBind(el){
   if(Number(GV.srvId)===id&&GV.uci[Number(b.dataset.ply)])goMove(Number(b.dataset.ply))
  })
 }
-let lpAsked=false
+let lpAsked=null
 function lpAsk(el){
- if(lpAsked)return
+ const key=GV.id+'-'+P.k
+ if(lpAsked===key)return
  const box=document.createElement('details'),head=document.createElement('summary')
  head.textContent=T('lp.why');box.append(head)
  for(const k of ['miss','calc','rush','rule','other','skip']){
   const b=document.createElement('button')
   b.type='button';b.className='btn sm';b.textContent=k==='skip'?trRaw('Überspringen'):T('lp.'+k)
   b.onclick=()=>{
-   lpAsked=true
+   lpAsked=key
    if(k!=='skip')ls.set('ot-lp-cause',JSON.stringify({game:GV.id,ply:P.k,k,at:Date.now()}))
    box.remove()
   }

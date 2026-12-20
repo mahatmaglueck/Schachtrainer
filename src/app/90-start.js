@@ -14,6 +14,9 @@ function setView0(v){
   TC.theme=epRun.previous;TC.level=epRun.level
   epRun=null
  }
+ if(view==='taktik'&&v!=='taktik'&&TC.p?.lp){
+  tacVClear();TC.request++;TC.busy=false;TC.p=null;TC.state='idle';TC.done=false;lpFreeRound=null
+ }
  if(view==='training'&&v!=='training')bellPractice=null
  rnEpoch++
  if(mode==='match')tchLeave()

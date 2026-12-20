@@ -444,6 +444,10 @@ async function checkOrientC(w){
  run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
  assert.deepEqual(qa('#trainingFree .trGroup h4').map(h=>h.textContent),[run("T('train.g.basics')"),run("T('train.g.apply')"),run("T('train.g.prep')")])
  assert.deepEqual(qa('#trainingFree .trGroup').map(g=>[...g.querySelectorAll('.trTile')].map(b=>b.id.slice(5)).join()),['study,taktik,endspiel','own,game,open','auto,gegner'])
+ assert.equal(qa('#lpTopic option').length,48)
+ for(const id of ['lpStart','lpTopic','lpProbe']){
+  assert(q('#'+id)&&!q('#'+id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
+ }
  assert.equal(qa('.trTile').length,8,'sieben bisherige Angebote und gemischte Aufgaben')
  assert.notEqual(q('#free-study svg').innerHTML,q('#free-own svg').innerHTML,'Lernprobe und eigene Fehler mit verschiedenen Icons')
  assert.ok(q('.trRepeat .tdrow'));assert.ok(q('.trRepeat').compareDocumentPosition(q('#trainingFree'))&4,'Wiederholen vor dem freien Training')

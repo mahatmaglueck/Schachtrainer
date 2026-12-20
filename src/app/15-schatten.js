@@ -227,16 +227,26 @@ $('undo').onclick=()=>{if(!game||thinking)return;if(view=='spiel'&&CK.tc!='off'&
 $('pdraw').onclick=playDraw;$('presign').onclick=playResign;
 // Ergebnis und Züge vor dem Wechsel der Ansicht festhalten. Die Analyse
 // derselben Schlussstellung verwendet exakt dasselbe PGN (Server-Duplikatschutz).
+function trainerClock(g,i){
+ const n=g.__times?.[i]
+ if(!Number.isInteger(n)||n<0)return ''
+ const pad=x=>String(x).padStart(2,'0')
+ return ' {[%clk '+Math.floor(n/3600)+':'+pad(Math.floor(n/60)%60)+':'+pad(n%60)+']}'
+}
 function trainerPgn(){
  const result=hjEloRes()||'*',hu=side==='w',bot=view==='spiel'
  const opp=bot?oppLabel(curChar()):'Computer'
  const event=bot?'Partie gegen '+curChar().n:'Trainer-Partie: '+line.name
- const moves=game.history().map((san,i)=>i%2?san:(i/2+1)+'. '+san).join(' ')
+ const moves=game.history().map((san,i)=>(i%2?san:(i/2+1)+'. '+san)+(bot?trainerClock(game,i):'')).join(' ')
  const last=game.__archive
  if(last&&last.moves===moves&&last.result===result)return last.pgn
  const now=new Date().toISOString(),date=now.slice(0,10).replace(/-/g,'.')
  const headers={Event:event,Site:'Schachtrainer',Date:date,UTCDate:date,UTCTime:now.slice(11,19),
   Round:'-',White:hu?'Ich':opp,Black:hu?opp:'Ich',Result:result,GameId:crypto.randomUUID?.()||String(Date.now())}
+ if(bot&&CK.tc!=='off'&&/^\d+\+\d+$/.test(CK.tc)){
+  const [minutes,bonus]=CK.tc.split('+').map(Number)
+  headers.TimeControl=String(minutes*60)+'+'+bonus
+ }
  if(!bot)headers.Opening=line.name
  if(game.__start){headers.SetUp='1';headers.FEN=game.__start}
  const tags=Object.entries(headers).map(([k,v])=>'['+k+' "'+v.replace(/["\\\r\n\[\]]/g,' ')+'"]').join('\n')

@@ -139,6 +139,7 @@ function hjKnownOpenings(){
 function hjKnowledge(){
  const end=egRes()
  const skills=[
+  ...Object.entries(lpLoad().skills).filter(([id,x])=>LP_SKILLS[id-1]&&lpReady(x)&&!lpRefresh(x)).map(([id])=>['check',T(LP_SKILLS[id-1].label)]),
   ...hjKnownOpenings().map(r=>['book',trRaw(r.line.name)]),
   ...ENDG.filter(e=>end[e.id]?.help===false).map(e=>['rook',trRaw(e.t)]),
   ...HJ_MOT.filter(([id])=>hjThN(id)>0).map(([id])=>['puzzle',tvTheme(id)])

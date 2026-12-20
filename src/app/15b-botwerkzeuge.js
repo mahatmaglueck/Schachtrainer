@@ -15,7 +15,7 @@ function botAnnotatedPgn(g,include){
  if(!include||!g.__notes)return pgn
  const note=i=>g.__notes[i]?'{'+g.__notes[i].replace(/[{}\r\n]/g,' ')+'} ':''
  let body=note(0)
- g.history().forEach((m,i)=>{body+=(i%2?'':(i/2+1)+'. ')+m+' '+note(i+1)})
+ g.history().forEach((m,i)=>{body+=(i%2?'':(i/2+1)+'. ')+m+trainerClock(g,i)+' '+note(i+1)})
  return pgn.slice(0,pgn.indexOf('\n\n')+2)+body+(hjEloRes()||'*')+'\n'
 }
 function botToolbar(){

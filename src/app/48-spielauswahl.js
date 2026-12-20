@@ -280,7 +280,9 @@ function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>
 function spMemory(c){
  const last=HJ.s?.opp?.[c.id]?.last
  if(!Number.isFinite(last)||last<=0||last>Date.now())return ''
- return T('path.meet',{n:c.n,d:new Date(last).toLocaleDateString(LANG)})
+ const memory=T('path.meet',{n:c.n,d:new Date(last).toLocaleDateString(LANG)})
+ const learned=Object.entries(lpLoad().skills).find(([id,x])=>LP_SKILLS[id-1]&&x.qualified&&!lpRefresh(x)&&Date.parse(x.qualified)>last+86400000)
+ return learned?memory+' · '+T('journey.learned')+' · '+T(LP_SKILLS[learned[0]-1].label):memory
 }
 function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');if(old)old.remove();
  if(view!='spiel'||!SPV.sel||SPV.d)return;

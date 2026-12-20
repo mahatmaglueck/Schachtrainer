@@ -18,7 +18,14 @@ function ckFmt(ms){const s=Math.ceil(ms/1000);return s>=60?`${Math.floor(s/60)}:
 function ckHtml(){if(!ckOn())return'';const c=curChar(),me=side,op=side=='w'?'b':'w',f=x=>`<span class="ck${CK.run==x?' run':''}${ckLeft(x)<20000?' low':''}" data-ck="${x}">${x==me?'Du':esc(c.n)} ${ckFmt(ckLeft(x))}</span>`;return f(me)+f(op)}
 function ckSync(){if(!ckOn()){if(CK.iv){clearInterval(CK.iv);CK.iv=null}return}
  const over=game.game_over()||PG.over,n=game.history().length,now=performance.now();
- if(n!=CK.n){if(CK.run){CK.t[CK.run]-=now-CK.last;CK.t[CK.run]+=CK.inc}CK.n=n;CK.run=n>0&&!over?game.turn():null;CK.last=now}
+ if(n!=CK.n){
+  const times=game.__times||=[]
+  if(n<CK.n)times.length=n
+  if(CK.run&&n===CK.n+1){
+   CK.t[CK.run]-=now-CK.last;CK.t[CK.run]+=CK.inc
+   times[n-1]=Math.max(0,Math.round(CK.t[CK.run]/1000))
+  }
+  CK.n=n;CK.run=n>0&&!over?game.turn():null;CK.last=now}
  if(over&&CK.run){CK.t[CK.run]-=now-CK.last;CK.run=null}
  if(CK.run&&!CK.iv)CK.iv=setInterval(ckTick,200);if(!CK.run&&CK.iv){clearInterval(CK.iv);CK.iv=null}}
 function ckTick(){if(!ckOn()||!CK.run){clearInterval(CK.iv);CK.iv=null;return}
