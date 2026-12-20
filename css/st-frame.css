@@ -379,6 +379,9 @@ body.zen-on{overflow:hidden}
 .ztext .zbt{margin-top:calc(var(--sp-1) * 2.5);font-size:var(--fs-m);display:flex;gap:var(--sp-2);align-items:baseline;flex-wrap:wrap}.zl{font-size:var(--fs-xs);font-weight:var(--fw-x);text-transform:uppercase;letter-spacing:.06em;color:var(--art-white);background:var(--art-success);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.5) calc(var(--sp-1) * 1.75)}
 .zwhy{margin-top:calc(var(--sp-1) * 2.5);border:0;background:none;padding:0;color:var(--acc);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
 .ztext .zw{margin-top:calc(var(--sp-1) * 1.5);font-size:var(--fs-m);line-height:1.5;color:var(--ink);opacity:.85}
+#gplayers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);overflow-wrap:anywhere}
+#gplayers:not(:empty){margin-bottom:var(--sp-2)}
+#gplayers strong{color:var(--acc)}
 .zhead{display:flex;align-items:center;gap:calc(var(--sp-1) * 2.5);flex-wrap:wrap}
 .zicon{min-width:30px;height:30px;padding:0 calc(var(--sp-1) * 1.5);border-radius:var(--r-s);color:var(--art-white);font-weight:var(--fw-x);display:flex;align-items:center;justify-content:center}
 .znum{color:var(--mute);font-variant-numeric:tabular-nums}.zhead b{font-size:var(--fs-l)}.zev{color:var(--mute);font-size:var(--fs-s);font-variant-numeric:tabular-nums}
@@ -415,7 +418,9 @@ body.spielv #stat{display:none}
 .zen .zbtns{flex-wrap:wrap}
 .zen .zbtns>#zshare{flex:0 1 auto}
 .zen .zbtns>button{flex-basis:min-content;max-width:100%;white-space:normal;overflow-wrap:break-word;height:auto}
-.zen .zwhy{min-height:var(--tap);margin-top:var(--sp-1)}
+.zen .zsrc{font-size:var(--fs-s);color:var(--ink);line-height:1.5}
+.zen .ztext .zw{opacity:1}
+.zen .zwhy{color:var(--ink);text-decoration:underline;min-height:var(--tap);margin-top:var(--sp-1)}
 .zbtns{display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}.zbtns>button{flex:1 1 0}.zbtns>button.hide{display:none}
 .zbtns button{border:1px solid var(--line);background:var(--card);border-radius:var(--r-l);padding:calc(var(--sp-1) * 3.5) calc(var(--sp-1) * 1.5);font-size:var(--fs-m);font-weight:var(--fw-b);cursor:pointer}
 .zbtns button.on{border-color:var(--acc);color:var(--acc)}.zbtns button.pri{background:var(--action);border-color:var(--action);color:var(--action-ink)}.zbtns button:disabled{opacity:.35;cursor:default}
@@ -1035,6 +1040,10 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .tvSkillList .btn,.tvChain .btn{margin-top:var(--sp-2)}
 .tvChain p{margin:var(--sp-2) 0 0}
 .tvChainSteps{margin:var(--sp-3) 0 0;padding-inline-start:var(--sp-5);display:grid;gap:var(--sp-2)}
+@media(max-width:600px){
+ .tvChainSteps{padding-inline-start:0;list-style-position:inside;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:anywhere}
+ .tvChainSteps li{font-size:var(--fs-s)}
+}
 .tvChainSteps li[aria-current=step]>span{color:var(--acc);font-weight:var(--fw-b)}
 .tvNeedClear,.tvWeekH,#tvDevelopment .tvPartNote{margin:var(--sp-2) 0 0}
 #tvDevelopment .tvPartNote{font-size:var(--fs-s);color:var(--mute)}
@@ -1439,6 +1448,14 @@ piece.fading {
 :is(#board,#zboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
 .cgb coords.ranks coord{transform:none}
 /* Rückmeldung bei einem richtigen Zug */
+.botLook>span{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center}
+.botTouch{position:absolute;inset:0;pointer-events:none;border-radius:var(--r-s);box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.botReach::after{content:'';width:18%;height:18%;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--art-grey0a85)}
+.botReach.occupied::after{width:85%;height:85%;background:transparent;box-shadow:inset 0 0 0 2px var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ .cgb cg-board piece.botLift{animation:botLift .4s ease-out both}
+ @keyframes botLift{0%{translate:0 0}60%{translate:0 -9%}100%{translate:0 -5%}}
+}
 .cgfx{position:absolute;inset:0;pointer-events:none;z-index:7}.cgok{position:absolute;width:12.5%;height:12.5%;border-radius:var(--r-xs);box-shadow:inset 0 0 0 3px var(--b-good);background:color-mix(in srgb,var(--b-good) 22%,transparent);animation:cgok .95s var(--ease) forwards}
 .cgok i{position:absolute;right:-12%;top:-12%;width:46%;height:46%;border-radius:50%;background:var(--b-good);color:var(--art-white);display:grid;place-items:center;box-shadow:0 2px 6px var(--art-grey0a85)}.cgok i .ic{width:70%;height:70%;stroke-width:3}
 @keyframes cgok{0%{opacity:0;transform:scale(.85)}18%{opacity:1;transform:scale(1.04)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0}}
@@ -2068,7 +2085,10 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 
 #zen .ztop .gbig{flex:1;min-width:0;margin:0;gap:var(--sp-1)}
 #zen .gbig .btn.big{min-width:0;padding:var(--sp-1);font-size:var(--fs-s);min-height:44px;box-shadow:none}
-#zen .gbig .btn.on,#zen #ztools.mtBar button.pri{color:var(--acc);background:var(--acc-soft)}
+#zen .gbig .btn.on{color:var(--acc);background:var(--acc-soft)}
+#zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
+#lessonPromotion .ced-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+#lessonPromotion .btn{min-height:var(--tap);white-space:normal;overflow-wrap:anywhere}
 #zen .gbig:not(.hide)~.ztitle,#zen:not(.zPuzzle) #zx{display:none}
 #zen:not(.plain) #ztools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #zen #ztools button{margin:0;width:100%;height:auto}
@@ -2157,6 +2177,26 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #gchatoff{overflow:auto;min-height:0}
 #gchatoff button,.tacReply button{min-height:var(--tap);white-space:normal;height:auto}
 .mentorRecap p,#gchatoff p,.tacReply p{overflow-wrap:anywhere;margin:var(--sp-2) 0}
+
+/* Dauer und Lernprobe stehen am Plan, die freien Übungen bleiben eine eigene Gruppe. */
+#today .lpBudget{margin:0;min-width:0;border-block:1px solid var(--line);padding-inline:var(--sp-2)}
+#today .lpBudget summary{cursor:pointer;min-height:var(--tap);padding-block:var(--sp-3);color:var(--ink)}
+#today .lpBudget[open]{padding-bottom:var(--sp-2)}
+.lpTimes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-1);margin-block-end:var(--sp-2)}
+#today .lpBudget .btn{min-height:var(--tap);white-space:normal;height:auto;padding-inline:var(--sp-2);overflow-wrap:anywhere}
+#today .lpBudget .btn[aria-pressed="true"]{font-weight:var(--fw-b);box-shadow:inset 0 0 0 2px currentColor;text-decoration:underline}
+#today .lpBudget :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:360px){.lpTimes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#trainingFree .lpHome{grid-column:1/-1;min-width:0;margin-block:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);overflow-wrap:anywhere}
+#trainingFree #lpTitle{display:block;font-size:var(--fs-m);margin:0 0 var(--sp-2)}
+.lpChoice{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-2)}
+.lpChoice select{flex:1 1 14rem;min-width:0;max-width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding-inline:var(--sp-2)}
+#trainingFree .lpHome :is(select,.btn,summary){min-height:var(--tap);white-space:normal;height:auto;overflow-wrap:anywhere}
+#trainingFree .lpHome summary{cursor:pointer;padding:var(--sp-3) var(--sp-2)}
+#trainingFree .lpHome :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#trainingFree [data-lppace] .lpTimes{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:599px){.lpChoice .btn{width:100%}}
+#trainingFree #lpProbe{margin-bottom:var(--sp-2);max-width:100%}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

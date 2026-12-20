@@ -3,11 +3,29 @@ const CK={tc:ls.get('ot-tc','off'),t:{w:0,b:0},inc:0,run:null,last:0,n:0,iv:null
 function ckOn(){return view=='spiel'&&mode=='play'&&CK.tc!='off'&&!!game}
 function ckReset(){const [m,i]=CK.tc=='off'?[0,0]:CK.tc.split('+').map(Number);CK.t={w:m*60000,b:m*60000};CK.inc=i*1000;CK.run=null;CK.last=0;CK.n=0;clearInterval(CK.iv);CK.iv=null}
 function ckLeft(c){let t=CK.t[c];if(CK.run==c)t-=performance.now()-CK.last;return Math.max(0,t)}
+// Zielzeit ab Beginn des Zuges. Rechenzeit und Serverlaufzeit zählen mit.
+// Für eine typische Partie bis Zug 40 planen, danach mit einer Reserve weiterspielen.
+function ckBotBudget(left,inc,ply,choices,check,book,id,random=Math.random()){
+ if(left<=0||!ply)return 0
+ const move=Math.floor(ply/2)+1
+ const pace=({lotte:.76,kai:.82,mira:1.04,vera:1.1})[id]||1
+ const phase=choices===1 ? .12 : book ? .26 : check ? 1.25 : move<=5 ? .48 : choices>=36 ? 1.25 : choices<10 ? .72 : 1
+ const spend=left/Math.max(6,41-move)*phase*pace
+ const bonus=inc*(choices===1 ? .28 : book ? .65 : 1)
+ return Math.round(Math.min(left*.25,Math.max(0,left-250), (spend+bonus)*(.68+.64*random)))
+}
 function ckFmt(ms){const s=Math.ceil(ms/1000);return s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:ms<10000?(ms/1000).toFixed(1):'0:'+String(s).padStart(2,'0')}
 function ckHtml(){if(!ckOn())return'';const c=curChar(),me=side,op=side=='w'?'b':'w',f=x=>`<span class="ck${CK.run==x?' run':''}${ckLeft(x)<20000?' low':''}" data-ck="${x}">${x==me?'Du':esc(c.n)} ${ckFmt(ckLeft(x))}</span>`;return f(me)+f(op)}
 function ckSync(){if(!ckOn()){if(CK.iv){clearInterval(CK.iv);CK.iv=null}return}
  const over=game.game_over()||PG.over,n=game.history().length,now=performance.now();
- if(n!=CK.n){if(CK.run){CK.t[CK.run]-=now-CK.last;CK.t[CK.run]+=CK.inc}CK.n=n;CK.run=n>0&&!over?game.turn():null;CK.last=now}
+ if(n!=CK.n){
+  const times=game.__times||=[]
+  if(n<CK.n)times.length=n
+  if(CK.run&&n===CK.n+1){
+   CK.t[CK.run]-=now-CK.last;CK.t[CK.run]+=CK.inc
+   times[n-1]=Math.max(0,Math.round(CK.t[CK.run]/1000))
+  }
+  CK.n=n;CK.run=n>0&&!over?game.turn():null;CK.last=now}
  if(over&&CK.run){CK.t[CK.run]-=now-CK.last;CK.run=null}
  if(CK.run&&!CK.iv)CK.iv=setInterval(ckTick,200);if(!CK.run&&CK.iv){clearInterval(CK.iv);CK.iv=null}}
 function ckTick(){if(!ckOn()||!CK.run){clearInterval(CK.iv);CK.iv=null;return}

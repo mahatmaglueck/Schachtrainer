@@ -421,3 +421,14 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Spielerliste der Leitung: je Spieler Name und Elo, darunter rechtsbündig „angemeldet“, „QR-Login“, „Rauswerfen“ (nur angemeldet) und „Entfernen“ (nur ohne Partie). Rauswerfen und Entfernen mit Rückfrage. Der persönliche QR erscheint im bestehenden Dialog und wird nie gespeichert.
 - „In Nextcloud sichern“ steht neben der Siegerehrung, die Rückmeldung mit Link „Ordner öffnen“ in der Statuszeile. Urkunden-PDF zeichnet weiße Seiten mit `--gold` und benannten Grautönen, unabhängig vom Farbschema.
 
+### Rückmeldung am Brett und im Profil
+
+- Der Analyseüberblick zeigt die Stellung vor der Entscheidung. „Üben“ startet dort ohne Lösung oder Wertungsbalken. „Erklären“ zeigt den tatsächlich gespielten Zug und seine Folge. Bei Matt werden Angriffsweg und Fluchtfelder aus der Endstellung bestimmt.
+- Während des Taktikversuchs bleibt die Ergebnisbilanz verborgen. Thema und Schwierigkeit sind aufklappbar. Nach dem Versuch zählen Ersttreffer, Selbstkorrektur, Denkhinweis, gezeigte Figur und aufgedeckte Lösung getrennt. Bei älteren mehrdeutigen Ergebnissen bleibt die Zuordnung offen.
+- Ein erreichter Meilenstein behält sein Datum. Für die spätere Anwendung nur belegte Chancen aus den letzten fünf auswertbaren Partien innerhalb von 28 Tagen zeigen. Ohne spätere Gelegenheit keine Quote anzeigen.
+
+### Freie Lernkarten und Nachweise
+- Unter Trainieren → Frei trainieren stehen „Persönliche Lernkarten“, Themenauswahl und Start oberhalb der drei Übungsgruppen. Auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar lassen. Der mobile Sprunglink führt dorthin. Lernprobe, Zeitwahl, Faustregeln und Zeitübungen haben getrennte Bedienelemente.
+- Freie Runden verwenden das Hauptbrett. Zurück führt zum Training. Eine freie Runde ändert weder die Taktikwertung noch die Position einer pausierten Lernprobe. Eigene Aufgaben aus Partien haben weiterhin ihren eigenen Einstieg.
+- Eine vorläufige Einordnung öffnet Folgeübungen. Für aktuelle Sicherheit zählen die letzten Versuche einschließlich Wiederholungen. Bei Auffrischungsbedarf bleiben frühere Freischaltungen erhalten. Kein Nachweis aus vorgegebenen Zielfeldern.
+- Vergleiche aus Partien nur für tatsächlich erkannte Motive und hinreichend viele Gelegenheiten auf beiden Seiten des Vergleichs. Fehlende Daten explizit kennzeichnen.

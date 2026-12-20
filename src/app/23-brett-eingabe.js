@@ -72,8 +72,8 @@ function gInit(){
  $('gexpcur').onclick=async()=>{if(!GV.loaded){$('gexpmsg').textContent='Es ist keine Partie geöffnet.';return}const p=curPgn();$('gexptx').value=p;
   try{await navigator.clipboard.writeText(p);$('gexpmsg').textContent='Kopiert ✓'}catch(err){$('gexptx').classList.remove('hide');$('gexptx').focus();$('gexptx').select();$('gexpmsg').textContent='Markiert – jetzt kopieren.'}};
  $('gcolor').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(GV.busy)return;GV.my=b.dataset.c;GV.myKnown=true;ls.set('ot-my',GV.my);const H=GV.headers,nm=GV.my=='w'?H.White:H.Black;if(nm)ls.set('ot-myname',nm);GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');if(GV.an.length)classify();if(window.__SERVER)srvSave({my_color:GV.my,summary:GV.cls.length?srvSummary():undefined});gRender()});
- $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.mode==='puzzle'?P.k:null;openZen(true);if(k!=null)goMove(k);else if(keyMoves().length)goMove(keyMoves()[0]);return}GV.intent='analysis';analyse()};
- $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?null:Z.k);return}GV.intent='puzzle';analyse()};
+ $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.mode==='puzzle'?P.k:null;openZen(true);if(k!=null)goMove(k);else if(keyMoves().length)goMove(zReviewTarget()??keyMoves()[0]);return}GV.intent='analysis';analyse()};
+ $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?zReviewTarget():Z.k);return}GV.intent='puzzle';analyse()};
  $('gstop').onclick=()=>{anStop=true};
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;

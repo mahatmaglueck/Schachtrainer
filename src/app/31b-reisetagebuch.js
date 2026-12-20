@@ -139,12 +139,21 @@ function hjKnownOpenings(){
 function hjKnowledge(){
  const end=egRes()
  const skills=[
+  ...Object.entries(lpLoad().skills).filter(([id,x])=>LP_SKILLS[id-1]&&lpReady(x)&&!lpRefresh(x)).map(([id])=>['check',T(LP_SKILLS[id-1].label)]),
   ...hjKnownOpenings().map(r=>['book',trRaw(r.line.name)]),
   ...ENDG.filter(e=>end[e.id]?.help===false).map(e=>['rook',trRaw(e.t)]),
   ...HJ_MOT.filter(([id])=>hjThN(id)>0).map(([id])=>['puzzle',tvTheme(id)])
  ]
  if(!skills.length)return ''
  return `<h3 class="gl-h">${esc(T('journey.learned'))}</h3><div class="jrKnowledge">${skills.map(([i,t])=>`<span>${icon(i)} ${esc(t)}</span>`).join('')}</div>`
+}
+function hjGameMemory(){
+ const entries=Object.values(HJ.s.chain?.items||{}).map(i=>({i,e:chainEvidence(i)}))
+  .filter(x=>x.e.done).sort((a,b)=>b.e.last.at-a.e.last.at)
+ if(!entries.length)return ''
+ const {i,e}=entries[0],mentor=COACHES.find(c=>c.id===i.orig?.mentor)
+ const line=T('journey.fromGame',{d:chainDate(i.at),topic:chainTopic(i),end:chainDate(e.last.at)})
+ return `<section class="jrPage"><h3>${esc(mentor?.n||T('journey.learned'))}</h3><p>${esc(line)}</p></section>`
 }
 function hjDiary(){
  const entries=hjEntries(),seen=HSTEPS.filter(s=>entries[s.k])
@@ -174,7 +183,7 @@ function hjDiary(){
  <div class="jrFront"><h2>${esc(T('journey.diary'))}</h2><button class="btn sm" id="hjprolb">${icon('book')} ${esc(hjProT('Prolog nochmal ansehen','Watch the prologue again'))}</button></div>
  <h3 class="gl-h">${esc(T('journey.people'))}</h3>
  <div class="jrPeople">${[...people].filter(Boolean).map(stamp).join('')}<button class="btn sm" id="hjfigb">${esc(HJT('figs'))}</button></div>
- ${hjKnowledge()}
+ ${hjGameMemory()}${hjKnowledge()}
  ${crests.length||badges.length?`<h3 class="gl-h">${esc(stT(['Wappen','Crests']))}</h3><div class="jrSeals">
  ${crests.map(g=>`<button data-crest="${g.cat}">${tvLearningCrest(g)}<span>${esc(T('tv.net.'+g.cat))} · ${esc(tvMetal(g.best))}<b>${esc(g.title)}</b></span></button>`).join('')}
  ${badges.map(b=>{

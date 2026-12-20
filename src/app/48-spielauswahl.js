@@ -30,7 +30,7 @@ function spRec(c){
 function spInvitation(c){
  if(!c||c.bot||c.custom||!FX_ID.includes(c.id)||CUST[c.id]?.say?.start?.length)return ''
  const o=c.n&&HJ.s?.opp?.[c.id]
- const text=o?.firstWin?T('meet.win',{d:chainDate(o.firstWin/1000)}):o?.l>=2&&!o.w?T('meet.again'):T('invite.'+c.id)
+ const text=o?.firstWin?T('meet.win',{d:chainDate(o.firstWin/1000)}):o?.firstStand&&!o.w?T('meet.stand',{d:chainDate(o.firstStand/1000)}):o?.l>=2&&!o.w?T('meet.again'):T('invite.'+c.id)
  return '<p class="spInvitation"><q>'+esc(text)+'</q></p>'
 }
 // Nur in der freien Bot-Auswahl. Keine Hinweise während des Spiels.
@@ -252,6 +252,7 @@ function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
  SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
+ if(SP.look)SP.look()
  vgRestore()
  rnEpoch++;if(mode==='match')tchLeave()
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
@@ -279,7 +280,9 @@ function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>
 function spMemory(c){
  const last=HJ.s?.opp?.[c.id]?.last
  if(!Number.isFinite(last)||last<=0||last>Date.now())return ''
- return T('path.meet',{n:c.n,d:new Date(last).toLocaleDateString(LANG)})
+ const memory=T('path.meet',{n:c.n,d:new Date(last).toLocaleDateString(LANG)})
+ const learned=Object.entries(lpLoad().skills).find(([id,x])=>LP_SKILLS[id-1]&&x.qualified&&!lpRefresh(x)&&Date.parse(x.qualified)>last+86400000)
+ return learned?memory+' · '+T('journey.learned')+' · '+T(LP_SKILLS[learned[0]-1].label):memory
 }
 function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');if(old)old.remove();
  if(view!='spiel'||!SPV.sel||SPV.d)return;

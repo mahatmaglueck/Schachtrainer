@@ -115,11 +115,14 @@ class HeroController extends Controller {
 	#[FrontpageRoute(verb: 'PUT', url: '/api/state')]
 	public function putState(): JSONResponse {
 		$raw = file_get_contents('php://input');
-		if ($raw === false || strlen($raw) > 200_000) {
+		if ($raw === false || strlen($raw) > 400_000) {
 			return new JSONResponse(['detail' => 'Zu viele Daten'], 413);
 		}
 		$b = json_decode($raw, true);
 		$k = is_array($b) ? (string)($b['k'] ?? '') : '';
+		if ($k !== 'lp' && strlen($raw) > 200_000) {
+			return new JSONResponse(['detail' => 'Zu viele Daten'], 413);
+		}
 		if (!in_array($k, self::STATE_KEYS, true) || !is_array($b['v'] ?? null)) {
 			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
 		}

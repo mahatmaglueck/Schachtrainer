@@ -175,7 +175,8 @@ function openAnswer(u){
  }
  s.tried=true
  if(j.r==='good'){mvUci(s.g,u);s.actual=u;s.why=j.why;s.err=j.reply?[j.reply]:null;studyFinish();return}
- if(j.r==='bad'){s.wrong=true;s.misses++;s.note=T('open.bad.'+j.why,{m:j.reply?studyMove(j.reply):''});s.err=j.reply&&j.why!=='miss'?[u,j.reply]:null}
+ if(j.r==='bad'){s.wrong=true;s.misses++;s.note=T('open.bad.'+j.why,{m:j.reply?studyMove(j.reply):''});if(s.kind==='chain'&&(s.misses>1||s.chain?.step==='again'))s.note+=' '+mentorCue(studyCoach().id)
+  s.err=j.reply&&j.why!=='miss'?[u,j.reply]:null}
  else{s.note=T('open.unclear');s.err=null}
  hintSq=null;draw()
 }
