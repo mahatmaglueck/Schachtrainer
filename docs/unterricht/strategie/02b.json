@@ -1,0 +1,9 @@
+{
+  "title": "Wenn der Bauer vorstößt",
+  "source": "Strategiewerkstatt · 02b",
+  "skill": "strategy.weakness",
+  "fen": "6k1/8/3p4/2p1p3/2P5/8/8/3R2K1 b - - 0 1",
+  "moves": "d6d5 c4d5",
+  "question": "Schwarz hat die Blockade verhindert. Mit welchem Bauern kannst du jetzt auf d5 schlagen?",
+  "explanation": "cxd5 schafft einen Freibauern. Die Bauern c5 und e5 ziehen in die andere Richtung. Sie können ihn nicht mehr aufhalten."
+}

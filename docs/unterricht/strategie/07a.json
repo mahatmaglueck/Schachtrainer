@@ -1,0 +1,9 @@
+{
+  "title": "Übergang ins Bauernendspiel",
+  "source": "Strategiewerkstatt · 07a",
+  "skill": "strategy.transition",
+  "fen": "4k3/3r4/8/8/8/8/PP6/3R2K1 b - - 0 1",
+  "moves": "d7d8 d1d8 e8d8 g1f2",
+  "question": "Du hast zwei verbundene Mehrbauern. Tausche die Türme und aktiviere danach den König über f2.",
+  "explanation": "Nach Txd8+ Kxd8 Kf2 kann der König zu seinen beiden Bauern laufen. Schwarz wird versuchen, sie mit dem König zu blockieren."
+}

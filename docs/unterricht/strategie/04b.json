@@ -1,0 +1,9 @@
+{
+  "title": "Ein Vorposten verschwindet",
+  "source": "Strategiewerkstatt · 04b",
+  "skill": "strategy.weakness",
+  "fen": "6k1/4p3/8/2p5/2P5/2N5/8/6K1 b - - 0 1",
+  "moves": "e7e6 c3e4",
+  "question": "Schwarz kontrolliert jetzt d5. Ziehe den Springer auf das andere zentrale Feld, von dem aus er c5 angreift.",
+  "explanation": "Se4 greift c5 an. Nach Sd5 dagegen könnte Schwarz mit exd5 den Springer gewinnen."
+}

@@ -170,6 +170,16 @@ for(const mentor of ['erna','gustav','theo','fridolin','irina']){
 const imported={fen:'6k1/8/np6/8/R7/8/8/6K1 b - - 0 1',moves:'b6b5 a4a6',title:'Turm',question:'Was ziehst du?',explanation:'Kein Rückschlag',source:'A',skill:'piece.rook'}
 const parseLesson=x=>ctx.lessonParse(JSON.stringify({...imported,...x}))
 assert(parseLesson({}))
+const workshop=__dirname+'/../docs/unterricht/strategie/'
+const signatures=new Set()
+for(let n=1;n<=7;n++)for(const side of ['a','b']){
+ const filename='0'+n+side+'.json'
+ const card=ctx.lessonParse(fs.readFileSync(workshop+filename,'utf8'))
+ assert(card,filename)
+ assert(!signatures.has(card.id),filename)
+ signatures.add(card.id)
+}
+assert.equal(signatures.size,14)
 assert.equal(parseLesson({}).id,parseLesson({source:'B'}).id)
 for(const x of [{fen:'8/8/8/8/8/8/8/8 w - - 0 1'},{moves:'b6b5 a4b6'},{moves:'b6b5'},{skill:'xyz'},{question:''}])assert.equal(parseLesson(x),null)
 console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochade und en passant')

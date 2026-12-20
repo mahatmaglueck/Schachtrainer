@@ -1,0 +1,9 @@
+{
+  "title": "Eine längere Kette",
+  "source": "Strategiewerkstatt · 03b",
+  "skill": "strategy.weakness",
+  "fen": "6k1/1p6/2p5/3p4/4p3/8/8/1R4K1 b - - 0 1",
+  "moves": "g8h8 b1b7",
+  "question": "Welcher Bauer hält jetzt die Kette zusammen? Nimm ihn mit dem Turm.",
+  "explanation": "Txb7 entfernt die Basis. Solange b7 noch stand, war c6 durch b7 geschützt."
+}

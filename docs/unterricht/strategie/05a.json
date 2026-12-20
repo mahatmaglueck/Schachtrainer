@@ -1,0 +1,9 @@
+{
+  "title": "Die offene Linie",
+  "source": "Strategiewerkstatt · 05a",
+  "skill": "file.open",
+  "fen": "6k1/pp4pp/8/8/8/8/PP4PP/R5K1 b - - 0 1",
+  "moves": "h7h6 a1e1",
+  "question": "Stelle den Turm auf die offene e-Linie. Prüfe vor dem Zug, ob ein Bauer den Weg nach e7 versperrt.",
+  "explanation": "Te1 kontrolliert die ganze Linie. Von dort kann der Turm auf die siebte Reihe eindringen. Prüfe vorher die Antwort des Königs."
+}

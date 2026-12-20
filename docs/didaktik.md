@@ -21,6 +21,20 @@ Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tages
 
 Nach …b5 ist der Turm a4 angegriffen. Ohne b7 gewinnt Txa6 den Springer. Steht ein schwarzer Bauer auf b7, folgt auf Txa6 der Zug bxa6. Die Stellung springt nach der Vorführung zurück. Ta3 und andere sichere Turmzüge lösen die Rettungsaufgabe. Fridolin stellt danach zwei Gegenfragen. Wie ändert sich die Bilanz bei einer Dame auf a6? Darf b7 überhaupt zurückschlagen, wenn der Bauer vor seinem König an die b-Linie gebunden ist?
 
+## Sieben Lektionen zum Einspielen
+
+Die [deutschen Übungsdateien](unterricht/strategie) sind für die fachliche Durchsicht und den Einzelimport gedacht. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
+
+| Paar | Leitfrage vor A | Vergleich nach B |
+|---|---|---|
+| [01a](unterricht/strategie/01a.json) und [01b](unterricht/strategie/01b.json) | Wer schützt d5? | Wann ist Blockieren besser als Schlagen? |
+| [02a](unterricht/strategie/02a.json) und [02b](unterricht/strategie/02b.json) | Können die Nachbarbauern d5 angreifen? | Was ändert der Durchbruch vor der Blockade? |
+| [03a](unterricht/strategie/03a.json) und [03b](unterricht/strategie/03b.json) | Wo beginnt die Bauernkette? | Welcher Verteidiger ist dazugekommen? |
+| [04a](unterricht/strategie/04a.json) und [04b](unterricht/strategie/04b.json) | Wie lange hält der Springer auf d5? | Welche neue Aufgabe findet er auf e4? |
+| [05a](unterricht/strategie/05a.json) und [05b](unterricht/strategie/05b.json) | Über welche Linie dringt der Turm ein? | Welcher Bauer sperrt die alte Route? |
+| [06a](unterricht/strategie/06a.json) und [06b](unterricht/strategie/06b.json) | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
+| [07a](unterricht/strategie/07a.json) und [07b](unterricht/strategie/07b.json) | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
+
 ## Eigene Aufgaben
 
 „Lernkarten · JSON“ liest eine einzelne UTF-8-Datei. Der Vorzug steht an erster Stelle. Nach ihm ist der Schüler am Zug. Weitere Antworten und Schülerzüge müssen sich abwechseln. Die letzte Aktion ist ein Schülerzug. Den Schlüssel für das Lernziel liefert data/skills.json. Ein erneuter Import derselben Stellung nach dem Vorzug meldet ein Duplikat.
