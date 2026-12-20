@@ -12137,7 +12137,9 @@ function details(s){
 }
 let observer,drag,suppressClick=false
 const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))
-function updateArrows(){
+function updateArrows(event){
+ // Scroll-Ereignisse können noch nach dem Wechsel von der Karte ans Brett eintreffen.
+ if(!root?.isConnected||event&&event.currentTarget!==$('.mapScroll'))return
  const area=$('.mapScroll')
  if(!area||!area.clientWidth)return
  const mx=area.scrollWidth-area.clientWidth,my=area.scrollHeight-area.clientHeight
@@ -12296,7 +12298,7 @@ document.addEventListener('keydown',e=>{
 },true)
 function unmount(){
  if(observer)observer.disconnect()
- if(root){root.onclick=null;root.remove()}
+ if(root){$('.mapScroll')?.removeEventListener('scroll',updateArrows);root.onclick=null;root.remove()}
  root=null
  drag=null
  suppressClick=false

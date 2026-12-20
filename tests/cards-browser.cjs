@@ -69,7 +69,11 @@ module.exports=async function cards(browser){
   await p.evaluate(()=>{tacA();tacA();tacA();tacStop()})
   assert.equal(await record(),prior)
   await p.locator('#trainingBack').click()
-  await p.evaluate(()=>goTab('train'))
+  await p.evaluate(()=>{
+   const map=document.querySelector('#hjAtlas .mapScroll')
+   goTab('train')
+   map?.dispatchEvent(new Event('scroll'))
+  })
   await minutes.click()
   await p.locator('#trainingStart').click()
   for(let i=1;i<=5;i++){
