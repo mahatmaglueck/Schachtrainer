@@ -2610,12 +2610,12 @@ async function checkPlaySelection(w){
     const f=parseFloat(el.style.left)/12.5,r=parseFloat(el.style.top)/12.5
     return String.fromCharCode(97+(board.__cgFlip?7-f:f))+(board.__cgFlip?r+1:8-r)
    }
-   const from=sq(layer.querySelector('.botTouch'))
+   const from=board.querySelector('cg-board piece .botTouch').parentElement.cgKey
    const targets=new Set(game.moves({square:from,verbose:true}).map(m=>m.to))
    const dots=[...layer.querySelectorAll('.botReach')]
    if(!targets.size||dots.length!==targets.size||dots.some(d=>!targets.has(sq(d))))return false
    SP.look()
-   return !board.querySelector('.botLift,.botLook')&&game.fen()===fen&&sel===selected&&CK.run===initial
+   return !board.querySelector('.botLift,.botLook,.botTouch')&&game.fen()===fen&&sel===selected&&CK.run===initial
   }finally{if(SP.look)SP.look();ls.set('ot-fx',saved)}
  })()`),true)
  // Botpartie mit Uhr: vier Werkzeuge, konkret ausgewählter Halbzug und privater Export.

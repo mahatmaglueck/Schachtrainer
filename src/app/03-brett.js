@@ -130,18 +130,21 @@ function botLook(g,duration){
  if(SP.look)SP.look()
  const layer=document.createElement('div')
  layer.className='cgfx botLook';layer.setAttribute('aria-hidden','true')
- const squares=new Set([from,...moves.filter(m=>m.from===from).map(m=>m.to)])
+ const touch=document.createElement('span')
+ touch.className='botTouch';touch.setAttribute('aria-hidden','true')
+ piece.append(touch)
+ const squares=new Set(moves.filter(m=>m.from===from).map(m=>m.to))
  for(const sq of squares){
   const el=document.createElement('span'),x=sq.charCodeAt(0)-97,y=8-Number(sq[1])
-  el.className=sq===from?'botTouch':g.get(sq)?'botReach occupied':'botReach'
+  el.className=g.get(sq)?'botReach occupied':'botReach'
   el.style.left=(board.__cgFlip?7-x:x)*12.5+'%'
   el.style.top=(board.__cgFlip?7-y:y)*12.5+'%'
   layer.append(el)
  }
- board.append(layer)
+ piece.closest('cg-container').append(layer)
  if(level==='voll'&&!REDUCED)piece.classList.add('botLift')
  const clear=()=>{
-  clearTimeout(timer);piece.classList.remove('botLift');layer.remove()
+  clearTimeout(timer);piece.classList.remove('botLift');touch.remove();layer.remove()
   if(SP.look===clear)SP.look=null
  }
  const timer=setTimeout(clear,duration)

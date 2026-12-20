@@ -1191,7 +1191,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .cgb coords.ranks coord{transform:none}
 /* Rückmeldung bei einem richtigen Zug */
 .botLook>span{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center}
-.botTouch{border-radius:var(--r-s);box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.botTouch{position:absolute;inset:0;pointer-events:none;border-radius:var(--r-s);box-shadow:inset 0 0 0 3px var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
 .botReach::after{content:'';width:18%;height:18%;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--art-grey0a85)}
 .botReach.occupied::after{width:85%;height:85%;background:transparent;box-shadow:inset 0 0 0 2px var(--gold)}
 @media(prefers-reduced-motion:no-preference){
