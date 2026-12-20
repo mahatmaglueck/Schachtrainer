@@ -1,0 +1,1207 @@
+[
+  {
+    "id": "piece.rook",
+    "area": "piece",
+    "stage": 1,
+    "label": "skill.piece.rook",
+    "requires": [],
+    "themes": [],
+    "detect": {
+      "motif": "piece.rook"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "piece.bishop",
+    "area": "piece",
+    "stage": 1,
+    "label": "skill.piece.bishop",
+    "requires": [],
+    "themes": [],
+    "detect": {
+      "motif": "piece.bishop"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "piece.knight.moves",
+    "area": "piece",
+    "stage": 1,
+    "label": "skill.piece.knight.moves",
+    "requires": [],
+    "themes": [],
+    "detect": {
+      "motif": "piece.knight.moves"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "piece.pawn",
+    "area": "piece",
+    "stage": 1,
+    "label": "skill.piece.pawn",
+    "requires": [],
+    "themes": [],
+    "detect": {
+      "motif": "piece.pawn"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "piece.queen",
+    "area": "piece",
+    "stage": 1,
+    "label": "skill.piece.queen",
+    "requires": [
+      "piece.rook",
+      "piece.bishop"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "piece.queen"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "king.safe",
+    "area": "king",
+    "stage": 1,
+    "label": "skill.king.safe",
+    "requires": [
+      "piece.rook",
+      "piece.bishop",
+      "piece.knight.moves",
+      "piece.pawn",
+      "piece.queen"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "king.safe"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "king.check",
+    "area": "king",
+    "stage": 1,
+    "label": "skill.king.check",
+    "requires": [
+      "king.safe"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "king.check"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "safety.hanging",
+    "area": "safety",
+    "stage": 1,
+    "label": "skill.safety.hanging",
+    "requires": [
+      "king.check"
+    ],
+    "themes": [
+      "hangingPiece"
+    ],
+    "detect": {
+      "motif": "hangingPiece"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:hangingPiece",
+      "own"
+    ]
+  },
+  {
+    "id": "mate.one",
+    "area": "mate",
+    "stage": 2,
+    "label": "skill.mate.one",
+    "requires": [
+      "king.check"
+    ],
+    "themes": [
+      "mateIn1"
+    ],
+    "detect": {
+      "motif": "mateIn1"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:mateIn1",
+      "own"
+    ]
+  },
+  {
+    "id": "special.castle",
+    "area": "special",
+    "stage": 2,
+    "label": "skill.special.castle",
+    "requires": [
+      "king.check"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "special.castle"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "special.enpassant",
+    "area": "special",
+    "stage": 2,
+    "label": "skill.special.enpassant",
+    "requires": [
+      "piece.pawn",
+      "king.check"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "special.enpassant"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "pawn.promote",
+    "area": "pawn",
+    "stage": 2,
+    "label": "skill.pawn.promote",
+    "requires": [
+      "piece.pawn",
+      "king.check"
+    ],
+    "themes": [
+      "promotion"
+    ],
+    "detect": {
+      "motif": "promotion"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:promotion",
+      "own"
+    ]
+  },
+  {
+    "id": "safety.save",
+    "area": "safety",
+    "stage": 2,
+    "label": "skill.safety.save",
+    "requires": [
+      "safety.hanging"
+    ],
+    "themes": [
+      "defensiveMove"
+    ],
+    "detect": {
+      "motif": "defensiveMove"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:defensiveMove",
+      "own"
+    ]
+  },
+  {
+    "id": "safety.trade",
+    "area": "safety",
+    "stage": 2,
+    "label": "skill.safety.trade",
+    "requires": [
+      "safety.hanging"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "safety.trade"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "opening.develop",
+    "area": "opening",
+    "stage": 2,
+    "label": "skill.opening.develop",
+    "requires": [
+      "safety.hanging",
+      "special.castle"
+    ],
+    "themes": [
+      "opening"
+    ],
+    "detect": {
+      "motif": "opening"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:opening",
+      "own"
+    ]
+  },
+  {
+    "id": "fork.knight",
+    "area": "fork",
+    "stage": 2,
+    "label": "skill.fork.knight",
+    "requires": [
+      "piece.knight.moves",
+      "safety.hanging"
+    ],
+    "themes": [
+      "fork"
+    ],
+    "detect": {
+      "motif": "fork",
+      "piece": "n"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:fork",
+      "own"
+    ]
+  },
+  {
+    "id": "fork.other",
+    "area": "fork",
+    "stage": 3,
+    "label": "skill.fork.other",
+    "requires": [
+      "safety.trade",
+      "fork.knight"
+    ],
+    "themes": [
+      "fork"
+    ],
+    "detect": {
+      "motif": "fork"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:fork",
+      "own"
+    ]
+  },
+  {
+    "id": "pin.absolute",
+    "area": "pin",
+    "stage": 3,
+    "label": "skill.pin.absolute",
+    "requires": [
+      "king.check",
+      "safety.trade"
+    ],
+    "themes": [
+      "pin"
+    ],
+    "detect": {
+      "motif": "pin"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:pin",
+      "own"
+    ]
+  },
+  {
+    "id": "mate.backrank",
+    "area": "mate",
+    "stage": 3,
+    "label": "skill.mate.backrank",
+    "requires": [
+      "mate.one",
+      "special.castle"
+    ],
+    "themes": [
+      "backRankMate"
+    ],
+    "detect": {
+      "motif": "backRankMate"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:backRankMate",
+      "own"
+    ]
+  },
+  {
+    "id": "mate.two",
+    "area": "mate",
+    "stage": 3,
+    "label": "skill.mate.two",
+    "requires": [
+      "mate.one"
+    ],
+    "themes": [
+      "mateIn2"
+    ],
+    "detect": {
+      "motif": "mateIn2"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:mateIn2",
+      "own"
+    ]
+  },
+  {
+    "id": "mate.prevent",
+    "area": "mate",
+    "stage": 3,
+    "label": "skill.mate.prevent",
+    "requires": [
+      "mate.one",
+      "safety.save"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "mate.prevent"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.king",
+    "area": "end",
+    "stage": 3,
+    "label": "skill.end.king",
+    "requires": [
+      "king.safe",
+      "safety.save"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.king"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.square",
+    "area": "end",
+    "stage": 3,
+    "label": "skill.end.square",
+    "requires": [
+      "pawn.promote",
+      "end.king"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.square"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.heavy",
+    "area": "end",
+    "stage": 3,
+    "label": "skill.end.heavy",
+    "requires": [
+      "mate.one",
+      "end.king"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.heavy"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "pin.relative",
+    "area": "pin",
+    "stage": 4,
+    "label": "skill.pin.relative",
+    "requires": [
+      "safety.trade",
+      "pin.absolute"
+    ],
+    "themes": [
+      "pin"
+    ],
+    "detect": {
+      "motif": "pin"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:pin",
+      "own"
+    ]
+  },
+  {
+    "id": "skewer.line",
+    "area": "skewer",
+    "stage": 4,
+    "label": "skill.skewer.line",
+    "requires": [
+      "safety.trade",
+      "pin.absolute"
+    ],
+    "themes": [
+      "skewer"
+    ],
+    "detect": {
+      "motif": "skewer"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:skewer",
+      "own"
+    ]
+  },
+  {
+    "id": "attack.discovered",
+    "area": "attack",
+    "stage": 4,
+    "label": "skill.attack.discovered",
+    "requires": [
+      "fork.other",
+      "pin.absolute"
+    ],
+    "themes": [
+      "discoveredAttack"
+    ],
+    "detect": {
+      "motif": "discoveredAttack"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:discoveredAttack",
+      "own"
+    ]
+  },
+  {
+    "id": "attack.doublecheck",
+    "area": "attack",
+    "stage": 4,
+    "label": "skill.attack.doublecheck",
+    "requires": [
+      "mate.two",
+      "attack.discovered"
+    ],
+    "themes": [
+      "doubleCheck"
+    ],
+    "detect": {
+      "motif": "doubleCheck"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:doubleCheck",
+      "own"
+    ]
+  },
+  {
+    "id": "trap.piece",
+    "area": "trap",
+    "stage": 4,
+    "label": "skill.trap.piece",
+    "requires": [
+      "safety.save",
+      "safety.trade"
+    ],
+    "themes": [
+      "trappedPiece"
+    ],
+    "detect": {
+      "motif": "trappedPiece"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:trappedPiece",
+      "own"
+    ]
+  },
+  {
+    "id": "file.open",
+    "area": "file",
+    "stage": 4,
+    "label": "skill.file.open",
+    "requires": [
+      "opening.develop"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "file.open"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.opposition",
+    "area": "end",
+    "stage": 4,
+    "label": "skill.end.opposition",
+    "requires": [
+      "end.king",
+      "end.square"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.opposition"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.passed",
+    "area": "end",
+    "stage": 4,
+    "label": "skill.end.passed",
+    "requires": [
+      "end.square",
+      "end.opposition"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.passed"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "deflect.guard",
+    "area": "deflect",
+    "stage": 5,
+    "label": "skill.deflect.guard",
+    "requires": [
+      "safety.trade",
+      "pin.relative"
+    ],
+    "themes": [
+      "deflection"
+    ],
+    "detect": {
+      "motif": "deflection"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:deflection",
+      "own"
+    ]
+  },
+  {
+    "id": "attract.target",
+    "area": "attract",
+    "stage": 5,
+    "label": "skill.attract.target",
+    "requires": [
+      "fork.other",
+      "skewer.line"
+    ],
+    "themes": [
+      "attraction"
+    ],
+    "detect": {
+      "motif": "attraction"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:attraction",
+      "own"
+    ]
+  },
+  {
+    "id": "overload.guard",
+    "area": "overload",
+    "stage": 5,
+    "label": "skill.overload.guard",
+    "requires": [
+      "safety.save",
+      "deflect.guard"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "overload.guard"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "intermezzo",
+    "area": "intermezzo",
+    "stage": 5,
+    "label": "skill.intermezzo",
+    "requires": [
+      "safety.trade",
+      "attack.discovered"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "intermezzo"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "mate.three",
+    "area": "mate",
+    "stage": 5,
+    "label": "skill.mate.three",
+    "requires": [
+      "mate.two",
+      "attack.doublecheck"
+    ],
+    "themes": [
+      "mateIn3"
+    ],
+    "detect": {
+      "motif": "mateIn3"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:mateIn3",
+      "own"
+    ]
+  },
+  {
+    "id": "king.exposed",
+    "area": "king",
+    "stage": 5,
+    "label": "skill.king.exposed",
+    "requires": [
+      "mate.two",
+      "mate.prevent"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "king.exposed"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "opening.plan",
+    "area": "opening",
+    "stage": 5,
+    "label": "skill.opening.plan",
+    "requires": [
+      "opening.develop",
+      "file.open"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "opening.plan"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.rook",
+    "area": "end",
+    "stage": 5,
+    "label": "skill.end.rook",
+    "requires": [
+      "file.open",
+      "end.passed"
+    ],
+    "themes": [
+      "endgame"
+    ],
+    "detect": {
+      "motif": "endgame"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:endgame",
+      "own"
+    ]
+  },
+  {
+    "id": "sacrifice.sound",
+    "area": "sacrifice",
+    "stage": 6,
+    "label": "skill.sacrifice.sound",
+    "requires": [
+      "deflect.guard",
+      "attract.target",
+      "intermezzo"
+    ],
+    "themes": [
+      "sacrifice"
+    ],
+    "detect": {
+      "motif": "sacrifice"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:sacrifice",
+      "own"
+    ]
+  },
+  {
+    "id": "defense.resource",
+    "area": "defense",
+    "stage": 6,
+    "label": "skill.defense.resource",
+    "requires": [
+      "mate.prevent",
+      "overload.guard",
+      "intermezzo"
+    ],
+    "themes": [
+      "defensiveMove"
+    ],
+    "detect": {
+      "motif": "defensiveMove"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "puzzles:defensiveMove",
+      "own"
+    ]
+  },
+  {
+    "id": "calc.candidates",
+    "area": "calc",
+    "stage": 6,
+    "label": "skill.calc.candidates",
+    "requires": [
+      "trap.piece",
+      "intermezzo"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "calc.candidates"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "calc.quiet",
+    "area": "calc",
+    "stage": 6,
+    "label": "skill.calc.quiet",
+    "requires": [
+      "mate.three",
+      "calc.candidates"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "calc.quiet"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "strategy.weakness",
+    "area": "strategy",
+    "stage": 6,
+    "label": "skill.strategy.weakness",
+    "requires": [
+      "file.open",
+      "opening.plan",
+      "calc.candidates"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "strategy.weakness"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.convert",
+    "area": "end",
+    "stage": 6,
+    "label": "skill.end.convert",
+    "requires": [
+      "end.heavy",
+      "end.passed",
+      "end.rook"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.convert"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "end.hold",
+    "area": "end",
+    "stage": 6,
+    "label": "skill.end.hold",
+    "requires": [
+      "end.rook",
+      "defense.resource"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "end.hold"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": false
+    },
+    "sources": [
+      "own"
+    ]
+  },
+  {
+    "id": "strategy.transition",
+    "area": "strategy",
+    "stage": 6,
+    "label": "skill.strategy.transition",
+    "requires": [
+      "sacrifice.sound",
+      "strategy.weakness",
+      "end.convert",
+      "end.hold"
+    ],
+    "themes": [],
+    "detect": {
+      "motif": "strategy.transition"
+    },
+    "mastery": {
+      "clean": 4,
+      "of": 5,
+      "days": 3,
+      "transfer": true,
+      "trainer": true
+    },
+    "sources": [
+      "own"
+    ]
+  }
+]

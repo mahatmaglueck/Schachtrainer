@@ -114,3 +114,4 @@ for (const f of legal) { const r = ctx.ENG.best(f, 1e9, 3); const exp = new ctx.
 if (bad) { console.error(bad + ' Engine-Test(s) fehlgeschlagen'); process.exit(1) }
 console.log('Alle Engine-Tests bestanden');
 require('./content184.cjs')
+require('./diagnose184.cjs')

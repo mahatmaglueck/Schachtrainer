@@ -135,7 +135,7 @@ function srvMotifs(s){
   if(i>0&&a.best&&a.best===a.pv?.[0]&&a.best!==GV.uci[i]&&ex.length<12)
    ex.push({t:type,ply:i,fen:GV.fens[i-1],pre:GV.uci[i-1],best:a.best,mine:GV.uci[i],...(b.best?{reply:b.best}:{}),loss:Math.round(Math.max(0,c.drop)*50)})
  })
- if(assessed)Object.assign(s,{src:'app',mot})
+ if(assessed)Object.assign(s,{src:'app',mot,mot2:lpAnalyse(GV,myMove)})
  if(ex.length)s.ex=ex
  // 1.70.0: Gelegenheiten je Fehlerart in sicher bewerteten eigenen Zügen (für die Anwendung in späteren Partien).
  const checked=[]

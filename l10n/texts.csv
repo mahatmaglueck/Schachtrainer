@@ -1067,3 +1067,58 @@ lp.publish,Anmerkung freigeben,Approve comment,Aprobar comentario,Valider la not
 lp.revoke,Zurückziehen,Withdraw,Retirar,Retirer,Retirar,撤回,Отозвать,Intrekken,Ritira,Wycofaj,取り消す
 lp.github,Anonymen Entwurf auf GitHub öffnen,Open anonymous draft on GitHub,Abrir borrador anónimo en GitHub,Ouvrir un brouillon anonyme sur GitHub,Abrir rascunho anônimo no GitHub,在 GitHub 上打开匿名草稿,Открыть анонимный черновик на GitHub,Anoniem concept op GitHub openen,Apri bozza anonima su GitHub,Otwórz anonimowy szkic na GitHub,GitHub で匿名の下書きを開く
 lp.submit,Gespeichert,Saved,Guardado,Enregistré,Guardado,已保存,Сохранено,Opgeslagen,Salvato,Zapisano,保存しました
+skill.piece.rook,Turm ziehen,Rook,Torre,Tour,Torre,车,Ладья,Toren,Torre,Wieża,ルーク
+skill.piece.bishop,Läufer ziehen,Bishop,Alfil,Fou,Bispo,象,Слон,Loper,Alfiere,Goniec,ビショップ
+skill.piece.knight.moves,Springer ziehen,Knight,Caballo,Cavalier,Cavalo,马,Конь,Paard,Cavallo,Skoczek,ナイト
+skill.piece.pawn,Bauer ziehen,Pawn,Peón,Pion,Peão,兵,Пешка,Pion,Pedone,Pion,ポーン
+skill.piece.queen,Dame ziehen,Queen,Dama,Dame,Dama,后,Ферзь,Dame,Donna,Hetman,クイーン
+skill.king.safe,König sicher ziehen,King safety,Seguridad del rey,Sécurité du roi,Segurança do rei,王的安全,Безопасность короля,Koningsveiligheid,Sicurezza del re,Bezpieczeństwo króla,キングの安全
+skill.king.check,Schach abwehren,Check,Jaque,Échec,Xeque,将军,Шах,Schaak,Scacco,Szach,チェック
+skill.safety.hanging,Ungedeckte Figur erkennen,Hanging piece,Pieza suelta,Pièce en prise,Peça solta,悬子,Под боем,Hangend stuk,Pezzo in presa,Wisząca figura,浮き駒
+skill.mate.one,Matt in einem Zug,Mate in one,Mate en uno,Mat en un,Mate em um,一步杀,Мат в один,Mat in één,Matto in una,Mat w jednym,1手メイト
+skill.special.castle,Rochieren,Castling,Enroque,Roque,Roque,易位,Рокировка,Rokade,Arrocco,Roszada,キャスリング
+skill.special.enpassant,En passant schlagen,En passant,Al paso,En passant,En passant,吃过路兵,На проходе,En passant,En passant,Bicie w przelocie,アンパッサン
+skill.pawn.promote,Umwandlungsfigur wählen,Promotion,Promoción,Promotion,Promoção,升变,Превращение,Promotie,Promozione,Promocja,昇格
+skill.safety.save,Angegriffene Figur retten,Save a piece,Salvar pieza,Sauver une pièce,Salvar peça,救子,Спасение фигуры,Stuk redden,Salvare un pezzo,Ratowanie figury,駒を守る
+skill.safety.trade,Abtausch zählen,Exchanges,Cambios,Échanges,Trocas,兑子,Размены,Ruilen,Cambi,Wymiany,交換
+skill.opening.develop,Zentrum und Entwicklung,Development,Desarrollo,Développement,Desenvolvimento,出子,Развитие,Ontwikkeling,Sviluppo,Rozwój,展開
+skill.fork.knight,Springergabel erkennen,Knight fork,Horquilla de caballo,Fourchette du cavalier,Garfo de cavalo,马双攻,Вилка конём,Paardvork,Forchetta di cavallo,Widełki skoczkiem,ナイトフォーク
+skill.fork.other,Doppelangriff anderer Figuren,Fork,Ataque doble,Fourchette,Garfo,双攻,Вилка,Vork,Forchetta,Widełki,フォーク
+skill.pin.absolute,Absolute Fesselung nutzen,Absolute pin,Clavada absoluta,Clouage absolu,Cravada absoluta,绝对牵制,Абсолютная связка,Absolute penning,Inchiodatura assoluta,Związanie bezwzględne,絶対ピン
+skill.mate.backrank,Grundreihenmatt,Back rank mate,Mate del pasillo,Mat du couloir,Mate do corredor,底线杀,Мат на последней горизонтали,Mat achter de paaltjes,Matto del corridoio,Mat na ostatniej linii,バックランクメイト
+skill.mate.two,Matt in zwei Zügen,Mate in two,Mate en dos,Mat en deux,Mate em dois,两步杀,Мат в два,Mat in twee,Matto in due,Mat w dwóch,2手メイト
+skill.mate.prevent,Mattdrohung abwehren,Prevent mate,Evitar mate,Éviter le mat,Evitar mate,防杀,Защита от мата,Mat voorkomen,Evitare il matto,Obrona przed matem,メイト防止
+skill.end.king,König aktivieren,Active king,Rey activo,Roi actif,Rei ativo,活跃王,Активный король,Actieve koning,Re attivo,Aktywny król,キングの活用
+skill.end.square,Quadratregel anwenden,Rule of the square,Regla del cuadrado,Règle du carré,Regra do quadrado,方形法则,Правило квадрата,Vierkantregel,Regola del quadrato,Reguła kwadratu,正方形の法則
+skill.end.heavy,Mit Turm oder Dame mattsetzen,Heavy piece mate,Mate con pieza mayor,Mat avec pièce lourde,Mate com peça pesada,重子杀王,Мат тяжёлой фигурой,Mat met zwaar stuk,Matto con pezzo pesante,Mat ciężką figurą,大駒のメイト
+skill.pin.relative,Relative Fesselung,Relative pin,Clavada relativa,Clouage relatif,Cravada relativa,相对牵制,Относительная связка,Relatieve penning,Inchiodatura relativa,Związanie względne,相対ピン
+skill.skewer.line,Spieß erkennen,Skewer,Enfilada,Enfilade,Espeto,串击,Сквозной удар,Röntgenaanval,Infilata,Szpila,スキュア
+skill.attack.discovered,Abzugsangriff,Discovered attack,Descubierta,Découverte,Descoberta,闪击,Вскрытое нападение,Aftrekaanval,Scoperta,Atak z odsłony,開き攻撃
+skill.attack.doublecheck,Doppelschach,Double check,Jaque doble,Échec double,Xeque duplo,双将,Двойной шах,Dubbelschaak,Scacco doppio,Podwójny szach,ダブルチェック
+skill.trap.piece,Figur einsperren,Trapped piece,Pieza atrapada,Pièce piégée,Peça presa,困子,Ловушка,Opgesloten stuk,Pezzo intrappolato,Złapana figura,捕まった駒
+skill.file.open,Offene Linie besetzen,Open file,Columna abierta,Colonne ouverte,Coluna aberta,开放线,Открытая линия,Open lijn,Colonna aperta,Otwarta linia,オープンファイル
+skill.end.opposition,Opposition gewinnen,Opposition,Oposición,Opposition,Oposição,对王,Оппозиция,Oppositie,Opposizione,Opozycja,オポジション
+skill.end.passed,Freibauern bilden und stoppen,Passed pawn,Peón pasado,Pion passé,Peão passado,通路兵,Проходная,Vrijpion,Pedone passato,Wolny pion,パスポーン
+skill.deflect.guard,Verteidiger ablenken,Deflection,Desviación,Déviation,Desvio,引离,Отвлечение,Afleiden,Deviazione,Odciągnięcie,そらし
+skill.attract.target,Figur hinlenken,Attraction,Atracción,Attraction,Atração,引入,Завлечение,Lokken,Attrazione,Zwabienie,誘導
+skill.overload.guard,Überlastung erkennen,Overload,Sobrecarga,Surcharge,Sobrecarga,过载,Перегрузка,Overbelasting,Sovraccarico,Przeciążenie,過負荷
+skill.intermezzo,Zwischenzug finden,Intermediate move,Intermedia,Coup intermédiaire,Intermediário,中间着,Промежуточный ход,Tussenzet,Intermedia,Ruch pośredni,中間手
+skill.mate.three,Matt in drei Zügen,Mate in three,Mate en tres,Mat en trois,Mate em três,三步杀,Мат в три,Mat in drie,Matto in tre,Mat w trzech,3手メイト
+skill.king.exposed,Offenen König angreifen,Exposed king,Rey expuesto,Roi exposé,Rei exposto,暴露的王,Открытый король,Blootgestelde koning,Re esposto,Odsłonięty król,露出したキング
+skill.opening.plan,Eröffnungsplan begründen,Opening plan,Plan de apertura,Plan d’ouverture,Plano de abertura,开局计划,План дебюта,Openingsplan,Piano di apertura,Plan debiutowy,序盤の計画
+skill.end.rook,Turm und Freibauer,Rook ending,Final de torres,Finale de tours,Final de torres,车残局,Ладейный эндшпиль,Toreneindspel,Finale di torri,Wieżówka,ルーク終盤
+skill.sacrifice.sound,Opfer berechnen,Sacrifice,Sacrificio,Sacrifice,Sacrifício,弃子,Жертва,Offer,Sacrificio,Ofiara,犠牲
+skill.defense.resource,Verteidigungsressource,Defence,Defensa,Défense,Defesa,防守,Защита,Verdediging,Difesa,Obrona,防御
+skill.calc.candidates,Kandidaten vergleichen,Candidates,Candidatas,Candidats,Candidatos,候选着,Кандидаты,Kandidaten,Candidate,Kandydaci,候補手
+skill.calc.quiet,Stillen Zug finden,Quiet move,Jugada tranquila,Coup calme,Lance calmo,静着,Тихий ход,Stille zet,Mossa tranquilla,Cichy ruch,静かな手
+skill.strategy.weakness,Schwäche ausnutzen,Weakness,Debilidad,Faiblesse,Fraqueza,弱点,Слабость,Zwakte,Debolezza,Słabość,弱点
+skill.end.convert,Vorteil verwerten,Conversion,Conversión,Conversion,Conversão,兑现优势,Реализация,Verzilveren,Conversione,Realizacja,勝ち切り
+skill.end.hold,Remis retten,Hold a draw,Salvar tablas,Sauver la nulle,Salvar empate,守和,Спасение ничьей,Remise houden,Salvare la patta,Obrona remisu,引き分けの維持
+skill.strategy.transition,Übergang ins Endspiel,Transition,Transición,Transition,Transição,转换,Переход,Overgang,Transizione,Przejście,移行
+lp.cases,{n}× in {g} Partien,{n}× in {g} games,{n}× en {g} partidas,{n}× en {g} parties,{n}× em {g} partidas,{g}局中{n}次,{n}× за {g} партий,{n}× in {g} partijen,{n}× in {g} partite,{n}× w {g} partiach,{g}局で{n}回
+lp.why,Was war schwierig?,What was difficult?,¿Qué fue difícil?,Quelle difficulté ?,O que foi difícil?,难点是什么？,В чём трудность?,Wat was lastig?,Cosa era difficile?,Co było trudne?,何が難しかった？
+lp.miss,Übersehen,Missed it,No lo vi,Pas vu,Não vi,没看到,Не заметил(а),Gemist,Non visto,Przeoczenie,見落とし
+lp.calc,Verrechnet,Miscalculation,Error de cálculo,Erreur de calcul,Erro de cálculo,计算错误,Ошибка расчёта,Rekenfout,Errore di calcolo,Błąd obliczeń,読み違い
+lp.rush,Zeitdruck,Time trouble,Apuros de tiempo,Manque de temps,Falta de tempo,时间紧迫,Цейтнот,Tijdnood,Poco tempo,Niedoczas,時間不足
+lp.rule,Regel unbekannt,Unfamiliar rule,Regla desconocida,Règle inconnue,Regra desconhecida,不知道规则,Неизвестное правило,Onbekende regel,Regola sconosciuta,Nieznana zasada,知らないルール
+lp.other,Etwas anderes,Something else,Otra cosa,Autre,Outro,其他,Другое,Iets anders,Altro,Inny powód,その他
