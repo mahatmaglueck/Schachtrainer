@@ -2209,7 +2209,9 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 .classLinks{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-block:var(--sp-3);align-items:center}
 .classLinks .vgbox{width:100%}
 .classForms .btn,.classLinks :is(.btn,.pvlink){min-width:0;max-width:100%;white-space:normal;height:auto;min-height:var(--tap);overflow-wrap:anywhere;padding:var(--sp-2)}
-.classForms .btn{min-height:4rem;font-weight:var(--fw-b)}
+#trainingFree .classForms button.btn{min-height:max(56px,4rem);font-weight:var(--fw-b);width:100%;margin:0}
+#trainingFree .classLinks button,#trainingFree .lpTimes button{min-height:44px}
+#trainingFree,#today .trainingTasks,#classWeek{min-width:0;max-width:100%;box-sizing:border-box}
 #classNote textarea{width:100%;color:var(--ink);background:var(--card);font:inherit}
 #tacHeading #otitle{white-space:normal;overflow-wrap:anywhere;height:auto}
 @media(max-width:359px){.classForms{grid-template-columns:1fr}}

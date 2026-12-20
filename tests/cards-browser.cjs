@@ -5,7 +5,7 @@ module.exports=async function cards(browser){
  seed({state:{lm:{},endg:{}},hero:{done:{dorf1:1},pro:true,stgV:1,stg:6}})
  const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE'})
  const errors=[],results=[]
- p.on('pageerror',e=>errors.push(e.message))
+ p.on('pageerror',e=>errors.push(e.stack||e.message))
  p.on('request',r=>{if(r.url().includes('/tactics/result'))results.push(r.url())})
  p.setDefaultTimeout(10000)
  try{

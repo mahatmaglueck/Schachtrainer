@@ -509,10 +509,15 @@ async function capture(browser,width,height,theme){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
       const tiles=[...document.querySelectorAll('#trainingFree .classForms button')]
-      return tiles.length!==3||tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)||document.documentElement.scrollWidth>innerWidth+1||
-       !!document.querySelector('#trainingFree :is(details,select,[role=menu])')||document.querySelectorAll('#classWeek .trWeek>span').length!==7
+      const defects=[]
+      if(tiles.length!==3)defects.push('Kacheln '+tiles.length)
+      for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
+      if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
+      if(document.querySelector('#trainingFree :is(details,select,[role=menu])'))defects.push('Auswahl')
+      if(document.querySelectorAll('#classWeek .trWeek>span').length!==7)defects.push('Woche')
+      return defects
      })
-     if(bad)issues.push('Unterricht '+w)
+     if(bad.length)issues.push('Unterricht '+w+' '+JSON.stringify(bad))
     }
     await page.setViewportSize({width,height})
 
@@ -811,12 +816,13 @@ async function breiten(browser){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
+  if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){failures.push(['Unterricht',e.stack])}
   await require('./pgn-browser.cjs')(browser,out)
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
   if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
   if(!process.env.ONLY){await prologue(browser,390,844,'dark')
-  await breiten(browser);try{await require('./cards-browser.cjs')(browser)}catch(e){failures.push(['Unterricht',e.stack])}}
+  await breiten(browser)}
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))
