@@ -93,7 +93,7 @@ function studyLoad(){
  const line=Array.isArray(mv)?mv:null,move=line?line[0]:mv
  // help, tried und shown gelten nur für diese Stellung. Die Prüfungsrunde steht getrennt in s.res.
  Object.assign(s,{id,move,line,goal,reply,newTransfer:false,step:0,g:OPEN[id]?openBoard(id):new Chess(s.entry?fen:fen+' - - 0 1'),theme:OPEN[id]?.theme||null,wrong:false,helped:false,why:null,help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
- s.position=thinkFen(s.g.fen())
+ s.reportFen=s.g.fen();s.position=thinkFen(s.reportFen)
  if(!s.entry){
   const log=HJ.s.study||={}
   if(STUDY_MIRROR[id]){
@@ -242,6 +242,7 @@ function studyCard(){
   info.textContent=T(practice?'exam.again':'exam.rule')
   if(practice||!s.done)ot.append(info)
  }
+ if(s.done&&!exam)lpReport(ot,s.reportFen,s.move)
  if(s.done&&s.shown&&!s.entry){
   const p=document.createElement('p');p.className='hint';p.textContent=T('skill.round');ot.append(p)
   extRow('',T('skill.retry'),'b');$('prepa').classList.add('hide');return

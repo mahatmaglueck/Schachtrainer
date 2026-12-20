@@ -38,6 +38,7 @@ function loadGame(txt){
  const parsed=parseGamePgn(txt);
  if(typeof parsed==='string')return parsed;
  const {t,headers,san,fens,uci}=parsed;
+ GV.trainerNotes=lpReadNotes(txt);GV.clockData=lpReadClocks(txt)
  Object.assign(GV,{loaded:true,id:hash(fens[0]+san.join(' ')),headers,san,uci,fens,i:0,an:[],cls:[],sub:'review',drill:null,chat:[]});
  GV.srvId=null;GV.op=detectOpening(fens[0],uci,headers);if(GV.op)log('Eröffnung',`${GV.op.line.name} erkannt · ${GV.op.dev===null?'Hauptvariante komplett gespielt':'Theorie verlassen bei Halbzug '+(GV.op.dev+1)}`);
  // Eigene Farbe: über bekannte eigene Namen (zuletzt gewählter Name, Lichess-/Chess.com-Konto) erkennen
