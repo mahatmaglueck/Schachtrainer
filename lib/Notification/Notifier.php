@@ -63,7 +63,7 @@ class Notifier implements INotifier {
 				'review' => $t('bell.msg.review'),
 				'rival' => $t('mentor.rival', ['n'=>JourneyPlan::NAMES[$id] ?? $id]).' '.$cue,
 				'event' => $t('mentor.event'),
-				'pause' => $voice.$t('mentor.warm').'. '.$cue,
+				'pause' => $id === 'cards' ? $t('lp.due') : $voice.$t('mentor.warm').'. '.$cue,
 				'coach' => in_array($id, JourneyPlan::MENTORS, true)
 					? JourneyPlan::NAMES[$id].' · '.$t('mentor.coach').'. '.$t($id === 'fridolin' ? 'think.fridolin' : 'lesson.'.$id)
 					: $t('mentor.coach'),

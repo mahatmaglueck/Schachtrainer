@@ -111,7 +111,7 @@ function tvDevelopment(){
  const old=HCH.map(c=>hjChapterSkills(c,true)).filter(Boolean)
  const transfers=Object.values(HJ.s.chain?.items||{}).filter(x=>x.transfer).sort((a,b)=>b.transfer.t-a.transfer.t).slice(0,3)
  const milestones=chainHistory()+transfers.map(x=>`<p class="tvPartNote"><b>${esc(chainTopic(x))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`).join('')+tvMilestones(log)+(old.length?`<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`:'')
- const progress=milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
+ const progress=lpGains()+milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
  const begin=`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p><button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button>`
  const panels={
   skills:part('skills',skills,groups.solo?'prof.part.skills':'prof.emptyTitle'),

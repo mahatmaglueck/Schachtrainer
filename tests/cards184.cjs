@@ -22,3 +22,10 @@ assert(ctx.lpRating(undefined,1200,1).r>1200)
 assert(ctx.lpRating(undefined,1200,0).r<1200)
 s.cards[plan[4].key]={...good,id:plan[4].id}
 assert.equal(ctx.lpPlan(s,good.next,[])[0].key,plan[4].key)
+vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/60-transfer.js','utf8'),ctx)
+const games=Array.from({length:20},(_,i)=>({source:'lichess',result:'1-0',my_color:'w',time_control:'600+0',played_at:i+1,summary:{mot2:{moves:60,events:[{id:8,loss:i<10?180:0}]}}}))
+const result=ctx.lpCompare(games,8,11000)
+assert(result.transfer&&result.high<0)
+assert.equal(ctx.lpCompare(games.slice(1),8,11000).low,undefined)
+games[0].time_control='300+0'
+assert.equal(ctx.lpCompare(games,8,11000).low,undefined)

@@ -27,7 +27,11 @@ checkAlert(!isset(eventsAt('2026-12-24',['nar'=>['bett'=>1798070400000]])['end-b
 $hero = ['riv'=>['ben'=>['lv'=>1,'next'=>123], 'kai'=>['lv'=>3,'next'=>123], 'vera'=>['lv'=>1,'next'=>123,'locked'=>true]],
 	'exam'=>['erna'=>'alt','theo'=>'ok'],'cnt'=>['tac'=>101],'day'=>['d'=>'2026-03-01']];
 $events = eventsAt('2026-03-08',$hero);
-checkAlert(array_keys($events) === ['rival-ben-123','coach-theo','pause-2026-03-01'], 'eligible only');
+checkAlert(array_keys($events) === ['rival-ben-123','coach-theo'], 'inactivity alone is not a learning event');
+$hero['lp'] = ['minutes'=>5, 'cards'=>[['next'=>'2026-03-08']]];
+checkAlert(isset(eventsAt('2026-03-08',$hero)['cards-2026-03-08']), 'due learning cards');
+checkAlert(!isset(eventsAt('2026-03-07',$hero)['cards-2026-03-08']), 'future cards');
+unset($hero['lp']);
 $hero['trainDays'] = [intdiv(strtotime('2026-03-07 UTC'),86400)=>1];
 checkAlert(!isset(eventsAt('2026-03-08',$hero)['pause-2026-03-01']), 'recent training');
 checkAlert(!isset(eventsAt('2026-02-28',['done'=>['win2'=>1]])['end-winter-2025']), 'completed winter');

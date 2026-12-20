@@ -39,6 +39,8 @@ class AlertController extends Controller {
 		$old = json_decode($this->config->getUserValue($uid, $app, 'alerts', '{}'), true);
 		$hero = json_decode($this->config->getUserValue($uid, $app, 'hero', '{}'), true);
 		$now = new \DateTimeImmutable('now', new \DateTimeZone($s['zone']));
+		$hero = is_array($hero) ? $hero : [];
+		$hero['lp'] = json_decode($this->config->getUserValue($uid, $app, 'st_lp', '{}'), true);
 		$events = JourneyPlan::events($hero ?: [], $now);
 		foreach ($s['types'] as $type) {
 			// Keine rückwirkenden Meldungen beim Aktivieren einer Kategorie.
