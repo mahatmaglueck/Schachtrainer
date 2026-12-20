@@ -117,7 +117,37 @@ function curFullFen(){try{if(mode==='learn'||mode==='drill')return lineFullFen(l
 function parse(f){const B={};f.split('/').forEach((row,ri)=>{let c=0;for(const ch of row){if(/\d/.test(ch))c+=+ch;else{B[sqn(c,7-ri)]=ch;c++}}});return B}
 /* Reise: „einmal mit Erklärung durchspielen“ zählt, sobald das Ende der Variante erreicht ist */
 let hjLearnKey=null;function hjLearnEnd(){try{if(olActive()){olLearnEnd();return}if(mode!='learn'||!line||ply<line.san.length)return;const st=hjMis('line');if(!st||st.task.mode!='learn')return;const k=st.k+'|'+line.name;if(hjLearnKey==k)return;hjLearnKey=k;hjCount('line',{help:true})}catch(e){stErr(e)}}
-function draw(){olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
+// Eine Figur und ihre legalen Ziele zeigen, ohne die Brettauswahl zu ändern.
+function botLook(g,duration){
+ const board=$('board'),level=fxLevel()
+ if(level==='aus'||vwOk()||document.hidden||board.__cg?.state.draggable.current)return
+ const moves=g.moves({verbose:true})
+ const sources=[...new Set(moves.map(m=>m.from))]
+ if(sources.length<2)return
+ const from=sources[Math.floor(Math.random()*sources.length)]
+ const piece=[...board.querySelectorAll('cg-board piece')].find(p=>p.cgKey===from)
+ if(!piece)return
+ if(SP.look)SP.look()
+ const layer=document.createElement('div')
+ layer.className='cgfx botLook';layer.setAttribute('aria-hidden','true')
+ const squares=new Set([from,...moves.filter(m=>m.from===from).map(m=>m.to)])
+ for(const sq of squares){
+  const el=document.createElement('span'),x=sq.charCodeAt(0)-97,y=8-Number(sq[1])
+  el.className=sq===from?'botTouch':g.get(sq)?'botReach occupied':'botReach'
+  el.style.left=(board.__cgFlip?7-x:x)*12.5+'%'
+  el.style.top=(board.__cgFlip?7-y:y)*12.5+'%'
+  layer.append(el)
+ }
+ board.append(layer)
+ if(level==='voll'&&!REDUCED)piece.classList.add('botLift')
+ const clear=()=>{
+  clearTimeout(timer);piece.classList.remove('botLift');layer.remove()
+  if(SP.look===clear)SP.look=null
+ }
+ const timer=setTimeout(clear,duration)
+ SP.look=clear
+}
+function draw(){if(SP.look)SP.look();olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
  try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
  const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';const mini=mode=='mini';if(mini)Object.assign(mk,mgMarks());

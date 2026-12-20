@@ -3,6 +3,7 @@
 ## 1.82.6 – 2026-12-20
 - Bots teilen ihre Bedenkzeit nach Restzeit, Zuschlag und Stellung ein. Buchzüge und erzwungene Antworten sind schneller. Ohne Uhr bleibt das Tempo gleich.
 - Unter einer Minute steigt die Wahrscheinlichkeit einer ungenauen Zugwahl. Höhere Spielstärke und Zeitzuschlag dämpfen den Effekt.
+- Während der Bedenkzeit berühren Bots gelegentlich eine Figur und zeigen ihre legalen Ziele. Die Geste wird in Zeitnot häufiger und lässt sich mit den Bretteffekten abschalten.
 - Beim Fortsetzen läuft die richtige Uhr sofort weiter. Nach Zeitablauf oder Partieende werden verspätete Züge verworfen.
 
 ## 1.82.5 – 2026-12-20

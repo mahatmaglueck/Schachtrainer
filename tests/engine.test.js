@@ -139,6 +139,10 @@ console.log('Alle Engine-Tests bestanden');
  const forced=new Chess('7k/8/6K1/8/8/8/8/7R b - - 0 1')
  assert.equal(forced.moves().length,1)
  assert.equal(botRushMove(forced.fen(),'h8g8',600),'h8g8')
+ assert.ok(botLookChance(600,false,600000,0)>botLookChance(1500,false,600000,0))
+ assert.equal(botLookChance(1900,false,600000,0),0)
+ assert.ok(botLookChance(1900,true,600000,0)>0)
+ assert.ok(botLookChance(1900,false,5000,5000)>botLookChance(1900,false,30000,5000))
  const budget=(left,ply,choices,check=false,book=false)=>ckBotBudget(left,5000,ply,choices,check,book,'vera')
  for(const inc of [0,5000]){
   let left=600000
@@ -155,11 +159,12 @@ console.log('Alle Engine-Tests bestanden');
  const SP={said:{}},PG={},CK={run:'b',last:0,t:{b:600000},inc:5000},window={}
  const mode='play',view='spiel',curChar=()=>({id:'vera',elo:1900,bl:0}),charBook=()=>book?{u:'e7e5',l:{name:'Buch'}}:null
  let game,thinking,now,timed,expired
- const queue=[],setTimeout=(fn,ms)=>queue.push([fn,ms]),performance={now:()=>now}
- const ckFmt=String,$=()=>({textContent:''}),think=(fen,ms,callback)=>callback('e7e5')
+ const queue=[],setTimeout=(fn,ms)=>queue.push([fn,now+ms]),performance={now:()=>now}
+ let gestures=0
+ const botLook=()=>gestures++,ckFmt=String,$=()=>({textContent:''}),think=(fen,ms,callback)=>callback('e7e5')
  const ckOn=()=>timed,ckLeft=()=>CK.t.b-now,ckTick=()=>{expired=true}
  const pickSay=()=>'',trace=()=>{},afterMove=()=>true
- function tick(){const [fn,ms]=queue.shift();now+=ms;fn()}
+ function tick(){const [fn,at]=queue.sort((a,b)=>a[1]-b[1]).shift();now=Math.max(now,at);fn()}
  for(const state of ['normal','off','resign','expired','replace']){
   game=new Chess();game.move('e4');thinking=true;now=0;timed=state!=='off';PG.over=null
   charMove();tick()
@@ -181,6 +186,8 @@ console.log('Alle Engine-Tests bestanden');
   while(queue.length)tick()
   assert.equal(game.history().length,2)
   assert.equal(game.history()[1]!=='e5',change)
+  assert.equal(gestures,change?1:0)
+  if(change)assert.equal(now,ckBotBudget(remaining,5000,1,20,false,false,'vera',roll))
  }
  `,env)
  console.log('ok   Bot-Uhr, Vera 10+5 und 10+0, Zeitnot und verspätete Züge')

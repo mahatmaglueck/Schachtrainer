@@ -94,6 +94,12 @@ function botRushMove(fen,mv,elo){
  }
  return mv
 }
+// Eigene, rein visuelle Auswahl ohne Zugriff auf den berechneten Zug.
+function botLookChance(elo,hard,left,inc){
+ const novice=Math.max(0,Math.min(1,(1900-(elo||1200))/1300))
+ const rush=Math.max(0,1-left/60000)/(1+inc/10000)
+ return Math.min(.9,.06*Number(hard)+.43*novice+.11*Number(hard)*novice+.55*rush)
+}
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
  const token=SP.moveToken={},fen0=game.fen(),color=game.turn()
@@ -109,11 +115,23 @@ function charMove(){
    if(rushed!==mv){mv=rushed;say='';info=c.n+' · '+ckFmt(ckLeft(color))}
   }
   const delay=target-(performance.now()-start)
+  if(timed&&delay>=600&&choices>1&&!bookMove){
+   const left=ckLeft(color),hard=game.in_check()||choices>=36||game.moves().filter(s=>/[x+]/.test(s)).length>=4
+   if(Math.random()<botLookChance(c.elo,hard,left,CK.inc)){
+    const duration=Math.min(left<15000?480:1150,delay*.53)
+    const wait=Math.min(delay*.32,4000)
+    setTimeout(()=>{
+     if(active()&&performance.now()+duration<start+target&&ckLeft(color)>duration)
+      botLook(game,duration)
+    },wait)
+   }
+  }
   if(delay>0)setTimeout(()=>commit(mv,info,say),delay)
   else commit(mv,info,say)
  }
  const commit=(mv,info,say)=>{
   if(!active())return
+  if(SP.look)SP.look()
   if(timed&&ckLeft(color)<=0){ckTick();return}
   const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
  if(c.id=='schatten'&&(!SH.none||Date.now()-SH.t>3e5)&&window.__SERVER&&typeof api=='function'){shLoad().then(d=>{if(!active())return;if(d&&!SH.none)shadowMove(d,play);else{SH.none=true;SH.t=SH.t||Date.now();charMove()}});return}

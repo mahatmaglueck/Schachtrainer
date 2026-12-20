@@ -252,6 +252,7 @@ function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
  SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
+ if(SP.look)SP.look()
  vgRestore()
  rnEpoch++;if(mode==='match')tchLeave()
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}

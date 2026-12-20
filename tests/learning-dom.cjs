@@ -2596,6 +2596,28 @@ async function checkPlaySelection(w){
  assert.ok(!sel())
  assert.equal(run("game.history().join(' ')+'|'+side+'|'+CK.tc+'|'+CK.t.w+'|'+CK.t.b"),'e4 e5 Nf3 Nc6|w|10+5|582000|591000')
  assert.equal(run('CK.run'), 'w', 'Beim Fortsetzen läuft die Uhr der ziehenden Seite')
+ // Die Geste belegt nur legale Ziele. Sie verändert weder Zugrecht noch Auswahl.
+ await new Promise(resolve=>w.requestAnimationFrame(resolve))
+ assert.equal(run(`(()=>{
+  const saved=ls.get('ot-fx','voll'),fen=game.fen(),selected=sel,initial=CK.run
+  try{
+   ls.set('ot-fx','aus');botLook(game,900)
+   if(SP.look)return false
+   ls.set('ot-fx','voll');botLook(game,900)
+   const board=$('board'),layer=board.querySelector('.botLook')
+   if(!layer||layer.getAttribute('aria-hidden')!=='true')return false
+   const sq=el=>{
+    const f=parseFloat(el.style.left)/12.5,r=parseFloat(el.style.top)/12.5
+    return String.fromCharCode(97+(board.__cgFlip?7-f:f))+(board.__cgFlip?r+1:8-r)
+   }
+   const from=sq(layer.querySelector('.botTouch'))
+   const targets=new Set(game.moves({square:from,verbose:true}).map(m=>m.to))
+   const dots=[...layer.querySelectorAll('.botReach')]
+   if(!targets.size||dots.length!==targets.size||dots.some(d=>!targets.has(sq(d))))return false
+   SP.look()
+   return !board.querySelector('.botLift,.botLook')&&game.fen()===fen&&sel===selected&&CK.run===initial
+  }finally{if(SP.look)SP.look();ls.set('ot-fx',saved)}
+ })()`),true)
  // Botpartie mit Uhr: vier Werkzeuge, konkret ausgewählter Halbzug und privater Export.
  assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['botEnd','cohint','botShare','botNotes'])
  q('#botEnd').click()

@@ -691,6 +691,26 @@ async function capture(browser,width,height,theme){
   await page.locator('#ngno').click()
   await page.evaluate(()=>{goTab('spielen');renderChars()})
   if(await page.locator('#scur [data-vg]').count())throw Error('Übung nach Rückkehr in Spielen')
+  await page.evaluate(async()=>{
+   ls.set('ot-fx','voll')
+   spStart(spOpp('vera'),'w','10+5',false)
+   game.move('e4');draw()
+   for(const orientation of [false,true]){
+    flip=orientation;draw()
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    const board=$('board'),fen=game.fen()
+    botLook(game,900)
+    const touch=board.querySelector('.botTouch'),dot=board.querySelector('.botReach')
+    if(!touch||!dot||getComputedStyle(touch).pointerEvents!=='none'||board.querySelector('.botLift'))throw Error('Denkzeichen bei reduzierter Bewegung')
+    const box=touch.getBoundingClientRect()
+    if(!box.width||![...board.querySelectorAll('cg-board piece.black')].some(piece=>{
+     const r=piece.getBoundingClientRect()
+     return Math.abs(r.left-box.left)<2&&Math.abs(r.top-box.top)<2
+    }))throw Error('Denkzeichen liegt neben der Figur')
+    SP.look()
+    if(board.querySelector('.botLook')||game.fen()!==fen)throw Error('Denkzeichen blieb stehen oder änderte das Brett')
+   }
+  })
  }catch(e){failures.push(['Vera-'+width+'-'+theme,e.message])}
  await page.close()
 }
