@@ -189,14 +189,13 @@ function renderPrepInfo(){
  let h='';
  if(!PR.data){$('prepinfo').innerHTML=h+'<p class="hint">Lade Profil …</p>';return}
  if(P){const A=P.analysis||{},R=A.rates||{},ph=A.phases||{},pct=x=>(Math.round((x||0)*1000)/10).toLocaleString('de-DE')+' %';
-  h+=`<p>${esc(P.desc||'')}</p>`;
-  const fav=(l,t)=>l&&l.length?`<p><b>${t}:</b> ${l.map(([n,p])=>`${esc(n)} (${p} %)`).join(', ')}</p>`:'';
+  h+=`<p>${esc(prepEvidence(P))}</p>`;
+  const fav=(l,t)=>l&&l.length?`<p><b>${t}:</b> ${l.map(([n])=>esc(n)).join(', ')}</p>`:'';
   h+=fav(P.fav_w,'Als Weiß')+fav(P.fav_b,'Als Schwarz');
-  if(A.moves){h+=`<h4>Fehlerprofil</h4><p class="hint">${A.analysed} Partien, ${A.moves} seiner Züge mit Stockfish geprüft</p><table class="ptab"><tr><th></th><th>Ungenau</th><th>Fehler</th><th>Patzer</th></tr>`+
-   [['eroeffnung','Eröffnung'],['mittelspiel','Mittelspiel'],['endspiel','Endspiel']].filter(([k])=>ph[k]&&ph[k].n).map(([k,l])=>`<tr><td>${l}</td><td>${pct(ph[k].inacc)}</td><td>${pct(ph[k].mist)}</td><td>${pct(ph[k].blun)}</td></tr>`).join('')+
+  if(A.analysed>=20&&A.moves>=400){h+=`<h4>Fehlerprofil</h4><table class="ptab"><tr><th></th><th>Ungenau</th><th>Fehler</th><th>Patzer</th></tr>`+
+   [['eroeffnung','Eröffnung'],['mittelspiel','Mittelspiel'],['endspiel','Endspiel']].filter(([k])=>ph[k]&&ph[k].n>=200).map(([k,l])=>`<tr><td>${l}</td><td>${pct(ph[k].inacc)}</td><td>${pct(ph[k].mist)}</td><td>${pct(ph[k].blun)}</td></tr>`).join('')+
    `<tr class="tot"><td>Gesamt</td><td>${pct(R.inacc)}</td><td>${pct(R.mist)}</td><td>${pct(R.blun)}</td></tr></table>`;
-   const S=A.style||{},bits=[];if(S.captures!=null)bits.push(`schlägt bei ${pct(S.captures)} seiner Züge`);if(S.checks!=null)bits.push(`gibt bei ${pct(S.checks)} Schach`);if(S.castle_ply)bits.push(`rochiert im Schnitt bei Halbzug ${S.castle_ply}`);
-   if(bits.length)h+=`<h4>Stil</h4><p>${bits.join(' · ')}</p>`}}
+  }}
  else{h+=`<p>${esc(c.d||'')}</p><p><b>Als Weiß:</b> ${esc((c.ow||[]).join(', ')||'–')}</p><p><b>Als Schwarz:</b> ${esc((c.ob||[]).join(', ')||'–')}</p><p class="hint">Eingebaute und eigene Gegner haben keine echten Partien – ihr Baum kommt aus ihren Lieblingseröffnungen im Katalog.</p>`}
  h+=`<h4>Gegen dein Repertoire</h4>${repVsHim()}`;
  $('prepinfo').innerHTML=h;
@@ -204,18 +203,22 @@ function renderPrepInfo(){
 }
 function bindRep(el){el.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{PR.greet=0;const r=REP[+b.dataset.rep],n=+b.dataset.n;prepExplore();for(let i=0;i<n;i++)mvUci(PR.g,r.line.uci[i]);if(side!=r.side){side=r.side;flip=side=='b'}draw();renderTrainList();window.scrollTo({top:0,behavior:'smooth'})});
 }
+function prepEvidence(P){
+ const a=P.analysis||{}
+ const facts=[T('lp.sample',{g:a.analysed||0,n:a.moves||0})]
+ for(const t of (P.traits||[]).slice(0,3)){
+  const key=['captures','checks','early_queen','castle_long','castle_ply','eroeffnung','mittelspiel','endspiel'].indexOf(t.key)
+  if(key<0)continue
+  const fmt=x=>t.key==='castle_ply'?Number(x).toFixed(1):Math.round(x*100)+' %'
+  facts.push(T('lp.metrics').split(' · ')[key]+' '+fmt(t.value)+(t.z>0?' ↑ ':' ↓ ')+fmt(t.mean)+' ('+t.band+', n='+t.n+')')
+ }
+ if(!P.traits?.length)facts.push(T('lp.noNorm'))
+ return facts.join(' · ')
+}
 function prepSummary(){
- const c=PR.c,P=PR.data&&PR.data.profile,out=[],pc=x=>Math.round((x||0)*100);
- const fav=(l,o)=>l&&l.length?l.slice(0,2).map(([n,p])=>`${n} (${p} %)`).join(' oder '):(o||[]).slice(0,2).join(' oder ');
- const fw=P?fav(P.fav_w):fav(null,c.ow),fb=P?fav(P.fav_b):fav(null,c.ob);
- if(P&&P.desc)out.push(P.desc.replace(/\s+$/,'').replace(/([^.!?])$/,'$1.'));else if(c.d)out.push(c.d);
- if(fw)out.push(`Mit Weiß spielt er am liebsten ${fw}.`);if(fb)out.push(`Mit Schwarz greift er gern zu ${fb}.`);
- const A=P&&P.analysis;if(A&&A.moves){const ph=A.phases||{},L={eroeffnung:'in der Eröffnung',mittelspiel:'im Mittelspiel',endspiel:'im Endspiel'};
-  const w=Object.keys(L).filter(k=>ph[k]&&ph[k].n).sort((a,b)=>(ph[b].mist+ph[b].blun)-(ph[a].mist+ph[a].blun))[0];
-  if(w)out.push(`Die meisten Fehler macht er ${L[w]} – etwa ${pc(ph[w].mist+ph[w].blun)} % seiner Züge dort sind Fehler oder Patzer.`)}
- const dv=(document.createElement('div'));dv.innerHTML=repVsHim();const n=dv.querySelectorAll('[data-rep]').length;
- if(n)out.push(`In ${n==1?'einer deiner Linien':n+' deiner Linien'} weicht er von deinem Repertoire ab.`);
- return out.map(esc).join(' ');
+ const c=PR.c,P=PR.data?.profile
+ if(!P)return esc(c.d||'')
+ return [prepEvidence(P),...[['Als Weiß',P.fav_w],['Als Schwarz',P.fav_b]].map(([k,l])=>l?.length?trRaw(k)+' · '+l[0][0]:'')].filter(Boolean).map(esc).join('<br>')
 }
 function prepGreet(){
  renderPrepInfo();const c=PR.c,co=coach(),st=PR.greet,both=hasCol('w')&&hasCol('b');
@@ -259,7 +262,7 @@ function trainerCtx(){
  if(TS.mode=='play')return playCtx();
  const c=PR.c,g=PR.g,his=g.turn()==hisCol(),st=bookStats(g,his),P=PR.data&&PR.data.profile,R=P&&P.analysis&&P.analysis.rates;
  const mv=g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';
- let s=`Gegner: ${c.n} (Elo ≈ ${c.elo}). ${P?P.desc:c.d||''}\n`;
+ let s=`Gegner: ${c.n} (Elo ≈ ${c.elo}). ${P?prepEvidence(P):c.d||''}\n`;
  if(P&&P.fav_w)s+=`Seine Eröffnungen als Weiß: ${P.fav_w.map(x=>x[0]+' '+x[1]+'%').join(', ')}. Als Schwarz: ${(P.fav_b||[]).map(x=>x[0]+' '+x[1]+'%').join(', ')}.\n`;
  else s+=`Lieblingseröffnungen: Weiß ${(c.ow||[]).join(', ')}; Schwarz ${(c.ob||[]).join(', ')}.\n`;
  if(R)s+=`Fehlerquote: Ungenau ${Math.round(R.inacc*100)} %, Fehler ${Math.round(R.mist*100)} %, Patzer ${Math.round(R.blun*100)} % seiner Züge.\n`;
