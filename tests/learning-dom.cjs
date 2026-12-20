@@ -2595,6 +2595,7 @@ async function checkPlaySelection(w){
  q('#spsetx').click();q('#scur [data-sp=resume]').click()
  assert.ok(!sel())
  assert.equal(run("game.history().join(' ')+'|'+side+'|'+CK.tc+'|'+CK.t.w+'|'+CK.t.b"),'e4 e5 Nf3 Nc6|w|10+5|582000|591000')
+ assert.equal(run('CK.run'), 'w', 'Beim Fortsetzen läuft die Uhr der ziehenden Seite')
  // Botpartie mit Uhr: vier Werkzeuge, konkret ausgewählter Halbzug und privater Export.
  assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['botEnd','cohint','botShare','botNotes'])
  q('#botEnd').click()

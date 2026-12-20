@@ -113,3 +113,49 @@ const legal = ['8/8/8/8/8/5k2/6q1/7K w - - 0 1', '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
 for (const f of legal) { const r = ctx.ENG.best(f, 1e9, 3); const exp = new ctx.Chess(f).moves().length; if ((r === null) !== (exp === 0)) { console.log('FEHLER Endstellung: ' + f); bad++ } else console.log('ok   Endstellung ohne Züge erkannt: ' + f) }
 if (bad) { console.error(bad + ' Engine-Test(s) fehlgeschlagen'); process.exit(1) }
 console.log('Alle Engine-Tests bestanden');
+
+// Zeitverteilung und tatsächliche Zugfreigabe mit virtueller Uhr.
+{
+ const assert = require('node:assert/strict')
+ const source = name => fs.readFileSync(path.join(root,'src/app',name+'.js'),'utf8')
+ const clock=source('12-uhr-analysebrett-zen'),bot=source('15-schatten')
+ const code=clock.slice(clock.indexOf('function ckBotBudget'),clock.indexOf('function ckFmt'))+
+  bot.slice(bot.indexOf('function charMove'),bot.indexOf('function trace('))
+ const env={assert,Chess:ctx.Chess}
+ vm.runInNewContext(code+`
+ Math.random=()=>.5
+ const budget=(left,ply,choices,check=false,book=false)=>ckBotBudget(left,5000,ply,choices,check,book,'vera')
+ for(const inc of [0,5000]){
+  let left=600000
+  for(let turn=1;turn<=40;turn++){
+   left+=inc-ckBotBudget(left,inc,turn*2-1,26,false,turn<=5,'vera')
+   if(turn===20)assert.ok(left>240000&&left<370000)
+  }
+  assert.ok(left>0&&left<60000)
+ }
+ assert.ok(budget(300000,31,1)<budget(300000,31,24))
+ assert.ok(budget(300000,31,24)<budget(300000,31,24,true))
+ assert.ok(budget(2000,81,35)<=500)
+ const SP={said:{}},PG={},CK={run:'b',last:0,t:{b:600000},inc:5000},window={}
+ const mode='play',view='spiel',curChar=()=>({id:'vera'}),charBook=()=>({u:'e7e5',l:{name:'Buch'}})
+ let game,thinking,now,timed,expired
+ const queue=[],setTimeout=(fn,ms)=>queue.push([fn,ms]),performance={now:()=>now}
+ const ckOn=()=>timed,ckLeft=()=>CK.t.b-now,ckTick=()=>{expired=true}
+ const pickSay=()=>'',trace=()=>{},afterMove=()=>true
+ function tick(){const [fn,ms]=queue.shift();now+=ms;fn()}
+ for(const state of ['normal','off','resign','expired','replace']){
+  game=new Chess();game.move('e4');thinking=true;now=0;timed=state!=='off';PG.over=null
+  charMove();tick()
+  if(!timed){assert.equal(now,500);assert.equal(game.history().length,2);continue}
+  assert.equal(game.history().length,1)
+  if(state==='resign')PG.over={}
+  if(state==='expired')now=600001
+  if(state==='replace'){game=new Chess();game.move('e4')}
+  tick()
+  assert.equal(game.history().length,state==='normal'?2:1)
+  if(state==='normal')assert.equal(now,budget(600000,1,20,false,true))
+  if(state==='expired')assert.equal(expired,true)
+ }
+ `,env)
+ console.log('ok   Bot-Uhr, Vera 10+5 und 10+0, Zeitnot und verspätete Züge')
+}

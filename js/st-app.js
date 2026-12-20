@@ -824,7 +824,7 @@ function setMode(m,keepSide,practice){
   game=new Chess();if(view=='spiel'){try{coReset()}catch(e){stErr(e)}book=false;SP.said={};SP.react='';(SP.startMoves||[]).forEach(u=>game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));SP.startMoves=null;const c0=curChar();SP.say=fillSay(pickOne(sayList(c0,'start')),c0,null);
    if(practice||SP.resume?.practice)vgApply(SP.resume?.practice||practice,c0)
    if(SP.resume){const R=SP.resume;SP.resume=null;try{R.m.forEach(u=>{if(!game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}))throw 0});if(R.notes&&R.owner===(window.__NC?.uid||''))game.__notes=botValidNotes(R.notes,game.history().length)
-   if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length}SP.say='';/* Fortsetzen: kein erneuter Begrüßungssatz */SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
+   if(R.ck&&CK.tc==R.tc){CK.t=R.ck;CK.n=game.history().length;if(ckOn()&&CK.n){CK.run=game.turn();CK.last=performance.now()}}SP.say='';/* Fortsetzen: kein erneuter Begrüßungssatz */SP.resumed=1}catch(e){game=new Chess();SP.resumed=0}}else ls.set('ot-spsave','')}msg(view=='spiel'?'':side=='w'?'Du bist Weiß – du ziehst.':'Du bist Schwarz – der Computer beginnt.');try{fxClear()}catch(e){stErr(e)}if(view=='spiel'&&SP.resumed){SP.resumed=0;msg(`Partie fortgesetzt – Zug ${Math.ceil(game.history().length/2)}. Du bist ${side=='w'?'Weiß':'Schwarz'}.`,'ok')}if(view=='spiel'&&!chosen()){SP.say='';msg('Wähle oben deinen Gegner – dann kann es losgehen.')}draw();if(game.turn()!=side&&!(view=='spiel'&&!chosen()))computer();else{try{coPrefetch()}catch(e){stErr(e)}}return}
  draw();
 }
 function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
@@ -837,7 +837,7 @@ function autoDrill(){if(mode!='drill')return;const o=olActive(),end=olLimit();if
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
 function spSave(){try{if(view!='spiel'||SPV.sel||mode!='play'||!game||!chosen())return;const h=game.history({verbose:true});if(!h.length||game.game_over()||PG.over){ls.set('ot-spsave','');return}
- ls.set('ot-spsave',JSON.stringify({c:SP.c,side,notes:game.__notes,owner:window.__NC?.uid||'',practice:game.__odds||(game.__learn?'learn':undefined),m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:CK.t,tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,ts:Date.now()}))}catch(e){stErr(e)}}
+ ls.set('ot-spsave',JSON.stringify({c:SP.c,side,notes:game.__notes,owner:window.__NC?.uid||'',practice:game.__odds||(game.__learn?'learn':undefined),m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:{w:ckLeft('w'),b:ckLeft('b')},tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,ts:Date.now()}))}catch(e){stErr(e)}}
 window.addEventListener('pagehide',()=>{try{spSave()}catch(e){stErr(e)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)try{spSave()}catch(e){stErr(e)}});
 function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;if(!allOpp().some(c=>c.id==R.c))return null;return R}catch(e){return null}}
 function afterMove(){setTimeout(spSave,0);
@@ -2363,6 +2363,17 @@ const CK={tc:ls.get('ot-tc','off'),t:{w:0,b:0},inc:0,run:null,last:0,n:0,iv:null
 function ckOn(){return view=='spiel'&&mode=='play'&&CK.tc!='off'&&!!game}
 function ckReset(){const [m,i]=CK.tc=='off'?[0,0]:CK.tc.split('+').map(Number);CK.t={w:m*60000,b:m*60000};CK.inc=i*1000;CK.run=null;CK.last=0;CK.n=0;clearInterval(CK.iv);CK.iv=null}
 function ckLeft(c){let t=CK.t[c];if(CK.run==c)t-=performance.now()-CK.last;return Math.max(0,t)}
+// Zielzeit ab Beginn des Zuges. Rechenzeit und Serverlaufzeit zählen mit.
+// Für eine typische Partie bis Zug 40 planen, danach mit einer Reserve weiterspielen.
+function ckBotBudget(left,inc,ply,choices,check,book,id,random=Math.random()){
+ if(left<=0||!ply)return 0
+ const move=Math.floor(ply/2)+1
+ const pace=({lotte:.76,kai:.82,mira:1.04,vera:1.1})[id]||1
+ const phase=choices===1 ? .12 : book ? .26 : check ? 1.25 : move<=5 ? .48 : choices>=36 ? 1.25 : choices<10 ? .72 : 1
+ const spend=left/Math.max(6,41-move)*phase*pace
+ const bonus=inc*(choices===1 ? .28 : book ? .65 : 1)
+ return Math.round(Math.min(left*.25,Math.max(0,left-250), (spend+bonus)*(.68+.64*random)))
+}
 function ckFmt(ms){const s=Math.ceil(ms/1000);return s>=60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:ms<10000?(ms/1000).toFixed(1):'0:'+String(s).padStart(2,'0')}
 function ckHtml(){if(!ckOn())return'';const c=curChar(),me=side,op=side=='w'?'b':'w',f=x=>`<span class="ck${CK.run==x?' run':''}${ckLeft(x)<20000?' low':''}" data-ck="${x}">${x==me?'Du':esc(c.n)} ${ckFmt(ckLeft(x))}</span>`;return f(me)+f(op)}
 function ckSync(){if(!ckOn()){if(CK.iv){clearInterval(CK.iv);CK.iv=null}return}
@@ -2747,7 +2758,7 @@ function shadowMove(d,play){
  // 1) Deine Eröffnungszüge – lieber dorthin, wo du mit der anderen Farbe schlecht stehst
  const b=d.book[k];
  if(b){const c=Object.entries(b).map(([u,n])=>{const t=after(u);if(!t)return null;const k2=prepKey(t),r=d.sc[k2];let w=n*(r&&r[0]>=2?1.6-r[1]/r[0]:1);if(d.traps.has(k2))w*=4;return[u,w]}).filter(Boolean);
-  if(c.length){const u=weighted(c);SH.g.book++;return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`),450)}}
+  if(c.length){const u=weighted(c);SH.g.book++;return setTimeout(()=>play(u,`Schatten: dein Zug aus ${b[u]} eigenen Partie${b[u]==1?'':'n'}`,'',true),450)}}
  // 2) Fallen: Stellungen, in denen du schon danebenlagst
  const tr=ms.filter(m=>{const t=after(m);return t&&d.traps.has(prepKey(t))});
  if(tr.length&&Math.random()<.75&&++SH.g.trap)return setTimeout(()=>play(tr[0],'Schatten: steuert in eine Stellung, in der du schon einmal danebenlagst',ply>2&&!SP.said.trap?(SP.said.trap=1,'Diese Stellung kennst du doch.'):''),500);
@@ -2785,22 +2796,39 @@ function shDebrief(){
  }catch(e){stErr(e,'Schatten-Auswertung')}}
 function charMove(){
  const c=curChar(),g0=game,t0=performance.now();
- const play=(mv,info,say)=>{if(mode!='play'||game!==g0)return;const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
- if(c.id=='schatten'&&(!SH.none||Date.now()-SH.t>3e5)&&window.__SERVER&&typeof api=='function'){shLoad().then(d=>{if(mode!='play'||game!==g0)return;if(d&&!SH.none)shadowMove(d,play);else{SH.none=true;SH.t=SH.t||Date.now();charMove()}});return}
+ const token=SP.moveToken={},fen0=game.fen(),color=game.turn()
+ const active=()=>mode==='play'&&view==='spiel'&&game===g0&&SP.moveToken===token&&thinking&&!PG.over&&game.turn()===color&&game.fen()===fen0
+ const timed=ckOn()&&CK.run===color
+ const start=timed?CK.last:t0,ply=game.history().length
+ const choices=timed?game.moves().length:0
+ const play=(mv,info,say,bookMove=false)=>{
+  if(!active())return
+  const target=timed?ckBotBudget(CK.t[color],CK.inc,ply,choices,game.in_check(),bookMove,c.id):0
+  const delay=target-(performance.now()-start)
+  if(delay>0)setTimeout(()=>commit(mv,info,say),delay)
+  else commit(mv,info,say)
+ }
+ const commit=(mv,info,say)=>{
+  if(!active())return
+  if(timed&&ckLeft(color)<=0){ckTick();return}
+  const r=game.move(typeof mv=='string'?{from:mv.slice(0,2),to:mv.slice(2,4),promotion:mv[4]||'q'}:{from:mv.from,to:mv.to,promotion:mv.promotion||'q'});if(!r){thinking=false;draw();return}SP.say=say||pickSay(c,r,'bot')||SP.react||'';SP.react='';trace(info);thinking=false;if(!afterMove()){draw();coPrefetch()}};
+ if(c.id=='schatten'&&(!SH.none||Date.now()-SH.t>3e5)&&window.__SERVER&&typeof api=='function'){shLoad().then(d=>{if(!active())return;if(d&&!SH.none)shadowMove(d,play);else{SH.none=true;SH.t=SH.t||Date.now();charMove()}});return}
  const bk=c.bot?null:charBook(c);
  if(!bk&&window.__SERVER&&typeof api=='function'){
   const moves=game.history({verbose:true}).map(m=>m.from+m.to+(m.promotion||''));
   api('/api/play/move',{method:'POST',body:JSON.stringify(c.bot?Object.assign({moves,bot:c.bot},CUST[c.id]&&CUST[c.id].elo?{elo:c.elo}:{}):{moves,elo:c.elo})}).then(j=>{
+   if(!active())return
    const say=j.src=='buch'&&!SP.said.book?(SP.said.book=1,`So spiele ich das auch im echten Leben (${j.note}).`):'';
-   setTimeout(()=>play(j.uci,`${c.n}: ${j.src=='maia'?'Maia (menschlicher Zug)':j.src} · ${j.ms} ms`,say),Math.max(0,350-j.ms))
+   setTimeout(()=>play(j.uci,`${c.n}: ${j.src=='maia'?'Maia (menschlicher Zug)':j.src} · ${j.ms} ms`,say,j.src==='buch'),Math.max(0,350-j.ms))
   }).catch(e=>{log('Spiel','Server-Zug fehlgeschlagen: '+e.message+' → lokale Engine');localMove()});
   return}
  localMove();
  function localMove(){
- if(bk){setTimeout(()=>{if(!game)return;const nm=bk.l.name;let say='';if(game.history().length>=2&&!SP.said[nm]){SP.said[nm]=1;say=`${nm} – meine Lieblingseröffnung.`}play(bk.u,`${c.n}: Buchzug · ${Math.round(performance.now()-t0)} ms`,say)},500);return}
+ if(!active())return
+ if(bk){setTimeout(()=>{if(!active())return;const nm=bk.l.name;let say='';if(game.history().length>=2&&!SP.said[nm]){SP.said[nm]=1;say=`${nm} – meine Lieblingseröffnung.`}play(bk.u,`${c.n}: Buchzug · ${Math.round(performance.now()-t0)} ms`,say,true)},500);return}
  const fen=game.fen(),ms=new Chess(fen).moves({verbose:true}),bl=c.bl!==undefined?c.bl:Math.max(.02,(1800-c.elo)/3000);
  if(bl&&Math.random()<bl&&ms.length>1){setTimeout(()=>{const m=ms[Math.floor(Math.random()*ms.length)];play(m,`${c.n}: unbedachter Zug (Spielstärke ≈ ${c.elo})`)},500);return}
- if(c.sf&&!GV.busy){sfMove(fen,c.sf,c.ms).then(u=>{if(u)play(u,`${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now()-t0)} ms`);else think(fen,c.ms,mv=>play(mv,$('trace').textContent))});return}
+ if(c.sf&&!GV.busy){sfMove(fen,c.sf,c.ms).then(u=>{if(!active())return;if(u)play(u,`${c.n}: Stockfish-Stufe ${c.sf} · ${Math.round(performance.now()-t0)} ms`);else think(fen,c.ms,mv=>play(mv,$('trace').textContent))});return}
  think(fen,c.ms||Math.min(1500,Math.max(150,(c.elo-400)/1.5)),mv=>play(mv,$('trace').textContent));
  }
 }
@@ -2861,6 +2889,7 @@ function askPromo(from,to){
  el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;el.classList.add('hide');const pp=pendingPromo;pendingPromo=null;if(!p){sel=null;draw();return}doHuman({from:pp.from,to:pp.to,promotion:p})});
 }
 function doHuman(m){
+ if(ckOn()&&CK.run===side&&ckLeft(side)<=0){ckTick();return}
  cofCancel();const fb=game.fen(),r=game.move(m);sel=null;if(!r){draw();return}
  draw(); // Brett sofort auf den neuen Stand – sonst setzt das Nachsynchronisieren die gezogene Figur kurz zurück
  CO.arrows=[];

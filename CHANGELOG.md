@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.82.6 – 2026-12-20
+- Bots teilen ihre Bedenkzeit nach Restzeit, Zuschlag und Stellung ein. Buchzüge und erzwungene Antworten sind schneller. Ohne Uhr bleibt das Tempo gleich.
+- Beim Fortsetzen läuft die richtige Uhr sofort weiter. Nach Zeitablauf oder Partieende werden verspätete Züge verworfen.
+
 ## 1.82.5 – 2026-12-20
 - Taktik und Fehler-Puzzles lassen die Umwandlungsfigur wählen. Motivhinweise erscheinen auf Wunsch. Fehlgeschlagene Anfragen ohne Antwort zählen nicht als Hilfe.
 - Die Analyse kehrt nach dem letzten Fehler zur passenden Übungsstellung zurück. Eine freiwillige Trainerfrage vertieft den gespielten Zug ohne Wertung.
