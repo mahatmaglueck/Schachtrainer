@@ -557,30 +557,39 @@ async def analyse_games(games, progress, base_pct=20, span_pct=75):
     }
 
 
-def describe(p):
-    """Kurzbeschreibung des Charakters aus den Messwerten (deterministisch, ohne KI)."""
-    r, s, ph = p["analysis"]["rates"], p["analysis"]["style"], p["analysis"]["phases"]
-    bits = []
-    if s["captures"] > 0.22:
-        bits.append("tauscht gern ab")
-    elif s["captures"] < 0.14:
-        bits.append("hält Spannung, tauscht ungern")
-    if s["checks"] > 0.07:
-        bits.append("gibt gern Schach")
-    if s["early_queen"] and s["early_queen"] > 0.6:
-        bits.append("holt die Dame früh raus")
-    if s.get("castle_long") and s["castle_long"] > 0.4:
-        bits.append("rochiert oft lang")
-    if s.get("castle_ply") and s["castle_ply"] > 22:
-        bits.append("rochiert spät")
-    worst = max(ph.items(), key=lambda kv: kv[1]["blun"] if kv[1]["n"] >= 30 else -1)
-    name = {"eroeffnung": "in der Eröffnung", "mittelspiel": "im Mittelspiel", "endspiel": "im Endspiel"}[worst[0]]
-    if worst[1]["n"] >= 30 and worst[1]["blun"] > 0:
-        bits.append(f"patzt am ehesten {name}")
-    if r["mmate"]:
-        bits.append("übersieht manchmal Matt")
-    txt = ", ".join(bits) if bits else "spielt unauffällig solide"
-    return txt[0].upper() + txt[1:] + "."
+def describe(p, norms=None):
+    """Nur Abweichungen in derselben Tempo- und Wertungsgruppe ausgeben."""
+    a = p["analysis"]
+    if a["analysed"] < 20 or a["moves"] < 400 or not p.get("speed"):
+        return []
+    if norms is None:
+        try:
+            with open(os.path.join(os.path.dirname(__file__), "style-norms.json"), encoding="utf-8") as f:
+                norms = json.load(f)["cells"]
+        except (OSError, ValueError, KeyError):
+            return []
+    band = f"{p['speed']}/{p['elo'] // 200 * 200}"
+    values = dict(a["style"])
+    values.update({k: v["blun"] for k, v in a["phases"].items() if v["n"] >= 200})
+    ranked = []
+    for key, (n, mean, sd) in norms.get(band, {}).items():
+        value = values.get(key)
+        if value is None or n < 200 or sd <= 0:
+            continue
+        z = (value - mean) / sd
+        if abs(z) >= 1:
+            ranked.append(dict(key=key, z=round(z, 2), value=value, mean=mean, n=n, band=band))
+    traits = []
+    phase = False
+    for t in sorted(ranked, key=lambda x: -abs(x["z"])):
+        if t["key"] in a["phases"]:
+            if phase:
+                continue
+            phase = True
+        traits.append(t)
+        if len(traits) == 3:
+            break
+    return traits
 
 
 async def build_profile(games, progress):
@@ -593,14 +602,15 @@ async def build_profile(games, progress):
     elo, speed = rating_of(games)
     progress(20, "Analysiere die letzten Partien mit Stockfish …")
     if SF_JOB.available():
-        an = await analyse_games(games, progress)
+        an = await analyse_games([g for g in games if g.get("speed") == speed] or games, progress)
     else:
         an = {"analysed": 0, "moves": 0, "rates": {"inacc": 0, "mist": 0, "blun": typical_blunder(elo), "mmate": 0,
               "acpl": 0, "best": 0}, "phases": {}, "style": {"captures": .18, "checks": .05, "early_queen": 0,
               "castle_ply": None, "castle_long": None, "pawn_push": 0}}
     p = {"elo": elo, "speed": speed, "games": len(games), "span": span, "fav_w": ow, "fav_b": ob,
          "book_positions": len(book), "analysis": an, "name": games[0].get("name")}
-    p["desc"] = describe(p) if an["moves"] else "Noch keine Analyse – spielt nach Elo und Eröffnungen."
+    p["traits"] = describe(p)
+    p["desc"] = ""
     return p, book
 
 

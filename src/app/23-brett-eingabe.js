@@ -27,7 +27,7 @@ function splitPgn(txt){
 function curPgn(){
  const H=GV.headers,g=new Chess();if(H.FEN)g.load(H.FEN);GV.san.forEach(s=>g.move(s));
  ['Event','Date','White','Black','Result','WhiteElo','BlackElo','Opening'].forEach(k=>{if(H[k])g.header(k,H[k])});
- return g.pgn()+'\n';
+ return lpWriteNotes(g.pgn(),GV.trainerNotes)+'\n';
 }
 function openParsed(txt,src){
  const err=loadGame(txt);if(err){$('gerr').textContent=err;log('Import','abgelehnt: '+err);return false}

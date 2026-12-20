@@ -145,10 +145,10 @@ function trainingOptions(){
 function trainingLaunch(item){
  HJ.train=null
  hjBackHide()
- trainingPending=['opening','tac','end','study'].includes(item.action)?tdMethod():null
+ trainingPending=['opening','tac','end','study','lp'].includes(item.action)?tdMethod():null
  try{item.go()}finally{trainingPending=null}
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
- if(!item.done&&item.id&&['opening','tac','end'].includes(item.action)){
+ if(!item.done&&item.id&&['opening','tac','end','lp'].includes(item.action)){
   trainingCurrent=item.id
   if(item.action!=='tac')$('trainingLabel').textContent=item.t
  }
@@ -244,8 +244,10 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3><button type="button" class="trMobile pvlink" id="trExplain" aria-expanded="false">${esc(trRaw('Beschreibung'))} ${icon('chevron')}</button>${groups}</section>
+ ${window.__SERVER?lpOptions():''}
  ${trainingHero(true)}`
  if(repeats.length)mobileDetails(el.querySelector('.trRepeat .tdlist'),'trRepeatChoices',el.querySelector('.trRepeat h3'))
+ lpOptionsBind(el)
  trainingCalendar(el)
  stgApply()
  if($('bellPractice')){

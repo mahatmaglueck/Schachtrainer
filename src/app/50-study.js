@@ -24,12 +24,12 @@ const STUDY_BANK={
  takeH:['1k6/8/5b2/8/8/8/8/1K3R2 w','f1f6','take'],
  holdH:['1k6/4p3/5b2/8/8/8/8/1K3R2 w','f1f6','hold','e7f6'],
  mateH:['k7/3Q4/2K5/8/8/8/8/8 w','d7b7','mate'],
- save:['6k1/1p6/R7/8/8/8/8/6K1 w','a6a5','save'],
+ save:['6k1/1p6/R7/8/8/8/8/6K1 w','a6b6','save'],
  promote:['k7/4P3/4K3/8/8/8/8/8 w','e7e8q','promote'],
  defend:['r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b','g7g6','defend'],
  finish:['r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w','h5f7','mate'],
  // Prüfungsvarianten (1.63.0). Eine Liste statt eines Zugs ist eine feste Folge mit Gegenzug.
- saveB:['7k/8/8/8/r7/1P6/8/7K b','a4a5','save'],
+ saveB:['7k/8/8/8/r7/1P6/8/7K b','a4a2','save'],
  promote2:['k7/2K5/4P3/8/8/8/8/8 w',['e6e7','a8a7','e7e8q'],'promote'],
  promote2B:['8/8/8/8/8/4p3/2k5/K7 b',['e3e2','a1a2','e2e1q'],'promote'],
  take2:['6k1/8/8/8/8/8/2b5/2R3K1 w','c1c2','take'],
@@ -93,7 +93,7 @@ function studyLoad(){
  const line=Array.isArray(mv)?mv:null,move=line?line[0]:mv
  // help, tried und shown gelten nur für diese Stellung. Die Prüfungsrunde steht getrennt in s.res.
  Object.assign(s,{id,move,line,goal,reply,newTransfer:false,step:0,g:OPEN[id]?openBoard(id):new Chess(s.entry?fen:fen+' - - 0 1'),theme:OPEN[id]?.theme||null,wrong:false,helped:false,why:null,help:false,tried:false,shown:false,misses:0,tip:0,note:'',err:null,follow:false,g0:null,alt:false,show:false,done:false,actual:null})
- s.position=thinkFen(s.g.fen())
+ s.reportFen=s.g.fen();s.position=thinkFen(s.reportFen)
  if(!s.entry){
   const log=HJ.s.study||={}
   if(STUDY_MIRROR[id]){
@@ -242,6 +242,7 @@ function studyCard(){
   info.textContent=T(practice?'exam.again':'exam.rule')
   if(practice||!s.done)ot.append(info)
  }
+ if(s.done&&!exam)lpReport(ot,s.reportFen,s.actual||s.move)
  if(s.done&&s.shown&&!s.entry){
   const p=document.createElement('p');p.className='hint';p.textContent=T('skill.round');ot.append(p)
   extRow('',T('skill.retry'),'b');$('prepa').classList.add('hide');return

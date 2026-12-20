@@ -63,6 +63,21 @@ class Analyser {
 				}
 			}
 		}
+		$diag = $s['mot2'] ?? null;
+		if (is_array($diag) && ($diag['v'] ?? null) === 1 && is_array($diag['events'] ?? null)) {
+			$moves = min(500, max(0, (int)($diag['moves'] ?? 0)));
+			$events = [];
+			foreach (array_slice($diag['events'], 0, $moves) as $e) {
+				if (!is_array($e) || !is_int($e['id'] ?? null) || $e['id'] < 0 || $e['id'] > 48
+					|| !is_int($e['ply'] ?? null) || $e['ply'] < 0 || $e['ply'] > 999) {
+					continue;
+				}
+				$events[$e['ply']] = ['id' => $e['id'], 'ply' => $e['ply'],
+					'loss' => min(20000, max(0, (int)($e['loss'] ?? 0))),
+					'pressure' => in_array($e['pressure'] ?? null, [0, 1], true) ? $e['pressure'] : null];
+			}
+			$o['mot2'] = ['v' => 1, 'moves' => $moves, 'events' => array_values($events)];
+		}
 		if (isset($s['mot']) && is_array($s['mot'])) {
 			foreach (['hang', 'mate', 'mated', 'other'] as $k) {
 				$o['mot'][$k] = max(0, min(1000, (int)($s['mot'][$k] ?? 0)));

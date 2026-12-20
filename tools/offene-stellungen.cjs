@@ -19,12 +19,14 @@ const known=new Set();for(const o of Object.values(J.OPEN)){const g=J.openBoard(
 const lvl=r=>r<1100?1:r<1500?2:3
 const tempting=(g,u)=>{const c=new Chess(g.fen()),m=J.mvUci(c,u);return!!m&&(!!m.captured||c.in_check())}
 function judgeAll(g,o){return J.openSplit(g,o)}
+const excluded=require('../data/engine-exclusions.json')
 const cand={};THEMES.forEach(t=>cand[t]=[])
 function add(theme,g,meta,o={theme}){
  const fen=g.fen(),k=key(fen)
  if(known.has(k)||locked.has(k)||g.in_check()||g.game_over())return
  if(cand[theme].filter(x=>x.side===g.turn()&&x.lvl===meta.lvl).length>=8)return
  const sp=judgeAll(g,o)
+ sp.good=sp.good.filter(u=>!excluded[fen]?.includes(u))
  if(!sp.good.length||!sp.bad.length)return
  // Plausibel: Schlag oder Schach, bei Strategie-Aufgaben auch ein ruhiger Zug, der nachweislich verliert.
  const wrong=sp.bad.find(u=>tempting(g,u))||(meta.wrong&&sp.bad.includes(meta.wrong)?meta.wrong:null)||(o.good?sp.bad[0]:null)

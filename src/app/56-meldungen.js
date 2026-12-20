@@ -17,7 +17,7 @@ async function bellGo(g){
   goTab('trainer');openCoaches()
   $('colist').children[COACHES.findIndex(c=>c.id===g.slice(5))]?.scrollIntoView?.({block:'nearest'})
  }else if(g.startsWith('goal')||g==='pause'){
-  bellPractice=bellPracticeItem(g==='pause'?g:g.slice(4))
+  bellPractice=g==='pause'&&lpLoad().minutes?null:bellPracticeItem(g==='pause'?g:g.slice(4))
   goTab('train')
   if(view==='training')tdRender()
   if(view!=='training'){bellPractice=null;return}

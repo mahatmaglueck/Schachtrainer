@@ -84,15 +84,19 @@ final class JourneyPlan {
 				$out['transfer-'.$skill] = ['goal', $skill, 0];
 			}
 		}
-		$day = $h['day']['d'] ?? '';
-		foreach ((array)($h['trainDays'] ?? []) as $index => $count) {
-			if (is_int($index) && $index > 0 && $index < 100000 && $count > 0) {
-				$day = max($day, gmdate('Y-m-d', $index * 86400));
+		// Bestehendes Opt-in, aber kein Versand allein wegen Inaktivität.
+		$lp = $h['lp'] ?? [];
+		if (!empty($lp['minutes']) && is_array($lp['cards'] ?? null)) {
+			$due = [];
+			foreach ($lp['cards'] as $card) {
+				$date = $card['next'] ?? null;
+				if (is_string($date) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date) && $date <= $now->format('Y-m-d')) {
+					$due[] = $date;
+				}
 			}
-		}
-		if (is_string($day) && preg_match('/^\d{4}-\d{2}-\d{2}$/D', $day)
-			&& $day <= $now->modify('-7 days')->format('Y-m-d') && $day > $now->modify('-14 days')->format('Y-m-d')) {
-			$out['pause-'.$day] = ['pause', '', 0];
+			if ($due) {
+				$out['cards-'.min($due)] = ['pause', 'cards', $now->modify('tomorrow')->getTimestamp()];
+			}
 		}
 		return $out;
 	}

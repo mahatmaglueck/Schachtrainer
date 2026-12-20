@@ -113,3 +113,6 @@ const legal = ['8/8/8/8/8/5k2/6q1/7K w - - 0 1', '7k/5Q2/6K1/8/8/8/8/8 b - - 0 1
 for (const f of legal) { const r = ctx.ENG.best(f, 1e9, 3); const exp = new ctx.Chess(f).moves().length; if ((r === null) !== (exp === 0)) { console.log('FEHLER Endstellung: ' + f); bad++ } else console.log('ok   Endstellung ohne Züge erkannt: ' + f) }
 if (bad) { console.error(bad + ' Engine-Test(s) fehlgeschlagen'); process.exit(1) }
 console.log('Alle Engine-Tests bestanden');
+require('./content184.cjs')
+require('./diagnose184.cjs')
+require('./cards184.cjs')

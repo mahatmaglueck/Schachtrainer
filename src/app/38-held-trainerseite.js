@@ -99,7 +99,7 @@ function tvDevelopment(){
  // 1.76.0 (07): Gibt es eine konkrete Übung, steht ihr nächster Schritt zuerst; allgemeine Aufforderungen weichen einem Hinweis zur Datenlage.
  const skills=groups.solo||`<p class="tvPartNote">${esc(T('prof.skills.noneShort'))}</p>`
  const obs=(()=>{try{return devObs()}catch(e){stErr(e);return{state:'loading'}}})()
- const need=(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
+ const need=lpProfile()+(()=>{try{return devHTML()}catch(e){stErr(e);return''}})()+
   (obs.state==='none'?`<p class="tvNeedClear">${esc(T('dev.clear',{range:obs.range}))}</p>${devHow(obs)}`:'')
  const start=!groups.solo&&!groups.practice&&!chain&&obs.state==='few'&&!obs.n
  const log=HJ.s.study||{}
@@ -111,7 +111,7 @@ function tvDevelopment(){
  const old=HCH.map(c=>hjChapterSkills(c,true)).filter(Boolean)
  const transfers=Object.values(HJ.s.chain?.items||{}).filter(x=>x.transfer).sort((a,b)=>b.transfer.t-a.transfer.t).slice(0,3)
  const milestones=chainHistory()+transfers.map(x=>`<p class="tvPartNote"><b>${esc(chainTopic(x))}</b> · ${esc(chainDay(x.transfer.day))}<br>${esc(chainProgress(x))}</p>`).join('')+tvMilestones(log)+(old.length?`<details class="openingMore"><summary>${esc(T('journey.legacy'))}</summary>${esc(old.join(' · '))}</details>`:'')
- const progress=milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
+ const progress=lpGains()+milestones+(groups.practice?`<h3>${esc(T('prof.practisedTitle'))}</h3>${groups.practice}`:'')||`<p class="tvPartNote">${esc(T('profile.noGains'))}</p>`
  const begin=`<p class="tvPartNote">${esc(T('prof.skills.none'))}</p><button class="btn" type="button" id="profBegin">${esc(T('prof.begin'))}</button>`
  const panels={
   skills:part('skills',skills,groups.solo?'prof.part.skills':'prof.emptyTitle'),
@@ -134,6 +134,7 @@ function tvDevelopment(){
   ${rows?`${switcher}<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}
   ${tvResults(TV.data?.games||[])}
   <details id="tvYear"${yearOpen?' open':''}><summary>${esc(T('train.active',{n:Object.keys(history).length}))}</summary></details></details>`
+ lpBind(block)
  function selectPanel(key,explicit){
   block.querySelectorAll('[data-panel]').forEach(btn=>{
    btn.setAttribute('aria-pressed',String(btn.dataset.panel===key))

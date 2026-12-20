@@ -37,6 +37,17 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  assert.equal(await page.evaluate(()=>olSpec()),null);
  // Exact tactics theme is actually requested by the running UI, not just displayed.
  await page.evaluate(()=>{TC.state='try';tdGo({action:'tac',theme:'pin'})});await page.waitForFunction(()=>mode==='tactic'&&TC.p&&TC.p.id==='fixture');assert.ok(requests.some(r=>r.includes('/api/tactics/next?theme=pin&level=auto')));
+ await page.evaluate(()=>goTab('train'))
+ await page.locator('[data-lpmin="5"]').evaluate(b=>b.closest('details').open=true)
+ await page.locator('[data-lpmin="5"]').click()
+ await page.evaluate(()=>tdGo(tdPlan().tasks.find(t=>t.action==='lp')))
+ await page.waitForFunction(()=>TC.p?.lp&&TC.state==='try')
+ const key=await page.evaluate(()=>TC.p.id)
+ await page.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
+ await page.waitForFunction(k=>lpLoad().cards[k],key)
+ assert.equal(await page.evaluate(()=>tdPlan().tasks.find(t=>t.action==='lp').solved),1)
+ await page.evaluate(()=>goTab('train'))
+ await page.locator('[data-lpmin="0"]').evaluate(b=>b.click())
  // Progress round trip survives reload; snapshot task titles do not disappear after completion.
  await page.waitForTimeout(900);await page.reload();await page.locator('#tdgo').waitFor();assert.equal(await page.evaluate(()=>Object.values(lmGet())[0].learning['w:3'].days.length),1);
  // Die Hauptaktion muss bei Theo auch oberhalb der mobilen Navigation Platz finden.

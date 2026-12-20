@@ -245,6 +245,7 @@ function chainJudge(g,o,u){
 }
 // Abschluss eines Schritts. Ein Abbruch vor dem Lösen speichert nichts.
 function chainDone(s){
+ if(s.chain?.lp)tdEvent('lp',{key:s.chain.lp})
  const item=HJ.s.chain?.items?.[s.chain?.sig]
  if(!item)return
  const today=hjToday(),rec={first:s.chainFirst||null,day:today,solo:!s.help&&!s.wrong,help:!!s.help,corrected:!!s.wrong&&!s.help,t:Date.now()}

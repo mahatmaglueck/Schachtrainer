@@ -11,17 +11,17 @@ function showPly(l){
 }
 /* ---------- Katalog ---------- */
 function renderWhite(){
- $('white').innerHTML=DATA.map((d,i)=>`<button class="chip ${i==W?'on':''}" data-i="${i}"><span class="wtop"><b>${d.label}</b><span class="wpct">${fmt(d.pct)}</span></span><small>${d.name}</small>${miniBoard(d.lines[0].fen[1],false,d.lines[0].uci[0])}</button>`).join('');
+ $('white').innerHTML=DATA.map((d,i)=>`<button class="chip ${i==W?'on':''}" data-i="${i}"><span class="wtop"><b>${d.label}</b></span><small>${d.name}</small>${miniBoard(d.lines[0].fen[1],false,d.lines[0].uci[0])}</button>`).join('');
  $('white').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{W=+b.dataset.i;openG={};allB=false;renderWhite();renderBlack()});
  $('wdesc').textContent=DATA[W].desc;
 }
-function groups(){const gs=[];DATA[W].lines.forEach((l,i)=>{let g=gs.find(g=>g.first==l.first);if(!g){g={first:l.first,pct:l.pct,items:[]};gs.push(g)}g.items.push([l,i])});return gs.sort((a,b)=>b.pct-a.pct)}
+function groups(){const gs=[];DATA[W].lines.forEach((l,i)=>{let g=gs.find(g=>g.first==l.first);if(!g){g={first:l.first,items:[]};gs.push(g)}g.items.push([l,i])});return gs}
 const TOPB=3;let allB=false;
 function renderBlack(){
- const gs=groups(),mx=Math.max(...gs.map(g=>g.pct));
+ const gs=groups();
  const curG=gs.findIndex(g=>g.items.some(([l])=>l===line));if(curG>=TOPB)allB=true;
  $('black').innerHTML=gs.map((g,gi)=>{if(gi>=TOPB&&!allB)return'';const op=!!openG[gi],n=g.items.length-1;
-  return `<div class="grp ${op?'open':''}"><button class="gh" data-g="${gi}"><span class="ar">${n?'›':''}</span>${miniBoard(g.items[0][0].fen[2],false,g.items[0][0].uci[1])}<span class="mv">1…${de(g.first)}</span><span class="bar"><i data-ui="width" style="--ui-width:${g.pct/mx*100}%"></i></span><span class="pct">${fmt(g.pct)}</span></button>`+
+  return `<div class="grp ${op?'open':''}"><button class="gh" data-g="${gi}"><span class="ar">${n?'›':''}</span>${miniBoard(g.items[0][0].fen[2],false,g.items[0][0].uci[1])}<span class="mv">1…${de(g.first)}</span></button>`+
   g.items.map(([l,i],k)=>{const sp=showPly(l);return `<button class="op ${k?'more':''} ${line===l?'on':''}" data-i="${i}">${miniBoard(l.fen[sp],false,l.uci[sp-1])}<span class="optx"><b>${l.name}</b><span>${l.desc}</span></span></button>`}).join('')+
   (n&&!op?`<button class="morelbl" data-g="${gi}">+ ${n} weitere</button>`:'')+`</div>`}).join('')+(gs.length>TOPB?`<button class="moreb" id="moreb">${allB?'Weniger Antworten zeigen':`Weitere Antworten von Schwarz (${gs.length-TOPB})`}</button>`:'');
  if($('moreb'))$('moreb').onclick=()=>{allB=!allB;renderBlack()};

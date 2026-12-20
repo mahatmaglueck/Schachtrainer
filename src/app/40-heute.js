@@ -44,6 +44,7 @@ function tdCands(){
  const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
+ const cards=typeof lpTask==='function'&&lpTask();if(cards)add(cards)
  const log=HJ.s.study
  // Lernprobe: erste Runde ganz am Anfang, danach nur an Tagen mit fälligen Motiven (1.68.0).
  if(st===0&&!log?.intro||log?.intro&&log.intro<hjToday()&&studyDue().length)
@@ -74,6 +75,7 @@ function tdCands(){
  return out;
 }
 function tdGo(t){
+ if(t.action==='lp')return lpLaunch(t)
  if(t.action==='study')return studyStart(t.set)
  if(t.action==='opening'){olStart(t.lesson);return}
  if(t.action==='tac'){HJ.train=null;hjBackHide();TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+t.theme);return}
@@ -107,6 +109,7 @@ function tdPracticeText(t){
 }
 function tdText(t){
  const x=Object.assign({},t);
+ if(t.action==='lp')return {...x,t:T('lp.deck'),s:T('train.progress',{n:t.solved,m:t.target}),f:T('learn.unrated')}
  if(t.action==='study')return Object.assign(x,{t:T('learn.title'),s:T('learn.unrated'),f:T('learn.ask')})
  if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
  if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
@@ -131,6 +134,11 @@ function tdPlan(){
  P.method=method
  const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
  for(const t of P.tasks){if(t.done)continue;switch(t.action){
+  case'lp':{
+   const keys=new Set(events.filter(e=>e.kind==='lp').map(e=>e.key))
+   while(t.solved<t.target&&keys.has(t.cards[t.solved].key))t.solved++
+   t.done=t.solved>=t.target;break
+  }
   case'study':t.done=events.some(e=>e.kind==='study'&&e.set===t.set);break;
   case'opening':t.done=ST_LEARNING.completed(t.lesson,E.items,P.seq,lmGet()[t.lesson.name],P.started);break;
   case'tac':{

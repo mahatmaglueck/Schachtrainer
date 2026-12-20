@@ -153,6 +153,7 @@ function renderPuzzle(){
    const c=isBook(P.k)?GV.cm[P.k]:null,cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
    const lehr=pMateLesson(pEndFen())
    renderCommentP(tx,{kurz:cc.kurz,lehr,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum===lehr?'':cc.warum});
+   if(P.result!=='skip')lpAsk(tx)
    if(!isBook(P.k))mentorRecap(tx,fen0,P.pv[0])
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
   }

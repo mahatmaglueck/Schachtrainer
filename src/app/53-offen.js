@@ -31,7 +31,7 @@ for(const x of OPEN_SRC){
  OPEN[x.id+'-b']={id:x.id+'-b',theme:x.theme,pre:openMirrorFen(pre),last:last&&openMirrorUci(last),good:x.good?x.good.map(openMirrorUci):null,fam:x.id,lvl:1}
 }
 // 1.72.0: eigenständige Stellungen (tools/offene-stellungen.cjs), ohne Farbspiegelung. Gesperrte Prüfstellungen fehlen dort bereits.
-for(const x of OPEN_MORE)OPEN[x.id]={id:x.id,theme:x.theme,pre:x.fen,last:null,good:x.good||null,fam:x.id,lvl:x.lvl,src:x.src}
+for(const x of OPEN_MORE)OPEN[x.id]={id:x.id,theme:x.theme,verified:x.ok,pre:x.fen,last:null,good:x.good||null,fam:x.id,lvl:x.lvl,src:x.src}
 function openBoard(id){const o=OPEN[id],g=new Chess(o.pre);if(o.last)mvUci(g,o.last);return g}
 // chess.js kennzeichnet Mattzüge in der SAN mit „#“.
 function openMate(g){return g.moves({verbose:true}).find(x=>x.san.endsWith('#'))}
@@ -74,6 +74,10 @@ function openMate2(a){
    „bad“ nur bei sicherem Nachweis: zugelassenes Matt, verpasstes vorhandenes Matt oder Materialverlust nach vollständigem Schlagabtausch,
    ohne eigene Mattantwort (Zwischenzug, Gegenangriff). Alles Übrige bleibt ohne Fehlwertung. */
 function openJudge(g,o,u){
+ if(o.verified){
+  const j=openJudge(g,{...o,verified:null},u)
+  return j?.r==='good'&&!o.verified.includes(u)?{r:'unclear'}:j
+ }
  const a=new Chess(g.fen()),m=mvUci(a,u)
  if(!m)return null
  if(a.in_checkmate())return{r:'good',why:'mate'}
@@ -201,6 +205,7 @@ function openCard(s){
  if(s.done){
   ot.textContent=T('open.good.'+s.why,{m:studyMove(s.actual)})
   if(s.err)btn(T('open.reply'),studyFollow)
+  lpReport(ot,s.reportFen,s.actual)
   extRow('',last?T(s.kind==='chain'?'chain.back':'train.back'):T('train.next'),'b');$('prepa').classList.add('hide')
  }else{
   ot.textContent=s.note||''

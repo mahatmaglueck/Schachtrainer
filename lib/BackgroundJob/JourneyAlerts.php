@@ -48,6 +48,7 @@ class JourneyAlerts extends TimedJob {
 			return;
 		}
 		$hero = $this->load($uid, 'hero');
+		$hero['lp'] = $this->load($uid, 'st_lp');
 		$events = JourneyPlan::events($hero, $now);
 		$mentor = $this->load($uid, 'ui')['coach'] ?? 'gustav';
 		if (!in_array($mentor, JourneyPlan::MENTORS, true)) {
@@ -83,7 +84,7 @@ class JourneyAlerts extends TimedJob {
 			if ($type !== 'review') {
 				$sent[$today] = $now->modify('tomorrow')->getTimestamp();
 			}
-			$sent[$key] = $expires ?: ($type === 'pause' ? time()+15*86400 : 0);
+			$sent[$key] = $type === 'pause' ? time()+30*86400 : $expires;
 			$this->config->setUserValue($uid, Application::APP_ID, 'alert_sent', json_encode($sent));
 		}
 	}
