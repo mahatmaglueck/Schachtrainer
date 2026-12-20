@@ -112,6 +112,7 @@ function ownCompare(x,u){
 }
 function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
+ if(TC.p?.lp?.id===10)return T('lp.destination',{p:T('skill.special.castle'),t:TC.sol[1].slice(2,4)})
  if(TC.p?.lp?.id<=6)return T('lp.destination',{p:T(LP_SKILLS[TC.p.lp.id-1].label),t:TC.sol[1].slice(2,4)})
  if(TC.p?.own){
   if(!coOnL())return T('own.find',{c})

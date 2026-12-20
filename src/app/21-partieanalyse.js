@@ -282,7 +282,7 @@ function zCard(lesson){
  const c=lesson?null:GV.cm[k],cc=lesson||(c&&c.src=='claude'?{...c,label:isBook(k)?'Theorie':''}:autoComment(k))
  if(cc.besser&&isErr(k)&&Z.open)pRemember(k,'help')
  renderComment(tx,cc);
- lpReport(tx,fen,GV.uci[k])
+ lpReport(tx,fen,GV.uci[k],k)
  lpShowNotes(tx,GV.trainerNotes?.[k])
  if(c&&c.src=='claude'){src.textContent='Kommentar: Claude · geprüft mit Stockfish'}
  else{src.textContent=GV.cmPending===k?'Claude schreibt einen Kommentar …':(GV.cls[k]&&GV.cls[k].unsure?'Automatischer Kommentar · Bewertung unsicher':'Automatischer Kommentar aus Stockfish-Daten')}

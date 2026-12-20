@@ -21,5 +21,19 @@ for(const row of pool){
   insert(i+1,line)
  }
 }
+// Rochade aus echten Kataloglinien, ohne eine beliebige Taktik als Rochadeaufgabe zu etikettieren.
+const castles=[]
+for(const group of require('../src/openings.json'))for(const line of group.lines){
+ const g=new Chess()
+ let before
+ for(const [i,u] of line.uci.entries()){
+  const fen=g.fen(),m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})
+  if(i&&castles.length<30&&/[kq]/.test(m.flags)&&!castles.some(c=>c[1]===before)){
+   castles.push(['castle'+castles.length,before,line.uci[i-1]+' '+u,1000])
+  }
+  before=fen
+ }
+}
+if(castles.length>=30)deck[10]=castles
 fs.writeFileSync('data/learning-deck.json',JSON.stringify(deck)+'\n')
 console.log(Object.entries(deck).map(([k,a])=>k+'='+a.length).join(' '))

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.84.0 – 2026-12-20
+- Persönliche Lernkarten mit Lernprobe, 22 Faustregeln und Wiederholungen im gemeinsamen Tagesplan.
+- Das Profil zeigt wiederkehrende Motive und vergleicht ausreichend große Partiestichproben.
+- Über die Flagge lassen sich Erklärungen melden und Anmerkungen einer Gruppe ansehen.
+- Importprofile zeigen Stichproben und verzichten bei fehlender Vergleichsgruppe auf Stilurteile.
+- Werkzeuge zur Stockfish-Prüfung von Lehrzügen und zur Auswahl offener Übungen.
+
 ## 1.83.0 – 2026-12-20
 - Turnier wie im eigenständigen Schachturnier: Punkte mit Mut-Bonus gegen Stärkere (oder klassisch 1 – ½ – 0), Rangliste nach Punkten, Siegen und Elo, im Schweizer System mit Buchholz. K-Faktor, Standard-Elo und Turniername sind einstellbar, die Erklärungen „So gibt es Punkte“ und „So rechnet die Elo“ stehen unter der Rangliste.
 - Anmeldung mit Spielstärke statt Elo („Wie stark spielst du?“). Spielerkarten gelten 48 Stunden.

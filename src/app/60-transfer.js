@@ -37,7 +37,7 @@ function lpCompare(games,id,start){
 }
 function lpGains(){
  const s=lpLoad(),games=lpGames()
- return Object.entries(s.skills).filter(([id,x])=>x.start&&LP_SKILLS[id-1]).map(([id,x])=>{
+ return Object.entries(s.skills).filter(([id,x])=>x.attempts?.length&&x.start&&LP_SKILLS[id-1]).map(([id,x])=>{
   const skill=LP_SKILLS[id-1],r=lpCompare(games,+id,x.start)
   const detail=r.low==null?T('lp.few',{a:r.n[0],b:r.n[1],g:r.count[0],h:r.count[1]}):
    T('lp.rate',{a:r.before.toFixed(1),b:r.after.toFixed(1),l:r.low.toFixed(2),h:r.high.toFixed(2),n:r.success,m:r.chances})

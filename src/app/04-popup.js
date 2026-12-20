@@ -32,7 +32,10 @@ function pop(){
  const extra=more?`<details class="openingMore"><summary>${esc(T('path.background'))}</summary>${background}${nmb}</details>`:nmb
  if(coOnL()&&tx)tx=coBubHTML(tx,'',extra);else if(tx)tx+=extra;
  $('onum').textContent=num;$('olabel').textContent=lb;$('oside').textContent=sd;$('otext').innerHTML=tx;
- if(!testing&&mode==='learn'&&ply>0)lpReport($('otext'),lineFullFen(line,ply-1),line.uci[ply-1])
+ if(!testing&&mode==='learn'&&ply>0){
+  const pos=lineFullFen(line,ply-1),u=line.uci[ply-1]
+  lpTheory($('otext'),pos,u);lpReport($('otext'),pos,u)
+ }
  {const b=$('otext').querySelector('[data-nm]');if(b)b.onclick=e=>{e.stopPropagation();NMV.on=!NMV.on;pop()}}
  // Kopf + Fortschritt + Zeitleiste
  const n=olLimit(),cur=mode=='play'&&game?Math.min(game.history().length,n):ply;

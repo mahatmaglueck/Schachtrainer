@@ -60,6 +60,7 @@ function lpAnalyse(v,mine){
   moves++
   const loss=Math.max(0,Math.round((score(a)-score(b))*sign)),bad=loss>=150
   let id=bad?lpMotif(v.fens[i+1],b):0
+  if(bad&&a.mate*sign>0&&!(b.mate*sign>0))id=lpMotif(v.fens[i],a)||id
   if(!id&&(bad||v.uci[i]===a.best))id=lpMotif(v.fens[i],a)
   if(!id&&!bad)return
   const clk=v.clockData?.[i-2]
@@ -88,7 +89,7 @@ function lpBind(el){
  el.querySelectorAll('[data-lpg]').forEach(b=>b.onclick=async()=>{
   const id=Number(b.dataset.lpg)
   await pvAnalyse(id)
-  if(GV.srvId===id)goMove(Number(b.dataset.ply))
+  if(Number(GV.srvId)===id&&GV.uci[Number(b.dataset.ply)])goMove(Number(b.dataset.ply))
  })
 }
 let lpAsked=false

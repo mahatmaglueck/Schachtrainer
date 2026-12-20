@@ -38,14 +38,15 @@ function lpShowNotes(el,lines){
   const p=document.createElement('p');p.className='hint';p.textContent=s;el.append(p)
  }
 }
-function lpReport(el,fen,move){
+function lpReport(el,fen,move,ply=null){
  if(!window.__NC||!fen||!move||!el||el.querySelector('[data-lp-report]'))return
  const text=el.textContent.slice(0,480),b=document.createElement('button')
- b.type='button';b.className='btn sm';b.dataset.lpReport='';b.textContent=T('lp.report')
- b.onclick=()=>lpInbox(fen,move,text)
+ b.type='button';b.className='btn sm';b.dataset.lpReport='';b.innerHTML=icon('flag');b.title=T('lp.report');b.setAttribute('aria-label',b.title)
+ b.onclick=()=>lpInbox(fen,move,text,ply)
  el.append(b)
 }
-async function lpInbox(fen,move,text){
+async function lpInbox(fen,move,text,ply){
+ const game=GV.id
  const key=fen.split(' ').slice(0,4).join(' ')+' '+move
  const w=hjModal('lpInbox',esc(T('lp.report')),'<p role="status">…</p>')
  const body=w.querySelector('.ced-b')
@@ -67,6 +68,13 @@ async function lpInbox(fen,move,text){
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
   action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.84.0',text:text+'\n'+note.value}))
+  if(ply!==null)action('PGN · '+T('lp.note'),()=>{
+   const value=note.value.trim().replace(/[{}\r\n]/g,' ')
+   if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
+   const notes=GV.trainerNotes||={}
+   ;(notes[ply]||=[]).push('[%trainer PGN, '+hjToday()+'] '+value)
+   w.__close();renderZen()
+  })
   const draft=fen+'\n'+move+'\n1.84.0'
   action(T('lp.github'),()=>window.open('https://github.com/mahatmaglueck/Schachtrainer/issues/new?body='+encodeURIComponent(draft),'_blank','noopener,noreferrer'))
   const render=items=>{
@@ -84,4 +92,24 @@ async function lpInbox(fen,move,text){
   render(data.items||[])
   if(data.manage)action(T('lp.group'),async()=>{try{const all=await api('/api/content');body.replaceChildren();render(all.items||[])}catch(e){error()}})
  }catch(e){error()}
+}
+
+// Abweichende Theorie bleibt als Beispiel erkennbar. Keine automatische Änderung der Zugfolge.
+const LP_THEORY={
+ "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2 f2f4": "g1f3",
+ "r1bqkbnr/ppp2ppp/2n5/4P3/2Pp4/5NP1/PP2PP1P/RNBQKB1R b KQkq - 0 5 c8e6": "g8e7",
+ "rnbqkbnr/pp1ppppp/8/2pP4/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2 e7e5": "g8f6",
+ "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1 e7e5": "g8f6",
+ "r1b1kbnr/ppppqppp/2n5/4P3/8/5N2/PPP1PPPP/RNBQKB1R w KQkq - 3 4 d1d5": "c1g5",
+ "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 f2f4": "e2e4",
+ "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1 e7e5": "d7d5",
+ "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 b2b4": "e2e4",
+ "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1 g2g4": "e2e4"
+}
+function lpTheory(el,fen,u){
+ const alternative=LP_THEORY[fen+' '+u]
+ if(!alternative)return
+ const p=document.createElement('p')
+ p.className='hint';p.textContent=trRaw('Theorie')+' · '+studyMove(u)+' / Stockfish (d18) · '+studyMove(alternative)
+ el.append(p)
 }
