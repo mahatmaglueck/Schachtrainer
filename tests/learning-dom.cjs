@@ -593,7 +593,7 @@ async function checkThinkB(w){
   for(const id of ['gustav','erna','theo','fridolin','irina']){
    run(`studyStart('intro');trainingCoach=COACHES.find(c=>c.id==='${id}');STUDY.i=1;studyLoad()`)
    seen[id]=txt('#otext .thinkQ')
-   assert.equal(run('STUDY.move'),'a1a6');assert.equal(run('STUDY.plan.sol'),'')
+   assert.equal(run('STUDY.move'),'a1a6');assert.ok(run('STUDY.plan.sol.length>0'));assert.ok(!txt('#otext').includes(run('STUDY.plan.sol')))
   }
   assert.equal(seen.erna,'Wer könnte deinen Turm danach schlagen?');assert.equal(seen.theo,'Welche Züge würdest du prüfen?')
   assert.equal(seen.fridolin,'Welche Antwort könnte Ihren Plan widerlegen?');assert.equal(seen.irina,'Welche Stellung möchtest du nach dem Tausch erreichen?')
@@ -1334,7 +1334,9 @@ async function checkOpen169(w){
 // Paket A (1.68.0): neue Entscheidungsstufen und Wiederholung nach Lernbedarf.
 async function checkRepeat168(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),txt=s=>(q(s)||{}).textContent||''
- const A=()=>q('#prepa').click(),B=()=>q('#prepb').click(),tap=sq=>run(`tap('${sq}')`)
+ const choice=()=>run("!STUDY.done&&!STUDY.follow&&['take','hold'].includes(STUDY.goal)"),
+ A=()=>choice()?run("STUDY.goal==='hold'?studyAnswer(STUDY.g.moves({verbose:true}).map(m=>m.from+m.to).find(studyOk)):studyAnswer('pass')"):q('#prepa').click(),
+ B=()=>choice()?run("studyAnswer(STUDY.move)"):q('#prepb').click(),tap=sq=>run(`tap('${sq}')`)
  const label=()=>txt('#olabel'),HELP=run("trRaw('Gelöst – mit Hilfe.')"),CLEAN=run("T('learn.clean')")
  const keep={hero:run("JSON.stringify(HJ.s)"),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),now:'__now168'}
  run("window.__now168=Date.now")
@@ -1453,7 +1455,9 @@ async function checkStudyA(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),today:run("ls.get('ot-today','')"),ev:run("ls.get('ot-training-events','')"),sp:run("ls.get('ot-spsave','')"),coach:run("ls.get('ot-coach','')")}
  const tap=sq=>run(`tap('${sq}')`)
  const key=sq=>{const b=q('#board');b.__kbSq=sq;b.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}))}
- const A=()=>q('#prepa').click(),B=()=>q('#prepb').click()
+ const choice=()=>run("!STUDY.done&&!STUDY.follow&&['take','hold'].includes(STUDY.goal)"),
+ A=()=>choice()?run("STUDY.goal==='hold'?studyAnswer(STUDY.g.moves({verbose:true}).map(m=>m.from+m.to).find(studyOk)):studyAnswer('pass')"):q('#prepa').click(),
+ B=()=>choice()?run("studyAnswer(STUDY.move)"):q('#prepb').click()
  const vis=id=>!q('#'+id).classList.contains('hide')
  const label=()=>txt('#olabel'),HELP=run("trRaw('Gelöst – mit Hilfe.')"),CLEAN=run("T('learn.clean')")
  const fresh=tasks=>{
@@ -1560,15 +1564,13 @@ async function checkStudyA(w){
  assert.ok(run("ls.get('ot-spsave','')").includes('e2e4'))
 
  })
- sec("03 · Neutrale Züge bei der Ja-Nein-Frage",()=>{
- // 03 · Neutrale Züge bei der Ja-Nein-Frage
+ sec("03 · Sichere Rettungszüge mit Touch und Tastatur",()=>{
  fresh([studyTask]);run("studyStart('intro');STUDY.i=1;studyLoad()")
  const f0=fen();tap('a1');tap('a2')
- assert.equal(fen(),f0,'Neutraler Zug lässt die Stellung unverändert')
- assert.ok(run('!STUDY.help&&!STUDY.tried&&!STUDY.done&&!hintSq'))
- assert.equal(txt('#otext'),'Entscheide, ob dein Turm den Springer sicher schlagen kann.')
- assert.ok(!txt('#otext').includes('b7'),'verrät keine Lösung')
- key('a1');key('a3');assert.equal(fen(),f0,'Tastatur wie Touch');assert.ok(run('!STUDY.help'))
+ assert.notEqual(fen(),f0);assert.ok(run("STUDY.done&&!STUDY.help&&STUDY.actual==='a1a2'"))
+ run("studyLoad()");key('a1');key('a3')
+ assert.ok(run("STUDY.done&&!STUDY.help&&STUDY.actual==='a1a3'"))
+ fresh([studyTask]);run("studyStart('intro');STUDY.i=1;studyLoad()")
  key('a1');key('a6');assert.ok(run("STUDY.help&&!STUDY.done"));assert.ok(txt('#otext').startsWith('Wer könnte auf a6 zurückschlagen?'));assert.ok(!txt('#otext').includes('b7'))
  key('a1');key('a6');assert.ok(txt('#otext').startsWith('Von wo könnte ein gegnerischer Bauer a6 angreifen?'))
  key('a1');key('a6');assert.ok(txt('#otext').startsWith('Der Bauer auf b7 deckt a6. Was passiert nach deinem Schlag?'),txt('#otext'))
@@ -1661,7 +1663,7 @@ async function checkStudyA(w){
   wrong();assert.ok(txt('#otext').startsWith(run("T('why.reply',{t:'"+t+"'})")))
   assert.equal(!!q('.studyFollow'),hold)
   assert.ok(!txt('#otext').includes('ungedeckt'))
-  run("studyAnswer(STUDY.g.turn()==='w'?'a1a2':'h8h7')")
+  if(!hold)run("studyAnswer(STUDY.g.turn()==='w'?'a1a2':'h8h7')")
   assert.equal(run("STUDY.misses"),1)
   // 1.68: Ohne gegnerischen Bauern keine Bauernfrage, sondern die belegte Wirkung.
   wrong();assert.ok(txt('#otext').startsWith(run(hold?"T('why.pawn',{t:'"+t+"'})":"T('err.free',{t:'"+t+"'})")),txt('#otext'))

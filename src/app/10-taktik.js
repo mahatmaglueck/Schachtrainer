@@ -66,9 +66,6 @@ async function tacNext(){
  if(TC.p.lp?.travel){
   const state=lpLoad()
   state.familiar||={};state.familiar[TC.p.id]=true;lpStore(state)
-  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
-  $('trainingBack').title=T('journey.side')
-  $('trainingBack').innerHTML=icon('chevron')+'<span class="vh">'+esc(T('journey.side'))+'</span>'
  }
  TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();draw()},700);
 }
@@ -202,7 +199,7 @@ function tacCard(){
   return
  }
  const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
- const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):epRun?.done?T('journey.special'):trRaw('Weiter')
+ const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture&&p.lp.number<p.lp.total?T('class.again'):p?.lp?.travel?T('journey.side'):epRun?.done?T('journey.special'):trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
  $('prepb').disabled=(!window.__SERVER&&!p?.lp)||TC.state==='load'||TC.busy
@@ -331,7 +328,7 @@ async function tacDone(ok,from){
   TC.msg=esc(T(TC.p.lp.rule!=null?'lp.rule'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
   if(TC.p.lp.pace)TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label))+' · '+Math.round((Date.now()-TC.t0)/1000)+' s / '+TC.p.lp.pace+' s'
   const c=TC.p.lp
-  if(c.capture)TC.msg=esc(T(c.capture==='hold'?'class.safe':c.capture==='trade'?'learn.trade':'learn.take')+' · '+T('lp.rule12'))
+  if(c.capture)TC.msg=esc(T(c.capture==='hold'?'learn.hold':c.capture==='trade'?'learn.trade':'learn.take')+' · '+T('lp.rule12'))
   else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   else if(c.rule!=null&&!c.pace){
    TC.msg+='<br>'+esc(T('lp.limit'+c.rule))
@@ -382,7 +379,7 @@ function tacA(){
   return
  }
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
- TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
+ TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));if(TC.p?.lp?.capture==='trade')mvUci(TC.g,TC.p.lp.reply);TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
 /* Lösung Schritt für Schritt nachspielen */
 function tacVClear(){clearTimeout(TC.pt);TC.playing=false;TC.vh=null;TC.vg=null;TC.vi=0;TC.v0=0}
 function tacVInit(from){TC.vh=TC.g.history({verbose:true}).map(m=>({u:m.from+m.to+(m.promotion||''),san:m.san,c:m.color}));TC.v0=from==null?0:from;TC.vi=TC.vh.length;TC.vg=null}

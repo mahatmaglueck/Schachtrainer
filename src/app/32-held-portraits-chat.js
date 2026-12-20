@@ -20,11 +20,11 @@ function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id
 
 /* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
 const stPushT={};
-function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?'ot-lp':k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?lpStorageKey():k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
 async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
- if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set('ot-lp',JSON.stringify(j.lp))
+ if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set(lpStorageKey(),JSON.stringify(j.lp))
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
  for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');

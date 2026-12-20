@@ -5982,9 +5982,6 @@ async function tacNext(){
  if(TC.p.lp?.travel){
   const state=lpLoad()
   state.familiar||={};state.familiar[TC.p.id]=true;lpStore(state)
-  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
-  $('trainingBack').title=T('journey.side')
-  $('trainingBack').innerHTML=icon('chevron')+'<span class="vh">'+esc(T('journey.side'))+'</span>'
  }
  TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();draw()},700);
 }
@@ -6118,7 +6115,7 @@ function tacCard(){
   return
  }
  const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
- const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):epRun?.done?T('journey.special'):trRaw('Weiter')
+ const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture&&p.lp.number<p.lp.total?T('class.again'):p?.lp?.travel?T('journey.side'):epRun?.done?T('journey.special'):trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
  $('prepb').disabled=(!window.__SERVER&&!p?.lp)||TC.state==='load'||TC.busy
@@ -6247,7 +6244,7 @@ async function tacDone(ok,from){
   TC.msg=esc(T(TC.p.lp.rule!=null?'lp.rule'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
   if(TC.p.lp.pace)TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label))+' · '+Math.round((Date.now()-TC.t0)/1000)+' s / '+TC.p.lp.pace+' s'
   const c=TC.p.lp
-  if(c.capture)TC.msg=esc(T(c.capture==='hold'?'class.safe':c.capture==='trade'?'learn.trade':'learn.take')+' · '+T('lp.rule12'))
+  if(c.capture)TC.msg=esc(T(c.capture==='hold'?'learn.hold':c.capture==='trade'?'learn.trade':'learn.take')+' · '+T('lp.rule12'))
   else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   else if(c.rule!=null&&!c.pace){
    TC.msg+='<br>'+esc(T('lp.limit'+c.rule))
@@ -6298,7 +6295,7 @@ function tacA(){
   return
  }
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
- TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
+ TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));if(TC.p?.lp?.capture==='trade')mvUci(TC.g,TC.p.lp.reply);TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
 /* Lösung Schritt für Schritt nachspielen */
 function tacVClear(){clearTimeout(TC.pt);TC.playing=false;TC.vh=null;TC.vg=null;TC.vi=0;TC.v0=0}
 function tacVInit(from){TC.vh=TC.g.history({verbose:true}).map(m=>({u:m.from+m.to+(m.promotion||''),san:m.san,c:m.color}));TC.v0=from==null?0:from;TC.vi=TC.vh.length;TC.vg=null}
@@ -10435,11 +10432,11 @@ function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id
 
 /* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
 const stPushT={};
-function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?'ot-lp':k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?lpStorageKey():k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
 async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
- if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set('ot-lp',JSON.stringify(j.lp))
+ if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set(lpStorageKey(),JSON.stringify(j.lp))
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
  for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');
@@ -11646,7 +11643,7 @@ function stgResetAsk(){const de=HJ_DE();
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
   const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
-  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set('ot-lp','null');ls.set('ot-lp-cause','null');
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set('ot-lp-cause','null');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
@@ -13638,7 +13635,10 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- if(v==='taktik'&&epRun){
+ if(v==='taktik'&&TC.inject?.lp?.travel){
+  $('trainingBack').textContent=T('journey.side')
+  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ }else if(v==='taktik'&&epRun){
   $('trainingBack').textContent=T('journey.special')
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
@@ -15567,13 +15567,16 @@ function lpRating({r=1200,rd=350,sigma=.06}={},rating,result){
  const p=1/Math.sqrt(1/(phi*phi+sigma*sigma)+1/v)
  return {r:r+scale*p*p*g*(result-E),rd:scale*p,sigma}
 }
+function lpStorageKey(){
+ return typeof window!=='undefined'&&window.__NC?.uid?'ot-lp:'+window.__NC.uid:'ot-lp'
+}
 function lpLoad(){
- try{const x=JSON.parse(ls.get('ot-lp','null'));if(x?.v===1&&x.cards&&x.skills)return x}catch(e){stErr(e)}
+ try{const x=JSON.parse(ls.get(lpStorageKey(),ls.get('ot-lp','null')));if(x?.v===1&&x.cards&&x.skills)return x}catch(e){stErr(e)}
  return {v:1,minutes:0,cards:{},skills:{}}
 }
 function lpStore(s){
  s.at=Date.now()
- ls.set('ot-lp',JSON.stringify(s));stPush('lp')
+ ls.set(lpStorageKey(),JSON.stringify(s));stPush('lp')
 }
 function lpReady(rec){
  if(rec?.qualified)return true
@@ -16149,7 +16152,7 @@ function setView0(v){
  OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v==='study'?'training':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
- const tab=v==='taktik'&&epRun?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
+ const tab=v==='taktik'&&(epRun||TC.inject?.lp?.travel||TC.p?.lp?.travel)?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;

@@ -26,13 +26,16 @@ function lpRating({r=1200,rd=350,sigma=.06}={},rating,result){
  const p=1/Math.sqrt(1/(phi*phi+sigma*sigma)+1/v)
  return {r:r+scale*p*p*g*(result-E),rd:scale*p,sigma}
 }
+function lpStorageKey(){
+ return typeof window!=='undefined'&&window.__NC?.uid?'ot-lp:'+window.__NC.uid:'ot-lp'
+}
 function lpLoad(){
- try{const x=JSON.parse(ls.get('ot-lp','null'));if(x?.v===1&&x.cards&&x.skills)return x}catch(e){stErr(e)}
+ try{const x=JSON.parse(ls.get(lpStorageKey(),ls.get('ot-lp','null')));if(x?.v===1&&x.cards&&x.skills)return x}catch(e){stErr(e)}
  return {v:1,minutes:0,cards:{},skills:{}}
 }
 function lpStore(s){
  s.at=Date.now()
- ls.set('ot-lp',JSON.stringify(s));stPush('lp')
+ ls.set(lpStorageKey(),JSON.stringify(s));stPush('lp')
 }
 function lpReady(rec){
  if(rec?.qualified)return true

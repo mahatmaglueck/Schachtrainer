@@ -171,7 +171,10 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- if(v==='taktik'&&epRun){
+ if(v==='taktik'&&TC.inject?.lp?.travel){
+  $('trainingBack').textContent=T('journey.side')
+  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ }else if(v==='taktik'&&epRun){
   $('trainingBack').textContent=T('journey.special')
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
