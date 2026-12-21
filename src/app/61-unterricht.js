@@ -61,7 +61,7 @@ function lessonTravel(id,pace=0){
  const [key,fen,moves,rating,kind,answers]=pool.find(r=>!s.familiar?.[r[0]])||pool[0]
  lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
 }
-function lessonSide(box){
+function lessonSide(list){
  const ids=lessonTopics(),mentor=tdMethod()
  const speed=ids.at(-1),seconds=speed===9?10:30
  const row=document.createElement('section')
@@ -78,7 +78,7 @@ function lessonSide(box){
  row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
  timedOffer(row)
  vgTraining(row)
- box.querySelector('h3').after(row)
+ list.prepend(row)
 }
 function lessonCapture(index=0,review=null){
  // ... b5 greift den Turm an. Nur in der zweiten Stellung deckt b7 den Springer.

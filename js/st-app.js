@@ -8299,8 +8299,9 @@ function nbList(el,chId){
  const box=document.createElement('section')
  box.className='nbList'
  box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
- mobileDetails(box.querySelector('.jrExtra'),'nbChoices',box.querySelector('h3'))
- lessonSide(box)
+ const list=box.querySelector('.jrExtra')
+ mobileDetails(list,'nbChoices',box.querySelector('h3'))
+ lessonSide(list)
  el.appendChild(box)
  hjImgs(box)
  box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
@@ -11684,7 +11685,7 @@ function lessonTravel(id,pace=0){
  const [key,fen,moves,rating,kind,answers]=pool.find(r=>!s.familiar?.[r[0]])||pool[0]
  lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
 }
-function lessonSide(box){
+function lessonSide(list){
  const ids=lessonTopics(),mentor=tdMethod()
  const speed=ids.at(-1),seconds=speed===9?10:30
  const row=document.createElement('section')
@@ -11701,7 +11702,7 @@ function lessonSide(box){
  row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
  timedOffer(row)
  vgTraining(row)
- box.querySelector('h3').after(row)
+ list.prepend(row)
 }
 function lessonCapture(index=0,review=null){
  // ... b5 greift den Turm an. Nur in der zweiten Stellung deckt b7 den Springer.

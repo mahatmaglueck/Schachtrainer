@@ -500,4 +500,4 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 
 ### Nebenabenteuer auf der Reise
 
-Übungen, Zeitspiele und Bot-Stufen verwenden dieselben Bildkacheln wie die Rivalen. Die ganze Kachel ist ein Button. Die kleine Zeile nennt Trainer, Zeitdruck oder Stufe. Der Titel benennt die Aufgabe. Zeit, Farbe oder Gegner stehen darunter. Auf schmalen Bildschirmen stehen die Kacheln einspaltig. Die Überschrift „Schritt für Schritt gegen Bot“ bleibt für alle Gegner gleich.
+Übungen, Zeitspiele und Bot-Stufen verwenden dieselben Bildkacheln wie die Rivalen. Die ganze Kachel ist ein Button. Die kleine Zeile nennt Trainer, Zeitdruck oder Stufe. Der Titel benennt die Aufgabe. Zeit, Farbe oder Gegner stehen darunter. Auf dem Handy stehen die Kacheln wie die Rivalen in zwei Spalten. „Beschreibung“ schaltet sie auf volle Breite. Die Kopfzeile enthält nur Überschrift und Schalter. Die Überschrift „Schritt für Schritt gegen Bot“ bleibt für alle Gegner gleich.
