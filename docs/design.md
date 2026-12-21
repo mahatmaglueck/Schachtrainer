@@ -2,7 +2,7 @@
 
 ## Trainerunterricht ohne Dropdowns
 
-**Verbindliches Ziel für die nächste Überarbeitung von „Trainieren“.** Grundlage ist die Excalidraw-Skizze „Website Aufbau“, Bereich „Neue Version“. Für die Trainingsübersicht, den Kalenderzugang und die drei Unterrichtsformen haben diese Regeln Vorrang vor den älteren Vorgaben zum freien Trainingsraster, zu aufklappbaren Aufgaben und zur Aktionsleiste. Diese Vorgabe ersetzt auch die in PR #71 vorgesehene freie Auswahl aller 48 Themen. Die bisherigen Wege bleiben während der Umstellung benutzbar. Die [Aufgabenliste](todo.md) trennt Zielbild und bereits umgesetzte Funktionen.
+**Verbindlich für „Trainieren“ ab 1.86.0.** Grundlage ist die Excalidraw-Skizze „Website Aufbau“, Bereich „Neue Version“. Für die Trainingsübersicht, den Kalenderzugang und die drei Unterrichtsformen haben diese Regeln Vorrang vor den älteren Vorgaben zum freien Trainingsraster, zu aufklappbaren Aufgaben und zur Aktionsleiste. Diese Vorgabe ersetzt auch die in PR #71 vorgesehene freie Auswahl aller 48 Themen. Die Ersatzwege stehen in [Didaktik](didaktik.md). Die [Aufgabenliste](todo.md) trennt Zielbild und bereits umgesetzte Funktionen.
 
 ### Was auf der Seite zuerst sichtbar ist
 
@@ -11,8 +11,11 @@
 | 1 · Dein Tagesplan | Trainerporträt, ein konkretes Lernziel, ein Satz zum Anlass, Dauer, Fortschritt | Genau eine hervorgehobene Aktion „Unterricht beginnen“ oder „Fortsetzen“. „Heute“ führt zum selben Stand. |
 | 2 · Deine Woche | Kompakte Wochenleiste und Serie beim Tagesplan | Die beschriftete Schaltfläche „Kalender öffnen“ zeigt den Jahreskalender als Dialog. Schließen stellt Fokus, Scrollposition und laufenden Plan wieder her. |
 | 3 · Wiederholen | Fällige, betitelte Aufgaben mit einem persönlichen Kommentar | Jede Aufgabe öffnet ihre Stellung direkt. Ohne fällige Wiederholung entfällt der Abschnitt. |
-| 4 · Mit deinem Trainer üben | Drei gleichrangige, beschriftete Kacheln **Lernkarten**, **Faustregel**, **Schlagen oder warten?** | Jede Kachel wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
-| 5 · Grundfunktionen | Wenige direkte Wege etwa zu Repertoire, Partien und Vorbereitung | Optional als Favoriten erproben. Verweise öffnen den bestehenden Zielort. „Meine Partien“ bleibt im Profil. |
+| 4 · Mit deinem Trainer üben | Drei gleichrangige, beschriftete Kacheln **Lernkarten**, **Faustregeln**, **Schlagen oder warten?** | Jede Kachel wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
+| 5 · Grundlagen | Eröffnung, Taktik, Endspiele | Drei gleich breite Karten mit goldenem Symbol links und Titel und Erklärung rechts. |
+| 6 · Anwendung | Eigene Fehler, Partieanalyse, Gegneranalyse | Gleiche Spalten wie die Grundlagen. Die Partieauswahl öffnet „Meine Partien“ im Profil. |
+
+Die drei Unterrichtstasten stehen bündig über den beiden Dreierreihen. Auf schmalen Geräten stehen die sechs Karten innerhalb ihrer Gruppe untereinander. Die Unterrichtstasten bleiben nebeneinander und dürfen umbrechen. Alle neun Zugänge sind ab dem ersten Besuch verfügbar. Kein Import, keine Zeitwahl, kein Ergebnisstreifen und keine Vorgaben in diesem Raster. Die Zeitwahl liegt in den persönlichen Nextcloud-Einstellungen. Veras Vorgaben gehören zu Reise → Nebenabenteuer. Für alle neun Zugänge gelten diese Regeln auch nach einem Profilwechsel und bei der Rückkehr vom Brett.
 
 Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführte Auswahl verwenden wir den Arbeitsnamen „Mit deinem Trainer üben“. Freie Spiele, insbesondere „Zeitdruck“, liegen unter **Reise → Nebenabenteuer** beim jeweiligen Mentor. Vor dem Start steht „Ohne Wertung“. Nur ein gezielter Auftrag des Trainers kann dasselbe Spiel als Unterricht einsetzen. Reguläre Partien bleiben unter „Spielen“.
 
@@ -23,7 +26,7 @@ Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführt
 | Verboten | Verbindliche Alternative |
 |---|---|
 | Eine Liste aller 48 Themen als HTML-Select, Combobox, Menü oder nachgebauter Auswahlknopf | Der Trainer wählt vorab passende Aufgaben. Sichtbar sind konkrete Titel und kurze Kommentare. |
-| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe direkt starten, Zeit bei Bedarf über sichtbare Minutentasten ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
+| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe direkt starten, Zeit in den persönlichen Nextcloud-Einstellungen ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
 | „Thema und Schwierigkeit“ aufklappen, um eine Aufgabe überhaupt zu verstehen oder zu beginnen | Der Trainer legt das Niveau fest. Bei einer zulässigen Wahl stehen wenige beschriftete Tasten sichtbar nebeneinander oder umbrechend. Die aktive Wahl ist auch ohne Farbe erkennbar. |
 | Ein Akkordeon, schwebendes Menü oder Dialog mit demselben Gesamtkatalog | Direkt zur nächsten Aufgabe wechseln. Bei mehreren passenden Karten zeigt die eigene Ansicht eine kleine Auswahl mit Titel und Lernanlass. |
 | Titel, Auftrag oder Erklärung nur im Tooltip, hinter einem Pfeil oder ausschließlich im Chat | Fester Titel und Auftrag auf der Vorderseite. Die Rückseite erklärt den Zug und zeigt die konkrete Antwort am Brett. |
@@ -61,10 +64,10 @@ Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der 
 
 ## Verbindlich für die mobile Hauptansicht
 
-Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Unter 600 px stehen die freien Übungen, Wiederholungen, Sonderaufgaben, Nebenabenteuer und die Kapitelübersicht in zwei gleich breiten Spalten. Die aktuelle Station und die wichtigste Planaktion dürfen beide Spalten nutzen. Das Brett bleibt quadratisch und so groß wie möglich.
+Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen mehrere Angebote gleichzeitig sichtbar bleiben. Unter 600 px stehen Wiederholungen, Sonderaufgaben, Nebenabenteuer und die Kapitelübersicht in zwei gleich breiten Spalten. Die aktuelle Station und die wichtigste Planaktion dürfen beide Spalten nutzen. Das Brett bleibt quadratisch und so groß wie möglich.
 
 - Touchziele mindestens 44 × 44 px. Platz durch kleinere Innenabstände, kompakte Porträts und weniger gleichzeitig sichtbare Erklärungen gewinnen. Titel, Sperren, Fortschritt und Sterne lesbar lassen. In Kapiteln die Anzahl selbst gelöster und mit Hilfe geübter Inhalte getrennt zeigen. Die vollständigen Nachweise sind über „Beschreibung“ erreichbar. Keine feste Maximalhöhe, kein Abschneiden. Für die deutschen Testdaten maximal 96 px pro freier Übung und unter 200 px pro regulärer Reisekarte prüfen.
-- „Beschreibung“ öffnet die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
+- Außerhalb des Unterrichts öffnet „Beschreibung“ die vollständigen Inhalte derselben Gruppe in einer Spalte. Taste mit aria-expanded und aria-controls, Fokus und Reihenfolge erhalten. Ab 600 px gelten die bisherigen Desktop-Layouts. Beide Farbschemata prüfen.
 - Alle Werkzeugleisten verwenden boardTools. Reihenfolge von links nach rechts und für die Tastatur identisch. Ist Platz zwei für Talk vorgesehen, bleibt er bei deaktiviertem Talk frei. Die Notiz auf Unterrichtskarten funktioniert unabhängig von Talk. Beim Abschluss sind passende Folgeaktionen erlaubt.
 
 | Ansicht | 1 | 2 | 3 | 4 |
@@ -99,7 +102,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
 | Heute | Was kann ich heute üben? | Begrüßung durch den aktuellen Mentor und Trainingsstart | Reisevorschau |
-| Trainieren | Was möchte ich verbessern? | Lernziel und eine startbare Übung | Jahreskalender, freies Training und gewählte Übung am Brett |
+| Trainieren | Was möchte ich verbessern? | Lernziel und eine startbare Übung | Kalenderdialog, Mentoraufträge und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielart und spielbereiter Gegner oder laufende Partie | Gegnerwahl, Farbe, Bedenkzeit, Rivalen, Fernschach, Live und Turnierleitung |
 | Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter Sonderaufgaben und einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
 | Profil | Was habe ich gelernt? | Profilkopf, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
@@ -136,7 +139,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Lernproben am Brett
 
-- „Schlagen oder warten?“ steht im freien Training und kann im Tagesplan erscheinen. Alle Aufgaben verwenden das Hauptbrett, die Aufgabenkarte und die Aktionszeile. Beide Entscheidungen sind neutral. Nach der Lösung führt eine Hauptaktion weiter.
+- „Schlagen oder warten?“ steht neben Lernkarten und Faustregel. Auf dem Hauptbrett zieht der Schüler eine Figur. Ein sicherer Ausweichzug muss spielbar sein. Tipp und Vorführung bleiben von der Antwort getrennt.
 - Den ersten Versuch ohne Hilfe und das Wiedererkennen derselben Idee an einem späteren Tag in einer anderen Stellung getrennt zählen. Nach einem Tipp oder Fehlversuch bleibt die Aufgabe eine Übung. Niemals eine zweite Taktikwertung senden.
 - Unter „Wiederholen“ darf die letzte unterstützte Taktik erneut spielbar sein. Ein Damenmatt aus einer freien Partie erst nach legaler Rekonstruktion des tatsächlichen Mattzugs anbieten. Daraus keine Aussage über die allgemeine Spielstärke ableiten.
 - Bei Reiseaufgaben genau das Endspiel oder die geforderten Motive prüfen. Eine Stellung liefert höchstens einen Nachweis pro Aufgabe. Bereits abgeschlossene Schritte und gespeicherte Tagespläne bleiben erhalten.
@@ -162,11 +165,11 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Hinweise binden sich an den tatsächlich möglichen Gegenzug: Rückschlag (mit Figur und Feld), Matt oder keiner. Ohne gegnerischen Bauern keine Bauernfrage. „Folge zeigen“ spielt genau diesen Gegenzug.
 - Wiederholung je Motiv in `HJ.s.study.sched` (`next`, `step`, `lvl`, `last`, `day`): Lerntage 1, 2, 4, 8, 15, 30 (Abstände 1, 2, 4, 7, 15), gerechnet ab dem tatsächlichen lokalen Übungstag. Hilfe, Fehler oder Vorführung: am Folgetag wieder, Abstand von vorn. Ein Ergebnis je Motiv und Tag; Neustart, Doppelklick, Zusatzaufgaben und freiwillige richtige Lösungen verschieben nichts. Nach dem dritten richtigen Termin in Folge steigt die Stufe.
 - Auswahl: fällige Motive zuerst. Die Grundrunde bleibt bei drei Aufgaben (je Motiv eine) in einer Farbe, abwechselnd. Unbekannte Stellungen der aktuellen Stufe zuerst (Transfer), dann unbekannte der unteren Stufen, sonst die am längsten nicht gesehene bekannte Stellung. Die Tageszahl entscheidet nichts mehr.
-- Der Tagesplan enthält die Lernprobe nur an Tagen mit fälligen Motiven und bleibt nach dem Erstellen unverändert. Freies Training bietet an anderen Tagen eine freiwillige Runde. Alte Spielstände ohne Termine werden einmal mit „heute fällig, Grundstufe“ übernommen, ohne rückwirkende Nachweise.
+- Der Tagesplan enthält die Lernprobe nur an Tagen mit fälligen Motiven und bleibt nach dem Erstellen unverändert. Die direkte Kachel bietet jederzeit eine Vergleichsübung. Alte Spielstände ohne Termine werden einmal mit „heute fällig, Grundstufe“ übernommen, ohne rückwirkende Nachweise.
 
 ### Offene Aufgaben und Lehrmethoden ab 1.69.0
 
-- Freies Training → Anwendung → „Gemischte Aufgaben“: drei Stellungen mit gemischten Themen (Matt setzen, Matt verhindern, Figur retten, Material gewinnen, Abtausch, Entwicklung, Königssicherheit), Farben im Wechsel. Einstieg „Du bist am Zug. Was würdest du spielen?“. Vor dem ersten Zug verraten weder Titel, Markierung, Vorlesetext noch Trainerfrage das Motiv.
+- Vom Trainer gewählte „Gemischte Aufgaben“: drei Stellungen mit gemischten Themen (Matt setzen, Matt verhindern, Figur retten, Material gewinnen, Abtausch, Entwicklung, Königssicherheit), Farben im Wechsel. Einstieg „Du bist am Zug. Was würdest du spielen?“. Vor dem ersten Zug verraten weder Titel, Markierung, Vorlesetext noch Trainerfrage das Motiv.
 - Bewertung (`openJudge`) nur, wo sie sich an der Stellung prüfen lässt: Matt, Matt in einem Zug für den Gegner, Materialverlust durch einen legalen Schlag. Bei Entwicklung und Königssicherheit gelten nur geprüfte, gleichwertige Züge als gut. Andere sichere Züge bekommen eine Erklärung ohne Fehlwertung.
 - Nach einem guten Zug die Wirkung nennen und auf Wunsch eine legale Gegenantwort am Hauptbrett zeigen. Nach einem Fehler die Wirkung nennen, die Folge zeigen und einen neuen Versuch zulassen. Gespeichert wird getrennt: erste eigene Entscheidung (`first`), Hilfe vor der Entscheidung, späterer Erfolg (`solved`, ohne Hilfe zusätzlich `solo`).
 - Hilfe nur auf Wunsch, einmal je Aufgabe, nach der Methode des zuständigen Mentors (Story-Bibel, Tabelle 3): Gustav fragt nach der Veränderung durch den bekannten letzten Zug (sonst allgemeine Frage), Erna führt einen guten Zug vor und lässt ihn selbst ausführen, Theo stellt zwei Kandidaten in neutraler Reihenfolge gegenüber, Fridolin fragt in Sie-Form nach der Gegenantwort auf den verlockendsten Zug, Irina lässt die Stellung selbst beurteilen. Bewertung und gute Züge hängen nie vom Mentor ab. Zuständig ist der Prüfer, sonst der Planmentor, sonst der persönliche Trainer. Keine Zugberatung in Live- und Freundespartien.
@@ -460,7 +463,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 
 ### Vorgaben und Lernpartien
 
-„Schritt für Schritt“ steht ausschließlich unter „Trainieren“ → „Freies Training“ → „Anwendung“. Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheint die Übung eingeklappt. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
+„Schritt für Schritt“ steht ausschließlich unter „Reise“ → „Nebenabenteuer“. Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheinen die vier direkten Möglichkeiten. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
 
 ### 1.82 · Eine Hauptaufgabe je Ansicht
 
@@ -490,7 +493,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Ein erreichter Meilenstein behält sein Datum. Für die spätere Anwendung nur belegte Chancen aus den letzten fünf auswertbaren Partien innerhalb von 28 Tagen zeigen. Ohne spätere Gelegenheit keine Quote anzeigen.
 
 ### Freie Lernkarten und Nachweise
-- Unter Trainieren → Frei trainieren stehen „Persönliche Lernkarten“, Themenauswahl und Start oberhalb der drei Übungsgruppen. Auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar lassen. Der mobile Sprunglink führt dorthin. Lernprobe, Zeitwahl, Faustregeln und Zeitübungen haben getrennte Bedienelemente.
+- Die drei Unterrichtstasten und beide Kartengruppen bleiben auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar. Der mobile Sprunglink führt dorthin. Die Lernprobe wird im Tagesplan fortgesetzt.
 - Freie Runden verwenden das Hauptbrett. Zurück führt zum Training. Eine freie Runde ändert weder die Taktikwertung noch die Position einer pausierten Lernprobe. Eigene Aufgaben aus Partien haben weiterhin ihren eigenen Einstieg.
 - Eine vorläufige Einordnung öffnet Folgeübungen. Für aktuelle Sicherheit zählen die letzten Versuche einschließlich Wiederholungen. Bei Auffrischungsbedarf bleiben frühere Freischaltungen erhalten. Kein Nachweis aus vorgegebenen Zielfeldern.
 - Vergleiche aus Partien nur für tatsächlich erkannte Motive und hinreichend viele Gelegenheiten auf beiden Seiten des Vergleichs. Fehlende Daten explizit kennzeichnen.

@@ -39,6 +39,19 @@
 		if (!response.ok) throw new Error(String(response.status))
 		return response.json()
 	}
+	const minutes = $('stp-minutes')
+	if (minutes) {
+		minutes.labels[0].textContent = T('lp.time')
+		minutes.options[0].textContent = T('class.off')
+		let previous = minutes.dataset.saved
+		if (!previous) {
+			try {
+				const raw = localStorage.getItem('ot-lp:' + OC.currentUser) ?? localStorage.getItem('ot-lp')
+				previous = String(JSON.parse(raw)?.minutes ?? 0)
+			} catch { previous = '0' }
+		}
+		minutes.value = ['0', '5', '10', '20'].includes(previous) ? previous : '0'
+	}
 	const motion = $('stp-motion')
 	motion.labels[0].textContent = T('journey.motion')
 	$('stp-zen').labels[0].textContent = T('menu.zen')

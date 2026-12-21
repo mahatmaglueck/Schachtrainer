@@ -13,6 +13,14 @@ style('schachtrainer', 'settings');
 	<h2>Schachtrainer</h2>
 	<p class="settings-hint">Änderungen werden sofort gespeichert. Für Benachrichtigungen bitte „Speichern“ wählen.</p>
 
+	<p>
+		<label for="stp-minutes">Zeit für den Tagesplan</label><br>
+		<select id="stp-minutes" data-k="planMinutes" data-saved="<?php p($ui['planMinutes'] ?? $_['minutes'] ?? ''); ?>">
+			<?php foreach ([0, 5, 10, 20] as $minutes) { ?>
+				<option value="<?php p($minutes); ?>"><?php p($minutes ? $minutes . ' min' : 'Aus'); ?></option>
+			<?php } ?>
+		</select>
+	</p>
 	<h3>Darstellung</h3>
 	<p>
 		<label for="stp-lang">Sprache</label><br>

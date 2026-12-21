@@ -334,14 +334,14 @@ const UIK={'ot-fx':'fx','ot-lang':'lang','ot-zen':'zen','ot-zsolve':'solve','ot-
 try{const u=window.__NC&&window.__NC.ui;if(u&&typeof u=='object')for(const[lk,uk] of Object.entries(UIK))if(u[uk]!=null)localStorage.setItem(lk,String(u[uk]))}catch(e){stErr(e)}
 if(window.__NC){const s0=ls.set;let tq={},tt=0;ls.set=(k,v)=>{s0(k,v);if(UIK[k]){tq[UIK[k]]=String(v);clearTimeout(tt);tt=setTimeout(()=>{const b=tq;tq={};fetch('api/ui',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{})},800)}}}
 /* ---------- Sprachen: alle Texte kommen aus der Tabelle l10n/texts.csv ---------- */
-const L10N={"langs":["de","en","es","fr","pt","zh","ru","nl","it","pl","ja"],"names":{"de":"Deutsch","en":"English","es":"Español","fr":"Français","pt":"Português","zh":"中文","ru":"Русский","nl":"Nederlands","it":"Italiano","pl":"Polski","ja":"日本語"},"de":{"lang.name":"Deutsch","piece.letters":"K D T L S","tab.trainer":"Trainer","tab.today":"Heute","tab.train":"Trainieren","tab.profile":"Profil","tab.hero":"Reise","tab.learn":"Lernen","tab.practice":"Üben","tab.play":"Spielen","sub.openings":"Eröffnungen","sub.tactics":"Taktik","sub.endgames":"Endspiele","sub.mygames":"Deine Partien","sub.opponents":"Gegner","menu.solve":"Lösen-Modus","menu.solve.on":"Lösen-Modus einschalten","menu.solve.off":"Lösen-Modus ausschalten","menu.flip":"Brett drehen","menu.import":"Partien importieren","menu.export":"Partien exportieren","menu.log":"Protokoll & Transparenz","menu.expopt":"Eröffnung exportieren & Optionen","menu.coach":"Dein Trainer: {c}","menu.coach.off":"Dein Trainer: aus","menu.lang":"Sprache","coach.gustav.rv":"Na, dann schauen wir mal, was ich so erkennen kann.","coach.erna.rv":"Na Kind, lass uns mal schauen, wo du stehst.","coach.theo.rv":"Lass uns ehrlich draufschauen, wo du stehst.","coach.fridolin.rv":"Eine nüchterne Bestandsaufnahme, bitte sehr.","coach.irina.rv":"Analyse deiner Leistung.","tv.net.open":"Eröffnung","tv.net.mid":"Mittelspiel","tv.net.end":"Endspiel","tv.net.tac":"Taktik","tv.net.acc":"Genauigkeit","tv.net.res":"Ergebnisse","tv.open":"noch offen","tv.note":"Werte aus deinen letzten 30 ausgewerteten Partien. 50 % entspricht ungefähr einem Vereinsspieler um 1500 (Schätzung). Der Pfeil zeigt die Veränderung zu den 30 Partien davor. Grau oder „?“: noch zu wenig Daten.","tv.f.games":"Partien","tv.r.rapid":"Rapid","tv.r.blitz":"Blitz","tv.r.classical":"Klassisch","tv.r.puzzle":"Aufgaben","tv.r.ccpuzzle":"Taktik (best)","tv.r.last3m":"letzte 3 Monate","tv.loading":"{c} schaut sich deine Daten an …","tv.few.games":"Du hast {n} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie auswerten – dann sag ich dir genau, wo du stehst.","tv.few.none":"Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.","tv.btn.sync":"Mit Lichess abgleichen","tv.btn.now":"Partien jetzt auswerten","tv.btn.nowN":"{n} Partien jetzt auswerten","tv.btn.import":"Partien importieren","tv.btn.tac":"Taktik lösen","tv.best":"Am stärksten bist du bei {a} ({av}). Am meisten Luft nach oben hast du bei {b} ({bv}).","tv.trend.up":"In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!","tv.trend.down":"Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.","tv.tacweak":"Bei der Taktik hakt es vor allem bei {t} ({ok} von {n}).","tv.suggest":"Mein Vorschlag:","tv.rec.open":"Deine Eröffnungen üben","tv.rec.games":"Fehler-Puzzle aus deinen Partien","tv.rec.end":"Endspiele üben","tv.rec.spiel":"Eine Partie gegen einen Bot","tv.rec.theme":"{t}-Aufgaben üben","tv.rec.tac":"Taktik-Aufgaben lösen","tv.base":"Grundlage:","tv.count":"{a} von {b} Partien ausgewertet","tv.src.lichess":"{n} Lichess-Analyse","tv.src.server":"{n} Server","tv.src.browser":"{n} Browser","tv.src.app":"{n} in der App","tv.taccount":"{n} Taktik-Aufgaben in der App","tv.sync.cron":"Der Server wertet die restlichen {n} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.","tv.sync.ajax":"Die restlichen {n} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.","tv.sync.off":"Die Auswertung auf dem Server ist in der Verwaltung abgeschaltet – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nosf":"Auf dem Nextcloud-Server gibt es noch kein Stockfish (Verwaltung: <code>apt install stockfish</code> oder die Schachtrainer Engine) – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nocolor":"{n} Partien ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.","tv.run.srv":"Server wertet aus: {a} von {b}","tv.run.web":"Browser wertet aus: {a} von {b} – lass die Seite offen und vorne.","tv.stop":"Stopp","tv.msg.srvint":"Server-Auswertung unterbrochen: {e}","tv.msg.srvstop":"Angehalten – der Server macht im Hintergrund trotzdem weiter.","tv.msg.srvdone":"Alle Partien sind ausgewertet.","tv.msg.webstop":"Angehalten – du kannst später weitermachen.","tv.msg.webdone":"Fertig ausgewertet.","tv.msg.fetch":"Hole deine Lichess-Analysen …","tv.msg.resync":"{a} analysierte Lichess-Partien gefunden, {b} davon neu übernommen.","tv.msg.resyncnew":"{n} Partien neu importiert.","tv.msg.resyncerr":"Abgleich nicht möglich: {e}","tv.l.rep":"Dein Repertoire","tv.l.white":"du Weiß","tv.l.black":"du Schwarz","tv.l.practised":"{n}× geübt","tv.l.clean":"fehlerfrei","tv.l.notyet":"noch nicht geübt","tv.l.ingames":"In deinen Partien","tv.l.gamestat":"{n} Partien · {p} % Punkte","tv.l.err10":"{e} Fehler je 10 Züge","tv.l.noop":"Noch keine importierten Partien mit Eröffnungsnamen.","tv.l.tachead":"Taktik-Wertung {r} · {n} Aufgaben","tv.l.solved":"{ok} von {n} ohne Hilfe gelöst","tv.l.notac":"Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.","tv.l.endhead":"Grundendspiele","tv.l.done":"geschafft","tv.l.donehelp":"geschafft – mit Hilfe","tv.l.notdone":"noch nicht geschafft","tv.l.anhead":"{n} analysierte Partien","tv.l.ph.o":"Eröffnung (Zug 1–10)","tv.l.blun10":"{b} Patzer je 10 Züge · {m} Züge","tv.l.pergame":"Pro Partie","tv.l.pergamemeta":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten · {x} verpasste Matts","tv.l.resmeta":"letzte {n} Partien: {p} % Punkte","tv.l.nogames":"Noch keine analysierten Partien. Unter Profil → Meine Partien holst du Partien von Lichess oder Chess.com und analysierst sie.","tv.l.nophase":"Für die Aufteilung nach Spielphasen fehlen noch Auswertungen – tippe oben auf „Partien jetzt auswerten“.","theme.fork":"Gabel","theme.pin":"Fesselung","theme.skewer":"Spieß","theme.discoveredAttack":"Abzugsangriff","theme.mateIn1":"Matt in 1","theme.mateIn2":"Matt in 2","theme.mateIn3":"Matt in 3","theme.backRankMate":"Grundreihenmatt","theme.sacrifice":"Opfer","theme.hangingPiece":"Hängende Figur","theme.trappedPiece":"Gefangene Figur","theme.deflection":"Ablenkung","theme.attraction":"Hinlenkung","theme.doubleCheck":"Doppelschach","theme.endgame":"Endspiel","theme.opening":"Eröffnung","theme.promotion":"Umwandlung","theme.defensiveMove":"Verteidigung","tv.mot.hang":"In deinen Partien hast du {n}× eine Figur ungedeckt stehen lassen.","tv.mot.mate":"Du hast {n}× ein eigenes Matt übersehen.","tv.mot.mated":"{n}× hast du eine Mattdrohung des Gegners übersehen.","tv.mot.other":"Weitere Fehler in deinen Partien: {n}.","tv.mot.default":"Welche Motive dir genau fehlen, sehe ich erst nach ein paar ausgewerteten Partien. Bei deiner Taktik-Wertung ({r}) kosten ungedeckte Figuren die meisten Punkte – darum fangen wir dort an.","tv.mot.app":"In der App hast du bei {t} nur {ok} von {n} Aufgaben gelöst.","tv.net.safe":"Sicherheit","tv.kpi":"Deine letzten {n} Partien: Ø Genauigkeit {a} % · Bilanz {p} % Punkte","tv.l.window":"Deine letzten {n} Partien","tv.l.phase":"Fehler in dieser Phase","tv.l.rateline":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten je 10 Züge · {n} Züge","tv.l.before":"vorher {v}","tv.l.mot.hang":"Figur ungedeckt stehen lassen","tv.l.mot.mated":"Mattdrohung übersehen","tv.l.mot.mate":"Eigenes Matt übersehen","tv.l.mot.other":"Weitere Fehler","tv.l.motmeta":"{n}× · {r} je 10 Züge","tv.l.nomot":"Die Fehlerarten erkennt erst die Auswertung auf dem Server – sie läuft im Hintergrund.","tv.l.safetip":"Vor jedem Zug kurz prüfen: Was greift der Gegner an, was steht ungedeckt?","tv.l.puzrate":"Aufgaben-Wertung","tv.l.puzmeta":"{src}: {r} ({n} Aufgaben)","tv.l.themes":"Themen in der App","tv.rec.safe":"Sicherheit trainieren","own.title":"Deine Fehler","own.panel":"{n} Stellungen aus deinen Partien: {t}","own.exit":"Zurück zu allen Aufgaben","own.goal":"Finde den besten Zug","own.compare":"Züge im Vergleich","own.now":"In der Übung: {m}.","own.prevent":"So verhinderst du das Matt durch {m}.","own.avoids":"Nach {a} war {b} ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf {s}.","own.reply":"Auf {a} konnte der Gegner mit {b} antworten.","own.opens":"Der Weg von {a} nach {b} ist jetzt frei.","own.controls":"Von {a} aus kontrollierst du nun {b}.","own.material":"Material prüfen","own.find":"{c} am Zug – was ist hier der beste Zug?","own.white":"Weiß","own.black":"Schwarz","own.ok":"Richtig!","own.alt":"Auch gut – Stockfish ist einverstanden.","own.show":"Der bessere Zug wäre {best} gewesen.","own.then":"In der Partie gegen {opp} hattest du {mine} gespielt.","own.wrong":"{m} ist es nicht. Nochmal oder Tipp?","own.check":"Ich prüfe deinen Zug …","own.done":"Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.","own.none":"Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.","own.practise":"Üben","tac.st.start":"Ausgangsstellung – {c} ist am Zug.","tac.st.opp":"{m}","tac.st.me":"Du: {m}","tac.st.sol":"Du: {m}","tac.st.check":"Schach!","tac.st.mate":"Schachmatt!","tac.st.cap":"Mit Schlagen.","tac.st.game":"In deiner Partie kam stattdessen {m}.","tac.st.pos":"Schritt {i} von {n}","tac.st.first":"Zum Anfang","tac.st.prev":"Zug zurück","tac.st.next":"Nächster Zug","tac.st.play":"▶ Abspielen","tac.st.pause":"⏸ Pause","fair.live":"Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.","tac.rate":"Taktik-Wertung","tac.solved":"{n} von {m} auf Anhieb gelöst","mt.tab":"Freunde","mt.server":"Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.","mt.new":"Neue Partie","mt.search":"Name suchen …","mt.nobody":"Niemand gefunden.","mt.c.w":"Ich spiele Weiß","mt.c.b":"Ich spiele Schwarz","mt.c.r":"Zufall","mt.start":"{n} herausfordern","mt.startx":"Herausfordern","mt.none":"Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.","mt.fair":"Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.","mt.yourturn":"Du bist am Zug","mt.theirturn":"{n} ist am Zug","mt.wait":"Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.","mt.last":"Gegner zog {m}","mt.won":"Gewonnen","mt.lost":"Verloren","mt.draw":"Remis","mt.reason.mate":"Schachmatt","mt.reason.stalemate":"Patt","mt.reason.resign":"Aufgabe","mt.reason.draw":"Remis","mt.resign":"Aufgeben","mt.resign.q":"Wirklich aufgeben?","mt.copy":"Link kopieren","mt.copied":"Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.","mt.copyx":"Link: {u}","mt.created":"Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.","mt.sending":"Zug wird gesendet …","mt.vs":"gegen {n}","mt.youw":"du Weiß","mt.youb":"du Schwarz","mt.n.challenge":"{n} fordert dich zu einer Partie Schach heraus","mt.n.move":"{n} hat gezogen – du bist am Zug","mt.n.end":"Die Partie mit {n} ist beendet","pz.n.new":"{n} schickt dir ein Schachrätsel – löse die Stellung!","pz.n.solved":"{n} hat dein Schachrätsel gelöst ✓","pz.n.failed":"{n} hat sich an deinem Schachrätsel die Zähne ausgebissen","mt.card.title":"Schach: {w} – {b}","mt.card.private":"Fernschach-Partie – nur für die beiden Spieler sichtbar","mt.card.you":"Du bist am Zug","mt.card.them":"{n} ist am Zug","mt.card.move":"Zug {n}","mt.card.over":"Partie beendet: {r}","menu.sync":"Analysen aktualisieren","sync.hint":"Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.","menu.zen":"Zen-Knopf am Brett zeigen","menu.hjlock":"Gegner & Trainer über die Reise freischalten","zen.more":"··· Tipp & mehr","zen.less":"Weniger anzeigen","zen.exit":"Nochmal tippen zum Beenden","srs.new":"neu","srs.due":"heute fällig","srs.in":"wieder in {n} Tagen","srs.today":"heute {n} zur Wiederholung fällig","srs.none":"heute nichts fällig","srs.tom":"morgen wieder","var.lbl":"Eigene Variante ({n})","var.title":"Eigene Variante","var.calc":"Stockfish rechnet …","var.eval":"Bewertung aus deiner Sicht: {v}","var.best":"bester Zug: {m}","var.undo":"Zug zurück","var.back":"Zurück zur Partie","prog.head":"Dein Verlauf","prog.acc":"Genauigkeit pro Woche","prog.tac":"Taktik-Wertung","prog.none":"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.","ng.title":"Neue Partie","ng.color":"Deine Farbe","ng.time":"Bedenkzeit","ng.go":"Los geht’s","ng.vs":"Neue Partie gegen {n}","ng.corr":"Fernschach läuft ohne Uhr – jeder zieht, wann er Zeit hat.","prog.recall":"Ohne Hilfe · bis zu 10 letzte Versuche","game.retry":"Erneut speichern","game.unsaved":"Noch nicht gespeicherte Partien: {n}.","game.noConfirmation":"Der Server hat die Speicherung nicht bestätigt.","tour.title":"Turnier","tour.subtitle":"Vor Ort spielen und per QR-Code beitreten","tour.save":"Speichern","journey.map":"Karte","journey.classic":"Klassische Ansicht","skill.title":"Lernwappen","skill.bronze":"Bronze","skill.silver":"Silber","skill.gold":"Gold","skill.next":"Noch {n} bis {tier}","skill.ph":"Partien ohne Patzer in dieser Phase","skill.midClean":"Mittelspiele ohne Patzer oder Fehler","skill.recall":"Abschnitte fehlerfrei aus dem Gedächtnis","skill.drill":"Endstellungen ohne Hilfe gelöst","skill.themes":"Verschiedene Taktikmotive gelöst","skill.own":"Eigene Fehler nachgespielt und gelöst","skill.hang":"Partien ohne hängende Figur","skill.mated":"Partien ohne übersehene Mattdrohung","skill.window":"Letzte 30 Analysen · ab {n} eigenen Zügen","skill.best":"Dein höchstes Wappen bleibt erhalten.","skill.score":"Phasenwertung","skill.moves":"Züge ohne Patzer, Fehler oder Ungenauigkeit","skill.moveCount":"{n} von {total} eigenen Zügen","journey.chapters":"Kapitel","journey.special":"Sonderaufgaben","episode.fork":"„Siehst du die Weggabelung? Such auf jedem Brett einen Zug, der zwei Ziele zugleich angreift.“","episode.0.0":"{n} hält dir einen weißen Springer hin. „Eben stand er noch auf dem Brett. Jetzt liegt da nur eine schwarze Feder.“ Im Staub erkennst du zwei Schachstellungen. Wo beginnt die Spur?","episode.0.1":"Dein erster Zug zeigt auf eine Schleifspur. Hinter einer Kiste klackert Holz. „Hörst du das auch?“","episode.0.2":"Da ist das Brett! Ein Rabe schiebt eine glänzende Figur über die Felder. {n} setzt den Springer dazu. „Na gut. Aber diesmal spielen wir zu dritt.“","episode.1.0":"Eine Gestalt im Mantel versperrt den Weg. „Zwei gute Züge fürs Weitergehen!“ {n} flüstert dir zu: „Diese Stimme kenne ich.“","episode.1.1":"Unter der Kapuze hörst du ein vertrautes Kichern. Noch eine Stellung!","episode.2.0":"Zwei Kinder zeigen auf dieselbe Figur. „Die darf ziehen!“ „Darf sie nicht!“ {n} stellt beide Stellungen nach. Schau genau hin.","episode.2.1":"„Moment“, sagt das zweite Kind. „Bei mir stand der König woanders.“","episode.3.0":"Der Wind reißt zwei Rätselblätter aus dem Heft. {n} fängt sie auf. „Schnell, bevor der Regen die Tinte verwischt!“","episode.3.1":"Ein Tropfen landet auf dem ersten Blatt. Die Lösung kennst du schon. Jetzt das zweite!","episode.3.2":"Unter einem Dach zeichnet ihr beide Lösungen aus dem Gedächtnis auf. Draußen trommelt der Regen Beifall.","episode.4.0":"{n} blättert im leeren Buch. Nur zwei winzige Schachbretter stehen am Rand. „Vielleicht schreiben wir die Geschichte selbst?“","episode.4.1":"Dein Zug erscheint in goldener Schrift. Auf der nächsten Seite wartet schon die zweite Stellung.","episode.5.0":"Auf der Karte führt ein Weg mitten durchs Wasser. {n} dreht sie um. Auf der Rückseite sind zwei Schachrätsel.","episode.5.1":"Der erste Zug weist flussaufwärts. Zwischen den Bäumen siehst du ein Brückengeländer.","journey.diary":"Reisetagebuch","journey.side":"Nebenabenteuer","journey.resume":"Abenteuer fortsetzen","journey.tasks":"{n} von {total} Aufgaben erledigt","journey.people":"Begegnungen","journey.won":"Besiegt","journey.empty":"Hier kannst du deine erste Szene nachlesen, sobald du sie abgeschlossen hast.","journey.motion":"Karte auf diesem Gerät animieren","journey.hint":"Wechsle zwischen Karte, Kapiteln und deinem Reisetagebuch.","journey.learned":"Das hast du gelernt","header.tools":"Hier öffnest du die Einstellungen. Am Brett findest du an derselben Stelle den Zen-Modus. Tippe noch einmal, um ihn zu verlassen.","today.duration":"ca. {m} Min.","today.extra":"Freiwillige Aufgaben","train.active":"Aktiv an {n} von 365 Tagen","train.prompt":"Löse eine Aufgabe oder spiele eine Partie gegen einen Bot.","train.done":"Heute trainiert. Morgen geht’s weiter!","train.title":"Dein Training","train.plan":"Dein Tagesplan","train.progress":"{n} von {m} Aufgaben erledigt","train.free":"Frei trainieren","train.continue":"Training fortsetzen","train.back":"Zurück zum Training","train.next":"Nächste Übung","train.challenges":"Herausforderungen","train.g.basics":"Grundlagen","train.g.apply":"Anwendung","train.g.prep":"Vorbereitung","train.repeat":"Wiederholen","reason.study.yday":"Gestern hast du die Lernprobe mit Weiß abgeschlossen. Heute probierst du dieselbe Idee mit Schwarz.","reason.study.today":"Vorhin hast du die Lernprobe mit Weiß abgeschlossen. Jetzt probierst du dieselbe Idee mit Schwarz.","reason.study.date":"Am {d} hast du die Lernprobe mit Weiß abgeschlossen. Heute probierst du dieselbe Idee mit Schwarz.","reason.open.yday":"Gestern hast du {line} geübt. Heute kommt der nächste Schritt.","reason.open.today":"Heute hast du {line} schon geübt. Jetzt kommt der nächste Schritt.","reason.open.date":"Zuletzt hast du {line} am {d} geübt. Heute kommt der nächste Schritt.","reason.end.help":"Beim letzten Mal hat diese Endstellung nur mit Hilfe geklappt. Heute versuchst du es allein.","reason.end.new":"Diese Endstellung hast du noch nicht gelöst.","reason.resume.yday":"Deine Partie gegen {n} wartet seit gestern.","reason.resume.today":"Deine Partie von heute gegen {n} wartet auf dich.","reason.resume.date":"Deine Partie gegen {n} wartet seit {d}.","sp.rec":"Deine Partien gegen {n}: {w} gewonnen · {d} remis · {l} verloren","sp.cmp.up":"{n} spielt stärker als deine Wertung ({r} Elo). Nimm dir Zeit für jeden Zug.","sp.cmp.down":"{n} spielt schwächer als deine Wertung ({r} Elo). Gut, um Neues auszuprobieren.","sp.cmp.even":"{n} spielt etwa auf deiner Wertung ({r} Elo).","train.record":"Längste Serie","train.units":"Übungen","train.rest":"Keine Aktivität gespeichert","train.tour":"Hier findest du deinen Tagesplan und wählst eigene Übungen aus.","train.repertoire":"Dein Repertoire","train.prepare":"Spielstil untersuchen","train.patterns":"Motive erkennen","train.preview":"Tagesplan ansehen","profile.skills":"Spielstärke und Repertoire","profile.coach":"Persönlicher Trainer","profile.collect":"Wochenmissionen und Saison","train.guide":"Heute mit {name}","invite.lotte":"Schnell, bevor mein Kakao kalt wird!","invite.ben":"Bei meiner Ehre, der erste Angriff gehört mir!","invite.mira":"Ich kann warten. Und du?","invite.kai":"Hörst du den Donner? Ich bin dran, bevor er verklingt.","invite.vera":"Ein kleiner Schritt reicht mir fürs Erste.","invite.turm":"Hier oben hört man jeden Zug.","invite.frost":"Das Eis trägt. Traust du dich?","focus.see":"{line} – ich zeige die ersten {n} Züge mit {side}.","focus.guide":"{line} – wir üben die ersten {n} Züge mit {side} gemeinsam.","focus.recall":"{line} – heute zählen die ersten {n} Züge mit {side} aus dem Gedächtnis.","focus.tactic":"{theme} – schon {done} von {total} gelöst. Genau da machen wir weiter.","guide.gustav":"Stell dir das Brett vor. Wo landet die Figur nach dem Zug?","guide.erna":"Nur einen Zug auf einmal, Kind. Welche Felder deckst du jetzt?","guide.theo":"Mein Bleistift bleibt liegen. Was droht dein Gegner nach deinem Zug?","guide.fridolin":"Eine kleine Prüfung. Können Sie den Zweck jedes Zuges erklären?","guide.irina":"Prüfe die stärkste Antwort. Dann zieh.","guide.hanging":"Welche Figur kannst du schlagen, ohne gleich Material zurückzugeben?","lesson.retry":"Zug {n}: Zur Variante gehört {move}. Was ändert sich dadurch?","lesson.repeat":"Zug {n} war mehrmals knifflig. Merke dir das Ziel von {move}.","lesson.hint":"Mit Tipp geschafft. Probiere den Abschnitt jetzt ohne Hilfe.","lesson.improved":"Diesmal ohne Fehler und ohne Tipp. Der ganze Abschnitt sitzt.","own.unavailable":"Die Stellungen konnten nicht geladen werden.","own.empty":"Noch keine Stellung zu diesem Thema. Öffne eine Partie und lass sie analysieren.","profile.development":"Deine Entwicklung","profile.activeWeek":"Trainiert an {n} von 7 Tagen","profile.firstTrend":"Löse an zwei Tagen Taktikaufgaben, um deine Wertung zu vergleichen.","profile.firstGames":"Spiele zwei gewertete Partien im Schachtrainer, um deine Elo zu vergleichen.","review.title":"Deine Partie im Überblick","review.count":"Wichtige Momente: {n} · Übungsstellungen: {m}","review.focus":"Zug {n} noch einmal selbst spielen? Die Lösung bleibt verdeckt.","review.mate":"Im {n}. Zug war ein Matt möglich. Findest du den Weg?","review.book":"Wie geht die Eröffnung im {n}. Zug weiter? Finde den Theoriezug.","review.clear":"Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.","review.clean":"Alle Übungsstellungen auf Anhieb gelöst.","review.practice":"Stellungen üben","review.moments":"Momente ansehen","review.replay":"Nachspielen","review.try":"Selbst versuchen","review.index":"Moment {n} von {m}","focus.practice":"{theme} – zuletzt hast du {n} von {m} Aufgaben auf Anhieb gelöst. Üben wir weiter!","focus.game.hang":"In {n} von {m} analysierten Partien konnte dein Gegner nach einem Fehler von dir eine Figur oder einen Bauern schlagen. Übe „{theme}“.","focus.game.mate":"In {n} von {m} analysierten Partien hast du eine Mattchance verpasst. Übe „{theme}“.","focus.game.mated":"In {n} von {m} analysierten Partien konnte dich dein Gegner mattsetzen. Übe „{theme}“.","lesson.gustav":"Stell dir den Zug vor. Was verändert sich danach?","lesson.erna":"Ganz in Ruhe, Kind. Was greift die andere Seite an?","lesson.theo":"Prüfe zuerst Schachgebote und Schlagzüge.","lesson.fridolin":"Welche Züge kommen hier überhaupt in Frage?","lesson.irina":"Rechne voraus. Was ist die stärkste Antwort?","lesson.file":"Stell dir die {file}-Linie vor. Dort endet mein Zug.","lesson.check":"Mein Zug gibt Schach. Wie kann der König reagieren?","lesson.take":"Ich würde schlagen. Was ist danach noch gedeckt?","lesson.quiet":"Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?","lesson.options":"Die gesuchte Figur hat genau {n} Zugmöglichkeiten. Welche wählen Sie?","lesson.answers":"Nach meinem Zug bleiben genau {n} legale Antworten. Zähl nach.","lesson.fridolin.check":"Sie stehen im Schach. Wie entkommen Sie?","lesson.options1":"Die gesuchte Figur hat nur eine Zugmöglichkeit. Welche Figur ist es?","lesson.answers1":"Nach meinem Zug bleibt genau eine legale Antwort. Welche?","lesson.answers0":"Nach meinem Zug bleibt keine legale Antwort mehr.","lesson.piece":"Figur zeigen","lesson.square":"Die Figur auf {sq} ist dran.","dev.hang":"In {n} von {m} ausgewerteten Partien der letzten 28 Tage konnte dein Gegner nach einem Fehler von dir eine Figur oder einen Bauern schlagen.","dev.mate":"In {n} von {m} ausgewerteten Partien der letzten 28 Tage hast du eine Mattchance verpasst.","dev.mated":"In {n} von {m} ausgewerteten Partien der letzten 28 Tage konnte dich dein Gegner mattsetzen.","board.mateOne":"Finde das Matt in einem Zug.","home.chapters":"Zu den Kapiteln","home.mateOne":"Heute üben wir Matt in einem Zug. Prüfe zuerst die Schachgebote.","dev.games":"{n} Partien","dev.weeks":"{n} Partien in {w} Wochen","dev.days":"{n} Wertungstage","dev.fromGames":"Aus deinen Partien","dev.planned":"Heute im Plan · {theme}","dev.minimum":"Analysierte Partien in den letzten 28 Tagen · {n}/3","learn.promoted":"Bauer umgewandelt. Ziel erreicht.","learn.held":"{n} Züge gehalten. Ziel erreicht.","learn.title":"Schlagen oder warten?","learn.unrated":"Ohne Wertung · Probiere es am Brett.","learn.ask":"Kann dein Turm sicher schlagen?","learn.pass":"Nicht schlagen","learn.take":"Die Figur ist ungedeckt. Niemand kann zurückschlagen.","learn.hold":"Der Bauer würde deinen Turm schlagen. Lass die Figur stehen.","learn.mate":"Setz mit der gedeckten Dame in einem Zug matt.","learn.save":"Zieh den Turm aus dem Angriff des Bauern.","learn.promote":"Bring den Bauern zur Umwandlung.","learn.defend":"Wehre die Mattdrohung ab.","learn.examples":"Beispiele üben","learn.test":"Lernprobe ohne Hilfe","learn.duel":"Oder im Duell","learn.clean":"Ohne Hilfe","learn.later":"An einem anderen Tag bestätigt","learn.game":"Dein Damenmatt nachspielen","learn.retry":"Taktik erneut lösen","learn.decide.n":"Entscheide, ob dein Turm den Springer sicher schlagen kann.","learn.decide.b":"Entscheide, ob dein Turm den Läufer sicher schlagen kann.","learn.wrong":"Das ist noch nicht die Lösung. Versuch es noch einmal oder hol dir einen Tipp.","learn.showsol":"Lösung zeigen","learn.shown":"Lösung angesehen.","learn.tip.flight.b":"Welche Fluchtfelder hat der schwarze König?","learn.tip.flight.w":"Welche Fluchtfelder hat der weiße König?","learn.tip.cover.k":"Welche Felder deckt dein König auf {sq}?","learn.tip.cover.b":"Welche Felder deckt dein Läufer auf {sq}?","learn.tip.cover":"Welche Figur schützt das Feld {sq}?","learn.tip.try.q":"Versuche es mit der Dame auf {sq}.","learn.tip.try.r":"Versuche es mit dem Turm auf {sq}.","learn.tip.try.p":"Versuche es mit dem Bauern auf {sq}.","learn.tip.try":"Versuche es mit der Figur auf {sq}.","learn.tip.attacker":"Welche gegnerische Figur greift deine Figur auf {sq} an?","learn.tip.reach":"Welche Felder greift die Figur auf {sq} an?","learn.tip.promo":"Welches Feld braucht dein Bauer noch zur Umwandlung?","learn.tip.king":"Erreicht der gegnerische König das Feld {sq} rechtzeitig?","learn.tip.threat":"Was droht die Figur auf {sq}?","learn.tip.between":"Welches Feld liegt zwischen {a} und {b}?","learn.sol.mate.k.b":"Dame {to} setzt matt. Dein König schützt die Dame. Der schwarze König hat kein Fluchtfeld.","learn.sol.mate.k.w":"Dame {to} setzt matt. Dein König schützt die Dame. Der weiße König hat kein Fluchtfeld.","learn.sol.mate.b.b":"Dame {to} setzt matt. Dein Läufer schützt die Dame. Der schwarze König hat kein Fluchtfeld.","learn.sol.mate.b.w":"Dame {to} setzt matt. Dein Läufer schützt die Dame. Der weiße König hat kein Fluchtfeld.","learn.sol.mate":"{m} setzt matt. Der gegnerische König hat kein Fluchtfeld.","learn.sol.save":"{m}: Dort kann dich die Figur auf {sq} nicht schlagen.","learn.sol.promote":"{m}: Der Bauer wird zur Dame. Der gegnerische König ist zu weit weg.","learn.sol.defend":"{m} sperrt den Weg nach {sq}.","learn.sol.next":"So geht es weiter: {m}.","learn.extra":"Zusatzaufgabe","learn.extra.go":"Zusatzaufgabe üben","learn.extra.b":"Möchtest du die Idee mit Schwarz ausprobieren?","learn.extra.w":"Möchtest du die Idee mit Weiß ausprobieren?","think.q1":"Was hat der letzte Zug verändert?","think.q2":"Was droht dir?","think.q3":"Welche Figuren sind ungedeckt?","think.q4":"Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?","think.q5":"Was kann dein Gegner danach tun?","think.gustav":"Was ist jetzt anders als vor dem Zug?","think.erna.r":"Wer könnte deinen Turm danach schlagen?","think.erna.q":"Wer könnte deine Dame danach schlagen?","think.erna":"Wer könnte deine Figur danach schlagen?","think.theo2":"Welche zwei Züge würdest du prüfen?","think.theo":"Welche Züge würdest du prüfen?","think.fridolin":"Welche Antwort könnte Ihren Plan widerlegen?","think.irina.x":"Welche Stellung möchtest du nach dem Tausch erreichen?","think.irina":"Welche Stellung möchtest du nach deinem Zug erreichen?","think.show":"Denkfrage zeigen","err.free":"Die Figur auf {t} ist ungedeckt. Niemand kann zurückschlagen.","err.follow":"Folge zeigen","err.back":"Zur Ausgangsstellung","err.altmate":"Auch das ist matt – gut gefunden.","err.rep":"Dieser Zug verlässt die geübte Variante ({v}). Versuch es nochmal.","learn.compare.f7":"Vergleichsstellung: Schwarz hat die Drohung nicht abgewehrt, sondern den Springer nach f6 gezogen. Der Bauer steht noch auf g7. Wie nutzt du das?","learn.compare.back":"Vergleichsstellung: Schwarz hat seinem König kein Fluchtfeld geschaffen. Wie nutzt du das?","learn.mate.any":"Setz in einem Zug matt.","learn.tip.luft":"Welches Feld fehlt dem König zur Flucht?","learn.tip.block":"Welche Fluchtfelder versperren dem König seine eigenen Figuren?","learn.sol.luft":"{m} gibt dem König ein Fluchtfeld.","err.cover.p":"Der Bauer auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.p":"Der Bauer auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.n":"Der Springer auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.n":"Der Springer auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.b":"Der Läufer auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.b":"Der Läufer auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.r":"Der Turm auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.r":"Der Turm auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.q":"Die Dame auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.q":"Die Dame auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.k":"Der König auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.k":"Der König auf {d} greift {t} an. Was passiert nach deinem Zug?","profile.goalHint":"Jeden Tag {g} Übungen abschließen: Aufgaben, Lernproben, Partien, Eröffnungen oder Endspiele. Jede abgeschlossene Übung zählt einmal. Der Tagesplan zeigt die Vorschläge deines Mentors. Wer einen Tag auslässt, beginnt die Serie von vorn.","think.q6":"Kannst du jetzt mattsetzen?","think.q7":"Wo droht Matt im nächsten Zug?","skill.knight":"Springer schlagen","skill.bishop":"Läufer schlagen","skill.take":"Ungedeckte Figuren","skill.hold":"Gegenschläge erkennen","skill.mate":"Matt in einem Zug","skill.practice":"Geübt","skill.transfer":"In neuer Stellung bestätigt","skill.used":"In der Partie angewendet","skill.round":"Zieh in jeder Aufgabe selbst, damit die Runde zählt.","skill.retry":"Erneut versuchen","exam.title":"Trainerprüfung","exam.practice":"Übungsrunde","exam.rule":"Löse alle Aufgaben ohne Fehler und Tipps, um zu bestehen.","exam.again":"Übe weiter. Für die Prüfung brauchst du einen neuen Versuch.","why.reply":"Wer könnte auf {t} zurückschlagen?","why.pawn":"Von wo könnte ein gegnerischer Bauer {t} angreifen?","why.attack":"Wer könnte deine Figur auf {t} schlagen?","why.safe":"{m} · Hier kann der Gegner deinen Turm nicht schlagen.","why.defend":"{m} · Dein Gegner kann jetzt nicht mehr in einem Zug mattsetzen.","why.count":"Zähl nach: Was gibst du her, und was bekommst du?","why.trade":"Die Figur auf {d} schlägt zurück. Trotzdem bekommst du mehr, als du hergibst.","why.mate":"Nach deinem Schlag setzt dein Gegner mit {m} matt.","learn.trade":"Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.","learn.taboo":"Der Schlag hätte deine Grundreihe geöffnet. Die Figur war tabu.","learn.ask.trade":"Lohnt sich der Schlag?","learn.decide.q":"Entscheide, ob dein Turm die Dame schlagen sollte.","skill.queen":"Dame schlagen","open.title":"Du bist am Zug","open.ask":"Du bist am Zug. Was würdest du spielen?","open.tile":"Gemischte Aufgaben","open.sub":"Ohne Thema vorab","open.help":"Hilfe","open.reply":"Gegenantwort zeigen","open.good.mate":"{m} setzt matt.","open.good.defend":"{m} verhindert das Matt, und du verlierst nichts.","open.good.save":"{m} bringt deine Figur in Sicherheit.","open.good.win":"{m} gewinnt Material.","open.good.exchange":"{m} ist ein Tausch, bei dem du nichts verlierst.","open.good.develop":"{m} bringt eine Figur ins Spiel.","open.good.castle":"{m} bringt deinen König in Sicherheit.","open.bad.mate":"Danach setzt dein Gegner mit {m} matt.","open.bad.loss":"Danach verlierst du Material: {m}.","open.bad.miss":"Hier gab es ein Matt in einem Zug.","open.unclear":"Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probier eine andere Idee oder hol dir Hilfe.","help.gustav":"Was hat {m} verändert?","help.erna":"Schau zu: {m}. Jetzt spiel du den Zug.","help.theo":"Vergleiche {a} und {b}. Was antwortet dein Gegner jeweils?","help.fridolin":"Was antwortet Ihr Gegner, wenn Sie {a} spielen?","help.irina":"Beurteile die Stellung selbst: Material, beide Könige, Drohungen. Welcher Zug passt dazu?","chain.solo":"Ohne Hilfe gelöst","chain.help":"Mit Hilfe gelöst","chain.open":"Offen","chain.app.ok":"Angewendet in der Partie vom {d}: {m} von {n} Gelegenheiten genutzt","chain.app.part":"Teilweise angewendet in der Partie vom {d}: {m} von {n} Gelegenheiten genutzt","chain.app.miss":"Nicht angewendet in der Partie vom {d}: Gelegenheiten verpasst: {n}","chain.app.after":"Zählt erst, nachdem du die Originalstellung gelöst hast","chain.app.none":"Weitere analysierte Partien ohne Gelegenheit: {n}","chain.app.wait":"Wartet auf eine weitere analysierte Partie","chain.app.raw":"Weitere Partien ohne passende Analyse: {n} – dazu keine Aussage","chain.rep.due":"Ab {d}","chain.go.orig":"Originalstellung lösen","chain.go.cmp":"Vergleichsstellung lösen","chain.go.rep":"Originalstellung wiederholen","chain.title.hang":"Eine Figur blieb ungedeckt","chain.title.mate":"Eine Mattchance blieb ungenutzt","chain.title.mated":"Eine Mattdrohung wurde übersehen","chain.source":"Aus deiner analysierten Partie vom {d}","chain.step.orig":"Originalstellung","chain.step.cmp":"Neue Vergleichsstellung","chain.step.rep":"Spätere Wiederholung","chain.step.app":"Anwendung in einer weiteren Partie","chain.back":"Zurück zum Profil","open.good.best":"{m} – diesen Zug empfiehlt die Analyse deiner Partie.","open.bad.mine":"Diesen Zug hast du in der Partie gespielt. Danach stand es schlechter.","prof.part.skills":"Selbst gelöst","prof.part.need":"Das üben wir als Nächstes","prof.part.next":"Deine nächste Aufgabe","prof.part.charts":"Verlauf","prof.skills.none":"Löse eine Lernprobe. Hier siehst du dann, was dir schon gelingt.","prof.proof":"Stellungen ohne Hilfe: {n} · {a} – {b}","prof.practised":"Mit Hilfe geübt · zuletzt {d}","prof.game":"Matt mit der Dame in einer eigenen Partie · {d}","prof.next.load":"Wird geladen …","prof.next.none":"Sobald eine analysierte Partie eine eigene Fehlentscheidung zeigt, erscheint hier die passende Übung.","dev.missing":"Für eine Aussage über wiederkehrende Fehler braucht es drei analysierte Partien aus den letzten 28 Tagen. Es fehlen noch: {n}.","dev.clear":"Keine wiederkehrende Fehlerart in deinen letzten analysierten Partien ({range}).","journey.solo":"Selbst gelöst:","journey.practised":"Geübt mit Hilfe:","journey.legacy":"Abgeschlossen in einem älteren Spielstand – ohne Einzelnachweis.","journey.skill.line":"Eröffnungslinie","journey.skill.duel":"Partie gegen {n} gewonnen","train.goal":"Lernziel","train.first":"Erste Aktion:","today.next":"Als Nächstes:","chain.app.later":"Zählt erst nach der selbstständigen Wiederholung","chain.app.early":"Schon vorher beobachtet: {t}","chain.again.done":"Erneut geübt am {d} – jetzt zählt die nächste analysierte Partie","chain.go.again":"Originalstellung erneut üben","think.q1.sie":"Was hat der letzte Zug verändert?","think.q2.sie":"Was droht Ihnen?","think.q3.sie":"Welche Figuren sind ungedeckt?","think.q4.sie":"Welche Schachgebote, Schlagzüge und Drohungen kommen für Sie infrage?","think.q5.sie":"Was kann Ihr Gegner danach tun?","think.q6.sie":"Können Sie jetzt mattsetzen?","think.q7.sie":"Wo droht Ihnen Matt im nächsten Zug?","think.step1":"Was hat sich durch den letzten Zug verändert?","think.step2":"Was droht mir?","think.step3":"Was kann ich gewinnen?","think.step4":"Wie könnte mein Gegner antworten?","think.step5":"Ist mein Zug danach sicher?","think.of":"Denkroutine · Schritt {n} von 5","aim.see":"Lerne die ersten Züge der Eröffnung kennen.","aim.guide":"Spiele die Eröffnung Zug für Zug nach.","aim.recall":"Spiele die Eröffnung aus dem Gedächtnis.","aim.tac":"Erkenne das Motiv „{theme}“ und finde den passenden Zug.","aim.mate":"Dränge den König an den Rand und setze matt.","aim.promote":"Bring deinen Bauern zur Umwandlung.","aim.draw":"Halte das Endspiel remis.","aim.study":"Prüfe vor dem Schlagen, was dein Gegner antworten kann.","aim.game":"Prüfe vor jedem Zug, was dir droht.","prof.practisedTitle":"Das hast du geübt","prof.emptyTitle":"Deine ersten Schritte","recap.defensiveMove":"Du hast einen Angriff abgewehrt.","recap.hangingPiece":"Du hast eine ungedeckte Figur entdeckt.","recap.fork":"Du hast eine Gabel gefunden.","recap.pin":"Du hast eine Fesselung erkannt.","recap.win":"Du hast gegen {name} gewonnen.","recap.line":"Du hast die Eröffnung „{name}“ gespielt.","recap.task":"Du hast „{name}“ geschafft.","puz.more":"Weitere Optionen","follow.title":"So geht es weiter","follow.capture":"Dein Gegner schlägt auf {sq} zurück.","learn.keep":"Gut erkannt! Der Bauer auf {d} schützt die Figur auf {t}. Dein Turm bleibt sicher.","prof.solid":"Gefestigt","prof.begin":"Lernprobe starten","prof.details":"Wie geht es weiter?","reason.due.help":"Zuletzt mit Hilfe geübt: {goal}. Heute probieren wir es noch einmal.","reason.due.clean":"Zuletzt ohne Hilfe gelöst: {goal}. Heute festigen wir das.","mini.bauern":"Bauern zur Umwandlung führen","mini.wuerfel":"Mit wechselnden Figuren planen","mini.huegel":"Den König sicher ins Zentrum bringen","mini.vorteil":"Mit Mehrmaterial gewinnen","mini.ueberleben":"In Unterzahl verteidigen","bot.aim":"Achte in dieser Partie auf Folgendes: {goal}.","bot.take":"Auf {sq} hast du eine Figur gewonnen. Dein Gegner konnte dort nicht zurückschlagen.","sp.import":"Gegner importieren","sp.create":"Figur erstellen","sp.createHint":"Name · Elo · Spielstil","sp.buildLocked":"Mit der Gegner-Vorbereitung verfügbar","sp.failed":"Import fehlgeschlagen","sp.waiting":"Wartet auf Start","sp.building":"Wird erstellt","sp.buildingPct":"Wird erstellt · {p} %","sp.retry":"Erneut versuchen","sp.ready":"{n} ist fertig und spielbar.","sp.engOff":"Die Schachtrainer Engine ist hier nicht eingerichtet.","sp.engOffWhy":"Zum Nachbauen echter Spieler lädt der Server ihre Partien und wertet sie mit der Schachtrainer Engine aus. Deine Administration kann sie unter Einstellungen → Schachtrainer einrichten. Eigene Figuren kannst du trotzdem erstellen.","sp.engCheck":"Engine wird geprüft …","sp.engFail":"Lichess · Chess.com · Engine nicht geprüft","sp.sending":"Wird gesendet …","sp.sent":"{n} wird erstellt. Den Fortschritt siehst du unter Spezial.","sp.limit":"Für heute sind genug Spieler nachgebaut. Nächster Versuch ab {d}.","sp.badName":"Bitte einen gültigen Spielernamen eingeben (2–30 Zeichen: Buchstaben, Ziffern, _ oder -).","sp.tooMany":"Höchstens 30 importierte Gegner. Lösche zuerst einen.","sp.offline":"Keine Verbindung zum Server. Bitte versuche es erneut.","sp.failedNow":"Der Import konnte gerade nicht gestartet werden. Bitte versuche es später erneut.","sp.emptySpecial":"Hier stehen deine importierten und selbst erstellten Gegner. Importiere einen Spieler oder erstelle eine Figur.","sp.emptyJourney":"Noch kein Reisegegner frei. Auf der Reise lernst du sie kennen.","sp.emptySpecialH":"Noch keine eigenen Gegner","sp.emptyJourneyH":"Noch kein Reisegegner frei","tile.goal.study":"Prüfe, ob du sicher schlagen kannst.","tile.goal.tactics":"Übe ein bestimmtes Motiv.","tile.goal.own":"Löse Stellungen aus deinen Partien noch einmal.","tile.goal.open":"Erkenne das Motiv ohne Hinweis.","tile.goal.game":"Untersuche deine Partie Zug für Zug.","prof.trend.missing1":"Für einen Trend fehlt noch 1 ausgewertete Partie.","prof.trend.missing":"Für einen Trend fehlen noch {n} ausgewertete Partien.","prof.howTitle":"Wie wird das ermittelt?","prof.how":"Es zählen bis zu fünf ausgewertete Partien der letzten 28 Tage mit deiner Farbe – dieselben wie im Tagesplan. Eine Aussage entsteht ab drei Partien, wenn mindestens zwei verschiedene Partien denselben Fehler zeigen. Ein einzelner Fehler begründet keine Schwäche.","prof.skills.noneShort":"Noch keine Aufgabe ohne Hilfe gelöst.","prof.nextFrom":"Übe die Stellung aus deiner Partie vom {d}.","pick.title":"Schachpartie","pick.who":"Wer spielt mit?","pick.open":"Offene Herausforderung","pick.openHint":"Wer im Chat zuerst auf die Karte tippt, spielt mit.","pick.choose":"Gegner auswählen","pick.chooseHint":"Nur diese Person kann mitspielen.","pick.search":"Namen suchen …","pick.people":"Gefundene Personen","pick.nobody":"Niemand gefunden.","pick.color":"Deine Farbe","pick.random":"Zufällig","pick.white":"Weiß","pick.black":"Schwarz","pick.create":"Partie erstellen","pick.cancel":"Abbrechen","pick.sending":"Wird erstellt …","pick.failed":"Die Partie konnte nicht erstellt werden. Bitte versuche es erneut.","pick.missing":"Der Schachtrainer ist für dich nicht verfügbar.","mt.open.title":"{n} fordert zu einer Partie heraus","mt.open.mine":"Offene Herausforderung – wartet auf Mitspieler","mt.open.join":"Tippe, um mitzuspielen","mt.open.short":"Offene Herausforderung","mt.open.waiting":"Wartet auf Mitspieler","mt.open.joinText":"Wer zuerst annimmt, spielt mit. Danach ist die Partie nur für euch beide sichtbar.","mt.open.share":"Teile den Link, z. B. in Talk. Wer zuerst annimmt, spielt gegen dich.","mt.open.accept":"Mitspielen","mt.open.joined":"Du spielst mit. Viel Spaß!","mt.open.withdraw":"Zurückziehen","mt.open.withdrawq":"Wirklich zurückziehen?","mt.open.withdrawn":"Herausforderung zurückgezogen","mt.n.joined":"{n} hat deine Herausforderung angenommen.","chat.with":"Chat mit {n}","chat.you":"Du","chat.inTalk":"In Talk öffnen","chat.empty":"Noch keine Nachrichten. Schreib einen Gruß!","chat.loading":"Chat wird geladen …","chat.write":"Nachricht schreiben","chat.send":"Senden","chat.unread":"{n} ungelesene Nachrichten","chat.unavailable":"Der Chat ist gerade nicht erreichbar. Die Partie läuft trotzdem weiter.","chat.failed":"Die Nachricht wurde nicht gesendet. Bitte erneut versuchen.","pick.week":"Mit Link für Berechtigte 7 Tage offen.","pick.searchError":"Suche fehlgeschlagen. Versuche es erneut.","mt.open.expired":"Herausforderung abgelaufen","rn.title":"Nachbesprechung","rn.note":"Meine Notiz · {m}","rn.private":"Nur für dich","rn.prompt":"Was war deine Idee?","rn.share":"Stellung teilen","rn.scope":"Die Person sieht die ganze Partie. Deine Notizen bleiben privat.","rn.hide":"Gegnernamen ausblenden","rn.question":"Frage zur Stellung (optional)","rn.grant":"Mit {n} teilen","rn.links":"Freigaben","rn.tip":"Kopiere den Link und sende ihn der Person, etwa in Talk.","rn.revoke":"Zugriff entziehen","rn.copied":"Link kopiert","rn.saved":"Notiz gespeichert","rn.delete":"Notiz löschen","rn.draft":"Noch nicht gespeichert","rn.fail":"Das hat nicht geklappt. Versuche es erneut.","rn.unavailable":"Diese Partie ist nicht verfügbar oder nicht für dich freigegeben.","rn.from":"Geteilt von {n}","rn.moves":"Zugliste","bell.title":"Nextcloud-Benachrichtigungen","bell.rival":"Rückkehr von Rivalen","bell.event":"Neue Abenteuer und Saisonstart","bell.end":"Letzter Tag eines Abenteuers","bell.pause":"Nach sieben Tagen Trainingspause","bell.goal":"Taktik-Meilensteine","bell.quiet":"Ruhezeit ab","bell.until":"bis","bell.saved":"Einstellungen gespeichert","bell.msg.rival":"{n} ist zurück. „Ich habe geübt! Bereit für eine Revanche?“","bell.msg.event":"Gustav hat ein neues Kalenderabenteuer für dich.","bell.msg.winter":"Der See ist zugefroren. Frostine erwartet dich!","bell.msg.end":"Heute ist der letzte Tag für dein Abenteuer!","bell.msg.coach":"{n} wartet auf dich. Das Training kann beginnen!","bell.msg.review":"Jemand möchte eine Stellung mit dir besprechen.","bell.msg.pause":"Oma Erna fragt „Hast du Zeit für eine kleine Übung?“","bell.msg.goal":"Du hast {n} Taktikaufgaben gelöst!","mentor.preview":"Beispielmeldung","mentor.coach":"Neuer Trainer freigeschaltet","mentor.progress":"Lernfortschritte und Taktikziele","mentor.event":"Gustav schlägt ein neues Kalenderblatt auf. Welches Abenteuer steckt dahinter?","mentor.rival":"{n} möchte eine Revanche. „Seit deiner letzten Partie gegen mich habe ich geübt!“","mentor.pause":"Hast du Zeit für eine einzige Stellung?","mentor.formal":"Haben Sie Zeit für eine Stellung?","mentor.warm":"Eine Stellung zum Wiedereinstieg","mentor.transfer":"An einem anderen Tag in einer neuen Stellung ohne Hilfe gelöst.","mentor.rules":"Höchstens ein Lernimpuls pro Tag. Einladungen zur Nachbesprechung kommen zusätzlich.","mentor.hours":"Gleiche Uhrzeiten schalten die Ruhezeit aus.","path.count":"{n} von {m} geübt","path.split":"{n} selbstständig · {h} mit Hilfe","path.background":"Pläne für beide Seiten","path.routine":"Denkroutine ansehen","path.memory":"Dein Sieg gegen {n}","path.meet":"Letzte Begegnung mit {n} am {d}","path.next":"Das ist dein nächster Schritt","path.reason":"Warum diese Übung?","path.return":"Heute wieder geübt","profile.skillsNav":"Meine Stärken","profile.gains":"Fortschritte","profile.need":"Übungsbedarf","profile.next":"Nächster Schritt","profile.stats":"Statistik und Verlauf","profile.first":"Zum ersten Mal ohne Hilfe","profile.noGains":"Hier erscheint dein erster selbstständig gelöster Lernschritt.","profile.results":"Partien · {w} gewonnen · {d} remis · {l} verloren","mx.end":"Ende","mx.chat":"Chat","mx.notes":"Notizen","mx.offer":"Remis anbieten","mx.offered":"Remis angeboten","mx.accept":"Remis annehmen","mx.decline":"Remis ablehnen","mx.live":"Live zuschauen","mx.cloud":"Angemeldete Nextcloud-Nutzer","mx.public":"Alle mit Link","mx.user":"Eine Person","mx.group":"Gemeinsame Gruppe","mx.audience":"Wer darf zusehen?","mx.delay":"2 Halbzüge verzögert · Ende nach 60 s","mx.pending":"Zustimmung ausstehend","mx.approve":"Zuschauer zulassen","mx.ask":"Freigabe anfragen","mx.consent":"Namen und Züge für dieses Publikum freigeben? Beide Spieler müssen zustimmen.","mx.include":"Meine gespeicherten Notizen einschließen","mx.file":"In Dateien speichern · PGN","mx.fileConfirm":"PGN in Schachtrainer/Partien schreiben? Wer den Ordner sehen kann sieht auch enthaltene Kommentare.","mx.conflict":"Datei schon vorhanden oder extern geändert. Nichts überschrieben.","mx.download":"PGN herunterladen","mx.playerLink":"Partielink für Mitspieler kopieren","mx.copied":"Kopiert","mx.start":"Start","mx.prev":"Voriger Zug","mx.next":"Nächster Zug","archive.label":"PGN-Ablage in Dateien","archive.private":"Der Archivordner muss privat sein.","archive.write":"Schreibzugriff fehlt.","archive.space":"Nicht genug Speicherplatz.","archive.network":"Verbindung unterbrochen.","archive.pending":"Speicherung ausstehend.","audit.practice":"Üben","audit.overview.mate":"Im {n}. Zug hast du ein Matt verpasst.","audit.overview.book":"Zug {n} weicht von der Eröffnungslinie ab.","audit.overview.focus":"Bei Zug {n} gab es eine stärkere Fortsetzung.","audit.played":"Du hast {move} gespielt.","audit.missed":"Mit {move} hast du das Matt verpasst.","audit.compare":"Vergleiche, welche Felder beide Züge kontrollieren.","audit.checks":"Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.","audit.guard":"Prüfe vor dem Ziehen, was danach noch gedeckt ist.","audit.capture":"Mit {move} kann dein Gegner auf {sq} schlagen.","audit.check":"Jetzt droht Schach durch {move}.","audit.mate":"Jetzt droht Matt durch {move}.","audit.reply":"Eine starke Antwort ist {move}.","audit.end":"Runde beendet","audit.result.ok":"Auf Anhieb gelöst","audit.result.retry":"Nach Versuchen gelöst","audit.result.help":"Mit Hilfe gelöst","audit.result.seen":"Lösung angesehen","audit.result.skip":"Übersprungen","audit.incomplete":"Variante unvollständig. Ohne Wertung.","audit.lost":"Vor deinem Zug war {sq} durch die Figur auf {from} gedeckt. Jetzt fehlt diese Deckung.","audit.prevent":"Nach der Alternative ist diese Antwort nicht möglich.","path.role":"Kapitelmentor · {n}","meet.chapter":"Hier hast du {n} getroffen.","meet.quest":"{n} braucht dich.","meet.first":"Erster Sieg am {d}","meet.win":"Weißt du noch? Am {d} hast du mich zum ersten Mal besiegt.","meet.again":"Wir kennen uns schon. Was probierst du heute anders?","proof.original":"Deine eigene Stellung hast du selbst gelöst.","proof.assisted":"Du hast mit Hilfe oder in mehreren Versuchen geübt.","proof.compare":"Die Vergleichsstellung hast du ohne Hilfe gelöst.","proof.repeat":"Du hast die Lösung später selbst wiedergefunden.","proof.fresh":"Du hast das Motiv auch in einer neuen Stellung selbst erkannt.","proof.go":"An neuer Stellung prüfen","scan.erna":"Welche gegnerischen Figuren kannst du schlagen? Nenne ihre Felder.","scan.gustav":"Welche der vier Zentrumsfelder kannst du mit einem Zug erreichen?","scan.theo":"Auf welchen Zielfeldern gibt dein Zug Schach?","scan.fridolin":"Welche Ihrer Figuren können ziehen? Nennen Sie die Ausgangsfelder.","scan.irina":"Welche Nachbarfelder darf der König betreten?","scan.hint":"Felder zeigen (zählt als Tipp)","scan.check":"Felder vergleichen","scan.none":"Kein Feld erfüllt die Bedingung.","look.erna":"Kann dein Gegner nach {m} auf {t} schlagen?","look.gustav":"Nach {m} wird {f} frei. Welche gegnerischen Züge führen dorthin?","look.theo":"Prüfe nach {m} zuerst alle Schachgebote der Gegenseite.","look.fridolin":"Welche Alternativen zu {m} hatten Sie mit derselben Figur?","look.irina":"Berechne die Antworten auf {m}. Wie viele legale Züge bleiben?","look.none":"Kein solcher Zug ist möglich.","finish.erna":"Von wo wird der König nach {m} angegriffen?","finish.gustav":"Verfolge nach {m} den Angriff bis zum König. Welche Felder liegen auf dem Weg?","finish.theo":"Welche anderen Schachgebote gab es statt {m}?","finish.irina":"Gab es außer {m} noch einen Mattzug?","proof.corrected":"Selbst korrigiert","proof.earned":"In mehreren Partien bestätigt","proof.review":"Übe die Stellung noch einmal. Danach zählen neue Partien.","proof.due":"Wiederholung ab {d}","proof.total":"Genutzte Chancen {ok}/{n} · Partien {g}","proof.rule":"Für den Nachweis brauchst du mindestens drei Chancen. Nutze insgesamt mindestens zwei Drittel und sei in mindestens zwei Partien erfolgreich.","proof.hang":"Figuren schützen","proof.mated":"Matt verhindern","lp.report":"Erklärung prüfen lassen","lp.club":"Vom Verein ergänzt","lp.note":"Anmerkung","lp.send":"Meldung senden","lp.group":"Gruppe","lp.admin":"Instanzverwaltung","lp.publish":"Anmerkung freigeben","lp.revoke":"Zurückziehen","lp.github":"Anonymen Entwurf auf GitHub öffnen","lp.submit":"Gespeichert","skill.piece.rook":"Turm ziehen","skill.piece.bishop":"Läufer ziehen","skill.piece.knight.moves":"Springer ziehen","skill.piece.pawn":"Bauer ziehen","skill.piece.queen":"Dame ziehen","skill.king.safe":"König sicher ziehen","skill.king.check":"Schach abwehren","skill.safety.hanging":"Ungedeckte Figur erkennen","skill.mate.one":"Matt in einem Zug","skill.special.castle":"Rochieren","skill.special.enpassant":"En passant schlagen","skill.pawn.promote":"Umwandlungsfigur wählen","skill.safety.save":"Angegriffene Figur retten","skill.safety.trade":"Abtausch zählen","skill.opening.develop":"Zentrum und Entwicklung","skill.fork.knight":"Springergabel erkennen","skill.fork.other":"Doppelangriff anderer Figuren","skill.pin.absolute":"Absolute Fesselung nutzen","skill.mate.backrank":"Grundreihenmatt","skill.mate.two":"Matt in zwei Zügen","skill.mate.prevent":"Mattdrohung abwehren","skill.end.king":"König aktivieren","skill.end.square":"Quadratregel anwenden","skill.end.heavy":"Mit Turm oder Dame mattsetzen","skill.pin.relative":"Relative Fesselung","skill.skewer.line":"Spieß erkennen","skill.attack.discovered":"Abzugsangriff","skill.attack.doublecheck":"Doppelschach","skill.trap.piece":"Figur einsperren","skill.file.open":"Offene Linie besetzen","skill.end.opposition":"Opposition gewinnen","skill.end.passed":"Freibauern bilden und stoppen","skill.deflect.guard":"Verteidiger ablenken","skill.attract.target":"Figur hinlenken","skill.overload.guard":"Überlastung erkennen","skill.intermezzo":"Zwischenzug finden","skill.mate.three":"Matt in drei Zügen","skill.king.exposed":"Offenen König angreifen","skill.opening.plan":"Eröffnungsplan begründen","skill.end.rook":"Turm und Freibauer","skill.sacrifice.sound":"Opfer berechnen","skill.defense.resource":"Verteidigungsressource","skill.calc.candidates":"Kandidaten vergleichen","skill.calc.quiet":"Stillen Zug finden","skill.strategy.weakness":"Schwäche ausnutzen","skill.end.convert":"Vorteil verwerten","skill.end.hold":"Remis retten","skill.strategy.transition":"Übergang ins Endspiel","lp.cases":"{n}× in {g} Partien","lp.why":"Was war schwierig?","lp.miss":"Übersehen","lp.calc":"Verrechnet","lp.rush":"Zeitdruck","lp.rule":"Regel unbekannt","lp.other":"Etwas anderes","lp.sample":"{g} analysierte Partien mit {n} Zügen","lp.noNorm":"Kein gesicherter Stilunterschied","lp.metrics":"Schlagzüge · Schachs · Frühe Dame · Lange Rochade · Rochade (Halbzug) · Patzer Eröffnung · Patzer Mittelspiel · Patzer Endspiel","lp.deck":"Persönliche Lernkarten","lp.destination":"{p} · Zielfeld {t}","lp.few":"Noch zu wenig Daten. Vorher und nachher {g} / {h} Partien und {a} / {b} Züge. Nötig sind jeweils 10 Partien und 600 Züge.","lp.rate":"Fehler je 100 eigene Züge vorher {a}, danach {b}. Differenz (95 %) [{l}, {h}]. Chancen genutzt {n}/{m}.","lp.due":"Lernkarten zur Wiederholung bereit","lp.rule0":"Erst denken, dann berühren","lp.limit0":"Zurechtrücken vorher ansagen. Die simulierte Bot-Geste ist keine Turnierberührung.","lp.rule1":"Prüfe die letzte gegnerische Absicht","lp.limit1":"Ein scheinbarer Angriff kann wegen einer Fesselung unmöglich sein.","lp.rule2":"Prüfe ungedeckte Figuren","lp.limit2":"Ungedeckt bedeutet nicht automatisch verloren.","lp.rule3":"Kontrolliere das Zentrum","lp.limit3":"Druck aus der Ferne kann genügen.","lp.rule4":"Entwickle vor dem Angriff","lp.limit4":"Ein sofortiger Gewinn hat Vorrang.","lp.rule5":"Vermeide unnötige zweite Figurenzüge","lp.limit5":"Rettung oder konkreter Gewinn rechtfertigt den zweiten Zug.","lp.rule6":"Schütze die Dame vor Tempoverlust","lp.limit6":"In der Skandinavischen Verteidigung ist frühes Zurückschlagen möglich.","lp.rule7":"Bringe den König früh in Sicherheit","lp.limit7":"Die geplante Rochadeseite kann bereits angegriffen sein.","lp.rule8":"Springer brauchen aktive Felder","lp.limit8":"Ein Randfeld kann eine Gabel oder Route eröffnen.","lp.rule9":"Aktiviere den König im Endspiel","lp.limit9":"Bei Schwerfiguren auf Mattgefahr achten.","lp.rule10":"Dränge beim Mattsetzen den König an den Rand","lp.limit10":"Vor dem letzten Zug auf Patt prüfen. Matt braucht Schach.","lp.rule11":"Prüfe Schachs, Schläge und Drohungen","lp.limit11":"Ein ruhiger Zug kann alle Varianten gewinnen.","lp.rule12":"Rechne den Schlagabtausch zu Ende","lp.limit12":"Zwischenzug oder Umwandlung ändert die Rechnung.","lp.rule13":"Entwickle Springer früh","lp.limit13":"Ein Läuferzug mit konkreter Drohung kann dringender sein.","lp.rule14":"Beschränke frühe Bauernzüge","lp.limit14":"Bewusste Gambits und die Holländische Verteidigung prüfen.","lp.rule15":"Bewahre den Bauernschutz des Königs","lp.limit15":"Luftloch oder Vertreibung eines Angreifers kann nötig sein.","lp.rule16":"Verbinde die Türme","lp.limit16":"Eine konkrete Drohung hat Vorrang.","lp.rule17":"Besetze offene Linien mit Türmen","lp.limit17":"Eine halboffene Linie kann das bessere Ziel bieten.","lp.rule18":"Vereinfache mit Materialvorteil","lp.limit18":"Ein Tausch kann in ein Remisendspiel führen.","lp.rule19":"Prüfe die Deckung von h2 oder h7 durch den Springer","lp.limit19":"Ein gefesselter oder abgelenkter Springer kann ausfallen.","lp.rule20":"Nutze den Freibauern","lp.limit20":"Vor dem Vormarsch Blockade und Gegenrennen berechnen.","lp.rule21":"Prüfe das Quadrat des Freibauern","lp.limit21":"Zugrecht, Doppelschritt und Hindernisse ändern das Ergebnis.","lp.rules":"Faustregeln","lp.exception":"Was ist dabei zu beachten?","audit.back":"Du kannst mit {m} zurückschlagen.","journey.fromGame":"{topic} – Am {d} ging es noch schief. Am {end} hast du es schon in mehreren Partien geschafft.","prep.errors":"Fehler von {n}","why.matePath":"Schach entlang {path}.","why.mateGuard":"Der König kann auf {a} nicht schlagen. Die Figur auf {b} deckt das Feld.","why.mateBlock":"Die eigene Seite besetzt {s}.","why.mateCover":"Auf {s} stünde der König im Schach.","why.forkFrom":"Von {a} aus greifst du gleichzeitig diese Felder an – {b}.","review.explain":"Erklären","grade.clue":"Mit Denkhinweis gelöst","grade.piece":"Mit Figurenhinweis gelöst","grade.options":"Thema und Schwierigkeit","proof.recent":"Zuletzt nach dem Meilenstein · {ok}/{n} Chancen genutzt · Partien mit Chancen {g}","meet.stand":"Am {d} hast du mir zum ersten Mal ein Remis abgerungen. Was probierst du heute?","look.finish":"Warum ist {m} matt?","look.miss":"Mit {m} haben Sie ein Matt verpasst.","look.mated":"Nach Ihrer Wahl folgt Matt durch {m}.","look.take":"Von {a} aus kann Ihr Gegner auf {b} schlagen. Was folgt dann?","proof.retained":"Nach mindestens 30 Tagen erneut angewendet · {d}","lp.time":"Zeit für den Tagesplan","lp.resume":"Lernprobe fortsetzen","lp.probe":"Lernprobe","lp.info":"Die Dauer gilt für den ganzen Plan. Die Lernprobe läuft separat und lässt sich unterbrechen.","lp.practice":"In Übung","lp.solid":"An mehreren Tagen sicher gelöst","lp.pace":"Zeitnot üben · 30 Sekunden als Ziel, danach in Ruhe weiterspielen","lp.start":"Lernkarten starten","lp.pick":"Thema auswählen","lp.take":"Schlage den ungeschützten Bauern.","lp.develop":"Entwickle einen Springer nach c3 oder f3 (Schwarz c6 oder f6).","lp.central":"Entwickle einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.","lp.isolated":"Schlage mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.","lp.refresh":"Auffrischen","lp.provisional":"Lernprobe bestanden · Bestätigung steht aus","lp.measured":"In eigenen Partien noch nicht automatisch messbar","lp.better":"Häufiger genutzt als vor dem Training","lp.chances":"Erkannte Chancen vor dem Training {a}, danach {b} · erfolgreich {n} von {b}","lp.return":"Willkommen zurück! Beginne mit einer vertrauten Stellung.","lp.round":"Heute auf Anhieb {a} von {b} · mit Hilfe oder Korrektur {c}","lp.timegame":"Fehler bei weniger als 10 % Restzeit · {a} von {b} erkannten Fehlern mit Uhrdaten","lp.hold":"Halte remis. Erreiche das Eckfeld vor dem Randbauern."}};
+const L10N={"langs":["de","en","es","fr","pt","zh","ru","nl","it","pl","ja"],"names":{"de":"Deutsch","en":"English","es":"Español","fr":"Français","pt":"Português","zh":"中文","ru":"Русский","nl":"Nederlands","it":"Italiano","pl":"Polski","ja":"日本語"},"de":{"lang.name":"Deutsch","piece.letters":"K D T L S","tab.trainer":"Trainer","tab.today":"Heute","tab.train":"Trainieren","tab.profile":"Profil","tab.hero":"Reise","tab.learn":"Lernen","tab.practice":"Üben","tab.play":"Spielen","sub.openings":"Eröffnungen","sub.tactics":"Taktik","sub.endgames":"Endspiele","sub.mygames":"Deine Partien","sub.opponents":"Gegner","menu.solve":"Lösen-Modus","menu.solve.on":"Lösen-Modus einschalten","menu.solve.off":"Lösen-Modus ausschalten","menu.flip":"Brett drehen","menu.import":"Partien importieren","menu.export":"Partien exportieren","menu.log":"Protokoll & Transparenz","menu.expopt":"Eröffnung exportieren & Optionen","menu.coach":"Dein Trainer: {c}","menu.coach.off":"Dein Trainer: aus","menu.lang":"Sprache","coach.gustav.rv":"Na, dann schauen wir mal, was ich so erkennen kann.","coach.erna.rv":"Na Kind, lass uns mal schauen, wo du stehst.","coach.theo.rv":"Lass uns ehrlich draufschauen, wo du stehst.","coach.fridolin.rv":"Eine nüchterne Bestandsaufnahme, bitte sehr.","coach.irina.rv":"Analyse deiner Leistung.","tv.net.open":"Eröffnung","tv.net.mid":"Mittelspiel","tv.net.end":"Endspiel","tv.net.tac":"Taktik","tv.net.acc":"Genauigkeit","tv.net.res":"Ergebnisse","tv.open":"noch offen","tv.note":"Werte aus deinen letzten 30 ausgewerteten Partien. 50 % entspricht ungefähr einem Vereinsspieler um 1500 (Schätzung). Der Pfeil zeigt die Veränderung zu den 30 Partien davor. Grau oder „?“: noch zu wenig Daten.","tv.f.games":"Partien","tv.r.rapid":"Rapid","tv.r.blitz":"Blitz","tv.r.classical":"Klassisch","tv.r.puzzle":"Aufgaben","tv.r.ccpuzzle":"Taktik (best)","tv.r.last3m":"letzte 3 Monate","tv.loading":"{c} schaut sich deine Daten an …","tv.few.games":"Du hast {n} Partien hier, aber kaum ausgewertete. Gleich sie unten mit Lichess ab oder lass sie auswerten – dann sag ich dir genau, wo du stehst.","tv.few.none":"Ich kenne dich noch kaum. Importiere deine Partien und löse ein paar Taktik-Aufgaben – dann kann ich dir genau sagen, wo du stehst.","tv.btn.sync":"Mit Lichess abgleichen","tv.btn.now":"Partien jetzt auswerten","tv.btn.nowN":"{n} Partien jetzt auswerten","tv.btn.import":"Partien importieren","tv.btn.tac":"Taktik lösen","tv.best":"Am stärksten bist du bei {a} ({av}). Am meisten Luft nach oben hast du bei {b} ({bv}).","tv.trend.up":"In deinen letzten Partien machst du deutlich weniger Fehler als vorher – weiter so!","tv.trend.down":"Zuletzt haben sich wieder mehr Fehler eingeschlichen – lass uns daran arbeiten.","tv.tacweak":"Bei der Taktik hakt es vor allem bei {t} ({ok} von {n}).","tv.suggest":"Mein Vorschlag:","tv.rec.open":"Deine Eröffnungen üben","tv.rec.games":"Fehler-Puzzle aus deinen Partien","tv.rec.end":"Endspiele üben","tv.rec.spiel":"Eine Partie gegen einen Bot","tv.rec.theme":"{t}-Aufgaben üben","tv.rec.tac":"Taktik-Aufgaben lösen","tv.base":"Grundlage:","tv.count":"{a} von {b} Partien ausgewertet","tv.src.lichess":"{n} Lichess-Analyse","tv.src.server":"{n} Server","tv.src.browser":"{n} Browser","tv.src.app":"{n} in der App","tv.taccount":"{n} Taktik-Aufgaben in der App","tv.sync.cron":"Der Server wertet die restlichen {n} Partien selbstständig aus – etwa 25 alle 5 Minuten, auch wenn die Seite zu ist.","tv.sync.ajax":"Die restlichen {n} Partien wertet der Server aus, solange die Nextcloud geöffnet ist. Für echte Hintergrund-Auswertung in der Nextcloud-Verwaltung unter „Grundeinstellungen → Hintergrundaufgaben“ <b>Cron</b> wählen.","tv.sync.off":"Die Auswertung auf dem Server ist in der Verwaltung abgeschaltet – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nosf":"Auf dem Nextcloud-Server gibt es noch kein Stockfish (Verwaltung: <code>apt install stockfish</code> oder die Schachtrainer Engine) – bis dahin rechnet dein Browser, nur solange die Seite offen und vorne ist.","tv.sync.nocolor":"{n} Partien ohne erkannte Farbe – dein Name passt dort nicht zum eingetragenen Lichess-/Chess.com-Namen; diese bleiben außen vor.","tv.run.srv":"Server wertet aus: {a} von {b}","tv.run.web":"Browser wertet aus: {a} von {b} – lass die Seite offen und vorne.","tv.stop":"Stopp","tv.msg.srvint":"Server-Auswertung unterbrochen: {e}","tv.msg.srvstop":"Angehalten – der Server macht im Hintergrund trotzdem weiter.","tv.msg.srvdone":"Alle Partien sind ausgewertet.","tv.msg.webstop":"Angehalten – du kannst später weitermachen.","tv.msg.webdone":"Fertig ausgewertet.","tv.msg.fetch":"Hole deine Lichess-Analysen …","tv.msg.resync":"{a} analysierte Lichess-Partien gefunden, {b} davon neu übernommen.","tv.msg.resyncnew":"{n} Partien neu importiert.","tv.msg.resyncerr":"Abgleich nicht möglich: {e}","tv.l.rep":"Dein Repertoire","tv.l.white":"du Weiß","tv.l.black":"du Schwarz","tv.l.practised":"{n}× geübt","tv.l.clean":"fehlerfrei","tv.l.notyet":"noch nicht geübt","tv.l.ingames":"In deinen Partien","tv.l.gamestat":"{n} Partien · {p} % Punkte","tv.l.err10":"{e} Fehler je 10 Züge","tv.l.noop":"Noch keine importierten Partien mit Eröffnungsnamen.","tv.l.tachead":"Taktik-Wertung {r} · {n} Aufgaben","tv.l.solved":"{ok} von {n} ohne Hilfe gelöst","tv.l.notac":"Noch keine Taktik-Aufgaben gelöst – unter Lernen → Taktik geht es los.","tv.l.endhead":"Grundendspiele","tv.l.done":"geschafft","tv.l.donehelp":"geschafft – mit Hilfe","tv.l.notdone":"noch nicht geschafft","tv.l.anhead":"{n} analysierte Partien","tv.l.ph.o":"Eröffnung (Zug 1–10)","tv.l.blun10":"{b} Patzer je 10 Züge · {m} Züge","tv.l.pergame":"Pro Partie","tv.l.pergamemeta":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten · {x} verpasste Matts","tv.l.resmeta":"letzte {n} Partien: {p} % Punkte","tv.l.nogames":"Noch keine analysierten Partien. Unter Profil → Meine Partien holst du Partien von Lichess oder Chess.com und analysierst sie.","tv.l.nophase":"Für die Aufteilung nach Spielphasen fehlen noch Auswertungen – tippe oben auf „Partien jetzt auswerten“.","theme.fork":"Gabel","theme.pin":"Fesselung","theme.skewer":"Spieß","theme.discoveredAttack":"Abzugsangriff","theme.mateIn1":"Matt in 1","theme.mateIn2":"Matt in 2","theme.mateIn3":"Matt in 3","theme.backRankMate":"Grundreihenmatt","theme.sacrifice":"Opfer","theme.hangingPiece":"Hängende Figur","theme.trappedPiece":"Gefangene Figur","theme.deflection":"Ablenkung","theme.attraction":"Hinlenkung","theme.doubleCheck":"Doppelschach","theme.endgame":"Endspiel","theme.opening":"Eröffnung","theme.promotion":"Umwandlung","theme.defensiveMove":"Verteidigung","tv.mot.hang":"In deinen Partien hast du {n}× eine Figur ungedeckt stehen lassen.","tv.mot.mate":"Du hast {n}× ein eigenes Matt übersehen.","tv.mot.mated":"{n}× hast du eine Mattdrohung des Gegners übersehen.","tv.mot.other":"Weitere Fehler in deinen Partien: {n}.","tv.mot.default":"Welche Motive dir genau fehlen, sehe ich erst nach ein paar ausgewerteten Partien. Bei deiner Taktik-Wertung ({r}) kosten ungedeckte Figuren die meisten Punkte – darum fangen wir dort an.","tv.mot.app":"In der App hast du bei {t} nur {ok} von {n} Aufgaben gelöst.","tv.net.safe":"Sicherheit","tv.kpi":"Deine letzten {n} Partien: Ø Genauigkeit {a} % · Bilanz {p} % Punkte","tv.l.window":"Deine letzten {n} Partien","tv.l.phase":"Fehler in dieser Phase","tv.l.rateline":"{b} Patzer · {m} Fehler · {i} Ungenauigkeiten je 10 Züge · {n} Züge","tv.l.before":"vorher {v}","tv.l.mot.hang":"Figur ungedeckt stehen lassen","tv.l.mot.mated":"Mattdrohung übersehen","tv.l.mot.mate":"Eigenes Matt übersehen","tv.l.mot.other":"Weitere Fehler","tv.l.motmeta":"{n}× · {r} je 10 Züge","tv.l.nomot":"Die Fehlerarten erkennt erst die Auswertung auf dem Server – sie läuft im Hintergrund.","tv.l.safetip":"Vor jedem Zug kurz prüfen: Was greift der Gegner an, was steht ungedeckt?","tv.l.puzrate":"Aufgaben-Wertung","tv.l.puzmeta":"{src}: {r} ({n} Aufgaben)","tv.l.themes":"Themen in der App","tv.rec.safe":"Sicherheit trainieren","own.title":"Deine Fehler","own.panel":"{n} Stellungen aus deinen Partien: {t}","own.exit":"Zurück zu allen Aufgaben","own.goal":"Finde den besten Zug","own.compare":"Züge im Vergleich","own.now":"In der Übung: {m}.","own.prevent":"So verhinderst du das Matt durch {m}.","own.avoids":"Nach {a} war {b} ohne Rückschlag möglich. Jetzt entfällt dieser Verlust auf {s}.","own.reply":"Auf {a} konnte der Gegner mit {b} antworten.","own.opens":"Der Weg von {a} nach {b} ist jetzt frei.","own.controls":"Von {a} aus kontrollierst du nun {b}.","own.material":"Material prüfen","own.find":"{c} am Zug – was ist hier der beste Zug?","own.white":"Weiß","own.black":"Schwarz","own.ok":"Richtig!","own.alt":"Auch gut – Stockfish ist einverstanden.","own.show":"Der bessere Zug wäre {best} gewesen.","own.then":"In der Partie gegen {opp} hattest du {mine} gespielt.","own.wrong":"{m} ist es nicht. Nochmal oder Tipp?","own.check":"Ich prüfe deinen Zug …","own.done":"Geschafft – alle {n} Stellungen dieser Fehlerart durchgearbeitet.","own.none":"Für diese Fehlerart gibt es noch keine gespeicherten Stellungen – die Server-Auswertung ergänzt sie im Hintergrund.","own.practise":"Üben","tac.st.start":"Ausgangsstellung – {c} ist am Zug.","tac.st.opp":"{m}","tac.st.me":"Du: {m}","tac.st.sol":"Du: {m}","tac.st.check":"Schach!","tac.st.mate":"Schachmatt!","tac.st.cap":"Mit Schlagen.","tac.st.game":"In deiner Partie kam stattdessen {m}.","tac.st.pos":"Schritt {i} von {n}","tac.st.first":"Zum Anfang","tac.st.prev":"Zug zurück","tac.st.next":"Nächster Zug","tac.st.play":"▶ Abspielen","tac.st.pause":"⏸ Pause","fair.live":"Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.","tac.rate":"Taktik-Wertung","tac.solved":"{n} von {m} auf Anhieb gelöst","mt.tab":"Freunde","mt.server":"Partien gegen andere Nextcloud-Benutzer gibt es auf deinem Server.","mt.new":"Neue Partie","mt.search":"Name suchen …","mt.nobody":"Niemand gefunden.","mt.c.w":"Ich spiele Weiß","mt.c.b":"Ich spiele Schwarz","mt.c.r":"Zufall","mt.start":"{n} herausfordern","mt.startx":"Herausfordern","mt.none":"Noch keine Partien. Fordere jemanden aus deiner Nextcloud heraus.","mt.fair":"Fernschach: Während der Partie gibt es keine Trainer-Hilfe. Den Link kannst du in Talk einfügen – dort erscheint die Partie als Karte.","mt.yourturn":"Du bist am Zug","mt.theirturn":"{n} ist am Zug","mt.wait":"Warte auf den Zug von {n} … Du bekommst eine Benachrichtigung.","mt.last":"Gegner zog {m}","mt.won":"Gewonnen","mt.lost":"Verloren","mt.draw":"Remis","mt.reason.mate":"Schachmatt","mt.reason.stalemate":"Patt","mt.reason.resign":"Aufgabe","mt.reason.draw":"Remis","mt.resign":"Aufgeben","mt.resign.q":"Wirklich aufgeben?","mt.copy":"Link kopieren","mt.copied":"Link kopiert. Füge ihn in Talk ein – die Partie erscheint dort als Karte mit Brett.","mt.copyx":"Link: {u}","mt.created":"Partie angelegt – dein Gegner bekommt eine Benachrichtigung. Mit „Link kopieren“ teilst du sie in Talk.","mt.sending":"Zug wird gesendet …","mt.vs":"gegen {n}","mt.youw":"du Weiß","mt.youb":"du Schwarz","mt.n.challenge":"{n} fordert dich zu einer Partie Schach heraus","mt.n.move":"{n} hat gezogen – du bist am Zug","mt.n.end":"Die Partie mit {n} ist beendet","pz.n.new":"{n} schickt dir ein Schachrätsel – löse die Stellung!","pz.n.solved":"{n} hat dein Schachrätsel gelöst ✓","pz.n.failed":"{n} hat sich an deinem Schachrätsel die Zähne ausgebissen","mt.card.title":"Schach: {w} – {b}","mt.card.private":"Fernschach-Partie – nur für die beiden Spieler sichtbar","mt.card.you":"Du bist am Zug","mt.card.them":"{n} ist am Zug","mt.card.move":"Zug {n}","mt.card.over":"Partie beendet: {r}","menu.sync":"Analysen aktualisieren","sync.hint":"Woraus der Trainer deine Werte berechnet und wie weit die Auswertung deiner Partien ist.","menu.zen":"Zen-Knopf am Brett zeigen","menu.hjlock":"Gegner & Trainer über die Reise freischalten","zen.more":"··· Tipp & mehr","zen.less":"Weniger anzeigen","zen.exit":"Nochmal tippen zum Beenden","srs.new":"neu","srs.due":"heute fällig","srs.in":"wieder in {n} Tagen","srs.today":"heute {n} zur Wiederholung fällig","srs.none":"heute nichts fällig","srs.tom":"morgen wieder","var.lbl":"Eigene Variante ({n})","var.title":"Eigene Variante","var.calc":"Stockfish rechnet …","var.eval":"Bewertung aus deiner Sicht: {v}","var.best":"bester Zug: {m}","var.undo":"Zug zurück","var.back":"Zurück zur Partie","prog.head":"Dein Verlauf","prog.acc":"Genauigkeit pro Woche","prog.tac":"Taktik-Wertung","prog.none":"Der Verlauf erscheint, sobald Partien aus mindestens zwei Wochen ausgewertet sind oder du an zwei Tagen Taktik gelöst hast.","ng.title":"Neue Partie","ng.color":"Deine Farbe","ng.time":"Bedenkzeit","ng.go":"Los geht’s","ng.vs":"Neue Partie gegen {n}","ng.corr":"Fernschach läuft ohne Uhr – jeder zieht, wann er Zeit hat.","prog.recall":"Ohne Hilfe · bis zu 10 letzte Versuche","game.retry":"Erneut speichern","game.unsaved":"Noch nicht gespeicherte Partien: {n}.","game.noConfirmation":"Der Server hat die Speicherung nicht bestätigt.","tour.title":"Turnier","tour.subtitle":"Vor Ort spielen und per QR-Code beitreten","tour.save":"Speichern","journey.map":"Karte","journey.classic":"Klassische Ansicht","skill.title":"Lernwappen","skill.bronze":"Bronze","skill.silver":"Silber","skill.gold":"Gold","skill.next":"Noch {n} bis {tier}","skill.ph":"Partien ohne Patzer in dieser Phase","skill.midClean":"Mittelspiele ohne Patzer oder Fehler","skill.recall":"Abschnitte fehlerfrei aus dem Gedächtnis","skill.drill":"Endstellungen ohne Hilfe gelöst","skill.themes":"Verschiedene Taktikmotive gelöst","skill.own":"Eigene Fehler nachgespielt und gelöst","skill.hang":"Partien ohne hängende Figur","skill.mated":"Partien ohne übersehene Mattdrohung","skill.window":"Letzte 30 Analysen · ab {n} eigenen Zügen","skill.best":"Dein höchstes Wappen bleibt erhalten.","skill.score":"Phasenwertung","skill.moves":"Züge ohne Patzer, Fehler oder Ungenauigkeit","skill.moveCount":"{n} von {total} eigenen Zügen","journey.chapters":"Kapitel","journey.special":"Sonderaufgaben","episode.fork":"„Siehst du die Weggabelung? Such auf jedem Brett einen Zug, der zwei Ziele zugleich angreift.“","episode.0.0":"{n} hält dir einen weißen Springer hin. „Eben stand er noch auf dem Brett. Jetzt liegt da nur eine schwarze Feder.“ Im Staub erkennst du zwei Schachstellungen. Wo beginnt die Spur?","episode.0.1":"Dein erster Zug zeigt auf eine Schleifspur. Hinter einer Kiste klackert Holz. „Hörst du das auch?“","episode.0.2":"Da ist das Brett! Ein Rabe schiebt eine glänzende Figur über die Felder. {n} setzt den Springer dazu. „Na gut. Aber diesmal spielen wir zu dritt.“","episode.1.0":"Eine Gestalt im Mantel versperrt den Weg. „Zwei gute Züge fürs Weitergehen!“ {n} flüstert dir zu: „Diese Stimme kenne ich.“","episode.1.1":"Unter der Kapuze hörst du ein vertrautes Kichern. Noch eine Stellung!","episode.2.0":"Zwei Kinder zeigen auf dieselbe Figur. „Die darf ziehen!“ „Darf sie nicht!“ {n} stellt beide Stellungen nach. Schau genau hin.","episode.2.1":"„Moment“, sagt das zweite Kind. „Bei mir stand der König woanders.“","episode.3.0":"Der Wind reißt zwei Rätselblätter aus dem Heft. {n} fängt sie auf. „Schnell, bevor der Regen die Tinte verwischt!“","episode.3.1":"Ein Tropfen landet auf dem ersten Blatt. Die Lösung kennst du schon. Jetzt das zweite!","episode.3.2":"Unter einem Dach zeichnet ihr beide Lösungen aus dem Gedächtnis auf. Draußen trommelt der Regen Beifall.","episode.4.0":"{n} blättert im leeren Buch. Nur zwei winzige Schachbretter stehen am Rand. „Vielleicht schreiben wir die Geschichte selbst?“","episode.4.1":"Dein Zug erscheint in goldener Schrift. Auf der nächsten Seite wartet schon die zweite Stellung.","episode.5.0":"Auf der Karte führt ein Weg mitten durchs Wasser. {n} dreht sie um. Auf der Rückseite sind zwei Schachrätsel.","episode.5.1":"Der erste Zug weist flussaufwärts. Zwischen den Bäumen siehst du ein Brückengeländer.","journey.diary":"Reisetagebuch","journey.side":"Nebenabenteuer","journey.resume":"Abenteuer fortsetzen","journey.tasks":"{n} von {total} Aufgaben erledigt","journey.people":"Begegnungen","journey.won":"Besiegt","journey.empty":"Hier kannst du deine erste Szene nachlesen, sobald du sie abgeschlossen hast.","journey.motion":"Karte auf diesem Gerät animieren","journey.hint":"Wechsle zwischen Karte, Kapiteln und deinem Reisetagebuch.","journey.learned":"Das hast du gelernt","header.tools":"Hier öffnest du die Einstellungen. Am Brett findest du an derselben Stelle den Zen-Modus. Tippe noch einmal, um ihn zu verlassen.","today.duration":"ca. {m} Min.","today.extra":"Freiwillige Aufgaben","train.active":"Aktiv an {n} von 365 Tagen","train.prompt":"Löse eine Aufgabe oder spiele eine Partie gegen einen Bot.","train.done":"Heute trainiert. Morgen geht’s weiter!","train.title":"Dein Training","train.plan":"Dein Tagesplan","train.progress":"{n} von {m} Aufgaben erledigt","train.free":"Frei trainieren","train.continue":"Training fortsetzen","train.back":"Zurück zum Training","train.next":"Nächste Übung","train.challenges":"Herausforderungen","train.g.basics":"Grundlagen","train.g.apply":"Anwendung","train.g.prep":"Vorbereitung","train.repeat":"Wiederholen","reason.study.yday":"Gestern hast du die Lernprobe mit Weiß abgeschlossen. Heute probierst du dieselbe Idee mit Schwarz.","reason.study.today":"Vorhin hast du die Lernprobe mit Weiß abgeschlossen. Jetzt probierst du dieselbe Idee mit Schwarz.","reason.study.date":"Am {d} hast du die Lernprobe mit Weiß abgeschlossen. Heute probierst du dieselbe Idee mit Schwarz.","reason.open.yday":"Gestern hast du {line} geübt. Heute kommt der nächste Schritt.","reason.open.today":"Heute hast du {line} schon geübt. Jetzt kommt der nächste Schritt.","reason.open.date":"Zuletzt hast du {line} am {d} geübt. Heute kommt der nächste Schritt.","reason.end.help":"Beim letzten Mal hat diese Endstellung nur mit Hilfe geklappt. Heute versuchst du es allein.","reason.end.new":"Diese Endstellung hast du noch nicht gelöst.","reason.resume.yday":"Deine Partie gegen {n} wartet seit gestern.","reason.resume.today":"Deine Partie von heute gegen {n} wartet auf dich.","reason.resume.date":"Deine Partie gegen {n} wartet seit {d}.","sp.rec":"Deine Partien gegen {n}: {w} gewonnen · {d} remis · {l} verloren","sp.cmp.up":"{n} spielt stärker als deine Wertung ({r} Elo). Nimm dir Zeit für jeden Zug.","sp.cmp.down":"{n} spielt schwächer als deine Wertung ({r} Elo). Gut, um Neues auszuprobieren.","sp.cmp.even":"{n} spielt etwa auf deiner Wertung ({r} Elo).","train.record":"Längste Serie","train.units":"Übungen","train.rest":"Keine Aktivität gespeichert","train.tour":"Hier findest du deinen Tagesplan und wählst eigene Übungen aus.","train.repertoire":"Dein Repertoire","train.prepare":"Spielstil untersuchen","train.patterns":"Motive erkennen","train.preview":"Tagesplan ansehen","profile.skills":"Spielstärke und Repertoire","profile.coach":"Persönlicher Trainer","profile.collect":"Wochenmissionen und Saison","train.guide":"Heute mit {name}","invite.lotte":"Schnell, bevor mein Kakao kalt wird!","invite.ben":"Bei meiner Ehre, der erste Angriff gehört mir!","invite.mira":"Ich kann warten. Und du?","invite.kai":"Hörst du den Donner? Ich bin dran, bevor er verklingt.","invite.vera":"Ein kleiner Schritt reicht mir fürs Erste.","invite.turm":"Hier oben hört man jeden Zug.","invite.frost":"Das Eis trägt. Traust du dich?","focus.see":"{line} – ich zeige die ersten {n} Züge mit {side}.","focus.guide":"{line} – wir üben die ersten {n} Züge mit {side} gemeinsam.","focus.recall":"{line} – heute zählen die ersten {n} Züge mit {side} aus dem Gedächtnis.","focus.tactic":"{theme} – schon {done} von {total} gelöst. Genau da machen wir weiter.","guide.gustav":"Stell dir das Brett vor. Wo landet die Figur nach dem Zug?","guide.erna":"Nur einen Zug auf einmal, Kind. Welche Felder deckst du jetzt?","guide.theo":"Mein Bleistift bleibt liegen. Was droht dein Gegner nach deinem Zug?","guide.fridolin":"Eine kleine Prüfung. Können Sie den Zweck jedes Zuges erklären?","guide.irina":"Prüfe die stärkste Antwort. Dann zieh.","guide.hanging":"Welche Figur kannst du schlagen, ohne gleich Material zurückzugeben?","lesson.retry":"Zug {n}: Zur Variante gehört {move}. Was ändert sich dadurch?","lesson.repeat":"Zug {n} war mehrmals knifflig. Merke dir das Ziel von {move}.","lesson.hint":"Mit Tipp geschafft. Probiere den Abschnitt jetzt ohne Hilfe.","lesson.improved":"Diesmal ohne Fehler und ohne Tipp. Der ganze Abschnitt sitzt.","own.unavailable":"Die Stellungen konnten nicht geladen werden.","own.empty":"Noch keine Stellung zu diesem Thema. Öffne eine Partie und lass sie analysieren.","profile.development":"Deine Entwicklung","profile.activeWeek":"Trainiert an {n} von 7 Tagen","profile.firstTrend":"Löse an zwei Tagen Taktikaufgaben, um deine Wertung zu vergleichen.","profile.firstGames":"Spiele zwei gewertete Partien im Schachtrainer, um deine Elo zu vergleichen.","review.title":"Deine Partie im Überblick","review.count":"Wichtige Momente: {n} · Übungsstellungen: {m}","review.focus":"Zug {n} noch einmal selbst spielen? Die Lösung bleibt verdeckt.","review.mate":"Im {n}. Zug war ein Matt möglich. Findest du den Weg?","review.book":"Wie geht die Eröffnung im {n}. Zug weiter? Finde den Theoriezug.","review.clear":"Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.","review.clean":"Alle Übungsstellungen auf Anhieb gelöst.","review.practice":"Stellungen üben","review.moments":"Momente ansehen","review.replay":"Nachspielen","review.try":"Selbst versuchen","review.index":"Moment {n} von {m}","focus.practice":"{theme} – zuletzt hast du {n} von {m} Aufgaben auf Anhieb gelöst. Üben wir weiter!","focus.game.hang":"In {n} von {m} analysierten Partien konnte dein Gegner nach einem Fehler von dir eine Figur oder einen Bauern schlagen. Übe „{theme}“.","focus.game.mate":"In {n} von {m} analysierten Partien hast du eine Mattchance verpasst. Übe „{theme}“.","focus.game.mated":"In {n} von {m} analysierten Partien konnte dich dein Gegner mattsetzen. Übe „{theme}“.","lesson.gustav":"Stell dir den Zug vor. Was verändert sich danach?","lesson.erna":"Ganz in Ruhe, Kind. Was greift die andere Seite an?","lesson.theo":"Prüfe zuerst Schachgebote und Schlagzüge.","lesson.fridolin":"Welche Züge kommen hier überhaupt in Frage?","lesson.irina":"Rechne voraus. Was ist die stärkste Antwort?","lesson.file":"Stell dir die {file}-Linie vor. Dort endet mein Zug.","lesson.check":"Mein Zug gibt Schach. Wie kann der König reagieren?","lesson.take":"Ich würde schlagen. Was ist danach noch gedeckt?","lesson.quiet":"Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?","lesson.options":"Die gesuchte Figur hat genau {n} Zugmöglichkeiten. Welche wählen Sie?","lesson.answers":"Nach meinem Zug bleiben genau {n} legale Antworten. Zähl nach.","lesson.fridolin.check":"Sie stehen im Schach. Wie entkommen Sie?","lesson.options1":"Die gesuchte Figur hat nur eine Zugmöglichkeit. Welche Figur ist es?","lesson.answers1":"Nach meinem Zug bleibt genau eine legale Antwort. Welche?","lesson.answers0":"Nach meinem Zug bleibt keine legale Antwort mehr.","lesson.piece":"Figur zeigen","lesson.square":"Die Figur auf {sq} ist dran.","dev.hang":"In {n} von {m} ausgewerteten Partien der letzten 28 Tage konnte dein Gegner nach einem Fehler von dir eine Figur oder einen Bauern schlagen.","dev.mate":"In {n} von {m} ausgewerteten Partien der letzten 28 Tage hast du eine Mattchance verpasst.","dev.mated":"In {n} von {m} ausgewerteten Partien der letzten 28 Tage konnte dich dein Gegner mattsetzen.","board.mateOne":"Finde das Matt in einem Zug.","home.chapters":"Zu den Kapiteln","home.mateOne":"Heute üben wir Matt in einem Zug. Prüfe zuerst die Schachgebote.","dev.games":"{n} Partien","dev.weeks":"{n} Partien in {w} Wochen","dev.days":"{n} Wertungstage","dev.fromGames":"Aus deinen Partien","dev.planned":"Heute im Plan · {theme}","dev.minimum":"Analysierte Partien in den letzten 28 Tagen · {n}/3","learn.promoted":"Bauer umgewandelt. Ziel erreicht.","learn.held":"{n} Züge gehalten. Ziel erreicht.","learn.title":"Schlagen oder warten?","learn.unrated":"Ohne Wertung · Probiere es am Brett.","learn.ask":"Kann dein Turm sicher schlagen?","learn.pass":"Nicht schlagen","learn.take":"Die Figur ist ungedeckt. Niemand kann zurückschlagen.","learn.hold":"Der Bauer würde deinen Turm schlagen. Lass die Figur stehen.","learn.mate":"Setz mit der gedeckten Dame in einem Zug matt.","learn.save":"Zieh den Turm aus dem Angriff des Bauern.","learn.promote":"Bring den Bauern zur Umwandlung.","learn.defend":"Wehre die Mattdrohung ab.","learn.examples":"Beispiele üben","learn.test":"Lernprobe ohne Hilfe","learn.duel":"Oder im Duell","learn.clean":"Ohne Hilfe","learn.later":"An einem anderen Tag bestätigt","learn.game":"Dein Damenmatt nachspielen","learn.retry":"Taktik erneut lösen","learn.decide.n":"Entscheide, ob dein Turm den Springer sicher schlagen kann.","learn.decide.b":"Entscheide, ob dein Turm den Läufer sicher schlagen kann.","learn.wrong":"Das ist noch nicht die Lösung. Versuch es noch einmal oder hol dir einen Tipp.","learn.showsol":"Lösung zeigen","learn.shown":"Lösung angesehen.","learn.tip.flight.b":"Welche Fluchtfelder hat der schwarze König?","learn.tip.flight.w":"Welche Fluchtfelder hat der weiße König?","learn.tip.cover.k":"Welche Felder deckt dein König auf {sq}?","learn.tip.cover.b":"Welche Felder deckt dein Läufer auf {sq}?","learn.tip.cover":"Welche Figur schützt das Feld {sq}?","learn.tip.try.q":"Versuche es mit der Dame auf {sq}.","learn.tip.try.r":"Versuche es mit dem Turm auf {sq}.","learn.tip.try.p":"Versuche es mit dem Bauern auf {sq}.","learn.tip.try":"Versuche es mit der Figur auf {sq}.","learn.tip.attacker":"Welche gegnerische Figur greift deine Figur auf {sq} an?","learn.tip.reach":"Welche Felder greift die Figur auf {sq} an?","learn.tip.promo":"Welches Feld braucht dein Bauer noch zur Umwandlung?","learn.tip.king":"Erreicht der gegnerische König das Feld {sq} rechtzeitig?","learn.tip.threat":"Was droht die Figur auf {sq}?","learn.tip.between":"Welches Feld liegt zwischen {a} und {b}?","learn.sol.mate.k.b":"Dame {to} setzt matt. Dein König schützt die Dame. Der schwarze König hat kein Fluchtfeld.","learn.sol.mate.k.w":"Dame {to} setzt matt. Dein König schützt die Dame. Der weiße König hat kein Fluchtfeld.","learn.sol.mate.b.b":"Dame {to} setzt matt. Dein Läufer schützt die Dame. Der schwarze König hat kein Fluchtfeld.","learn.sol.mate.b.w":"Dame {to} setzt matt. Dein Läufer schützt die Dame. Der weiße König hat kein Fluchtfeld.","learn.sol.mate":"{m} setzt matt. Der gegnerische König hat kein Fluchtfeld.","learn.sol.save":"{m}: Dort kann dich die Figur auf {sq} nicht schlagen.","learn.sol.promote":"{m}: Der Bauer wird zur Dame. Der gegnerische König ist zu weit weg.","learn.sol.defend":"{m} sperrt den Weg nach {sq}.","learn.sol.next":"So geht es weiter: {m}.","learn.extra":"Zusatzaufgabe","learn.extra.go":"Zusatzaufgabe üben","learn.extra.b":"Möchtest du die Idee mit Schwarz ausprobieren?","learn.extra.w":"Möchtest du die Idee mit Weiß ausprobieren?","think.q1":"Was hat der letzte Zug verändert?","think.q2":"Was droht dir?","think.q3":"Welche Figuren sind ungedeckt?","think.q4":"Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?","think.q5":"Was kann dein Gegner danach tun?","think.gustav":"Was ist jetzt anders als vor dem Zug?","think.erna.r":"Wer könnte deinen Turm danach schlagen?","think.erna.q":"Wer könnte deine Dame danach schlagen?","think.erna":"Wer könnte deine Figur danach schlagen?","think.theo2":"Welche zwei Züge würdest du prüfen?","think.theo":"Welche Züge würdest du prüfen?","think.fridolin":"Welche Antwort könnte Ihren Plan widerlegen?","think.irina.x":"Welche Stellung möchtest du nach dem Tausch erreichen?","think.irina":"Welche Stellung möchtest du nach deinem Zug erreichen?","think.show":"Denkfrage zeigen","err.free":"Die Figur auf {t} ist ungedeckt. Niemand kann zurückschlagen.","err.follow":"Folge zeigen","err.back":"Zur Ausgangsstellung","err.altmate":"Auch das ist matt – gut gefunden.","err.rep":"Dieser Zug verlässt die geübte Variante ({v}). Versuch es nochmal.","learn.compare.f7":"Vergleichsstellung: Schwarz hat die Drohung nicht abgewehrt, sondern den Springer nach f6 gezogen. Der Bauer steht noch auf g7. Wie nutzt du das?","learn.compare.back":"Vergleichsstellung: Schwarz hat seinem König kein Fluchtfeld geschaffen. Wie nutzt du das?","learn.mate.any":"Setz in einem Zug matt.","learn.tip.luft":"Welches Feld fehlt dem König zur Flucht?","learn.tip.block":"Welche Fluchtfelder versperren dem König seine eigenen Figuren?","learn.sol.luft":"{m} gibt dem König ein Fluchtfeld.","err.cover.p":"Der Bauer auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.p":"Der Bauer auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.n":"Der Springer auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.n":"Der Springer auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.b":"Der Läufer auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.b":"Der Läufer auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.r":"Der Turm auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.r":"Der Turm auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.q":"Die Dame auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.q":"Die Dame auf {d} greift {t} an. Was passiert nach deinem Zug?","err.cover.k":"Der König auf {d} deckt {t}. Was passiert nach deinem Schlag?","err.att.k":"Der König auf {d} greift {t} an. Was passiert nach deinem Zug?","profile.goalHint":"Jeden Tag {g} Übungen abschließen: Aufgaben, Lernproben, Partien, Eröffnungen oder Endspiele. Jede abgeschlossene Übung zählt einmal. Der Tagesplan zeigt die Vorschläge deines Mentors. Wer einen Tag auslässt, beginnt die Serie von vorn.","think.q6":"Kannst du jetzt mattsetzen?","think.q7":"Wo droht Matt im nächsten Zug?","skill.knight":"Springer schlagen","skill.bishop":"Läufer schlagen","skill.take":"Ungedeckte Figuren","skill.hold":"Gegenschläge erkennen","skill.mate":"Matt in einem Zug","skill.practice":"Geübt","skill.transfer":"In neuer Stellung bestätigt","skill.used":"In der Partie angewendet","skill.round":"Zieh in jeder Aufgabe selbst, damit die Runde zählt.","skill.retry":"Erneut versuchen","exam.title":"Trainerprüfung","exam.practice":"Übungsrunde","exam.rule":"Löse alle Aufgaben ohne Fehler und Tipps, um zu bestehen.","exam.again":"Übe weiter. Für die Prüfung brauchst du einen neuen Versuch.","why.reply":"Wer könnte auf {t} zurückschlagen?","why.pawn":"Von wo könnte ein gegnerischer Bauer {t} angreifen?","why.attack":"Wer könnte deine Figur auf {t} schlagen?","why.safe":"{m} · Hier kann der Gegner deinen Turm nicht schlagen.","why.defend":"{m} · Dein Gegner kann jetzt nicht mehr in einem Zug mattsetzen.","why.count":"Zähl nach: Was gibst du her, und was bekommst du?","why.trade":"Die Figur auf {d} schlägt zurück. Trotzdem bekommst du mehr, als du hergibst.","why.mate":"Nach deinem Schlag setzt dein Gegner mit {m} matt.","learn.trade":"Der Gegner schlägt zurück, aber du gewinnst mehr, als du hergibst.","learn.taboo":"Der Schlag hätte deine Grundreihe geöffnet. Die Figur war tabu.","learn.ask.trade":"Lohnt sich der Schlag?","learn.decide.q":"Entscheide, ob dein Turm die Dame schlagen sollte.","skill.queen":"Dame schlagen","open.title":"Du bist am Zug","open.ask":"Du bist am Zug. Was würdest du spielen?","open.tile":"Gemischte Aufgaben","open.sub":"Ohne Thema vorab","open.help":"Hilfe","open.reply":"Gegenantwort zeigen","open.good.mate":"{m} setzt matt.","open.good.defend":"{m} verhindert das Matt, und du verlierst nichts.","open.good.save":"{m} bringt deine Figur in Sicherheit.","open.good.win":"{m} gewinnt Material.","open.good.exchange":"{m} ist ein Tausch, bei dem du nichts verlierst.","open.good.develop":"{m} bringt eine Figur ins Spiel.","open.good.castle":"{m} bringt deinen König in Sicherheit.","open.bad.mate":"Danach setzt dein Gegner mit {m} matt.","open.bad.loss":"Danach verlierst du Material: {m}.","open.bad.miss":"Hier gab es ein Matt in einem Zug.","open.unclear":"Dazu gibt es hier keine sichere Bewertung. Das ist kein Fehler – probier eine andere Idee oder hol dir Hilfe.","help.gustav":"Was hat {m} verändert?","help.erna":"Schau zu: {m}. Jetzt spiel du den Zug.","help.theo":"Vergleiche {a} und {b}. Was antwortet dein Gegner jeweils?","help.fridolin":"Was antwortet Ihr Gegner, wenn Sie {a} spielen?","help.irina":"Beurteile die Stellung selbst: Material, beide Könige, Drohungen. Welcher Zug passt dazu?","chain.solo":"Ohne Hilfe gelöst","chain.help":"Mit Hilfe gelöst","chain.open":"Offen","chain.app.ok":"Angewendet in der Partie vom {d}: {m} von {n} Gelegenheiten genutzt","chain.app.part":"Teilweise angewendet in der Partie vom {d}: {m} von {n} Gelegenheiten genutzt","chain.app.miss":"Nicht angewendet in der Partie vom {d}: Gelegenheiten verpasst: {n}","chain.app.after":"Zählt erst, nachdem du die Originalstellung gelöst hast","chain.app.none":"Weitere analysierte Partien ohne Gelegenheit: {n}","chain.app.wait":"Wartet auf eine weitere analysierte Partie","chain.app.raw":"Weitere Partien ohne passende Analyse: {n} – dazu keine Aussage","chain.rep.due":"Ab {d}","chain.go.orig":"Originalstellung lösen","chain.go.cmp":"Vergleichsstellung lösen","chain.go.rep":"Originalstellung wiederholen","chain.title.hang":"Eine Figur blieb ungedeckt","chain.title.mate":"Eine Mattchance blieb ungenutzt","chain.title.mated":"Eine Mattdrohung wurde übersehen","chain.source":"Aus deiner analysierten Partie vom {d}","chain.step.orig":"Originalstellung","chain.step.cmp":"Neue Vergleichsstellung","chain.step.rep":"Spätere Wiederholung","chain.step.app":"Anwendung in einer weiteren Partie","chain.back":"Zurück zum Profil","open.good.best":"{m} – diesen Zug empfiehlt die Analyse deiner Partie.","open.bad.mine":"Diesen Zug hast du in der Partie gespielt. Danach stand es schlechter.","prof.part.skills":"Selbst gelöst","prof.part.need":"Das üben wir als Nächstes","prof.part.next":"Deine nächste Aufgabe","prof.part.charts":"Verlauf","prof.skills.none":"Löse eine Lernprobe. Hier siehst du dann, was dir schon gelingt.","prof.proof":"Stellungen ohne Hilfe: {n} · {a} – {b}","prof.practised":"Mit Hilfe geübt · zuletzt {d}","prof.game":"Matt mit der Dame in einer eigenen Partie · {d}","prof.next.load":"Wird geladen …","prof.next.none":"Sobald eine analysierte Partie eine eigene Fehlentscheidung zeigt, erscheint hier die passende Übung.","dev.missing":"Für eine Aussage über wiederkehrende Fehler braucht es drei analysierte Partien aus den letzten 28 Tagen. Es fehlen noch: {n}.","dev.clear":"Keine wiederkehrende Fehlerart in deinen letzten analysierten Partien ({range}).","journey.solo":"Selbst gelöst:","journey.practised":"Geübt mit Hilfe:","journey.legacy":"Abgeschlossen in einem älteren Spielstand – ohne Einzelnachweis.","journey.skill.line":"Eröffnungslinie","journey.skill.duel":"Partie gegen {n} gewonnen","train.goal":"Lernziel","train.first":"Erste Aktion:","today.next":"Als Nächstes:","chain.app.later":"Zählt erst nach der selbstständigen Wiederholung","chain.app.early":"Schon vorher beobachtet: {t}","chain.again.done":"Erneut geübt am {d} – jetzt zählt die nächste analysierte Partie","chain.go.again":"Originalstellung erneut üben","think.q1.sie":"Was hat der letzte Zug verändert?","think.q2.sie":"Was droht Ihnen?","think.q3.sie":"Welche Figuren sind ungedeckt?","think.q4.sie":"Welche Schachgebote, Schlagzüge und Drohungen kommen für Sie infrage?","think.q5.sie":"Was kann Ihr Gegner danach tun?","think.q6.sie":"Können Sie jetzt mattsetzen?","think.q7.sie":"Wo droht Ihnen Matt im nächsten Zug?","think.step1":"Was hat sich durch den letzten Zug verändert?","think.step2":"Was droht mir?","think.step3":"Was kann ich gewinnen?","think.step4":"Wie könnte mein Gegner antworten?","think.step5":"Ist mein Zug danach sicher?","think.of":"Denkroutine · Schritt {n} von 5","aim.see":"Lerne die ersten Züge der Eröffnung kennen.","aim.guide":"Spiele die Eröffnung Zug für Zug nach.","aim.recall":"Spiele die Eröffnung aus dem Gedächtnis.","aim.tac":"Erkenne das Motiv „{theme}“ und finde den passenden Zug.","aim.mate":"Dränge den König an den Rand und setze matt.","aim.promote":"Bring deinen Bauern zur Umwandlung.","aim.draw":"Halte das Endspiel remis.","aim.study":"Prüfe vor dem Schlagen, was dein Gegner antworten kann.","aim.game":"Prüfe vor jedem Zug, was dir droht.","prof.practisedTitle":"Das hast du geübt","prof.emptyTitle":"Deine ersten Schritte","recap.defensiveMove":"Du hast einen Angriff abgewehrt.","recap.hangingPiece":"Du hast eine ungedeckte Figur entdeckt.","recap.fork":"Du hast eine Gabel gefunden.","recap.pin":"Du hast eine Fesselung erkannt.","recap.win":"Du hast gegen {name} gewonnen.","recap.line":"Du hast die Eröffnung „{name}“ gespielt.","recap.task":"Du hast „{name}“ geschafft.","puz.more":"Weitere Optionen","follow.title":"So geht es weiter","follow.capture":"Dein Gegner schlägt auf {sq} zurück.","learn.keep":"Gut erkannt! Der Bauer auf {d} schützt die Figur auf {t}. Dein Turm bleibt sicher.","prof.solid":"Gefestigt","prof.begin":"Lernprobe starten","prof.details":"Wie geht es weiter?","reason.due.help":"Zuletzt mit Hilfe geübt: {goal}. Heute probieren wir es noch einmal.","reason.due.clean":"Zuletzt ohne Hilfe gelöst: {goal}. Heute festigen wir das.","mini.bauern":"Bauern zur Umwandlung führen","mini.wuerfel":"Mit wechselnden Figuren planen","mini.huegel":"Den König sicher ins Zentrum bringen","mini.vorteil":"Mit Mehrmaterial gewinnen","mini.ueberleben":"In Unterzahl verteidigen","bot.aim":"Achte in dieser Partie auf Folgendes: {goal}.","bot.take":"Auf {sq} hast du eine Figur gewonnen. Dein Gegner konnte dort nicht zurückschlagen.","sp.import":"Gegner importieren","sp.create":"Figur erstellen","sp.createHint":"Name · Elo · Spielstil","sp.buildLocked":"Mit der Gegner-Vorbereitung verfügbar","sp.failed":"Import fehlgeschlagen","sp.waiting":"Wartet auf Start","sp.building":"Wird erstellt","sp.buildingPct":"Wird erstellt · {p} %","sp.retry":"Erneut versuchen","sp.ready":"{n} ist fertig und spielbar.","sp.engOff":"Die Schachtrainer Engine ist hier nicht eingerichtet.","sp.engOffWhy":"Zum Nachbauen echter Spieler lädt der Server ihre Partien und wertet sie mit der Schachtrainer Engine aus. Deine Administration kann sie unter Einstellungen → Schachtrainer einrichten. Eigene Figuren kannst du trotzdem erstellen.","sp.engCheck":"Engine wird geprüft …","sp.engFail":"Lichess · Chess.com · Engine nicht geprüft","sp.sending":"Wird gesendet …","sp.sent":"{n} wird erstellt. Den Fortschritt siehst du unter Spezial.","sp.limit":"Für heute sind genug Spieler nachgebaut. Nächster Versuch ab {d}.","sp.badName":"Bitte einen gültigen Spielernamen eingeben (2–30 Zeichen: Buchstaben, Ziffern, _ oder -).","sp.tooMany":"Höchstens 30 importierte Gegner. Lösche zuerst einen.","sp.offline":"Keine Verbindung zum Server. Bitte versuche es erneut.","sp.failedNow":"Der Import konnte gerade nicht gestartet werden. Bitte versuche es später erneut.","sp.emptySpecial":"Hier stehen deine importierten und selbst erstellten Gegner. Importiere einen Spieler oder erstelle eine Figur.","sp.emptyJourney":"Noch kein Reisegegner frei. Auf der Reise lernst du sie kennen.","sp.emptySpecialH":"Noch keine eigenen Gegner","sp.emptyJourneyH":"Noch kein Reisegegner frei","tile.goal.study":"Prüfe, ob du sicher schlagen kannst.","tile.goal.tactics":"Übe ein bestimmtes Motiv.","tile.goal.own":"Löse Stellungen aus deinen Partien noch einmal.","tile.goal.open":"Erkenne das Motiv ohne Hinweis.","tile.goal.game":"Untersuche deine Partie Zug für Zug.","prof.trend.missing1":"Für einen Trend fehlt noch 1 ausgewertete Partie.","prof.trend.missing":"Für einen Trend fehlen noch {n} ausgewertete Partien.","prof.howTitle":"Wie wird das ermittelt?","prof.how":"Es zählen bis zu fünf ausgewertete Partien der letzten 28 Tage mit deiner Farbe – dieselben wie im Tagesplan. Eine Aussage entsteht ab drei Partien, wenn mindestens zwei verschiedene Partien denselben Fehler zeigen. Ein einzelner Fehler begründet keine Schwäche.","prof.skills.noneShort":"Noch keine Aufgabe ohne Hilfe gelöst.","prof.nextFrom":"Übe die Stellung aus deiner Partie vom {d}.","pick.title":"Schachpartie","pick.who":"Wer spielt mit?","pick.open":"Offene Herausforderung","pick.openHint":"Wer im Chat zuerst auf die Karte tippt, spielt mit.","pick.choose":"Gegner auswählen","pick.chooseHint":"Nur diese Person kann mitspielen.","pick.search":"Namen suchen …","pick.people":"Gefundene Personen","pick.nobody":"Niemand gefunden.","pick.color":"Deine Farbe","pick.random":"Zufällig","pick.white":"Weiß","pick.black":"Schwarz","pick.create":"Partie erstellen","pick.cancel":"Abbrechen","pick.sending":"Wird erstellt …","pick.failed":"Die Partie konnte nicht erstellt werden. Bitte versuche es erneut.","pick.missing":"Der Schachtrainer ist für dich nicht verfügbar.","mt.open.title":"{n} fordert zu einer Partie heraus","mt.open.mine":"Offene Herausforderung – wartet auf Mitspieler","mt.open.join":"Tippe, um mitzuspielen","mt.open.short":"Offene Herausforderung","mt.open.waiting":"Wartet auf Mitspieler","mt.open.joinText":"Wer zuerst annimmt, spielt mit. Danach ist die Partie nur für euch beide sichtbar.","mt.open.share":"Teile den Link, z. B. in Talk. Wer zuerst annimmt, spielt gegen dich.","mt.open.accept":"Mitspielen","mt.open.joined":"Du spielst mit. Viel Spaß!","mt.open.withdraw":"Zurückziehen","mt.open.withdrawq":"Wirklich zurückziehen?","mt.open.withdrawn":"Herausforderung zurückgezogen","mt.n.joined":"{n} hat deine Herausforderung angenommen.","chat.with":"Chat mit {n}","chat.you":"Du","chat.inTalk":"In Talk öffnen","chat.empty":"Noch keine Nachrichten. Schreib einen Gruß!","chat.loading":"Chat wird geladen …","chat.write":"Nachricht schreiben","chat.send":"Senden","chat.unread":"{n} ungelesene Nachrichten","chat.unavailable":"Der Chat ist gerade nicht erreichbar. Die Partie läuft trotzdem weiter.","chat.failed":"Die Nachricht wurde nicht gesendet. Bitte erneut versuchen.","pick.week":"Mit Link für Berechtigte 7 Tage offen.","pick.searchError":"Suche fehlgeschlagen. Versuche es erneut.","mt.open.expired":"Herausforderung abgelaufen","rn.title":"Nachbesprechung","rn.note":"Meine Notiz · {m}","rn.private":"Nur für dich","rn.prompt":"Was war deine Idee?","rn.share":"Stellung teilen","rn.scope":"Die Person sieht die ganze Partie. Deine Notizen bleiben privat.","rn.hide":"Gegnernamen ausblenden","rn.question":"Frage zur Stellung (optional)","rn.grant":"Mit {n} teilen","rn.links":"Freigaben","rn.tip":"Kopiere den Link und sende ihn der Person, etwa in Talk.","rn.revoke":"Zugriff entziehen","rn.copied":"Link kopiert","rn.saved":"Notiz gespeichert","rn.delete":"Notiz löschen","rn.draft":"Noch nicht gespeichert","rn.fail":"Das hat nicht geklappt. Versuche es erneut.","rn.unavailable":"Diese Partie ist nicht verfügbar oder nicht für dich freigegeben.","rn.from":"Geteilt von {n}","rn.moves":"Zugliste","bell.title":"Nextcloud-Benachrichtigungen","bell.rival":"Rückkehr von Rivalen","bell.event":"Neue Abenteuer und Saisonstart","bell.end":"Letzter Tag eines Abenteuers","bell.pause":"Nach sieben Tagen Trainingspause","bell.goal":"Taktik-Meilensteine","bell.quiet":"Ruhezeit ab","bell.until":"bis","bell.saved":"Einstellungen gespeichert","bell.msg.rival":"{n} ist zurück. „Ich habe geübt! Bereit für eine Revanche?“","bell.msg.event":"Gustav hat ein neues Kalenderabenteuer für dich.","bell.msg.winter":"Der See ist zugefroren. Frostine erwartet dich!","bell.msg.end":"Heute ist der letzte Tag für dein Abenteuer!","bell.msg.coach":"{n} wartet auf dich. Das Training kann beginnen!","bell.msg.review":"Jemand möchte eine Stellung mit dir besprechen.","bell.msg.pause":"Oma Erna fragt „Hast du Zeit für eine kleine Übung?“","bell.msg.goal":"Du hast {n} Taktikaufgaben gelöst!","mentor.preview":"Beispielmeldung","mentor.coach":"Neuer Trainer freigeschaltet","mentor.progress":"Lernfortschritte und Taktikziele","mentor.event":"Gustav schlägt ein neues Kalenderblatt auf. Welches Abenteuer steckt dahinter?","mentor.rival":"{n} möchte eine Revanche. „Seit deiner letzten Partie gegen mich habe ich geübt!“","mentor.pause":"Hast du Zeit für eine einzige Stellung?","mentor.formal":"Haben Sie Zeit für eine Stellung?","mentor.warm":"Eine Stellung zum Wiedereinstieg","mentor.transfer":"An einem anderen Tag in einer neuen Stellung ohne Hilfe gelöst.","mentor.rules":"Höchstens ein Lernimpuls pro Tag. Einladungen zur Nachbesprechung kommen zusätzlich.","mentor.hours":"Gleiche Uhrzeiten schalten die Ruhezeit aus.","path.count":"{n} von {m} geübt","path.split":"{n} selbstständig · {h} mit Hilfe","path.background":"Pläne für beide Seiten","path.routine":"Denkroutine ansehen","path.memory":"Dein Sieg gegen {n}","path.meet":"Letzte Begegnung mit {n} am {d}","path.next":"Das ist dein nächster Schritt","path.reason":"Warum diese Übung?","path.return":"Heute wieder geübt","profile.skillsNav":"Meine Stärken","profile.gains":"Fortschritte","profile.need":"Übungsbedarf","profile.next":"Nächster Schritt","profile.stats":"Statistik und Verlauf","profile.first":"Zum ersten Mal ohne Hilfe","profile.noGains":"Hier erscheint dein erster selbstständig gelöster Lernschritt.","profile.results":"Partien · {w} gewonnen · {d} remis · {l} verloren","mx.end":"Ende","mx.chat":"Chat","mx.notes":"Notizen","mx.offer":"Remis anbieten","mx.offered":"Remis angeboten","mx.accept":"Remis annehmen","mx.decline":"Remis ablehnen","mx.live":"Live zuschauen","mx.cloud":"Angemeldete Nextcloud-Nutzer","mx.public":"Alle mit Link","mx.user":"Eine Person","mx.group":"Gemeinsame Gruppe","mx.audience":"Wer darf zusehen?","mx.delay":"2 Halbzüge verzögert · Ende nach 60 s","mx.pending":"Zustimmung ausstehend","mx.approve":"Zuschauer zulassen","mx.ask":"Freigabe anfragen","mx.consent":"Namen und Züge für dieses Publikum freigeben? Beide Spieler müssen zustimmen.","mx.include":"Meine gespeicherten Notizen einschließen","mx.file":"In Dateien speichern · PGN","mx.fileConfirm":"PGN in Schachtrainer/Partien schreiben? Wer den Ordner sehen kann sieht auch enthaltene Kommentare.","mx.conflict":"Datei schon vorhanden oder extern geändert. Nichts überschrieben.","mx.download":"PGN herunterladen","mx.playerLink":"Partielink für Mitspieler kopieren","mx.copied":"Kopiert","mx.start":"Start","mx.prev":"Voriger Zug","mx.next":"Nächster Zug","archive.label":"PGN-Ablage in Dateien","archive.private":"Der Archivordner muss privat sein.","archive.write":"Schreibzugriff fehlt.","archive.space":"Nicht genug Speicherplatz.","archive.network":"Verbindung unterbrochen.","archive.pending":"Speicherung ausstehend.","audit.practice":"Üben","audit.overview.mate":"Im {n}. Zug hast du ein Matt verpasst.","audit.overview.book":"Zug {n} weicht von der Eröffnungslinie ab.","audit.overview.focus":"Bei Zug {n} gab es eine stärkere Fortsetzung.","audit.played":"Du hast {move} gespielt.","audit.missed":"Mit {move} hast du das Matt verpasst.","audit.compare":"Vergleiche, welche Felder beide Züge kontrollieren.","audit.checks":"Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.","audit.guard":"Prüfe vor dem Ziehen, was danach noch gedeckt ist.","audit.capture":"Mit {move} kann dein Gegner auf {sq} schlagen.","audit.check":"Jetzt droht Schach durch {move}.","audit.mate":"Jetzt droht Matt durch {move}.","audit.reply":"Eine starke Antwort ist {move}.","audit.end":"Runde beendet","audit.result.ok":"Auf Anhieb gelöst","audit.result.retry":"Nach Versuchen gelöst","audit.result.help":"Mit Hilfe gelöst","audit.result.seen":"Lösung angesehen","audit.result.skip":"Übersprungen","audit.incomplete":"Variante unvollständig. Ohne Wertung.","audit.lost":"Vor deinem Zug war {sq} durch die Figur auf {from} gedeckt. Jetzt fehlt diese Deckung.","audit.prevent":"Nach der Alternative ist diese Antwort nicht möglich.","path.role":"Kapitelmentor · {n}","meet.chapter":"Hier hast du {n} getroffen.","meet.quest":"{n} braucht dich.","meet.first":"Erster Sieg am {d}","meet.win":"Weißt du noch? Am {d} hast du mich zum ersten Mal besiegt.","meet.again":"Wir kennen uns schon. Was probierst du heute anders?","proof.original":"Deine eigene Stellung hast du selbst gelöst.","proof.assisted":"Du hast mit Hilfe oder in mehreren Versuchen geübt.","proof.compare":"Die Vergleichsstellung hast du ohne Hilfe gelöst.","proof.repeat":"Du hast die Lösung später selbst wiedergefunden.","proof.fresh":"Du hast das Motiv auch in einer neuen Stellung selbst erkannt.","proof.go":"An neuer Stellung prüfen","scan.erna":"Welche gegnerischen Figuren kannst du schlagen? Nenne ihre Felder.","scan.gustav":"Welche der vier Zentrumsfelder kannst du mit einem Zug erreichen?","scan.theo":"Auf welchen Zielfeldern gibt dein Zug Schach?","scan.fridolin":"Welche Ihrer Figuren können ziehen? Nennen Sie die Ausgangsfelder.","scan.irina":"Welche Nachbarfelder darf der König betreten?","scan.hint":"Felder zeigen (zählt als Tipp)","scan.check":"Felder vergleichen","scan.none":"Kein Feld erfüllt die Bedingung.","look.erna":"Kann dein Gegner nach {m} auf {t} schlagen?","look.gustav":"Nach {m} wird {f} frei. Welche gegnerischen Züge führen dorthin?","look.theo":"Prüfe nach {m} zuerst alle Schachgebote der Gegenseite.","look.fridolin":"Welche Alternativen zu {m} hatten Sie mit derselben Figur?","look.irina":"Berechne die Antworten auf {m}. Wie viele legale Züge bleiben?","look.none":"Kein solcher Zug ist möglich.","finish.erna":"Von wo wird der König nach {m} angegriffen?","finish.gustav":"Verfolge nach {m} den Angriff bis zum König. Welche Felder liegen auf dem Weg?","finish.theo":"Welche anderen Schachgebote gab es statt {m}?","finish.irina":"Gab es außer {m} noch einen Mattzug?","proof.corrected":"Selbst korrigiert","proof.earned":"In mehreren Partien bestätigt","proof.review":"Übe die Stellung noch einmal. Danach zählen neue Partien.","proof.due":"Wiederholung ab {d}","proof.total":"Genutzte Chancen {ok}/{n} · Partien {g}","proof.rule":"Für den Nachweis brauchst du mindestens drei Chancen. Nutze insgesamt mindestens zwei Drittel und sei in mindestens zwei Partien erfolgreich.","proof.hang":"Figuren schützen","proof.mated":"Matt verhindern","lp.report":"Erklärung prüfen lassen","lp.club":"Vom Verein ergänzt","lp.note":"Anmerkung","lp.send":"Meldung senden","lp.group":"Gruppe","lp.admin":"Instanzverwaltung","lp.publish":"Anmerkung freigeben","lp.revoke":"Zurückziehen","lp.github":"Anonymen Entwurf auf GitHub öffnen","lp.submit":"Gespeichert","skill.piece.rook":"Turm ziehen","skill.piece.bishop":"Läufer ziehen","skill.piece.knight.moves":"Springer ziehen","skill.piece.pawn":"Bauer ziehen","skill.piece.queen":"Dame ziehen","skill.king.safe":"König sicher ziehen","skill.king.check":"Schach abwehren","skill.safety.hanging":"Ungedeckte Figur erkennen","skill.mate.one":"Matt in einem Zug","skill.special.castle":"Rochieren","skill.special.enpassant":"En passant schlagen","skill.pawn.promote":"Umwandlungsfigur wählen","skill.safety.save":"Angegriffene Figur retten","skill.safety.trade":"Abtausch zählen","skill.opening.develop":"Zentrum und Entwicklung","skill.fork.knight":"Springergabel erkennen","skill.fork.other":"Doppelangriff anderer Figuren","skill.pin.absolute":"Absolute Fesselung nutzen","skill.mate.backrank":"Grundreihenmatt","skill.mate.two":"Matt in zwei Zügen","skill.mate.prevent":"Mattdrohung abwehren","skill.end.king":"König aktivieren","skill.end.square":"Quadratregel anwenden","skill.end.heavy":"Mit Turm oder Dame mattsetzen","skill.pin.relative":"Relative Fesselung","skill.skewer.line":"Spieß erkennen","skill.attack.discovered":"Abzugsangriff","skill.attack.doublecheck":"Doppelschach","skill.trap.piece":"Figur einsperren","skill.file.open":"Offene Linie besetzen","skill.end.opposition":"Opposition gewinnen","skill.end.passed":"Freibauern bilden und stoppen","skill.deflect.guard":"Verteidiger ablenken","skill.attract.target":"Figur hinlenken","skill.overload.guard":"Überlastung erkennen","skill.intermezzo":"Zwischenzug finden","skill.mate.three":"Matt in drei Zügen","skill.king.exposed":"Offenen König angreifen","skill.opening.plan":"Eröffnungsplan begründen","skill.end.rook":"Turm und Freibauer","skill.sacrifice.sound":"Opfer berechnen","skill.defense.resource":"Verteidigungsressource","skill.calc.candidates":"Kandidaten vergleichen","skill.calc.quiet":"Stillen Zug finden","skill.strategy.weakness":"Schwäche ausnutzen","skill.end.convert":"Vorteil verwerten","skill.end.hold":"Remis retten","skill.strategy.transition":"Übergang ins Endspiel","lp.cases":"{n}× in {g} Partien","lp.why":"Was war schwierig?","lp.miss":"Übersehen","lp.calc":"Verrechnet","lp.rush":"Zeitdruck","lp.rule":"Regel unbekannt","lp.other":"Etwas anderes","lp.sample":"{g} analysierte Partien mit {n} Zügen","lp.noNorm":"Kein gesicherter Stilunterschied","lp.metrics":"Schlagzüge · Schachs · Frühe Dame · Lange Rochade · Rochade (Halbzug) · Patzer Eröffnung · Patzer Mittelspiel · Patzer Endspiel","lp.deck":"Persönliche Lernkarten","lp.destination":"{p} · Zielfeld {t}","lp.few":"Noch zu wenig Daten. Vorher und nachher {g} / {h} Partien und {a} / {b} Züge. Nötig sind jeweils 10 Partien und 600 Züge.","lp.rate":"Fehler je 100 eigene Züge vorher {a}, danach {b}. Differenz (95 %) [{l}, {h}]. Chancen genutzt {n}/{m}.","lp.due":"Lernkarten zur Wiederholung bereit","lp.rule0":"Erst denken, dann berühren","lp.limit0":"Zurechtrücken vorher ansagen. Die simulierte Bot-Geste ist keine Turnierberührung.","lp.rule1":"Prüfe die letzte gegnerische Absicht","lp.limit1":"Ein scheinbarer Angriff kann wegen einer Fesselung unmöglich sein.","lp.rule2":"Prüfe ungedeckte Figuren","lp.limit2":"Ungedeckt bedeutet nicht automatisch verloren.","lp.rule3":"Kontrolliere das Zentrum","lp.limit3":"Druck aus der Ferne kann genügen.","lp.rule4":"Entwickle vor dem Angriff","lp.limit4":"Ein sofortiger Gewinn hat Vorrang.","lp.rule5":"Vermeide unnötige zweite Figurenzüge","lp.limit5":"Rettung oder konkreter Gewinn rechtfertigt den zweiten Zug.","lp.rule6":"Schütze die Dame vor Tempoverlust","lp.limit6":"In der Skandinavischen Verteidigung ist frühes Zurückschlagen möglich.","lp.rule7":"Bringe den König früh in Sicherheit","lp.limit7":"Die geplante Rochadeseite kann bereits angegriffen sein.","lp.rule8":"Springer brauchen aktive Felder","lp.limit8":"Ein Randfeld kann eine Gabel oder Route eröffnen.","lp.rule9":"Aktiviere den König im Endspiel","lp.limit9":"Bei Schwerfiguren auf Mattgefahr achten.","lp.rule10":"Dränge beim Mattsetzen den König an den Rand","lp.limit10":"Vor dem letzten Zug auf Patt prüfen. Matt braucht Schach.","lp.rule11":"Prüfe Schachs, Schläge und Drohungen","lp.limit11":"Ein ruhiger Zug kann alle Varianten gewinnen.","lp.rule12":"Rechne den Schlagabtausch zu Ende","lp.limit12":"Zwischenzug oder Umwandlung ändert die Rechnung.","lp.rule13":"Entwickle Springer früh","lp.limit13":"Ein Läuferzug mit konkreter Drohung kann dringender sein.","lp.rule14":"Beschränke frühe Bauernzüge","lp.limit14":"Bewusste Gambits und die Holländische Verteidigung prüfen.","lp.rule15":"Bewahre den Bauernschutz des Königs","lp.limit15":"Luftloch oder Vertreibung eines Angreifers kann nötig sein.","lp.rule16":"Verbinde die Türme","lp.limit16":"Eine konkrete Drohung hat Vorrang.","lp.rule17":"Besetze offene Linien mit Türmen","lp.limit17":"Eine halboffene Linie kann das bessere Ziel bieten.","lp.rule18":"Vereinfache mit Materialvorteil","lp.limit18":"Ein Tausch kann in ein Remisendspiel führen.","lp.rule19":"Prüfe die Deckung von h2 oder h7 durch den Springer","lp.limit19":"Ein gefesselter oder abgelenkter Springer kann ausfallen.","lp.rule20":"Nutze den Freibauern","lp.limit20":"Vor dem Vormarsch Blockade und Gegenrennen berechnen.","lp.rule21":"Prüfe das Quadrat des Freibauern","lp.limit21":"Zugrecht, Doppelschritt und Hindernisse ändern das Ergebnis.","lp.rules":"Faustregeln","lp.exception":"Was ist dabei zu beachten?","audit.back":"Du kannst mit {m} zurückschlagen.","journey.fromGame":"{topic} – Am {d} ging es noch schief. Am {end} hast du es schon in mehreren Partien geschafft.","prep.errors":"Fehler von {n}","why.matePath":"Schach entlang {path}.","why.mateGuard":"Der König kann auf {a} nicht schlagen. Die Figur auf {b} deckt das Feld.","why.mateBlock":"Die eigene Seite besetzt {s}.","why.mateCover":"Auf {s} stünde der König im Schach.","why.forkFrom":"Von {a} aus greifst du gleichzeitig diese Felder an – {b}.","review.explain":"Erklären","grade.clue":"Mit Denkhinweis gelöst","grade.piece":"Mit Figurenhinweis gelöst","grade.options":"Thema und Schwierigkeit","proof.recent":"Zuletzt nach dem Meilenstein · {ok}/{n} Chancen genutzt · Partien mit Chancen {g}","meet.stand":"Am {d} hast du mir zum ersten Mal ein Remis abgerungen. Was probierst du heute?","look.finish":"Warum ist {m} matt?","look.miss":"Mit {m} haben Sie ein Matt verpasst.","look.mated":"Nach Ihrer Wahl folgt Matt durch {m}.","look.take":"Von {a} aus kann Ihr Gegner auf {b} schlagen. Was folgt dann?","proof.retained":"Nach mindestens 30 Tagen erneut angewendet · {d}","lp.time":"Zeit für den Tagesplan","lp.resume":"Lernprobe fortsetzen","lp.probe":"Lernprobe","lp.info":"Die Dauer gilt für den ganzen Plan. Die Lernprobe läuft separat und lässt sich unterbrechen.","lp.practice":"In Übung","lp.solid":"An mehreren Tagen sicher gelöst","lp.pace":"Zeitnot üben · 30 Sekunden als Ziel, danach in Ruhe weiterspielen","lp.start":"Lernkarten starten","lp.pick":"Thema auswählen","lp.take":"Schlage den ungeschützten Bauern.","lp.develop":"Entwickle einen Springer nach c3 oder f3 (Schwarz c6 oder f6).","lp.central":"Entwickle einen Springer von der Grundreihe. Er soll danach zwei der vier Zentrumsfelder angreifen.","lp.isolated":"Schlage mit dem Turm den isolierten Bauern. Auf beiden Nachbarlinien fehlen seine Mitbauern.","lp.refresh":"Auffrischen","lp.provisional":"Lernprobe bestanden · Bestätigung steht aus","lp.measured":"In eigenen Partien noch nicht automatisch messbar","lp.better":"Häufiger genutzt als vor dem Training","lp.chances":"Erkannte Chancen vor dem Training {a}, danach {b} · erfolgreich {n} von {b}","lp.return":"Willkommen zurück! Beginne mit einer vertrauten Stellung.","lp.round":"Heute auf Anhieb {a} von {b} · mit Hilfe oder Korrektur {c}","lp.timegame":"Fehler bei weniger als 10 % Restzeit · {a} von {b} erkannten Fehlern mit Uhrdaten","lp.hold":"Halte remis. Erreiche das Eckfeld vor dem Randbauern.","class.practice":"Mit deinem Trainer üben","class.cards":"Lernkarten","class.rule":"Faustregeln","class.calendar":"Kalender öffnen","class.play":"Ziehe auf dem Brett.","class.rook":"Gewinne Material oder rette den Turm.","class.loss":"Der Rückschlag kostet den Turm.","class.safe":"Hier kann niemand sofort zurückschlagen.","class.again":"Ähnliche Stellung","class.off":"Aus","class.example":"Beispiel","class.end":"Übe grundlegende Endspiele","class.errors":"Eigene Fehler","class.retry":"Löse kritische Stellungen erneut","class.game":"Untersuche eine Partie Zug für Zug","class.opponent":"Gegneranalyse","class.style":"Erkenne den Spielstil deines Gegners","class.capture":"Was passiert nach meinem Schlagzug?","class.ask":"Der Bauer auf b5 greift deinen Turm auf a4 an. Wohin ziehst du ihn? Prüfe, wie Schwarz antworten kann.","class.look":"Welche schwarzen Bauern stehen neben der a-Linie?","class.count":"Wer könnte nach Txa6 auf a6 zurückschlagen?","class.b5":"Du gewinnst den Springer. Der Bauer b5 schlägt nach a4 oder c4 und erreicht a6 nicht.","class.b7":"Der Turm ist jetzt sicher. Auf Txa6 folgt bxa6. Der Bauer b7 deckt den Springer.","class.check":"Prüfe vor jedem Schlagzug, wer das Zielfeld verteidigt."}};
 /* iPhone-Safari: die Adressleiste schwebt unten über der Seite – dort Platz lassen (nicht als Web-App vom Home-Bildschirm) */
 try{if(/iPhone|iPod/.test(navigator.userAgent)&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches)document.documentElement.classList.add('iosbar')}catch(e){stErr(e)}
 const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))return u;const n=String((window.__NC&&window.__NC.lang)||navigator.language||'de').slice(0,2).toLowerCase();return L10N.langs.includes(n)?n:'en'})();
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=7271418b0d',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=89015588c6',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -560,7 +560,7 @@ function navUi(){const nv=$('nav');if(!nv)return;const show=!['idle'].includes(m
  const ok=vwOk(),gg=vwG(),st=mode=='game'||mode=='learn'?null:mode=='tactic'&&vwOwn()?TC.p&&TC.p.fen:gg&&gg!='line'&&gg.header?(gg.header().FEN||null):null;
  let lbl='Start';if(k>0){const f=(st||'').split(' '),bl=f[1]=='b',n0=+f[5]||1,mi=k-1,num=n0+Math.floor((mi+(bl?1:0))/2),w=bl?mi%2==1:mi%2==0;lbl=`${num}${w?'.':'…'} ${de(san[mi]||'')}`}
  $('vlbl').innerHTML=esc(lbl)+(ok?' <small>· ansehen</small>':'');$('vlbl').classList.toggle('view',ok);
- {const nx=mode=='tactic'&&!!TC.done&&!!window.__SERVER&&!(TC.own&&TC.own.list&&TC.own.i>=TC.own.list.length),b=$('navnext');b.classList.toggle('hide',!nx);$('otrack').classList.toggle('hide',nx);$('vlbl').classList.toggle('hide',nx);if(nx){const d=TC.delta;b.textContent=(TC.p?.lp&&TC.state==='show'?T('skill.retry'):epRun?.done?T('journey.special'):TC.own?'Nächster Fehler':'Nächste Aufgabe')+' ›';b.onclick=()=>tacB()}}
+ {const nx=mode=='tactic'&&!!TC.done&&!!window.__SERVER&&!(TC.own&&TC.own.list&&TC.own.i>=TC.own.list.length),b=$('navnext');b.classList.toggle('hide',!nx);$('otrack').classList.toggle('hide',nx);$('vlbl').classList.toggle('hide',nx);if(nx){const d=TC.delta;b.textContent=(TC.p?.lp&&TC.state==='show'?T('skill.retry'):TC.p?.lp?.travel||TC.p?.lp?.capture?lessonNextLabel(TC.p.lp):epRun?.done?T('journey.special'):TC.own?'Nächster Fehler':'Nächste Aufgabe')+' ›';b.onclick=()=>tacB()}}
  $('bf').disabled=$('bp').disabled=!k;$('bn').disabled=$('bl').disabled=k>=n;
  if(show)nv.classList.remove('hide')}
 function curFen(){if(vwOk())return VW.fens[VW.k];if(EXTM.includes(mode))return extG().fen().split(' ')[0];if(mode=='game')return gCur().split(' ')[0];return mode=='play'&&game?game.fen().split(' ')[0]:line.fen[ply]}
@@ -1488,7 +1488,7 @@ $('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$
 
 
 /* ================= Lernen → Taktik ================= */
-const TC={p:null,g:new Chess(),sol:[],step:0,state:'idle',hinted:false,help:false,msg:'',theme:ls.get('ot-tth',''),level:ls.get('ot-tlv','auto'),info:null,arrow:null};
+const TC={p:null,g:new Chess(),sol:[],step:0,state:'idle',hinted:false,help:false,msg:'',theme:ls.get('ot-tth',''),level:'auto',info:null,arrow:null};
 async function tacOpen(){
  extEnter('tactic');extRow('Tipp','Nächste Aufgabe');flip=TC.me=='b';draw();
  if(TC.inject?.lp){clearTimeout(TC.poll);$('tacbody').replaceChildren();tacNext();return}
@@ -1513,15 +1513,9 @@ function renderTac(){
   if(!I.count){h+=`<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>`+
    (I.job.running?`<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`:`<button class="btn pri" id="tload">Aufgaben laden</button>`+(I.job.error?`<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`:''))}
   else{
-   h+=`<div class="seg" id="tlv">${['auto',...I.levels].map(l=>`<button data-l="${l}" class="${l==TC.level?'on':''}">${l=='auto'?'Passend':l[0].toUpperCase()+l.slice(1)}</button>`).join('')}</div>`;
-   {const tl=[['','Alle Themen'],...Object.entries(I.themes)],cur=(tl.find(x=>x[0]==TC.theme)||tl[0])[1];
-   h+=`<details class="tthd"><summary>Thema <b id="tthcur">${esc(cur)}</b><span>ändern</span></summary><div class="chips pchips" id="tth">${tl.map(([k,v])=>`<button type="button" class="chip pch${k==TC.theme?' on':''}" data-t="${k}">${esc(v)}</button>`).join('')}</div></details>`}
    h+=`<p class="hint">„Passend“ wählt Aufgaben nahe deiner Taktik-Wertung. Gelöst ohne Tipp hebt die Wertung. Mit Tipp, Fehlversuch oder angesehener Lösung sinkt sie etwas. Überspringen wird nicht gewertet.</p>`}}
- if(I?.count&&window.__SERVER)h='<details class="openingMore" id="tacOptions"><summary>'+esc(T('grade.options'))+'</summary>'+h+'</details>'
  $('tacbody').innerHTML=h;
  if($('tload'))$('tload').onclick=async()=>{try{await api('/api/tactics/load',{method:'POST'})}catch(e){stErr(e)}tacStatus()};
- if($('tth'))$('tth').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{TC.theme=b.dataset.t;ls.set('ot-tth',TC.theme);$('tth').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x==b));$('tthcur').textContent=b.textContent;b.closest('details').open=false;tacNext()});
- if($('tlv'))$('tlv').querySelectorAll('button').forEach(b=>b.onclick=()=>{TC.level=b.dataset.l;ls.set('ot-tlv',TC.level);renderTac();tacNext()});
 }
 async function tacNext(){
  try{cofCancel()}catch(e){stErr(e)}
@@ -1551,7 +1545,12 @@ async function tacNext(){
  }
  TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.pieceShown=false;TC.hintStage=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
- setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();draw()},700);
+ setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;
+ if(TC.p.lp?.travel){
+  const state=lpLoad()
+  state.familiar||={};state.familiar[TC.p.id]=true;lpStore(state)
+ }
+ TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();draw()},700);
 }
 // Der Filter beschreibt die frühere Partie, nicht die Aufgabe. Nur legale
 // Schlagzüge ohne direkten Rückschlag auf eine Schwer- oder Leichtfigur zählen.
@@ -1603,7 +1602,12 @@ function ownCompare(x,u){
 function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
  const card=TC.p?.lp
- if(card?.pace)return T(LP_SKILLS[card.id-1].label)+' · '+(card.pace===30?T('lp.pace'):card.pace+' s')
+ if(card?.probe)return T('own.find',{c})
+ if(card?.pair<=1)return T('class.ask')+(tdMethod().id==='fridolin'?' '+T('think.fridolin'):'')
+ if(card?.capture)return T('class.rook')+' '+T('think.'+tdMethod().id)
+ if(card?.privateCard&&card.question)return esc(card.source+' · '+card.question)
+ if(card?.privateCard)return T('own.title')+' · '+esc(card.source)+' · '+T('own.find',{c})
+ if(card?.pace)return T('own.find',{c})+' · '+(card.pace===30?T('lp.pace'):card.pace+' s')
  if(card?.directed)return T('lp.destination',{p:T(card.rule!=null?'lp.rule'+card.rule:LP_SKILLS[card.id-1].label),t:TC.sol[TC.step].slice(2,4)})
  if(card?.rule!=null)return T('lp.rule'+card.rule)
  if(card){
@@ -1617,7 +1621,7 @@ function tacPrompt(){
   const method=coOnL()?coach().id:null
   const cue=({miss:'think.q3',calc:'think.q5',rule:'think.q1',rush:'think.q2'})[card.cause]
   const question=T(cue||(method?'think.'+method:'think.q4'))
-  return card.probe?T('own.find',{c}):goal+' · '+question
+  return goal+' · '+question
  }
  if(TC.p?.own){
   if(!coOnL())return T('own.find',{c})
@@ -1651,7 +1655,7 @@ function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}c
  return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
 function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
 function tacCard(){
- const p=TC.p;$('otitle').textContent=p?.lp?T(p.lp.probe?'lp.probe':'lp.deck'):TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=p?.lp?p.lp.number+'/'+p.lp.total:TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
+ const p=TC.p;$('otitle').textContent=p?.lp?lessonTitle(p):TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=p?.lp?p.lp.number+'/'+p.lp.total:TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
  let lb='Taktik',tx=TC.msg||'';
  if(TC.state=='off')tx='Taktik-Aufgaben gibt es auf deinem Server.';
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
@@ -1660,6 +1664,12 @@ function tacCard(){
  $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
   st.bind($('otext'))
   if(coOnL()&&TC.vi===TC.vh.length&&TC.vh[1]?.c===TC.me)mentorRecap($('otext'),TC.startFen,TC.vh[1].u)
+ }
+ if(p?.lp){
+  const c=p.lp
+  $('olabel').textContent=tdMethod().n+' · '+(c.travel?T('learn.unrated'):TC.done?T('audit.result.'+TC.lpOutcome):T('class.play'))
+  $('oside').textContent=T(TC.me==='w'?'own.white':'own.black')
+  if(c.pace&&TC.state==='try')lessonTimer(c)
  }
  tacRate();
  if(TC.state==='try')$('otext').querySelector('.clamp')?.classList.remove('clamp')
@@ -1676,7 +1686,7 @@ function tacCard(){
   return
  }
  const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
- const next=p?.lp&&TC.state==='show'?T('skill.retry'):epRun?.done?T('journey.special'):trRaw('Weiter')
+ const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture||p?.lp?.travel?lessonNextLabel(p.lp):epRun?.done?T('journey.special'):trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
  $('prepb').disabled=(!window.__SERVER&&!p?.lp)||TC.state==='load'||TC.busy
@@ -1688,11 +1698,14 @@ function tacCard(){
  }
  boardTools($('preprow'),'tactic')
  toolCaption('prepa','bulb',label)
- toolCaption('tacChat','message',T('mx.chat'),trRaw('Trainer fragen'))
+ $('tacChat').onclick=p?.lp?lessonNote:tacticDialog
+ if(p?.lp)toolCaption('tacChat','book',T('mx.notes'))
+ else toolCaption('tacChat','message',T('mx.chat'),trRaw('Trainer fragen'))
  toolCaption('prepshare','link',trRaw('Teilen'))
  toolCaption('prepb',active?'skip':'forward',next,active?next+' · '+trRaw('Überspringen'):next)
  $('tacChat').disabled=$('prepshare').disabled=!!TC.busy
- $('prepshare').onclick=()=>soShareTac()
+ if(p?.lp?.privateCard)$('prepshare').classList.add('hide')
+ $('prepshare').onclick=()=>{if(!TC.p?.lp?.privateCard)soShareTac()}
 }
 // Nur die sichtbare Stellung übermitteln. Keine Namen, privaten Kommentare oder Lösungszüge.
 function tacticDialog(){
@@ -1760,12 +1773,13 @@ function tacAttempt(r){
  const want=TC.sol[TC.step];
  const t=new Chess(TC.g.fen());const m=mvUci(t,r.u);const mate=m&&t.in_checkmate();
  const card=TC.p?.lp
+ if(card?.capture)return lessonTry(r.u,m,t,card)
  if(card?.answers&&TC.step===1&&card.answers.includes(r.u)){
   TC.sol[TC.step]=r.u;mvUci(TC.g,r.u);TC.step++
   if(card.kind==='plan'){draw();lpCentre(m.to);return}
   tacDone(true);return
  }
- if(card?.id<=6){
+ if(card?.id<=6&&!card.privateCard){
   const valid=m&&m.piece==='rbnpqk'[TC.p.lp.id-1]&&m.to===want.slice(2,4)
   if(!valid){TC.help=true;TC.msg=esc(T('skill.retry'))+' · '+tacPrompt();draw();return}
   TC.sol[TC.step]=r.u;mvUci(TC.g,r.u);TC.step++;tacDone(true);return
@@ -1773,6 +1787,9 @@ function tacAttempt(r){
  if(r.u===want||mate&&!card?.answers){mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
   if(TC.step>=TC.sol.length||mate){tacDone(true);return}
   TC.msg='Richtig! Weiter …';TC.busy=true;draw();const serial=TC.request;setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;TC.busy=false;mvUci(TC.g,TC.sol[TC.step]);TC.step++;TC.hintStage=0;TC.msg='Und jetzt?';draw()},500);return}
+ if(card?.privateCard){
+  TC.help=true;TC.msg=esc(T('open.unclear')+' · '+T('think.'+tdMethod().id));draw();return
+ }
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const serial=TC.request,fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
   Promise.all([evalPos(a.fen(),300),evalPos(b.fen(),300)]).then(([ea,eb])=>{if(TC.request!==serial)return;TC.busy=false;if(mode!='tactic'||!TC.p||!TC.p.own)return;
    if(ea&&eb&&ea.src!='keine'&&pov(eb,me)-pov(ea,me)<.08){mvUci(TC.g,r.u);TC.step=TC.sol.length;TC.alt=true;tacDone(true);return}
@@ -1800,7 +1817,34 @@ async function tacDone(ok,from){
   TC.lpOutcome=lpRecord(TC.p,!ok||TC.help?1:TC.hinted?2:3,!ok?'shown':TC.hinted?'help':TC.help?'retry':'ok')
   if(TC.lpOutcome==='shown')TC.lpOutcome='seen'
   TC.msg=esc(T(TC.p.lp.rule!=null?'lp.rule'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
-  if(TC.p.lp.pace)TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label))+' · '+Math.round((Date.now()-TC.t0)/1000)+' s / '+TC.p.lp.pace+' s'
+  if(TC.p.lp.pace){
+   const seconds=Math.round((Date.now()-TC.t0)/1000)
+   TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label))+' · '+seconds+' s / '+TC.p.lp.pace+' s'
+   if(seconds>TC.p.lp.pace)TC.msg+=' · '+esc(T('lp.rush'))
+   if(TC.help)TC.msg+='<br>'+esc(T('lp.why')+' '+T('think.'+tdMethod().id))
+  }
+  const c=TC.p.lp
+  if(c.capture){
+   const reason=c.capture==='pin'?T('skill.pin.absolute')+' · b1 → b7 → b8':c.capture==='hold'?c.reply.slice(0,2)+' → '+c.reply.slice(2)+' · '+T('learn.hold'):T(c.capture==='trade'?'learn.trade':'learn.take')
+   const why=c.pair===0?T('class.b5'):c.pair===1?T('class.b7'):reason
+   TC.msg=esc([c.tryLine,ok&&c.played,why,T('class.check')].filter(Boolean).join(' · '))
+  }
+  else if(c.privateCard&&c.chain){
+   if(ok&&HJ.s.chain?.cur===c.chain.sig&&chainNext(chainCur())===c.chain.step){
+    chainDone({chain:c.chain,help:TC.lpOutcome!=='ok',wrong:!!TC.help,chainFirst:TC.help?'bad':'good'})
+   }
+   TC.msg=esc(c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
+  }
+  else if(c.privateCard&&c.explanation)TC.msg=esc(c.explanation)
+  else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
+  else if(c.rule!=null&&!c.pace){
+   TC.msg+='<br>'+esc(T('lp.limit'+c.rule))
+   if(ok){
+    const s=lpLoad(),rules=s.rules||={}
+    rules[c.rule]=lpSchedule(rules[c.rule],TC.help||TC.hinted?1:3,hjToday())
+    s.ruleIndex=((s.ruleIndex||0)+1)%22;lpStore(s)
+   }
+  }else if(!c.pace)TC.msg+='<br>'+esc(lpIntroduction(c.id)||T('think.'+tdMethod().id))
   if(TC.p.lp.kind==='plan'||TC.p.lp.kind==='develop'){
    const t=TC.sol[1].slice(2,4)
    TC.msg+=' · '+esc(T('lp.rule3'))+' · '+t+' → '+(['c3','f6'].includes(t)?'e4, d5':'d4, e5')
@@ -1827,10 +1871,10 @@ function tacA(){
  if(TC.state!=='try'||TC.busy)return
  const want=TC.sol[TC.step]
  if(!want)return
- if(!TC.hinted)thinkOn()
+ if(!TC.hinted&&!TC.p?.lp?.travel)thinkOn()
  TC.hinted=true
  if(!TC.hintStage){
-  const clue=(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
+  const clue=TC.p?.lp?.pair<=1?T('class.look'):(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
   if(clue){
    TC.hintStage=1
    TC.msg=clue
@@ -1841,12 +1885,12 @@ function tacA(){
  if(TC.hintStage!==2){
   TC.pieceShown=true;TC.hintStage=2
   hintSq=want.slice(0,2)
-  TC.msg=coOnL()?T('lesson.square',{sq:hintSq}):'Tipp: Diese Figur zieht.'
+  TC.msg=TC.p?.lp?.pair<=1?T('class.count'):coOnL()?T('lesson.square',{sq:hintSq}):'Tipp: Diese Figur zieht.'
   draw()
   return
  }
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
- TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
+ TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));if(TC.p?.lp?.capture==='trade')mvUci(TC.g,TC.p.lp.reply);TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
 /* Lösung Schritt für Schritt nachspielen */
 function tacVClear(){clearTimeout(TC.pt);TC.playing=false;TC.vh=null;TC.vg=null;TC.vi=0;TC.v0=0}
 function tacVInit(from){TC.vh=TC.g.history({verbose:true}).map(m=>({u:m.from+m.to+(m.promotion||''),san:m.san,c:m.color}));TC.v0=from==null?0:from;TC.vi=TC.vh.length;TC.vg=null}
@@ -1892,6 +1936,16 @@ function tacB(){
  if(TC.busy)return
  if(TC.p?.lp){
   tacStop()
+  const c=TC.p.lp
+  if(TC.state==='show'&&(c.travel||c.capture||c.rule!=null||c.privateCard))return lessonStart(TC.p)
+  if(c.travel){goTab('held');$('nbHead')?.focus();return}
+  if(c.capture){
+   if(!TC.done)return goTab('train')
+   if(c.number<c.total)return lessonCapture(c.number)
+   if(c.mixed)return trainingLaunch({action:'study',go:()=>studyStart('open')})
+   return goTab('train')
+  }
+  if(c.privateCard)return goTab('train')
   if(TC.p.lp.free&&lpFreeRound&&TC.done){
    if(TC.state!=='show')lpFreeRound.solved++
    if(lpFreeRound.solved<lpFreeRound.target)return lpLaunch(lpFreeRound)
@@ -2602,13 +2656,13 @@ const ENDG=[
  {id:'philidor',t:'Philidor-Stellung',fen:'4k3/8/r7/4PK2/8/8/8/7R b - - 0 1',goal:'draw',lim:30,tx:'Die wichtigste Remis-Technik: Halte deinen Turm auf der 6. Reihe, bis der weiße Bauer vorrückt. Dann geh mit dem Turm nach hinten und gib Schach von hinten.'}];
 const EG={i:+ls.get('ot-egi','0')||0,g:new Chess(),state:'idle',hinted:false,msg:'',arrow:null,my:'w',plies:0};
 function egRes(){try{return JSON.parse(ls.get('ot-endg','{}'))||{}}catch(e){return{}}}
-function endOpen(){extEnter('endg');renderEnd();endStart()}
+function endOpen(){extEnter('endg');if(timedEnd)return timedOpen();renderEnd();endStart()}
 function renderEnd(){const R=egRes();
  $('endbody').innerHTML=`<div class="charlist">`+ENDG.map((e,i)=>{const r=R[e.id];return`<button class="chr eg${i==EG.i?' on':''}" data-i="${i}"><span class="ce">${r?`<span class="chkd" data-ui="background" style="--ui-background:${r.help?ART.gold:ART.success}">${icon('check')}</span>`:'♜'}</span><span><b>${esc(e.t)}</b><small>Ziel: ${e.goal=='mate'?`Matt in höchstens ${e.lim} Zügen`:e.goal=='promote'?'Bauer umwandeln':`Remis halten (${e.lim} Züge)`} · du spielst ${e.fen.split(' ')[1]=='w'?'Weiß':'Schwarz'}</small></span></button>`}).join('')+`</div>`;
  $('endbody').querySelectorAll('.eg').forEach(b=>b.onclick=()=>{EG.i=+b.dataset.i;ls.set('ot-egi',String(EG.i));renderEnd();endStart();window.scrollTo({top:0,behavior:'smooth'})})}
 function endStart(){const e=ENDG[EG.i];EG.g=new Chess(e.fen);EG.decision=null;EG.my=EG.g.turn();EG.state='try';EG.hinted=false;EG.msg='';EG.arrow=null;EG.plies=0;flip=EG.my=='b';hintSq=null;sel=null;draw()}
 function endArrows(){return EG.arrow?[['b',EG.arrow.slice(0,4)]]:[]}
-function endCard(){const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
+function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
  $('otitle').textContent='♜ '+e.t;$('oprogtx').textContent=EG.state=='try'||EG.state=='think'?`Zug ${n}/${e.lim}`:'';$('otrack').innerHTML='';
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{let q='';if(EG.state=='try'&&!EG.msg)try{q=thinkHTML(EG.g,coOnL()?coach().id:'')+'<br>'}catch(x){stErr(x)}const t=(EG.msg?EG.msg+'<br>':q)+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
@@ -2621,12 +2675,12 @@ function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine){endFinish(false,'Der Bauer ist durch.');return true}}
  if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?T('learn.held',{n:e.lim}):'Zu viele Züge gebraucht.');return true}
  return false}
-async function endTap(n){if(EG.state!='try')return;const r=extSel(n);if(!r)return;
+async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')return;const r=extSel(n);if(!r)return;
  EG.decision=EG.g.fen();mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.msg='';if(endCheck())return;
  EG.state='think';draw();const e0=EG.g;const a=await evalPos(EG.g.fen(),500);if(EG.g!==e0||mode!='endg')return;
  if(a&&a.best){mvUci(EG.g,a.best);EG.plies++}EG.state='try';if(!endCheck())draw()}
 async function endA(){if(EG.state!='try')return;EG.hinted=true;thinkOn();EG.msg='Stockfish schlägt vor …';draw();const a=await evalPos(EG.g.fen(),600);if(a&&a.best){EG.arrow=a.best;EG.msg=`Tipp: ${de(uciSan(EG.g,a.best))}`}else EG.msg='Kein Tipp verfügbar.';draw()}
-function endB(){endStart()}
+function endB(){if(timedEnd)return timedStop();endStart()}
 
 async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveacc').textContent='';return}
  try{const j=await api('/api/me');const a=[];if(j.user.lichess)a.push('Lichess: '+j.user.lichess);if(j.user.chesscom)a.push('Chess.com: '+j.user.chesscom);
@@ -5978,11 +6032,11 @@ function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id
 
 /* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
 const stPushT={};
-function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?'ot-lp':k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?lpStorageKey():k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
 async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
- if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set('ot-lp',JSON.stringify(j.lp))
+ if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set(lpStorageKey(),JSON.stringify(j.lp))
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
  for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');
@@ -6671,7 +6725,7 @@ function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min
 .hjsparkw{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;align-self:center}.hjsparkw small{font-size:var(--fs-xs);color:var(--mute)}`;document.head.appendChild(st)}
 
 /* Taktik-Aufgabe teilen: Ausgangsstellung + komplette Lösung aus der Aufgabe */
-function soShareTac(){const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
+function soShareTac(){if(TC.p?.lp?.privateCard)return;const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
  mv.forEach((u,i)=>{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(i>0&&m)sans.push(typeof de2s=='function'?de2s(m.san):m.san)});
  const w=hjModal('sow',icon('puzzle')+' '+(de?'Aufgabe als Rätsel schicken':'Send puzzle'),'');soShareDlg(w,TC.p.fen,mv,TC.state==='try'?null:sans)}
 function de2s(s){try{return de(s)}catch(x){return s}}
@@ -7137,7 +7191,7 @@ const STG=[null,
   f:[['🎯','Gegner-Vorbereitung und Spieler nachbauen','Opponent preparation and rebuilding players'],['✉️','Freunde und Rätsel verschicken','Friends and sending puzzles'],['🧩','Tagesrätsel','Daily puzzle']],
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
-const STG_EL={'#free-game':1,'#free-taktik':2,'#free-own':2,'#free-endspiel':4,'#free-gegner':6,'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
+const STG_EL={'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
  '#swtr':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
@@ -7189,7 +7243,7 @@ function stgResetAsk(){const de=HJ_DE();
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
   const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
-  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set('ot-lp','null');ls.set('ot-lp-cause','null');
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
@@ -7334,6 +7388,12 @@ function tdPlan(){
   P={v:2,d,coach:co,method,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
  }
  P.method=method
+ const minutes=globalThis.__NC?.ui?.planMinutes
+ if(['0','5','10','20'].includes(minutes)&&lpLoad().minutes!==Number(minutes)){
+  const state=lpLoad()
+  if(state.probe?.active){state.minutes=Number(minutes);lpStore(state)}
+  else lpSetBudget(Number(minutes),P)
+ }
  const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
  for(const t of P.tasks){if(t.done)continue;switch(t.action){
   case'lp':{
@@ -7663,7 +7723,9 @@ function details(s){
 }
 let observer,drag,suppressClick=false
 const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))
-function updateArrows(){
+function updateArrows(event){
+ // Scroll-Ereignisse können noch nach dem Wechsel von der Karte ans Brett eintreffen.
+ if(!root?.isConnected||event&&event.currentTarget!==$('.mapScroll'))return
  const area=$('.mapScroll')
  if(!area||!area.clientWidth)return
  const mx=area.scrollWidth-area.clientWidth,my=area.scrollHeight-area.clientHeight
@@ -7822,7 +7884,7 @@ document.addEventListener('keydown',e=>{
 },true)
 function unmount(){
  if(observer)observer.disconnect()
- if(root){root.onclick=null;root.remove()}
+ if(root){$('.mapScroll')?.removeEventListener('scroll',updateArrows);root.onclick=null;root.remove()}
  root=null
  drag=null
  suppressClick=false
@@ -8230,11 +8292,12 @@ function nbTile(e){
 }
 /* Liste unter Karte bzw. Kapitel. chId: nur die Abenteuer dieses Kapitels */
 function nbList(el,chId){
- const items=nbItems(chId).filter(e=>e.kind!=='season');if(!items.length)return
+ const items=nbItems(chId).filter(e=>e.kind!=='season')
  const box=document.createElement('section')
  box.className='nbList'
  box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
  mobileDetails(box.querySelector('.jrExtra'),'nbChoices',box.querySelector('h3'))
+ lessonSide(box)
  el.appendChild(box)
  hjImgs(box)
  box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
@@ -8499,7 +8562,7 @@ function exAnnounce(){const E=exState();EX_CHAIN.forEach(d=>{if(exReady(d.id)&&!
  try{hjToast(stT(['{a} wartet auf dich – erst nach der Prüfung bei {b}. Trainer → {a}.','{a} is waiting for you – after the exam with {b}. Trainer → {a}.']).replace(/\{a\}/g,nw.n).replace('{b}',old.n))}catch(e){stErr(e)}}})}
 {const t0=hjLockTx;hjLockTx=function(id){try{if(exReady(id))return stT(['Erst nach der Prüfung bei {n}','Only after the exam with {n}']).replace('{n}',exCo(exDef(id).by).n)}catch(e){stErr(e)}return t0.apply(this,arguments)}}
 /* ================= Vorgabe-Treppe und Lernpartie gegen starke Gegner =================
-   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Trainieren“ → „Anwendung“:
+   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Reise“ → „Nebenabenteuer“:
    er spielt ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll. Jede gewonnene Stufe wird gemerkt (HJ.s.odds).
    Vorgabe-Partien zählen nicht für die Elo. Lernpartie: Der Trainer bietet nach Fehlern das Zurücknehmen an;
    je öfter du sie gegen diesen Gegner spielst, desto seltener (nur noch größere Fehler). */
@@ -8518,12 +8581,12 @@ function vgTraining(el){
  if(!el||!oddsShow(c))return
  const done=oddsDone(c.id)
  const chip=(k,t,i)=>`<button type="button" class="chip${i<done?' done':''}" data-vg="${k}">${i<done?icon('check')+' ':''}${esc(t)}</button>`;
- const h=`<details class="vgbox openingMore"><summary>${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</summary>
+ const h=`<section class="vgbox"><h4>${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</h4>
   <p class="hint">${esc(stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n))}</p>
-  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></details>`;
+  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></section>`;
  el.insertAdjacentHTML('beforeend',h);
  el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{
-  const valid=()=>view==='training'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
+  const valid=()=>view==='held'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
   if(!valid())return
   const k=b.dataset.vg
   ngOpen({title:T('ng.vs',{n:c.n}),hint:b.textContent.trim(),go:(col,choice)=>{
@@ -8821,7 +8884,7 @@ function spPendRow(b){
  const err=b.status==='error',busy=!!SPV.retry[b.site+':'+String(b.name).toLowerCase()];(SPV.botState||={})[b.id]=b.status
  return`<div class="trow sprow sppend${err?' sperr':''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err?'warn':'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err&&b.msg?`<br><span class="spwhy">${esc(String(b.msg).slice(0,200))}</span>`:''}</small></span>${err&&spTemp(b)?`<button type="button" class="btn spretry" data-spretry="${esc(String(b.id))}"${busy?' disabled aria-busy="true"':''}>${esc(T('sp.retry'))}</button>`:''}</div>`
 }
-function spCanBuild(){return stgCur()>=STG_EL['#free-gegner']}
+function spCanBuild(){return stgCur()>=STG_EL['.tsub [data-u="gegner"]']}
 function spBuildRows(){
  const locked=!spCanBuild()
  return [['import','link'],['create','plus']].map(([key,symbol])=>
@@ -9139,16 +9202,12 @@ function trainingOptions(){
  const mot=TV.sk?.W?.mot||{}
  const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
  return [
-  // Gruppe: basics = Grundlagen, apply = Anwendung, prep = Vorbereitung. Lernprobe und eigene Fehler mit verschiedenen Icons.
-  // 1.76.0 (06): Untertitel nennen das Lernziel; Zusatzangaben (Wertung, Fortschritt, Fehlerart) als zweite Zeile.
-  ['study','swords',T('learn.title'),T('tile.goal.study'),()=>studyStart(studySet()),'basics',studySummary()],
-  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
-  ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
-  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?ownFilter(kind):''],
-  ['game','chart',stT(['Partieanalyse','Game analysis']),T('tile.goal.game'),()=>tvGo('games'),'apply'],
-  ['open','compass',T('open.tile'),T('tile.goal.open'),()=>studyStart('open'),'apply',T('open.sub')],
-  ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],
-  ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner'),'prep']
+  ['auto','book',T('theme.opening'),T('train.repertoire'),()=>tvGo('open'),'basics'],
+  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;if(TC.p?.lp||TC.p?.own){TC.p=null;TC.state='idle'}tvGo('tac')},'basics'],
+  ['endspiel','rook',T('sub.endgames'),T('class.end'),()=>tvGo('end'),'basics'],
+  ['own','target',T('class.errors'),T('class.retry'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+(chainCur()?.t||kind))},'apply'],
+  ['game','chart',stT(['Partieanalyse','Game analysis']),T('class.game'),()=>guard(()=>goPartien()),'apply'],
+  ['gegner','search',T('class.opponent'),T('class.style'),()=>setView('gegner'),'apply']
  ]
 }
 function trainingLaunch(item){
@@ -9180,7 +9239,10 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- if(v==='taktik'&&epRun){
+ if(v==='taktik'&&TC.inject?.lp?.travel){
+  $('trainingBack').textContent=T('journey.side')
+  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ }else if(v==='taktik'&&epRun){
   $('trainingBack').textContent=T('journey.special')
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
@@ -9231,60 +9293,47 @@ function bellPracticeItem(kind){
 function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
- const jump=`<p class="trJump">${first?`<button type="button" class="pvlink trMobile" id="trPlanToggle" aria-expanded="false" aria-controls="trPlanList trCue">${esc(T('train.plan'))} ${icon('chevron')}</button>`:''}<button type="button" class="pvlink" id="trJumpFree"><span class="tvDesktop">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</span><span class="trMobile">${esc(T('train.free'))} ${icon('chevron')}</span></button></p>`
- const reason=first&&(first.practice?first.f:tdReason(first))
- const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
+ const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(T('class.practice'))} ${icon('chevron')}</button></p>`
+ const state=lpLoad(),probe=state.probe
+ const placement=probe&&!probe.finished?!probe.active:lpPlacement(state)
+ const offer=placement?`<button type="button" class="pvlink" id="lpProbe">${esc(T(probe&&!probe.finished?'lp.resume':'prof.begin'))}</button>`:''
+ const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><p class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</p>${jump}${offer}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(co.n)} · ${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
  </div>
  <div class="trSteps">
  <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
  <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
  <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
- <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
- ${reason&&!say.includes(reason)?`<details class="openingMore"><summary>${esc(T('path.reason'))}</summary>${esc(reason)}</details>`:''}
- ${jump}<ol class="tdlist" id="trPlanList">${tdRows(tasks,0,first)}</ol>
+ <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved||first.probe?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
+ ${jump}${offer}
  </div></div></section>`:''
- const groups=['basics','apply','prep'].map(g=>`<div class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
- const ext=tasks.length?'':jump
+ const today=trainingDay(Date.now()),days=trainingHistory(today)
+ const links=options
+ const groups=['basics','apply'].map(g=>`<section class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${links.filter(o=>o[5]===g).map(([id,ic,title,sub])=>`<button type="button" class="trTile" id="free-${id}" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>`).join('')
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
- ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
+ ${plan||jump+offer}
+ <button type="button" class="trainingHero" id="classWeek"><span>${icon('flame')} ${trainingStreak(days,today)} · ${esc(T('class.calendar'))}</span><span class="trWeek">${trainingWeek(today,days)}</span></button>
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
- <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3><button type="button" class="trMobile pvlink" id="trExplain" aria-expanded="false">${esc(trRaw('Beschreibung'))} ${icon('chevron')}</button>${lpOptions()}${groups}</section>
- ${trainingHero(true)}`
- if(repeats.length)mobileDetails(el.querySelector('.trRepeat .tdlist'),'trRepeatChoices',el.querySelector('.trRepeat h3'))
+ <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('class.practice'))}</h3>${lpOptions()}
+ ${groups}</section>`
  lpOptionsBind(el)
- trainingCalendar(el)
+ $('classWeek').onclick=()=>trainingCalendar(hjModal('classYear',esc(T('class.calendar')),trainingHero()))
  stgApply()
- if($('bellPractice')){
-  const alternative=el.querySelector('.trAlternative')
-  const entry=$('bellPractice'),start=$('trainingStart')
-  const sync=()=>{
-   entry.classList.toggle('pri',!alternative?.open)
-   start?.classList.toggle('pri',!!alternative?.open)
-  }
-  if(alternative)alternative.ontoggle=sync
-  sync()
-  $('bellPractice').onclick=()=>{
-   const item=bellPractice
-   if(!item||view!=='training')return
-   bellPractice=null
-   trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
-  }
+ if($('bellPractice'))$('bellPractice').onclick=()=>{
+  const item=bellPractice
+  if(!item||view!=='training')return
+  bellPractice=null
+  trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
  }
- const explain=$('trExplain')
- explain.onclick=()=>explain.setAttribute('aria-expanded',String(explain.getAttribute('aria-expanded')!=='true'))
- const toggle=$('trPlanToggle')
- if(toggle)toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
+ if($('lpProbe'))$('lpProbe').onclick=()=>lpSetBudget(12)
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
- for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
+ for(const [id,,,,go] of links)$('free-'+id).onclick=()=>trainingLaunch({go})
  const entries=tasks.concat(repeats)
  el.querySelectorAll('button.tdrow[data-i]').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
- const free=el.querySelector('#trainingFree')
- vgTraining(free.querySelector('[data-group="apply"]'))
 }
 /* Kurze Entscheidungen am Hauptbrett. Keine Taktikwertung oder künstlichen Partiedaten. */
 const STUDY_BANK={
@@ -9422,7 +9471,8 @@ function studyFind(g,test){return STUDY_SQ.filter(sq=>{const p=g.get(sq);return 
 // Gestufte Hinweise. Jede Aussage wird aus der aktuellen Stellung abgeleitet.
 function studyPlan(){
  const s=STUDY,g=s.g,from=s.move.slice(0,2),to=s.move.slice(2,4),p=g.get(from)
- if(!p||['take','hold'].includes(s.goal))return{tips:[],sol:''}
+ if(!p)return{tips:[],sol:''}
+ if(['take','hold'].includes(s.goal))return{tips:[T('think.erna'),T('lesson.square',{sq:from})],sol:studySuccess(s)}
  const me=p.color,foe=me==='w'?'b':'w',m=studyMove(s.move)
  const tryTip=T({q:'learn.tip.try.q',r:'learn.tip.try.r',p:'learn.tip.try.p'}[p.type]||'learn.tip.try',{sq:from})
  if(s.entry||s.line&&s.step)return{tips:[tryTip],sol:T('learn.sol.next',{m})}
@@ -9539,8 +9589,7 @@ function studyCard(){
  if(offer){const q=document.createElement('p');q.className='studyOffer';q.textContent=T('learn.extra.'+offer);$('otext').append(q)}
  const last=s.i+1===s.ids.length
  if(!s.done){
-  if(choice){extRow(T('learn.pass'),T({n:'skill.knight',q:'skill.queen'}[s.g.get(s.move.slice(2,4))?.type]||'skill.bishop'),'none')}
-  else{extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
+  {extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
  }else if(offer){extRow(T('learn.extra.go'),T('train.back'),'a')}
  else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):T('train.back')):T('train.next'),'b');$('prepa').classList.add('hide')}
  $('prepa').disabled=$('prepb').disabled=false
@@ -9571,7 +9620,10 @@ function studyShow(){
  const s=STUDY
  if(s.done)return
  s.help=s.shown=true;s.actual=s.move;hintSq=null;sel=null
- for(const u of s.line?s.line.slice(s.step):[s.move])mvUci(s.g,u)
+ if(s.goal==='hold'){
+  const m=s.g.moves({verbose:true}).find(x=>studyOk(x.from+x.to))
+  if(m){s.actual=m.from+m.to;mvUci(s.g,s.actual)}
+ }else for(const u of s.line?s.line.slice(s.step):[s.move])mvUci(s.g,u)
  studyFinish()
 }
 function studyAnswer(u){
@@ -9580,8 +9632,7 @@ function studyAnswer(u){
  if(s.done)return
  sel=null
  const choice=['take','hold'].includes(s.goal)
- // Bei der Ja-Nein-Frage zählen nur der angebotene Schlag und „Nicht schlagen“.
- if(choice&&u!=='pass'&&u!==s.move){
+ if(s.goal==='take'&&u!=='pass'&&u!==s.move){
   const t=s.g.get(s.move.slice(2,4))?.type
   s.err=null;s.note=T(t==='b'?'learn.decide.b':t==='q'?'learn.decide.q':'learn.decide.n');draw();return
  }
@@ -9604,7 +9655,12 @@ function studyAnswer(u){
 // Zielprüfung der letzten Entscheidung. Alle erlaubten Antworten zählen, nicht nur der Musterzug.
 function studyOk(u){
  const s=STUDY
- if(s.goal==='hold')return u==='pass'
+ if(s.goal==='hold'){
+  if(u==='pass')return true // gespeicherte Altversuche
+  if(u===s.move)return false
+  const g=new Chess(s.g.fen()),m=mvUci(g,u)
+  return !!m&&m.from===s.move.slice(0,2)&&!g.moves({verbose:true}).some(x=>x.to===m.to||x.san.endsWith('#'))
+ }
  if(u==='pass')return false
  const a=new Chess(s.g.fen()),m=mvUci(a,u)
  if(!m)return false
@@ -9706,13 +9762,13 @@ function studyRound(log,today){
 function studyA(){
  const s=STUDY
  if(s.follow)return
- if(!s.done)return s.goal==='open'?openHelp():['take','hold'].includes(s.goal)?studyAnswer('pass'):studyTip()
+ if(!s.done)return s.goal==='open'?openHelp():studyTip()
  if(studyOffer()){s.phase='extra';s.ids=s.extra;s.i=0;return studyLoad()}
 }
 function studyNext(){
  const s=STUDY
  if(s.follow){s.g=s.g0;s.g0=null;s.follow=false;draw();return}
- if(!s.done)return s.goal==='open'?undefined:['take','hold'].includes(s.goal)?studyAnswer(s.move):studyShow()
+ if(!s.done)return s.goal==='open'?undefined:studyShow()
  if(s.shown&&!s.entry){
   studyLoad();s.help=true;draw();return
  }
@@ -10928,7 +10984,7 @@ async function lpInbox(fen,move,text,ply){
   const group=field('select',T('lp.group'))
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
-  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.85.0',text:text+'\n'+note.value}))
+  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.86.0',text:text+'\n'+note.value}))
   if(ply!==null)action('PGN · '+T('lp.note'),()=>{
    const value=note.value.trim().replace(/[{}\r\n]/g,' ')
    if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
@@ -10936,7 +10992,7 @@ async function lpInbox(fen,move,text,ply){
    ;(notes[ply]||=[]).push('[%trainer PGN, '+hjToday()+'] '+value)
    w.__close();renderZen()
   })
-  const draft=fen+'\n'+move+'\n1.85.0'
+  const draft=fen+'\n'+move+'\n1.86.0'
   action(T('lp.github'),()=>window.open('https://github.com/mahatmaglueck/Schachtrainer/issues/new?body='+encodeURIComponent(draft),'_blank','noopener,noreferrer'))
   const render=items=>{
    for(const row of items){
@@ -11002,6 +11058,8 @@ function lpMotif(fen,a){
  const squares=g.SQUARES,king=squares.find(t=>g.get(t)?.type==='k'&&g.get(t).color===g.turn())
  if(!king)return 0
  if(g.in_checkmate())return 'rq'.includes(m.piece)&&king[1]===m.to[1]&&king[1]===(g.turn()==='w'?'1':'8')?19:9
+ if(m.flags.includes('k')||m.flags.includes('q'))return 10
+ if(m.flags.includes('e'))return 11
  if(m.promotion)return 12
  if(Math.abs(a.mate)===2&&a.pv.length>=3){
   const copy=new Chess(g.fen())
@@ -11116,13 +11174,26 @@ function lpRating({r=1200,rd=350,sigma=.06}={},rating,result){
  const p=1/Math.sqrt(1/(phi*phi+sigma*sigma)+1/v)
  return {r:r+scale*p*p*g*(result-E),rd:scale*p,sigma}
 }
+function lpStorageKey(){
+ return typeof window!=='undefined'&&window.__NC?.uid?'ot-lp:'+window.__NC.uid:'ot-lp'
+}
 function lpLoad(){
- try{const x=JSON.parse(ls.get('ot-lp','null'));if(x?.v===1&&x.cards&&x.skills)return x}catch(e){stErr(e)}
+ try{
+  const raw=ls.get(lpStorageKey(),null)
+  const x=JSON.parse(raw??ls.get('ot-lp','null'))
+  if(x?.v===1&&x.cards&&x.skills){
+   // Stand vor 1.86 ohne private Inhalte übernehmen.
+   if(raw===null&&lpStorageKey()!=='ot-lp'){
+    delete x.notes;delete x.personal;delete x.cursor
+   }
+   return x
+  }
+ }catch(e){stErr(e)}
  return {v:1,minutes:0,cards:{},skills:{}}
 }
 function lpStore(s){
  s.at=Date.now()
- ls.set('ot-lp',JSON.stringify(s));stPush('lp')
+ ls.set(lpStorageKey(),JSON.stringify(s));stPush('lp')
 }
 function lpReady(rec){
  if(rec?.qualified)return true
@@ -11237,18 +11308,35 @@ function lpLaunch(t){
  const scaffold=!c.probe&&lpRefresh(rec)&&!rec.scaffold&&(!state.cards[id]||state.cards[id].day!==hjToday())
  const directed=scaffold||c.id<=6&&!kind
  const cause=lpCause()
+ const pace=!c.probe&&!c.free&&cause==='rush'&&t.cards.slice(0,t.solved).some(x=>x.id===c.id)?30:0
  TC.state='idle';TC.mt=null;TC.p=null
- soPlay({id,fen,moves,rating,lp:{...c,directed,kind,answers,scaffold,cause,number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
+ soPlay({id,fen,moves,rating,lp:{...c,directed,kind,answers,scaffold,cause,pace,number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
 }
 function lpRecord(p,grade,outcome){
- if(p.lp.rule!=null)return outcome
+ if(p.lp.travel||p.lp.rule!=null)return outcome
+ if(p.lp.capture||p.lp.privateCard){
+  const s=lpLoad(),day=hjToday(),history=s.lessons||={},old=history[p.id]
+  if(old?.day===day&&old.assisted&&outcome==='ok')outcome='help'
+  const assisted=outcome!=='ok'
+  if(outcome!=='shown'){
+   if(s.summary?.day!==day)s.summary={day,n:0,ok:0}
+   s.summary.n++
+   if(!assisted)s.summary.ok++
+  }
+  history[p.id]={...lpSchedule(old,assisted?1:3,day),assisted,outcome,
+   seen:(old?.seen||0)+Number(outcome==='shown'),help:(old?.help||0)+Number(assisted&&outcome!=='shown'),
+   clean:(old?.clean||0)+Number(!assisted)}
+  lpStore(s)
+  return outcome
+ }
  // Eine Vorführung beendet keinen Planpunkt. Eine spätere eigene Lösung bleibt unterstützt.
  const s=lpLoad(),id=p.lp.id,day=hjToday(),time=Date.now(),old=s.cards[p.id]
  if(p.lp.free&&old&&old.id!==id)return outcome
  const elapsed=(time-TC.t0)/1000
  if(!p.lp.free&&!p.lp.probe&&elapsed>=3&&elapsed<=300)s.seconds=.8*(s.seconds||60)+.2*Math.min(180,Math.max(20,elapsed))
  const rec=s.skills[id]||={attempts:[]}
- const shown=outcome==='shown',replay=old?.shown===day
+ const shown=outcome==='shown',replay=old?.shown===day||!!s.familiar?.[p.id]
+ if(s.familiar?.[p.id])delete s.familiar[p.id]
  if(p.lp.directed||replay){grade=1;if(!shown)outcome='help'}
  if(!p.lp.probe&&old?.day!==day){
   rec.recent=[...(rec.recent||[]),grade===3].slice(-5)
@@ -11323,9 +11411,9 @@ function lpFree(id){
  const rows=pool.filter(r=>!s.cards[r[0]]||s.cards[r[0]].id===id)
  // Ein bereits in einem anderen Thema belegtes Motiv nur frei wiederholen.
  if(!rows.length)rows.push(...pool)
- const priority=r=>s.cards[r[0]]?.day===day?3:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
+ const priority=r=>s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
  rows.sort((a,b)=>priority(a)-priority(b)||a[3]-b[3])
- const cards=rows.slice(0,3).map(r=>({id,key:r[0],free:true}))
+ const cards=rows.slice(0,tdMethod().id==='erna'?1:3).map(r=>({id,key:r[0],free:true}))
  if(!cards.length){
   const task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
   return task?trainingLaunch(task):goTab('train')
@@ -11338,39 +11426,26 @@ function lpIntroduction(id){
  const rule=({7:1,8:2,9:11,10:7,13:1,14:12,15:8,19:15,21:15,22:9,23:21,24:10,30:17,32:20,38:15,39:3,40:20,43:11,45:2,46:18,48:18})[id]
  return rule==null?'':T('lp.rule'+rule)+' · '+T('lp.limit'+rule)
 }
+let lastLesson='lpStart'
 function lpOptions(){
- const s=lpLoad(),probe=s.probe
- const active=probe?.active
- const status=probe&&!probe.finished?' · '+probe.solved+'/'+probe.cards.length:''
- const title=probe&&!probe.finished?T('lp.resume'):T('prof.begin')
- const label=active?T('lp.probe')+status:s.minutes?s.minutes+' min':trRaw('Aus')
- const pick=Object.keys(s.skills).find(k=>lpRefresh(s.skills[k]))||Object.keys(LP_DECK).find(k=>lpAvailable(s,+k)&&!lpReady(s.skills[k])&&!s.skills[k]?.placed)||1
- const choices=LP_SKILLS.map((x,i)=>'<option value="'+(i+1)+'"'+(+pick===i+1?' selected':'')+'>'+esc(T(x.label))+'</option>').join('')
- const recap=s.summary?.day===hjToday()?T('lp.round',{a:s.summary.ok,b:s.summary.n,c:s.summary.n-s.summary.ok}):''
- return '<section class="lpHome" aria-labelledby="lpTitle"><h4 id="lpTitle">'+esc(T('lp.deck'))+'</h4>'+
- (lpPause(s)>=14?'<p>'+esc(T('lp.return'))+'</p>':'')+
- (recap?'<p role="status">'+esc(recap)+'</p>':'')+
- '<div class="lpChoice"><select id="lpTopic" aria-label="'+esc(T('lp.pick'))+'">'+choices+'</select><button class="btn" type="button" id="lpStart">'+esc(T('lp.start'))+'</button></div>'+
- '<p class="hint" id="lpIntro" aria-live="polite">'+esc(lpIntroduction(+pick))+'</p>'+
- (probe&&!probe.finished||lpPlacement(s)?'<button type="button" class="btn" id="lpProbe" data-lpmin="12">'+esc(title+status+(status?'':' · 12'))+'</button>':'')+
- '<details class="openingMore lpBudget"><summary>'+esc(T('lp.time')+' · '+label)+'</summary><div class="lpTimes">'+[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')+'</div>'+
-
-  '<p class="hint">'+esc(T('lp.info'))+'</p></details>'+
-  '<details data-lprules><summary>'+esc(T('lp.rules'))+'</summary><div aria-live="polite"></div></details>'+
-  '<details data-lppace><summary>'+esc(T('lp.rush'))+'</summary><div class="lpTimes">'+[9,21,13,20].map(id=>'<button type="button" class="btn" data-speed="'+id+'">'+esc(T(LP_SKILLS[id-1].label))+' · '+(id===9?10:30)+' s</button>').join('')+'</div></details></section>'
+ return `<div class="classBox">
+ <div class="classForms">${[['lpStart','class.cards'],['classRule','class.rule'],['free-study','learn.title']].map(([key,k])=>`<button type="button" class="btn" id="${key}">${esc(T(k))}</button>`).join('')}</div>
+ </div>`
 }
 function lpOptionsBind(el){
- const start=el.querySelector('#lpStart')
- if(start){
-  const topic=el.querySelector('#lpTopic')
-  topic.onchange=()=>{el.querySelector('#lpIntro').textContent=lpIntroduction(+topic.value)}
-  start.onclick=()=>lpFree(+topic.value)
+ for(const [id,go] of [['lpStart',lessonCards],['classRule',()=>lpExample(lessonRule())],['free-study',()=>lessonCapture()]]){
+  const b=el.querySelector('#'+id)
+  b.classList.toggle('selected',id===lastLesson)
+  b.onclick=()=>{
+   lastLesson=id
+   for(const option of el.querySelectorAll('.classForms button'))option.classList.toggle('selected',option===b)
+   go()
+  }
  }
- el.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>lpExample(11,Number(b.dataset.speed)))
- const rules=el.querySelector('[data-lprules]')
- if(rules)rules.ontoggle=()=>{if(rules.open)lpRule(rules.querySelector('div'))}
- el.querySelectorAll('[data-lpmin]').forEach(b=>b.onclick=()=>{
-  const {P}=tdPlan(),s=lpLoad(),n=Number(b.dataset.lpmin)
+}
+function lpSetBudget(n,plan){
+  if(![0,5,10,12,20].includes(n))return
+  const P=plan||tdPlan().P,s=lpLoad()
   const prev=P.tasks.find(t=>t.action==='lp')
   if(!s.probe&&prev?.cards[0]?.probe)s.probe={cards:prev.cards,solved:prev.solved,finished:prev.done?hjToday():null}
   if(n===12){
@@ -11397,19 +11472,12 @@ function lpOptionsBind(el){
   if(!n){
    for(const t of tdCands())if(P.tasks.length<3&&!P.tasks.some(x=>x.id===t.id))P.tasks.push(t)
   }
+  if(plan)return
   ls.set('ot-today',JSON.stringify(P));tdRender()
-  const box=el.querySelector('.lpBudget')
-  if(n===12){
-   const more=el.querySelector('.trAlternative')
-   if(more)more.open=true
-   $('trainingStart')?.focus()
-   return
-  }
-  if(box){box.open=true;(box.querySelector('[data-lpmin="'+n+'"]')||box.querySelector('summary')).focus({preventScroll:true})}
- })
+  $('trainingStart')?.focus()
 }
 function lpPlacement(s){
- const cards=[],seen=new Set([...Object.keys(s.cards),...tdEvents().items.map(e=>e.puzzle)])
+ const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])
  for(const id of [1,2,3,4,5,6,7,8,9,12,16,20]){
   const i=LP_DECK[id].findIndex(x=>lpActive(id,x)&&!seen.has(x[0]))
   if(i<0)return null
@@ -11418,40 +11486,6 @@ function lpPlacement(s){
  }
  return {id:'lp',ic:'tac',action:'lp',cards,target:12,min:12,solved:0}
 }
-/* Regelwissen bleibt getrennt vom selbständigen Finden eines Zuges. */
-function lpRule(box){
- const s=lpLoad(),today=hjToday(),log=s.rules||{}
- const order=Array.from({length:22},(_,i)=>i).filter(i=>!log[i]||log[i].next<=today)
- order.sort((a,b)=>(log[a]?.next||'z').localeCompare(log[b]?.next||'z'))
- box.replaceChildren()
- const i=order[0]
- if(i==null){box.textContent=T('train.done');return}
- const q=document.createElement('p');q.textContent=T('lp.rule'+i)+' · '+T('lp.exception');box.append(q)
- const options=[i,(i+5)%22,(i+13)%22]
- for(let j=2;j>0;j--){
-  const k=Math.floor(Math.random()*(j+1))
-  ;[options[j],options[k]]=[options[k],options[j]]
- }
- for(const n of options){
-  const b=document.createElement('button')
-  b.type='button';b.className='btn sm';b.textContent=T('lp.limit'+n)
-  b.onclick=()=>{
-   const state=lpLoad(),rules=state.rules||={}
-   rules[i]=lpSchedule(rules[i],i===n?3:1,today)
-   lpStore(state)
-   q.textContent=(i===n?'✓ ':'✗ ')+T('lp.rule'+i)+' · '+T('lp.limit'+i)
-   box.replaceChildren(q)
-   const next=document.createElement('button')
-   next.type='button';next.className='btn sm';next.textContent=T('train.next');next.onclick=()=>lpRule(box)
-   const play=document.createElement('button')
-   play.type='button';play.className='btn sm';play.textContent=T('audit.practice')
-   play.onclick=()=>lpExample(i)
-   box.append(play,next);play.focus()
-  }
-  const p=document.createElement('p');p.append(b);box.append(p)
- }
-}
-
 // Unbewertete Brettbeispiele. Eröffnungszüge sind Aufträge mit Zielfeld,
 // keine Behauptung, dass es nur einen guten Entwicklungszug gibt.
 function lpExample(i,pace=false){
@@ -11555,10 +11589,13 @@ function lpCompare(games,id,start){
  return {...result,before:rate(before),after:rate(after),low,high,transfer:success>=.8*result.chances&&high<0}
 }
 // Nur Motive mit einem Ereignis in lpMotif auswerten.
-function lpMeasurable(id){return [8,9,12,16,17,18,19,20,26,27,29,38].includes(id)}
+function lpMeasurable(id){return [8,9,10,11,12,16,17,18,19,20,26,27,29,38].includes(id)}
 function lpGains(){
  const s=lpLoad(),games=lpGames()
- return Object.entries(s.skills).filter(([id,x])=>LP_SKILLS[id-1]&&(x.start||x.placed)).map(([id,x])=>{
+ const summary=s.summary
+ const result=summary?.day===hjToday()&&summary.n?
+  '<p class="tvPartNote" id="lpRecap"><b>'+esc(T('class.cards'))+'</b> · '+esc(T('lp.round',{a:summary.ok,b:summary.n,c:summary.n-summary.ok}))+'</p>':''
+ return result+Object.entries(s.skills).filter(([id,x])=>LP_SKILLS[id-1]&&(x.start||x.placed)).map(([id,x])=>{
   const skill=LP_SKILLS[id-1],r=x.start&&lpMeasurable(+id)?lpCompare(games,+id,x.start):null
   const detail=!x.start?'':!r?T('lp.measured'):!r.opportunities?T('lp.few',{a:r.n[0],b:r.n[1],g:r.count[0],h:r.count[1]}):
    T('lp.chances',{a:r.opportunities[0],b:r.chances,n:r.success})+(r.transfer?' · '+T('lp.better'):'')
@@ -11567,6 +11604,277 @@ function lpGains(){
    (history.length?' · '+esc(T('audit.result.ok')+' '+history.filter(Boolean).length+'/'+history.length):'')+
    (detail?'<br>'+esc((r?.group?r.group+' · ':'')+detail):'')+'</p>'
  }).join('')
+}
+// Der Einstieg bleibt Bestandteil der Aufgabe, unabhängig von der sichtbaren Registerkarte.
+const LESSON_TOPICS={
+ erna:[1,4,8,9],gustav:[7,8,13,9],theo:[14,16,19,22],
+ fridolin:[43,36,20,21],irina:[45,30,46,48]
+}
+function lessonTopics(){
+ const ids=LESSON_TOPICS[tdMethod().id]||LESSON_TOPICS.erna
+ return ids.filter(id=>LP_DECK[id]?.length)
+}
+function lessonCards(){
+ const s=lpLoad(),task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
+ if(task?.probe)return trainingLaunch(task)
+ const repeat=Object.entries(s.lessons||{}).filter(([k,v])=>/^capture-[01]$/.test(k)&&v.next<=hjToday()).sort((a,b)=>a[1].next.localeCompare(b[1].next))[0]
+ if(repeat)return lessonCapture(0,Number(repeat[0].slice(-1)))
+ const ids=lessonTopics(),due=Object.values(s.cards).filter(c=>c.next<=hjToday()&&ids.includes(c.id)).sort((a,b)=>a.next.localeCompare(b.next))[0]
+ const own=chainCur()
+ if(own&&chainNext(own)==='cmp')return chainRun('cmp')
+ const position=own&&chainCheck(own,own.color)
+ if(position&&['orig','rep','again'].includes(chainNext(own))){
+  const id=({hang:8,mate:9,mated:21})[own.t]||43
+  return lessonStart({id:'own-'+own.game+'-'+position.fen().split(' ')[5],fen:own.fen,moves:own.pre+' '+own.best,
+   lp:{id,privateCard:true,chain:{sig:HJ.s.chain.cur,step:chainNext(own)},source:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)})+' · #'+own.game+' · '+T('mt.card.move',{n:position.fen().split(' ')[5]}),mine:own.mine,number:1,total:1}})
+ }
+ if(task)return trainingLaunch(task)
+ if(!due&&s.personal?.length&&!((s.cursor||0)%2)){
+  const card=s.personal[((s.cursor||0)/2)%s.personal.length]
+  s.cursor=(s.cursor||0)+1;lpStore(s)
+  return lessonStart(card)
+ }
+ if(s.personal?.length&&!due){s.cursor++;lpStore(s)}
+ lpFree(due?.id||ids.find(id=>lpRefresh(s.skills[id]))||ids.find(id=>!lpReady(s.skills[id]))||ids[0])
+}
+function lessonRule(){
+ const s=lpLoad(),i=s.ruleIndex||0
+ const due=Object.keys(s.rules||{}).filter(k=>+k>=0&&+k<22&&s.rules[k].next<=hjToday()).sort((a,b)=>s.rules[a].next.localeCompare(s.rules[b].next))
+ if(due.length)return +due[0]
+ const start=({erna:2,gustav:1,theo:3,fridolin:12,irina:17})[tdMethod().id]||0
+ return (start+i)%22
+}
+function lessonStart(p){
+ TC.state='idle';TC.mt=null;TC.p=null
+ soPlay({...p,review:1,themes_de:[lessonTitle(p)]})
+}
+function lessonTitle(p){
+ const c=p.lp
+ if(c.privateCard&&c.title)return c.title
+ if(c.capture)return T('class.capture')
+ if(c.free)return T('class.example')+' · '+T(LP_SKILLS[c.id-1].label)
+ if(c.probe)return T('lp.probe')+' · '+c.number
+ if(c.rule!=null&&!c.pace)return T('lp.rule'+c.rule)
+ return (c.pace?T('lp.rush')+' · ':'')+T(LP_SKILLS[c.id-1].label)
+}
+function lessonTravel(id,pace=0){
+ const s=lpLoad(),avoid=new Set([...(s.probe?.cards||[]),...(JSON.parse(ls.get('ot-today','null'))?.tasks||[]).flatMap(t=>t.cards||[])].map(c=>c.key))
+ const pool=LP_DECK[id].filter(r=>lpActive(id,r)&&!avoid.has(r[0]))
+ if(!pool.length)return
+ const [key,fen,moves,rating,kind,answers]=pool.find(r=>!s.familiar?.[r[0]])||pool[0]
+ lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
+}
+function lessonSide(box){
+ const ids=lessonTopics(),mentor=tdMethod()
+ const speed=ids.at(-1),seconds=speed===9?10:30
+ const row=document.createElement('section')
+ row.className='classSide'
+ row.innerHTML='<h4>'+esc(mentor.n)+' · '+esc(T('learn.unrated'))+'</h4><div class="classLinks">'+
+ ids.map(id=>'<button class="btn" type="button" data-trip="'+id+'">'+esc(T(LP_SKILLS[id-1].label))+'</button>').join('')+
+ '<button class="btn" type="button" data-speed="'+speed+'">'+esc(T('lp.rush')+' · '+T(LP_SKILLS[speed-1].label))+' · '+seconds+' s</button></div>'
+ row.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>lessonTravel(+b.dataset.trip))
+ row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
+ timedOffer(row)
+ vgTraining(row)
+ box.querySelector('h3').after(row)
+}
+function lessonCapture(index=0,review=null){
+ // ... b5 greift den Turm an. Nur in der zweiten Stellung deckt b7 den Springer.
+ const advanced=['theo','fridolin','irina'].includes(tdMethod().id)
+ const pair=[
+  ['6k1/8/np6/8/R7/8/8/6K1 b - - 0 1','b6b5','a4a6','take'],
+  ['6k1/1p6/np6/8/R7/8/8/6K1 b - - 0 1','b6b5','a4a3','hold','b7a6'],
+  ['6k1/1p6/qp6/8/R7/8/8/6K1 b - - 0 1','b6b5','a4a6','trade','b7a6'],
+  ['6k1/8/8/7r/8/6PB/6P1/6K1 w - - 0 1','g3g4','h5h4','hold','g2h3'],
+  ['1k6/1p5p/n7/8/R7/8/8/1R4K1 b - - 0 1','h7h6','a4a6','pin']
+ ]
+ const order=review!==null?[review]:advanced?[1,2,4,3]:[0,1,3],n=order[index]
+ const [fen,pre,move,capture,reply]=pair[n]
+ lessonStart({id:'capture-'+n,fen,moves:pre+' '+move,lp:{id:14,pair:n,capture,reply,mixed:advanced,number:index+1,total:order.length}})
+}
+function lessonNextLabel(c){
+ if(c.travel)return T('journey.side')
+ if(c.number<c.total)return T('class.again')
+ return T(c.mixed?'open.tile':'train.back')
+}
+function lessonTry(u,m,g,c){
+ if(!m)return
+ const take=u===TC.sol[1],safe=m.piece==='r'&&!m.captured&&!g.moves({verbose:true}).some(x=>x.to===m.to)
+ if(c.capture==='hold'?safe:take){
+  c.played=de(m.san)
+  mvUci(TC.g,u)
+  if(c.capture==='trade')mvUci(TC.g,c.reply)
+  TC.step=TC.sol.length;hintSq=null;tacDone(true);return
+ }
+ TC.help=true
+ const rec=g.moves({verbose:true}).find(x=>x.to===m.to&&x.captured==='r')
+ if(rec){
+  c.tryLine=de(m.san)+' '+de(rec.san)
+  TC.msg=esc(c.tryLine+' · '+T('class.loss'))
+  TC.busy=true
+  mvUci(TC.g,u);mvUci(TC.g,rec.from+rec.to)
+  const serial=TC.request
+  setTimeout(()=>{
+   if(serial!==TC.request||TC.p?.lp!==c)return
+   TC.g.undo();TC.g.undo();TC.busy=false
+   if(mode==='tactic')draw()
+  },1800)
+ }else TC.msg=esc(T('class.rook')+' · '+T('think.'+tdMethod().id))
+ draw()
+}
+function lessonNote(){
+ const key=TC.p.fen.split(' ').slice(0,4).join(' ')+' '+TC.sol[0]
+ const dlg=hjModal('classNote',esc(T('mx.notes')),'<textarea rows="5" maxlength="600" aria-label="'+esc(T('mx.notes'))+'"></textarea><button type="button" class="btn pri" data-save>'+esc(T('tour.save'))+'</button>')
+ const field=dlg.querySelector('textarea')
+ field.value=lpLoad().notes?.[key]||''
+ dlg.querySelector('[data-save]').onclick=()=>{
+  const s=lpLoad()
+  s.notes||={}
+  if(field.value.trim())s.notes[key]=field.value.trim()
+  else delete s.notes[key]
+  lpStore(s);dlg.querySelector('[data-x]').click()
+ }
+ field.focus()
+}
+
+// Importformat: eine Aufgabe mit gegnerischem Vorzug und einer legalen Antwortfolge.
+// Freitext wird ausschließlich als Text ausgegeben. Kein fremder Auswertungsstatus.
+function lessonParse(raw){
+ const {fen,moves,title,question,explanation,source,skill}=JSON.parse(raw)
+ const g=new Chess()
+ if(typeof fen!=='string'||fen.length>100||!g.validate_fen(fen).valid||!g.load(fen))return null
+ const board=fen.split(' ')[0],ranks=board.split('/')
+ if((board.match(/k/g)||[]).length!==1||(board.match(/K/g)||[]).length!==1||/[pP]/.test(ranks[0]+ranks[7]))return null
+ if(thinkTurn(g,g.turn()==='w'?'b':'w').in_check())return null
+ if(![title,question,explanation,source].every(x=>typeof x==='string'&&x.trim()&&x.length<=300))return null
+ const id=LP_SKILLS.findIndex(s=>s.id===skill)+1
+ if(!id||typeof moves!=='string'||moves.length>90)return null
+ const line=moves.split(' ')
+ if(!line.length||line.length%2||!line.every(u=>/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(u)&&!g.game_over()&&mvUci(g,u)))return null
+ const start=new Chess(fen)
+ mvUci(start,line[0])
+ return {id:'private-'+thinkFen(start.fen()),fen,moves,lp:{id,privateCard:true,source,title,question,explanation,number:1,total:1}}
+}
+function lessonTimer(c){
+ clearTimeout(TC.lessonTick)
+ const label=$('olabel'),base=label.textContent,serial=TC.request
+ function tick(){
+  if(mode!=='tactic'||TC.request!==serial||TC.p?.lp!==c||TC.state!=='try')return
+  const left=Math.max(0,c.pace-Math.floor((Date.now()-TC.t0)/1000))
+  label.textContent=base+' · '+left+' s'
+  if(left)TC.lessonTick=setTimeout(tick,1000)
+ }
+ tick()
+}
+// Freie Endspielpartie mit eigener Uhr. Sie benutzt nur das Brett von EG.
+// Ein gespeicherter Zug wird beim Laden legal nachgespielt, auch für die dreifache Wiederholung.
+let timedEnd=null
+function timedKey(){return lpStorageKey()+':endgame'}
+function timedSetup(){
+ const simple=['erna','gustav'].includes(tdMethod().id)
+ const black=['gustav','fridolin'].includes(tdMethod().id)
+ const piece=simple?'Q':'R'
+ return {fen:black?'4k2'+piece.toLowerCase()+'/8/8/8/4K3/8/8/8 b - - 0 1':'8/8/8/4k3/8/8/8/4K2'+piece+' w - - 0 1',
+  label:simple?ENDG[0].t:ENDG[1].t,seconds:simple?180:60,inc:2}
+}
+function timedRead(){
+ try{
+  const x=JSON.parse(ls.get(timedKey(),'null'))
+  if(!x||!Array.isArray(x.moves)||![x.w,x.b].every(t=>Number.isFinite(t)&&t>0))return null
+  if(![60,180].includes(x.seconds)||x.inc!==2||x.moves.length>1000)return null
+  const g=new Chess()
+  if(!g.load(x.fen)||!x.moves.every(u=>mvUci(g,u))||g.game_over())return null
+  return x
+ }catch(e){return null}
+}
+function timedOffer(row){
+ const saved=timedRead(),setup=saved||timedSetup(),b=document.createElement('button')
+ b.type='button';b.className='btn';b.dataset.clock='end'
+ b.textContent=[saved?trRaw('Partie fortsetzen'):T('lp.rush'),trRaw(setup.label),T(setup.fen.includes(' w ')?'own.white':'own.black'),trRaw('Bedenkzeit')+' '+setup.seconds/60+'+'+setup.inc].join(' · ')
+ b.onclick=()=>{
+  const x=timedRead()||{...setup,w:setup.seconds*1000,b:setup.seconds*1000,moves:[]}
+  timedEnd={x,me:new Chess(x.fen).turn(),last:Date.now(),result:''}
+  setView('endspiel')
+ }
+ row.querySelector('.classLinks').append(b)
+}
+function timedOpen(){
+ const t=timedEnd
+ $('endbody').replaceChildren()
+ EG.g=new Chess(t.x.fen)
+ for(const u of t.x.moves)mvUci(EG.g,u)
+ EG.my=t.me;EG.arrow=null;EG.hinted=false;EG.state='clock';flip=t.me==='b'
+ t.last=Date.now()
+ t.timer=setInterval(()=>timedTick(t),200)
+ $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ $('trainingBack').textContent=T('journey.side')
+ draw();timedTick(t);timedSave()
+ if(EG.g.turn()!==t.me)timedReply(t)
+}
+function timedSave(){
+ if(!timedEnd)return
+ const {x,result}=timedEnd
+ ls.set(timedKey(),result?'null':JSON.stringify(x))
+}
+function timedLeave(){
+ const t=timedEnd
+ if(!t)return
+ timedTick(t);timedSave();clearInterval(t.timer);timedEnd=null
+}
+window.addEventListener('pagehide',()=>{if(timedEnd){timedTick(timedEnd);timedSave()}})
+function timedFinish(t,result){
+ if(t!==timedEnd||t.result)return
+ clearInterval(t.timer);t.result=result;sel=null;timedSave();draw()
+}
+function timedTick(t){
+ if(t!==timedEnd||t.result)return false
+ const side=EG.g.turn(),now=Date.now()
+ t.x[side]=Math.max(0,t.x[side]-Math.max(0,now-t.last));t.last=now
+ const show=c=>T(c==='w'?'own.white':'own.black')+' '+Math.ceil(t.x[c]/1000)+' s'
+ $('oprogtx').textContent=show('w')+' · '+show('b')
+ if(t.x[side]>0)return true
+ // Der einzelne König kann auf keinem legalen Weg mattsetzen.
+ timedFinish(t,side===t.me?trRaw('Remis'):trRaw('Zeit abgelaufen – du gewinnst!'))
+ return false
+}
+function timedCard(){
+ const t=timedEnd
+ $('otitle').textContent=trRaw(t.x.label)
+ $('otrack').replaceChildren();$('onum').textContent=''
+ $('olabel').textContent=t.result||trRaw('Setz matt')
+ $('oside').textContent=T(t.me==='w'?'own.white':'own.black')
+ $('otext').textContent=T('learn.unrated')
+ extRow('',t.result?T('journey.side'):trRaw('Aufgeben'),'none')
+ $('prepa').classList.add('hide');$('prepb').disabled=false
+}
+function timedMove(t,u){
+ if(!timedTick(t))return false
+ const m=mvUci(EG.g,u)
+ if(!m)return false
+ t.x[m.color]+=t.x.inc*1000;t.x.moves.push(u)
+ if(EG.g.in_checkmate()||EG.g.in_draw()){
+  timedFinish(t,trRaw(EG.g.in_checkmate()?'Matt!':'Remis'));return false
+ }
+ timedSave();draw();return true
+}
+function timedTap(n){
+ const t=timedEnd
+ if(t.result||EG.g.turn()!==t.me)return
+ const pick=extSel(n)
+ if(pick&&timedMove(t,pick.u))timedReply(t)
+}
+async function timedReply(t){
+ const g=EG.g
+ let a
+ try{a=await evalPos(g.fen(),500)}catch(e){stErr(e)}
+ if(t!==timedEnd||t.result||EG.g!==g||g.turn()===t.me)return
+ const legal=g.moves({verbose:true}).map(m=>m.from+m.to)
+ timedMove(t,legal.includes(a?.best)?a.best:legal[0])
+}
+function timedStop(){
+ const t=timedEnd
+ if(t.result){goTab('held');$('nbHead')?.focus();return}
+ if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
 }
 if(window.__NC?.tournament){
  const tile=$('tournament');
@@ -11579,6 +11887,7 @@ if(window.__NC?.tournament){
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{soShareOpen().catch(e=>{stErr(e);rnError()})}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ if(view==='endspiel'&&timedEnd)timedLeave()
  if(epRun&&v!=='taktik'){
   TC.request=(TC.request||0)+1;TC.state='idle';TC.busy=false;TC.inject=null
   TC.theme=epRun.previous;TC.level=epRun.level
@@ -11604,7 +11913,7 @@ function setView0(v){
  OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v==='study'?'training':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
- const tab=v==='taktik'&&epRun?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
+ const tab=v==='endspiel'&&timedEnd?'held':v==='taktik'&&(epRun||TC.inject?.lp?.travel||TC.p?.lp?.travel)?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;

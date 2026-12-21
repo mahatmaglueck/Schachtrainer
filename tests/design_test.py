@@ -53,9 +53,9 @@ def issues(name, text, tokens):
     if name in ('src/app/40-heute.js','src/app/49-training.js'):
         for m in re.finditer(r'''<button\b[^>]*\bid=["'](?:tdcoach|trainingNext)["']''',text):
             yield 'Kein doppelter Einstieg',m.start()
-    if name in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js'):
+    if name in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js','src/app/49-training.js','src/app/59-karten.js'):
         for m in re.finditer(r'\b(?:vgCard|vgTraining)\s*\(|data-vg\b',text):
-            yield 'Vorgaben nur im freien Training',m.start()
+            yield 'Vorgaben nur in Nebenabenteuern',m.start()
     if name=='src/app/32-held-portraits-chat.js':
         for m in re.finditer(r'''ls\.set\(\s*['"]ot-coach(?:-on)?['"]''',text):
             yield 'Kapitel überschreibt Trainerwahl',m.start()

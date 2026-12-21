@@ -1979,14 +1979,14 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
 @media(max-width:599px){
  #today:has(#trainingFree){gap:var(--sp-3)}
  #today .trHead h2{font-size:var(--fs-2xl)}
- #today .trainingTasks .tdph h3,#today .trainingYear,#today .trainingFire span,.trGoal b,#trainingNext .trNextLabel{display:none}
+ #today .trainingTasks .tdph h3,#today .trainingYear,#today .trainingFire span,#trainingNext .trNextLabel{display:none}
  #today .trainingTasks .tdph{margin:0}
  #today .trainingTasks .tdplan{margin-top:var(--sp-2)}
  #today .trGoal,#today .trSteps{padding:var(--sp-3)}
  #today .trSteps{gap:var(--sp-2)}
  #today .trMentor{align-items:center}
  #today .trAim{margin:0;font-size:var(--fs-s);font-weight:var(--fw-m)}
- #today .trPlan:has(#trPlanToggle[aria-expanded="false"]) :is(#trCue,#trPlanList,#trainingNext small){display:none}
+ #today .trGoal b{display:block;letter-spacing:normal}
  #today .trJump{display:flex;align-items:center;justify-content:space-between;margin:0;gap:var(--sp-2)}
  #today .trJump button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:var(--fs-s);padding:0;gap:var(--sp-1);overflow-wrap:anywhere;white-space:normal}
  #trPlanToggle[aria-expanded="true"] svg{transform:rotate(180deg)}
@@ -2197,6 +2197,41 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #trainingFree [data-lppace] .lpTimes{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:599px){.lpChoice .btn{width:100%}}
 #trainingFree #lpProbe{margin-bottom:var(--sp-2);max-width:100%}
+
+/* Unterricht: alle drei Wege bleiben ohne weitere Auswahl erreichbar. */
+#today #classWeek{width:100%;font:inherit;color:var(--ink);cursor:pointer;align-items:center}
+#classWeek .trWeek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+#classWeek .trWeek span{display:grid;gap:var(--sp-1)}
+#classYear .hjmod{width:min(96vw,65rem)}
+#classYear .trainingYear{display:block;min-width:0}
+.classBox,.classLinks,.classSide{grid-column:1/-1;min-width:0}
+.classForms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+.classLinks{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-block:var(--sp-3);align-items:center}
+.classLinks .vgbox{width:100%}
+.classForms .btn,.classLinks :is(.btn,.pvlink){min-width:0;max-width:100%;white-space:normal;height:auto;min-height:var(--tap);overflow-wrap:anywhere;padding:var(--sp-2)}
+#trainingFree .classForms button.btn{min-height:max(56px,4rem);font-weight:var(--fw-b);width:100%;margin:0}
+#trainingFree .classLinks button,#trainingFree .lpTimes button{min-height:44px}
+#trainingFree,#today .trainingTasks,#classWeek{min-width:0;max-width:100%;box-sizing:border-box}
+#classNote textarea{width:100%;color:var(--ink);background:var(--card);font:inherit}
+#tacHeading #otitle{white-space:normal;overflow-wrap:anywhere;height:auto}
+#today #trainingFree{--tr-gold:color-mix(in srgb,var(--art-amber71b) 65%,var(--ink));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+#trainingFree .trGroup,#trainingFree .trGroup h4{display:block;margin:0}
+#trainingFree .trGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+#trainingFree .classForms button.btn{justify-content:center;text-align:center;hyphens:auto}
+#trainingFree .classForms button:is(.selected,:active,:focus-visible){border-color:var(--tr-gold)}
+#trainingFree .trGrid .trTile{flex-direction:row;text-align:start;justify-content:flex-start;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+#trainingFree .trGrid .tdtx{flex:1;min-width:0;white-space:normal}
+#trainingFree .trGrid .ic{color:var(--tr-gold)}
+#today #lpProbe{justify-self:start;min-height:var(--tap);white-space:normal}
+@media(max-width:760px){
+ #trainingFree .trGrid{grid-template-columns:minmax(0,1fr)}
+ #trainingFree .classForms button.btn{padding:var(--sp-1);font-size:var(--fs-s)}
+ #today #classWeek{grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}
+}
+#trainingFree h3{grid-column:1/-1}
+#trainingFree .vgbox h4{display:block}
+#classFile,.classLinks label{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#classFile[hidden]{display:none}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

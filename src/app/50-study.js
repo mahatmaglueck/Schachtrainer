@@ -134,7 +134,8 @@ function studyFind(g,test){return STUDY_SQ.filter(sq=>{const p=g.get(sq);return 
 // Gestufte Hinweise. Jede Aussage wird aus der aktuellen Stellung abgeleitet.
 function studyPlan(){
  const s=STUDY,g=s.g,from=s.move.slice(0,2),to=s.move.slice(2,4),p=g.get(from)
- if(!p||['take','hold'].includes(s.goal))return{tips:[],sol:''}
+ if(!p)return{tips:[],sol:''}
+ if(['take','hold'].includes(s.goal))return{tips:[T('think.erna'),T('lesson.square',{sq:from})],sol:studySuccess(s)}
  const me=p.color,foe=me==='w'?'b':'w',m=studyMove(s.move)
  const tryTip=T({q:'learn.tip.try.q',r:'learn.tip.try.r',p:'learn.tip.try.p'}[p.type]||'learn.tip.try',{sq:from})
  if(s.entry||s.line&&s.step)return{tips:[tryTip],sol:T('learn.sol.next',{m})}
@@ -251,8 +252,7 @@ function studyCard(){
  if(offer){const q=document.createElement('p');q.className='studyOffer';q.textContent=T('learn.extra.'+offer);$('otext').append(q)}
  const last=s.i+1===s.ids.length
  if(!s.done){
-  if(choice){extRow(T('learn.pass'),T({n:'skill.knight',q:'skill.queen'}[s.g.get(s.move.slice(2,4))?.type]||'skill.bishop'),'none')}
-  else{extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
+  {extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
  }else if(offer){extRow(T('learn.extra.go'),T('train.back'),'a')}
  else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):T('train.back')):T('train.next'),'b');$('prepa').classList.add('hide')}
  $('prepa').disabled=$('prepb').disabled=false
@@ -283,7 +283,10 @@ function studyShow(){
  const s=STUDY
  if(s.done)return
  s.help=s.shown=true;s.actual=s.move;hintSq=null;sel=null
- for(const u of s.line?s.line.slice(s.step):[s.move])mvUci(s.g,u)
+ if(s.goal==='hold'){
+  const m=s.g.moves({verbose:true}).find(x=>studyOk(x.from+x.to))
+  if(m){s.actual=m.from+m.to;mvUci(s.g,s.actual)}
+ }else for(const u of s.line?s.line.slice(s.step):[s.move])mvUci(s.g,u)
  studyFinish()
 }
 function studyAnswer(u){
@@ -292,8 +295,7 @@ function studyAnswer(u){
  if(s.done)return
  sel=null
  const choice=['take','hold'].includes(s.goal)
- // Bei der Ja-Nein-Frage zählen nur der angebotene Schlag und „Nicht schlagen“.
- if(choice&&u!=='pass'&&u!==s.move){
+ if(s.goal==='take'&&u!=='pass'&&u!==s.move){
   const t=s.g.get(s.move.slice(2,4))?.type
   s.err=null;s.note=T(t==='b'?'learn.decide.b':t==='q'?'learn.decide.q':'learn.decide.n');draw();return
  }
@@ -316,7 +318,12 @@ function studyAnswer(u){
 // Zielprüfung der letzten Entscheidung. Alle erlaubten Antworten zählen, nicht nur der Musterzug.
 function studyOk(u){
  const s=STUDY
- if(s.goal==='hold')return u==='pass'
+ if(s.goal==='hold'){
+  if(u==='pass')return true // gespeicherte Altversuche
+  if(u===s.move)return false
+  const g=new Chess(s.g.fen()),m=mvUci(g,u)
+  return !!m&&m.from===s.move.slice(0,2)&&!g.moves({verbose:true}).some(x=>x.to===m.to||x.san.endsWith('#'))
+ }
  if(u==='pass')return false
  const a=new Chess(s.g.fen()),m=mvUci(a,u)
  if(!m)return false
@@ -418,13 +425,13 @@ function studyRound(log,today){
 function studyA(){
  const s=STUDY
  if(s.follow)return
- if(!s.done)return s.goal==='open'?openHelp():['take','hold'].includes(s.goal)?studyAnswer('pass'):studyTip()
+ if(!s.done)return s.goal==='open'?openHelp():studyTip()
  if(studyOffer()){s.phase='extra';s.ids=s.extra;s.i=0;return studyLoad()}
 }
 function studyNext(){
  const s=STUDY
  if(s.follow){s.g=s.g0;s.g0=null;s.follow=false;draw();return}
- if(!s.done)return s.goal==='open'?undefined:['take','hold'].includes(s.goal)?studyAnswer(s.move):studyShow()
+ if(!s.done)return s.goal==='open'?undefined:studyShow()
  if(s.shown&&!s.entry){
   studyLoad();s.help=true;draw();return
  }

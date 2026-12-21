@@ -1,0 +1,110 @@
+// Freie Endspielpartie mit eigener Uhr. Sie benutzt nur das Brett von EG.
+// Ein gespeicherter Zug wird beim Laden legal nachgespielt, auch für die dreifache Wiederholung.
+let timedEnd=null
+function timedKey(){return lpStorageKey()+':endgame'}
+function timedSetup(){
+ const simple=['erna','gustav'].includes(tdMethod().id)
+ const black=['gustav','fridolin'].includes(tdMethod().id)
+ const piece=simple?'Q':'R'
+ return {fen:black?'4k2'+piece.toLowerCase()+'/8/8/8/4K3/8/8/8 b - - 0 1':'8/8/8/4k3/8/8/8/4K2'+piece+' w - - 0 1',
+  label:simple?ENDG[0].t:ENDG[1].t,seconds:simple?180:60,inc:2}
+}
+function timedRead(){
+ try{
+  const x=JSON.parse(ls.get(timedKey(),'null'))
+  if(!x||!Array.isArray(x.moves)||![x.w,x.b].every(t=>Number.isFinite(t)&&t>0))return null
+  if(![60,180].includes(x.seconds)||x.inc!==2||x.moves.length>1000)return null
+  const g=new Chess()
+  if(!g.load(x.fen)||!x.moves.every(u=>mvUci(g,u))||g.game_over())return null
+  return x
+ }catch(e){return null}
+}
+function timedOffer(row){
+ const saved=timedRead(),setup=saved||timedSetup(),b=document.createElement('button')
+ b.type='button';b.className='btn';b.dataset.clock='end'
+ b.textContent=[saved?trRaw('Partie fortsetzen'):T('lp.rush'),trRaw(setup.label),T(setup.fen.includes(' w ')?'own.white':'own.black'),trRaw('Bedenkzeit')+' '+setup.seconds/60+'+'+setup.inc].join(' · ')
+ b.onclick=()=>{
+  const x=timedRead()||{...setup,w:setup.seconds*1000,b:setup.seconds*1000,moves:[]}
+  timedEnd={x,me:new Chess(x.fen).turn(),last:Date.now(),result:''}
+  setView('endspiel')
+ }
+ row.querySelector('.classLinks').append(b)
+}
+function timedOpen(){
+ const t=timedEnd
+ $('endbody').replaceChildren()
+ EG.g=new Chess(t.x.fen)
+ for(const u of t.x.moves)mvUci(EG.g,u)
+ EG.my=t.me;EG.arrow=null;EG.hinted=false;EG.state='clock';flip=t.me==='b'
+ t.last=Date.now()
+ t.timer=setInterval(()=>timedTick(t),200)
+ $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ $('trainingBack').textContent=T('journey.side')
+ draw();timedTick(t);timedSave()
+ if(EG.g.turn()!==t.me)timedReply(t)
+}
+function timedSave(){
+ if(!timedEnd)return
+ const {x,result}=timedEnd
+ ls.set(timedKey(),result?'null':JSON.stringify(x))
+}
+function timedLeave(){
+ const t=timedEnd
+ if(!t)return
+ timedTick(t);timedSave();clearInterval(t.timer);timedEnd=null
+}
+window.addEventListener('pagehide',()=>{if(timedEnd){timedTick(timedEnd);timedSave()}})
+function timedFinish(t,result){
+ if(t!==timedEnd||t.result)return
+ clearInterval(t.timer);t.result=result;sel=null;timedSave();draw()
+}
+function timedTick(t){
+ if(t!==timedEnd||t.result)return false
+ const side=EG.g.turn(),now=Date.now()
+ t.x[side]=Math.max(0,t.x[side]-Math.max(0,now-t.last));t.last=now
+ const show=c=>T(c==='w'?'own.white':'own.black')+' '+Math.ceil(t.x[c]/1000)+' s'
+ $('oprogtx').textContent=show('w')+' · '+show('b')
+ if(t.x[side]>0)return true
+ // Der einzelne König kann auf keinem legalen Weg mattsetzen.
+ timedFinish(t,side===t.me?trRaw('Remis'):trRaw('Zeit abgelaufen – du gewinnst!'))
+ return false
+}
+function timedCard(){
+ const t=timedEnd
+ $('otitle').textContent=trRaw(t.x.label)
+ $('otrack').replaceChildren();$('onum').textContent=''
+ $('olabel').textContent=t.result||trRaw('Setz matt')
+ $('oside').textContent=T(t.me==='w'?'own.white':'own.black')
+ $('otext').textContent=T('learn.unrated')
+ extRow('',t.result?T('journey.side'):trRaw('Aufgeben'),'none')
+ $('prepa').classList.add('hide');$('prepb').disabled=false
+}
+function timedMove(t,u){
+ if(!timedTick(t))return false
+ const m=mvUci(EG.g,u)
+ if(!m)return false
+ t.x[m.color]+=t.x.inc*1000;t.x.moves.push(u)
+ if(EG.g.in_checkmate()||EG.g.in_draw()){
+  timedFinish(t,trRaw(EG.g.in_checkmate()?'Matt!':'Remis'));return false
+ }
+ timedSave();draw();return true
+}
+function timedTap(n){
+ const t=timedEnd
+ if(t.result||EG.g.turn()!==t.me)return
+ const pick=extSel(n)
+ if(pick&&timedMove(t,pick.u))timedReply(t)
+}
+async function timedReply(t){
+ const g=EG.g
+ let a
+ try{a=await evalPos(g.fen(),500)}catch(e){stErr(e)}
+ if(t!==timedEnd||t.result||EG.g!==g||g.turn()===t.me)return
+ const legal=g.moves({verbose:true}).map(m=>m.from+m.to)
+ timedMove(t,legal.includes(a?.best)?a.best:legal[0])
+}
+function timedStop(){
+ const t=timedEnd
+ if(t.result){goTab('held');$('nbHead')?.focus();return}
+ if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
+}

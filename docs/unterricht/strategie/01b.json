@@ -1,0 +1,9 @@
+{
+  "title": "Der Nachbar greift ein",
+  "source": "Strategiewerkstatt · 01b",
+  "skill": "strategy.weakness",
+  "fen": "6k1/2p5/8/3p4/8/8/8/3R2K1 b - - 0 1",
+  "moves": "c7c6 d1d4",
+  "question": "Schwarz hat den d-Bauern gedeckt. Blockiere ihn mit dem Turm auf seinem nächsten Feld.",
+  "explanation": "Td4 sperrt den Weg. Nach Txd5 würde cxd5 den Turm kosten. Die Deckung verändert den Plan."
+}

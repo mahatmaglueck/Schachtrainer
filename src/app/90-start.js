@@ -9,6 +9,7 @@ if(window.__NC?.tournament){
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{soShareOpen().catch(e=>{stErr(e);rnError()})}}}
 function setView(v){try{zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
+ if(view==='endspiel'&&timedEnd)timedLeave()
  if(epRun&&v!=='taktik'){
   TC.request=(TC.request||0)+1;TC.state='idle';TC.busy=false;TC.inject=null
   TC.theme=epRun.previous;TC.level=epRun.level
@@ -34,7 +35,7 @@ function setView0(v){
  OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
  view=v;ls.set('ot-view',v==='mini'?'held':v==='study'?'training':v);if(v=='auto'||v=='man')ls.set('ot-openmode',v);
- const tab=v==='taktik'&&epRun?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
+ const tab=v==='endspiel'&&timedEnd?'held':v==='taktik'&&(epRun||TC.inject?.lp?.travel||TC.p?.lp?.travel)?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
  infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;

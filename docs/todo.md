@@ -1,6 +1,19 @@
 # Unterricht mit Trainer und freies Spielen auf der Reise
 
-Arbeitsplan für die nächste Designrunde und die anschließenden Änderungen am Schachtrainer. Ausgangspunkt sind Renés Praxistest und die didaktische Prüfung von [PR #71](https://github.com/mahatmaglueck/Schachtrainer/pull/71) auf Stand `1f657aff`. Der Plan beschreibt das gewünschte Verhalten. Er ändert die App noch nicht.
+## Arbeitsstand in [PR #73](https://github.com/mahatmaglueck/Schachtrainer/pull/73)
+
+Basis ist main nach #71 und #72. Häkchen stehen für umgesetzte und automatisiert geprüfte Anforderungen. Teilaufgaben mit fehlender fachlicher, technischer oder praktischer Abnahme bleiben offen. Die ursprünglichen Beobachtungen unten beschreiben den Ausgangsstand. Wege und Importbeispiel stehen in [Didaktik](didaktik.md), Messgrenzen und Katalogexport in [Lernwirkung](lernwirkung.md).
+
+| Paket | In diesem PR prüfbar | Noch zu tun |
+|---|---|---|
+| 01 | Ein Plan, Wochenleiste, Dialog, drei Unterrichtstasten und sechs direkte Karten. Gegenproben in tests/cards-browser.cjs und tests/design-browser.cjs. | Variante mit persönlichen Favoriten erproben. Bilder der Testläufe am Handy und Desktop mit René vergleichen. |
+| 02 | Tagesplan und Probe bleiben erhalten. Freie Mentoraufgaben verändern keine Lernnachweise. Die Lernprobe lässt bekannte Reiseaufgaben aus. | Wiederaufnahme eines unterbrochenen Einzelrätsels über Sprachwechsel und Neustart ausbauen. Durchgängige Sequenz für dasselbe Ziel und alle Ersatzwege prüfen. |
+| 03 | Sichtbarer Titel, Zugrecht, Aufgabe, Zugfolge und Notiz. Regelbeispiele, aktuelle persönliche Fehlerstellung und erhaltene private Karten. | Erklärungen für jede Karte und alle Gegenstellungen ausarbeiten. Aufgaben aus weiteren Fehlergruppen beziehen. Zwei reale Nextcloud-Konten mit Import, Export und Freigabe prüfen. |
+| 04 | Stellungspaar, sichere Alternativen, schwarzer Turm, Tausch gegen Dame und gefesselter Bauer. tests/learning-dom.cjs und tests/plan185.cjs prüfen die legalen Züge. | Zwischenzüge, Gegenschachs und gleichwertige Pläne ausbauen. Schwierigkeit um 800 Elo mit Spielern verifizieren. |
+| 05 | Fünf Themenauswahlen und Denkfragen. Zeitziele ohne Abbruch sowie freie Endspiele 3+2 und 1+2 mit beiden Farben, Uhr, Remis, Matt und Wiederaufnahme. | Fachliche Endspielabnahme, Veras Nachbesprechung, vollständige Methoden und sichere Unterscheidung der Fehlerursachen. |
+| 06 | tools/stellungskatalog.cjs prüft 1.927 Zuordnungen und exportiert jede davon mit eigenem Prüfstatus. | Fehlende Erklärungen und Gegenbeispiele ergänzen. Sieben importierbare Strategiepaare stehen in docs/unterricht/strategie. Fachliche Abnahme, adaptive Einplanung und Vergleich gleichwertiger Kandidaten bleiben offen. |
+| 07 | Die Analyse erkennt 14 von 48 Fähigkeiten. tests/plan185.cjs prüft zusätzlich Rochade und en passant mit gültiger, fehlender und unvollständiger Bewertung. | Bauernendspiele, persönlich vorbereitete Revanchen und ein Tagebucheintrag für tatsächliche Entscheidungen. |
+| 08 | Tests für Hilfen, Wertung, Unterbrechung und bestehende Lernstände. Die Browserbilder liegen im jeweiligen GitHub-Actions-Artefakt der Designprüfung. | Neue Wege mit echten Schülern und in Nextcloud durchspielen. Erst danach die Praxisabnahme dokumentieren. |
 
 Verbindliche Gestaltung nach der Excalidraw-Skizze „Neue Version“ im [Designhandbuch](design.md#trainerunterricht-ohne-dropdowns). Die drei direkten Einstiege sind gesetzt. Die Favoritenleiste bleibt ein Vorschlag.
 
@@ -52,8 +65,8 @@ P0 zuerst. Jeden Abschnitt als einzeln prüfbare Änderung umsetzen. Erst abhake
 - [ ] **01.3 Favoriten erproben.** Vorschlag für die Designrunde sind bis zu drei frei wählbare Verweise, etwa „Letzte Lektion“, „Grundregeln“ und „Eigene Fehler“. Bei Verweisen zur Reise vor dem Start „Ohne Wertung“ zeigen. Keine doppelte Ablage und kein Umgehen von Freischaltungen. Wenn die Leiste den Unterricht verdrängt, Variante A wählen.
 - [ ] **01.4 Orientierung prüfen.** Bei 320, 390, 430 und 1.280 Pixeln sowie hellem und dunklem Design testen. Ein neuer Schüler soll ohne Erklärung den Trainer, das heutige Ziel, die Starttaste und den Weg zum freien Spielen finden. Bereits begonnene Aufgaben müssen direkt fortsetzbar sein.
 - [ ] **01.5 Entscheidung festhalten.** Vorher-/Nachher-Bilder mit René prüfen. Die verbindlichen Vorgaben aus [Designhandbuch](design.md) und [Projektregeln](../AGENTS.md) in den Verhaltenstests abbilden. [Didaktik](didaktik.md) und [Lernwirkung](lernwirkung.md) beim Umbau aktualisieren. Die bisherigen Vorgaben zum vollständigen freien Trainingsraster ausdrücklich auflösen. Das Raster erst entfernen, wenn die Ersatzwege funktionieren.
-- [ ] **01.6 Dropdowns beseitigen.** Den Themenwähler `#lpTopic`, die aufgeklappten Steuerbereiche und die vorgeschaltete Themen- und Schwierigkeitswahl durch direkte Wege ersetzen. Für Lernkarten, Faustregel und „Schlagen oder warten?“ je einen Ansichtswechsel testen. Die Wochenleiste öffnet den Kalender als Dialog.
-- [ ] **01.7 Gegenproben automatisieren.** In den Browserprüfungen gezielt eine native Auswahlliste, ein Menü und ein Akkordeon mit versteckter Aufgabe einsetzen. Jeder Verstoß muss erkannt werden. Kalenderdialog, Notizeditor und Umwandlung dürfen keinen Fehlalarm auslösen.
+- [x] **01.6 Dropdowns beseitigen.** Den Themenwähler `#lpTopic`, die aufgeklappten Steuerbereiche und die vorgeschaltete Themen- und Schwierigkeitswahl durch direkte Wege ersetzen. Für Lernkarten, Faustregel und „Schlagen oder warten?“ je einen Ansichtswechsel testen. Die Wochenleiste öffnet den Kalender als Dialog.
+- [x] **01.7 Gegenproben automatisieren.** In den Browserprüfungen gezielt eine native Auswahlliste, ein Menü und ein Akkordeon mit versteckter Aufgabe einsetzen. Jeder Verstoß muss erkannt werden. Kalenderdialog, Notizeditor und Umwandlung dürfen keinen Fehlalarm auslösen.
 
 **Beispiel für die erste Ansicht**
 
@@ -102,8 +115,8 @@ Eine Karte vermittelt einen wiederverwendbaren Gedanken. Der Schüler soll vor d
 
 ## 04 · „Schlagen oder warten?“ für Spieler um 800 Elo
 
-- [ ] **04.1 Nur ein Eingabeweg.** Die Antworttasten „Schlagen“ und „Warten“ entfernen. Eine Stellung, in der Schlagen schlecht ist, verlangt einen echten legalen Alternativzug. Die interne Antwort `pass` für neue Brettaufgaben ablösen. Überspringen und Hilfe bleiben separate Funktionen. Tastatur und Touch bedienen dasselbe Brett.
-- [ ] **04.2 Einstiegsstufe erhalten.** Erna zeigt eine ungeschützte und eine gedeckte Figur in übersichtlichen Stellungen. Danach wechseln Farbe, Figur und Position. Der Schüler soll das Prinzip erkennen können, ohne ein Antwortmuster auswendig zu lernen.
+- [x] **04.1 Nur ein Eingabeweg.** Die Antworttasten „Schlagen“ und „Warten“ entfernen. Eine Stellung, in der Schlagen schlecht ist, verlangt einen echten legalen Alternativzug. Die interne Antwort `pass` für neue Brettaufgaben ablösen. Überspringen und Hilfe bleiben separate Funktionen. Tastatur und Touch bedienen dasselbe Brett.
+- [x] **04.2 Einstiegsstufe erhalten.** Erna zeigt eine ungeschützte und eine gedeckte Figur in übersichtlichen Stellungen. Danach wechseln Farbe, Figur und Position. Der Schüler soll das Prinzip erkennen können, ohne ein Antwortmuster auswendig zu lernen.
 - [ ] **04.3 Kernstufe um 800 Elo.** Gedeckte Figuren, unterschiedliche Figurenwerte, angegriffene eigene Figuren, Rückschlag, Fesselung und einfache Zwischenzüge mischen. Auch Fälle aufnehmen, in denen sich ein Schlag trotz Rückschlag lohnt. Mindestens eine gegnerische Antwort tatsächlich ausspielen.
 - [ ] **04.4 Fortgeschrittene.** Fridolin lässt zwei Kandidaten vergleichen, die stärkste Antwort suchen und die Materialbilanz nach der Folge prüfen. Ruhige Verteidigung, Gegenschach und taktische Widerlegung zulassen.
 - [ ] **04.5 Faire Auswertung.** Mehrere sichere Rettungszüge akzeptieren, wenn das Ziel „Turm retten“ lautet. Bei einer unklaren Alternative die Bewertung offenlassen und eine überprüfbare Variante anbieten. Eine andere Zugreihenfolge allein begründet keinen Fehler.
@@ -129,7 +142,7 @@ Die Zuglegalität und die Möglichkeit des Rückschlags wurden mit der Schachbib
 | Fridolin | Den eigenen Plan widerlegen | Stärkste Gegenantwort schrittweise untersuchen | Eine mehrzügige Folge korrekt beurteilen |
 | Irina | Einen langfristigen Plan entwickeln | Zwei mögliche Zielstellungen vergleichen | Plan nach einer gegnerischen Antwort anpassen |
 
-- [ ] **05.2 Zeitdruck auf die Reise verlegen.** Das frei gestartete Zeitspiel unter „Nebenabenteuer“ einordnen. Vor Start Ziel, Zeit und fehlende Wertung anzeigen. Erna beginnt mit einfachen, freiwilligen Übungen. Fridolin bietet komplexe Entscheidungen an. Kein paralleler Spielekatalog unter „Trainieren“.
+- [x] **05.2 Zeitdruck auf die Reise verlegen.** Das frei gestartete Zeitspiel unter „Nebenabenteuer“ einordnen. Vor Start Ziel, Zeit und fehlende Wertung anzeigen. Erna beginnt mit einfachen, freiwilligen Übungen. Fridolin bietet komplexe Entscheidungen an. Kein paralleler Spielekatalog unter „Trainieren“.
 - [ ] **05.3 Gezielter Einsatz im Unterricht.** Nur bei passendem Lernanlass eine Zeitaufgabe geben. Zuerst eine Vergleichsaufgabe ohne Uhr, dann dieselbe Idee unter Zeitdruck. Die Nachbesprechung unterscheidet übersehene Gefahr, Rechenfehler, vorschnellen Zug und tatsächliche Zeitnot.
 - [ ] **05.4 Vollständige Endspiele unter Zeitdruck.** Aus einer fachlich geprüften Stellung bis Matt, Remis, Aufgabe oder Zeitablauf spielen. Unterschied zwischen freiwilligem Richtwert und echter Schachuhr vorab zeigen. Inkrement, Wiederaufnahme und beide Farben prüfen. Vera kann anschließend einen konkreten kritischen Moment mit dem Schüler nachspielen.
 
@@ -142,7 +155,7 @@ Die Zuglegalität und die Möglichkeit des Rückschlags wurden mit der Schachbib
 
 ## 07 · Eigene Partien, Motiverkennung und Revanchen
 
-- [ ] **07.1 Abdeckung offenlegen.** Ausgangsstand in #71 sind zwölf automatisch erkennbare Motive bei 48 Fähigkeiten. Für jede Fähigkeit festhalten, ob eine Erkennung aus Partien zuverlässig möglich ist oder eine praktische Kontrollstellung benötigt wird. Fehlende Daten niemals als Erfolg ausgeben.
+- [x] **07.1 Abdeckung offenlegen.** Ausgangsstand in #71 sind zwölf automatisch erkennbare Motive bei 48 Fähigkeiten. Für jede Fähigkeit festhalten, ob eine Erkennung aus Partien zuverlässig möglich ist oder eine praktische Kontrollstellung benötigt wird. Fehlende Daten niemals als Erfolg ausgeben.
 - [ ] **07.2 Erkennung einzeln ausbauen.** Zuerst überprüfbare Fälle wie Rochade, en passant und einfache Bauernendspiele untersuchen. Für jedes Motiv echte Gelegenheit, verpasste Gelegenheit, Gegenbeispiel und unvollständige Analyse testen. „Angewendet“, „regelmäßig angewendet“ und „verbessert“ mit unterschiedlichen Belegen versehen.
 - [ ] **07.3 Persönliche Revanchen.** Beispiel Ben an der Gambit-Brücke. Eine belegte frühere Fehlentscheidung nachbesprechen, später eine ähnliche Falle aus einer anderen Stellung anbieten und bei der Revanche eine passende Gelegenheit schaffen. Der Gegner darf keine Züge des Schülers erzwingen. Ohne passende Gelegenheit bleibt die Bewertung offen.
 - [ ] **07.4 Lernerinnerung.** Rückmeldung und Tagebucheintrag nur auf tatsächlich gespielte Züge stützen. Freie Revanchen bleiben ungewertet. Eine spätere Unterrichtskontrolle verwendet eine andere Stellung.
@@ -167,6 +180,6 @@ Die Zuglegalität und die Möglichkeit des Rückschlags wurden mit der Schachbib
 | Diagnose und Transfer | `src/app/58-diagnose.js`, `src/app/60-transfer.js`, `data/skills.json`, `data/learning-deck.json` |
 | Gestaltung und Prüfungen | `src/reise.css`, `tests/cards-browser.cjs`, `tests/design-browser.cjs`, `tests/learning-dom.cjs`, `tests/plan185.cjs` aus #71 |
 
-**Erster Umsetzungsschritt**
+**Ursprünglicher erster Umsetzungsschritt**
 
 Den heutigen Bildschirm und beide Entwürfe aus 01 mit denselben Beispieldaten vergleichen. Als erste vollständige Lektion das Stellungspaar aus 04 mit Erna und Fridolin durchspielen. Erst wenn Einstieg, Erklärung, Zug, Rückmeldung und Rückweg verständlich sind, das Muster auf weitere Themen übertragen.

@@ -1,6 +1,41 @@
-# Die Mentoren begleiten dich · 1.81.0
+# Unterricht am Brett · 1.86.0
 
-Eine Meldung benennt einen Anlass und bietet einen nächsten Schritt an. Erst die Person am Brett entscheidet, ob sie anfangen möchte. Die Wahl der Lehrperson bleibt erhalten.
+## Wie ein Schüler beginnt
+
+Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tagesplan enthält weitere Schritte, die erst nach dem Abschluss nachrücken. Eine angefangene Lernprobe hat Vorrang. Die Wochenleiste öffnet den Kalender. Am Ende des Plans bleiben Wiederholungen und die drei direkten Einstiege erreichbar.
+
+| Bisheriger Einstieg | Aktueller Weg | Rückweg und Nachweis |
+|---|---|---|
+| Schlagentscheidung | Trainieren → Schlagen oder warten? | Zurück zu Trainieren. Die Vergleichsserie ist eine Übung. Die gesonderte Tagesaufgabe bleibt im Plan. |
+| Taktik | Grundlagen → Taktik | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
+| Endspiel | Grundlagen → Endspiele oder freie Partie mit Uhr in den Nebenabenteuern | Die Reise speichert einen eigenen lokalen Spielstand. |
+| Gemischte Aufgaben | Bei Theo, Fridolin und Irina nach der letzten gelösten Schlagaufgabe „Gemischte Aufgaben“ wählen | Drei wechselnde Aufgaben im Unterricht. Über „Zurück“ kann der Schüler auch direkt zum Plan wechseln. |
+| Eigene Fehler | Direktlink unter Trainieren und persönliche Stellung bei vorliegender Fehlerkette | Zurück zum Training. „Meine Partien“ im Profil enthält die Quelle. |
+| Partieanalyse | Direktlink und Profil → Meine Partien | Bestehende Partienablage und Analyse. |
+| Repertoire | Direktlink unter Trainieren | Zurück zum Training. |
+| Gegnervorbereitung | Direktlink unter Trainieren | Ab dem ersten Besuch erreichbar. |
+
+## Ein Bauer verändert den Auftrag
+
+Nach …b5 ist der Turm a4 angegriffen. Ohne b7 gewinnt Txa6 den Springer. Steht ein schwarzer Bauer auf b7, folgt auf Txa6 der Zug bxa6. Die Stellung springt nach der Vorführung zurück. Ta3 und andere sichere Turmzüge lösen die Rettungsaufgabe. Fridolin stellt danach zwei Gegenfragen. Wie ändert sich die Bilanz bei einer Dame auf a6? Darf b7 überhaupt zurückschlagen, wenn der Bauer vor seinem König an die b-Linie gebunden ist?
+
+## Sieben Lektionen für die Entwicklung
+
+Die [deutschen Übungsdateien](unterricht/strategie) sind für die fachliche Durchsicht und den Einzelimport gedacht. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
+
+| Paar | Leitfrage vor A | Vergleich nach B |
+|---|---|---|
+| [01a](unterricht/strategie/01a.json) und [01b](unterricht/strategie/01b.json) | Wer schützt d5? | Wann ist Blockieren besser als Schlagen? |
+| [02a](unterricht/strategie/02a.json) und [02b](unterricht/strategie/02b.json) | Können die Nachbarbauern d5 angreifen? | Was ändert der Durchbruch vor der Blockade? |
+| [03a](unterricht/strategie/03a.json) und [03b](unterricht/strategie/03b.json) | Wo beginnt die Bauernkette? | Welcher Verteidiger ist dazugekommen? |
+| [04a](unterricht/strategie/04a.json) und [04b](unterricht/strategie/04b.json) | Wie lange hält der Springer auf d5? | Welche neue Aufgabe findet er auf e4? |
+| [05a](unterricht/strategie/05a.json) und [05b](unterricht/strategie/05b.json) | Über welche Linie dringt der Turm ein? | Welcher Bauer sperrt die alte Route? |
+| [06a](unterricht/strategie/06a.json) und [06b](unterricht/strategie/06b.json) | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
+| [07a](unterricht/strategie/07a.json) und [07b](unterricht/strategie/07b.json) | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
+
+## Eigene Aufgaben
+
+Lernkarten greifen auf die geprüfte Fehlerkette zurück. Datum, Partiekennung und Zugnummer verorten die Aufgabe. Nach dem eigenen Versuch folgt eine Vergleichsstellung. Ohne geeignete eigene Stellung steht eine gekennzeichnete Beispielkarte bereit. Frühere private Karten bleiben gespeichert. Die Dateien in der Tabelle sind Beispiele für die Entwicklung.
 
 ## Fünf Stimmen
 

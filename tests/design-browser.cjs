@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#tvDevTitle',meldungen:'#bellSave',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepb',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepb',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#tvDevTitle',meldungen:'#bellSave',entwicklung:'#tvDevelopment .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -62,9 +62,9 @@ async function capture(browser,width,height,theme){
     window.api=async u=>u==='/api/matches'?[]:u.startsWith('/api/matches/')?d:{}
     setView('spiel');mtOpen(42,d);await new Promise(r=>setTimeout(r,50));scrollTo(0,0)})
    else if(tab==='lernprobe')await page.evaluate(()=>studyStart('intro'))
-   else if(tab==='lernfehler')await page.evaluate(()=>{studyStart('intro');studyA()})
-   else if(tab==='lernfrage'||tab==='lernantwort')await page.evaluate(last=>{studyStart('intro');studyA();studyA();if(last)studyA()},tab==='lernantwort')
-   else if(tab==='lernfolge')await page.evaluate(()=>{studyStart('intro');studyA();tap('a1');tap('a6');studyNext();studyA()})
+   else if(tab==='lernfehler')await page.evaluate(()=>{studyStart('intro');studyAnswer('pass')})
+   else if(tab==='lernfrage'||tab==='lernantwort')await page.evaluate(last=>{studyStart('intro');studyAnswer('pass');studyAnswer('pass');if(last)studyAnswer('pass')},tab==='lernantwort')
+   else if(tab==='lernfolge')await page.evaluate(()=>{studyStart('intro');studyA();tap('a1');tap('a6');studyNext();tap('a1');tap('a3')})
    else if(tab==='lerntipp')await page.evaluate(()=>{studyStart('intro');STUDY.i=2;studyLoad();studyA();studyA()})
    else if(tab==='lernloesung')await page.evaluate(()=>{studyA();studyNext()})
    else if(tab==='offen')await page.evaluate(()=>{HJ.s.study=HJ.s.study||{};HJ.s.study.mixedN=0;studyStart('open')})
@@ -74,12 +74,12 @@ async function capture(browser,width,height,theme){
    else if(tab==='fehlerfolge')await page.evaluate(()=>{studyStart('intro');STUDY.i=1;studyLoad();tap('a1');tap('a6');document.querySelector('#otext .studyFollow').click()})
    else if(tab==='pruefungshilfe')await page.evaluate(()=>{HJ.s.exVar={};studyStart('irina');studyTip()})
    else if(tab==='vergleich')await page.evaluate(()=>{ls.set('ot-hjlock','1');HSTEPS.forEach(s=>HJ.s.done[s.k]=1);HJ.s.exam={__init:1,ann:{erna:1,theo:1,fridolin:1,irina:1}};HJ.s.exVar={};document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove());studyStart('irina');tap('g7');tap('g6');studyNext()})
-   else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();studyA();studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
+   else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();tap('a1');tap('a3');studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
    else if(tab==='training')await page.locator('#tdPreview').click()
    else if(tab==='taktikplan')await page.evaluate(require('./tactic-fixture.cjs'))
    else if(tab==='partieplan')await page.evaluate(require('./game-plan-fixture.cjs'))
    else if(tab==='denkanstoss'){
-    await page.locator('#free-taktik').click()
+    await page.evaluate(()=>tvGo('tac'))
     await page.waitForFunction(()=>TC.state==='try')
     await page.evaluate(()=>{
      CO.on=true
@@ -216,7 +216,7 @@ async function capture(browser,width,height,theme){
     if(document.documentElement.scrollWidth>innerWidth+1)problems.push('Seite breiter als Bildschirm')
     const visible=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'
     if(view==='study'&&(![$('prepa'),$('prepb')].some(visible)||!visible($('board'))||$('preprow').getBoundingClientRect().bottom>(innerWidth===390?$('sw').getBoundingClientRect().top:innerHeight)))problems.push('Lernprobe oder Aktionen verdeckt')
-    if(view==='study'){const lb=$('olabel').textContent,tx=$('otext').textContent,want={pruefungshilfe:()=>STUDY.help&&$('otitle').textContent===T('exam.practice')&&tx.includes(T('exam.again')),lernfehler:()=>STUDY.help&&!STUDY.done&&tx===T('why.reply',{t:'a6'}),lernfrage:()=>!STUDY.done&&tx===T('err.free',{t:'a6'})&&!tx.includes(T('why.pawn',{t:'a6'})),lernantwort:()=>STUDY.help&&!STUDY.done&&tx===T('err.free',{t:'a6'}),offen:()=>!STUDY.done&&lb===T('open.ask')&&tx===''&&!hintSq&&STUDY.goal==='open',offenzug:()=>STUDY.follow&&STUDY.g.in_checkmate(),tausch:()=>!STUDY.done&&tx.startsWith(T('why.trade',{d:'b7'}))&&lb===T('learn.ask.trade')&&$('prepb').textContent===T('skill.queen'),tabu:()=>STUDY.follow&&STUDY.g.in_checkmate()&&tx==='a8 → a6 · d1 → d8'&&flip,fehlerfolge:()=>STUDY.follow&&tx==='a1 → a6 · b7 → a6'&&$('prepb').textContent===T('err.back'),vergleich:()=>STUDY.id==='finish'&&tx.startsWith(T('learn.compare.f7').slice(0,20))&&!flip,lernfolge:()=>STUDY.done&&lb===T('learn.clean'),lerntipp:()=>!STUDY.done&&tx===T('learn.tip.cover.k',{sq:'f6'})&&STUDY.g.fen().startsWith('7k/8/5KQ1'),lernloesung:()=>STUDY.shown&&lb===T('learn.shown'),lernabschluss:()=>STUDY.done&&tx.startsWith(T('learn.sol.mate.k.b',{to:'g7'}))&&!!document.querySelector('#otext .studyOffer')&&lb===trRaw('Gelöst – mit Hilfe.')}[window.__TAB]
+    if(view==='study'){const lb=$('olabel').textContent,tx=$('otext').textContent,want={pruefungshilfe:()=>STUDY.help&&$('otitle').textContent===T('exam.practice')&&tx.includes(T('exam.again')),lernfehler:()=>STUDY.help&&!STUDY.done&&tx===T('why.reply',{t:'a6'}),lernfrage:()=>!STUDY.done&&tx===T('err.free',{t:'a6'})&&!tx.includes(T('why.pawn',{t:'a6'})),lernantwort:()=>STUDY.help&&!STUDY.done&&tx===T('err.free',{t:'a6'}),offen:()=>!STUDY.done&&lb===T('open.ask')&&tx===''&&!hintSq&&STUDY.goal==='open',offenzug:()=>STUDY.follow&&STUDY.g.in_checkmate(),tausch:()=>!STUDY.done&&tx.startsWith(T('why.trade',{d:'b7'}))&&lb===T('learn.ask.trade')&&$('prepa').textContent===trRaw('Tipp')&&$('prepb').classList.contains('hide'),tabu:()=>STUDY.follow&&STUDY.g.in_checkmate()&&tx==='a8 → a6 · d1 → d8'&&flip,fehlerfolge:()=>STUDY.follow&&tx==='a1 → a6 · b7 → a6'&&$('prepb').textContent===T('err.back'),vergleich:()=>STUDY.id==='finish'&&tx.startsWith(T('learn.compare.f7').slice(0,20))&&!flip,lernfolge:()=>STUDY.done&&lb===T('learn.clean'),lerntipp:()=>!STUDY.done&&tx===T('learn.tip.cover.k',{sq:'f6'})&&STUDY.g.fen().startsWith('7k/8/5KQ1'),lernloesung:()=>STUDY.shown&&lb===T('learn.shown'),lernabschluss:()=>STUDY.done&&tx.startsWith(T('learn.sol.mate.k.b',{to:'g7'}))&&!!document.querySelector('#otext .studyOffer')&&lb===trRaw('Gelöst – mit Hilfe.')}[window.__TAB]
      if(want&&!want())problems.push('Lernprobe-Zustand falsch: '+lb+' / '+tx)}
     if(mode==='tactic'&&TC.state==='try'&&visible(document.querySelector('#prepa'))){
      const bar=document.querySelector('#sw').getBoundingClientRect()
@@ -472,7 +472,7 @@ async function capture(browser,width,height,theme){
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(f.named?!!$('tdnext')||!document.querySelector('.tdsay p').textContent.includes(f.text):$('tdnext')?.querySelector('b')?.textContent!==first.t)}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
-   if(tab==='training'){const cut=await page.evaluate(()=>[...document.querySelectorAll('.trTile .tdtx b,.trTile .tdtx small')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));if(cut.length)issues.push('Kachel abgeschnitten: '+cut.join(' | '))}
+   if(tab==='training'){const cut=await page.evaluate(()=>[...document.querySelectorAll('.classForms button,.classLinks .btn')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));if(cut.length)issues.push('Kachel abgeschnitten: '+cut.join(' | '))}
    if(tab==='training'){const r=await page.evaluate(()=>{if(document.querySelector('.trAim')?.textContent!==tdGoal(tdPlan().tasks.find(t=>!t.done)))return'Lernziel passt nicht';if(document.querySelector('#today .trScene,#today .tdhi'))return'zweite Bildfläche oder Begrüßung';const f=document.querySelector('#trainingFirst');if(!f)return'erste Aktion fehlt'
      const lim=innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight;scrollTo(0,0);const b=f.getBoundingClientRect();return b.bottom>lim?'erste Aktion nicht ohne Scrollen sichtbar':''});if(r)issues.push('Trainieren: '+r)}
    if(['lernprobe','analyseuebung'].includes(tab)){
@@ -504,34 +504,27 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
    // 1.64.0: Sprunglink ohne Scrollen, Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
-   if(tab==='training'){const r=await page.evaluate(()=>{scrollTo(0,0);const j=$('trJumpFree');if(!j)return'Sprunglink fehlt';const b=j.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(b.bottom>lim||b.top<0)return'Sprunglink nicht ohne Scrollen sichtbar';if(document.querySelectorAll('#trainingFree .trGroup').length!==3)return'Gruppen fehlen';return''});if(r)issues.push(r)
-    if(width<600){
-     for(const w of [320,390,430]){
-      await page.setViewportSize({width:w,height})
-      const bad=await page.evaluate(()=>{
-       const tiles=[...document.querySelectorAll('#trainingFree .trTile')].filter(e=>e.getClientRects().length)
-       return tiles.length!==8||new Set(tiles.map(e=>e.getBoundingClientRect().left)).size!==2||
-        tiles.some(e=>e.scrollWidth>e.clientWidth+1||e.offsetHeight<44||e.offsetHeight>96)||document.documentElement.scrollWidth>innerWidth+1||
-        document.querySelector('#today .trainingYear').offsetHeight||document.querySelectorAll('.trWeek>span').length!==7
-      })
-      if(bad)issues.push('Mobiles Trainingsraster '+w)
-     }
-     await page.setViewportSize({width,height})
-     const explain=page.locator('#trExplain')
-     await explain.click()
-     if(await page.locator('.trTile small:visible').count()<8||await page.evaluate(()=>[...document.querySelectorAll('.trTile small')].some(e=>e.scrollWidth>e.clientWidth+1)))issues.push('Beschreibung unvollständig')
-     await explain.click()
-     if(await page.locator('.trTile small:visible').count())issues.push('Beschreibung bleibt offen')
-     const plan=page.locator('#trPlanList')
-     if(await plan.isVisible())issues.push('Plan startet aufgeklappt')
-     await page.locator('#trPlanToggle').click()
-     if(!await plan.isVisible()||!await page.locator('#trCue').isVisible())issues.push('Plan bleibt verborgen')
-     await page.locator('#trPlanToggle').click()
+   if(tab==='training'){
+    for(const w of width<600?[320,390,430]:[width]){
+     await page.setViewportSize({width:w,height})
+     const bad=await page.evaluate(()=>{
+      const tiles=[...document.querySelectorAll('#trainingFree .classForms button,#trainingFree .trTile')]
+      const defects=[]
+      if(tiles.length!==9)defects.push('Kacheln '+tiles.length)
+      for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
+      if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
+      if(document.querySelector('#trainingFree :is(details,select,[role=menu])'))defects.push('Auswahl')
+      if(document.querySelectorAll('#classWeek .trWeek>span').length!==7)defects.push('Woche')
+      return defects
+     })
+     if(bad.length)issues.push('Unterricht '+w+' '+JSON.stringify(bad))
     }
+    await page.setViewportSize({width,height})
+
     await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
-     if(STUDY.id==='take'&&!STUDY.done&&$('prepb').textContent!==T('skill.knight'))return'Springer fehlt'
+     if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
      if(two!==!!vis(co))return'Mentorzeile '+(two?'fehlt':'überflüssig');if(document.querySelectorAll('#board').length!==1)return'zweites Brett';
      if(two){const bd=$('board').getBoundingClientRect(),c=co.getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
    if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
@@ -645,15 +638,7 @@ async function capture(browser,width,height,theme){
   if(tab==='wiedereinstieg'){
    try{
     const before=await page.evaluate(()=>ls.get('ot-spsave',''))
-    if(await page.locator('#trainingStart').isVisible())throw Error('Tagesplan vor Einzelstellung')
-    const summary=page.locator('.trAlternative > summary')
-    if(await summary.count()){
-     await summary.click()
-     await page.locator('#trainingStart').waitFor()
-     await page.waitForFunction(()=>!$('bellPractice').classList.contains('pri')&&$('trainingStart').classList.contains('pri'))
-     await summary.click()
-     await page.locator('#bellPractice.pri').waitFor()
-    }
+    if(!await page.locator('#bellPractice').isVisible()||await page.locator('.trAlternative').count())throw Error('Einzelstellung fehlt')
     await page.locator('#bellPractice').click()
     await page.locator('#trainingBack').waitFor()
     if(!await page.evaluate(()=>view==='study'&&STUDY.ids.length===1))failures.push([file,'Keine Einzelstellung'])
@@ -682,10 +667,12 @@ async function capture(browser,width,height,theme){
    if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
    if(document.querySelector('#scur .vgbox,#scur [data-vg]'))throw Error('Übung in der Spielauswahl')
    goTab('train')
+   if(document.querySelector('#trainingFree .vgbox'))throw Error('Vorgabe im Training')
+   HJ.open=null;goTab('held')
   })
-  const box=page.locator('#trainingFree [data-group=apply] .vgbox')
-  if(await box.count()!==1||await box.evaluate(el=>el.open))throw Error('Trainingsgruppe fehlt oder offen')
-  await box.locator('summary').click()
+  const box=page.locator('.classSide .vgbox')
+  if(await box.count()!==1||await box.evaluate(el=>!!el.closest('details')))throw Error('Trainingsgruppe fehlt oder versteckt')
+
   if(await box.locator('[data-vg]:visible').count()!==4||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Stufen unvollständig oder zu breit')
   await box.locator('[data-vg=n]').click()
   await page.locator('#ngno').click()
@@ -784,7 +771,7 @@ async function breiten(browser){
  await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
  try{
   await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdPreview').click()
-  await page.locator('#free-taktik').click();await page.waitForFunction(()=>TC.state==='try')
+  await page.evaluate(()=>tvGo('tac'));await page.waitForFunction(()=>TC.state==='try')
   const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
   await page.locator('#prepa').focus()
   const s0=await st()
@@ -831,16 +818,25 @@ async function breiten(browser){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
+  if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}
+  if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){console.error(e.stack);failures.push(['Unterrichtsbilder',e.stack])}
   await require('./pgn-browser.cjs')(browser,out)
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)
   if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
   if(!process.env.ONLY){await prologue(browser,390,844,'dark')
-  await breiten(browser);await require('./cards-browser.cjs')(browser)}
+  await breiten(browser)}
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))
   fs.writeFileSync(path.join(out,'index.html'),'<!doctype html><meta charset="utf-8"><title>Schachtrainer – Designprüfung</title><style>body{font:16px system-ui;margin:2em}section{display:grid;grid-template-columns:1fr 1fr;gap:1em}img{width:100%}figure{margin:0}</style>'+
+   '<h1>Unterricht</h1><p>Simulierte Konten in Chromium. Bilder zum Vergrößern auswählen.</p>'+
+   [390,1280,320,430].map(w=>'<h2>'+w+' px</h2><section>'+['1-plan','2-frage','3-antwort','4-analyse'].map((step,i)=>['light','dark'].map(theme=>{
+    const f='unterricht-'+w+'-'+theme+'-'+step+'.jpg'
+    if(!fs.existsSync(path.join(out,f)))return ''
+    const label=['Übersicht','Vorderseite','Rückseite','Partieanalyse'][i]+' · '+(theme==='light'?'Hell':'Dunkel')
+    return '<figure><figcaption>'+label+'</figcaption><a href="'+f+'"><img alt="'+label+'" src="'+f+'"></a></figure>'
+   }).join('')).join('')+'</section>').join('')+
    Object.keys(views).map(tab=>'<h2>'+tab+'</h2><section>'+gallery.filter(f=>f.startsWith(tab+'-')).map(f=>'<figure><figcaption>'+f+'</figcaption><a href="'+f+'"><img src="'+f+'"></a></figure>').join('')+'</section>').join(''))
   fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(failures,null,2))
  }

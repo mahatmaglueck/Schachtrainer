@@ -130,16 +130,12 @@ function trainingOptions(){
  const mot=TV.sk?.W?.mot||{}
  const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
  return [
-  // Gruppe: basics = Grundlagen, apply = Anwendung, prep = Vorbereitung. Lernprobe und eigene Fehler mit verschiedenen Icons.
-  // 1.76.0 (06): Untertitel nennen das Lernziel; Zusatzangaben (Wertung, Fortschritt, Fehlerart) als zweite Zeile.
-  ['study','swords',T('learn.title'),T('tile.goal.study'),()=>studyStart(studySet()),'basics',studySummary()],
-  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;tvGo('tac')},'basics'],
-  ['endspiel','rook',T('sub.endgames'),T('tv.l.endhead'),()=>tvGo('end'),'basics'],
-  ['own','target',T('own.title'),T('tile.goal.own'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+kind)},'apply',mot[kind]?ownFilter(kind):''],
-  ['game','chart',stT(['Partieanalyse','Game analysis']),T('tile.goal.game'),()=>tvGo('games'),'apply'],
-  ['open','compass',T('open.tile'),T('tile.goal.open'),()=>studyStart('open'),'apply',T('open.sub')],
-  ['auto','book',T('sub.openings'),T('train.repertoire'),()=>tvGo('open'),'prep'],
-  ['gegner','search',stT(['Gegner vorbereiten','Prepare for opponent']),T('train.prepare'),()=>setView('gegner'),'prep']
+  ['auto','book',T('theme.opening'),T('train.repertoire'),()=>tvGo('open'),'basics'],
+  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;if(TC.p?.lp||TC.p?.own){TC.p=null;TC.state='idle'}tvGo('tac')},'basics'],
+  ['endspiel','rook',T('sub.endgames'),T('class.end'),()=>tvGo('end'),'basics'],
+  ['own','target',T('class.errors'),T('class.retry'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+(chainCur()?.t||kind))},'apply'],
+  ['game','chart',stT(['Partieanalyse','Game analysis']),T('class.game'),()=>guard(()=>goPartien()),'apply'],
+  ['gegner','search',T('class.opponent'),T('class.style'),()=>setView('gegner'),'apply']
  ]
 }
 function trainingLaunch(item){
@@ -171,7 +167,10 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- if(v==='taktik'&&epRun){
+ if(v==='taktik'&&TC.inject?.lp?.travel){
+  $('trainingBack').textContent=T('journey.side')
+  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+ }else if(v==='taktik'&&epRun){
   $('trainingBack').textContent=T('journey.special')
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
@@ -222,58 +221,45 @@ function bellPracticeItem(kind){
 function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  const repeats=[];studyExtras(repeats)
  const options=trainingOptions(),good=tasks.filter(t=>t.done).length
- const jump=`<p class="trJump">${first?`<button type="button" class="pvlink trMobile" id="trPlanToggle" aria-expanded="false" aria-controls="trPlanList trCue">${esc(T('train.plan'))} ${icon('chevron')}</button>`:''}<button type="button" class="pvlink" id="trJumpFree"><span class="tvDesktop">${esc(stT(['Direkt zum freien Training','Go to free practice']))}</span><span class="trMobile">${esc(T('train.free'))} ${icon('chevron')}</span></button></p>`
- const reason=first&&(first.practice?first.f:tdReason(first))
- const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><details><summary class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</summary><ol class="tdlist">${tdRows(tasks,0,null)}</ol></details>${jump}</div></section>`:tasks.length?`<section class="trainingTasks">
+ const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(T('class.practice'))} ${icon('chevron')}</button></p>`
+ const state=lpLoad(),probe=state.probe
+ const placement=probe&&!probe.finished?!probe.active:lpPlacement(state)
+ const offer=placement?`<button type="button" class="pvlink" id="lpProbe">${esc(T(probe&&!probe.finished?'lp.resume':'prof.begin'))}</button>`:''
+ const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><p class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</p>${jump}${offer}</div></section>`:tasks.length?`<section class="trainingTasks">
  <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
  <div class="trPlan tdplan"><div class="trGoal">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
+ <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(co.n)} · ${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
  </div>
  <div class="trSteps">
  <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
  <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
  <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
- <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
- ${reason&&!say.includes(reason)?`<details class="openingMore"><summary>${esc(T('path.reason'))}</summary>${esc(reason)}</details>`:''}
- ${jump}<ol class="tdlist" id="trPlanList">${tdRows(tasks,0,first)}</ol>
+ <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved||first.probe?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
+ ${jump}${offer}
  </div></div></section>`:''
- const groups=['basics','apply','prep'].map(g=>`<div class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${options.filter(o=>o[5]===g).map(([id,ic,title,sub,,,meta])=>`<button type="button" id="free-${id}" class="trTile" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small>${meta?`<small class="trMeta">${esc(meta)}</small>`:''}</span></button>`).join('')}</div></div>`).join('')
- const ext=tasks.length?'':jump
+ const today=trainingDay(Date.now()),days=trainingHistory(today)
+ const links=options
+ const groups=['basics','apply'].map(g=>`<section class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${links.filter(o=>o[5]===g).map(([id,ic,title,sub])=>`<button type="button" class="trTile" id="free-${id}" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>`).join('')
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
  ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
- ${bellPractice&&first?`<details class="trAlternative"><summary>${esc(T('train.plan'))}</summary>${plan}</details>`:plan}${ext}
+ ${plan||jump+offer}
+ <button type="button" class="trainingHero" id="classWeek"><span>${icon('flame')} ${trainingStreak(days,today)} · ${esc(T('class.calendar'))}</span><span class="trWeek">${trainingWeek(today,days)}</span></button>
  ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
- <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('train.free'))}</h3><button type="button" class="trMobile pvlink" id="trExplain" aria-expanded="false">${esc(trRaw('Beschreibung'))} ${icon('chevron')}</button>${lpOptions()}${groups}</section>
- ${trainingHero(true)}`
- if(repeats.length)mobileDetails(el.querySelector('.trRepeat .tdlist'),'trRepeatChoices',el.querySelector('.trRepeat h3'))
+ <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('class.practice'))}</h3>${lpOptions()}
+ ${groups}</section>`
  lpOptionsBind(el)
- trainingCalendar(el)
+ $('classWeek').onclick=()=>trainingCalendar(hjModal('classYear',esc(T('class.calendar')),trainingHero()))
  stgApply()
- if($('bellPractice')){
-  const alternative=el.querySelector('.trAlternative')
-  const entry=$('bellPractice'),start=$('trainingStart')
-  const sync=()=>{
-   entry.classList.toggle('pri',!alternative?.open)
-   start?.classList.toggle('pri',!!alternative?.open)
-  }
-  if(alternative)alternative.ontoggle=sync
-  sync()
-  $('bellPractice').onclick=()=>{
-   const item=bellPractice
-   if(!item||view!=='training')return
-   bellPractice=null
-   trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
-  }
+ if($('bellPractice'))$('bellPractice').onclick=()=>{
+  const item=bellPractice
+  if(!item||view!=='training')return
+  bellPractice=null
+  trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
  }
- const explain=$('trExplain')
- explain.onclick=()=>explain.setAttribute('aria-expanded',String(explain.getAttribute('aria-expanded')!=='true'))
- const toggle=$('trPlanToggle')
- if(toggle)toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'))
+ if($('lpProbe'))$('lpProbe').onclick=()=>lpSetBudget(12)
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
- for(const [id,,,,go] of options)$('free-'+id).onclick=()=>trainingLaunch({go})
+ for(const [id,,,,go] of links)$('free-'+id).onclick=()=>trainingLaunch({go})
  const entries=tasks.concat(repeats)
  el.querySelectorAll('button.tdrow[data-i]').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
- const free=el.querySelector('#trainingFree')
- vgTraining(free.querySelector('[data-group="apply"]'))
 }

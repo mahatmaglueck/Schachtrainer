@@ -52,11 +52,12 @@ function nbTile(e){
 }
 /* Liste unter Karte bzw. Kapitel. chId: nur die Abenteuer dieses Kapitels */
 function nbList(el,chId){
- const items=nbItems(chId).filter(e=>e.kind!=='season');if(!items.length)return
+ const items=nbItems(chId).filter(e=>e.kind!=='season')
  const box=document.createElement('section')
  box.className='nbList'
  box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
  mobileDetails(box.querySelector('.jrExtra'),'nbChoices',box.querySelector('h3'))
+ lessonSide(box)
  el.appendChild(box)
  hjImgs(box)
  box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
