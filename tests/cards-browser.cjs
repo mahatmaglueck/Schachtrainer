@@ -219,7 +219,7 @@ module.exports.gallery=async function(browser,out){
    }),[1,2,1])
    await p.evaluate(()=>{
     ls.set('ot-hjlock','0');ls.set('ot-coach','fridolin');CO.id='fridolin'
-    HJ.s.elo=800;SP.c='vera';HJ.open=null;HJ.diary=false;goTab('held')
+    HJ.s.pro=true;HJ.s.elo=800;SP.c='vera';HJ.open=null;HJ.diary=false;goTab('held')
    })
    const side=p.locator('.classSide')
    await side.waitFor()
