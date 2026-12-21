@@ -54,7 +54,7 @@ async function tacNext(){
  let mt=null;try{mt=epRun?null:hjMisTheme()}catch(e){stErr(e)}TC.mt=mt;TC.focus=mt||TC.theme;
  try{const p=await api(`/api/tactics/next?theme=${encodeURIComponent(mt||TC.theme)}&level=${mt?'auto':TC.level}`);if(serial!==TC.request||mode!=='tactic')return;TC.p=p}catch(e){if(serial!==TC.request||mode!=='tactic')return;if(mt){try{TC.mt=null;TC.focus=null;TC.p=await api(`/api/tactics/next?theme=&level=auto`)}catch(e2){TC.state='err';TC.msg=e2.message;draw();return}}else{TC.state='err';TC.msg=e.message;draw();return}}
  }
- TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.pieceShown=false;TC.hintStage=0;TC.hinted=false;TC.help=false;TC.done=false;
+ TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.pieceShown=false;TC.hintStage=0;TC.hinted=!!TC.p.lp?.previewed;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
  setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;
  if(TC.p.lp?.travel){
@@ -350,7 +350,7 @@ async function tacDone(ok,from){
   else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   else if(c.rule!=null&&!c.pace){
    TC.msg+='<br>'+esc(T('lp.limit'+c.rule))
-   if(ok){
+   if(ok&&!c.previewed){
     const s=lpLoad(),rules=s.rules||={}
     rules[c.rule]=lpSchedule(rules[c.rule],TC.help||TC.hinted?1:3,hjToday())
     s.ruleIndex=((s.ruleIndex||0)+1)%22;lpStore(s)

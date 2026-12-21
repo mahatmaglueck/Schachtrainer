@@ -37,8 +37,8 @@ Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`
 
 | Einstieg | Schüler sieht unmittelbar | Auflösung |
 |---|---|---|
-| Lernkarten | Persönlichen Titel, Trainerkommentar, Brett, Farbe am Zug und eine Frage | Nach dem Versuch erklärt die Rückseite den eigenen Zug und die gegnerische Antwort. „Lösung ansehen“ ist jederzeit als Hilfe erkennbar. |
-| Faustregel | Einen Grundsatz und eine konkrete Stellung mit Auftrag | Die Rückseite zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
+| Lernkarten | Die Stellung nach dem gegnerischen Zug als Titelbild, Zugrecht, kurze Frage und „Umdrehen“ | Lösung und Erklärung erst auf der Rückseite. Varianten lassen sich Zug für Zug ansehen. |
+| Faustregeln | Stellung und Frage ohne vorweggenommene Regel | Auf der Rückseite stehen die Regel, ein Beispielzug und die Grenze der Regel. |
 | Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
 | Wochenleiste | Den Jahreskalender als benannten Dialog | Escape oder „Schließen“ führt zum Auslöser zurück. |
 

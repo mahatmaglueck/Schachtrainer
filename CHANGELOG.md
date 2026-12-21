@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.87.0 – 2026-12-21
+- Lernkarten und Faustregeln beginnen mit einer Stellung und einer kurzen Frage. Erst „Umdrehen“ zeigt die Lösung.
+- Vier Selbsteinschätzungen bestimmen die Wiederholung. Brettübungen mit gezeigter Lösung zählen als unterstützt.
+
 ## 1.86.0 – 2026-12-20
 - Unterricht mit drei direkten Brettaufgaben, Wochenleiste und Kalenderdialog.
 - Persönliche Notizen, Schlagentscheidungen am Brett und freie Übungen auf der Reise.

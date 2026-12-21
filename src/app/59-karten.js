@@ -62,6 +62,9 @@ function lpStatus(r){
  if(lpReady(r))return 'lp.solid'
  return r?.placed?'lp.provisional':'lp.practice'
 }
+function recallDue(entry,day=hjToday(),now=Date.now()){
+ return !entry||(entry.again?entry.again<=now:entry.next<=day)
+}
 function lpActive(id,row){
  return ![1,2,3,4,5,6,15,39,45].includes(id)||!!row[4]
 }
@@ -93,7 +96,7 @@ function lpPlan(s,today,needs){
   for(const [i,[key,,,level]] of LP_DECK[id].entries()){
    if(blocked.has(key)&&!s.cards[key])continue
    const old=s.cards[key],card={id,i,key,diff:Math.abs(rating-level),next:old?.next}
-   if(old?.day===today||old&&old.id!==id)continue
+   if(old?.day===today||old&&old.id!==id||!recallDue(s.recall?.['card-'+key],today))continue
    if(old){if(old.next<=today)due.push(card);continue}
    if(!lpActive(id,LP_DECK[id][i])||(counts[id]||0)>=3)continue
    const item=[...priority.values()].find(x=>x.skill===LP_SKILLS[id-1].id&&(!x.key||x.key===key))
@@ -256,22 +259,24 @@ function lpBudget(tasks){
  }
  return result.length?result:tasks.filter(t=>t.done)
 }
-function lpFree(id){
+function lpFree(id,deck=false){
  const s=lpLoad(),day=hjToday()
  const excluded=new Set([...(s.probe?.finished?[]:s.probe?.cards||[]),...(tdPlan().P.tasks.find(t=>t.action==='lp')?.cards||[])].map(c=>c.key))
- const pool=LP_DECK[id].filter(r=>lpActive(id,r)&&!excluded.has(r[0]))
+ const pool=LP_DECK[id].filter(r=>lpActive(id,r)&&!excluded.has(r[0])&&(!deck||recallDue(s.recall?.['card-'+r[0]])))
  const rows=pool.filter(r=>!s.cards[r[0]]||s.cards[r[0]].id===id)
  // Ein bereits in einem anderen Thema belegtes Motiv nur frei wiederholen.
  if(!rows.length)rows.push(...pool)
- const priority=r=>s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
+ const priority=r=>deck&&s.recall?.['card-'+r[0]]?.s?-1:s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
  rows.sort((a,b)=>priority(a)-priority(b)||a[3]-b[3])
  const cards=rows.slice(0,tdMethod().id==='erna'?1:3).map(r=>({id,key:r[0],free:true}))
  if(!cards.length){
+  if(deck)return false
   const task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
   return task?trainingLaunch(task):goTab('train')
  }
  lpFreeRound={cards,target:cards.length,solved:0}
  trainingLaunch({action:'lp',go:()=>lpLaunch(lpFreeRound)})
+ return true
 }
 let lpFreeRound=null
 function lpIntroduction(id){
@@ -285,7 +290,7 @@ function lpOptions(){
  </div>`
 }
 function lpOptionsBind(el){
- for(const [id,go] of [['lpStart',lessonCards],['classRule',()=>lpExample(lessonRule())],['free-study',()=>lessonCapture()]]){
+ for(const [id,go] of [['lpStart',lessonCards],['classRule',lessonRuleStart],['free-study',()=>lessonCapture()]]){
   const b=el.querySelector('#'+id)
   b.classList.toggle('selected',id===lastLesson)
   b.onclick=()=>{
@@ -329,7 +334,7 @@ function lpSetBudget(n,plan){
   $('trainingStart')?.focus()
 }
 function lpPlacement(s){
- const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])
+ const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...Object.keys(s.recall||{}).filter(k=>k.startsWith('card-')).map(k=>k.slice(5)),...tdEvents().items.map(e=>e.puzzle)])
  for(const id of [1,2,3,4,5,6,7,8,9,12,16,20]){
   const i=LP_DECK[id].findIndex(x=>lpActive(id,x)&&!seen.has(x[0]))
   if(i<0)return null

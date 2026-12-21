@@ -8,34 +8,38 @@ function lessonTopics(){
  return ids.filter(id=>LP_DECK[id]?.length)
 }
 function lessonCards(){
- const s=lpLoad(),task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
- if(task?.probe)return trainingLaunch(task)
- const repeat=Object.entries(s.lessons||{}).filter(([k,v])=>/^capture-[01]$/.test(k)&&v.next<=hjToday()).sort((a,b)=>a[1].next.localeCompare(b[1].next))[0]
- if(repeat)return lessonCapture(0,Number(repeat[0].slice(-1)))
- const ids=lessonTopics(),due=Object.values(s.cards).filter(c=>c.next<=hjToday()&&ids.includes(c.id)).sort((a,b)=>a.next.localeCompare(b.next))[0]
+ const s=lpLoad(),day=hjToday()
+ const ids=lessonTopics()
+ const ready=key=>recallDue(s.recall?.['card-'+key])
  const own=chainCur()
- if(own&&chainNext(own)==='cmp')return chainRun('cmp')
  const position=own&&chainCheck(own,own.color)
- if(position&&['orig','rep','again'].includes(chainNext(own))){
+ const key=position&&'own-'+own.game+'-'+position.fen().split(' ')[5]
+ if(position&&ready(key)&&['orig','rep','again'].includes(chainNext(own))){
   const id=({hang:8,mate:9,mated:21})[own.t]||43
-  return lessonStart({id:'own-'+own.game+'-'+position.fen().split(' ')[5],fen:own.fen,moves:own.pre+' '+own.best,
+  return lessonStart({id:key,fen:own.fen,moves:own.pre+' '+own.best,
    lp:{id,privateCard:true,chain:{sig:HJ.s.chain.cur,step:chainNext(own)},source:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)})+' · #'+own.game+' · '+T('mt.card.move',{n:position.fen().split(' ')[5]}),mine:own.mine,number:1,total:1}})
  }
- if(task)return trainingLaunch(task)
- if(!due&&s.personal?.length&&!((s.cursor||0)%2)){
-  const card=s.personal[((s.cursor||0)/2)%s.personal.length]
-  s.cursor=(s.cursor||0)+1;lpStore(s)
-  return lessonStart(card)
- }
- if(s.personal?.length&&!due){s.cursor++;lpStore(s)}
- lpFree(due?.id||ids.find(id=>lpRefresh(s.skills[id]))||ids.find(id=>!lpReady(s.skills[id]))||ids[0])
+ const due=Object.entries(s.recall||{}).filter(([k,x])=>k.startsWith('card-')&&x.s&&ids.includes(x.id)&&recallDue(x))
+  .sort((a,b)=>a[1].next.localeCompare(b[1].next))
+ const personal=(s.personal||[]).find(p=>ready(p.id))
+ if(personal&&!due.length)return lessonStart(personal)
+ const previous=Object.values(s.cards).filter(x=>x.next<=day&&ids.includes(x.id)).sort((a,b)=>a.next.localeCompare(b.next))
+ const order=new Set([...due.map(([,x])=>x.id),...previous.map(x=>x.id),...ids.filter(id=>lpRefresh(s.skills[id])),...ids.filter(id=>!lpReady(s.skills[id])),...ids])
+ for(const id of order)if(lpFree(id,true))return
+ if(personal)return lessonStart(personal)
+ hjToast(T('srs.none'))
 }
 function lessonRule(){
  const s=lpLoad(),i=s.ruleIndex||0
- const due=Object.keys(s.rules||{}).filter(k=>+k>=0&&+k<22&&s.rules[k].next<=hjToday()).sort((a,b)=>s.rules[a].next.localeCompare(s.rules[b].next))
- if(due.length)return +due[0]
  const start=({erna:2,gustav:1,theo:3,fridolin:12,irina:17})[tdMethod().id]||0
- return (start+i)%22
+ const record=k=>s.recall?.['rule-'+k]||s.rules?.[k]
+ const pool=Array.from({length:22},(_,n)=>(start+i+n)%22).filter(k=>recallDue(record(k)))
+ return pool.sort((a,b)=>(record(a)?.next||'9999').localeCompare(record(b)?.next||'9999'))[0]
+}
+function lessonRuleStart(){
+ const i=lessonRule()
+ if(i==null)return hjToast(T('srs.none'))
+ lpExample(i)
 }
 function lessonStart(p){
  TC.state='idle';TC.mt=null;TC.p=null
