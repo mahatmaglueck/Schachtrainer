@@ -70,7 +70,12 @@ function lessonCapture(index=0){
  ]
  const order=advanced?[1,2,4,3]:[0,1,3],n=order[index]
  const [fen,pre,move,capture,reply]=pair[n]
- lessonStart({id:'capture-'+n,fen,moves:pre+' '+move,lp:{id:14,capture,reply,number:index+1,total:order.length}})
+ lessonStart({id:'capture-'+n,fen,moves:pre+' '+move,lp:{id:14,capture,reply,mixed:advanced,number:index+1,total:order.length}})
+}
+function lessonNextLabel(c){
+ if(c.travel)return T('journey.side')
+ if(c.number<c.total)return T('class.again')
+ return T(c.mixed?'open.tile':'train.back')
 }
 function lessonTry(u,m,g,c){
  if(!m)return

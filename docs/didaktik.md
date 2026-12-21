@@ -9,7 +9,7 @@ Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tages
 | Schlagentscheidung | Trainieren → Schlagen oder warten? | Zurück zu Trainieren. Die Vergleichsserie ist eine Übung. Die gesonderte Tagesaufgabe bleibt im Plan. |
 | Taktik | Empfehlung im Tagesplan oder Motiv beim Mentor auf der Reise | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
 | Endspiel | Tagesplan oder freie Partie mit Uhr in den Nebenabenteuern | Die Reise speichert einen eigenen lokalen Spielstand. |
-| Gemischte Aufgaben | Auswahl durch den Trainer, dazu wechselnde Motive auf der Reise | Der alte freie Dreierblock ist kein eigener Menüpunkt mehr. |
+| Gemischte Aufgaben | Bei Theo, Fridolin und Irina nach der letzten gelösten Schlagaufgabe „Gemischte Aufgaben“ wählen | Drei wechselnde Aufgaben im Unterricht. Über „Zurück“ kann der Schüler auch direkt zum Plan wechseln. |
 | Eigene Fehler | Direktlink unter Trainieren und persönliche Stellung bei vorliegender Fehlerkette | Zurück zum Training. „Meine Partien“ im Profil enthält die Quelle. |
 | Partieanalyse | Direktlink und Profil → Meine Partien | Bestehende Partienablage und Analyse. |
 | Repertoire | Direktlink unter Trainieren | Zurück zum Training. |

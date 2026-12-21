@@ -121,6 +121,16 @@ module.exports=async function cards(browser){
   }
   await p.locator('#lpStart').waitFor()
   assert.deepEqual(await p.evaluate(()=>[lpLoad().minutes,lpLoad().probe.solved]),[0,1])
+  await p.evaluate(()=>{
+   ls.set('ot-coach','fridolin');CO.id='fridolin'
+   lessonCapture(3)
+  })
+  await p.waitForFunction(()=>TC.p?.lp?.mixed&&TC.state==='try')
+  await p.evaluate(()=>{tacTap('h5');tacTap('h4')})
+  assert(await p.evaluate(()=>TC.done&&TC.p.lp.number===TC.p.lp.total&&$('navnext').textContent.includes(T('open.tile'))))
+  await p.locator('#prepb:visible, #navnext:visible').first().click()
+  assert(await p.evaluate(()=>view==='study'&&STUDY.kind==='open'&&STUDY.ids.length===3))
+  await p.locator('#trainingBack').click()
   assert.deepEqual(results,[])
   assert.deepEqual(errors,[])
   console.log('PASS: fünf persönliche Karten im mobilen Browser ohne Taktikwertung')
