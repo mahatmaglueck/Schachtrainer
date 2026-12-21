@@ -830,6 +830,13 @@ async function breiten(browser){
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))
   fs.writeFileSync(path.join(out,'index.html'),'<!doctype html><meta charset="utf-8"><title>Schachtrainer – Designprüfung</title><style>body{font:16px system-ui;margin:2em}section{display:grid;grid-template-columns:1fr 1fr;gap:1em}img{width:100%}figure{margin:0}</style>'+
+   '<h1>Unterricht</h1><p>Simulierte Konten in Chromium. Bilder zum Vergrößern auswählen.</p>'+
+   [390,1280,320,430].map(w=>'<h2>'+w+' px</h2><section>'+['1-plan','2-frage','3-antwort','4-analyse'].map((step,i)=>['light','dark'].map(theme=>{
+    const f='unterricht-'+w+'-'+theme+'-'+step+'.jpg'
+    if(!fs.existsSync(path.join(out,f)))return ''
+    const label=['Übersicht','Vorderseite','Rückseite','Partieanalyse'][i]+' · '+(theme==='light'?'Hell':'Dunkel')
+    return '<figure><figcaption>'+label+'</figcaption><a href="'+f+'"><img alt="'+label+'" src="'+f+'"></a></figure>'
+   }).join('')).join('')+'</section>').join('')+
    Object.keys(views).map(tab=>'<h2>'+tab+'</h2><section>'+gallery.filter(f=>f.startsWith(tab+'-')).map(f=>'<figure><figcaption>'+f+'</figcaption><a href="'+f+'"><img src="'+f+'"></a></figure>').join('')+'</section>').join(''))
   fs.writeFileSync(path.join(out,'errors.json'),JSON.stringify(failures,null,2))
  }

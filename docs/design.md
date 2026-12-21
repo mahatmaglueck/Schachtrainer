@@ -463,7 +463,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 
 ### Vorgaben und Lernpartien
 
-„Schritt für Schritt“ steht ausschließlich unter „Trainieren“ → „Freies Training“ → „Anwendung“. Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheint die Übung eingeklappt. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
+„Schritt für Schritt“ steht ausschließlich unter „Reise“ → „Nebenabenteuer“. Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheinen die vier direkten Möglichkeiten. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
 
 ### 1.82 · Eine Hauptaufgabe je Ansicht
 
@@ -493,7 +493,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Ein erreichter Meilenstein behält sein Datum. Für die spätere Anwendung nur belegte Chancen aus den letzten fünf auswertbaren Partien innerhalb von 28 Tagen zeigen. Ohne spätere Gelegenheit keine Quote anzeigen.
 
 ### Freie Lernkarten und Nachweise
-- Unter Trainieren → Frei trainieren stehen „Persönliche Lernkarten“, Themenauswahl und Start oberhalb der drei Übungsgruppen. Auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar lassen. Der mobile Sprunglink führt dorthin. Lernprobe, Zeitwahl, Faustregeln und Zeitübungen haben getrennte Bedienelemente.
+- Die drei Unterrichtstasten und beide Kartengruppen bleiben auch bei ausgeschaltetem oder abgeschlossenem Plan sichtbar. Der mobile Sprunglink führt dorthin. Die Lernprobe wird im Tagesplan fortgesetzt.
 - Freie Runden verwenden das Hauptbrett. Zurück führt zum Training. Eine freie Runde ändert weder die Taktikwertung noch die Position einer pausierten Lernprobe. Eigene Aufgaben aus Partien haben weiterhin ihren eigenen Einstieg.
 - Eine vorläufige Einordnung öffnet Folgeübungen. Für aktuelle Sicherheit zählen die letzten Versuche einschließlich Wiederholungen. Bei Auffrischungsbedarf bleiben frühere Freischaltungen erhalten. Kein Nachweis aus vorgegebenen Zielfeldern.
 - Vergleiche aus Partien nur für tatsächlich erkannte Motive und hinreichend viele Gelegenheiten auf beiden Seiten des Vergleichs. Fehlende Daten explizit kennzeichnen.

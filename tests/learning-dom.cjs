@@ -2091,7 +2091,7 @@ function checkTiles176(w){
  assert.equal(q('#free-open,#trainingFree .stgl'),null)
 
  // Ziele der Aktionen bleiben
- assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'study:basics,taktik:basics,endspiel:basics,own:apply,game:apply,open:apply,auto:prep,gegner:prep')
+ assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'auto:basics,taktik:basics,endspiel:basics,own:apply,game:apply,gegner:apply')
  }finally{run(`setView(${JSON.stringify(keep)})`)}
 }
 // 1.76.0 – TODO 3 A: Kategorie und Auswahl (01), laufender Import (02), Fehler und Wiederholung (03), Engine-Hinweis (04), mobile Auswahl (05)
@@ -2146,11 +2146,11 @@ async function checkAlerts179(w){
  const fixture=require('./personal-fixture.cjs')
  const dom=new JSDOM(fixture.html,{url:'https://cloud.example/settings',runScripts:'outside-only'})
  const win=dom.window,run=s=>w.eval(s),q=s=>win.document.querySelector(s)
- let sent=null,fail=false,reads=0,zen=null
+ let sent=null,fail=false,reads=0,zen=null,minutes=null
  win.OC={generateUrl:p=>'/nc'+p,requestToken:'test'}
  win.fetch=async(url,o)=>{
   assert.equal(o.headers.requesttoken,'test')
-  if(url==='/nc/apps/schachtrainer/api/ui')zen=JSON.parse(o.body).zen
+  if(url==='/nc/apps/schachtrainer/api/ui')({zen,planMinutes:minutes}=JSON.parse(o.body))
   else{
    assert.equal(url,'/nc/apps/schachtrainer/api/alerts')
    if(o.method==='PUT')sent=JSON.parse(o.body)
@@ -2163,6 +2163,12 @@ async function checkAlerts179(w){
   assert.equal(reads,0)
   q('#stp-zen').click()
   assert.equal(zen,'0')
+  const duration=q('#stp-minutes')
+  assert.equal(duration.value,'10')
+  for(const n of ['0','5','10','20']){
+   duration.value=n;duration.dispatchEvent(new win.Event('change'))
+   assert.equal(minutes,n)
+  }
   q('#stp-motion').click()
   assert.equal(win.localStorage.getItem('ot-journey-motion'),'0')
   q('#bellSettings').open=true
