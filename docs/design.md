@@ -11,8 +11,11 @@
 | 1 · Dein Tagesplan | Trainerporträt, ein konkretes Lernziel, ein Satz zum Anlass, Dauer, Fortschritt | Genau eine hervorgehobene Aktion „Unterricht beginnen“ oder „Fortsetzen“. „Heute“ führt zum selben Stand. |
 | 2 · Deine Woche | Kompakte Wochenleiste und Serie beim Tagesplan | Die beschriftete Schaltfläche „Kalender öffnen“ zeigt den Jahreskalender als Dialog. Schließen stellt Fokus, Scrollposition und laufenden Plan wieder her. |
 | 3 · Wiederholen | Fällige, betitelte Aufgaben mit einem persönlichen Kommentar | Jede Aufgabe öffnet ihre Stellung direkt. Ohne fällige Wiederholung entfällt der Abschnitt. |
-| 4 · Mit deinem Trainer üben | Drei gleichrangige, beschriftete Kacheln **Lernkarten**, **Faustregel**, **Schlagen oder warten?** | Jede Kachel wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
-| 5 · Grundfunktionen | Wenige direkte Wege etwa zu Repertoire, Partien und Vorbereitung | Optional als Favoriten erproben. Verweise öffnen den bestehenden Zielort. „Meine Partien“ bleibt im Profil. |
+| 4 · Mit deinem Trainer üben | Drei gleichrangige, beschriftete Kacheln **Lernkarten**, **Faustregeln**, **Schlagen oder warten?** | Jede Kachel wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
+| 5 · Grundlagen | Eröffnung, Taktik, Endspiele | Drei gleich breite Karten mit goldenem Symbol links und Titel und Erklärung rechts. |
+| 6 · Anwendung | Eigene Fehler, Partieanalyse, Gegneranalyse | Gleiche Spalten wie die Grundlagen. Die Partieauswahl öffnet „Meine Partien“ im Profil. |
+
+Die drei Unterrichtstasten stehen bündig über den beiden Dreierreihen. Auf schmalen Geräten stehen die sechs Karten innerhalb ihrer Gruppe untereinander. Die Unterrichtstasten bleiben nebeneinander und dürfen umbrechen. Alle neun Zugänge sind ab dem ersten Besuch verfügbar. Kein Import, keine Zeitwahl, kein Ergebnisstreifen und keine Vorgaben in diesem Raster. Die Zeitwahl liegt in den persönlichen Nextcloud-Einstellungen. Veras Vorgaben gehören zu Reise → Nebenabenteuer. Für alle neun Zugänge gelten diese Regeln auch nach einem Profilwechsel und bei der Rückkehr vom Brett.
 
 Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführte Auswahl verwenden wir den Arbeitsnamen „Mit deinem Trainer üben“. Freie Spiele, insbesondere „Zeitdruck“, liegen unter **Reise → Nebenabenteuer** beim jeweiligen Mentor. Vor dem Start steht „Ohne Wertung“. Nur ein gezielter Auftrag des Trainers kann dasselbe Spiel als Unterricht einsetzen. Reguläre Partien bleiben unter „Spielen“.
 
@@ -23,7 +26,7 @@ Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführt
 | Verboten | Verbindliche Alternative |
 |---|---|
 | Eine Liste aller 48 Themen als HTML-Select, Combobox, Menü oder nachgebauter Auswahlknopf | Der Trainer wählt vorab passende Aufgaben. Sichtbar sind konkrete Titel und kurze Kommentare. |
-| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe direkt starten, Zeit bei Bedarf über sichtbare Minutentasten ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
+| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe direkt starten, Zeit in den persönlichen Nextcloud-Einstellungen ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
 | „Thema und Schwierigkeit“ aufklappen, um eine Aufgabe überhaupt zu verstehen oder zu beginnen | Der Trainer legt das Niveau fest. Bei einer zulässigen Wahl stehen wenige beschriftete Tasten sichtbar nebeneinander oder umbrechend. Die aktive Wahl ist auch ohne Farbe erkennbar. |
 | Ein Akkordeon, schwebendes Menü oder Dialog mit demselben Gesamtkatalog | Direkt zur nächsten Aufgabe wechseln. Bei mehreren passenden Karten zeigt die eigene Ansicht eine kleine Auswahl mit Titel und Lernanlass. |
 | Titel, Auftrag oder Erklärung nur im Tooltip, hinter einem Pfeil oder ausschließlich im Chat | Fester Titel und Auftrag auf der Vorderseite. Die Rückseite erklärt den Zug und zeigt die konkrete Antwort am Brett. |

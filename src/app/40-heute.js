@@ -138,6 +138,12 @@ function tdPlan(){
   P={v:2,d,coach:co,method,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
  }
  P.method=method
+ const minutes=globalThis.__NC?.ui?.planMinutes
+ if(['0','5','10','20'].includes(minutes)&&lpLoad().minutes!==Number(minutes)){
+  const state=lpLoad()
+  if(state.probe?.active){state.minutes=Number(minutes);lpStore(state)}
+  else lpSetBudget(Number(minutes),P)
+ }
  const now=tdCnt(),events=E.items.filter(e=>e.seq>P.seq);
  for(const t of P.tasks){if(t.done)continue;switch(t.action){
   case'lp':{

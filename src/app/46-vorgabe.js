@@ -1,5 +1,5 @@
 /* ================= Vorgabe-Treppe und Lernpartie gegen starke Gegner =================
-   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Trainieren“ → „Anwendung“:
+   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Reise“ → „Nebenabenteuer“:
    er spielt ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll. Jede gewonnene Stufe wird gemerkt (HJ.s.odds).
    Vorgabe-Partien zählen nicht für die Elo. Lernpartie: Der Trainer bietet nach Fehlern das Zurücknehmen an;
    je öfter du sie gegen diesen Gegner spielst, desto seltener (nur noch größere Fehler). */
@@ -23,7 +23,7 @@ function vgTraining(el){
   <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></section>`;
  el.insertAdjacentHTML('beforeend',h);
  el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{
-  const valid=()=>view==='training'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
+  const valid=()=>view==='held'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
   if(!valid())return
   const k=b.dataset.vg
   ngOpen({title:T('ng.vs',{n:c.n}),hint:b.textContent.trim(),go:(col,choice)=>{

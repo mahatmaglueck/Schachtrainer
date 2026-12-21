@@ -3,7 +3,7 @@
 ## 1.86.0 – 2026-12-20
 - Unterricht mit drei direkten Brettaufgaben, Wochenleiste und Kalenderdialog.
 - Persönliche Notizen, Schlagentscheidungen am Brett und freie Übungen auf der Reise.
-- Eigene Aufgaben im JSON-Format importieren. Freie Endspiele mit Uhr und Inkrement auf der Reise fortsetzen.
+- Sechs direkte Trainingskarten, persönliche Fehlerstellungen und Zeitwahl in Nextcloud. Freie Endspiele mit Uhr und Inkrement auf der Reise fortsetzen.
 - Rochade und en passant als zusätzliche Motive in neuen Analysen.
 
 ## 1.85.0 – 2026-12-20

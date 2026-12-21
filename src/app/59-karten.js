@@ -165,7 +165,17 @@ function lpLaunch(t){
  soPlay({id,fen,moves,rating,lp:{...c,directed,kind,answers,scaffold,cause,pace,number:t.solved+1,total:t.target},review:1,themes_de:[T(LP_SKILLS[c.id-1].label)]})
 }
 function lpRecord(p,grade,outcome){
- if(p.lp.travel||p.lp.capture||p.lp.rule!=null||p.lp.privateCard)return outcome
+ if(p.lp.travel||p.lp.rule!=null)return outcome
+ if(p.lp.capture||p.lp.privateCard){
+  const s=lpLoad(),day=hjToday(),history=s.lessons||={},old=history[p.id]
+  if(old?.day===day&&old.assisted&&outcome==='ok')outcome='help'
+  const assisted=outcome!=='ok'
+  history[p.id]={...lpSchedule(old,assisted?1:3,day),assisted,outcome,
+   seen:(old?.seen||0)+Number(outcome==='shown'),help:(old?.help||0)+Number(assisted&&outcome!=='shown'),
+   clean:(old?.clean||0)+Number(!assisted)}
+  lpStore(s)
+  return outcome
+ }
  // Eine Vorführung beendet keinen Planpunkt. Eine spätere eigene Lösung bleibt unterstützt.
  const s=lpLoad(),id=p.lp.id,day=hjToday(),time=Date.now(),old=s.cards[p.id]
  if(p.lp.free&&old&&old.id!==id)return outcome
@@ -250,7 +260,7 @@ function lpFree(id){
  if(!rows.length)rows.push(...pool)
  const priority=r=>s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
  rows.sort((a,b)=>priority(a)-priority(b)||a[3]-b[3])
- const cards=rows.slice(0,3).map(r=>({id,key:r[0],free:true}))
+ const cards=rows.slice(0,tdMethod().id==='erna'?1:3).map(r=>({id,key:r[0],free:true}))
  if(!cards.length){
   const task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
   return task?trainingLaunch(task):goTab('train')
@@ -264,30 +274,19 @@ function lpIntroduction(id){
  return rule==null?'':T('lp.rule'+rule)+' · '+T('lp.limit'+rule)
 }
 function lpOptions(){
- const s=lpLoad(),probe=s.probe
- const active=probe?.active
- const status=probe&&!probe.finished?' · '+probe.solved+'/'+probe.cards.length:''
- const title=probe&&!probe.finished?T('lp.resume'):T('prof.begin')
- const recap=s.summary?.day===hjToday()?T('lp.round',{a:s.summary.ok,b:s.summary.n,c:s.summary.n-s.summary.ok}):''
  return `<div class="classBox">
  <div class="classForms">${[['lpStart','class.cards'],['classRule','class.rule'],['free-study','learn.title']].map(([key,k])=>`<button type="button" class="btn" id="${key}">${esc(T(k))}</button>`).join('')}</div>
- ${lpPause(s)>=14?'<p>'+esc(T('lp.return'))+'</p>':''}
- ${recap?'<p role="status">'+esc(recap)+'</p>':''}
- <div class="classLinks"><button type="button" class="pvlink" id="classTrip">${esc(T('journey.side'))} · ${esc(T('learn.unrated'))}</button>
- ${probe&&!probe.finished||lpPlacement(s)?'<button type="button" class="btn" id="lpProbe" data-lpmin="12">'+esc(title+status+(status?'':' · 12'))+'</button>':''}</div>
- <div class="lpBudget"><p>${esc(T('lp.time'))}</p><div class="lpTimes">${[0,5,10,20].map(n=>'<button type="button" class="btn" data-lpmin="'+n+'" aria-pressed="'+(!active&&s.minutes===n)+'">'+(n?n+' min':esc(trRaw('Aus')))+'</button>').join('')}</div></div>
- <div class="classLinks"><button type="button" class="pvlink" id="classImport">${icon('plus')} ${esc(T('class.cards'))} · JSON</button><input type="file" id="classFile" hidden accept=".json,application/json">
- ${s.personal?.length?'<button type="button" class="btn" id="classOwn">'+esc(s.personal[(s.cursor||0)%s.personal.length].lp.title)+'</button>':''}
- <span role="status" id="classStatus"></span></div></div>`
+ </div>`
 }
 function lpOptionsBind(el){
- lessonImports(el)
- $('lpStart').onclick=()=>lessonCards()
- $('classRule').onclick=()=>lpExample(lessonRule())
- $('free-study').onclick=()=>lessonCapture()
- $('classTrip').onclick=()=>{HJ.open=null;goTab('held');$('nbHead')?.focus()}
- el.querySelectorAll('[data-lpmin]').forEach(b=>b.onclick=()=>{
-  const {P}=tdPlan(),s=lpLoad(),n=Number(b.dataset.lpmin)
+ for(const [id,go] of [['lpStart',lessonCards],['classRule',()=>lpExample(lessonRule())],['free-study',()=>lessonCapture()]]){
+  const b=el.querySelector('#'+id)
+  b.onclick=()=>{b.classList.add('selected');go()}
+ }
+}
+function lpSetBudget(n,plan){
+  if(![0,5,10,12,20].includes(n))return
+  const P=plan||tdPlan().P,s=lpLoad()
   const prev=P.tasks.find(t=>t.action==='lp')
   if(!s.probe&&prev?.cards[0]?.probe)s.probe={cards:prev.cards,solved:prev.solved,finished:prev.done?hjToday():null}
   if(n===12){
@@ -314,14 +313,9 @@ function lpOptionsBind(el){
   if(!n){
    for(const t of tdCands())if(P.tasks.length<3&&!P.tasks.some(x=>x.id===t.id))P.tasks.push(t)
   }
+  if(plan)return
   ls.set('ot-today',JSON.stringify(P));tdRender()
-  const box=el.querySelector('.lpBudget')
-  if(n===12){
-   $('trainingStart')?.focus()
-   return
-  }
-  box?.querySelector('[data-lpmin="'+n+'"]')?.focus({preventScroll:true})
- })
+  $('trainingStart')?.focus()
 }
 function lpPlacement(s){
  const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])

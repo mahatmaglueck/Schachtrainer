@@ -114,6 +114,7 @@ function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
  const card=TC.p?.lp
  if(card?.probe)return T('own.find',{c})
+ if(card?.pair<=1)return T('class.ask')
  if(card?.capture)return T('class.rook')+' '+T('think.'+tdMethod().id)
  if(card?.privateCard&&card.question)return esc(card.source+' · '+card.question)
  if(card?.privateCard)return T('own.title')+' · '+esc(card.source)+' · '+T('own.find',{c})
@@ -336,7 +337,14 @@ async function tacDone(ok,from){
   const c=TC.p.lp
   if(c.capture){
    const reason=c.capture==='pin'?T('skill.pin.absolute')+' · b1 → b7 → b8':c.capture==='hold'?c.reply.slice(0,2)+' → '+c.reply.slice(2)+' · '+T('learn.hold'):T(c.capture==='trade'?'learn.trade':'learn.take')
-   TC.msg=esc(reason+' · '+T('lp.rule12'))
+   const why=c.pair===0?T('class.b5'):c.pair===1?T('class.b7'):reason
+   TC.msg=esc([c.tryLine,ok&&c.played,why,T('class.check')].filter(Boolean).join(' · '))
+  }
+  else if(c.privateCard&&c.chain){
+   if(ok&&HJ.s.chain?.cur===c.chain.sig&&chainNext(chainCur())===c.chain.step){
+    chainDone({chain:c.chain,help:TC.lpOutcome!=='ok',wrong:!!TC.help,chainFirst:TC.help?'bad':'good'})
+   }
+   TC.msg=esc(c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   }
   else if(c.privateCard&&c.explanation)TC.msg=esc(c.explanation)
   else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
@@ -377,7 +385,7 @@ function tacA(){
  if(!TC.hinted&&!TC.p?.lp?.travel)thinkOn()
  TC.hinted=true
  if(!TC.hintStage){
-  const clue=(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
+  const clue=TC.p?.lp?.pair<=1?T('class.look'):(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
   if(clue){
    TC.hintStage=1
    TC.msg=clue
@@ -388,7 +396,7 @@ function tacA(){
  if(TC.hintStage!==2){
   TC.pieceShown=true;TC.hintStage=2
   hintSq=want.slice(0,2)
-  TC.msg=coOnL()?T('lesson.square',{sq:hintSq}):'Tipp: Diese Figur zieht.'
+  TC.msg=TC.p?.lp?.pair<=1?T('class.count'):coOnL()?T('lesson.square',{sq:hintSq}):'Tipp: Diese Figur zieht.'
   draw()
   return
  }

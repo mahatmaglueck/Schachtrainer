@@ -7,21 +7,19 @@ Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tages
 | Bisheriger Einstieg | Aktueller Weg | Rückweg und Nachweis |
 |---|---|---|
 | Schlagentscheidung | Trainieren → Schlagen oder warten? | Zurück zu Trainieren. Die Vergleichsserie ist eine Übung. Die gesonderte Tagesaufgabe bleibt im Plan. |
-| Taktik | Empfehlung im Tagesplan oder Motiv beim Mentor auf der Reise | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
-| Endspiel | Tagesplan oder freie Partie mit Uhr in den Nebenabenteuern | Die Reise speichert einen eigenen lokalen Spielstand. |
+| Taktik | Grundlagen → Taktik | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
+| Endspiel | Grundlagen → Endspiele oder freie Partie mit Uhr in den Nebenabenteuern | Die Reise speichert einen eigenen lokalen Spielstand. |
 | Gemischte Aufgaben | Bei Theo, Fridolin und Irina nach der letzten gelösten Schlagaufgabe „Gemischte Aufgaben“ wählen | Drei wechselnde Aufgaben im Unterricht. Über „Zurück“ kann der Schüler auch direkt zum Plan wechseln. |
 | Eigene Fehler | Direktlink unter Trainieren und persönliche Stellung bei vorliegender Fehlerkette | Zurück zum Training. „Meine Partien“ im Profil enthält die Quelle. |
 | Partieanalyse | Direktlink und Profil → Meine Partien | Bestehende Partienablage und Analyse. |
 | Repertoire | Direktlink unter Trainieren | Zurück zum Training. |
-| Gegnervorbereitung | Direktlink unter Trainieren | Bestehende Freischaltung bleibt wirksam. |
-
-**Entwurfsentscheidung für den Test.** Variante A zeigt nur den Unterricht und feste Verweise. Variante B ergänzt drei persönliche Favoriten. Die erste Umsetzung verwendet A. Ein Favoriteneditor würde gerade bei einem neuen Konto eine zusätzliche Entscheidung verlangen. Die Beurteilung mit Schülern und René bleibt offen.
+| Gegnervorbereitung | Direktlink unter Trainieren | Ab dem ersten Besuch erreichbar. |
 
 ## Ein Bauer verändert den Auftrag
 
 Nach …b5 ist der Turm a4 angegriffen. Ohne b7 gewinnt Txa6 den Springer. Steht ein schwarzer Bauer auf b7, folgt auf Txa6 der Zug bxa6. Die Stellung springt nach der Vorführung zurück. Ta3 und andere sichere Turmzüge lösen die Rettungsaufgabe. Fridolin stellt danach zwei Gegenfragen. Wie ändert sich die Bilanz bei einer Dame auf a6? Darf b7 überhaupt zurückschlagen, wenn der Bauer vor seinem König an die b-Linie gebunden ist?
 
-## Sieben Lektionen zum Einspielen
+## Sieben Lektionen für die Entwicklung
 
 Die [deutschen Übungsdateien](unterricht/strategie) sind für die fachliche Durchsicht und den Einzelimport gedacht. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
 
@@ -37,23 +35,7 @@ Die [deutschen Übungsdateien](unterricht/strategie) sind für die fachliche Dur
 
 ## Eigene Aufgaben
 
-„Lernkarten · JSON“ liest eine einzelne UTF-8-Datei. Der Vorzug steht an erster Stelle. Nach ihm ist der Schüler am Zug. Weitere Antworten und Schülerzüge müssen sich abwechseln. Die letzte Aktion ist ein Schülerzug. Den Schlüssel für das Lernziel liefert data/skills.json. Ein erneuter Import derselben Stellung nach dem Vorzug meldet ein Duplikat.
-
-```json
-{
-  "title": "Ist der Springer gedeckt?",
-  "question": "Kann dein Turm den Springer gewinnen? Ziehe auf dem Brett.",
-  "source": "Übungsstellung A",
-  "skill": "safety.hanging",
-  "fen": "6k1/8/np6/8/R7/8/8/6K1 b - - 0 1",
-  "moves": "b6b5 a4a6",
-  "explanation": "Nach Txa6 kann kein Bauer den Turm zurückschlagen."
-}
-```
-
-Die private Stellung samt Texten und Notizen verwendet den benutzerbezogenen Nextcloud-Stand st_lp. Der Import prüft Zuglegalität und Datenformat. Die schachliche Bewertung bleibt Aufgabe des Autors. Importierte Aufgaben ergeben keinen Leistungsnachweis.
-
-Eine Meldung benennt einen Anlass und bietet einen nächsten Schritt an. Erst die Person am Brett entscheidet, ob sie anfangen möchte. Die Wahl der Lehrperson bleibt erhalten.
+Lernkarten greifen auf die geprüfte Fehlerkette zurück. Datum, Partiekennung und Zugnummer verorten die Aufgabe. Nach dem eigenen Versuch folgt eine Vergleichsstellung. Ohne geeignete eigene Stellung steht eine gekennzeichnete Beispielkarte bereit. Frühere private Karten bleiben gespeichert. Die Dateien in der Tabelle sind Beispiele für die Entwicklung.
 
 ## Fünf Stimmen
 

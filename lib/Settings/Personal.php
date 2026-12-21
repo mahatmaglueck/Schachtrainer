@@ -24,11 +24,13 @@ class Personal implements ISettings {
 	public function getForm(): TemplateResponse {
 		$uid = $this->session->getUser()?->getUID() ?? '';
 		$ui = json_decode($this->config->getUserValue($uid, Application::APP_ID, 'ui', '{}'), true);
+		$cards = json_decode($this->config->getUserValue($uid, Application::APP_ID, 'st_lp', '{}'), true);
 		$hero = json_decode($this->config->getUserValue($uid, Application::APP_ID, 'hero', '{}'), true);
 		Util::addScript(Application::APP_ID, 'l10n-texts');
 		Util::addScript(Application::APP_ID, 'personal');
 		return new TemplateResponse(Application::APP_ID, 'personal', [
 			'ui' => is_array($ui) ? $ui : [],
+			'minutes' => $cards['minutes'] ?? null,
 			'pub' => !is_array($hero) || ($hero['pub'] ?? true) !== false,
 			'prof' => is_array($hero) && ($hero['prof'] ?? false) === true,
 			'lichess' => $this->config->getUserValue($uid, Application::APP_ID, 'lichess', ''),

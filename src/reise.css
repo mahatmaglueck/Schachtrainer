@@ -749,7 +749,20 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #trainingFree,#today .trainingTasks,#classWeek{min-width:0;max-width:100%;box-sizing:border-box}
 #classNote textarea{width:100%;color:var(--ink);background:var(--card);font:inherit}
 #tacHeading #otitle{white-space:normal;overflow-wrap:anywhere;height:auto}
-@media(max-width:359px){.classForms{grid-template-columns:1fr}}
+#today #trainingFree{--tr-gold:color-mix(in srgb,var(--art-amber71b) 65%,var(--ink));display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}
+#trainingFree .trGroup,#trainingFree .trGroup h4{display:block;margin:0}
+#trainingFree .trGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+#trainingFree .classForms button.btn{justify-content:center;text-align:center;hyphens:auto}
+#trainingFree .classForms button:is(.selected,:active,:focus-visible){border-color:var(--tr-gold)}
+#trainingFree .trGrid .trTile{flex-direction:row;text-align:start;justify-content:flex-start;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+#trainingFree .trGrid .tdtx{flex:1;min-width:0;white-space:normal}
+#trainingFree .trGrid .ic{color:var(--tr-gold)}
+#today #lpProbe{justify-self:start;min-height:var(--tap);white-space:normal}
+@media(max-width:760px){
+ #trainingFree .trGrid{grid-template-columns:minmax(0,1fr)}
+ #trainingFree .classForms button.btn{padding:var(--sp-1);font-size:var(--fs-s)}
+ #today #classWeek{grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}
+}
 #trainingFree h3{grid-column:1/-1}
 #trainingFree .vgbox h4{display:block}
 #classFile,.classLinks label{min-width:0;max-width:100%;overflow-wrap:anywhere}

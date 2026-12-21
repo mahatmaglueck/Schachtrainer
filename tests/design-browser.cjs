@@ -508,9 +508,9 @@ async function capture(browser,width,height,theme){
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
-      const tiles=[...document.querySelectorAll('#trainingFree .classForms button')]
+      const tiles=[...document.querySelectorAll('#trainingFree .classForms button,#trainingFree .trTile')]
       const defects=[]
-      if(tiles.length!==3)defects.push('Kacheln '+tiles.length)
+      if(tiles.length!==9)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
       if(document.querySelector('#trainingFree :is(details,select,[role=menu])'))defects.push('Auswahl')
@@ -667,8 +667,10 @@ async function capture(browser,width,height,theme){
    if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
    if(document.querySelector('#scur .vgbox,#scur [data-vg]'))throw Error('Übung in der Spielauswahl')
    goTab('train')
+   if(document.querySelector('#trainingFree .vgbox'))throw Error('Vorgabe im Training')
+   HJ.open=null;goTab('held')
   })
-  const box=page.locator('#trainingFree [data-group=apply] .vgbox')
+  const box=page.locator('.classSide .vgbox')
   if(await box.count()!==1||await box.evaluate(el=>!!el.closest('details')))throw Error('Trainingsgruppe fehlt oder versteckt')
 
   if(await box.locator('[data-vg]:visible').count()!==4||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Stufen unvollständig oder zu breit')
@@ -817,6 +819,7 @@ async function breiten(browser){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){failures.push(['Unterricht',e.stack])}
+  if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){failures.push(['Unterrichtsbilder',e.stack])}
   await require('./pgn-browser.cjs')(browser,out)
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)

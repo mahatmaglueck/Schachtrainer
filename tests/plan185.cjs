@@ -167,6 +167,23 @@ for(const mentor of ['erna','gustav','theo','fridolin','irina']){
   if(example.lp.capture==='hold')assert(!g.moves({verbose:true}).some(m=>m.captured==='r'))
  }
 }
+ctx.tdMethod=()=>({id:'erna'})
+ctx.lessonCapture(0)
+const firstCard=example
+const firstBoard=new Chess(example.fen)
+ctx.mvUci(firstBoard,'b6b5')
+assert.equal(firstBoard.fen().split(' ')[0],'6k1/8/n7/1p6/R7/8/8/6K1')
+assert.equal(ctx.mvUci(firstBoard,'a4a6').captured,'n')
+assert(!firstBoard.moves({verbose:true}).some(m=>m.to==='a6'))
+assert.equal(ctx.lpRecord(firstCard,1,'shown'),'shown')
+assert.equal(ctx.lpRecord(firstCard,3,'ok'),'help')
+assert.equal(a.lessons[firstCard.id].clean,0)
+ctx.lessonCapture(1)
+for(const u of ['a4a3','a4a2','a4a6']){
+ const b=new Chess(example.fen)
+ ctx.mvUci(b,'b6b5');assert(ctx.mvUci(b,u))
+ assert.equal(b.moves({verbose:true}).some(m=>m.to===u.slice(2)&&m.captured==='r'),u==='a4a6')
+}
 const imported={fen:'6k1/8/np6/8/R7/8/8/6K1 b - - 0 1',moves:'b6b5 a4a6',title:'Turm',question:'Was ziehst du?',explanation:'Kein Rückschlag',source:'A',skill:'piece.rook'}
 const parseLesson=x=>ctx.lessonParse(JSON.stringify({...imported,...x}))
 assert(parseLesson({}))
