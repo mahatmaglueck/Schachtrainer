@@ -13330,7 +13330,7 @@ function spPendRow(b){
  const err=b.status==='error',busy=!!SPV.retry[b.site+':'+String(b.name).toLowerCase()];(SPV.botState||={})[b.id]=b.status
  return`<div class="trow sprow sppend${err?' sperr':''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err?'warn':'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err&&b.msg?`<br><span class="spwhy">${esc(String(b.msg).slice(0,200))}</span>`:''}</small></span>${err&&spTemp(b)?`<button type="button" class="btn spretry" data-spretry="${esc(String(b.id))}"${busy?' disabled aria-busy="true"':''}>${esc(T('sp.retry'))}</button>`:''}</div>`
 }
-function spCanBuild(){return stgCur()>=STG_EL['#free-gegner']}
+function spCanBuild(){return stgCur()>=STG_EL['.tsub [data-u="gegner"]']}
 function spBuildRows(){
  const locked=!spCanBuild()
  return [['import','link'],['create','plus']].map(([key,symbol])=>

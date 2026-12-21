@@ -818,8 +818,8 @@ async function breiten(browser){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
-  if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){failures.push(['Unterricht',e.stack])}
-  if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){failures.push(['Unterrichtsbilder',e.stack])}
+  if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}
+  if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){console.error(e.stack);failures.push(['Unterrichtsbilder',e.stack])}
   await require('./pgn-browser.cjs')(browser,out)
   for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
    for(const theme of ['light','dark'])await capture(browser,w,h,theme)

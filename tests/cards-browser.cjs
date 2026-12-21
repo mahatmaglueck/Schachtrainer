@@ -118,7 +118,7 @@ module.exports=async function cards(browser){
   await p.locator('[data-pair="'+pair+'"]').click()
   assert.equal(await p.evaluate(()=>TC.lpOutcome),'retry')
   await p.locator('#trainingBack').click()
-  await p.evaluate(()=>lpFree(1))
+  await p.evaluate(()=>{ls.set('ot-coach','erna');CO.id='erna';lpFree(1)})
   const length=await p.evaluate(()=>lpFreeRound.target)
   assert.equal(length,1)
   for(let i=0;i<length;i++){
