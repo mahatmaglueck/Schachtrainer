@@ -170,6 +170,11 @@ function lpRecord(p,grade,outcome){
   const s=lpLoad(),day=hjToday(),history=s.lessons||={},old=history[p.id]
   if(old?.day===day&&old.assisted&&outcome==='ok')outcome='help'
   const assisted=outcome!=='ok'
+  if(outcome!=='shown'){
+   if(s.summary?.day!==day)s.summary={day,n:0,ok:0}
+   s.summary.n++
+   if(!assisted)s.summary.ok++
+  }
   history[p.id]={...lpSchedule(old,assisted?1:3,day),assisted,outcome,
    seen:(old?.seen||0)+Number(outcome==='shown'),help:(old?.help||0)+Number(assisted&&outcome!=='shown'),
    clean:(old?.clean||0)+Number(!assisted)}
@@ -273,6 +278,7 @@ function lpIntroduction(id){
  const rule=({7:1,8:2,9:11,10:7,13:1,14:12,15:8,19:15,21:15,22:9,23:21,24:10,30:17,32:20,38:15,39:3,40:20,43:11,45:2,46:18,48:18})[id]
  return rule==null?'':T('lp.rule'+rule)+' · '+T('lp.limit'+rule)
 }
+let lastLesson='lpStart'
 function lpOptions(){
  return `<div class="classBox">
  <div class="classForms">${[['lpStart','class.cards'],['classRule','class.rule'],['free-study','learn.title']].map(([key,k])=>`<button type="button" class="btn" id="${key}">${esc(T(k))}</button>`).join('')}</div>
@@ -281,7 +287,12 @@ function lpOptions(){
 function lpOptionsBind(el){
  for(const [id,go] of [['lpStart',lessonCards],['classRule',()=>lpExample(lessonRule())],['free-study',()=>lessonCapture()]]){
   const b=el.querySelector('#'+id)
-  b.onclick=()=>{b.classList.add('selected');go()}
+  b.classList.toggle('selected',id===lastLesson)
+  b.onclick=()=>{
+   lastLesson=id
+   for(const option of el.querySelectorAll('.classForms button'))option.classList.toggle('selected',option===b)
+   go()
+  }
  }
 }
 function lpSetBudget(n,plan){

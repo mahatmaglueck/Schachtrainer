@@ -114,7 +114,7 @@ function tacPrompt(){
  const c=T(TC.g.turn()==='w'?'own.white':'own.black')
  const card=TC.p?.lp
  if(card?.probe)return T('own.find',{c})
- if(card?.pair<=1)return T('class.ask')
+ if(card?.pair<=1)return T('class.ask')+(tdMethod().id==='fridolin'?' '+T('think.fridolin'):'')
  if(card?.capture)return T('class.rook')+' '+T('think.'+tdMethod().id)
  if(card?.privateCard&&card.question)return esc(card.source+' · '+card.question)
  if(card?.privateCard)return T('own.title')+' · '+esc(card.source)+' · '+T('own.find',{c})

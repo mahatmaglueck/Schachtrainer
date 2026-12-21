@@ -47,7 +47,10 @@ function lpCompare(games,id,start){
 function lpMeasurable(id){return [8,9,10,11,12,16,17,18,19,20,26,27,29,38].includes(id)}
 function lpGains(){
  const s=lpLoad(),games=lpGames()
- return Object.entries(s.skills).filter(([id,x])=>LP_SKILLS[id-1]&&(x.start||x.placed)).map(([id,x])=>{
+ const summary=s.summary
+ const result=summary?.day===hjToday()&&summary.n?
+  '<p class="tvPartNote" id="lpRecap"><b>'+esc(T('class.cards'))+'</b> · '+esc(T('lp.round',{a:summary.ok,b:summary.n,c:summary.n-summary.ok}))+'</p>':''
+ return result+Object.entries(s.skills).filter(([id,x])=>LP_SKILLS[id-1]&&(x.start||x.placed)).map(([id,x])=>{
   const skill=LP_SKILLS[id-1],r=x.start&&lpMeasurable(+id)?lpCompare(games,+id,x.start):null
   const detail=!x.start?'':!r?T('lp.measured'):!r.opportunities?T('lp.few',{a:r.n[0],b:r.n[1],g:r.count[0],h:r.count[1]}):
    T('lp.chances',{a:r.opportunities[0],b:r.chances,n:r.success})+(r.transfer?' · '+T('lp.better'):'')
