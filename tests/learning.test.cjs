@@ -146,10 +146,10 @@ test('daily evidence separates practice, shown solutions and independent attempt
 test('Vera – Nebenabenteuer ab 150 Elo Abstand, Abbruch und Start für beide Farben',()=>{
  const {Chess}=require('../src/vendor/chess.js')
  const c={id:'vera',n:'Vera',elo:1900}
- const button={dataset:{vg:'n'},textContent:'ohne Springer'}
+ const button={dataset:{vg:'n'},querySelector:()=>({textContent:'ohne Springer'})}
  const el={isConnected:true,insertAdjacentHTML(_,html){this.html=html},querySelectorAll:()=>[button]}
  const ctx={Chess,game:new Chess(),SP:{},HJ:{s:{elo:1751}},coEnd(){},chosen:()=>true,curChar:()=>c,
-  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',view:'held',ngOpen:o=>ctx.dialog=o,
+  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',ART:{},hjImg:()=>'',view:'held',ngOpen:o=>ctx.dialog=o,
   HAS_CHESS:true,CK:{tc:'off'},setView:v=>ctx.view=v,spGuard:fn=>ctx.confirm=fn,
   spStart:(op,col,tc,rv,k)=>{ctx.side=col;ctx.vgApply(k,op)}}
  vm.createContext(ctx)
@@ -157,7 +157,7 @@ test('Vera – Nebenabenteuer ab 150 Elo Abstand, Abbruch und Start für beide F
  ctx.vgTraining(el);assert.equal(el.html,undefined)
  ctx.HJ.s.elo=1750
  ctx.vgTraining(el)
- assert.match(el.html,/Schritt für Schritt gegen Vera/)
+ assert.match(el.html,/journey\.bot/);assert.match(el.html,/Vera gibt dir/)
  assert.equal(el.html.match(/data-vg=/g).length,4)
  button.onclick()
  assert.equal(ctx.game.fen(),new Chess().fen())

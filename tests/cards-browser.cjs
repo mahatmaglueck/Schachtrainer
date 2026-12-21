@@ -217,6 +217,17 @@ module.exports.gallery=async function(browser,out){
     $('zprev').click();result.push(Z.i)
     return result
    }),[1,2,1])
+   await p.evaluate(()=>{
+    ls.set('ot-hjlock','0');ls.set('ot-coach','fridolin');CO.id='fridolin'
+    HJ.s.elo=800;SP.c='vera';HJ.open=null;HJ.diary=false;goTab('held')
+   })
+   const side=p.locator('.classSide')
+   await side.waitFor()
+   assert.deepEqual((await side.locator('[data-trip] b').allTextContents()).slice(0,2),['2 Züge finden','1 Zug finden'])
+   assert.equal(await side.locator('.vgbox h4').textContent(),'Schritt für Schritt gegen Bot')
+   assert.equal(await side.locator('.jrExtra > button.hjch.nb .hjimg').count(),10)
+   assert(await side.evaluate(el=>[...el.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1)))
+   await side.screenshot({path:path.join(out,'unterricht-'+width+'-'+theme+'-reise.jpg'),quality:84})
   }finally{await p.close()}
  }
 }

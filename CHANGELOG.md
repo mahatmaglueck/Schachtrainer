@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.87.0 – 2026-12-21
+- Reise zeigt Übungen, Zeitspiele und Bot-Stufen als Bildkacheln. Bei Fridolin heißen die ersten Aufgaben „2 Züge finden“ und „1 Zug finden“.
 - Lernkarten und Faustregeln beginnen mit einer Stellung und einer kurzen Frage. Erst „Umdrehen“ zeigt die Lösung.
 - Vier Selbsteinschätzungen bestimmen die Wiederholung. Brettübungen mit gezeigter Lösung zählen als unterstützt.
 
