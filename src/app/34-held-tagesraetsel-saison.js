@@ -7,7 +7,7 @@ function soFmt(ms){const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/6
 /* Rätsel im Taktik-Bildschirm starten */
 function soPlay(p){
  const card=p.lp
- if(card&&!card.probe&&!card.travel&&!card.capture&&!card.pace&&!card.previewed)return recallOpen(p)
+ if(card&&!card.probe&&!card.travel&&!card.capture&&!card.pace&&!card.fromPage)return recallOpen(p)
  TC.own=null;TC.inject=p;ls.set('ot-lsub','taktik');if(view=='taktik')tacNext();else guard(()=>setView('taktik'))}
 function soReview(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D.p,{review:1,themes_de:[HJ_DE()?'Tagesrätsel – nochmal ansehen':'Daily puzzle – review',...(D.p.themes_de||[])]}))}
 function soDaily(){const D=SO.daily;if(!D||!D.p)return;soPlay(Object.assign({},D.p,{daily:D.date,themes_de:[HJ_DE()?'Tagesrätsel':'Daily puzzle',...(D.p.themes_de||[])]}))}

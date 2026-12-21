@@ -59,16 +59,23 @@ function recallOpen(p){
  const side=black?stT(['Schwarz am Zug','Black to move']):stT(['Weiß am Zug','White to move'])
  const title=rule?T('lp.rules'):lessonTitle(p)
  const w=hjModal('recallPage',esc(title),`<article class="flipSheet">
-  <div class="flipHero">${recallDiagram(fen,black)}</div>
+  <div class="flipHero">${recallDiagram(fen,black)}<button type="button" id="flipTry" title="${esc(T('flip.practice'))}" aria-label="${esc(T('flip.practice'))}"></button></div>
   <div class="flipText"><p class="flipMeta">${esc([c.source,side].filter(Boolean).join(' · '))}</p>
   <h3>${esc(recallQuestion(c))}</h3>
   <button type="button" class="btn pri" id="flipCard">${esc(T('flip.turn'))}</button></div></article>`)
  const body=w.querySelector('.ced-b'),hero=w.querySelector('.flipHero'),copy=w.querySelector('.flipText')
+ const practise=()=>{
+  const previewed=lpLoad().recall?.[key]?.seen===hjToday()
+  w.__close()
+  const task={...p,lp:{...c,fromPage:true,previewed}}
+  trainingLaunch({action:'lp',go:()=>soPlay(task)})
+ }
+ w.querySelector('#flipTry').onclick=practise
  const flip=w.querySelector('#flipCard')
  flip.focus({preventScroll:true})
  flip.onclick=()=>{
   const state=lpLoad(),day=hjToday(),now=Date.now(),history=state.recall||={}
-  const old=history[key]
+  const old=history[key]||(rule?state.rules?.[c.rule]:null)
   // Auch Schließen ohne Selbsteinschätzung darf keinen selbstständigen Nachweis erzeugen.
   history[key]={...old,seen:day}
   lpStore(state)
@@ -92,11 +99,6 @@ function recallOpen(p){
   show(0)
   copy.querySelectorAll('[data-ply]').forEach(b=>b.onclick=()=>show(+b.dataset.ply))
   body.scrollTop=0;copy.querySelector('h3').focus({preventScroll:true})
-  const practise=()=>{
-   w.__close()
-   const task={...p,lp:{...c,previewed:true}}
-   trainingLaunch({action:'lp',go:()=>soPlay(task)})
-  }
   copy.querySelector('#flipPractice').onclick=practise
   copy.querySelectorAll('[data-grade]').forEach(b=>b.onclick=()=>{
    if(!w.__done)return

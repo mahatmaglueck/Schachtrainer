@@ -63,7 +63,7 @@ function lpStatus(r){
  return r?.placed?'lp.provisional':'lp.practice'
 }
 function recallDue(entry,day=hjToday(),now=Date.now()){
- return !entry||(entry.again?entry.again<=now:entry.next<=day)
+ return !entry||(entry.again?entry.again<=now:!entry.next||entry.next<=day)
 }
 function lpActive(id,row){
  return ![1,2,3,4,5,6,15,39,45].includes(id)||!!row[4]

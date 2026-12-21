@@ -53,6 +53,11 @@ module.exports=async function cards(browser){
   }
   const practise=async()=>{await turn();await p.locator('#flipPractice').click()}
   await p.locator('#lpStart').click()
+  await p.locator('#flipTry').click()
+  await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
+  assert.equal(await p.evaluate(()=>TC.hinted),false)
+  await p.locator('#trainingBack').click()
+  await p.locator('#lpStart').click()
   await turn()
   await p.locator('#recallPage [data-grade="1"]').click()
   await p.locator('#flipCard').waitFor()
@@ -61,6 +66,7 @@ module.exports=async function cards(browser){
   await practise()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
   assert.equal(await p.evaluate(()=>lpLoad().minutes),0)
+  assert.equal(await p.evaluate(()=>TC.hinted),true)
   await p.locator('#trainingBack').click()
   await p.locator('#classRule').click()
   await turn()

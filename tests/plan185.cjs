@@ -8,6 +8,7 @@ const ctx={Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
 vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/63-karteikarten.js','utf8'),ctx)
 ctx.mvUci=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});ctx.de=s=>s
+assert(ctx.recallDue({seen:ctx.hjToday()}),'Ansehen allein legt keinen Wiederholungstermin fest')
 const again=ctx.recallSchedule(null,1)
 assert(!ctx.recallDue(again,ctx.hjToday(),now+599999))
 assert(ctx.recallDue(again,ctx.hjToday(),now+600000))
