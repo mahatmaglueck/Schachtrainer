@@ -1,0 +1,6 @@
+DATA - geprüfte Aufgabendaten für Programme
+Sinn: Große JSON-Dateien, überwiegend von tools/ erzeugt. Keine handgeschriebenen Strategiekarten.
+Erzeugt von: tools/make_puzzles.py (puzzles.json), tools/learning_deck.cjs (learning-deck.json).
+Genutzt von: lib/Service/Puzzles.php (puzzles.json), src/build.py (skills, learning-deck), tests/.
+Regel: IDs nie ändern, Lernstände hängen daran. Stellungen aus praxistest-gesperrt.json nie üben lassen.
+Achtung: tools/update.sh behält beim Update die alten Dateien aus data/ auf dem Server.
