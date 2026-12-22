@@ -83,9 +83,6 @@ function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=
 
 $('cedx').onclick=$('cedno').onclick=closeEditor;$('cedok').onclick=saveEditor;$('ceddel').onclick=resetEditor;
 $('ced').onclick=e=>{if(e.target.id=='ced')closeEditor()};
-$('bsite').querySelectorAll('button').forEach(b=>b.onclick=()=>{SP.site=b.dataset.s;$('bsite').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))});
-$('bgo').onclick=()=>{if($('bgo').disabled)return;const n=$('bname').value.trim();if(!/^[A-Za-z0-9_-]{2,30}$/.test(n)){$('bmsg').textContent=T('sp.badName');return}makeBot(SP.site,n)};
-$('bname').onkeydown=e=>{if(e.key=='Enter')$('bgo').click()};
 function sfMove(fen,skill,ms){
  const job=SF.q.then(async()=>{const ok=await sfInit();if(!ok)return null;
   return await new Promise(res=>{const to=setTimeout(()=>SF.w.postMessage('stop'),ms+4000);

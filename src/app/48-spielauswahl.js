@@ -220,7 +220,8 @@ function spSay(t){let el=$('splive');if(!el){el=document.createElement('p');el.i
 function spEngPaint(){
  const r=$('spsetup')?.querySelector('[data-spbuild=import] small');if(r&&spCanBuild())r.textContent=spEngNote()
  const h=$('botengoff');if(h)h.classList.toggle('hide',SPV.eng!=='off')
- const g=$('bgo');if(g)g.disabled=SPV.eng==='off'||SPV.eng==='checking'||!!SPV.sent.form
+ const g=$('bgo');if(g)g.disabled=SPV.eng==='off'
+ pfPaint()
 }
 // 03: Erneut versuchen mit ursprünglicher Plattform und ursprünglichem Namen; Mehrfachklicks blockiert.
 async function spRetry(id){

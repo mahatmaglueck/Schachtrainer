@@ -2437,14 +2437,45 @@ async function checkSpecial176(w){
  assert.equal(q('[data-spbot="3"] [data-spretry]').disabled,false);assert.equal(run('__posts.length'),1)
  assert.equal(txt('#splive'),run("T('sp.offline')"))
  // Fehler vor der Bot-ID bleiben im Dialog, die Eingabe bleibt
- q('[data-spbuild=import]').click();q('#bname').value='Neuer_1'
+ // Spielersuche: erst nach Enter, Treffer nach Fundort, danach aus der Trefferzeile nachbauen
+ q('[data-spbuild=import]').click()
+ run(`window.__keepFetch=window.fetch;window.__urls=[];window.__find={};ls.set('ot-gmlist','null');PF.cache.clear();PF.pause={}
+  window.fetch=async(u,o)=>{u=String(u);__urls.push(u);const hit=Object.entries(__find).find(([k])=>u.includes(k)),v=hit?hit[1]:404;return typeof v==='number'?{ok:false,status:v,json:async()=>({})}:{ok:true,status:200,json:async()=>v}}`)
+ const find=async(name,answers)=>{run(`__urls=[];__find=${JSON.stringify(answers)}`);q('#bname').value=name;q('#bname').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));for(let i=0;i<14;i++)await flush()}
+ const GM={'titled/GM':{players:['magnuscarlsen','hikaru','carlsson_gm']}}
+ q('#bname').value='Neu';q('#bname').dispatchEvent(new w.Event('input',{bubbles:true}));await flush();assert.equal(run('__urls.length'),0,'Tippen löst keine Abfrage aus')
+ await find('x',{});assert.equal(run('__urls.length'),0);assert.equal(txt('#bmsg'),run("T('find.short')"))
+ await find('Magnus Carlsen',{...GM,autocomplete:{result:[]}})
+ assert.deepEqual(all('#bfound h4').map(e=>e.textContent),['Lichess','Chess.com',run("T('find.gm')")])
+ assert.deepEqual(all('#bfound [data-find]').map(e=>e.dataset.find),['chesscom:MagnusCarlsen'],'echter Name findet das Konto')
+ await find('carls',{...GM,autocomplete:{result:[{id:'carls1',name:'Carls1',title:'FM'},{id:'zu',name:'CarlsZu'}]},'api/users':[{id:'carls1',username:'Carls1',title:'FM',perfs:{rapid:{rating:2210},bullet:{rating:2900}},seenAt:1766000000000},{id:'zu',username:'CarlsZu',disabled:true}]})
+ assert.deepEqual(all('#pf-lichess ~ .tbox .pfrow').length,1,'geschlossene Konten fehlen')
+ assert.ok(txt('#pf-lichess ~ .tbox').includes('Rapid 2210')&&txt('#pf-lichess ~ .tbox .pftitle')==='FM')
+ assert.equal(txt('#pf-chesscom ~ .hint'),run("T('find.exact')"))
+ assert.deepEqual(all('#pf-gm ~ .tbox [data-find]').map(e=>e.dataset.find),['chesscom:MagnusCarlsen','chesscom:carlsson_gm'])
+ assert.equal(run("__urls.filter(u=>u.includes('titled')).length"),0,'GM-Liste kommt aus dem Wochenspeicher')
+ await find('carls',{});assert.equal(run('__urls.length'),0,'gleiche Suche innerhalb von zehn Minuten ohne Abfrage')
+ await find('hikaru',{...GM,autocomplete:{result:[]},'hikaru/stats':{chess_blitz:{last:{rating:3200}}},'player/hikaru':{username:'hikaru',url:'https://www.chess.com/member/Hikaru',name:'Hikaru Nakamura',title:'GM',status:'premium'}})
+ assert.deepEqual(all('#bfound [data-find]').map(e=>e.dataset.find),['chesscom:Hikaru'],'dasselbe Konto nur einmal')
+ // Drosselung: Der Anbieter ruht eine Minute, die anderen Fundorte bleiben nutzbar.
+ await find('bremse',{...GM,autocomplete:429});assert.equal(txt('#pf-lichess ~ .hint'),run("T('find.pause')"))
+ await find('bremse2',{autocomplete:{result:[]}});assert.equal(run("__urls.filter(u=>u.includes('lichess.org')).length"),0)
+ run('PF.pause={}')
+ await find('boese',{autocomplete:{result:[{id:'boese',name:'<img src=x onerror=alert(1)>'}]}});assert.equal(q('#bfound img'),null)
+ // Eine verspätete ältere Suche ersetzt die neue nicht.
+ run(`__urls=[];window.__late=null;const f=window.fetch;window.fetch=async(u,o)=>String(u).includes('term=alte1')?new Promise(r=>{__late=()=>r({ok:true,status:200,json:async()=>({result:[{id:'alte1',name:'alte1'}]})})}):f(u,o)`)
+ await find('alte1',{});await find('Neuer_1',{autocomplete:{result:[{id:'neuer_1',name:'Neuer_1'}]}});run('__late()');for(let i=0;i<6;i++)await flush()
+ assert.deepEqual(all('#bfound [data-find]').map(e=>e.dataset.find),['lichess:Neuer_1'])
+ const build='[data-find="lichess:Neuer_1"]'
  for(const [status,key] of [[400,'sp.badName'],[429,'sp.limit'],[409,'sp.tooMany']]){
-  run(`window.__postFail=Object.assign(new Error('x'),{status:${status}})`);q('#bgo').click();await flush();await flush()
+  run(`window.__postFail=Object.assign(new Error('x'),{status:${status}})`);q(build).click();await flush();await flush()
   assert.ok(txt('#bmsg').startsWith(run(`T('${key}',{d:''})`).slice(0,12)),key);assert.equal(q('#bname').value,'Neuer_1')
  }
  // Doppelklick auf Absenden: ein Auftrag
- run("window.__postFail=null;__posts=[]");q('#bgo').click();q('#bgo').click();await flush();await flush()
- assert.equal(run('__posts.length'),1)
+ run("window.__postFail=null;__posts=[]");q(build).click();q(build).click();await flush();await flush()
+ assert.equal(run('JSON.stringify(__posts)'),JSON.stringify([{site:'lichess',name:'Neuer_1'}]))
+ run("SP.bots=[{id:9,site:'lichess',name:'neuer_1',status:'ready',profile:{elo:1500}}];pfPaint()");assert.equal(q(build),null);assert.equal(txt('#bfound .pfstate'),run("T('find.have')"))
+ run('SP.bots=[];window.fetch=__keepFetch')
  q('#spImport').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  // 04: Engine-Zustände; fehlgeschlagener Abruf belegt keine fehlende Einrichtung
  const eng=async me=>{run(`window.__me=${JSON.stringify(me)};${me===null?"api=(o=>async(u,x)=>{if(u==='/api/me')throw new Error('net');return o(u,x)})(api);":''}engHint(true)`);await flush();await flush();return run('SPV.eng')}

@@ -608,7 +608,7 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1f
 .favrow{display:flex;gap:var(--sp-2);overflow-x:auto;padding-bottom:var(--sp-1);margin-bottom:var(--sp-4)}.favrow .hint{margin:0}
 .fav{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--sp-1) * 1.5);border:1px solid var(--line);background:var(--card);border-radius:var(--r-pill);padding:var(--sp-2) var(--sp-3);cursor:pointer;font:inherit;color:inherit;white-space:nowrap}
 .fav.on{border-color:var(--acc);color:var(--acc)}.fav small{color:var(--mute)}
-#bsite{margin-bottom:var(--sp-2)}.brow{display:flex;gap:var(--sp-2)}.brow input{flex:1;min-width:0;padding:calc(var(--sp-1) * 2.5) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:inherit;font:inherit}
+.pfrow{flex-wrap:wrap}.pfrow .tgh{min-width:0;overflow-wrap:anywhere}#bfound .btn{min-height:calc(var(--tap) + var(--sp-1))}#bmsg{margin-top:var(--sp-2)}.pftitle{color:var(--acc)}.pfstate{color:var(--mute)}.brow{display:flex;gap:var(--sp-2)}.brow input{flex:1;min-width:0;padding:calc(var(--sp-1) * 2.5) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:inherit;font:inherit}
 #botmake{margin-bottom:var(--sp-4)}
 .chr{position:relative}.chr .star{position:absolute;right:8px;top:6px;border:0;background:none;font-size:var(--fs-xl);cursor:pointer;color:var(--mute);padding:var(--sp-1)}.chr .star.on{color:var(--art-gold)}
 .chr .bdel{position:absolute;right:8px;bottom:6px;border:0;background:none;color:var(--mute);cursor:pointer;font-size:var(--fs-s);padding:var(--sp-1)}
@@ -1428,9 +1428,9 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
   <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
-   <div class="seg" id="bsite"><button data-s="lichess" class="on">Lichess</button><button data-s="chesscom">Chess.com</button></div>
-   <div class="brow"><input id="bname" placeholder="Spielername" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"><button class="btn pri" id="bgo">Bot erstellen</button></div>
-   <p class="hint" id="bmsg">Lädt seine Partien, analysiert die letzten 25 mit Stockfish und baut daraus einen Gegner mit seinen Eröffnungen, seiner Elo und seiner Fehlerquote.</p>
+   <div class="brow"><input id="bname" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" class="btn pri" id="bgo" data-i18n="find.go"></button></div>
+   <p class="hint" id="bmsg" role="status" data-i18n="find.hint"></p>
+   <div id="bfound"></div>
   </div>
   <p class="hint" id="botmakeoff">Spieler nachbauen geht nur auf deinem Server, weil dafür Partien geladen und analysiert werden.</p>
   <div id="bbuild"></div></div>
