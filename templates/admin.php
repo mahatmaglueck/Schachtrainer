@@ -64,6 +64,11 @@ style('schachtrainer', 'settings');
 		<label for="st-an">Partien im Hintergrund auswerten</label>
 	</p>
 	<p>
+		<input id="st-tb" type="checkbox" class="checkbox" <?php if ($_['tablebase'] === 'on') { print_unescaped('checked'); } ?>>
+		<label for="st-tb">Endspiele exakt prüfen (Endspieldatenbank von Lichess)</label>
+	</p>
+	<p class="settings-hint">Gilt für auffällige Züge mit höchstens sieben Figuren auf dem Brett, auch bei der Analyse im Browser. Übertragen wird nur die Stellung an tablebase.lichess.org, keine Namen und keine Partien. Ohne Häkchen rechnet Stockfish.</p>
+	<p>
 		<label for="st-sf">Pfad zu Stockfish (leer = automatisch suchen)</label><br>
 		<input id="st-sf" type="text" data-st="wide" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">
 	</p>

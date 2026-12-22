@@ -31,3 +31,4 @@ Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanle
 5. Benutzerdaten (`ot-…`) nur erweitern, nie umdeuten. Datenbankänderungen nur als neue Migration.
 6. Antworten und Commit-Nachrichten auf Deutsch.
 7. Geschichte, Figuren und neue Kapitel nach [docs/story-bibel.md](docs/story-bibel.md).
+8. Ideen aus anderen Projekten in [docs/vorbilder.md](docs/vorbilder.md) eintragen und nach der Umsetzung den Stand ändern. Fremden Code nur mit geprüfter Lizenz übernehmen.

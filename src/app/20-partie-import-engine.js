@@ -106,9 +106,58 @@ function evalPos(fen,ms){
  SF.q=job.catch(()=>{});return job;
 }
 const WC=e=>{if(e.mate!==null&&e.mate!==undefined)return e.mate>0||(e.mate===0&&e.cp>0)?1:-1;const c=Math.max(-2000,Math.min(2000,e.cp||0));return 2/(1+Math.exp(-0.00368208*c))-1};
-const fmtEval=e=>{if(!e)return'–';if(e.mate===0)return'Matt';if(e.mate!==null&&e.mate!==undefined)return(e.mate>0?'+':'-')+'M'+Math.abs(e.mate);return(e.cp>0?'+':'')+(e.cp/100).toFixed(1).replace('.',',')};
+const fmtEval=e=>{if(!e)return'–';if(e.tb!==undefined)return e.tb>0?'1-0':e.tb<0?'0-1':'½-½';if(e.mate===0)return'Matt';if(e.mate!==null&&e.mate!==undefined)return(e.mate>0?'+':'-')+'M'+Math.abs(e.mate);return(e.cp>0?'+':'')+(e.cp/100).toFixed(1).replace('.',',')};
 const isMateFor=(e,c)=>e&&e.mate!==null&&e.mate!==undefined&&e.mate!==0&&(c=='w'?e.mate>0:e.mate<0);
 
+/* ---- Nachprüfen: Auffällige Züge vor der Einordnung gründlicher ansehen ----
+   Mit höchstens sieben Figuren urteilt die freie Endspieldatenbank von Lichess exakt, sonst rechnet Stockfish länger.
+   Gesendet wird nur die Stellung, eine Anfrage nach der anderen. Nach einem Fehler ruht der Dienst eine Minute. */
+const TB={pause:0,cache:new Map()}
+const TB_VAL={win:1,'syzygy-win':1,'maybe-win':1,draw:0,'cursed-win':0,'blessed-loss':0,loss:-1,'syzygy-loss':-1,'maybe-loss':-1}
+const tbOn=fen=>window.__NC?.tb!==false&&TB.pause<Date.now()&&(fen.split(' ')[0].match(/[a-z]/gi)||[]).length<=7
+/* Urteil vor und nach dem Zug aus Sicht des Ziehenden: 1 gewonnen, 0 remis, -1 verloren */
+function tbJudge(answer,uci){
+ const before=TB_VAL[answer?.category],moves=(answer?.moves||[]).filter(m=>TB_VAL[m.category]!==undefined)
+ const played=moves.find(m=>m.uci===uci),best=moves.filter(m=>-TB_VAL[m.category]===before).map(m=>m.uci)
+ return before===undefined||!played||!best.length?null:{before,after:0-TB_VAL[played.category],best}
+}
+async function tbAsk(fen,uci){
+ if(!tbOn(fen))return null
+ try{
+  let answer=TB.cache.get(fen)
+  if(!answer){
+   const r=await fetch('https://tablebase.lichess.org/standard?fen='+encodeURIComponent(fen.replace(/ /g,'_')),{signal:AbortSignal.timeout?.(6000)})
+   if(!r.ok)throw Error(String(r.status))
+   answer=await r.json();TB.cache.set(fen,answer)
+   if(TB.cache.size>200)TB.cache.delete(TB.cache.keys().next().value)
+  }
+  return tbJudge(answer,uci)
+ }catch(e){TB.pause=Date.now()+60000;return null}
+}
+async function anRecheck({fens,uci,ev,own,ms,max=8,stop=()=>false,step=()=>{}}){
+ const odd=[]
+ for(let i=0;i<uci.length;i++){
+  const a=ev[i],b=ev[i+1],c=fens[i].split(' ')[1]
+  if(!own(i)||!a||!b||a.src==='keine'||b.src==='keine')continue
+  const drop=(WC(a)-WC(b))*(c==='w'?1:-1)
+  if(a.best!==uci[i]&&(drop>=.1||isMateFor(a,c)&&!isMateFor(b,c)&&b.mate!==0))odd.push({i,c,drop})
+ }
+ odd.sort((x,y)=>y.drop-x.drop).splice(12)
+ for(const [n,{i,c}] of odd.entries()){
+  if(stop())return
+  step(n+1,odd.length)
+  const a=ev[i],b=ev[i+1],sg=c==='w'?1:-1,tb=await tbAsk(fens[i],uci[i])
+  if(tb){
+   const exact=(v,old,best)=>({...old,cp:1500*v*sg,mate:null,tb:v*sg||0,best,pv:best===old.best?old.pv:[best],depth:Math.max(20,old.depth||0)})
+   // Ein kurzes Matt zu übersehen bleibt lehrreich, auch wenn die Stellung gewonnen bleibt.
+   if(!(isMateFor(a,c)&&(Math.abs(a.mate)<=3||tb.after<1)))ev[i]=exact(tb.before,a,tb.best.includes(a.best)?a.best:tb.best[0])
+   if(b.mate!==0&&!b.over&&!(isMateFor(b,c==='w'?'b':'w')&&tb.after===-1))ev[i+1]=exact(tb.after,b,b.best)
+  }else if(max-->0){
+   const x=await evalPos(fens[i],ms),y=await evalPos(fens[i+1],ms)
+   if(x.src!=='keine'&&y.src!=='keine'){ev[i]=x;ev[i+1]=y}
+  }
+ }
+}
 /* ---- Klassifizierung ---- */
 const CL={best:['Bester Zug',ART.success],good:['Gut',ART.leaf49],inacc:['Ungenau',ART.gold],mist:['Fehler',ART.amber55],blun:['Patzer',ART.error],mmate:['Matt verpasst',ART.error]};
 function classify(){
@@ -141,6 +190,7 @@ async function analyse(force){
   const e=await evalPos(GV.fens[i],350);GV.an[i]=e;if(e.src!='Regel')src=e.src;
   $('gprogbar').style.width=((i+1)/GV.fens.length*100)+'%';$('gprogtx').textContent=`Analysiere Stellung ${i+1} von ${GV.fens.length} · ${src}`;
  }
+ if(!anStop)await anRecheck({fens:GV.fens,uci:GV.uci,ev:GV.an,own:i=>!GV.myKnown||myMove(i),ms:1200,stop:()=>anStop,step:(a,b)=>{$('gprogtx').textContent=T('an.recheck',{a,b})}})
  GV.busy=false;$('gprog').classList.add('hide');
  if(anStop){GV.an=oldAn;GV.cls=oldCls;GV.engineName=oldEng;log('Analyse','abgebrochen – vorherige Analyse behalten');msg(oldAn.length?'Analyse abgebrochen – die vorherige Analyse ist weiter da.':'Analyse abgebrochen.');gRender();draw();return}
  GV.engineName=src;classify();

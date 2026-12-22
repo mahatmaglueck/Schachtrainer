@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		$('st-msg').textContent = 'Speichere …'
 		const body = { engine_url: $('st-engine-url').value.trim(), engine_key: $('st-engine-key').value.trim(),
 			ai: $('st-ai').checked ? 'on' : 'off', ai_daily_limit: parseInt($('st-ai-limit').value || '100', 10),
-			analysis: $('st-an').checked ? 'on' : 'off', sf_path: $('st-sf').value.trim(), analysis_ms: parseInt($('st-ms').value || '120', 10), analysis_budget: parseInt($('st-budget').value || '240', 10) }
+			analysis: $('st-an').checked ? 'on' : 'off', tablebase: $('st-tb').checked ? 'on' : 'off', sf_path: $('st-sf').value.trim(), analysis_ms: parseInt($('st-ms').value || '120', 10), analysis_budget: parseInt($('st-budget').value || '240', 10) }
 		try {
 			const r = await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/settings'), {
 				method: 'PUT', headers: { 'Content-Type': 'application/json', requesttoken: OC.requestToken }, body: JSON.stringify(body) })
