@@ -33,6 +33,8 @@ Die Karten stehen in [lernkarten_master.csv](../lernkarten/lernkarten_master.csv
 | 06a und 06b | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
 | 07a und 07b | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
 
+Zwei weitere Karten zeigen, wann der Plan nicht passt: **03c** (die Basis der Kette ist gedeckt) und **05c** (offene Linie ohne Ziel). Aufbau und Abnahme stehen in [Designvorlage](../lernkarten/DESIGNVORLAGE.md) und [Prozesskarten](../lernkarten/PROZESSKARTEN.md).
+
 ## Eigene Aufgaben
 
 Lernkarten greifen auf die geprüfte Fehlerkette zurück. Datum, Partiekennung und Zugnummer verorten die Aufgabe. Nach dem eigenen Versuch folgt eine Vergleichsstellung. Ohne geeignete eigene Stellung steht eine gekennzeichnete Beispielkarte bereit. Frühere private Karten bleiben gespeichert. Die Dateien in der Tabelle sind Beispiele für die Entwicklung.

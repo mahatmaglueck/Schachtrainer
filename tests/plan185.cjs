@@ -200,7 +200,9 @@ for(const row of master.filter(c=>c.card_id.startsWith('strategie-'))){
  assert(!signatures.has(card.id),row.card_id)
  signatures.add(card.id)
 }
-assert.equal(signatures.size,14)
+assert.equal(signatures.size,16)
+assert.deepEqual(cards.check(master).notes,[],'Jeder Archetyp mit Gegenbeispiel, alle Texte kurz genug')
+assert(cards.check(master.map(c=>({...c,is_counterexample:'false'}))).notes.length)
 assert.equal(parseLesson({}).id,parseLesson({source:'B'}).id)
 for(const x of [{fen:'8/8/8/8/8/8/8/8 w - - 0 1'},{moves:'b6b5 a4b6'},{moves:'b6b5'},{skill:'xyz'},{question:''}])assert.equal(parseLesson(x),null)
 console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochade und en passant')
