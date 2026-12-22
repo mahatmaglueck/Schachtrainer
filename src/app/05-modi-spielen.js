@@ -74,7 +74,8 @@ function pzScore(s){if(!s||!s.pz)return null;const done=(s.ok||0)+(s.retry||0)+(
  const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?ART.success:avg>=0.75?ART.gold:ART.error}}
 function chkOverlay(s){const r=pzScore(s);if(!r)return'';if(r.partial)return`<span class="pzp">${r.done}/${r.pz}</span>`;return`<div class="chk"><span data-ui="background" style="--ui-background:${r.col}">${icon('check')}</span></div>`}
 function chkDot(s){const r=pzScore(s);if(!r)return`<span class="chkd" data-ui="muted-status" title="noch nicht gelöst">·</span>`;if(r.partial)return`<span class="chkd" data-ui="muted-status" title="${r.done}/${r.pz}">…</span>`;return`<span class="chkd" data-ui="background" style="--ui-background:${r.col}">${icon('check')}</span>`}
-const FAVS=new Set((()=>{try{return JSON.parse(ls.get('ot-favs','[]'))}catch(e){return[]}})());
+const markRead=key=>{try{const a=JSON.parse(ls.get(key,'[]'));return new Set(Array.isArray(a)?a:[])}catch(e){return new Set()}}
+const FAVS=markRead('ot-favs'),ARCH=markRead('ot-arch')
 function botChar(b){const p=b.profile||{},fw=(p.fav_w||[]).map(x=>x[0]),fb=(p.fav_b||[]).map(x=>x[0]);
  return{id:'b'+b.id,bot:b.id,e:'👤',n:b.name,elo:p.elo||0,status:b.status,progress:b.progress,msg:b.msg,site:b.site,
   d:p.analysis?prepEvidence(p):'',sub:p.elo?`${b.site=='lichess'?'Lichess':'Chess.com'}${p.speed?' '+p.speed:''} · ${p.games} Partien (${p.span||''})`:'',
@@ -103,6 +104,9 @@ async function makeBot(site,name,o={}){
   await api('/api/bots',{method:'POST',body:JSON.stringify({site,name})})
   msg(T('sp.sent',{n:name}));log('Bot',`Bau gestartet: ${name} (${site})`)
   await loadBots()
+  // Erneut nachgebaut heißt: wieder in der Liste.
+  const again=pfBot({site,name})
+  if(again&&ARCH.has('b'+again.id)){mkArch('b'+again.id,false);mkRefresh()}
   return true
  }catch(e){
   const s=e.status

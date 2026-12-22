@@ -27,14 +27,15 @@ class GmController extends Controller {
 	/** Ohne Engine oder mit einer älteren Engine bleibt die Suche nutzbar, nur ohne FIDE-Treffer. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/gm')]
-	public function search(string $q = '', string $fed = '', int $offset = 0): JSONResponse {
+	public function search(string $q = '', string $fed = '', int $offset = 0, string $ids = ''): JSONResponse {
 		// state sagt der Oberfläche, warum die FIDE-Liste fehlt: keine Engine, zu alte Engine, Liste nicht geladen.
 		$none = fn (string $state) => new JSONResponse(['players' => [], 'ready' => false, 'state' => $state]);
 		if (!$this->engine->configured()) {
 			return $none('off');
 		}
 		$fed = preg_match('/^[A-Z]{3}$/', $fed) ? $fed : '';
-		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm?' . http_build_query(['q' => mb_substr($q, 0, 60), 'fed' => $fed, 'offset' => max(0, $offset)]), null, 15);
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm?' . http_build_query(['q' => mb_substr($q, 0, 60), 'fed' => $fed, 'offset' => max(0, $offset),
+			'ids' => preg_match('/^\d{1,10}(,\d{1,10}){0,299}$/', $ids) ? $ids : '']), null, 15);
 		if ($code !== 200 || !isset($j['players'])) {
 			return $none($code === 404 ? 'old' : 'off');
 		}
@@ -50,8 +51,10 @@ class GmController extends Controller {
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/gm/{id}/games', requirements: ['id' => '\d{1,10}'])]
-	public function games(int $id, int $offset = 0, int $wins = 0): JSONResponse {
-		return $this->answer('/' . $id . '/games?' . http_build_query(['offset' => max(0, $offset), 'wins' => $wins ? 1 : 0]));
+	public function games(int $id, int $offset = 0, string $q = '', string $result = '', string $side = '', string $opening = '',
+		string $year = '', string $speed = '', string $sort = 'date', int $up = 0): JSONResponse {
+		return $this->answer('/' . $id . '/games?' . http_build_query(['offset' => max(0, $offset), 'q' => mb_substr($q, 0, 60), 'result' => $result,
+			'side' => $side, 'opening' => mb_substr($opening, 0, 120), 'year' => $year, 'speed' => $speed, 'sort' => $sort, 'up' => $up ? 1 : 0]));
 	}
 
 	#[NoAdminRequired]

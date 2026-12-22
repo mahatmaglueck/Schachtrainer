@@ -34,7 +34,10 @@ module.exports=async function grandmasters(browser,out){
       if(u.includes('/gm/5/'))return{player:{id:5,name:'Kasparova, Nona',fed:'BLR',elo:2000},record:[0,0,0],open:{},ends:{},moves:0,rated:0}
       return{player:{id:4100018,name:'Kasparov, Garry',fed:'RUS',elo:2812,rapid:2801,blitz:2790,born:1963},record:[18,10,3],open:{w:[['Ruy Lopez',9]],b:[['Sicilian Defense',12]]},ends:{rook:7,mixed:4},moves:1200,blunders:6,mistakes:14,rated:31}
      }
-     if(u.includes('/games?')){const all=u.includes('wins=0'),off=+u.match(/offset=(\d+)/)[1];return{games:[...Array(off?1:3)].map((_,i)=>({...row(g),id:i||off?'other'+off+i+'x':g.id})),more:all&&!off}}
+     if(u.includes('/games?')){
+      const x=new URLSearchParams(u.split('?')[1]),all=!x.get('result'),off=+x.get('offset'),none=x.get('q')==='zzz'
+      return{games:none?[]:[...Array(off?1:3)].map((_,i)=>({...row(g),errors:i===2?null:i,id:i||off?'other'+off+i+'x':g.id})),more:all&&!off&&!none,total:none?0:all?4:3,all:4,choices:{opening:[['Pirc Defense',3],['Ruy Lopez',1]],year:[['1999',3],['1998',1]],speed:[['classical',4]]}}
+     }
      if(u.endsWith('/save'))return{path:'Schachtrainer/Großmeister/Kasparov, Garry/Partie.pgn'}
      return g
     }
@@ -72,12 +75,36 @@ module.exports=async function grandmasters(browser,out){
    assert.match(await p.locator('#cpw [data-pr=strength]').innerText(),/18 · 10 · 3/)
    assert.equal(await p.locator('#cpw a.prSource').getAttribute('href'),'https://ratings.fide.com/profile/4100018')
    assert.doesNotMatch(await p.locator('#cpw').innerText(),/\b(gm|pr)\.[a-z]|undefined|NaN/)
-   assert.equal(await p.locator('[data-gmwins="1"]').getAttribute('aria-pressed'),'true','Zuerst die Gewinnpartien')
+   assert.match(await p.locator('#gmTable').innerText(),/3 von 4 Partien/);assert.match(await p.evaluate(()=>gmCalls.filter(c=>c[0].includes('/games?')).at(-1)[0]),/result=w.*sort=date&up=0/,'Zuerst die Gewinnpartien, neueste vorn')
+   assert.equal(await p.locator('.gmC-date[aria-sort]').getAttribute('aria-sort'),'descending')
    await fits('#cpw .ced-b','Profil');await shot('profil')
+   await p.locator('[data-gmfilter]').click();await p.locator('#gmQ').evaluate(e=>e.scrollIntoView({block:'start'}));await fits('#cpw .ced-b','Tabelle');await shot('tabelle');await p.locator('[data-gmfilter]').click()
+   assert.equal(await p.locator('#cpw .ced-b').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true,'Tabelle ohne Querscrollen')
+   assert.ok(await p.locator('#gmTable').evaluate(e=>[...e.querySelectorAll('td.gmC-elo,td.gmC-act .btn')].every(x=>{const r=document.createRange();r.selectNodeContents(x);return new Set([...r.getClientRects()].map(b=>Math.round(b.top))).size===1})),'Elo und Knopf brechen nicht mitten im Wort um')
    if(full){
-    await p.locator('[data-gmwins="0"]').click();await p.locator('[data-gmmore]').click()
-    await p.waitForFunction(()=>document.querySelectorAll('[data-gmgame]').length===4)
+    const asked=()=>p.evaluate(()=>gmCalls.filter(c=>c[0].includes('/games?')).at(-1)[0]),until=re=>p.waitForFunction(s=>new RegExp(s).test(gmCalls.filter(c=>c[0].includes('/games?')).at(-1)[0]),re)
+    // Spalten: Klick sortiert, zweiter Klick dreht um, Fokus bleibt
+    await p.locator('[data-gmsort=errors]').click();await until('sort=errors&up=1')
+    await p.locator('[data-gmsort=errors]').click();await until('sort=errors&up=0')
+    assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.gmsort,document.querySelector('.gmC-errors[aria-sort]').ariaSort]),['errors','descending'])
+    await p.locator('[data-gmsort=elo]').click();await until('sort=elo&up=0')
+    // Filter: aufklappen, wählen, zählen
+    assert.equal(await p.locator('#gmFilters').isVisible(),false);await p.locator('[data-gmfilter]').click()
+    assert.match(await p.locator('[data-gmf=opening]').innerText(),/Pirc Defense \(3\)/)
+    await p.locator('[data-gmf=opening]').selectOption('Pirc Defense');await until('opening=Pirc')
+    assert.match(await p.locator('[data-gmfilter]').innerText(),/\(2\)/);assert.equal(await p.evaluate(()=>document.activeElement.dataset.gmf),'opening')
+    await fits('#cpw .ced-b','Filter');await p.locator('#gmQ').scrollIntoViewIfNeeded();await shot('filter')
+    // Suche: Eingabe bleibt stehen, leeres Ergebnis wird erklärt, Escape leert nur das Feld
+    await p.locator('#gmQ').pressSequentially('zzz');await until('q=zzz');await p.waitForFunction(()=>/Keine Partien/.test(document.querySelector('#gmTable').innerText))
+    assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.activeElement.value]),['gmQ','zzz'])
+    await p.keyboard.press('Escape');assert.equal(await p.locator('#cpw').isVisible(),true);await until('q=&')
+    await p.locator('[data-gmreset]').click();await until('result=&side=&opening=&year=');await p.waitForFunction(()=>/4 von 4/.test(document.querySelector('#gmTable').innerText))
+    await p.locator('[data-gmmore]').click();await p.waitForFunction(()=>document.querySelectorAll('[data-gmgame]').length===4)
     assert.equal(await p.locator('[data-gmmore]').count(),0)
+    // Großmeister als Favorit: Stern im Profil, Auswahl im Verzeichnis
+    await p.locator('#cpw [data-mkfav]').click();assert.equal(await p.evaluate(()=>ls.get('ot-favs','')),'["gm:4100018"]')
+    await p.keyboard.press('Escape');await p.locator('#bgall').click();await p.locator('[data-gmfav]').click()
+    await p.waitForFunction(()=>/ids=4100018/.test(gmCalls.filter(c=>c[0].startsWith('/api/gm?')).at(-1)[0]));await p.locator('#bfound [data-gm="4100018"]').click()
    }
    await p.locator('[data-gmgame=kaspTopa]').click()
    await p.locator('#gmPanel #gmNext').waitFor()

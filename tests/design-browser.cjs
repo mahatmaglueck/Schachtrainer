@@ -827,6 +827,7 @@ async function breiten(browser){
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   if(!process.env.ONLY)try{await require('./suche-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielersuche',e.stack])}
   if(!process.env.ONLY)try{await require('./rival-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückkehrer',e.stack])}
+  if(!process.env.ONLY)try{await require('./ordnung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gegner ordnen',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}
   if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}

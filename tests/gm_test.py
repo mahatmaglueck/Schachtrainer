@@ -141,7 +141,22 @@ def main():
     assert calls == [gm.FIDE_URL], calls
     r = gm.games(1503014)
     assert [x["id"] for x in r["games"]] == ["game0002", "game0001", "game0003"] and not r["more"]
-    assert [x["id"] for x in gm.games(1503014, wins=True)["games"]] == ["game0001", "game0003"]
+    ids = lambda **k: [x["id"] for x in gm.games(1503014, **k)["games"]]
+    assert ids(result="w") == ["game0001", "game0003"] and ids(result="d") == ["game0002"] and ids(result="l") == []
+    assert r["total"] == r["all"] == 3 and sum(n for _, n in r["choices"]["year"]) == 3
+    assert ids(up=True) == ids()[::-1] and ids(sort="unbekannt") == ids()
+    assert sorted(ids(side="w") + ids(side="b")) == sorted(ids()) and ids(side="w") != ids()
+    assert ids(opening="Ruy Lopez") == [x["id"] for x in r["games"] if x["opening"].startswith("Ruy Lopez")] != []
+    y = r["games"][-1]["date"][:4]
+    assert ids(year=y) == [x["id"] for x in r["games"] if x["date"].startswith(y)]
+    opp = lambda x: x["black_elo"] if x["white_id"] == 1503014 else x["white_elo"]
+    elo = [opp(x) for x in gm.games(1503014, sort="elo")["games"]]
+    assert elo == sorted(elo, reverse=True)
+    last = gm.games(1503014, sort="errors", up=True)["games"]
+    assert last[-1]["id"] == "game0003" and last[-1]["errors"] is None and last[0]["errors"] == 0, "Ohne Bewertung ans Ende"
+    assert gm.games(1503014, sort="errors")["games"][-1]["errors"] is None
+    assert "game0001" in ids(q="Amatuer") and ids(q="gibtesnicht") == [] and ids(offset=3) == []
+    assert [p["id"] for p in gm.directory(ids={1503014, 77})["players"]] == [1503014] and gm.directory(ids=set())["ready"]
     assert gm.games(77) is None and gm.game("missing1") is None
 
     x = gm.game("game0001")

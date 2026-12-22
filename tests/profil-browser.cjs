@@ -41,7 +41,7 @@ module.exports=async function profiles(browser,out){
    await fits('#cpw .ced-b','Figur');await clean('#cpw');await shot('lotte')
    // Nachgebauter Spieler: alle Abschnitte in fester Reihenfolge, Partien erst auf Knopfdruck
    await p.evaluate(()=>cpOpen('b7'));await p.waitForFunction(()=>document.querySelector('#cpw .cpname')?.textContent==='MeisterMuster')
-   assert.equal(await parts(),'find,strength,open,tac,end,games');assert.deepEqual(asked,[],'Vor dem Knopfdruck keine Abfrage')
+   assert.equal(await parts(),'find,strength,open,tac,end,games,manage');assert.deepEqual(asked,[],'Vor dem Knopfdruck keine Abfrage')
    await p.locator('#cpw [data-pract=analyse]').click();await p.locator('#cpw [data-prplay]').first().waitFor()
    assert.equal(asked.length,1);assert.equal(await p.locator('#cpw [data-prplay]').count(),2)
    assert.match(await p.locator('#cpw [data-pr=find]').innerText(),/Rochiert früher/)
