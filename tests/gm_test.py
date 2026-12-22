@@ -121,7 +121,7 @@ def main():
     assert gm.game("game0003")["eval"] is None
     import chess.pgn
     p = chess.pgn.read_game(io.StringIO(x["pgn"]))
-    assert not p.errors and len(list(p.mainline_moves())) == 20 and p.headers["Black"] == 'Anna "A" Amateur' and "CC BY-SA" in p.headers["Source"]
+    assert not p.errors and len(list(p.mainline_moves())) == 20 and '[Black "Anna \\"A\\" Amateur"]' in x["pgn"] and x["black"] == 'Anna "A" Amateur' and "CC BY-SA" in p.headers["Source"]
     book = io.StringIO(gm.export(1503014)["pgn"])
     n = 0
     while (q := chess.pgn.read_game(book)):
