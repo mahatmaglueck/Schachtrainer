@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.89.0 – 2026-12-22
+- Faustregeln stellen eine Frage zur Stellung und verraten das Zielfeld erst beim zweiten Tipp. Mehrere gute Züge zählen.
+- Nach jeder gelösten Faustregel steht, warum der Zug hilft und wann die Regel nicht gilt. Bei einem Fehlversuch bleibt die Aufgabe sichtbar.
+- Die Lernprobe öffnet mit einem Klick die erste Stellung und nennt ihr Ziel.
+- Die Elo erscheint erst nach der ersten gewerteten Partie. Über dem Brett und in der Sprechblase steht dieselbe Lehrperson. „Überspringen“ bricht auf dem Handy nicht mehr mitten im Wort um.
+
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
 

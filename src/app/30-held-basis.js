@@ -229,6 +229,9 @@ function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div
  const x=$('hjtx');x.onclick=e=>{e.stopPropagation();off()};x.addEventListener('pointerup',e=>{e.stopPropagation();off()});el.onclick=e=>{if(!e.target.closest('#hjtgo'))off()};if(!HJ.tdoc){HJ.tdoc=1;document.addEventListener('pointerdown',e=>{const t=$('hjtoast');if(t&&t.classList.contains('on')&&!t.contains(e.target)){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}},true)}
  clearTimeout(el.t);el.t=setTimeout(off,7000)}
 /* ---------- Elo: jede Partie gegen einen Gegner zählt, Sieg gibt Punkte, Niederlage kostet Punkte ---------- */
+// Vor der ersten gewerteten Partie ist die Elo nur ein Startwert für die Gegnerwahl.
+function hjEloShown(){return (HJ.s.eloN||0)>0||HJ.s.eloH?.length>0||hjRating()?HJ.s.elo||null:null}
+function hjEloText(){return String(hjEloShown()??'–')}
 function hjEloInit(){if(HJ.s.elo)return;const r=hjRating();HJ.s.elo=r?Math.round(r):800;HJ.s.eloN=0;HJ.s.eloH=[];HJ.s.eloBest=HJ.s.elo}
 function hjEloRes(){let res=PG.over&&PG.over.res;if(!res){if(game.in_checkmate())res=game.turn()=='w'?'0-1':'1-0';else if(game.game_over())res='1/2-1/2'}return res}
 function hjEloGame(){

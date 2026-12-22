@@ -7,11 +7,70 @@ const ctx={Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
 ctx.lpLoad=()=>a;ctx.lpStore=()=>{}
+// Faustregeln: Frage und angenommene Züge müssen genau übereinstimmen. `rule` prüft die Frage
+// wörtlich, `lose` nennt Züge, die sie zwar erfüllen, aber Material oder die Partie verlieren.
+const rows=fs.readFileSync(__dirname+'/../l10n/texts.csv','utf8'),has=k=>rows.includes('\n'+k+',')
+function attacks(g,from,sq){
+ const h=new Chess(g.fen()),me=g.get(from).color
+ h.remove(sq);h.put({type:'q',color:me==='w'?'b':'w'},sq)
+ const f=h.fen().split(' ');f[1]=me;f[3]='-'
+ assert(h.load(f.join(' ')))
+ return h.moves({verbose:true}).some(m=>m.from===from&&m.to===sq)
+}
+const start=m=>'nb'.includes(m.piece)&&'18'.includes(m.from[1]),edge=m=>'ah'.includes(m.to[0])
+const mate=(m,g)=>g.in_checkmate(),openFile=(g,f)=>[2,3,4,5,6,7].every(r=>g.get(f+r)?.type!=='p')
+// Ein Springer ersetzt die Dame, damit auch nach einem Damenschach alle weißen Züge zählen.
+function safeQueen(m,g){
+ if(m.piece!=='q')return false
+ const h=new Chess(g.fen())
+ h.remove(m.to);h.put({type:'n',color:'b'},m.to)
+ return !h.moves({verbose:true}).some(x=>{
+  if(x.to===m.to)return true
+  if(x.piece!=='b'&&!['d4','Nf3'].includes(x.san))return false
+  const k=new Chess(h.fen());k.move(x)
+  const f=k.fen().split(' ');f[1]='w';f[3]='-'
+  return k.load(f.join(' '))&&k.moves({verbose:true}).some(y=>y.to===m.to)
+ })
+}
+const literal=[
+ {rule:m=>start(m)&&!edge(m)},
+ {rule:(m,g)=>(attacks(g,m.to,'e5')||attacks(g,m.to,'e4')||m.san==='d6')&&m.from!=='f7'&&m.san!=='Qg5'&&m.san!=='Qh4',lose:[]},
+ {rule:m=>m.captured==='p',lose:['Qxf7+','Qxh7','Bxa6']},
+ {rule:(m,g)=>m.piece==='p'&&attacks(g,m.to,'d5')},
+ {rule:m=>start(m)&&!edge(m)},
+ {rule:m=>start(m)&&!edge(m)},
+ {rule:safeQueen},
+ {rule:m=>/[kq]/.test(m.flags)},
+ {rule:(m,g)=>m.piece==='n'&&['d4','e4','d5','e5'].filter(s=>attacks(g,m.to,s)).length===2},
+ {rule:m=>m.piece==='k'&&m.to[1]>m.from[1]},
+ {rule:mate},{rule:mate},
+ {rule:m=>m.to==='d5'&&!!m.captured},
+ {rule:m=>m.piece==='n'&&!edge(m)},
+ {rule:start,lose:['Ba6']},
+ {rule:m=>'nqr'.includes(m.piece)&&m.from!=='f3'},
+ {rule:m=>m.piece==='q'&&m.to[1]!=='1'},
+ {rule:(m,g)=>m.piece==='r'&&openFile(g,m.to[0])},
+ {rule:m=>m.piece==='r'&&m.captured==='r'},
+ {rule:(m,g)=>m.piece==='n'&&attacks(g,m.to,'h2')},
+ {rule:m=>'qr'.includes(m.promotion)},
+ {rule:m=>m.piece==='k'&&m.to[0]>='b'&&m.to[0]<='e'&&m.to[1]<='4'}
+]
+function ruleGap(i,lp,fen,pre){
+ const g=new Chess(fen)
+ assert(g.move({from:pre.slice(0,2),to:pre.slice(2,4),promotion:pre[4]}),'Regel '+i)
+ const fits=g.moves({verbose:true}).filter(m=>{const h=new Chess(g.fen());h.move(m);return literal[i].rule(m,h)&&!literal[i].lose?.includes(m.san)})
+ const want=fits.map(m=>m.from+m.to+(m.promotion||'')).sort().join(' ')
+ return want===[...lp.answers].sort().join(' ')?'':'Regel '+i+': '+want+' statt '+lp.answers
+}
 for(let i=0;i<22;i++){
  ctx.lpExample(i)
- const g=new Chess(example.fen)
- for(const u of example.moves.split(' '))assert(g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}),'Regel '+i)
- if(i===10||i===11)assert(g.in_checkmate())
+ const {lp,fen,moves}=example,[pre,best]=moves.split(' ')
+ assert.equal(ruleGap(i,lp,fen,pre),'')
+ assert(lp.answers.includes(best)&&!lp.directed,'Regel '+i+' verrät kein Zielfeld')
+ for(const k of ['ask','why','limit'])assert(has('lp.'+k+i),k+i)
+ // Gegenproben: ein fehlender und ein unpassender Zug müssen auffallen.
+ assert(ruleGap(i,{answers:lp.answers.slice(1)},fen,pre))
+ assert(ruleGap(i,{answers:[...lp.answers,'a2a3']},fen,pre))
  ctx.lpRecord(example,3,'ok')
 }
 assert.equal(events.length,0)

@@ -49,6 +49,12 @@ module.exports=async function cards(browser){
   await p.locator('#trainingBack').click()
   await p.locator('#classRule').click()
   await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try')
+  // „Überspringen“ steht bei 390 px in einer Zeile. Gegenprobe: Mit dem alten Innenabstand bricht es um.
+  const lines=()=>p.locator('#prepb').evaluate(b=>{const r=document.createRange();r.selectNodeContents([...b.querySelectorAll('span')].at(-1));return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size})
+  assert.equal(await lines(),1)
+  await p.locator('#prepb').evaluate(b=>b.style.setProperty('padding-inline','var(--sp-2)','important'))
+  assert(await lines()>1)
+  await p.locator('#prepb').evaluate(b=>b.style.removeProperty('padding-inline'))
   await p.locator('#trainingBack').click()
   await p.locator('#free-study').click()
   await p.waitForFunction(()=>TC.p?.lp?.capture&&TC.state==='try')
@@ -97,8 +103,8 @@ module.exports=async function cards(browser){
   }
   await p.locator('#trainingFree').waitFor({state:'attached'})
   assert.equal(await p.evaluate(()=>Object.keys(lpLoad().cards).length),5)
+  // Ein Klick öffnet die erste Aufgabe. Ohne diesen Start läuft waitForFunction ab.
   await p.locator('#lpProbe').click()
-  await p.locator('#trainingStart').click()
   await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
   const key=await p.evaluate(()=>{tacA();tacA();tacA();return TC.p.id})
   await p.waitForFunction(()=>TC.state==='show')

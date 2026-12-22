@@ -2102,7 +2102,8 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #preprow[data-tools="match"] #prepb{grid-column:3}
 #preprow[data-tools="tactic"] #prepb{grid-column:4}
 #preprow.mtBar[data-tools] button{width:100%;margin:0}
-.mtBar[data-tools] button>span:not(.hintCount){max-width:100%;overflow-wrap:anywhere}
+.mtBar[data-tools] button>span:not(.hintCount){max-width:100%;overflow-wrap:break-word;hyphens:auto}
+@media(max-width:599px){:is(#preprow,body #playrow.row).mtBar[data-tools]>button:not(.hide){padding-inline:0}}
 .tacAsk:not([hidden]){display:flex;gap:var(--sp-2);margin-top:var(--sp-2)}
 .tacAsk input{min-width:0;flex:1}
 .tacReply{overflow-wrap:anywhere}

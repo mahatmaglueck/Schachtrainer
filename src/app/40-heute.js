@@ -114,7 +114,7 @@ function tdText(t){
  if(t.action==='lp'){
   const c=t.cards[t.solved],skill=c?.id&&LP_SKILLS[c.id-1],label=t.probe?T('lp.probe'):T('lp.deck')
   const detail=skill&&!t.probe?T(skill.label):''
-  return {...x,t:label,s:[T('path.count',{n:t.solved,m:t.target}),detail].filter(Boolean).join(' · '),f:detail||T('learn.unrated')}
+  return {...x,t:label,s:[T('path.count',{n:t.solved,m:t.target}),detail].filter(Boolean).join(' · '),f:detail||T(t.probe?'lp.aim':'learn.unrated')}
  }
  if(t.action==='study')return Object.assign(x,{t:T('learn.title'),s:T('learn.unrated'),f:T('learn.ask')})
  if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
@@ -258,6 +258,8 @@ function tdCue(id,item){
  if(item.action==='opening'&&item.lesson&&['gustav','erna','theo','fridolin','irina'].includes(id))
   return[T('guide.'+id),tdReason(item)].filter(Boolean).join(' ')
  if(item.practice)return tdFocus(item)
+ // Das Lernziel steht schon darüber. Derselbe Satz erscheint nicht zweimal.
+ if(item.action==='lp')return item.f===T('learn.unrated')?'':T('learn.unrated')
  if(id==='theo'&&item.action==='tac'&&item.theme==='hangingPiece'&&!item.solved)return T('guide.hanging')
  return tdFocus(item)
 }
