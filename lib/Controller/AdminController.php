@@ -66,6 +66,20 @@ class AdminController extends Controller {
 		return new JSONResponse($this->engine->diagnose($engine_url, $key));
 	}
 
+	/** Bestand an Großmeisterpartien in der Engine. */
+	#[FrontpageRoute(verb: 'GET', url: '/api/admin/gm')]
+	public function gmStatus(): JSONResponse {
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm/status', null, 15);
+		return new JSONResponse($code === 200 ? $j : ['unavailable' => $code === 404 ? 'old' : 'down']);
+	}
+
+	/** FIDE-Liste und Turnierpartien laden oder nach neuen Monaten sehen. */
+	#[FrontpageRoute(verb: 'POST', url: '/api/admin/gm')]
+	public function gmUpdate(): JSONResponse {
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/gm/update', [], 15);
+		return new JSONResponse($code === 200 ? $j : ['unavailable' => $code === 404 ? 'old' : 'down']);
+	}
+
 	/** Wer erzeugt in dieser Nextcloud Text? (für den KI-Trainer) */
 	#[FrontpageRoute(verb: 'GET', url: '/api/admin/ai-status')]
 	public function aiStatus(): JSONResponse {

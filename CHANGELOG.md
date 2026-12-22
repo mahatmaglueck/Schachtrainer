@@ -3,6 +3,7 @@
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
 - Gegner importieren: ein Suchfeld für Lichess, Chess.com und die Großmeisterliste. Enter zeigt alle Treffer nach Fundort. Bekannte Großmeister findest du auch unter ihrem echten Namen.
+- Großmeisterpartien nachspielen: Alle Großmeister der FIDE-Liste mit ihren übertragenen Turnierpartien. An den wichtigsten Stellen ziehst du zuerst selbst, danach siehst du den Zug mit Pfeil und Erklärung. Partien lassen sich als PGN in Nextcloud speichern. Dafür lädt die Administration den Bestand einmal unter „Einstellungen → Schachtrainer“ (Engine nötig, etwa 1 bis 1,5 GB).
 
 ## 1.87.0 – 2026-12-22
 - Die Reise zeigt Übungen, Zeitspiele und Bot-Stufen als Bildkacheln. Bei Fridolin heißen die ersten Aufgaben „2 Züge finden“ und „1 Zug finden“.

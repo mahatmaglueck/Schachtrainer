@@ -31,6 +31,18 @@ style('schachtrainer', 'settings');
 	</p>
 	<p class="settings-hint">Hier gehört die Adresse der <strong>Schachtrainer Engine</strong> hin (z. B. <code>http://192.168.1.20:8000</code>) – nicht die Adresse einer KI wie Ollama. Die KI wird in den Nextcloud-Einstellungen unter „Künstliche Intelligenz“ eingerichtet.</p>
 
+	<h3>Großmeisterpartien</h3>
+	<p class="settings-hint">
+		Die Engine lädt die Spielerliste der FIDE und die Turnierpartien aller Großmeister aus den Übertragungen von Lichess
+		(<a href="https://database.lichess.org/#broadcasts" target="_blank" rel="noreferrer noopener">database.lichess.org</a>, Lizenz CC BY-SA 4.0).
+		Beim ersten Mal sind das etwa 1 bis 1,5 GB. Die Dateien kommen nacheinander, die neuesten zuerst. Fertige Monate sind sofort nutzbar.
+		Danach sieht die Engine einmal pro Woche nach neuen Partien.
+	</p>
+	<p>
+		<button id="st-gm-load">Großmeisterpartien laden</button>
+		<span id="st-gm-res" role="status"></span>
+	</p>
+
 	<h3>Partien im Hintergrund auswerten</h3>
 	<p class="settings-hint">
 		Der Trainer-Reiter braucht ausgewertete Partien (Fehler je Spielphase, Genauigkeit). Das übernimmt eine Hintergrundaufgabe

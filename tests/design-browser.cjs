@@ -824,6 +824,7 @@ async function breiten(browser){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   if(!process.env.ONLY)try{await require('./suche-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielersuche',e.stack])}
+  if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){console.error(e.stack);failures.push(['Unterrichtsbilder',e.stack])}
   await require('./pgn-browser.cjs')(browser,out)

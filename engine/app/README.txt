@@ -1,5 +1,7 @@
 ENGINE/APP - Programm des Engine-Dienstes
 Sinn: Python-Server, Bots, Taktik und Dockerfile. Keine Nextcloud-PHP-Dateien.
+gm.py: Großmeister der FIDE-Liste und ihre Turnierpartien (Lichess, CC BY-SA 4.0), eigene Datei gm.db.
+Von Hand laden: python3 gm.py im Container.
 Liest aus: catalog.json und static/ (beide erzeugt), style-norms.json.
 Genutzt von: release.yml (Docker-Image) und engine/docker-compose.yml.
 Regel: Neue Python-Dateien auch in die COPY-Zeile im Dockerfile eintragen.

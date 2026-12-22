@@ -5,7 +5,7 @@ async function bellGo(g){
  if(!/^(?:event[a-z]+|rival[a-z]+|coach[a-z]+|goal(?:take|hold|mate)?|pause)$/.test(g))return
  const before=view
  await hjSync()
- if(view!==before||mode==='match'||mode==='discuss')return
+ if(view!==before||mode==='match'||mode==='discuss'||mode==='gm')return
  if(g.startsWith('event')){
   const id=g.slice(5)
   HJ.open=nbItems().some(e=>['short','season'].includes(e.kind)&&e.c.id===id)?id:null

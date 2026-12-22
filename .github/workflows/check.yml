@@ -37,6 +37,11 @@ jobs:
         run: |
           node tests/puzzles.cjs
           bash tests/install.sh
+      - name: Großmeisterpartien laden, abfragen und ablegen
+        run: |
+          pip install --quiet httpx==0.28.1 zstandard==0.23.0 chess==1.11.1
+          python3 tests/gm_test.py
+          php tests/gm-archive.php
       - name: Notfall-Engine
         run: node tests/engine.test.js && node --test tests/minispiele.test.cjs
       - name: info.xml wie im App Store prüfen

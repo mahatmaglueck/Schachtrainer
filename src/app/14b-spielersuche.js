@@ -1,6 +1,6 @@
 /* Spielersuche für nachgebaute Gegner: ein Feld, Enter, Treffer nach Fundort.
    Abfragen laufen im Browser und erst nach Enter, je Anbieter nacheinander. */
-const PF={seq:0,q:'',groups:null,cache:new Map(),pause:{}}
+const PF={seq:0,q:'',groups:null,list:null,cache:new Map(),pause:{}}
 const PF_SITES=[['lichess','Lichess'],['chesscom','Chess.com'],['gm','']]
 // Echte Namen zu Chess.com-Konten, belegt durch Turniertabellen. Angezeigt nur, wenn das Konto in der aktuellen GM-Liste steht.
 const PF_GM={MagnusCarlsen:'Magnus Carlsen',Hikaru:'Hikaru Nakamura',FabianoCaruana:'Fabiano Caruana',Firouzja2003:'Alireza Firouzja',
@@ -68,17 +68,36 @@ function pfGm(q,list){
  }
  return hits.sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name)).slice(0,8)
 }
+// Großmeister der FIDE mit ihren Turnierpartien. Ein bekanntes Chess.com-Konto hängt an derselben Zeile.
+async function pfFide(q){
+ let fide=null
+ try{const r=await api('/api/gm?q='+encodeURIComponent(q));if(r.ready)fide=r.players}catch(e){}
+ if(!fide)return pfGm(q,await pfGmList())
+ let accounts=[]
+ try{accounts=pfGm(q,await pfGmList())}catch(e){}
+ const words=s=>pfFold(s).split(/[\s,]+/).filter(Boolean).sort().join(' ')
+ const rows=fide.map(p=>({gm:p,site:'fide',name:String(p.id),real:gmName(p.name),title:'GM',seen:0,
+  rating:[p.fed,p.elo?'Elo '+p.elo:'',T('gm.count',{n:p.games})].filter(Boolean).join(' · '),acc:accounts.find(a=>a.real&&words(a.real)===words(p.name))}))
+ return rows.concat(accounts.filter(a=>!rows.some(r=>r.acc===a)))
+}
 function pfBot(r){return(SP.bots||[]).find(b=>b.site===r.site&&String(b.name).toLowerCase()===r.name.toLowerCase())}
 function pfRow(r){
- const b=pfBot(r),key=r.site+':'+r.name,sent=!!SPV.sent[key.toLowerCase()]
+ if(r.gm){
+  const build=r.acc?pfAction(r.acc,r.real):''
+  return `<div class="trow pfrow"><span class="tgh"><b><span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}${r.gm.games?`<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('gm.games')+': '+r.real)}">${esc(T('gm.games'))}</button>`:''}</div>`
+ }
  const info=[r.real&&pfFold(r.real)!==pfFold(r.name)?r.name:'',r.rating,r.seen?T('find.seen',{d:new Date(r.seen).toLocaleDateString(LANG||'de')}):''].filter(Boolean).join(' · ')
- const state=b&&b.status!=='error'?'<small class="pfstate">'+esc(b.status==='ready'?T('find.have'):spBotState(b))+'</small>'
-  :`<button type="button" class="btn" data-find="${esc(key)}" aria-label="${esc(T('find.build')+': '+(r.real||r.name))}"${sent||SPV.eng==='off'||SPV.eng==='checking'?' disabled':''}>${esc(T('find.build'))}</button>`
- return `<div class="trow pfrow"><span class="tgh"><b>${r.title?`<span class="pftitle">${esc(r.title)}</span> `:''}${esc(r.real||r.name)}</b>${info?`<small>${esc(info)}</small>`:''}</span>${state}</div>`
+ return `<div class="trow pfrow"><span class="tgh"><b>${r.title?`<span class="pftitle">${esc(r.title)}</span> `:''}${esc(r.real||r.name)}</b>${info?`<small>${esc(info)}</small>`:''}</span>${pfAction(r,r.real||r.name)}</div>`
+}
+function pfAction(r,label){
+ const b=pfBot(r),key=r.site+':'+r.name,sent=!!SPV.sent[key.toLowerCase()]
+ return b&&b.status!=='error'?'<small class="pfstate">'+esc(b.status==='ready'?T('find.have'):spBotState(b))+'</small>'
+  :`<button type="button" class="btn" data-find="${esc(key)}" aria-label="${esc(T('find.build')+': '+label)}"${sent||SPV.eng==='off'||SPV.eng==='checking'?' disabled':''}>${esc(T('find.build'))}</button>`
 }
 function pfPaint(){
  const el=$('bfound')
  if(!el)return
+ if(PF.list)return gmListPaint()
  const active=el.contains(document.activeElement)?document.activeElement.dataset?.find:null
  el.innerHTML=!PF.groups?'':PF_SITES.filter(([id])=>PF.groups[id]).map(([id,label])=>{
   const g=PF.groups[id]
@@ -90,16 +109,21 @@ function pfPaint(){
   const [site,name]=b.dataset.find.split(':')
   makeBot(site,name)
  })
+ el.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{
+  const r=PF.groups.gm.rows.find(x=>x.gm?.id===+b.dataset.gm)
+  gmListLoad(r.gm)
+ })
  if(active)el.querySelector('[data-find="'+CSS.escape(active)+'"]')?.focus()
 }
 // Dasselbe Konto nur einmal zeigen: Der genaue Chess.com-Treffer hat Vorrang vor der GM-Liste.
 function pfUnique(groups){
  const exact=new Set((groups.chesscom?.rows||[]).map(r=>r.name.toLowerCase()))
- return groups.gm?.rows?{...groups,gm:{...groups.gm,rows:groups.gm.rows.filter(r=>!exact.has(r.name.toLowerCase()))}}:groups
+ return groups.gm?.rows?{...groups,gm:{...groups.gm,rows:groups.gm.rows.filter(r=>r.gm||!exact.has(r.name.toLowerCase()))}}:groups
 }
 async function playerFind(raw){
  const q=String(raw).trim().replace(/\s+/g,' '),key=pfFold(q),say=t=>{$('bmsg').textContent=t}
  if(q.length<2){say(T('find.short'));return}
+ gmEpoch++;PF.list=null
  if(PF.q===key&&PF.groups&&Object.values(PF.groups).some(g=>!g.done))return
  const n=++PF.seq,now=Date.now(),saved=PF.cache.get(key)
  PF.q=key
@@ -114,7 +138,7 @@ async function playerFind(raw){
   if(n!==PF.seq)return
   PF.groups=pfUnique({...PF.groups,[id]:g});pfPaint()
  }
- await Promise.all([run('lichess',()=>pfLichess(q)),run('chesscom',()=>pfChesscom(q)).then(()=>n===PF.seq&&run('gm',async()=>pfGm(q,await pfGmList())))])
+ await Promise.all([run('lichess',()=>pfLichess(q)),run('chesscom',()=>pfChesscom(q)).then(()=>n===PF.seq&&run('gm',()=>pfFide(q)))])
  if(n!==PF.seq)return
  if(Object.values(PF.groups).every(g=>!g.error)){
   PF.cache.set(key,{t:now,groups:PF.groups})
@@ -124,7 +148,7 @@ async function playerFind(raw){
 }
 // Aus „Meine Partien“ sind Anbieter und Name schon bekannt, eine Abfrage entfällt.
 function playerKnown(site,name){
- PF.seq++;PF.q='';PF.groups={[site]:{done:true,rows:[{site,name,title:'',rating:'',seen:0}]}}
+ PF.seq++;PF.q='';PF.list=null;PF.groups={[site]:{done:true,rows:[{site,name,title:'',rating:'',seen:0}]}}
  $('bname').value=name;pfPaint()
 }
 $('bname').placeholder=T('find.ph');$('bname').setAttribute('aria-label',T('find.ph'))

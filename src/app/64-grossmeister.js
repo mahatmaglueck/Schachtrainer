@@ -1,0 +1,336 @@
+/* Großmeisterpartien: Liste im Suchdialog, danach geführtes Nachspielen am Hauptbrett.
+   Erklärungen entstehen nur aus Brettregeln und Stockfish. Absichten des Großmeisters behaupten wir nicht. */
+let GMR=null,gmEpoch=0
+const GM_MAX=7,GM_GAP=4,GM_FROM=10,GM_STEP=REDUCED?250:650
+const GM_MOTIF={8:'gm.hang',9:'open.good.mate',12:'gm.queen',18:'gm.pin',26:'gm.skewer',27:'gm.disc',29:'gm.trap',38:'gm.net'}
+// Merksätze sind die vorhandenen, geprüften Faustregeln.
+const GM_RULE={err:2,hang:2,hit:2,flee:2,castle:7,develop:4,centre:3,file:17,pass:20,king:9,sac:12,trade:12,gain:12,check:11,mate:11,tactic:11,slip:11,quiet:1}
+const gmName=s=>String(s).split(',').map(x=>x.trim()).filter(Boolean).reverse().join(' ')
+const gmEval=x=>typeof x==='string'&&x[0]==='#'?{cp:null,mate:Number(x.slice(1))}:typeof x==='number'?{cp:x,mate:null}:null
+const gmFor=(e,side)=>e?WC(e)*(side==='w'?1:-1):null
+
+/* ---------- Partienliste im Suchdialog ---------- */
+function gmWhen(d){
+ const [y,m,t]=String(d||'').split('.').map(Number)
+ return !y?'':!m?String(y):new Date(y,m-1,t||1).toLocaleDateString(LANG||'de',t?{day:'numeric',month:'short',year:'numeric'}:{month:'short',year:'numeric'})
+}
+function gmRow(g,id){
+ const white=g.white_id===id,opp=gmName(white?g.black:g.white),elo=white?g.black_elo:g.white_elo
+ const info=[T(white?'own.white':'own.black'),g.result,gmWhen(g.date),g.event,g.opening].filter(Boolean).join(' · ')
+ return '<div class="trow pfrow"><span class="tgh"><b>'+esc(opp)+(elo?' ('+elo+')':'')+'</b><small>'+esc(info)+'</small></span>'+
+  '<button type="button" class="btn" data-gmgame="'+esc(g.id)+'" aria-label="'+esc(T('gm.play')+': '+opp+', '+gmWhen(g.date))+'">'+esc(T('gm.play'))+'</button></div>'
+}
+function gmListHTML(l){
+ const chip=(on,key)=>'<button type="button" class="chip'+(on?' on':'')+'" data-gmwins="'+(key==='gm.wins'?1:0)+'" aria-pressed="'+on+'">'+esc(T(key))+'</button>'
+ return '<section aria-labelledby="gmh"><button type="button" class="btn" data-gmhits>'+esc(T('gm.hits'))+'</button>'+
+  '<h4 class="ngl" id="gmh" tabindex="-1">'+esc(gmName(l.p.name))+'</h4><div class="rnActions">'+chip(l.wins,'gm.wins')+chip(!l.wins,'gm.all')+'</div>'+
+  (l.games.length?'<div class="tbox">'+l.games.map(g=>gmRow(g,l.p.id)).join('')+'</div>':'<p class="hint">'+esc(T(l.busy?'find.busy':l.err?'find.err':'gm.none'))+'</p>')+
+  '<div class="rnActions">'+(l.more?'<button type="button" class="btn" data-gmmore'+(l.busy?' disabled':'')+'>'+esc(T('gm.more'))+'</button>':'')+
+  (window.__NC&&l.games.length?'<button type="button" class="btn" data-gmsave>'+esc(T('gm.save'))+'</button>':'')+'</div>'+
+  '<p class="hint">'+esc(T('gm.source'))+'</p></section>'
+}
+function gmListPaint(){
+ const el=$('bfound'),l=PF.list
+ el.innerHTML=gmListHTML(l)
+ el.querySelector('[data-gmhits]').onclick=()=>{PF.list=null;pfPaint();$('bmsg').textContent='';el.querySelector('[data-gm="'+l.p.id+'"]')?.focus()}
+ el.querySelectorAll('[data-gmwins]').forEach(b=>b.onclick=()=>{
+  const wins=b.dataset.gmwins==='1'
+  if(wins!==l.wins)gmListLoad(l.p,wins)
+  el.querySelector('[data-gmwins="'+b.dataset.gmwins+'"]')?.focus()
+ })
+ el.querySelectorAll('[data-gmgame]').forEach(b=>b.onclick=()=>gmOpen(b.dataset.gmgame,l.p.id))
+ const more=el.querySelector('[data-gmmore]'),save=el.querySelector('[data-gmsave]')
+ if(more)more.onclick=async()=>{const n=l.games.length;await gmListMore(l);if(PF.list===l)el.querySelectorAll('[data-gmgame]')[n]?.focus()}
+ if(save)save.onclick=async()=>{
+  save.disabled=true;$('bmsg').textContent=T('find.busy')
+  try{const r=await api('/api/gm/'+l.p.id+'/save',{method:'POST',body:'{}'});if(PF.list===l)$('bmsg').textContent=T('gm.saved',{p:r.path})}
+  catch(e){if(PF.list===l)$('bmsg').textContent=T('rn.fail')}
+  if(save.isConnected)save.disabled=false
+ }
+}
+async function gmListMore(l){
+ if(l.busy)return
+ l.busy=true;gmListPaint()
+ try{
+  const r=await api('/api/gm/'+l.p.id+'/games?offset='+l.games.length+'&wins='+(l.wins?1:0))
+  l.games=l.games.concat(r.games);l.more=r.more;l.err=false
+ }catch(e){l.err=true}
+ l.busy=false
+ // Eine neue Suche oder ein anderer Filter hat Vorrang.
+ if(PF.list===l)gmListPaint()
+}
+function gmListLoad(p,wins=true){
+ PF.list={p,wins,games:[],more:false,busy:false}
+ $('bmsg').textContent=''
+ const done=gmListMore(PF.list)
+ $('gmh').focus({preventScroll:true})
+ return done
+}
+
+/* ---------- Erklären: Fakten am Brett ---------- */
+const gmHeavy=g=>STUDY_SQ.reduce((s,q)=>{const p=g.get(q);return s+(p&&!'pk'.includes(p.type)?THINK_VAL[p.type]:0)},0)
+function gmBack(g,sq){return g.moves({verbose:true}).filter(x=>x.to===sq&&x.captured).sort((a,b)=>THINK_VAL[a.piece]-THINK_VAL[b.piece])[0]||null}
+function gmSacrifice(g,m,back){
+ if(!back||m.promotion||'pk'.includes(m.piece))return false
+ const gain=m.captured?THINK_VAL[m.captured]:0,lose=THINK_VAL[m.piece]
+ // Gedeckt und von einer gleich starken Figur angegriffen ist ein Tausch.
+ return lose-gain>=2&&(!thinkDefended(g,m.to)||lose-gain-THINK_VAL[back.piece]>=2)
+}
+function gmPassed(g,m){
+ const f=m.to.charCodeAt(0),r=+m.to[1],up=m.color==='w'?1:-1
+ return !STUDY_SQ.some(s=>{const p=g.get(s);return p?.type==='p'&&p.color!==m.color&&Math.abs(s.charCodeAt(0)-f)<2&&(+s[1]-r)*up>0})
+}
+const gmCentre=s=>Math.max(Math.abs(s.charCodeAt(0)-100.5),Math.abs(+s[1]-4.5))
+/* Was der Zug auf dem Brett bewirkt. Jede Aussage ist hier geprüft, sonst bleibt nur „ruhiger Zug“. */
+function gmFact(fen,uci,holds){
+ const before=new Chess(fen),g=new Chess(fen),m=mvUci(g,uci),san=de(m.san),marks=[]
+ const say=(why,key,o)=>({m,why,text:T(key,{m:san,...o}),marks})
+ if(g.in_checkmate())return say('mate','open.good.mate')
+ const back=gmBack(g,m.to)
+ if(holds&&gmSacrifice(g,m,back))return say('sac','gm.sac')
+ const motif=lpMotif(fen,{best:uci,pv:[uci],mate:null})
+ if(motif===16||motif===17){
+  const at=studyFind(g,(p,s)=>p.color!==m.color&&p.type!=='p'&&studyHits(g,m.to,s))
+  if(at.length>1){marks.push(...at.map(s=>['k',s]));return say('tactic','why.forkFrom',{a:m.to,b:at.join(', ')})}
+ }
+ if(motif===10)return say('castle','gm.castle')
+ if(GM_MOTIF[motif])return say(motif===8?'hang':'tactic',GM_MOTIF[motif])
+ if(m.captured){
+  const own=THINK_VAL[m.piece],hit=THINK_VAL[m.captured]
+  if(hit>own)return say('gain','gm.gain')
+  if(back)return say('trade','gm.trade')
+  return m.captured==='p'?say('hang','gm.pawn'):say('hang','gm.hang')
+ }
+ if(g.in_check())return say('check','gm.check')
+ const loose=studyFind(g,(p,s)=>p.color!==m.color&&!'pk'.includes(p.type)&&studyHits(g,m.to,s)&&!studyHits(before,m.from,s)&&!thinkDefended(g,s))[0]
+ if(loose&&!back){marks.push(['k',loose]);return say('hit','gm.hit',{s:loose})}
+ const turned=thinkTurn(before,m.color==='w'?'b':'w'),risk=turned&&!'pk'.includes(m.piece)&&gmBack(turned,m.from)
+ if(risk&&!back&&(THINK_VAL[risk.piece]<THINK_VAL[m.piece]||!thinkDefended(before,m.from)))return say('flee','gm.flee')
+ if('nb'.includes(m.piece)&&m.from[1]===(m.color==='w'?'1':'8')&&m.to[1]!==m.from[1])return say('develop','open.good.develop')
+ if(m.piece==='p'&&gmPassed(g,m)&&gmHeavy(g)<40)return say('pass','gm.pass')
+ if(m.piece==='r'&&m.from[0]!==m.to[0]&&!STUDY_SQ.some(s=>s[0]===m.to[0]&&g.get(s)?.type==='p'))return say('file','gm.file')
+ if(m.piece==='k'&&gmHeavy(g)<=20&&gmCentre(m.to)<gmCentre(m.from))return say('king','gm.king')
+ const idea=reviewIdea(g,m,before)
+ if(idea)return{m,why:'centre',text:san+' · '+idea,marks}
+ return say('quiet','gm.quiet')
+}
+/* Schlüsselstellen: Fehler des Gegners, Opfer, Motive und eigene Fehler vor ruhigen Zügen. */
+function gmMoments(r){
+ const all=[]
+ for(let i=GM_FROM;i<r.uci.length;i++){
+  if(r.fens[i].split(' ')[1]!==r.side)continue
+  const prev=gmFor(r.ev[i-1],r.side),now=gmFor(r.ev[i],r.side),next=gmFor(r.ev[i+1],r.side),g=new Chess(r.fens[i])
+  if(now===null||next===null||g.moves().length<3)continue
+  const mate=i===r.uci.length-1&&next===1,swing=prev===null?0:now-prev,loss=now-next
+  // Direktes Zurückschlagen ist selten eine Frage wert.
+  const last=r.uci[i-1].slice(2,4),took=r.san[i-1].includes('x')
+  if(took&&r.uci[i].slice(2,4)===last)continue
+  if(Math.abs(now)>.93&&!mate)continue
+  const fact=gmFact(r.fens[i],r.uci[i],loss<.08),err=swing>.12&&loss<.08,slip=loss>.18
+  const score=(err?1+swing:0)+(slip?1:0)+({sac:1.6,tactic:.9,mate:1.2,hang:.3,castle:.45,quiet:.1,trade:.15}[fact.why]??.35)-Math.max(0,Math.abs(now)-.7)
+  all.push({i,score,err,slip})
+ }
+ const out=[]
+ for(const m of [...all].sort((a,b)=>b.score-a.score||a.i-b.i)){
+  if(out.length===GM_MAX)break
+  if(m.slip&&out.some(x=>x.slip)||out.some(x=>Math.abs(x.i-m.i)<GM_GAP))continue
+  out.push(m)
+ }
+ return out.sort((a,b)=>a.i-b.i)
+}
+function gmVerdict(e){
+ const w=WC(e),n=Math.abs(w)
+ return T('gm.ev.'+(n<.12?'0':(w>0?'w':'b')+(n<.4?1:2)))
+}
+async function gmExplain(r,k){
+ const {i,err,slip}=k,fen=r.fens[i],uci=r.uci[i],san=r.san[i],out=[]
+ const best=await evalPos(fen,700),sound=best.best&&best.src!=='keine'
+ let loss=0
+ if(sound){
+  const after=r.ev[i+1]
+  loss=best.best===uci?0:gmFor(best,r.side)-gmFor(after,r.side)
+ }
+ const fact=gmFact(fen,uci,loss<.08),wrong=slip&&sound&&best.best!==uci&&loss>.12
+ if(err)out.push(T('gm.err',{m:sanNum(r.fens[i-1],[r.san[i-1]])}))
+ out.push(fact.text)
+ if(wrong)out.push(T('gm.slip',{m:reviewLine(fen,best,1).san}))
+ // Was droht, wenn der Gegner nichts tut? Nur nennen, wenn es wirklich etwas bringt.
+ const g=new Chess(r.fens[i+1])
+ if(!wrong&&!g.in_check()&&!g.game_over()&&['quiet','centre','file','develop','flee','king','pass'].includes(fact.why)){
+  const free=thinkTurn(g,r.side)
+  if(free){
+   const t=await evalPos(free.fen(),400),line=reviewLine(free.fen(),t,1)
+   if(line.m&&t.src!=='keine'&&gmFor(t,r.side)-gmFor(r.ev[i+1],r.side)>.2)out.push(T('gm.threat',{m:de(line.m.san)}))
+  }
+ }
+ const next=r.san.slice(i+1,i+4)
+ if(next.length)out.push(T('gm.then',{l:sanNum(r.fens[i+1],next)}))
+ if(!g.game_over())out.push(gmVerdict(r.ev[i+1]))
+ return{out,best:sound?best:null,why:wrong?'slip':err&&fact.why==='quiet'?'err':fact.why,marks:fact.marks,san,uci}
+}
+
+/* ---------- Nachspielen am Hauptbrett ---------- */
+async function gmOpen(gid,pid){
+ const epoch=++gmEpoch,list=PF.list
+ $('bmsg').textContent=T('find.busy')
+ let d
+ try{
+  d=await api('/api/gm/game/'+gid)
+  if(epoch!==gmEpoch||PF.list!==list)return
+  const g=new Chess(),fens=[g.fen()],uci=[],san=[]
+  for(const s of d.san){
+   const m=g.move(s,{sloppy:true})
+   if(!m)throw Error('SAN')
+   uci.push(m.from+m.to+(m.promotion||''));san.push(m.san);fens.push(g.fen())
+  }
+  // Der erste Eintrag gilt der Grundstellung. Fehlt nach dem Matt der letzte, kommt er aus den Regeln.
+  const ev=[{cp:20,mate:null},...uci.map((_,i)=>gmEval(d.eval?.[i]))]
+  if(g.in_checkmate())ev[uci.length]={cp:g.turn()==='w'?-10000:10000,mate:0}
+  $('bmsg').textContent=''
+  const from=view,dialog=$('spImport')
+  if(dialog&&!dialog.classList.contains('hide'))dialog.__close()
+  if(view!=='spiel')setView('spiel')
+  mtStop()
+  GMR={d,gid,pid,list,from,side:d.white_id===pid?'w':'b',fens,uci,san,ev,labels:[T('tour.start'),...san.map((s,i)=>sanNum(fens[i],[s]))],
+   i:0,max:0,k:-1,keys:[],state:'prep',done:0,hits:0,notes:{},g:new Chess(),back:$('spback').textContent}
+  SPV.sel=false;extEnter('gm');spSync()
+  flip=GMR.side==='b';prevKey=null;VW.k=null
+  $('spback').textContent=T('gm.back')
+  draw();window.scrollTo(0,0);$('spback').focus({preventScroll:true})
+ }catch(e){
+  if(epoch===gmEpoch&&$('bmsg'))$('bmsg').textContent=T('find.err')
+  stErr(e);return
+ }
+ await gmPrepare(GMR)
+}
+async function gmPrepare(r){
+ const miss=r.ev.map((e,i)=>e?-1:i).filter(i=>i>=0)
+ for(const [n,i] of miss.entries()){
+  r.ev[i]=await evalPos(r.fens[i],120)
+  if(GMR!==r)return
+  r.pct=Math.round((n+1)/miss.length*100)
+  if(mode==='gm')gmCard()
+ }
+ r.keys=gmMoments(r);r.state='intro'
+ draw()
+}
+function gmClear(){
+ if(!GMR)return
+ clearTimeout(GMR.timer)
+ $('spback').textContent=GMR.back
+ $('gmPanel')?.remove()
+ GMR=null;gmEpoch++
+}
+function gmBackTo(){
+ const {from,list,gid}=GMR
+ gmClear();mode='learn'
+ if(from==='gegner')setView('gegner')
+ else{
+  spSelEnter('list');spSetup(null);SPV.grp='spezial';spRender()
+  const b=document.querySelector('[data-spbuild=import]')
+  if(b)spBuildOpen(b)
+ }
+ PF.list=list
+ if(list){gmListPaint();document.querySelector('[data-gmgame="'+gid+'"]')?.focus()}
+}
+function gmGo(i){
+ const r=GMR
+ i=Math.max(0,Math.min(r.max,i))
+ while(r.i<i)mvUci(r.g,r.uci[r.i++])
+ while(r.i>i){r.g.undo();r.i--}
+ sel=null;hintSq=errSq=null
+ draw()
+}
+// Bis vor die nächste Schlüsselstelle ziehen, danach selbst antworten lassen.
+function gmRun(){
+ const r=GMR,key=r.keys[r.k+1],to=key?key.i:r.uci.length
+ r.state='run';r.told=null
+ gmGo(r.max)
+ const step=()=>{
+  if(GMR!==r||r.state!=='run')return
+  if(r.i<to){r.max=r.i+1;gmGo(r.max);r.timer=setTimeout(step,GM_STEP);return}
+  if(key){r.k++;r.state='ask';flip=r.side==='b'}else r.state='end'
+  draw();gmFocus()
+ }
+ r.timer=setTimeout(step,GM_STEP)
+}
+function gmFocus(){$('gmPanel')?.querySelector('h4')?.focus({preventScroll:true})}
+function gmTap(n){
+ const r=GMR
+ if(r.state!=='ask'||r.i!==r.max)return
+ const pick=extSel(n)
+ if(pick)gmAnswer(pick.u)
+}
+async function gmAnswer(u){
+ const r=GMR,k=r.keys[r.k],uci=r.uci[k.i],fen=r.fens[k.i]
+ if(r.state!=='ask')return
+ gmGo(r.max)
+ r.state='think';draw()
+ const same=u&&u.slice(0,4)===uci.slice(0,4),n=gmName(r.side==='w'?r.d.white:r.d.black),m=sanNum(fen,[r.san[k.i]])
+ let told,head
+ try{
+  told=await gmExplain(r,k)
+  if(GMR!==r)return
+  if(!u)head=T('gm.other',{n,m})
+  else if(same)head=T('gm.same',{n,m})
+  else{
+   const g=new Chess(fen),a=sanNum(fen,[mvUci(g,u).san]),e=await evalPos(g.fen(),500)
+   if(GMR!==r)return
+   const drop=told.best&&e.src!=='keine'?gmFor(told.best,r.side)-gmFor(e,r.side):null
+   head=T(drop===null?'gm.other':drop<.08?'gm.good':'gm.weak',{n,m,a})
+   const reply=drop!==null&&drop>=.08&&reviewLine(g.fen(),e,1)
+   if(reply?.m)told.reply=T('gm.reply',{a,b:reply.san})
+  }
+ }catch(e){
+  if(GMR!==r)return
+  stErr(e);head=T('gm.other',{n,m});told={out:[],why:'quiet',marks:[],uci}
+ }
+ if(same)r.hits++
+ r.told={...told,head,ok:same};r.seen=(r.seen||[]).concat(told.why)
+ r.notes[k.i+1]=told.out.join(' ')
+ r.state='told';r.max=k.i+1;gmGo(r.max)
+ if(same)boardOk($('board'),uci.slice(2,4))
+ gmFocus()
+}
+function gmArrows(){
+ const r=GMR
+ if(r?.state!=='told'||r.i!==r.max)return[]
+ return[['b',r.told.uci.slice(0,4)],...r.told.marks]
+}
+// Der häufigste Grund bleibt hängen. Ruhige Züge zählen nur, wenn es nichts anderes gab.
+function gmRule(r){
+ const n={}
+ for(const w of r.seen||[])if(w!=='quiet')n[w]=(n[w]||0)+1
+ return T('lp.rule'+GM_RULE[Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||'quiet'])
+}
+async function gmKeep(r,b){
+ b.disabled=true
+ try{
+  const a=await api('/api/gm/game/'+r.gid+'/save',{method:'POST',body:JSON.stringify({side:r.side,notes:r.notes})})
+  r.msg=T('gm.saved',{p:a.path});r.kept=true
+ }catch(e){r.msg=T('rn.fail')}
+ if(GMR===r)gmCard()
+}
+function gmCard(){
+ const r=GMR,d=r.d,s=r.state,n=gmName(r.side==='w'?d.white:d.black),total=r.keys.length
+ $('otitle').textContent=T('gm.title')
+ $('oprogtx').textContent=s==='prep'||s==='intro'?'':s==='end'?total+' / '+total:Math.max(1,r.k+1)+' / '+total
+ $('otrack').replaceChildren();$('onum').textContent='';$('oside').textContent=''
+ $('olabel').textContent=gmName(d.white)+' – '+gmName(d.black)
+ $('preprow').classList.add('hide')
+ const p=t=>'<p>'+esc(t)+'</p>',hint=t=>'<p class="hint">'+esc(t)+'</p>',h=t=>'<h4 class="ngl" tabindex="-1">'+esc(t)+'</h4>'
+ const act=(...b)=>'<div class="rnActions">'+b.filter(Boolean).join('')+'</div>'
+ let body=''
+ if(s==='prep')body='<p role="status">'+esc(T('gm.prep',{p:r.pct||0}))+'</p>'
+ else if(s==='intro')body=h([d.event,gmWhen(d.date)].filter(Boolean).join(' · '))+p(T('gm.intro',{n,k:total}))+act(rnButton('gmNext','gm.start',true))+hint(T('gm.source'))
+ else if(s==='run')body=hint(T('gm.run'))
+ else if(s==='ask'||s==='think')body=h(T('gm.key',{a:r.k+1,b:total}))+p(T('gm.ask'))+(s==='think'?'<p class="hint" role="status">'+esc(T('own.check'))+'</p>':hint(T(r.keys[r.k].err?'think.step1':'think.q4'))+act(rnButton('gmShow','gm.show')))
+ else if(s==='told')body=h(r.told.head)+(r.told.reply?p(r.told.reply):'')+r.told.out.map(p).join('')+act(rnButton('gmNext','gm.next',true))+hint(T('gm.auto'))
+ else body=h(T('gm.end',{a:r.hits,b:total})+' '+d.result)+'<p><b>'+esc(T('gm.rule'))+'</b> · '+esc(gmRule(r))+'</p>'+
+  act(rnButton('gmAgain','gm.again',true),window.__NC&&!r.kept&&Object.keys(r.notes).length?rnButton('gmKeep','gm.keep'):'')+'<p class="hint" role="status">'+esc(r.msg||'')+'</p>'+
+  '<p class="hint">'+(/^https:\/\/lichess\.org\//.test(d.url)?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(T('gm.source'))+'</a>':esc(T('gm.source')))+'</p>'
+ $('otext').innerHTML='<section id="gmPanel">'+body+'</section>'
+ const on=(id,f)=>{const b=$(id);if(b)b.onclick=()=>f(b)}
+ on('gmNext',gmRun);on('gmShow',()=>gmAnswer(null));on('gmKeep',b=>gmKeep(r,b))
+ on('gmAgain',()=>{Object.assign(r,{k:-1,hits:0,seen:[],msg:'',told:null});r.max=0;gmRun()})
+}

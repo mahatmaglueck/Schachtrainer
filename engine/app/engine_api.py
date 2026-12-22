@@ -23,6 +23,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 
 import bots as B
+import gm as G
 
 API_VERSION = 1
 ENABLED = os.environ.get("ENGINE_REMOTE") == "1"
@@ -138,6 +139,8 @@ def setup(app, db, log, cfg):
                 job_update(jid, status="error", msg=f"{'Lichess' if site == 'lichess' else 'Chess.com'} nicht erreichbar ({type(e).__name__})")
             except Exception as e:
                 job_update(jid, status="error", msg=f"Fehler beim Bauen: {type(e).__name__}")
+
+    G.setup(app, "/engine/v1", auth)
 
     @app.get("/engine/v1/info")
     async def e_info(request: Request):

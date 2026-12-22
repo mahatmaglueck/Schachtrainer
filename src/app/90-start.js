@@ -22,6 +22,8 @@ function setView0(v){
  rnEpoch++
  if(mode==='match')tchLeave()
  if(mode==='discuss'){rnClear();mode='learn'}
+ if(mode==='gm'){gmClear();mode='learn'}
+ gmEpoch++
  JourneyAtlas.unmount();
  if(view==='game'&&v!=='game'){
   if(Z.busy||P.busy){Z.mode='plain';Z.busy=false;P.busy=false;Z.check=null;P.turn=null}

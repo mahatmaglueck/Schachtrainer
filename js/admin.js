@@ -37,6 +37,27 @@ document.addEventListener('DOMContentLoaded', () => {
 			$('st-engine-res').textContent = (j.ok ? '✓ ' : '✗ ') + (j.msg || 'Unbekannt')
 		} catch (err) { $('st-engine-res').textContent = '✗ ' + err.message }
 	})
+	// --- Großmeisterpartien: Bestand anzeigen, Laden starten ---
+	let gmTimer
+	const gmShow = async start => {
+		const el = $('st-gm-res'); if (!el) return
+		clearTimeout(gmTimer)
+		try {
+			const j = start ? await post('/api/admin/gm')
+				: await (await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/gm'), { headers: { requesttoken: OC.requestToken } })).json()
+			const have = `${(j.games || 0).toLocaleString('de-DE')} Partien von ${(j.players || 0).toLocaleString('de-DE')} Großmeistern`
+			$('st-gm-load').disabled = !!(j.unavailable || j.running)
+			el.textContent = j.unavailable === 'old' ? '✗ Diese Engine ist zu alt. Bitte die Schachtrainer Engine aktualisieren.'
+				: j.unavailable ? '✗ Keine Engine erreichbar.'
+					: j.running ? `${j.msg || 'Wird geladen …'} (${j.progress || 0} %) · ${have}`
+						: j.error ? `✗ ${j.error} · ${have}. Ein neuer Start macht dort weiter.`
+							: j.games ? `✓ ${have}` : 'Noch nicht geladen.'
+			if (j.running) gmTimer = setTimeout(() => gmShow(false), 5000)
+		} catch (err) { el.textContent = '✗ ' + err.message }
+	}
+	if ($('st-gm-load')) $('st-gm-load').addEventListener('click', () => gmShow(true))
+	gmShow(false)
+
 	// --- KI-Status und Test ---
 	const aiS = async () => {
 		const el = $('st-ai-status'); if (!el) return
