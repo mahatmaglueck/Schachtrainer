@@ -288,7 +288,7 @@ async function gmOpen(gid,pid){
  }
 }
 /* Eine Partie geführt nachspielen. d: Züge, Bewertungen und Angaben. d.plain nennt die Quelle einer Partie ohne Großmeister. */
-async function gmPlay(d,{gid='',side,label,back,ready=()=>{}}){
+async function gmPlay(d,{gid='',side,label,back,study=false,ready=()=>{}}){
  const g=new Chess(),fens=[g.fen()],uci=[],san=[]
  for(const s of d.san){
   const m=g.move(s,{sloppy:true})
@@ -307,7 +307,7 @@ async function gmPlay(d,{gid='',side,label,back,ready=()=>{}}){
  flip=side==='b';prevKey=null;VW.k=null
  $('spback').textContent=label
  draw();window.scrollTo(0,0);$('spback').focus({preventScroll:true})
- await gmPrepare(GMR)
+ if(!study)await gmPrepare(GMR)
 }
 async function gmPrepare(r){
  const miss=r.ev.map((e,i)=>e?-1:i).filter(i=>i>=0)
@@ -345,6 +345,7 @@ function gmBackTo(from,search,list,key,gid){
 }
 function gmGo(i){
  const r=GMR
+ aiVarEnd(r)
  i=Math.max(0,Math.min(r.max,i))
  while(r.i<i)mvUci(r.g,r.uci[r.i++])
  while(r.i>i){r.g.undo();r.i--}
@@ -423,26 +424,31 @@ async function gmKeep(r,b){
 }
 // Bei Partien ohne Großmeister nennen die Texte den Spieler.
 const gmT=(r,k,o)=>T((r.d.plain?'gp.':'gm.')+k,o)
+function gmFrame(r){
+ $('otrack').replaceChildren();$('onum').textContent='';$('oside').textContent=''
+ $('olabel').textContent=gmName(r.d.white)+' – '+gmName(r.d.black)
+ $('preprow').classList.add('hide')
+}
 function gmCard(){
- const r=GMR,d=r.d,source=d.plain?T('gp.source',{n:d.plain}):T('gm.source'),s=r.state,n=gmName(r.side==='w'?d.white:d.black),total=r.keys.length
+ const r=GMR
+ if(r.study){gmFrame(r);return aiCard(r)}
+ gmFrame(r)
+ const d=r.d,source=d.plain?T('gp.source',{n:d.plain}):T('gm.source'),s=r.state,n=gmName(r.side==='w'?d.white:d.black),total=r.keys.length
  $('otitle').textContent=gmT(r,'title')
  $('oprogtx').textContent=s==='prep'||s==='intro'?'':s==='end'?total+' / '+total:Math.max(1,r.k+1)+' / '+total
- $('otrack').replaceChildren();$('onum').textContent='';$('oside').textContent=''
- $('olabel').textContent=gmName(d.white)+' – '+gmName(d.black)
- $('preprow').classList.add('hide')
  const p=t=>'<p>'+esc(t)+'</p>',hint=t=>'<p class="hint">'+esc(t)+'</p>',h=t=>'<h4 class="ngl" tabindex="-1">'+esc(t)+'</h4>'
  const act=(...b)=>'<div class="rnActions">'+b.filter(Boolean).join('')+'</div>'
  let body=''
  if(s==='prep')body='<p role="status">'+esc(T('gm.prep',{p:r.pct||0}))+'</p>'
- else if(s==='intro')body=h([d.event,gmWhen(d.date)].filter(Boolean).join(' · '))+p(total?gmT(r,'intro',{n,k:total}):T('gp.nokey'))+act(rnButton('gmNext','gm.start',true))+hint(source)
+ else if(s==='intro')body=h([d.event,gmWhen(d.date)].filter(Boolean).join(' · '))+p(total?gmT(r,'intro',{n,k:total}):T('gp.nokey'))+act(rnButton('gmNext','gm.start',true),rnButton('gmAi','ai.title'))+hint(source)
  else if(s==='run')body=hint(T('gm.run'))
  else if(s==='ask'||s==='think')body=h(T('gm.key',{a:r.k+1,b:total}))+p(T('gm.ask'))+(s==='think'?'<p class="hint" role="status">'+esc(T('own.check'))+'</p>':hint(T(r.keys[r.k].err?'think.step1':'think.q4'))+act(rnButton('gmShow','gm.show')))
- else if(s==='told')body=h(r.told.head)+(r.told.reply?p(r.told.reply):'')+r.told.out.map(p).join('')+act(rnButton('gmNext','gm.next',true))+hint(gmT(r,'auto',{n}))
+ else if(s==='told')body=h(r.told.head)+(r.told.reply?p(r.told.reply):'')+r.told.out.map(p).join('')+act(rnButton('gmNext','gm.next',true),rnButton('gmAi','ai.title'))+hint(gmT(r,'auto',{n}))
  else body=h(total?gmT(r,'end',{a:r.hits,b:total,n})+' '+d.result:d.result)+'<p><b>'+esc(T('gm.rule'))+'</b> · '+esc(gmRule(r))+'</p>'+
-  act(rnButton('gmAgain','gm.again',true),window.__NC&&r.gid&&!r.kept&&Object.keys(r.notes).length?rnButton('gmKeep','gm.keep'):'')+'<p class="hint" role="status">'+esc(r.msg||'')+'</p>'+
+  act(rnButton('gmAgain','gm.again',true),rnButton('gmAi','ai.title'),window.__NC&&r.gid&&!r.kept&&Object.keys(r.notes).length?rnButton('gmKeep','gm.keep'):'')+'<p class="hint" role="status">'+esc(r.msg||'')+'</p>'+
   '<p class="hint">'+(/^https:\/\/(lichess\.org|www\.chess\.com)\//.test(d.url)?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source)+'</a>':esc(source))+'</p>'
  $('otext').innerHTML='<section id="gmPanel">'+body+'</section>'
  const on=(id,f)=>{const b=$(id);if(b)b.onclick=()=>f(b)}
- on('gmNext',gmRun);on('gmShow',()=>gmAnswer(null));on('gmKeep',b=>gmKeep(r,b))
+ on('gmNext',gmRun);on('gmAi',()=>aiOpen(aiFromGm(r)));on('gmShow',()=>gmAnswer(null));on('gmKeep',b=>gmKeep(r,b))
  on('gmAgain',()=>{Object.assign(r,{k:-1,hits:0,seen:[],msg:'',told:null});r.max=0;gmRun()})
 }

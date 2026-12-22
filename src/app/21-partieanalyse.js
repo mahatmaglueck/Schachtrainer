@@ -14,6 +14,7 @@ function analysisSides(){
  }
 }
 function gRender(){
+ aiButton()
  analysisSides()
  const has=GV.loaded;
  $('gready').classList.toggle('hide',!has);$('gempty').classList.toggle('hide',has);
@@ -145,6 +146,7 @@ async function claudeComment(k){
 /* ---- Fokus-Modus ---- */
 const Z={open:false,i:0,st:'view',k:null,sel:null,tries:0,fen:null,flip:false,prev:null,msg:''};
 function zSetMode(m){
+ setTimeout(aiButton,0)
  analysisSides()
  Z.summary=false;Z.busy=false;Z.check=null;ZV=null
  $('zshow').classList.remove('hide','pri')

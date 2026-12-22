@@ -9,6 +9,7 @@
 - Alle Großmeister der FIDE-Liste zum Blättern: nach Elo sortiert und nach Land gefiltert. Die Suche versteht Umlaute, deutsche Schreibweisen und kleine Tippfehler. Fehlt die Liste, steht der Grund dabei. Die Administration kann die Spielerliste allein laden (etwa 43 MB). Großmeister haben dasselbe Profil wie alle anderen.
 - Gegner ordnen: Favoriten stehen oben und haben einen eigenen Reiter. Nachgebaute Spieler und eigene Figuren lassen sich archivieren, wiederherstellen und löschen, auch gescheiterte Importe. Deine Partien bleiben erhalten.
 - Partien eines Großmeisters als Tabelle: Klick auf die Spalte sortiert, ein zweiter dreht um. Dazu Suche und Filter nach Ergebnis, Farbe, Eröffnung, Jahr und Bedenkzeit. Großmeister lassen sich als Favorit merken.
+- KI-Erklärung: Bei Großmeisterpartien und eigenen Partien erstellt die App eine Anleitung mit Stockfish-Linien für Claude, Gemini oder eine andere KI. Du wählst jeden Zug oder nur Wendepunkte und 3, 5 oder 8 Züge Tiefe. Die eingefügte Antwort wird Zug für Zug geprüft und am Brett gezeigt, mit Varianten und als PGN für eine Lichess-Studie. Der Text bleibt als „KI-Text, nicht geprüft“ gekennzeichnet.
 - Großmeisterpartien nachspielen: Die übertragenen Turnierpartien stehen im Profil des Großmeisters. An den wichtigsten Stellen ziehst du zuerst selbst, danach siehst du den Zug mit Pfeil und Erklärung. Partien lassen sich als PGN in Nextcloud speichern. Dafür lädt die Administration den Bestand einmal unter „Einstellungen → Schachtrainer“ (Engine nötig, etwa 1 bis 1,5 GB).
 
 ## 1.87.0 – 2026-12-22
