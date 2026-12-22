@@ -2473,9 +2473,9 @@ async function checkSpecial176(w){
  // Fehler vor der Bot-ID bleiben im Dialog, die Eingabe bleibt
  // Spielersuche: erst nach Enter, Treffer nach Fundort, danach aus der Trefferzeile nachbauen
  q('[data-spbuild=import]').click()
- // Das verzögerte Sichern des Spielstands (api/hero) kann in dieses Fenster fallen und ist keine Suche.
+ // Das verzögerte Sichern der Einstellungen (api/ui) kann in dieses Fenster fallen und ist keine Suche.
  run(`window.__keepFetch=window.fetch;window.__urls=[];window.__find={};ls.set('ot-gmlist','null');PF.cache.clear();PF.pause={}
-  window.fetch=async(u,o)=>{u=String(u);if(!u.includes('api/hero'))__urls.push(u);const hit=Object.entries(__find).find(([k])=>u.includes(k)),v=hit?hit[1]:404;return typeof v==='number'?{ok:false,status:v,json:async()=>({})}:{ok:true,status:200,json:async()=>v}}`)
+  window.fetch=async(u,o)=>{u=String(u);if(u!=='api/ui')__urls.push(u);const hit=Object.entries(__find).find(([k])=>u.includes(k)),v=hit?hit[1]:404;return typeof v==='number'?{ok:false,status:v,json:async()=>({})}:{ok:true,status:200,json:async()=>v}}`)
  const find=async(name,answers)=>{run(`__urls=[];__find=${JSON.stringify(answers)}`);q('#bname').value=name;q('#bname').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Enter',bubbles:true}));for(let i=0;i<14;i++)await flush()}
  const GM={'titled/GM':{players:['magnuscarlsen','hikaru','carlsson_gm']}}
  q('#bname').value='Neu';q('#bname').dispatchEvent(new w.Event('input',{bubbles:true}));await flush();assert.equal(run('__urls.join()'),'','Tippen löst keine Abfrage aus')
