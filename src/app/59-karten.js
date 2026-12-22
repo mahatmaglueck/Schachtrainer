@@ -349,36 +349,49 @@ function lpPlacement(s){
  }
  return {id:'lp',ic:'tac',action:'lp',cards,target:12,min:12,solved:0}
 }
-// Unbewertete Brettbeispiele. Eröffnungszüge sind Aufträge mit Zielfeld,
-// keine Behauptung, dass es nur einen guten Entwicklungszug gibt.
+// Unbewertete Brettbeispiele. Jede Zeile enthält Vorgeschichte, Musterzug und weitere
+// gleichwertige Antworten auf die Frage lp.ask. Die Erklärung lp.why gilt für alle davon.
+const LP_RULES=[
+ ['d4 d5','Nf3','Nc3 Nd2 Bf4 Bg5 Bd2 Be3'],
+ ['e4 e5 Nf3','Nc6','Nf6 d6 Bd6 d5 Qe7 Qf6'],
+ ['e4 e5 Qh5 a6','Qxe5+'],
+ ['d4 d5','c4','e4'],
+ ['e4 e5 Nf3 Nc6','Bc4','Bb5 Bd3 Be2 Nc3'],
+ ['e4 e5 Nf3 Nc6','Nc3','Bc4 Bb5 Bd3 Be2'],
+ ['e4 d5 exd5 Qxd5 Nc3','Qa5','Qd6 Qd8'],
+ ['e4 e5 Nf3 Nc6 Bc4 Bc5','O-O'],
+ ['e4 c5','Nf3','Nc3'],
+ ['h6','Ke2','Kd2 Kf2','7k/7p/8/8/8/8/P7/4K3 b - - 0 1'],
+ ['a6','Re8#','','7k/p7/6K1/8/8/8/8/4R3 b - - 0 1'],
+ ['e4 e5 Bc4 Nc6 Qh5 Nf6','Qxf7#'],
+ ['e4 d5 exd5','Qxd5'],
+ ['e4 e5','Nf3','Nc3 Ne2'],
+ ['e4 c5','Nc3','Nf3 Ne2 Na3 Nh3 Bc4 Bb5 Bd3 Be2'],
+ ['e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6','Nc3','Na3 Re1 Qe2 Qe1'],
+ ['e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 d3 Nf6 Nc3 O-O Be3 Bb6','Qd2','Qe2'],
+ ['h6','Re1','Rc1 Rd1 Rf1','7k/pp4pp/8/8/8/8/PP4PP/R5K1 b - - 0 1'],
+ ['h6','Rxd8+','','3rk3/pp4pp/8/8/8/2N5/PP4PP/3R2K1 b - - 0 1'],
+ ['e4 e5','Nf3'],
+ ['Kg5','b8=Q','b8=R','8/1P6/6k1/8/8/8/6K1/8 b - - 0 1'],
+ ['b4','Ke2','Ke1 Ke3','7k/8/8/1p6/8/8/5K2/8 b - - 0 1']
+]
+function lpRuleTask(i){
+ const [line,best,more,start]=LP_RULES[i],g=start?new Chess(start):new Chess()
+ const uci=san=>{const m=g.move(san);return m.from+m.to+(m.promotion||'')}
+ const history=line.split(' ')
+ for(const san of history.slice(0,-1))g.move(san)
+ const fen=g.fen(),pre=uci(history.at(-1))
+ const answers=[best,...(more?more.split(' '):[])].map(san=>{const u=uci(san);g.undo();return u})
+ return {fen,moves:pre+' '+answers[0],answers}
+}
 function lpExample(i,pace=false){
- const examples=[
-  'd4 d5 Nf3','e4 e5 Nf3 Nc6','e4 e5 Qh5 a6 Qxe5+','d4 d5 c4','e4 e5 Nf3 Nc6 Bc4',
-  'e4 e5 Nf3 Nc6 Nc3','e4 d5 exd5 Qxd5 Nc3 Qa5','e4 e5 Nf3 Nc6 Bc4 Bc5 O-O',
-  'e4 c5 Nf3',['7k/7p/8/8/8/8/P7/4K3 b - - 0 1','h7h6 e1e2'],
-  ['7k/p7/6K1/8/8/8/8/4R3 b - - 0 1','a7a6 e1e8'],
-  'e4 e5 Bc4 Nc6 Qh5 Nf6 Qxf7#','e4 d5 exd5 Qxd5','e4 e5 Nf3','e4 c5 Nc3',
-  'e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 Nc3',
-  'e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 d3 Nf6 Nc3 O-O Be3 Bb6 Qd2',
-  ['7k/pp4pp/8/8/8/8/PP4PP/R5K1 b - - 0 1','h7h6 a1e1'],
-  ['7k/pp4pp/4r3/8/8/8/PP4PP/3RR1K1 b - - 0 1','e6e5 e1e5'],
-  'e4 e5 Nf3',['8/1P6/6k1/8/8/8/6K1/8 b - - 0 1','g6g5 b7b8q'],
-  ['7k/8/8/1p6/8/8/5K2/8 b - - 0 1','b5b4 f2e2']
- ]
- const item=examples[i]
- let fen,moves
+ let fen,moves,answers
  if(pace){
   const pool=LP_DECK[pace]
   ;[,fen,moves]=pool[Math.floor(Math.random()*pool.length)]
- }else if(Array.isArray(item)) [fen,moves]=item
- else{
-  const g=new Chess(),san=item.split(' ')
-  for(const u of san.slice(0,-2))g.move(u)
-  fen=g.fen()
-  moves=san.slice(-2).map(u=>{const m=g.move(u);return m.from+m.to}).join(' ')
- }
+ }else ({fen,moves,answers}=lpRuleTask(i))
  TC.state='idle';TC.mt=null;TC.p=null
- soPlay({id:'example-'+i,fen,moves,lp:{rule:i,id:pace||9,pace:pace===9?10:pace?30:0,directed:!pace&&![10,11].includes(i),number:1,total:1},review:1,themes_de:[T('lp.rule'+i)]})
+ soPlay({id:'example-'+i,fen,moves,lp:{rule:i,id:pace||9,pace:pace===9?10:pace?30:0,answers,number:1,total:1},review:1,themes_de:[T('lp.rule'+i)]})
 }
 
 // Der Entwicklungszug allein genügt im zweiten Kurs nicht. Beide vom

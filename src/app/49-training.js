@@ -157,6 +157,8 @@ function trainingBar(v){
   const step=hjStep(HJ.train)
   if(step?.m)trainingCoach=tdMethod()
  }
+ // Karten und Regeln stellt die Lehrperson des Unterrichts, auch bei der nächsten Aufgabe.
+ if(!trainingCoach&&v==='taktik'&&TC.inject?.lp)trainingCoach=tdMethod()
  const bar=$('trainingBar')
  bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
  if($('tacHeading')){
@@ -234,7 +236,7 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
  <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
  <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
- <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved||first.probe?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
+ <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
  ${jump}${offer}
  </div></div></section>`:''
  const today=trainingDay(Date.now()),days=trainingHistory(today)
@@ -256,7 +258,11 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
   bellPractice=null
   trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
  }
- if($('lpProbe'))$('lpProbe').onclick=()=>lpSetBudget(12)
+ if($('lpProbe'))$('lpProbe').onclick=()=>{
+  lpSetBudget(12)
+  const task=tdPlan().tasks.find(t=>t.probe&&!t.done)
+  if(task)trainingLaunch(task)
+ }
  if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
  if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
  for(const [id,,,,go] of links)$('free-'+id).onclick=()=>trainingLaunch({go})

@@ -120,8 +120,8 @@ function tacPrompt(){
  if(card?.privateCard&&card.question)return esc(card.source+' · '+card.question)
  if(card?.privateCard)return T('own.title')+' · '+esc(card.source)+' · '+T('own.find',{c})
  if(card?.pace)return T('own.find',{c})+' · '+(card.pace===30?T('lp.pace'):card.pace+' s')
- if(card?.directed)return T('lp.destination',{p:T(card.rule!=null?'lp.rule'+card.rule:LP_SKILLS[card.id-1].label),t:TC.sol[TC.step].slice(2,4)})
- if(card?.rule!=null)return T('lp.rule'+card.rule)
+ if(card?.directed)return T('lp.destination',{p:T(LP_SKILLS[card.id-1].label),t:TC.sol[TC.step].slice(2,4)})
+ if(card?.rule!=null)return T('lp.ask'+card.rule)
  if(card){
   const goal=T(LP_SKILLS[card.id-1].label)
   if(card.kind==='take')return goal+' · '+T('lp.take')
@@ -145,6 +145,26 @@ function tacPrompt(){
  if(k===6||k===7)return thinkQ(k,coOnL()?coach().id:'')
  if(coOnL()&&!TC.mt)return T(coach().id==='fridolin'&&TC.g.in_check()?'lesson.fridolin.check':'lesson.'+coach().id)
  return (TC.g.turn()==='w'?'Weiß':'Schwarz')+' am Zug – finde den besten Zug.'
+}
+function lpRuleOpen(){
+ return TC.p?.lp?.rule!=null&&!TC.p.lp.pace
+}
+// Verliert der Zug wirklich Material? Ein gedeckter Bauer auf a3 ist keine Warnung wert.
+function lpRuleLoss(g,u){
+ const x=errExplain(g,u)
+ if(!x)return ''
+ const a=new Chess(g.fen()),m=mvUci(a,u),r=mvUci(a,x.line[1])
+ const back=a.moves({verbose:true}).some(n=>n.to===m.to)
+ const won=(m.captured?THINK_VAL[m.captured]:0)+(back?THINK_VAL[r.piece]:0)
+ return THINK_VAL[m.promotion||m.piece]>won?x.text:''
+}
+// Ein Fehlversuch nennt zuerst einen konkreten Verlust. Die Frage zur Regel bleibt sichtbar.
+function lpRuleMiss(r){
+ let loss=''
+ try{loss=lpRuleLoss(TC.g,r.u)}catch(e){stErr(e)}
+ TC.help=true
+ TC.msg=esc(loss||T('lp.notyet',{m:de(r.mv.san)}))+'<br>'+esc(tacPrompt())
+ draw()
 }
 // Den Lösungszug nur auf einer Kopie prüfen. Die Aufgabe bleibt unverändert.
 function tacClue(want){
@@ -184,7 +204,7 @@ function tacCard(){
   if(c.pace&&TC.state==='try')lessonTimer(c)
  }
  tacRate();
- if(TC.state==='try'||p?.lp?.strategy)$('otext').querySelector('.clamp')?.classList.remove('clamp')
+ if(TC.state==='try'||p?.lp?.strategy||p?.lp?.rule!=null)$('otext').querySelector('.clamp')?.classList.remove('clamp')
  if(TC.own&&(['ownError','ownEmpty','ownDone'].includes(TC.state)||TC.state==='off'&&hjMis('own'))){
   const action=TC.state==='ownError'?stT(['Erneut versuchen','Try again']):TC.state==='ownEmpty'?stT(['Meine Partien','My games']):T('train.back')
   if(hjMis('own')?.k==='hoe1'){
@@ -197,7 +217,7 @@ function tacCard(){
   $('prepb').disabled=false
   return
  }
- const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T('lesson.piece'):trRaw('Tipp')
+ const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T(lpRuleOpen()?'lp.target':'lesson.piece'):trRaw('Tipp')
  const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture||p?.lp?.travel?lessonNextLabel(p.lp):epRun?.done?T('journey.special'):trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
@@ -302,6 +322,7 @@ function tacAttempt(r){
   if(TC.step>=TC.sol.length||mate){tacDone(true);return}
   TC.msg='Richtig! Weiter …';TC.busy=true;draw();const serial=TC.request;setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;TC.busy=false;mvUci(TC.g,TC.sol[TC.step]);TC.step++;TC.hintStage=0;TC.msg='Und jetzt?';draw()},500);return}
  if(card?.strategy)return strategyMiss()
+ if(card?.rule!=null&&!card.pace)return lpRuleMiss(r)
  if(card?.privateCard){
   TC.help=true;TC.msg=esc(T('open.unclear')+' · '+T('think.'+tdMethod().id));draw();return
  }
@@ -331,7 +352,7 @@ async function tacDone(ok,from){
   TC.state=ok?'solved':'show';TC.done=true;tacVInit(from)
   TC.lpOutcome=lpRecord(TC.p,!ok||TC.help?1:TC.hinted?2:3,!ok?'shown':TC.hinted?'help':TC.help?'retry':'ok')
   if(TC.lpOutcome==='shown')TC.lpOutcome='seen'
-  TC.msg=esc(T(TC.p.lp.rule!=null?'lp.rule'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
+  TC.msg=esc(T(TC.p.lp.rule!=null?'lp.why'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
   if(TC.p.lp.pace){
    const seconds=Math.round((Date.now()-TC.t0)/1000)
    TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label))+' · '+seconds+' s / '+TC.p.lp.pace+' s'
@@ -354,7 +375,7 @@ async function tacDone(ok,from){
   else if(c.privateCard&&c.explanation)TC.msg=esc(c.explanation)
   else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   else if(c.rule!=null&&!c.pace){
-   TC.msg+='<br>'+esc(T('lp.limit'+c.rule))
+   TC.msg+='<br>'+esc(T('lp.mind',{t:T('lp.limit'+c.rule)}))
    if(ok){
     const s=lpLoad(),rules=s.rules||={}
     rules[c.rule]=lpSchedule(rules[c.rule],TC.help||TC.hinted?1:3,hjToday())
@@ -394,13 +415,20 @@ function tacA(){
   const clue=TC.p?.lp?.pair<=1?T('class.look'):(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
   if(clue){
    TC.hintStage=1
-   TC.msg=clue
+   TC.msg=lpRuleOpen()?esc(tacPrompt())+'<br>'+clue:clue
    draw()
    return
   }
  }
  if(TC.hintStage!==2){
   TC.pieceShown=true;TC.hintStage=2
+  if(lpRuleOpen()){
+   // Bei Regeln ist das Zielfeld die zweite Hilfe. Die Frage bleibt stehen.
+   hintSq=want.slice(2,4)
+   TC.msg=esc(T('lp.destination',{p:tacPrompt(),t:hintSq}))
+   draw()
+   return
+  }
   hintSq=want.slice(0,2)
   TC.msg=TC.p?.lp?.pair<=1?T('class.count'):coOnL()?T('lesson.square',{sq:hintSq}):'Tipp: Diese Figur zieht.'
   draw()

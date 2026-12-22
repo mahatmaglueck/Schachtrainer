@@ -3069,6 +3069,60 @@ async function checkArchive(w,wait){
  run(start+"PG.over={why:'time',res:'0-1'};finishTrainerGame()")
  assert.equal(run('game.__archive'),undefined)
 }
+// 1.89.0: Faustregeln fragen, statt das Zielfeld zu nennen. Fehler, Hilfe und Lösung beziehen sich auf die Regel.
+async function checkRules189(w,wait){
+ const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
+ const keep=run("JSON.stringify([ls.get(lpStorageKey()),ls.get('ot-today'),HJ.s])")
+ const text=()=>q('#otext').textContent
+ const play=u=>run(`tacAttempt({u:'${u}',mv:new Chess(TC.g.fen()).move({from:'${u.slice(0,2)}',to:'${u.slice(2,4)}'})})`)
+ const open=async i=>{run(`goTab('train');lpExample(${i})`);await wait(()=>run(`view==='taktik'&&TC.state==='try'&&TC.p?.lp?.rule===${i}`))}
+ // Verrät ein Text das Zielfeld der Musterlösung?
+ const leaks=(t,i)=>new RegExp('\\b'+run('TC.sol[1].slice(2,4)')+'\\b').test(t.replace(run(`T('lp.rule${i}')`),''))
+ for(const i of [0,4,7,17]){
+  await open(i)
+  assert.ok(text().includes(run(`T('lp.ask${i}')`)),'Frage zur Regel '+i)
+  assert.equal(leaks(text(),i),false,'kein Zielfeld vor dem zweiten Tipp, Regel '+i)
+  assert.equal(leaks(run("T('lp.destination',{p:'',t:TC.sol[1].slice(2,4)})"),i),true,'Gegenprobe Zielfeld')
+  assert.ok(q('#olabel').textContent.startsWith(run('tdMethod().n')),'Name über dem Brett')
+  assert.equal(run('coach().id'),run('tdMethod().id'),'gleiche Lehrperson in der Sprechblase')
+ }
+ // Ein passender anderer Zug löst die Aufgabe, ein unpassender lässt die Frage stehen.
+ await open(7)
+ const fen=run('TC.g.fen()')
+ play('a2a3')
+ assert.equal(run('TC.g.fen()'),fen);assert.equal(run('TC.state'),'try')
+ assert.ok(text().includes(run("T('lp.notyet',{m:'a3'})"))&&text().includes(run("T('lp.ask7')")),'a3 ist gedeckt, also keine Warnung')
+ // Gegenprobe: Ein Zug, der den Läufer verliert, nennt den Angreifer.
+ play('c4a6')
+ assert.ok(text().includes('a6')&&!text().includes(run("T('lp.notyet',{m:'La6'})")))
+ assert.equal(run('TC.g.fen()'),fen)
+ assert.ok(!text().includes(run("T('lp.why7')")),'Begründung erst nach der Lösung')
+ q('#prepa').click()
+ assert.equal(q('#prepa').textContent.trim(),run("T('lp.target')"));assert.ok(text().includes(run("T('lp.ask7')")))
+ assert.equal(leaks(text(),7),false,'erster Tipp ohne Zielfeld')
+ q('#prepa').click()
+ assert.equal(run('hintSq'),'g1');assert.ok(leaks(text(),7),'zweiter Tipp nennt das Zielfeld')
+ await open(4);play('f1e2')
+ assert.equal(run('TC.state'),'solved')
+ assert.ok(text().includes(run("T('lp.why4')"))&&text().includes(run("T('lp.limit4')")))
+ // Lernprobe: ein Klick öffnet die Stellung.
+ run("goTab('train')")
+ if(q('#lpProbe')){
+  q('#lpProbe').click()
+  await wait(()=>run("view==='taktik'&&TC.p?.lp?.probe===true||view==='taktik'&&!!TC.p?.lp?.probe"))
+ }
+ assert.equal(run("(()=>{const t=tdText({action:'lp',probe:true,cards:[],solved:0,target:12});return tdCue('theo',t)===tdGoal(t)})()"),false,'Ziel und Trainersatz verschieden')
+ assert.equal(run("tdText({action:'lp',probe:true,cards:[],solved:0,target:12}).f"),run("T('lp.aim')"))
+ // Elo erst nach einer gewerteten Partie, gespeicherter Startwert bleibt.
+ run("window.__n=HJ.s.eloN;window.__r=hjRating;window.__h=HJ.s.eloH;hjRating=()=>null;HJ.s.eloN=0;HJ.s.eloH=[];HJ.s.elo=800")
+ assert.equal(run('hjEloText()'),'–');assert.equal(run('HJ.s.elo'),800)
+ run('HJ.s.eloN=1');assert.equal(run('hjEloText()'),'800')
+ // Ältere Spielstände können einen Verlauf ohne Partienzähler enthalten.
+ run('HJ.s.eloN=0;HJ.s.eloH=[{r:800,t:1}]');assert.equal(run('hjEloText()'),'800')
+ run('hjRating=window.__r;HJ.s.eloN=window.__n;HJ.s.eloH=window.__h')
+ assert.match(run("T('train.guide',{name:'Der blinde Gustav'})"),/^Der blinde Gustav /)
+ run(`{const k=${keep};k[0]==null?localStorage.removeItem(lpStorageKey()):ls.set(lpStorageKey(),k[0]);k[1]==null?localStorage.removeItem('ot-today'):ls.set('ot-today',k[1]);HJ.s=k[2];hjSave();TC.inject=null;TC.p=null;TC.state='idle';goTab('heute')}`)
+}
 async function checkSpecialJourney(w,wait){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  run(`window.__oldEpisode=epToday
@@ -3519,6 +3573,7 @@ function checkAtlas(w,lang){
    probe("EG.g=new Chess(ENDG[4].fen);EG.plies=60;endCheck()")
    assert.ok(probe("EG.state==='win'&&EG.msg.includes('30')&&!EG.msg.includes('Remis')"))
   }
+ await checkRules189(w,wait)
  await checkSpecialJourney(w,wait)
  dom.window.close();
  for(const lang of ['en','fr','es','pt','ru','nl','it','pl','ja','zh']){

@@ -26,7 +26,7 @@ Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführt
 | Verboten | Verbindliche Alternative |
 |---|---|
 | Eine Liste aller 48 Themen als HTML-Select, Combobox, Menü oder nachgebauter Auswahlknopf | Der Trainer wählt vorab passende Aufgaben. Sichtbar sind konkrete Titel und kurze Kommentare. |
-| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe direkt starten, Zeit in den persönlichen Nextcloud-Einstellungen ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
+| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe mit einem Klick am Brett starten, Zeit in den persönlichen Nextcloud-Einstellungen ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
 | „Thema und Schwierigkeit“ aufklappen, um eine Aufgabe überhaupt zu verstehen oder zu beginnen | Der Trainer legt das Niveau fest. Bei einer zulässigen Wahl stehen wenige beschriftete Tasten sichtbar nebeneinander oder umbrechend. Die aktive Wahl ist auch ohne Farbe erkennbar. |
 | Ein Akkordeon, schwebendes Menü oder Dialog mit demselben Gesamtkatalog | Direkt zur nächsten Aufgabe wechseln. Bei mehreren passenden Karten zeigt die eigene Ansicht eine kleine Auswahl mit Titel und Lernanlass. |
 | Titel, Auftrag oder Erklärung nur im Tooltip, hinter einem Pfeil oder ausschließlich im Chat | Fester Titel und Auftrag auf der Vorderseite. Die Rückseite erklärt den Zug und zeigt die konkrete Antwort am Brett. |
@@ -38,7 +38,7 @@ Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`
 | Einstieg | Schüler sieht unmittelbar | Auflösung |
 |---|---|---|
 | Lernkarten | Persönlichen Titel, Trainerkommentar, Brett, Farbe am Zug und eine Frage | Nach dem Versuch erklärt die Rückseite den eigenen Zug und die gegnerische Antwort. „Lösung ansehen“ ist jederzeit als Hilfe erkennbar. |
-| Faustregel | Einen Grundsatz und eine konkrete Stellung mit Auftrag | Die Rückseite zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
+| Faustregel | Einen Grundsatz und eine konkrete Stellung mit einer Frage, ohne Zielfeld | Die Rückseite begründet den Zug, zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
 | Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
 | Wochenleiste | Den Jahreskalender als benannten Dialog | Escape oder „Schließen“ führt zum Auslöser zurück. |
 
@@ -47,6 +47,13 @@ Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen B
 **Werkzeugleiste für Lernkarten und Faustregeln**
 
 Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der Stellung zugeordnet und privat. Eine gezielte Freigabe an den Trainer erfordert eine ausdrückliche Auswahl. Geteilte Stellungen, Standardexport und Zuschaueransicht enthalten keine privaten Notizen. Die Vorgaben zu Talk in Freundespartien bleiben unverändert.
+
+**Hilfen und Rückmeldung bei Faustregeln (ab 1.89.0)**
+
+- Vor dem ersten Zug steht eine Frage zur Stellung. Sie nennt kein Feld als Lösung. Ein Feld, das zum Problem gehört, darf vorkommen. Erster Tipp: Denkanstoß. Zweiter Tipp: „Zielfeld zeigen“ mit Markierung am Brett. Danach „Lösung“. Die Frage bleibt bei jeder Hilfe sichtbar.
+- Jeder Zug, der die Frage erfüllt und nichts verliert, zählt. Die Begründung nach der Lösung muss für jeden dieser Züge stimmen. `tests/plan185.cjs` vergleicht Frage und angenommene Züge.
+- Ein Fehlversuch lässt Stellung und Frage stehen. Zuerst steht ein konkreter Verlust, falls es einen gibt, sonst dass der Zug die Aufgabe noch nicht löst.
+- Über dem Brett und in der Sprechblase steht dieselbe Lehrperson.
 
 **Strategiekarten**
 
