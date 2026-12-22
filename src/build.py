@@ -99,6 +99,19 @@ with open(os.path.join(ROOT, "data", "skills.json"), encoding="utf-8") as f:
     learning += "\nconst LP_SKILLS=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
 with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as f:
     learning += "const LP_DECK=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
+# Strategiekarten: nur fachlich freigegebene Zeilen, sonst bleibt die Liste leer
+with open(os.path.join(ROOT, "lernkarten", "lernkarten_master.csv"), encoding="utf-8") as f:
+    cards = {r["card_id"]: r for r in csv.DictReader(f)}
+with open(os.path.join(ROOT, "lernkarten", "freigabe.txt"), encoding="utf-8") as f:
+    approved = [x.split("#")[0].strip() for x in f]
+strategy = []
+for cid in filter(None, approved):
+    if cid not in cards:
+        raise SystemExit("lernkarten/freigabe.txt: unbekannte Karte " + cid)
+    r = cards[cid]
+    strategy.append({**{k: v for k, v in r.items() if v}, "expected_moves": r["expected_moves"], "min_elo": int(r["min_elo"]),
+                     "max_elo": int(r["max_elo"]), "is_counterexample": r["is_counterexample"] == "true"})
+learning += "const STRATEGY_CARDS=" + json.dumps(strategy, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))

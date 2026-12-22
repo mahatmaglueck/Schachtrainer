@@ -22,6 +22,13 @@ function lessonCards(){
    lp:{id,privateCard:true,chain:{sig:HJ.s.chain.cur,step:chainNext(own)},source:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)})+' · #'+own.game+' · '+T('mt.card.move',{n:position.fen().split(' ')[5]}),mine:own.mine,number:1,total:1}})
  }
  if(task)return trainingLaunch(task)
+ // Fällige Prinzipien zuerst. Neue Strategiekarten wechseln sich mit den übrigen Lernkarten ab.
+ const strategy=strategyPick()
+ if(strategy&&(strategy.review||!((s.turn||0)%2))){
+  s.turn=(s.turn||0)+1;lpStore(s)
+  return trainingLaunch({action:'lp',go:()=>strategyStart()})
+ }
+ if(strategy){s.turn++;lpStore(s)}
  if(!due&&s.personal?.length&&!((s.cursor||0)%2)){
   const card=s.personal[((s.cursor||0)/2)%s.personal.length]
   s.cursor=(s.cursor||0)+1;lpStore(s)

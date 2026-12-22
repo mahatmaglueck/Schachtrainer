@@ -193,6 +193,9 @@ assert.deepEqual(cards.check(master).errors,[])
 for(const x of [{fen:master[0].fen.replace('/8/','/')},{moves:'h7h6 d1e2'},{card_id:master[1].card_id},{min_elo:'0'},{expected_moves:'d1e2'},
  {hint_explanation:'x'.repeat(140)},{karteikartenversion:'v3_strategy_dialog',min_elo:'900'}])
  assert(cards.check([{...master[0],...x},...master.slice(1)]).errors.length,JSON.stringify(x))
+assert.deepEqual(cards.release(master,cards.approved()),[])
+assert(cards.release(master,['strategie-99x']).length)
+assert(cards.release([{...master[0],hint_question:''}],[master[0].card_id]).length)
 const signatures=new Set()
 for(const row of master.filter(c=>c.card_id.startsWith('strategie-'))){
  const card=ctx.lessonParse(JSON.stringify(cards.lesson(row)))

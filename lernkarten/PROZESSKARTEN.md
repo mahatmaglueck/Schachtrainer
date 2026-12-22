@@ -1,6 +1,6 @@
 # Prozesskarten
 
-Welche Felder es gibt, steht in der [Designvorlage](DESIGNVORLAGE.md). Die Abläufe 2 bis 5 beschreiben das Ziel für den nächsten Umbau. In der App sind sie noch nicht umgesetzt.
+Welche Felder es gibt, steht in der [Designvorlage](DESIGNVORLAGE.md). Die Abläufe 2, 4 und 5 sind ab 1.88.0 eingebaut (`src/app/63-strategie.js`, `src/learning.js`). Der Strategie-Dialog aus Ablauf 3 fehlt noch.
 
 ## 1. Neue Karte aufnehmen
 
@@ -10,7 +10,7 @@ Welche Felder es gibt, steht in der [Designvorlage](DESIGNVORLAGE.md). Die Ablä
 4. `node tools/lernkarten.cjs` ausführen, bis kein Fehler bleibt.
 5. Mit Stockfish prüfen. Verliert die Lösung mehr als 1,5 Bauern gegenüber dem besten Zug, ist sie ungeeignet.
 6. Stellung auf dem Brett durchspielen: Hat der Gegner eine einfache Antwort, die den Plan widerlegt?
-7. Fachlich abnehmen und unten eintragen. Erst danach darf die Karte in die App.
+7. Fachlich abnehmen, unten eintragen und die `card_id` in `freigabe.txt` schreiben. Danach `python3 src/build.py`. Ohne Eintrag bleibt die Karte unsichtbar.
 
 ## 2. Schnelle Übung (`v2_polgar_quick`)
 
@@ -38,15 +38,15 @@ Welche Felder es gibt, steht in der [Designvorlage](DESIGNVORLAGE.md). Die Ablä
 
 1. Die Abstände 0, 1, 3, 7, 14 und 30 Tage gelten je `archetype_id`.
 2. Bei Fälligkeit kommt eine **andere** Stellung desselben Prinzips, auch das Gegenbeispiel.
-3. Nur eine Lösung ohne Hilfe rückt eine Stufe weiter. Ein Fehler setzt auf Stufe 0.
+3. Nur eine Lösung ohne Hilfe rückt eine Stufe weiter, höchstens einmal am Tag. Ein Tipp lässt die Stufe stehen. Ein Fehler setzt auf Stufe 0.
 
 ## Stand der fachlichen Abnahme
 
-Leitsätze, Tipps und die Karten 03c und 05c sind Entwürfe. Stockfish 16 hat alle Lösungszüge mit Tiefe 22 geprüft.
+Leitsätze, Tipps und die Karten 01b, 03c und 05c sind Entwürfe. Stockfish 16 hat alle Lösungszüge mit Tiefe 22 geprüft.
 
 | Archetyp | Karten | Gegenbeispiel | Abnahme | Anmerkung |
 |---|---|---|---|---|
-| `isolierter_bauer` | 01a, 01b | 01b | offen | **01b überarbeiten:** Nach Td4 vertreibt …c5 den Turm sofort. Die Blockade hält nicht. |
+| `isolierter_bauer` | 01a, 01b | 01b | offen | 01b neu: Der Bauer b4 verhindert, dass …c5 den Turm auf d4 vertreibt. |
 | `rueckstaendiger_bauer` | 02a, 02b | 02b | offen | In 02a gewinnt auch Txd6 sofort einen Bauern. |
 | `bauernkette_basis` | 03a, 03b, 03c | 03c | offen | |
 | `springer_vorposten` | 04a, 04b | 04b | offen | |

@@ -35,6 +35,10 @@ Die Karten stehen in [lernkarten_master.csv](../lernkarten/lernkarten_master.csv
 
 Zwei weitere Karten zeigen, wann der Plan nicht passt: **03c** (die Basis der Kette ist gedeckt) und **05c** (offene Linie ohne Ziel). Aufbau und Abnahme stehen in [Designvorlage](../lernkarten/DESIGNVORLAGE.md) und [Prozesskarten](../lernkarten/PROZESSKARTEN.md).
 
+## Strategiekarten in der App ab 1.88.0
+
+Fällige Prinzipien haben Vorrang. Neue wechseln sich mit den übrigen Lernkarten ab, höchstens drei Prinzipien pro Runde. Eine Lösung ohne Hilfe führt nach 1, 3, 7, 14 und 30 Tagen zu einer anderen Stellung desselben Prinzips. Ein Tipp lässt die Stufe stehen, ein Fehlversuch setzt sie zurück. Die Spielstärke kommt aus den verbundenen Spielkonten, sonst aus der App-Elo ab fünf Partien. Ab 800 Elo entfallen Grundlagenkarten. Die Karten ändern weder Elo noch Taktikwertung.
+
 ## Eigene Aufgaben
 
 Lernkarten greifen auf die geprüfte Fehlerkette zurück. Datum, Partiekennung und Zugnummer verorten die Aufgabe. Nach dem eigenen Versuch folgt eine Vergleichsstellung. Ohne geeignete eigene Stellung steht eine gekennzeichnete Beispielkarte bereit. Frühere private Karten bleiben gespeichert. Die Dateien in der Tabelle sind Beispiele für die Entwicklung.

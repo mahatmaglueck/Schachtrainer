@@ -30,7 +30,7 @@ Mehrere Werte in einem Feld werden durch Leerzeichen getrennt.
 | `leitsatz` | ein Merksatz, für alle Karten des Archetyps gleich | Greif die Kette an ihrer Basis an. |
 | `min_elo`, `max_elo` | innerhalb der Grenzen des Formats | `750`, `1800` |
 | `st_learning_stage` | Startstufe 0 bis 5 für die Abstände 0, 1, 3, 7, 14, 30 Tage | `0` |
-| `question_type` | Art der Eingabe | `zug_am_brett` |
+| `question_type` | `zug_am_brett` oder `feld_am_brett` (Klick auf `expected_square`) | `zug_am_brett` |
 | `title`, `source`, `skill` | Titel, Herkunft, Fähigkeit aus `data/skills.json` | `strategy.weakness` |
 | `fen` | Stellung **vor** dem gegnerischen Zug | |
 | `moves` | gegnerischer Zug, dann die Antwort (UCI) | `e4e5 c7c5` |

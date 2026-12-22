@@ -166,6 +166,17 @@ function lpLaunch(t){
 }
 function lpRecord(p,grade,outcome){
  if(p.lp.travel||p.lp.rule!=null)return outcome
+ if(p.lp.strategy){
+  const s=lpLoad(),day=hjToday(),c=p.lp.strategy,all=s.strategy||={}
+  all[c.archetype_id]=ST_LEARNING.strategyRecord(all[c.archetype_id],c,grade,day)
+  if(outcome!=='shown'){
+   if(s.summary?.day!==day)s.summary={day,n:0,ok:0}
+   s.summary.n++
+   if(grade===3)s.summary.ok++
+  }
+  lpStore(s)
+  return outcome
+ }
  if(p.lp.capture||p.lp.privateCard){
   const s=lpLoad(),day=hjToday(),history=s.lessons||={},old=history[p.id]
   if(old?.day===day&&old.assisted&&outcome==='ok')outcome='help'

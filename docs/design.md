@@ -48,6 +48,10 @@ Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen B
 
 Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der Stellung zugeordnet und privat. Eine gezielte Freigabe an den Trainer erfordert eine ausdrückliche Auswahl. Geteilte Stellungen, Standardexport und Zuschaueransicht enthalten keine privaten Notizen. Die Vorgaben zu Talk in Freundespartien bleiben unverändert.
 
+**Strategiekarten**
+
+Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. „Tipp“ öffnet eine Frage mit einem Eingabefeld für Feld oder Zug. Nach der Eingabe schließt der Dialog, das Feld ist am Brett eingekreist. Danach heißt die Taste „Lösung“. Ein Fehlversuch markiert das Feld und begründet es. Leitsatz und Erklärung stehen nach der Lösung vollständig da, ohne „mehr“. Bei Feldfragen sind Züge gesperrt. In die App kommen nur Karten aus `lernkarten/freigabe.txt`.
+
 ### Auswahl, Daten und Schwierigkeit
 
 - Jede angebotene Karte hat einen Titel, eine kurze Begründung und einen Arbeitsauftrag. Erst eine verlässliche Analyse rechtfertigt den Hinweis „aus deiner Partie“. Ohne passende Partie greift der Trainer auf fachlich geprüfte Beispiele zurück.

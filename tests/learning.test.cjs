@@ -173,3 +173,33 @@ test('Vera – Nebenabenteuer ab 150 Elo Abstand, Abbruch und Start für beide F
   assert.equal(ctx.game.get(side==='w'?'b1':'b8').type,'n')
  }
 })
+
+test('Strategiekarten: Elo-Grenzen, andere Stellung je Prinzip und Abstände ohne Anrechnung von Hilfe',()=>{
+ const card=(card_id,archetype_id,extra={})=>({card_id,archetype_id,karteikartenversion:'v2_polgar_quick',min_elo:750,max_elo:1800,st_learning_stage:'0',is_counterexample:false,...extra})
+ const base=card('v1','regel',{karteikartenversion:'v1_basis',min_elo:0,max_elo:750})
+ const list=[card('a2','a',{is_counterexample:true}),card('a1','a'),card('b1','b'),base]
+ const ids=(elo,store={})=>{const skip=[],out=[];for(let x;(x=L.strategyNext(list,store,'2026-12-22',elo,skip));skip.push(x.card.archetype_id))out.push(x.card.card_id);return out}
+ assert.deepEqual(ids(799),['a1','b1','v1'],'Grundlagen bis 799, Muster vor Gegenbeispiel')
+ assert.deepEqual(ids(800),['a1','b1'],'Grundlagen ab 800 ausgeblendet')
+ assert.deepEqual(ids(700),['v1']);assert.deepEqual(ids(1801),[])
+ assert.deepEqual(ids(null),['a1','b1','v1'],'ohne Wertung bleiben Grundlagen sichtbar')
+ const [a2,a1]=list
+ let r=null,day='2026-12-22'
+ for(const next of ['2026-12-23','2026-12-26','2027-01-02','2027-01-16','2027-02-15']){
+  r=L.strategyRecord(r,r?.last==='a1'?a2:a1,3,day);assert.equal(r.next,next);day=next
+ }
+ assert.equal(r.stage,5)
+ const due=L.strategyNext(list,{a:r},day,1000)
+ assert.equal(due.review,true);assert.notEqual(due.card.card_id,r.last,'eine andere Stellung desselben Prinzips')
+ assert.notEqual(L.strategyNext(list,{a:r},'2027-02-14',1000)?.card.archetype_id,'a','vor dem Termin nicht wiederholen')
+ const tip=L.strategyRecord(r,a1,2,day);assert.deepEqual([tip.stage,tip.next],[5,'2027-03-17'],'Tipp rückt nicht vor')
+ const miss=L.strategyRecord(r,a1,1,day);assert.deepEqual([miss.stage,miss.next],[0,day])
+ assert.equal(L.strategyRecord(miss,a1,3,day).stage,0,'dieselbe Stellung nach der Lösung ist kein Nachweis')
+ assert.equal(L.strategyRecord(miss,a2,3,day).stage,1,'eine andere Stellung schon')
+})
+test('Notation: Feld und Zug auf Deutsch und Englisch, Unsinn wird abgelehnt',()=>{
+ const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(__dirname+'/../src/app/63-strategie.js','utf8'),ctx)
+ for(const s of ['d5','D5',' d5 ','Sd5','Nd5','sd5','Sxd5','cxd5','c4d5','Sc3-d5','Txd5+','bd5','Lb5xd5#','d5!?'])assert.equal(ctx.notationSquare(s),'d5',s)
+ assert.equal(ctx.notationSquare('b5'),'b5');assert.equal(ctx.notationSquare('e8D'),'e8')
+ for(const s of ['','d9','i5','d','Springer','0-0','d55'])assert.equal(ctx.notationSquare(s),null,s)
+})

@@ -1245,3 +1245,8 @@ journey.two,2 Züge finden,Find 2 moves,Encuentra 2 jugadas,Trouve 2 coups,Encon
 journey.one,1 Zug finden,Find 1 move,Encuentra 1 jugada,Trouve 1 coup,Encontre 1 lance,找出一步棋,Найди 1 ход,Vind 1 zet,Trova 1 mossa,Znajdź 1 ruch,1手を探す
 journey.bot,Schritt für Schritt gegen Bot,Step by step against a bot,Paso a paso contra un bot,Pas à pas contre un bot,Passo a passo contra um bot,循序渐进挑战电脑,Шаг за шагом против бота,Stap voor stap tegen een bot,Passo dopo passo contro un bot,Krok po kroku przeciwko botowi,ボットと段階的に対局
 journey.stage,Stufe {n},Step {n},Nivel {n},Étape {n},Etapa {n},第{n}关,Этап {n},Stap {n},Livello {n},Etap {n},ステップ{n}
+strat.field,"Feld oder Zug, z. B. e4","Square or move, e.g. e4","Casilla o jugada, p. ej. e4","Case ou coup, p. ex. e4","Casa ou lance, p. ex. e4",格子或着法，例如e4,"Поле или ход, например e4","Veld of zet, bijv. e4","Casa o mossa, ad es. e4","Pole lub ruch, np. e4",マスか手（例：e4）
+strat.check,Prüfen,Check,Comprobar,Vérifier,Verificar,检查,Проверить,Controleren,Verifica,Sprawdź,確認
+strat.format,Gib ein Feld wie e4 oder einen Zug wie Sf3 ein.,Enter a square like e4 or a move like Nf3.,Escribe una casilla como e4 o una jugada como Cf3.,Saisis une case comme e4 ou un coup comme Cf3.,Escreve uma casa como e4 ou um lance como Cf3.,请输入格子（如e4）或着法（如Nf3）。,"Введи поле, например e4, или ход, например Кf3.",Voer een veld in zoals e4 of een zet zoals Pf3.,Inserisci una casa come e4 o una mossa come Cf3.,"Wpisz pole, np. e4, lub ruch, np. Sf3.",e4のようなマスか、Nf3のような手を入力してください。
+strat.right,Genau.,Exactly.,Exacto.,Exactement.,Exato.,没错。,Верно.,Precies.,Esatto.,Dokładnie.,その通り。
+strat.look,Schau auf {sq}.,Look at {sq}.,Mira {sq}.,Regarde {sq}.,Olha para {sq}.,看看{sq}。,Посмотри на {sq}.,Kijk naar {sq}.,Guarda {sq}.,Spójrz na {sq}.,{sq}を見てみよう。

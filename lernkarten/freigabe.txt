@@ -1,0 +1,2 @@
+# Fachlich abgenommene Karten, eine card_id je Zeile. Nur diese Karten kommen in die App.
+# Nach jeder Änderung: python3 src/build.py

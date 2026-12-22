@@ -157,5 +157,36 @@
   }
   return standard;
  }
- return{missionHits,dailyOpening,tacticFocus,gameSample,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
+ // Strategiekarten: Die Abstände gelten je Prinzip, nicht je Stellung.
+ function strategyFits(c,elo){
+  if(c.karteikartenversion==='v1_basis')return elo==null||elo<800;
+  return elo==null?c.min_elo<=800:elo>=c.min_elo&&elo<=c.max_elo;
+ }
+ function strategyNext(cards,store,today,elo,skip=[]){
+  const groups=new Map();
+  for(const c of cards){
+   if(skip.includes(c.archetype_id)||!strategyFits(c,elo))continue;
+   if(!groups.has(c.archetype_id))groups.set(c.archetype_id,[]);
+   groups.get(c.archetype_id).push(c);
+  }
+  const ready=[...groups].filter(([id])=>!store?.[id]||store[id].next<=today)
+   .sort(([a],[b])=>(store?.[a]?.next||'9999').localeCompare(store?.[b]?.next||'9999'));
+  if(!ready.length)return null;
+  const [id,items]=ready[0],r=store?.[id];
+  // Zuerst das Muster, bei der Wiederholung eine andere Stellung einschließlich Gegenbeispiel.
+  const pool=items.filter(c=>c.card_id!==r?.last),order=c=>r?.seen?.[c.card_id]||0;
+  const card=(pool.length?pool:items).slice().sort((a,b)=>order(a)-order(b)||(r?0:Number(a.is_counterexample)-Number(b.is_counterexample)))[0];
+  return{card,review:!!r};
+ }
+ // grade 3 ohne Hilfe, 2 mit Tipp, 1 nach Fehlversuch oder gezeigter Lösung.
+ function strategyRecord(old,card,grade,today){
+  const r=old||{stage:Number(card.st_learning_stage)||0,n:0,seen:{}},n=r.n+1;
+  // Dieselbe Stellung nach Tipp oder Lösung am selben Tag ist kein eigener Nachweis.
+  if(grade===3&&r.last===card.card_id&&r.helped===today)grade=2;
+  const stage=grade===1?0:grade===3&&r.clean!==today?Math.min(5,r.stage+1):r.stage;
+  const days=grade===1?0:Math.max(1,INTERVALS[stage]);
+  const next=new Date(Date.parse(today)+days*DAY).toISOString().slice(0,10);
+  return{stage,n,next,last:card.card_id,seen:{...r.seen,[card.card_id]:n},clean:grade===3?today:r.clean,helped:grade===3?r.helped:today};
+ }
+ return{strategyNext,strategyRecord,missionHits,dailyOpening,tacticFocus,gameSample,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
 });

@@ -10,6 +10,8 @@ const FIELDS=('card_id karteikartenversion archetype_id leitsatz min_elo max_elo
  'hint_question expected_square expected_moves hint_explanation highlight_squares').split(' ')
 const ELO={v1_basis:[0,750],v2_polgar_quick:[750,1800],v3_strategy_dialog:[900,2100]}
 const LIMIT=140
+const TYPES=['zug_am_brett','feld_am_brett']
+const APPROVED=path.join(__dirname,'../lernkarten/freigabe.txt')
 
 function parse(text){
  const rows=[];let row=[],cell='',quoted=false
@@ -50,7 +52,8 @@ function check(cards){
   if(!/^[a-z0-9_]+$/.test(c.archetype_id))bad('archetype_id fehlt oder ist ungültig')
   if(!SKILLS.has(c.skill))bad('unbekannte Fähigkeit '+c.skill)
   if(!['true','false'].includes(c.is_counterexample))bad('is_counterexample muss true oder false sein')
-  for(const k of ['title','source','question','explanation','question_type'])if(!c[k].trim())bad(k+' fehlt')
+  if(!TYPES.includes(c.question_type))bad('unbekannter question_type '+c.question_type)
+  for(const k of ['title','source','question','explanation'])if(!c[k].trim())bad(k+' fehlt')
   for(const k of ['leitsatz','step0_prophylaxis','hint_question','hint_explanation'])if(c[k].length>=LIMIT)bad(k+' hat '+c[k].length+' Zeichen')
   for(const k of ['question','explanation'])if(c[k].length>=LIMIT)notes.push(c.card_id+': '+k+' hat '+c[k].length+' Zeichen, Ziel unter '+LIMIT)
   for(const k of ['target_problem_squares','target_goal_squares','expected_square','highlight_squares'])
@@ -75,9 +78,19 @@ function check(cards){
  for(const [id,items] of groups)if(!items.some(c=>c.is_counterexample==='true'))notes.push(id+': Gegenbeispiel fehlt')
  return{errors,notes,archetypes:groups.size}
 }
+// Freigegeben werden nur vollständige Schnellübungen. Der Strategie-Dialog ist noch nicht gebaut.
+function release(cards,ids){
+ return ids.flatMap(id=>{
+  const c=cards.find(x=>x.card_id===id)
+  if(!c)return [id+': Freigabe ohne Karte']
+  if(c.karteikartenversion==='v3_strategy_dialog')return [id+': Strategie-Dialog ist noch nicht eingebaut']
+  return ['leitsatz','hint_question','expected_square','hint_explanation','expected_moves'].filter(k=>!c[k].trim()).map(k=>id+': '+k+' fehlt für die Freigabe')
+ })
+}
+const approved=()=>fs.readFileSync(APPROVED,'utf8').split('\n').map(x=>x.split('#')[0].trim()).filter(Boolean)
 const read=()=>parse(fs.readFileSync(FILE,'utf8'))
 const lesson=c=>Object.fromEntries(['title','source','skill','fen','moves','question','explanation'].map(k=>[k,c[k]]))
-module.exports={FIELDS,parse,check,read,lesson}
+module.exports={FIELDS,parse,check,read,lesson,release,approved}
 
 if(require.main===module){
  const cards=read(),at=process.argv.indexOf('--export')
@@ -86,10 +99,11 @@ if(require.main===module){
   if(!card){console.error('Karte nicht gefunden. Vorhanden: '+cards.map(c=>c.card_id).join(', '));process.exit(1)}
   console.log(JSON.stringify(lesson(card),null,2))
  }else{
-  const r=check(cards)
+  const r=check(cards),ids=approved()
+  r.errors.push(...release(cards,ids))
   r.notes.forEach(t=>console.log('Offen · '+t))
   r.errors.forEach(t=>console.error('Fehler · '+t))
-  console.log(cards.length+' Karten, '+r.archetypes+' Archetypen, '+r.errors.length+' Fehler, '+r.notes.length+' offene Punkte')
+  console.log(cards.length+' Karten, '+r.archetypes+' Archetypen, '+r.errors.length+' Fehler, '+r.notes.length+' offene Punkte, '+ids.length+' freigegeben')
   if(r.errors.length)process.exit(1)
  }
 }
