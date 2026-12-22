@@ -27,13 +27,25 @@ class GmController extends Controller {
 	/** Ohne Engine oder mit einer älteren Engine bleibt die Suche nutzbar, nur ohne FIDE-Treffer. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/gm')]
-	public function search(string $q = ''): JSONResponse {
-		$none = ['players' => [], 'ready' => false];
+	public function search(string $q = '', string $fed = '', int $offset = 0): JSONResponse {
+		// state sagt der Oberfläche, warum die FIDE-Liste fehlt: keine Engine, zu alte Engine, Liste nicht geladen.
+		$none = fn (string $state) => new JSONResponse(['players' => [], 'ready' => false, 'state' => $state]);
 		if (!$this->engine->configured()) {
-			return new JSONResponse($none);
+			return $none('off');
 		}
-		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm?' . http_build_query(['q' => mb_substr($q, 0, 60)]), null, 10);
-		return new JSONResponse($code === 200 && isset($j['players']) ? $j : $none);
+		$fed = preg_match('/^[A-Z]{3}$/', $fed) ? $fed : '';
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm?' . http_build_query(['q' => mb_substr($q, 0, 60), 'fed' => $fed, 'offset' => max(0, $offset)]), null, 15);
+		if ($code !== 200 || !isset($j['players'])) {
+			return $none($code === 404 ? 'old' : 'off');
+		}
+		return empty($j['ready']) ? $none('empty') : new JSONResponse($j + ['state' => 'ok']);
+	}
+
+	/** Bilanz, Eröffnungen, Fehler und Endspiele für das gemeinsame Profil. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm/{id}/profile', requirements: ['id' => '\d{1,10}'])]
+	public function profile(int $id): JSONResponse {
+		return $this->answer('/' . $id . '/profile', 30);
 	}
 
 	#[NoAdminRequired]

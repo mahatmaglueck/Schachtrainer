@@ -75,8 +75,8 @@ class AdminController extends Controller {
 
 	/** FIDE-Liste und Turnierpartien laden oder nach neuen Monaten sehen. */
 	#[FrontpageRoute(verb: 'POST', url: '/api/admin/gm')]
-	public function gmUpdate(): JSONResponse {
-		[$code, $j] = $this->engine->call('POST', '/engine/v1/gm/update', [], 15);
+	public function gmUpdate(int $players = 0): JSONResponse {
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/gm/update' . ($players ? '?players=1' : ''), [], 15);
 		return new JSONResponse($code === 200 ? $j : ['unavailable' => $code === 404 ? 'old' : 'down']);
 	}
 

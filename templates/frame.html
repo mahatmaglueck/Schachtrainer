@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=f83572c35b">
+<link rel="stylesheet" href="__STCSS__?v=f82b5a3dbf">
 </head><body><main>
 
 <div class="head" id="head">
@@ -204,6 +204,7 @@
   <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
    <div class="brow"><input id="bname" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" class="btn pri" id="bgo" data-i18n="find.go"></button></div>
    <p class="hint" id="bmsg" role="status" data-i18n="find.hint"></p>
+   <button type="button" class="btn" id="bgall" data-i18n="gm.browse"></button>
    <div id="bfound"></div>
   </div>
   <p class="hint" id="botmakeoff">Spieler nachbauen geht nur auf deinem Server, weil dafür Partien geladen und analysiert werden.</p>
@@ -2187,8 +2188,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:9a6300733f-->
-<script nonce="__NONCE__" src="__STJS__?v=4895d8d61e"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:22c3160c76-->
+<script nonce="__NONCE__" src="__STJS__?v=ede63c54a7"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

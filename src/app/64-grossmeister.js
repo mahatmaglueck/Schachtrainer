@@ -9,7 +9,7 @@ const gmName=s=>String(s).split(',').map(x=>x.trim()).filter(Boolean).reverse().
 const gmEval=x=>typeof x==='string'&&x[0]==='#'?{cp:null,mate:Number(x.slice(1))}:typeof x==='number'?{cp:x,mate:null}:null
 const gmFor=(e,side)=>e?WC(e)*(side==='w'?1:-1):null
 
-/* ---------- Partienliste im Suchdialog ---------- */
+/* ---------- Eine Partie als Zeile ---------- */
 function gmWhen(d){
  const [y,m,t]=String(d||'').split('.').map(Number)
  return !y?'':!m?String(y):new Date(y,m-1,t||1).toLocaleDateString(LANG||'de',t?{day:'numeric',month:'short',year:'numeric'}:{month:'short',year:'numeric'})
@@ -20,51 +20,103 @@ function gmRow(g,id){
  return '<div class="trow pfrow"><span class="tgh"><b>'+esc(opp)+(elo?' ('+elo+')':'')+'</b><small>'+esc(info)+'</small></span>'+
   '<button type="button" class="btn" data-gmgame="'+esc(g.id)+'" aria-label="'+esc(T('gm.play')+': '+opp+', '+gmWhen(g.date))+'">'+esc(T('gm.play'))+'</button></div>'
 }
+/* ---------- Verzeichnis: alle Großmeister nach Elo, mit Name und Land gefiltert ---------- */
+const GM_SEEN=new Map(),GM_LISTS=new Map()
+// Länderkürzel der FIDE, soweit sie von den ersten zwei Buchstaben des ISO-Kürzels abweichen oder mehrdeutig sind.
+const GM_ISO={ALG:'DZ',AND:'AD',ANG:'AO',ARG:'AR',ARM:'AM',AUS:'AU',AUT:'AT',AZE:'AZ',BAN:'BD',BEL:'BE',BIH:'BA',BLR:'BY',BOL:'BO',BRA:'BR',BUL:'BG',CAN:'CA',CHI:'CL',CHN:'CN',COL:'CO',CRC:'CR',CRO:'HR',CUB:'CU',CYP:'CY',CZE:'CZ',DEN:'DK',DOM:'DO',ECU:'EC',EGY:'EG',ESA:'SV',ESP:'ES',EST:'EE',FAI:'FO',FIN:'FI',FRA:'FR',GEO:'GE',GER:'DE',GRE:'GR',GUA:'GT',HKG:'HK',HUN:'HU',INA:'ID',IND:'IN',IRI:'IR',IRL:'IE',IRQ:'IQ',ISL:'IS',ISR:'IL',ITA:'IT',JPN:'JP',JOR:'JO',KAZ:'KZ',KGZ:'KG',KOR:'KR',KOS:'XK',LAT:'LV',LTU:'LT',LUX:'LU',MAR:'MA',MAS:'MY',MDA:'MD',MEX:'MX',MGL:'MN',MKD:'MK',MLT:'MT',MNE:'ME',MNC:'MC',MYA:'MM',NED:'NL',NGR:'NG',NOR:'NO',NZL:'NZ',PAN:'PA',PAR:'PY',PER:'PE',PHI:'PH',POL:'PL',POR:'PT',PUR:'PR',QAT:'QA',ROU:'RO',RSA:'ZA',RUS:'RU',SCO:'SCO',SGP:'SG',SLO:'SI',SRB:'RS',SUI:'CH',SVK:'SK',SWE:'SE',SYR:'SY',THA:'TH',TJK:'TJ',TKM:'TM',TPE:'TW',TUN:'TN',TUR:'TR',UAE:'AE',UKR:'UA',URU:'UY',USA:'US',UZB:'UZ',VEN:'VE',VIE:'VN',ZAM:'ZM'}
+function gmLand(fed){
+ const iso=GM_ISO[fed]
+ if(fed==='ENG')return'England'
+ if(fed==='FID')return'FIDE'
+ if(!iso||iso.length!==2)return fed||''
+ try{return new Intl.DisplayNames([LANG||'de'],{type:'region'}).of(iso)||fed}catch(e){return fed}
+}
+const gmCount=n=>T(n===1?'gm.count1':'gm.count',{n})
+const gmFacts=p=>[gmLand(p.fed),p.elo?'Elo '+p.elo:'',p.games?gmCount(p.games):'',p.inactive?T('gm.inactive'):''].filter(Boolean).join(' · ')
+const gmNote=state=>'<p class="hint" data-gmstate="'+esc(state)+'">'+icon('warn')+' '+esc(T({old:'gm.old',empty:'gm.need'}[state]||'gm.off'))+'</p>'
+function gmDirHTML(l){
+ const feds=(l.feds||[]).map(([f,n])=>[f,gmLand(f),n]).sort((a,b)=>a[1].localeCompare(b[1],LANG||'de'))
+ return '<section aria-labelledby="gmh">'+(PF.groups?'<button type="button" class="btn" data-gmhits>'+esc(T('gm.hits'))+'</button>':'')+
+  '<h4 class="ngl" id="gmh" tabindex="-1">'+esc(T('gm.dir')+(l.q?' · '+l.q:'')+(l.total!==undefined?' ('+Number(l.total).toLocaleString(LANG||'de')+')':''))+'</h4>'+
+  (feds.length?'<div class="gmFed"><label for="gmFed">'+esc(T('gm.country'))+'</label><select id="gmFed"><option value="">'+esc(T('gm.anywhere'))+'</option>'+feds.map(([f,name,n])=>'<option value="'+esc(f)+'"'+(f===l.fed?' selected':'')+'>'+esc(name+' ('+n+')')+'</option>').join('')+'</select></div>':'')+
+  (l.rows.length?'<div class="tbox">'+l.rows.map(pfRow).join('')+'</div>':l.state?gmNote(l.state):'<p class="hint" role="status">'+esc(T(l.busy?'find.busy':l.err?'find.err':'find.none'))+'</p>')+
+  (l.more?'<div class="rnActions"><button type="button" class="btn" data-gmnext'+(l.busy?' disabled':'')+'>'+esc(T('gm.morep'))+'</button></div>':'')+'</section>'
+}
+function gmDirPaint(){
+ const el=$('bfound'),l=PF.list
+ el.innerHTML=gmDirHTML(l)
+ const on=(sel,f)=>el.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b))
+ on('[data-gmhits]',()=>{PF.list=null;pfPaint();$('bname').focus()})
+ on('[data-gm]',b=>cpOpen('gm:'+b.dataset.gm))
+ on('[data-find]',b=>{const [site,name]=b.dataset.find.split(':');makeBot(site,name)})
+ on('[data-gmnext]',async()=>{const n=l.rows.length;await gmDirMore(l);if(PF.list===l)el.querySelectorAll('[data-gm]')[n]?.focus()})
+ const fed=$('gmFed')
+ if(fed)fed.onchange=async()=>{await gmDirOpen(l.q,fed.value,l.feds);$('gmFed')?.focus()}
+}
+async function gmDirMore(l){
+ if(l.busy)return
+ l.busy=true;gmDirPaint()
+ try{
+  const r=await api('/api/gm?q='+encodeURIComponent(l.q)+'&fed='+l.fed+'&offset='+l.rows.length)
+  l.err=false
+  if(!r.ready)l.state=r.state||'off'
+  else{l.rows=l.rows.concat(r.players.map(pfGmRow));l.more=r.more;l.total=r.total;l.feds=r.feds}
+ }catch(e){l.err=true}
+ l.busy=false
+ // Eine neue Suche oder ein anderes Land hat Vorrang.
+ if(PF.list===l)gmDirPaint()
+}
+function gmDirOpen(q='',fed='',feds=[]){
+ PF.list={q,fed,feds,rows:[],more:false}
+ $('bmsg').textContent=''
+ const done=gmDirMore(PF.list)
+ $('gmh').focus({preventScroll:true})
+ return done
+}
+
+/* ---------- Partien im Profil des Großmeisters ---------- */
 function gmListHTML(l){
  const chip=(on,key)=>'<button type="button" class="chip'+(on?' on':'')+'" data-gmwins="'+(key==='gm.wins'?1:0)+'" aria-pressed="'+on+'">'+esc(T(key))+'</button>'
- return '<section aria-labelledby="gmh"><button type="button" class="btn" data-gmhits>'+esc(T('gm.hits'))+'</button>'+
-  '<h4 class="ngl" id="gmh" tabindex="-1">'+esc(gmName(l.p.name))+'</h4><div class="rnActions">'+chip(l.wins,'gm.wins')+chip(!l.wins,'gm.all')+'</div>'+
-  (l.games.length?'<div class="tbox">'+l.games.map(g=>gmRow(g,l.p.id)).join('')+'</div>':'<p class="hint">'+esc(T(l.busy?'find.busy':l.err?'find.err':'gm.none'))+'</p>')+
+ return '<div class="rnActions">'+chip(l.wins,'gm.wins')+chip(!l.wins,'gm.all')+'</div>'+
+  (l.games.length?'<div class="tbox">'+l.games.map(g=>gmRow(g,l.id)).join('')+'</div>':'<p class="hint" role="status">'+esc(T(l.busy?'find.busy':l.err?'find.err':'gm.none'))+'</p>')+
   '<div class="rnActions">'+(l.more?'<button type="button" class="btn" data-gmmore'+(l.busy?' disabled':'')+'>'+esc(T('gm.more'))+'</button>':'')+
   (window.__NC&&l.games.length?'<button type="button" class="btn" data-gmsave>'+esc(T('gm.save'))+'</button>':'')+'</div>'+
-  '<p class="hint">'+esc(T('gm.source'))+'</p></section>'
+  '<p class="hint" role="status" id="gmMsg">'+esc(l.msg||'')+'</p><p class="hint">'+esc(T('gm.source'))+'</p>'
 }
-function gmListPaint(){
- const el=$('bfound'),l=PF.list
+function gmListPaint(id){
+ const el=$('gmList'),l=GM_LISTS.get(id)
+ if(!el||!l||el.dataset.id!==String(id))return
  el.innerHTML=gmListHTML(l)
- el.querySelector('[data-gmhits]').onclick=()=>{PF.list=null;pfPaint();$('bmsg').textContent='';el.querySelector('[data-gm="'+l.p.id+'"]')?.focus()}
+ const say=t=>{l.msg=t;if($('gmMsg'))$('gmMsg').textContent=t}
  el.querySelectorAll('[data-gmwins]').forEach(b=>b.onclick=()=>{
   const wins=b.dataset.gmwins==='1'
-  if(wins!==l.wins)gmListLoad(l.p,wins)
+  if(wins!==l.wins)gmListLoad(id,wins)
   el.querySelector('[data-gmwins="'+b.dataset.gmwins+'"]')?.focus()
  })
- el.querySelectorAll('[data-gmgame]').forEach(b=>b.onclick=()=>gmOpen(b.dataset.gmgame,l.p.id))
+ el.querySelectorAll('[data-gmgame]').forEach(b=>b.onclick=()=>gmOpen(b.dataset.gmgame,id))
  const more=el.querySelector('[data-gmmore]'),save=el.querySelector('[data-gmsave]')
- if(more)more.onclick=async()=>{const n=l.games.length;await gmListMore(l);if(PF.list===l)el.querySelectorAll('[data-gmgame]')[n]?.focus()}
+ if(more)more.onclick=async()=>{const n=l.games.length;await gmListMore(l);if(GM_LISTS.get(id)===l)$('gmList')?.querySelectorAll('[data-gmgame]')[n]?.focus()}
  if(save)save.onclick=async()=>{
-  save.disabled=true;$('bmsg').textContent=T('find.busy')
-  try{const r=await api('/api/gm/'+l.p.id+'/save',{method:'POST',body:'{}'});if(PF.list===l)$('bmsg').textContent=T('gm.saved',{p:r.path})}
-  catch(e){if(PF.list===l)$('bmsg').textContent=T('rn.fail')}
+  save.disabled=true;say(T('find.busy'))
+  try{const r=await api('/api/gm/'+id+'/save',{method:'POST',body:'{}'});say(T('gm.saved',{p:r.path}))}
+  catch(e){say(T('rn.fail'))}
   if(save.isConnected)save.disabled=false
  }
 }
 async function gmListMore(l){
  if(l.busy)return
- l.busy=true;gmListPaint()
+ l.busy=true;gmListPaint(l.id)
  try{
-  const r=await api('/api/gm/'+l.p.id+'/games?offset='+l.games.length+'&wins='+(l.wins?1:0))
+  const r=await api('/api/gm/'+l.id+'/games?offset='+l.games.length+'&wins='+(l.wins?1:0))
   l.games=l.games.concat(r.games);l.more=r.more;l.err=false
  }catch(e){l.err=true}
  l.busy=false
- // Eine neue Suche oder ein anderer Filter hat Vorrang.
- if(PF.list===l)gmListPaint()
+ // Ein anderer Filter hat Vorrang.
+ if(GM_LISTS.get(l.id)===l)gmListPaint(l.id)
 }
-function gmListLoad(p,wins=true){
- PF.list={p,wins,games:[],more:false,busy:false}
- $('bmsg').textContent=''
- const done=gmListMore(PF.list)
- $('gmh').focus({preventScroll:true})
- return done
+function gmListLoad(id,wins=true){
+ GM_LISTS.set(id,{id,wins,games:[],more:false,busy:false})
+ return gmListMore(GM_LISTS.get(id))
 }
 
 /* ---------- Erklären: Fakten am Brett ---------- */
@@ -171,18 +223,18 @@ async function gmExplain(r,k){
 
 /* ---------- Nachspielen am Hauptbrett ---------- */
 async function gmOpen(gid,pid){
- const epoch=++gmEpoch,list=PF.list
- $('bmsg').textContent=T('find.busy')
+ const epoch=++gmEpoch,key='gm:'+pid,say=t=>{if($('gmMsg'))$('gmMsg').textContent=t}
+ say(T('find.busy'))
  try{
   const d=await api('/api/gm/game/'+gid)
-  if(epoch!==gmEpoch||PF.list!==list)return
-  const from=view,dialog=$('spImport')
-  await gmPlay(d,{gid,side:d.white_id===pid?'w':'b',label:T('gm.back'),back:()=>gmBackTo(from,list,gid),ready:()=>{
-   $('bmsg').textContent=''
-   if(dialog&&!dialog.classList.contains('hide'))dialog.__close()
+  if(epoch!==gmEpoch||prKey!==key)return
+  const from=view,list=PF.list,dialog=$('spImport'),search=dialog&&!dialog.classList.contains('hide')
+  await gmPlay(d,{gid,side:d.white_id===pid?'w':'b',label:T('pr.back'),back:()=>gmBackTo(from,search,list,key,gid),ready:()=>{
+   say('');$('cpw').__close()
+   if(search)dialog.__close()
   }})
  }catch(e){
-  if($('bmsg')&&!GMR)$('bmsg').textContent=T('find.err')
+  if(!GMR)say(T('find.err'))
   stErr(e)
  }
 }
@@ -227,15 +279,20 @@ function gmClear(){
  GMR=null;gmEpoch++
 }
 function gmLeave(){const back=GMR.goBack;gmClear();mode='learn';back()}
-function gmBackTo(from,list,gid){
+// Zurück in Suche und Profil, zur selben Zeile.
+function gmBackTo(from,search,list,key,gid){
  if(from==='gegner')setView('gegner')
  else{
-  spSelEnter('list');spSetup(null);SPV.grp='spezial';spRender()
-  const b=document.querySelector('[data-spbuild=import]')
-  if(b)spBuildOpen(b)
+  spSelEnter('list')
+  if(search){
+   spSetup(null);SPV.grp='spezial';spRender()
+   const b=document.querySelector('[data-spbuild=import]')
+   if(b)spBuildOpen(b)
+  }
  }
- PF.list=list
- if(list){gmListPaint();document.querySelector('[data-gmgame="'+gid+'"]')?.focus()}
+ PF.list=list;pfPaint()
+ // Der Suchdialog setzt seinen Fokus verzögert. Das Profil kommt danach.
+ setTimeout(()=>{cpOpen(key);document.querySelector('#cpw [data-gmgame="'+gid+'"]')?.focus()},0)
 }
 function gmGo(i){
  const r=GMR

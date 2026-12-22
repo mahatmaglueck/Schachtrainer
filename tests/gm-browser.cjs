@@ -24,7 +24,16 @@ module.exports=async function grandmasters(browser,out){
     api=async(u,o)=>{
      if(!u.startsWith('/api/gm'))return real(u,o)
      gmCalls.push([u,o?.body])
-     if(u.startsWith('/api/gm?'))return{ready:true,players:[{id:4100018,name:'Kasparov, Garry',fed:'RUS',elo:2812,games:31},{id:5,name:'Kasparova, Nona',fed:'BLR',elo:2000,games:0}]}
+     if(u.startsWith('/api/gm?')){
+      if(window.gmState)return{ready:false,players:[],state:gmState}
+      const x=new URLSearchParams(u.split('?')[1]),fed=x.get('fed')||'',off=+(x.get('offset')||0)
+      const all=[{id:4100018,name:'Kasparov, Garry',fed:'RUS',elo:2812,rapid:2801,blitz:2790,born:1963,games:31},{id:5,name:'Kasparova, Nona',fed:'BLR',elo:2000,games:0},...Array.from({length:40},(_,i)=>({id:100+i,name:'Muster'+i+', Kasper',fed:i%2?'GER':'NOR',elo:2600-i,games:i,inactive:i===3}))].filter(p=>!fed||p.fed===fed)
+      return{ready:true,players:all.slice(off,off+30),total:all.length,more:all.length>off+30,feds:[['GER',20],['NOR',20],['BLR',1],['RUS',1]]}
+     }
+     if(u.endsWith('/profile')){
+      if(u.includes('/gm/5/'))return{player:{id:5,name:'Kasparova, Nona',fed:'BLR',elo:2000},record:[0,0,0],open:{},ends:{},moves:0,rated:0}
+      return{player:{id:4100018,name:'Kasparov, Garry',fed:'RUS',elo:2812,rapid:2801,blitz:2790,born:1963},record:[18,10,3],open:{w:[['Ruy Lopez',9]],b:[['Sicilian Defense',12]]},ends:{rook:7,mixed:4},moves:1200,blunders:6,mistakes:14,rated:31}
+     }
      if(u.includes('/games?')){const all=u.includes('wins=0'),off=+u.match(/offset=(\d+)/)[1];return{games:[...Array(off?1:3)].map((_,i)=>({...row(g),id:i||off?'other'+off+i+'x':g.id})),more:all&&!off}}
      if(u.endsWith('/save'))return{path:'Schachtrainer/Großmeister/Kasparov, Garry/Partie.pgn'}
      return g
@@ -33,19 +42,42 @@ module.exports=async function grandmasters(browser,out){
     SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))
    },game)
    await p.locator('#spImport #bname').fill('kasparov');await p.locator('#spImport #bname').press('Enter')
-   const open=p.locator('#bfound [data-gm]')
+   const open=p.locator('#bfound [data-gm="4100018"]')
    await open.waitFor()
-   assert.equal(await open.count(),1,'Ohne Partien kein Knopf')
+   assert.equal(await p.locator('#bfound [data-gm]').count(),8,'Acht Treffer in der gemeinsamen Suche');assert.match(await p.locator('[data-gmall]').innerText(),/42/)
+   await fits('#bfound','Treffer')
+   // Verzeichnis: alle Treffer, Land, Blättern und Rückweg
+   await p.locator('[data-gmall]').click();await p.waitForFunction(()=>document.querySelectorAll('#bfound [data-gm]').length===30)
+   await fits('#bfound','Verzeichnis');await shot('verzeichnis')
+   assert.ok(await p.evaluate(()=>{const a=$('bgall').getBoundingClientRect(),b=document.querySelector('[data-gmhits]').getBoundingClientRect();return a.height>=44&&b.top-a.bottom>=8}),'Knöpfe groß genug und getrennt')
+   assert.match(await p.locator('#bfound').innerText(),/· 1 Partie(?!n)/)
+   if(full){
+    await p.locator('[data-gmnext]').click();await p.waitForFunction(()=>document.querySelectorAll('#bfound [data-gm]').length===42)
+    assert.equal(await p.locator('[data-gmnext]').count(),0)
+    assert.match(await p.locator('#gmFed').innerText(),/Deutschland \(20\)/)
+    await p.locator('#gmFed').selectOption('GER');await p.waitForFunction(()=>document.querySelectorAll('#bfound [data-gm]').length===20&&document.activeElement.id==='gmFed')
+    await p.locator('[data-gmhits]').click();assert.equal(await p.locator('#bfound [data-gm]').count(),8)
+    // Alle Großmeister ohne Suchwort
+    await p.locator('#bgall').click();await p.waitForFunction(()=>document.querySelectorAll('#bfound [data-gm]').length===30)
+    assert.match(await p.evaluate(()=>gmCalls.at(-1)[0]),/q=&fed=&offset=0/)
+    // Großmeister ohne Partien: Profil ohne leere Abschnitte
+    await p.locator('#bfound [data-gm="5"]').click();await p.waitForFunction(()=>PR_GM.get(5)?.d)
+    assert.equal(await p.locator('#cpw [data-pract]').count(),0);assert.match(await p.locator('#cpw').innerText(),/keine Partien geladen/)
+    await p.keyboard.press('Escape');assert.equal(await p.locator('#spImport').isVisible(),true,'Die Suche bleibt darunter offen')
+    assert.equal(await p.evaluate(()=>document.body.classList.contains('modal-on')),true)
+   }
    await open.click()
-   await p.locator('[data-gmgame=kaspTopa]').waitFor()
+   await p.locator('#cpw [data-gmgame=kaspTopa]').waitFor()
+   assert.equal(await p.locator('#cpw [data-pr]').evaluateAll(e=>e.map(x=>x.dataset.pr).join()),'strength,open,tac,end,games')
+   assert.match(await p.locator('#cpw [data-pr=strength]').innerText(),/18 · 10 · 3/)
+   assert.equal(await p.locator('#cpw a.prSource').getAttribute('href'),'https://ratings.fide.com/profile/4100018')
+   assert.doesNotMatch(await p.locator('#cpw').innerText(),/\b(gm|pr)\.[a-z]|undefined|NaN/)
    assert.equal(await p.locator('[data-gmwins="1"]').getAttribute('aria-pressed'),'true','Zuerst die Gewinnpartien')
-   await fits('#bfound','Partienliste');await shot('liste')
+   await fits('#cpw .ced-b','Profil');await shot('profil')
    if(full){
     await p.locator('[data-gmwins="0"]').click();await p.locator('[data-gmmore]').click()
     await p.waitForFunction(()=>document.querySelectorAll('[data-gmgame]').length===4)
     assert.equal(await p.locator('[data-gmmore]').count(),0)
-    await p.locator('[data-gmhits]').click();assert.equal(await open.count(),1,'Zurück zu den Treffern');await open.click()
-    await p.locator('[data-gmgame=kaspTopa]').waitFor()
    }
    await p.locator('[data-gmgame=kaspTopa]').click()
    await p.locator('#gmPanel #gmNext').waitFor()
@@ -92,16 +124,29 @@ module.exports=async function grandmasters(browser,out){
     }
    }
    await p.locator('#spback').click()
-   await p.locator('#spImport [data-gmgame=kaspTopa]').waitFor()
+   await p.locator('#cpw [data-gmgame=kaspTopa]').waitFor()
+   assert.equal(await p.locator('#spImport').isVisible(),true,'Suche und Verzeichnis liegen wieder darunter')
+   await p.waitForTimeout(80)
    assert.equal(await p.evaluate(()=>GMR===null&&document.activeElement.dataset.gmgame),'kaspTopa','Rückweg zur Partie in der Liste')
+   assert.deepEqual(await p.evaluate(()=>[$('cpw').inert,$('spImport').inert]),[false,true],'Das obere Fenster ist bedienbar, das untere gesperrt')
    // Gegenprobe: Bereichswechsel beendet das Nachspielen ohne Reste
    if(full){
     await p.locator('[data-gmgame=kaspTopa]').click();await p.locator('#gmNext').click()
     await p.evaluate(()=>setView('heute'));await p.waitForTimeout(600)
     assert.deepEqual(await p.evaluate(()=>[GMR,mode==='gm',!!document.querySelector('#gmPanel')]),[null,false,false])
    }
+   if(full){
+    // Ohne FIDE-Liste steht der Grund da, die Chess.com-Konten bleiben
+    for(const [state,text] of [['empty',/Einstellungen → Schachtrainer/],['old',/neuere Schachtrainer Engine/],['off',/nicht erreichbar/]]){
+     await p.evaluate(s=>{goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender();window.gmState=s;PF.q='';PF.cache.clear();spBuildOpen(document.querySelector('[data-spbuild=import]'))},state)
+     await p.locator('#bname').fill('hikaru');await p.locator('#bname').press('Enter')
+     await p.locator('[data-gmstate='+state+']').waitFor();assert.match(await p.locator('[data-gmstate]').innerText(),text)
+     await p.locator('#bgall').click();await p.locator('#bfound [data-gmstate='+state+']').waitFor()
+     await p.evaluate(()=>$('spImport').__close())
+    }
+   }
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
- console.log('PASS: Großmeisterpartien mit Liste, Schlüsselstellen, Erklärung und Rückweg, vier Breiten')
+ console.log('PASS: Großmeister mit Verzeichnis, Profil, Partien, Schlüsselstellen, Erklärung und Rückweg, vier Breiten')
 }
