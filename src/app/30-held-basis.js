@@ -184,7 +184,7 @@ function hjCount(k,event){
 function hjSkip(c){if(!hjCanSkip(c))return;c.steps.forEach(s=>{if(!HJ.s.done[s.k]){HJ.s.done[s.k]=Date.now();HJ.s.skip[s.k]=1;if(s.reward&&s.task.need!='face')HJ.s.title=HL(s,'reward')}});HJ.s.xp+=50;hjArm();hjSave();hjRender()}
 
 /* ---------- Revanche und Neue Reise ---------- */
-function hjRevs(){const now=Date.now();return HSTEPS.filter(s=>s.task.type=='duel'&&(s.task.need=='win'||s.k=='dorf4')&&HJ.s.done[s.k]&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)>0&&now-Math.max(HJ.s.done[s.k],HJ.s.rev[s.k]||0)>7*HJ_DAY)}
+// d.rev: Kapitelrevanchen aus älteren Ständen zu Ende spielen. Neue Revanchen laufen über 47-rivalen.js.
 function hjBoost(id){try{const d=HJ.s.duel;return d&&d.bot==id?150*(HJ.s.ngp||0)+(d.rev?100:0):0}catch(e){return 0}}
 function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
  el.querySelector('#hjngp').innerHTML=`<p class="hint">${esc(HJT('ngpq'))}</p><div class="cobtns"><button class="btn pri" id="hjngpy">${esc(HJT('ngpgo'))}</button><button class="btn" id="hjngpn">${esc(HJT('ngpx'))}</button></div>`;
@@ -192,11 +192,11 @@ function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
  $('hjngpn').onclick=()=>hjRender()}
 
 /* ---------- Duelle ---------- */
-function hjDuel(s,rev,again){
+function hjDuel(s,again){
  const c=allOpp().find(x=>x.id==s.task.bot)||CHARS.find(x=>x.id==s.task.bot);if(!c)return;
  const prev=CK.tc;CK.tc=s.task.tc||'off';
- ngOpen({title:`${rev?HJT('rev'):HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
-  go:col=>spGuard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,rev:!!rev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
+ ngOpen({title:`${HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
+  go:col=>spGuard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
  CK.tc=prev;
 }
 function hjEnd(){

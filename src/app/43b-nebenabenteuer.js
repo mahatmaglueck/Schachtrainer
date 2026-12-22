@@ -1,10 +1,11 @@
-/* ================= Nebenabenteuer: eine Liste für Kalenderblätter, Jahreszeit, Rivalen und Minispiele =================
+/* ================= Nebenabenteuer: eine Liste für Kalenderblätter, Jahreszeit und Minispiele =================
    Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste genau einmal (nbItems → nbList).
    Ein geöffnetes Kapitel zeigt nur seine eigenen freigegebenen Minispiele. Reihenfolge:
-   Nur kurz (kürzeste Restzeit) → Jahreszeit → Rivale (Reiseabfolge) → Minispiel (Kapitelfolge) → Bald verfügbar (frühester Beginn).
+   Nur kurz (kürzeste Restzeit) → Jahreszeit → Minispiel (Kapitelfolge) → Bald verfügbar (frühester Beginn).
    Fortschritt bleibt, wo er war: HJ.s.done, HJ.s.mg (Sterne, Lesestatus seen). Kein zweiter Speicher. */
-const NB_ORDER=['short','season','rival','mini','soon'];
-const NB_KIND={short:['cal',['Nur kurz','Only briefly']],season:['snow',['Jahreszeit','Season']],rival:['swords',['Rivale','Rival']],
+// Rivalen warten unter Spielen → Bots (47-rivalen.js), nicht in der Reise.
+const NB_ORDER=['short','season','mini','soon'];
+const NB_KIND={short:['cal',['Nur kurz','Only briefly']],season:['snow',['Jahreszeit','Season']],
  mini:['puzzle',['Minispiel','Mini game']],soon:['cal',['Bald verfügbar','Coming soon']]};
 function nbItems(chId,now){
  now=now||new Date();const out=[]
@@ -13,8 +14,6 @@ function nbItems(chId,now){
    if(narOpenAt(c,now))out.push({kind:'short',c,sort:narLeft(c,now),i})
    else{const s=narSoon(c,now);if(s)out.push({kind:'soon',c,start:s,sort:s.getTime(),i})}})
   HSIDE.forEach((c,i)=>{if(!c.nar&&HJ_SEASON())out.push({kind:'season',c,sort:0,i})})
-  const bots=new Set()
-  hjRevs().forEach((s,i)=>{if(bots.has(s.task.bot))return;bots.add(s.task.bot);out.push({kind:'rival',s,sort:HSTEPS.indexOf(s),i})})
  }
  MG_IDS.forEach((id,i)=>{if(mgOpen(id)&&(!chId||MG[id].ch===chId))out.push({kind:'mini',id,sort:mgChIdx(id),i})})
  return out.sort((a,b)=>NB_ORDER.indexOf(a.kind)-NB_ORDER.indexOf(b.kind)||a.sort-b.sort||a.i-b.i)
@@ -34,10 +33,6 @@ function nbTile(e){
   title=esc(mgT(d.t));status=esc((opp?opp.n:d.opp)+' · '+mgT(d.place));attr=`data-mg="${e.id}"`;stars=`<small class="nbAim">${esc(T('mini.'+e.id))}</small>`+nbStars(mgStars(e.id))
   // Der Schatten schweigt: seine Zeile ist Erzählung, kein Zitat.
   if(d.line)stars=(d.opp==='schatten'?`<span class="nbLine">${esc(mgT(d.line))}</span>`:`<q class="nbLine">${esc(mgT(d.line))}</q>`)+stars
- }else if(e.kind==='rival'){
-  const s=e.s,c=CHARS.find(x=>x.id===s.task.bot)||{n:s.task.bot},ch=HCH.find(x=>x.id===s.ch)
-  img=hjImg('p-'+(s.task.bot==='schatten'?'held':s.task.bot),icon('swords'),ch?ch.g:[ART.sky62,ART.sky29],'sm')
-  title=esc(c.n+' · +'+(100+150*(HJ.s.ngp||0))+' Elo');status=esc(stT(['Revanche','Rematch']));attr=`data-hjrev="${s.k}"`
  }else{
   const c=e.c;title=esc(HL(c,'t'));img=hjImg(c.steps[0].k,icx(c.ico),c.g,'sm');attr=`data-hjch="${c.id}"`
   if(e.kind==='short'){const n=narLeft(c);status=esc(n>1?stT(['noch {n} Tage','{n} days left']).replace('{n}',n):stT(['nur heute','today only']))}
@@ -62,7 +57,6 @@ function nbList(el,chId){
  el.appendChild(box)
  hjImgs(box)
  box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
- box.querySelectorAll('[data-hjrev]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjrev),true))
  box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>nbMini(b.dataset.mg))
 }
 /* Minispiel öffnen: beim ersten Mal die Geschichte, danach direkt ans Hauptbrett */

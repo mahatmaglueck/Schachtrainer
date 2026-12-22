@@ -67,7 +67,7 @@ final class JourneyPlan {
 			$next = $r['next'] ?? 0;
 			$level = $r['lv'] ?? -1;
 			if (is_int($next) && $next > 0 && $next <= $now->getTimestamp()*1000
-				&& is_int($level) && $level >= 0 && $level < 3 && empty($r['locked'])) {
+				&& is_int($level) && $level >= 0 && $level < 3 && empty($r['locked']) && (int)($r['on'] ?? 0) <= $level) {
 				$out["rival-$id-$next"] = ['rival', $id, 0];
 			}
 		}

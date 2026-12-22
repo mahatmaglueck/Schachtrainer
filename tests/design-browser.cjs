@@ -325,7 +325,7 @@ async function capture(browser,width,height,theme){
       const minis=Array.from(journey.querySelectorAll('.nbList [data-mg]'),t=>t.dataset.mg)
       if(minis.join()!=='bauern,wuerfel,huegel,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
       if(journey.querySelector('.nbList [data-mg=bauern] .mgst')?.getAttribute('aria-label')!=='2 von 3 Sternen')problems.push('Sterne falsch')
-      const order=['trip','speed','clock','vg','short','season','rival','mini','soon']
+      const order=['trip','speed','clock','vg','short','season','mini','soon']
       const kinds=Array.from(tiles,t=>order.indexOf(t.closest('.classSide')
        ?['trip','speed','clock','vg'].find(k=>k in t.dataset)
        :(t.className.match(/nb-(\w+)/)||[])[1]))
@@ -686,7 +686,7 @@ async function capture(browser,width,height,theme){
   await page.evaluate(async()=>{
    ls.set('ot-fx','voll')
    setView('spiel')
-   spStart(spOpp('vera'),'w','10+5',false)
+   spStart(spOpp('vera'),'w','10+5')
    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
    game.move('e4');draw()
    for(const orientation of [false,true]){
@@ -824,6 +824,7 @@ async function breiten(browser){
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   if(!process.env.ONLY)try{await require('./suche-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielersuche',e.stack])}
+  if(!process.env.ONLY)try{await require('./rival-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückkehrer',e.stack])}
   if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){console.error(e.stack);failures.push(['Unterrichtsbilder',e.stack])}

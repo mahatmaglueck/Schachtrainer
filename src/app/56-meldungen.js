@@ -12,7 +12,9 @@ async function bellGo(g){
   HJ.diary=false;HJ.read=null;goTab('held')
  }else if(g.startsWith('rival')&&RV_IDS.includes(g.slice(5))){
   SPV.tab='list';goTab('spielen')
-  document.querySelector('[data-sprv="'+g.slice(5)+'"]')?.focus()
+  const row=document.querySelector('[data-sprv="'+g.slice(5)+'"]')
+  // Neben der Startkarte stehen nur zwei Rückkehrer. Sonst die Auswahl öffnen, ohne ungefragte Herausforderung.
+  if(row)row.focus();else spSetup(g.slice(5))
  }else if(g.startsWith('coach')&&exDef(g.slice(5))){
   goTab('trainer');openCoaches()
   $('colist').children[COACHES.findIndex(c=>c.id===g.slice(5))]?.scrollIntoView?.({block:'nearest'})

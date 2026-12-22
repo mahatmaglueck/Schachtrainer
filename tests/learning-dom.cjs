@@ -1902,12 +1902,46 @@ async function checkPlaySide(w){
   assert.ok(row)
   const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
   assert.match(row.textContent,/Revanche mit/);assert.ok(row.textContent.includes((elo+200).toLocaleString('de')+' Elo · 200 stärker als sonst'))
-  // Auswahl allein ändert die Stärke nicht
+  const J=JSON.stringify(id),now=()=>run(`spOpp(${J}).elo`)
+  // Auswahl allein ändert die Stärke nicht, Absage merkt sich den Tag
   row.click()
-  assert.ok(run('SPV.d&&SPV.d.rv')&&run('RV.active')===null&&q('#spside')===null)
-  q('#spsetx').click()
-  assert.equal(run('RV.active'),null)
-  run(`delete HJ.s.riv[${JSON.stringify(id)}];renderChars()`)
+  assert.ok(q('#rvOffer')&&!q('#rvOffer').classList.contains('hide')&&q('#spside')===null)
+  assert.match(q('#rvOffer .rvSay').textContent,/extra für dich trainiert/)
+  assert.equal(now(),elo)
+  q('#rvOffer [data-rvno]').click()
+  assert.ok(q('#rvOffer').classList.contains('hide')&&now()===elo&&run('RV.active')===null)
+  q('#spsetx').click();assert.equal(q('#spside'),null,'Nach der Absage fragt heute niemand erneut')
+  run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click()
+  assert.ok(q('#rvOffer').classList.contains('hide'),'Auswählen fragt nach der Absage nicht erneut')
+  // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
+  q('#spsetup [data-rvgo]').click();q('#rvOffer [data-rvyes]').click()
+  assert.equal(now(),elo+200);assert.ok(q(`#spsetup [data-spc="${id}"]`).textContent.includes((elo+200).toLocaleString('de')))
+  assert.equal(q('#spsetup [data-rvgo]'),null)
+  q('#spsetup [data-sp=go]').click()
+  assert.equal(run('RV.active+"|"+RV.b+"|"+curChar().elo'),id+'|200|'+(elo+200))
+  // Der Bonus gehört zur Partie: Fortsetzen behält ihn, auch wenn die Liste sich ändert
+  run("game.move('e4');game.move('e5');spSave();spBack()")
+  run(`rvState()[${J}].on=0;spResume()`)
+  assert.equal(run('RV.active+"|"+curChar().elo'),id+'|'+(elo+200))
+  // Sieg: Stufe steigt, nächste Rückkehr in sieben Tagen, die Stärke bleibt
+  run(`spBack();ls.set('ot-spsave','');rvState()[${J}].on=1;spStart(spOpp(${J}),'w','off');PG.over={res:'1-0'};side='w';rvAfter()`)
+  assert.equal(run(`JSON.stringify([rvState()[${J}].lv,rvState()[${J}].next>Date.now()+6*864e5,rvBonus(${J}),rvLive(${J}),rvDue().length])`),'[1,true,200,false,0]')
+  run(`PG.over=null;spBack();rvState()[${J}].next=0`)
+  // Zweite Rückkehr bietet zweimal 200 Elo auf die Ausgangsstärke
+  run(`rvChallenge(${J})`);assert.ok(q('#rvOffer').textContent.includes((elo+400).toLocaleString('de')))
+  q('#rvOffer [data-rvyes]').click();assert.equal(now(),elo+400)
+  q('#spsetup [data-rvoff]').click();assert.equal(now(),elo,'Zurück zur gewohnten Stärke')
+  // Geschichte und Vorgaben bleiben ohne Bonus
+  run(`rvState()[${J}].on=2;HJ.s.duel={k:'dorf1',bot:${J}};SP.c=${J};setMode('play',true)`)
+  assert.equal(run('String(RV.active)+"|"+RV.b'),'null|0');run('HJ.s.duel=null;spBack()')
+  // Neben der Startkarte höchstens zwei, die am längsten wartenden zuerst
+  run("window.__lock=hjLocked;hjLocked=()=>false;HJ.s.riv={};RV_IDS.forEach((x,i)=>HJ.s.riv[x]={lv:0,next:100-i});ls.set('ot-spsave','');SPV.d=null;renderChars()")
+  assert.deepEqual(all('#spside [data-sprv]').map(b=>b.dataset.sprv),['schatten','vera'])
+  q('#scur [data-sp=setup]').click();run("SPV.grp='reise';spRender()")
+  assert.equal(all('#spsetup .rvTag').length,run('RV_IDS.length'),'Alle anderen stehen in der Gegnerliste')
+  run("hjLocked=window.__lock;HJ.s.riv={};SPV.d=null;ls.set('ot-spsave','');renderChars()")
+  // Die Reise zeigt keine Rückkehrer
+  assert.equal(run("nbItems(null,new Date()).some(e=>e.kind==='rival')"),false)
  }
  // Zuletzt gespielt: höchstens zwei andere verfügbare Gegner aus dem Verlauf
  const cand=run('spCand().id'),names=run("JSON.stringify(allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n))")
@@ -1916,7 +1950,7 @@ async function checkPlaySide(w){
  const rec=all('#spside [data-sprec]').map(b=>b.dataset.sprec)
  assert.ok(rec.length>=1&&rec.length<=2&&!rec.includes(cand))
  q(`#spside [data-sprec="${rec[0]}"]`).click()
- assert.equal(run('SPV.d.c+"|"+SPV.d.rv'),rec[0]+'|false')
+ assert.equal(run('SPV.d.c'),rec[0])
  assert.ok(run("ls.get('ot-spsave','')")==='')
  q('#spsetx').click()
  // Am Brett keine Seitenspalte
@@ -2392,9 +2426,9 @@ async function checkSpecial176(w){
  // Spätere Serverantwort setzt die Auswahl nicht zurück
  run("SP.bots=SP.bots.map(b=>({...b,progress:30}));spBotsUpdate()");assert.equal(run('SPV.d.c'),F)
  // Revanchebonus gehört nur zum gewählten Gegner
- run(`spSetup('${V}',{rv:1})`);assert.equal(run('SPV.d.rv'),true)
- q('[data-spg=spezial]').click();assert.equal(run('SPV.d.rv'),false);assert.equal(q('#spsetup .sprv'),null)
- q('[data-spg=reise]').click();assert.equal(run('SPV.d.c+"|"+SPV.d.rv'),V+'|true')
+ run(`HJ.s.riv={'${V}':{lv:0,next:0,on:1}};spSetup('${V}')`);assert.ok(q('#spsetup .sprv'))
+ q('[data-spg=spezial]').click();assert.equal(q('#spsetup .sprv'),null)
+ q('[data-spg=reise]').click();assert.equal(run('SPV.d.c'),V);assert.ok(q('#spsetup .sprv'));run('HJ.s.riv={};spRender()')
  // Gemerkte, inzwischen gelöschte Figur: erste spielbare oder keine
  run(`delete CUST['${F}'];saveCust();spSetup('${V}')`);q('[data-spg=spezial]').click();assert.equal(run('SPV.d.c'),null)
  // Abbrechen verändert weder Partie noch Spielstand
@@ -2454,7 +2488,7 @@ async function checkSpecial176(w){
  assert.equal(txt('#pf-chesscom ~ .hint'),run("T('find.exact')"))
  assert.deepEqual(all('#pf-gm ~ .tbox [data-find]').map(e=>e.dataset.find),['chesscom:MagnusCarlsen','chesscom:carlsson_gm'])
  assert.equal(run("__urls.filter(u=>u.includes('titled')).length"),0,'GM-Liste kommt aus dem Wochenspeicher')
- await find('carls',{});assert.equal(run('__urls.length'),0,'gleiche Suche innerhalb von zehn Minuten ohne Abfrage')
+ await find('carls',{});assert.equal(run("__urls.filter(u=>!u.includes('api/hero')).join()"),'','gleiche Suche innerhalb von zehn Minuten ohne Abfrage')
  await find('hikaru',{...GM,autocomplete:{result:[]},'hikaru/stats':{chess_blitz:{last:{rating:3200}}},'player/hikaru':{username:'hikaru',url:'https://www.chess.com/member/Hikaru',name:'Hikaru Nakamura',title:'GM',status:'premium'}})
  assert.deepEqual(all('#bfound [data-find]').map(e=>e.dataset.find),['chesscom:Hikaru'],'dasselbe Konto nur einmal')
  // Drosselung: Der Anbieter ruht eine Minute, die anderen Fundorte bleiben nutzbar.
@@ -2610,7 +2644,7 @@ async function checkPlaySelection(w){
  assert.ok(!blocked(q(create)))
  assert.equal(w.document.activeElement,q(create))
  // 1.76.0 (01): Der Kategoriewechsel wählt den Gegner der Kategorie; Farbe, Zeit und Spielstand bleiben.
- const draft=x=>{const d=JSON.parse(x);delete d.c;delete d.rv;delete d.rvId;return JSON.stringify(d)}
+ const draft=x=>{const d=JSON.parse(x);delete d.c;return JSON.stringify(d)}
  assert.equal(draft(run('JSON.stringify(SPV.d)')),draft(prev));assert.equal(run("SPV.d.c===(spPick('spezial')?.id??null)"),true)
  q(create).click();q('#cedn').value='Testfigur';q('#cedok').click()
  const made=run('SPV.d.c')
@@ -2682,11 +2716,12 @@ async function checkPlaySelection(w){
  assert.equal(run("side"),'b')
  // Rivalen: Abbruch ändert weder RV.active noch die nächste Partie
  run("RV.active=null;ls.set('ot-spsave','')");q('#spback').click()
- run(`rvChallenge(${JSON.stringify(id)})`)
- assert.ok(run('SPV.d.rv')&&run('RV.active')===null&&q('#spsetup .sprv'))
+ run(`HJ.s.riv[${JSON.stringify(id)}]={lv:0,next:0};rvChallenge(${JSON.stringify(id)})`)
+ q('#rvOffer [data-x]').click()
+ assert.ok(run('RV.active')===null&&!q('#spsetup .sprv'))
  q('#spsetx').click()
  assert.equal(run('RV.active'),null)
- run(`rvChallenge(${JSON.stringify(id)})`);q('#spsetup [data-sp=go]').click()
+ run(`rvChallenge(${JSON.stringify(id)})`);q('#rvOffer [data-rvyes]').click();q('#spsetup [data-sp=go]').click()
  assert.equal(run('RV.active'),id)
  run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
 }
@@ -3094,7 +3129,7 @@ function checkSideAdventures(w){
  assert.equal(run("narLeft(HNAR.find(c=>c.id==='bett'),new Date(2026,11,21,9))"),4)
  assert.equal(run("narLeft(HNAR.find(c=>c.id==='bett'),new Date(2026,11,24,9))"),1)
  // Reihenfolge der Arten ist fest, Minispiele in Kapitelfolge
- const order=['short','season','rival','mini','soon']
+ const order=['short','season','mini','soon']
  for(const d of ['2026,11,22,12','2026,11,30,12','2026,2,10,12']){
   const k=kinds(d).map(x=>order.indexOf(x.split(':')[0]))
   assert.equal(JSON.stringify(k),JSON.stringify([...k].sort((a,b)=>a-b)),d+' '+kinds(d).join(','))
