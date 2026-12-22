@@ -497,3 +497,7 @@ Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.h
 - Freie Runden verwenden das Hauptbrett. Zurück führt zum Training. Eine freie Runde ändert weder die Taktikwertung noch die Position einer pausierten Lernprobe. Eigene Aufgaben aus Partien haben weiterhin ihren eigenen Einstieg.
 - Eine vorläufige Einordnung öffnet Folgeübungen. Für aktuelle Sicherheit zählen die letzten Versuche einschließlich Wiederholungen. Bei Auffrischungsbedarf bleiben frühere Freischaltungen erhalten. Kein Nachweis aus vorgegebenen Zielfeldern.
 - Vergleiche aus Partien nur für tatsächlich erkannte Motive und hinreichend viele Gelegenheiten auf beiden Seiten des Vergleichs. Fehlende Daten explizit kennzeichnen.
+
+### Nebenabenteuer auf der Reise
+
+Übungen, Zeitspiele und Bot-Stufen verwenden dieselben Bildkacheln wie die Rivalen. Die ganze Kachel ist ein Button. Die kleine Zeile nennt Trainer, Zeitdruck oder Stufe. Der Titel benennt die Aufgabe. Zeit, Farbe oder Gegner stehen darunter. Auf dem Handy stehen die Kacheln wie die Rivalen in zwei Spalten. „Beschreibung“ schaltet sie auf volle Breite. Die Kopfzeile enthält nur Überschrift und Schalter. Die Überschrift „Schritt für Schritt gegen Bot“ bleibt für alle Gegner gleich.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.87.0 – 2026-12-22
+- Die Reise zeigt Übungen, Zeitspiele und Bot-Stufen als Bildkacheln. Bei Fridolin heißen die ersten Aufgaben „2 Züge finden“ und „1 Zug finden“.
+- Benachrichtigungen und Vorschau-Karten zeigen bei Installationen aus dem App Store wieder lesbare Texte.
+
 ## 1.86.0 – 2026-12-20
 - Unterricht mit drei direkten Brettaufgaben, Wochenleiste und Kalenderdialog.
 - Persönliche Notizen, Schlagentscheidungen am Brett und freie Übungen auf der Reise.

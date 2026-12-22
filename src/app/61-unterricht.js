@@ -57,19 +57,24 @@ function lessonTravel(id,pace=0){
  const [key,fen,moves,rating,kind,answers]=pool.find(r=>!s.familiar?.[r[0]])||pool[0]
  lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
 }
-function lessonSide(box){
+function lessonSide(list){
  const ids=lessonTopics(),mentor=tdMethod()
  const speed=ids.at(-1),seconds=speed===9?10:30
  const row=document.createElement('section')
  row.className='classSide'
- row.innerHTML='<h4>'+esc(mentor.n)+' · '+esc(T('learn.unrated'))+'</h4><div class="classLinks">'+
- ids.map(id=>'<button class="btn" type="button" data-trip="'+id+'">'+esc(T(LP_SKILLS[id-1].label))+'</button>').join('')+
- '<button class="btn" type="button" data-speed="'+speed+'">'+esc(T('lp.rush')+' · '+T(LP_SKILLS[speed-1].label))+' · '+seconds+' s</button></div>'
+ const tiles=ids.map((id,i)=>{
+  const label=LP_SKILLS[id-1].label
+  const name={'skill.calc.candidates':'journey.two','skill.intermezzo':'journey.one'}[label]||label
+  const mood=['nachdenklich','begeistert','stolz','besorgt'][i]
+  return adventureTile('data-trip="'+id+'"','p-'+mentor.id+'-'+mood,'puzzle',mentor.n,T(name))
+ })
+ tiles.push(adventureTile('data-speed="'+speed+'"','gew1','target',T('lp.rush'),T(LP_SKILLS[speed-1].label),seconds+' s'))
+ row.innerHTML='<p class="hint">'+esc(T('learn.unrated'))+'</p><div class="jrExtra">'+tiles.join('')+'</div>'
  row.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>lessonTravel(+b.dataset.trip))
  row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
  timedOffer(row)
  vgTraining(row)
- box.querySelector('h3').after(row)
+ list.prepend(row)
 }
 function lessonCapture(index=0,review=null){
  // ... b5 greift den Turm an. Nur in der zweiten Stellung deckt b7 den Springer.

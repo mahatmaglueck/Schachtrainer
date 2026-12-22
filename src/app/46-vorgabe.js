@@ -13,20 +13,28 @@ function oddsFen(k,bot){const o=oddsOf(k),g=new Chess();o.sq.forEach(q=>{const p
 const oddsDone=id=>((HJ.s&&HJ.s.odds)||{})[id]||0;   /* Anzahl geschaffter Stufen von oben (0…3) */
 const oddsShow=c=>!!c&&!c.bot&&!String(c.id).startsWith('ex_')&&(c.elo||0)>=((HJ.s&&HJ.s.elo)||800)+150;
 const VG={lp:null}
+// Dieselbe Bild- und Texthierarchie wie bei den Rivalen.
+function adventureTile(attr,picture,ic,kind,title,detail='',done=false){
+ const image=hjImg(picture,icon(ic),[ART.sky62,ART.sky29],'sm')
+ return `<button type="button" class="hjch nb${done?' done':''}" ${attr}>${image}<span class="hjcht">
+  <small class="nbkind">${icon(done?'check':ic)}<span>${esc(kind)}</span></small>
+  <b>${esc(title)}</b>${detail?'<small>'+esc(detail)+'</small>':''}</span></button>`
+}
 function vgTraining(el){
  const c=chosen()&&curChar()
  if(!el||!oddsShow(c))return
- const done=oddsDone(c.id)
- const chip=(k,t,i)=>`<button type="button" class="chip${i<done?' done':''}" data-vg="${k}">${i<done?icon('check')+' ':''}${esc(t)}</button>`;
- const h=`<section class="vgbox"><h4>${esc(stT(['Schritt für Schritt gegen {n}','Step by step against {n}']).replace('{n}',c.n))}</h4>
+ const done=oddsDone(c.id),portrait='p-'+(c.id==='schatten'?'held':c.id)
+ const stages=ODDS.map((o,i)=>adventureTile('data-vg="'+o.k+'"',portrait,'swords',T('journey.stage',{n:i+1}),stT(o.t),c.n,i<done))
+ stages.push(adventureTile('data-vg="learn"',portrait,'book',c.n,stT(['Lernpartie','Learning game'])))
+ const h=`<section class="vgbox"><h4>${esc(T('journey.bot'))}</h4>
   <p class="hint">${esc(stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n))}</p>
-  <div class="mgchips">${ODDS.map((o,i)=>chip(o.k,stT(o.t),i)).join('')}<button type="button" class="chip" data-vg="learn">${icon('book')} ${esc(stT(['Lernpartie','Learning game']))}</button></div></section>`;
+  <div class="jrExtra">${stages.join('')}</div></section>`;
  el.insertAdjacentHTML('beforeend',h);
  el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{
   const valid=()=>view==='held'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
   if(!valid())return
   const k=b.dataset.vg
-  ngOpen({title:T('ng.vs',{n:c.n}),hint:b.textContent.trim(),go:(col,choice)=>{
+  ngOpen({title:T('ng.vs',{n:c.n}),hint:b.querySelector('b').textContent,go:(col,choice)=>{
    if(!valid())return
    spGuard(()=>{
     if(!valid()||!HAS_CHESS)return

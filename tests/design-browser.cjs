@@ -325,12 +325,17 @@ async function capture(browser,width,height,theme){
       const minis=Array.from(journey.querySelectorAll('.nbList [data-mg]'),t=>t.dataset.mg)
       if(minis.join()!=='bauern,wuerfel,huegel,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
       if(journey.querySelector('.nbList [data-mg=bauern] .mgst')?.getAttribute('aria-label')!=='2 von 3 Sternen')problems.push('Sterne falsch')
-      const order=['short','season','rival','mini','soon'],kinds=Array.from(tiles,t=>order.indexOf((t.className.match(/nb-(\w+)/)||[])[1]))
+      const order=['trip','speed','clock','vg','short','season','rival','mini','soon']
+      const kinds=Array.from(tiles,t=>order.indexOf(t.closest('.classSide')
+       ?['trip','speed','clock','vg'].find(k=>k in t.dataset)
+       :(t.className.match(/nb-(\w+)/)||[])[1]))
       if(kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
       for(const tile of tiles){
        check(tile,'backgroundColor','--card')
        check(tile.querySelector('b'),'color','--ink')
-       check(tile.querySelector('small:not(.nbkind)'),'color','--mute')
+       const detail=tile.querySelector('small:not(.nbkind)')
+       if(detail||!tile.matches('[data-trip],[data-vg=learn]'))check(detail,'color','--mute')
+       if(tile.closest('.classSide')&&!tile.querySelector('.nbkind span')?.textContent.trim())problems.push('Kachel ohne Lehrer, Zeitmodus oder Stufe')
        check(tile.querySelector('.nbkind'),'color','--acc')
        if(tile.querySelector('.mgst'))check(tile.querySelector('.mgst'),'color','--acc')
        if(tile.scrollWidth>tile.clientWidth+1||!tile.querySelector('.nbkind svg'))problems.push('Kachel überläuft oder Symbol fehlt: '+(tile.dataset.mg||tile.dataset.hjch))
@@ -831,10 +836,10 @@ async function breiten(browser){
   await new Promise(resolve=>server.close(resolve))
   fs.writeFileSync(path.join(out,'index.html'),'<!doctype html><meta charset="utf-8"><title>Schachtrainer – Designprüfung</title><style>body{font:16px system-ui;margin:2em}section{display:grid;grid-template-columns:1fr 1fr;gap:1em}img{width:100%}figure{margin:0}</style>'+
    '<h1>Unterricht</h1><p>Simulierte Konten in Chromium. Bilder zum Vergrößern auswählen.</p>'+
-   [390,1280,320,430].map(w=>'<h2>'+w+' px</h2><section>'+['1-plan','2-frage','3-antwort','4-analyse'].map((step,i)=>['light','dark'].map(theme=>{
+   [390,1280,320,430].map(w=>'<h2>'+w+' px</h2><section>'+['1-plan','2-frage','3-antwort','4-analyse','reise','reise-details'].map((step,i)=>['light','dark'].map(theme=>{
     const f='unterricht-'+w+'-'+theme+'-'+step+'.jpg'
     if(!fs.existsSync(path.join(out,f)))return ''
-    const label=['Übersicht','Vorderseite','Rückseite','Partieanalyse'][i]+' · '+(theme==='light'?'Hell':'Dunkel')
+    const label=['Übersicht','Vorderseite','Rückseite','Partieanalyse','Reise · Nebenabenteuer','Reise · Beschreibung'][i]+' · '+(theme==='light'?'Hell':'Dunkel')
     return '<figure><figcaption>'+label+'</figcaption><a href="'+f+'"><img alt="'+label+'" src="'+f+'"></a></figure>'
    }).join('')).join('')+'</section>').join('')+
    Object.keys(views).map(tab=>'<h2>'+tab+'</h2><section>'+gallery.filter(f=>f.startsWith(tab+'-')).map(f=>'<figure><figcaption>'+f+'</figcaption><a href="'+f+'"><img src="'+f+'"></a></figure>').join('')+'</section>').join(''))

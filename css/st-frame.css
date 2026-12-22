@@ -2233,6 +2233,15 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #classFile,.classLinks label{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #classFile[hidden]{display:none}
 
+/* Nebenabenteuer – dieselben Kacheln für Übungen, Zeitspiele und Vorgaben. */
+.classSide .jrExtra{margin-block:var(--sp-3);grid-template-columns:repeat(2,minmax(0,1fr))}
+.classSide .vgbox h4{margin:0;font-size:var(--fs-l)}
+@media(max-width:599px){
+ .nbList .mobileHeading{flex-wrap:wrap}
+ .classSide .jrExtra{gap:var(--sp-2)}
+ .classSide .vgbox h4{font-size:var(--fs-m)}
+}
+
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}
 :root body [data-ui~="background"]{background:var(--ui-background)}
