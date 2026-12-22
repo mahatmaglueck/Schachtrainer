@@ -1,9 +1,0 @@
-{
-  "title": "Einen Tausch berechnen",
-  "source": "Strategiewerkstatt · 06a",
-  "skill": "safety.trade",
-  "fen": "6k1/1p6/q7/8/R7/8/5PPP/6K1 b - - 0 1",
-  "moves": "g8h8 a4a6",
-  "question": "Vergleiche den Wert von Dame und Turm. Spiele den Schlag, wenn er sich trotz Rückschlag lohnt.",
-  "explanation": "Nach Txa6 bxa6 hast du eine Dame für einen Turm gewonnen. Das ist materiell günstig. Du hast nun drei verbundene Bauern gegen einen. Prüfe, wie du den a-Bauern stoppst."
-}

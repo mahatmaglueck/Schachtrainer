@@ -6,19 +6,9 @@ const ctx={Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),
  Date:class extends Date{static now(){return now}},TC:{},tdEvent:(k,e)=>events.push(e),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
-vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/63-karteikarten.js','utf8'),ctx)
-ctx.mvUci=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});ctx.de=s=>s
-assert(ctx.recallDue({seen:ctx.hjToday()}),'Ansehen allein legt keinen Wiederholungstermin fest')
-const again=ctx.recallSchedule(null,1)
-assert(!ctx.recallDue(again,ctx.hjToday(),now+599999))
-assert(ctx.recallDue(again,ctx.hjToday(),now+600000))
-assert(ctx.recallSchedule(null,2).next<ctx.recallSchedule(null,3).next)
-assert(ctx.recallSchedule(null,3).next<ctx.recallSchedule(null,4).next)
 ctx.lpLoad=()=>a;ctx.lpStore=()=>{}
 for(let i=0;i<22;i++){
  ctx.lpExample(i)
- const front=ctx.recallLine(example)
- assert(front&&front.line.length===1&&front.fen!==front.line[0].fen)
  const g=new Chess(example.fen)
  for(const u of example.moves.split(' '))assert(g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}),'Regel '+i)
  if(i===10||i===11)assert(g.in_checkmate())
@@ -197,16 +187,25 @@ for(const u of ['a4a3','a4a2','a4a6']){
 const imported={fen:'6k1/8/np6/8/R7/8/8/6K1 b - - 0 1',moves:'b6b5 a4a6',title:'Turm',question:'Was ziehst du?',explanation:'Kein Rückschlag',source:'A',skill:'piece.rook'}
 const parseLesson=x=>ctx.lessonParse(JSON.stringify({...imported,...x}))
 assert(parseLesson({}))
-const workshop=__dirname+'/../docs/unterricht/strategie/'
+const cards=require('../tools/lernkarten.cjs'),master=cards.read()
+assert.deepEqual(cards.check(master).errors,[])
+// Gegenproben: fehlende Reihe, illegaler Zug, doppelte ID, falsche Elo und unvollständiger Dialog müssen auffallen.
+for(const x of [{fen:master[0].fen.replace('/8/','/')},{moves:'h7h6 d1e2'},{card_id:master[1].card_id},{min_elo:'0'},{expected_moves:'d1e2'},
+ {hint_explanation:'x'.repeat(140)},{karteikartenversion:'v3_strategy_dialog',min_elo:'900'}])
+ assert(cards.check([{...master[0],...x},...master.slice(1)]).errors.length,JSON.stringify(x))
+assert.deepEqual(cards.release(master,cards.approved()),[])
+assert(cards.release(master,['strategie-99x']).length)
+assert(cards.release([{...master[0],hint_question:''}],[master[0].card_id]).length)
 const signatures=new Set()
-for(let n=1;n<=7;n++)for(const side of ['a','b']){
- const filename='0'+n+side+'.json'
- const card=ctx.lessonParse(fs.readFileSync(workshop+filename,'utf8'))
- assert(card,filename)
- assert(!signatures.has(card.id),filename)
+for(const row of master.filter(c=>c.card_id.startsWith('strategie-'))){
+ const card=ctx.lessonParse(JSON.stringify(cards.lesson(row)))
+ assert(card,row.card_id)
+ assert(!signatures.has(card.id),row.card_id)
  signatures.add(card.id)
 }
-assert.equal(signatures.size,14)
+assert.equal(signatures.size,16)
+assert.deepEqual(cards.check(master).notes,[],'Jeder Archetyp mit Gegenbeispiel, alle Texte kurz genug')
+assert(cards.check(master.map(c=>({...c,is_counterexample:'false'}))).notes.length)
 assert.equal(parseLesson({}).id,parseLesson({source:'B'}).id)
 for(const x of [{fen:'8/8/8/8/8/8/8/8 w - - 0 1'},{moves:'b6b5 a4b6'},{moves:'b6b5'},{skill:'xyz'},{question:''}])assert.equal(parseLesson(x),null)
 console.log('Unterricht · fünf Mentoren, Reise, Stellungspaare, Import, Rochade und en passant')

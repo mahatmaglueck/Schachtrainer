@@ -1,11 +1,5 @@
 # Unterricht am Brett · 1.86.0
 
-## Karteikarten ab 1.87.0
-
-Erst die Stellung betrachten und eine Antwort überlegen. „Umdrehen“ zeigt die Lösung. „Nochmal“ legt die Karte für zehn Minuten zurück. „Schwer“, „Gut“ und „Leicht“ berechnen den nächsten Termin aus dem bisherigen Verlauf. Die Selbsteinschätzung ist kein Leistungsnachweis.
-
-Im freien Unterricht folgt die nächste Karte. „Am Brett üben“ öffnet die Stellung direkt. Wer die Aufgabe vor dem Umdrehen selbst löst, kann einen eigenständigen Nachweis erhalten. Nach dem Aufdecken gilt die Stellung am selben Tag als bekannt. Im Tagesplan folgt nach der Selbsteinschätzung die Brettübung. Sie zählt als unterstützt. Die Lernprobe und „Schlagen oder warten?“ bleiben eigenständige Übungen ohne vorherige Auflösung.
-
 ## Wie ein Schüler beginnt
 
 Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tagesplan enthält weitere Schritte, die erst nach dem Abschluss nachrücken. Eine angefangene Lernprobe hat Vorrang. Die Wochenleiste öffnet den Kalender. Am Ende des Plans bleiben Wiederholungen und die drei direkten Einstiege erreichbar.
@@ -27,17 +21,23 @@ Nach …b5 ist der Turm a4 angegriffen. Ohne b7 gewinnt Txa6 den Springer. Steht
 
 ## Sieben Lektionen für die Entwicklung
 
-Die [deutschen Übungsdateien](unterricht/strategie) sind für die fachliche Durchsicht und den Einzelimport gedacht. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
+Die Karten stehen in [lernkarten_master.csv](../lernkarten/lernkarten_master.csv) und sind für die fachliche Durchsicht und den Einzelimport gedacht. `node tools/lernkarten.cjs --export strategie-01a` gibt eine Karte als Importdatei aus. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
 
 | Paar | Leitfrage vor A | Vergleich nach B |
 |---|---|---|
-| [01a](unterricht/strategie/01a.json) und [01b](unterricht/strategie/01b.json) | Wer schützt d5? | Wann ist Blockieren besser als Schlagen? |
-| [02a](unterricht/strategie/02a.json) und [02b](unterricht/strategie/02b.json) | Können die Nachbarbauern d5 angreifen? | Was ändert der Durchbruch vor der Blockade? |
-| [03a](unterricht/strategie/03a.json) und [03b](unterricht/strategie/03b.json) | Wo beginnt die Bauernkette? | Welcher Verteidiger ist dazugekommen? |
-| [04a](unterricht/strategie/04a.json) und [04b](unterricht/strategie/04b.json) | Wie lange hält der Springer auf d5? | Welche neue Aufgabe findet er auf e4? |
-| [05a](unterricht/strategie/05a.json) und [05b](unterricht/strategie/05b.json) | Über welche Linie dringt der Turm ein? | Welcher Bauer sperrt die alte Route? |
-| [06a](unterricht/strategie/06a.json) und [06b](unterricht/strategie/06b.json) | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
-| [07a](unterricht/strategie/07a.json) und [07b](unterricht/strategie/07b.json) | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
+| 01a und 01b | Wer schützt d5? | Wann ist Blockieren besser als Schlagen? |
+| 02a und 02b | Können die Nachbarbauern d5 angreifen? | Was ändert der Durchbruch vor der Blockade? |
+| 03a und 03b | Wo beginnt die Bauernkette? | Welcher Verteidiger ist dazugekommen? |
+| 04a und 04b | Wie lange hält der Springer auf d5? | Welche neue Aufgabe findet er auf e4? |
+| 05a und 05b | Über welche Linie dringt der Turm ein? | Welcher Bauer sperrt die alte Route? |
+| 06a und 06b | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
+| 07a und 07b | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
+
+Zwei weitere Karten zeigen, wann der Plan nicht passt: **03c** (die Basis der Kette ist gedeckt) und **05c** (offene Linie ohne Ziel). Aufbau und Abnahme stehen in [Designvorlage](../lernkarten/DESIGNVORLAGE.md) und [Prozesskarten](../lernkarten/PROZESSKARTEN.md).
+
+## Strategiekarten in der App ab 1.88.0
+
+Fällige Prinzipien haben Vorrang. Neue wechseln sich mit den übrigen Lernkarten ab, höchstens drei Prinzipien pro Runde. Eine Lösung ohne Hilfe führt nach 1, 3, 7, 14 und 30 Tagen zu einer anderen Stellung desselben Prinzips. Ein Tipp lässt die Stufe stehen, ein Fehlversuch setzt sie zurück. Die Spielstärke kommt aus den verbundenen Spielkonten, sonst aus der App-Elo ab fünf Partien. Ab 800 Elo entfallen Grundlagenkarten. Die Karten ändern weder Elo noch Taktikwertung.
 
 ## Eigene Aufgaben
 
@@ -77,4 +77,4 @@ Eine selbst bearbeitete Einzelstellung aus einer Erinnerung oder dem Profil zäh
 
 Im Profil geht ein konkreter Partiefehler vor. Fehlt eine solche Übung und liegt keine wiederkehrende Partieauffälligkeit vor, führt der nächste Schritt zuerst zur Wiederholung, dann zu einem bisher nur geübten Motiv und danach zu einem Motiv ohne Transferbeleg.
 
-Die Verständlichkeit prüfen wir im [Praxistest](praxistest-181.md).
+Die Verständlichkeit prüfen wir im [Praxistest](praxistest/praxistest-181.md).

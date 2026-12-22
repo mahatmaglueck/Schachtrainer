@@ -1,9 +1,0 @@
-{
-  "title": "Die Basis der Kette",
-  "source": "Strategiewerkstatt · 03a",
-  "skill": "strategy.weakness",
-  "fen": "6k1/7p/2p5/3p4/4p3/8/8/2R3K1 b - - 0 1",
-  "moves": "h7h6 c1c6",
-  "question": "Die Bauern c6, d5 und e4 stützen einander. Schlage mit dem Turm die Basis der Kette.",
-  "explanation": "Txc6 entfernt die Deckung von d5. Ein Angriff auf e4 zuerst hätte den Verteidiger d5 übersehen."
-}

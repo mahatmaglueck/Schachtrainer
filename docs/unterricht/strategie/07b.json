@@ -1,9 +1,0 @@
-{
-  "title": "Den letzten Bauern bewahren",
-  "source": "Strategiewerkstatt · 07b",
-  "skill": "strategy.transition",
-  "fen": "4k3/3r4/8/8/8/8/P7/3R2K1 b - - 0 1",
-  "moves": "d7d2 d1d2",
-  "question": "Der schwarze Turm greift a2 an. Gewinne ihn direkt und sichere so den letzten Bauern.",
-  "explanation": "Txd2 entfernt den Angreifer. Der weiße Turm bleibt auf dem Brett. Ein Übergang ins reine Bauernendspiel wäre unnötig."
-}

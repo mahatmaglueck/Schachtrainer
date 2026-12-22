@@ -30,7 +30,7 @@ function renderTac(){
 }
 async function tacNext(){
  try{cofCancel()}catch(e){stErr(e)}
- if(!window.__SERVER&&!TC.inject?.lp)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own||epRun){TC.mt=null;TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;tacVClear();hintSq=null;sel=null;draw();
+ if(!window.__SERVER&&!TC.inject?.lp)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own||epRun){TC.mt=null;TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;TC.mark=null;tacVClear();hintSq=null;sel=null;draw();
  TC.focus=null
  if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
   if(!o.list){
@@ -54,7 +54,7 @@ async function tacNext(){
  let mt=null;try{mt=epRun?null:hjMisTheme()}catch(e){stErr(e)}TC.mt=mt;TC.focus=mt||TC.theme;
  try{const p=await api(`/api/tactics/next?theme=${encodeURIComponent(mt||TC.theme)}&level=${mt?'auto':TC.level}`);if(serial!==TC.request||mode!=='tactic')return;TC.p=p}catch(e){if(serial!==TC.request||mode!=='tactic')return;if(mt){try{TC.mt=null;TC.focus=null;TC.p=await api(`/api/tactics/next?theme=&level=auto`)}catch(e2){TC.state='err';TC.msg=e2.message;draw();return}}else{TC.state='err';TC.msg=e.message;draw();return}}
  }
- TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.pieceShown=false;TC.hintStage=0;TC.hinted=!!TC.p.lp?.previewed;TC.help=false;TC.done=false;
+ TC.g=new Chess(TC.p.fen);TC.sol=TC.p.moves.split(' ');TC.step=0;TC.pieceShown=false;TC.hintStage=0;TC.hinted=false;TC.help=false;TC.done=false;
  TC.me=TC.g.turn()=='w'?'b':'w';flip=TC.me=='b';TC.state='intro';TC.msg='';draw();
  setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;mvUci(TC.g,TC.sol[0]);TC.startFen=TC.g.fen();TC.step=1;
  if(TC.p.lp?.travel){
@@ -116,6 +116,7 @@ function tacPrompt(){
  if(card?.probe)return T('own.find',{c})
  if(card?.pair<=1)return T('class.ask')+(tdMethod().id==='fridolin'?' '+T('think.fridolin'):'')
  if(card?.capture)return T('class.rook')+' '+T('think.'+tdMethod().id)
+ if(card?.strategy)return esc(card.question)
  if(card?.privateCard&&card.question)return esc(card.source+' · '+card.question)
  if(card?.privateCard)return T('own.title')+' · '+esc(card.source)+' · '+T('own.find',{c})
  if(card?.pace)return T('own.find',{c})+' · '+(card.pace===30?T('lp.pace'):card.pace+' s')
@@ -164,7 +165,7 @@ function mentorClue(g,want,id){
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
  return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
-function tacArrows(){return TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]}
+function tacArrows(){return [...(TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]),...strategyMarks()]}
 function tacCard(){
  const p=TC.p;$('otitle').textContent=p?.lp?lessonTitle(p):TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=p?.lp?p.lp.number+'/'+p.lp.total:TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
  let lb='Taktik',tx=TC.msg||'';
@@ -183,7 +184,7 @@ function tacCard(){
   if(c.pace&&TC.state==='try')lessonTimer(c)
  }
  tacRate();
- if(TC.state==='try')$('otext').querySelector('.clamp')?.classList.remove('clamp')
+ if(TC.state==='try'||p?.lp?.strategy)$('otext').querySelector('.clamp')?.classList.remove('clamp')
  if(TC.own&&(['ownError','ownEmpty','ownDone'].includes(TC.state)||TC.state==='off'&&hjMis('own'))){
   const action=TC.state==='ownError'?stT(['Erneut versuchen','Try again']):TC.state==='ownEmpty'?stT(['Meine Partien','My games']):T('train.back')
   if(hjMis('own')?.k==='hoe1'){
@@ -270,7 +271,9 @@ function lessonPromotion(moves,choose){
  }
 }
 function tacTap(n){
- if(TC.state!='try'||TC.busy)return;const r=extSel(n);if(!r)return
+ if(TC.state!='try'||TC.busy)return
+ if(strategyField())return strategySquare(n)
+ const r=extSel(n);if(!r)return
  if(r.mv.promotion){
   const g=TC.g,fen=g.fen(),request=TC.request
   return lessonPromotion(g.moves({square:r.mv.from,verbose:true}).filter(m=>m.to===n),mv=>{
@@ -295,9 +298,10 @@ function tacAttempt(r){
   if(!valid){TC.help=true;TC.msg=esc(T('skill.retry'))+' · '+tacPrompt();draw();return}
   TC.sol[TC.step]=r.u;mvUci(TC.g,r.u);TC.step++;tacDone(true);return
  }
- if(r.u===want||mate&&!card?.answers){mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
+ if(r.u===want||mate&&!card?.answers){TC.mark=null;mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
   if(TC.step>=TC.sol.length||mate){tacDone(true);return}
   TC.msg='Richtig! Weiter …';TC.busy=true;draw();const serial=TC.request;setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;TC.busy=false;mvUci(TC.g,TC.sol[TC.step]);TC.step++;TC.hintStage=0;TC.msg='Und jetzt?';draw()},500);return}
+ if(card?.strategy)return strategyMiss()
  if(card?.privateCard){
   TC.help=true;TC.msg=esc(T('open.unclear')+' · '+T('think.'+tdMethod().id));draw();return
  }
@@ -346,11 +350,12 @@ async function tacDone(ok,from){
    }
    TC.msg=esc(c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   }
+  else if(c.strategy)TC.msg=strategyDone()
   else if(c.privateCard&&c.explanation)TC.msg=esc(c.explanation)
   else if(c.privateCard)TC.msg=esc(T('own.title')+' · '+c.source+' · '+c.mine+' → '+TC.sol[1]+' · '+T('think.'+tdMethod().id))
   else if(c.rule!=null&&!c.pace){
    TC.msg+='<br>'+esc(T('lp.limit'+c.rule))
-   if(ok&&!c.previewed){
+   if(ok){
     const s=lpLoad(),rules=s.rules||={}
     rules[c.rule]=lpSchedule(rules[c.rule],TC.help||TC.hinted?1:3,hjToday())
     s.ruleIndex=((s.ruleIndex||0)+1)%22;lpStore(s)
@@ -382,6 +387,7 @@ function tacA(){
  if(TC.state!=='try'||TC.busy)return
  const want=TC.sol[TC.step]
  if(!want)return
+ if(TC.p?.lp?.strategy&&TC.hintStage!==2)return strategyHint()
  if(!TC.hinted&&!TC.p?.lp?.travel)thinkOn()
  TC.hinted=true
  if(!TC.hintStage){
@@ -456,6 +462,7 @@ function tacB(){
    if(c.mixed)return trainingLaunch({action:'study',go:()=>studyStart('open')})
    return goTab('train')
   }
+  if(c.strategy&&TC.done&&c.number<c.total&&strategyStart(c.number+1,c.total,c.skip))return
   if(c.privateCard)return goTab('train')
   if(TC.p.lp.free&&lpFreeRound&&TC.done){
    if(TC.state!=='show')lpFreeRound.solved++

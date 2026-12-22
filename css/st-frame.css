@@ -2233,46 +2233,6 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #classFile,.classLinks label{min-width:0;max-width:100%;overflow-wrap:anywhere}
 #classFile[hidden]{display:none}
 
-/* Die Stellung ist das Titelbild. Wie bei der Geschichte bleibt die Lesespalte ruhig. */
-#recallPage{background:var(--bg);align-items:center}
-#recallPage .hjmod{width:min(100%,38rem);max-height:100dvh;border-radius:0;box-shadow:none}
-#recallPage .ced-h{gap:var(--sp-3);background:var(--bg);border:0}
-#recallPage .ced-h b{font:var(--fw-r) var(--fs-xl)/1.2 var(--font-story);white-space:normal;overflow-wrap:anywhere}
-#recallPage .ced-b{padding:0 var(--sp-4) var(--sp-4);overscroll-behavior:contain}
-.flipSheet{margin:0 auto;text-align:center;overflow-wrap:anywhere}
-.flipHero{position:relative;background:var(--surf);border-radius:var(--r-l);padding:var(--sp-3) var(--sp-4) var(--sp-1) 0}
-.flipDiagram{display:grid;grid-template-columns:var(--sp-4) minmax(0,1fr);margin:auto;width:min(100%,calc(44dvh + var(--sp-4)),25rem);font-size:var(--fs-xs);color:var(--mute)}
-.flipDiagram .mb{width:100%;height:auto;aspect-ratio:1;min-width:0;align-self:start;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr))}
-.flipDiagram .mb i{min-width:0;min-height:0;overflow:hidden}
-.flipRanks,.flipFiles{display:grid;align-items:center;text-align:center}
-.flipRanks{grid-template-rows:repeat(8,1fr)}
-.flipFiles{grid-column:2;grid-template-columns:repeat(8,1fr);min-height:var(--sp-4)}
-.flipText{display:grid;gap:var(--sp-3);padding-top:var(--sp-3);justify-items:center}
-.flipText>*{min-width:0;margin:0;max-width:100%;white-space:normal}
-.flipText h3{font:var(--fw-r) var(--fs-xl)/1.28 var(--font-story);text-wrap:balance}
-.flipText p{line-height:1.45;text-wrap:pretty}
-.flipMeta{font-size:var(--fs-s);color:var(--mute)}
-#flipCard{min-height:var(--tap);width:min(100%,21rem)}
-#flipPractice,#flipTry{min-height:var(--tap)}
-#flipTry{position:absolute;inset:0;width:100%;height:100%;background:transparent;cursor:pointer;border:0;border-radius:var(--r-l)}
-.flipLine{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--sp-1);font-size:var(--fs-l)}
-.flipLine .btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 -2px var(--acc)}
-.flipGrades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2);width:100%}
-#recallPage .flipGrades .btn{display:flex;flex-direction:column;justify-content:center;gap:var(--sp-1);height:auto;min-width:0;min-height:var(--tap);padding:var(--sp-2) var(--sp-1);white-space:normal;overflow-wrap:anywhere;hyphens:auto}
-.flipGrades small{font-size:var(--fs-xs);font-weight:var(--fw-r);color:var(--mute);line-height:1.25}
-#recallPage button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:499px){
- #recallPage .ced-b{padding-inline:var(--sp-3)}
- .flipGrades{grid-template-columns:repeat(2,minmax(0,1fr))}
- .flipText{gap:var(--sp-2)}
- .flipDiagram{width:min(100%,calc(39dvh + var(--sp-4)))}
-}
-@media(max-height:460px) and (min-width:560px){
- #recallPage .hjmod{width:min(100%,56rem)}
- .flipSheet{display:grid;grid-template-columns:2fr 3fr;gap:var(--sp-3);align-items:start}
- .flipDiagram{width:min(100%,calc(65dvh + var(--sp-4)))}
-}
-
 /* Nebenabenteuer – dieselben Kacheln für Übungen, Zeitspiele und Vorgaben. */
 .classSide .jrExtra{margin-block:var(--sp-3);grid-template-columns:repeat(2,minmax(0,1fr))}
 .classSide .vgbox h4{margin:0;font-size:var(--fs-l)}

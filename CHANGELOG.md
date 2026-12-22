@@ -1,9 +1,11 @@
 # Changelog
 
-## 1.87.0 – 2026-12-21
-- Reise zeigt Übungen, Zeitspiele und Bot-Stufen als Bildkacheln. Bei Fridolin heißen die ersten Aufgaben „2 Züge finden“ und „1 Zug finden“.
-- Lernkarten und Faustregeln beginnen mit einer Stellung und einer kurzen Frage. Erst „Umdrehen“ zeigt die Lösung.
-- Vier Selbsteinschätzungen bestimmen die Wiederholung. Brettübungen mit gezeigter Lösung zählen als unterstützt.
+## 1.88.0 – 2026-12-22
+- Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
+
+## 1.87.0 – 2026-12-22
+- Die Reise zeigt Übungen, Zeitspiele und Bot-Stufen als Bildkacheln. Bei Fridolin heißen die ersten Aufgaben „2 Züge finden“ und „1 Zug finden“.
+- Benachrichtigungen und Vorschau-Karten zeigen bei Installationen aus dem App Store wieder lesbare Texte.
 
 ## 1.86.0 – 2026-12-20
 - Unterricht mit drei direkten Brettaufgaben, Wochenleiste und Kalenderdialog.

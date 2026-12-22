@@ -144,7 +144,7 @@ function trainingLaunch(item){
  trainingPending=['opening','tac','end','study','lp'].includes(item.action)?tdMethod():null
  try{item.go()}finally{trainingPending=null}
  if(view!=='training')window.scrollTo({top:0,behavior:'instant'})
- if(!$('recallPage')?.__done&&!item.done&&item.id&&['opening','tac','end','lp'].includes(item.action)){
+ if(!item.done&&item.id&&['opening','tac','end','lp'].includes(item.action)){
   trainingCurrent=item.id
   if(item.action!=='tac')$('trainingLabel').textContent=item.t
  }

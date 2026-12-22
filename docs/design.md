@@ -37,8 +37,8 @@ Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`
 
 | Einstieg | Schüler sieht unmittelbar | Auflösung |
 |---|---|---|
-| Lernkarten | Die Stellung nach dem gegnerischen Zug als Titelbild, Zugrecht, kurze Frage und „Umdrehen“ | Lösung und Erklärung erst auf der Rückseite. Varianten lassen sich Zug für Zug ansehen. |
-| Faustregeln | Stellung und Frage ohne vorweggenommene Regel | Auf der Rückseite stehen die Regel, ein Beispielzug und die Grenze der Regel. |
+| Lernkarten | Persönlichen Titel, Trainerkommentar, Brett, Farbe am Zug und eine Frage | Nach dem Versuch erklärt die Rückseite den eigenen Zug und die gegnerische Antwort. „Lösung ansehen“ ist jederzeit als Hilfe erkennbar. |
+| Faustregel | Einen Grundsatz und eine konkrete Stellung mit Auftrag | Die Rückseite zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
 | Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
 | Wochenleiste | Den Jahreskalender als benannten Dialog | Escape oder „Schließen“ führt zum Auslöser zurück. |
 
@@ -47,6 +47,10 @@ Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen B
 **Werkzeugleiste für Lernkarten und Faustregeln**
 
 Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der Stellung zugeordnet und privat. Eine gezielte Freigabe an den Trainer erfordert eine ausdrückliche Auswahl. Geteilte Stellungen, Standardexport und Zuschaueransicht enthalten keine privaten Notizen. Die Vorgaben zu Talk in Freundespartien bleiben unverändert.
+
+**Strategiekarten**
+
+Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. „Tipp“ öffnet eine Frage mit einem Eingabefeld für Feld oder Zug. Nach der Eingabe schließt der Dialog, das Feld ist am Brett eingekreist. Danach heißt die Taste „Lösung“. Ein Fehlversuch markiert das Feld und begründet es. Leitsatz und Erklärung stehen nach der Lösung vollständig da, ohne „mehr“. Bei Feldfragen sind Züge gesperrt. In die App kommen nur Karten aus `lernkarten/freigabe.txt`.
 
 ### Auswahl, Daten und Schwierigkeit
 
@@ -156,7 +160,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Das Profil zeigt je Motiv die bisher höchste belegte Stufe. „In neuer Stellung bestätigt“ erfordert eine eigenständige Lösung an einem früheren lokalen Tag und eine beim ersten Kontakt selbstständig gelöste andere Stellung. Bekannte Stellungen bleiben zum Üben verfügbar. Ältere Erfolge bleiben erhalten und liefern keine rückwirkende Bestätigung nach den neuen Regeln.
 - Ein nachweisbares Damenmatt aus dem Botspiel ist als konkreter Anwendungsfall erneut spielbar. Keine allgemeine Beherrschung ableiten. Die Anzeige unter „Deine Entwicklung“ öffnet dieselbe Wiederholung wie der Trainingsbereich.
 - Bei einer Prüfung stehen Name, Bild und Denkfrage des Prüfers zusammen. Porträts bleiben beim Ausdruckswechsel gleich groß. Am Brett nennen Schlagentscheidungen die Zielfigur. Abgeschlossene Tagespläne lassen sich aufklappen. Zurückgelegte Wege bekommen eine Perlenlinie.
-- Praxistest und Auswertung stehen in [Lernprobe über vier Wochen](praxistest-165.md).
+- Praxistest und Auswertung stehen in [Lernprobe über vier Wochen](praxistest/praxistest-165.md).
 
 ### Aufgabenstufen und Wiederholung ab 1.68.0
 

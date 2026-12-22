@@ -15,7 +15,7 @@ console.log(data.length+' puzzles, '+topics.size+' themes, all moves legal');
 // Die drei Testsätze bleiben auch nach einem Update getrennt vom Übungspool.
 const fs=require('node:fs'),path=require('node:path')
 const read=f=>fs.readFileSync(path.join(__dirname,'..',f),'utf8')
-const tasks=read('docs/praxistest-aufgaben.pgn'),solutions=read('docs/praxistest-loesungen.md')
+const tasks=read('docs/praxistest/praxistest-aufgaben.pgn'),solutions=read('docs/praxistest/praxistest-loesungen.md')
 const reserved=read('lib/Service/Puzzles.php').split('private const RESERVED = [')[1].split('];')[0].match(/[a-zA-Z0-9]{5}/g)
 assert.equal(new Set(reserved).size,36)
 const cases=[...tasks.matchAll(/\[Event "([ABC]\d+)"\]\s*\[SetUp "1"\]\s*\[FEN "([^"]+)"\]/g)]

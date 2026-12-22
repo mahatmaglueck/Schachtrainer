@@ -1,9 +1,0 @@
-{
-  "title": "Der isolierte Bauer",
-  "source": "Strategiewerkstatt · 01a",
-  "skill": "strategy.weakness",
-  "fen": "6k1/7p/8/3p4/8/8/8/3R2K1 b - - 0 1",
-  "moves": "h7h6 d1d5",
-  "question": "Der schwarze d-Bauer hat auf den Nachbarlinien keine Kollegen. Kannst du ihn gewinnen?",
-  "explanation": "Txd5 gewinnt den Bauern. Schwarz kann ihn weder mit einem Bauern von c6 noch von e6 zurückschlagen."
-}
