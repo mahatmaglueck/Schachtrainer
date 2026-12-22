@@ -261,7 +261,7 @@ function prBind(w,D){
 /* ---------- Dein Profil: derselbe Kopf und dieselben Abschnitte im Reiter „Profil“ ---------- */
 function prMineHead(){
  const names=L.names||{},src=[names.lichess?'Lichess':'',names.chesscom?'Chess.com':''].filter(Boolean).join(' · ')
- return prHead({kind:'me',n:hjName(),sub:(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''),q:HJ.s.q||'',elo:HJ.s.elo,pic:hjAv('held'),
+ return prHead({kind:'me',n:hjName(),sub:(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''),q:HJ.s.q||'',elo:hjEloShown(),pic:hjAv('held'),
   source:{n:src||T('pr.accounts'),act:'accounts'},acts:[['train',T('pr.train'),true],['fetch',T('pr.fetch')],['analyse',T('pr.analyse')]]}).replace('class="cpname"','class="cpname" id="prName" tabindex="-1"')
 }
 function prMineBody(){
