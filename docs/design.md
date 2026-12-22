@@ -156,7 +156,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Das Profil zeigt je Motiv die bisher höchste belegte Stufe. „In neuer Stellung bestätigt“ erfordert eine eigenständige Lösung an einem früheren lokalen Tag und eine beim ersten Kontakt selbstständig gelöste andere Stellung. Bekannte Stellungen bleiben zum Üben verfügbar. Ältere Erfolge bleiben erhalten und liefern keine rückwirkende Bestätigung nach den neuen Regeln.
 - Ein nachweisbares Damenmatt aus dem Botspiel ist als konkreter Anwendungsfall erneut spielbar. Keine allgemeine Beherrschung ableiten. Die Anzeige unter „Deine Entwicklung“ öffnet dieselbe Wiederholung wie der Trainingsbereich.
 - Bei einer Prüfung stehen Name, Bild und Denkfrage des Prüfers zusammen. Porträts bleiben beim Ausdruckswechsel gleich groß. Am Brett nennen Schlagentscheidungen die Zielfigur. Abgeschlossene Tagespläne lassen sich aufklappen. Zurückgelegte Wege bekommen eine Perlenlinie.
-- Praxistest und Auswertung stehen in [Lernprobe über vier Wochen](praxistest-165.md).
+- Praxistest und Auswertung stehen in [Lernprobe über vier Wochen](praxistest/praxistest-165.md).
 
 ### Aufgabenstufen und Wiederholung ab 1.68.0
 
