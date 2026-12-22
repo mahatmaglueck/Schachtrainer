@@ -66,6 +66,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  await page.setViewportSize({width:320,height:680})
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  await page.locator('[data-journey=diary]').click()
+ await page.locator('[data-jcview=album]').click()
  await page.locator('[data-memory=bru2]').click()
  await page.locator('#jrScene .hjp').first().waitFor()
  assert.deepEqual(errors,[]);console.log('PASS: mobile UI startup, no false reviews, bounded learning, no jump-to-end credit, guided lesson, hint-aware recall, delayed repetition, exact tactic theme, progress reload; no JavaScript page errors.');
