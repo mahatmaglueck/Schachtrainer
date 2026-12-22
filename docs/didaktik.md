@@ -1,5 +1,11 @@
 # Unterricht am Brett · 1.86.0
 
+## Karteikarten ab 1.87.0
+
+Erst die Stellung betrachten und eine Antwort überlegen. „Umdrehen“ zeigt die Lösung. „Nochmal“ legt die Karte für zehn Minuten zurück. „Schwer“, „Gut“ und „Leicht“ berechnen den nächsten Termin aus dem bisherigen Verlauf. Die Selbsteinschätzung ist kein Leistungsnachweis.
+
+Im freien Unterricht folgt die nächste Karte. „Am Brett üben“ öffnet die Stellung direkt. Wer die Aufgabe vor dem Umdrehen selbst löst, kann einen eigenständigen Nachweis erhalten. Nach dem Aufdecken gilt die Stellung am selben Tag als bekannt. Im Tagesplan folgt nach der Selbsteinschätzung die Brettübung. Sie zählt als unterstützt. Die Lernprobe und „Schlagen oder warten?“ bleiben eigenständige Übungen ohne vorherige Auflösung.
+
 ## Wie ein Schüler beginnt
 
 Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tagesplan enthält weitere Schritte, die erst nach dem Abschluss nachrücken. Eine angefangene Lernprobe hat Vorrang. Die Wochenleiste öffnet den Kalender. Am Ende des Plans bleiben Wiederholungen und die drei direkten Einstiege erreichbar.

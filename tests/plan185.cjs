@@ -6,9 +6,19 @@ const ctx={Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),
  Date:class extends Date{static now(){return now}},TC:{},tdEvent:(k,e)=>events.push(e),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
+vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/63-karteikarten.js','utf8'),ctx)
+ctx.mvUci=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});ctx.de=s=>s
+assert(ctx.recallDue({seen:ctx.hjToday()}),'Ansehen allein legt keinen Wiederholungstermin fest')
+const again=ctx.recallSchedule(null,1)
+assert(!ctx.recallDue(again,ctx.hjToday(),now+599999))
+assert(ctx.recallDue(again,ctx.hjToday(),now+600000))
+assert(ctx.recallSchedule(null,2).next<ctx.recallSchedule(null,3).next)
+assert(ctx.recallSchedule(null,3).next<ctx.recallSchedule(null,4).next)
 ctx.lpLoad=()=>a;ctx.lpStore=()=>{}
 for(let i=0;i<22;i++){
  ctx.lpExample(i)
+ const front=ctx.recallLine(example)
+ assert(front&&front.line.length===1&&front.fen!==front.line[0].fen)
  const g=new Chess(example.fen)
  for(const u of example.moves.split(' '))assert(g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}),'Regel '+i)
  if(i===10||i===11)assert(g.in_checkmate())

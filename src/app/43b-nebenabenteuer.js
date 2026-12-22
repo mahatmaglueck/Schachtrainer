@@ -56,8 +56,9 @@ function nbList(el,chId){
  const box=document.createElement('section')
  box.className='nbList'
  box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
- mobileDetails(box.querySelector('.jrExtra'),'nbChoices',box.querySelector('h3'))
- lessonSide(box)
+ const list=box.querySelector('.jrExtra')
+ mobileDetails(list,'nbChoices',box.querySelector('h3'))
+ lessonSide(list)
  el.appendChild(box)
  hjImgs(box)
  box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})

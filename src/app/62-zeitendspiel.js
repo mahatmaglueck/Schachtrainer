@@ -20,15 +20,15 @@ function timedRead(){
  }catch(e){return null}
 }
 function timedOffer(row){
- const saved=timedRead(),setup=saved||timedSetup(),b=document.createElement('button')
- b.type='button';b.className='btn';b.dataset.clock='end'
- b.textContent=[saved?trRaw('Partie fortsetzen'):T('lp.rush'),trRaw(setup.label),T(setup.fen.includes(' w ')?'own.white':'own.black'),trRaw('Bedenkzeit')+' '+setup.seconds/60+'+'+setup.inc].join(' · ')
+ const saved=timedRead(),setup=saved||timedSetup(),grid=row.querySelector('.jrExtra')
+ const detail=[T(setup.fen.includes(' w ')?'own.white':'own.black'),trRaw('Bedenkzeit')+' '+setup.seconds/60+'+'+setup.inc].join(' · ')
+ grid.insertAdjacentHTML('beforeend',adventureTile('data-clock="end"','turm1','target',saved?trRaw('Partie fortsetzen'):T('lp.rush'),trRaw(setup.label),detail))
+ const b=grid.querySelector('[data-clock]')
  b.onclick=()=>{
   const x=timedRead()||{...setup,w:setup.seconds*1000,b:setup.seconds*1000,moves:[]}
   timedEnd={x,me:new Chess(x.fen).turn(),last:Date.now(),result:''}
   setView('endspiel')
  }
- row.querySelector('.classLinks').append(b)
 }
 function timedOpen(){
  const t=timedEnd

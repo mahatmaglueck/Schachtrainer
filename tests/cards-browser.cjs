@@ -43,11 +43,35 @@ module.exports=async function cards(browser){
    await p.evaluate(()=>goTab('train'))
    assert.equal(await p.locator('#trainingFree .trTile').count(),6)
   }
+  async function turn(){
+   await p.locator('#flipCard').waitFor()
+   assert.equal(await p.locator('#recallPage .mb i').count(),64)
+   assert.equal(await p.locator('#recallPage .lm,#recallPage [data-grade],#flipPractice').count(),0)
+   await p.locator('#flipCard').press('Enter')
+   assert.equal(await p.locator('#recallPage .lm').count(),2)
+   assert.equal(await p.locator('#recallPage [data-grade]').count(),4)
+  }
+  const practise=async()=>{await turn();await p.locator('#flipPractice').click()}
   await p.locator('#lpStart').click()
+  await p.locator('#flipTry').click()
+  await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
+  assert.equal(await p.evaluate(()=>TC.hinted),false)
+  await p.locator('#trainingBack').click()
+  await p.locator('#lpStart').click()
+  await turn()
+  await p.locator('#recallPage [data-grade="1"]').click()
+  await p.locator('#flipCard').waitFor()
+  assert(await p.evaluate(()=>Object.values(lpLoad().recall).some(r=>r.again>Date.now())))
+  assert.equal(await p.evaluate(()=>Object.keys(lpLoad().cards).length),0)
+  await practise()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
   assert.equal(await p.evaluate(()=>lpLoad().minutes),0)
+  assert.equal(await p.evaluate(()=>TC.hinted),true)
   await p.locator('#trainingBack').click()
   await p.locator('#classRule').click()
+  await turn()
+  await p.locator('#recallPage [data-grade="4"]').click()
+  await practise()
   await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try')
   await p.locator('#trainingBack').click()
   await p.locator('#free-study').click()
@@ -90,6 +114,8 @@ module.exports=async function cards(browser){
   await select(5)
   await p.locator('#trainingStart').click()
   for(let i=1;i<=5;i++){
+   await turn()
+   await p.locator('#recallPage [data-grade="3"]').click()
    await p.waitForFunction(()=>TC.p?.lp&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
    assert.equal(await p.evaluate(()=>tdPlan().tasks.find(t=>t.action==='lp').solved),i)
@@ -114,17 +140,19 @@ module.exports=async function cards(browser){
   assert.equal(await p.evaluate(()=>tdPlan().tasks[0].solved),1)
   await select(0)
   await p.evaluate(()=>lpFree(39))
+  await practise()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
   await p.evaluate(()=>{const u=TC.p.lp.answers.at(-1);tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
   await p.locator('[data-pair="d4e4"]').click()
   const pair=await p.evaluate(()=>['c3','f6'].includes(TC.sol[1].slice(2,4))?'e4d5':'d4e5')
   await p.locator('[data-pair="'+pair+'"]').click()
-  assert.equal(await p.evaluate(()=>TC.lpOutcome),'retry')
+  assert.equal(await p.evaluate(()=>TC.lpOutcome),'help')
   await p.locator('#trainingBack').click()
   await p.evaluate(()=>{ls.set('ot-coach','erna');CO.id='erna';lpFree(1)})
   const length=await p.evaluate(()=>lpFreeRound.target)
   assert.equal(length,1)
   for(let i=0;i<length;i++){
+   await practise()
    await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
    await p.locator('#prepb:visible, #navnext:visible').first().click()
@@ -161,6 +189,17 @@ module.exports.gallery=async function(browser,out){
    await p.locator('#tdPreview').click()
    await p.locator('#free-study').waitFor()
    await shot('1-plan')
+   for(const [id,prefix] of [['lpStart','karte'],['classRule','regel']]){
+    await p.locator('#'+id).click()
+    await p.locator('#flipCard').waitFor()
+    await shot(prefix+'-vorne')
+    await p.locator('#flipCard').click()
+    await p.locator('#flipPractice').waitFor()
+    await shot(prefix+'-hinten')
+    assert(await p.locator('#recallPage .ced-b').evaluate(b=>b.scrollWidth<=b.clientWidth+1))
+    await p.keyboard.press('Escape')
+    assert.equal(await p.evaluate(()=>document.activeElement.id),id)
+   }
    assert.equal(await p.locator('#trainingFree .stgl').count(),0)
    await p.locator('#free-study').click()
    await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.pair===0)
@@ -178,6 +217,40 @@ module.exports.gallery=async function(browser,out){
     $('zprev').click();result.push(Z.i)
     return result
    }),[1,2,1])
+   await p.evaluate(()=>{
+    ls.set('ot-hjlock','0');ls.set('ot-coach','fridolin');CO.id='fridolin'
+    HJ.s.pro=true;HJ.s.elo=800;SP.c='vera';HJ.open=null;HJ.diary=false;goTab('held')
+   })
+   const side=p.locator('.classSide')
+   await side.waitFor()
+   assert.deepEqual((await side.locator('[data-trip] b').allTextContents()).slice(0,2),['2 Züge finden','1 Zug finden'])
+   assert.equal(await side.locator('.vgbox h4').textContent(),'Schritt für Schritt gegen Bot')
+   assert.equal(await side.locator('.jrExtra > button.hjch.nb .hjimg').count(),10)
+   assert(await side.evaluate(el=>[...el.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1)))
+   const group=p.locator('.nbList')
+   const capture=label=>group.screenshot({path:path.join(out,'unterricht-'+width+'-'+theme+'-'+label+'.jpg'),quality:84})
+   if(width<600){
+    const toggle=group.locator('[aria-controls="nbChoices"]')
+    const checkLayout=async expanded=>{
+     assert(await group.evaluate((el,expanded)=>{
+      const rect=selector=>el.querySelector(selector).getBoundingClientRect()
+      const heading=rect('.mobileHeading'),body=rect('.classSide'),list=rect('#nbChoices')
+      if(body.top<heading.bottom-1||Math.abs(body.width-el.clientWidth)>1||Math.abs(body.left-list.left)>1)return false
+      return [...el.querySelectorAll('.classSide .jrExtra')].every(grid=>{
+       const [a,b]=[...grid.children].map(c=>c.getBoundingClientRect())
+       return expanded?a.width>=body.width-1&&b.top>=a.bottom:
+        Math.abs(a.top-b.top)<1&&a.right<=b.left&&Math.abs(b.right-body.right)<1
+      })
+     },expanded),'Nebenabenteuer unter der Kopfzeile, volle Breite bei '+width+' px')
+    }
+    await checkLayout(false)
+    await capture('reise')
+    await toggle.click()
+    await checkLayout(true)
+    await capture('reise-details')
+    await toggle.click()
+    await checkLayout(false)
+   }else await capture('reise')
   }finally{await p.close()}
  }
 }
