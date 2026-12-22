@@ -20,9 +20,9 @@ function pvRender(){
  $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.','Without your server you can open a PGN file without an account.']))}</p>`
  $('pvgo').classList.add('hide');$('pvacct').classList.add('hide')
 }
-/* Profilzeile: immer sichtbar, direkt unter dem Profilkopf */
+/* Profilzeile: immer sichtbar, nach den Abschnitten des Profils und vor den letzten Partien */
 function tvGamesRow(){
- const b=$('tvgames'),g=$('tvgrid');if(!b)return
+ const b=$('tvgames'),g=$('prMine')||$('tvgrid');if(!b)return
  if(g&&b.previousElementSibling!==g)g.after(b)
  const sub=typeof srvPvSub==='function'?srvPvSub():''
  b.innerHTML=`${icon('book')}<span class="tgh"><b>${esc(stT(['Meine Partien','My games']))}</b><small>${esc(stT(['Konten, Import und Analyse','Accounts, import and analysis']))}</small>${sub?`<small>${esc(sub)}</small>`:''}</span>${icon('chevron')}`

@@ -109,7 +109,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 | Trainieren | Was möchte ich verbessern? | Lernziel und eine startbare Übung | Kalenderdialog, Mentoraufträge und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielart und spielbereiter Gegner oder laufende Partie | Gegnerwahl, Farbe, Bedenkzeit, Rivalen, Fernschach, Live und Turnierleitung |
 | Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter Sonderaufgaben und einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
-| Profil | Was habe ich gelernt? | Profilkopf, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
+| Profil | Was habe ich gelernt? | Profilkopf, Stärken je Bereich, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
 
 - **Heute** führt über „Tagesplan ansehen“ in denselben Bereich wie der Reiter „Trainieren“. Die Zugnavigation am Brett entfällt, wenn beide Richtungen gesperrt sind. Die Startaktion steht vor den Aufgaben und dem Kalender. Der Kalender nutzt Goldstufen, die Flamme bleibt grün. Höchstens drei Aufgaben zählen für den Tagesplan. Freies Training und Herausforderungen sind getrennt erreichbar. Erst die Wahl einer Übung öffnet das Brett. Der Rückweg führt zur Trainingsübersicht.
 - **Eine Entscheidung je Bereich.** Eine zusammengehörige Gruppe wie eine Aktionszeile, ein Dialog oder eine Karte hat höchstens eine sichtbare Hauptaktion. Gleichwertige Alternativen bleiben neutral. Kein zweiter hervorgehobener Startknopf für dasselbe Ziel.
@@ -340,6 +340,15 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Ohne gespeicherte Partien entfallen die Quellenfilter. Bei einem leeren Filterergebnis bleiben sie sichtbar.
 - Ab 1.76.0: Gibt es eine konkrete Übung aus einer eigenen Partie (`chainCur`), steht „Deine nächste Aufgabe“ mit „Übe die Stellung aus deiner Partie vom …“ zuerst, sonst gilt ab 1.82.0 die Auswahlregel aus dem Abschnitt „Profil nach Fähigkeiten“. Der Verlauf mit Statistiken folgt zuletzt. Je Gruppe höchstens eine Aktion. Konkurrierende allgemeine Aufforderungen („Löse eine Lernprobe“) weichen bei vorhandener Übung einem knappen Hinweis.
 - Aussagen aus Partien nutzen ausschließlich `devObs` (dieselbe Stichprobe und Motivwahl wie der Tagesplan: `gameSample`, `tacticFocus`). Die Datenlage steht in einem Satz („Für einen Trend fehlen noch n ausgewertete Partien.“), Zähler und Regeln stehen hinter „Wie wird das ermittelt?“. Ein einzelner Fehler begründet keine Schwäche. Ein bestehender Tagesplan bleibt unverändert, Detailansichten setzen nichts zurück.
+
+### Ein Profil für alle
+
+- Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Trainer und Nextcloud-Spieler nutzen denselben Kopf und dieselben Abschnitte (`65-profil.js`). Kein weiteres Charakterfenster und kein eigener Steckbrief. Ein Tipp auf ein Porträt öffnet das Profil.
+- Reihenfolge: Bild, Elo und Quelle, Knöpfe, „Das fällt auf“, Spielstärke, Eröffnungen, Taktik und Strategie, Endspiele, Partien. Abschnitte ohne Daten entfallen, kein Platzhalter.
+- Gegner: „Vorbereiten“, „Spielen“ (Hauptaktion), „Analysieren“. Dein Profil: „Trainieren“ (Hauptaktion), „Partien holen“, „Analysieren“. Dein Profil ist der Reiter, kein Dialog.
+- Die Quelle führt bei nachgebauten Spielern in die Spielersuche, bei eigenen Gegnern in den Editor, bei dir zu den Spielkonten. Bei Reisefiguren ist sie nur Text.
+- Partien eines nachgebauten Spielers lädt erst der Knopf, direkt im Browser. Sie zählen nie zu „Meine Partien“ und lassen sich geführt nachspielen (`gmPlay`). Der Rückweg führt zur selben Zeile.
+- Im eigenen Profil stehen die letzten fünf Partien unter der Zeile „Meine Partien“. Die vollständige Liste bleibt dort der einzige Katalog. Prüfung: `tests/profil-browser.cjs`.
 
 ### Verbindliche Regeln für Meine Partien
 

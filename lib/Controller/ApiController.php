@@ -740,7 +740,7 @@ class ApiController extends Controller {
 	#[FrontpageRoute(verb: 'GET', url: '/api/insights')]
 	public function insights(): JSONResponse {
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('id', 'source', 'result', 'my_color', 'played_at', 'opening', 'summary', 'time_control')->from('st_games')
+		$qb->select('id', 'source', 'white', 'black', 'result', 'my_color', 'played_at', 'opening', 'summary', 'time_control')->from('st_games')
 			->where($qb->expr()->eq('user_id', $qb->createNamedParameter($this->uid)))
 			->orderBy('played_at', 'DESC')->addOrderBy('id', 'DESC')->setMaxResults(300);
 		$games = $qb->executeQuery()->fetchAll();
