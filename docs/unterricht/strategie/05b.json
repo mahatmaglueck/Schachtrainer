@@ -1,9 +1,0 @@
-{
-  "title": "Die Linie wechselt",
-  "source": "Strategiewerkstatt · 05b",
-  "skill": "file.open",
-  "fen": "6k1/pp2p1pp/8/8/8/8/PP4PP/R5K1 b - - 0 1",
-  "moves": "e7e5 a1d1",
-  "question": "Die e-Linie ist blockiert. Besetze mit dem Turm die offene Linie direkt links von der e-Linie.",
-  "explanation": "Td1 hält den Weg nach d7 frei. Der e-Bauer würde auf der e-Linie Zeit kosten."
-}

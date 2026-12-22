@@ -1,9 +1,0 @@
-{
-  "title": "Ein Feld für den Springer",
-  "source": "Strategiewerkstatt · 04a",
-  "skill": "strategy.weakness",
-  "fen": "6k1/7p/8/2p1p3/2P5/2N5/8/6K1 b - - 0 1",
-  "moves": "h7h6 c3d5",
-  "question": "Suche ein zentrales Feld auf der fünften Reihe, das dein Bauer deckt und kein schwarzer Bauer angreift.",
-  "explanation": "Sd5 steht auf einem Vorposten. Der Bauer c4 sichert d5. Die Bauern c5 und e5 kontrollieren d4."
-}

@@ -187,13 +187,17 @@ for(const u of ['a4a3','a4a2','a4a6']){
 const imported={fen:'6k1/8/np6/8/R7/8/8/6K1 b - - 0 1',moves:'b6b5 a4a6',title:'Turm',question:'Was ziehst du?',explanation:'Kein Rückschlag',source:'A',skill:'piece.rook'}
 const parseLesson=x=>ctx.lessonParse(JSON.stringify({...imported,...x}))
 assert(parseLesson({}))
-const workshop=__dirname+'/../docs/unterricht/strategie/'
+const cards=require('../tools/lernkarten.cjs'),master=cards.read()
+assert.deepEqual(cards.check(master).errors,[])
+// Gegenproben: fehlende Reihe, illegaler Zug, doppelte ID, falsche Elo und unvollständiger Dialog müssen auffallen.
+for(const x of [{fen:master[0].fen.replace('/8/','/')},{moves:'h7h6 d1e2'},{card_id:master[1].card_id},{min_elo:'0'},{expected_moves:'d1e2'},
+ {hint_explanation:'x'.repeat(140)},{karteikartenversion:'v3_strategy_dialog',min_elo:'900'}])
+ assert(cards.check([{...master[0],...x},...master.slice(1)]).errors.length,JSON.stringify(x))
 const signatures=new Set()
-for(let n=1;n<=7;n++)for(const side of ['a','b']){
- const filename='0'+n+side+'.json'
- const card=ctx.lessonParse(fs.readFileSync(workshop+filename,'utf8'))
- assert(card,filename)
- assert(!signatures.has(card.id),filename)
+for(const row of master.filter(c=>c.card_id.startsWith('strategie-'))){
+ const card=ctx.lessonParse(JSON.stringify(cards.lesson(row)))
+ assert(card,row.card_id)
+ assert(!signatures.has(card.id),row.card_id)
  signatures.add(card.id)
 }
 assert.equal(signatures.size,14)

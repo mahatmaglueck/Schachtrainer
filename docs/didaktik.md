@@ -21,17 +21,17 @@ Nach …b5 ist der Turm a4 angegriffen. Ohne b7 gewinnt Txa6 den Springer. Steht
 
 ## Sieben Lektionen für die Entwicklung
 
-Die [deutschen Übungsdateien](unterricht/strategie) sind für die fachliche Durchsicht und den Einzelimport gedacht. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
+Die Karten stehen in [lernkarten_master.csv](../lernkarten/lernkarten_master.csv) und sind für die fachliche Durchsicht und den Einzelimport gedacht. `node tools/lernkarten.cjs --export strategie-01a` gibt eine Karte als Importdatei aus. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
 
 | Paar | Leitfrage vor A | Vergleich nach B |
 |---|---|---|
-| [01a](unterricht/strategie/01a.json) und [01b](unterricht/strategie/01b.json) | Wer schützt d5? | Wann ist Blockieren besser als Schlagen? |
-| [02a](unterricht/strategie/02a.json) und [02b](unterricht/strategie/02b.json) | Können die Nachbarbauern d5 angreifen? | Was ändert der Durchbruch vor der Blockade? |
-| [03a](unterricht/strategie/03a.json) und [03b](unterricht/strategie/03b.json) | Wo beginnt die Bauernkette? | Welcher Verteidiger ist dazugekommen? |
-| [04a](unterricht/strategie/04a.json) und [04b](unterricht/strategie/04b.json) | Wie lange hält der Springer auf d5? | Welche neue Aufgabe findet er auf e4? |
-| [05a](unterricht/strategie/05a.json) und [05b](unterricht/strategie/05b.json) | Über welche Linie dringt der Turm ein? | Welcher Bauer sperrt die alte Route? |
-| [06a](unterricht/strategie/06a.json) und [06b](unterricht/strategie/06b.json) | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
-| [07a](unterricht/strategie/07a.json) und [07b](unterricht/strategie/07b.json) | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
+| 01a und 01b | Wer schützt d5? | Wann ist Blockieren besser als Schlagen? |
+| 02a und 02b | Können die Nachbarbauern d5 angreifen? | Was ändert der Durchbruch vor der Blockade? |
+| 03a und 03b | Wo beginnt die Bauernkette? | Welcher Verteidiger ist dazugekommen? |
+| 04a und 04b | Wie lange hält der Springer auf d5? | Welche neue Aufgabe findet er auf e4? |
+| 05a und 05b | Über welche Linie dringt der Turm ein? | Welcher Bauer sperrt die alte Route? |
+| 06a und 06b | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
+| 07a und 07b | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
 
 ## Eigene Aufgaben
 
@@ -71,4 +71,4 @@ Eine selbst bearbeitete Einzelstellung aus einer Erinnerung oder dem Profil zäh
 
 Im Profil geht ein konkreter Partiefehler vor. Fehlt eine solche Übung und liegt keine wiederkehrende Partieauffälligkeit vor, führt der nächste Schritt zuerst zur Wiederholung, dann zu einem bisher nur geübten Motiv und danach zu einem Motiv ohne Transferbeleg.
 
-Die Verständlichkeit prüfen wir im [Praxistest](praxistest-181.md).
+Die Verständlichkeit prüfen wir im [Praxistest](praxistest/praxistest-181.md).

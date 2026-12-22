@@ -1,9 +1,0 @@
-{
-  "title": "Diesmal steht dort ein Springer",
-  "source": "Strategiewerkstatt · 06b",
-  "skill": "safety.trade",
-  "fen": "6k1/1p6/np6/8/R7/8/8/6K1 b - - 0 1",
-  "moves": "b6b5 a4a3",
-  "question": "Ziehe den angegriffenen Turm auf seiner Linie genau ein Feld zurück. Warum lohnt sich Txa6 diesmal nicht?",
-  "explanation": "Ta3 erhält den Turm. Txa6 bxa6 tauscht einen Turm gegen einen Springer."
-}
