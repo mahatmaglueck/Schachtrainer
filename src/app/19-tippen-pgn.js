@@ -15,6 +15,7 @@ function tap(n,B){
 /* ---------- PGN ---------- */
 function pgn(){
  if(mode==='discuss')return ''
+ if(mode==='gm')return GMR.d.pgn
  const t=new Date(),dt=t.getFullYear()+'.'+String(t.getMonth()+1).padStart(2,'0')+'.'+String(t.getDate()).padStart(2,'0'),c=x=>x.replace(/<[^>]+>/g,'').replace(/[{}]/g,'');
  if(mode==='play'&&game&&view==='spiel')return trainerPgn();
  if(mode=='play'&&game){

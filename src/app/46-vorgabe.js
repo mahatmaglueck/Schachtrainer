@@ -39,7 +39,7 @@ function vgTraining(el){
    spGuard(()=>{
     if(!valid()||!HAS_CHESS)return
     setView('spiel')
-    spStart(c,choice||col,CK.tc,false,k)
+    spStart(c,choice||col,CK.tc,k)
    })
   }})
  })

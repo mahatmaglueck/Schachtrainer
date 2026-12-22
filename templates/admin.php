@@ -31,6 +31,18 @@ style('schachtrainer', 'settings');
 	</p>
 	<p class="settings-hint">Hier gehört die Adresse der <strong>Schachtrainer Engine</strong> hin (z. B. <code>http://192.168.1.20:8000</code>) – nicht die Adresse einer KI wie Ollama. Die KI wird in den Nextcloud-Einstellungen unter „Künstliche Intelligenz“ eingerichtet.</p>
 
+	<h3>Großmeisterpartien</h3>
+	<p class="settings-hint">
+		Die Engine lädt die Spielerliste der FIDE und die Turnierpartien aller Großmeister aus den Übertragungen von Lichess
+		(<a href="https://database.lichess.org/#broadcasts" target="_blank" rel="noreferrer noopener">database.lichess.org</a>, Lizenz CC BY-SA 4.0).
+		Beim ersten Mal sind das etwa 1 bis 1,5 GB. Die Dateien kommen nacheinander, die neuesten zuerst. Fertige Monate sind sofort nutzbar.
+		Danach sieht die Engine einmal pro Woche nach neuen Partien.
+	</p>
+	<p>
+		<button id="st-gm-load">Großmeisterpartien laden</button>
+		<span id="st-gm-res" role="status"></span>
+	</p>
+
 	<h3>Partien im Hintergrund auswerten</h3>
 	<p class="settings-hint">
 		Der Trainer-Reiter braucht ausgewertete Partien (Fehler je Spielphase, Genauigkeit). Das übernimmt eine Hintergrundaufgabe
@@ -51,6 +63,11 @@ style('schachtrainer', 'settings');
 		<input id="st-an" type="checkbox" class="checkbox" <?php if ($_['analysis'] === 'on') { print_unescaped('checked'); } ?>>
 		<label for="st-an">Partien im Hintergrund auswerten</label>
 	</p>
+	<p>
+		<input id="st-tb" type="checkbox" class="checkbox" <?php if ($_['tablebase'] === 'on') { print_unescaped('checked'); } ?>>
+		<label for="st-tb">Endspiele exakt prüfen (Endspieldatenbank von Lichess)</label>
+	</p>
+	<p class="settings-hint">Gilt für auffällige Züge mit höchstens sieben Figuren auf dem Brett, auch bei der Analyse im Browser. Übertragen wird nur die Stellung an tablebase.lichess.org, keine Namen und keine Partien. Ohne Häkchen rechnet Stockfish.</p>
 	<p>
 		<label for="st-sf">Pfad zu Stockfish (leer = automatisch suchen)</label><br>
 		<input id="st-sf" type="text" data-st="wide" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">

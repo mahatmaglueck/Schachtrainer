@@ -31,6 +31,7 @@ class Admin implements ISettings {
 			'ai_daily_limit' => $this->config->getValueInt('schachtrainer', 'ai_daily_limit', 100),
 			'analysis' => $this->config->getValueString('schachtrainer', 'analysis', 'on'),
 			'sf_path' => $this->analyser->sfPath(),
+			'tablebase' => $this->config->getValueString('schachtrainer', 'tablebase', 'on'),
 			'analysis_ms' => $this->analyser->movetime(),
 			'analysis_budget' => $this->analyser->budget(),
 			'an_status' => self::status($this->analyser),

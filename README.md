@@ -45,7 +45,7 @@ Auf **Heute** siehst du, wie viel Zeit du ungefähr brauchst. **Tagesplan ansehe
 | ![Eröffnungstraining mit Zugerklärung und aufklappbarem Repertoire](screenshots/store-2-openings.jpg) | ![Illustrierte Reisekarte mit der geduldigen Festung und Nebenabenteuern](screenshots/store-3-journey.jpg) |
 | Lerne eine der 59 Eröffnungsvarianten in kurzen Abschnitten. Du beginnst mit drei eigenen Zügen. Wenn du sie an zwei verschiedenen Tagen selbstständig spielst, kommen zwei weitere hinzu. | Fünf Mentoren begleiten dich durch acht Kapitel. Von Oma Erna bis Irina verändert sich die Art der Hilfe. Dein Fortschritt bleibt beim Trainerwechsel erhalten. |
 
-Unter **Reise → Nebenabenteuer** findest du in der Karten- und Kapitelansicht dieselben fünf Minispiele, Revanchen und zeitlich begrenzten Begegnungen aus Gustavs Narrenkalender. Im **Reisetagebuch** kannst du abgeschlossene Szenen noch einmal lesen.
+Unter **Reise → Nebenabenteuer** findest du in der Karten- und Kapitelansicht dieselben fünf Minispiele und zeitlich begrenzten Begegnungen aus Gustavs Narrenkalender. Im **Reisetagebuch** kannst du abgeschlossene Szenen noch einmal lesen.
 
 ## Spielen
 
@@ -179,6 +179,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - **Training und Partien.** Die Nextcloud-App speichert Partien, Auswertungen und Fortschritte in deiner Nextcloud. Der Browser speichert auch lokale Einstellungen und Trainingsstände.
 - **Turniere.** Gastnamen und Turnierwertungen sind im Turnierraum sichtbar. Gäste erhalten kein Nextcloud-Konto. Teile Gast- und TV-Link nur mit den vorgesehenen Personen. Bei offener Anmeldung zeigt auch die TV-Ansicht den QR-Code.
 - **Externe Schachplattformen.** Für den Import und die Anzeige öffentlicher Wertungen verwendet die App die Schnittstellen von Lichess und Chess.com. Zum Nachbilden eines Spielstils kann die Engine öffentliche Partien abrufen.
+- **Endspieldatenbank.** Auffällige Züge mit höchstens sieben Figuren prüft die App über tablebase.lichess.org. Übertragen wird nur die Stellung. Die Administration kann das ausschalten.
 - **Optionale Dienste.** Eine externe Engine verarbeitet je nach Aufgabe Spielernamen und Zugfolgen. Beim KI-Trainer in Nextcloud verarbeitet der von der Administration eingerichtete KI-Dienst die Anfrage.
 
 ## Grafik und Lizenzen
@@ -189,6 +190,8 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - [chess.js](src/vendor/chess.js.LICENSE) verwendet die BSD-2-Clause-Lizenz, [Chessground 9.2.1](https://github.com/lichess-org/chessground) die GPL-3.0-or-later.
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.
 - Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0).
+- Die Großmeisterpartien stammen aus den [Turnierübertragungen von Lichess](https://database.lichess.org/#broadcasts) (CC BY-SA 4.0), die Spielerliste von der [FIDE](https://ratings.fide.com/).
+- Von welchen freien Schachprojekten wir lernen, steht unter [Vorbilder und Ideenspeicher](docs/vorbilder.md).
 
 ## Warum es den Schachtrainer gibt
 

@@ -28,6 +28,11 @@ $hero = ['riv'=>['ben'=>['lv'=>1,'next'=>123], 'kai'=>['lv'=>3,'next'=>123], 've
 	'exam'=>['erna'=>'alt','theo'=>'ok'],'cnt'=>['tac'=>101],'day'=>['d'=>'2026-03-01']];
 $events = eventsAt('2026-03-08',$hero);
 checkAlert(array_keys($events) === ['rival-ben-123','coach-theo'], 'inactivity alone is not a learning event');
+$on = $hero;
+$on['riv']['ben']['on'] = 2;
+checkAlert(!isset(eventsAt('2026-03-08',$on)['rival-ben-123']), 'accepted rematch does not ask again');
+$on['riv']['ben']['on'] = 1;
+checkAlert(isset(eventsAt('2026-03-08',$on)['rival-ben-123']), 'next level asks again');
 $hero['lp'] = ['minutes'=>5, 'cards'=>[['next'=>'2026-03-08']]];
 checkAlert(isset(eventsAt('2026-03-08',$hero)['cards-2026-03-08']), 'due learning cards');
 checkAlert(!isset(eventsAt('2026-03-07',$hero)['cards-2026-03-08']), 'future cards');

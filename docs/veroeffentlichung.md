@@ -73,6 +73,8 @@ wird zusammengeführt.
 
 ## 5. Neue Version
 
+Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlichten Nummer. Eine neue Nummer gibt es erst, wenn die bisherige veröffentlicht ist.
+
 1. Versionsnummer an **drei** Stellen gleich setzen:
    `appinfo/info.xml` (`<version>`), `engine/appinfo/info.xml` (`<version>` und `<image-tag>`).
 2. `CHANGELOG.md`: neuer Abschnitt oben, `## 1.25.0 – JJJJ-MM-TT`, in verständlichen Sätzen für Nutzer.

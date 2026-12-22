@@ -16,6 +16,7 @@ import time
 from collections import Counter, defaultdict
 
 import chess
+import httpx
 import chess.engine
 import chess.pgn
 import io
@@ -363,7 +364,38 @@ def phase_of(board, ply):
     return "endspiel" if minor_major <= 6 else "mittelspiel"
 
 
-async def analyse_uci(moves, color, t=0.12):
+# ---------------- Endspieldatenbank ----------------
+TB_URL = "https://tablebase.lichess.org/standard"
+TB_VAL = {"win": 1, "syzygy-win": 1, "maybe-win": 1, "draw": 0, "cursed-win": 0, "blessed-loss": 0,
+          "loss": -1, "syzygy-loss": -1, "maybe-loss": -1}
+TB_LOCK = asyncio.Lock()
+TB_PAUSE = 0.0
+
+
+def tb_judge(answer, uci):
+    """Urteil vor und nach dem Zug aus Sicht des Ziehenden (1 gewonnen, 0 remis, -1 verloren) und gleich gute Züge."""
+    before = TB_VAL.get(answer.get("category"))
+    moves = {m.get("uci"): -TB_VAL[m["category"]] for m in answer.get("moves") or [] if m.get("category") in TB_VAL}
+    best = [u for u, v in moves.items() if v == before]
+    return (before, moves[uci], best) if before is not None and uci in moves and best else None
+
+
+async def tb_ask(client, board, uci):
+    """Nur die Stellung senden, eine Anfrage nach der anderen. Nach einem Fehler eine Minute Pause."""
+    global TB_PAUSE
+    async with TB_LOCK:
+        if client is None or len(board.piece_map()) > 7 or time.time() < TB_PAUSE:
+            return None
+        try:
+            r = await client.get(TB_URL, params={"fen": board.fen().replace(" ", "_")})
+            r.raise_for_status()
+            return tb_judge(r.json(), uci)
+        except Exception:
+            TB_PAUSE = time.time() + 60
+            return None
+
+
+async def analyse_uci(moves, color, t=0.12, tb=False):
     """Eine Partie (UCI-Züge) aus Sicht von color auswerten – Fehler je Spielphase und Genauigkeit."""
     me = chess.WHITE if color == "w" else chess.BLACK
     moves = list(moves)[:160]
@@ -378,12 +410,12 @@ async def analyse_uci(moves, color, t=0.12):
 
     best = {}
 
-    async def ev(b):
+    async def ev(b, limit=t):
         if b.is_checkmate():
             return ("mate0", None)
         if b.is_game_over():
             return ("cp", 0)
-        info = await SF_JOB.analyse(b, t)
+        info = await SF_JOB.analyse(b, limit)
         if info.get("pv"):
             best[b.fen()] = info["pv"][0]
         s = info["score"].white()
@@ -411,7 +443,43 @@ async def analyse_uci(moves, color, t=0.12):
     sg = 1 if color == "w" else -1
     opp = "b" if color == "w" else "w"
     board = chess.Board()
-    prev = await ev(board)
+    boards, evs = [board.copy(stack=False)], [await ev(board)]
+    for mv in moves:
+        board.push_uci(mv)
+        boards.append(board.copy(stack=False))
+        evs.append(await ev(board))
+
+    # Auffällige eigene Züge vor der Einordnung nachprüfen: Endspiele exakt, sonst mit mehr Rechenzeit.
+    odd = []
+    for i in range(0 if color == "w" else 1, len(moves), 2):
+        d = sg * (wc(evs[i], boards[i]) - wc(evs[i + 1], boards[i + 1]))
+        if d >= 0.1 or (mate_for(evs[i]) and not mate_for(evs[i + 1]) and evs[i + 1][0] != "mate0"):
+            odd.append((-d, i))
+    longer = min(1.0, 6 * t)
+    deep = 8 if longer >= 2 * t else 0
+    client = httpx.AsyncClient(timeout=6) if tb else None
+    try:
+        for _, i in sorted(odd)[:12]:
+            a, b, here = evs[i], evs[i + 1], best.get(boards[i].fen())
+            got = await tb_ask(client, boards[i], moves[i])
+            if got:
+                before, after, good = got
+                # Ein kurzes Matt zu übersehen bleibt lehrreich, auch wenn die Stellung gewonnen bleibt.
+                if not (mate_for(a) and (abs(a[1]) <= 3 or after < 1)):
+                    evs[i] = ("cp", 1500 * before * sg)
+                    if here is None or here.uci() not in good:
+                        best[boards[i].fen()] = chess.Move.from_uci(good[0])
+                if b[0] != "mate0" and not (mate_for(b, opp) and after == -1):
+                    evs[i + 1] = ("cp", 1500 * after * sg)
+            elif deep > 0:
+                deep -= 1
+                evs[i], evs[i + 1] = await ev(boards[i], longer), await ev(boards[i + 1], longer)
+    finally:
+        if client:
+            await client.aclose()
+
+    board = chess.Board()
+    prev = evs[0]
     prev_w = wc(prev, board)
     for i, mv in enumerate(moves):
         mine = board.turn == me
@@ -420,7 +488,7 @@ async def analyse_uci(moves, color, t=0.12):
         took = board.is_capture(chess.Move.from_uci(mv))
         board.push_uci(mv)
         fens.append(board.fen())
-        cur = await ev(board)
+        cur = evs[i + 1]
         cur_w = wc(cur, board)
         if mine:
             p = ph[k]
