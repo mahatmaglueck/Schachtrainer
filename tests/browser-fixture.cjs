@@ -1,10 +1,11 @@
 // Reale App mit lokalen Testdaten, nur an die Loopback-Adresse binden.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
-const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[];
+const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[],calendar=null;const calendarPuts=[];
 const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://localhost');let body='';for await(const c of req)body+=c;
  if(u.pathname.startsWith('/api/')){requests.push(req.url);let out={};const p=u.pathname;
   if(p==='/api/state'){if(req.method==='PUT'){const j=JSON.parse(body);state[j.k]=j.v}out=state}
   else if(p==='/api/hero'){if(req.method==='PUT')hero=JSON.parse(body);out={me:{id:'tester',name:'René'},hero}}
+  else if(p==='/api/calendar'){if(req.method==='PUT'){calendarPuts.push(JSON.parse(body));out={ok:true}}else out={cal:calendar}}
   else if(p==='/api/me')out={user:{name:'tester'},claude:{enabled:false,used:0,limit:0},engine:{remote:false}};
   else if(p==='/api/insights')out={games:[],tac:{n:0,themes:{}},srv:{backend:'none'}};
   else if(p==='/api/bots')out={bots:[],engines:{}};
@@ -19,4 +20,4 @@ const server=http.createServer(async(req,res)=>{const u=new URL(req.url,'http://
  const f=path.join(root,decodeURIComponent(u.pathname));if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':f.endsWith('.wasm')?'application/wasm':f.endsWith('.js')?'application/javascript':f.endsWith('.css')?'text/css':f.endsWith('.jpg')?'image/jpeg':'application/octet-stream'});fs.createReadStream(f).pipe(res);
 });
-module.exports={server,requests,seed(data){hero=data.hero;state=data.state}};
+module.exports={server,requests,calendarPuts,seed(data){hero=data.hero;state=data.state;calendar=data.calendar??null;calendarPuts.length=0}};
