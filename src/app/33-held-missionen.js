@@ -205,6 +205,8 @@ function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
  // Der Figureneditor liegt in main. Nur Geschwister entlang des Pfads sperren,
  // sonst erbt der Dialog selbst inert. Vorherige Sperren bleiben erhalten.
  const others=[]
+ // Ein darunter liegender Dialog kann diesen gesperrt haben, solange er versteckt war.
+ w.inert=false
  for(let node=w;node&&node!==document.body;node=node.parentElement){
   for(const el of node.parentElement.children){
    if(el===node||el.inert)continue
@@ -212,7 +214,7 @@ function hjBindDialog(w,opener,onDone,dismiss=w.querySelector('[data-x]')){
   }
  }
  w.classList.remove('hide');document.body.classList.add('modal-on');
- let mo=null;const done=()=>{if(!w.__done)return;w.__done=null;if(mo)mo.disconnect();others.forEach(el=>el.inert=false);document.body.classList.remove('modal-on');w.onkeydown=null;w.onclick=oldClick;dismiss.onclick=oldDismiss;if(onDone)onDone();if(opener&&opener.isConnected&&!opener.closest('.hide'))try{opener.focus()}catch(e){stErr(e)}};
+ let mo=null;const done=()=>{if(!w.__done)return;w.__done=null;if(mo)mo.disconnect();others.forEach(el=>el.inert=false);if(!document.querySelector('.cedw:not(.hide)'))document.body.classList.remove('modal-on');w.onkeydown=null;w.onclick=oldClick;dismiss.onclick=oldDismiss;if(onDone)onDone();if(opener&&opener.isConnected&&!opener.closest('.hide'))try{opener.focus()}catch(e){stErr(e)}};
  w.__done=done;
  const close=()=>{w.classList.add('hide');done()};w.__close=close;
  try{mo=new MutationObserver(()=>{if(w.classList.contains('hide'))done()});mo.observe(w,{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
