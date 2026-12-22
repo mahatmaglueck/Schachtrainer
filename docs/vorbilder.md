@@ -28,7 +28,7 @@ Andere freie Schachprojekte haben gute Lösungen gefunden. Hier steht offen, wov
 | Übernommen in 1.88.0 | Auffällige Züge ein zweites Mal länger rechnen | Chess Self-Coach (größere Suchtiefe) | Weniger falsche Übungen |
 | Geplant | „Wer steht besser?“ Erst schätzen, dann auflösen | Chessboard Magic (Guess the Eval) | Stellungen beurteilen, passt zum Nachspielen der Großmeister |
 | Geplant | Koordinaten als kurzes Minispiel in der Reise | Chessboard Magic (Coordinate Trainer) | Züge schneller lesen |
-| Geplant | Wiederholungsabstände an die Person anpassen | Chess Self-Coach (SM-2) | Leichtes seltener, Schwieriges öfter |
+| Teilweise vorhanden | Wiederholungsabstände an die Person anpassen. Lernkarten und Taktikregeln nutzen FSRS-6, Strategiekarten und Grundübungen noch feste Stufen | Chess Self-Coach (SM-2) | Leichtes seltener, Schwieriges öfter |
 | Prüfen | Stellung merken und nachbauen | Chessboard Magic (Memory Trainer) | Muster erkennen |
 | Prüfen | Zeigen, wer welche Felder kontrolliert | Chessboard Magic (Space Visualizer) | Raum und Zentrum sehen |
 | Verworfen | Kreuzworträtsel, Hangman, Schiebepuzzle | Chessboard Magic | Kein Lerngewinn am Brett |

@@ -50,12 +50,13 @@ function curCard(c,ctx){
  return `<div class="ocur sm"><span class="oav"${hjAv(c.id)}>${esc(c.e)}</span><div data-ui="flexible"><div class="gplayers">${esc(c.n)} <span class="elo">≈ ${c.elo}</span></div><div class="hint oline" title="${esc(c.d||'')}">${esc(c.d||c.sub||(c.custom?'Eigener Gegner':''))}</div></div><button class="oswap" data-pick="1" aria-label="Gegner wechseln" title="Gegner wechseln">⇄</button></div>`+
   (res.length?`<div class="rres">Deine Partien: ${res.map(chkDot).join('')}</div>`:'')+
   (ctx=='spiel'?`<div class="zbtns"><button class="btn pri" data-play="1">Neue Partie</button><button class="btn" data-go="ueben">Vorbereiten</button></div>`
-  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">Erkunden</button></div>`);
+  :`<div class="zbtns"><button class="btn pri" data-play="1">Spielen</button><button class="btn${PR.mode=='explore'&&!PR.drill?' on':''}" data-explore="1">Erkunden</button><button class="btn" data-profile="1">${esc(T('pr.title'))}</button></div>`);
 }
 function bindCur(el,c,ctx){
  el.querySelectorAll('[data-pick]').forEach(pk=>pk.onclick=()=>openPicker(ctx));
  const pl=el.querySelector('[data-play]');if(pl)pl.onclick=()=>newBotGame(c);
- const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{try{oppProfile(PR.c||curChar())}catch(e){prepExplore();renderGegner()}};
+ const ex=el.querySelector('[data-explore]');if(ex)ex.onclick=()=>{prepExplore();renderGegner()};
+ const pr=el.querySelector('[data-profile]');if(pr)pr.onclick=()=>cpOpen(c.id);
  const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
 }
 function renderFavs(){}

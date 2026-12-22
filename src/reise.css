@@ -548,9 +548,7 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
  #today .trainingFire .ic{height:1.4em;width:1.4em}
  #today .trWeek{display:grid;margin:0}
  #today .trWeek small,.tvMetric small{font-size:var(--fs-s);color:var(--mute)}
- #tview .tvDesktop,#tview #tvgrid #tvc-elo>:not(.tvmtx),#tview #tvc-elo small:last-child,#tview #tvc-co small:nth-of-type(2){display:none}
- #tview .tvPlayer{display:flex;align-items:center;gap:var(--sp-2);overflow-wrap:anywhere}
- .tvPlayer img{border-radius:50%}
+ #tview #tvgrid #tvc-elo>:not(.tvmtx),#tview #tvc-elo small:last-child,#tview #tvc-co small:nth-of-type(2){display:none}
  #tview #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);border-radius:var(--r-l)}
  #tview #tvgrid #tvc-elo,#tview #tvgrid .tvMetric{display:flex;align-items:center;justify-content:flex-start;flex-direction:column;text-align:center;padding:var(--sp-2);overflow-wrap:anywhere;background:transparent}
  #tview #tvgrid #tvc-elo .tvmtx{width:100%}

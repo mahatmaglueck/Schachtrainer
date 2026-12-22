@@ -153,7 +153,7 @@ async function gmExplain(r,k){
  const fact=gmFact(fen,uci,loss<.08),wrong=slip&&sound&&best.best!==uci&&loss>.12
  if(err)out.push(T('gm.err',{m:sanNum(r.fens[i-1],[r.san[i-1]])}))
  out.push(fact.text)
- if(wrong)out.push(T('gm.slip',{m:reviewLine(fen,best,1).san}))
+ if(wrong)out.push(gmT(r,'slip',{m:reviewLine(fen,best,1).san,n:gmName(r.side==='w'?r.d.white:r.d.black)}))
  // Was droht, wenn der Gegner nichts tut? Nur nennen, wenn es wirklich etwas bringt.
  const g=new Chess(r.fens[i+1])
  if(!wrong&&!g.in_check()&&!g.game_over()&&['quiet','centre','file','develop','flee','king','pass'].includes(fact.why)){
@@ -173,34 +173,39 @@ async function gmExplain(r,k){
 async function gmOpen(gid,pid){
  const epoch=++gmEpoch,list=PF.list
  $('bmsg').textContent=T('find.busy')
- let d
  try{
-  d=await api('/api/gm/game/'+gid)
+  const d=await api('/api/gm/game/'+gid)
   if(epoch!==gmEpoch||PF.list!==list)return
-  const g=new Chess(),fens=[g.fen()],uci=[],san=[]
-  for(const s of d.san){
-   const m=g.move(s,{sloppy:true})
-   if(!m)throw Error('SAN')
-   uci.push(m.from+m.to+(m.promotion||''));san.push(m.san);fens.push(g.fen())
-  }
-  // Der erste Eintrag gilt der Grundstellung. Fehlt nach dem Matt der letzte, kommt er aus den Regeln.
-  const ev=[{cp:20,mate:null},...uci.map((_,i)=>gmEval(d.eval?.[i]))]
-  if(g.in_checkmate())ev[uci.length]={cp:g.turn()==='w'?-10000:10000,mate:0}
-  $('bmsg').textContent=''
   const from=view,dialog=$('spImport')
-  if(dialog&&!dialog.classList.contains('hide'))dialog.__close()
-  if(view!=='spiel')setView('spiel')
-  mtStop()
-  GMR={d,gid,pid,list,from,side:d.white_id===pid?'w':'b',fens,uci,san,ev,labels:[T('tour.start'),...san.map((s,i)=>sanNum(fens[i],[s]))],
-   i:0,max:0,k:-1,keys:[],state:'prep',done:0,hits:0,notes:{},g:new Chess(),back:$('spback').textContent}
-  SPV.sel=false;extEnter('gm');spSync()
-  flip=GMR.side==='b';prevKey=null;VW.k=null
-  $('spback').textContent=T('gm.back')
-  draw();window.scrollTo(0,0);$('spback').focus({preventScroll:true})
+  await gmPlay(d,{gid,side:d.white_id===pid?'w':'b',label:T('gm.back'),back:()=>gmBackTo(from,list,gid),ready:()=>{
+   $('bmsg').textContent=''
+   if(dialog&&!dialog.classList.contains('hide'))dialog.__close()
+  }})
  }catch(e){
-  if(epoch===gmEpoch&&$('bmsg'))$('bmsg').textContent=T('find.err')
-  stErr(e);return
+  if($('bmsg')&&!GMR)$('bmsg').textContent=T('find.err')
+  stErr(e)
  }
+}
+/* Eine Partie geführt nachspielen. d: Züge, Bewertungen und Angaben. d.plain nennt die Quelle einer Partie ohne Großmeister. */
+async function gmPlay(d,{gid='',side,label,back,ready=()=>{}}){
+ const g=new Chess(),fens=[g.fen()],uci=[],san=[]
+ for(const s of d.san){
+  const m=g.move(s,{sloppy:true})
+  if(!m)throw Error('SAN')
+  uci.push(m.from+m.to+(m.promotion||''));san.push(m.san);fens.push(g.fen())
+ }
+ // Der erste Eintrag gilt der Grundstellung. Fehlt nach dem Matt der letzte, kommt er aus den Regeln.
+ const ev=[{cp:20,mate:null},...uci.map((_,i)=>gmEval(d.eval?.[i]))]
+ if(g.in_checkmate())ev[uci.length]={cp:g.turn()==='w'?-10000:10000,mate:0}
+ ready()
+ if(view!=='spiel')setView('spiel')
+ mtStop()
+ GMR={d,gid,side,goBack:back,fens,uci,san,ev,labels:[T('tour.start'),...san.map((s,i)=>sanNum(fens[i],[s]))],
+  i:0,max:0,k:-1,keys:[],state:'prep',done:0,hits:0,notes:{},g:new Chess(),back:$('spback').textContent}
+ SPV.sel=false;extEnter('gm');spSync()
+ flip=side==='b';prevKey=null;VW.k=null
+ $('spback').textContent=label
+ draw();window.scrollTo(0,0);$('spback').focus({preventScroll:true})
  await gmPrepare(GMR)
 }
 async function gmPrepare(r){
@@ -221,9 +226,8 @@ function gmClear(){
  $('gmPanel')?.remove()
  GMR=null;gmEpoch++
 }
-function gmBackTo(){
- const {from,list,gid}=GMR
- gmClear();mode='learn'
+function gmLeave(){const back=GMR.goBack;gmClear();mode='learn';back()}
+function gmBackTo(from,list,gid){
  if(from==='gegner')setView('gegner')
  else{
   spSelEnter('list');spSetup(null);SPV.grp='spezial';spRender()
@@ -311,9 +315,11 @@ async function gmKeep(r,b){
  }catch(e){r.msg=T('rn.fail')}
  if(GMR===r)gmCard()
 }
+// Bei Partien ohne Großmeister nennen die Texte den Spieler.
+const gmT=(r,k,o)=>T((r.d.plain?'gp.':'gm.')+k,o)
 function gmCard(){
- const r=GMR,d=r.d,s=r.state,n=gmName(r.side==='w'?d.white:d.black),total=r.keys.length
- $('otitle').textContent=T('gm.title')
+ const r=GMR,d=r.d,source=d.plain?T('gp.source',{n:d.plain}):T('gm.source'),s=r.state,n=gmName(r.side==='w'?d.white:d.black),total=r.keys.length
+ $('otitle').textContent=gmT(r,'title')
  $('oprogtx').textContent=s==='prep'||s==='intro'?'':s==='end'?total+' / '+total:Math.max(1,r.k+1)+' / '+total
  $('otrack').replaceChildren();$('onum').textContent='';$('oside').textContent=''
  $('olabel').textContent=gmName(d.white)+' – '+gmName(d.black)
@@ -322,13 +328,13 @@ function gmCard(){
  const act=(...b)=>'<div class="rnActions">'+b.filter(Boolean).join('')+'</div>'
  let body=''
  if(s==='prep')body='<p role="status">'+esc(T('gm.prep',{p:r.pct||0}))+'</p>'
- else if(s==='intro')body=h([d.event,gmWhen(d.date)].filter(Boolean).join(' · '))+p(T('gm.intro',{n,k:total}))+act(rnButton('gmNext','gm.start',true))+hint(T('gm.source'))
+ else if(s==='intro')body=h([d.event,gmWhen(d.date)].filter(Boolean).join(' · '))+p(total?gmT(r,'intro',{n,k:total}):T('gp.nokey'))+act(rnButton('gmNext','gm.start',true))+hint(source)
  else if(s==='run')body=hint(T('gm.run'))
  else if(s==='ask'||s==='think')body=h(T('gm.key',{a:r.k+1,b:total}))+p(T('gm.ask'))+(s==='think'?'<p class="hint" role="status">'+esc(T('own.check'))+'</p>':hint(T(r.keys[r.k].err?'think.step1':'think.q4'))+act(rnButton('gmShow','gm.show')))
- else if(s==='told')body=h(r.told.head)+(r.told.reply?p(r.told.reply):'')+r.told.out.map(p).join('')+act(rnButton('gmNext','gm.next',true))+hint(T('gm.auto'))
- else body=h(T('gm.end',{a:r.hits,b:total})+' '+d.result)+'<p><b>'+esc(T('gm.rule'))+'</b> · '+esc(gmRule(r))+'</p>'+
-  act(rnButton('gmAgain','gm.again',true),window.__NC&&!r.kept&&Object.keys(r.notes).length?rnButton('gmKeep','gm.keep'):'')+'<p class="hint" role="status">'+esc(r.msg||'')+'</p>'+
-  '<p class="hint">'+(/^https:\/\/lichess\.org\//.test(d.url)?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(T('gm.source'))+'</a>':esc(T('gm.source')))+'</p>'
+ else if(s==='told')body=h(r.told.head)+(r.told.reply?p(r.told.reply):'')+r.told.out.map(p).join('')+act(rnButton('gmNext','gm.next',true))+hint(gmT(r,'auto',{n}))
+ else body=h(total?gmT(r,'end',{a:r.hits,b:total,n})+' '+d.result:d.result)+'<p><b>'+esc(T('gm.rule'))+'</b> · '+esc(gmRule(r))+'</p>'+
+  act(rnButton('gmAgain','gm.again',true),window.__NC&&r.gid&&!r.kept&&Object.keys(r.notes).length?rnButton('gmKeep','gm.keep'):'')+'<p class="hint" role="status">'+esc(r.msg||'')+'</p>'+
+  '<p class="hint">'+(/^https:\/\/(lichess\.org|www\.chess\.com)\//.test(d.url)?'<a href="'+esc(d.url)+'" target="_blank" rel="noopener noreferrer">'+esc(source)+'</a>':esc(source))+'</p>'
  $('otext').innerHTML='<section id="gmPanel">'+body+'</section>'
  const on=(id,f)=>{const b=$(id);if(b)b.onclick=()=>f(b)}
  on('gmNext',gmRun);on('gmShow',()=>gmAnswer(null));on('gmKeep',b=>gmKeep(r,b))
