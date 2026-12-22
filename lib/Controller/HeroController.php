@@ -158,6 +158,14 @@ class HeroController extends Controller {
 					}
 					$ui[$k] = $v;
 					break;
+				case 'favs': case 'arch':
+					// Kennungen von Figuren, nachgebauten Spielern und Großmeistern
+					$ids = json_decode($v, true);
+					if (!is_array($ids) || count($ids) > 500 || array_filter($ids, fn ($x) => !is_string($x) || !preg_match('/^(gm:)?[A-Za-z0-9_-]{1,40}$/', $x))) {
+						return new JSONResponse(['detail' => 'Ungültige Liste'], 400);
+					}
+					$ui[$k] = json_encode(array_values($ids));
+					break;
 				case 'fx':
 					if (!in_array($v, ['voll', 'dezent', 'aus'], true)) {
 						return new JSONResponse(['detail' => 'Ungültiger Wert'], 400);

@@ -99,13 +99,14 @@ function pfBot(r){return(SP.bots||[]).find(b=>b.site===r.site&&String(b.name).to
 function pfRow(r){
  if(r.gm){
   const build=r.acc?pfAction({site:'chesscom',name:r.acc},r.real):''
-  return `<div class="trow pfrow"><span class="tgh"><b><span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('pr.title')+': '+r.real)}">${esc(T('pr.title'))}</button></div>`
+  return `<div class="trow pfrow"><span class="tgh"><b>${mkSign('gm:'+r.gm.id)}<span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('pr.title')+': '+r.real)}">${esc(T('pr.title'))}</button></div>`
  }
  const info=[r.real&&pfFold(r.real)!==pfFold(r.name)?r.name:'',r.rating,r.seen?T('find.seen',{d:new Date(r.seen).toLocaleDateString(LANG||'de')}):''].filter(Boolean).join(' · ')
  return `<div class="trow pfrow"><span class="tgh"><b>${r.title?`<span class="pftitle">${esc(r.title)}</span> `:''}${esc(r.real||r.name)}</b>${info?`<small>${esc(info)}</small>`:''}</span>${pfAction(r,r.real||r.name)}</div>`
 }
 function pfAction(r,label){
  const b=pfBot(r),key=r.site+':'+r.name,sent=!!SPV.sent[key.toLowerCase()]
+ if(b&&b.status==='ready'&&ARCH.has('b'+b.id))return mkManage({id:'b'+b.id,bot:b.id}).split('</button>')[0]+'</button>'
  return b&&b.status!=='error'?'<small class="pfstate">'+esc(b.status==='ready'?T('find.have'):spBotState(b))+'</small>'
   :`<button type="button" class="btn" data-find="${esc(key)}" aria-label="${esc(T('find.build')+': '+label)}"${sent||SPV.eng==='off'||SPV.eng==='checking'?' disabled':''}>${esc(T('find.build'))}</button>`
 }

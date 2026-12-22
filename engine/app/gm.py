@@ -358,11 +358,13 @@ def match(word, name, heard):
     return 1 if limit and any(distance(s, n, limit) <= limit for n in heard) else 0
 
 
-def directory(q="", fed="", offset=0):
+def directory(q="", fed="", offset=0, ids=None):
     """Alle Großmeister nach Elo, auf Wunsch nach Namen und Land gefiltert. Tippfehler zählen nur, wenn nichts besser passt."""
     with db() as c:
         rows = c.execute("SELECT * FROM gm_players ORDER BY std DESC, name").fetchall()
         ready = bool(rows)
+        if ids is not None:
+            rows = [r for r in rows if r["id"] in ids]
         feds = Counter(r["fed"] for r in rows)
         asked = words(q)[:5]
         if asked:
@@ -456,17 +458,60 @@ def row(r):
             "speed": r["speed"], "plies": r["plies"], "url": r["url"], "evals": bool(r["evals"])}
 
 
-def games(pid, offset=0, wins=False):
-    # Zwei Abfragen statt OR, damit beide Indizes greifen.
-    w, b = (" AND result='1-0'", " AND result='0-1'") if wins else ("", "")
-    cols = "id,white,black,wn,bn,we,be,result,date,event,eco,opening,speed,plies,url,evals"
+ERRORS = {}
+
+
+def errors(r, white):
+    """Fehler und Patzer des Großmeisters in einer Partie. None ohne Bewertungen. Partien ändern sich nicht, deshalb der Zwischenspeicher."""
+    if not r["evals"]:
+        return None
+    key = (r["id"], white)
+    if key not in ERRORS:
+        if len(ERRORS) > 50000:
+            ERRORS.clear()
+        ev = [20, *json.loads(zlib.decompress(r["data"]))["evals"]]
+        ERRORS[key] = sum((chance(ev[i]) - chance(ev[i + 1])) * (1 if white else -1) >= 0.2
+                          for i in range(0 if white else 1, len(ev) - 1, 2) if ev[i] is not None and ev[i + 1] is not None)
+    return ERRORS[key]
+
+
+def games(pid, offset=0, q="", result="", side="", opening="", year="", speed="", sort="date", up=False):
+    """Partien eines Großmeisters wie in einem Dateifenster: filtern, suchen und nach einer Spalte sortieren."""
     with db() as c:
         p = c.execute("SELECT * FROM gm_players WHERE id=?", (pid,)).fetchone()
         if not p:
             return None
-        rows = c.execute(f"SELECT {cols} FROM gm_games WHERE white=?{w} UNION ALL SELECT {cols} FROM gm_games WHERE black=?{b} "
-                         "ORDER BY date DESC, id LIMIT ? OFFSET ?", (pid, pid, PAGE + 1, max(0, offset))).fetchall()
-    return {"player": person(p), "games": [row(r) for r in rows[:PAGE]], "more": len(rows) > PAGE, "source": SOURCE}
+        # Zwei Abfragen statt OR, damit beide Indizes greifen.
+        rows = c.execute("SELECT * FROM gm_games WHERE white=? UNION ALL SELECT * FROM gm_games WHERE black=? ORDER BY date DESC, id", (pid, pid)).fetchall()
+    family = lambda r: r["opening"].split(":")[0]
+    mine = lambda r: "w" if r["white"] == pid else "b"
+    score = lambda r: "d" if r["result"] == "1/2-1/2" else "w" if (r["result"] == "1-0") == (mine(r) == "w") else "l"
+    asked = words(q)[:5]
+
+    def found(r):
+        white = mine(r) == "w"
+        name = words(r["bn"] if white else r["wn"])
+        heard, place = [sound(n) for n in name], words(r["event"])
+        return all(match(w, name, heard) or any(n.startswith(w) for n in place) for w in asked)
+
+    hits = [r for r in rows if (not result or score(r) == result) and (not side or mine(r) == side) and (not opening or family(r) == opening)
+            and (not year or r["date"][:4] == year) and (not speed or r["speed"] == speed) and (not asked or found(r))]
+    key = {"opp": lambda r: fold(r["bn"] if mine(r) == "w" else r["wn"]), "elo": lambda r: r["be"] if mine(r) == "w" else r["we"],
+           "result": lambda r: "ldw".index(score(r)), "opening": lambda r: fold(r["opening"]), "errors": lambda r: errors(r, mine(r) == "w")}.get(sort)
+    if key:
+        # Ohne Angabe immer ans Ende. Bei Gleichstand bleibt die neueste Partie vorn.
+        gap = lambda v: v is None or v == "" or (sort == "elo" and not v)
+        known = [(key(r), r) for r in hits]
+        hits = [r for _, r in sorted((x for x in known if not gap(x[0])), key=lambda x: x[0], reverse=not up)] + [r for v, r in known if gap(v)]
+    elif up:
+        hits = sorted(hits, key=lambda r: r["date"])
+    offset = max(0, offset)
+    page = hits[offset:offset + PAGE]
+    count = lambda f: Counter(x for x in map(f, rows) if x)
+    return {"player": person(p), "games": [{**row(r), "errors": errors(r, mine(r) == "w")} for r in page], "more": len(hits) > offset + PAGE,
+            "total": len(hits), "all": len(rows), "source": SOURCE,
+            "choices": {"opening": count(family).most_common(60), "year": sorted(count(lambda r: r["date"][:4].strip("0")).items(), reverse=True),
+                        "speed": count(lambda r: r["speed"]).most_common()}}
 
 
 def pgn(r, san):
@@ -521,10 +566,10 @@ def setup(app, prefix, auth):
             return await start(bool(players))
 
     @app.get(prefix + "/gm")
-    async def gm_search(request: Request, q: str = "", fed: str = "", offset: int = 0):
+    async def gm_search(request: Request, q: str = "", fed: str = "", offset: int = 0, ids: str = ""):
         auth(request)
         await refresh()
-        return await asyncio.to_thread(directory, q[:60], fed[:3], offset)
+        return await asyncio.to_thread(directory, q[:60], fed[:3], offset, {num(x) for x in ids.split(",")[:300]} if ids else None)
 
     @app.get(prefix + "/gm/game/{gid}")
     async def gm_game(gid: str, request: Request):
@@ -532,9 +577,10 @@ def setup(app, prefix, auth):
         return found(await asyncio.to_thread(game, gid))
 
     @app.get(prefix + "/gm/{pid}/games")
-    async def gm_games(pid: int, request: Request, offset: int = 0, wins: int = 0):
+    async def gm_games(pid: int, request: Request, offset: int = 0, q: str = "", result: str = "", side: str = "", opening: str = "",
+                       year: str = "", speed: str = "", sort: str = "date", up: int = 0):
         auth(request)
-        return found(await asyncio.to_thread(games, pid, offset, bool(wins)))
+        return found(await asyncio.to_thread(games, pid, offset, q[:60], result, side, opening, year, speed, sort, bool(up)))
 
     @app.get(prefix + "/gm/{pid}/profile")
     async def gm_profile(pid: int, request: Request):

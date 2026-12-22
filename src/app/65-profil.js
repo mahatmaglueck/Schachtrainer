@@ -39,8 +39,9 @@ function prHead(D){
  ${src?`<${tag} class="prSource"${attr}>${icon(src.act?'search':src.url?'link':'user')} <span>${esc(T('pr.source',{n:src.n}))}</span></${tag}>`:''}
  ${D.lock?`<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>`:''}</div>
  ${D.q?`<q class="cpq">${esc(D.q)}</q>`:''}</header>
- ${D.acts.length?`<nav class="prActs" aria-label="${esc(D.n)}">${D.acts.map(([k,t,pri])=>`<button type="button" class="btn${pri?' pri':''}" data-pract="${k}">${esc(t)}</button>`).join('')}</nav>`:''}`
+ ${D.acts.length?`<nav class="prActs" aria-label="${esc(D.n)}">${D.acts.map(([k,t,pri])=>`<button type="button" class="btn${pri?' pri':''}" data-pract="${k}">${esc(t)}</button>`).join('')}${prCanFav(D)?mkStar(D.key,D.n):''}</nav>`:prCanFav(D)?`<nav class="prActs" aria-label="${esc(D.n)}">${mkStar(D.key,D.n)}</nav>`:''}`
 }
+const prCanFav=D=>D.kind==='gm'||!!D.c&&!D.lock
 
 /* ---------- Daten je Art ---------- */
 const PR_GM=new Map()
@@ -113,7 +114,7 @@ function prOtherBody(D){
   prSec('tac',T('pr.tactics'),traits.filter(t=>!['castle_ply','eroeffnung','mittelspiel','endspiel'].includes(t.key)).map(t=>prRow(at(t.key),T('pr.usual',{a:prPct(t.value),b:prPct(t.mean)}))).join('')+
    [['eroeffnung','tv.net.open'],['mittelspiel','tv.net.mid']].filter(([k])=>phase(k)).map(([k,t])=>prRow(T(t)+' · '+T('pr.blunders'),prNum(phase(k).blun*100,1))).join(''))+
   prSec('end',T('sub.endgames'),(end?prRow(T('pr.blunders'),prNum(end.blun*100,1)):'')+kinds.map(([k,x])=>prRow(T('pr.end.'+k),gmCount(x))).join(''))+
-  '</div>'+prSec('games',T('pr.games'),prGamesHTML(D,games))
+  '</div>'+prSec('games',T('pr.games'),prGamesHTML(D,games))+(mkOwn(c)?prSec('manage',T('mk.manage'),'<div class="rnActions">'+mkManage(c)+'</div>'):'')
 }
 function prTags(tags){return tags.length?`<div class="cptags">${tags.map(([c,t])=>`<span class="cptag ${c}">${c==='hot'?icon('flame')+' ':''}${esc(t)}</span>`).join('')}</div>`:''}
 
@@ -199,10 +200,11 @@ async function prLoad(D){
 function prPaint(key,focus){
  const w=$('cpw'),D=prOther(key)
  if(prKey!==key||!w||w.classList.contains('hide')||!D)return
- const box=w.querySelector('.ced-b'),y=box.scrollTop
+ const box=w.querySelector('.ced-b'),y=box.scrollTop,typing=document.activeElement?.id==='gmQ'?$('gmQ').selectionStart:null
  box.innerHTML=prHead(D)+prOtherBody(D);box.scrollTop=y
  prBind(w,D)
  if(D.kind==='gm'&&D.games){if(GM_LISTS.has(D.id))gmListPaint(D.id);else gmListLoad(D.id)}
+ if(typing!==null&&$('gmQ')){$('gmQ').focus({preventScroll:true});$('gmQ').setSelectionRange(typing,typing)}
  if(focus)$('pr-'+focus)?.focus({preventScroll:true})
 }
 function cpOpen(key){
