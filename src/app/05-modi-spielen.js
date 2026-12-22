@@ -32,7 +32,7 @@ function autoDrill(){if(mode!='drill')return;const o=olActive(),end=olLimit();if
 /* ---------- Spielen ---------- */
 function bookMatches(){const h=game.history({verbose:true});return h.every((m,i)=>i<line.uci.length&&line.uci[i].slice(0,4)==m.from+m.to)}
 function spSave(){try{if(view!='spiel'||SPV.sel||mode!='play'||!game||!chosen())return;const h=game.history({verbose:true});if(!h.length||game.game_over()||PG.over){ls.set('ot-spsave','');return}
- ls.set('ot-spsave',JSON.stringify({c:SP.c,side,notes:game.__notes,times:game.__times,owner:window.__NC?.uid||'',practice:game.__odds||(game.__learn?'learn':undefined),m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:{w:ckLeft('w'),b:ckLeft('b')},tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,ts:Date.now()}))}catch(e){stErr(e)}}
+ ls.set('ot-spsave',JSON.stringify({c:SP.c,side,notes:game.__notes,times:game.__times,owner:window.__NC?.uid||'',practice:game.__odds||(game.__learn?'learn':undefined),m:h.map(x=>x.from+x.to+(x.promotion||'')),ck:{w:ckLeft('w'),b:ckLeft('b')},tc:CK.tc,say:SP.say||'',rv:(typeof RV!='undefined'&&RV.active==SP.c)?1:0,rvb:(typeof RV!='undefined'&&RV.id==SP.c)?RV.b:0,ts:Date.now()}))}catch(e){stErr(e)}}
 window.addEventListener('pagehide',()=>{try{spSave()}catch(e){stErr(e)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)try{spSave()}catch(e){stErr(e)}});
 function spLoad(){try{const R=JSON.parse(ls.get('ot-spsave','')||'null');if(!R||!R.m||!R.m.length||Date.now()-R.ts>14*864e5)return null;if(!allOpp().some(c=>c.id==R.c))return null;return R}catch(e){return null}}
 function afterMove(){setTimeout(spSave,0);
@@ -68,7 +68,7 @@ const CHARS=[
  {id:'vera',e:'♟️',n:'Vera',elo:1900,d:'Die Wanderin auf dem langen Weg. Sammelt kleine Vorteile und spielt sauber zu Ende.',ow:['Damengambit','Katalanisch','Englisch (1.c4)','Réti (1.Sf3)'],ob:['Nimzo-Indisch','Damenindisch','Caro-Kann','Russisch (Petrow)'],sf:6,ms:800},
  {id:'turm',e:'🏰',n:'Turmalin',elo:2400,d:'Der Meister im Turm hinter den Nebelbergen. Spielt fast immer den stärksten Zug.',ow:['Spanisch','Katalanisch'],ob:['Sizilianisch','Nimzo-Indisch','Grünfeld'],sf:20,ms:1500},
  {id:'schatten',e:'👤',n:'Dein Schatten',elo:1300,d:'Spielt wie du an deinem schlechtesten Tag.',ow:['Italienisch','Schottisch'],ob:['Sizilianisch','Französisch'],bl:.08,ms:700,hid:true}];
-const SP={c:ls.get('ot-char',''),say:'',said:{},bots:[],res:{},poll:null,site:'lichess'};
+const SP={c:ls.get('ot-char',''),say:'',said:{},bots:[],res:{},poll:null};
 /* Lösungsquote: grün = ohne Hilfe, gelb = mit Hilfe, rot = nicht gelöst (Durchschnitt) */
 function pzScore(s){if(!s||!s.pz)return null;const done=(s.ok||0)+(s.retry||0)+(s.fail||0);if(done<s.pz)return{done,pz:s.pz,partial:true};
  const avg=(2*(s.ok||0)+(s.retry||0))/s.pz;return{done,pz:s.pz,col:avg>=1.5?ART.success:avg>=0.75?ART.gold:ART.error}}
@@ -88,6 +88,7 @@ async function loadBots(){
  try{const j=await api('/api/bots');if(j&&Array.isArray(j.bots))SP.bots=j.bots;if(j&&j.engines)SP.engines=j.engines}catch(e){$('bmsg').textContent='Bots nicht verfügbar: '+e.message}
  if(view=='spiel'){if(SPV.d)spBotsUpdate();else renderChars()}
  if(view=='gegner'){const w=ls.get('ot-gegner','');if(w&&(!PR.c||PR.c.id!=w)&&gegnerList().some(c=>c.id==w))openPrep(w);else renderGegner()}
+ pfPaint()
  clearTimeout(SP.poll);if(SP.bots.some(b=>b.status=='queued'||b.status=='running'))SP.poll=setTimeout(loadBots,3000);
 }
 /* 1.76.0 (03): Auftrag senden. Fehler vor der Vergabe einer Bot-ID bleiben im Dialog (Eingabe bleibt stehen),
@@ -96,11 +97,11 @@ async function makeBot(site,name,o={}){
  const k=site+':'+String(name).toLowerCase(),msg=t=>{const m=$('bmsg');if(m&&!o.row)m.textContent=t;else if(o.row)spSay(t)}
  if(SPV.sent[k])return false
  if(SPV.eng==='off'){msg(T('sp.engOff'));return false}
- SPV.sent[k]=1;if(!o.row)SPV.sent.form=1;spEngPaint()
+ SPV.sent[k]=1;spEngPaint()
  msg(T('sp.sending'))
  try{
   await api('/api/bots',{method:'POST',body:JSON.stringify({site,name})})
-  msg(T('sp.sent',{n:name}));if(!o.row)$('bname').value='';log('Bot',`Bau gestartet: ${name} (${site})`)
+  msg(T('sp.sent',{n:name}));log('Bot',`Bau gestartet: ${name} (${site})`)
   await loadBots()
   return true
  }catch(e){
@@ -112,7 +113,7 @@ async function makeBot(site,name,o={}){
   else if(!s)msg(T('sp.offline'))
   else msg(T('sp.failedNow'))
   return false
- }finally{delete SPV.sent[k];if(!o.row)delete SPV.sent.form;spEngPaint()}
+ }finally{delete SPV.sent[k];spEngPaint()}
 }
 async function loadOppResults(){
  if(!window.__SERVER||typeof api!='function')return;

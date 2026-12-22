@@ -27,7 +27,8 @@ Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanle
 2. Designregeln in [docs/design.md](docs/design.md) einhalten: Grundwerte, vorhandene Bausteine, Hauptbrett `#board`,
    Icons statt Emojis, alle Texte in 11 Sprachen. `tests/design_test.py` prüft alle eigenen UI-Quellen. Vor dem Push auch die Gegenproben und die Browserprüfung aus dem Designhandbuch ausführen.
 3. Vor dem Push alle Prüfungen laufen lassen (Abschnitt 4 der Anleitung); gearbeitet wird über Pull-Requests.
-4. Neue Version: Jeder PR mit sichtbarer Änderung erhöht die Versionsnummer an drei Stellen und ergänzt CHANGELOG (`tests/version_test.py`). Ein Tag `vX.Y.Z` funktioniert nur, wenn `appinfo/info.xml` auf `main` genau diese Version trägt. Das Release legt Rene an.
+4. Neue Version: Änderungen bis zum nächsten Release unter der noch unveröffentlichten Nummer sammeln und dort im CHANGELOG ergänzen. Nur wenn die Nummer in `appinfo/info.xml` schon veröffentlicht ist, an drei Stellen erhöhen (`tests/version_test.py`). Ein Tag `vX.Y.Z` funktioniert nur, wenn `appinfo/info.xml` auf `main` genau diese Version trägt. Das Release legt Rene an.
 5. Benutzerdaten (`ot-…`) nur erweitern, nie umdeuten. Datenbankänderungen nur als neue Migration.
 6. Antworten und Commit-Nachrichten auf Deutsch.
 7. Geschichte, Figuren und neue Kapitel nach [docs/story-bibel.md](docs/story-bibel.md).
+8. Ideen aus anderen Projekten in [docs/vorbilder.md](docs/vorbilder.md) eintragen und nach der Umsetzung den Stand ändern. Fremden Code nur mit geprüfter Lizenz übernehmen.

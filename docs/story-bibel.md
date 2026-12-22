@@ -91,7 +91,7 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 | Format | Regel | Daten |
 |---|---|---|
 | **Trainer-Prüfung** | Nach dem Reiseschritt genügt eine Lernprobe ohne Hilfe oder das bisherige Duell. Jede Prüfung hat mindestens zwei Varianten mit stabiler ID, ein neuer Versuch nimmt die nächste. Der bisherige Lehrer begleitet die Prüfung mit seinem Porträt. Für Erna eine angegriffene Figur sicher retten, für Theo eine Umwandlung vorbereiten und durchführen, für Fridolin gedeckte und ungedeckte Ziele unterscheiden, für Irina eine Mattdrohung ohne vermeidbaren Damenverlust abwehren und danach in einer angekündigten Vergleichsstellung die Folgen einer anderen Verteidigung ausnutzen. Im Duell gilt der bisherige Aspekt. Lehrer spielt auf eigener Elo + ~100. Teilerfolg: Aspekt erfüllt, aber nicht gewonnen. | Aspekt je Trainer (Tabelle 3) |
-| **Rivalen kehren zurück** | Ein besiegter Boss kommt nach einiger Zeit **+200 Elo** stärker zurück („Ich habe geübt!“), mit neuer Lieblingseröffnung. | Figur, Stufe, neue Eröffnung |
+| **Rivalen kehren zurück** | Ein besiegter Boss kommt nach einiger Zeit unter „Spielen → Bots“ zurück und fragt beim Auswählen selbst („Ich habe extra für dich trainiert“). Nach dem Annehmen spielt er **+200 Elo** stärker, mit neuer Lieblingseröffnung. | Figur, Stufe, neue Eröffnung |
 | **Jahreszeiten** | Je Saison ein Ort, eine Eröffnung, ein Minispiel, eine Saisonfigur. | wie Kapitel |
 | **Archiv der Meister** | Berühmte gemeinfreie Partien nachspielen, Schlüsselzüge finden. | PGN + 3–5 Schlüsselzüge |
 | **Dorfturnier** | 4–8 Figuren der Geschichte, K.-o., Pokal. | Teilnehmer, Bedenkzeit |

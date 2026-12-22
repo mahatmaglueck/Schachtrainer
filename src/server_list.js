@@ -394,6 +394,6 @@ function prepFromList(site,name){guard(async()=>{ls.set('ot-usub','gegner');awai
  if(b&&b.status=='ready'){ls.set('ot-gegner','b'+b.id);setView('gegner');return}
  setView('gegner');openPicker('gegner');pkPage(true);
  if(b&&(b.status=='queued'||b.status=='running'))$('bmsg').textContent=`${name} wird gerade gebaut – danach kannst du dich vorbereiten.`;
- setTimeout(()=>{if(!(b&&(b.status=='queued'||b.status=='running'))){SP.site=site;$('bsite').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.s==site));$('bname').value=name;
-   $('bmsg').textContent=`Tippe auf „Bot erstellen“: Der Trainer lädt die Partien von ${name} (${site=='chesscom'?'Chess.com':'Lichess'}), analysiert sie und baut daraus deinen Gegner zum Vorbereiten.`;$('bgo').focus()}
+ setTimeout(()=>{if(!(b&&(b.status=='queued'||b.status=='running'))){playerKnown(site,name);
+   $('bmsg').textContent=T('find.known',{n:name});$('bfound').querySelector('[data-find]')?.focus()}
   $('addopp').scrollIntoView({behavior:'smooth',block:'center'})},250)})}

@@ -37,6 +37,8 @@ async function tvQuick(pgn,my){
  const c=new Chess();if(!c.load_pgn(pgn,{sloppy:true}))return null;const h=c.history({verbose:true}).slice(0,120);if(h.length<4)return null;
  const g=new Chess(),fens=[g.fen()];h.forEach(m=>{g.move(m);fens.push(g.fen())});
  const ev=[];for(const f of fens){if(TVA.stop)return null;ev.push(await evalPos(f,90))}
+ await anRecheck({fens,uci:h.map(m=>m.from+m.to+(m.promotion||'')),ev,own:i=>(i%2===0)===(my==='w'),ms:500,max:6,stop:()=>TVA.stop})
+ if(TVA.stop)return null
  const ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]},acc=[],s={blun:0,mist:0,inacc:0,mmate:0,src:'quick'},mot={hang:0,mate:0,mated:0,other:0},opp=my=='w'?'b':'w';
  for(let i=0;i<h.length;i++){if((i%2==0)!=(my=='w'))continue;const a=ev[i],b=ev[i+1];if(!a||!b||a.src=='keine'||b.src=='keine')continue;
   const b0=fens[i].split(' ')[0],k=i<20?'o':(b0.match(/[qrbnQRBN]/g)||[]).length<=6?'e':'m',p=ph[k];p[3]++;

@@ -14,7 +14,6 @@ function spTcTx(tc){return!tc||tc=='off'?spS('ohne Uhr','no clock'):tc}
 function spTcHint(tc){if(!tc||tc=='off')return spS('Ohne Uhr – du hast so viel Zeit, wie du brauchst.','No clock – take as much time as you need.');const[m,s]=tc.split('+');return spS('{m} Minuten plus {s} Sekunden je Zug','{m} minutes plus {s} seconds per move',{m,s})}
 function spCand(){if(chosen())return curChar();const L=allOpp();return L.find(c=>c.id=='lotte'&&spOk(c))||L.find(spOk)||null}
 function spAv(c,big){return`<span class="oav${big?' big':''}"${hjAv(c.id)}>${esc(c.e)}</span>`}
-function spRvBonus(id){try{const r=rvState()[id];return 200*((r?r.lv:0)+1)}catch(e){return 200}}
 
 /* Belegte Einordnung des Gegners: eigene Bilanz, sonst Vergleich mit der eigenen Wertung, sonst nichts. */
 function spRec(c){
@@ -87,10 +86,17 @@ function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).s
 function spLists(){const all=gegnerList();
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON()));
  return{reise:R.filter(c=>!hjLocked(c.id)).concat(R.filter(c=>hjLocked(c.id))),spezial:all.filter(c=>!G_REISE.includes(c.id)&&!c.hid)}}
+/* Stand der Revanche beim gewählten Gegner: offene Frage oder angenommene Stärke mit Rückweg */
+function spRival(c){
+ const b=rvBonus(c.id),live=rvLive(c.id)
+ return(b?`<p class="hint sprv">${icon('swords')} ${esc(T('rv.on',{e:b}))}</p>`:'')+
+  (live?(rvWins(c.id)>0?`<p class="hint">${esc(T('path.memory',{n:c.n}))}</p>`:'')+`<p class="hint">${esc(coach().n)} · ${esc(mentorCue(coach().id))}</p>`:'')+
+  (rvDue().includes(c.id)?`<button type="button" class="btn" data-rvgo="${esc(c.id)}">${esc(T('rv.see'))}</button>`:b?`<button type="button" class="btn" data-rvoff="${esc(c.id)}">${esc(T('rv.off'))}</button>`:'')
+}
 function spRow(c,cur){
  if(hjLocked(c.id))return`<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt','Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/,''))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',on=c.id==cur;
- return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span>${on?icon('check','spok'):''}</button>`}
+ return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small>${rvDue().includes(c.id)?`<small class="rvTag">${icon('swords')} ${esc(T('rv.tag'))}</small>`:rvBonus(c.id)?`<small class="rvTag">${esc(T('rv.on',{e:rvBonus(c.id)}))}</small>`:''}</span>${on?icon('check','spok'):''}</button>`}
 /* 1.76.0 (01): je Kategorie die letzte spielbare Auswahl merken; sonst der erste spielbare Gegner. Gesperrte,
    fehlgeschlagene und unfertige Gegner sind keine Ersatzwahl. */
 function spPick(grp){
@@ -147,20 +153,18 @@ function spBuildOpen(button){
 }
 function spSetupHTML(){const d=SPV.d,L=spLists(),list=L[SPV.grp],c=list.some(x=>x.id==d.c)&&spOk(spOpp(d.c))?spOpp(d.c):null;
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
-  (d.rv?'':spInvitation(c))+spRec(c)+
-  (d.rv?`<p class="hint sprv">${icon('swords')} ${esc(spS('Rivalenbonus: +{e} Elo, gilt ab dem Start','Rival bonus: +{e} Elo, applies once you start',{e:spRvBonus(c.id)}))}</p>${rvWins(c.id)>0?`<p class="hint">${esc(T('path.memory',{n:c.n}))}</p>`:''}<p class="hint">${esc(coach().n)} · ${esc(mentorCue(coach().id))}</p>`:'')+
+  (rvLive(c.id)?'':spInvitation(c))+spRec(c)+spRival(c)+
   `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
   `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button></div>`
   :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp==='spezial'?'sp.emptySpecialH':'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp==='spezial'?'sp.emptySpecial':'sp.emptyJourney'))}</p>${SPV.grp==='spezial'&&spCanBuild()?`<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>`:`<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise','To the journey'))}</button>`}</div>`;
  const rows=`<div class="tbox">${SPV.grp==='spezial'?spBuildRows()+spPending().map(spPendRow).join(''):''}${list.map(x=>spRow(x,d.c)).join('')}</div>`;
  return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial'].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}</div></div>`}
-function spSetup(id,o){const c=spOpp(id)||spCand(),rv=!!(o&&o.rv);
+function spSetup(id){const c=spOpp(id)||spCand();
  SPV.trigger=document.activeElement&&document.activeElement!==document.body?document.activeElement.dataset?.sp||null:null
- // Revanchebonus gehört genau zu diesem Gegner (rvId) und wandert nie mit.
- SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc,rv,rvId:rv&&c?c.id:null};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';if(c)SPV.last[SPV.grp]=c.id
+ SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';if(c)SPV.last[SPV.grp]=c.id
  // 05: Ausdrücklich geöffnet auf dem Handy – Überschrift und Kategorie ins Sichtfeld.
- SPV.focus=spMobile()&&id==null&&!o?2:1;spRender();window.scrollTo(0,0);if(SPV.focus===2)spListFocus()}
+ SPV.focus=spMobile()&&id==null?2:1;spRender();window.scrollTo(0,0);if(SPV.focus===2)spListFocus()}
 function spMobile(){return!!(window.matchMedia&&window.matchMedia('(max-width:780px)').matches)}
 function spListFocus(){const h=$('splisth');if(!h)return;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});SPV.focus=0}
 function spSetupClose(){const t=SPV.trigger;SPV.d=null;SPV.focus=0;SPV.trigger=null;spRender();try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}}
@@ -173,7 +177,7 @@ function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spS
  if(setup){st.innerHTML=spSetupHTML();spBindSetup(st)}else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
 function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;
  if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
- else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc,false))}})}
+ else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc))}})}
 function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').querySelector(a);if(x)x.focus()};
  st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});
  st.querySelectorAll('[data-sptc]').forEach(b=>b.onclick=()=>{d.tc=b.dataset.sptc;keep(`[data-sptc="${d.tc}"]`)});
@@ -181,13 +185,14 @@ function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').
  // 01: Kategorie wechseln ändert nur den Entwurf; Farbe und Zeit bleiben.
  st.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{const g=b.dataset.spg;if(g===SPV.grp)return keep(`[data-spg="${g}"]`)
   if(d.c&&spLists()[SPV.grp].some(x=>x.id==d.c))SPV.last[SPV.grp]=d.c
-  SPV.grp=g;const c=spPick(g);d.c=c?c.id:null;d.rv=!!c&&c.id===d.rvId;keep(`[data-spg="${g}"]`)});
+  SPV.grp=g;const c=spPick(g);d.c=c?c.id:null;keep(`[data-spg="${g}"]`)});
  st.querySelectorAll('[data-spretry]').forEach(b=>b.onclick=()=>spRetry(b.dataset.spretry));
  // Leere Kategorie: genau eine Hauptaktion – Figur erstellen (Spezial) oder zur Reise.
  st.querySelectorAll('[data-spfirst]').forEach(b=>b.onclick=()=>{if(b.dataset.spfirst==='create'){const r=st.querySelector('[data-spbuild=create]');if(r)spBuildOpen(r)}else goTab('held')});
- st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;if(id!=d.c){d.c=id;d.rv=id===d.rvId}SPV.last[SPV.grp]=id;spRender();
+ st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;d.c=id;SPV.last[SPV.grp]=id;spRender();if(rvAsks(id))return rvOffer(id);
   const h=$('spcfgh');if(h&&window.matchMedia&&window.matchMedia('(max-width:780px)').matches){h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}else{const x=$('spsetup').querySelector(`[data-spc="${id}"]`);if(x)x.focus()}});
- const go=st.querySelector('[data-sp="go"]');if(go)go.onclick=()=>{const c=spOpp(d.c);if(!spOk(c)||go.disabled)return;spGuard(()=>spStart(c,d.col,d.tc,d.rv))};
+ const go=st.querySelector('[data-sp="go"]');if(go)go.onclick=()=>{const c=spOpp(d.c);if(!spOk(c)||go.disabled)return;spGuard(()=>spStart(c,d.col,d.tc))};
+ st.querySelectorAll('[data-rvgo]').forEach(b=>b.onclick=()=>rvOffer(b.dataset.rvgo));st.querySelectorAll('[data-rvoff]').forEach(b=>b.onclick=()=>rvNormal(b.dataset.rvoff));
  if(SPV.focus===1){SPV.focus=0;const h=$('spcfgh');if(h)h.focus({preventScroll:true})}}
 /* 02: Laufende Importe aktualisieren, ohne Auswahl, Fokus oder Scrollposition zu verlieren.
    Gleiche Zeilen werden anhand der Bot-ID ersetzt; Statuswechsel (nicht jeder Prozentpunkt) werden angesagt. */
@@ -220,7 +225,8 @@ function spSay(t){let el=$('splive');if(!el){el=document.createElement('p');el.i
 function spEngPaint(){
  const r=$('spsetup')?.querySelector('[data-spbuild=import] small');if(r&&spCanBuild())r.textContent=spEngNote()
  const h=$('botengoff');if(h)h.classList.toggle('hide',SPV.eng!=='off')
- const g=$('bgo');if(g)g.disabled=SPV.eng==='off'||SPV.eng==='checking'||!!SPV.sent.form
+ const g=$('bgo');if(g)g.disabled=SPV.eng==='off'
+ pfPaint()
 }
 // 03: Erneut versuchen mit ursprünglicher Plattform und ursprünglichem Namen; Mehrfachklicks blockiert.
 async function spRetry(id){
@@ -243,27 +249,28 @@ function spGuard(fn){const R=spRaw();if(!R){fn();return}
  setTimeout(()=>{const b=w.querySelector('[data-spno]');if(b)b.focus()},0)}
 
 /* Start, Fortsetzen, Rückweg */
-function spStart(c,col,tc,rv,practice){
+function spStart(c,col,tc,practice){
  ls.set('ot-ngcol',col);CK.tc=tc;ls.set('ot-tc',tc);SP.c=c.id;ls.set('ot-char',c.id);side=col=='r'?(Math.random()<.5?'w':'b'):col;SP.resume=null;SP.startMoves=null;SPV.d=null;
- try{if(rv){RV.active=c.id;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
+ // Eine frei gestartete Revanche zählt nicht für eine früher abgebrochene Station.
+ if(rvBonus(c.id)&&HJ.s?.duel?.bot===c.id)HJ.s.duel=null
  SPV.y=window.scrollY||0;setMode('play',true,practice);window.scrollTo(0,0)}
 function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
- try{if(R.rv){RV.active=R.c;RV.t=Date.now()}else RV.active=null}catch(e){stErr(e)}
  SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
  if(SP.look)SP.look()
  vgRestore()
  rnEpoch++;if(mode==='match')tchLeave()
+ if(mode==='gm'){gmClear();mode='learn'}
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
  reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
  SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars()}
-function spBack(){if(mode==='discuss'&&!SPV.sel)return rnBack();const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
+function spBack(){if(mode==='gm'&&!SPV.sel)return gmBackTo();if(mode==='discuss'&&!SPV.sel)return rnBack();const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sotabs').classList.toggle('hide',!sel);
-  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss');$('so-friends').classList.toggle('hide',mode!='match');$('so-live').classList.add('hide');$('so-add').classList.add('hide')}}
+  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm');$('so-friends').classList.toggle('hide',mode!='match');$('so-live').classList.add('hide');$('so-add').classList.add('hide')}}
  try{syncTopAction()}catch(e){stErr(e)}}
 $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 
@@ -273,7 +280,6 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const k0=ckOn;ckOn=function(){return!(view=='spiel'&&SPV.sel)&&k0()}}
 {const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
 {const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
-rvChallenge=function(id){if(!allOpp().some(x=>x.id==id))return;if(view!='spiel')goTab('spielen');spSetup(id,{rv:1})};
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
 /* Rechte Spalte der Spielauswahl: fällige Rivalen und „Zuletzt gespielt“ (aus SP.recent, kein eigener Speicher) */
 function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!skip.includes(c.id)&&a.indexOf(c)==i).slice(0,2)}
@@ -286,13 +292,13 @@ function spMemory(c){
 }
 function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');if(old)old.remove();
  if(view!='spiel'||!SPV.sel||SPV.d)return;
- const L=allOpp(),R=rvState(),due=rvDue().filter(id=>spOk(L.find(x=>x.id==id)));
+ const L=allOpp(),R=rvState(),due=rvDue().filter(id=>rvAsks(id)&&spOk(L.find(x=>x.id==id))).slice(0,2);
  const r=spRaw(),cur=r&&spOk(spOpp(r.c))?r.c:(spCand()||{}).id,rec=spRecent([cur].concat(due));
  if(!due.length&&!rec.length)return;
  const n=x=>Number(x).toLocaleString(LANG||'de');
  let h='';
- if(due.length)h+=`<section class="spsec"><h3 class="sph3">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</h3><div class="tbox">`+due.map(id=>{const c=L.find(x=>x.id==id),b=200*((R[id].lv||0)+1);
-  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(spS('Revanche mit {n}','Rematch with {n}',{n:c.n}))}</b><small>${esc(spS('{c} Elo · {b} stärker als sonst','{c} Elo · {b} stronger than usual',{c:n(c.elo+b),b:n(b)}))}</small><small>${esc(spMemory(c)||mentorCue(coach().id))}</small></span></button>`}).join('')+`</div></section>`;
+ if(due.length)h+=`<section class="spsec"><h3 class="sph3">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</h3><div class="tbox">`+due.map(id=>{const c=L.find(x=>x.id==id),b=RV_STEP*((R[id].lv||0)+1);
+  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(spS('Revanche mit {n}','Rematch with {n}',{n:c.n}))}</b><small>${esc(spS('{c} Elo · {b} stärker als sonst','{c} Elo · {b} stronger than usual',{c:n(c.elo-rvBonus(id)+b),b:n(b)}))}</small><small>${esc(spMemory(c)||mentorCue(coach().id))}</small></span></button>`}).join('')+`</div></section>`;
  if(rec.length)h+=`<section class="spsec"><h3 class="sph3">${esc(spS('Zuletzt gespielt','Recently played'))}</h3><div class="tbox">`+rec.map(c=>`<button type="button" class="trow sprow" data-sprec="${esc(c.id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span></button>`).join('')+`</div></section>`;
  $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${h}</div>`);
  const el=$('spside');el.querySelectorAll('[data-sprv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.sprv));el.querySelectorAll('[data-sprec]').forEach(b=>b.onclick=()=>spSetup(b.dataset.sprec));

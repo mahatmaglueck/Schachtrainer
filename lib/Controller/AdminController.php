@@ -66,6 +66,20 @@ class AdminController extends Controller {
 		return new JSONResponse($this->engine->diagnose($engine_url, $key));
 	}
 
+	/** Bestand an Großmeisterpartien in der Engine. */
+	#[FrontpageRoute(verb: 'GET', url: '/api/admin/gm')]
+	public function gmStatus(): JSONResponse {
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm/status', null, 15);
+		return new JSONResponse($code === 200 ? $j : ['unavailable' => $code === 404 ? 'old' : 'down']);
+	}
+
+	/** FIDE-Liste und Turnierpartien laden oder nach neuen Monaten sehen. */
+	#[FrontpageRoute(verb: 'POST', url: '/api/admin/gm')]
+	public function gmUpdate(): JSONResponse {
+		[$code, $j] = $this->engine->call('POST', '/engine/v1/gm/update', [], 15);
+		return new JSONResponse($code === 200 ? $j : ['unavailable' => $code === 404 ? 'old' : 'down']);
+	}
+
 	/** Wer erzeugt in dieser Nextcloud Text? (für den KI-Trainer) */
 	#[FrontpageRoute(verb: 'GET', url: '/api/admin/ai-status')]
 	public function aiStatus(): JSONResponse {
@@ -101,7 +115,7 @@ class AdminController extends Controller {
 
 	#[FrontpageRoute(verb: 'PUT', url: '/api/admin/settings')]
 	public function save(string $engine_url = '', string $engine_key = '', string $ai = 'on', int $ai_daily_limit = 100,
-		string $analysis = 'on', string $sf_path = '', int $analysis_ms = 120, int $analysis_budget = 240): JSONResponse {
+		string $analysis = 'on', string $sf_path = '', int $analysis_ms = 120, int $analysis_budget = 240, string $tablebase = 'on'): JSONResponse {
 		$sf_path = trim($sf_path);
 		if ($sf_path !== '' && (!preg_match('#^/[A-Za-z0-9._/+-]+$#', $sf_path) || !@is_executable($sf_path))) {
 			return new JSONResponse(['detail' => 'Unter diesem Pfad liegt kein ausführbares Stockfish.'], 400);
@@ -124,6 +138,7 @@ class AdminController extends Controller {
 		$this->config->setValueInt(Application::APP_ID, 'ai_daily_limit', max(0, min(10000, $ai_daily_limit)));
 		$this->config->setValueString(Application::APP_ID, 'analysis', $analysis === 'off' ? 'off' : 'on');
 		$this->config->setValueString(Application::APP_ID, 'sf_path', $sf_path);
+		$this->config->setValueString(Application::APP_ID, 'tablebase', $tablebase === 'off' ? 'off' : 'on');
 		$this->config->setValueInt(Application::APP_ID, 'analysis_ms', max(50, min(1000, $analysis_ms)));
 		$this->config->setValueInt(Application::APP_ID, 'analysis_budget', max(30, min(280, $analysis_budget)));
 		$this->config->deleteKey(Application::APP_ID, 'engine_status');

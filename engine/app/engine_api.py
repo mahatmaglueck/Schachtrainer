@@ -23,6 +23,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import JSONResponse
 
 import bots as B
+import gm as G
 
 API_VERSION = 1
 ENABLED = os.environ.get("ENGINE_REMOTE") == "1"
@@ -139,6 +140,8 @@ def setup(app, db, log, cfg):
             except Exception as e:
                 job_update(jid, status="error", msg=f"Fehler beim Bauen: {type(e).__name__}")
 
+    G.setup(app, "/engine/v1", auth)
+
     @app.get("/engine/v1/info")
     async def e_info(request: Request):
         key = auth(request)
@@ -191,7 +194,7 @@ def setup(app, db, log, cfg):
         except (TypeError, ValueError):
             ms = 120
         count(key, "moves")
-        res = await B.analyse_uci(uci.split(), color, ms / 1000)
+        res = await B.analyse_uci(uci.split(), color, ms / 1000, body.get("tb") is True)
         if res is None:
             raise HTTPException(422, "Partie nicht auswertbar")
         return res

@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=4f5da4b46f">
+<link rel="stylesheet" href="__STCSS__?v=44c39da4f4">
 </head><body><main>
 
 <div class="head" id="head">
@@ -202,9 +202,9 @@
 <div id="addstore" class="hide"><div id="addopp">
  <div class="gsec"><h3 class="gl-h">Spieler von Lichess oder Chess.com nachbauen</h3>
   <div id="botmake" class="hide"><p class="hint hide" id="botengoff">ℹ️ Spieler nachbauen ist auf dieser Nextcloud (noch) nicht eingerichtet – dafür braucht es die Schachtrainer Engine. Die eingebauten Gegner und eigene Gegner funktionieren trotzdem. Die Administration richtet die Engine unter Einstellungen → Schachtrainer ein (mit Verbindungstest).</p>
-   <div class="seg" id="bsite"><button data-s="lichess" class="on">Lichess</button><button data-s="chesscom">Chess.com</button></div>
-   <div class="brow"><input id="bname" placeholder="Spielername" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"><button class="btn pri" id="bgo">Bot erstellen</button></div>
-   <p class="hint" id="bmsg">Lädt seine Partien, analysiert die letzten 25 mit Stockfish und baut daraus einen Gegner mit seinen Eröffnungen, seiner Elo und seiner Fehlerquote.</p>
+   <div class="brow"><input id="bname" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40"><button type="button" class="btn pri" id="bgo" data-i18n="find.go"></button></div>
+   <p class="hint" id="bmsg" role="status" data-i18n="find.hint"></p>
+   <div id="bfound"></div>
   </div>
   <p class="hint" id="botmakeoff">Spieler nachbauen geht nur auf deinem Server, weil dafür Partien geladen und analysiert werden.</p>
   <div id="bbuild"></div></div>
@@ -2187,8 +2187,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:41068f9495-->
-<script nonce="__NONCE__" src="__STJS__?v=88fc88e6d2"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:ee51b9eb3b-->
+<script nonce="__NONCE__" src="__STJS__?v=12a4405468"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

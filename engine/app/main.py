@@ -26,6 +26,7 @@ import chess.pgn
 import bots as B
 import tactics as T
 import engine_api as E
+import gm as G
 import httpx
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
@@ -798,6 +799,7 @@ async def play_move(request: Request):
     return {"uci": uci, "src": src, "note": note, "ms": int((time.time() - t0) * 1000)}
 
 
+G.setup(app, "/api", current_user)
 E.setup(app, db, log, {"LICHESS_URL": LICHESS_URL, "CHESSCOM_URL": CHESSCOM_URL, "UA": UA, "BOT_JOBS": BOT_JOBS, "EXAPP": EXAPP})
 
 

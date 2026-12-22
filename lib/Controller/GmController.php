@@ -1,0 +1,80 @@
+<?php
+declare(strict_types=1);
+
+namespace OCA\Schachtrainer\Controller;
+
+use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Engine;
+use OCA\Schachtrainer\Service\GmArchive;
+use OCP\AppFramework\Controller;
+use OCP\AppFramework\Http\Attribute\FrontpageRoute;
+use OCP\AppFramework\Http\Attribute\NoAdminRequired;
+use OCP\AppFramework\Http\JSONResponse;
+use OCP\IRequest;
+use OCP\IUserSession;
+
+/** Großmeister aus der FIDE-Liste und ihre Turnierpartien. Die Engine hält den Bestand, diese App fragt nur ab. */
+class GmController extends Controller {
+	public function __construct(IRequest $request, private Engine $engine, private GmArchive $archive, private IUserSession $session) {
+		parent::__construct(Application::APP_ID, $request);
+	}
+
+	private function answer(string $path, int $timeout = 20): JSONResponse {
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm' . $path, null, $timeout);
+		return new JSONResponse($code === 200 ? $j : ['detail' => $j['detail'] ?? 'Nicht verfügbar'], $code === 200 || $code === 404 ? $code : 502);
+	}
+
+	/** Ohne Engine oder mit einer älteren Engine bleibt die Suche nutzbar, nur ohne FIDE-Treffer. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm')]
+	public function search(string $q = ''): JSONResponse {
+		$none = ['players' => [], 'ready' => false];
+		if (!$this->engine->configured()) {
+			return new JSONResponse($none);
+		}
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm?' . http_build_query(['q' => mb_substr($q, 0, 60)]), null, 10);
+		return new JSONResponse($code === 200 && isset($j['players']) ? $j : $none);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm/{id}/games', requirements: ['id' => '\d{1,10}'])]
+	public function games(int $id, int $offset = 0, int $wins = 0): JSONResponse {
+		return $this->answer('/' . $id . '/games?' . http_build_query(['offset' => max(0, $offset), 'wins' => $wins ? 1 : 0]));
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm/game/{gid}', requirements: ['gid' => '[A-Za-z0-9]{8}'])]
+	public function game(string $gid): JSONResponse {
+		return $this->answer('/game/' . $gid);
+	}
+
+	private function save(callable $write): JSONResponse {
+		try {
+			return new JSONResponse(['path' => $write($this->session->getUser()?->getUID() ?? '')]);
+		} catch (\Throwable $e) {
+			return new JSONResponse(['detail' => 'Speichern nicht möglich'], 409);
+		}
+	}
+
+	/** Alle Partien eines Großmeisters als eine PGN-Datei. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/gm/{id}/save', requirements: ['id' => '\d{1,10}'])]
+	public function saveAll(int $id): JSONResponse {
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm/' . $id . '/pgn', null, 60);
+		if ($code !== 200 || empty($j['pgn'])) {
+			return new JSONResponse(['detail' => 'Partien nicht verfügbar'], $code === 404 ? 404 : 502);
+		}
+		return $this->save(fn (string $uid) => $this->archive->saveAll($uid, (string)$j['player']['name'], (string)$j['pgn']));
+	}
+
+	/** Eine nachgespielte Partie mit den Erklärungen zu den Schlüsselstellen. notes: {Halbzug: Text} */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/gm/game/{gid}/save', requirements: ['gid' => '[A-Za-z0-9]{8}'])]
+	public function saveGame(string $gid, string $side = 'w', array $notes = []): JSONResponse {
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm/game/' . $gid, null, 20);
+		if ($code !== 200 || empty($j['pgn'])) {
+			return new JSONResponse(['detail' => 'Partie nicht verfügbar'], $code === 404 ? 404 : 502);
+		}
+		return $this->save(fn (string $uid) => $this->archive->saveGame($uid, (string)$j[$side === 'b' ? 'black' : 'white'], $j, $notes));
+	}
+}

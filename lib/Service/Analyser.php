@@ -14,11 +14,15 @@ use Psr\Log\LoggerInterface;
  * und speichert das Ergebnis als Zusammenfassung – gebraucht vom Trainer-Reiter.
  */
 class Analyser {
+	/** Höchstens so viele auffällige Züge je Partie länger rechnen. */
+	private const RECHECK = 8;
+
 	public function __construct(
 		private IDBConnection $db,
 		private LoggerInterface $logger,
 		private IAppConfig $config,
 		private Engine $engine,
+		private Tablebase $tablebase,
 	) {
 	}
 
@@ -149,6 +153,53 @@ class Analyser {
 		return null;
 	}
 
+	/** Exaktes Urteil als Bewertung aus Sicht von Weiß. */
+	private static function exact(int $value, int $sg, array $old, ?string $best): array {
+		return ['cp' => 1500 * $value * $sg, 'mate' => null, 'over' => false, 'stm' => $old['stm'], 'best' => $best];
+	}
+
+	/**
+	 * Auffällige eigene Züge vor der Einordnung nachprüfen: Endspiele exakt, alles andere mit mehr Rechenzeit.
+	 * So wird aus einer flüchtigen Rechnung keine falsche Übung.
+	 * @param string[] $uci
+	 */
+	private function recheck(Stockfish $sf, array $uci, string $my, array $ev): array {
+		$sg = $my === 'w' ? 1 : -1;
+		$opp = $my === 'w' ? 'b' : 'w';
+		$odd = [];
+		for ($i = $my === 'w' ? 0 : 1; $i < count($uci); $i += 2) {
+			if ($ev[$i] === null || $ev[$i + 1] === null) {
+				continue;
+			}
+			$d = $sg * (self::wc($ev[$i]) - self::wc($ev[$i + 1]));
+			if ($d >= 0.1 || (self::mateFor($ev[$i], $my) && !self::mateFor($ev[$i + 1], $my) && $ev[$i + 1]['mate'] !== 0)) {
+				$odd[$i] = $d;
+			}
+		}
+		arsort($odd);
+		$ms = min(1000, 6 * $this->movetime());
+		$deep = $ms >= 2 * $this->movetime() ? self::RECHECK : 0;
+		foreach (array_slice(array_keys($odd), 0, 12) as $i) {
+			[$a, $b] = [$ev[$i], $ev[$i + 1]];
+			$fen = $i >= 20 ? $sf->fen(array_slice($uci, 0, $i)) : null;
+			$tb = $fen ? $this->tablebase->ask($fen, $uci[$i]) : null;
+			if ($tb !== null) {
+				// Ein kurzes Matt zu übersehen bleibt lehrreich, auch wenn die Stellung gewonnen bleibt.
+				$short = self::mateFor($a, $my) && (abs($a['mate']) <= 3 || $tb['after'] < 1);
+				if (!$short) {
+					$ev[$i] = self::exact($tb['before'], $sg, $a, in_array($a['best'], $tb['best'], true) ? $a['best'] : $tb['best'][0]);
+				}
+				if ($b['mate'] !== 0 && !(self::mateFor($b, $opp) && $tb['after'] === -1)) {
+					$ev[$i + 1] = self::exact($tb['after'], $sg, $b, $b['best']);
+				}
+			} elseif ($deep-- > 0) {
+				$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), $ms) ?? $a;
+				$ev[$i + 1] = $sf->evaluate(array_slice($uci, 0, $i + 1), $ms) ?? $b;
+			}
+		}
+		return $ev;
+	}
+
 	/** @param string[] $uci */
 	public function analyseGame(Stockfish $sf, array $uci, string $my): ?array {
 		$uci = array_slice($uci, 0, 160);
@@ -160,6 +211,7 @@ class Analyser {
 		for ($i = 0; $i <= $n; $i++) {
 			$ev[$i] = $sf->evaluate(array_slice($uci, 0, $i), $this->movetime());
 		}
+		$ev = $this->recheck($sf, $uci, $my, $ev);
 		$ph = ['o' => [0, 0, 0, 0], 'm' => [0, 0, 0, 0], 'e' => [0, 0, 0, 0]];
 		$s = ['blun' => 0, 'mist' => 0, 'inacc' => 0, 'mmate' => 0];
 		$mot = ['hang' => 0, 'mate' => 0, 'mated' => 0, 'other' => 0];
@@ -305,7 +357,7 @@ class Analyser {
 					$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
 					$sum = $this->analyseGame($sf, $uci, (string)$r['my_color']) ?? ['err' => 1];
 				} else {
-					[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => trim((string)$r['uci']), 'color' => (string)$r['my_color'], 'ms' => $this->movetime()], 150);
+					[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => trim((string)$r['uci']), 'color' => (string)$r['my_color'], 'ms' => $this->movetime(), 'tb' => Tablebase::enabled($this->config)], 150);
 					if ($code === 422 || $code === 400) {
 						$sum = ['err' => 1];
 					} elseif ($code !== 200 || ($sum = self::clean($j)) === null) {

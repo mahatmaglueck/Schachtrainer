@@ -109,6 +109,7 @@ class PageController extends Controller {
 			'uid' => $this->session->getUser()?->getUID() ?? '',
 			'talk' => $this->session->getUser() !== null && \OCP\Server::get(\OCP\App\IAppManager::class)->isEnabledForUser('spreed', $this->session->getUser()),
 			'webroot' => $this->urls->getWebroot(),
+			'tb' => $tb = \OCA\Schachtrainer\Service\Tablebase::enabled(\OCP\Server::get(\OCP\IAppConfig::class)),
 		]);
 		// Sprachdatei parallel zum Programm laden (die App wählt dieselbe Sprache: eigene Einstellung, sonst Nextcloud)
 		$ui = json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true);
@@ -138,6 +139,9 @@ class PageController extends Controller {
 		$csp->addAllowedWorkerSrcDomain('blob:');
 		foreach (["'self'", 'https://lichess.org', 'https://explorer.lichess.ovh', 'https://api.chess.com'] as $d) {
 			$csp->addAllowedConnectDomain($d);
+		}
+		if ($tb) {
+			$csp->addAllowedConnectDomain('https://tablebase.lichess.org');
 		}
 		$csp->addAllowedFrameAncestorDomain("'self'");
 
