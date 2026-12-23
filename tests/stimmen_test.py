@@ -6,6 +6,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -34,12 +35,15 @@ def bildschirm():
 
 
 def glatt(t):
-    return re.sub(r"[\s„“]|\[[a-z ,]+\]", "", t)
+    # Nach ! und ? fällt das Komma vor „sagt er“ beim Sprechen weg.
+    return re.sub(r"([!?]),", r"\1", re.sub(r"[\s„“]|\[[a-z ,]+\]", "", t))
 
 
 class Sprechliste(unittest.TestCase):
     def test_text_wie_auf_dem_bildschirm(self):
-        soll, ist = bildschirm(), L.lesen()
+        # Saison, Narrenkalender und Prolog vergleicht tests/vorlesen-browser.cjs.
+        soll = bildschirm()
+        ist = {k: t for k, t in L.lesen().items() if k in soll}
         self.assertEqual(list(soll), list(ist), "Jeder Absatz der Hauptgeschichte, in ihrer Reihenfolge")
         self.assertEqual({k for k, t in soll.items() if "{n}" in t}, OHNE_NAMEN)
         for k, teile in ist.items():
@@ -56,6 +60,28 @@ class Sprechliste(unittest.TestCase):
             self.assertLess(sum(len(t) for _, t in teile), 2000, k)
 
 
+class Bestand(unittest.TestCase):
+    def test_nur_gueltige_aufnahmen_angemeldet(self):
+        d = json.loads((L.AUDIO / "aufnahmen.json").read_text(encoding="utf-8"))
+        self.assertEqual(d, L.aufgenommen(), "python3 src/build.py ausführen")
+
+
+class Ordner(unittest.TestCase):
+    def test_jedes_bild_hat_ein_original(self):
+        """Neue Bilder gehören nach figuren/ oder quests/. Was nur in img/hero/ liegt, findet später niemand."""
+        soll = {p.name: p for p in (R / "quests").glob("*.jpg")}
+        for n, f in L.figuren().items():
+            for p in (L.FIGUREN / n).glob("*.jpg"):
+                soll[f"p-{f['id']}" + ("" if p.stem == "portrait" else "-" + p.stem) + ".jpg"] = p
+        ist = {p.name: p for p in (R / "img/hero").glob("*.jpg")}
+        self.assertEqual(set(ist), set(soll))
+        for name, p in soll.items():
+            self.assertEqual(ist[name].read_bytes(), p.read_bytes(), f"{name}: python3 src/build.py ausführen")
+        uebersicht = (R / "quests/README.md").read_text(encoding="utf-8")
+        for p in (R / "quests").glob("*.jpg"):
+            self.assertIn(f"`{p.name}`", uebersicht)
+
+
 class Aufnahme(unittest.TestCase):
     def setUp(self):
         d = tempfile.TemporaryDirectory()
@@ -63,6 +89,10 @@ class Aufnahme(unittest.TestCase):
         alt = L.AUDIO
         L.AUDIO = pathlib.Path(d.name) / "de"
         self.addCleanup(setattr, L, "AUDIO", alt)
+        fig = L.FIGUREN
+        L.FIGUREN = pathlib.Path(d.name) / "figuren"
+        shutil.copytree(fig, L.FIGUREN, ignore=shutil.ignore_patterns("*.mp3", "*.jpg"))
+        self.addCleanup(setattr, L, "FIGUREN", fig)
         os.environ["ELEVENLABS_API_KEY"] = "test"
         self.addCleanup(os.environ.pop, "ELEVENLABS_API_KEY", None)
         self.anfragen = []
@@ -89,6 +119,13 @@ class Aufnahme(unittest.TestCase):
         self.lauf("--los", "--neu", "dorf1-4")
         self.assertEqual(len(self.anfragen), 7)
 
+    def test_stimmprobe_je_figur(self):
+        self.lauf("--los", "probe-ben")
+        self.lauf("--los", "probe-ben")
+        self.assertEqual(len(self.anfragen), 1)
+        self.assertTrue((L.FIGUREN / "ben/stimmprobe.mp3").is_file())
+        self.assertEqual(L.aufgenommen(), {}, "Proben gehören nicht in die App")
+
     def test_abbruch_behaelt_bezahltes(self):
         with self.assertRaises(SystemExit):
             self.lauf("--los", "dorf1", fehler_bei=2)
@@ -103,9 +140,11 @@ class Aufnahme(unittest.TestCase):
         d["dorf1-3"] = "veraltet"
         datei.write_text(json.dumps(d))
         self.assertNotIn("dorf1-3", L.aufgenommen())
+        L.bereinigen()
+        self.assertEqual(json.loads(datei.read_text()), L.aufgenommen())
 
     def test_tippfehler_und_teures_neu(self):
-        for args in (["--los", "dorf9"], ["--los", "--neu"]):
+        for args in (["--los", "dorf9"], ["--los", "--neu"], ["--los", "--neu", "alles"]):
             with self.assertRaises(SystemExit):
                 self.lauf(*args)
         self.assertEqual(self.anfragen, [])

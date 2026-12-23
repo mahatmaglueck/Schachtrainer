@@ -1,12 +1,4 @@
 {
  "modell": "eleven_v4",
- "format": "mp3_44100_64",
- "stimmen": {
-  "erzaehler": "7IGbSwOGmLhPQ20MRU4j",
-  "gustav": "5jIdSiSSiohMO1UsAHnH",
-  "erna": "mszjixAol7ApvbAVze1f",
-  "theo": "M86UWlJXeRGijO9VCCo0",
-  "fridolin": "hNS53a87nievRHqolWbb",
-  "irina": "MIVmZUX4WjGh5HA5IfXo"
- }
+ "format": "mp3_44100_64"
 }

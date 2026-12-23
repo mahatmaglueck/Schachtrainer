@@ -1,11 +1,13 @@
-"""Liest die Sprechliste. Genutzt von aufnehmen.py, src/build.py und tests/stimmen_test.py."""
+"""Liest die Sprechliste und die Liste der Aufnahmen. Genutzt von aufnehmen.py, src/build.py und tests/stimmen_test.py."""
 import hashlib
 import json
 import pathlib
 import re
 
 HIER = pathlib.Path(__file__).resolve().parent
-AUDIO = HIER.parent.parent / "audio" / "de"
+ROOT = HIER.parent.parent
+AUDIO = ROOT / "audio" / "de"
+FIGUREN = ROOT / "figuren"
 
 
 def lesen(pfad=HIER / "sprechliste.txt"):
@@ -26,8 +28,21 @@ def lesen(pfad=HIER / "sprechliste.txt"):
     return liste
 
 
+def figuren():
+    """{Ordner: Inhalt von figur.json}"""
+    return {p.parent.name: json.loads(p.read_text(encoding="utf-8")) for p in sorted(FIGUREN.glob("*/figur.json"))}
+
+
 def besetzung():
-    return json.loads((HIER / "stimmen.json").read_text(encoding="utf-8"))
+    """Modell und Format aus stimmen.json, die Stimmen aus figuren/<Name>/figur.json."""
+    b = json.loads((HIER / "stimmen.json").read_text(encoding="utf-8"))
+    return {**b, "stimmen": {n: f["stimme"]["voice_id"] for n, f in figuren().items() if f.get("stimme")}}
+
+
+def proben():
+    """{Ordner: Teile} für Figuren, deren Stimmprobe eigener Text ist. Sonst nennt „probe“ einen Absatz."""
+    liste = lesen()
+    return {n: [(n, f["stimme"]["probe"])] for n, f in figuren().items() if f.get("stimme") and f["stimme"]["probe"] not in liste}
 
 
 def anfrage(teile, b):
@@ -48,3 +63,14 @@ def aufgenommen():
     b = besetzung()
     return {k: summe(t, b) for k, t in lesen().items()
             if alt.get(k) == summe(t, b) and (AUDIO / f"{k}.mp3").is_file()}
+
+
+def schreiben(stand):
+    (AUDIO / "aufnahmen.json").write_text(json.dumps({k: stand[k] for k in lesen() if k in stand}, indent=1) + "\n", encoding="utf-8")
+
+
+def bereinigen():
+    """Veraltete Einträge streichen. Die App bietet nur an, was in aufnahmen.json steht."""
+    datei, gut = AUDIO / "aufnahmen.json", aufgenommen()
+    if datei.exists() and json.loads(datei.read_text(encoding="utf-8")) != gut:
+        schreiben(gut)

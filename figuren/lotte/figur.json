@@ -1,0 +1,12 @@
+{
+ "name": "Lotte",
+ "id": "lotte",
+ "aussehen": "Das schnellste Mädchen im Dorf, frech, schnell, ehrgeizig. Ein Kind, gesprochen von einer erwachsenen Stimme.",
+ "elo": 600,
+ "spiel": "Das schnellste Mädchen von Bauernhain. Holt gern früh die Dame raus und übersieht hängende Figuren.",
+ "stimme": {
+  "voice_id": "k9PJdX68G1zLohG46Ipi",
+  "beschreibung": "Adult cartoon voice actress, early twenties. High-pitched, very bright, light and bubbly voice, playful and mischievous. Fast, bouncy delivery, cocky and excited, giggling between sentences. Exaggerated animated comedy style. Native Standard German, no accent. Clean studio recording.",
+  "probe": "[cheerfully] Na? Eine Runde? Ich bin heute unschlagbar! [giggles] Wer mehr Enten fängt, gewinnt!"
+ }
+}

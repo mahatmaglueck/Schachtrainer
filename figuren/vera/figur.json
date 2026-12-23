@@ -1,0 +1,12 @@
+{
+ "name": "Vera",
+ "id": "vera",
+ "aussehen": "Dunkler Bob, olivgrüne Wanderjacke, Karte und Kompass. Freundlich, geduldig.",
+ "elo": 1900,
+ "spiel": "Die Wanderin auf dem langen Weg. Sammelt kleine Vorteile und spielt sauber zu Ende.",
+ "stimme": {
+  "voice_id": "SFR9AW6xkvWJlcNFx5ug",
+  "beschreibung": "Vera, a friendly young woman around thirty who wanders a long road every day in a German fairy-tale audio drama. Clear, airy, natural mezzo voice. Even walking pace, patient, kind, with a quiet smile and gentle certainty. Native Standard German, no accent. Clean studio recording.",
+  "probe": "Ich bin Vera. Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt."
+ }
+}

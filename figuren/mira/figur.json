@@ -1,0 +1,12 @@
+{
+ "name": "Mira",
+ "id": "mira",
+ "aussehen": "Großer runder Holzschild, brauner Zopf über der Schulter. Ruhig, wenige Worte.",
+ "elo": 1200,
+ "spiel": "Hüterin der geduldigen Festung. Tauscht gern ab und wartet auf deine Fehler.",
+ "stimme": {
+  "voice_id": "KGr0MAYEQatA0hievGW4",
+  "beschreibung": "Mira, a calm young woman, shield-bearer and guardian of a stone fortress in a German fairy-tale audio drama. Warm, low, grounded alto voice. Speaks slowly with few words, unhurried, patient and quietly confident. Native Standard German, no accent. Clean studio recording.",
+  "probe": "Ich habe keine Eile. Du? Du warst geduldiger als ich. Das passiert selten."
+ }
+}

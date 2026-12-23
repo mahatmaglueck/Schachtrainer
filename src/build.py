@@ -112,11 +112,38 @@ for cid in filter(None, approved):
     strategy.append({**{k: v for k, v in r.items() if v}, "expected_moves": r["expected_moves"], "min_elo": int(r["min_elo"]),
                      "max_elo": int(r["max_elo"]), "is_counterexample": r["is_counterexample"] == "true"})
 learning += "const STRATEGY_CARDS=" + json.dumps(strategy, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
-# Vorlesen: nur Aufnahmen anbieten, die noch zu Text und Stimme passen
+# Vorlesen: Aufnahmen abmelden, die nicht mehr zu Text oder Stimme passen (kein Teil des gebauten Codes)
 import sys
 sys.path.insert(0, os.path.join(ROOT, "tools", "stimmen"))
-from liste import aufgenommen
-learning += "const VL_FILES=" + json.dumps(aufgenommen(), separators=(",", ":")) + ";\n"
+from liste import bereinigen
+bereinigen()
+
+# Figuren und Questbilder: Originale liegen je Figur in figuren/ und in quests/, die App liest img/hero/
+import glob
+from liste import figuren
+for ordner, f in figuren().items():
+    d = os.path.join(ROOT, "figuren", ordner)
+    bilder = sorted(os.path.basename(p) for p in glob.glob(os.path.join(d, "*.jpg")))
+    bilder.sort(key=lambda b: b != "portrait.jpg")
+    for b in bilder:
+        shutil.copyfile(os.path.join(d, b), os.path.join(ROOT, "img/hero", f"p-{f['id']}" + ("" if b == "portrait.jpg" else "-" + b[:-4]) + ".jpg"))
+    s = f.get("stimme")
+    if s and os.path.isfile(os.path.join(ROOT, "audio/de", s["probe"] + ".mp3")):
+        shutil.copyfile(os.path.join(ROOT, "audio/de", s["probe"] + ".mp3"), os.path.join(d, "stimmprobe.mp3"))
+    t = f"# {f['name']}\n\n<!-- Erzeugt von src/build.py aus figur.json. Dort ändern. -->\n\n{f['aussehen']}\n"
+    if f.get("elo"):
+        t += f"\n**Elo:** {f['elo']}\n"
+    if f.get("spiel"):
+        t += f"\n**In der App:** {f['spiel']}\n"
+    if bilder:
+        t += "\n## Bilder\n\n| " + " | ".join(b[:-4] for b in bilder) + " |\n|" + "---|" * len(bilder) + "\n| " + " | ".join(f'<img src="{b}" width="140" alt="">' for b in bilder) + " |\n"
+    if s:
+        t += f"\n## Stimme\n\n[Stimmprobe anhören](stimmprobe.mp3)\n\n- ElevenLabs-Kennung: `{s['voice_id']}`\n- Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:\n\n> {s['beschreibung']}\n"
+    else:
+        t += "\n## Stimme\n\nKeine eigene.\n"
+    wr(f"figuren/{ordner}/README.md", t)
+for p in glob.glob(os.path.join(ROOT, "quests", "*.jpg")):
+    shutil.copyfile(p, os.path.join(ROOT, "img/hero", os.path.basename(p)))
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))

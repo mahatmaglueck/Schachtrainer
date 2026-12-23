@@ -50,7 +50,7 @@ Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Ho
 | Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | Gegenantwort: „Welche Antwort könnte Ihren Plan widerlegen?“ | fragt in Sie-Form nach der Gegenantwort | 8 Züge Repertoire, dann Sieg |
 | Irina | dunkelblauer Mantel, silberne Brosche, „eisern“, sieht aus wie 25: Im Turm vergeht für sie keine Zeit | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | lässt die Stellung selbst beurteilen | Gewinn im Endspiel |
 
-**Regel:** Eine neue Figur braucht ein Porträt (`img/hero/p-<id>.jpg`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
+**Regel:** Eine neue Figur braucht einen Ordner in `figuren/` mit `figur.json` und `portrait.jpg`, Szenenbilder gehören nach `quests/` (Anleitung: `figuren/README.md`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
 
 ## 4. Aufbau einer Reise
 
@@ -86,7 +86,7 @@ Neue Kapitel sind ein Eintrag im Format von `HCH` (`src/app/30-held-basis.js`):
 Aufgabentypen (`task.type`): `read` (nur lesen), `play` (eine Partie), `count` (`m`: `tac` Taktik mit Themen `th`, `own` eigene Fehler, `end` Endspiel `eg`, `line` Eröffnung mit `rep`), `duel` (`bot`, `need`: `win`/`face`, `tc`, optional `req`).
 Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
-Texte der Hauptgeschichte stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` vergleicht sie.
+Texte der Hauptgeschichte, der Saison, des Narrenkalenders und des Prologs stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie.
 
 ## 6. Wiederholbare Formate (das „Unendlich“)
 

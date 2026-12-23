@@ -1,0 +1,12 @@
+{
+ "name": "Turmalin",
+ "id": "turm",
+ "aussehen": "Nachtblaue Kapuzenrobe, Ring mit dunkelrotem Stein. Leise, feierlich.",
+ "elo": 2400,
+ "spiel": "Der Meister im Turm hinter den Nebelbergen. Spielt fast immer den stärksten Zug.",
+ "stimme": {
+  "voice_id": "a9qRB27DeMLo9eslrh2L",
+  "beschreibung": "Turmalin, the mysterious ageless master in a black tower, wearing a midnight-blue hooded robe, in a German fairy-tale audio drama. Deep, soft, velvety male voice. Very quiet and solemn, slow with long pauses, dignified, almost kind, never threatening. Native Standard German, no accent. Clean studio recording.",
+  "probe": "[softly, solemn] Du musst nicht gewinnen. Du musst nur alles zeigen, was du gelernt hast."
+ }
+}
