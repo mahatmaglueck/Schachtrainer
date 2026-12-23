@@ -94,6 +94,12 @@ class PageController extends Controller {
 	#[NoCSRFRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/frame')]
 	public function frame(): DataDisplayResponse {
+		// Vor den ersten Anfragen der App: Kennt Nextcloud nach einem Update schon alle Adressen?
+		try {
+			\OCP\Server::get(\OCA\Schachtrainer\Service\FreshRoutes::class)->check();
+		} catch (\Throwable $e) {
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Adressen nicht aufgefrischt', ['app' => Application::APP_ID, 'exception' => $e]);
+		}
 		$nonce = base64_encode(random_bytes(18));
 		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
 		$cfg = json_encode([

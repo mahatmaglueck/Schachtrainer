@@ -29,6 +29,7 @@
 - Deinen Spruch änderst du, indem du ihn antippst. Der Stift entfällt.
 - Live gegen Lichess-Gegner spielen, direkt in der Nextcloud: unter „Spielen → Plattformen → Lichess“ einen Gegner suchen oder jemanden herausfordern. Mit Uhr, Remis, Aufgeben und automatischem Wiederverbinden. Während der Partie sind Trainer, Tipps, Engine und alle anderen Bereiche gesperrt, danach kannst du sie analysieren.
 - Spielkonten: Mit einem Klick bei Lichess anmelden. Dein Passwort gibst du nur auf lichess.org ein, die Freigabe liegt verschlüsselt in deiner Nextcloud und gilt auf allen deinen Geräten. Ein Namensfeld für Lichess gibt es nicht mehr, dein Name kommt aus der Anmeldung. Trennen geht jederzeit.
+- Anmeldung bei Lichess: Nach einem Update kennt deine Nextcloud neue Funktionen sofort. Scheitert die Anmeldung, steht da, ob es an Lichess oder an deiner Nextcloud liegt.
 - Statt 43 verschiedener Fenster gibt es nur noch vier: Neue Partie, Person wählen, Bestätigen und Teilen. Alle schließen mit Escape oder Kreuz. Rückfragen sehen überall gleich aus, „Abbrechen“ ist vorausgewählt, Endgültiges ist rot.
 - Eröffnungen exportieren ist eine Seite mit Rückweg.
 - Protokoll und Einstellungen sind Seiten mit Rückweg. Eine Erklärung lässt sich direkt unter dem Brett melden, die Stellung bleibt dabei sichtbar. Escape auf einer Seite setzt die Partieanalyse darunter nicht mehr zurück.

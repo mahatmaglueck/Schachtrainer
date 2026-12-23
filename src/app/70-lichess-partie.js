@@ -29,7 +29,7 @@ function lgPage(name){
  if(name){LG.o.one=true;LG.o.name=name}
  LG.note=''
  hjPage('lgw','Lichess','<div id="lgBody"></div>',lgCancel,T('tab.play'))
- LI.known=null;lgPaint();liLoad().then(lgPaint).catch(e=>{stErr(e);LG.note=T('li.fail');lgPaint()})
+ LI.known=null;lgPaint();liLoad().then(lgPaint).catch(e=>{stErr(e);LG.note=T(liWhy(e));lgPaint()})
 }
 function lgPaint(){
  const el=$('lgBody'),o=LG.o
