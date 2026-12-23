@@ -57,9 +57,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
   HJ.open=null
   setView('held')
  })
- await page.locator('#hjAtlas .actor').waitFor({timeout:5000})
- assert.match(await page.locator('#hjAtlas .actor').innerText(),/Theo/)
- const action=await page.locator('#hjAtlas [data-a=enter]').boundingBox()
+ await page.locator('#hjAtlas .stop.hero').waitFor({timeout:5000})
+ const action=await page.locator('#hjAtlas .stop.hero').boundingBox()
  const nav=await page.locator('#sw').boundingBox()
  assert.ok(action.y+action.height<=nav.y)
  await page.setViewportSize({width:320,height:680})

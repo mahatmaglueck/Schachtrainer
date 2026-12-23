@@ -63,7 +63,24 @@ function spLearningResult(g,my,goal){
  }
  return ''
 }
+/* Der nächste Gegner der Hauptgeschichte: das erste offene Duell ab der Szene, die gerade dran ist. */
+function spNext(){
+ const now=hjActive()
+ if(!now)return null
+ const at=HCH.findIndex(c=>c.steps.includes(now)),steps=HCH.slice(at).flatMap(c=>c.steps),duel=steps.slice(steps.indexOf(now)).find(s=>s.task.type==='duel'&&!HJ.s.done[s.k])
+ const c=duel&&allOpp().find(x=>x.id===duel.task.bot)
+ return c?{c,duel,ch:HCH[at],no:at+1}:null
+}
+// Großes Bild statt Startkachel. Es führt in die Reise, genau an die Stelle, an der man ist.
+function spHero(n){
+ return`<button type="button" class="tdreise spHero" data-sp="next" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 10%,var(--art-sky8a230) 88%),url('${esc(HJ_IMG+n.duel.k)}.jpg')"><small>${esc(T('sp.next'))}</small><b>${esc(n.c.n)}</b><i>${esc(HJT('chapter')+' '+n.no+' · '+HL(n.ch,'t'))}</i><span class="btn pri">${esc(spS('Zur Reise','To the journey'))} ${icon('chevron','tdRight')}</span></button>`
+}
 function spCard(){
+ const next=spNext()
+ if(next){
+  const c=spRaw()?null:spCand()
+  return spHero(next)+(c?spAim():'')+`<div class="spbtns spQuick">${c?`<button class="btn" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button>`:''}<button class="btn" data-sp="setup">${esc(c?spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'):spS('Neue Partie einrichten','Set up a new game'))}</button></div>`+(c?spRec(c):'')
+ }
  const R=spRaw(),rc=R&&spOpp(R.c);
  if(R&&spOk(rc)){
   const n=R.m.length,mine=(n%2==0?'w':'b')==R.side,mv=Math.floor(n/2)+1,left=R.tc&&R.tc!='off'&&R.ck&&R.ck[R.side]!=null?ckFmt(R.ck[R.side]):'';
@@ -200,7 +217,7 @@ function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spS
   if(key&&!st.contains(document.activeElement))st.querySelector(key)?.focus({preventScroll:true})
  }else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
 function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;
- SPV.back=null;if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
+ SPV.back=null;if(k=='next'){const n=spNext();if(n)hjStory(n.ch.id)}else if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
  else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc))}})}
 function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').querySelector(a);if(x)x.focus()};
  st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});

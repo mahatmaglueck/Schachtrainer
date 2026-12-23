@@ -13,6 +13,9 @@
 - Nach einem falschen Taktikzug zeigt das Brett die Antwort des Gegners, wenn sie mattsetzt oder Material gewinnt: gestrichelt dein Versuch, rot die Antwort. Die allgemeine Frage kommt nur noch, wenn es keine solche Antwort gibt.
 - Tipp, Chat, Notiz und die Frage nach dem Plan stehen jetzt unter dem Brett statt in einem Fenster darüber. Das Brett bleibt frei, du kannst weiterziehen. Eine angefangene Notiz bleibt erhalten, auch wenn du nicht auf „Speichern“ tippst.
 - Die KI-Erklärung führt in drei kurzen Schritten unter dem Brett durch: wählen, Anleitung kopieren, Antwort einfügen. Ein Fenster öffnet sich nicht mehr.
+- „Heute“: Deine nächste Aufgabe füllt auf dem Handy die ganze Breite. Ein Pfeil zeigt, wenn dahinter weitere warten.
+- „Spielen“ beginnt mit einem großen Bild deines nächsten Gegners aus der Geschichte und führt genau dorthin. Eine laufende Partie steht vorn in der Reihe „Bots“.
+- „Reise“: Tippe auf deinen Helden, und du bist mitten in der Szene, die gerade dran ist. Die Kachel unter der Karte entfällt, die Karte ist dafür größer.
 - Statt 43 verschiedener Fenster gibt es nur noch vier: Neue Partie, Person wählen, Bestätigen und Teilen. Alle schließen mit Escape oder Kreuz. Rückfragen sehen überall gleich aus, „Abbrechen“ ist vorausgewählt, Endgültiges ist rot.
 - Eröffnungen exportieren ist eine Seite mit Rückweg.
 - Protokoll und Einstellungen sind Seiten mit Rückweg. Eine Erklärung lässt sich direkt unter dem Brett melden, die Stellung bleibt dabei sichtbar. Escape auf einer Seite setzt die Partieanalyse darunter nicht mehr zurück.
