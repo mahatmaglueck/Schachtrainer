@@ -1,4 +1,4 @@
-"""Liest die Sprechliste. Genutzt von aufnehmen.py, src/build.py und tests/stimmen_test.py."""
+"""Liest die Sprechliste und die Liste der Aufnahmen. Genutzt von aufnehmen.py, src/build.py und tests/stimmen_test.py."""
 import hashlib
 import json
 import pathlib
@@ -48,3 +48,14 @@ def aufgenommen():
     b = besetzung()
     return {k: summe(t, b) for k, t in lesen().items()
             if alt.get(k) == summe(t, b) and (AUDIO / f"{k}.mp3").is_file()}
+
+
+def schreiben(stand):
+    (AUDIO / "aufnahmen.json").write_text(json.dumps({k: stand[k] for k in lesen() if k in stand}, indent=1) + "\n", encoding="utf-8")
+
+
+def bereinigen():
+    """Veraltete Einträge streichen. Die App bietet nur an, was in aufnahmen.json steht."""
+    datei, gut = AUDIO / "aufnahmen.json", aufgenommen()
+    if datei.exists() and json.loads(datei.read_text(encoding="utf-8")) != gut:
+        schreiben(gut)

@@ -56,6 +56,12 @@ class Sprechliste(unittest.TestCase):
             self.assertLess(sum(len(t) for _, t in teile), 2000, k)
 
 
+class Bestand(unittest.TestCase):
+    def test_nur_gueltige_aufnahmen_angemeldet(self):
+        d = json.loads((L.AUDIO / "aufnahmen.json").read_text(encoding="utf-8"))
+        self.assertEqual(d, L.aufgenommen(), "python3 src/build.py ausführen")
+
+
 class Aufnahme(unittest.TestCase):
     def setUp(self):
         d = tempfile.TemporaryDirectory()
@@ -103,6 +109,8 @@ class Aufnahme(unittest.TestCase):
         d["dorf1-3"] = "veraltet"
         datei.write_text(json.dumps(d))
         self.assertNotIn("dorf1-3", L.aufgenommen())
+        L.bereinigen()
+        self.assertEqual(json.loads(datei.read_text()), L.aufgenommen())
 
     def test_tippfehler_und_teures_neu(self):
         for args in (["--los", "dorf9"], ["--los", "--neu"]):

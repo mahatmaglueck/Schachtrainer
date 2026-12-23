@@ -8,7 +8,7 @@
 
 Der Schlüssel kommt aus der Umgebungsvariable ELEVENLABS_API_KEY und gehört nie ins Repo.
 Jede Anfrage kostet Guthaben. Deshalb: nichts doppelt, kein zweiter Versuch, beim ersten Fehler Schluss.
-Danach python3 src/build.py ausführen, sonst kennt die App die neuen Dateien nicht.
+Die App liest audio/de/aufnahmen.json beim Öffnen, neu gebaut werden muss nichts.
 """
 import argparse
 import json
@@ -51,8 +51,7 @@ def main(argv=None, hole=hole):
     if not key:
         sys.exit("ELEVENLABS_API_KEY fehlt.")
     L.AUDIO.mkdir(parents=True, exist_ok=True)
-    datei = L.AUDIO / "aufnahmen.json"
-    stand = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
+    stand = dict(da)
     for k in offen:
         try:
             ton = hole(L.anfrage(alle[k], b), b["format"], key)
@@ -65,7 +64,7 @@ def main(argv=None, hole=hole):
         (L.AUDIO / f"{k}.mp3").write_bytes(ton)
         stand[k] = L.summe(alle[k], b)
         # Nach jedem Absatz sichern: Bezahltes geht bei einem Abbruch nicht verloren.
-        datei.write_text(json.dumps({x: stand[x] for x in alle if x in stand}, indent=1) + "\n", encoding="utf-8")
+        L.schreiben(stand)
         print("fertig:", k, flush=True)
 
 

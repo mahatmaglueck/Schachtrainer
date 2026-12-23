@@ -1,8 +1,10 @@
 /* ================= Vorlesen =================
    Spielt die fertigen Aufnahmen einer Szene Absatz für Absatz (audio/de/, erzeugt von tools/stimmen/).
-   VL_FILES kommt aus src/build.py: Absatz → Prüfsumme, nur Aufnahmen, die noch zum Text passen.
+   VL_FILES ist audio/de/aufnahmen.json, geliefert vom PageController: Absatz → Prüfsumme. Nicht Teil des gebauten
+   Codes, damit neue Aufnahmen keinen anderen Pull-Request stören. src/build.py streicht veraltete Einträge.
    Der Knopf erscheint nur auf Deutsch und nur, wenn die ganze Szene aufgenommen ist. Startet nie von selbst.
    Abschnitte tragen data-vl, der Knopf data-vlplay. Wird die Karte neu gezeichnet, läuft der Ton weiter. */
+const VL_FILES=window.__NC?.voices||{}
 const VL_END={out:'out',outLose:'lose',outOther:'other'}
 const VL={au:null,k:null,id:null}
 function vlOutcome(s,result){return s.outOther&&['loss','draw'].includes(result)?'outOther':s.task.need==='face'&&result==='loss'?'outLose':'out'}
