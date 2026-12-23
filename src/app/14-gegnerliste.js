@@ -2,8 +2,15 @@
 const OF={spiel:ls.get('ot-of-spiel','all'),gegner:ls.get('ot-of-gegner','all')};
 const OFS=[['all','Alle'],['fav','Favoriten'],['bot','Nachgebaut'],['own','Eigene'],['std','Eingebaut']];
 function oppFilter(c,f){return f=='all'||(f=='fav'&&FAVS.has(c.id))||(f=='bot'&&c.bot)||(f=='own'&&c.custom)||(f=='std'&&!c.bot&&!c.custom)}
-function oTab(ctx,t){const p=ctx=='spiel'?'so':'go';$(p+'tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$(p+'-list').classList.toggle('hide',t!='list');$(p+'-add').classList.toggle('hide',t!='add');if(ctx=='spiel'){$('so-live').classList.toggle('hide',t!='live');if(t=='live')liveInfo();$('so-friends').classList.toggle('hide',t!='friends');if(t=='friends')mtList();else if(mode=='match')mtStop()}if(t=='add'){$(p+'-add').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild()}}
-$('sotabs').querySelectorAll('button').forEach(b=>b.onclick=()=>oTab('spiel',b.dataset.t));
+// Spielen hat keine Reiter mehr: „list“ ist die Übersicht, „friends“ die Unterseite für Partien mit Menschen.
+function oTab(ctx,t){
+ const sp=ctx=='spiel',p=sp?'so':'go'
+ if(sp&&!['friends','add'].includes(t))t='list'
+ if(!sp)$('gotabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==t))
+ $(p+'-list').classList.toggle('hide',t!='list');$(p+'-add').classList.toggle('hide',t!='add')
+ if(sp){$('so-friends').classList.toggle('hide',t!='friends');if(t=='friends')mtList();else if(mode=='match')mtStop()}
+ if(t=='add'){$(p+'-add').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild()}
+}
 $('gotabs').querySelectorAll('button').forEach(b=>b.onclick=()=>oTab('gegner',b.dataset.t));
 $('newchar2').onclick=()=>openEditor(null);
 function oppRow(c,ctx,curId){

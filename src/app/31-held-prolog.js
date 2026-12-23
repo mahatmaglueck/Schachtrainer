@@ -95,18 +95,22 @@ function hjProSpot(sc){
  show();
 }
 
-function hjRender(){JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
+function hjRender(){
+ // Vor dem Entfernen der Karte ablesen, sonst rutscht die Seite um ihre Höhe.
+ const top=window.scrollY
+ JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
  const el=$('hview');if(!el)return;
- const special=el.querySelector('[data-special]:focus')?.dataset.special
- const focused=el.querySelector('[data-mg]:focus')?.dataset.mg
- const restore=()=>{if(special)el.querySelector('[data-special="'+special+'"]')?.focus({preventScroll:true});if(focused)el.querySelector('[data-mg="'+focused+'"]')?.focus({preventScroll:true})}
+ // Nachgeladene Daten zeichnen neu. Der Fokus bleibt auf derselben Karte.
+ const td=el.querySelector('[data-td]:focus')?.dataset.td
+ const drawn=[HJ.mgIntro,HJ.open,!!HJ.diary].join(),y=JR.drawn===drawn?top:0;JR.drawn=drawn
+ const restore=()=>{if(!jrRestore(el)&&!SEITEN.stack.length)window.scrollTo(0,y);if(td&&!el.contains(document.activeElement))el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true})}
  if(HJ.mgIntro&&MG[HJ.mgIntro]){nbIntro(el,HJ.mgIntro);return}
  HJ.mgIntro=null
  if(HJ.open){
   const chapter=HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null)
   hjRenderCh(el,chapter)
-  if(chapter)nbList(el,chapter.id)
+  if(chapter)jrShelves(el,[['jrSide',T('jr.mini'),jrMinis(chapter.id)]])
   restore()
   return
  }
@@ -119,7 +123,7 @@ function hjBind(el){
 }
 function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
- const a=c.side?hjSideActive(c):hjActive();let h=`<button class="btn hjback" id="hjback">${esc(HJ.diary?T('journey.diary'):ls.get('ot-journey-view')==='classic'?T('journey.chapters'):HJT('back'))}</button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${c.side?esc(hjSideLbl(c)):HJT('chapter')+' '+(HCH.indexOf(c)+1)}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>`;
+ const a=c.side?hjSideActive(c):hjActive();let h=`<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(HJ.diary?T('journey.diary'):T('tab.hero'))}</span></button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${c.side?esc(hjSideLbl(c)):HJT('chapter')+' '+(HCH.indexOf(c)+1)}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>${hjChapterSkills(c)}`;
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>${icon('lock')} ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
@@ -141,8 +145,7 @@ function hjRenderCh(el,c){
  }
  el.innerHTML=h;hjImgs(el);hjBind(el);
  $('hjback').onclick=()=>{
-  HJ.open=null;hjRender()
-  if(c.side&&!c.nar)$('jrSpecial')?.querySelector('[data-hjch="'+c.id+'"]')?.focus()
+  HJ.open=null;JR.at[jrKey()]||={td:(c.side?'ev-':'ch-')+c.id,y:0};hjRender()
  };
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));

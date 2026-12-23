@@ -54,10 +54,7 @@ function epStart(item){
  window.scrollTo({top:0,behavior:'instant'})
 }
 function epBack(){
- const kind=epRun?.kind
- goTab('held')
- const button=$('jrSpecial')?.querySelector('[data-special="'+kind+'"]')||$('epHead')
- if(button){button.focus({preventScroll:true});button.scrollIntoView({block:'center'})}
+ jrReturn('ep-'+epRun?.kind,'jrSpecial')
 }
 function epProgress(run,ok){
  run.story=''
@@ -65,11 +62,12 @@ function epProgress(run,ok){
  if(!item){run.done=true;return}
  if(ok&&item.kind==='episode'&&item.solved>run.solved)run.story=epPart(item,item.done?2:1)
  run.solved=item.solved;run.done=item.done
- $('trainingLabel').textContent=T('journey.tasks',{n:item.solved,total:item.kind==='episode'?2:3})
+ $('trainingLabel').textContent=T('journey.tasks',{n:item.solved,total:epSize(item)})
 }
 function epPortrait(item){
  return hjImg('p-'+item.who,icon('map'),[ART.sky62,ART.sky29],'sm')
 }
+const epSize=item=>item.kind==='episode'?2:3
 const epAction=item=>item.done?HJT('close'):item.solved?T('journey.resume'):T('ng.go')
 function epHTML(item){
  const parts=[0]
@@ -79,32 +77,16 @@ function epHTML(item){
  ${item.plot===0&&item.th==='fork'&&!item.done?`<p>${esc(T('episode.fork'))}</p>`:''}
  <p class="hint">${esc(tvTheme(item.th))} · ${esc(T('journey.tasks',{n:Math.min(2,item.solved),total:2}))}</p>`
 }
+// Erst die Geschichte, dann das Brett. Seite mit Rückweg, kein Fenster.
 function epRead(item){
- const w=hjModal('epBook',esc(item.t),`<div class="epLead">${epPortrait(item)}</div>${epHTML(item)}<button type="button" class="btn pri" id="epGo">${esc(epAction(item))}</button>`)
+ const quest=item.kind==='quest'
+ const w=hjPage('epBook',esc(item.t),`<div class="epLead">${epPortrait(item)}</div>${quest?`<p>${esc(item.s)}</p><p class="hint">${esc(tvTheme(item.th))} · ${esc(T('journey.tasks',{n:Math.min(3,item.solved),total:3}))}</p>`:epHTML(item)}<button type="button" class="btn pri" id="epGo">${esc(epAction(item))}</button>`,()=>{delete JR.at['']},T('tab.hero'))
  hjImgs(w)
  $('epGo').onclick=()=>{
+  const at=JR.at['']
   w.__close()
-  if(item.key!==hjToday()){hjRender();return}
+  if(!item.done&&at)JR.at['']=at
+  if(!quest&&item.key!==hjToday()){hjRender();return}
   if(!item.done)epStart(item)
  }
-}
-function epList(el){
- const section=document.createElement('section')
- section.id='jrSpecial'
- section.innerHTML=`<h3 class="gl-h" id="epHead" tabindex="-1">${icon('target')} <span>${esc(T('journey.special'))}</span></h3><div class="jrExtra"></div>`
- const list=section.querySelector('.jrExtra')
- function add(item){
-  const button=document.createElement('button')
-  button.type='button';button.className='hjch nb';button.dataset.special=item.kind
-  button.innerHTML=`${item.who?epPortrait(item):icon('puzzle')}<span class="hjcht"><b>${item.done?icon('check')+' ':''}${esc(item.t)}</b><small>${esc(item.s)}</small>${item.teaser&&!item.done?`<small class="jrTeaser">${esc(item.teaser)}</small>`:''}</span>`
-  button.onclick=()=>item.kind==='episode'?epRead(item):epStart(item)
-  list.appendChild(button)
- }
- if(stgCur()>=2)epTasks().forEach(add)
- for(const entry of nbItems().filter(e=>e.kind==='season')){
-  list.insertAdjacentHTML('beforeend',nbTile(entry))
- }
- if(!list.children.length)return
- mobileDetails(list,'specialChoices',section.querySelector('h3'))
- el.appendChild(section)
 }

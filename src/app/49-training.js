@@ -154,6 +154,8 @@ function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
  if(v!=='heute')TDL.open=null
  if(['heute','held','coach','spiel'].includes(v))TR.back=null
+ if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
+ if(v!=='held')JR.drawn=''
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -172,11 +174,8 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- if(v==='taktik'&&TC.inject?.lp?.travel){
-  $('trainingBack').textContent=T('journey.side')
-  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
- }else if(v==='taktik'&&epRun){
-  $('trainingBack').textContent=T('journey.special')
+ if(v==='taktik'&&epRun){
+  $('trainingBack').textContent=T('tab.hero')
   $('trainingBack').onclick=epBack
   $('trainingLabel').textContent=epRun.t
  }else $('trainingBack').onclick=()=>goTab('train')
@@ -227,7 +226,7 @@ function bellPracticeItem(kind){
  return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
   s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
 }
-/* ---------- Die Seite: Wiederholen · Üben · Grundlagen · Anwendung ----------
+/* ---------- Die Seite: Wiederholen · Üben · Grundlagen · Anwendung · Frei üben ----------
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Der Tagesplan steht nur auf „Heute“. */
 const TR={back:null,shelf:{}}
 // Immer aus der Sicht der Seite, die ziehen muss
@@ -278,16 +277,19 @@ function trainingRender(el,av){
  const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
  const groups=[
   ['trRepeat',T('train.repeat'),repeats],['trLessons',T('tr.practise'),trLessons()],
-  ['trBasics',T('train.g.basics'),options.filter(o=>o.group==='basics')],['trApply',T('train.g.apply'),options.filter(o=>o.group==='apply')]
+  ['trBasics',T('train.g.basics'),options.filter(o=>o.group==='basics')],['trApply',T('train.g.apply'),options.filter(o=>o.group==='apply')],
+  ['trFree',T('jr.free'),lessonFree(),T('jr.unrated')]
  ]
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
  ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:''}
- <div class="tdcolumns" id="trainingFree">${groups.map(([id,t,items])=>tdGroup(id,t,items,true)).join('')}</div>
+ <div class="tdcolumns" id="trainingFree">${groups.map(([id,t,items,note])=>tdGroup(id,t,items,true,note)).join('')}</div>
  ${offer&&first?.[0]!=='lpProbe'?`<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running?'lp.resume':'prof.begin'))} ${icon('chevron','tdRight')}</button></p>`:''}`
  const items=new Map(groups.flatMap(g=>g[2]).map(x=>[x.id,x]))
  el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
   tdShelfSave(el,TR.shelf);TR.back={td:b.dataset.td,y:window.scrollY}
   trainingLaunch({go:items.get(b.dataset.td).go})
+  // Nur ein Dialog darüber: Es gibt keinen Rückweg zu merken.
+  if(view==='training')TR.back=null
  })
  tdShelfOpen(el,TR.shelf);stgApply()
  if(bell)$('bellPractice').onclick=()=>{

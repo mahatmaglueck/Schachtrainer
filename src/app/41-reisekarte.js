@@ -118,7 +118,7 @@ function markup(){
  if(home)return map+`</div><div class="homeStep" aria-live="polite">
   <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
   ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
- // Nebenabenteuer stehen in der gemeinsamen Liste unter der Karte (nbList), nicht zusätzlich in der Karte.
+ // Nebenabenteuer stehen in ihrer Reihe unter der Karte (jrShelves), nicht zusätzlich in der Karte.
  return map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
  <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
 }
