@@ -2,6 +2,7 @@
 
 Quellen: https://ratings.fide.com (Spielerliste) und https://database.lichess.org/#broadcasts (CC BY-SA 4.0).
 Gespeichert werden nur Partien, in denen beide Spieler eine FIDE-Nummer haben und mindestens einer Großmeister ist.
+Antwortet die FIDE nicht, kommen die Großmeister aus den Titeln in den Partien. Land und Jahrgang folgen mit der Liste.
 Laden läuft als eigener Prozess (python3 gm.py), damit Züge und Gegnerbau nicht warten. Ein Abbruch schadet nicht:
 Fertige Monate sind vermerkt, der nächste Lauf macht dort weiter.
 """
@@ -26,6 +27,7 @@ LIST_URL = os.environ.get("BROADCAST_LIST_URL", "https://database.lichess.org/br
 GM_DB = os.environ.get("GM_DB", os.path.join(os.path.dirname(os.environ.get("DB_PATH", "/data/schach.db")) or ".", "gm.db"))
 UA = "Schachtrainer-Engine (https://github.com/mahatmaglueck/Schachtrainer)"
 WEEK = 7 * 86400
+TITLE_MONTHS = 3  # So viele Partiedateien ersetzen die FIDE-Liste, wenn nur Spieler gefragt sind.
 PAGE = 30
 SOURCE = {"players": "FIDE", "games": "Lichess Broadcasts", "license": "CC BY-SA 4.0",
           "url": "https://database.lichess.org/#broadcasts"}
@@ -44,7 +46,7 @@ CREATE TABLE IF NOT EXISTS gm_meta(k TEXT PRIMARY KEY, v TEXT);
 ONLINE = re.compile(r"\bonline\b|titled (tuesday|arena|cup)|chess\.com|chess24|lichess|champions chess tour|speed chess|\b(chess ?)?960\b|"
                     r"freestyle|fischer.?random|\bblindfold\b", re.I)
 TAG = re.compile(r'^\[(\w+) "(.*)"\]\s*$')
-TOKEN = re.compile(r"\{([^}]*)\}|\d+\.(?:\.\.)?|\$\d+|(1-0|0-1|1/2-1/2|\*)|([KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)|(\()|\S+")
+TOKEN = re.compile(r"\{([^}]*)\}|\d+\.(?:\.\.)?|\$\d+|(1-0|0-1|1/2-1/2|\*)|([KQRBN]?[a-h]?[1-8]?x?[a-h][1-8](?:=[QRBN])?[+#]?|O-O(?:-O)?[+#]?)[!?]{0,2}|(\()|\S+")
 EVAL = re.compile(r"\[%eval (#?-?\d+(?:\.\d+)?)")
 
 
@@ -82,6 +84,30 @@ def read_players(fileobj):
                         num(t.get("rapid_rating")), num(t.get("blitz_rating")), num(t.get("birthday")), int("i" in t.get("flag", ""))))
         root.clear()
     return out
+
+
+def read_titles(stream):
+    """Großmeister aus den Köpfen der Partien, falls die FIDE-Liste fehlt. Es zählt die Elo der neuesten Partie,
+    eine Partie mit langer Bedenkzeit geht vor. Land und Jahrgang stehen dort nicht."""
+    out, tags = {}, {}
+
+    def flush():
+        event = tags.get("BroadcastName", "") + " " + tags.get("Event", "")
+        if ONLINE.search(event) or tags.get("Variant", "Standard") != "Standard":
+            return
+        rank = (speed_of(tags.get("TimeControl")) == "classical", tags.get("Date", ""))
+        for side in ("White", "Black"):
+            pid, name = num(tags.get(side + "FideId")), tags.get(side, "")
+            if tags.get(side + "Title") == "GM" and pid and name and (pid not in out or rank >= out[pid][0]):
+                out[pid] = (rank, (pid, name, fold(name), "", num(tags.get(side + "Elo")), 0, 0, 0, 0))
+    for line in stream:
+        m = TAG.match(line.rstrip("\n")) if line[:1] == "[" else None
+        if m:
+            tags[m[1]] = m[2].replace('\\"', '"').replace("\\\\", "\\")
+        elif line.strip() and tags:
+            flush()
+            tags = {}
+    return [r for _, r in out.values()]
 
 
 def speed_of(tc):
@@ -198,12 +224,35 @@ def fetch(client, url, path):
     raise RuntimeError("Zu viele Anfragen, bitte später erneut laden")
 
 
-def load_month(c, path, month, gms):
+def unpack(f):
     import zstandard
+    return io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(f), encoding="utf-8", errors="replace")
+
+
+def load_titles(c, path):
+    """Großmeister aus einer Partiedatei ergänzen. Bekannte bleiben, denn die neuesten Dateien kommen zuerst."""
+    with open(path, "rb") as f:
+        rows = read_titles(unpack(f))
+    c.executemany("INSERT OR IGNORE INTO gm_players VALUES(?,?,?,?,?,?,?,?,?)", rows)
+    c.commit()
+    return {r[0] for r in rows}
+
+
+def load_players(c, client, tmp):
+    fetch(client, FIDE_URL, tmp)
+    with zipfile.ZipFile(tmp) as z, z.open(next(n for n in z.namelist() if n.lower().endswith(".xml"))) as f:
+        rows = read_players(f)
+    if len(rows) < 1 or len(rows) < c.execute("SELECT COUNT(*) FROM gm_players").fetchone()[0] // 2:
+        raise RuntimeError("Die FIDE-Liste ist unvollständig")
+    c.executemany("INSERT OR REPLACE INTO gm_players VALUES(?,?,?,?,?,?,?,?,?)", rows)
+    meta(c, players_at=int(time.time()), note="")
+
+
+def load_month(c, path, month, gms):
     n, batch = 0, []
     sql = "INSERT OR REPLACE INTO gm_games VALUES(" + ",".join("?" * 17) + ")"
     with open(path, "rb") as f:
-        for r in read_games(io.TextIOWrapper(zstandard.ZstdDecompressor().stream_reader(f), encoding="utf-8", errors="replace"), gms):
+        for r in read_games(unpack(f), gms):
             batch.append(r)
             n += 1
             if len(batch) >= 500:
@@ -227,7 +276,7 @@ def lock():
 
 
 def update(players_only=False):
-    """players_only: nur die Spielerliste der FIDE, etwa 43 MB."""
+    """players_only: nur die Spielerliste der FIDE, etwa 43 MB. Ohne FIDE reichen dafür die neuesten Partiedateien."""
     import httpx
     held = lock()
     if not held:
@@ -235,17 +284,17 @@ def update(players_only=False):
     c, tmp = db(), GM_DB + ".part"
     meta(c, error="", progress=0, msg="FIDE-Liste wird geladen …")
     try:
-        with httpx.Client(headers={"User-Agent": UA}, timeout=120, follow_redirects=True) as client:
+        with httpx.Client(headers={"User-Agent": UA}, timeout=httpx.Timeout(120, connect=20), follow_redirects=True) as client:
             last = c.execute("SELECT v FROM gm_meta WHERE k='players_at'").fetchone()
             if not last or time.time() - float(last["v"]) > 25 * 86400:
-                fetch(client, FIDE_URL, tmp)
-                with zipfile.ZipFile(tmp) as z, z.open(next(n for n in z.namelist() if n.lower().endswith(".xml"))) as f:
-                    rows = read_players(f)
-                if len(rows) < 1 or len(rows) < c.execute("SELECT COUNT(*) FROM gm_players").fetchone()[0] // 2:
-                    raise RuntimeError("Die FIDE-Liste ist unvollständig")
-                c.executemany("INSERT OR REPLACE INTO gm_players VALUES(?,?,?,?,?,?,?,?,?)", rows)
-                meta(c, players_at=int(time.time()))
-            if players_only:
+                try:
+                    load_players(c, client, tmp)
+                except Exception as e:  # Eine fremde Liste darf die Partien nicht aufhalten. Der nächste Lauf fragt wieder.
+                    print(f"FIDE-Liste nicht geladen: {type(e).__name__}: {e}", file=sys.stderr)
+                    meta(c, note="alt" if last else "titel")
+            # Bis die Liste einmal da war, nennt jede Datei ihre Großmeister selbst.
+            own = not c.execute("SELECT 1 FROM gm_meta WHERE k='players_at'").fetchone()
+            if players_only and not own:
                 meta(c, progress=100, msg="fertig")
                 return
             gms = {r["id"] for r in c.execute("SELECT id FROM gm_players")}
@@ -255,9 +304,18 @@ def update(players_only=False):
             done = {r["month"] for r in c.execute("SELECT month FROM gm_months")}
             # Neueste zuerst, damit aktuelle Partien schnell bereitstehen.
             todo = sorted(set(files) - done, reverse=True)
+            if players_only:
+                for month in sorted(files, reverse=True)[:TITLE_MONTHS]:
+                    meta(c, msg=f"Großmeister aus Partien {month} …")
+                    fetch(client, files[month], tmp)
+                    load_titles(c, tmp)
+                meta(c, progress=100, msg="fertig")
+                return
             for i, month in enumerate(todo):
                 meta(c, progress=round((len(files) - len(todo) + i) / len(files) * 100), msg=f"Turnierpartien {month} …")
                 fetch(client, files[month], tmp)
+                if own:
+                    gms |= load_titles(c, tmp)
                 load_month(c, tmp, month, gms)
         meta(c, progress=100, msg="fertig", checked=int(time.time()))
     except Exception as e:  # Fehler sichtbar machen, fertige Monate bleiben nutzbar
@@ -297,7 +355,7 @@ def status():
         n = lambda t: c.execute("SELECT COUNT(*) FROM " + t).fetchone()[0]
         return {"players": n("gm_players"), "games": n("gm_games"), "months": n("gm_months"), "running": running(),
                 "progress": num(m.get("progress")), "msg": m.get("msg", "") if running() or m.get("error") else "",
-                "error": m.get("error", ""), "checked": num(m.get("checked")), "source": SOURCE}
+                "error": m.get("error", ""), "note": m.get("note", ""), "checked": num(m.get("checked")), "source": SOURCE}
 
 
 async def refresh():
@@ -365,7 +423,7 @@ def directory(q="", fed="", offset=0, ids=None):
         ready = bool(rows)
         if ids is not None:
             rows = [r for r in rows if r["id"] in ids]
-        feds = Counter(r["fed"] for r in rows)
+        feds = Counter(r["fed"] for r in rows if r["fed"])
         asked = words(q)[:5]
         if asked:
             hits = []

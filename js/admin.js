@@ -46,12 +46,15 @@ document.addEventListener('DOMContentLoaded', () => {
 			const j = start ? await post('/api/admin/gm', { players: start === 'players' ? 1 : 0 })
 				: await (await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/gm'), { headers: { requesttoken: OC.requestToken } })).json()
 			const have = `${(j.games || 0).toLocaleString('de-DE')} Partien von ${(j.players || 0).toLocaleString('de-DE')} Großmeistern`
+			// Ohne FIDE-Liste nennt die Engine den Grund, damit fehlende Länder nicht wie ein Fehler wirken.
+			const note = j.note === 'titel' ? '. Die FIDE antwortet gerade nicht. Die Großmeister stammen deshalb aus den Partien, Land und Jahrgang folgen später.'
+				: j.note === 'alt' ? '. Die FIDE antwortet gerade nicht. Die bisherige Spielerliste bleibt.' : ''
 			$('st-gm-load').disabled = $('st-gm-players').disabled = !!(j.unavailable || j.running)
 			el.textContent = j.unavailable === 'old' ? '✗ Diese Engine ist zu alt. Bitte die Schachtrainer Engine aktualisieren.'
 				: j.unavailable ? '✗ Keine Engine erreichbar.'
-					: j.running ? `${j.msg || 'Wird geladen …'} (${j.progress || 0} %) · ${have}`
+					: j.running ? `${j.msg || 'Wird geladen …'} (${j.progress || 0} %) · ${have}${note}`
 						: j.error ? `✗ ${j.error} · ${have}. Ein neuer Start macht dort weiter.`
-							: j.games || j.players ? `✓ ${have}` : 'Noch nicht geladen.'
+							: j.games || j.players ? `✓ ${have}${note}` : 'Noch nicht geladen.'
 			if (j.running) gmTimer = setTimeout(() => gmShow(false), 5000)
 		} catch (err) { el.textContent = '✗ ' + err.message }
 	}

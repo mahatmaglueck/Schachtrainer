@@ -55,6 +55,46 @@ class Reply:
         pass
 
 
+def offline(web, pack, base, calls):
+    """Die FIDE antwortet nicht: Großmeister aus den Partien, später ergänzt die Liste Land und Jahrgang."""
+    home, fide = gm.GM_DB, web[gm.FIDE_URL]
+    gm.GM_DB = os.path.join(tmp, "offline.db")
+    april, januar = web[base + "2026-04.pgn.zst"], web[base + "2020-01.pgn.zst"]
+    web[gm.FIDE_URL] = None
+    # Der Titel steht nur im neueren Monat. Der ältere kennt den Spieler trotzdem.
+    new = (g("game0001", WhiteTitle="GM", WhiteElo="2839", BlackTitle="WGM") + g("blitz001", WhiteTitle="GM", WhiteElo="2700", TimeControl="180+2", Date="2026.04.09") +
+           g("online01", w=99, White="Netz, Nina", WhiteTitle="GM", BroadcastName="Titled Tuesday August"))
+    web[base + "2026-04.pgn.zst"], web[base + "2020-01.pgn.zst"] = pack(new.encode()), pack(OLD.encode())
+    # Nur die Spielerliste: Spieler ohne Partien, damit später kein ungewollter Wochenlauf startet
+    gm.update(True)
+    s = gm.status()
+    assert (s["players"], s["games"], s["months"], s["error"], s["note"]) == (1, 0, 0, "", "titel"), s
+    calls.clear()
+    gm.update()
+    s = gm.status()
+    assert calls[0] == gm.FIDE_URL and s["games"] == 3 and s["months"] == 2 and not s["error"] and s["note"] == "titel", s
+    d = gm.directory("carlsen")
+    assert d["ready"] and d["feds"] == [] and d["players"][0]["elo"] == 2839 and d["players"][0]["games"] == 3, d
+    assert gm.directory("amateur")["players"] == gm.directory("netz")["players"] == []
+    # Eine kaputte Antwort hält die Partien ebenso wenig auf
+    web[gm.FIDE_URL] = b"<html>Wartung</html>"
+    gm.update()
+    assert gm.status()["error"] == "" and gm.status()["players"] == 1
+    web[gm.FIDE_URL] = fide
+    gm.update()
+    s = gm.status()
+    assert s["players"] == 2 and s["note"] == "" and gm.directory("carlsen")["players"][0]["fed"] == "NOR", s
+    # Eine vorhandene Liste bleibt, wenn die Auffrischung scheitert
+    with gm.db() as c:
+        c.execute("UPDATE gm_meta SET v='1' WHERE k='players_at'")
+    web[gm.FIDE_URL] = None
+    gm.update()
+    s = gm.status()
+    assert s["players"] == 2 and s["error"] == "" and s["note"] == "alt", s
+    web.update({gm.FIDE_URL: fide, base + "2026-04.pgn.zst": april, base + "2020-01.pgn.zst": januar})
+    gm.GM_DB = home
+
+
 def main():
     import httpx
     import zstandard
@@ -108,6 +148,8 @@ def main():
     assert calls == [] and gm.running()
     held.close()
     assert not gm.running()
+
+    offline(web, pack, base, calls)
 
     find = lambda q, **k: [p["name"] for p in gm.directory(q, **k)["players"]]
     assert find("magnus CARLSEN") == ["Carlsen, Magnus"] and gm.directory("carlsen")["players"][0]["games"] == 3
@@ -171,6 +213,10 @@ def main():
         assert not q.errors
         n += 1
     assert n == 3
+    # Lichess hängt Bewertungszeichen direkt an den Zug. Gerade Partien mit Fehlern müssen erhalten bleiben.
+    san, ev = gm.movetext("1. e4! { [%eval 0.2] } 1... e5?! { [%eval 0.9] } { Inaccuracy. c5 was best. } { [%clk 1:15:00] } 2. O-O-O+?? { [%eval #-2] } 2... e8=Q#!! 1-0")
+    assert san == ["e4", "e5", "O-O-O+", "e8=Q#"] and ev == [20, 90, "#-2", None], (san, ev)
+    assert gm.movetext("1. e4 Zz9 1-0") is None
     for tc, want in {"5400+30": "classical", "90+30": "classical", "90 min + 30 sec": "classical", "15 min + 10": "rapid", "3+2": "blitz", "180+2": "blitz",
                      "900+10": "rapid", "2h/40": "classical", "": "", "Standard": ""}.items():
         assert gm.speed_of(tc) == want, (tc, gm.speed_of(tc))

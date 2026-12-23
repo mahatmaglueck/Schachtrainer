@@ -37,7 +37,7 @@ style('schachtrainer', 'settings');
 		(<a href="https://database.lichess.org/#broadcasts" target="_blank" rel="noreferrer noopener">database.lichess.org</a>, Lizenz CC BY-SA 4.0).
 		Die Spielerliste allein hat etwa 43 MB. Damit findet die Suche schon alle Großmeister, nur noch ohne Partien.
 		Mit den Partien sind es beim ersten Mal etwa 1 bis 1,5 GB. Die Dateien kommen nacheinander, die neuesten zuerst. Fertige Monate sind sofort nutzbar.
-		Danach sieht die Engine einmal pro Woche nach neuen Partien.
+		Danach sieht die Engine einmal pro Woche nach neuen Partien. Antwortet die FIDE nicht, übernimmt die Engine die Großmeister aus den Partien.
 	</p>
 	<p>
 		<button id="st-gm-players">Nur Spielerliste laden</button>
