@@ -433,7 +433,7 @@ async function checkOrientC(w){
  assert.equal(q('#today :is(details,select,[role=menu])'),null)
  for(const id of ['[data-td=lpStart]','[data-td=classRule]','[data-td=free-study]','#lpProbe'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  assert.equal(q('#today :is(#classTrip,#classImport,#classFile,.lpBudget,.vgbox)'),null)
- assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trLessons','trBasics','trApply','trFree'],'Wiederholen zuerst')
+ assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trLessons','trTactics','trBasics','trApply','trFree'],'Wiederholen zuerst')
  assert.equal(q('.trStart'),null,'Fälliges geht vor: Die Lernprobe steht unten')
  q('#trRepeat [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
  run("goTab('train')");assert.equal(w.document.activeElement.dataset.td,'study-retry','Zurück zur selben Karte')
