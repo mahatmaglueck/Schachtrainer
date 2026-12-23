@@ -489,10 +489,10 @@ async function capture(browser,width,height,theme){
      const bad=await page.evaluate(()=>{
       const tiles=[...document.querySelectorAll('#trLessons [data-td],#trBasics [data-td],#trApply [data-td]')]
       const defects=[]
-      if(tiles.length!==9)defects.push('Kacheln '+tiles.length)
+      if(tiles.length!==8)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
-      // Alle neun stehen fest da, keine ist nur durch Wischen erreichbar
+      // Alle acht stehen fest da, keine ist nur durch Wischen erreichbar
       for(const e of tiles)if(e.getBoundingClientRect().right>innerWidth+1)defects.push('Nur durch Wischen: '+e.dataset.td)
       if(document.querySelector('#today :is(details,select,[role=menu])'))defects.push('Auswahl')
       return defects
@@ -783,6 +783,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./brett-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Feld am Brett',e.stack])}
   if(!process.env.ONLY)try{await require('./einstellungen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Protokoll, Meldung und Einstellungen',e.stack])}
   if(!process.env.ONLY)try{await require('./fenster-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Die vier Fenster',e.stack])}
+  if(!process.env.ONLY)try{await require('./taktik-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Taktik nach Zugzahl',e.stack])}
   if(!process.env.ONLY)try{await require('./reise-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reise',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}

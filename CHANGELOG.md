@@ -13,6 +13,7 @@
 - Nach einem falschen Taktikzug zeigt das Brett die Antwort des Gegners, wenn sie mattsetzt oder Material gewinnt: gestrichelt dein Versuch, rot die Antwort. Die allgemeine Frage kommt nur noch, wenn es keine solche Antwort gibt.
 - Tipp, Chat, Notiz und die Frage nach dem Plan stehen jetzt unter dem Brett statt in einem Fenster darüber. Das Brett bleibt frei, du kannst weiterziehen. Eine angefangene Notiz bleibt erhalten, auch wenn du nicht auf „Speichern“ tippst.
 - Die KI-Erklärung führt in drei kurzen Schritten unter dem Brett durch: wählen, Anleitung kopieren, Antwort einfügen. Ein Fenster öffnet sich nicht mehr.
+- „Trainieren“ hat eine Reihe „Taktik“: 2, 3, 5 und 8 Züge finden, passend zu deiner Wertung. Über dem Brett steht, bei welchem Zug du bist. Dafür sind über tausend neue Aufgaben aus der freien Lichess-Sammlung dabei. Sind Großmeisterpartien geladen, kommt „GM-Züge finden“ dazu.
 - „Heute“: Deine nächste Aufgabe füllt auf dem Handy die ganze Breite. Ein Pfeil zeigt, wenn dahinter weitere warten.
 - „Spielen“ beginnt mit einem großen Bild deines nächsten Gegners aus der Geschichte und führt genau dorthin. Eine laufende Partie steht vorn in der Reihe „Bots“.
 - „Reise“: Tippe auf deinen Helden, und du bist mitten in der Szene, die gerade dran ist. Die Kachel unter der Karte entfällt, die Karte ist dafür größer.
