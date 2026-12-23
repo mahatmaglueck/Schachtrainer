@@ -186,6 +186,16 @@ tac.st.check,Schach!,Check!,¡Jaque!,Échec !,Xeque!,将军！,Шах!,Schaak!,S
 tac.st.mate,Schachmatt!,Checkmate!,¡Jaque mate!,Échec et mat !,Xeque-mate!,将死！,Мат!,Schaakmat!,Scacco matto!,Szach mat!,チェックメイト！
 tac.st.cap,Mit Schlagen.,A capture.,Con captura.,Avec prise.,Com captura.,吃子。,Со взятием.,Een slagzet.,Una cattura.,Bicie.,駒取り。
 tac.st.game,In deiner Partie kam stattdessen {m}.,"In your game, {m} was played instead.",En tu partida se jugó {m}.,"Dans ta partie, tu as joué {m}.",Na sua partida foi jogado {m}.,你在实战中走的是{m}。,В твоей партии был сделан ход {m}.,In je partij werd in plaats daarvan {m} gespeeld.,Nella tua partita invece è stato giocato {m}.,W twojej partii zagrano zamiast tego {m}.,あなたの対局では代わりに{m}が指されました。
+tm.t,{n} Züge finden,Find {n} moves,Encuentra {n} jugadas,Trouver {n} coups,Encontre {n} lances,找出{n}步,Найти ходов: {n},Vind {n} zetten,Trova {n} mosse,Znajdź ruchy: {n},{n}手を見つける
+tm.mix,Bunt gemischt,Mixed,De todo un poco,Mélange,Variados,混合练习,Всё вперемешку,Gemengd,Misto,Różne,いろいろ
+tm.at,Zug {i} von {n},Move {i} of {n},Jugada {i} de {n},Coup {i} sur {n},Lance {i} de {n},第{i}步，共{n}步,Ход {i} из {n},Zet {i} van {n},Mossa {i} di {n},Ruch {i} z {n},{n}手中{i}手目
+tm.solved,Gelöst: {n},Solved: {n},Resueltos: {n},Résolus : {n},Resolvidos: {n},已解决：{n},Решено: {n},Opgelost: {n},Risolti: {n},Rozwiązane: {n},解決済み：{n}
+tm.d2,Kurz gerechnet,Short calculation,Cálculo corto,Calcul court,Cálculo curto,短计算,Короткий расчёт,Kort rekenen,Calcolo breve,Krótkie liczenie,短い読み
+tm.d3,Der Klassiker,The classic,El clásico,Le classique,O clássico,经典练习,Классика,De klassieker,Il classico,Klasyka,定番
+tm.d5,Weit vorausrechnen,Calculate far ahead,Calcula a fondo,Calculer loin,Calcule bem à frente,深入计算,Считай далеко вперёд,Ver vooruit rekenen,Calcola in profondità,Licz daleko naprzód,深く読む
+tm.d8,Für Geduldige,For the patient,Para pacientes,Pour les patients,Para os pacientes,考验耐心,Для терпеливых,Voor geduldigen,Per i pazienti,Dla cierpliwych,根気よく
+tm.gm,GM-Züge finden,Find GM moves,Jugadas de GM,Coups de GM,Lances de GM,找出特级大师着法,Ходы гроссмейстеров,GM-zetten vinden,Mosse da GM,Ruchy arcymistrzów,GMの手を見つける
+tm.gmd,Planen wie die Großen,Plan like the masters,Planea como los grandes,Planifier comme les grands,Planeje como os grandes,像大师一样规划,Планируй как мастера,Plannen als de groten,Pianifica come i grandi,Planuj jak mistrzowie,名人のように構想する
 tac.st.pos,Schritt {i} von {n},Step {i} of {n},Paso {i} de {n},Étape {i} sur {n},Passo {i} de {n},第{i}步，共{n}步,Шаг {i} из {n},Stap {i} van {n},Passo {i} di {n},Krok {i} z {n},{n}手中{i}手目
 tac.st.first,Zum Anfang,To start,Al inicio,Au début,Ao início,回到开头,В начало,Naar het begin,All’inizio,Na początek,最初へ
 tac.st.prev,Zug zurück,Previous move,Jugada anterior,Coup précédent,Lance anterior,上一步,Ход назад,Vorige zet,Mossa precedente,Poprzedni ruch,前の手

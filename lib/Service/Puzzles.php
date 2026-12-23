@@ -9,7 +9,8 @@ use OCP\IAppConfig;
 use OCP\IDBConnection;
 
 /**
- * Taktik-Aufgaben: feste Auswahl aus der freien Lichess-Puzzle-Datenbank (CC0), liegt der App bei (data/puzzles.json).
+ * Taktik-Aufgaben: feste Auswahl aus der freien Lichess-Puzzle-Datenbank (CC0), liegt der App bei
+ * (data/puzzles.json, dazu data/puzzles-lang.json mit Aufgaben zu 5 und 8 Zügen).
  * Beim ersten Aufruf (und nach einem App-Update mit neuer Auswahl) wird sie in die Datenbank übernommen.
  */
 class Puzzles {
@@ -29,6 +30,8 @@ class Puzzles {
 		'deflection' => 'Ablenkung', 'attraction' => 'Hinlenkung', 'doubleCheck' => 'Doppelschach',
 		'endgame' => 'Endspiel', 'opening' => 'Eröffnung', 'promotion' => 'Umwandlung', 'defensiveMove' => 'Verteidigung',
 	];
+	/** Karten unter „Trainieren → Taktik“: so viele eigene Züge hat die Aufgabe. */
+	public const LENGTHS = [2, 3, 5, 8];
 	public const LEVELS = ['leicht' => [400, 1200], 'mittel' => [1200, 1700], 'stark' => [1700, 2200], 'profi' => [2200, 3500]];
 
 	public function __construct(
@@ -37,23 +40,35 @@ class Puzzles {
 	) {
 	}
 
-	private function file(): string {
-		return __DIR__ . '/../../data/puzzles.json';
+	/** @return string[] vorhandene Aufgabendateien. Ein Update behält alte Dateien und ergänzt neue. */
+	protected function files(): array {
+		return array_values(array_filter(array_map(fn (string $n) => __DIR__ . '/../../data/' . $n, ['puzzles.json', 'puzzles-lang.json']), 'is_file'));
+	}
+
+	/** Zahl der eigenen Züge: Der erste Halbzug gehört dem Gegner, danach geht es abwechselnd. */
+	public static function length(string $moves): int {
+		return intdiv(count(explode(' ', trim($moves))), 2);
 	}
 
 	/** @return int Anzahl Aufgaben */
 	public function ensureLoaded(): int {
-		$f = $this->file();
-		$ver = is_file($f) ? (string)filemtime($f) . ':' . filesize($f) : '';
+		$ver = implode('|', array_map(fn (string $f) => filemtime($f) . ':' . filesize($f), $this->files()));
 		if ($ver !== '' && $this->config->getValueString('schachtrainer', 'puzzles_ver', '') !== $ver) {
-			$rows = json_decode((string)file_get_contents($f), true) ?: [];
+			$rows = [];
+			foreach ($this->files() as $f) {
+				foreach (json_decode((string)file_get_contents($f), true) ?: [] as $r) {
+					$rows[] = $r;
+				}
+			}
+			$seen = [];
 			$this->db->beginTransaction();
 			try {
 				$this->db->getQueryBuilder()->delete('st_puzzles')->executeStatement();
 				foreach ($rows as $r) {
-					if (!is_array($r) || count($r) < 5) {
+					if (!is_array($r) || count($r) < 5 || isset($seen[(string)$r[0]])) {
 						continue;
 					}
+					$seen[(string)$r[0]] = true;
 					$qb = $this->db->getQueryBuilder();
 					$qb->insert('st_puzzles')->values([
 						'id' => $qb->createNamedParameter(mb_substr((string)$r[0], 0, 12)),
@@ -83,8 +98,8 @@ class Puzzles {
 		return $v === false ? null : (int)$v;
 	}
 
-	/** Zufällige, noch nicht bearbeitete Aufgabe im Wertungsbereich. */
-	public function pick(string $uid, string $theme, int $lo, int $hi): ?array {
+	/** @return array[] noch nicht bearbeitete Aufgaben im Wertungsbereich, für die $keep gilt */
+	protected function open(string $uid, int $lo, int $hi, callable $keep, string $like = ''): array {
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('pid')->from('st_pres')->where($qb->expr()->eq('user_id', $qb->createNamedParameter($uid)));
 		$done = array_flip($qb->executeQuery()->fetchAll(\PDO::FETCH_COLUMN));
@@ -93,12 +108,30 @@ class Puzzles {
 		$qb->select('id', 'fen', 'moves', 'rating', 'themes')->from('st_puzzles')
 			->where($qb->expr()->gte('rating', $qb->createNamedParameter($lo, IQueryBuilder::PARAM_INT)))
 			->andWhere($qb->expr()->lte('rating', $qb->createNamedParameter($hi, IQueryBuilder::PARAM_INT)));
-		if ($theme !== '') {
-			$qb->andWhere($qb->expr()->like('themes', $qb->createNamedParameter('%' . $this->db->escapeLikeParameter($theme) . '%')));
+		if ($like !== '') {
+			$qb->andWhere($qb->expr()->like('themes', $qb->createNamedParameter('%' . $this->db->escapeLikeParameter($like) . '%')));
 		}
-		$rows = array_values(array_filter($qb->executeQuery()->fetchAll(), function ($r) use ($done, $theme) {
-			return !in_array($r['id'], self::RESERVED, true) && !isset($done[$r['id']]) && ($theme === '' || in_array($theme, explode(' ', $r['themes']), true));
-		}));
+		return array_values(array_filter($qb->executeQuery()->fetchAll(), fn (array $r) => !in_array($r['id'], self::RESERVED, true) && !isset($done[$r['id']]) && $keep($r)));
+	}
+
+	/** Zufällige, noch nicht bearbeitete Aufgabe im Wertungsbereich. */
+	public function pick(string $uid, string $theme, int $lo, int $hi): ?array {
+		$rows = $this->open($uid, $lo, $hi, fn (array $r) => $theme === '' || in_array($theme, explode(' ', $r['themes']), true), $theme);
 		return $rows ? $rows[random_int(0, count($rows) - 1)] : null;
+	}
+
+	/** Noch nicht bearbeitete Aufgabe mit genau dieser Zugzahl, so nah an der Wertung wie möglich. */
+	public function pickLength(string $uid, int $length, int $target): ?array {
+		foreach ([150, 400, 4000] as $span) {
+			$rows = $this->open($uid, $target - $span, $target + $span, fn (array $r) => self::length((string)$r['moves']) === $length);
+			// Erst ab sechs zur Wahl: Sonst käme beim Überspringen immer wieder dieselbe.
+			if (count($rows) >= 6 || $rows && $span === 4000) {
+				// Weit weg von der eigenen Wertung zählt die Nähe. Zwölf zur Wahl, damit es nicht immer dieselbe ist.
+				usort($rows, fn (array $a, array $b) => abs((int)$a['rating'] - $target) <=> abs((int)$b['rating'] - $target));
+				$near = $span > 150 ? array_slice($rows, 0, 12) : $rows;
+				return $near[random_int(0, count($near) - 1)];
+			}
+		}
+		return null;
 	}
 }

@@ -131,7 +131,7 @@ function trainingOptions(){
  const kind=['hang','mate','mated','other'].sort((a,b)=>(mot[b]||0)-(mot[a]||0))[0]
  return [
   ['auto','book',T('theme.opening'),T('train.repertoire'),()=>tvGo('open'),'basics'],
-  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;if(TC.p?.lp||TC.p?.own){TC.p=null;TC.state='idle'}tvGo('tac')},'basics'],
+  ['taktik','puzzle',T('sub.tactics'),T('tile.goal.tactics'),()=>{TC.own=null;TC.inject=null;TC.mt=null;if(TC.p?.lp||TC.p?.own){TC.p=null;TC.state='idle'}tvGo('tac')},'tactics'],
   ['endspiel','rook',T('sub.endgames'),T('class.end'),()=>tvGo('end'),'basics'],
   ['own','target',T('class.errors'),T('class.retry'),()=>{TC.inject=null;TC.mt=null;tvGo('mist:'+(chainCur()?.t||kind))},'apply'],
   ['game','chart',stT(['Partieanalyse','Game analysis']),T('class.game'),()=>guard(()=>goPartien()),'apply'],
@@ -151,6 +151,8 @@ function trainingLaunch(item){
 }
 let trainingCurrent=null,trainingPending=null
 function trainingBar(v){
+ // Die Zugzahl gilt nur, solange man am Taktikbrett bleibt.
+ if(v!=='taktik'&&TC.len){TC.len=0;TC.p=null;TC.state='idle'}
  if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
  if(v!=='heute')TDL.open=null
  if(['heute','held','coach','spiel'].includes(v))TR.back=null
@@ -270,13 +272,53 @@ function trOptions(){
  }
  return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||sub}))
 }
+/* ---------- Taktik nach Zugzahl: erst kurz rechnen, dann weit voraus, dann planen wie ein Großmeister ---------- */
+const TM_LENGTHS=[2,3,5,8]
+function trTactics(){
+ const solved=TV.data?.tac?.lengths||{},out=TM_LENGTHS.map(n=>({id:'moves-'+n,art:{ic:'puzzle',n},t:T('tm.t',{n}),r:solved[n]?T('tm.solved',{n:solved[n]}):T('tm.d'+n),go:()=>tmStart(n)}))
+ // Nur, wenn wirklich Partien geladen sind. Eine Karte ohne Inhalt hilft niemandem.
+ if(TR.gm?.length)out.push({id:'moves-gm',art:{ic:'crown'},t:T('tm.gm'),r:T('tm.gmd'),go:tmGm})
+ return out
+}
+function tmStart(n){
+ TC.own=null;TC.inject=null;TC.mt=null;TC.p=null;TC.state='idle';TC.len=n
+ tvGo('tac')
+}
+// Einmal je Besuch nachsehen, ob es Großmeisterpartien gibt. Fehlt die Engine, bleibt die Reihe einfach kürzer.
+async function tmGmLoad(){
+ if(TR.gm||TR.gmAsk||!window.__NC||typeof api!=='function')return
+ TR.gmAsk=true
+ try{
+  const j=await api('/api/gm?q=')
+  TR.gm=j?.ready?j.players.filter(p=>p.games>0):[]
+  if(!TR.gm.length||view!=='training')return
+  // Die Karte kommt dazu, ohne Reihen, Fokus und Scrollstand zu verschieben.
+  const el=$('trainingFree').parentElement,td=document.activeElement?.dataset?.td
+  tdShelfSave(el,TR.shelf);if(td)TR.back={td,y:window.scrollY}
+  tdRender()
+ }catch(e){TR.gmAsk=false;stErr(e)}
+}
+// Zufällige Partie eines Großmeisters. An den Schlüsselstellen zieht man selbst (64-grossmeister.js).
+async function tmGm(){
+ const from=TR.back||{td:'moves-gm',y:window.scrollY},p=TR.gm[Math.floor(Math.random()*TR.gm.length)]
+ try{
+  const l=await api('/api/gm/'+p.id+'/games?offset='+Math.floor(Math.random()*Math.max(1,p.games-10))),rows=(l?.games||[]).filter(g=>g.evals)
+  const g=rows[Math.floor(Math.random()*rows.length)]
+  if(!g)throw Error('Keine Partie')
+  const d=await api('/api/gm/game/'+g.id)
+  if(view!=='training')return
+  await gmPlay(d,{gid:g.id,side:d.white_id===p.id?'w':'b',label:T('train.back'),back:()=>{TR.back=from;goTab('train')}})
+ }catch(e){stErr(e);if(view==='training')hjToast(T('find.err'),'')}
+}
 function trainingRender(el,av){
+ tmGmLoad()
  const repeats=trRepeats(),options=trOptions(),bell=bellPractice
  const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
  // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
  const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
  const groups=[
   ['trRepeat',T('train.repeat'),repeats],['trLessons',T('tr.practise'),trLessons()],
+  ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics()]],
   ['trBasics',T('train.g.basics'),options.filter(o=>o.group==='basics')],['trApply',T('train.g.apply'),options.filter(o=>o.group==='apply')],
   ['trFree',T('jr.free'),lessonFree(),T('jr.unrated')]
  ]

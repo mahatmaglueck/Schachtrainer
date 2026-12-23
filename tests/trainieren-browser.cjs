@@ -22,7 +22,7 @@ module.exports=async function train(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
    await train();await p.locator('#trainingFree').waitFor()
-   assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trLessons','trBasics','trApply','trFree'])
+   assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trLessons','trTactics','trBasics','trApply','trFree'])
    assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
    assert.ok(await p.locator('#today .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
    assert.deepEqual(await bad(),[],'Leer bei '+at);await shot('leer')
@@ -39,12 +39,12 @@ module.exports=async function train(browser,out){
    await train()
    assert.deepEqual(await ids('trRepeat'),['line-1','line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes')
    if(lang==='de')assert.deepEqual([await small('line-1'),await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig: gestern','Fällig: heute','Zuletzt: gestern'])
-   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['4','2','1030','12'])
+   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['4','2','1030','2','3','5','8','12'])
    assert.equal(await p.locator('.trStart').count(),0,'Fälliges geht vor');assert.ok(await p.locator('.trMore #lpProbe').isVisible())
    assert.equal(await p.locator('#today .btn.pri').count(),0)
    assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
    // Die drei Unterrichtsformen und beide Dreiergruppen stehen fest da
-   for(const g of ['trLessons','trBasics','trApply'])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate(e=>e.classList.contains('tdFew')&&e.children.length===3&&e.scrollWidth<=e.clientWidth+1),g+' ohne Wischen bei '+at)
+   for(const [g,n] of [['trLessons',3],['trBasics',2],['trApply',3]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,n)=>e.classList.contains('tdFew')&&e.children.length===n&&e.scrollWidth<=e.clientWidth+1,n),g+' ohne Wischen bei '+at)
    // 3 · Jede Karte startet direkt, Zurück führt zur selben Karte an derselben Stelle
    for(const [id,want] of [['line-1',"view==='auto'&&OTRAIN?.name===REP[1].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"view==='gegner'"]]){
     await p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true}))

@@ -872,8 +872,10 @@ async def tactics_load(request: Request):
 
 
 @app.get("/api/tactics/next")
-async def tactics_next(request: Request, theme: str = "", level: str = "auto"):
+async def tactics_next(request: Request, theme: str = "", level: str = "auto", moves: int = 0):
     u = current_user(request)
+    if moves and moves not in T.LENGTHS:
+        raise HTTPException(400, "Unbekannte Zugzahl")
     rating, _ = tac_rating(u["id"])
     if level in T.LEVELS:
         lo, hi = T.LEVELS[level]
@@ -881,6 +883,9 @@ async def tactics_next(request: Request, theme: str = "", level: str = "auto"):
         lo, hi = rating - 150, rating + 150
     q = "SELECT p.* FROM puzzles p LEFT JOIN puzzle_res r ON r.pid=p.id AND r.user_id=? WHERE r.pid IS NULL AND p.rating BETWEEN ? AND ?"
     args = [u["id"], lo, hi]
+    if moves:  # genau so viele eigene Züge
+        q += " AND LENGTH(p.moves)-LENGTH(REPLACE(p.moves,' ',''))=?"
+        args.append(2 * moves - 1)
     if theme:
         if theme not in T.THEMES:
             raise HTTPException(400, "Unbekanntes Thema")
@@ -891,6 +896,9 @@ async def tactics_next(request: Request, theme: str = "", level: str = "auto"):
         if not r and level not in T.LEVELS:  # Spanne erweitern
             args[1], args[2] = lo - 400, hi + 400
             r = c.execute(q + " ORDER BY RANDOM() LIMIT 1", args).fetchone()
+        if not r and moves:  # seltene Zugzahl: die nächste an der eigenen Wertung
+            args[1], args[2] = 0, 4000
+            r = c.execute(q + " ORDER BY ABS(p.rating-?) LIMIT 1", args + [rating]).fetchone()
     if not r:
         raise HTTPException(404, "Keine passende Aufgabe mehr – anderes Thema oder andere Stufe wählen.")
     d = dict(r)

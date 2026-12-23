@@ -14,7 +14,7 @@ module.exports=async function cards(browser){
   await p.locator('#sw [data-v="train"]').click()
   const select=n=>p.evaluate(n=>lpSetBudget(n),n)
   assert.equal(await p.locator('#today :is(.lpBudget,#classFile,#classTrip,#classImport,.vgbox)').count(),0)
-  assert.deepEqual(await p.locator('#trBasics [data-td],#trApply [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
+  assert.deepEqual(await p.locator('#trBasics [data-td],#trApply [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-auto','free-endspiel','free-own','free-game','free-gegner'])
   const forbidden=()=>p.locator('#today select,#today [role=combobox],#today [role=menu],#today details').count()
   assert.equal(await forbidden(),0)
   for(const html of ['<select></select>','<div role="menu"></div>','<details><summary>Test</summary><button>Test</button></details>']){
@@ -41,7 +41,7 @@ module.exports=async function cards(browser){
    if(id==='game')assert(await p.locator('#pview').isVisible())
    if(id==='own')assert(await p.evaluate(()=>!!TC.own))
    await p.evaluate(()=>goTab('train'))
-   assert.equal(await p.locator('#trBasics [data-td],#trApply [data-td]').count(),6)
+   assert.equal(await p.locator('#trBasics [data-td],#trApply [data-td]').count(),5)
   }
   await p.locator('[data-td=lpStart]').click()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
