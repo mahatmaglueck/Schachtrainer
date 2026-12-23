@@ -73,8 +73,7 @@ function spCard(){
  const c=spCand();
  if(!c)return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div><p class="hint">${esc(spS('Gerade ist kein Gegner spielbereit. Auf der Reise triffst du die ersten.','No opponent is ready right now. You will meet the first ones on the journey.'))}</p><div class="spbtns"><button class="btn pri" data-sp="reise">${esc(spS('Zur Reise','To the journey'))}</button></div>`;
  const col=ls.get('ot-ngcol','w'),pl=spPlace(c);
- return`<div class="spch">${icon('swords')}<h3>${esc(stT(['Neue Partie','New game']))}</h3></div>`+
-  `<div class="ocur">${spAv(c,1)}<div class="sptx"><b class="spn">${esc(c.n)}</b><small>${esc([spElo(c),pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>`+
+ return`<div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn">${esc(c.n)}</h3><small>${esc([spElo(c),pl].filter(Boolean).join(' · '))}</small><small>${esc(spColTx(col))} · ${esc(spTcTx(CK.tc))}</small></div></div>`+
   (spAim()||spInvitation(c))+
   `<div class="spbtns"><button class="btn pri" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><button class="btn" data-sp="setup">${esc(spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}</button></div>`+spRec(c)}
 /* Kompakte Gegnerzeile neben dem Brett (Trainerwahl #corow hängt coPlace() an) */
@@ -174,7 +173,15 @@ function spSetup(id){const c=spOpp(id)||spCand();
  SPV.focus=spMobile()&&id==null?2:1;spRender();window.scrollTo(0,0);if(SPV.focus===2)spListFocus()}
 function spMobile(){return!!(window.matchMedia&&window.matchMedia('(max-width:780px)').matches)}
 function spListFocus(){const h=$('splisth');if(!h)return;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});SPV.focus=0}
-function spSetupClose(){const t=SPV.trigger;SPV.d=null;SPV.ask=null;SPV.focus=0;SPV.trigger=null;spRender();try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}}
+// „Zur Übersicht“ führt zur angetippten Karte zurück, mit demselben Scrollstand.
+function spSetupClose(){
+ const t=SPV.trigger,from=SPV.back
+ SPV.d=null;SPV.ask=null;SPV.focus=0;SPV.trigger=null;SPV.back=null;spRender()
+ const card=from&&$('spside')?.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
+ if(from)window.scrollTo(0,from.y)
+ if(card)return card.focus({preventScroll:true})
+ try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}
+}
 
 /* Auswahl darstellen */
 function spRender(){if(view!='spiel')return;renderChars()}
@@ -188,7 +195,7 @@ function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spS
   if(key&&!st.contains(document.activeElement))st.querySelector(key)?.focus({preventScroll:true})
  }else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
 function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;
- if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
+ SPV.back=null;if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
  else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc))}})}
 function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').querySelector(a);if(x)x.focus()};
  st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});
@@ -299,8 +306,8 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
 {const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
-/* Rechte Spalte der Spielauswahl: fällige Rivalen und „Zuletzt gespielt“ (aus SP.recent, kein eigener Speicher) */
-function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!ARCH.has(c.id)&&!skip.includes(c.id)&&a.indexOf(c)==i).slice(0,2)}
+/* Reihen unter der Startkarte: Rivalen, zuletzt gespielt, alle Gegner. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). */
+const SP_LAST=8,SP_ALL=12
 function spMemory(c){
  const last=HJ.s?.opp?.[c.id]?.last
  if(!Number.isFinite(last)||last<=0||last>Date.now())return ''
@@ -308,16 +315,63 @@ function spMemory(c){
  const learned=Object.entries(lpLoad().skills).find(([id,x])=>LP_SKILLS[id-1]&&x.qualified&&!lpRefresh(x)&&Date.parse(x.qualified)>last+86400000)
  return learned?memory+' · '+T('journey.learned')+' · '+T(LP_SKILLS[learned[0]-1].label):memory
 }
-function spSide(){const host=$('so-list');if(!host)return;const old=$('spside');if(old)old.remove();
- if(view!='spiel'||!SPV.sel||SPV.d)return;
- const L=allOpp(),R=rvState(),due=rvDue().filter(id=>rvAsks(id)&&spOk(L.find(x=>x.id==id))).slice(0,2);
- const r=spRaw(),cur=r&&spOk(spOpp(r.c))?r.c:(spCand()||{}).id,rec=spRecent([cur].concat(due));
- if(!due.length&&!rec.length)return;
- const n=x=>Number(x).toLocaleString(LANG||'de');
- let h='';
- if(due.length)h+=`<section class="spsec"><h3 class="sph3">${icon('swords')} ${esc(stT(['Rivalen sind zurück','Rivals are back']))}</h3><div class="tbox">`+due.map(id=>{const c=L.find(x=>x.id==id),b=RV_STEP*((R[id].lv||0)+1);
-  return`<button type="button" class="trow sprow" data-sprv="${esc(id)}">${spAv(c)}<span class="tgh"><b>${esc(spS('Revanche mit {n}','Rematch with {n}',{n:c.n}))}</b><small>${esc(spS('{c} Elo · {b} stärker als sonst','{c} Elo · {b} stronger than usual',{c:n(c.elo-rvBonus(id)+b),b:n(b)}))}</small><small>${esc(spMemory(c)||mentorCue(coach().id))}</small></span></button>`}).join('')+`</div></section>`;
- if(rec.length)h+=`<section class="spsec"><h3 class="sph3">${esc(spS('Zuletzt gespielt','Recently played'))}</h3><div class="tbox">`+rec.map(c=>`<button type="button" class="trow sprow" data-sprec="${esc(c.id)}">${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small></span></button>`).join('')+`</div></section>`;
- $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${h}</div>`);
- const el=$('spside');el.querySelectorAll('[data-sprv]').forEach(b=>b.onclick=()=>rvChallenge(b.dataset.sprv));el.querySelectorAll('[data-sprec]').forEach(b=>b.onclick=()=>spSetup(b.dataset.sprec));
+// Nur das Bild, kein verknüpftes Porträt: Die ganze Karte öffnet die Einrichtung, nicht das Profil.
+function spArt(c){
+ if(c.id==='schatten')return{scene:'p-held',shade:true}
+ if(HJ_PORT.includes(c.id))return{face:c.id}
+ return c.bot?{ic:'user',n:(Array.from(c.n||'')[0]||'').toUpperCase()}:{n:c.e||'♟'}
+}
+function spWhen(at){
+ if(!Number.isFinite(at)||at<=0)return ''
+ const d=Math.max(0,trainingDay(Date.now())-trainingDay(at*1000)),t=new Date(at*1000),L=LANG||'de'
+ // Der Tag bricht nicht um, auf schmalen Karten steht er dann in der zweiten Zeile.
+ return (d<7?new Intl.RelativeTimeFormat(L,{numeric:'auto'}).format(-d,'day'):t.toLocaleDateString(L,{day:'numeric',month:'short',...(t.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})).replace(/ /g,'\u00a0')
+}
+// Letztes Ergebnis aus den gespeicherten Partien. Unklare Ergebnisse nennen nur den Tag.
+function spLastTx(c){
+ const g=(SP.last||{})[c.bot?c.n+'-Bot':c.n]
+ if(!g)return spElo(c)
+ const r=g.r==='1/2-1/2'?'mt.draw':g.r==='1-0'||g.r==='0-1'?(g.r==='1-0')===(g.me==='w')?'mt.won':'mt.lost':''
+ return [r&&T(r),spWhen(g.at)].filter(Boolean).join(' · ')
+}
+function spRecent(){
+ const L=allOpp()
+ return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!ARCH.has(c.id)&&a.indexOf(c)==i).slice(0,SP_LAST)
+}
+function spGroups(){
+ const card=(k,c,r,hot)=>({id:k+'-'+c.id,art:spArt(c),t:c.n,r,hot,go:()=>k==='rv'?rvChallenge(c.id):spSetup(c.id)})
+ const due=rvDue().filter(id=>rvAsks(id)&&spOk(spOpp(id))),L=spLists(),all=L.fav.concat(L.reise,L.spezial).filter((c,i,a)=>spOk(c)&&a.findIndex(x=>x.id===c.id)===i),last=spRecent().map(c=>card('last',c,spLastTx(c)))
+ if(last.length)last.push({id:'history',art:{ic:'cal'},t:T('sp.history'),go:goPartien})
+ const more=all.length>SP_ALL?[{id:'more',art:{ic:'search'},t:T('sp.more',{n:all.length}),go:()=>spSetup(null)}]:[]
+ return[
+  ['spRivals',stT(['Rivalen sind zurück','Rivals are back']),due.map(id=>{const c=spOpp(id);return card('rv',c,spElo({elo:c.elo-rvBonus(id)+RV_STEP*((rvState()[id].lv||0)+1)}),true)})],
+  ['spLast',spS('Zuletzt gespielt','Recently played'),last],
+  // Ein einziger Gegner steht schon in der Startkarte.
+  ['spAll',T('sp.all'),all.length>1?all.slice(0,SP_ALL).map(c=>card('all',c,spElo(c)||spPlace(c))).concat(more):[]]
+ ]
+}
+function spSide(){
+ const host=$('so-list'),old=$('spside'),pos=SPV.shelf||={}
+ if(!host)return
+ const drop=()=>{old?.querySelectorAll('.tdGroup').forEach(g=>{pos[g.id]=g.querySelector('.tdShelf').scrollLeft});old?.remove()}
+ if(view!='spiel'||!SPV.sel||SPV.d)return drop()
+ const G=spGroups(),html=G.map(([id,t,items])=>tdGroup(id,t,items,true)).join('')
+ if(!html)return drop()
+ // Unverändertes bleibt stehen. Sonst ginge beim Nachladen ein Tipp oder der Stand der Reihe verloren.
+ if(old?.__html===html)return
+ const f=old?.contains(document.activeElement)?document.activeElement.dataset.td:null
+ drop()
+ $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${html}</div>`)
+ const el=$('spside'),go=new Map(G.flatMap(x=>x[2]).map(x=>[x.id,x.go]));el.__html=html
+ el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
+  const a=b.getBoundingClientRect(),id=b.dataset.td
+  SPV.back={td:id,y:window.scrollY};go.get(id)()
+  if(SPV.d)tdGrow($('spsetup').querySelector('.spcfg'),a)
+ })
+ el.querySelectorAll('.tdGroup').forEach(g=>{
+  const s=g.querySelector('.tdShelf')
+  if(pos[g.id])s.scrollLeft=pos[g.id]
+  tdShelfBind(g)
+ })
+ if(f)el.querySelector(`[data-td="${CSS.escape(f)}"]`)?.focus({preventScroll:true})
 }

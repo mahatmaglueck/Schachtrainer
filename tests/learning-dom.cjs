@@ -1907,15 +1907,15 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
 async function checkPlaySide(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
  run("ls.set('ot-spsave','');RV.active=null;SP.recent=[];HJ.s.riv={};setView('spiel')")
- // Ohne Rivalen und ohne Verlauf entfällt die rechte Spalte
- assert.equal(q('#spside'),null)
+ // Ohne Rivalen und ohne Verlauf entfallen beide Reihen
+ assert.ok(!q('#spRivals')&&!q('#spLast'))
  const id=run("RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)))||''")
  if(id){
   run(`HJ.s.riv[${JSON.stringify(id)}]={lv:0,next:0};renderChars()`)
-  const row=q(`#spside [data-sprv="${id}"]`)
+  const row=q(`#spRivals [data-td="rv-${id}"]`)
   assert.ok(row)
   const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
-  assert.match(row.textContent,/Revanche mit/);assert.ok(row.textContent.includes((elo+200).toLocaleString('de')+' Elo · 200 stärker als sonst'))
+  assert.ok(row.textContent.includes((elo+200).toLocaleString('de')+' Elo'))
   const J=JSON.stringify(id),now=()=>run(`spOpp(${J}).elo`)
   // Auswahl allein ändert die Stärke nicht, Absage merkt sich den Tag
   row.click()
@@ -1925,7 +1925,7 @@ async function checkPlaySide(w){
   assert.equal(now(),elo)
   q('.rvAsk [data-rvno]').click()
   assert.ok(!q('.rvAsk')&&q('#spsetup [data-sp=go]')&&now()===elo&&run('RV.active')===null)
-  q('#spsetx').click();assert.equal(q('#spside'),null,'Nach der Absage fragt heute niemand erneut')
+  q('#spsetx').click();assert.equal(q('#spRivals'),null,'Nach der Absage fragt heute niemand erneut')
   run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click()
   assert.equal(q('.rvAsk'),null,'Auswählen fragt nach der Absage nicht erneut')
   // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
@@ -1949,29 +1949,31 @@ async function checkPlaySide(w){
   // Geschichte und Vorgaben bleiben ohne Bonus
   run(`rvState()[${J}].on=2;HJ.s.duel={k:'dorf1',bot:${J}};SP.c=${J};setMode('play',true)`)
   assert.equal(run('String(RV.active)+"|"+RV.b'),'null|0');run('HJ.s.duel=null;spBack()')
-  // Neben der Startkarte höchstens zwei, die am längsten wartenden zuerst
+  // Alle offenen Rivalen, die am längsten wartenden zuerst
   run("window.__lock=hjLocked;hjLocked=()=>false;HJ.s.riv={};RV_IDS.forEach((x,i)=>HJ.s.riv[x]={lv:0,next:100-i});ls.set('ot-spsave','');SPV.d=null;renderChars()")
-  assert.deepEqual(all('#spside [data-sprv]').map(b=>b.dataset.sprv),['schatten','vera'])
+  assert.deepEqual(all('#spRivals [data-td]').map(b=>b.dataset.td.slice(3)),run('JSON.stringify([...RV_IDS].reverse())').match(/\w+/g))
   q('#scur [data-sp=setup]').click();run("SPV.grp='reise';spRender()")
   assert.equal(all('#spsetup .rvTag').length,run('RV_IDS.length'),'Alle anderen stehen in der Gegnerliste')
   run("hjLocked=window.__lock;HJ.s.riv={};SPV.d=null;ls.set('ot-spsave','');renderChars()")
   // Die Reise zeigt keine Rückkehrer
   assert.equal(run("nbItems(null,new Date()).some(e=>e.kind==='rival')"),false)
  }
- // Zuletzt gespielt: höchstens zwei andere verfügbare Gegner aus dem Verlauf
- const cand=run('spCand().id'),names=run("JSON.stringify(allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n))")
+ // Zuletzt gespielt: verfügbare Gegner aus dem Verlauf mit Ergebnis, am Ende der Weg zu allen Partien
+ const names=run("JSON.stringify(allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n))")
  const L=JSON.parse(names)
- run(`SP.recent=${JSON.stringify(['Unbekannt'].concat(L))};renderChars()`)
- const rec=all('#spside [data-sprec]').map(b=>b.dataset.sprec)
- assert.ok(rec.length>=1&&rec.length<=2&&!rec.includes(cand))
- q(`#spside [data-sprec="${rec[0]}"]`).click()
- assert.equal(run('SPV.d.c'),rec[0])
+ run(`SP.recent=${JSON.stringify(['Unbekannt'].concat(L))};SP.last={${JSON.stringify(L[0])}:{r:'0-1',me:'b',at:Date.now()/1000-86400}};renderChars()`)
+ const rec=all('#spLast [data-td]').map(b=>b.dataset.td)
+ assert.equal(rec.length,Math.min(L.length,8)+1);assert.equal(rec.at(-1),'history')
+ assert.match(q('#spLast [data-td] small').textContent,/^Gewonnen · gestern$/)
+ q(`#spLast [data-td="${rec[0]}"]`).click()
+ assert.equal(run('SPV.d.c'),rec[0].slice(5))
  assert.ok(run("ls.get('ot-spsave','')")==='')
  q('#spsetx').click()
- // Am Brett keine Seitenspalte
+ assert.equal(w.document.activeElement.dataset.td,rec[0],'Zurück führt zur angetippten Karte')
+ // Am Brett keine Reihen
  q('#scur [data-sp=quick]').click()
  assert.equal(q('#spside'),null)
- run("SP.recent=[];spBack()")
+ run("SP.recent=[];SP.last={};spBack()")
  // Freunde: eigener Zug zuerst, Ladefehler mit „Erneut versuchen“
  run("MT.list=[{id:1,status:'finished',result:'1-0',my:'w',oppName:'A',uci:[]},{id:2,status:'active',myTurn:false,oppName:'B',my:'w',uci:[]},{id:3,status:'active',myTurn:true,oppName:'C',my:'b',uci:[]}];MT.err=false;MT.newOpen=false;mtRender()")
  assert.deepEqual(all('#so-friends [data-m]').map(b=>b.dataset.m),['3','2','1'])

@@ -43,7 +43,7 @@ module.exports=async function today(browser,out){
    })
    assert.deepEqual(await measure(),{bad:[],gold:['tdgo'],start:true},'Breite '+width)
    // Die Länge hängt an den Reihen, nicht an der Schrift des Rechners: jede Gruppe bleibt eine einzige Reihe, egal wie viele Einträge sie hat.
-   const rows=()=>p.evaluate(()=>[...document.querySelectorAll('.tdShelf')].map(s=>new Set([...s.children].map(c=>Math.round(c.getBoundingClientRect().top))).size))
+   const rows=()=>p.evaluate(()=>[...document.querySelectorAll('#today .tdShelf')].map(s=>new Set([...s.children].map(c=>Math.round(c.getBoundingClientRect().top))).size))
    assert.deepEqual(await rows(),[1,1,1],'Karten stehen nebeneinander')
    const tall=()=>p.evaluate(()=>document.querySelector('#tdBrief').getBoundingClientRect().height),before=await tall()
    await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');for(let i=0;i<6;i++)s.append(s.lastElementChild.cloneNode(true))});assert.equal(await tall(),before,'Mehr Einträge machen die Seite nicht länger')

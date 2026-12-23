@@ -13,16 +13,17 @@ function tdArt(a){
  if(a.fen)return `<span class="tdArt" aria-hidden="true">${miniBoard(a.fen,a.flip,a.last)}</span>`
  // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
  if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
- if(a.scene)return `<span class="tdArt tdPic" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true"></span>`
- if(a.n!=null&&a.n!=='')return `<span class="tdArt tdBig" aria-hidden="true">${icon(a.ic)}<b>${esc(a.n)}</b></span>`
+ if(a.scene)return `<span class="tdArt tdPic${a.shade?' tdShade':''}" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true"></span>`
+ if(a.n!=null&&a.n!=='')return `<span class="tdArt tdBig" aria-hidden="true">${a.ic?icon(a.ic):''}<b>${esc(a.n)}</b></span>`
  return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
 }
 function tdCard(x){
  return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}">${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
 }
 const tdPager=()=>`<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron','tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron','tdRight')}</button></span>`
-function tdGroup(id,title,items){
- return items.length?`<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H">${esc(title)}</h3>${tdPager()}</div><ul class="tdShelf">${items.map(tdCard).join('')}</ul></section>`:''
+// few: Bis zu drei Karten stehen nebeneinander und müssen nicht gewischt werden.
+function tdGroup(id,title,items,few){
+ return items.length?`<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H">${esc(title)}</h3>${tdPager()}</div><ul class="tdShelf${few&&items.length<4?' tdFew':''}">${items.map(tdCard).join('')}</ul></section>`:''
 }
 
 /* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */
@@ -159,8 +160,11 @@ function tdOpenCard(id,grow=true){
  if(z.hidden)TDL.y=window.scrollY
  TDL.open=id;TDL.html='';z.hidden=false;el.classList.add('tdOpen');tdZoomPaint(x)
  window.scrollTo(0,0);$('tdZoomH').focus({preventScroll:true})
- if(!grow||!a?.width||REDUCED||fxLevel()==='aus'||!z.animate)return
- // Die Karte wächst aus ihrem Platz in der Reihe.
+ if(grow)tdGrow(z,a)
+}
+// Die Karte wächst aus ihrem Platz in der Reihe.
+function tdGrow(z,a){
+ if(!z||!a?.width||REDUCED||fxLevel()==='aus'||!z.animate)return
  const b=z.getBoundingClientRect(),h=Math.min(b.height,innerHeight)
  z.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/h})`,opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})
 }

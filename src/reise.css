@@ -208,6 +208,8 @@ main:has(#today:not(.hide)){max-width:1350px}
 .tdArt{display:block;width:100%;aspect-ratio:1;flex:none;background:var(--surf);overflow:hidden}.tdPic{background-size:cover;background-position:50% 12%}.tdArt .mb{width:100%;height:100%;border-radius:0;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(8,minmax(0,1fr))}.tdArt .mb i{min-width:0;min-height:0}.tdArt .mb b{font-size:var(--fs-xs)}
 .tdSign{display:grid;place-items:center;color:var(--acc);background:repeating-conic-gradient(var(--surf2) 0 25%,var(--surf) 0 50%) 0 0/50% 50%}.tdSign .ic{height:44%;width:auto;aspect-ratio:1;padding:9%;border-radius:50%;background:var(--card)}
 .tdDone{position:absolute;top:var(--sp-2);right:var(--sp-2);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:var(--art-white)}.tdDone .ic{width:18px;height:18px}
+/* Bis zu drei Karten nebeneinander, ohne Wischen. */
+.tdShelf.tdFew{overflow:visible}.tdShelf.tdFew>li{flex:0 1 148px;min-width:0}.tdShade{filter:grayscale(1) brightness(.4) contrast(1.2)}
 @media(hover:hover){.tdCard:hover{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.tdCard{transition:none}.tdCard:hover{transform:none}}
 #tdZoom{background:var(--bg)}#today #tdZoomBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;background:none;color:var(--acc);padding-left:0}
 .tdZoomIn{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--sp-5) calc(var(--sp-1) * 10);align-items:start;margin-top:var(--sp-2)}.tdZoomIn>.tdArt{border-radius:var(--r-l)}.tdZoomIn>.tdArt .mb b{font-size:var(--fs-3xl)}
@@ -218,14 +220,14 @@ main:has(#today:not(.hide)){max-width:1350px}
 .tdNow .tdsay{background:none;padding:0;min-width:0;border-radius:0}.tdNow .tdsay:before{display:none}
 .tdTitle{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}.tdTitle .tdmin{font-size:var(--fs-s)}.tdNow .tdsay{flex:1}.tdNow h4{margin:0;font-size:var(--fs-l);font-weight:var(--fw-b);line-height:1.3;overflow-wrap:anywhere}.tdNow .tdsay p{color:var(--mute);font-size:var(--fs-s)}
 #tdcoachname{display:flex;align-items:center;gap:var(--sp-1);padding:0;background:none;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);border:0;cursor:pointer;text-align:left}
-#today :is(.tdPager,.tdNews) .btn{min-height:44px}
+:is(#today,#spside) :is(.tdPager,.tdNews) .btn{min-height:44px}
 #today #tdgo{min-height:48px;margin-top:var(--sp-3);color:var(--action-ink);background:var(--action);border:0}
 [aria-expanded="true"]>.tdDown{transform:rotate(180deg)}
 .tdNews{display:flex;gap:var(--sp-3);background:var(--card);border-radius:var(--r-l);padding:var(--sp-4);box-shadow:var(--sh-1)}.tdNews .tdFace{flex:0 0 52px;height:52px;border-radius:50%;background-size:cover}.tdNews p{margin:0}
 #today .tdextras .tdph h3{font-size:var(--fs-xl)}
 #today .tdextras .tdlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--sp-3)}
 #today .tdextras .tdrow{height:100%;align-items:flex-start}
-#today .tdtx{overflow-wrap:anywhere}
+:is(#today,#spside) .tdtx{overflow-wrap:anywhere;hyphens:auto}
 #today .tdplan{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl)}
 #today .tdph h3,#today .tdreise b{font-family:var(--font-story);font-weight:var(--fw-r);font-size:var(--fs-2xl)}
 #today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:70px}
@@ -243,6 +245,7 @@ main:has(#today:not(.hide)){max-width:1350px}
  #today{gap:var(--sp-4)}
  .tdcolumns{gap:var(--sp-3)}.tdGroupH{min-height:36px}.tdGroup h3{font-size:var(--fs-l)}
  .tdShelf{gap:var(--sp-2)}.tdShelf>li{flex-basis:132px}.tdShelf>.tdNow{flex-basis:min(276px,80%);padding:var(--sp-3)}
+ .tdShelf.tdFew>li{flex:1 1 0;max-width:calc((100% - 2 * var(--sp-2)) / 3)}
  .tdCard .tdtx{padding:var(--sp-2) calc(var(--sp-1) * 2.5) var(--sp-2)}.tdNow .tdav{flex-basis:44px;height:44px}
  #tdTripH{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#today .tdTripS{display:inline;font:inherit;margin:0}#today .tdreise{min-height:104px}
  #today .tdph h3{font-size:var(--fs-xl)}
