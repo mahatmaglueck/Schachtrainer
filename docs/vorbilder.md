@@ -24,6 +24,7 @@ Andere freie Schachprojekte haben gute Lösungen gefunden. Hier steht offen, wov
 
 | Stand | Idee | Vorbild | Nutzen |
 |---|---|---|---|
+| Übernommen in 1.89.0 | Vorschaukarten in Reihen zum Ziehen, beim Antippen vergrößert | Karussell auf CodePen von Irene Mariyam Prince, Streamingdienste | „Heute“ zeigt alles auf wenig Höhe. Nur die Idee, eigener Code |
 | Übernommen in 1.88.0 | Endspiele bis sieben Figuren exakt beurteilen | Chess Self-Coach, Lichess | Kein „Fehler“ bei einem Zug, der genauso gewinnt |
 | Übernommen in 1.88.0 | Auffällige Züge ein zweites Mal länger rechnen | Chess Self-Coach (größere Suchtiefe) | Weniger falsche Übungen |
 | Geplant | „Wer steht besser?“ Erst schätzen, dann auflösen | Chessboard Magic (Guess the Eval) | Stellungen beurteilen, passt zum Nachspielen der Großmeister |

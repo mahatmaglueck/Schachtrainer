@@ -70,16 +70,17 @@ function epProgress(run,ok){
 function epPortrait(item){
  return hjImg('p-'+item.who,icon('map'),[ART.sky62,ART.sky29],'sm')
 }
-function epRead(item){
+const epAction=item=>item.done?HJT('close'):item.solved?T('journey.resume'):T('ng.go')
+function epHTML(item){
  const parts=[0]
  if(item.solved)parts.push(1)
  if(item.done)parts.push(2)
- const action=item.done?HJT('close'):item.solved?T('journey.resume'):T('ng.go')
- const w=hjModal('epBook',esc(item.t),`<div class="epLead">${epPortrait(item)}<b>${esc(stT(EP_T.prob[item.plot]))}</b></div>
- ${parts.map(i=>`<p>${esc(epPart(item,i))}</p>`).join('')}
+ return `<p><b>${esc(stT(EP_T.prob[item.plot]))}</b></p>${parts.map(i=>`<p>${esc(epPart(item,i))}</p>`).join('')}
  ${item.plot===0&&item.th==='fork'&&!item.done?`<p>${esc(T('episode.fork'))}</p>`:''}
- <p class="hint">${esc(tvTheme(item.th))} · ${esc(T('journey.tasks',{n:Math.min(2,item.solved),total:2}))}</p>
- <button type="button" class="btn pri" id="epGo">${esc(action)}</button>`)
+ <p class="hint">${esc(tvTheme(item.th))} · ${esc(T('journey.tasks',{n:Math.min(2,item.solved),total:2}))}</p>`
+}
+function epRead(item){
+ const w=hjModal('epBook',esc(item.t),`<div class="epLead">${epPortrait(item)}</div>${epHTML(item)}<button type="button" class="btn pri" id="epGo">${esc(epAction(item))}</button>`)
  hjImgs(w)
  $('epGo').onclick=()=>{
   w.__close()

@@ -287,6 +287,8 @@ function tdGoPlan(){
 }
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
+ // Dieselbe Fläche dient auch Trainieren. Eine offene Karte öffnet tdListPaint bei Bedarf wieder.
+ el.classList.remove('tdOpen')
  JourneyAtlas.unmount();
  const{tasks}=tdPlan(),co=tdMethod(),weak=tdWeak(),mood=tdMood(tasks,weak),open=tasks.filter(t=>!t.done),first=open[0],all=tasks.length&&!open.length;
  const focus=tdFocusInfo(first)
@@ -303,7 +305,6 @@ function tdRender(){
 
  const day=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(day),day),goal=HJ.s.day?.d===hjToday()?HJ.s.day.n:0
  const chip=streak?streak+' '+(streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row'])):HJT('goal')+' '+Math.min(goal,HJ_GOAL)+' / '+HJ_GOAL
- const rest=first?tasks.filter(t=>t!==first):[]
  el.innerHTML=`
 <section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
@@ -311,18 +312,18 @@ function tdRender(){
 </section>
 <section class="tdStreakBox" id="tdStreakBox" aria-label="${esc(HJT('goal'))}" hidden></section>
 <div id="tdNew"></div>
-<div class="tdcolumns"><div>
-<section class="tdGroup" id="tdTrain" aria-labelledby="tdTrainH"><div class="tdGroupH"><h3 id="tdTrainH">${esc(T('today.training'))}</h3>${tasks.length?`<small><span id="tdcount">${esc(T('today.of',{n:tasks.length-open.length,m:tasks.length}))}</span>${mins?` · <span id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</small>`:''}</div>
- <div class="tdNow"><div class="tdco"><span class="tdav" id="tdcoach" ${av} aria-hidden="true"></span>
+<div class="tdcolumns">
+<section class="tdGroup" id="tdTrain" aria-labelledby="tdTrainH"><div class="tdGroupH"><h3 id="tdTrainH">${esc(T('today.training'))}</h3>${tasks.length?`<small><span id="tdcount">${esc(T('today.of',{n:tasks.length-open.length,m:tasks.length}))}</span>${mins?` · <span id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</small>`:''}${tdPager()}</div>
+ <ul class="tdShelf"><li class="tdNow"><div class="tdco"><span class="tdav" id="tdcoach" ${av} aria-hidden="true"></span>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><div class="tdTitle"><h4 id="tdnext">${esc(first?first.t:T('today.alldone'))}</h4>${first&&tdTaskMin(first)?`<span class="tdmin">${esc(tdTaskMin(first))}</span>`:''}</div><p>${esc(first?focus.text||tdWelcome(co.id,weak,first):say)}</p></div></div>
- <button type="button" class="btn pri tdgo" id="tdgo" aria-describedby="tdnext"><span>${esc(first?first.action==='resume'?T('today.resume'):(first.solved||tasks.some(t=>t.done)?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train'))}</span> ${tdIc('go')}</button></div>
- ${rest.length?`<ul class="tdList" id="tdRest">${tdRows(tasks,0,first)}</ul>`:''}
+ <button type="button" class="btn pri tdgo" id="tdgo" aria-describedby="tdnext"><span>${esc(first?first.action==='resume'?T('today.resume'):(first.solved||tasks.some(t=>t.done)?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train'))}</span> ${tdIc('go')}</button></li></ul>
 </section>
-<div id="tdWait"></div></div><div><div id="tdShort"></div>
+<div id="tdWait"></div><div id="tdShort"></div>
 <section class="tdGroup" id="tdTrip" aria-labelledby="tdTripH"><h3 id="tdTripH">${esc(stT(['Deine Reise','Your journey']))}</h3>
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) -30%,var(--art-sky8a230) 90%),url('${esc(HJ_IMG)}atlas-s.jpg')">
-${a?`<small>${esc(HJT('chapter'))} ${chI}</small>`:''}<b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('home.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button></section>
-</div></div>
+<small><span class="tdTripS">${esc(stT(['Deine Reise','Your journey']))}${a?' · ':''}</span>${a?esc(HJT('chapter'))+' '+chI:''}</small><b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('home.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button></section>
+</div>
+<article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;
  stgApply();tdStreakBind();tdListPaint()
  $('tdcoachname').onclick=openCoaches;
@@ -332,7 +333,6 @@ ${a?`<small>${esc(HJT('chapter'))} ${chI}</small>`:''}<b>${esc(a?HL(HCH[chI-1],'
   if(task.id!==first?.id)return tdRender()
   tdRun(()=>trainingLaunch(task))
  }
- el.querySelectorAll('#tdRest [data-i]').forEach(b=>b.onclick=()=>tdRun(()=>trainingLaunch(tasks[+b.dataset.i])))
  $('tdreise').onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){

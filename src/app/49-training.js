@@ -152,6 +152,7 @@ function trainingLaunch(item){
 let trainingCurrent=null,trainingPending=null
 function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
+ if(v!=='heute')TDL.open=null
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){

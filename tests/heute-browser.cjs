@@ -1,4 +1,5 @@
-/* „Heute“ zeigt alles, was heute möglich ist: vier Gruppen, eine Hauptaktion, kein Fenster, Rückweg nach Heute.
+/* „Heute“ zeigt alles, was heute möglich ist: vier Reihen mit Vorschaukarten, eine Hauptaktion,
+   Karten wachsen auf die ganze Seite, kein Fenster, Rückweg nach Heute.
    Server nachgestellt. Jede Messung läuft auch gegen einen absichtlich kaputten Zustand. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
@@ -11,7 +12,7 @@ module.exports=async function today(browser,out){
   let server500=false
   const data={daily:{date:'2026-12-23',streak:3,me:null,p:{id:'d1',fen:FEN,moves:'e4c3 b2c3',rating:1450,themes:'fork'},board:[{name:'Mira',ok:true,ms:45000,streak:3},{name:'<b>Jonas</b>',ok:true,ms:71000,help:true}]},
    inbox:{in:[{id:7,fromName:'Jonas',note:'Siehst du die Gabel?',ts:now-9000,res:null,fen:FEN,moves:'e4c3 b2c3'}],sent:[{id:3,toNames:['Mira'],res:{},ts:now-99000}]},
-   matches:[{id:11,status:'active',myTurn:true,oppName:'Mira Berger-Hohenstein',uci:Array(26).fill('e2e4'),my:'w'},{id:12,status:'active',myTurn:false,oppName:'Wartet selbst',uci:[],my:'b'}]}
+   matches:[{id:11,status:'active',myTurn:true,oppName:'Mira Berger-Hohenstein',uci:['e2e4','c7c5','g1f3','d7d6'],my:'w'},{id:12,status:'active',myTurn:false,oppName:'Wartet selbst',uci:[],my:'b'}]}
   await p.route(/\/api\/(daily|inbox|matches)(\?.*)?$/,r=>server500?r.fulfill({status:500,body:'{}'}):r.fulfill({contentType:'application/json',body:JSON.stringify(data[/(daily|inbox|matches)/.exec(new URL(r.request().url()).pathname)[1]])}))
   const shot=name=>out&&p.screenshot({path:path.join(out,'heute-'+name+'-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:80,fullPage:true})
   const row=id=>p.locator(`[data-td="${id}"]`),home=async()=>{await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdgo').waitFor()}
@@ -20,45 +21,76 @@ module.exports=async function today(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
    await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};HJ.s.opp={kai:{w:1,last:1}};ls.set('ot-spsave',JSON.stringify({c:'lotte',m:['e2e4','e7e5','g1f3','b8c6'],side:'w',ts:Date.now()}));tdPlan();const P=JSON.parse(ls.get('ot-today','null'));P.tasks=P.tasks.filter(t=>t.action!=='resume');ls.set('ot-today',JSON.stringify(P));goTab('spielen')})
    await home();await row('match-11').waitFor()
-   // 1 · Gruppen in fester Reihenfolge, alles Offene genau einmal
+   // 1 · Gruppen in fester Reihenfolge, alles Offene genau einmal, echte Stellungen als Vorschau
    assert.deepEqual(await p.locator('#today .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['tdTrain','tdWaiting','tdBrief','tdTrip'])
    const ids=await p.locator('[data-td]').evaluateAll(b=>b.map(x=>x.dataset.td))
    assert.equal(new Set(ids).size,ids.length);for(const id of ['game','match-11','inbox','rival','daily','episode','week'])assert.ok(ids.includes(id),id+' fehlt')
    assert.ok(!ids.includes('match-12'),'Wer selbst wartet, steht nicht unter „Wartet auf dich“')
    assert.match(await row('daily').innerText(),/Tagesrätsel[\s\S]*1450/);assert.match(await row('game').innerText(),/Lotte[\s\S]*Zug 3/)
+   const pieces=id=>row(id).locator('.mb b').count();assert.equal(await pieces('match-11'),32);assert.equal(await pieces('game'),32)
+   assert.equal(await pieces('daily'),0,'Vor dem ersten Versuch verrät die Karte keine Stellung, denn die Zeit zählt')
+   const boards=()=>p.evaluate(()=>[...document.querySelectorAll('#today .tdCard .mb')].every(m=>{const a=m.closest('.tdArt').getBoundingClientRect(),r=[...m.children].map(x=>x.getBoundingClientRect());return Math.max(...r.map(x=>x.bottom))<=a.bottom+1&&Math.max(...r.map(x=>x.right))<=a.right+1&&Math.abs(r[0].width-r[0].height)<1}))
+   assert.ok(await boards(),'Alle acht Reihen sind zu sehen')
+   await p.evaluate(()=>{document.querySelector('.tdCard .mb').style.height='140%'});assert.ok(!await boards(),'Die Messung erkennt abgeschnittene Bretter');await p.evaluate(()=>{document.querySelector('.tdCard .mb').style.height=''})
    const measure=()=>p.evaluate(()=>{
     const v=e=>e.getClientRects().length>0,bad=[]
-    for(const e of document.querySelectorAll('#today button,#today b,#today small,#today h2,#today h3,#today h4,#today p,#today .tdmin')){if(!v(e))continue;const r=e.getBoundingClientRect()
-     if(r.left<-1||r.right>innerWidth+1||e.tagName==='BUTTON'&&r.height<44&&e.id!=='tdcoachname'||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')bad.push(e.className+':'+e.textContent.trim().slice(0,24))}
-    return {bad,gold:[...document.querySelectorAll('#today .btn.pri')].filter(v).map(e=>e.id),start:document.querySelector('#tdgo').getBoundingClientRect().bottom<=(innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight)}
+    for(const e of document.querySelectorAll('#today button,#today b,#today small,#today h2,#today h3,#today h4,#today p')){if(!v(e)||e.closest('.mb')||e.id==='tdTripH')continue;const r=e.getBoundingClientRect(),shelf=e.closest('.tdShelf')
+     // In der Reihe darf eine Karte rechts hinausragen, ihr Text aber nie aus der Karte.
+     const box=shelf?e.closest('li').getBoundingClientRect():{left:0,right:innerWidth}
+     if(r.left<box.left-1||r.right>box.right+1||e.tagName==='BUTTON'&&r.height<44&&e.id!=='tdcoachname'||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')bad.push((e.id||e.className)+':'+e.textContent.trim().slice(0,24))}
+    if(document.documentElement.scrollWidth>innerWidth)bad.push('Seite scrollt seitlich')
+    return {bad,gold:[...document.querySelectorAll('#today .btn.pri')].filter(v).map(e=>e.id||Object.keys(e.dataset)[0]),start:document.querySelector('#tdgo').getBoundingClientRect().bottom<=(innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight)}
    })
-   const m=await measure();assert.deepEqual(m,{bad:[],gold:['tdgo'],start:true},'Breite '+width)
-   await shot('liste')
-   // Gegenprobe: zweiter goldener Knopf und zu breite Zeile fallen auf
-   await p.evaluate(()=>{const b=document.querySelector('[data-tdmore]');b.classList.add('pri');document.querySelector('[data-td=week] b').style.cssText='display:block;width:2000px'})
-   const broken=await measure();assert.ok(broken.gold.length===2&&broken.bad.length,'Die Messung erkennt Fehler');await p.evaluate(()=>tdListPaint())
-   // 2 · Aufklappen: höchstens eine Zeile, Fokus bleibt, nirgends ein Fenster, Namen sicher ausgegeben
-   for(const id of ['inbox','rival','week']){
+   assert.deepEqual(await measure(),{bad:[],gold:['tdgo'],start:true},'Breite '+width)
+   if(width===390)assert.ok(await p.evaluate(()=>document.querySelector('#tdTrip').getBoundingClientRect().bottom+scrollY)<1250,'Mit allen Einträgen höchstens anderthalb Bildschirme')
+   await shot('reihen')
+   // Gegenprobe: zweiter goldener Knopf und überlaufender Text fallen auf
+   await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('[data-td=week] b').style.cssText='display:block;width:2000px'})
+   const broken=await measure();assert.ok(broken.gold.length===2&&broken.bad.length,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('[data-td=week] b').style.cssText=''})
+   // 2 · Reihe: angeschnittene Karte zeigt mehr, Ziehen öffnet nichts, Blättern geht auch ohne Ziehen
+   const shelf=p.locator('#tdBrief .tdShelf'),left=()=>shelf.evaluate(e=>e.scrollLeft)
+   if(await shelf.evaluate(e=>e.scrollWidth>e.clientWidth+4)){
+    await shelf.scrollIntoViewIfNeeded();const b=await shelf.boundingBox(),x=b.x+b.width*.7,y=b.y+60
+    await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-90,y,{steps:6});await p.mouse.up();await p.waitForTimeout(60)
+    assert.ok(await left()>40,'Ziehen bewegt die Reihe');assert.ok(!await p.locator('#tdZoom').isVisible(),'Ziehen öffnet keine Karte')
+    await shelf.evaluate(e=>{e.scrollLeft=0});await p.waitForTimeout(60)
+    const next=p.locator('#tdBrief [data-shelf="1"]');if(await next.isVisible()){await next.click();await p.waitForFunction(()=>document.querySelector('#tdBrief .tdShelf').scrollLeft>40)}
+    await p.evaluate(()=>tdListPaint());assert.ok(await left()>0,'Nachladen behält den Stand der Reihe')
+   }
+   // 3 · Karte wächst auf die Seite: alles darin, kein Fenster, Zurück und Escape führen zur Karte
+   for(const id of ['daily','inbox','episode','week','rival','match-11']){
     await row(id).focus();await p.keyboard.press('Enter')
-    assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.td,[...document.querySelectorAll('.tdFold')].filter(e=>!e.hidden).map(e=>e.id),document.querySelectorAll('.cedw:not(.hide)').length]),[id,['td-'+id],0])
-    assert.equal(await row(id).getAttribute('aria-expanded'),'true');assert.deepEqual((await measure()).bad,[],id+' bei '+width)
+    assert.deepEqual(await p.evaluate(()=>[TDL.open,document.activeElement.id,document.querySelectorAll('.cedw:not(.hide)').length,!!document.querySelector('.tdcolumns').getClientRects().length]),[id,'tdZoomH',0,false])
+    const z=await measure2();assert.deepEqual(z.bad,[],id+' bei '+width);assert.ok(z.gold.length<=1,id+': höchstens eine Hauptaktion')
     await shot(id)
+    if(id==='week')await p.keyboard.press('Escape');else await p.locator('#tdZoomBack').click()
+    assert.deepEqual(await p.evaluate(()=>[TDL.open,document.activeElement.dataset.td,document.querySelector('#tdZoom').hidden]),[null,id,true])
    }
-   await p.locator('[data-tdmore=daily]').click();assert.equal(await p.locator('#td-daily li').count(),2);assert.equal(await p.locator('#td-daily li b b').count(),0)
-   await p.locator('[data-tdmore=daily]').click();assert.equal(await p.locator('.tdFold:visible').count(),0)
+   async function measure2(){return p.evaluate(()=>{const v=e=>e.getClientRects().length>0,bad=[];for(const e of document.querySelectorAll('#tdZoom :is(button,h3,h4,p,b,small,span)')){if(!v(e)||e.closest('.tdArt'))continue;const r=e.getBoundingClientRect();if(r.left<-1||r.right>innerWidth+1||e.tagName==='BUTTON'&&r.height<44)bad.push((e.id||e.className)+':'+e.textContent.trim().slice(0,20))}return {bad,gold:[...document.querySelectorAll('#today .btn.pri')].filter(v)}})}
+   // Auch ein Tipp mitten auf das Figurenbild öffnet die Karte, nicht das Profil
+   await row('rival').locator('.tdArt').click();assert.deepEqual(await p.evaluate(()=>[TDL.open,document.querySelectorAll('.cedw:not(.hide)').length]),['rival',0]);await p.locator('#tdZoomBack').click()
+   await row('daily').click();assert.equal(await p.locator('#tdZoom .hjrank li').count(),2);assert.equal(await p.locator('#tdZoom .hjrank li b b').count(),0,'Namen sicher ausgegeben')
+   // Der Reiter „Heute“ schließt die offene Karte
+   await p.locator('#sw [data-v="heute"]').click();assert.ok(await p.locator('#tdgo').isVisible())
    await p.locator('#tdStreak').click();assert.match(await p.locator('#tdStreakBox').innerText(),/Tagesziel[\s\S]*0 von 3/);await p.locator('#tdStreak').click();assert.ok(!await p.locator('#tdStreakBox').isVisible())
-   // 3 · Starten und zurück nach Heute
+   // Nachladen stört eine offene Karte nicht
+   await row('inbox').click();await p.locator('[data-sop]').focus();await p.evaluate(()=>tdListPaint());assert.equal(await p.evaluate(()=>'sop' in document.activeElement.dataset),true)
+   await p.locator('#tdZoomBack').click()
+   // 4 · Starten und zurück nach Heute
    for(const id of ['daily','inbox']){
-    if(id==='inbox'){await row(id).click();await p.locator('[data-sop]').click()}else await row(id).click()
+    await row(id).click();await p.locator(id==='inbox'?'[data-sop]':'#tdZoomGo').click()
     await p.locator('#trainingBack').waitFor();await p.waitForFunction(fen=>TC.p?.fen===fen,FEN)
-    await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>view),'heute')
+    await p.locator('#trainingBack').click();assert.deepEqual(await p.evaluate(()=>[view,TDL.open]),['heute',null]);assert.ok(await p.locator('#tdgo').isVisible(),'Nach dem Rückweg steht die Übersicht da')
    }
+   // Unveränderte Karten bleiben beim Nachladen dieselben, sonst ginge ein Tipp verloren
+   assert.ok(await p.evaluate(()=>{const a=document.querySelector('[data-td=week]');tdListPaint();return a===document.querySelector('[data-td=week]')}))
+   // Von einer offenen Karte direkt in einen anderen Bereich
+   await row('week').click();await p.locator('#sw [data-v="train"]').click();assert.ok(await p.locator('#trainingStart').isVisible());await home();assert.ok(await p.locator('#tdgo').isVisible())
    // Aus Trainieren gestartet, führt der Rückweg weiter dorthin
    await p.locator('#sw [data-v="train"]').click();await p.locator('#free-taktik').click();await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>view),'training')
-   await home();await row('game').click();assert.deepEqual(await p.evaluate(()=>[view,mode,game.history().length]),['spiel','play',4])
-   // 4 · Revanche: ablehnen räumt die Zeile weg, annehmen führt zum Start
-   await home();if(!await p.locator('[data-rvno]').isVisible())await row('rival').click()
-   await p.locator('[data-rvno]').click();assert.equal(await row('rival').count(),0)
+   await home();await row('game').click();await p.locator('#tdZoomGo').click();assert.deepEqual(await p.evaluate(()=>[view,mode,game.history().length]),['spiel','play',4])
+   // Revanche: ablehnen räumt die Karte weg, annehmen führt zum Start
+   await home();await row('rival').click();await p.locator('[data-rvno]').click();assert.equal(await row('rival').count(),0);assert.ok(await p.locator('#tdgo').isVisible())
    await p.evaluate(()=>{delete HJ.s.riv.kai.no;tdListPaint()});await row('rival').click();await p.locator('[data-rvyes]').click()
    assert.deepEqual(await p.evaluate(()=>new Promise(r=>setTimeout(()=>r([view,SPV.d.c,rvBonus('kai'),document.activeElement.dataset.sp]),50))),['spiel','kai',200,'go'])
    // 5 · Neu für dich: Karte statt Fenster, „Später“ räumt sie weg
