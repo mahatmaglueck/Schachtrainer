@@ -1995,6 +1995,8 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #zen .gbig .btn.big{min-width:0;padding:var(--sp-1);font-size:var(--fs-s);min-height:44px;box-shadow:none}
 #zen .gbig .btn.on{color:var(--acc);background:var(--acc-soft)}
 #zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
+/* Der Browser darf keine Figur als Bezugspunkt fürs Rollen nehmen. Sonst springt die Seite beim Neuzeichnen, zum Beispiel nach der Umwandlung. */
+:is(#board,#zboard){overflow-anchor:none}
 /* Umwandlung auf dem Brett: ein Feld breit, mindestens 44 px, nie über den Rand */
 .bdPro{--pro-x:0;--pro:max(12.5%,44px);position:absolute;z-index:8;top:0;left:min(calc(var(--pro-x) * 12.5%),calc(100% - var(--pro)));width:var(--pro);display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-m);box-shadow:0 0 0 1px var(--line),0 6px 20px var(--art-grey0a85)}
 .bdPro.low{top:auto;bottom:0;flex-direction:column-reverse}

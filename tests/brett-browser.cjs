@@ -8,7 +8,8 @@ module.exports=async function board(browser,out){
  console.log('PASS: Feld am Brett in fünf Größen, Brett bleibt frei und bedienbar')
 }
 async function one(browser,out,width,height,theme,lang){
- seed({state:{lm:{},endg:{}},hero:{done:{dorf1:1},pro:true,stgV:1,stg:99}})
+ // Ohne Erfahrungspunkte verwirft der Abgleich den Stand. Dann startet beim Besuch der Reise der Prolog und liegt über dem Brett.
+ seed({state:{lm:{},endg:{}},hero:{xp:1,done:{dorf1:1},pro:true,stgV:1,stg:99}})
  const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=lang+' '+width
  p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  const shot=n=>out&&p.screenshot({path:path.join(out,`brett-${n}-${lang}-${width}-${theme}.jpg`),quality:84})
@@ -96,6 +97,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{window.ends=0;window.realDone=tacDone;tacDone=function(){ends++;return realDone.apply(this,arguments)}})
   for(const leave of ["goTab('heute')","goTab('spielen')","goTab('held')","setMode('prep')"]){
    await plan();await ready();await square('g1');await square('f3');await p.locator('#lpCentre').waitFor();await p.evaluate(x=>{(0,eval)(x)},leave)
+   assert.equal(await p.evaluate(()=>!!HJ.s.pro),true,'Prolog gilt als gesehen')
    assert.deepEqual(await p.evaluate(()=>[ends,!!TC.done,TC.busy,!!BD.open]),[0,false,false,false],leave)
   }
   await p.evaluate(()=>{tacDone=realDone;goTab('train')})
@@ -108,9 +110,11 @@ async function one(browser,out,width,height,theme,lang){
   await p.waitForFunction(()=>Z.open&&Z.mode==='puzzle'&&P.state==='try')
   await p.evaluate(()=>{Object.assign(P,{fen:'8/P5k1/8/8/8/8/8/6K1 w - - 0 1',pv:['a7a8n'],step:0,sel:null});renderPuzzle();pTap('a7');pTap('a8')})
   await onBoard('a8','#zboard');await shot('puzzle')
-  await p.evaluate(()=>pTap('g1'));assert.equal(await open(),0)
+  // Die Seite bleibt stehen, wenn die Figurenauswahl schließt
+  const still=async(what,go)=>{const y=await p.evaluate(()=>scrollY);await go();await p.waitForTimeout(80);assert.deepEqual(await p.evaluate(y=>[scrollY,Math.min(y,document.documentElement.scrollHeight-innerHeight)],y).then(([a,b])=>Math.abs(a-b)<2?'steht':a+' statt '+b),'steht',what+' bei '+at)}
+  await still('Neue Auswahl',()=>p.evaluate(()=>pTap('g1')));assert.equal(await open(),0)
   await p.evaluate(()=>rnError());await fits('rnError','#zboard');assert.equal(await p.locator('#ztools+#bdTool').count(),1);await p.locator('#rnError [data-x]').click();assert.equal(await p.locator('#preprow+#bdTool').count(),1)
-  await p.evaluate(()=>{pTap('a7');pTap('a8')});await p.locator('[data-promote=n]').click();await p.waitForFunction(()=>/^N/.test(P.fen));assert.equal(await open(),0)
+  await p.evaluate(()=>{pTap('a7');pTap('a8')});await still('Springer gewählt',()=>p.locator('[data-promote=n]').click());await p.waitForFunction(()=>/^N/.test(P.fen));assert.equal(await open(),0)
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}
 }
