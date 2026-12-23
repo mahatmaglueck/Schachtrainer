@@ -2,7 +2,7 @@
 const SO={daily:null,inbox:null};
 async function soLoad(){if(!window.__SERVER||typeof api!='function')return;
  await Promise.all([api('/api/daily').then(j=>SO.daily=j).catch(()=>{}),api('/api/inbox').then(j=>SO.inbox=j).catch(()=>{})]);
- if(view=='coach')try{wmTiles()}catch(e){stErr(e)}}
+ if(view==='heute')tdListPaint()}
 function soFmt(ms){const s=Math.round(ms/1000);return s<60?s+' s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' min'}
 /* Rätsel im Taktik-Bildschirm starten */
 function soPlay(p){TC.own=null;TC.inject=p;ls.set('ot-lsub','taktik');if(view=='taktik')tacNext();else guard(()=>setView('taktik'))}
@@ -13,26 +13,22 @@ async function soDone(ok){const p=TC.p;if(!p||p.sent||p.review)return;p.sent=1;
  if(p.daily){const ms=TC.t0?Date.now()-TC.t0:0;try{const r=await api('/api/daily',{method:'POST',body:JSON.stringify({ok,ms,help:!!(TC.help||TC.hinted)})});
    if(!r.already)hjToast(ok?(HJ_DE()?`Tagesrätsel gelöst in ${soFmt(ms)}!`:`Daily puzzle solved in ${soFmt(ms)}!`)+(r.streak>1?' 🔥 '+r.streak:''):(HJ_DE()?'Tagesrätsel nicht gelöst – morgen gibt’s ein neues.':'Daily puzzle missed – a new one tomorrow.'),ok?15:0);if(ok){HJ.s.xp+=15;try{if(!r.already)hjAcc('daily')}catch(x){}}hjSave()}catch(e){stErr(e)}soLoad()}
  if(p.share){try{await api('/api/inbox/'+p.share+'/result',{method:'POST',body:JSON.stringify({ok})})}catch(e){stErr(e)}soLoad()}}
-function soTilesHTML(){const de=HJ_DE(),D=SO.daily,I=SO.inbox;let h='';
- if(D&&D.p){const me=D.me,top=(D.board||[]).slice(0,3),dt=new Date(D.date+'T12:00').toLocaleDateString(de?'de-DE':'en-GB',{day:'numeric',month:'short'});
-  h+=`<div class="wmt sodaily"><div class="wmh">${hjCrest({ico:'🧩',col:[ART.teal57b,ART.teal24],ok:true},true)}<div><small>${de?'Tagesrätsel':'Daily puzzle'} · ${esc(dt)} · ≈ ${D.p.rating}</small><b>${me?(me.ok?(de?'Gelöst in ':'Solved in ')+soFmt(me.ms)+(me.help?(de?' (mit Hilfe)':' (with help)'):''):(de?'Nicht gelöst':'Not solved')):(de?'Für alle in der Cloud gleich':'Same for everyone in the cloud')}</b><small>${D.streak?icon('flame')+' '+D.streak+(de?(D.streak==1?' Tag':' Tage')+' in Folge':(D.streak==1?' day':' days')+' in a row'):(de?'Jeden Tag ein neues':'A new one every day')}</small></div></div>`+
-   (top.length?`<ol class="sorank">${top.map((r,i)=>`<li class="${r.me?'me':''}"><span>${['🥇','🥈','🥉'][i]}</span><b>${esc(r.name)}</b><small>${r.ok?soFmt(r.ms)+(r.help?' *':''):'✗'}</small></li>`).join('')}</ol>`:'')+
-   `<div class="cobtns">${me?`<button class="btn pri" id="soreview">${de?'Nochmal ansehen':'Review again'}</button>`:`<button class="btn pri" id="sodaily">${de?'Jetzt lösen':'Solve now'}</button>`}${(D.board||[]).length>3?`<button class="btn" id="soboard">${de?'Ganze Rangliste':'Full leaderboard'}</button>`:''}</div></div>`}
- if(I){const open=(I.in||[]).filter(x=>x.res==null).length;
-  h+=`<button class="wmt wma" id="soinbox"><div class="wmh">${hjCrest({ico:'✉️',col:[ART.amber57b,ART.amber24],ok:true},true)}<div><small>${de?'Löse meine Stellung':'Solve my position'}</small><b>${open?(de?`${open} ${open==1?'Rätsel wartet':'Rätsel warten'} auf dich`:`${open} puzzle${open==1?'':'s'} waiting`):(de?'Rätsel von und für Freunde':'Puzzles from and for friends')}</b><small>${de?'Öffnen →':'Open →'}</small></div></div></button>`}
- return h}
-function soBind(){const a=$('sodaily');if(a)a.onclick=soDaily;const rv=$('soreview');if(rv)rv.onclick=soReview;const b=$('soboard');if(b)b.onclick=soBoard;const c=$('soinbox');if(c)c.onclick=soInbox}
-function soBoard(){const de=HJ_DE(),L=(SO.daily&&SO.daily.board)||[];
- hjModal('sow',de?'Tagesrätsel – Rangliste':'Daily puzzle – leaderboard',`<ol class="hjrank">${L.map((r,i)=>`<li class="${r.me?'me':''}"><div class="hjrl"><span class="hjrk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="hjrn"><b>${esc(r.name)}</b><small>${r.streak?icon('flame')+' '+r.streak:''}</small></span><span class="hjrx">${r.ok?soFmt(r.ms):'✗'}${r.help?`<small>${de?'mit Hilfe':'with help'}</small>`:''}</span></div></li>`).join('')}</ol><p class="hint">${de?'Gewertet wird der erste Versuch des Tages. Schneller ist besser, ohne Hilfe vor mit Hilfe.':'Only the first attempt counts. Faster is better; without help ranks above with help.'}</p>`)}
-function soInbox(){const de=HJ_DE(),I=SO.inbox||{in:[],sent:[]},d=ts=>new Date(ts*1000).toLocaleDateString(de?'de-DE':'en-GB');
- let b=`<h4 class="ach-h">${de?'Für dich':'For you'}</h4>`;
- b+=(I.in||[]).length?(I.in||[]).map(x=>`<div class="opg"><b>${x.res==null?'🧩':x.res?'✓':'✗'}</b><span>${esc(x.fromName)}${x.note?` – „${esc(x.note)}“`:''}</span><small>${d(x.ts)}</small>${x.res==null?`<button class="btn pri" data-sop="${x.id}">${de?'Lösen':'Solve'}</button>`:''}</div>`).join(''):`<p class="hint">${de?'Noch keine Rätsel für dich.':'No puzzles for you yet.'}</p>`;
- b+=`<h4 class="ach-h">${de?'Von dir verschickt':'Sent by you'}</h4>`;
- b+=(I.sent||[]).length?(I.sent||[]).map(x=>{const r=x.res||{};return`<div class="opg"><b>${icon('mail')}</b><span>${(x.toNames||[]).map(n=>esc(n)+(r[n]===true?' ✓':r[n]===false?' ✗':' …')).join(', ')}</span><small>${d(x.ts)}</small></div>`}).join(''):'';
- b+=`<p class="hint">${de?'So verschickst du ein Rätsel: Öffne eine Partie in der Analyse, geh zu einer spannenden Stellung und tippe auf „🧩 Teilen“. Stockfish sucht die Lösung, du wählst, wer es lösen soll.':'To send a puzzle: open a game in the analysis, go to an interesting position and tap “🧩 Share”. Stockfish finds the solution, you choose who should solve it.'}</p>`;
- const w=hjModal('sow',de?'Löse meine Stellung':'Solve my position',b);
- w.querySelectorAll('[data-sop]').forEach(btn=>btn.onclick=()=>{const x=(I.in||[]).find(y=>y.id==btn.dataset.sop);if(!x)return;w.querySelector('[data-x]').click();
-  soPlay({id:null,fen:x.fen,moves:x.moves,rating:'',themes_de:[(de?'Von ':'From ')+x.fromName],share:x.id})})}
+/* Rangliste und Rätsel von Freunden stehen auf „Heute“ in der aufgeklappten Zeile (40b-heute-liste.js). */
+function soBoardHTML(L){
+ return `<ol class="hjrank">${L.map((r,i)=>`<li class="${r.me?'me':''}"><div class="hjrl"><span class="hjrk">${i+1}</span><span class="hjrn"><b>${esc(r.name)}</b>${r.streak?`<small>${icon('flame')} ${r.streak}</small>`:''}</span><span class="hjrx">${r.ok?soFmt(r.ms):icon('x')}${r.help?`<small>${esc(T('today.help'))}</small>`:''}</span></div></li>`).join('')}</ol><p class="hint">${esc(stT(['Gewertet wird der erste Versuch des Tages. Schneller ist besser, ohne Hilfe vor mit Hilfe.','Only the first attempt counts. Faster is better; without help ranks above with help.']))}</p>`
+}
+function soInboxHTML(){
+ const I=SO.inbox||{},d=ts=>new Date(ts*1000).toLocaleDateString(LANG||'de'),head=t=>`<h4>${esc(t)}</h4>`
+ const mine=(I.in||[]).map(x=>`<div class="opg">${icon(x.res==null?'puzzle':x.res?'check':'x')}<span>${esc(x.fromName)}${x.note?` – „${esc(x.note)}“`:''}</span><small>${esc(d(x.ts))}</small>${x.res==null?`<button type="button" class="btn" data-sop="${esc(x.id)}">${esc(stT(['Lösen','Solve']))}</button>`:''}</div>`).join('')
+ const sent=(I.sent||[]).map(x=>{const r=x.res||{};return`<div class="opg">${icon('mail')}<span>${(x.toNames||[]).map(n=>esc(n)+(r[n]===true?' ✓':r[n]===false?' ✗':' …')).join(', ')}</span><small>${esc(d(x.ts))}</small></div>`}).join('')
+ return head(stT(['Für dich','For you']))+(mine||`<p class="hint">${esc(stT(['Noch keine Rätsel für dich.','No puzzles for you yet.']))}</p>`)+(sent?head(stT(['Von dir verschickt','Sent by you']))+sent:'')+`<p class="hint">${esc(T('today.sendhint'))}</p>`
+}
+function soInboxBind(el){
+ el.querySelectorAll('[data-sop]').forEach(b=>b.onclick=()=>{
+  const x=(SO.inbox?.in||[]).find(y=>String(y.id)===b.dataset.sop)
+  if(x)tdRun(()=>soPlay({id:null,fen:x.fen,moves:x.moves,rating:'',themes_de:[(HJ_DE()?'Von ':'From ')+x.fromName],share:x.id}))
+ })
+}
 /* Aus der Analyse: aktuelle Stellung als Rätsel verschicken */
 async function soShareOpen(){const de=HJ_DE();
  if(!window.__SERVER){alert(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.');return}

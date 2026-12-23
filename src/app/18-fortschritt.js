@@ -44,7 +44,7 @@ try{tvCoSel()}catch(e){stErr(e)}
  $('tvhello').innerHTML=coBubHTML(t,'',`<div class="cobtns">${btn.map(([k,l,p])=>`<button class="btn${p?' pri':''}" data-tvgo="${k}">${esc(l)}</button>`).join('')}</div>`);
  {const p=$('tvhello').querySelector('p.clamp');if(p)p.classList.remove('clamp')}
  $('tvhello').querySelectorAll('[data-tvgo]').forEach(b=>b.onclick=()=>tvGo(b.dataset.tvgo));
- $('tvrate').innerHTML=tvRateHTML();tvSync();try{if(!TV.soL){TV.soL=1;soLoad()}}catch(e){stErr(e)}try{wmTiles();if(!TV.wmScan){TV.wmScan=1;wmScanImported()}}catch(e){stErr(e)}
+ $('tvrate').innerHTML=tvRateHTML();tvSync();try{if(!TV.wmScan){TV.wmScan=1;wmScanImported()}}catch(e){stErr(e)}
  tvNet(sk);tvList();try{tvCompact()}catch(e){stErr(e)}
 }
 $('tvf').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));

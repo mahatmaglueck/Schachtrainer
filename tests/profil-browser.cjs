@@ -22,7 +22,7 @@ module.exports=async function profiles(browser,out){
   const parts=()=>p.locator('#cpw [data-pr]').evaluateAll(e=>e.map(x=>x.dataset.pr).join())
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdPreview').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
    await p.evaluate(()=>{
     const s=(blun,hang)=>({acc:70+blun,blun,mist:1,inacc:2,mmate:0,mot:{hang,mate:1,mated:0,other:0},ph:{o:[0,0,0,10],m:[blun,1,0,20],e:[0,0,1,8]}})
     const g=(id,black,source,opening)=>({id,source,white:'tester',black,result:'1-0',my_color:'w',played_at:1780000000-id*86400,opening,time_control:'rapid',summary:id===4?null:s(id%2,id)})

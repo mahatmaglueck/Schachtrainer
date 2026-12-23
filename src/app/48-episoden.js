@@ -49,16 +49,8 @@ function epStart(item){
  hjBackHide()
  epRun={...item,previous:TC.theme,level:TC.level,done:false}
  TC.own=null;TC.mt=null;TC.inject=null
- if(item.daily){
-  SO.daily=item.daily
-  TC.theme=''
-  const p=item.daily.p
-  TC.inject={...p,...(item.daily.me?{review:1}:{daily:item.daily.date}),themes_de:[item.t,...(p.themes_de||[])]}
-  setView('taktik')
- }else{
-  TC.theme=item.th;TC.level='auto'
-  setView('taktik')
- }
+ TC.theme=item.th;TC.level='auto'
+ setView('taktik')
  window.scrollTo({top:0,behavior:'instant'})
 }
 function epBack(){
@@ -69,7 +61,6 @@ function epBack(){
 }
 function epProgress(run,ok){
  run.story=''
- if(run.daily){run.done=true;return}
  const item=epTasks().find(i=>i.kind===run.kind&&i.key===run.key)
  if(!item){run.done=true;return}
  if(ok&&item.kind==='episode'&&item.solved>run.solved)run.story=epPart(item,item.done?2:1)
@@ -79,16 +70,17 @@ function epProgress(run,ok){
 function epPortrait(item){
  return hjImg('p-'+item.who,icon('map'),[ART.sky62,ART.sky29],'sm')
 }
-function epRead(item){
+const epAction=item=>item.done?HJT('close'):item.solved?T('journey.resume'):T('ng.go')
+function epHTML(item){
  const parts=[0]
  if(item.solved)parts.push(1)
  if(item.done)parts.push(2)
- const action=item.done?HJT('close'):item.solved?T('journey.resume'):T('ng.go')
- const w=hjModal('epBook',esc(item.t),`<div class="epLead">${epPortrait(item)}<b>${esc(stT(EP_T.prob[item.plot]))}</b></div>
- ${parts.map(i=>`<p>${esc(epPart(item,i))}</p>`).join('')}
+ return `<p><b>${esc(stT(EP_T.prob[item.plot]))}</b></p>${parts.map(i=>`<p>${esc(epPart(item,i))}</p>`).join('')}
  ${item.plot===0&&item.th==='fork'&&!item.done?`<p>${esc(T('episode.fork'))}</p>`:''}
- <p class="hint">${esc(tvTheme(item.th))} · ${esc(T('journey.tasks',{n:Math.min(2,item.solved),total:2}))}</p>
- <button type="button" class="btn pri" id="epGo">${esc(action)}</button>`)
+ <p class="hint">${esc(tvTheme(item.th))} · ${esc(T('journey.tasks',{n:Math.min(2,item.solved),total:2}))}</p>`
+}
+function epRead(item){
+ const w=hjModal('epBook',esc(item.t),`<div class="epLead">${epPortrait(item)}</div>${epHTML(item)}<button type="button" class="btn pri" id="epGo">${esc(epAction(item))}</button>`)
  hjImgs(w)
  $('epGo').onclick=()=>{
   w.__close()
@@ -115,10 +107,4 @@ function epList(el){
  if(!list.children.length)return
  mobileDetails(list,'specialChoices',section.querySelector('h3'))
  el.appendChild(section)
- if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
-  api('/api/daily').then(d=>{
-   if(!section.isConnected||view!=='held'||!d?.p)return
-   add({kind:'daily',daily:d,t:stT(['Tagesrätsel','Daily puzzle']),s:d.p.rating?'≈ '+d.p.rating:'',done:!!d.me?.ok})
-  }).catch(stErr)
- }
 }

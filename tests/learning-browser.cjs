@@ -5,7 +5,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  await page.addInitScript(()=>{localStorage.setItem('ot-stgall','1');localStorage.setItem('ot-hjlock','0');localStorage.setItem('ot-coach','erna');localStorage.setItem('ot-lang','de')});
  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdgo').waitFor();
  assert.match(await page.locator('#today').innerText(),/Kennenlernen/);assert.doesNotMatch(await page.locator('#today').innerText(),/4.*fällig/);
- await page.locator('#tdPreview').click();await page.locator('#sw [data-v="train"].on').waitFor();
+ await page.locator('#sw [data-v="train"]').click();await page.locator('#sw [data-v="train"].on').waitFor();
  await page.locator('#trainingStart').click();await page.locator('#openingLesson').waitFor({state:'visible'});
  assert.equal(await page.evaluate(()=>olLimit()),5);
  assert.equal(await page.locator('#chap .st').count(),5);

@@ -75,7 +75,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='pruefungshilfe')await page.evaluate(()=>{HJ.s.exVar={};studyStart('irina');studyTip()})
    else if(tab==='vergleich')await page.evaluate(()=>{ls.set('ot-hjlock','1');HSTEPS.forEach(s=>HJ.s.done[s.k]=1);HJ.s.exam={__init:1,ann:{erna:1,theo:1,fridolin:1,irina:1}};HJ.s.exVar={};document.querySelectorAll('.hjtoast,.toast').forEach(e=>e.remove());studyStart('irina');tap('g7');tap('g6');studyNext()})
    else if(tab==='lernabschluss')await page.evaluate(()=>{studyStart('intro');tap('a1');tap('a6');studyNext();tap('a1');tap('a3');studyNext();tap('g6');tap('h6');tap('g6');tap('g7')})
-   else if(tab==='training')await page.locator('#tdPreview').click()
+   else if(tab==='training')await page.locator('#sw [data-v="train"]').click()
    else if(tab==='taktikplan')await page.evaluate(require('./tactic-fixture.cjs'))
    else if(tab==='partieplan')await page.evaluate(require('./game-plan-fixture.cjs'))
    else if(tab==='denkanstoss'){
@@ -161,7 +161,7 @@ async function capture(browser,width,height,theme){
    }
    else if(tab==='partien')await page.locator('#tvgames').click()
    else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
-   else if(tab==='restplan')await page.locator('#tdPreview').click()
+   else if(tab==='restplan')await page.locator('#sw [data-v="train"]').click()
    else if(tab==='beobachtung')await page.evaluate(async()=>{goTab('trainer');if(typeof PV!=='undefined'&&PV.on)pvBack();for(let i=0;i<60&&!TV.data;i++)await new Promise(r=>setTimeout(r,50));const g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',acc:70,mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})
      const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
      const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
@@ -364,8 +364,7 @@ async function capture(browser,width,height,theme){
      if(getComputedStyle(cells[1]).backgroundColor===getComputedStyle(last).backgroundColor&&cells[1].dataset.heat!==last.dataset.heat)
       problems.push('Aktivitätsstufen ohne Farbunterschied')
     }
-    const tasks=document.querySelector('#tvtiles .tvmh'),profile=document.querySelector('#tvBreakdown')
-    if(tasks&&profile&&visible(tasks)&&visible(profile)&&tasks.getBoundingClientRect().top<profile.getBoundingClientRect().bottom-1)problems.push('Aufgabenüberschrift steht vor der Profilauswertung')
+    if(document.querySelector('#tvtiles,#tvm-goal,#tvm-mis,#tvm-day,#tvm-in'))problems.push('Tagesaufgaben gehören auf Heute, nicht ins Profil')
     const focusActions=selector=>[...document.querySelectorAll(selector)].filter(visible)
     if(focusActions('#tvDevelopment .pri').length>1)problems.push('Mehrere Hauptaktionen im Profil')
     if(focusActions('#trainingStart.pri,#bellPractice.pri').length>1)problems.push('Zwei Trainingsstarts')
@@ -478,7 +477,7 @@ async function capture(browser,width,height,theme){
      if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt';if(document.querySelectorAll('.nbList').length!==1)return'Nebenabenteuer doppelt'
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
-    return first&&(f.named?!!$('tdnext')||!document.querySelector('.tdsay p').textContent.includes(f.text):$('tdnext')?.querySelector('b')?.textContent!==first.t)}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
+    return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||!document.querySelector('.tdsay p').textContent.includes(f.text))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
    if(tab==='training'){const cut=await page.evaluate(()=>[...document.querySelectorAll('.classForms button,.classLinks .btn')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));if(cut.length)issues.push('Kachel abgeschnitten: '+cut.join(' | '))}
    if(tab==='training'){const r=await page.evaluate(()=>{if(document.querySelector('.trAim')?.textContent!==tdGoal(tdPlan().tasks.find(t=>!t.done)))return'Lernziel passt nicht';if(document.querySelector('#today .trScene,#today .tdhi'))return'zweite Bildfläche oder Begrüßung';const f=document.querySelector('#trainingFirst');if(!f)return'erste Aktion fehlt'
      const lim=innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight;scrollTo(0,0);const b=f.getBoundingClientRect();return b.bottom>lim?'erste Aktion nicht ohne Scrollen sichtbar':''});if(r)issues.push('Trainieren: '+r)}
@@ -777,7 +776,7 @@ async function breiten(browser){
  await page.clock.setFixedTime(now)
  await page.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)})
  try{
-  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#tdPreview').click()
+  await page.goto('http://127.0.0.1:'+server.address().port+'/frame');await page.locator('#sw [data-v="train"]').click()
   await page.evaluate(()=>tvGo('tac'));await page.waitForFunction(()=>TC.state==='try')
   const st=()=>page.evaluate(()=>({fen:TC.g.fen(),flip,turn:TC.g.turn(),focus:document.activeElement&&document.activeElement.id,k:document.querySelector('.bwrap .bbox').getBoundingClientRect().width}))
   await page.locator('#prepa').focus()
@@ -830,6 +829,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./ordnung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gegner ordnen',e.stack])}
   if(!process.env.ONLY)try{await require('./ki-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['KI-Erklärung',e.stack])}
   if(!process.env.ONLY)try{await require('./kalender-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reisekalender',e.stack])}
+  if(!process.env.ONLY)try{await require('./heute-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Heute',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}
   if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}

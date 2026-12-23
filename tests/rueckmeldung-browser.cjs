@@ -12,7 +12,7 @@ module.exports=async function feedback(browser,out){
   const shot=name=>out&&p.screenshot({path:path.join(out,'rueckmeldung-'+name+'-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:80})
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',coach:'gustav','coach-on':'1'}))localStorage.setItem('ot-'+k,v)})
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdPreview').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
 
    // 1 · Falscher Taktikzug: Antwort nennen und zeigen, nichts verdeckt den Pfeil
    const miss=u=>p.evaluate(([fen,u])=>{
@@ -46,7 +46,7 @@ module.exports=async function feedback(browser,out){
    if(width<=390)assert.ok((await clipped(true)).length>5,'Die Messung erkennt abgeschnittene Blasen')
 
    // 3 · Warnung in der Partie: Brett frei, Zurücknehmen vorn, alles erreichbar
-   await p.reload();await p.locator('#tdPreview').waitFor();await p.locator('#sw [data-v="spielen"]').click()
+   await p.reload();await p.locator('#tdgo').waitFor();await p.locator('#sw [data-v="spielen"]').click()
    await p.locator('button:visible',{hasText:/^Gegen .+ spielen$/}).first().click();await p.waitForFunction(()=>!!game&&mode==='play'&&view==='spiel')
    await p.evaluate(async()=>{
     coReset();CO.on=true;trainingCoach=COACHES.find(c=>c.id==='erna')

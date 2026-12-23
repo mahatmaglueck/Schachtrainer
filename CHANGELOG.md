@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.89.0 – 2026-12-22
+- „Heute“ zeigt jetzt alles, was du an dem Tag tun kannst: dein ganzes Training, angefangene Partien und Züge von Freunden, Rätsel, Revanchen, Tagesrätsel, Wochenziel, Aktionstage und dein Kapitel. Die Karten stehen in Reihen zum Wischen und zeigen die echte Stellung oder Figur. Antippen vergrößert eine Karte mit allen Einzelheiten. Nach einer Übung kommst du wieder nach „Heute“.
+- Weniger Fenster: Tagesziel, Wochenziel, Tagesrätsel, Rangliste, Rätsel von Freunden, Revanche und „Neu für dich“ öffnen kein eigenes Fenster mehr. Im Profil entfällt dafür der Block „Aufgaben“.
 - Nach einem falschen Taktikzug zeigt das Brett die Antwort des Gegners, wenn sie mattsetzt oder Material gewinnt: gestrichelt dein Versuch, rot die Antwort. Die allgemeine Frage kommt nur noch, wenn es keine solche Antwort gibt.
 - Warnt dich deine Lehrperson in der Partie, bleibt das Brett frei. Die Warnung steht daneben oder darunter, „Zurücknehmen“ ist die erste Wahl.
 - Im Prolog stehen Buchstaben und Zahlen wieder genau an ihren Feldern. Sprechblasen am Brett brechen um, statt am Handy abgeschnitten zu werden.

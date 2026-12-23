@@ -1,0 +1,205 @@
+/* ================= Heute: alles, was heute möglich ist =================
+   Dein Training · Wartet auf dich · Nur für kurze Zeit · Deine Reise. Leere Gruppen entfallen.
+   Jede Gruppe ist eine Reihe zum Wischen oder Ziehen. Eine Karte zeigt eine Vorschau, beim Antippen wächst sie
+   auf die ganze Seite und zeigt alles (#tdZoom). Das ist eine Seite mit Rückweg, kein Fenster.
+   Hierher gehören Tagesrätsel, Wochenziel, Tagesziel und Rätsel von Freunden. */
+const TDL={open:null,run:false,items:new Map(),y:0,html:''}
+// Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
+function tdRun(go){TDL.run=true;go()}
+
+/* ---------- Vorschaubild: echte Stellung, Figur, Szene oder Zeichen ---------- */
+function tdFen(start,ucis){const g=new Chess();if(start)g.load(start);for(const u of ucis)if(!mvUci(g,u))break;return g.fen()}
+function tdArt(a){
+ if(a.fen)return `<span class="tdArt" aria-hidden="true">${miniBoard(a.fen,a.flip,a.last)}</span>`
+ // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
+ if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
+ if(a.scene)return `<span class="tdArt tdPic" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true"></span>`
+ return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
+}
+function tdCard(x){
+ return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}">${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
+}
+const tdPager=()=>`<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron','tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron','tdRight')}</button></span>`
+function tdGroup(id,title,items){
+ return items.length?`<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H">${esc(title)}</h3>${tdPager()}</div><ul class="tdShelf">${items.map(tdCard).join('')}</ul></section>`:''
+}
+
+/* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */
+function tdTaskArt(t){
+ if(t.action==='opening'){const l=REP[t.lesson?.rep]?.line,n=Math.min(l?.uci.length||0,2*(t.lesson?.count||3)-(t.lesson?.side==='b'?0:1));if(n)return{fen:l.fen[n],flip:t.lesson.side==='b',last:l.uci[n-1]}}
+ if(t.action==='end'){const e=ENDG.find(x=>x.id===t.eg);if(e)return{fen:e.fen}}
+ if(t.action==='reise'){const a=hjStep(t.step);if(a)return{scene:a.k}}
+ if(t.action==='nar')return{face:'gustav'}
+ if(t.action==='resume')return{face:t.bot}
+ if(t.action==='game'){const c=spCand();if(c&&HJ_PORT.includes(c.id))return{face:c.id}}
+ return{ic:{tac:'puzzle',game:'swords',lp:'book',study:'target'}[t.action]||'book'}
+}
+function tdTasks(tasks,first){
+ return tasks.filter(t=>t!==first).map(t=>({id:'task-'+t.id,art:tdTaskArt(t),done:t.done,t:t.t,r:t.done?'':tdTaskMin(t),s:t.s,body:t.done?'':[tdReason(t)].filter(x=>x&&x!==t.s).map(x=>`<p>${esc(x)}</p>`).join(''),
+  main:t.done?stT(['Nochmal','Again']):t.solved?T('train.continue'):stT(['Training beginnen','Start training']),go:()=>trainingLaunch(t)}))
+}
+
+/* ---------- Wartet auf dich: Menschen und angefangene Partien ---------- */
+function tdWaiting(tasks){
+ const out=[],R=spLoad(),c=R&&spOpp(R.c),stage=stgCur()
+ if(spOk(c)&&!tasks.some(t=>t.action==='resume'&&!t.done))
+  out.push({id:'game',art:{fen:tdFen('',R.m),flip:R.side==='b',last:R.m.at(-1)},t:T('today.game',{n:c.n}),r:T('mt.card.move',{n:Math.floor(R.m.length/2)+1}),s:spMemory(c),main:T('today.resume'),go:()=>{goTab('spielen');spResume()}})
+ if(stage>=6){
+  const all=(Array.isArray(MT.list)?MT.list:[]).filter(d=>d.status==='active'&&d.myTurn||d.status==='open'&&d.canJoin)
+  for(const d of all.slice(0,6)){
+   const open=d.status==='open'
+   out.push({id:'match-'+d.id,art:{fen:tdFen('',d.uci),flip:d.my==='b',last:d.uci.at(-1)},t:T(open?'today.invite':'today.moved',{n:d.oppName||T('mt.open.short')}),r:open?T('today.new'):T('mt.yourturn'),hot:true,s:open?T('mt.open.joinText'):T('mt.card.move',{n:Math.floor(d.uci.length/2)+1}),
+    main:T('today.togame'),go:()=>{goTab('spielen');mtOpen(d.id)}})
+  }
+  if(all.length>6)out.push({id:'matches',art:{ic:'swords'},t:T('today.games',{n:all.length-6}),main:T('today.togame'),go:()=>{goTab('spielen');$('sotabs').querySelector('[data-t="friends"]').click()}})
+  const I=SO.inbox,list=(I?.in||[]).filter(x=>x.res==null),wait=(I?.sent||[]).some(x=>Object.keys(x.res||{}).length<(x.toNames||[]).length)
+  if(I&&(list.length||wait||TDL.open==='inbox')){
+   const p=list[0],u=p&&String(p.moves).split(' ')[0]
+   out.push({id:'inbox',art:p?{fen:tdFen(p.fen,[u]),flip:p.fen.split(' ')[1]==='w',last:u}:{ic:'mail'},t:T('today.puzzles'),r:list.length?T('today.open',{n:list.length}):'',hot:true,s:list.length?'':T('today.sent'),body:soInboxHTML(),bind:soInboxBind})
+  }
+ }
+ const id=rvDue().find(k=>rvAsks(k)&&spOk(spOpp(k)))
+ if(id)out.push({id:'rival',art:{face:id},t:T('rv.back',{n:spOpp(id).n}),r:T('rv.tag'),body:rvHTML(id,true),bind:el=>rvBind(el,yes=>{if(yes){TDL.open=null;rvReady(id)}else tdCloseCard()})})
+ return out
+}
+
+/* ---------- Nur für kurze Zeit: läuft heute, diese Woche oder in wenigen Tagen ab ---------- */
+const tdLeft=n=>n<=1?T('today.last'):T('today.left',{n})
+function tdBrief(tasks){
+ const out=[],stage=stgCur(),D=SO.daily
+ if(stage>=6&&D?.p){
+  // Schnelligkeit zählt in der Rangliste. Vor dem ersten Versuch zeigt die Karte deshalb keine Stellung.
+  const me=D.me,board=D.board||[],u=String(D.p.moves).split(' ')[0]
+  out.push({id:'daily',art:me?{fen:tdFen(D.p.fen,[u]),flip:D.p.fen.split(' ')[1]==='w',last:u}:{ic:'puzzle'},done:!!me?.ok,t:stT(['Tagesrätsel','Daily puzzle']),r:me?me.ok?T('today.solved',{t:soFmt(me.ms)})+(me.help?' · '+T('today.help'):''):stT(['Nicht gelöst','Not solved']):'≈ '+D.p.rating,s:me?me.ok?'':T('today.failed'):T('today.same'),
+   main:me?stT(['Nochmal ansehen','Review again']):stT(['Jetzt lösen','Solve now']),go:me?soReview:soDaily,body:board.length?`<h4>${esc(T('today.board'))}</h4>`+soBoardHTML(board):''})
+ }
+ for(const c of hjSideOpen().filter(c=>c.nar&&!narHave(c)))if(!tasks.some(t=>t.nar===c.id&&!t.done))
+  out.push({id:'nar-'+c.id,art:{scene:c.steps[0].k},t:HL(c,'t'),r:tdLeft(narLeft(c)),s:stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']),main:T('today.tostory'),go:()=>{HJ.open=c.id;goTab('held')}})
+ if(stage>=2){
+  const e=epTasks()[0]
+  out.push({id:'episode',art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,2),m:2}),body:epHTML(e),main:e.done?'':epAction(e),go:()=>epStart(e)})
+ }
+ const M=stage>=4&&wmEnsure()
+ if(M)out.push({id:'week',art:{ic:'shield'},done:M.done,t:T('today.week'),r:T('today.of',{n:M.p,m:M.target}),s:wmL(M.type,1).replace('{n}',M.target),body:wmMisHTML(M)})
+ return out
+}
+
+/* ---------- Serie: klappt unter der Begrüßung auf ---------- */
+function tdStreakHTML(days,today){
+ const day=HJ.s.day||{},n=day.d===hjToday()?day.n:0,stage=stgCur()
+ let best=0,run=0
+ for(let d=today-364;d<=today;d++){run=days[d]?run+1:0;best=Math.max(best,run)}
+ const row=(ic,t,v)=>`<div><dt>${icon(ic)}<span>${esc(t)}</span></dt><dd>${esc(v)}</dd></div>`,list=x=>T('today.days',{n:x})
+ return `<dl>${row('target',HJT('goal'),T('today.of',{n:Math.min(n,HJ_GOAL),m:HJ_GOAL}))}${row('trophy',stT(['Beste Serie','Best streak']),list(best))}${row('flame',stT(['Tagesziel-Serie','Daily goal streak']),list(hjStreak()))}${stage>=6?row('puzzle',stT(['Tagesrätsel-Serie','Daily puzzle streak']),list(SO.daily?.streak||0)):''}${stage>=4?row('shield',stT(['Missionen in Folge','Missions in a row']),String(wmWeekStreak())):''}</dl><p>${esc(T('profile.goalHint',{g:HJ_GOAL}))}</p>`
+}
+function tdStreakBind(){
+ const b=$('tdStreak')
+ if(b)b.onclick=()=>{const box=$('tdStreakBox'),open=box.hidden,day=trainingDay(Date.now());if(open)box.innerHTML=tdStreakHTML(trainingHistory(day),day);box.hidden=!open;b.setAttribute('aria-expanded',String(open))}
+}
+
+/* ---------- Neu für dich: Freischaltungen ohne Fenster (39-held-stufen.js) ---------- */
+function tdNewsHTML(){
+ const i=HJ.s.stgQ?.[0],st=STG[i]
+ return st?`<section class="tdNews" aria-labelledby="tdNewsH"><span class="tdic tdFace"${hjAv(st.m)}></span><div><h3 id="tdNewsH">${esc(stT(['Neu für dich','New for you']))}</h3><p>${esc(stT(st.t))}</p>
+ <div class="cobtns"><button type="button" class="btn" id="stggo">${esc(stT(['Zeig’s mir','Show me']))}</button><button type="button" class="btn" id="stglater">${esc(stT(['Später','Later']))}</button></div>
+ ${i===1?`<button type="button" class="pvlink" id="stgall">${esc(stT(['Ich kenne Schach schon – alles freischalten','I already know chess – unlock everything']))}</button>`:''}</div></section>`:''
+}
+function tdNewsBind(){
+ const i=HJ.s.stgQ?.[0],st=STG[i]
+ if(!st||!$('stggo'))return
+ const done=()=>{HJ.s.stgQ=HJ.s.stgQ.filter(x=>x!==i);hjSave();tdListPaint()}
+ $('stglater').onclick=()=>{done();($('stglater')||$('tdgo'))?.focus({preventScroll:true})}
+ $('stggo').onclick=()=>{done();stgToastOff();try{st.go()}catch(e){stErr(e)}}
+ if($('stgall'))$('stgall').onclick=()=>{stgAllSet(true);hjSave();stgApply();tdRender()}
+}
+
+/* ---------- Reihe: wischen, mit der Maus ziehen oder blättern ---------- */
+function tdShelfBind(group){
+ const el=group.querySelector('.tdShelf'),pager=group.querySelector('.tdPager')
+ if(!el)return
+ const ends=()=>{
+  const max=el.scrollWidth-el.clientWidth
+  pager.hidden=max<4
+  pager.querySelector('[data-shelf="-1"]').disabled=el.scrollLeft<4
+  pager.querySelector('[data-shelf="1"]').disabled=el.scrollLeft>max-4
+ }
+ pager.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>el.scrollBy({left:+b.dataset.shelf*el.clientWidth*.8,behavior:REDUCED?'auto':'smooth'}))
+ el.onscroll=ends;ends()
+ // Ziehen nur mit der Maus. Finger scrollen von selbst. Erst ab 6 px, damit ein Klick ein Klick bleibt.
+ let from=null,moved=false
+ el.onpointerdown=e=>{moved=false;from=e.pointerType==='mouse'&&e.button===0?{x:e.clientX,left:el.scrollLeft}:null}
+ el.onpointermove=e=>{
+  if(!from)return
+  if(!(e.buttons&1)){from=null;el.classList.remove('drag');return}
+  if(!moved&&Math.abs(e.clientX-from.x)<6)return
+  moved=true;el.classList.add('drag');el.scrollLeft=from.left-(e.clientX-from.x)
+ }
+ el.onpointerup=el.onpointerleave=()=>{from=null;el.classList.remove('drag')}
+ el.ondragstart=e=>e.preventDefault()
+ // Die Reihe des Trainings bleibt beim Nachladen bestehen, deshalb nur einmal anmelden.
+ el.__drop?.();const stop=e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}};el.addEventListener('click',stop,true);el.__drop=()=>el.removeEventListener('click',stop,true)
+}
+
+/* ---------- Karte auf ganzer Seite ---------- */
+function tdZoomPaint(x){
+ const html=`<button type="button" class="btn" id="tdZoomBack">${icon('chevron','tdLeft')} ${esc(T('tab.today'))}</button>
+ <div class="tdZoomIn">${tdArt(x.art)}<div class="tdZoomTx"><h3 id="tdZoomH" tabindex="-1">${esc(x.t)}</h3>${x.r?`<p class="tdZoomR">${esc(x.r)}</p>`:''}${x.s?`<p>${esc(x.s)}</p>`:''}
+ ${x.main?`<button type="button" class="btn pri" id="tdZoomGo">${esc(x.main)}</button>`:''}${x.body?`<div class="tdZoomBody">${x.body}</div>`:''}</div></div>`
+ // Unveränderter Inhalt bleibt stehen, damit Nachladen weder Fokus noch Eingabe stört.
+ if(TDL.html!==html){TDL.html=html;$('tdZoom').innerHTML=html}
+ $('tdZoomBack').onclick=tdCloseCard
+ if($('tdZoomGo'))$('tdZoomGo').onclick=()=>tdRun(x.go)
+ if(x.bind)x.bind($('tdZoom'))
+}
+function tdOpenCard(id,grow=true){
+ const x=TDL.items.get(id),z=$('tdZoom'),el=$('today'),card=el.querySelector(`[data-td="${CSS.escape(id)}"]`)
+ if(!x||!z)return
+ const a=card?.getBoundingClientRect()
+ if(z.hidden)TDL.y=window.scrollY
+ TDL.open=id;TDL.html='';z.hidden=false;el.classList.add('tdOpen');tdZoomPaint(x)
+ window.scrollTo(0,0);$('tdZoomH').focus({preventScroll:true})
+ if(!grow||!a?.width||REDUCED||fxLevel()==='aus'||!z.animate)return
+ // Die Karte wächst aus ihrem Platz in der Reihe.
+ const b=z.getBoundingClientRect(),h=Math.min(b.height,innerHeight)
+ z.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/h})`,opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})
+}
+function tdCloseCard(){
+ const id=TDL.open,z=$('tdZoom')
+ TDL.open=null;TDL.html=''
+ if(!z||z.hidden)return
+ z.hidden=true;z.innerHTML='';$('today').classList.remove('tdOpen')
+ tdListPaint();window.scrollTo(0,TDL.y)
+ ;($('today').querySelector(`[data-td="${CSS.escape(id||'')}"]`)||$('tdgo'))?.focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='heute'&&TDL.open&&!document.body.classList.contains('modal-on')){e.preventDefault();tdCloseCard()}})
+document.addEventListener('click',e=>{if(view==='heute'&&TDL.open&&e.target.closest?.('#sw [data-v="heute"]'))tdCloseCard()})
+
+/* Nur die Karten neu zeichnen. Nächste Übung, Fokus und Scrollstand der Reihen bleiben. */
+function tdListPaint(){
+ const el=$('today'),wait=$('tdWait'),brief=$('tdShort')
+ if(view!=='heute'||!wait||!brief)return
+ const a=document.activeElement?.dataset?.td,left=Object.fromEntries([...el.querySelectorAll('.tdGroup')].map(g=>[g.id,g.querySelector('.tdShelf')?.scrollLeft||0]))
+ const {tasks}=tdPlan(),first=tasks.find(t=>!t.done),K=tdTasks(tasks,first),W=tdWaiting(tasks),B=tdBrief(tasks)
+ TDL.items=new Map([...K,...W,...B].map(x=>[x.id,x]))
+ // Unveränderte Reihen bleiben stehen. Sonst ginge ein Tipp verloren, der gerade beim Nachladen kommt.
+ const paint=(box,html,put=h=>{box.innerHTML=h})=>{if(box.__html===html)return false;box.__html=html;put(html);return true}
+ if(paint($('tdNew'),tdNewsHTML()))tdNewsBind()
+ const plan=$('tdTrain').querySelector('.tdShelf')
+ const fresh=[paint(plan,K.map(tdCard).join(''),h=>{plan.querySelectorAll('li:not(.tdNow)').forEach(x=>x.remove());plan.insertAdjacentHTML('beforeend',h)})&&$('tdTrain'),
+  paint(wait,tdGroup('tdWaiting',T('today.waiting'),W))&&wait.firstElementChild,paint(brief,tdGroup('tdBrief',T('today.brief'),B))&&brief.firstElementChild].filter(Boolean)
+ for(const g of fresh){
+  g.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>tdOpenCard(b.dataset.td))
+  if(left[g.id])g.querySelector('.tdShelf').scrollLeft=left[g.id]
+  tdShelfBind(g)
+ }
+ if(a&&!document.activeElement?.dataset?.td)el.querySelector(`[data-td="${CSS.escape(a)}"]`)?.focus({preventScroll:true})
+ if(TDL.open){const x=TDL.items.get(TDL.open);if(!x)tdCloseCard();else if($('tdZoom').hidden)tdOpenCard(TDL.open,false);else tdZoomPaint(x)}
+}
+/* Freundespartien und Rätsel kommen nach. Ohne Server oder bei einem Fehler bleibt die Seite vollständig bedienbar. */
+async function tdLoad(){
+ const jobs=[soLoad()]
+ if(mtOK()&&stgCur()>=6)jobs.push(api('/api/matches').then(l=>{if(Array.isArray(l))MT.list=l}).catch(stErr))
+ await Promise.all(jobs)
+ tdListPaint()
+}
+function tdShow(id){if(view!=='heute')goTab('heute');TDL.open=id;tdListPaint()}

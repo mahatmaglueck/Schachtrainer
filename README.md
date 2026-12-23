@@ -38,7 +38,7 @@ In der ersten Stellung gewinnst du den Springer. In der zweiten würde dich ders
 
 ## Ohne eigene Partien starten
 
-Auf **Heute** siehst du, wie viel Zeit du ungefähr brauchst. **Tagesplan ansehen** öffnet bis zu drei Aufgaben. Im freien Training kannst du selbst eine Eröffnung, eine Taktikaufgabe oder ein Endspiel auswählen.
+Auf **Heute** steht alles, was du an dem Tag tun kannst: bis zu drei Übungen mit Zeitangabe, Partien, in denen du am Zug bist, das Tagesrätsel und dein Kapitel. Im freien Training kannst du selbst eine Eröffnung, eine Taktikaufgabe oder ein Endspiel auswählen.
 
 | Trainieren | Reise |
 | --- | --- |
