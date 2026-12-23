@@ -55,6 +55,14 @@ module.exports=async function today(browser,out){
    // Gegenprobe: zweiter goldener Knopf und überlaufender Text fallen auf
    await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('[data-td=week] b').style.cssText='display:block;width:2000px'})
    const broken=await measure();assert.ok(broken.gold.length===2&&broken.bad.length,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('[data-td=week] b').style.cssText=''})
+   // Dein Training: auf dem Handy eine Karte in voller Breite. Ein Pfeil nur, wenn dahinter weitere Aufgaben warten.
+   if(width<=850){
+    const now=()=>p.evaluate(()=>{const s=document.querySelector('#tdTrain .tdShelf'),c=s.querySelector('.tdNow').getBoundingClientRect(),h=document.querySelector('#tdTrain .tdGroupH').getBoundingClientRect(),g=document.querySelector('#tdTrain [data-shelf="1"]');return{full:Math.abs(c.width-h.width)<2,more:s.children.length>1,arrow:!!g.getClientRects().length&&!g.disabled,left:s.scrollLeft}})
+    const a=await now();assert.deepEqual([a.full,a.arrow],[true,a.more],'Trainingskarte bei '+width);assert.equal(a.more,true)
+    await p.locator('#tdTrain [data-shelf="1"]').click();await p.waitForFunction(()=>{const s=document.querySelector('#tdTrain .tdShelf'),r=s.children[1].getBoundingClientRect();return r.left<innerWidth-60});await p.evaluate(()=>{document.querySelector('#tdTrain .tdShelf').scrollLeft=0})
+    // Ohne weitere Aufgabe: gleiche Breite, kein Pfeil. Auch wenn das Gerät keine Maus hat.
+    assert.deepEqual(await p.evaluate(()=>{const g=document.querySelector('#tdTrain'),s=g.querySelector('.tdShelf'),extra=[...s.children].slice(1);extra.forEach(x=>x.remove());tdShelfBind(g);const w=s.querySelector('.tdNow').getBoundingClientRect().width,r=[Math.abs(w-g.querySelector('.tdGroupH').getBoundingClientRect().width)<2,g.querySelector('.tdPager').getClientRects().length];s.append(...extra);tdShelfBind(g);return r}),[true,0])
+   }
    // 2 · Reihe: angeschnittene Karte zeigt mehr, Ziehen öffnet nichts, Blättern geht auch ohne Ziehen
    const shelf=p.locator('#tdBrief .tdShelf'),left=()=>shelf.evaluate(e=>e.scrollLeft)
    if(await shelf.evaluate(e=>e.scrollWidth>e.clientWidth+4)){
@@ -112,6 +120,15 @@ module.exports=async function today(browser,out){
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
+ // Echtes Touchgerät: Dort sind Pfeile sonst ausgeblendet. Beim Training steht der Pfeil trotzdem, Wischen geht auch.
+ seed({state:{lm:{},endg:{}},hero:{done:{dorf1:1},pro:true,stgV:1,stg:99}})
+ const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',locale:'de-DE'}),t=await ctx.newPage()
+ try{
+  await t.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
+  await t.goto('http://127.0.0.1:'+server.address().port+'/frame');await t.locator('#tdgo').waitFor();await t.locator('#tdTrip').waitFor()
+  assert.equal(await t.evaluate(()=>matchMedia('(hover:none)').matches),true);const more=t.locator('#tdTrain [data-shelf="1"]')
+  assert.ok(await more.isVisible());assert.equal(await t.locator('#tdBrief [data-shelf="1"]').isVisible(),false);await more.tap();await t.waitForFunction(()=>document.querySelector('#tdTrain .tdShelf').scrollLeft>200)
+ }finally{await ctx.close()}
  console.log('PASS: Heute zeigt alles Offene ohne Fenster, vier Breiten und zwei Farbschemata')
 }
 if(require.main===module)(async()=>{

@@ -29,6 +29,13 @@ const spResTx=(r,me)=>{const k=r==='1/2-1/2'?'mt.draw':r==='1-0'||r==='0-1'?(r==
 function spBots(){
  const all=allOpp(),L=spLists(),due=rvDue().filter(id=>rvAsks(id)&&spOk(spOpp(id))),seen=new Set(),out=[]
  const add=(c,r,hot,go)=>{if(!spOk(c)||ARCH.has(c.id)||seen.has(c.id))return;seen.add(c.id);out.push({id:'bot-'+c.id,art:spArt(c),t:c.n,r,hot,go})}
+ // Die laufende Partie steht vorn. Ohne nächsten Gegner zeigt sie schon die Startkachel (spCard).
+ const R=spRaw(),rc=R&&spOpp(R.c)
+ if(R&&spOk(rc)&&spNext()){
+  const n=R.m.length,left=R.tc&&R.tc!=='off'&&R.ck?.[R.side]!=null?ckFmt(R.ck[R.side]):''
+  out.push({id:'resume',art:{fen:tdFen('',R.m),flip:R.side==='b',last:R.m.at(-1)},t:T('today.game',{n:rc.n}),hot:true,
+   r:[(n%2?'b':'w')===R.side?stT(['Du bist am Zug','Your move']):spS('{n} ist am Zug','{n} to move',{n:rc.n}),spS('{n}. Zug','move {n}',{n:Math.floor(n/2)+1}),left&&spS('{t} verbleibend','{t} left',{t:left})].filter(Boolean).join(' · '),go:spResume})
+ }
  for(const id of due)add(spOpp(id),T('rv.tag'),true,()=>rvChallenge(id))
  for(const k of SP.recent||[]){
   const c=all.find(x=>spKey(x)==k),g=(SP.last||{})[k]
@@ -36,7 +43,7 @@ function spBots(){
  }
  for(const c of L.fav.concat(L.reise,L.spezial))add(c,spElo(c)||spPlace(c),false,()=>spSetup(c.id))
  // Rückkehrer stehen immer da, auch wenn es viele sind.
- return out.slice(0,Math.max(SP_BOTS,due.length)).concat({id:'more',art:{ic:'search'},t:T('sp.allbots'),go:()=>spSetup(null)})
+ return out.slice(0,Math.max(SP_BOTS,due.length+1)).concat({id:'more',art:{ic:'search'},t:T('sp.allbots'),go:()=>spSetup(null)})
 }
 
 /* ---------- Freunde: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */

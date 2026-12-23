@@ -72,9 +72,6 @@ function hjChapterSkills(c,profile=false){
  const out=line('solo',solo)+line('practised',help)+(memory?`<small data-memory-name>${esc(T('meet.chapter',{n:epName(memory.task.bot)}))}</small>`:'')
  return out?`<span class="jrSkills">${out}</span>`:''
 }
-function hjTaskLabel(c){
- return T('journey.tasks',{n:c.steps.filter(s=>HJ.s.done[s.k]).length,total:c.steps.length})
-}
 
 // Eine Zeile je gelesener Szene bleibt beim Start einer neuen Reise erhalten.
 function hjEntries(){

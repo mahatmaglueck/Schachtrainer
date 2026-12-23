@@ -22,20 +22,27 @@ module.exports=async function journey(browser,out){
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
-   await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera'});await p.locator('#sw [data-v="held"]').click();await p.locator('#hjAtlas .atlasGo').waitFor();await p.waitForTimeout(150)
-   // 1 · Karte oben, drei Reihen darunter: Hauptgeschichte, Saison, Minispiele. Der nächste Schritt ist die einzige goldene Aktion.
+   await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera'});await p.locator('#sw [data-v="held"]').click();await p.locator('#hjAtlas .stop.hero').waitFor();await p.waitForTimeout(150)
+   // 1 · Karte oben, drei Reihen darunter: Hauptgeschichte, Saison, Minispiele. Keine Kachel dazwischen, der Held selbst führt weiter.
    assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide'])
    assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter','diary'],'Offene Kapitel, das nächste verschlossene, am Ende das Tagebuch')
    assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true],[false,false]])
    assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-winter','soon-quak'],'Alles auf Zeit steht in der Saison')
    assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-wuerfel','mini-huegel','mini-ueberleben','mini-vorteil'])
-   assert.equal(await p.locator('#hview .atlasGo:visible').count(),1);assert.equal(await p.locator('#hview .btn.pri:visible').count(),0)
+   assert.equal(await p.locator('#hjAtlas .detail,#hjAtlas .atlasGo').count(),0);assert.equal(await p.locator('#hview .btn.pri:visible').count(),0)
    if(lang==='de')assert.deepEqual([await card('mini-bauern').locator('small').innerText(),await p.locator('#jrChapters .tdGroupH small').innerText()],['2 von 3 Sternen','2 von 8'])
    assert.ok(await card('soon-quak').isDisabled())
    // Das aktuelle Kapitel steht im Blick
    assert.ok(await card('ch-festung').evaluate(e=>{const r=e.getBoundingClientRect(),s=e.closest('.tdShelf').getBoundingClientRect();return r.left>=s.left-1&&r.right<=s.right+1}),'Aktuelles Kapitel sichtbar bei '+at)
    assert.deepEqual(await bad(),[],'Alles passt bei '+at)
    if(out)await p.screenshot({path:path.join(out,`reise-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
+   // Der Held steht im ersten Bildschirm und öffnet genau die Szene, die dran ist
+   assert.ok(await p.locator('#hjAtlas .stop.hero').evaluate(b=>{const r=b.getBoundingClientRect(),n=$('sw').getBoundingClientRect();return r.top>=0&&r.bottom<=(n.top>innerHeight/2?n.top:innerHeight)&&r.width>=44&&r.height>=44&&b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}),'Held erreichbar bei '+at)
+   const scene=()=>p.evaluate(()=>{const c=document.querySelector('#hview .hjsc.cur'),r=c?.getBoundingClientRect(),_=0;return[HJ.open,c?.querySelector('[data-hjread]').dataset.hjread,!!r&&r.top>=-1&&(r.top<=90||scrollY+innerHeight>=document.documentElement.scrollHeight-2)&&c.contains(document.elementFromPoint(r.left+r.width/2,r.top+24)),!!c?.contains(document.activeElement)]})
+   await p.evaluate(()=>{HJ.s.done.fes1=9;hjRender()});await p.locator('#hjAtlas .stop.hero').click();assert.deepEqual(await scene(),['festung','fes2',true,true],'Direkt bei der zweiten Szene bei '+at)
+   await p.locator('#hjback').click();await p.waitForTimeout(80);await p.evaluate(()=>{delete HJ.s.done.fes1;hjRender()});await p.locator('#hjAtlas .stop.hero').focus();await p.keyboard.press('Enter');assert.deepEqual((await scene()).slice(0,2),['festung','fes1'],'Auch mit der Tastatur')
+   // Verschlossenes öffnet nichts und sagt, warum
+   await p.locator('#hjback').click();await p.waitForTimeout(80);await p.locator('#hjAtlas .stop.locked').first().evaluate(b=>b.click());assert.equal(await p.evaluate(()=>HJ.open),null);assert.ok((await p.locator('#hjAtlas .mapSay').innerText()).includes(await p.evaluate(()=>HJT('locked'))));await p.evaluate(()=>{hjRender();scrollTo(0,0)});await p.waitForTimeout(80)
    // 2 · Episode: Geschichte als Seite, Brett, zurück zur Karte
    await mark();await card('ep-episode').click();await p.locator('#epGo').waitFor();assert.equal(await windows(),0);assert.deepEqual(await bad(),[],'Episode bei '+at)
    await p.locator('#epBook .pgBack').click();await same('ep-episode')

@@ -121,6 +121,15 @@ function hjBind(el){
  el.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})});
  el.querySelectorAll('[data-hjrow]').forEach(b=>b.onclick=()=>{const i=+b.dataset.hjrow;HJ.det=HJ.det===i?null:i;const x=$('hjboard');if(x){x.innerHTML=hjBoardHTML();hjBind(x)}});
 }
+// Öffnet ein Kapitel genau bei der Szene, die dran ist. read: erledigte Szene zum Nachlesen.
+function hjStory(id,read=null){
+ HJ.open=id;HJ.read=read;HJ.diary=false
+ if(view==='held')hjRender();else goTab('held')
+ const now=document.querySelector(read?`#hview .hjsc:has([data-hjread="${read}"])`:'#hview .hjsc.cur')
+ window.scrollTo(0,0)
+ if(now&&now!==document.querySelector('#hview .hjsc'))now.scrollIntoView?.({block:'start'})
+ ;(now||$('hview')).querySelector('.hjsct,h2')?.focus({preventScroll:true})
+}
 function hjRenderCh(el,c){
  if(!c){HJ.open=null;hjRender();return}
  const a=c.side?hjSideActive(c):hjActive();let h=`<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(HJ.diary?T('journey.diary'):T('tab.hero'))}</span></button>${hjImg(c.steps[0].k,c.ico,c.g,'big')}<p class="hjact">${esc(HL(c,'act'))} · ${c.side?esc(hjSideLbl(c)):HJT('chapter')+' '+(HCH.indexOf(c)+1)}</p><h2 class="hjtitle">${esc(HL(c,'t'))}</h2>${hjChapterSkills(c)}`;

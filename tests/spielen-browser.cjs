@@ -32,7 +32,7 @@ module.exports=async function play(browser,out){
    assert.deepEqual(await ids('spPlat'),['plat-lichess','plat-chesscom','plat-tournament','plus'])
    if(lang==='de')assert.deepEqual((await p.locator('#spside small').allInnerTexts()).filter(t=>/·|Zug|Revanche/.test(t)).slice(0,8).map(t=>t.replace(/\s+/g,' ')),['Möchte eine Revanche','Möchte eine Revanche','Gewonnen · gestern','Verloren · vor 3 Tagen','Remis · vor 5 Tagen','Du bist am Zug','Carla ist am Zug','Lichess · Gewonnen · vorgestern'])
    assert.equal(await p.locator('#spielbox .btn.pri:visible').count(),1)
-   assert.ok(await p.locator('#scur [data-sp=quick]').evaluate(b=>{const r=b.getBoundingClientRect(),n=document.querySelector('#sw').getBoundingClientRect();return r.top>=0&&r.bottom<=(n.top>innerHeight/2?n.top:innerHeight)}),'Start ohne Scrollen bei '+at)
+   assert.ok(await p.locator('#scur [data-sp=next]').evaluate(b=>{const r=b.getBoundingClientRect(),n=document.querySelector('#sw').getBoundingClientRect();return r.top>=0&&r.bottom<=(n.top>innerHeight/2?n.top:innerHeight)}),'Start ohne Scrollen bei '+at)
    const bad=()=>p.evaluate(()=>{
     const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
     for(const c of document.querySelectorAll('#spside .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('b,small')){if(e.closest('.tdArt'))continue;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
@@ -41,6 +41,16 @@ module.exports=async function play(browser,out){
     return out})
    assert.deepEqual(await bad(),[],'Alles passt bei '+at)
    if(out)await p.screenshot({path:path.join(out,`spielen-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
+   // Das große Bild nennt den nächsten Gegner der Geschichte und führt genau dorthin
+   const hero=p.locator('#scur [data-sp=next]'),foe=await p.evaluate(()=>{const n=spNext();return{n:n.c.n,k:n.duel.k,ch:n.ch.id,now:hjActive().k}})
+   assert.equal(await hero.locator('b').innerText(),foe.n);assert.ok((await hero.evaluate(b=>getComputedStyle(b).backgroundImage)).includes('/'+foe.k+'.jpg'));assert.ok(await hero.evaluate(b=>b.getBoundingClientRect().height>=200&&[...b.children].every(e=>{const r=e.getBoundingClientRect(),a=b.getBoundingClientRect();return r.left>=a.left&&r.right<=a.right+1&&r.bottom<=a.bottom+1})),'Bild und Text passen bei '+at)
+   await hero.click();assert.deepEqual(await p.evaluate(()=>[view,HJ.open,document.querySelector('#hview .hjsc.cur [data-hjread]').dataset.hjread]),['held',foe.ch,foe.now],'Heldenbild führt in die Geschichte');await p.evaluate(()=>{HJ.open=null;goTab('spielen')})
+   // Eine laufende Partie ist die erste Karte bei den Bots, nicht mehr das große Bild
+   const free=await p.evaluate(()=>{const old=ls.get('ot-spsave','');ls.set('ot-spsave',JSON.stringify({c:'lotte',side:'w',m:['e2e4','e7e5'],ck:null,tc:'off',ts:Date.now()}));spRender();return old})
+   assert.equal((await ids('spBots'))[0],'resume');assert.equal(await card('resume').locator('.mb b').count(),32);assert.equal(await p.locator('#scur [data-sp=quick]').count(),0);assert.ok(await hero.isVisible());assert.deepEqual(await bad(),[],'Mit laufender Partie bei '+at)
+   await card('resume').click();await p.waitForFunction(()=>mode==='play'&&game?.history().length>=2);await p.evaluate(old=>{setView('coach');setView('spiel');ls.set('ot-spsave',old);spRender()},free);await p.locator('#spside').waitFor()
+   // Nach dem Ende der Geschichte bleibt der direkte Start
+   assert.deepEqual(await p.evaluate(()=>{const done={...HJ.s.done};HCH.forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=1));spRender();const r=[!!document.querySelector('#scur [data-sp=next]'),document.querySelector('#scur .btn.pri')?.dataset.sp];HJ.s.done=done;spRender();return r}),[false,'quick'])
    // 2 · Ziehen mit der Maus bewegt Bots und Freunde
    if(width<=390){
     await shelf('spBots').scrollIntoViewIfNeeded()
