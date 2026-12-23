@@ -1,12 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Prüfung bei jedem Push und Pull-Request; die Release-Pipeline ruft sie ebenfalls auf
-# und veröffentlicht nur, wenn alles grün ist.
+# Prüfung bei jedem Pull-Request und nach dem Zusammenführen auf main. Ein Stand wird so nur einmal geprüft.
+# Die Release-Pipeline ruft sie ebenfalls auf und veröffentlicht nur, wenn alles grün ist.
 name: Prüfung
 on:
   push:
-    branches: ['**']
+    branches: [main]
   pull_request:
   workflow_call:
+# Kommt ein neuer Stand in denselben Pull-Request, ist die Prüfung des alten hinfällig.
+concurrency:
+  group: pruefung-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -29,12 +33,12 @@ jobs:
           node-version: 24
       - name: Lernregeln und Tagesplan
         run: node --test tests/learning.test.cjs
+      - name: Browsertests vollständig auf Gruppen verteilt
+        run: node --test tests/gruppen.test.cjs
       - name: Lerntexte in allen Sprachen
         run: python3 tests/learning_i18n_test.py
-      - name: Oberfläche mit Nextcloud-Testdaten
-        run: |
-          npm ci --prefix tests --ignore-scripts --no-audit --no-fund
-          node tests/learning-dom.cjs
+      - name: Testwerkzeuge
+        run: npm ci --prefix tests --ignore-scripts --no-audit --no-fund
       - name: Taktikdaten und Installationsablauf
         run: |
           node tests/puzzles.cjs
@@ -80,9 +84,28 @@ jobs:
           echo "App $A, Engine $E, Image $I"
           test "$A" = "$E" && test "$A" = "$I"
 
+  # Dauert allein rund drei Minuten und läuft deshalb neben den übrigen Prüfungen.
+  oberflaeche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Oberfläche mit Nextcloud-Testdaten
+        run: |
+          npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+          node tests/learning-dom.cjs
+
   design:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 12
+    strategy:
+      # Alle Gruppen laufen zu Ende, damit ein Fehler nicht die übrigen Ergebnisse verdeckt.
+      fail-fast: false
+      matrix:
+        teil: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -96,11 +119,11 @@ jobs:
           chrome="$(command -v google-chrome)"
           "$chrome" --version
           echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
-      - name: Fünf Ansichten in drei Breiten und zwei Farbschemata prüfen
-        run: node tests/design-browser.cjs
+      - name: Browsertests und Ansichten, Gruppe ${{ matrix.teil }} von 4
+        run: node tests/design-browser.cjs --teil ${{ matrix.teil }}/4
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: design-${{ github.sha }}
+          name: design-${{ github.sha }}-${{ matrix.teil }}
           path: design-report/
           retention-days: 14

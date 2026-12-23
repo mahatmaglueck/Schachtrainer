@@ -2,7 +2,10 @@
 const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
-const out=path.resolve(process.argv[2]||'design-report')
+const {pick}=require('./gruppen.cjs')
+// node tests/design-browser.cjs [Ordner] [--teil 2/4]
+const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
+const out=path.resolve(args[0]||'design-report')
 const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
@@ -771,35 +774,20 @@ async function breiten(browser){
  try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve))
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
-  if(!process.env.ONLY)try{await require('./suche-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielersuche',e.stack])}
-  if(!process.env.ONLY)try{await require('./rival-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückkehrer',e.stack])}
-  if(!process.env.ONLY)try{await require('./ordnung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gegner ordnen',e.stack])}
-  if(!process.env.ONLY)try{await require('./ki-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['KI-Erklärung',e.stack])}
-  if(!process.env.ONLY)try{await require('./kalender-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reisekalender',e.stack])}
-  if(!process.env.ONLY)try{await require('./vorlesen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Vorlesen',e.stack])}
-  if(!process.env.ONLY)try{await require('./heute-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Heute',e.stack])}
-  if(!process.env.ONLY)try{await require('./spielen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielen',e.stack])}
-  if(!process.env.ONLY)try{await require('./trainieren-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Trainieren',e.stack])}
-  if(!process.env.ONLY)try{await require('./brett-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Feld am Brett',e.stack])}
-  if(!process.env.ONLY)try{await require('./einstellungen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Protokoll, Meldung und Einstellungen',e.stack])}
-  if(!process.env.ONLY)try{await require('./fenster-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Die vier Fenster',e.stack])}
-  if(!process.env.ONLY)try{await require('./lichess-partie-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Live-Partie auf Lichess',e.stack])}
-  if(!process.env.ONLY)try{await require('./brettkopf-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Kopf am Brett',e.stack])}
-  if(!process.env.ONLY)try{await require('./lernweg-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Lernweg',e.stack])}
-  if(!process.env.ONLY)try{await require('./lichess-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Mit Lichess verbinden',e.stack])}
-  if(!process.env.ONLY)try{await require('./taktik-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Taktik nach Zugzahl',e.stack])}
-  if(!process.env.ONLY)try{await require('./reise-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reise',e.stack])}
-  if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
-  if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}
-  if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}
-  if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}
-  if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){console.error(e.stack);failures.push(['Unterrichtsbilder',e.stack])}
-  await require('./pgn-browser.cjs')(browser,out)
-  for(const [w,h] of [[390,844],[768,1024],[1024,768],[1280,900]])
-   for(const theme of ['light','dark'])await capture(browser,w,h,theme)
-  if(!process.env.ONLY)for(const [w,h] of [[320,568],[390,844],[844,390],[1280,900]])await prologue(browser,w,h,'light')
-  if(!process.env.ONLY){await prologue(browser,390,844,'dark')
-  await breiten(browser)}
+  const run={
+   test:async u=>{const suite=require('./'+u.name+'-browser.cjs');await suite(browser,out);if(suite.gallery)await suite.gallery(browser,out)},
+   ansichten:u=>capture(browser,u.w,u.h,u.theme),
+   prolog:async()=>{for(const [w,h,theme] of [[320,568,'light'],[390,844,'light'],[844,390,'light'],[1280,900,'light'],[390,844,'dark']])await prologue(browser,w,h,theme)},
+   breiten:()=>breiten(browser)
+  }
+  // ONLY=heute,spielen nimmt nur diese Ansichten auf und lässt alle Tests weg.
+  const work=pick(part).filter(u=>!process.env.ONLY||u.art==='ansichten'),times=[]
+  for(const u of work){
+   const t=Date.now()
+   try{await run[u.art](u)}catch(e){console.error(e.stack);failures.push([u.id,e.stack])}
+   times.push([Math.round((Date.now()-t)/1000),u.id])
+  }
+  console.log('Dauer in Sekunden: '+times.sort((a,b)=>b[0]-a[0]).map(([s,id])=>id+' '+s).join(', '))
  }finally{
   if(browser)await browser.close()
   await new Promise(resolve=>server.close(resolve))
