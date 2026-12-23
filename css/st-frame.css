@@ -655,6 +655,9 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1f
 .cobub.praise .cotx{background:color-mix(in srgb,var(--ok) 10%,var(--card))}
 .cobub.crit .cotx p::before{content:"Achtung · ";color:var(--bad);font-weight:var(--fw-x)}
 .cobub.think{opacity:.7}
+/* Die Partie wartet: nur die Lehrperson spricht, ihre Knöpfe bleiben über der unteren Leiste. */
+.ocard:has(>.cobub.wait:not(.hide)) .obub{display:none}
+@media(max-width:780px){.cobub.wait{scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub.wait .btn{min-height:44px}}
 .cotx p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cotx p.clamp.open{display:block}
 .obtx p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.obtx p.clamp.open{display:block}
 .comore{display:block;margin:0 0 0 auto;min-height:var(--tap);min-width:var(--tap);border:0;background:none;color:var(--mute);font-size:var(--fs-xs);padding:var(--sp-1) 0;cursor:pointer}
@@ -930,12 +933,12 @@ body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
 .cofbx{flex:1;min-width:0;background:var(--art-white);color:var(--art-grey15);border-radius:var(--r-l);padding:calc(var(--sp-1) * 2.5) var(--sp-3);box-shadow:0 8px 28px var(--art-grey0a119)}
 .cofbx b{font-size:var(--fs-xs);color:var(--art-amber32bb)}.cofbx p.long{font-size:var(--fs-s);font-weight:var(--fw-m);line-height:1.4}.cofbx p{margin:calc(var(--sp-1) * 0.5) 0 var(--sp-2);font-size:var(--fs-s);line-height:1.3;font-weight:var(--fw-b)}
 .cofbt{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5)}.cofbt .btn{flex:1 1 0;white-space:nowrap;padding:calc(var(--sp-1) * 2.25) var(--sp-2);font-size:var(--fs-s);margin:0}.cofbt .btn.sm{flex-basis:100%;padding:calc(var(--sp-1) * 1.25) var(--sp-2);font-size:var(--fs-xs)}
-.cofpan.nudge{animation:cofnudge .45s}@keyframes cofnudge{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-.cofly{position:absolute;z-index:40;width:0;height:0;pointer-events:none}
+.cobub.nudge{animation:cofnudge .45s}@keyframes cofnudge{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.cofly{--room:240px;position:absolute;z-index:40;width:0;height:0;pointer-events:none}
 .cofly>*{position:absolute;transition:transform .32s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
 .cofav{width:54px;height:54px;left:-27px;top:-27px;border-radius:50%;background:var(--art-amber87) 50% 22%/cover;border:3px solid var(--acc);box-shadow:0 4px 16px var(--art-grey0a102);
  transform:translate(var(--dx),var(--dy)) scale(.5);opacity:.2}
-.cofbub{left:32px;top:-20px;white-space:nowrap;background:var(--art-white);color:var(--art-grey15);font-size:var(--fs-s);font-weight:var(--fw-b);padding:calc(var(--sp-1) * 1.75) calc(var(--sp-1) * 2.75);border-radius:var(--r-m);box-shadow:0 4px 14px var(--art-grey0a85);
+.cofbub{left:32px;top:-20px;width:max-content;max-width:var(--room);line-height:1.3;background:var(--art-white);color:var(--art-grey15);font-size:var(--fs-s);font-weight:var(--fw-b);padding:calc(var(--sp-1) * 1.75) calc(var(--sp-1) * 2.75);border-radius:var(--r-m);box-shadow:0 4px 14px var(--art-grey0a85);
  transform:scale(.6);transform-origin:left center;opacity:0;transition-delay:.18s}
 .cofly.l .cofbub{left:auto;right:32px;transform-origin:right center}.cofly.t .cofbub{top:22px}
 .cofly.in .cofav{transform:none;opacity:1}.cofly.in .cofbub{transform:none;opacity:1}
@@ -1469,13 +1472,13 @@ piece.fading {
 .cgb cg-board square.check{background:radial-gradient(ellipse at center,var(--art-red58) 0%,var(--art-red45b) 25%,var(--art-red33a0) 89%,var(--art-red31a0) 100%)}
 .cgb cg-board square.hint{box-shadow:inset 0 0 0 4px var(--b-hint);background:color-mix(in srgb,var(--b-hint) 14%,transparent)}.cgb cg-board square.err{background-color:var(--b-err)}
 /* Beide Achsen liegen im Rahmen. Spielfläche und Markierungen behalten dieselbe Bezugsfläche. */
-.bbox,.zbbox{--axis:calc(var(--fs-s) + var(--sp-1))}
+.bbox,.zbbox,.hjpbw{--axis:calc(var(--fs-s) + var(--sp-1))}
 .cgb + .ov{left:var(--axis);width:calc(100% - var(--axis));height:calc(100% - var(--axis))}
-:is(#board,#zboard).cgb{box-sizing:border-box;border-left:var(--axis) solid var(--card);border-bottom:var(--axis) solid var(--card);background:var(--card)}
+:is(#board,#zboard,#hjpboard).cgb{box-sizing:border-box;border-left:var(--axis) solid var(--card);border-bottom:var(--axis) solid var(--card);background:var(--card)}
 .cgb coords{opacity:1;color:var(--ink);font-size:var(--fs-s);font-weight:var(--fw-b);font-variant-numeric:tabular-nums;line-height:1}
 .cgb coords coord{display:grid;place-items:center;transform:none}
-:is(#board,#zboard).cgb coords.ranks{left:calc(-1 * var(--axis));top:0;width:var(--axis)}
-:is(#board,#zboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
+:is(#board,#zboard,#hjpboard).cgb coords.ranks{left:calc(-1 * var(--axis));top:0;width:var(--axis)}
+:is(#board,#zboard,#hjpboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
 .cgb coords.ranks coord{transform:none}
 /* Rückmeldung bei einem richtigen Zug */
 .botLook>span{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center}

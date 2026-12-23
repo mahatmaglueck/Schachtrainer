@@ -171,7 +171,7 @@ function think(fen,ms,cb){
 function playTap(n){
  if(PG.over)return;
  if(view=='spiel'&&!chosen()){openPicker('spiel');return}
- if(coachOn()&&CO.wait&&game&&!game.game_over()){if(!coAskNudge()&&CO.last)coAsk('nachdenklich',(game.history({verbose:true}).slice(-1)[0]||{}).to||'e4',coPick(coach().cr),[{t:'↶ Zurück',f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}},{t:'Weiter ›',pri:true,f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}}]);return}
+ if(coachOn()&&CO.wait&&game&&!game.game_over()){coWaitShow(true);return}
  if(!game||thinking||pendingPromo||game.game_over()||game.turn()!=side||(coachOn()&&(CO.busy||CO.wait)))return;
  const p=game.get(n);
  if(p&&p.color==side){sel=sel==n?null:n;draw();return}

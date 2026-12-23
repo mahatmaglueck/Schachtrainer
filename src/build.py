@@ -193,7 +193,7 @@ wr("templates/watch.html",rd("watch.html").replace("/*THEME*/",theme).replace("/
 
 # Dateiansicht mit dem Chessground-Brett und den Koordinaten der Analyse.
 trainer = rd('trainer.html')
-board_css = rd('vendor/chessground.css') + trainer[trainer.index('.board.cgb{'):trainer.index('\n',trainer.index(':is(#board,#zboard).cgb coords.files{'))]
+board_css = rd('vendor/chessground.css') + trainer[trainer.index('.board.cgb{'):trainer.index('\n',trainer.index(':is(#board,#zboard,#hjpboard).cgb coords.files{'))]
 pgn_words = {k:(TOUR['back'] if k=='tour.back' else TEXTS[k]) for k in ('rn.unavailable','rn.draft','rn.fail','rn.saved','rn.delete','mx.notes','mx.start','mx.prev','mx.next','mx.conflict','tour.save','tour.back','pick.cancel')}
 viewer = rd('pgn.html').replace('/*THEME*/',theme).replace('/*BOARD*/',board_css)
 viewer = viewer.replace('/*CHESS*/',rd('vendor/chess.js') + '\n;\n' + rd('vendor/chessground.js')).replace('/*WORDS*/',json.dumps(pgn_words,ensure_ascii=False).replace('<',r'\u003c'))

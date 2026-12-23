@@ -1,6 +1,10 @@
 # Changelog
 
 ## 1.89.0 – 2026-12-22
+- Nach einem falschen Taktikzug zeigt das Brett die Antwort des Gegners, wenn sie mattsetzt oder Material gewinnt: gestrichelt dein Versuch, rot die Antwort. Die allgemeine Frage kommt nur noch, wenn es keine solche Antwort gibt.
+- Warnt dich deine Lehrperson in der Partie, bleibt das Brett frei. Die Warnung steht daneben oder darunter, „Zurücknehmen“ ist die erste Wahl.
+- Im Prolog stehen Buchstaben und Zahlen wieder genau an ihren Feldern. Sprechblasen am Brett brechen um, statt am Handy abgeschnitten zu werden.
+- Großmeisterpartien laden auch, wenn die FIDE nicht antwortet. Die Großmeister stammen dann aus den Partien, Land und Jahrgang folgen mit der Liste. Partien mit Fehlerzeichen wie „?!“ gehen nicht mehr verloren.
 - Faustregeln stellen eine Frage zur Stellung und verraten das Zielfeld erst beim zweiten Tipp. Mehrere gute Züge zählen.
 - Nach jeder gelösten Faustregel steht, warum der Zug hilft und wann die Regel nicht gilt. Bei einem Fehlversuch bleibt die Aufgabe sichtbar.
 - Die Lernprobe öffnet mit einem Klick die erste Stellung und nennt ihr Ziel.

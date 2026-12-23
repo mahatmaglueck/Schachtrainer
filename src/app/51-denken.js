@@ -95,6 +95,32 @@ function thinkHTML(g,mentor){
 }
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-think]');if(!b)return;e.preventDefault();thinkOn();draw()})
 // Übersehene Wirkung eines Zugs, nur mit legalen Antworten aus der Bibliothek.
+// Was antwortet der Gegner konkret? Nur Matt oder ein Verlust ab zwei Bauern zählt. Gegenschläge sind
+// abgezogen, ein abgetauschter Läufer ist also kein Verlust. Sonst null, dann bleibt die Frage der Lehrperson.
+function replyExplain(fen,u){
+ const a=new Chess(fen),m=mvUci(a,u)
+ if(!m||a.game_over())return null
+ const replies=a.moves({verbose:true}),uci=x=>x.from+x.to+(x.promotion||'')
+ const mate=replies.find(x=>x.san.endsWith('#'))
+ if(mate)return {text:T('reply.mate',{m:de(m.san),r:de(mate.san)}),line:[uci(m),uci(mate)]}
+ const won=m.captured?THINK_VAL[m.captured]:0
+ let best=null
+ for(const x of replies){
+  if(!x.captured||x.captured==='p')continue
+  const gain=THINK_VAL[x.captured]-won
+  if(gain<2||best&&gain<=best.net)continue
+  const b=new Chess(a.fen());mvUci(b,uci(x))
+  let back=0
+  for(const y of b.moves({verbose:true})){
+   if(y.san.endsWith('#')){back=99;break}
+   if(!y.captured||THINK_VAL[y.captured]<=back)continue
+   const c=new Chess(b.fen());mvUci(c,uci(y))
+   back=Math.max(back,THINK_VAL[y.captured]-(c.moves({verbose:true}).some(z=>z.to===y.to)?THINK_VAL[y.piece]:0))
+  }
+  if(gain-back>=2&&(!best||gain-back>best.net))best={net:gain-back,x}
+ }
+ return best&&{text:T('reply.'+best.x.captured,{m:de(m.san),r:de(best.x.san),t:best.x.to}),line:[uci(m),uci(best.x)]}
+}
 function errExplain(g,u){
  const a=new Chess(g.fen()),m=mvUci(a,u)
  if(!m||a.in_checkmate())return null

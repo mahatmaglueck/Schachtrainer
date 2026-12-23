@@ -513,13 +513,13 @@ piece.fading {
 .cgb cg-board square.check{background:radial-gradient(ellipse at center,var(--art-red58) 0%,var(--art-red45b) 25%,var(--art-red33a0) 89%,var(--art-red31a0) 100%)}
 .cgb cg-board square.hint{box-shadow:inset 0 0 0 4px var(--b-hint);background:color-mix(in srgb,var(--b-hint) 14%,transparent)}.cgb cg-board square.err{background-color:var(--b-err)}
 /* Beide Achsen liegen im Rahmen. Spielfläche und Markierungen behalten dieselbe Bezugsfläche. */
-.bbox,.zbbox{--axis:calc(var(--fs-s) + var(--sp-1))}
+.bbox,.zbbox,.hjpbw{--axis:calc(var(--fs-s) + var(--sp-1))}
 .cgb + .ov{left:var(--axis);width:calc(100% - var(--axis));height:calc(100% - var(--axis))}
-:is(#board,#zboard).cgb{box-sizing:border-box;border-left:var(--axis) solid var(--card);border-bottom:var(--axis) solid var(--card);background:var(--card)}
+:is(#board,#zboard,#hjpboard).cgb{box-sizing:border-box;border-left:var(--axis) solid var(--card);border-bottom:var(--axis) solid var(--card);background:var(--card)}
 .cgb coords{opacity:1;color:var(--ink);font-size:var(--fs-s);font-weight:var(--fw-b);font-variant-numeric:tabular-nums;line-height:1}
 .cgb coords coord{display:grid;place-items:center;transform:none}
-:is(#board,#zboard).cgb coords.ranks{left:calc(-1 * var(--axis));top:0;width:var(--axis)}
-:is(#board,#zboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
+:is(#board,#zboard,#hjpboard).cgb coords.ranks{left:calc(-1 * var(--axis));top:0;width:var(--axis)}
+:is(#board,#zboard,#hjpboard).cgb coords.files{bottom:calc(-1 * var(--axis));left:0;height:var(--axis);text-transform:none}
 main{max-width:1080px;margin:auto;padding:var(--sp-3);overflow-wrap:anywhere}
 h1{font:var(--fs-xl)/1.2 var(--font-story);margin-block:var(--sp-3)}
 #board{aspect-ratio:1;width:100%;border-radius:var(--r-s)}
