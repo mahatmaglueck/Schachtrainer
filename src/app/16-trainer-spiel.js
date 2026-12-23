@@ -20,10 +20,10 @@ const COACHES=[
   end:['Ordentliche Partie. Schau dir die Fehler in der Analyse an.']},
  {id:'fridolin',rv:'Eine nüchterne Bestandsaufnahme, bitte sehr.',intro:'Zu {n}, nüchtern betrachtet:',qz:'Nun – welchen Zug bevorzugt {n} hier? Präzise, bitte.',rp:'Ihr Zug. Bitte durchdacht.',ask:'Ja? Eine präzise Frage, bitte.',off:'Bedauerlich: Die KI der Nextcloud antwortet nicht.',prep:'Gegen {n} gespielt – ob das jeweils das Beste war, sei dahingestellt:',e:'🧐',n:'Der spitzfindige Fridolin',lv:'Bundesliga',d:'Der Prüfer aus der Bibliothek an der Höhle. Bemängelt jede Ungenauigkeit; Lob gibt es selten – und meist mit „aber“.',crit:.1,pd:0,pp:.25,best:true,hints:1,take:false,lob:25,krit:75,
   q:'„Hm. Spielbar. Sf3 wäre allerdings präziser gewesen.“',
-  pr:['Hm. Korrekt. Ausnahmsweise.','Akzeptabel. Aber ruh dich nicht darauf aus.','Das war der beste Zug. Ich hätte ihn schneller gefunden.','Na also. Geht doch.'],
-  cr:['Hm. Spielbar, aber unpräzise.','Ungenau. Das geht besser.','Das kostet dich Vorteil. Unnötig.','Nein, nein, nein. Das war nicht der Zug.'],
+  pr:['Hm. Korrekt. Ausnahmsweise.','Akzeptabel. Aber ruhen Sie sich nicht darauf aus.','Das war der beste Zug. Ich hätte ihn schneller gefunden.','Na also. Geht doch.'],
+  cr:['Hm. Spielbar, aber unpräzise.','Ungenau. Das geht besser.','Das kostet Sie Vorteil. Unnötig.','Nein, nein, nein. Das war nicht der Zug.'],
   hi:['Na gut, ein Hinweis: {best}. Mehr gibt es nicht.'],
-  end:['Viel Licht, mehr Schatten. Analysiere das gründlich.']},
+  end:['Viel Licht, mehr Schatten. Analysieren Sie das gründlich.']},
  {id:'irina',rv:'Analyse deiner Leistung.',intro:'{n}. Kurzanalyse:',qz:'{n} am Zug. Welcher Zug?',rp:'Zug.',ask:'Frage.',off:'Keine Verbindung zur KI. Später.',prep:'Gespielt gegen {n}:',e:'👑',n:'Die eiserne Irina',lv:'Großmeisterin',d:'Die Hüterin des Turms. Prüft jeden Zug auf einen Viertelbauern genau; Lob nur für Glanzzüge.',crit:.05,pd:0,pp:.08,best:true,hints:0,take:false,lob:5,krit:95,
   q:'„Schwach. Erneut.“',
   pr:['… Respekt.','Gut.','Das war richtig.'],
@@ -144,13 +144,13 @@ async function coReview(fb,r){
    // Die Stellung bleibt frei. Zurücknehmen ist der lehrreiche Weg und steht deshalb vorn.
    btns.unshift({t:'Zurücknehmen',pri:true,f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}});
    btns.push({t:'Weiterspielen',f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}});
-   CO.wait=true;cofCancel();coSay(coPick(c.cr),'crit wait',btns);draw();coWaitShow();
+   CO.wait=true;cofCancel();coSay(vlPick(c,'cr'),'crit wait',btns);draw();coWaitShow();
    return true;
   }
-  coSay(coPick(c.cr),'crit',btns);draw();return false;
+  coSay(vlPick(c,'cr'),'crit',btns);draw();return false;
  }
  if(isBest){let brill=false;try{const t=new Chess(game.fen());brill=game.in_checkmate()||(r.piece!='p'&&r.piece!='k'&&!r.captured&&t.moves({verbose:true}).some(m=>m.to==r.to))}catch(e){stErr(e)}coFly(brill?'begeistert':'stolz',r.to)}
- if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(coPick(c.pr),'praise');draw();return false}
+ if((c.best?isBest:(isBest||drop<=c.pd))&&Math.random()<c.pp){CO.stats.praise++;coSay(vlPick(c,'pr'),'praise');draw();return false}
  coSay('');return false;
 }
 function coOnL(){try{return CO.on}catch(e){return false}}

@@ -99,11 +99,11 @@ function nbIntro(el,id){
  el.innerHTML=`<article class="nbIntro" id="mgIntro"><button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(HJ.open?HJT('back'):T('tab.hero'))}</span></button>
  <p class="hjact nbkind">${icon('puzzle')}<span>${esc(stT(['Minispiel','Mini game']))}</span> · <span>${esc(mgT(d.place))}</span></p>
  <h2 class="hjtitle" tabindex="-1">${esc(mgT(d.t))}</h2>${hjImg(ch?ch.steps[0].k:null,icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'big')}
- ${d.line?`<p class="hjp nbLineD">${d.opp==='schatten'?esc(mgT(d.line)):`<q>${esc(mgT(d.line))}</q>`}</p>`:''}
- ${d.story.map(p=>`<p class="hjp">${hjNm(esc(mgT(p)))}</p>`).join('')}
- <p class="hjp nbTask"><b>${esc(stT(['Deine Aufgabe','Your task']))}</b><span>${hjNm(esc(mgT(d.task)))}</span></p>
+ ${vlButton(id)}${d.line?`<p class="hjp nbLineD" data-vl="${id}-1">${d.opp==='schatten'?esc(mgT(d.line)):`<q>${esc(mgT(d.line))}</q>`}</p>`:''}
+ ${d.story.map((p,i)=>`<p class="hjp" data-vl="${id}-${i+2}">${hjNm(esc(mgT(p)))}</p>`).join('')}
+ <p class="hjp nbTask" data-vl="${id}-say"><b>${esc(stT(['Deine Aufgabe','Your task']))}</b><span>${hjNm(esc(mgT(d.task)))}</span></p>
  <div class="nbGo"><button type="button" class="btn" id="mgGo">${esc(stT(['Ans Brett','To the board']))}</button></div></article>`
- hjImgs(el)
+ hjImgs(el);vlBind(el)
  /* Zurück vor dem Start verbraucht die Geschichte nicht */
  $('hjback').onclick=()=>{HJ.mgIntro=null;JR.at[jrKey()]||={td:'mini-'+id};hjRender()}
  $('mgGo').onclick=()=>{

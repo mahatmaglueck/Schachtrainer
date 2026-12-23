@@ -2048,7 +2048,8 @@ body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder
 .pg .ach{min-width:0}.pg .ach :is(b,small){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
 /* Vorlesen (31c-vorlesen.js) */
 .btn.vlBtn{display:inline-flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3)}
-:is(#hview,#jrScene,#hjpro) .vlBtn{min-height:calc(var(--tap) + var(--sp-1))}
+#cobody .cochk{display:flex;flex-direction:row;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);font-size:var(--fs-s);color:var(--ink)}#cobody .cochk input{flex:none;width:20px;margin:0}
+:is(#hview,#jrScene,#hjpro) .vlBtn,#cobody .cochk{min-height:calc(var(--tap) + var(--sp-1))}
 /* Die untere Navigation verdeckt den gelesenen Absatz nicht. */
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}

@@ -17,7 +17,7 @@ def lesen(pfad=HIER / "sprechliste.txt"):
         zeile = zeile.strip()
         if not zeile or zeile.startswith("#"):
             continue
-        kopf = re.fullmatch(r"\[([a-z]+\d+-(?:\d+|out|lose|other|say))\]", zeile)
+        kopf = re.fullmatch(r"\[([a-z]+\d*-(?:\d+|out|lose|other|say|(?:pr|cr|end)\d+))\]", zeile)
         satz = re.fullmatch(r"([a-z]+): (.+)", zeile)
         if kopf and kopf[1] not in liste:
             teile = liste[kopf[1]] = []
