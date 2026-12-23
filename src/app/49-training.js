@@ -42,7 +42,7 @@ function trainingWeek(today,history){
   return `<span><small>${esc(weekday.format(new Date(day*86400000)))}</small><i>${history[day]?icon('check'):'–'}</i></span>`
  }).join('')
 }
-function trainingHero(compact=false){
+function trainingHero(){
  const today=trainingDay(Date.now()),days=trainingHistory(today),n=trainingStreak(days,today)
  const date=i=>new Date(i*86400000)
  const format=opts=>new Intl.DateTimeFormat(LANG,{timeZone:'UTC',...opts})
@@ -64,7 +64,6 @@ function trainingHero(compact=false){
  <div class="trainingFire">${icon('flame')}<strong>${n===365?'365+':n}</strong>
  <b>${esc(n===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</b>
  <span>${esc(T('train.record'))} · ${record}</span></div>
- ${compact?`<div class="trWeek trMobile">${trainingWeek(today,days)}</div>`:''}
  <div class="trainingYear"><b>${esc(summary)}</b>
  <div class="trainingChart"><div aria-hidden="true"><small></small>${Array.from({length:7},(_,i)=>`<small>${i%2?'':esc(weekday.format(date(monday+i)))}</small>`).join('')}</div>
  <div class="trainingScroll" tabindex="0" role="region" aria-label="${esc(summary)}">${weeks}</div></div>
@@ -154,6 +153,7 @@ let trainingCurrent=null,trainingPending=null
 function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
  if(v!=='heute')TDL.open=null
+ if(['heute','held','coach','spiel'].includes(v))TR.back=null
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -227,52 +227,81 @@ function bellPracticeItem(kind){
  return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
   s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
 }
-function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
- const repeats=[];studyExtras(repeats)
- const options=trainingOptions(),good=tasks.filter(t=>t.done).length
- const jump=`<p class="trJump"><button type="button" class="pvlink" id="trJumpFree">${esc(T('class.practice'))} ${icon('chevron')}</button></p>`
- const state=lpLoad(),probe=state.probe
- const placement=probe&&!probe.finished?!probe.active:lpPlacement(state)
- const offer=placement?`<button type="button" class="pvlink" id="lpProbe">${esc(T(probe&&!probe.finished?'lp.resume':'prof.begin'))}</button>`:''
- const plan=tasks.length&&!first?`<section class="trainingTasks"><div class="trSteps"><p class="trDone">${icon('check')} ${esc(T('train.plan'))} · ${esc(T('train.progress',{n:good,m:tasks.length}))}</p>${jump}${offer}</div></section>`:tasks.length?`<section class="trainingTasks">
- <div class="tdph"><h3>${esc(T('train.plan'))}</h3><span>${esc(T('train.progress',{n:good,m:tasks.length}))}${mins?' · '+esc(T('today.duration',{m:mins})):''}</span></div>
- <div class="trPlan tdplan"><div class="trGoal">
- <div class="trMentor"><span class="trPortrait" aria-hidden="true" ${av} title="${esc(co.n)}"></span><div><b>${esc(co.n)} · ${esc(T('train.goal'))}</b><span class="trAim">${esc(tdGoal(first))}</span><p id="trCue">${esc(say||'')}</p></div></div>
- </div>
- <div class="trSteps">
- <div class="trFirst" id="trainingFirst"><div class="tdrow" id="trainingNext" data-i="${tasks.indexOf(first)}" aria-current="step">
- <span class="tdtx"><span class="trNextLabel">${esc(T('train.next'))}${tdTaskMin(first)?` · <span class="tdmin trFirstMin">${esc(tdTaskMin(first))}</span>`:''}</span>
- <b>${esc(first.t)}</b>${first.s&&first.s!==first.t&&first.s!==say?`<small>${esc(first.s)}</small>`:''}</span></div></div>
- <button type="button" class="btn pri" id="trainingStart" aria-describedby="trainingNext">${esc(good||first.solved?T('train.continue'):stT(['Training beginnen','Start training']))}</button>
- ${jump}${offer}
- </div></div></section>`:''
- const today=trainingDay(Date.now()),days=trainingHistory(today)
- const links=options
- const groups=['basics','apply'].map(g=>`<section class="trGroup" data-group="${g}"><h4>${esc(T('train.g.'+g))}</h4><div class="trGrid">${links.filter(o=>o[5]===g).map(([id,ic,title,sub])=>`<button type="button" class="trTile" id="free-${id}" title="${esc(sub)}">${icon(ic)}<span class="tdtx"><b>${esc(title)}</b><small>${esc(sub)}</small></span></button>`).join('')}</div></section>`).join('')
- el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('train.title'))}</h2><small>${esc(date)}</small></div>
- ${bellPractice?`<section class="tbox"><button type="button" id="bellPractice" class="trow sprow">${icon('puzzle')}<span class="tgh"><b>${esc(bellPractice.t)}</b><small>${esc(bellPractice.s)}</small></span></button></section>`:''}
- ${plan||jump+offer}
- <button type="button" class="trainingHero" id="classWeek"><span>${icon('flame')} ${trainingStreak(days,today)} · ${esc(T('class.calendar'))}</span><span class="trWeek">${trainingWeek(today,days)}</span></button>
- ${repeats.length?`<section class="tdextras trRepeat"><h3>${esc(T('train.repeat'))}</h3><ul class="tdlist">${tdRows(repeats,tasks.length)}</ul></section>`:''}
- <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('class.practice'))}</h3>${lpOptions()}
- ${groups}</section>`
- lpOptionsBind(el)
- $('classWeek').onclick=()=>trainingCalendar(hjPage('classYear',esc(T('class.calendar')),trainingHero(),null,T('tab.train')))
- stgApply()
- if($('bellPractice'))$('bellPractice').onclick=()=>{
-  const item=bellPractice
-  if(!item||view!=='training')return
+/* ---------- Die Seite: Wiederholen · Üben · Grundlagen · Anwendung ----------
+   Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Der Tagesplan steht nur auf „Heute“. */
+const TR={back:null,shelf:{}}
+// Immer aus der Sicht der Seite, die ziehen muss
+const trFen=fen=>({fen,flip:fen.split(' ')[1]==='b'})
+const trDay=day=>spWhen(Date.parse(day+'T12:00')/1000)
+// Alles, was fällig ist oder zuletzt nur mit Hilfe gelang. Am längsten Fälliges zuerst.
+function trRepeats(){
+ const out=[],seen=new Set(),ends=egRes()
+ for(const r of ST_LEARNING.reviews(REP,lmGet(),Date.now())){
+  if(seen.has(r.rep))continue
+  seen.add(r.rep)
+  const o=olSpec(r.rep)
+  if(o)out.push({id:'line-'+r.rep,art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
+ }
+ studyExtras(out)
+ for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,art:{fen:e.fen},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
+ return out.slice(0,10)
+}
+// Die drei Unterrichtsformen. Der Trainer wählt die Aufgabe, die Karte zeigt den Stand.
+function trLessons(){
+ const s=lpLoad(),due=l=>Object.values(l).filter(x=>x?.next<=hjToday()).length
+ const cards=due(s.cards),rules=Object.fromEntries(Object.entries(s.rules||{}).filter(([k])=>+k>=0&&+k<22)),known=Object.keys(rules).length,late=due(rules)
+ return[
+  {id:'lpStart',art:{ic:'book',n:cards||''},t:T('class.cards'),r:cards?T('tr.due',{d:spWhen(Date.now()/1000)}):T('tr.chosen'),hot:!!cards,go:lessonCards},
+  {id:'classRule',art:{ic:'bulb',n:known||''},t:T('class.rule'),r:late?T('tr.due',{d:spWhen(Date.now()/1000)}):T('today.of',{n:known,m:22}),hot:!!late,go:()=>lpExample(lessonRule())},
+  {id:'free-study',art:{fen:'6k1/1p6/n7/1p6/R7/8/8/6K1 w - - 0 1'},t:T('learn.title'),r:T('tile.goal.study'),go:()=>lessonCapture()}
+ ]
+}
+// Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
+function trOptions(){
+ const ends=egRes(),open=ENDG.find(e=>ends[e.id]?.help)||ENDG.find(e=>!ends[e.id])||ENDG[0],solved=ENDG.filter(e=>ends[e.id]?.help===false).length
+ const line=olSpec(undefined,tdMethod().id,true),rating=prTacRating(),n=TV.data?.games?.length||0,rival=spCand(),mot=TV.sk?.W?.mot||{}
+ const own=chainCur(),pos=own&&chainCheck(own,own.color),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
+ const state={
+  auto:line&&{art:tdTaskArt({action:'opening',lesson:line}),r:trRaw(line.name)},
+  taktik:rating&&{art:{ic:'puzzle',n:rating},r:T('pr.rating')},
+  endspiel:{art:{fen:open.fen},r:solved?T('today.of',{n:solved,m:ENDG.length}):null},
+  own:{art:pos?{fen:pos.fen(),flip:own.color==='b',last:own.pre}:null,r:kind?T('tv.l.mot.'+kind):null},
+  game:n&&{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')},
+  gegner:rival&&{art:spArt(rival)}
+ }
+ return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||sub}))
+}
+function trainingRender(el,av){
+ const repeats=trRepeats(),options=trOptions(),bell=bellPractice
+ const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
+ // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
+ const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
+ const groups=[
+  ['trRepeat',T('train.repeat'),repeats],['trLessons',T('tr.practise'),trLessons()],
+  ['trBasics',T('train.g.basics'),options.filter(o=>o.group==='basics')],['trApply',T('train.g.apply'),options.filter(o=>o.group==='apply')]
+ ]
+ el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
+ ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:''}
+ <div class="tdcolumns" id="trainingFree">${groups.map(([id,t,items])=>tdGroup(id,t,items,true)).join('')}</div>
+ ${offer&&first?.[0]!=='lpProbe'?`<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running?'lp.resume':'prof.begin'))} ${icon('chevron','tdRight')}</button></p>`:''}`
+ const items=new Map(groups.flatMap(g=>g[2]).map(x=>[x.id,x]))
+ el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
+  tdShelfSave(el,TR.shelf);TR.back={td:b.dataset.td,y:window.scrollY}
+  trainingLaunch({go:items.get(b.dataset.td).go})
+ })
+ tdShelfOpen(el,TR.shelf);stgApply()
+ if(bell)$('bellPractice').onclick=()=>{
   bellPractice=null
-  trainingLaunch({go:()=>studyStart('review',null,item.position,true)})
+  trainingLaunch({go:()=>studyStart('review',null,bell.position,true)})
  }
  if($('lpProbe'))$('lpProbe').onclick=()=>{
   lpSetBudget(12)
   const task=tdPlan().tasks.find(t=>t.probe&&!t.done)
   if(task)trainingLaunch(task)
  }
- if(first)$('trainingStart').onclick=()=>trainingLaunch(first)
- if($('trJumpFree'))$('trJumpFree').onclick=()=>{const h=$('trainingFreeH');h.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});h.focus({preventScroll:true})}
- for(const [id,,,,go] of links)$('free-'+id).onclick=()=>trainingLaunch({go})
- const entries=tasks.concat(repeats)
- el.querySelectorAll('button.tdrow[data-i]').forEach(b=>b.onclick=()=>trainingLaunch(entries[+b.dataset.i]))
+ // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
+ const from=TR.back,card=from&&el.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
+ TR.back=null
+ if(from)window.scrollTo(0,from.y)
+ card?.focus({preventScroll:true})
 }

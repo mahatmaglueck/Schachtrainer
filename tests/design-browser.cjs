@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'.trainingHero',taktikplan:'#trainingNext',partieplan:'#trainingNext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',restplan:'.tdph',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -95,7 +95,7 @@ async function capture(browser,width,height,theme){
    }
    else if(tab==='board'){
     await page.locator('#trainingBack').click()
-    await page.locator('#free-auto').click()
+    await page.locator('[data-td=free-auto]').click()
    }
    else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
    else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
@@ -161,7 +161,6 @@ async function capture(browser,width,height,theme){
    }
    else if(tab==='partien')await page.locator('#prTabs [data-prtab=games]').click()
    else if(tab==='restzeit')await page.evaluate(()=>{ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:[{id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved:3,min:5},{id:'end',ic:'end',action:'end',eg:ENDG[0].id,min:5}],base:tdCnt(),seq:tdEvents().seq,started:Date.now()}));goTab('train');goTab('heute')})
-   else if(tab==='restplan')await page.locator('#sw [data-v="train"]').click()
    else if(tab==='beobachtung')await page.evaluate(async()=>{goTab('trainer');if(typeof PV!=='undefined'&&PV.on)pvBack();for(let i=0;i<60&&!TV.data;i++)await new Promise(r=>setTimeout(r,50));const g=(id,d,mot)=>({id,my_color:'w',played_at:Math.floor((Date.now()-d*864e5)/1000),summary:{src:'app',acc:70,mot:Object.assign({mate:0,hang:0,mated:0,other:0},mot),ph:{o:[0,0,0,1],m:[0,0,0,1],e:[0,0,0,0]}}})
      const games=[g(901,1,{mate:1}),g(902,2,{mate:1}),g(903,3,{})];ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));HJ.s.rst=0
      const r=ST_LEARNING.tacticFocus([],Date.now(),games,tvPuzzleRating(),0)
@@ -240,7 +239,7 @@ async function capture(browser,width,height,theme){
      if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
      if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
     }
-    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdrow,#tdgo,#trainingBack,#trainingStart,.trTile,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -366,15 +365,14 @@ async function capture(browser,width,height,theme){
     if(document.querySelector('#tvtiles,#tvm-goal,#tvm-mis,#tvm-day,#tvm-in'))problems.push('Tagesaufgaben gehören auf Heute, nicht ins Profil')
     const focusActions=selector=>[...document.querySelectorAll(selector)].filter(visible)
     if(focusActions('#tvDevelopment .pri').length>1)problems.push('Mehrere Hauptaktionen im Profil')
-    if(focusActions('#trainingStart.pri,#bellPractice.pri').length>1)problems.push('Zwei Trainingsstarts')
+    if(focusActions('#today .btn.pri').length>1)problems.push('Zwei Trainingsstarts')
     if(focusActions('#scur .spInvitation,#scur .spAim').length>1)problems.push('Mehrere Ansprachen vor dem Spiel')
     if(focusActions('#hjngpb.pri,#hjAtlas .atlasGo').length>1)problems.push('Zwei Hauptaktionen auf der Karte')
-    const start=document.querySelector('#trainingStart')
+    // Oben auf „Trainieren“ steht nur, was Vorrang hat. Dann vollständig im ersten Bildschirm und mit Trainerbild.
+    const start=document.querySelector('.trStart .btn.pri')
     if(start&&visible(start)){
-     const mentor=document.querySelector('.trMentor'),portrait=mentor?.querySelector('.trPortrait')
-     if(!portrait||!visible(portrait)||getComputedStyle(portrait).backgroundImage==='none')problems.push('Trainerporträt fehlt')
-     if(mentor&&matchMedia('(prefers-reduced-motion: reduce)').matches&&getComputedStyle(mentor).animationName!=='none')problems.push('Trainer bewegt sich trotz reduzierter Bewegung')
-     if(!document.querySelector('#trainingNext[aria-current=step]:not(.done)'))problems.push('Nächste Übung fehlt')
+     const portrait=document.querySelector('.trStart .trPortrait')
+     if(!visible(portrait)||getComputedStyle(portrait).backgroundImage==='none')problems.push('Trainerporträt fehlt')
      const nav=document.querySelector('#sw').getBoundingClientRect()
      const r=start.getBoundingClientRect()
      if(r.top<0||r.bottom>(nav.top>innerHeight/2?nav.top:innerHeight))problems.push('Trainingsstart außerhalb des ersten Bildschirms')
@@ -401,7 +399,7 @@ async function capture(browser,width,height,theme){
     }
     const gold=probeToken('backgroundColor','var(--action)')
     const ink=probeToken('color','var(--action-ink)')
-    for(const action of document.querySelectorAll('#tdgo,#trainingStart,#hjAtlas .atlasGo,#scur [data-sp=quick],#pvacc .btn.pri')){
+    for(const action of document.querySelectorAll('#tdgo,.trStart .btn.pri,#hjAtlas .atlasGo,#scur [data-sp=quick],#pvacc .btn.pri')){
      if(visible(action)&&(getComputedStyle(action).backgroundColor!==gold||getComputedStyle(action).color!==ink))problems.push('Falsche Aktionsfarbe '+action.outerHTML.slice(0,65))
     }
     for(const title of document.querySelectorAll('#tvDevTitle,.trHead h2,.sphead h2,#pview h2')){
@@ -477,9 +475,7 @@ async function capture(browser,width,height,theme){
      const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||!document.querySelector('.tdsay p').textContent.includes(f.text))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
-   if(tab==='training'){const cut=await page.evaluate(()=>[...document.querySelectorAll('.classForms button,.classLinks .btn')].filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent));if(cut.length)issues.push('Kachel abgeschnitten: '+cut.join(' | '))}
-   if(tab==='training'){const r=await page.evaluate(()=>{if(document.querySelector('.trAim')?.textContent!==tdGoal(tdPlan().tasks.find(t=>!t.done)))return'Lernziel passt nicht';if(document.querySelector('#today .trScene,#today .tdhi'))return'zweite Bildfläche oder Begrüßung';const f=document.querySelector('#trainingFirst');if(!f)return'erste Aktion fehlt'
-     const lim=innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight;scrollTo(0,0);const b=f.getBoundingClientRect();return b.bottom>lim?'erste Aktion nicht ohne Scrollen sichtbar':''});if(r)issues.push('Trainieren: '+r)}
+   if(tab==='training'&&await page.evaluate(()=>!!document.querySelector('#today :is(.trScene,.tdhi,.tdNow,#tdcount)')))issues.push('Trainieren: zweite Begrüßung oder zweiter Tagesplan')
    if(['lernprobe','analyseuebung'].includes(tab)){
     const bad=await page.evaluate(()=>{
      const el=document.querySelector(window.__TAB==='lernprobe'?'#board':'#zboard'),b=el.querySelector('cg-board').getBoundingClientRect()
@@ -508,25 +504,25 @@ async function capture(browser,width,height,theme){
    if(tab==='analyse'&&await page.locator('#zen .zbtns .pri').getAttribute('id')!=='zshow')issues.push('Übung nicht hervorgehoben')
    if(tab==='analyseuebung'&&await page.evaluate(()=>P.state!=='try'||P.k!==3||$('ztext').textContent.includes('h4')||getComputedStyle($('zeval')).visibility!=='hidden'))issues.push('Falsche Stellung oder Lösung sichtbar')
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
-   // 1.64.0: Sprunglink ohne Scrollen, Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
+   // 1.64.0: Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
    if(tab==='training'){
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
-      const tiles=[...document.querySelectorAll('#trainingFree .classForms button,#trainingFree .trTile')]
+      const tiles=[...document.querySelectorAll('#trLessons [data-td],#trBasics [data-td],#trApply [data-td]')]
       const defects=[]
       if(tiles.length!==9)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
-      if(document.querySelector('#trainingFree :is(details,select,[role=menu])'))defects.push('Auswahl')
-      if(document.querySelectorAll('#classWeek .trWeek>span').length!==7)defects.push('Woche')
+      // Alle neun stehen fest da, keine ist nur durch Wischen erreichbar
+      for(const e of tiles)if(e.getBoundingClientRect().right>innerWidth+1)defects.push('Nur durch Wischen: '+e.dataset.td)
+      if(document.querySelector('#today :is(details,select,[role=menu])'))defects.push('Auswahl')
       return defects
      })
      if(bad.length)issues.push('Unterricht '+w+' '+JSON.stringify(bad))
     }
     await page.setViewportSize({width,height})
-
-    await page.locator('#trJumpFree').click();if(await page.evaluate(()=>document.activeElement?.id)!=='trainingFreeH')issues.push('Sprunglink: Fokus nicht auf der Überschrift');await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForTimeout(300)}
+   }
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
      if(STUDY.id==='take'&&!STUDY.done&&$('prepa').textContent!==trRaw('Tipp'))return'Tipp fehlt'
@@ -596,7 +592,6 @@ async function capture(browser,width,height,theme){
    }catch(e){failures.push([file,e.message])}
   }
   if(tab==='restzeit')restzeit=await page.locator('#tddur').textContent()
-  if(tab==='restplan'){const t=await page.locator('.tdph span').textContent();if(!restzeit||!t.endsWith(restzeit))failures.push([file,'Restzeit verschieden: '+restzeit+' / '+t])}
   if(tab==='spleer'){
    // Echte Browseraktionen prüfen die geerbte inert-Sperre, auch bei verschachtelten Dialogen.
    const create=page.locator('[data-spbuild=create]'),name=page.locator('#cedn')
@@ -830,6 +825,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./kalender-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reisekalender',e.stack])}
   if(!process.env.ONLY)try{await require('./heute-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Heute',e.stack])}
   if(!process.env.ONLY)try{await require('./spielen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielen',e.stack])}
+  if(!process.env.ONLY)try{await require('./trainieren-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Trainieren',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}
   if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}

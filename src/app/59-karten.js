@@ -289,23 +289,6 @@ function lpIntroduction(id){
  const rule=({7:1,8:2,9:11,10:7,13:1,14:12,15:8,19:15,21:15,22:9,23:21,24:10,30:17,32:20,38:15,39:3,40:20,43:11,45:2,46:18,48:18})[id]
  return rule==null?'':T('lp.rule'+rule)+' · '+T('lp.limit'+rule)
 }
-let lastLesson='lpStart'
-function lpOptions(){
- return `<div class="classBox">
- <div class="classForms">${[['lpStart','class.cards'],['classRule','class.rule'],['free-study','learn.title']].map(([key,k])=>`<button type="button" class="btn" id="${key}">${esc(T(k))}</button>`).join('')}</div>
- </div>`
-}
-function lpOptionsBind(el){
- for(const [id,go] of [['lpStart',lessonCards],['classRule',()=>lpExample(lessonRule())],['free-study',()=>lessonCapture()]]){
-  const b=el.querySelector('#'+id)
-  b.classList.toggle('selected',id===lastLesson)
-  b.onclick=()=>{
-   lastLesson=id
-   for(const option of el.querySelectorAll('.classForms button'))option.classList.toggle('selected',option===b)
-   go()
-  }
- }
-}
 function lpSetBudget(n,plan){
   if(![0,5,10,12,20].includes(n))return
   const P=plan||tdPlan().P,s=lpLoad()
@@ -337,7 +320,6 @@ function lpSetBudget(n,plan){
   }
   if(plan)return
   ls.set('ot-today',JSON.stringify(P));tdRender()
-  $('trainingStart')?.focus()
 }
 function lpPlacement(s){
  const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])

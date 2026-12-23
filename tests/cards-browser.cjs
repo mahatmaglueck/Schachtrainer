@@ -14,8 +14,7 @@ module.exports=async function cards(browser){
   await p.locator('#sw [data-v="train"]').click()
   const select=n=>p.evaluate(n=>lpSetBudget(n),n)
   assert.equal(await p.locator('#today :is(.lpBudget,#classFile,#classTrip,#classImport,.vgbox)').count(),0)
-  assert.deepEqual(await p.locator('#trainingFree .trTile').evaluateAll(bs=>bs.map(b=>b.id)),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
-  await p.locator('#trJumpFree').click()
+  assert.deepEqual(await p.locator('#trBasics [data-td],#trApply [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
   const forbidden=()=>p.locator('#today select,#today [role=combobox],#today [role=menu],#today details').count()
   assert.equal(await forbidden(),0)
   for(const html of ['<select></select>','<div role="menu"></div>','<details><summary>Test</summary><button>Test</button></details>']){
@@ -23,12 +22,13 @@ module.exports=async function cards(browser){
    assert.equal(await forbidden(),1)
    await p.locator('#trainingFree').evaluate(el=>el.lastElementChild.remove())
   }
-  await p.locator('#classWeek').click()
+  // Der Jahreskalender öffnet unter der Serie auf „Heute“ und führt dorthin zurück
+  await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdStreak').click();await p.locator('#classWeek').click()
   assert.equal(await p.locator('#classYear .trainingScroll [data-day][data-heat]').count(),365)
-  await p.keyboard.press('Escape')
+  await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click()
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})
-   for(const selector of ['#classWeek','#lpStart','#free-study','#lpProbe','#classRule','#free-auto','#free-taktik','#free-endspiel','#free-own','#free-game','#free-gegner']){
+   for(const selector of ['#lpProbe',...['lpStart','classRule','free-study','free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
     const el=p.locator(selector)
     assert(await el.isVisible(),selector)
     assert(await el.evaluate(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1),selector+' passt bei '+width)
@@ -36,18 +36,18 @@ module.exports=async function cards(browser){
   }
   await p.setViewportSize({width:390,height:844})
   for(const [id,target] of [['auto','auto'],['taktik','taktik'],['endspiel','endspiel'],['own','taktik'],['game','coach'],['gegner','gegner']]){
-   await p.locator('#free-'+id).click()
+   await p.locator('[data-td=free-'+id+']').click()
    await p.waitForFunction(v=>view===v,target)
    if(id==='game')assert(await p.locator('#pview').isVisible())
    if(id==='own')assert(await p.evaluate(()=>!!TC.own))
    await p.evaluate(()=>goTab('train'))
-   assert.equal(await p.locator('#trainingFree .trTile').count(),6)
+   assert.equal(await p.locator('#trBasics [data-td],#trApply [data-td]').count(),6)
   }
-  await p.locator('#lpStart').click()
+  await p.locator('[data-td=lpStart]').click()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
   assert.equal(await p.evaluate(()=>lpLoad().minutes),0)
   await p.locator('#trainingBack').click()
-  await p.locator('#classRule').click()
+  await p.locator('[data-td=classRule]').click()
   await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try')
   // „Überspringen“ steht bei 390 px in einer Zeile. Gegenprobe: Mit dem alten Innenabstand bricht es um.
   const lines=()=>p.locator('#prepb').evaluate(b=>{const r=document.createRange();r.selectNodeContents([...b.querySelectorAll('span')].at(-1));return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size})
@@ -56,14 +56,14 @@ module.exports=async function cards(browser){
   assert(await lines()>1)
   await p.locator('#prepb').evaluate(b=>b.style.removeProperty('padding-inline'))
   await p.locator('#trainingBack').click()
-  await p.locator('#free-study').click()
+  await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.p?.lp?.capture&&TC.state==='try')
   for(const el of ['#board','#otitle','#otext'])assert(await p.locator(el).isVisible(),el)
   await p.locator('#tacChat').click()
   await p.locator('#classNote textarea').fill('b7')
   await p.locator('#classNote [data-save]').click()
   await p.locator('#trainingBack').click()
-  await p.locator('#free-study').click()
+  await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.capture)
   await p.locator('#tacChat').click()
   assert.equal(await p.locator('#classNote textarea').inputValue(),'b7')
@@ -77,7 +77,7 @@ module.exports=async function cards(browser){
   await p.evaluate(()=>{tacTap('a4');tacTap('a3')})
   assert.equal(await p.evaluate(()=>TC.lpOutcome),'retry')
   await p.locator('#trainingBack').click()
-  assert.equal(await p.locator('#trainingFree .classForms .selected').getAttribute('id'),'free-study')
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'free-study','Zurück zur selben Karte')
   assert.equal(await p.locator('#today #lpRecap').count(),0)
   assert(await p.evaluate(()=>lpGains().includes('lpRecap')))
   const record=()=>p.evaluate(()=>JSON.stringify([lpLoad().cards,lpLoad().skills,lpLoad().probe,ls.get('ot-today'),tdEvents(),HJ.s.day,HJ.s.trainDays]))
@@ -94,7 +94,7 @@ module.exports=async function cards(browser){
    map?.dispatchEvent(new Event('scroll'))
   })
   await select(5)
-  await p.locator('#trainingStart').click()
+  await p.locator('[data-td=lpStart]').click()
   for(let i=1;i<=5;i++){
    await p.waitForFunction(()=>TC.p?.lp&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
@@ -135,7 +135,7 @@ module.exports=async function cards(browser){
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
    await p.locator('#prepb:visible, #navnext:visible').first().click()
   }
-  await p.locator('#lpStart').waitFor()
+  await p.locator('[data-td=lpStart]').waitFor()
   assert.deepEqual(await p.evaluate(()=>[lpLoad().minutes,lpLoad().probe.solved]),[0,1])
   await p.evaluate(()=>{
    ls.set('ot-coach','fridolin');CO.id='fridolin'
@@ -161,7 +161,7 @@ module.exports=async function cards(browser){
   }
   const ready=id=>p.waitForFunction(id=>TC.state==='try'&&TC.p?.id===id,id)
   await p.evaluate(()=>{const s=lpLoad();s.turn=0;lpStore(s)})
-  await p.locator('#lpStart').click()
+  await p.locator('[data-td=lpStart]').click()
   await ready('strategie-01a')
   assert.equal(await p.locator('#otitle').textContent(),'Der isolierte Bauer')
   assert((await p.locator('#otext').textContent()).includes('Kannst du ihn gewinnen?'))
@@ -193,7 +193,7 @@ module.exports=async function cards(browser){
   await p.waitForFunction(()=>TC.done&&TC.lpOutcome==='ok')
   assert.equal(await p.evaluate(()=>lpLoad().strategy.bauernkette_basis.stage),1)
   await p.locator('#prepb:visible, #navnext:visible').first().click()
-  await p.locator('#lpStart').waitFor()
+  await p.locator('[data-td=lpStart]').waitFor()
   // Bei einer Feldfrage sind Züge gesperrt. Ein Klick auf das Feld beantwortet sie.
   await p.evaluate(()=>{const c={...STRATEGY_CARDS.find(c=>c.card_id==='strategie-04a'),archetype_id:'feldprobe',question_type:'feld_am_brett'};STRATEGY_CARDS.splice(0,99,c);strategyStart()})
   await ready('strategie-04a')
@@ -223,10 +223,10 @@ module.exports.gallery=async function(browser,out){
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({hjlock:'0',coach:'erna',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
    await p.locator('#sw [data-v="train"]').click()
-   await p.locator('#free-study').waitFor()
+   await p.locator('[data-td=free-study]').waitFor()
    await shot('1-plan')
    assert.equal(await p.locator('#trainingFree .stgl').count(),0)
-   await p.locator('#free-study').click()
+   await p.locator('[data-td=free-study]').click()
    await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.pair===0)
    await shot('2-frage')
    await p.evaluate(()=>{tacTap('a4');tacTap('a6')})
