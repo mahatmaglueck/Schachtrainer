@@ -630,11 +630,15 @@ class ApiController extends Controller {
 
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/tactics/next')]
-	public function tacNext(string $theme = '', string $level = 'auto'): JSONResponse {
+	public function tacNext(string $theme = '', string $level = 'auto', int $moves = 0): JSONResponse {
 		if ($theme !== '' && !isset(Puzzles::THEMES[$theme])) {
 			return $this->err(400, 'Unbekanntes Thema');
 		}
+		if ($moves !== 0 && !in_array($moves, Puzzles::LENGTHS, true)) {
+			return $this->err(400, 'Unbekannte Zugzahl');
+		}
 		[$rating] = $this->tacRating();
+		$target = (int)$rating;
 		if (isset(Puzzles::LEVELS[$level])) {
 			[$lo, $hi] = Puzzles::LEVELS[$level];
 		} else {
@@ -643,8 +647,8 @@ class ApiController extends Controller {
 			$target = (int)$rating + ($lastFail ? -60 : min(300, 30 + $streak * 40));
 			[$lo, $hi] = [$target - 100, $target + 150];
 		}
-		$p = $this->puzzles->pick($this->uid, $theme, $lo, $hi);
-		if (!$p && !isset(Puzzles::LEVELS[$level])) {
+		$p = $moves ? $this->puzzles->pickLength($this->uid, $moves, $target) : $this->puzzles->pick($this->uid, $theme, $lo, $hi);
+		if (!$p && !$moves && !isset(Puzzles::LEVELS[$level])) {
 			$p = $this->puzzles->pick($this->uid, $theme, $lo - 400, $hi + 400);
 		}
 		if (!$p) {
@@ -772,13 +776,15 @@ class ApiController extends Controller {
 			'cron' => $this->appConfig->getValueString('core', 'backgroundjobs_mode', 'ajax'),
 		];
 		$qb = $this->db->getQueryBuilder();
-		$qb->select('p.ok', 'p.help', 'p.ts', 'z.themes')->from('st_pres', 'p')
+		$qb->select('p.ok', 'p.help', 'p.ts', 'z.themes', 'z.moves')->from('st_pres', 'p')
 			->leftJoin('p', 'st_puzzles', 'z', $qb->expr()->eq('p.pid', 'z.id'))
 			->where($qb->expr()->eq('p.user_id', $qb->createNamedParameter($this->uid)));
 		$rows = $qb->executeQuery()->fetchAll();
 		$themes = [];
 		$recent = ['n' => 0, 'ok' => 0];
 		$older = ['n' => 0, 'ok' => 0];
+		// Ohne Hilfe gelöst, je Zugzahl: Stand auf den Karten unter „Trainieren → Taktik“
+		$lengths = array_fill_keys(Puzzles::LENGTHS, 0);
 		$cut = time() - 14 * 86400;
 		foreach ($rows as $r) {
 			$solved = (int)$r['ok'] && !(int)$r['help'] ? 1 : 0;
@@ -788,6 +794,10 @@ class ApiController extends Controller {
 			} else {
 				$older['n']++;
 				$older['ok'] += $solved;
+			}
+			$length = Puzzles::length((string)($r['moves'] ?? ''));
+			if (isset($lengths[$length])) {
+				$lengths[$length] += $solved;
 			}
 			foreach (explode(' ', (string)($r['themes'] ?? '')) as $t) {
 				if (!isset(Puzzles::THEMES[$t])) {
@@ -800,7 +810,7 @@ class ApiController extends Controller {
 		}
 		[$rating] = $this->tacRating();
 		$hist = json_decode($this->pref('tac_hist', '{}'), true);
-		return new JSONResponse(['srv' => $srv, 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'recent' => $recent, 'older' => $older, 'hist' => is_array($hist) ? $hist : []]]);
+		return new JSONResponse(['srv' => $srv, 'games' => $games, 'tac' => ['rating' => (int)round($rating), 'n' => count($rows), 'themes' => $themes, 'lengths' => (object)$lengths, 'recent' => $recent, 'older' => $older, 'hist' => is_array($hist) ? $hist : []]]);
 	}
 
 	/** Partien, denen noch die Zugfolge für die Server-Auswertung fehlt (der Browser rechnet sie aus dem PGN). */

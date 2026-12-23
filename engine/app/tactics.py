@@ -19,6 +19,7 @@ THEMES = {
     "deflection": "Ablenkung", "attraction": "Hinlenkung", "doubleCheck": "Doppelschach",
     "endgame": "Endspiel", "opening": "Eröffnung", "promotion": "Umwandlung", "defensiveMove": "Verteidigung",
 }
+LENGTHS = (2, 3, 5, 8)
 LEVELS = {"leicht": (400, 1200), "mittel": (1200, 1700), "stark": (1700, 2200), "profi": (2200, 3500)}
 
 
@@ -53,8 +54,11 @@ def sample_stream(text_stream, progress=None, total_bytes=0, raw=None):
             continue
         lv = level_of(rating)
         ths = themes.split()
-        for th in ths:
-            if th not in THEMES:
+        # Lange Aufgaben sind selten. Eigene Töpfe, damit „5 Züge“ und „8 Züge“ etwas zu bieten haben.
+        length = moves.count(" ") // 2 + 1
+        extra = [f"len{length}"] if length in (5, 8) and any(t in THEMES for t in ths) else []
+        for th in ths + extra:
+            if th not in THEMES and th not in extra:
                 continue
             key = (th, lv)
             cnt = seen.get(key, 0) + 1

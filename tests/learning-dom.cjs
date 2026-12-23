@@ -2106,14 +2106,14 @@ function checkTiles176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run('view');run("setView('training')")
  try{
- const cards=[...w.document.querySelectorAll('#trBasics [data-td],#trApply [data-td]')]
- assert.deepEqual(cards.map(b=>b.dataset.td),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
+ const cards=[...w.document.querySelectorAll('#trTactics [data-td],#trBasics [data-td],#trApply [data-td]')]
+ assert.deepEqual(cards.map(b=>b.dataset.td),['free-taktik','moves-2','moves-3','moves-5','moves-8','free-auto','free-endspiel','free-own','free-game','free-gegner'])
  // Jede Karte sagt, worum es geht: eigener Stand oder Lernziel, nie nur ein Titel
  for(const b of cards)assert.ok(b.querySelector('small')?.textContent.trim(),b.dataset.td)
  assert.equal(q('#today .stgl'),null)
 
  // Ziele der Aktionen bleiben
- assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'auto:basics,taktik:basics,endspiel:basics,own:apply,game:apply,gegner:apply')
+ assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'auto:basics,taktik:tactics,endspiel:basics,own:apply,game:apply,gegner:apply')
  }finally{run(`setView(${JSON.stringify(keep)})`)}
 }
 // 1.76.0 – TODO 3 A: Kategorie und Auswahl (01), laufender Import (02), Fehler und Wiederholung (03), Engine-Hinweis (04), mobile Auswahl (05)
