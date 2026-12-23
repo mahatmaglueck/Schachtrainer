@@ -14,9 +14,8 @@ const paths={check:'M4 12l5 5L20 6',flag:'M5 22V4c6-5 9 4 16-1v11c-7 5-10-4-16 1
 const tr=k=>esc(trRaw(k))
 const icon=(k,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const face=(id,m,sz)=>`<img class="face" alt="" width="${sz}" height="${sz}" src="${esc(HJ_IMG)}p-${id}.jpg">`
-const button=(txt,act,cl='')=>`<button type="button" class="${cl}" data-a="${act}">${txt}</button>`
 const routes={main:{symbol:'flag'},frost:{symbol:'snow'}}
-let home=false,root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
+let root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
 const $=q=>root.querySelector(q)
 const available=s=>s.open
 const statusOf=s=>HJT(visited.has(s.id)?'done':s.open?'open':'locked')
@@ -97,12 +96,12 @@ function marker(s,age){
  const symbol=active?face('held','',41):won?icon('check',24):!open?icon('lock',19):icon(routes[s.route].symbol,21)
  const a=s.label+' · '+statusOf(s)
  const ageClass=age===0?'yesterday':age===1?'fading':''
- return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" data-ui="left top" style="--ui-left:${100*(s.x-worldLeft)/worldWidth}%;--ui-top:${100*(s.y-worldTop)/worldHeight}%;--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" aria-pressed="${chosen}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
+ return `<button type="button" class="stop ${s.route} ${chosen?'focus':''} ${active?'hero':''} ${ageClass} ${won?'won':open?'available':'locked'}" data-ui="left top" style="--ui-left:${100*(s.x-worldLeft)/worldWidth}%;--ui-top:${100*(s.y-worldTop)/worldHeight}%;--distance:${distance(age)}" data-a="visit-${s.id}" aria-label="${a}" title="${a}"><span>${symbol}</span><b>${s.label}</b></button>`
 }
 function markup(){
  const s=at(pick),{showing,recent}=visibleWindow()
  const visible=stations.filter(st=>showing.has(st.id))
- const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" data-ui="left top width height" style="--ui-left:${100*(r.x-worldLeft)/worldWidth}%;--ui-top:${100*(r.y-worldTop)/worldHeight}%;--ui-width:${r.w/worldWidth*100}%;--ui-height:${r.h/worldHeight*100}%" src="${esc(home?HJ_IMG+'atlas-s.jpg':r.image)}">`).join('')
+ const backgrounds=regions.map(r=>`<img draggable="false" class="world" alt="" data-ui="left top width height" style="--ui-left:${100*(r.x-worldLeft)/worldWidth}%;--ui-top:${100*(r.y-worldTop)/worldHeight}%;--ui-width:${r.w/worldWidth*100}%;--ui-height:${r.h/worldHeight*100}%" src="${esc(r.image)}">`).join('')
  const arrows=Object.entries(panVectors).map(([dir,[x,y,label]])=>`<button aria-label="${tr('Nach '+label)}" title="${tr('Nach '+label)}" class="pan ${dir}" data-a="pan-${dir}">${icon('pan',22)}</button>`).join('')
  const controls=[['minus','Verkleinern'],['plus','Vergrößern'],['locate','Zum Standort'],[expanded?'reduce':'expand',expanded?'Karte verkleinern':'Karte ausklappen']]
  const map=`<div class="atlas ${expanded?'wide':''}">
@@ -115,27 +114,9 @@ function markup(){
  <div class="zoom" role="group" aria-label="${tr('Kartenansicht')}">${controls.map(([i,label])=>`<button title="${tr(label)}" aria-label="${tr(label)}" data-a="${i}">${icon(i,20)}</button>`).join('')}</div></div>
  </div>
 `
- if(home)return map+`</div><div class="homeStep" aria-live="polite">
-  <div><small>${s.label} · ${esc(statusOf(s))}</small><strong>${esc(HL(s.step,'t'))}</strong></div>
-  ${s.open?button(icon('book',17)+tr(s.done?'Geschichte lesen':'Kapitel öffnen'),'enter','atlasGo'):button(icon('locate',17)+tr('Zum Standort'),'locate','atlasGo')}</div>`
- // Nebenabenteuer stehen in ihrer Reihe unter der Karte (jrShelves), nicht zusätzlich in der Karte.
- return map+`<aside class="detail" aria-live="polite">${details(s)}</aside></div>
+ // Wer auf einen offenen Ort tippt, landet direkt in seiner Geschichte. Nur ein verschlossener braucht eine Auskunft.
+ return map+`</div><p class="hint mapSay" role="status">${s.open?esc(T('journey.tap')):`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths.lock}"/></svg> ${s.label} · ${esc(statusOf(s))}`}</p>
  <div class="key"><span><i></i>${tr('Heldenreise')}</span>${stations.some(st=>st.route==='frost')?'<span><i></i>'+tr('Winterpfad')+'</span>':''}<span>${icon('lock',16)}${esc(HJT('locked'))}</span></div>`
-}
-function details(s){
- const {step,c,route}=s
- const actor=hjMentor(step.m)
- const no=c.side?esc(HL(c,'act')):esc(HJT('chapter'))+' '+(HCH.indexOf(c)+1)
- const entry=s.done&&hjEntries()[step.k]
- const ending=entry&&!HJ.s.skip?.[step.k]&&HL(step,step.outOther&&['loss','draw'].includes(entry.result)?'outOther':step.task.need==='face'&&entry.result==='loss'?'outLose':'out')
- const caption=s.done?(ending?hjNm(esc(ending)):esc(HJT('done'))):s.open?hjNm(esc(HL(step.task,'say')||HL(step,'t'))):esc(HJT('locked'))
- const link=s.open?button(icon('book',18)+(s.done?tr('Geschichte lesen'):esc(T('journey.resume'))),'enter','atlasGo'):button(icon('locate',18)+tr('Zum Standort'),'locate','atlasGo')
- const other=stations.find(n=>n.open&&!n.done&&n.route!==route)
- const fork=s.open&&other?button(icon(routes[other.route].symbol,17)+other.label,'visit-'+other.id,'alternate'):''
- if(!s.open)return `<div class="detailText"><div class="atlasTag">${icon('lock')} ${no}</div><h2>${s.label}</h2><p>${caption}</p>${link}</div>`
- return `<div class="cover"><img class="scene" alt="" src="${esc(HJ_IMG+step.k)}.jpg"><div class="actor">${face(actor.id,'',38)}${esc(actor.n)}</div></div>
- <div class="detailText ${route}" style="--portrait:url('${esc(HJ_IMG)}p-${actor.id}.jpg')">
- <div class="atlasTag">${icon(routes[route].symbol,17)}${no} · ${esc(hjTaskLabel(c))}</div><h2>${s.label}</h2>${s.done?link:''}<p>${caption}</p>${s.done?'':link}${fork}</div>`
 }
 let observer,drag,suppressClick=false
 const clamp=(num,lo,hi)=>Math.min(hi,Math.max(lo,num))
@@ -251,8 +232,7 @@ function expandMap(wide){
  $('.zoom [data-a="'+(wide?'reduce':'expand')+'"]').focus({preventScroll:true})
  $('.landscape').scrollIntoView({block:'nearest'})
 }
-function mount(onHome=false){
- home=onHome
+function mount(){
  expanded=false;zoom=1
  root=document.getElementById('hjAtlas')
  if(!root)return
@@ -267,32 +247,21 @@ function mount(onHome=false){
   if(a==='plus'||a==='minus'){zoom*=a==='plus'?1.32:1/1.32;sizeMap();return}
   if(a==='expand'||a==='reduce')return expandMap(a==='expand')
   if(a==='locate'){zoom=1;pick=here;paint();$('.stop.hero')?.focus({preventScroll:true});return}
-  if(a==='enter'||(home&&a==='visit-'+here&&pick===here)){
-   const n=at(pick)
-   if(!n?.open)return
-   HJ.open=n.c.id
-   HJ.read=n.done?n.step.k:null
-   if(home){
-    if(!HJ.s.pro&&!Object.keys(HJ.s.done).length)HJ.open=null
-    goTab('held')
-   }else hjRender()
-   window.scrollTo({top:0})
-   return
-  }
   if(!a.startsWith('visit-'))return
   const n=at(a.slice(6))
   if(!n)return
+  if(n.open){
+   if(!n.done)selectedRoute=n.route
+   hjStory(n.c.id,n.done?n.step.k:null)
+   return
+  }
   pick=n.id
-  if(n.open&&!n.done){here=pick;selectedRoute=n.route}
   paint()
-  if(home)return
   $('.stop.focus')?.focus({preventScroll:true})
-  const detail=$('.detail')
-  if(detail.getBoundingClientRect().top>window.innerHeight-135)detail.scrollIntoView({block:'center'})
  }
 }
 document.addEventListener('keydown',e=>{
- if(!root?.isConnected||(home?view!=='heute':view!=='held'||HJ.open)||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
+ if(!root?.isConnected||view!=='held'||HJ.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||document.body.classList.contains('modal-on')||document.getElementById('hjpro')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return
  if(e.key==='Escape'&&expanded&&root.contains(e.target)){e.preventDefault();expandMap(false);return}
  if(!root.contains(e.target)||!e.key.startsWith('Arrow'))return
  const dir=e.key.slice(5).toLowerCase()

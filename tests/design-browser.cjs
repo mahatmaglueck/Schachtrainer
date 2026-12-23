@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -352,7 +352,7 @@ async function capture(browser,width,height,theme){
     if(focusActions('#tvDevelopment .pri').length>1)problems.push('Mehrere Hauptaktionen im Profil')
     if(focusActions('#today .btn.pri').length>1)problems.push('Zwei Trainingsstarts')
     if(focusActions('#scur .spInvitation,#scur .spAim').length>1)problems.push('Mehrere Ansprachen vor dem Spiel')
-    if(focusActions('#hjngpb.pri,#hjAtlas .atlasGo').length>1)problems.push('Zwei Hauptaktionen auf der Karte')
+    if(focusActions('#hjngpb.pri,#hjAtlas .stop.hero').length>1)problems.push('Zwei Hauptaktionen auf der Karte')
     // Oben auf „Trainieren“ steht nur, was Vorrang hat. Dann vollständig im ersten Bildschirm und mit Trainerbild.
     const start=document.querySelector('.trStart .btn.pri')
     if(start&&visible(start)){
@@ -384,7 +384,7 @@ async function capture(browser,width,height,theme){
     }
     const gold=probeToken('backgroundColor','var(--action)')
     const ink=probeToken('color','var(--action-ink)')
-    for(const action of document.querySelectorAll('#tdgo,.trStart .btn.pri,#hjAtlas .atlasGo,#scur [data-sp=quick],#pvacc .btn.pri')){
+    for(const action of document.querySelectorAll('#tdgo,.trStart .btn.pri,#scur .btn.pri,#pvacc .btn.pri')){
      if(visible(action)&&(getComputedStyle(action).backgroundColor!==gold||getComputedStyle(action).color!==ink))problems.push('Falsche Aktionsfarbe '+action.outerHTML.slice(0,65))
     }
     for(const title of document.querySelectorAll('#tvDevTitle,.trHead h2,.sphead h2,#pview h2')){
@@ -508,7 +508,7 @@ async function capture(browser,width,height,theme){
      if(two){const bd=$('board').getBoundingClientRect(),c=co.getBoundingClientRect(),pr=$('preprow').getBoundingClientRect(),lb=$('olabel').getBoundingClientRect();if(c.left<bd.right-1)return'Mentorzeile überlappt das Brett';if(pr.bottom>innerHeight||lb.bottom>innerHeight||bd.bottom>innerHeight+1)return'Frage oder Aktion nicht im ersten Bildschirm'}return''});if(r)issues.push(r)}
    if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
      if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
-     const a=document.querySelector('#hjAtlas .detail .btn.pri,#hjAtlas .detail .btn');if(a){const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
+     const a=document.querySelector('#hjAtlas .stop.hero');if(!a)return'Held fehlt';{const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
 return''});if(r)issues.push(r)}
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Platz für den Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
@@ -587,7 +587,7 @@ return''});if(r)issues.push(r)}
     if(mv!=='e4'&&mv!=='e5')failures.push([file,'Brett per Tastatur: kein Zug ('+mv+')'])
     if(!(await page.evaluate(()=>{const c=document.querySelector('#board .cgkbc');return c&&c.getClientRects().length>0})))failures.push([file,'Brett per Tastatur: kein sichtbarer Cursor'])
     await page.locator('#spback').click()
-    await page.locator('#scur [data-sp=resume]').waitFor()
+    await page.locator('#spside [data-td=resume]').waitFor()
     if(await page.evaluate(()=>document.activeElement?.id)!=='sph')failures.push([file,'Fokus nicht auf der Spielauswahl'])
     if(await page.evaluate(()=>!!document.querySelector('#board').getClientRects().length))failures.push([file,'Brett nach Rückweg sichtbar'])
    }catch(e){failures.push([file,e.message])}
