@@ -154,7 +154,6 @@ function botLook(g,duration){
  SP.look=clear
 }
 function draw(){if(SP.look)SP.look();olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
- try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
  const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';const mini=mode=='mini';if(mini)Object.assign(mk,mgMarks());
  cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,dests:mini?mgDests():undefined,move:!strategyField(),onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}

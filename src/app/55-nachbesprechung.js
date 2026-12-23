@@ -3,7 +3,8 @@
 let RN=null,rnEpoch=0
 const rnDrafts=new Map()
 function rnMatch(d){return !!(window.__NC&&d?.status==='done'&&d.uci?.length&&['1-0','0-1','1/2-1/2'].includes(d.result))}
-function rnError(){hjModal('rnError',esc(T('rn.title')),'<p role="alert">'+esc(T('rn.unavailable'))+'</p>')}
+// Steht gerade ein Brett da, bleibt es stehen. Sonst (Link beim Start, Liste) eine Seite mit Rückweg.
+function rnError(){(bdZen()||$('board').getClientRects().length?bdPanel:hjPage)('rnError',esc(T('rn.title')),'<p role="alert">'+esc(T('rn.unavailable'))+'</p>')}
 function rnReplay(data){
  const g=new Chess()
  if(data.fen&&!g.load(data.fen))throw Error('FEN')

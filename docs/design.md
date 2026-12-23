@@ -64,7 +64,7 @@ Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der 
 
 **Strategiekarten**
 
-Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. „Tipp“ öffnet eine Frage mit einem Eingabefeld für Feld oder Zug. Nach der Eingabe schließt der Dialog, das Feld ist am Brett eingekreist. Danach heißt die Taste „Lösung“. Ein Fehlversuch markiert das Feld und begründet es. Leitsatz und Erklärung stehen nach der Lösung vollständig da, ohne „mehr“. Bei Feldfragen sind Züge gesperrt. In die App kommen nur Karten aus `lernkarten/freigabe.txt`.
+Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. „Tipp“ öffnet eine Frage mit einem Eingabefeld für Feld oder Zug. Das Feld dafür steht unter der Werkzeugzeile. Nach der Eingabe schließt es, das Feld ist am Brett eingekreist. Danach heißt die Taste „Lösung“. Ein Fehlversuch markiert das Feld und begründet es. Leitsatz und Erklärung stehen nach der Lösung vollständig da, ohne „mehr“. Bei Feldfragen sind Züge gesperrt. In die App kommen nur Karten aus `lernkarten/freigabe.txt`.
 
 ### Auswahl, Daten und Schwierigkeit
 
@@ -261,6 +261,9 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Ziel sind vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen. Jede umgebaute Seite löst ihre Fenster mit auf. `WINDOWS` in `tests/design_test.py` hält den erreichten Stand fest. Die Zahl darf nur sinken.
 
 - **Seite mit Rückweg** (`hjPage`, `pgBind` in `33b-seite.js`) ersetzt das Fenster: Navigation bleibt, die Ansicht darunter bleibt unverändert stehen, Seiten lassen sich stapeln. Zurück und Escape führen eine Stufe zurück, mit Fokus und Scrollstand. Ein Bereichswechsel schließt alle. Ein offenes Auswahlfenster wartet so lange unsichtbar.
+
+- **Feld am Brett** (`bdPanel` in `33c-brettfeld.js`) für Tipp, Chat, Notiz, Plan wählen und Fehlermeldung. Es steht unter der Werkzeugzeile, am Desktop neben dem Brett, und liegt nie auf dem Brett. Immer nur eines ist offen. Schließen: dasselbe Werkzeug, Escape, Kreuz, neue Aufgabe oder anderer Bereich. Gehört der Inhalt zu einer Stellung (`watch`), schließt ihn auch der nächste Zug. Eine Notiz wird bei jedem Schließen gesichert.
+- **Umwandlung** (`bdPromo`, auf Wunsch von René): vier Figuren auf dem Brett, beginnend am Zielfeld, ohne Vorauswahl und ohne Empfehlung. Gilt für jede Übung, Endspiele, Studien, Großmeisterpartien und Partien gegen Freunde (`extSel`). In Partien gegen Bots hält weiterhin die Lehrperson die Figuren hin (`coPromo`). Nirgends wird ungefragt eine Dame gesetzt, außer im Prolog. Prüfung: `tests/brett-browser.cjs`.
 
 ### Verbindliche Regeln für Deine Entwicklung
 

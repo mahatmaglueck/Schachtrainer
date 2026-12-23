@@ -692,7 +692,9 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  run("STUDY={kind:'theo',base:['promote2'],ids:['promote2'],extra:[],res:[],phase:'base',i:0};studyLoad()")
  assert.equal(run('JSON.stringify(STUDY.plan.tips)'),JSON.stringify(['Welches Feld braucht dein Bauer noch zur Umwandlung?','Erreicht der gegnerische König das Feld e8 rechtzeitig?','Versuche es mit dem Bauern auf e6.']))
  tap('e6');tap('e7');assert.equal(run('STUDY.g.fen().split(" ")[0]'),'8/k1K1P3/8/8/8/8/8/8','Gegenzug Ka7 aus der Bibliothek')
- assert.equal(run("STUDY.move"),'e7e8q');tap('e7');tap('e8');assert.ok(run("STUDY.done&&STUDY.g.get('e8').type==='q'"))
+ assert.equal(run("STUDY.move"),'e7e8q');tap('e7');tap('e8')
+ assert.equal(run('STUDY.done'),false,'Die Umwandlungsfigur wählt man selbst')
+ q('#lessonPromotion [data-promote=q]').click();assert.ok(run("STUDY.done&&STUDY.g.get('e8').type==='q'"))
 
  run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
  run("goTab('heute')")

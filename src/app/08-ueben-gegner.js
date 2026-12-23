@@ -28,7 +28,7 @@ function renderTrainList(){
   (hasCol('b')?grp(esc(T('theme.defensiveMove')),T('pick.black')+' · '+c.n,bt('quiz:b','Lernen')+bt('rep:w','Üben'),sx('quiz:b','rep:w')):'')+
   (c.bot?grp(esc(T('prep.errors',{n:c.n})),ms.length?`${ms.length} Stellungen`:'Bot neu bauen',bt('drill','Bestrafen')):'')+'</div>'+
   `<p class="hint tgx">Lernen: Du tippst, was ${esc(c.n)} spielt. · Üben: Du spielst gegen das Repertoire.</p>`;
- $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='trainer'){openTrainer();return}if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
+ $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
 }
 async function openPrep(id){
  const c=gegnerList().find(x=>x.id==id)||gegnerList()[0];if(!c)return;
@@ -260,8 +260,6 @@ function repVsHim(){
 const TS={msgs:[],busy:false,mode:'prep'};
 const tGame=()=>TS.mode=='play'?game:PR.g;
 const tKey=()=>TS.mode=='play'?'play:'+(game?game.fen():''):prepKey(PR.g);
-function openTrainer(m){TS.mode=m=='play'?'play':'prep';$('tsheet').classList.remove('hide');renderTrainer();if(!SAMPLE)return;setTimeout(()=>$('tq').focus(),50)}
-function closeTrainer(){$('tsheet').classList.add('hide')}
 function playCtx(){
  const c=curChar(),g=game,mv=g&&g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';
  return `Der Schüler spielt gerade eine Übungspartie gegen ${c.n} (Elo ≈ ${c.elo}). ${c.d||''}\nDer Schüler hat ${side=='w'?'Weiß':'Schwarz'}.\nZugfolge: ${mv}\nStellung (FEN): ${g.fen()}\n${asciiBoard(g.fen())}\nAm Zug: ${g.turn()=='w'?'Weiß':'Schwarz'} (${g.turn()==side?'der Schüler':c.n}).\n`;
@@ -295,12 +293,3 @@ async function tAsk(q){
  catch(e){um.failed=true;ans.failed=true;ans.content=e&&e.code=='rate_limited'?'Für heute ist Schluss mit Fragen – morgen geht es weiter.':coach().off;log('Trainer','Fehler: '+(e&&e.message||e))}
  ans.pending=false;TS.busy=false;tRender();
 }
-function renderTrainer(){
- const key=tKey(),list=TS.msgs.filter(m=>m.key==key);
- $('tbody').innerHTML=!SAMPLE?'<p class="hint">Der Trainer braucht eine KI – in der Nextcloud eingerichtet (Verwaltung → Künstliche Intelligenz) oder auf deinem Server mit API-Schlüssel. Alles andere funktioniert ohne.</p>':
-  (list.length?list.map(m=>m.role=='user'?`<p class="cqu">Du: ${esc(m.content)}</p>`:coBubHTML(esc(m.content),m.pending?'think':'')).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war der letzte Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich die Lieblingsvariante?“ oder „Was ist hier der typische Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
- $('ttitle').textContent=`${coach().e} ${coach().n}`;TS.note='';$('tq').disabled=$('tsend').disabled=!SAMPLE||TS.busy;$('tbody').scrollTop=1e6;
-}
-$('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$('tq').value='';tAsk(v)};$('tq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('tsend').click()}};
-
-

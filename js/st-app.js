@@ -373,7 +373,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=9d5c215c7e',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=0e6e89b0d3',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -712,7 +712,6 @@ function botLook(g,duration){
  SP.look=clear
 }
 function draw(){if(SP.look)SP.look();olStatus();if(olActive())olLearnEnd();else setTimeout(hjLearnEnd,0);
- try{if(TS.mode=='play'&&!TS.busy&&!$('tsheet').classList.contains('hide')&&view=='spiel')setTimeout(renderTrainer,0)}catch(e){stErr(e)}
  const B=parse(curFen()),last=lastMove();let targets={};
  const mk={};if(hintSq)mk[hintSq]='hint';if(errSq)mk[errSq]='err';const mini=mode=='mini';if(mini)Object.assign(mk,mgMarks());
  cgRender($('board'),{fen:curFullFen(),flip,last,sel,marks:mk,dests:mini?mgDests():undefined,move:!strategyField(),onTap:n=>tap(n,parse(curFen()))});if(!$('otrack').dataset.init){$('otrack').dataset.init=1;$('otrack').onclick=e=>{if(mode!='learn')return;const r=$('otrack').getBoundingClientRect();ply=Math.max(0,Math.min(olLimit(),Math.round((e.clientX-r.left)/r.width*olLimit())));draw()}}
@@ -1217,7 +1216,8 @@ function extEnter(m){clearTacticTools();if(m!='tactic')$('tacrate').classList.ad
 function extArrows(){return mode==='gm'?gmArrows():mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
 function extTap(n){if(mode==='gm')return gmTap(n);if(mode==='study')return studyTap(n);if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
 function extCard(){if(mode==='gm')return gmCard();if(mode==='discuss')return rnCard();if(mode==='study')return studyCard();if(mode!='tactic')$('tacrate').classList.add('hide');if(mode=='match')return mtCard();if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
-function extSel(n){const g=extG(),p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n);if(!mv){sel=null;draw();return null}const u=sel+n+(mv.promotion?'q':'');sel=null;return{u,mv}}
+// Bei einer Umwandlung fragt das Brett nach der Figur (bdPromo) und tippt danach mit ihr noch einmal auf dasselbe Feld.
+function extSel(n,g=extG()){bdPromoEnd();const pro=BD.pro;BD.pro=null;const p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n&&(!pro||m.promotion===pro));if(!mv){sel=null;draw();return null}if(mv.promotion&&!pro){const from=sel;draw();bdPromo(n,g.turn(),k=>{sel=from;BD.pro=k;try{extTap(n)}finally{BD.pro=null}});return null}const u=sel+n+(mv.promotion||'');sel=null;return{u,mv}}
 function weighted(list){const tot=list.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[u,w]of list){r-=w;if(r<=0)return u}return list[0][0]}
 function mvUci(g,u){return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
 function uciSan(g,u){const t=new Chess(g.fen());const m=mvUci(t,u);return m?m.san:u}
@@ -1252,7 +1252,7 @@ function renderTrainList(){
   (hasCol('b')?grp(esc(T('theme.defensiveMove')),T('pick.black')+' · '+c.n,bt('quiz:b','Lernen')+bt('rep:w','Üben'),sx('quiz:b','rep:w')):'')+
   (c.bot?grp(esc(T('prep.errors',{n:c.n})),ms.length?`${ms.length} Stellungen`:'Bot neu bauen',bt('drill','Bestrafen')):'')+'</div>'+
   `<p class="hint tgx">Lernen: Du tippst, was ${esc(c.n)} spielt. · Üben: Du spielst gegen das Repertoire.</p>`;
- $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='trainer'){openTrainer();return}if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
+ $('gtrain').querySelectorAll('.tl').forEach(b=>b.onclick=()=>{const k=b.dataset.t;if(k=='explore')prepExplore();else if(k.startsWith('quiz'))startQuiz(k.split(':')[1]);else if(k.startsWith('rep'))startRep(k.split(':')[1]);else if(k=='drill')startPdrill();renderGegner();window.scrollTo({top:0,behavior:'smooth'})});
 }
 async function openPrep(id){
  const c=gegnerList().find(x=>x.id==id)||gegnerList()[0];if(!c)return;
@@ -1484,8 +1484,6 @@ function repVsHim(){
 const TS={msgs:[],busy:false,mode:'prep'};
 const tGame=()=>TS.mode=='play'?game:PR.g;
 const tKey=()=>TS.mode=='play'?'play:'+(game?game.fen():''):prepKey(PR.g);
-function openTrainer(m){TS.mode=m=='play'?'play':'prep';$('tsheet').classList.remove('hide');renderTrainer();if(!SAMPLE)return;setTimeout(()=>$('tq').focus(),50)}
-function closeTrainer(){$('tsheet').classList.add('hide')}
 function playCtx(){
  const c=curChar(),g=game,mv=g&&g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';
  return `Der Schüler spielt gerade eine Übungspartie gegen ${c.n} (Elo ≈ ${c.elo}). ${c.d||''}\nDer Schüler hat ${side=='w'?'Weiß':'Schwarz'}.\nZugfolge: ${mv}\nStellung (FEN): ${g.fen()}\n${asciiBoard(g.fen())}\nAm Zug: ${g.turn()=='w'?'Weiß':'Schwarz'} (${g.turn()==side?'der Schüler':c.n}).\n`;
@@ -1519,15 +1517,6 @@ async function tAsk(q){
  catch(e){um.failed=true;ans.failed=true;ans.content=e&&e.code=='rate_limited'?'Für heute ist Schluss mit Fragen – morgen geht es weiter.':coach().off;log('Trainer','Fehler: '+(e&&e.message||e))}
  ans.pending=false;TS.busy=false;tRender();
 }
-function renderTrainer(){
- const key=tKey(),list=TS.msgs.filter(m=>m.key==key);
- $('tbody').innerHTML=!SAMPLE?'<p class="hint">Der Trainer braucht eine KI – in der Nextcloud eingerichtet (Verwaltung → Künstliche Intelligenz) oder auf deinem Server mit API-Schlüssel. Alles andere funktioniert ohne.</p>':
-  (list.length?list.map(m=>m.role=='user'?`<p class="cqu">Du: ${esc(m.content)}</p>`:coBubHTML(esc(m.content),m.pending?'think':'')).join(''):(TS.mode=='play'?`<p class="hint">Frag zum Beispiel: „Was ist hier mein Plan?“, „Warum war der letzte Zug gut?“ oder „Worauf muss ich aufpassen?“</p>`:`<p class="hint">Frag zum Beispiel: „Wie bestrafe ich die Lieblingsvariante?“ oder „Was ist hier der typische Plan?“</p>`))+(TS.note?`<p class="hint">${esc(TS.note)}</p>`:'');
- $('ttitle').textContent=`${coach().e} ${coach().n}`;TS.note='';$('tq').disabled=$('tsend').disabled=!SAMPLE||TS.busy;$('tbody').scrollTop=1e6;
-}
-$('tclose').onclick=closeTrainer;$('tsend').onclick=()=>{const v=$('tq').value;$('tq').value='';tAsk(v)};$('tq').onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('tsend').click()}};
-
-
 /* ================= Lernen → Taktik ================= */
 const TC={p:null,g:new Chess(),sol:[],step:0,state:'idle',hinted:false,help:false,msg:'',theme:ls.get('ot-tth',''),level:'auto',info:null,arrow:null};
 async function tacOpen(){
@@ -1778,13 +1767,14 @@ function tacCard(){
 }
 // Nur die sichtbare Stellung übermitteln. Keine Namen, privaten Kommentare oder Lösungszüge.
 function tacticDialog(){
+ if(bdToggle('tacDialog'))return
  const g=TC.vg||TC.g,fen=g.fen(),p=TC.p,c=coach(),open=TC.state==='try'
  const tip=thinkText(g,c.id)||T('think.q4'),service=SAMPLE
  const controller=new AbortController()
- const w=hjModal('tacDialog',icon('message')+' '+esc(c.n),
+ const w=bdPanel('tacDialog',icon('message')+' '+esc(c.n),
   `<p>${esc(tip)}</p><div class="tacReply" aria-live="polite"></div>`+
   (service?`<form class="tacAsk"><input maxlength="600" required aria-label="${esc(trRaw('Trainer fragen'))}" autocomplete="off"><button type="submit" class="btn pri">${esc(trRaw('Fragen'))}</button></form>`:
-  `<p class="hint">${esc(trRaw('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.'))}</p>`),()=>controller.abort())
+  `<p class="hint">${esc(trRaw('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.'))}</p>`),()=>controller.abort(),bdBoard)
  const form=w.querySelector('form')
  if(!form){
   w.querySelector('p').remove()
@@ -1806,7 +1796,7 @@ function tacticDialog(){
    const r=await service(history,{signal:controller.signal,cache:false,modelTier:'default'})
    if(controller.signal.aborted||TC.p!==p||mode!=='tactic'||(TC.vg||TC.g).fen()!==fen)return
    if(!r.text?.trim())throw new Error('Empty reply')
-   reply.textContent=r.text
+   reply.textContent=r.text;bdShow()
    if(open&&TC.state==='try'){TC.hinted=true;TC.help=true}
    history.push({role:'assistant',content:r.text})
   }catch(err){history.pop();reply.textContent=T('rn.unavailable')}
@@ -1816,28 +1806,10 @@ function tacticDialog(){
  }
 
 }
-// Am Übungsbrett keine Vorauswahl und keine Empfehlung zur Umwandlung.
-function lessonPromotion(moves,choose){
- const names={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'}
- const w=hjModal('lessonPromotion',esc(trRaw('Umwandlung')),Object.entries(names).map(([k,name])=>
-  `<button type="button" class="btn" data-promote="${k}">${esc(trRaw(name))}</button>`).join(''))
- for(const b of w.querySelectorAll('[data-promote]'))b.onclick=()=>{
-  const move=moves.find(m=>m.promotion===b.dataset.promote)
-  if(!w.__done||!move)return
-  w.__close();choose(move)
- }
-}
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return
  if(strategyField())return strategySquare(n)
  const r=extSel(n);if(!r)return
- if(r.mv.promotion){
-  const g=TC.g,fen=g.fen(),request=TC.request
-  return lessonPromotion(g.moves({square:r.mv.from,verbose:true}).filter(m=>m.to===n),mv=>{
-   if(mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.request===request&&TC.g===g&&g.fen()===fen)
-    tacAttempt({mv,u:mv.from+mv.to+mv.promotion})
-  })
- }
  tacAttempt(r)
 }
 function tacAttempt(r){
@@ -4118,7 +4090,7 @@ try{tvCoSel()}catch(e){stErr(e)}
 $('tvf').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
 function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"')||t.startsWith('<p ')?t:`<p class="clamp">${t}</p>`}${extra||''}</div></div>`}
-function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
+function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
  const key=tKey(),l=TS.msgs.filter(m=>m.key==key),a=l[l.length-1],u=l.filter(m=>m.role=='user').pop();if(!a)return;
@@ -4882,15 +4854,14 @@ const pMate=()=>kind(P.k)=='mmate';
 function pApply(u){const g=new Chess(P.fen);const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)return null;P.fen=g.fen();P.last=u;P.anim=u;return{g,m}}
 async function pTap(n,promotion){
  if(P.state!='try'||P.busy)return;
+ bdPromoEnd()
  const g=new Chess(P.fen),p=g.get(n);
  if(p&&p.color==g.turn()){P.sel=P.sel==n?null:n;renderPuzzle();return}
  if(!P.sel)return;
  const legal=g.moves({square:P.sel,verbose:true}).filter(m=>m.to==n);if(!legal.length){P.sel=null;renderPuzzle();return}
  if(!promotion&&legal.some(x=>x.promotion)){
   const turn=P.turn,from=P.sel,fen=P.fen
-  return lessonPromotion(legal,m=>{
-   if(pCurrent(turn)&&P.sel===from&&P.fen===fen)pTap(n,m.promotion)
-  })
+  return bdPromo(n,g.turn(),k=>{if(pCurrent(turn)&&P.sel===from&&P.fen===fen)pTap(n,k)})
  }
  const m=g.move({from:P.sel,to:n,promotion}),u=m.from+m.to+(m.promotion||'');
  P.sel=null;
@@ -6669,6 +6640,77 @@ document.addEventListener('keydown',e=>{
  if(e.key!=='Escape'||!w||document.body.classList.contains('modal-on')||e.defaultPrevented)return
  e.preventDefault();w.__close()
 })
+/* ================= Feld am Brett =================
+   Tipp, Chat, Notiz und kleine Auswahlen stehen direkt unter der Werkzeugzeile statt in einem Fenster (docs/design.md, „Fenster“).
+   Das Brett bleibt sichtbar und bedienbar. Immer nur ein Feld ist offen. Ein zweiter Druck auf dasselbe Werkzeug,
+   Escape im Feld oder das Kreuz schließen es und geben den Fokus zurück. Eine neue Aufgabe, ein anderer Modus oder eine andere
+   Ansicht schließen es ebenfalls, dann erhält onDone true. Gehört der Inhalt zu einer Stellung, liefert watch sie: Der nächste Zug schließt das Feld.
+   Schnittstelle wie hjModal: [data-x] schließt, .ced-b trägt den Inhalt, w.__close(). */
+const BD={open:null,at:null}
+const bdZen=()=>!!$('zen')?.getClientRects().length
+const bdNow=()=>[view,mode,mode==='tactic'?TC.p:null,bdZen()?P.k:null,BD.watch?.()]
+const bdBoard=()=>bdZen()?P.fen+P.state:extG()?.fen()+(mode==='tactic'?TC.state:'')
+function bdPanel(id,title,body,onDone,watch){
+ const old=document.activeElement,opener=old&&old!==document.body&&!old.closest('#bdTool')?old:null
+ BD.open?.__close()
+ const stale=$(id)
+ if(stale&&!stale.__done)stale.remove()
+ const box=$('bdTool'),row=$(bdZen()?'ztools':'preprow')
+ if(box.previousElementSibling!==row)row.after(box)
+ box.innerHTML=`<section class="bdIn" id="${id}" aria-labelledby="${id}-t"><div class="bdH"><b id="${id}-t" tabindex="-1">${title}</b><button type="button" class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b">${body}</div></section>`
+ const w=box.firstElementChild,tool=opener?.closest('.mtBar')?opener:null
+ box.classList.remove('hide');BD.open=w;BD.watch=watch;BD.at=bdNow()
+ tool?.setAttribute('aria-expanded','true')
+ w.__done=quiet=>{
+  if(!w.__done)return
+  w.__done=null;tool?.removeAttribute('aria-expanded')
+  if(BD.open===w){BD.open=BD.watch=null;box.classList.add('hide');box.replaceChildren();if(bdZen())$('preprow').after(box)}
+  if(onDone)onDone(quiet)
+  if(!quiet&&opener?.isConnected&&!BD.open&&document.activeElement===document.body)opener.focus({preventScroll:true})
+ }
+ w.__close=()=>w.__done?.(false)
+ w.querySelector('[data-x]').onclick=w.__close
+ w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();w.__close()}}
+ $(id+'-t').focus({preventScroll:true});bdShow()
+ return w
+}
+// Nur so weit rollen, dass das Feld über der Navigation steht. Auch, wenn eine Antwort es wachsen lässt.
+function bdShow(){BD.open?.scrollIntoView?.({block:'nearest'})}
+// Dasselbe Werkzeug noch einmal: schließen statt neu öffnen.
+function bdToggle(id){if(BD.open?.id!==id)return false;BD.open.__close();return true}
+function bdCheck(){if(BD.open&&bdNow().some((x,i)=>x!==BD.at[i]))BD.open.__done(true)}
+/* Umwandlung auf dem Brett: vier Figuren am Zielfeld, ohne Vorauswahl und ohne Empfehlung.
+   Wer woanders hintippt, wählt neu. Ändert sich die Stellung, verschwindet die Auswahl. */
+function bdPromo(to,color,choose){
+ BD.open?.__close()
+ const el=$(bdZen()?'zboard':'board'),f=to.charCodeAt(0)-97,x=el.__cgFlip?7-f:f,low=(to[1]==='8')===!!el.__cgFlip
+ const board=el.contains(document.activeElement),w=document.createElement('div'),names={q:['queen','Dame'],r:['rook','Turm'],b:['bishop','Läufer'],n:['knight','Springer']},col=color==='w'?'white':'black'
+ w.id='lessonPromotion';w.className='bdPro'+(low?' low':'');w.tabIndex=-1;w.setAttribute('role','group');w.setAttribute('aria-label',trRaw('Umwandlung'))
+ w.style.setProperty('--pro-x',x)
+ w.innerHTML=Object.entries(names).map(([k,[cls,name]])=>`<button type="button" class="cofpc" data-promote="${k}" title="${esc(trRaw(name))}" aria-label="${esc(trRaw(name))}"><span class="cg-wrap cofpw"><piece class="${cls} ${col}"></piece></span></button>`).join('')+
+  `<button type="button" class="cofpc bdProX" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button>`
+ el.append(w);BD.open=w;BD.watch=bdBoard;BD.at=bdNow()
+ w.__done=quiet=>{
+  if(!w.__done)return
+  const back=board&&w.contains(document.activeElement)
+  w.__done=null;BD.open=BD.watch=null;w.remove()
+  if(back&&!quiet)el.focus({preventScroll:true})
+ }
+ w.__close=()=>w.__done?.(false)
+ for(const b of w.querySelectorAll('[data-promote]'))b.onclick=()=>{if(!w.__done)return;w.__close();choose(b.dataset.promote)}
+ w.querySelector('[data-x]').onclick=w.__close
+ w.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();w.__close();return}
+  const step={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key]
+  if(!step)return
+  e.preventDefault();e.stopPropagation()
+  const all=[...w.querySelectorAll('button')],i=all.indexOf(document.activeElement)
+  all[i<0?0:(i+(low?-step:step)+all.length)%all.length].focus()
+ }
+ w.focus({preventScroll:true});w.scrollIntoView?.({block:'nearest'})
+ return w
+}
+function bdPromoEnd(){if(BD.open?.id==='lessonPromotion')BD.open.__close()}
 /* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
 const SO={daily:null,inbox:null};
 async function soLoad(){if(!window.__SERVER||typeof api!='function')return;
@@ -11470,7 +11512,8 @@ function chainHistory(){
 let RN=null,rnEpoch=0
 const rnDrafts=new Map()
 function rnMatch(d){return !!(window.__NC&&d?.status==='done'&&d.uci?.length&&['1-0','0-1','1/2-1/2'].includes(d.result))}
-function rnError(){hjModal('rnError',esc(T('rn.title')),'<p role="alert">'+esc(T('rn.unavailable'))+'</p>')}
+// Steht gerade ein Brett da, bleibt es stehen. Sonst (Link beim Start, Liste) eine Seite mit Rückweg.
+function rnError(){(bdZen()||$('board').getClientRects().length?bdPanel:hjPage)('rnError',esc(T('rn.title')),'<p role="alert">'+esc(T('rn.unavailable'))+'</p>')}
 function rnReplay(data){
  const g=new Chess()
  if(data.fen&&!g.load(data.fen))throw Error('FEN')
@@ -12302,11 +12345,13 @@ function lpCentre(to){
  const choices=[['d4','e5'],['e4','d5'],['d4','e4'],['d5','e5']]
  const p=TC.p
  let answered=false
- TC.busy=true
- const box=hjModal('lpCentre',esc(T('skill.opening.plan')),
-  '<p>'+esc(T('learn.tip.reach',{sq:to}))+'</p><div class="lpTimes">'+choices.map(pair=>'<button type="button" class="btn" data-pair="'+pair.join('')+'">'+pair.join(' · ')+'</button>').join('')+'</div><p role="status"></p>',()=>{
+ TC.busy=true;draw()
+ const box=bdPanel('lpCentre',esc(T('skill.opening.plan')),
+  '<p>'+esc(T('learn.tip.reach',{sq:to}))+'</p><div class="lpTimes">'+choices.map(pair=>'<button type="button" class="btn" data-pair="'+pair.join('')+'">'+pair.join(' · ')+'</button>').join('')+'</div><p role="status"></p>',quiet=>{
    if(TC.p!==p)return
    TC.busy=false
+   // Weg vom Brett, ohne zu antworten: Die Karte beginnt beim nächsten Mal von vorn.
+   if(quiet){TC.state='idle';return}
    if(!answered)TC.hinted=true
    tacDone(true)
   })
@@ -12314,6 +12359,7 @@ function lpCentre(to){
   if(b.dataset.pair!==right.join('')){
    TC.help=true
    box.querySelector('[role=status]').textContent=T('skill.retry')+' · '+T('lp.rule3')
+   bdShow()
    return
   }
   answered=true;box.__close()
@@ -12511,18 +12557,22 @@ function lessonTry(u,m,g,c){
  draw()
 }
 function lessonNote(){
+ if(bdToggle('classNote'))return
  const key=TC.p.fen.split(' ').slice(0,4).join(' ')+' '+TC.sol[0]
- const dlg=hjModal('classNote',esc(T('mx.notes')),'<textarea rows="5" maxlength="600" aria-label="'+esc(T('mx.notes'))+'"></textarea><button type="button" class="btn pri" data-save>'+esc(T('tour.save'))+'</button>')
+ const dlg=bdPanel('classNote',esc(T('mx.notes')),'<textarea rows="5" maxlength="600" aria-label="'+esc(T('mx.notes'))+'"></textarea><button type="button" class="btn pri" data-save>'+esc(T('tour.save'))+'</button>',save)
  const field=dlg.querySelector('textarea')
  field.value=lpLoad().notes?.[key]||''
- dlg.querySelector('[data-save]').onclick=()=>{
+ dlg.querySelector('[data-save]').onclick=dlg.__close
+ // Jedes Schließen sichert, auch „Weiter“ und der Wechsel des Bereichs. Hier unten geht sonst schnell Text verloren.
+ function save(){
   const s=lpLoad()
+  if((s.notes?.[key]||'')===field.value.trim())return
   s.notes||={}
   if(field.value.trim())s.notes[key]=field.value.trim()
   else delete s.notes[key]
-  lpStore(s);dlg.querySelector('[data-x]').click()
+  lpStore(s)
  }
- field.focus()
+ field.focus({preventScroll:true})
 }
 
 // Importformat: eine Aufgabe mit gegnerischem Vorzug und einer legalen Antwortfolge.
@@ -12708,14 +12758,14 @@ function strategySquare(n){
  setTimeout(()=>boardOk($('board'),n),30)
 }
 function strategyHint(){
- const p=TC.p,c=p.lp.strategy
- const w=hjModal('stratHint',icon('bulb')+' '+esc(trRaw('Tipp')),'<p>'+esc(c.hint_question)+'</p><form class="tacAsk"><input required maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+esc(T('strat.field'))+'" placeholder="'+esc(T('strat.field'))+'"><button type="submit" class="btn pri">'+esc(T('strat.check'))+'</button></form><p class="hint" role="status"></p>')
+ if(bdToggle('stratHint'))return
+ const c=TC.p.lp.strategy
+ const w=bdPanel('stratHint',icon('bulb')+' '+esc(trRaw('Tipp')),'<p>'+esc(c.hint_question)+'</p><form class="tacAsk"><input required maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+esc(T('strat.field'))+'" placeholder="'+esc(T('strat.field'))+'"><button type="submit" class="btn pri">'+esc(T('strat.check'))+'</button></form><p class="hint" role="status"></p>',null,bdBoard)
  const field=w.querySelector('input')
  w.querySelector('form').onsubmit=e=>{
   e.preventDefault()
   const sq=notationSquare(field.value)
   if(!sq){w.querySelector('[role=status]').textContent=T('strat.format');field.select();return}
-  if(TC.p!==p||TC.state!=='try')return w.__close()
   TC.hinted=true;TC.hintStage=2;TC.mark=c.expected_square
   TC.msg=esc((sq===c.expected_square?T('strat.right'):T('strat.look',{sq:c.expected_square}))+' '+c.hint_explanation)
   w.__close();draw()
@@ -14187,7 +14237,7 @@ function setView0(v){
  const tab=v==='taktik'&&epRun?'held':tabOf(v);if(!epRun&&LVIEWS.includes(v)){ls.set('ot-lsub',v=='auto'||v=='man'?'open':v);ls.set('ot-tarea','lernen')}if(UVIEWS.includes(v)){ls.set('ot-usub',v);ls.set('ot-tarea','ueben')}
  const gm=v=='game',sp=v=='spiel',hv=v=='held',td=v=='heute'||v=='training',tv=v=='coach'||hv||td;$('tview').classList.toggle('hide',v!='coach');if(v=='coach')try{pvApply()}catch(e){stErr(e)}$('hview').classList.toggle('hide',!hv);$('today').classList.toggle('hide',!td);
  $('sw').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==tab;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});subSel();
- infoBlocks(v);closeTrainer();$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
+ infoBlocks(v);$('preprow').classList.add('hide');PR.drill=null;$('prepa').disabled=false;$('prepb').disabled=false;
  document.body.classList.toggle('spielv',sp||['study','taktik','endspiel','mini'].includes(v));
  $('autobox').classList.add('hide');$('manbox').classList.toggle('hide',v!='man');
  if(v=='man'){$('rep').value='custom';const pk=ls.get('ot-pick','');W=Math.max(0,DATA.findIndex(d=>d.lines.includes(line)));if(pk&&BOOT){const[k,n]=pk.split('|');const wi=DATA.findIndex(d=>d.key==k);if(wi>=0){const l=DATA[wi].lines.find(x=>x.name==n);if(l){W=wi;line=l}}}$('manbox').dataset.init=1}
@@ -14241,7 +14291,7 @@ if(location.hash.startsWith('#review=')){
    Ab 960 (wenn Brett ≥ 384 und rechts ≥ 344 passen): links Brett und Zugnavigation, rechts im Seitenbereich #bside
    Zugrecht/Aufgabe (#ocard), Aktionen, Wertung und Spielzeilen, darunter #info. Dieselben Knoten werden verschoben,
    nie kopiert. Gemessen wird nur bei Ansichts-, Modus-, Größen- oder Sprachwechsel – nicht beim Zug oder Uhrtick. */
-const BL={ids:['ocard','preprow','mtTools','mtchat','colrow','drillrow','corow','playrow','botTools','promo','msg','stat','trace'],mode:'',raf:0};
+const BL={ids:['ocard','preprow','bdTool','mtTools','mtchat','colrow','drillrow','corow','playrow','botTools','promo','msg','stat','trace'],mode:'',raf:0};
 function blActive(){const g=$('grid');return!!g&&!g.classList.contains('hide')&&!document.body.classList.contains('spsel')&&!!document.querySelector('.bwrap .bbox')}
 function blWide(){return window.matchMedia&&matchMedia('(min-width:700px)').matches}
 function blTwoFits(){const m=document.querySelector('main');if(!m)return false;const cs=getComputedStyle(m),w=Math.min(1088,window.innerWidth-48);return window.matchMedia('(min-width:960px)').matches&&w-24-344>=384}
@@ -14290,9 +14340,12 @@ function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(t
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}
 window.addEventListener('resize',blQueue);
 try{window.visualViewport&&window.visualViewport.addEventListener('resize',blQueue)}catch(e){stErr(e)}
-{const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);blQueue();return r}}
-{const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);blQueue();return r}}
-{const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);blQueue();return r}}
+{const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);bdCheck();blQueue();return r}}
+{const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);bdCheck();blQueue();return r}}
+// Eine andere Aufgabe schließt das Feld der vorigen.
+{const d0=draw;draw=function(){const r=d0.apply(this,arguments);bdCheck();return r}}
+{const p0=renderPuzzle;renderPuzzle=function(){const r=p0.apply(this,arguments);bdCheck();return r}}
+{const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);bdCheck();blQueue();return r}}
 try{new MutationObserver(blQueue).observe($('zen'),{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
 // Neue Aufgabe oder Lösung ändert die Höhe der Karte über dem Brett: in einer Spalte neu messen (kein Uhrtick, kein Zug ohne Textwechsel).
 try{let h0=0;new ResizeObserver(()=>{const c=document.querySelector('#zen .zcard');if(!c||!document.body.classList.contains('zen1'))return;const h=c.offsetHeight;if(Math.abs(h-h0)>4){h0=h;blQueue()}}).observe(document.querySelector('#zen .zcard'))}catch(e){stErr(e)}

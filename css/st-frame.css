@@ -744,10 +744,6 @@ body.modal-on{overflow:hidden}
 .rnShare label{display:block}
 .rnShare input[type=checkbox]{width:var(--sp-4);height:var(--sp-4)}
 .pchips{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin:var(--sp-1) 0 var(--sp-2)}.pch{padding:calc(var(--sp-1) * 1.5) calc(var(--sp-1) * 2.5);font-size:var(--fs-s);border-radius:var(--r-pill)}.pch.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
-.tsheet{position:fixed;left:0;right:0;bottom:0;z-index:250;background:var(--bg);border-top:1px solid var(--line);border-radius:var(--r-l) 18px 0 0;box-shadow:0 -8px 30px var(--art-grey0a85);max-height:62dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
-.tsh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);border-bottom:1px solid var(--line)}
-.tbody{overflow:auto;padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);flex:1}.tm{margin:calc(var(--sp-1) * 1.5) 0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);max-width:88%;line-height:1.4}.tm.user{background:var(--acc-soft);margin-left:auto}.tm.assistant{background:var(--card);border:1px solid var(--line)}.tm small{display:block;color:var(--mute);font-size:var(--fs-xs);margin-top:var(--sp-1)}
-.tin{display:flex;gap:var(--sp-2);padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);border-top:1px solid var(--line)}.tin input{flex:1;min-width:0;padding:calc(var(--sp-1) * 2.5) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit}
 .tstat{margin:0 0 calc(var(--sp-1) * 2.5)}.tf{display:block;margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 2.5);font-size:var(--fs-s);color:var(--mute)}#tlv{margin-bottom:var(--sp-2);display:flex;flex-wrap:wrap}#tlv button{flex:1}
 #tacbody .bprog{height:6px;background:var(--line);border-radius:var(--r-xs);overflow:hidden;margin:var(--sp-2) 0}#tacbody .bprog i{display:block;height:100%;background:var(--acc)}
 
@@ -1995,8 +1991,22 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #zen .gbig .btn.big{min-width:0;padding:var(--sp-1);font-size:var(--fs-s);min-height:44px;box-shadow:none}
 #zen .gbig .btn.on{color:var(--acc);background:var(--acc-soft)}
 #zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
-#lessonPromotion .ced-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
-#lessonPromotion .btn{min-height:var(--tap);white-space:normal;overflow-wrap:anywhere}
+/* Umwandlung auf dem Brett: ein Feld breit, mindestens 44 px, nie über den Rand */
+.bdPro{--pro-x:0;--pro:max(12.5%,44px);position:absolute;z-index:8;top:0;left:min(calc(var(--pro-x) * 12.5%),calc(100% - var(--pro)));width:var(--pro);display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-m);box-shadow:0 0 0 1px var(--line),0 6px 20px var(--art-grey0a85)}
+.bdPro.low{top:auto;bottom:0;flex-direction:column-reverse}
+.bdPro:focus{outline:none}
+.bdPro .cofpc{width:100%;flex:none}
+.bdPro .bdProX{display:grid;place-items:center;background:var(--card);color:var(--ink);aspect-ratio:auto;height:44px}
+.bdPro .bdProX .ic{width:20px;height:20px}
+#bdTool>section{scroll-margin-bottom:calc(var(--sp-4) * 6)}
+#bdTool{margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);overflow-wrap:anywhere}
+#bdTool .bdH{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+#bdTool .bdH b:focus{outline:none}
+#bdTool .ced-b{padding:0;overflow:visible}
+#bdTool p{margin:var(--sp-2) 0}
+#bdTool p:empty{display:none}
+#bdTool#bdTool :is(.btn,input){min-height:44px;min-width:44px;height:auto}
+#bdTool .btn .ic{width:20px;height:20px}
 #zen .gbig:not(.hide)~.ztitle,#zen:not(.zPuzzle) #zx{display:none}
 #zen:not(.plain) #ztools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #zen #ztools button{margin:0;width:100%;height:auto}
@@ -2073,7 +2083,7 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 /* Nebenabenteuer – dieselben Kacheln für Übungen, Zeitspiele und Vorgaben. */
 
 /* Seite mit Rückweg (33b-seite.js): dieselbe Fläche wie jeder Bereich, die Ansicht darunter bleibt stehen. */
-body.pgOn main>:not(.pg,.head,.cedw,.tsheet){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
+body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
 .pg{width:100%;min-width:0;padding-bottom:calc(var(--sp-1) * 12)}.pg .pgBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding-left:0;background:none;color:var(--acc)}.pgBack .ic{width:20px;height:20px}.pgBack [data-symbol] .ic{transform:rotate(90deg)}
 .pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
 /* Profil (65-profil.js): Reiter und Vorschaukarten, für alle Personen gleich. */

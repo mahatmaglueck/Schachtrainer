@@ -50,7 +50,7 @@ try{tvCoSel()}catch(e){stErr(e)}
 $('tvf').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
 function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"')||t.startsWith('<p ')?t:`<p class="clamp">${t}</p>`}${extra||''}</div></div>`}
-function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
+function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
  const key=tKey(),l=TS.msgs.filter(m=>m.key==key),a=l[l.length-1],u=l.filter(m=>m.role=='user').pop();if(!a)return;
