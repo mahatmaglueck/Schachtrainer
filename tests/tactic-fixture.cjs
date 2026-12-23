@@ -17,8 +17,9 @@ module.exports=function tacticFixture(){
   task.done=true
  }
  ls.set('ot-today',JSON.stringify(plan))
+ if(view!=='heute')setView('heute')
  tdRender()
  const reason=T('focus.practice',{theme:tvTheme('fork'),n:1,m:3})
- if(!document.querySelector('.trMentor p')?.textContent.includes(reason))throw Error('Begründung fehlt: '+reason)
+ if(!document.querySelector('.tdsay p')?.textContent.includes(reason))throw Error('Begründung fehlt: '+reason)
  return reason
 }

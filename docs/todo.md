@@ -6,7 +6,7 @@ Basis ist main nach #71 und #72. Häkchen stehen für umgesetzte und automatisie
 
 | Paket | In diesem PR prüfbar | Noch zu tun |
 |---|---|---|
-| 01 | Ein Plan, Wochenleiste, Dialog, drei Unterrichtstasten und sechs direkte Karten. Gegenproben in tests/cards-browser.cjs und tests/design-browser.cjs. | Variante mit persönlichen Favoriten erproben. Bilder der Testläufe am Handy und Desktop mit René vergleichen. |
+| 01 | Ein Plan (seit 1.89.0 nur auf „Heute“, mit Wochenleiste und Kalender), drei Unterrichtsformen und sechs direkte Karten auf „Trainieren“. Gegenproben in tests/cards-browser.cjs, tests/trainieren-browser.cjs und tests/design-browser.cjs. | Variante mit persönlichen Favoriten erproben. Bilder der Testläufe am Handy und Desktop mit René vergleichen. |
 | 02 | Tagesplan und Probe bleiben erhalten. Freie Mentoraufgaben verändern keine Lernnachweise. Die Lernprobe lässt bekannte Reiseaufgaben aus. | Wiederaufnahme eines unterbrochenen Einzelrätsels über Sprachwechsel und Neustart ausbauen. Durchgängige Sequenz für dasselbe Ziel und alle Ersatzwege prüfen. |
 | 03 | Sichtbarer Titel, Zugrecht, Aufgabe, Zugfolge und Notiz. Regelbeispiele, aktuelle persönliche Fehlerstellung und erhaltene private Karten. | Erklärungen für jede Karte und alle Gegenstellungen ausarbeiten. Aufgaben aus weiteren Fehlergruppen beziehen. Zwei reale Nextcloud-Konten mit Import, Export und Freigabe prüfen. |
 | 04 | Stellungspaar, sichere Alternativen, schwarzer Turm, Tausch gegen Dame und gefesselter Bauer. tests/learning-dom.cjs und tests/plan185.cjs prüfen die legalen Züge. | Zwischenzüge, Gegenschachs und gleichwertige Pläne ausbauen. Schwierigkeit um 800 Elo mit Spielern verifizieren. |

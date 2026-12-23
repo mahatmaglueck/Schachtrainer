@@ -496,13 +496,12 @@ function studyExtras(extras){
   if(!STUDY_MIRROR[r.id])continue
   const next=studyFresh(STUDY_MIRROR[r.id])
   const id=r.day<hjToday()&&!studySeen(HJ.s.study,studyPosition(next))?next:r.id
-  extras.push({ic:'rep',t:T('skill.'+goal),s:T('learn.unrated'),go:()=>studyStart('review',null,id)})
+  extras.push({id:'study-'+goal,art:trFen(studyPosition(id)),t:T('skill.'+goal),r:T('tr.last',{d:trDay(r.day)}),go:()=>studyStart('review',null,id)})
  }
  for(const kind of ['retry','game']){
   const entry=HJ.s.study?.[kind]
   if(!entry)continue
-  extras.push({ic:'rep',t:T('learn.'+kind),s:[entry.day,T('learn.unrated')].filter(Boolean).join(' · '),
-   go:()=>studyStart(kind,entry)})
+  extras.push({id:'study-'+kind,art:trFen(entry.fen),t:T('learn.'+kind),r:entry.day?T('tr.last',{d:trDay(entry.day)}):'',go:()=>studyStart(kind,entry)})
  }
 }
 

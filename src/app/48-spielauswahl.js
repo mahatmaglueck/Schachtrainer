@@ -353,7 +353,7 @@ function spGroups(){
 function spSide(){
  const host=$('so-list'),old=$('spside'),pos=SPV.shelf||={}
  if(!host)return
- const drop=()=>{old?.querySelectorAll('.tdGroup').forEach(g=>{pos[g.id]=g.querySelector('.tdShelf').scrollLeft});old?.remove()}
+ const drop=()=>{if(old){tdShelfSave(old,pos);old.remove()}}
  if(view!='spiel'||!SPV.sel||SPV.d)return drop()
  const G=spGroups(),html=G.map(([id,t,items])=>tdGroup(id,t,items,true)).join('')
  if(!html)return drop()
@@ -368,10 +368,6 @@ function spSide(){
   SPV.back={td:id,y:window.scrollY};go.get(id)()
   if(SPV.d)tdGrow($('spsetup').querySelector('.spcfg'),a)
  })
- el.querySelectorAll('.tdGroup').forEach(g=>{
-  const s=g.querySelector('.tdShelf')
-  if(pos[g.id])s.scrollLeft=pos[g.id]
-  tdShelfBind(g)
- })
+ tdShelfOpen(el,pos)
  if(f)el.querySelector(`[data-td="${CSS.escape(f)}"]`)?.focus({preventScroll:true})
 }

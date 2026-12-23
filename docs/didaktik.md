@@ -2,7 +2,7 @@
 
 ## Wie ein Schüler beginnt
 
-Auf **Heute** und **Trainieren** startet dieselbe noch offene Aufgabe. Der Tagesplan enthält weitere Schritte, die erst nach dem Abschluss nachrücken. Eine angefangene Lernprobe hat Vorrang. Die Wochenleiste öffnet den Kalender. Am Ende des Plans bleiben Wiederholungen und die drei direkten Einstiege erreichbar.
+**Heute** schlägt vor, **Trainieren** lässt wählen. Der Tagesplan steht nur auf „Heute“, dort nennt der Trainer die nächste Aufgabe und den Grund. „Trainieren“ beginnt mit dem, was fällig ist oder zuletzt nur mit Hilfe gelang. Danach folgen Üben, Grundlagen und Anwendung. Eine angefangene Lernprobe hat Vorrang.
 
 | Bisheriger Einstieg | Aktueller Weg | Rückweg und Nachweis |
 |---|---|---|

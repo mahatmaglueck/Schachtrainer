@@ -52,12 +52,6 @@ function checkHome(w,lang){
  assert.equal(q('#tdcoach').closest('button'),null)
  assert.equal(w.document.querySelectorAll('.tdco button').length,1)
  const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
- const cues=w.eval("['gustav','erna','theo','fridolin','irina'].map(id=>tdCue(id,{action:'opening',lesson:{stage:'see'}}))")
- assert.equal(new Set(cues).size,5)
- assert.ok(cues.every(x=>x&&!x.includes('guide.')))
- assert.equal(w.eval("tdCue('theo',{action:'opening',lesson:{},done:true})"),'')
- assert.equal(w.eval("tdCue('theo',{action:'tac',theme:'fork',f:'fallback'})"),'fallback')
- assert.equal(w.eval("tdCue('theo',{action:'tac',theme:'hangingPiece'})===T('guide.hanging')"),true)
  for(const key of ['lesson.hint','lesson.improved','lesson.repeat','lesson.retry','own.empty','own.unavailable']){
   const text=w.eval("T('"+key+"',{n:2,move:'e5'})")
   assert.ok(text&&text!==key&&!text.includes('{'),lang+' '+key)
@@ -76,44 +70,31 @@ function checkHome(w,lang){
  assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,w.eval("tdPlan().tasks.length-(tdPlan().tasks.some(t=>!t.done)?1:0)"),'Alle weiteren Aufgaben stehen auf Heute')
  q('#sw [data-v="train"]').click()
  assert.equal(w.eval('view'),'training')
- w.eval('tdGoPlan()') // Weg aus Profil und fertigem Plan: Fokus auf dem Start
+ // Trainieren: Auswahl in Reihen, ohne zweiten Tagesplan, zweite Begrüßung oder zweite Bildfläche
  assert.ok(q('#sw [data-v="train"].on'))
- assert.equal(q('.tdhero'),null)
- assert.ok(q('.trainingTasks')&&q('#classWeek').compareDocumentPosition(q('#trainingFree'))&4)
- assert.ok(portrait)
- assert.equal(q('.trPortrait').style.getPropertyValue('--ui-background-image'),portrait)
- assert.equal(w.document.activeElement.id,'trainingStart')
- assert.equal(q('#trainingNext').closest('button'),null)
- assert.equal(q('#trainingFirst #trainingNext'),q('#trainingNext'))
- assert.equal(w.document.querySelectorAll('.trPlan button.tdrow').length,0)
- assert.equal(q('#trainingStart').getAttribute('aria-describedby'),'trainingNext')
- assert.equal(q('#trainingNext b').textContent,w.eval('tdPlan().tasks.find(t=>!t.done).t'))
- assert.equal(w.document.querySelectorAll('.tdrow[aria-current=step]').length,1)
- assert.equal(q('.tdextras [aria-current=step]'),null)
- assert.equal(q('.trAim').textContent,w.eval("tdGoal(tdPlan().tasks.find(t=>!t.done))"),lang)
- assert.equal(q('.trMentor p').textContent,w.eval("tdCue(tdMentor().id,tdPlan().tasks.find(t=>!t.done))"))
- assert.equal(!!q('.trArrival'),w.eval("fxLevel()==='voll'"))
- assert.ok(q('#trainingStart + .trJump'))
- assert.equal(w.document.querySelectorAll('.classForms button').length,3)
- assert.ok(q('#free-study'));assert.equal(q('#trainingFree select'),null)
- q('#classWeek').click()
-
- assert.ok(q('#grid.hide'))
- q('.trainingScroll [aria-current]').click()
- assert.ok(!q('.trDay'),'Antippen wählt nur')
- assert.ok(q('.trainingScroll [aria-current]').classList.contains('trChosen'))
- q('.trSelected').click()
- assert.ok(q('#classYear .trDay').textContent.length>3,'Der Tag steht unter dem Kalender');assert.equal(w.document.querySelector('.cedw:not(.hide)'),null)
- q('.trSelected').click();assert.equal(q('.trDay').childElementCount,0,'Zweiter Druck räumt ihn weg')
- assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
- q('#classYear [data-x]').click();assert.ok(q('#today .trainingTasks .tdplan .tdrow'))
+ assert.equal(q('.tdhero'),null);assert.equal(q('#today .tdNow,#today .tdhi,#tdcount'),null,'Der Tagesplan steht nur auf Heute')
+ assert.equal(q('.trHead h2').textContent,w.eval("T('tab.train')"))
+ assert.deepEqual([...w.document.querySelectorAll('#trLessons [data-td]')].map(b=>b.dataset.td),['lpStart','classRule','free-study'])
+ assert.equal(q('#trainingFree select'),null)
+ assert.ok(w.document.querySelectorAll('#today .btn.pri').length<=1)
+ // Vom Profil zum Plan: Heute, mit dem Fokus auf dem Start
+ w.eval('tdGoPlan()');assert.equal(w.eval('view'),'heute');assert.equal(w.document.activeElement.id,'tdgo');assert.ok(portrait)
+ assert.ok(q('#today .tdGroupH').textContent.includes(w.eval("T('today.duration',{m:tdPlan().tasks.filter(t=>!t.done).reduce((a,t)=>a+t.min,0)})")))
+ // Kalender: unter der Serie auf Heute
+ if(q('#tdStreak')){
+  q('#tdStreak').click();assert.equal(w.document.querySelectorAll('#classWeek .trWeek>span').length,7);q('#classWeek').click()
+  assert.ok(q('#grid.hide'))
+  q('.trainingScroll [aria-current]').click()
+  assert.ok(!q('.trDay'),'Antippen wählt nur')
+  assert.ok(q('.trainingScroll [aria-current]').classList.contains('trChosen'))
+  q('.trSelected').click()
+  assert.ok(q('#classYear .trDay').textContent.length>3,'Der Tag steht unter dem Kalender');assert.equal(w.document.querySelector('.cedw:not(.hide)'),null)
+  q('.trSelected').click();assert.equal(q('.trDay').childElementCount,0,'Zweiter Druck räumt ihn weg')
+  assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
+  q('#classYear [data-x]').click();assert.ok(q('#tdgo'));q('#tdStreak').click()
+ }
  const plan=w.eval('tdPlan()')
  assert.ok(plan.tasks.length<=3 && !plan.extras)
- assert.equal(w.document.querySelectorAll('.trainingTasks .tdplan:not(.tdextras) .tdrow').length,1)
- assert.equal(q('#today .tdextras:not(.trRepeat),#today [data-special]'),null)
- assert.ok(!q('#today').textContent.includes(w.eval("T('train.challenges')")))
- assert.equal(q('.tdextras .tdmin'),null)
- assert.ok(q('.trainingTasks .tdph span').textContent.includes(w.eval("T('today.duration',{m:tdPlan().tasks.filter(t=>!t.done).reduce((a,t)=>a+t.min,0)})")))
  q('#sw [data-v="heute"]').click()
  q('#sw [data-v="train"]').click()
  assert.equal(w.eval('view'),'training')
@@ -372,7 +353,7 @@ async function checkDevObservation(w){
  run(`ls.set('ot-today',${JSON.stringify(plan)})`);show(G)
  assert.ok(q('#devPlan'))
  assert.equal(run("ls.get('ot-today','')"),plan)
- q('#devPlan').click();assert.equal(run('view'),'training');run("goTab('coach')")
+ q('#devPlan').click();assert.deepEqual([run('view'),w.document.activeElement.id],['heute','tdgo'],'Der Tagesplan steht auf Heute');run("goTab('coach')")
  // Widersprüchliche Zahlen im offenen Plan: Beobachtung ausblenden
  const bad=JSON.parse(plan);bad.tasks[0].practice.hits=3
  run(`ls.set('ot-today',${JSON.stringify(JSON.stringify(bad))})`)
@@ -387,21 +368,21 @@ async function checkSameRemaining(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run("ls.get('ot-today','')")
  const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
- const both=()=>{run("goTab('heute')");const a=q('#tddur')?q('#tddur').textContent:'';run("goTab('train')");const b=(q('.tdph span')||{}).textContent||'';return[a,b]}
+ const left=()=>{run("goTab('train');goTab('heute')");return q('#tddur')?q('#tddur').textContent:''}
  const tac=solved=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:''}),end={id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:''}
  for(const [solved,m] of [[0,10],[3,7],[5,5]]){
-  setPlan([tac(solved),end]);const [a,b]=both(),want=run(`T('today.duration',{m:${m}})`)
-  assert.equal(a,want,'Heute '+solved+'/5');assert.ok(b.endsWith(want),'Plan '+solved+'/5: '+b)
+  setPlan([tac(solved),end]);const want=run(`T('today.duration',{m:${m}})`)
+  assert.equal(left(),want,'Heute '+solved+'/5')
   assert.equal(JSON.parse(run("ls.get('ot-today','')")).tasks[0].solved,solved)
  }
  // Begonnene Aufgabe: Restzeit in der Zeile
- setPlan([tac(3),end]);run("goTab('heute');goTab('train')")
- {const t=[...w.document.querySelectorAll('.tdmin')].map(e=>e.textContent);assert.ok(t.includes('Noch 2 Min.'),JSON.stringify(t)+[...w.document.querySelectorAll('.tdrow')].map(e=>e.textContent).join('/'))}
+ setPlan([tac(3),end]);left()
+ {const t=[...w.document.querySelectorAll('.tdmin')].map(e=>e.textContent);assert.ok(t.includes('Noch 2 Min.'),JSON.stringify(t))}
  // 2 Aufgaben in 3 Minuten, 1 gelöst → 2 (1,5 aufgerundet)
  assert.equal(run("tdMinsLeft([{min:3,target:2,solved:1}])"),2)
- // Fehlende Dauer oder alles erledigt: keine Schätzung auf beiden Seiten
- setPlan([tac(0),Object.assign({},end,{min:0})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
- setPlan([Object.assign(tac(5),{done:true}),Object.assign({},end,{done:true})]);{const [a,b]=both();assert.equal(a,'');assert.ok(!/Min\./.test(b),b)}
+ // Fehlende Dauer oder alles erledigt: keine Schätzung
+ setPlan([tac(0),Object.assign({},end,{min:0})]);assert.equal(left(),'')
+ setPlan([Object.assign(tac(5),{done:true}),Object.assign({},end,{done:true})]);assert.equal(left(),'')
  run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)
 }
 async function checkPackC(w){
@@ -448,18 +429,14 @@ async function checkOrientC(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),lm:run("ls.get('ot-lm','{}')"),endg:run("ls.get('ot-endg','{}')"),sp:run("ls.get('ot-spsave','')")}
  // 10 · Wiederholen, freies Training in drei Gruppen, Kalender dahinter, Sprunglink bei der Planaktion
  run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
- assert.deepEqual(qa('.classForms button').map(b=>b.id),['lpStart','classRule','free-study'])
- assert.equal(q('#trainingFree :is(details,select,[role=menu])'),null)
- for(const id of ['lpStart','classRule','free-study','lpProbe']){
-
-  assert(q('#'+id)&&!q('#'+id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
- }
+ assert.deepEqual(qa('#trLessons [data-td]').map(b=>b.dataset.td),['lpStart','classRule','free-study'])
+ assert.equal(q('#today :is(details,select,[role=menu])'),null)
+ for(const id of ['[data-td=lpStart]','[data-td=classRule]','[data-td=free-study]','#lpProbe'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  assert.equal(q('#today :is(#classTrip,#classImport,#classFile,.lpBudget,.vgbox)'),null)
-
- assert.ok(q('.trRepeat .tdrow'));assert.ok(q('.trRepeat').compareDocumentPosition(q('#trainingFree'))&4,'Wiederholen vor dem freien Training')
- assert.ok(q('#classWeek').compareDocumentPosition(q('#trainingFree'))&4)
- assert.ok(q('.trSteps #trJumpFree'),'Sprunglink bei der Planaktion');q('#trJumpFree').click();assert.equal(w.document.activeElement.id,'trainingFreeH')
- q('.trRepeat .tdrow').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
+ assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trLessons','trBasics','trApply'],'Wiederholen zuerst')
+ assert.equal(q('.trStart'),null,'Fälliges geht vor: Die Lernprobe steht unten')
+ q('#trRepeat [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
+ run("goTab('train')");assert.equal(w.document.activeElement.dataset.td,'study-retry','Zurück zur selben Karte')
  run("delete HJ.s.study.retry;goTab('heute')")
 
  // 11 · belegter Grund, neutral ohne Daten, „Gestern“ nur am passenden lokalen Tag
@@ -494,7 +471,7 @@ async function checkOrientC(w){
    const why=run(`T('reason.open.yday',{line:trRaw(${JSON.stringify(first.lesson.name)})})`)
    run("goTab('train');goTab('heute')");assert.ok(q('.tdsay p').textContent.includes(why),q('.tdsay p').textContent)
    assert.equal(q('#tdnext').textContent,run("tdPlan().tasks.find(t=>!t.done).t"),'Titel steht genau einmal, der Mentor nennt den Grund')
-   q('#sw [data-v="train"]').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
+assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
   }}
  run(`ls.set('ot-lm',${JSON.stringify(keep.lm)});ls.set('ot-endg',${JSON.stringify(keep.endg)});ls.set('ot-today',${JSON.stringify(today0)})`)
 
@@ -1230,32 +1207,24 @@ function checkTodayTrain170(w){
  const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
  const tac=(solved,done)=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:'',done}),end=done=>({id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:'',done})
  const look=()=>{run("goTab('spielen');goTab('heute')");const h={named:run('tdFocusInfo(tdPlan().tasks.find(x=>!x.done)).named'),say:q('.tdsay p').textContent,next:q('#tdnext').textContent,dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
-  run("goTab('train')");const t={next:(q('#trainingFirst b')||{}).textContent||'',dur:(q('#trainingFirst .trFirstMin')||{}).textContent||'',row:(q('#trainingNext .tdmin')||{}).textContent||'',total:(q('.tdph span')||{}).textContent||'',
-   greet:!!q('#today .tdhi'),scene:!!q('#today .trScene'),goal:(q('.trMentor b')||{}).textContent,cur:(q('#trainingNext .tdtx b')||{}).textContent||''};return{h,t}}
+  return{h}}
  for(let [tasks,next,m] of [[[tac(0),end()],'Taktik',10],[[tac(5,true),end()],'Endspiel',5]]){
-  setPlan(tasks);const {h,t}=look(),want=run(`T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(x=>!x.done))})`)
+  setPlan(tasks);const {h}=look(),want=run(`T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(x=>!x.done))})`)
   assert.ok(m>0)
   next=run("tdPlan().tasks.find(x=>!x.done).t");assert.equal(run("tdPlan().tasks.find(x=>!x.done).id"),tasks.find(x=>!x.done).id)
   assert.equal(h.next,next);assert.ok(h.say.includes(run('tdFocus(tdPlan().tasks.find(x=>!x.done))')))
-  assert.equal(q('.trAim').textContent,run('tdGoal(tdPlan().tasks.find(x=>!x.done))'))
-  assert.equal(t.next,next,'gleiche nächste Aufgabe');assert.ok(t.cur.includes(next),t.cur)
-  // 1.71.0 (23): Gesamtrestzeit auf Heute und im Plankopf, Einzelzeit bei erster Aktion und Aufgabenzeile
-  assert.equal(h.dur,want);assert.ok(t.total.endsWith(want),'gleiche Gesamtrestzeit: '+t.total)
-  assert.equal(t.dur,run('tdTaskMin(tdPlan().tasks.find(x=>!x.done))'));assert.equal(t.dur,t.row,'erste Aktion = Aufgabenzeile');assert.notEqual(t.dur,want)
-  assert.equal(h.greet,true);assert.equal(t.greet,false,'keine zweite Begrüßung');assert.equal(t.scene,false,'keine zweite Bildfläche')
-  assert.ok(t.goal.endsWith(run("T('train.goal')")))
-  assert.ok(q('#trJumpFree'),'Sprunglink bleibt');assert.ok(q('#trainingStart'))
+  // 1.71.0 (23): Gesamtrestzeit an der Gruppe, Einzelzeit an der nächsten Übung
+  assert.equal(h.dur,want);assert.notEqual(run('tdTaskMin(tdPlan().tasks.find(x=>!x.done))'),want)
+  assert.equal(h.greet,true)
  }
- for(const stage of ['see','guide','recall'])assert.equal(run("tdGoal({action:'opening',lesson:{stage:'"+stage+"'}})"),run("T('aim."+stage+"')"))
- assert.equal(run("tdGoal({action:'end',eg:'kpk'})"),run("T('aim.promote')"))
- assert.equal(run("tdGoal({action:'study',set:'due'})"),run("T('aim.study')"))
  setPlan([{id:'study',action:'study',set:'due',min:3}])
  const fallback=look()
- assert.equal(fallback.h.next,fallback.t.next);assert.ok(fallback.h.next)
- assert.equal(q('.trAim').textContent,run("T('aim.study')"))
+ assert.ok(fallback.h.next)
  // Planabschluss: keine nächste Aufgabe, keine Restzeit
- setPlan([tac(5,true),end(true)]);const {h,t}=look()
- assert.equal(h.next,run("T('today.alldone')"));assert.equal(t.next,'');assert.equal(h.dur,'');assert.equal(q('#trainingFirst'),null)
+ setPlan([tac(5,true),end(true)]);const {h}=look()
+ assert.equal(h.next,run("T('today.alldone')"));assert.equal(h.dur,'')
+ // Nach dem Plan führt der Knopf zur freien Auswahl
+ run("goTab('heute')");q('#tdgo').click();assert.equal(run('view'),'training');assert.equal(w.document.activeElement,q('.trHead h2'))
  // Ohne Vorgeschichte neutral: kein „gestern“
  assert.equal(run("tdReason({action:'study',set:'later'})"),'')
  }finally{run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)}
@@ -1711,7 +1680,7 @@ async function checkStudyA(w){
  assert.ok(!run('HJ.s.study.transfer?.mate'),'am selben Tag kein Transfer')
  run("studyStart('review',null,'holdC');studyAnswer('d1d6');studyAnswer('pass')")
  assert.equal(run("HJ.s.study.review.hold.id"),'holdC')
- run("setView('training');document.querySelector('.trRepeat .tdrow').click()")
+ run("setView('training');document.querySelector('#trRepeat [data-td=study-hold]').click()")
  assert.equal(run("STUDY.id"),'holdC')
  A();B();assert.equal(run('view'),'training')
  assert.ok(!run('HJ.s.study.review.hold'))
@@ -1860,12 +1829,10 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  // 07: Fortschritt sagt, was gezählt wird
  assert.match(run("T('train.progress',{n:1,m:3})"),/Aufgaben/)
  assert.match(run("HJT('goalx',{n:2,g:3})"),/Übungen/)
- // 10: Sprunglink zum freien Training führt Fokus zur Überschrift
- run("goTab('train')")
- if(q('#trJumpFree')){q('#trJumpFree').click();assert.equal(w.document.activeElement.id,'trainingFreeH')}
  // 11: Tippen auf den Kalender wählt nur, Details über das Datum; große Vor-/Zurück-Tasten
- run("goTab('train')")
- if(q('.trainingScroll [data-day]')){
+ run("goTab('heute')")
+ if(q('#tdStreak')){
+  q('#tdStreak').click();q('#classWeek').click()
   const cells=[...w.document.querySelectorAll('.trainingScroll [data-day]')],c=cells[cells.length-3]
   c.click()
   assert.ok(!q('.trDay')?.childElementCount)
@@ -2137,9 +2104,11 @@ function checkTiles176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run('view');run("setView('training')")
  try{
- assert.deepEqual([...w.document.querySelectorAll('#trainingFree .trTile')].map(b=>b.id),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
- for(const id of ['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])assert.ok(q('#'+id).title)
- assert.equal(q('#free-open,#trainingFree .stgl'),null)
+ const cards=[...w.document.querySelectorAll('#trBasics [data-td],#trApply [data-td]')]
+ assert.deepEqual(cards.map(b=>b.dataset.td),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
+ // Jede Karte sagt, worum es geht: eigener Stand oder Lernziel, nie nur ein Titel
+ for(const b of cards)assert.ok(b.querySelector('small')?.textContent.trim(),b.dataset.td)
+ assert.equal(q('#today .stgl'),null)
 
  // Ziele der Aktionen bleiben
  assert.equal(run("trainingOptions().map(o=>o[0]+':'+o[5]).join()"),'auto:basics,taktik:basics,endspiel:basics,own:apply,game:apply,gegner:apply')
@@ -2998,7 +2967,7 @@ async function checkMyGames(w,wait){
  assert.match(q('#pvnames').textContent,/Lichess · Mahatma_Glueck/)
  // Analysieren öffnet das Hauptbrett, „Meine Partien“ führt zurück zur gewählten Zeile
  run("goTab('train')")
- q('#free-game').click()
+ q('[data-td=free-game]').click()
  assert.ok(run("PV.on&&view==='coach'"))
  const id=+q('#glrows [data-an]').dataset.an
  q('#glrows [data-an]').click()
@@ -3128,7 +3097,6 @@ async function checkRules189(w,wait){
   q('#lpProbe').click()
   await wait(()=>run("view==='taktik'&&TC.p?.lp?.probe===true||view==='taktik'&&!!TC.p?.lp?.probe"))
  }
- assert.equal(run("(()=>{const t=tdText({action:'lp',probe:true,cards:[],solved:0,target:12});return tdCue('theo',t)===tdGoal(t)})()"),false,'Ziel und Trainersatz verschieden')
  assert.equal(run("tdText({action:'lp',probe:true,cards:[],solved:0,target:12}).f"),run("T('lp.aim')"))
  // Elo erst nach einer gewerteten Partie, gespeicherter Startwert bleibt.
  run("window.__n=HJ.s.eloN;window.__r=hjRating;window.__h=HJ.s.eloH;hjRating=()=>null;HJ.s.eloN=0;HJ.s.eloH=[];HJ.s.elo=800")
@@ -3433,9 +3401,8 @@ function checkAtlas(w,lang){
  w.localStorage.setItem('ot-fx','aus')
  checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
- assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').textContent,ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');click('#sw [data-v="train"]');await wait(()=>w.document.querySelector('#trainingNext'));assert.ok(ev('tdPlan().tasks[0].done'));
- assert.equal(w.document.querySelector('.tdrow.done[aria-current=step]'),null)
- assert.equal(w.document.querySelector('#trainingNext b')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
+ assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').textContent,ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');await wait(()=>w.document.querySelector('#tdnext'));assert.ok(ev('tdPlan().tasks[0].done'));
+ assert.equal(w.document.querySelector('#tdnext')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
  async function playSection(hint){for(let i=0;i<3;i++){await wait(()=>ev('myDrill()&&!busy'));if(hint&&i===0)click('#hint');ev("{const u=line.uci[ply];tap(u.slice(0,2),parse(curFen()));tap(u.slice(2,4),parse(curFen()))}");await new Promise(r=>setTimeout(r,600))}}
  await playSection(false);await wait(()=>ev('OTRAIN.done'));assert.equal(ev("lmGet()[line.name].learning['w:3'].guided"),true);assert.equal(ev('lmGet()[line.name].clean||false'),false);
@@ -3609,16 +3576,12 @@ function checkAtlas(w,lang){
    assert.equal(lw.eval('T('+JSON.stringify(key)+')'),d.t[key])
   }
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
-  lw.document.querySelector('#sw [data-v="train"]').click()
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
-  const planRows=[...lw.document.querySelectorAll('.trainingTasks .tdrow')]
   const expected=lw.eval('tdPlan().tasks')
-  assert.deepEqual(planRows.map(b=>Number(b.dataset.i)),[expected.findIndex(t=>!t.done)])
-  assert.equal(planRows[0].querySelector('b').textContent,expected.find(t=>!t.done).t)
-  const opening=lw.document.querySelector('.trainingTasks .tdrow[data-i="0"]')
+  assert.equal(lw.document.querySelector('#tdnext').textContent,expected.find(t=>!t.done).t)
   assert.equal(expected[0].action,'opening')
-  assert.ok(opening.querySelector('b').textContent.startsWith(d.ui['Kennenlernen']),lang+' task title: '+opening.querySelector('b').textContent+' | '+d.ui['Kennenlernen']);
-  assert.ok(opening.querySelector('small').textContent.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
+  assert.ok(expected[0].t.startsWith(d.ui['Kennenlernen']),lang+' task title: '+expected[0].t+' | '+d.ui['Kennenlernen']);
+  assert.ok(expected[0].s.includes(d.ui['Die ersten {n} eigenen Züge'].replace('{n}',3)),lang+' section');
   assert.equal(lw.eval('tdPlan().P.tasks[0].lesson.count'),3);lw.document.querySelector('#sw [data-v="heute"]').click();checkHome(lw,lang);checkAtlas(lw,lang)
   lw.eval("setView('training')")
   const reason=lw.eval('('+require('./tactic-fixture.cjs').toString()+')()')

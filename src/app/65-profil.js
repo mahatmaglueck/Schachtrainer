@@ -336,6 +336,12 @@ function prMineData(){
   source:{n:src||T('pr.accounts'),act:'accounts'},acts:[['train',T('pr.train'),true]]}
 }
 const prMineHead=()=>prHead(prMineData())
+// Taktikwertung erst nach dem ersten gewerteten Versuch
+function prTacRating(){
+ const tac=TV.data?.tac,hist=Object.entries(tac?.hist||{}).filter(([d,r])=>Number.isFinite(Date.parse(d))&&Number.isFinite(r)).sort(([a],[b])=>a.localeCompare(b)).at(-1)?.[1]
+ const r=tac?.n&&Number.isFinite(tac.rating)?tac.rating:hist
+ return Number.isFinite(r)?Math.round(r):null
+}
 function prMineBody(){
  const all=TV.data?.games||[],sk=TV.sk||{},mot=prMotifs(all.slice(0,30)),obs=(()=>{try{return devObs()}catch(e){return{state:'loading'}}})()
  const share=k=>sk[k]?.v!=null?prRow(T('tv.net.'+k),Math.round(sk[k].v*10)+' %',sk[k].v*10):''
@@ -345,8 +351,7 @@ function prMineBody(){
  const rt=TV.rt||{},ext=[['Lichess',rt.li?.rapid||rt.li?.blitz||rt.li?.classical],['Chess.com',rt.cc?.rapid||rt.cc?.blitz]].filter(x=>x[1])
  const ends=egRes(),done=ENDG.filter(e=>ends[e.id]?.help===false).length,op=c=>prOpenings(all,c).map(([k,n])=>k+' · '+n).join(', '),top=prOpenings(all)[0]?.[0]
  const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today),A=hjAch()
- const tac=TV.data?.tac,hist=Object.entries(tac?.hist||{}).filter(([d,r])=>Number.isFinite(Date.parse(d))&&Number.isFinite(r)).sort(([a],[b])=>a.localeCompare(b)).at(-1)?.[1]
- const rating=tac?.n&&Number.isFinite(tac.rating)?tac.rating:hist
+ const rating=prTacRating()
  return{over:prFind(find.slice(0,2)),cards:prCardList([
   ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):T('pr.none.yet'),{ic:'chart',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':''},()=>[$('tvBreakdown'),$('tvrate')]],
   ['open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'),top,prLineArt(top)],

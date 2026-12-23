@@ -235,38 +235,6 @@ function tdFocusInfo(item){
  return {text:item.f||'',named:item.action==='tac'&&!!item.theme&&!!item.f}
 }
 function tdFocus(item){return tdFocusInfo(item).text}
-// Das Ziel stammt aus dem offenen Planpunkt. Eine Trainerfrage ist ergänzend.
-function tdGoal(item){
- if(!item||item.done)return ''
- if(item.action==='opening'){
-  const stage=item.lesson?.stage
-  return T('aim.'+(['see','guide','recall'].includes(stage)?stage:'guide'))
- }
- if(item.action==='tac'&&item.theme)return T('aim.tac',{theme:tvTheme(item.theme)})
- if(item.action==='end'){
-  const e=ENDG.find(x=>x.id===item.eg)
-  if(e)return T('aim.'+e.goal)
- }
- if(item.action==='lp')return item.f
- if(item.action==='study')return T('aim.study')
- if(item.action==='game'||item.action==='resume')return T('aim.game')
- return item.s||item.t||''
-}
-// Der Plan ergänzt das Lernziel um eine Frage zur nächsten offenen Übung.
-function tdCue(id,item){
- if(!item||item.done)return ''
- if(item.action==='opening'&&item.lesson&&['gustav','erna','theo','fridolin','irina'].includes(id))
-  return[T('guide.'+id),tdReason(item)].filter(Boolean).join(' ')
- if(item.practice)return tdFocus(item)
- // Das Lernziel steht schon darüber. Derselbe Satz erscheint nicht zweimal.
- if(item.action==='lp')return item.f===T('learn.unrated')?'':T('learn.unrated')
- if(id==='theo'&&item.action==='tac'&&item.theme==='hangingPiece'&&!item.solved)return T('guide.hanging')
- return tdFocus(item)
-}
-function tdRows(items,offset=0,current=null){
- // Die aktuelle Aufgabe hat bereits einen Startknopf. Die übrigen behalten ihren Planindex.
- return items.map((t,i)=>t===current?'':`<li><button type="button" class="tdrow${t.done?' done':''}" data-i="${offset+i}"><span class="tdic">${tdIc(t.done?'ok':t.ic)}</span><span class="tdtx"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${tdTaskMin(t)?`<span class="tdmin">${esc(tdTaskMin(t))}</span>`:''}${tdIc('go')}</button></li>`).join('')
-}
 /* 1.71.0: Einzelzeit einer Aufgabe, identisch in Aufgabenzeile und erster Aktion. Unbekannt oder erledigt: leer. */
 function tdTaskMin(t){
  if(!t||t.done||!(t.min>0))return''
@@ -277,13 +245,10 @@ function tdTaskLeft(t){if(!t||t.done)return 0;if(!(t.min>0))return null;if(t.tar
 function tdMinsLeft(open){if(!open||!open.length)return null;let s=0;
  for(const t of open){const x=tdTaskLeft(t);if(x==null)return null;s+=x}
  return Math.ceil(s-1e-9)||null}
-/* Planübersicht öffnen und den Start fokussieren – kein automatischer Übungsstart. Auch vom Profil aus genutzt. */
+/* Vom Profil zum Tagesplan. Der Start hat den Fokus, es beginnt keine Übung von selbst. */
 function tdGoPlan(){
- goTab('train')
- if(view!=='training')return
- const el=$('today'),start=$('trainingStart')||el.querySelector('.trHead h2')
- start?.focus({preventScroll:true})
- if(fxLevel()==='voll')el.querySelector('.trPlan')?.classList.add('trArrival')
+ goTab('heute')
+ $('tdgo')?.focus({preventScroll:true})
 }
 function tdRender(){
  const el=$('today');if(!el||!HJ.s||!['heute','training'].includes(view))return;
@@ -298,7 +263,7 @@ function tdRender(){
  const scene=({gustav:'dorf2',erna:'dorf3',theo:'gew1',fridolin:'hoe1',irina:'turm1'})[co.id]||'dorf3';
  const av=`data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${co.id}-${mood}.jpg),url(${HJ_IMG}p-${co.id}.jpg)"`;
  if(view==='training'){
-  trainingRender(el,{tasks,co,first,mins,say:tdCue(co.id,first),date,scene,av})
+  trainingRender(el,av)
   return
  }
  const a=hjActive(),chI=a?HCH.findIndex(c=>c.id==a.ch)+1:HCH.length;
@@ -329,7 +294,7 @@ function tdRender(){
  $('tdcoachname').onclick=openCoaches;
  $('tdgo').onclick=()=>{
   const task=tdPlan().tasks.find(t=>!t.done)
-  if(!task)return tdGoPlan()
+  if(!task){goTab('train');return el.querySelector('.trHead h2').focus({preventScroll:true})}
   if(task.id!==first?.id)return tdRender()
   tdRun(()=>trainingLaunch(task))
  }

@@ -91,9 +91,9 @@ module.exports=async function today(browser,out){
    // Unveränderte Karten bleiben beim Nachladen dieselben, sonst ginge ein Tipp verloren
    assert.ok(await p.evaluate(()=>{const a=document.querySelector('[data-td=week]');tdListPaint();return a===document.querySelector('[data-td=week]')}))
    // Von einer offenen Karte direkt in einen anderen Bereich
-   await row('week').click();await p.locator('#sw [data-v="train"]').click();assert.ok(await p.locator('#trainingStart').isVisible());await home();assert.ok(await p.locator('#tdgo').isVisible())
+   await row('week').click();await p.locator('#sw [data-v="train"]').click();assert.ok(await p.locator('#trainingFree').isVisible());await home();assert.ok(await p.locator('#tdgo').isVisible())
    // Aus Trainieren gestartet, führt der Rückweg weiter dorthin
-   await p.locator('#sw [data-v="train"]').click();await p.locator('#free-taktik').click();await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>view),'training')
+   await p.locator('#sw [data-v="train"]').click();await p.locator('[data-td=free-taktik]').click();await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>view),'training')
    await home();await row('game').click();await p.locator('#tdZoomGo').click();assert.deepEqual(await p.evaluate(()=>[view,mode,game.history().length]),['spiel','play',4])
    // Revanche: ablehnen räumt die Karte weg, annehmen führt zum Start
    await home();await row('rival').click();await p.locator('[data-rvno]').click();assert.equal(await row('rival').count(),0);assert.ok(await p.locator('#tdgo').isVisible())

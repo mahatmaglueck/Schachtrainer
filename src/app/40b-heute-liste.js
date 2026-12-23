@@ -92,11 +92,12 @@ function tdStreakHTML(days,today){
  let best=0,run=0
  for(let d=today-364;d<=today;d++){run=days[d]?run+1:0;best=Math.max(best,run)}
  const row=(ic,t,v)=>`<div><dt>${icon(ic)}<span>${esc(t)}</span></dt><dd>${esc(v)}</dd></div>`,list=x=>T('today.days',{n:x})
- return `<dl>${row('target',HJT('goal'),T('today.of',{n:Math.min(n,HJ_GOAL),m:HJ_GOAL}))}${row('trophy',stT(['Beste Serie','Best streak']),list(best))}${row('flame',stT(['Tagesziel-Serie','Daily goal streak']),list(hjStreak()))}${stage>=6?row('puzzle',stT(['Tagesrätsel-Serie','Daily puzzle streak']),list(SO.daily?.streak||0)):''}${stage>=4?row('shield',stT(['Missionen in Folge','Missions in a row']),String(wmWeekStreak())):''}</dl><p>${esc(T('profile.goalHint',{g:HJ_GOAL}))}</p>`
+ const week=`<button type="button" class="trainingHero" id="classWeek"><span>${esc(T('class.calendar'))}</span><span class="trWeek">${trainingWeek(today,days)}</span></button>`
+ return week+`<dl>${row('target',HJT('goal'),T('today.of',{n:Math.min(n,HJ_GOAL),m:HJ_GOAL}))}${row('trophy',stT(['Beste Serie','Best streak']),list(best))}${row('flame',stT(['Tagesziel-Serie','Daily goal streak']),list(hjStreak()))}${stage>=6?row('puzzle',stT(['Tagesrätsel-Serie','Daily puzzle streak']),list(SO.daily?.streak||0)):''}${stage>=4?row('shield',stT(['Missionen in Folge','Missions in a row']),String(wmWeekStreak())):''}</dl><p>${esc(T('profile.goalHint',{g:HJ_GOAL}))}</p>`
 }
 function tdStreakBind(){
  const b=$('tdStreak')
- if(b)b.onclick=()=>{const box=$('tdStreakBox'),open=box.hidden,day=trainingDay(Date.now());if(open)box.innerHTML=tdStreakHTML(trainingHistory(day),day);box.hidden=!open;b.setAttribute('aria-expanded',String(open))}
+ if(b)b.onclick=()=>{const box=$('tdStreakBox'),open=box.hidden,day=trainingDay(Date.now());if(open){box.innerHTML=tdStreakHTML(trainingHistory(day),day);$('classWeek').onclick=()=>trainingCalendar(hjPage('classYear',esc(T('class.calendar')),trainingHero(),null,T('tab.today')))};box.hidden=!open;b.setAttribute('aria-expanded',String(open))}
 }
 
 /* ---------- Neu für dich: Freischaltungen ohne Fenster (39-held-stufen.js) ---------- */
@@ -140,6 +141,15 @@ function tdShelfBind(group){
  el.ondragstart=e=>e.preventDefault()
  // Die Reihe des Trainings bleibt beim Nachladen bestehen, deshalb nur einmal anmelden.
  el.__drop?.();const stop=e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}};el.addEventListener('click',stop,true);el.__drop=()=>el.removeEventListener('click',stop,true)
+}
+
+/* Reihen einer Seite anmelden. pos merkt sich je Reihe, wie weit gewischt wurde. */
+function tdShelfSave(root,pos){root.querySelectorAll('.tdGroup').forEach(g=>{const s=g.querySelector('.tdShelf');if(s)pos[g.id]=s.scrollLeft})}
+function tdShelfOpen(root,pos){
+ root.querySelectorAll('.tdGroup').forEach(g=>{
+  if(pos[g.id])g.querySelector('.tdShelf').scrollLeft=pos[g.id]
+  tdShelfBind(g)
+ })
 }
 
 /* ---------- Karte auf ganzer Seite ---------- */

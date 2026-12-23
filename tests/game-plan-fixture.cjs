@@ -11,8 +11,9 @@ module.exports=function gamePlanFixture(){
   task.done=true
  }
  ls.set('ot-today',JSON.stringify(plan))
+ if(view!=='heute')setView('heute')
  tdRender()
  const reason=T('focus.game.hang',{n:2,m:3,theme:tvTheme('hangingPiece')})
- if(document.querySelector('.trMentor p')?.textContent!==reason)throw Error('Partiebegründung fehlt: '+reason)
+ if(document.querySelector('.tdsay p')?.textContent!==reason)throw Error('Partiebegründung fehlt: '+reason)
  return reason
 }
