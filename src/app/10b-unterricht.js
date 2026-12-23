@@ -39,19 +39,21 @@ function mentorLook(fen,u,id){
  else list=moves.filter(x=>x.to===m.to&&x.captured)
  return {question,answer:list.map(x=>de(x.san)).join(' · ')||T('look.none')}
 }
+function mateMissed(fen,u){
+ const g=new Chess(fen)
+ return g.moves().some(x=>x.endsWith('#'))&&!!mvUci(g,u)&&!g.in_checkmate()
+}
 function mentorRetry(fen,u,id){
  // Ein direktes Matt hat Vorrang vor der üblichen Methode. Bei einem
  // Fehlversuch die verpasste Gelegenheit erklären, ohne das Zielfeld zu nennen.
- const g=new Chess(fen)
- if(g.moves().some(x=>x.endsWith('#'))){
-  const m=mvUci(g,u)
-  if(m&&!g.in_checkmate()){
-   const move=de(m.san)
-   const prompt={erna:thinkQ(6,id),gustav:T('help.gustav',{m:move}),theo:T('lesson.theo'),
-    fridolin:T('help.fridolin',{a:move}),irina:T('look.irina',{m:move})}
-   return (id==='fridolin'?T('look.miss',{m:move}):T('audit.missed',{move}))+' '+prompt[id]
-  }
+ if(mateMissed(fen,u)){
+  const move=de(uciSan(new Chess(fen),u))
+  const prompt={erna:thinkQ(6,id),gustav:T('help.gustav',{m:move}),theo:T('lesson.theo'),
+   fridolin:T('help.fridolin',{a:move}),irina:T('look.irina',{m:move})}
+  return (id==='fridolin'?T('look.miss',{m:move}):T('audit.missed',{move}))+' '+prompt[id]
  }
+ // Eine konkrete Antwort des Gegners erklärt mehr als jede allgemeine Frage.
+ const hit=replyExplain(fen,u)
  if(id==='fridolin'){
   const pos=new Chess(fen),move=mvUci(pos,u)
   if(!move)return T('learn.wrong')
@@ -59,9 +61,11 @@ function mentorRetry(fen,u,id){
   const finish=replies.find(x=>x.san.endsWith('#'))
   if(finish)return T('look.mated',{m:de(finish.san)})
   const danger=errExplain(new Chess(fen),u)
+  if(hit&&hit.line[1]!==danger?.line[1])return hit.text
   if(danger)return T('look.take',{a:danger.line[1].slice(0,2),b:move.to})
   return replies.some(x=>x.san.includes('+'))?thinkQ(5,id):T('lesson.fridolin')
  }
+ if(hit)return hit.text
  const look=mentorLook(fen,u,id)
  return look?look.question:T('learn.wrong')
 }

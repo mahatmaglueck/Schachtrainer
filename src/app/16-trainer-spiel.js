@@ -85,6 +85,9 @@ function coFly(mood,sq,o){o=o||{};
   const el=document.createElement('div');el.className='cofly'+(ox>4?' l':'')+(top?' t':'')+(lv=='dezent'||REDUCED?' still':'');
   el.innerHTML=`<span class="cofav"></span>${tx?`<span class="cofbub">${esc(tx)}</span>`:''}`;
   el.style.left=cx+'px';el.style.top=cy+'px';
+  // Platz bis zum Rand der Ansicht. Längere Texte brechen um, statt abgeschnitten zu werden.
+  const mid=hr.left+cx,room=(ox>4?mid:document.documentElement.clientWidth-mid)-40;
+  el.style.setProperty('--room',Math.max(96,Math.floor(room))+'px');
   const av=el.querySelector('.cofav'),base=`${HJ_IMG}p-${id}`,im=new Image();av.style.backgroundImage=`url(${base}.jpg)`;
   im.onload=()=>{av.style.backgroundImage=`url(${base}-${mood}.jpg)`};im.src=`${base}-${mood}.jpg`;
   // Start dort, wo der Trainer in seiner Blase sitzt
@@ -94,8 +97,8 @@ function coFly(mood,sq,o){o=o||{};
   host.appendChild(el);COF.el=el;requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
   COF.t=setTimeout(()=>{el.classList.remove('in');el.classList.add('out');COF.t2=setTimeout(()=>{if(COF.el===el)cofCancel()},420)},o.ms||(tx?Math.max(1700,700+tx.length*45):1100));
  }catch(e){stErr(e,'Trainer am Feld')}}
-/* Trainer hält die Partie an (Fehler mit Zurücknehmen-Angebot): Die Frage erscheint direkt auf dem Brett und bleibt,
-   bis man antwortet. Tippt man trotzdem aufs Brett, wackelt sie kurz. */
+/* Frage direkt auf dem Brett, nur wenn die Stellung dafür nicht gebraucht wird: Umwandlung und Partieende.
+   Die Warnung vor einem Fehler steht dagegen in der Sprechblase unter dem Brett (coReview). */
 function coAsk(mood,sq,text,btns,who){
  try{cofCancel();const c=who||coach(),id=c.id,bw=$('board'),host=bw&&bw.parentElement;if(!host||!bw.offsetParent)return false;
   const br=bw.getBoundingClientRect(),hr=host.getBoundingClientRect(),[x,y]=xy(sq),u=br.width/8,W=Math.min(text&&text.length>120?330:260,br.width-16);
@@ -112,7 +115,13 @@ function coAsk(mood,sq,text,btns,who){
   {const ph=pan.offsetHeight,want=above?bt+(y-.55)*u-ph:bt+(y+.55)*u;pan.style.top=Math.max(bt+6,Math.min(bt+br.height-ph-6,want))+'px'}
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));return true;
  }catch(e){stErr(e,'Trainer-Frage');return false}}
-function coAskNudge(){const p=COF.el&&COF.el.querySelector('.cofpan');if(!p)return false;p.classList.remove('nudge');void p.offsetWidth;p.classList.add('nudge');return true}
+// Die Partie wartet auf eine Antwort: Sprechblase ins Bild holen, beim Tipp aufs Brett kurz wackeln.
+function coWaitShow(nudge){
+ const el=$('cobub')
+ el.scrollIntoView({block:'nearest',behavior:REDUCED?'auto':'smooth'})
+ if(!nudge)return
+ el.classList.remove('nudge');void el.offsetWidth;el.classList.add('nudge')
+}
 /* Lernen: Trainer reagiert am Feld (Eröffnung selbst ziehen, Taktik, Endspiele) */
 function lastTo(g){try{const h=g.history({verbose:true});return h.length?h[h.length-1].to:null}catch(e){return null}}
 async function coReview(fb,r){
@@ -129,14 +138,13 @@ async function coReview(fb,r){
  if(drop>=c.crit&&!isBest){
   CO.stats[drop>=.3?'blun':drop>=.2?'mist':'inacc']++;const mood=drop>=.3?'besorgt':'nachdenklich';if(!c.take)coFly(mood,r.to);
   const btns=[];
-  if(a.best)btns.push({t:'Besserer Zug?',f:()=>{CO.arrows=[['b',a.best],['a',u]];coSay(`Besser war ${bestSan}.`,'crit',btns.filter(x=>x.t!='Besserer Zug?'));draw()}});
+  if(a.best)btns.push({t:'Besserer Zug?',f:()=>{CO.arrows=[['b',a.best],['a',u]];coSay(`Besser war ${bestSan}.`,CO.wait?'crit wait':'crit',btns.filter(x=>x.t!='Besserer Zug?'));draw()}});
   if(SAMPLE)btns.push({t:'Warum?',f:()=>{coChat(`Warum war mein Zug ${de(r.san)} schlecht${bestSan?` und warum ist ${bestSan} besser`:''}?`)}});
   if(c.take){
-   btns.push({t:'Zurücknehmen',f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}});
-   btns.push({t:'Weiterspielen',pri:true,f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}});
-   CO.wait=true;const say=coPick(c.cr);coSay(say,'crit',btns);draw();
-   {const tk=btns.find(x=>x.t=='Zurücknehmen'),go=btns.find(x=>x.t=='Weiterspielen'),bz=btns.find(x=>x.t=='Besserer Zug?');
-    coAsk(mood,r.to,say,[...(bz?[{t:L2('Besserer Zug?','Better move?'),sm:true,keep:true,f:()=>{CO.arrows=[['b',a.best],['a',u]];draw()}}]:[]),{t:L2('↶ Zurück','↶ Undo'),f:tk.f},{t:L2('Weiter ›','Continue ›'),pri:true,f:go.f}])}
+   // Die Stellung bleibt frei. Zurücknehmen ist der lehrreiche Weg und steht deshalb vorn.
+   btns.unshift({t:'Zurücknehmen',pri:true,f:()=>{CO.wait=false;CO.arrows=[];reqId++;game.undo();sel=null;coSay('Gut, versuch es nochmal.','');coPrefetch();draw()}});
+   btns.push({t:'Weiterspielen',f:()=>{CO.wait=false;CO.arrows=[];coSay('');draw();computer()}});
+   CO.wait=true;cofCancel();coSay(coPick(c.cr),'crit wait',btns);draw();coWaitShow();
    return true;
   }
   coSay(coPick(c.cr),'crit',btns);draw();return false;

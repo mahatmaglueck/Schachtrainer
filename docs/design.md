@@ -55,6 +55,14 @@ Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der 
 - Ein Fehlversuch lässt Stellung und Frage stehen. Zuerst steht ein konkreter Verlust, falls es einen gibt, sonst dass der Zug die Aufgabe noch nicht löst.
 - Über dem Brett und in der Sprechblase steht dieselbe Lehrperson.
 
+**Rückmeldung nach einem Fehler (ab 1.89.0)**
+
+- Zuerst die konkrete Antwort des Gegners (`replyExplain`): Matt, sonst ein Verlust ab zwei Bauern nach Abzug der Gegenschläge. Der Text nennt Zug und Figur. Am Brett ist der eigene Versuch gestrichelt, die Antwort rot. Das Trainerbild erscheint dann nicht, weil es den Pfeil verdeckt.
+- Die Frage der Lehrperson kommt nur, wenn es keine solche Antwort gibt. Ein verpasstes Matt in einem Zug geht vor. Nie einen Verlust behaupten, der nur ein Abtausch ist.
+- Hält die Lehrperson eine Partie an, bleibt das Brett frei. Die Warnung steht in ihrer Sprechblase (`coReview`), „Zurücknehmen“ zuerst und hervorgehoben, „Weiterspielen“ zuletzt. Der Spruch des Gegners pausiert. Auf dem Handy liegen alle Knöpfe über der unteren Leiste. Fragen auf dem Brett (`coAsk`) nur bei Umwandlung und Partieende.
+- Sprechblasen am Feld (`coFly`) brechen am Rand der Ansicht um.
+- Geprüft in `tests/rueckmeldung-browser.cjs`, jede Messung mit Gegenprobe.
+
 **Strategiekarten**
 
 Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. „Tipp“ öffnet eine Frage mit einem Eingabefeld für Feld oder Zug. Nach der Eingabe schließt der Dialog, das Feld ist am Brett eingekreist. Danach heißt die Taste „Lösung“. Ein Fehlversuch markiert das Feld und begründet es. Leitsatz und Erklärung stehen nach der Lösung vollständig da, ohne „mehr“. Bei Feldfragen sind Züge gesperrt. In die App kommen nur Karten aus `lernkarten/freigabe.txt`.

@@ -30,7 +30,7 @@ function renderTac(){
 }
 async function tacNext(){
  try{cofCancel()}catch(e){stErr(e)}
- if(!window.__SERVER&&!TC.inject?.lp)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own||epRun){TC.mt=null;TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;TC.mark=null;tacVClear();hintSq=null;sel=null;draw();
+ if(!window.__SERVER&&!TC.inject?.lp)return;const serial=TC.request=(TC.request||0)+1;TC.state='load';TC.busy=false;TC.alt=false;if(TC.own||epRun){TC.mt=null;TC.done=false;TC.p=null;TC.g=new Chess()}TC.msg='Lade Aufgabe …';TC.arrow=null;TC.reply=null;TC.mark=null;tacVClear();hintSq=null;sel=null;draw();
  TC.focus=null
  if(TC.inject){TC.p=TC.inject;TC.inject=null}else if(TC.own){const o=TC.own;
   if(!o.list){
@@ -160,9 +160,10 @@ function lpRuleLoss(g,u){
 }
 // Ein Fehlversuch nennt zuerst einen konkreten Verlust. Die Frage zur Regel bleibt sichtbar.
 function lpRuleMiss(r){
- let loss=''
- try{loss=lpRuleLoss(TC.g,r.u)}catch(e){stErr(e)}
+ let loss='',hit=null
+ try{hit=replyExplain(TC.g.fen(),r.u);loss=hit?.text||lpRuleLoss(TC.g,r.u)}catch(e){stErr(e)}
  TC.help=true
+ TC.reply=hit&&{fen:TC.g.fen(),line:hit.line}
  TC.msg=esc(loss||T('lp.notyet',{m:de(r.mv.san)}))+'<br>'+esc(tacPrompt())
  draw()
 }
@@ -185,7 +186,13 @@ function mentorClue(g,want,id){
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
  return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
-function tacArrows(){return [...(TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]),...strategyMarks()]}
+// Gestrichelt der versuchte Zug, rot die Antwort. Nur solange dieselbe Stellung offen ist.
+function tacReplyMarks(){
+ if(TC.state!=='try'||!TC.reply||TC.reply.fen!==TC.g.fen())return []
+ const [mine,theirs]=TC.reply.line
+ return [['l',mine.slice(0,4)],['x',theirs.slice(0,4)]]
+}
+function tacArrows(){return [...(TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]),...tacReplyMarks(),...strategyMarks()]}
 function tacCard(){
  const p=TC.p;$('otitle').textContent=p?.lp?lessonTitle(p):TC.own?T('own.title'):'Taktik';$('oprogtx').textContent=p?.lp?p.lp.number+'/'+p.lp.total:TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`:'';$('otrack').innerHTML='';
  let lb='Taktik',tx=TC.msg||'';
@@ -329,8 +336,22 @@ function tacAttempt(r){
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const serial=TC.request,fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
   Promise.all([evalPos(a.fen(),300),evalPos(b.fen(),300)]).then(([ea,eb])=>{if(TC.request!==serial)return;TC.busy=false;if(mode!='tactic'||!TC.p||!TC.p.own)return;
    if(ea&&eb&&ea.src!='keine'&&pov(eb,me)-pov(ea,me)<.08){mvUci(TC.g,r.u);TC.step=TC.sol.length;TC.alt=true;tacDone(true);return}
-   TC.help=true;TC.msg=coOnL()?mentorRetry(fen,r.u,coach().id):T('own.wrong',{m:de(r.mv.san)});draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)})});return}
- TC.help=true;{let x=null;try{x=errExplain(TC.g,r.u)}catch(e){stErr(e)}TC.msg=(x&&(!coOnL()||coach().id!=='fridolin')?esc(x.text)+' ':'')+(coOnL()?mentorRetry(TC.g.fen(),r.u,coach().id):T('own.wrong',{m:de(r.mv.san)}))};draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)});
+   tacMiss(r)});return}
+ tacMiss(r)
+}
+// Fehlversuch: zuerst die Antwort des Gegners nennen und am Brett zeigen. Die Frage der Lehrperson folgt nur, wenn es keine gibt.
+function tacMiss(r){
+ const fen=TC.g.fen(),coached=coOnL()
+ let hit=null,near=null
+ try{hit=coached&&mateMissed(fen,r.u)?null:replyExplain(fen,r.u);near=hit?null:errExplain(TC.g,r.u)}catch(e){stErr(e)}
+ TC.help=true
+ TC.reply=hit&&{fen,line:hit.line}
+ const lead=coached?(near&&coach().id!=='fridolin'?near.text:''):(hit||near)?.text||''
+ TC.msg=(lead?esc(lead)+' ':'')+(coached?mentorRetry(fen,r.u,coach().id):T('own.wrong',{m:de(r.mv.san)}))
+ draw()
+ // Das Trainerbild läge sonst auf dem Pfeil der Antwort.
+ if(hit)return cofCancel()
+ coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)})
 }
 // TC.help schließt Fehlversuche ein. Nur TC.hinted belegt eine angeforderte Hilfe.
 function tacOutcome(ok,state=TC){
@@ -410,6 +431,7 @@ function tacA(){
  if(!want)return
  if(TC.p?.lp?.strategy&&TC.hintStage!==2)return strategyHint()
  if(!TC.hinted&&!TC.p?.lp?.travel)thinkOn()
+ TC.reply=null
  TC.hinted=true
  if(!TC.hintStage){
   const clue=TC.p?.lp?.pair<=1?T('class.look'):(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')

@@ -634,6 +634,17 @@ async function checkThinkB(w){
  assert.equal(ex('6k1/8/n7/8/8/8/8/R5K1 w','a1a6'),null,'ohne deckenden Bauern keine Behauptung')
  assert.equal(ex('6k1/1p6/R7/8/8/8/8/6K1 w','a6c6').text,'Der Bauer auf b7 greift c6 an. Was passiert nach deinem Zug?')
  assert.equal(ex('6k1/8/8/8/8/8/1q6/K7 b','b2b1').text,'Der König auf a1 greift b1 an. Was passiert nach deinem Zug?')
+ // Konkrete Antwort des Gegners: Matt vor Materialverlust, Gegenschläge abgezogen, sonst keine Behauptung
+ const reply=(fen,u)=>JSON.parse(run(`JSON.stringify(replyExplain('${fen} - - 0 1','${u}'))`))
+ {const x=reply('6k1/8/8/3r4/8/8/3Q4/3K4 w','d1c1');assert.equal(x.text,'Nach Kc1 folgt Txd2. Die Dame auf d2 geht verloren.');assert.equal(x.line.join(),'d1c1,d5d2')}
+ assert.equal(reply('6k1/5ppp/8/8/8/8/r4PPP/1R4K1 w','b1c1'),null,'gedeckte Grundreihe')
+ assert.match(reply('1r4k1/5ppp/8/8/8/4P3/5PPP/6K1 w','e3e4').text,/^Nach e4 folgt Tb1# und das ist matt\.$/)
+ assert.equal(reply('r5k1/5ppp/8/8/8/8/5PPP/1R4K1 w','b1b7'),null,'Der Turm kehrt nach b1 zurück, kein Matt')
+ assert.equal(reply('6k1/1p6/n7/8/8/8/8/R5K1 w','a1a6').text,'Nach Txa6 folgt bxa6. Der Turm auf a6 geht verloren.')
+ assert.equal(reply('6k1/1p6/r7/8/8/8/8/R5K1 w','a1a6'),null,'Turmtausch ist kein Verlust')
+ assert.equal(reply('6k1/8/n7/8/8/8/8/R5K1 w','a1a6'),null,'ohne Deckung keine Behauptung')
+ assert.equal(reply('6k1/1p6/8/2P5/8/8/8/6K1 w','c5c6'),null,'Ein einzelner Bauer reicht nicht')
+ for(const id of ['erna','gustav','theo','irina','fridolin'])assert.match(run(`mentorRetry('1r4k1/5ppp/8/8/8/4P3/5PPP/6K1 w - - 0 1','e3e4','${id}')`),/Tb1#/,id)
  // Falscher Zug in der Lernprobe: Erklärung, keine doppelte Buchung, neuer Versuch
  run("HJ.s.study={};ls.set('ot-training-events',JSON.stringify({seq:0,items:[]}));studyStart('erna')")
  {const v=run('STUDY.id'),fr=v==='save'?['a6','c6']:['a4','c4'],att=v==='save'?'b7':'b3'
