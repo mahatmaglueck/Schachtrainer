@@ -17,7 +17,7 @@
 - „Heute“: Deine nächste Aufgabe füllt auf dem Handy die ganze Breite. Ein Pfeil zeigt, wenn dahinter weitere warten.
 - „Spielen“ beginnt mit einem großen Bild deines nächsten Gegners aus der Geschichte und führt genau dorthin. Eine laufende Partie steht vorn in der Reihe „Bots“.
 - „Reise“: Tippe auf deinen Helden, und du bist mitten in der Szene, die gerade dran ist. Die Kachel unter der Karte entfällt, die Karte ist dafür größer.
-- Profil: Überblick, Partien und Üben stehen jetzt als drei Reihen untereinander statt hinter Reitern, bei dir und bei allen anderen. Deine letzten Partien sind Karten mit Stellung, Ergebnis und Datum. Aus der Analyse führt „Zurück zum Profil“ zur selben Karte.
+- Profil: Überblick, Partien und Üben stehen jetzt als drei Reihen untereinander statt hinter Reitern, bei dir und bei allen anderen. Deine letzten Partien sind Karten mit Stellung, Ergebnis und Datum. Aus der Analyse führt „Zurück zum Profil“ zur selben Karte, auch die Reihe steht wieder dort.
 - Beim Öffnen deines Profils bleiben die bekannten Werte stehen, während neue geladen werden.
 - Live gegen Lichess-Gegner spielen, direkt in der Nextcloud: unter „Spielen → Plattformen → Lichess“ einen Gegner suchen oder jemanden herausfordern. Mit Uhr, Remis, Aufgeben und automatischem Wiederverbinden. Während der Partie sind Trainer, Tipps, Engine und alle anderen Bereiche gesperrt, danach kannst du sie analysieren.
 - Spielkonten: Mit einem Klick bei Lichess anmelden. Dein Passwort gibst du nur auf lichess.org ein, die Freigabe liegt verschlüsselt in deiner Nextcloud und gilt auf allen deinen Geräten. Dein Lichess-Name wird übernommen. Trennen geht jederzeit.

@@ -62,9 +62,14 @@ function prRows(root,B){
  return `<div class="tdcolumns prRows">${[['Over','pr.tab.over',cards],['Games','pr.games',B.list||[]],['Train','pr.tab.train',B.tasks||[]]].map(([id,t,items])=>tdGroup(root+id,T(t),items,true)).join('')}</div>`
 }
 // Analyse einer Partie aus einem Profil. „Zurück“ öffnet dasselbe Profil an derselben Karte.
-function prGameOpen(id,root,open,y=window.scrollY){
+const prPos=el=>{const pos={};tdShelfSave(el,pos);return pos}
+function prGameOpen(id,root,open,y=window.scrollY,pos=prPos($(root))){
  pvAnalyse(id)
- pvBackTo(()=>{open();window.scrollTo(0,y);$(root)?.querySelector(`[data-prgame="${id}"]`)?.focus({preventScroll:true})})
+ pvBackTo(()=>{
+  open()
+  // Erst die Breite des Analysebretts zurücknehmen, sonst passt der Wischstand nicht mehr.
+  blLayout();for(const k in pos){const s=$(k)?.querySelector('.tdShelf');if(s)s.scrollLeft=pos[k]}
+  window.scrollTo(0,y);$(root)?.querySelector(`[data-prgame="${id}"]`)?.focus({preventScroll:true})})
 }
 const PR_SHELF={},prShelf=key=>PR_SHELF[key]||={}
 const PR_FEW=8
@@ -309,8 +314,8 @@ function prBind(w,D,B){
  on('[data-prtrain]',b=>prTrain(D,b.dataset.prtrain,w))
  on('[data-prload]',()=>prLoad(D))
  on('[data-prgame]',b=>{
-  const from=view,tab=PRT[D.key],id=+b.dataset.prgame,y=window.scrollY
-  close();prGameOpen(id,'cpw',()=>{setView(from);cpOpen(D.key,tab)},y)
+  const from=view,tab=PRT[D.key],id=+b.dataset.prgame,y=window.scrollY,pos=prPos(w)
+  close();prGameOpen(id,'cpw',()=>{setView(from);cpOpen(D.key,tab)},y,pos)
  })
  on('[data-prplay]',b=>{
   const i=+b.dataset.prplay,g=PR_GAMES.get(D.key).games[i],from=view,tab=PRT[D.key]
