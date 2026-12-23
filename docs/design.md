@@ -498,7 +498,9 @@ Alle geprüften Quellen müssen ohne historische Ausnahmen bestehen. Die Palette
 
 Der Browserlauf lädt die gebaute Oberfläche mit Testdaten. Für Heute, Trainingsübersicht, Übungsbrett, Spielauswahl mit Bots, Freunden und Plattformen, Spieleinrichtung, Spielpartie, Reisekarte, Kapitel mit Minispielen, Minispiel-Erststart, Minispielbrett, Profil ohne und mit Vergleichswerten, Meine Partien, Analyseüberblick, Übungsstellung und Lösung entstehen 102 Aufnahmen bei 390, 768 und 1280 px in Hell und Dunkel. Geprüft werden unter anderem die Seitenbreite, ausgewählte Tippflächen, sichtbare Hauptaktionen je direkter Gruppe und das Überlappen der Kartensteuerung. Die Bilder allein entscheiden nicht über die Freigabe.
 
-Im GitHub-Lauf das Artefakt **design-…** herunterladen, entpacken und `index.html` öffnen. Die Galerie zeigt helle und dunkle Varianten nebeneinander. Vor dem Zusammenführen mit dem letzten Stand und mit einer bestehenden Ansicht vergleichen. Insbesondere Textumbruch, Fokus, Kontrast, Knopfreihen und den nächsten Schritt kontrollieren. Neue Dialoge, seltene Spielzustände und das Turnier zusätzlich manuell prüfen.
+Auf GitHub laufen Tests und Ansichten in vier Gruppen gleichzeitig (`tests/gruppen.cjs`). Jede Datei `tests/*-browser.cjs` läuft von selbst mit. Eine Gruppe allein: `node tests/design-browser.cjs --teil 2/4`. Am Ende steht, welcher Test wie lange gebraucht hat.
+
+Im GitHub-Lauf die vier Artefakte **design-…** herunterladen, entpacken und je `index.html` öffnen. Die Galerie zeigt helle und dunkle Varianten nebeneinander. Vor dem Zusammenführen mit dem letzten Stand und mit einer bestehenden Ansicht vergleichen. Insbesondere Textumbruch, Fokus, Kontrast, Knopfreihen und den nächsten Schritt kontrollieren. Neue Dialoge, seltene Spielzustände und das Turnier zusätzlich manuell prüfen.
 
 
 ### Abnahme für jede Änderung der Oberfläche
