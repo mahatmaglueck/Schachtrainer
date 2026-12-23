@@ -24,7 +24,6 @@ function setView0(v){
  if(view==='mini'&&v!=='mini'){
   MGS.rid++
   mode='learn'
-  $('mgOpponent').replaceChildren()
  }
  OTRAIN=null;
  try{if(view=='spiel'&&v!='spiel'){spSave();vgRestore()}}catch(e){stErr(e)}
@@ -72,6 +71,7 @@ if(location.hash.startsWith('#review=')){
 {const m=/match=(\d+)/.exec(location.hash);if(m)setTimeout(()=>mtOpen(+m[1]),300)}
 {const m=/go=([a-z]+)/.exec(location.hash);if(m)setTimeout(()=>{try{const g=m[1];
  if(g=='imp'){goPartien()}
+ else if(g=='acc'){goPartien();gTab('acc')}
  else if(['sync','exp'].includes(g)){if(view!='game')setView('game');setTimeout(()=>$(g=='sync'?'zsync':'zexp').click(),200)}
  else if(g=='expo')$('zexpo').click();
  else if(g=='reset'){try{stgResetAsk()}catch(e){stErr(e)}}

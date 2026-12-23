@@ -63,7 +63,7 @@ module.exports=async function profiles(browser,out){
    assert.equal(await cards('#cpw'),'strength,open,tac,end');assert.equal(await p.locator('#cpw [data-pr=manage]').count(),1);assert.deepEqual(asked,[],'Ohne Knopfdruck keine Abfrage')
    assert.match(await p.locator('#cpw [data-pr=find]').innerText(),/Rochiert früher/);await card('#cpw','tac')
    await fits('#cpw','Spieler');await clean('#cpw');await shot('spieler')
-   await p.locator('#cpw [data-prload]').click();await p.locator('#cpw .tdCard[data-prplay]').first().waitFor()
+   await p.locator('#cpw [data-pract=look]').click();await p.locator('#cpw .tdCard[data-prplay]').first().waitFor()
    assert.equal(await count('#cpw [data-prload]'),0);assert.equal(await p.evaluate(()=>document.activeElement.id),'cpGamesH','Der Fokus bleibt bei den Partien')
    assert.equal(asked.length,1);assert.equal(await p.locator('#cpw [data-prplay]').count(),2);await fits('#cpw','Partien')
    if(full){
@@ -81,6 +81,11 @@ module.exports=async function profiles(browser,out){
     await p.evaluate(()=>{SPV.eng='ok';engHint=()=>{SPV.eng='ok'};cpOpen('b7')});await p.locator('#cpw .prSource').click()
     await p.locator('#personw #bname').waitFor();assert.equal(await p.locator('#bname').inputValue(),'MeisterMuster')
     await p.evaluate(()=>$('personw').__close())
+    // Auswertung: Punkte je Farbe aus allen Partien, Fehler nur aus analysierten. Ein Matt gegen ihn zählt als Patzer.
+    const stats=await p.evaluate(()=>{const g=(side,score,ev)=>({side,score,opp:'x',at:1,end:'rook',elo:1700,d:{opening:side==='w'?'Italian Game: a':'French Defense: b',eval:ev}}),G=[g('w','1',[20,30,'#-3',-900]),g('w','½'),g('b','0',[10,900,900,900])]
+     PR_GAMES.set('b7',{games:G});const S=prStats(G);return[S.n,S.w,S.d,S.l,S.pct('w'),S.pct('b'),S.an,S.moves,S.blun,S.top('w')]})
+    assert.deepEqual(stats,[3,1,1,1,75,0,2,4,2,'Italian Game · 2'])
+    await p.evaluate(()=>cpOpen('b7'));assert.match(await p.locator('#cpw [data-pr=find]').innerText(),/Weiß 75 % der Punkte, mit Schwarz 0 %/);assert.equal(await count('#cpw .prGet'),0,'Nach dem Laden kein Knopf mehr');assert.match(await card('#cpw','strength'),/Letzte 3 Partien/);await p.keyboard.press('Escape')
     // Üben startet im Gegner-Training mit der gewählten Aufgabe
     for(const [k,want] of [['explore','explore'],['quiz:w','quiz'],['rep:b','rep']]){
      await p.evaluate(()=>cpOpen('lotte'));await p.locator('#cpw [data-prtrain="'+k+'"]').click()
@@ -89,7 +94,7 @@ module.exports=async function profiles(browser,out){
     await p.evaluate(()=>cpOpen('ben'));await p.locator('#cpw [data-pract=play]').click();assert.equal(await p.evaluate(()=>view+'|'+SPV.d.c),'spiel|ben')
     // Ausfall: verständliche Meldung, erneuter Versuch möglich
     await p.evaluate(()=>{PR_GAMES.clear();PF.pause.lichess=Date.now()+9e4;cpOpen('b7')});await p.locator('#cpw [data-prload]').click()
-    await p.waitForFunction(()=>document.querySelector('#cpw [data-prload] .hot'));await tab('#cpw','games');await p.locator('#cpw [role=alert]').waitFor();assert.equal(await p.locator('#cpw [data-prload]').count(),1)
+    await p.locator('#cpw .prGet [role=alert]').waitFor();assert.equal(await p.locator('#cpw [data-prload]').count(),1);assert.equal(await p.locator('#cpw [data-prload]').isEnabled(),true)
     await p.keyboard.press('Escape')
    }
    // Trainer: nur der Kopf und seine Worte, also keine Reihen
@@ -115,11 +120,12 @@ module.exports=async function profiles(browser,out){
    await p.locator('#sw [data-v="trainer"]').click();await p.locator('#prMine').waitFor({state:'visible'});assert.equal(await p.evaluate(()=>PV.on),false,'Der Reiter Profil führt zum Überblick')
    if(full){
     // Spruch an Ort und Stelle, Erfolge gestapelt, Import als Seite
+    assert.match(await p.locator('#prMotto').innerText(),/Spruch des Tages/);await p.locator('#prMotto').click();await p.locator('#cpq').fill('Verworfen');await p.keyboard.press('Escape');assert.match(await p.locator('#prMotto').innerText(),/Spruch des Tages/)
     await p.locator('#prMotto').click();await p.locator('#cpq').fill('Ich <b>opfere</b> gern.');await p.keyboard.press('Enter')
-    assert.equal(await p.locator('#tvgrid .cpq').innerText(),'Ich <b>opfere</b> gern.');assert.equal(await p.evaluate(()=>document.activeElement.id),'prMotto')
+    assert.equal(await p.locator('#tvgrid .cpq q').innerText(),'Ich <b>opfere</b> gern.');assert.equal(await p.evaluate(()=>document.activeElement.id),'prMotto')
     await p.locator('#prMine [data-prcard=wins]').click();await p.locator('#tvc-ach').click();await p.locator('#achw .ach').first().waitFor();await fits('#achw','Erfolge')
     await p.keyboard.press('Escape');assert.ok(await p.locator('#prCard #tvtro').isVisible(),'Zurück eine Stufe');await p.keyboard.press('Escape');assert.ok(await p.locator('#prMine').isVisible())
-    await p.locator('#tvgrid [data-prsrc]').click();assert.equal(await p.evaluate(()=>PV.on),true,'Quelle führt zu den Spielkonten');assert.ok(await p.locator('#impw #gli').isVisible());assert.equal(await p.locator('.cedw:not(.hide)').count(),0)
+    await p.locator('#tvgrid [data-prsrc]').click();assert.equal(await p.evaluate(()=>PV.on),true,'Quelle führt zu den Spielkonten');assert.ok(await p.locator('#impw #gcc').isVisible());assert.equal(await p.locator('.cedw:not(.hide)').count(),0)
     await p.locator('#impx').click();assert.ok(await p.locator('#pview').isVisible())
    }
    assert.deepEqual(errors,[])

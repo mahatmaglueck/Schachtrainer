@@ -102,30 +102,129 @@ function mgResult(id,g,last,die){
  return null}
 /* Aussetzen (Würfelschach): Zugrecht wechselt, en passant verfällt */
 function mgPass(g){const f=g.fen().split(' ');f[1]=f[1]=='w'?'b':'w';f[3]='-';g.load(f.join(' '))}
-/* ---------- Gegner: kleine Suche mit Bewertung je Spiel ---------- */
-function mgEval(id,g,c){
- const b=g.board();let s=0;
- for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=b[r][f];if(!p)continue;const sg=p.color==c?1:-1;let v=MG_PV[p.type];
-  if(id=='bauern'&&p.type=='p'){const adv=p.color=='w'?6-r:r-1;v+=adv*adv*12;
-   let free=true;const dir=p.color=='w'?-1:1;for(let rr=r+dir;rr>=0&&rr<8;rr+=dir)for(const ff of[f-1,f,f+1])if(ff>=0&&ff<8){const q=b[rr][ff];if(q&&q.type=='p'&&q.color!=p.color)free=false}
-   if(free)v+=40+adv*25}
-  if(id=='huegel'&&p.type=='k'){const d=Math.max(Math.abs(3.5-f),Math.abs(3.5-r))-.5;v-=d*(25+ (32-mgCount(g,'w')-mgCount(g,'b'))*3)}
-  s+=sg*v}
- return s}
-/* Zug des Gegners. lvl 1–3 aus der Stärke der Figur (Elo). Im Würfelschach nur mit der gewürfelten Figur. */
+/* ---------- Gegner: kleine Suche mit Bewertung je Spiel ----------
+   Sechs Stufen, von der schwächsten bis zur stärksten Figur. deep = Suchtiefe in Halbzügen, calm = Schlagfolgen bis zur Ruhe zu Ende rechnen,
+   off = so viel schlechter darf der gewählte Zug sein, slip = so oft spielt er wie Lotte. Höchstens MG_MS je Zug.
+   Gerechnet wird auf einem eigenen Zahlenbrett (8 × 16 Felder), weil chess.js für tiefere Suchen zu langsam ist.
+   Die erlaubten Züge selbst kommen immer von chess.js. */
+const MG_LV=[{deep:1,off:60,slip:0},{deep:2,off:45,slip:.3},{deep:2,calm:1,off:20,slip:.1},{deep:3,calm:1,off:10,slip:0},{deep:4,calm:1,off:4,slip:0},{deep:8,calm:1,off:0,slip:0}],MG_MS=900
+const MG_V=[0,100,300,310,500,900,20000],MG_T='.pnbrqk',MG_WIN=1e6
+const MG_STEP={2:[-33,-31,-18,-14,14,18,31,33],3:[-17,-15,15,17],4:[-16,-1,1,16],5:[-17,-16,-15,-1,1,15,16,17],6:[-17,-16,-15,-1,1,15,16,17]}
+const mgHill=q=>q===51||q===52||q===67||q===68
+function mgBrain(id,g,L){
+ const B=new Int8Array(128),me=g.turn()==='w'?1:-1,stop=performance.now()+MG_MS,dice=id==='wuerfel',pawns=id==='bauern'
+ let ep=-1,nodes=0
+ g.board().forEach((r,y)=>r.forEach((p,x)=>{if(p)B[y*16+x]=MG_T.indexOf(p.type)*(p.color==='w'?1:-1)}))
+ const at=k=>(8-k[1])*16+k.charCodeAt(0)-97
+ {const e=g.fen().split(' ')[3];if(e!=='-')ep=at(e)}
+ // Züge ohne Schachprüfung: Wer seinen König schlagen lässt, verliert ihn in der Suche. Rochade spielt nur chess.js.
+ const gen=(c,calm)=>{
+  const out=[]
+  for(let q=0;q<120;q++){
+   if(q&8){q+=7;continue}
+   const p=B[q]*c
+   if(p<=0)continue
+   if(p===1){
+    const f=q-16*c
+    if(!(f&136)&&!B[f]){
+     if(!calm||f<16||f>=112)out.push([q,f,0])
+     const h=f-16*c
+     if(!calm&&(q>>4)===(c>0?6:1)&&!B[h])out.push([q,h,0])
+    }
+    for(const t of [f-1,f+1])if(!(t&136)&&(B[t]*c<0||t===ep))out.push([q,t,B[t]?-B[t]*c:1])
+    continue
+   }
+   for(const d of MG_STEP[p])for(let t=q+d;!(t&136);t+=d){
+    if(B[t]*c>0)break
+    if(B[t]||!calm)out.push([q,t,-B[t]*c||0])
+    if(B[t]||p===2||p===6)break
+   }
+  }
+  return out.sort((a,b)=>MG_V[b[2]]-MG_V[a[2]])
+ }
+ const hit=(q,c)=>gen(c,true).some(m=>m[1]===q)
+ // Wert aus Sicht von me
+ const value=()=>{
+  let s=0,n=0
+  for(let q=0;q<120;q++){
+   if(q&8){q+=7;continue}
+   const p=B[q]
+   if(!p)continue
+   n++
+   const c=p>0?1:-1,t=p*c,y=q>>4,x=q&7;let v=MG_V[t]
+   if(pawns){
+    const a=c>0?6-y:y-1;let free=true
+    v+=a*a*12
+    for(let r=y-c;r>=0&&r<8&&free;r-=c)for(let f=x-1;f<x+2;f++)if(f>=0&&f<8&&B[r*16+f]*c<0){free=false;break}
+    if(free)v+=40+a*25
+   }else if(t<6)v+=(t===1?3*(c>0?6-y:y-1):4*(3.5-Math.max(Math.abs(3.5-x),Math.abs(3.5-y))))|0
+   s+=c*v
+  }
+  if(id==='huegel')for(let q=0;q<120;q++)if(!(q&136)&&Math.abs(B[q])===6)s-=(B[q]>0?1:-1)*(Math.max(Math.abs(3.5-(q&7)),Math.abs(3.5-(q>>4)))-.5)*(25+(32-n)*3)
+  return s*me
+ }
+ // Zug ausführen, run aufrufen, zurücknehmen. Sofortiger Gewinn oder Verlust beendet den Zweig.
+ const play=(m,c,deep,run)=>{
+  const [q,t]=m,p=B[q],x=B[t],e=ep,promo=Math.abs(p)===1&&(t<16||t>=112),by=Math.abs(p)===1&&t===ep&&!x?t+16*c:-1,y=by<0?0:B[by],w=c===me?1:-1
+  if(Math.abs(x)===6)return w*(MG_WIN+deep)
+  if(pawns&&promo)return w*(MG_WIN+deep)
+  B[t]=promo?5*c:p;B[q]=0;if(by>=0)B[by]=0
+  ep=Math.abs(p)===1&&Math.abs(t-q)===32?(t+q)/2:-1
+  const v=id==='huegel'&&Math.abs(p)===6&&mgHill(t)&&!hit(t,-c)?w*(MG_WIN+deep):run()
+  B[q]=p;B[t]=x;if(by>=0)B[by]=y;ep=e
+  return v
+ }
+ const calm=(c,a,b,n)=>{
+  const w=c===me,v=value()
+  if(w){if(v>a)a=v}else if(v<b)b=v
+  if(a>=b||!n)return w?a:b
+  for(const m of gen(c,true)){
+   const r=play(m,c,0,()=>calm(-c,a,b,n-1))
+   if(w){if(r>a)a=r}else if(r<b)b=r
+   if(a>=b)break
+  }
+  return w?a:b
+ }
+ const look=(c,deep,a,b)=>{
+  if(!(++nodes&255)&&performance.now()>stop)throw mgBrain
+  // Beim Würfeln passt die nächste Figur meist nicht. Schlagfolgen zu Ende zu rechnen, macht dort schwächer.
+  if(deep<1)return L.calm&&!dice?calm(c,a,b,pawns?2:6):value()
+  const w=c===me,ms=gen(c)
+  if(dice){
+   // Beste Antwort je Wurf, im Mittel. Ohne Zug mit dieser Figur setzt man aus.
+   const by=Array(7).fill(null)
+   for(const m of ms){const t=Math.abs(B[m[0]]),v=play(m,c,deep,()=>look(-c,deep-1,-Infinity,Infinity)),z=Math.max(-4000,Math.min(4000,v));if(by[t]===null||(w?z>by[t]:z<by[t]))by[t]=z}
+   const idle=value();return by.slice(1).reduce((x,v)=>x+(v??idle),0)/6
+  }
+  if(!ms.length)return pawns?(w?-1:1)*(MG_WIN+deep):0
+  let best=w?-Infinity:Infinity
+  for(const m of ms){
+   const v=play(m,c,deep,()=>look(-c,deep-1,a,b))
+   if(w){if(v>best)best=v;if(v>a)a=v}else{if(v<best)best=v;if(v<b)b=v}
+   if(a>=b)break
+  }
+  return best
+ }
+ return (m,deep)=>play([at(m.from),at(m.to),0],me,deep,()=>look(-me,deep-1,-Infinity,Infinity))
+}
 function mgBotMove(id,g,lvl,die){
- const c=g.turn(),ms=mgMoves(id,g,die);if(!ms.length)return null;
- const depth=id=='wuerfel'?1:(lvl>=2?2:1);
- const sc=ms.map(m=>{g.move(m);const r=mgResult(id,g,m,die);let v;
-  if(r)v=r=='d'?0:(r==c?1e6:-1e6);
-  else{v=mgEval(id,g,c);
-   if(depth>1){let worst=Infinity;const rs=mgMoves(id,g);for(const q of rs){g.move(q);const r2=mgResult(id,g,q);const e=r2?(r2=='d'?0:(r2==c?1e6:-1e6)):mgEval(id,g,c);g.undo();if(e<worst)worst=e;if(worst<=-1e6)break}if(rs.length)v=worst}
-   else if(id=='wuerfel'||lvl<2){/* hängende Figur vermeiden: billigster Gegenschlag auf das Zielfeld */
-    const caps=g.moves({verbose:true}).filter(q=>q.to==m.to);if(caps.length)v-=MG_PV[m.piece]*(lvl<2?.5:.9)}}
-  g.undo();return{m,v}});
- sc.sort((a,b)=>b.v-a.v);
- const top=lvl<2?sc.filter(x=>x.v>=sc[0].v-60).slice(0,4):lvl<3?sc.filter(x=>x.v>=sc[0].v-25).slice(0,3):sc.filter(x=>x.v>=sc[0].v-5);
- return top[Math.floor(Math.random()*top.length)].m}
+ const c=g.turn(),all=mgMoves(id,g,die)
+ if(!all.length)return null
+ lvl=Math.min(MG_LV.length,Math.max(1,lvl))
+ let L=MG_LV[Math.floor(lvl)-1+(Math.random()<lvl%1?1:0)]
+ if(L.slip&&Math.random()<L.slip)L=MG_LV[0]
+ // Ein Zug, der sofort entscheidet, zählt nach den Regeln von chess.js.
+ let sc=all.map(m=>{g.move(m);const r=mgResult(id,g,m,die);g.undo();return{m,end:r?r==='d'?0:(r===c?1:-1)*2*MG_WIN:null,v:0}})
+ const won=sc.find(x=>x.end>0)
+ if(won)return won.m
+ const rate=mgBrain(id,g,L),max=id==='wuerfel'?Math.min(2,L.deep):L.deep
+ for(let deep=1;deep<=max;deep++)try{
+  sc=sc.map(x=>({...x,v:x.end??rate(x.m,deep)})).sort((a,b)=>b.v-a.v)
+  if(Math.abs(sc[0].v)>=MG_WIN)break
+ }catch(e){if(e!==mgBrain)throw e;break} // Zeit um: Es zählt die letzte ganz gerechnete Tiefe.
+ const top=sc.filter(x=>x.v>=sc[0].v-L.off).slice(0,4)
+ return top[Math.floor(Math.random()*top.length)].m
+}
 /* ---------- Fortschritt ---------- */
 function mgState(id){HJ.s.mg=HJ.s.mg||{};return HJ.s.mg[id]=HJ.s.mg[id]||{w:0,st:0,best:0}}
 function mgChIdx(id){return HCH.findIndex(c=>c.id==MG[id].ch)}
@@ -135,9 +234,14 @@ function mgOpen(id){
  const cur=a?HCH.findIndex(c=>c.id==a.ch):HCH.length;
  return mgChIdx(id)<=cur}
 function mgStars(id){return(HJ.s.mg&&HJ.s.mg[id]&&HJ.s.mg[id].st)||0}
-/* Gegner: Figuren der Geschichte, die schon freigeschaltet sind. Stärke aus ihrer Elo. */
-function mgOpps(){return CHARS.filter(c=>!c.hid&&!(typeof hjLocked=='function'&&hjLocked(c.id)))}
-const mgLvl=c=>!c||c.elo<800?1:c.elo<1300?2:3;
+/* Gegner nach Stärke: erst Lotte, dann die nächsten der Reise. Nach jedem Sieg kommt der nächste (st.lv), die Stufen 1 bis 6
+   verteilen sich gleichmäßig. Zwischenwerte mischen zwei Stufen, so ist jede Figur stärker als die davor.
+   Nach einer Niederlage bleibt er. In der Höhle steht einmal dein Schatten davor, so erzählt es die Geschichte. */
+function mgLadder(id){
+ const all=CHARS.filter(c=>!c.hid&&c.id!=='schatten').sort((a,b)=>a.elo-b.elo).map((c,i,L)=>({c,lvl:1+i/Math.max(1,L.length-1)*(MG_LV.length-1)})),me=CHARS.find(c=>c.id===MG[id].opp)
+ return me?.id==='schatten'?[{c:me,lvl:1},...all]:all
+}
+function mgNow(id){const L=mgLadder(id),i=Math.min(L.length-1,Math.max(0,HJ.s.mg?.[id]?.lv|0));return{...L[i],i,n:L.length}}
 function mgChar(){return CHARS.find(c=>c.id==MGS.opp)||CHARS[0]}
 /* ---------- Spiel auf dem normalen Spielbrett (Modus 'mini') ---------- */
 const MGS={rid:0};
@@ -152,25 +256,25 @@ function mgDests(){const S=MGS,d=new Map();if(!mgMyTurn()||S.id=='wuerfel'&&!S.d
 function mgMarks(){const m={};if(MGS.id=='huegel')MG_CENTER.forEach(k=>m[k]='mghill');return m}
 const mgCo=(t,kind)=>{MGS.co=t;MGS.kind=kind||''};
 const mgSay=(k,ev)=>{const c=mgChar();MGS.say=fillSay(pickOne(sayList(c,k)),c,ev||null);SP.lastSay=MGS.say};
-function mgStart(id,oppId){
+function mgStart(id){
  const d=MG[id];if(!d)return;
  if(!mgOpen(id)){try{hjToast(stT(['Diese Station liegt weiter vorn auf deiner Reise.','This station lies further along your journey.']))}catch(e){}return}
- const ok=mgOpps().map(c=>c.id);let opp=oppId||ls.get('ot-mgopp-'+id,'')||d.opp;if(!ok.includes(opp))opp=ok.includes(d.opp)?d.opp:(ok[0]||CHARS[0].id);ls.set('ot-mgopp-'+id,opp);
+ const N=mgNow(id),opp=N.c.id
  if(view!=='mini'){setView('mini');window.scrollTo(0,0)}
  extEnter('mini');flip=false;prevKey=null;
  Object.assign(MGS,{id,g:new Chess(d.fen),opp,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
- MGS.lvl=mgLvl(mgChar());mgSay('start');
+ MGS.lvl=N.lvl;MGS.step=N;mgSay('start');
  // Figurenzeile aus der Story-Bibel, nur beim Standardgegner der Geschichte.
  if(d.line&&opp===d.opp)MGS.say=mgT(d.line);
  mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.']))+(d.tip?' '+stT(['Tipp:','Tip:'])+' '+mgT(d.tip):''));
- mgOpponent();draw()}
+ draw()}
 function mgQuit(){
  if(mode!=='mini')return
  const id=MGS.id
  MGS.rid++
  jrReturn('mini-'+id,'jrSide')
 }
-function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id,S.opp)}
+function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id)}
 function mgTap(n){const S=MGS;if(!mgMyTurn())return;
  if(S.id=='wuerfel'&&!S.die){mgCo(stT(['Erst würfeln – unten auf „Würfeln“ tippen.','Roll first – tap “Roll” below.']));draw();return}
  const ms=mgMoves(S.id,S.g,S.die);
@@ -220,11 +324,14 @@ function mgEnd(r,mv){
  if(r=='w'){
   const fast=S.mine<=d.fast,stars=fast?(c.elo>=900?3:2):1,old=st.st||0;
   st.w=(st.w||0)+1;if(stars>old)st.st=stars;if(!st.best||S.mine<st.best)st.best=S.mine;
+  // Der nächste Gegner ist stärker. Beim letzten bleibt es.
+  st.lv=Math.min(S.step.n-1,S.step.i+1);S.up=st.lv>S.step.i?mgLadder(S.id)[st.lv].c:null
   const xp=15+(stars>old?10*(stars-old):0);HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();
   mgSay('lose');S.stars=stars;
   let t=S.id=='ueberleben'?stT(['Überlebt! {n} Züge lang hast du gehalten.','Survived! You held out for {n} moves.']).replace('{n}',S.mine):stT(['Stark gespielt! Gewonnen in {n} eigenen Zügen.','Well played! You won in {n} moves of your own.']).replace('{n}',S.mine);
   if(!fast)t+=' '+stT(['Den zweiten Stern gibt es für einen Sieg in höchstens {n} Zügen.','The second star is for a win in at most {n} moves.']).replace('{n}',d.fast);
   else if(stars<3)t+=' '+stT(['Den dritten Stern gibt es für einen schnellen Sieg gegen einen stärkeren Gegner (ab 900).','The third star is for a quick win against a stronger opponent (900+).']);
+  t+=' '+(S.up?T('mg.next',{n:S.up.n,e:S.up.elo}):T('mg.top'))
   mgCo(t,'praise');
   try{hjToast(stT(['Minispiel gewonnen','Mini game won'])+': '+mgT(d.t),xp)}catch(e){}
   try{const sq=mv&&mv.to;if(sq)boardOk($('board'),sq)}catch(e){}}
@@ -248,16 +355,10 @@ function mgCardMain(){
  const my=mgMyTurn();
  const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`
   :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">'+esc(stT(['Du bist am Zug','Your move']))+'</span>';
- $('onum').textContent='';$('olabel').textContent=stT(['Du spielst Weiß','You play White']);
+ $('onum').textContent='';$('olabel').textContent=T('mg.step',{a:S.step.i+1,b:S.step.n});
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
  const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)} <span class="elo">≈ ${c.elo}</span></b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
- extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):stT(['Neu starten','Restart']),stT(['Beenden','Quit']),S.id=='wuerfel'&&my&&!S.die?'a':null);
+ extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),stT(['Beenden','Quit']),S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false;$('prepb').disabled=false}
-/* Gegnerwahl nur am aktiven Brett. Die Stationsliste gehört zur Reise. */
-function mgOpponent(){
- const el=$('mgOpponent'),d=MG[MGS.id]
- el.innerHTML=`<div class="gcard mgopp"><div class="gplayers">${esc(stT(['Gegner für {t}','Opponent for {t}']).replace('{t}',mgT(d.t)))}</div><div class="mgchips">${mgOpps().map(c=>`<button type="button" class="chip${c.id==MGS.opp?' on':''}" data-mgo="${c.id}" aria-pressed="${c.id==MGS.opp}"><span class="mgav"${hjAv(c.id)}>${c.e}</span>${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join('')}</div><p class="hint">${esc(stT(['Stärkere Gegner spielen genauer – ab 900 gibt es den dritten Stern.','Stronger opponents play more precisely – from 900 you can earn the third star.']))}</p></div>`
- el.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mgStart(MGS.id,b.dataset.mgo))
-}
 /* Karten und Reihen: siehe 43b-nebenabenteuer.js (nbCard, jrShelves) */

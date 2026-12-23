@@ -10,7 +10,7 @@ function gTab(tb){
  if(tb=='sync')syncOpen();
  pgBind($('impw'),document.activeElement,null,$('impx'))
  if(tb=='pgn'){$('gerr').textContent='';setTimeout(()=>$('gpgn').focus(),0)}
- if(tb=='acc'){$('glsetmsg').textContent='';liOpen();setTimeout(()=>$('gli').focus(),0)}
+ if(tb=='acc'){$('glsetmsg').textContent='';liOpen();setTimeout(()=>($('liOff')||$('liOn')||$('gcc')).focus(),0)}
 }
 /* Mehrere Partien in einem PGN trennen (z. B. White-Pawn-Export) */
 function splitPgn(txt){

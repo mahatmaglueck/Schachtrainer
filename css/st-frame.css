@@ -1152,9 +1152,6 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 @keyframes mgroll{0%{transform:rotate(-200deg) scale(.6);opacity:0}100%{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){.mgdie{animation:none}}
 .cgb cg-board square.mghill{background:color-mix(in srgb,var(--gold) 28%,transparent);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 70%,transparent)}
-.mgopp{margin-bottom:var(--sp-3)}.mgchips{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-2) 0}
-.mgchips .chip{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap)}.mgchips small{color:var(--mute);font-size:var(--fs-xs)}
-.mgchips .mgav{width:24px;height:24px;border-radius:var(--r-pill);background:var(--surf2) center/cover no-repeat;display:inline-grid;place-items:center;font-size:var(--fs-xs);overflow:hidden}.mgchips .mgav[data-av]{color:transparent}
 
 /* ===== Gegner-Training ===== */
 .gtbub{margin-left:0}.gtodo{margin:var(--sp-1) 0 0;padding-left:var(--sp-5)}.gtodo li{margin:var(--sp-1) 0}
@@ -1164,7 +1161,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .exst{margin:var(--sp-2) 0 0;font-size:var(--fs-s);color:var(--mute)}.exst .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
 .exbox{grid-column:1/-1;margin-top:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-m);background:var(--acc-soft)}.exbox p{margin:0 0 var(--sp-2);font-size:var(--fs-s)}.exbox small{color:var(--mute);font-size:var(--fs-xs)}
 
-/* ===== Vorgabe-Treppe ===== */.mgchips .chip.done{color:var(--ok)}.mgchips .chip .ic{width:16px;height:16px}
+/* ===== Vorgabe-Treppe ===== */
 
 /* ===== Rivalen ===== */
 .spside{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}.mterr .btn{min-height:var(--tap)}
@@ -1814,7 +1811,7 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 .spOrder,.spGames{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-2)}.spOrder li{display:flex;align-items:center;gap:var(--sp-2);background:var(--card);border-radius:var(--r-l);padding:var(--sp-2) var(--sp-3);box-shadow:var(--sh-1)}.spOrder li>span{flex:1;min-width:0;overflow-wrap:anywhere}.spOrder small{display:block;color:var(--mute)}
 #spPlatw .spOrder .btn{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.spOrder .ic{width:20px;height:20px}.spUp{transform:rotate(180deg)}
 .spAdd{display:grid;gap:var(--sp-3);max-width:480px}.spAdd label{display:grid;gap:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}.spAdd input{min-height:44px;font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}.spAdd .hint:empty{display:none}
-:is(#spPerson,#spPlatw) :is(.btn.pri,a.btn,#spAllGames){min-height:48px;width:min(100%,480px);display:flex;align-items:center;justify-content:center;text-decoration:none}
+#spPlatw .btn.pri{min-height:48px;width:min(100%,480px);display:flex;align-items:center;justify-content:center;text-decoration:none}
 .spGames{max-width:480px}.spGames li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
 /* Reise: Karte oben, darunter dieselben Reihen wie auf „Heute“ */
 .hview:has(#hjAtlas,.jrBook){max-width:1160px}.hview .trHead h2{outline:0}
@@ -1833,7 +1830,6 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 .nbGo{margin-top:var(--sp-4)}
 .nbGo .btn{width:100%;min-height:var(--tap)}
 .nbIntro .hjtitle:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
-.mgchips .chip:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 /* Kartenwerkzeuge: Name bei Tastaturfokus sichtbar (zusätzlich zu aria-label/title) */
 .landscape .zoom button,.landscape .pan{position:relative}
 .landscape .zoom button:focus-visible::after,.landscape .pan:focus-visible::after{content:attr(aria-label);position:absolute;left:50%;bottom:calc(100% + var(--sp-1));transform:translateX(-50%);white-space:nowrap;background:var(--ink);color:var(--bg);font-size:var(--fs-xs);font-weight:var(--fw-b);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s);pointer-events:none;z-index:5}
@@ -2049,7 +2045,7 @@ body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
 /* Mit Lichess verbinden (69-lichess.js) */
-#liBox{display:grid;justify-items:start;gap:var(--sp-2)}#liBox p,#liMsg{margin:0}#liBox .btn,#liLink:not(.hide){display:inline-flex;align-items:center;min-height:44px}#liMsg:not(:empty){margin-top:var(--sp-2);color:var(--ink)}#liLink{margin-top:var(--sp-2);text-decoration:none}#liLink+label{margin-top:var(--sp-4)}
+#liBox{display:grid;justify-items:start;gap:var(--sp-2)}#liBox p,#liMsg{margin:0}#liBox .btn,#liLink:not(.hide){display:inline-flex;align-items:center;min-height:44px}#liMsg:not(:empty){margin-top:var(--sp-2);color:var(--ink)}#liLink{margin-top:var(--sp-2);text-decoration:none}#gliautoRow{margin-top:var(--sp-2)}#gliautoRow+label{margin-top:var(--sp-4)}
 /* Live-Partie gegen Lichess-Gegner (70-lichess-partie.js) */
 .lgBar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:44px;padding:0 var(--sp-2)}.lgBar>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgBar small{color:var(--mute)}
 .lgCol{display:inline-block;width:12px;height:12px;margin-right:var(--sp-2);border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.lgCol.b{background:var(--art-black)}
@@ -2059,6 +2055,9 @@ body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder
 #lgSite{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-2);text-decoration:none}
 body:has(#lgBot:not(.hide)) #preprow button{min-height:44px}
 .bwrap:has(>#lgTop:not(.hide))>.zeval{display:none}
+/* Dein Spruch: antippen und ändern */
+#prMotto{display:block;min-height:44px;margin:0;padding:var(--sp-2) 0;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}#prMotto.none{color:var(--mute)}
+.prGet{display:grid;justify-items:start;gap:var(--sp-1);margin-bottom:var(--sp-4)}.prGet p{margin:0}.prGet .btn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}.prGet .ic{width:20px;height:20px}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

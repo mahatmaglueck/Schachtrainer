@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=9f05779a10">
+<link rel="stylesheet" href="__STCSS__?v=859d364f69">
 </head><body><main>
 
 <div class="head" id="head">
@@ -152,7 +152,6 @@
 
  <div class="info" id="info">
  <div class="seg sub tsub lsub" data-vw="auto man taktik endspiel"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
- <div id="mgOpponent" data-vw="mini" class="hide"></div>
  <div id="spielbox" data-vw="spiel">
   <div class="sphead" id="sphead"><h2 class="pvh" id="sph" tabindex="-1">Spielen</h2><button type="button" class="btn hide" id="spsetx">Zur Übersicht</button></div>
   <div id="so-friends" class="hide"></div>
@@ -217,14 +216,14 @@
  <div class="ced-b">
  <div id="gt-acc" class="hide">
   <div class="gsec">
-   <p class="hint">Trag deinen Namen bei Lichess oder Chess.com ein. Holen kannst du die Partien danach unter „Meine Partien“.</p>
+   <p class="hint" data-i18n="acc.hint"></p>
    <div id="glset" class="glset">
     <p class="hint" data-ui="caption">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
     <div id="liBox"></div>
     <p class="hint" id="liMsg" role="status"></p>
     <a class="btn hide" id="liLink" href="https://lichess.org/account/oauth/token" target="_blank" rel="noopener noreferrer" data-i18n="li.manage"></a>
-    <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
-    <label class="glauto"><input type="checkbox" id="gliauto"> <span>Beim Öffnen automatisch holen</span></label>
+    <input type="hidden" id="gli">
+    <label class="glauto" id="gliautoRow"><input type="checkbox" id="gliauto"> <span>Beim Öffnen automatisch holen</span></label>
     <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
     <label class="glauto"><input type="checkbox" id="gccauto"> <span>Beim Öffnen automatisch holen</span></label>
     <p class="hint">Dein Browser fragt den Anbieter höchstens alle 12 Stunden automatisch ab. Die Partien werden in deiner Nextcloud gespeichert.</p>
@@ -2186,8 +2185,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:6e1dcdde41-->
-<script nonce="__NONCE__" src="__STJS__?v=4e9e921056"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:b2b4bf3410-->
+<script nonce="__NONCE__" src="__STJS__?v=9cf42f7499"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

@@ -2,10 +2,10 @@
 // Aufruf: node --test tests/minispiele.test.cjs
 const test=require('node:test'),assert=require('node:assert'),fs=require('fs'),vm=require('vm'),path=require('path');
 const R=path.join(__dirname,'..');
-const ctx={console,Math,JSON,setTimeout,EXTM:[],extG(){},extTap(){},extCard(){},$:()=>({onclick:null}),hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
+const ctx={console,Math,JSON,performance,setTimeout,EXTM:[],extG(){},extTap(){},extCard(){},$:()=>({onclick:null}),hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(R+'/src/vendor/chess.js','utf8').replace(/^export\s+/m,'')+'\nthis.Chess=Chess;',ctx);
-vm.runInContext(fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{MG,mgMoves,mgResult,mgPass,mgBotMove});',ctx);
+vm.runInContext(fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{MG,mgMoves,mgResult,mgPass,mgBotMove,mgLadder});',ctx);
 const {Chess,MG,mgMoves,mgResult,mgPass,mgBotMove}=ctx;
 test('Bauernkloppe: Start hat 16 Züge, Umwandlung gewinnt',()=>{
  const g=new Chess(MG.bauern.fen);assert.strictEqual(mgMoves('bauern',g).length,16);
@@ -27,3 +27,12 @@ test('Vorteil verwerten: Remis zählt als Niederlage; Überleben: Remis besteht'
  const g=new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1');assert.ok(g.in_stalemate());
  assert.strictEqual(mgResult('vorteil',g,null),'b');assert.strictEqual(mgResult('ueberleben',g,null),'w');
  assert.strictEqual(mgMoves('vorteil',new Chess(MG.vorteil.fen)).length,20)});
+test('Sechs Stufen: jede höhere gewinnt öfter gegen die niedrigere',()=>{
+ // Bauernkloppe rechnet am schnellsten. Seiten wechseln, damit der Anzug nicht entscheidet.
+ const duel=(hi,lo,n)=>{let w=0;for(let k=0;k<n;k++){const g=new Chess(MG.bauern.fen),a=k%2?'w':'b';let r=null
+  while(!r){const m=mgBotMove('bauern',g,g.turn()===a?hi:lo);if(!m){r=g.turn()==='w'?'b':'w';break}g.move(m);r=mgResult('bauern',g,m)}if(r===a)w++}return w/n}
+ for(const [hi,lo] of [[3,1],[5,2],[2.5,1]])assert.ok(duel(hi,lo,30)>.6,hi+' gegen '+lo)});
+test('Leiter: aufsteigend, keine zwei gleich, in der Höhle zuerst der Schatten',()=>{
+ const C=[['vera',1900],['lotte',600],['schatten',1300],['geheim',100,1],['ben',900]].map(([id,elo,hid])=>({id,elo,hid}));ctx.CHARS.splice(0,99,...C)
+ const L=ctx.mgLadder('bauern');assert.deepStrictEqual([...L.map(x=>x.c.id)],['lotte','ben','vera']);assert.deepStrictEqual([...L.map(x=>x.lvl)],[1,3.5,6])
+ assert.strictEqual(ctx.mgLadder('ueberleben')[0].c.id,'schatten')});
