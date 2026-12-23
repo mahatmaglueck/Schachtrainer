@@ -776,6 +776,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./ordnung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gegner ordnen',e.stack])}
   if(!process.env.ONLY)try{await require('./ki-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['KI-Erklärung',e.stack])}
   if(!process.env.ONLY)try{await require('./kalender-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reisekalender',e.stack])}
+  if(!process.env.ONLY)try{await require('./vorlesen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Vorlesen',e.stack])}
   if(!process.env.ONLY)try{await require('./heute-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Heute',e.stack])}
   if(!process.env.ONLY)try{await require('./spielen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielen',e.stack])}
   if(!process.env.ONLY)try{await require('./trainieren-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Trainieren',e.stack])}

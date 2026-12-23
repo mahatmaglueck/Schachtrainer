@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Vorlesen: Die Sprechliste sagt, was auf dem Bildschirm steht, und die Aufnahme bezahlt nichts doppelt."""
+import contextlib
+import io
+import json
+import os
+import pathlib
+import re
+import sys
+import tempfile
+import unittest
+
+R = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(R / "tools/stimmen"))
+import aufnehmen
+import liste as L
+
+QUELLE = (R / "src/app/30-held-basis.js").read_text(encoding="utf-8")
+# Absätze mit dem Namen des Spielers: Die Aufnahme kann ihn nicht kennen.
+OHNE_NAMEN = {"dorf1-2", "dorf1-4", "dorf2-5", "dorf4-1", "turm2-3"}
+
+
+def bildschirm():
+    texte = {}
+    for m in re.finditer(r'\{"k":"([a-z]+\d+)","t":', QUELLE):
+        s, _ = json.JSONDecoder().raw_decode(QUELLE, m.start())
+        k = m[1]
+        texte.update({f"{k}-{i}": p for i, p in enumerate(s["story"], 1)})
+        for ende, feld in (("out", "out"), ("lose", "outLose"), ("other", "outOther")):
+            if s.get(feld):
+                texte[f"{k}-{ende}"] = s[feld]
+        texte[f"{k}-say"] = s["task"]["say"]
+    return texte
+
+
+def glatt(t):
+    return re.sub(r"[\s„“]|\[[a-z ,]+\]", "", t)
+
+
+class Sprechliste(unittest.TestCase):
+    def test_text_wie_auf_dem_bildschirm(self):
+        soll, ist = bildschirm(), L.lesen()
+        self.assertEqual(list(soll), list(ist), "Jeder Absatz der Hauptgeschichte, in ihrer Reihenfolge")
+        self.assertEqual({k for k, t in soll.items() if "{n}" in t}, OHNE_NAMEN)
+        for k, teile in ist.items():
+            text = "".join(t for _, t in teile)
+            self.assertNotIn("{", text, k)
+            if k not in OHNE_NAMEN:
+                self.assertEqual(glatt(text), glatt(soll[k]), k)
+
+    def test_besetzung_und_grenzen(self):
+        stimmen = L.besetzung()["stimmen"]
+        self.assertEqual(len(set(stimmen.values())), len(stimmen))
+        for k, teile in L.lesen().items():
+            self.assertLessEqual({f for f, _ in teile}, set(stimmen), k)
+            self.assertLess(sum(len(t) for _, t in teile), 2000, k)
+
+
+class Aufnahme(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        alt = L.AUDIO
+        L.AUDIO = pathlib.Path(d.name) / "de"
+        self.addCleanup(setattr, L, "AUDIO", alt)
+        os.environ["ELEVENLABS_API_KEY"] = "test"
+        self.addCleanup(os.environ.pop, "ELEVENLABS_API_KEY", None)
+        self.anfragen = []
+
+    def lauf(self, *args, fehler_bei=None):
+        def hole(koerper, form, key):
+            if fehler_bei is not None and len(self.anfragen) == fehler_bei:
+                raise OSError("weg")
+            self.anfragen.append(koerper)
+            return b"ID3" + bytes(2000)
+        with contextlib.redirect_stdout(io.StringIO()):
+            aufnehmen.main(list(args), hole)
+
+    def test_ohne_los_kostet_nichts(self):
+        self.lauf("dorf1")
+        self.assertEqual(self.anfragen, [])
+
+    def test_nur_was_fehlt(self):
+        self.lauf("--los", "dorf1")
+        self.assertEqual(len(self.anfragen), 6)
+        self.assertEqual(self.anfragen[-1]["inputs"][0]["voice_id"], L.besetzung()["stimmen"]["gustav"])
+        self.lauf("--los", "dorf1")
+        self.assertEqual(len(self.anfragen), 6, "Zweiter Lauf bezahlt nichts")
+        self.lauf("--los", "--neu", "dorf1-4")
+        self.assertEqual(len(self.anfragen), 7)
+
+    def test_abbruch_behaelt_bezahltes(self):
+        with self.assertRaises(SystemExit):
+            self.lauf("--los", "dorf1", fehler_bei=2)
+        self.assertEqual(set(L.aufgenommen()), {"dorf1-1", "dorf1-2"})
+        self.lauf("--los", "dorf1")
+        self.assertEqual(len(self.anfragen), 6)
+
+    def test_geaenderter_text_gilt_nicht_mehr(self):
+        self.lauf("--los", "dorf1")
+        datei = L.AUDIO / "aufnahmen.json"
+        d = json.loads(datei.read_text())
+        d["dorf1-3"] = "veraltet"
+        datei.write_text(json.dumps(d))
+        self.assertNotIn("dorf1-3", L.aufgenommen())
+
+    def test_tippfehler_und_teures_neu(self):
+        for args in (["--los", "dorf9"], ["--los", "--neu"]):
+            with self.assertRaises(SystemExit):
+                self.lauf(*args)
+        self.assertEqual(self.anfragen, [])
+
+
+unittest.main()

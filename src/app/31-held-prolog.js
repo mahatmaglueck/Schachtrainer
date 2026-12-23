@@ -127,8 +127,8 @@ function hjRenderCh(el,c){
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>${icon('lock')} ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
-  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=HL(s,'story').map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join('');
-   if(done){const o=s.outOther&&['loss','draw'].includes(HJ.s.res[s.k])?HL(s,'outOther'):s.task.need=='face'&&HJ.s.res[s.k]=='loss'?HL(s,'outLose'):HL(s,'out');if(o)h+=`<p class="hjp hjout">${hjNm(esc(o))}</p>`;
+  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=vlButton(s.k)+HL(s,'story').map((p,i)=>`<p class="hjp" data-vl="${s.k}-${i+1}">${hjNm(esc(p))}</p>`).join('');
+   if(done){const end=vlOutcome(s,HJ.s.res[s.k]),o=HL(s,end);if(o)h+=`<p class="hjp hjout" data-vl="${s.k}-${VL_END[end]}">${hjNm(esc(o))}</p>`;
     if(s.task.type=='duel'&&s.task.need!='face'&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)<3){const de=HJ_DE();h+=`<div class="hjagain"><button class="btn" data-hjagain="${s.k}">↻ ${de?'Nochmal':'Again'}</button><small>${de?'3 Sterne: gewinnen · ohne den Trainer zu fragen · ohne Patzer (Trainer an). Dein Bestwert zählt.':'3 stars: win · without asking the coach · no blunders (coach on). Your best counts.'}</small></div>`}}
    if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='';
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};const R=hjReq(s);
@@ -136,14 +136,14 @@ function hjRenderCh(el,c){
      btn=`<button class="btn pri" data-hjduel="${s.k}">${esc(HJT('duel',{n:b.n||t.bot}))}</button>`}
     else if(t.type=='count')btn=`<div class="hjpr"><i data-ui="width" style="--ui-width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(HL(t,'goT'))}</button>`;
     else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(HL(t,'btn'))}</button>`;
-    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p>${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
+    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p data-vl="${s.k}-say">${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
   h+='</div>'});
  if(hjChDone(c)&&!c.side){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
  if(c.id==='bruecke'&&hjChDone(c)&&HJ_SEASON()){
   const winter=HSIDE.find(x=>x.id==='winter')
   if(winter&&!hjChDone(winter))h+=`<button class="btn hjnext" data-hjch="winter">${esc(HL(winter,'t'))}</button>`
  }
- el.innerHTML=h;hjImgs(el);hjBind(el);
+ el.innerHTML=h;hjImgs(el);hjBind(el);vlBind(el);
  $('hjback').onclick=()=>{
   HJ.open=null;JR.at[jrKey()]||={td:(c.side?'ev-':'ch-')+c.id,y:0};hjRender()
  };

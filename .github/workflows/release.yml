@@ -34,7 +34,7 @@ jobs:
       - name: App-Archiv bauen
         run: |
           mkdir -p build/schachtrainer
-          cp -r appinfo lib templates js css img l10n data LICENSE README.md CHANGELOG.md build/schachtrainer/
+          cp -r appinfo lib templates js css img audio l10n data LICENSE README.md CHANGELOG.md build/schachtrainer/
           # Ohne diese Datei zeigen Benachrichtigungen nur ihre Schlüssel (lib/Service/Texts.php)
           test -s build/schachtrainer/l10n/texts.csv
           tar -czf schachtrainer.tar.gz -C build schachtrainer

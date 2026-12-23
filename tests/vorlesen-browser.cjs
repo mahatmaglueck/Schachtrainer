@@ -1,0 +1,68 @@
+/* Vorlesen: Knopf nur mit vollständigen Aufnahmen, Reihenfolge, Pause, Verlassen, Fehler, Breiten und Farbschemata.
+   Die Töne sind erzeugte Stille, die echten Aufnahmen prüft der Test nicht. */
+const assert=require('node:assert/strict'),path=require('node:path')
+const {server,seed}=require('./browser-fixture.cjs')
+function silence(ms){const n=Math.round(8*ms),b=Buffer.alloc(44+n,128);b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b}
+module.exports=async function vorlesen(browser,out){
+ const IDS=['1','2','3','4','out','say'].map(x=>'dorf1-'+x),IDS2=['1','2','3','4','5','say'].map(x=>'dorf2-'+x)
+ async function open(width,theme,{ids=[...IDS,...IDS2],lang='de',ms=700,fail=false}={}){
+  seed({state:{lm:{},endg:{}},hero:{pro:true,stgV:1,stg:99,xp:900,done:{dorf1:1}}})
+  const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],heard=[]
+  p.setDefaultTimeout(9000);p.on('pageerror',e=>errors.push(e.stack||e.message))
+  await p.route('**/audio/de/*',r=>{const u=new URL(r.request().url());heard.push(u.pathname.split('/').pop()+u.search);return fail?r.fulfill({status:404}):r.fulfill({contentType:'audio/wav',body:silence(ms)})})
+  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'held',fx:'aus',coach:'gustav','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.waitForFunction(()=>typeof vlBind==='function'&&!!HJ.s.done.dorf1)
+  await p.evaluate(ids=>{for(const k of Object.keys(VL_FILES))delete VL_FILES[k];for(const id of ids)VL_FILES[id]='abc';goTab('held');HJ.open='dorf';hjRender()},ids)
+  await p.locator('.hjsc.cur').waitFor()
+  return{p,errors,heard,names:()=>heard.map(x=>x.replace('.mp3?v=abc','')).filter((x,i,a)=>x!==a[i-1])}
+ }
+ const on=p=>p.locator('.vlOn').evaluateAll(L=>L.map(x=>x.dataset.vl))
+ for(const width of [320,390,430,1280])for(const theme of ['light','dark']){
+  const {p,errors,heard,names}=await open(width,theme)
+  try{
+   const b=p.locator('.hjsc.cur .vlBtn');assert.equal(await p.locator('.vlBtn').count(),1);assert.equal((await b.innerText()).trim(),'Vorlesen')
+   assert.deepEqual(heard,[],'Startet nie von selbst')
+   const r=await b.boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width,'Knopf passt bei '+width)
+   await b.click();await p.locator('[data-vl="dorf2-2"].vlOn').waitFor();assert.equal((await b.innerText()).trim(),'Pause');assert.deepEqual(await on(p),['dorf2-2'])
+   if(width<900)assert.ok(await p.evaluate(()=>document.querySelector('.vlOn').getBoundingClientRect().bottom<=document.querySelector('#sw').getBoundingClientRect().top),'Gelesener Absatz steht über der Navigation')
+   if(out)await p.screenshot({path:path.join(out,'vorlesen-'+width+'-'+theme+'.jpg'),quality:84,fullPage:true})
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+   if(width===390){
+    // Pause hält an, Neuzeichnen stört nicht, weiter geht es an derselben Stelle
+    await b.click();await p.waitForFunction(()=>VL.au.paused);assert.equal((await b.innerText()).trim(),'Weiter vorlesen');const n=heard.length,at=await on(p)
+    await p.waitForTimeout(900);await p.evaluate(()=>hjRender());assert.equal(heard.length,n);assert.deepEqual(await on(p),at);assert.equal((await b.innerText()).trim(),'Weiter vorlesen')
+    await b.click();await p.waitForFunction(()=>!VL.k)
+    assert.deepEqual(names(),IDS2,'Alle Absätze in Reihenfolge, zum Schluss die Lehrperson');assert.deepEqual(await on(p),[]);assert.equal((await b.innerText()).trim(),'Vorlesen')
+   }
+   assert.deepEqual(errors,[])
+  }finally{await p.close()}
+ }
+ // Abgeschlossene Szene: mit Ausgang, eine Szene löst die andere ab, im Tagebuch dasselbe
+ {
+  const {p,errors,heard,names}=await open(390,'light')
+  try{
+   await p.locator('.hjsc.cur .vlBtn').click();await p.locator('[data-vl="dorf2-1"].vlOn').waitFor()
+   await p.evaluate(()=>{HJ.read='dorf1';hjRender()});assert.equal(await p.locator('.vlBtn').count(),2)
+   heard.length=0;await p.locator('[data-vlplay=dorf1]').click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names().filter(x=>x.startsWith('dorf1')),IDS.slice(0,5))
+   await p.evaluate(()=>{HJ.open=null;HJ.diary=true;hjRender()});await p.locator('[data-jcview=album]').click()
+   await p.locator('[data-memory=dorf1]').first().click();heard.length=0
+   await p.locator('#jrScene .vlBtn').click();await p.locator('#jrScene [data-vl="dorf1-2"].vlOn').waitFor()
+   await p.locator('#jrScene [data-x]').click();await p.waitForFunction(()=>!VL.k&&VL.au.paused);assert.deepEqual(names(),IDS.slice(0,2),'Zurück beendet das Vorlesen')
+   assert.deepEqual(errors,[])
+  }finally{await p.close()}
+ }
+ // Anderer Bereich: Ton aus
+ {
+  const {p}=await open(390,'light',{ms:4000})
+  try{await p.locator('.hjsc.cur .vlBtn').click();await p.waitForFunction(()=>VL.au.currentTime>0);await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.k&&VL.au.paused)}finally{await p.close()}
+ }
+ // Datei fehlt: Hinweis statt Stille, Knopf wieder bereit
+ {
+  const {p,errors}=await open(390,'light',{fail:true})
+  try{await p.locator('.hjsc.cur .vlBtn').click();await p.locator('#hjtoast').filter({hasText:'nicht abspielen'}).waitFor();assert.equal((await p.locator('.hjsc.cur .vlBtn').innerText()).trim(),'Vorlesen');assert.deepEqual(errors,[])}finally{await p.close()}
+ }
+ // Unvollständige Szene, keine Aufnahmen oder andere Sprache: kein Knopf
+ for(const o of [{ids:IDS2.slice(1)},{ids:[]},{lang:'en'}]){const {p}=await open(390,'light',o);try{assert.equal(await p.locator('.vlBtn').count(),0,JSON.stringify(o));assert.ok(await p.locator('.hjsc.cur .hjp').count()>=4)}finally{await p.close()}}
+ console.log('Vorlesen: ok')
+}
+if(require.main===module){const {chromium}=require('playwright');server.listen(0,'127.0.0.1',async()=>{let code=0;const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});try{await module.exports(b,process.env.OUT)}catch(e){console.error(e.stack);code=1}await b.close();process.exit(code)})}

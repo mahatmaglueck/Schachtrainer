@@ -1,0 +1,50 @@
+"""Liest die Sprechliste. Genutzt von aufnehmen.py, src/build.py und tests/stimmen_test.py."""
+import hashlib
+import json
+import pathlib
+import re
+
+HIER = pathlib.Path(__file__).resolve().parent
+AUDIO = HIER.parent.parent / "audio" / "de"
+
+
+def lesen(pfad=HIER / "sprechliste.txt"):
+    """{Absatz: [(Figur, Text), …]} in der Reihenfolge der Geschichte."""
+    liste, teile = {}, None
+    for nr, zeile in enumerate(pfad.read_text(encoding="utf-8").splitlines(), 1):
+        zeile = zeile.strip()
+        if not zeile or zeile.startswith("#"):
+            continue
+        kopf = re.fullmatch(r"\[([a-z]+\d+-(?:\d+|out|lose|other|say))\]", zeile)
+        satz = re.fullmatch(r"([a-z]+): (.+)", zeile)
+        if kopf and kopf[1] not in liste:
+            teile = liste[kopf[1]] = []
+        elif satz and teile is not None:
+            teile.append((satz[1], satz[2]))
+        else:
+            raise SystemExit(f"{pfad.name}, Zeile {nr}: nicht lesbar oder doppelt: {zeile[:60]}")
+    return liste
+
+
+def besetzung():
+    return json.loads((HIER / "stimmen.json").read_text(encoding="utf-8"))
+
+
+def anfrage(teile, b):
+    """Inhalt der Anfrage an ElevenLabs. Derselbe Inhalt ergibt dieselbe Prüfsumme."""
+    return {"model_id": b["modell"], "language_code": "de",
+            "inputs": [{"text": t, "voice_id": b["stimmen"][f]} for f, t in teile]}
+
+
+def summe(teile, b):
+    roh = json.dumps([anfrage(teile, b), b["format"]], ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(roh.encode()).hexdigest()[:10]
+
+
+def aufgenommen():
+    """{Absatz: Prüfsumme} für alle Aufnahmen, die noch zum heutigen Text und zur Stimme passen."""
+    datei = AUDIO / "aufnahmen.json"
+    alt = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
+    b = besetzung()
+    return {k: summe(t, b) for k, t in lesen().items()
+            if alt.get(k) == summe(t, b) and (AUDIO / f"{k}.mp3").is_file()}
