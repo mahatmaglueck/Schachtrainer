@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=517cc5b03b">
+<link rel="stylesheet" href="__STCSS__?v=7ea730e2df">
 </head><body><main>
 
 <div class="head" id="head">
@@ -54,9 +54,6 @@
  <div id="tvgrid"></div>
  <div id="prTabs"></div>
  <div id="prMine"></div>
- <div id="prTrain"></div>
- <div id="tvDevelopment"></div>
- <div id="prCoach"></div>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
   <p class="pvlead hide" id="pvlead"><b>Lerne aus deinen eigenen Partien.</b> Dein Trainer erkennt darin wiederkehrende Fehler und wählt passende Übungen für dich.</p>
@@ -71,6 +68,7 @@
  <!-- Bausteine, die Karten für die Dauer ihrer Seite ausleihen (prCardOpen) -->
  <div id="prStore" hidden>
  <div id="tvStats"></div><div id="prCloud"></div>
+ <div id="tvDevelopment"></div>
  <div id="tvcosel" class="tvcosel"></div>
  <div id="tvhello"></div>
  <details id="tvtro"></details>
@@ -2183,8 +2181,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:0adefd6780-->
-<script nonce="__NONCE__" src="__STJS__?v=f9ec0caafa"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:ed32a4e1c8-->
+<script nonce="__NONCE__" src="__STJS__?v=5ac4e27e2a"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

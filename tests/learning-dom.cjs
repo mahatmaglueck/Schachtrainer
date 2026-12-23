@@ -1117,9 +1117,10 @@ async function checkProfile170(w){
  assert.equal(q('[data-part=next]').hidden,false)
  assert.ok(q('[data-part=gains]').textContent.includes(run("T('profile.noGains')")))
  assert.equal(q('.tvNeedClear'),null)
- // Abschnitte stehen im Dokument nach Profilkopf und „Meine Partien“
+ // „Deine Entwicklung“ öffnet als Karte in der Reihe „Üben“ und kehrt danach zurück
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
- assert.ok(pos(q('#prTabs'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
+ assert.ok(pos(q('#prMine'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
+ run('prMine()');q('#meTrain [data-prcard=dev]').click();assert.ok(q('#prCard #tvDevelopment'));run("$('prCard').__close()");assert.ok(q('#prStore #tvDevelopment'))
  assert.equal(q('#tvPart-skills').textContent,run("T('prof.emptyTitle')"))
  assert.ok(q('#profBegin'));assert.equal(q('[data-part=need]').hidden,true)
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-02',takeC:'2026-03-02'}};tvRender()")
@@ -2945,10 +2946,10 @@ async function checkMyGames(w,wait){
  // Kein Import mehr im Zahnrad und keine Freischaltung über STG_EL
  assert.equal(q('#zimp'),null)
  assert.equal(run("Object.keys(STG_EL).some(k=>k.includes('zimp'))"),false)
- // Der Reiter „Partien“ im Profil hält Konten und Liste
+ // Die Karte „Alle Partien“ im Profil hält Konten und Liste
  run("PV.on=false;setView('coach');tvRender()")
- assert.deepEqual([...w.document.querySelectorAll('#prTabs [data-prtab]')].map(b=>b.textContent),['Überblick','Partien','Üben'])
- assert.ok(hidden('#pview'));q('#prTabs [data-prtab=games]').click()
+ assert.deepEqual([...w.document.querySelectorAll('#prMine .prRows h3')].map(b=>b.textContent),['Überblick','Partien','Üben'])
+ assert.ok(hidden('#pview'));q('#prMine [data-prtab=games]').click()
  assert.ok(run('PV.on'))
  assert.ok(!hidden('#pview')&&q('#tview').classList.contains('pvon'))
  assert.ok(q('#pview #gld')&&!q('#gmain #gld'))

@@ -389,8 +389,6 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
  #today .trWeek small,.tvMetric small{font-size:var(--fs-s);color:var(--mute)}
  :is(#tview,#prCard) #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);border-radius:var(--r-l)}
  :is(#tview,#prCard) #tvgrid .tvMetric small{line-height:1.4}
- :is(#tview,#prCard) #tvgrid #tvc-co{grid-column:1/-1;padding:var(--sp-2) var(--sp-3)}
- #tview #tvc-co .tvmtx{display:flex;flex-flow:row wrap;gap:0 var(--sp-2);align-items:baseline}
  :is(#tview,#prCard) #tvBreakdown,:is(#tview,#prCard) #tvtro{padding:var(--sp-1) var(--sp-3);margin-block:var(--sp-1)}
  #tview details>summary,#tview .trDayNav button{min-height:44px}
  .tvLearning{padding:var(--sp-3)}
@@ -561,17 +559,15 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
 .pg{width:100%;min-width:0;padding-bottom:calc(var(--sp-1) * 12)}.pg .pgBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding-left:0;background:none;color:var(--acc)}.pgBack .ic{width:20px;height:20px}.pgBack [data-symbol] .ic{transform:rotate(90deg)}
 .pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
-/* Profil (65-profil.js): Reiter und Vorschaukarten, für alle Personen gleich. */
-.prTabs{display:flex;margin:var(--sp-4) 0}.prTabs button{flex:1;min-height:44px}
+/* Profil (65-profil.js): drei Reihen mit Karten, für alle Personen gleich. */
+.prPanel,#prMine{margin-top:var(--sp-4)}#tview .prUp{display:inline-flex;align-items:center;gap:var(--sp-1);margin-top:var(--sp-3);padding-left:0;background:none;color:var(--acc)}#prCard #tvDevTitle{display:none}.prRows .tdtx{overflow-wrap:anywhere;hyphens:auto}
 .prFind{margin:0 0 var(--sp-4);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story)}.prFind p{margin:0}.prFind p+p{margin-top:var(--sp-1);font:var(--fw-r) var(--fs-s)/1.45 var(--font-ui);color:var(--mute)}.prFind .cptags{margin-top:var(--sp-2)}.prFind .cptags{font-family:var(--font-ui)}
-.prCards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(148px,46%),1fr));gap:var(--sp-3)}.prCards>li{display:flex;min-width:0}.prCards .tdArt{aspect-ratio:4/3}.prCards .tdArt:has(.mb){aspect-ratio:1}
-.prCards:has(.mb) .tdArt{aspect-ratio:1}.prWide{grid-template-columns:minmax(0,1fr)}.prWide>.tdArt{display:none}.prWide .tdZoomTx{max-width:none}
-.prTasks{list-style:none;margin:0;padding:0}.prTasks li+li{border-top:1px solid var(--line)}.prTasks .trow{width:100%;min-height:64px;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer}.prTasks .tdic{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:var(--r-m);background:var(--surf);color:var(--acc)}.prTasks .tdic .ic{width:20px;height:20px}.prTasks .tgh{flex:1;min-width:0}.prTasks .tgh small{display:block;color:var(--mute)}
-.prPanel[hidden]{display:none}#prCard .prSec{padding:0;border:0}.cpedit{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.cpedit input{flex:1;min-width:0;min-height:44px}
+.prWide{grid-template-columns:minmax(0,1fr)}.prWide>.tdArt{display:none}.prWide .tdZoomTx{max-width:none}
+#prCard .prSec{padding:0;border:0}.cpedit{display:flex;gap:var(--sp-2);margin-top:var(--sp-3)}.cpedit input{flex:1;min-width:0;min-height:44px}
 #tview,#cpw,#prCard{max-width:760px;margin-inline:auto}.pg .ced-b{padding:0;max-height:none;overflow:visible}.prPanel .prSec{margin-top:var(--sp-5)}.prActs .mkStar{line-height:0}#tview{display:block!important}#tview.hide{display:none!important}
 .tdBig{display:grid;align-content:center;justify-items:center;gap:var(--sp-1);color:var(--acc)}.tdBig b{font:var(--fw-r) var(--fs-3xl)/1 var(--font-story);color:var(--ink)}.tdBig .ic{width:24px;height:24px}
-#prCard .tdZoomBody>details>summary,#prCard #tvHistory>summary{display:none}#prCard .tdZoomBody>:is(details,div){border:0;padding:0;margin-top:var(--sp-3)}#prCoach{margin-top:var(--sp-4)}#prTrain{margin-bottom:var(--sp-4)}
-:is(.pg,#tview) :is(.btn,.prTabs button,.prSource:not(span)){min-height:44px}:is(.pg,#tview) .prActs .btn{min-height:48px}
+#prCard .tdZoomBody>details>summary,#prCard #tvHistory>summary{display:none}#prCard .tdZoomBody>:is(details,div){border:0;padding:0;margin-top:var(--sp-3)}
+:is(.pg,#tview) :is(.btn,.prSource:not(span)){min-height:44px}:is(.pg,#tview) .prActs .btn{min-height:48px}
 /* Die Zahl steht auf der Detailseite schon im Text. */
 #prCard .tdZoomIn>:is(.tdBig,.tdSign){display:none}#prCard .tdZoomIn:has(>:is(.tdBig,.tdSign)){grid-template-columns:minmax(0,1fr)}
 /* Lange Wörter wie „Festungsknacker“ bleiben auch mit breiter Schrift in ihrer Kachel. */

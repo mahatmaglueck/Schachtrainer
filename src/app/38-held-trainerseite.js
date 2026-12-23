@@ -219,8 +219,6 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();const g=
    if(!board.hidden){HJ.det=null;board.textContent=HJT('load');hjBoard()}
   }
  }
- $('prCoach').innerHTML=tvMini('tvc-co',`<span class="coav tvmav"${hjAv(co.id)}>${co.e}</span>`,esc(T('profile.coach')),esc(co.n),(()=>{const m=tdMentor();return m.id!==co.id?esc(T('path.role',{n:m.n})):''})())
- $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
  const learning=$('tvc-learning');if(learning)learning.onclick=()=>tvCrestCollection();
  $('tvc-ach').onclick=hjAchOpen;{const c=$('tvc-crest');if(c)c.onclick=hjAchOpen;const n=$('tvc-nar');if(n)n.onclick=narAlbum;document.querySelectorAll('#tvtro [data-narev]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.narev;HJ.read=null;goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
  $('tvc-net').onclick=()=>tvPop(esc(de?'Fähigkeiten':'Skills'),[$('tvnet'),$('tvnote')]);

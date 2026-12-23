@@ -378,13 +378,19 @@ function pvAuto(){
  pvFetch(due,true)
 }
 async function pvAnalyse(id){
- PV.sel=id;PV.y=window.scrollY
+ PV.sel=id;PV.y=window.scrollY;pvBackTo(null)
  setView('game')
  await openSrvGame(id)
  window.scrollTo(0,0)
 }
+/* Eine Partie, die als Karte in einem Profil liegt, führt dorthin zurück. */
+function pvBackTo(f){
+ const b=$('gback')
+ PV.label??=b.textContent;PV.back=f;b.textContent=f?T('pr.back'):PV.label
+}
 /* Zurück aus der Analyse: Profil-Unterseite, gleiche Liste, Fokus auf der gewählten Zeile */
 function pvReturn(){
+ if(PV.back){const f=PV.back;pvBackTo(null);f();return}
  goPartien()
  const id=PV.sel,y=PV.y
  setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"]');if(b)b.focus({preventScroll:true})},0)

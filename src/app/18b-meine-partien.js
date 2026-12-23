@@ -1,5 +1,5 @@
 /* ===== Profil → Partien: der einzige Ort für Spielkonten, Import und Partienliste =====
-   Reiter im Profil (#pview in #tview). Andere Bereiche verweisen nur hierher (data-pvgo, goPartien).
+   Öffnet über die Karte „Alle Partien“ im Profil (#pview in #tview). Andere Bereiche verweisen nur hierher (data-pvgo, goPartien).
    Die Liste (#gld) und die Abruflogik stammen aus server_list.js (srvPv…), ohne Server bleibt der PGN-Weg. */
 const PV={on:false,sel:null,y:0};
 function goPartien(){
@@ -11,11 +11,11 @@ function goPartien(){
 }
 function pvApply(){
  const tv=$('tview');if(!tv)return
- tv.classList.toggle('pvon',PV.on);tv.dataset.prtab=PV.on?'games':PRT.me==='train'?'train':'over'
+ tv.classList.toggle('pvon',PV.on);tv.dataset.prtab=PV.on?'games':'over'
  $('pview').classList.toggle('hide',!PV.on)
  if(PV.on)pvRender()
 }
-function pvBack(){prTab('over');window.scrollTo(0,0);$('prTabs').querySelector('[data-prtab="over"]').focus({preventScroll:true})}
+function pvBack(){prTab('over');window.scrollTo(0,PRT.y||0);$('prMine').querySelector('[data-td=all]')?.focus({preventScroll:true})}
 function pvRender(){
  if(typeof srvPvRender==='function'){srvPvRender();return}
  $('pvnames').innerHTML=`<p class="hint">${esc(stT(['Ohne deinen Server kannst du eine PGN-Datei ohne Konto öffnen.','Without your server you can open a PGN file without an account.']))}</p>`
@@ -25,4 +25,4 @@ $('pvacct').onclick=()=>gTab('acc')
 $('pvpgn').onclick=()=>gTab('pgn')
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pvgo]');if(b){e.preventDefault();goPartien()}})
 /* Der Reiter „Profil“ führt immer zur Profil-Übersicht zurück */
-document.querySelector('#sw [data-v="trainer"]')?.addEventListener('click',()=>{PV.on=false;PRT.me='over';setTimeout(()=>prTab('over'),0)},true)
+document.querySelector('#sw [data-v="trainer"]')?.addEventListener('click',()=>{PV.on=false;PRT.me='over';PRT.y=0;setTimeout(()=>prTab('over'),0)},true)
