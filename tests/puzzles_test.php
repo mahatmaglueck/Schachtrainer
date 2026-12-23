@@ -36,7 +36,7 @@ foreach (Puzzles::LENGTHS as $n) {
 			check($p !== null && Puzzles::length($p['moves']) === $n, "$n Züge bei Wertung $rating");
 			$ids[$p['id']] = true;
 		}
-		check(count($ids) > 1, "Abwechslung bei $n Zügen und Wertung $rating");
+		check(count($ids) > 2, "Abwechslung bei $n Zügen und Wertung $rating");
 	}
 }
 // Für die übliche Anfangswertung ist auch „5 Züge“ machbar

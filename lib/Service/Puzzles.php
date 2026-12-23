@@ -124,7 +124,8 @@ class Puzzles {
 	public function pickLength(string $uid, int $length, int $target): ?array {
 		foreach ([150, 400, 4000] as $span) {
 			$rows = $this->open($uid, $target - $span, $target + $span, fn (array $r) => self::length((string)$r['moves']) === $length);
-			if ($rows) {
+			// Erst ab sechs zur Wahl: Sonst käme beim Überspringen immer wieder dieselbe.
+			if (count($rows) >= 6 || $rows && $span === 4000) {
 				// Weit weg von der eigenen Wertung zählt die Nähe. Zwölf zur Wahl, damit es nicht immer dieselbe ist.
 				usort($rows, fn (array $a, array $b) => abs((int)$a['rating'] - $target) <=> abs((int)$b['rating'] - $target));
 				$near = $span > 150 ? array_slice($rows, 0, 12) : $rows;
