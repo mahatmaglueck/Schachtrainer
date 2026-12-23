@@ -20,6 +20,8 @@ jobs:
         run: python3 tests/version_test.py
       - name: Übersetzungen
         run: python3 tests/i18n_test.py
+      - name: Sprechliste und Aufnahme
+        run: python3 tests/stimmen_test.py
       - name: Designsystem
         run: python3 tests/design_test.py
       - uses: actions/setup-node@v4

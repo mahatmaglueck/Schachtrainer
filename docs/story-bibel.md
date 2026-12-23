@@ -48,7 +48,7 @@ Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Ho
 | Erna | Oma, Apfelkuchen, „Kind“, „mein Schatz“ | Bauern, Ordnung, Geduld | Sicherheit: „Wer könnte deinen Turm danach schlagen?“ | führt einen Zug vor und lässt ihn selbst ausführen | Gewinn durch Umwandlung |
 | Theo | senfgelber Pullover, Bleistift hinterm Ohr, ehrlich | Taktik, saubere Züge | Kandidaten vergleichen: „Welche zwei Züge würdest du prüfen?“ (Zahl nur, wenn sie passt) | vergleicht zwei plausible Kandidaten | Gewinn ohne Patzer |
 | Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | Gegenantwort: „Welche Antwort könnte Ihren Plan widerlegen?“ | fragt in Sie-Form nach der Gegenantwort | 8 Züge Repertoire, dann Sieg |
-| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“ | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | lässt die Stellung selbst beurteilen | Gewinn im Endspiel |
+| Irina | dunkelblauer Mantel, silberne Brosche, „eisern“, sieht aus wie 25: Im Turm vergeht für sie keine Zeit | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | lässt die Stellung selbst beurteilen | Gewinn im Endspiel |
 
 **Regel:** Eine neue Figur braucht ein Porträt (`img/hero/p-<id>.jpg`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
 
@@ -85,6 +85,8 @@ Neue Kapitel sind ein Eintrag im Format von `HCH` (`src/app/30-held-basis.js`):
 `ico` muss ein Zeichen sein, das `icx()` in `01b-icons.js` kennt (sonst dort ergänzen).
 Aufgabentypen (`task.type`): `read` (nur lesen), `play` (eine Partie), `count` (`m`: `tac` Taktik mit Themen `th`, `own` eigene Fehler, `end` Endspiel `eg`, `line` Eröffnung mit `rep`), `duel` (`bot`, `need`: `win`/`face`, `tc`, optional `req`).
 Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
+
+Texte der Hauptgeschichte stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` vergleicht sie.
 
 ## 6. Wiederholbare Formate (das „Unendlich“)
 

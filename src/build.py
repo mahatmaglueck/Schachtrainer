@@ -112,6 +112,11 @@ for cid in filter(None, approved):
     strategy.append({**{k: v for k, v in r.items() if v}, "expected_moves": r["expected_moves"], "min_elo": int(r["min_elo"]),
                      "max_elo": int(r["max_elo"]), "is_counterexample": r["is_counterexample"] == "true"})
 learning += "const STRATEGY_CARDS=" + json.dumps(strategy, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
+# Vorlesen: nur Aufnahmen anbieten, die noch zu Text und Stimme passen
+import sys
+sys.path.insert(0, os.path.join(ROOT, "tools", "stimmen"))
+from liste import aufgenommen
+learning += "const VL_FILES=" + json.dumps(aufgenommen(), separators=(",", ":")) + ";\n"
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
 tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))
