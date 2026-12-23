@@ -780,6 +780,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./spielen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielen',e.stack])}
   if(!process.env.ONLY)try{await require('./trainieren-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Trainieren',e.stack])}
   if(!process.env.ONLY)try{await require('./brett-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Feld am Brett',e.stack])}
+  if(!process.env.ONLY)try{await require('./einstellungen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Protokoll, Meldung und Einstellungen',e.stack])}
   if(!process.env.ONLY)try{await require('./reise-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reise',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}

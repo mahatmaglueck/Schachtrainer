@@ -154,7 +154,7 @@ def audit():
             yield name,rule,line,snippet[:95]
 
 # Fenster dürfen nur weniger werden. Ziel sind vier: Neue Partie, Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“).
-WINDOWS=15
+WINDOWS=12
 def windows(files):
     dialogs={(name,i) for name,text in files.items() if name.startswith('src/app/') for i in re.findall(r"hjModal\('(\w+)'",text)}
     return len(dialogs)+len(re.findall(r'class="(?:cedw|tsheet|zsheet) hide"',files['src/trainer.html']))

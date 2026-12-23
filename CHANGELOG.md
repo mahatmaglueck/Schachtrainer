@@ -13,6 +13,7 @@
 - Nach einem falschen Taktikzug zeigt das Brett die Antwort des Gegners, wenn sie mattsetzt oder Material gewinnt: gestrichelt dein Versuch, rot die Antwort. Die allgemeine Frage kommt nur noch, wenn es keine solche Antwort gibt.
 - Tipp, Chat, Notiz und die Frage nach dem Plan stehen jetzt unter dem Brett statt in einem Fenster darüber. Das Brett bleibt frei, du kannst weiterziehen. Eine angefangene Notiz bleibt erhalten, auch wenn du nicht auf „Speichern“ tippst.
 - Die KI-Erklärung führt in drei kurzen Schritten unter dem Brett durch: wählen, Anleitung kopieren, Antwort einfügen. Ein Fenster öffnet sich nicht mehr.
+- Protokoll und Einstellungen sind Seiten mit Rückweg. Eine Erklärung lässt sich direkt unter dem Brett melden, die Stellung bleibt dabei sichtbar. Escape auf einer Seite setzt die Partieanalyse darunter nicht mehr zurück.
 - Partieanalyse auf schmalen Handys: Die Knöpfe zum Durchgehen passen wieder ganz ins Bild. Nach dem Schließen der Figurenauswahl springt die Seite nicht mehr.
 - Umwandlung: Dame, Turm, Läufer und Springer wählst du als Figuren direkt auf dem Brett. In Partien gegen Freunde, Endspielen, Studien und Großmeisterpartien wurde bisher ungefragt immer eine Dame daraus.
 - Warnt dich deine Lehrperson in der Partie, bleibt das Brett frei. Die Warnung steht daneben oder darunter, „Zurücknehmen“ ist die erste Wahl.

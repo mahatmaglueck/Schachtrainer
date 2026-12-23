@@ -373,7 +373,7 @@ const LANG=(()=>{const u=ls.get('ot-lang','');if(u&&L10N.langs.includes(u))retur
 let L10O={};try{L10O=JSON.parse(ls.get('ot-l10o','{}'))||{}}catch(e){stErr(e)}
 /* Texte der eigenen Sprache: eine Datei lang-<lang>.js (Texte + Wörterbuch), Deutsch steckt im Programm.
    In der Nextcloud lädt die Seite die Datei schon parallel zum Programm (window.ST_LANGD), sonst holt sie sie hier. */
-const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=d0430c23ff',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
+const L10D=(()=>{if(LANG=='de')return{t:{},ui:null};const w=window.ST_LANGD;if(w&&w.lang==LANG)return w;try{const b=(window.__NC&&window.__NC.sf)?window.__NC.sf.replace(/[^/]*$/,''):'';const x=new XMLHttpRequest();x.open('GET',b+'lang-'+LANG+'.js?v=f86c226221',false);x.send();if(x.status==200){const r=x.responseText;return JSON.parse(r.slice(r.indexOf('=')+1,r.lastIndexOf(';')))}}catch(e){stErr(e,'lang-'+LANG)}return{t:{},ui:null}})();
 function T(k,v){const o=L10O[LANG];let s=(o&&o[k])||L10D.t[k]||L10N.de[k]||k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 const NF=v=>Number(v).toLocaleString(LANG=='zh'?'zh-CN':LANG,{minimumFractionDigits:1,maximumFractionDigits:1});
 function applyT(root){(root||document).querySelectorAll('[data-i18n]').forEach(e=>{e.textContent=T(e.dataset.i18n)})}
@@ -4798,7 +4798,9 @@ function zBetter(){
 }
 function zTap(n){if(!Z.busy)zVarTap(n)}
 /* Bodenblätter: Chat, Protokoll */
-function sheet(id){$('zlogsheet').classList.toggle('hide',id!='zlogsheet');$('zsheet').classList.toggle('hide',id!='zsheet');$('zen').classList.toggle('chat-on',id=='zsheet');$('zmenu').classList.add('hide');if(id=='zlogsheet'){renderLog();if(window.__SERVER)srvUsage()}if(id=='zsheet')renderChat();}
+function sheet(id){$('zsheet').classList.toggle('hide',id!='zsheet');$('zen').classList.toggle('chat-on',id=='zsheet');$('zmenu').classList.add('hide');if(id=='zsheet')renderChat();}
+// Das Protokoll ist eine Seite mit Rückweg (33b-seite.js).
+function logOpen(){$('zmenu').classList.add('hide');renderLog();if(window.__SERVER)srvUsage();pgBind($('zlogsheet'),document.activeElement,null,$('zlogx'))}
 
 /* ================= Fehler-Puzzle (gleicher Fokus-Rahmen wie die Analyse) ================= */
 const P={list:[],n:0,res:{},k:null,fen:null,pv:[],step:0,state:'try',tries:0,hint:null,usedHelp:false,sel:null,busy:false,msg:'',bad:false,last:null,anim:null,why:false};
@@ -5207,13 +5209,14 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
  $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
- $('zlog').onclick=()=>sheet('zlogsheet');
+ $('zlog').onclick=logOpen;
  document.querySelectorAll('.zclose').forEach(b=>b.onclick=()=>sheet(null));
  $('glogcopy').onclick=async()=>{const txt=LOG.map(e=>`${e.t}\t${e.kind}\t${e.text}`).join('\n');try{await navigator.clipboard.writeText(txt);$('glogcopy').textContent='Kopiert ✓'}catch(e){$('glogcopy').textContent='Kopieren nicht möglich'}setTimeout(()=>$('glogcopy').textContent='Protokoll kopieren',2000)};
  $('gsend').onclick=()=>{if(chatAbort){chatAbort.abort();return}const q=$('gq').value;$('gq').value='';zAsk(q)};
  $('gq').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();$('gsend').click()}});
  document.querySelectorAll('#gquick button').forEach(b=>b.onclick=()=>zAsk(b.textContent));
- document.addEventListener('keydown',e=>{if(!Z.open||e.target.tagName=='TEXTAREA')return;if(e.key=='Escape'){if(!$('zsheet').classList.contains('hide')||!$('zlogsheet').classList.contains('hide'))sheet(null);else closeZen()}if(Z.mode=='puzzle')return;if(Z.st=='view'&&e.key=='ArrowRight')goPos(Z.i+1);if(Z.st=='view'&&e.key=='ArrowLeft')goPos(Z.i-1)});
+ // Eine Seite über der Analyse bekommt die Tasten allein.
+ document.addEventListener('keydown',e=>{if(!Z.open||e.defaultPrevented||e.target.tagName=='TEXTAREA'||document.body.classList.contains('pgOn'))return;if(e.key=='Escape'){if(!$('zsheet').classList.contains('hide'))sheet(null);else closeZen()}if(Z.mode=='puzzle')return;if(Z.st=='view'&&e.key=='ArrowRight')goPos(Z.i+1);if(Z.st=='view'&&e.key=='ArrowLeft')goPos(Z.i-1)});
  const last=ls.get('ot-lastpgn','');if(last&&!loadGame(last)){GV.showImport=false}
 }
 
@@ -6260,7 +6263,7 @@ function hjSettings(){
  if(window.__NC)return
  const visible=window.__SERVER?`<label class="hjpub"><input type="checkbox" id="hjpub"${HJ.s.pub!==false?' checked':''}> ${esc(HJT('pub'))}</label>
  <label class="hjpub"><input type="checkbox" id="hjprof"${HJ.s.prof?' checked':''}> ${esc(stT(['Meine Charakterseite für andere zeigen','Show my character page to others']))}</label>`:''
- hjModal('jrPrefs',esc(stT(['Einstellungen','Settings'])),`<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
+ hjPage('jrPrefs',esc(stT(['Einstellungen','Settings'])),`<label class="hjpub"><input type="checkbox" id="jrMotion"${ls.get('ot-journey-motion','1')==='1'?' checked':''}> ${esc(T('journey.motion'))}</label>${visible}`)
  $('jrMotion').onchange=e=>{
   ls.set('ot-journey-motion',e.target.checked?'1':'0')
   if($('hjAtlas'))$('hjAtlas').classList.toggle('still',!hjMapMotion())
@@ -11768,17 +11771,28 @@ function lpShowNotes(el,lines){
   const p=document.createElement('p');p.className='hint';p.textContent=s;el.append(p)
  }
 }
+// Lesbarer Text der Erklärung: Absätze getrennt, ohne Beschriftung von Knöpfen.
+function lpText(el){
+ const parts=[],walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+ for(let n=walk.nextNode();n;n=walk.nextNode())if(!n.parentElement.closest('button')&&n.nodeValue.trim())parts.push(n.nodeValue.trim())
+ return parts.join(' ').replace(/\s+([.,;:!?])/g,'$1')
+}
 function lpReport(el,fen,move,ply=null){
  if(!window.__NC||!fen||!move||!el||el.querySelector('[data-lp-report]'))return
- const text=el.textContent.slice(0,480),b=document.createElement('button')
+ const text=lpText(el).slice(0,480),b=document.createElement('button')
  b.type='button';b.className='btn sm';b.dataset.lpReport='';b.innerHTML=icon('flag');b.title=T('lp.report');b.setAttribute('aria-label',b.title)
  b.onclick=()=>lpInbox(fen,move,text,ply)
  el.append(b)
 }
+// Meldung zu einer Erklärung. Steht unter dem Brett, damit man die Stellung beim Schreiben sieht.
 async function lpInbox(fen,move,text,ply){
+ if(bdToggle('lpInbox'))return
  const game=GV.id
  const key=fen.split(' ').slice(0,4).join(' ')+' '+move
- const w=hjModal('lpInbox',esc(T('lp.report')),'<p role="status">…</p>')
+ const w=bdPanel('lpInbox',esc(T('lp.report')),'<p role="status">…</p>',quiet=>{
+  // Beim Blättern wird die Erklärung neu gezeichnet, der alte Knopf ist dann weg.
+  if(!quiet&&document.activeElement===document.body)[...document.querySelectorAll('[data-lp-report]')].find(b=>b.getClientRects().length)?.focus({preventScroll:true})
+ })
  const body=w.querySelector('.ced-b')
  const error=()=>{const p=document.createElement('p');p.textContent=T('rn.unavailable');body.append(p)}
  const post=async(method,data)=>{
@@ -11793,11 +11807,11 @@ async function lpInbox(fen,move,text,ply){
   if(!w.__done||!body.isConnected)return
   body.innerHTML='<p>'+esc(text)+'</p><p>'+esc(fen+' · '+move)+'</p>'
   const field=(tag,label)=>{const a=document.createElement(tag);a.setAttribute('aria-label',label);a.maxLength=460;body.append(a);return a}
-  const action=(label,fn)=>{const b=field('button',label);b.type='button';b.className='btn';b.textContent=label;b.onclick=fn}
+  const action=(label,fn)=>{const b=field('button',label);b.type='button';b.className='btn';b.textContent=label;b.onclick=fn;return b}
   const group=field('select',T('lp.group'))
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
-  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.88.0',text:text+'\n'+note.value}))
+  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.88.0',text:text+'\n'+note.value})).classList.add('pri')
   if(ply!==null)action('PGN · '+T('lp.note'),()=>{
    const value=note.value.trim().replace(/[{}\r\n]/g,' ')
    if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
@@ -11819,7 +11833,7 @@ async function lpInbox(fen,move,text,ply){
     if(row.annotation)action(T('lp.revoke'),()=>save(''))
    }
   }
-  render(data.items||[])
+  render(data.items||[]);bdShow()
   if(data.manage)action(T('lp.group'),async()=>{try{const all=await api('/api/content');body.replaceChildren();render(all.items||[])}catch(e){error()}})
  }catch(e){error()}
 }
@@ -14314,7 +14328,7 @@ if(location.hash.startsWith('#review=')){
  else if(g=='reset'){try{stgResetAsk()}catch(e){stErr(e)}}
  else if(g=='inbox'){goTab('heute');(async()=>{await soLoad();tdShow('inbox')})()}
  else if(g=='daily'){(async()=>{await soLoad();soDaily()})()}
- else if(g=='log'){if(view!='game')setView('game');setTimeout(()=>sheet('zlogsheet'),200)}
+ else if(g=='log'){if(view!='game')setView('game');setTimeout(logOpen,200)}
  else bellGo(g)
  history.replaceState(null,'',location.pathname+location.search)}catch(e){stErr(e)}},400)}
 /* ================= Brett-Layout ab 700 px (Designentscheidung 09) =================

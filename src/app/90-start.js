@@ -77,6 +77,6 @@ if(location.hash.startsWith('#review=')){
  else if(g=='reset'){try{stgResetAsk()}catch(e){stErr(e)}}
  else if(g=='inbox'){goTab('heute');(async()=>{await soLoad();tdShow('inbox')})()}
  else if(g=='daily'){(async()=>{await soLoad();soDaily()})()}
- else if(g=='log'){if(view!='game')setView('game');setTimeout(()=>sheet('zlogsheet'),200)}
+ else if(g=='log'){if(view!='game')setView('game');setTimeout(logOpen,200)}
  else bellGo(g)
  history.replaceState(null,'',location.pathname+location.search)}catch(e){stErr(e)}},400)}

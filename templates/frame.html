@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=b94cb493a4">
+<link rel="stylesheet" href="__STCSS__?v=d3ff5d181f">
 </head><body><main>
 
 <div class="head" id="head">
@@ -47,12 +47,6 @@
    </div>
    <div id="gchatoff"></div>
   </div>
- </div>
- <div class="zsheet hide" id="zlogsheet">
-  <div class="zsh"><b>Protokoll</b><span class="hint" id="glogn"></span><button class="zbtn zclose" aria-label="Protokoll schließen"><span data-symbol="x"></span></button></div>
-  <p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
-  <div id="glog" class="glog"></div>
-  <div class="row"><button class="btn" id="glogcopy">Protokoll kopieren</button></div>
  </div>
 </div>
 
@@ -211,6 +205,13 @@
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
+<section id="zlogsheet" class="pg hide" aria-labelledby="zlogtitle"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
+ <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
+ <p class="hint" id="glogn"></p>
+ <div id="glog" class="glog"></div>
+ <button type="button" class="btn" id="glogcopy">Protokoll kopieren</button></div>
+</div></section>
 <section id="impw" class="pg hide" aria-labelledby="imptitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="impx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="imptitle">Partien importieren</h2>
  <div class="ced-b">
@@ -2187,8 +2188,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:d0430c23ff-->
-<script nonce="__NONCE__" src="__STJS__?v=7ec96a7edc"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:f86c226221-->
+<script nonce="__NONCE__" src="__STJS__?v=3ac91bad29"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

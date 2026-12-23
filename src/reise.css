@@ -519,6 +519,8 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
 /* Zugleiste der Partieanalyse: Mit dem Knopf zum Drehen passt sie erst ab 390 px in eine Zeile. */
 @media(max-width:389px){#znav{flex-wrap:wrap;justify-content:space-between}#znav .ztrack{order:-2;flex:1 1 calc(100% - 110px)}#znav .vlbl{order:-1}}
+#lpInbox .ced-b{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}#lpInbox :is(select,textarea){width:100%;box-sizing:border-box;min-height:44px;padding:var(--sp-2);font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:var(--r-m)}#lpInbox .btn:not([data-x]){width:100%;white-space:normal;overflow-wrap:anywhere}#lpInbox p{margin:0}
+#zlogsheet .glog{max-height:none;margin-block:var(--sp-3)}
 /* KI-Erklärung: drei Schritte im Feld, jeder mit einer Hauptaktion */
 #aiStep{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}#aiw #aiStep p{margin:0}#aiw #aiState{margin:var(--sp-2) 0 0}
 .aiBar{display:flex;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3)}.aiBar i{flex:1;height:4px;border-radius:var(--r-pill);background:var(--line)}.aiBar i.on{background:var(--acc)}
