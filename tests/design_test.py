@@ -136,14 +136,14 @@ def issues(name, text, tokens):
         for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',text):
             if any(CONTROL.search(sel.strip().split()[-1]) for sel in m[1].split(',') if sel.strip()):
                 for size in SIZE.finditer(m[2]):
-                    if float(size[1])<40:
-                        yield 'Tippfläche unter 40 px',m.start(2)+size.start()
+                    if float(size[1])<44:
+                        yield 'Tippfläche unter 44 px',m.start(2)+size.start()
 
 def audit():
     files=dict(sources())
     defined=set(TOKEN.findall(files['src/trainer.html']))|DYNAMIC
-    if not re.search(r'--tap:\s*40px\b',files['src/trainer.html']):
-        sys.exit('Grundwert --tap muss 40px betragen')
+    if not re.search(r'--tap:\s*44px\b',files['src/trainer.html']):
+        sys.exit('Grundwert --tap muss 44px betragen')
     # Nextcloud-Kernvariablen für Dateien außerhalb von src/ (Seiten von Nextcloud selbst, z. B. Talk). Text- und Akzenttext ab 1.77.0 (Smart Picker).
     nc={'--color-main-background','--color-main-text','--color-border','--color-primary-element','--color-primary-element-text','--color-text-maxcontrast','--color-error'}
     for name,text in files.items():

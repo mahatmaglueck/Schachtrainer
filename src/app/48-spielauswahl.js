@@ -317,7 +317,8 @@ function spSelEnter(tab){
  SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars();spPeopleLoad()}
 function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&&!SPV.sel)return rnBack();const y=SPV.y;spSelEnter(SPV.tab);if(SPV.tab==='list'&&spReturn())return;try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
- $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
+ $('spcrumb').classList.toggle('hide',!sp||SPV.sel);$('spback').classList.toggle('hide',mode==='lichess'&&lgLive())
+ if(sp){if(SPV.sel)bdHeadClear();else bdHead($('spback'))}
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sph').textContent=T(SPV.tab==='friends'?'mt.tab':'tab.play');
   if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm'||mode==='lichess');$('so-friends').classList.toggle('hide',mode!='match');$('so-add').classList.add('hide')}}
  try{syncTopAction()}catch(e){stErr(e)}}

@@ -606,7 +606,7 @@ return''});if(r)issues.push(r)}
   }
   if(tab==='minibrett'){
    try{
-    await page.locator('#prepb').click()
+    await page.locator('#trainingBack').click()
     await page.locator('#jrSide [data-td=mini-bauern]').waitFor()
     if(await page.evaluate(()=>document.activeElement?.dataset.td)!=='mini-bauern')failures.push([file,'Fokus nicht auf der Ausgangskachel'])
    }catch(e){failures.push([file,e.message])}
@@ -734,7 +734,7 @@ async function breiten(browser){
    for(const k of ['fen','flip','turn','focus'])if(s1[k]!==s0[k])failures.push(['breiten-'+w+'x'+h,k+' geändert: '+s0[k]+' → '+s1[k]])
    const geometry=await page.evaluate(()=>{
     const rect=s=>document.querySelector(s).getBoundingClientRect(),mid=s=>rect(s).left+rect(s).width/2
-    return [mid('#board cg-board')-mid('.bwrap'),mid('#tacHeading')-mid('.bwrap'),rect('#trainingBar').height,rect('#board cg-board').width-rect('#board cg-board').height]
+    return [mid('#board cg-board')-mid('.bwrap'),mid('#bdTitle')-mid('.bwrap'),rect('#trainingBar').height,rect('#board cg-board').width-rect('#board cg-board').height]
    })
    if(geometry.some((n,i)=>Math.abs(n)>(i===2?52:1)))failures.push(['breiten-'+w,'Taktik: Brettmitte, Titelmitte, Kopfhöhe, Quadrat '+geometry])
    const t1=await st();if(t1.k!==s1.k)failures.push(['breiten-'+w+'x'+h,'Brett springt ohne Größenänderung'])
@@ -784,6 +784,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./einstellungen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Protokoll, Meldung und Einstellungen',e.stack])}
   if(!process.env.ONLY)try{await require('./fenster-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Die vier Fenster',e.stack])}
   if(!process.env.ONLY)try{await require('./lichess-partie-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Live-Partie auf Lichess',e.stack])}
+  if(!process.env.ONLY)try{await require('./brettkopf-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Kopf am Brett',e.stack])}
   if(!process.env.ONLY)try{await require('./lernweg-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Lernweg',e.stack])}
   if(!process.env.ONLY)try{await require('./lichess-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Mit Lichess verbinden',e.stack])}
   if(!process.env.ONLY)try{await require('./taktik-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Taktik nach Zugzahl',e.stack])}

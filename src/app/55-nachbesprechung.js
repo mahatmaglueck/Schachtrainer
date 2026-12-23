@@ -30,15 +30,15 @@ async function rnOpen(key,ref=null,ply=0){
   const draftKey=JSON.stringify([window.__NC?.uid,key,data.revision])
   const drafts=rnDrafts.get(draftKey)||new Map()
   if(key)rnDrafts.set(draftKey,drafts)
-  RN={...replay,data,key,ref,y,drafts,i:ply,pending:new Set(),back:$('spback').textContent}
+  RN={...replay,data,key,ref,y,drafts,i:ply,pending:new Set(),back:$('spback').title}
   extEnter('discuss');flip=data.side==='b';prevKey=null;VW.k=null
-  $('spback').textContent=T(key?.startsWith('game-')?'chain.back':key?'mt.tab':'tour.back')
+  bdBack($('spback'),T(key?.startsWith('game-')?'chain.back':key?'mt.tab':'tour.back'))
   rnGo(ply);window.scrollTo(0,0);$('spback').focus({preventScroll:true})
  }catch(e){if(epoch===rnEpoch)rnError();stErr(e)}
 }
 function rnClear(){
  if(!RN)return
- $('spback').textContent=RN.back
+ bdBack($('spback'),RN.back)
  $('rnPanel')?.remove()
  RN=null
 }

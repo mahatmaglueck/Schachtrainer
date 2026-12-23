@@ -302,10 +302,10 @@ async function gmPlay(d,{gid='',side,label,back,study=false,ready=()=>{}}){
  if(view!=='spiel')setView('spiel')
  mtStop()
  GMR={d,gid,side,goBack:back,fens,uci,san,ev,labels:[T('tour.start'),...san.map((s,i)=>sanNum(fens[i],[s]))],
-  i:0,max:0,k:-1,keys:[],state:'prep',done:0,hits:0,notes:{},g:new Chess(),back:$('spback').textContent}
+  i:0,max:0,k:-1,keys:[],state:'prep',done:0,hits:0,notes:{},g:new Chess(),back:$('spback').title}
  SPV.sel=false;extEnter('gm');spSync()
  flip=side==='b';prevKey=null;VW.k=null
- $('spback').textContent=label
+ bdBack($('spback'),label)
  draw();window.scrollTo(0,0);$('spback').focus({preventScroll:true})
  if(!study)await gmPrepare(GMR)
 }
@@ -323,7 +323,7 @@ async function gmPrepare(r){
 function gmClear(){
  if(!GMR)return
  clearTimeout(GMR.timer)
- $('spback').textContent=GMR.back
+ bdBack($('spback'),GMR.back)
  $('gmPanel')?.remove()
  GMR=null;gmEpoch++
 }

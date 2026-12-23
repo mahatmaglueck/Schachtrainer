@@ -221,7 +221,8 @@ function tacCard(){
   if(c.pace&&TC.state==='try')lessonTimer(c)
  }
  tacRate();
- if(TC.state==='try'||p?.lp?.strategy||p?.lp?.rule!=null)$('otext').querySelector('.clamp')?.classList.remove('clamp')
+ // Frage und Erklärung stehen immer ganz da.
+ $('otext').querySelector('.clamp')?.classList.remove('clamp')
  if(TC.own&&(['ownError','ownEmpty','ownDone'].includes(TC.state)||TC.state==='off'&&hjMis('own'))){
   const action=TC.state==='ownError'?stT(['Erneut versuchen','Try again']):TC.state==='ownEmpty'?stT(['Meine Partien','My games']):T('train.back')
   if(hjMis('own')?.k==='hoe1'){
@@ -253,6 +254,8 @@ function tacCard(){
  toolCaption('prepshare','link',trRaw('Teilen'))
  toolCaption('prepb',active?'skip':'forward',next,active?next+' · '+trRaw('Überspringen'):next)
  $('tacChat').disabled=$('prepshare').disabled=!!TC.busy
+ // Fertig: „Nächste Aufgabe“ steht schon groß unter dem Brett, ein Tipp hilft nicht mehr.
+ if(!active){$('prepa').classList.add('hide');$('prepb').classList.toggle('hide',tacNavNext())}
  if(p?.lp?.privateCard)$('prepshare').classList.add('hide')
  $('prepshare').onclick=()=>{if(!TC.p?.lp?.privateCard)soShareTac()}
 }
@@ -453,6 +456,8 @@ function tacA(){
  }
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
  TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));if(TC.p?.lp?.capture==='trade')mvUci(TC.g,TC.p.lp.reply);TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
+// Steht „Nächste Aufgabe“ in der Zugleiste unter dem Brett?
+const tacNavNext=()=>mode=='tactic'&&!!TC.done&&!!window.__SERVER&&!(TC.own&&TC.own.list&&TC.own.i>=TC.own.list.length)
 /* Lösung Schritt für Schritt nachspielen */
 function tacVClear(){clearTimeout(TC.pt);TC.playing=false;TC.vh=null;TC.vg=null;TC.vi=0;TC.v0=0}
 function tacVInit(from){TC.vh=TC.g.history({verbose:true}).map(m=>({u:m.from+m.to+(m.promotion||''),san:m.san,c:m.color}));TC.v0=from==null?0:from;TC.vi=TC.vh.length;TC.vg=null}
@@ -475,10 +480,9 @@ function tacStep(){const h=TC.vh;
    x=TC.p.own?TC.msg:x+'<br>'+TC.msg
    if(m.san.endsWith('#'))x+='<br>'+esc(mateExplanation(TC.g.fen()))
   }}
- const html=`<div class="tstep"><div class="tsnav"><button type="button" data-sv="0" aria-label="${esc(T('tac.st.first'))}"${i?'':' disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button type="button" data-sv="-" aria-label="${esc(T('tac.st.prev'))}"${i?'':' disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span title="${esc(T('tac.st.pos',{i,n:N}))}">${i} / ${N}</span><button type="button" data-sv="+" aria-label="${esc(T('tac.st.next'))}"${i<N?'':' disabled'}><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button type="button" class="tsplay" data-sv="p" aria-label="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}" title="${esc(TC.playing?T('tac.st.pause'):T('tac.st.play'))}">${TC.playing?'Pause':'Abspielen'}</button></div>`+
-  `<div class="tsl">`+h.map((m,k)=>`<button type="button" data-sk="${k+1}" class="${k+1==i?'on':''}${m.c==TC.me?'':' op'}">${esc(num(k)+' '+de(m.san))}</button>`).join('')+`</div></div>`;
- const bind=el=>{el.querySelectorAll('[data-sv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.sv;if(v=='p'){if(TC.playing){tacStop();draw()}else tacPlay();return}tacStop();tacView(v=='0'?0:v=='-'?TC.vi-1:TC.vi+1)});
-  el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=e=>{e.stopPropagation();tacStop();tacView(+b.dataset.sk)})};
+ // Blättern geht über die eine Zugleiste unter dem Brett. Hier steht nur die Zugfolge zum Antippen.
+ const html='<div class="tsl">'+h.map((m,k)=>`<button type="button" data-sk="${k+1}"${k+1==i?' class="on" aria-current="step"':m.c==TC.me?'':' class="op"'}>${esc(num(k)+' '+de(m.san))}</button>`).join('')+'</div>';
+ const bind=el=>el.querySelectorAll('[data-sk]').forEach(b=>b.onclick=e=>{e.stopPropagation();tacStop();tacView(+b.dataset.sk)});
  return{x,h:html,bind}}
 function tacRate(){const el=$('tacrate'),I=TC.info;
  if(mode!='tactic'||TC.p?.lp||TC.own||!I||!I.me||!I.count){el.classList.add('hide');return}

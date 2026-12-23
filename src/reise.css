@@ -288,7 +288,7 @@ main:has(#today:not(.hide)){max-width:1350px}
  .trainingYear{border:0;padding:0}
 }
 /* Der Reiter und der Einstieg auf Heute teilen sich diese Übersicht. */
-.trHead,.trDates,#trainingBar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
+.trHead,.trDates{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
 .trHead{padding-inline-end:calc(var(--tap) + var(--sp-2))}
  .trHead h2{margin:0;font:var(--fw-r) var(--fs-2xl)/1.25 var(--font-story)}
 .trHead h2{font-size:var(--fs-3xl)}
@@ -299,7 +299,6 @@ main:has(#today:not(.hide)){max-width:1350px}
 .trainingScroll [data-day]:hover{outline:1px solid var(--ink)}
 /* 1.70.0: Trainieren zeigt Lernziel, erste Aktion und Dauer ohne zweite Bildfläche und ohne zweite Begrüßung. */
 /* 1.76.0: Lernziel als Untertitel, Zusatzangabe darunter, vollständig umbrechend */
-#trainingBar{margin:0 auto var(--sp-3);max-width:1160px;padding-inline-end:calc(var(--tap) + var(--sp-2))}
 #trainingLabel{flex:1;min-width:0;overflow-wrap:anywhere}
 #trainingLabel.trSuccess{display:flex;align-items:center;gap:var(--sp-2);color:var(--ink);font-weight:var(--fw-b)}
 #trainingLabel.trSuccess svg{flex:none;color:var(--ok)}
@@ -307,16 +306,19 @@ main:has(#today:not(.hide)){max-width:1350px}
  #trainingLabel.trCelebrate svg{animation:trCheck .24s ease-out}
  @keyframes trCheck{from{transform:scale(.7);opacity:.5}to{transform:scale(1);opacity:1}}
 }
-/* Taktik: freie Mitte zwischen Zurück und Fokus, eigene Zeile nur für Fortschritt. */
-#trainingBar:has(#tacHeading){--back-size:max(44px,var(--tap));padding:0;gap:var(--sp-2);margin-bottom:var(--sp-2)}
-#trainingBar:has(#tacHeading) #trainingBack{width:var(--back-size);height:var(--back-size);padding:0;display:grid;place-items:center}
-#trainingBar:has(#tacHeading) #trainingBack svg{transform:rotate(90deg)}
-#tacHeading{display:flex;flex:1;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--sp-2);margin-right:calc(var(--back-size) + var(--sp-2));min-width:0;overflow-wrap:anywhere}
-#tacHeading #otitle{flex:none;max-width:100%}
-#tacHeading #oprogtx{font-size:var(--fs-s);color:var(--mute)}
-#tacHeading + #trainingLabel{flex-basis:100%;order:0}
-#tacHeading + #trainingLabel:empty,body:has(#tacHeading) .bwrap>:is(.otop,.zeval){display:none}
-body.brett2 #trainingBar:has(#tacHeading){max-width:var(--bk,560px);margin-left:0}
+/* Kopf am Brett (33e-brettkopf.js): Pfeil, Titel mit Stand in der freien Mitte, rechts Platz für den Fokusknopf. */
+.bdHead{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--sp-2);max-width:1160px;min-height:var(--tap);margin:0 auto var(--sp-2)}
+.bdHead.hide{display:none}
+body .bdBack{flex:none;width:var(--tap);height:var(--tap);padding:0;display:grid;place-items:center}
+body .bdBack.hide{display:none}
+#bdTitle{display:flex;flex:1;align-items:center;align-content:center;justify-content:center;flex-wrap:wrap;min-height:var(--tap);gap:0 var(--sp-2);margin-right:calc(var(--tap) + var(--sp-2));min-width:0;overflow-wrap:anywhere;text-align:center}
+#bdTitle .ztitle{flex:none;max-width:100%;font-size:var(--fs-m);font-weight:var(--fw-b)}
+#bdTitle:has(+#zmore){margin-right:0}.bdHead>#zmore{flex:none;margin-right:calc(var(--tap) + var(--sp-2))}
+@media(max-width:359px){#bdTitle .ztitle{font-size:var(--fs-s)}}
+#bdTitle #oprogtx{font-size:var(--fs-s);color:var(--mute)}
+#bdTitle ~ #trainingLabel{flex-basis:100%}
+#bdTitle ~ #trainingLabel:empty,body:has(#bdTitle) .bwrap>:is(.otop,.zeval){display:none}
+body.brett2 .bdHead{max-width:var(--bk,560px);margin-left:0}
 /* Die linke Achse aus der Mitte herausrechnen. Chessground rastert in acht Feldern. */
 body.tacticView .bwrap>.bbox{left:calc(var(--axis) / -2)}
 @supports (width:round(down,100%,8px)){
@@ -324,7 +326,7 @@ body.tacticView .bwrap>.bbox{left:calc(var(--axis) / -2)}
  body.tacticView #board.cgb{width:calc(var(--squares) + var(--axis));margin-inline:auto}
  body.tacticView #board.cgb + .ov{left:calc((100% - var(--squares) + var(--axis)) / 2);width:var(--squares)}
 }
-.zfocus #trainingBar{display:none}
+.zfocus .bdHead{display:none}
 @media(max-width:760px){
  .trHead small{display:none}
  #trainingLabel:not(:empty){flex-basis:100%;order:3}
@@ -540,7 +542,7 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #classYear .trainingYear{display:block;min-width:0}
 #classWeek{min-width:0;max-width:100%;box-sizing:border-box}
 #classNote textarea{width:100%;color:var(--ink);background:var(--card);font:inherit}
-#tacHeading #otitle{white-space:normal;overflow-wrap:anywhere;height:auto}
+#bdTitle .ztitle{white-space:normal;overflow-wrap:anywhere;height:auto}
 /* Trainieren: Reihen in zwei Spalten, darüber nur, was Vorrang hat. */
 .trHead p{margin:0;color:var(--mute);flex:1 0 100%}
 .trStart{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,300px);align-items:center;gap:var(--sp-3) var(--sp-4);background:var(--card);border-radius:var(--r-l);padding:var(--sp-4);box-shadow:var(--sh-1)}
@@ -574,7 +576,7 @@ body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder
 /* Vorlesen (31c-vorlesen.js) */
 .btn.vlBtn{display:inline-flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3)}
 #cobody .cochk{display:flex;flex-direction:row;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);font-size:var(--fs-s);color:var(--ink)}#cobody .cochk input{flex:none;width:20px;margin:0}
-:is(#hview,#jrScene,#hjpro) .vlBtn,#cobody .cochk{min-height:calc(var(--tap) + var(--sp-1))}
+:is(#hview,#jrScene,#hjpro) .vlBtn,#cobody .cochk{min-height:var(--tap)}
 /* Die untere Navigation verdeckt den gelesenen Absatz nicht. */
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
@@ -592,3 +594,9 @@ body:has(#lgBot:not(.hide)) #preprow button{min-height:44px}
 /* Dein Spruch: antippen und ändern */
 #prMotto{display:block;min-height:44px;margin:0;padding:var(--sp-2) 0;border:0;background:none;color:var(--ink);font-family:inherit;text-align:left;overflow-wrap:anywhere;cursor:pointer}#prMotto.none{color:var(--mute)}
 .prGet{display:grid;justify-items:start;gap:var(--sp-1);margin-bottom:var(--sp-4)}.prGet p{margin:0}.prGet .btn{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:44px}.prGet .ic{width:20px;height:20px}
+/* Fertige Aufgabe: Die übrigen Werkzeuge teilen sich die ganze Zeile. */
+#preprow.mtBar:has(>#prepa.hide){grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+body.zen2 .bdHead{max-width:var(--zk,560px);margin-left:0}
+.sphead .pvh{margin:0}
+#preprow.mtBar:has(>#prepa.hide)>#prepb{grid-column:auto}
+.cdet summary{min-height:var(--tap)}
