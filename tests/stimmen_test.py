@@ -113,7 +113,7 @@ class Aufnahme(unittest.TestCase):
         self.assertEqual(json.loads(datei.read_text()), L.aufgenommen())
 
     def test_tippfehler_und_teures_neu(self):
-        for args in (["--los", "dorf9"], ["--los", "--neu"]):
+        for args in (["--los", "dorf9"], ["--los", "--neu"], ["--los", "--neu", "alles"]):
             with self.assertRaises(SystemExit):
                 self.lauf(*args)
         self.assertEqual(self.anfragen, [])

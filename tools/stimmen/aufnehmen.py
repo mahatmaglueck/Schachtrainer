@@ -30,10 +30,13 @@ def hole(koerper, form, key):
 
 def main(argv=None, hole=hole):
     p = argparse.ArgumentParser(description="Sprechliste aufnehmen")
-    p.add_argument("was", nargs="*", help="Szenen (dorf1) oder Absätze (dorf1-4), leer = alles")
+    p.add_argument("was", nargs="*", help="Szenen (dorf1) oder Absätze (dorf1-4), leer oder „alles“ = alles")
     p.add_argument("--los", action="store_true", help="wirklich aufnehmen, kostet Guthaben")
     p.add_argument("--neu", action="store_true", help="auch vorhandene Aufnahmen ersetzen")
     a = p.parse_args(argv)
+    # GitHub ersetzt ein leeres Feld durch die Vorgabe, deshalb gibt es ein Wort dafür.
+    if a.was == ["alles"]:
+        a.was = []
     alle, b, da = L.lesen(), L.besetzung(), L.aufgenommen()
     fremd = [w for w in a.was if not any(w in (k, k.split("-")[0]) for k in alle)]
     if fremd:

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       was:
-        description: 'Szenen oder Absätze, durch Leerzeichen getrennt (leer = alles, was fehlt)'
+        description: 'Szenen oder Absätze, durch Leerzeichen getrennt, oder „alles“ für alles, was fehlt'
         default: 'dorf1'
       los:
         description: 'Wirklich aufnehmen (kostet Guthaben). Aus = nur anzeigen, was fehlt'
