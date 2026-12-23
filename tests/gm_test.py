@@ -109,11 +109,54 @@ def main():
     held.close()
     assert not gm.running()
 
-    assert [p["name"] for p in gm.search("magnus CARLSEN")] == ["Carlsen, Magnus"] and gm.search("carlsen")[0]["games"] == 3
-    assert gm.search("hubner")[0]["inactive"] and gm.search("amateur") == [] and gm.search("%") == [] and gm.search("' OR 1=1") == []
+    find = lambda q, **k: [p["name"] for p in gm.directory(q, **k)["players"]]
+    assert find("magnus CARLSEN") == ["Carlsen, Magnus"] and gm.directory("carlsen")["players"][0]["games"] == 3
+    assert gm.directory("hubner")["players"][0]["inactive"] and find("amateur") == [] and find("%") == [] and find("' OR 1=1") == []
+    # Schreibweisen, Tippfehler, Land und Blättern
+    c = gm.db()
+    more = ["Bluebaum, Matthias", "Wojtaszek, Radoslaw", "Nepomniachtchi, Ian", "Korchnoi, Viktor", "Vachier-Lagrave, Maxime", "Praggnanandhaa R", "Tari, Aryan"]
+    c.executemany("INSERT INTO gm_players VALUES(?,?,?,?,?,0,0,0,0)", [(900 + i, n, gm.fold(n), "XXX", 2600 - i) for i, n in enumerate(more)] +
+                  [(1000 + i, f"Wang, N{i:02d}", f"wang, n{i:02d}", "CHN", 2400 - i) for i in range(35)])
+    c.commit()
+    for q, want in {"Blübaum": 0, "Bluebaum": 0, "Radosław": 1, "Nepomnjaschtschi": 2, "Kortschnoi": 3, "Lagrave Maxime": 4, "vachier-lagrave": 4, "pragg": 5,
+                    "Carlsne": None, "Nepomniachtci": 2, "Tari": 6}.items():
+        assert find(q) == ["Carlsen, Magnus" if want is None else more[want]], (q, find(q))
+    assert find("Tarx") == [] and find("Hübner") == ["Hübner, Robert"], "Kurze Wörter ohne Tippfehlersuche"
+    d = gm.directory("wang")
+    assert d["total"] == 35 and d["more"] and len(d["players"]) == 30 and d["ready"]
+    assert len(gm.directory("wang", offset=30)["players"]) == 5 and not gm.directory("wang", offset=30)["more"]
+    d = gm.directory()
+    assert d["total"] == 44 and d["players"][0]["name"] == "Carlsen, Magnus" and d["feds"][0] == ("CHN", 35)
+    assert gm.directory(fed="GER")["total"] == 1 and find("wang", fed="GER") == []
+    # Profil: Bilanz, Eröffnungen und Fehler aus den Bewertungen
+    d = gm.profile(1503014)
+    assert d["record"] == [2, 1, 0] and d["open"]["w"] == [("Ruy Lopez", 1)] and d["rated"] == 2 and d["moves"] == 20, d
+    assert d["blunders"] == 0 and gm.profile(77) is None and gm.chance("#-2") == -1 and gm.chance(0) == 0
+    # Nur die Spielerliste: kein Abruf der Partiedateien
+    c.execute("DELETE FROM gm_players WHERE id BETWEEN 900 AND 1100")
+    c.execute("DELETE FROM gm_meta WHERE k='players_at'")
+    c.commit()
+    calls.clear()
+    gm.update(True)
+    assert calls == [gm.FIDE_URL], calls
     r = gm.games(1503014)
     assert [x["id"] for x in r["games"]] == ["game0002", "game0001", "game0003"] and not r["more"]
-    assert [x["id"] for x in gm.games(1503014, wins=True)["games"]] == ["game0001", "game0003"]
+    ids = lambda **k: [x["id"] for x in gm.games(1503014, **k)["games"]]
+    assert ids(result="w") == ["game0001", "game0003"] and ids(result="d") == ["game0002"] and ids(result="l") == []
+    assert r["total"] == r["all"] == 3 and sum(n for _, n in r["choices"]["year"]) == 3
+    assert ids(up=True) == ids()[::-1] and ids(sort="unbekannt") == ids()
+    assert sorted(ids(side="w") + ids(side="b")) == sorted(ids()) and ids(side="w") != ids()
+    assert ids(opening="Ruy Lopez") == [x["id"] for x in r["games"] if x["opening"].startswith("Ruy Lopez")] != []
+    y = r["games"][-1]["date"][:4]
+    assert ids(year=y) == [x["id"] for x in r["games"] if x["date"].startswith(y)]
+    opp = lambda x: x["black_elo"] if x["white_id"] == 1503014 else x["white_elo"]
+    elo = [opp(x) for x in gm.games(1503014, sort="elo")["games"]]
+    assert elo == sorted(elo, reverse=True)
+    last = gm.games(1503014, sort="errors", up=True)["games"]
+    assert last[-1]["id"] == "game0003" and last[-1]["errors"] is None and last[0]["errors"] == 0, "Ohne Bewertung ans Ende"
+    assert gm.games(1503014, sort="errors")["games"][-1]["errors"] is None
+    assert "game0001" in ids(q="Amatuer") and ids(q="gibtesnicht") == [] and ids(offset=3) == []
+    assert [p["id"] for p in gm.directory(ids={1503014, 77})["players"]] == [1503014] and gm.directory(ids=set())["ready"]
     assert gm.games(77) is None and gm.game("missing1") is None
 
     x = gm.game("game0001")

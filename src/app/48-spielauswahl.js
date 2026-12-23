@@ -85,7 +85,16 @@ function spMini(c){if(!c)return'';const res=(SP.res[c.bot?c.n+'-Bot':c.n]||[]).s
 /* Gemeinsame Einrichtung: Gegner, Farbe, Bedenkzeit */
 function spLists(){const all=gegnerList();
  const R=G_REISE.map(id=>all.find(c=>c.id==id)||CHARS.find(c=>c.id==id)).filter(c=>c&&(!c.hid||!hjLocked(c.id))&&!(c.id=='frost'&&typeof HJ_SEASON=='function'&&!HJ_SEASON()));
- return{reise:R.filter(c=>!hjLocked(c.id)).concat(R.filter(c=>hjLocked(c.id))),spezial:all.filter(c=>!G_REISE.includes(c.id)&&!c.hid)}}
+ return{reise:R.filter(c=>!hjLocked(c.id)).concat(R.filter(c=>hjLocked(c.id))),...spOwn(all)}}
+/* Favoriten stehen in „Spezial“ zuerst. Archivierte fehlen überall außer im aufgeklappten Archiv. */
+function spOwn(all){
+ const S=all.filter(c=>!G_REISE.includes(c.id)&&!c.hid),live=S.filter(c=>!ARCH.has(c.id)),fav=c=>FAVS.has(c.id)
+ return{spezial:live.filter(fav).concat(live.filter(c=>!fav(c))),archiv:S.filter(c=>ARCH.has(c.id)),fav:all.filter(c=>fav(c)&&!c.hid&&!ARCH.has(c.id)&&!hjLocked(c.id))}
+}
+function spArchive(rows,cur){
+ if(!rows.length)return''
+ return `<button type="button" class="btn sparch" data-sparch aria-expanded="${!!SPV.arch}">${icon('archive')} ${esc(T('mk.archive',{n:rows.length}))}</button>`+(SPV.arch?`<div class="tbox">${rows.map(c=>spRow(c,cur)).join('')}</div>`:'')
+}
 /* Stand der Revanche beim gewählten Gegner: offene Frage oder angenommene Stärke mit Rückweg */
 function spRival(c){
  const b=rvBonus(c.id),live=rvLive(c.id)
@@ -96,7 +105,7 @@ function spRival(c){
 function spRow(c,cur){
  if(hjLocked(c.id))return`<div class="trow sprow lockd" aria-disabled="true"><span class="oav">${icon('lock')}</span><span class="tgh"><b>${esc(c.n)}</b><small>${esc(spS('Gesperrt','Locked'))} · ${esc(String(hjLockTx(c.id)).replace(/^🔒\s*/,''))}</small></span></div>`;
  const busy=c.bot&&c.status!='ready',on=c.id==cur;
- return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small>${rvDue().includes(c.id)?`<small class="rvTag">${icon('swords')} ${esc(T('rv.tag'))}</small>`:rvBonus(c.id)?`<small class="rvTag">${esc(T('rv.on',{e:rvBonus(c.id)}))}</small>`:''}</span>${on?icon('check','spok'):''}</button>`}
+ return`<button type="button" class="trow sprow${on?' on':''}" data-spc="${esc(c.id)}" aria-pressed="${on}"${busy?' disabled':''}>${spAv(c)}<span class="tgh"><b>${mkSign(c.id)}${esc(c.n)}</b><small>${busy?esc(c.status=='error'?(c.msg||spS('Fehler beim Bauen','Build failed')):(c.msg||spS('Wird noch gebaut …','Still being built …'))):esc([spPlace(c),spElo(c)].filter(Boolean).join(' · '))}</small>${rvDue().includes(c.id)?`<small class="rvTag">${icon('swords')} ${esc(T('rv.tag'))}</small>`:rvBonus(c.id)?`<small class="rvTag">${esc(T('rv.on',{e:rvBonus(c.id)}))}</small>`:''}</span>${on?icon('check','spok'):''}</button>`}
 /* 1.76.0 (01): je Kategorie die letzte spielbare Auswahl merken; sonst der erste spielbare Gegner. Gesperrte,
    fehlgeschlagene und unfertige Gegner sind keine Ersatzwahl. */
 function spPick(grp){
@@ -115,7 +124,7 @@ function spBotState(b){
 function spTemp(b){return!/nicht gefunden|not found|keine (geeigneten )?partien|no games|unbekannt|unknown/i.test(String(b.msg||''))}
 function spPendRow(b){
  const err=b.status==='error',busy=!!SPV.retry[b.site+':'+String(b.name).toLowerCase()];(SPV.botState||={})[b.id]=b.status
- return`<div class="trow sprow sppend${err?' sperr':''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err?'warn':'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err&&b.msg?`<br><span class="spwhy">${esc(String(b.msg).slice(0,200))}</span>`:''}</small></span>${err&&spTemp(b)?`<button type="button" class="btn spretry" data-spretry="${esc(String(b.id))}"${busy?' disabled aria-busy="true"':''}>${esc(T('sp.retry'))}</button>`:''}</div>`
+ return`<div class="trow sprow sppend${err?' sperr':''}" data-spbot="${esc(String(b.id))}"><span class="oav">${icon(err?'warn':'link')}</span><span class="tgh"><b>${esc(b.name)}</b><small><span class="spstate">${esc(spBotState(b))}</span> · ${esc(spSite(b.site))}${err&&b.msg?`<br><span class="spwhy">${esc(String(b.msg).slice(0,200))}</span>`:''}</small></span>${err&&spTemp(b)?`<button type="button" class="btn spretry" data-spretry="${esc(String(b.id))}"${busy?' disabled aria-busy="true"':''}>${esc(T('sp.retry'))}</button>`:''}${err?`<button type="button" class="btn spretry" data-mkdel="b${esc(String(b.id))}" aria-label="${esc(T('mk.del')+': '+b.name)}">${icon('trash')}</button>`:''}</div>`
 }
 function spCanBuild(){return stgCur()>=STG_EL['.tsub [data-u="gegner"]']}
 function spBuildRows(){
@@ -151,15 +160,15 @@ function spBuildOpen(button){
  if(SPV.eng==='fail')engHint(true)
  if(window.__SERVER)$('bname').focus()
 }
-function spSetupHTML(){const d=SPV.d,L=spLists(),list=L[SPV.grp],c=list.some(x=>x.id==d.c)&&spOk(spOpp(d.c))?spOpp(d.c):null;
+function spSetupHTML(){const d=SPV.d,L=spLists(),list=L[SPV.grp],arch=SPV.grp==='spezial'?L.archiv:[],c=list.concat(SPV.arch?arch:[]).some(x=>x.id==d.c)&&spOk(spOpp(d.c))?spOpp(d.c):null;
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
   (rvLive(c.id)?'':spInvitation(c))+spRec(c)+spRival(c)+
   `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
-  `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button></div>`
+  `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><div class="rnActions spmanage">${mkStar(c.id,c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`
   :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp==='spezial'?'sp.emptySpecialH':'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp==='spezial'?'sp.emptySpecial':'sp.emptyJourney'))}</p>${SPV.grp==='spezial'&&spCanBuild()?`<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>`:`<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise','To the journey'))}</button>`}</div>`;
  const rows=`<div class="tbox">${SPV.grp==='spezial'?spBuildRows()+spPending().map(spPendRow).join(''):''}${list.map(x=>spRow(x,d.c)).join('')}</div>`;
- return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial'].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}</div></div>`}
+ return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial',...(L.fav.length||SPV.grp==='fav'?['fav']:[])].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):k==='fav'?T('mk.favs'):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}${spArchive(arch,d.c)}</div></div>`}
 function spSetup(id){const c=spOpp(id)||spCand();
  SPV.trigger=document.activeElement&&document.activeElement!==document.body?document.activeElement.dataset?.sp||null:null
  SPV.d={c:c?c.id:null,col:ls.get('ot-ngcol','w'),tc:CK.tc};SPV.grp=c&&!G_REISE.includes(c.id)?'spezial':'reise';if(c)SPV.last[SPV.grp]=c.id
@@ -186,6 +195,12 @@ function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').
  st.querySelectorAll('[data-spg]').forEach(b=>b.onclick=()=>{const g=b.dataset.spg;if(g===SPV.grp)return keep(`[data-spg="${g}"]`)
   if(d.c&&spLists()[SPV.grp].some(x=>x.id==d.c))SPV.last[SPV.grp]=d.c
   SPV.grp=g;const c=spPick(g);d.c=c?c.id:null;keep(`[data-spg="${g}"]`)});
+ st.querySelectorAll('[data-sppr]').forEach(b=>b.onclick=()=>cpOpen(b.dataset.sppr))
+ st.querySelectorAll('[data-sparch]').forEach(b=>b.onclick=()=>{
+  SPV.arch=!SPV.arch
+  if(!SPV.arch&&ARCH.has(d.c)){const c=spPick('spezial');d.c=c?c.id:null}
+  keep('[data-sparch]')
+ })
  st.querySelectorAll('[data-spretry]').forEach(b=>b.onclick=()=>spRetry(b.dataset.spretry));
  // Leere Kategorie: genau eine Hauptaktion – Figur erstellen (Spezial) oder zur Reise.
  st.querySelectorAll('[data-spfirst]').forEach(b=>b.onclick=()=>{if(b.dataset.spfirst==='create'){const r=st.querySelector('[data-spbuild=create]');if(r)spBuildOpen(r)}else goTab('held')});
@@ -266,7 +281,7 @@ function spSelEnter(tab){
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
  reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
  SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars()}
-function spBack(){if(mode==='gm'&&!SPV.sel)return gmBackTo();if(mode==='discuss'&&!SPV.sel)return rnBack();const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
+function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&&!SPV.sel)return rnBack();const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sotabs').classList.toggle('hide',!sel);
@@ -282,7 +297,7 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
 /* Rechte Spalte der Spielauswahl: fällige Rivalen und „Zuletzt gespielt“ (aus SP.recent, kein eigener Speicher) */
-function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!skip.includes(c.id)&&a.indexOf(c)==i).slice(0,2)}
+function spRecent(skip){const L=allOpp();return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!ARCH.has(c.id)&&!skip.includes(c.id)&&a.indexOf(c)==i).slice(0,2)}
 function spMemory(c){
  const last=HJ.s?.opp?.[c.id]?.last
  if(!Number.isFinite(last)||last<=0||last>Date.now())return ''

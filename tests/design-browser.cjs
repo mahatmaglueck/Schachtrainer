@@ -445,6 +445,8 @@ async function capture(browser,width,height,theme){
     if(values.length!==3||values.join('|')!=='800 → 834|69 % → 78 %|1010 → 1030')issues.push('Entwicklung unvollständig oder falscher Vergleich: '+values.join(', '))
     await page.locator('#tvPart-charts').click()
     if(await page.locator('#tvHistory .tvWeek').isVisible())issues.push('Statistik bleibt offen')
+    // Das Profil ist länger als der Bildschirm. Die Kopfzeile wie in allen Ansichten von oben messen.
+    await page.evaluate(()=>scrollTo(0,0))
     const head=await page.evaluate(()=>{const b=document.querySelector('#tvc-elo b');return b?b.firstChild.textContent.trim():''})
     if(head!=='834')issues.push('Profilwert weicht vom letzten Verlaufswert ab: '+head)
     const parts=await page.locator('#tvDevelopment .tvPart').evaluateAll(e=>e.map(x=>x.dataset.part).join())
@@ -825,6 +827,10 @@ async function breiten(browser){
   browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined})
   if(!process.env.ONLY)try{await require('./suche-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielersuche',e.stack])}
   if(!process.env.ONLY)try{await require('./rival-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückkehrer',e.stack])}
+  if(!process.env.ONLY)try{await require('./ordnung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gegner ordnen',e.stack])}
+  if(!process.env.ONLY)try{await require('./ki-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['KI-Erklärung',e.stack])}
+  if(!process.env.ONLY)try{await require('./kalender-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reisekalender',e.stack])}
+  if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}
   if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs')(browser)}catch(e){console.error(e.stack);failures.push(['Unterricht',e.stack])}
   if(!process.env.ONLY)try{await require('./cards-browser.cjs').gallery(browser,out)}catch(e){console.error(e.stack);failures.push(['Unterrichtsbilder',e.stack])}

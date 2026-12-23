@@ -68,41 +68,57 @@ function pfGm(q,list){
  }
  return hits.sort((a,b)=>a.rank-b.rank||a.name.localeCompare(b.name)).slice(0,8)
 }
-// Großmeister der FIDE mit ihren Turnierpartien. Ein bekanntes Chess.com-Konto hängt an derselben Zeile.
+// Großmeister der FIDE. Ein bekanntes Chess.com-Konto hängt an derselben Zeile.
+const PF_HITS=8
 async function pfFide(q){
- let fide=null
- try{const r=await api('/api/gm?q='+encodeURIComponent(q));if(r.ready)fide=r.players}catch(e){}
- if(!fide)return pfGm(q,await pfGmList())
+ let r
+ try{r=await api('/api/gm?q='+encodeURIComponent(q))}catch(e){r={state:'off'}}
+ // Ohne FIDE-Liste bleiben nur die Konten von Chess.com. Den Grund zeigt gmNote.
+ if(!r.ready){
+  let rows=[]
+  try{rows=pfGm(q,await pfGmList())}catch(e){if(e.pause)throw e}
+  return Object.assign(rows,{state:r.state||'off'})
+ }
  let accounts=[]
  try{accounts=pfGm(q,await pfGmList())}catch(e){}
- const words=s=>pfFold(s).split(/[\s,]+/).filter(Boolean).sort().join(' ')
- const rows=fide.map(p=>({gm:p,site:'fide',name:String(p.id),real:gmName(p.name),title:'GM',seen:0,
-  rating:[p.fed,p.elo?'Elo '+p.elo:'',T('gm.count',{n:p.games})].filter(Boolean).join(' · '),acc:accounts.find(a=>a.real&&words(a.real)===words(p.name))}))
- return rows.concat(accounts.filter(a=>!rows.some(r=>r.acc===a)))
+ const rows=r.players.slice(0,PF_HITS).map(p=>pfGmRow(p))
+ return Object.assign(rows.concat(accounts.filter(a=>!rows.some(x=>x.acc===a.name))),{total:r.total,q})
+}
+const pfWords=s=>pfFold(s).split(/[\s,]+/).filter(Boolean).sort().join(' ')
+function pfAccount(name){
+ const hit=Object.entries(PF_GM).find(([,real])=>pfWords(real)===pfWords(name))
+ let list=null
+ try{list=JSON.parse(ls.get('ot-gmlist','null'))?.p}catch(e){}
+ return hit&&Array.isArray(list)&&list.includes(hit[0].toLowerCase())?hit[0]:null
+}
+function pfGmRow(p){
+ GM_SEEN.set(p.id,p)
+ return{gm:p,site:'fide',name:String(p.id),real:gmName(p.name),title:'GM',seen:0,rating:gmFacts(p),acc:pfAccount(p.name)}
 }
 function pfBot(r){return(SP.bots||[]).find(b=>b.site===r.site&&String(b.name).toLowerCase()===r.name.toLowerCase())}
 function pfRow(r){
  if(r.gm){
-  const build=r.acc?pfAction(r.acc,r.real):''
-  return `<div class="trow pfrow"><span class="tgh"><b><span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}${r.gm.games?`<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('gm.games')+': '+r.real)}">${esc(T('gm.games'))}</button>`:''}</div>`
+  const build=r.acc?pfAction({site:'chesscom',name:r.acc},r.real):''
+  return `<div class="trow pfrow"><span class="tgh"><b>${mkSign('gm:'+r.gm.id)}<span class="pftitle">GM</span> ${esc(r.real)}</b><small>${esc(r.rating)}</small></span>${build}<button type="button" class="btn" data-gm="${r.gm.id}" aria-label="${esc(T('pr.title')+': '+r.real)}">${esc(T('pr.title'))}</button></div>`
  }
  const info=[r.real&&pfFold(r.real)!==pfFold(r.name)?r.name:'',r.rating,r.seen?T('find.seen',{d:new Date(r.seen).toLocaleDateString(LANG||'de')}):''].filter(Boolean).join(' · ')
  return `<div class="trow pfrow"><span class="tgh"><b>${r.title?`<span class="pftitle">${esc(r.title)}</span> `:''}${esc(r.real||r.name)}</b>${info?`<small>${esc(info)}</small>`:''}</span>${pfAction(r,r.real||r.name)}</div>`
 }
 function pfAction(r,label){
  const b=pfBot(r),key=r.site+':'+r.name,sent=!!SPV.sent[key.toLowerCase()]
+ if(b&&b.status==='ready'&&ARCH.has('b'+b.id))return mkManage({id:'b'+b.id,bot:b.id}).split('</button>')[0]+'</button>'
  return b&&b.status!=='error'?'<small class="pfstate">'+esc(b.status==='ready'?T('find.have'):spBotState(b))+'</small>'
   :`<button type="button" class="btn" data-find="${esc(key)}" aria-label="${esc(T('find.build')+': '+label)}"${sent||SPV.eng==='off'||SPV.eng==='checking'?' disabled':''}>${esc(T('find.build'))}</button>`
 }
 function pfPaint(){
  const el=$('bfound')
  if(!el)return
- if(PF.list)return gmListPaint()
+ if(PF.list)return gmDirPaint()
  const active=el.contains(document.activeElement)?document.activeElement.dataset?.find:null
  el.innerHTML=!PF.groups?'':PF_SITES.filter(([id])=>PF.groups[id]).map(([id,label])=>{
   const g=PF.groups[id]
   return `<section aria-labelledby="pf-${id}"><h4 class="ngl" id="pf-${id}">${esc(label||T('find.gm'))}</h4>`+(g.rows?.length?`<div class="tbox">${g.rows.map(pfRow).join('')}</div>`:
-   `<p class="hint">${esc(!g.done?T('find.busy'):g.error?g.error.pause?T('find.pause'):T('find.err'):T(id==='chesscom'?'find.exact':'find.none'))}</p>`)+'</section>'
+   `<p class="hint">${esc(!g.done?T('find.busy'):g.error?g.error.pause?T('find.pause'):T('find.err'):T(id==='chesscom'?'find.exact':'find.none'))}</p>`)+(g.total>PF_HITS?`<button type="button" class="btn" data-gmall>${esc(T('gm.hitsall',{n:g.total}))}</button>`:'')+(g.state?gmNote(g.state):'')+'</section>'
  }).join('')
  el.querySelectorAll('[data-find]').forEach(b=>b.onclick=()=>{
   if(b.disabled)return
@@ -110,9 +126,10 @@ function pfPaint(){
   makeBot(site,name)
  })
  el.querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{
-  const r=PF.groups.gm.rows.find(x=>x.gm?.id===+b.dataset.gm)
-  gmListLoad(r.gm)
+  cpOpen('gm:'+b.dataset.gm)
  })
+ const all=el.querySelector('[data-gmall]')
+ if(all)all.onclick=()=>gmDirOpen(PF.groups.gm.q)
  if(active)el.querySelector('[data-find="'+CSS.escape(active)+'"]')?.focus()
 }
 // Dasselbe Konto nur einmal zeigen: Der genaue Chess.com-Treffer hat Vorrang vor der GM-Liste.
@@ -133,7 +150,7 @@ async function playerFind(raw){
  say(T('find.busy'));pfPaint()
  const run=async(id,job)=>{
   let g
-  try{g={done:true,rows:await job()}}catch(error){g={done:true,error}}
+  try{const rows=await job();g={done:true,rows:[...rows],total:rows.total,state:rows.state,q:rows.q}}catch(error){g={done:true,error}}
   // Eine neuere Suche ersetzt diese. Verspätete Treffer verwerfen.
   if(n!==PF.seq)return
   PF.groups=pfUnique({...PF.groups,[id]:g});pfPaint()
@@ -153,4 +170,5 @@ function playerKnown(site,name){
 }
 $('bname').placeholder=T('find.ph');$('bname').setAttribute('aria-label',T('find.ph'))
 $('bgo').onclick=()=>playerFind($('bname').value)
+$('bgall').onclick=()=>gmDirOpen('')
 $('bname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('bgo').click()}}

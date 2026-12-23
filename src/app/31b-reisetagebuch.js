@@ -179,9 +179,11 @@ function hjDiary(){
   if(!parts.length)return ''
   return `<section class="jrPage"><h3>${esc(HL(c,'t'))}</h3>${parts.map(s=>`<button data-memory="${s.k}"><img loading="lazy" alt="" src="${esc(HJ_IMG+s.k)}.jpg"><span>${esc(HL(s,'t'))}</span>${icon('book')}</button>`).join('')}</section>`
  }).join('')
+ const dv=['week','teach','album'].includes(HJ.dv)?HJ.dv:'week'
  return `<article class="jrBook">
  <div class="jrFront"><h2>${esc(T('journey.diary'))}</h2><button class="btn sm" id="hjprolb">${icon('book')} ${esc(hjProT('Prolog nochmal ansehen','Watch the prologue again'))}</button></div>
- <h3 class="gl-h">${esc(T('journey.people'))}</h3>
+ <div class="rnActions jcViews" role="group" aria-label="${esc(T('journey.diary'))}">${[['week','jc.week'],['teach','jc.teach'],['album','jc.album']].map(([k,t])=>`<button type="button" class="chip${k===dv?' on':''}" data-jcview="${k}" aria-pressed="${k===dv}">${esc(T(t))}</button>`).join('')}</div>
+ ${dv!=='album'?jcHTML():`<h3 class="gl-h">${esc(T('journey.people'))}</h3>
  <div class="jrPeople">${[...people].filter(Boolean).map(stamp).join('')}<button class="btn sm" id="hjfigb">${esc(HJT('figs'))}</button></div>
  ${hjGameMemory()}${hjKnowledge()}
  ${crests.length||badges.length?`<h3 class="gl-h">${esc(stT(['Wappen','Crests']))}</h3><div class="jrSeals">
@@ -191,11 +193,12 @@ function hjDiary(){
   return `<button data-badge>${hjCrest({ico:t.ico,col:t.col,ok:true},true)}<span>${esc(b.lbl||b.wk)}<b>${esc(trRaw(wmL(b.type,0)))}</b></span></button>`
  }).join('')}</div>`:''}
  <h3 class="gl-h">${esc(T('journey.chapters'))}</h3>
- ${chapters?`<div class="jrPages">${chapters}</div>`:`<p class="hint">${esc(T('journey.empty'))}</p>`}</article>`
+ ${chapters?`<div class="jrPages">${chapters}</div>`:`<p class="hint">${esc(T('journey.empty'))}</p>`}`}</article>`
 }
 function hjDiaryBind(el){
  $('hjprolb').onclick=()=>hjProlog(0)
- $('hjfigb').onclick=()=>hjImgs(hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`))
+ jcBind(el)
+ if($('hjfigb'))$('hjfigb').onclick=()=>hjImgs(hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`))
  el.querySelectorAll('[data-crest]').forEach(b=>b.onclick=()=>tvCrestCollection(b.dataset.crest))
  el.querySelectorAll('[data-badge]').forEach(b=>b.onclick=hjAchOpen)
  el.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>{

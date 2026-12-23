@@ -9,6 +9,7 @@ import asyncio
 import fcntl
 import io
 import json
+import math
 import os
 import re
 import sqlite3
@@ -18,6 +19,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
+from collections import Counter
 
 FIDE_URL = os.environ.get("FIDE_URL", "https://ratings.fide.com/download/players_list_xml.zip")
 LIST_URL = os.environ.get("BROADCAST_LIST_URL", "https://database.lichess.org/broadcast/list.txt")
@@ -224,7 +226,8 @@ def lock():
     return f
 
 
-def update():
+def update(players_only=False):
+    """players_only: nur die Spielerliste der FIDE, etwa 43 MB."""
     import httpx
     held = lock()
     if not held:
@@ -242,6 +245,9 @@ def update():
                     raise RuntimeError("Die FIDE-Liste ist unvollständig")
                 c.executemany("INSERT OR REPLACE INTO gm_players VALUES(?,?,?,?,?,?,?,?,?)", rows)
                 meta(c, players_at=int(time.time()))
+            if players_only:
+                meta(c, progress=100, msg="fertig")
+                return
             gms = {r["id"] for r in c.execute("SELECT id FROM gm_players")}
             files = {m[1]: m[0] for m in re.finditer(r"https://\S+?_(\d{4}-\d{2})\.pgn\.zst", client.get(LIST_URL).raise_for_status().text)}
             if not files:
@@ -276,11 +282,11 @@ def running():
     return not f
 
 
-async def start():
+async def start(players_only=False):
     """Startet das Laden, falls es nicht schon läuft."""
     global PROC
     if not running():
-        PROC = await asyncio.create_subprocess_exec(sys.executable, os.path.abspath(__file__))
+        PROC = await asyncio.create_subprocess_exec(sys.executable, os.path.abspath(__file__), *(["players"] if players_only else []))
         asyncio.create_task(PROC.wait())
     return status()
 
@@ -306,16 +312,144 @@ def person(r):
             "born": r["born"], "inactive": bool(r["inactive"])}
 
 
-def search(q, limit=20):
-    words = [w for w in re.split(r"[\s,]+", fold(q)) if w][:5]
-    if not words:
-        return []
-    like = ["%" + w.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%" for w in words]
+LETTERS = str.maketrans({"ß": "ss", "ł": "l", "ø": "o", "đ": "d", "ð": "d", "þ": "th", "æ": "ae", "œ": "oe", "ı": "i", "’": "", "'": ""})
+# Namen kommen je nach Sprache anders an: Kortschnoi/Korchnoi, Nepomnjaschtschi/Nepomniachtchi, Blübaum/Bluebaum.
+SOUNDS = [(r"schtsch|shch|chtch|tsch|tch|ch", "C"), (r"sch|sh|zh", "S"), (r"dsch|dzh|dj", "J"), ("ae", "a"), ("oe", "o"), ("ue", "u"), ("ph", "f"),
+          ("ck|c|q", "k"), ("kh|h", ""), ("tz|ts", "z"), ("x", "ks"), ("w", "v"), ("[jy]", "i"), (r"(.)\1+", r"\1")]
+
+
+def words(s):
+    return [w for w in re.split(r"[\s,.\-]+", fold((s or "").lower().translate(LETTERS))) if w]
+
+
+def sound(w):
+    for a, b in SOUNDS:
+        w = re.sub(a, b, w)
+    return w
+
+
+def distance(a, b, limit):
+    """Tippfehler zählen: fehlende, zusätzliche, falsche und vertauschte Buchstaben. Bricht über limit ab."""
+    if abs(len(a) - len(b)) > limit:
+        return limit + 1
+    before, row = [], list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        before, last, row = row, before, [i]
+        for k, y in enumerate(b, 1):
+            v = min(before[k] + 1, row[k - 1] + 1, before[k - 1] + (x != y))
+            if i > 1 and k > 1 and x == b[k - 2] and a[i - 2] == y:
+                v = min(v, last[k - 2] + 1)
+            row.append(v)
+        if min(row) > limit:
+            return limit + 1
+    return row[-1]
+
+
+def match(word, name, heard):
+    """Wie gut passt ein Suchwort zu einem Namen? 4 Wortanfang, 3 mitten im Wort, 2 klingt gleich, 1 Tippfehler, 0 gar nicht."""
+    if any(n.startswith(word) for n in name):
+        return 4
+    if len(word) > 1 and any(word in n for n in name):
+        return 3
+    s = sound(word)
+    if len(s) > 2 and any(n.startswith(s) for n in heard):
+        return 2
+    limit = 0 if len(word) < 5 else 1 if len(word) < 9 else 2
+    return 1 if limit and any(distance(s, n, limit) <= limit for n in heard) else 0
+
+
+def directory(q="", fed="", offset=0, ids=None):
+    """Alle Großmeister nach Elo, auf Wunsch nach Namen und Land gefiltert. Tippfehler zählen nur, wenn nichts besser passt."""
     with db() as c:
-        rows = c.execute("SELECT * FROM gm_players WHERE " + " AND ".join(["fold LIKE ? ESCAPE '\\'"] * len(like)) +
-                         " ORDER BY std DESC, name LIMIT ?", (*like, limit)).fetchall()
-        return [{**person(r), "games": c.execute("SELECT (SELECT COUNT(*) FROM gm_games WHERE white=?)+(SELECT COUNT(*) FROM gm_games WHERE black=?)",
-                                                 (r["id"], r["id"])).fetchone()[0]} for r in rows]
+        rows = c.execute("SELECT * FROM gm_players ORDER BY std DESC, name").fetchall()
+        ready = bool(rows)
+        if ids is not None:
+            rows = [r for r in rows if r["id"] in ids]
+        feds = Counter(r["fed"] for r in rows)
+        asked = words(q)[:5]
+        if asked:
+            hits = []
+            for r in rows:
+                name = words(r["name"])
+                heard = [sound(n) for n in name]
+                score = 4
+                for w in asked:
+                    score = min(score, match(w, name, heard))
+                    if not score:
+                        break
+                if score:
+                    hits.append((score, r))
+            if any(s > 1 for s, _ in hits):
+                hits = [x for x in hits if x[0] > 1]
+            rows = [r for _, r in sorted(hits, key=lambda x: -x[0])]
+        elif q.strip():
+            rows = []
+        if fed:
+            rows = [r for r in rows if r["fed"] == fed]
+        offset = max(0, offset)
+        count = "SELECT (SELECT COUNT(*) FROM gm_games WHERE white=?)+(SELECT COUNT(*) FROM gm_games WHERE black=?)"
+        return {"players": [{**person(r), "games": c.execute(count, (r["id"], r["id"])).fetchone()[0]} for r in rows[offset:offset + PAGE]],
+                "total": len(rows), "more": len(rows) > offset + PAGE, "ready": ready, "feds": sorted(feds.items(), key=lambda x: (-x[1], x[0]))}
+
+
+def chance(e):
+    """Gewinnaussicht aus Sicht von Weiß, -1 bis 1. Dieselbe Formel wie in der Oberfläche."""
+    if isinstance(e, str):
+        return -1.0 if e.startswith("#-") else 1.0
+    return 2 / (1 + math.exp(-0.00368208 * max(-1000, min(1000, e)))) - 1
+
+
+def ending(board):
+    """Art des Endspiels beim Eintritt, sonst leer. Dieselbe Grenze wie prEndKind in der Oberfläche."""
+    n = {k: len(board.pieces(k, True)) + len(board.pieces(k, False)) for k in (2, 3, 4, 5)}
+    q, r, m = n[5], n[4], n[2] + n[3]
+    if q * 9 + r * 5 + m * 3 > 20:
+        return ""
+    return "pawn" if not (q or r or m) else "queen" if not (r or m) else "rook" if not (q or m) else "minor" if not (q or r) else "mixed"
+
+
+def profile(pid, sample=60):
+    """Angaben für das Profil: Bilanz, Eröffnungen, dazu Fehler und Endspiele aus den neuesten Partien."""
+    import chess
+    with db() as c:
+        p = c.execute("SELECT * FROM gm_players WHERE id=?", (pid,)).fetchone()
+        if not p:
+            return None
+        out = {"player": person(p), "record": [0, 0, 0], "open": {}, "ends": {}, "moves": 0, "blunders": 0, "mistakes": 0, "rated": 0, "source": SOURCE}
+        for side, col, win in (("w", "white", "1-0"), ("b", "black", "0-1")):
+            for r in c.execute(f"SELECT result, COUNT(*) n FROM gm_games WHERE {col}=? GROUP BY result", (pid,)):
+                out["record"][0 if r["result"] == win else 1 if r["result"] == "1/2-1/2" else 2] += r["n"]
+            names = Counter()
+            for r in c.execute(f"SELECT opening, COUNT(*) n FROM gm_games WHERE {col}=? AND opening<>'' GROUP BY opening", (pid,)):
+                names[r["opening"].split(":")[0]] += r["n"]
+            out["open"][side] = names.most_common(3)
+        rows = c.execute("SELECT white, evals, data, date FROM (SELECT * FROM gm_games WHERE white=? UNION ALL SELECT * FROM gm_games WHERE black=?) "
+                         "ORDER BY date DESC, id LIMIT ?", (pid, pid, sample)).fetchall()
+    ends = Counter()
+    for r in rows:
+        d = json.loads(zlib.decompress(r["data"]))
+        board, white = chess.Board(), r["white"] == pid
+        for san in d["san"].split():
+            try:
+                board.push_san(san)
+            except ValueError:
+                break
+            kind = ending(board)
+            if kind:
+                ends[kind] += 1
+                break
+        if d.get("evals"):
+            out["rated"] += 1
+            ev = [20, *d["evals"]]
+            for i in range(0 if white else 1, len(ev) - 1, 2):
+                if ev[i] is None or ev[i + 1] is None:
+                    continue
+                loss = (chance(ev[i]) - chance(ev[i + 1])) * (1 if white else -1)
+                out["moves"] += 1
+                out["blunders"] += loss >= 0.3
+                out["mistakes"] += 0.2 <= loss < 0.3
+    out["ends"] = dict(ends.most_common())
+    return out
 
 
 def row(r):
@@ -324,17 +458,60 @@ def row(r):
             "speed": r["speed"], "plies": r["plies"], "url": r["url"], "evals": bool(r["evals"])}
 
 
-def games(pid, offset=0, wins=False):
-    # Zwei Abfragen statt OR, damit beide Indizes greifen.
-    w, b = (" AND result='1-0'", " AND result='0-1'") if wins else ("", "")
-    cols = "id,white,black,wn,bn,we,be,result,date,event,eco,opening,speed,plies,url,evals"
+ERRORS = {}
+
+
+def errors(r, white):
+    """Fehler und Patzer des Großmeisters in einer Partie. None ohne Bewertungen. Partien ändern sich nicht, deshalb der Zwischenspeicher."""
+    if not r["evals"]:
+        return None
+    key = (r["id"], white)
+    if key not in ERRORS:
+        if len(ERRORS) > 50000:
+            ERRORS.clear()
+        ev = [20, *json.loads(zlib.decompress(r["data"]))["evals"]]
+        ERRORS[key] = sum((chance(ev[i]) - chance(ev[i + 1])) * (1 if white else -1) >= 0.2
+                          for i in range(0 if white else 1, len(ev) - 1, 2) if ev[i] is not None and ev[i + 1] is not None)
+    return ERRORS[key]
+
+
+def games(pid, offset=0, q="", result="", side="", opening="", year="", speed="", sort="date", up=False):
+    """Partien eines Großmeisters wie in einem Dateifenster: filtern, suchen und nach einer Spalte sortieren."""
     with db() as c:
         p = c.execute("SELECT * FROM gm_players WHERE id=?", (pid,)).fetchone()
         if not p:
             return None
-        rows = c.execute(f"SELECT {cols} FROM gm_games WHERE white=?{w} UNION ALL SELECT {cols} FROM gm_games WHERE black=?{b} "
-                         "ORDER BY date DESC, id LIMIT ? OFFSET ?", (pid, pid, PAGE + 1, max(0, offset))).fetchall()
-    return {"player": person(p), "games": [row(r) for r in rows[:PAGE]], "more": len(rows) > PAGE, "source": SOURCE}
+        # Zwei Abfragen statt OR, damit beide Indizes greifen.
+        rows = c.execute("SELECT * FROM gm_games WHERE white=? UNION ALL SELECT * FROM gm_games WHERE black=? ORDER BY date DESC, id", (pid, pid)).fetchall()
+    family = lambda r: r["opening"].split(":")[0]
+    mine = lambda r: "w" if r["white"] == pid else "b"
+    score = lambda r: "d" if r["result"] == "1/2-1/2" else "w" if (r["result"] == "1-0") == (mine(r) == "w") else "l"
+    asked = words(q)[:5]
+
+    def found(r):
+        white = mine(r) == "w"
+        name = words(r["bn"] if white else r["wn"])
+        heard, place = [sound(n) for n in name], words(r["event"])
+        return all(match(w, name, heard) or any(n.startswith(w) for n in place) for w in asked)
+
+    hits = [r for r in rows if (not result or score(r) == result) and (not side or mine(r) == side) and (not opening or family(r) == opening)
+            and (not year or r["date"][:4] == year) and (not speed or r["speed"] == speed) and (not asked or found(r))]
+    key = {"opp": lambda r: fold(r["bn"] if mine(r) == "w" else r["wn"]), "elo": lambda r: r["be"] if mine(r) == "w" else r["we"],
+           "result": lambda r: "ldw".index(score(r)), "opening": lambda r: fold(r["opening"]), "errors": lambda r: errors(r, mine(r) == "w")}.get(sort)
+    if key:
+        # Ohne Angabe immer ans Ende. Bei Gleichstand bleibt die neueste Partie vorn.
+        gap = lambda v: v is None or v == "" or (sort == "elo" and not v)
+        known = [(key(r), r) for r in hits]
+        hits = [r for _, r in sorted((x for x in known if not gap(x[0])), key=lambda x: x[0], reverse=not up)] + [r for v, r in known if gap(v)]
+    elif up:
+        hits = sorted(hits, key=lambda r: r["date"])
+    offset = max(0, offset)
+    page = hits[offset:offset + PAGE]
+    count = lambda f: Counter(x for x in map(f, rows) if x)
+    return {"player": person(p), "games": [{**row(r), "errors": errors(r, mine(r) == "w")} for r in page], "more": len(hits) > offset + PAGE,
+            "total": len(hits), "all": len(rows), "source": SOURCE,
+            "choices": {"opening": count(family).most_common(60), "year": sorted(count(lambda r: r["date"][:4].strip("0")).items(), reverse=True),
+                        "speed": count(lambda r: r["speed"]).most_common()}}
 
 
 def pgn(r, san):
@@ -384,15 +561,15 @@ def setup(app, prefix, auth):
     # Eigenständige Variante ohne Administration: python3 gm.py im Container.
     if prefix != "/api":
         @app.post(prefix + "/gm/update")
-        async def gm_update(request: Request):
+        async def gm_update(request: Request, players: int = 0):
             auth(request)
-            return await start()
+            return await start(bool(players))
 
     @app.get(prefix + "/gm")
-    async def gm_search(request: Request, q: str = ""):
+    async def gm_search(request: Request, q: str = "", fed: str = "", offset: int = 0, ids: str = ""):
         auth(request)
         await refresh()
-        return {"players": await asyncio.to_thread(search, q[:60]), "ready": status()["players"] > 0}
+        return await asyncio.to_thread(directory, q[:60], fed[:3], offset, {num(x) for x in ids.split(",")[:300]} if ids else None)
 
     @app.get(prefix + "/gm/game/{gid}")
     async def gm_game(gid: str, request: Request):
@@ -400,9 +577,15 @@ def setup(app, prefix, auth):
         return found(await asyncio.to_thread(game, gid))
 
     @app.get(prefix + "/gm/{pid}/games")
-    async def gm_games(pid: int, request: Request, offset: int = 0, wins: int = 0):
+    async def gm_games(pid: int, request: Request, offset: int = 0, q: str = "", result: str = "", side: str = "", opening: str = "",
+                       year: str = "", speed: str = "", sort: str = "date", up: int = 0):
         auth(request)
-        return found(await asyncio.to_thread(games, pid, offset, bool(wins)))
+        return found(await asyncio.to_thread(games, pid, offset, q[:60], result, side, opening, year, speed, sort, bool(up)))
+
+    @app.get(prefix + "/gm/{pid}/profile")
+    async def gm_profile(pid: int, request: Request):
+        auth(request)
+        return found(await asyncio.to_thread(profile, pid))
 
     @app.get(prefix + "/gm/{pid}/pgn")
     async def gm_pgn(pid: int, request: Request):
@@ -411,4 +594,4 @@ def setup(app, prefix, auth):
 
 
 if __name__ == "__main__":
-    update()
+    update("players" in sys.argv[1:])

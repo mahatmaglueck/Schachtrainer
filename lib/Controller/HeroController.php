@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\Calendar;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -57,6 +58,27 @@ class HeroController extends Controller {
 			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
 		}
 		$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($b, JSON_UNESCAPED_UNICODE));
+		return new JSONResponse(['ok' => true]);
+	}
+
+	/** Reisekalender: Der Server führt die Tage aller Geräte zusammen. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/calendar')]
+	public function calendar(): JSONResponse {
+		$c = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'calendar', 'null'), true);
+		return new JSONResponse(['cal' => is_array($c) ? json_decode(Calendar::json(Calendar::clean($c))) : null]);
+	}
+
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'PUT', url: '/api/calendar')]
+	public function putCalendar(): JSONResponse {
+		$raw = file_get_contents('php://input');
+		$b = $raw !== false && strlen($raw) <= 400_000 ? json_decode($raw, true) : null;
+		if (!is_array($b)) {
+			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
+		}
+		$old = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'calendar', '[]'), true);
+		$this->config->setUserValue($this->uid, Application::APP_ID, 'calendar', Calendar::json(Calendar::merge(is_array($old) ? $old : [], $b)));
 		return new JSONResponse(['ok' => true]);
 	}
 
@@ -157,6 +179,14 @@ class HeroController extends Controller {
 						return new JSONResponse(['detail' => 'Ungültige Dauer'], 400);
 					}
 					$ui[$k] = $v;
+					break;
+				case 'favs': case 'arch':
+					// Kennungen von Figuren, nachgebauten Spielern und Großmeistern
+					$ids = json_decode($v, true);
+					if (!is_array($ids) || count($ids) > 500 || array_filter($ids, fn ($x) => !is_string($x) || !preg_match('/^(gm:)?[A-Za-z0-9_-]{1,40}$/', $x))) {
+						return new JSONResponse(['detail' => 'Ungültige Liste'], 400);
+					}
+					$ui[$k] = json_encode(array_values($ids));
 					break;
 				case 'fx':
 					if (!in_array($v, ['voll', 'dezent', 'aus'], true)) {

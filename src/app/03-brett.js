@@ -13,7 +13,7 @@ function vwBuild(g){const n=vwLen(g);VW.src=g;VW.n=n;
 function vwSet(k){const g=vwG();if(!g)return;const n=vwLen(g);k=Math.max(0,Math.min(n,k));if(k>=n){VW.k=null;sel=null;draw();return}vwBuild(g);VW.k=k;sel=null;hintSq=null;draw()}
 function vwCur(){const g=vwG();return vwOk()?VW.k:vwLen(g)}
 function navGo(d){
- if(mode==='gm'){if(GMR.state!=='run'&&GMR.state!=='think')gmGo(d==='f'?0:d==='l'?GMR.max:GMR.i+d);return}
+ if(mode==='gm'){if(GMR.vr)return aiVarGo(d);if(GMR.state!=='run'&&GMR.state!=='think')gmGo(d==='f'?0:d==='l'?GMR.max:GMR.i+d);return}
  if(mode==='discuss')return rnGo(d==='f'?0:d==='l'?RN.labels.length-1:RN.i+d)
  if(mode=='learn'){const max=olLimit();ply=d=='f'?0:d=='l'?max:Math.max(0,Math.min(max,ply+d));draw();return}
  if(mode=='game'){gnav(i=>d=='f'?0:d=='l'?GV.san.length:i+d);return}
@@ -25,6 +25,7 @@ function navUi(){const nv=$('nav');if(!nv)return;const show=!['idle'].includes(m
  if(mode==='discuss'||mode==='gm'){
   const shown=mode==='gm'?GMR:RN,end=mode==='gm'?GMR.max:RN.labels.length-1
   nv.classList.remove('hide');$('navnext').classList.add('hide');$('vlbl').classList.remove('hide','view')
+  if(mode==='gm'&&GMR.vr){const v=GMR.study.vars[GMR.vr.k];$('vlbl').textContent=aiVarLabel(GMR);$('bf').disabled=$('bp').disabled=false;$('bn').disabled=$('bl').disabled=GMR.vr.n===v.uci.length;return}
   $('vlbl').textContent=shown.labels[shown.i]
   $('bf').disabled=$('bp').disabled=!shown.i;$('bn').disabled=$('bl').disabled=shown.i===end
   return

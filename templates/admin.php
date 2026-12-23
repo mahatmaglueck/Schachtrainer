@@ -35,11 +35,13 @@ style('schachtrainer', 'settings');
 	<p class="settings-hint">
 		Die Engine lädt die Spielerliste der FIDE und die Turnierpartien aller Großmeister aus den Übertragungen von Lichess
 		(<a href="https://database.lichess.org/#broadcasts" target="_blank" rel="noreferrer noopener">database.lichess.org</a>, Lizenz CC BY-SA 4.0).
-		Beim ersten Mal sind das etwa 1 bis 1,5 GB. Die Dateien kommen nacheinander, die neuesten zuerst. Fertige Monate sind sofort nutzbar.
+		Die Spielerliste allein hat etwa 43 MB. Damit findet die Suche schon alle Großmeister, nur noch ohne Partien.
+		Mit den Partien sind es beim ersten Mal etwa 1 bis 1,5 GB. Die Dateien kommen nacheinander, die neuesten zuerst. Fertige Monate sind sofort nutzbar.
 		Danach sieht die Engine einmal pro Woche nach neuen Partien.
 	</p>
 	<p>
-		<button id="st-gm-load">Großmeisterpartien laden</button>
+		<button id="st-gm-players">Nur Spielerliste laden</button>
+		<button id="st-gm-load">Spielerliste und Partien laden</button>
 		<span id="st-gm-res" role="status"></span>
 	</p>
 
