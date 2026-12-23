@@ -68,12 +68,13 @@ function renderVar(){
 /* ================= „Neue Partie“: Farbe und Bedenkzeit in einem Fenster ================= */
 const NG={col:ls.get('ot-ngcol','w'),tc:CK.tc,cb:null};
 function ngOpen(o){NG.cb=o.go;NG.col=o.col||ls.get('ot-ngcol','w');NG.tc=CK.tc;$('ngtitle').textContent=o.title||T('ng.title');
- $('ngtime').classList.toggle('hide',!!o.noTime);$('nghint').textContent=o.hint||'';$('nggo').textContent=o.btn||T('ng.go');ngMark();$('ngw').classList.remove('hide');document.body.classList.add('modal-on')}
-function ngClose(){$('ngw').classList.add('hide');document.body.classList.remove('modal-on')}
+ $('ngtime').classList.toggle('hide',!!o.noTime);$('nghint').textContent=o.hint||'';$('nggo').textContent=o.btn||T('ng.go');ngMark();
+ const w=$('ngw'),old=document.activeElement;w.__done?.();hjBindDialog(w,old&&old!==document.body?old:null,null,$('ngx'))}
+function ngClose(){$('ngw').__close?.()}
 function ngMark(){$('ngcol').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==NG.col));$('ngtc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==NG.tc))}
 $('ngcol').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.col=b.dataset.c;ngMark()});
 $('ngtc').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.tc=b.dataset.t;ngMark()});
-$('ngx').onclick=$('ngno').onclick=ngClose;$('ngw').onclick=e=>{if(e.target.id=='ngw')ngClose()};
+$('ngno').onclick=ngClose;
 $('nggo').onclick=()=>{ls.set('ot-ngcol',NG.col);const col=NG.col=='r'?(Math.random()<.5?'w':'b'):NG.col;CK.tc=NG.tc;ls.set('ot-tc',CK.tc);ngClose();if(NG.cb)NG.cb(col,NG.col)};
 function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>spGuard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
 /* ================= Zen-Modus =================

@@ -277,7 +277,7 @@ async function gmOpen(gid,pid){
  try{
   const d=await api('/api/gm/game/'+gid)
   if(epoch!==gmEpoch||prKey!==key)return
-  const from=view,list=PF.list,dialog=$('spImport'),search=dialog&&!dialog.classList.contains('hide')
+  const from=view,list=PF.list,dialog=$('personw'),search=personOpen('import')
   await gmPlay(d,{gid,side:d.white_id===pid?'w':'b',label:T('pr.back'),back:()=>gmBackTo(from,search,list,key,gid),ready:()=>{
    say('');$('cpw').__close()
    if(search)dialog.__close()

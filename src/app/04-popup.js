@@ -55,14 +55,9 @@ const PG={over:null,drawAt:-99};
 function playResign(){
  if(!game||PG.over||thinking||game.game_over())return
  const current=game,position=game.fen()
- const w=hjModal('resignDialog',esc(T('mt.resign.q')),`<button type="button" class="btn" id="resignCancel">${esc(trRaw('Abbrechen'))}</button><button type="button" class="btn" id="resignConfirm">${icon('flag')} ${esc(T('mt.resign'))}</button>`)
- $('resignCancel').onclick=w.__close
- $('resignCancel').focus()
- $('resignConfirm').onclick=()=>{
-  if(w.classList.contains('hide'))return
-  w.__close()
+ askBox(T('mt.resign.q'),{yes:T('mt.resign'),danger:true,done:()=>{
   if(game!==current||view!=='spiel'||mode!=='play'||thinking||PG.over||game.game_over()||game.fen()!==position)return
-  reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
+  reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}})
 }
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;

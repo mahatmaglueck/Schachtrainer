@@ -153,17 +153,24 @@ def audit():
             snippet=lines[line-1].strip()
             yield name,rule,line,snippet[:95]
 
-# Fenster dürfen nur weniger werden. Ziel sind vier: Neue Partie, Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“).
-WINDOWS=12
+# Genau vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“). Mehr dürfen es nie wieder werden.
+WINDOWS={'ngw','personw','askw','sow'}
 def windows(files):
-    dialogs={(name,i) for name,text in files.items() if name.startswith('src/app/') for i in re.findall(r"hjModal\('(\w+)'",text)}
-    return len(dialogs)+len(re.findall(r'class="(?:cedw|tsheet|zsheet) hide"',files['src/trainer.html']))
+    found=set()
+    for name,text in files.items():
+        if name.startswith('src/app/'):
+            calls=len(re.findall(r'(?<!function )\bhjModal\(',text));ids=re.findall(r"hjModal\('(\w+)'",text)
+            found|=set(ids)
+            if calls!=len(ids):found.add(name+': Fenster ohne festen Namen')
+            # Einfache Rückfragen des Browsers sind auch Fenster. Dafür gibt es askBox.
+            if re.search(r'(?<![\w.$])(?:window\.)?(?:confirm|alert|prompt)\(',text):found.add(name+': Rückfrage des Browsers')
+    return found|set(re.findall(r'<\w+[^>]*id="(\w+)"[^>]*class="(?:cedw|tsheet|zsheet)\b',files['src/trainer.html']))
 
 def main():
     bad=0
-    count=windows(dict(sources()))
-    if count!=WINDOWS:
-        print(f'{count} statt {WINDOWS} Fenster. '+('Neue Inhalte gehören auf eine Seite.' if count>WINDOWS else 'Bitte WINDOWS senken.'))
+    found=windows(dict(sources()))
+    if found!=WINDOWS:
+        print('Zu viele Fenster: '+', '.join(sorted(found-WINDOWS)) if found-WINDOWS else 'Es fehlt: '+', '.join(sorted(WINDOWS-found)))
         bad+=1
     for name,rule,line,context in audit():
         print(f'{name}:{line}: {rule} – {context}')

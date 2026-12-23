@@ -20,7 +20,7 @@ module.exports=async function search(browser,out){
    await p.locator('#tdgo').waitFor()
    await p.evaluate(()=>{engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender()})
    await p.evaluate(()=>{SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))})
-   const field=p.locator('#spImport #bname')
+   const field=p.locator('#personw #bname')
    await field.pressSequentially('carlsen')
    assert.equal(urls.length,0,'Tippen fragt keinen Anbieter ab')
    await field.press('Enter')
@@ -28,7 +28,7 @@ module.exports=async function search(browser,out){
    assert.deepEqual(await p.locator('#bfound h4').allTextContents(),['Lichess','Chess.com','Großmeisterliste'])
    assert.equal(await p.locator('#bfound [data-find]').count(),3)
    if(out)await p.screenshot({path:path.join(out,'suche-'+width+'-'+theme+'.jpg'),quality:84})
-   assert.deepEqual(await p.locator('#spImport .ced').evaluate(el=>[el,...el.querySelectorAll('#bfound .pfrow,#bfound button,#bgo,#bname')].filter(b=>{
+   assert.deepEqual(await p.locator('#personw .ced').evaluate(el=>[el,...el.querySelectorAll('#bfound .pfrow,#bfound button,#bgo,#bname')].filter(b=>{
     const r=b.getBoundingClientRect()
     return r.right>innerWidth+1||b.tagName!=='INPUT'&&b.scrollWidth>b.clientWidth+1||b.tagName==='BUTTON'&&r.height<44
    }).map(b=>[b.id||b.className,b.scrollWidth,b.clientWidth,Math.round(b.getBoundingClientRect().height)])),[],'Trefferliste passt bei '+width)

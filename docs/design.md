@@ -258,7 +258,12 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 ### Fenster
 
 - Ein Fenster gibt es nur, wenn man etwas **auswählt, bestätigt oder verschickt** und danach genau dort weitermacht. Lesen, Üben und Bearbeiten gehört auf eine Seite, Zusatzinformationen klappen auf oder wachsen aus ihrer Karte.
-- Ziel sind vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen. Jede umgebaute Seite löst ihre Fenster mit auf. `WINDOWS` in `tests/design_test.py` hält den erreichten Stand fest. Die Zahl darf nur sinken.
+- Es gibt genau vier Fenster. `WINDOWS` in `tests/design_test.py` nennt sie, jedes weitere lässt die Prüfung scheitern. Auch einfache Rückfragen des Browsers (`confirm`, `alert`, `prompt`) sind verboten.
+  1. **Neue Partie** (`ngOpen`): Farbe und Bedenkzeit.
+  2. **Person wählen** (`personBox`): Gegner, Trainer und Spielersuche.
+  3. **Bestätigen** (`askBox`): Aufgeben, Löschen, Partie ersetzen, Fortschritt zurücksetzen, Freigaben. Der Fokus steht immer auf „Abbrechen“, nicht Umkehrbares ist rot. Scheitert die Aufgabe, bleibt das Fenster mit einem Hinweis offen.
+  4. **Teilen** (`shareBox`): Rätsel, Aufgabe, Stellung mit Frage.
+- Alle vier schließen mit Escape, Kreuz und Tippen daneben. Der Fokus bleibt darin und kehrt danach zum Auslöser zurück. Prüfung: `tests/fenster-browser.cjs`.
 
 - **Seite mit Rückweg** (`hjPage`, `pgBind` in `33b-seite.js`) ersetzt das Fenster: Navigation bleibt, die Ansicht darunter bleibt unverändert stehen, Seiten lassen sich stapeln. Zurück und Escape führen eine Stufe zurück, mit Fokus und Scrollstand. Ein Bereichswechsel schließt alle. Ein offenes Auswahlfenster wartet so lange unsichtbar. Liegt sie über der Partieanalyse, gehören Escape und Pfeile der Seite allein. Auch das Protokoll (`logOpen`) und die Einstellungen der eigenständigen Version (`hjSettings`) sind Seiten. Prüfung: `tests/einstellungen-browser.cjs`.
 

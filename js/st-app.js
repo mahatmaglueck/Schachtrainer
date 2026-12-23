@@ -862,14 +862,9 @@ const PG={over:null,drawAt:-99};
 function playResign(){
  if(!game||PG.over||thinking||game.game_over())return
  const current=game,position=game.fen()
- const w=hjModal('resignDialog',esc(T('mt.resign.q')),`<button type="button" class="btn" id="resignCancel">${esc(trRaw('Abbrechen'))}</button><button type="button" class="btn" id="resignConfirm">${icon('flag')} ${esc(T('mt.resign'))}</button>`)
- $('resignCancel').onclick=w.__close
- $('resignCancel').focus()
- $('resignConfirm').onclick=()=>{
-  if(w.classList.contains('hide'))return
-  w.__close()
+ askBox(T('mt.resign.q'),{yes:T('mt.resign'),danger:true,done:()=>{
   if(game!==current||view!=='spiel'||mode!=='play'||thinking||PG.over||game.game_over()||game.fen()!==position)return
-  reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}
+  reqId++;thinking=false;const c=curChar();PG.over={res:side=='w'?'0-1':'1-0',why:'resign'};SP.say=fillSay(pickOne(sayList(c,'win')),c,null);msg(`Aufgegeben – ${c.n} gewinnt.`,'bad');draw();try{fxScene('jubel')}catch(e){stErr(e)}try{finishTrainerGame()}catch(e){stErr(e)}}})
 }
 async function playDraw(){if(!game||PG.over||thinking)return;const h=game.history().length,c=curChar();
  if(h-PG.drawAt<10){SP.say='Schon wieder? Wir spielen weiter.';draw();return}PG.drawAt=h;
@@ -2354,7 +2349,8 @@ function mtContent(){
    if(['save','delete'].includes(cmd)){
     const text=$('mtNote').value.trim()
     if(cmd==='save'&&!text){$('mtNote').focus();return}
-    if(cmd==='delete'&&!window.confirm(T('rn.delete')+'?'))return
+    if(cmd==='delete'&&!await askBox(T('rn.delete')+'?',{yes:T('mk.del'),danger:true}))return
+    if(s!==MTool||!$('mtNote'))return
     const input=$('mtNote');input.readOnly=true
     try{await rnWrite({key:'match-'+d.id,data:{revision:s.revision}},{action:cmd,text,ply:k})}
     catch(e){if(e.status===409)await mtLoad();throw e}
@@ -2366,14 +2362,16 @@ function mtContent(){
    }
    if(cmd==='file'){
     if(mtDrafts.has(noteKey)){report(T('rn.draft'));return}
-    if(!window.confirm(T('mx.fileConfirm')))return
+    if(!await askBox(T('mx.file'),{text:T('mx.fileConfirm'),yes:T('tour.save')}))return
     report(await mtFile(d,mtPGN(d,s.notes)));return
    }
    if(['offer','accept','decline','resign','propose','approve','revoke'].includes(cmd)){
-    if(cmd==='resign'&&!window.confirm(T('mt.resign.q')))return
-    const body={action:cmd,rev:d.rev}
+    if(cmd==='resign'&&!await askBox(T('mt.resign.q'),{yes:T('mt.resign'),danger:true}))return
+    if(s!==MTool)return
+    // Während der Rückfrage kann der Gegner gezogen haben.
+    const body={action:cmd,rev:cmd==='resign'?MT.d.rev:d.rev}
     if(cmd==='propose')Object.assign(body,{scope:$('mxScope').value,target:$('mxTarget').value.trim(),delay:$('mxDelay').checked})
-    if(['propose','approve'].includes(cmd)&&!window.confirm(T('mx.consent')))return
+    if(['propose','approve'].includes(cmd)&&!await askBox(trRaw('Teilen'),{text:T('mx.consent'),yes:trRaw('Teilen')}))return
     const nd=await api('/api/matches/'+d.id+'/'+(cmd==='resign'?'resign':'action'),{method:'POST',body:JSON.stringify(body)})
     if(MTool!==s)return
     if(nd.rev<MT.d.rev)return
@@ -2452,7 +2450,7 @@ async function mtExport(cmd,d,k,s,report){
  const content=cmd==='live'?watch+'#m='+d.id+'.'+d.live.token:cmd==='playerLink'?d.link:
   cmd==='position'?mtPGN(d,{},fen,comment):cmd==='fen'?fen:['snapshot','talk'].includes(cmd)?link:pgn
  if(cmd==='archive'){
-  if(window.confirm(T('mx.fileConfirm')))report(await mtFile(d,pgn))
+  if(await askBox(T('mx.file'),{text:T('mx.fileConfirm'),yes:T('tour.save')}))report(await mtFile(d,pgn))
   return
  }
  if(cmd==='download'){
@@ -2661,12 +2659,13 @@ function renderVar(){
 /* ================= „Neue Partie“: Farbe und Bedenkzeit in einem Fenster ================= */
 const NG={col:ls.get('ot-ngcol','w'),tc:CK.tc,cb:null};
 function ngOpen(o){NG.cb=o.go;NG.col=o.col||ls.get('ot-ngcol','w');NG.tc=CK.tc;$('ngtitle').textContent=o.title||T('ng.title');
- $('ngtime').classList.toggle('hide',!!o.noTime);$('nghint').textContent=o.hint||'';$('nggo').textContent=o.btn||T('ng.go');ngMark();$('ngw').classList.remove('hide');document.body.classList.add('modal-on')}
-function ngClose(){$('ngw').classList.add('hide');document.body.classList.remove('modal-on')}
+ $('ngtime').classList.toggle('hide',!!o.noTime);$('nghint').textContent=o.hint||'';$('nggo').textContent=o.btn||T('ng.go');ngMark();
+ const w=$('ngw'),old=document.activeElement;w.__done?.();hjBindDialog(w,old&&old!==document.body?old:null,null,$('ngx'))}
+function ngClose(){$('ngw').__close?.()}
 function ngMark(){$('ngcol').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==NG.col));$('ngtc').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==NG.tc))}
 $('ngcol').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.col=b.dataset.c;ngMark()});
 $('ngtc').querySelectorAll('button').forEach(b=>b.onclick=()=>{NG.tc=b.dataset.t;ngMark()});
-$('ngx').onclick=$('ngno').onclick=ngClose;$('ngw').onclick=e=>{if(e.target.id=='ngw')ngClose()};
+$('ngno').onclick=ngClose;
 $('nggo').onclick=()=>{ls.set('ot-ngcol',NG.col);const col=NG.col=='r'?(Math.random()<.5?'w':'b'):NG.col;CK.tc=NG.tc;ls.set('ot-tc',CK.tc);ngClose();if(NG.cb)NG.cb(col,NG.col)};
 function newBotGame(c){ngOpen({title:T('ng.vs',{n:c.n}),go:col=>spGuard(()=>{SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);window.scrollTo({top:0,behavior:'smooth'})})})}
 /* ================= Zen-Modus =================
@@ -2893,14 +2892,12 @@ function oppRow(c,ctx,curId){
   `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">${icon('edit')}</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">${icon('trash')}</button>`:''}</span></div>`;
 }
 const PK={open:false,ctx:'spiel'};
-function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');pkPage(false)}
+function openPicker(ctx){personBox('opponent','',[$('pkbody')],()=>{PK.open=false;$('addstore').appendChild($('addopp'))});PK.open=true;PK.ctx=ctx;pkPage(false)}
 function pkPage(add){$('pkpick').classList.toggle('hide',add);$('pkfoot').classList.toggle('hide',add);$('pkadd').classList.toggle('hide',!add);
- $('pktitle').textContent=add?'Spieler nachbauen':PK.ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';
- if(add){$('pkaddbody').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild();setTimeout(()=>{const n=$('bname');if(n&&window.__SERVER)n.focus()},50)}
- else{$('addstore').appendChild($('addopp'));renderOppList(PK.ctx)}}
-function closePicker(){PK.open=false;$('pickw').classList.add('hide');document.body.classList.remove('modal-on');$('addstore').appendChild($('addopp'))}
-$('pkx').onclick=closePicker;$('pickw').onclick=e=>{if(e.target.id=='pickw')closePicker()};
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&PK.open)closePicker()});
+ $('personw-t').textContent=add?'Spieler nachbauen':PK.ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';
+ if(add){$('pkaddbody').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild();(window.__SERVER?$('bname'):$('pkback')).focus({preventScroll:true})}
+ else{const back=$('personw').contains($('addopp'));$('addstore').appendChild($('addopp'));renderOppList(PK.ctx);if(back)$('pkbot').focus({preventScroll:true})}}
+function closePicker(){if(PK.open)$('personw').__close()}
 $('pknew').onclick=()=>{closePicker();openEditor(null)};
 $('pkbot').onclick=()=>pkPage(true);$('pkback').onclick=()=>pkPage(false);
 function renderOppList(ctx){
@@ -3510,7 +3507,8 @@ function botToolbar(){
   const cmd=x.dataset.botcmd
   if(cmd==='save'||cmd==='delete'){
    if(cmd==='delete'){
-    if(!confirm(T('rn.delete')+'?'))return
+    if(!await askBox(T('rn.delete')+'?',{yes:T('mk.del'),danger:true}))return
+    if(game!==g||!x.isConnected||k!==vwCur())return
     delete notes[k]
    }else{
     const value=$('botText').value.trim()
@@ -4146,11 +4144,11 @@ function renderCoaches(){
   <span class="bars"><span>Lob</span><span class="bar l"><i data-ui="width" style="--ui-width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i data-ui="width" style="--ui-width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
  $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute'||view=='training')tdRender()});
 }
-function openCoaches(){renderCoaches();$('coachw').classList.remove('hide');document.body.classList.add('modal-on')}
-function closeCoaches(){$('coachw').classList.add('hide');document.body.classList.remove('modal-on');coUi()}
+function openCoaches(){renderCoaches();personBox('coach',trRaw('Trainer wählen'),[$('cobody')],coUi)}
+function closeCoaches(){if(personOpen('coach'))$('personw').__close()}
 $('coon').onchange=e=>{if(e.target.checked){e.target.checked=CO.on;openCoaches()}else{CO.on=false;ls.set('ot-coach-on','0');CO.arrows=[];CO.wait=false;coSay('');draw()}};
-$('zexpo').onclick=()=>{$('zmenu').classList.add('hide');$('expw').classList.remove('hide');document.body.classList.add('modal-on')};$('expx').onclick=()=>{$('expw').classList.add('hide');document.body.classList.remove('modal-on')};$('expw').onclick=e=>{if(e.target.id=='expw')$('expx').click()};
-$('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add('hide');openCoaches()};coMenu();$('cowx').onclick=closeCoaches;$('cowoff').onclick=()=>{CO.on=false;ls.set('ot-coach-on','0');closeCoaches();coSay('');draw();coMenu()};
+$('zexpo').onclick=()=>{$('zmenu').classList.add('hide');pgBind($('expw'),document.activeElement,null,$('expx'))};
+$('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add('hide');openCoaches()};coMenu();$('cowoff').onclick=()=>{CO.on=false;ls.set('ot-coach-on','0');closeCoaches();coSay('');draw();coMenu()};
 function botTipReady(){
  return !!game&&CO.pendingTip?.game===game&&CO.pendingTip.fen===game.fen()&&CO.pendingTip.coach===coach().id
 }
@@ -6714,6 +6712,57 @@ function bdPromo(to,color,choose){
  return w
 }
 function bdPromoEnd(){if(BD.open?.id==='lessonPromotion')BD.open.__close()}
+/* ================= Die vier Fenster =================
+   Neue Partie (#ngw, 12-uhr-analysebrett-zen.js), Person wählen, Bestätigen, Teilen. Mehr gibt es nicht (docs/design.md, „Fenster“).
+   Alle vier: Escape und Kreuz schließen, der Fokus bleibt im Fenster und kehrt danach zurück. */
+
+/* Bestätigen. Liefert true oder false. Der Fokus steht immer auf „Abbrechen“.
+   o: text, yes, no, icon, danger (nicht umkehrbar), yes:false nur Hinweis.
+   run: Aufgabe, die gelingen muss, bevor das Fenster schließt. Scheitert sie, steht fail im Fenster und man kann es erneut versuchen.
+   done: läuft nach dem Schließen im selben Zug. */
+function askBox(title,o={}){
+ return new Promise(resolve=>{
+  let ok=false,running=false
+  const w=hjModal('askw',(o.icon?icon(o.icon)+' ':'')+esc(title),(o.text?'<p>'+esc(o.text)+'</p>':'')+'<div class="askBtns"><button type="button" class="btn" data-no>'+esc(o.no||(o.yes===false?T('tour.back'):trRaw('Abbrechen')))+'</button>'+
+   (o.yes===false?'':'<button type="button" class="btn '+(o.danger?'danger':'pri')+'" data-yes>'+esc(o.yes)+'</button>')+'</div><p class="hint" role="alert"></p>',()=>{if(!running)resolve(ok)})
+  const no=w.querySelector('[data-no]'),yes=w.querySelector('[data-yes]'),error=w.querySelector('[role=alert]')
+  const finish=()=>{running=false;ok=true;if(w.contains(yes)&&w.__done)w.__close();resolve(true);o.done?.()}
+  no.onclick=w.__close;no.focus({preventScroll:true})
+  if(!yes)return
+  yes.onclick=()=>{
+   if(yes.disabled||!w.__done)return
+   yes.disabled=true
+   if(!o.run)return finish()
+   running=true;error.textContent=''
+   Promise.resolve().then(o.run).then(finish,e=>{
+    stErr(e);running=false
+    if(!w.contains(yes)||!w.__done)return resolve(false)
+    yes.disabled=false;error.textContent=o.fail||T('rn.fail')
+   })
+  }
+ })
+}
+
+/* Teilen: Rätsel, Aufgabe, Stellung. Der Aufrufer füllt den Inhalt. */
+function shareBox(title,body=''){return hjModal('sow',icon('link')+' '+esc(title),body)}
+
+/* Person wählen: Gegner, Trainer oder Spieler suchen. nodes sind feste Bausteine aus dem Gerüst.
+   Sie ziehen für die Dauer der Auswahl um und kehren an ihren Platz zurück. */
+function personBox(kind,title,nodes,onDone){
+ const homes=nodes.map(n=>[n,n.parentElement])
+ const w=hjModal('personw',esc(title),'',()=>{homes.forEach(([n,home])=>home.prepend(n));onDone?.()})
+ w.dataset.kind=kind;w.querySelector('.ced-b').append(...nodes)
+ return w
+}
+const personOpen=kind=>{const w=$('personw');return !!w?.__done&&w.dataset.kind===kind}
+
+// Verschwindet der gedrückte Knopf, liegt der Fokus nirgends mehr. Escape gehört dann trotzdem dem obersten Fenster.
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||e.defaultPrevented||document.activeElement!==document.body)return
+ const open=[...document.querySelectorAll('.cedw:not(.hide,.pgWait)')].filter(w=>w.__done),top=open.find(w=>w.id==='askw')||open.at(-1)
+ if(!top)return
+ e.preventDefault();e.stopImmediatePropagation();top.__close()
+},true)
 /* ================= Tagesrätsel, „Löse meine Stellung“, Saison-Kapitel ================= */
 const SO={daily:null,inbox:null};
 async function soLoad(){if(!window.__SERVER||typeof api!='function')return;
@@ -6747,13 +6796,13 @@ function soInboxBind(el){
 }
 /* Aus der Analyse: aktuelle Stellung als Rätsel verschicken */
 async function soShareOpen(){const de=HJ_DE();
- if(!window.__SERVER){alert(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.');return}
+ if(!window.__SERVER){hjToast(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.','');return}
  if(!Z.open&&mode=='tactic'&&TC.p&&TC.p.fen&&TC.p.moves)return soShareTac()
  const puzzle=Z.mode==='puzzle',hidden=puzzle?P.state==='try':Z.st==='try'
  // Für die Aufgabe immer die Stellung vor der Entscheidung verwenden.
  const i=puzzle?P.k:hidden?Z.k:Z.i
  const fen=ZV?ZV.g.fen():puzzle?GV.fens[i]:zFen()
- const w=hjModal('sow',icon('link')+' '+esc(trRaw('Teilen')),'<p class="hint">'+esc(T('mx.start'))+'</p>')
+ const w=shareBox(trRaw('Teilen'),'<p class="hint">'+esc(T('mx.start'))+'</p>')
  const base=GV.fens[i-1],pre=GV.uci[i-1]
  const copy=()=>{
   const area=document.createElement('textarea'),b=document.createElement('button')
@@ -7078,7 +7127,7 @@ function hjSpark(h){if(!h||h.length<3)return'';const v=h.map(x=>x.r),mn=Math.min
 /* Taktik-Aufgabe teilen: Ausgangsstellung + komplette Lösung aus der Aufgabe */
 function soShareTac(){if(TC.p?.lp?.privateCard)return;const de=HJ_DE(),mv=TC.p.moves.split(' '),g=new Chess(TC.p.fen),sans=[];
  mv.forEach((u,i)=>{const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(i>0&&m)sans.push(typeof de2s=='function'?de2s(m.san):m.san)});
- const w=hjModal('sow',icon('puzzle')+' '+(de?'Aufgabe als Rätsel schicken':'Send puzzle'),'');soShareDlg(w,TC.p.fen,mv,TC.state==='try'?null:sans)}
+ const w=shareBox(de?'Aufgabe als Rätsel schicken':'Send puzzle');soShareDlg(w,TC.p.fen,mv,TC.state==='try'?null:sans)}
 function de2s(s){try{return de(s)}catch(x){return s}}
 
 /* ================= Zugqualität, Stufen, Signaturzüge, Sterbe-Ebene, Drama-Leiste ================= */
@@ -7530,17 +7579,15 @@ window.addEventListener('click',e=>{const nw=e.target.closest&&e.target.closest(
 try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 
 /* Fortschritt zurücksetzen (⚙️-Menü): Reise, Elo, Erfolge, Serien, Lernfortschritt – gespeicherte Partien bleiben */
-function stgResetAsk(){const de=HJ_DE();
- const m=hjModal('rstw',icon('warn')+' '+esc(stT(['Fortschritt zurücksetzen','Reset progress'])),`<p>${esc(stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']))}</p>
- <div class="cobtns"><button class="btn" id="rstno">${esc(stT(['Abbrechen','Cancel']))}</button><button class="btn pri rstyes" id="rstyes">${esc(stT(['Zurücksetzen','Reset']))}</button></div>`);
- $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
- $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
+function stgResetAsk(){
+ askBox(stT(['Fortschritt zurücksetzen','Reset progress']),{icon:'warn',danger:true,yes:stT(['Zurücksetzen','Reset']),
+  text:stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']),run:async()=>{clearTimeout(hjSaveT);
   const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
   ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
-  location.reload()}}
+  location.reload()}})}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
-{const st=document.createElement('style');st.textContent=`#zreset{color:var(--art-red44)}.rstyes{background:var(--art-red44)!important;border-color:var(--art-red44)!important}`;document.head.appendChild(st)}
+{const st=document.createElement('style');st.textContent=`#zreset{color:var(--art-red44)}`;document.head.appendChild(st)}
 /* ================= Heute: persönlicher Einstieg =================
    Begrüßung, der eigene Trainer mit einer Empfehlung und ein kleiner Tagesplan (höchstens drei Übungen).
    Der Plan wird einmal am Tag festgelegt (ls ot-today) und hakt sich selbst ab, sobald die Zähler steigen. */
@@ -9448,8 +9495,8 @@ function spBuildOpen(button){
  const back=()=>{if(!button.isConnected)$('spsetup').querySelector('[data-spbuild="'+action+'"]')?.focus()}
  // Bestätigt fehlende Engine: Erklärung statt Formular, kein Startversuch.
  if(action==='import'&&SPV.eng==='off'){
-  const w=hjModal('spImport',esc(T('sp.import')),`<p>${esc(T('sp.engOff'))}</p><p class="hint">${esc(T('sp.engOffWhy'))}</p>`,back)
-  setTimeout(()=>w.querySelector('[data-x]')?.focus(),0)
+  const note=document.createElement('div');note.innerHTML=`<p>${esc(T('sp.engOff'))}</p><p class="hint">${esc(T('sp.engOffWhy'))}</p>`
+  personBox('import',T('sp.import'),[],back).querySelector('.ced-b').append(note)
   return
  }
  if(action==='create'){
@@ -9457,9 +9504,8 @@ function spBuildOpen(button){
   return
  }
  // Dasselbe Formular wie in der Vorbereitung, einschließlich Baufortschritt.
- const form=$('botmake').parentElement,home=form.parentElement
- const dialog=hjModal('spImport',esc(T('sp.import')),'',()=>{home.prepend(form);back()})
- dialog.querySelector('.ced-b').appendChild(form)
+ const form=$('botmake').parentElement
+ personBox('import',T('sp.import'),[form],back)
  $('botmake').classList.toggle('hide',!window.__SERVER)
  $('botmakeoff').classList.toggle('hide',!!window.__SERVER)
  renderBuild()
@@ -9581,12 +9627,9 @@ async function spRetry(id){
 
 /* Schutz laufender Partien: erst nach „Partie ersetzen“ starten */
 function spGuard(fn){const R=spRaw();if(!R){fn();return}
- const c=spOpp(R.c),w=hjModal('spmod',esc(spS('Laufende Partie ersetzen?','Replace the game in progress?')),
-  `<p>${esc(spS('Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.','You are still playing {n}. If you start again, that game will be lost.',{n:c?c.n:stT(['deinen Gegner','your opponent'])}))}</p><div class="spbtns"><button type="button" class="btn" data-spno="1">${esc(stT(['Zurück','Back']))}</button><button type="button" class="btn pri" data-spyes="1">${esc(spS('Partie ersetzen','Replace game'))}</button></div>`);
- const close=()=>w.__close();
- w.querySelector('[data-spno]').onclick=close;
- w.querySelector('[data-spyes]').onclick=e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;close();fn()};
- setTimeout(()=>{const b=w.querySelector('[data-spno]');if(b)b.focus()},0)}
+ const c=spOpp(R.c)
+ askBox(spS('Laufende Partie ersetzen?','Replace the game in progress?'),{danger:true,yes:spS('Partie ersetzen','Replace game'),done:fn,
+  text:spS('Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.','You are still playing {n}. If you start again, that game will be lost.',{n:c?c.n:stT(['deinen Gegner','your opponent'])})})}
 
 /* Start, Fortsetzen, Rückweg */
 function spStart(c,col,tc,practice){
@@ -11629,14 +11672,14 @@ function rnCard(){
   }
  }
  $('rnSave').onclick=()=>write('save')
- if($('rnDelete'))$('rnDelete').onclick=()=>{if(window.confirm(T('rn.delete')+'?'))write('delete')}
+ if($('rnDelete'))$('rnDelete').onclick=()=>askBox(T('rn.delete')+'?',{yes:T('mk.del'),danger:true,done:()=>{if(RN===r&&r.i===i)write('delete')}})
  $('rnShare').onclick=()=>rnShare(r,i)
 }
 function rnWrite(r,payload){
  return api('/api/review/'+r.key,{method:'POST',body:JSON.stringify({...payload,revision:r.data.revision})})
 }
 function rnShare(r,i){
- const w=hjModal('rnDialog',esc(T('rn.share')),'<div class="rnShare"><b>'+esc(r.labels[i])+'</b><p class="hint">'+esc(T('rn.scope'))+'</p>'+
+ const w=shareBox(T('rn.share'),'<div class="rnShare"><b>'+esc(r.labels[i])+'</b><p class="hint">'+esc(T('rn.scope'))+'</p>'+
   '<label>'+esc(T('pick.choose'))+'<input autocomplete="off" type="search" id="rnFind" placeholder="'+esc(T('pick.search'))+'"></label><div class="rnActions" id="rnPeople"></div>'+
   '<label>'+esc(T('rn.question'))+'<textarea id="rnAsk" rows="2" maxlength="2000"></textarea></label>'+
   '<label><input id="rnHide" type="checkbox" checked> '+esc(T('rn.hide'))+'</label>'+
@@ -11678,7 +11721,7 @@ function rnShare(r,i){
    const [copy,revoke]=el.querySelectorAll('button')
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(s.link);msg.textContent=T('rn.copied')}catch(e){msg.textContent=s.link}}
    revoke.onclick=async()=>{
-    if(!window.confirm(T('rn.revoke')+'?'))return
+    if(!await askBox(T('rn.revoke')+'?',{yes:T('rn.revoke'),danger:true})||!revoke.isConnected)return
     revoke.disabled=true
     try{
      await rnWrite(r,{action:'revoke',ply:s.ply,ref:s.ref})
@@ -12721,7 +12764,8 @@ async function timedReply(t){
 function timedStop(){
  const t=timedEnd
  if(t.result)return goTab('train')
- if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
+ // Die Uhr läuft während der Rückfrage weiter.
+ askBox(T('mt.resign.q'),{yes:T('mt.resign'),danger:true,done:()=>{if(t===timedEnd&&!t.result&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))}})
 }
 /* Strategiekarten am Hauptbrett. STRATEGY_CARDS enthält nur Karten aus lernkarten/freigabe.txt.
    Auswahl und Abstände je Prinzip stehen in ST_LEARNING (src/learning.js). */
@@ -13077,7 +13121,7 @@ async function gmOpen(gid,pid){
  try{
   const d=await api('/api/gm/game/'+gid)
   if(epoch!==gmEpoch||prKey!==key)return
-  const from=view,list=PF.list,dialog=$('spImport'),search=dialog&&!dialog.classList.contains('hide')
+  const from=view,list=PF.list,dialog=$('personw'),search=personOpen('import')
   await gmPlay(d,{gid,side:d.white_id===pid?'w':'b',label:T('pr.back'),back:()=>gmBackTo(from,search,list,key,gid),ready:()=>{
    say('');$('cpw').__close()
    if(search)dialog.__close()
@@ -13689,35 +13733,23 @@ function mkArchive(id){
  mkRefresh()
  spSay(T(on?'mk.archived':'mk.restored',{n:c.n}))
 }
-/* Nach dem Löschen gibt es kein Zurück, deshalb fragt ein eigener Dialog nach. */
+/* Nach dem Löschen gibt es kein Zurück, deshalb fragt die App nach. */
 function mkDelete(id){
  const c=spOpp(id)
  if(!mkOwn(c))return
  const run=mkRunning(id)
- const w=hjModal('mkdel',esc(T('mk.ask',{n:c.n})),'<p>'+esc(T(run?'mk.running':c.bot?'mk.whatbot':'mk.whatown'))+'</p><div class="rnActions"><button type="button" class="btn" data-mkno>'+esc(stT(['Zurück','Back']))+'</button>'+
-  (run?'':'<button type="button" class="btn" data-mkyes>'+icon('trash')+' '+esc(T('mk.del'))+'</button>')+'</div><p class="hint" role="alert"></p>')
- w.querySelector('[data-mkno]').onclick=()=>w.__close()
- w.querySelector('[data-mkno]').focus()
- const yes=w.querySelector('[data-mkyes]')
- if(yes)yes.onclick=async()=>{
-  yes.disabled=true
-  try{
-   if(c.bot){
-    await api('/api/bots/'+c.bot,{method:'DELETE'})
-    SP.bots=SP.bots.filter(b=>b.id!==c.bot)
-   }else{delete CUST[id];saveCust()}
-  }catch(e){
-   yes.disabled=false
-   w.querySelector('[role=alert]').textContent=T('mk.fail')
-   return
-  }
+ askBox(T('mk.ask',{n:c.n}),{danger:true,text:T(run?'mk.running':c.bot?'mk.whatbot':'mk.whatown'),yes:run?false:T('mk.del'),fail:T('mk.fail'),run:async()=>{
+  if(c.bot){
+   await api('/api/bots/'+c.bot,{method:'DELETE'})
+   SP.bots=SP.bots.filter(b=>b.id!==c.bot)
+  }else{delete CUST[id];saveCust()}
+ },done:()=>{
   mkFav(id,false);mkArch(id,false);PR_GAMES.delete(id);mkLeave(id)
-  w.__close()
   if(prKey===id)$('cpw').__close()
   mkRefresh()
   $('splisth')?.focus({preventScroll:true})
   spSay(T('mk.deleted',{n:c.n}))
- }
+ }})
 }
 /* Ein Ort für alle Knöpfe: Einrichtung, Profil und Trefferliste. Nach dem Neuzeichnen bleibt der Fokus am selben Knopf. */
 document.addEventListener('click',e=>{
