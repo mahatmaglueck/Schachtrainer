@@ -483,10 +483,11 @@ body.zen2 .gwrap>#zen{grid-column:1/-1;grid-row:1;display:grid;grid-template-col
 body.zen2 #zen .zbody{display:contents}body.zen2 #zen .ztop{grid-column:2;grid-row:1}body.zen2 #zen .zeval{grid-column:1;grid-row:1;align-self:end}
 body.zen2 #zen .zbbox{grid-column:1;grid-row:2/span 3}body.zen2 #zen #znav{grid-column:1;grid-row:5}body.zen2 #zen .zcard{grid-column:2;grid-row:2;margin:0}body.zen2 #zen .zfoot{grid-column:2;grid-row:3;padding:var(--sp-3) 0 0}
 body.spsel .grid{grid-template-columns:minmax(0,1fr)}body.spsel .bwrap{display:none}body.spsel #corow{display:none}
-body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-4)}body.spsel #so-list>#scur{grid-column:1;grid-row:1;margin:0}body.spsel #so-list>.spside{grid-column:2;grid-row:1;margin:0}body.spsel #so-list>#spsetup{grid-column:1/-1}body.spsel #so-list.spsetting>.spside{display:none}
-@media(max-width:780px){body.spsel #so-list{grid-template-columns:minmax(0,1fr)}body.spsel #so-list>.spside{grid-column:1;grid-row:auto}}
+body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-4)}body.spsel #so-list>:is(#scur,.spside){margin:0}body.spsel #so-list>#scur{background:var(--card);box-shadow:var(--sh-1)}
+/* Am Rechner steht der Start in der Karte rechts, die Reihen darunter nutzen die ganze Breite. */
+@media(min-width:781px){body.spsel #so-list:has(.spside)>#scur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);column-gap:var(--sp-5);align-items:center}body.spsel #so-list:has(.spside)>#scur>*{grid-column:1}body.spsel #so-list:has(.spside)>#scur>.spbtns{grid-column:2;grid-row:1/span 4;margin:0}}
 .spch{display:flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3)}.spch h3{margin:0;font-size:var(--fs-l)}.spch .ic{width:20px;height:20px;color:var(--acc)}
-.spInvitation{margin:var(--sp-3) 0;padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--acc);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);color:var(--ink);overflow-wrap:anywhere}
+.info .spInvitation{margin:var(--sp-3) 0}.spInvitation{padding-inline-start:var(--sp-3);border-inline-start:3px solid var(--acc);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story);color:var(--ink);overflow-wrap:anywhere}
 .sptx{display:flex;flex-direction:column;min-width:0;gap:var(--sp-1)}.sptx .spn{font-size:var(--fs-xl);margin:0}.sptx small{color:var(--mute);font-size:var(--fs-s)}.spn:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 #scur .spbtns [data-sp="setup"]{background:transparent;border-color:transparent;color:var(--ink);font-weight:var(--fw-m)}
 #scur .spbtns [data-sp="setup"]:hover{background:var(--surf2)}
@@ -1189,7 +1190,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .vgbox{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--line)}.vgbox .hint{margin:var(--sp-1) 0 0}.mgchips .chip.done{color:var(--ok)}.mgchips .chip .ic{width:16px;height:16px}
 
 /* ===== Rivalen ===== */
-.spside{display:flex;flex-direction:column;gap:var(--sp-4)}.spsec .sph3 .ic{width:18px;height:18px;vertical-align:-3px;color:var(--acc)}.mterr .btn{min-height:var(--tap)}
+.spside{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}.mterr .btn{min-height:var(--tap)}
 
 /* chessground 9.2.1 – GPL-3.0-or-later – https://github.com/lichess-org/chessground */
 .cg-wrap {
@@ -1699,6 +1700,8 @@ main:has(#today:not(.hide)){max-width:1350px}
 .tdArt{display:block;width:100%;aspect-ratio:1;flex:none;background:var(--surf);overflow:hidden}.tdPic{background-size:cover;background-position:50% 12%}.tdArt .mb{width:100%;height:100%;border-radius:0;grid-template-rows:repeat(8,minmax(0,1fr));grid-template-columns:repeat(8,minmax(0,1fr))}.tdArt .mb i{min-width:0;min-height:0}.tdArt .mb b{font-size:var(--fs-xs)}
 .tdSign{display:grid;place-items:center;color:var(--acc);background:repeating-conic-gradient(var(--surf2) 0 25%,var(--surf) 0 50%) 0 0/50% 50%}.tdSign .ic{height:44%;width:auto;aspect-ratio:1;padding:9%;border-radius:50%;background:var(--card)}
 .tdDone{position:absolute;top:var(--sp-2);right:var(--sp-2);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:var(--art-white)}.tdDone .ic{width:18px;height:18px}
+/* Bis zu drei Karten nebeneinander, ohne Wischen. */
+.tdShelf.tdFew{overflow:visible}.tdShelf.tdFew>li{flex:0 1 148px;min-width:0}.tdShade{filter:grayscale(1) brightness(.4) contrast(1.2)}
 @media(hover:hover){.tdCard:hover{transform:translateY(-3px)}}@media(prefers-reduced-motion:reduce){.tdCard{transition:none}.tdCard:hover{transform:none}}
 #tdZoom{background:var(--bg)}#today #tdZoomBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;background:none;color:var(--acc);padding-left:0}
 .tdZoomIn{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:var(--sp-5) calc(var(--sp-1) * 10);align-items:start;margin-top:var(--sp-2)}.tdZoomIn>.tdArt{border-radius:var(--r-l)}.tdZoomIn>.tdArt .mb b{font-size:var(--fs-3xl)}
@@ -1709,14 +1712,14 @@ main:has(#today:not(.hide)){max-width:1350px}
 .tdNow .tdsay{background:none;padding:0;min-width:0;border-radius:0}.tdNow .tdsay:before{display:none}
 .tdTitle{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}.tdTitle .tdmin{font-size:var(--fs-s)}.tdNow .tdsay{flex:1}.tdNow h4{margin:0;font-size:var(--fs-l);font-weight:var(--fw-b);line-height:1.3;overflow-wrap:anywhere}.tdNow .tdsay p{color:var(--mute);font-size:var(--fs-s)}
 #tdcoachname{display:flex;align-items:center;gap:var(--sp-1);padding:0;background:none;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);border:0;cursor:pointer;text-align:left}
-#today :is(.tdPager,.tdNews) .btn{min-height:44px}
+:is(#today,#spside) :is(.tdPager,.tdNews) .btn{min-height:44px}
 #today #tdgo{min-height:48px;margin-top:var(--sp-3);color:var(--action-ink);background:var(--action);border:0}
 [aria-expanded="true"]>.tdDown{transform:rotate(180deg)}
 .tdNews{display:flex;gap:var(--sp-3);background:var(--card);border-radius:var(--r-l);padding:var(--sp-4);box-shadow:var(--sh-1)}.tdNews .tdFace{flex:0 0 52px;height:52px;border-radius:50%;background-size:cover}.tdNews p{margin:0}
 #today .tdextras .tdph h3{font-size:var(--fs-xl)}
 #today .tdextras .tdlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--sp-3)}
 #today .tdextras .tdrow{height:100%;align-items:flex-start}
-#today .tdtx{overflow-wrap:anywhere}
+:is(#today,#spside) .tdtx{overflow-wrap:anywhere;hyphens:auto}
 #today .tdplan{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl)}
 #today .tdph h3,#today .tdreise b{font-family:var(--font-story);font-weight:var(--fw-r);font-size:var(--fs-2xl)}
 #today .tdrow{background:var(--card);border-top:1px solid var(--line);border-radius:0;min-height:70px}
@@ -1734,6 +1737,7 @@ main:has(#today:not(.hide)){max-width:1350px}
  #today{gap:var(--sp-4)}
  .tdcolumns{gap:var(--sp-3)}.tdGroupH{min-height:36px}.tdGroup h3{font-size:var(--fs-l)}
  .tdShelf{gap:var(--sp-2)}.tdShelf>li{flex-basis:132px}.tdShelf>.tdNow{flex-basis:min(276px,80%);padding:var(--sp-3)}
+ .tdShelf.tdFew>li{flex:1 1 0;max-width:calc((100% - 2 * var(--sp-2)) / 3)}
  .tdCard .tdtx{padding:var(--sp-2) calc(var(--sp-1) * 2.5) var(--sp-2)}.tdNow .tdav{flex-basis:44px;height:44px}
  #tdTripH{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#today .tdTripS{display:inline;font:inherit;margin:0}#today .tdreise{min-height:104px}
  #today .tdph h3{font-size:var(--fs-xl)}

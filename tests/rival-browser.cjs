@@ -10,7 +10,7 @@ module.exports=async function rivals(browser,out){
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
    const elo=await p.evaluate(()=>{HJ.s.riv={};['kai','ben','mira'].forEach((id,i)=>HJ.s.riv[id]={lv:0,next:i+1});goTab('spielen');return spOpp('ben').elo})
-   assert.deepEqual(await p.locator('#spside [data-sprv]').evaluateAll(b=>b.map(x=>x.dataset.sprv)),['kai','ben'],'Höchstens zwei neben der Startkarte')
+   assert.deepEqual(await p.locator('#spRivals [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),['rv-kai','rv-ben','rv-mira'],'Alle Rückkehrer stehen in ihrer Reihe')
    if(out)await p.screenshot({path:path.join(out,'rival-auswahl-'+width+'-'+theme+'.jpg'),quality:84})
    await p.locator('#scur [data-sp=setup]').click()
    const ben=p.locator('#spsetup [data-spc=ben]')
