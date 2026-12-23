@@ -101,6 +101,7 @@ class PageController extends Controller {
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
+			'audio' => $this->urls->linkTo(Application::APP_ID, 'audio/de/'),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true) ?: new \stdClass(),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
@@ -134,6 +135,7 @@ class PageController extends Controller {
 		$csp->addAllowedStyleDomain("'self'");
 		$csp->addAllowedImageDomain("'self'");
 		$csp->addAllowedImageDomain('data:');
+		$csp->addAllowedMediaDomain("'self'");
 		$csp->addAllowedFontDomain("'self'");
 		$csp->addAllowedWorkerSrcDomain("'self'");
 		$csp->addAllowedWorkerSrcDomain('blob:');

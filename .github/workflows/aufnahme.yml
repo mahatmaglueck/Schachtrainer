@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Nimmt die Sprechliste mit ElevenLabs auf. Startet nur von Hand (Actions → Aufnahme → Run workflow)
+# und legt das Ergebnis auf einen eigenen Zweig „aufnahme-…“, nie direkt auf main.
+# Braucht das Repository-Geheimnis ELEVENLABS_API_KEY.
+name: Aufnahme
+on:
+  workflow_dispatch:
+    inputs:
+      was:
+        description: 'Szenen oder Absätze, durch Leerzeichen getrennt (leer = alles, was fehlt)'
+        default: 'dorf1'
+      los:
+        description: 'Wirklich aufnehmen (kostet Guthaben). Aus = nur anzeigen, was fehlt'
+        type: boolean
+        default: false
+      neu:
+        description: 'Vorhandene Aufnahmen dieser Absätze ersetzen'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: aufnahme
+jobs:
+  aufnahme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aufnehmen
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          WAS: ${{ inputs.was }}
+          LOS: ${{ inputs.los && '--los' || '' }}
+          NEU: ${{ inputs.neu && '--neu' || '' }}
+        run: |
+          set -f
+          python3 tools/stimmen/aufnehmen.py $LOS $NEU $WAS
+      # Auch nach einem Abbruch sichern, was schon bezahlt ist
+      - name: Auf eigenen Zweig legen
+        if: ${{ !cancelled() && inputs.los }}
+        run: |
+          python3 src/build.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A audio js css templates engine/app/static
+          if git diff --cached --quiet; then echo "Nichts Neues aufgenommen."; exit 0; fi
+          git switch -c "aufnahme-${{ github.run_id }}"
+          git commit -m "Aufnahmen für die Reise"
+          git push origin HEAD
+          echo "Zweig aufnahme-${{ github.run_id }} ist fertig." >> "$GITHUB_STEP_SUMMARY"

@@ -122,6 +122,8 @@ tar --no-same-owner -xzf "$tmp/source.tar.gz" --strip-components=1 -C "$tmp/scha
 for file in appinfo/info.xml js/st-app.js js/stockfish-19-lite-single.wasm templates/frame.html css/st-frame.css img/app.svg data/puzzles.json; do
     [[ -s "$tmp/schachtrainer/$file" ]] || { echo "Paket unvollständig: $file" >&2; exit 1; }
 done
+# Vorlesen gibt es erst ab 1.89.0
+[[ ! -d "$tmp/schachtrainer/audio" ]] || files+=(audio)
 grep -q '<id>schachtrainer</id>' "$tmp/schachtrainer/appinfo/info.xml"
 tar -czf "$tmp/app.tgz" -C "$tmp" "${files[@]/#/schachtrainer/}"
 if [[ "$ct" == --local ]]; then

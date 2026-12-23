@@ -37,7 +37,7 @@ PHP
 export EXPECTED_VERSION=$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' appinfo/info.xml)
 pkg=${1:-"$tmp/test.tar.gz"}
 if [[ $# == 0 ]]; then
-    tar -czf "$pkg" --transform='s,^,Schachtrainer-main/,' appinfo css img js l10n lib templates data CHANGELOG.md LICENSE README.md
+    tar -czf "$pkg" --transform='s,^,Schachtrainer-main/,' appinfo audio css img js l10n lib templates data CHANGELOG.md LICENSE README.md
 fi
 app="$NCDIR/custom_apps/schachtrainer"
 bash tools/update.sh 999 "$pkg"

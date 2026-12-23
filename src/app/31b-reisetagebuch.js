@@ -160,10 +160,11 @@ function hjDiaryBind(el){
  el.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>{
   const s=hjStep(b.dataset.memory),entry=hjEntries()[s.k]
   if(!entry)return
-  const outcome=s.outOther&&['loss','draw'].includes(entry.result)?'outOther':s.task.need==='face'&&entry.result==='loss'?'outLose':'out'
-  const pages=[...HL(s,'story'),HL(s,outcome)].filter(Boolean)
-  const w=hjPage('jrScene',esc(HL(s,'t')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`+pages.map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join(''),null,T('journey.diary'))
+  const outcome=vlOutcome(s,entry.result)
+  const pages=[...HL(s,'story').map((p,i)=>[p,i+1]),[HL(s,outcome),VL_END[outcome]]].filter(([p])=>p)
+  const w=hjPage('jrScene',esc(HL(s,'t')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`+vlButton(s.k)+pages.map(([p,id])=>`<p class="hjp" data-vl="${s.k}-${id}">${hjNm(esc(p))}</p>`).join(''),null,T('journey.diary'))
   hjImgs(w)
+  vlBind(w)
  })
 }
 function hjSettings(){
