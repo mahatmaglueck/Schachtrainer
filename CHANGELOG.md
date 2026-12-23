@@ -33,6 +33,9 @@
 - Am Brett führt überall derselbe Pfeil oben links zurück. Titel und Stand stehen daneben in einer Zeile, dadurch rückt das Brett auf dem Handy deutlich nach oben.
 - Nach einer gelösten Aufgabe ist es ruhiger: Die Erklärung steht ganz da, es gibt nur noch eine Leiste zum Blättern und einen Knopf für die nächste Aufgabe. In Minispielen siehst du die Regeln vollständig.
 - Alle Knöpfe sind mindestens 44 Pixel groß, und graue Schrift ist besser lesbar.
+- Der Tagesplan enthält jetzt regelmäßig eine Partie, an bis zu drei Tagen in der Woche. Partien auf verbundenen Spielkonten zählen mit.
+- Endspiele und Lernkarten passen sich deiner Spielstärke an. Wer sicher spielt, bekommt keinen Anfängerstoff mehr, und gelöste Endspiele kommen erst nach Tagen wieder. Die Lernprobe geht weiter, solange du alles löst.
+- Zwei Erklärungen berichtigt: Im Bauernendspiel reicht es nicht, nur vor dem Bauern zu stehen. Ein Läufer, der deinem d-Bauern den Weg versperrt, gilt nicht mehr als gute Entwicklung.
 - Statt 43 verschiedener Fenster gibt es nur noch vier: Neue Partie, Person wählen, Bestätigen und Teilen. Alle schließen mit Escape oder Kreuz. Rückfragen sehen überall gleich aus, „Abbrechen“ ist vorausgewählt, Endgültiges ist rot.
 - Eröffnungen exportieren ist eine Seite mit Rückweg.
 - Protokoll und Einstellungen sind Seiten mit Rückweg. Eine Erklärung lässt sich direkt unter dem Brett melden, die Stellung bleibt dabei sichtbar. Escape auf einer Seite setzt die Partieanalyse darunter nicht mehr zurück.

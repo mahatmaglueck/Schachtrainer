@@ -74,7 +74,15 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 - **Jeder Tipp sagt etwas Neues.** Was schon als Frage in der Aufgabe steht, zählt nicht als Tipp. Beim Matt nennt der erste Tipp die Zahl der Fluchtfelder, sonst sagt er, ob der Zug schlägt, Schach gibt oder still ist (`tacNudge`). Figur und Feld verrät er nicht.
 - **Hilfe zu nutzen, ist kein Scheitern.** Wertung einer Taktikaufgabe: allein gelöst ganz, nur mit dem ersten Tipp halb, nach Fehlversuch oder gezeigter Figur ein Viertel, angesehene Lösung nichts (`Puzzles::score`, gleich in `engine/app/tactics.py`).
 - **Was nicht gelang, kommt wieder.** Nach 1, 3 und 7 Tagen, ohne Wertung (`HJ.s.study.again`, höchstens 40). Dreimal allein gelöst ist erledigt, mit Hilfe beginnt es am nächsten Tag von vorn. Im Tagesplan steht es vor neuem Stoff, unter „Trainieren“ in „Wiederholen“.
-- **Erst sehen, was jemand kann.** Wer noch nichts geübt hat, bekommt auf „Heute“ zuerst die Lernprobe: sechs Stellungen von etwa 500 bis 1000, höchstens zwei eigene Züge (`LP_PLACE`). Nach zwei Fehlversuchen in Folge ist Schluss. Danach kommt der übrige Plan, Neues vor dem, was die Probe schon zeigte.
+- **Erst sehen, was jemand kann.** Wer noch nichts geübt hat, bekommt auf „Heute“ zuerst die Lernprobe: sechs Stellungen von etwa 500 bis 1000, höchstens zwei eigene Züge (`LP_PLACE`). Nach zwei Fehlversuchen in Folge ist Schluss. Danach kommt der übrige Plan, Neues vor dem, was die Probe schon zeigte. Wer alle sechs allein löst, bekommt bis zu vier schwerere Stellungen (`LP_HARD`, etwa 1200 bis 1800), bis zum ersten Fehlversuch. Die letzte sicher gelöste Stufe zählt als vorläufige Spielstärke.
+
+## Partien und Stoff nach Spielstärke
+
+- **Spielen gehört zum Plan.** An jedem zweiten Tag schließt eine Partie den Tagesplan ab, höchstens an drei von sieben Tagen (`gameDue`). Gegen Bots, auf Lichess oder auf Chess.com zählt gleich. Verlangt die Reise ein Duell oder ist eine Partie offen, gilt das als Partie. Bei zehn Minuten Lernzeit wechseln sich Spieltage und Übungstage ab, bei fünf Minuten passt keine Partie hinein.
+- **Bekanntes wird übersprungen** (`skillKnown`). Belegt ist die Spielstärke durch ein Spielkonto oder ab fünf gewerteten Partien, sonst zählt die Lernprobe. Stufe 1 gilt ab 900 als bekannt, Stufe 2 ab 1100, Stufe 3 ab 1400, Stufe 4 ab 1700, Stufe 5 ab 2000. Rochade, en passant und Umwandlung gelten schon ab 900 als bekannt. Zeigen eigene Fehler eine Lücke, kommt der Stoff trotzdem. Ohne Beleg wird nichts übersprungen.
+- **Endspiele passen zur Stärke** (`min` und `max` in `ENDG`). Reihenfolge: Kapitel der Reise, zuletzt nur mit Hilfe gelöst, neu, dann Wiederholung nach 7, 21 und 60 Tagen. Ist nichts fällig, bleibt der Platz für anderes frei.
+
+Die Grenzen sind begründete Startwerte, keine Messung an Schülern.
 
 ## Was als Fortschritt zählt
 

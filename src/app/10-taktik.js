@@ -164,7 +164,9 @@ function lpRuleMiss(r){
  try{hit=replyExplain(TC.g.fen(),r.u);loss=hit?.text||lpRuleLoss(TC.g,r.u)}catch(e){stErr(e)}
  TC.help=true
  TC.reply=hit&&{fen:TC.g.fen(),line:hit.line}
- TC.msg=esc(loss||T('lp.notyet',{m:de(r.mv.san)}))+'<br>'+esc(tacPrompt())
+ // Entwickelt, aber vor den eigenen d-Bauern gestellt: Der Grund ist wichtiger als „noch nicht“.
+ const block=r.mv.piece==='b'&&TC.g.get('d'+(r.mv.color==='w'?2:7))?.type==='p'&&r.mv.to==='d'+(r.mv.color==='w'?3:6)
+ TC.msg=esc(loss||T(block?'lp.blockd':'lp.notyet',{m:de(r.mv.san)}))+'<br>'+esc(tacPrompt())
  draw()
 }
 // Den Lösungszug nur auf einer Kopie prüfen. Die Aufgabe bleibt unverändert.

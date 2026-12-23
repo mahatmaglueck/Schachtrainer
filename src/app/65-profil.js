@@ -464,7 +464,7 @@ function prTab(tab){
 }
 /* Deine Übungen: was deine Partien und dein Verlauf gerade nahelegen, dazu deine Entwicklung und dein Trainer. */
 function prMineTasks(){
- const opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=ENDG.find(x=>R[x.id]?.help)||ENDG.find(x=>!R[x.id])||ENDG[0],theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
+ const opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=endNext(true),theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
  const go={own:opt.own[4],tac:()=>{TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+theme)},end:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}}
  const cards=prTasks([['own','target',opt.own[2],opt.own[3]],...(stage>=2?[['tac','puzzle',tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',{fen:e.fen},trRaw(e.t),T('sub.endgames')]]:[])])
  return{go,cards}

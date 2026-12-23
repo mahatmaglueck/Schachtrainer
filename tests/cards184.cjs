@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm')
 const {Chess}=require('../src/vendor/chess.js')
-const ctx={LP_SKILLS:require('../data/skills.json'),LP_DECK:require('../data/learning-deck.json')}
+const ctx={ST_LEARNING:require('../src/learning.js'),tdGameDue:()=>false,LP_SKILLS:require('../data/skills.json'),LP_DECK:require('../data/learning-deck.json')}
 for(const name of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+name+'.js','utf8'),ctx)
 const blocked=fs.readFileSync(__dirname+'/../lib/Service/Puzzles.php','utf8').split('private const RESERVED = [')[1].split('];')[0]
 for(const cards of Object.values(ctx.LP_DECK)){

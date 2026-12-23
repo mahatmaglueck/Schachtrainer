@@ -29,8 +29,7 @@ async function stPull(){
  for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');
  const R=egRes(),sr=j.endg||{};let ch2=false,up2=false;
- Object.entries(sr).forEach(([k,e])=>{if(!R[k]||(R[k].help&&!e.help)){R[k]=e;ch2=true}});
- Object.keys(R).forEach(k=>{if(!sr[k]||(sr[k].help&&!R[k].help))up2=true});
+ for(const k of new Set([...Object.keys(R),...Object.keys(sr)])){const x=JSON.stringify(ST_LEARNING.endgameMerge(R[k],sr[k]));if(x!==JSON.stringify(R[k])){R[k]=JSON.parse(x);ch2=true}if(x!==JSON.stringify(sr[k]))up2=true}
  if(ch2){ls.set('ot-endg',JSON.stringify(R));try{if(view=='endspiel')renderEnd()}catch(e){stErr(e)}}if(up2)stPush('endg');
 }
 setTimeout(stPull,1500);
