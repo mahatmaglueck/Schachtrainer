@@ -1,27 +1,40 @@
 /* ================= Lernen → Endspiele ================= */
 // min und max: für welche Spielstärke der Tagesplan die Stellung vorschlägt. Frei üben kann man immer alle.
 const ENDG=[
- {id:'kqk',max:1200,t:'Dame gegen König',fen:'8/8/8/4k3/8/8/8/4K2Q w - - 0 1',goal:'mate',lim:20,tx:'Drück den König mit der Dame an den Rand – halte dabei Springerabstand. Dann holt dein König auf, und die Dame setzt matt. Vorsicht: Lass dem König immer ein Feld, sonst ist es Patt.'},
- {id:'krk',max:1500,t:'Turm gegen König',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',goal:'mate',lim:30,tx:'Schneide den König mit dem Turm ab und verkleinere seinen Kasten Reihe für Reihe. Bring deinen König in Opposition – dann gibt der Turm Schach am Rand.'},
- {id:'krrk',max:1200,t:'Zwei Türme: Treppenmatt',fen:'8/8/3k4/8/8/8/8/R3K2R w - - 0 1',goal:'mate',lim:12,tx:'Die Türme schieben den König abwechselnd Reihe um Reihe zum Rand, wie auf einer Treppe. Kommt er einem Turm zu nahe, zieh den Turm weit weg auf die andere Seite.'},
- {id:'kpk',min:700,max:1900,t:'Bauer durchbringen',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',goal:'promote',lim:20,tx:'Dein König steht vor dem Bauern – das ist der Schlüssel. Nutze die Opposition: Zieh so, dass der gegnerische König ausweichen muss, und begleite den Bauern zur Grundreihe.'},
- {id:'kpkd',min:800,max:2000,t:'Remis halten (König gegen Bauer)',fen:'4k3/8/8/4K3/4P3/8/8/8 b - - 0 1',goal:'draw',lim:30,tx:'Du verteidigst mit Schwarz. Bleib vor dem Bauern und halte die Opposition: Wenn der weiße König vorrückt, stell dich ihm gegenüber. Nur vor dem Bauern zu stehen reicht nicht: Erreicht der weiße König vor seinem Bauern die 6. Reihe, gewinnt Weiß.'},
- {id:'lucena',min:1300,t:'Lucena-Stellung',fen:'1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',goal:'promote',lim:20,tx:'Die wichtigste Gewinnstellung im Turmendspiel: Schneide den König ab, bring den Turm auf die 4. Reihe und „bau eine Brücke“, damit dein König vor Turmschachs geschützt ist.'},
- {id:'philidor',min:1300,t:'Philidor-Stellung',fen:'4k3/8/r7/4PK2/8/8/8/7R b - - 0 1',goal:'draw',lim:30,tx:'Die wichtigste Remis-Technik: Halte deinen Turm auf der 6. Reihe, bis der weiße Bauer vorrückt. Dann geh mit dem Turm nach hinten und gib Schach von hinten.'}];
-const EG={i:+ls.get('ot-egi','0')||0,g:new Chess(),state:'idle',hinted:false,msg:'',arrow:null,my:'w',plies:0};
+ {id:'kqk',max:1200,t:'Dame gegen König',fen:'8/8/8/4k3/8/8/8/4K2Q w - - 0 1',goal:'mate',lim:20,more:['8/8/3k4/8/8/8/1Q6/K7 w - - 0 1','8/8/8/8/3k4/8/7Q/6K1 w - - 0 1','8/8/8/2k5/8/8/3Q4/7K w - - 0 1']},
+ {id:'krk',max:1500,t:'Turm gegen König',fen:'8/8/8/4k3/8/8/8/R3K3 w - - 0 1',goal:'mate',lim:30,more:['3k4/8/8/8/8/8/R7/4K3 w - - 0 1','8/8/3k4/8/8/8/8/1K5R w - - 0 1','8/8/8/8/4k3/8/R7/7K w - - 0 1']},
+ {id:'krrk',max:1200,t:'Zwei Türme: Treppenmatt',fen:'8/8/3k4/8/8/8/8/R3K2R w - - 0 1',goal:'mate',lim:12,more:['8/8/8/3k4/8/8/8/RR2K3 w - - 0 1','8/8/4k3/8/8/1R6/R7/6K1 w - - 0 1','8/8/8/2k5/8/8/6RR/4K3 w - - 0 1']},
+ {id:'kpk',min:700,max:1900,t:'Bauer durchbringen',fen:'4k3/8/4K3/4P3/8/8/8/8 w - - 0 1',goal:'promote',lim:20,more:['6k1/8/6K1/6P1/8/8/8/8 w - - 0 1','8/2k5/8/2K5/8/2P5/8/8 w - - 0 1','8/8/4k3/8/4K3/8/4P3/8 w - - 0 1']},
+ {id:'kpkd',min:800,max:2000,t:'Remis halten (König gegen Bauer)',fen:'4k3/8/8/4K3/4P3/8/8/8 b - - 0 1',goal:'draw',lim:30,more:['5k2/8/8/5K2/5P2/8/8/8 b - - 0 1','8/8/3k4/3P4/3K4/8/8/8 b - - 0 1','8/2k5/2P5/2K5/8/8/8/8 b - - 0 1']},
+ {id:'lucena',min:1300,t:'Lucena-Stellung',fen:'1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',goal:'promote',lim:20,more:['4k1K1/6P1/8/8/8/8/7r/5R2 w - - 0 1','3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 0 1','2K5/2P1k3/8/8/8/8/1r6/3R4 w - - 0 1']},
+ {id:'philidor',min:1300,t:'Philidor-Stellung',fen:'4k3/8/r7/4PK2/8/8/8/7R b - - 0 1',goal:'draw',lim:30,more:['4k3/8/8/4PK2/8/8/r7/7R b - - 0 1','3k4/8/7r/3PK3/8/8/8/R7 b - - 0 1','2k5/8/8/1KP5/8/8/7r/R7 b - - 0 1']}];
+const EG={i:+ls.get('ot-egi','0')||0,v:0,tip:0,way:false,g:new Chess(),state:'idle',hinted:false,msg:'',arrow:null,my:'w',plies:0};
 function egRes(){try{return JSON.parse(ls.get('ot-endg','{}'))||{}}catch(e){return{}}}
 function endOpen(){extEnter('endg');if(timedEnd)return timedOpen();renderEnd();endStart()}
 function renderEnd(){const R=egRes();
  $('endbody').innerHTML=`<div class="charlist">`+ENDG.map((e,i)=>{const r=R[e.id];return`<button class="chr eg${i==EG.i?' on':''}" data-i="${i}"><span class="ce">${r?`<span class="chkd" data-ui="background" style="--ui-background:${r.help?ART.gold:ART.success}">${icon('check')}</span>`:'♜'}</span><span><b>${esc(e.t)}</b><small>Ziel: ${e.goal=='mate'?`Matt in höchstens ${e.lim} Zügen`:e.goal=='promote'?'Bauer umwandeln':`Remis halten (${e.lim} Züge)`} · du spielst ${e.fen.split(' ')[1]=='w'?'Weiß':'Schwarz'}</small></span></button>`}).join('')+`</div>`;
  $('endbody').querySelectorAll('.eg').forEach(b=>b.onclick=()=>{EG.i=+b.dataset.i;ls.set('ot-egi',String(EG.i));renderEnd();endStart();window.scrollTo({top:0,behavior:'smooth'})})}
-function endStart(){const e=ENDG[EG.i];EG.g=new Chess(e.fen);EG.decision=null;EG.my=EG.g.turn();EG.state='try';EG.hinted=false;EG.msg='';EG.arrow=null;EG.plies=0;flip=EG.my=='b';hintSq=null;sel=null;draw()}
+// Jede gelöste Stellung macht der nächsten Platz. „Neu starten“ bleibt bei derselben.
+const endList=e=>[e.fen,...e.more||[]]
+function endStart(v=egRes()[ENDG[EG.i].id]?.v||0){const e=ENDG[EG.i],all=endList(e);EG.v=v%all.length;EG.g=new Chess(all[EG.v]);EG.decision=null;EG.my=EG.g.turn();EG.state='try';EG.hinted=false;EG.tip=0;EG.top=-1;EG.msg='';EG.arrow=null;EG.plies=0;flip=EG.my=='b';hintSq=null;sel=null;draw()}
 function endArrows(){return EG.arrow?[['b',EG.arrow.slice(0,4)]]:[]}
-function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.ceil(EG.plies/2);
- $('otitle').textContent='♜ '+e.t;$('oprogtx').textContent=EG.state=='try'||EG.state=='think'?`Zug ${n}/${e.lim}`:'';$('otrack').innerHTML='';
+// Zurücknehmen geht, solange der eigene Zug der letzte ist.
+const endCanBack=()=>['miss','lost'].includes(EG.state)&&EG.g.history({verbose:true}).at(-1)?.color===EG.my
+function endWay(e){
+ const now=['try','think'].includes(EG.state)?endStep(e.id,EG.g):null
+ return `<details class="openingMore endWay"${EG.way?' open':''}><summary>${esc(T('end.way'))}</summary><ol>${[0,1,2].map(i=>`<li${i===now?' aria-current="step"':''}>${esc(endStepText(e.id,i))}</li>`).join('')}</ol></details>`
+}
+function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.min(e.lim,Math.ceil(EG.plies/2)),live=['try','think'].includes(EG.state)
+ $('otitle').textContent=trRaw(e.t);$('oprogtx').textContent=live?T('end.count',{a:n,b:e.lim}):'';$('otrack').innerHTML='';
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
- $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz';{let q='';if(EG.state=='try'&&!EG.msg)try{q=thinkHTML(EG.g,coOnL()?coach().id:'')+'<br>'}catch(x){stErr(x)}const t=(EG.msg?EG.msg+'<br>':q)+`<small>${esc(e.tx)}</small>`;$('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':EG.state=='lost'?'crit':''):t}
- extRow(EG.state=='try'?'Tipp':'—','Neu starten');$('prepa').disabled=EG.state!='try'}
-function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});try{if(!EG.hinted)thinkCount(ok,thinkKey(),EG.decision);hjSave()}catch(e){stErr(e)}EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end',{id:ENDG[EG.i].id,help:!!EG.hinted})}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]=ST_LEARNING.endgameRecord(prev,EG.hinted,hjToday());ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+ $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz'
+ const t=`<span class="thinkQ" data-say role="status">${EG.msg||esc(T('end.'+e.id+'.q'))}</span>`+endWay(e)
+ $('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':['lost','miss'].includes(EG.state)?'crit':''):t
+ $('otext').querySelector('.endWay').ontoggle=x=>{EG.way=x.target.open}
+ const back=endCanBack(),next=EG.state==='win'
+ extRow(back?trRaw('Zurücknehmen'):EG.tip===2?trRaw('Lösung'):EG.tip===1?T('lesson.piece'):'Tipp',next?T('end.next'):'Neu starten',back?'a':next?'b':'')
+ $('prepa').classList.toggle('hide',!live&&!back);$('prepa').disabled=EG.state==='think'}
+function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});try{if(!EG.hinted)thinkCount(ok,thinkKey(),EG.decision);hjSave()}catch(e){stErr(e)}EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end',{id:ENDG[EG.i].id,help:!!EG.hinted})}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={...ST_LEARNING.endgameRecord(prev,EG.hinted,hjToday()),v:(EG.v+1)%endList(e).length};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(true,e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
@@ -30,11 +43,29 @@ function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?T('learn.held',{n:e.lim}):'Zu viele Züge gebraucht.');return true}
  return false}
 async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')return;const r=extSel(n);if(!r)return;
- EG.decision=EG.g.fen();mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.msg='';if(endCheck())return;
+ const e=ENDG[EG.i],step=endStep(e.id,EG.g);EG.decision=EG.g.fen();const m=mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.tip=0;EG.msg='';if(endCheck())return;
+ EG.top=Math.max(EG.top,endStep(e.id,EG.g)??-1);
  EG.state='think';draw();const e0=EG.g;const a=await evalPos(EG.g.fen(),500);if(EG.g!==e0||mode!='endg')return;
+ // Verschenkt: sofort sagen, nicht erst nach zwanzig Zügen. Der eigene Zug steht noch und lässt sich zurücknehmen.
+ if(endSpoiled(e.goal,EG.my,a)){EG.state='miss';EG.hinted=true;EG.msg='<strong>'+esc(T(e.goal==='draw'?'end.missdraw':'end.misswin',{m:de(m.san)}))+'</strong> '+esc(endStepText(e.id,step));draw();return}
  if(a&&a.best){mvUci(EG.g,a.best);EG.plies++}EG.state='try';if(!endCheck())draw()}
-async function endA(){if(EG.state!='try')return;EG.hinted=true;thinkOn();EG.msg='Stockfish schlägt vor …';draw();const a=await evalPos(EG.g.fen(),600);if(a&&a.best){EG.arrow=a.best;EG.msg=`Tipp: ${de(uciSan(EG.g,a.best))}`}else EG.msg='Kein Tipp verfügbar.';draw()}
-function endB(){if(timedEnd)return timedStop();endStart()}
+function endBack(){EG.g.undo();EG.plies--;EG.state='try';EG.tip=0;EG.msg='';EG.hinted=true;sel=null;draw()}
+async function endA(){
+ if(endCanBack())return endBack()
+ if(EG.state!='try')return
+ const e=ENDG[EG.i],g=EG.g,step=endStep(e.id,g)
+ // Erster Tipp: der Schritt. Er gehört zum Unterricht und zählt nicht als Hilfe.
+ if(!EG.tip&&step!=null){EG.tip=1;EG.msg=esc(endStepText(e.id,step));draw();return}
+ EG.hinted=true;thinkOn()
+ if(EG.tip<2){
+  EG.state='think';draw();const hit=await endPlanMove(e.id,g,e.goal,EG.my,EG.top),u=hit?.u;if(EG.g!==g||mode!='endg')return
+  EG.state='try';EG.plan=hit
+  if(!u){EG.msg='Kein Tipp verfügbar.';draw();return}
+  EG.tip=2;hintSq=u.slice(0,2);EG.msg=esc(T('end.piece'));draw();return
+ }
+ EG.tip=3;EG.arrow=EG.plan.u;EG.msg=esc(T(EG.plan.plan?'end.show':'end.best',{m:de(uciSan(g,EG.plan.u))}));draw()
+}
+function endB(){if(timedEnd)return timedStop();endStart(EG.state==='win'?undefined:EG.v)}
 
 /* ---------- Eröffnungen im Listen-Stil (wie Taktik/Endspiele) ---------- */
 /* Short opening lessons share their progress across mentors. */
