@@ -1,12 +1,10 @@
-/* ================= Nebenabenteuer: eine Liste für Kalenderblätter, Jahreszeit und Minispiele =================
-   Karte und Kapitel zeigen unter ihrem Hauptinhalt dieselbe Liste genau einmal (nbItems → nbList).
-   Ein geöffnetes Kapitel zeigt nur seine eigenen freigegebenen Minispiele. Reihenfolge:
-   Nur kurz (kürzeste Restzeit) → Jahreszeit → Minispiel (Kapitelfolge) → Bald verfügbar (frühester Beginn).
+/* ================= Reise: Reihen unter der Karte =================
+   Kapitel · Sonderaufgaben · Nebenabenteuer · Frei üben. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js).
+   Ein geöffnetes Kapitel zeigt nur seine eigenen freigegebenen Minispiele. Reihenfolge der Nebenabenteuer:
+   Nur kurz (kürzeste Restzeit) → Minispiel (Kapitelfolge) → Bald verfügbar (frühester Beginn). Die Jahreszeit steht bei den Sonderaufgaben.
    Fortschritt bleibt, wo er war: HJ.s.done, HJ.s.mg (Sterne, Lesestatus seen). Kein zweiter Speicher. */
 // Rivalen warten unter Spielen → Bots (47-rivalen.js), nicht in der Reise.
 const NB_ORDER=['short','season','mini','soon'];
-const NB_KIND={short:['cal',['Nur kurz','Only briefly']],season:['snow',['Jahreszeit','Season']],
- mini:['puzzle',['Minispiel','Mini game']],soon:['cal',['Bald verfügbar','Coming soon']]};
 function nbItems(chId,now){
  now=now||new Date();const out=[]
  if(!chId){
@@ -20,44 +18,72 @@ function nbItems(chId,now){
 }
 function nbDate(d){try{return d.toLocaleDateString(LANG||'de',{day:'numeric',month:'short'})}catch(e){return d.getDate()+'.'+(d.getMonth()+1)+'.'}}
 function nbSeen(id){return!!(HJ.s.mg&&HJ.s.mg[id])}
-function nbStars(n){
- const lbl=stT(['{n} von 3 Sternen','{n} of 3 stars']).replace('{n}',n)
- return`<span class="mgst" role="img" aria-label="${esc(lbl)}">${'★'.repeat(n)}<span>${'☆'.repeat(3-n)}</span></span>`
-}
-function nbTile(e){
- const [ic,lbl]=NB_KIND[e.kind]
- let img,title,status,attr,stars='',dis=''
+function nbCard(e){
  if(e.kind==='mini'){
-  const d=MG[e.id],ch=HCH[mgChIdx(e.id)],opp=CHARS.find(c=>c.id===d.opp)
-  img=hjImg('p-'+(d.opp==='schatten'?'held':d.opp),icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'sm')
-  title=esc(mgT(d.t));status=esc((opp?opp.n:d.opp)+' · '+mgT(d.place));attr=`data-mg="${e.id}"`;stars=`<small class="nbAim">${esc(T('mini.'+e.id))}</small>`+nbStars(mgStars(e.id))
-  // Der Schatten schweigt: seine Zeile ist Erzählung, kein Zitat.
-  if(d.line)stars=(d.opp==='schatten'?`<span class="nbLine">${esc(mgT(d.line))}</span>`:`<q class="nbLine">${esc(mgT(d.line))}</q>`)+stars
- }else{
-  const c=e.c;title=esc(HL(c,'t'));img=hjImg(c.steps[0].k,icx(c.ico),c.g,'sm');attr=`data-hjch="${c.id}"`
-  if(e.kind==='short'){const n=narLeft(c);status=esc(n>1?stT(['noch {n} Tage','{n} days left']).replace('{n}',n):stT(['nur heute','today only']))}
-  else if(e.kind==='season')status=esc(hjTaskLabel(c))
-  else{
-   attr=`data-nbsoon="${c.id}"`;dis=' disabled'
-   img=`<span class="hjimg sm nbsoon" aria-hidden="true">${icon('cal')}</span>`
-   status=`${icon('lock')} <span>${esc(stT(['Gesperrt · ab {d}','Locked · from {d}']).replace('{d}',nbDate(e.start)))}</span>`
-  }
+  const d=MG[e.id]
+  return{id:'mini-'+e.id,art:spArt({id:d.opp}),t:mgT(d.t),r:nbSeen(e.id)?stT(['{n} von 3 Sternen','{n} of 3 stars']).replace('{n}',mgStars(e.id)):T('mini.'+e.id),go:()=>nbMini(e.id)}
  }
- return`<button type="button" class="hjch nb nb-${e.kind}" ${attr}${dis}>${img}<span class="hjcht"><small class="nbkind">${icon(ic)}<span>${esc(stT(lbl))}</span></small><b>${title}</b><small>${status}</small>${stars}</span></button>`
+ const c=e.c,t=HL(c,'t')
+ if(e.kind==='soon')return{id:'soon-'+c.id,art:{ic:'lock'},off:true,t,r:stT(['Gesperrt · ab {d}','Locked · from {d}']).replace('{d}',nbDate(e.start))}
+ const base={id:'ev-'+c.id,art:{scene:c.steps[0].k},done:hjChDone(c),t,go:()=>jrOpen(c.id)}
+ return e.kind==='short'?{...base,r:base.done?'':tdLeft(narLeft(c)),hot:true}:{...base,r:base.done?'':jrOf(c)}
 }
-/* Liste unter Karte bzw. Kapitel. chId: nur die Abenteuer dieses Kapitels */
-function nbList(el,chId){
- const items=nbItems(chId).filter(e=>e.kind!=='season')
- const box=document.createElement('section')
- box.className='nbList'
- box.innerHTML=`<h3 class="gl-h" id="nbHead" tabindex="-1">${icon('sparkle')} <span>${esc(T('journey.side'))}</span></h3><div class="jrExtra">${items.map(nbTile).join('')}</div>`
- const list=box.querySelector('.jrExtra')
- mobileDetails(list,'nbChoices',box.querySelector('h3'))
- lessonSide(list)
- el.appendChild(box)
- hjImgs(box)
- box.querySelectorAll('[data-hjch]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.hjch;HJ.read=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})})
- box.querySelectorAll('[data-mg]').forEach(b=>b.onclick=()=>nbMini(b.dataset.mg))
+const jrOf=c=>T('today.of',{n:c.steps.filter(s=>HJ.s.done[s.k]).length,m:c.steps.length})
+function jrOpen(id){HJ.open=id;HJ.read=null;hjRender();window.scrollTo(0,0)}
+
+/* JR.at merkt sich je Ebene (Übersicht oder Kapitel) die angetippte Karte. Der Rückweg vom Brett führt genau dorthin. */
+// drawn: zuletzt gezeichneter Stand. Nur beim Nachladen derselben Ansicht bleibt die Seite stehen.
+const JR={at:{},shelf:{},drawn:''}
+// Alle offenen Kapitel in ihrer Folge und das nächste verschlossene. Weiter voraus verrät die Reise nichts.
+function jrChapters(){
+ const a=hjActive(),open=HCH.filter(hjChOpen),next=HCH[open.length]
+ const out=open.map(c=>{
+  const done=hjChDone(c),cur=a?.ch===c.id
+  return{id:'ch-'+c.id,art:{scene:cur?a.k:c.steps[0].k},done,t:HL(c,'t'),r:done?HJT(c.steps.some(s=>HJ.s.skip[s.k])?'skipped':'done'):jrOf(c),hot:cur,go:()=>jrOpen(c.id)}
+ })
+ if(next)out.push({id:'ch-'+next.id,art:{ic:'lock'},off:true,t:HL(next,'t'),r:HJT('locked')})
+ return out
+}
+function jrSpecials(){
+ const out=stgCur()>=2?epTasks().map(e=>({id:'ep-'+e.kind,art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,epSize(e)),m:epSize(e)}),go:()=>epRead(e)})):[]
+ return out.concat(nbItems().filter(e=>e.kind==='season').map(nbCard))
+}
+const nbCards=chId=>nbItems(chId).filter(e=>e.kind!=='season').map(nbCard)
+function jrShelves(el,groups){
+ const box=document.createElement('div'),go=new Map(groups.flatMap(g=>g[2]).map(x=>[x.id,x.go]))
+ box.className='tdcolumns jrShelves'
+ box.innerHTML=groups.map(([id,t,items,note])=>tdGroup(id,t,items,true,note)).join('')
+ el.append(box)
+ box.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
+  const k=HJ.open||'',drawn=JR.drawn
+  JR.at[k]={td:b.dataset.td,y:window.scrollY}
+  go.get(b.dataset.td)()
+  // Nur ein Dialog darüber: Wir sind noch hier, es gibt keinen Rückweg zu merken.
+  if(view==='held'&&JR.drawn===drawn&&!SEITEN.stack.length)delete JR.at[k]
+ })
+ // Beim ersten Öffnen steht das aktuelle Kapitel im Blick, nicht das erste.
+ const row=box.querySelector('#jrChapters .tdShelf'),cur=row?.querySelector('[data-td="ch-'+(hjActive()?.ch||'')+'"]')
+ if(cur&&JR.shelf.jrChapters==null)JR.shelf.jrChapters=Math.max(0,cur.getBoundingClientRect().left-row.getBoundingClientRect().left-row.clientWidth/3)
+ tdShelfOpen(box,JR.shelf)
+ box.querySelectorAll('.tdGroup').forEach(g=>{const s=g.querySelector('.tdShelf');s.addEventListener('scroll',()=>{JR.shelf[g.id]=s.scrollLeft},{passive:true})})
+}
+// Nach dem Zeichnen zurück zur gemerkten Karte. Liegt eine Seite darüber, wartet der Rückweg.
+function jrRestore(el){
+ const k=HJ.open||'',b=JR.at[k]
+ if(!b||SEITEN.stack.length)return false
+ delete JR.at[k]
+ const card=el.querySelector(`[data-td="${CSS.escape(b.td||'')}"]`)
+ if(b.y!=null)window.scrollTo(0,b.y)
+ card?.focus({preventScroll:true})
+ if(b.y==null)card?.scrollIntoView?.({block:'center'})
+ return true
+}
+// Vom Brett zurück. Ohne gemerkte Karte bekommt die Überschrift der Reihe den Fokus.
+function jrReturn(td,group){
+ const k=HJ.open||''
+ if(td&&JR.at[k]?.td!==td)JR.at[k]={td}
+ goTab('held')
+ if(!document.activeElement?.closest?.('#hview [data-td]'))($(group+'H')||document.querySelector('#hview .trHead h2,#hview #hjback'))?.focus()
 }
 /* Minispiel öffnen: beim ersten Mal die Geschichte, danach direkt ans Hauptbrett */
 function nbMini(id){
@@ -68,7 +94,7 @@ function nbMini(id){
 }
 function nbIntro(el,id){
  const d=MG[id],ch=HCH[mgChIdx(id)]
- el.innerHTML=`<article class="nbIntro" id="mgIntro"><button type="button" class="btn hjback" id="hjback">${esc(HJT('back'))}</button>
+ el.innerHTML=`<article class="nbIntro" id="mgIntro"><button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(HJ.open?HJT('back'):T('tab.hero'))}</span></button>
  <p class="hjact nbkind">${icon('puzzle')}<span>${esc(stT(['Minispiel','Mini game']))}</span> · <span>${esc(mgT(d.place))}</span></p>
  <h2 class="hjtitle" tabindex="-1">${esc(mgT(d.t))}</h2>${hjImg(ch?ch.steps[0].k:null,icon(d.ico),ch?ch.g:[ART.sky62,ART.sky29],'big')}
  ${d.line?`<p class="hjp nbLineD">${d.opp==='schatten'?esc(mgT(d.line)):`<q>${esc(mgT(d.line))}</q>`}</p>`:''}
@@ -77,7 +103,7 @@ function nbIntro(el,id){
  <div class="nbGo"><button type="button" class="btn" id="mgGo">${esc(stT(['Ans Brett','To the board']))}</button></div></article>`
  hjImgs(el)
  /* Zurück vor dem Start verbraucht die Geschichte nicht */
- $('hjback').onclick=()=>{HJ.mgIntro=null;hjRender();document.querySelector('#hview [data-mg="'+id+'"]')?.focus({preventScroll:true})}
+ $('hjback').onclick=()=>{HJ.mgIntro=null;JR.at[HJ.open||'']||={td:'mini-'+id};hjRender()}
  $('mgGo').onclick=()=>{
   HJ.mgIntro=null
   mgStart(id)

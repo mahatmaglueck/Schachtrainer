@@ -3,7 +3,7 @@ const {chromium}=require('playwright')
 const {server,seed}=require('./browser-fixture.cjs')
 const fs=require('node:fs'),path=require('node:path')
 const out=path.resolve(process.argv[2]||'design-report')
-const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#hjJournal',kapitel:'#hjJournal [data-hjch=bruecke] .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .actor',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#mgOpponent [data-mgo][aria-pressed=true]',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -97,9 +97,10 @@ async function capture(browser,width,height,theme){
     await page.locator('#trainingBack').click()
     await page.locator('[data-td=free-auto]').click()
    }
-   else if(tab==='stationen')await page.locator('[data-journey=chapters]').click()
-   else if(tab==='erststart')await page.locator('.nbList [data-mg=wuerfel]').click()
-   else if(tab==='minibrett')await page.locator('.nbList [data-mg=bauern]').click()
+   else if(tab==='stationen')await page.locator('#jrSpecial [data-td=ep-episode]').click()
+   // Die Ansicht davor zeigt ein geöffnetes Kapitel. Hier geht es um die Übersicht.
+   else if(tab==='erststart'){await page.evaluate(()=>{HJ.open=null;hjRender()});await page.locator('#jrSide [data-td=mini-wuerfel]').click()}
+   else if(tab==='minibrett')await page.locator('#jrSide [data-td=mini-bauern]').click()
    else if(tab==='entwicklung')await page.evaluate(()=>{
     // Profilwert und Verlauf aus derselben Quelle und demselben Stichtag (1.70.0).
     HJ.s.eloH=[800,816,805,834].map((r,i)=>({r,t:Date.now()-(3-i)*86400000}));HJ.s.elo=834
@@ -119,8 +120,7 @@ async function capture(browser,width,height,theme){
    else if(tab==='kapitel')await page.evaluate(()=>{
     // Nur Nachweise eines bereits abgeschlossenen Kapitels ergänzen, der Reisefortschritt bleibt unverändert.
     HJ.s.proofs=HJ.s.proofs||{};HJ.s.proofs.bru1=[{id:'p1',theme:'hangingPiece',help:false},{id:'p2',theme:'defensiveMove',help:false}];HJ.s.stepHelp={...HJ.s.stepHelp,bru2:true}
-    HJ.diary=false;ls.set('ot-journey-view','classic');hjRender()
-    document.querySelector('[data-hjch=bruecke]').scrollIntoView({block:'center'})
+    HJ.diary=false;HJ.open='bruecke';hjRender()
    })
    else if(tab==='analyse')await page.evaluate(require('./review-fixture.cjs'))
    else if(tab==='analyseuebung')await page.locator('#zshow').click()
@@ -239,7 +239,7 @@ async function capture(browser,width,height,theme){
      if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
      if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
     }
-    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,.nbList .hjch,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -310,42 +310,27 @@ async function capture(browser,width,height,theme){
     const journey=document.querySelector('#hview')
     if(visible(journey)){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
-     const probe=document.createElement('span')
-     journey.appendChild(probe)
-     function check(el,prop,token){
-      probe.style.color='var('+token+')'
-      if(!el||getComputedStyle(el)[prop]!==getComputedStyle(probe).color)problems.push([el?.className,prop,token])
-     }
-     if(journey.querySelector('#hjAtlas,#hjJournal')){
-      if(journey.querySelectorAll('#jrSpecial [data-special=episode]').length!==1||journey.querySelector('.nbList .nb-season'))problems.push('Sonderaufgaben falsch einsortiert')
-      const lists=journey.querySelectorAll('.nbList'),tiles=journey.querySelectorAll('.nbList .hjch')
-      if(lists.length!==1)problems.push('Nebenabenteuer fehlen oder sind doppelt')
-      const minis=Array.from(journey.querySelectorAll('.nbList [data-mg]'),t=>t.dataset.mg)
+     if(journey.querySelector('#hjAtlas')){
+      const ids=g=>[...journey.querySelectorAll('#'+g+' [data-td]')].map(b=>b.dataset.td)
+      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrSpecial,jrSide,jrFree')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
+      if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').includes('ev-winter'))problems.push('Sonderaufgaben falsch einsortiert')
+      const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,wuerfel,huegel,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
-      if(journey.querySelector('.nbList [data-mg=bauern] .mgst')?.getAttribute('aria-label')!=='2 von 3 Sternen')problems.push('Sterne falsch')
-      const order=['trip','speed','clock','vg','short','season','mini','soon']
-      const kinds=Array.from(tiles,t=>order.indexOf(t.closest('.classSide')
-       ?['trip','speed','clock','vg'].find(k=>k in t.dataset)
-       :(t.className.match(/nb-(\w+)/)||[])[1]))
+      if(!journey.querySelector('[data-td=mini-bauern] small')?.textContent.startsWith('2 von 3'))problems.push('Sterne falsch')
+      const order=['ev','mini','soon'],kinds=ids('jrSide').map(x=>order.indexOf(x.split('-')[0]))
       if(kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
-      for(const tile of tiles){
-       check(tile,'backgroundColor','--card')
-       check(tile.querySelector('b'),'color','--ink')
-       const detail=tile.querySelector('small:not(.nbkind)')
-       if(detail||!tile.matches('[data-trip],[data-vg=learn]'))check(detail,'color','--mute')
-       if(tile.closest('.classSide')&&!tile.querySelector('.nbkind span')?.textContent.trim())problems.push('Kachel ohne Lehrer, Zeitmodus oder Stufe')
-       check(tile.querySelector('.nbkind'),'color','--acc')
-       if(tile.querySelector('.mgst'))check(tile.querySelector('.mgst'),'color','--acc')
-       if(tile.scrollWidth>tile.clientWidth+1||!tile.querySelector('.nbkind svg'))problems.push('Kachel überläuft oder Symbol fehlt: '+(tile.dataset.mg||tile.dataset.hjch))
+      for(const c of journey.querySelectorAll('.tdCard')){
+       if(!c.querySelector('.tdtx b')?.textContent.trim()||!c.querySelector('.tdArt'))problems.push('Karte ohne Bild oder Titel: '+c.dataset.td)
+       if(c.scrollWidth>c.clientWidth+1)problems.push('Karte überläuft: '+c.dataset.td)
+       if(c.dataset.td.startsWith('soon-')!==c.disabled&&!c.dataset.td.startsWith('ch-'))problems.push('Sperre falsch: '+c.dataset.td)
       }
      }
      const intro=journey.querySelector('#mgIntro')
      if(intro){
       if(intro.querySelector('.pri'))problems.push('Erststart mit hervorgehobener Aktion')
       if(intro.querySelectorAll('.nbGo .btn').length!==1||intro.querySelectorAll('.hjp').length<2)problems.push('Erststart unvollständig')
-      if(journey.querySelector('.nbList'))problems.push('Liste im Erststart')
+      if(journey.querySelector('.tdGroup'))problems.push('Reihe im Erststart')
      }
-     probe.remove()
     }
     if(visible(document.querySelector('#mgOpponent'))){
      if(!document.querySelector('#sw [data-v=held].on')||visible(document.querySelector('#spielbox'))||!visible(document.querySelector('#board')))problems.push('Minispiel außerhalb der Reise')
@@ -462,17 +447,10 @@ async function capture(browser,width,height,theme){
      const steps=c.querySelectorAll('.tvChainSteps li')
      if(innerWidth<=600&&(steps[0].offsetTop!==steps[1].offsetTop||steps[2].offsetTop<=steps[0].offsetTop))return'Fortschritt braucht zwei Spalten'
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
-   if(tab==='kapitel'&&width<600){
-    const proof=page.locator('#hjJournal [data-hjch=bruecke] .jrSkills')
-    if(await proof.locator('.jrProofCount:visible').count()!==2||await proof.locator('.jrProofText:visible').count())issues.push('Nachweise nicht kompakt')
-    const toggle=page.locator('.mobileDetails[aria-controls="hjJournal"]')
-    await toggle.click()
-    if(await proof.locator('.jrProofText:visible').count()!==2)issues.push('Nachweisdetails fehlen')
-    await toggle.click()
-   }
-   if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('[data-hjch=bruecke]');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
-     if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt';if(document.querySelectorAll('.nbList').length!==1)return'Nebenabenteuer doppelt'
-     const r=t.getBoundingClientRect();if(r.right>innerWidth+1)return'Kachel zu breit';return''});if(r)issues.push('Kapitel: '+r)}
+   if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('#hview');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
+     if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt'
+     if([...t.querySelectorAll('#jrSide [data-td]')].map(b=>b.dataset.td).join()!=='mini-wuerfel')return'Nur die Minispiele dieses Kapitels';if(t.querySelectorAll('.tdGroup').length!==1)return'Reihe doppelt'
+     return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||!document.querySelector('.tdsay p').textContent.includes(f.text))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')
    if(tab==='training'&&await page.evaluate(()=>!!document.querySelector('#today :is(.trScene,.tdhi,.tdNow,#tdcount)')))issues.push('Trainieren: zweite Begrüßung oder zweiter Tagesplan')
@@ -531,7 +509,7 @@ async function capture(browser,width,height,theme){
    if(tab==='held'){const r=await page.evaluate(()=>{scrollTo(0,0);const g=[...document.querySelectorAll('#hjAtlas .mapTools [role=group]')];if(g.length!==2)return'Kartengruppen fehlen';
      if([...document.querySelectorAll('#hjAtlas .directions button')].map(b=>b.dataset.a).join()!=='pan-left,pan-up,pan-down,pan-right')return'Richtungstasten nicht in Tastaturreihenfolge';
      const a=document.querySelector('#hjAtlas .detail .btn.pri,#hjAtlas .detail .btn');if(a){const b=a.getBoundingClientRect(),lim=innerWidth<700?$('sw').getBoundingClientRect().top:innerHeight;if(innerHeight>=800&&b.bottom>lim)return'Nächste Reiseaktion nicht sichtbar'}
-     const ln=document.querySelector('.nbList .nbLine');if(ln&&(innerWidth<600)===!!ln.getClientRects().length)return'Figurenzeile bei '+innerWidth+' falsch';return''});if(r)issues.push(r)}
+return''});if(r)issues.push(r)}
    if(issues.length)failures.push([file,issues])
    // Kopfzeile: Navigation und Platz für den Fokus-Knopf stehen in jeder Ansicht an derselben Stelle
    heads.push([tab,await page.evaluate(()=>{const r=s=>{const e=[...document.querySelectorAll(s)].find(x=>x.getClientRects().length);if(!e)return'-';const b=e.getBoundingClientRect();return Math.round(b.x)+','+Math.round(b.y)+','+Math.round(b.width)};return r('#sw')+' '+r('#boardAction')})])
@@ -540,31 +518,10 @@ async function capture(browser,width,height,theme){
   gallery.push(file)
   if(tab==='stationen'){
    try{
-    if(width<600){
-     for(const w of [320,390,430]){
-      await page.setViewportSize({width:w,height})
-      for(const id of ['specialChoices','nbChoices','hjJournal']){
-       const list=page.locator('#'+id)
-       if(!await list.count())continue
-       const toggle=page.locator('.mobileDetails[aria-controls="'+id+'"]')
-       const compact=await list.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length===2&&
-        [...el.querySelectorAll('.hjch:not(.cur)')].every(b=>b.offsetHeight>=44&&b.offsetHeight<200&&b.scrollWidth<=b.clientWidth+1))
-       if(!compact)failures.push([file,'Reisekarten zu groß',w,id])
-       await toggle.click()
-       if(!await list.evaluate(el=>el.classList.contains('withDetails')&&[...el.querySelectorAll('.hjch')].every(b=>b.offsetWidth>=el.clientWidth-1)))failures.push([file,'Reisedetails',w,id])
-       await toggle.click()
-      }
-     }
-     await page.setViewportSize({width,height})
-    }
-    await page.locator('#jrSpecial [data-special=episode]').click()
-    await page.locator('#epGo').waitFor()
-    if(await page.evaluate(()=>$('epBook').querySelector('.ced-b').scrollWidth>$('epBook').querySelector('.ced-b').clientWidth+1))failures.push([file,'Episode zu breit'])
-    const story='episode-'+width+'-'+theme+'.jpg'
-    await page.screenshot({path:path.join(out,story),animations:'disabled',quality:82})
-    gallery.push(story)
+    if(await page.evaluate(()=>$('epBook').querySelector('.ced-b').scrollWidth>$('epBook').querySelector('.ced-b').clientWidth+1||document.querySelector('.cedw:not(.hide)')))failures.push([file,'Episode zu breit oder im Fenster'])
     await page.keyboard.press('Escape')
-    await page.locator('#epBook').waitFor({state:'hidden'})
+    await page.locator('#hjAtlas').waitFor()
+    if(await page.evaluate(()=>document.activeElement.dataset.td)!=='ep-episode')failures.push([file,'Rückweg der Episode'])
    }catch(e){failures.push([file,e.message])}
   }
   if(tab==='held'){
@@ -587,7 +544,7 @@ async function capture(browser,width,height,theme){
   if(tab==='erststart'){
    try{
     await page.locator('#hjback').click()
-    await page.locator('.nbList [data-mg=bauern]').waitFor()
+    await page.locator('#jrSide [data-td=mini-bauern]').waitFor()
     if(await page.evaluate(()=>!!(HJ.s.mg&&HJ.s.mg.wuerfel)))failures.push([file,'Zurück hat die Geschichte verbraucht'])
    }catch(e){failures.push([file,e.message])}
   }
@@ -650,9 +607,8 @@ async function capture(browser,width,height,theme){
   if(tab==='minibrett'){
    try{
     await page.locator('#prepb').click()
-    await page.locator('#hjJournal').waitFor()
-    await page.locator('.nbList [data-mg=bauern]').waitFor()
-    if(await page.evaluate(()=>document.activeElement?.dataset.mg)!=='bauern')failures.push([file,'Fokus nicht auf der Ausgangskachel'])
+    await page.locator('#jrSide [data-td=mini-bauern]').waitFor()
+    if(await page.evaluate(()=>document.activeElement?.dataset.td)!=='mini-bauern')failures.push([file,'Fokus nicht auf der Ausgangskachel'])
    }catch(e){failures.push([file,e.message])}
   }
  }
@@ -665,19 +621,17 @@ async function capture(browser,width,height,theme){
    ls.set('ot-hjlock','0');ls.set('ot-spsave','');HJ.s.elo=800;SP.c='vera'
    setView('spiel');renderChars();renderChars()
    if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
-   if(document.querySelector('#scur .vgbox,#scur [data-vg]'))throw Error('Übung in der Spielauswahl')
+   if(document.querySelector('#scur [data-vg],#spside [data-td^=vg-]'))throw Error('Übung in der Spielauswahl')
    goTab('train')
-   if(document.querySelector('#trainingFree .vgbox'))throw Error('Vorgabe im Training')
+   if(document.querySelector('#trainingFree [data-td^=vg-]'))throw Error('Vorgabe im Training')
    HJ.open=null;goTab('held')
   })
-  const box=page.locator('.classSide .vgbox')
-  if(await box.count()!==1||await box.evaluate(el=>!!el.closest('details')))throw Error('Trainingsgruppe fehlt oder versteckt')
-
-  if(await box.locator('[data-vg]:visible').count()!==4||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Stufen unvollständig oder zu breit')
-  await box.locator('[data-vg=n]').click()
+  if(await page.locator('#jrFree [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Frei üben')
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Reise zu breit')
+  await page.locator('#jrFree [data-td=vg-n]').click()
   await page.locator('#ngno').click()
   await page.evaluate(()=>{goTab('spielen');renderChars()})
-  if(await page.locator('#scur [data-vg]').count())throw Error('Übung nach Rückkehr in Spielen')
+  if(await page.locator('#scur [data-vg],#spside [data-td^=vg-]').count())throw Error('Übung nach Rückkehr in Spielen')
   await page.evaluate(async()=>{
    ls.set('ot-fx','voll')
    setView('spiel')
@@ -826,6 +780,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./heute-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Heute',e.stack])}
   if(!process.env.ONLY)try{await require('./spielen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielen',e.stack])}
   if(!process.env.ONLY)try{await require('./trainieren-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Trainieren',e.stack])}
+  if(!process.env.ONLY)try{await require('./reise-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reise',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}
   if(!process.env.ONLY)try{await require('./gm-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Großmeisterpartien',e.stack])}

@@ -68,7 +68,7 @@ function stgResetAsk(){const de=HJ_DE();
  $('rstno').onclick=()=>{m.classList.add('hide');document.body.classList.remove('modal-on')};
  $('rstyes').onclick=async()=>{$('rstyes').disabled=true;clearTimeout(hjSaveT);
   const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
-  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-view','map');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
+  ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
   if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}

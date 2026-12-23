@@ -62,7 +62,6 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  const action=await page.locator('#hjAtlas [data-a=enter]').boundingBox()
  const nav=await page.locator('#sw').boundingBox()
  assert.ok(action.y+action.height<=nav.y)
- await page.locator('[data-journey=chapters]').click()
  await page.setViewportSize({width:320,height:680})
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
  await page.locator('[data-journey=diary]').click()

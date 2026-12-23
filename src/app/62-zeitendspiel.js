@@ -19,16 +19,13 @@ function timedRead(){
   return x
  }catch(e){return null}
 }
-function timedOffer(row){
- const saved=timedRead(),setup=saved||timedSetup(),grid=row.querySelector('.jrExtra')
- const detail=[T(setup.fen.includes(' w ')?'own.white':'own.black'),trRaw('Bedenkzeit')+' '+setup.seconds/60+'+'+setup.inc].join(' · ')
- grid.insertAdjacentHTML('beforeend',adventureTile('data-clock="end"','turm1','target',saved?trRaw('Partie fortsetzen'):T('lp.rush'),trRaw(setup.label),detail))
- const b=grid.querySelector('[data-clock]')
- b.onclick=()=>{
+function timedTile(){
+ const saved=timedRead(),setup=saved||timedSetup(),fen=saved?tdFen(saved.fen,saved.moves):setup.fen
+ return{id:'clock',art:{fen,flip:setup.fen.includes(' b ')},t:saved?trRaw('Partie fortsetzen'):trRaw(setup.label),r:(saved?trRaw(setup.label):T(setup.fen.includes(' w ')?'own.white':'own.black'))+' · '+setup.seconds/60+'+'+setup.inc,go:()=>{
   const x=timedRead()||{...setup,w:setup.seconds*1000,b:setup.seconds*1000,moves:[]}
   timedEnd={x,me:new Chess(x.fen).turn(),last:Date.now(),result:''}
   setView('endspiel')
- }
+ }}
 }
 function timedOpen(){
  const t=timedEnd
@@ -38,8 +35,8 @@ function timedOpen(){
  EG.my=t.me;EG.arrow=null;EG.hinted=false;EG.state='clock';flip=t.me==='b'
  t.last=Date.now()
  t.timer=setInterval(()=>timedTick(t),200)
- $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
- $('trainingBack').textContent=T('journey.side')
+ $('trainingBack').onclick=()=>jrReturn('clock','jrFree')
+ $('trainingBack').textContent=T('jr.free')
  draw();timedTick(t);timedSave()
  if(EG.g.turn()!==t.me)timedReply(t)
 }
@@ -105,6 +102,6 @@ async function timedReply(t){
 }
 function timedStop(){
  const t=timedEnd
- if(t.result){goTab('held');$('nbHead')?.focus();return}
+ if(t.result)return jrReturn('clock','jrFree')
  if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
 }

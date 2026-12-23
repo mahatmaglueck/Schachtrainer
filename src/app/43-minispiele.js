@@ -168,11 +168,7 @@ function mgQuit(){
  if(mode!=='mini')return
  const id=MGS.id
  MGS.rid++
- setView('held')
- const tile=document.querySelector('#hview [data-mg="'+id+'"]')
- if(tile){tile.focus({preventScroll:true});tile.scrollIntoView?.({block:'center'});return}
- const head=document.querySelector('#hview #nbHead')||document.querySelector('#hview .jrTabs [aria-pressed="true"]')||document.querySelector('#hview #hjback')
- head?.focus({preventScroll:true})
+ jrReturn('mini-'+id,'jrSide')
 }
 function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id,S.opp)}
 function mgTap(n){const S=MGS;if(!mgMyTurn())return;
@@ -264,4 +260,4 @@ function mgOpponent(){
  el.innerHTML=`<div class="gcard mgopp"><div class="gplayers">${esc(stT(['Gegner für {t}','Opponent for {t}']).replace('{t}',mgT(d.t)))}</div><div class="mgchips">${mgOpps().map(c=>`<button type="button" class="chip${c.id==MGS.opp?' on':''}" data-mgo="${c.id}" aria-pressed="${c.id==MGS.opp}"><span class="mgav"${hjAv(c.id)}>${c.e}</span>${esc(c.n)} <small>≈ ${c.elo}</small></button>`).join('')}</div><p class="hint">${esc(stT(['Stärkere Gegner spielen genauer – ab 900 gibt es den dritten Stern.','Stronger opponents play more precisely – from 900 you can earn the third star.']))}</p></div>`
  el.querySelectorAll('[data-mgo]').forEach(b=>b.onclick=()=>mgStart(MGS.id,b.dataset.mgo))
 }
-/* Station-Kacheln und Liste: siehe 43b-nebenabenteuer.js (nbTile, nbList) */
+/* Karten und Reihen: siehe 43b-nebenabenteuer.js (nbCard, jrShelves) */

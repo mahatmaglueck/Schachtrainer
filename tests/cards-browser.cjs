@@ -83,7 +83,7 @@ module.exports=async function cards(browser){
   const record=()=>p.evaluate(()=>JSON.stringify([lpLoad().cards,lpLoad().skills,lpLoad().probe,ls.get('ot-today'),tdEvents(),HJ.s.day,HJ.s.trainDays]))
   const prior=await record()
   await p.evaluate(()=>{HJ.open=null;goTab('held')})
-  await p.locator('.classSide [data-speed]').first().click()
+  await p.locator('#jrFree [data-td=speed]').click()
   await p.waitForFunction(()=>TC.p?.lp?.travel&&TC.p.lp.pace&&TC.state==='try')
   await p.evaluate(()=>{tacA();tacA();tacA();tacStop()})
   assert.equal(await record(),prior)
@@ -261,36 +261,13 @@ module.exports.gallery=async function(browser,out){
     ls.set('ot-hjlock','0');ls.set('ot-coach','fridolin');CO.id='fridolin'
     HJ.s.pro=true;HJ.s.elo=800;SP.c='vera';HJ.open=null;HJ.diary=false;goTab('held')
    })
-   const side=p.locator('.classSide')
-   await side.waitFor()
-   assert.deepEqual((await side.locator('[data-trip] b').allTextContents()).slice(0,2),['2 Züge finden','1 Zug finden'])
-   assert.equal(await side.locator('.vgbox h4').textContent(),'Schritt für Schritt gegen Bot')
-   assert.equal(await side.locator('.jrExtra > button.hjch.nb .hjimg').count(),10)
-   assert(await side.evaluate(el=>[...el.querySelectorAll('button')].every(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1)))
-   const group=p.locator('.nbList')
-   const capture=label=>group.screenshot({path:path.join(out,'unterricht-'+width+'-'+theme+'-'+label+'.jpg'),quality:84})
-   if(width<600){
-    const toggle=group.locator('[aria-controls="nbChoices"]')
-    const checkLayout=async expanded=>{
-     assert(await group.evaluate((el,expanded)=>{
-      const rect=selector=>el.querySelector(selector).getBoundingClientRect()
-      const heading=rect('.mobileHeading'),body=rect('.classSide'),list=rect('#nbChoices')
-      if(body.top<heading.bottom-1||Math.abs(body.width-el.clientWidth)>1||Math.abs(body.left-list.left)>1)return false
-      return [...el.querySelectorAll('.classSide .jrExtra')].every(grid=>{
-       const [a,b]=[...grid.children].map(c=>c.getBoundingClientRect())
-       return expanded?a.width>=body.width-1&&b.top>=a.bottom:
-        Math.abs(a.top-b.top)<1&&a.right<=b.left&&Math.abs(b.right-body.right)<1
-      })
-     },expanded),'Nebenabenteuer unter der Kopfzeile, volle Breite bei '+width+' px')
-    }
-    await checkLayout(false)
-    await capture('reise')
-    await toggle.click()
-    await checkLayout(true)
-    await capture('reise-details')
-    await toggle.click()
-    await checkLayout(false)
-   }else await capture('reise')
+   const free=p.locator('#jrFree')
+   await free.waitFor()
+   assert.deepEqual((await free.locator('[data-td^=trip-] .tdtx b').allTextContents()).slice(0,2),['2 Züge finden','1 Zug finden'])
+   assert.equal(await free.locator('.tdCard').count(),10)
+   assert.equal(await free.locator('.tdGroupH small').textContent(),'ohne Wertung')
+   assert(await free.evaluate(el=>[...el.querySelectorAll('.tdCard')].every(b=>b.scrollWidth<=b.clientWidth+1)))
+   await free.screenshot({path:path.join(out,'unterricht-'+width+'-'+theme+'-reise.jpg'),quality:84})
   }finally{await p.close()}
  }
 }

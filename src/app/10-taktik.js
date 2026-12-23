@@ -505,7 +505,7 @@ function tacB(){
   tacStop()
   const c=TC.p.lp
   if(TC.state==='show'&&(c.travel||c.capture||c.rule!=null||c.privateCard))return lessonStart(TC.p)
-  if(c.travel){goTab('held');$('nbHead')?.focus();return}
+  if(c.travel)return jrReturn(c.pace?'speed':'trip-'+c.id,'jrFree')
   if(c.capture){
    if(!TC.done)return goTab('train')
    if(c.number<c.total)return lessonCapture(c.number)

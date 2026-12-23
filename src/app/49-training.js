@@ -154,6 +154,8 @@ function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
  if(v!=='heute')TDL.open=null
  if(['heute','held','coach','spiel'].includes(v))TR.back=null
+ if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
+ if(v!=='held')JR.drawn=''
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -173,8 +175,9 @@ function trainingBar(v){
  if(bar.classList.contains('hide'))return
  bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
  if(v==='taktik'&&TC.inject?.lp?.travel){
-  $('trainingBack').textContent=T('journey.side')
-  $('trainingBack').onclick=()=>{goTab('held');$('nbHead')?.focus()}
+  const c=TC.inject.lp
+  $('trainingBack').textContent=T('jr.free')
+  $('trainingBack').onclick=()=>jrReturn(c.pace?'speed':'trip-'+c.id,'jrFree')
  }else if(v==='taktik'&&epRun){
   $('trainingBack').textContent=T('journey.special')
   $('trainingBack').onclick=epBack

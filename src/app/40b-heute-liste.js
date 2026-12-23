@@ -18,12 +18,12 @@ function tdArt(a){
  return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
 }
 function tdCard(x){
- return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}">${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
+ return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}"${x.off?' disabled':''}>${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
 }
 const tdPager=()=>`<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron','tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron','tdRight')}</button></span>`
 // few: Bis zu drei Karten stehen nebeneinander und müssen nicht gewischt werden.
-function tdGroup(id,title,items,few){
- return items.length?`<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H">${esc(title)}</h3>${tdPager()}</div><ul class="tdShelf${few&&items.length<4?' tdFew':''}">${items.map(tdCard).join('')}</ul></section>`:''
+function tdGroup(id,title,items,few,note){
+ return items.length?`<section class="tdGroup" id="${id}" aria-labelledby="${id}H"><div class="tdGroupH"><h3 id="${id}H" tabindex="-1">${esc(title)}</h3>${note?`<small>${esc(note)}</small>`:''}${tdPager()}</div><ul class="tdShelf${few&&items.length<4?' tdFew':''}">${items.map(tdCard).join('')}</ul></section>`:''
 }
 
 /* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */

@@ -57,31 +57,31 @@ function lessonTitle(p){
  if(c.rule!=null&&!c.pace)return T('lp.rule'+c.rule)
  return (c.pace?T('lp.rush')+' · ':'')+T(LP_SKILLS[c.id-1].label)
 }
-function lessonTravel(id,pace=0){
+// Dieselbe Auswahl für Vorschau und Start: zuerst eine noch unbekannte Stellung.
+function lessonPick(id){
  const s=lpLoad(),avoid=new Set([...(s.probe?.cards||[]),...(JSON.parse(ls.get('ot-today','null'))?.tasks||[]).flatMap(t=>t.cards||[])].map(c=>c.key))
  const pool=LP_DECK[id].filter(r=>lpActive(id,r)&&!avoid.has(r[0]))
- if(!pool.length)return
- const [key,fen,moves,rating,kind,answers]=pool.find(r=>!s.familiar?.[r[0]])||pool[0]
+ return pool.find(r=>!s.familiar?.[r[0]])||pool[0]||null
+}
+function lessonTravel(id,pace=0){
+ const pick=lessonPick(id)
+ if(!pick)return
+ const [key,fen,moves,rating,kind,answers]=pick
  lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
 }
-function lessonSide(list){
- const ids=lessonTopics(),mentor=tdMethod()
- const speed=ids.at(-1),seconds=speed===9?10:30
- const row=document.createElement('section')
- row.className='classSide'
- const tiles=ids.map((id,i)=>{
-  const label=LP_SKILLS[id-1].label
-  const name={'skill.calc.candidates':'journey.two','skill.intermezzo':'journey.one'}[label]||label
-  const mood=['nachdenklich','begeistert','stolz','besorgt'][i]
-  return adventureTile('data-trip="'+id+'"','p-'+mentor.id+'-'+mood,'puzzle',mentor.n,T(name))
- })
- tiles.push(adventureTile('data-speed="'+speed+'"','gew1','target',T('lp.rush'),T(LP_SKILLS[speed-1].label),seconds+' s'))
- row.innerHTML='<p class="hint">'+esc(T('learn.unrated'))+'</p><div class="jrExtra">'+tiles.join('')+'</div>'
- row.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>lessonTravel(+b.dataset.trip))
- row.querySelector('[data-speed]').onclick=()=>lessonTravel(speed,seconds)
- timedOffer(row)
- vgTraining(row)
- list.prepend(row)
+// Frei üben auf der Reise, ohne Wertung: vier Themen der Lehrperson, Zeitdruck, Endspiel mit Uhr, Vorgaben.
+function lessonFree(){
+ const ids=lessonTopics(),mentor=tdMethod(),speed=ids.at(-1),seconds=speed===9?10:30
+ const out=[]
+ for(const id of ids){
+  const pick=lessonPick(id),label=LP_SKILLS[id-1].label
+  if(!pick)continue
+  const u=pick[2].split(' ')[0],flip=pick[1].split(' ')[1]==='w'
+  out.push({id:'trip-'+id,art:{fen:tdFen(pick[1],[u]),flip,last:u},t:T({'skill.calc.candidates':'journey.two','skill.intermezzo':'journey.one'}[label]||label),r:mentor.n,go:()=>lessonTravel(id)})
+ }
+ // Unter Zeitdruck keine Vorschau der Stellung, sonst ließe sich in Ruhe vorausdenken.
+ if(lessonPick(speed))out.push({id:'speed',art:{scene:'gew1'},t:T('lp.rush'),r:T(LP_SKILLS[speed-1].label)+' · '+seconds+' s',go:()=>lessonTravel(speed,seconds)})
+ return out.concat(timedTile(),vgCards())
 }
 function lessonCapture(index=0,review=null){
  // ... b5 greift den Turm an. Nur in der zweiten Stellung deckt b7 den Springer.
@@ -98,7 +98,7 @@ function lessonCapture(index=0,review=null){
  lessonStart({id:'capture-'+n,fen,moves:pre+' '+move,lp:{id:14,pair:n,capture,reply,mixed:advanced,number:index+1,total:order.length}})
 }
 function lessonNextLabel(c){
- if(c.travel)return T('journey.side')
+ if(c.travel)return T('jr.free')
  if(c.number<c.total)return T('class.again')
  return T(c.mixed?'open.tile':'train.back')
 }
