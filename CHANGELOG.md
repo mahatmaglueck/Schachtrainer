@@ -34,6 +34,7 @@
 - Nach einer gelösten Aufgabe ist es ruhiger: Die Erklärung steht ganz da, es gibt nur noch eine Leiste zum Blättern und einen Knopf für die nächste Aufgabe. In Minispielen siehst du die Regeln vollständig.
 - Alle Knöpfe sind mindestens 44 Pixel groß, und graue Schrift ist besser lesbar.
 - Der Tagesplan enthält jetzt regelmäßig eine Partie, an bis zu drei Tagen in der Woche. Partien auf verbundenen Spielkonten zählen mit.
+- Lernkarten gehören jetzt von Anfang an zum Tagesplan, mit zehn Minuten am Tag. In deinen persönlichen Einstellungen kannst du die Zeit ändern oder ausschalten.
 - Endspiele und Lernkarten passen sich deiner Spielstärke an. Wer sicher spielt, bekommt keinen Anfängerstoff mehr, und gelöste Endspiele kommen erst nach Tagen wieder. Die Lernprobe geht weiter, solange du alles löst.
 - Zwei Erklärungen berichtigt: Im Bauernendspiel reicht es nicht, nur vor dem Bauern zu stehen. Ein Läufer, der deinem d-Bauern den Weg versperrt, gilt nicht mehr als gute Entwicklung.
 - Statt 43 verschiedener Fenster gibt es nur noch vier: Neue Partie, Person wählen, Bestätigen und Teilen. Alle schließen mit Escape oder Kreuz. Rückfragen sehen überall gleich aus, „Abbrechen“ ist vorausgewählt, Endgültiges ist rot.

@@ -22,7 +22,7 @@ async function one(browser,out,hero,width,height,theme,lang){
  // Plan mit gesetzten Spieltagen (Tage zurück) und gelösten Endspielen
  const tasks=(p,ago,ends={},minutes=0)=>p.evaluate(([ago,ends,minutes])=>{
   HJ.s.eloH=ago.map(n=>({t:Date.now()-n*864e5,r:1600,o:'lotte',s:1}));ls.set('ot-endg',JSON.stringify(ends));tdEvent('x',{})
-  const s=lpLoad();s.minutes=minutes;lpStore(s);ls.set('ot-today','null');return tdPlan().tasks.map(t=>t.action+(t.eg?':'+t.eg:''))},[ago,ends,minutes])
+  window.__NC.ui.planMinutes=String(minutes);const s=lpLoad();s.minutes=minutes;lpStore(s);ls.set('ot-today','null');return tdPlan().tasks.map(t=>t.action+(t.eg?':'+t.eg:''))},[ago,ends,minutes])
  const p=await open()
  if(hero)return async()=>{try{
   // 1 · Zwei Tage ohne Partie: Sie schließt den Tag ab. Gestern oder heute gespielt: Endspiel.
@@ -33,6 +33,25 @@ async function one(browser,out,hero,width,height,theme,lang){
   // 2 · Das Zeitbudget lässt Platz: zehn Minuten sind eine Partie, bei fünf gibt es keine
   assert.deepEqual(await tasks(p,[2],{},10),['game']);assert.ok(!(await tasks(p,[1],{},10)).includes('game'));assert.ok(!(await tasks(p,[2],{},5)).includes('game'))
   const long=await tasks(p,[2],{},20);assert.equal(long.at(-1),'game');assert.equal(long[0],'lp');assert.ok(await p.evaluate(()=>tdPlan().tasks.reduce((a,t)=>a+t.min,0)<=20))
+  // Zehn Minuten sind voreingestellt. An Übungstagen kommen Lernkarten, fällige Fehler und belegte Schwächen gehen ihnen vor.
+  assert.equal(await p.evaluate(()=>lpLoad().minutes),20);assert.equal((await tasks(p,[1],{},10))[0],'lp')
+  const busy=await p.evaluate(()=>{
+   const ev=ls.get('ot-training-events',null),again=HJ.s.study
+   for(let i=0;i<4;i++)tdEvent('tac',{puzzle:'schwach'+i,themes:['pin'],focus:'pin',result:'retry'})
+   HJ.s.study={...again,again:{}};for(const id of ['f1','f2'])HJ.s.study.again[id]={id,fen:START_FEN,line:['e2e4'],s:0,next:hjToday()}
+   ls.set('ot-today','null');const t=tdPlan().tasks,r={ids:t.map(x=>x.action+(x.theme?':'+x.theme:'')),min:t.reduce((a,x)=>a+x.min,0)}
+   HJ.s.study=again;ls.set('ot-training-events',ev);ls.set('ot-today','null');return r})
+  assert.equal(busy.ids[0],'again');assert.ok(busy.ids.includes('tac:pin'),'Schwäche im Plan: '+busy.ids);assert.ok(busy.min<=10,'Zeit eingehalten: '+busy.min)
+  // Eine Schwäche bei Theo braucht fünf Minuten. Die Karten machen genau so viel Platz, statt ganz auszufallen.
+  const share=await p.evaluate(()=>{
+   const ev=ls.get('ot-training-events',null),old=[ls.get('ot-coach',''),CO.id];ls.set('ot-coach','theo');CO.id='theo'
+   for(let i=0;i<4;i++)tdEvent('tac',{puzzle:'schwach'+i,themes:['pin'],focus:'pin',result:'retry'})
+   ls.set('ot-today','null');const r=tdPlan().tasks.map(t=>t.action+':'+t.min);ls.set('ot-training-events',ev);ls.set('ot-coach',old[0]);CO.id=old[1];ls.set('ot-today','null');return r})
+  assert.deepEqual(share,['lp:5','tac:5'])
+  // Reicht die Zeit nicht für alles, weichen die Karten, nicht die Fehler
+  assert.deepEqual(await p.evaluate(()=>lpBudget([{action:'lp',min:6},{action:'opening',min:3},{action:'again',min:4},{action:'tac',practice:{},min:5}]).map(t=>t.action)),['again','tac'])
+  // Nach einer Pause wartet auch mit Lernzeit genau die eine Stellung, die der Hinweis verspricht
+  assert.ok(await p.evaluate(async()=>{await bellGo('pause');const r=view==='training'&&!!$('bellPractice');bellPractice=null;goTab('heute');return r}))
   // 3 · Endspiele nach Stärke. Ist alles frisch gelöst, macht das Endspiel Platz, statt täglich Dame gegen König zu bringen.
   const day=n=>p.evaluate(n=>hjToday(n),n),d1=await day(1),d8=await day(8),solved=d=>Object.fromEntries(['kqk','krk','krrk','kpk','kpkd','lucena','philidor'].map(k=>[k,{help:false,day:d,n:1}]))
   assert.ok(!(await tasks(p,[1],solved(d1))).some(t=>t.startsWith('end')));assert.deepEqual((await tasks(p,[1],solved(d8))).filter(t=>t.startsWith('end')),['end:kpk'])
@@ -51,8 +70,9 @@ async function one(browser,out,hero,width,height,theme,lang){
   await p.evaluate(()=>{tvGo('end');EG.i=ENDG.findIndex(e=>e.id==='kpkd');endStart()});if(de){const t=await p.locator('#otext').innerText();assert.doesNotMatch(t,/ist es Remis/);assert.match(t,/reicht nicht[\s\S]*6\. Reihe/)}await fits(p)
   assert.deepEqual(p.errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot(p,'fehler');throw e}finally{await p.close()}}
- // 6 · Neuling löst alles: Die Probe geht mit schwereren Stellungen weiter und endet beim ersten Fehler. Danach kein Anfängerstoff.
+ // 6 · Neuling: zehn Minuten ohne eigene Wahl. Löst alles: Die Probe geht mit schwereren Stellungen weiter und endet beim ersten Fehler. Danach kein Anfängerstoff.
  return async()=>{try{
+  assert.equal(await p.evaluate(()=>window.__NC.ui.planMinutes),'10')
   await p.locator('#tdgo').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
   const solve=wrong=>p.evaluate(w=>{if(w)TC.help=true;const go=()=>{if(TC.state!=='try')return;if(!TC.busy){const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))}setTimeout(go,40)};go()},wrong)
   for(let i=0;i<8;i++){

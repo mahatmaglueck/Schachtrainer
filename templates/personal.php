@@ -15,7 +15,7 @@ style('schachtrainer', 'settings');
 
 	<p>
 		<label for="stp-minutes">Zeit für den Tagesplan</label><br>
-		<select id="stp-minutes" data-k="planMinutes" data-saved="<?php p($ui['planMinutes'] ?? $_['minutes'] ?? ''); ?>">
+		<select id="stp-minutes" data-k="planMinutes" data-saved="<?php p($_['minutes']); ?>">
 			<?php foreach ([0, 5, 10, 20] as $minutes) { ?>
 				<option value="<?php p($minutes); ?>"><?php p($minutes ? $minutes . ' min' : 'Aus'); ?></option>
 			<?php } ?>

@@ -19,11 +19,10 @@ async function bellGo(g){
   goTab('trainer');openCoaches()
   $('colist').children[COACHES.findIndex(c=>c.id===g.slice(5))]?.scrollIntoView?.({block:'nearest'})
  }else if(g.startsWith('goal')||g==='pause'){
-  bellPractice=g==='pause'&&lpLoad().minutes?null:bellPracticeItem(g==='pause'?g:g.slice(4))
+  bellPractice=bellPracticeItem(g==='pause'?g:g.slice(4))
   goTab('train')
   if(view==='training')tdRender()
   if(view!=='training'){bellPractice=null;return}
-  // Mit eigenem Zeitplan zählt der Tagesplan. Er steht auf „Heute“.
   if(bellPractice)$('bellPractice').focus()
   else tdGoPlan()
  }

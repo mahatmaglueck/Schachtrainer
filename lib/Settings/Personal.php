@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Settings;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\PlanMinutes;
 use OCP\AppFramework\Http\TemplateResponse;
 use OCP\IConfig;
 use OCP\IURLGenerator;
@@ -30,7 +31,7 @@ class Personal implements ISettings {
 		Util::addScript(Application::APP_ID, 'personal');
 		return new TemplateResponse(Application::APP_ID, 'personal', [
 			'ui' => is_array($ui) ? $ui : [],
-			'minutes' => $cards['minutes'] ?? null,
+			'minutes' => PlanMinutes::of($ui, $cards),
 			'pub' => !is_array($hero) || ($hero['pub'] ?? true) !== false,
 			'prof' => is_array($hero) && ($hero['prof'] ?? false) === true,
 			'lichess' => $this->config->getUserValue($uid, Application::APP_ID, 'lichess', ''),

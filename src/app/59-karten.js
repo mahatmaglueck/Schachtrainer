@@ -141,7 +141,10 @@ function lpTask(){
  s.blocked=tdEvents().items.filter(e=>e.kind==='tac'&&e.puzzle).map(e=>e.puzzle)
  s.returning=lpPause(s)>=14
  // Bei längeren Einheiten Zeit für die praktische Anwendung freihalten.
- const game=tdGameDue()?10:0,free=s.minutes-game,reserve=game+(s.minutes>=10?Math.floor(free*.4):0)
+ // Fällige Fehler und belegte Schwächen gehen neuen Karten vor.
+ const game=tdGameDue()?10:0,free=s.minutes-game
+ const must=2*Math.min(3,studyAgainDue().length)+(stgCur()>=2&&tdPractice()?Math.max(3,tdPuzzles(tdMethod().id)):0)
+ const reserve=game+Math.min(free,Math.max(must,s.minutes>=10?Math.floor(free*.4):0))
  const cards=s.minutes>reserve?lpPlan({...s,minutes:s.minutes-reserve},hjToday(),lpNeeds()):[]
  const own=chainCur(),step=own&&chainNext(own)
  if(['orig','cmp','rep','again'].includes(step)){
@@ -273,16 +276,13 @@ function lpBudget(tasks){
  if(probe&&!probe.done)return [probe]
  if(!s.minutes)return tasks
  let left=s.minutes
- const result=[]
  // Ist eine Partie dran, bekommt sie ihre Zeit zuerst. Gespielt wird sie zuletzt.
  const play=tasks.find(t=>t.action==='game'&&t.due&&t.min<=left)
  if(play)left-=play.min
- for(const t of tasks.slice().sort((a,b)=>Number(b.action==='lp')-Number(a.action==='lp'))){
-  const min=t.min
-  if(t===play){result.push(t);continue}
-  if(!(min>0)||min>left)continue
-  result.push(t);left-=min
- }
+ // Die Zeit vergeben: zuerst fällige Fehler, dann belegte Schwächen, Karten und der Rest. Gezeigt wird in der gewohnten Reihenfolge.
+ const rank=t=>t.action==='probe'?-1:t.action==='again'?0:t.practice?1:t.action==='lp'?2:3,taken=new Set([play])
+ for(const t of tasks.slice().sort((a,b)=>rank(a)-rank(b)))if(t!==play&&t.min>0&&t.min<=left){taken.add(t);left-=t.min}
+ const result=tasks.filter(t=>taken.has(t)).sort((a,b)=>Number(b.action==='again')-Number(a.action==='again')||Number(b.action==='lp')-Number(a.action==='lp'))
  return result.length?result:tasks.filter(t=>t.done)
 }
 function lpFree(id){
@@ -324,9 +324,11 @@ function lpSetBudget(n,plan){
    s.minutes=n
   }
   lpStore(s)
-  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&t.action!=='probe')
+  // Neulinge zeigen zuerst, was sie können. Die Karten richten sich danach.
+  const first=lpFirst()
+  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&(first||t.action!=='probe'))
   if(prev&&!prev.cards[0]?.probe)P.lpSaved=prev
-  let task=lpTask()
+  let task=first?null:lpTask()
   if(n!==12&&n&&P.lpSaved){
    const old=P.lpSaved,prefix=old.cards.slice(0,old.solved)
    const queue=(task?.cards||[]).filter(c=>!prefix.some(x=>x.key===c.key)).slice(0,Math.max(0,Math.round(n*60/(s.seconds||60))-prefix.length))

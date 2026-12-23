@@ -10,9 +10,9 @@ module.exports=async function cards(browser){
  p.setDefaultTimeout(10000)
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?zeit=0')
   await p.locator('#sw [data-v="train"]').click()
-  const select=n=>p.evaluate(n=>lpSetBudget(n),n)
+  const select=n=>p.evaluate(n=>{if(n!==12)window.__NC.ui.planMinutes=String(n);lpSetBudget(n)},n)
   assert.equal(await p.locator('#today :is(.lpBudget,#classFile,#classTrip,#classImport,.vgbox)').count(),0)
   assert.deepEqual(await p.locator('#trBasics [data-td],#trApply [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-auto','free-endspiel','free-own','free-game','free-gegner'])
   const forbidden=()=>p.locator('#today select,#today [role=combobox],#today [role=menu],#today details').count()
@@ -93,6 +93,8 @@ module.exports=async function cards(browser){
    goTab('train')
    map?.dispatchEvent(new Event('scroll'))
   })
+  // Wer schon geübt hat, bekommt Karten. Neulinge machen zuerst die Probe.
+  await p.evaluate(()=>tdEvent('geübt',{}))
   await select(5)
   await p.locator('[data-td=lpStart]').click()
   for(let i=1;i<=5;i++){

@@ -41,7 +41,7 @@ async function one(browser,out,width,height,theme,lang){
   await start(p,FORK);await play(p,'d5c7');await play(p,'d5b6');await p.waitForFunction(()=>TC.state==='solved')
   const Q=()=>p.evaluate(()=>Object.values(studyAgain()).map(x=>[x.id,x.s,Math.round((Date.parse(x.next)-Date.parse(hjToday()))/864e5)]))
   assert.deepEqual(await Q(),[['matt1',0,1],['gabel1',0,1]]);await p.evaluate(()=>goTab('train'));assert.equal(await p.locator('[data-td=study-retry]').count(),0,'Heute noch nicht')
-  await p.evaluate(()=>{for(const x of Object.values(HJ.s.study.again))x.next=hjToday();ls.set('ot-today','null');goTab('heute')});await p.locator('#tdgo').waitFor()
+  await p.evaluate(()=>{for(const x of Object.values(HJ.s.study.again))x.next=hjToday();HJ.s.eloH=[{t:Date.now()-864e5,r:800,o:'lotte',s:1}];ls.set('ot-today','null');goTab('heute')});await p.locator('#tdgo').waitFor()
   assert.equal(await p.evaluate(()=>{const t=tdPlan().tasks.map(t=>t.action),i=t.indexOf('again');return i>=0&&(t.indexOf('opening')<0||i<t.indexOf('opening'))}),true,'Vor neuem Stoff');await clean(p);await wide(p,'Heute');await shot(p,'heute')
   await p.evaluate(()=>goTab('train'));if(de)assert.match(await p.locator('[data-td=study-retry]').innerText(),/2 Aufgaben fällig/)
   const n=p.sent.length;await p.locator('[data-td=study-retry]').click();await p.waitForFunction(()=>view==='study')

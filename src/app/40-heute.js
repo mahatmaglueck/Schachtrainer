@@ -47,6 +47,9 @@ function endNext(any){
  const fit=ENDG.filter(x=>(elo??800)>=(x.min??0)&&(elo??800)<=(x.max??9999))
  return fit.sort((a,b)=>(R[a.id]?.day||'').localeCompare(R[b.id]?.day||''))[0]||ENDG[0]
 }
+// Belegte Schwäche aus Aufgaben oder eigenen Partien, sonst null
+const tdPractice=()=>ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data?.games,tvPuzzleRating(),HJ.s.rst||0)
+const tdPuzzles=co=>(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles
 // Eigene Partien gegen Bots und von verbundenen Spielkonten. Bei fünf Minuten Lernzeit passt keine Partie in den Tag, vor der ersten Lernprobe hat diese Vorrang.
 function tdGameDue(){
  const m=typeof lpLoad==='function'?lpLoad().minutes:0
@@ -57,7 +60,7 @@ function tdCands(){
  const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
- const cards=typeof lpTask==='function'&&lpTask();if(cards)out.unshift(cards)
+ const cards=typeof lpTask==='function'&&!lpFirst()&&lpTask();if(cards)out.unshift(cards)
  // Ganz am Anfang kennt die App dein Können noch nicht. Eine kurze Probe geht dem Plan voraus.
  if(typeof lpFirst==='function'&&lpFirst())out.unshift({id:'probe',ic:'tac',action:'probe',min:LP_PLACE.length})
  // Was zuletzt nicht gelang, kommt vor neuem Stoff.
@@ -68,10 +71,9 @@ function tdCands(){
   add({id:'study',ic:'tac',action:'study',set:log?.intro?'due':'intro',min:3})
  const o=olSpec(undefined,co,true);if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
  if(st>=2){
-  const rating=tvPuzzleRating()
-  const practice=ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data?.games,rating,HJ.s.rst||0)
-  const theme=practice?.theme||tvDefaultTheme(rating)
-  const target=(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles;
+  const practice=tdPractice()
+  const theme=practice?.theme||tvDefaultTheme(tvPuzzleRating())
+  const target=tdPuzzles(co);
   add({id:'tac',ic:'tac',action:'tac',theme,target,practice,personal:true,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
  if(st>=4){const e=endNext();if(e)add({id:'end',ic:'end',action:'end',eg:e.id,t:olT('Endspiel üben','Practise an endgame'),s:e.t,min:5,f:olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')})}
  // The journey is supplementary to the daily learning lesson, never a competing mandatory opening curriculum.
@@ -89,8 +91,10 @@ function tdCands(){
  const play=out.findIndex(t=>t.action==='game'&&t.due)
  if(play>2)out.splice(2,0,...out.splice(play,1))
  // Ein belegtes Muster aus eigenen Partien hat Vorrang vor einer neuen Eröffnung.
- const personal=out.findIndex(t=>t.practice?.motif)
- const intro=out.findIndex(t=>t.action==='opening'&&t.lesson.stage==='see')
+ // Mit fester Lernzeit gilt das für jede belegte Schwäche und jede Eröffnung, sonst fiele sie aus dem Tag.
+ const timed=typeof lpLoad==='function'&&lpLoad().minutes>0
+ const personal=out.findIndex(t=>timed?t.practice:t.practice?.motif)
+ const intro=out.findIndex(t=>t.action==='opening'&&(timed||t.lesson.stage==='see'))
  if(intro>=0&&personal>intro)out.splice(intro,0,...out.splice(personal,1))
  return out;
 }

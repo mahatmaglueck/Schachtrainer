@@ -78,6 +78,7 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 
 ## Partien und Stoff nach Spielstärke
 
+- **Zehn Minuten sind voreingestellt** (`PlanMinutes`). Ohne Lernzeit fehlen die Lernkarten und damit der eigentliche Lehrplan. In den persönlichen Einstellungen lassen sich 5, 10, 20 oder „Aus“ wählen, jede eigene Wahl bleibt. Die Zeit geht zuerst an die Partie, dann an fällige Fehler, belegte Schwächen, Lernkarten und zuletzt an den Rest. Neulinge machen zuerst die Lernprobe.
 - **Spielen gehört zum Plan.** An jedem zweiten Tag schließt eine Partie den Tagesplan ab, höchstens an drei von sieben Tagen (`gameDue`). Gegen Bots, auf Lichess oder auf Chess.com zählt gleich. Verlangt die Reise ein Duell oder ist eine Partie offen, gilt das als Partie. Bei zehn Minuten Lernzeit wechseln sich Spieltage und Übungstage ab, bei fünf Minuten passt keine Partie hinein.
 - **Bekanntes wird übersprungen** (`skillKnown`). Belegt ist die Spielstärke durch ein Spielkonto oder ab fünf gewerteten Partien, sonst zählt die Lernprobe. Stufe 1 gilt ab 900 als bekannt, Stufe 2 ab 1100, Stufe 3 ab 1400, Stufe 4 ab 1700, Stufe 5 ab 2000. Rochade, en passant und Umwandlung gelten schon ab 900 als bekannt. Zeigen eigene Fehler eine Lücke, kommt der Stoff trotzdem. Ohne Beleg wird nichts übersprungen.
 - **Endspiele passen zur Stärke** (`min` und `max` in `ENDG`). Reihenfolge: Kapitel der Reise, zuletzt nur mit Hilfe gelöst, neu, dann Wiederholung nach 7, 21 und 60 Tagen. Ist nichts fällig, bleibt der Platz für anderes frei.

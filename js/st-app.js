@@ -7840,6 +7840,9 @@ function endNext(any){
  const fit=ENDG.filter(x=>(elo??800)>=(x.min??0)&&(elo??800)<=(x.max??9999))
  return fit.sort((a,b)=>(R[a.id]?.day||'').localeCompare(R[b.id]?.day||''))[0]||ENDG[0]
 }
+// Belegte Schwäche aus Aufgaben oder eigenen Partien, sonst null
+const tdPractice=()=>ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data?.games,tvPuzzleRating(),HJ.s.rst||0)
+const tdPuzzles=co=>(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles
 // Eigene Partien gegen Bots und von verbundenen Spielkonten. Bei fünf Minuten Lernzeit passt keine Partie in den Tag, vor der ersten Lernprobe hat diese Vorrang.
 function tdGameDue(){
  const m=typeof lpLoad==='function'?lpLoad().minutes:0
@@ -7850,7 +7853,7 @@ function tdCands(){
  const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
- const cards=typeof lpTask==='function'&&lpTask();if(cards)out.unshift(cards)
+ const cards=typeof lpTask==='function'&&!lpFirst()&&lpTask();if(cards)out.unshift(cards)
  // Ganz am Anfang kennt die App dein Können noch nicht. Eine kurze Probe geht dem Plan voraus.
  if(typeof lpFirst==='function'&&lpFirst())out.unshift({id:'probe',ic:'tac',action:'probe',min:LP_PLACE.length})
  // Was zuletzt nicht gelang, kommt vor neuem Stoff.
@@ -7861,10 +7864,9 @@ function tdCands(){
   add({id:'study',ic:'tac',action:'study',set:log?.intro?'due':'intro',min:3})
  const o=olSpec(undefined,co,true);if(o)add({id:'opening',ic:'rep',action:'opening',lesson:o,t:olTitle(o),s:olDetail(o),min:o.stage==='see'?3:5,f:(o.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):o.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.'))})
  if(st>=2){
-  const rating=tvPuzzleRating()
-  const practice=ST_LEARNING.tacticFocus(tdEvents().items,Date.now(),TV.data?.games,rating,HJ.s.rst||0)
-  const theme=practice?.theme||tvDefaultTheme(rating)
-  const target=(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzles;
+  const practice=tdPractice()
+  const theme=practice?.theme||tvDefaultTheme(tvPuzzleRating())
+  const target=tdPuzzles(co);
   add({id:'tac',ic:'tac',action:'tac',theme,target,practice,personal:true,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
  if(st>=4){const e=endNext();if(e)add({id:'end',ic:'end',action:'end',eg:e.id,t:olT('Endspiel üben','Practise an endgame'),s:e.t,min:5,f:olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')})}
  // The journey is supplementary to the daily learning lesson, never a competing mandatory opening curriculum.
@@ -7882,8 +7884,10 @@ function tdCands(){
  const play=out.findIndex(t=>t.action==='game'&&t.due)
  if(play>2)out.splice(2,0,...out.splice(play,1))
  // Ein belegtes Muster aus eigenen Partien hat Vorrang vor einer neuen Eröffnung.
- const personal=out.findIndex(t=>t.practice?.motif)
- const intro=out.findIndex(t=>t.action==='opening'&&t.lesson.stage==='see')
+ // Mit fester Lernzeit gilt das für jede belegte Schwäche und jede Eröffnung, sonst fiele sie aus dem Tag.
+ const timed=typeof lpLoad==='function'&&lpLoad().minutes>0
+ const personal=out.findIndex(t=>timed?t.practice:t.practice?.motif)
+ const intro=out.findIndex(t=>t.action==='opening'&&(timed||t.lesson.stage==='see'))
  if(intro>=0&&personal>intro)out.splice(intro,0,...out.splice(personal,1))
  return out;
 }
@@ -12150,11 +12154,10 @@ async function bellGo(g){
   goTab('trainer');openCoaches()
   $('colist').children[COACHES.findIndex(c=>c.id===g.slice(5))]?.scrollIntoView?.({block:'nearest'})
  }else if(g.startsWith('goal')||g==='pause'){
-  bellPractice=g==='pause'&&lpLoad().minutes?null:bellPracticeItem(g==='pause'?g:g.slice(4))
+  bellPractice=bellPracticeItem(g==='pause'?g:g.slice(4))
   goTab('train')
   if(view==='training')tdRender()
   if(view!=='training'){bellPractice=null;return}
-  // Mit eigenem Zeitplan zählt der Tagesplan. Er steht auf „Heute“.
   if(bellPractice)$('bellPractice').focus()
   else tdGoPlan()
  }
@@ -12544,7 +12547,10 @@ function lpTask(){
  s.blocked=tdEvents().items.filter(e=>e.kind==='tac'&&e.puzzle).map(e=>e.puzzle)
  s.returning=lpPause(s)>=14
  // Bei längeren Einheiten Zeit für die praktische Anwendung freihalten.
- const game=tdGameDue()?10:0,free=s.minutes-game,reserve=game+(s.minutes>=10?Math.floor(free*.4):0)
+ // Fällige Fehler und belegte Schwächen gehen neuen Karten vor.
+ const game=tdGameDue()?10:0,free=s.minutes-game
+ const must=2*Math.min(3,studyAgainDue().length)+(stgCur()>=2&&tdPractice()?Math.max(3,tdPuzzles(tdMethod().id)):0)
+ const reserve=game+Math.min(free,Math.max(must,s.minutes>=10?Math.floor(free*.4):0))
  const cards=s.minutes>reserve?lpPlan({...s,minutes:s.minutes-reserve},hjToday(),lpNeeds()):[]
  const own=chainCur(),step=own&&chainNext(own)
  if(['orig','cmp','rep','again'].includes(step)){
@@ -12676,16 +12682,13 @@ function lpBudget(tasks){
  if(probe&&!probe.done)return [probe]
  if(!s.minutes)return tasks
  let left=s.minutes
- const result=[]
  // Ist eine Partie dran, bekommt sie ihre Zeit zuerst. Gespielt wird sie zuletzt.
  const play=tasks.find(t=>t.action==='game'&&t.due&&t.min<=left)
  if(play)left-=play.min
- for(const t of tasks.slice().sort((a,b)=>Number(b.action==='lp')-Number(a.action==='lp'))){
-  const min=t.min
-  if(t===play){result.push(t);continue}
-  if(!(min>0)||min>left)continue
-  result.push(t);left-=min
- }
+ // Die Zeit vergeben: zuerst fällige Fehler, dann belegte Schwächen, Karten und der Rest. Gezeigt wird in der gewohnten Reihenfolge.
+ const rank=t=>t.action==='probe'?-1:t.action==='again'?0:t.practice?1:t.action==='lp'?2:3,taken=new Set([play])
+ for(const t of tasks.slice().sort((a,b)=>rank(a)-rank(b)))if(t!==play&&t.min>0&&t.min<=left){taken.add(t);left-=t.min}
+ const result=tasks.filter(t=>taken.has(t)).sort((a,b)=>Number(b.action==='again')-Number(a.action==='again')||Number(b.action==='lp')-Number(a.action==='lp'))
  return result.length?result:tasks.filter(t=>t.done)
 }
 function lpFree(id){
@@ -12727,9 +12730,11 @@ function lpSetBudget(n,plan){
    s.minutes=n
   }
   lpStore(s)
-  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&t.action!=='probe')
+  // Neulinge zeigen zuerst, was sie können. Die Karten richten sich danach.
+  const first=lpFirst()
+  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&(first||t.action!=='probe'))
   if(prev&&!prev.cards[0]?.probe)P.lpSaved=prev
-  let task=lpTask()
+  let task=first?null:lpTask()
   if(n!==12&&n&&P.lpSaved){
    const old=P.lpSaved,prefix=old.cards.slice(0,old.solved)
    const queue=(task?.cards||[]).filter(c=>!prefix.some(x=>x.key===c.key)).slice(0,Math.max(0,Math.round(n*60/(s.seconds||60))-prefix.length))
