@@ -1,0 +1,12 @@
+{
+ "name": "Ben",
+ "id": "ben",
+ "aussehen": "Junge mit struppigen blonden Haaren, roter Weste und Holzschwert. Ein Kind, gesprochen von einer erwachsenen Stimme.",
+ "elo": 900,
+ "spiel": "Der Ritter von der Gambit-Brücke. Liebt Gambits und den schnellen Angriff auf den König.",
+ "stimme": {
+  "voice_id": "MkEcrsJVmxlINzoNlusb",
+  "beschreibung": "Adult cartoon voice actress, twenties, performing a cheeky tomboy hero. High, bright, slightly scratchy voice. Loud, bouncy and boastful, bursting with energy, playful swagger and a big grin. Exaggerated animated adventure comedy style. Native Standard German, no accent. Clean studio recording.",
+  "probe": "[proudly] Halt! Ich bin Ben, und das ist meine Brücke. Bauern opfere ich zum Frühstück!"
+ }
+}

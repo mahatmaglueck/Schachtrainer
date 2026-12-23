@@ -1,0 +1,11 @@
+{
+ "name": "Fridolin",
+ "id": "fridolin",
+ "aussehen": "Hager, Monokel, dunkelgrüne Weste. Siezt.",
+ "spiel": "Der Prüfer aus der Bibliothek an der Höhle. Bemängelt jede Ungenauigkeit; Lob gibt es selten – und meist mit „aber“.",
+ "stimme": {
+  "voice_id": "hNS53a87nievRHqolWbb",
+  "beschreibung": "An eccentric German scholar in his sixties with a monocle, native Standard German speaker, living in a cave library. Slender, slightly nasal tenor with precise, elegant articulation and old-fashioned politeness. Speaks with amused superiority, savoring every word, little ironic pauses and a raised eyebrow you can hear, yet secretly fond of his pupils. Witty, natural audio drama acting, close-mic studio recording.",
+  "probe": "hoe1-say"
+ }
+}

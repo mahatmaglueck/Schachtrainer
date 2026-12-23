@@ -102,6 +102,7 @@ class PageController extends Controller {
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
 			'audio' => $this->urls->linkTo(Application::APP_ID, 'audio/de/'),
+			'voices' => json_decode((string)@file_get_contents(__DIR__ . '/../../audio/de/aufnahmen.json')) ?: new \stdClass(),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true) ?: new \stdClass(),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),

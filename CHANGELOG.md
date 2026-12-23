@@ -31,7 +31,7 @@
 - Nach jeder gelösten Faustregel steht, warum der Zug hilft und wann die Regel nicht gilt. Bei einem Fehlversuch bleibt die Aufgabe sichtbar.
 - Die Lernprobe öffnet mit einem Klick die erste Stellung und nennt ihr Ziel.
 - Die Elo erscheint erst nach der ersten gewerteten Partie. Über dem Brett und in der Sprechblase steht dieselbe Lehrperson. „Überspringen“ bricht auf dem Handy nicht mehr mitten im Wort um.
-- Reise, vorbereitet: „Vorlesen“ spielt eine Szene Absatz für Absatz ab und hebt den gelesenen Absatz hervor. Der Knopf erscheint auf Deutsch, sobald eine Szene ganz aufgenommen ist. Noch liegen keine Aufnahmen bei.
+- Reise: „Vorlesen“ spielt eine Szene Absatz für Absatz ab und hebt den gelesenen Absatz hervor. Hauptgeschichte, Winter-Saison, Narrenkalender und Prolog sind aufgenommen, mit eigenen Stimmen für den Erzähler, die Lehrpersonen und die sechs Gegner. Nur auf Deutsch, die Stimmen sind mit ElevenLabs erzeugt.
 - Irina erklärt, warum sie so jung aussieht: Im Turm gehen die Uhren anders.
 
 ## 1.88.0 – 2026-12-22

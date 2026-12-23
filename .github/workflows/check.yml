@@ -15,7 +15,7 @@ jobs:
       - name: PHP-Syntax
         run: find lib templates appinfo -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Oberfläche bauen und mit dem Repo vergleichen
-        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static
+        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img figuren
       - name: Versionsnummer einheitlich
         run: python3 tests/version_test.py
       - name: Übersetzungen
