@@ -1,75 +1,31 @@
-/* Die Karte und die Kapitelliste teilen Freischaltung, Fortschritt und Einstieg.
-   Das Buch ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
-// Kompakte Listen haben einen ausdrücklichen Zugang zu allen Beschreibungen.
-function mobileDetails(list,id,heading){
- list.id=id
- list.classList.add('mobileChoices')
- const toggle=document.createElement('button')
- toggle.type='button';toggle.className='pvlink mobileDetails'
- toggle.setAttribute('aria-controls',id)
- toggle.setAttribute('aria-expanded','false')
- toggle.innerHTML=esc(trRaw('Beschreibung'))+' '+icon('chevron')
- toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(list.classList.toggle('withDetails')))
- if(heading){
-  const row=document.createElement('div')
-  row.className='mobileHeading'
-  heading.before(row);row.append(heading,toggle)
- }else list.before(toggle)
-}
+/* Reise: Karte mit dem nächsten Schritt, darunter Hauptgeschichte, Saison und Minispiele (43b-nebenabenteuer.js).
+   Das Tagebuch öffnet die letzte Karte der Hauptgeschichte. Es ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
 function hjOverview(el){
- const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1
- const progress=HCH.filter(hjChDone).length/HCH.length
- const tab=HJ.diary?'diary':ls.get('ot-journey-view','map')==='classic'?'chapters':'map'
- const title=esc(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+esc(HJT('ngptag',{n:HJ.s.ngp+1})):'')
- const label=esc(HL(HCH[index],'act'))+' · '+esc(HJT('chapter'))+' '+(index+1)+' / '+HCH.length
- const tabs=[['map','map'],['chapters','castle'],['diary','book']]
- let html=`<header class="jrHero"><span class="hjav"${hjAv('held')}>${esc(hjName().trim().slice(0,1))}</span>
- <div><b>${esc(hjName())}</b><small>${title}</small></div>
- <span class="jrProgress">${label}<i class="hhbar"><i data-ui="width" style="--ui-width:${progress*100}%"></i></i></span></header>
- <div class="jrTabs" role="group" aria-label="${esc(trRaw('Deine Reise'))}">
- ${tabs.map(([k,img])=>`<button type="button" aria-pressed="${k===tab}" data-journey="${k}">${icon(img)}<span>${esc(T('journey.'+k))}</span></button>`).join('')}</div>`
- if(tab==='diary')html+=hjDiary()
- else{
-  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn${tab==='map'?'':' pri'}" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
-  if(tab==='map')html+='<section id="hjAtlas" class="hjAtlas"></section>'
-  else html+=`<div id="hjJournal" class="hjmap">${HCH.filter(hjChOpen).reverse().map(c=>hjChapterTile(c,a)).join('')}</div>`
-  const sk=HCH.find(hjCanSkip)
-  if(sk)html+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`
+ if(HJ.diary){
+  el.innerHTML=`<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(T('tab.hero'))}</span></button>`+hjDiary()
+  $('hjback').onclick=()=>{HJ.diary=false;JR.at[jrKey()]||={td:'diary',y:0};hjRender()}
+  hjImgs(el);hjBind(el);hjDiaryBind(el)
+  return
  }
- el.innerHTML=html
- /* Karte und Kapitel: dieselbe Liste „Nebenabenteuer“ genau einmal unter dem Hauptinhalt */
- if(tab!=='diary'){epList(el);nbList(el)}
- if(tab==='chapters')mobileDetails($('hjJournal'),'hjJournal')
- if(tab==='map')JourneyAtlas.mount()
- el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
-  const selected=b.dataset.journey
-  if(tab===selected)return
-  HJ.diary=selected==='diary'
-  if(!HJ.diary)ls.set('ot-journey-view',selected==='map'?'map':'classic')
-  hjRender()
-  el.querySelector('[aria-pressed="true"][data-journey]').focus({preventScroll:true})
- })
+ const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1,sk=HCH.find(hjCanSkip)
+ const title=esc(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+esc(HJT('ngptag',{n:HJ.s.ngp+1})):'')
+ el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.hero'))}</h2><p>${title} · ${esc(HL(HCH[index],'act'))}</p></div>
+ ${a?'':`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`}
+ <section id="hjAtlas" class="hjAtlas"></section>
+ ${sk?`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`:''}`
+ // Zuerst die Karte: Käme sie später, schöbe sie die Reihen unter dem Finger weg.
+ JourneyAtlas.mount()
+ jrShelves(el,[
+  ['jrChapters',T('jr.main'),jrChapters(),T('today.of',{n:HCH.filter(hjChDone).length,m:HCH.length})],
+  ['jrSpecial',T('jr.season'),jrSeason()],['jrSide',T('jr.mini'),jrMinis()]
+ ])
  hjImgs(el)
  hjBind(el)
- if(HJ.diary)hjDiaryBind(el)
  const skip=el.querySelector('[data-hjskip]')
  if(skip)skip.onclick=()=>hjSkip(HCH.find(c=>c.id===skip.dataset.hjskip))
  if($('hjngpb'))$('hjngpb').onclick=hjNgp
 }
 
-function hjChapterTile(c,a){
- const active=a?.ch===c.id,done=hjChDone(c)
- const stars=c.steps.reduce((n,s)=>n+(HJ.s.stars[s.k]||0),0)
- const head=esc(HL(c,'act'))+' · '+(c.side?esc(hjSideLbl(c)):esc(HJT('chapter'))+' '+(HCH.indexOf(c)+1))
- const state=done?HJT(c.steps.some(s=>HJ.s.skip[s.k])?'skipped':'done'):active&&!c.side?HJT('here'):HJT('open')
- const current=active&&!c.side
- return `<button type="button" class="hjch${current?' cur':''}${done?' done':''}" data-hjch="${c.id}">
- ${hjImg(current?a.k:c.steps[0].k,icx(c.ico),c.g,'sm')}
- <span class="hjcht"><small>${head}</small><b>${esc(HL(c,'t'))}</b>
- ${current?`<span class="jrTip"><strong>${esc(hjMentor(a.m).n)}</strong> · ${hjNm(esc(HL(a.task,'say')))}</span>
- <small>${esc(hjTaskLabel(c))}</small><strong class="jrStart">${esc(T('journey.resume'))}</strong>`:
- `<small>${esc(state)} ${stars?hjStars(stars,Math.max(3,stars)):''}</small>${hjChapterSkills(c)}`}</span></button>`
-}
 /* 1.70.0: Nach dem Kapitelabschluss knapp, was geübt und was selbst gelöst wurde.
    Ein freigeschaltetes oder übersprungenes Kapitel belegt nichts; ältere Spielstände ohne Einzelnachweis werden so benannt. */
 function hjStepSkill(s){
@@ -110,7 +66,7 @@ function hjChapterSkills(c,profile=false){
    add(hjStepSolo(s),T('recap.win',{name:CHARS.find(x=>x.id===t.bot).n}))
   }else add(hjStepSolo(s),T(t.m==='line'?'recap.line':'recap.task',{name}))
  }
- const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> <span class="jrProofCount">${l.length}</span><span class="jrProofText">${esc(l.join(' '))}</span></small>`:''
+ const line=(k,l)=>l.length?`<small data-skill="${k}"><b>${esc(T('journey.'+k))}</b> <span class="jrProofText">${esc(l.join(' '))}</span></small>`:''
  if(profile)return legacy?HL(c,'t'):''
  const memory=legacy&&!solo.length&&!help.length?c.steps.find(s=>!HJ.s.skip[s.k]&&HJ.s.done[s.k]&&s.task.bot):null
  const out=line('solo',solo)+line('practised',help)+(memory?`<small data-memory-name>${esc(T('meet.chapter',{n:epName(memory.task.bot)}))}</small>`:'')
@@ -198,7 +154,7 @@ function hjDiary(){
 function hjDiaryBind(el){
  $('hjprolb').onclick=()=>hjProlog(0)
  jcBind(el)
- if($('hjfigb'))$('hjfigb').onclick=()=>hjImgs(hjModal('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`))
+ if($('hjfigb'))$('hjfigb').onclick=()=>hjImgs(hjPage('figw',esc(HJT('figs')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}figuren.jpg"></div>`,null,T('journey.diary')))
  el.querySelectorAll('[data-crest]').forEach(b=>b.onclick=()=>tvCrestCollection(b.dataset.crest))
  el.querySelectorAll('[data-badge]').forEach(b=>b.onclick=hjAchOpen)
  el.querySelectorAll('[data-memory]').forEach(b=>b.onclick=()=>{
@@ -206,7 +162,7 @@ function hjDiaryBind(el){
   if(!entry)return
   const outcome=s.outOther&&['loss','draw'].includes(entry.result)?'outOther':s.task.need==='face'&&entry.result==='loss'?'outLose':'out'
   const pages=[...HL(s,'story'),HL(s,outcome)].filter(Boolean)
-  const w=hjModal('jrScene',esc(HL(s,'t')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`+pages.map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join(''))
+  const w=hjPage('jrScene',esc(HL(s,'t')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`+pages.map(p=>`<p class="hjp">${hjNm(esc(p))}</p>`).join(''),null,T('journey.diary'))
   hjImgs(w)
  })
 }

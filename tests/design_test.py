@@ -54,7 +54,7 @@ def issues(name, text, tokens):
         for m in re.finditer(r'''<button\b[^>]*\bid=["'](?:tdcoach|trainingNext)["']''',text):
             yield 'Kein doppelter Einstieg',m.start()
     if name in ('src/app/48-spielauswahl.js','src/app/14-gegnerliste.js','src/app/49-training.js','src/app/59-karten.js'):
-        for m in re.finditer(r'\b(?:vgCard|vgTraining)\s*\(|data-vg\b',text):
+        for m in re.finditer(r'\b(?:vgCards?|vgTraining)\s*\(|data-vg\b',text):
             yield 'Vorgaben nur in Nebenabenteuern',m.start()
     if name=='src/app/32-held-portraits-chat.js':
         for m in re.finditer(r'''ls\.set\(\s*['"]ot-coach(?:-on)?['"]''',text):
@@ -154,7 +154,7 @@ def audit():
             yield name,rule,line,snippet[:95]
 
 # Fenster dürfen nur weniger werden. Ziel sind vier: Neue Partie, Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“).
-WINDOWS=27
+WINDOWS=23
 def windows(files):
     dialogs={(name,i) for name,text in files.items() if name.startswith('src/app/') for i in re.findall(r"hjModal\('(\w+)'",text)}
     return len(dialogs)+len(re.findall(r'class="(?:cedw|tsheet|zsheet) hide"',files['src/trainer.html']))

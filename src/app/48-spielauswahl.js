@@ -175,19 +175,25 @@ function spMobile(){return!!(window.matchMedia&&window.matchMedia('(max-width:78
 function spListFocus(){const h=$('splisth');if(!h)return;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});SPV.focus=0}
 // „Zur Übersicht“ führt zur angetippten Karte zurück, mit demselben Scrollstand.
 function spSetupClose(){
- const t=SPV.trigger,from=SPV.back
- SPV.d=null;SPV.ask=null;SPV.focus=0;SPV.trigger=null;SPV.back=null;spRender()
- const card=from&&$('spside')?.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
- if(from)window.scrollTo(0,from.y)
- if(card)return card.focus({preventScroll:true})
- try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}
+ const t=SPV.trigger
+ SPV.d=null;SPV.ask=null;SPV.focus=0;SPV.trigger=null
+ if(SPV.tab==='friends')oTab('spiel','list')
+ spRender()
+ if(!spReturn())try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}
+}
+function spReturn(){
+ const from=SPV.back,card=from&&$('spside')?.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
+ SPV.back=null
+ if(!from)return false
+ window.scrollTo(0,from.y);card?.focus({preventScroll:true})
+ return !!card
 }
 
 /* Auswahl darstellen */
 function spRender(){if(view!='spiel')return;renderChars()}
 function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spSide()}catch(e){stErr(e)}
  if(!SPV.sel){el.innerHTML=spMini(chosen()?curChar():null);st.classList.add('hide');st.innerHTML='';el.classList.remove('hide');$('spsetx').classList.add('hide');return}
- const setup=!!SPV.d;el.classList.toggle('hide',setup);st.classList.toggle('hide',!setup);$('spsetx').classList.toggle('hide',!setup);$('so-list').classList.toggle('spsetting',setup);
+ const setup=!!SPV.d;el.classList.toggle('hide',setup);st.classList.toggle('hide',!setup);$('spsetx').classList.toggle('hide',!setup&&SPV.tab!=='friends');$('so-list').classList.toggle('spsetting',setup);
  if(setup){
   // Nachgeladene Gegner zeichnen neu. Der Fokus bleibt auf demselben Bedienelement.
   const f=st.contains(document.activeElement)?document.activeElement:null,key=f&&(f.id?'#'+f.id:Object.entries(f.dataset).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`)[0])
@@ -290,12 +296,12 @@ function spSelEnter(tab){
  if(view=='spiel'&&!SPV.sel&&mode=='play'&&game&&game.history().length){try{if(CK.run){CK.t[CK.run]=ckLeft(CK.run);CK.run=null}spSave()}catch(e){stErr(e)}}
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
  reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
- SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars()}
-function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&&!SPV.sel)return rnBack();const tab=mode=='match'?'friends':SPV.tab,y=SPV.y;spSelEnter(tab);try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
+ SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars();spPeopleLoad()}
+function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&&!SPV.sel)return rnBack();const y=SPV.y;spSelEnter(SPV.tab);if(SPV.tab==='list'&&spReturn())return;try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
- if(sp){$('sphead').classList.toggle('hide',!sel);$('sotabs').classList.toggle('hide',!sel);
-  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm');$('so-friends').classList.toggle('hide',mode!='match');$('so-live').classList.add('hide');$('so-add').classList.add('hide')}}
+ if(sp){$('sphead').classList.toggle('hide',!sel);$('sph').textContent=T(SPV.tab==='friends'?'mt.tab':'tab.play');
+  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm');$('so-friends').classList.toggle('hide',mode!='match');$('so-add').classList.add('hide')}}
  try{syncTopAction()}catch(e){stErr(e)}}
 $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 
@@ -306,68 +312,3 @@ $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 {const o0=oTab;oTab=function(ctx,t){const r=o0.apply(this,arguments);try{if(ctx=='spiel'&&view=='spiel'){if(SPV.sel)SPV.tab=t;spSync()}}catch(e){stErr(e)}return r}}
 {const r0=renderChars;renderChars=function(){const r=r0.apply(this,arguments);try{if(view=='spiel'){spPaint();coPlace()}}catch(e){stErr(e)}return r}}
 {const v0=setView0;setView0=function(v){const r=v0.apply(this,arguments);try{if(view!='spiel')spSync()}catch(e){stErr(e)}return r}}
-/* Reihen unter der Startkarte: Rivalen, zuletzt gespielt, alle Gegner. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). */
-const SP_LAST=8,SP_ALL=12
-function spMemory(c){
- const last=HJ.s?.opp?.[c.id]?.last
- if(!Number.isFinite(last)||last<=0||last>Date.now())return ''
- const memory=T('path.meet',{n:c.n,d:new Date(last).toLocaleDateString(LANG)})
- const learned=Object.entries(lpLoad().skills).find(([id,x])=>LP_SKILLS[id-1]&&x.qualified&&!lpRefresh(x)&&Date.parse(x.qualified)>last+86400000)
- return learned?memory+' · '+T('journey.learned')+' · '+T(LP_SKILLS[learned[0]-1].label):memory
-}
-// Nur das Bild, kein verknüpftes Porträt: Die ganze Karte öffnet die Einrichtung, nicht das Profil.
-function spArt(c){
- if(c.id==='schatten')return{scene:'p-held',shade:true}
- if(HJ_PORT.includes(c.id))return{face:c.id}
- return c.bot?{ic:'user',n:(Array.from(c.n||'')[0]||'').toUpperCase()}:{n:c.e||'♟'}
-}
-function spWhen(at){
- if(!Number.isFinite(at)||at<=0)return ''
- const d=Math.max(0,trainingDay(Date.now())-trainingDay(at*1000)),t=new Date(at*1000),L=LANG||'de'
- // Der Tag bricht nicht um, auf schmalen Karten steht er dann in der zweiten Zeile.
- return (d<7?new Intl.RelativeTimeFormat(L,{numeric:'auto'}).format(-d,'day'):t.toLocaleDateString(L,{day:'numeric',month:'short',...(t.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})).replace(/ /g,'\u00a0')
-}
-// Letztes Ergebnis aus den gespeicherten Partien. Unklare Ergebnisse nennen nur den Tag.
-function spLastTx(c){
- const g=(SP.last||{})[c.bot?c.n+'-Bot':c.n]
- if(!g)return spElo(c)
- const r=g.r==='1/2-1/2'?'mt.draw':g.r==='1-0'||g.r==='0-1'?(g.r==='1-0')===(g.me==='w')?'mt.won':'mt.lost':''
- return [r&&T(r),spWhen(g.at)].filter(Boolean).join(' · ')
-}
-function spRecent(){
- const L=allOpp()
- return(SP.recent||[]).map(k=>L.find(c=>(c.bot?c.n+'-Bot':c.n)==k)).filter((c,i,a)=>c&&spOk(c)&&!ARCH.has(c.id)&&a.indexOf(c)==i).slice(0,SP_LAST)
-}
-function spGroups(){
- const card=(k,c,r,hot)=>({id:k+'-'+c.id,art:spArt(c),t:c.n,r,hot,go:()=>k==='rv'?rvChallenge(c.id):spSetup(c.id)})
- const due=rvDue().filter(id=>rvAsks(id)&&spOk(spOpp(id))),L=spLists(),all=L.fav.concat(L.reise,L.spezial).filter((c,i,a)=>spOk(c)&&a.findIndex(x=>x.id===c.id)===i),last=spRecent().map(c=>card('last',c,spLastTx(c)))
- if(last.length)last.push({id:'history',art:{ic:'cal'},t:T('sp.history'),go:goPartien})
- const more=all.length>SP_ALL?[{id:'more',art:{ic:'search'},t:T('sp.more',{n:all.length}),go:()=>spSetup(null)}]:[]
- return[
-  ['spRivals',stT(['Rivalen sind zurück','Rivals are back']),due.map(id=>{const c=spOpp(id);return card('rv',c,spElo({elo:c.elo-rvBonus(id)+RV_STEP*((rvState()[id].lv||0)+1)}),true)})],
-  ['spLast',spS('Zuletzt gespielt','Recently played'),last],
-  // Ein einziger Gegner steht schon in der Startkarte.
-  ['spAll',T('sp.all'),all.length>1?all.slice(0,SP_ALL).map(c=>card('all',c,spElo(c)||spPlace(c))).concat(more):[]]
- ]
-}
-function spSide(){
- const host=$('so-list'),old=$('spside'),pos=SPV.shelf||={}
- if(!host)return
- const drop=()=>{if(old){tdShelfSave(old,pos);old.remove()}}
- if(view!='spiel'||!SPV.sel||SPV.d)return drop()
- const G=spGroups(),html=G.map(([id,t,items])=>tdGroup(id,t,items,true)).join('')
- if(!html)return drop()
- // Unverändertes bleibt stehen. Sonst ginge beim Nachladen ein Tipp oder der Stand der Reihe verloren.
- if(old?.__html===html)return
- const f=old?.contains(document.activeElement)?document.activeElement.dataset.td:null
- drop()
- $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${html}</div>`)
- const el=$('spside'),go=new Map(G.flatMap(x=>x[2]).map(x=>[x.id,x.go]));el.__html=html
- el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
-  const a=b.getBoundingClientRect(),id=b.dataset.td
-  SPV.back={td:id,y:window.scrollY};go.get(id)()
-  if(SPV.d)tdGrow($('spsetup').querySelector('.spcfg'),a)
- })
- tdShelfOpen(el,pos)
- if(f)el.querySelector(`[data-td="${CSS.escape(f)}"]`)?.focus({preventScroll:true})
-}

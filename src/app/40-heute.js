@@ -286,7 +286,7 @@ function tdRender(){
 <div id="tdWait"></div><div id="tdShort"></div>
 <section class="tdGroup" id="tdTrip" aria-labelledby="tdTripH"><h3 id="tdTripH">${esc(stT(['Deine Reise','Your journey']))}</h3>
 <button type="button" class="tdreise" id="tdreise" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) -30%,var(--art-sky8a230) 90%),url('${esc(HJ_IMG)}atlas-s.jpg')">
-<small><span class="tdTripS">${esc(stT(['Deine Reise','Your journey']))}${a?' · ':''}</span>${a?esc(HJT('chapter'))+' '+chI:''}</small><b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(ls.get('ot-journey-view')==='classic'?T('home.chapters'):trRaw('Zur Karte'))} ${tdIc('go')}</span></button></section>
+<small><span class="tdTripS">${esc(stT(['Deine Reise','Your journey']))}${a?' · ':''}</span>${a?esc(HJT('chapter'))+' '+chI:''}</small><b>${esc(a?HL(HCH[chI-1],'t'):HJT('fin'))}</b><span>${esc(trRaw('Zur Karte'))} ${tdIc('go')}</span></button></section>
 </div>
 <article id="tdZoom" aria-labelledby="tdZoomH" hidden></article>
 `;

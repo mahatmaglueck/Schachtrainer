@@ -8,7 +8,7 @@
 |---|---|---|
 | Schlagentscheidung | Trainieren → Schlagen oder warten? | Zurück zu Trainieren. Die Vergleichsserie ist eine Übung. Die gesonderte Tagesaufgabe bleibt im Plan. |
 | Taktik | Grundlagen → Taktik | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
-| Endspiel | Grundlagen → Endspiele oder freie Partie mit Uhr in den Nebenabenteuern | Die Reise speichert einen eigenen lokalen Spielstand. |
+| Endspiel | Grundlagen → Endspiele oder freie Partie mit Uhr unter Trainieren → Frei üben | Die Reise speichert einen eigenen lokalen Spielstand. |
 | Gemischte Aufgaben | Bei Theo, Fridolin und Irina nach der letzten gelösten Schlagaufgabe „Gemischte Aufgaben“ wählen | Drei wechselnde Aufgaben im Unterricht. Über „Zurück“ kann der Schüler auch direkt zum Plan wechseln. |
 | Eigene Fehler | Direktlink unter Trainieren und persönliche Stellung bei vorliegender Fehlerkette | Zurück zum Training. „Meine Partien“ im Profil enthält die Quelle. |
 | Partieanalyse | Direktlink und Profil → Meine Partien | Bestehende Partienablage und Analyse. |

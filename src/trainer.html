@@ -820,7 +820,7 @@ body .zbtns>#zchatb{flex:0 0 44px;font-size:var(--fs-m)}
 body .vnav .zarr,body #znav .zarr{height:var(--tap);flex-basis:44px;width:44px;font-size:var(--fs-xs);border-radius:var(--r-m)}body .vnav .zarr .ic,body #znav .zarr .ic{width:20px;height:20px}body .vnav .navnext{min-height:var(--tap);height:auto}
 body .seg button{padding:var(--sp-1) var(--sp-2)}
 body .oswap{height:var(--tap);flex-basis:var(--tap)}
-body :is(.btn,.seg button,.chip,.oswap,.ztopb,.zbtns button,.tsub button,.trow button,#tdcoachname,.jrTabs button){
+body :is(.btn,.seg button,.chip,.oswap,.ztopb,.zbtns button,.tsub button,.trow button,#tdcoachname){
  min-height:var(--tap);min-width:var(--tap)
 }
 body button:focus-visible,body a:focus-visible{outline:2px solid currentColor;outline-offset:var(--sp-1)}
@@ -972,11 +972,6 @@ body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
 .hjav{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:var(--fs-xl);font-weight:var(--fw-x);color:var(--art-white);background:linear-gradient(150deg,var(--art-amber56b),var(--art-amber33));box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--art-amber56a136)}
 .hjxp,.hjpr{height:6px;border-radius:var(--r-s);background:var(--hair,var(--art-grey0a17));overflow:hidden;margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 0.75)}.hjxp i,.hjpr i{display:block;height:100%;background:linear-gradient(90deg,var(--art-gold),var(--art-amber47));border-radius:var(--r-s);transition:width .6s}
 .hjpr{margin:var(--sp-2) 0 calc(var(--sp-1) * 0.5)}
-.hjmap{display:flex;flex-direction:column;gap:calc(var(--sp-1) * 2.5);margin:calc(var(--sp-1) * 3.5) 0;position:relative}
-.hjmap:before{content:"";position:absolute;left:44px;top:20px;bottom:20px;border-left:2px dashed var(--line);z-index:0}
-.hjch{position:relative;z-index:1;display:flex;gap:calc(var(--sp-1) * 3.5);align-items:center;text-align:left;border:0;background:var(--surf,var(--card));border-radius:var(--r-l);padding:var(--sp-2);cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s}
-.hjch:active{transform:scale(.985)}.hjch.cur{box-shadow:0 0 0 2px var(--acc)}.hjch.lock{opacity:.55;cursor:default}
-.hjcht{display:flex;flex-direction:column;min-width:0}.hjcht b{font-size:var(--fs-m)}.hjcht small{color:var(--mute);font-size:var(--fs-xs)}
 .hjimg{position:relative;overflow:hidden;border-radius:var(--r-m);display:grid;place-items:center;flex:0 0 auto}
 .hjimg.sm{width:72px;height:72px}.hjimg.big{width:100%;aspect-ratio:3/2;border-radius:var(--r-l);margin:var(--sp-2) 0 calc(var(--sp-1) * 2.5)}
 .hjmt{position:absolute;inset:auto 0 0 0;width:100%;height:45%}
@@ -1184,8 +1179,7 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 .exst{margin:var(--sp-2) 0 0;font-size:var(--fs-s);color:var(--mute)}.exst .ic{width:16px;height:16px;vertical-align:-3px;color:var(--acc)}
 .exbox{grid-column:1/-1;margin-top:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-m);background:var(--acc-soft)}.exbox p{margin:0 0 var(--sp-2);font-size:var(--fs-s)}.exbox small{color:var(--mute);font-size:var(--fs-xs)}
 
-/* ===== Vorgabe-Treppe ===== */
-.vgbox{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--line)}.vgbox .hint{margin:var(--sp-1) 0 0}.mgchips .chip.done{color:var(--ok)}.mgchips .chip .ic{width:16px;height:16px}
+/* ===== Vorgabe-Treppe ===== */.mgchips .chip.done{color:var(--ok)}.mgchips .chip .ic{width:16px;height:16px}
 
 /* ===== Rivalen ===== */
 .spside{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}.mterr .btn{min-height:var(--tap)}
@@ -1405,17 +1399,8 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div id="mgOpponent" data-vw="mini" class="hide"></div>
  <div id="spielbox" data-vw="spiel">
   <div class="sphead" id="sphead"><h2 class="pvh" id="sph" tabindex="-1">Spielen</h2><button type="button" class="btn hide" id="spsetx">Zur Übersicht</button></div>
-  <div class="seg tabs gtabs" id="sotabs"><button data-t="list" class="on">Bots</button><button data-t="friends" data-i18n="mt.tab">Freunde</button><button data-t="live">Live</button></div>
   <div id="so-friends" class="hide"></div>
   <div id="so-list"><div class="gcard" id="scur"></div><div id="spsetup" class="hide"></div><div id="so-add" class="hide"></div></div>
-  <div id="so-live" class="hide">
-   <div class="gcard"><div class="gplayers">Gegen echte Menschen spielen</div><div class="hint">Live-Partien laufen direkt auf Lichess oder Chess.com – mit Uhr, Wertung und Gegnern auf deinem Niveau. Danach holst du sie unter <b>Profil → Meine Partien</b> zur Analyse in den Trainer.</div></div>
-   <a class="livecard" href="https://lichess.org/" target="_blank" rel="noopener"><span class="oav">♞</span><span class="otx"><b>Lichess</b><small>Kostenlos, werbefrei und Open Source. Auf der Startseite unter „Schnelle Partie“ eine Bedenkzeit wählen, z. B. 10+0.</small></span><span class="lgo">↗</span></a>
-   <a class="livecard" href="https://www.chess.com/play/online" target="_blank" rel="noopener"><span class="oav">♟</span><span class="otx"><b>Chess.com</b><small>Die größte Schachplattform. Mit einem kostenlosen Konto direkt „Spielen“ wählen.</small></span><span class="lgo">↗</span></a>
-   <a class="livecard hide" id="tournament" target="_blank" rel="noopener"><span class="oav"></span><span class="otx"><b data-i18n="tour.title"></b><small data-i18n="tour.subtitle"></small></span><span class="lgo">↗</span></a>
-   <p class="hint" id="liveacc"></p>
-   <p class="hint fairhint" data-i18n="fair.live">Fair Play: Der Trainer hilft beim Üben und Nachbereiten – nicht während laufender Online-Partien. Engine-Hilfe im Live-Spiel verstößt gegen die Regeln von Lichess und Chess.com.</p>
-  </div>
  </div>
  <div id="gegnerbox" data-vw="gegner">
   <div class="seg sub tsub usub"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
