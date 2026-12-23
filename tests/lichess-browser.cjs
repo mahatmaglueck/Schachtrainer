@@ -54,7 +54,7 @@ module.exports=async function lichess(browser,out){
    const post=new URLSearchParams(asked.find(x=>x.m==='POST').b)
    assert.equal(createHash('sha256').update(post.get('code_verifier')).digest('base64url'),auth.get('code_challenge'),'PKCE passt zusammen')
    assert.deepEqual([auth.get('response_type'),auth.get('code_challenge_method'),auth.get('redirect_uri'),post.get('redirect_uri'),post.get('code')],['code','S256',home,home,CODE])
-   assert.equal(auth.get('scope'),null,'Keine Rechte, die niemand nutzt');assert.ok(!auth.toString().includes(post.get('code_verifier')),'Das Geheimnis steht in keiner Adresse')
+   assert.equal(auth.get('scope'),'board:play','Nur das Recht zu spielen');assert.ok(!auth.toString().includes(post.get('code_verifier')),'Das Geheimnis steht in keiner Adresse')
    assert.equal(p.url(),home,'Der Einmalcode ist aus der Adresse');assert.match(await el('#liBox').innerText(),/Mahatma/);await fits('Verbunden');await shot('an')
    assert.doesNotMatch(await el('#liBox').innerText(),/\bli\.[a-z]|\{\w\}|undefined|Invalid/)
    await f().waitForFunction(()=>$('gli').value==='Mahatma')

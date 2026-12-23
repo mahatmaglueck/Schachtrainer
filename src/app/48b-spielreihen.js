@@ -87,16 +87,17 @@ function spPerson(p){
  const name=encodeURIComponent(p.name),link=p.src==='lichess'?['https://lichess.org/?user='+name+'#friend','sp.onsite']:p.src==='chesscom'?['https://www.chess.com/member/'+name,'sp.profile']:null
  const rows=p.games.slice().sort((a,b)=>b.at-a.at).slice(0,5).map(g=>`<li><span>${esc(spResTx(g.r,g.me)||g.r||'')} · ${esc(T(g.me==='w'?'pick.white':'pick.black'))}</span><span>${esc(spWhen(g.at))}</span></li>`).join('')
  const w=hjPage('spPerson',esc(p.name),`<p class="hint">${esc(SP_SRC[p.src])}</p><p>${esc(T('sp.rec',{n:p.name,w:p.w,d:p.d,l:p.l}))}</p>
- ${p.src==='nc'?`<button type="button" class="btn pri" id="spChallenge">${esc(T('mt.start',{n:p.name}))}</button>`:link?`<a class="btn pri" href="${esc(link[0])}" target="_blank" rel="noopener noreferrer">${esc(T(link[1],{s:SP_SRC[p.src]}))}</a>`:''}
+ ${p.src==='nc'?`<button type="button" class="btn pri" id="spChallenge">${esc(T('mt.start',{n:p.name}))}</button>`:link?`${p.src==='lichess'&&window.__NC?`<button type="button" class="btn pri" id="spLive">${esc(T('mt.start',{n:p.name}))}</button>`:''}<a class="btn${p.src==='lichess'&&window.__NC?'':' pri'}" href="${esc(link[0])}" target="_blank" rel="noopener noreferrer">${esc(T(link[1],{s:SP_SRC[p.src]}))}</a>`:''}
  ${rows?`<ul class="spGames">${rows}</ul>`:''}<button type="button" class="btn" id="spAllGames">${esc(T('sp.history'))}</button>`,()=>{SPV.back=null},T('tab.play'))
  if($('spChallenge'))$('spChallenge').onclick=()=>mtChallenge({id:p.id,name:p.name})
+ if($('spLive'))$('spLive').onclick=()=>lgPage(p.name)
  $('spAllGames').onclick=goPartien
  return w
 }
 
 /* ---------- Plattformen ---------- */
 function spFixed(){
- const out=[{id:'lichess',t:'Lichess',u:'https://lichess.org/',ic:'knight',r:T('sp.p.lichess')},{id:'chesscom',t:'Chess.com',u:'https://www.chess.com/play/online',ic:'pawn',r:T('sp.p.chesscom')}]
+ const out=[{id:'lichess',t:'Lichess',u:'https://lichess.org/',ic:'knight',r:T(window.__NC?'lg.card':'sp.p.lichess')},{id:'chesscom',t:'Chess.com',u:'https://www.chess.com/play/online',ic:'pawn',r:T('sp.p.chesscom')}]
  if(window.__NC?.tournament)try{const u=new URL(window.__NC.tournament,location.origin);u.searchParams.set('lang',LANG);out.push({id:'tournament',t:T('tour.title'),u:u.href,ic:'trophy',r:T('tour.subtitle')})}catch(e){stErr(e)}
  return out
 }
@@ -117,7 +118,7 @@ function spPlatMove(id,step){
  if(i<0||j<0||j>=ids.length)return false
  ids.splice(j,0,...ids.splice(i,1));spPlatSave(ids);return true
 }
-const spPlatCards=()=>spPlats().map(x=>({id:'plat-'+x.id,art:{ic:x.ic},t:x.t,r:x.r,go:()=>window.open(x.u,'_blank','noopener,noreferrer')})).concat({id:'plus',art:{ic:'plus'},t:T('sp.addplat'),go:spPlatPage})
+const spPlatCards=()=>spPlats().map(x=>({id:'plat-'+x.id,art:{ic:x.ic},t:x.t,r:x.r,go:()=>x.id==='lichess'&&window.__NC?lgPage():window.open(x.u,'_blank','noopener,noreferrer')})).concat({id:'plus',art:{ic:'plus'},t:T('sp.addplat'),go:spPlatPage})
 // Hinzufügen, entfernen und ordnen ohne Ziehen
 function spPlatPage(){
  const w=hjPage('spPlatw',esc(T('sp.plat')),'<div id="spPlatBody"></div>',null,T('tab.play')),box=w.querySelector('#spPlatBody')

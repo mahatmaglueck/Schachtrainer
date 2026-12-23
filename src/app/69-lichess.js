@@ -3,7 +3,7 @@
    Die Freigabe liegt verschlüsselt in der Nextcloud (LichessController.php): einmal anmelden, auf allen Geräten verbunden.
    Im Browser steht sie nur im Arbeitsspeicher, nie in localStorage, Protokoll oder Adresse. Sie geht nur an lichess.org.
    LI_SCOPE nennt nur Rechte, die die App wirklich nutzt. */
-const LI_URL='https://lichess.org',LI_WAIT='ot-lichess-wait',LI_SCOPE=''
+const LI_URL='https://lichess.org',LI_WAIT='ot-lichess-wait',LI_SCOPE='board:play'
 const LI={acc:null,known:null,msg:'',link:false,busy:false}
 const liUid=()=>String(window.__NC?.uid||'')
 const liAcc=()=>LI.acc&&LI.acc.exp*1000>Date.now()?LI.acc:null
@@ -22,13 +22,14 @@ function liTop(){try{if(window.parent!==window&&window.parent.location.origin===
 const liHome=()=>location.origin+location.pathname.replace(/\/frame$/,'/')
 const liB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const liRandom=()=>liB64(crypto.getRandomValues(new Uint8Array(48)))
-function liSay(key,p,link){LI.msg=key?T(key,p):'';LI.link=!!link;liPaint()}
+function liSay(key,p,link){LI.msg=key?T(key,p):'';LI.link=!!link;liPaint();if($('lgBody')){LG.note=lgCan()?'':LI.msg;lgPaint()}}
 
-async function liStart(){
+// to: 'play' führt nach der Anmeldung zurück zur Gegnersuche, sonst zu den Spielkonten.
+async function liStart(to){
  // Ohne https gibt der Browser die nötige Verschlüsselung nicht frei.
  if(!window.crypto?.subtle)return liSay('li.secure')
  const verifier=liRandom(),state='li-'+liRandom()
- try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid()}))}catch(e){stErr(e);return liSay('li.fail')}
+ try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid(),to:to==='play'?to:''}))}catch(e){stErr(e);return liSay('li.fail')}
  const q=new URLSearchParams({response_type:'code',client_id:'schachtrainer',redirect_uri:liHome(),code_challenge_method:'S256',code_challenge:liB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),state})
  if(LI_SCOPE)q.set('scope',LI_SCOPE)
  liTop().location.assign(LI_URL+'/oauth?'+q)
@@ -42,7 +43,8 @@ async function liReturn(){
  try{wait=JSON.parse(sessionStorage.getItem(LI_WAIT));sessionStorage.removeItem(LI_WAIT)}catch(e){stErr(e)}
  for(const k of ['code','state','error','error_description'])q.delete(k)
  w.history.replaceState(w.history.state,'',w.location.pathname+(q.size?'?'+q:'')+w.location.hash)
- goPartien();gTab('acc')
+ const play=wait?.to==='play'
+ if(play){goTab('spielen');lgPage()}else{goPartien();gTab('acc')}
  // Nur die selbst begonnene Anmeldung zählt, höchstens eine Viertelstunde lang.
  if(!wait||wait.state!==state||wait.uid!==liUid()||Date.now()-wait.at>9e5)return liSay('li.expired')
  if(error||!code)return liSay(error==='access_denied'?'li.cancelled':'li.fail')
@@ -54,10 +56,13 @@ async function liReturn(){
   if(!r.ok)throw Error('Lichess '+r.status)
   const j=await r.json(),t=j.access_token
   if(typeof t!=='string'||!t)throw Error('Lichess ohne Freigabe')
+  // Eine ältere Freigabe ohne Spielrecht wird ersetzt, nicht liegen gelassen.
+  const old=liAcc()?.token
   try{
    const me=await(await liFetch('/api/account',{},t)).json(),acc={token:t,exp:Math.floor(Date.now()/1000)+(+j.expires_in||0),id:me.id,name:me.username,scope:LI_SCOPE}
    await api('api/lichess',{method:'PUT',body:JSON.stringify(acc)})
    LI.acc=acc;LI.known=Promise.resolve(acc)
+   if(old&&old!==t)liFetch('/api/token',{method:'DELETE'},old).catch(stErr)
   }catch(e){
    // Was die Nextcloud nicht aufbewahrt, soll auch bei Lichess nicht offen bleiben.
    liFetch('/api/token',{method:'DELETE'},t).catch(stErr);throw e
@@ -105,5 +110,5 @@ function liPaint(){
   :`<button type="button" class="btn" id="liOn"${LI.busy?' disabled':''}>${esc(T('li.on'))}</button><p class="hint">${esc(T('li.why'))}</p>`
  $('liMsg').textContent=LI.msg
  $('liLink').classList.toggle('hide',!LI.link)
- if(a)$('liOff').onclick=liOut;else $('liOn').onclick=liStart
+ if(a)$('liOff').onclick=liOut;else $('liOn').onclick=()=>liStart()
 }

@@ -86,7 +86,7 @@ const ZEN={on:false,host:null,marks:[]};
 function zenAllowed(){return ls.get('ot-zen','1')!='0'}
 function zenHost(){const z=$('zen');if(z&&!z.classList.contains('hide')&&z.offsetParent)return z;return document.querySelector('.bwrap')}
 function zenOn(){if(ZEN.on)return;const h=zenHost();if(!h)return;
- const keep=[...h.querySelectorAll('.bbox,.zbbox,#nav,#znav')].filter(e=>e.offsetParent);if(!keep.length)return;keep.push($('zentop'));if(h.classList.contains('bwrap')&&mode=='play'&&ckOn())keep.push($('ocard'));
+ const keep=[...h.querySelectorAll('.bbox,.zbbox,#nav,#znav,.lgBar')].filter(e=>e.offsetParent);if(!keep.length)return;keep.push($('zentop'));if(h.classList.contains('bwrap')&&mode=='play'&&ckOn())keep.push($('ocard'));
  clearTimeout(ZEN.t);zenUnmark();ZEN.on=true;ZEN.host=h;
  keep.forEach(k=>{k.classList.add('zkeep');for(let p=k;p&&p!==document.body;p=p.parentElement){if(!p.classList.contains('zk')){p.classList.add('zk');ZEN.marks.push(p)}}});
  try{$('zmenu').classList.add('hide')}catch(e){stErr(e)}document.body.classList.add('zfocus');zenLabel()}
