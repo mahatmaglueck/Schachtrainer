@@ -1431,6 +1431,8 @@ an.recheck,Prüfe auffällige Züge genauer · {a} von {b},Checking notable move
 pr.title,Profil,Profile,Perfil,Profil,Perfil,个人资料,Профиль,Profiel,Profilo,Profil,プロフィール
 pr.tab.over,Überblick,Overview,Resumen,Aperçu,Resumo,概览,Обзор,Overzicht,Panoramica,Przegląd,概要
 pr.tab.train,Üben,Practise,Practicar,S’exercer,Praticar,练习,Практика,Oefenen,Esercizi,Ćwicz,練習
+pr.all,Alle Partien,All games,Todas las partidas,Toutes les parties,Todas as partidas,所有对局,Все партии,Alle partijen,Tutte le partite,Wszystkie partie,すべての対局
+pr.all.s,Liste und Suche,List and search,Lista y búsqueda,Liste et recherche,Lista e busca,列表与搜索,Список и поиск,Lijst en zoeken,Elenco e ricerca,Lista i wyszukiwanie,一覧と検索
 pr.replay,Partien nachspielen,Replay games,Repasar partidas,Rejouer les parties,Rever partidas,复盘对局,Разобрать партии,Partijen naspelen,Rigioca le partite,Odtwórz partie,棋譜を並べる
 pr.course,Verlauf,Progress,Evolución,Évolution,Evolução,历程,Динамика,Verloop,Andamento,Przebieg,推移
 pr.wins,Erfolge,Achievements,Logros,Succès,Conquistas,成就,Достижения,Successen,Successi,Sukcesy,実績

@@ -8,10 +8,11 @@ module.exports=async function grandmasters(browser,out){
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[]
   p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.route(/^https:\/\/(lichess\.org|api\.chess\.com)\//,r=>r.fulfill({status:404,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{}'}))
-  const fits=async(sel,what)=>assert.deepEqual(await p.locator(sel).evaluateAll(els=>els.flatMap(el=>[el,...el.querySelectorAll('button,p,h4,small,b')]).filter(b=>{
+  // Karten einer Reihe zum Wischen dürfen rechts hinausreichen, die Seite selbst nie.
+  const fits=async(sel,what)=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,what+': Seite nicht breiter als '+width);assert.deepEqual(await p.locator(sel).evaluateAll(els=>els.flatMap(el=>[el,...el.querySelectorAll('button,p,h4,small,b')]).filter(b=>{
    const r=b.getBoundingClientRect()
-   return r.width&&(r.right>innerWidth+1||r.left<-1||b.tagName==='BUTTON'&&(r.height<44||b.scrollWidth>b.clientWidth+1))
-  }).map(b=>[b.id||b.textContent.slice(0,30),Math.round(b.getBoundingClientRect().right),Math.round(b.getBoundingClientRect().height)])),[],what+' passt bei '+width)
+   return r.width&&(!b.closest('.tdShelf:not(.tdFew)')&&(r.right>innerWidth+1||r.left<-1)||b.tagName==='BUTTON'&&(r.height<44||b.scrollWidth>b.clientWidth+1))
+  }).map(b=>[b.id||b.textContent.slice(0,30),Math.round(b.getBoundingClientRect().right),Math.round(b.getBoundingClientRect().height)])),[],what+' passt bei '+width)}
   const words=async()=>assert.doesNotMatch(await p.locator('#gmPanel').textContent(),/\b(gm|lp|own|think|find)\.\w|\{\w\}|undefined/,'Alle Texte vorhanden')
   const shot=name=>out&&p.screenshot({path:path.join(out,'gm-'+name+'-'+width+'-'+theme+'.jpg'),quality:84})
   try{
@@ -65,14 +66,14 @@ module.exports=async function grandmasters(browser,out){
     assert.match(await p.evaluate(()=>gmCalls.at(-1)[0]),/q=&fed=&offset=0/)
     // Großmeister ohne Partien: Profil ohne leere Abschnitte
     await p.locator('#bfound [data-gm="5"]').click();await p.waitForFunction(()=>PR_GM.get(5)?.d)
-    assert.equal(await p.locator('#cpw [data-pract]').count(),0);await p.locator('#cpw [data-prtab=games]').click();assert.match(await p.locator('#cpw').innerText(),/keine Partien geladen/)
+    assert.equal(await p.locator('#cpw [data-pract]').count(),0);assert.match(await p.locator('#cpw').innerText(),/keine Partien geladen/)
     await p.keyboard.press('Escape');assert.equal(await p.locator('#personw').isVisible(),true,'Die Suche bleibt darunter offen')
     assert.equal(await p.evaluate(()=>document.body.classList.contains('modal-on')),true)
    }
    await open.click()
    await p.locator('#cpw [data-prcard=strength]').waitFor();assert.equal(await p.locator('#personw').isVisible(),false,'Die Suche wartet unsichtbar')
    assert.equal(await p.locator('#cpw [data-prcard]').evaluateAll(e=>e.map(x=>x.dataset.prcard).join()),'strength,open,tac,end')
-   assert.equal(await p.locator('#cpw [data-prtab]').evaluateAll(e=>e.map(x=>x.dataset.prtab).join()),'over,games,train')
+   assert.equal(await p.locator('#cpw .prRows h3').evaluateAll(e=>e.map(x=>x.textContent).join()),'Überblick,Partien,Üben')
    await fits('#cpw .ced-b','Überblick');await shot('ueberblick')
    await p.locator('#cpw [data-prcard=strength]').click();assert.match(await p.locator('#prCard [data-pr=strength]').innerText(),/18 · 10 · 3/)
    await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.prcard,$('cpw').classList.contains('pgUnder')]),['strength',false])
