@@ -249,7 +249,7 @@ EXTM.push('mini');
 {const g0=extG;extG=function(){return mode=='mini'?MGS.g:g0()}}
 {const t0=extTap;extTap=function(n){return mode=='mini'?mgTap(n):t0(n)}}
 {const c0=extCard;extCard=function(){return mode=='mini'?mgCardMain():c0()}}
-{const a=$('prepa').onclick,b=$('prepb').onclick;$('prepa').onclick=e=>mode=='mini'?mgBtnA():a(e);$('prepb').onclick=e=>mode=='mini'?mgQuit():b(e)}
+{const a=$('prepa').onclick,b=$('prepb').onclick;$('prepa').onclick=e=>mode=='mini'?mgBtnA():a(e);$('prepb').onclick=e=>mode=='mini'?null:b(e)}
 const mgMyTurn=()=>mode=='mini'&&MGS.g&&!MGS.res&&!MGS.busy&&MGS.g.turn()=='w';
 function mgDests(){const S=MGS,d=new Map();if(!mgMyTurn()||S.id=='wuerfel'&&!S.die)return d;
  mgMoves(S.id,S.g,S.die).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)});return d}
@@ -359,6 +359,8 @@ function mgCardMain(){
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
  const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)} <span class="elo">≈ ${c.elo}</span></b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
- extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),stT(['Beenden','Quit']),S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
- $('prepa').disabled=false;$('prepb').disabled=false}
+ extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
+ $('prepa').disabled=false;$('prepb').classList.add('hide')
+ // Regeln und Auswertung stehen ganz da. Zurück führt der Pfeil oben.
+ $('otext').querySelector('.cobub .clamp')?.classList.remove('clamp')}
 /* Karten und Reihen: siehe 43b-nebenabenteuer.js (nbCard, jrShelves) */

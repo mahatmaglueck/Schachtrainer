@@ -167,32 +167,18 @@ function trainingBar(v){
  // Karten und Regeln stellt die Lehrperson des Unterrichts, auch bei der nächsten Aufgabe.
  if(!trainingCoach&&v==='taktik'&&TC.inject?.lp)trainingCoach=tdMethod()
  const bar=$('trainingBar')
- bar.classList.toggle('hide',v!=='study'&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
- if($('tacHeading')){
-  document.querySelector('.bwrap .otop').prepend($('otitle'))
-  document.querySelector('.bwrap .zeval').append($('oprogtx'))
- }
+ bar.classList.toggle('hide',!['study','mini'].includes(v)&&!LVIEWS.includes(v)&&!UVIEWS.includes(v))
+ bdHeadClear()
  document.body.classList.toggle('tacticView',v==='taktik')
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
- bar.innerHTML=`<button type="button" class="btn" id="trainingBack">${esc(T('train.back'))}</button><span id="trainingLabel" role="status"></span>`
- if(v==='taktik'&&epRun){
-  $('trainingBack').textContent=T('tab.hero')
-  $('trainingBack').onclick=epBack
-  $('trainingLabel').textContent=epRun.t
- }else $('trainingBack').onclick=()=>goTab('train')
- if(TDL.run){
-  $('trainingBack').textContent=T('today.back')
-  $('trainingBack').onclick=()=>goTab('heute')
- }
- if(v==='taktik'&&window.__NC){
-  const back=$('trainingBack'),heading=document.createElement('div')
-  back.title=back.textContent
-  back.innerHTML=icon('chevron')+'<span class="vh">'+esc(back.title)+'</span>'
-  heading.id='tacHeading'
-  heading.append($('otitle'),$('oprogtx'))
-  back.after(heading)
- }
+ const episode=v==='taktik'&&epRun
+ const [label,go]=v==='mini'?[T('tab.hero'),mgQuit]:TDL.run?[T('today.back'),()=>goTab('heute')]:episode?[T('tab.hero'),epBack]:[T('train.back'),()=>goTab('train')]
+ bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
+ const back=$('trainingBack')
+ bdBack(back,label);back.onclick=go
+ if(episode)$('trainingLabel').textContent=epRun.t
+ bdHead(back)
 }
 function trainingResult(){
  if(!trainingCurrent)return

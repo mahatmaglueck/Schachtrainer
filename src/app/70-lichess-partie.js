@@ -214,7 +214,7 @@ function lgCard(){
  if(!LG.id||mode!=='lichess')return
  const s=LG.st,mine=LG.on&&LG.g.turn()===LG.me,n=lgWho(lgOpp()),draws=s&&{me:s[LG.me+'draw'],opp:s[lgOpp()+'draw']},claim=LG.gone&&LG.gone.at<=Date.now()
  lgBars()
- $('spcrumb').classList.toggle('hide',lgLive())
+ $('spback').classList.toggle('hide',lgLive())
  $('otitle').textContent='Lichess';$('oprogtx').textContent='';$('otrack').innerHTML='';$('onum').textContent=''
  $('olabel').textContent=!s?'':LG.on?mine?T('mt.yourturn'):T('mt.theirturn',{n}):lgResult()
  const c=LG.full?.clock;$('oside').textContent=c?c.initial/60000+'+'+c.increment/1000:''

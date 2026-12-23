@@ -110,7 +110,7 @@ class DesignTest(unittest.TestCase):
         self.assertIn('Brett',self.rules("cgRender($('zboard'),options)"))
 
     def test_theme(self):
-        self.assertIn('Tippfläche unter 40 px',self.rules('.btn.sm{height:30px}','src/reise.css'))
+        self.assertIn('Tippfläche unter 44 px',self.rules('.btn.sm{height:30px}','src/reise.css'))
         self.assertIn('Unbekannte Variable --fehlt',self.rules('color:var(--fehlt)'))
         self.assertFalse(self.rules('.btn{color:var(--ink);min-height:var(--tap)}','src/trainer.html'))
         self.assertIn('Brett',self.rules("cgRender($('zweites'),pos)"))

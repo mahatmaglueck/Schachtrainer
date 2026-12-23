@@ -53,8 +53,8 @@ module.exports=async function today(browser,out){
     return{same,wraps,back:tall()===before}}),{same:true,wraps:true,back:true},'Mehr Einträge machen die Seite nicht länger, die Messung erkennt eine umbrechende Liste')
    await shot('reihen')
    // Gegenprobe: zweiter goldener Knopf und überlaufender Text fallen auf
-   await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('[data-td=week] b').style.cssText='display:block;width:2000px'})
-   const broken=await measure();assert.ok(broken.gold.length===2&&broken.bad.length,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('[data-td=week] b').style.cssText=''})
+   await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('#tdStreak').style.cssText='min-height:0;height:40px';document.querySelector('[data-td=week] b').style.cssText='display:block;transform:translateX(2000px)'})
+   const broken=await measure();assert.ok(broken.gold.length===2&&broken.bad.length>=2,'Die Messung erkennt Fehler');await p.evaluate(()=>{document.querySelector('#tdStreak').classList.remove('btn','pri');document.querySelector('#tdStreak').style.cssText='';document.querySelector('[data-td=week] b').style.cssText=''})
    // Dein Training: auf dem Handy eine Karte in voller Breite. Ein Pfeil nur, wenn dahinter weitere Aufgaben warten.
    if(width<=850){
     const now=()=>p.evaluate(()=>{const s=document.querySelector('#tdTrain .tdShelf'),c=s.querySelector('.tdNow').getBoundingClientRect(),h=document.querySelector('#tdTrain .tdGroupH').getBoundingClientRect(),g=document.querySelector('#tdTrain [data-shelf="1"]');return{full:Math.abs(c.width-h.width)<2,more:s.children.length>1,arrow:!!g.getClientRects().length&&!g.disabled,left:s.scrollLeft}})

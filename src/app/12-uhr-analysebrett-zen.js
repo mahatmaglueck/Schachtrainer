@@ -119,7 +119,7 @@ function syncTopAction(){
   const more=$('zmore')
   if(more){
    more.classList.toggle('hide',!board)
-   if(board)document.querySelector(view==='game'?'#zen .ztop':'.bwrap .otop').appendChild(more)
+   if(board)$('bdTitle')?.after(more)
   }
  }
 }

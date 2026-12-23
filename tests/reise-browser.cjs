@@ -50,7 +50,7 @@ module.exports=async function journey(browser,out){
    // 3 · Kapitel, darin ein Minispiel: jede Ebene führt eine Stufe zurück
    await mark();await card('ch-dorf').click();await p.locator('#hjback').waitFor();assert.deepEqual(await ids('jrSide'),['mini-bauern']);assert.equal(await p.evaluate(()=>scrollY),0)
    const outer=await p.evaluate(()=>window.__y)
-   await card('mini-bauern').click();await p.waitForFunction(()=>mode==='mini');await p.locator('#prepb').click()
+   await card('mini-bauern').click();await p.waitForFunction(()=>mode==='mini');assert.equal(await p.locator('#prepb').isVisible(),false,'Zurück führt nur der Pfeil');await p.locator('#trainingBack').click()
    assert.equal(await p.evaluate(()=>HJ.open),'dorf');assert.equal(await focus(),'mini-bauern')
    await p.evaluate(y=>{window.__y=y},outer);await p.locator('#hjback').click();await same('ch-dorf')
    // Erststart: Zurück verbraucht die Geschichte nicht
