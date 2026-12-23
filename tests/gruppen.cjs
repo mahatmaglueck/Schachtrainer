@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path')
 // design-browser.cjs ist der Ablauf selbst. learning-browser.cjs prüft einen Stand vor dem Umbau und lief nie in GitHub.
 const AUS=['design','learning']
 // Gemessene Sekunden auf GitHub, nur für eine gleichmäßige Verteilung. Fehlt ein Wert, zählt er als 30.
-const DAUER={suche:10,rival:6,ordnung:13,ki:27,kalender:43,vorlesen:75,heute:24,spielen:26,trainieren:34,brett:13,brettkopf:20,einstellungen:3,fenster:5,
+const DAUER={suche:10,rival:6,ordnung:13,ki:27,kalender:43,vorlesen:75,heute:24,spielen:26,trainieren:34,brett:13,brettkopf:20,einstellungen:3,endspiel:25,fenster:5,
  'lichess-partie':8,lernweg:58,lichess:9,taktik:8,tagesplan:20,reise:27,rueckmeldung:21,profil:18,gm:109,cards:30,pgn:5}
 const suites=()=>fs.readdirSync(__dirname).map(f=>/^(.+)-browser\.cjs$/.exec(f)?.[1]).filter(n=>n&&!AUS.includes(n)).sort()
 // Ansichten: alle Seiten als Bild in vier Größen, hell und dunkel, dazu Prolog und Breitenwechsel

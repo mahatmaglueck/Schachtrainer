@@ -2064,6 +2064,10 @@ body.zen2 .bdHead{max-width:var(--zk,560px);margin-left:0}
 .sphead .pvh{margin:0}
 #preprow.mtBar:has(>#prepa.hide)>#prepb{grid-column:auto}
 .cdet summary{min-height:var(--tap)}
+/* Endspiel: Leitfrage oder Tipp, darunter der Lösungsweg mit dem Schritt, der gerade dran ist */
+.thinkQ[data-say]{display:block;margin-bottom:var(--sp-1)}
+.endWay{margin:0}
+.endWay li{padding-block:var(--sp-1)}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

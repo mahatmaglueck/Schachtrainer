@@ -85,6 +85,18 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 
 Die Grenzen sind begründete Startwerte, keine Messung an Schülern.
 
+## Endspiele
+
+Jedes der sieben Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen (`13b-endspiel-wege.js`, `more` in `ENDG`).
+
+- **Am Brett steht zuerst nur die Frage.** Der Lösungsweg liegt unter „So geht es“ und markiert den Schritt, der gerade dran ist.
+- **Drei Tipps:** Der erste nennt den Schritt und zählt nicht als Hilfe. Der zweite markiert die Figur, der dritte zeigt den Zug.
+- **Der gezeigte Zug passt zum Schritt,** wenn er nachweislich genauso schnell vorankommt. Sonst heißt es „Stark ist hier …“. Kein Tipp führt beim Gewinnen in eine Stellung zurück, die schon da war.
+- **Verschenkt ein Zug den Gewinn oder das Remis,** sagt die App das sofort, wiederholt den Schritt und bietet „Zurücknehmen“ an. Danach zählt die Stellung als mit Hilfe gelöst.
+- **Nach jeder gelösten Stellung kommt eine andere,** auch bei der Wiederholung nach Tagen. „Neu starten“ bleibt bei derselben.
+
+Geprüft: alle 28 Stellungen mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser gibt es kein Urteil über einzelne Züge.
+
 ## Was als Fortschritt zählt
 
 Eine mit Hilfe beendete Taktikaufgabe zählt zum Übungsziel. Wer sich eine Lösung nur ansieht, hat die Aufgabe noch offen. Wer sie anschließend nachspielt, hat mit Hilfe geübt. Pro Stellung zählt das erste abgeschlossene Ergebnis im Tagesplan. Fehlen alte Angaben, entfällt die Aufteilung.
