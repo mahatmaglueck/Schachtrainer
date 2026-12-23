@@ -125,5 +125,6 @@ Worauf achten:
 | Release-Pipeline „Version prüfen“ rot | Tag und `<version>` passen nicht zusammen | alle drei Versionsangaben und den Tag angleichen |
 | Englische oder deutsche Reste in anderen Sprachen | Text fehlt in `ui.csv` oder ist mit einem Emoji verklebt | Zeile ergänzen, Text in eigenes Element |
 | Update meldet „require upgrade“ | `occ upgrade` fehlte | aktuelles `update.sh` verwenden (Abschnitt 6) |
+| Neue Funktion meldet nach dem Einspielen derselben Version „404“ | Nextcloud merkt sich Adressen bis zu eine Stunde und erneuert sie sofort nur bei neuer Versionsnummer | App einmal öffnen, `FreshRoutes` leert die Liste (seit 1.89.0). Sonst eine Stunde warten |
 | Neue Skriptfassung wirkt nicht | Zwischenspeicher von GitHub | Commit-Adresse verwenden |
 | Startseite lädt langsam | großes Bild oder Daten beim Start | Vorschau verwenden, erst bei Bedarf laden |

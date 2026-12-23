@@ -9,9 +9,12 @@ const liUid=()=>String(window.__NC?.uid||'')
 const liAcc=()=>LI.acc&&LI.acc.exp*1000>Date.now()?LI.acc:null
 // Erst wenn eine Ansicht die Verbindung braucht, einmal je Sitzung. Nach einem Fehler gilt der nächste Versuch.
 function liLoad(){
- return LI.known||=api('api/lichess').then(j=>{LI.acc=j?.access||null;return liAcc()}).catch(e=>{LI.known=null;throw e})
+ return LI.known||=liNc('api/lichess').then(j=>{LI.acc=j?.access||null;return liAcc()}).catch(e=>{LI.known=null;throw e})
 }
-async function liForget(){await api('api/lichess',{method:'DELETE'});LI.acc=null}
+// Woran es liegt: Deine Nextcloud kennt die Adresse nach einem Update noch nicht, sie speichert nicht, oder Lichess antwortet nicht.
+const liWhy=e=>e?.nc?e.status===404?'li.nc404':'li.nc':'li.fail'
+const liNc=(path,opt)=>api(path,opt).catch(e=>{throw Object.assign(e,{nc:true})})
+async function liForget(){await liNc('api/lichess',{method:'DELETE'});LI.acc=null}
 // Lichess lehnt die Freigabe ab. Vielleicht hat ein anderes Gerät inzwischen eine neue geholt, dann gilt diese.
 async function liRefused(token){
  LI.known=null
@@ -28,6 +31,9 @@ function liSay(key,p,link){LI.msg=key?T(key,p):'';LI.link=!!link;liPaint();if($(
 async function liStart(to){
  // Ohne https gibt der Browser die nötige Verschlüsselung nicht frei.
  if(!window.crypto?.subtle)return liSay('li.secure')
+ // Erst nachsehen, ob sich die Freigabe überhaupt aufbewahren lässt. Sonst wäre der Weg zu Lichess umsonst.
+ LI.known=null
+ try{await liLoad()}catch(e){stErr(e);return liSay(liWhy(e))}
  const verifier=liRandom(),state='li-'+liRandom()
  try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid(),to:to==='play'?to:''}))}catch(e){stErr(e);return liSay('li.fail')}
  const q=new URLSearchParams({response_type:'code',client_id:'schachtrainer',redirect_uri:liHome(),code_challenge_method:'S256',code_challenge:liB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),state})
@@ -60,7 +66,7 @@ async function liReturn(){
   const old=liAcc()?.token
   try{
    const me=await(await liFetch('/api/account',{},t)).json(),acc={token:t,exp:Math.floor(Date.now()/1000)+(+j.expires_in||0),id:me.id,name:me.username,scope:LI_SCOPE}
-   await api('api/lichess',{method:'PUT',body:JSON.stringify(acc)})
+   await liNc('api/lichess',{method:'PUT',body:JSON.stringify(acc)})
    LI.acc=acc;LI.known=Promise.resolve(acc)
    if(old&&old!==t)liFetch('/api/token',{method:'DELETE'},old).catch(stErr)
   }catch(e){
@@ -69,7 +75,7 @@ async function liReturn(){
   }
   LI.busy=false;liSay('li.done',{n:LI.acc.name})
   await liName(LI.acc.name)
- }catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
+ }catch(e){stErr(e);LI.busy=false;liSay(liWhy(e))}
 }
 // Der Lichess-Name kommt nur noch aus der Anmeldung. Beim Trennen verschwindet er.
 async function liName(name){
@@ -92,14 +98,14 @@ async function liOut(){
  LI.busy=true;liPaint()
  if(t)try{await liFetch('/api/token',{method:'DELETE'},t)}catch(e){gone=e.status===401;stErr(e)}
  try{await liForget();await liName('');LI.busy=false;liSay(gone?'li.removed':'li.local',null,!gone)}
- catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
+ catch(e){stErr(e);LI.busy=false;liSay(liWhy(e))}
  $(liAcc()?'liOff':'liOn')?.focus({preventScroll:true})
 }
 // „Spielkonten“ öffnen: gespeicherte Verbindung nachsehen
 function liOpen(){
  if(!window.__NC)return
  if(!LI.busy){LI.msg='';LI.link=false}
- LI.known=null;liPaint();liLoad().then(liPaint).catch(e=>{stErr(e);liSay('li.fail')})
+ LI.known=null;liPaint();liLoad().then(liPaint).catch(e=>{stErr(e);liSay(liWhy(e))})
 }
 function liPaint(){
  const el=$('liBox'),a=liAcc()
