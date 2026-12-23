@@ -159,46 +159,77 @@ const aiEntry=G=>aiSaved().find(x=>x.k===aiKey(G))
 /* Die Stockfish-Linien liegen mit ab: Auf dem Handy lädt die Seite oft neu, während die Anleitung in einer anderen App steckt. */
 function aiStore(G,o){ls.set(AI_STORE,JSON.stringify([{...aiEntry(G),k:aiKey(G),...o},...aiSaved().filter(x=>x.k!==aiKey(G))].slice(0,AI_KEEP)))}
 
-/* ---------- Dialog ---------- */
+/* ---------- Feld am Brett ----------
+   Drei Schritte, immer nur einer sichtbar: wählen, kopieren, Antwort einfügen. Das Brett bleibt frei (33c-brettfeld.js).
+   Beginnt darunter eine Aufgabe oder eine andere Partie, schließt das Feld. Gerechnete Linien bleiben erhalten. */
 function aiOpen(G){
- const run=++AI.run,entry=aiEntry(G),old=entry?.s
- G.pv=entry?.pv;G.lines=AI.lines.get(aiKey(G))
- const opt=(v,t)=>'<option value="'+v+'">'+esc(t)+'</option>'
- const w=hjModal('aiw',esc(T('ai.title')),'<p>'+esc(T('ai.intro'))+'</p>'+
-  (old?'<button type="button" class="btn" id="aiOld">'+icon('book')+' '+esc(T('ai.old'))+'</button>':'')+
-  '<section aria-labelledby="ai1"><h3 class="gl-h" id="ai1">1 · '+esc(T('ai.step1'))+'</h3><div class="gmFilters"><label>'+esc(T('ai.scope'))+'<select id="aiScope">'+opt('all',T('ai.all'))+opt('key',T('ai.key'))+'</select></label>'+
-  '<label>'+esc(T('ai.depth'))+'<select id="aiDepth">'+[3,5,8].map(n=>opt(n,T('ai.moves',{n}))).join('')+'</select></label></div>'+
-  '<div class="rnActions"><button type="button" class="btn pri" id="aiMake">'+esc(T('ai.make'))+'</button></div><p class="hint" role="status" id="aiState"></p><div id="aiOut"></div></section>'+
-  '<section aria-labelledby="ai2"><h3 class="gl-h" id="ai2">2 · '+esc(T('ai.step2'))+'</h3><textarea id="aiPaste" rows="5" spellcheck="false" aria-label="'+esc(T('ai.step2'))+'" placeholder="'+esc(T('ai.paste'))+'"></textarea>'+
-  '<div class="rnActions"><button type="button" class="btn" id="aiCheck">'+esc(T('ai.check'))+'</button></div><p class="hint" role="alert" id="aiErr"></p></section>',()=>{if(AI.run===run)AI.run++})
+ if(bdToggle('aiw'))return
+ const run=++AI.run,entry=aiEntry(G),old=entry?.s,o={scope:'all',depth:5,text:'',paste:''}
+ G.pv=entry?.pv;G.lines=AI.lines.get(aiKey(G))||[];AI.lines.set(aiKey(G),G.lines)
+ const w=bdPanel('aiw',esc(T('ai.title')),'<div class="aiBar" aria-hidden="true"><i></i><i></i><i></i></div><div id="aiStep"></div><p class="hint" role="status" id="aiState"></p>',quiet=>{
+  if(AI.run===run)AI.run++
+  // Die Karte beim Nachspielen wird neu gezeichnet, der alte Knopf ist dann weg.
+  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zai'))?.focus({preventScroll:true})
+ },()=>bdZen()?Z.mode+GV.uci.join(''):GMR?GMR.state+aiKey(GMR):'')
  const off=()=>AI.run!==run,say=t=>{if(!off())$('aiState').textContent=t}
- $('aiDepth').value='5'
- $('aiDepth').onchange=$('aiScope').onchange=()=>{$('aiOut').replaceChildren();say('')}
- if(old)$('aiOld').onclick=()=>{w.__close();aiShow(G,old)}
- $('aiMake').onclick=async()=>{
-  const set=['aiMake','aiDepth','aiScope'].map($),depth=+$('aiDepth').value,scope=$('aiScope').value
-  set.forEach(x=>x.disabled=true);$('aiOut').replaceChildren()
-  let ok=false
-  try{ok=await aiLines(G,depth,p=>say(T('ai.calc',{p})),off)}catch(e){stErr(e)}
+ const btn=(id,t,cls='')=>'<button type="button" class="btn'+cls+'" id="'+id+'">'+t+'</button>'
+ const pick=(name,key,all)=>'<div role="group" aria-labelledby="ai-'+name+'"><p id="ai-'+name+'">'+esc(T(key))+'</p><div class="seg">'+all.map(([v,t,label])=>'<button type="button" data-'+name+'="'+v+'" aria-pressed="'+(o[name]===v)+'"'+(label?' aria-label="'+esc(label)+'"':'')+'>'+esc(t)+'</button>').join('')+'</div></div>'
+ const body={
+  1:()=>'<p>'+esc(T('ai.intro'))+'</p>'+pick('scope','ai.scope',[['all',T('ai.all')],['key',T('ai.key')]])+pick('depth','ai.depth',[3,5,8].map(n=>[n,String(n),T('ai.moves',{n})]))+
+   btn('aiMake',esc(T('ai.make')),' pri')+(G.pv?btn('aiSkip',esc(T('ai.step2'))):'')+(old?btn('aiOld',icon('book')+' '+esc(T('ai.old'))):''),
+  2:()=>'<p>'+esc(T('ai.ready'))+'</p>'+btn('aiCopy',esc(T('ai.copy')),' pri')+btn('aiShow',esc(T('ai.show')))+'<textarea id="aiText" rows="5" readonly hidden spellcheck="false" aria-label="'+esc(T('ai.step1'))+'"></textarea>'+btn('aiSkip',esc(T('ai.step2')))+btn('aiBack',esc(T('tour.back'))),
+  3:()=>'<label for="aiPaste">'+esc(T('ai.step2'))+'</label><textarea id="aiPaste" rows="5" spellcheck="false" placeholder="'+esc(T('ai.paste'))+'"></textarea><p class="hint" role="alert" id="aiErr"></p>'+btn('aiCheck',esc(T('ai.check')),' pri')+btn('aiBack',esc(T('tour.back')))
+ }
+ const on=(id,f)=>{const b=$(id);if(b)b.onclick=f}
+ function step(n,msg=''){
   if(off())return
-  set.forEach(x=>x.disabled=false)
+  $('aiw-t').innerHTML=esc(T('ai.title'))+' <small>'+esc(T('tac.st.pos',{i:n,n:3}))+'</small>'
+  w.querySelectorAll('.aiBar i').forEach((x,i)=>x.classList.toggle('on',i<n))
+  $('aiStep').innerHTML=body[n]();say(msg)
+  w.querySelectorAll('#aiStep .seg button').forEach(b=>b.onclick=()=>{
+   if(b.dataset.scope)o.scope=b.dataset.scope;else o.depth=+b.dataset.depth
+   b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+  })
+  on('aiMake',make);on('aiSkip',()=>step(3));on('aiBack',()=>step(n===3&&o.text?2:1))
+  on('aiOld',()=>{w.__close();aiShow(G,old)})
+  on('aiShow',()=>{const t=$('aiText');t.hidden=!t.hidden;$('aiShow').setAttribute('aria-expanded',String(!t.hidden));bdShow()})
+  if(n===2){
+   $('aiText').value=o.text;$('aiShow').setAttribute('aria-expanded','false')
+   // Kopiert heißt: Der nächste Handgriff ist das Einfügen. Gesperrt heißt: Text zeigen, damit man ihn markieren kann.
+   on('aiCopy',async()=>{
+    const ok=await aiCopy(o.text,null,say)
+    if(off()||!$('aiText'))return
+    if(ok)return step(3,T('ai.copied'))
+    $('aiText').hidden=false;$('aiShow').setAttribute('aria-expanded','true');$('aiText').focus();$('aiText').select();bdShow()
+   })
+   $('aiCopy').focus({preventScroll:true})
+  }
+  if(n===3){
+   $('aiPaste').value=o.paste;$('aiPaste').oninput=()=>{o.paste=$('aiPaste').value;$('aiErr').textContent=''}
+   on('aiCheck',()=>{
+    const s=aiRead($('aiPaste').value,G)
+    if(s.err){say('');$('aiErr').textContent=T(s.err,{m:s.at||''});$('aiPaste').focus({preventScroll:true});bdShow();return}
+    aiStore(G,{s});w.__close();aiShow(G,s)
+   })
+  }
+  if(n!==2)$('aiw-t').focus({preventScroll:true})
+  bdShow()
+ }
+ async function make(){
+  const all=[...w.querySelectorAll('#aiStep button')];all.forEach(x=>x.disabled=true);$('aiw-t').focus({preventScroll:true})
+  let ok=false
+  try{ok=await aiLines(G,o.depth,p=>say(T('ai.calc',{p})),off)}catch(e){stErr(e)}
+  if(off())return
+  all.forEach(x=>x.disabled=false)
   if(!ok)return say(T('ai.noengine'))
-  G.pv=G.lines.map(x=>(x.e.pv||[]).slice(0,16));AI.lines.set(aiKey(G),G.lines);aiStore(G,{pv:G.pv})
-  const text=aiPrompt(G,depth,scope)
-  $('aiOut').innerHTML='<textarea id="aiText" rows="5" readonly spellcheck="false" aria-label="'+esc(T('ai.step1'))+'"></textarea><div class="rnActions"><button type="button" class="btn pri" id="aiCopy">'+esc(T('ai.copy'))+'</button></div>'
-  $('aiText').value=text;say(T('ai.ready'))
-  $('aiCopy').onclick=()=>aiCopy(text,$('aiText'),say)
-  $('aiCopy').focus({preventScroll:true});$('aiCopy').scrollIntoView({block:'nearest'})
+  G.pv=G.lines.map(x=>(x.e.pv||[]).slice(0,16));aiStore(G,{pv:G.pv})
+  o.text=aiPrompt(G,o.depth,o.scope);step(2)
  }
- $('aiCheck').onclick=()=>{
-  const s=aiRead($('aiPaste').value,G)
-  if(s.err){$('aiErr').textContent=T(s.err,{m:s.at||''});$('aiPaste').focus();return}
-  aiStore(G,{s});w.__close();aiShow(G,s)
- }
+ step(1)
 }
 async function aiCopy(text,area,say){
- try{await navigator.clipboard.writeText(text);say(T('ai.copied'))}
- catch(e){if(area){area.focus();area.select()}say(T('ai.manual'))}
+ try{await navigator.clipboard.writeText(text);say(T('ai.copied'));return true}
+ catch(e){if(area){area.focus();area.select()}say(T('ai.manual'));return false}
 }
 
 /* ---------- Ansicht am Brett ---------- */

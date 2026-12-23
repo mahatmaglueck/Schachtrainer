@@ -517,6 +517,15 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #zen .gbig .btn.big{min-width:0;padding:var(--sp-1);font-size:var(--fs-s);min-height:44px;box-shadow:none}
 #zen .gbig .btn.on{color:var(--acc);background:var(--acc-soft)}
 #zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
+/* Zugleiste der Partieanalyse: Mit dem Knopf zum Drehen passt sie erst ab 390 px in eine Zeile. */
+@media(max-width:389px){#znav{flex-wrap:wrap;justify-content:space-between}#znav .ztrack{order:-2;flex:1 1 calc(100% - 110px)}#znav .vlbl{order:-1}}
+/* KI-Erklärung: drei Schritte im Feld, jeder mit einer Hauptaktion */
+#aiStep{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}#aiw #aiStep p{margin:0}#aiw #aiState{margin:var(--sp-2) 0 0}
+.aiBar{display:flex;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3)}.aiBar i{flex:1;height:4px;border-radius:var(--r-pill);background:var(--line)}.aiBar i.on{background:var(--acc)}
+#aiw .bdH small{font-weight:var(--fw-r);color:var(--mute);white-space:nowrap}
+#aiStep .seg{display:flex;margin-top:var(--sp-1)}#aiStep .seg button{flex:1;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#aiStep>.btn{width:100%;white-space:normal;overflow-wrap:anywhere}
+#aiStep textarea{width:100%;box-sizing:border-box;padding:var(--sp-3);font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);resize:vertical}#aiStep textarea[hidden]{display:none}
 /* Der Browser darf keine Figur als Bezugspunkt fürs Rollen nehmen. Sonst springt die Seite beim Neuzeichnen, zum Beispiel nach der Umwandlung. */
 :is(#board,#zboard){overflow-anchor:none}
 /* Umwandlung auf dem Brett: ein Feld breit, mindestens 44 px, nie über den Rand */
