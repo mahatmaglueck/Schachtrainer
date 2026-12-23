@@ -1,0 +1,11 @@
+{
+ "name": "Theo",
+ "id": "theo",
+ "aussehen": "Senfgelber Pullover, Bleistift hinterm Ohr, Notizbuch.",
+ "spiel": "Der Coach aus der Hütte am Donnerpass. Findet echte Fehler, lobt gute Züge – sachlich und ausgewogen.",
+ "stimme": {
+  "voice_id": "M86UWlJXeRGijO9VCCo0",
+  "beschreibung": "A German man in his mid-thirties, native Standard German speaker, a chess trainer in a mountain hut. Clear, warm light baritone with a relaxed, honest, down-to-earth manner. Focused and quick-thinking, speaks calmly and then tightens with quiet excitement when he explains the decisive moment. Dry humor, friendly older-brother energy. Natural conversational audio drama acting, close-mic studio recording.",
+  "probe": "fes1-say"
+ }
+}

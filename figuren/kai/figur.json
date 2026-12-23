@@ -1,0 +1,12 @@
+{
+ "name": "Kai",
+ "id": "kai",
+ "aussehen": "Sturmgrauer Umhang, Schachuhr. Knapp, elektrisch.",
+ "elo": 1500,
+ "spiel": "Der Blitz vom Donnerpass. Sucht scharfe Stellungen und schlägt in einem einzigen Moment zu.",
+ "stimme": {
+  "voice_id": "XLJaoNbr768ugNy0Sewp",
+  "beschreibung": "Kai, a young man in his twenties in a storm-grey cloak, a lightning-fast chess player on a mountain pass in a German fairy-tale audio drama. Sharp, clear, tense male voice. Short clipped sentences, electric, cool and daring. Native Standard German, no accent. Clean studio recording.",
+  "probe": "[coldly] Du bist also der aus dem Dorf. Zehn Minuten. Wer zuerst blinzelt, verliert."
+ }
+}

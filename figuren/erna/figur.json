@@ -1,0 +1,11 @@
+{
+ "name": "Oma Erna",
+ "id": "erna",
+ "aussehen": "Gustavs Schwester, Brille, Schürze. Sagt „Kind“ und „mein Schatz“.",
+ "spiel": "Gustavs Schwester vom Dorfrand. Merkt, wenn eine Figur hängt, und lobt herzlich und oft.",
+ "stimme": {
+  "voice_id": "mszjixAol7ApvbAVze1f",
+  "beschreibung": "A German grandmother around seventy-five, native Standard German speaker, strict but deeply loving. Warm, slightly cracked alto with a lively melody, crisp consonants and a dry, teasing sense of humor. Speaks like someone who has raised a whole village: firm on the rules, soft at the end of the sentence, a smile always close to the surface. Unhurried kitchen-table tone, natural audio drama acting, close-mic studio recording.",
+  "probe": "dorf3-say"
+ }
+}

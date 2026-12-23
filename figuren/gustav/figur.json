@@ -1,0 +1,11 @@
+{
+ "name": "Gustav",
+ "id": "gustav",
+ "aussehen": "Blinder alter Schachspieler, runde dunkle Brille, Stock.",
+ "spiel": "Der blinde Dorfmeister von Bauernhain. Hört nur die ganz groben Patzer – und lobt fast alles.",
+ "stimme": {
+  "voice_id": "5jIdSiSSiohMO1UsAHnH",
+  "beschreibung": "A blind old German village chess player in his late seventies, native Standard German speaker. Low, weathered, slightly hoarse baritone with audible breath and small natural hesitations. Speaks slowly and quietly, close to the listener, like a grandfather sharing a secret by candlelight. Tender, a little unsure of himself, with a hidden smile and old sorrow underneath. Natural audio drama acting, intimate close-mic studio recording.",
+  "probe": "dorf1-say"
+ }
+}

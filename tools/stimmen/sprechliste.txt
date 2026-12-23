@@ -1,6 +1,6 @@
 # SPRECHLISTE - Hauptgeschichte, Saison, Narrenkalender und Prolog zum Vorlesen (Deutsch)
 # [Szene-Absatz]   1, 2, 3 = Absätze, out/lose/other = Ausgang, say = Satz der Lehrperson
-# figur: Text      Figuren stehen in stimmen.json. Wer keine eigene Stimme hat, wird vom Erzähler gelesen.
+# figur: Text      Name des Ordners in figuren/. Wer keine eigene Stimme hat, wird vom Erzähler gelesen.
 # [englisch]       Regieanweisung für die Stimme, wird nicht gesprochen.
 # Der Text folgt dem Bildschirm. Ausnahmen (Name des Spielers, Felder wie e4) nennt tests/vorlesen-browser.cjs.
 # Wer hier etwas ändert, muss den Absatz neu aufnehmen: tools/stimmen/aufnehmen.py.
@@ -17,7 +17,9 @@ erzaehler: Auch du sitzt fast jeden Abend hier. Und fast jeden Abend wartet Lott
 erzaehler: In der Ecke, wo das Licht nicht hinreicht, sitzt der blinde Gustav. Er spielt nie mehr. Er hört nur zu. Manche sagen, früher sei er der Beste weit und breit gewesen. Gefragt hat ihn nie jemand.
 
 [dorf1-4]
-erzaehler: [cheerfully] „Na? Eine Runde?“ Lotte stellt die Figuren auf, noch bevor du geantwortet hast. „Ich bin heute unschlagbar!“
+lotte: [cheerfully] Na? Eine Runde?
+erzaehler: Lotte stellt die Figuren auf, noch bevor du geantwortet hast.
+lotte: [giggles] Ich bin heute unschlagbar!
 
 [dorf1-out]
 erzaehler: [calmly] Die Figuren fallen um, die Partie ist vorbei. Lotte zählt schon die nächste. Aber in der dunklen Ecke hat jemand den Kopf gehoben – [softly] als hätte er einen Zug gehört, den er lange nicht mehr gehört hat.
@@ -93,7 +95,10 @@ erna: [warmly] Schau dir die Italienische Partie einmal an, mein Schatz – Zug 
 erzaehler: Als du ins Wirtshaus kommst, wird es still. Es hat sich herumgesprochen: Du warst bei Gustav. Und bei Erna. Und trägst seitdem etwas in der Tasche, das niemand sehen darf.
 
 [dorf4-2]
-erzaehler: Lotte sitzt am Fenstertisch, die Arme verschränkt. [seriously] „Du willst also zum Turm.“ Sie stellt die Figuren auf, diesmal langsam. „Dann musst du erst an mir vorbei. Ich lass dich nicht gehen, nur weil der Alte dich mag.“
+erzaehler: Lotte sitzt am Fenstertisch, die Arme verschränkt.
+lotte: [seriously] Du willst also zum Turm.
+erzaehler: Sie stellt die Figuren auf, diesmal langsam.
+lotte: Dann musst du erst an mir vorbei. Ich lass dich nicht gehen, nur weil der Alte dich mag.
 
 [dorf4-3]
 erzaehler: Das halbe Dorf drängt sich um den Tisch. Gustav sitzt in seiner Ecke und hat die Augen geschlossen, als würde er schlafen. Er schläft nicht.
@@ -102,11 +107,15 @@ erzaehler: Das halbe Dorf drängt sich um den Tisch. Gustav sitzt in seiner Ecke
 erzaehler: Erste Regel, denkst du. Figuren raus.
 
 [dorf4-out]
-erzaehler: Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand. [cheerfully] „Okay. Du darfst gehen. Aber du schreibst mir, wie der Turm von innen aussieht.“ Am nächsten Morgen bringt dich Erna bis zum Waldrand. Dort bleibt sie stehen.
+erzaehler: Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand.
+lotte: [cheerfully] Okay. Du darfst gehen. Aber du schreibst mir, wie der Turm von innen aussieht.
+erzaehler: Am nächsten Morgen bringt dich Erna bis zum Waldrand. Dort bleibt sie stehen.
 erna: [softly] Ab hier gehst du allein, Kind.
 
 [dorf4-other]
-erzaehler: Lotte räumt die Figuren ein. „Versprich mir eine Revanche, wenn du zurück bist!“ Gemeinsam geht ihr zum offenen Dorftor.
+erzaehler: Lotte räumt die Figuren ein.
+lotte: Versprich mir eine Revanche, wenn du zurück bist!
+erzaehler: Gemeinsam geht ihr zum offenen Dorftor.
 
 [dorf4-say]
 erna: [encouraging] Spiel die Partie zu Ende, Kind. Das Dorftor öffnet sich bei jedem Ergebnis.
@@ -117,17 +126,27 @@ erna: [encouraging] Spiel die Partie zu Ende, Kind. Das Dorftor öffnet sich bei
 erzaehler: Der Wald ist dichter, als er vom Dorf aus aussah. Nach einem halben Tag endet der Weg abrupt an einer Schlucht. Eine alte Holzbrücke schwankt im Wind. Davor steht ein Junge mit struppigen blonden Haaren, roter Weste und einem Holzschwert über der Schulter.
 
 [bru1-2]
-erzaehler: [shouting playfully] „Halt!“, ruft er. „Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.“ Er grinst. „Bisher hat das keiner.“
+ben: [shouting playfully] Halt!
+erzaehler: ruft er.
+ben: [proudly] Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.
+erzaehler: Er grinst.
+ben: Bisher hat das keiner.
 
 [bru1-3]
 erzaehler: Du greifst in die Tasche. Neben Gustavs Bauern knistert ein Zettel, den Erna dir heimlich eingesteckt hat:
 erna: [warmly] Wer stürmisch angreift, lässt hinten die Tür offen. Erst verteidigen, Kind. Dann zurückschlagen.
 
 [bru1-4]
-erzaehler: Ben hat dich beobachtet. „Was hast du da? Einen Glücksbringer?“ Du steckst den Bauern schnell weg. „Nur einen Bauern.“ – [dismissively] „Bauern“, sagt Ben verächtlich, „opfere ich zum Frühstück.“
+erzaehler: Ben hat dich beobachtet.
+ben: Was hast du da? Einen Glücksbringer?
+erzaehler: Du steckst den Bauern schnell weg. „Nur einen Bauern.“ –
+ben: [dismissively] Bauern,
+erzaehler: sagt Ben verächtlich,
+ben: opfere ich zum Frühstück.
 
 [bru1-out]
-erzaehler: Ben wirbelt sein Holzschwert herum. „Du hast geübt? Gut. Dann wird’s wenigstens spannend.“
+erzaehler: Ben wirbelt sein Holzschwert herum.
+ben: [impressed] Du hast geübt? Gut. Dann wird’s wenigstens spannend.
 
 [bru1-say]
 erna: [warmly] Zwei Rätsel, mein Schatz. Ben droht gern – und er verschenkt gern. Wer beides sieht, fällt nicht von der Brücke.
@@ -135,13 +154,19 @@ erna: [warmly] Zwei Rätsel, mein Schatz. Ben droht gern – und er verschenkt g
 # bru2
 
 [bru2-1]
-erzaehler: Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss. „Ich opfere, was ich will“, sagt er. „Bauern, Springer, egal. Hauptsache, dein König wackelt.“
+erzaehler: Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss.
+ben: [proudly] Ich opfere, was ich will,
+erzaehler: sagt er.
+ben: Bauern, Springer, egal. Hauptsache, dein König wackelt.
 
 [bru2-2]
 erzaehler: Die Brücke schaukelt bei jedem seiner Züge ein wenig mehr. Du spürst den Holzbauern durch den Stoff an deinem Bein. Erste Regel: Figuren raus. Zweite Regel: König in Sicherheit.
 
 [bru2-out]
-erzaehler: Ben sitzt auf den Planken und lacht. [laughing] „Du hast meinen Angriff einfach ausgehalten! Respekt.“ Er pfeift durch die Finger, und von der anderen Seite der Schlucht antwortet ein Pfiff. „Das war Theo, unten im Tal. Er trainiert alle, die zu Miras Festung wollen. Sag ihm, Ben schickt dich – dann musst du nicht erst beweisen, dass du was kannst.“
+erzaehler: Ben sitzt auf den Planken und lacht.
+ben: [laughing] Du hast meinen Angriff einfach ausgehalten! Respekt.
+erzaehler: Er pfeift durch die Finger, und von der anderen Seite der Schlucht antwortet ein Pfiff.
+ben: Das war Theo, unten im Tal. Er trainiert alle, die zu Miras Festung wollen. Sag ihm, Ben schickt dich – dann musst du nicht erst beweisen, dass du was kannst.
 
 [bru2-say]
 erna: [mischievously] Nimm seine Geschenke an, wenn sie nichts kosten – und dann mach die Tür zu.
@@ -176,13 +201,20 @@ theo: Ein Endspiel: Bring den Bauern durch. Mira tauscht alles ab – am Ende en
 # fes2
 
 [fes2-1]
-erzaehler: Das Tor öffnet sich knarrend. Mira steht dahinter, ein großer runder Holzschild an ihrem Arm, der braune Zopf über der Schulter. [calmly, slowly] „Ich habe keine Eile“, sagt sie ruhig. „Du?“
+erzaehler: Das Tor öffnet sich knarrend. Mira steht dahinter, ein großer runder Holzschild an ihrem Arm, der braune Zopf über der Schulter.
+mira: [calmly, slowly] Ich habe keine Eile,
+erzaehler: sagt sie ruhig.
+mira: Du?
 
 [fes2-2]
 erzaehler: Ihr spielt im Innenhof. Sie tauscht Springer gegen Springer, Läufer gegen Läufer. Der Nebel kriecht über die Mauern. Theo sitzt am Rand und schreibt nicht mit. Das ist das erste Mal.
 
 [fes2-out]
-erzaehler: Mira senkt ihren Schild. „Du warst geduldiger als ich. Das passiert selten.“ Sie zeigt auf die Berge. „Am Donnerpass wartet Kai. Und Kai ist alles, nur nicht geduldig.“ Theo steht auf und klappt den Stuhl zusammen.
+erzaehler: Mira senkt ihren Schild.
+mira: Du warst geduldiger als ich. Das passiert selten.
+erzaehler: Sie zeigt auf die Berge.
+mira: Am Donnerpass wartet Kai. Und Kai ist alles, nur nicht geduldig.
+erzaehler: Theo steht auf und klappt den Stuhl zusammen.
 theo: [warmly] Ich komm mit. Den Pass geht man nicht allein.
 
 [fes2-say]
@@ -218,13 +250,19 @@ theo: Zwei schnelle Rätsel. Kai lebt von Gabeln und Fesselungen – finde sie v
 erzaehler: [tense] Der Himmel ist schwarz, als du die Passhöhe erreichst. Auf einem flachen Felsen steht ein Brett, daneben eine Schachuhr. Kai lehnt dagegen, den sturmgrauen Umhang um die Schultern.
 
 [gew2-2]
-erzaehler: „Du bist also der aus dem Dorf.“ Ein Blitz zuckt über den Grat. [coldly] „Zehn Minuten. Wer zuerst blinzelt, verliert.“
+kai: Du bist also der aus dem Dorf.
+erzaehler: Ein Blitz zuckt über den Grat.
+kai: [coldly] Zehn Minuten. Wer zuerst blinzelt, verliert.
 
 [gew2-3]
 erzaehler: Der Donner rollt. Kai drückt die Uhr.
 
 [gew2-out]
-erzaehler: Als der Regen nachlässt, kippt Kai seinen König um. „Ich hab dich unterschätzt“, murmelt er. Dann zeigt er nach Westen. „Der Weg zum Turm führt unter dem Berg hindurch.“ Theo bleibt an der Hütte stehen.
+erzaehler: Als der Regen nachlässt, kippt Kai seinen König um.
+kai: Ich hab dich unterschätzt,
+erzaehler: murmelt er. Dann zeigt er nach Westen.
+kai: Der Weg zum Turm führt unter dem Berg hindurch.
+erzaehler: Theo bleibt an der Hütte stehen.
 theo: [softly] Weiter gehe ich nicht. Da unten brauchst du jemanden, der genauer hinsieht als ich. Frag in der alten Bibliothek nach Fridolin. [chuckles] Und erschrick nicht – er ist so freundlich, wie er aussieht.
 
 [gew2-say]
@@ -282,14 +320,18 @@ fridolin: [seriously] Er wartet auf Ihre alten Fehler. Machen Sie keinen davon. 
 erzaehler: Hinter der Höhle beginnt eine endlose Allee aus Pappeln. Ganz am Ende, winzig klein, siehst du zum ersten Mal den Turm. [softly] Er ist schwärzer, als Gustav ihn beschrieben hat.
 
 [weg1-2]
-erzaehler: Auf einem Meilenstein sitzt eine junge Frau mit dunklem Bob und olivgrüner Wanderjacke, eine Karte auf den Knien, einen Kompass an einer Kette. „Ich bin Vera“, sagt sie. „Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt.“
+erzaehler: Auf einem Meilenstein sitzt eine junge Frau mit dunklem Bob und olivgrüner Wanderjacke, eine Karte auf den Knien, einen Kompass an einer Kette.
+vera: Ich bin Vera,
+erzaehler: sagt sie.
+vera: Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt.
 
 [weg1-3]
 erzaehler: Fridolin räuspert sich.
 fridolin: [formal] Vera gewinnt nicht mit einem Schlag, sondern mit hundert kleinen Schritten. Kennen Sie Ihre Eröffnungen wirklich? Oder nur ungefähr?
 
 [weg1-out]
-erzaehler: Vera faltet ihre Karte zusammen. „Gut vorbereitet. Dann lass uns ein Stück gemeinsam gehen.“
+erzaehler: Vera faltet ihre Karte zusammen.
+vera: Gut vorbereitet. Dann lass uns ein Stück gemeinsam gehen.
 
 [weg1-say]
 fridolin: Vera eröffnet mit dem Damengambit. Spielen Sie die ersten drei Züge mit Schwarz ohne Hilfe.
@@ -297,13 +339,18 @@ fridolin: Vera eröffnet mit dem Damengambit. Spielen Sie die ersten drei Züge 
 # weg2
 
 [weg2-1]
-erzaehler: Unter der letzten Pappel stellt Vera ein Brett auf einen Baumstumpf. Die Abendsonne wirft lange Schatten. „Ich spiele nicht auf Fallen“, sagt sie. „Ich spiele auf gute Felder. Am Ende hast du einfach keine mehr.“
+erzaehler: Unter der letzten Pappel stellt Vera ein Brett auf einen Baumstumpf. Die Abendsonne wirft lange Schatten.
+vera: Ich spiele nicht auf Fallen,
+erzaehler: sagt sie.
+vera: Ich spiele auf gute Felder. Am Ende hast du einfach keine mehr.
 
 [weg2-2]
 erzaehler: Neben euch tickt ihre Uhr. Hinter ihr, so nah wie nie, ragt der schwarze Turm in den Himmel.
 
 [weg2-out]
-erzaehler: Vera lächelt und legt dir ihren Kompass in die Hand. „Du brauchst ihn nicht mehr – aber nimm ihn trotzdem.“ Fridolin verabschiedet sich mit einer knappen Verbeugung.
+erzaehler: Vera lächelt und legt dir ihren Kompass in die Hand.
+vera: Du brauchst ihn nicht mehr – aber nimm ihn trotzdem.
+erzaehler: Fridolin verabschiedet sich mit einer knappen Verbeugung.
 fridolin: [solemnly] Ab hier zählt nur noch, was Sie gelernt haben.
 erzaehler: Am Tor des Turms wartet jemand in einem dunkelblauen Mantel – mit einem Brief in der Hand.
 
@@ -345,19 +392,33 @@ irina: [sternly] Lucena. Einmal. Sauber. Wer die Brücke nicht bauen kann, kommt
 erzaehler: [quietly, solemn] Ganz oben im Turm ist es still. Ein einziger Raum, ein einziges Brett, und dahinter eine Gestalt in nachtblauer Kapuzenrobe. Am Finger ein Ring mit dunkelrotem Stein.
 
 [turm2-2]
-erzaehler: Du stellst Gustavs Holzbauern neben das Brett. Turmalin sieht ihn lange an. [softly, solemn] „Die Kerbe“, sagt er leise. „Die hat er sich damals mit dem Fingernagel gemacht, während er nachgedacht hat. Vierzig Jahre.“
+erzaehler: Du stellst Gustavs Holzbauern neben das Brett. Turmalin sieht ihn lange an.
+turmalin: [softly, solemn] Die Kerbe,
+erzaehler: sagt er leise.
+turmalin: Die hat er sich damals mit dem Fingernagel gemacht, während er nachgedacht hat. Vierzig Jahre.
 
 [turm2-3]
-erzaehler: „Du bist weit gekommen“, sagt Turmalin. Seine Stimme ist ruhig, fast freundlich. „Von Bauernhain bis hierher. Das haben nicht viele geschafft.“ Irina stellt die Uhr auf den Tisch. Fünfzehn Minuten.
+turmalin: Du bist weit gekommen,
+erzaehler: sagt Turmalin. Seine Stimme ist ruhig, fast freundlich.
+turmalin: Von Bauernhain bis hierher. Das haben nicht viele geschafft.
+erzaehler: Irina stellt die Uhr auf den Tisch. Fünfzehn Minuten.
 
 [turm2-4]
-erzaehler: Alles um dich herum wird dunkel und still – nur das Brett bleibt. [calmly, solemn] „Du musst nicht gewinnen“, sagt Turmalin. „Du musst nur alles zeigen, was du gelernt hast. Und keinen Bauern hängen lassen.“
+erzaehler: Alles um dich herum wird dunkel und still – nur das Brett bleibt.
+turmalin: [calmly, solemn] Du musst nicht gewinnen,
+erzaehler: sagt Turmalin.
+turmalin: Du musst nur alles zeigen, was du gelernt hast. Und keinen Bauern hängen lassen.
 
 [turm2-out]
-erzaehler: Turmalin legt den König sanft aufs Brett. Lange sagt niemand etwas. Dann nimmt er Gustavs Bauern, dreht ihn zwischen den Fingern und gibt ihn dir zurück. [softly, solemn] „Bring ihn heim. Sag ihm, es ist zu Ende gespielt.“ Den Ring legt er daneben. „Der Turm gehört jetzt auch dir.“
+erzaehler: Turmalin legt den König sanft aufs Brett. Lange sagt niemand etwas. Dann nimmt er Gustavs Bauern, dreht ihn zwischen den Fingern und gibt ihn dir zurück.
+turmalin: [softly, solemn] Bring ihn heim. Sag ihm, es ist zu Ende gespielt.
+erzaehler: Den Ring legt er daneben.
+turmalin: [softly] Der Turm gehört jetzt auch dir.
 
 [turm2-lose]
-erzaehler: Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich – vor dir und vor dem kleinen Holzbauern. [respectfully] „Du hast keinen hängen lassen, den man nicht verteidigen konnte. Komm wieder, wann immer du willst – die Tür bleibt offen.“ Irina legt dir die Hand auf die Schulter.
+erzaehler: Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich – vor dir und vor dem kleinen Holzbauern.
+turmalin: [respectfully] Du hast keinen hängen lassen, den man nicht verteidigen konnte. Komm wieder, wann immer du willst – die Tür bleibt offen.
+erzaehler: Irina legt dir die Hand auf die Schulter.
 irina: [softly] Gut gespielt,
 erzaehler: sagt sie. Es ist das erste Mal.
 
@@ -433,7 +494,8 @@ erna: [chuckles] Jetzt weißt du, wo die Enten schwimmen.
 erna: [warmly] Enten schwimmen gern ungeschützt herum, Kind. Such zweimal die, die keiner bewacht.
 
 [nq2-1]
-erzaehler: Lotte drückt auf ihre Dame-Ente. QUIETSCH. [excited] „Wer mehr Enten fängt, gewinnt!“
+erzaehler: Lotte drückt auf ihre Dame-Ente. QUIETSCH.
+lotte: [excited] Wer mehr Enten fängt, gewinnt!
 
 [nq2-out]
 erzaehler: Lotte quietscht beleidigt mit allen Enten gleichzeitig. Du bekommst den Quietsch-Sticker.
@@ -489,7 +551,9 @@ fridolin: Lassen Sie sich nicht verwirren. Zentrum, Entwicklung, Königssicherhe
 # kissen
 
 [nk1-1]
-erzaehler: Ben stürmt mit zwei Kissen ins Wirtshaus. [excited] „Kissenschlacht! Heute wird geschlagen, was das Zeug hält!“ Erna seufzt und hebt eine Feder vom Brett.
+erzaehler: Ben stürmt mit zwei Kissen ins Wirtshaus.
+ben: [excited] Kissenschlacht! Heute wird geschlagen, was das Zeug hält!
+erzaehler: Erna seufzt und hebt eine Feder vom Brett.
 
 [nk1-out]
 erzaehler: Erna schüttelt die Federn aus ihrem Haar.
@@ -499,7 +563,8 @@ erna: Jetzt du.
 erna: [warmly] Wer gut schlagen will, muss wissen, was ungeschützt herumliegt, Kind. Zwei Rätsel.
 
 [nk2-1]
-erzaehler: Ben stellt die Figuren auf, die Kissen griffbereit. „Jeder Schlagzug ein Kissen!“
+erzaehler: Ben stellt die Figuren auf, die Kissen griffbereit.
+ben: [excited] Jeder Schlagzug ein Kissen!
 
 [nk2-out]
 erzaehler: Ben liegt unter einem Federberg und lacht. Du bekommst den Kissen-Sticker.
@@ -520,7 +585,10 @@ erzaehler: Die Schildkröte ist zwei Meter weitergekommen. Theo ist zufrieden.
 theo: Ein Endspiel in Ruhe, Zug um Zug. Wer langsam spielt, spielt genau.
 
 [ns2-1]
-erzaehler: Vera kommt den Weg entlang, ohne Eile. „Heute spielen wir lang“, sagt sie. „Wer zuerst die Geduld verliert, verliert.“
+erzaehler: Vera kommt den Weg entlang, ohne Eile.
+vera: Heute spielen wir lang,
+erzaehler: sagt sie.
+vera: Wer zuerst die Geduld verliert, verliert.
 
 [ns2-out]
 erzaehler: Die Schildkröte ist am Ziel – und du auch. Du bekommst den Schildkröten-Sticker.
@@ -543,7 +611,9 @@ theo: [calmly] Ruhig bleiben. Jetzt kommt Kai.
 theo: Wenn es brennt: erst atmen, dann verteidigen. Drei Verteidigungsaufgaben.
 
 [nn2-1]
-erzaehler: Kai stellt die Uhr auf drei Minuten. „Panik?“, grinst er.
+erzaehler: Kai stellt die Uhr auf drei Minuten.
+kai: Panik?
+erzaehler: grinst er.
 
 [nn2-out]
 erzaehler: Du hast nicht in Panik gespielt. Kai nickt anerkennend. Du bekommst den Ruhe-Sticker.
@@ -554,7 +624,11 @@ theo: Eine Blitzpartie gegen Kai, 3 Minuten plus 2 Sekunden. Spiel sie einfach z
 # welt
 
 [nw1-1]
-erzaehler: Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm. [calmly, solemn] „Einmal im Jahr“, sagt er, „spiele ich gegen jeden, der sich traut.“ Irina steht schon neben dir.
+erzaehler: Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm.
+turmalin: [calmly, solemn] Einmal im Jahr,
+erzaehler: sagt er,
+turmalin: spiele ich gegen jeden, der sich traut.
+erzaehler: Irina steht schon neben dir.
 
 [nw1-out]
 erzaehler: Irina nickt einmal. Das reicht.
@@ -566,10 +640,14 @@ irina: [firmly] Zwei Matt-in-zwei zum Aufwärmen. Gegen Turmalin brauchst du ein
 erzaehler: Turmalin spielt an zwölf Brettern gleichzeitig. Bei dir bleibt er etwas länger stehen.
 
 [nw2-out]
-erzaehler: Turmalin reicht dir die Hand. „Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.
+erzaehler: Turmalin reicht dir die Hand.
+turmalin: Bis nächstes Jahr.
+erzaehler: Du bekommst den Weltschachtag-Sticker.
 
 [nw2-lose]
-erzaehler: Turmalin reicht dir trotzdem die Hand. „Du hast dich getraut. Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.
+erzaehler: Turmalin reicht dir trotzdem die Hand.
+turmalin: Du hast dich getraut. Bis nächstes Jahr.
+erzaehler: Du bekommst den Weltschachtag-Sticker.
 
 [nw2-say]
 irina: Spiel gegen Turmalin. Gewinnen musst du nicht – aber gib alles.
@@ -589,10 +667,15 @@ erzaehler: Gustav schnarcht zufrieden.
 gustav: [lazily] Drei Matt-in-eins. Ein Zug, fertig, Hängematte.
 
 [nf2-1]
-erzaehler: Mira hat einen Liegestuhl mitgebracht. „Ich will heute früh fertig sein“, sagt sie. „Du auch?“
+erzaehler: Mira hat einen Liegestuhl mitgebracht.
+mira: Ich will heute früh fertig sein,
+erzaehler: sagt sie.
+mira: Du auch?
 
 [nf2-out]
-erzaehler: Mira gähnt. „Schon vorbei? Perfekt.“ Du bekommst den Faulpelz-Sticker.
+erzaehler: Mira gähnt.
+mira: Schon vorbei? Perfekt.
+erzaehler: Du bekommst den Faulpelz-Sticker.
 
 [nf2-say]
 gustav: Gewinn gegen Mira in höchstens 30 Zügen. Dann ab in die Hängematte.
@@ -648,7 +731,9 @@ fridolin: Spielen Sie gegen Ihren Schatten. Das Ergebnis ist zweitrangig – ste
 # einhorn
 
 [ne1-1]
-erzaehler: Lotte hat jedem Springer ein Papierhorn aufgeklebt. „Einhörner!“, ruft sie. Gustav lacht:
+erzaehler: Lotte hat jedem Springer ein Papierhorn aufgeklebt.
+lotte: [excited] Einhörner!
+erzaehler: ruft sie. Gustav lacht:
 gustav: [laughing] Dann zeig mal, wie Einhörner gabeln.
 
 [ne1-out]
@@ -659,7 +744,8 @@ gustav: Bereit?
 gustav: [chuckles] Drei Gabeln. Am liebsten mit dem Springer – äh, Einhorn.
 
 [ne2-1]
-erzaehler: Lotte stellt ihre Einhörner auf. „Meine sind die schönsten!“
+erzaehler: Lotte stellt ihre Einhörner auf.
+lotte: [giggles] Meine sind die schönsten!
 
 [ne2-out]
 erzaehler: Lotte schenkt dir ein Papierhorn. Du bekommst den Einhorn-Sticker.
@@ -682,7 +768,8 @@ erzaehler: Die erste Socke ist fertig. Sie passt Ben.
 erna: [warmly] Ein Endspiel, Kind: Dame gegen König. Masche für Masche zum Matt.
 
 [no2-1]
-erzaehler: Ben will die Socken – aber nur, wenn du ihn schlägst. „Sonst behalte ich meine kalten Füße!“
+erzaehler: Ben will die Socken – aber nur, wenn du ihn schlägst.
+ben: Sonst behalte ich meine kalten Füße!
 
 [no2-out]
 erzaehler: Ben trägt zwei verschiedene Socken und ist sehr glücklich. Du bekommst den Socken-Sticker.
@@ -719,12 +806,16 @@ erna: Das nennt man Zugzwang. Und jetzt suchen wir Lotte.
 erna: Im Schach gibt es keinen freien Tag, Kind. Wer am Zug ist, muss ziehen – auch wenn er lieber liegen bliebe. Bring den Bauern durch: Stell dich dem König gegenüber, bis er ausweichen muss.
 
 [nb2-1]
-erzaehler: Lotte liegt im Wirtshaus quer über drei Stühlen, die Bettdecke bis zur Nase, das Schachbrett auf dem Bauch. [yawning] „Heute muss niemand irgendwas“, gähnt sie. „Steht in der Zeitung.“
+erzaehler: Lotte liegt im Wirtshaus quer über drei Stühlen, die Bettdecke bis zur Nase, das Schachbrett auf dem Bauch.
+lotte: [yawning] Heute muss niemand irgendwas,
+erzaehler: gähnt sie.
+lotte: Steht in der Zeitung.
 
 [nb2-2]
 erzaehler: Gustav tippt mit dem Stock gegen das dunkle Fenster.
 gustav: [seriously] Die Nacht hört nicht auf, Lotte. Ohne Züge geht die Sonne nicht auf. Und ohne Sonne kommt das neue Jahr nicht.
-erzaehler: Lotte blinzelt über den Deckenrand. „Na gut. Eine Partie. Aber dein König bleibt auch im Bett – das ist jetzt Gesetz.“
+erzaehler: Lotte blinzelt über den Deckenrand.
+lotte: Na gut. Eine Partie. Aber dein König bleibt auch im Bett – das ist jetzt Gesetz.
 
 [nb2-out]
 erzaehler: [warmly] Mit deinem letzten Zug tickt die Dorfuhr wieder. Hinter den Hügeln wird der Himmel hell – ein kleines bisschen früher als gestern. Von heute an werden die Tage wieder länger. Lotte schüttelt ihr Kissen auf, ganz freiwillig. Du bekommst den Schlafmützen-Sticker.

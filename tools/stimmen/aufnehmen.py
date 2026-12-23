@@ -6,6 +6,7 @@
   python3 tools/stimmen/aufnehmen.py --los            nimmt alles auf, was fehlt
   python3 tools/stimmen/aufnehmen.py --los --neu dorf1-4   nimmt diesen Absatz noch einmal auf
 
+Zu jeder Figur gehört eine Stimmprobe (figuren/<Name>/stimmprobe.mp3). Fehlt sie, zählt sie als offener Absatz „probe-<Name>“.
 Der Schlüssel kommt aus der Umgebungsvariable ELEVENLABS_API_KEY und gehört nie ins Repo.
 Jede Anfrage kostet Guthaben. Deshalb: nichts doppelt, kein zweiter Versuch, beim ersten Fehler Schluss.
 Die App liest audio/de/aufnahmen.json beim Öffnen, neu gebaut werden muss nichts.
@@ -28,6 +29,10 @@ def hole(koerper, form, key):
         return a.read()
 
 
+def ziel(k):
+    return L.FIGUREN / k[6:] / "stimmprobe.mp3" if k.startswith("probe-") else L.AUDIO / f"{k}.mp3"
+
+
 def main(argv=None, hole=hole):
     p = argparse.ArgumentParser(description="Sprechliste aufnehmen")
     p.add_argument("was", nargs="*", help="Szenen (dorf1) oder Absätze (dorf1-4), leer oder „alles“ = alles")
@@ -37,17 +42,20 @@ def main(argv=None, hole=hole):
     # GitHub ersetzt ein leeres Feld durch die Vorgabe, deshalb gibt es ein Wort dafür.
     if a.was == ["alles"]:
         a.was = []
-    alle, b, da = L.lesen(), L.besetzung(), L.aufgenommen()
+    liste, b, da = L.lesen(), L.besetzung(), L.aufgenommen()
+    proben = {f"probe-{n}": t for n, t in L.proben().items()}
+    alle = {**liste, **proben}
+    vorhanden = set(da) | {k for k in proben if ziel(k).is_file()}
     fremd = [w for w in a.was if not any(w in (k, k.split("-")[0]) for k in alle)]
     if fremd:
         sys.exit("Nicht in der Sprechliste: " + ", ".join(fremd))
     if a.neu and not a.was:
         sys.exit("--neu nur mit Szene oder Absatz, sonst würde alles noch einmal bezahlt.")
-    offen = [k for k in alle if (not a.was or k in a.was or k.split("-")[0] in a.was) and (a.neu or k not in da)]
+    offen = [k for k in alle if (not a.was or k in a.was or k.split("-")[0] in a.was) and (a.neu or k not in vorhanden)]
     zeichen = {k: sum(len(t) for _, t in alle[k]) for k in offen}
     for k in offen:
         print(f"{k:12} {zeichen[k]:5} Zeichen  {', '.join(dict.fromkeys(f for f, _ in alle[k]))}")
-    print(f"{len(offen)} Absätze, {sum(zeichen.values())} Zeichen, vorhanden: {len(da)} von {len(alle)}")
+    print(f"{len(offen)} Absätze, {sum(zeichen.values())} Zeichen, vorhanden: {len(vorhanden)} von {len(alle)}")
     if not a.los or not offen:
         return
     key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
@@ -64,8 +72,9 @@ def main(argv=None, hole=hole):
             sys.exit(f"{k}: keine Antwort ({e}). Vor einem neuen Versuch im ElevenLabs-Verlauf nachsehen.")
         if len(ton) < 1000 or not (ton[:3] == b"ID3" or ton[0] == 0xFF):
             sys.exit(f"{k}: Antwort ist keine MP3-Datei.")
-        (L.AUDIO / f"{k}.mp3").write_bytes(ton)
-        stand[k] = L.summe(alle[k], b)
+        ziel(k).write_bytes(ton)
+        if k in liste:
+            stand[k] = L.summe(alle[k], b)
         # Nach jedem Absatz sichern: Bezahltes geht bei einem Abbruch nicht verloren.
         L.schreiben(stand)
         print("fertig:", k, flush=True)

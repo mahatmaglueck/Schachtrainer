@@ -1,5 +1,5 @@
-IMG/HERO - Bilder der Reise
-Sinn: Figuren, Orte und Karten der Geschichte. Keine Symbole für Knöpfe.
-Liest aus: nichts.
+IMG/HERO - Bilder der Reise (erzeugt)
+Sinn: Figuren, Orte und Karten der Geschichte, flach für die App. Keine Symbole für Knöpfe.
+Liest aus: figuren/<Name>/*.jpg und quests/*.jpg, kopiert von src/build.py.
 Genutzt von: src/app/, lib/Controller/ und über einen Verweis engine/app/static/.
-Regel: Nicht umbenennen. Vor dem Einchecken verkleinern (Porträt 256 px, Szene 1000 x 667).
+Regel: Hier nichts ändern. Bilder in figuren/ oder quests/ austauschen, dann python3 src/build.py.

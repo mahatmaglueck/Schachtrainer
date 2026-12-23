@@ -21,7 +21,7 @@ module.exports=async function vorlesen(browser,out){
   const spoken={};let id;for(const line of fs.readFileSync(path.join(__dirname,'../tools/stimmen/sprechliste.txt'),'utf8').split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
   // Die Aufnahme kennt keinen Namen und liest keine Zugkürzel.
   const other=['dorf1-2','dorf1-4','dorf2-5','dorf4-1','turm2-3','win1-3','win2-say','np1-say','nv2-1','pro1-1','pro2-1']
-  const {p}=await open(390,'light'),flat=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“]/g,'')
+  const {p}=await open(390,'light'),flat=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“]/g,'').replace(/([!?]),/g,'$1')
   try{
    const seen=await p.evaluate(()=>{const o={};for(const s of HSTEPS){s.story.forEach((t,i)=>o[s.k+'-'+(i+1)]=t);for(const e in VL_END)if(s[e])o[s.k+'-'+VL_END[e]]=s[e];o[s.k+'-say']=s.task.say}
     const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i];return o})

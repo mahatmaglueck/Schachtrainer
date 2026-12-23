@@ -1,0 +1,10 @@
+{
+ "name": "Erzähler",
+ "id": null,
+ "aussehen": "Führt durch die Geschichte. Kein Bild.",
+ "stimme": {
+  "voice_id": "7IGbSwOGmLhPQ20MRU4j",
+  "beschreibung": "A German audiobook storyteller in his mid-fifties, native Standard German speaker. Rich, warm, slightly smoky baritone with a wide expressive range. Tells a fairy-tale adventure to children and adults by the fireplace: relaxed pace, meaningful pauses, quiet amusement, a sense of wonder and gentle suspense. Vivid melody that changes with the scene. Close, intimate, high-quality audiobook studio recording.",
+  "probe": "dorf1-1"
+ }
+}
