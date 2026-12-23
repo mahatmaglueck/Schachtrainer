@@ -50,7 +50,7 @@ try{tvCoSel()}catch(e){stErr(e)}
 $('tvf').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
 function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"')||t.startsWith('<p ')?t:`<p class="clamp">${t}</p>`}${extra||''}</div></div>`}
-function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender();else renderTrainer()}
+function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
  const key=tKey(),l=TS.msgs.filter(m=>m.key==key),a=l[l.length-1],u=l.filter(m=>m.role=='user').pop();if(!a)return;
@@ -106,11 +106,11 @@ function renderCoaches(){
   <span class="bars"><span>Lob</span><span class="bar l"><i data-ui="width" style="--ui-width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i data-ui="width" style="--ui-width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
  $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute'||view=='training')tdRender()});
 }
-function openCoaches(){renderCoaches();$('coachw').classList.remove('hide');document.body.classList.add('modal-on')}
-function closeCoaches(){$('coachw').classList.add('hide');document.body.classList.remove('modal-on');coUi()}
+function openCoaches(){renderCoaches();personBox('coach',trRaw('Trainer wählen'),[$('cobody')],coUi)}
+function closeCoaches(){if(personOpen('coach'))$('personw').__close()}
 $('coon').onchange=e=>{if(e.target.checked){e.target.checked=CO.on;openCoaches()}else{CO.on=false;ls.set('ot-coach-on','0');CO.arrows=[];CO.wait=false;coSay('');draw()}};
-$('zexpo').onclick=()=>{$('zmenu').classList.add('hide');$('expw').classList.remove('hide');document.body.classList.add('modal-on')};$('expx').onclick=()=>{$('expw').classList.add('hide');document.body.classList.remove('modal-on')};$('expw').onclick=e=>{if(e.target.id=='expw')$('expx').click()};
-$('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add('hide');openCoaches()};coMenu();$('cowx').onclick=closeCoaches;$('cowoff').onclick=()=>{CO.on=false;ls.set('ot-coach-on','0');closeCoaches();coSay('');draw();coMenu()};
+$('zexpo').onclick=()=>{$('zmenu').classList.add('hide');pgBind($('expw'),document.activeElement,null,$('expx'))};
+$('cochg').onclick=openCoaches;$('zcoach').onclick=()=>{$('zmenu').classList.add('hide');openCoaches()};coMenu();$('cowoff').onclick=()=>{CO.on=false;ls.set('ot-coach-on','0');closeCoaches();coSay('');draw();coMenu()};
 function botTipReady(){
  return !!game&&CO.pendingTip?.game===game&&CO.pendingTip.fen===game.fen()&&CO.pendingTip.coach===coach().id
 }

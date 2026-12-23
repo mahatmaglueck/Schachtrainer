@@ -45,10 +45,12 @@ module.exports=async function today(browser,out){
    // Die Länge hängt an den Reihen, nicht an der Schrift des Rechners: jede Gruppe bleibt eine einzige Reihe, egal wie viele Einträge sie hat.
    const rows=()=>p.evaluate(()=>[...document.querySelectorAll('#today .tdShelf')].map(s=>new Set([...s.children].map(c=>Math.round(c.getBoundingClientRect().top))).size))
    assert.deepEqual(await rows(),[1,1,1],'Karten stehen nebeneinander')
-   const tall=()=>p.evaluate(()=>document.querySelector('#tdBrief').getBoundingClientRect().height),before=await tall()
-   await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');for(let i=0;i<6;i++)s.append(s.lastElementChild.cloneNode(true))});assert.equal(await tall(),before,'Mehr Einträge machen die Seite nicht länger')
-   await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');s.style.flexWrap='wrap'});assert.ok((await rows()).some(n=>n>1),'Die Messung erkennt eine umbrechende Liste')
-   await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');s.style.flexWrap='';for(let i=0;i<6;i++)s.lastElementChild.remove()})
+   // In einem Zug: Zeichnet „Heute“ zwischendurch neu, wären die angehängten Karten sonst schon weg.
+   assert.deepEqual(await p.evaluate(()=>{
+    const box=document.querySelector('#tdBrief'),s=box.querySelector('.tdShelf'),tall=()=>box.getBoundingClientRect().height,rows=()=>new Set([...s.children].map(c=>Math.round(c.getBoundingClientRect().top))).size
+    const before=tall(),extra=Array.from({length:6},()=>s.lastElementChild.cloneNode(true));s.append(...extra)
+    const same=tall()===before;s.style.flexWrap='wrap';const wraps=rows()>1;s.style.flexWrap='';extra.forEach(x=>x.remove())
+    return{same,wraps,back:tall()===before}}),{same:true,wraps:true,back:true},'Mehr Einträge machen die Seite nicht länger, die Messung erkennt eine umbrechende Liste')
    await shot('reihen')
    // Gegenprobe: zweiter goldener Knopf und überlaufender Text fallen auf
    await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('[data-td=week] b').style.cssText='display:block;width:2000px'})

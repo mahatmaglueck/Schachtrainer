@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=a97d6f7e53">
+<link rel="stylesheet" href="__STCSS__?v=1d05f52733">
 </head><body><main>
 
 <div class="head" id="head">
@@ -47,12 +47,6 @@
    </div>
    <div id="gchatoff"></div>
   </div>
- </div>
- <div class="zsheet hide" id="zlogsheet">
-  <div class="zsh"><b>Protokoll</b><span class="hint" id="glogn"></span><button class="zbtn zclose" aria-label="Protokoll schließen"><span data-symbol="x"></span></button></div>
-  <p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
-  <div id="glog" class="glog"></div>
-  <div class="row"><button class="btn" id="glogcopy">Protokoll kopieren</button></div>
  </div>
 </div>
 
@@ -128,6 +122,7 @@
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
+  <div id="bdTool" class="hide"></div>
   <section id="mtTools" class="hide"></section>
   <section class="mtchat hide"  id="mtchat" aria-labelledby="mtchath"></section>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
@@ -210,7 +205,13 @@
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
-<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen"><span data-symbol="x"></span></button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<section id="zlogsheet" class="pg hide" aria-labelledby="zlogtitle"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
+ <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
+ <p class="hint" id="glogn"></p>
+ <div id="glog" class="glog"></div>
+ <button type="button" class="btn" id="glogcopy">Protokoll kopieren</button></div>
+</div></section>
 <section id="impw" class="pg hide" aria-labelledby="imptitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="impx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="imptitle">Partien importieren</h2>
  <div class="ced-b">
@@ -263,14 +264,14 @@
  </div>
  <div class="ced-f"><button class="btn" id="ngno">Abbrechen</button><button class="btn pri" id="nggo" data-ui="grow">Los geht's</button></div>
 </div></div>
-<div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
- <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
- <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
- <div class="ced-b hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
- <div class="ced-f" id="pkfoot"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
+<div class="hide"><div id="pkbody">
+ <div id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
+ <div class="hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
+ <div class="askBtns" id="pkfoot"><button type="button" class="btn" id="pknew">+ Eigenen Gegner</button><button type="button" class="btn" id="pkbot">+ Spieler nachbauen</button></div>
 </div></div>
-<div id="expw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="expwt"><div class="ced">
- <div class="ced-h"><b id="expwt">Eröffnung exportieren &amp; Optionen</b><button class="zbtn" id="expx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
+<div class="hide"><div id="cobody"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div><div class="askBtns"><button type="button" class="btn" id="cowoff">Ohne Trainer</button></div></div></div>
+<section id="expw" class="pg hide" aria-labelledby="expwt"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="expx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="expwt">Eröffnung exportieren &amp; Optionen</h2>
  <div class="ced-b">
    <div class="row" data-ui="caption"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
    <p class="hint" id="pgnhint"></p>
@@ -278,12 +279,7 @@
    <p class="hint">Lichess: Studie öffnen → „Kapitel hinzufügen“ → Reiter „PGN“ → einfügen. Jede Variante wird ein eigenes Kapitel, mit Erklärungen und Pfeilen.</p>
    <textarea id="pgn" readonly class="hide"></textarea>
  </div>
-</div></div>
-<div id="coachw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cowtitle"><div class="ced">
- <div class="ced-h"><b id="cowtitle">Trainer wählen</b><button class="zbtn" id="cowx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
- <div class="ced-b"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div></div>
- <div class="ced-f"><button class="btn" id="cowoff">Ohne Trainer</button></div>
-</div></div>
+</div></section>
 <section id="ced" class="pg hide" aria-labelledby="cedtitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="cedx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="cedtitle">Gegner bearbeiten</h2>
  <div class="ced-b">
@@ -2187,8 +2183,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:1bfd4f28f2-->
-<script nonce="__NONCE__" src="__STJS__?v=23364619f3"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:6a494d7fc2-->
+<script nonce="__NONCE__" src="__STJS__?v=a950d09949"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

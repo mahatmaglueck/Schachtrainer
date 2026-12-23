@@ -100,13 +100,14 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
  $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
- $('zlog').onclick=()=>sheet('zlogsheet');
+ $('zlog').onclick=logOpen;
  document.querySelectorAll('.zclose').forEach(b=>b.onclick=()=>sheet(null));
  $('glogcopy').onclick=async()=>{const txt=LOG.map(e=>`${e.t}\t${e.kind}\t${e.text}`).join('\n');try{await navigator.clipboard.writeText(txt);$('glogcopy').textContent='Kopiert ✓'}catch(e){$('glogcopy').textContent='Kopieren nicht möglich'}setTimeout(()=>$('glogcopy').textContent='Protokoll kopieren',2000)};
  $('gsend').onclick=()=>{if(chatAbort){chatAbort.abort();return}const q=$('gq').value;$('gq').value='';zAsk(q)};
  $('gq').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.shiftKey){e.preventDefault();$('gsend').click()}});
  document.querySelectorAll('#gquick button').forEach(b=>b.onclick=()=>zAsk(b.textContent));
- document.addEventListener('keydown',e=>{if(!Z.open||e.target.tagName=='TEXTAREA')return;if(e.key=='Escape'){if(!$('zsheet').classList.contains('hide')||!$('zlogsheet').classList.contains('hide'))sheet(null);else closeZen()}if(Z.mode=='puzzle')return;if(Z.st=='view'&&e.key=='ArrowRight')goPos(Z.i+1);if(Z.st=='view'&&e.key=='ArrowLeft')goPos(Z.i-1)});
+ // Eine Seite über der Analyse bekommt die Tasten allein.
+ document.addEventListener('keydown',e=>{if(!Z.open||e.defaultPrevented||e.target.tagName=='TEXTAREA'||document.body.classList.contains('pgOn'))return;if(e.key=='Escape'){if(!$('zsheet').classList.contains('hide'))sheet(null);else closeZen()}if(Z.mode=='puzzle')return;if(Z.st=='view'&&e.key=='ArrowRight')goPos(Z.i+1);if(Z.st=='view'&&e.key=='ArrowLeft')goPos(Z.i-1)});
  const last=ls.get('ot-lastpgn','');if(last&&!loadGame(last)){GV.showImport=false}
 }
 

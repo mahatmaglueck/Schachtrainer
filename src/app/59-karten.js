@@ -384,11 +384,13 @@ function lpCentre(to){
  const choices=[['d4','e5'],['e4','d5'],['d4','e4'],['d5','e5']]
  const p=TC.p
  let answered=false
- TC.busy=true
- const box=hjModal('lpCentre',esc(T('skill.opening.plan')),
-  '<p>'+esc(T('learn.tip.reach',{sq:to}))+'</p><div class="lpTimes">'+choices.map(pair=>'<button type="button" class="btn" data-pair="'+pair.join('')+'">'+pair.join(' · ')+'</button>').join('')+'</div><p role="status"></p>',()=>{
+ TC.busy=true;draw()
+ const box=bdPanel('lpCentre',esc(T('skill.opening.plan')),
+  '<p>'+esc(T('learn.tip.reach',{sq:to}))+'</p><div class="lpTimes">'+choices.map(pair=>'<button type="button" class="btn" data-pair="'+pair.join('')+'">'+pair.join(' · ')+'</button>').join('')+'</div><p role="status"></p>',quiet=>{
    if(TC.p!==p)return
    TC.busy=false
+   // Weg vom Brett, ohne zu antworten: Die Karte beginnt beim nächsten Mal von vorn.
+   if(quiet){TC.state='idle';return}
    if(!answered)TC.hinted=true
    tacDone(true)
   })
@@ -396,6 +398,7 @@ function lpCentre(to){
   if(b.dataset.pair!==right.join('')){
    TC.help=true
    box.querySelector('[role=status]').textContent=T('skill.retry')+' · '+T('lp.rule3')
+   bdShow()
    return
   }
   answered=true;box.__close()

@@ -348,5 +348,7 @@ function zBetter(){
 }
 function zTap(n){if(!Z.busy)zVarTap(n)}
 /* Bodenblätter: Chat, Protokoll */
-function sheet(id){$('zlogsheet').classList.toggle('hide',id!='zlogsheet');$('zsheet').classList.toggle('hide',id!='zsheet');$('zen').classList.toggle('chat-on',id=='zsheet');$('zmenu').classList.add('hide');if(id=='zlogsheet'){renderLog();if(window.__SERVER)srvUsage()}if(id=='zsheet')renderChat();}
+function sheet(id){$('zsheet').classList.toggle('hide',id!='zsheet');$('zen').classList.toggle('chat-on',id=='zsheet');$('zmenu').classList.add('hide');if(id=='zsheet')renderChat();}
+// Das Protokoll ist eine Seite mit Rückweg (33b-seite.js).
+function logOpen(){$('zmenu').classList.add('hide');renderLog();if(window.__SERVER)srvUsage();pgBind($('zlogsheet'),document.activeElement,null,$('zlogx'))}
 

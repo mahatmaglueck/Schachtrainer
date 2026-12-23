@@ -3,7 +3,7 @@
    Ab 960 (wenn Brett ≥ 384 und rechts ≥ 344 passen): links Brett und Zugnavigation, rechts im Seitenbereich #bside
    Zugrecht/Aufgabe (#ocard), Aktionen, Wertung und Spielzeilen, darunter #info. Dieselben Knoten werden verschoben,
    nie kopiert. Gemessen wird nur bei Ansichts-, Modus-, Größen- oder Sprachwechsel – nicht beim Zug oder Uhrtick. */
-const BL={ids:['ocard','preprow','mtTools','mtchat','colrow','drillrow','corow','playrow','botTools','promo','msg','stat','trace'],mode:'',raf:0};
+const BL={ids:['ocard','preprow','bdTool','mtTools','mtchat','colrow','drillrow','corow','playrow','botTools','promo','msg','stat','trace'],mode:'',raf:0};
 function blActive(){const g=$('grid');return!!g&&!g.classList.contains('hide')&&!document.body.classList.contains('spsel')&&!!document.querySelector('.bwrap .bbox')}
 function blWide(){return window.matchMedia&&matchMedia('(min-width:700px)').matches}
 function blTwoFits(){const m=document.querySelector('main');if(!m)return false;const cs=getComputedStyle(m),w=Math.min(1088,window.innerWidth-48);return window.matchMedia('(min-width:960px)').matches&&w-24-344>=384}
@@ -52,9 +52,12 @@ function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(t
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}
 window.addEventListener('resize',blQueue);
 try{window.visualViewport&&window.visualViewport.addEventListener('resize',blQueue)}catch(e){stErr(e)}
-{const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);blQueue();return r}}
-{const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);blQueue();return r}}
-{const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);blQueue();return r}}
+{const v0=setView0;setView0=function(){const r=v0.apply(this,arguments);bdCheck();blQueue();return r}}
+{const s0=setMode;setMode=function(){const r=s0.apply(this,arguments);bdCheck();blQueue();return r}}
+// Eine andere Aufgabe schließt das Feld der vorigen.
+{const d0=draw;draw=function(){const r=d0.apply(this,arguments);bdCheck();return r}}
+{const p0=renderPuzzle;renderPuzzle=function(){const r=p0.apply(this,arguments);bdCheck();return r}}
+{const e0=extEnter;extEnter=function(){const r=e0.apply(this,arguments);bdCheck();blQueue();return r}}
 try{new MutationObserver(blQueue).observe($('zen'),{attributes:true,attributeFilter:['class']})}catch(e){stErr(e)}
 // Neue Aufgabe oder Lösung ändert die Höhe der Karte über dem Brett: in einer Spalte neu messen (kein Uhrtick, kein Zug ohne Textwechsel).
 try{let h0=0;new ResizeObserver(()=>{const c=document.querySelector('#zen .zcard');if(!c||!document.body.classList.contains('zen1'))return;const h=c.offsetHeight;if(Math.abs(h-h0)>4){h0=h;blQueue()}}).observe(document.querySelector('#zen .zcard'))}catch(e){stErr(e)}

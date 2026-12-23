@@ -28,7 +28,7 @@ async function mtExport(cmd,d,k,s,report){
  const content=cmd==='live'?watch+'#m='+d.id+'.'+d.live.token:cmd==='playerLink'?d.link:
   cmd==='position'?mtPGN(d,{},fen,comment):cmd==='fen'?fen:['snapshot','talk'].includes(cmd)?link:pgn
  if(cmd==='archive'){
-  if(window.confirm(T('mx.fileConfirm')))report(await mtFile(d,pgn))
+  if(await askBox(T('mx.file'),{text:T('mx.fileConfirm'),yes:T('tour.save')}))report(await mtFile(d,pgn))
   return
  }
  if(cmd==='download'){

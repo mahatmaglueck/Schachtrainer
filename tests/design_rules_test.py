@@ -10,7 +10,13 @@ class DesignTest(unittest.TestCase):
         files=dict(sources())
         self.assertEqual(windows(files),WINDOWS)
         files['src/app/99-neu.js']="hjModal('extra','Noch ein Fenster','')"
-        self.assertEqual(windows(files),WINDOWS+1)
+        self.assertEqual(windows(files),WINDOWS|{'extra'})
+        files['src/app/99-neu.js']="if(!window.confirm('Sicher?'))return"
+        self.assertEqual(windows(files)-WINDOWS,{'src/app/99-neu.js: Rückfrage des Browsers'})
+        files['src/app/99-neu.js']="const id='x';hjModal(id,'','')"
+        self.assertEqual(windows(files)-WINDOWS,{'src/app/99-neu.js: Fenster ohne festen Namen'})
+        files['src/app/99-neu.js']="showConfirm();$('confirm').remove()"
+        self.assertEqual(windows(files),WINDOWS)
 
     def test_toolbar(self):
         path='src/app/07-reiter.js'

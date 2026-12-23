@@ -101,5 +101,6 @@ async function timedReply(t){
 function timedStop(){
  const t=timedEnd
  if(t.result)return goTab('train')
- if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
+ // Die Uhr läuft während der Rückfrage weiter.
+ askBox(T('mt.resign.q'),{yes:T('mt.resign'),danger:true,done:()=>{if(t===timedEnd&&!t.result&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))}})
 }

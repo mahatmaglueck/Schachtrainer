@@ -86,7 +86,8 @@ function botToolbar(){
   const cmd=x.dataset.botcmd
   if(cmd==='save'||cmd==='delete'){
    if(cmd==='delete'){
-    if(!confirm(T('rn.delete')+'?'))return
+    if(!await askBox(T('rn.delete')+'?',{yes:T('mk.del'),danger:true}))return
+    if(game!==g||!x.isConnected||k!==vwCur())return
     delete notes[k]
    }else{
     const value=$('botText').value.trim()

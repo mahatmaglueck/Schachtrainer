@@ -128,18 +128,22 @@ function lessonTry(u,m,g,c){
  draw()
 }
 function lessonNote(){
+ if(bdToggle('classNote'))return
  const key=TC.p.fen.split(' ').slice(0,4).join(' ')+' '+TC.sol[0]
- const dlg=hjModal('classNote',esc(T('mx.notes')),'<textarea rows="5" maxlength="600" aria-label="'+esc(T('mx.notes'))+'"></textarea><button type="button" class="btn pri" data-save>'+esc(T('tour.save'))+'</button>')
+ const dlg=bdPanel('classNote',esc(T('mx.notes')),'<textarea rows="5" maxlength="600" aria-label="'+esc(T('mx.notes'))+'"></textarea><button type="button" class="btn pri" data-save>'+esc(T('tour.save'))+'</button>',save)
  const field=dlg.querySelector('textarea')
  field.value=lpLoad().notes?.[key]||''
- dlg.querySelector('[data-save]').onclick=()=>{
+ dlg.querySelector('[data-save]').onclick=dlg.__close
+ // Jedes Schließen sichert, auch „Weiter“ und der Wechsel des Bereichs. Hier unten geht sonst schnell Text verloren.
+ function save(){
   const s=lpLoad()
+  if((s.notes?.[key]||'')===field.value.trim())return
   s.notes||={}
   if(field.value.trim())s.notes[key]=field.value.trim()
   else delete s.notes[key]
-  lpStore(s);dlg.querySelector('[data-x]').click()
+  lpStore(s)
  }
- field.focus()
+ field.focus({preventScroll:true})
 }
 
 // Importformat: eine Aufgabe mit gegnerischem Vorzug und einer legalen Antwortfolge.

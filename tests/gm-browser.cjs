@@ -44,7 +44,7 @@ module.exports=async function grandmasters(browser,out){
     engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender()
     SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))
    },game)
-   await p.locator('#spImport #bname').fill('kasparov');await p.locator('#spImport #bname').press('Enter')
+   await p.locator('#personw #bname').fill('kasparov');await p.locator('#personw #bname').press('Enter')
    const open=p.locator('#bfound [data-gm="4100018"]')
    await open.waitFor()
    assert.equal(await p.locator('#bfound [data-gm]').count(),8,'Acht Treffer in der gemeinsamen Suche');assert.match(await p.locator('[data-gmall]').innerText(),/42/)
@@ -66,11 +66,11 @@ module.exports=async function grandmasters(browser,out){
     // Großmeister ohne Partien: Profil ohne leere Abschnitte
     await p.locator('#bfound [data-gm="5"]').click();await p.waitForFunction(()=>PR_GM.get(5)?.d)
     assert.equal(await p.locator('#cpw [data-pract]').count(),0);await p.locator('#cpw [data-prtab=games]').click();assert.match(await p.locator('#cpw').innerText(),/keine Partien geladen/)
-    await p.keyboard.press('Escape');assert.equal(await p.locator('#spImport').isVisible(),true,'Die Suche bleibt darunter offen')
+    await p.keyboard.press('Escape');assert.equal(await p.locator('#personw').isVisible(),true,'Die Suche bleibt darunter offen')
     assert.equal(await p.evaluate(()=>document.body.classList.contains('modal-on')),true)
    }
    await open.click()
-   await p.locator('#cpw [data-prcard=strength]').waitFor();assert.equal(await p.locator('#spImport').isVisible(),false,'Die Suche wartet unsichtbar')
+   await p.locator('#cpw [data-prcard=strength]').waitFor();assert.equal(await p.locator('#personw').isVisible(),false,'Die Suche wartet unsichtbar')
    assert.equal(await p.locator('#cpw [data-prcard]').evaluateAll(e=>e.map(x=>x.dataset.prcard).join()),'strength,open,tac,end')
    assert.equal(await p.locator('#cpw [data-prtab]').evaluateAll(e=>e.map(x=>x.dataset.prtab).join()),'over,games,train')
    await fits('#cpw .ced-b','Überblick');await shot('ueberblick')
@@ -112,7 +112,7 @@ module.exports=async function grandmasters(browser,out){
    }
    await p.locator('[data-gmgame=kaspTopa]').click()
    await p.locator('#gmPanel #gmNext').waitFor()
-   assert.equal(await p.locator('#spImport').isVisible(),false,'Der Dialog ist zu')
+   assert.equal(await p.locator('#personw').isVisible(),false,'Der Dialog ist zu')
    const keys=await p.evaluate(()=>GMR.keys.map(k=>k.i))
    assert.ok(keys.length>=3&&keys.length<=7,'Schlüsselstellen: '+keys)
    assert.ok(keys.every(i=>i%2===0),'Nur Züge des gewählten Großmeisters')
@@ -156,7 +156,7 @@ module.exports=async function grandmasters(browser,out){
    }
    await p.locator('#spback').click()
    await p.locator('#cpw [data-gmgame=kaspTopa]').waitFor()
-   assert.equal(await p.evaluate(()=>document.querySelector('#spImport').classList.contains('pgWait')),true,'Suche und Verzeichnis warten dahinter')
+   assert.equal(await p.evaluate(()=>document.querySelector('#personw').classList.contains('pgWait')),true,'Suche und Verzeichnis warten dahinter')
    await p.waitForTimeout(80)
    assert.equal(await p.evaluate(()=>GMR===null&&document.activeElement.dataset.gmgame),'kaspTopa','Rückweg zur Partie in der Liste')
    assert.equal(await p.evaluate(()=>!!$('cpw').closest('[inert]')),false,'Die Seite ist bedienbar')
@@ -173,7 +173,7 @@ module.exports=async function grandmasters(browser,out){
      await p.locator('#bname').fill('hikaru');await p.locator('#bname').press('Enter')
      await p.locator('[data-gmstate='+state+']').waitFor();assert.match(await p.locator('[data-gmstate]').innerText(),text)
      await p.locator('#bgall').click();await p.locator('#bfound [data-gmstate='+state+']').waitFor()
-     await p.evaluate(()=>$('spImport').__close())
+     await p.evaluate(()=>$('personw').__close())
     }
    }
    assert.deepEqual(errors,[])

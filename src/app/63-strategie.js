@@ -47,14 +47,14 @@ function strategySquare(n){
  setTimeout(()=>boardOk($('board'),n),30)
 }
 function strategyHint(){
- const p=TC.p,c=p.lp.strategy
- const w=hjModal('stratHint',icon('bulb')+' '+esc(trRaw('Tipp')),'<p>'+esc(c.hint_question)+'</p><form class="tacAsk"><input required maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+esc(T('strat.field'))+'" placeholder="'+esc(T('strat.field'))+'"><button type="submit" class="btn pri">'+esc(T('strat.check'))+'</button></form><p class="hint" role="status"></p>')
+ if(bdToggle('stratHint'))return
+ const c=TC.p.lp.strategy
+ const w=bdPanel('stratHint',icon('bulb')+' '+esc(trRaw('Tipp')),'<p>'+esc(c.hint_question)+'</p><form class="tacAsk"><input required maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="'+esc(T('strat.field'))+'" placeholder="'+esc(T('strat.field'))+'"><button type="submit" class="btn pri">'+esc(T('strat.check'))+'</button></form><p class="hint" role="status"></p>',null,bdBoard)
  const field=w.querySelector('input')
  w.querySelector('form').onsubmit=e=>{
   e.preventDefault()
   const sq=notationSquare(field.value)
   if(!sq){w.querySelector('[role=status]').textContent=T('strat.format');field.select();return}
-  if(TC.p!==p||TC.state!=='try')return w.__close()
   TC.hinted=true;TC.hintStage=2;TC.mark=c.expected_square
   TC.msg=esc((sq===c.expected_square?T('strat.right'):T('strat.look',{sq:c.expected_square}))+' '+c.hint_explanation)
   w.__close();draw()

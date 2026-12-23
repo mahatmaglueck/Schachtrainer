@@ -405,9 +405,6 @@ body #playrow.row.hide,body #playrow.row .btn.hide{display:none}
 #playrow .hintCount{font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
 #playrow #presign{color:var(--bad)}
 #playrow .btn:disabled{opacity:.45}
-#resignDialog .ced-b{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-#resignDialog .btn{min-height:44px}
-#resignConfirm{color:var(--bad)}
 
 .obst{display:block;margin-top:var(--sp-1);font-size:var(--fs-s);color:var(--mute)}.obst.me{color:var(--ink);font-weight:var(--fw-b)}.obst.me::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:var(--sp-1);vertical-align:1px}
 body.spielv #stat{display:none}
@@ -628,9 +625,8 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .gmTab td{padding:var(--sp-2);border-top:1px solid var(--line);overflow-wrap:anywhere}.gmTab small{color:var(--mute);font-size:var(--fs-xs)}.gmTab .gmC-opp small{display:block}.gmTab :is(.gmC-date,.gmC-elo,.gmC-result,.gmC-act),#cpw .gmTab .btn{white-space:nowrap;overflow-wrap:normal}.gmOnly{display:none}
 @media(max-width:699px){.gmTab,.gmTab tbody{display:block}.gmTab thead,.gmTab tr{display:block}.gmTab thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-1)}.gmTab thead .gmC-act{display:none}.gmTab th button{border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);text-align:center;padding:0 var(--sp-1)}.gmTab th button.on{border-color:var(--acc)}
 .gmTab tbody tr{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:0 var(--sp-2);align-items:baseline;padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}.gmTab td{padding:0;border:0}.gmTab td.gmC-opp,.gmTab td.gmC-opening{grid-column:1/-1}.gmTab td.gmC-errors{grid-column:1/3;grid-row:4}.gmTab td.gmC-act{grid-column:3/-1;grid-row:4;justify-self:end}.gmOnly{display:inline}}
-.ic.favOn{fill:currentColor;color:var(--acc)}.mkStar.on .ic{fill:currentColor;color:var(--acc)}#spsetup .spmanage .btn,#spsetup .sparch,#spsetup .sppend .btn,#mkdel .btn,#bfound [data-gmfav]{min-height:calc(var(--tap) + var(--sp-1))}.spmanage{margin-top:var(--sp-3)}.sparch{margin:var(--sp-3) 0 var(--sp-2)}
-#aiw .ced{width:min(640px,100%);max-width:none}#aiw .ced-b{display:grid;gap:var(--sp-4);align-content:start}#aiw p{margin:0}#aiw textarea{width:100%;box-sizing:border-box;margin-top:var(--sp-2);padding:var(--sp-3);font:inherit;font-size:var(--fs-s);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);resize:vertical}
-#aiw .rnActions{margin:var(--sp-2) 0}#aiw .btn,.zen #zai{min-height:calc(var(--tap) + var(--sp-1))}.zen #zai{width:100%;margin-top:var(--sp-2)}.aiVar{display:grid;width:100%;gap:var(--sp-1);text-align:start;white-space:normal;overflow-wrap:anywhere}.aiVar small{color:var(--mute)}
+.ic.favOn{fill:currentColor;color:var(--acc)}.mkStar.on .ic{fill:currentColor;color:var(--acc)}#spsetup .spmanage .btn,#spsetup .sparch,#spsetup .sppend .btn,#bfound [data-gmfav]{min-height:calc(var(--tap) + var(--sp-1))}.spmanage{margin-top:var(--sp-3)}.sparch{margin:var(--sp-3) 0 var(--sp-2)}
+.zen #zai{min-height:calc(var(--tap) + var(--sp-1))}.zen #zai{width:100%;margin-top:var(--sp-2)}.aiVar{display:grid;width:100%;gap:var(--sp-1);text-align:start;white-space:normal;overflow-wrap:anywhere}.aiVar small{color:var(--mute)}
 .jcNav{display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3)}.jcNav h3{flex:1;margin:0;text-align:center;font-size:var(--fs-m)}#hview .jcNav .btn,#hview .jcViews .chip,#hview .btn[data-jcnow],#hview .btn[data-jcretry]{min-height:calc(var(--tap) + var(--sp-1));min-width:calc(var(--tap) + var(--sp-1))}.jcNav [data-jcgo="1"] .ic{transform:rotate(90deg)}.jcNav [data-jcgo="-1"] .ic{transform:rotate(-90deg)}.jrBook .jcViews{margin-top:var(--sp-3)}
 .jcSum{margin:var(--sp-2) 0;text-align:center;color:var(--mute);font-size:var(--fs-s)}.jrBook [data-jcnow]{display:flex;align-items:center;margin:0 auto var(--sp-2)}.jcWeek,.jcWeek ul,.jcOld ul,.jcTeach ul{list-style:none;margin:0;padding:0}.jcWeek{border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);overflow:hidden}
 .jcDay{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:var(--sp-3);padding:var(--sp-3);border-top:1px solid var(--line)}.jcDay:first-child{border-top:0}.jcDate{display:grid;align-content:start;font-size:var(--fs-s)}.jcDate span,.jcNone,.jcDid{color:var(--mute)}.jcDay.now{box-shadow:inset var(--sp-1) 0 0 var(--acc)}.jcDay.now .jcDate b{color:var(--acc)}.jcBox p{margin:0;font-size:var(--fs-s)}.jcBox ul+p{margin-top:var(--sp-2)}
@@ -750,10 +746,6 @@ body.modal-on{overflow:hidden}
 .rnShare label{display:block}
 .rnShare input[type=checkbox]{width:var(--sp-4);height:var(--sp-4)}
 .pchips{display:flex;flex-wrap:wrap;gap:calc(var(--sp-1) * 1.5);margin:var(--sp-1) 0 var(--sp-2)}.pch{padding:calc(var(--sp-1) * 1.5) calc(var(--sp-1) * 2.5);font-size:var(--fs-s);border-radius:var(--r-pill)}.pch.on{border-color:var(--acc);color:var(--acc);background:var(--acc-soft)}
-.tsheet{position:fixed;left:0;right:0;bottom:0;z-index:250;background:var(--bg);border-top:1px solid var(--line);border-radius:var(--r-l) 18px 0 0;box-shadow:0 -8px 30px var(--art-grey0a85);max-height:62dvh;display:flex;flex-direction:column;max-width:640px;margin:0 auto}
-.tsh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);border-bottom:1px solid var(--line)}
-.tbody{overflow:auto;padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);flex:1}.tm{margin:calc(var(--sp-1) * 1.5) 0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);max-width:88%;line-height:1.4}.tm.user{background:var(--acc-soft);margin-left:auto}.tm.assistant{background:var(--card);border:1px solid var(--line)}.tm small{display:block;color:var(--mute);font-size:var(--fs-xs);margin-top:var(--sp-1)}
-.tin{display:flex;gap:var(--sp-2);padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);border-top:1px solid var(--line)}.tin input{flex:1;min-width:0;padding:calc(var(--sp-1) * 2.5) var(--sp-3);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);color:var(--ink);font:inherit}
 .tstat{margin:0 0 calc(var(--sp-1) * 2.5)}.tf{display:block;margin:calc(var(--sp-1) * 1.5) 0 calc(var(--sp-1) * 2.5);font-size:var(--fs-s);color:var(--mute)}#tlv{margin-bottom:var(--sp-2);display:flex;flex-wrap:wrap}#tlv button{flex:1}
 #tacbody .bprog{height:6px;background:var(--line);border-radius:var(--r-xs);overflow:hidden;margin:var(--sp-2) 0}#tacbody .bprog i{display:block;height:100%;background:var(--acc)}
 
@@ -1286,12 +1278,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <div id="gchatoff"></div>
   </div>
  </div>
- <div class="zsheet hide" id="zlogsheet">
-  <div class="zsh"><b>Protokoll</b><span class="hint" id="glogn"></span><button class="zbtn zclose" aria-label="Protokoll schließen"><span data-symbol="x"></span></button></div>
-  <p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
-  <div id="glog" class="glog"></div>
-  <div class="row"><button class="btn" id="glogcopy">Protokoll kopieren</button></div>
- </div>
 </div>
 
 <div id="tview" class="tview hide">
@@ -1367,6 +1353,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
   <div class="zcard ocard" id="ocard"><div class="zhead"><span class="znum" id="onum"></span><b id="olabel"></b><span class="zev" id="oside"></span></div><div class="ztext" id="otext"></div><p class="tacrate hide" id="tacrate"></p><div class="cobub hide" id="cobub" aria-live="polite"><span class="coav" id="coav"></span><div class="cotx"><b id="coname"></b><small class="coq hide" id="coqline"></small><p id="cotext" class="clamp"></p><div class="cobtns" id="cobtns"></div><div class="coask hide" id="coask"><input id="coqin" placeholder="Frag deinen Trainer …" maxlength="500" autocomplete="off"><button class="btn pri" id="cosend">Fragen</button></div></div></div><div class="confirm hide" id="confirm"><span id="cfmsg"></span><div class="row"><button class="btn pri" id="cfyes">Ja</button><button class="btn" id="cfno">Abbrechen</button></div></div></div>
   <div class="zbtns hide" id="preprow"><button id="prepa">Üben</button><button id="prepshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button class="pri" id="prepb">Spielen ab hier</button></div>
+  <div id="bdTool" class="hide"></div>
   <section id="mtTools" class="hide"></section>
   <section class="mtchat hide"  id="mtchat" aria-labelledby="mtchath"></section>
   <div class="row hide" id="colrow"><span class="hint">Deine Farbe:</span><div class="seg" id="col"><button data-c="w">Weiß</button><button data-c="b">Schwarz</button></div><span class="hint tch">Bedenkzeit:</span><div class="seg tch" id="tcs"><button data-t="off">Ohne</button><button data-t="5+3">5+3</button><button data-t="10+5">10+5</button><button data-t="15+10">15+10</button></div></div>
@@ -1449,7 +1436,13 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div id="bbuild"></div></div>
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
-<div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen"><span data-symbol="x"></span></button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
+<section id="zlogsheet" class="pg hide" aria-labelledby="zlogtitle"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="zlogx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="zlogtitle">Protokoll</h2>
+ <div class="ced-b"><p class="hint" data-ui="caption">Die Seite darf nur zwei Dinge: Stockfish auf deinem Gerät rechnen lassen und – wenn du fragst oder einen Kommentar brauchst – Claude die aktuelle Stellung schicken. Claude kann nichts verändern, nur Stockfish befragen.</p>
+ <p class="hint" id="glogn"></p>
+ <div id="glog" class="glog"></div>
+ <button type="button" class="btn" id="glogcopy">Protokoll kopieren</button></div>
+</div></section>
 <section id="impw" class="pg hide" aria-labelledby="imptitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="impx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="imptitle">Partien importieren</h2>
  <div class="ced-b">
@@ -1502,14 +1495,14 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  </div>
  <div class="ced-f"><button class="btn" id="ngno">Abbrechen</button><button class="btn pri" id="nggo" data-ui="grow">Los geht's</button></div>
 </div></div>
-<div id="pickw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="pktitle"><div class="ced">
- <div class="ced-h"><b id="pktitle">Gegner wählen</b><button class="zbtn" id="pkx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
- <div class="ced-b" id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
- <div class="ced-b hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
- <div class="ced-f" id="pkfoot"><button class="btn" id="pknew">+ Eigenen Gegner</button><button class="btn" id="pkbot">+ Spieler nachbauen</button></div>
+<div class="hide"><div id="pkbody">
+ <div id="pkpick"><div class="chips ofilter" id="pkfilter"></div><div id="pklist" class="olist"></div></div>
+ <div class="hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
+ <div class="askBtns" id="pkfoot"><button type="button" class="btn" id="pknew">+ Eigenen Gegner</button><button type="button" class="btn" id="pkbot">+ Spieler nachbauen</button></div>
 </div></div>
-<div id="expw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="expwt"><div class="ced">
- <div class="ced-h"><b id="expwt">Eröffnung exportieren &amp; Optionen</b><button class="zbtn" id="expx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
+<div class="hide"><div id="cobody"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div><div class="askBtns"><button type="button" class="btn" id="cowoff">Ohne Trainer</button></div></div></div>
+<section id="expw" class="pg hide" aria-labelledby="expwt"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="expx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="expwt">Eröffnung exportieren &amp; Optionen</h2>
  <div class="ced-b">
    <div class="row" data-ui="caption"><button class="btn pri" id="copy">PGN kopieren</button><button class="btn" id="show">PGN anzeigen</button><button class="btn" id="flip">Brett drehen</button><button class="btn" id="arrows">Pfeile aus</button></div>
    <p class="hint" id="pgnhint"></p>
@@ -1517,12 +1510,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <p class="hint">Lichess: Studie öffnen → „Kapitel hinzufügen“ → Reiter „PGN“ → einfügen. Jede Variante wird ein eigenes Kapitel, mit Erklärungen und Pfeilen.</p>
    <textarea id="pgn" readonly class="hide"></textarea>
  </div>
-</div></div>
-<div id="coachw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cowtitle"><div class="ced">
- <div class="ced-h"><b id="cowtitle">Trainer wählen</b><button class="zbtn" id="cowx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
- <div class="ced-b"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div></div>
- <div class="ced-f"><button class="btn" id="cowoff">Ohne Trainer</button></div>
-</div></div>
+</div></section>
 <section id="ced" class="pg hide" aria-labelledby="cedtitle"><div class="pgIn">
  <button type="button" class="btn pgBack" id="cedx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="cedtitle">Gegner bearbeiten</h2>
  <div class="ced-b">

@@ -139,8 +139,8 @@ function spBuildOpen(button){
  const back=()=>{if(!button.isConnected)$('spsetup').querySelector('[data-spbuild="'+action+'"]')?.focus()}
  // Bestätigt fehlende Engine: Erklärung statt Formular, kein Startversuch.
  if(action==='import'&&SPV.eng==='off'){
-  const w=hjModal('spImport',esc(T('sp.import')),`<p>${esc(T('sp.engOff'))}</p><p class="hint">${esc(T('sp.engOffWhy'))}</p>`,back)
-  setTimeout(()=>w.querySelector('[data-x]')?.focus(),0)
+  const note=document.createElement('div');note.innerHTML=`<p>${esc(T('sp.engOff'))}</p><p class="hint">${esc(T('sp.engOffWhy'))}</p>`
+  personBox('import',T('sp.import'),[],back).querySelector('.ced-b').append(note)
   return
  }
  if(action==='create'){
@@ -148,9 +148,8 @@ function spBuildOpen(button){
   return
  }
  // Dasselbe Formular wie in der Vorbereitung, einschließlich Baufortschritt.
- const form=$('botmake').parentElement,home=form.parentElement
- const dialog=hjModal('spImport',esc(T('sp.import')),'',()=>{home.prepend(form);back()})
- dialog.querySelector('.ced-b').appendChild(form)
+ const form=$('botmake').parentElement
+ personBox('import',T('sp.import'),[form],back)
  $('botmake').classList.toggle('hide',!window.__SERVER)
  $('botmakeoff').classList.toggle('hide',!!window.__SERVER)
  renderBuild()
@@ -272,12 +271,9 @@ async function spRetry(id){
 
 /* Schutz laufender Partien: erst nach „Partie ersetzen“ starten */
 function spGuard(fn){const R=spRaw();if(!R){fn();return}
- const c=spOpp(R.c),w=hjModal('spmod',esc(spS('Laufende Partie ersetzen?','Replace the game in progress?')),
-  `<p>${esc(spS('Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.','You are still playing {n}. If you start again, that game will be lost.',{n:c?c.n:stT(['deinen Gegner','your opponent'])}))}</p><div class="spbtns"><button type="button" class="btn" data-spno="1">${esc(stT(['Zurück','Back']))}</button><button type="button" class="btn pri" data-spyes="1">${esc(spS('Partie ersetzen','Replace game'))}</button></div>`);
- const close=()=>w.__close();
- w.querySelector('[data-spno]').onclick=close;
- w.querySelector('[data-spyes]').onclick=e=>{const b=e.currentTarget;if(b.disabled)return;b.disabled=true;close();fn()};
- setTimeout(()=>{const b=w.querySelector('[data-spno]');if(b)b.focus()},0)}
+ const c=spOpp(R.c)
+ askBox(spS('Laufende Partie ersetzen?','Replace the game in progress?'),{danger:true,yes:spS('Partie ersetzen','Replace game'),done:fn,
+  text:spS('Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.','You are still playing {n}. If you start again, that game will be lost.',{n:c?c.n:stT(['deinen Gegner','your opponent'])})})}
 
 /* Start, Fortsetzen, Rückweg */
 function spStart(c,col,tc,practice){

@@ -50,7 +50,7 @@ for r in rows[1:]:
 TOUR = {k[5:]: v for k, v in TEXTS.items() if k.startswith("tour.")}
 for key in ("own.white", "own.black", "mt.draw", "ng.time"):
     TOUR[key] = TEXTS[key]
-TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save")}
+TEXTS = {k:v for k,v in TEXTS.items() if not k.startswith("tour.") or k in ("tour.title","tour.subtitle","tour.save","tour.back")}
 L10N = json.dumps({"langs": LANGS, "t": TEXTS}, ensure_ascii=False, separators=(",", ":"))
 wr("js/l10n-texts.js", "window.ST_L10N=" + L10N + ";\n")
 
