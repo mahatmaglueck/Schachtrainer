@@ -147,7 +147,7 @@ test('Vera – Vorgaben unter „Frei üben“ ab 150 Elo Abstand, Abbruch und S
  const {Chess}=require('../src/vendor/chess.js')
  const c={id:'vera',n:'Vera',elo:1900}
  const ctx={Chess,game:new Chess(),SP:{},HJ:{s:{elo:1751}},coEnd(){},chosen:()=>true,curChar:()=>c,
-  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',spArt:x=>({face:x.id}),view:'held',ngOpen:o=>ctx.dialog=o,
+  stT:a=>a[0],T:k=>k,esc:String,icon:()=>'',spArt:x=>({face:x.id}),view:'training',ngOpen:o=>ctx.dialog=o,
   HAS_CHESS:true,CK:{tc:'off'},setView:v=>ctx.view=v,spGuard:fn=>ctx.confirm=fn,
   spStart:(op,col,tc,k)=>{ctx.side=col;ctx.vgApply(k,op)}}
  vm.createContext(ctx)
@@ -166,7 +166,7 @@ test('Vera – Vorgaben unter „Frei üben“ ab 150 Elo Abstand, Abbruch und S
  ctx.view='spiel';ctx.confirm()
  assert.equal(ctx.game.__odds,undefined,'verspätete Zusage nach Tabwechsel')
  for(const side of ['w','b']){
-  ctx.game=new Chess();ctx.view='held'
+  ctx.game=new Chess();ctx.view='training'
   cards[0].go();ctx.dialog.go(side);ctx.confirm()
   assert.equal(ctx.game.__elo,1)
   assert.equal(ctx.game.get(side==='w'?'b8':'b1'),null)

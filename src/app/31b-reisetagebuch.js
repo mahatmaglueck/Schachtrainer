@@ -1,37 +1,26 @@
-/* Reise: Karte mit dem nächsten Schritt, darunter Reihen (43b-nebenabenteuer.js). Das Buch ist eine reine Rückschau,
-   kein weiterer Weg zum Erwerb von XP. */
+/* Reise: Karte mit dem nächsten Schritt, darunter Hauptgeschichte, Saison und Minispiele (43b-nebenabenteuer.js).
+   Das Tagebuch öffnet die letzte Karte der Hauptgeschichte. Es ist eine reine Rückschau, kein weiterer Weg zum Erwerb von XP. */
 function hjOverview(el){
- const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1,tab=HJ.diary?'diary':'map'
+ if(HJ.diary){
+  el.innerHTML=`<button type="button" class="btn pgBack hjback" id="hjback">${icon('chevron','tdLeft')} <span>${esc(T('tab.hero'))}</span></button>`+hjDiary()
+  $('hjback').onclick=()=>{HJ.diary=false;JR.at[jrKey()]||={td:'diary',y:0};hjRender()}
+  hjImgs(el);hjBind(el);hjDiaryBind(el)
+  return
+ }
+ const a=hjActive(),index=a?HCH.findIndex(c=>c.id===a.ch):HCH.length-1,sk=HCH.find(hjCanSkip)
  const title=esc(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+esc(HJT('ngptag',{n:HJ.s.ngp+1})):'')
- let html=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.hero'))}</h2><p>${title} · ${esc(HL(HCH[index],'act'))}</p></div>
- <div class="seg tabs jrTabs" role="group" aria-label="${esc(trRaw('Deine Reise'))}">
- ${['map','diary'].map(k=>`<button type="button" aria-pressed="${k===tab}"${k===tab?' class="on"':''} data-journey="${k}">${esc(T('journey.'+k))}</button>`).join('')}</div>`
- if(tab==='diary')html+=hjDiary()
- else{
-  if(!a)html+=`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`
-  html+='<section id="hjAtlas" class="hjAtlas"></section>'
-  const sk=HCH.find(hjCanSkip)
-  if(sk)html+=`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`
- }
- el.innerHTML=html
- if(tab==='map'){
-  // Zuerst die Karte: Käme sie später, schöbe sie die Reihen unter dem Finger weg.
-  JourneyAtlas.mount()
-  jrShelves(el,[
-   ['jrChapters',T('journey.chapters'),jrChapters(),T('today.of',{n:HCH.filter(hjChDone).length,m:HCH.length})],
-   ['jrSpecial',T('journey.special'),jrSpecials()],['jrSide',T('journey.side'),nbCards()],['jrFree',T('jr.free'),lessonFree(),T('jr.unrated')]
-  ])
- }
- el.querySelectorAll('[data-journey]').forEach(b=>b.onclick=()=>{
-  const selected=b.dataset.journey
-  if(tab===selected)return
-  HJ.diary=selected==='diary'
-  hjRender()
-  el.querySelector('[aria-pressed="true"][data-journey]').focus({preventScroll:true})
- })
+ el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.hero'))}</h2><p>${title} · ${esc(HL(HCH[index],'act'))}</p></div>
+ ${a?'':`<section class="jrFinal"><p>${esc(HJT('fin'))}</p><div id="hjngp"><button class="btn" id="hjngpb">${esc(HJT('ngp',{n:(HJ.s.ngp||0)+2}))}</button></div></section>`}
+ <section id="hjAtlas" class="hjAtlas"></section>
+ ${sk?`<p class="hint">${esc(HJT('canskip',{t:HL(sk,'t')}))} <button class="btn" data-hjskip="${sk.id}">${esc(HJT('skip'))}</button></p>`:''}`
+ // Zuerst die Karte: Käme sie später, schöbe sie die Reihen unter dem Finger weg.
+ JourneyAtlas.mount()
+ jrShelves(el,[
+  ['jrChapters',T('jr.main'),jrChapters(),T('today.of',{n:HCH.filter(hjChDone).length,m:HCH.length})],
+  ['jrSpecial',T('jr.season'),jrSeason()],['jrSide',T('jr.mini'),jrMinis()]
+ ])
  hjImgs(el)
  hjBind(el)
- if(HJ.diary)hjDiaryBind(el)
  const skip=el.querySelector('[data-hjskip]')
  if(skip)skip.onclick=()=>hjSkip(HCH.find(c=>c.id===skip.dataset.hjskip))
  if($('hjngpb'))$('hjngpb').onclick=hjNgp

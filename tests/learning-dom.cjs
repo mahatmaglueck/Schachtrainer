@@ -433,7 +433,7 @@ async function checkOrientC(w){
  assert.equal(q('#today :is(details,select,[role=menu])'),null)
  for(const id of ['[data-td=lpStart]','[data-td=classRule]','[data-td=free-study]','#lpProbe'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  assert.equal(q('#today :is(#classTrip,#classImport,#classFile,.lpBudget,.vgbox)'),null)
- assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trLessons','trBasics','trApply'],'Wiederholen zuerst')
+ assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trRepeat','trLessons','trBasics','trApply','trFree'],'Wiederholen zuerst')
  assert.equal(q('.trStart'),null,'Fälliges geht vor: Die Lernprobe steht unten')
  q('#trRepeat [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
  run("goTab('train')");assert.equal(w.document.activeElement.dataset.td,'study-retry','Zurück zur selben Karte')
@@ -1764,7 +1764,7 @@ async function checkPackD(w){
  const jv=run("ls.get('ot-journey-view','')")
  run("ls.set('ot-journey-view','classic');goTab('train');goTab('heute')");assert.ok(q('#tdreise').textContent.includes('Zur Karte'))
  assert.equal(q('#tdreise').querySelectorAll('a,button').length,0)
- run("HJ.open=null;HJ.diary=false;goTab('held')");assert.ok(q('#hjAtlas')&&q('#jrChapters'));assert.equal(q('[data-journey=chapters]'),null)
+ run("HJ.open=null;HJ.diary=false;goTab('held')");assert.ok(q('#hjAtlas')&&q('#jrChapters'));assert.equal(q('.jrTabs'),null)
  run(`ls.set('ot-journey-view',${JSON.stringify(jv)});goTab('heute')`)
  // 14: Dateiimport ohne Konto ausdrücklich erlaubt, zweite Taste neutral
  {const n0=run('JSON.stringify(L.names||{})');run('L.names={};srvPvRender()');assert.match(q('#pvnames').textContent,/Verbinde dein Spielkonto oder öffne eine PGN-Datei ohne Konto\./);assert.ok(q('#pvgo').classList.contains('pri'));run(`L.names=${n0};srvPvRender()`)}
@@ -1874,15 +1874,15 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
 async function checkPlaySide(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),all=s=>[...w.document.querySelectorAll(s)]
  run("ls.set('ot-spsave','');RV.active=null;SP.recent=[];HJ.s.riv={};setView('spiel')")
- // Ohne Rivalen und ohne Verlauf entfallen beide Reihen
- assert.ok(!q('#spRivals')&&!q('#spLast'))
+ // Drei Reihen statt Reiter. Ohne Rivalen fragt niemand nach einer Revanche.
+ assert.deepEqual(all('#spside .tdGroup').map(g=>g.id),['spBots','spFriends','spPlat']);assert.equal(q('#sotabs'),null);assert.equal(q('#spBots small.hot'),null)
  const id=run("RV_IDS.find(x=>!hjLocked(x)&&spOk(spOpp(x)))||''")
  if(id){
   run(`HJ.s.riv[${JSON.stringify(id)}]={lv:0,next:0};renderChars()`)
-  const row=q(`#spRivals [data-td="rv-${id}"]`)
-  assert.ok(row)
+  const row=q('#spBots [data-td]')
+  assert.equal(row.dataset.td,'bot-'+id,'Rückkehrer stehen vorn')
   const elo=run(`spOpp(${JSON.stringify(id)}).elo`)
-  assert.ok(row.textContent.includes((elo+200).toLocaleString('de')+' Elo'))
+  assert.ok(row.textContent.includes(run("T('rv.tag')")))
   const J=JSON.stringify(id),now=()=>run(`spOpp(${J}).elo`)
   // Auswahl allein ändert die Stärke nicht, Absage merkt sich den Tag
   row.click()
@@ -1892,7 +1892,7 @@ async function checkPlaySide(w){
   assert.equal(now(),elo)
   q('.rvAsk [data-rvno]').click()
   assert.ok(!q('.rvAsk')&&q('#spsetup [data-sp=go]')&&now()===elo&&run('RV.active')===null)
-  q('#spsetx').click();assert.equal(q('#spRivals'),null,'Nach der Absage fragt heute niemand erneut')
+  q('#spsetx').click();assert.equal(q('#spBots small.hot'),null,'Nach der Absage fragt heute niemand erneut')
   run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click()
   assert.equal(q('.rvAsk'),null,'Auswählen fragt nach der Absage nicht erneut')
   // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
@@ -1918,22 +1918,22 @@ async function checkPlaySide(w){
   assert.equal(run('String(RV.active)+"|"+RV.b'),'null|0');run('HJ.s.duel=null;spBack()')
   // Alle offenen Rivalen, die am längsten wartenden zuerst
   run("window.__lock=hjLocked;hjLocked=()=>false;HJ.s.riv={};RV_IDS.forEach((x,i)=>HJ.s.riv[x]={lv:0,next:100-i});ls.set('ot-spsave','');SPV.d=null;renderChars()")
-  assert.deepEqual(all('#spRivals [data-td]').map(b=>b.dataset.td.slice(3)),run('JSON.stringify([...RV_IDS].reverse())').match(/\w+/g))
+  assert.deepEqual(all('#spBots [data-td]').filter(b=>b.querySelector('.hot')).map(b=>b.dataset.td.slice(4)),run('JSON.stringify([...RV_IDS].reverse())').match(/\w+/g))
   q('#scur [data-sp=setup]').click();run("SPV.grp='reise';spRender()")
   assert.equal(all('#spsetup .rvTag').length,run('RV_IDS.length'),'Alle anderen stehen in der Gegnerliste')
   run("hjLocked=window.__lock;HJ.s.riv={};SPV.d=null;ls.set('ot-spsave','');renderChars()")
   // Die Reise zeigt keine Rückkehrer
   assert.equal(run("nbItems(null,new Date()).some(e=>e.kind==='rival')"),false)
  }
- // Zuletzt gespielt: verfügbare Gegner aus dem Verlauf mit Ergebnis, am Ende der Weg zu allen Partien
+ // Bots: zuletzt gespielte mit Ergebnis, am Ende der Weg zu allen
  const names=run("JSON.stringify(allOpp().filter(c=>spOk(c)).map(c=>c.bot?c.n+'-Bot':c.n))")
  const L=JSON.parse(names)
  run(`SP.recent=${JSON.stringify(['Unbekannt'].concat(L))};SP.last={${JSON.stringify(L[0])}:{r:'0-1',me:'b',at:Date.now()/1000-86400}};renderChars()`)
- const rec=all('#spLast [data-td]').map(b=>b.dataset.td)
- assert.equal(rec.length,Math.min(L.length,8)+1);assert.equal(rec.at(-1),'history')
- assert.match(q('#spLast [data-td] small').textContent,/^Gewonnen · gestern$/)
- q(`#spLast [data-td="${rec[0]}"]`).click()
- assert.equal(run('SPV.d.c'),rec[0].slice(5))
+ const rec=all('#spBots [data-td]').map(b=>b.dataset.td)
+ assert.equal(rec.length,Math.min(L.length,10)+1);assert.equal(rec.at(-1),'more')
+ assert.match(q('#spBots [data-td] small').textContent,/^Gewonnen · gestern$/)
+ q(`#spBots [data-td="${rec[0]}"]`).click()
+ assert.equal(run('SPV.d.c'),rec[0].slice(4))
  assert.ok(run("ls.get('ot-spsave','')")==='')
  q('#spsetx').click()
  assert.equal(w.document.activeElement.dataset.td,rec[0],'Zurück führt zur angetippten Karte')
@@ -2537,32 +2537,32 @@ async function checkPlaySelection(w){
  run("SP.c='vera';HJ.s.elo=1750;renderChars();renderChars()")
  assert.ok(run("chosen()&&oddsShow(curChar())"))
  assert.equal(q('#scur [data-vg]'),null)
- run("HJ.open=null;goTab('held')")
- assert.equal(w.document.querySelectorAll('#jrFree [data-td^=vg-]').length,4)
+ run("goTab('train')")
+ assert.equal(w.document.querySelectorAll('#trFree [data-td^=vg-]').length,4)
  q('[data-td=vg-n]').click();assert.match(q('#nghint').textContent,/zählen nicht für die Elo/);q('#ngno').click()
  run("goTab('spielen')");q('#scur [data-sp=quick]').click()
  assert.ok(run("game.get('b8').type==='n'&&!game.__odds&&!game.__learn"))
- run("HJ.s.elo=1751;HJ.open=null;goTab('held')")
- assert.equal(q('#jrFree [data-td^=vg-]'),null)
- run("HJ.s.elo=1750;goTab('spielen');HJ.open=null;goTab('held')")
+ run("HJ.s.elo=1751;goTab('train')")
+ assert.equal(q('#trFree [data-td^=vg-]'),null)
+ run("HJ.s.elo=1750;goTab('spielen');goTab('train')")
  q('[data-td=vg-n]').click();q('#nggo').click()
  assert.ok(run("view==='spiel'&&game.__odds==='n'&&game.__elo&&!game.get('b8')"))
  run("game.move('e4');game.move('e5')")
  q('#spback').click()
  assert.equal(q('#scur [data-vg]'),null)
  const stored=run("ls.get('ot-spsave','')")
- run("HJ.open=null;goTab('held')")
+ run("goTab('train')")
  q('[data-td=vg-learn]').click();q('#nggo').click();q('#spmod [data-spno]').click()
  assert.equal(run("ls.get('ot-spsave','')"),stored)
  run("goTab('spielen')");q('#scur [data-sp=resume]').click()
  assert.ok(run("game.__odds==='n'&&!game.get('b8')&&game.history().length===2"))
- run("HJ.open=null;goTab('held');ls.set('ot-spsave','')")
+ run("goTab('train');ls.set('ot-spsave','')")
  q('[data-td=vg-learn]').click();q('#nggo').click()
  assert.ok(run("game.__learn&&game.__elo&&!game.__odds&&!!VG.lp"))
  q('#spback').click();assert.equal(run('VG.lp'),null)
  run("SP.c="+JSON.stringify(old.id)+";HJ.s.elo="+JSON.stringify(old.elo)+";ls.set('ot-char',"+JSON.stringify(old.char)+");ls.set('ot-spsave','');setView('spiel')")
  // Spielen öffnet die Auswahl: kein Brett, kein Rückweg, genau eine Hauptaktion
- assert.ok(sel()&&hidden('#spcrumb')&&!hidden('#sotabs'))
+ assert.ok(sel()&&hidden('#spcrumb')&&!hidden('#sphead'))
  assert.equal(w.document.querySelectorAll('#scur .btn.pri').length,1)
  const id=run('spCand().id')
  assert.ok(q(`#scur [data-sp=quick][data-spc="${id}"]`))
@@ -2571,7 +2571,7 @@ async function checkPlaySelection(w){
  assert.ok(sel()&&run("ls.get('ot-spsave','')")==='')
  // Schnellstart genau einmal
  q('#scur [data-sp=quick]').click()
- assert.ok(!sel()&&!hidden('#spcrumb')&&hidden('#sotabs'))
+ assert.ok(!sel()&&!hidden('#spcrumb')&&hidden('#sphead'))
  assert.equal(run("mode+'|'+SP.c+'|'+side+'|'+game.history().length"),'play|'+id+'|w|0')
  for(const id of ['cohint','undo','pdraw','presign','newgame','playchat','playan']){
   const b=q('#'+id)
@@ -3120,9 +3120,9 @@ async function checkSpecialJourney(w,wait){
  assert.equal(run("epRolls('ep2026-12-19').join()"),'5,0,0,0')
  const episode='#jrSpecial [data-td=ep-episode]'
  assert.match(q(episode).textContent,/Lotte an der Pappelallee/)
- assert.equal(q('#jrSpecialH').textContent.trim(),'Sonderaufgaben')
+ assert.equal(q('#jrSpecialH').textContent.trim(),'Saison')
  assert.equal(q('#jrSide [data-td=ev-winter]'),null)
- assert.equal(run("document.querySelectorAll('#jrSpecial [data-td^=ev-]').length"),run("nbItems().filter(i=>i.kind==='season').length"))
+ assert.equal(run("document.querySelectorAll('#jrSpecial [data-td^=ev-]').length"),run("nbItems().filter(i=>['season','short'].includes(i.kind)).length"))
  q(episode).click()
  assert.equal(w.document.querySelector('.cedw:not(.hide)'),null,'Die Geschichte ist eine Seite, kein Fenster')
  assert.match(q('#epBook').textContent,/schwarze Feder/)
@@ -3133,7 +3133,7 @@ async function checkSpecialJourney(w,wait){
  await wait(()=>run("view==='taktik'&&TC.state==='try'"))
  assert.equal(run('TC.theme'),'fork')
  assert.ok(q('#sw [data-v=held].on'))
- assert.equal(q('#trainingBack').textContent,'Sonderaufgaben')
+ assert.equal(q('#trainingBack').textContent,'Reise')
  const solve=async id=>run(`TC.p.id='${id}';mvUci(TC.g,'e7e5');TC.step=2;tacDone(true)`)
  await solve('episode1')
  assert.match(q('#otext').textContent,/Schleifspur/)
@@ -3146,7 +3146,7 @@ async function checkSpecialJourney(w,wait){
  await wait(()=>run("view==='taktik'&&TC.state==='try'"))
  await solve('episode2')
  assert.match(q('#otext').textContent,/Rabe/)
- assert.equal(q('#prepb').textContent,'Sonderaufgaben')
+ assert.equal(q('#prepb').textContent,'Reise')
  q('#prepb').click()
  assert.equal(run('view'),'held')
  const xp=run('HJ.s.xp')
@@ -3212,22 +3212,22 @@ function checkJourneyHistory(w){
  q('#hjngpb').click()
  q('#hjngpy').click()
  assert.ok(!run('HJ.s.done.dorf1'))
- q('[data-journey=diary]').click()
+ q('[data-td=diary]').click()
  q('[data-jcview=album]').click()
  assert.ok(q('[data-memory="heim1"]'))
- q('[data-journey=map]').click()
+ q('#hjback').click()
  assert.equal(q('[data-a="visit-turm"]'),null)
  assert.ok(q('#hjAtlas .crossing path[stroke="var(--art-amber70b)"]'))
  run("ls.set('ot-endg',JSON.stringify({kpk:{help:true}}));hjRender()")
  assert.equal(q('.passable'),null)
  run("HJ.s.th={fork:1};ls.set('ot-nartest',HNAR[0].id);hjRender()")
- assert.ok(q('#jrSide [data-td=ev-quak]'))
- q('#jrSide [data-td=ev-quak]').click()
+ assert.ok(q('#jrSpecial [data-td=ev-quak]'))
+ q('#jrSpecial [data-td=ev-quak]').click()
  assert.equal(run('HJ.open'),run('HNAR[0].id'))
  run("HJ.open=null;ls.set('ot-nartest','')")
  run("ls.set('ot-endg',JSON.stringify({kpk:{help:false}}));hjRender()")
  assert.ok(q('.passable'))
- q('[data-journey=diary]').click()
+ q('[data-td=diary]').click()
  q('[data-jcview=album]').click()
  assert.match(q('.jrKnowledge').textContent,/Gabel/)
  assert.match(q('.jrKnowledge').textContent,/Bauer durchbringen/)
@@ -3262,7 +3262,7 @@ function checkAtlas(w,lang){
  map.querySelector('[data-a=expand]').click()
  assert.equal(w.document.activeElement.dataset.a,'reduce')
  const escape=()=>w.document.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
- q('[data-journey=map]').focus()
+ q('#hview .trHead h2').focus()
  escape()
  assert.ok(map.querySelector('.atlas.wide'))
  map.querySelector('[data-a=reduce]').focus()
@@ -3272,12 +3272,11 @@ function checkAtlas(w,lang){
  assert.equal(map.querySelector('.stop.hero').dataset.a,hero)
  assert.equal(run('Object.keys(HJ.s.done).length'),0)
  assert.equal(map.querySelectorAll('.stop.hero').length,1)
- const tab=name=>q('[data-journey="'+name+'"]').click()
+ const tab=name=>q(name==='diary'?'[data-td=diary]':'#hjback').click()
  assert.ok(q('#hview .trHead h2')&&q('#hjAtlas .detail'))
  assert.equal(q('#hview .hjsay,#hview .hhelo,#hview #hjboard,#hview #hjpub'),null)
  assert.equal(run("tdMentor().id"),'gustav')
- assert.equal(q('[data-journey=map]').getAttribute('aria-pressed'),'true')
- if(lang!=='de')assert.notEqual(q('[data-journey=diary]').textContent.trim(),'Reisetagebuch',lang)
+ if(lang!=='de')assert.notEqual(q('[data-td=diary] b').textContent.trim(),'Reisetagebuch',lang)
  assert.equal(q('#jrPrefs,#zmenub'),null)
  const pub=run('HJ.s.pub')
  run("ls.set('ot-journey-motion','0')")
@@ -3291,7 +3290,7 @@ function checkAtlas(w,lang){
  assert.equal(q('[data-memory]'),null)
  tab('map')
  // Offene Kapitel und das nächste verschlossene. Weiter voraus steht nichts.
- assert.deepEqual([...w.document.querySelectorAll('#jrChapters [data-td]')].map(b=>b.dataset.td+':'+b.disabled),['ch-dorf:false','ch-bruecke:true'])
+ assert.deepEqual([...w.document.querySelectorAll('#jrChapters [data-td]')].map(b=>b.dataset.td+':'+b.disabled),['ch-dorf:false','ch-bruecke:true','diary:false'])
  run('hjRender()')
  assert.ok(q('#jrSide [data-td=mini-bauern]'))
  assert.equal(w.document.querySelectorAll('#hview #jrSide').length,1)
@@ -3391,9 +3390,12 @@ function checkAtlas(w,lang){
  const url='http://127.0.0.1:'+server.address().port+'/frame';dom=await JSDOM.fromURL(url,options('de'));
  const w=dom.window,ev=s=>w.eval(s),click=id=>{const e=w.document.querySelector(id);assert.ok(e,'Missing '+id);e.click()};
  await wait(()=>w.document.querySelector('#tdgo'));assert.equal(errors.length,0,errors.join('\n'));
- assert.equal(w.document.querySelectorAll('#so-live .livecard:not(.hide)').length,3);
- assert.equal(w.document.querySelector('#tournament b').textContent,'Turnier');
- assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
+ assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['lichess','chesscom','tournament']);
+ assert.equal(ev('spPlats()[2].t'),'Turnier');
+ assert.equal(ev('spPlats()[2].u'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
+ // Eigene Links: nur https, keine Zugangsdaten in der Adresse, kaputte Einträge entfallen
+ assert.equal(ev("['javascript:alert(1)','http://x.de','https://a:b@x.de','data:text/html,x','localhost',''].filter(spUrl).length"),0);assert.equal(ev("spUrl('mein-verein.de/schach').href"),'https://mein-verein.de/schach');
+ ev("HJ.s.plat={o:['own1','chesscom'],own:[{id:'own1',t:'Verein',u:'https://v.de'},{id:'own2',t:'Böse',u:'javascript:1'},{id:'x\"',t:'x',u:'https://v.de'},null]}");assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['own1','chesscom','lichess','tournament']);ev('delete HJ.s.plat');
  w.localStorage.setItem('ot-fx','aus')
  checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
@@ -3571,7 +3573,7 @@ function checkAtlas(w,lang){
    assert.ok(d.t[key]&&d.t[key]!==key,lang+' '+key)
    assert.equal(lw.eval('T('+JSON.stringify(key)+')'),d.t[key])
   }
-  assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
+  assert.equal(lw.eval('spPlats()[2].t'),d.t['tour.title']||'Turnier');
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
   const expected=lw.eval('tdPlan().tasks')
   assert.equal(lw.document.querySelector('#tdnext').textContent,expected.find(t=>!t.done).t)

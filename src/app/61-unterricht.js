@@ -69,7 +69,7 @@ function lessonTravel(id,pace=0){
  const [key,fen,moves,rating,kind,answers]=pick
  lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
 }
-// Frei üben auf der Reise, ohne Wertung: vier Themen der Lehrperson, Zeitdruck, Endspiel mit Uhr, Vorgaben.
+// Frei üben unter Trainieren, ohne Wertung: vier Themen der Lehrperson, Zeitdruck, Endspiel mit Uhr, Vorgaben.
 function lessonFree(){
  const ids=lessonTopics(),mentor=tdMethod(),speed=ids.at(-1),seconds=speed===9?10:30
  const out=[]
@@ -98,7 +98,7 @@ function lessonCapture(index=0,review=null){
  lessonStart({id:'capture-'+n,fen,moves:pre+' '+move,lp:{id:14,pair:n,capture,reply,mixed:advanced,number:index+1,total:order.length}})
 }
 function lessonNextLabel(c){
- if(c.travel)return T('jr.free')
+ if(c.travel)return T('train.back')
  if(c.number<c.total)return T('class.again')
  return T(c.mixed?'open.tile':'train.back')
 }

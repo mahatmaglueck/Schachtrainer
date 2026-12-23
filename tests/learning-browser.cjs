@@ -64,7 +64,7 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  assert.ok(action.y+action.height<=nav.y)
  await page.setViewportSize({width:320,height:680})
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
- await page.locator('[data-journey=diary]').click()
+ await page.locator('[data-td=diary]').click()
  await page.locator('[data-jcview=album]').click()
  await page.locator('[data-memory=bru2]').click()
  await page.locator('#jrScene .hjp').first().waitFor()

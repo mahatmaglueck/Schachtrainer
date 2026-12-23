@@ -53,7 +53,7 @@ function tdWaiting(tasks){
    out.push({id:'match-'+d.id,art:{fen:tdFen('',d.uci),flip:d.my==='b',last:d.uci.at(-1)},t:T(open?'today.invite':'today.moved',{n:d.oppName||T('mt.open.short')}),r:open?T('today.new'):T('mt.yourturn'),hot:true,s:open?T('mt.open.joinText'):T('mt.card.move',{n:Math.floor(d.uci.length/2)+1}),
     main:T('today.togame'),go:()=>{goTab('spielen');mtOpen(d.id)}})
   }
-  if(all.length>6)out.push({id:'matches',art:{ic:'swords'},t:T('today.games',{n:all.length-6}),main:T('today.togame'),go:()=>{goTab('spielen');$('sotabs').querySelector('[data-t="friends"]').click()}})
+  if(all.length>6)out.push({id:'matches',art:{ic:'swords'},t:T('today.games',{n:all.length-6}),main:T('today.togame'),go:()=>{goTab('spielen');oTab('spiel','friends')}})
   const I=SO.inbox,list=(I?.in||[]).filter(x=>x.res==null),wait=(I?.sent||[]).some(x=>Object.keys(x.res||{}).length<(x.toNames||[]).length)
   if(I&&(list.length||wait||TDL.open==='inbox')){
    const p=list[0],u=p&&String(p.moves).split(' ')[0]

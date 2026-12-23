@@ -110,7 +110,7 @@ function hjRender(){
  if(HJ.open){
   const chapter=HCH.find(c=>c.id==HJ.open)||(typeof HSIDE!='undefined'?HSIDE.find(c=>c.id==HJ.open):null)
   hjRenderCh(el,chapter)
-  if(chapter)jrShelves(el,[['jrSide',T('journey.side'),nbCards(chapter.id)]])
+  if(chapter)jrShelves(el,[['jrSide',T('jr.mini'),jrMinis(chapter.id)]])
   restore()
   return
  }
@@ -145,7 +145,7 @@ function hjRenderCh(el,c){
  }
  el.innerHTML=h;hjImgs(el);hjBind(el);
  $('hjback').onclick=()=>{
-  HJ.open=null;JR.at['']||={td:(c.side?'ev-':'ch-')+c.id,y:0};hjRender()
+  HJ.open=null;JR.at[jrKey()]||={td:(c.side?'ev-':'ch-')+c.id,y:0};hjRender()
  };
  el.querySelectorAll('[data-hjread]').forEach(b=>b.onclick=()=>{const k=b.dataset.hjread;HJ.read=HJ.read==k?null:k;hjRender()});
  el.querySelectorAll('[data-hjduel]').forEach(b=>b.onclick=()=>hjDuel(hjStep(b.dataset.hjduel)));

@@ -1,4 +1,4 @@
-/* „Reise“ im echten Browser: Karte, Reihen, Seiten statt Fenster, Rückwege vom Brett. */
+/* „Reise“ im echten Browser: Karte, drei Reihen, Tagebuch als Kachel, Seiten statt Fenster, Rückwege vom Brett. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 module.exports=async function journey(browser,out){
@@ -16,25 +16,22 @@ module.exports=async function journey(browser,out){
   const bad=()=>p.evaluate(()=>{
    const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
    for(const c of document.querySelectorAll('#hview .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
-   for(const e of document.querySelectorAll('#hview :is(.jrTabs button,.tdPager .btn,.pgBack),.pg:not(.hide) .btn')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
+   for(const e of document.querySelectorAll('#hview :is(.tdPager .btn,.pgBack),.pg:not(.hide) .btn')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
    for(const h of document.querySelectorAll('#hview .tdGroupH')){const r=[...h.children].map(x=>x.getBoundingClientRect()).filter(x=>x.width);r.forEach((x,i)=>{if(x.right>innerWidth+1||r[i+1]&&x.right>r[i+1].left+1)out.push('Überschrift: '+h.textContent)})}
    return out})
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus','journey-motion':'0'}))localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
    await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera'});await p.locator('#sw [data-v="held"]').click();await p.locator('#hjAtlas .atlasGo').waitFor();await p.waitForTimeout(150)
-   // 1 · Karte oben, vier Reihen darunter. Der nächste Schritt ist die einzige goldene Aktion.
-   assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide','jrFree'])
-   assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter'],'Offene Kapitel und das nächste verschlossene')
-   assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true]])
-   assert.deepEqual((await ids('jrSpecial')).slice(0,1),['ep-episode']);assert.ok((await ids('jrSpecial')).includes('ev-winter'))
-   assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-wuerfel','mini-huegel','mini-ueberleben','mini-vorteil','soon-quak'])
-   assert.equal((await ids('jrFree')).filter(x=>/^trip-/.test(x)).length,4);assert.deepEqual((await ids('jrFree')).slice(4),['speed','clock','vg-n','vg-pp','vg-p','vg-learn'])
+   // 1 · Karte oben, drei Reihen darunter: Hauptgeschichte, Saison, Minispiele. Der nächste Schritt ist die einzige goldene Aktion.
+   assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide'])
+   assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter','diary'],'Offene Kapitel, das nächste verschlossene, am Ende das Tagebuch')
+   assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true],[false,false]])
+   assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-winter','soon-quak'],'Alles auf Zeit steht in der Saison')
+   assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-wuerfel','mini-huegel','mini-ueberleben','mini-vorteil'])
    assert.equal(await p.locator('#hview .atlasGo:visible').count(),1);assert.equal(await p.locator('#hview .btn.pri:visible').count(),0)
-   if(lang==='de')assert.deepEqual([await card('mini-bauern').locator('small').innerText(),await p.locator('#jrChapters .tdGroupH small').innerText(),await p.locator('#jrFree .tdGroupH small').innerText()],['2 von 3 Sternen','2 von 8','ohne Wertung'])
+   if(lang==='de')assert.deepEqual([await card('mini-bauern').locator('small').innerText(),await p.locator('#jrChapters .tdGroupH small').innerText()],['2 von 3 Sternen','2 von 8'])
    assert.ok(await card('soon-quak').isDisabled())
-   // Zeitdruck verrät die Stellung nicht vorab, die übrigen freien Übungen zeigen sie
-   assert.equal(await card('speed').locator('.mb').count(),0);assert.equal(await card('vg-n').locator('.mb').count(),1)
    // Das aktuelle Kapitel steht im Blick
    assert.ok(await card('ch-festung').evaluate(e=>{const r=e.getBoundingClientRect(),s=e.closest('.tdShelf').getBoundingClientRect();return r.left>=s.left-1&&r.right<=s.right+1}),'Aktuelles Kapitel sichtbar bei '+at)
    assert.deepEqual(await bad(),[],'Alles passt bei '+at)
@@ -51,23 +48,16 @@ module.exports=async function journey(browser,out){
    await p.evaluate(y=>{window.__y=y},outer);await p.locator('#hjback').click();await same('ch-dorf')
    // Erststart: Zurück verbraucht die Geschichte nicht
    await mark();await card('mini-wuerfel').click();await p.locator('#mgIntro').waitFor();await p.locator('#hjback').click();await same('mini-wuerfel');assert.equal(await p.evaluate(()=>!!HJ.s.mg.wuerfel),false)
-   // 4 · Freie Übungen: Vorschau und Aufgabe zeigen dieselbe Stellung
-   const trip=(await ids('jrFree'))[0]
-   const seen=await card(trip).locator('.mb b').count();await mark();await card(trip).click();await p.waitForFunction(()=>TC.p?.lp?.travel&&TC.state==='try')
-   assert.equal(await p.evaluate(()=>TC.g.fen().split(' ')[0].replace(/[^a-z]/gi,'').length),seen,'Gleich viele Figuren wie in der Vorschau')
-   await p.locator('#trainingBack').click();await same(trip)
-   for(const [id,want] of [['speed',()=>!!TC.p?.lp?.pace],['clock',()=>view==='endspiel']]){await mark();await card(id).click();await p.waitForFunction(want);await p.locator('#trainingBack').click();await same(id)}
-   await card('vg-n').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click()
    // 5 · Nachladen lässt Fokus und Reihen stehen
    await card('mini-vorteil').focus();const left=await p.locator('#jrSide .tdShelf').evaluate(e=>e.scrollLeft);await p.waitForTimeout(60);await p.evaluate(()=>hjRender())
    assert.equal(await focus(),'mini-vorteil');assert.ok(Math.abs(await p.locator('#jrSide .tdShelf').evaluate(e=>e.scrollLeft)-left)<=1,'Stand der Reihe bei '+at)
-   // 6 · Tagebuch: Szenen und Figurenbild als Seiten
-   await p.locator('[data-journey=diary]').click();assert.equal(await p.locator('#hview .tdGroup').count(),0);await p.locator('[data-jcview=album]').click()
+   // 6 · Tagebuch: letzte Karte der Hauptgeschichte. Szenen und Figurenbild sind Seiten, Zurück führt zur Karte.
+   await card('diary').scrollIntoViewIfNeeded();await mark();await card('diary').click();const back=await p.evaluate(()=>window.__y);assert.equal(await p.evaluate(()=>scrollY),0);assert.deepEqual(await bad(),[],'Tagebuch bei '+at);assert.equal(await p.locator('#hview .tdGroup').count(),0);await p.locator('[data-jcview=album]').click()
    for(const [open,id] of [['[data-memory=bru2]','jrScene'],['#hjfigb','figw']]){await p.locator(open).click();await p.locator('#'+id).waitFor();assert.equal(await windows(),0);assert.ok(await p.locator('#sw').isVisible());await p.locator('#'+id+' .pgBack').click();assert.ok(await p.locator('.jrBook').isVisible())}
    await p.evaluate(()=>narAlbum());assert.equal(await windows(),0);assert.ok(await p.locator('#narw .nart').first().isVisible());await p.keyboard.press('Escape')
    // 7 · Nach einem Bereichswechsel beginnt die Reise oben. Nach dem Finale fehlt nichts.
-   await p.locator('[data-journey=map]').click();await card('ch-dorf').click();await p.evaluate(()=>{HJ.open=null});await p.locator('#sw [data-v="heute"]').click();await p.locator('#sw [data-v="held"]').click();await p.waitForTimeout(80);assert.equal(await p.evaluate(()=>scrollY),0)
-   await p.evaluate(()=>{HCH.forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100));hjRender()});assert.equal((await ids('jrChapters')).length,await p.evaluate(()=>HCH.length));assert.ok(await p.locator('#hjngpb').isVisible());assert.deepEqual(await bad(),[],'Finale bei '+at)
+   await p.evaluate(y=>{window.__y=y},back);await p.locator('#hjback').click();await same('diary');await card('ch-dorf').click();await p.evaluate(()=>{HJ.open=null});await p.locator('#sw [data-v="heute"]').click();await p.locator('#sw [data-v="held"]').click();await p.waitForTimeout(80);assert.equal(await p.evaluate(()=>scrollY),0)
+   await p.evaluate(()=>{HCH.forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100));hjRender()});assert.equal((await ids('jrChapters')).length,await p.evaluate(()=>HCH.length+1));assert.ok(await p.locator('#hjngpb').isVisible());assert.deepEqual(await bad(),[],'Finale bei '+at)
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }

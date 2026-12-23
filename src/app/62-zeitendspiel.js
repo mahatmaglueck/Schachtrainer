@@ -35,8 +35,6 @@ function timedOpen(){
  EG.my=t.me;EG.arrow=null;EG.hinted=false;EG.state='clock';flip=t.me==='b'
  t.last=Date.now()
  t.timer=setInterval(()=>timedTick(t),200)
- $('trainingBack').onclick=()=>jrReturn('clock','jrFree')
- $('trainingBack').textContent=T('jr.free')
  draw();timedTick(t);timedSave()
  if(EG.g.turn()!==t.me)timedReply(t)
 }
@@ -73,7 +71,7 @@ function timedCard(){
  $('olabel').textContent=t.result||trRaw('Setz matt')
  $('oside').textContent=T(t.me==='w'?'own.white':'own.black')
  $('otext').textContent=T('learn.unrated')
- extRow('',t.result?T('journey.side'):trRaw('Aufgeben'),'none')
+ extRow('',t.result?T('train.back'):trRaw('Aufgeben'),'none')
  $('prepa').classList.add('hide');$('prepb').disabled=false
 }
 function timedMove(t,u){
@@ -102,6 +100,6 @@ async function timedReply(t){
 }
 function timedStop(){
  const t=timedEnd
- if(t.result)return jrReturn('clock','jrFree')
+ if(t.result)return goTab('train')
  if(confirm(trRaw('Wirklich aufgeben?'))&&timedTick(t))timedFinish(t,trRaw('Aufgeben'))
 }

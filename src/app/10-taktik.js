@@ -225,7 +225,7 @@ function tacCard(){
   return
  }
  const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T(lpRuleOpen()?'lp.target':'lesson.piece'):trRaw('Tipp')
- const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture||p?.lp?.travel?lessonNextLabel(p.lp):epRun?.done?T('journey.special'):trRaw('Weiter')
+ const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture||p?.lp?.travel?lessonNextLabel(p.lp):epRun?.done?T('tab.hero'):trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
  $('prepb').disabled=(!window.__SERVER&&!p?.lp)||TC.state==='load'||TC.busy
@@ -505,7 +505,7 @@ function tacB(){
   tacStop()
   const c=TC.p.lp
   if(TC.state==='show'&&(c.travel||c.capture||c.rule!=null||c.privateCard))return lessonStart(TC.p)
-  if(c.travel)return jrReturn(c.pace?'speed':'trip-'+c.id,'jrFree')
+  if(c.travel)return goTab('train')
   if(c.capture){
    if(!TC.done)return goTab('train')
    if(c.number<c.total)return lessonCapture(c.number)

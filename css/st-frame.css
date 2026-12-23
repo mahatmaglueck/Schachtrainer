@@ -1886,10 +1886,19 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 }
 
 /* Reise – Stationen teilen Rahmen und Überschrift mit dem Reisetagebuch. */
+/* Am Rechner hat jede Reihe ihre eigene Fläche. Eine angeschnittene Karte endet an ihrem Rand, nicht an der Nachbarreihe. */
+@media(min-width:851px){.tdcolumns{gap:var(--sp-5);align-items:stretch}.tdcolumns .tdGroup{background:var(--surf);border-radius:var(--r-xl);padding:var(--sp-3) var(--sp-4) var(--sp-4)}.tdcolumns>.tdGroup:last-child:nth-child(odd){grid-column:1/-1}.tdcolumns>div>.tdGroup{height:100%;box-sizing:border-box}}
+/* Plattformen: Karten lassen sich ziehen */
+#spPlat .tdShelf li{touch-action:pan-x pan-y;-webkit-touch-callout:none;user-select:none}.tdShelf.sorting{scroll-snap-type:none;cursor:grabbing}.tdShelf .lift{opacity:.75;transform:scale(1.04);z-index:1}
+.spOrder,.spGames{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-2)}.spOrder li{display:flex;align-items:center;gap:var(--sp-2);background:var(--card);border-radius:var(--r-l);padding:var(--sp-2) var(--sp-3);box-shadow:var(--sh-1)}.spOrder li>span{flex:1;min-width:0;overflow-wrap:anywhere}.spOrder small{display:block;color:var(--mute)}
+#spPlatw .spOrder .btn{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.spOrder .ic{width:20px;height:20px}.spUp{transform:rotate(180deg)}
+.spAdd{display:grid;gap:var(--sp-3);max-width:480px}.spAdd label{display:grid;gap:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}.spAdd input{min-height:44px;font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}.spAdd .hint:empty{display:none}
+:is(#spPerson,#spPlatw) :is(.btn.pri,#spAllGames){min-height:48px;width:min(100%,480px);display:flex;align-items:center;justify-content:center;text-decoration:none}
+.spGames{max-width:480px}.spGames li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
 /* Reise: Karte oben, darunter dieselben Reihen wie auf „Heute“ */
-.hview:has(.jrTabs){max-width:1160px}.hview .trHead h2{outline:0}
-.jrTabs{margin:var(--sp-3) 0}.jrShelves{margin-top:var(--sp-5)}
-#hview :is(.tdPager .btn,.jrTabs button,.pgBack){min-height:44px}#hview .pgBack{background:none;color:var(--acc);padding-left:0}#hview .tdtx{overflow-wrap:anywhere;hyphens:auto}
+.hview:has(#hjAtlas,.jrBook){max-width:1160px}.hview .trHead h2{outline:0}
+.jrShelves{margin-top:var(--sp-5)}
+#hview :is(.tdPager .btn,.pgBack){min-height:44px}#hview .pgBack{background:none;color:var(--acc);padding-left:0}#hview .trHead{margin-bottom:var(--sp-3)}#hview .tdtx{overflow-wrap:anywhere;hyphens:auto}
 .tdCard[disabled]{cursor:default}.tdCard[disabled] .tdArt{color:var(--mute)}@media(hover:hover){.tdCard[disabled]:hover{transform:none}}
 .hjtitle+.jrSkills{margin:0 0 var(--sp-3)}.jrSkills small{color:var(--mute)}.jrSkills b{color:var(--ink)}
 /* Erststart eines Minispiels */

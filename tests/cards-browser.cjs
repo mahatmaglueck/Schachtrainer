@@ -82,8 +82,8 @@ module.exports=async function cards(browser){
   assert(await p.evaluate(()=>lpGains().includes('lpRecap')))
   const record=()=>p.evaluate(()=>JSON.stringify([lpLoad().cards,lpLoad().skills,lpLoad().probe,ls.get('ot-today'),tdEvents(),HJ.s.day,HJ.s.trainDays]))
   const prior=await record()
-  await p.evaluate(()=>{HJ.open=null;goTab('held')})
-  await p.locator('#jrFree [data-td=speed]').click()
+  await p.evaluate(()=>goTab('train'))
+  await p.locator('#trFree [data-td=speed]').click()
   await p.waitForFunction(()=>TC.p?.lp?.travel&&TC.p.lp.pace&&TC.state==='try')
   await p.evaluate(()=>{tacA();tacA();tacA();tacStop()})
   assert.equal(await record(),prior)
@@ -259,9 +259,9 @@ module.exports.gallery=async function(browser,out){
    }),[1,2,1])
    await p.evaluate(()=>{
     ls.set('ot-hjlock','0');ls.set('ot-coach','fridolin');CO.id='fridolin'
-    HJ.s.pro=true;HJ.s.elo=800;SP.c='vera';HJ.open=null;HJ.diary=false;goTab('held')
+    HJ.s.pro=true;HJ.s.elo=800;SP.c='vera';goTab('train')
    })
-   const free=p.locator('#jrFree')
+   const free=p.locator('#trFree')
    await free.waitFor()
    assert.deepEqual((await free.locator('[data-td^=trip-] .tdtx b').allTextContents()).slice(0,2),['2 Züge finden','1 Zug finden'])
    assert.equal(await free.locator('.tdCard').count(),10)

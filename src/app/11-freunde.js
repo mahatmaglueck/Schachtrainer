@@ -26,10 +26,16 @@ function mtRender(){const el=$('so-friends');if(!el)return;const L=(MT.list||[])
  if(!open)return;
  const q=$('mtq');let tm=null;q.oninput=()=>{MT.q=q.value;clearTimeout(tm);tm=setTimeout(async()=>{const v=q.value.trim();if(v.length<2){MT.res=[];mtRes();return}try{MT.res=await api('/api/players?q='+encodeURIComponent(v))}catch(e){MT.res=[]}mtRes()},300)};
  bindRes();
- $('mtgo').onclick=()=>{if(!MT.pick)return;ngOpen({title:T('mt.start',{n:MT.pick.name}),noTime:true,hint:T('ng.corr'),btn:T('mt.startx'),go:(c,raw)=>mtCreate(raw=='r'?'r':c)})};
- async function mtCreate(col){$('mtgo').disabled=true;try{const d=await api('/api/matches',{method:'POST',body:JSON.stringify({opponent:MT.pick.id,color:col})});MT.pick=null;MT.q='';MT.res=[];MT.list=null;MT.newOpen=false;mtOpen(d.id,d);MT.msg='';mtList()}catch(e){$('mtgo').disabled=false;alertMsg(e)}};
+ $('mtgo').onclick=()=>{if(MT.pick)mtChallenge(MT.pick)};
  function mtRes(){const r=$('mtres');if(!r)return;r.innerHTML=MT.res.map(u=>`<button type="button" class="chip pch${MT.pick&&MT.pick.id==u.id?' on':''}" data-u="${esc(u.id)}">${esc(u.name)}</button>`).join('')||(MT.q.trim().length>=2?`<small class="hint">${esc(T('mt.nobody'))}</small>`:'');bindRes()}
  function bindRes(){$('mtres').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{MT.pick=MT.res.find(u=>u.id==b.dataset.u);mtRender()})}
+}
+// Auch die Karte einer Person fordert so heraus.
+function mtChallenge(u){ngOpen({title:T('mt.start',{n:u.name}),noTime:true,hint:T('ng.corr'),btn:T('mt.startx'),go:(c,raw)=>mtCreate(u,raw=='r'?'r':c)})}
+async function mtCreate(u,col){
+ const b=$('mtgo');if(b)b.disabled=true
+ try{const d=await api('/api/matches',{method:'POST',body:JSON.stringify({opponent:u.id,color:col})});MT.pick=null;MT.q='';MT.res=[];MT.list=null;MT.newOpen=false;mtOpen(d.id,d);MT.msg='';mtList()}
+ catch(e){if(b)b.disabled=false;alertMsg(e)}
 }
 function alertMsg(e){MT.msg=String(e&&e.message||e);if(mode=='match')draw()}
 function mtSet(d){const old=MT.d&&MT.d.id==d.id?MT.d.uci.length:-1;MT.d=d;MT.id=d.id;
@@ -40,7 +46,7 @@ async function mtOpen(id,d){if(!mtOK())return;rnEpoch++;mtStop();
  if(view!='spiel'){setView('spiel')}
  oTabOnly();extEnter('match');mtToolsReset();MT.busy=false;VW.k=null;MT.d=null;MT.sure=false;MT.msg='';MT.g=new Chess();prevKey=null;mtSet(d);flip=(d.my||d.seat)=='b';
  extRow(T('mt.resign'),T('mt.copy'));draw();mtPoll();if(MT.list)mtRender()}
-function oTabOnly(){$('sotabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t=='friends'));['so-list','so-add','so-live'].forEach(x=>$(x)&&$(x).classList.add('hide'));$('so-friends').classList.remove('hide');if(!MT.list)mtList()}
+function oTabOnly(){['so-list','so-add'].forEach(x=>$(x)&&$(x).classList.add('hide'));$('so-friends').classList.remove('hide');if(!MT.list)mtList()}
 function mtStop(){clearTimeout(MT.timer);MT.timer=null}
 function mtPoll(){mtStop();MT.timer=setTimeout(async()=>{if(mode!='match'||!MT.d)return;
  if(!MT.busy&&['active','open','done'].includes(MT.d.status)&&!document.hidden){try{const before=MT.d,d=await api('/api/matches/'+MT.id);if(mode!='match'||d.id!=MT.id)return;if(MT.busy||MT.d!==before){mtPoll();return}const ch=d.rev!==MT.d.rev||d.uci.length!=MT.d.uci.length||d.status!=MT.d.status;if(ch){const shown=vwOk()?VW.k:null;mtSet(d);if(shown!==null){vwBuild(MT.g);VW.k=shown}MT.msg='';flip=(d.my||d.seat)=='b';draw();mtList()}}catch(e){stErr(e)}}

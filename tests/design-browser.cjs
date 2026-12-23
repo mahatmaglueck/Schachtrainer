@@ -239,7 +239,7 @@ async function capture(browser,width,height,theme){
      if(tools.map(b=>b.id).join()!=='prepa,mtchatt,prepb,mtNotes'||new Set(tools.map(b=>b.offsetTop)).size!==1)problems.push('Werkzeugleiste der Freundespartie')
      if(!visible(document.querySelector('#mtRef')))problems.push('Zugbezug fehlt')
     }
-    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sotabs button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
+    const controls='.mtBar>button,.tvChoices button,#playrow button,#spback,#spsetx,.spbtns .btn,.sprow,.spcfg .ngseg button,.splist .seg button,#sw button,.comore,#hjAtlas .stop,.ztopb,.tdCard,#tdgo,#trainingBack,#lpProbe,#bellPractice,.jrTabs button,#mgIntro .btn,#tvgames,#pvacc .btn,#pvback,#glrows .btn,#mgOpponent .chip,#hjAtlas .pan,#hjAtlas .zoom button,.oswap,.btn.sm,.tgb button'
     for(const el of document.querySelectorAll(controls)){
      if(!visible(el))continue
      const {width:w,height:h}=el.getBoundingClientRect()
@@ -312,12 +312,12 @@ async function capture(browser,width,height,theme){
      if(journey.querySelector('.mgreise,.mgtoggle,.mgcard'))problems.push('Alte Minispiel-Leiste')
      if(journey.querySelector('#hjAtlas')){
       const ids=g=>[...journey.querySelectorAll('#'+g+' [data-td]')].map(b=>b.dataset.td)
-      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrSpecial,jrSide,jrFree')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
-      if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').includes('ev-winter'))problems.push('Sonderaufgaben falsch einsortiert')
+      if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
+      if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').some(x=>!x.startsWith('mini-'))||ids('jrChapters').at(-1)!=='diary')problems.push('Sonderaufgaben falsch einsortiert')
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
       if(minis.join()!=='bauern,wuerfel,huegel,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
       if(!journey.querySelector('[data-td=mini-bauern] small')?.textContent.startsWith('2 von 3'))problems.push('Sterne falsch')
-      const order=['ev','mini','soon'],kinds=ids('jrSide').map(x=>order.indexOf(x.split('-')[0]))
+      const order=['ep','ev','soon'],kinds=ids('jrSpecial').map(x=>order.indexOf(x.split('-')[0]))
       if(kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
       for(const c of journey.querySelectorAll('.tdCard')){
        if(!c.querySelector('.tdtx b')?.textContent.trim()||!c.querySelector('.tdArt'))problems.push('Karte ohne Bild oder Titel: '+c.dataset.td)
@@ -623,12 +623,11 @@ return''});if(r)issues.push(r)}
    if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
    if(document.querySelector('#scur [data-vg],#spside [data-td^=vg-]'))throw Error('Übung in der Spielauswahl')
    goTab('train')
-   if(document.querySelector('#trainingFree [data-td^=vg-]'))throw Error('Vorgabe im Training')
-   HJ.open=null;goTab('held')
+   HJ.open=null;HJ.diary=false
   })
-  if(await page.locator('#jrFree [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Frei üben')
-  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Reise zu breit')
-  await page.locator('#jrFree [data-td=vg-n]').click()
+  if(await page.locator('#trFree [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Frei üben')
+  if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Trainieren zu breit')
+  await page.locator('#trFree [data-td=vg-n]').click()
   await page.locator('#ngno').click()
   await page.evaluate(()=>{goTab('spielen');renderChars()})
   if(await page.locator('#scur [data-vg],#spside [data-td^=vg-]').count())throw Error('Übung nach Rückkehr in Spielen')

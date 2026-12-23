@@ -35,11 +35,6 @@ async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')retur
 async function endA(){if(EG.state!='try')return;EG.hinted=true;thinkOn();EG.msg='Stockfish schlägt vor …';draw();const a=await evalPos(EG.g.fen(),600);if(a&&a.best){EG.arrow=a.best;EG.msg=`Tipp: ${de(uciSan(EG.g,a.best))}`}else EG.msg='Kein Tipp verfügbar.';draw()}
 function endB(){if(timedEnd)return timedStop();endStart()}
 
-async function liveInfo(){if(!window.__SERVER||typeof api!='function'){$('liveacc').textContent='';return}
- try{const j=await api('/api/me');const a=[];if(j.user.lichess)a.push('Lichess: '+j.user.lichess);if(j.user.chesscom)a.push('Chess.com: '+j.user.chesscom);
-  $('liveacc').innerHTML=(a.length?`${esc(stT(['Deine Konten:','Your accounts:']))} ${esc(a.join(' · '))}. ${esc(stT(['Nach dem Spielen holst du deine Partien unter „Meine Partien“.','After playing, fetch your games under “My games”.']))}`:esc(stT(['Trag deinen Namen bei Lichess oder Chess.com unter „Meine Partien“ ein. Dann holt der Trainer deine Live-Partien.','Enter your Lichess or Chess.com name under “My games”. Then the trainer fetches your live games.'])))+` <button type="button" class="btn sm" data-pvgo="">${esc(stT(['Meine Partien','My games']))}</button>`}catch(e){stErr(e)}}
-
-
 /* ---------- Eröffnungen im Listen-Stil (wie Taktik/Endspiele) ---------- */
 /* Short opening lessons share their progress across mentors. */
 const olT=(de,en)=>HJ_DE()?de:trRaw(de);

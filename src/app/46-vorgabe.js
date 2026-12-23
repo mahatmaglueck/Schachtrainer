@@ -1,5 +1,5 @@
 /* ================= Vorgabe-Treppe und Lernpartie gegen starke Gegner =================
-   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Reise“ → „Frei üben“:
+   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Trainieren“ → „Frei üben“:
    er spielt ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll. Jede gewonnene Stufe wird gemerkt (HJ.s.odds).
    Vorgabe-Partien zählen nicht für die Elo. Lernpartie: Der Trainer bietet nach Fehlern das Zurücknehmen an;
    je öfter du sie gegen diesen Gegner spielst, desto seltener (nur noch größere Fehler). */
@@ -13,11 +13,11 @@ function oddsFen(k,bot){const o=oddsOf(k),g=new Chess();o.sq.forEach(q=>{const p
 const oddsDone=id=>((HJ.s&&HJ.s.odds)||{})[id]||0;   /* Anzahl geschaffter Stufen von oben (0…3) */
 const oddsShow=c=>!!c&&!c.bot&&!String(c.id).startsWith('ex_')&&(c.elo||0)>=((HJ.s&&HJ.s.elo)||800)+150;
 const VG={lp:null}
-// Karten der Reihe „Frei üben“ auf der Reise. Das Bild zeigt die Startstellung mit der Vorgabe.
+// Karten der Reihe „Frei üben“ auf Trainieren. Das Bild zeigt die Startstellung mit der Vorgabe.
 function vgCards(){
  const c=chosen()&&curChar()
  if(!oddsShow(c))return[]
- const valid=()=>view==='held'&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
+ const valid=()=>view==='training'&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
  const start=(k,name)=>{
   if(!valid())return
   const why=stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n)

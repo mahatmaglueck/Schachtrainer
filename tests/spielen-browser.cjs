@@ -15,65 +15,74 @@ module.exports=async function play(browser,out){
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
    await p.evaluate(DAY=>{
-    const now=Math.floor(Date.now()/1000),G=(black,result,my_color,d)=>({id:d,white:my_color==='w'?'tester':black,black:my_color==='w'?black:'tester',result,my_color,played_at:now-d*DAY,summary:{}})
-    const list=[G('Lotte (≈600)','1-0','w',1),G('Lotte (≈600)','0-1','w',2),G('Vera','1-0','b',3),G('MeisterMuster-Bot','1/2-1/2','w',5),G('Mira','0-1','b',20),G('Unbekannt','1-0','w',21)],a0=api
-    window.__SERVER=true;loadBots=()=>{};api=async(u,o)=>u.startsWith('/api/games?source=trainer')?{games:list}:a0(u,o)
+    const now=Math.floor(Date.now()/1000),G=(source,opp,result,my_color,d)=>({id:d,source,white:my_color==='w'?'tester':opp,black:my_color==='w'?opp:'tester',result,my_color,played_at:now-d*DAY,summary:{}}),a0=api
+    const games={trainer:[G('trainer','Lotte (≈600)','1-0','w',1),G('trainer','Lotte (≈600)','0-1','w',2),G('trainer','Vera','1-0','b',3),G('trainer','MeisterMuster-Bot','1/2-1/2','w',5),G('trainer','Unbekannt','1-0','w',21)],
+     lichess:[G('lichess','schachfuchs','1-0','w',2),G('lichess','SchachFuchs','0-1','w',9),G('lichess','ohne_farbe','1-0',null,1)],chesscom:[G('chesscom','KnightRider88','1/2-1/2','b',4)],pgn:[G('pgn','<b>Karl</b>','0-1','b',30)]}
+    const M=[{id:13,status:'active',myTurn:false,opp:'carla',oppName:'Carla',my:'w',uci:['e2e4'],updated:now-60},{id:11,status:'active',myTurn:true,opp:'anna',oppName:'Anna',my:'w',uci:['e2e4','e7e5'],updated:now-3*DAY},{id:12,status:'done',result:'1-0',reason:'mate',opp:'bernd',oppName:'Bernd',my:'w',uci:[],updated:now-5*DAY}]
+    window.__SERVER=true;window.__NC=Object.assign(window.__NC||{},{tournament:'/turnier'});loadBots=()=>{};window.__open=[];window.open=(...a)=>{__open.push(a)}
+    api=async(u,o)=>{const m=u.match(/^\/api\/games\?source=(\w+)/);return m?{games:games[m[1]]}:u==='/api/matches'?M:a0(u,o)}
     SP.bots=[{id:7,site:'lichess',name:'MeisterMuster',status:'ready',profile:{elo:2105,speed:'rapid',games:180,span:'2025'}}]
-    HJ.s.riv={kai:{lv:0,next:1},ben:{lv:0,next:2},mira:{lv:0,next:3}};goTab('spielen')
+    HJ.s.riv={kai:{lv:0,next:1},ben:{lv:0,next:2}};SPV.peopleAt=0;goTab('spielen')
    },DAY)
-   await card('last-lotte').waitFor()
-   // 1 · Reihenfolge und Inhalt, eine Hauptaktion, ohne Scrollen erreichbar
-   assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['spRivals','spLast','spAll'])
-   assert.deepEqual(await ids('spRivals'),['rv-kai','rv-ben','rv-mira'])
-   assert.deepEqual(await ids('spLast'),['last-lotte','last-vera','last-b7','last-mira','history'],'Jeder Gegner einmal, Unbekannte entfallen')
-   if(lang==='de')assert.deepEqual((await p.locator('#spLast small').allInnerTexts()).slice(0,3).map(t=>t.replace(/\s+/g,' ')),['Gewonnen · gestern','Verloren · vor 3 Tagen','Remis · vor 5 Tagen'])
+   await card('friend-nc:anna').waitFor();await p.waitForFunction(()=>document.querySelector('[data-td="bot-lotte"] small')?.textContent.includes('·'))
+   // 1 · Drei Reihen, keine Reiter, eine Hauptaktion, ohne Scrollen erreichbar
+   assert.deepEqual(await p.locator('#spside .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['spBots','spFriends','spPlat']);assert.equal(await p.locator('#spielbox .seg.tabs:visible').count(),0)
+   const bots=await ids('spBots');assert.deepEqual(bots.slice(0,5),['bot-kai','bot-ben','bot-lotte','bot-vera','bot-b7'],'Erst wer zurück ist, dann zuletzt gespielte');assert.equal(bots.at(-1),'more');assert.equal(new Set(bots).size,bots.length)
+   assert.deepEqual(await ids('spFriends'),['friend-nc:anna','friend-nc:carla','friend-lichess:schachfuchs','friend-chesscom:knightrider88','friend-nc:bernd','friend-pgn:<b>karl</b>','invite'],'Dein Zug zuerst, dann die zuletzt gespielten')
+   assert.deepEqual(await ids('spPlat'),['plat-lichess','plat-chesscom','plat-tournament','plus'])
+   if(lang==='de')assert.deepEqual((await p.locator('#spside small').allInnerTexts()).filter(t=>/·|Zug|Revanche/.test(t)).slice(0,8).map(t=>t.replace(/\s+/g,' ')),['Möchte eine Revanche','Möchte eine Revanche','Gewonnen · gestern','Verloren · vor 3 Tagen','Remis · vor 5 Tagen','Du bist am Zug','Carla ist am Zug','Lichess · Gewonnen · vorgestern'])
    assert.equal(await p.locator('#spielbox .btn.pri:visible').count(),1)
    assert.ok(await p.locator('#scur [data-sp=quick]').evaluate(b=>{const r=b.getBoundingClientRect(),n=document.querySelector('#sw').getBoundingClientRect();return r.top>=0&&r.bottom<=(n.top>innerHeight/2?n.top:innerHeight)}),'Start ohne Scrollen bei '+at)
    const bad=()=>p.evaluate(()=>{
     const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
     for(const c of document.querySelectorAll('#spside .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('b,small')){if(e.closest('.tdArt'))continue;const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
-    for(const b of document.querySelectorAll('#spielbox .btn')){const r=b.getBoundingClientRect();if(r.width&&r.height<40)out.push('niedrig: '+(b.textContent||b.getAttribute('aria-label')))}
+    for(const b of document.querySelectorAll('#spielbox .btn,.pg:not(.hide) :is(.btn,input)')){const r=b.getBoundingClientRect();if(r.width&&(r.height<40||r.right>innerWidth+1))out.push('niedrig: '+(b.textContent||b.getAttribute('aria-label')))}
     for(const h of document.querySelectorAll('#spside h3')){const r=h.getBoundingClientRect(),n=h.nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&r.right>n.left+1)out.push('Überschrift: '+h.textContent)}
     return out})
    assert.deepEqual(await bad(),[],'Alles passt bei '+at)
    if(out)await p.screenshot({path:path.join(out,`spielen-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
-   // 2 · Bis zu drei Karten stehen fest, ab vier wird gewischt
-   assert.ok(await shelf('spRivals').evaluate(e=>e.classList.contains('tdFew')&&e.scrollWidth<=e.clientWidth+1),'Drei Karten ohne Wischen bei '+at)
-   assert.ok(!await p.locator('#spRivals .tdPager').isVisible())
-   assert.equal(await shelf('spAll').evaluate(e=>e.classList.contains('tdFew')),false)
+   // 2 · Ziehen mit der Maus bewegt Bots und Freunde
    if(width<=390){
-    await shelf('spAll').scrollIntoViewIfNeeded()
-    const r=await shelf('spAll').boundingBox(),x=r.x+r.width-40,y=r.y+50
+    await shelf('spBots').scrollIntoViewIfNeeded()
+    const r=await shelf('spBots').boundingBox(),x=r.x+r.width-40,y=r.y+50
     await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-100,y,{steps:6});await p.mouse.up();await p.waitForTimeout(60)
-    assert.ok(await left('spAll')>40,'Ziehen bewegt die Reihe');assert.equal(await p.evaluate(()=>SPV.d),null,'Ziehen wählt niemanden')
+    assert.ok(await left('spBots')>40,'Ziehen bewegt die Reihe');assert.equal(await p.evaluate(()=>SPV.d),null,'Ziehen wählt niemanden')
    }
    // 3 · Nachladen: Unverändertes bleibt dasselbe Element, sonst bleiben Fokus und Stand
-   await card('all-vera').focus();const y0=await left('spAll')
-   assert.ok(await p.evaluate(()=>{const a=document.querySelector('[data-td=all-vera]');renderChars();return a===document.querySelector('[data-td=all-vera]')}),'Unveränderte Karten bleiben beim Nachladen dieselben')
-   await p.evaluate(()=>{SP.recent=SP.recent.slice(0,2);renderChars()})
-   assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'all-vera');assert.equal(await left('spAll'),y0)
+   await card('bot-vera').focus();const y0=await left('spBots')
+   assert.ok(await p.evaluate(()=>{const a=document.querySelector('[data-td=bot-vera]');renderChars();return a===document.querySelector('[data-td=bot-vera]')}),'Unveränderte Karten bleiben beim Nachladen dieselben')
+   await p.evaluate(()=>{SP.games=SP.games.slice(0,1);renderChars()})
+   assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'bot-vera');assert.equal(await left('spBots'),y0)
    // 4 · Karte öffnet die Einrichtung dieser Figur. Kein Fenster, keine Partie. Zurück genau zur Karte.
-   // Der Klick selbst kann die Seite noch rücken. Es zählt der Stand beim Antippen.
-   await p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__at=[scrollY,document.querySelector('#spAll .tdShelf').scrollLeft]},{capture:true,once:true}))
-   await card('all-vera').locator('.tdArt').click()
-   const [y,x0]=await p.evaluate(()=>window.__at)
+   const mark=()=>p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true})),same=async id=>{assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id,'Rückweg zu '+id+' bei '+at);assert.ok(Math.abs(await p.evaluate(()=>scrollY-window.__y))<=1,'Scrollstand nach '+id+' bei '+at)}
+   await mark();await card('bot-vera').locator('.tdArt').click()
    assert.deepEqual(await p.evaluate(()=>[SPV.d.c,view,SPV.sel,document.querySelectorAll('.cedw:not(.hide)').length,!!document.querySelector('#spside'),scrollY]),['vera','spiel',true,0,false,0])
-   assert.ok(await p.locator('#spsetup [data-sp=go]').isVisible())
-   await p.locator('#spsetx').click()
-   assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.td,SPV.d]),['all-vera',null])
-   assert.ok(Math.abs(await p.evaluate(()=>scrollY)-y)<=1&&Math.abs(await left('spAll')-x0)<=1,'Scrollstand bleibt bei '+at+': '+[y,x0,await p.evaluate(()=>scrollY),await left('spAll')])
-   // Der Knopf der Startkarte führt weiter zu sich selbst zurück
+   await p.locator('#spsetx').click();await same('bot-vera')
    await p.locator('#scur [data-sp=setup]').click();await p.locator('#spsetx').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.sp),'setup')
-   // 5 · Rivale fragt zuerst, die Absage räumt seine Karte weg
-   await card('rv-ben').click();await p.locator('.rvAsk [data-rvno]').click();await p.locator('#spsetx').click()
-   assert.deepEqual(await ids('spRivals'),['rv-kai','rv-mira'])
-   // 6 · Viele Gegner: zwölf Karten und der Weg zu allen. Ein einziger: keine Reihe
-   await p.evaluate(()=>{SP.bots=Array.from({length:14},(_,i)=>({id:100+i,site:'lichess',name:'Ein sehr langer Name '+i,status:'ready',profile:{elo:1000+i,speed:'rapid',games:9,span:'2025'}}));renderChars()})
-   const all=await ids('spAll');assert.equal(all.length,13);assert.equal(all.at(-1),'more');assert.deepEqual(await bad(),[],'Lange Namen bei '+at)
-   await card('more').click();assert.ok(await p.locator('#splisth').isVisible());await p.locator('#spsetx').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'more')
-   assert.equal(await p.evaluate(()=>{const f=hjLocked;SP.bots=[];hjLocked=id=>id!=='lotte';renderChars();const n=!!document.querySelector('#spAll');hjLocked=f;renderChars();return n}),false)
-   // 7 · Alle Partien stehen im Profil
-   await card('history').click();assert.deepEqual(await p.evaluate(()=>[view,PV.on]),['coach',true])
+   await mark();await card('more').click();assert.ok(await p.locator('#splisth').isVisible());await p.locator('#spsetx').click();await same('more')
+   // 5 · Rivale fragt zuerst, die Absage nimmt ihm den Vorrang
+   await card('bot-ben').click();await p.locator('.rvAsk [data-rvno]').click();await p.locator('#spsetx').click();assert.equal(await card('bot-ben').locator('.hot').count(),0);assert.equal(await card('bot-kai').locator('.hot').count(),1)
+   // 6 · Freunde: Person als Seite mit Bilanz und Weg zur Plattform. Namen bleiben Text.
+   await mark();await card('friend-lichess:schachfuchs').click();const a=p.locator('#spPerson a.btn');assert.equal(await a.getAttribute('href'),'https://lichess.org/?user=schachfuchs#friend');assert.match(await a.getAttribute('rel'),/noopener/);assert.deepEqual(await bad(),[],'Person bei '+at)
+   await p.locator('#spPerson .pgBack').click();await same('friend-lichess:schachfuchs')
+   await mark();await card('friend-nc:bernd').click();await p.locator('#spChallenge').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click();await p.locator('#spPerson .pgBack').click();await same('friend-nc:bernd')
+   await mark();await card('invite').click();await p.locator('#mtq').waitFor();assert.equal(await p.locator('#so-friends [data-m]').count(),3);await p.locator('#spsetx').click();await same('invite')
+   // 7 · Plattformen: eigene hinzufügen, unsichere Adressen ablehnen, ohne Ziehen ordnen, entfernen
+   await mark();await card('plus').click();await p.locator('#spPn').fill('Schachverein');for(const x of ['javascript:alert(1)','http://unsicher.de','https://name:geheim@x.de']){await p.locator('#spPu').fill(x);await p.locator('.spAdd .btn').click();assert.ok(await p.locator('#spPe').innerText());assert.equal(await p.evaluate(()=>spPlats().length),3,'Abgelehnt: '+x)}
+   await p.locator('#spPu').fill('mein-verein.de/schach');await p.locator('.spAdd .btn').click();assert.equal(await p.locator('.spOrder li').count(),4);assert.deepEqual(await bad(),[],'Plattformen bei '+at)
+   await p.locator('[data-up=chesscom]').click();await p.locator('#spPlatw .pgBack').click()
+   const order=async()=>(await ids('spPlat')).map(x=>x.replace(/own.*/,'own'));assert.deepEqual(await order(),['plat-chesscom','plat-lichess','plat-tournament','plat-own','plus'])
+   // Ziehen mit der Maus ordnet, öffnet nichts und bleibt gespeichert. Alt und Pfeil geht auch.
+   await shelf('spPlat').evaluate(e=>{e.scrollLeft=0;e.scrollIntoView({block:'center'})});const A=await card('plat-chesscom').boundingBox(),B=await card('plat-lichess').boundingBox()
+   await p.mouse.move(A.x+30,A.y+40);await p.mouse.down();await p.mouse.move(A.x+60,A.y+40,{steps:3});await p.mouse.move(B.x+B.width-10,B.y+40,{steps:8});await p.mouse.up();await p.waitForTimeout(60)
+   assert.deepEqual((await order()).slice(0,2),['plat-lichess','plat-chesscom'],'Ziehen ordnet bei '+at);assert.equal(await p.evaluate(()=>__open.length),0);assert.equal(await p.evaluate(()=>JSON.parse(ls.get('ot-hero')).plat.o[0]),'lichess')
+   await card('plat-lichess').focus();await p.keyboard.press('Alt+ArrowRight');assert.deepEqual((await order()).slice(0,2),['plat-chesscom','plat-lichess']);assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'plat-lichess')
+   // Finger: kurzes Wischen ordnet nicht, erst Halten hebt die Karte an
+   const finger=hold=>p.evaluate(async hold=>{const el=document.querySelector('#spPlat .tdShelf'),a=el.querySelector('[data-td=plat-chesscom]').getBoundingClientRect(),b=el.querySelector('[data-td=plat-lichess]').getBoundingClientRect(),t=el.querySelector('[data-td=plat-chesscom]'),f=(n,x)=>t.dispatchEvent(new PointerEvent(n,{bubbles:true,pointerId:7,pointerType:'touch',button:n==='pointerdown'?0:-1,clientX:x,clientY:a.top+30}));f('pointerdown',a.left+30);if(hold)await new Promise(r=>setTimeout(r,420));f('pointermove',a.left+60);f('pointermove',b.right-10);f('pointerup',b.right-10);await new Promise(r=>setTimeout(r,60))},hold)
+   await finger(false);assert.deepEqual((await order()).slice(0,2),['plat-chesscom','plat-lichess'],'Wischen ordnet nicht');await finger(true);assert.deepEqual((await order()).slice(0,2),['plat-lichess','plat-chesscom'],'Halten und Ziehen ordnet')
+   await card('plat-lichess').click();assert.deepEqual(await p.evaluate(()=>__open.map(a=>[a[0],a[1],/noopener/.test(a[2])])),[['https://lichess.org/','_blank',true]])
+   await card('plus').click();await p.locator('[data-del]').click();await p.keyboard.press('Escape');assert.equal((await order()).includes('plat-own'),false)
+   if(out)await p.screenshot({path:path.join(out,`spielen-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }

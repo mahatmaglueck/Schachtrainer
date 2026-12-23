@@ -22,7 +22,7 @@ module.exports=async function train(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
    await train();await p.locator('#trainingFree').waitFor()
-   assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trLessons','trBasics','trApply'])
+   assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trLessons','trBasics','trApply','trFree'])
    assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
    assert.ok(await p.locator('#today .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
    assert.deepEqual(await bad(),[],'Leer bei '+at);await shot('leer')
@@ -53,6 +53,20 @@ module.exports=async function train(browser,out){
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id,'Rückweg zu '+id+' bei '+at)
     assert.ok(Math.abs(await p.evaluate(()=>scrollY-window.__y))<=1,'Scrollstand nach '+id+' bei '+at)
    }
+   // Frei üben: Vorschau und Aufgabe zeigen dieselbe Stellung. Zeitdruck verrät sie nicht vorab.
+   await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera';goTab('heute')});await train()
+   const free=await ids('trFree'),trip=free[0];assert.equal(free.filter(x=>/^trip-/.test(x)).length,4);assert.deepEqual(free.slice(4),['speed','clock','vg-n','vg-pp','vg-p','vg-learn'])
+   if(lang==='de')assert.equal(await p.locator('#trFree .tdGroupH small').innerText(),'ohne Wertung')
+   assert.equal(await card('speed').locator('.mb').count(),0);assert.equal(await card('vg-n').locator('.mb').count(),1);assert.deepEqual(await bad(),[],'Frei üben bei '+at)
+   const seen=await card(trip).locator('.mb b').count()
+   for(const [id,want] of [[trip,"TC.p?.lp?.travel&&TC.state==='try'"],['speed',"!!TC.p?.lp?.pace"],['clock',"view==='endspiel'"]]){
+    await card(id).click();await p.waitForFunction(want);assert.ok(await p.locator('#sw [data-v="train"].on').count(),'Trainieren bleibt aktiv')
+    if(id===trip)assert.equal(await p.evaluate(()=>TC.g.fen().split(' ')[0].replace(/[^a-z]/gi,'').length),seen,'Gleich viele Figuren wie in der Vorschau')
+    await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id)
+   }
+   await card('vg-n').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click();assert.equal(await p.evaluate(()=>TR.back),null)
+   // Am Rechner hat jede Reihe ihre eigene Fläche, zwei Reihen berühren sich nie
+   if(width>850)assert.ok(await p.evaluate(()=>{const g=[...document.querySelectorAll('#trainingFree .tdGroup')],r=g.map(x=>x.getBoundingClientRect()),bg=getComputedStyle(document.body).backgroundColor;return g.every(x=>{const c=getComputedStyle(x).backgroundColor;return c!==bg&&!/^rgba\(.*, 0\)$|transparent/.test(c)})&&g.every(x=>[...x.querySelectorAll('.tdShelf')].every(s=>s.getBoundingClientRect().right<=x.getBoundingClientRect().right-8))&&r.every((a,i)=>r.every((b,j)=>i>=j||a.right+16<=b.left||b.right+16<=a.left||a.bottom+16<=b.top||b.bottom+16<=a.top))}),'Reihen getrennt bei '+at)
    // Aus einem anderen Bereich beginnt die Seite wieder oben
    await card('free-gegner').click();await p.locator('#sw [data-v="heute"]').click();await train()
    assert.deepEqual(await p.evaluate(()=>[scrollY,document.activeElement.dataset.td||null]),[0,null])
@@ -66,7 +80,7 @@ module.exports=async function train(browser,out){
    assert.deepEqual(await bad(),[],'Erinnerung bei '+at)
    await p.locator('#bellPractice').click();await p.waitForFunction(()=>view==='study');await p.locator('#trainingBack').click();assert.equal(await p.locator('#bellPractice').count(),0)
    await p.evaluate(()=>{HJ.s.riv={kai:{lv:0,next:1}};return bellGo('rivalkai')})
-   assert.deepEqual(await p.evaluate(()=>[view,document.activeElement.dataset.td,SPV.d]),['spiel','rv-kai',null])
+   assert.deepEqual(await p.evaluate(()=>[view,document.activeElement.dataset.td,SPV.d]),['spiel','bot-kai',null])
    // 6 · Kalender unter der Serie auf „Heute“
    await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdStreak').click();assert.equal(await p.locator('#classWeek .trWeek>span').count(),7)
    assert.deepEqual(await p.evaluate(()=>{const r=document.querySelector('#classWeek').getBoundingClientRect();return[r.height>=44,r.right<=innerWidth,document.documentElement.scrollWidth<=innerWidth+1]}),[true,true,true])
