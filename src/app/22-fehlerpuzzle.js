@@ -52,15 +52,14 @@ const pMate=()=>kind(P.k)=='mmate';
 function pApply(u){const g=new Chess(P.fen);const m=g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});if(!m)return null;P.fen=g.fen();P.last=u;P.anim=u;return{g,m}}
 async function pTap(n,promotion){
  if(P.state!='try'||P.busy)return;
+ bdPromoEnd()
  const g=new Chess(P.fen),p=g.get(n);
  if(p&&p.color==g.turn()){P.sel=P.sel==n?null:n;renderPuzzle();return}
  if(!P.sel)return;
  const legal=g.moves({square:P.sel,verbose:true}).filter(m=>m.to==n);if(!legal.length){P.sel=null;renderPuzzle();return}
  if(!promotion&&legal.some(x=>x.promotion)){
   const turn=P.turn,from=P.sel,fen=P.fen
-  return lessonPromotion(legal,m=>{
-   if(pCurrent(turn)&&P.sel===from&&P.fen===fen)pTap(n,m.promotion)
-  })
+  return bdPromo(n,g.turn(),k=>{if(pCurrent(turn)&&P.sel===from&&P.fen===fen)pTap(n,k)})
  }
  const m=g.move({from:P.sel,to:n,promotion}),u=m.from+m.to+(m.promotion||'');
  P.sel=null;

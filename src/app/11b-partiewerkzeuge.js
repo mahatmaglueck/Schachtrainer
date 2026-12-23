@@ -130,7 +130,8 @@ function mtContent(){
    if(['save','delete'].includes(cmd)){
     const text=$('mtNote').value.trim()
     if(cmd==='save'&&!text){$('mtNote').focus();return}
-    if(cmd==='delete'&&!window.confirm(T('rn.delete')+'?'))return
+    if(cmd==='delete'&&!await askBox(T('rn.delete')+'?',{yes:T('mk.del'),danger:true}))return
+    if(s!==MTool||!$('mtNote'))return
     const input=$('mtNote');input.readOnly=true
     try{await rnWrite({key:'match-'+d.id,data:{revision:s.revision}},{action:cmd,text,ply:k})}
     catch(e){if(e.status===409)await mtLoad();throw e}
@@ -142,14 +143,16 @@ function mtContent(){
    }
    if(cmd==='file'){
     if(mtDrafts.has(noteKey)){report(T('rn.draft'));return}
-    if(!window.confirm(T('mx.fileConfirm')))return
+    if(!await askBox(T('mx.file'),{text:T('mx.fileConfirm'),yes:T('tour.save')}))return
     report(await mtFile(d,mtPGN(d,s.notes)));return
    }
    if(['offer','accept','decline','resign','propose','approve','revoke'].includes(cmd)){
-    if(cmd==='resign'&&!window.confirm(T('mt.resign.q')))return
-    const body={action:cmd,rev:d.rev}
+    if(cmd==='resign'&&!await askBox(T('mt.resign.q'),{yes:T('mt.resign'),danger:true}))return
+    if(s!==MTool)return
+    // Während der Rückfrage kann der Gegner gezogen haben.
+    const body={action:cmd,rev:cmd==='resign'?MT.d.rev:d.rev}
     if(cmd==='propose')Object.assign(body,{scope:$('mxScope').value,target:$('mxTarget').value.trim(),delay:$('mxDelay').checked})
-    if(['propose','approve'].includes(cmd)&&!window.confirm(T('mx.consent')))return
+    if(['propose','approve'].includes(cmd)&&!await askBox(trRaw('Teilen'),{text:T('mx.consent'),yes:trRaw('Teilen')}))return
     const nd=await api('/api/matches/'+d.id+'/'+(cmd==='resign'?'resign':'action'),{method:'POST',body:JSON.stringify(body)})
     if(MTool!==s)return
     if(nd.rev<MT.d.rev)return

@@ -31,13 +31,13 @@ function soInboxBind(el){
 }
 /* Aus der Analyse: aktuelle Stellung als Rätsel verschicken */
 async function soShareOpen(){const de=HJ_DE();
- if(!window.__SERVER){alert(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.');return}
+ if(!window.__SERVER){hjToast(de?'Das geht nur in der Nextcloud.':'Only available in Nextcloud.','');return}
  if(!Z.open&&mode=='tactic'&&TC.p&&TC.p.fen&&TC.p.moves)return soShareTac()
  const puzzle=Z.mode==='puzzle',hidden=puzzle?P.state==='try':Z.st==='try'
  // Für die Aufgabe immer die Stellung vor der Entscheidung verwenden.
  const i=puzzle?P.k:hidden?Z.k:Z.i
  const fen=ZV?ZV.g.fen():puzzle?GV.fens[i]:zFen()
- const w=hjModal('sow',icon('link')+' '+esc(trRaw('Teilen')),'<p class="hint">'+esc(T('mx.start'))+'</p>')
+ const w=shareBox(trRaw('Teilen'),'<p class="hint">'+esc(T('mx.start'))+'</p>')
  const base=GV.fens[i-1],pre=GV.uci[i-1]
  const copy=()=>{
   const area=document.createElement('textarea'),b=document.createElement('button')

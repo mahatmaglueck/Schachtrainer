@@ -85,7 +85,8 @@ function extEnter(m){clearTacticTools();if(m!='tactic')$('tacrate').classList.ad
 function extArrows(){return mode==='gm'?gmArrows():mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
 function extTap(n){if(mode==='gm')return gmTap(n);if(mode==='study')return studyTap(n);if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
 function extCard(){if(mode==='gm')return gmCard();if(mode==='discuss')return rnCard();if(mode==='study')return studyCard();if(mode!='tactic')$('tacrate').classList.add('hide');if(mode=='match')return mtCard();if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
-function extSel(n){const g=extG(),p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n);if(!mv){sel=null;draw();return null}const u=sel+n+(mv.promotion?'q':'');sel=null;return{u,mv}}
+// Bei einer Umwandlung fragt das Brett nach der Figur (bdPromo) und tippt danach mit ihr noch einmal auf dasselbe Feld.
+function extSel(n,g=extG()){bdPromoEnd();const pro=BD.pro;BD.pro=null;const p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n&&(!pro||m.promotion===pro));if(!mv){sel=null;draw();return null}if(mv.promotion&&!pro){const from=sel;draw();bdPromo(n,g.turn(),k=>{sel=from;BD.pro=k;try{extTap(n)}finally{BD.pro=null}});return null}const u=sel+n+(mv.promotion||'');sel=null;return{u,mv}}
 function weighted(list){const tot=list.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[u,w]of list){r-=w;if(r<=0)return u}return list[0][0]}
 function mvUci(g,u){return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
 function uciSan(g,u){const t=new Chess(g.fen());const m=mvUci(t,u);return m?m.san:u}

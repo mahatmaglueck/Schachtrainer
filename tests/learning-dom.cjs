@@ -692,7 +692,9 @@ const u=run('line.uci[ply]'),wrong=run(`(()=>{const g=new Chess(curFen());return
  run("STUDY={kind:'theo',base:['promote2'],ids:['promote2'],extra:[],res:[],phase:'base',i:0};studyLoad()")
  assert.equal(run('JSON.stringify(STUDY.plan.tips)'),JSON.stringify(['Welches Feld braucht dein Bauer noch zur Umwandlung?','Erreicht der gegnerische König das Feld e8 rechtzeitig?','Versuche es mit dem Bauern auf e6.']))
  tap('e6');tap('e7');assert.equal(run('STUDY.g.fen().split(" ")[0]'),'8/k1K1P3/8/8/8/8/8/8','Gegenzug Ka7 aus der Bibliothek')
- assert.equal(run("STUDY.move"),'e7e8q');tap('e7');tap('e8');assert.ok(run("STUDY.done&&STUDY.g.get('e8').type==='q'"))
+ assert.equal(run("STUDY.move"),'e7e8q');tap('e7');tap('e8')
+ assert.equal(run('STUDY.done'),false,'Die Umwandlungsfigur wählt man selbst')
+ q('#lessonPromotion [data-promote=q]').click();assert.ok(run("STUDY.done&&STUDY.g.get('e8').type==='q'"))
 
  run(`HJ.s=JSON.parse(${JSON.stringify(keep.hero)});hjSave()`)
  run("goTab('heute')")
@@ -2228,7 +2230,7 @@ async function checkAlerts179(w){
 }
 async function checkNotes178(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),wait=()=>new Promise(r=>setTimeout(r,10))
- run(`window.__rnOld={api,nc:window.__NC,srv:window.__SERVER,view,confirm};window.__SERVER=true;window.__NC={uid:'a'};window.confirm=()=>true
+ run(`window.__rnOld={api,nc:window.__NC,srv:window.__SERVER,view,confirm};window.__SERVER=true;window.__NC={uid:'a'};window.confirm=()=>{throw Error('Rückfrage des Browsers')}
  window.__rnCalls=[];window.__rnData={moves:['e2e4','c7c5','g1f3'],side:'b',revision:'r',notes:{},shares:[]}
  api=async(u,o)=>{
   if(u.startsWith('/api/shared/'))return {moves:__rnData.moves,ply:2,from:'Anna',question:'Warum?'}
@@ -2255,8 +2257,12 @@ async function checkNotes178(w){
   q('#rnPeople button').click();q('#rnAsk').value='Warum?';q('#rnGrant').click();await wait()
   assert.equal(run('__rnCalls[1].text'),'Warum?');assert.ok(run('__rnCalls[1].hide'))
   assert.ok(!run('JSON.stringify(__rnCalls[1])').includes('Privat'))
-  q('#rnLinks button:last-child').click();await wait();assert.equal(run('__rnCalls[2].action'),'revoke')
-  q('#rnDialog [data-x]').click();q('#rnDelete').click();await wait()
+  // Rückfrage über dem Teilen-Fenster: Abbrechen ändert nichts und lässt Teilen offen
+  q('#rnLinks button:last-child').click();assert.ok(!q('#askw').classList.contains('hide'));q('#askw [data-no]').click();await wait()
+  assert.equal(run('__rnCalls.length'),2);assert.ok(!q('#sow').classList.contains('hide'))
+  q('#rnLinks button:last-child').click();q('#askw [data-yes]').click();await wait();assert.equal(run('__rnCalls[2].action'),'revoke')
+  q('#sow [data-x]').click();q('#rnDelete').click();q('#askw [data-no]').click();await wait();assert.equal(run('__rnCalls.length'),3)
+  q('#rnDelete').click();q('#askw [data-yes]').click();await wait()
   assert.equal(run('__rnCalls[3].action'),'delete');assert.equal(q('#rnText').value,'')
   q('#bn').click();assert.equal(q('#rnText').value,'Zweiter Zug')
   q('#spback').click();assert.ok(run("PV.on&&view==='coach'"))
@@ -2433,7 +2439,7 @@ async function checkSpecial176(w){
  assert.equal(st(),run("T('sp.buildingPct',{p:65})"));assert.equal(txt('#splive'),said,'Prozentpunkte werden nicht vorgelesen')
  assert.equal(w.document.activeElement,q('[data-spg=reise]'),'Fokus bleibt');assert.equal(w.scrollY,y0)
  // Dialog schließen, Kategorie wechseln, zurückkehren: Zeile bleibt
- q('[data-spbuild=import]').click();q('#spImport').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ q('[data-spbuild=import]').click();q('#personw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  q('[data-spg=reise]').click();q('[data-spg=spezial]').click();assert.equal(st(),run("T('sp.buildingPct',{p:65})"))
  // Fertig: genau einmal spielbar, kein automatischer Start
  const before=run('SPV.d.c')
@@ -2497,15 +2503,15 @@ async function checkSpecial176(w){
  assert.equal(run('JSON.stringify(__posts)'),JSON.stringify([{site:'lichess',name:'Neuer_1'}]))
  run("SP.bots=[{id:9,site:'lichess',name:'neuer_1',status:'ready',profile:{elo:1500}}];pfPaint()");assert.equal(q(build),null);assert.equal(txt('#bfound .pfstate'),run("T('find.have')"))
  run('SP.bots=[];window.fetch=__keepFetch')
- q('#spImport').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ q('#personw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  // 04: Engine-Zustände; fehlgeschlagener Abruf belegt keine fehlende Einrichtung
  const eng=async me=>{run(`window.__me=${JSON.stringify(me)};${me===null?"api=(o=>async(u,x)=>{if(u==='/api/me')throw new Error('net');return o(u,x)})(api);":''}engHint(true)`);await flush();await flush();return run('SPV.eng')}
  assert.equal(await eng({engine:{remote:false,error:'Fehler 500'}}),'fail')
  assert.equal(await eng({engine:{remote:false}}),'off')
  assert.equal(txt('[data-spbuild=import] small'),run("T('sp.engOff')"))
  run("__posts=[]");q('[data-spbuild=import]').click()
- assert.ok(q('#spImport').textContent.includes(run("T('sp.engOffWhy')")));assert.equal(q('#spImport #botmake'),null,'Erklärung statt Formular')
- q('#spImport').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ assert.ok(q('#personw').textContent.includes(run("T('sp.engOffWhy')")));assert.equal(q('#personw #botmake'),null,'Erklärung statt Formular')
+ q('#personw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  await run("makeBot('lichess','Niemand')");assert.equal(run('__posts.length'),0,'kein POST ohne Engine')
  assert.equal(q('[data-spbuild=create]').disabled,false,'eigene Figuren bleiben verfügbar')
  assert.equal(await eng({engine:{remote:true}}),'ok');assert.equal(txt('[data-spbuild=import] small'),'Lichess · Chess.com')
@@ -2530,7 +2536,7 @@ async function checkSpecial176(w){
 }
 async function checkPlaySelection(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s),hidden=s=>q(s).classList.contains('hide'),sel=()=>w.document.body.classList.contains('spsel')
- const esc=()=>q('#spmod').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ const esc=()=>q('#askw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
  // Vera wie auf dem Handy, auch bei erneutem Zeichnen und nach Abbruch.
  const old=run('({id:SP.c,elo:HJ.s.elo,char:ls.get("ot-char","")})')
@@ -2552,7 +2558,7 @@ async function checkPlaySelection(w){
  assert.equal(q('#scur [data-vg]'),null)
  const stored=run("ls.get('ot-spsave','')")
  run("goTab('train')")
- q('[data-td=vg-learn]').click();q('#nggo').click();q('#spmod [data-spno]').click()
+ q('[data-td=vg-learn]').click();q('#nggo').click();q('#askw [data-no]').click()
  assert.equal(run("ls.get('ot-spsave','')"),stored)
  run("goTab('spielen')");q('#scur [data-sp=resume]').click()
  assert.ok(run("game.__odds==='n'&&!game.get('b8')&&game.history().length===2"))
@@ -2610,9 +2616,9 @@ async function checkPlaySelection(w){
  assert.equal(w.document.querySelectorAll('.sprow[data-spbuild] .oav svg').length,2)
  const form=q('#botmake'),home=form.parentElement.parentElement
  q(imp).click()
- assert.equal(q('#spImport #botmake'),form)
+ assert.equal(q('#personw #botmake'),form)
  run('renderChars()')
- q('#spImport').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
+ q('#personw').dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  assert.equal(form.parentElement.parentElement,home)
  assert.equal(w.document.activeElement,q(imp))
  q(create).click()
@@ -2646,11 +2652,11 @@ async function checkPlaySelection(w){
  assert.equal(run("ls.get('ot-ngcol','w')+'|'+CK.tc"),'w|off')
  // Start mit vorhandener Partie: erst Bestätigung; Zurück und Escape lassen alles unverändert
  q('#scur [data-sp=setup]').click();q('#spsetup [data-sp=go]').click()
- assert.ok(q('#spmod')&&!hidden('#spmod')&&sel())
- q('#spmod [data-spno]').click()
- assert.ok(hidden('#spmod')&&sel()&&run("ls.get('ot-spsave','')")===save)
+ assert.ok(q('#askw')&&!hidden('#askw')&&sel())
+ q('#askw [data-no]').click()
+ assert.ok(hidden('#askw')&&sel()&&run("ls.get('ot-spsave','')")===save)
  q('#spsetup [data-sp=go]').click();esc()
- assert.ok(hidden('#spmod')&&sel()&&run("ls.get('ot-spsave','')")===save)
+ assert.ok(hidden('#askw')&&sel()&&run("ls.get('ot-spsave','')")===save)
  // Fortsetzen: exakte Stellung, Farbe, Uhr
  q('#spsetx').click();q('#scur [data-sp=resume]').click()
  assert.ok(!sel())
@@ -2682,7 +2688,7 @@ async function checkPlaySelection(w){
  assert.deepEqual([...q('#playrow').querySelectorAll('button:not(.hide)')].map(b=>b.id),['botEnd','cohint','botShare','botNotes'])
  q('#botEnd').click()
  assert.ok(!hidden('#botEndPanel')&&hidden('#undo')&&!hidden('#presign')&&!hidden('#pdraw'))
- q('#presign').click();assert.ok(!hidden('#resignDialog'));q('#resignCancel').click()
+ q('#presign').click();assert.ok(!hidden('#askw'));q('#askw [data-no]').click()
  assert.ok(run('!PG.over'))
  run('vwSet(2)')
  q('#botNotes').click()
@@ -2697,8 +2703,8 @@ async function checkPlaySelection(w){
  assert.equal(run('game.__notes[2]'),'Mein Plan')
  // Ersetzen nach Bestätigung startet genau eine neue Partie
  q('#spback').click();q('#scur [data-sp=setup]').click();q('#spsetup [data-spcol=b]').click();q('#spsetup [data-sp=go]').click()
- q('#spmod [data-spyes]').click()
- assert.ok(!sel()&&hidden('#spmod'))
+ q('#askw [data-yes]').click()
+ assert.ok(!sel()&&hidden('#askw'))
  assert.equal(run("game.history().length<=1"),true)
  assert.equal(run("side"),'b')
  // Rivalen: Abbruch ändert weder RV.active noch die nächste Partie
@@ -3022,11 +3028,11 @@ async function checkArchive(w,wait){
  await wait(()=>run("GV.srvId===24&&!L.busy"))
  assert.equal(posted.length,2)
  run(start+"side='b';['e4','e5','Nf3'].forEach(s=>game.move(s));playResign()")
- assert.equal(w.document.activeElement.id,'resignCancel')
- q('#resignCancel').click()
+ assert.ok(w.document.activeElement.matches('#askw [data-no]'))
+ q('#askw [data-no]').click()
  assert.ok(run('!PG.over'))
  run('playResign()')
- q('#resignConfirm').click()
+ q('#askw [data-yes]').click()
  await wait(()=>q('#glrows [data-id="25"]'))
  assert.equal(posted[2].result,'1-0')
  assert.equal(posted[2].my_color,'b')

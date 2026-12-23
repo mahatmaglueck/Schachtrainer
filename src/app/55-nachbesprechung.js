@@ -3,7 +3,8 @@
 let RN=null,rnEpoch=0
 const rnDrafts=new Map()
 function rnMatch(d){return !!(window.__NC&&d?.status==='done'&&d.uci?.length&&['1-0','0-1','1/2-1/2'].includes(d.result))}
-function rnError(){hjModal('rnError',esc(T('rn.title')),'<p role="alert">'+esc(T('rn.unavailable'))+'</p>')}
+// Steht gerade ein Brett da, bleibt es stehen. Sonst (Link beim Start, Liste) eine Seite mit Rückweg.
+function rnError(){(bdZen()||$('board').getClientRects().length?bdPanel:hjPage)('rnError',esc(T('rn.title')),'<p role="alert">'+esc(T('rn.unavailable'))+'</p>')}
 function rnReplay(data){
  const g=new Chess()
  if(data.fen&&!g.load(data.fen))throw Error('FEN')
@@ -116,14 +117,14 @@ function rnCard(){
   }
  }
  $('rnSave').onclick=()=>write('save')
- if($('rnDelete'))$('rnDelete').onclick=()=>{if(window.confirm(T('rn.delete')+'?'))write('delete')}
+ if($('rnDelete'))$('rnDelete').onclick=()=>askBox(T('rn.delete')+'?',{yes:T('mk.del'),danger:true,done:()=>{if(RN===r&&r.i===i)write('delete')}})
  $('rnShare').onclick=()=>rnShare(r,i)
 }
 function rnWrite(r,payload){
  return api('/api/review/'+r.key,{method:'POST',body:JSON.stringify({...payload,revision:r.data.revision})})
 }
 function rnShare(r,i){
- const w=hjModal('rnDialog',esc(T('rn.share')),'<div class="rnShare"><b>'+esc(r.labels[i])+'</b><p class="hint">'+esc(T('rn.scope'))+'</p>'+
+ const w=shareBox(T('rn.share'),'<div class="rnShare"><b>'+esc(r.labels[i])+'</b><p class="hint">'+esc(T('rn.scope'))+'</p>'+
   '<label>'+esc(T('pick.choose'))+'<input autocomplete="off" type="search" id="rnFind" placeholder="'+esc(T('pick.search'))+'"></label><div class="rnActions" id="rnPeople"></div>'+
   '<label>'+esc(T('rn.question'))+'<textarea id="rnAsk" rows="2" maxlength="2000"></textarea></label>'+
   '<label><input id="rnHide" type="checkbox" checked> '+esc(T('rn.hide'))+'</label>'+
@@ -165,7 +166,7 @@ function rnShare(r,i){
    const [copy,revoke]=el.querySelectorAll('button')
    copy.onclick=async()=>{try{await navigator.clipboard.writeText(s.link);msg.textContent=T('rn.copied')}catch(e){msg.textContent=s.link}}
    revoke.onclick=async()=>{
-    if(!window.confirm(T('rn.revoke')+'?'))return
+    if(!await askBox(T('rn.revoke')+'?',{yes:T('rn.revoke'),danger:true})||!revoke.isConnected)return
     revoke.disabled=true
     try{
      await rnWrite(r,{action:'revoke',ply:s.ply,ref:s.ref})

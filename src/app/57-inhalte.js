@@ -38,17 +38,28 @@ function lpShowNotes(el,lines){
   const p=document.createElement('p');p.className='hint';p.textContent=s;el.append(p)
  }
 }
+// Lesbarer Text der Erklärung: Absätze getrennt, ohne Beschriftung von Knöpfen.
+function lpText(el){
+ const parts=[],walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
+ for(let n=walk.nextNode();n;n=walk.nextNode())if(!n.parentElement.closest('button')&&n.nodeValue.trim())parts.push(n.nodeValue.trim())
+ return parts.join(' ').replace(/\s+([.,;:!?])/g,'$1')
+}
 function lpReport(el,fen,move,ply=null){
  if(!window.__NC||!fen||!move||!el||el.querySelector('[data-lp-report]'))return
- const text=el.textContent.slice(0,480),b=document.createElement('button')
+ const text=lpText(el).slice(0,480),b=document.createElement('button')
  b.type='button';b.className='btn sm';b.dataset.lpReport='';b.innerHTML=icon('flag');b.title=T('lp.report');b.setAttribute('aria-label',b.title)
  b.onclick=()=>lpInbox(fen,move,text,ply)
  el.append(b)
 }
+// Meldung zu einer Erklärung. Steht unter dem Brett, damit man die Stellung beim Schreiben sieht.
 async function lpInbox(fen,move,text,ply){
+ if(bdToggle('lpInbox'))return
  const game=GV.id
  const key=fen.split(' ').slice(0,4).join(' ')+' '+move
- const w=hjModal('lpInbox',esc(T('lp.report')),'<p role="status">…</p>')
+ const w=bdPanel('lpInbox',esc(T('lp.report')),'<p role="status">…</p>',quiet=>{
+  // Beim Blättern wird die Erklärung neu gezeichnet, der alte Knopf ist dann weg.
+  if(!quiet&&document.activeElement===document.body)[...document.querySelectorAll('[data-lp-report]')].find(b=>b.getClientRects().length)?.focus({preventScroll:true})
+ })
  const body=w.querySelector('.ced-b')
  const error=()=>{const p=document.createElement('p');p.textContent=T('rn.unavailable');body.append(p)}
  const post=async(method,data)=>{
@@ -63,11 +74,11 @@ async function lpInbox(fen,move,text,ply){
   if(!w.__done||!body.isConnected)return
   body.innerHTML='<p>'+esc(text)+'</p><p>'+esc(fen+' · '+move)+'</p>'
   const field=(tag,label)=>{const a=document.createElement(tag);a.setAttribute('aria-label',label);a.maxLength=460;body.append(a);return a}
-  const action=(label,fn)=>{const b=field('button',label);b.type='button';b.className='btn';b.textContent=label;b.onclick=fn}
+  const action=(label,fn)=>{const b=field('button',label);b.type='button';b.className='btn';b.textContent=label;b.onclick=fn;return b}
   const group=field('select',T('lp.group'))
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
-  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.88.0',text:text+'\n'+note.value}))
+  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.88.0',text:text+'\n'+note.value})).classList.add('pri')
   if(ply!==null)action('PGN · '+T('lp.note'),()=>{
    const value=note.value.trim().replace(/[{}\r\n]/g,' ')
    if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
@@ -89,7 +100,7 @@ async function lpInbox(fen,move,text,ply){
     if(row.annotation)action(T('lp.revoke'),()=>save(''))
    }
   }
-  render(data.items||[])
+  render(data.items||[]);bdShow()
   if(data.manage)action(T('lp.group'),async()=>{try{const all=await api('/api/content');body.replaceChildren();render(all.items||[])}catch(e){error()}})
  }catch(e){error()}
 }

@@ -615,7 +615,7 @@ return''});if(r)issues.push(r)}
  if(new Set(heads.map(h=>h[1])).size>1)failures.push(['kopfzeile-'+width+'-'+theme,'Menü springt: '+heads.map(h=>h.join('=')).join(' | ')])
  if(!process.env.ONLY)try{
   // Der letzte Test zeigt den Freigabedialog. Wie beim normalen Wechsel zuerst schließen.
-  const close=page.locator('#rnDialog [data-x]').first()
+  const close=page.locator('#sow [data-x]').first()
   if(await close.isVisible())await close.click()
   await page.evaluate(()=>{
    ls.set('ot-hjlock','0');ls.set('ot-spsave','');HJ.s.elo=800;SP.c='vera'
@@ -780,6 +780,9 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./heute-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Heute',e.stack])}
   if(!process.env.ONLY)try{await require('./spielen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Spielen',e.stack])}
   if(!process.env.ONLY)try{await require('./trainieren-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Trainieren',e.stack])}
+  if(!process.env.ONLY)try{await require('./brett-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Feld am Brett',e.stack])}
+  if(!process.env.ONLY)try{await require('./einstellungen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Protokoll, Meldung und Einstellungen',e.stack])}
+  if(!process.env.ONLY)try{await require('./fenster-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Die vier Fenster',e.stack])}
   if(!process.env.ONLY)try{await require('./reise-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reise',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
   if(!process.env.ONLY)try{await require('./profil-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Gemeinsames Profil',e.stack])}

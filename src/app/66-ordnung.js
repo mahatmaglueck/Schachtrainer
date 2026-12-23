@@ -41,35 +41,23 @@ function mkArchive(id){
  mkRefresh()
  spSay(T(on?'mk.archived':'mk.restored',{n:c.n}))
 }
-/* Nach dem Löschen gibt es kein Zurück, deshalb fragt ein eigener Dialog nach. */
+/* Nach dem Löschen gibt es kein Zurück, deshalb fragt die App nach. */
 function mkDelete(id){
  const c=spOpp(id)
  if(!mkOwn(c))return
  const run=mkRunning(id)
- const w=hjModal('mkdel',esc(T('mk.ask',{n:c.n})),'<p>'+esc(T(run?'mk.running':c.bot?'mk.whatbot':'mk.whatown'))+'</p><div class="rnActions"><button type="button" class="btn" data-mkno>'+esc(stT(['Zurück','Back']))+'</button>'+
-  (run?'':'<button type="button" class="btn" data-mkyes>'+icon('trash')+' '+esc(T('mk.del'))+'</button>')+'</div><p class="hint" role="alert"></p>')
- w.querySelector('[data-mkno]').onclick=()=>w.__close()
- w.querySelector('[data-mkno]').focus()
- const yes=w.querySelector('[data-mkyes]')
- if(yes)yes.onclick=async()=>{
-  yes.disabled=true
-  try{
-   if(c.bot){
-    await api('/api/bots/'+c.bot,{method:'DELETE'})
-    SP.bots=SP.bots.filter(b=>b.id!==c.bot)
-   }else{delete CUST[id];saveCust()}
-  }catch(e){
-   yes.disabled=false
-   w.querySelector('[role=alert]').textContent=T('mk.fail')
-   return
-  }
+ askBox(T('mk.ask',{n:c.n}),{danger:true,text:T(run?'mk.running':c.bot?'mk.whatbot':'mk.whatown'),yes:run?false:T('mk.del'),fail:T('mk.fail'),run:async()=>{
+  if(c.bot){
+   await api('/api/bots/'+c.bot,{method:'DELETE'})
+   SP.bots=SP.bots.filter(b=>b.id!==c.bot)
+  }else{delete CUST[id];saveCust()}
+ },done:()=>{
   mkFav(id,false);mkArch(id,false);PR_GAMES.delete(id);mkLeave(id)
-  w.__close()
   if(prKey===id)$('cpw').__close()
   mkRefresh()
   $('splisth')?.focus({preventScroll:true})
   spSay(T('mk.deleted',{n:c.n}))
- }
+ }})
 }
 /* Ein Ort für alle Knöpfe: Einrichtung, Profil und Trefferliste. Nach dem Neuzeichnen bleibt der Fokus am selben Knopf. */
 document.addEventListener('click',e=>{

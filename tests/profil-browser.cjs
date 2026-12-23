@@ -71,8 +71,8 @@ module.exports=async function profiles(browser,out){
     await p.locator('#cpw [data-prgame="4"]').click();assert.deepEqual(await p.evaluate(()=>opened),[4])
     // Quelle führt in die Suche mit diesem Namen
     await p.evaluate(()=>{SPV.eng='ok';engHint=()=>{SPV.eng='ok'};cpOpen('b7')});await p.locator('#cpw .prSource').click()
-    await p.locator('#spImport #bname').waitFor();assert.equal(await p.locator('#bname').inputValue(),'MeisterMuster')
-    await p.evaluate(()=>$('spImport').__close())
+    await p.locator('#personw #bname').waitFor();assert.equal(await p.locator('#bname').inputValue(),'MeisterMuster')
+    await p.evaluate(()=>$('personw').__close())
     // Üben startet im Gegner-Training mit der gewählten Aufgabe
     for(const [k,want] of [['explore','explore'],['quiz:w','quiz'],['rep:b','rep']]){
      await p.evaluate(()=>cpOpen('lotte','train'));await p.locator('#cpw [data-prtrain="'+k+'"]').click()

@@ -517,8 +517,39 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #zen .gbig .btn.big{min-width:0;padding:var(--sp-1);font-size:var(--fs-s);min-height:44px;box-shadow:none}
 #zen .gbig .btn.on{color:var(--acc);background:var(--acc-soft)}
 #zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
-#lessonPromotion .ced-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
-#lessonPromotion .btn{min-height:var(--tap);white-space:normal;overflow-wrap:anywhere}
+/* Zugleiste der Partieanalyse: Mit dem Knopf zum Drehen passt sie erst ab 390 px in eine Zeile. */
+@media(max-width:389px){#znav{flex-wrap:wrap;justify-content:space-between}#znav .ztrack{order:-2;flex:1 1 calc(100% - 110px)}#znav .vlbl{order:-1}}
+#lpInbox .ced-b{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2)}#lpInbox :is(select,textarea){width:100%;box-sizing:border-box;min-height:44px;padding:var(--sp-2);font:inherit;color:var(--ink);background:var(--surf);border:1px solid var(--line);border-radius:var(--r-m)}#lpInbox .btn:not([data-x]){width:100%;white-space:normal;overflow-wrap:anywhere}#lpInbox p{margin:0}
+#zlogsheet .glog{max-height:none;margin-block:var(--sp-3)}
+#askw{z-index:320}#askw .hjmod{width:min(460px,100%)}#askw p:empty{display:none}
+.askBtns{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3)}#askw#askw .askBtns .btn,#personw#personw .askBtns .btn{flex:1 1 9em;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#askw#askw .btn,:is(#sow#sow,#personw#personw) .ced-h .btn,#ngw#ngw :is(.zbtn,.btn,.seg button){min-height:44px;min-width:44px}
+#askw .btn.danger{color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+/* KI-Erklärung: drei Schritte im Feld, jeder mit einer Hauptaktion */
+#aiStep{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3)}#aiw #aiStep p{margin:0}#aiw #aiState{margin:var(--sp-2) 0 0}
+.aiBar{display:flex;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3)}.aiBar i{flex:1;height:4px;border-radius:var(--r-pill);background:var(--line)}.aiBar i.on{background:var(--acc)}
+#aiw .bdH small{font-weight:var(--fw-r);color:var(--mute);white-space:nowrap}
+#aiStep .seg{display:flex;margin-top:var(--sp-1)}#aiStep .seg button{flex:1;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#aiStep>.btn{width:100%;white-space:normal;overflow-wrap:anywhere}
+#aiStep textarea{width:100%;box-sizing:border-box;padding:var(--sp-3);font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);resize:vertical}#aiStep textarea[hidden]{display:none}
+/* Der Browser darf keine Figur als Bezugspunkt fürs Rollen nehmen. Sonst springt die Seite beim Neuzeichnen, zum Beispiel nach der Umwandlung. */
+:is(#board,#zboard){overflow-anchor:none}
+/* Umwandlung auf dem Brett: ein Feld breit, mindestens 44 px, nie über den Rand */
+.bdPro{--pro-x:0;--pro:max(12.5%,44px);position:absolute;z-index:8;top:0;left:min(calc(var(--pro-x) * 12.5%),calc(100% - var(--pro)));width:var(--pro);display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-m);box-shadow:0 0 0 1px var(--line),0 6px 20px var(--art-grey0a85)}
+.bdPro.low{top:auto;bottom:0;flex-direction:column-reverse}
+.bdPro:focus{outline:none}
+.bdPro .cofpc{width:100%;flex:none}
+.bdPro .bdProX{display:grid;place-items:center;background:var(--card);color:var(--ink);aspect-ratio:auto;height:44px}
+.bdPro .bdProX .ic{width:20px;height:20px}
+#bdTool>section{scroll-margin-bottom:calc(var(--sp-4) * 6)}
+#bdTool{margin-top:var(--sp-2);padding:var(--sp-3);border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);overflow-wrap:anywhere}
+#bdTool .bdH{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+#bdTool .bdH b:focus{outline:none}
+#bdTool .ced-b{padding:0;overflow:visible}
+#bdTool p{margin:var(--sp-2) 0}
+#bdTool p:empty{display:none}
+#bdTool#bdTool :is(.btn,input){min-height:44px;min-width:44px;height:auto}
+#bdTool .btn .ic{width:20px;height:20px}
 #zen .gbig:not(.hide)~.ztitle,#zen:not(.zPuzzle) #zx{display:none}
 #zen:not(.plain) #ztools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #zen #ztools button{margin:0;width:100%;height:auto}
@@ -595,7 +626,7 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 /* Nebenabenteuer – dieselben Kacheln für Übungen, Zeitspiele und Vorgaben. */
 
 /* Seite mit Rückweg (33b-seite.js): dieselbe Fläche wie jeder Bereich, die Ansicht darunter bleibt stehen. */
-body.pgOn main>:not(.pg,.head,.cedw,.tsheet){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
+body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
 .pg{width:100%;min-width:0;padding-bottom:calc(var(--sp-1) * 12)}.pg .pgBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding-left:0;background:none;color:var(--acc)}.pgBack .ic{width:20px;height:20px}.pgBack [data-symbol] .ic{transform:rotate(90deg)}
 .pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
 /* Profil (65-profil.js): Reiter und Vorschaukarten, für alle Personen gleich. */

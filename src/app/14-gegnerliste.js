@@ -23,14 +23,12 @@ function oppRow(c,ctx,curId){
   `</span><span class="oact">${busy?'':`<button class="star${st?' on':''}" data-star="${c.id}" aria-label="Favorit">${st?'★':'☆'}</button><button class="cedit" data-edit="${c.id}" aria-label="Bearbeiten">${icon('edit')}</button>`}${c.bot&&c.status!='running'&&c.status!='queued'?`<button class="bdel" data-bdel="${c.bot}" aria-label="Löschen">${icon('trash')}</button>`:''}</span></div>`;
 }
 const PK={open:false,ctx:'spiel'};
-function openPicker(ctx){PK.open=true;PK.ctx=ctx;$('pktitle').textContent=ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';$('pickw').classList.remove('hide');document.body.classList.add('modal-on');pkPage(false)}
+function openPicker(ctx){personBox('opponent','',[$('pkbody')],()=>{PK.open=false;$('addstore').appendChild($('addopp'))});PK.open=true;PK.ctx=ctx;pkPage(false)}
 function pkPage(add){$('pkpick').classList.toggle('hide',add);$('pkfoot').classList.toggle('hide',add);$('pkadd').classList.toggle('hide',!add);
- $('pktitle').textContent=add?'Spieler nachbauen':PK.ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';
- if(add){$('pkaddbody').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild();setTimeout(()=>{const n=$('bname');if(n&&window.__SERVER)n.focus()},50)}
- else{$('addstore').appendChild($('addopp'));renderOppList(PK.ctx)}}
-function closePicker(){PK.open=false;$('pickw').classList.add('hide');document.body.classList.remove('modal-on');$('addstore').appendChild($('addopp'))}
-$('pkx').onclick=closePicker;$('pickw').onclick=e=>{if(e.target.id=='pickw')closePicker()};
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&PK.open)closePicker()});
+ $('personw-t').textContent=add?'Spieler nachbauen':PK.ctx=='spiel'?'Gegner wählen':'Gegner zum Vorbereiten wählen';
+ if(add){$('pkaddbody').appendChild($('addopp'));$('botmake').classList.toggle('hide',!window.__SERVER);$('botmakeoff').classList.toggle('hide',!!window.__SERVER);renderBuild();(window.__SERVER?$('bname'):$('pkback')).focus({preventScroll:true})}
+ else{const back=$('personw').contains($('addopp'));$('addstore').appendChild($('addopp'));renderOppList(PK.ctx);if(back)$('pkbot').focus({preventScroll:true})}}
+function closePicker(){if(PK.open)$('personw').__close()}
 $('pknew').onclick=()=>{closePicker();openEditor(null)};
 $('pkbot').onclick=()=>pkPage(true);$('pkback').onclick=()=>pkPage(false);
 function renderOppList(ctx){

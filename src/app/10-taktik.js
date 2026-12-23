@@ -248,13 +248,14 @@ function tacCard(){
 }
 // Nur die sichtbare Stellung übermitteln. Keine Namen, privaten Kommentare oder Lösungszüge.
 function tacticDialog(){
+ if(bdToggle('tacDialog'))return
  const g=TC.vg||TC.g,fen=g.fen(),p=TC.p,c=coach(),open=TC.state==='try'
  const tip=thinkText(g,c.id)||T('think.q4'),service=SAMPLE
  const controller=new AbortController()
- const w=hjModal('tacDialog',icon('message')+' '+esc(c.n),
+ const w=bdPanel('tacDialog',icon('message')+' '+esc(c.n),
   `<p>${esc(tip)}</p><div class="tacReply" aria-live="polite"></div>`+
   (service?`<form class="tacAsk"><input maxlength="600" required aria-label="${esc(trRaw('Trainer fragen'))}" autocomplete="off"><button type="submit" class="btn pri">${esc(trRaw('Fragen'))}</button></form>`:
-  `<p class="hint">${esc(trRaw('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.'))}</p>`),()=>controller.abort())
+  `<p class="hint">${esc(trRaw('Für Fragen brauche ich die KI der Nextcloud – die ist hier nicht eingerichtet.'))}</p>`),()=>controller.abort(),bdBoard)
  const form=w.querySelector('form')
  if(!form){
   w.querySelector('p').remove()
@@ -276,7 +277,7 @@ function tacticDialog(){
    const r=await service(history,{signal:controller.signal,cache:false,modelTier:'default'})
    if(controller.signal.aborted||TC.p!==p||mode!=='tactic'||(TC.vg||TC.g).fen()!==fen)return
    if(!r.text?.trim())throw new Error('Empty reply')
-   reply.textContent=r.text
+   reply.textContent=r.text;bdShow()
    if(open&&TC.state==='try'){TC.hinted=true;TC.help=true}
    history.push({role:'assistant',content:r.text})
   }catch(err){history.pop();reply.textContent=T('rn.unavailable')}
@@ -286,28 +287,10 @@ function tacticDialog(){
  }
 
 }
-// Am Übungsbrett keine Vorauswahl und keine Empfehlung zur Umwandlung.
-function lessonPromotion(moves,choose){
- const names={q:'Dame',r:'Turm',b:'Läufer',n:'Springer'}
- const w=hjModal('lessonPromotion',esc(trRaw('Umwandlung')),Object.entries(names).map(([k,name])=>
-  `<button type="button" class="btn" data-promote="${k}">${esc(trRaw(name))}</button>`).join(''))
- for(const b of w.querySelectorAll('[data-promote]'))b.onclick=()=>{
-  const move=moves.find(m=>m.promotion===b.dataset.promote)
-  if(!w.__done||!move)return
-  w.__close();choose(move)
- }
-}
 function tacTap(n){
  if(TC.state!='try'||TC.busy)return
  if(strategyField())return strategySquare(n)
  const r=extSel(n);if(!r)return
- if(r.mv.promotion){
-  const g=TC.g,fen=g.fen(),request=TC.request
-  return lessonPromotion(g.moves({square:r.mv.from,verbose:true}).filter(m=>m.to===n),mv=>{
-   if(mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.request===request&&TC.g===g&&g.fen()===fen)
-    tacAttempt({mv,u:mv.from+mv.to+mv.promotion})
-  })
- }
  tacAttempt(r)
 }
 function tacAttempt(r){
