@@ -82,7 +82,7 @@ function endSay(c){if(!game||!game.game_over())return'';const t=game.in_checkmat
 /* ---------- Editor ---------- */
 function sayToText(list){return(list||[]).join('\n')}
 function textToSay(t){return t.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,30).map(x=>x.slice(0,200))}
-function openEditor(id){
+function openEditor(id,opener=document.activeElement,done){
  const isNew=!id,base=isNew?null:allOpp().find(c=>c.id==id);
  const c=isNew?{id:'c'+Date.now().toString(36),e:'🙂',n:'',elo:1200,d:'',ow:[],ob:[],custom:true}:base;
  SP.edit=c.id;$('cedtitle').textContent=isNew?'Eigenen Gegner anlegen':`${c.n} bearbeiten`;
@@ -97,9 +97,9 @@ function openEditor(id){
  const mv=s.move||{};h+=`<details open><summary>Bestimmte Züge</summary><p class="hint">Eine Zeile pro Spruch: <b>Zug: Spruch</b>, z. B. „Dh5: Die Dame so früh?“ (deutsche Notation, gilt für beide Seiten).</p><textarea data-sk="move" rows="4" placeholder="Dh5: Die Dame so früh? Mutig!">${esc(Object.entries(mv).flatMap(([z,l])=>l.map(x=>z+': '+x)).join('\n'))}</textarea></details>`;
  $('cedsay').innerHTML=h;
  $('ceddel').textContent=c.custom?'Löschen':'Zurücksetzen';$('ceddel').classList.toggle('hide',isNew||(!c.custom&&!CUST[c.id]));$('cedmsg').textContent='';
- $('ced').classList.remove('hide');document.body.classList.add('modal-on');$('cedn').focus();
+ pgBind($('ced'),opener,quiet=>{SP.edit=null;if(!quiet)done?.()},$('cedx'));$('cedn').focus({preventScroll:true})
 }
-function closeEditor(){if($('ced').__done){$('ced').__close();return}$('ced').classList.add('hide');document.body.classList.remove('modal-on');SP.edit=null}
+function closeEditor(){$('ced').__close?.()}
 function saveEditor(){
  const id=SP.edit,base=allOpp().find(c=>c.id==id),isCustom=!base||base.custom;
  const n=$('cedn').value.trim().slice(0,30),elo=Math.round(+$('cedelo').value);

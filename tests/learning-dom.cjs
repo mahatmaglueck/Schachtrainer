@@ -100,11 +100,11 @@ function checkHome(w,lang){
 
  assert.ok(q('#grid.hide'))
  q('.trainingScroll [aria-current]').click()
- assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
+ assert.ok(!q('.trDay'),'Antippen wählt nur')
  assert.ok(q('.trainingScroll [aria-current]').classList.contains('trChosen'))
  q('.trSelected').click()
- assert.ok(q('#trainingDetail [data-x]'))
- q('#trainingDetail [data-x]').click()
+ assert.ok(q('#classYear .trDay').textContent.length>3,'Der Tag steht unter dem Kalender');assert.equal(w.document.querySelector('.cedw:not(.hide)'),null)
+ q('.trSelected').click();assert.equal(q('.trDay').childElementCount,0,'Zweiter Druck räumt ihn weg')
  assert.equal(w.document.querySelectorAll('.trainingScroll [data-heat]').length,365)
  q('#classYear [data-x]').click();assert.ok(q('#today .trainingTasks .tdplan .tdrow'))
  const plan=w.eval('tdPlan()')
@@ -130,25 +130,28 @@ function checkSkills(w){
  assert.equal(q('#tvskills [data-f="tac"] .tvmsv'),null)
  assert.equal(q('#tvDevTitle').textContent,'Deine Entwicklung')
  assert.equal(w.document.querySelectorAll('.tvWeek>span').length,7)
- assert.ok(q('#tvDevelopment .hint'))
- assert.equal(q('#tvDevelopment [data-tvc]'),null)
+ assert.ok(q('#tvStats .hint'))
+ assert.equal(q('#tvStats [data-tvc]'),null)
  run("TV.data.tac.hist={'2026-03-03':1000};tvProg();tvDevelopment()")
- assert.equal(q('#tvDevelopment [data-tvc]'),null)
+ assert.equal(q('#tvStats [data-tvc]'),null)
  run("TV.data.games=[{played_at:1773100800,summary:{acc:75}},{played_at:1772496000,summary:{acc:70}}];tvProg();tvDevelopment()")
  assert.equal(q('#tvHistory').open,false)
  q('#tvHistory summary').click()
  run('tvDevelopment()')
  assert.equal(q('#tvHistory').open,true)
- assert.equal(q('#tvDevelopment .tvValues').textContent,'70 % → 75 %')
- q('#tvDevelopment [data-tvc]').click()
+ assert.equal(q('#tvStats .tvValues').textContent,'70 % → 75 %')
+ // Im Profil liegt der Verlauf auf einer eigenen Seite, die Kurve darüber
+ run("goTab('trainer');prMine()");q('#prMine [data-prcard=course]').click();assert.ok(q('#prCard #tvStats')&&q('#tvHistory').open)
+ q('#tvStats [data-tvc]').click()
  assert.match(q('#tvpw .tvpg').textContent,/70 % → 75 %/)
  q('#tvpw [data-x]').click()
- assert.equal(w.document.activeElement,q('#tvDevelopment [data-tvc]'))
- q('#tvDevelopment [data-tvc]').click()
+ assert.equal(w.document.activeElement,q('#tvStats [data-tvc]'))
+ q('#tvStats [data-tvc]').click()
  assert.equal(w.document.activeElement,q('#tvpw [data-x]'))
  w.document.activeElement.dispatchEvent(new w.KeyboardEvent('keydown',{key:'Escape',bubbles:true}))
  assert.ok(q('#tvpw.hide'))
- assert.equal(w.document.activeElement,q('#tvDevelopment [data-tvc]'))
+ assert.equal(w.document.activeElement,q('#tvStats [data-tvc]'))
+ q('#prCard [data-x]').click();assert.ok(q('#prStore #tvStats'),'Der Baustein kehrt zurück');assert.equal(w.document.body.classList.contains('pgOn'),false)
  assert.equal(q('#tvBreakdown').open,false)
  q('#tvBreakdown summary').click()
  assert.ok(q('#tvBreakdown').open)
@@ -158,8 +161,8 @@ function checkSkills(w){
  assert.equal(run("tvRecalls(lmGet()[REP[0].line.name],REP[0]).every(a=>a.stage==='recall')"),true)
  run(`TV.data={games:[1,3,2,4].map(t=>({played_at:t,summary:{ph:{o:[0,0,t,9],m:[0,t,0,10],e:[0,0,1,7]},mot:{hang:t,mated:0,mate:0,other:1}}})),tac:{hist:{'2026-03-03':1010,'2026-03-01':980},n:4,rating:1010,themes:{}}};tvRender()`)
  assert.equal(run("tvGameHistory(TV.data.games).safe.length"),2)
- assert.equal(q('#tvDevelopment .tvValues').textContent,'980 → 1010')
- assert.equal(q('#tvDevelopment .hint'),null)
+ assert.equal(q('#tvStats .tvValues').textContent,'980 → 1010')
+ assert.equal(q('#tvStats .hint'),null)
  assert.equal(q('#tvskills [data-f="tac"]').dataset.measured,'yes')
  assert.ok(q('#tvBreakdown').open)
  assert.equal(q('#tvtro').open,false)
@@ -983,7 +986,7 @@ async function checkChain170(w){
  // Profil: nächste Übung mit Quelle; Profilbesuch erzeugt keinen Tagesplan
  run('tvRender()')
  // 1.76.0 (07): Mit konkreter Übung steht ihr nächster Schritt zuerst
- assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['next','skills','gains','need','charts'])
+ assert.deepEqual(all('#tvDevelopment .tvPart').map(e=>e.dataset.part),['next','skills','gains','need'])
  assert.equal(q('#tvDevelopment [data-part=next] .tvChain').dataset.next,'orig')
  assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.title.hang')")))
  assert.ok(q('[data-part=next]').textContent.includes(run("T('chain.app.after')")),'ohne Originalstellung keine Anwendungsaussage')
@@ -1128,7 +1131,7 @@ async function checkProfile170(w){
  run("setView('coach')")
  const show=g=>{run(`TV.data={games:${g},tac:null};tvRender()`);return all('#tvDevelopment .tvPart').map(e=>e.dataset.part).join()}
  // Leeres Profil: feste Reihenfolge, fehlender Umfang erklärt, keine Aussage
- assert.equal(show('[]'),'skills,gains,need,next,charts')
+ assert.equal(show('[]'),'skills,gains,need,next')
  assert.equal(q('[data-part=next]').textContent.includes(run("T('prof.skills.none')")),true)
  assert.equal(q('.tvNeedWhy').textContent,run("devMissing(0)"))
  assert.equal(q('.tvChoices [aria-pressed=true]').dataset.panel,'next')
@@ -1137,7 +1140,7 @@ async function checkProfile170(w){
  assert.equal(q('.tvNeedClear'),null)
  // Abschnitte stehen im Dokument nach Profilkopf und „Meine Partien“
  const pos=e=>e.compareDocumentPosition(q('#tvDevelopment'))
- assert.ok(pos(q('#tvgames'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
+ assert.ok(pos(q('#prTabs'))&w.Node.DOCUMENT_POSITION_FOLLOWING)
  assert.equal(q('#tvPart-skills').textContent,run("T('prof.emptyTitle')"))
  assert.ok(q('#profBegin'));assert.equal(q('[data-part=need]').hidden,true)
  run("HJ.s.study={clean:{take:'2026-03-02',takeB:'2026-03-02',takeC:'2026-03-02'}};tvRender()")
@@ -1865,13 +1868,12 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  if(q('.trainingScroll [data-day]')){
   const cells=[...w.document.querySelectorAll('.trainingScroll [data-day]')],c=cells[cells.length-3]
   c.click()
-  assert.ok(!q('#trainingDetail')||q('#trainingDetail').classList.contains('hide'))
+  assert.ok(!q('.trDay')?.childElementCount)
   assert.ok(c.classList.contains('trChosen'))
   q('[data-dd="1"]').click()
   assert.ok(cells[cells.length-2].classList.contains('trChosen'))
   q('.trSelected').click()
-  assert.ok(q('#trainingDetail')&&!q('#trainingDetail').classList.contains('hide'))
-  q('#trainingDetail [data-x]').click()
+  assert.ok(q('.trDay').childElementCount)
  }
  // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
  if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernkloppe');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
@@ -2090,11 +2092,11 @@ function checkProfile176(w){
  const btns=part=>all(`#tvDevelopment [data-part=${part}] .btn`).length
  const chain=(at,extra={})=>run(`HJ.s.chain={cur:'k',items:{k:Object.assign({t:'mate',fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 b - - 0 1',pre:'g8h8',best:'d1d8',mine:'h2h3',color:'w',game:1,at:${at},day:hjToday()},${JSON.stringify(extra)})}}`)
  // Keine Daten, keine Übung: ein sinnvoller Einstieg
- assert.equal(show('[]'),'skills,gains,need,next,charts');assert.ok(q('#profBegin'))
+ assert.equal(show('[]'),'skills,gains,need,next');assert.ok(q('#profBegin'))
  assert.equal(all('#tvDevelopment > .btn, #tvDevelopment .tvPart .btn').length,1,'nur eine Aufforderung')
  // Eine geeignete Partie mit konkreter Übung: Übung zuerst, darunter die Datenlage, keine konkurrierende Lernprobe
  const at=run('Math.floor((Date.now()-864e5)/1000)');chain(at)
- assert.equal(show('[__G(1,1,{mate:1})]'),'next,skills,gains,need,charts')
+ assert.equal(show('[__G(1,1,{mate:1})]'),'next,skills,gains,need')
  assert.equal(q('#tvDevelopment .pri'),q('#chainGo'))
  assert.equal(all('#tvDevelopment .pri').length,1)
  assert.equal(txt('.tvChain .tvChainGo'),run(`T('prof.nextFrom',{d:chainDate(${at})})`))
@@ -2120,7 +2122,7 @@ function checkProfile176(w){
  assert.ok(txt('.tvChainSteps li[data-step=orig]').includes(run("T('chain.help')")));assert.ok(txt('.tvChainSteps li[data-step=rep]').includes(run("T('chain.rep.due',{d:chainDay('2026-01-03')})")))
  // 08: Berechnung hinter „Wie wird das ermittelt?“, Verlauf zuletzt, Detailansicht setzt nichts zurück
  assert.equal(all('#tvDevelopment .tvFromWhy summary').filter(x=>x.textContent===run("T('prof.howTitle')")).length,1)
- assert.equal(all('#tvDevelopment .tvPart').pop().dataset.part,'charts')
+ assert.equal(q('#tvDevelopment [data-part=charts]'),null);assert.ok(q('#tvStats [data-part=charts]'),'Der Verlauf hat seine eigene Karte')
  const d=q('#tvDevelopment .tvFromWhy'),data=run('TV.data'),before=run('JSON.stringify(HJ.s.chain)')
  d.open=true;d.dispatchEvent(new w.Event('toggle'))
  assert.ok(run('TV.data')===data,'geladene Daten bleiben');assert.equal(run('JSON.stringify(HJ.s.chain)'),before);assert.ok(q('#tvDevelopment .tvFromWhy').open)
@@ -2652,10 +2654,10 @@ async function checkPlaySelection(w){
   game.move('e4');side='w'
   return charBook({ob:['Sizilianisch']})?.u==='c7c5'
  }finally{game=g;side=s}})()`))
- const blocked=e=>e&&(e.inert||blocked(e.parentElement))
- assert.ok(blocked(q(create)))
+ const paged=()=>w.document.body.classList.contains('pgOn')&&!hidden('#ced')
+ assert.ok(paged()&&!w.document.querySelector('.cedw:not(.hide)'),'Der Editor ist eine Seite, kein Fenster')
  q('#cedno').click()
- assert.ok(!blocked(q(create)))
+ assert.ok(!paged()&&sel())
  assert.equal(w.document.activeElement,q(create))
  // 1.76.0 (01): Der Kategoriewechsel wählt den Gegner der Kategorie; Farbe, Zeit und Spielstand bleiben.
  const draft=x=>{const d=JSON.parse(x);delete d.c;return JSON.stringify(d)}
@@ -2966,11 +2968,10 @@ async function checkMyGames(w,wait){
  // Kein Import mehr im Zahnrad und keine Freischaltung über STG_EL
  assert.equal(q('#zimp'),null)
  assert.equal(run("Object.keys(STG_EL).some(k=>k.includes('zimp'))"),false)
- // Profil zeigt die Zeile „Meine Partien“, die Unterseite hält Konten und Liste
- run("PV.on=false;setView('coach')")
- assert.ok(q('#tvgames'))
- assert.match(q('#tvgames').textContent,/Meine Partien/)
- q('#tvgames').click()
+ // Der Reiter „Partien“ im Profil hält Konten und Liste
+ run("PV.on=false;setView('coach');tvRender()")
+ assert.deepEqual([...w.document.querySelectorAll('#prTabs [data-prtab]')].map(b=>b.textContent),['Überblick','Partien','Üben'])
+ assert.ok(hidden('#pview'));q('#prTabs [data-prtab=games]').click()
  assert.ok(run('PV.on'))
  assert.ok(!hidden('#pview')&&q('#tview').classList.contains('pvon'))
  assert.ok(q('#pview #gld')&&!q('#gmain #gld'))
@@ -3449,9 +3450,9 @@ function checkAtlas(w,lang){
  await new Promise(r=>setTimeout(r,900));await checkTacticTeachers(w);assert.equal(Object.values(state.lm)[0].learning['w:3'].days.length,1);
  ev("setView('coach')");await ev('tvOpen()')
  checkTop(w,null)
- assert.ok(w.document.querySelector('#tview #hjboard').hidden)
+ assert.ok(w.document.querySelector('#prCloud #hjboard').hidden)
  click('#tvc-cloud')
- await wait(()=>w.document.querySelector('#tview #hjboard .hint'))
+ await wait(()=>w.document.querySelector('#prCloud #hjboard .hint'))
  assert.equal(w.document.querySelector('#hjboard').hidden,false)
  click('#tvc-cloud')
  assert.match(w.document.querySelector('#tvlist').textContent,/Abschnitte:/);

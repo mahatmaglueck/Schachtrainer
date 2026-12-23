@@ -341,7 +341,7 @@ function gmBackTo(from,search,list,key,gid){
  }
  PF.list=list;pfPaint()
  // Der Suchdialog setzt seinen Fokus verzögert. Das Profil kommt danach.
- setTimeout(()=>{cpOpen(key);document.querySelector('#cpw [data-gmgame="'+gid+'"]')?.focus()},0)
+ setTimeout(()=>{cpOpen(key,'games');document.querySelector('#cpw [data-gmgame="'+gid+'"]')?.focus()},0)
 }
 function gmGo(i){
  const r=GMR

@@ -65,5 +65,5 @@ function tvCrestCollection(selected){
  const cats=selected?[selected]:TVK
  const html=cats.map(k=>`<h4 class="ach-h">${esc(T('tv.net.'+k))}</h4>
   <div class="goalGroup">${goals.filter(g=>g.cat===k).map(g=>tvGoalCard(g,true)).join('')}</div>`).join('')
- hjModal('learningW',esc(T('skill.title')),`<p class="hint">${esc(T('skill.best'))}</p>${html}`)
+ hjPage('learningW',esc(T('skill.title')),`<p class="hint">${esc(T('skill.best'))}</p>${html}`)
 }

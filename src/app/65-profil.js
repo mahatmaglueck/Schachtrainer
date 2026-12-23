@@ -1,9 +1,10 @@
 /* ================= Ein Profil für alle =================
-   Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Trainer und Nextcloud-Spieler nutzen denselben Kopf und dieselben Abschnitte:
-   Bild, Elo und Quelle · Knöpfe · Das fällt auf · Spielstärke · Eröffnungen · Taktik · Endspiele · Partien.
-   Dein Profil ist der Reiter „Profil“, alle anderen öffnen als Dialog (#cpw). Abschnitte ohne Daten entfallen. */
+   Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Großmeister, Trainer und Nextcloud-Spieler haben denselben Aufbau:
+   Kopf mit einer Hauptaktion · Reiter Überblick, Partien, Üben. Der Überblick besteht aus Vorschaukarten wie auf „Heute“.
+   Dein Profil ist der Bereich „Profil“, alle anderen öffnen als Seite (#cpw, 33b-seite.js). Was keine Daten hat, entfällt. */
 const PR_GAMES=new Map(),PR_MAX=20
 let prKey=null,prSeq=0
+const PRT={}
 const prBot=c=>c.bot?SP.bots.find(b=>b.id===c.bot)?.profile||null:null
 const prNum=(x,n=0)=>Number(x).toLocaleString(LANG||'de',{maximumFractionDigits:n,minimumFractionDigits:n})
 const prPct=x=>prNum(x*100,x<.1?1:0)+' %'
@@ -30,18 +31,51 @@ function prMotifs(games){
 }
 const prScore=g=>g.result==='1/2-1/2'?'½':!g.result||g.result==='*'?'–':g.result===(g.my_color==='w'?'1-0':'0-1')?'1':'0'
 
-/* ---------- Kopf ---------- */
+/* ---------- Kopf: Bild, Name, Elo, eine Hauptaktion, ein Symbol daneben ---------- */
 function prHead(D){
  const src=D.source,tag=src?.url?'a':src?.act?'button':'span',attr=src?.url?` href="${esc(src.url)}" target="_blank" rel="noopener noreferrer"`:src?.act?` type="button" data-prsrc="${src.act}"`:''
+ const main=D.acts.find(a=>a[2])||D.acts[0],side=D.kind==='me'?`<button type="button" class="btn prSide" id="prMotto" aria-label="${esc(stT(['Spruch ändern','Edit motto']))}" title="${esc(stT(['Spruch ändern','Edit motto']))}">${icon('edit')}</button>`:prCanFav(D)?mkStar(D.key,D.n):''
  return `<header class="prHead cp-${D.kind}"><span class="prPic"${D.pic}>${D.face||''}</span>
- <div class="prWho"><b class="cpname">${esc(D.n)}</b>${D.sub?`<small>${esc(D.sub)}</small>`:''}
- <span class="prElo"><b>${D.elo?prNum(D.elo).replace(/\D/g,''):'–'}</b> Elo</span>
+ <div class="prWho"><h2 class="cpname" id="prName" tabindex="-1">${esc(D.n)}</h2>${D.sub?`<small>${esc(D.sub)}</small>`:''}
+ ${D.elo||D.kind!=='coach'?`<span class="prElo"><b>${D.elo?prNum(D.elo).replace(/\D/g,''):'–'}</b> Elo</span>`:''}
  ${src?`<${tag} class="prSource"${attr}>${icon(src.act?'search':src.url?'link':'user')} <span>${esc(T('pr.source',{n:src.n}))}</span></${tag}>`:''}
- ${D.lock?`<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>`:''}</div>
- ${D.q?`<q class="cpq">${esc(D.q)}</q>`:''}</header>
- ${D.acts.length?`<nav class="prActs" aria-label="${esc(D.n)}">${D.acts.map(([k,t,pri])=>`<button type="button" class="btn${pri?' pri':''}" data-pract="${k}">${esc(t)}</button>`).join('')}${prCanFav(D)?mkStar(D.key,D.n):''}</nav>`:prCanFav(D)?`<nav class="prActs" aria-label="${esc(D.n)}">${mkStar(D.key,D.n)}</nav>`:''}`
+ ${D.lock?`<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>`:''}</div></header>
+ ${D.q||D.kind==='me'?`<div id="prQ">${D.q?`<q class="cpq">${esc(D.q)}</q>`:''}</div>`:''}
+ ${main||side?`<nav class="prActs" aria-label="${esc(D.n)}">${main?`<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>`:''}${side}</nav>`:''}`
 }
 const prCanFav=D=>D.kind==='gm'||!!D.c&&!D.lock
+
+/* ---------- Vorschaukarten und Reiter ---------- */
+// Eine Eröffnung zeigt ihre Stellung, wenn der Katalog sie kennt. Partien aus dem Netz nennen sie englisch.
+const PR_NAMES={italian:'italienisch',giuoco:'italienisch',ruy:'spanisch',sicilian:'sizilianisch',french:'französisch',scotch:'schottisch',vienna:'wiener',english:'englisch',scandinavian:'skandinavisch',dutch:'holländisch',slav:'slawisch',queen:'damengambit',london:'london',caro:'caro'}
+function prLineArt(name){
+ const word=String(name||'').split(/[ '’(:,·–-]/)[0].toLowerCase(),key=PR_NAMES[word]||word
+ if(key.length>3)for(const d of DATA)for(const l of d.lines)if(l.name.toLowerCase().includes(key)){const n=Math.min(6,l.uci.length);return{fen:l.fen[n],last:l.uci[n-1]}}
+ return{ic:'book'}
+}
+/* [Kennung, Titel, Inhalt, Vorschauzeile, Bild, Knoten aus dem Bestand] */
+const prCardList=list=>list.filter(x=>x[2]||x[5]).map(([id,t,body,r,art,nodes])=>({id,t,body,r:r||'',art,nodes}))
+function prCardsHTML(cards){
+ return `<ul class="prCards">${cards.map(x=>`<li><button type="button" class="tdCard" data-prcard="${x.id}">${tdArt(x.art)}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small>${esc(x.r)}</small>`:''}</span></button></li>`).join('')}</ul>`
+}
+/* Karte auf ganzer Seite. Bestehende Bausteine (nodes) ziehen für die Dauer der Seite um. */
+function prCardOpen(D,x,from){
+ const back=[],w=hjPage('prCard',esc(x.t),`<div class="tdZoomIn">${tdArt(x.art)}<div class="tdZoomTx">${x.r?`<p class="tdZoomR">${esc(x.art.n!=null&&x.art.n!==''&&!x.r.includes(x.art.n)?x.r+' · '+x.art.n:x.r)}</p>`:''}<div class="tdZoomBody" data-pr="${x.id}">${x.body||''}</div></div></div>`,()=>back.forEach(([n,ph])=>ph.replaceWith(n)),D.n,from)
+ const box=w.querySelector('.tdZoomBody')
+ for(const n of x.nodes?.()||[])if(n){const ph=document.createComment('prCard');n.replaceWith(ph);back.push([n,ph]);for(const d of [n,...n.querySelectorAll('#tvHistory')])if(d.tagName==='DETAILS')d.open=true;box.append(n)}
+ if(back.length)w.querySelector('.tdZoomIn').classList.add('prWide')
+ const a=from?.getBoundingClientRect(),z=w.querySelector('.tdZoomIn')
+ if(a?.width&&!REDUCED&&fxLevel()!=='aus'&&z.animate){
+  const b=z.getBoundingClientRect()
+  z.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`,opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})
+ }
+}
+const PR_TABS=[['over','pr.tab.over'],['games','pr.games'],['train','pr.tab.train']]
+function prTabsHTML(have,on){
+ return have.length>1?`<div class="seg prTabs" role="group" aria-label="${esc(T('pr.title'))}">${PR_TABS.filter(([k])=>have.includes(k)).map(([k,t])=>`<button type="button" data-prtab="${k}" aria-pressed="${k===on}"${k===on?' class="on"':''}>${esc(T(t))}</button>`).join('')}</div>`:''
+}
+const prFind=(list,tags='')=>list.length||tags?`<section class="prFind" data-pr="find" aria-label="${esc(T('pr.find'))}">${list.map(x=>`<p>${esc(x)}</p>`).join('')}${tags}</section>`:''
+const prTasks=list=>`<ul class="prTasks">${list.map(([k,ic,t,s])=>`<li><button type="button" class="trow" data-prtrain="${k}"><span class="tdic">${icon(ic)}</span><span class="tgh"><b>${esc(t)}</b><small>${esc(s)}</small></span>${tdIc('go')}</button></li>`).join('')}</ul>`
 
 /* ---------- Daten je Art ---------- */
 const PR_GM=new Map()
@@ -50,16 +84,21 @@ function prGm(key){
  if(!p)return null
  const games=X.d?X.d.record.reduce((a,b)=>a+b):p.games,acc=pfAccount(p.name)
  return{key,id,kind:'gm',n:gmName(p.name),sub:[T('gm.title1'),gmLand(p.fed),p.inactive?T('gm.inactive'):''].filter(Boolean).join(' · '),elo:p.elo,p,x:X,games,acc,tags:[],pic:'',face:icon('user'),
-  source:{n:'FIDE',url:'https://ratings.fide.com/profile/'+id},acts:[...(games?[['analyse',T('gm.games'),true]]:[]),...(acc&&!pfBot({site:'chesscom',name:acc})?[['build',T('find.build')]]:[])]}
+  source:{n:'FIDE',url:'https://ratings.fide.com/profile/'+id},acts:games?[['analyse',T('pr.replay'),true]]:[]}
 }
 function prGmBody(D){
  const {p,x}=D,d=x.d,r=d?.record||[0,0,0],n=r[0]+r[1]+r[2],open=k=>(d?.open?.[k]||[]).map(([o,c])=>o+' · '+c).join(', '),per=k=>prNum(d[k]/d.moves*100,1)
- return(x.err?`<p class="hint" role="alert">${esc(T('find.err'))}</p>`:!d?`<p class="hint" role="status">${esc(T('find.busy'))}</p>`:'')+'<div class="prGrid">'+
-  prSec('strength',T('pr.strength'),(p.rapid?prRow(T('gm.rapid'),String(p.rapid)):'')+(p.blitz?prRow('Blitz',String(p.blitz)):'')+(n?prRow(T('gm.record'),r.join(' · '),(r[0]+r[1]/2)/n*100):'')+(p.born?prRow(T('gm.born'),String(p.born)):''))+
-  prSec('open',T('sub.openings'),(open('w')?prRow(T('pick.white'),open('w')):'')+(open('b')?prRow(T('pick.black'),open('b')):''))+
-  prSec('tac',T('pr.tactics'),d?.moves?prRow(T('pr.blunders'),per('blunders'))+prRow(T('pr.errors'),per('mistakes'))+`<p class="hint">${esc(T('gm.sample',{n:d.rated}))}</p>`:'')+
-  prSec('end',T('sub.endgames'),Object.entries(d?.ends||{}).map(([k,c])=>prRow(T('pr.end.'+k),gmCount(c))).join(''))+'</div>'+
-  prSec('games',T('pr.games'),D.games?`<div id="gmList" data-id="${D.id}"></div>`:`<p class="hint">${esc(T('gm.nogames'))}</p>`)
+ const ends=Object.entries(d?.ends||{}),top=d?.open?.w?.[0]?.[0]||d?.open?.b?.[0]?.[0],build=D.acc&&!pfBot({site:'chesscom',name:D.acc})
+ return{
+  over:(x.err?`<p class="hint" role="alert">${esc(T('find.err'))}</p>`:!d?`<p class="hint" role="status">${esc(T('find.busy'))}</p>`:''),
+  cards:prCardList([
+   ['strength',T('pr.strength'),(p.rapid?prRow(T('gm.rapid'),String(p.rapid)):'')+(p.blitz?prRow('Blitz',String(p.blitz)):'')+(n?prRow(T('gm.record'),r.join(' · '),(r[0]+r[1]/2)/n*100):'')+(p.born?prRow(T('gm.born'),String(p.born)):''),n?T('gm.record'):p.rapid?T('gm.rapid'):'',{ic:'chart',n:n?Math.round((r[0]+r[1]/2)/n*100)+' %':p.rapid}],
+   ['open',T('sub.openings'),(open('w')?prRow(T('pick.white'),open('w')):'')+(open('b')?prRow(T('pick.black'),open('b')):''),top,prLineArt(top)],
+   ['tac',T('pr.tactics'),d?.moves?prRow(T('pr.blunders'),per('blunders'))+prRow(T('pr.errors'),per('mistakes'))+`<p class="hint">${esc(T('gm.sample',{n:d.rated}))}</p>`:'',T('pr.blunders'),{ic:'puzzle',n:d?.moves?per('blunders'):''}],
+   ['end',T('sub.endgames'),ends.map(([k,c])=>prRow(T('pr.end.'+k),gmCount(c))).join(''),ends[0]?T('pr.end.'+ends[0][0]):'',{ic:'rook',n:ends[0]?.[1]}]]),
+  games:D.games?`<div id="gmList" data-id="${D.id}"></div>`:d?`<p class="hint">${esc(T('gm.nogames'))}</p>`:'',
+  train:D.games||build?prTasks([...(D.games?[['guess','swords',T('pr.guess'),T('pr.guess.s')]]:[]),...(build?[['build','user',T('find.build'),T('pr.build.s',{n:D.n})]]:[])]):''
+ }
 }
 async function prGmLoad(id){
  if(PR_GM.get(id)?.d)return
@@ -82,15 +121,16 @@ function prOther(key){
  // Eröffnungen stehen im eigenen Abschnitt, nicht noch einmal als Merkmal.
  const openings=[...(c.ow||[]),...(c.ob||[]),...(c.fav||[])]
  return{...base,tags:base.tags.filter(([,t])=>!openings.some(o=>t===o||t.endsWith(': '+o))),c,face:HJ_PORT.includes(key==='schatten'?'held':key)?'':c.bot?icon('user'):esc(c.e||'♟'),source,
-  acts:D.acts.length?[['prep',T('pr.prep')],['play',T('pr.play'),true],['analyse',T('pr.analyse')]]:[]}
+  acts:D.acts.length?[['play',T('pr.play'),true]]:[],ready:!!D.acts.length}
 }
 function prOtherBody(D){
  if(D.kind==='gm')return prGmBody(D)
  const c=D.c
  if(!c){
   const t=D.tot,rows=t&&t[0]+t[1]+t[2]?prRow(T('pr.record'),t[0]+' : '+t[2],t[0]/(t[0]+t[1]+t[2])*100):''
-  return(D.desc?`<p>${esc(D.desc)}</p>`:'')+(D.priv?`<p class="hint">${esc(stT(['Mehr zeigt dieser Spieler nicht – er hat seine Charakterseite nicht freigegeben.','This player doesn’t show more – they haven’t shared their character page.']))}</p>`:'')+
-   prSec('find',T('pr.find'),prTags(D.tags))+prSec('strength',T('pr.strength'),rows+(D.eh?.length>2?cpSpark(D.eh,D.best):''))
+  const seen=D.eh?.length>2?cpSpark(D.eh,D.best):''
+  return{over:(D.priv?`<p class="hint">${esc(stT(['Mehr zeigt dieser Spieler nicht – er hat seine Charakterseite nicht freigegeben.','This player doesn’t show more – they haven’t shared their character page.']))}</p>`:'')+prFind(D.desc?[D.desc]:[],prTags(D.tags)),
+   cards:prCardList([['strength',T('pr.strength'),rows+seen,rows?T('pr.record'):'',{ic:'chart',n:rows?t[0]+' : '+t[2]:''}]]),games:'',train:''}
  }
  const P=prBot(c),A=P?.analysis||{},big=A.analysed>=20&&A.moves>=400,games=prVersus(c),mot=prMotifs(games),mine=(HJ.s.opp||{})[c.id]||{}
  // Botpartien stehen in der Bilanz der Reise und oft auch auf dem Server. Die vollständigere Zählung gilt, andere Quellen kommen hinzu.
@@ -105,16 +145,21 @@ function prOtherBody(D){
  const white=names(P?P.fav_w:c.ow),black=names(P?P.fav_b:c.ob),vs=prOpenings(games)
  const phase=k=>big&&A.phases?.[k]?.n>=200?A.phases[k]:null,end=phase('endspiel')
  const kinds=prEndKinds(PR_GAMES.get(D.key)?.games||[])
- return(D.desc&&!P?`<p>${esc(D.desc)}</p>`:'')+
-  prSec('find',T('pr.find'),prList(find)+(P?'':prTags(D.tags)))+
-  '<div class="prGrid">'+
-  prSec('strength',T('pr.strength'),(n?prRow(T('pr.record'),w+' : '+l,(w+d/2)/n*100):'')+(acc.length?prRow(T('pr.acc'),Math.round(acc.reduce((a,b)=>a+b)/acc.length)+' %',acc.reduce((a,b)=>a+b)/acc.length):'')+
-   (big?prRow(T('pr.blunders'),prNum(A.rates.blun*100,1))+prRow(T('pr.errors'),prNum(A.rates.mist*100,1)):'')+(P?`<p class="hint">${esc(T('lp.sample',{g:A.analysed||0,n:A.moves||0}))}</p>`:''))+
-  prSec('open',T('sub.openings'),(white?prRow(T('pick.white'),white):'')+(black?prRow(T('pick.black'),black):'')+(vs.length?prRow(T('pr.against'),vs.map(([k,x])=>k+' · '+x).join(', ')):''))+
-  prSec('tac',T('pr.tactics'),traits.filter(t=>!['castle_ply','eroeffnung','mittelspiel','endspiel'].includes(t.key)).map(t=>prRow(at(t.key),T('pr.usual',{a:prPct(t.value),b:prPct(t.mean)}))).join('')+
-   [['eroeffnung','tv.net.open'],['mittelspiel','tv.net.mid']].filter(([k])=>phase(k)).map(([k,t])=>prRow(T(t)+' · '+T('pr.blunders'),prNum(phase(k).blun*100,1))).join(''))+
-  prSec('end',T('sub.endgames'),(end?prRow(T('pr.blunders'),prNum(end.blun*100,1)):'')+kinds.map(([k,x])=>prRow(T('pr.end.'+k),gmCount(x))).join(''))+
-  '</div>'+prSec('games',T('pr.games'),prGamesHTML(D,games))+(mkOwn(c)?prSec('manage',T('mk.manage'),'<div class="rnActions">'+mkManage(c)+'</div>'):'')
+ const tac=traits.filter(t=>!['castle_ply','eroeffnung','mittelspiel','endspiel'].includes(t.key))
+ return{
+  over:prFind([...(D.desc&&!P?[D.desc]:[]),...find],P?'':prTags(D.tags)),
+  cards:prCardList([
+   ['strength',T('pr.strength'),(n?prRow(T('pr.record'),w+' : '+l,(w+d/2)/n*100):'')+(acc.length?prRow(T('pr.acc'),Math.round(acc.reduce((a,b)=>a+b)/acc.length)+' %',acc.reduce((a,b)=>a+b)/acc.length):'')+
+    (big?prRow(T('pr.blunders'),prNum(A.rates.blun*100,1))+prRow(T('pr.errors'),prNum(A.rates.mist*100,1)):'')+(P?`<p class="hint">${esc(T('lp.sample',{g:A.analysed||0,n:A.moves||0}))}</p>`:''),n?T('pr.record'):big?T('pr.blunders'):'',{ic:'chart',n:n?w+' : '+l:big?prNum(A.rates.blun*100,1):''}],
+   ['open',T('sub.openings'),(white?prRow(T('pick.white'),white):'')+(black?prRow(T('pick.black'),black):'')+(vs.length?prRow(T('pr.against'),vs.map(([k,x])=>k+' · '+x).join(', ')):''),(white||black).split(', ')[0],prLineArt(white||black)],
+   ['tac',T('pr.tactics'),tac.map(t=>prRow(at(t.key),T('pr.usual',{a:prPct(t.value),b:prPct(t.mean)}))).join('')+
+    [['eroeffnung','tv.net.open'],['mittelspiel','tv.net.mid']].filter(([k])=>phase(k)).map(([k,t])=>prRow(T(t)+' · '+T('pr.blunders'),prNum(phase(k).blun*100,1))).join(''),tac[0]?at(tac[0].key):phase('mittelspiel')?T('pr.blunders'):'',{ic:'puzzle',n:tac[0]?prPct(tac[0].value):phase('mittelspiel')?prNum(phase('mittelspiel').blun*100,1):''}],
+   ['end',T('sub.endgames'),(end?prRow(T('pr.blunders'),prNum(end.blun*100,1)):'')+kinds.map(([k,x])=>prRow(T('pr.end.'+k),gmCount(x))).join(''),kinds[0]?T('pr.end.'+kinds[0][0]):end?T('pr.blunders'):'',{ic:'rook',n:kinds[0]?kinds[0][1]:end?prNum(end.blun*100,1):''}]]),
+  games:prGamesHTML(D,games),manage:mkOwn(c)?prSec('manage',T('mk.manage'),'<div class="rnActions">'+mkManage(c)+'</div>'):'',
+  train:D.ready&&stgCur()>=6?prTasks([...(white||P?[['quiz:w','target',T('pr.quiz',{n:c.n}),T('pick.white')]]:[]),...(black||P?[['quiz:b','target',T('pr.quiz',{n:c.n}),T('pick.black')]]:[]),
+   ...(black||P?[['rep:w','swords',T('pr.rep',{n:c.n}),T('pr.rep.s',{c:T('pick.white')})]]:[]),...(white||P?[['rep:b','swords',T('pr.rep',{n:c.n}),T('pr.rep.s',{c:T('pick.black')})]]:[]),
+   ...(P&&A.mistakes?.length?[['drill','puzzle',T('pr.drill',{n:c.n}),T('pr.drill.s',{n:A.mistakes.length})]]:[]),['explore','search',T('pr.explore'),T('pr.explore.s',{n:c.n})]]):''
+ }
 }
 function prTags(tags){return tags.length?`<div class="cptags">${tags.map(([c,t])=>`<span class="cptag ${c}">${c==='hot'?icon('flame')+' ':''}${esc(t)}</span>`).join('')}</div>`:''}
 
@@ -196,39 +241,46 @@ async function prLoad(D){
  prPaint(D.key,'games')
 }
 
-/* ---------- Dialog für alle anderen ---------- */
+/* ---------- Seite für alle anderen ---------- */
 function prPaint(key,focus){
  const w=$('cpw'),D=prOther(key)
  if(prKey!==key||!w||w.classList.contains('hide')||!D)return
- const box=w.querySelector('.ced-b'),y=box.scrollTop,typing=document.activeElement?.id==='gmQ'?$('gmQ').selectionStart:null
- box.innerHTML=prHead(D)+prOtherBody(D);box.scrollTop=y
- prBind(w,D)
+ const box=w.querySelector('.ced-b'),typing=document.activeElement?.id==='gmQ'?$('gmQ').selectionStart:null
+ const B=prOtherBody(D),have=['over',...(B.games?['games']:[]),...(B.train?['train']:[])]
+ if(!have.includes(PRT[key]))PRT[key]='over'
+ const on=PRT[key],panel=(k,html)=>have.includes(k)?`<section class="prPanel" data-prpanel="${k}"${k===on?'':' hidden'}>${html}</section>`:''
+ box.innerHTML=prHead(D)+prTabsHTML(have,on)+panel('over',B.over+(B.cards.length?prCardsHTML(B.cards):'')+(B.manage||''))+panel('games',`<div data-pr="games" id="pr-games" tabindex="-1">${B.games}</div>`)+panel('train',B.train)
+ w.setAttribute('aria-labelledby','prName')
+ prBind(w,D,B)
  if(D.kind==='gm'&&D.games){if(GM_LISTS.has(D.id))gmListPaint(D.id);else gmListLoad(D.id)}
  if(typing!==null&&$('gmQ')){$('gmQ').focus({preventScroll:true});$('gmQ').setSelectionRange(typing,typing)}
  if(focus)$('pr-'+focus)?.focus({preventScroll:true})
 }
-function cpOpen(key){
+function prShow(key,tab,focus){PRT[key]=tab;prPaint(key,focus)}
+function cpOpen(key,tab='over'){
  if(key==='held'||key.startsWith('nc:')&&HJ.board?.list?.[+key.slice(3)]?.me){
   document.querySelectorAll('.cedw:not(.hide)').forEach(w=>w.__close?.())
-  PV.on=false;goTab('trainer');pvApply();window.scrollTo(0,0);$('prName')?.focus({preventScroll:true})
+  goTab('trainer');prTab('over');window.scrollTo(0,0);$('tview').querySelector('.cpname')?.focus({preventScroll:true})
   return
  }
  if(!prOther(key))return
+ if($('cpw')?.__done)$('cpw').__close()
  const seq=++prSeq
- // Auch über der Spielersuche obenauf
- if($('cpw'))document.body.append($('cpw'))
- hjModal('cpw',esc(T('pr.title')),'',()=>{if(prSeq===seq)prKey=null})
- prKey=key;prPaint(key)
+ hjPage('cpw','','',()=>{if(prSeq===seq)prKey=null})
+ PRT[key]=tab;prKey=key;prPaint(key)
  if(key.startsWith('gm:')){prGmLoad(+key.slice(3));return}
  if(!TV.data&&window.__SERVER&&typeof api==='function')api('/api/insights').then(d=>{if(!TV.data){TV.data=d;TV.sk=null}prPaint(key)}).catch(stErr)
 }
-function prBind(w,D){
+function prBind(w,D,B){
  const close=()=>w.__close(),on=(sel,f)=>w.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b))
+ on('[data-prtab]',b=>{prShow(D.key,b.dataset.prtab);w.querySelector(`[data-prtab="${b.dataset.prtab}"]`).focus({preventScroll:true});if(b.dataset.prtab==='games'&&D.c?.bot&&!PR_GAMES.has(D.key))prLoad(D)})
+ on('[data-prcard]',b=>prCardOpen(D,B.cards.find(x=>x.id===b.dataset.prcard),b))
+ on('[data-prtrain]',b=>prTrain(D,b.dataset.prtrain,w))
  on('[data-prload]',()=>prLoad(D))
  on('[data-prgame]',b=>{close();openSrvGame(+b.dataset.prgame)})
  on('[data-prplay]',b=>{
   const i=+b.dataset.prplay,g=PR_GAMES.get(D.key).games[i],from=view
-  close();gmPlay(g.d,{side:g.side,from,label:T('pr.back'),back:()=>{setView(from);cpOpen(D.key);document.querySelector('#cpw [data-prplay="'+i+'"]')?.focus()}})
+  close();gmPlay(g.d,{side:g.side,from,label:T('pr.back'),back:()=>{setView(from);cpOpen(D.key,'games');document.querySelector('#cpw [data-prplay="'+i+'"]')?.focus()}})
  })
  on('[data-prsrc]',b=>{
   close()
@@ -241,12 +293,11 @@ function prBind(w,D){
  on('[data-pract]',b=>{
   const k=b.dataset.pract
   if(k==='analyse'){
-   $('pr-games')?.scrollIntoView({block:'start',behavior:REDUCED?'auto':'smooth'});$('pr-games')?.focus({preventScroll:true})
+   prShow(D.key,'games','games')
    if(D.c?.bot&&!PR_GAMES.has(D.key))prLoad(D)
    return
   }
   close();try{closePicker()}catch(e){stErr(e)}
-  if(k==='build'){makeBot('chesscom',D.acc);return}
   if(k==='coach'){
    CO.id=D.key;CO.on=true;ls.set('ot-coach',D.key);ls.set('ot-coach-on','1')
    if(window.__SERVER&&typeof api==='function')api('/api/ui',{method:'PUT',body:JSON.stringify({coach:D.key,coachOn:'1'})}).catch(()=>{})
@@ -254,16 +305,37 @@ function prBind(w,D){
    hjToast(stT(['Dein Trainer: ','Your coach: '])+D.n);return
   }
   if(k==='play'){goTab('spielen');spSetup(D.c.id);return}
-  if(k==='prep')guard(()=>{ls.set('ot-gegner',D.c.id);ls.set('ot-usub','gegner');setView('gegner');openPrep(D.c.id);window.scrollTo(0,0)})
  })
 }
 
-/* ---------- Dein Profil: derselbe Kopf und dieselben Abschnitte im Reiter „Profil“ ---------- */
-function prMineHead(){
- const names=L.names||{},src=[names.lichess?'Lichess':'',names.chesscom?'Chess.com':''].filter(Boolean).join(' · ')
- return prHead({kind:'me',n:hjName(),sub:(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''),q:HJ.s.q||'',elo:hjEloShown(),pic:hjAv('held'),
-  source:{n:src||T('pr.accounts'),act:'accounts'},acts:[['train',T('pr.train'),true],['fetch',T('pr.fetch')],['analyse',T('pr.analyse')]]}).replace('class="cpname"','class="cpname" id="prName" tabindex="-1"')
+/* ---------- Üben: an dieser Person, im vorhandenen Gegner-Training ---------- */
+function prTrain(D,k,w){
+ if(k==='guess'){
+  const g=GM_LISTS.get(D.id)?.games?.find(x=>x.evals)||GM_LISTS.get(D.id)?.games?.[0]
+  if(g)gmOpen(g.id,D.id);else prShow(D.key,'games','games')
+  return
+ }
+ w.__close();try{closePicker()}catch(e){stErr(e)}
+ if(k==='build'){makeBot('chesscom',D.acc);return}
+ guard(async()=>{
+  ls.set('ot-gegner',D.c.id);ls.set('ot-usub','gegner');setView('gegner');window.scrollTo(0,0)
+  await openPrep(D.c.id)
+  if(view!=='gegner'||PR.c?.id!==D.c.id||!PR.data)return
+  const [what,col]=k.split(':')
+  if(what==='quiz'&&hasCol(col))startQuiz(col)
+  else if(what==='rep'&&hasCol(col==='w'?'b':'w'))startRep(col)
+  else if(what==='drill')startPdrill()
+  renderGegner()
+ })
 }
+
+/* ---------- Dein Profil: derselbe Aufbau im Bereich „Profil“ ---------- */
+function prMineData(){
+ const names=L.names||{},src=[names.lichess?'Lichess':'',names.chesscom?'Chess.com':''].filter(Boolean).join(' · ')
+ return{key:'me',kind:'me',n:hjName(),sub:(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''),q:HJ.s.q||'',elo:hjEloShown(),pic:hjAv('held'),
+  source:{n:src||T('pr.accounts'),act:'accounts'},acts:[['train',T('pr.train'),true]]}
+}
+const prMineHead=()=>prHead(prMineData())
 function prMineBody(){
  const all=TV.data?.games||[],sk=TV.sk||{},mot=prMotifs(all.slice(0,30)),obs=(()=>{try{return devObs()}catch(e){return{state:'loading'}}})()
  const share=k=>sk[k]?.v!=null?prRow(T('tv.net.'+k),Math.round(sk[k].v*10)+' %',sk[k].v*10):''
@@ -271,37 +343,47 @@ function prMineBody(){
  const best=TVK.filter(k=>sk[k]?.v!=null&&sk[k].n>=3).sort((a,b)=>sk[b].v-sk[a].v)
  if(best.length>1)find.unshift(T('pr.best',{a:T('tv.net.'+best[0]),b:T('tv.net.'+best.at(-1))}))
  const rt=TV.rt||{},ext=[['Lichess',rt.li?.rapid||rt.li?.blitz||rt.li?.classical],['Chess.com',rt.cc?.rapid||rt.cc?.blitz]].filter(x=>x[1])
- const ends=egRes(),done=ENDG.filter(e=>ends[e.id]?.help===false).length,op=c=>prOpenings(all,c).map(([k,n])=>k+' · '+n).join(', ')
- return prSec('find',T('pr.find'),prList(find.slice(0,3)))+'<div class="prGrid">'+
-  prSec('strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''))+
-  prSec('open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'))+
-  prSec('tac',T('pr.tactics'),share('tac')+share('safe')+share('mid')+['hang','mate','mated'].filter(k=>mot[k]).map(k=>prRow(T('tv.l.mot.'+k),String(mot[k]))).join(''))+
-  prSec('end',T('sub.endgames'),share('end')+(done?prRow(T('pr.practised'),done+' / '+ENDG.length,done/ENDG.length*100):''))+'</div>'
+ const ends=egRes(),done=ENDG.filter(e=>ends[e.id]?.help===false).length,op=c=>prOpenings(all,c).map(([k,n])=>k+' · '+n).join(', '),top=prOpenings(all)[0]?.[0]
+ const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today),A=hjAch()
+ const tac=TV.data?.tac,hist=Object.entries(tac?.hist||{}).filter(([d,r])=>Number.isFinite(Date.parse(d))&&Number.isFinite(r)).sort(([a],[b])=>a.localeCompare(b)).at(-1)?.[1]
+ const rating=tac?.n&&Number.isFinite(tac.rating)?tac.rating:hist
+ return{over:prFind(find.slice(0,2)),cards:prCardList([
+  ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):T('pr.none.yet'),{ic:'chart',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':''},()=>[$('tvBreakdown'),$('tvrate')]],
+  ['open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'),top,prLineArt(top)],
+  ['tac',T('pr.tactics'),(Number.isFinite(rating)?prRow(T('pr.rating'),String(Math.round(rating))):'')+share('tac')+share('safe')+share('mid')+['hang','mate','mated'].filter(k=>mot[k]).map(k=>prRow(T('tv.l.mot.'+k),String(mot[k]))).join(''),Number.isFinite(rating)?T('pr.rating'):T('pr.none.yet'),{ic:'puzzle',n:Number.isFinite(rating)?Math.round(rating):''}],
+  ['end',T('sub.endgames'),share('end')+prRow(T('pr.practised'),done+' / '+ENDG.length,done/ENDG.length*100),T('today.of',{n:done,m:ENDG.length}),{fen:(ENDG.find(e=>!ends[e.id]||ends[e.id].help)||ENDG[0]).fen}],
+  ['course',T('pr.course'),'',streak?streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']):T('profile.stats'),{ic:'flame',n:streak||''},()=>[$('tvStats')]],
+  ...(stgCur()>=2?[['wins',T('pr.wins'),'',T('today.of',{n:A.filter(a=>a.ok).length,m:A.length}),{ic:'trophy',n:A.filter(a=>a.ok).length},()=>[$('tvtro'),$('prCloud')]]]:[])])}
+}
+function prTab(tab){
+ PRT.me=tab;PV.on=tab==='games';pvApply()
+ const nav=$('prTabs')
+ nav.innerHTML=prTabsHTML(['over','games','train'],tab)
+ nav.querySelectorAll('[data-prtab]').forEach(b=>b.onclick=()=>{prTab(b.dataset.prtab);nav.querySelector(`[data-prtab="${b.dataset.prtab}"]`).focus({preventScroll:true})})
+}
+/* Deine Übungen: was deine Partien und dein Verlauf gerade nahelegen. Die Auswahl entspricht „Trainieren“. */
+function prMineTrain(){
+ const el=$('prTrain'),opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=ENDG.find(x=>R[x.id]?.help)||ENDG.find(x=>!R[x.id])||ENDG[0],theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
+ el.innerHTML=prTasks([['own','target',opt.own[2],opt.own[3]],...(stage>=2?[['tac','puzzle',tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end','rook',trRaw(e.t),T('sub.endgames')]]:[])])
+ const go={own:opt.own[4],tac:()=>{TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+theme)},end:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}}
+ el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:go[b.dataset.prtrain]}))
 }
 function prMine(){
- const g=$('tvgrid')
- if(!g)return
- let el=$('prMine')
- if(!el){el=document.createElement('div');el.id='prMine'}
- if(g.nextElementSibling!==el)g.after(el)
- el.innerHTML=prMineBody()
- let list=$('prRecent')
- if(!list){list=document.createElement('div');list.id='prRecent'}
- if($('tvgames').nextElementSibling!==list)$('tvgames').after(list)
- const rows=prMineRows(TV.data?.games||[])
- list.innerHTML=rows?`<div class="tbox">${rows}</div>`:''
- list.querySelectorAll('[data-prgame]').forEach(b=>b.onclick=()=>openSrvGame(+b.dataset.prgame))
- g.querySelectorAll('[data-prsrc]').forEach(b=>b.onclick=()=>{goPartien();gTab('acc')})
- g.querySelectorAll('[data-pract]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.pract==='train'){goTab('train');return}
-  const open=(TV.data?.games||[]).find(x=>x.my_color&&!x.summary)||TV.data?.games?.[0]
-  if(b.dataset.pract==='analyse'&&open){openSrvGame(open.id);return}
-  goPartien();if(b.dataset.pract==='fetch')$('pvgo')?.focus({preventScroll:true})
- })
- const edit=$('prMotto')
- if(edit)edit.onclick=()=>{
-  const w=hjModal('prQuote',esc(stT(['Spruch ändern','Edit motto'])),`<div class="cpedit"><input id="cpq" maxlength="80" aria-label="${esc(stT(['Spruch ändern','Edit motto']))}" value="${esc(HJ.s.q||'')}"><button type="button" class="btn pri" id="cpqs">${esc(stT(['Speichern','Save']))}</button></div>`)
+ const g=$('tvgrid'),el=$('prMine')
+ if(!g||!el)return
+ const D=prMineData(),B=prMineBody()
+ g.innerHTML=prHead(D)
+ el.innerHTML=B.over+prCardsHTML(B.cards)
+ el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,B.cards.find(x=>x.id===b.dataset.prcard),b))
+ prMineTrain();prTab(PV.on?'games':PRT.me==='train'?'train':'over')
+ g.querySelector('[data-prsrc]').onclick=()=>{goPartien();gTab('acc')}
+ g.querySelector('[data-pract]').onclick=()=>goTab('train')
+ // Der Stift macht den Spruch an Ort und Stelle bearbeitbar.
+ $('prMotto').onclick=()=>{
+  const box=$('prQ'),label=esc(stT(['Spruch ändern','Edit motto']))
+  if($('cpq')){prMine();$('prMotto').focus();return}
+  box.innerHTML=`<form class="cpedit"><input id="cpq" maxlength="80" aria-label="${label}" value="${esc(HJ.s.q||'')}"><button class="btn" id="cpqs">${esc(stT(['Speichern','Save']))}</button></form>`
   $('cpq').focus()
-  $('cpqs').onclick=()=>{HJ.s.q=$('cpq').value.trim().slice(0,80);hjSave();w.__close();tvCompact();$('prMotto')?.focus()}
+  box.querySelector('form').onsubmit=e=>{e.preventDefault();HJ.s.q=$('cpq').value.trim().slice(0,80);hjSave();prMine();$('prMotto').focus()}
  }
 }

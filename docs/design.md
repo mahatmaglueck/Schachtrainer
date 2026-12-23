@@ -104,7 +104,7 @@ Neue Funktionen und Änderungen an bestehenden Ansichten folgen denselben Regeln
 
 In der Nextcloud-Taktik teilen sich Zurück, Titel mit Stufe und Fokus eine Zeile. Nur zusätzlicher Inhalt wie der Episodenfortschritt bekommt eine weitere Zeile. Die acht Spielfelder je Reihe liegen mittig in der Brettspalte. Die Randzahlen zählen beim Zentrieren nicht mit. Zugpunkte bleiben auch bei Berührung und Hinweisen sichtbar.
 
-Unter 600 px zeigt das Profil Spielername, Elo, Taktikwertung und Trainingsserie. Zeitreihen im Verlauf sind einzeln umschaltbar, ab 600 px gemeinsam sichtbar. Mobile Bedienelemente mindestens 44 px hoch. Beschriftungen dürfen umbrechen.
+Unter 600 px stehen die Vorschaukarten des Profils in zwei Spalten. Zeitreihen im Verlauf sind einzeln umschaltbar, ab 600 px gemeinsam sichtbar. Mobile Bedienelemente mindestens 44 px hoch. Beschriftungen dürfen umbrechen.
 
 ### Laufende Botpartien
 
@@ -124,7 +124,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 | Trainieren | Was möchte ich verbessern? | Lernziel und eine startbare Übung | Kalenderdialog, Mentoraufträge und gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielart und spielbereiter Gegner oder laufende Partie | Gegnerwahl, Farbe, Bedenkzeit, Rivalen, Fernschach, Live und Turnierleitung |
 | Reise | Wie geht es weiter? | Held, Kapitel und nächster Schritt | Karte oder Kapitel am selben Platz, darunter Sonderaufgaben und einmal Nebenabenteuer. Reisetagebuch als eigene Ansicht. |
-| Profil | Was habe ich gelernt? | Profilkopf, Stärken je Bereich, Meine Partien, Entwicklung und Übungsvorschlag | Details pro Bereich, Trophäen, Helden der Cloud |
+| Profil | Was kann diese Person? | Kopf mit einer Hauptaktion, Reiter Überblick, Partien, Üben | Vorschaukarten: Spielstärke, Eröffnungen, Taktik, Endspiele, Verlauf, Erfolge |
 
 - **Heute** zeigt den ganzen Tagesplan und alles, was sonst heute möglich ist. Trainieren nennt dieselbe nächste Aufgabe. Die Zugnavigation am Brett entfällt, wenn beide Richtungen gesperrt sind. Die Startaktion steht vor den Aufgaben und dem Kalender. Der Kalender nutzt Goldstufen, die Flamme bleibt grün. Höchstens drei Aufgaben zählen für den Tagesplan. Freies Training und Herausforderungen sind getrennt erreichbar. Erst die Wahl einer Übung öffnet das Brett. Der Rückweg führt dorthin, wo die Übung begann: nach „Heute“ oder zur Trainingsübersicht (`TDL.run`).
 - **Eine Entscheidung je Bereich.** Eine zusammengehörige Gruppe wie eine Aktionszeile, ein Dialog oder eine Karte hat höchstens eine sichtbare Hauptaktion. Gleichwertige Alternativen bleiben neutral. Kein zweiter hervorgehobener Startknopf für dasselbe Ziel.
@@ -259,6 +259,8 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Ein Fenster gibt es nur, wenn man etwas **auswählt, bestätigt oder verschickt** und danach genau dort weitermacht. Lesen, Üben und Bearbeiten gehört auf eine Seite, Zusatzinformationen klappen auf oder wachsen aus ihrer Karte.
 - Ziel sind vier Fenster: Neue Partie, Person wählen, Bestätigen, Teilen. Jede umgebaute Seite löst ihre Fenster mit auf. `WINDOWS` in `tests/design_test.py` hält den erreichten Stand fest. Die Zahl darf nur sinken.
 
+- **Seite mit Rückweg** (`hjPage`, `pgBind` in `33b-seite.js`) ersetzt das Fenster: Navigation bleibt, die Ansicht darunter bleibt unverändert stehen, Seiten lassen sich stapeln. Zurück und Escape führen eine Stufe zurück, mit Fokus und Scrollstand. Ein Bereichswechsel schließt alle. Ein offenes Auswahlfenster wartet so lange unsichtbar.
+
 ### Verbindliche Regeln für Deine Entwicklung
 
 - Kurven ab zwei Punkten. Jede Reihe nennt Datenbasis und Zeitraum (`dev.games`, `dev.weeks`, `dev.days`, `tvRange`).
@@ -368,7 +370,7 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 ### Profil und Entwicklung
 
-- „Deine Entwicklung“ folgt auf „Meine Partien“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
+- „Deine Entwicklung“ steht im Reiter „Üben“, Woche und Kurven stehen in der Karte „Verlauf“. Die sieben lokalen Kalendertage einschließlich heute verwenden dieselbe Quelle wie der Trainingskalender. Haken zeigen Aktivität, keine Spielstärke. Eine Kurve braucht zwei Messpunkte. Elo umfasst bis zu 40 Partien, Genauigkeit bis zu zwölf erfasste Wochen, Taktik bis zu 90 erfasste Tage. Start- und Endwert, Zeitraum und Details bleiben lesbar. Ohne Vergleichswerte folgt ein Hinweis, wie der erste Vergleich entsteht.
 - Profilkopf und persönliche Empfehlung bleiben sichtbar. Spielstärke und Repertoire sowie Trophäen sind aufklappbar. Nur gemessene Trends zeigen. Die Bereichswahl bleibt auch ohne Messwerte verfügbar. Profiltexte umbrechen lassen.
 - Ohne gespeicherte Partien entfallen die Quellenfilter. Bei einem leeren Filterergebnis bleiben sie sichtbar.
 - Ab 1.76.0: Gibt es eine konkrete Übung aus einer eigenen Partie (`chainCur`), steht „Deine nächste Aufgabe“ mit „Übe die Stellung aus deiner Partie vom …“ zuerst, sonst gilt ab 1.82.0 die Auswahlregel aus dem Abschnitt „Profil nach Fähigkeiten“. Der Verlauf mit Statistiken folgt zuletzt. Je Gruppe höchstens eine Aktion. Konkurrierende allgemeine Aufforderungen („Löse eine Lernprobe“) weichen bei vorhandener Übung einem knappen Hinweis.
@@ -376,17 +378,19 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 ### Ein Profil für alle
 
-- Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Trainer und Nextcloud-Spieler nutzen denselben Kopf und dieselben Abschnitte (`65-profil.js`). Kein weiteres Charakterfenster und kein eigener Steckbrief. Ein Tipp auf ein Porträt öffnet das Profil.
-- Reihenfolge: Bild, Elo und Quelle, Knöpfe, „Das fällt auf“, Spielstärke, Eröffnungen, Taktik und Strategie, Endspiele, Partien. Abschnitte ohne Daten entfallen, kein Platzhalter.
-- Gegner: „Vorbereiten“, „Spielen“ (Hauptaktion), „Analysieren“. Dein Profil: „Trainieren“ (Hauptaktion), „Partien holen“, „Analysieren“. Dein Profil ist der Reiter, kein Dialog.
-- Die Quelle führt bei nachgebauten Spielern in die Spielersuche, bei eigenen Gegnern in den Editor, bei dir zu den Spielkonten. Bei Reisefiguren ist sie nur Text.
-- Partien eines nachgebauten Spielers lädt erst der Knopf, direkt im Browser. Sie zählen nie zu „Meine Partien“ und lassen sich geführt nachspielen (`gmPlay`). Der Rückweg führt zur selben Zeile.
-- Im eigenen Profil stehen die letzten fünf Partien unter der Zeile „Meine Partien“. Die vollständige Liste bleibt dort der einzige Katalog. Prüfung: `tests/profil-browser.cjs`.
+- Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Großmeister, Trainer und Nextcloud-Spieler haben denselben Aufbau (`65-profil.js`). Man muss nicht unterscheiden, ob man im eigenen oder in einem fremden Profil ist.
+- **Kopf:** Bild, Name, eine Zeile, Elo genau einmal, Quelle. Darunter eine Hauptaktion (du: „Trainieren“, Gegner: „Spielen“, Großmeister: „Partien nachspielen“, Trainer: „Als Trainer wählen“) und ein Symbol (Stift bei dir, Stern bei anderen).
+- **Reiter:** Überblick, Partien, Üben. Reiter und Karten ohne Inhalt entfallen. Bleibt nur der Überblick, gibt es keine Reiter.
+- **Überblick:** ein bis zwei Sätze, die auffallen, dann Vorschaukarten in fester Reihenfolge. Das Bild ist die Stellung oder die wichtigste Zahl, nie nur Schmuck. Antippen vergrößert die Karte zur Seite.
+- **Üben:** Aufgaben zu dieser Person. Bei dir eigene Fehler, das schwächste Motiv, das nächste Endspiel und „Deine Entwicklung“, bei anderen das vorhandene Gegner-Training (`prTrain`).
+- Dein Profil ist der Bereich, alle anderen öffnen als Seite mit Rückweg über der aktuellen Ansicht. Die Quelle führt bei nachgebauten Spielern in die Spielersuche, bei eigenen Gegnern in den Editor, bei dir zu den Spielkonten.
+- Partien eines nachgebauten Spielers lädt erst der Reiter „Partien“, direkt im Browser. Sie zählen nie zu deinen Partien und lassen sich geführt nachspielen (`gmPlay`). Der Rückweg führt zur selben Zeile.
+- Vorhandene Bausteine (`#prStore`) ziehen für die Dauer einer Seite um und kehren danach zurück. Prüfung: `tests/profil-browser.cjs`.
 
 ### Verbindliche Regeln für Meine Partien
 
-- „Profil → Meine Partien“ ist der einzige dauerhafte Einstieg für Partienliste, externe Spielkonten und Import (Prüfung „Import nur in Meine Partien“). Die Profilzeile `#tvgames` ist ab dem ersten Besuch sichtbar, unabhängig vom Reisefortschritt. Andere Bereiche verweisen kontextbezogen dorthin (`data-pvgo`, `goPartien`) und enthalten keine eigene Importoberfläche. Das Zahnrad enthält keinen Import.
-- Die Profil-Unterseite (`#pview`) zeigt zuerst eine `.gcard` mit Spielkonten, Abrufstatus und Aktionen. Ohne Namen ist „Konto hinzufügen“ die Hauptaktion, mit Namen „Partien holen“, nach einem Fehler „Erneut versuchen“. Während des Abrufs ist der Start deaktiviert. Höchstens eine `.btn.pri` je Gruppe. „Konten“ und „PGN einfügen oder Datei öffnen“ bleiben neutral und nutzen den vorhandenen Dialograhmen (`gTab('acc')`, `gTab('pgn')`).
+- „Profil → Partien“ ist der einzige dauerhafte Einstieg für Partienliste, externe Spielkonten und Import (Prüfung „Import nur in Meine Partien“). Der Reiter ist ab dem ersten Besuch sichtbar, unabhängig vom Reisefortschritt. Andere Bereiche verweisen kontextbezogen dorthin (`data-pvgo`, `goPartien`) und enthalten keine eigene Importoberfläche. Das Zahnrad enthält keinen Import.
+- Der Reiter (`#pview`) zeigt zuerst eine `.gcard` mit Spielkonten, Abrufstatus und Aktionen. Ohne Namen ist „Konto hinzufügen“ die Hauptaktion, mit Namen „Partien holen“, nach einem Fehler „Erneut versuchen“. Während des Abrufs ist der Start deaktiviert. Höchstens eine `.btn.pri` je Gruppe. „Konten“ und „PGN einfügen oder Datei öffnen“ bleiben neutral und öffnen eine Seite mit Rückweg (`gTab('acc')`, `gTab('pgn')`).
 - Die Partienliste nutzt `.tbox`, `.trow`, `.tgh` und `.tgb`. „Analysieren“ ist eine neutrale `.btn.tl.sm` und öffnet die Partie am Hauptbrett. „Meine Partien“ am Analysebrett führt zur gewählten Zeile zurück. Weitere Aktionen (neu analysieren, Farbe, Gegner vorbereiten, löschen) stehen im Optionsmenü der Zeile. Quellenfilter verwenden `.chip`. Keine Liste am Analysebrett. Gespeicherte Partien bleiben während des Abrufs und bei Fehlern zugänglich.
 - Online-Abruf nur im Browser (`window.__NCIMP` aus `nc_shim.js`), nie über PHP, Cron oder einen Server-Umweg. Status mit Zeitpunkt, Ergebnis und betroffener Quelle in `#pvstat` (`role=status`), Fehler mit `icon('warn')` und Klartext.
 - Automatik je Konto ausdrücklich im Kontendialog einschalten („Beim Öffnen automatisch holen“, anfangs aus). Beim Einschalten einmal sofort abrufen, danach beim Öffnen nur im sichtbaren, verbundenen Browser und frühestens 12 Stunden nach dem letzten Versuch. Status je Anbieter und Kontoname in `ot-imp` (geräteübergreifend als state `imp`): Automatik, letzter Versuch, letzter Erfolg, neue Partien, Fehler. Ein Lauf ohne neue Partie zählt als Erfolg. Offline wird kein Versuch verbucht. Eine kurze Sperre (`ot-implock`) verhindert parallele Abrufe in mehreren Tabs. Ein geänderter Kontoname verwirft laufende Antworten und alte Aktivierungen. Bei Teilerfolg fragt „Erneut versuchen“ nur die fehlgeschlagenen Quellen ab. Kein Dialog, keine Navigation, kein Wechsel der geöffneten Partie durch die Automatik.

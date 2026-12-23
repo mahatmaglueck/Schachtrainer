@@ -36,7 +36,7 @@ function subSel(){
  const k=view=='auto'||view=='man'?'open':view;
  document.querySelectorAll('.tsub button').forEach(b=>b.classList.toggle('on',(b.dataset.l||b.dataset.u)==k));
 }
-function goTab(t){let v;if(t=='train')v='training';else if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
+function goTab(t){let v;pgClear();if(t=='train')v='training';else if(t=='heute')v='heute';else if(t=='trainer')v='coach';else if(t=='held')v='held';else if(t=='lernen'){v=ls.get('ot-lsub','open');if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto'}else if(t=='ueben')v=ls.get('ot-usub','game');else v='spiel';if(v!=view)guard(()=>setView(v))}
 document.querySelectorAll('.tsub button').forEach(b=>b.onclick=()=>{
  if(b.dataset.u){const v=b.dataset.u;ls.set('ot-usub',v);if(v!=view)guard(()=>setView(v));return}
  let v=b.dataset.l;if(v=='taktik'){try{TC.own=null}catch(e){stErr(e)}}ls.set('ot-lsub',v);if(v=='open')v=ls.get('ot-openmode','auto')=='man'?'man':'auto';if(v!=view)guard(()=>setView(v))});

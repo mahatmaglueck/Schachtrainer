@@ -3,6 +3,8 @@
 ## 1.89.0 – 2026-12-22
 - „Heute“ zeigt jetzt alles, was du an dem Tag tun kannst: dein ganzes Training, angefangene Partien und Züge von Freunden, Rätsel, Revanchen, Tagesrätsel, Wochenziel, Aktionstage und dein Kapitel. Die Karten stehen in Reihen zum Wischen und zeigen die echte Stellung oder Figur. Antippen vergrößert eine Karte mit allen Einzelheiten. Nach einer Übung kommst du wieder nach „Heute“.
 - Weniger Fenster: Tagesziel, Wochenziel, Tagesrätsel, Rangliste, Rätsel von Freunden, Revanche und „Neu für dich“ öffnen kein eigenes Fenster mehr. Im Profil entfällt dafür der Block „Aufgaben“.
+- Ein Profil für alle: Du, Reisefiguren, nachgebaute Spieler, Großmeister und Trainer haben denselben Aufbau mit „Überblick“, „Partien“ und „Üben“. Der Überblick zeigt Vorschaukarten mit Stellung oder Zahl, Antippen öffnet alle Einzelheiten. Unter „Üben“ startest du direkt das passende Training, bei Gegnern zum Beispiel „Was spielt Lotte?“.
+- Fremde Profile, Erfolge, Lernwappen, Kalender, Spielkonten, PGN-Import und der Figureneditor sind jetzt Seiten mit Rückweg statt Fenster. Die Navigation bleibt sichtbar, Zurück führt genau dorthin, woher du kamst.
 - Nach einem falschen Taktikzug zeigt das Brett die Antwort des Gegners, wenn sie mattsetzt oder Material gewinnt: gestrichelt dein Versuch, rot die Antwort. Die allgemeine Frage kommt nur noch, wenn es keine solche Antwort gibt.
 - Warnt dich deine Lehrperson in der Partie, bleibt das Brett frei. Die Warnung steht daneben oder darunter, „Zurücknehmen“ ist die erste Wahl.
 - Im Prolog stehen Buchstaben und Zahlen wieder genau an ihren Feldern. Sprechblasen am Brett brechen um, statt am Handy abgeschnitten zu werden.

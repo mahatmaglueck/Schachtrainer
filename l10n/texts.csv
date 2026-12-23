@@ -1415,6 +1415,23 @@ rv.off,Wieder mit normaler Stärke,Back to normal strength,Volver a la fuerza no
 rv.done,{n} spielt jetzt mit {e} Elo.,{n} now plays at {e} Elo.,{n} juega ahora con {e} Elo.,{n} joue maintenant à {e} Elo.,{n} agora joga com {e} de Elo.,{n}现在的 Elo 为 {e}。,{n} теперь играет с Elo {e}.,{n} speelt nu met {e} Elo.,{n} ora gioca con {e} Elo.,{n} gra teraz z {e} Elo.,{n}のEloは{e}になりました。
 an.recheck,Prüfe auffällige Züge genauer · {a} von {b},Checking notable moves more closely · {a} of {b},Revisando a fondo jugadas llamativas · {a} de {b},Vérification approfondie des coups marquants · {a} sur {b},Verificando melhor lances suspeitos · {a} de {b},正在仔细检查可疑着法 · {a}/{b},Подробная проверка подозрительных ходов · {a} из {b},Opvallende zetten nauwkeuriger controleren · {a} van {b},Controllo approfondito delle mosse sospette · {a} di {b},Dokładniejsze sprawdzanie podejrzanych ruchów · {a} z {b},気になる手を詳しく確認中 · {a}/{b}
 pr.title,Profil,Profile,Perfil,Profil,Perfil,个人资料,Профиль,Profiel,Profilo,Profil,プロフィール
+pr.tab.over,Überblick,Overview,Resumen,Aperçu,Resumo,概览,Обзор,Overzicht,Panoramica,Przegląd,概要
+pr.tab.train,Üben,Practise,Practicar,S’exercer,Praticar,练习,Практика,Oefenen,Esercizi,Ćwicz,練習
+pr.replay,Partien nachspielen,Replay games,Repasar partidas,Rejouer les parties,Rever partidas,复盘对局,Разобрать партии,Partijen naspelen,Rigioca le partite,Odtwórz partie,棋譜を並べる
+pr.course,Verlauf,Progress,Evolución,Évolution,Evolução,历程,Динамика,Verloop,Andamento,Przebieg,推移
+pr.wins,Erfolge,Achievements,Logros,Succès,Conquistas,成就,Достижения,Successen,Successi,Sukcesy,実績
+pr.rating,Wertung,Rating,Puntuación,Classement,Classificação,等级分,Рейтинг,Rating,Punteggio,Ranking,レート
+pr.none.yet,noch keine Werte,no data yet,sin datos aún,pas encore de données,ainda sem dados,暂无数据,пока нет данных,nog geen gegevens,ancora nessun dato,brak danych,まだデータなし
+pr.guess,Rate den Zug,Guess the move,Adivina la jugada,Devine le coup,Adivinha o lance,猜着法,Угадай ход,Raad de zet,Indovina la mossa,Zgadnij ruch,次の一手
+pr.guess.s,"Erst selbst ziehen, dann vergleichen","Move first, then compare","Primero juega tú, luego compara","Joue d’abord, compare ensuite","Joga primeiro, compara depois",先自己走，再对比,"Сначала сделай ход, потом сравни","Zet eerst zelf, vergelijk daarna","Prima muovi tu, poi confronta","Najpierw zagraj, potem porównaj",まず自分で指し、次に比べる
+pr.build.s,Spiele gegen einen Bot im Stil von {n},Play a bot in the style of {n},Juega contra un bot al estilo de {n},Joue contre un bot dans le style de {n},Joga contra um bot ao estilo de {n},与{n}风格的机器人对弈,Играй с ботом в стиле {n},Speel tegen een bot in de stijl van {n},Gioca contro un bot nello stile di {n},Zagraj z botem w stylu {n},{n}風のボットと対局
+pr.quiz,Was spielt {n}?,What does {n} play?,¿Qué juega {n}?,Que joue {n} ?,O que joga {n}?,{n}会怎么走？,Что играет {n}?,Wat speelt {n}?,Cosa gioca {n}?,Co gra {n}?,{n}の手は？
+pr.rep,Übe gegen {n},Practise against {n},Practica contra {n},Entraîne-toi contre {n},Pratica contra {n},对练{n},Тренируйся против {n},Oefen tegen {n},Allenati contro {n},Ćwicz przeciw {n},{n}を相手に練習
+pr.rep.s,Du spielst {c},You play {c},Juegas con {c},Tu joues {c},Jogas com {c},你执{c},Ты играешь: {c},Jij speelt {c},Giochi con {c},Grasz: {c},あなたは{c}
+pr.drill,Bestrafe Fehler von {n},Punish mistakes by {n},Castiga los errores de {n},Punis les erreurs de {n},Pune os erros de {n},惩罚{n}的失误,Накажи ошибки: {n},Straf fouten van {n},Punisci gli errori di {n},Ukarz błędy: {n},{n}のミスを突く
+pr.drill.s,Stellungen: {n},Positions: {n},Posiciones: {n},Positions : {n},Posições: {n},局面：{n},Позиций: {n},Stellingen: {n},Posizioni: {n},Pozycje: {n},局面：{n}
+pr.explore,Eröffnungen erkunden,Explore openings,Explorar aperturas,Explorer les ouvertures,Explorar aberturas,探索开局,Изучить дебюты,Openingen verkennen,Esplora le aperture,Poznaj debiuty,定跡を調べる
+pr.explore.s,"Zug für Zug, was {n} spielt","Move by move, what {n} plays","Jugada a jugada, qué juega {n}","Coup par coup, ce que joue {n}","Lance a lance, o que joga {n}",逐步查看{n}的走法,Ход за ходом: что играет {n},Zet voor zet wat {n} speelt,"Mossa per mossa, cosa gioca {n}",Ruch po ruchu: co gra {n},{n}の指し手を一手ずつ
 pr.source,Quelle: {n},Source: {n},Fuente: {n},Source : {n},Fonte: {n},来源：{n},Источник: {n},Bron: {n},Fonte: {n},Źródło: {n},出典：{n}
 pr.accounts,Spielkonto verbinden,Connect account,Conectar cuenta,Connecter un compte,Conectar conta,连接账号,Подключить аккаунт,Account koppelen,Collega account,Połącz konto,アカウントを連携
 pr.story,Heldenreise,Hero’s journey,Viaje del héroe,Voyage du héros,Jornada do herói,英雄之旅,Путь героя,Heldenreis,Viaggio dell’eroe,Podróż bohatera,英雄の旅
