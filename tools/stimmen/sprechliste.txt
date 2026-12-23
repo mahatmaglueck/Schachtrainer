@@ -1,4 +1,4 @@
-# SPRECHLISTE - Hauptgeschichte, Saison, Narrenkalender und Prolog zum Vorlesen (Deutsch)
+# SPRECHLISTE - Hauptgeschichte, Saison, Narrenkalender, Prolog, Minispiele und Trainersätze (Deutsch)
 # [Szene-Absatz]   1, 2, 3 = Absätze, out/lose/other = Ausgang, say = Satz der Lehrperson
 # figur: Text      Name des Ordners in figuren/. Wer keine eigene Stimme hat, wird vom Erzähler gelesen.
 # [englisch]       Regieanweisung für die Stimme, wird nicht gesprochen.
@@ -847,3 +847,212 @@ gustav: [warmly] Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fen
 
 [pro6-2]
 erzaehler: Den Brief steckst du ein. [softly] Er wird dich noch weit führen.
+
+# minispiele (1 = Spruch des Gegners, dann die Geschichte, say = Aufgabe)
+
+[bauern-1]
+lotte: [excited] Diesmal komme ich mit meinen Bauern durch!
+
+[bauern-2]
+erzaehler: Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb.
+lotte: [sternly, playful] Da bleibst du jetzt.
+erzaehler: Auf dem Brett stehen nur noch die Bauern.
+
+[bauern-3]
+lotte: [cheerfully] Na? Wer ist zuerst drüben?
+erzaehler: Lotte tippt auf die letzte Reihe.
+lotte: [giggles] Ich zähle schon mal meine Schritte.
+
+[bauern-say]
+erzaehler: Sei vor Lotte am Ziel. Bring einen Bauern auf die letzte Reihe.
+
+[wuerfel-1]
+ben: [proudly] Würfel her! Ein Ritter nimmt jeden Wurf mit Würde.
+
+[wuerfel-2]
+erzaehler: Ein Holzwürfel hüpft über die Planken. Ben fängt ihn mit dem Helm auf.
+ben: [relieved] Gerettet! Ein Ritter lässt doch keinen Würfel in die Schlucht fallen.
+
+[wuerfel-3]
+erzaehler: Er hebt den Helm.
+ben: [excited] Eine Drei! Mein Läufer ist dran. [disappointed] Und ausgerechnet dem steht ein Bauer im Weg.
+
+[wuerfel-say]
+erzaehler: Zieh die gewürfelte Figur und setz Ben matt. Kann sie nicht ziehen, setzt du aus. Im Schach darfst du dich mit jedem legalen Zug retten.
+
+[huegel-1]
+mira: Die Mitte gehört dem, der warten kann.
+
+[huegel-2]
+erzaehler: Im Nebel siehst du vier helle Steine im Burghof. Mira wischt mit dem Ärmel den Tau von einem davon.
+mira: [softly] Hier hat die Sonne zuerst geschienen.
+
+[huegel-3]
+erzaehler: Sie nimmt ihren König in die Hand.
+mira: [warmly] Meiner mag die Wärme auch.
+
+[huegel-say]
+erzaehler: Bring deinen König sicher auf eines der vier Felder in der Mitte. Auch Matt gewinnt.
+
+[vorteil-1]
+vera: Ein kleiner Vorteil reicht. Man muss ihn nur behalten.
+
+[vorteil-2]
+erzaehler: Unter einer Pappel schüttelt Vera ein Blatt aus ihrer Tasche. Ein kleiner Holzspringer fällt mit ins Gras.
+vera: [amused] Da bist du ja. Du bist den ganzen Weg mitgefahren.
+
+[vorteil-3]
+erzaehler: Sie stellt ihn auf deine Seite.
+vera: Jetzt würde ich gern sehen, was er auf eigenen Beinen kann.
+
+[vorteil-say]
+erzaehler: Du hast einen Springer mehr. Setz Vera matt. Ein Remis reicht hier nicht.
+
+[ueberleben-1]
+erzaehler: [mysteriously] Dein Schatten sagt nichts. Er stellt nur die Figuren auf.
+
+[ueberleben-2]
+erzaehler: In der Höhle tropft Wasser in eine Schale. Neben dem Brett liegt ein Springer. Du greifst nach ihm. Dein Schatten greift auch danach. [softly] Nur auf seiner Seite steht der Springer schon.
+
+[ueberleben-3]
+erzaehler: Du zählst die Tropfen. Beim fünfzehnten klingt die Schale plötzlich wie eine kleine Glocke.
+
+[ueberleben-say]
+erzaehler: Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden.
+
+# trainer in der Partie (pr = Lob, cr = Kritik, end = Schlusswort)
+
+[gustav-pr1]
+gustav: [excited] Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!
+
+[gustav-pr2]
+gustav: [excited] Bravo! So spielt ein echter Meister!
+
+[gustav-pr3]
+gustav: [chuckles] Wunderbar gezogen – glaube ich jedenfalls!
+
+[gustav-pr4]
+gustav: [warmly] Oh, das gefällt mir! Weiter so!
+
+[gustav-pr5]
+gustav: [excited] Großartig! Da bekommt der Gegner aber Angst.
+
+[gustav-pr6]
+gustav: [warmly] Sehr schön! Ich bin ganz begeistert.
+
+[gustav-cr1]
+gustav: [surprised] Hoppla – selbst ich sehe, dass da was schiefging!
+
+[gustav-cr2]
+gustav: [sighs] Oh weh, das war wohl nichts. Sogar mir fällt das auf!
+
+[gustav-cr3]
+gustav: [surprised] Huch! Da hängt doch etwas … das merke sogar ich.
+
+[gustav-end1]
+gustav: [warmly] Was für eine tolle Partie! Ich bin stolz auf dich.
+
+[erna-pr1]
+erna: [warmly] Fein gemacht, mein Schatz!
+
+[erna-pr2]
+erna: [warmly] Das hast du schön gespielt, Kind.
+
+[erna-pr3]
+erna: [warmly] Siehst du, so geht das! Ich bin stolz auf dich.
+
+[erna-pr4]
+erna: [amused] Sehr ordentlich – da hätte Opa auch gestaunt.
+
+[erna-pr5]
+erna: [chuckles] Gut so! Nimm dir ruhig noch einen Keks.
+
+[erna-cr1]
+erna: [concerned] Ach Kind, da steht jetzt etwas ganz allein und ungeschützt.
+
+[erna-cr2]
+erna: [sighs] Oje, oje – das kostet dich was. Schau nochmal genau hin.
+
+[erna-cr3]
+erna: [gently scolding] Na, na, na – das war nicht gut überlegt, mein Schatz.
+
+[erna-end1]
+erna: [warmly] Schön hast du gespielt! Komm bald wieder vorbei.
+
+[theo-pr1]
+theo: Guter Zug.
+
+[theo-pr2]
+theo: [satisfied] Sauber gespielt – genau so.
+
+[theo-pr3]
+theo: Richtig erkannt, das ist der Plan.
+
+[theo-pr4]
+theo: [impressed] Stark. Du hast die Stellung verstanden.
+
+[theo-pr5]
+theo: Ja, das passt.
+
+[theo-cr1]
+theo: [calmly] Das war ein Fehler – dein Vorteil schrumpft deutlich.
+
+[theo-cr2]
+theo: [calmly] Hier hast du etwas übersehen. Schau dir die Drohungen an.
+
+[theo-cr3]
+theo: [seriously] Nicht gut. Der Gegner kann das ausnutzen.
+
+[theo-end1]
+theo: [calmly] Ordentliche Partie. Schau dir die Fehler in der Analyse an.
+
+[fridolin-pr1]
+fridolin: [dryly] Hm. Korrekt. [pause] Ausnahmsweise.
+
+[fridolin-pr2]
+fridolin: [dryly] Akzeptabel. Aber ruhen Sie sich nicht darauf aus.
+
+[fridolin-pr3]
+fridolin: [smug] Das war der beste Zug. Ich hätte ihn schneller gefunden.
+
+[fridolin-pr4]
+fridolin: [amused] Na also. Geht doch.
+
+[fridolin-cr1]
+fridolin: [dryly] Hm. Spielbar, aber unpräzise.
+
+[fridolin-cr2]
+fridolin: [dryly] Ungenau. Das geht besser.
+
+[fridolin-cr3]
+fridolin: [sighs] Das kostet Sie Vorteil. Unnötig.
+
+[fridolin-cr4]
+fridolin: [exasperated] Nein, nein, nein. Das war nicht der Zug.
+
+[fridolin-end1]
+fridolin: [dryly] Viel Licht, mehr Schatten. Analysieren Sie das gründlich.
+
+[irina-pr1]
+irina: [softly, impressed] … Respekt.
+
+[irina-pr2]
+irina: [coolly] Gut.
+
+[irina-pr3]
+irina: [coolly] Das war richtig.
+
+[irina-cr1]
+irina: [coolly] Schwach.
+
+[irina-cr2]
+irina: [coolly] Ungenau.
+
+[irina-cr3]
+irina: [coldly] Falsch.
+
+[irina-cr4]
+irina: [dryly] Das spielt kein Großmeister.
+
+[irina-end1]
+irina: [coolly] Du hast noch viel zu lernen. Morgen wieder.

@@ -71,7 +71,7 @@ function hjFillM(t,s,left){const c=HCH.find(x=>x.id==s.ch);return t.replace(/\{l
 /* Gegnersprüche zu Spielbeginn und Spielende aus der Geschichte */
 function hjSay(c,k,sub){if(sub||!['start','win','lose'].includes(k))return null;const s=hjDuelCtx();if(!s)return null;const d=HJ_DS[s.k];if(!d)return null;if(s.k==='dorf4'&&k==='win')return [stT([d.win[0],d.win_en[0]])];const v=d[HJ_DE()?k:k+'_en']||d[k];return v?v.map(t=>t.replace(/\{n\}/g,hjName())):null}
 /* Trainer bei Spielbeginn und Spielende */
-function hjCoachStart(){const s=hjDuelCtx();if(!s)return;const m=hjMentor(s.m);setTimeout(()=>{try{if(hjDuelCtx()===s&&!game.history().length)coSay(hjNm(HL(s.task,'say')),'',[],{force:true})}catch(e){stErr(e)}},600)}
+function hjCoachStart(){const s=hjDuelCtx();if(!s)return;const m=hjMentor(s.m);setTimeout(()=>{try{if(hjDuelCtx()===s&&!game.history().length){coSay(hjNm(HL(s.task,'say')),'',[],{force:true});vlSay(s.k+'-say')}}catch(e){stErr(e)}},600)}
 function hjCoachEnd(){const e=HJ.lastEnd;HJ.lastEnd=null;if(!e)return'';if(e.s.k==='dorf4'&&!e.won)return stT(['Das Tor ist offen. Komm gut über die Brücke!','The gate is open. Cross the bridge safely!']);const M=HJ_MS[e.s.m];if(!M)return'';return hjFillM(hjI(e.won?M.w:M.l),e.s,0)}
 /* Training aus der Geschichte: Fortschritt im Ton des Mentors */
 function hjTrainSay(m){try{const k=HJ.train;if(!k)return'';const s=hjStep(k);if(!s||s.task.type!='count'||s.task.m!=m)return'';const M=HJ_MS[s.m];if(!M)return'';

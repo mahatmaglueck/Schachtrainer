@@ -20,11 +20,13 @@ module.exports=async function vorlesen(browser,out){
  {
   const spoken={};let id;for(const line of fs.readFileSync(path.join(__dirname,'../tools/stimmen/sprechliste.txt'),'utf8').split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
   // Die Aufnahme kennt keinen Namen und liest keine Zugkürzel.
-  const other=['dorf1-2','dorf1-4','dorf2-5','dorf4-1','turm2-3','win1-3','win2-say','np1-say','nv2-1','pro1-1','pro2-1']
+  const other=['dorf1-2','dorf1-4','dorf2-5','dorf4-1','turm2-3','win1-3','win2-say','np1-say','nv2-1','pro1-1','pro2-1','bauern-3','huegel-say']
   const {p}=await open(390,'light'),flat=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“]/g,'').replace(/([!?]),/g,'$1')
   try{
    const seen=await p.evaluate(()=>{const o={};for(const s of HSTEPS){s.story.forEach((t,i)=>o[s.k+'-'+(i+1)]=t);for(const e in VL_END)if(s[e])o[s.k+'-'+VL_END[e]]=s[e];o[s.k+'-say']=s.task.say}
-    const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i];return o})
+    const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i]
+    for(const k in MG){const m=MG[k];o[k+'-1']=m.line[0];m.story.forEach((t,i)=>o[k+'-'+(i+2)]=t[0]);o[k+'-say']=m.task[0]}
+    for(const c of COACHES)for(const x of ['pr','cr','end'])c[x].forEach((t,i)=>o[c.id+'-'+x+(i+1)]=t);return o})
    assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
    assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)
   }finally{await p.close()}
@@ -84,6 +86,24 @@ module.exports=async function vorlesen(browser,out){
    if(out)await p.screenshot({path:path.join(out,'vorlesen-prolog-'+width+'-'+theme+'.jpg'),quality:84})
    await p.locator('#hjpnext').click();await p.waitForFunction(()=>!VL.k&&VL.au.paused);assert.equal(await b.count(),1);assert.equal((await b.innerText()).trim(),'Vorlesen','Nächste Seite startet nicht von selbst')
    await p.keyboard.press('Escape');assert.equal(await p.locator('#hjpro').count(),0);assert.deepEqual(errors,[])
+  }finally{await p.close()}
+ }
+ // Minispiel und Trainer in der Partie
+ for(const width of [320,390,1280])for(const theme of ['light','dark']){
+  const mg=['bauern-1','bauern-2','bauern-3','bauern-say'],co=['gustav','erna','theo','fridolin','irina'].map(x=>x+'-pr1')
+  const {p,errors,heard,names}=await open(width,theme,{ids:[...mg,...co,'erna-cr1','erna-cr2','erna-cr3','erna-pr2','erna-pr3','erna-pr4','erna-pr5']})
+  try{
+   await p.evaluate(()=>{HJ.open=null;HJ.mgIntro='bauern';hjRender()});await p.locator('#mgIntro .vlBtn').click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names(),mg)
+   // Aus, bis man es einschaltet. Dann hört man sofort eine Probe.
+   heard.length=0;await p.evaluate(()=>{HJ.mgIntro=null;CO.id='erna';vlSay('erna-pr1');openCoaches()});assert.deepEqual(heard,[],'Trainer schweigt, bis man es wünscht')
+   const row=p.locator('#cobody label:has(#covoice)'),r=await row.boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width);assert.equal((await row.innerText()).trim(),'Trainer spricht in der Partie')
+   assert.equal(await row.evaluate(l=>{const [a,b]=[...l.children].map(x=>x.getBoundingClientRect());return a.right<=b.left&&a.top<b.bottom&&b.top<a.bottom}),true,'Kästchen steht neben dem Text')
+   if(out)await p.screenshot({path:path.join(out,'vorlesen-trainer-'+width+'-'+theme+'.jpg'),quality:84})
+   await row.click();await p.waitForFunction(()=>VL.au?.currentTime>0);assert.match(names()[0],/^\w+-pr/);assert.equal(await p.evaluate(()=>ls.get('ot-coach-voice')),'1')
+   // Gesprochen wird genau der Satz aus der Sprechblase
+   assert.equal(await p.evaluate(()=>{const c=COACHES.find(c=>c.id==='erna');for(let i=0;i<20;i++){const t=vlPick(c,'cr');if(c.cr[VL.say.slice(-1)-1]!==t)return VL.say+t}return ''}),'')
+   await row.click();assert.equal(await p.evaluate(()=>VL.au.paused&&!VL.say),true);heard.length=0;await p.evaluate(()=>vlSay('erna-pr2'));assert.deepEqual(heard,[])
+   assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
  // Unvollständige Szene, keine Aufnahmen oder andere Sprache: kein Knopf
