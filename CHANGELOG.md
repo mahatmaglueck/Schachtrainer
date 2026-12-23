@@ -19,6 +19,10 @@
 - „Reise“: Tippe auf deinen Helden, und du bist mitten in der Szene, die gerade dran ist. Die Kachel unter der Karte entfällt, die Karte ist dafür größer.
 - Profil: Überblick, Partien und Üben stehen jetzt als drei Reihen untereinander statt hinter Reitern, bei dir und bei allen anderen. Deine letzten Partien sind Karten mit Stellung, Ergebnis und Datum. Aus der Analyse führt „Zurück zum Profil“ zur selben Karte, auch die Reihe steht wieder dort.
 - Beim Öffnen deines Profils bleiben die bekannten Werte stehen, während neue geladen werden.
+- Taktik: Jeder Tipp sagt jetzt etwas Neues, beim Matt zum Beispiel, wie viele Fluchtfelder der König noch hat.
+- Ein Tipp kostet nicht mehr die ganze Aufgabe: Mit dem ersten Tipp gelöst zählt halb, nach einem Fehlversuch ein Viertel. Bisher zählte beides wie nicht gelöst.
+- Aufgaben, die dir schwerfielen, kommen nach 1, 3 und 7 Tagen wieder, ohne Wertung. Bisher merkte sich die App nur die letzte.
+- Wer neu anfängt, zeigt zuerst in sechs kurzen Stellungen, was er schon kann. Die Probe geht von leicht nach schwer und endet früher, wenn es zu schwer wird.
 - Tippst du unter „Spielen“ auf einen Gegner, öffnet sich seine Charakterkarte mit „Spielen“ und „Analyse“, auch bei Gegnern von Lichess, Chess.com, aus der Nextcloud und aus PGN-Dateien.
 - Bei Gegnern von Lichess und Chess.com wertest du mit einem Klick die letzten 25 Partien aus: Bilanz, Punkte mit Weiß und Schwarz, Eröffnungen, Endspiele und Fehler.
 - Minispiele werden mit jedem Sieg schwerer: erst Lotte, dann Ben und so weiter. Jede Figur spielt jetzt wirklich stärker als die davor. Die Auswahl am Brett entfällt.

@@ -69,6 +69,13 @@ Pro lokalem Tag höchstens ein automatischer Lernimpuls. Ein begonnenes Abenteue
 
 Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kann innerhalb von sieben Kalendertagen gemeldet werden, je Motiv nur einmal. Die Pausenerinnerung ist vom siebten bis zum dreizehnten Tag möglich. Eine erneute Trainingseinheit beendet die Pause.
 
+## Tipps, Fehler und Wiederkehr
+
+- **Jeder Tipp sagt etwas Neues.** Was schon als Frage in der Aufgabe steht, zählt nicht als Tipp. Beim Matt nennt der erste Tipp die Zahl der Fluchtfelder, sonst sagt er, ob der Zug schlägt, Schach gibt oder still ist (`tacNudge`). Figur und Feld verrät er nicht.
+- **Hilfe zu nutzen, ist kein Scheitern.** Wertung einer Taktikaufgabe: allein gelöst ganz, nur mit dem ersten Tipp halb, nach Fehlversuch oder gezeigter Figur ein Viertel, angesehene Lösung nichts (`Puzzles::score`, gleich in `engine/app/tactics.py`).
+- **Was nicht gelang, kommt wieder.** Nach 1, 3 und 7 Tagen, ohne Wertung (`HJ.s.study.again`, höchstens 40). Dreimal allein gelöst ist erledigt, mit Hilfe beginnt es am nächsten Tag von vorn. Im Tagesplan steht es vor neuem Stoff, unter „Trainieren“ in „Wiederholen“.
+- **Erst sehen, was jemand kann.** Wer noch nichts geübt hat, bekommt auf „Heute“ zuerst die Lernprobe: sechs Stellungen von etwa 500 bis 1000, höchstens zwei eigene Züge (`LP_PLACE`). Nach zwei Fehlversuchen in Folge ist Schluss. Danach kommt der übrige Plan, Neues vor dem, was die Probe schon zeigte.
+
 ## Was als Fortschritt zählt
 
 Eine mit Hilfe beendete Taktikaufgabe zählt zum Übungsziel. Wer sich eine Lösung nur ansieht, hat die Aufgabe noch offen. Wer sie anschließend nachspielt, hat mit Hilfe geübt. Pro Stellung zählt das erste abgeschlossene Ergebnis im Tagesplan. Fehlen alte Angaben, entfällt die Aufteilung.

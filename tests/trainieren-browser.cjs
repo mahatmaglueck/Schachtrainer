@@ -73,7 +73,7 @@ module.exports=async function train(browser,out){
    // 4 · Lernprobe: angefangen steht sie oben, mit Stand
    await p.locator('#lpProbe').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))});await p.evaluate(()=>goTab('train'))
-   assert.ok(await p.locator('.trStart #lpProbe').isVisible());assert.match(await p.locator('.trStart p').innerText(),/1\D+12/)
+   assert.ok(await p.locator('.trStart #lpProbe').isVisible());assert.match(await p.locator('.trStart p').innerText(),/1\D+6/)
    // 5 · Eine Erinnerung hat Vorrang vor der Lernprobe. Rivalen führen zu ihrer Karte.
    await p.evaluate(()=>{const s=lpLoad();s.minutes=0;lpStore(s);return bellGo('goalhold')})
    assert.deepEqual(await p.evaluate(()=>[document.activeElement.id,document.querySelectorAll('#today .btn.pri').length,!!document.querySelector('.trMore #lpProbe')]),['bellPractice',1,true])

@@ -38,6 +38,7 @@ jobs:
       - name: Taktikdaten und Installationsablauf
         run: |
           node tests/puzzles.cjs
+          python3 tests/tactics_test.py
           bash tests/install.sh
       - name: Großmeisterpartien laden, abfragen und ablegen
         run: |

@@ -437,7 +437,8 @@ async function checkOrientC(w){
  assert.equal(q('.trStart'),null,'Fälliges geht vor: Die Lernprobe steht unten')
  q('#trRepeat [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
  run("goTab('train')");assert.equal(w.document.activeElement.dataset.td,'study-retry','Zurück zur selben Karte')
- run("delete HJ.s.study.retry;goTab('heute')")
+ assert.equal(run("HJ.s.study.retry===undefined&&HJ.s.study.again.r1.next===hjToday()"),true,'Die alte einzelne Merkung zieht in die Warteschlange um')
+ run("delete HJ.s.study.again;goTab('heute')")
 
  // 11 · belegter Grund, neutral ohne Daten, „Gestern“ nur am passenden lokalen Tag
  const R=o=>run(`tdReason(${JSON.stringify(o)})`)
@@ -3406,6 +3407,8 @@ function checkAtlas(w,lang){
  assert.equal(ev("['javascript:alert(1)','http://x.de','https://a:b@x.de','data:text/html,x','localhost',''].filter(spUrl).length"),0);assert.equal(ev("spUrl('mein-verein.de/schach').href"),'https://mein-verein.de/schach');
  ev("HJ.s.plat={o:['own1','chesscom'],own:[{id:'own1',t:'Verein',u:'https://v.de'},{id:'own2',t:'Böse',u:'javascript:1'},{id:'x\"',t:'x',u:'https://v.de'},null]}");assert.deepEqual(JSON.parse(ev('JSON.stringify(spPlats().map(x=>x.id))')),['own1','chesscom','lichess','tournament']);ev('delete HJ.s.plat');
  w.localStorage.setItem('ot-fx','aus')
+ // Neulinge beginnen mit der kurzen Probe. Der übrige Ablauf hier gilt danach.
+ assert.equal(ev('tdPlan().tasks[0].action'),'probe');ev("(()=>{const s=lpLoad();s.probe={cards:[],solved:0,finished:hjToday()};lpStore(s);ls.set('ot-today','null');tdRender()})()");assert.notEqual(ev('tdPlan().tasks[0].action'),'probe')
  checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdTrain [data-td]').length,ev('tdPlan().tasks.length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
  assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').textContent,ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');await wait(()=>w.document.querySelector('#tdnext'));assert.ok(ev('tdPlan().tasks[0].done'));
@@ -3545,8 +3548,8 @@ function checkAtlas(w,lang){
    })`))
    probe("window.exampleGame=new Chess(STUDY_BANK.mate[0]+' - - 0 1');mvUci(exampleGame,'g6g7');studyGame(exampleGame,'w');studyStart('game',HJ.s.study.game);studyAnswer('g6g7')")
    assert.ok(probe("STUDY.g.in_checkmate()&&STUDY.done&&exampleGame.in_checkmate()"))
-   probe("studyRemember({id:'replay',fen:START_FEN,moves:'e2e4 e7e5 g1f3 b8c6'});studyStart('retry',HJ.s.study.retry);studyAnswer('e7e5');studyAnswer('b8c6')")
-   assert.ok(probe("STUDY.done&&!HJ.s.study.retry"))
+   probe("studyRemember({id:'replay',fen:START_FEN,moves:'e2e4 e7e5 g1f3 b8c6'});HJ.s.study.again.replay.next=hjToday();studyAgainStart();studyAnswer('e7e5');studyAnswer('b8c6')")
+   assert.ok(probe("STUDY.done&&HJ.s.study.again.replay.s===1&&HJ.s.study.again.replay.next===hjToday(-3)"))
    probe("ls.set('ot-hjlock','1');HJ.s.exam={__init:1};HJ.s.done.dorf2=1;openCoaches();document.querySelector('[data-study]').click();studyAnswer('pass');studyAnswer('a6a5')")
    assert.equal(probe("exPassed('erna')"),false)
    probe("studyNext();tap('a4');tap('a5')")
