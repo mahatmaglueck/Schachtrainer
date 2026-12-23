@@ -39,7 +39,9 @@ def glatt(t):
 
 class Sprechliste(unittest.TestCase):
     def test_text_wie_auf_dem_bildschirm(self):
-        soll, ist = bildschirm(), L.lesen()
+        # Saison, Narrenkalender und Prolog vergleicht tests/vorlesen-browser.cjs.
+        soll = bildschirm()
+        ist = {k: t for k, t in L.lesen().items() if k in soll}
         self.assertEqual(list(soll), list(ist), "Jeder Absatz der Hauptgeschichte, in ihrer Reihenfolge")
         self.assertEqual({k for k, t in soll.items() if "{n}" in t}, OHNE_NAMEN)
         for k, teile in ist.items():

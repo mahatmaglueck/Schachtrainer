@@ -1,6 +1,6 @@
 /* Vorlesen: Knopf nur mit vollständigen Aufnahmen, Reihenfolge, Pause, Verlassen, Fehler, Breiten und Farbschemata.
    Die Töne sind erzeugte Stille, die echten Aufnahmen prüft der Test nicht. */
-const assert=require('node:assert/strict'),path=require('node:path')
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 function silence(ms){const n=Math.round(8*ms),b=Buffer.alloc(44+n,128);b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b}
 module.exports=async function vorlesen(browser,out){
@@ -15,6 +15,19 @@ module.exports=async function vorlesen(browser,out){
   await p.evaluate(ids=>{for(const k of Object.keys(VL_FILES))delete VL_FILES[k];for(const id of ids)VL_FILES[id]='abc';goTab('held');HJ.open='dorf';hjRender()},ids)
   await p.locator('.hjsc.cur').waitFor()
   return{p,errors,heard,names:()=>heard.map(x=>x.replace('.mp3?v=abc','')).filter((x,i,a)=>x!==a[i-1])}
+ }
+ // Sprechliste und Bildschirm sagen dasselbe, auch in Saison, Narrenkalender und Prolog
+ {
+  const spoken={};let id;for(const line of fs.readFileSync(path.join(__dirname,'../tools/stimmen/sprechliste.txt'),'utf8').split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
+  // Die Aufnahme kennt keinen Namen und liest keine Zugkürzel.
+  const other=['dorf1-2','dorf1-4','dorf2-5','dorf4-1','turm2-3','win1-3','win2-say','np1-say','nv2-1','pro1-1','pro2-1']
+  const {p}=await open(390,'light'),flat=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“]/g,'')
+  try{
+   const seen=await p.evaluate(()=>{const o={};for(const s of HSTEPS){s.story.forEach((t,i)=>o[s.k+'-'+(i+1)]=t);for(const e in VL_END)if(s[e])o[s.k+'-'+VL_END[e]]=s[e];o[s.k+'-say']=s.task.say}
+    const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i];return o})
+   assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
+   assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)
+  }finally{await p.close()}
  }
  const on=p=>p.locator('.vlOn').evaluateAll(L=>L.map(x=>x.dataset.vl))
  for(const width of [320,390,430,1280])for(const theme of ['light','dark']){
@@ -60,6 +73,18 @@ module.exports=async function vorlesen(browser,out){
  {
   const {p,errors}=await open(390,'light',{fail:true})
   try{await p.locator('.hjsc.cur .vlBtn').click();await p.locator('#hjtoast').filter({hasText:'nicht abspielen'}).waitFor();assert.equal((await p.locator('.hjsc.cur .vlBtn').innerText()).trim(),'Vorlesen');assert.deepEqual(errors,[])}finally{await p.close()}
+ }
+ // Narrenkalender und Prolog
+ for(const width of [320,390,1280])for(const theme of ['light','dark']){
+  const {p,errors,names}=await open(width,theme,{ids:['nq1-1','nq1-out','nq1-say','pro1-1','pro1-2','pro2-1']})
+  try{
+   await p.evaluate(()=>{ls.set('ot-nartest','quak');HJ.open='quak';hjRender()});await p.locator('[data-vlplay=nq1]').click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names(),['nq1-1','nq1-say'])
+   await p.evaluate(()=>hjProlog(0));const b=p.locator('#hjpro .vlBtn');await b.click();await p.locator('#hjpro [data-vl="pro1-2"].vlOn').waitFor()
+   const r=await b.boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width)
+   if(out)await p.screenshot({path:path.join(out,'vorlesen-prolog-'+width+'-'+theme+'.jpg'),quality:84})
+   await p.locator('#hjpnext').click();await p.waitForFunction(()=>!VL.k&&VL.au.paused);assert.equal(await b.count(),1);assert.equal((await b.innerText()).trim(),'Vorlesen','Nächste Seite startet nicht von selbst')
+   await p.keyboard.press('Escape');assert.equal(await p.locator('#hjpro').count(),0);assert.deepEqual(errors,[])
+  }finally{await p.close()}
  }
  // Unvollständige Szene, keine Aufnahmen oder andere Sprache: kein Knopf
  for(const o of [{ids:IDS2.slice(1)},{ids:[]},{lang:'en'}]){const {p}=await open(390,'light',o);try{assert.equal(await p.locator('.vlBtn').count(),0,JSON.stringify(o));assert.ok(await p.locator('.hjsc.cur .hjp').count()>=4)}finally{await p.close()}}

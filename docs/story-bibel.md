@@ -86,7 +86,7 @@ Neue Kapitel sind ein Eintrag im Format von `HCH` (`src/app/30-held-basis.js`):
 Aufgabentypen (`task.type`): `read` (nur lesen), `play` (eine Partie), `count` (`m`: `tac` Taktik mit Themen `th`, `own` eigene Fehler, `end` Endspiel `eg`, `line` Eröffnung mit `rep`), `duel` (`bot`, `need`: `win`/`face`, `tc`, optional `req`).
 Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
-Texte der Hauptgeschichte stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` vergleicht sie.
+Texte der Hauptgeschichte, der Saison, des Narrenkalenders und des Prologs stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie.
 
 ## 6. Wiederholbare Formate (das „Unendlich“)
 

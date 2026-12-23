@@ -45,7 +45,7 @@ Auf **Heute** steht alles, was du an dem Tag tun kannst: bis zu drei Übungen mi
 | ![Eröffnungstraining mit Zugerklärung und aufklappbarem Repertoire](screenshots/store-2-openings.jpg) | ![Illustrierte Reisekarte mit der geduldigen Festung und Nebenabenteuern](screenshots/store-3-journey.jpg) |
 | Lerne eine der 59 Eröffnungsvarianten in kurzen Abschnitten. Du beginnst mit drei eigenen Zügen. Wenn du sie an zwei verschiedenen Tagen selbstständig spielst, kommen zwei weitere hinzu. | Fünf Mentoren begleiten dich durch acht Kapitel. Von Oma Erna bis Irina verändert sich die Art der Hilfe. Dein Fortschritt bleibt beim Trainerwechsel erhalten. |
 
-Die **Reise** zeigt unter der Karte die Hauptgeschichte, die Saison mit Gustavs Narrenkalender und fünf Minispiele. Im **Reisetagebuch** am Ende der Hauptgeschichte kannst du abgeschlossene Szenen noch einmal lesen. Auf Deutsch liest dir „Vorlesen“ jede Szene der Hauptgeschichte vor. Die Stimmen sind mit ElevenLabs erzeugt.
+Die **Reise** zeigt unter der Karte die Hauptgeschichte, die Saison mit Gustavs Narrenkalender und fünf Minispiele. Im **Reisetagebuch** am Ende der Hauptgeschichte kannst du abgeschlossene Szenen noch einmal lesen. Auf Deutsch liest dir „Vorlesen“ die Hauptgeschichte, die Saison, den Narrenkalender und den Prolog vor. Die Stimmen sind mit ElevenLabs erzeugt.
 
 ## Spielen
 

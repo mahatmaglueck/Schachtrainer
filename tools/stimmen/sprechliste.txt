@@ -1,8 +1,8 @@
-# SPRECHLISTE - die Hauptgeschichte zum Vorlesen (Deutsch)
+# SPRECHLISTE - Hauptgeschichte, Saison, Narrenkalender und Prolog zum Vorlesen (Deutsch)
 # [Szene-Absatz]   1, 2, 3 = Absätze, out/lose/other = Ausgang, say = Satz der Lehrperson
 # figur: Text      Figuren stehen in stimmen.json. Wer keine eigene Stimme hat, wird vom Erzähler gelesen.
 # [englisch]       Regieanweisung für die Stimme, wird nicht gesprochen.
-# Der Text folgt dem Bildschirm. Nur wo dort der Name des Spielers steht, ist er umformuliert.
+# Der Text folgt dem Bildschirm. Ausnahmen (Name des Spielers, Felder wie e4) nennt tests/vorlesen-browser.cjs.
 # Wer hier etwas ändert, muss den Absatz neu aufnehmen: tools/stimmen/aufnehmen.py.
 
 # dorf1
@@ -387,3 +387,372 @@ erzaehler: [warmly] Die Reise ist zu Ende – vorerst. Man erzählt sich, dass d
 
 [heim1-say]
 gustav: [warmly] Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.
+
+# winter
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] Der Winter ist über Bauernhain gekommen. Die Dächer tragen dicke Schneemützen, und der See am Dorfrand ist so fest gefroren, dass die Kinder darauf Schlittschuh laufen.
+
+[win1-2]
+erzaehler: Eines Abends steht mitten auf dem Eis ein Schachbrett – ganz aus Eis geschnitzt, mit Figuren, die im Laternenlicht funkeln. Daneben eine junge Frau im hellblauen Mantel, Eiskristalle im Haar. [coolly, playful] „Ich bin Frostine“, ruft sie. „Ich komme nur, wenn der See zufriert. Und ich spiele nur gegen die Besten.“
+
+[win1-3]
+erzaehler: Gustav zieht seinen Schal fester.
+gustav: [warmly] Auf Eis rutscht man leicht aus. Frostine wartet nur darauf. Wärm dich auf – mit Taktik.
+
+[win1-out]
+erzaehler: Deine Finger sind warm, dein Blick ist klar. Frostine winkt dich aufs Eis.
+
+[win1-say]
+gustav: [warmly] Zwei Rätsel zum Aufwärmen. Frostine verzeiht keinen ungedeckten Stein – auf dem Eis zählt jeder Schritt.
+
+[win2-1]
+erzaehler: [softly] Das Eis knackt leise unter deinen Füßen. Frostine stellt die letzte Figur auf, ihr Atem bildet kleine Wolken. „Wer auf dem Eis einen Fehler macht“, sagt sie, „der rutscht bis ans Ufer.“
+
+[win2-2]
+erzaehler: Das halbe Dorf steht am Ufer, eingewickelt in Decken. Gustav hält die Laterne hoch.
+
+[win2-out]
+erzaehler: Frostine lacht, und ihre Figuren schmelzen zu kleinen Pfützen. „Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker.“ Sie schenkt dir einen Eiskristall, der nicht schmilzt.
+
+[win2-say]
+gustav: [calmly] Langsam und sicher. Nicht rutschen – erst schauen, dann ziehen.
+
+# quak
+
+[nq1-1]
+erzaehler: Gustav reißt ein Blatt vom Kalender:
+gustav: [amused] Tag des Quietscheentchens.
+erzaehler: Kaum gesagt, quietscht es am Fenstertisch. Lotte hat sämtliche Figuren gegen Gummienten getauscht – und ist mächtig stolz darauf.
+
+[nq1-out]
+erzaehler: Erna nickt.
+erna: [chuckles] Jetzt weißt du, wo die Enten schwimmen.
+
+[nq1-say]
+erna: [warmly] Enten schwimmen gern ungeschützt herum, Kind. Such zweimal die, die keiner bewacht.
+
+[nq2-1]
+erzaehler: Lotte drückt auf ihre Dame-Ente. QUIETSCH. [excited] „Wer mehr Enten fängt, gewinnt!“
+
+[nq2-out]
+erzaehler: Lotte quietscht beleidigt mit allen Enten gleichzeitig. Du bekommst den Quietsch-Sticker.
+
+[nq2-say]
+erna: Gewinn gegen Lotte und fang dabei mindestens vier Enten – also vier Schlagzüge.
+
+# pulli
+
+[np1-1]
+erzaehler: Heute bleibt die Heizung im Wirtshaus aus – Dicker-Pulli-Tag. Durch die Tür stapft ein Riese von Mann in einem Pullover, so dick wie eine Matratze: Pullunder-Paul, Holzfäller aus den Bergen. [gruffly] „Wer bei mir friert“, brummt er, „hat seinen König nicht warm eingepackt.“
+
+[np1-out]
+erzaehler: Dir ist warm. Paul klopft auf den Stuhl gegenüber.
+
+[np1-say]
+gustav: [warmly] Wärm dich mit einer Eröffnung auf. Entwickeln, Rochade – dann wird dir warm.
+
+[np2-1]
+erzaehler: Paul setzt sich, dass der Stuhl ächzt. Erna hat dir einen Schal umgelegt.
+gustav: [whispering] Pack ihn ein,
+erzaehler: flüstert Gustav,
+gustav: bevor der Wind kommt.
+
+[np2-out]
+erzaehler: Paul zieht sich einen seiner Pullover aus und schenkt ihn dir. Er ist riesig. Du bekommst den Pulli-Sticker.
+
+[np2-say]
+gustav: Gewinn gegen Paul – und rochier spätestens im 10. Zug. Ein König ohne Pulli erkältet sich.
+
+# narr
+
+[nv1-1]
+erzaehler: Am Brunnen steht ein Mann mit Schellenkappe und jongliert mit drei Läufern. [excited] „Gaukler Kasimir!“, ruft er. „Heute tut man etwas Verrücktes. Ich spiele nur Eröffnungen, die in keinem Buch stehen!“ Fridolin rückt sein Monokel zurecht:
+fridolin: [dryly] Absurd. [pause] Aber gefährlich.
+
+[nv1-out]
+erzaehler: Fridolin nickt knapp.
+fridolin: [sighs] Nun gut. Gehen wir zum Narren.
+
+[nv1-say]
+fridolin: Gegen das Unerwartete hilft nur Genauigkeit. Lösen Sie zwei kurze Aufgaben.
+
+[nv2-1]
+erzaehler: Kasimir zieht den g-Bauern gleich zwei Felder vor und verbeugt sich, als hätte er einen Preis gewonnen. Das halbe Dorf lacht. Fridolin lacht nicht.
+
+[nv2-out]
+erzaehler: Kasimir lässt alle drei Läufer fallen und verbeugt sich trotzdem. Du bekommst den Narren-Sticker.
+
+[nv2-say]
+fridolin: Lassen Sie sich nicht verwirren. Zentrum, Entwicklung, Königssicherheit – dann bestrafen Sie den Unfug.
+
+# kissen
+
+[nk1-1]
+erzaehler: Ben stürmt mit zwei Kissen ins Wirtshaus. [excited] „Kissenschlacht! Heute wird geschlagen, was das Zeug hält!“ Erna seufzt und hebt eine Feder vom Brett.
+
+[nk1-out]
+erzaehler: Erna schüttelt die Federn aus ihrem Haar.
+erna: Jetzt du.
+
+[nk1-say]
+erna: [warmly] Wer gut schlagen will, muss wissen, was ungeschützt herumliegt, Kind. Zwei Rätsel.
+
+[nk2-1]
+erzaehler: Ben stellt die Figuren auf, die Kissen griffbereit. „Jeder Schlagzug ein Kissen!“
+
+[nk2-out]
+erzaehler: Ben liegt unter einem Federberg und lacht. Du bekommst den Kissen-Sticker.
+
+[nk2-say]
+erna: Gewinn gegen Ben und schlag mindestens sechsmal. Aber nur, was sich lohnt!
+
+# kroete
+
+[ns1-1]
+erzaehler: Am Teich sonnt sich eine alte Schildkröte. Theo schaut ihr lange zu.
+theo: [thoughtfully] Weißt du, warum sie so alt wird? Sie hat es nie eilig. Genau wie Vera.
+
+[ns1-out]
+erzaehler: Die Schildkröte ist zwei Meter weitergekommen. Theo ist zufrieden.
+
+[ns1-say]
+theo: Ein Endspiel in Ruhe, Zug um Zug. Wer langsam spielt, spielt genau.
+
+[ns2-1]
+erzaehler: Vera kommt den Weg entlang, ohne Eile. „Heute spielen wir lang“, sagt sie. „Wer zuerst die Geduld verliert, verliert.“
+
+[ns2-out]
+erzaehler: Die Schildkröte ist am Ziel – und du auch. Du bekommst den Schildkröten-Sticker.
+
+[ns2-say]
+theo: Spiel mindestens 40 Züge gegen Vera. Langsam wie die Schildkröte – das Ergebnis ist egal.
+
+# panik
+
+[nn1-1]
+erzaehler: Theo hängt ein Schild an die Hüttentür:
+theo: [dryly] Heute ist Panik-Tag. Hier nicht.
+erzaehler: Drinnen wartet Kai mit der Schachuhr.
+
+[nn1-out]
+erzaehler: Theo klopft dir auf die Schulter.
+theo: [calmly] Ruhig bleiben. Jetzt kommt Kai.
+
+[nn1-say]
+theo: Wenn es brennt: erst atmen, dann verteidigen. Drei Verteidigungsaufgaben.
+
+[nn2-1]
+erzaehler: Kai stellt die Uhr auf drei Minuten. „Panik?“, grinst er.
+
+[nn2-out]
+erzaehler: Du hast nicht in Panik gespielt. Kai nickt anerkennend. Du bekommst den Ruhe-Sticker.
+
+[nn2-say]
+theo: Eine Blitzpartie gegen Kai, 3 Minuten plus 2 Sekunden. Spiel sie einfach zu Ende – keine Panik.
+
+# welt
+
+[nw1-1]
+erzaehler: Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm. [calmly, solemn] „Einmal im Jahr“, sagt er, „spiele ich gegen jeden, der sich traut.“ Irina steht schon neben dir.
+
+[nw1-out]
+erzaehler: Irina nickt einmal. Das reicht.
+
+[nw1-say]
+irina: [firmly] Zwei Matt-in-zwei zum Aufwärmen. Gegen Turmalin brauchst du einen klaren Kopf.
+
+[nw2-1]
+erzaehler: Turmalin spielt an zwölf Brettern gleichzeitig. Bei dir bleibt er etwas länger stehen.
+
+[nw2-out]
+erzaehler: Turmalin reicht dir die Hand. „Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.
+
+[nw2-lose]
+erzaehler: Turmalin reicht dir trotzdem die Hand. „Du hast dich getraut. Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.
+
+[nw2-say]
+irina: Spiel gegen Turmalin. Gewinnen musst du nicht – aber gib alles.
+
+# faul
+
+[nf1-1]
+erzaehler: Gustav liegt in einer Hängematte vor dem Wirtshaus.
+gustav: [yawns] Faulpelz-Tag,
+erzaehler: murmelt er.
+gustav: Löse ein paar Matt-in-eins. Mehr Arbeit ist heute verboten.
+
+[nf1-out]
+erzaehler: Gustav schnarcht zufrieden.
+
+[nf1-say]
+gustav: [lazily] Drei Matt-in-eins. Ein Zug, fertig, Hängematte.
+
+[nf2-1]
+erzaehler: Mira hat einen Liegestuhl mitgebracht. „Ich will heute früh fertig sein“, sagt sie. „Du auch?“
+
+[nf2-out]
+erzaehler: Mira gähnt. „Schon vorbei? Perfekt.“ Du bekommst den Faulpelz-Sticker.
+
+[nf2-say]
+gustav: Gewinn gegen Mira in höchstens 30 Zügen. Dann ab in die Hängematte.
+
+# pirat
+
+[nr1-1]
+erzaehler: Auf dem Dorfteich schaukelt ein Floß mit Totenkopfflagge. Ein Mann mit Holzbein ruft: [shouting playfully] „Ahoi! Käpt’n Krummbein! Ich entere jedes Brett und plündere jede Figur!“ Theo seufzt:
+theo: [sighs] Der spielt nur Gambits. Lern, wo die Gabeln liegen.
+
+[nr1-out]
+theo: [deadpan] Arrr,
+erzaehler: sagt Theo. Du schaust ihn an. Er tut so, als hätte er nichts gesagt.
+
+[nr1-say]
+theo: Zwei Gabeln finden. Ein Pirat lässt immer etwas offen liegen.
+
+[nr2-1]
+erzaehler: Krummbein stellt die Figuren auf ein Fass. „Wer verliert, schrubbt das Deck!“
+
+[nr2-out]
+erzaehler: Krummbein schrubbt fluchend das Deck. Du bekommst den Piraten-Sticker.
+
+[nr2-say]
+theo: Gewinn gegen den Käpt’n. Nimm seine Gambit-Bauern ruhig – aber entwickle dich dabei.
+
+# angst
+
+[na1-1]
+erzaehler: Fridolin steht mit der Laterne am Höhleneingang.
+fridolin: [seriously] Heute stellen wir uns dem, was wir fürchten,
+erzaehler: sagt er.
+fridolin: Bei Ihnen: der eigene Schatten.
+
+[na1-out]
+erzaehler: [mysteriously] Die Laterne flackert. Etwas bewegt sich in der Höhle.
+
+[na1-say]
+fridolin: Zwei Aufgaben – genau die Art Fehler, die Ihr Schatten liebt.
+
+[na2-1]
+erzaehler: Der Schatten setzt sich dir gegenüber. Diesmal hast du keine Angst.
+
+[na2-out]
+erzaehler: Der Schatten verbeugt sich und löst sich auf. Du bekommst den Mut-Sticker.
+
+[na2-lose]
+erzaehler: Der Schatten hat gewonnen – aber du hast dich ihm gestellt. Du bekommst den Mut-Sticker.
+
+[na2-say]
+fridolin: Spielen Sie gegen Ihren Schatten. Das Ergebnis ist zweitrangig – stellen Sie sich ihm.
+
+# einhorn
+
+[ne1-1]
+erzaehler: Lotte hat jedem Springer ein Papierhorn aufgeklebt. „Einhörner!“, ruft sie. Gustav lacht:
+gustav: [laughing] Dann zeig mal, wie Einhörner gabeln.
+
+[ne1-out]
+erzaehler: Gustav hört Lotte kichern.
+gustav: Bereit?
+
+[ne1-say]
+gustav: [chuckles] Drei Gabeln. Am liebsten mit dem Springer – äh, Einhorn.
+
+[ne2-1]
+erzaehler: Lotte stellt ihre Einhörner auf. „Meine sind die schönsten!“
+
+[ne2-out]
+erzaehler: Lotte schenkt dir ein Papierhorn. Du bekommst den Einhorn-Sticker.
+
+[ne2-say]
+gustav: Gewinn gegen Lotte und schlag mindestens zweimal mit einem Einhorn – also einem Springer.
+
+# socke
+
+[no1-1]
+erzaehler: Erna strickt Socken für das ganze Dorf.
+erna: [warmly] Jede Masche zählt,
+erzaehler: sagt sie,
+erna: genau wie im Endspiel.
+
+[no1-out]
+erzaehler: Die erste Socke ist fertig. Sie passt Ben.
+
+[no1-say]
+erna: [warmly] Ein Endspiel, Kind: Dame gegen König. Masche für Masche zum Matt.
+
+[no2-1]
+erzaehler: Ben will die Socken – aber nur, wenn du ihn schlägst. „Sonst behalte ich meine kalten Füße!“
+
+[no2-out]
+erzaehler: Ben trägt zwei verschiedene Socken und ist sehr glücklich. Du bekommst den Socken-Sticker.
+
+[no2-say]
+erna: Gewinn gegen Ben, dann bekommt er seine Socken. Er wird sich trotzdem freuen.
+
+# bett
+
+[nb1-1]
+erzaehler: Erna setzt die Lesebrille auf und schlägt den Bauernhainer Boten auf. Gustav sitzt neben ihr am Ofen, die Hände um eine Tasse Tee.
+gustav: Lies vor,
+erzaehler: sagt er.
+gustav: Ich höre.
+erzaehler: Erna räuspert sich:
+erna: [clears throat] Extrablatt. Heute bleibt jedes Bett ungemacht!
+
+[nb1-2]
+erna: [reading aloud, amused] Mit vierundsechzig Unterschriften – eine für jedes Feld – hat Lotte vom Wirtshaus beim Bürgermeister den Nicht-das-Bett-machen-Tag erkämpft. Der Bürgermeister unterschrieb im Schlafanzug und mit nur einem offenen Auge. Ab sofort gilt: Kein Kissen wird geschüttelt, keine Decke gefaltet. Und Figuren, die keine Lust haben, müssen nicht ziehen.
+
+[nb1-3]
+erzaehler: Erna lässt die Zeitung sinken.
+erna: [surprised] Figuren, die nicht ziehen müssen? Das gibt Ärger, mein Schatz.
+erzaehler: Draußen brennen die Laternen schon am Nachmittag – heute ist die längste Nacht des Jahres. Gustav legt den Kopf schief und zählt leise.
+gustav: [quietly] Seltsam,
+erzaehler: murmelt er.
+gustav: Die Dorfuhr tickt nicht mehr.
+
+[nb1-out]
+erzaehler: Der schwarze König wollte stehen bleiben. Er musste trotzdem ziehen. Erna faltet die Zeitung zusammen.
+erna: Das nennt man Zugzwang. Und jetzt suchen wir Lotte.
+
+[nb1-say]
+erna: Im Schach gibt es keinen freien Tag, Kind. Wer am Zug ist, muss ziehen – auch wenn er lieber liegen bliebe. Bring den Bauern durch: Stell dich dem König gegenüber, bis er ausweichen muss.
+
+[nb2-1]
+erzaehler: Lotte liegt im Wirtshaus quer über drei Stühlen, die Bettdecke bis zur Nase, das Schachbrett auf dem Bauch. [yawning] „Heute muss niemand irgendwas“, gähnt sie. „Steht in der Zeitung.“
+
+[nb2-2]
+erzaehler: Gustav tippt mit dem Stock gegen das dunkle Fenster.
+gustav: [seriously] Die Nacht hört nicht auf, Lotte. Ohne Züge geht die Sonne nicht auf. Und ohne Sonne kommt das neue Jahr nicht.
+erzaehler: Lotte blinzelt über den Deckenrand. „Na gut. Eine Partie. Aber dein König bleibt auch im Bett – das ist jetzt Gesetz.“
+
+[nb2-out]
+erzaehler: [warmly] Mit deinem letzten Zug tickt die Dorfuhr wieder. Hinter den Hügeln wird der Himmel hell – ein kleines bisschen früher als gestern. Von heute an werden die Tage wieder länger. Lotte schüttelt ihr Kissen auf, ganz freiwillig. Du bekommst den Schlafmützen-Sticker.
+
+[nb2-say]
+erna: Gewinn gegen Lotte und lass deinen König im Bett: Bis zum 15. Zug bewegt er sich nicht – nur die Rochade ist erlaubt. Ein gut zugedeckter König friert nicht.
+
+# prolog (nur die erzählten Seiten, der Rundgang durch die App ändert sich zu oft)
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. [softly] Und dein Name.
+
+[pro1-2]
+gustav: [gruffly, warm] Lies ihn ruhig später,
+erzaehler: brummt der blinde Gustav.
+gustav: Erst will ich sehen, wie du ziehst.
+
+[pro2-1]
+erzaehler: Zieh deinen Königsbauern zwei Felder nach vorn – von e zwei nach e vier. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.
+
+[pro5-1]
+gustav: Hast du schon irgendwo gespielt?
+erzaehler: Gustav legt den Kopf schief.
+gustav: [warmly] Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.
+
+[pro6-1]
+erzaehler: Gustav lächelt.
+gustav: [warmly] Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.
+
+[pro6-2]
+erzaehler: Den Brief steckst du ein. [softly] Er wird dich noch weit führen.
