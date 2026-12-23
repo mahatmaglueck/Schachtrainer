@@ -91,7 +91,24 @@ a=JSON.parse(JSON.stringify(a))
 assert.equal(ctx.lpProbeTask(a.probe).solved,1)
 for(const card of a.probe.cards.slice(1))answer(card)
 assert.equal(a.probe.active,false)
-assert.equal(events.length,12)
+assert.equal(events.length,6)
+// Kurze Probe: sechs Stellungen, von leicht nach schwer. Der Springerzug steht für alle Figuren, die Gabel auch für die Umwandlung.
+assert.deepEqual(Array.from(a.probe.cards,c=>c.id),[3,8,9,7,16,20])
+{
+ const rows=Array.from(ctx.lpPlacement({skills:{},cards:{}}).cards,c=>deck[c.id][c.i]),level=rows.map(r=>r[3])
+ assert.equal(new Set(rows.map(r=>r[0])).size,6);assert(level.every((x,i)=>x<=1100&&(!i||x>=level[i-1]-50)),'Von leicht nach schwer: '+level);assert(rows.every(r=>r[2].split(' ').length<5),'Höchstens zwei eigene Züge')
+}
+{
+ const b=()=>{a={minutes:5,skills:{},cards:{}};a.probe={cards:ctx.lpPlacement(a).cards,active:true,solved:0};return a.probe.cards.slice()}
+ let c=b();c.forEach(x=>answer(x));assert.deepEqual([1,2,4,5,6,12].map(k=>a.skills[k]?.placed),Array(6).fill(true));assert.equal(a.skills[10],undefined)
+ // Danach zuerst wirklich Neues, nicht noch einmal Turmzüge.
+ now+=86400000;assert(ctx.lpPlan(a,ctx.hjToday(),[]).every(x=>!a.skills[x.id]?.placed||a.cards[x.key]),'Neues vor Gezeigtem')
+ // Zweimal nacheinander nicht allein gelöst: Schluss, ohne die schweren Aufgaben zu zeigen.
+ c=b();answer(c[0]);answer(c[1],1,'retry');assert.equal(a.probe.active,true);answer(c[2],1,'retry')
+ assert.deepEqual([a.probe.active,a.probe.cards.length,a.skills[3].placed,!!a.skills[8].placed],[false,3,true,false])
+ // Ein einzelner Fehler beendet nichts.
+ c=b();answer(c[0],1,'retry');answer(c[1]);answer(c[2],1,'retry');assert.equal(a.probe.active,true);assert.equal(a.skills[1],undefined)
+}
 assert.equal(ctx.lpBudget([{min:5},{min:4},{min:2,action:'lp'}]).reduce((sum,t)=>sum+t.min,0),2)
 for(const probe of [false,true])for(const minutes of [5,10,20]){
  a={minutes,skills:{},cards:{}}
@@ -108,8 +125,13 @@ for(const probe of [false,true])for(const minutes of [5,10,20]){
  assert.equal(reached,48)
 }
 
-// Auch die zwölf vorläufigen Zuordnungen brauchen echte neue Nachweise.
-assert.equal(Object.values(a.skills).filter(x=>ctx.lpReady(x)).length,48)
+// Auch die vorläufigen Zuordnungen der Probe brauchen echte neue Nachweise.
+// Sie kommen nach dem Neuen dran, aber sie kommen: Alle 48 sind spätestens nach einem halben Jahr belegt.
+{
+ const solid=()=>Object.values(a.skills).filter(x=>ctx.lpReady(x)).length,from=now;let days=0
+ while(solid()<48&&days<183){days++;now=from+days*86400000;for(const c of ctx.lpPlan(a,ctx.hjToday(),[]))answer(c)}
+ assert.equal(solid(),48);console.log('Alle 48 belegt nach weiteren',days,'Tagen')
+}
 now=Date.UTC(2027,0,1)
 a={minutes:10,cards:{},skills:{}}
 const take=deck[1].findIndex(x=>x[4]==='take')

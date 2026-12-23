@@ -57,4 +57,6 @@ check($pool->pickLength('a', 5, 1200) === null, 'Ohne offene Aufgabe kommt keine
 $pool->done = [];
 $p = $pool->pick('a', 'fork', 1000, 1300);
 check($p !== null && in_array('fork', explode(' ', $p['themes']), true) && $p['rating'] >= 1000 && $p['rating'] <= 1300, 'Thema und Wertungsbereich wie bisher');
+// Wertung: allein ganz, nur mit dem ersten Tipp halb, nach Fehlversuch oder gezeigter Figur ein Viertel, angesehen nichts
+check([Puzzles::score(true, false, 'clean', false), Puzzles::score(true, true, 'clue', false), Puzzles::score(true, true, 'clue', true), Puzzles::score(true, true, 'piece', false), Puzzles::score(true, true, 'retry', true), Puzzles::score(true, true, null, false), Puzzles::score(false, false, 'shown', false)] === [1.0, 0.5, 0.25, 0.25, 0.25, 0.25, 0.0], 'Abstufung der Wertung');
 echo "PASS: Aufgaben mit 2, 3, 5 und 8 Zügen, passend zur Wertung\n";

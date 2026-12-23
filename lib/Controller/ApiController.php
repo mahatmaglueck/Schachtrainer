@@ -696,7 +696,7 @@ class ApiController extends Controller {
 		} catch (\OCP\DB\Exception $e) {
 			return new JSONResponse(['rating' => (int)round($rating), 'delta' => 0]); // schon gewertet
 		}
-		$score = $ok && !$helped ? 1.0 : 0.0; // Hilfe zählt nicht als gelöst
+		$score = Puzzles::score($ok, $helped, $outcome, !empty($b['miss']));
 		$exp = 1 / (1 + 10 ** (($pr - $rating) / 400));
 		$new = max(400.0, $rating + ($n < 30 ? 40 : 20) * ($score - $exp));
 		$this->setPref('tac_rating', (string)$new);

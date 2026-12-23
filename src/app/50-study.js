@@ -243,6 +243,7 @@ function studyCard(){
   info.textContent=T(practice?'exam.again':'exam.rule')
   if(practice||!s.done)ot.append(info)
  }
+ if(s.done&&s.kind==='retry'&&s.again!=null){const p=document.createElement('p');p.className='hint';p.id='againNext';p.textContent=s.again?T(s.again===1?'again.tomorrow':'again.next',{n:s.again}):T('again.done');ot.append(p)}
  if(s.done&&!exam)lpReport(ot,s.reportFen,s.actual||s.move)
  if(s.done&&s.shown&&!s.entry){
   const p=document.createElement('p');p.className='hint';p.textContent=T('skill.round');ot.append(p)
@@ -254,7 +255,7 @@ function studyCard(){
  if(!s.done){
   {extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
  }else if(offer){extRow(T('learn.extra.go'),T('train.back'),'a')}
- else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):T('train.back')):T('train.next'),'b');$('prepa').classList.add('hide')}
+ else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):T(s.kind==='retry'&&studyAgainDue().length?'train.next':'train.back')):T('train.next'),'b');$('prepa').classList.add('hide')}
  $('prepa').disabled=$('prepb').disabled=false
 }
 // Nach der Grundrunde: Farbe der angebotenen Vergleichsstellung, sonst ''.
@@ -368,7 +369,7 @@ function studyFinish(){
  if(s.shown){draw();return}
  try{if(!s.entry&&!s.help)thinkCount(true,s.goal,s.position)}catch(e){stErr(e)}
  if(s.entry){
-  if(!s.help&&s.kind==='retry'&&HJ.s.study?.retry?.id===s.entry.id){delete HJ.s.study.retry;hjSave()}
+  if(s.kind==='retry')s.again=studyAgainDone(s.entry.id,!s.help&&!s.wrong&&!s.misses)
   draw();return
  }
  const log=HJ.s.study||={},today=hjToday()
@@ -442,6 +443,7 @@ function studyNext(){
   if(s.retry)return studyStart(s.kind)
   goTab('train');return openCoaches()
  }
+ if(s.kind==='retry'&&studyAgainDue().length)return studyAgainStart()
  goTab(s.kind==='hoe1'?'held':'train')
 }
 function studySet(){
@@ -469,12 +471,35 @@ function studyGame(g,my){
  const fen=copy.fen()
  if(copy.move(last)&&copy.fen()===g.fen())log.game={fen,line:[last.from+last.to],day:hjToday()}
 }
+/* Misslungene oder nur mit Hilfe gelöste Taktikaufgaben kommen nach 1, 3 und 7 Tagen wieder, ohne Wertung (HJ.s.study.again).
+   Dreimal allein gelöst: erledigt. Mit Hilfe: am nächsten Tag von vorn. Früher gab es nur einen Platz (study.retry), er zieht mit ein. */
+const AGAIN_DAYS=[1,3,7],AGAIN_MAX=40
+function studyAgain(){
+ const log=HJ.s.study||={},old=log.retry,Q=log.again||={}
+ if(old){if(old.id&&!Q[old.id])Q[old.id]={id:old.id,fen:old.fen,line:old.line,s:0,next:hjToday()};delete log.retry}
+ return Q
+}
+const studyAgainDue=()=>Object.values(studyAgain()).filter(x=>x?.fen&&Array.isArray(x.line)&&x.next<=hjToday()).sort((a,b)=>a.next.localeCompare(b.next))
+function studyAgainStart(){const x=studyAgainDue()[0];if(x)studyStart('retry',x)}
+function studyAgainDone(id,clean){
+ const Q=studyAgain(),x=Q[id]
+ if(!x)return null
+ x.s=clean?x.s+1:0
+ const days=AGAIN_DAYS[x.s]||0
+ if(days)x.next=hjToday(-days);else delete Q[id]
+ tdEvent('again',{puzzle:id,ok:clean});hjSave()
+ return days
+}
 function studyRemember(p){
  if(!p.id||!p.moves||!p.fen||p.moves.length>1024)return
  const g=new Chess(p.fen),line=p.moves.trim().split(/\s+/)
  if(!mvUci(g,line.shift())||!line.length||line.length%2!==1)return
  const fen=g.fen()
- if(line.every(u=>mvUci(g,u)))(HJ.s.study||={}).retry={fen,line,id:p.id}
+ if(!line.every(u=>mvUci(g,u)))return
+ const Q=studyAgain(),all=Object.keys(Q)
+ // Voll: Die am längsten gemerkte macht Platz.
+ if(!Q[p.id]&&all.length>=AGAIN_MAX)delete Q[all[0]]
+ Q[p.id]={id:p.id,fen,line,s:0,next:hjToday(-AGAIN_DAYS[0])}
 }
 function studyPosition(id){return STUDY_BANK[id]?.[0]+' - -'}
 function studySeen(log,pos){
@@ -498,7 +523,9 @@ function studyExtras(extras){
   const id=r.day<hjToday()&&!studySeen(HJ.s.study,studyPosition(next))?next:r.id
   extras.push({id:'study-'+goal,art:trFen(studyPosition(id)),t:T('skill.'+goal),r:T('tr.last',{d:trDay(r.day)}),go:()=>studyStart('review',null,id)})
  }
- for(const kind of ['retry','game']){
+ const again=studyAgainDue()
+ if(again.length)extras.push({id:'study-retry',art:trFen(again[0].fen),t:T('learn.retry'),r:T(again.length===1?'again.due1':'again.due',{n:again.length}),hot:true,go:studyAgainStart})
+ for(const kind of ['game']){
   const entry=HJ.s.study?.[kind]
   if(!entry)continue
   extras.push({id:'study-'+kind,art:trFen(entry.fen),t:T('learn.'+kind),r:entry.day?T('tr.last',{d:trDay(entry.day)}):'',go:()=>studyStart(kind,entry)})

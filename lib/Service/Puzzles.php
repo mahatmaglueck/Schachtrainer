@@ -114,6 +114,17 @@ class Puzzles {
 		return array_values(array_filter($qb->executeQuery()->fetchAll(), fn (array $r) => !in_array($r['id'], self::RESERVED, true) && !isset($done[$r['id']]) && $keep($r)));
 	}
 
+	/**
+	 * Wie viel eine Aufgabe für die Wertung zählt: allein gelöst ganz, nur mit dem ersten Tipp halb,
+	 * nach Fehlversuch oder gezeigter Figur ein Viertel, angesehene Lösung nichts. Gleich in engine/app/tactics.py.
+	 */
+	public static function score(bool $ok, bool $helped, ?string $outcome, bool $miss): float {
+		if (!$ok) {
+			return 0.0;
+		}
+		return !$helped ? 1.0 : ($outcome === 'clue' && !$miss ? 0.5 : 0.25);
+	}
+
 	/** Zufällige, noch nicht bearbeitete Aufgabe im Wertungsbereich. */
 	public function pick(string $uid, string $theme, int $lo, int $hi): ?array {
 		$rows = $this->open($uid, $lo, $hi, fn (array $r) => $theme === '' || in_array($theme, explode(' ', $r['themes']), true), $theme);

@@ -104,7 +104,8 @@ function lpPlan(s,today,needs){
  }
  due.sort((a,b)=>a.next.localeCompare(b.next))
  if(s.returning&&due.length)due.sort((a,b)=>a.diff-b.diff)
- for(const group of [focus,fresh])group.sort((a,b)=>LP_SKILLS[a.id-1].stage-LP_SKILLS[b.id-1].stage||a.diff-b.diff)
+ const shown=c=>s.skills[c.id]?.placed?1:0
+ for(const group of [focus,fresh])group.sort((a,b)=>(group===fresh?shown(a)-shown(b):0)||LP_SKILLS[a.id-1].stage-LP_SKILLS[b.id-1].stage||a.diff-b.diff)
  const selected=[],limit=Math.min(60,Math.max(1,Math.round(s.minutes*60/(s.seconds||60))))
  const take=group=>{
   const eligible=c=>!done.has(c.key)&&(c.next||(counts[c.id]||0)<3)
@@ -209,8 +210,10 @@ function lpRecord(p,grade,outcome){
   rec.probe=true
   if(!shown){
    rec.placed=rec.placed||grade===3&&!old
+   if(rec.placed)for(const k of LP_INFER[id]||[])(s.skills[k]||={attempts:[]}).placed=true
    if(s.probe?.cards[s.probe.solved]?.key===p.id){
-    s.probe.solved++
+    s.probe.solved++;s.probe.miss=grade===3?0:(s.probe.miss||0)+1
+    if(s.probe.miss>1)s.probe.cards=s.probe.cards.slice(0,s.probe.solved)
     if(s.probe.solved>=s.probe.cards.length){s.probe.active=false;s.probe.finished=day}
    }
   }
@@ -256,7 +259,7 @@ function lpProbeTask(probe){
 // Dieselbe Auswahl für Heute und Training. Aufgaben außerhalb der Zeit bleiben im gespeicherten Plan.
 function lpBudget(tasks){
  const s=lpLoad(),probe=tasks.find(t=>t.probe)
- if(probe)return [probe]
+ if(probe&&!probe.done)return [probe]
  if(!s.minutes)return tasks
  let left=s.minutes
  const result=[]
@@ -306,7 +309,7 @@ function lpSetBudget(n,plan){
    s.minutes=n
   }
   lpStore(s)
-  P.tasks=P.tasks.filter(t=>t.action!=='lp')
+  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&t.action!=='probe')
   if(prev&&!prev.cards[0]?.probe)P.lpSaved=prev
   let task=lpTask()
   if(n!==12&&n&&P.lpSaved){
@@ -321,15 +324,26 @@ function lpSetBudget(n,plan){
   if(plan)return
   ls.set('ot-today',JSON.stringify(P));tdRender()
 }
+/* Kurze Probe, von leicht nach schwer: Springerzug, hängende Figur, Matt in 1, Schach, Springergabel, Matt in 2. Die zweite Zahl ist
+   die Schwierigkeit: Es kommt die unbekannte Karte, die ihr am nächsten liegt, mit höchstens zwei eigenen Zügen. Wer den Springer sicher zieht,
+   kann vorläufig auch die übrigen Figuren, wer die Gabel findet, auch die Umwandlung. Neues kommt vor dem, was die Probe schon zeigte. */
+const LP_PLACE=[[3,500],[8,500],[9,600],[7,800],[16,900],[20,1000]],LP_INFER={3:[1,2,4,5,6],16:[12]}
+const lpFirst=()=>{const s=lpLoad();return !s.probe&&!Object.keys(s.cards).length&&!tdEvents().items.length&&!TV.data?.games?.length&&!!lpPlacement(s)}
+function lpProbeGo(){
+ lpSetBudget(12)
+ const task=tdPlan().tasks.find(t=>t.probe&&!t.done)
+ if(task)trainingLaunch(task)
+}
 function lpPlacement(s){
  const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])
- for(const id of [1,2,3,4,5,6,7,8,9,12,16,20]){
-  const i=LP_DECK[id].findIndex(x=>lpActive(id,x)&&!seen.has(x[0]))
+ for(const [id,level] of LP_PLACE){
+  let i=-1
+  LP_DECK[id].forEach((x,k)=>{if(lpActive(id,x)&&!seen.has(x[0])&&x[2].split(' ').length<5&&(i<0||Math.abs(x[3]-level)<Math.abs(LP_DECK[id][i][3]-level)))i=k})
   if(i<0)return null
   const key=LP_DECK[id][i][0]
   seen.add(key);cards.push({id,i,key,probe:true})
  }
- return {id:'lp',ic:'tac',action:'lp',cards,target:12,min:12,solved:0}
+ return {id:'lp',ic:'tac',action:'lp',cards,target:cards.length,min:cards.length,solved:0}
 }
 // Unbewertete Brettbeispiele. Jede Zeile enthält Vorgeschichte, Musterzug und weitere
 // gleichwertige Antworten auf die Frage lp.ask. Die Erklärung lp.why gilt für alle davon.
