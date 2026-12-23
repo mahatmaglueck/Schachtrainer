@@ -191,6 +191,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.
 - Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0).
 - Die Großmeisterpartien stammen aus den [Turnierübertragungen von Lichess](https://database.lichess.org/#broadcasts) (CC BY-SA 4.0), die Spielerliste von der [FIDE](https://ratings.fide.com/).
+- Die Kartenreihen in „Heute“ und die Vorschaukarten im Profil sind vom [Drag-to-Scroll Carousel](https://codepen.io/editor/IreneMariyamPrince/pen/019f6480-1869-7182-a7e6-cd72ec683642) von **Irene Mariyam Prince** auf CodePen inspiriert. Danke! Übernommen haben wir die Idee, der Code ist eigener.
 - Von welchen freien Schachprojekten wir lernen, steht unter [Vorbilder und Ideenspeicher](docs/vorbilder.md).
 
 ## Warum es den Schachtrainer gibt
