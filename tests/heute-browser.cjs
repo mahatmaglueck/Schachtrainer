@@ -42,7 +42,13 @@ module.exports=async function today(browser,out){
     return {bad,gold:[...document.querySelectorAll('#today .btn.pri')].filter(v).map(e=>e.id||Object.keys(e.dataset)[0]),start:document.querySelector('#tdgo').getBoundingClientRect().bottom<=(innerWidth<700?document.querySelector('#sw').getBoundingClientRect().top:innerHeight)}
    })
    assert.deepEqual(await measure(),{bad:[],gold:['tdgo'],start:true},'Breite '+width)
-   if(width===390)assert.ok(await p.evaluate(()=>document.querySelector('#tdTrip').getBoundingClientRect().bottom+scrollY)<1250,'Mit allen Einträgen höchstens anderthalb Bildschirme')
+   // Die Länge hängt an den Reihen, nicht an der Schrift des Rechners: jede Gruppe bleibt eine einzige Reihe, egal wie viele Einträge sie hat.
+   const rows=()=>p.evaluate(()=>[...document.querySelectorAll('.tdShelf')].map(s=>new Set([...s.children].map(c=>Math.round(c.getBoundingClientRect().top))).size))
+   assert.deepEqual(await rows(),[1,1,1],'Karten stehen nebeneinander')
+   const tall=()=>p.evaluate(()=>document.querySelector('#tdBrief').getBoundingClientRect().height),before=await tall()
+   await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');for(let i=0;i<6;i++)s.append(s.lastElementChild.cloneNode(true))});assert.equal(await tall(),before,'Mehr Einträge machen die Seite nicht länger')
+   await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');s.style.flexWrap='wrap'});assert.ok((await rows()).some(n=>n>1),'Die Messung erkennt eine umbrechende Liste')
+   await p.evaluate(()=>{const s=document.querySelector('#tdBrief .tdShelf');s.style.flexWrap='';for(let i=0;i<6;i++)s.lastElementChild.remove()})
    await shot('reihen')
    // Gegenprobe: zweiter goldener Knopf und überlaufender Text fallen auf
    await p.evaluate(()=>{document.querySelector('#tdStreak').classList.add('btn','pri');document.querySelector('[data-td=week] b').style.cssText='display:block;width:2000px'})
