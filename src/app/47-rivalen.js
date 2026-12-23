@@ -58,27 +58,34 @@ function rvAfter(){
  try{hjToast(r.lv<RV_MAX?stT(['Rivale geschlagen! {n} übt weiter und kommt in 7 Tagen zurück.','Rival beaten! {n} keeps practising and returns in 7 days.']).replace('{n}',n):stT(['{n} ist endgültig geschlagen – Respekt!','{n} is beaten for good – respect!']).replace('{n}',n),25)}catch(e){stErr(e)}
  try{renderChars()}catch(e){stErr(e)}
 }
-/* Die Figur blendet sich über alles und fordert heraus. Schließen gilt als „Jetzt nicht“ bis morgen. */
-function rvOffer(id){
- const c=spOpp(id),r=rvState()[id]
- if(!spOk(c)||!rvDue().includes(id))return
- const now=c.elo-rvBonus(id),next=now+RV_STEP*(r.lv+1),n=x=>Number(x).toLocaleString(LANG||'de')
- let yes=false
- const w=hjModal('rvOffer',esc(T('rv.back',{n:c.n})),'<div class="rvFace"'+hjAv(id)+'></div><q class="rvSay">'+esc(T('rv.say'))+'</q><p>'+esc(T('rv.elo',{a:n(next),b:n(now)}))+'</p>'+
-  '<div class="spbtns"><button type="button" class="btn pri" data-rvyes>'+esc(T('rv.yes'))+'</button><button type="button" class="btn" data-rvno>'+esc(T('rv.no'))+'</button></div>',()=>{
+/* Die Figur fragt dort, wo du bist: bei der Gegnerwahl oder in der Zeile auf „Heute“. „Jetzt nicht“ gilt bis morgen. */
+function rvHTML(id,main){
+ const c=spOpp(id),r=rvState()[id],now=c.elo-rvBonus(id),n=x=>Number(x).toLocaleString(LANG||'de')
+ return `<section class="rvAsk" data-rv="${esc(id)}" aria-label="${esc(T('rv.back',{n:c.n}))}"><q class="rvSay">${esc(T('rv.say'))}</q><p>${esc(T('rv.elo',{a:n(now+RV_STEP*(r.lv+1)),b:n(now)}))}</p>
+ <div class="spbtns"><button type="button" class="btn${main?' pri':''}" data-rvyes>${esc(T('rv.yes'))}</button><button type="button" class="btn" data-rvno>${esc(T('rv.no'))}</button></div></section>`
+}
+function rvBind(el,after){
+ const id=el.querySelector('[data-rv]').dataset.rv,answer=yes=>{
+  const r=rvState()[id]
   if(yes){r.on=r.lv+1;delete r.no}else r.no=hjToday()
-  hjSave();spRender()
-  setTimeout(()=>($('spsetup').querySelector(yes?'[data-sp=go]':'[data-spc="'+id+'"]')||$('sph'))?.focus(),0)
-  if(yes)spSay(T('rv.done',{n:c.n,e:n(next)}))
- })
- w.querySelector('[data-rvyes]').onclick=()=>{yes=true;w.__close()}
- w.querySelector('[data-rvno]').onclick=()=>w.__close()
- setTimeout(()=>w.querySelector('[data-rvyes]')?.focus(),0)
+  hjSave();after(yes)
+ }
+ el.querySelector('[data-rvyes]').onclick=()=>answer(true)
+ el.querySelector('[data-rvno]').onclick=()=>answer(false)
+}
+// Angenommen: Einrichtung öffnen, der Fokus liegt auf dem Start.
+function rvReady(id){
+ if(view!=='spiel')goTab('spielen')
+ SPV.ask=null
+ if(SPV.d?.c===id)spRender();else spSetup(id)
+ setTimeout(()=>$('spsetup').querySelector('[data-sp=go]')?.focus(),0)
+ const c=spOpp(id);spSay(T('rv.done',{n:c.n,e:Number(c.elo).toLocaleString(LANG||'de')}))
 }
 function rvChallenge(id){
  if(!spOpp(id))return
  if(view!=='spiel')goTab('spielen')
- spSetup(id);rvOffer(id)
+ SPV.ask=rvDue().includes(id)?id:null
+ spSetup(id)
 }
 // Zurück zur gewohnten Stärke. Gewonnene Revanchen bleiben gezählt.
 function rvNormal(id){const r=rvState()[id];if(!r)return;r.on=0;r.no=hjToday();hjSave();spRender();$('spsetup').querySelector('[data-rvgo],[data-sp=go]')?.focus()}

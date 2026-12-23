@@ -27,8 +27,8 @@ const STG=[null,
   f:[['🎯','Gegner-Vorbereitung und Spieler nachbauen','Opponent preparation and rebuilding players'],['✉️','Freunde und Rätsel verschicken','Friends and sending puzzles'],['🧩','Tagesrätsel','Daily puzzle']],
   l:['Kommt mit Kapitel 6 – Vera zeigt es dir.','Unlocks with chapter 6 – Vera will show you.']}];
 /* Welche Bedienelemente zu welcher Stufe gehören */
-const STG_EL={'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,'#tvm-goal':2,
- '#swtr':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'#tvm-mis':4,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6,'#tvm-day':6,'#tvm-in':6};
+const STG_EL={'.tsub [data-u="game"]':1,'.tsub [data-l="taktik"]':2,'#tvc-cloud':3,
+ '#swtr':3,'#tdcoachname':3,'#tvc-ach':3,'#tvc-crest':3,'#tvc-learning':3,'#tvc-nar':2,'.tsub [data-l="endspiel"]':4,'.tsub [data-u="gegner"]':6,'#sotabs [data-t="friends"]':6};
 const stT=a=>HJ_DE()?a[0]:trRaw(a[1]);
 HJ_GATE.schatten='gew2';
 function stgInit(){const S=HJ.s;if(!S||S.stgV!=null)return;S.stgV=1;
@@ -45,25 +45,14 @@ function stgCalc(){const S=HJ.s;if(!S||S.stgV==null||(S.stg||0)>=6)return;const 
 function stgMark(){for(const q in STG_EL)document.querySelectorAll(q).forEach(el=>{if(el.dataset.stg!=String(STG_EL[q])){el.dataset.stg=STG_EL[q];el.dataset.stgk=q}})}
 function stgApply(){stgMark();const s=stgCur();document.querySelectorAll('[data-stg]').forEach(el=>{const lk=+el.dataset.stg>s;if(el.classList.contains('stgl')!=lk)el.classList.toggle('stgl',lk);const nw=!lk&&!stgAllOn()&&(HJ.s.stgNew||[]).includes(el.dataset.stgk);if(el.classList.contains('stgnew')!=nw)el.classList.toggle('stgnew',nw)});
  const z=$('zstgall');if(z)z.checked=stgAllOn()}
-let stgT=0;
-function stgBusy(){try{if(document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return true;if(view=='spiel'&&game&&!game.game_over()&&game.history().length)return true}catch(e){}return false}
+/* Freischaltungen stehen auf „Heute“ (tdNewsHTML). Unterwegs sagt nur ein kurzer Hinweis Bescheid, je Stufe einmal. */
+let stgT=0,stgSaid=0;
 function stgTick(){clearTimeout(stgT);const S=HJ.s,q=S&&S.stgQ;if(!q||!q.length)return;
  if(stgCur()>=6&&S.stg<6){S.stgQ=[];hjSave();return}
- if(stgBusy()){stgT=setTimeout(stgTick,3000);return}
- const i=q.shift();hjSave();stgShow(i)}
-function stgWho(id){const c=(typeof COACHES!='undefined'&&COACHES.find(x=>x.id==id))||CHARS.find(x=>x.id==id)||{n:id,e:'🙂'};return c}
+ if(view==='heute'){stgSaid=q[0];tdListPaint();return}
+ if(document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot')||view=='spiel'&&game&&!game.game_over()&&game.history().length){stgT=setTimeout(stgTick,3000);return}
+ if(stgSaid!==q[0]){stgSaid=q[0];hjToast(T('today.news'),'')}}
 function stgToastOff(){const t=$('hjtoast');if(t){t.classList.remove('on');HJ.tq=[];clearTimeout(t.t)}}
-function stgShow(i){const st=STG[i];if(!st)return;stgToastOff();const w=stgWho(st.m),de=HJ_DE();
- const body=`<div class="cobub mini hjsay"><span class="coav"${hjAv(st.m)}>${esc(w.e||'')}</span><div class="cotx"><b>${esc(w.n)}</b><p>${esc(stT(st.t))}</p></div></div>
- <ul class="stglist">${st.f.map(f=>`<li><span>${icx(f[0])}</span> ${esc(stT([f[1],f[2]]))}</li>`).join('')}</ul>
- <div class="cobtns"><button class="btn pri" id="stggo">${esc(stT(['Zeig’s mir','Show me']))}</button><button class="btn" id="stglater">${esc(stT(['Später','Later']))}</button></div>
- ${i==1?`<p class="hint stgallp"><button class="btn sm" id="stgall">${esc(stT(['Ich kenne Schach schon – alles freischalten','I already know chess – unlock everything']))}</button></p>`:''}`;
- const m=hjModal('stgw',icon('sparkle')+' '+esc(stT(['Neu für dich','New for you'])),body);
- const close=()=>{m.classList.add('hide');document.body.classList.remove('modal-on');stgT=setTimeout(stgTick,1500)};
- m.querySelector('[data-x]').addEventListener('click',()=>{stgT=setTimeout(stgTick,1500)});
- $('stglater').onclick=close;
- $('stggo').onclick=()=>{close();stgToastOff();try{zenOff()}catch(e){}try{st.go()}catch(e){stErr(e)}};
- const a=$('stgall');if(a)a.onclick=()=>{stgAllSet(true);hjSave();stgApply();close()}}
 /* Gesperrte Bereiche bleiben sichtbar; ein Tipp erklärt, wann sie kommen */
 window.addEventListener('click',e=>{const nw=e.target.closest&&e.target.closest('.stgnew[data-stgk]');if(nw){HJ.s.stgNew=(HJ.s.stgNew||[]).filter(k=>k!=nw.dataset.stgk);nw.classList.remove('stgnew');hjSave()}const el=e.target.closest&&e.target.closest('.stgl[data-stg]');if(!el)return;e.preventDefault();e.stopImmediatePropagation();
  const st=STG[+el.dataset.stg];if(st)hjToast('🔒 '+stT(st.l),'')},true);

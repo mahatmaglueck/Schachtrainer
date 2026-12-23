@@ -22,7 +22,7 @@ module.exports=async function explain(browser,out){
   })
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdPreview').waitFor()
+   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()
    await p.evaluate(g=>{
     window.realEval=evalPos;window.evals=0;window.kiGame=g
     // Nachgestellte Engine: immer der erste mögliche Zug, zwölf Halbzüge lang

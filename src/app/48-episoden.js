@@ -49,16 +49,8 @@ function epStart(item){
  hjBackHide()
  epRun={...item,previous:TC.theme,level:TC.level,done:false}
  TC.own=null;TC.mt=null;TC.inject=null
- if(item.daily){
-  SO.daily=item.daily
-  TC.theme=''
-  const p=item.daily.p
-  TC.inject={...p,...(item.daily.me?{review:1}:{daily:item.daily.date}),themes_de:[item.t,...(p.themes_de||[])]}
-  setView('taktik')
- }else{
-  TC.theme=item.th;TC.level='auto'
-  setView('taktik')
- }
+ TC.theme=item.th;TC.level='auto'
+ setView('taktik')
  window.scrollTo({top:0,behavior:'instant'})
 }
 function epBack(){
@@ -69,7 +61,6 @@ function epBack(){
 }
 function epProgress(run,ok){
  run.story=''
- if(run.daily){run.done=true;return}
  const item=epTasks().find(i=>i.kind===run.kind&&i.key===run.key)
  if(!item){run.done=true;return}
  if(ok&&item.kind==='episode'&&item.solved>run.solved)run.story=epPart(item,item.done?2:1)
@@ -115,10 +106,4 @@ function epList(el){
  if(!list.children.length)return
  mobileDetails(list,'specialChoices',section.querySelector('h3'))
  el.appendChild(section)
- if(stgCur()>=6&&window.__SERVER&&typeof api==='function'){
-  api('/api/daily').then(d=>{
-   if(!section.isConnected||view!=='held'||!d?.p)return
-   add({kind:'daily',daily:d,t:stT(['Tagesrätsel','Daily puzzle']),s:d.p.rating?'≈ '+d.p.rating:'',done:!!d.me?.ok})
-  }).catch(stErr)
- }
 }

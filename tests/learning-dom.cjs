@@ -47,7 +47,8 @@ function checkHome(w,lang){
  checkTop(w,null)
  const q=s=>w.document.querySelector(s)
  assert.ok(q('#today .tdhero .tdhead'),lang+' greeting')
- assert.ok(q('#today .tdhero #tdgo'))
+ assert.ok(q('#tdTrain #tdgo'))
+ assert.equal(q('#tdnext').textContent,w.eval("tdPlan().tasks.find(t=>!t.done)?.t||T('today.alldone')"))
  assert.equal(q('#tdcoach').closest('button'),null)
  assert.equal(w.document.querySelectorAll('.tdco button').length,1)
  const portrait=q('#tdcoach').style.getPropertyValue('--ui-background-image')
@@ -72,9 +73,10 @@ function checkHome(w,lang){
  assert.equal(w.eval("spInvitation({id:'schatten'})"),'')
  assert.equal(w.eval("spInvitation({id:'lotte',bot:true})"),'')
  assert.equal(q('#tdgo span').textContent,w.eval("tdPlan().tasks.some(t=>!t.done)?(tdPlan().tasks.some(t=>t.done)||tdPlan().tasks.find(t=>!t.done).solved?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train')"))
- assert.equal(q('.tdrow'),null)
- q('#tdPreview').click()
+ assert.equal(w.document.querySelectorAll('#tdRest .tdrow').length,w.eval("tdPlan().tasks.length-(tdPlan().tasks.some(t=>!t.done)?1:0)"),'Alle weiteren Aufgaben stehen auf Heute')
+ q('#sw [data-v="train"]').click()
  assert.equal(w.eval('view'),'training')
+ w.eval('tdGoPlan()') // Weg aus Profil und fertigem Plan: Fokus auf dem Start
  assert.ok(q('#sw [data-v="train"].on'))
  assert.equal(q('.tdhero'),null)
  assert.ok(q('.trainingTasks')&&q('#classWeek').compareDocumentPosition(q('#trainingFree'))&4)
@@ -488,8 +490,8 @@ async function checkOrientC(w){
    run(`ls.set('ot-lm',JSON.stringify({[${JSON.stringify(first.lesson.name)}]:{learning:{'${first.lesson.side}:${first.lesson.count}':{last:${lateYday}}}}}))`)
    const why=run(`T('reason.open.yday',{line:trRaw(${JSON.stringify(first.lesson.name)})})`)
    run("goTab('train');goTab('heute')");assert.ok(q('.tdsay p').textContent.includes(why),q('.tdsay p').textContent)
-   assert.equal(q('#tdnext'),null,'Mentor nennt die Eröffnung bereits')
-   q('#tdPreview').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
+   assert.equal(q('#tdnext').textContent,run("tdPlan().tasks.find(t=>!t.done).t"),'Titel steht genau einmal, der Mentor nennt den Grund')
+   q('#sw [data-v="train"]').click();assert.ok(q('.trMentor p').textContent.includes(why));assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
   }}
  run(`ls.set('ot-lm',${JSON.stringify(keep.lm)});ls.set('ot-endg',${JSON.stringify(keep.endg)});ls.set('ot-today',${JSON.stringify(today0)})`)
 
@@ -1224,15 +1226,14 @@ function checkTodayTrain170(w){
  try{
  const setPlan=tasks=>run(`ls.set('ot-today',JSON.stringify({v:2,d:hjToday(),coach:tdMentor().id,tasks:${JSON.stringify(tasks)},base:tdCnt(),seq:tdEvents().seq,started:Date.now()}))`)
  const tac=(solved,done)=>({id:'tac',ic:'tac',action:'tac',theme:'fork',target:5,solved,min:5,t:'Taktik',s:'',done}),end=done=>({id:'end',ic:'end',action:'end',eg:'kq',min:5,t:'Endspiel',s:'',done})
- const look=()=>{run("goTab('spielen');goTab('heute')");const h={named:run('tdFocusInfo(tdPlan().tasks.find(x=>!x.done)).named'),say:q('.tdsay p').textContent,next:(q('#tdnext b')||{}).textContent||'',dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
+ const look=()=>{run("goTab('spielen');goTab('heute')");const h={named:run('tdFocusInfo(tdPlan().tasks.find(x=>!x.done)).named'),say:q('.tdsay p').textContent,next:q('#tdnext').textContent,dur:(q('#tddur')||{}).textContent||'',greet:!!q('.tdhi')}
   run("goTab('train')");const t={next:(q('#trainingFirst b')||{}).textContent||'',dur:(q('#trainingFirst .trFirstMin')||{}).textContent||'',row:(q('#trainingNext .tdmin')||{}).textContent||'',total:(q('.tdph span')||{}).textContent||'',
    greet:!!q('#today .tdhi'),scene:!!q('#today .trScene'),goal:(q('.trMentor b')||{}).textContent,cur:(q('#trainingNext .tdtx b')||{}).textContent||''};return{h,t}}
  for(let [tasks,next,m] of [[[tac(0),end()],'Taktik',10],[[tac(5,true),end()],'Endspiel',5]]){
   setPlan(tasks);const {h,t}=look(),want=run(`T('today.duration',{m:tdMinsLeft(tdPlan().tasks.filter(x=>!x.done))})`)
   assert.ok(m>0)
   next=run("tdPlan().tasks.find(x=>!x.done).t");assert.equal(run("tdPlan().tasks.find(x=>!x.done).id"),tasks.find(x=>!x.done).id)
-  if(h.named){assert.equal(h.next,'');assert.ok(h.say.includes(run('tdFocus(tdPlan().tasks.find(x=>!x.done))')))}
-  else assert.equal(h.next,next)
+  assert.equal(h.next,next);assert.ok(h.say.includes(run('tdFocus(tdPlan().tasks.find(x=>!x.done))')))
   assert.equal(q('.trAim').textContent,run('tdGoal(tdPlan().tasks.find(x=>!x.done))'))
   assert.equal(t.next,next,'gleiche nächste Aufgabe');assert.ok(t.cur.includes(next),t.cur)
   // 1.71.0 (23): Gesamtrestzeit auf Heute und im Plankopf, Einzelzeit bei erster Aktion und Aufgabenzeile
@@ -1251,7 +1252,7 @@ function checkTodayTrain170(w){
  assert.equal(q('.trAim').textContent,run("T('aim.study')"))
  // Planabschluss: keine nächste Aufgabe, keine Restzeit
  setPlan([tac(5,true),end(true)]);const {h,t}=look()
- assert.equal(h.next,'');assert.equal(t.next,'');assert.equal(h.dur,'');assert.equal(q('#trainingFirst'),null)
+ assert.equal(h.next,run("T('today.alldone')"));assert.equal(t.next,'');assert.equal(h.dur,'');assert.equal(q('#trainingFirst'),null)
  // Ohne Vorgeschichte neutral: kein „gestern“
  assert.equal(run("tdReason({action:'study',set:'later'})"),'')
  }finally{run(`ls.set('ot-today',${JSON.stringify(keep)});goTab('heute')`)}
@@ -1916,16 +1917,17 @@ async function checkPlaySide(w){
   const J=JSON.stringify(id),now=()=>run(`spOpp(${J}).elo`)
   // Auswahl allein ändert die Stärke nicht, Absage merkt sich den Tag
   row.click()
-  assert.ok(q('#rvOffer')&&!q('#rvOffer').classList.contains('hide')&&q('#spside')===null)
-  assert.match(q('#rvOffer .rvSay').textContent,/extra für dich trainiert/)
+  assert.ok(q('#spsetup .rvAsk')&&q('#spside')===null&&!w.document.querySelector('.cedw:not(.hide)'),'Die Frage steht in der Einrichtung, nicht in einem Fenster')
+  assert.match(q('.rvAsk .rvSay').textContent,/extra für dich trainiert/)
+  assert.equal(q('#spsetup [data-sp=go]'),null,'Erst antworten, dann einstellen')
   assert.equal(now(),elo)
-  q('#rvOffer [data-rvno]').click()
-  assert.ok(q('#rvOffer').classList.contains('hide')&&now()===elo&&run('RV.active')===null)
+  q('.rvAsk [data-rvno]').click()
+  assert.ok(!q('.rvAsk')&&q('#spsetup [data-sp=go]')&&now()===elo&&run('RV.active')===null)
   q('#spsetx').click();assert.equal(q('#spside'),null,'Nach der Absage fragt heute niemand erneut')
   run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click()
-  assert.ok(q('#rvOffer').classList.contains('hide'),'Auswählen fragt nach der Absage nicht erneut')
+  assert.equal(q('.rvAsk'),null,'Auswählen fragt nach der Absage nicht erneut')
   // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
-  q('#spsetup [data-rvgo]').click();q('#rvOffer [data-rvyes]').click()
+  q('#spsetup [data-rvgo]').click();q('.rvAsk [data-rvyes]').click()
   assert.equal(now(),elo+200);assert.ok(q(`#spsetup [data-spc="${id}"]`).textContent.includes((elo+200).toLocaleString('de')))
   assert.equal(q('#spsetup [data-rvgo]'),null)
   q('#spsetup [data-sp=go]').click()
@@ -1939,8 +1941,8 @@ async function checkPlaySide(w){
   assert.equal(run(`JSON.stringify([rvState()[${J}].lv,rvState()[${J}].next>Date.now()+6*864e5,rvBonus(${J}),rvLive(${J}),rvDue().length])`),'[1,true,200,false,0]')
   run(`PG.over=null;spBack();rvState()[${J}].next=0`)
   // Zweite Rückkehr bietet zweimal 200 Elo auf die Ausgangsstärke
-  run(`rvChallenge(${J})`);assert.ok(q('#rvOffer').textContent.includes((elo+400).toLocaleString('de')))
-  q('#rvOffer [data-rvyes]').click();assert.equal(now(),elo+400)
+  run(`rvChallenge(${J})`);assert.ok(q('.rvAsk').textContent.includes((elo+400).toLocaleString('de')))
+  q('.rvAsk [data-rvyes]').click();assert.equal(now(),elo+400)
   q('#spsetup [data-rvoff]').click();assert.equal(now(),elo,'Zurück zur gewohnten Stärke')
   // Geschichte und Vorgaben bleiben ohne Bonus
   run(`rvState()[${J}].on=2;HJ.s.duel={k:'dorf1',bot:${J}};SP.c=${J};setMode('play',true)`)
@@ -2729,11 +2731,12 @@ async function checkPlaySelection(w){
  // Rivalen: Abbruch ändert weder RV.active noch die nächste Partie
  run("RV.active=null;ls.set('ot-spsave','')");q('#spback').click()
  run(`HJ.s.riv[${JSON.stringify(id)}]={lv:0,next:0};rvChallenge(${JSON.stringify(id)})`)
- q('#rvOffer [data-x]').click()
+ assert.ok(q('.rvAsk'))
+ q('#spsetx').click();run(`spSetup(${JSON.stringify(id)})`)
  assert.ok(run('RV.active')===null&&!q('#spsetup .sprv'))
  q('#spsetx').click()
  assert.equal(run('RV.active'),null)
- run(`rvChallenge(${JSON.stringify(id)})`);q('#rvOffer [data-rvyes]').click();q('#spsetup [data-sp=go]').click()
+ run(`rvChallenge(${JSON.stringify(id)})`);q('.rvAsk [data-rvyes]').click();q('#spsetup [data-sp=go]').click()
  assert.equal(run('RV.active'),id)
  run("RV.active=null;ls.set('ot-spsave','');setView('coach')")
 }
@@ -3134,7 +3137,7 @@ async function checkRules189(w,wait){
  // Ältere Spielstände können einen Verlauf ohne Partienzähler enthalten.
  run('HJ.s.eloN=0;HJ.s.eloH=[{r:800,t:1}]');assert.equal(run('hjEloText()'),'800')
  run('hjRating=window.__r;HJ.s.eloN=window.__n;HJ.s.eloH=window.__h')
- assert.match(run("T('train.guide',{name:'Der blinde Gustav'})"),/^Der blinde Gustav /)
+ assert.ok(run('tdGuide()').startsWith(run('tdMethod().n')))
  run(`{const k=${keep};k[0]==null?localStorage.removeItem(lpStorageKey()):ls.set(lpStorageKey(),k[0]);k[1]==null?localStorage.removeItem('ot-today'):ls.set('ot-today',k[1]);HJ.s=k[2];hjSave();TC.inject=null;TC.p=null;TC.state='idle';goTab('heute')}`)
 }
 async function checkSpecialJourney(w,wait){
@@ -3425,9 +3428,9 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelector('#tournament b').textContent,'Turnier');
  assert.equal(w.document.querySelector('#tournament').getAttribute('href'),w.location.origin+'/nc/apps/schachtrainer/turnier?lang=de');
  w.localStorage.setItem('ot-fx','aus')
- checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelector('#today .tdrow'),null);assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
+ checkHome(w,'de');w.localStorage.removeItem('ot-fx');const snapshot=w.localStorage.getItem('ot-today');assert.equal(w.document.querySelectorAll('#tdRest .tdrow').length,ev('tdPlan().tasks.length-1'));assert.doesNotMatch(w.document.querySelector('#today').textContent,/4.*fällig/);
  click('#tdgo');assert.equal(ev('coach().id'),ev('tdPlan().P.coach'));checkTop(w,'zentop');assert.equal(ev('olLimit()'),5);click('#bl');assert.equal(ev('OTRAIN.done'),false);click('#bf');for(let i=0;i<5;i++){click('#bn');await new Promise(r=>setTimeout(r,25))}await wait(()=>ev('OTRAIN.done'));
- assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));click('#trainingBack');await wait(()=>w.document.querySelector('#trainingNext'));assert.ok(ev('tdPlan().tasks[0].done'));
+ assert.equal(ev("lmGet()[line.name].learning['w:3'].seen"),true);await wait(()=>w.document.querySelector('#trainingLabel').textContent.includes('1 von'));assert.ok(w.document.querySelector('#trainingLabel.trSuccess svg'));assert.equal(w.document.querySelector('#trainingBack').textContent,ev("T('today.back')"));click('#trainingBack');assert.equal(ev('view'),'heute','Rückweg führt dorthin, wo die Übung begann');assert.equal(w.document.querySelector('#tdcount').textContent,'1 von 3');click('#sw [data-v="train"]');await wait(()=>w.document.querySelector('#trainingNext'));assert.ok(ev('tdPlan().tasks[0].done'));
  assert.equal(w.document.querySelector('.tdrow.done[aria-current=step]'),null)
  assert.equal(w.document.querySelector('#trainingNext b')?.textContent,ev('tdPlan().tasks.find(t=>!t.done)?.t'))
  ev('olStart(olSpec())');assert.equal(ev('OTRAIN.stage'),'guide');
@@ -3518,7 +3521,7 @@ function checkAtlas(w,lang){
  assert.equal(ev("tdPlan().P.coach"),'theo')
  assert.equal(ev("tdCands().find(t=>t.id==='tac').target"),5)
  assert.equal(ev("CO.id"),'gustav')
- assert.equal(w.document.querySelector('.tdrow'),null)
+ assert.equal(w.document.querySelectorAll('#tdRest .tdrow').length,ev('tdPlan().tasks.length-1'))
  assert.match(w.document.querySelector('#tdcoachname').textContent,/Theo/)
  assert.match(w.document.querySelector('.tdhero').getAttribute('style'),/gew1/)
  ev("setView('held')")
@@ -3603,7 +3606,7 @@ function checkAtlas(w,lang){
    assert.equal(lw.eval('T('+JSON.stringify(key)+')'),d.t[key])
   }
   assert.equal(lw.document.querySelector('#tournament b').textContent,d.t['tour.title']||'Turnier');
-  lw.document.querySelector('#tdPreview').click()
+  lw.document.querySelector('#sw [data-v="train"]').click()
   // Die nächste offene Aufgabe steht zuerst, auch nach einem bereits erledigten Planpunkt.
   const planRows=[...lw.document.querySelectorAll('.trainingTasks .tdrow')]
   const expected=lw.eval('tdPlan().tasks')

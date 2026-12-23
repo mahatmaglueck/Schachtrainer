@@ -17,7 +17,7 @@ module.exports=async function search(browser,out){
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
-   await p.locator('#tdPreview').waitFor()
+   await p.locator('#tdgo').waitFor()
    await p.evaluate(()=>{engHint=()=>{SPV.eng='ok'};goTab('spielen');spSetup(null);SPV.grp='spezial';SPV.eng='ok';spRender()})
    await p.evaluate(()=>{SPV.eng='ok';spEngPaint();spBuildOpen(document.querySelector('[data-spbuild=import]'))})
    const field=p.locator('#spImport #bname')

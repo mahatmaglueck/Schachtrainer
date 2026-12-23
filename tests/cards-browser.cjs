@@ -11,7 +11,7 @@ module.exports=async function cards(browser){
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
-  await p.locator('#tdPreview').click()
+  await p.locator('#sw [data-v="train"]').click()
   const select=n=>p.evaluate(n=>lpSetBudget(n),n)
   assert.equal(await p.locator('#today :is(.lpBudget,#classFile,#classTrip,#classImport,.vgbox)').count(),0)
   assert.deepEqual(await p.locator('#trainingFree .trTile').evaluateAll(bs=>bs.map(b=>b.id)),['free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'])
@@ -222,7 +222,7 @@ module.exports.gallery=async function(browser,out){
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({hjlock:'0',coach:'erna',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
-   await p.locator('#tdPreview').click()
+   await p.locator('#sw [data-v="train"]').click()
    await p.locator('#free-study').waitFor()
    await shot('1-plan')
    assert.equal(await p.locator('#trainingFree .stgl').count(),0)

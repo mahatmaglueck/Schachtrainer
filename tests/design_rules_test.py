@@ -1,10 +1,16 @@
 """Regressionen aus dem Design-Audit, ohne echte Quelldateien zu ändern."""
 import unittest
-from design_test import issues, sources
+from design_test import WINDOWS, issues, sources, windows
 
 class DesignTest(unittest.TestCase):
     def rules(self, text, name='src/app/40-heute.js'):
         return {r for r,_ in issues(name, text, {'--tap','--ink'})}
+
+    def test_windows(self):
+        files=dict(sources())
+        self.assertEqual(windows(files),WINDOWS)
+        files['src/app/99-neu.js']="hjModal('extra','Noch ein Fenster','')"
+        self.assertEqual(windows(files),WINDOWS+1)
 
     def test_toolbar(self):
         path='src/app/07-reiter.js'

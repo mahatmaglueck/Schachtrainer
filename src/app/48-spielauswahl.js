@@ -162,10 +162,10 @@ function spBuildOpen(button){
 }
 function spSetupHTML(){const d=SPV.d,L=spLists(),list=L[SPV.grp],arch=SPV.grp==='spezial'?L.archiv:[],c=list.concat(SPV.arch?arch:[]).some(x=>x.id==d.c)&&spOk(spOpp(d.c))?spOpp(d.c):null;
  const cfg=c?`<div class="gcard spcfg"><div class="ocur">${spAv(c,1)}<div class="sptx"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(c.n)}</h3><small>${esc([spElo(c),spPlace(c)].filter(Boolean).join(' · '))}</small></div></div>`+
-  (rvLive(c.id)?'':spInvitation(c))+spRec(c)+spRival(c)+
+  (SPV.ask===c.id&&rvDue().includes(c.id)?rvHTML(c.id,true)+'</div>':(rvLive(c.id)?'':spInvitation(c))+spRec(c)+spRival(c)+
   `<p class="ngl">${esc(stT(['Deine Farbe','Your colour']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Deine Farbe','Your colour']))}">${['w','r','b'].map(k=>`<button type="button" data-spcol="${k}" aria-pressed="${d.col==k}"${d.col==k?' class="on"':''}>${esc(spColTx(k))}</button>`).join('')}</div>`+
   `<p class="ngl">${esc(stT(['Bedenkzeit','Time control']))}</p><div class="seg ngseg" role="group" aria-label="${esc(stT(['Bedenkzeit','Time control']))}">${['off','5+3','10+5','15+10'].map(k=>`<button type="button" data-sptc="${k}" aria-pressed="${d.tc==k}"${d.tc==k?' class="on"':''}>${esc(k=='off'?stT(['Ohne','None']):k)}</button>`).join('')}</div>`+
-  `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><div class="rnActions spmanage">${mkStar(c.id,c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`
+  `<p class="hint">${esc(spTcHint(d.tc))}</p><button type="button" class="btn pri" data-sp="go"${spOk(c)?'':' disabled'}>${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button><div class="rnActions spmanage">${mkStar(c.id,c.n)}<button type="button" class="btn" data-sppr="${esc(c.id)}">${icon('user')} ${esc(T('pr.title'))}</button>${mkManage(c)}</div></div>`)
   :`<div class="gcard spcfg"><h3 class="spn" id="spcfgh" tabindex="-1">${esc(T(SPV.grp==='spezial'?'sp.emptySpecialH':'sp.emptyJourneyH'))}</h3><p class="hint spempty">${esc(T(SPV.grp==='spezial'?'sp.emptySpecial':'sp.emptyJourney'))}</p>${SPV.grp==='spezial'&&spCanBuild()?`<button type="button" class="btn pri" data-spfirst="create">${esc(T('sp.create'))}</button>`:`<button type="button" class="btn pri" data-spfirst="reise">${esc(spS('Zur Reise','To the journey'))}</button>`}</div>`;
  const rows=`<div class="tbox">${SPV.grp==='spezial'?spBuildRows()+spPending().map(spPendRow).join(''):''}${list.map(x=>spRow(x,d.c)).join('')}</div>`;
  return`<div class="spset">${cfg}<div class="splist"><h3 class="sph3" id="splisth" tabindex="-1">${esc(stT(['Gegner wählen','Choose opponent']))}</h3><div class="seg tabs" role="group">${['reise','spezial',...(L.fav.length||SPV.grp==='fav'?['fav']:[])].map(k=>`<button type="button" data-spg="${k}" aria-pressed="${SPV.grp==k}"${SPV.grp==k?' class="on"':''}>${esc(k=='reise'?stT(['Reise','Journey']):k==='fav'?T('mk.favs'):stT(['Spezial','Special']))}</button>`).join('')}</div>${rows}${spArchive(arch,d.c)}</div></div>`}
@@ -176,14 +176,19 @@ function spSetup(id){const c=spOpp(id)||spCand();
  SPV.focus=spMobile()&&id==null?2:1;spRender();window.scrollTo(0,0);if(SPV.focus===2)spListFocus()}
 function spMobile(){return!!(window.matchMedia&&window.matchMedia('(max-width:780px)').matches)}
 function spListFocus(){const h=$('splisth');if(!h)return;h.focus({preventScroll:true});h.scrollIntoView({block:'start'});SPV.focus=0}
-function spSetupClose(){const t=SPV.trigger;SPV.d=null;SPV.focus=0;SPV.trigger=null;spRender();try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}}
+function spSetupClose(){const t=SPV.trigger;SPV.d=null;SPV.ask=null;SPV.focus=0;SPV.trigger=null;spRender();try{const b=t&&$('scur').querySelector(`[data-sp="${t}"]`);(b||$('sph')).focus()}catch(e){stErr(e)}}
 
 /* Auswahl darstellen */
 function spRender(){if(view!='spiel')return;renderChars()}
 function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spSide()}catch(e){stErr(e)}
  if(!SPV.sel){el.innerHTML=spMini(chosen()?curChar():null);st.classList.add('hide');st.innerHTML='';el.classList.remove('hide');$('spsetx').classList.add('hide');return}
  const setup=!!SPV.d;el.classList.toggle('hide',setup);st.classList.toggle('hide',!setup);$('spsetx').classList.toggle('hide',!setup);$('so-list').classList.toggle('spsetting',setup);
- if(setup){st.innerHTML=spSetupHTML();spBindSetup(st)}else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
+ if(setup){
+  // Nachgeladene Gegner zeichnen neu. Der Fokus bleibt auf demselben Bedienelement.
+  const f=st.contains(document.activeElement)?document.activeElement:null,key=f&&(f.id?'#'+f.id:Object.entries(f.dataset).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`)[0])
+  st.innerHTML=spSetupHTML();spBindSetup(st)
+  if(key&&!st.contains(document.activeElement))st.querySelector(key)?.focus({preventScroll:true})
+ }else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
 function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;
  if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
  else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc))}})}
@@ -204,10 +209,10 @@ function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').
  st.querySelectorAll('[data-spretry]').forEach(b=>b.onclick=()=>spRetry(b.dataset.spretry));
  // Leere Kategorie: genau eine Hauptaktion – Figur erstellen (Spezial) oder zur Reise.
  st.querySelectorAll('[data-spfirst]').forEach(b=>b.onclick=()=>{if(b.dataset.spfirst==='create'){const r=st.querySelector('[data-spbuild=create]');if(r)spBuildOpen(r)}else goTab('held')});
- st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;d.c=id;SPV.last[SPV.grp]=id;spRender();if(rvAsks(id))return rvOffer(id);
+ st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;d.c=id;SPV.last[SPV.grp]=id;SPV.ask=rvAsks(id)?id:null;spRender();
   const h=$('spcfgh');if(h&&window.matchMedia&&window.matchMedia('(max-width:780px)').matches){h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}else{const x=$('spsetup').querySelector(`[data-spc="${id}"]`);if(x)x.focus()}});
  const go=st.querySelector('[data-sp="go"]');if(go)go.onclick=()=>{const c=spOpp(d.c);if(!spOk(c)||go.disabled)return;spGuard(()=>spStart(c,d.col,d.tc))};
- st.querySelectorAll('[data-rvgo]').forEach(b=>b.onclick=()=>rvOffer(b.dataset.rvgo));st.querySelectorAll('[data-rvoff]').forEach(b=>b.onclick=()=>rvNormal(b.dataset.rvoff));
+ st.querySelectorAll('[data-rvgo]').forEach(b=>b.onclick=()=>{SPV.ask=b.dataset.rvgo;spRender();$('spcfgh').focus()});const ask=st.querySelector('.spcfg:has([data-rv])');if(ask)rvBind(ask,yes=>{const id=SPV.ask;SPV.ask=null;if(yes)return rvReady(id);spRender();$('spsetup').querySelector(`[data-spc="${id}"]`)?.focus()});st.querySelectorAll('[data-rvoff]').forEach(b=>b.onclick=()=>rvNormal(b.dataset.rvoff));
  if(SPV.focus===1){SPV.focus=0;const h=$('spcfgh');if(h)h.focus({preventScroll:true})}}
 /* 02: Laufende Importe aktualisieren, ohne Auswahl, Fokus oder Scrollposition zu verlieren.
    Gleiche Zeilen werden anhand der Bot-ID ersetzt; Statuswechsel (nicht jeder Prozentpunkt) werden angesagt. */

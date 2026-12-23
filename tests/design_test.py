@@ -153,8 +153,18 @@ def audit():
             snippet=lines[line-1].strip()
             yield name,rule,line,snippet[:95]
 
+# Fenster dürfen nur weniger werden. Ziel sind vier: Neue Partie, Person wählen, Bestätigen, Teilen (docs/design.md, „Fenster“).
+WINDOWS=35
+def windows(files):
+    dialogs={(name,i) for name,text in files.items() if name.startswith('src/app/') for i in re.findall(r"hjModal\('(\w+)'",text)}
+    return len(dialogs)+len(re.findall(r'class="(?:cedw|tsheet|zsheet) hide"',files['src/trainer.html']))
+
 def main():
     bad=0
+    count=windows(dict(sources()))
+    if count!=WINDOWS:
+        print(f'{count} statt {WINDOWS} Fenster. '+('Neue Inhalte gehören auf eine Seite.' if count>WINDOWS else 'Bitte WINDOWS senken.'))
+        bad+=1
     for name,rule,line,context in audit():
         print(f'{name}:{line}: {rule} – {context}')
         bad+=1
