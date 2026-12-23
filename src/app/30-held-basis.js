@@ -188,7 +188,7 @@ function hjSkip(c){if(!hjCanSkip(c))return;c.steps.forEach(s=>{if(!HJ.s.done[s.k
 function hjBoost(id){try{const d=HJ.s.duel;return d&&d.bot==id?150*(HJ.s.ngp||0)+(d.rev?100:0):0}catch(e){return 0}}
 function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
  el.querySelector('#hjngp').innerHTML=`<p class="hint">${esc(HJT('ngpq'))}</p><div class="cobtns"><button class="btn pri" id="hjngpy">${esc(HJT('ngpgo'))}</button><button class="btn" id="hjngpn">${esc(HJT('ngpx'))}</button></div>`;
- $('hjngpy').onclick=()=>{HJ.s.journal=hjEntries();HJ.diary=false;Object.assign(HJ.s,{ngp:n,done:{},stars:{},base:{},proofs:{},res:{},skip:{},rev:{},duel:null});hjArm();hjSave();HJ.open=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})};
+ $('hjngpy').onclick=()=>{HJ.s.journal=hjEntries();HJ.diary=false;Object.assign(HJ.s,{ngp:n,done:{},stars:{},base:{},proofs:{},res:{},skip:{},way:{},tries:{},rev:{},duel:null});hjArm();hjSave();HJ.open=null;hjRender();window.scrollTo({top:0,behavior:'smooth'})};
  $('hjngpn').onclick=()=>hjRender()}
 
 /* ---------- Duelle ---------- */
@@ -210,7 +210,7 @@ function hjEnd(){
  if(HJ.s.done[s.k]&&!d.again){hjSave();return}
  let st=won?1+((CO.used||0)==0?1:0)+(coachOn()&&CO.stats&&CO.stats.blun==0?1:0):draw&&need=='face'?1:0;
  {const R=hjReq(s);if(R&&R.miss.length)st=Math.min(st,2)}
- if(HJ.s.done[s.k]){const old=HJ.s.stars[s.k]||0,de=HJ_DE();if(st>old){HJ.s.stars[s.k]=st;HJ.s.xp+=20*(st-old);hjSave();hjToast((de?'Verbessert: ':'Improved: ')+'★'.repeat(st)+(de?' (vorher ':' (before ')+'★'.repeat(old)+')',20*(st-old))}else{HJ.s.xp+=10;hjSave();hjToast((de?'Diesmal ':'This time ')+(st?'★'.repeat(st):(de?'kein Stern':'no star'))+(de?' – dein Bestwert bleibt ':' – your best stays ')+'★'.repeat(old),10)}return}
+ if(HJ.s.done[s.k]){if(won&&HJ.s.way?.[s.k]){delete HJ.s.way[s.k];if(s.reward)HJ.s.title=HL(s,'reward')}const old=HJ.s.stars[s.k]||0,de=HJ_DE();if(st>old){HJ.s.stars[s.k]=st;HJ.s.xp+=20*(st-old);hjSave();hjToast((de?'Verbessert: ':'Improved: ')+'★'.repeat(st)+(de?' (vorher ':' (before ')+'★'.repeat(old)+')',20*(st-old))}else{HJ.s.xp+=10;hjSave();hjToast((de?'Diesmal ':'This time ')+(st?'★'.repeat(st):(de?'kein Stern':'no star'))+(de?' – dein Bestwert bleibt ':' – your best stays ')+'★'.repeat(old),10)}return}
  if(st>(HJ.s.stars[s.k]||0))HJ.s.stars[s.k]=st;
  const xp=won?100+20*st:draw?60:30;
  if(need=='play'||(need=='win'&&won)||need=='face'){
@@ -218,7 +218,7 @@ function hjEnd(){
   (HJ.s.stepHelp||={})[s.k]=(CO.used||0)>0;
   if(need=='face'&&(won||draw)&&s.reward)HJ.s.title=HL(s,'reward');
   hjDone(s,xp,won?HJT('win',{n:nm}):need=='face'?HJT('faced'):HJT('played'));
- }else{HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();hjToast(draw?HJT('drawm'):HJT('lost'),xp)}
+ }else{HJ.s.xp=(HJ.s.xp||0)+xp;const way=wayCount(s,game,side);hjSave();hjToast(way?T('way.open',{n:nm}):draw?HJT('drawm'):HJT('lost'),xp)}
 }
 function hjToast(t,b){let el=$('hjtoast');if(!el){el=document.createElement('div');el.id='hjtoast';el.className='hjtoast';document.body.appendChild(el)}
  if(typeof b!='string'){b=HJ.eloT&&Date.now()-HJ.eloT.ts<5000?HJ.eloT.s:'';HJ.eloT=null}

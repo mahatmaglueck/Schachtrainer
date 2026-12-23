@@ -206,7 +206,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Ist das Ziel Matt, zählt jedes Matt. Prüfungen akzeptieren alle Züge, die das Ziel erfüllen (sichere Felder, geprüfte Abwehr ohne vermeidbaren Damenverlust). Eine Abweichung im Repertoire nennt die verlassene Variante beim Namen.
 - Ab 1.66.0 haben die drei Grundmotive je vier Stellungen pro Farbe. Nach dem Einstieg zuerst unbekannte, danach die am längsten nicht gezeigten Varianten derselben Farbe anbieten. Im Endspiel je erfolgreicher Partie höchstens die Stellung vor dem letzten eigenen Zug werten, innerhalb derselben Übung.
 - Die Trainerprüfung nennt die Bestehensregel. Nach Fehler oder Tipp bleibt „Übungsrunde“ mit einem Hinweis auf den nötigen Neustart bis zum Ende sichtbar. Die nächste Teilaufgabe hat weiterhin ihre eigene Rückmeldung.
-- Trainerprüfungen haben mindestens zwei Varianten mit stabiler ID (`erna-1`, `erna-2` …). Jeder neue Versuch nimmt die nächste Variante. Bei Irina wird die zweite Aufgabe ausdrücklich als „Vergleichsstellung“ angekündigt und erklärt.
+- Trainerprüfungen haben drei Aufgaben und mindestens zwei Varianten mit stabiler ID (`erna-1`, `erna-2` …). Jeder neue Versuch nimmt die nächste Variante.
 
 ### Persönliche Ansprache
 

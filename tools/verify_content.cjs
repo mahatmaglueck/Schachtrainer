@@ -30,7 +30,7 @@ function catalog(){
    if(!(i%2)&&goal!=='hold')add(g.fen(),u,30,id)
    move(g,u)
   }
-  if(goal==='mate')assert.ok(g.in_checkmate(),id)
+  if(/^mate/.test(goal))assert.ok(g.in_checkmate(),id)
   if(reply)move(g,reply)
  }
  for(const o of bank('52b-offen-daten','OPEN_MORE')){
@@ -38,7 +38,7 @@ function catalog(){
   const g=new Chess(o.fen);move(g,o.wrong);if(o.reply)move(g,o.reply)
  }
  for(const e of bank('13-endspiele','ENDG')){
-  const g=new Chess();assert.ok(g.load(e.fen)&&g.moves().length,e.id)
+  for(const fen of [e.fen,...e.more||[]]){const g=new Chess();assert.ok(g.load(fen)&&g.moves().length,e.id+' '+fen)}
  }
  return [...rows.values()]
 }

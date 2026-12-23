@@ -34,7 +34,7 @@ function hjStepSkill(s){
  if(t.type==='count'&&t.th?.length)return t.th.map(k=>tvTheme(k)).join(' · ')
  if(t.type==='count'&&t.m==='own')return T('own.title')
  if(t.type==='count'&&t.m==='line'){const r=t.rep!=null&&REP[t.rep];return r?trRaw(r.line.name):T('journey.skill.line')}
- if(t.type==='duel'&&(t.need==='win'||t.need==='face'&&HJ.s.res?.[s.k]==='win')){const c=CHARS.find(x=>x.id===t.bot);return c?T('journey.skill.duel',{n:c.n}):null}
+ if(t.type==='duel'&&!HJ.s.way?.[s.k]&&(t.need==='win'||t.need==='face'&&HJ.s.res?.[s.k]==='win')){const c=CHARS.find(x=>x.id===t.bot);return c?T('journey.skill.duel',{n:c.n}):null}
  return null
 }
 // true: ohne Hilfe, false: mit Hilfe, null: kein Einzelnachweis (älterer Spielstand)
@@ -79,7 +79,7 @@ function hjEntries(){
  for(const s of HSTEPS){
   if(!HJ.s.done[s.k]||HJ.s.skip[s.k])continue
   const result=HJ.s.res[s.k]
-  const won=s.task.type==='duel'&&(s.task.need==='win'||result==='win'||(s.task.need==='play'&&HJ.s.stars[s.k]>0))
+  const won=s.task.type==='duel'&&!HJ.s.way?.[s.k]&&(s.task.need==='win'||result==='win'||(s.task.need==='play'&&HJ.s.stars[s.k]>0))
   entries[s.k]={won:!!(entries[s.k]?.won||won),result}
  }
  return entries
