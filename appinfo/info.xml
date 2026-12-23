@@ -44,7 +44,7 @@
 
 **Languages:** fully translated into 11 languages – English, German, French, Spanish, Portuguese, Russian, Dutch, Italian, Polish, Chinese (Simplified) and Japanese, including the story. Admins can improve translations in the settings and suggest them to the project.
 
-**External services:** your browser contacts Lichess (lichess.org) and Chess.com (api.chess.com) only when you import games, show your public ratings or sign in with Lichess. The Lichess access is stored encrypted in your Nextcloud.
+**External services:** your browser contacts Lichess (lichess.org) and Chess.com (api.chess.com) only when you import games, show your public ratings, sign in with Lichess or play a live game there. The Lichess access is stored encrypted in your Nextcloud.
 
 Runs without Docker. Optionally connect a **Schachtrainer Engine** (Docker/AppAPI, on this or another server) for human-like opponents (Maia) and opponents built from real players.
 

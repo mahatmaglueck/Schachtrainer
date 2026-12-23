@@ -30,8 +30,8 @@ function charBook(c){
 const TABS={heute:['heute'],train:['study','training','auto','man','taktik','endspiel','game','gegner'],spielen:['spiel'],held:['held','mini'],trainer:['coach']};
 const LVIEWS=['auto','man','taktik','endspiel'],UVIEWS=['game','gegner'];
 const tabOf=v=>Object.keys(TABS).find(t=>TABS[t].includes(v))||'train';
-const EXTM=['study','prep','tactic','endg','match','discuss','gm'];
-function extG(){if(mode==='gm')return GMR.g;if(mode==='discuss')return RN.g;return mode==='study'?STUDY.g:mode=='prep'?PR.g:mode=='tactic'?(TC.vg||TC.g):mode=='endg'?EG.g:mode=='match'?MT.g:null}
+const EXTM=['study','prep','tactic','endg','match','discuss','gm','lichess'];
+function extG(){if(mode==='lichess')return LG.g;if(mode==='gm')return GMR.g;if(mode==='discuss')return RN.g;return mode==='study'?STUDY.g:mode=='prep'?PR.g:mode=='tactic'?(TC.vg||TC.g):mode=='endg'?EG.g:mode=='match'?MT.g:null}
 function subSel(){
  const k=view=='auto'||view=='man'?'open':view;
  document.querySelectorAll('.tsub button').forEach(b=>b.classList.toggle('on',(b.dataset.l||b.dataset.u)==k));
@@ -78,13 +78,13 @@ function extRow(a,b,primary='b'){
  $('prepa').classList.toggle('pri',primary==='a')
  $('prepb').classList.toggle('pri',primary==='b')
  $('preprow').classList.remove('hide');$('prepa').textContent=a;$('prepb').textContent=b;const sh=$('prepshare');if(sh){sh.classList.toggle('hide',!(mode=='tactic'&&window.__SERVER));sh.onclick=()=>{try{soShareOpen()}catch(e){stErr(e)}}}}
-$('prepa').onclick=()=>{if(mode==='study')return studyA();if(mode=='match'&&rnMatch(MT.d))return rnOpen('match-'+MT.id);if(mode=='match'&&mtHasBar())mtPanel('end');else if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};
-$('prepb').onclick=()=>{if(mode==='study')return studyNext();if(mode=='match'&&mtHasBar())mtPanel('share');else if(mode=='match')mtCopy();else if(mode=='prep')prepB();else if(mode=='tactic')tacB();else if(mode=='endg')endB()};
+$('prepa').onclick=()=>{if(mode==='lichess')return lgA();if(mode==='study')return studyA();if(mode=='match'&&rnMatch(MT.d))return rnOpen('match-'+MT.id);if(mode=='match'&&mtHasBar())mtPanel('end');else if(mode=='match')mtResign();else if(mode=='prep')prepA();else if(mode=='tactic')tacA();else if(mode=='endg')endA()};
+$('prepb').onclick=()=>{if(mode==='lichess')return lgB();if(mode==='study')return studyNext();if(mode=='match'&&mtHasBar())mtPanel('share');else if(mode=='match')mtCopy();else if(mode=='prep')prepB();else if(mode=='tactic')tacB();else if(mode=='endg')endB()};
 function extEnter(m){clearTacticTools();if(m!='tactic')$('tacrate').classList.add('hide');mode=m;reqId++;thinking=false;busy=false;game=null;sel=null;hintSq=errSq=null;
  ['colrow','drillrow','playrow','promo','nav'].forEach(x=>$(x).classList.add('hide'));$('confirm').classList.add('hide');msg('');trace('')}
 function extArrows(){return mode==='gm'?gmArrows():mode=='prep'?prepArrows():mode=='tactic'?tacArrows():mode=='endg'?endArrows():[]}
-function extTap(n){if(mode==='gm')return gmTap(n);if(mode==='study')return studyTap(n);if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
-function extCard(){if(mode==='gm')return gmCard();if(mode==='discuss')return rnCard();if(mode==='study')return studyCard();if(mode!='tactic')$('tacrate').classList.add('hide');if(mode=='match')return mtCard();if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
+function extTap(n){if(mode==='lichess')return lgTap(n);if(mode==='gm')return gmTap(n);if(mode==='study')return studyTap(n);if(mode=='match')return mtTap(n);if(mode=='prep')prepTap(n);else if(mode=='tactic')tacTap(n);else if(mode=='endg')endTap(n)}
+function extCard(){if(mode==='lichess'){$('tacrate').classList.add('hide');return lgCard()}if(mode==='gm')return gmCard();if(mode==='discuss')return rnCard();if(mode==='study')return studyCard();if(mode!='tactic')$('tacrate').classList.add('hide');if(mode=='match')return mtCard();if(mode=='prep')prepCard();else if(mode=='tactic')tacCard();else if(mode=='endg')endCard()}
 // Bei einer Umwandlung fragt das Brett nach der Figur (bdPromo) und tippt danach mit ihr noch einmal auf dasselbe Feld.
 function extSel(n,g=extG()){bdPromoEnd();const pro=BD.pro;BD.pro=null;const p=g.get(n);if(p&&p.color==g.turn()){sel=sel==n?null:n;draw();return null}if(!sel)return null;const mv=g.moves({square:sel,verbose:true}).find(m=>m.to==n&&(!pro||m.promotion===pro));if(!mv){sel=null;draw();return null}if(mv.promotion&&!pro){const from=sel;draw();bdPromo(n,g.turn(),k=>{sel=from;BD.pro=k;try{extTap(n)}finally{BD.pro=null}});return null}const u=sel+n+(mv.promotion||'');sel=null;return{u,mv}}
 function weighted(list){const tot=list.reduce((a,x)=>a+x[1],0);let r=Math.random()*tot;for(const[u,w]of list){r-=w;if(r<=0)return u}return list[0][0]}

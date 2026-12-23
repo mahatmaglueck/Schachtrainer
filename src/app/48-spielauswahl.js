@@ -314,7 +314,7 @@ function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sph').textContent=T(SPV.tab==='friends'?'mt.tab':'tab.play');
-  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm');$('so-friends').classList.toggle('hide',mode!='match');$('so-add').classList.add('hide')}}
+  if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm'||mode==='lichess');$('so-friends').classList.toggle('hide',mode!='match');$('so-add').classList.add('hide')}}
  try{syncTopAction()}catch(e){stErr(e)}}
 $('spback').onclick=spBack;$('spsetx').onclick=spSetupClose;
 

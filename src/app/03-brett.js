@@ -197,7 +197,7 @@ function moveNow(){
  if(mode=='game'){if(GV.sub=='drill'){const d=GV.drill;return{key:'gd'+GV.id+(d?d.n:''),n:d&&d.solved?1:0,u:d&&d.u?d.u:null}}return{key:'g'+GV.id,n:GV.i,u:null}}
  if(mode=='play'&&game){const h=game.history({verbose:true});return{key:'p'+mode+line.name,n:h.length,u:h.length?h[h.length-1].from+h[h.length-1].to:null}}
  if(EXTM.includes(mode)){const g=extG();if(g){const seq=g.history({verbose:true}).map(m=>m.from+m.to);
-  return{key:'x'+mode+(mode=='tactic'?(TC.p?TC.p.fen:''):mode=='endg'?EG.i:mode=='match'?MT.id:PR.mode),n:seq.length,u:seq[seq.length-1]||null,seq}}}
+  return{key:'x'+mode+(mode=='tactic'?(TC.p?TC.p.fen:''):mode=='endg'?EG.i:mode=='match'?MT.id:mode==='lichess'?LG.id:PR.mode),n:seq.length,u:seq[seq.length-1]||null,seq}}}
  return{key:mode+line.name,n:ply,u:null};
 }
 function animate(B){

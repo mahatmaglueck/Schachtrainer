@@ -1814,7 +1814,7 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 .spOrder,.spGames{list-style:none;margin:var(--sp-3) 0;padding:0;display:grid;gap:var(--sp-2)}.spOrder li{display:flex;align-items:center;gap:var(--sp-2);background:var(--card);border-radius:var(--r-l);padding:var(--sp-2) var(--sp-3);box-shadow:var(--sh-1)}.spOrder li>span{flex:1;min-width:0;overflow-wrap:anywhere}.spOrder small{display:block;color:var(--mute)}
 #spPlatw .spOrder .btn{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.spOrder .ic{width:20px;height:20px}.spUp{transform:rotate(180deg)}
 .spAdd{display:grid;gap:var(--sp-3);max-width:480px}.spAdd label{display:grid;gap:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}.spAdd input{min-height:44px;font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}.spAdd .hint:empty{display:none}
-:is(#spPerson,#spPlatw) :is(.btn.pri,#spAllGames){min-height:48px;width:min(100%,480px);display:flex;align-items:center;justify-content:center;text-decoration:none}
+:is(#spPerson,#spPlatw) :is(.btn.pri,a.btn,#spAllGames){min-height:48px;width:min(100%,480px);display:flex;align-items:center;justify-content:center;text-decoration:none}
 .spGames{max-width:480px}.spGames li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
 /* Reise: Karte oben, darunter dieselben Reihen wie auf „Heute“ */
 .hview:has(#hjAtlas,.jrBook){max-width:1160px}.hview .trHead h2{outline:0}
@@ -2050,6 +2050,15 @@ body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
 /* Mit Lichess verbinden (69-lichess.js) */
 #liBox{display:grid;justify-items:start;gap:var(--sp-2)}#liBox p,#liMsg{margin:0}#liBox .btn,#liLink:not(.hide){display:inline-flex;align-items:center;min-height:44px}#liMsg:not(:empty){margin-top:var(--sp-2);color:var(--ink)}#liLink{margin-top:var(--sp-2);text-decoration:none}#liLink+label{margin-top:var(--sp-4)}
+/* Live-Partie gegen Lichess-Gegner (70-lichess-partie.js) */
+.lgBar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-height:44px;padding:0 var(--sp-2)}.lgBar>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lgBar small{color:var(--mute)}
+.lgCol{display:inline-block;width:12px;height:12px;margin-right:var(--sp-2);border-radius:50%;border:1px solid var(--mute);background:var(--art-white)}.lgCol.b{background:var(--art-black)}
+.lgClock{flex:none;min-width:76px;padding:var(--sp-1) var(--sp-3);border-radius:var(--r-s);background:var(--surf);font-size:var(--fs-xl);font-weight:var(--fw-b);font-variant-numeric:tabular-nums;text-align:right}.lgBar.run .lgClock{background:var(--action);color:var(--action-ink)}.lgClock.low{box-shadow:inset 0 0 0 2px var(--bad)}
+#lgBody{display:grid;gap:var(--sp-3);max-width:480px}#lgForm{display:grid;gap:var(--sp-3)}#lgBody :is(p,.seg){margin:0}#lgBody :is(.btn,.chip,.seg button){min-height:44px}#lgBody a.btn{display:inline-flex;align-items:center;justify-self:start;text-decoration:none}#lgBody .btn.pri{min-height:48px}.lgTc{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.lgTc .chip{min-width:64px;justify-content:center}
+.lgName{display:grid;gap:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}.lgName input{min-height:44px;font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);padding:0 var(--sp-3)}.lgRated{display:flex;align-items:center;gap:var(--sp-2);min-height:44px}#lgNote:empty{display:none}.lgWait{font:var(--fw-r) var(--fs-xl)/1.3 var(--font-story)}
+#lgSite{display:inline-flex;align-items:center;min-height:44px;margin-top:var(--sp-2);text-decoration:none}
+body:has(#lgBot:not(.hide)) #preprow button{min-height:44px}
+.bwrap:has(>#lgTop:not(.hide))>.zeval{display:none}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

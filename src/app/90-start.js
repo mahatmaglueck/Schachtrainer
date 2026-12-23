@@ -1,5 +1,5 @@
 {const b=document.getElementById('zshare');if(b&&window.__SERVER){b.classList.remove('hide');b.onclick=()=>{soShareOpen().catch(e=>{stErr(e);rnError()})}}}
-function setView(v){try{pgClear();zenOff()}catch(e){stErr(e)}return setView0(v)}
+function setView(v){if(lgBlocks())return;try{pgClear();zenOff()}catch(e){stErr(e)}return setView0(v)}
 function setView0(v){
  if(view==='endspiel'&&timedEnd)timedLeave()
  if(epRun&&v!=='taktik'){
@@ -82,3 +82,4 @@ if(location.hash.startsWith('#review=')){
  history.replaceState(null,'',location.pathname+location.search)}catch(e){stErr(e)}},400)}
 // Zurück von der Anmeldung bei Lichess (69-lichess.js)
 liReturn().catch(stErr)
+lgResume()

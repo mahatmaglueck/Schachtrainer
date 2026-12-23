@@ -73,7 +73,7 @@ module.exports=async function play(browser,out){
    // 5 · Rivale fragt zuerst, die Absage nimmt ihm den Vorrang
    await card('bot-ben').click();await p.locator('.rvAsk [data-rvno]').click();await p.locator('#spsetx').click();assert.equal(await card('bot-ben').locator('.hot').count(),0);assert.equal(await card('bot-kai').locator('.hot').count(),1)
    // 6 · Freunde: Person als Seite mit Bilanz und Weg zur Plattform. Namen bleiben Text.
-   await mark();await card('friend-lichess:schachfuchs').click();const a=p.locator('#spPerson a.btn');assert.equal(await a.getAttribute('href'),'https://lichess.org/?user=schachfuchs#friend');assert.match(await a.getAttribute('rel'),/noopener/);assert.deepEqual(await bad(),[],'Person bei '+at)
+   await mark();await card('friend-lichess:schachfuchs').click();const a=p.locator('#spPerson a.btn');assert.equal(await a.getAttribute('href'),'https://lichess.org/?user=schachfuchs#friend');assert.match(await a.getAttribute('rel'),/noopener/);assert.equal(await p.locator('#spPerson .btn.pri').count(),1);assert.ok(await p.locator('#spLive').isVisible(),'Lichess-Gegner lassen sich hier herausfordern');assert.deepEqual(await bad(),[],'Person bei '+at)
    await p.locator('#spPerson .pgBack').click();await same('friend-lichess:schachfuchs')
    await mark();await card('friend-nc:bernd').click();await p.locator('#spChallenge').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click();await p.locator('#spPerson .pgBack').click();await same('friend-nc:bernd')
    await mark();await card('invite').click();await p.locator('#mtq').waitFor();assert.equal(await p.locator('#so-friends [data-m]').count(),3);await p.locator('#spsetx').click();await same('invite')
@@ -90,7 +90,8 @@ module.exports=async function play(browser,out){
    // Finger: kurzes Wischen ordnet nicht, erst Halten hebt die Karte an
    const finger=hold=>p.evaluate(async hold=>{const el=document.querySelector('#spPlat .tdShelf'),a=el.querySelector('[data-td=plat-chesscom]').getBoundingClientRect(),b=el.querySelector('[data-td=plat-lichess]').getBoundingClientRect(),t=el.querySelector('[data-td=plat-chesscom]'),f=(n,x)=>t.dispatchEvent(new PointerEvent(n,{bubbles:true,pointerId:7,pointerType:'touch',button:n==='pointerdown'?0:-1,clientX:x,clientY:a.top+30}));f('pointerdown',a.left+30);if(hold)await new Promise(r=>setTimeout(r,420));f('pointermove',a.left+60);f('pointermove',b.right-10);f('pointerup',b.right-10);await new Promise(r=>setTimeout(r,60))},hold)
    await finger(false);assert.deepEqual((await order()).slice(0,2),['plat-chesscom','plat-lichess'],'Wischen ordnet nicht');await finger(true);assert.deepEqual((await order()).slice(0,2),['plat-lichess','plat-chesscom'],'Halten und Ziehen ordnet')
-   await card('plat-lichess').click();assert.deepEqual(await p.evaluate(()=>__open.map(a=>[a[0],a[1],/noopener/.test(a[2])])),[['https://lichess.org/','_blank',true]])
+   await card('plat-lichess').click();await p.locator('#lgBody').waitFor();assert.equal(await p.evaluate(()=>__open.length),0,'Lichess öffnet die eigene Seite');await p.keyboard.press('Escape')
+   await card('plat-chesscom').click();assert.deepEqual(await p.evaluate(()=>__open.map(a=>[a[0],a[1],/noopener/.test(a[2])])),[['https://www.chess.com/play/online','_blank',true]])
    await card('plus').click();await p.locator('[data-del]').click();await p.keyboard.press('Escape');assert.equal((await order()).includes('plat-own'),false)
    if(out)await p.screenshot({path:path.join(out,`spielen-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
    assert.deepEqual(errors,[])

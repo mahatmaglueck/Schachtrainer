@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=4c0f9063ad">
+<link rel="stylesheet" href="__STCSS__?v=9f05779a10">
 </head><body><main>
 
 <div class="head" id="head">
@@ -114,7 +114,9 @@
   <nav class="pvcrumb hide" id="spcrumb" aria-label="Zur Spielauswahl"><button type="button" class="pvlink" id="spback">Zur Spielauswahl</button></nav>
   <div class="ztop otop"><div class="ztitle" id="otitle"></div></div>
   <div class="zeval"><div class="zevalbar"><i id="oprog"></i></div><span id="oprogtx"></span></div>
+  <div class="lgBar hide" id="lgTop"></div>
   <div class="bbox"><div class="board" id="board" aria-label="Schachbrett"></div><svg class="ov" id="ov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
+  <div class="lgBar hide" id="lgBot"></div>
   <div class="legend hide" id="legend"><span><i data-ui="error"></i>greift an / kontrolliert</span><span><i data-ui="success"></i>deckt</span><span><i class="dash"></i>Plan</span><span><i class="ring"></i>Schlüsselfeld</span></div>
   <div class="legend hide" id="glegend"><span><i data-ui="error"></i>dein Zug</span><span><i data-ui="success"></i>besser</span></div>
   <div class="ztl vnav" id="nav"><button class="zarr" id="bf" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="bp" aria-label="Zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="otrack"></div><span class="vlbl" id="vlbl"></span><button type="button" class="btn pri navnext hide" id="navnext"></button><button class="zarr" id="bn" aria-label="Weiter"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="bl" aria-label="Zur aktuellen Stellung"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
@@ -2184,8 +2186,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:e69e08c0d6-->
-<script nonce="__NONCE__" src="__STJS__?v=c280edd8ce"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:6e1dcdde41-->
+<script nonce="__NONCE__" src="__STJS__?v=4e9e921056"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){
