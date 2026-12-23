@@ -82,8 +82,7 @@ function renderBuild(){try{engHint()}catch(e){stErr(e)}const b=SP.bots.filter(x=
 
 
 
-$('cedx').onclick=$('cedno').onclick=closeEditor;$('cedok').onclick=saveEditor;$('ceddel').onclick=resetEditor;
-$('ced').onclick=e=>{if(e.target.id=='ced')closeEditor()};
+$('cedno').onclick=closeEditor;$('cedok').onclick=saveEditor;$('ceddel').onclick=resetEditor;
 function sfMove(fen,skill,ms){
  const job=SF.q.then(async()=>{const ok=await sfInit();if(!ok)return null;
   return await new Promise(res=>{const to=setTimeout(()=>SF.w.postMessage('stop'),ms+4000);

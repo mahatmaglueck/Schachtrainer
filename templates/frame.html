@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=eb810465bb">
+<link rel="stylesheet" href="__STCSS__?v=6367aa2910">
 </head><body><main>
 
 <div class="head" id="head">
@@ -57,10 +57,13 @@
 </div>
 
 <div id="tview" class="tview hide">
- <button type="button" class="trow tvgames" id="tvgames"></button>
+ <div id="tvgrid"></div>
+ <div id="prTabs"></div>
+ <div id="prMine"></div>
+ <div id="prTrain"></div>
  <div id="tvDevelopment"></div>
+ <div id="prCoach"></div>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
-  <nav class="pvcrumb" aria-label="Brotkrume"><button type="button" class="pvlink" id="pvback">Profil</button><span aria-hidden="true">/</span><span>Meine Partien</span></nav>
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
   <p class="pvlead hide" id="pvlead"><b>Lerne aus deinen eigenen Partien.</b> Dein Trainer erkennt darin wiederkehrende Fehler und wählt passende Übungen für dich.</p>
   <div class="gcard pvacc" id="pvacc">
@@ -71,6 +74,9 @@
   </div>
   <div id="pvlist"></div>
  </section>
+ <!-- Bausteine, die Karten für die Dauer ihrer Seite ausleihen (prCardOpen) -->
+ <div id="prStore" hidden>
+ <div id="tvStats"></div><div id="prCloud"></div>
  <div id="tvcosel" class="tvcosel"></div>
  <div id="tvhello"></div>
  <details id="tvtro"></details>
@@ -78,6 +84,7 @@
  <div class="tvgrid">
   <div class="tvnetw"><svg id="tvnet" viewBox="-215 -150 430 300" role="img" aria-label="Skill-Netz"></svg><p class="hint" id="tvnote"></p><div id="tvprog"></div></div>
   <div><details id="tvBreakdown"><summary data-i18n="profile.skills"></summary><div class="tvmini" id="tvskills"></div><div class="seg sub" id="tvf"><button data-i18n="tv.net.open" data-f="open">Eröffnung</button><button data-i18n="tv.net.mid" data-f="mid">Mittelspiel</button><button data-i18n="tv.net.end" data-f="end">Endspiel</button><button data-i18n="tv.net.tac" data-f="tac">Taktik</button><button data-i18n="tv.net.safe" data-f="safe">Sicherheit</button></div><div id="tvlist"></div></details></div>
+ </div>
  </div>
 </div>
 <div id="hview" class="hview hide"></div>
@@ -213,8 +220,8 @@
  <div class="gsec"><h3 class="gl-h">Eigenen Gegner anlegen</h3><p class="hint">Name, Emoji, Elo, Lieblingseröffnungen und Sprüche frei wählen.</p><button class="btn pri" id="newchar2">Eigenen Gegner anlegen</button></div>
 </div></div>
 <div id="tsheet" class="tsheet hide" role="dialog" aria-label="Trainer"><div class="tsh"><b id="ttitle">Trainer</b><button class="zbtn" id="tclose" aria-label="Schließen"><span data-symbol="x"></span></button></div><div id="tbody" class="tbody"></div><div class="tin"><input id="tq" placeholder="Frag den Trainer …" maxlength="500"><button class="btn pri" id="tsend">Senden</button></div></div>
-<div id="impw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="imptitle"><div class="ced">
- <div class="ced-h"><b id="imptitle">Partien importieren</b><button class="zbtn" id="impx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
+<section id="impw" class="pg hide" aria-labelledby="imptitle"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="impx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="imptitle">Partien importieren</h2>
  <div class="ced-b">
  <div id="gt-acc" class="hide">
   <div class="gsec">
@@ -255,7 +262,7 @@
   </div>
  </div>
  </div>
-</div></div>
+</div></section>
 <div id="ngw" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="ngtitle"><div class="ced ngd">
  <div class="ced-h"><b id="ngtitle">Neue Partie</b><button class="zbtn" id="ngx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
  <div class="ced-b">
@@ -286,8 +293,8 @@
  <div class="ced-b"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div></div>
  <div class="ced-f"><button class="btn" id="cowoff">Ohne Trainer</button></div>
 </div></div>
-<div id="ced" class="cedw hide" role="dialog" aria-modal="true" aria-labelledby="cedtitle"><div class="ced">
- <div class="ced-h"><b id="cedtitle">Gegner bearbeiten</b><button class="zbtn" id="cedx" aria-label="Schließen"><span data-symbol="x"></span></button></div>
+<section id="ced" class="pg hide" aria-labelledby="cedtitle"><div class="pgIn">
+ <button type="button" class="btn pgBack" id="cedx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="cedtitle">Gegner bearbeiten</h2>
  <div class="ced-b">
   <div class="ced-row"><label data-ui="short">Emoji<input id="cede" maxlength="4"></label><label data-ui="grow">Name<input id="cedn" maxlength="30"></label><label data-ui="wide">Elo<input id="cedelo" type="number" min="400" max="2800" step="50"></label></div>
   <label>Beschreibung<textarea id="cedd" rows="2" maxlength="300"></textarea></label>
@@ -298,7 +305,7 @@
  </div>
  <p class="msg bad" role="alert" id="cedmsg"></p>
  <div class="ced-f"><button class="btn" id="ceddel">Zurücksetzen</button><span data-ui="grow"></span><button class="btn" id="cedno">Abbrechen</button><button class="btn pri" id="cedok">Speichern</button></div>
-</div></div>
+</div></section>
 </main>
 <script nonce="__NONCE__">/* ===== Server-Modus: Claude über den eigenen Server (API-Schlüssel bleibt auf dem Server) ===== */
 window.__SERVER = true;
@@ -2189,8 +2196,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:9ac535075e-->
-<script nonce="__NONCE__" src="__STJS__?v=1ec5ada189"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:3daecc2b3d-->
+<script nonce="__NONCE__" src="__STJS__?v=96bec11a43"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

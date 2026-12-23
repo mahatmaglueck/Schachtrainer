@@ -14,6 +14,7 @@ function tdArt(a){
  // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
  if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
  if(a.scene)return `<span class="tdArt tdPic" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true"></span>`
+ if(a.n!=null&&a.n!=='')return `<span class="tdArt tdBig" aria-hidden="true">${icon(a.ic)}<b>${esc(a.n)}</b></span>`
  return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
 }
 function tdCard(x){

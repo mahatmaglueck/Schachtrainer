@@ -33,7 +33,7 @@ async function loadList(reset){
   if(reset)L.show=3
   $('glmsg').textContent=L.total?'':L.source?stT(['Für diese Quelle gibt es noch keine Partien.','There are no games from this source yet.']):''}
  catch(e){if(request!==L.request)return;$('glmsg').textContent=stT(['Liste nicht verfügbar: {e}. Eine PGN kannst du trotzdem analysieren.','List not available: {e}. You can still analyse a PGN.']).replace('{e}',e.message)}
- L.busy=false;renderList();pvEmpty();try{tvGamesRow()}catch(e){stErr(e)}
+ L.busy=false;renderList();pvEmpty();
 }
 /* Leere Liste: Hinweis in der Liste, Filter ohne Treffer setzt man mit „Alle anzeigen“ zurück */
 function pvEmpty(){

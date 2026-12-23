@@ -3,12 +3,12 @@
 function zAsk(q){GV.sub='review';if(Z.open&&Z.mode=='puzzle'){GV.i=P.k;if(P.state=='try'&&q)q='(Puzzle-Modus: Ich suche gerade selbst den besten Zug. Verrate die Lösung nicht, gib mir nur einen Denkanstoß.) '+q}else GV.i=Z.open?(Z.st=='view'?Z.i:Z.k):GV.i;ask(q)}
 function gTab(tb){
  $('gt-list').classList.remove('hide');$('zmenu').classList.add('hide');
- if(tb=='list'){$('impw').classList.add('hide');document.body.classList.remove('modal-on');return}
+ if(tb=='list'){$('impw').__close?.();return}
  if(tb=='imp')tb='pgn' // alte Sprungziele: PGN-Import
  $('gt-imp').classList.toggle('hide',tb!='pgn');$('gt-acc').classList.toggle('hide',tb!='acc');$('gt-exp').classList.toggle('hide',tb!='exp');$('gt-sync').classList.toggle('hide',tb!='sync');
  $('imptitle').textContent=tb=='sync'?T('menu.sync'):tb=='pgn'?stT(['PGN einfügen oder Datei öffnen','Paste PGN or open a file']):tb=='acc'?stT(['Spielkonten','Game accounts']):'Partien exportieren';
  if(tb=='sync')syncOpen();
- $('impw').classList.remove('hide');document.body.classList.add('modal-on');
+ pgBind($('impw'),document.activeElement,null,$('impx'))
  if(tb=='pgn'){$('gerr').textContent='';setTimeout(()=>$('gpgn').focus(),0)}
  if(tb=='acc'){$('glsetmsg').textContent='';setTimeout(()=>$('gli').focus(),0)}
 }
@@ -98,7 +98,7 @@ $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet(
  }
  if($('zmenub'))$('zmenub').onclick=e=>{e.stopPropagation();const gm=!$('gmain').classList.contains('hide');['zsolvet','zflip','zlog'].forEach(id=>$(id).classList.toggle('hide',!gm));$('zexpo').classList.toggle('hide',gm||view=='spiel'||view=='gegner');$('zmenu').classList.toggle('hide')};
  document.addEventListener('click',e=>{if(!e.target.closest('#zmenu')&&!e.target.closest('#zmenub,#zmore'))$('zmenu').classList.add('hide')});
- $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');$('impx').onclick=()=>gTab('list');$('impw').onclick=e=>{if(e.target.id=='impw')gTab('list')};
+ $('zsync').onclick=()=>gTab('sync');if(typeof api!='function')$('zsync').classList.add('hide');$('zexp').onclick=()=>gTab('exp');
  $('zflip').onclick=()=>{Z.flip=!Z.flip;Z.prev=null;$('zmenu').classList.add('hide');renderZen()};
  $('zlog').onclick=()=>sheet('zlogsheet');
  document.querySelectorAll('.zclose').forEach(b=>b.onclick=()=>sheet(null));

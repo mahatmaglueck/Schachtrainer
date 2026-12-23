@@ -99,11 +99,12 @@ function trainingCalendar(el){
   for(const game of HJ.s.eloH||[])add(game.t,'tab.play')
   const rows=[...activities].map(([key,count])=>`<li>${esc(T(key))} · ${count}</li>`).join('')
   const status=+cell.dataset.heat?T('train.units')+' · '+cell.dataset.heat+(+cell.dataset.heat===4?'+':''):T('train.rest')
-  const dlg=hjModal('trainingDetail',esc(cell.title.split(' · ')[0]),`<p>${esc(status)}</p>${rows?'<ul>'+rows+'</ul>':''}`)
-  const close=dlg.querySelector('[data-x]'),hide=close.onclick
-  close.onclick=()=>{hide();details.focus()}
-  dlg.onkeydown=e=>{if(e.key==='Escape')close.click()}
-  close.focus()
+  // Der Tag steht direkt unter dem Kalender. Ein zweiter Druck räumt ihn weg.
+  let box=el.querySelector('.trDay')
+  if(!box){box=document.createElement('div');box.className='trDay';box.setAttribute('role','status');el.querySelector('.trainingYear').append(box)}
+  const same=box.dataset.day===String(day)&&box.childElementCount
+  box.dataset.day=day
+  box.innerHTML=same?'':`<b>${esc(cell.title.split(' · ')[0])}</b><p>${esc(status)}</p>${rows?'<ul>'+rows+'</ul>':''}`
  }
  grid.onclick=e=>{
   const cell=e.target.closest('[data-day]')
@@ -256,7 +257,7 @@ function trainingRender(el,{tasks,co,first,mins,say,date,scene,av}){
  <section id="trainingFree"><h3 tabindex="-1" id="trainingFreeH">${esc(T('class.practice'))}</h3>${lpOptions()}
  ${groups}</section>`
  lpOptionsBind(el)
- $('classWeek').onclick=()=>trainingCalendar(hjModal('classYear',esc(T('class.calendar')),trainingHero()))
+ $('classWeek').onclick=()=>trainingCalendar(hjPage('classYear',esc(T('class.calendar')),trainingHero(),null,T('tab.train')))
  stgApply()
  if($('bellPractice'))$('bellPractice').onclick=()=>{
   const item=bellPractice

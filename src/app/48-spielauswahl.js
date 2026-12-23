@@ -130,7 +130,7 @@ function spCanBuild(){return stgCur()>=STG_EL['.tsub [data-u="gegner"]']}
 function spBuildRows(){
  const locked=!spCanBuild()
  return [['import','link'],['create','plus']].map(([key,symbol])=>
-  `<button type="button" class="trow sprow" data-spbuild="${key}" aria-haspopup="dialog"${locked?' disabled':''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.'+key))}</b><small>${locked?icon('lock')+' '+esc(T('sp.buildLocked')):esc(key==='import'?spEngNote():T('sp.createHint'))}</small></span></button>`).join('')
+  `<button type="button" class="trow sprow" data-spbuild="${key}"${key==='import'?' aria-haspopup="dialog"':''}${locked?' disabled':''}><span class="oav">${icon(symbol)}</span><span class="tgh"><b>${esc(T('sp.'+key))}</b><small>${locked?icon('lock')+' '+esc(T('sp.buildLocked')):esc(key==='import'?spEngNote():T('sp.createHint'))}</small></span></button>`).join('')
 }
 // 1.76.0 (04): Engine-Zustand am Import – geprüft, eingerichtet, nicht eingerichtet, Prüfung fehlgeschlagen.
 function spEngNote(){return SPV.eng==='off'?T('sp.engOff'):SPV.eng==='checking'?T('sp.engCheck'):SPV.eng==='fail'?T('sp.engFail'):'Lichess · Chess.com'}
@@ -145,9 +145,7 @@ function spBuildOpen(button){
   return
  }
  if(action==='create'){
-  openEditor(null)
-  hjBindDialog($('ced'),button,()=>{SP.edit=null;back()},$('cedx'))
-  $('cedn').focus()
+  openEditor(null,button,back)
   return
  }
  // Dasselbe Formular wie in der Vorbereitung, einschließlich Baufortschritt.

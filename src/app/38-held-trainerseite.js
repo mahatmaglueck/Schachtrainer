@@ -1,11 +1,11 @@
 /* ================= Trainer-Seite: alles als kompakte Kacheln mit Popup ================= */
-function tvPop(title,nodes,after,origin){let w=$('tvpw');if(!w){w=document.createElement('div');w.id='tvpw';w.className='cedw';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');document.body.appendChild(w)}
- w.innerHTML=`<div class="ced hjmod tvpop"><div class="ced-h"><b>${title}</b><button class="btn" data-x="1" aria-label="${esc(HJT('close'))}">${icon('x')}</button></div><div class="ced-b"></div></div>`;
- const body=w.querySelector('.ced-b'),back=[];nodes.filter(Boolean).forEach(n=>{const ph=document.createComment('tvpop');n.parentNode.insertBefore(ph,n);back.push([n,ph]);body.appendChild(n)});
- w.classList.remove('hide');document.body.classList.add('modal-on');
- const close=()=>{back.forEach(([n,ph])=>{try{ph.parentNode.insertBefore(n,ph);ph.remove()}catch(e){stErr(e)}});w.classList.add('hide');document.body.classList.remove('modal-on');w.onkeydown=null;origin?.focus()};
- if(origin)w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close()}};
- w.querySelector('[data-x]').onclick=close;w.onclick=e=>{if(e.target===w)close()};body.addEventListener('click',e=>{if(e.target.closest('[data-tvgo],.cobtns .btn'))setTimeout(close,0)});if(after)after(body);return w}
+function tvPop(title,nodes,after,origin){
+ const back=[],w=hjPage('tvpw',title,'',()=>back.forEach(([n,ph])=>{ph.replaceWith(n)}),T('tab.profile'),origin||document.activeElement),body=w.querySelector('.ced-b')
+ w.classList.add('tvpop')
+ nodes.filter(Boolean).forEach(n=>{const ph=document.createComment('tvpop');n.replaceWith(ph);back.push([n,ph]);body.append(n)})
+ if(after)after(body)
+ return w
+}
 function tvMini(id,ico,lbl,val,sub,extra){return`<button class="tvmt" id="${id}">${ico}<span class="tvmtx"><small>${lbl}</small><b>${val}</b>${extra||''}<small>${sub}</small></span></button>`}
 /* „Aus deinen Partien“: beschreibende Beobachtung aus derselben Stichprobe wie der Tagesplan (gameSample/tacticFocus).
    Liest ot-today nur, erzeugt oder ändert den Plan nie. */
@@ -70,12 +70,12 @@ function tvResults(games){
  return `<p class="tvResults">${esc(T('profile.results',{w:n(1),d:n(.5),l:n(0)}))}<small>${esc(tvRange(Math.min(...dates),Math.max(...dates)))}</small></p>`
 }
 function tvDevelopment(){
- const block=$('tvDevelopment'),cards=[...$('tvprog').querySelectorAll('.tvpg')]
+ const block=$('tvDevelopment'),stats=$('tvStats'),cards=[...$('tvprog').querySelectorAll('.tvpg')]
  const today=trainingDay(Date.now()),history=trainingHistory(today)
  const days=Array.from({length:7},(_,i)=>today-6+i)
  const count=days.filter(day=>history[day]).length
  const week=trainingWeek(today,history)
- const active=block.querySelector('[data-series][aria-pressed="true"]')?.dataset.series
+ const active=stats.querySelector('[data-series][aria-pressed="true"]')?.dataset.series
  const titles=cards.map(c=>c.querySelector('.tvpgh span').textContent)
  const keys=titles.map(t=>t===T('prog.acc')?'acc':t===T('prog.tac')?'tac':'elo')
  const selected=keys.includes(active)?active:keys[0]
@@ -128,8 +128,8 @@ function tvDevelopment(){
  const order=chain?['next','skills','gains','need']:['skills','gains','need','next']
  block.innerHTML=`<section class="tvLearning" aria-labelledby="tvDevTitle"><h2 id="tvDevTitle">${esc(T('profile.development'))}</h2>
   <div class="tvChoices" role="group" aria-labelledby="tvDevTitle">${nav.map(([key,ic,label])=>`<button type="button" data-panel="${key}" aria-controls="tvPanel-${key}" aria-pressed="false">${icon(ic)}<span>${esc(T(label))}</span></button>`).join('')}</div>
-  ${order.map(k=>panels[k]).join('')}</section>
-  <details class="tvPart" id="tvHistory" data-part="charts"${historyOpen?' open':''}><summary id="tvPart-charts">${esc(T('profile.stats'))}</summary>
+  ${order.map(k=>panels[k]).join('')}</section>`
+ stats.innerHTML=`<details class="tvPart" id="tvHistory" data-part="charts"${historyOpen?' open':''}><summary id="tvPart-charts">${esc(T('profile.stats'))}</summary>
   <div class="tvWeekH">${esc(T('profile.activeWeek',{n:count}))}</div><div class="tvWeek">${week}</div>
   ${rows?`${switcher}<div class="tvSeries">${rows}</div>`:`<p class="hint">${esc(T(stgCur()>=2?'profile.firstTrend':'profile.firstGames'))}</p>`}
   ${tvResults(TV.data?.games||[])}
@@ -154,10 +154,10 @@ function tvDevelopment(){
   }
  }
  function showSeries(k){
-  block.querySelectorAll('[data-series]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.series===k)))
-  block.querySelectorAll('[data-curve]').forEach(card=>card.classList.toggle('tvOther',card.dataset.curve!==k))
+  stats.querySelectorAll('[data-series]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.series===k)))
+  stats.querySelectorAll('[data-curve]').forEach(card=>card.classList.toggle('tvOther',card.dataset.curve!==k))
  }
- block.querySelectorAll('[data-series]').forEach(btn=>btn.onclick=()=>showSeries(btn.dataset.series))
+ stats.querySelectorAll('[data-series]').forEach(btn=>btn.onclick=()=>showSeries(btn.dataset.series))
  showSeries(selected)
  const action=$('chainGo')||$('chainOther')||$('profBegin')||$('devPlan')||$('profPractice')
  action?.classList.add('pri')
@@ -175,31 +175,18 @@ function tvDevelopment(){
  const replay=$('studyGameReplay')
  if(replay)replay.onclick=()=>studyStart('game',HJ.s.study.game)
  for(const b of block.querySelectorAll('#devPlan,#profPlan'))b.onclick=tdGoPlan
- block.querySelectorAll('[data-tvc]').forEach(button=>button.onclick=()=>{
+ stats.querySelectorAll('[data-tvc]').forEach(button=>button.onclick=()=>{
   const card=cards[+button.dataset.tvc]
   const popup=tvPop(esc(card.querySelector('.tvpgh span').textContent),[card],null,button)
   const close=popup.querySelector('[data-x]')
   close.focus()
  })
 }
-function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$('tvgrid');if(!g){g=document.createElement('div');g.id='tvgrid';tv.insertBefore(g,tv.firstChild)}
+function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();const g=$('tvgrid');
  ['tvrate','tvprog','tvnet','tvnote','tvcosel','tvhello'].forEach(id=>{const e=$(id);if(e)e.classList.add('tvbig')});
  /* Du */
- try{hjEloInit()}catch(e){stErr(e)}const rt=(TV.rt)||{},li=rt.li&&(rt.li.rapid||rt.li.blitz||rt.li.classical),cc=rt.cc&&(rt.cc.rapid||rt.cc.blitz),lE=((HJ.s.eloH||[]).slice(-1)[0]);
- const ext=[li?'Lichess '+(li.r||li):'',cc?'Chess.com '+(cc.r||cc):''].filter(Boolean).join(' · ')||(de?'nur Schachtrainer':'Schachtrainer only');
+ try{hjEloInit()}catch(e){stErr(e)}
  const co=coach(),A=hjAch(),aok=A.filter(a=>a.ok).length,B=HJ.s.badges||[];
- const rec=(()=>{const b=$('tvhello')&&$('tvhello').querySelector('[data-tvgo]');return b?b.textContent:(de?'Kommentar lesen':'Read comment')})();
- const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today)
- const tac=TV.data?.tac
- const recent=Object.entries(tac?.hist||{}).filter(([date,r])=>Number.isFinite(Date.parse(date))&&Number.isFinite(r)).sort(([a],[b])=>a.localeCompare(b)).at(-1)?.[1]
- const rating=tac?.n&&Number.isFinite(tac.rating)?tac.rating:recent
- const score=Number.isFinite(rating)?Math.round(rating):'–'
- let h=`<p class="gl-h">${esc(T('tab.profile'))}</p>${prMineHead()}<button type="button" class="pvlink" id="prMotto">${esc(stT(['Spruch ändern','Edit motto']))}</button><div class="tvmini">`;
- h+=tvMini('tvc-elo',hjCrest({ico:'♞',col:[ART.amber57b,ART.amber24],ok:true},true),'Elo',`${hjEloText()}${lE&&lE.d?` <em class="${lE.d<0?'neg':'pos'}">${lE.d>0?'+':'−'}${Math.abs(lE.d)}</em>`:''}`,esc(ext));
- h+=`<span class="trMobile tvMetric"><small>${esc(T('sub.tactics'))}</small><b>${score}</b></span>
- <span class="trMobile tvMetric"><small>${esc(streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']))}</small><b>${streak===365?'365+':streak}</b></span>`
- h+=`<button class="tvmt" id="tvc-co"><span class="coav tvmav"${hjAv(co.id)}>${co.e}</span><span class="tvmtx"><small>${esc(T('profile.coach'))}</small><b>${esc(co.n)}</b><small>${esc(rec)}</small>${(()=>{const m=tdMentor();return m.id!==co.id?`<small>${esc(T('path.role',{n:m.n}))}</small>`:''})()}</span></button>`;
- h+='</div>';
  /* Trophäen: Errungenschaften, Wappen, Narrenkalender – ein offenes Kalenderblatt erscheint nur in seiner Woche */
  let tr='';try{const op=HNAR.filter(narOpen),hv=HNAR.filter(narHave).length,nx=HNAR.filter(c=>!narOpen(c)).map(c=>({c,d:narNext(c)})).sort((a,b)=>a.d-b.d)[0];
   op.forEach(c=>{const st=narStart(c)||new Date(),en=new Date(st.getTime()+(narDays(c)-1)*HJ_DAY);tr+=`<button class="tvmt narev${narHave(c)?'':' narnow'}" data-narev="${c.id}"><span class="narico tvmav" data-ui="background" style="--ui-background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}</span><span class="tvmtx"><small>${icon('cal')} <span>${esc(stT(['Heute aufgeschlagen','Open today']))}</span></small><b>${esc(HL(c,'t'))}</b><small>${narHave(c)?icon('check')+' '+esc(stT(['gesammelt','collected'])):'<span>'+esc(stT(['offen bis','open until']))+'</span> '+esc(narFmt(en))}</small></span></button>`});
@@ -218,8 +205,7 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
  const oldNet=$('tvc-net')
  if(oldNet)oldNet.remove()
  $('tvskills').insertAdjacentHTML('beforeend',`<button type="button" class="tvmt tvmc" id="tvc-net"><span class="tvmtx"><small>${de?'Fähigkeiten':'Skills'}</small><b>${esc(best||(de?'Skill-Netz':'Skill web'))}</b>${net?`<span class="tvmnet">${net.outerHTML}</span>`:''}</span></button>`);
- if(window.__SERVER&&!$('tvc-cloud'))g.insertAdjacentHTML("afterend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button><div id="hjboard" hidden></div></section>`)
- g.innerHTML=h;
+ if(window.__SERVER&&!$('tvc-cloud'))$('prCloud').insertAdjacentHTML("beforeend",`<section class="jrCloud"><button class="btn" id="tvc-cloud" aria-controls="hjboard" aria-expanded="false">${icon('trophy')} ${esc(HJT('board'))}</button><div id="hjboard" hidden></div></section>`)
  const details=$('tvBreakdown')
  details.querySelector('summary').textContent=T('profile.skills')
  const measured=$('tvskills').querySelector('[data-measured="yes"]')
@@ -233,15 +219,14 @@ function tvCompact(){const tv=$('tview');if(!tv)return;const de=HJ_DE();let g=$(
    if(!board.hidden){HJ.det=null;board.textContent=HJT('load');hjBoard()}
   }
  }
- $('tvc-elo').onclick=()=>tvPop('Elo',[$('tvrate')]);
+ $('prCoach').innerHTML=tvMini('tvc-co',`<span class="coav tvmav"${hjAv(co.id)}>${co.e}</span>`,esc(T('profile.coach')),esc(co.n),(()=>{const m=tdMentor();return m.id!==co.id?esc(T('path.role',{n:m.n})):''})())
  $('tvc-co').onclick=()=>tvPop(esc(de?'Dein Trainer':'Your coach'),[$('tvcosel'),$('tvhello')]);
  const learning=$('tvc-learning');if(learning)learning.onclick=()=>tvCrestCollection();
  $('tvc-ach').onclick=hjAchOpen;{const c=$('tvc-crest');if(c)c.onclick=hjAchOpen;const n=$('tvc-nar');if(n)n.onclick=narAlbum;document.querySelectorAll('#tvtro [data-narev]').forEach(b=>b.onclick=()=>{HJ.open=b.dataset.narev;HJ.read=null;goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
  $('tvc-net').onclick=()=>tvPop(esc(de?'Fähigkeiten':'Skills'),[$('tvnet'),$('tvnote')]);
- try{prMine();tvGamesRow();prMine()}catch(e){stErr(e)}
+ try{prMine()}catch(e){stErr(e)}
 }
 {const st=document.createElement('style');st.textContent=`#tview .tvbig{display:none!important}#tview #wmach{display:none}.tvpop .tvbig{display:block!important}.tvpop #tvprog .tvpg,.tvpop .tvpg{display:block}
-#tview #tvgrid{order:1}#tview .tvmh{order:2}#tview .tvmini{order:3}#tview #tvtro{order:4}
 .tvmt .tvmav{width:40px;height:40px;flex:0 0 40px;font-size:var(--fs-xl);border-radius:50%;background-size:cover;background-position:center;display:inline-flex;align-items:center;justify-content:center}
 .tvmtx b em{font-style:normal;font-size:var(--fs-xs);font-weight:var(--fw-b)}.tvmtx b em.neg{color:var(--art-red60b)}.tvmtx b em.pos{color:var(--art-pine47)}
 .tvmc{align-items:stretch}.tvmsv{display:block;height:30px;margin-top:var(--sp-1)}.tvmsv svg{width:100%;height:30px}.tvmsv .ar{fill:var(--line)}.tvmsv .ln{fill:none;stroke:var(--art-amber60bbb);stroke-width:3}.tvmsv .pt{display:none}
@@ -282,7 +267,7 @@ function cpData(key){const de=HJ_DE(),B=(HJ.board&&HJ.board.list)||[];
  const kind=c.bot?'imp':c.custom?'cust':'bot',lk=hjLocked(c.id),st=HCH.find(ch=>ch.steps.some(s=>s.task&&s.task.bot==c.id));
  return{kind,badge:kind=='imp'?(c.site=='lichess'?'Lichess':'Chess.com'):kind=='cust'?(de?'Eigener Gegner':'Custom'):'Bot',av:`<span class="cpav oav"${hjAv(c.id)}>${esc(c.e)}</span>`,n:c.n,sub:kind=='imp'?(c.sub||''):st?(HL(st,'act')+' · '+HL(st,'t')):'',desc:c.d,
   elo:c.elo,vs:[o.w||0,o.d||0,o.l||0],tags:tg,acts:lk||(c.bot&&c.status!='ready')?[]:[['prep',de?'Vorbereiten':'Prepare'],['play',de?'Spielen':'Play']],lock:lk?hjLockTx(c.id):'',id:c.id}}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cp]');if(!t||t.closest('#cpw,.prHead,.fxsc,#hjtoast'))return;e.preventDefault();e.stopPropagation();cpOpen(t.dataset.cp)},true);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-cp]');if(!t||t.closest('.prHead,.fxsc,#hjtoast'))return;e.preventDefault();e.stopPropagation();cpOpen(t.dataset.cp)},true);
 {const st=document.createElement('style');st.textContent=`[data-cp]{cursor:pointer}
 .cprav{flex:0 0 32px;width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--line);font-weight:var(--fw-x);font-size:var(--fs-s);margin-right:var(--sp-2);background-size:cover;background-position:center}
 .cprav img{width:100%;height:100%;object-fit:cover}

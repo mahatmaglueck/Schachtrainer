@@ -65,14 +65,18 @@ module.exports=async function grandmasters(browser,out){
     assert.match(await p.evaluate(()=>gmCalls.at(-1)[0]),/q=&fed=&offset=0/)
     // Großmeister ohne Partien: Profil ohne leere Abschnitte
     await p.locator('#bfound [data-gm="5"]').click();await p.waitForFunction(()=>PR_GM.get(5)?.d)
-    assert.equal(await p.locator('#cpw [data-pract]').count(),0);assert.match(await p.locator('#cpw').innerText(),/keine Partien geladen/)
+    assert.equal(await p.locator('#cpw [data-pract]').count(),0);await p.locator('#cpw [data-prtab=games]').click();assert.match(await p.locator('#cpw').innerText(),/keine Partien geladen/)
     await p.keyboard.press('Escape');assert.equal(await p.locator('#spImport').isVisible(),true,'Die Suche bleibt darunter offen')
     assert.equal(await p.evaluate(()=>document.body.classList.contains('modal-on')),true)
    }
    await open.click()
-   await p.locator('#cpw [data-gmgame=kaspTopa]').waitFor()
-   assert.equal(await p.locator('#cpw [data-pr]').evaluateAll(e=>e.map(x=>x.dataset.pr).join()),'strength,open,tac,end,games')
-   assert.match(await p.locator('#cpw [data-pr=strength]').innerText(),/18 · 10 · 3/)
+   await p.locator('#cpw [data-prcard=strength]').waitFor();assert.equal(await p.locator('#spImport').isVisible(),false,'Die Suche wartet unsichtbar')
+   assert.equal(await p.locator('#cpw [data-prcard]').evaluateAll(e=>e.map(x=>x.dataset.prcard).join()),'strength,open,tac,end')
+   assert.equal(await p.locator('#cpw [data-prtab]').evaluateAll(e=>e.map(x=>x.dataset.prtab).join()),'over,games,train')
+   await fits('#cpw .ced-b','Überblick');await shot('ueberblick')
+   await p.locator('#cpw [data-prcard=strength]').click();assert.match(await p.locator('#prCard [data-pr=strength]').innerText(),/18 · 10 · 3/)
+   await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.prcard,$('cpw').classList.contains('pgUnder')]),['strength',false])
+   await p.locator('#cpw [data-pract=analyse]').click();await p.locator('#cpw [data-gmgame=kaspTopa]').waitFor()
    assert.equal(await p.locator('#cpw a.prSource').getAttribute('href'),'https://ratings.fide.com/profile/4100018')
    assert.doesNotMatch(await p.locator('#cpw').innerText(),/\b(gm|pr)\.[a-z]|undefined|NaN/)
    assert.match(await p.locator('#gmTable').innerText(),/3 von 4 Partien/);assert.match(await p.evaluate(()=>gmCalls.filter(c=>c[0].includes('/games?')).at(-1)[0]),/result=w.*sort=date&up=0/,'Zuerst die Gewinnpartien, neueste vorn')
@@ -104,7 +108,7 @@ module.exports=async function grandmasters(browser,out){
     // Großmeister als Favorit: Stern im Profil, Auswahl im Verzeichnis
     await p.locator('#cpw [data-mkfav]').click();assert.equal(await p.evaluate(()=>ls.get('ot-favs','')),'["gm:4100018"]')
     await p.keyboard.press('Escape');await p.locator('#bgall').click();await p.locator('[data-gmfav]').click()
-    await p.waitForFunction(()=>/ids=4100018/.test(gmCalls.filter(c=>c[0].startsWith('/api/gm?')).at(-1)[0]));await p.locator('#bfound [data-gm="4100018"]').click()
+    await p.waitForFunction(()=>/ids=4100018/.test(gmCalls.filter(c=>c[0].startsWith('/api/gm?')).at(-1)[0]));await p.locator('#bfound [data-gm="4100018"]').click();await p.locator('#cpw [data-prtab=games]').click()
    }
    await p.locator('[data-gmgame=kaspTopa]').click()
    await p.locator('#gmPanel #gmNext').waitFor()
@@ -152,10 +156,10 @@ module.exports=async function grandmasters(browser,out){
    }
    await p.locator('#spback').click()
    await p.locator('#cpw [data-gmgame=kaspTopa]').waitFor()
-   assert.equal(await p.locator('#spImport').isVisible(),true,'Suche und Verzeichnis liegen wieder darunter')
+   assert.equal(await p.evaluate(()=>document.querySelector('#spImport').classList.contains('pgWait')),true,'Suche und Verzeichnis warten dahinter')
    await p.waitForTimeout(80)
    assert.equal(await p.evaluate(()=>GMR===null&&document.activeElement.dataset.gmgame),'kaspTopa','Rückweg zur Partie in der Liste')
-   assert.deepEqual(await p.evaluate(()=>[$('cpw').inert,$('spImport').inert]),[false,true],'Das obere Fenster ist bedienbar, das untere gesperrt')
+   assert.equal(await p.evaluate(()=>!!$('cpw').closest('[inert]')),false,'Die Seite ist bedienbar')
    // Gegenprobe: Bereichswechsel beendet das Nachspielen ohne Reste
    if(full){
     await p.locator('[data-gmgame=kaspTopa]').click();await p.locator('#gmNext').click()
