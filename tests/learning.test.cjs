@@ -230,3 +230,39 @@ test('Nachprüfen: Endspiel exakt, sonst länger rechnen, kurzes Matt bleibt, Au
  r=await run({calm:true,answer:says('win','draw'),tb:false});assert.equal(r.urls.length,0);assert.equal(r.drop,0)
  r=await run({});assert.ok(r.drop>.3,'echter Patzer bleibt')
 })
+const at=n=>new Date(2026,11,12-n,18).getTime(),noon=new Date(2026,11,12,12).getTime();
+test('a game is due every other day and at most three days a week',()=>{
+ assert.equal(L.gameDue([],noon),true);
+ assert.equal(L.gameDue([new Date(2026,11,12,8).getTime()],noon),false,'heute gespielt');
+ assert.equal(L.gameDue([at(1)],noon),false,'gestern gespielt');
+ assert.equal(L.gameDue([at(2)],noon),true);
+ assert.equal(L.gameDue([at(2),at(4)],noon),true);
+ assert.equal(L.gameDue([at(2),at(4),at(6)],noon),false,'drei Spieltage in der Woche');
+ assert.equal(L.gameDue([at(3),at(3),at(3),at(3)],noon),true,'viele Partien an einem Tag sind ein Spieltag');
+ assert.equal(L.gameDue([NaN,undefined,at(-1)],noon),true,'ungültige und künftige Zeiten zählen nicht');
+ let played=[],n=0;for(let d=0;d<28;d++){const now=new Date(2027,0,1+d,12).getTime();if(L.gameDue(played,now)){played.push(now);n++}}
+ assert.equal(n,12,'zwölf Partien in vier Wochen');
+});
+test('endgames fit the playing strength and come back after 7, 21 and 60 days',()=>{
+ const list=[{id:'dame',max:1200},{id:'bauer',min:700,max:1900},{id:'lucena',min:1300}],pick=(r,elo,day='2026-12-12',want)=>L.endgamePick(list,r,elo,day,want)?.id??null;
+ assert.equal(pick({},null),'dame');assert.equal(pick({},1600),'bauer');assert.equal(pick({},2100),'lucena');assert.equal(pick({},600),'dame');
+ assert.equal(pick({dame:{help:false,day:'2026-12-10',n:1},bauer:{help:true,day:'2026-12-11',n:1}},1000),'bauer','mit Hilfe gelöst kommt zuerst');
+ const done=(day,n)=>({bauer:{help:false,day,n},lucena:{help:false,day:'2026-12-11',n:1}});
+ assert.equal(pick(done('2026-12-06',1),1600),null,'nichts fällig');assert.equal(pick(done('2026-12-05',1),1600),'bauer');
+ assert.equal(pick(done('2026-11-22',2),1600),null);assert.equal(pick(done('2026-11-21',2),1600),'bauer');assert.equal(pick(done('2026-10-14',5),1600),null);
+ assert.equal(pick({dame:{help:false},bauer:{help:false,day:'2026-12-12',n:1}},1000),'dame','alter Stand ohne Tag wird einmal aufgefrischt');
+ assert.equal(pick(done('2026-12-11',1),1600,'2026-12-12','dame'),'dame','das Kapitel der Reise geht vor');
+});
+test('endgame results keep solo success, count one repetition per day and merge across devices',()=>{
+ let r=L.endgameRecord(null,true,'2026-12-01');assert.deepEqual(r,{help:true,day:'2026-12-01',n:1});
+ r=L.endgameRecord(r,false,'2026-12-02');assert.equal(r.help,false);assert.equal(r.n,1);
+ r=L.endgameRecord(r,false,'2026-12-02');assert.equal(r.n,1);r=L.endgameRecord(r,false,'2026-12-09');assert.deepEqual(r,{help:false,day:'2026-12-09',n:2});
+ r=L.endgameRecord(r,true,'2026-12-30');assert.deepEqual(r,{help:false,day:'2026-12-30',n:1},'mit Hilfe beginnt der Abstand von vorn, der Erfolg bleibt');
+ assert.deepEqual(L.endgameMerge({help:false},{help:true,day:'2026-12-03',n:1}),{help:false,day:'2026-12-03',n:1});assert.deepEqual(L.endgameMerge(undefined,{help:true}),{help:true});
+});
+test('known skills are skipped by proven strength, unknown strength skips nothing',()=>{
+ const skills=require('../data/skills.json'),known=elo=>skills.filter(k=>L.skillKnown(k,elo)).map(k=>k.stage+':'+k.id);
+ assert.deepEqual(known(null),[]);assert.deepEqual(known(undefined),[]);assert.deepEqual(known(850),[]);
+ const k=known(1000);assert.equal(k.filter(x=>x[0]==='1').length,8);assert.deepEqual(k.filter(x=>x[0]==='2'),['2:special.castle','2:special.enpassant','2:pawn.promote']);
+ assert.deepEqual([...new Set(known(1600).map(x=>x[0]))],['1','2','3']);assert.ok(!known(2600).some(x=>x[0]==='6'),'die oberste Stufe bleibt immer offen');
+});

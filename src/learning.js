@@ -188,5 +188,37 @@
   const next=new Date(Date.parse(today)+days*DAY).toISOString().slice(0,10);
   return{stage,n,next,last:card.card_id,seen:{...r.seen,[card.card_id]:n},clean:grade===3?today:r.clean,helped:grade===3?r.helped:today};
  }
- return{strategyNext,strategyRecord,missionHits,dailyOpening,tacticFocus,gameSample,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
+ // Spielen gehört zum Training: an jedem zweiten Tag, höchstens an drei von sieben Tagen. Ob gegen Bots oder auf einer Plattform, ist egal.
+ function gameDue(times,now){
+  const ago=n=>{const d=new Date(now);d.setDate(d.getDate()-n);return day(d)};
+  const played=new Set(times.filter(t=>Number.isFinite(t)&&t<=now).map(day));
+  if(played.has(ago(0))||played.has(ago(1)))return false;
+  return [2,3,4,5,6].filter(n=>played.has(ago(n))).length<3;
+ }
+ // Endspiel passend zur Spielstärke: Kapitel der Reise, nur mit Hilfe gelöst, neu, dann Wiederholung nach 7, 21 und 60 Tagen. Sonst keins.
+ const END_GAPS=[7,21,60];
+ function endgamePick(list,results,elo,today,want){
+  const wanted=want&&list.find(e=>e.id===want);
+  if(wanted)return wanted;
+  const r=elo??800,fit=list.filter(e=>r>=(e.min??0)&&r<=(e.max??9999)),got=e=>results[e.id];
+  const open=fit.find(e=>got(e)?.help)||fit.find(e=>!got(e));
+  if(open)return open;
+  const left=e=>{const x=got(e);return x.day?(Date.parse(today)-Date.parse(x.day))/DAY-END_GAPS[Math.min(x.n||1,3)-1]:0};
+  return fit.filter(e=>left(e)>=0).sort((a,b)=>(got(a).day||'').localeCompare(got(b).day||''))[0]||null;
+ }
+ function endgameRecord(old,help,today){
+  return{help:!!help&&(!old||!!old.help),day:today,n:help?1:old&&!old.help&&old.day!==today?(old.n||1)+1:old?.n||1};
+ }
+ // Zwei Geräte: Ohne Hilfe gelöst bleibt gelöst, der spätere Tag zählt.
+ function endgameMerge(a,b){
+  if(!a||!b)return a||b;
+  const late=(b.day||'')>(a.day||'')?b:a;
+  return{...late,help:!!a.help&&!!b.help};
+ }
+ // Ab welcher Spielstärke eine Stufe als bekannt gilt. Regeln wie die Rochade kennt man früher.
+ const KNOWN_FROM={1:900,2:1100,3:1400,4:1700,5:2000},RULES=['special.castle','special.enpassant','pawn.promote'];
+ function skillKnown(skill,elo){
+  return elo!=null&&elo>=(RULES.includes(skill.id)?900:KNOWN_FROM[skill.stage]??Infinity);
+ }
+ return{gameDue,endgamePick,endgameRecord,endgameMerge,skillKnown,strategyNext,strategyRecord,missionHits,dailyOpening,tacticFocus,gameSample,DAY,profiles,day,sections,ownCount,limit,key,segment,state,record,reviews,next,merge,completed};
 });

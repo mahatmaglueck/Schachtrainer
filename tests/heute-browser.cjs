@@ -125,7 +125,7 @@ module.exports=async function today(browser,out){
  const ctx=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce',locale:'de-DE'}),t=await ctx.newPage()
  try{
   await t.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
-  await t.goto('http://127.0.0.1:'+server.address().port+'/frame');await t.locator('#tdgo').waitFor();await t.locator('#tdTrip').waitFor()
+  await t.goto('http://127.0.0.1:'+server.address().port+'/frame?zeit=0');await t.locator('#tdgo').waitFor();await t.locator('#tdTrip').waitFor()
   assert.equal(await t.evaluate(()=>matchMedia('(hover:none)').matches),true);const more=t.locator('#tdTrain [data-shelf="1"]')
   assert.ok(await more.isVisible());assert.equal(await t.locator('#tdBrief [data-shelf="1"]').isVisible(),false);await more.tap();await t.waitForFunction(()=>document.querySelector('#tdTrain .tdShelf').scrollLeft>200)
  }finally{await ctx.close()}

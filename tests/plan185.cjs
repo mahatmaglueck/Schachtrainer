@@ -2,7 +2,8 @@ const assert=require('node:assert/strict'),vm=require('vm'),fs=require('fs')
 const {Chess}=require('../src/vendor/chess.js')
 const deck=require('../data/learning-deck.json')
 let now=Date.UTC(2026,0,1),a,example,events=[]
-const ctx={Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),LP_DECK:deck,
+// Ohne belegte Spielstärke und ohne fällige Partie: Hier geht es allein um die Karten.
+const ctx={ST_LEARNING:require('../src/learning.js'),tdGameDue:()=>false,studyAgainDue:()=>[],stgCur:()=>0,Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),LP_DECK:deck,
  Date:class extends Date{static now(){return now}},TC:{},tdEvent:(k,e)=>events.push(e),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
@@ -55,10 +56,12 @@ const literal=[
  {rule:m=>'qr'.includes(m.promotion)},
  {rule:m=>m.piece==='k'&&m.to[0]>='b'&&m.to[0]<='e'&&m.to[1]<='4'}
 ]
+// Ein Läufer vor dem eigenen d-Bauern gilt nicht als gute Entwicklung.
+const blocks=(g,m)=>m.piece==='b'&&(m.to==='d3'&&g.get('d2')?.type==='p'||m.to==='d6'&&g.get('d7')?.type==='p')
 function ruleGap(i,lp,fen,pre){
  const g=new Chess(fen)
  assert(g.move({from:pre.slice(0,2),to:pre.slice(2,4),promotion:pre[4]}),'Regel '+i)
- const fits=g.moves({verbose:true}).filter(m=>{const h=new Chess(g.fen());h.move(m);return literal[i].rule(m,h)&&!literal[i].lose?.includes(m.san)})
+ const fits=g.moves({verbose:true}).filter(m=>{const h=new Chess(g.fen());h.move(m);return literal[i].rule(m,h)&&!literal[i].lose?.includes(m.san)&&!blocks(g,m)})
  const want=fits.map(m=>m.from+m.to+(m.promotion||'')).sort().join(' ')
  return want===[...lp.answers].sort().join(' ')?'':'Regel '+i+': '+want+' statt '+lp.answers
 }

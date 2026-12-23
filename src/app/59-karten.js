@@ -69,10 +69,15 @@ function lpPause(s){
  const days=Object.values(s.cards).map(x=>x.day).filter(Boolean).sort()
  return days.length?Math.floor((Date.parse(hjToday())-Date.parse(days.at(-1)))/86400000):0
 }
+// Belegte Spielstärke aus Spielkonten oder ab fünf Partien, sonst das Ergebnis der Lernprobe. Was sie voraussetzt, ist kein neuer Stoff mehr.
+// Zeigen eigene Fehler dort eine Lücke, kommt es trotzdem (focus in lpPlan).
+function lpKnown(s,id){
+ return ST_LEARNING.skillKnown(LP_SKILLS[id-1],(typeof strategyElo==='function'?strategyElo():null)??s.probe?.level)
+}
 function lpAvailable(s,id){
  return LP_SKILLS[id-1].requires.every(k=>{
   const n=1+LP_SKILLS.findIndex(x=>x.id===k)
-  return lpReady(s.skills[n])||s.skills[n]?.placed||s.skills[n]?.reviewed
+  return lpKnown(s,n)||lpReady(s.skills[n])||s.skills[n]?.placed||s.skills[n]?.reviewed
  })
 }
 function lpPlan(s,today,needs){
@@ -94,12 +99,13 @@ function lpPlan(s,today,needs){
    if(blocked.has(key)&&!s.cards[key])continue
    const old=s.cards[key],card={id,i,key,diff:Math.abs(rating-level),next:old?.next}
    if(old?.day===today||old&&old.id!==id)continue
-   if(old){if(old.next<=today)due.push(card);continue}
+   // In der Probe allein gelöst und nach Spielstärke bekannt: keine Wiederholung nötig.
+   if(old){if(old.next<=today&&!(skill?.placed&&!lpRefresh(skill)&&lpKnown(s,id)))due.push(card);continue}
    if(!lpActive(id,LP_DECK[id][i])||(counts[id]||0)>=3)continue
    const item=[...priority.values()].find(x=>x.skill===LP_SKILLS[id-1].id&&(!x.key||x.key===key))
    if(item){assigned.push({...card,source:item.source});priority.delete(item.source)}
    else if(lpRefresh(skill)||needs.some(x=>x.id===id)||({miss:[8,13],calc:[14,43],rule:[10,11,12],rush:[7,8,9]})[s.cause]?.includes(id))focus.push(card)
-   else if(!lpReady(skill))fresh.push(card)
+   else if(!lpReady(skill)&&!lpKnown(s,id))fresh.push(card)
   }
  }
  due.sort((a,b)=>a.next.localeCompare(b.next))
@@ -135,8 +141,11 @@ function lpTask(){
  s.blocked=tdEvents().items.filter(e=>e.kind==='tac'&&e.puzzle).map(e=>e.puzzle)
  s.returning=lpPause(s)>=14
  // Bei längeren Einheiten Zeit für die praktische Anwendung freihalten.
- const reserve=s.minutes>=10?Math.floor(s.minutes*.4):0
- const cards=lpPlan({...s,minutes:s.minutes-reserve},hjToday(),lpNeeds())
+ // Fällige Fehler und belegte Schwächen gehen neuen Karten vor.
+ const game=tdGameDue()?10:0,free=s.minutes-game
+ const must=2*Math.min(3,studyAgainDue().length)+(stgCur()>=2&&tdPractice()?Math.max(3,tdPuzzles(tdMethod().id)):0)
+ const reserve=game+Math.min(free,Math.max(must,s.minutes>=10?Math.floor(free*.4):0))
+ const cards=s.minutes>reserve?lpPlan({...s,minutes:s.minutes-reserve},hjToday(),lpNeeds()):[]
  const own=chainCur(),step=own&&chainNext(own)
  if(['orig','cmp','rep','again'].includes(step)){
   cards.unshift({own:HJ.s.chain.cur,step,key:'own:'+own.game+':'+step})
@@ -212,8 +221,13 @@ function lpRecord(p,grade,outcome){
    rec.placed=rec.placed||grade===3&&!old
    if(rec.placed)for(const k of LP_INFER[id]||[])(s.skills[k]||={attempts:[]}).placed=true
    if(s.probe?.cards[s.probe.solved]?.key===p.id){
-    s.probe.solved++;s.probe.miss=grade===3?0:(s.probe.miss||0)+1
-    if(s.probe.miss>1)s.probe.cards=s.probe.cards.slice(0,s.probe.solved)
+    s.probe.solved++;s.probe.miss=grade===3?0:(s.probe.miss||0)+1;s.probe.right=(s.probe.right||0)+(grade===3)
+    if(s.probe.miss>(s.probe.up?0:1))s.probe.cards=s.probe.cards.slice(0,s.probe.solved)
+    // Alles richtig: Die Probe geht weiter, bis es zum ersten Mal nicht klappt. So bekommt ein starker Spieler keinen Anfängerstoff.
+    if(s.probe.right===s.probe.solved&&s.probe.solved>=LP_PLACE.length){
+     s.probe.level=[...LP_PLACE,...LP_HARD][s.probe.solved-1][1]
+     if(!s.probe.up){s.probe.up=true;s.probe.cards=s.probe.cards.concat(lpPlacement(s,LP_HARD)?.cards||[])}
+    }
     if(s.probe.solved>=s.probe.cards.length){s.probe.active=false;s.probe.finished=day}
    }
   }
@@ -262,12 +276,13 @@ function lpBudget(tasks){
  if(probe&&!probe.done)return [probe]
  if(!s.minutes)return tasks
  let left=s.minutes
- const result=[]
- for(const t of tasks.slice().sort((a,b)=>Number(b.action==='lp')-Number(a.action==='lp'))){
-  const min=t.min
-  if(!(min>0)||min>left)continue
-  result.push(t);left-=min
- }
+ // Ist eine Partie dran, bekommt sie ihre Zeit zuerst. Gespielt wird sie zuletzt.
+ const play=tasks.find(t=>t.action==='game'&&t.due&&t.min<=left)
+ if(play)left-=play.min
+ // Die Zeit vergeben: zuerst fällige Fehler, dann belegte Schwächen, Karten und der Rest. Gezeigt wird in der gewohnten Reihenfolge.
+ const rank=t=>t.action==='probe'?-1:t.action==='again'?0:t.practice?1:t.action==='lp'?2:3,taken=new Set([play])
+ for(const t of tasks.slice().sort((a,b)=>rank(a)-rank(b)))if(t!==play&&t.min>0&&t.min<=left){taken.add(t);left-=t.min}
+ const result=tasks.filter(t=>taken.has(t)).sort((a,b)=>Number(b.action==='again')-Number(a.action==='again')||Number(b.action==='lp')-Number(a.action==='lp'))
  return result.length?result:tasks.filter(t=>t.done)
 }
 function lpFree(id){
@@ -309,9 +324,11 @@ function lpSetBudget(n,plan){
    s.minutes=n
   }
   lpStore(s)
-  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&t.action!=='probe')
+  // Neulinge zeigen zuerst, was sie können. Die Karten richten sich danach.
+  const first=lpFirst()
+  P.tasks=P.tasks.filter(t=>t.action!=='lp'&&(first||t.action!=='probe'))
   if(prev&&!prev.cards[0]?.probe)P.lpSaved=prev
-  let task=lpTask()
+  let task=first?null:lpTask()
   if(n!==12&&n&&P.lpSaved){
    const old=P.lpSaved,prefix=old.cards.slice(0,old.solved)
    const queue=(task?.cards||[]).filter(c=>!prefix.some(x=>x.key===c.key)).slice(0,Math.max(0,Math.round(n*60/(s.seconds||60))-prefix.length))
@@ -327,16 +344,16 @@ function lpSetBudget(n,plan){
 /* Kurze Probe, von leicht nach schwer: Springerzug, hängende Figur, Matt in 1, Schach, Springergabel, Matt in 2. Die zweite Zahl ist
    die Schwierigkeit: Es kommt die unbekannte Karte, die ihr am nächsten liegt, mit höchstens zwei eigenen Zügen. Wer den Springer sicher zieht,
    kann vorläufig auch die übrigen Figuren, wer die Gabel findet, auch die Umwandlung. Neues kommt vor dem, was die Probe schon zeigte. */
-const LP_PLACE=[[3,500],[8,500],[9,600],[7,800],[16,900],[20,1000]],LP_INFER={3:[1,2,4,5,6],16:[12]}
+const LP_PLACE=[[3,500],[8,500],[9,600],[7,800],[16,900],[20,1000]],LP_HARD=[[26,1200],[27,1400],[33,1600],[34,1800]],LP_INFER={3:[1,2,4,5,6],16:[12]}
 const lpFirst=()=>{const s=lpLoad();return !s.probe&&!Object.keys(s.cards).length&&!tdEvents().items.length&&!TV.data?.games?.length&&!!lpPlacement(s)}
 function lpProbeGo(){
  lpSetBudget(12)
  const task=tdPlan().tasks.find(t=>t.probe&&!t.done)
  if(task)trainingLaunch(task)
 }
-function lpPlacement(s){
+function lpPlacement(s,list=LP_PLACE){
  const cards=[],seen=new Set([...Object.keys(s.cards),...Object.keys(s.familiar||{}),...tdEvents().items.map(e=>e.puzzle)])
- for(const [id,level] of LP_PLACE){
+ for(const [id,level] of list){
   let i=-1
   LP_DECK[id].forEach((x,k)=>{if(lpActive(id,x)&&!seen.has(x[0])&&x[2].split(' ').length<5&&(i<0||Math.abs(x[3]-level)<Math.abs(LP_DECK[id][i][3]-level)))i=k})
   if(i<0)return null
@@ -349,11 +366,11 @@ function lpPlacement(s){
 // gleichwertige Antworten auf die Frage lp.ask. Die Erklärung lp.why gilt für alle davon.
 const LP_RULES=[
  ['d4 d5','Nf3','Nc3 Nd2 Bf4 Bg5 Bd2 Be3'],
- ['e4 e5 Nf3','Nc6','Nf6 d6 Bd6 d5 Qe7 Qf6'],
+ ['e4 e5 Nf3','Nc6','Nf6 d6 d5 Qe7 Qf6'],
  ['e4 e5 Qh5 a6','Qxe5+'],
  ['d4 d5','c4','e4'],
- ['e4 e5 Nf3 Nc6','Bc4','Bb5 Bd3 Be2 Nc3'],
- ['e4 e5 Nf3 Nc6','Nc3','Bc4 Bb5 Bd3 Be2'],
+ ['e4 e5 Nf3 Nc6','Bc4','Bb5 Be2 Nc3'],
+ ['e4 e5 Nf3 Nc6','Nc3','Bc4 Bb5 Be2'],
  ['e4 d5 exd5 Qxd5 Nc3','Qa5','Qd6 Qd8'],
  ['e4 e5 Nf3 Nc6 Bc4 Bc5','O-O'],
  ['e4 c5','Nf3','Nc3'],
@@ -362,7 +379,7 @@ const LP_RULES=[
  ['e4 e5 Bc4 Nc6 Qh5 Nf6','Qxf7#'],
  ['e4 d5 exd5','Qxd5'],
  ['e4 e5','Nf3','Nc3 Ne2'],
- ['e4 c5','Nc3','Nf3 Ne2 Na3 Nh3 Bc4 Bb5 Bd3 Be2'],
+ ['e4 c5','Nc3','Nf3 Ne2 Na3 Nh3 Bc4 Bb5 Be2'],
  ['e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6','Nc3','Na3 Re1 Qe2 Qe1'],
  ['e4 e5 Nf3 Nc6 Bc4 Bc5 O-O d6 d3 Nf6 Nc3 O-O Be3 Bb6','Qd2','Qe2'],
  ['h6','Re1','Rc1 Rd1 Rf1','7k/pp4pp/8/8/8/8/PP4PP/R5K1 b - - 0 1'],

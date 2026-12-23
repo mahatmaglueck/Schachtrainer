@@ -102,6 +102,8 @@ class PageController extends Controller {
 		}
 		$nonce = base64_encode(random_bytes(18));
 		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
+		$saved = fn (string $key) => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, $key, '{}'), true);
+		$ui = $saved('ui');
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
@@ -110,7 +112,7 @@ class PageController extends Controller {
 			'audio' => $this->urls->linkTo(Application::APP_ID, 'audio/de/'),
 			'voices' => json_decode((string)@file_get_contents(__DIR__ . '/../../audio/de/aufnahmen.json')) ?: new \stdClass(),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
-			'ui' => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true) ?: new \stdClass(),
+			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
 			'lang' => \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID),
 			// 1.77.0: Chat neben der Freundespartie über die Talk-API desselben Servers
@@ -120,7 +122,6 @@ class PageController extends Controller {
 			'tb' => $tb = \OCA\Schachtrainer\Service\Tablebase::enabled(\OCP\Server::get(\OCP\IAppConfig::class)),
 		]);
 		// Sprachdatei parallel zum Programm laden (die App wählt dieselbe Sprache: eigene Einstellung, sonst Nextcloud)
-		$ui = json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, 'ui', '{}'), true);
 		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
 		$html = preg_replace_callback('/<!--STLANG:(\w+)-->/', function ($m) use ($lang, $nonce) {
 			if (!preg_match('/^[a-z]{2}$/', $lang) || $lang === 'de' || !is_file(__DIR__ . '/../../js/lang-' . $lang . '.js')) {

@@ -175,7 +175,7 @@ class HeroController extends Controller {
 					$ui[$k] = $v === '0' ? '0' : '1';
 					break;
 				case 'planMinutes':
-					if (!in_array($v, ['0', '5', '10', '20'], true)) {
+					if (!in_array($v, \OCA\Schachtrainer\Service\PlanMinutes::ALLOWED, true)) {
 						return new JSONResponse(['detail' => 'Ungültige Dauer'], 400);
 					}
 					$ui[$k] = $v;

@@ -245,7 +245,7 @@ function trLessons(){
 }
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
 function trOptions(){
- const ends=egRes(),open=ENDG.find(e=>ends[e.id]?.help)||ENDG.find(e=>!ends[e.id])||ENDG[0],solved=ENDG.filter(e=>ends[e.id]?.help===false).length
+ const ends=egRes(),open=endNext(true),solved=ENDG.filter(e=>ends[e.id]?.help===false).length
  const line=olSpec(undefined,tdMethod().id,true),rating=prTacRating(),n=TV.data?.games?.length||0,rival=spCand(),mot=TV.sk?.W?.mot||{}
  const own=chainCur(),pos=own&&chainCheck(own,own.color),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
  const state={
