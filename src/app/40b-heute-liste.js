@@ -32,6 +32,8 @@ function tdTaskArt(t){
  if(t.action==='end'){const e=ENDG.find(x=>x.id===t.eg);if(e)return{fen:e.fen}}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)return{scene:a.k}}
  if(t.action==='nar')return{face:'gustav'}
+ if(t.action==='again'){const x=studyAgainDue()[0];if(x)return{fen:x.fen,flip:x.fen.split(' ')[1]==='b'}}
+ if(t.action==='probe')return{ic:'target'}
  if(t.action==='resume')return{face:t.bot}
  if(t.action==='game'){const c=spCand();if(c&&HJ_PORT.includes(c.id))return{face:c.id}}
  return{ic:{tac:'puzzle',game:'swords',lp:'book',study:'target'}[t.action]||'book'}

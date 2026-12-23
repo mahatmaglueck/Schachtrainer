@@ -338,11 +338,7 @@ function trainingRender(el,av){
   bellPractice=null
   trainingLaunch({go:()=>studyStart('review',null,bell.position,true)})
  }
- if($('lpProbe'))$('lpProbe').onclick=()=>{
-  lpSetBudget(12)
-  const task=tdPlan().tasks.find(t=>t.probe&&!t.done)
-  if(task)trainingLaunch(task)
- }
+ if($('lpProbe'))$('lpProbe').onclick=lpProbeGo
  // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
  const from=TR.back,card=from&&el.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
  TR.back=null

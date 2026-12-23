@@ -919,7 +919,7 @@ async def tactics_result(request: Request):
             rating, n = tac_rating(u["id"])
             return {"rating": round(rating), "delta": 0}
         rating, n = tac_rating(u["id"])
-        score = 1.0 if ok and not helped else 0.0  # Hilfe zählt nicht als gelöst
+        score = T.score(ok, helped, body.get("outcome"), bool(body.get("miss")))
         exp = 1 / (1 + 10 ** ((r["rating"] - rating) / 400))
         k = 40 if n < 30 else 20
         new = max(400.0, rating + k * (score - exp))

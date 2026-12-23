@@ -24,7 +24,7 @@ function renderTac(){
   if(!I.count){h+=`<p>Noch keine Aufgaben auf dem Server. Die freie Lichess-Datenbank (ca. 250 MB) wird einmal geladen; behalten werden einige tausend gute Aufgaben, sortiert nach Thema und Stufe.</p>`+
    (I.job.running?`<div class="bprog"><i data-ui="width" style="--ui-width:${I.job.progress}%"></i></div><p class="hint">${esc(I.job.msg)}</p>`:`<button class="btn pri" id="tload">Aufgaben laden</button>`+(I.job.error?`<p class="msg bad">${esc(I.job.msg)}: ${esc(I.job.error)}</p>`:''))}
   else{
-   h+=`<p class="hint">„Passend“ wählt Aufgaben nahe deiner Taktik-Wertung. Gelöst ohne Tipp hebt die Wertung. Mit Tipp, Fehlversuch oder angesehener Lösung sinkt sie etwas. Überspringen wird nicht gewertet.</p>`}}
+   h+=`<p class="hint">${esc(T('tac.rule'))}</p>`}}
  $('tacbody').innerHTML=h;
  if($('tload'))$('tload').onclick=async()=>{try{await api('/api/tactics/load',{method:'POST'})}catch(e){stErr(e)}tacStatus()};
 }
@@ -170,6 +170,16 @@ function lpRuleMiss(r){
 // Den Lösungszug nur auf einer Kopie prüfen. Die Aufgabe bleibt unverändert.
 function tacClue(want){
  return coOnL()?mentorClue(TC.g,want,coach().id):''
+}
+// Was der gesuchte Zug tut, ohne Figur und Feld zu nennen. Beim Matt: Wie viele Fluchtfelder hat der König noch?
+function tacNudge(g,want){
+ const copy=new Chess(g.fen()),move=mvUci(copy,want)
+ if(!move)return ''
+ if(copy.in_checkmate()){
+  const n=thinkTurn(g,copy.turn())?.moves({verbose:true}).filter(m=>m.piece==='k').length
+  return n?T(n===1?'tip.mate1':'tip.mate',{n}):T('tip.mate0')
+ }
+ return T(copy.in_check()?'lesson.check':move.captured?'lesson.take':'lesson.quiet')
 }
 function mentorClue(g,want,id){
  const copy=new Chess(g.fen()),move=mvUci(copy,want)
@@ -404,7 +414,7 @@ async function tacDone(ok,from){
   if(ok)try{wmPuzzle(true,TC.own&&TC.own.t)}catch(e){stErr(e)}
   TC.alt=false;draw();cofCancel();return
  }
- let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted,outcome:tacOutcome(ok)})})}catch(e){stErr(e)}
+ let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted,outcome:tacOutcome(ok),miss:!!TC.help})})}catch(e){stErr(e)}
  if(serial!==TC.request||special&&epRun!==special)return
  if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.hinted?T(TC.pieceShown?'grade.piece':'grade.clue'):TC.help?T('proof.corrected'):'Gelöst! Stark.'):'Das war die Lösung.';cofCancel();if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok&&TC.hinted?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(special?.story)TC.msg+='<br>'+esc(special.story);else if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
 function tacA(){
@@ -417,7 +427,9 @@ function tacA(){
  TC.reply=null
  TC.hinted=true
  if(!TC.hintStage){
-  const clue=TC.p?.lp?.pair<=1?T('class.look'):(TC.mt&&TC.step===1&&hjMisHint(TC.mt))||tacClue(want)||thinkText(TC.g,coach().id)||T('think.q4')
+  // Ein Tipp sagt immer etwas Neues. Was schon als Frage in der Aufgabe steht, zählt nicht.
+  const plain=x=>{const d=document.createElement('div');d.innerHTML=x;return d.textContent.trim()},asked=plain(tacPrompt())
+  const clue=TC.p?.lp?.pair<=1?T('class.look'):[TC.mt&&TC.step===1&&hjMisHint(TC.mt),tacClue(want),thinkText(TC.g,coach().id),tacNudge(TC.g,want)].find(x=>x&&!asked.includes(plain(x)))||T('think.q4')
   if(clue){
    TC.hintStage=1
    TC.msg=lpRuleOpen()?esc(tacPrompt())+'<br>'+clue:clue

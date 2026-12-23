@@ -23,7 +23,7 @@ function tdWeak(){try{if(!TV.data)return null;const sk=TV.sk||tvSkills();let w=n
 /* Daily tasks are concrete snapshots. Rendering never changes their target. */
 function tdEvents(){try{return JSON.parse(ls.get('ot-training-events','null'))||{seq:0,items:[]}}catch(e){return{seq:0,items:[]}}}
 function tdEvent(kind,payload){
- if(typeof trainingRecord==='function'&&(kind==='tac'||kind==='end'||(kind==='opening'&&payload.passed)))trainingRecord()
+ if(typeof trainingRecord==='function'&&(kind==='tac'||kind==='end'||kind==='again'||(kind==='opening'&&payload.passed)))trainingRecord()
  if(typeof trainingResult==='function')queueMicrotask(trainingResult)
  const E=tdEvents();E.seq++;E.items.push(Object.assign({seq:E.seq,kind,t:Date.now()},payload));E.items=E.items.slice(-300);ls.set('ot-training-events',JSON.stringify(E));try{const P=JSON.parse(ls.get('ot-today','null'));if(P&&P.v===2)tdPlan()}catch(e){stErr(e)}}
 // Das Kapitel liefert das Thema. Die ausdrücklich gewählte Lehrperson bestimmt die Methode.
@@ -45,6 +45,10 @@ function tdCands(){
  let R=null;try{R=spLoad()}catch(e){}
  if(R){const c=allOpp().find(x=>x.id===R.c);add({id:'resume',ic:'play',action:'resume',bot:R.c,t:olT('Partie fortsetzen','Resume your game'),s:c?c.n:'',min:5,f:olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')})}
  const cards=typeof lpTask==='function'&&lpTask();if(cards)out.unshift(cards)
+ // Ganz am Anfang kennt die App dein Können noch nicht. Eine kurze Probe geht dem Plan voraus.
+ if(typeof lpFirst==='function'&&lpFirst())out.unshift({id:'probe',ic:'tac',action:'probe',min:LP_PLACE.length})
+ // Was zuletzt nicht gelang, kommt vor neuem Stoff.
+ const again=typeof studyAgainDue==='function'?studyAgainDue().length:0;if(again)add({id:'again',ic:'tac',action:'again',target:Math.min(3,again),min:2*Math.min(3,again)})
  const log=HJ.s.study
  // Lernprobe: erste Runde ganz am Anfang, danach nur an Tagen mit fälligen Motiven (1.68.0).
  if(st===0&&!log?.intro||log?.intro&&log.intro<hjToday()&&studyDue().length)
@@ -76,6 +80,8 @@ function tdCands(){
 }
 function tdGo(t){
  if(t.action==='lp')return lpLaunch(t)
+ if(t.action==='probe')return lpProbeGo()
+ if(t.action==='again')return studyAgainStart()
  if(t.action==='study')return studyStart(t.set)
  if(t.action==='opening'){olStart(t.lesson);return}
  if(t.action==='tac'){HJ.train=null;hjBackHide();TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+t.theme);return}
@@ -116,6 +122,8 @@ function tdText(t){
   const detail=skill&&!t.probe?T(skill.label):''
   return {...x,t:label,s:[T('path.count',{n:t.solved,m:t.target}),detail].filter(Boolean).join(' · '),f:detail||T(t.probe?'lp.aim':'learn.unrated')}
  }
+ if(t.action==='probe')return Object.assign(x,{t:T('lp.probe'),s:T('lp.aim'),f:T('lp.first')})
+ if(t.action==='again')return Object.assign(x,{t:T('learn.retry'),s:T('path.count',{n:t.solved||0,m:t.target}),f:T('again.why')})
  if(t.action==='study')return Object.assign(x,{t:T('learn.title'),s:T('learn.unrated'),f:T('learn.ask')})
  if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
  if(t.action==='tac'){x.t=olT('Taktik trainieren','Train tactics');x.s=olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',t.target).replace('{t}',tvTheme(t.theme));x.f=olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(t.theme))}
@@ -149,8 +157,12 @@ function tdPlan(){
   case'lp':{
    const keys=new Set(events.filter(e=>e.kind==='lp'&&e.outcome!=='shown').map(e=>e.key))
    while(t.solved<t.target&&keys.has(t.cards[t.solved].key))t.solved++
+   // Eine Probe darf früher enden, wenn es zweimal nacheinander nicht klappt.
+   if(t.probe&&t.solved&&lpLoad().probe?.finished){t.cards=t.cards.slice(0,t.solved);t.target=t.solved}
    t.done=t.solved>=t.target;break
   }
+  case'probe':t.done=!!lpLoad().probe?.finished;break;
+  case'again':t.solved=Math.min(t.target,events.filter(e=>e.kind==='again').length);t.done=t.solved>=t.target||!studyAgainDue().length;break;
   case'study':t.done=events.some(e=>e.kind==='study'&&e.set===t.set);break;
   case'opening':t.done=ST_LEARNING.completed(t.lesson,E.items,P.seq,lmGet()[t.lesson.name],P.started);break;
   case'tac':{

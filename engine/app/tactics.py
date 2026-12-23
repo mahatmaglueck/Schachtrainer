@@ -23,6 +23,13 @@ LENGTHS = (2, 3, 5, 8)
 LEVELS = {"leicht": (400, 1200), "mittel": (1200, 1700), "stark": (1700, 2200), "profi": (2200, 3500)}
 
 
+def score(ok, helped, outcome=None, miss=False):
+    """Wie viel eine Aufgabe zählt. Gleich in lib/Service/Puzzles.php."""
+    if not ok:
+        return 0.0
+    return 1.0 if not helped else 0.5 if outcome == "clue" and not miss else 0.25
+
+
 def level_of(r):
     for k, (a, b) in LEVELS.items():
         if a <= r < b:
