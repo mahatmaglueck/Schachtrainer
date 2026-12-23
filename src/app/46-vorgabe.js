@@ -1,5 +1,5 @@
 /* ================= Vorgabe-Treppe und Lernpartie gegen starke Gegner =================
-   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Reise“ → „Nebenabenteuer“:
+   Ist ein Gegner deutlich stärker (≥ 150 über deiner Elo), erscheint die Treppe unter „Trainieren“ → „Frei üben“:
    er spielt ohne Springer → ohne zwei Bauern → ohne f-Bauern → voll. Jede gewonnene Stufe wird gemerkt (HJ.s.odds).
    Vorgabe-Partien zählen nicht für die Elo. Lernpartie: Der Trainer bietet nach Fehlern das Zurücknehmen an;
    je öfter du sie gegen diesen Gegner spielst, desto seltener (nur noch größere Fehler). */
@@ -13,28 +13,15 @@ function oddsFen(k,bot){const o=oddsOf(k),g=new Chess();o.sq.forEach(q=>{const p
 const oddsDone=id=>((HJ.s&&HJ.s.odds)||{})[id]||0;   /* Anzahl geschaffter Stufen von oben (0…3) */
 const oddsShow=c=>!!c&&!c.bot&&!String(c.id).startsWith('ex_')&&(c.elo||0)>=((HJ.s&&HJ.s.elo)||800)+150;
 const VG={lp:null}
-// Dieselbe Bild- und Texthierarchie wie bei den Rivalen.
-function adventureTile(attr,picture,ic,kind,title,detail='',done=false){
- const image=hjImg(picture,icon(ic),[ART.sky62,ART.sky29],'sm')
- return `<button type="button" class="hjch nb${done?' done':''}" ${attr}>${image}<span class="hjcht">
-  <small class="nbkind">${icon(done?'check':ic)}<span>${esc(kind)}</span></small>
-  <b>${esc(title)}</b>${detail?'<small>'+esc(detail)+'</small>':''}</span></button>`
-}
-function vgTraining(el){
+// Karten der Reihe „Frei üben“ auf Trainieren. Das Bild zeigt die Startstellung mit der Vorgabe.
+function vgCards(){
  const c=chosen()&&curChar()
- if(!el||!oddsShow(c))return
- const done=oddsDone(c.id),portrait='p-'+(c.id==='schatten'?'held':c.id)
- const stages=ODDS.map((o,i)=>adventureTile('data-vg="'+o.k+'"',portrait,'swords',T('journey.stage',{n:i+1}),stT(o.t),c.n,i<done))
- stages.push(adventureTile('data-vg="learn"',portrait,'book',c.n,stT(['Lernpartie','Learning game'])))
- const h=`<section class="vgbox"><h4>${esc(T('journey.bot'))}</h4>
-  <p class="hint">${esc(stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n))}</p>
-  <div class="jrExtra">${stages.join('')}</div></section>`;
- el.insertAdjacentHTML('beforeend',h);
- el.querySelectorAll('[data-vg]').forEach(b=>b.onclick=()=>{
-  const valid=()=>view==='held'&&el.isConnected&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
+ if(!oddsShow(c))return[]
+ const valid=()=>view==='training'&&chosen()&&curChar().id===c.id&&oddsShow(curChar())
+ const start=(k,name)=>{
   if(!valid())return
-  const k=b.dataset.vg
-  ngOpen({title:T('ng.vs',{n:c.n}),hint:b.querySelector('b').textContent,go:(col,choice)=>{
+  const why=stT(['{n} gibt dir eine Vorgabe. Gewinn eine Stufe, dann nimm die nächste. Diese Partien zählen nicht für die Elo.','{n} gives you odds. Win a step, then take the next one. These games don’t count for Elo.']).replace('{n}',c.n)
+  ngOpen({title:T('ng.vs',{n:c.n}),hint:k==='learn'?name:name+' · '+why,go:(col,choice)=>{
    if(!valid())return
    spGuard(()=>{
     if(!valid()||!HAS_CHESS)return
@@ -42,7 +29,10 @@ function vgTraining(el){
     spStart(c,choice||col,CK.tc,k)
    })
   }})
- })
+ }
+ const done=oddsDone(c.id),learn=stT(['Lernpartie','Learning game'])
+ return ODDS.map((o,i)=>({id:'vg-'+o.k,art:{fen:oddsFen(o.k,'b')},done:i<done,t:stT(o.t),r:T('journey.stage',{n:i+1})+' · '+c.n,go:()=>start(o.k,stT(o.t))}))
+  .concat({id:'vg-learn',art:spArt(c),t:learn,r:c.n,go:()=>start('learn',learn)})
 }
 // Die Variante steht vor dem ersten Computerzug fest.
 function vgApply(k,c){

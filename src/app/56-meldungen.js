@@ -12,9 +12,9 @@ async function bellGo(g){
   HJ.diary=false;HJ.read=null;goTab('held')
  }else if(g.startsWith('rival')&&RV_IDS.includes(g.slice(5))){
   SPV.tab='list';goTab('spielen')
-  const row=document.querySelector('#spRivals [data-td="rv-'+g.slice(5)+'"]')
+  const row=document.querySelector('#spBots [data-td="bot-'+g.slice(5)+'"]')
   // Fragt die Figur heute nicht mehr, öffnet sich die Auswahl ohne ungefragte Herausforderung.
-  if(row)row.focus();else spSetup(g.slice(5))
+  if(row&&rvAsks(g.slice(5)))row.focus();else spSetup(g.slice(5))
  }else if(g.startsWith('coach')&&exDef(g.slice(5))){
   goTab('trainer');openCoaches()
   $('colist').children[COACHES.findIndex(c=>c.id===g.slice(5))]?.scrollIntoView?.({block:'nearest'})
