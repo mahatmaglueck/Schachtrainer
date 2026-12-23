@@ -61,21 +61,27 @@ module.exports=async function play(browser,out){
    // 3 · Nachladen: Unverändertes bleibt dasselbe Element, sonst bleiben Fokus und Stand
    await card('bot-vera').focus();const y0=await left('spBots')
    assert.ok(await p.evaluate(()=>{const a=document.querySelector('[data-td=bot-vera]');renderChars();return a===document.querySelector('[data-td=bot-vera]')}),'Unveränderte Karten bleiben beim Nachladen dieselben')
-   await p.evaluate(()=>{SP.games=SP.games.slice(0,1);renderChars()})
+   await p.evaluate(()=>{window.__g=SP.games;SP.games=SP.games.slice(0,1);renderChars()})
    assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'bot-vera');assert.equal(await left('spBots'),y0)
-   // 4 · Karte öffnet die Einrichtung dieser Figur. Kein Fenster, keine Partie. Zurück genau zur Karte.
+   // 4 · Karte öffnet die Charakterkarte mit „Spielen“ und „Analyse“. Kein Fenster, keine Partie. Zurück genau zur Karte, auch über die Einrichtung.
    const mark=()=>p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true})),same=async id=>{assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id,'Rückweg zu '+id+' bei '+at);assert.ok(Math.abs(await p.evaluate(()=>scrollY-window.__y))<=1,'Scrollstand nach '+id+' bei '+at)}
-   await mark();await card('bot-vera').locator('.tdArt').click()
-   assert.deepEqual(await p.evaluate(()=>[SPV.d.c,view,SPV.sel,document.querySelectorAll('.cedw:not(.hide)').length,!!document.querySelector('#spside'),scrollY]),['vera','spiel',true,0,false,0])
-   await p.locator('#spsetx').click();await same('bot-vera')
+   const acts=()=>p.locator('#cpw [data-pract]').evaluateAll(b=>b.map(x=>x.dataset.pract).join())
+   await mark();await card('bot-vera').locator('.tdArt').click();await p.locator('#cpw .prHead').waitFor()
+   assert.equal(await acts(),'play,look');assert.deepEqual(await p.evaluate(()=>[SPV.d,view,SPV.sel,document.querySelectorAll('.cedw:not(.hide)').length]),[null,'spiel',true,0])
+   await p.locator('#cpw .pgBack').first().click();await same('bot-vera')
+   await card('bot-vera').click();await p.locator('#cpw [data-pract=play]').click();assert.deepEqual(await p.evaluate(()=>[SPV.d.c,view,scrollY]),['vera','spiel',0]);await p.locator('#spsetx').click();await same('bot-vera')
    await p.locator('#scur [data-sp=setup]').click();await p.locator('#spsetx').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.sp),'setup')
    await mark();await card('more').click();assert.ok(await p.locator('#splisth').isVisible());await p.locator('#spsetx').click();await same('more')
    // 5 · Rivale fragt zuerst, die Absage nimmt ihm den Vorrang
    await card('bot-ben').click();await p.locator('.rvAsk [data-rvno]').click();await p.locator('#spsetx').click();assert.equal(await card('bot-ben').locator('.hot').count(),0);assert.equal(await card('bot-kai').locator('.hot').count(),1)
-   // 6 · Freunde: Person als Seite mit Bilanz und Weg zur Plattform. Namen bleiben Text.
-   await mark();await card('friend-lichess:schachfuchs').click();const a=p.locator('#spPerson a.btn');assert.equal(await a.getAttribute('href'),'https://lichess.org/?user=schachfuchs#friend');assert.match(await a.getAttribute('rel'),/noopener/);assert.equal(await p.locator('#spPerson .btn.pri').count(),1);assert.ok(await p.locator('#spLive').isVisible(),'Lichess-Gegner lassen sich hier herausfordern');assert.deepEqual(await bad(),[],'Person bei '+at)
-   await p.locator('#spPerson .pgBack').click();await same('friend-lichess:schachfuchs')
-   await mark();await card('friend-nc:bernd').click();await p.locator('#spChallenge').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click();await p.locator('#spPerson .pgBack').click();await same('friend-nc:bernd')
+   // 6 · Freunde: dieselbe Karte für echte Gegner jeder Plattform. Namen bleiben Text.
+   await p.evaluate(()=>{SP.games=__g;renderChars()})
+   const person=async(id,want,src)=>{await mark();await card(id).click();await p.locator('#cpw .prHead').waitFor();assert.equal(await acts(),want,id);assert.match(await p.locator('#cpw .prSource').innerText(),src);assert.equal(await p.locator('#cpw .btn.pri').count(),1);assert.deepEqual(await bad(),[],id+' bei '+at)}
+   await person('friend-lichess:schachfuchs','live,look',/Lichess/);assert.equal(await p.locator('#cpw [data-prload]').count(),1,'Auswertung der letzten Partien');await p.keyboard.press('Escape');await same('friend-lichess:schachfuchs')
+   await card('friend-lichess:schachfuchs').click();await p.locator('#cpw [data-pract=live]').click();await p.locator('#lgBody').waitFor();assert.equal(await p.evaluate(()=>LG.o.name),'schachfuchs','Herausfordern mit Namen');await p.keyboard.press('Escape')
+   await person('friend-chesscom:knightrider88','site,look',/Chess\.com/);await p.locator('#cpw [data-pract=site]').click();assert.match(await p.evaluate(()=>__open.pop()[0]),/^https:\/\/www\.chess\.com\/member\/knightrider88$/i);await p.keyboard.press('Escape');await same('friend-chesscom:knightrider88')
+   await person('friend-pgn:<b>karl</b>','look',/PGN/);assert.equal(await p.locator('#cpw .cpname').innerText(),'<b>Karl</b>');assert.equal(await p.locator('#cpw [data-prload]').count(),0,'Ohne Plattform kein Abruf');await p.keyboard.press('Escape')
+   await person('friend-nc:bernd','match,look',/Nextcloud/);await p.locator('#cpw [data-pract=match]').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click()
    await mark();await card('invite').click();await p.locator('#mtq').waitFor();assert.equal(await p.locator('#so-friends [data-m]').count(),3);await p.locator('#spsetx').click();await same('invite')
    // 7 · Plattformen: eigene hinzufügen, unsichere Adressen ablehnen, ohne Ziehen ordnen, entfernen
    await mark();await card('plus').click();await p.locator('#spPn').fill('Schachverein');for(const x of ['javascript:alert(1)','http://unsicher.de','https://name:geheim@x.de']){await p.locator('#spPu').fill(x);await p.locator('.spAdd .btn').click();assert.ok(await p.locator('#spPe').innerText());assert.equal(await p.evaluate(()=>spPlats().length),3,'Abgelehnt: '+x)}

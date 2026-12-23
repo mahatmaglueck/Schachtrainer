@@ -25,6 +25,9 @@ function spWhen(at){
 const spKey=c=>c.bot?c.n+'-Bot':c.n
 const spResTx=(r,me)=>{const k=r==='1/2-1/2'?'mt.draw':r==='1-0'||r==='0-1'?(r==='1-0')===(me==='w')?'mt.won':'mt.lost':'';return k?T(k):''}
 
+// Wer einen Gegner antippt, sieht zuerst seine Karte. Von dort geht es zu „Spielen“ und „Analyse“.
+const spProfile=key=>cpOpen(key,'over',SPV.back)
+
 /* ---------- Bots ---------- */
 function spBots(){
  const all=allOpp(),L=spLists(),due=rvDue().filter(id=>rvAsks(id)&&spOk(spOpp(id))),seen=new Set(),out=[]
@@ -39,9 +42,9 @@ function spBots(){
  for(const id of due)add(spOpp(id),T('rv.tag'),true,()=>rvChallenge(id))
  for(const k of SP.recent||[]){
   const c=all.find(x=>spKey(x)==k),g=(SP.last||{})[k]
-  if(c)add(c,g?[spResTx(g.r,g.me),spWhen(g.at)].filter(Boolean).join(' · '):spElo(c),false,()=>spSetup(c.id))
+  if(c)add(c,g?[spResTx(g.r,g.me),spWhen(g.at)].filter(Boolean).join(' · '):spElo(c),false,()=>spProfile(c.id))
  }
- for(const c of L.fav.concat(L.reise,L.spezial))add(c,spElo(c)||spPlace(c),false,()=>spSetup(c.id))
+ for(const c of L.fav.concat(L.reise,L.spezial))add(c,spElo(c)||spPlace(c),false,()=>spProfile(c.id))
  // Rückkehrer stehen immer da, auch wenn es viele sind.
  return out.slice(0,Math.max(SP_BOTS,due.length+1)).concat({id:'more',art:{ic:'search'},t:T('sp.allbots'),go:()=>spSetup(null)})
 }
@@ -77,24 +80,16 @@ function spFriends(){
  const out=spPeople().slice(0,SP_PEOPLE).map(p=>{
   const g=p.games?.slice().sort((a,b)=>b.at-a.at)[0]
   const r=p.match?mtStatus(p.match):[p.src==='nc'?'':SP_SRC[p.src],g&&spResTx(g.r,g.me),g&&spWhen(g.at)].filter(Boolean).join(' · ')
-  return{id:'friend-'+p.k,art:{ic:p.src==='nc'?'user':'globe',n:(Array.from(p.name||'')[0]||'').toUpperCase()},t:p.name,r,hot:!!p.hot,go:()=>p.match?mtOpen(p.match.id):spPerson(p)}
+  return{id:'friend-'+p.k,art:{ic:p.src==='nc'?'user':'globe',n:(Array.from(p.name||'')[0]||'').toUpperCase()},t:p.name,r,hot:!!p.hot,go:()=>{
+   if(p.match)return mtOpen(p.match.id)
+   const bot=SP_SRC[p.src]&&['lichess','chesscom'].includes(p.src)?pfBot({site:p.src,name:p.name}):null
+   spProfile(bot?'b'+bot.id:'pp:'+p.k)
+  }}
  })
  // Herausfordern geht nur innerhalb der Nextcloud und ab derselben Stufe wie bisher.
  if(mtOK()&&stgCur()>=6)out.push({id:'invite',art:{ic:'plus'},t:T('sp.invite'),go:()=>{MT.newOpen=true;oTab('spiel','friends');spRender();window.scrollTo(0,0);setTimeout(()=>$('mtq')?.focus({preventScroll:true}),0)}})
  return out
 }
-function spPerson(p){
- const name=encodeURIComponent(p.name),link=p.src==='lichess'?['https://lichess.org/?user='+name+'#friend','sp.onsite']:p.src==='chesscom'?['https://www.chess.com/member/'+name,'sp.profile']:null
- const rows=p.games.slice().sort((a,b)=>b.at-a.at).slice(0,5).map(g=>`<li><span>${esc(spResTx(g.r,g.me)||g.r||'')} · ${esc(T(g.me==='w'?'pick.white':'pick.black'))}</span><span>${esc(spWhen(g.at))}</span></li>`).join('')
- const w=hjPage('spPerson',esc(p.name),`<p class="hint">${esc(SP_SRC[p.src])}</p><p>${esc(T('sp.rec',{n:p.name,w:p.w,d:p.d,l:p.l}))}</p>
- ${p.src==='nc'?`<button type="button" class="btn pri" id="spChallenge">${esc(T('mt.start',{n:p.name}))}</button>`:link?`${p.src==='lichess'&&window.__NC?`<button type="button" class="btn pri" id="spLive">${esc(T('mt.start',{n:p.name}))}</button>`:''}<a class="btn${p.src==='lichess'&&window.__NC?'':' pri'}" href="${esc(link[0])}" target="_blank" rel="noopener noreferrer">${esc(T(link[1],{s:SP_SRC[p.src]}))}</a>`:''}
- ${rows?`<ul class="spGames">${rows}</ul>`:''}<button type="button" class="btn" id="spAllGames">${esc(T('sp.history'))}</button>`,()=>{SPV.back=null},T('tab.play'))
- if($('spChallenge'))$('spChallenge').onclick=()=>mtChallenge({id:p.id,name:p.name})
- if($('spLive'))$('spLive').onclick=()=>lgPage(p.name)
- $('spAllGames').onclick=goPartien
- return w
-}
-
 /* ---------- Plattformen ---------- */
 function spFixed(){
  const out=[{id:'lichess',t:'Lichess',u:'https://lichess.org/',ic:'knight',r:T(window.__NC?'lg.card':'sp.p.lichess')},{id:'chesscom',t:'Chess.com',u:'https://www.chess.com/play/online',ic:'pawn',r:T('sp.p.chesscom')}]

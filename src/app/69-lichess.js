@@ -71,14 +71,12 @@ async function liReturn(){
   await liName(LI.acc.name)
  }catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
 }
-// Ein leeres Namensfeld füllt sich mit dem bestätigten Namen. Ein eigener Eintrag bleibt.
+// Der Lichess-Name kommt nur noch aus der Anmeldung. Beim Trennen verschwindet er.
 async function liName(name){
  if(!window.__SERVER||typeof api!=='function')return
  try{
-  const u=(await api('api/me')).user||{}
-  if(u.lichess||$('gli').value.trim())return
-  await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:name,chesscom:u.chesscom||''})})
-  L.names={lichess:name,chesscom:u.chesscom||''};window.__MYNAMES=[name,u.chesscom].filter(Boolean);$('gli').value=name;pvRender()
+  await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:name})})
+  L.names={...L.names,lichess:name};window.__MYNAMES=[name,L.names.chesscom].filter(Boolean);$('gli').value=name;pvRender();liPaint()
  }catch(e){stErr(e)}
 }
 /* Anfrage mit Freigabe. Hat Lichess sie beendet, gilt sie auch hier nicht mehr. */
@@ -93,7 +91,7 @@ async function liOut(){
  let gone=true
  LI.busy=true;liPaint()
  if(t)try{await liFetch('/api/token',{method:'DELETE'},t)}catch(e){gone=e.status===401;stErr(e)}
- try{await liForget();LI.busy=false;liSay(gone?'li.removed':'li.local',null,!gone)}
+ try{await liForget();await liName('');LI.busy=false;liSay(gone?'li.removed':'li.local',null,!gone)}
  catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
  $(liAcc()?'liOff':'liOn')?.focus({preventScroll:true})
 }
@@ -107,7 +105,8 @@ function liPaint(){
  const el=$('liBox'),a=liAcc()
  if(!el||!window.__NC)return
  el.innerHTML=a?`<p><b>${esc(T('li.as',{n:a.name}))}</b></p><p class="hint">${esc(T('li.until',{d:new Date(a.exp*1000).toLocaleDateString(LANG||'de',{day:'numeric',month:'long',year:'numeric'})}))}</p><button type="button" class="btn" id="liOff"${LI.busy?' disabled':''}>${esc(T('li.off'))}</button>`
-  :`<button type="button" class="btn" id="liOn"${LI.busy?' disabled':''}>${esc(T('li.on'))}</button><p class="hint">${esc(T('li.why'))}</p>`
+  :`<button type="button" class="btn" id="liOn"${LI.busy?' disabled':''}>${esc(T('li.on'))}</button><p class="hint">${esc(L.names?.lichess?T('li.old',{n:L.names.lichess}):T('li.why'))}</p>`
+ $('gliautoRow').classList.toggle('hide',!a&&!L.names?.lichess)
  $('liMsg').textContent=LI.msg
  $('liLink').classList.toggle('hide',!LI.link)
  if(a)$('liOff').onclick=liOut;else $('liOn').onclick=()=>liStart()

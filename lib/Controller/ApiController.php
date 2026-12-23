@@ -97,6 +97,10 @@ class ApiController extends Controller {
 	public function settings(): JSONResponse {
 		$b = $this->body(10000) ?? [];
 		foreach (['lichess', 'chesscom'] as $k) {
+			// Wer nur einen Namen schickt, ändert den anderen nicht.
+			if (!array_key_exists($k, $b)) {
+				continue;
+			}
 			$v = trim((string)($b[$k] ?? ''));
 			if ($v !== '' && !preg_match(self::NAME_RE, $v)) {
 				return $this->err(400, "Ungültiger Benutzername für $k");

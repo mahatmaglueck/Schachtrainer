@@ -58,7 +58,7 @@ module.exports=async function lichess(browser,out){
    assert.equal(p.url(),home,'Der Einmalcode ist aus der Adresse');assert.match(await el('#liBox').innerText(),/Mahatma/);await fits('Verbunden');await shot('an')
    assert.doesNotMatch(await el('#liBox').innerText(),/\bli\.[a-z]|\{\w\}|undefined|Invalid/)
    await f().waitForFunction(()=>$('gli').value==='Mahatma')
-   assert.ok(local.some(x=>/api\/settings/.test(x)&&/Mahatma/.test(x)),'Der bestätigte Name füllt das leere Feld')
+   assert.ok(local.some(x=>/api\/settings/.test(x)&&/Mahatma/.test(x)),'Der bestätigte Name gilt für den Import');assert.equal(await el('#gli').isVisible(),false,'Kein Namensfeld mehr')
    // Aufbewahrt wird sie nur in der Nextcloud, nicht im Browser und nicht im Protokoll
    assert.deepEqual([stored().token,stored().id,stored().name],[TOKEN,'mahatma','Mahatma']);assert.ok(stored().exp>Date.now()/1000+3e7)
    assert.equal(await secret(f()),false,'Nichts im Browser gespeichert')
@@ -92,8 +92,9 @@ module.exports=async function lichess(browser,out){
     // Kann die Nextcloud nichts speichern, bleibt auch bei Lichess nichts offen
     down=false;full507=true;const dels=asked.filter(x=>x.m==='DELETE').length;await signIn('ok');await el('#liMsg').filter({hasText:/nicht geklappt/}).waitFor();assert.equal(stored(),null)
     await p.waitForTimeout(100);assert.equal(asked.filter(x=>x.m==='DELETE').length,dels+1);full507=false
-    // Ein eigener Name bleibt stehen
-await el('#gli').fill('Anderer');await f().evaluate(()=>liName('Mahatma'));assert.equal(await el('#gli').inputValue(),'Anderer')
+    // Ein früher eingetragener Name bleibt nutzbar, bis man sich anmeldet. Trennen löscht ihn.
+    await f().evaluate(()=>{L.names={lichess:'Frueher',chesscom:'cc'};liPaint()});assert.match(await el('#liBox').innerText(),/Partien von Frueher/)
+    local.length=0;await f().evaluate(()=>liName(''));assert.deepEqual(local.filter(x=>/api\/settings/.test(x)).map(x=>x.split(' ')[1]),['{"lichess":""}'],'Der Chess.com-Name bleibt unberührt')
     // Ohne sichere Adresse kein Versuch
     await f().evaluate(()=>{Object.defineProperty(window.crypto,'subtle',{value:undefined,configurable:true});return liStart()});assert.match(await el('#liMsg').innerText(),/https/);assert.equal(p.url(),home)
    }

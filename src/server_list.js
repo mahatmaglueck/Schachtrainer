@@ -265,7 +265,7 @@ async function srvInit(){
  setTimeout(pvAuto,1500)
  // Zuletzt geöffnete Partie vom Server holen (mit Farbe und Ergebnissen), statt nur die lokale Kopie zu zeigen
  {const last=+ls.get('ot-lastsrv','0');if(last){try{await openSrvGame(last)}catch(e){ls.set('ot-lastsrv','')}}}
- $('glsave').onclick=async()=>{const li=$('gli').value.trim(),cc=$('gcc').value.trim();try{await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:li,chesscom:cc})});L.names={lichess:li,chesscom:cc};window.__MYNAMES=[li,cc].filter(Boolean)
+ $('glsave').onclick=async()=>{const li=L.names?.lichess||'',cc=$('gcc').value.trim();try{await api('api/settings',{method:'PUT',body:JSON.stringify({chesscom:cc})});L.names={lichess:li,chesscom:cc};window.__MYNAMES=[li,cc].filter(Boolean)
    /* Automatik je Konto: ausdrücklich ein- oder ausschalten. Beim Einschalten einmal sofort abrufen. */
    const x=impGet(),fresh=[]
    for(const [k,box] of [['lichess','gliauto'],['chesscom','gccauto']]){const o=impSrc(x,k),on=!!(L.names[k]&&$(box).checked);if(on&&!o.auto){o.try=0;fresh.push(k)}if(o.auto!==on){o.auto=on;o.set=Date.now()}}

@@ -236,8 +236,13 @@ function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').
  st.querySelectorAll('[data-spretry]').forEach(b=>b.onclick=()=>spRetry(b.dataset.spretry));
  // Leere Kategorie: genau eine Hauptaktion – Figur erstellen (Spezial) oder zur Reise.
  st.querySelectorAll('[data-spfirst]').forEach(b=>b.onclick=()=>{if(b.dataset.spfirst==='create'){const r=st.querySelector('[data-spbuild=create]');if(r)spBuildOpen(r)}else goTab('held')});
- st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const id=b.dataset.spc;d.c=id;SPV.last[SPV.grp]=id;SPV.ask=rvAsks(id)?id:null;spRender();
-  const h=$('spcfgh');if(h&&window.matchMedia&&window.matchMedia('(max-width:780px)').matches){h.focus({preventScroll:true});h.scrollIntoView({block:'center'})}else{const x=$('spsetup').querySelector(`[data-spc="${id}"]`);if(x)x.focus()}});
+ // Eine Zeile öffnet die Karte des Gegners. Nur wer dich gerade herausfordert, fragt gleich hier.
+ st.querySelectorAll('[data-spc]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.spc
+  if(b.disabled)return
+  if(!rvAsks(id))return cpOpen(id)
+  d.c=id;SPV.last[SPV.grp]=id;SPV.ask=id;spRender();$('spcfgh')?.focus({preventScroll:true});if(spMobile())$('spcfgh')?.scrollIntoView({block:'center'})
+ })
  const go=st.querySelector('[data-sp="go"]');if(go)go.onclick=()=>{const c=spOpp(d.c);if(!spOk(c)||go.disabled)return;spGuard(()=>spStart(c,d.col,d.tc))};
  st.querySelectorAll('[data-rvgo]').forEach(b=>b.onclick=()=>{SPV.ask=b.dataset.rvgo;spRender();$('spcfgh').focus()});const ask=st.querySelector('.spcfg:has([data-rv])');if(ask)rvBind(ask,yes=>{const id=SPV.ask;SPV.ask=null;if(yes)return rvReady(id);spRender();$('spsetup').querySelector(`[data-spc="${id}"]`)?.focus()});st.querySelectorAll('[data-rvoff]').forEach(b=>b.onclick=()=>rvNormal(b.dataset.rvoff));
  if(SPV.focus===1){SPV.focus=0;const h=$('spcfgh');if(h)h.focus({preventScroll:true})}}

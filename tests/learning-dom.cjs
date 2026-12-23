@@ -486,7 +486,7 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  run("TV.rt={}")
  // Gegnerwechsel in der Einrichtung aktualisiert den Text
  run(`SP.rec={[${JSON.stringify(key)}]:{w:1,d:0,l:0}};spSetup('${cand}')`);assert.ok(q('#spsetup #sprec').textContent.includes(cn))
- {const other=qa('#spsetup [data-spc]').find(b=>b.dataset.spc!==cand&&!b.disabled);if(other){other.click();assert.ok(!q('#spsetup #sprec')||!q('#spsetup #sprec').textContent.includes(cn+':'))}}
+ {const other=qa('#spsetup [data-spc]').find(b=>b.dataset.spc!==cand&&!b.disabled);if(other){other.click();q('#cpw [data-pract=play]').click();assert.ok(!q('#spsetup #sprec')||!q('#spsetup #sprec').textContent.includes(cn+':'))}}
  run("spSetupClose()")
  run(`ls.set('ot-spsave',JSON.stringify({c:'${cand}',side:'w',m:['e2e4'],ck:null,tc:'off',ts:Date.now()}));renderChars()`)
  assert.ok(q('#spside [data-td=resume],#scur [data-sp=resume]'));assert.equal(q('#scur #sprec'),null,'Fortsetzen hat Vorrang');assert.equal(q('#scur [data-sp=quick]'),null)
@@ -1848,7 +1848,7 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
  // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
  if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernkloppe');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
  // 14: Spielkonto im Prolog – sichtbare Rückmeldung bei Erfolg und Fehler
- const acc=w.document.createElement('div');acc.innerHTML='<input id="hjpli" value="tester"><input id="hjpcc" value="">';w.document.body.appendChild(acc)
+ const acc=w.document.createElement('div');acc.innerHTML='<input id="hjpcc" value="tester">';w.document.body.appendChild(acc)
  run("window.__api1=api;window.__srv1=window.__SERVER;window.__SERVER=true;api=async()=>({})")
  run('hjProAcc()');await new Promise(r=>setTimeout(r,10))
  assert.match(q('#hjtoast').textContent,/Konto gespeichert/)
@@ -1896,7 +1896,7 @@ async function checkPlaySide(w){
   q('.rvAsk [data-rvno]').click()
   assert.ok(!q('.rvAsk')&&q('#spsetup [data-sp=go]')&&now()===elo&&run('RV.active')===null)
   q('#spsetx').click();assert.equal(q('#spBots small.hot'),null,'Nach der Absage fragt heute niemand erneut')
-  run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click()
+  run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click();q('#cpw [data-pract=play]').click()
   assert.equal(q('.rvAsk'),null,'Auswählen fragt nach der Absage nicht erneut')
   // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
   q('#spsetup [data-rvgo]').click();q('.rvAsk [data-rvyes]').click()
@@ -1935,8 +1935,8 @@ async function checkPlaySide(w){
  const rec=all('#spBots [data-td]').map(b=>b.dataset.td)
  assert.equal(rec.length,Math.min(L.length,10)+1);assert.equal(rec.at(-1),'more')
  assert.match(q('#spBots [data-td] small').textContent,/^Gewonnen · gestern$/)
- q(`#spBots [data-td="${rec[0]}"]`).click()
- assert.equal(run('SPV.d.c'),rec[0].slice(4))
+ q(`#spBots [data-td="${rec[0]}"]`).click();assert.equal(run('SPV.d'),null,'Erst die Charakterkarte')
+ q('#cpw [data-pract=play]').click();assert.equal(run('SPV.d.c'),rec[0].slice(4))
  assert.ok(run("ls.get('ot-spsave','')")==='')
  q('#spsetx').click()
  assert.equal(w.document.activeElement.dataset.td,rec[0],'Zurück führt zur angetippten Karte')
@@ -2525,9 +2525,10 @@ async function checkSpecial176(w){
  run("window.matchMedia=()=>({matches:true,addEventListener(){},removeEventListener(){}});SPV.d=null;spRender()")
  q('#scur [data-sp=setup]').focus();q('#scur [data-sp=setup]').click()
  assert.equal(w.document.activeElement,q('#splisth'),'Überschrift der Auswahl fokussiert')
- q(`#spsetup [data-spc="${V}"]`).click();assert.equal(w.document.activeElement,q('#spcfgh'))
+ // Zeile öffnet die Charakterkarte, „Spielen“ dort die Einrichtung genau dieses Gegners
+ q(`#spsetup [data-spc="${V}"]`).click();assert.ok(q('#cpw:not(.hide) [data-pract=look]'));q('#cpw [data-pract=play]').click();assert.equal(w.document.activeElement,q('#spcfgh'))
  run("SP.bots=[{id:8,site:'lichess',name:'Zug',status:'running',progress:5}];spBotsUpdate()");assert.equal(w.document.activeElement,q('#spcfgh'),'kein Sprung bei Statusaktualisierung')
- q('#spsetx').click();assert.equal(w.document.activeElement,q('#scur [data-sp=setup]'),'Fokus zurück zum Auslöser')
+ run('spSetupClose()');q('#scur [data-sp=setup]').focus();q('#scur [data-sp=setup]').click();q('#spsetx').click();assert.equal(w.document.activeElement,q('#scur [data-sp=setup]'),'Fokus zurück zum Auslöser')
  run(`rvChallenge('${V}')`);assert.equal(w.document.activeElement,q('#spcfgh'),'direkte Herausforderung behält ihren Ablauf')
  }finally{
   run(`api=window.__api176;window.__SERVER=window.__srv176;SP.bots=window.__bots176;window.matchMedia=window.__mm176;stgCur=window.__stg176;window.__postFail=null;SPV.d=null;SPV.last={};SPV.eng='checking';engHint.done=0`)
@@ -2601,7 +2602,7 @@ async function checkPlaySelection(w){
  assert.equal(run("SPV.d.col+'|'+SPV.d.tc"),'b|5+3')
  assert.ok(q('#spsetup .sprow.lockd')===null||!q('#spsetup .sprow.lockd').matches('button'))
  const other=[...w.document.querySelectorAll('#spsetup button.sprow:not([disabled])')].map(b=>b.dataset.spc).find(x=>x!=id)
- if(other){q(`#spsetup [data-spc="${other}"]`).click();assert.equal(run('SPV.d.c'),other);assert.ok(sel())}
+ if(other){q(`#spsetup [data-spc="${other}"]`).click();q('#cpw [data-pract=play]').click();assert.equal(run('SPV.d.c'),other);assert.ok(sel())}
  // Spezial verweist direkt auf die vorhandenen Werkzeuge, ohne den Spielstand zu ersetzen.
  assert.equal(q('[data-spbuild]'),null)
  const prev=run('JSON.stringify(SPV.d)'),unlocked=run('stgAllOn()')
@@ -3325,13 +3326,15 @@ function checkAtlas(w,lang){
  assert.equal(run('HJ.s.mg.bauern.seen'),1)
  assert.ok(q('#sw [data-v=held].on'))
  assert.ok(q('#spielbox.hide'))
- assert.ok(q('#mgOpponent:not(.hide) [data-mgo]'))
- const opponent=q('#mgOpponent [data-mgo]:not(.on)')
- if(opponent){opponent.click();assert.equal(run('MGS.opp'),opponent.dataset.mgo)}
+ // Keine Auswahl am Brett. Jeder Sieg bringt den nächsten, stärkeren Gegner, eine Niederlage nicht.
+ assert.equal(q('[data-mgo]'),null)
+ {const elo=()=>run('mgChar().elo'),foe=()=>run('MGS.opp'),a=foe(),e=elo();assert.equal(a,'lotte')
+  run("mgEnd('b')");q('#prepa').click();assert.equal(foe(),a,'Nach einer Niederlage derselbe')
+  run("MGS.mine=5;mgEnd('w')");assert.ok(q('#prepa').textContent.includes(run('MGS.up.n')));q('#prepa').click();assert.notEqual(foe(),a);assert.ok(elo()>=e);assert.ok(run('MGS.lvl')>1)
+  run("HJ.s.mg.bauern.lv=999");run("mgStart('bauern')");const top=foe();run("MGS.mine=5;mgEnd('w')");q('#prepa').click();assert.equal(foe(),top,'Der letzte bleibt');run("delete HJ.s.mg.bauern.lv")}
  q('#prepb').click()
  assert.equal(run('view'),'held')
  assert.equal(run('HJ.open'),'dorf')
- assert.equal(q('#mgOpponent [data-mgo]'),null)
  assert.ok(q('#hjback'))
  assert.ok(q('#hview [data-td=mini-bauern]'))
  q('#hview [data-td=mini-bauern]').click()

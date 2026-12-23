@@ -97,8 +97,7 @@ style('schachtrainer', 'settings');
 	<h3>Konten</h3>
 	<p class="settings-hint">Damit die App deine Partien und Wertungen findet.</p>
 	<p>
-		<label for="stp-li">Lichess-Name</label><br>
-		<input id="stp-li" type="text" data-st="account" data-k="lichess" value="<?php p($_['lichess']); ?>" autocomplete="off">
+		Lichess<?php if ($_['lichess'] !== '') { ?>: <b><?php p($_['lichess']); ?></b><?php } ?> · <a href="<?php p($go('acc')); ?>">Spielkonten →</a>
 	</p>
 	<p>
 		<label for="stp-cc">Chess.com-Name</label><br>
