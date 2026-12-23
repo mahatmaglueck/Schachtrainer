@@ -50,6 +50,8 @@ jobs:
           php tests/tablebase.php
       - name: Reisekalender zwischen Geräten zusammenführen
         run: php tests/calendar.php
+      - name: Freigabe von Lichess verschlüsselt je Benutzer
+        run: php tests/lichess.php
       - name: Notfall-Engine
         run: node tests/engine.test.js && node --test tests/minispiele.test.cjs
       - name: info.xml wie im App Store prüfen

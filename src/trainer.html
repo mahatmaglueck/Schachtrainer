@@ -1448,6 +1448,9 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
    <p class="hint">Trag deinen Namen bei Lichess oder Chess.com ein. Holen kannst du die Partien danach unter „Meine Partien“.</p>
    <div id="glset" class="glset">
     <p class="hint" data-ui="caption">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
+    <div id="liBox"></div>
+    <p class="hint" id="liMsg" role="status"></p>
+    <a class="btn hide" id="liLink" href="https://lichess.org/account/oauth/token" target="_blank" rel="noopener noreferrer" data-i18n="li.manage"></a>
     <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
     <label class="glauto"><input type="checkbox" id="gliauto"> <span>Beim Öffnen automatisch holen</span></label>
     <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
