@@ -32,8 +32,11 @@ async function liStart(to){
  // Ohne https gibt der Browser die nötige Verschlüsselung nicht frei.
  if(!window.crypto?.subtle)return liSay('li.secure')
  // Erst nachsehen, ob sich die Freigabe überhaupt aufbewahren lässt. Sonst wäre der Weg zu Lichess umsonst.
- LI.known=null
- try{await liLoad()}catch(e){stErr(e);return liSay(liWhy(e))}
+ if(LI.busy)return
+ LI.busy=true;LI.known=null;liSay('li.wait')
+ // Vor dem Wechsel wieder frei: Wer im Browser zurückgeht, findet sonst einen toten Knopf.
+ try{await liLoad()}catch(e){stErr(e);LI.busy=false;return liSay(liWhy(e))}
+ LI.busy=false;liPaint()
  const verifier=liRandom(),state='li-'+liRandom()
  try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid(),to:to==='play'?to:''}))}catch(e){stErr(e);return liSay('li.fail')}
  const q=new URLSearchParams({response_type:'code',client_id:'schachtrainer',redirect_uri:liHome(),code_challenge_method:'S256',code_challenge:liB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),state})

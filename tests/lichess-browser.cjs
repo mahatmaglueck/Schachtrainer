@@ -42,7 +42,7 @@ module.exports=async function lichess(browser,out){
   const f=()=>p.frame({url:/\/frame/}),el=s=>p.frameLocator('#f').locator(s)
   const ready=()=>el('#sw').waitFor()
   const accounts=async()=>{await f().evaluate(()=>{goPartien();gTab('acc')});await el('#liBox button').waitFor()}
-  const signIn=async kind=>{answer=kind;await el('#liOn').click();await p.waitForURL(u=>u.href===home);await el('#liMsg').filter({hasText:/\S/}).waitFor()}
+  const signIn=async kind=>{answer=kind;const n=asked.filter(x=>x.p==='/oauth').length;await el('#liOn').click();while(asked.filter(x=>x.p==='/oauth').length===n)await p.waitForTimeout(20);await p.waitForURL(u=>u.href===home);await el('#liMsg').filter({hasText:/\S/}).waitFor()}
   const stored=()=>vault,secret=fr=>fr.evaluate(t=>JSON.stringify([{...localStorage},{...sessionStorage},LOG,STERR]).includes(t),TOKEN)
   const fits=async what=>assert.deepEqual(await f().evaluate(()=>[document.documentElement.scrollWidth<=innerWidth+1,...[...document.querySelectorAll('#liBox button,#liLink')].filter(b=>b.getClientRects().length).map(b=>b.getBoundingClientRect().height>=44&&b.scrollWidth<=b.clientWidth+1)].every(Boolean)),true,what+' passt bei '+width)
   const shot=n=>out&&p.screenshot({path:path.join(out,'lichess-'+n+'-'+width+'-'+theme+'.jpg'),quality:84})
@@ -94,7 +94,7 @@ module.exports=async function lichess(browser,out){
     down=false;full507=true;const dels=asked.filter(x=>x.m==='DELETE').length;await signIn('ok');await el('#liMsg').filter({hasText:/Nextcloud konnte die Freigabe nicht speichern/}).waitFor();assert.equal(stored(),null)
     await p.waitForTimeout(100);assert.equal(asked.filter(x=>x.m==='DELETE').length,dels+1);full507=false
     // Kennt die Nextcloud die Adresse nach einem Update noch nicht, bleibt man hier und erfährt den Grund. Danach geht es ohne Neuladen.
-    lost=true;const went=asked.length;await el('#liOn').click();await el('#liMsg').filter({hasText:/kennt diese Funktion nach dem Update noch nicht/}).waitFor();assert.equal(p.url(),home);assert.equal(asked.length,went,'Kein vergeblicher Weg zu Lichess');await shot('update')
+    lost=true;const went=asked.length;await el('#liOn').click();await el('#liMsg').filter({hasText:/kennt diese Funktion nach dem Update noch nicht/}).waitFor();assert.equal(p.url(),home);assert.equal(asked.length,went,'Kein vergeblicher Weg zu Lichess');assert.ok(await el('#liOn').isEnabled(),'Danach noch einmal versuchen');await shot('update')
     lost=false;await signIn('ok');await el('#liOff').waitFor();await el('#liOff').click();await el('#liOn').waitFor()
     // Ein früher eingetragener Name bleibt nutzbar, bis man sich anmeldet. Trennen löscht ihn.
     await f().evaluate(()=>{L.names={lichess:'Frueher',chesscom:'cc'};liPaint()});assert.match(await el('#liBox').innerText(),/Partien von Frueher/)

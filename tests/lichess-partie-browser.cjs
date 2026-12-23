@@ -60,7 +60,7 @@ async function one(browser,out,width,height,theme,lang){
   return o}),[],what+' passt bei '+lang+' '+width)
  const tap=async sq=>{const b=await p.locator('#board cg-board').boundingBox(),flip=await p.evaluate(()=>flip),f=sq.charCodeAt(0)-97,r=+sq[1]-1;await p.mouse.click(b.x+((flip?7-f:f)+.5)*b.width/8,b.y+((flip?r:7-r)+.5)*b.height/8)
   // Das Brett verarbeitet Klicks einen Takt später. Ein Mensch ist langsamer, der Test muss warten.
-  await p.waitForFunction(()=>!document.getElementById('board').__cgQ)}
+  await p.evaluate(()=>new Promise(r=>setTimeout(r,20)));await p.waitForFunction(()=>!document.getElementById('board').__cgQ)}
  const fen=()=>p.evaluate(()=>LG.g.fen().split(' ')[0]),label=()=>p.locator('#olabel').innerText(),find=()=>p.evaluate(()=>{goTab('spielen');lgPage()})
  const waitLog=async(re,n=1)=>{for(let i=0;i<100&&F.log.filter(x=>re.test(x.m+' '+x.p)).length<n;i++)await p.waitForTimeout(30);assert.ok(F.log.filter(x=>re.test(x.m+' '+x.p)).length>=n,'Anfrage '+re)}
  try{
