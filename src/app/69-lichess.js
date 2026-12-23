@@ -1,14 +1,22 @@
 /* ===== Mit Lichess verbinden =====
-   OAuth mit PKCE, ganz im Browser (https://lichess.org/api#tag/OAuth). Das Passwort gibt man nur auf lichess.org ein.
-   Die Freigabe liegt in diesem Browser unter LI_KEY, gehört genau einem Nextcloud-Konto und geht nie an die Nextcloud,
-   ins Protokoll oder in eine Adresse. LI_SCOPE nennt nur Rechte, die die App wirklich nutzt. */
-const LI_URL='https://lichess.org',LI_KEY='ot-lichess',LI_WAIT='ot-lichess-wait',LI_SCOPE=''
-const LI={msg:'',link:false,busy:false}
+   OAuth mit PKCE (https://lichess.org/api#tag/OAuth). Das Passwort gibt man nur auf lichess.org ein.
+   Die Freigabe liegt verschlüsselt in der Nextcloud (LichessController.php): einmal anmelden, auf allen Geräten verbunden.
+   Im Browser steht sie nur im Arbeitsspeicher, nie in localStorage, Protokoll oder Adresse. Sie geht nur an lichess.org.
+   LI_SCOPE nennt nur Rechte, die die App wirklich nutzt. */
+const LI_URL='https://lichess.org',LI_WAIT='ot-lichess-wait',LI_SCOPE=''
+const LI={acc:null,known:null,msg:'',link:false,busy:false}
 const liUid=()=>String(window.__NC?.uid||'')
-function liAcc(){
- try{const a=JSON.parse(ls.get(LI_KEY,'null'));return a&&typeof a.t==='string'&&a.uid===liUid()&&a.exp>Date.now()?a:null}catch(e){return null}
+const liAcc=()=>LI.acc&&LI.acc.exp*1000>Date.now()?LI.acc:null
+// Erst wenn eine Ansicht die Verbindung braucht, einmal je Sitzung. Nach einem Fehler gilt der nächste Versuch.
+function liLoad(){
+ return LI.known||=api('api/lichess').then(j=>{LI.acc=j?.access||null;return liAcc()}).catch(e=>{LI.known=null;throw e})
 }
-function liForget(){try{localStorage.removeItem(LI_KEY)}catch(e){stErr(e)}}
+async function liForget(){await api('api/lichess',{method:'DELETE'});LI.acc=null}
+// Lichess lehnt die Freigabe ab. Vielleicht hat ein anderes Gerät inzwischen eine neue geholt, dann gilt diese.
+async function liRefused(token){
+ LI.known=null
+ if((await liLoad())?.token===token)await liForget()
+}
 // In der Nextcloud läuft die App in einem Rahmen. Lichess lässt sich nicht einrahmen, also wechselt die ganze Seite.
 function liTop(){try{if(window.parent!==window&&window.parent.location.origin===location.origin)return window.parent}catch(e){/* fremder Rahmen */}return window}
 const liHome=()=>location.origin+location.pathname.replace(/\/frame$/,'/')
@@ -39,15 +47,23 @@ async function liReturn(){
  if(!wait||wait.state!==state||wait.uid!==liUid()||Date.now()-wait.at>9e5)return liSay('li.expired')
  if(error||!code)return liSay(error==='access_denied'?'li.cancelled':'li.fail')
  LI.busy=true;liSay('li.wait')
+ // Die Abfrage aus gTab abwarten, sonst überschriebe ihre ältere Antwort die neue Freigabe.
+ await liLoad().catch(stErr)
  try{
   const r=await fetch(LI_URL+'/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code,code_verifier:wait.verifier,redirect_uri:liHome(),client_id:'schachtrainer'})})
   if(!r.ok)throw Error('Lichess '+r.status)
   const j=await r.json(),t=j.access_token
   if(typeof t!=='string'||!t)throw Error('Lichess ohne Freigabe')
-  const me=await(await liFetch('/api/account',{},t)).json()
-  ls.set(LI_KEY,JSON.stringify({t,exp:Date.now()+(+j.expires_in||0)*1000,id:me.id,name:me.username,uid:liUid(),scope:LI_SCOPE}))
-  LI.busy=false;liSay('li.done',{n:me.username})
-  await liName(me.username)
+  try{
+   const me=await(await liFetch('/api/account',{},t)).json(),acc={token:t,exp:Math.floor(Date.now()/1000)+(+j.expires_in||0),id:me.id,name:me.username,scope:LI_SCOPE}
+   await api('api/lichess',{method:'PUT',body:JSON.stringify(acc)})
+   LI.acc=acc;LI.known=Promise.resolve(acc)
+  }catch(e){
+   // Was die Nextcloud nicht aufbewahrt, soll auch bei Lichess nicht offen bleiben.
+   liFetch('/api/token',{method:'DELETE'},t).catch(stErr);throw e
+  }
+  LI.busy=false;liSay('li.done',{n:LI.acc.name})
+  await liName(LI.acc.name)
  }catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
 }
 // Ein leeres Namensfeld füllt sich mit dem bestätigten Namen. Ein eigener Eintrag bleibt.
@@ -61,24 +77,31 @@ async function liName(name){
  }catch(e){stErr(e)}
 }
 /* Anfrage mit Freigabe. Hat Lichess sie beendet, gilt sie auch hier nicht mehr. */
-async function liFetch(path,opt={},token=liAcc()?.t){
+async function liFetch(path,opt={},token=liAcc()?.token){
  const r=await fetch(LI_URL+path,{...opt,headers:{...opt.headers,Authorization:'Bearer '+token}})
- if(r.status===401)liForget()
+ if(r.status===401&&token===LI.acc?.token)await liRefused(token).catch(stErr)
  if(!r.ok)throw Object.assign(Error('Lichess '+r.status),{status:r.status})
  return r
 }
 async function liOut(){
- const t=liAcc()?.t
+ const t=liAcc()?.token
  let gone=true
  LI.busy=true;liPaint()
  if(t)try{await liFetch('/api/token',{method:'DELETE'},t)}catch(e){gone=e.status===401;stErr(e)}
- liForget();LI.busy=false;liSay(gone?'li.removed':'li.local',null,!gone)
- $('liOn')?.focus({preventScroll:true})
+ try{await liForget();LI.busy=false;liSay(gone?'li.removed':'li.local',null,!gone)}
+ catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
+ $(liAcc()?'liOff':'liOn')?.focus({preventScroll:true})
+}
+// „Spielkonten“ öffnen: gespeicherte Verbindung nachsehen
+function liOpen(){
+ if(!window.__NC)return
+ if(!LI.busy){LI.msg='';LI.link=false}
+ LI.known=null;liPaint();liLoad().then(liPaint).catch(e=>{stErr(e);liSay('li.fail')})
 }
 function liPaint(){
  const el=$('liBox'),a=liAcc()
- if(!el)return
- el.innerHTML=a?`<p><b>${esc(T('li.as',{n:a.name}))}</b></p><p class="hint">${esc(T('li.until',{d:new Date(a.exp).toLocaleDateString(LANG||'de',{day:'numeric',month:'long',year:'numeric'})}))}</p><button type="button" class="btn" id="liOff"${LI.busy?' disabled':''}>${esc(T('li.off'))}</button>`
+ if(!el||!window.__NC)return
+ el.innerHTML=a?`<p><b>${esc(T('li.as',{n:a.name}))}</b></p><p class="hint">${esc(T('li.until',{d:new Date(a.exp*1000).toLocaleDateString(LANG||'de',{day:'numeric',month:'long',year:'numeric'})}))}</p><button type="button" class="btn" id="liOff"${LI.busy?' disabled':''}>${esc(T('li.off'))}</button>`
   :`<button type="button" class="btn" id="liOn"${LI.busy?' disabled':''}>${esc(T('li.on'))}</button><p class="hint">${esc(T('li.why'))}</p>`
  $('liMsg').textContent=LI.msg
  $('liLink').classList.toggle('hide',!LI.link)
