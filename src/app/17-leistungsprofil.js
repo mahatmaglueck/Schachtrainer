@@ -1,6 +1,7 @@
 /* ================= Trainer: Leistungsprofil ================= */
 const TV={data:null,f:ls.get('ot-tvf','open'),sk:null};
-async function tvOpen(){TV.data=null;tvRender();let d={};
+// Bekanntes bleibt stehen, bis die neuen Daten da sind. Sonst verschwänden Karten, Fokus und Wischstand.
+async function tvOpen(){tvRender();let d={};
  await Promise.all([(async()=>{try{if(window.__SERVER&&typeof api=='function')d=await api('/api/insights')}catch(e){d={err:e.message}}})(),tvRatings()]);
  TV.data=d||{};if(view=='coach')tvRender();
  if(d&&d.srv&&d.srv.sf&&d.srv.needUci&&!TVA.run){await tvUciBackfill();await tvReload();if(view=='coach')tvSync()}}

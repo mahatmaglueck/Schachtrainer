@@ -8,7 +8,8 @@ module.exports=async function order(browser,out){
   p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   const shot=n=>out?p.screenshot({path:path.join(out,'ordnung-'+n+'-'+width+'-'+theme+'.jpg'),quality:84}):null
   const names=()=>p.locator('#spsetup .splist [data-spc]').evaluateAll(b=>b.map(x=>x.dataset.spc))
-  const fits=async(sel,what)=>assert.deepEqual(await p.locator(sel).evaluate(el=>[...el.querySelectorAll('button,select,input')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(r.left<0||r.right>innerWidth+1||r.height<43.5)}).map(b=>b.outerHTML.slice(0,90))),[],what)
+  // Karten einer Reihe zum Wischen dürfen rechts hinausreichen, die Seite selbst nie.
+  const fits=async(sel,what)=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,what+': Seite nicht breiter als '+width);assert.deepEqual(await p.locator(sel).evaluate(el=>[...el.querySelectorAll('button,select,input')].filter(b=>{const r=b.getBoundingClientRect();return r.width&&(!b.closest('.tdShelf:not(.tdFew)')&&(r.left<0||r.right>innerWidth+1)||r.height<43.5)}).map(b=>b.outerHTML.slice(0,90))),[],what)}
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor()

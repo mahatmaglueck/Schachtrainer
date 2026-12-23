@@ -450,7 +450,7 @@ body.spielv #stat{display:none}
 #zmenub>[data-symbol=gear] .ic{transform:none}
 #boardAction{flex:none;width:44px;height:44px}
 
-#tview{display:block}#tview:not([data-prtab=over])>#prMine,#tview:not([data-prtab=train])>:is(#prTrain,#tvDevelopment,#prCoach),#tview:not([data-prtab=over])>#zmenub{display:none}
+#tview{display:block}#tview:not([data-prtab=over])>:is(#prMine,#zmenub){display:none}
 .pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
@@ -1089,7 +1089,6 @@ button.goalCard:is(:hover,:focus-visible){outline:2px solid var(--acc)}
 #tview details>summary::marker{color:var(--acc)}
 #tview details>summary:focus-visible,:is(#tview,#prCard) .tvmt:focus-visible{outline:2px solid var(--acc);outline-offset:var(--sp-1)}
 :is(#tview,#prCard) #tvBreakdown.noMetrics #tvskills,:is(#tview,#prCard) #tvskills [data-measured="no"]{display:none}
-:is(#tview,#prCard) #tvgrid #tvc-co{background:var(--acc-soft);border:1px solid var(--line)}
 #tview .tvrt small{display:block;overflow:visible;overflow-wrap:anywhere}
 @media(max-width:599px){
  :is(#tview,#prCard) #tvgrid .tvmini:first-of-type,:is(#tview,#prCard) #tvgrid .tvmini,:is(#tview,#prCard) #tvtro .tvmini,:is(#tview,#prCard) #tvBreakdown #tvlist{grid-template-columns:minmax(0,1fr)}
@@ -1284,9 +1283,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div id="tvgrid"></div>
  <div id="prTabs"></div>
  <div id="prMine"></div>
- <div id="prTrain"></div>
- <div id="tvDevelopment"></div>
- <div id="prCoach"></div>
  <section id="pview" class="pview hide" aria-labelledby="pvh">
   <h2 class="pvh" id="pvh" tabindex="-1">Meine Partien</h2>
   <p class="pvlead hide" id="pvlead"><b>Lerne aus deinen eigenen Partien.</b> Dein Trainer erkennt darin wiederkehrende Fehler und wählt passende Übungen für dich.</p>
@@ -1302,6 +1298,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <!-- Bausteine, die Karten für die Dauer ihrer Seite ausleihen (prCardOpen) -->
  <div id="prStore" hidden>
  <div id="tvStats"></div><div id="prCloud"></div>
+ <div id="tvDevelopment"></div>
  <div id="tvcosel" class="tvcosel"></div>
  <div id="tvhello"></div>
  <details id="tvtro"></details>

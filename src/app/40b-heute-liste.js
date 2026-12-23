@@ -18,7 +18,7 @@ function tdArt(a){
  return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
 }
 function tdCard(x){
- return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}"${x.off?' disabled':''}>${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
+ return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}"${x.attr?' '+x.attr:''}${x.off?' disabled':''}>${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
 }
 const tdPager=()=>`<span class="tdPager" hidden><button type="button" class="btn" data-shelf="-1" aria-label="${esc(T('today.prev'))}">${icon('chevron','tdLeft')}</button><button type="button" class="btn" data-shelf="1" aria-label="${esc(T('today.more'))}">${icon('chevron','tdRight')}</button></span>`
 // few: Bis zu drei Karten stehen nebeneinander und müssen nicht gewischt werden.

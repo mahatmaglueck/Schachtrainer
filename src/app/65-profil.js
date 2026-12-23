@@ -1,6 +1,7 @@
 /* ================= Ein Profil für alle =================
    Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Großmeister, Trainer und Nextcloud-Spieler haben denselben Aufbau:
-   Kopf mit einer Hauptaktion · Reiter Überblick, Partien, Üben. Der Überblick besteht aus Vorschaukarten wie auf „Heute“.
+   Kopf mit einer Hauptaktion, darunter drei Reihen mit Karten wie auf „Heute“: Überblick, Partien, Üben.
+   „Alle Partien“ öffnet die vollständige Liste (PRT[key]==='games'), „Überblick“ führt zurück.
    Dein Profil ist der Bereich „Profil“, alle anderen öffnen als Seite (#cpw, 33b-seite.js). Was keine Daten hat, entfällt. */
 const PR_GAMES=new Map(),PR_MAX=20
 let prKey=null,prSeq=0
@@ -45,7 +46,7 @@ function prHead(D){
 }
 const prCanFav=D=>D.kind==='gm'||!!D.c&&!D.lock
 
-/* ---------- Vorschaukarten und Reiter ---------- */
+/* ---------- Drei Reihen ---------- */
 // Eine Eröffnung zeigt ihre Stellung, wenn der Katalog sie kennt. Partien aus dem Netz nennen sie englisch.
 const PR_NAMES={italian:'italienisch',giuoco:'italienisch',ruy:'spanisch',sicilian:'sizilianisch',french:'französisch',scotch:'schottisch',vienna:'wiener',english:'englisch',scandinavian:'skandinavisch',dutch:'holländisch',slav:'slawisch',queen:'damengambit',london:'london',caro:'caro'}
 function prLineArt(name){
@@ -55,8 +56,32 @@ function prLineArt(name){
 }
 /* [Kennung, Titel, Inhalt, Vorschauzeile, Bild, Knoten aus dem Bestand] */
 const prCardList=list=>list.filter(x=>x[2]||x[5]).map(([id,t,body,r,art,nodes])=>({id,t,body,r:r||'',art,nodes}))
-function prCardsHTML(cards){
- return `<ul class="prCards">${cards.map(x=>`<li><button type="button" class="tdCard" data-prcard="${x.id}">${tdArt(x.art)}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small>${esc(x.r)}</small>`:''}</span></button></li>`).join('')}</ul>`
+// Dein Profil und die Seite einer anderen Person können übereinander liegen, deshalb eigene Kennungen.
+function prRows(root,B){
+ const cards=B.cards.map(x=>({...x,attr:'data-prcard="'+x.id+'"'}))
+ return `<div class="tdcolumns prRows">${[['Over','pr.tab.over',cards],['Games','pr.games',B.list||[]],['Train','pr.tab.train',B.tasks||[]]].map(([id,t,items])=>tdGroup(root+id,T(t),items,true)).join('')}</div>`
+}
+// Analyse einer Partie aus einem Profil. „Zurück“ öffnet dasselbe Profil an derselben Karte.
+function prGameOpen(id,root,open,y=window.scrollY){
+ pvAnalyse(id)
+ pvBackTo(()=>{open();window.scrollTo(0,y);$(root)?.querySelector(`[data-prgame="${id}"]`)?.focus({preventScroll:true})})
+}
+const PR_SHELF={},prShelf=key=>PR_SHELF[key]||={}
+const PR_FEW=8
+const prAll=n=>({id:'all',attr:'data-prtab="games"',art:{ic:'search',n:n||''},t:T('pr.all'),r:T('pr.all.s')})
+// Die Karte zeigt die Eröffnung der Partie, aus der Sicht des Spielers.
+function prGameCard(id,attr,opp,score,at,opening,side){
+ const art=prLineArt(opening)
+ return{id,attr,art:art.fen?{...art,flip:side==='b'}:{ic:'swords'},t:opp,r:[({'1':T('mt.won'),'½':T('mt.draw'),'0':T('mt.lost')})[score]||'',spWhen(at)].filter(Boolean).join(' · ')}
+}
+const prOwnCard=g=>prGameCard('game-'+g.id,`data-prgame="${g.id}"`,String((g.my_color==='w'?g.black:g.white)||'?').split(' (≈')[0],prScore(g),g.played_at,g.opening,g.my_color)
+function prGameCards(D,mine){
+ const X=D.c?.bot&&PR_GAMES.get(D.key),theirs=X?.games||[],own=mine.slice(0,PR_FEW).map(prOwnCard)
+ const out=[...own,...theirs.slice(0,PR_FEW-own.length).map((g,i)=>prGameCard('play-'+i,`data-prplay="${i}"`,g.opp,g.score,g.at,g.d.opening,g.side))]
+ // Öffentliche Partien kommen nur auf Knopfdruck.
+ if(D.c?.bot&&!X?.games)out.push({id:'load',attr:'data-prload',art:{ic:'download'},t:T('pr.theirs',{n:D.c.n}),r:X?.busy?T('pr.loading'):X?.err?T(X.err):T('pr.fetch'),hot:!!X?.err,off:!!X?.busy})
+ if(mine.length+theirs.length)out.push(prAll(mine.length+theirs.length))
+ return out
 }
 /* Karte auf ganzer Seite. Bestehende Bausteine (nodes) ziehen für die Dauer der Seite um. */
 function prCardOpen(D,x,from){
@@ -70,12 +95,9 @@ function prCardOpen(D,x,from){
   z.animate([{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width})`,opacity:.35},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.2,1)'})
  }
 }
-const PR_TABS=[['over','pr.tab.over'],['games','pr.games'],['train','pr.tab.train']]
-function prTabsHTML(have,on){
- return have.length>1?`<div class="seg prTabs" role="group" aria-label="${esc(T('pr.title'))}">${PR_TABS.filter(([k])=>have.includes(k)).map(([k,t])=>`<button type="button" data-prtab="${k}" aria-pressed="${k===on}"${k===on?' class="on"':''}>${esc(T(t))}</button>`).join('')}</div>`:''
-}
+const prBack=()=>`<button type="button" class="btn pgBack prUp" data-prtab="over">${icon('chevron','tdLeft')} <span>${esc(T('pr.tab.over'))}</span></button>`
 const prFind=(list,tags='')=>list.length||tags?`<section class="prFind" data-pr="find" aria-label="${esc(T('pr.find'))}">${list.map(x=>`<p>${esc(x)}</p>`).join('')}${tags}</section>`:''
-const prTasks=list=>`<ul class="prTasks">${list.map(([k,ic,t,s])=>`<li><button type="button" class="trow" data-prtrain="${k}"><span class="tdic">${icon(ic)}</span><span class="tgh"><b>${esc(t)}</b><small>${esc(s)}</small></span>${tdIc('go')}</button></li>`).join('')}</ul>`
+const prTasks=list=>list.map(([k,ic,t,s])=>({id:'train-'+k,attr:'data-prtrain="'+k+'"',art:typeof ic==='string'?{ic}:ic,t,r:s}))
 
 /* ---------- Daten je Art ---------- */
 const PR_GM=new Map()
@@ -90,14 +112,14 @@ function prGmBody(D){
  const {p,x}=D,d=x.d,r=d?.record||[0,0,0],n=r[0]+r[1]+r[2],open=k=>(d?.open?.[k]||[]).map(([o,c])=>o+' · '+c).join(', '),per=k=>prNum(d[k]/d.moves*100,1)
  const ends=Object.entries(d?.ends||{}),top=d?.open?.w?.[0]?.[0]||d?.open?.b?.[0]?.[0],build=D.acc&&!pfBot({site:'chesscom',name:D.acc})
  return{
-  over:(x.err?`<p class="hint" role="alert">${esc(T('find.err'))}</p>`:!d?`<p class="hint" role="status">${esc(T('find.busy'))}</p>`:''),
+  over:(x.err?`<p class="hint" role="alert">${esc(T('find.err'))}</p>`:!d?`<p class="hint" role="status">${esc(T('find.busy'))}</p>`:D.games?'':`<p class="hint">${esc(T('gm.nogames'))}</p>`),
   cards:prCardList([
    ['strength',T('pr.strength'),(p.rapid?prRow(T('gm.rapid'),String(p.rapid)):'')+(p.blitz?prRow('Blitz',String(p.blitz)):'')+(n?prRow(T('gm.record'),r.join(' · '),(r[0]+r[1]/2)/n*100):'')+(p.born?prRow(T('gm.born'),String(p.born)):''),n?T('gm.record'):p.rapid?T('gm.rapid'):'',{ic:'chart',n:n?Math.round((r[0]+r[1]/2)/n*100)+' %':p.rapid}],
    ['open',T('sub.openings'),(open('w')?prRow(T('pick.white'),open('w')):'')+(open('b')?prRow(T('pick.black'),open('b')):''),top,prLineArt(top)],
    ['tac',T('pr.tactics'),d?.moves?prRow(T('pr.blunders'),per('blunders'))+prRow(T('pr.errors'),per('mistakes'))+`<p class="hint">${esc(T('gm.sample',{n:d.rated}))}</p>`:'',T('pr.blunders'),{ic:'puzzle',n:d?.moves?per('blunders'):''}],
    ['end',T('sub.endgames'),ends.map(([k,c])=>prRow(T('pr.end.'+k),gmCount(c))).join(''),ends[0]?T('pr.end.'+ends[0][0]):'',{ic:'rook',n:ends[0]?.[1]}]]),
-  games:D.games?`<div id="gmList" data-id="${D.id}"></div>`:d?`<p class="hint">${esc(T('gm.nogames'))}</p>`:'',
-  train:D.games||build?prTasks([...(D.games?[['guess','swords',T('pr.guess'),T('pr.guess.s')]]:[]),...(build?[['build','user',T('find.build'),T('pr.build.s',{n:D.n})]]:[])]):''
+  games:D.games?`<div id="gmList" data-id="${D.id}"></div>`:'',list:D.games?[prAll(D.games)]:[],
+  tasks:D.games||build?prTasks([...(D.games?[['guess','swords',T('pr.guess'),T('pr.guess.s')]]:[]),...(build?[['build','user',T('find.build'),T('pr.build.s',{n:D.n})]]:[])]):[]
  }
 }
 async function prGmLoad(id){
@@ -130,7 +152,7 @@ function prOtherBody(D){
   const t=D.tot,rows=t&&t[0]+t[1]+t[2]?prRow(T('pr.record'),t[0]+' : '+t[2],t[0]/(t[0]+t[1]+t[2])*100):''
   const seen=D.eh?.length>2?cpSpark(D.eh,D.best):''
   return{over:(D.priv?`<p class="hint">${esc(stT(['Mehr zeigt dieser Spieler nicht – er hat seine Charakterseite nicht freigegeben.','This player doesn’t show more – they haven’t shared their character page.']))}</p>`:'')+prFind(D.desc?[D.desc]:[],prTags(D.tags)),
-   cards:prCardList([['strength',T('pr.strength'),rows+seen,rows?T('pr.record'):'',{ic:'chart',n:rows?t[0]+' : '+t[2]:''}]]),games:'',train:''}
+   cards:prCardList([['strength',T('pr.strength'),rows+seen,rows?T('pr.record'):'',{ic:'chart',n:rows?t[0]+' : '+t[2]:''}]]),games:''}
  }
  const P=prBot(c),A=P?.analysis||{},big=A.analysed>=20&&A.moves>=400,games=prVersus(c),mot=prMotifs(games),mine=(HJ.s.opp||{})[c.id]||{}
  // Botpartien stehen in der Bilanz der Reise und oft auch auf dem Server. Die vollständigere Zählung gilt, andere Quellen kommen hinzu.
@@ -155,10 +177,10 @@ function prOtherBody(D){
    ['tac',T('pr.tactics'),tac.map(t=>prRow(at(t.key),T('pr.usual',{a:prPct(t.value),b:prPct(t.mean)}))).join('')+
     [['eroeffnung','tv.net.open'],['mittelspiel','tv.net.mid']].filter(([k])=>phase(k)).map(([k,t])=>prRow(T(t)+' · '+T('pr.blunders'),prNum(phase(k).blun*100,1))).join(''),tac[0]?at(tac[0].key):phase('mittelspiel')?T('pr.blunders'):'',{ic:'puzzle',n:tac[0]?prPct(tac[0].value):phase('mittelspiel')?prNum(phase('mittelspiel').blun*100,1):''}],
    ['end',T('sub.endgames'),(end?prRow(T('pr.blunders'),prNum(end.blun*100,1)):'')+kinds.map(([k,x])=>prRow(T('pr.end.'+k),gmCount(x))).join(''),kinds[0]?T('pr.end.'+kinds[0][0]):end?T('pr.blunders'):'',{ic:'rook',n:kinds[0]?kinds[0][1]:end?prNum(end.blun*100,1):''}]]),
-  games:prGamesHTML(D,games),manage:mkOwn(c)?prSec('manage',T('mk.manage'),'<div class="rnActions">'+mkManage(c)+'</div>'):'',
-  train:D.ready&&stgCur()>=6?prTasks([...(white||P?[['quiz:w','target',T('pr.quiz',{n:c.n}),T('pick.white')]]:[]),...(black||P?[['quiz:b','target',T('pr.quiz',{n:c.n}),T('pick.black')]]:[]),
+  games:prGamesHTML(D,games),list:prGameCards(D,games),manage:mkOwn(c)?prSec('manage',T('mk.manage'),'<div class="rnActions">'+mkManage(c)+'</div>'):'',
+  tasks:D.ready&&stgCur()>=6?prTasks([...(white||P?[['quiz:w',prLineArt(white),T('pr.quiz',{n:c.n}),T('pick.white')]]:[]),...(black||P?[['quiz:b',{...prLineArt(black),flip:true},T('pr.quiz',{n:c.n}),T('pick.black')]]:[]),
    ...(black||P?[['rep:w','swords',T('pr.rep',{n:c.n}),T('pr.rep.s',{c:T('pick.white')})]]:[]),...(white||P?[['rep:b','swords',T('pr.rep',{n:c.n}),T('pr.rep.s',{c:T('pick.black')})]]:[]),
-   ...(P&&A.mistakes?.length?[['drill','puzzle',T('pr.drill',{n:c.n}),T('pr.drill.s',{n:A.mistakes.length})]]:[]),['explore','search',T('pr.explore'),T('pr.explore.s',{n:c.n})]]):''
+   ...(P&&A.mistakes?.length?[['drill','puzzle',T('pr.drill',{n:c.n}),T('pr.drill.s',{n:A.mistakes.length})]]:[]),['explore','search',T('pr.explore'),T('pr.explore.s',{n:c.n})]]):[]
  }
 }
 function prTags(tags){return tags.length?`<div class="cptags">${tags.map(([c,t])=>`<span class="cptag ${c}">${c==='hot'?icon('flame')+' ':''}${esc(t)}</span>`).join('')}</div>`:''}
@@ -246,15 +268,16 @@ function prPaint(key,focus){
  const w=$('cpw'),D=prOther(key)
  if(prKey!==key||!w||w.classList.contains('hide')||!D)return
  const box=w.querySelector('.ced-b'),typing=document.activeElement?.id==='gmQ'?$('gmQ').selectionStart:null
- const B=prOtherBody(D),have=['over',...(B.games?['games']:[]),...(B.train?['train']:[])]
- if(!have.includes(PRT[key]))PRT[key]='over'
- const on=PRT[key],panel=(k,html)=>have.includes(k)?`<section class="prPanel" data-prpanel="${k}"${k===on?'':' hidden'}>${html}</section>`:''
- box.innerHTML=prHead(D)+prTabsHTML(have,on)+panel('over',B.over+(B.cards.length?prCardsHTML(B.cards):'')+(B.manage||''))+panel('games',`<div data-pr="games" id="pr-games" tabindex="-1">${B.games}</div>`)+panel('train',B.train)
+ const B=prOtherBody(D),pos=prShelf(key),td=box.contains(document.activeElement)?document.activeElement.dataset.td:null
+ if(PRT[key]!=='games'||!B.games)PRT[key]='over'
+ tdShelfSave(box,pos)
+ box.innerHTML=prHead(D)+(PRT[key]==='games'?`<section class="prPanel" data-pr="games" id="pr-games" tabindex="-1" aria-label="${esc(T('pr.games'))}">${prBack()}${B.games}</section>`:`<section class="prPanel">${B.over+prRows('cp',B)+(B.manage||'')}</section>`)
  w.setAttribute('aria-labelledby','prName')
- prBind(w,D,B)
+ prBind(w,D,B);tdShelfOpen(box,pos)
+ if(td&&!focus)box.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true})
  if(D.kind==='gm'&&D.games){if(GM_LISTS.has(D.id))gmListPaint(D.id);else gmListLoad(D.id)}
  if(typing!==null&&$('gmQ')){$('gmQ').focus({preventScroll:true});$('gmQ').setSelectionRange(typing,typing)}
- if(focus)$('pr-'+focus)?.focus({preventScroll:true})
+ if(focus)($('pr-'+focus)||$('cpGamesH'))?.focus({preventScroll:true})
 }
 function prShow(key,tab,focus){PRT[key]=tab;prPaint(key,focus)}
 function cpOpen(key,tab='over'){
@@ -273,14 +296,25 @@ function cpOpen(key,tab='over'){
 }
 function prBind(w,D,B){
  const close=()=>w.__close(),on=(sel,f)=>w.querySelectorAll(sel).forEach(b=>b.onclick=()=>f(b))
- on('[data-prtab]',b=>{prShow(D.key,b.dataset.prtab);w.querySelector(`[data-prtab="${b.dataset.prtab}"]`).focus({preventScroll:true});if(b.dataset.prtab==='games'&&D.c?.bot&&!PR_GAMES.has(D.key))prLoad(D)})
+ // „Alle Partien“ beginnt oben, „Überblick“ führt zur selben Karte zurück.
+ on('[data-prtab]',b=>{
+  const all=b.dataset.prtab==='games'
+  if(all)PRT.y=window.scrollY
+  prShow(D.key,b.dataset.prtab,all?'games':'')
+  window.scrollTo(0,all?0:PRT.y||0)
+  if(!all)w.querySelector('[data-td=all]')?.focus({preventScroll:true})
+  else if(D.c?.bot&&!PR_GAMES.has(D.key))prLoad(D)
+ })
  on('[data-prcard]',b=>prCardOpen(D,B.cards.find(x=>x.id===b.dataset.prcard),b))
  on('[data-prtrain]',b=>prTrain(D,b.dataset.prtrain,w))
  on('[data-prload]',()=>prLoad(D))
- on('[data-prgame]',b=>{close();openSrvGame(+b.dataset.prgame)})
+ on('[data-prgame]',b=>{
+  const from=view,tab=PRT[D.key],id=+b.dataset.prgame,y=window.scrollY
+  close();prGameOpen(id,'cpw',()=>{setView(from);cpOpen(D.key,tab)},y)
+ })
  on('[data-prplay]',b=>{
-  const i=+b.dataset.prplay,g=PR_GAMES.get(D.key).games[i],from=view
-  close();gmPlay(g.d,{side:g.side,from,label:T('pr.back'),back:()=>{setView(from);cpOpen(D.key,'games');document.querySelector('#cpw [data-prplay="'+i+'"]')?.focus()}})
+  const i=+b.dataset.prplay,g=PR_GAMES.get(D.key).games[i],from=view,tab=PRT[D.key]
+  close();gmPlay(g.d,{side:g.side,from,label:T('pr.back'),back:()=>{setView(from);cpOpen(D.key,tab);document.querySelector('#cpw [data-prplay="'+i+'"]')?.focus()}})
  })
  on('[data-prsrc]',b=>{
   close()
@@ -361,26 +395,35 @@ function prMineBody(){
   ...(stgCur()>=2?[['wins',T('pr.wins'),'',T('today.of',{n:A.filter(a=>a.ok).length,m:A.length}),{ic:'trophy',n:A.filter(a=>a.ok).length},()=>[$('tvtro'),$('prCloud')]]]:[])])}
 }
 function prTab(tab){
- PRT.me=tab;PV.on=tab==='games';pvApply()
- const nav=$('prTabs')
- nav.innerHTML=prTabsHTML(['over','games','train'],tab)
- nav.querySelectorAll('[data-prtab]').forEach(b=>b.onclick=()=>{prTab(b.dataset.prtab);nav.querySelector(`[data-prtab="${b.dataset.prtab}"]`).focus({preventScroll:true})})
+ PRT.me=tab==='games'?'games':'over';PV.on=tab==='games';pvApply()
+ const nav=$('prTabs');nav.innerHTML=PV.on?prBack():''
+ if(PV.on)nav.firstElementChild.onclick=pvBack
 }
-/* Deine Übungen: was deine Partien und dein Verlauf gerade nahelegen. Die Auswahl entspricht „Trainieren“. */
-function prMineTrain(){
- const el=$('prTrain'),opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=ENDG.find(x=>R[x.id]?.help)||ENDG.find(x=>!R[x.id])||ENDG[0],theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
- el.innerHTML=prTasks([['own','target',opt.own[2],opt.own[3]],...(stage>=2?[['tac','puzzle',tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end','rook',trRaw(e.t),T('sub.endgames')]]:[])])
+/* Deine Übungen: was deine Partien und dein Verlauf gerade nahelegen, dazu deine Entwicklung und dein Trainer. */
+function prMineTasks(){
+ const opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=ENDG.find(x=>R[x.id]?.help)||ENDG.find(x=>!R[x.id])||ENDG[0],theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
  const go={own:opt.own[4],tac:()=>{TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+theme)},end:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}}
- el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:go[b.dataset.prtrain]}))
+ const cards=prTasks([['own','target',opt.own[2],opt.own[3]],...(stage>=2?[['tac','puzzle',tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',{fen:e.fen},trRaw(e.t),T('sub.endgames')]]:[])])
+ return{go,cards}
 }
 function prMine(){
  const g=$('tvgrid'),el=$('prMine')
  if(!g||!el)return
- const D=prMineData(),B=prMineBody()
+ const D=prMineData(),B=prMineBody(),all=TV.data?.games||[],X=prMineTasks(),pos=prShelf('me'),td=el.contains(document.activeElement)?document.activeElement.dataset.td:null
  g.innerHTML=prHead(D)
- el.innerHTML=B.over+prCardsHTML(B.cards)
- el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,B.cards.find(x=>x.id===b.dataset.prcard),b))
- prMineTrain();prTab(PV.on?'games':PRT.me==='train'?'train':'over')
+ B.list=[...all.slice(0,PR_FEW).map(prOwnCard),all.length?prAll(all.length):{...prAll(''),r:T('pr.accounts')}]
+ // Entwicklung steht vorn beim Üben: Sie begründet, was als Nächstes dran ist.
+ const dev={id:'dev',t:T('profile.development'),r:T('profile.next'),art:{ic:'chart'},nodes:()=>[$('tvDevelopment')]}
+ const co=coach(),m=tdMentor(),mentor={id:'coach',t:co.n,r:T('profile.coach'),art:{face:co.id},body:m.id!==co.id?`<p>${esc(T('path.role',{n:m.n}))}</p>`:'',nodes:()=>[$('tvcosel'),$('tvhello')]}
+ const open=x=>({...x,attr:'data-prcard="'+x.id+'"'})
+ B.tasks=[...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
+ tdShelfSave(el,pos);el.innerHTML=B.over+prRows('me',B);tdShelfOpen(el,pos)
+ el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,[...B.cards,dev,mentor].find(x=>x.id===b.dataset.prcard),b))
+ el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:X.go[b.dataset.prtrain]}))
+ el.querySelectorAll('[data-prgame]').forEach(b=>b.onclick=()=>prGameOpen(+b.dataset.prgame,'prMine',()=>{setView('coach');prTab('over')}))
+ el.querySelector('[data-prtab]').onclick=()=>{PRT.y=window.scrollY;goPartien()}
+ if(td)el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true})
+ prTab(PV.on?'games':'over')
  g.querySelector('[data-prsrc]').onclick=()=>{goPartien();gTab('acc')}
  g.querySelector('[data-pract]').onclick=()=>goTab('train')
  // Der Stift macht den Spruch an Ort und Stelle bearbeitbar.
