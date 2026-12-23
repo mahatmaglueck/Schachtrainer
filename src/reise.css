@@ -579,3 +579,5 @@ body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder
 /* Die untere Navigation verdeckt den gelesenen Absatz nicht. */
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}
+/* Mit Lichess verbinden (69-lichess.js) */
+#liBox{display:grid;justify-items:start;gap:var(--sp-2)}#liBox p,#liMsg{margin:0}#liBox .btn,#liLink:not(.hide){display:inline-flex;align-items:center;min-height:44px}#liMsg:not(:empty){margin-top:var(--sp-2);color:var(--ink)}#liLink{margin-top:var(--sp-2);text-decoration:none}#liLink+label{margin-top:var(--sp-4)}

@@ -80,3 +80,5 @@ if(location.hash.startsWith('#review=')){
  else if(g=='log'){if(view!='game')setView('game');setTimeout(logOpen,200)}
  else bellGo(g)
  history.replaceState(null,'',location.pathname+location.search)}catch(e){stErr(e)}},400)}
+// Zurück von der Anmeldung bei Lichess (69-lichess.js)
+liReturn().catch(stErr)
