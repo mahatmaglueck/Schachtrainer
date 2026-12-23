@@ -16,7 +16,7 @@
 #hjtx{min-width:44px;min-height:44px;font-size:var(--fs-l);touch-action:manipulation;flex:0 0 auto}.hjtoast:not(.on){pointer-events:none}</style>
 <title>Schachtrainer</title>
 
-<link rel="stylesheet" href="__STCSS__?v=7ea730e2df">
+<link rel="stylesheet" href="__STCSS__?v=0831587724">
 </head><body><main>
 
 <div class="head" id="head">
@@ -218,6 +218,9 @@
    <p class="hint">Trag deinen Namen bei Lichess oder Chess.com ein. Holen kannst du die Partien danach unter „Meine Partien“.</p>
    <div id="glset" class="glset">
     <p class="hint" data-ui="caption">Angemeldet als <b id="gluser"></b> · <a href="/logout">Abmelden</a></p>
+    <div id="liBox"></div>
+    <p class="hint" id="liMsg" role="status"></p>
+    <a class="btn hide" id="liLink" href="https://lichess.org/account/oauth/token" target="_blank" rel="noopener noreferrer" data-i18n="li.manage"></a>
     <label>Lichess-Name <input id="gli" maxlength="30" autocomplete="off"></label>
     <label class="glauto"><input type="checkbox" id="gliauto"> <span>Beim Öffnen automatisch holen</span></label>
     <label>Chess.com-Name <input id="gcc" maxlength="30" autocomplete="off"></label>
@@ -2181,8 +2184,8 @@ var ENG = (function () {
   return { best: best };
 })();
 </script>
-<!--STLANG:ed32a4e1c8-->
-<script nonce="__NONCE__" src="__STJS__?v=5ac4e27e2a"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
+<!--STLANG:f42c8934fa-->
+<script nonce="__NONCE__" src="__STJS__?v=6906f7b554"></script><script nonce="__NONCE__">/* ===== Nextcloud-App: Partien prüft und holt der Browser selbst, gespeichert wird in der Nextcloud ===== */
 (function(){
  const base=api;
  async function sha(s){

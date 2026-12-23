@@ -1,0 +1,86 @@
+/* ===== Mit Lichess verbinden =====
+   OAuth mit PKCE, ganz im Browser (https://lichess.org/api#tag/OAuth). Das Passwort gibt man nur auf lichess.org ein.
+   Die Freigabe liegt in diesem Browser unter LI_KEY, gehört genau einem Nextcloud-Konto und geht nie an die Nextcloud,
+   ins Protokoll oder in eine Adresse. LI_SCOPE nennt nur Rechte, die die App wirklich nutzt. */
+const LI_URL='https://lichess.org',LI_KEY='ot-lichess',LI_WAIT='ot-lichess-wait',LI_SCOPE=''
+const LI={msg:'',link:false,busy:false}
+const liUid=()=>String(window.__NC?.uid||'')
+function liAcc(){
+ try{const a=JSON.parse(ls.get(LI_KEY,'null'));return a&&typeof a.t==='string'&&a.uid===liUid()&&a.exp>Date.now()?a:null}catch(e){return null}
+}
+function liForget(){try{localStorage.removeItem(LI_KEY)}catch(e){stErr(e)}}
+// In der Nextcloud läuft die App in einem Rahmen. Lichess lässt sich nicht einrahmen, also wechselt die ganze Seite.
+function liTop(){try{if(window.parent!==window&&window.parent.location.origin===location.origin)return window.parent}catch(e){/* fremder Rahmen */}return window}
+const liHome=()=>location.origin+location.pathname.replace(/\/frame$/,'/')
+const liB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+const liRandom=()=>liB64(crypto.getRandomValues(new Uint8Array(48)))
+function liSay(key,p,link){LI.msg=key?T(key,p):'';LI.link=!!link;liPaint()}
+
+async function liStart(){
+ // Ohne https gibt der Browser die nötige Verschlüsselung nicht frei.
+ if(!window.crypto?.subtle)return liSay('li.secure')
+ const verifier=liRandom(),state='li-'+liRandom()
+ try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid()}))}catch(e){stErr(e);return liSay('li.fail')}
+ const q=new URLSearchParams({response_type:'code',client_id:'schachtrainer',redirect_uri:liHome(),code_challenge_method:'S256',code_challenge:liB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),state})
+ if(LI_SCOPE)q.set('scope',LI_SCOPE)
+ liTop().location.assign(LI_URL+'/oauth?'+q)
+}
+/* Rückkehr von Lichess. Der Einmalcode verschwindet sofort aus der Adresse, erst dann wird er eingelöst. */
+async function liReturn(){
+ const w=liTop(),q=new URLSearchParams(w.location.search),state=q.get('state')||''
+ if(!state.startsWith('li-'))return
+ const code=q.get('code'),error=q.get('error')
+ let wait=null
+ try{wait=JSON.parse(sessionStorage.getItem(LI_WAIT));sessionStorage.removeItem(LI_WAIT)}catch(e){stErr(e)}
+ for(const k of ['code','state','error','error_description'])q.delete(k)
+ w.history.replaceState(w.history.state,'',w.location.pathname+(q.size?'?'+q:'')+w.location.hash)
+ goPartien();gTab('acc')
+ // Nur die selbst begonnene Anmeldung zählt, höchstens eine Viertelstunde lang.
+ if(!wait||wait.state!==state||wait.uid!==liUid()||Date.now()-wait.at>9e5)return liSay('li.expired')
+ if(error||!code)return liSay(error==='access_denied'?'li.cancelled':'li.fail')
+ LI.busy=true;liSay('li.wait')
+ try{
+  const r=await fetch(LI_URL+'/api/token',{method:'POST',body:new URLSearchParams({grant_type:'authorization_code',code,code_verifier:wait.verifier,redirect_uri:liHome(),client_id:'schachtrainer'})})
+  if(!r.ok)throw Error('Lichess '+r.status)
+  const j=await r.json(),t=j.access_token
+  if(typeof t!=='string'||!t)throw Error('Lichess ohne Freigabe')
+  const me=await(await liFetch('/api/account',{},t)).json()
+  ls.set(LI_KEY,JSON.stringify({t,exp:Date.now()+(+j.expires_in||0)*1000,id:me.id,name:me.username,uid:liUid(),scope:LI_SCOPE}))
+  LI.busy=false;liSay('li.done',{n:me.username})
+  await liName(me.username)
+ }catch(e){stErr(e);LI.busy=false;liSay('li.fail')}
+}
+// Ein leeres Namensfeld füllt sich mit dem bestätigten Namen. Ein eigener Eintrag bleibt.
+async function liName(name){
+ if(!window.__SERVER||typeof api!=='function')return
+ try{
+  const u=(await api('api/me')).user||{}
+  if(u.lichess||$('gli').value.trim())return
+  await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:name,chesscom:u.chesscom||''})})
+  L.names={lichess:name,chesscom:u.chesscom||''};window.__MYNAMES=[name,u.chesscom].filter(Boolean);$('gli').value=name;pvRender()
+ }catch(e){stErr(e)}
+}
+/* Anfrage mit Freigabe. Hat Lichess sie beendet, gilt sie auch hier nicht mehr. */
+async function liFetch(path,opt={},token=liAcc()?.t){
+ const r=await fetch(LI_URL+path,{...opt,headers:{...opt.headers,Authorization:'Bearer '+token}})
+ if(r.status===401)liForget()
+ if(!r.ok)throw Object.assign(Error('Lichess '+r.status),{status:r.status})
+ return r
+}
+async function liOut(){
+ const t=liAcc()?.t
+ let gone=true
+ LI.busy=true;liPaint()
+ if(t)try{await liFetch('/api/token',{method:'DELETE'},t)}catch(e){gone=e.status===401;stErr(e)}
+ liForget();LI.busy=false;liSay(gone?'li.removed':'li.local',null,!gone)
+ $('liOn')?.focus({preventScroll:true})
+}
+function liPaint(){
+ const el=$('liBox'),a=liAcc()
+ if(!el)return
+ el.innerHTML=a?`<p><b>${esc(T('li.as',{n:a.name}))}</b></p><p class="hint">${esc(T('li.until',{d:new Date(a.exp).toLocaleDateString(LANG||'de',{day:'numeric',month:'long',year:'numeric'})}))}</p><button type="button" class="btn" id="liOff"${LI.busy?' disabled':''}>${esc(T('li.off'))}</button>`
+  :`<button type="button" class="btn" id="liOn"${LI.busy?' disabled':''}>${esc(T('li.on'))}</button><p class="hint">${esc(T('li.why'))}</p>`
+ $('liMsg').textContent=LI.msg
+ $('liLink').classList.toggle('hide',!LI.link)
+ if(a)$('liOff').onclick=liOut;else $('liOn').onclick=liStart
+}

@@ -785,6 +785,7 @@ async function breiten(browser){
   if(!process.env.ONLY)try{await require('./brett-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Feld am Brett',e.stack])}
   if(!process.env.ONLY)try{await require('./einstellungen-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Protokoll, Meldung und Einstellungen',e.stack])}
   if(!process.env.ONLY)try{await require('./fenster-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Die vier Fenster',e.stack])}
+  if(!process.env.ONLY)try{await require('./lichess-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Mit Lichess verbinden',e.stack])}
   if(!process.env.ONLY)try{await require('./taktik-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Taktik nach Zugzahl',e.stack])}
   if(!process.env.ONLY)try{await require('./reise-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Reise',e.stack])}
   if(!process.env.ONLY)try{await require('./rueckmeldung-browser.cjs')(browser,out)}catch(e){console.error(e.stack);failures.push(['Rückmeldung nach Fehlern',e.stack])}
