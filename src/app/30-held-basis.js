@@ -72,6 +72,7 @@ async function hjSync(){
    for(const [key,n] of Object.entries(h.learningCrests||{})){
     if(Number.isInteger(n)&&n>=1&&n<=3)levels[key]=Math.max(n,levels[key]||0)
    }
+   if(h.mist||HJ.s.mist){h.mist=HJ.s.mist=mistMerge(HJ.s.mist,h.mist);ls.set('ot-hero',JSON.stringify(HJ.s))}
    if(Object.keys(levels).length){
     h.learningCrests=HJ.s.learningCrests=levels
     ls.set('ot-hero',JSON.stringify(HJ.s))

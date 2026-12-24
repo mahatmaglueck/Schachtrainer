@@ -2,13 +2,13 @@
 
 ## Wie ein Schüler beginnt
 
-**Heute** plant den Tag, **Trainieren** empfiehlt eine Übung und lässt frei wählen. Der Tagesplan steht nur auf „Heute“, dort nennt der Trainer die nächste Aufgabe und den Grund. „Trainieren“ beginnt mit einer begründeten Empfehlung und dem, was fällig ist oder zuletzt nur mit Hilfe gelang. Danach folgen Üben, Grundlagen und Anwendung. Eine angefangene Lernprobe hat Vorrang.
+**Heute** plant den Tag, **Trainieren** empfiehlt eine Übung und lässt frei wählen. Der Tagesplan steht nur auf „Heute“, dort nennt der Trainer die nächste Aufgabe und den Grund. „Trainieren“ beginnt mit einer begründeten Empfehlung und dem, was fällig ist oder zuletzt nur mit Hilfe gelang. Danach folgen die Reihen nach Themen, eigene Partien zuerst. Eine angefangene Lernprobe hat Vorrang.
 
 | Bisheriger Einstieg | Aktueller Weg | Rückweg und Nachweis |
 |---|---|---|
 | Schlagentscheidung | Trainieren → Schlagen oder warten? | Zurück zu Trainieren. Die Vergleichsserie ist eine Übung. Die gesonderte Tagesaufgabe bleibt im Plan. |
-| Taktik | Grundlagen → Taktik | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
-| Endspiel | Grundlagen → Endspiele oder freie Partie mit Uhr unter Trainieren → Frei üben | Die Reise speichert einen eigenen lokalen Spielstand. |
+| Taktik | Trainieren → Taktik | Nur reguläre Taktikaufgaben verändern die Taktikwertung. |
+| Endspiel | Trainieren → Eröffnung und Endspiel, auch die freie Partie mit Uhr | Die Reise speichert einen eigenen lokalen Spielstand. |
 | Gemischte Aufgaben | Bei Theo, Fridolin und Irina nach der letzten gelösten Schlagaufgabe „Gemischte Aufgaben“ wählen | Drei wechselnde Aufgaben im Unterricht. Über „Zurück“ kann der Schüler auch direkt zum Plan wechseln. |
 | Eigene Fehler | Direktlink unter Trainieren und persönliche Stellung bei vorliegender Fehlerkette | Zurück zum Training. „Meine Partien“ im Profil enthält die Quelle. |
 | Partieanalyse | Direktlink und Profil → Meine Partien | Bestehende Partienablage und Analyse. |
@@ -80,6 +80,7 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 
 - **Zehn Minuten sind voreingestellt** (`PlanMinutes`). Ohne Lernzeit fehlen die Lernkarten und damit der eigentliche Lehrplan. In den persönlichen Einstellungen lassen sich 5, 10, 20 oder „Aus“ wählen, jede eigene Wahl bleibt. Die Zeit geht zuerst an die Partie, dann an fällige Fehler, belegte Schwächen, Lernkarten und zuletzt an den Rest. Neulinge machen zuerst die Lernprobe.
 - **Nach der Partie erst fragen, dann zeigen.** „Wo ist die Partie gekippt?“ steht vor der Analyse. Wer kurz selbst überlegt, lernt mehr aus der Antwort.
+- **Eigene Fehler sind der beste Stoff.** Gruppiert wird nach Fehlerart, weil sie sagt, was zu üben ist. Eine Elo je Stellung wäre geraten, denn niemand sonst löst sie.
 - **Der Gegner passt.** Die Partie im Plan geht gegen jemanden in der Nähe der eigenen Stärke, nicht gegen den Bot vom ersten Tag. Wer selbst einen passenden gewählt hat, behält ihn.
 - **Spielen gehört zum Plan.** An jedem zweiten Tag schließt eine Partie den Tagesplan ab, höchstens an drei von sieben Tagen (`gameDue`). Gegen Bots, auf Lichess oder auf Chess.com zählt gleich. Verlangt die Reise ein Duell oder ist eine Partie offen, gilt das als Partie. Bei zehn Minuten Lernzeit wechseln sich Spieltage und Übungstage ab, bei fünf Minuten passt keine Partie hinein.
 - **Bekanntes wird übersprungen** (`skillKnown`). Belegt ist die Spielstärke durch ein Spielkonto oder ab fünf gewerteten Partien, sonst zählt die Lernprobe. Stufe 1 gilt ab 900 als bekannt, Stufe 2 ab 1100, Stufe 3 ab 1400, Stufe 4 ab 1700, Stufe 5 ab 2000. Rochade, en passant und Umwandlung gelten schon ab 900 als bekannt. Zeigen eigene Fehler eine Lücke, kommt der Stoff trotzdem. Ohne Beleg wird nichts übersprungen.
