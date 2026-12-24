@@ -74,7 +74,7 @@ function gtTrainRows(){
 function gtDrill(k){const list=gtList(k);if(!list.length)return;PR.gtPlan=false;PR.gtKey=k;PR.mode='drill';PR.drill={list,i:0,state:'try',hinted:false,msg:'',ok:0,key:'gt:'+k};$('nav').classList.add('hide');pdLoad();renderTrainList()}
 {const g0=gstatAdd;gstatAdd=function(k,ok){if(k=='drill'&&PR.drill&&PR.drill.key)k=PR.drill.key;if(ok&&PR.drill&&PR.drill.key)gtMark('prep');return g0(k,ok)}}
 {const d0=drillCard;drillCard=function(){const d=PR.drill,x=d&&d.list[d.i];if(!x||!x.kind)return d0.apply(this,arguments);gtDrillCard(d,x)}}
-function gtBub(tx,kind){const co=coach();return`<div class="cobub one gtbub ${kind||''}" data-say="${co.id}"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
+function gtBub(tx,kind){const co=coach();return`<div class="cobub one gtbub ${kind||''}" data-voice="${co.id}"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
 const GT_PH=()=>({eroeffnung:stT(['Eröffnung','Opening']),mittelspiel:stT(['Mittelspiel','Middlegame']),endspiel:stT(['Endspiel','Endgame'])});
 function gtDrillCard(d,x){
  const c=PR.c,sol=()=>esc(de(uciSan(new Chess(x.fen),x.refute)));let tx,lb;

@@ -904,7 +904,7 @@ function pop(){
   const over=game&&(game.game_over()||PG.over),myT=game&&!over&&game.turn()==side&&!thinking;
   const stl=over?`<span class="obst">${esc(PG.over?(PG.over.why=='resign'?'Partie aufgegeben':PG.over.why=='time'?(PG.over.res==(side=='w'?'1-0':'0-1')?'Zeit – gewonnen':'Zeit abgelaufen – verloren'):'Remis vereinbart'):game.in_checkmate()?(game.turn()==side?'Matt – verloren':'Matt – gewonnen'):'Remis')}</span>`:thinking?`<span class="obst">${esc(c.n)} überlegt …</span>`:myT?'<span class="obst me">Du bist am Zug</span>':game&&!over&&game.turn()!=side?`<span class="obst">${esc(c.n)} ist am Zug</span>`:'';
   let num='',lb,sd='',tx;
-  const ob=t=>!t&&!stl?'':`<div class="obub" data-say="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
+  const ob=t=>!t&&!stl?'':`<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
   lb=`Du spielst ${side=='w'?'Weiß':'Schwarz'}`;sd=h.length?'Zug '+Math.ceil(h.length/2):'';const ckh=ckHtml();
   if(!h.length){tx=ob(SP.say?esc(SP.say):'')}
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}
@@ -3961,7 +3961,7 @@ const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.qf=null;CO.pendingTip=null;CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
 function coSay(t,kind,btns,o){
  o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&(view=='spiel'||view=='gegner'))||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
- const c=coach();el.className='cobub '+(kind||'');el.dataset.say=c.id;$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
+ const c=coach();el.className='cobub '+(kind||'');el.dataset.voice=c.id;$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
  $('coqline').textContent=o.q?'Du: '+o.q:'';$('coqline').classList.toggle('hide',!o.q);$('coask').classList.toggle('hide',!o.ask||!SAMPLE);CO.chat=!!o.force;
  $('cobtns').innerHTML=(btns||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-cb="${i}">${esc(b.t)}</button>`).join('');
  $('cobtns').querySelectorAll('[data-cb]').forEach(x=>x.onclick=()=>btns[+x.dataset.cb].f());
@@ -4469,7 +4469,7 @@ try{tvCoSel()}catch(e){stErr(e)}
 }
 $('tvf').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>tvFilter(b.dataset.f));
 function coPlace(){const r=window.__corow||(window.__corow=document.getElementById('corow')),h=$(view=='gegner'?'gcur':'scur');if(r&&h&&r.parentNode!==h)h.appendChild(r);return r}
-function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}" data-say="${c.id}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"')||t.startsWith('<p ')?t:`<p class="clamp">${t}</p>`}${extra||''}</div></div>`}
+function coBubHTML(t,kind,extra){const c=coach();return`<div class="cobub mini ${kind||''}" data-voice="${c.id}"><span class="coav"${hjAv(c.id)}>${c.e}</span><div class="cotx"><b>${esc(c.n)}</b>${t.includes('class="thinkQ"')||t.startsWith('<p ')?t:`<p class="clamp">${t}</p>`}${extra||''}</div></div>`}
 function tRender(){if(TS.mode=='play'||view=='gegner')coChatRender()}
 function coChatRender(){
  if(TS.note){coSay(TS.note,'',[],{force:true});TS.note='';return}
@@ -6775,7 +6775,7 @@ function vlInit(){
  VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking()&&!personOpen('coach'))vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
-const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-say],#cobub[data-say]')].some(e=>e.getClientRects().length)
+const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
 function vlTap(b){
  const k=b.dataset.vlplay
  vlInit()
@@ -6856,9 +6856,9 @@ function vlRead(el){
 }
 function vlBoard(){
  const now={},on=vlCoachOn()&&!VL.k
- for(const el of document.querySelectorAll('#otext [data-say],#cobub[data-say]')){
+ for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')){
   if(!el.getClientRects().length)continue
-  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.say),t=vlRead(el)
+  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
   now[role]=who+'|'+t
   if(!on||!t||now[role]===VLB.seen[role])continue
   const ids=vlFind(who,t)
@@ -6869,7 +6869,7 @@ function vlBoard(){
 {
  let due=0
  const watch=new MutationObserver(()=>{if(!due)due=requestAnimationFrame(()=>{due=0;vlBoard()})})
- for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-say']})
+ for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
 function vlPick(c,kind){
@@ -10353,7 +10353,7 @@ function mgCardMain(){
   :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">'+esc(stT(['Du bist am Zug','Your move']))+'</span>';
  $('onum').textContent='';$('olabel').textContent=T(d.na?.solo?d.na.kind?'re.step':'na.step':'mg.step',{a:S.step.i+1,b:S.step.n});
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
- const ob=`<div class="obub" data-say="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
+ const ob=`<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=(d.na?.solo?'':ob)+(d.na?`<p class="naScore" role="status">${esc(naScore(S))}</p>`:'')+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
  extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?d.na?.solo?T(d.na.kind?'re.go':'na.go'):T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false
@@ -10554,7 +10554,7 @@ function gtTrainRows(){
 function gtDrill(k){const list=gtList(k);if(!list.length)return;PR.gtPlan=false;PR.gtKey=k;PR.mode='drill';PR.drill={list,i:0,state:'try',hinted:false,msg:'',ok:0,key:'gt:'+k};$('nav').classList.add('hide');pdLoad();renderTrainList()}
 {const g0=gstatAdd;gstatAdd=function(k,ok){if(k=='drill'&&PR.drill&&PR.drill.key)k=PR.drill.key;if(ok&&PR.drill&&PR.drill.key)gtMark('prep');return g0(k,ok)}}
 {const d0=drillCard;drillCard=function(){const d=PR.drill,x=d&&d.list[d.i];if(!x||!x.kind)return d0.apply(this,arguments);gtDrillCard(d,x)}}
-function gtBub(tx,kind){const co=coach();return`<div class="cobub one gtbub ${kind||''}" data-say="${co.id}"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
+function gtBub(tx,kind){const co=coach();return`<div class="cobub one gtbub ${kind||''}" data-voice="${co.id}"><span class="coav"${hjAv(co.id)}>${co.e}</span><div class="cotx"><b>${esc(co.n)}</b>${tx}</div></div>`}
 const GT_PH=()=>({eroeffnung:stT(['Eröffnung','Opening']),mittelspiel:stT(['Mittelspiel','Middlegame']),endspiel:stT(['Endspiel','Endgame'])});
 function gtDrillCard(d,x){
  const c=PR.c,sol=()=>esc(de(uciSan(new Chess(x.fen),x.refute)));let tx,lb;
@@ -11560,7 +11560,7 @@ function gePaint(){
  const word=[e.fact,ask].filter(Boolean).join(' '),co=coach()
  const extra=[second?`<div class="geGm"><span aria-hidden="true">${icon('bulb')}</span><div><p><b>${esc(grText(second.i))}</b> ${esc(second.say)}</p><button type="button" class="pvlink" id="geRule2">${esc(T('gr.train'))} ${icon('chevron','tdRight')}</button></div></div>`:'',vbHTML(g),g.__bs?`<div class="geGm"><span aria-hidden="true">${icon('pawn')}</span><div><p>${esc(T('bs.end',{s:T('bs.'+g.__bs.k)}))}</p><button type="button" class="pvlink" id="geBs">${esc(T('bs.plan'))} ${icon('chevron','tdRight')}</button></div></div>`:'',rest.length?`<div class="geGo">${rest.map((x,i)=>btn(x,shown+i)).join('')}</div>`:'',SAMPLE?`<button type="button" class="pvlink geChat">${icon('message')} ${esc(trRaw('Trainer fragen'))}</button>`:''].join('')
  $('otext').innerHTML=`<section class="geCard" aria-labelledby="geH"><div class="geTop">${tdArt(geArt(e.c,e.won,e.draw))}<div><small>${esc(T('today.game',{n:e.c.n}))}</small><h3 id="geH">${esc(geResult(e))}</h3>
- <p class="geSub">${[why,T('ge.moves',{n}),e.elo.replace(/ /g,'\u00a0')].filter(Boolean).map(esc).join(' · ')}</p>${SP.say&&!said?`<q data-say="${esc(e.c.id)}">${esc(SP.say)}</q>`:''}</div></div>
+ <p class="geSub">${[why,T('ge.moves',{n}),e.elo.replace(/ /g,'\u00a0')].filter(Boolean).map(esc).join(' · ')}</p>${SP.say&&!said?`<q data-voice="${esc(e.c.id)}">${esc(SP.say)}</q>`:''}</div></div>
  ${e.notes.length?`<ul class="geNotes">${e.notes.map(t=>{const L=icLead(t);return`<li>${L.ic||icon('check')} <span>${esc(L.t)}</span></li>`}).join('')}</ul>`:''}
  ${said?`<div class="geCo geRule"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p><b>${esc(grText(said.i))}</b><small>${esc(said.say)}</small></p></div>`:e.exam||!(g.__say||word)?'':`<div class="geCo">${g.__say||coachOn()?`<span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span>`:''}<p>${g.__say?esc(g.__say)+' ':''}${word?`<b>${esc(word)}</b>`:''}</p></div>`}
  <div class="geGo">${list.slice(0,shown).map(btn).join('')}</div>

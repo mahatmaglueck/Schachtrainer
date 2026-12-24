@@ -57,7 +57,7 @@ function vlInit(){
  VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking()&&!personOpen('coach'))vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
-const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-say],#cobub[data-say]')].some(e=>e.getClientRects().length)
+const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
 function vlTap(b){
  const k=b.dataset.vlplay
  vlInit()
@@ -138,9 +138,9 @@ function vlRead(el){
 }
 function vlBoard(){
  const now={},on=vlCoachOn()&&!VL.k
- for(const el of document.querySelectorAll('#otext [data-say],#cobub[data-say]')){
+ for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')){
   if(!el.getClientRects().length)continue
-  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.say),t=vlRead(el)
+  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
   now[role]=who+'|'+t
   if(!on||!t||now[role]===VLB.seen[role])continue
   const ids=vlFind(who,t)
@@ -151,7 +151,7 @@ function vlBoard(){
 {
  let due=0
  const watch=new MutationObserver(()=>{if(!due)due=requestAnimationFrame(()=>{due=0;vlBoard()})})
- for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-say']})
+ for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
 function vlPick(c,kind){
