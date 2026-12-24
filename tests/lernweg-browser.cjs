@@ -44,7 +44,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(await Q(),[['matt1',0,1],['gabel1',0,1]]);await p.evaluate(()=>goTab('train'));assert.equal(await p.locator('[data-td=study-retry]').count(),0,'Heute noch nicht')
   await p.evaluate(()=>{for(const x of Object.values(HJ.s.study.again))x.next=hjToday();HJ.s.eloH=[{t:Date.now()-864e5,r:800,o:'lotte',s:1}];ls.set('ot-today','null');goTab('heute')});await p.locator('#tdgo').waitFor()
   assert.equal(await p.evaluate(()=>{const t=tdPlan().tasks.map(t=>t.action),i=t.indexOf('again');return i>=0&&(t.indexOf('opening')<0||i<t.indexOf('opening'))}),true,'Vor neuem Stoff');await clean(p);await wide(p,'Heute');await shot(p,'heute')
-  await p.evaluate(()=>goTab('train'));if(de)assert.match(await p.locator('[data-td=study-retry]').innerText(),/2 Aufgaben fällig/)
+  await p.evaluate(()=>goTab('train'));if(de)assert.match(await p.locator('.trAdvice:has([data-td=study-retry])').innerText(),/2 Aufgaben fällig/)
   const n=p.sent.length;await p.locator('[data-td=study-retry]').click();await p.waitForFunction(()=>view==='study')
   const ids=[];for(let i=0;i<2;i++){const e=await p.evaluate(()=>[STUDY.entry.id,STUDY.entry.line]);ids.push(e[0]);if(i)await p.evaluate(()=>studyAnswer('e1e2'));for(const u of e[1].filter((_,k)=>k%2===0))await p.evaluate(u=>studyAnswer(u),u);await p.waitForFunction(()=>STUDY.done);if(de)assert.match(await p.locator('#againNext').innerText(),i?/morgen/:/in 3 Tagen/);await wide(p,'Wiederholung');if(!i)await shot(p,'wieder');await p.locator('#prepb').click()}
   assert.equal(new Set(ids).size,2,'Beide nacheinander');assert.equal(await p.evaluate(()=>view),'training');assert.equal(p.sent.length,n,'Ohne Wertung')

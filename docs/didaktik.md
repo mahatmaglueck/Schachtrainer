@@ -2,7 +2,7 @@
 
 ## Wie ein Schüler beginnt
 
-**Heute** schlägt vor, **Trainieren** lässt wählen. Der Tagesplan steht nur auf „Heute“, dort nennt der Trainer die nächste Aufgabe und den Grund. „Trainieren“ beginnt mit dem, was fällig ist oder zuletzt nur mit Hilfe gelang. Danach folgen Üben, Grundlagen und Anwendung. Eine angefangene Lernprobe hat Vorrang.
+**Heute** plant den Tag, **Trainieren** empfiehlt eine Übung und lässt frei wählen. Der Tagesplan steht nur auf „Heute“, dort nennt der Trainer die nächste Aufgabe und den Grund. „Trainieren“ beginnt mit einer begründeten Empfehlung und dem, was fällig ist oder zuletzt nur mit Hilfe gelang. Danach folgen Üben, Grundlagen und Anwendung. Eine angefangene Lernprobe hat Vorrang.
 
 | Bisheriger Einstieg | Aktueller Weg | Rückweg und Nachweis |
 |---|---|---|

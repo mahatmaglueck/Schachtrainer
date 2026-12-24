@@ -536,10 +536,10 @@ function studyExtras(extras){
   if(!STUDY_MIRROR[r.id])continue
   const next=studyFresh(STUDY_MIRROR[r.id])
   const id=r.day<hjToday()&&!studySeen(HJ.s.study,studyPosition(next))?next:r.id
-  extras.push({id:'study-'+goal,art:trFen(studyPosition(id)),t:T('skill.'+goal),r:T('tr.last',{d:trDay(r.day)}),go:()=>studyStart('review',null,id)})
+  extras.push({id:'study-'+goal,art:trFen(studyPosition(id)),t:T('skill.'+goal),why:T('reason.due.help',{goal:T('skill.'+goal)}),r:T('tr.last',{d:trDay(r.day)}),go:()=>studyStart('review',null,id)})
  }
  const again=studyAgainDue()
- if(again.length)extras.push({id:'study-retry',art:trFen(again[0].fen),t:T('learn.retry'),r:T(again.length===1?'again.due1':'again.due',{n:again.length}),hot:true,go:studyAgainStart})
+ if(again.length)extras.push({id:'study-retry',why:T('again.why'),art:trFen(again[0].fen),t:T('learn.retry'),r:T(again.length===1?'again.due1':'again.due',{n:again.length}),hot:true,go:studyAgainStart})
  for(const kind of ['game']){
   const entry=HJ.s.study?.[kind]
   if(!entry)continue

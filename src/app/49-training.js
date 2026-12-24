@@ -245,10 +245,10 @@ function trRepeats(){
   if(seen.has(r.rep))continue
   seen.add(r.rep)
   const o=olSpec(r.rep)
-  if(o)out.push({id:'line-'+r.rep,art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
+  if(o)out.push({id:'line-'+r.rep,why:T('adv.line'),art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
  }
  studyExtras(out)
- for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,art:{fen:e.fen},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
+ for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:{fen:e.fen},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
  return out.slice(0,10)
 }
 // Die nächste Lernkarte: zuerst eine fällige, sonst die erste, die noch neu ist
@@ -321,23 +321,43 @@ async function tmGm(){
   await gmPlay(d,{gid:g.id,side:d.white_id===p.id?'w':'b',label:T('train.back'),back:()=>{TR.back=from;goTab('train')}})
  }catch(e){stErr(e);if(view==='training')hjToast(T('find.err'),'')}
 }
+/* Eine Empfehlung mit Grund, das Dringendste zuerst: Misslungenes, Fälliges, der eigene Partiefehler, eine belegte Schwäche, neuer Stoff.
+   Jeder Grund stammt aus gespeicherten Ergebnissen. Fälliges steht dann nur hier, nicht noch einmal in „Wiederholen“. */
+function trAdvice(repeats,options){
+ const due=repeats.find(x=>x.id==='study-retry')||repeats[0]
+ if(due)return{...due,why:due.why||due.r,note:due.why?due.r:''}
+ const opt=id=>options.find(o=>o.id==='free-'+id),own=chainCur()
+ if(own&&['orig','cmp','rep','again'].includes(chainNext(own))&&chainCheck(own,own.color))
+  return{...opt('own'),id:'advice',why:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)})+'. '+T('own.goal')+'.'}
+ const p=stgCur()>=2&&tdPractice()
+ if(p){
+  const theme=tvTheme(p.theme)
+  return{id:'advice',art:artTheme(p.theme),t:theme,why:p.motif?T('focus.game.'+p.motif,{n:p.hits,m:p.total,theme}):T('focus.practice',{theme,n:p.clean,m:p.total}),go:()=>tdGo({action:'tac',theme:p.theme})}
+ }
+ const e=stgCur()>=4&&endNext()
+ if(e)return{id:'advice',art:{fen:e.fen},t:trRaw(e.t),why:T(egRes()[e.id]?'reason.end.help':'reason.end.new'),go:()=>tdGo({action:'end',eg:e.id})}
+ const line=olSpec(undefined,tdMethod().id,true)
+ if(line)return{id:'advice',art:tdTaskArt({action:'opening',lesson:line}),t:olTitle(line),why:tdReason({action:'opening',lesson:line})||T('path.next')+'.',go:()=>olStart(line)}
+ return{...trLessons()[0],id:'advice',why:T('path.next')+'.'}
+}
 function trainingRender(el,av){
  tmGmLoad()
  const repeats=trRepeats(),options=trOptions(),bell=bellPractice
  const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
  // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
  const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
+ const advice=first?null:trAdvice(repeats,options)
  const groups=[
-  ['trRepeat',T('train.repeat'),repeats],['trLessons',T('tr.practise'),trLessons()],
+  ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],['trLessons',T('tr.practise'),trLessons()],
   ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics()]],
   ['trBasics',T('train.g.basics'),options.filter(o=>o.group==='basics')],['trApply',T('train.g.apply'),options.filter(o=>o.group==='apply')],
   ['trFree',T('jr.free'),lessonFree(),T('jr.unrated')]
  ]
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
- ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:''}
+ ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:`<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by',{n:tdMethod().n}))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note?`<small class="trDue">${esc(advice.note)}</small>`:''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen','Start training']))}</button></section>`}
  <div class="tdcolumns" id="trainingFree">${groups.map(([id,t,items,note])=>tdGroup(id,t,items,true,note)).join('')}</div>
  ${offer&&first?.[0]!=='lpProbe'?`<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running?'lp.resume':'prof.begin'))} ${icon('chevron','tdRight')}</button></p>`:''}`
- const items=new Map(groups.flatMap(g=>g[2]).map(x=>[x.id,x]))
+ const items=new Map(groups.flatMap(g=>g[2]).concat(advice||[]).map(x=>[x.id,x]))
  el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
   tdShelfSave(el,TR.shelf);TR.back={td:b.dataset.td,y:window.scrollY}
   trainingLaunch({go:items.get(b.dataset.td).go})

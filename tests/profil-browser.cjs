@@ -25,7 +25,7 @@ module.exports=async function profiles(browser,out){
   const tab=(root,k)=>p.locator(root+' [data-prtab='+k+']').click(),count=sel=>p.locator(sel).count()
   // Karte öffnen, Inhalt lesen, mit Escape zur selben Karte zurück
   const card=async(root,id)=>{await p.locator(root+' [data-prcard='+id+']').click();const t=await p.locator('#prCard').innerText();await fits('#prCard','Karte '+id);assert.equal(await p.locator('.cedw:not(.hide)').count(),0,'Kein Fenster');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.dataset.prcard),id,'Zurück zur Karte');return t}
-  const order=root=>p.evaluate(r=>['.prHead','.prActs','.prRows .tdGroup','[data-prgame],[data-prload]','[data-prtrain]'].map(s=>document.querySelector(r+' '+s).getBoundingClientRect().top),root)
+  const order=root=>p.evaluate(r=>['.prHead',':is(.prActs,.prNext)','.prRows .tdGroup','[data-prgame],[data-prload]','[data-prtrain]'].map(s=>document.querySelector(r+' '+s).getBoundingClientRect().top),root)
   const sorted=async(root,what)=>{const o=await order(root);assert.deepEqual(o,[...o].sort((a,b)=>a-b),'Reihenfolge bei '+what)}
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})

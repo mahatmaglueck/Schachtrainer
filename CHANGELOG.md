@@ -73,6 +73,10 @@
 - „Spielen“ auf der Karte eines Gegners führt direkt ans Brett. Farbe und Bedenkzeit stehen darunter und lassen sich dort ändern.
 - Der Rückweg führt dorthin, woher du kamst: aus einer Partie und ihrer Analyse nach „Heute“, nach „Spielen“ oder nach einem Duell zurück ins Kapitel.
 - Nach einer Partie siehst du eine Karte statt vieler Stimmen: Ergebnis mit dem Gesicht deines Gegners, Elo, ein Wort deines Trainers und ein goldener Knopf mit dem nächsten Schritt. Das sind die Schlüsselmomente der Partie, nach einem gewonnenen Duell geht die Geschichte weiter. Die drei Symbole ohne Beschriftung und die Meldung über dem Brett entfallen.
+- „Trainieren“ beginnt mit einer Empfehlung deines Trainers: was, warum und ein Knopf. Zuerst kommt, was dir schwerfiel oder fällig ist, dann ein eigener Partiefehler, dann eine belegte Schwäche, sonst neuer Stoff. Die übrige Auswahl steht ruhiger darunter.
+- In der Reise bleibt der nächste Schritt eines Kapitels am unteren Rand sichtbar, solange du liest.
+- Dein Profil zeigt zuerst, was du geschafft hast, und darunter die nächste Aufgabe aus deinem Tagesplan.
+- Behoben: „Profil“ und „Spielen“ öffneten sich mitten auf der Seite, wenn man vorher gescrollt hatte.
 - Behoben: In allen Sprachen außer Deutsch konnte die App beim Öffnen einer Analyse einfrieren.
 
 ## 1.88.0 – 2026-12-22
