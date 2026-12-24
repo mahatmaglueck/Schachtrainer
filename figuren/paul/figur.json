@@ -3,5 +3,10 @@
  "id": "paul",
  "aussehen": "Holzfäller im dicksten Pullover der Welt.",
  "elo": 900,
- "spiel": "Holzfäller aus den Bergen im dicksten Pullover der Welt. Spielt gemütlich und solide."
+ "spiel": "Holzfäller aus den Bergen im dicksten Pullover der Welt. Spielt gemütlich und solide.",
+ "stimme": {
+  "voice_id": "V55ViVeZoPw9M3ZtQj1O",
+  "beschreibung": "Paul, a giant good-natured woodcutter in his fifties from the mountains, wearing the thickest sweater in the world, in a German fairy-tale audio drama. Very deep, warm, rumbling bass voice. Slow, cosy and unhurried, a friendly growl with dry humour. Native Standard German, no accent. Clean studio recording.",
+  "probe": "[calmly] Wer bei mir friert, hat seinen König nicht warm eingepackt."
+ }
 }

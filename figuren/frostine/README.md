@@ -16,4 +16,9 @@ Hellblauer Mantel, Eiskristalle im Haar. Kommt nur im Winter.
 
 ## Stimme
 
-Keine eigene.
+[Stimmprobe anhören](stimmprobe.mp3)
+
+- ElevenLabs-Kennung: `C57VM4h3BE9STHBRqxmb`
+- Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:
+
+> Frostine, a young woman in her mid-twenties, an ice skater in a pale blue coat in a German fairy-tale audio drama. Clear, cool, crystalline soprano voice. Calm, precise and patient, with a faint teasing smile, never shrill. Native Standard German, no accent. Clean studio recording.

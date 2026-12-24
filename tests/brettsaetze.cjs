@@ -69,6 +69,7 @@ function sammeln(){
 // Regieanweisungen: erst die Figur, dann die Art des Satzes
 const TON={win:'cheerfully',lose:'sighs',lost:'surprised',check:'excited',capture:'amused',checked:'surprised'}
 const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:'proudly',win:'proudly',castle:'proudly'},mira:{'*':'calmly'},kai:{'*':'coolly',win:'excited',check:'excited'},vera:{'*':'warmly'},turmalin:{'*':'quietly'},
+ frostine:{'*':'coolly'},paul:{'*':'calmly'},kasimir:{'*':'playfully'},krummbein:{start:'proudly',win:'laughing',capture:'laughing'},
  gustav:{'*':'warmly'},erna:{'*':'warmly'},theo:{'*':'calmly'},fridolin:{'*':'dryly'},irina:{'*':'coolly'}}
 // Die Minispiele sind bisher nur mit Oma Erna aufgenommen, sie ist voreingestellt. Weitere Namen kosten je rund 10.000 Zeichen.
 const MINISPIELE=['erna']

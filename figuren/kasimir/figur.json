@@ -3,5 +3,10 @@
  "id": "kasi",
  "aussehen": "Schellenkappe, jongliert mit Läufern.",
  "elo": 1000,
- "spiel": "Jongliert mit Läufern und spielt nur Eröffnungen, die in keinem Buch stehen."
+ "spiel": "Jongliert mit Läufern und spielt nur Eröffnungen, die in keinem Buch stehen.",
+ "stimme": {
+  "voice_id": "Z32YY1OKQSm75kTRLAIy",
+  "beschreibung": "Kasimir, a nimble male jester and juggler in his thirties with a cap and bells, in a German fairy-tale audio drama. Light, quick, playful tenor voice with a mischievous lilt. Theatrical, bouncing melody, always on the edge of laughter, a fairground showman. Native Standard German, no accent. Clean studio recording.",
+  "probe": "[playfully] Gaukler Kasimir! Heute tut man etwas Verrücktes. Ich spiele nur Eröffnungen, die in keinem Buch stehen!"
+ }
 }

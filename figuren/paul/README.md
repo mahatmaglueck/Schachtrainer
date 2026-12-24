@@ -16,4 +16,9 @@ Holzfäller im dicksten Pullover der Welt.
 
 ## Stimme
 
-Keine eigene.
+[Stimmprobe anhören](stimmprobe.mp3)
+
+- ElevenLabs-Kennung: `V55ViVeZoPw9M3ZtQj1O`
+- Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:
+
+> Paul, a giant good-natured woodcutter in his fifties from the mountains, wearing the thickest sweater in the world, in a German fairy-tale audio drama. Very deep, warm, rumbling bass voice. Slow, cosy and unhurried, a friendly growl with dry humour. Native Standard German, no accent. Clean studio recording.

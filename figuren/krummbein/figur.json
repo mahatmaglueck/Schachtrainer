@@ -3,5 +3,10 @@
  "id": "kapt",
  "aussehen": "Pirat mit Holzbein.",
  "elo": 1150,
- "spiel": "Pirat mit Holzbein. Entert jedes Brett mit Gambits."
+ "spiel": "Pirat mit Holzbein. Entert jedes Brett mit Gambits.",
+ "stimme": {
+  "voice_id": "FgnR8ZVZFxtnS77LVWnb",
+  "beschreibung": "Captain Krummbein, an old pirate around sixty-five with a wooden leg, in a German fairy-tale audio drama for children. Rough, gravelly, loud baritone voice, weathered by salt and wind. Boisterous, swaggering, jovial, rolling his words with a hearty growl, funny rather than frightening. Native Standard German. Clean studio recording.",
+  "probe": "[proudly] Ahoi! Käpt’n Krummbein! Ich entere jedes Brett und plündere jede Figur!"
+ }
 }
