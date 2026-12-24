@@ -62,6 +62,37 @@ document.addEventListener('DOMContentLoaded', () => {
 	if ($('st-gm-players')) $('st-gm-players').addEventListener('click', () => gmShow('players'))
 	gmShow(false)
 
+	// --- Stimmen: Stand beider Teile, auf Wunsch sofort laden ---
+	const voicePart = (name, j, later) => {
+		const n = (j.count || 0).toLocaleString('de-DE')
+		return `${name}: ` + (j.state === 'ready' || j.state === 'bundled' ? `✓ ${n} Aufnahmen`
+			: j.state === 'old' ? `${n} Aufnahmen, neue kommen von selbst` : j.state === 'missing' ? later : 'keine Aufnahmen in diesem Paket')
+	}
+	const voiceShow = j => {
+		const b = $('st-voice-load'), open = [j.board, j.stories].filter(x => ['missing', 'old'].includes(x.state))
+		b.hidden = !open.length
+		b.disabled = false
+		b.textContent = `Jetzt alles laden (${open.reduce((n, x) => n + x.mb, 0)} MB)`
+		$('st-voice-res').textContent = (j.error ? `✗ Laden fehlgeschlagen: ${j.error}. ` : '')
+			+ voicePart('Brett', j.board, 'kommt in den nächsten Minuten von selbst') + ' · ' + voicePart('Geschichten', j.stories, 'kommen, sobald jemand sie in den persönlichen Einstellungen lädt')
+	}
+	const voiceStatus = async () => {
+		const r = await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/voices'), { headers: { requesttoken: OC.requestToken } })
+		if (!r.ok) throw new Error('Fehler ' + r.status)
+		return r.json()
+	}
+	if ($('st-voice-load')) {
+		voiceStatus().then(voiceShow).catch(err => { $('st-voice-res').textContent = '✗ ' + err.message })
+		$('st-voice-load').addEventListener('click', async () => {
+			$('st-voice-load').disabled = true
+			$('st-voice-res').textContent = 'Lade … das kann ein paar Minuten dauern.'
+			try { voiceShow(await post('/api/admin/voices')) } catch (err) {
+				// Manche Server beenden lange Anfragen früher, laden aber weiter. Dann entscheidet der Stand.
+				try { const j = await voiceStatus(); voiceShow([j.board, j.stories].some(x => x.state === 'missing') ? { ...j, error: 'keine Antwort, lade die Seite in ein paar Minuten neu' } : j) } catch (e) { $('st-voice-res').textContent = '✗ ' + e.message }
+			}
+		})
+	}
+
 	// --- KI-Status und Test ---
 	const aiS = async () => {
 		const el = $('st-ai-status'); if (!el) return

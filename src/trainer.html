@@ -447,17 +447,11 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
-#zmenub>[data-symbol],#lookb>[data-symbol]{display:flex}
-/* Brett und Figuren: jede Wahl zeigt alle zwölf Figuren auf ihren Feldern */
-.lookSet{border:0;margin:0 0 var(--sp-5);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:var(--sp-3)}
-.lookOpt{display:grid;gap:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1);cursor:pointer}
-.lookOpt:has(:checked){box-shadow:inset 0 0 0 2px var(--acc)}.lookOpt:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-.lookOpt>span{display:grid;grid-template-columns:auto 1fr;gap:0 var(--sp-3);align-items:center;min-height:var(--tap)}.lookOpt input{grid-row:span 2;width:20px;height:20px;margin:0;accent-color:var(--acc)}
-.lookOpt small{color:var(--mute);font-size:var(--fs-s)}.lookOpt .mb{width:100%;height:auto;aspect-ratio:3;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)}
-#zmenub>[data-symbol=gear] .ic,#lookb>[data-symbol=pawn] .ic{transform:none}
+#zmenub>[data-symbol]{display:flex}
+#zmenub>[data-symbol=gear] .ic{transform:none}
 #boardAction{flex:none;width:44px;height:44px}
 
-#tview{display:block}#tview:not([data-prtab=over])>:is(#prMine,#zmenub,#lookb){display:none}
+#tview{display:block}#tview:not([data-prtab=over])>:is(#prMine,#zmenub){display:none}
 .pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
@@ -1290,7 +1284,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
   <div id="pvlist"></div>
  </section>
  <button type="button" id="zmenub" class="trow tvgames"><span data-symbol="gear"></span><span class="tgh"><b>Einstellungen</b></span><span data-symbol="chevron"></span></button>
- <button type="button" id="lookb" class="trow tvgames"><span data-symbol="pawn"></span><span class="tgh"><b></b><small></small></span><span data-symbol="chevron"></span></button>
  <!-- Bausteine, die Karten für die Dauer ihrer Seite ausleihen (prCardOpen) -->
  <div id="prStore" hidden>
  <div id="tvStats"></div><div id="prCloud"></div>
@@ -1496,7 +1489,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="hide" id="pkadd"><button class="moreb" id="pkback" data-ui="note">← Zurück zur Auswahl</button><div id="pkaddbody"></div></div>
  <div class="askBtns" id="pkfoot"><button type="button" class="btn" id="pknew">+ Eigenen Gegner</button><button type="button" class="btn" id="pkbot">+ Spieler nachbauen</button></div>
 </div></div>
-<div class="hide"><div id="cobody"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><label class="cochk hide"><input type="checkbox" id="covoice"><span></span></label><label class="cochk"><input type="checkbox" id="cosound"><span></span></label><div id="colist"></div><div class="askBtns"><button type="button" class="btn" id="cowoff">Ohne Trainer</button></div></div></div>
+<div class="hide"><div id="cobody"><p class="hint" data-ui="note">Dein Trainer schaut bei jedem Zug mit. Je strenger er ist, desto genauer prüft er – und desto seltener lobt er.</p><div id="colist"></div><div class="askBtns"><button type="button" class="btn" id="cowoff">Ohne Trainer</button></div></div></div>
 <section id="expw" class="pg hide" aria-labelledby="expwt"><div class="pgIn">
  <button type="button" class="btn pgBack" id="expx"><span data-symbol="chevron"></span> <span>Zurück</span></button><h2 class="pgH" id="expwt">Eröffnung exportieren &amp; Optionen</h2>
  <div class="ced-b">

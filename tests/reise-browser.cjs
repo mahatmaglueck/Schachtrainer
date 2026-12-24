@@ -27,7 +27,7 @@ module.exports=async function journey(browser,out){
    assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide'])
    assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter','diary'],'Offene Kapitel, das nächste verschlossene, am Ende das Tagebuch')
    assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true],[false,false]])
-   assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-winter','soon-quak'],'Alles auf Zeit steht in der Saison')
+   assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-neujahr','ev-winter','soon-quak'],'Alles auf Zeit steht in der Saison')
    assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-kuchen','mini-baeren','mini-koenig','mini-lauf','mini-kaefig','mini-mauer','mini-suche','mini-wuerfel','mini-meins','mini-turm','mini-herde','mini-schafe','mini-platz','mini-reise','mini-huegel','mini-dame','mini-zwei','mini-jagd','mini-tausch','mini-frieden','mini-wache','mini-ueberleben','mini-vorteil'])
    assert.equal(await p.locator('#hjAtlas .detail,#hjAtlas .atlasGo').count(),0);assert.equal(await p.locator('#hview .btn.pri:visible').count(),0)
    if(lang==='de')assert.deepEqual([await card('mini-bauern').locator('small').innerText(),await p.locator('#jrChapters .tdGroupH small').innerText()],['2 von 3 Sternen','2 von 8'])

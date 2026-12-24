@@ -12,7 +12,11 @@ function vlOutcome(s,result){return s.outOther&&['loss','draw'].includes(result)
 const VL_PRO={pro1:2,pro2:1,pro5:1,pro6:2}
 function vlButton(k){
  const s=hjStep(k),ids=MG[k]?['1',...MG[k].story.map((_,i)=>i+2),'say'].map(x=>k+'-'+x):VL_PRO[k]?Array.from({length:VL_PRO[k]},(_,i)=>k+'-'+(i+1)):s?[...s.story.map((_,i)=>i+1),...Object.keys(VL_END).filter(e=>s[e]).map(e=>VL_END[e]),'say'].map(x=>k+'-'+x):[]
- return HJ_DE()&&window.__NC?.audio&&ids.length&&ids.every(id=>VL_FILES[id])?`<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`:''
+ if(!HJ_DE()||!window.__NC?.audio||!ids.length)return ''
+ if(ids.every(id=>VL_FILES[id]))return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`
+ // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
+ const state=window.__NC.stories
+ return ['missing','failed'].includes(state)&&window.__NC.settings?`<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`:state==='loading'?`<p class="hint">${esc(T('voice.wait'))}</p>`:''
 }
 const vlSeen=k=>[...document.querySelectorAll(`[data-vlplay="${k}"]`)].find(b=>b.getClientRects().length)
 function vlPaint(){
@@ -33,11 +37,14 @@ function vlTo(p){
  VL.say=VLB.role=null
  VLB.q=[]
  VL.au.muted=false
- VL.id=p.dataset.vl
- VL.au.src=window.__NC.audio+VL.id+'.mp3?v='+VL_FILES[VL.id]
+ vlRun(p.dataset.vl)
+ p.scrollIntoView({block:'nearest'})
+}
+function vlRun(id){
+ VL.id=id
+ VL.au.src=window.__NC.audio+id+'.mp3?v='+VL_FILES[id]
  VL.au.play().catch(e=>{if(VL.k&&e.name!=='AbortError')vlFail()})
  vlPaint()
- p.scrollIntoView({block:'nearest'})
 }
 function vlFail(){if(!VL.k)return;vlStop();hjToast(T('voice.fail'))}
 // Absätze der sichtbaren Szene, in der Reihenfolge auf dem Bildschirm
@@ -54,7 +61,7 @@ function vlInit(){
  VL.au.onerror=vlFail
  VL.au.onplay=VL.au.onpause=vlPaint
  // Szene oder Partie verlassen: Ton aus
- VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking()&&!personOpen('coach'))vlStop()}
+ VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking())vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
 const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
@@ -67,18 +74,27 @@ function vlTap(b){
   return
  }
  const p=vlList(b)[0]
- if(p){VL.k=k;vlTo(p)}
+ if(!p)return
+ VL.k=k
+ // Manche Szenen beginnen mit einem Geräusch (…-ton), danach folgt der erste Absatz (vlNext).
+ if(!VL_FILES[k+'-ton'])return vlTo(p)
+ VL.say=VLB.role=null
+ VLB.q=[]
+ VL.au.muted=false
+ vlRun(k+'-ton')
 }
 function vlBind(el){
  el.querySelectorAll('[data-vlplay]').forEach(b=>b.onclick=()=>vlTap(b))
  vlPaint()
 }
-/* Trainer und Gegner sprechen am Brett, auf Wunsch eingeschaltet. Lob, Kritik und Schlusswort des Trainers haben feste
+/* Trainer und Gegner sprechen am Brett. Lob, Kritik und Schlusswort des Trainers haben feste
    Nummern (vlPick). Alles andere erkennt die App am Text der Sprechblase: Figur und Satz ergeben den Namen der Aufnahme.
    Felder, Züge und Zahlen zählen dabei als Lücke „#“, der Name des Spielers fällt weg. Die Aufnahme sagt solche Sätze
    ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
 const vlCoachCan=()=>HJ_DE()&&!!window.__NC?.audio&&COACHES.every(c=>VL_FILES[c.id+'-pr1'])
-const vlCoachOn=()=>ls.get('ot-coach-voice','0')==='1'&&vlCoachCan()
+// Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
+// Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
+const vlCoachOn=()=>{const v=window.__NC?.ui?.voices;return(v==null?tonOn():String(v)!=='0')&&vlCoachCan()}
 // Die Prüfer sind die Trainer selbst, Turmalin heißt im Ordner „turmalin“.
 const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbein'})[id]||id.replace(/^ex_/,'')
 // Spielername und Gegnernamen kennt die Aufnahme nicht: Der eine fällt weg, die anderen sind eine Lücke.
@@ -158,16 +174,6 @@ function vlPick(c,kind){
  const i=Math.floor(Math.random()*c[kind].length)
  vlSay(c.id+'-'+kind+(i+1))
  return c[kind][i]
-}
-function vlCoachRow(){
- const row=$('covoice')
- row.nextElementSibling.textContent=T('voice.coach')
- row.closest('label').classList.toggle('hide',!vlCoachCan())
- row.checked=vlCoachOn()
- row.onchange=()=>{
-  ls.set('ot-coach-voice',row.checked?'1':'0')
-  if(row.checked)vlPick(coach(),'pr');else vlStop()
- }
 }
 // Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit das Lob nach dem Zug zu hören ist.
 document.addEventListener('pointerup',function free(){

@@ -23,6 +23,9 @@ checkAlert(isset(eventsAt('2028-02-29')['end-winter-2027']), 'leap year');
 checkAlert(isset(eventsAt('2026-04-04 23:59')['end-narr-2026']), 'DST');
 checkAlert(!isset(eventsAt('2026-04-05')['end-narr-2026']), 'expiry');
 checkAlert(isset(eventsAt('2026-12-24')['end-bett-2026']), 'four days');
+checkAlert(isset(eventsAt('2026-12-29')['event-neujahr-2026']) && isset(eventsAt('2027-01-04')['end-neujahr-2026']) && !isset(eventsAt('2027-01-05')['end-neujahr-2026']), 'turn of the year');
+checkAlert(isset(eventsAt('2027-03-20')['event-putz-2027']) && isset(eventsAt('2027-06-27')['event-schlaf-2027']) && isset(eventsAt('2027-10-05')['event-drachen-2027']), 'seasons');
+checkAlert(Plan::priority(['end','neujahr',0],['done'=>['nj1'=>1]]) === 0, 'started season article first');
 checkAlert(!isset(eventsAt('2026-12-24',['nar'=>['bett'=>1798070400000]])['end-bett-2026']), 'completed');
 $hero = ['riv'=>['ben'=>['lv'=>1,'next'=>123], 'kai'=>['lv'=>3,'next'=>123], 'vera'=>['lv'=>1,'next'=>123,'locked'=>true]],
 	'exam'=>['erna'=>'alt','theo'=>'ok'],'cnt'=>['tac'=>101],'day'=>['d'=>'2026-03-01']];

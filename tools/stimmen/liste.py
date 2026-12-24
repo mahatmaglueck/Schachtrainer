@@ -19,7 +19,7 @@ def lesen(pfad=None):
         zeile = zeile.strip()
         if not zeile or zeile.startswith(("#", "zeigt: ")):
             continue
-        kopf = re.fullmatch(r"\[([a-z]+\d*-(?:\d+|out|lose|other|say|(?:pr|cr|end)\d+|k[0-9a-f]{8}))\]", zeile)
+        kopf = re.fullmatch(r"\[([a-z]+\d*-(?:\d+|out|lose|other|say|ton|(?:pr|cr|end)\d+|k[0-9a-f]{8}))\]", zeile)
         satz = re.fullmatch(r"([a-z]+): (.+)", zeile)
         if kopf and kopf[1] not in liste:
             teile = liste[kopf[1]] = []
@@ -49,6 +49,9 @@ def proben():
 
 def anfrage(teile, b):
     """Inhalt der Anfrage an ElevenLabs. Derselbe Inhalt ergibt dieselbe Prüfsumme."""
+    if teile[0][0] == "ton":  # Geräusch: „ton: 6 Beschreibung“ mit Länge in Sekunden
+        dauer, text = teile[0][1].split(" ", 1)
+        return {"model_id": b["modell_ton"], "text": text, "duration_seconds": int(dauer)}
     return {"model_id": b["modell"], "language_code": "de",
             "inputs": [{"text": t, "voice_id": b["stimmen"][f]} for f, t in teile]}
 

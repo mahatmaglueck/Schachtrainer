@@ -171,7 +171,7 @@ class HeroController extends Controller {
 					}
 					$ui['lang'] = $v;
 					break;
-				case 'zen': case 'solve': case 'hjlock': case 'coachOn': case 'stgall': case 'sound':
+				case 'zen': case 'solve': case 'hjlock': case 'coachOn': case 'stgall': case 'sound': case 'voices':
 					$ui[$k] = $v === '0' ? '0' : '1';
 					break;
 				case 'planMinutes':

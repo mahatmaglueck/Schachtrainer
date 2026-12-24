@@ -56,11 +56,10 @@
 - Reise: „Vorlesen“ spielt eine Szene Absatz für Absatz ab und hebt den gelesenen Absatz hervor. Hauptgeschichte, Winter-Saison, Narrenkalender und Prolog sind aufgenommen, mit eigenen Stimmen für den Erzähler, die Lehrpersonen und die sechs Gegner. Nur auf Deutsch, die Stimmen sind mit ElevenLabs erzeugt.
 - Irina erklärt, warum sie so jung aussieht: Im Turm gehen die Uhren anders.
 - Die Minispiele lesen ihre Einleitung vor.
-- Neu in der Trainerwahl: „Trainer spricht in der Partie“. Lob, Kritik und Schlusswort sind dann zu hören. Standard ist aus, nur auf Deutsch.
 - Fridolin siezt dich jetzt überall.
 - Am Brett sieht man sofort, ob ein Zug stimmt: rotes Kreuz am Zielfeld bei einem falschen Zug, grünes Häkchen bei einem richtigen. Ist die Aufgabe gelöst, bleibt es stehen. Wer sie allein löst, bekommt Sterne.
 - Töne am Brett: Figuren setzen hörbar auf, und jede Schlag-Animation hat ihren eigenen Ton, vom Schnitt des Läufers über die Schritte der Bauernreihe bis zur Schockwelle des Königs. Abschalten kannst du sie in den Einstellungen und bei der Trainerwahl am Brett.
-- Eigene Figuren und Bretter: „Geschnitzt“ aus Ahorn und Nussbaum ist der neue Standard, dazu gibt es „Klar“ und „Bauernhain“ mit Leuten aus der Geschichte. Du wählst sie im Profil unter „Brett und Figuren“. Der bisherige fremde Figurensatz entfällt.
+- Eigene Figuren und Bretter: „Geschnitzt“ aus Ahorn und Nussbaum ist der neue Standard, dazu gibt es „Klar“ und „Bauernhain“ mit Leuten aus der Geschichte. Du wählst sie in deinen persönlichen Nextcloud-Einstellungen unter „Schachtrainer“, mit Bildern aller Figuren. Der bisherige fremde Figurensatz entfällt.
 - Wer die App zum ersten Mal öffnet, beginnt bei Gustav: der Brief, der erste Zug, dann sechs kleine Stellungen. Danach geht es direkt in Kapitel 1. Bisher startete man auf einer Übersicht und sah den Prolog nur, wenn man die Reise öffnete.
 - Das Profil ist von Anfang an offen. Nach der ersten Lernprobe steht nicht mehr „Alles geschafft“, sondern das erste Kapitel im Tagesplan.
 - Alle Seiten sind am Rechner gleich breit und haben gleich große Titel. Beim Wechseln springt nichts mehr.
@@ -112,9 +111,12 @@
 - Erklärungen nennen jetzt Figuren statt nur Felder, zum Beispiel „König auf h8, Dame auf d8“. Die Zusatzsätze zu den 22 Grundsätzen sind kürzer und einfacher.
 - Acht neue Minispiele „Rennen und Jagen“: Königslauf, Fang den König, Acht gegen einen, Schaf und Wolf und Zwei Jäger gegen Lotte, Ben, Mira und alle anderen. Allein knobelst du bei Um die Mauer, Alle an ihren Platz und Seitenwechsel.
 - Vier Knobelspiele zum Antippen: versteckte Figuren aufspüren, mit dem Springer jedes Feld besuchen, Figuren friedlich aufstellen und mit wenigen Figuren alles bewachen.
-- Trainer und Gegner sprechen am Brett: Begrüßung, Schach, Schlagen, Sieg und Niederlage, Denkfragen und die Regeln der Minispiele. Einschalten in der Trainerauswahl, nur auf Deutsch.
+- Trainer und Gegner sprechen am Brett: Begrüßung, Schach, Schlagen, Sieg und Niederlage, Denkfragen und die Regeln der Minispiele. Von Anfang an eingeschaltet, nur auf Deutsch. Abschalten kannst du es in deinen persönlichen Nextcloud-Einstellungen unter „Schachtrainer“, für alle deine Geräte.
 - Auch Frostine, Pullunder-Paul, Gaukler Kasimir und Käpt’n Krummbein haben eine eigene Stimme.
 - Der Lernplan hat Vorrat für Monate: über 600 zusätzliche Lernkarten auf allen Stufen. Viel zu schwere Karten füllen den Plan nicht mehr, stattdessen wird vertieft oder wiederholt.
+- Vier neue Saison-Artikel aus dem Bauernhainer Boten: Der zwölfte Schlag (ab 29. Dezember), Frühjahrsputz (ab 20. März), Siebenschläfertag (ab 27. Juni) und Drachenfest (ab 5. Oktober). Jeder mit Zeitungsrätsel, Übung, Duell mit Sonderregel und eigenem Sticker.
+- Vor dem Vorlesen hörst du dort ein Geräusch zur Szene, zum Beispiel Wind, Bienen oder die Turmglocke.
+- Das Paket aus dem App Store bleibt klein, die Sprachaufnahmen kommen getrennt. Die Stimmen am Brett holt deine Nextcloud von selbst (etwa 15 MB). Die Geschichten zum Vorlesen lädst du mit einem Knopf in deinen persönlichen Einstellungen unter „Schachtrainer“ (etwa 19 MB), einmal für alle auf dieser Nextcloud. Übertragen werden dabei keine Daten über dich.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

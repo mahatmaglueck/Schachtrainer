@@ -75,11 +75,9 @@ async function one(browser,out,width,height,theme,lang,fx){
   const quiet=await p.evaluate(()=>{const b=$('board'),keep=b.__cgCfg,B=b.__cgB,o=[];window.__ton=[];const run=(a,c,last)=>{b.__cgB=parse(c);b.__cgCfg={lastMove:last};b.__tonDid='';tonBoard(b,parse(a));o.push(window.__ton.length);window.__ton=[]}
    run('8/8/8/8/8/8/8/R3K3','r1bqkbnr/pppppppp/2n5/8/8/8/PPPPPPPP/RNBQKBNR',['b8','c6']);run('4k3/8/8/8/8/8/8/4K2R','4k3/8/8/8/8/8/8/5RK1',['e1','g1']);run('4k3/8/8/8/8/8/8/5RK1','4k3/8/8/8/8/8/8/4K2R',['e8','e7'])
    b.__cgCfg=keep;b.__cgB=B;return o});assert.deepEqual(quiet,[0,1,0])
-  // 8 · Der Schalter steht bei den Trainern am Brett und gilt sofort, ganz unabhängig von den Effekten.
-  await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off');openCoaches()});const box=p.locator('#cosound');await box.waitFor();assert.equal(await box.isChecked(),true)
-  assert.equal(await p.locator('label:has(#cosound)').innerText(),await p.evaluate(()=>T('sound.board')));assert.ok((await p.locator('label:has(#cosound)').boundingBox()).height>=43.5,'Tippfläche');await shot('schalter')
-  await box.uncheck();assert.equal(await p.evaluate(()=>{let n=0;const f=TONE.zug;TONE.zug=()=>n++;try{ton('zug');return[n,ls.get('ot-sound')].join()}finally{TONE.zug=f}}),'0,0')
-  await box.check();assert.equal(await p.evaluate(()=>{let n=0;const f=TONE.zug;TONE.zug=()=>n++;try{ton('zug');return n}finally{TONE.zug=f}}),1)
+  // 8 · Abgeschaltet wird in den persönlichen Einstellungen (persoenlich-browser.cjs), ganz unabhängig von den Effekten.
+  const plays=v=>p.evaluate(v=>{localStorage.setItem('ot-sound',v);let n=0;const f=TONE.zug;TONE.zug=()=>n++;try{ton('zug');return n}finally{TONE.zug=f}},v)
+  assert.equal(await plays('0'),0);assert.equal(await plays('1'),1)
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}
 }

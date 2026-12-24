@@ -13,6 +13,17 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | ✓ 7 | Spielepaket „Rennen und Jagen“: Königslauf, Runde um die Mauer, Seitenwechsel, Figuren an ihren Platz, Turm gegen acht Bauern, zwei Türme gegen acht Bauern, Schaf und Wolf, König einsperren | Eigene Texte, Bilder und Aufstellungen. Gegner in Stufen, Rückweg, elf Sprachen |
 | ✓ 8 | Spielepaket „Knobeln“: Wer steckt wo?, Springerreise, Friedliche Nachbarn, Alles im Blick. Türme tauschen steckt im „Seitenwechsel“ | wie oben |
 
+## Vor Release 2.0
+
+| Nr. | Aufgabe | Fertig heißt |
+|---|---|---|
+| ✓ 1 | Paket unter 30 MiB bringen. So viel nimmt der Nextcloud App Store an (`MAX_DOWNLOAD_SIZE`), mit allen Aufnahmen sind es rund 50 MiB | Release-Archiv unter 30 MiB, Stimmen trotzdem hörbar |
+| ✓ 2 | Endgültige Bilder für die Saison-Artikel ([Vorlagen](../quests/saison-prompts.md)) | Acht Bilder im Stil der App, 1000 × 667 |
+| 3 | Geräusche für die Saison-Artikel aufnehmen (Freigabe „Sound Effects“ am ElevenLabs-Schlüssel nötig) | Acht Absätze `…-ton` aufgenommen |
+| 4 | Update auf einem echten Server mit App und Engine durchspielen, auch die Nachholung der Großmeister-Strukturen | Ohne Fehler im Protokoll, alter Lernstand erhalten |
+| 5 | Auf echten Geräten ausprobieren: iPhone, Android, Tablet, Rechner | Partie, Aufgabe, Reise und Stimme laufen |
+| 6 | Neue Bilder und Text für den App Store | Aktuelle Ansichten statt der von 1.8x |
+
 Das braucht Menschen und bleibt offen, bis René es anstößt:
 - Vorlese-Aufnahmen für die neuen Minispiele. Sie kosten Guthaben, der Knopf fehlt dort bis dahin.
 - Neue Texte in den Fremdsprachen von Muttersprachlern lesen lassen.

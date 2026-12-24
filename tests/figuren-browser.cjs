@@ -51,21 +51,10 @@ async function one(browser,out,width,height,theme,lang){
   const low=(k,min)=>{const w=m.filter(x=>x[0]===k).sort((a,b)=>a[3]-b[3]);if(process.env.ZEIG)console.log(at,k,w.slice(0,4).map(x=>x.slice(1).join(' ')).join(' | '));assert.ok(w[0][3]>=min,`${k} ${w[0].join(' ')} bei ${theme}`)}
   low('marke',12);// Untergrenze: Der frühere Satz „cburnett“ kam an seiner schwächsten Stelle (weißer Bauer) auf 0,072.
   low('kontrast',.07);low('gleich',.07)
-  // 3 · Auswahl im Profil: Die Zeile nennt den aktuellen Satz, drei Vorschauen zeigen je ihren eigenen.
-  await p.evaluate(()=>goTab('trainer'));await p.locator('#lookb').scrollIntoViewIfNeeded()
-  assert.equal(await p.locator('#lookb small').innerText(),await p.evaluate(()=>T('look.geschnitzt')));assert.ok((await p.locator('#lookb').boundingBox()).height>=43.5)
-  assert.equal(await p.locator('#lookb [data-symbol=pawn] .ic').evaluate(e=>getComputedStyle(e).transform),'none','Das Symbol steht aufrecht')
+  // 3 · Gewählt wird nur in den persönlichen Einstellungen (persoenlich-browser.cjs). Beim nächsten Öffnen gilt der Satz überall.
   const before=await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pc-wk'))
-  await p.locator('#lookb').click();await p.locator('#lookw').waitFor();assert.equal(await p.locator('.cedw:visible').count(),0,'Seite statt Fenster')
-  const prev=await p.locator('.lookOpt .mb').evaluateAll(a=>a.map(e=>[getComputedStyle(e.querySelector('.pk.w')).backgroundImage,getComputedStyle(e.querySelector('i.d')).backgroundColor,e.querySelectorAll('b').length].join().length+'|'+getComputedStyle(e.querySelector('i.d')).backgroundColor))
-  assert.equal(new Set(prev).size,3,'Drei verschiedene Vorschauen');assert.equal(await p.locator('[name=look]:checked').inputValue(),'geschnitzt')
-  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,at);assert.doesNotMatch(await p.locator('#lookw').innerText(),/look\.|undefined/)
-  for(const b of await p.locator('.lookOpt').all())assert.ok((await b.boundingBox()).height>=100);await shot('auswahl')
-  // 4 · Antippen und Pfeiltasten wählen sofort, auch nach dem Neuladen. Nextcloud bekommt den Wert unter „pieces“.
-  await p.locator('.lookOpt').nth(2).click();assert.equal(await p.evaluate(()=>document.documentElement.dataset.pieces),'bauernhain');assert.equal(await p.locator('#lookb small').textContent(),await p.evaluate(()=>T('look.bauernhain')))
-  await p.keyboard.press('ArrowUp');assert.deepEqual(await p.evaluate(()=>[ls.get('ot-pieces'),document.documentElement.dataset.pieces,UIK['ot-pieces']]),['klar','klar','pieces'])
+  await p.goto(url+(url.includes('?')?'&':'?')+'ui='+encodeURIComponent('{"pieces":"klar"}'));await p.locator('#tdgo').waitFor();await start()
   assert.notEqual(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--pc-wk')),before)
-  await p.locator('#lookw [data-x]').click();await p.locator('#lookb').waitFor();await p.reload();await p.waitForFunction(()=>typeof lookId==='function'&&document.querySelector('#lookb b').textContent);await start()
   assert.equal(await p.evaluate(()=>document.documentElement.dataset.pieces),'klar');assert.equal(await king(),await p.evaluate(()=>{const d=document.createElement('span');d.className='pc w pk';document.body.append(d);const b=getComputedStyle(d).backgroundImage;d.remove();return b}));await shot('klar')
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}

@@ -5,12 +5,12 @@ const {server,seed}=require('./browser-fixture.cjs'),B=require('./brettsaetze.cj
 function silence(ms){const n=Math.round(8*ms),b=Buffer.alloc(44+n,128);b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b}
 module.exports=async function brettstimmen(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:900,eloN:14}})
- const open=async(width,theme,{lang='de',ms=250,on='1'}={})=>{
+ const open=async(width,theme,{lang='de',ms=250,on='1',sound='0'}={})=>{
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],heard=[],len={ms}
   p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
   await p.route('**/audio/de/*',r=>{heard.push(new URL(r.request().url()).pathname.split('/').pop().replace('.mp3',''));return r.fulfill({contentType:'audio/wav',body:silence(len.ms)})})
-  await p.addInitScript(([l,on])=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',sound:'0',coach:'erna','coach-on':'1','coach-voice':on}))localStorage.setItem('ot-'+k,v)},[lang,on])
-  await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
+  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?lang='+lang+'&ui='+encodeURIComponent(JSON.stringify({sound,...(on==null?{}:{voices:on})})));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Jede Aufnahme der Sprechliste gilt als vorhanden, damit der Test nicht von der Aufnahme abhängt.
   await p.evaluate(ids=>{for(const id of ids)VL_FILES[id]='abc'},Object.keys(LISTE));await p.mouse.click(2,2)
   return{p,errors,heard,len,names:()=>heard.filter((x,i,a)=>x!==a[i-1]&&/-k/.test(x)),quiet:()=>p.waitForFunction(()=>!VL.say&&!VLB.q.length)}
@@ -40,11 +40,9 @@ module.exports=async function brettstimmen(browser,out){
   heard.length=0;await p.evaluate(()=>{HJ.s.mg||={};HJ.s.mg.schafe={lv:0};mgStart('schafe')});await p.waitForFunction(()=>VL.say);await quiet()
   const mini=names().map(shown),card=(await p.locator('#otext .cobub p').innerText()).trim();assert.ok(card.startsWith(mini.filter(x=>card.includes(x)).join(' ')));assert.ok(mini.some(x=>x.startsWith('Tipp:'))&&mini.length>=3,mini.join('|'))
   len.ms=6000;await p.evaluate(()=>{MGS.co=T('re.lost.schafe');draw()});await p.waitForFunction(()=>VL.say&&VL.au.currentTime>0);await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.say&&VL.au.paused,null,{timeout:2500});len.ms=250
-  // 5 · Schalter: ein Name für beide, abschalten wirkt sofort.
-  await p.evaluate(()=>openCoaches());const row=p.locator('#cobody label:has(#covoice)'),r=await row.boundingBox();assert.equal((await row.innerText()).trim(),'Trainer und Gegner sprechen am Brett');assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width)
-  await row.click();heard.length=0;await start(p);await p.waitForTimeout(150);assert.deepEqual(heard,[]);assert.deepEqual(errors,[])
+  assert.deepEqual(errors,[])
  }finally{await p.close()}}))
- // 6 · Von Haus aus still, und in anderen Sprachen auch
- for(const o of [{on:'0'},{lang:'en'}]){const {p,heard}=await open(390,'light',o);try{await start(p);await p.waitForTimeout(200);assert.deepEqual(heard,[],JSON.stringify(o))}finally{await p.close()}}
- console.log('PASS: Stimmen am Brett: Sprechliste, Gegner und Trainer nacheinander, Minispiel, Schalter, drei Breiten')
+ // 6 · Von Anfang an an. Still bleibt es, wenn man es abschaltet, wenn der Ton am Brett aus ist und in anderen Sprachen.
+ for(const [o,talks] of [[{on:null,sound:'1'},true],[{on:'0',sound:'1'},false],[{on:null,sound:'0'},false],[{lang:'en',sound:'1'},false]]){const {p,heard,names}=await open(390,'light',o);try{await start(p);if(talks)await p.waitForFunction(()=>VL.say);else await p.waitForTimeout(200);assert.equal(names().some(x=>x.startsWith('lotte-')),talks,JSON.stringify(o));if(!talks)assert.deepEqual(heard,[],JSON.stringify(o))}finally{await p.close()}}
+ console.log('PASS: Stimmen am Brett: Sprechliste, Gegner und Trainer nacheinander, Minispiel, an und aus, drei Breiten')
 }

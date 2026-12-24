@@ -52,13 +52,47 @@
 		}
 		minutes.value = ['0', '5', '10', '20'].includes(previous) ? previous : '0'
 	}
+	// Geschichten zum Vorlesen: Stand zeigen, einmal für alle anfordern, bis zum Ende nachsehen
+	const storyText = {
+		ready: () => '✓ Geladen.', bundled: () => '✓ Geladen.', old: () => '✓ Geladen. Neue Aufnahmen kommen in den nächsten Minuten von selbst.',
+		loading: () => 'Wird im Hintergrund geladen. Das dauert ein paar Minuten, du kannst die Seite schließen.',
+		failed: () => 'Das Laden hat nicht geklappt. Versuche es noch einmal.', missing: () => '', offline: () => 'Dieser Server darf nicht ins Internet. Deshalb gibt es hier keine Aufnahmen.',
+		none: () => 'Für diese Version gibt es keine Aufnahmen.' }
+	let storyTimer = 0
+	const storyShow = j => {
+		const b = $('stp-stories-load')
+		b.hidden = !['missing', 'failed'].includes(j.state)
+		b.disabled = false
+		b.textContent = `Laden (${j.mb} MB)`
+		$('stp-stories-state').textContent = (storyText[j.state] || storyText.none)()
+		clearTimeout(storyTimer)
+		if (j.state === 'loading') storyTimer = setTimeout(storyLoad, 15000)
+	}
+	const storyLoad = async (options) => {
+		try { storyShow(await api('/api/voices/stories', options)) } catch (e) {
+			$('stp-stories-load').disabled = false
+			$('stp-stories-state').textContent = 'Der Stand lässt sich gerade nicht abrufen.'
+		}
+	}
+	if ($('stp-stories')) {
+		$('stp-stories-load').onclick = () => { $('stp-stories-load').disabled = true; storyLoad({ method: 'POST' }) }
+		storyLoad()
+	}
 	const motion = $('stp-motion')
 	motion.labels[0].textContent = T('journey.motion')
 	$('stp-zen').labels[0].textContent = T('menu.zen')
 	$('stp-sound').labels[0].textContent = T('sound.board')
-	const pieces = $('stp-pieces')
-	pieces.labels[0].textContent = T('look.title')
-	Array.from(pieces.options).forEach(o => { o.textContent = T('look.' + o.value) + ' · ' + T('look.' + o.value + '.about') })
+	$('stp-lookt').textContent = T('look.title')
+	root.querySelectorAll('[name=stp-look]').forEach(r => {
+		const name = r.parentElement.querySelector('.stp-name')
+		name.firstElementChild.textContent = T('look.' + r.value)
+		name.lastElementChild.textContent = T('look.' + r.value + '.about')
+	})
+	// Ohne eigene Wahl folgen die Stimmen den Tönen, so wie in der App
+	const sound = $('stp-sound'), voices = $('stp-voices')
+	voices.labels[0].textContent = T('voice.coach')
+	voices.addEventListener('change', () => { voices.dataset.own = '1' })
+	sound.addEventListener('change', () => { if (!voices.dataset.own) voices.checked = sound.checked })
 	try {
 		motion.checked = localStorage.getItem('ot-journey-motion') !== '0'
 		motion.disabled = false

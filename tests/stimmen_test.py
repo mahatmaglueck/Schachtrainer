@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Vorlesen: Die Sprechliste sagt, was auf dem Bildschirm steht, und die Aufnahme bezahlt nichts doppelt."""
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -15,6 +16,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / "tools/stimmen"))
 import aufnehmen
 import liste as L
+import paket
 
 QUELLE = (R / "src/app/30-held-basis.js").read_text(encoding="utf-8")
 # Absätze mit dem Namen des Spielers: Die Aufnahme kann ihn nicht kennen.
@@ -56,7 +58,7 @@ class Sprechliste(unittest.TestCase):
         stimmen = L.besetzung()["stimmen"]
         self.assertEqual(len(set(stimmen.values())), len(stimmen))
         for k, teile in L.lesen().items():
-            self.assertLessEqual({f for f, _ in teile}, set(stimmen), k)
+            self.assertLessEqual({f for f, _ in teile}, {"ton"} if k.endswith("-ton") else set(stimmen), k)
             self.assertLess(sum(len(t) for _, t in teile), 2000, k)
 
 
@@ -64,6 +66,21 @@ class Bestand(unittest.TestCase):
     def test_nur_gueltige_aufnahmen_angemeldet(self):
         d = json.loads((L.AUDIO / "aufnahmen.json").read_text(encoding="utf-8"))
         self.assertEqual(d, L.aufgenommen(), "python3 src/build.py ausführen")
+
+
+class Paket(unittest.TestCase):
+    def test_jeder_satz_liegt_an_seiner_stelle(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            dateien = {"ben-k1234abcd": b"BBBB", "erna-pr1": b"PP", "dorf1-out": b"AAA", "nz1-ton": b"T", "alt-1": b"weg"}
+            for k, ton in dateien.items():
+                (d / f"{k}.mp3").write_bytes(ton)
+            (d / "aufnahmen.json").write_text(json.dumps({k: "h" + k for k in dateien if k != "alt-1"}))
+            v = paket.packen(d, "https://x/y", d)
+            for name, ids in {"brett": ["ben-k1234abcd", "erna-pr1"], "geschichten": ["dorf1-out", "nz1-ton"]}.items():
+                alles = (d / f"stimmen-{name}.bin").read_bytes()
+                self.assertEqual({k: (alles[s:s + n], h) for k, (s, n, h) in v[name]["index"].items()}, {k: (dateien[k], "h" + k) for k in ids})
+                self.assertEqual((v[name]["bytes"], v[name]["sha256"], v[name]["url"]), (len(alles), hashlib.sha256(alles).hexdigest(), f"https://x/y/stimmen-{name}.bin"))
 
 
 class Ordner(unittest.TestCase):
@@ -118,6 +135,14 @@ class Aufnahme(unittest.TestCase):
         self.assertEqual(len(self.anfragen), 6, "Zweiter Lauf bezahlt nichts")
         self.lauf("--los", "--neu", "dorf1-4")
         self.assertEqual(len(self.anfragen), 7)
+
+    def test_geraeusch_ohne_stimme(self):
+        self.lauf("--los", "nj2-ton")
+        a, = self.anfragen
+        self.assertEqual(set(a), {"model_id", "text", "duration_seconds"})
+        self.assertEqual(a["duration_seconds"], 8)
+        self.assertTrue(a["text"].startswith("One deep warm tower bell"))
+        self.assertEqual(list(L.aufgenommen()), ["nj2-ton"])
 
     def test_stimmprobe_je_figur(self):
         self.lauf("--los", "probe-ben")

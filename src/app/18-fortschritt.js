@@ -107,7 +107,7 @@ function renderCoaches(){
   <span class="bars"><span>Lob</span><span class="bar l"><i data-ui="width" style="--ui-width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i data-ui="width" style="--ui-width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
  $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute'||view=='training')tdRender()});
 }
-function openCoaches(){renderCoaches();vlCoachRow();tonRow();personBox('coach',trRaw('Trainer wählen'),[$('cobody')],coUi)}
+function openCoaches(){renderCoaches();personBox('coach',trRaw('Trainer wählen'),[$('cobody')],coUi)}
 function closeCoaches(){if(personOpen('coach'))$('personw').__close()}
 $('coon').onchange=e=>{if(e.target.checked){e.target.checked=CO.on;openCoaches()}else{CO.on=false;ls.set('ot-coach-on','0');CO.arrows=[];CO.wait=false;coSay('');draw()}};
 $('zexpo').onclick=()=>{$('zmenu').classList.add('hide');pgBind($('expw'),document.activeElement,null,$('expx'))};

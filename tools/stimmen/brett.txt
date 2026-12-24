@@ -1726,6 +1726,42 @@ frostine: [coolly] Ausgerutscht! Komm wieder, wenn du festen Stand hast.
 [frostine-ke9b7256a]
 frostine: [coolly] Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker!
 
+[mira-k11a6c7c3]
+mira: [calmly] Ich habe den ganzen Winter gewartet. Heute nicht.
+
+[mira-k947b8799]
+mira: [calmly] Deine Figuren haben noch geschlafen.
+
+[mira-kdacf6ac4]
+mira: [calmly] Gut gelüftet. Respekt.
+
+[lotte-k9ca52ba9]
+lotte: [excited] Pst! Nicht so laut ziehen, er schläft!
+
+[lotte-kba1bf0e2]
+lotte: [excited] Gewonnen! Ups, jetzt ist er wach.
+
+[lotte-k72f021fb]
+lotte: [sighs] Na gut. Dann bestimmst du das Wetter.
+
+[vera-k9b1160c4]
+vera: [warmly] Der Wind steht gut. Fangen wir an.
+
+[vera-k3e271312]
+vera: [warmly] Deine Schnur ist gerissen. Das passiert.
+
+[vera-k87674bf8]
+vera: [warmly] Du hast die Schnur nicht losgelassen. Schön.
+
+[ben-k4bac25e8]
+ben: [proudly] Elf Schläge hat die Uhr. Den zwölften läute ich!
+
+[ben-kce814536]
+ben: [proudly] Dong! Das war mein Schlag.
+
+[ben-k15173c5f]
+ben: [sighs] Na gut, wir läuten zusammen. Aber ich zähle!
+
 [paul-kb695d0e4]
 paul: [calmly] Na, gut eingepackt?
 

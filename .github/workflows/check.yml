@@ -60,10 +60,14 @@ jobs:
         run: php tests/lichess.php
       - name: Neue Adressen nach dem Einspielen derselben Version
         run: php tests/fresh_routes.php
+      - name: Stimmen laden, prüfen und in Teilen ausliefern
+        run: php tests/voices.php
+      - name: Paket klein genug für den App Store
+        run: bash tools/paket.sh /tmp/paket "$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' appinfo/info.xml)"
       - name: Voreingestellte Lernzeit
         run: php tests/plan_minutes.php
       - name: Notfall-Engine
-        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs
+        run: node tests/engine.test.js && node --test tests/minispiele.test.cjs tests/endspiel-tabelle.test.cjs tests/admin-stimmen.test.cjs
       # Lernkarten: Auswahl, Schwierigkeit und ein gerechnetes Jahr mit fünf, zehn und zwanzig Minuten
       - name: Lernkarten und Lernverlauf
         run: node tests/cards184.cjs && node tests/plan185.cjs

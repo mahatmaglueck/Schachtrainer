@@ -1,0 +1,59 @@
+/* Persönliche Nextcloud-Einstellungen: Brett, Figuren, Töne und Stimmen stehen nur dort, wirken in der App und nirgends doppelt. */
+const assert=require('node:assert/strict'),path=require('node:path')
+const {server,seed}=require('./browser-fixture.cjs'),fixture=require('./personal-fixture.cjs')
+module.exports=async function personal(browser,out){
+ const runs=[[320,'light','de'],[390,'dark','ru'],[1280,'light','de']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
+ await Promise.all(runs.map(r=>page(browser,out,...r)))
+ seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1},pro:true,stgV:1,stg:99,elo:900,eloN:14}})
+ const app=async(ui,local)=>{
+  const p=await browser.newPage({viewport:{width:390,height:844},locale:'de-DE'});p.setDefaultTimeout(9000)
+  await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',...l}))localStorage.setItem('ot-'+k,v)},local||{})
+  await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent(JSON.stringify(ui)));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);return p}
+ // Die Wahl gilt in der App, auch wenn das Gerät noch etwas anderes gespeichert hat
+ for(const [ui,want,local] of [[{},['geschnitzt',true,true]],[{pieces:'klar',voices:'0'},['klar',true,false],{pieces:'bauernhain'}],[{sound:'0'},['geschnitzt',false,false]],[{sound:'0',voices:'1'},['geschnitzt',false,true]]]){
+  const p=await app(ui,local);try{assert.deepEqual(await p.evaluate(()=>[document.documentElement.dataset.pieces,tonOn(),vlCoachOn()]),want,JSON.stringify(ui))}finally{await p.close()}}
+ // Kein zweiter Schalter in der App: weder im Profil noch bei den Trainern
+ {const p=await app({});try{
+  await p.evaluate(()=>goTab('trainer'));await p.waitForTimeout(150);const title=await p.evaluate(()=>[T('look.title'),T('sound.board'),T('voice.coach')])
+  const seen=async()=>{const t=await p.evaluate(()=>document.body.innerText);return title.filter(x=>t.includes(x))};assert.deepEqual(await seen(),[],'Profil')
+  await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off');openCoaches()});await p.locator('#colist').waitFor();assert.deepEqual(await seen(),[],'Trainerwahl');assert.equal(await p.locator('#cobody input[type=checkbox]').count(),0)
+ }finally{await p.close()}}
+ // Jeder Stand der Geschichten sagt, was los ist. Ein Knopf steht nur da, wo er etwas bewirkt.
+ for(const [state,text,button] of [['ready',/^✓ Geladen\.$/,false],['bundled',/^✓ Geladen\.$/,false],['old',/kommen in den nächsten Minuten/,false],['loading',/im Hintergrund/,false],['failed',/nicht geklappt/,true],['offline',/nicht ins Internet/,false],['none',/keine Aufnahmen/,false]]){
+  const {p,errors}=await shell(browser,390,'light','de',{state,mb:19});try{await p.waitForFunction(()=>document.getElementById('stp-stories-state').textContent);assert.match(await p.locator('#stp-stories-state').innerText(),text,state);assert.equal(await p.locator('#stp-stories-load').isVisible(),button,state);assert.deepEqual(errors,[])}finally{await p.close()}}
+ // In der Geschichte: Fehlen die Aufnahmen, führt der Knopf in die persönlichen Einstellungen. Danach ist es wieder „Vorlesen“.
+ {const p=await app({});try{
+  const scene=st=>p.evaluate(st=>{window.__NC.settings='/settings/user/schachtrainer';window.__NC.stories=st;window.__all||={...VL_FILES};for(const k in VL_FILES)delete VL_FILES[k];for(const k in __all)if(st==='ready'||/-(k[0-9a-f]{8}|(pr|cr|end)\d+)$/.test(k))VL_FILES[k]=__all[k];HJ.open='dorf';HJ.read=null;goTab('held');hjRender()},st),cur=p.locator('.hjsc.cur')
+  await scene('missing');const a=cur.locator('a.vlBtn');assert.deepEqual([await a.innerText(),await a.getAttribute('href'),await a.getAttribute('target')].map(x=>x.trim()),['Aufnahmen zum Vorlesen laden','/settings/user/schachtrainer','_top']);assert.ok((await a.boundingBox()).height>=44);assert.equal(await cur.locator('[data-vlplay]').count(),0);assert.equal(await p.evaluate(()=>vlCoachOn()),true,'Am Brett sprechen sie trotzdem')
+  await scene('loading');assert.equal(await cur.locator('.vlBtn').count(),0);assert.match(await cur.innerText(),/gerade geladen/)
+  await scene('ready');assert.equal(await cur.locator('[data-vlplay]').count(),1);assert.equal(await cur.locator('a.vlBtn').count(),0)
+ }finally{await p.close()}}
+ console.log('PASS: Brett, Figuren, Töne und Stimmen nur in den persönlichen Einstellungen, drei Breiten und Wirkung in der App')
+}
+async function shell(browser,width,theme,lang,story){
+ const p=await browser.newPage({viewport:{width,height:900},colorScheme:theme,locale:'de-DE'}),errors=[],at=lang+' '+width;p.on('pageerror',e=>errors.push(e.message))
+  const dark=theme==='dark',nc=`:root{--color-border:${dark?'#444':'#ddd'};--color-primary-element:#7a4f1d;--color-text-maxcontrast:${dark?'#bbb':'#555'}}body{margin:0;padding:16px;font:15px/1.5 sans-serif;background:${dark?'#171717':'#fff'};color:${dark?'#eee':'#222'}}`
+  await p.route('**/leer',r=>r.fulfill({contentType:'text/html',body:''}));await p.goto('http://127.0.0.1:'+server.address().port+'/leer');await p.setContent(fixture.html.replace('<option value="de">',`<option value="${lang}">`).replace('<body>',`<head><style>${nc}${fixture.css}</style></head><body>`))
+  await p.evaluate(story=>{window.__puts=[];window.OC={generateUrl:u=>u,requestToken:'t',currentUser:'x'};window.__st=story;window.__asks=[];window.fetch=async(u,o)=>{if(u.endsWith('/api/voices/stories')){window.__asks.push(o.method||'GET');if(o.method==='POST')window.__st={state:'loading',mb:19};return{ok:true,json:async()=>window.__st}}window.__puts.push(JSON.parse(o.body));return{ok:true,json:async()=>({ok:true})}}},story)
+  for(const s of fixture.scripts)await p.addScriptTag({content:s})
+ return{p,errors,at}
+}
+async function page(browser,out,width,theme,lang){
+ const {p,errors,at}=await shell(browser,width,theme,lang,{state:'missing',mb:19})
+ try{
+  const puts=()=>p.evaluate(()=>window.__puts.splice(0)),T=k=>p.evaluate(([k,l])=>ST_L10N.t[k][l],[k,lang])
+  // Drei Vorschauen, jede mit eigenen Figuren und Feldern, alles passt und ist übersetzt
+  const look=await p.locator('.stp-look').evaluateAll(L=>L.map(l=>{const r=l.getBoundingClientRect();return[r.right<=innerWidth&&r.height>=80,l.querySelectorAll('b').length-1,getComputedStyle(l.querySelector('.pk.w')).backgroundImage.length,getComputedStyle(l.querySelector('i.d')).backgroundColor]}))
+  assert.equal(look.length,3);assert.ok(look.every(x=>x[0]&&x[1]===12&&x[2]>200),at+JSON.stringify(look));assert.equal(new Set(look.map(x=>x[2])).size,3,'Drei verschiedene Figurensätze');assert.equal(new Set(look.map(x=>x[3])).size,3,'Drei verschiedene Bretter')
+  assert.equal((await p.locator('.stp-name').nth(1).innerText()).replace(/\s+/g,' '),(await T('look.klar'))+' '+(await T('look.klar.about')));assert.equal(await p.locator('label[for=stp-voices]').innerText(),await T('voice.coach'))
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,at);if(out)await p.screenshot({path:path.join(out,`persoenlich-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
+  // Antippen des Bilds speichert sofort. Ohne eigene Wahl folgen die Stimmen den Tönen, danach nicht mehr.
+  await p.locator('.stp-look').nth(2).locator('.mb').click();assert.deepEqual(await puts(),[{pieces:'bauernhain'}]);assert.equal(await p.locator('[name=stp-look]:checked').inputValue(),'bauernhain')
+  const sound=p.locator('#stp-sound'),voices=p.locator('#stp-voices');assert.deepEqual([await sound.isChecked(),await voices.isChecked()],[true,true])
+  await sound.click();assert.equal(await voices.isChecked(),false);await sound.click();assert.equal(await voices.isChecked(),true);assert.deepEqual(await puts(),[{sound:'0'},{sound:'1'}])
+  await voices.click();assert.deepEqual(await puts(),[{voices:'0'}]);await sound.click();await sound.click();assert.equal(await voices.isChecked(),false,'Eigene Wahl bleibt')
+  // Geschichten: Knopf mit Größe, nach dem Antippen läuft es im Hintergrund, fertig heißt kein Knopf mehr
+  const load=p.locator('#stp-stories-load'),note=p.locator('#stp-stories-state');assert.equal(await load.innerText(),'Laden (19 MB)');await load.click();await p.waitForFunction(()=>/im Hintergrund/.test(document.getElementById('stp-stories-state').textContent));assert.equal(await load.isVisible(),false);assert.deepEqual(await p.evaluate(()=>window.__asks),['GET','POST'])
+  assert.deepEqual(errors,[],at)
+ }finally{await p.close()}
+}

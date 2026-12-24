@@ -27,6 +27,8 @@ module.exports=async function vorlesen(browser,out){
     const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i]
     for(const k in MG){const m=MG[k];if(m.na){if(vlButton(k))throw Error(k+' hat einen Vorleseknopf ohne Aufnahme');continue}o[k+'-1']=m.line[0];m.story.forEach((t,i)=>o[k+'-'+(i+2)]=t[0]);o[k+'-say']=m.task[0]}
     for(const c of COACHES)for(const x of ['pr','cr','end'])c[x].forEach((t,i)=>o[c.id+'-'+x+(i+1)]=t);return o})
+   // Ein Geräusch (…-ton) steht nur in der Sprechliste und gehört zu einer Szene
+   for(const k of Object.keys(spoken).filter(k=>k.endsWith('-ton'))){assert.ok(seen[k.replace('-ton','-1')],k);assert.match(spoken[k],/^\d+ /);delete spoken[k]}
    assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
    assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)
   }finally{await p.close()}
@@ -66,6 +68,14 @@ module.exports=async function vorlesen(browser,out){
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
+ // Szene mit Geräusch: Es läuft vor dem ersten Absatz, ohne einen Absatz zu markieren. Pause hält es an.
+ {
+  const {p,errors,names}=await open(390,'light',{ids:['ton',...['1','2','3','4','5','say']].map(x=>'dorf2-'+x)})
+  try{
+   const b=p.locator('.hjsc.cur .vlBtn');await b.click();await p.waitForFunction(()=>VL.id==='dorf2-ton'&&VL.au.currentTime>0);assert.deepEqual(await on(p),[]);assert.equal((await b.innerText()).trim(),'Pause')
+   await b.click();await p.waitForFunction(()=>VL.au.paused);await b.click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names(),['dorf2-ton',...IDS2]);assert.deepEqual(errors,[])
+  }finally{await p.close()}
+ }
  // Anderer Bereich: Ton aus
  {
   const {p}=await open(390,'light',{ms:4000})
@@ -94,15 +104,10 @@ module.exports=async function vorlesen(browser,out){
   const {p,errors,heard,names}=await open(width,theme,{ids:[...mg,...co,'erna-cr1','erna-cr2','erna-cr3','erna-pr2','erna-pr3','erna-pr4','erna-pr5']})
   try{
    await p.evaluate(()=>{HJ.open=null;HJ.mgIntro='bauern';hjRender()});await p.locator('#mgIntro .vlBtn').click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names(),mg)
-   // Aus, bis man es einschaltet. Dann hört man sofort eine Probe.
-   heard.length=0;await p.evaluate(()=>{HJ.mgIntro=null;CO.id='erna';vlSay('erna-pr1');openCoaches()});assert.deepEqual(heard,[],'Trainer schweigt, bis man es wünscht')
-   const row=p.locator('#cobody label:has(#covoice)'),r=await row.boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width);assert.equal((await row.innerText()).trim(),'Trainer und Gegner sprechen am Brett')
-   assert.equal(await row.evaluate(l=>{const [a,b]=[...l.children].map(x=>x.getBoundingClientRect());return a.right<=b.left&&a.top<b.bottom&&b.top<a.bottom}),true,'Kästchen steht neben dem Text')
-   if(out)await p.screenshot({path:path.join(out,'vorlesen-trainer-'+width+'-'+theme+'.jpg'),quality:84})
-   await row.click();await p.waitForFunction(()=>VL.au?.currentTime>0);assert.match(names()[0],/^\w+-pr/);assert.equal(await p.evaluate(()=>ls.get('ot-coach-voice')),'1')
+   // Ausgeschaltet bleibt still (persönliche Einstellungen)
+   heard.length=0;await p.evaluate(()=>{window.__NC.ui.voices='0';HJ.mgIntro=null;CO.id='erna';vlSay('erna-pr1')});assert.deepEqual(heard,[],'Trainer schweigt')
    // Gesprochen wird genau der Satz aus der Sprechblase
-   assert.equal(await p.evaluate(()=>{const c=COACHES.find(c=>c.id==='erna');for(let i=0;i<20;i++){const t=vlPick(c,'cr');if(c.cr[VL.say.slice(-1)-1]!==t)return VL.say+t}return ''}),'')
-   await row.click();assert.equal(await p.evaluate(()=>VL.au.paused&&!VL.say),true);heard.length=0;await p.evaluate(()=>vlSay('erna-pr2'));assert.deepEqual(heard,[])
+   assert.equal(await p.evaluate(()=>{window.__NC.ui.voices='1';const c=COACHES.find(c=>c.id==='erna');for(let i=0;i<20;i++){const t=vlPick(c,'cr');if(c.cr[VL.say.slice(-1)-1]!==t)return VL.say+t}vlStop();return ''}),'')
    assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
