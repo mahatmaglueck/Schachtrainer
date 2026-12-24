@@ -14,7 +14,12 @@ assert.throws(()=>scope.pgnChange(source,games[0].steps[1],0,'} e6 {'))
 assert.throws(()=>scope.pgnReplay(scope.pgnParts('1. e6 *')[0]))
 const view=read('templates/pgn.html')
 assert.match(view,/Chessground\(board.firstElementChild/)
-assert.match(view,/\.cg-wrap piece.pawn.white/)
+// Alle zwölf Figuren der eigenen Sätze: Regel und Bild müssen in der Datei stehen, der fremde Satz nicht.
+for(const [c,color] of [['w','white'],['b','black']])for(const [k,role] of Object.entries({k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'})){
+ assert.ok(view.includes(`.cg-wrap piece.${color}.${role},`)&&view.includes(`background-image:var(--pc-${c}${k})`),color+' '+role)
+ assert.equal(view.split(`--pc-${c}${k}:url("data:image/svg+xml,`).length-1,3,'Je Satz ein Bild: '+c+k)
+}
+assert.doesNotMatch(view,/piece\.\w+\.(?:white|black)\s*\{/)
 assert.match(view,/\.cgb coords.files/)
 assert.equal(games[0].steps[1].last,'e2e4')
 for(const m of view.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(m[1])
