@@ -41,7 +41,7 @@ function afterMove(){setTimeout(spSave,0);
  if(game.game_over()){thinking=false;try{ls.set('ot-spsave','')}catch(e){stErr(e)}if(view=='spiel')SP.say=endSay(curChar());draw();if(view=='spiel'&&game.in_checkmate())try{fxScene(game.turn()==side?'jubel':'matt')}catch(e){stErr(e)}endMsg();if(view=='spiel')finishTrainerGame();if(view=='spiel'&&SP.c=='schatten')shDebrief();return true}
  return false;
 }
-function endMsg(){setTimeout(()=>{if(mode=='play'&&game&&game.game_over())$('msg').textContent+=' Tipp: „Analysieren“ zeigt deine Fehler in dieser Eröffnung.'},0);
+function endMsg(){setTimeout(()=>{if(mode=='play'&&view!='spiel'&&game&&game.game_over())$('msg').textContent+=' Tipp: „Analysieren“ zeigt deine Fehler in dieser Eröffnung.'},0);
  if(game.in_checkmate())msg((game.turn()==side?`Matt – ${view=='spiel'?curChar().n:'der Computer'} gewinnt.`:'Matt – du gewinnst!'),game.turn()==side?'bad':'ok');
  else if(game.in_stalemate())msg('Patt – remis.');else if(game.in_threefold_repetition())msg('Dreifache Wiederholung – remis.');
  else if(game.insufficient_material())msg('Zu wenig Material – remis.');else msg('Remis.');

@@ -144,8 +144,5 @@ function gtAfterGame(){
  if(GT.c&&GT.c.id==c.id){GT.c=null;GT.games=[]}
  const won=res==(side=='w'?'1-0':'0-1'),o=(HJ.s.gt||{})[c.id];
  if(won&&o&&o.prep&&Date.now()-o.prep<14*864e5&&!o.win){o.win=Date.now();HJ.s.xp=(HJ.s.xp||0)+30;try{hjSave()}catch(e){stErr(e)}
-  try{hjToast(stT(['Gut vorbereitet: Sieg gegen {n}!','Well prepared: win against {n}!']).replace('{n}',c.n),30)}catch(e){stErr(e)}return}
- if(!won){const btn={t:stT(['Gegen {n} trainieren','Train against {n}']).replace('{n}',c.n),pri:true,f:()=>gtOpenFor(c)};
-  const el=$('cobub');if(el&&!el.classList.contains('hide')){const b=document.createElement('button');b.className='btn';b.textContent=btn.t;b.onclick=btn.f;$('cobtns').appendChild(b)}
-  else coSay(stT(['{n} war diesmal stärker. Sollen wir uns gezielt auf die Revanche vorbereiten?','{n} was stronger this time. Shall we prepare specifically for the rematch?']).replace('{n}',c.n),'',[btn],{force:true})}}
+  try{hjToast(stT(['Gut vorbereitet: Sieg gegen {n}!','Well prepared: win against {n}!']).replace('{n}',c.n),30)}catch(e){stErr(e)}return}}
 function gtOpenFor(c){guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner');setTimeout(()=>{try{if(!PR.c||PR.c.id!=c.id)openPrep(c.id).then(()=>gtPlanOpen());else gtPlanOpen()}catch(e){stErr(e)}},50)})}

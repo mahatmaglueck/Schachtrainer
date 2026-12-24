@@ -72,6 +72,7 @@
 - Steht eine Partie im Plan, nennt „Heute“ den Gegner und startet mit einem Tipp. Vorgeschlagen wird, wer zu deiner Stärke passt. Einen anderen kannst du dort weiterhin wählen, eine angefangene Partie geht vor.
 - „Spielen“ auf der Karte eines Gegners führt direkt ans Brett. Farbe und Bedenkzeit stehen darunter und lassen sich dort ändern.
 - Der Rückweg führt dorthin, woher du kamst: aus einer Partie und ihrer Analyse nach „Heute“, nach „Spielen“ oder nach einem Duell zurück ins Kapitel.
+- Nach einer Partie siehst du eine Karte statt vieler Stimmen: Ergebnis mit dem Gesicht deines Gegners, Elo, ein Wort deines Trainers und ein goldener Knopf mit dem nächsten Schritt. Das sind die Schlüsselmomente der Partie, nach einem gewonnenen Duell geht die Geschichte weiter. Die drei Symbole ohne Beschriftung und die Meldung über dem Brett entfallen.
 - Behoben: In allen Sprachen außer Deutsch konnte die App beim Öffnen einer Analyse einfrieren.
 
 ## 1.88.0 – 2026-12-22
