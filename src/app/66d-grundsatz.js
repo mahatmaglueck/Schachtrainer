@@ -108,7 +108,7 @@ function grOpen(){
 }
 function grAdvice(){
  const i=grOpen()[0];if(i==null)return null
- return{id:'advice',art:mistArt(grState().r[i].x[0]),t:grText(i),why:T('gr.why'),go:()=>grPage(i)}
+ return{id:'advice',art:biKraft('bulb'),t:grText(i),why:T('gr.why'),go:()=>grPage(i)}
 }
 // Eine eigene Stellung oder, ohne x, die Aufgabe zur Regel. Gemeinsamer Start für Seite und Ergebniskarte.
 function grStart(i,x){
@@ -118,17 +118,18 @@ function grStart(i,x){
 }
 /* Der Trainer nennt den Grundsatz, dann kommen die eigenen Stellungen und zuletzt eine frische Übung. Golden ist der nächste Schritt. */
 function grPage(i,back=T('tab.train')){
- const steps=grSteps(i),next=steps.find(s=>!s.done),co=coach(),more=grOpen().find(j=>j!==i)
+ const steps=grSteps(i),next=steps.find(s=>!s.done),game=naFor(i),co=coach(),more=grOpen().find(j=>j!==i)
  const li=(s,k)=>{
   const g=s.x&&new Chess(s.x.fen);if(g)mvUci(g,s.x.pre)
   const h=s.x?T('gr.pos',{n:Math.floor(s.x.ply/2)+1,m:de(uciSan(g,s.x.mine))}):T('gr.ex'),t=T(s.x?'gr.again':'lw.start')
-  return`<li${s===next?' aria-current="step"':''}>${tdArt(s.x?mistArt(s.x):artRule(i))}<div><h3>${s.done?icon('check'):''}${esc(h)}</h3><small>${esc(s.x?T('today.game',{n:s.x.opp}):T('gr.exsub'))}</small></div><button type="button" class="btn${s===next?' pri':''}" data-gr="${k}" aria-label="${esc(t+': '+h)}">${esc(t)}</button></li>`
+  return`<li${s===next?' aria-current="step"':''}>${tdArt(biKraft(s.x?BI_MIST[s.x.t]:'sparkle'))}<div><h3>${s.done?icon('check'):''}${esc(h)}</h3><small>${esc(s.x?T('today.game',{n:s.x.opp}):T('gr.exsub'))}</small></div><button type="button" class="btn${s===next?' pri':''}" data-gr="${k}" aria-label="${esc(t+': '+h)}">${esc(t)}</button></li>`
  }
- const w=hjPage('grW',esc(grText(i)),`<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(T('lp.mind',{t:T('lp.limit'+i)}))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}</ol>${more!=null?`<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron','tdRight')}</button></p>`:''}`,null,back)
+ const w=hjPage('grW',esc(grText(i)),`<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(T('lp.mind',{t:T('lp.limit'+i)}))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}${game?`<li>${tdArt(naArt(game))}<div><h3>${esc(mgT(MG[game].t))}</h3><small>${esc(T('na.why'))}</small></div><button type="button" class="btn" id="grGame" data-game="${game}" aria-label="${esc(T('na.play',{t:mgT(MG[game].t)}))}">${esc(T('tab.play'))}</button></li>`:''}</ol>${more!=null?`<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron','tdRight')}</button></p>`:''}`,null,back)
  w.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{
   const s=steps[+b.dataset.gr];pgClear();TR.back={td:'classRule',y:0,gr:i}
   grStart(i,s.x)
  })
+ if(game)w.querySelector('#grGame').onclick=()=>{pgClear();naPlay(game,{t:T('train.back'),go:()=>{TR.back={td:'classRule',y:0,gr:i};goTab('train')}})}
  if(more!=null)w.querySelector('#grMore').onclick=()=>grPage(more,back)
 }
 // Der häufigste Grundsatz einer Fehlerart, ab zwei Belegen. Aus den ersten zwanzig Stellungen, einmal gerechnet.

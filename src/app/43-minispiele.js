@@ -1,4 +1,4 @@
-/* ================= Minispiele: Bauernkloppe, King of the Hill, Würfelschach =================
+/* ================= Minispiele: Bauernlauf, King of the Hill, Würfelschach =================
    Kleine Schachvarianten als Stationen der Reise auf dem Hauptbrett.
    Gespielt wird auf dem normalen Spielbrett (Modus 'mini'): Eine Figur der Geschichte ist der Gegner,
    dein aktueller Trainer erklärt Regeln und gibt Tipps. Fortschritt: HJ.s.mg[id] = {w,st,best,seen}.
@@ -10,7 +10,7 @@ const MG_DICE=['p','n','b','r','q','k'];
 /* Stationen: Kapitel, Gegner aus der Geschichte, Grenze für den schnellen Sieg */
 const MG={
  bauern:{ico:'pawn',ch:'dorf',opp:'lotte',fen:'8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',fast:12,
-  t:['Bauernkloppe','Pawn war'],
+  t:['Bauernlauf','Pawn race'],
   line:['Diesmal komme ich mit meinen Bauern durch!','This time my pawns are getting through!'],
   place:['Bauernhain','Bauernhain'],
   story:[['Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb. „Da bleibst du jetzt.“ Auf dem Brett stehen nur noch die Bauern.','Something rattles under the table at the Black Knight. Lotte fishes the last knight out of the bread basket. “You’re staying in there now.” Only the pawns are left on the board.'],
@@ -74,9 +74,9 @@ const MG={
   tips:[['Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.','Defending means: king safe, pieces protected, no holes.'],
    ['Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.','Trade where you can – every traded piece takes power out of the attack.'],
    ['Frag dich bei jedem gegnerischen Zug: Was droht jetzt?','After every enemy move ask: what is the threat now?']],
-  learn:['Verteidigen, Drohungen erkennen','Defending, spotting threats']}};
+  learn:['Verteidigen, Drohungen erkennen','Defending, spotting threats']} ,...NA_GAMES};
 const MG_IDS=Object.keys(MG);
-const mgT=a=>stT(a);
+const mgT=a=>typeof a==='string'?T(a):stT(a);
 /* ---------- Regeln ---------- */
 function mgMoves(id,g,die){
  let ms=g.moves({verbose:true}).filter(m=>!m.promotion||m.promotion=='q');
@@ -86,6 +86,7 @@ function mgKingSq(g,c){const b=g.board();for(let r=0;r<8;r++)for(let f=0;f<8;f++
 function mgCount(g,c){let n=0;g.board().forEach(r=>r.forEach(p=>{if(p&&p.color==c)n++}));return n}
 /* Ergebnis nach dem letzten Zug: 'w' | 'b' | 'd' | null. last = der gerade gespielte Zug */
 function mgResult(id,g,last,die){
+ if(MG[id].na)return g.result();
  const me=g.turn(),op=me=='w'?'b':'w';
  if(id=='bauern'){
   if(last&&last.promotion)return last.color;
@@ -208,6 +209,7 @@ function mgBrain(id,g,L){
  return (m,deep)=>play([at(m.from),at(m.to),0],me,deep,()=>look(-me,deep-1,-Infinity,Infinity))
 }
 function mgBotMove(id,g,lvl,die){
+ if(MG[id].na)return naBot(g,lvl)
  const c=g.turn(),all=mgMoves(id,g,die)
  if(!all.length)return null
  lvl=Math.min(MG_LV.length,Math.max(1,lvl))
@@ -238,11 +240,13 @@ function mgStars(id){return(HJ.s.mg&&HJ.s.mg[id]&&HJ.s.mg[id].st)||0}
    verteilen sich gleichmäßig. Zwischenwerte mischen zwei Stufen, so ist jede Figur stärker als die davor.
    Nach einer Niederlage bleibt er. In der Höhle steht einmal dein Schatten davor, so erzählt es die Geschichte. */
 function mgLadder(id){
+ // Kuchen sammelt man allein: Oma Erna backt zehnmal, jedes Mal etwas kniffliger.
+ if(MG[id].na?.solo){const c=COACHES.find(c=>c.id==='erna');return NA_SOLO.map((x,i)=>({c,lvl:i+1}))}
  const all=CHARS.filter(c=>!c.hid&&c.id!=='schatten').sort((a,b)=>a.elo-b.elo).map((c,i,L)=>({c,lvl:1+i/Math.max(1,L.length-1)*(MG_LV.length-1)})),me=CHARS.find(c=>c.id===MG[id].opp)
  return me?.id==='schatten'?[{c:me,lvl:1},...all]:all
 }
 function mgNow(id){const L=mgLadder(id),i=Math.min(L.length-1,Math.max(0,HJ.s.mg?.[id]?.lv|0));return{...L[i],i,n:L.length}}
-function mgChar(){return CHARS.find(c=>c.id==MGS.opp)||CHARS[0]}
+function mgChar(){return CHARS.find(c=>c.id==MGS.opp)||COACHES.find(c=>c.id==MGS.opp)||CHARS[0]}
 /* ---------- Spiel auf dem normalen Spielbrett (Modus 'mini') ---------- */
 const MGS={rid:0};
 EXTM.push('mini');
@@ -253,25 +257,30 @@ EXTM.push('mini');
 const mgMyTurn=()=>mode=='mini'&&MGS.g&&!MGS.res&&!MGS.busy&&MGS.g.turn()=='w';
 function mgDests(){const S=MGS,d=new Map();if(!mgMyTurn()||S.id=='wuerfel'&&!S.die)return d;
  mgMoves(S.id,S.g,S.die).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)});return d}
-function mgMarks(){const m={};if(MGS.id=='huegel')MG_CENTER.forEach(k=>m[k]='mghill');return m}
+function mgMarks(){if(MG[MGS.id]?.na)return naMarks(MGS);const m={};if(MGS.id=='huegel')MG_CENTER.forEach(k=>m[k]='mghill');return m}
 const mgCo=(t,kind)=>{MGS.co=t;MGS.kind=kind||''};
 const mgSay=(k,ev)=>{const c=mgChar();MGS.say=fillSay(pickOne(sayList(c,k)),c,ev||null);SP.lastSay=MGS.say};
-function mgStart(id){
+// from: woher das Spiel gestartet wurde ({t,go}), sonst führt „Zurück“ in die Reise
+function mgStart(id,from){
  const d=MG[id];if(!d)return;
  if(!mgOpen(id)){try{hjToast(stT(['Diese Station liegt weiter vorn auf deiner Reise.','This station lies further along your journey.']))}catch(e){}return}
- const N=mgNow(id),opp=N.c.id
+ const N=mgNow(id),opp=N.c.id,again=mode==='mini'&&MGS.id===id
+ // Dieselbe Aufstellung noch einmal, solange sie nicht gut gelöst ist. Sonst eine neue.
+ const set=d.na&&(again&&MGS.set&&MGS.lvl===N.lvl&&(!MGS.res||d.na.solo&&MGS.stars<2)?MGS.set:naSet(id,N.lvl))
+ if(!again||from)MGS.from=from||null
  if(view!=='mini'){setView('mini');window.scrollTo(0,0)}
  extEnter('mini');flip=false;prevKey=null;
- Object.assign(MGS,{id,g:new Chess(d.fen),opp,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
- MGS.lvl=N.lvl;MGS.step=N;mgSay('start');
+ Object.assign(MGS,{id,set,g:set?naGame(set):new Chess(d.fen),opp,stars:0,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
+ MGS.lvl=N.lvl;MGS.step=N;if(d.na?.solo)MGS.say='';else mgSay('start');
  // Figurenzeile aus der Story-Bibel, nur beim Standardgegner der Geschichte.
  if(d.line&&opp===d.opp)MGS.say=mgT(d.line);
- mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):stT(['Du bist Weiß und beginnst.','You are White and move first.']))+(d.tip?' '+stT(['Tipp:','Tip:'])+' '+mgT(d.tip):''));
+ mgCo(mgT(d.r)+' '+(id=='wuerfel'?stT(['Du bist Weiß – würfle für deinen ersten Zug.','You are White – roll for your first move.']):d.na?.solo?'':stT(['Du bist Weiß und beginnst.','You are White and move first.']))+(d.tip?' '+stT(['Tipp:','Tip:'])+' '+mgT(d.tip):''));
  draw()}
 function mgQuit(){
  if(mode!=='mini')return
- const id=MGS.id
- MGS.rid++
+ const id=MGS.id,from=MGS.from
+ MGS.rid++;MGS.from=null
+ if(from)return from.go()
  jrReturn('mini-'+id,'jrSide')
 }
 function mgBtnA(){const S=MGS;if(S.id=='wuerfel'&&mgMyTurn()&&!S.die)mgRoll();else mgStart(S.id)}
@@ -285,11 +294,12 @@ function mgPlay(m){
  if(mv.color=='w')S.mine++;S.die=null;sel=null;
  const r=mgResult(S.id,S.g,mv);if(r){mgEnd(r,mv);return}
  if(S.id=='ueberleben'&&mv.color=='w'&&S.mine>=15){mgEnd('w',mv);return}
+ if(S.g.na?.solo){mgTip(mv);draw();return}
  if(mv.color=='w'){mgTip(mv);S.busy=true;draw();const id=S.rid;setTimeout(()=>{if(mode=='mini'&&MGS.rid==id)mgBot()},REDUCED?150:550)}
  else{if(S.g.in_check())mgSay('check',{san:mv.san});mgTip(null);draw()}}
 /* Tipp des Trainers nach einem Zug: erst die Lage, sonst einer der allgemeinen Tipps */
 function mgTip(mv){
- const S=MGS,g=S.g,d=MG[S.id],c=mgChar();let t='';
+ const S=MGS,g=S.g,d=MG[S.id],c=mgChar();let t=d.na?naTip(S,mv):'';
  if(S.id=='bauern'){const b=g.board();let mine=null,his=null;
   for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=b[r][f];if(!p)continue;const dir=p.color=='w'?-1:1;let free=true;
    for(let rr=r+dir;rr>=0&&rr<8;rr+=dir)for(const ff of[f-1,f,f+1])if(ff>=0&&ff<8){const q=b[rr][ff];if(q&&q.color!=p.color)free=false}
@@ -322,20 +332,24 @@ function mgRoll(){
 function mgEnd(r,mv){
  const S=MGS,d=MG[S.id],st=mgState(S.id),c=mgChar();S.res=r;S.busy=false;S.die=null;sel=null;
  if(r=='w'){
-  const fast=S.mine<=d.fast,stars=fast?(c.elo>=900?3:2):1,old=st.st||0;
+  const fast=d.na||S.mine<=d.fast,stars=d.na?naStars(S,c):fast?(c.elo>=900?3:2):1,old=st.st||0;
   st.w=(st.w||0)+1;if(stars>old)st.st=stars;if(!st.best||S.mine<st.best)st.best=S.mine;
   // Der nächste Gegner ist stärker. Beim letzten bleibt es.
-  st.lv=Math.min(S.step.n-1,S.step.i+1);S.up=st.lv>S.step.i?mgLadder(S.id)[st.lv].c:null
+  // Beim Kuchen geht es weiter, sobald der Weg gut war.
+  st.lv=d.na?.solo&&stars<2?S.step.i:Math.min(S.step.n-1,S.step.i+1);S.up=st.lv>S.step.i?mgLadder(S.id)[st.lv].c:null
   const xp=15+(stars>old?10*(stars-old):0);HJ.s.xp=(HJ.s.xp||0)+xp;hjSave();
-  mgSay('lose');S.stars=stars;
+  if(!d.na?.solo)mgSay('lose');S.stars=stars;
   let t=S.id=='ueberleben'?stT(['Überlebt! {n} Züge lang hast du gehalten.','Survived! You held out for {n} moves.']).replace('{n}',S.mine):stT(['Stark gespielt! Gewonnen in {n} eigenen Zügen.','Well played! You won in {n} moves of your own.']).replace('{n}',S.mine);
-  if(!fast)t+=' '+stT(['Den zweiten Stern gibt es für einen Sieg in höchstens {n} Zügen.','The second star is for a win in at most {n} moves.']).replace('{n}',d.fast);
+  if(d.na)t=naWon(S,stars)
+  else if(!fast)t+=' '+stT(['Den zweiten Stern gibt es für einen Sieg in höchstens {n} Zügen.','The second star is for a win in at most {n} moves.']).replace('{n}',d.fast);
   else if(stars<3)t+=' '+stT(['Den dritten Stern gibt es für einen schnellen Sieg gegen einen stärkeren Gegner (ab 900).','The third star is for a quick win against a stronger opponent (900+).']);
-  t+=' '+(S.up?T('mg.next',{n:S.up.n,e:S.up.elo}):T('mg.top'))
+  if(!d.na?.solo)t+=' '+(S.up?T('mg.next',{n:S.up.n,e:S.up.elo}):T('mg.top'))
+  else if(!S.up&&stars>1)t+=' '+T('na.top')
   mgCo(t,'praise');
   try{hjToast(stT(['Minispiel gewonnen','Mini game won'])+': '+mgT(d.t),xp)}catch(e){}
   try{const sq=mv&&mv.to;if(sq)boardOk($('board'),sq,'star')}catch(e){}}
  else if(r=='d'){mgSay('draw');mgCo(stT(['Remis – keiner kam durch. Noch eine Runde?','Draw – nobody got through. One more round?']))}
+ else if(d.na){mgSay('win');mgCo(naLost(S))}
  else{S.say=S.id=='wuerfel'||S.g.in_checkmate()?fillSay(pickOne(sayList(c,'win')),c,null):stT(['Ha! Diesmal war ich schneller.','Ha! I was faster this time.']);
   mgCo({bauern:stT(['{n} war im Rennen schneller. Achte auf freie Bauern und zähle die Züge bis zur letzten Reihe.','{n} was faster in the race. Watch for passed pawns and count the moves to the last rank.']),
    huegel:stT(['{n} war zuerst am Ziel. Halte die Zentrumsfelder mit Bauern und Figuren besetzt.','{n} got there first. Keep the centre squares covered with pawns and pieces.']),
@@ -355,11 +369,11 @@ function mgCardMain(){
  const my=mgMyTurn();
  const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`
   :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">'+esc(stT(['Du bist am Zug','Your move']))+'</span>';
- $('onum').textContent='';$('olabel').textContent=T('mg.step',{a:S.step.i+1,b:S.step.n});
+ $('onum').textContent='';$('olabel').textContent=T(d.na?.solo?'na.step':'mg.step',{a:S.step.i+1,b:S.step.n});
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
- const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)} <span class="elo">≈ ${c.elo}</span></b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
- $('otext').innerHTML=ob+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
- extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
+ const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
+ $('otext').innerHTML=(d.na?.solo?'':ob)+(d.na?`<p class="naScore" role="status">${esc(naScore(S))}</p>`:'')+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
+ extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?d.na?.solo?T('na.go'):T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false;$('prepb').classList.add('hide')
  // Regeln und Auswertung stehen ganz da. Zurück führt der Pfeil oben.
  $('otext').querySelector('.cobub .clamp')?.classList.remove('clamp')}

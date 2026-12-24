@@ -25,7 +25,7 @@ module.exports=async function vorlesen(browser,out){
   try{
    const seen=await p.evaluate(()=>{const o={};for(const s of HSTEPS){s.story.forEach((t,i)=>o[s.k+'-'+(i+1)]=t);for(const e in VL_END)if(s[e])o[s.k+'-'+VL_END[e]]=s[e];o[s.k+'-say']=s.task.say}
     const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i]
-    for(const k in MG){const m=MG[k];o[k+'-1']=m.line[0];m.story.forEach((t,i)=>o[k+'-'+(i+2)]=t[0]);o[k+'-say']=m.task[0]}
+    for(const k in MG){const m=MG[k];if(m.na){if(vlButton(k))throw Error(k+' hat einen Vorleseknopf ohne Aufnahme');continue}o[k+'-1']=m.line[0];m.story.forEach((t,i)=>o[k+'-'+(i+2)]=t[0]);o[k+'-say']=m.task[0]}
     for(const c of COACHES)for(const x of ['pr','cr','end'])c[x].forEach((t,i)=>o[c.id+'-'+x+(i+1)]=t);return o})
    assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
    assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)

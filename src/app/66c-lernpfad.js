@@ -14,7 +14,7 @@ function lwSteps(rep){
   {k:'open',h:T('theme.opening'),t:trRaw(r.line.name),n:known,m:parts.length,art:tdTaskArt({action:'opening',lesson:{rep,side:r.side,count:parts[0]}}),go:()=>olStart(olSpec(rep)||{rep,count:parts[parts.length-1],stage:'recall',review:true,mentor:coach().id})},
   {k:'tac',h:T('sub.tactics'),t:T(LP_SKILLS[x.skill-1].label),n:tac,m:LW_CARDS,art:artSkill(x.skill),go:()=>lpFree(x.skill,true)},
   {k:'plan',h:T('tv.net.mid'),t:T('bs.'+x.bs),n:HJ.s.lw?.[x.bs]?1:0,m:1,art:{...bsArt(x.bs),flip:r.side==='b'},go:(back=T('tab.train'))=>bsOpen(x.bs,{back,done:quiet=>quiet||lwPaint(rep,2)})},
-  {k:'end',h:T('theme.endgame'),t:trRaw(end.t),n:solved?1:0,m:1,art:{fen:end.fen,zoom:1},go:()=>tdGo({action:'end',eg:x.eg})}
+  {k:'end',h:T('theme.endgame'),t:trRaw(end.t),n:solved?1:0,m:1,art:biEnd(end.fen),go:()=>tdGo({action:'end',eg:x.eg})}
  ].map(s=>({...s,rep,done:s.n>=s.m}))
 }
 const lwWhy=s=>T('lw.'+s.rep+'.'+s.k)

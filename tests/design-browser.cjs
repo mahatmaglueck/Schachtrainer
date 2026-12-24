@@ -320,7 +320,7 @@ async function capture(browser,width,height,theme){
       if([...journey.querySelectorAll('.tdGroup')].map(g=>g.id).join()!=='jrChapters,jrSpecial,jrSide')problems.push('Reihen der Reise fehlen, sind doppelt oder falsch sortiert')
       if(ids('jrSpecial').filter(x=>x==='ep-episode').length!==1||ids('jrSide').some(x=>!x.startsWith('mini-'))||ids('jrChapters').at(-1)!=='diary')problems.push('Sonderaufgaben falsch einsortiert')
       const minis=ids('jrSide').filter(x=>x.startsWith('mini-')).map(x=>x.slice(5))
-      if(minis.join()!=='bauern,wuerfel,huegel,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
+      if(minis.join()!=='bauern,kuchen,baeren,koenig,wuerfel,meins,turm,huegel,dame,zwei,ueberleben,vorteil')problems.push('Minispiele fehlen oder falsche Kapitelfolge: '+minis.join())
       if(!journey.querySelector('[data-td=mini-bauern] small')?.textContent.startsWith('2 von 3'))problems.push('Sterne falsch')
       const order=['ep','ev','soon'],kinds=ids('jrSpecial').map(x=>order.indexOf(x.split('-')[0]))
       if(kinds.some((k,i)=>k<0||k<kinds[i-1]))problems.push('Falsche Reihenfolge der Arten')
@@ -452,7 +452,7 @@ async function capture(browser,width,height,theme){
      const b=document.querySelector('#chainGo').getBoundingClientRect();if(b.bottom>document.querySelector('.tvChainSteps').getBoundingClientRect().top+1)return'Start hinter den Schritten';if(b.right>innerWidth+1||b.left<0)return'Schaltfläche außerhalb';return''});if(r)issues.push('Kette: '+r)}
    if(tab==='kapitel'){const r=await page.evaluate(()=>{const t=document.querySelector('#hview');const solo=t.querySelector('[data-skill=solo]'),help=t.querySelector('[data-skill=practised]')
      if(!solo||!solo.textContent.includes(T('recap.hangingPiece'))||!solo.textContent.includes(T('recap.defensiveMove')))return'selbst gelöst fehlt';if(!help||!help.textContent.includes('Ben'))return'geübt fehlt'
-     if([...t.querySelectorAll('#jrSide [data-td]')].map(b=>b.dataset.td).join()!=='mini-wuerfel')return'Nur die Minispiele dieses Kapitels';if(t.querySelectorAll('.tdGroup').length!==1)return'Reihe doppelt'
+     if([...t.querySelectorAll('#jrSide [data-td]')].map(b=>b.dataset.td).join()!=='mini-wuerfel,mini-meins,mini-turm')return'Nur die Minispiele dieses Kapitels';if(t.querySelectorAll('.tdGroup').length!==1)return'Reihe doppelt'
      return''});if(r)issues.push('Kapitel: '+r)}
    if(tab==='heute'&&await page.evaluate(()=>{const first=tdPlan().tasks.find(t=>!t.done),f=tdFocusInfo(first)
     return first&&(document.querySelectorAll('#tdnext').length!==1||$('tdnext').textContent!==first.t||!document.querySelector('.tdsay p').textContent.includes(f.text))}))issues.push('Nächste Aufgabe fehlt oder ist doppelt')

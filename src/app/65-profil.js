@@ -60,7 +60,7 @@ const PR_NAMES={italian:'italienisch',giuoco:'italienisch',ruy:'spanisch',sicili
 function prLineArt(name){
  const word=String(name||'').split(/[ '’(:,·–-]/)[0].toLowerCase(),key=PR_NAMES[word]||word
  if(key.length>3)for(const d of DATA)for(const l of d.lines)if(l.name.toLowerCase().includes(key)){const n=Math.min(6,l.uci.length);return{fen:l.fen[n],last:l.uci[n-1]}}
- return{ic:'book'}
+ return{ic:'sunrise'}
 }
 /* [Kennung, Titel, Inhalt, Vorschauzeile, Bild, Knoten aus dem Bestand] */
 const prCardList=list=>list.filter(x=>x[2]||x[5]).map(([id,t,body,r,art,nodes])=>({id,t,body,r:r||'',art,nodes}))
@@ -81,7 +81,7 @@ function prGameOpen(id,root,open,y=window.scrollY,pos=prPos($(root))){
 }
 const PR_SHELF={},prShelf=key=>PR_SHELF[key]||={}
 const PR_FEW=8
-const prAll=n=>({id:'all',attr:'data-prtab="games"',art:{ic:'search',n:n||''},t:T('pr.all'),r:T('pr.all.s')})
+const prAll=n=>({id:'all',attr:'data-prtab="games"',art:{ic:'archive',n:n||''},t:T('pr.all'),r:T('pr.all.s')})
 // Die Karte zeigt die Eröffnung der Partie, aus der Sicht des Spielers.
 function prGameCard(id,attr,opp,score,at,opening,side){
  const art=prLineArt(opening)
@@ -125,10 +125,10 @@ function prGmBody(D){
  return{
   over:(x.err?`<p class="hint" role="alert">${esc(T('find.err'))}</p>`:!d?`<p class="hint" role="status">${esc(T('find.busy'))}</p>`:D.games?'':`<p class="hint">${esc(T('gm.nogames'))}</p>`),
   cards:prCardList([
-   ['strength',T('pr.strength'),(p.rapid?prRow(T('gm.rapid'),String(p.rapid)):'')+(p.blitz?prRow('Blitz',String(p.blitz)):'')+(n?prRow(T('gm.record'),r.join(' · '),(r[0]+r[1]/2)/n*100):'')+(p.born?prRow(T('gm.born'),String(p.born)):''),n?T('gm.record'):p.rapid?T('gm.rapid'):'',{ic:'chart',n:n?Math.round((r[0]+r[1]/2)/n*100)+' %':p.rapid}],
+   ['strength',T('pr.strength'),(p.rapid?prRow(T('gm.rapid'),String(p.rapid)):'')+(p.blitz?prRow('Blitz',String(p.blitz)):'')+(n?prRow(T('gm.record'),r.join(' · '),(r[0]+r[1]/2)/n*100):'')+(p.born?prRow(T('gm.born'),String(p.born)):''),n?T('gm.record'):p.rapid?T('gm.rapid'):'',{ic:'medal',n:n?Math.round((r[0]+r[1]/2)/n*100)+' %':p.rapid}],
    ['open',T('sub.openings'),(open('w')?prRow(T('pick.white'),open('w')):'')+(open('b')?prRow(T('pick.black'),open('b')):''),top,prLineArt(top)],
    ['tac',T('pr.tactics'),d?.moves?prRow(T('pr.blunders'),per('blunders'))+prRow(T('pr.errors'),per('mistakes'))+`<p class="hint">${esc(T('gm.sample',{n:d.rated}))}</p>`:'',T('pr.blunders'),{ic:'puzzle',n:d?.moves?per('blunders'):''}],
-   ['end',T('sub.endgames'),ends.map(([k,c])=>prRow(T('pr.end.'+k),gmCount(c))).join(''),ends[0]?T('pr.end.'+ends[0][0]):'',{ic:'rook',n:ends[0]?.[1]}]]),
+   ['end',T('sub.endgames'),ends.map(([k,c])=>prRow(T('pr.end.'+k),gmCount(c))).join(''),ends[0]?T('pr.end.'+ends[0][0]):'',{ic:'king',n:ends[0]?.[1]}]]),
   games:D.games?`<div id="gmList" data-id="${D.id}"></div>`:'',list:D.games?[prAll(D.games)]:[],
   tasks:D.games||build?prTasks([...(D.games?[['guess','swords',T('pr.guess'),T('pr.guess.s')]]:[]),...(build?[['build','user',T('find.build'),T('pr.build.s',{n:D.n})]]:[])]):[]
  }
@@ -197,7 +197,7 @@ function prOtherBody(D){
   const t=D.tot,rows=t&&t[0]+t[1]+t[2]?prRow(T('pr.record'),t[0]+' : '+t[2],t[0]/(t[0]+t[1]+t[2])*100):''
   const seen=D.eh?.length>2?cpSpark(D.eh,D.best):''
   return{over:(D.priv?`<p class="hint">${esc(stT(['Mehr zeigt dieser Spieler nicht – er hat seine Charakterseite nicht freigegeben.','This player doesn’t show more – they haven’t shared their character page.']))}</p>`:'')+prFind(D.desc?[D.desc]:[],prTags(D.tags)),
-   cards:prCardList([['strength',T('pr.strength'),rows+seen,rows?T('pr.record'):'',{ic:'chart',n:rows?t[0]+' : '+t[2]:''}]]),games:''}
+   cards:prCardList([['strength',T('pr.strength'),rows+seen,rows?T('pr.record'):'',{ic:'medal',n:rows?t[0]+' : '+t[2]:''}]]),games:''}
  }
  const P=prBot(c),A=P?.analysis||{},big=A.analysed>=20&&A.moves>=400,games=prVersus(c),mot=prMotifs(games),mine=(HJ.s.opp||{})[c.id]||{}
  // Botpartien stehen in der Bilanz der Reise und oft auch auf dem Server. Die vollständigere Zählung gilt, andere Quellen kommen hinzu.
@@ -218,11 +218,11 @@ function prOtherBody(D){
   over:prFind([...(D.desc&&!P?[D.desc]:[]),...colors,...find],P?'':prTags(D.tags))+(prPublic(c)&&!loaded?.games?`<div class="prGet"><button type="button" class="btn" data-prload${loaded?.busy?' disabled':''}>${icon('download')} <span>${esc(T(loaded?.busy?'pr.loading':'pr.get'))}</span></button><p class="hint" role="${loaded?.err?'alert':'status'}">${esc(loaded?.err?T(loaded.err):T('pr.get.s',{s:SP_SRC[c.site]}))}</p></div>`:''),
   cards:prCardList([
    ['strength',T('pr.strength'),(S?prRow(T('pr.lastn',{n:S.n}),[S.w,S.d,S.l].join(' · '),(S.w+S.d/2)/S.n*100):'')+(n?prRow(T('pr.record'),w+' : '+l,(w+d/2)/n*100):'')+(acc.length?prRow(T('pr.acc'),Math.round(acc.reduce((a,b)=>a+b)/acc.length)+' %',acc.reduce((a,b)=>a+b)/acc.length):'')+
-    (big?prRow(T('pr.blunders'),prNum(A.rates.blun*100,1))+prRow(T('pr.errors'),prNum(A.rates.mist*100,1)):'')+(P?`<p class="hint">${esc(T('lp.sample',{g:A.analysed||0,n:A.moves||0}))}</p>`:''),S?T('pr.lastn',{n:S.n}):n?T('pr.record'):big?T('pr.blunders'):'',{ic:'chart',n:S?Math.round((S.w+S.d/2)/S.n*100)+' %':n?w+' : '+l:big?prNum(A.rates.blun*100,1):''}],
+    (big?prRow(T('pr.blunders'),prNum(A.rates.blun*100,1))+prRow(T('pr.errors'),prNum(A.rates.mist*100,1)):'')+(P?`<p class="hint">${esc(T('lp.sample',{g:A.analysed||0,n:A.moves||0}))}</p>`:''),S?T('pr.lastn',{n:S.n}):n?T('pr.record'):big?T('pr.blunders'):'',{ic:'medal',n:S?Math.round((S.w+S.d/2)/S.n*100)+' %':n?w+' : '+l:big?prNum(A.rates.blun*100,1):''}],
    ['open',T('sub.openings'),(white||Sw?prRow(T('pick.white'),white||Sw):'')+(black||Sb?prRow(T('pick.black'),black||Sb):'')+(vs.length?prRow(T('pr.against'),vs.map(([k,x])=>k+' · '+x).join(', ')):''),(white||black||Sw||Sb||vs[0]?.[0]||'').split(', ')[0].split(' · ')[0],prLineArt(white||black||Sw||Sb||vs[0]?.[0])],
    ['tac',T('pr.tactics'),(S?.moves?prRow(T('pr.blunders'),per('blun'))+prRow(T('pr.errors'),per('mist'))+`<p class="hint">${esc(T('pr.analysed',{n:S.an}))}</p>`:'')+tac.map(t=>prRow(at(t.key),T('pr.usual',{a:prPct(t.value),b:prPct(t.mean)}))).join('')+
     [['eroeffnung','tv.net.open'],['mittelspiel','tv.net.mid']].filter(([k])=>phase(k)).map(([k,t])=>prRow(T(t)+' · '+T('pr.blunders'),prNum(phase(k).blun*100,1))).join(''),tac[0]?at(tac[0].key):phase('mittelspiel')||S?.moves?T('pr.blunders'):'',{ic:'puzzle',n:!tac[0]&&!phase('mittelspiel')&&S?.moves?per('blun'):tac[0]?prPct(tac[0].value):phase('mittelspiel')?prNum(phase('mittelspiel').blun*100,1):''}],
-   ['end',T('sub.endgames'),(end?prRow(T('pr.blunders'),prNum(end.blun*100,1)):'')+kinds.map(([k,x])=>prRow(T('pr.end.'+k),gmCount(x))).join(''),kinds[0]?T('pr.end.'+kinds[0][0]):end?T('pr.blunders'):'',{ic:'rook',n:kinds[0]?kinds[0][1]:end?prNum(end.blun*100,1):''}]]),
+   ['end',T('sub.endgames'),(end?prRow(T('pr.blunders'),prNum(end.blun*100,1)):'')+kinds.map(([k,x])=>prRow(T('pr.end.'+k),gmCount(x))).join(''),kinds[0]?T('pr.end.'+kinds[0][0]):end?T('pr.blunders'):'',{ic:'king',n:kinds[0]?kinds[0][1]:end?prNum(end.blun*100,1):''}]]),
   games:prGamesHTML(D,games),list:prGameCards(D,games),manage:mkOwn(c)?prSec('manage',T('mk.manage'),'<div class="rnActions">'+mkManage(c)+'</div>'):'',
   tasks:D.ready&&stgCur()>=6?prTasks([...(white||P?[['quiz:w',prLineArt(white),T('pr.quiz',{n:c.n}),T('pick.white')]]:[]),...(black||P?[['quiz:b',{...prLineArt(black),flip:true},T('pr.quiz',{n:c.n}),T('pick.black')]]:[]),
    ...(black||P?[['rep:w','swords',T('pr.rep',{n:c.n}),T('pr.rep.s',{c:T('pick.white')})]]:[]),...(white||P?[['rep:b','swords',T('pr.rep',{n:c.n}),T('pr.rep.s',{c:T('pick.black')})]]:[]),
@@ -465,10 +465,10 @@ function prMineBody(){
  const today=trainingDay(Date.now()),days=trainingHistory(today),streak=trainingStreak(days,today),trained=Object.keys(days).length,A=hjAch()
  const rating=prTacRating()
  return{over:prFind(find.slice(0,2)),cards:prCardList([
-  ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):hjEloShown()?'Elo':T('pr.none.yet'),{ic:'chart',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':hjEloShown()||''},()=>[$('tvBreakdown'),$('tvrate')]],
-  ['open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'),top,prLineArt(top)],
+  ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):hjEloShown()?'Elo':T('pr.none.yet'),{ic:'medal',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':hjEloShown()||''},()=>[$('tvBreakdown'),$('tvrate')]],
+  ['open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'),top,{...prLineArt(top),zoom:1}],
   ['tac',T('pr.tactics'),(Number.isFinite(rating)?prRow(T('pr.rating'),String(Math.round(rating))):'')+share('tac')+share('safe')+share('mid')+['hang','mate','mated'].filter(k=>mot[k]).map(k=>prRow(T('tv.l.mot.'+k),String(mot[k]))).join(''),Number.isFinite(rating)?T('pr.rating'):T('pr.none.yet'),{ic:'puzzle',n:Number.isFinite(rating)?Math.round(rating):''}],
-  ['end',T('sub.endgames'),share('end')+prRow(T('pr.practised'),done+' / '+ENDG.length,done/ENDG.length*100),T('today.of',{n:done,m:ENDG.length}),{fen:(ENDG.find(e=>!ends[e.id]||ends[e.id].help)||ENDG[0]).fen}],
+  ['end',T('sub.endgames'),share('end')+prRow(T('pr.practised'),done+' / '+ENDG.length,done/ENDG.length*100),T('today.of',{n:done,m:ENDG.length}),{fen:(ENDG.find(e=>!ends[e.id]||ends[e.id].help)||ENDG[0]).fen,zoom:1}],
   ['course',T('pr.course'),'',streak?streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']):trained?T('grow.total'):T('profile.stats'),{ic:'flame',n:streak||trained||''},()=>[$('tvStats')]],
   ...(stgCur()>=2?[['wins',T('pr.wins'),'',T('today.of',{n:A.filter(a=>a.ok).length,m:A.length}),{ic:'trophy',n:A.filter(a=>a.ok).length},()=>[$('tvtro'),$('prCloud')]]]:[])])}
 }
@@ -481,7 +481,7 @@ function prTab(tab){
 function prMineTasks(){
  const opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=endNext(true),theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
  const go={own:opt.own[4],tac:()=>{TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+theme)},end:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}}
- const cards=prTasks([['own',trOptions().find(o=>o.id==='free-own').art,opt.own[2],opt.own[3]],...(stage>=2?[['tac',artTheme(theme),tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',{fen:e.fen},trRaw(e.t),T('sub.endgames')]]:[])])
+ const cards=prTasks([['own',trOptions().find(o=>o.id==='free-own').art,opt.own[2],opt.own[3]],...(stage>=2?[['tac',artTheme(theme),tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',biEnd(e.fen),trRaw(e.t),T('sub.endgames')]]:[])])
  return{go,cards}
 }
 // Erst zählt, was geschafft ist. Darunter steht der nächste Schritt aus dem Tagesplan, nach dem letzten der ruhige Weg nach „Trainieren“.

@@ -11,6 +11,7 @@ function tdRun(go){TDL.run=true;go()}
 function tdFen(start,ucis){const g=new Chess();if(start)g.load(start);for(const u of ucis)if(!mvUci(g,u))break;return g.fen()}
 function tdArt(a){
  // Übungen zeigen einen Ausschnitt, Partien das ganze Brett.
+ if(a.bild)return biArt(a)
  if(a.fen)return `<span class="tdArt" aria-hidden="true">${(a.zoom?miniZoom:miniBoard)(a.fen,a.flip,a.last)}</span>`
  // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
  if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
@@ -45,7 +46,7 @@ function tdGroup(id,title,items,few,note){
 /* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */
 function tdTaskArt(t){
  if(t.action==='opening'){const l=REP[t.lesson?.rep]?.line,n=Math.min(l?.uci.length||0,2*(t.lesson?.count||3)-(t.lesson?.side==='b'?0:1));if(n)return{fen:l.fen[n],flip:t.lesson.side==='b',last:l.uci[n-1],zoom:1}}
- if(t.action==='end'){const e=ENDG.find(x=>x.id===t.eg);if(e)return{fen:e.fen,zoom:1}}
+ if(t.action==='end'){const e=ENDG.find(x=>x.id===t.eg);if(e)return biEnd(e.fen)}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)return{scene:a.k}}
  if(t.action==='nar')return{face:'gustav'}
  if(t.action==='again'){const x=studyAgainDue()[0];if(x)return{fen:x.fen,flip:x.fen.split(' ')[1]==='b',zoom:1}}
@@ -78,7 +79,7 @@ function tdWaiting(tasks){
   const I=SO.inbox,list=(I?.in||[]).filter(x=>x.res==null),wait=(I?.sent||[]).some(x=>Object.keys(x.res||{}).length<(x.toNames||[]).length)
   if(I&&(list.length||wait||TDL.open==='inbox')){
    const p=list[0],u=p&&String(p.moves).split(' ')[0]
-   out.push({id:'inbox',art:p?{fen:tdFen(p.fen,[u]),flip:p.fen.split(' ')[1]==='w',last:u}:{ic:'mail'},t:T('today.puzzles'),r:list.length?T('today.open',{n:list.length}):'',hot:true,s:list.length?'':T('today.sent'),body:soInboxHTML(),bind:soInboxBind})
+   out.push({id:'inbox',art:p?{bild:'puzzle',ic:'mail'}:{ic:'mail'},t:T('today.puzzles'),r:list.length?T('today.open',{n:list.length}):'',hot:true,s:list.length?'':T('today.sent'),body:soInboxHTML(),bind:soInboxBind})
   }
  }
  const id=rvDue().find(k=>rvAsks(k)&&spOk(spOpp(k)))
@@ -93,7 +94,7 @@ function tdBrief(tasks){
  if(stage>=6&&D?.p){
   // Schnelligkeit zählt in der Rangliste. Vor dem ersten Versuch zeigt die Karte deshalb keine Stellung.
   const me=D.me,board=D.board||[],u=String(D.p.moves).split(' ')[0]
-  out.push({id:'daily',art:me?{fen:tdFen(D.p.fen,[u]),flip:D.p.fen.split(' ')[1]==='w',last:u}:{ic:'puzzle'},done:!!me?.ok,t:stT(['Tagesrätsel','Daily puzzle']),r:me?me.ok?T('today.solved',{t:soFmt(me.ms)})+(me.help?' · '+T('today.help'):''):stT(['Nicht gelöst','Not solved']):'≈ '+D.p.rating,s:me?me.ok?'':T('today.failed'):T('today.same'),
+  out.push({id:'daily',art:me?{fen:tdFen(D.p.fen,[u]),flip:D.p.fen.split(' ')[1]==='w',last:u,zoom:1}:{ic:'star'},done:!!me?.ok,t:stT(['Tagesrätsel','Daily puzzle']),r:me?me.ok?T('today.solved',{t:soFmt(me.ms)})+(me.help?' · '+T('today.help'):''):stT(['Nicht gelöst','Not solved']):'≈ '+D.p.rating,s:me?me.ok?'':T('today.failed'):T('today.same'),
    main:me?stT(['Nochmal ansehen','Review again']):stT(['Jetzt lösen','Solve now']),go:me?soReview:soDaily,body:board.length?`<h4>${esc(T('today.board'))}</h4>`+soBoardHTML(board):''})
  }
  // Aktionstage versteht erst, wer angekommen ist: ab der ersten Partie.
@@ -104,7 +105,7 @@ function tdBrief(tasks){
   out.push({id:'episode',art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,2),m:2}),body:epHTML(e),main:e.done?'':epAction(e),go:()=>epStart(e)})
  }
  const M=stage>=4&&wmEnsure()
- if(M)out.push({id:'week',art:{face:tdMentor().id},done:M.done,t:T('today.week'),r:T('today.of',{n:M.p,m:M.target}),s:wmL(M.type,1).replace('{n}',M.target),body:wmMisHTML(M)})
+ if(M)out.push({id:'week',art:{ic:'cal'},done:M.done,t:T('today.week'),r:T('today.of',{n:M.p,m:M.target}),s:wmL(M.type,1).replace('{n}',M.target),body:wmMisHTML(M)})
  return out
 }
 

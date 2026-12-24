@@ -105,6 +105,25 @@ Jedes der sieben Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen
 
 Geprüft: alle 28 Stellungen mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser fehlt das Urteil nur bei Lucena und Philidor.
 
+## Spiel statt Belehrung
+
+Wer am Anfang steht, lernt eine Gewohnheit leichter im Spiel als aus einem Satz. Darum gehört zu den Grundsätzen, die Anfänger am häufigsten verletzen, ein Minispiel, das genau diese Gewohnheit braucht (`NA_RULE`, `naFor`):
+
+| Was immer wieder passiert | Spiel | Was du dabei übst |
+|---|---|---|
+| Figur steht ungedeckt | Bärenjagd | vor jedem Zug sehen, wohin der andere schlagen kann |
+| Absicht des Gegners übersehen | Turmschmaus | erst die Antwort suchen, dann naschen |
+| Dame verliert Zeit oder geht verloren | Damenkränzchen | mit der Dame außer Reichweite bleiben |
+| König bleibt im Endspiel stehen | Königsbuffet | den König als Figur benutzen, dem anderen König Felder nehmen |
+| Schlagzüge übersehen | Ernas Apfelkuchen | alles sehen, was eine Figur erreichen kann, und den ganzen Weg denken |
+| Schlagabtausch nicht zu Ende gerechnet | Zwei gegen eine | eine Figur deckt die andere |
+
+Ist ein Spiel in der Reise noch nicht frei, kommt das nächste passende.
+
+- Die eigene Stellung bleibt der erste Schritt. Das Spiel kommt dazu und ersetzt keine Übung.
+- Ab etwa 1000 Elo steht es nur noch auf der Seite des Grundsatzes, nicht mehr auf der Ergebniskarte.
+- Ein gewonnenes Spiel zählt nicht als eingehaltener Grundsatz. Das zeigt erst die nächste Partie.
+
 ## Trainerprüfungen und starke Gegner
 
 - **Jede Prüfung hat drei Aufgaben** zu dem, was auf der Reise bis dahin dran war (`STUDY_EXAM`). Bei Gustav Grundlagen, bei Erna Deckung, Mattabwehr und Umwandlung, bei Theo Falle, Gabel und Matt in zwei, bei Fridolin zwei Doppelangriffe und Matt in drei. Bestanden ist sie nur ohne Hilfe, ein neuer Versuch bringt andere Stellungen.

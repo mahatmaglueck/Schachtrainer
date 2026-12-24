@@ -117,7 +117,8 @@ const TON_GLEIT=REDUCED?0:190
 const tonCap=(B,from,to)=>!!B[to]||/p/i.test(B[from]||'')&&from[0]!==to[0]
 function tonLand(el,B,from,to,wait){
  const cap=el.__tonCap=tonCap(B,from,to)
- ton(cap&&fxLevel()==='aus'?'schlag':'zug',{after:wait,val:FX_V[(B[to]||'p').toLowerCase()]||1})
+ // Kuchen und Bärchen sind keine Figuren: Das Naschen klingt wie ein leichter Schlag, ohne Effekt.
+ ton(cap&&fxLevel()==='aus'||mode==='mini'&&naBite(from,to)?'schlag':'zug',{after:wait,val:FX_V[(B[to]||'p').toLowerCase()]||1})
 }
 // Eigener Zug auf dem Brett. Derselbe Zug klingt nicht noch einmal, wenn das Programm ihn übernimmt.
 function tonUser(el,from,to,dragged){
