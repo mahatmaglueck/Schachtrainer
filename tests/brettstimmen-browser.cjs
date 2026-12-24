@@ -13,7 +13,9 @@ module.exports=async function brettstimmen(browser,out){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame?lang='+lang+'&ui='+encodeURIComponent(JSON.stringify({sound,...(on==null?{}:{voices:on})})));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Jede Aufnahme der Sprechliste gilt als vorhanden, damit der Test nicht von der Aufnahme abhängt.
   await p.evaluate(ids=>{for(const id of ids)VL_FILES[id]='abc'},Object.keys(LISTE));await p.mouse.click(2,2)
-  return{p,errors,heard,len,names:()=>heard.filter((x,i,a)=>x!==a[i-1]&&/-k/.test(x)),quiet:()=>p.waitForFunction(()=>!VL.say&&!VLB.q.length)}
+  return{p,errors,heard,len,names:()=>heard.filter((x,i,a)=>x!==a[i-1]&&/-k/.test(x)),quiet:()=>p.waitForFunction(()=>!VL.say&&!VLB.q.length),
+   // Die App liest die Blase erst beim nächsten Bild. Vorher ist es immer still, deshalb erst abwarten, dass sie den Satz kennt.
+   read:(role,t)=>p.waitForFunction(([role,t])=>VLB.seen[role]?.endsWith('|'+t),[role,t])}
  }
  const LISTE={};{let id;for(const l of fs.readFileSync(B.ZIEL,'utf8').split('\n')){const h=/^\[(.+)\]$/.exec(l),t=/^([a-z]+): (.+)/.exec(l);if(h)LISTE[id=h[1]]={};else if(t)LISTE[id][t[1]==='zeigt'?'zeigt':'sagt']=t[2].replace(/^\[[a-z ]+\] /,'')}}
  const start=p=>p.evaluate(()=>{ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');draw()})
@@ -27,14 +29,14 @@ module.exports=async function brettstimmen(browser,out){
    return[k('Nach Lxf7+ folgt Dd8#. Der Turm auf h1 geht verloren.','Nach e4 folgt O-O-O. Der Turm auf a1 geht verloren.'),k('Als Nächstes wartet Ben (≈ 900).','Als Nächstes wartet Pullunder-Paul (≈ 1050).'),vlFind('erna','Hier steht etwas Neues. Was droht dir?').length,vlFind('erna','Was droht dir? Hier steht etwas Neues.').length,
     vlFind('turmalin','Du bist weit gekommen, Rosa. Zeig mir alles, was du gelernt hast.').length,vlFind('schatten','Ich kenne deine Züge.').length]}),[true,true,0,1,1,0]);assert.deepEqual(errors,[])
  }finally{await p.close()}}
- await Promise.all([[320,'dark'],[390,'light'],[1280,'dark']].map(async([width,theme])=>{const {p,errors,heard,len,names,quiet}=await open(width,theme);try{
+ await Promise.all([[320,'dark'],[390,'light'],[1280,'dark']].map(async([width,theme])=>{const {p,errors,heard,len,names,quiet,read}=await open(width,theme);try{
   // 2 · Partie: Der Gegner begrüßt, gesprochen wird der Satz aus seiner Blase. Neuzeichnen wiederholt nichts.
   await start(p);await p.evaluate(()=>{SP.say=SAY_CHAR.lotte.start[0];draw()})
-  await p.locator('#otext .obub p').waitFor();await p.waitForFunction(()=>VLB.seen.foe);await quiet();const say=(await p.locator('#otext .obub p').innerText()).trim();assert.equal(names().filter(x=>x.startsWith('lotte')).map(shown).at(-1),say)
+  await p.locator('#otext .obub p').waitFor();const say=(await p.locator('#otext .obub p').innerText()).trim();await read('foe',say);await quiet();assert.equal(names().filter(x=>x.startsWith('lotte')).map(shown).at(-1),say)
   const n=heard.length;await p.evaluate(()=>{draw();draw()});await p.waitForTimeout(120);assert.equal(heard.length,n,'Neuzeichnen spricht nicht noch einmal')
   // 3 · Gegner und Trainer zugleich: einer nach dem anderen, ein neuer Satz derselben Person ersetzt den alten.
-  heard.length=0;await p.evaluate(()=>{SP.say='Mampf!';draw();coSay(T('think.q2'))});await quiet();assert.deepEqual(names().map(shown),['Mampf!','Was droht dir?'])
-  heard.length=0;await p.evaluate(()=>{coSay('');SP.say=SAY_CHAR.lotte.check[0];draw()});await p.waitForFunction(()=>VL.say);await p.evaluate(()=>{SP.say='Mein Pferdchen!';draw()});await quiet();assert.equal(shown(names().at(-1)),'Mein Pferdchen!')
+  heard.length=0;await p.evaluate(()=>{SP.say='Mampf!';draw();coSay(T('think.q2'))});await read('foe','Mampf!');await read('coach','Was droht dir?');await quiet();assert.deepEqual(names().map(shown),['Mampf!','Was droht dir?'])
+  heard.length=0;await p.evaluate(()=>{coSay('');SP.say=SAY_CHAR.lotte.check[0];draw()});await p.waitForFunction(()=>VL.say);await p.evaluate(()=>{SP.say='Mein Pferdchen!';draw()});await read('foe','Mein Pferdchen!');await quiet();assert.equal(shown(names().at(-1)),'Mein Pferdchen!')
   if(out)await p.screenshot({path:path.join(out,`brettstimmen-${width}-${theme}.jpg`),quality:84})
   // 4 · Minispiel: Regel und Tipp in Stücken, nacheinander. Verlassen macht still.
   heard.length=0;await p.evaluate(()=>{HJ.s.mg||={};HJ.s.mg.schafe={lv:0};mgStart('schafe')});await p.waitForFunction(()=>VL.say);await quiet()
