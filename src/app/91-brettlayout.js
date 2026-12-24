@@ -48,7 +48,7 @@ function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(t
  const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=blInner();
  const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
  // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
- let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
+ let U=0;const below=[$('znav')].concat(two?[]:[$('zact')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--zk',k+'px');try{const b=$('zboard');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}}
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}

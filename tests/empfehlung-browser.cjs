@@ -42,15 +42,16 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>hjStory('festung'));await p.locator(btn).waitFor();await p.evaluate(()=>scrollTo(0,0));if(height>600)assert.equal(await seen(),true,'Sofort sichtbar bei '+at);await shot('kapitel')
   await p.evaluate(()=>document.querySelector('.hjsc.cur').scrollIntoView());assert.equal(await seen(),true,'Beim Lesen bei '+at);assert.equal(await p.locator('#hview .btn.pri:visible').count(),1);await fits('Kapitel')
   assert.ok(await p.evaluate(s=>{const b=document.querySelector(s);b.scrollIntoView({block:'center'});scrollTo(0,9e9);const a=document.querySelector('.hjsc.cur .cobub').getBoundingClientRect(),c=document.querySelector('.hjsc.cur .hjbtns').getBoundingClientRect();return a.bottom<=c.top+14},btn),'Am Ende steht er unter dem Text')
-  // 6 · Profil öffnet oben, auch nach langem Scrollen: erst das Geschaffte, dann der nächste Schritt aus dem Plan.
-  await p.evaluate(()=>{ls.set('ot-today','')});await tab('trainer');await p.locator('#prNext').waitFor();assert.equal(await p.evaluate(()=>scrollY),0)
-  assert.equal(await p.evaluate(()=>ls.get('ot-today','')),'','Der Besuch legt keinen Plan an');await p.locator('#prNext.pri').click();await p.locator('#tdgo').waitFor();assert.equal(await p.evaluate(()=>view),'heute')
+  // 6 · Profil öffnet oben, auch nach langem Scrollen: Dort steht nur, was geschafft ist. Der nächste Schritt aus dem Plan ist die erste Karte unter „Üben“.
+  const next=p.locator('#meTrain [data-prtrain]').first()
+  await p.evaluate(()=>{ls.set('ot-today','')});await tab('trainer');await next.waitFor();assert.equal(await p.evaluate(()=>scrollY),0);assert.equal(await next.getAttribute('data-prtrain'),'next')
+  assert.equal(await p.evaluate(()=>ls.get('ot-today','')),'','Der Besuch legt keinen Plan an');await next.click();await p.locator('#tdgo').waitFor();assert.equal(await p.evaluate(()=>view),'heute')
   await p.evaluate(()=>scrollTo(0,700));await tab('trainer');assert.equal(await p.evaluate(()=>scrollY),0)
   const raw=await p.evaluate(()=>ls.get('ot-today',''));await p.evaluate(()=>prMine());assert.equal(await p.evaluate(()=>ls.get('ot-today','')),raw,'Das Profil schreibt den Plan nicht um')
-  const plan=await p.evaluate(()=>{const t=tdPlan().tasks.find(t=>!t.done);return{t:t.t,b:tdGoText(t,false),id:t.id}});assert.ok((await p.locator('.prNext').innerText()).includes(plan.t));assert.equal(await p.locator('#prNext').innerText(),plan.b)
-  assert.ok(await p.evaluate(()=>document.querySelector('.prGrow').getBoundingClientRect().bottom<=document.querySelector('.prNext').getBoundingClientRect().top));assert.equal(await p.locator('#tview .btn.pri:visible').count(),1);await fits('Profil');await shot('profil')
-  await p.locator('#prNext').click();assert.deepEqual(await p.evaluate(()=>[TDL.run,TDL.task]),[true,plan.id],'Der Plan läuft weiter')
-  await p.evaluate(()=>{setView('coach');const P=tdPlan().P;P.tasks.forEach(t=>t.done=true);ls.set('ot-today',JSON.stringify(P));prMine()});assert.equal(await p.locator('#prNext.pri').count(),0,'Nach dem Plan kein Drängen');await p.locator('#prNext').click();assert.equal(await p.evaluate(()=>view),'training')
+  const plan=await p.evaluate(()=>{const t=tdPlan().tasks.find(t=>!t.done);return{t:t.t,id:t.id}});assert.ok((await next.innerText()).includes(plan.t));assert.doesNotMatch(await next.innerText(),/[:：]\s*$/)
+  assert.equal(await p.evaluate(()=>document.querySelector('#prMine').firstElementChild.className),'prGrow');assert.equal(await p.locator('#tview .btn.pri:visible').count(),0,'Kein Drängen im Profil');await fits('Profil');await shot('profil')
+  await next.click();assert.deepEqual(await p.evaluate(()=>[TDL.run,TDL.task]),[true,plan.id],'Der Plan läuft weiter')
+  await p.evaluate(()=>{setView('coach');const P=tdPlan().P;P.tasks.forEach(t=>t.done=true);ls.set('ot-today',JSON.stringify(P));prMine()});assert.notEqual(await next.getAttribute('data-prtrain'),'next','Nach dem Plan keine nächste Aufgabe')
   // 7 · Jeder Reiter beginnt oben.
   for(const v of ['spielen','held','heute','trainer','train']){await p.evaluate(()=>scrollTo(0,600));await tab(v);await p.waitForTimeout(60);assert.equal(await p.evaluate(()=>scrollY),0,v+' öffnet oben bei '+at)}
   assert.deepEqual(errors,[])

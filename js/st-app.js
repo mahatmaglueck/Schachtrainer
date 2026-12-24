@@ -4560,7 +4560,8 @@ $('newgame').onclick=()=>{if(view=='spiel'&&chosen()){newBotGame(curChar());retu
 /* ===== Profil → Partien: der einzige Ort für Spielkonten, Import und Partienliste =====
    Öffnet über die Karte „Alle Partien“ im Profil (#pview in #tview). Andere Bereiche verweisen nur hierher (data-pvgo, goPartien).
    Die Liste (#gld) und die Abruflogik stammen aus server_list.js (srvPv…), ohne Server bleibt der PGN-Weg. */
-const PV={on:false,sel:null,y:0};
+// open: Die Analyse wurde aus der Liste oder aus einem Profil geöffnet, dorthin führt ihr Zurück-Pfeil.
+const PV={on:false,open:false,sel:null,y:0,back:null};
 function goPartien(){
  PV.on=true
  if(view!=='coach')setView('coach')
@@ -4854,11 +4855,9 @@ function gRender(){
 
  $('gmeta').textContent=[H.Result,GV.op?`Eröffnung: ${GV.op.line.name} – ${GV.op.dev===null?'Hauptvariante bis zum Ende gespielt':'Theorie verlassen in Zug '+GV.fens[GV.op.dev].split(' ')[5]+(myMove(GV.op.dev)?' (von dir)':' (vom Gegner)')}`:H.Opening,`${Math.ceil(GV.san.length/2)} Züge`].filter(Boolean).join(' · ');
  $('gcolor').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==me));
- {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');document.querySelector('.gbig').classList.toggle('hide',!sh)}
+ {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');$('gstart').classList.toggle('hide',!sh||!!GV.cls.length)}
  const ready=!!GV.cls.length;
- $('gpuzzle').classList.toggle('hide',ready&&!puzzleList().length)
- $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
- {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
+ $('gstart').disabled=!me||GV.busy;
  $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
   if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
  else $('gstats').innerHTML='';
@@ -4985,12 +4984,8 @@ function zSetMode(m){
  $('zgo').disabled=false
  sheet(null)
  $('zen').classList.remove('reviewSummary')
- for(const [id,mode] of [['gstart','analysis'],['gpuzzle','puzzle']]){
-  $(id).setAttribute('aria-pressed',String(m===mode))
-  $(id).classList.toggle('pri',m===mode||m==='plain'&&mode==='analysis')
- }
  $('zeval').style.visibility='visible'
- $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
+ $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';}
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;
@@ -5057,7 +5052,7 @@ function zReviewCard(keys){
  $('zshow').classList.toggle('hide',!list.length)
  $('zshow').classList.toggle('pri',!!list.length)
  $('zshow').disabled=!list.length
- $('zshow').textContent=T('audit.practice')
+ $('zshow').textContent=T('audit.practice')+(list.length?` (${list.length})`:'')
  $('zgo').classList.toggle('pri',!list.length)
  $('zgo').textContent=list.length?T('review.explain'):trRaw('Weiter')
 }
@@ -5555,8 +5550,7 @@ function gInit(){
  $('gexpcur').onclick=async()=>{if(!GV.loaded){$('gexpmsg').textContent='Es ist keine Partie geöffnet.';return}const p=curPgn();$('gexptx').value=p;
   try{await navigator.clipboard.writeText(p);$('gexpmsg').textContent='Kopiert ✓'}catch(err){$('gexptx').classList.remove('hide');$('gexptx').focus();$('gexptx').select();$('gexpmsg').textContent='Markiert – jetzt kopieren.'}};
  $('gcolor').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(GV.busy)return;GV.my=b.dataset.c;GV.myKnown=true;ls.set('ot-my',GV.my);const H=GV.headers,nm=GV.my=='w'?H.White:H.Black;if(nm)ls.set('ot-myname',nm);GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');if(GV.an.length)classify();if(window.__SERVER)srvSave({my_color:GV.my,summary:GV.cls.length?srvSummary():undefined});gRender()});
- $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.mode==='puzzle'?P.k:null;openZen(true);if(k!=null)goMove(k);else if(keyMoves().length)goMove(zReviewTarget()??keyMoves()[0]);return}GV.intent='analysis';analyse()};
- $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?zReviewTarget():Z.k);return}GV.intent='puzzle';analyse()};
+ $('gstart').onclick=()=>{if(GV.busy)return;GV.intent='analysis';analyse()};
  $('gstop').onclick=()=>{anStop=true};
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;
@@ -5564,7 +5558,7 @@ function gInit(){
  $('zfirst').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
 $('zprev').onclick=()=>{if(ZV){ZV.g.undo();ZV.ev=null;ZV.sel=null;if(!ZV.g.history().length){zVarExit();return}zVarEval();renderZen();return}if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
  $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true,null,true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
- $('zsolvet').onclick=()=>{$('zmenu').classList.add('hide');$('gpuzzle').click()};
+ $('zsolvet').onclick=()=>{$('zmenu').classList.add('hide');if(GV.busy)return;if(!GV.cls.length){GV.intent='puzzle';analyse()}else if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?zReviewTarget():Z.k)};
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
@@ -5850,7 +5844,7 @@ async function srvInit(){
    await loadList(true)
   }finally{retry.disabled=false}
  }
- $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide');$('gback').classList.remove('hide')
+ $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide')
  /* „Meine Partien“ lebt im Profil: Liste einmal dorthin umziehen, am Analysebrett bleibt nur der Rückweg */
  $('pvlist').appendChild($('gld'));$('glrows').classList.add('tbox')
  if(!$('glempty')){const e=document.createElement('div');e.id='glempty';e.className='gcard glempty hide';$('glrows').after(e)}
@@ -5869,7 +5863,6 @@ async function srvInit(){
    $('glsetmsg').textContent=stT(['Gespeichert','Saved']);pvRender();setTimeout(()=>{gTab('list');$('pvacct').focus();if(fresh.length&&window.__NCIMP)pvFetch(fresh,true)},600)}catch(e){$('glsetmsg').textContent=e.message}};
  $('pvgo').onclick=()=>{if(!pvHasNames()){gTab('acc');return}const r=$('pvgo').dataset.retry;pvFetch(r?r.split(','):null)};
  $('pvacct').addEventListener('click',()=>{const x=impGet();$('gliauto').checked=!!impSrc(x,'lichess').auto;$('gccauto').checked=!!impSrc(x,'chesscom').auto})
- $('gback').onclick=pvReturn;
  $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
  loadList(true);
@@ -5974,19 +5967,20 @@ function pvAuto(){
  pvFetch(due,true)
 }
 async function pvAnalyse(id){
- PV.sel=id;PV.y=window.scrollY;pvBackTo(null)
+ PV.sel=id;PV.y=window.scrollY;PV.back=null
  setView('game')
+ PV.open=true;trainingBar('game')
  await openSrvGame(id)
  window.scrollTo(0,0)
 }
 /* Eine Partie, die als Karte in einem Profil liegt, führt dorthin zurück. */
 function pvBackTo(f){
- const b=$('gback')
- PV.label??=b.textContent;PV.back=f;b.textContent=f?T('pr.back'):PV.label
+ PV.back=f
+ if(view==='game')trainingBar('game')
 }
 /* Zurück aus der Analyse: Profil-Unterseite, gleiche Liste, Fokus auf der gewählten Zeile */
 function pvReturn(){
- if(PV.back){const f=PV.back;pvBackTo(null);f();return}
+ if(PV.back){const f=PV.back;PV.back=null;f();return}
  goPartien()
  const id=PV.sel,y=PV.y
  setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"]');if(b)b.focus({preventScroll:true})},0)
@@ -11952,7 +11946,7 @@ function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TR.game=null
  if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
  if(v!=='held')JR.drawn=''
- if(v!=='game')GV.from=null
+ if(v!=='game'){GV.from=null;PV.open=false}
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -11969,7 +11963,7 @@ function trainingBar(v){
  if(bar.classList.contains('hide'))return
  const episode=v==='taktik'&&epRun
  const home=trainingHome()
- const [label,go]=v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
+ const [label,go]=v==='game'&&!GV.from&&PV.open?[PV.back?T('pr.back'):stT(['Meine Partien','My games']),pvReturn]:v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
  bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
  const back=$('trainingBack')
  bdBack(back,label);back.onclick=go
@@ -16067,19 +16061,19 @@ function prMineTasks(){
  const cards=prTasks([['own',trOptions().find(o=>o.id==='free-own').art,opt.own[2],opt.own[3]],...(stage>=2?[['tac',artTheme(theme),tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',biEnd(e.fen),trRaw(e.t),T('sub.endgames')]]:[])])
  return{go,cards}
 }
-// Erst zählt, was geschafft ist. Darunter steht der nächste Schritt aus dem Tagesplan, nach dem letzten der ruhige Weg nach „Trainieren“.
 // Den Plan des Tages legt erst „Heute“ an, wenn alle Daten da sind. Das Profil liest ihn nur und schreibt nichts.
 function prPlan(){
  let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){stErr(e)}
  return P?.v===2&&P.d===hjToday()&&Array.isArray(P.tasks)?lpBudget(P.tasks,P.first).map(tdText):null
 }
-function prNext(){
- const tasks=prPlan(),t=tasks?.find(t=>!t.done),begin=stT(['Training beginnen','Start training'])
- return `<section class="prNext">${t?`<p>${esc(T('today.next'))} <b>${esc(t.t)}</b></p>`:''}<button type="button" class="btn${tasks&&!t?'':' pri'}" id="prNext">${esc(t?tdGoText(t,t.solved||tasks.some(t=>t.done)):tasks?T('pr.train'):begin)}</button></section>`
+// Die nächste Aufgabe ist eine Karte unter „Üben“, vor allen anderen. Oben im Profil steht nur, was geschafft ist.
+function prNextCard(){
+ const tasks=prPlan(),t=tasks?.find(t=>!t.done)
+ if(tasks&&!t)return null
+ return{id:'train-next',attr:'data-prtrain="next"',art:t?tdTaskArt(t):{face:coach().id},t:t?t.t:stT(['Training beginnen','Start training']),r:T('today.next').replace(/[\s:：]+$/,'')}
 }
 function prNextGo(){
- const tasks=prPlan(),shown=tasks?.find(t=>!t.done)
- if(tasks&&!shown)return goTab('train')
+ const shown=prPlan()?.find(t=>!t.done)
  // Hat sich der Plan seitdem geändert, zeigt „Heute“ den neuen.
  const now=shown&&tdPlan().tasks.find(t=>!t.done)
  if(now?.id===shown?.id&&now)return tdRun(()=>trainingLaunch(now))
@@ -16095,16 +16089,16 @@ function prMine(){
  const dev={id:'dev',t:T('profile.development'),r:T('profile.next'),art:{face:'held'},nodes:()=>[$('tvDevelopment')]}
  const co=coach(),m=tdMentor(),mentor={id:'coach',t:co.n,r:T('profile.coach'),art:{face:co.id},body:m.id!==co.id?`<p>${esc(T('path.role',{n:m.n}))}</p>`:'',nodes:()=>[$('tvcosel'),$('tvhello')]}
  const open=x=>({...x,attr:'data-prcard="'+x.id+'"'})
- B.tasks=[...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
- tdShelfSave(el,pos);el.innerHTML=prGrow()+prNext()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
+ const next=prNextCard()
+ B.tasks=[...(next?[next]:[]),...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
+ tdShelfSave(el,pos);el.innerHTML=prGrow()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
  el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,[...B.cards,dev,mentor].find(x=>x.id===b.dataset.prcard),b))
- el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:X.go[b.dataset.prtrain]}))
+ el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>b.dataset.prtrain==='next'?prNextGo():trainingLaunch({go:X.go[b.dataset.prtrain]}))
  el.querySelectorAll('[data-prgame]').forEach(b=>b.onclick=()=>prGameOpen(+b.dataset.prgame,'prMine',()=>{setView('coach');prTab('over')}))
  el.querySelector('[data-prtab]').onclick=()=>{PRT.y=window.scrollY;goPartien()}
  if(td)el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true})
  prTab(PV.on?'games':'over')
- g.querySelector('[data-prsrc]').onclick=()=>{goPartien();gTab('acc')}
- $('prNext').onclick=prNextGo
+ g.querySelector('[data-prsrc]').onclick=()=>gTab('acc')
  // Antippen macht den Spruch an Ort und Stelle bearbeitbar, Escape verwirft.
  $('prMotto').onclick=()=>{
   const box=$('prQ'),label=esc(stT(['Spruch ändern','Edit motto']))
@@ -16658,7 +16652,7 @@ function aiButton(){
  const b=$('zai')
  if(!b)return
  b.classList.toggle('hide',!aiCan()||Z.mode==='puzzle')
- b.onclick=()=>aiOpen(aiFromGame())
+ b.onclick=()=>{sheet(null);aiOpen(aiFromGame())}
 }
 
 /* ---------- Anleitung ---------- */
@@ -16804,7 +16798,7 @@ function aiOpen(G){
  const w=bdPanel('aiw',esc(T('ai.title')),'<div class="aiBar" aria-hidden="true"><i></i><i></i><i></i></div><div id="aiStep"></div><p class="hint" role="status" id="aiState"></p>',quiet=>{
   if(AI.run===run)AI.run++
   // Die Karte beim Nachspielen wird neu gezeichnet, der alte Knopf ist dann weg.
-  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zai'))?.focus({preventScroll:true})
+  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zchatb'))?.focus({preventScroll:true})
  },()=>bdZen()?Z.mode+GV.uci.join(''):GMR?GMR.state+aiKey(GMR):'')
  const off=()=>AI.run!==run,say=t=>{if(!off())$('aiState').textContent=t}
  const btn=(id,t,cls='')=>'<button type="button" class="btn'+cls+'" id="'+id+'">'+t+'</button>'
@@ -17686,7 +17680,7 @@ function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(t
  const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=blInner();
  const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
  // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
- let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
+ let U=0;const below=[$('znav')].concat(two?[]:[$('zact')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--zk',k+'px');try{const b=$('zboard');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}}
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}

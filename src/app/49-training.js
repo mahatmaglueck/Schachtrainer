@@ -176,7 +176,7 @@ function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TR.game=null
  if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
  if(v!=='held')JR.drawn=''
- if(v!=='game')GV.from=null
+ if(v!=='game'){GV.from=null;PV.open=false}
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -193,7 +193,7 @@ function trainingBar(v){
  if(bar.classList.contains('hide'))return
  const episode=v==='taktik'&&epRun
  const home=trainingHome()
- const [label,go]=v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
+ const [label,go]=v==='game'&&!GV.from&&PV.open?[PV.back?T('pr.back'):stT(['Meine Partien','My games']),pvReturn]:v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
  bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
  const back=$('trainingBack')
  bdBack(back,label);back.onclick=go

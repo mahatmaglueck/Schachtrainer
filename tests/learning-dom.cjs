@@ -2816,7 +2816,7 @@ async function checkReview(w){
  assert.equal(run('P.res[3]'),'ok')
  q('#zgo').click()
  run("Z.solve=true")
- q('#gstart').click()
+ q('#zgo').click()
  assert.equal(run('Z.st'),'view')
  assert.ok(q('#ztext .zw:not(.hide)'))
  assert.ok(q('#ztext').textContent.includes(run("T('mate.ownrest')")))
@@ -2991,7 +2991,7 @@ async function checkMyGames(w,wait){
  run("L.names={lichess:'Mahatma_Glueck',chesscom:''};srvPvRender()")
  assert.equal(q('#pvgo').textContent,'Partien holen')
  assert.match(q('#pvnames').textContent,/Lichess · Mahatma_Glueck/)
- // Analysieren öffnet das Hauptbrett, „Meine Partien“ führt zurück zur gewählten Zeile
+ // Analysieren öffnet das Hauptbrett, der Pfeil oben führt zurück zur gewählten Zeile
  run("goTab('train');trAll()")
  q('[data-td=free-game]').click()
  assert.ok(run("PV.on&&view==='coach'"))
@@ -2999,8 +2999,8 @@ async function checkMyGames(w,wait){
  q('#glrows [data-an]').click()
  assert.equal(run('view'),'game')
  await wait(()=>run('GV.srvId==='+id))
- assert.ok(!hidden('#gback'))
- q('#gback').click()
+ assert.match(q('#trainingBack').getAttribute('aria-label')||q('#trainingBack').textContent,/Meine Partien/)
+ q('#trainingBack').click()
  assert.equal(run('view'),'coach')
  assert.ok(run('PV.on')&&run('PV.sel')===id)
  // Der Reiter „Profil“ führt zur Übersicht zurück

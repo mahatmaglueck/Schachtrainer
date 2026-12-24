@@ -1,7 +1,8 @@
 /* ===== Profil → Partien: der einzige Ort für Spielkonten, Import und Partienliste =====
    Öffnet über die Karte „Alle Partien“ im Profil (#pview in #tview). Andere Bereiche verweisen nur hierher (data-pvgo, goPartien).
    Die Liste (#gld) und die Abruflogik stammen aus server_list.js (srvPv…), ohne Server bleibt der PGN-Weg. */
-const PV={on:false,sel:null,y:0};
+// open: Die Analyse wurde aus der Liste oder aus einem Profil geöffnet, dorthin führt ihr Zurück-Pfeil.
+const PV={on:false,open:false,sel:null,y:0,back:null};
 function goPartien(){
  PV.on=true
  if(view!=='coach')setView('coach')

@@ -25,7 +25,7 @@ module.exports=async function profiles(browser,out){
   const tab=(root,k)=>p.locator(root+' [data-prtab='+k+']').click(),count=sel=>p.locator(sel).count()
   // Karte öffnen, Inhalt lesen, mit Escape zur selben Karte zurück
   const card=async(root,id)=>{await p.locator(root+' [data-prcard='+id+']').click();const t=await p.locator('#prCard').innerText();await fits('#prCard','Karte '+id);assert.equal(await p.locator('.cedw:not(.hide)').count(),0,'Kein Fenster');await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.dataset.prcard),id,'Zurück zur Karte');return t}
-  const order=root=>p.evaluate(r=>['.prHead',':is(.prActs,.prNext)','.prRows .tdGroup','[data-prgame],[data-prload]','[data-prtrain]'].map(s=>document.querySelector(r+' '+s).getBoundingClientRect().top),root)
+  const order=root=>p.evaluate(r=>['.prHead',':is(.prActs,.prGrow)','.prRows .tdGroup','[data-prgame],[data-prload]','[data-prtrain]'].map(s=>document.querySelector(r+' '+s).getBoundingClientRect().top),root)
   const sorted=async(root,what)=>{const o=await order(root);assert.deepEqual(o,[...o].sort((a,b)=>a-b),'Reihenfolge bei '+what)}
   try{
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
@@ -74,8 +74,8 @@ module.exports=async function profiles(browser,out){
     await p.locator('#spback').click();await p.locator('#cpw [data-prplay="1"]').waitFor()
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.prplay),'1');assert.equal(asked.length,1,'Geladene Partien bleiben')
     // Eigene Partie gegen ihn: Analyse
-    await p.locator('#cpw [data-prgame="4"]').click();assert.deepEqual(await p.evaluate(()=>[view,opened.join(),$('gback').textContent]),['game','4','Zurück zum Profil'])
-    await p.evaluate(()=>$('gback').onclick());await p.locator('#cpw [data-prgame="4"]').waitFor();assert.deepEqual(await p.evaluate(()=>[document.activeElement.dataset.prgame,$('gback').textContent]),['4','Meine Partien'])
+    await p.locator('#cpw [data-prgame="4"]').click();assert.deepEqual(await p.evaluate(()=>[view,opened.join(),$('trainingBack').title]),['game','4','Zurück zum Profil'])
+    await p.locator('#trainingBack').click();await p.locator('#cpw [data-prgame="4"]').waitFor();assert.equal(await p.evaluate(()=>document.activeElement.dataset.prgame),'4')
     await p.keyboard.press('Escape');await p.evaluate(()=>goTab('heute'))
     // Quelle führt in die Suche mit diesem Namen
     await p.evaluate(()=>{SPV.eng='ok';engHint=()=>{SPV.eng='ok'};cpOpen('b7')});await p.locator('#cpw .prSource').click()
@@ -112,7 +112,7 @@ module.exports=async function profiles(browser,out){
    assert.ok(await count('#prMine [data-prtrain]:visible')>=2);assert.equal(await count('#prMine [data-prgame]'),4)
    // Eine Partie aus der Reihe führt zu ihrer Karte zurück, auch die Reihe steht wieder dort.
    await p.locator('#prMine [data-prgame="4"]').scrollIntoViewIfNeeded();const row=await p.locator('#meGames .tdShelf').evaluate(e=>e.scrollLeft)
-   await p.locator('#prMine [data-prgame="4"]').click();assert.equal(await p.evaluate(()=>view),'game');await p.evaluate(()=>$('gback').onclick())
+   await p.locator('#prMine [data-prgame="4"]').click();assert.equal(await p.evaluate(()=>view),'game');await p.locator('#trainingBack').click()
    for(const wait of [0,250]){await p.waitForTimeout(wait);assert.deepEqual(await p.evaluate(()=>[view,PV.on,document.activeElement.dataset.prgame]),['coach',false,'4'],'Karte bleibt auch nach dem Nachladen')}
    assert.ok(Math.abs(await p.locator('#meGames .tdShelf').evaluate(e=>e.scrollLeft)-row)<3,'Die Reihe bleibt stehen')
    await tab('#prMine','games');assert.ok(await p.locator('#pview').isVisible());assert.equal(await p.locator('#prMine').isVisible(),false)
@@ -125,8 +125,8 @@ module.exports=async function profiles(browser,out){
     assert.equal(await p.locator('#tvgrid .cpq q').innerText(),'Ich <b>opfere</b> gern.');assert.equal(await p.evaluate(()=>document.activeElement.id),'prMotto')
     await p.locator('#prMine [data-prcard=wins]').click();await p.locator('#tvc-ach').click();await p.locator('#achw .ach').first().waitFor();await fits('#achw','Erfolge')
     await p.keyboard.press('Escape');assert.ok(await p.locator('#prCard #tvtro').isVisible(),'Zurück eine Stufe');await p.keyboard.press('Escape');assert.ok(await p.locator('#prMine').isVisible())
-    await p.locator('#tvgrid [data-prsrc]').click();assert.equal(await p.evaluate(()=>PV.on),true,'Quelle führt zu den Spielkonten');assert.ok(await p.locator('#impw #gcc').isVisible());assert.equal(await p.locator('.cedw:not(.hide)').count(),0)
-    await p.locator('#impx').click();assert.ok(await p.locator('#pview').isVisible())
+    await p.locator('#tvgrid [data-prsrc]').click();assert.equal(await p.evaluate(()=>PV.on),false,'Quelle öffnet die Spielkonten, ohne das Profil zu verlassen');assert.ok(await p.locator('#impw #gcc').isVisible());assert.equal(await p.locator('.cedw:not(.hide)').count(),0)
+    await p.locator('#impx').click();assert.ok(await p.locator('#prMine').isVisible())
    }
    assert.deepEqual(errors,[])
   }finally{await p.close()}

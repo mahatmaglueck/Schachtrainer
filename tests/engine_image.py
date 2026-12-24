@@ -75,6 +75,16 @@ def rechnet(port, c):
     assert code == 200 and info["engines"] == {"maia": True, "stockfish": True}, (code, info)
     zuege = [frage(port, "/engine/v1/move", {"moves": ["e2e4", "e7e5", "g1f3"], "elo": elo})[1] for elo in (1100, 1500, 1900)]
     assert [z.get("src") for z in zuege] == ["maia"] * 3, zuege
+    # Eine ganze Partie: Jeder Zug kommt von Maia, dann wertet dieselbe Engine sie aus.
+    partie = []
+    while len(partie) < 60:
+        code, z = frage(port, "/engine/v1/move", {"moves": partie, "elo": 1500 if len(partie) % 2 else 1300})
+        if code == 409:
+            break
+        assert code == 200 and z["src"] == "maia", (len(partie), code, z)
+        partie.append(z["uci"])
+    code, a = frage(port, "/engine/v1/analyse", {"uci": " ".join(partie), "color": "w", "ms": 50})
+    assert code == 200 and 0 < a["acc"] <= 100, (code, a)
     assert frage(port, "/engine/v1/info", nutzer="")[0] == 404, "Ohne Benutzer und ohne Schlüssel bleibt sie zu"
     lauf("docker", "exec", c, "python", "health.py")
 

@@ -23,7 +23,7 @@ function aiButton(){
  const b=$('zai')
  if(!b)return
  b.classList.toggle('hide',!aiCan()||Z.mode==='puzzle')
- b.onclick=()=>aiOpen(aiFromGame())
+ b.onclick=()=>{sheet(null);aiOpen(aiFromGame())}
 }
 
 /* ---------- Anleitung ---------- */
@@ -169,7 +169,7 @@ function aiOpen(G){
  const w=bdPanel('aiw',esc(T('ai.title')),'<div class="aiBar" aria-hidden="true"><i></i><i></i><i></i></div><div id="aiStep"></div><p class="hint" role="status" id="aiState"></p>',quiet=>{
   if(AI.run===run)AI.run++
   // Die Karte beim Nachspielen wird neu gezeichnet, der alte Knopf ist dann weg.
-  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zai'))?.focus({preventScroll:true})
+  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zchatb'))?.focus({preventScroll:true})
  },()=>bdZen()?Z.mode+GV.uci.join(''):GMR?GMR.state+aiKey(GMR):'')
  const off=()=>AI.run!==run,say=t=>{if(!off())$('aiState').textContent=t}
  const btn=(id,t,cls='')=>'<button type="button" class="btn'+cls+'" id="'+id+'">'+t+'</button>'

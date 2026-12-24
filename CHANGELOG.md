@@ -121,6 +121,9 @@
 - Schachtrainer Engine: Maia läuft jetzt auf jedem üblichen Prozessor von Intel und AMD. Bisher stürzte es auf vielen Servern ab, und unbemerkt spielte Stockfish. Läuft Maia einmal nicht, sagt es die Engine jetzt.
 - Schachtrainer Engine in Nextcloud: Deine Partien werden auch im Hintergrund ausgewertet. Bisher wurde das abgelehnt, weil dabei niemand angemeldet ist.
 - Schachtrainer Engine in Nextcloud: Die Installation klappt mit HaRP ohne Sondereinstellung, auch für kommende Nextcloud-Versionen. Eine [Anleitung](docs/engine-nextcloud.md) führt Schritt für Schritt hindurch.
+- Profil: „Das hast du geschafft“ ist auf dem Handy kompakter. Bild, Spruch und Karte passen zusammen auf einen Bildschirm. Die nächste Aufgabe steht jetzt als erste Karte unter „Üben“ statt mitten im Profil.
+- Partieanalyse: Alle Knöpfe stehen an einer Stelle direkt unter dem Brett, und keiner führt mehr doppelt zum selben Ziel. „Üben“ nennt die Zahl der Stellungen, die KI-Erklärung findest du im Chat.
+- Partieanalyse: Der Pfeil oben führt dorthin zurück, wo du herkamst, also in „Meine Partien“ oder in das Profil. „Spielkonto verbinden“ führt zurück ins Profil.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

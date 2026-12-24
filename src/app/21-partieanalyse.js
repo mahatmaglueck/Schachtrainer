@@ -23,11 +23,9 @@ function gRender(){
 
  $('gmeta').textContent=[H.Result,GV.op?`Eröffnung: ${GV.op.line.name} – ${GV.op.dev===null?'Hauptvariante bis zum Ende gespielt':'Theorie verlassen in Zug '+GV.fens[GV.op.dev].split(' ')[5]+(myMove(GV.op.dev)?' (von dir)':' (vom Gegner)')}`:H.Opening,`${Math.ceil(GV.san.length/2)} Züge`].filter(Boolean).join(' · ');
  $('gcolor').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==me));
- {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');document.querySelector('.gbig').classList.toggle('hide',!sh)}
+ {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');$('gstart').classList.toggle('hide',!sh||!!GV.cls.length)}
  const ready=!!GV.cls.length;
- $('gpuzzle').classList.toggle('hide',ready&&!puzzleList().length)
- $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
- {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
+ $('gstart').disabled=!me||GV.busy;
  $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
   if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
  else $('gstats').innerHTML='';
@@ -154,12 +152,8 @@ function zSetMode(m){
  $('zgo').disabled=false
  sheet(null)
  $('zen').classList.remove('reviewSummary')
- for(const [id,mode] of [['gstart','analysis'],['gpuzzle','puzzle']]){
-  $(id).setAttribute('aria-pressed',String(m===mode))
-  $(id).classList.toggle('pri',m===mode||m==='plain'&&mode==='analysis')
- }
  $('zeval').style.visibility='visible'
- $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
+ $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';}
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;
@@ -226,7 +220,7 @@ function zReviewCard(keys){
  $('zshow').classList.toggle('hide',!list.length)
  $('zshow').classList.toggle('pri',!!list.length)
  $('zshow').disabled=!list.length
- $('zshow').textContent=T('audit.practice')
+ $('zshow').textContent=T('audit.practice')+(list.length?` (${list.length})`:'')
  $('zgo').classList.toggle('pri',!list.length)
  $('zgo').textContent=list.length?T('review.explain'):trRaw('Weiter')
 }

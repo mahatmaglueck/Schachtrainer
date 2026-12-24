@@ -104,7 +104,7 @@ module.exports=async function explain(browser,out){
    await p.locator('#gmAi').click();await p.locator('#aiOld').click();await p.locator('.aiMark').waitFor()
    await p.locator('#spback').click();assert.deepEqual(await p.evaluate(()=>[backs,GMR]),[1,null])
    // Eigene Partie: Knopf in der Analyse, Namen bleiben draußen, Rückweg in die Analyse
-   await p.evaluate(require('./review-fixture.cjs'));await p.locator('#zai').waitFor();assert.ok((await p.locator('#zai').boundingBox()).height>=43.5);await shot('analyse')
+   await p.evaluate(require('./review-fixture.cjs'));assert.equal(await p.locator('#zai').isVisible(),false,'Die KI-Erklärung wohnt beim Trainergespräch');const ask=async()=>{await p.locator('#zchatb').click();await p.locator('#zai').waitFor()};await ask();assert.ok((await p.locator('#zai').boundingBox()).height>=43.5);await shot('analyse')
    if(full)await p.evaluate(()=>{evalPos=realEval})
    if(width===390){for(const w of [360,375]){await p.setViewportSize({width:w,height:844});await p.waitForTimeout(60);assert.deepEqual(await p.evaluate(()=>[document.documentElement.scrollWidth<=innerWidth,[...$('znav').querySelectorAll('.zarr')].every(b=>b.getBoundingClientRect().right<=innerWidth-15),new Set([...$('znav').querySelectorAll('.zarr')].map(b=>Math.round(b.getBoundingClientRect().top))).size]),[true,true,1],'Zugleiste bei '+w)}await p.setViewportSize({width,height:844})}
    await p.locator('#zai').click();await step(1,'#zboard');await shot('eigene');await p.locator('#aiMake').click();await p.locator('#aiCopy').waitFor();await step(2,'#zboard')
@@ -115,7 +115,7 @@ module.exports=async function explain(browser,out){
    if(full)assert.equal(await p.evaluate(()=>GMR.study.vars[0].sf),true)
    await p.locator('#spback').click();assert.deepEqual(await p.evaluate(()=>[view,GMR,GV.san.length]),['game',null,4])
    // Beginnt eine Aufgabe, verschwindet das Feld samt Linien. Mitten im Rechnen bricht es ab, Fertiges bleibt.
-   await p.locator('#zai').click();await p.evaluate(()=>{AI.lines.clear();BD.open.__close();const f=evalPos;let n=0;evalPos=async x=>{if(++n===3)await new Promise(r=>window.goOn=r);return{cp:0,mate:null,best:null,pv:[],depth:16,src:'Stockfish',over:false}};aiOpen(aiFromGame());$('aiMake').click();window.backEval=()=>{evalPos=f}})
+   await ask();await p.locator('#zai').click();await p.evaluate(()=>{AI.lines.clear();BD.open.__close();const f=evalPos;let n=0;evalPos=async x=>{if(++n===3)await new Promise(r=>window.goOn=r);return{cp:0,mate:null,best:null,pv:[],depth:16,src:'Stockfish',over:false}};aiOpen(aiFromGame());$('aiMake').click();window.backEval=()=>{evalPos=f}})
    await p.waitForFunction(()=>window.goOn);await p.evaluate(()=>openPuzzle());assert.equal(await p.evaluate(()=>!!BD.open),false,'Aufgabe schließt das Feld')
    await p.evaluate(async()=>{goOn();await new Promise(r=>setTimeout(r,30));backEval()});assert.equal(await p.locator('#aiCopy').count(),0);assert.ok(await p.evaluate(()=>[...AI.lines.values()][0].length)>=2,'Gerechnete Linien bleiben')
    await p.waitForTimeout(30);assert.equal(await p.locator('#zai').isVisible(),false,'Beim Fehler-Puzzle kein Knopf, der die Lösung verrät')
