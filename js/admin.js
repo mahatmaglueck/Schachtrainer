@@ -62,6 +62,35 @@ document.addEventListener('DOMContentLoaded', () => {
 	if ($('st-gm-players')) $('st-gm-players').addEventListener('click', () => gmShow('players'))
 	gmShow(false)
 
+	// --- Stimmen: Stand anzeigen, einmal laden ---
+	const voiceShow = j => {
+		const n = (j.count || 0).toLocaleString('de-DE'), b = $('st-voice-load')
+		b.hidden = !['missing', 'old'].includes(j.state)
+		b.disabled = false
+		b.textContent = `Jetzt laden (${j.mb} MB)`
+		$('st-voice-res').textContent = j.error ? `✗ Laden fehlgeschlagen: ${j.error}`
+			: j.state === 'ready' ? `✓ ${n} Aufnahmen sind geladen.`
+				: j.state === 'bundled' ? `✓ ${n} Aufnahmen liegen bei der App.`
+					: j.state === 'old' ? `${n} Aufnahmen sind da. Neue kommen in den nächsten Minuten von selbst.`
+						: j.state === 'missing' ? 'Die Aufnahmen kommen in den nächsten Minuten von selbst.' : 'Für dieses Paket gibt es keine Aufnahmen.'
+	}
+	const voiceStatus = async () => {
+		const r = await fetch(OC.generateUrl('/apps/schachtrainer/api/admin/voices'), { headers: { requesttoken: OC.requestToken } })
+		if (!r.ok) throw new Error('Fehler ' + r.status)
+		return r.json()
+	}
+	if ($('st-voice-load')) {
+		voiceStatus().then(voiceShow).catch(err => { $('st-voice-res').textContent = '✗ ' + err.message })
+		$('st-voice-load').addEventListener('click', async () => {
+			$('st-voice-load').disabled = true
+			$('st-voice-res').textContent = 'Lade … das kann ein paar Minuten dauern.'
+			try { voiceShow(await post('/api/admin/voices')) } catch (err) {
+				// Manche Server beenden lange Anfragen früher, laden aber weiter. Dann entscheidet der Stand.
+				try { const j = await voiceStatus(); voiceShow(j.state === 'ready' ? j : { ...j, error: 'keine Antwort. Lade die Seite in ein paar Minuten neu.' }) } catch (e) { $('st-voice-res').textContent = '✗ ' + e.message }
+			}
+		})
+	}
+
 	// --- KI-Status und Test ---
 	const aiS = async () => {
 		const el = $('st-ai-status'); if (!el) return

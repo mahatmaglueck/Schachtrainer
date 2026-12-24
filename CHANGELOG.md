@@ -117,6 +117,7 @@
 - Der Lernplan hat Vorrat für Monate: über 600 zusätzliche Lernkarten auf allen Stufen. Viel zu schwere Karten füllen den Plan nicht mehr, stattdessen wird vertieft oder wiederholt.
 - Vier neue Saison-Artikel aus dem Bauernhainer Boten: Der zwölfte Schlag (ab 29. Dezember), Frühjahrsputz (ab 20. März), Siebenschläfertag (ab 27. Juni) und Drachenfest (ab 5. Oktober). Jeder mit Zeitungsrätsel, Übung, Duell mit Sonderregel und eigenem Sticker.
 - Vor dem Vorlesen hörst du dort ein Geräusch zur Szene, zum Beispiel Wind, Bienen oder die Turmglocke.
+- Das Paket aus dem App Store bleibt klein: Die Sprachaufnahmen holt deine Nextcloud nach der Installation und nach jedem Update von selbst, etwa 34 MB. Du musst nichts tun. Den Stand siehst du in den Verwaltungseinstellungen unter „Stimmen“.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

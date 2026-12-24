@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Vorlesen: Die Sprechliste sagt, was auf dem Bildschirm steht, und die Aufnahme bezahlt nichts doppelt."""
 import contextlib
+import hashlib
 import io
 import json
 import os
@@ -15,6 +16,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / "tools/stimmen"))
 import aufnehmen
 import liste as L
+import paket
 
 QUELLE = (R / "src/app/30-held-basis.js").read_text(encoding="utf-8")
 # Absätze mit dem Namen des Spielers: Die Aufnahme kann ihn nicht kennen.
@@ -64,6 +66,19 @@ class Bestand(unittest.TestCase):
     def test_nur_gueltige_aufnahmen_angemeldet(self):
         d = json.loads((L.AUDIO / "aufnahmen.json").read_text(encoding="utf-8"))
         self.assertEqual(d, L.aufgenommen(), "python3 src/build.py ausführen")
+
+
+class Paket(unittest.TestCase):
+    def test_jeder_satz_liegt_an_seiner_stelle(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            for k, ton in {"b-1": b"BBBB", "a-1": b"AAA", "alt-1": b"weg"}.items():
+                (d / f"{k}.mp3").write_bytes(ton)
+            (d / "aufnahmen.json").write_text('{"b-1": "bb", "a-1": "aa"}')
+            v = paket.packen(d / "x.bin", "https://x/y", d)
+            alles = (d / "x.bin").read_bytes()
+            self.assertEqual({k: (alles[s:s + n], h) for k, (s, n, h) in v["index"].items()}, {"a-1": (b"AAA", "aa"), "b-1": (b"BBBB", "bb")})
+            self.assertEqual((v["bytes"], v["sha256"]), (7, hashlib.sha256(alles).hexdigest()))
 
 
 class Ordner(unittest.TestCase):

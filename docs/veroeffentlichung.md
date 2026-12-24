@@ -81,14 +81,15 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
 3. Bauen, prüfen (Abschnitt 4), einchecken, pushen, auf die grüne Prüfung warten.
 4. Release-Archiv bauen:
    ```bash
-   mkdir -p /tmp/rel/schachtrainer
-   cp -r appinfo lib templates js css img audio l10n data LICENSE README.md CHANGELOG.md /tmp/rel/schachtrainer/
-   tar --owner=0 --group=0 -czf schachtrainer.tar.gz -C /tmp/rel schachtrainer
+   bash tools/paket.sh /tmp/rel 1.25.0
    ```
 5. Rene legt auf GitHub das Release an: **Tag `v1.25.0`** (genau die Versionsnummer mit „v“), Ziel `main`,
-   Archiv anhängen, veröffentlichen. Die Release-Pipeline (`release.yml`) prüft die Versionsnummern, baut neu und lädt
+   `schachtrainer.tar.gz` und `stimmen-de.bin` anhängen, veröffentlichen. Die Release-Pipeline (`release.yml`) prüft die Versionsnummern, baut neu und lädt
    in den Nextcloud App Store hoch (dafür sind die Secrets `APP_PRIVATE_KEY`, `APPSTORE_TOKEN`, `ENGINE_PRIVATE_KEY`
    nötig).
+   Der App Store nimmt höchstens 30 MiB je Paket an. Deshalb kommen die Aufnahmen nicht ins Paket, sondern als eigene Datei
+   ins Release. Der Server holt sie nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, spätestens beim nächsten Cron-Lauf). `tools/paket.sh`
+   bricht ab 28 MiB ab, die Prüfung auf GitHub baut das Paket bei jeder Änderung zur Probe. `tools/update.sh` nimmt die Aufnahmen weiterhin mit.
 6. Nextcloud-Kompatibilität steht in `appinfo/info.xml` (min 30, max 35). Bei einer neuen Nextcloud-Hauptversion
    `max-version` anheben.
 

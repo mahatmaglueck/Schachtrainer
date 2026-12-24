@@ -45,6 +45,18 @@ style('schachtrainer', 'settings');
 		<span id="st-gm-res" role="status"></span>
 	</p>
 
+	<h3>Stimmen</h3>
+	<p class="settings-hint">
+		Geschichten vorlesen lassen, dazu Trainer und Gegner, die am Brett sprechen (nur auf Deutsch). Das Paket aus dem App Store kommt ohne die
+		Aufnahmen, weil es sonst zu groß wäre. Diese Nextcloud holt sie nach der Installation und nach jedem Update von selbst von
+		<a href="https://github.com/mahatmaglueck/Schachtrainer/releases" target="_blank" rel="noreferrer noopener">github.com</a>, von dort kommt auch die App.
+		Die Browser deiner Nutzer sprechen dabei nur mit dieser Nextcloud.
+	</p>
+	<p>
+		<button id="st-voice-load" hidden>Jetzt laden</button>
+		<span id="st-voice-res" role="status"></span>
+	</p>
+
 	<h3>Partien im Hintergrund auswerten</h3>
 	<p class="settings-hint">
 		Der Trainer-Reiter braucht ausgewertete Partien (Fehler je Spielphase, Genauigkeit). Das übernimmt eine Hintergrundaufgabe

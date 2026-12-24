@@ -104,13 +104,21 @@ class PageController extends Controller {
 		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
 		$saved = fn (string $key) => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, $key, '{}'), true);
 		$ui = $saved('ui');
+		$voices = \OCP\Server::get(\OCA\Schachtrainer\Service\Voices::class);
+		try {
+			$sounds = $voices->list();
+		} catch (\Throwable $e) {
+			// Ohne Stimmen läuft die App weiter.
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Stimmen nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
+			$sounds = [];
+		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
-			'audio' => $this->urls->linkTo(Application::APP_ID, 'audio/de/'),
-			'voices' => json_decode((string)@file_get_contents(__DIR__ . '/../../audio/de/aufnahmen.json')) ?: new \stdClass(),
+			'audio' => $voices->bundled() ? $this->urls->linkTo(Application::APP_ID, 'audio/de/') : substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
+			'voices' => $sounds ?: new \stdClass(),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
