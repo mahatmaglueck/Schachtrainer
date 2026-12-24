@@ -74,7 +74,7 @@ const MG={
   tips:[['Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.','Defending means: king safe, pieces protected, no holes.'],
    ['Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.','Trade where you can – every traded piece takes power out of the attack.'],
    ['Frag dich bei jedem gegnerischen Zug: Was droht jetzt?','After every enemy move ask: what is the threat now?']],
-  learn:['Verteidigen, Drohungen erkennen','Defending, spotting threats']} ,...NA_GAMES};
+  learn:['Verteidigen, Drohungen erkennen','Defending, spotting threats']} ,...NA_GAMES,...RE_GAMES};
 const MG_IDS=Object.keys(MG);
 const mgT=a=>typeof a==='string'?T(a):stT(a);
 /* ---------- Regeln ---------- */
@@ -241,7 +241,7 @@ function mgStars(id){return(HJ.s.mg&&HJ.s.mg[id]&&HJ.s.mg[id].st)||0}
    Nach einer Niederlage bleibt er. In der Höhle steht einmal dein Schatten davor, so erzählt es die Geschichte. */
 function mgLadder(id){
  // Kuchen sammelt man allein: Oma Erna backt zehnmal, jedes Mal etwas kniffliger.
- if(MG[id].na?.solo){const c=COACHES.find(c=>c.id==='erna');return NA_SOLO.map((x,i)=>({c,lvl:i+1}))}
+ if(MG[id].na?.solo){const c=COACHES.find(c=>c.id==='erna');return (RE_STEPS[id]||NA_SOLO).map((x,i)=>({c,lvl:i+1}))}
  const all=CHARS.filter(c=>!c.hid&&c.id!=='schatten').sort((a,b)=>a.elo-b.elo).map((c,i,L)=>({c,lvl:1+i/Math.max(1,L.length-1)*(MG_LV.length-1)})),me=CHARS.find(c=>c.id===MG[id].opp)
  return me?.id==='schatten'?[{c:me,lvl:1},...all]:all
 }
@@ -270,7 +270,7 @@ function mgStart(id,from){
  if(!again||from)MGS.from=from||null
  if(view!=='mini'){setView('mini');window.scrollTo(0,0)}
  extEnter('mini');flip=false;prevKey=null;
- Object.assign(MGS,{id,set,g:set?naGame(set):new Chess(d.fen),opp,stars:0,bridge:null,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
+ Object.assign(MGS,{id,set,g:set?(set.kind?reGame:naGame)(set):new Chess(d.fen),opp,stars:0,bridge:null,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
  MGS.lvl=N.lvl;MGS.step=N;if(d.na?.solo)MGS.say='';else mgSay('start');
  // Figurenzeile aus der Story-Bibel, nur beim Standardgegner der Geschichte.
  if(d.line&&opp===d.opp)MGS.say=mgT(d.line);
@@ -344,7 +344,7 @@ function mgEnd(r,mv){
   else if(!fast)t+=' '+stT(['Den zweiten Stern gibt es für einen Sieg in höchstens {n} Zügen.','The second star is for a win in at most {n} moves.']).replace('{n}',d.fast);
   else if(stars<3)t+=' '+stT(['Den dritten Stern gibt es für einen schnellen Sieg gegen einen stärkeren Gegner (ab 900).','The third star is for a quick win against a stronger opponent (900+).']);
   if(!d.na?.solo)t+=' '+(S.up?T('mg.next',{n:S.up.n,e:S.up.elo}):T('mg.top'))
-  else if(!S.up&&stars>1)t+=' '+T('na.top')
+  else if(!S.up&&stars>1)t+=' '+T(d.na.kind?'re.top':'na.top')
   if(d.na)t+=naBridge(S)
   mgCo(t,'praise');
   try{hjToast(stT(['Minispiel gewonnen','Mini game won'])+': '+mgT(d.t),xp)}catch(e){}
@@ -370,11 +370,11 @@ function mgCardMain(){
  const my=mgMyTurn();
  const stl=S.res?`<span class="obst${S.res=='w'?' me':''}">${esc(S.res=='w'?stT(['Gewonnen','Won'])+' '+'★'.repeat(S.stars||1)+'☆'.repeat(3-(S.stars||1)):S.res=='d'?stT(['Remis','Draw']):stT(['Verloren','Lost']))}</span>`
   :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">'+esc(stT(['Du bist am Zug','Your move']))+'</span>';
- $('onum').textContent='';$('olabel').textContent=T(d.na?.solo?'na.step':'mg.step',{a:S.step.i+1,b:S.step.n});
+ $('onum').textContent='';$('olabel').textContent=T(d.na?.solo?d.na.kind?'re.step':'na.step':'mg.step',{a:S.step.i+1,b:S.step.n});
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
  const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=(d.na?.solo?'':ob)+(d.na?`<p class="naScore" role="status">${esc(naScore(S))}</p>`:'')+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
- extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?d.na?.solo?T('na.go'):T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
+ extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?d.na?.solo?T(d.na.kind?'re.go':'na.go'):T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false
  const own=S.res&&S.bridge!=null&&d.na;$('prepb').classList.toggle('hide',!own)
  if(own)$('prepb').textContent=T('gr.own')

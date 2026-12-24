@@ -126,6 +126,9 @@ Wer am Anfang steht, lernt eine Gewohnheit leichter im Spiel als aus einem Satz.
 | König bleibt im Endspiel stehen | Königsbuffet | den König als Figur benutzen, dem anderen König Felder nehmen |
 | Antwort des Gegners übersehen | Bärenjagd | vor jedem Zug prüfen, womit der andere antworten kann |
 | Schlagabtausch nicht zu Ende gerechnet | Zwei gegen eine | eine Figur deckt die andere |
+| König nicht an den Rand gedrängt | Fang den König | ihm Reihe um Reihe wegnehmen, ohne die Dame zu verlieren |
+| Freibauer blieb stehen | Acht gegen einen | Bauern laufen lassen, die einander decken |
+| König holt den Freibauern nicht ein | Königslauf | dem anderen König den Weg versperren |
 
 Ist ein Spiel in der Reise noch nicht frei, kommt das nächste passende.
 

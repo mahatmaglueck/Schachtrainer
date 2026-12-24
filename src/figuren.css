@@ -8,15 +8,15 @@
 @media(prefers-color-scheme:dark){:root:not(.th-light)[data-pieces=klar],:root:not(.th-light) [data-pieces=klar]{--light:#d4cab8;--dark:#8b7f6e;--b-last:#e6b52e80;--b-sel:#2f7d4f8c;--b-err:#c0392b8c;}}
 :root.th-dark[data-pieces=bauernhain],:root.th-dark [data-pieces=bauernhain]{--light:#d3c5a0;--dark:#74835e;--b-last:#ffcf1f80;--b-sel:#2a6f9e8c;--b-err:#c0392b8c;}
 @media(prefers-color-scheme:dark){:root:not(.th-light)[data-pieces=bauernhain],:root:not(.th-light) [data-pieces=bauernhain]{--light:#d3c5a0;--dark:#74835e;--b-last:#ffcf1f80;--b-sel:#2a6f9e8c;--b-err:#c0392b8c;}}
-.cg-wrap piece.white.king,.pc.w.pk,.mb b.w.pk{background-image:var(--pc-wk)}
-.cg-wrap piece.white.queen,.pc.w.pq,.mb b.w.pq{background-image:var(--pc-wq)}
-.cg-wrap piece.white.rook,.pc.w.pr,.mb b.w.pr{background-image:var(--pc-wr)}
-.cg-wrap piece.white.bishop,.pc.w.pb,.mb b.w.pb{background-image:var(--pc-wb)}
-.cg-wrap piece.white.knight,.pc.w.pn,.mb b.w.pn{background-image:var(--pc-wn)}
+.cg-wrap piece.white.king,.pc.w.pk,.mb b.w.pk,.cgb cg-board square.re-wk{background-image:var(--pc-wk)}
+.cg-wrap piece.white.queen,.pc.w.pq,.mb b.w.pq,.cgb cg-board square.re-wq{background-image:var(--pc-wq)}
+.cg-wrap piece.white.rook,.pc.w.pr,.mb b.w.pr,.cgb cg-board square.re-wr{background-image:var(--pc-wr)}
+.cg-wrap piece.white.bishop,.pc.w.pb,.mb b.w.pb,.cgb cg-board square.re-wb{background-image:var(--pc-wb)}
+.cg-wrap piece.white.knight,.pc.w.pn,.mb b.w.pn,.cgb cg-board square.re-wn{background-image:var(--pc-wn)}
 .cg-wrap piece.white.pawn,.pc.w.pp,.mb b.w.pp{background-image:var(--pc-wp)}
-.cg-wrap piece.black.king,.pc.b.pk,.mb b.b.pk{background-image:var(--pc-bk)}
-.cg-wrap piece.black.queen,.pc.b.pq,.mb b.b.pq{background-image:var(--pc-bq)}
-.cg-wrap piece.black.rook,.pc.b.pr,.mb b.b.pr{background-image:var(--pc-br)}
-.cg-wrap piece.black.bishop,.pc.b.pb,.mb b.b.pb{background-image:var(--pc-bb)}
-.cg-wrap piece.black.knight,.pc.b.pn,.mb b.b.pn{background-image:var(--pc-bn)}
+.cg-wrap piece.black.king,.pc.b.pk,.mb b.b.pk,.cgb cg-board square.re-bk{background-image:var(--pc-bk)}
+.cg-wrap piece.black.queen,.pc.b.pq,.mb b.b.pq,.cgb cg-board square.re-bq{background-image:var(--pc-bq)}
+.cg-wrap piece.black.rook,.pc.b.pr,.mb b.b.pr,.cgb cg-board square.re-br{background-image:var(--pc-br)}
+.cg-wrap piece.black.bishop,.pc.b.pb,.mb b.b.pb,.cgb cg-board square.re-bb{background-image:var(--pc-bb)}
+.cg-wrap piece.black.knight,.pc.b.pn,.mb b.b.pn,.cgb cg-board square.re-bn{background-image:var(--pc-bn)}
 .cg-wrap piece.black.pawn,.pc.b.pp,.mb b.b.pp{background-image:var(--pc-bp)}

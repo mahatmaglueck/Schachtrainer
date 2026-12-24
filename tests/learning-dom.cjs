@@ -3324,7 +3324,7 @@ function checkAtlas(w,lang){
  // Der Held führt direkt in die Geschichte
  q('#hjAtlas .stop.hero').click()
  assert.equal(run('HJ.open'),'dorf')
- assert.deepEqual([...w.document.querySelectorAll('#hview [data-td^=mini-]')].map(b=>b.dataset.td.slice(5)),['bauern','kuchen','baeren','koenig'])
+ assert.deepEqual([...w.document.querySelectorAll('#hview [data-td^=mini-]')].map(b=>b.dataset.td.slice(5)),['bauern','kuchen','baeren','koenig','lauf','kaefig','mauer'])
  // Erststart: Geschichte zuerst, Zurück verbraucht sie nicht, „Ans Brett“ markiert sie als gesehen
  run('if(HJ.s.mg)delete HJ.s.mg.bauern')
  q('#hview [data-td=mini-bauern]').click()

@@ -460,6 +460,7 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 | Stand oder Menge | Zahl |
 | Person oder Episode | Porträt oder Szene |
 | Naschspiel | Figur, mit der du spielst, klein dazu Kuchen oder Bärchen |
+| Rennen und Jagen | die Figuren, um die es geht, klein dazu eine Fahne |
 
 - Alle gezeichneten Bilder sitzen im selben ruhigen Kreis (`biArt`, `.tdBild`): 46 Prozent der Kachel, feine Linien aus `icon()`, nur die Farben der App. Keine großen, bunten oder comichaften Zeichnungen (Wunsch von René).
 - Das kleine Merkmal am Kreis wiederholt nie das Zeichen in der Mitte.
@@ -480,6 +481,13 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 - Zurückblättern gibt es hier nicht, die Stücke stehen in keiner Stellungsangabe.
 - Spielideen sind frei. Texte, Zeichnungen, Figuren, Namen und Aufstellungen aus Büchern übernehmen wir nicht.
 - Einstieg ist die Reihe „Minispiele“ in der Reise. Dazu kommt die Empfehlung des Trainers auf der Seite eines Grundsatzes und, bis etwa 1000 Elo, auf der Ergebniskarte. Beide führen zurück, woher du kamst, und beide sind nie golden.
+
+### Rennen und Jagen
+
+- Acht Minispiele mit normalen Figurenzügen und eigenem Ziel (`42d-rennen.js`), über dieselben Haken wie die Naschspiele. Gegeneinander: Königslauf, Fang den König, Acht gegen einen, Schaf und Wolf, Zwei Jäger. Allein: Um die Mauer, Alle an ihren Platz, Seitenwechsel.
+- Die Zielreihe ist golden umrandet, wenn man selbst dorthin will, und rot, wenn der Gegner dort nicht ankommen darf. Beim Sortieren zeigt jedes Zielfeld blass die Figur, die dorthin gehört. Außerhalb des Spielfelds tritt das Brett zurück, Mauern gibt es nur bei „Um die Mauer“.
+- Jede Aufstellung ist gemessen, nicht geschätzt: Wer gut spielt, kann gegen jeden Gegner gewinnen. Der Königslauf ist vollständig ausgerechnet und startet nur aus Stellungen, in denen Geradeauslaufen gegen gutes Spiel nicht reicht. Bei den Aufgaben allein ist der kürzeste Weg ausgerechnet (`rePar`).
+- Nach dem Ende sagt der Trainer in einem Satz, worauf es ankommt.
 
 ### Ein Profil für alle
 

@@ -12,7 +12,7 @@ const RULES=[
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
  [/^(free-(auto|endspiel|gegner)|lernpfad|lpStart|classRule|moves-gm|speed|daily|week|invite|plat-|plus|course)$|^plat-/,'zeichen'],
  [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n)$/,'zahl'],
- [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],
+ [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|coach|dev|vg-learn|mini-)/,'portrait'],
  [/^friend-/,'buchstabe'],
  [/^(nar-|ev-|ch-|diary|more$)/,'szene']
@@ -68,7 +68,7 @@ async function one(browser,out,width,height,theme){
   assert.deepEqual(await p.evaluate(()=>ENDG.map(e=>biEnd(e.fen).figs.join())),['wq,bk','wr,bk','wr,wr','wp,bk','bk,wp','wr,wp','br,wr'])
   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trAllW .tdBild')].filter(a=>{const r=a.getBoundingClientRect();return[...a.children].some(c=>{const q=c.getBoundingClientRect();return q.left<r.left-1||q.right>r.right+1||q.top<r.top-1||q.bottom>r.bottom+1||!q.width})}).length),0)
   // Beim Kraftbauern unterscheidet nur das kleine Zeichen die Fehlerart: vier verschiedene, keins davon das Merkmal einer anderen Bildart.
-  assert.equal(await p.evaluate(()=>new Set([...Object.values(BI_MIST),...Object.values(BI_MARK)]).size),7,'Fehlerarten sind am Zeichen unterscheidbar')
+  assert.equal(await p.evaluate(()=>new Set([...Object.values(BI_MIST),...Object.values(BI_MARK)]).size),8,'Fehlerarten sind am Zeichen unterscheidbar')
   // Ruhig statt laut: Der Kreis nimmt höchstens die halbe Kachel ein, genau wie bei den übrigen Zeichen, und trägt keine eigenen Farben.
   const calm=await p.evaluate(()=>[...document.querySelectorAll('#trAllW .tdBild')].map(a=>[a.querySelector('.biK').getBoundingClientRect().width/a.getBoundingClientRect().width,/#[0-9a-f]{3}/i.test(a.innerHTML)]))
   assert.ok(calm.length>=6);assert.deepEqual(calm.filter(([w,c])=>w<.35||w>.5||c),[],'Zeichen zu groß oder zu bunt')
