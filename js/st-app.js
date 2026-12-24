@@ -6124,7 +6124,7 @@ function hjProAll(){const n=esc(hjName());return[
    vo ist die Nummer der Aufnahme und bleibt je Szene gleich. */
 function hjProScenes(){
  const all=hjProAll().map((x,i)=>({...x,vo:'pro'+(i+1)}))
- if(HJP.run==='start')return[all[0],all[1],{img:'dorf2',t:T('start.title'),p:[esc(T('start.ask')),esc(T('start.calm'))],btn:T('start.go')+' ›',later:hjProT('Später','Later'),go:()=>{startSeen();lpProbeGo()},pass:()=>{startSeen();tdGoPlan()}}]
+ if(HJP.run==='start')return[all[0],all[1],{img:'dorf2',t:T('start.title'),p:[esc(T('start.ask')),esc(T('start.calm'))],btn:T('start.go')+' ›',later:hjProT('Später','Later'),go:()=>{startSeen();lpProbeGo()},pass:()=>{startSeen();if(view==='held')hjRender();else tdGoPlan()}}]
  if(HJP.run==='door')return[all[5]]
  if(HJP.run==='end'){
   const p=lpLoad().probe||{}
@@ -6231,7 +6231,8 @@ function hjRender(){
  // Vor dem Entfernen der Karte ablesen, sonst rutscht die Seite um ihre Höhe.
  const top=window.scrollY
  JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
- if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0,HJ.s.pro0?'door':'all')},300)}
+ // Auch hier erst, wenn der Spielstand da ist. hjOpen zeichnet danach neu.
+ if((HJ.synced||!window.__SERVER)&&view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0,HJ.s.pro0?'door':startNew()?'start':'all')},300)}
  const el=$('hview');if(!el)return;
  // Nachgeladene Daten zeichnen neu. Der Fokus bleibt auf derselben Karte.
  const td=el.querySelector('[data-td]:focus')?.dataset.td

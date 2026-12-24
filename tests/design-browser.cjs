@@ -661,7 +661,8 @@ return''});if(r)issues.push(r)}
 }
 // Echter Prolog mit frischem Stand: kein abgeschlossener Prolog, keine Kapitel, keine erzwungene Freischaltung.
 async function prologue(browser,width,height,theme){
- seed({state:{lm:{},endg:{}},hero:{trainDays:{},xp:0,done:{},stgV:1,stg:0}})
+ // Alle Szenen mit Rundgang sieht, wer schon trainiert hat und die Reise zum ersten Mal öffnet. Den Anfang für Neue prüft start-browser.cjs.
+ seed({state:{lm:{},endg:{}},hero:{trainDays:{[Math.floor(Date.now()/864e5)-2]:1},xp:0,done:{},stgV:1,stg:0}})
  const page=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE',timezoneId:'Europe/Berlin'})
  page.setDefaultTimeout(7000)
  const tag='prolog-'+width+'x'+height+'-'+theme

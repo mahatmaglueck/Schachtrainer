@@ -76,7 +76,7 @@ module.exports=async function feedback(browser,out){
    assert.deepEqual(await p.evaluate(()=>[game.history().join(' '),CO.wait,document.querySelectorAll('#cobtns button').length]),['e4 e5',false,0])
 
    // 4 · Prolog-Brett: Buchstaben und Zahlen mittig an ihren Feldern
-   await p.evaluate(()=>{HJ.s.pro=false;goTab('held')});await p.locator('#hjpro #hjpnext').click();await p.locator('#hjpboard cg-board').waitFor()
+   await p.evaluate(()=>{goTab('held');hjProlog(0)});await p.locator('#hjpro #hjpnext').click();await p.locator('#hjpboard cg-board').waitFor()
    const offset=()=>p.evaluate(()=>{
     const el=document.querySelector('#hjpboard'),b=el.querySelector('cg-board').getBoundingClientRect(),u=b.width/8,d=[]
     for(const c of el.querySelectorAll('coords.files coord')){const r=c.getBoundingClientRect();d.push(Math.abs(r.left+r.width/2-b.left-u*(c.textContent.toLowerCase().charCodeAt(0)-96.5)),r.top<b.bottom-1?99:0)}
