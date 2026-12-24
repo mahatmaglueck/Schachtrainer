@@ -673,6 +673,498 @@ turmalin: [quietly] Remis? Nein, ich spiele weiter.
 [turmalin-k0545eff8]
 turmalin: [quietly] Ha! Diesmal war ich schneller.
 
+[frostine-k337ef336]
+frostine: [coolly] Viel Glück – du wirst es brauchen.
+
+[frostine-k922fb41d]
+frostine: [coolly] Auf ein gutes Spiel!
+
+[frostine-k6dc3cf39]
+frostine: [coolly] Na dann, zeig mal, was du kannst.
+
+[frostine-k6f4c1398]
+frostine: [coolly] Matt! Gut gespielt – aber nicht gut genug.
+
+[frostine-k11550b9c]
+frostine: [coolly] Das war's. Revanche?
+
+[frostine-k92678ac0]
+frostine: [coolly] Glückwunsch, das hast du dir verdient.
+
+[frostine-k4f6dbd16]
+frostine: [coolly] Okay, du warst heute besser.
+
+[frostine-k01fcc3dc]
+frostine: [coolly] Remis – fair ist fair.
+
+[frostine-kdda61382]
+frostine: [coolly] Unentschieden. Nächstes Mal gewinne ich.
+
+[frostine-kc1d3a0a0]
+frostine: [coolly] Schach!
+
+[frostine-k0d3f58ad]
+frostine: [coolly] Pass auf deinen König auf.
+
+[frostine-kfb58e76f]
+frostine: [coolly] Schach – und jetzt?
+
+[frostine-k473b16fc]
+frostine: [coolly] Hm, das war frech.
+
+[frostine-k80e87a9a]
+frostine: [coolly] Kein Problem, mein König läuft gern.
+
+[frostine-kf52c66b9]
+frostine: [coolly] Erst mal in Sicherheit bringen.
+
+[frostine-k4cb4d40b]
+frostine: [coolly] Rochade – mein König macht Urlaub.
+
+[frostine-k16a63abd]
+frostine: [coolly] Neue Dame! Wer hat die bestellt?
+
+[frostine-ka06c4954]
+frostine: [coolly] Aus Bauer wird Dame.
+
+[frostine-k08dedb38]
+frostine: [coolly] Ein Bauer mehr – kleine Dinge zählen.
+
+[frostine-kdf786945]
+frostine: [coolly] Ach, nur ein Bauer.
+
+[frostine-k074f4549]
+frostine: [coolly] Danke für den Springer!
+
+[frostine-k75a667ac]
+frostine: [coolly] Mein Springer! Das tut weh.
+
+[frostine-kc7e1548e]
+frostine: [coolly] Den Läufer nehme ich gern.
+
+[frostine-k5fab2069]
+frostine: [coolly] Mein schöner Läufer …
+
+[frostine-k733eaf9c]
+frostine: [coolly] Ein ganzer Turm? Sehr großzügig!
+
+[frostine-k094aae77]
+frostine: [coolly] Autsch, mein Turm!
+
+[frostine-kfc629a39]
+frostine: [coolly] Deine Dame? Danke, die nehme ich!
+
+[frostine-k34f48029]
+frostine: [coolly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[frostine-kd5c3a578]
+frostine: [coolly] Springer springen, wo andere nicht hinkommen.
+
+[frostine-ke5615209]
+frostine: [coolly] Die Dame regelt das.
+
+[frostine-ka4790615]
+frostine: [coolly] Mein König macht einen kleinen Spaziergang.
+
+[frostine-k1709bc1d]
+frostine: [coolly] Die Dame so früh? Mutig!
+
+[frostine-kec3bb441]
+frostine: [coolly] Der Klassiker.
+
+[frostine-k7cc0b80c]
+frostine: [coolly] Damenbauer – solide.
+
+[frostine-k388a5c15]
+frostine: [coolly] Oha, gleich auf Angriff?
+
+[frostine-kd32d13d7]
+frostine: [coolly] Schon wieder? Wir spielen weiter.
+
+[frostine-k53cd7b18]
+frostine: [coolly] Remis? Moment, ich schau mal …
+
+[frostine-k0c13fa81]
+frostine: [coolly] Remis? Wir haben doch gerade erst angefangen!
+
+[frostine-kbc510e33]
+frostine: [coolly] Remis? Nicht mit mir – ich stehe besser!
+
+[frostine-kc6b5677a]
+frostine: [coolly] Remis? Nein, ich spiele weiter.
+
+[frostine-k39391f04]
+frostine: [coolly] Ha! Diesmal war ich schneller.
+
+[paul-k4f5ed808]
+paul: [calmly] Viel Glück – du wirst es brauchen.
+
+[paul-ka673079f]
+paul: [calmly] Auf ein gutes Spiel!
+
+[paul-k67ba5aa3]
+paul: [calmly] Na dann, zeig mal, was du kannst.
+
+[paul-k8afa9186]
+paul: [calmly] Matt! Gut gespielt – aber nicht gut genug.
+
+[paul-k99636bae]
+paul: [calmly] Das war's. Revanche?
+
+[paul-kb540a5fe]
+paul: [calmly] Glückwunsch, das hast du dir verdient.
+
+[paul-k716df104]
+paul: [calmly] Okay, du warst heute besser.
+
+[paul-kca757142]
+paul: [calmly] Remis – fair ist fair.
+
+[paul-k8823d748]
+paul: [calmly] Unentschieden. Nächstes Mal gewinne ich.
+
+[paul-k30446d8e]
+paul: [calmly] Schach!
+
+[paul-kbe2ab4f7]
+paul: [calmly] Pass auf deinen König auf.
+
+[paul-kb4a29fed]
+paul: [calmly] Schach – und jetzt?
+
+[paul-kc4fd5106]
+paul: [calmly] Hm, das war frech.
+
+[paul-k647afb0c]
+paul: [calmly] Kein Problem, mein König läuft gern.
+
+[paul-kd465a943]
+paul: [calmly] Erst mal in Sicherheit bringen.
+
+[paul-kb3c6ee81]
+paul: [calmly] Rochade – mein König macht Urlaub.
+
+[paul-kf369d273]
+paul: [calmly] Neue Dame! Wer hat die bestellt?
+
+[paul-k7ec6eeca]
+paul: [calmly] Aus Bauer wird Dame.
+
+[paul-kcd235c3e]
+paul: [calmly] Ein Bauer mehr – kleine Dinge zählen.
+
+[paul-kbf82b61b]
+paul: [calmly] Ach, nur ein Bauer.
+
+[paul-ke9a3739b]
+paul: [calmly] Danke für den Springer!
+
+[paul-k4b5d5fea]
+paul: [calmly] Mein Springer! Das tut weh.
+
+[paul-k94184168]
+paul: [calmly] Den Läufer nehme ich gern.
+
+[paul-ke5255bfb]
+paul: [calmly] Mein schöner Läufer …
+
+[paul-kb6e9c7aa]
+paul: [calmly] Ein ganzer Turm? Sehr großzügig!
+
+[paul-kf898806d]
+paul: [calmly] Autsch, mein Turm!
+
+[paul-k367c590b]
+paul: [calmly] Deine Dame? Danke, die nehme ich!
+
+[paul-kd19fa3db]
+paul: [calmly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[paul-k2701b8ee]
+paul: [calmly] Springer springen, wo andere nicht hinkommen.
+
+[paul-kc0d7a987]
+paul: [calmly] Die Dame regelt das.
+
+[paul-ka78128c7]
+paul: [calmly] Mein König macht einen kleinen Spaziergang.
+
+[paul-k90822203]
+paul: [calmly] Die Dame so früh? Mutig!
+
+[paul-k276bab13]
+paul: [calmly] Der Klassiker.
+
+[paul-k54dbee3a]
+paul: [calmly] Damenbauer – solide.
+
+[paul-kf8def443]
+paul: [calmly] Oha, gleich auf Angriff?
+
+[paul-k2e1f44a1]
+paul: [calmly] Schon wieder? Wir spielen weiter.
+
+[paul-ka263ce66]
+paul: [calmly] Remis? Moment, ich schau mal …
+
+[paul-ke14e8fff]
+paul: [calmly] Remis? Wir haben doch gerade erst angefangen!
+
+[paul-k7fe80139]
+paul: [calmly] Remis? Nicht mit mir – ich stehe besser!
+
+[paul-k1192ed7c]
+paul: [calmly] Remis? Nein, ich spiele weiter.
+
+[paul-kdf4eb166]
+paul: [calmly] Ha! Diesmal war ich schneller.
+
+[kasimir-k0d959340]
+kasimir: [playfully] Viel Glück – du wirst es brauchen.
+
+[kasimir-ka0f83f57]
+kasimir: [playfully] Auf ein gutes Spiel!
+
+[kasimir-k5096c69b]
+kasimir: [playfully] Na dann, zeig mal, was du kannst.
+
+[kasimir-kdaa2f81e]
+kasimir: [playfully] Matt! Gut gespielt – aber nicht gut genug.
+
+[kasimir-k043019e6]
+kasimir: [playfully] Das war's. Revanche?
+
+[kasimir-k287a4d96]
+kasimir: [playfully] Glückwunsch, das hast du dir verdient.
+
+[kasimir-k0052253c]
+kasimir: [playfully] Okay, du warst heute besser.
+
+[kasimir-k45e90b5a]
+kasimir: [playfully] Remis – fair ist fair.
+
+[kasimir-k71bae870]
+kasimir: [playfully] Unentschieden. Nächstes Mal gewinne ich.
+
+[kasimir-k2706f1b6]
+kasimir: [playfully] Schach!
+
+[kasimir-k616091ef]
+kasimir: [playfully] Pass auf deinen König auf.
+
+[kasimir-k38b85375]
+kasimir: [playfully] Schach – und jetzt?
+
+[kasimir-kf10b6c2e]
+kasimir: [playfully] Hm, das war frech.
+
+[kasimir-kdb4dcb64]
+kasimir: [playfully] Kein Problem, mein König läuft gern.
+
+[kasimir-kc55f258b]
+kasimir: [playfully] Erst mal in Sicherheit bringen.
+
+[kasimir-kac4e6aa9]
+kasimir: [playfully] Rochade – mein König macht Urlaub.
+
+[kasimir-k80b4a67b]
+kasimir: [playfully] Neue Dame! Wer hat die bestellt?
+
+[kasimir-k523bd672]
+kasimir: [playfully] Aus Bauer wird Dame.
+
+[kasimir-kb7c3f9e6]
+kasimir: [playfully] Ein Bauer mehr – kleine Dinge zählen.
+
+[kasimir-kfe086843]
+kasimir: [playfully] Ach, nur ein Bauer.
+
+[kasimir-k95b5c333]
+kasimir: [playfully] Danke für den Springer!
+
+[kasimir-k2afa6aa2]
+kasimir: [playfully] Mein Springer! Das tut weh.
+
+[kasimir-k755cd540]
+kasimir: [playfully] Den Läufer nehme ich gern.
+
+[kasimir-k658be403]
+kasimir: [playfully] Mein schöner Läufer …
+
+[kasimir-k3ec61b22]
+kasimir: [playfully] Ein ganzer Turm? Sehr großzügig!
+
+[kasimir-kc6cc3f45]
+kasimir: [playfully] Autsch, mein Turm!
+
+[kasimir-k704c65a3]
+kasimir: [playfully] Deine Dame? Danke, die nehme ich!
+
+[kasimir-kc8a00503]
+kasimir: [playfully] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[kasimir-kb386cef6]
+kasimir: [playfully] Springer springen, wo andere nicht hinkommen.
+
+[kasimir-k90a30a5f]
+kasimir: [playfully] Die Dame regelt das.
+
+[kasimir-k779b823f]
+kasimir: [playfully] Mein König macht einen kleinen Spaziergang.
+
+[kasimir-k8ec929eb]
+kasimir: [playfully] Die Dame so früh? Mutig!
+
+[kasimir-kcc9f5fbb]
+kasimir: [playfully] Der Klassiker.
+
+[kasimir-k3355aa12]
+kasimir: [playfully] Damenbauer – solide.
+
+[kasimir-k2ea2e2ab]
+kasimir: [playfully] Oha, gleich auf Angriff?
+
+[kasimir-kcbb5a7d9]
+kasimir: [playfully] Schon wieder? Wir spielen weiter.
+
+[kasimir-kfbfa218e]
+kasimir: [playfully] Remis? Moment, ich schau mal …
+
+[kasimir-kd601f2d7]
+kasimir: [playfully] Remis? Wir haben doch gerade erst angefangen!
+
+[kasimir-k9b9b08c1]
+kasimir: [playfully] Remis? Nicht mit mir – ich stehe besser!
+
+[kasimir-ke4419494]
+kasimir: [playfully] Remis? Nein, ich spiele weiter.
+
+[kasimir-kbeeedeae]
+kasimir: [playfully] Ha! Diesmal war ich schneller.
+
+[krummbein-ka98f11a8]
+krummbein: [proudly] Viel Glück – du wirst es brauchen.
+
+[krummbein-k9a9bc8ff]
+krummbein: [proudly] Auf ein gutes Spiel!
+
+[krummbein-kf2e961c3]
+krummbein: [proudly] Na dann, zeig mal, was du kannst.
+
+[krummbein-k2f64f5e6]
+krummbein: [laughing] Matt! Gut gespielt – aber nicht gut genug.
+
+[krummbein-k9b4ce80e]
+krummbein: [laughing] Das war's. Revanche?
+
+[krummbein-k0935abde]
+krummbein: [sighs] Glückwunsch, das hast du dir verdient.
+
+[krummbein-kcdde39a4]
+krummbein: [sighs] Okay, du warst heute besser.
+
+[krummbein-ka7252662]
+krummbein: Remis – fair ist fair.
+
+[krummbein-kfd14b328]
+krummbein: Unentschieden. Nächstes Mal gewinne ich.
+
+[krummbein-k29c232ae]
+krummbein: [excited] Schach!
+
+[krummbein-kf2c80397]
+krummbein: [excited] Pass auf deinen König auf.
+
+[krummbein-k5e85530d]
+krummbein: [excited] Schach – und jetzt?
+
+[krummbein-k268c8426]
+krummbein: [surprised] Hm, das war frech.
+
+[krummbein-ka3e9252c]
+krummbein: [surprised] Kein Problem, mein König läuft gern.
+
+[krummbein-kdf0c63a3]
+krummbein: Erst mal in Sicherheit bringen.
+
+[krummbein-kaf0e0961]
+krummbein: Rochade – mein König macht Urlaub.
+
+[krummbein-k208b1213]
+krummbein: Neue Dame! Wer hat die bestellt?
+
+[krummbein-k931566ea]
+krummbein: Aus Bauer wird Dame.
+
+[krummbein-k83e7a69e]
+krummbein: [laughing] Ein Bauer mehr – kleine Dinge zählen.
+
+[krummbein-kc4e8d5fb]
+krummbein: [surprised] Ach, nur ein Bauer.
+
+[krummbein-keefb883b]
+krummbein: [laughing] Danke für den Springer!
+
+[krummbein-kaefcb38a]
+krummbein: [surprised] Mein Springer! Das tut weh.
+
+[krummbein-k6da35308]
+krummbein: [laughing] Den Läufer nehme ich gern.
+
+[krummbein-k3c2a949b]
+krummbein: [surprised] Mein schöner Läufer …
+
+[krummbein-k35296d8a]
+krummbein: [laughing] Ein ganzer Turm? Sehr großzügig!
+
+[krummbein-ka39464cd]
+krummbein: [surprised] Autsch, mein Turm!
+
+[krummbein-k46f08cab]
+krummbein: [laughing] Deine Dame? Danke, die nehme ich!
+
+[krummbein-kec43c27b]
+krummbein: [surprised] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[krummbein-k75b9bb8e]
+krummbein: Springer springen, wo andere nicht hinkommen.
+
+[krummbein-kfbf2bae7]
+krummbein: Die Dame regelt das.
+
+[krummbein-kfe739227]
+krummbein: Mein König macht einen kleinen Spaziergang.
+
+[krummbein-k4304e563]
+krummbein: Die Dame so früh? Mutig!
+
+[krummbein-kf545c8f3]
+krummbein: Der Klassiker.
+
+[krummbein-kfeba68da]
+krummbein: Damenbauer – solide.
+
+[krummbein-k484e82a3]
+krummbein: Oha, gleich auf Angriff?
+
+[krummbein-k2e4eec81]
+krummbein: Schon wieder? Wir spielen weiter.
+
+[krummbein-k8ef62106]
+krummbein: Remis? Moment, ich schau mal …
+
+[krummbein-k48d0d85f]
+krummbein: Remis? Wir haben doch gerade erst angefangen!
+
+[krummbein-k29495f99]
+krummbein: Remis? Nicht mit mir – ich stehe besser!
+
+[krummbein-kadad06dc]
+krummbein: Remis? Nein, ich spiele weiter.
+
+[krummbein-kd044cb46]
+krummbein: [laughing] Ha! Diesmal war ich schneller.
+
 [gustav-kc167970e]
 gustav: [warmly] Viel Glück – du wirst es brauchen.
 
@@ -1225,6 +1717,33 @@ turmalin: [quietly] Du hast gekämpft. Komm wieder – die Tür bleibt offen.
 [turmalin-k6d34f396]
 turmalin: [quietly] Der Turm gehört jetzt auch dir.
 
+[frostine-kadab49ee]
+frostine: [coolly] Wer auf dem Eis einen Fehler macht, rutscht bis ans Ufer!
+
+[frostine-kebc9180e]
+frostine: [coolly] Ausgerutscht! Komm wieder, wenn du festen Stand hast.
+
+[frostine-ke9b7256a]
+frostine: [coolly] Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker!
+
+[paul-kb695d0e4]
+paul: [calmly] Na, gut eingepackt?
+
+[paul-k6d86c96c]
+paul: [calmly] Brrr – dein König hat gefroren. Nächstes Jahr Schal mitbringen!
+
+[paul-ka14575ac]
+paul: [calmly] Warm und sicher. Respekt, kleiner Holzfäller.
+
+[kasimir-k7e8dddfc]
+kasimir: [playfully] Hereinspaziert! Heute wird verrückt gespielt!
+
+[kasimir-k1ee53899]
+kasimir: [playfully] Ta-daa! Verrücktheit siegt!
+
+[kasimir-k809ffab2]
+kasimir: [playfully] Oh! Du bist ja noch verrückter als ich – nämlich vernünftig!
+
 [turmalin-k4089be46]
 turmalin: [quietly] Am Weltschachtag spielt jeder gegen jeden. Auch gegen mich.
 
@@ -1242,6 +1761,15 @@ lotte: [excited] Gewonnen – und ich hab nicht mal die Decke weggelegt!
 
 [lotte-ke642bc91]
 lotte: [sighs] Na gut … ich mach mein Bett. Aber nur heute.
+
+[krummbein-k23a1b5f4]
+krummbein: [proudly] Arrr! Klar zum Entern!
+
+[krummbein-k619c0ab7]
+krummbein: [laughing] Ho-ho! Ab ins Beiboot mit dir, Landratte!
+
+[krummbein-kb8ed63d8]
+krummbein: [sighs] Bei meinem Holzbein … du bist ein echter Seebär!
 
 [lotte-k40c4a28b]
 lotte: [excited] Diesmal komme ich mit meinen Bauern durch!

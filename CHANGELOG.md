@@ -113,6 +113,7 @@
 - Acht neue Minispiele „Rennen und Jagen“: Königslauf, Fang den König, Acht gegen einen, Schaf und Wolf und Zwei Jäger gegen Lotte, Ben, Mira und alle anderen. Allein knobelst du bei Um die Mauer, Alle an ihren Platz und Seitenwechsel.
 - Vier Knobelspiele zum Antippen: versteckte Figuren aufspüren, mit dem Springer jedes Feld besuchen, Figuren friedlich aufstellen und mit wenigen Figuren alles bewachen.
 - Trainer und Gegner sprechen am Brett: Begrüßung, Schach, Schlagen, Sieg und Niederlage, Denkfragen und die Regeln der Minispiele. Einschalten in der Trainerauswahl, nur auf Deutsch.
+- Auch Frostine, Pullunder-Paul, Gaukler Kasimir und Käpt’n Krummbein haben eine eigene Stimme.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
