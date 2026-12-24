@@ -334,7 +334,7 @@ function mgEnd(r,mv){
   t+=' '+(S.up?T('mg.next',{n:S.up.n,e:S.up.elo}):T('mg.top'))
   mgCo(t,'praise');
   try{hjToast(stT(['Minispiel gewonnen','Mini game won'])+': '+mgT(d.t),xp)}catch(e){}
-  try{const sq=mv&&mv.to;if(sq)boardOk($('board'),sq)}catch(e){}}
+  try{const sq=mv&&mv.to;if(sq)boardOk($('board'),sq,'star')}catch(e){}}
  else if(r=='d'){mgSay('draw');mgCo(stT(['Remis – keiner kam durch. Noch eine Runde?','Draw – nobody got through. One more round?']))}
  else{S.say=S.id=='wuerfel'||S.g.in_checkmate()?fillSay(pickOne(sayList(c,'win')),c,null):stT(['Ha! Diesmal war ich schneller.','Ha! I was faster this time.']);
   mgCo({bauern:stT(['{n} war im Rennen schneller. Achte auf freie Bauern und zähle die Züge bis zur letzten Reihe.','{n} was faster in the race. Watch for passed pawns and count the moves to the last rank.']),

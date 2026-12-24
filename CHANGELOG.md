@@ -58,6 +58,8 @@
 - Die Minispiele lesen ihre Einleitung vor.
 - Neu in der Trainerwahl: „Trainer spricht in der Partie“. Lob, Kritik und Schlusswort sind dann zu hören. Standard ist aus, nur auf Deutsch.
 - Fridolin siezt dich jetzt überall.
+- Am Brett sieht man sofort, ob ein Zug stimmt: rotes Kreuz am Zielfeld bei einem falschen Zug, grünes Häkchen bei einem richtigen. Ist die Aufgabe gelöst, bleibt es stehen. Wer sie allein löst, bekommt Sterne.
+- Töne am Brett: Figuren setzen hörbar auf, und jede Schlag-Animation hat ihren eigenen Ton, vom Schnitt des Läufers über die Schritte der Bauernreihe bis zur Schockwelle des Königs. Abschalten kannst du sie in den Einstellungen und bei der Trainerwahl am Brett.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

@@ -55,6 +55,7 @@
 	const motion = $('stp-motion')
 	motion.labels[0].textContent = T('journey.motion')
 	$('stp-zen').labels[0].textContent = T('menu.zen')
+	$('stp-sound').labels[0].textContent = T('sound.board')
 	try {
 		motion.checked = localStorage.getItem('ot-journey-motion') !== '0'
 		motion.disabled = false

@@ -64,12 +64,14 @@ function fxCap(r,by,bd,q){
  if(r.konter)fxFlash(l,b,ART.red59b,.38,560);else if(mine&&lv=='voll')fxFlash(l,b,ART.red59b,.16,480);
  if(q=='??')fxFlash(l,b,ART.grey36,.28,800);
  fxDie(l,vic,cx,cy,w,mine,tier,val);
- const th=inGame&&!mine?fxTheme():'',sc=th=='ice'?ART.sky83:th=='shadow'?ART.grey17:col=='w'?ART.amber94:ART.grey10;
+ const th=inGame&&!mine?fxTheme():'';tonCapture(r,tier,val,Math.round((R.x-fxBoardRect(b,l).x)/w),th==='storm')
+ const sc=th=='ice'?ART.sky83:th=='shadow'?ART.grey17:col=='w'?ART.amber94:ART.grey10;
  if(tier>=2){fxSig(l,b,r.piece,cx,cy,w,tier==3);fxParts(l,cx,cy,tier==3?10:7,{width:w*.28+'px',height:w*.28+'px',background:sc,clipPath:'polygon(50% 0,100% 100%,0 70%)'},w*(tier==3?2:1.4));
   fxParts(l,cx,cy,tier==3?9:5,{width:'13px',height:'13px',background:ART.amber55bb,clipPath:FX_STAR},w*(tier==3?1.8:1.2),1000);if(th=='storm')fxBolt(l,cx,cy,w);if(lv=='voll')fxShake(b);
   if(inGame&&!mine&&val>=5)fxMini('schreck')}
  else if(q=='?'&&lv=='voll'){try{(b.parentElement||b).animate([{transform:'none'},{transform:'translate(-2px,1px)'},{transform:'translate(2px,-1px)'},{transform:'none'}],{duration:300})}catch(x){}}
- fxBadge(l,cx,cy,w,q,q=='!!');
+ // In Aufgaben steht dort schon das Häkchen.
+ if(!b.querySelector(':scope>.cgfx>.cgok'))fxBadge(l,cx,cy,w,q,q=='!!');
  if(inGame&&by=='me'){const qm={'!!':'q_bb','!':'q_b','??':'q_xx','?':'q_x'}[q];try{if(qm)hjAcc(qm);if(r.konter)hjAcc('konter')}catch(x){}}
  if(inGame&&lv=='voll'&&!fxBlitz()&&!game.__fxdr&&((mine&&val>=5&&['','!','!!'].includes(q))||(!mine&&r.captured=='q'&&['!','!!'].includes(q)))){game.__fxdr=1;setTimeout(()=>fxDrama(l,b,r.captured,mine),tier==3?350:150)}}
 /* Drama-Leiste unter dem Brett: letzte Worte, Herzmonitor fällt auf Rot */
@@ -79,7 +81,7 @@ const FX_LAST={de:{me:{q:['Ich habe dich bis hierher beschützt … pass auf den
  en:{me:{q:['I protected you this far … now guard the king.','Without me … you must be strong now.','It was an honour … at your side.'],r:['My walls … held as long as they could.','The file … is yours alone now.','I fall … but the castle still stands.'],n:['I jumped … just not far enough.','My horse … rides on without me.'],b:['I saw the diagonal … just not this one.','My light … goes out.'],p:['I only wanted … to become a queen once.','For the rank!']},
  opp:{q:['No! My queen!','That … that can’t be!'],r:['My rook … that hurts.'],n:['My knight!'],b:['My bishop!'],p:['So what – a pawn.']},
  ch:{lotte:'My queen! She had only just set off!',ben:'That was a sacrifice! … wasn’t it?',mira:'That … was not planned.',kai:'Thunder and lightning – my queen!',vera:'Hm. One more detour.',turm:'Remarkable.',frost:'My ice … is breaking.',schatten:'…'}}};
-function fxDrama(l,b,v,mine){try{hjAcc(mine?'dramaLoss':'dramaWin')}catch(x){}const T=FX_LAST[HJ_DE()?'de':'en'],pick=a=>a[Math.floor(Math.random()*a.length)];let txt,who='';
+function fxDrama(l,b,v,mine){ton('herz');try{hjAcc(mine?'dramaLoss':'dramaWin')}catch(x){}const T=FX_LAST[HJ_DE()?'de':'en'],pick=a=>a[Math.floor(Math.random()*a.length)];let txt,who='';
  if(mine){txt='„'+pick(T.me[v]||T.me.p)+'“'}else{const c=curChar()||{};txt='„'+((v=='q'&&T.ch[c.id])||pick(T.opp[v]||T.opp.p))+'“';who=c.n||''}
  const B=fxBoardRect(b,l),el=fxEl(l,{left:B.x+'px',top:B.y+B.h+4+'px',width:B.w+'px'},'fxdr');
  el.innerHTML=`<span class="fxdri"><span class="pc ${mine?fxBoardSide(b):(fxBoardSide(b)=='w'?'b':'w')} p${v}"></span></span><span class="fxdrt">${who?`<b>${esc(who)}</b> `:''}${esc(txt)}</span><svg width="46" height="20" viewBox="0 0 46 20" aria-hidden="true"><path d="M0 10 L10 10 L13 3 L16 17 L19 10 L46 10" stroke="var(--art-pine58)" stroke-width="2" fill="none"/></svg>`;

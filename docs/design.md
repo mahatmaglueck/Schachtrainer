@@ -62,6 +62,14 @@ Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der 
 - Sprechblasen am Feld (`coFly`) brechen am Rand der Ansicht um.
 - Geprüft in `tests/rueckmeldung-browser.cjs`, jede Messung mit Gegenprobe.
 
+**Moment am Brett (ab 1.89.0)**
+
+- Ein Zeichen am Zielfeld, nie nur Farbe: `boardNo` rot mit Kreuz (1,6 s), `boardOk` grün mit Häkchen (1 s). Ist die Aufgabe gelöst (`'done'`), bleibt das Häkchen bis zur nächsten Stellung stehen. Sterne (`'star'`) gibt es nur ohne Hilfe und ohne Fehlversuch und nur bei vollen Effekten.
+- Kein Kreuz, wo die App nicht „falsch“ sagt: Strategiefragen, Großmeisterzüge und Schlagkarten, auf denen der Rückschlag zu sehen ist.
+- Töne entstehen in `37b-toene.js` im Browser, ohne Klangdateien. Jeder gehört zu einem Bild: Aufsetzen am Ende des Gleitens (gezogene Figuren sofort), Treffer mit `fxDie`, dazu ab Stufe 2 der Ton der Signatur in `fxSig` (Läufer Schnitt, Bauer Schritte der Reihe, Turm Druckstöße, Springer Hufe, Dame Strahlen, König Schockwelle) und die Explosion der Splitter. Wer eine Animation ändert, passt Dauer und stärksten Moment des Tons mit an.
+- Zurückblättern und Sprünge in eine andere Stellung sind still. Spricht eine Figur, treten die Töne zurück. Bei „Dezent“ und „Aus“ bleiben nur Aufsetzen, Treffer und Ergebnis.
+- Eigener Schalter „Töne am Brett“ (`ot-sound`, Standard an) in den persönlichen Einstellungen und bei der Trainerwahl am Brett. Geprüft in `tests/toene-browser.cjs`.
+
 **Strategiekarten**
 
 Einstieg über die Kachel Lernkarten, gleiche Brettansicht und Werkzeugleiste. „Tipp“ öffnet eine Frage mit einem Eingabefeld für Feld oder Zug. Das Feld dafür steht unter der Werkzeugzeile. Nach der Eingabe schließt es, das Feld ist am Brett eingekreist. Danach heißt die Taste „Lösung“. Ein Fehlversuch markiert das Feld und begründet es. Leitsatz und Erklärung stehen nach der Lösung vollständig da, ohne „mehr“. Bei Feldfragen sind Züge gesperrt. In die App kommen nur Karten aus `lernkarten/freigabe.txt`.

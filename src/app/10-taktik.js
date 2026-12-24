@@ -165,6 +165,7 @@ function lpRuleMiss(r){
  TC.help=true
  TC.reply=hit&&{fen:TC.g.fen(),line:hit.line}
  // Entwickelt, aber vor den eigenen d-Bauern gestellt: Der Grund ist wichtiger als „noch nicht“.
+ boardNo($('board'),r.u.slice(2,4))
  const block=r.mv.piece==='b'&&TC.g.get('d'+(r.mv.color==='w'?2:7))?.type==='p'&&r.mv.to==='d'+(r.mv.color==='w'?3:6)
  TC.msg=esc(loss||T(block?'lp.blockd':'lp.notyet',{m:de(r.mv.san)}))+'<br>'+esc(tacPrompt())
  draw()
@@ -197,7 +198,7 @@ function mentorClue(g,want,id){
  return ''
 }
 function tacChips(){let h=[],mc='';try{h=JSON.parse(ls.get('ot-tdh','[]'))||[]}catch(e){stErr(e)}try{mc=hjMisChip(TC.own?'own':'tac')}catch(e){}
- return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.slice().reverse().map(d=>`<span class="tdc ${d>0?'up':d<0?'dn':''}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
+ return`<span class="tdh">${mc?`<span class="tdc mis">${icon('book')} ${esc(mc)}</span>`:''}${h.filter(d=>d).reverse().map(d=>`<span class="tdc ${d>0?'up':'dn'}">${d>0?'+':''}${d}</span>`).join('')}</span>`}
 // Gestrichelt der versuchte Zug, rot die Antwort. Nur solange dieselbe Stellung offen ist.
 function tacReplyMarks(){
  if(TC.state!=='try'||!TC.reply||TC.reply.fen!==TC.g.fen())return []
@@ -320,22 +321,28 @@ function tacAttempt(r){
  }
  if(card?.id<=6&&!card.privateCard){
   const valid=m&&m.piece==='rbnpqk'[TC.p.lp.id-1]&&m.to===want.slice(2,4)
-  if(!valid){TC.help=true;TC.msg=esc(T('skill.retry'))+' · '+tacPrompt();draw();return}
+  if(!valid){TC.help=true;boardNo($('board'),r.u.slice(2,4));TC.msg=esc(T('skill.retry'))+' · '+tacPrompt();draw();return}
   TC.sol[TC.step]=r.u;mvUci(TC.g,r.u);TC.step++;tacDone(true);return
  }
- if(r.u===want||mate&&!card?.answers){TC.mark=null;mvUci(TC.g,mate?r.u:want);setTimeout(()=>boardOk($('board'),(mate?r.u:want).slice(2,4)),30);TC.step++;TC.arrow=null;hintSq=null;
+ if(r.u===want||mate&&!card?.answers){TC.mark=null;mvUci(TC.g,mate?r.u:want);TC.step++;TC.arrow=null;hintSq=null;
   if(TC.step>=TC.sol.length||mate){tacDone(true);return}
+  boardYes($('board'),want.slice(2,4))
   TC.msg='Richtig! Weiter …';TC.busy=true;draw();const serial=TC.request;setTimeout(()=>{if(mode!='tactic'||TC.request!==serial)return;TC.busy=false;mvUci(TC.g,TC.sol[TC.step]);TC.step++;TC.hintStage=0;TC.msg='Und jetzt?';draw()},500);return}
  if(card?.strategy)return strategyMiss()
  if(card?.rule!=null&&!card.pace)return lpRuleMiss(r)
  if(card?.privateCard){
-  TC.help=true;TC.msg=esc(T('open.unclear')+' · '+T('think.'+tdMethod().id));draw();return
+  boardNo($('board'),r.u.slice(2,4));TC.help=true;TC.msg=esc(T('open.unclear')+' · '+T('think.'+tdMethod().id));draw();return
  }
  if(TC.p&&TC.p.own){TC.busy=true;TC.msg=T('own.check');draw();const serial=TC.request,fen=TC.g.fen(),me=TC.g.turn(),a=new Chess(fen),b=new Chess(fen);mvUci(a,r.u);mvUci(b,want);
   Promise.all([evalPos(a.fen(),300),evalPos(b.fen(),300)]).then(([ea,eb])=>{if(TC.request!==serial)return;TC.busy=false;if(mode!='tactic'||!TC.p||!TC.p.own)return;
    if(ea&&eb&&ea.src!='keine'&&pov(eb,me)-pov(ea,me)<.08){mvUci(TC.g,r.u);TC.step=TC.sol.length;TC.alt=true;tacDone(true);return}
    tacMiss(r)});return}
  tacMiss(r)
+}
+// Gelöst: Häkchen am Feld des eigenen letzten Zuges, Sterne nur ohne Hilfe und ohne Fehlversuch.
+function tacMark(){
+ const m=TC.vh.filter(m=>m.c===TC.me).at(-1)
+ if(m)boardYes($('board'),m.u.slice(2,4),TC.help||TC.hinted?'done':'star')
 }
 // Fehlversuch: zuerst die Antwort des Gegners nennen und am Brett zeigen. Die Frage der Lehrperson folgt nur, wenn es keine gibt.
 function tacMiss(r){
@@ -347,6 +354,7 @@ function tacMiss(r){
  const lead=coached?(near&&coach().id!=='fridolin'?near.text:''):(hit||near)?.text||''
  TC.msg=(lead?esc(lead)+' ':'')+(coached?mentorRetry(fen,r.u,coach().id):T('own.wrong',{m:de(r.mv.san)}))
  draw()
+ boardNo($('board'),r.u.slice(2,4))
  // Das Trainerbild läge sonst auf dem Pfeil der Antwort.
  if(hit)return cofCancel()
  coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} ist es nicht – nochmal?`,`${r.mv.san} isn't it – again?`)})
@@ -368,7 +376,7 @@ function tacRecord(ok,from){
 async function tacDone(ok,from){
  if(TC.p?.lp){
   if(TC.done)return
-  TC.state=ok?'solved':'show';TC.done=true;tacVInit(from)
+  TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);if(ok)tacMark()
   TC.lpOutcome=lpRecord(TC.p,!ok||TC.help?1:TC.hinted?2:3,!ok?'shown':TC.hinted?'help':TC.help?'retry':'ok')
   if(TC.lpOutcome==='shown')TC.lpOutcome='seen'
   TC.msg=esc(T(TC.p.lp.rule!=null?'lp.why'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
@@ -411,7 +419,7 @@ async function tacDone(ok,from){
  const special=epRun,serial=TC.request
  if(special)epProgress(special,ok)
  try{if(!TC.hinted)thinkCount(ok&&!TC.help,thinkKey(),TC.startFen);hjSave()}catch(e){stErr(e)}
- TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p?.own?'own':'tac',{id:TC.p?.own?TC.p.own.fen+'|'+TC.p.own.pre:TC.p?.id,help:!!(TC.help||TC.hinted),focus:TC.focus,themes:String(TC.p?.themes||'').split(/\s+/).filter(Boolean)})}catch(e){stErr(e)}
+ TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);if(ok)tacMark();try{soDone(ok)}catch(e){stErr(e)}if(ok)try{hjCount(TC.p?.own?'own':'tac',{id:TC.p?.own?TC.p.own.fen+'|'+TC.p.own.pre:TC.p?.id,help:!!(TC.help||TC.hinted),focus:TC.focus,themes:String(TC.p?.themes||'').split(/\s+/).filter(Boolean)})}catch(e){stErr(e)}
  if(TC.p?.own){
   const u=TC.vh.at(-1)?.u
   const comparison=ownCompare(TC.p.own,u)

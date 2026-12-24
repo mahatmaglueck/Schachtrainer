@@ -124,7 +124,7 @@ function lessonTry(u,m,g,c){
    TC.g.undo();TC.g.undo();TC.busy=false
    if(mode==='tactic')draw()
   },1800)
- }else TC.msg=esc(T('class.rook')+' · '+T('think.'+tdMethod().id))
+ }else boardNo($('board'),m.to),TC.msg=esc(T('class.rook')+' · '+T('think.'+tdMethod().id))
  draw()
 }
 function lessonNote(){

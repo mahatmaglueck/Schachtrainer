@@ -51,6 +51,12 @@ style('schachtrainer', 'settings');
 		<span class="settings-hint">Beim Schlagen passiert etwas auf dem Brett, je nachdem wer wen schlägt. Zu Beginn, bei Matt und bei einer Niederlage erscheint dein Gegner mit seiner Stimmung. Ist am Gerät „Bewegung reduzieren“ an, wird „Voll“ automatisch zu „Dezent“.</span>
 	</p>
 
+	<p>
+		<input id="stp-sound" type="checkbox" class="checkbox" data-k="sound" <?php if ($on('sound', '1')) { print_unescaped('checked'); } ?>>
+		<label for="stp-sound">Töne am Brett</label><br>
+		<span class="settings-hint">Ziehen, Schlagen und jede Schlag-Animation haben ihren eigenen Ton. Auch bei ausgeschalteten Effekten hörst du die Züge.</span>
+	</p>
+
 	<h3>Dein Trainer</h3>
 	<p>
 		<input id="stp-coachon" type="checkbox" class="checkbox" data-k="coachOn" <?php if ($coachOn) { print_unescaped('checked'); } ?>>

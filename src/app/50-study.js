@@ -319,10 +319,12 @@ function studyAnswer(u){
   if(!s.help&&!s.entry){thinkCount(false);hjSave()}
   s.help=true;hintSq=null
   s.note=studyMistake(s,u,choice)
+  if(u!=='pass')boardNo($('board'),u.slice(2,4))
   draw();return
  }
  hintSq=null;s.actual=u
  if(u!=='pass'){mvUci(s.g,u);s.alt=s.goal==='mate'&&u!==s.move}
+ if(u!=='pass')boardYes($('board'),u.slice(2,4),!final?'':s.help?'done':'star')
  if(!final){
   mvUci(s.g,s.line[s.step+1]);s.step+=2;s.move=s.line[s.step];s.actual=null;s.tip=0;s.misses=0;s.note='';s.plan=studyPlan();draw();return
  }
