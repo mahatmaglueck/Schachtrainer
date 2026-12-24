@@ -23,6 +23,8 @@ import chess.pgn
 import io
 
 LC0 = os.environ.get("LC0_PATH", "/usr/local/bin/lc0")
+# Nicht „blas“: OpenBLAS sucht sich den Rechenweg nach dem gemeldeten Prozessor aus und greift in manchen virtuellen Maschinen daneben.
+LC0_BACKEND = "eigen"
 MAIA_DIR = os.environ.get("MAIA_DIR", "/opt/maia")
 STOCKFISH = os.environ.get("STOCKFISH_PATH", "/usr/games/stockfish")
 BOOK_PLIES = 24          # Eröffnungsbaum: die ersten 12 Züge
@@ -72,13 +74,15 @@ class Lc0:
         self.lock = asyncio.Lock()
 
     def available(self):
-        """Nicht nur vorhanden, sondern lauffähig. Sonst meldet die Engine Maia, und in Wahrheit springt still Stockfish ein."""
+        """Nicht nur vorhanden: Ein Probezug muss gelingen. Sonst meldet die Engine Maia, und in Wahrheit springt still Stockfish ein."""
         if self.runs is None:
             self.runs = False
-            if os.path.exists(LC0) and os.path.exists(os.path.join(MAIA_DIR, "maia-1500.pb.gz")):
+            w = os.path.join(MAIA_DIR, "maia-1500.pb.gz")
+            if os.path.exists(LC0) and os.path.exists(w):
                 try:
-                    code = subprocess.run([LC0, "--help"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20).returncode
-                    self.runs = code == 0
+                    r = subprocess.run([LC0, "benchmark", f"--weights={w}", f"--backend={LC0_BACKEND}", "--threads=1", "--nodes=1", "--num-positions=1"],
+                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=30)
+                    code, self.runs = r.returncode, r.returncode == 0 and b"bestmove" in r.stdout
                 except (OSError, subprocess.TimeoutExpired) as e:
                     code = e
                 if not self.runs:
@@ -102,7 +106,7 @@ class Lc0:
 
     async def _start(self):
         self.proc = await asyncio.create_subprocess_exec(
-            LC0, "--backend=blas", "--threads=1", stdin=asyncio.subprocess.PIPE,
+            LC0, f"--backend={LC0_BACKEND}", "--threads=1", stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
         await self._send("uci")
         await self._read_until("uciok")

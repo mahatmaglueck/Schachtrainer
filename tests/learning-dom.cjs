@@ -1,5 +1,7 @@
 /* DOM integration test with real packaged scripts and mocked Nextcloud API. Requires jsdom. */
 process.env.TZ||='Europe/Berlin' // Zeitumstellung in den Datumsprüfungen
+// Der Test legt Aufgaben „für heute“ an und dauert ein paar Minuten. Über Mitternacht wäre mittendrin morgen, deshalb kurz vorher abwarten.
+{const now=new Date(),rest=new Date(now).setHours(24,0,0,0)-now;if(rest<5*60000){console.log('Gleich ist Mitternacht, es geht in '+Math.ceil(rest/1000)+' Sekunden weiter');Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,rest+1000)}}
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {JSDOM,VirtualConsole}=require('jsdom');const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[];
 // Synthetisches Beispiel im Chessnut-Format, mit FEN und Zeitstempeln.

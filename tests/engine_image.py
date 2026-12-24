@@ -23,7 +23,8 @@ import urllib.error
 import urllib.request
 
 IMAGE = sys.argv[1] if len(sys.argv) > 1 else sys.exit(__doc__)
-DOCKERFILE = (pathlib.Path(__file__).resolve().parent.parent / "engine/app/Dockerfile").read_text(encoding="utf-8")
+R = pathlib.Path(__file__).resolve().parent.parent
+DOCKERFILE = (R / "engine/app/Dockerfile").read_text(encoding="utf-8")
 APP = {"APP_ID": "schachtrainer_engine", "APP_SECRET": "test-geheim", "APP_VERSION": "1.0.0", "AA_VERSION": "35.0.0",
        "APP_HOST": "0.0.0.0", "NEXTCLOUD_URL": "http://127.0.0.1:9", "APP_PERSISTENT_STORAGE": "/tmp"}
 
@@ -78,25 +79,34 @@ def rechnet(port, c):
     lauf("docker", "exec", c, "python", "health.py")
 
 
-def alter_prozessor():
-    """lc0 rechnet einen Zug auf einem einfachen 64-Bit-Prozessor ohne AVX."""
+def rechne(prozessor, rechenweg):
+    """lc0 rechnet einen Zug auf einem simulierten Prozessor. Rückgabe: der Zug oder None, dazu die Ausgabe."""
     # Ältere Ubuntus nennen das statisch gebundene Programm qemu-x86_64-static. Es muss ohne die Bibliotheken des Images laufen.
     qemu = shutil.which("qemu-x86_64-static") or shutil.which("qemu-x86_64") or sys.exit("qemu-user fehlt")
-    p = subprocess.Popen(["docker", "run", "--rm", "-i", "-v", f"{qemu}:/qemu:ro", "--entrypoint", "/qemu", IMAGE,
-                          "-cpu", "qemu64", "/usr/local/bin/lc0", "--backend=blas", "--threads=1"],
+    # --init: Als erster Prozess im Container überhört qemu sonst den eigenen Absturz und bleibt hängen.
+    p = subprocess.Popen(["docker", "run", "--rm", "-i", "--init", "-v", f"{qemu}:/qemu:ro", "--entrypoint", "/qemu", IMAGE,
+                          "-cpu", prozessor, "/usr/local/bin/lc0", f"--backend={rechenweg}", "--threads=1"],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
-    uhr = threading.Timer(300, p.kill)
+    uhr = threading.Timer(120, p.kill)
     uhr.start()
     p.stdin.write("uci\nsetoption name WeightsFile value /opt/maia/maia-1500.pb.gz\nposition startpos moves e2e4\ngo nodes 1\n")
-    zeilen = []
+    zeilen, zug = [], None
     for z in p.stdout:
         zeilen.append(z.strip())
-        if z.startswith("bestmove"):
+        if zug := re.match(r"bestmove ([a-h][1-8][a-h][1-8])", z):
             break
     uhr.cancel()
     p.kill()
-    assert zeilen and re.match(r"bestmove [a-h][1-8][a-h][1-8]", zeilen[-1]), "\n".join(zeilen[-15:])
-    return zeilen[-1]
+    return zug and zug[1], "\n".join(zeilen[-6:])
+
+
+def prozessoren():
+    """Vom einfachsten 64-Bit-Prozessor (kvm64 ist der Standard vieler älterer virtueller Maschinen) bis zu einem mit AVX2."""
+    weg = re.search(r'^LC0_BACKEND = "(\w+)"', (R / "engine/app/bots.py").read_text(encoding="utf-8"), re.M)[1]
+    for prozessor in ("qemu64", "kvm64", "Nehalem", "Haswell"):
+        zug, ausgabe = rechne(prozessor, weg)
+        print(f"Prozessor {prozessor}: {zug or 'STÜRZT AB'}", flush=True)
+        assert zug, ausgabe
 
 
 def frps(ordner):
@@ -113,7 +123,7 @@ def frps(ordner):
     return subprocess.Popen([ziel, "-c", ziel.parent / "frps.toml"], stdout=subprocess.DEVNULL)
 
 
-print("Alter Prozessor:", alter_prozessor())
+prozessoren()
 with container({**APP, "APP_PORT": "23000"}, "-p", "23000:23000") as c:
     rechnet(23000, c)
 print("Als Nextcloud-App, direkt: Maia spielt")
