@@ -155,16 +155,16 @@ function lpTask(){
 }
 function lpLaunch(t){
  const c=t.cards[t.solved]
- if(!c)return goTab('train')
+ if(!c)return trainingHome().go()
  if(c.own){
   if(HJ.s.chain?.cur===c.own&&chainCur()&&chainNext(chainCur())===c.step){
    chainRun(c.step)
    if(STUDY?.chain)STUDY.chain.lp=c.key
-  }else{tdEvent('lp',{key:c.key});goTab('train')}
+  }else{tdEvent('lp',{key:c.key});trainingHome().go()}
   return
  }
  const row=LP_DECK[c.id]?.find(r=>r[0]===c.key)
- if(!row)return goTab('train')
+ if(!row)return trainingHome().go()
  const [id,fen,moves,rating,kind,answers]=row
  const state=lpLoad(),rec=state.skills[c.id]
  // Im Lernweg der Reise zählt nur, was man allein löst. Eine Karte mit verratenem Zielfeld könnte man dort nicht bestehen.

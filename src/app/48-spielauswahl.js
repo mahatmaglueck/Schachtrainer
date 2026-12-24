@@ -13,6 +13,12 @@ function spColTx(c){return c=='b'?stT(['Schwarz','Black']):c=='r'?stT(['Zufall',
 function spTcTx(tc){return!tc||tc=='off'?spS('ohne Uhr','no clock'):tc}
 function spTcHint(tc){if(!tc||tc=='off')return spS('Ohne Uhr – du hast so viel Zeit, wie du brauchst.','No clock – take as much time as you need.');const[m,s]=tc.split('+');return spS('{m} Minuten plus {s} Sekunden je Zug','{m} minutes plus {s} seconds per move',{m,s})}
 function spCand(){if(chosen())return curChar();const L=allOpp();return L.find(c=>c.id=='lotte'&&spOk(c))||L.find(spOk)||null}
+// Passender Gegner: der zuletzt gewählte, solange er zur eigenen Stärke passt. Sonst der nächste freie aus der Reise.
+function spFit(){
+ const last=spCand(),elo=hjEloShown(),gap=c=>Math.abs(c.elo-elo)
+ if(!elo||chosen()&&last&&(!last.elo||gap(last)<=300))return last
+ return spLists().reise.filter(c=>spOk(c)&&c.elo).sort((a,b)=>gap(a)-gap(b))[0]||last
+}
 function spAv(c,big){return`<span class="oav${big?' big':''}"${hjAv(c.id)}>${esc(c.e)}</span>`}
 
 /* Belegte Einordnung des Gegners: eigene Bilanz, sonst Vergleich mit der eigenen Wertung, sonst nichts. */
@@ -307,6 +313,7 @@ function spResume(){const R=spRaw(),c=R&&spOpp(R.c);if(!spOk(c))return;
  SP.c=R.c;ls.set('ot-char',R.c);side=R.side;if(R.tc)CK.tc=R.tc;SP.resume=R;SP.startMoves=null;
  SPV.y=window.scrollY||0;SPV.res=true;try{setMode('play',true)}finally{SPV.res=false}window.scrollTo(0,0)}
 function spSelEnter(tab){
+ TDL.run=false
  if(SP.look)SP.look()
  vgRestore()
  rnEpoch++;if(mode==='match')tchLeave()
@@ -315,10 +322,16 @@ function spSelEnter(tab){
  if(mode=='match')try{mtStop()}catch(e){stErr(e)}
  reqId++;thinking=false;busy=false;if(CK.iv){clearInterval(CK.iv);CK.iv=null}CK.run=null;
  SPV.sel=true;if(tab)SPV.tab=tab;oTab('spiel',SPV.tab);spSync();renderChars();spPeopleLoad()}
-function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&&!SPV.sel)return rnBack();const y=SPV.y;spSelEnter(SPV.tab);if(SPV.tab==='list'&&spReturn())return;try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
+// Woher die Partie kam: vom Tagesplan, aus einem Duell der Reise oder aus der Auswahl (null)
+function spFrom(){
+ if(TDL.run)return{t:T('today.back'),go:()=>goTab('heute')}
+ const ch=mode==='play'&&game?.__story
+ return ch?{t:T('tab.hero'),go:()=>hjStory(ch)}:null
+}
+function spBack(){if(mode==='gm'&&!SPV.sel)return gmLeave();if(mode==='discuss'&&!SPV.sel)return rnBack();const from=spFrom();if(from)return from.go();const y=SPV.y;spSelEnter(SPV.tab);if(SPV.tab==='list'&&spReturn())return;try{$('sph').focus({preventScroll:true})}catch(e){stErr(e)}window.scrollTo(0,y)}
 function spSync(){const sp=view=='spiel',sel=sp&&SPV.sel;document.body.classList.toggle('spsel',sel);
  $('spcrumb').classList.toggle('hide',!sp||SPV.sel);$('spback').classList.toggle('hide',mode==='lichess'&&lgLive())
- if(sp){if(SPV.sel)bdHeadClear();else bdHead($('spback'))}
+ if(sp){if(SPV.sel)bdHeadClear();else{if(mode==='play')bdBack($('spback'),spFrom()?.t||trRaw('Zur Spielauswahl'));bdHead($('spback'))}}
  if(sp){$('sphead').classList.toggle('hide',!sel);$('sph').textContent=T(SPV.tab==='friends'?'mt.tab':'tab.play');
   if(!sel){$('so-list').classList.toggle('hide',mode=='match'||mode==='discuss'||mode==='gm'||mode==='lichess');$('so-friends').classList.toggle('hide',mode!='match');$('so-add').classList.add('hide')}}
  try{syncTopAction()}catch(e){stErr(e)}}

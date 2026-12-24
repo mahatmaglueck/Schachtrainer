@@ -63,13 +63,13 @@ module.exports=async function play(browser,out){
    assert.ok(await p.evaluate(()=>{const a=document.querySelector('[data-td=bot-vera]');renderChars();return a===document.querySelector('[data-td=bot-vera]')}),'Unveränderte Karten bleiben beim Nachladen dieselben')
    await p.evaluate(()=>{window.__g=SP.games;SP.games=SP.games.slice(0,1);renderChars()})
    assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'bot-vera');assert.equal(await left('spBots'),y0)
-   // 4 · Karte öffnet die Charakterkarte mit „Spielen“ und „Analyse“. Kein Fenster, keine Partie. Zurück genau zur Karte, auch über die Einrichtung.
+   // 4 · Karte öffnet die Charakterkarte mit „Spielen“, „Analyse“ und der Einrichtung. Kein Fenster, keine Partie. Zurück genau zur Karte, auch über die Einrichtung.
    const mark=()=>p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true})),same=async id=>{assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id,'Rückweg zu '+id+' bei '+at);assert.ok(Math.abs(await p.evaluate(()=>scrollY-window.__y))<=1,'Scrollstand nach '+id+' bei '+at)}
    const acts=()=>p.locator('#cpw [data-pract]').evaluateAll(b=>b.map(x=>x.dataset.pract).join())
    await mark();await card('bot-vera').locator('.tdArt').click();await p.locator('#cpw .prHead').waitFor()
-   assert.equal(await acts(),'play,look');assert.deepEqual(await p.evaluate(()=>[SPV.d,view,SPV.sel,document.querySelectorAll('.cedw:not(.hide)').length]),[null,'spiel',true,0])
+   assert.equal(await acts(),'play,look,setup');assert.deepEqual(await p.evaluate(()=>[SPV.d,view,SPV.sel,document.querySelectorAll('.cedw:not(.hide)').length]),[null,'spiel',true,0])
    await p.locator('#cpw .pgBack').first().click();await same('bot-vera')
-   await card('bot-vera').click();await p.locator('#cpw [data-pract=play]').click();assert.deepEqual(await p.evaluate(()=>[SPV.d.c,view,scrollY]),['vera','spiel',0]);await p.locator('#spsetx').click();await same('bot-vera')
+   await card('bot-vera').click();await p.locator('#cpw [data-pract=setup]').click();assert.deepEqual(await p.evaluate(()=>[SPV.d.c,view,scrollY]),['vera','spiel',0]);await p.locator('#spsetx').click();await same('bot-vera')
    await p.locator('#scur [data-sp=setup]').click();await p.locator('#spsetx').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.sp),'setup')
    await mark();await card('more').click();assert.ok(await p.locator('#splisth').isVisible());await p.locator('#spsetx').click();await same('more')
    // 5 · Rivale fragt zuerst, die Absage nimmt ihm den Vorrang

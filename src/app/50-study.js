@@ -266,8 +266,8 @@ function studyCard(){
  const last=s.i+1===s.ids.length
  if(!s.done){
   {extRow(trRaw('Tipp'),T('learn.showsol'),'none');$('prepa').classList.toggle('hide',s.tip>=plan.tips.length);$('prepb').classList.toggle('hide',!s.tip)}
- }else if(offer){extRow(T('learn.extra.go'),T('train.back'),'a')}
- else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):T(s.kind==='retry'&&studyAgainDue().length?'train.next':'train.back')):T('train.next'),'b');$('prepa').classList.add('hide')}
+ }else if(offer){extRow(T('learn.extra.go'),trainingEnd().t,'a')}
+ else{extRow('',last?(exDef(s.kind)?(s.retry?T('learn.test'):exCo(s.kind).n):s.kind==='hoe1'?trRaw('Reise'):s.kind==='retry'&&studyAgainDue().length&&!trainingOn()?T('train.next'):trainingEnd().t):T('train.next'),'b');$('prepa').classList.add('hide')}
  $('prepa').disabled=$('prepb').disabled=false
 }
 // Nach der Grundrunde: Farbe der angebotenen Vergleichsstellung, sonst ''.
@@ -450,15 +450,16 @@ function studyNext(){
  if(s.shown&&!s.entry){
   studyLoad();s.help=true;draw();return
  }
- if(s.kind==='chain')return goTab('trainer')
- if(studyOffer())return goTab('train')
+ if(s.kind==='chain')return chainEnd(s).go()
+ if(studyOffer())return trainingEnd().go()
  if(s.i+1<s.ids.length){s.i++;return studyLoad()}
  if(exDef(s.kind)){
   if(s.retry)return studyStart(s.kind)
   goTab('train');return openCoaches()
  }
- if(s.kind==='retry'&&studyAgainDue().length)return studyAgainStart()
- goTab(s.kind==='hoe1'?'held':'train')
+ if(s.kind==='hoe1')return goTab('held')
+ if(s.kind==='retry'&&studyAgainDue().length&&!trainingOn())return studyAgainStart()
+ trainingEnd().go()
 }
 function studySet(){
  // Fällige Motive zuerst, sonst eine freiwillige Runde. Die Tageszahl entscheidet nichts mehr.

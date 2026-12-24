@@ -68,6 +68,11 @@
 - „Spielen“ schlägt nur noch einen Gegner vor, den nächsten aus der Geschichte.
 - Karten zeigen echte Stellungen, Figuren und Szenen statt Symbolen. Verschlossene Kapitel siehst du schon im Dunkeln.
 - Dein Profil beginnt mit „Das hast du geschafft“: deine letzten sieben Tage, allein gelöste Aufgaben, gezeigte Themen, besiegte Gegner und dein Elo-Zuwachs. Schon ab dem ersten Tag, ohne Hinweise auf das, was noch fehlt.
+- Aus dem Tagesplan geht es jetzt bis zum Schluss weiter: Nach der letzten Karte oder Aufgabe öffnet der Hauptknopf die nächste Übung des Tages, am Ende kommst du nach „Heute“ zurück. Bisher landete man unter „Trainieren“.
+- Steht eine Partie im Plan, nennt „Heute“ den Gegner und startet mit einem Tipp. Vorgeschlagen wird, wer zu deiner Stärke passt. Einen anderen kannst du dort weiterhin wählen, eine angefangene Partie geht vor.
+- „Spielen“ auf der Karte eines Gegners führt direkt ans Brett. Farbe und Bedenkzeit stehen darunter und lassen sich dort ändern.
+- Der Rückweg führt dorthin, woher du kamst: aus einer Partie und ihrer Analyse nach „Heute“, nach „Spielen“ oder nach einem Duell zurück ins Kapitel.
+- Behoben: In allen Sprachen außer Deutsch konnte die App beim Öffnen einer Analyse einfrieren.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

@@ -32,7 +32,7 @@ function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.min(
  $('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':['lost','miss'].includes(EG.state)?'crit':''):t
  $('otext').querySelector('.endWay').ontoggle=x=>{EG.way=x.target.open}
  const back=endCanBack(),next=EG.state==='win'
- extRow(back?trRaw('Zurücknehmen'):EG.tip===2?trRaw('Lösung'):EG.tip===1?T('lesson.piece'):'Tipp',next?T('end.next'):'Neu starten',back?'a':next?'b':'')
+ extRow(back?trRaw('Zurücknehmen'):EG.tip===2?trRaw('Lösung'):EG.tip===1?T('lesson.piece'):'Tipp',next?trainingOn()?.t||T('end.next'):'Neu starten',back?'a':next?'b':'')
  $('prepa').classList.toggle('hide',!live&&!back);$('prepa').disabled=EG.state==='think'}
 function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});try{if(!EG.hinted)thinkCount(ok,thinkKey(),EG.decision);hjSave()}catch(e){stErr(e)}EG.state=ok?'win':'lost';EG.msg=t;{const m=EG.g.history({verbose:true}).at(-1);if(ok&&m?.color===EG.my)boardYes($('board'),m.to,EG.hinted?'done':'star')};coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end',{id:ENDG[EG.i].id,help:!!EG.hinted})}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={...ST_LEARNING.endgameRecord(prev,EG.hinted,hjToday()),v:(EG.v+1)%endList(e).length};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
@@ -65,7 +65,7 @@ async function endA(){
  }
  EG.tip=3;EG.arrow=EG.plan.u;EG.msg=esc(T(EG.plan.plan?'end.show':'end.best',{m:de(uciSan(g,EG.plan.u))}));draw()
 }
-function endB(){if(timedEnd)return timedStop();endStart(EG.state==='win'?undefined:EG.v)}
+function endB(){if(timedEnd)return timedStop();const on=EG.state==='win'&&trainingOn();if(on)return on.go();endStart(EG.state==='win'?undefined:EG.v)}
 
 /* ---------- Eröffnungen im Listen-Stil (wie Taktik/Endspiele) ---------- */
 /* Short opening lessons share their progress across mentors. */
@@ -99,7 +99,7 @@ function olStatus(){
  el.classList.remove('hide');el.innerHTML='';const b=document.createElement('b');b.textContent=olStage(o);el.appendChild(b);
  const p=document.createElement('p');p.className='hint';p.textContent=o.feedback||olDetail(o);el.appendChild(p);
  if(o.stage==='guide'&&!o.done&&myDrill()){const u=line.uci[ply];if(!hintSq)hintSq=u.slice(0,2);o.hinted.add(ply);b.textContent+=' · '+u.slice(0,2)+' → '+u.slice(2,4)}
- const button=(label,fn)=>{const bt=document.createElement('button');bt.type='button';bt.className='btn pri';bt.textContent=label;bt.onclick=fn;el.appendChild(bt)};
+ const button=(label,fn,cls='btn pri')=>{const bt=document.createElement('button');bt.type='button';bt.className=cls;bt.textContent=label;bt.onclick=fn;el.appendChild(bt)};
  if(!o.done&&o.stage==='see'&&ply===olLimit()){
   const gap=Array.from({length:ply},(_,i)=>i).find(i=>!o.visited.has(i));
   if(gap!=null)button(olT('Fehlende Züge ansehen','View skipped moves'),()=>{ply=gap;draw()});
@@ -107,12 +107,15 @@ function olStatus(){
  if(o.done){
   const mission=hjMis('line')
   const next=mission?.task.count&&o.stage==='see'?{...o,stage:'recall'}:olSpec(o.rep,o.mentor);
+  // Aus dem Tagesplan geht der Plan vor, der nächste Lernschritt bleibt daneben.
+  const on=o.passed&&trainingOn()
+  if(on)button(on.t,on.go)
   if(!o.passed)button(olT('Abschnitt wiederholen','Retry section'),()=>olStart(o,!!HJ.train));
-  else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next,!!mission));
+  else if(next)button(olT('Nächster Lernschritt','Next learning step')+' · '+olStage(next),()=>olStart(next,!!mission),on?'btn':undefined);
   else{
    const s=ST_LEARNING.segment(lmGet()[o.name],o.side,o.count);
    if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});
-   button(T('train.back'),()=>goTab('train'));
+   if(!on){const home=trainingHome();button(home.t,home.go)}
   }
  }
 }

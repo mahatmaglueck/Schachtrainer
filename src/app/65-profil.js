@@ -42,7 +42,13 @@ function prHead(D){
  ${src?`<${tag} class="prSource"${attr}>${icon(src.act?'search':src.url?'link':'user')} <span>${esc(T('pr.source',{n:src.n}))}</span></${tag}>`:''}
  ${D.lock?`<small class="cplock">${icon('lock')} ${esc(D.lock)}</small>`:''}</div></header>
  ${D.kind==='me'?`<div id="prQ"><button type="button" class="cpq${D.q?'':' none'}" id="prMotto" aria-label="${esc(stT(['Spruch ändern','Edit motto'])+(D.q?': '+D.q:''))}">${D.q?`<q>${esc(D.q)}</q>`:esc(T('pr.motto'))}</button></div>`:D.q?`<div id="prQ"><q class="cpq">${esc(D.q)}</q></div>`:''}
- ${main||side?`<nav class="prActs" aria-label="${esc(D.n)}">${main?`<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>`:''}${D.acts.filter(a=>a!==main).map(a=>`<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`).join('')}${side}</nav>`:''}`
+ ${main||side?`<nav class="prActs" aria-label="${esc(D.n)}">${main?`<button type="button" class="btn pri" data-pract="${main[0]}">${esc(main[1])}</button>`:''}${D.acts.filter(a=>a!==main).map(a=>`<button type="button" class="btn" data-pract="${a[0]}">${esc(a[1])}</button>`).join('')}${side}</nav>`:''}${D.acts.some(a=>a[0]==='play')&&spOk(D.c)?prSetupLink():''}`
+}
+// Mit welcher Farbe und Bedenkzeit „Spielen“ gleich beginnt. Hier geht es zur Einrichtung.
+const prSettings=()=>view==='spiel'&&SPV.d||{col:ls.get('ot-ngcol','w'),tc:CK.tc}
+function prSetupLink(){
+ const s=prSettings(),now=spColTx(s.col)+' · '+spTcTx(s.tc)
+ return `<button type="button" class="pvlink prSetup" data-pract="setup" aria-label="${esc(now+'. '+spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'))}">${esc(now)} ${icon('chevron','tdRight')}</button>`
 }
 const prCanFav=D=>D.kind==='gm'||!!D.c&&!D.c.plat&&!D.lock
 // Spieler von einer Plattform mit öffentlichen Partien, nachgebaut oder nicht
@@ -393,7 +399,16 @@ function prBind(w,D,B){
    try{tvCoSel()}catch(e){stErr(e)}
    hjToast(stT(['Dein Trainer: ','Your coach: '])+D.n);return
   }
-  if(k==='play'){
+  // Kein Umweg über die Einrichtung. Nur wer gerade eine Revanche anbietet, fragt vorher.
+  if(k==='play'&&spOk(D.c)&&!rvAsks(D.c.id)){
+   const from=PRT.from,{col,tc}=prSettings()
+   return spGuard(()=>{
+    goTab('spielen');spStart(D.c,col,tc)
+    // Zurück geht es zu der Karte, von der man kam.
+    if(from?.key===D.key)SPV.back=from
+   })
+  }
+  if(k==='play'||k==='setup'){
    // Aus einer Reihe in „Spielen“ geöffnet: „Zur Übersicht“ führt zu dieser Karte zurück.
    // Schon gewählte Farbe und Bedenkzeit gelten auch für den neuen Gegner.
    const from=PRT.from,had=view==='spiel'&&SPV.d

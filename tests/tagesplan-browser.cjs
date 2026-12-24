@@ -63,7 +63,7 @@ async function one(browser,out,hero,width,height,theme,lang){
   // Eine Lücke aus eigenen Fehlern kommt trotzdem
   assert.ok(await p.evaluate(()=>lpPlan({v:1,minutes:20,cards:{},skills:{}},hjToday(),[{id:8}]).some(c=>c.id===8)))
   await tasks(p,[2]);await p.evaluate(()=>{const P=JSON.parse(ls.get('ot-today'));P.tasks=P.tasks.filter(t=>t.action==='game');ls.set('ot-today',JSON.stringify(P));tdRender()})
-  if(de)assert.match(await p.locator('.tdNow').innerText(),/Eine Partie spielen[\s\S]*Spielen gehört zum Training/);await fits(p);await shot(p,'partie')
+  if(de)assert.match(await p.locator('.tdNow').innerText(),/Partie gegen \S+[\s\S]*Spielen gehört zum Training[\s\S]*Gegen \S+ spielen/);await fits(p);await shot(p,'partie')
   // 5 · Ld3 vor dem eigenen d-Bauern gilt nicht mehr als gute Entwicklung und wird begründet, Lc4 schon
   await p.evaluate(()=>{goTab('train');lpExample(4)});await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.rule===4);await p.evaluate(()=>{tacTap('f1');tacTap('d3')});await p.waitForFunction(()=>TC.help)
   assert.equal(await p.evaluate(()=>TC.state),'try');if(de)assert.match(await p.locator('#otext').innerText(),/Ld3 bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg/);await fits(p);await shot(p,'ld3')
