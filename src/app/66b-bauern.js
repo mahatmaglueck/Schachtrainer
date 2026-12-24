@@ -59,7 +59,7 @@ async function bsOpen(k,{back=T('bs.t'),home=null,done=null}={}){
  const w=hjPage('bsOne',esc(T('bs.'+k)),`<div class="bsTop">${tdArt({fen:b.fen+' w - - 0 1'})}<div><p>${esc(T('bs.'+k+'.is'))}</p>${bsMine(k)?`<small>${esc(bsMine(k))}</small>`:''}</div></div>
  <div class="bsPlans">${box(true,T('bs.'+k+'.a'))}${box(false,T('bs.'+k+'.b'))}</div><div id="bsGm" aria-live="polite"></div>
  <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train',{t:T(LP_SKILLS[b.skill-1].label)}))}</button>`,done,back)
- w.querySelector('#bsGo').onclick=()=>{pgClear();TR.back={td:'bauern',y:0};trainingLaunch({go:()=>lpFree(b.skill)})}
+ w.querySelector('#bsGo').onclick=()=>{pgClear();TR.back={td:'bauern',y:0};trainingLaunch({go:()=>lpFree(b.skill,true)})}
  lwRead(k)
  const r=await bsLoad(k),el=w.querySelector('#bsGm')
  if(!r||!el?.isConnected)return

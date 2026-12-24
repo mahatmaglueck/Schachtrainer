@@ -17919,7 +17919,8 @@ function lpBudget(tasks,first){
  const result=tasks.filter(t=>taken.has(t)).sort((a,b)=>Number(b.action==='again')-Number(a.action==='again')||Number(b.action==='lp')-Number(a.action==='lp'))
  return result.length?result:tasks.filter(t=>t.done)
 }
-function lpFree(id){
+// fit: Aufgaben nahe der belegten Spielstärke statt der leichtesten zuerst
+function lpFree(id,fit){
  const s=lpLoad(),day=hjToday()
  const excluded=new Set([...(s.probe?.finished?[]:s.probe?.cards||[]),...(tdPlan().P.tasks.find(t=>t.action==='lp')?.cards||[])].map(c=>c.key))
  const pool=LP_DECK[id].filter(r=>lpActive(id,r)&&!excluded.has(r[0]))
@@ -17927,7 +17928,8 @@ function lpFree(id){
  // Ein bereits in einem anderen Thema belegtes Motiv nur frei wiederholen.
  if(!rows.length)rows.push(...pool)
  const priority=r=>s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
- rows.sort((a,b)=>priority(a)-priority(b)||a[3]-b[3])
+ const elo=fit&&((typeof strategyElo==='function'?strategyElo():null)??s.probe?.level),far=r=>elo?Math.abs(r[3]-elo):r[3]
+ rows.sort((a,b)=>priority(a)-priority(b)||far(a)-far(b))
  const cards=rows.slice(0,tdMethod().id==='erna'?1:3).map(r=>({id,key:r[0],free:true}))
  if(!cards.length){
   const task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
@@ -19674,7 +19676,7 @@ async function bsOpen(k,{back=T('bs.t'),home=null,done=null}={}){
  const w=hjPage('bsOne',esc(T('bs.'+k)),`<div class="bsTop">${tdArt({fen:b.fen+' w - - 0 1'})}<div><p>${esc(T('bs.'+k+'.is'))}</p>${bsMine(k)?`<small>${esc(bsMine(k))}</small>`:''}</div></div>
  <div class="bsPlans">${box(true,T('bs.'+k+'.a'))}${box(false,T('bs.'+k+'.b'))}</div><div id="bsGm" aria-live="polite"></div>
  <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train',{t:T(LP_SKILLS[b.skill-1].label)}))}</button>`,done,back)
- w.querySelector('#bsGo').onclick=()=>{pgClear();TR.back={td:'bauern',y:0};trainingLaunch({go:()=>lpFree(b.skill)})}
+ w.querySelector('#bsGo').onclick=()=>{pgClear();TR.back={td:'bauern',y:0};trainingLaunch({go:()=>lpFree(b.skill,true)})}
  lwRead(k)
  const r=await bsLoad(k),el=w.querySelector('#bsGm')
  if(!r||!el?.isConnected)return
@@ -19702,7 +19704,7 @@ function lwSteps(rep){
  const end=ENDG.find(g=>g.id===x.eg),solved=egRes()[x.eg]?.help===false
  return[
   {k:'open',h:T('theme.opening'),t:trRaw(r.line.name),n:known,m:parts.length,art:tdTaskArt({action:'opening',lesson:{rep,side:r.side,count:parts[0]}}),go:()=>olStart(olSpec(rep)||{rep,count:parts[parts.length-1],stage:'recall',review:true,mentor:coach().id})},
-  {k:'tac',h:T('sub.tactics'),t:T(LP_SKILLS[x.skill-1].label),n:tac,m:LW_CARDS,art:artSkill(x.skill),go:()=>lpFree(x.skill)},
+  {k:'tac',h:T('sub.tactics'),t:T(LP_SKILLS[x.skill-1].label),n:tac,m:LW_CARDS,art:artSkill(x.skill),go:()=>lpFree(x.skill,true)},
   {k:'plan',h:T('tv.net.mid'),t:T('bs.'+x.bs),n:HJ.s.lw?.[x.bs]?1:0,m:1,art:{fen:bsOf(x.bs).fen+' w - - 0 1',flip:r.side==='b'},go:(back=T('tab.train'))=>bsOpen(x.bs,{back,done:quiet=>quiet||lwPaint(rep,2)})},
   {k:'end',h:T('theme.endgame'),t:trRaw(end.t),n:solved?1:0,m:1,art:{fen:end.fen},go:()=>tdGo({action:'end',eg:x.eg})}
  ].map(s=>({...s,rep,done:s.n>=s.m}))
@@ -19718,7 +19720,7 @@ function lwAdvice(){
  return null
 }
 const lwDone=rep=>lwSteps(rep).filter(s=>s.done).length
-const lwCard=()=>{const n=REP.reduce((s,_,i)=>s+lwDone(i),0);return{id:'lernpfad',art:tdTaskArt({action:'opening',lesson:{rep:0,side:REP[0].side,count:3}}),t:T('lw.t'),r:n?T('path.count',{n,m:REP.length*4}):T('lw.sub'),go:()=>lwPage()}}
+const lwCard=()=>{const n=REP.reduce((s,_,i)=>s+lwDone(i),0);return{id:'lernpfad',art:{fen:BS[1].fen+' w - - 0 1'},t:T('lw.t'),r:n?T('path.count',{n,m:REP.length*4}):T('lw.sub'),go:()=>lwPage()}}
 function lwPage(){
  const w=hjPage('lwW',esc(T('lw.t')),`<p class="hint">${esc(T('lw.why'))}</p><ul class="miList lwList">${REP.map((r,i)=>{const n=lwDone(i);return`<li>${lwSteps(i)[0].art?tdArt(lwSteps(i)[0].art):''}<div><h3>${esc(trRaw(r.line.name))}</h3><small>${esc(trRaw(r.side==='b'?'Schwarz':'Weiß')+' · '+T('path.count',{n,m:4}))}</small><span class="miBar" aria-hidden="true"><i data-ui="width" style="--ui-width:${n*25}%"></i></span></div><button type="button" class="btn" data-lw="${i}" aria-label="${esc(T('lw.open')+': '+trRaw(r.line.name))}">${esc(T('lw.open'))}</button></li>`}).join('')}</ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron','tdRight')}</button></p>`,null,T('tab.train'))
  w.querySelector('#lwBs').onclick=()=>bsPage(T('lw.t'))
