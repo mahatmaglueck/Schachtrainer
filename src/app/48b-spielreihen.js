@@ -46,7 +46,7 @@ function spBots(){
  }
  for(const c of L.fav.concat(L.reise,L.spezial))add(c,spElo(c)||spPlace(c),false,()=>spProfile(c.id))
  // Rückkehrer stehen immer da, auch wenn es viele sind.
- return out.slice(0,Math.max(SP_BOTS,due.length+1)).concat({id:'more',art:{ic:'search'},t:T('sp.allbots'),go:()=>spSetup(null)})
+ return out.slice(0,Math.max(SP_BOTS,due.length+1)).concat({id:'more',art:{scene:'figuren'},t:T('sp.allbots'),go:()=>spSetup(null)})
 }
 
 /* ---------- Freunde: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */

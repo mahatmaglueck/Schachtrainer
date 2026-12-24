@@ -63,6 +63,10 @@
 - Eigene Figuren und Bretter: „Geschnitzt“ aus Ahorn und Nussbaum ist der neue Standard, dazu gibt es „Klar“ und „Bauernhain“ mit Leuten aus der Geschichte. Du wählst sie im Profil unter „Brett und Figuren“. Der bisherige fremde Figurensatz entfällt.
 - Wer die App zum ersten Mal öffnet, beginnt bei Gustav: der Brief, der erste Zug, dann sechs kleine Stellungen. Danach geht es direkt in Kapitel 1. Bisher startete man auf einer Übersicht und sah den Prolog nur, wenn man die Reise öffnete.
 - Das Profil ist von Anfang an offen. Nach der ersten Lernprobe steht nicht mehr „Alles geschafft“, sondern das erste Kapitel im Tagesplan.
+- Alle Seiten sind am Rechner gleich breit und haben gleich große Titel. Beim Wechseln springt nichts mehr.
+- Die Karte der Reise zeigt nur noch zwei Knöpfe auf dem Bild: Standort und Ausklappen. Pfeile und Zoom findest du in der ausgeklappten Karte.
+- „Spielen“ schlägt nur noch einen Gegner vor, den nächsten aus der Geschichte.
+- Karten zeigen echte Stellungen, Figuren und Szenen statt Symbolen. Verschlossene Kapitel siehst du schon im Dunkeln.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

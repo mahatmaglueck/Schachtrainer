@@ -78,8 +78,8 @@ function spHero(n){
 function spCard(){
  const next=spNext()
  if(next){
-  const c=spRaw()?null:spCand()
-  return spHero(next)+(c?spAim():'')+`<div class="spbtns spQuick">${c?`<button class="btn" data-sp="quick" data-spc="${esc(c.id)}">${esc(spS('Gegen {n} spielen','Play {n}',{n:c.n}))}</button>`:''}<button class="btn" data-sp="setup">${esc(c?spS('Gegner, Farbe und Zeit wählen','Choose opponent, colour and time'):spS('Neue Partie einrichten','Set up a new game'))}</button></div>`+(c?spRec(c):'')
+  // Ein Vorschlag genügt: der nächste Gegner der Geschichte. Alle anderen stehen darunter in den Reihen.
+  return spHero(next)+(spRaw()?'':spAim())+`<div class="spbtns spQuick"><button class="btn" data-sp="setup">${esc(spRaw()?spS('Neue Partie einrichten','Set up a new game'):T('sp.other'))}</button></div>`+(spRaw()?'':spRec(next.c))
  }
  const R=spRaw(),rc=R&&spOpp(R.c);
  if(R&&spOk(rc)){

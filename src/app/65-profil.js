@@ -450,7 +450,7 @@ function prMineBody(){
  const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today),A=hjAch()
  const rating=prTacRating()
  return{over:prFind(find.slice(0,2)),cards:prCardList([
-  ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):T('pr.none.yet'),{ic:'chart',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':''},()=>[$('tvBreakdown'),$('tvrate')]],
+  ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):hjEloShown()?'Elo':T('pr.none.yet'),{ic:'chart',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':hjEloShown()||''},()=>[$('tvBreakdown'),$('tvrate')]],
   ['open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'),top,prLineArt(top)],
   ['tac',T('pr.tactics'),(Number.isFinite(rating)?prRow(T('pr.rating'),String(Math.round(rating))):'')+share('tac')+share('safe')+share('mid')+['hang','mate','mated'].filter(k=>mot[k]).map(k=>prRow(T('tv.l.mot.'+k),String(mot[k]))).join(''),Number.isFinite(rating)?T('pr.rating'):T('pr.none.yet'),{ic:'puzzle',n:Number.isFinite(rating)?Math.round(rating):''}],
   ['end',T('sub.endgames'),share('end')+prRow(T('pr.practised'),done+' / '+ENDG.length,done/ENDG.length*100),T('today.of',{n:done,m:ENDG.length}),{fen:(ENDG.find(e=>!ends[e.id]||ends[e.id].help)||ENDG[0]).fen}],
@@ -466,7 +466,7 @@ function prTab(tab){
 function prMineTasks(){
  const opt=Object.fromEntries(trainingOptions().map(o=>[o[0],o])),R=egRes(),e=endNext(true),theme=tvDefaultTheme(tvPuzzleRating()),stage=stgCur()
  const go={own:opt.own[4],tac:()=>{TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+theme)},end:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}}
- const cards=prTasks([['own','target',opt.own[2],opt.own[3]],...(stage>=2?[['tac','puzzle',tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',{fen:e.fen},trRaw(e.t),T('sub.endgames')]]:[])])
+ const cards=prTasks([['own',trOptions().find(o=>o.id==='free-own').art,opt.own[2],opt.own[3]],...(stage>=2?[['tac',artTheme(theme),tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',{fen:e.fen},trRaw(e.t),T('sub.endgames')]]:[])])
  return{go,cards}
 }
 function prMine(){
@@ -476,7 +476,7 @@ function prMine(){
  g.innerHTML=prHead(D)
  B.list=[...all.slice(0,PR_FEW).map(prOwnCard),all.length?prAll(all.length):{...prAll(''),r:T('pr.accounts')}]
  // Entwicklung steht vorn beim Üben: Sie begründet, was als Nächstes dran ist.
- const dev={id:'dev',t:T('profile.development'),r:T('profile.next'),art:{ic:'chart'},nodes:()=>[$('tvDevelopment')]}
+ const dev={id:'dev',t:T('profile.development'),r:T('profile.next'),art:{face:'held'},nodes:()=>[$('tvDevelopment')]}
  const co=coach(),m=tdMentor(),mentor={id:'coach',t:co.n,r:T('profile.coach'),art:{face:co.id},body:m.id!==co.id?`<p>${esc(T('path.role',{n:m.n}))}</p>`:'',nodes:()=>[$('tvcosel'),$('tvhello')]}
  const open=x=>({...x,attr:'data-prcard="'+x.id+'"'})
  B.tasks=[...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]

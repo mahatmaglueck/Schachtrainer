@@ -24,7 +24,7 @@ function nbCard(e){
   return{id:'mini-'+e.id,art:spArt({id:d.opp}),t:mgT(d.t),r:nbSeen(e.id)?stT(['{n} von 3 Sternen','{n} of 3 stars']).replace('{n}',mgStars(e.id)):T('mini.'+e.id),go:()=>nbMini(e.id)}
  }
  const c=e.c,t=HL(c,'t')
- if(e.kind==='soon')return{id:'soon-'+c.id,art:{ic:'lock'},off:true,t,r:stT(['Gesperrt · ab {d}','Locked · from {d}']).replace('{d}',nbDate(e.start))}
+ if(e.kind==='soon')return{id:'soon-'+c.id,art:{scene:c.steps[0].k,lock:true},off:true,t,r:stT(['Gesperrt · ab {d}','Locked · from {d}']).replace('{d}',nbDate(e.start))}
  const base={id:'ev-'+c.id,art:{scene:c.steps[0].k},done:hjChDone(c),t,go:()=>jrOpen(c.id)}
  return e.kind==='short'?{...base,r:base.done?'':tdLeft(narLeft(c)),hot:true}:{...base,r:base.done?'':jrOf(c)}
 }
@@ -42,9 +42,10 @@ function jrChapters(){
   const done=hjChDone(c),cur=a?.ch===c.id
   return{id:'ch-'+c.id,art:{scene:cur?a.k:c.steps[0].k},done,t:HL(c,'t'),r:done?HJT(c.steps.some(s=>HJ.s.skip[s.k])?'skipped':'done'):jrOf(c),hot:cur,go:()=>jrOpen(c.id)}
  })
- if(next)out.push({id:'ch-'+next.id,art:{ic:'lock'},off:true,t:HL(next,'t'),r:HJT('locked')})
- const seen=Object.keys(hjEntries()).length
- return out.concat({id:'diary',art:{ic:'book',n:seen||''},t:T('journey.diary'),r:T('jr.look'),go:()=>{HJ.diary=true;hjRender();window.scrollTo(0,0)}})
+ if(next)out.push({id:'ch-'+next.id,art:{scene:next.steps[0].k,lock:true},off:true,t:HL(next,'t'),r:HJT('locked')})
+ // Das Tagebuch zeigt die letzte Szene, vor der ersten den Brief.
+ const last=HCH.flatMap(c=>c.steps).filter(s=>hjEntries()[s.k]).at(-1)
+ return out.concat({id:'diary',art:{scene:last?.k||'prolog'},t:T('journey.diary'),r:T('jr.look'),go:()=>{HJ.diary=true;hjRender();window.scrollTo(0,0)}})
 }
 function jrSeason(){
  const out=stgCur()>=2?epTasks().map(e=>({id:'ep-'+e.kind,art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,epSize(e)),m:epSize(e)}),go:()=>epRead(e)})):[]
