@@ -1799,14 +1799,10 @@ async function checkPackD(w){
  assert.equal(run("mateExplanation('R5k1/5pp1/8/8/8/8/8/6K1 b - - 0 1')"),'')
  assert.equal(run("mateExplanation('kaputt')"),'')
  assert.match(run("reviewIdea(new Chess('3q3k/5N2/8/8/8/8/8/K7 b - - 0 1'),{to:'f7',color:'w'},null)"),/f7.*(d8.*h8|h8.*d8)/)
- // 15: Lehrsatz nur für das belegte Mattbild, geprüft an der tatsächlichen Stellung
- const L=run("stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','x'])")
- assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3')"),L)       // Narrenmatt
- assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/5PPq/8/PPPPP2P/RNBQKBNR w KQkq - 1 3')"),L)       // Zugumstellung: andere Bauernzüge, gleiches Bild
- assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5PP1/PPPPP3/RNBQKBNR w KQkq - 1 3')"),'')     // Diagonale bei g3 blockiert
- assert.equal(run("pMateLesson('rnb1kbnr/pppp1ppp/8/4p3/7q/5P2/PPPPP1PP/RNBQKBNR w KQkq - 1 2')"),'')     // nur Schach
- assert.equal(run("pMateLesson('6k1/5ppp/8/8/8/8/8/R5K1 b - - 0 1')"),'')                               // anderes Matt / anderes Bild
- assert.equal(run("pMateLesson('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1')"),'')                               // Grundreihenmatt
+ // 15: Dasselbe Mattbild erklärt sich gleich, egal über welche Züge. Ein bloßes Schach und eine verstellte Diagonale sind kein Matt.
+ const why=f=>run(`mateExplanation('${f}')`),fool=why('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3')
+ assert.equal(fool,['mate.q','mate.help','mate.ownrest'].map(k=>run(`T('${k}')`)).join(' '));assert.equal(why('rnb1kbnr/pppp1ppp/8/4p3/5PPq/8/PPPPP2P/RNBQKBNR w KQkq - 1 3'),fool)
+ for(const f of ['rnb1kbnr/pppp1ppp/8/4p3/6Pq/5PP1/PPPPP3/RNBQKBNR w KQkq - 1 3','rnb1kbnr/pppp1ppp/8/4p3/7q/5P2/PPPPP1PP/RNBQKBNR w KQkq - 1 2','6k1/5ppp/8/8/8/8/8/R5K1 b - - 0 1'])assert.equal(why(f),'')
 }
 async function checkReviewFixes(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
@@ -2821,7 +2817,7 @@ async function checkReview(w){
  q('#gstart').click()
  assert.equal(run('Z.st'),'view')
  assert.ok(q('#ztext .zw:not(.hide)'))
- assert.match(q('#ztext').textContent,/h4.*f2/)
+ assert.ok(q('#ztext').textContent.includes(run("T('mate.ownrest')")))
  assert.equal(run('Z.i'),4)
  assert.match(q('#znum').textContent,/Moment 1 von 1/)
  run("Z.solve=false;ls.set('ot-zsolve','0')")

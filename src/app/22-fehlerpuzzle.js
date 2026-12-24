@@ -175,11 +175,6 @@ function renderPuzzle(){
  $('zgo').classList.toggle('pri',!t||done);
  zTools(done?'undo':'bulb',done?'x':t?'skip':'forward',done)
 }
-/* Eng begrenzter Lehrsatz nur für das belegte Muster: Schwarz setzt mit der Dame auf h4 matt, weißer König e1,
-   Diagonale h4–g3–f2–e1 frei. Geprüft wird die tatsächliche Endstellung – keine Partien-ID, Zugnummer oder Beispiel-FEN. */
-function pMateLesson(fen){try{const g=new Chess(fen);if(!g.in_checkmate()||g.turn()!=='w')return'';const q=g.get('h4'),k=g.get('e1');
- if(!q||q.type!=='q'||q.color!=='b'||!k||k.type!=='k'||k.color!=='w'||g.get('g3')||g.get('f2'))return'';
- return stT(['Die Dame gibt auf h4 Schach. Auf der Diagonale zum König ist f2 frei.','The queen gives check on h4. On the diagonal to the king, f2 is free.'])}catch(e){stErr(e);return''}}
 // Erst nach bestätigtem Matt. Beim Königszug wird das Ausgangsfeld frei.
 function mateExplanation(fen){
  const g=new Chess()
@@ -189,7 +184,7 @@ function mateExplanation(fen){
  const attackers=studyFind(g,(p,s)=>p.color!==side&&studyHits(g,s,king))
  if(!attackers.length)return ''
  // In Worten, die man ohne Brettkoordinaten versteht: wer Schach gibt, warum niemand hilft, warum der König nicht wegkommt.
- const a=attackers[0],near=studyHits(g,king,a),lines=[pMateLesson(fen)||T(attackers.length>1?'mate.two':'mate.'+g.get(a).type)]
+ const a=attackers[0],near=studyHits(g,king,a),lines=[T(attackers.length>1?'mate.two':'mate.'+g.get(a).type)]
  if(attackers.length===1&&near)lines.push(T('mate.guard'))
  if(attackers.length===1&&!near&&g.get(a).type!=='n')lines.push(T('mate.help'))
  const blocked=[]
