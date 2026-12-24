@@ -14,7 +14,7 @@ function pop(){
   const over=game&&(game.game_over()||PG.over),myT=game&&!over&&game.turn()==side&&!thinking;
   const stl=over?`<span class="obst">${esc(PG.over?(PG.over.why=='resign'?'Partie aufgegeben':PG.over.why=='time'?(PG.over.res==(side=='w'?'1-0':'0-1')?'Zeit – gewonnen':'Zeit abgelaufen – verloren'):'Remis vereinbart'):game.in_checkmate()?(game.turn()==side?'Matt – verloren':'Matt – gewonnen'):'Remis')}</span>`:thinking?`<span class="obst">${esc(c.n)} überlegt …</span>`:myT?'<span class="obst me">Du bist am Zug</span>':game&&!over&&game.turn()!=side?`<span class="obst">${esc(c.n)} ist am Zug</span>`:'';
   let num='',lb,sd='',tx;
-  const ob=t=>!t&&!stl?'':`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
+  const ob=t=>!t&&!stl?'':`<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}</b>${t?`<p class="clamp">${t}</p>`:''}${stl}</div></div>`;
   lb=`Du spielst ${side=='w'?'Weiß':'Schwarz'}`;sd=h.length?'Zug '+Math.ceil(h.length/2):'';const ckh=ckHtml();
   if(!h.length){tx=ob(SP.say?esc(SP.say):'')}
   else{const op=detectOpening(START_FEN,ul,{});tx=(op?`<small>Eröffnung: ${op.line.name}${op.dev!==null||op.len<op.line.uci.length&&op.len<ul.length?' (verlassen)':''}</small>`:'')+ob(SP.say?esc(SP.say):'')}

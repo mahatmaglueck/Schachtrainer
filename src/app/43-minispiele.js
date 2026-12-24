@@ -375,7 +375,7 @@ function mgCardMain(){
   :S.busy||S.g.turn()=='b'?`<span class="obst">${esc(stT(['{n} überlegt …','{n} is thinking …']).replace('{n}',c.n))}</span>`:'<span class="obst me">'+esc(stT(['Du bist am Zug','Your move']))+'</span>';
  $('onum').textContent='';$('olabel').textContent=T(d.na?.solo?d.na.kind?'re.step':'na.step':'mg.step',{a:S.step.i+1,b:S.step.n});
  $('oside').textContent=S.mine?stT(['Zug {n}','Move {n}']).replace('{n}',S.mine):'';
- const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
+ const ob=`<div class="obub" data-voice="${esc(c.id)}"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=(d.na?.solo?'':ob)+(d.na?`<p class="naScore" role="status">${esc(naScore(S))}</p>`:'')+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
  extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?d.na?.solo?T(d.na.kind?'re.go':'na.go'):T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
  $('prepa').disabled=false

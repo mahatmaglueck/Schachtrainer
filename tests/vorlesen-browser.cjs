@@ -96,7 +96,7 @@ module.exports=async function vorlesen(browser,out){
    await p.evaluate(()=>{HJ.open=null;HJ.mgIntro='bauern';hjRender()});await p.locator('#mgIntro .vlBtn').click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names(),mg)
    // Aus, bis man es einschaltet. Dann hört man sofort eine Probe.
    heard.length=0;await p.evaluate(()=>{HJ.mgIntro=null;CO.id='erna';vlSay('erna-pr1');openCoaches()});assert.deepEqual(heard,[],'Trainer schweigt, bis man es wünscht')
-   const row=p.locator('#cobody label:has(#covoice)'),r=await row.boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width);assert.equal((await row.innerText()).trim(),'Trainer spricht in der Partie')
+   const row=p.locator('#cobody label:has(#covoice)'),r=await row.boundingBox();assert.ok(r.height>=44&&r.x>=0&&r.x+r.width<=width);assert.equal((await row.innerText()).trim(),'Trainer und Gegner sprechen am Brett')
    assert.equal(await row.evaluate(l=>{const [a,b]=[...l.children].map(x=>x.getBoundingClientRect());return a.right<=b.left&&a.top<b.bottom&&b.top<a.bottom}),true,'Kästchen steht neben dem Text')
    if(out)await p.screenshot({path:path.join(out,'vorlesen-trainer-'+width+'-'+theme+'.jpg'),quality:84})
    await row.click();await p.waitForFunction(()=>VL.au?.currentTime>0);assert.match(names()[0],/^\w+-pr/);assert.equal(await p.evaluate(()=>ls.get('ot-coach-voice')),'1')
