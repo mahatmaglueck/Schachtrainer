@@ -8,7 +8,7 @@ module.exports=async function pawns(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:1200,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all((await Promise.all(runs.map(r=>one(browser,out,...r)))).map(f=>f()))
- console.log('PASS: Fünf Bauernstrukturen mit Plänen, Bilanz, Vorbildern und Hinweis nach der Partie, drei Breiten und drei Sprachen')
+ console.log('PASS: Zwölf Bauernstrukturen mit Plänen, Bilanz, Vorbildern und Hinweis nach der Partie, drei Breiten und drei Sprachen')
 }
 async function one(browser,out,width,height,theme,lang){
  const de=lang==='de',at=lang+' '+width,p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[];let stat=500
@@ -23,19 +23,21 @@ async function one(browser,out,width,height,theme,lang){
   // 1 · Dieselben Stellungen, dieselben Antworten wie auf dem Server, auch mit vertauschten Farben.
   assert.deepEqual(await p.evaluate(L=>L.map(([f])=>{const s=bsFind(f);return[s?.k||null,s?.side||null]}),FEN),FEN.map(x=>[x[1],x[2]]))
   assert.deepEqual(await p.evaluate(L=>L.map(([f])=>{const m=f.split('/').reverse().map(r=>[...r].map(c=>c===c.toUpperCase()?c.toLowerCase():c.toUpperCase()).join('')).join('/'),s=bsFind(m);return[s?.k||null,s?.side||null]}),FEN),FEN.map(x=>[x[1],x[2]&&(x[2]==='w'?'b':'w')]))
-  assert.deepEqual(await p.evaluate(()=>BS.map(b=>[bsFind(b.fen)?.k===b.k,new Chess().validate_fen(b.fen+' w - - 0 1').valid,!!REP[b.rep],LP_DECK[b.skill].length>0])),Array(5).fill([true,true,true,true]))
-  // 2 · Zugang unter „Trainieren“ und, ohne Wischen, über den Lernpfad. Fünf Strukturen mit ihrer Eröffnung.
-  await p.locator('#sw [data-v=train]').click();await p.locator('#trAll').click();const card=p.locator('#trPhases [data-td=bauern]');await card.waitFor();await p.locator('#trPhases [data-td=lernpfad]').click();await p.locator('#lwBs').click();await p.locator('.bsList li').first().waitFor();await p.locator('#bsW .pgBack').click();await p.locator('.lwList').waitFor();await p.locator('#lwW .pgBack').click();await card.click();await p.locator('.bsList li').first().waitFor();assert.equal(await p.locator('.bsList li').count(),5);await fits('Liste');await shot('liste')
+  assert.deepEqual(await p.evaluate(()=>BS.map(b=>[bsFind(b.fen)?.k===b.k,new Chess().validate_fen(b.fen+' w - - 0 1').valid,!!(b.o?DATA.flatMap(g=>g.lines).some(l=>l.name===b.o):REP[b.rep]),LP_DECK[b.skill].length>0])),Array(12).fill([true,true,true,true]))
+  // 2 · Zugang unter „Trainieren“ und, ohne Wischen, über den Lernpfad. Zwölf Strukturen mit ihrer Eröffnung, von leicht nach schwer.
+  await p.locator('#sw [data-v=train]').click();await p.locator('#trAll').click();const card=p.locator('#trPhases [data-td=bauern]');await card.waitFor();await p.locator('#trPhases [data-td=lernpfad]').click();await p.locator('#lwBs').click();await p.locator('.bsList li').first().waitFor();await p.locator('#bsW .pgBack').click();await p.locator('.lwList').waitFor();await p.locator('#lwW .pgBack').click();await card.click();await p.locator('.bsList li').first().waitFor();assert.equal(await p.locator('.bsList li').count(),12);await fits('Liste');await shot('liste')
   // 3 · Pläne für beide Seiten. Ohne Großmeisterpartien fehlen Zahlen und Partien, sonst nichts.
   await p.locator('[data-bs=iso]').click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.equal(await p.locator('#bsOne .bsPlan').count(),2);assert.ok((await p.locator('#bsOne').innerText()).includes(await T('bs.iso.own'))&&(await p.locator('#bsOne').innerText()).includes(await T('bs.iso.foe')));await p.waitForTimeout(150);assert.equal(await p.locator('#bsGm').innerText(),'');assert.equal(await p.locator('.pg:not(.hide):not(.pgUnder) .btn.pri:visible').count(),1);await fits('Plan')
   // Zurück führt zur Liste, dann nach „Trainieren“
-  await p.locator('#bsOne .pgBack').click();assert.ok(await p.locator('.bsList').isVisible())
+  await p.locator('#bsOne .pgBack').click();assert.ok(await p.locator('.bsList').first().isVisible())
   // 4 · Mit Partien: Prozente ergeben 100, beide Seiten haben ein Vorbild. Nachspielen und zurück zur selben Struktur.
   stat={n:300,won:100,drawn:101,games:[G('vorbild1',true,'w','1-0'),G('vorbild2',false,'w','0-1')]};await p.locator('[data-bs=iso]').click();await p.locator('.bsGames li').first().waitFor();const gm=await p.locator('#bsGm p').innerText();assert.equal(gm,await T('bs.gm',{n:'300',a:await T('bs.iso.a'),w:33,d:34,l:33}));assert.equal(await p.locator('.bsGames li').count(),2)
   assert.ok((await p.locator('[data-bsg="1"]').innerText()).includes(await T('bs.iso.b')));await fits('Mit Partien');await shot('plan')
   await p.locator('[data-bsg="1"]').click();await p.waitForFunction(()=>mode==='gm'&&GMR);assert.equal(await p.evaluate(()=>GMR.side),'b','Aus Sicht des Gewinners');await p.locator('#spback').click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.equal(await p.evaluate(()=>view),'training')
   // Üben startet Karten zum passenden Thema
-  await p.locator('#bsGo').click();await p.waitForFunction(()=>TC.p?.lp?.id===30);await p.locator('#trainingBack').click();await p.locator('.bsList li').first().waitFor();assert.equal(await p.locator('.bsList li').count(),5,'Zurück zur Liste der Strukturen')
+  await p.locator('#bsGo').click();await p.waitForFunction(()=>TC.p?.lp?.id===30);await p.locator('#trainingBack').click();await p.locator('.bsList li').first().waitFor();assert.equal(await p.locator('.bsList li').count(),12,'Zurück zur Liste der Strukturen');assert.deepEqual(await p.locator('.bsLv').allInnerTexts(),await Promise.all(['bs.l1','bs.l2','bs.l3'].map(k=>T(k))));assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('.bsList')].map(u=>u.children.length)),[3,5,4])
+  // Jede Struktur ist vollständig: Kennzeichen, zwei Pläne mit eigener Überschrift, und die Frage danach nennt nur Vorhandenes.
+  assert.deepEqual(await p.evaluate(()=>BS.flatMap(b=>['','.is','.a','.b','.own','.foe'].map(k=>'bs.'+b.k+k)).filter(k=>T(k)===k)),[]);assert.equal(await p.evaluate(()=>new Set(BS.map(b=>T('bs.'+b.k+'.own'))).size),12)
   // 5 · Nach der eigenen Partie: Die Karte nennt die Struktur, die sie prägte, und zählt mit. Kurz Dagewesenes zählt nicht.
   const end=(pgn,res='0-1')=>p.evaluate(([pgn,res])=>{$('hjtoast')?.classList.remove('on');ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';flip=false;game.load_pgn(pgn);draw();PG.over={res,why:'resign'};finishTrainerGame()},[pgn,res])
   await end(TARR,'1-0');await p.locator('#geMore').click();await p.locator('#geBs').waitFor();assert.ok((await p.locator('.geCard').innerText()).includes(await T('bs.end',{s:await T('bs.iso')})));assert.deepEqual(await p.evaluate(()=>[bsHeld(game).side,HJ.s.bs]),['b',{iso:{n:1,w:1}}]);await fits('Ergebniskarte');await shot('karte')

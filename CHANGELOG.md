@@ -108,6 +108,7 @@
 - Wertest du Partien im Browser aus, merkt sich die App jetzt auch die Stellungen zum Üben, nicht nur die Anzahl der Fehler.
 - Neue Übungen „Angegriffene Figur retten“ aus bekannten Eröffnungen, bei denen jeder gute Rettungszug zählt.
 - Nach einem Fehler sagt der Trainer jetzt fast immer, woran es lag, zum Beispiel: „Nach Sd7 konnte dein Gegner zwei Figuren zugleich angreifen.“ Neu erkennt er auch Springer am Rand, liegen gelassene Freibauern und den König, der einen Freibauern nicht mehr einholt.
+- Zwölf Bauernstrukturen statt fünf, geordnet von leicht nach schwer: neu sind italienisches Zentrum, offene e-Linie, Bauernkette, Steinwall, festes Zentrum, Maroczy-Zange und Igel. Jede mit einem Plan für beide Seiten.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
