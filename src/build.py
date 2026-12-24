@@ -151,6 +151,8 @@ def chessground_css():
     css = rd("vendor/chessground.css")
     return css[:css.index("/** Embedded SVGs for all chess pieces */")]
 tpl = tpl.replace("/*__FIGUREN__*/", rd("figuren.css"))
+# Dieselben Figuren für die Vorschau in den persönlichen Einstellungen, ohne etwas an der Nextcloud-Seite selbst zu setzen
+wr("css/look.css", rd("figuren.css").replace(":root,[data-pieces=geschnitzt]", "[data-pieces=geschnitzt]"))
 tpl = tpl.replace("__CGCSS__", chessground_css()).replace("__CGJS__", rd("vendor/chessground.js"))
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 

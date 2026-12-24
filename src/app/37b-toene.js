@@ -144,11 +144,5 @@ function tonCapture(r,tier,val,col,storm){
  ton('explosion',{full,g:TON_BOOM[r.piece]})
  if(storm)ton('donner')
 }
-function tonRow(){
- const row=$('cosound')
- row.nextElementSibling.textContent=T('sound.board')
- row.checked=tonOn()
- row.onchange=()=>{ls.set('ot-sound',row.checked?'1':'0');tonWake();ton('zug')}
-}
 // Browser geben den Ton erst nach einer Berührung oder Taste frei.
 for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(TON.ctx?.state!=='running')tonWake()},{capture:true,passive:true})

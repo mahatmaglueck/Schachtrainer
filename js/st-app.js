@@ -4527,7 +4527,7 @@ function renderCoaches(){
   <span class="bars"><span>Lob</span><span class="bar l"><i data-ui="width" style="--ui-width:${c.lob}%"></i></span><span>Kritik</span><span class="bar k"><i data-ui="width" style="--ui-width:${c.krit}%"></i></span><span></span><small>${c.hints>=99?'Tipps ohne Limit':c.hints?c.hints+(c.hints==1?' Tipp':' Tipps')+' pro Partie':'keine Tipps'} · ${c.take?'Zurücknehmen erlaubt':'kein Zurücknehmen'}</small></span></button>`).join('');
  $('colist').querySelectorAll('[data-co]').forEach(b=>b.onclick=()=>{CO.id=b.dataset.co;CO.on=true;ls.set('ot-coach',CO.id);ls.set('ot-coach-on','1');closeCoaches();coSay(`${coach().n} schaut dir ab jetzt über die Schulter.`,'');coPrefetch();draw();coMenu();if(view=='coach')try{tvRender()}catch(e){stErr(e)}if(view=='heute'||view=='training')tdRender()});
 }
-function openCoaches(){renderCoaches();vlCoachRow();tonRow();personBox('coach',trRaw('Trainer wählen'),[$('cobody')],coUi)}
+function openCoaches(){renderCoaches();personBox('coach',trRaw('Trainer wählen'),[$('cobody')],coUi)}
 function closeCoaches(){if(personOpen('coach'))$('personw').__close()}
 $('coon').onchange=e=>{if(e.target.checked){e.target.checked=CO.on;openCoaches()}else{CO.on=false;ls.set('ot-coach-on','0');CO.arrows=[];CO.wait=false;coSay('');draw()}};
 $('zexpo').onclick=()=>{$('zmenu').classList.add('hide');pgBind($('expw'),document.activeElement,null,$('expx'))};
@@ -6775,7 +6775,7 @@ function vlInit(){
  VL.au.onerror=vlFail
  VL.au.onplay=VL.au.onpause=vlPaint
  // Szene oder Partie verlassen: Ton aus
- VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking()&&!personOpen('coach'))vlStop()}
+ VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking())vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
 const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
@@ -6801,12 +6801,14 @@ function vlBind(el){
  el.querySelectorAll('[data-vlplay]').forEach(b=>b.onclick=()=>vlTap(b))
  vlPaint()
 }
-/* Trainer und Gegner sprechen am Brett, auf Wunsch eingeschaltet. Lob, Kritik und Schlusswort des Trainers haben feste
+/* Trainer und Gegner sprechen am Brett. Lob, Kritik und Schlusswort des Trainers haben feste
    Nummern (vlPick). Alles andere erkennt die App am Text der Sprechblase: Figur und Satz ergeben den Namen der Aufnahme.
    Felder, Züge und Zahlen zählen dabei als Lücke „#“, der Name des Spielers fällt weg. Die Aufnahme sagt solche Sätze
    ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
 const vlCoachCan=()=>HJ_DE()&&!!window.__NC?.audio&&COACHES.every(c=>VL_FILES[c.id+'-pr1'])
-const vlCoachOn=()=>ls.get('ot-coach-voice','0')==='1'&&vlCoachCan()
+// Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
+// Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
+const vlCoachOn=()=>{const v=window.__NC?.ui?.voices;return(v==null?tonOn():String(v)!=='0')&&vlCoachCan()}
 // Die Prüfer sind die Trainer selbst, Turmalin heißt im Ordner „turmalin“.
 const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbein'})[id]||id.replace(/^ex_/,'')
 // Spielername und Gegnernamen kennt die Aufnahme nicht: Der eine fällt weg, die anderen sind eine Lücke.
@@ -6886,16 +6888,6 @@ function vlPick(c,kind){
  const i=Math.floor(Math.random()*c[kind].length)
  vlSay(c.id+'-'+kind+(i+1))
  return c[kind][i]
-}
-function vlCoachRow(){
- const row=$('covoice')
- row.nextElementSibling.textContent=T('voice.coach')
- row.closest('label').classList.toggle('hide',!vlCoachCan())
- row.checked=vlCoachOn()
- row.onchange=()=>{
-  ls.set('ot-coach-voice',row.checked?'1':'0')
-  if(row.checked)vlPick(coach(),'pr');else vlStop()
- }
 }
 // Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit das Lob nach dem Zug zu hören ist.
 document.addEventListener('pointerup',function free(){
@@ -8140,12 +8132,6 @@ function tonCapture(r,tier,val,col,storm){
  ton(TON_FIG[r.piece],{full,col})
  ton('explosion',{full,g:TON_BOOM[r.piece]})
  if(storm)ton('donner')
-}
-function tonRow(){
- const row=$('cosound')
- row.nextElementSibling.textContent=T('sound.board')
- row.checked=tonOn()
- row.onchange=()=>{ls.set('ot-sound',row.checked?'1':'0');tonWake();ton('zug')}
 }
 // Browser geben den Ton erst nach einer Berührung oder Taste frei.
 for(const ev of ['pointerdown','keydown'])document.addEventListener(ev,()=>{if(TON.ctx?.state!=='running')tonWake()},{capture:true,passive:true})
@@ -16065,30 +16051,6 @@ function prMine(){
   box.querySelector('form').onsubmit=e=>{e.preventDefault();HJ.s.q=$('cpq').value.trim().slice(0,80);hjSave();prMine();$('prMotto').focus()}
  }
 }
-/* ================= Brett und Figuren =================
-   Eine Seite im Profil. Die Vorschau erbt Farben und Bilder über data-pieces, ganz ohne eigene Regeln. */
-function lookStrip(id){
- const cells=[...'kqrbnp'].flatMap((k,i)=>[0,1].map(row=>[row,i,k])).sort((a,b)=>a[0]-b[0]||a[1]-b[1])
- return `<div class="mb" data-pieces="${id}" aria-hidden="true">${cells.map(([row,i,k])=>`<i class="${(row+i)%2?'d':'l'}"><b class="${row?'w':'b'} p${k}"></b></i>`).join('')}</div>`
-}
-function lookSet(id){
- ls.set('ot-pieces',id)
- document.documentElement.dataset.pieces=lookId()
- lookRow()
-}
-function lookRow(){
- const b=$('lookb')
- b.querySelector('b').textContent=T('look.title')
- b.querySelector('small').textContent=T('look.'+lookId())
-}
-function lookOpen(){
- const w=hjPage('lookw',esc(T('look.title')),`<fieldset class="lookSet"><legend class="vh">${esc(T('look.title'))}</legend>${LOOKS.map(id=>`<label class="lookOpt">${lookStrip(id)}<span><input type="radio" name="look" value="${id}"${id===lookId()?' checked':''}><b>${esc(T('look.'+id))}</b><small>${esc(T('look.'+id+'.about'))}</small></span></label>`).join('')}</fieldset>
- <label class="cochk"><input type="checkbox" id="lookSound"${tonOn()?' checked':''}><span>${esc(T('sound.board'))}</span></label>`)
- w.querySelectorAll('[name=look]').forEach(r=>r.onchange=()=>{lookSet(r.value);ton('zug')})
- $('lookSound').onchange=e=>{ls.set('ot-sound',e.target.checked?'1':'0');tonWake();ton('zug')}
-}
-$('lookb').onclick=lookOpen
-lookRow()
 /* ================= Das hast du geschafft =================
    Oben im eigenen Profil: die letzten sieben Tage und höchstens vier Fakten, ab dem ersten Trainingstag.
    Nur Belegtes, nie eine Null und nie ein Minus. Was fehlt oder schwerfällt, steht darunter in „Üben“ und „Verlauf“. */

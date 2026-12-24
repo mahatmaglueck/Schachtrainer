@@ -102,7 +102,7 @@ def issues(name, text, tokens):
     if name=='src/app/00-art.js':
         text=re.sub(r"^ [a-z]+[a-z0-9]*:'#[a-fA-F0-9]{3,8}',$",blank,text,flags=re.M)
     # Brettpalette je Figurensatz (tools/figuren.py): genau diese fünf Werte, keine anderen Farben.
-    if name=='src/figuren.css':
+    if name in('src/figuren.css','css/look.css'):
         text=re.sub(r'--(?:light|dark|b-last|b-sel|b-err):#[a-f0-9]{6}(?:[a-f0-9]{2})?;',blank,text)
     if name=='src/app/03-brett.js':
         text=text.replace("cgRender($('zboard'),options)", "cgRender($('board' ),options)")

@@ -57,7 +57,7 @@ function vlInit(){
  VL.au.onerror=vlFail
  VL.au.onplay=VL.au.onpause=vlPaint
  // Szene oder Partie verlassen: Ton aus
- VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking()&&!personOpen('coach'))vlStop()}
+ VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking())vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
 const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
@@ -83,12 +83,14 @@ function vlBind(el){
  el.querySelectorAll('[data-vlplay]').forEach(b=>b.onclick=()=>vlTap(b))
  vlPaint()
 }
-/* Trainer und Gegner sprechen am Brett, auf Wunsch eingeschaltet. Lob, Kritik und Schlusswort des Trainers haben feste
+/* Trainer und Gegner sprechen am Brett. Lob, Kritik und Schlusswort des Trainers haben feste
    Nummern (vlPick). Alles andere erkennt die App am Text der Sprechblase: Figur und Satz ergeben den Namen der Aufnahme.
    Felder, Züge und Zahlen zählen dabei als Lücke „#“, der Name des Spielers fällt weg. Die Aufnahme sagt solche Sätze
    ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
 const vlCoachCan=()=>HJ_DE()&&!!window.__NC?.audio&&COACHES.every(c=>VL_FILES[c.id+'-pr1'])
-const vlCoachOn=()=>ls.get('ot-coach-voice','0')==='1'&&vlCoachCan()
+// Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
+// Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
+const vlCoachOn=()=>{const v=window.__NC?.ui?.voices;return(v==null?tonOn():String(v)!=='0')&&vlCoachCan()}
 // Die Prüfer sind die Trainer selbst, Turmalin heißt im Ordner „turmalin“.
 const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbein'})[id]||id.replace(/^ex_/,'')
 // Spielername und Gegnernamen kennt die Aufnahme nicht: Der eine fällt weg, die anderen sind eine Lücke.
@@ -168,16 +170,6 @@ function vlPick(c,kind){
  const i=Math.floor(Math.random()*c[kind].length)
  vlSay(c.id+'-'+kind+(i+1))
  return c[kind][i]
-}
-function vlCoachRow(){
- const row=$('covoice')
- row.nextElementSibling.textContent=T('voice.coach')
- row.closest('label').classList.toggle('hide',!vlCoachCan())
- row.checked=vlCoachOn()
- row.onchange=()=>{
-  ls.set('ot-coach-voice',row.checked?'1':'0')
-  if(row.checked)vlPick(coach(),'pr');else vlStop()
- }
 }
 // Handys geben den Ton erst nach einer Berührung frei. Einmal stumm anspielen, damit das Lob nach dem Zug zu hören ist.
 document.addEventListener('pointerup',function free(){

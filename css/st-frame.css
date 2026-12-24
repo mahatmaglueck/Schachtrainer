@@ -441,17 +441,11 @@ body.spielv #stat{display:none}
 .glhead{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}.glhead small{color:var(--mute);font-size:var(--fs-s);font-weight:var(--fw-r);text-transform:none;letter-spacing:0}
 .glempty{display:grid;justify-items:center;gap:var(--sp-2);text-align:center}.glempty .ic{color:var(--acc);width:var(--sp-6);height:var(--sp-6)}.glempty .hint{margin:0}
 .tvgames .tgh small{display:block}
-#zmenub>[data-symbol],#lookb>[data-symbol]{display:flex}
-/* Brett und Figuren: jede Wahl zeigt alle zwölf Figuren auf ihren Feldern */
-.lookSet{border:0;margin:0 0 var(--sp-5);padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:var(--sp-3)}
-.lookOpt{display:grid;gap:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1);cursor:pointer}
-.lookOpt:has(:checked){box-shadow:inset 0 0 0 2px var(--acc)}.lookOpt:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-.lookOpt>span{display:grid;grid-template-columns:auto 1fr;gap:0 var(--sp-3);align-items:center;min-height:var(--tap)}.lookOpt input{grid-row:span 2;width:20px;height:20px;margin:0;accent-color:var(--acc)}
-.lookOpt small{color:var(--mute);font-size:var(--fs-s)}.lookOpt .mb{width:100%;height:auto;aspect-ratio:3;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr)}
-#zmenub>[data-symbol=gear] .ic,#lookb>[data-symbol=pawn] .ic{transform:none}
+#zmenub>[data-symbol]{display:flex}
+#zmenub>[data-symbol=gear] .ic{transform:none}
 #boardAction{flex:none;width:44px;height:44px}
 
-#tview{display:block}#tview:not([data-prtab=over])>:is(#prMine,#zmenub,#lookb){display:none}
+#tview{display:block}#tview:not([data-prtab=over])>:is(#prMine,#zmenub){display:none}
 .pview{display:flex;flex-direction:column;gap:var(--sp-4);order:0}
 .pvcrumb{display:flex;align-items:center;gap:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
 .pvlink{border:0;background:none;padding:0;min-height:var(--tap);min-width:var(--tap);color:var(--acc);font:inherit;font-weight:var(--fw-b);cursor:pointer}
@@ -2021,8 +2015,7 @@ body.pgOn #zentop{display:none}
 .pg .ach{min-width:0}.pg .ach :is(b,small){max-width:100%;overflow-wrap:anywhere;hyphens:auto}
 /* Vorlesen (31c-vorlesen.js) */
 .btn.vlBtn{display:inline-flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3)}
-#cobody .cochk{display:flex;flex-direction:row;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);font-size:var(--fs-s);color:var(--ink)}#cobody .cochk input{flex:none;width:20px;margin:0}
-:is(#hview,#jrScene,#hjpro) .vlBtn,#cobody .cochk{min-height:var(--tap)}
+:is(#hview,#jrScene,#hjpro) .vlBtn{min-height:var(--tap)}
 /* Die untere Navigation verdeckt den gelesenen Absatz nicht. */
 [data-vl]{scroll-margin-block:calc(2 * var(--tap))}
 [data-vl].vlOn{background:var(--acc-soft);border-radius:var(--r-s);box-shadow:0 0 0 var(--sp-1) var(--acc-soft)}

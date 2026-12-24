@@ -7,7 +7,7 @@ $coaches = ['gustav' => 'Der blinde Gustav · Kreisklasse', 'erna' => 'Oma Erna 
 $coach = (string)($ui['coach'] ?? 'erna');
 $coachOn = (string)($ui['coachOn'] ?? '1') !== '0';
 $go = fn ($g) => $_['app'] . '?go=' . $g;
-style('schachtrainer', 'settings');
+style('schachtrainer', ['look', 'settings']);
 ?>
 <div id="schachtrainer-personal" class="section">
 	<h2>Schachtrainer</h2>
@@ -51,19 +51,27 @@ style('schachtrainer', 'settings');
 		<span class="settings-hint">Beim Schlagen passiert etwas auf dem Brett, je nachdem wer wen schlägt. Zu Beginn, bei Matt und bei einer Niederlage erscheint dein Gegner mit seiner Stimmung. Ist am Gerät „Bewegung reduzieren“ an, wird „Voll“ automatisch zu „Dezent“.</span>
 	</p>
 
-	<p>
-		<label for="stp-pieces">Brett und Figuren</label><br>
-		<select id="stp-pieces" data-k="pieces">
-			<?php foreach (['geschnitzt' => 'Geschnitzt', 'klar' => 'Klar', 'bauernhain' => 'Bauernhain'] as $k => $v) { ?>
-				<option value="<?php p($k); ?>" <?php if ((string)($ui['pieces'] ?? 'geschnitzt') === $k) { print_unescaped('selected'); } ?>><?php p($v); ?></option>
-			<?php } ?>
-		</select><br>
-		<span class="settings-hint">Eine Vorschau findest du in der App unter Profil → Brett und Figuren.</span>
-	</p>
+	<h3 id="stp-lookt">Brett und Figuren</h3>
+	<fieldset id="stp-looks" aria-labelledby="stp-lookt">
+		<?php foreach (['geschnitzt' => ['Geschnitzt', 'Holz wie in Gustavs Stube'], 'klar' => ['Klar', 'Flach und ruhig'], 'bauernhain' => ['Bauernhain', 'Leute aus der Geschichte']] as $k => [$name, $about]) { ?>
+			<label class="stp-look">
+				<span class="mb" data-pieces="<?php p($k); ?>" aria-hidden="true"><?php foreach (['b', 'w'] as $row => $color) { foreach (['k', 'q', 'r', 'b', 'n', 'p'] as $i => $piece) { ?><i class="<?php p(($row + $i) % 2 ? 'd' : 'l'); ?>"><b class="<?php p($color); ?> p<?php p($piece); ?>"></b></i><?php } } ?></span>
+				<input type="radio" name="stp-look" data-k="pieces" value="<?php p($k); ?>" <?php if ((string)($ui['pieces'] ?? 'geschnitzt') === $k) { print_unescaped('checked'); } ?>>
+				<span class="stp-name"><b><?php p($name); ?></b> <small><?php p($about); ?></small></span>
+			</label>
+		<?php } ?>
+	</fieldset>
+
+	<h3 id="stp-tones">Töne und Stimmen</h3>
 	<p>
 		<input id="stp-sound" type="checkbox" class="checkbox" data-k="sound" <?php if ($on('sound', '1')) { print_unescaped('checked'); } ?>>
 		<label for="stp-sound">Töne am Brett</label><br>
 		<span class="settings-hint">Ziehen, Schlagen und jede Schlag-Animation haben ihren eigenen Ton. Auch bei ausgeschalteten Effekten hörst du die Züge.</span>
+	</p>
+	<p>
+		<input id="stp-voices" type="checkbox" class="checkbox" data-k="voices" data-own="<?php p(isset($ui['voices']) ? '1' : ''); ?>" <?php if ($on('voices', $on('sound', '1') ? '1' : '0')) { print_unescaped('checked'); } ?>>
+		<label for="stp-voices">Trainer und Gegner sprechen am Brett</label><br>
+		<span class="settings-hint">Nur auf Deutsch. Geschichten werden weiterhin erst vorgelesen, wenn du auf „Vorlesen“ tippst.</span>
 	</p>
 
 	<h3>Dein Trainer</h3>
