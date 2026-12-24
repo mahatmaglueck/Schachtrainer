@@ -2114,7 +2114,7 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 /* Bauernstrukturen (66b-bauern.js) */
 .bsTop{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:var(--sp-4);align-items:center}.bsTop .tdArt{width:100%;height:auto;min-height:0;aspect-ratio:1;border-radius:var(--r-l);overflow:hidden}.bsTop p{margin:0}.bsTop small{display:block;margin-top:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
 .bsPlans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-block:var(--sp-4)}.bsPlan{background:var(--card);border-radius:var(--r-l);padding:var(--sp-4);box-shadow:var(--sh-1)}.bsPlan h3{margin:0 0 var(--sp-2);font-size:var(--fs-m)}.bsPlan p{margin:0}
-.bsGames{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}.bsGames .btn{width:100%;min-height:52px;display:grid;gap:2px;text-align:left;white-space:normal}.bsGames small{color:var(--mute);font-weight:var(--fw-r)}
+.bsGames{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}.bsGames .btn{width:100%;min-height:52px;display:grid;gap:var(--sp-1);text-align:left;white-space:normal}.bsGames small{color:var(--mute);font-weight:var(--fw-r)}
 @media(max-width:560px){.bsTop{grid-template-columns:minmax(0,1fr)}.bsTop .tdArt{max-width:260px;margin-inline:auto}.bsPlans,.bsGames{grid-template-columns:minmax(0,1fr)}}
 /* Lernpfad (66c-lernpfad.js) */
 .lwSteps p{margin:var(--sp-1) 0 0}.lwSteps h3 svg,.lwAll svg{width:1em;height:1em;color:var(--ok);margin-right:var(--sp-1);vertical-align:-.1em}.lwSteps [aria-current]{outline:2px solid var(--gold);outline-offset:-2px}.lwAll{margin:var(--sp-3) 0 0;font-weight:var(--fw-b)}
