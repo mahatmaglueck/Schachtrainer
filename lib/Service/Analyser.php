@@ -357,7 +357,7 @@ class Analyser {
 					$uci = preg_split('/\s+/', trim((string)$r['uci'])) ?: [];
 					$sum = $this->analyseGame($sf, $uci, (string)$r['my_color']) ?? ['err' => 1];
 				} else {
-					[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => trim((string)$r['uci']), 'color' => (string)$r['my_color'], 'ms' => $this->movetime(), 'tb' => Tablebase::enabled($this->config)], 150);
+					[$code, $j] = $this->engine->call('POST', '/engine/v1/analyse', ['uci' => trim((string)$r['uci']), 'color' => (string)$r['my_color'], 'ms' => $this->movetime(), 'tb' => Tablebase::enabled($this->config)], 150, $uid);
 					if ($code === 422 || $code === 400) {
 						$sum = ['err' => 1];
 					} elseif ($code !== 200 || ($sum = self::clean($j)) === null) {

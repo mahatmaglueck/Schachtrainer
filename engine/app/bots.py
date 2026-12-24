@@ -12,6 +12,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import time
 from collections import Counter, defaultdict
 
@@ -22,6 +23,8 @@ import chess.pgn
 import io
 
 LC0 = os.environ.get("LC0_PATH", "/usr/local/bin/lc0")
+# Nicht „blas“: OpenBLAS sucht sich den Rechenweg nach dem gemeldeten Prozessor aus und greift in manchen virtuellen Maschinen daneben.
+LC0_BACKEND = "eigen"
 MAIA_DIR = os.environ.get("MAIA_DIR", "/opt/maia")
 STOCKFISH = os.environ.get("STOCKFISH_PATH", "/usr/games/stockfish")
 BOOK_PLIES = 24          # Eröffnungsbaum: die ersten 12 Züge
@@ -67,10 +70,24 @@ class Lc0:
     def __init__(self):
         self.proc = None
         self.weights = None
+        self.runs = None
         self.lock = asyncio.Lock()
 
     def available(self):
-        return os.path.exists(LC0) and os.path.exists(os.path.join(MAIA_DIR, "maia-1500.pb.gz"))
+        """Nicht nur vorhanden: Ein Probezug muss gelingen. Sonst meldet die Engine Maia, und in Wahrheit springt still Stockfish ein."""
+        if self.runs is None:
+            self.runs = False
+            w = os.path.join(MAIA_DIR, "maia-1500.pb.gz")
+            if os.path.exists(LC0) and os.path.exists(w):
+                try:
+                    r = subprocess.run([LC0, "benchmark", f"--weights={w}", f"--backend={LC0_BACKEND}", "--threads=1", "--nodes=1", "--num-positions=1"],
+                                       stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=30)
+                    code, self.runs = r.returncode, r.returncode == 0 and b"bestmove" in r.stdout
+                except (OSError, subprocess.TimeoutExpired) as e:
+                    code = e
+                if not self.runs:
+                    print(f"WARNUNG: lc0 läuft auf diesem Server nicht ({code}), Maia ist aus und Stockfish springt ein", flush=True)
+        return self.runs
 
     async def _send(self, cmd):
         self.proc.stdin.write((cmd + "\n").encode())
@@ -89,7 +106,7 @@ class Lc0:
 
     async def _start(self):
         self.proc = await asyncio.create_subprocess_exec(
-            LC0, "--backend=blas", "--threads=1", stdin=asyncio.subprocess.PIPE,
+            LC0, f"--backend={LC0_BACKEND}", "--threads=1", stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.DEVNULL)
         await self._send("uci")
         await self._read_until("uciok")
@@ -768,8 +785,8 @@ async def choose_move(fen, moves, elo, book=None, profile=None):
             u = sample(pol, 0.8 if elo >= 1500 else 1.0)
             if u:
                 return u, "maia", ""
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"WARNUNG: Maia hat keinen Zug geliefert ({type(e).__name__}: {e}), Stockfish springt ein", flush=True)
     # 4) Ohne Maia: Stockfish mit Stärkebegrenzung + menschliche Ausrutscher; sonst Zufall
     if SF_PLAY.available():
         try:

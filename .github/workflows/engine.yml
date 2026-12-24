@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Baut das Docker-Image der Engine und lässt es wirklich rechnen (tests/engine_image.py), sobald sich daran etwas ändert.
+# Von Hand gestartet legt es das Image zusätzlich als „test“ ab, um es vor einem Release auf einem echten Server auszuprobieren.
+name: Engine
+on:
+  pull_request:
+    paths: ['engine/app/**', 'tests/engine_image.py', '.github/workflows/engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: engine-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  image:
+    name: "Engine-Paket: Rechnet Maia wirklich?"
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Image bauen
+        uses: docker/build-push-action@v6
+        with:
+          context: ./engine/app
+          platforms: linux/amd64
+          load: true
+          tags: engine:probe
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Rechnet es wirklich?
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-user
+          python3 tests/engine_image.py engine:probe
+      - name: Als Test-Image ablegen
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag engine:probe "ghcr.io/${{ github.repository_owner }}/schachtrainer-engine:test"
+          docker push "ghcr.io/${{ github.repository_owner }}/schachtrainer-engine:test"

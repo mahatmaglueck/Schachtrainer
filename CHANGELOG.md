@@ -118,6 +118,9 @@
 - Vor dem Vorlesen hörst du dort ein Geräusch zur Szene, zum Beispiel Wind, Bienen oder die Turmglocke.
 - Das Paket aus dem App Store bleibt klein, die Sprachaufnahmen kommen getrennt. Die Stimmen am Brett holt deine Nextcloud von selbst (etwa 15 MB). Die Geschichten zum Vorlesen lädst du mit einem Knopf in deinen persönlichen Einstellungen unter „Schachtrainer“ (etwa 19 MB), einmal für alle auf dieser Nextcloud. Übertragen werden dabei keine Daten über dich.
 - Neue Geschichten kommen ab jetzt ohne App-Update: In deinen persönlichen Einstellungen steht unter „Neue Geschichten“, was es gibt. Einer lädt sie mit einem Tipp, danach haben sie alle auf dieser Nextcloud, mit Bildern, Duell und Sticker. Deine Nextcloud prüft vorher, ob die Geschichte wirklich vom Entwickler kommt.
+- Schachtrainer Engine: Maia läuft jetzt auf jedem üblichen Prozessor von Intel und AMD. Bisher stürzte es auf vielen Servern ab, und unbemerkt spielte Stockfish. Läuft Maia einmal nicht, sagt es die Engine jetzt.
+- Schachtrainer Engine in Nextcloud: Deine Partien werden auch im Hintergrund ausgewertet. Bisher wurde das abgelehnt, weil dabei niemand angemeldet ist.
+- Schachtrainer Engine in Nextcloud: Die Installation klappt mit HaRP ohne Sondereinstellung, auch für kommende Nextcloud-Versionen. Eine [Anleitung](docs/engine-nextcloud.md) führt Schritt für Schritt hindurch.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

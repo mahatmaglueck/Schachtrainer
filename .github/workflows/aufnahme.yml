@@ -23,6 +23,7 @@ concurrency:
   group: aufnahme
 jobs:
   aufnahme:
+    name: Stimmen aufnehmen
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

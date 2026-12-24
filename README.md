@@ -115,9 +115,9 @@ Für Tests akzeptiert das Skript als zweites Argument auch `main`, eine Commit-I
 | App | Was | Voraussetzung |
 |---|---|---|
 | **Schachtrainer** (`schachtrainer`, dieses Verzeichnis) | Training, Reise, Profil, Fernschach und Turnierleitung. Stockfish läuft im Browser oder auf dem Server. | jede Nextcloud 30–35, **kein Docker** |
-| **Schachtrainer Engine** (`schachtrainer_engine`, Ordner `engine/`) | Menschlich spielende Gegner (Maia/lc0), Bots nach echten Spielern und zusätzliche Rechenleistung | AppAPI mit Docker-Deploy-Daemon – oder ein eigener Server mit Docker |
+| **Schachtrainer Engine** (`schachtrainer_engine`, Ordner `engine/`) | Menschlich spielende Gegner (Maia/lc0), Bots nach echten Spielern und zusätzliche Rechenleistung | Docker und AppAPI mit HaRP ([Anleitung](docs/engine-nextcloud.md)), oder ein eigener Server mit Docker |
 
-Die Engine ist optional. Auf derselben Nextcloud findet der Schachtrainer sie automatisch.
+Die Engine ist optional. Auf derselben Nextcloud findet der Schachtrainer sie automatisch. [Schritt für Schritt einrichten](docs/engine-nextcloud.md)
 Sie lässt sich auch mit **anderen Nextclouds teilen** – z. B. mit Freunden ohne Docker:
 
 1. Engine-Einstellung `ENGINE_REMOTE=1` setzen.

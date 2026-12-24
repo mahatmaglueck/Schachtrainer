@@ -43,15 +43,19 @@ class Engine {
 		return ($this->url() !== '' && $this->config->getValueString('schachtrainer', 'engine_key', '') !== '') || $this->local();
 	}
 
-	/** @return array{0:int,1:array} Statuscode und Antwort */
-	public function call(string $method, string $path, ?array $body = null, int $timeout = 30): array {
+	/**
+	 * $uid: für wen gerechnet wird. Hintergrundaufgaben müssen ihn nennen, denn dort ist niemand angemeldet, und ohne Benutzer lehnt die
+	 * Engine auf derselben Nextcloud ab.
+	 * @return array{0:int,1:array} Statuscode und Antwort
+	 */
+	public function call(string $method, string $path, ?array $body = null, int $timeout = 30, ?string $uid = null): array {
 		if (!$this->configured()) {
 			return [503, ['detail' => 'Keine Engine eingerichtet']];
 		}
 		if ($this->url() === '') {
 			try {
 				$r = \OCP\Server::get(\OCA\AppAPI\PublicFunctions::class)
-					->exAppRequest(self::LOCAL_APP, $path, $this->session->getUser()?->getUID(), $method, $body ?? [], ['timeout' => $timeout, 'http_errors' => false]);
+					->exAppRequest(self::LOCAL_APP, $path, $uid ?? $this->session->getUser()?->getUID(), $method, $body ?? [], ['timeout' => $timeout, 'http_errors' => false]);
 				if (is_array($r)) {
 					return [502, ['detail' => 'Engine nicht erreichbar']];
 				}

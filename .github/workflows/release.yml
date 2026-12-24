@@ -14,7 +14,9 @@ jobs:
   check:
     uses: ./.github/workflows/check.yml
   app:
-    needs: check
+    name: App in den Store
+    # Besteht das Paket der Engine die Prüfung nicht, geht auch die App nicht hinaus. Beide gehören zusammen.
+    needs: [check, engine]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,8 +60,9 @@ jobs:
           test "$code" -lt 400
 
   engine:
+    name: Engine in den Store
     runs-on: ubuntu-latest
-    needs: app
+    needs: check
     steps:
       - uses: actions/checkout@v4
       - id: v
@@ -70,7 +73,19 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Image bauen und hochladen
+      # Erst bauen und rechnen lassen, dann hochladen: So kommt kein Paket mehr zu den Nutzern, das nur auf GitHub läuft.
+      - name: Image bauen
+        uses: docker/build-push-action@v6
+        with:
+          context: ./engine/app
+          platforms: linux/amd64
+          load: true
+          tags: engine:probe
+      - name: Rechnet es wirklich?
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq qemu-user
+          python3 tests/engine_image.py engine:probe
+      - name: Image hochladen
         uses: docker/build-push-action@v6
         with:
           context: ./engine/app
@@ -79,8 +94,6 @@ jobs:
           tags: |
             ghcr.io/${{ github.repository_owner }}/schachtrainer-engine:${{ steps.v.outputs.version }}
             ghcr.io/${{ github.repository_owner }}/schachtrainer-engine:latest
-      - name: lc0 im Image?
-        run: docker run --rm --entrypoint ls ghcr.io/${{ github.repository_owner }}/schachtrainer-engine:latest /usr/local/bin/lc0
       - name: Engine-Archiv bauen
         run: |
           mkdir -p build/schachtrainer_engine

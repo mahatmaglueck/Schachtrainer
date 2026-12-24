@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
+    name: Server, Texte und Regeln
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,6 +63,8 @@ jobs:
         run: php tests/fresh_routes.php
       - name: Stimmen laden, prüfen und in Teilen ausliefern
         run: php tests/voices.php
+      - name: Engine als Nextcloud-App
+        run: php tests/engine_local.php
       - name: Geschichten zum Nachladen prüfen, packen, unterschreiben und annehmen
         run: python3 tools/geschichten/paket.py && python3 tests/geschichten_test.py && php tests/stories.php
       - name: Paket klein genug für den App Store
@@ -98,6 +101,7 @@ jobs:
 
   # Dauert allein rund drei Minuten und läuft deshalb neben den übrigen Prüfungen.
   oberflaeche:
+    name: Oberfläche mit Nextcloud-Daten
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -111,6 +115,7 @@ jobs:
           node tests/learning-dom.cjs
 
   design:
+    name: App im Browser, Teil ${{ matrix.teil }} von 4
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
