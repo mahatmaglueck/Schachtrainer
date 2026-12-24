@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
+use OCA\Schachtrainer\Service\VoiceOrder;
 use OCA\Schachtrainer\Service\Voices;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
@@ -15,9 +16,9 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
 use Psr\Log\LoggerInterface;
 
-/** Stimmen: abspielen für alle. Geladen werden sie von selbst (LoadVoices), die Verwaltung kann es sofort anstoßen. */
+/** Stimmen: abspielen, Geschichten anfordern, Stand für die Verwaltung. Geladen wird im Hintergrund (LoadVoices). */
 class VoiceController extends Controller {
-	public function __construct(IRequest $request, private Voices $voices, private LoggerInterface $logger) {
+	public function __construct(IRequest $request, private Voices $voices, private VoiceOrder $order, private LoggerInterface $logger) {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
@@ -42,21 +43,47 @@ class VoiceController extends Controller {
 		return $out;
 	}
 
-	#[FrontpageRoute(verb: 'GET', url: '/api/admin/voices')]
-	public function status(): JSONResponse {
-		return new JSONResponse($this->voices->status());
+	/** Persönliche Einstellungen: Sind die Geschichten zum Vorlesen da? */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/voices/stories')]
+	public function stories(): JSONResponse {
+		return new JSONResponse($this->order->stories());
 	}
 
+	/** Geschichten anfordern. Geladen wird im Hintergrund, einmal für alle auf dieser Nextcloud. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'POST', url: '/api/voices/stories')]
+	public function askStories(): JSONResponse {
+		if (in_array($this->order->stories()['state'], ['missing', 'failed'], true)) {
+			$this->order->askStories();
+		}
+		return new JSONResponse($this->order->stories());
+	}
+
+	private function parts(): array {
+		return ['board' => $this->voices->status(Voices::BOARD), 'stories' => $this->voices->status(Voices::STORIES)];
+	}
+
+	#[FrontpageRoute(verb: 'GET', url: '/api/admin/voices')]
+	public function status(): JSONResponse {
+		return new JSONResponse($this->parts());
+	}
+
+	/** Verwaltung: beide Teile sofort laden. */
 	#[FrontpageRoute(verb: 'POST', url: '/api/admin/voices')]
 	public function load(): JSONResponse {
 		// Der Ladevorgang läuft zu Ende, auch wenn jemand die Seite schließt.
 		ignore_user_abort(true);
-		@set_time_limit(700);
+		@set_time_limit(1300);
 		try {
-			return new JSONResponse($this->voices->load());
+			$this->order->askStories();
+			foreach (Voices::PARTS as $part) {
+				$this->order->load($part);
+			}
+			return new JSONResponse($this->parts());
 		} catch (\Throwable $e) {
 			$this->logger->warning('Schachtrainer: Stimmen nicht geladen', ['exception' => $e]);
-			return new JSONResponse(['error' => mb_substr($e->getMessage(), 0, 200)] + $this->voices->status());
+			return new JSONResponse(['error' => mb_substr($e->getMessage(), 0, 200)] + $this->parts());
 		}
 	}
 }

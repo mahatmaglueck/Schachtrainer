@@ -10,16 +10,16 @@ async function page(answers){
  const b=w.document.getElementById('st-voice-load'),t=()=>w.document.getElementById('st-voice-res').textContent
  return{b,t,calls,click:async()=>{b.click();const during=[b.disabled,t()];await wait();return during}}
 }
-test('Noch nicht geladen: Knopf mit Größe, danach Erfolg ohne Knopf',async()=>{
- const p=await page({GET:[{state:'missing',count:0,mb:34}],POST:[{state:'ready',count:1377,mb:34}]})
- assert.deepEqual([p.b.hidden,p.b.textContent,p.t()],[false,'Jetzt laden (34 MB)','Die Aufnahmen kommen in den nächsten Minuten von selbst.'])
+const both=(a,b,x)=>({board:{state:a,count:1131,mb:15},stories:{state:b,count:246,mb:19},...x})
+test('Brett kommt von selbst, Geschichten auf Wunsch: Knopf nennt, was noch fehlt',async()=>{
+ const p=await page({GET:[both('missing','missing')],POST:[both('ready','ready')]})
+ assert.deepEqual([p.b.hidden,p.b.textContent],[false,'Jetzt alles laden (34 MB)']);assert.match(p.t(),/^Brett: kommt in den nächsten Minuten von selbst · Geschichten: kommen, sobald/)
  assert.deepEqual(await p.click(),[true,'Lade … das kann ein paar Minuten dauern.'])
- assert.deepEqual([p.b.hidden,p.t(),p.calls],[true,'✓ 1.377 Aufnahmen sind geladen.',['GET','POST']])})
+ assert.deepEqual([p.b.hidden,p.t(),p.calls],[true,'Brett: ✓ 1.131 Aufnahmen · Geschichten: ✓ 246 Aufnahmen',['GET','POST']])})
 test('Fehler beim Laden: Grund steht da, neuer Versuch möglich',async()=>{
- const p=await page({GET:[{state:'old',count:1300,mb:36}],POST:[{state:'old',count:1300,mb:36,error:'Die Datei kam unvollständig an'}]})
- assert.equal(p.b.textContent,'Jetzt laden (36 MB)');assert.equal(p.t(),'1.300 Aufnahmen sind da. Neue kommen in den nächsten Minuten von selbst.')
- await p.click();assert.deepEqual([p.b.hidden,p.b.disabled,p.t()],[false,false,'✗ Laden fehlgeschlagen: Die Datei kam unvollständig an'])})
+ const p=await page({GET:[both('ready','missing')],POST:[both('ready','missing',{error:'Die Datei kam unvollständig an'})]})
+ assert.equal(p.b.textContent,'Jetzt alles laden (19 MB)');await p.click();assert.deepEqual([p.b.hidden,p.b.disabled],[false,false]);assert.match(p.t(),/^✗ Laden fehlgeschlagen: Die Datei kam unvollständig an\. Brett: ✓/)})
 test('Server bricht die lange Anfrage ab: Der Stand entscheidet',async()=>{
- for(const [state,text] of [['ready',/✓ 1\.377/],['missing',/keine Antwort/]]){const p=await page({GET:[{state:'missing',count:0,mb:34},{state,count:1377,mb:34}],POST:[Error('504')]});await p.click();assert.match(p.t(),text)}})
-test('Mitgeliefert oder nicht vorhanden: kein Knopf',async()=>{
- for(const [state,text] of [['bundled',/liegen bei der App/],['none',/keine Aufnahmen/]]){const p=await page({GET:[{state,count:5,mb:0}]});assert.equal(p.b.hidden,true);assert.match(p.t(),text)}})
+ for(const [state,text] of [['ready',/^Brett: ✓.*Geschichten: ✓/],['missing',/keine Antwort/]]){const p=await page({GET:[both('missing','missing'),both('ready',state)],POST:[Error('504')]});await p.click();assert.match(p.t(),text)}})
+test('Mitgeliefert, veraltet oder nicht vorhanden',async()=>{
+ for(const [state,hidden,text] of [['bundled',true,/✓ 1\.131/],['none',true,/keine Aufnahmen/],['old',false,/neue kommen von selbst/]]){const p=await page({GET:[both(state,state)]});assert.equal(p.b.hidden,hidden);assert.match(p.t(),text)}})

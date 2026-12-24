@@ -12,14 +12,17 @@ use OCP\ITempManager;
 
 /**
  * Aufnahmen zum Vorlesen und für die Stimmen am Brett.
- * Aus dem Quellcode installiert liegen sie als Dateien in audio/de/. Das Paket aus dem App Store kommt ohne sie, weil es sonst zu groß wäre:
- * Dann holt der Server einmal von selbst eine einzige Datei vom Release (BackgroundJob/LoadVoices, tools/stimmen/paket.py). Sie bleibt in den App-Daten dieser Nextcloud,
- * die Browser sprechen nur mit dieser Nextcloud. Angeboten wird ein Satz nur, wenn seine Aufnahme zum heutigen Text passt.
+ * Aus dem Quellcode installiert liegen sie als Dateien in audio/de/. Das Paket aus dem App Store kommt ohne sie, weil es sonst zu groß wäre.
+ * Dann gibt es sie in zwei Teilen beim Release (tools/stimmen/paket.py): Die Stimmen am Brett holt der Server von selbst, die Geschichten,
+ * sobald jemand sie in den persönlichen Einstellungen anfordert (BackgroundJob/LoadVoices). Beide bleiben in den App-Daten dieser Nextcloud,
+ * die Browser sprechen nur mit ihr. Angeboten wird ein Satz nur, wenn seine Aufnahme zum heutigen Text passt.
  */
 class Voices {
 	public const SOURCE = 'https://github.com/mahatmaglueck/Schachtrainer/releases/download/';
+	public const BOARD = 'brett';
+	public const STORIES = 'geschichten';
+	public const PARTS = [self::BOARD, self::STORIES];
 	private const FOLDER = 'voices';
-	private const LIST = 'de.json';
 	public string $root = __DIR__ . '/../..';
 
 	public function __construct(
@@ -29,7 +32,7 @@ class Voices {
 	) {
 	}
 
-	/** Verzeichnis prüfen: [Beginn, Länge, Prüfsumme des Texts] je Aufnahme. */
+	/** Verzeichnis eines Teils prüfen: [Beginn, Länge, Prüfsumme des Texts] je Aufnahme. */
 	public static function valid(mixed $d): ?array {
 		if (!is_array($d) || !is_string($d['url'] ?? null) || !str_starts_with($d['url'], self::SOURCE) || !is_int($d['bytes'] ?? null) || $d['bytes'] < 1
 			|| !preg_match('/^[0-9a-f]{64}$/', (string)($d['sha256'] ?? '')) || !is_array($d['index'] ?? null) || !$d['index']) {
@@ -62,8 +65,9 @@ class Voices {
 		return is_file($this->root . '/audio/de/aufnahmen.json');
 	}
 
-	private function wanted(): ?array {
-		return self::valid(json_decode((string)@file_get_contents($this->root . '/data/stimmen.json'), true));
+	private function wanted(string $part): ?array {
+		$all = json_decode((string)@file_get_contents($this->root . '/data/stimmen.json'), true);
+		return self::valid(is_array($all) ? ($all[$part] ?? null) : null);
 	}
 
 	private function folder(): ISimpleFolder {
@@ -74,11 +78,11 @@ class Voices {
 		}
 	}
 
-	/** Verzeichnis der geladenen Datei, sofern sie vollständig da ist. */
-	private function stored(): ?array {
+	/** Verzeichnis des geladenen Teils, sofern seine Datei vollständig da ist. */
+	private function stored(string $part): ?array {
 		try {
 			$dir = $this->folder();
-			$d = self::valid(json_decode($dir->getFile(self::LIST)->getContent(), true));
+			$d = self::valid(json_decode($dir->getFile($part . '.json')->getContent(), true));
 			return $d && (int)$dir->getFile($d['sha256'] . '.bin')->getSize() === $d['bytes'] ? $d : null;
 		} catch (NotFoundException $e) {
 			return null;
@@ -91,38 +95,37 @@ class Voices {
 			$l = json_decode((string)file_get_contents($this->root . '/audio/de/aufnahmen.json'), true);
 			return is_array($l) ? $l : [];
 		}
-		$want = $this->wanted();
-		$have = $want ? $this->stored() : null;
-		if (!$have) {
-			return [];
-		}
 		$out = [];
-		foreach ($want['index'] as $id => $e) {
-			if (($have['index'][$id][2] ?? null) === $e[2]) {
-				$out[$id] = $e[2];
-			}
+		foreach (self::PARTS as $part) {
+			$out += $this->usable($part);
 		}
 		return $out;
 	}
 
-	/** Für die Verwaltung: bundled, none (dieses Paket kennt keine), missing, old oder ready. */
-	public function status(): array {
+	private function usable(string $part): array {
+		$want = $this->wanted($part);
+		$have = $want ? $this->stored($part) : null;
+		return $have ? array_map(fn (array $e) => $e[2], array_filter($want['index'], fn (array $e, $id) => ($have['index'][$id][2] ?? null) === $e[2], ARRAY_FILTER_USE_BOTH)) : [];
+	}
+
+	/** Stand eines Teils: bundled, none (dieses Paket kennt keine), missing, old oder ready. */
+	public function status(string $part): array {
 		if ($this->bundled()) {
 			return ['state' => 'bundled', 'count' => count($this->list()), 'mb' => 0];
 		}
-		$want = $this->wanted();
+		$want = $this->wanted($part);
 		if (!$want) {
 			return ['state' => 'none', 'count' => 0, 'mb' => 0];
 		}
-		$have = $this->stored();
-		return ['state' => !$have ? 'missing' : ($have['sha256'] === $want['sha256'] ? 'ready' : 'old'), 'count' => count($this->list()), 'mb' => (int)round($want['bytes'] / 1048576)];
+		$have = $this->stored($part);
+		return ['state' => !$have ? 'missing' : ($have['sha256'] === $want['sha256'] ? 'ready' : 'old'), 'count' => count($this->usable($part)), 'mb' => (int)round($want['bytes'] / 1048576)];
 	}
 
-	/** Einmal laden. Erst wenn Größe und Prüfsumme stimmen, ersetzt die neue Datei die alte. */
-	public function load(): array {
-		$want = $this->bundled() ? null : $this->wanted();
-		if (!$want || $this->status()['state'] === 'ready') {
-			return $this->status();
+	/** Einen Teil laden. Erst wenn Größe und Prüfsumme stimmen, ersetzt die neue Datei die alte. */
+	public function load(string $part): array {
+		$want = $this->bundled() ? null : $this->wanted($part);
+		if (!$want || $this->status($part)['state'] === 'ready') {
+			return $this->status($part);
 		}
 		$path = $this->temp->getTemporaryFile('.bin');
 		if (!is_string($path)) {
@@ -136,28 +139,32 @@ class Voices {
 			}
 			$dir = $this->folder();
 			$name = $want['sha256'] . '.bin';
+			$before = $this->stored($part);
 			$from = fopen($path, 'rb');
 			$dir->fileExists($name) ? $dir->getFile($name)->putContent($from) : $dir->newFile($name, $from);
 			if (is_resource($from)) {
 				fclose($from);
 			}
 			$list = json_encode($want);
-			$dir->fileExists(self::LIST) ? $dir->getFile(self::LIST)->putContent($list) : $dir->newFile(self::LIST, $list);
-			foreach ($dir->getDirectoryListing() as $f) {
-				if (str_ends_with($f->getName(), '.bin') && $f->getName() !== $name) {
-					$f->delete();
-				}
+			$dir->fileExists($part . '.json') ? $dir->getFile($part . '.json')->putContent($list) : $dir->newFile($part . '.json', $list);
+			if ($before && $before['sha256'] !== $want['sha256']) {
+				$dir->getFile($before['sha256'] . '.bin')->delete();
 			}
 		} finally {
 			@unlink($path);
 		}
-		return $this->status();
+		return $this->status($part);
 	}
 
 	/** Eine Aufnahme aus der geladenen Datei, null, wenn es sie nicht gibt. */
 	public function sound(string $id): ?string {
-		$d = $this->stored();
-		$e = $d['index'][$id] ?? null;
+		$d = $e = null;
+		foreach (self::PARTS as $part) {
+			$d = $this->stored($part);
+			if ($e = $d['index'][$id] ?? null) {
+				break;
+			}
+		}
 		if (!$e) {
 			return null;
 		}

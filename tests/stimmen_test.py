@@ -72,13 +72,15 @@ class Paket(unittest.TestCase):
     def test_jeder_satz_liegt_an_seiner_stelle(self):
         with tempfile.TemporaryDirectory() as d:
             d = pathlib.Path(d)
-            for k, ton in {"b-1": b"BBBB", "a-1": b"AAA", "alt-1": b"weg"}.items():
+            dateien = {"ben-k1234abcd": b"BBBB", "erna-pr1": b"PP", "dorf1-out": b"AAA", "nz1-ton": b"T", "alt-1": b"weg"}
+            for k, ton in dateien.items():
                 (d / f"{k}.mp3").write_bytes(ton)
-            (d / "aufnahmen.json").write_text('{"b-1": "bb", "a-1": "aa"}')
-            v = paket.packen(d / "x.bin", "https://x/y", d)
-            alles = (d / "x.bin").read_bytes()
-            self.assertEqual({k: (alles[s:s + n], h) for k, (s, n, h) in v["index"].items()}, {"a-1": (b"AAA", "aa"), "b-1": (b"BBBB", "bb")})
-            self.assertEqual((v["bytes"], v["sha256"]), (7, hashlib.sha256(alles).hexdigest()))
+            (d / "aufnahmen.json").write_text(json.dumps({k: "h" + k for k in dateien if k != "alt-1"}))
+            v = paket.packen(d, "https://x/y", d)
+            for name, ids in {"brett": ["ben-k1234abcd", "erna-pr1"], "geschichten": ["dorf1-out", "nz1-ton"]}.items():
+                alles = (d / f"stimmen-{name}.bin").read_bytes()
+                self.assertEqual({k: (alles[s:s + n], h) for k, (s, n, h) in v[name]["index"].items()}, {k: (dateien[k], "h" + k) for k in ids})
+                self.assertEqual((v[name]["bytes"], v[name]["sha256"], v[name]["url"]), (len(alles), hashlib.sha256(alles).hexdigest(), f"https://x/y/stimmen-{name}.bin"))
 
 
 class Ordner(unittest.TestCase):

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Baut das Archiv für den App Store und die Stimmen als eigene Datei daneben.
+# Baut das Archiv für den App Store und die Stimmen als eigene Dateien daneben.
 #   bash tools/paket.sh <Zielordner> <Version, z. B. 2.0.0>
 # Genutzt von .github/workflows/release.yml, und bei jeder Prüfung als Probe, damit das Paket nicht unbemerkt zu groß wird.
 set -euo pipefail
@@ -11,8 +11,8 @@ rm -rf "$out/schachtrainer"; mkdir -p "$out/schachtrainer"
 cp -r appinfo lib templates js css img l10n data LICENSE README.md CHANGELOG.md "$out/schachtrainer/"
 # Ohne diese Datei zeigen Benachrichtigungen nur ihre Schlüssel (lib/Service/Texts.php)
 test -s "$out/schachtrainer/l10n/texts.csv"
-python3 tools/stimmen/paket.py "$out/stimmen-de.bin" "$out/schachtrainer/data/stimmen.json" \
-  "https://github.com/mahatmaglueck/Schachtrainer/releases/download/v$version/stimmen-de.bin"
+python3 tools/stimmen/paket.py "$out" "$out/schachtrainer/data/stimmen.json" \
+  "https://github.com/mahatmaglueck/Schachtrainer/releases/download/v$version"
 tar -czf "$out/schachtrainer.tar.gz" -C "$out" schachtrainer
 size=$(wc -c < "$out/schachtrainer.tar.gz")
 echo "App-Paket: $((size / 1024 / 1024)) MiB, erlaubt sind hier $((max / 1024 / 1024))"

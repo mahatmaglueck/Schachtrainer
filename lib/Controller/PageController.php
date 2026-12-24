@@ -107,10 +107,12 @@ class PageController extends Controller {
 		$voices = \OCP\Server::get(\OCA\Schachtrainer\Service\Voices::class);
 		try {
 			$sounds = $voices->list();
+			$stories = \OCP\Server::get(\OCA\Schachtrainer\Service\VoiceOrder::class)->stories()['state'];
 		} catch (\Throwable $e) {
 			// Ohne Stimmen läuft die App weiter.
 			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Stimmen nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
 			$sounds = [];
+			$stories = 'none';
 		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
@@ -119,6 +121,7 @@ class PageController extends Controller {
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
 			'audio' => $voices->bundled() ? $this->urls->linkTo(Application::APP_ID, 'audio/de/') : substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
 			'voices' => $sounds ?: new \stdClass(),
+			'stories' => $stories,
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),

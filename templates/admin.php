@@ -47,10 +47,11 @@ style('schachtrainer', 'settings');
 
 	<h3>Stimmen</h3>
 	<p class="settings-hint">
-		Geschichten vorlesen lassen, dazu Trainer und Gegner, die am Brett sprechen (nur auf Deutsch). Das Paket aus dem App Store kommt ohne die
-		Aufnahmen, weil es sonst zu groß wäre. Diese Nextcloud holt sie nach der Installation und nach jedem Update von selbst von
+		Trainer und Gegner sprechen am Brett, Geschichten lassen sich vorlesen (nur auf Deutsch). Das Paket aus dem App Store kommt ohne die
+		Aufnahmen, weil es sonst zu groß wäre. Die Stimmen am Brett holt diese Nextcloud nach der Installation und nach jedem Update von selbst.
+		Die Geschichten holt sie, sobald jemand sie in den persönlichen Einstellungen lädt. Beides kommt von
 		<a href="https://github.com/mahatmaglueck/Schachtrainer/releases" target="_blank" rel="noreferrer noopener">github.com</a>, von dort kommt auch die App.
-		Die Browser deiner Nutzer sprechen dabei nur mit dieser Nextcloud.
+		Die Browser deiner Nutzer sprechen dabei nur mit dieser Nextcloud. Übertragen werden keine Daten über sie.
 	</p>
 	<p>
 		<button id="st-voice-load" hidden>Jetzt laden</button>

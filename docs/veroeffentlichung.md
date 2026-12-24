@@ -84,11 +84,12 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
    bash tools/paket.sh /tmp/rel 1.25.0
    ```
 5. Rene legt auf GitHub das Release an: **Tag `v1.25.0`** (genau die Versionsnummer mit „v“), Ziel `main`,
-   `schachtrainer.tar.gz` und `stimmen-de.bin` anhängen, veröffentlichen. Die Release-Pipeline (`release.yml`) prüft die Versionsnummern, baut neu und lädt
+   `schachtrainer.tar.gz` und beide `stimmen-….bin` anhängen, veröffentlichen. Die Release-Pipeline (`release.yml`) prüft die Versionsnummern, baut neu und lädt
    in den Nextcloud App Store hoch (dafür sind die Secrets `APP_PRIVATE_KEY`, `APPSTORE_TOKEN`, `ENGINE_PRIVATE_KEY`
    nötig).
-   Der App Store nimmt höchstens 30 MiB je Paket an. Deshalb kommen die Aufnahmen nicht ins Paket, sondern als eigene Datei
-   ins Release. Der Server holt sie nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, spätestens beim nächsten Cron-Lauf). `tools/paket.sh`
+   Der App Store nimmt höchstens 30 MiB je Paket an. Deshalb kommen die Aufnahmen nicht ins Paket, sondern als eigene Dateien
+   ins Release. Die Stimmen am Brett (`stimmen-brett.bin`) holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten
+   Cron-Lauf). Die Geschichten (`stimmen-geschichten.bin`) holt er, sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh`
    bricht ab 28 MiB ab, die Prüfung auf GitHub baut das Paket bei jeder Änderung zur Probe. `tools/update.sh` nimmt die Aufnahmen weiterhin mit.
 6. Nextcloud-Kompatibilität steht in `appinfo/info.xml` (min 30, max 35). Bei einer neuen Nextcloud-Hauptversion
    `max-version` anheben.
