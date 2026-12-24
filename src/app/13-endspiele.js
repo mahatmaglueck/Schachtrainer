@@ -117,7 +117,12 @@ function olStatus(){
   else{
    const s=ST_LEARNING.segment(lmGet()[o.name],o.side,o.count);
    if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});
-   if(!on){const home=trainingHome();button(home.t,home.go)}
+   if(!on){
+    // Die Eröffnung sitzt fürs Erste. Der Lernpfad sagt, was darauf aufbaut.
+    const way=lwSteps(o.rep),step=way[0].done&&way.find(x=>!x.done)
+    if(step){p.textContent+=' '+T('lw.after',{o:trRaw(o.name)});button(step.h+': '+step.t,()=>{if(step.k!=='plan')return lwGo(step);TR.back={td:'lernpfad',y:0,lw:o.rep};goTab('train');step.go(trRaw(o.name))})}
+    const home=trainingHome();button(home.t,home.go,step?'btn':undefined)
+   }
   }
  }
 }

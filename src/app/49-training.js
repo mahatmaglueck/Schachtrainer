@@ -338,6 +338,9 @@ function trAdvice(repeats,options){
   const theme=tvTheme(p.theme)
   return{id:'advice',art:artTheme(p.theme),t:theme,why:p.motif?T('focus.game.'+p.motif,{n:p.hits,m:p.total,theme}):T('focus.practice',{theme,n:p.clean,m:p.total}),go:()=>tdGo({action:'tac',theme:p.theme})}
  }
+ // Eine Eröffnung sitzt: Jetzt kommt, was darauf aufbaut.
+ const way=lwAdvice()
+ if(way)return{id:'advice',art:way.art,t:way.t,why:T('lw.after',{o:trRaw(REP[way.rep].line.name)})+' '+lwWhy(way),go:()=>way.k==='plan'?way.go():lwGo(way)}
  const e=stgCur()>=4&&endNext()
  if(e)return{id:'advice',art:{fen:e.fen},t:trRaw(e.t),why:T(egRes()[e.id]?'reason.end.help':'reason.end.new'),go:()=>tdGo({action:'end',eg:e.id})}
  const line=olSpec(undefined,tdMethod().id,true)
@@ -357,7 +360,7 @@ function trainingRender(el,av){
   ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],
   ['trGames',T('tr.g.games'),options.filter(o=>o.group==='apply').map(o=>o.id==='free-own'?{...o,...mistCard()}:o)],
   ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics(),...free.filter(x=>x.row==='tactics')]],
-  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),{id:'bauern',art:{fen:BS[0].fen+' w - - 0 1'},t:T('bs.t'),r:T('bs.why'),go:()=>bsPage()},...free.filter(x=>x.row==='phases')]],
+  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),lwCard(),{id:'bauern',art:{fen:BS[0].fen+' w - - 0 1'},t:T('bs.t'),r:T('bs.why'),go:()=>bsPage()},...free.filter(x=>x.row==='phases')]],
   ['trRules',T('tr.g.rules'),[...trLessons(),...free.filter(x=>x.row==='rules')]],
   ['trOdds',T('tr.g.odds'),free.filter(x=>x.row==='odds'),T('jr.unrated')]
  ]
@@ -383,4 +386,5 @@ function trainingRender(el,av){
  TR.back=null
  if(from)window.scrollTo(0,from.y)
  card?.focus({preventScroll:true})
+ if(from?.lw!=null){lwPage();lwOpen(from.lw)}
 }

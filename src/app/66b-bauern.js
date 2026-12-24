@@ -52,14 +52,15 @@ function bsPage(back=T('tab.train')){
  const w=hjPage('bsW',esc(T('bs.t')),`<p class="hint">${esc(T('bs.why'))}</p><ul class="miList bsList">${BS.map(b=>`<li>${tdArt({fen:b.fen+' w - - 0 1'})}<div><h3>${esc(T('bs.'+b.k))}</h3><small>${esc(T('bs.from',{o:trRaw(REP[b.rep].line.name)}))}</small>${bsMine(b.k)?`<small>${esc(bsMine(b.k))}</small>`:''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan')+': '+T('bs.'+b.k))}">${esc(T('bs.plan'))}</button></li>`).join('')}</ul>`,null,back)
  w.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>bsOpen(b.dataset.bs))
 }
-/* Eine Struktur: Stellung, Kennzeichen, je ein Plan für beide Seiten, dann Bilanz und Partien. home: wohin eine nachgespielte Partie zurückführt. */
-async function bsOpen(k,{back=T('bs.t'),home=null}={}){
+/* Eine Struktur: Stellung, Kennzeichen, je ein Plan für beide Seiten, dann Bilanz und Partien. home: wohin eine nachgespielte Partie zurückführt, done: nach dem Schließen. */
+async function bsOpen(k,{back=T('bs.t'),home=null,done=null}={}){
  const b=bsOf(k)
  const box=(own,h)=>`<section class="bsPlan"><h3>${esc(h)}</h3><p>${esc(T('bs.'+k+(own?'.own':'.foe')))}</p></section>`
  const w=hjPage('bsOne',esc(T('bs.'+k)),`<div class="bsTop">${tdArt({fen:b.fen+' w - - 0 1'})}<div><p>${esc(T('bs.'+k+'.is'))}</p>${bsMine(k)?`<small>${esc(bsMine(k))}</small>`:''}</div></div>
  <div class="bsPlans">${box(true,T('bs.'+k+'.a'))}${box(false,T('bs.'+k+'.b'))}</div><div id="bsGm" aria-live="polite"></div>
- <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train',{t:T(LP_SKILLS[b.skill-1].label)}))}</button>`,null,back)
+ <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train',{t:T(LP_SKILLS[b.skill-1].label)}))}</button>`,done,back)
  w.querySelector('#bsGo').onclick=()=>{pgClear();TR.back={td:'bauern',y:0};trainingLaunch({go:()=>lpFree(b.skill)})}
+ lwRead(k)
  const r=await bsLoad(k),el=w.querySelector('#bsGm')
  if(!r||!el?.isConnected)return
  const pct=Math.round(r.won/r.n*100),draw=Math.round(r.drawn/r.n*100)
