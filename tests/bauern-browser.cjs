@@ -35,7 +35,7 @@ async function one(browser,out,width,height,theme,lang){
   assert.ok((await p.locator('[data-bsg="1"]').innerText()).includes(await T('bs.iso.b')));await fits('Mit Partien');await shot('plan')
   await p.locator('[data-bsg="1"]').click();await p.waitForFunction(()=>mode==='gm'&&GMR);assert.equal(await p.evaluate(()=>GMR.side),'b','Aus Sicht des Gewinners');await p.locator('#spback').click();await p.locator('#bsOne .bsPlan').first().waitFor();assert.equal(await p.evaluate(()=>view),'training')
   // Üben startet Karten zum passenden Thema
-  await p.locator('#bsGo').click();await p.waitForFunction(()=>TC.p?.lp?.id===30);await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement?.dataset.td),'bauern')
+  await p.locator('#bsGo').click();await p.waitForFunction(()=>TC.p?.lp?.id===30);await p.locator('#trainingBack').click();await p.locator('.bsList li').first().waitFor();assert.equal(await p.locator('.bsList li').count(),5,'Zurück zur Liste der Strukturen')
   // 5 · Nach der eigenen Partie: Die Karte nennt die Struktur, die sie prägte, und zählt mit. Kurz Dagewesenes zählt nicht.
   const end=(pgn,res='0-1')=>p.evaluate(([pgn,res])=>{$('hjtoast')?.classList.remove('on');ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),'w','off');side='w';flip=false;game.load_pgn(pgn);draw();PG.over={res,why:'resign'};finishTrainerGame()},[pgn,res])
   await end(TARR,'1-0');await p.locator('#geMore').click();await p.locator('#geBs').waitFor();assert.ok((await p.locator('.geCard').innerText()).includes(await T('bs.end',{s:await T('bs.iso')})));assert.deepEqual(await p.evaluate(()=>[bsHeld(game).side,HJ.s.bs]),['b',{iso:{n:1,w:1}}]);await fits('Ergebniskarte');await shot('karte')
