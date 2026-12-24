@@ -2002,6 +2002,8 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 
 /* Seite mit Rückweg (33b-seite.js): dieselbe Fläche wie jeder Bereich, die Ansicht darunter bleibt stehen. */
 body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
+/* Vom Brett aus geöffnete Seiten haben kein Brett, also auch keinen Zen-Knopf. */
+body.pgOn #zentop{display:none}
 .pg{width:100%;min-width:0;padding-bottom:calc(var(--sp-1) * 12)}.pg .pgBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding-left:0;background:none;color:var(--acc)}.pgBack .ic{width:20px;height:20px}.pgBack [data-symbol] .ic{transform:rotate(90deg)}
 .pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-page)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
 /* Profil (65-profil.js): drei Reihen mit Karten, für alle Personen gleich. */
@@ -2116,6 +2118,8 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 @media(max-width:560px){.bsTop{grid-template-columns:minmax(0,1fr)}.bsTop .tdArt{max-width:260px;margin-inline:auto}.bsPlans,.bsGames{grid-template-columns:minmax(0,1fr)}}
 /* Lernpfad (66c-lernpfad.js) */
 .lwSteps p{margin:var(--sp-1) 0 0}.lwSteps h3 svg,.lwAll svg{width:1em;height:1em;color:var(--ok);margin-right:var(--sp-1);vertical-align:-.1em}.lwSteps [aria-current]{outline:2px solid var(--gold);outline-offset:-2px}.lwAll{margin:var(--sp-3) 0 0;font-weight:var(--fw-b)}
+/* Grundsätze zu eigenen Fehlern (66d-grundsatz.js) */
+.grCo{margin-top:var(--sp-4)}.grCo p{margin:0}.miList .miGr{color:var(--ink)}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

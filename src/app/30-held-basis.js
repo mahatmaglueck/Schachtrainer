@@ -73,6 +73,7 @@ async function hjSync(){
     if(Number.isInteger(n)&&n>=1&&n<=3)levels[key]=Math.max(n,levels[key]||0)
    }
    if(h.lw||HJ.s.lw||h.bs||HJ.s.bs){lwMerge(HJ.s,h);ls.set('ot-hero',JSON.stringify(HJ.s))}
+   if(h.gr||HJ.s.gr){h.gr=HJ.s.gr=grMerge(HJ.s.gr,h.gr);ls.set('ot-hero',JSON.stringify(HJ.s))}
    if(h.mist||HJ.s.mist){h.mist=HJ.s.mist=mistMerge(HJ.s.mist,h.mist);ls.set('ot-hero',JSON.stringify(HJ.s))}
    if(Object.keys(levels).length){
     h.learningCrests=HJ.s.learningCrests=levels

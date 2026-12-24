@@ -29,7 +29,9 @@ function geNote(t,b){
   const notes=GE.notes,me=side==='w'?'1-0':'0-1',res=hjEloRes()
   GE.notes=null
   if(!g.__start&&!exam)try{g.__bs=bsCount(g,res===me)}catch(e){stErr(e)}
-  g.__end={c:curChar(),won:res===me,draw:res==='1/2-1/2',exam,fact:geFact(),notes:notes.map(x=>x.t).filter(Boolean),elo:notes.map(x=>x.elo).find(Boolean)||'',why:PG.over?.why||(g.in_checkmate()?'mate':'')}
+  let gr={top:[],kept:null}
+  if(!exam&&coachOn()&&!g.__start)try{gr=grEnd(g)}catch(e){stErr(e)}
+  g.__end={c:curChar(),won:res===me,draw:res==='1/2-1/2',exam,gr:gr.top,fact:gr.top.length?grFact(gr.top):geFact(),notes:[...notes.map(x=>x.t).filter(Boolean),...(gr.kept!=null?[T('gr.kept',{r:grText(gr.kept)})]:[])],elo:notes.map(x=>x.elo).find(Boolean)||'',why:PG.over?.why||(g.in_checkmate()?'mate':'')}
   // In der Prüfung spricht der Prüfer weiter in seiner Sprechblase.
   if(!exam)coSay('')
   vbLoad(g,side)
@@ -44,6 +46,7 @@ function geSteps(g){
  const again={t:T('ge.again'),go:()=>step?hjDuel(step):spStart(e.c,ls.get('ot-ngcol','w'),CK.tc,g.__odds||(g.__learn?'learn':undefined))}
  if(e.exam)return{gold:null,more:look?[look]:[]}
  if(g.__story&&done)return{gold:{t:T('ge.story'),go:()=>hjStory(g.__story)},more:look?[look]:[]}
+ if(e.gr?.length)out.push({t:T('gr.train'),go:()=>grPage(e.gr[0].i,T('gmv.back'))})
  if(look)out.push(again)
  if(!e.won&&!g.__start&&e.c.id!=='schatten')out.push({t:stT(['Gegen {n} trainieren','Train against {n}']).replace('{n}',e.c.n),go:()=>gtOpenFor(e.c)})
  if(g.__story)out.push({t:T('today.tostory'),go:()=>hjStory(g.__story)})

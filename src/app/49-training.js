@@ -330,6 +330,9 @@ async function tmGm(){
 function trAdvice(repeats,options){
  const due=repeats.find(x=>x.id==='study-retry')||repeats[0]
  if(due)return{...due,why:due.why||due.r,note:due.why?due.r:''}
+ // Der Grundsatz aus der letzten Partie leitet das Training ein.
+ const gr=grAdvice()
+ if(gr)return gr
  const opt=id=>options.find(o=>o.id==='free-'+id),own=chainCur()
  if(own&&['orig','cmp','rep','again'].includes(chainNext(own))&&chainCheck(own,own.color))
   return{...opt('own'),id:'advice',why:T('chain.source',{d:new Date(own.at*1000).toLocaleDateString(LANG)})+'. '+T('own.goal')+'.'}
@@ -386,5 +389,6 @@ function trainingRender(el,av){
  TR.back=null
  if(from)window.scrollTo(0,from.y)
  card?.focus({preventScroll:true})
+ if(from?.gr!=null)grPage(from.gr)
  if(from?.lw!=null){lwPage();lwOpen(from.lw)}
 }

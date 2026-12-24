@@ -38,7 +38,9 @@ function lessonCards(){
  lpFree(due?.id||ids.find(id=>lpRefresh(s.skills[id]))||ids.find(id=>!lpReady(s.skills[id]))||ids[0])
 }
 function lessonRule(){
- const s=lpLoad(),i=s.ruleIndex||0
+ const s=lpLoad(),i=s.ruleIndex||0,own=grOpen()[0]
+ // Ein Grundsatz aus den eigenen Partien geht vor.
+ if(own!=null)return own
  const due=Object.keys(s.rules||{}).filter(k=>+k>=0&&+k<22&&s.rules[k].next<=hjToday()).sort((a,b)=>s.rules[a].next.localeCompare(s.rules[b].next))
  if(due.length)return +due[0]
  const start=({erna:2,gustav:1,theo:3,fridolin:12,irina:17})[tdMethod().id]||0
