@@ -10,6 +10,22 @@ function grShield(g,m){
  const king=studyFind(g,p=>p.type==='k'&&p.color===m.color)[0],home=m.color==='w'?'1':'8'
  return!!king&&king[1]===home&&'abcgh'.includes(king[0])&&Math.abs(king.charCodeAt(0)-m.from.charCodeAt(0))<=1
 }
+// Freibauern einer Farbe: kein gegnerischer Bauer davor, auch nicht auf den Nachbarlinien
+function grPassed(g,color){
+ const up=color==='w'?1:-1,foe=studyFind(g,p=>p.type==='p'&&p.color!==color)
+ return studyFind(g,p=>p.type==='p'&&p.color===color).filter(s=>!foe.some(t=>Math.abs(t.charCodeAt(0)-s.charCodeAt(0))<2&&(t[1]-s[1])*up>0))
+}
+// Quadratregel: Läuft ein gegnerischer Freibauer durch, ohne dass der König ihn einholt? Nur im reinen Bauernendspiel. turn: wer jetzt zieht
+function grRuns(g,color){
+ const foe=color==='w'?'b':'w',end=foe==='w'?8:1,king=studyFind(g,p=>p.type==='k'&&p.color===color)[0],own=studyFind(g,p=>p.type==='k'&&p.color===foe)[0]
+ return grPassed(g,foe).some(s=>{
+  if(own[0]===s[0]&&(own[1]-s[1])*(end-s[1])>0)return false
+  const steps=Math.abs(end-s[1])-(s[1]===(foe==='w'?'2':'7')?1:0),far=Math.max(Math.abs(king.charCodeAt(0)-s.charCodeAt(0)),Math.abs(king[1]-end))
+  return far>steps+(g.turn()===color?1:0)
+ })
+}
+// Eigene Figuren, die der Gegner mit seiner Antwort neu angreift: mehr wert als der Angreifer oder ungedeckt
+function grAims(g,ans,color){return studyFind(g,p=>p.color===color&&'nbrq'.includes(p.type)).filter(s=>studyHits(g,ans.to,s)&&(THINK_VAL[g.get(s).type]>THINK_VAL[g.get(ans.to).type]||!thinkDefended(g,s)))}
 /* fen: Stellung vor dem eigenen Zug, pre: gegnerischer Zug davor, mine und best in UCI, reply: beste Antwort des Gegners (fehlt sie,
    zählt der größte ungedeckte Verlust), mated: Der Gegner kann danach mattsetzen. Ergebnis: Nummer der Regel oder null. */
 function grRule({fen,pre='',mine,best,reply='',ply=99,mated=false}){
@@ -19,7 +35,9 @@ function grRule({fen,pre='',mine,best,reply='',ply=99,mated=false}){
  const now=openMate(a)
  if(now)return foe&&openMate(foe)?1:grShield(g,m)?15:11
  if(b.in_checkmate())return 11
- if(mated)return grShield(g,m)?15:null
+ if(mated)return grShield(g,m)?15:reply?11:null
+ // Der Springer auf f3 oder f6 deckte h2 oder h7. Er zog weg, und genau dort schlägt der Gegner.
+ if(m.piece==='n'&&m.from===(m.color==='w'?'f3':'f6')&&reply.slice(2,4)===(m.color==='w'?'h2':'h7')&&g.get('g'+home)?.type==='k'&&g.get('g'+home).color===m.color&&g.get(reply.slice(2,4))?.type==='p')return 19
  // Eine Figur stand frei, und man ließ sie stehen
  if(w.captured&&'nbrq'.includes(w.captured)&&!m.captured&&!b.moves({verbose:true}).some(r=>r.to===w.to))return 2
  const replies=a.moves({verbose:true}).filter(r=>r.captured),uci=r=>r.from+r.to+(r.promotion||'')
@@ -39,8 +57,15 @@ function grRule({fen,pre='',mine,best,reply='',ply=99,mated=false}){
   const c=new Chess(a.fen()),r=mvUci(c,reply)
   if(r&&'nbp'.includes(r.piece)&&studyHits(c,r.to,m.to))return 6
  }
- const quiet=!m.captured&&!a.in_check()
+ // Ruhige Grundsätze nennt der Trainer nur, wenn der Gegner auch ruhig antwortet. Sonst war es eine Taktik, und der Hinweis führte in die Irre.
+ const c2=new Chess(a.fen()),ans=reply&&mvUci(c2,reply);if(ans)ans.aims=grAims(c2,ans,m.color)
+ const calm=!hit&&!(ans&&(ans.captured||/[+#]/.test(ans.san)))
+ const quiet=!m.captured&&!a.in_check(),bare=!studyFind(g,p=>'nbrq'.includes(p.type)).length
+ // Reines Bauernendspiel: Nach dem eigenen Zug läuft der gegnerische Freibauer durch, nach dem besten nicht.
+ if(bare&&w.piece==='k'&&grRuns(a,m.color)&&!grRuns(b,m.color))return 21
  if(quiet&&(b.in_check()||w.captured&&'nbrq'.includes(w.captured)))return 11
+ // Springer an den Rand, obwohl derselbe Springer besser in die Mitte ginge
+ if(m.piece==='n'&&quiet&&calm&&'ah'.includes(m.to[0])&&w.piece==='n'&&w.from===m.from&&!w.captured&&'cdef'.includes(w.to[0]))return 8
  if(ply<20&&quiet&&'nb'.includes(w.piece)&&w.from[1]===home){
   const hunted=foe?.moves({verbose:true}).some(r=>r.captured&&r.to===m.from)
   if('nb'.includes(m.piece)&&m.from[1]!==home&&!hunted)return 5
@@ -48,7 +73,16 @@ function grRule({fen,pre='',mine,best,reply='',ply=99,mated=false}){
  }
  const big=studyFind(g,p=>'nbrq'.includes(p.type)),queens=big.filter(s=>g.get(s).type==='q')
  if(!queens.length&&big.length<=6&&w.piece==='k'&&m.piece!=='k'&&!g.in_check())return 9
- return null
+ // Endspiel: Der Freibauer hätte laufen sollen
+ if(quiet&&calm&&big.length<=6&&w.piece==='p'&&!w.captured&&m.piece!=='p'&&grPassed(g,m.color).includes(w.from))return 20
+ return grForced(m,ans)
+}
+// Nichts Genaueres passt, aber der Gegner hatte eine zwingende Antwort: Schach, Schlag oder Angriff auf Figuren. Das hätte man vor dem Zug gesehen.
+function grForced(m,ans){
+ if(!ans)return null
+ // Schlägt er nur zurück, war es ein Tausch. Ob der falsch gerechnet war, hat Regel 12 oben schon geprüft.
+ if(ans.captured)return m.captured&&ans.to===m.to?null:11
+ return /[+#]/.test(ans.san)||ans.aims?.length?11:null
 }
 const grText=i=>T('lp.rule'+i)
 // Was in dieser Partie passiert ist, in einem Satz. Den besseren Zug verrät er nicht, den findet man gleich selbst.
@@ -59,6 +93,12 @@ function grSay(i,x){
   if(w?.captured&&!m.captured&&!b.moves({verbose:true}).some(r=>r.to===w.to))return T('gr.s2b',{...o,s:w.to})
   const hit=x.reply&&mvUci(new Chess(a.fen()),x.reply)
   return T('gr.s2',{...o,s:hit?.captured?hit.to:m.to})
+ }
+ if(i===11&&x.reply&&!b.in_checkmate()){
+  const c=new Chess(a.fen()),r=mvUci(c,x.reply),aims=r?grAims(c,r,m.color):[]
+  if(r&&/[+#]/.test(r.san))return T(c.in_checkmate()?'gr.s11m':'gr.s11s',o)
+  if(r?.captured)return T('gr.s11x',{...o,s:r.to})
+  if(aims.length)return T(aims.length>1?'gr.s11f':'gr.s11a',{...o,s:aims[0]})
  }
  return T('gr.s'+i,o)
 }
@@ -133,7 +173,7 @@ function grPage(i,back=T('tab.train')){
  if(game)w.querySelector('#grGame').onclick=()=>{pgClear();naPlay(game,{t:T('train.back'),go:()=>{TR.back={td:'classRule',y:0,gr:i};goTab('train')}})}
  if(more!=null)w.querySelector('#grMore').onclick=()=>grPage(more,back)
 }
-// Der häufigste Grundsatz einer Fehlerart, ab zwei Belegen. Aus den ersten zwanzig Stellungen, einmal gerechnet.
+// Der häufigste Grundsatz einer Fehlerart, ab zwei Belegen. Regel 11 ist die allgemeinste, sie kommt erst nach den genaueren. Aus den ersten zwanzig Stellungen, einmal gerechnet.
 const GR_MOST=new WeakMap()
 function grMost(list){
  if(GR_MOST.has(list))return GR_MOST.get(list)
@@ -143,7 +183,7 @@ function grMost(list){
   const i=grRule({fen:g.fen(),pre:x.pre,mine:x.mine,best:x.best,reply:x.reply||'',ply:x.ply??99,mated:x.t==='mated'})
   if(i!=null)n[i]=(n[i]||0)+1
  }catch(e){stErr(e)}
- const top=Object.entries(n).sort((a,b)=>b[1]-a[1])[0],out=top?.[1]>=2?+top[0]:null
+ const top=Object.entries(n).filter(x=>x[1]>=2).sort((a,b)=>(a[0]==='11')-(b[0]==='11')||b[1]-a[1])[0],out=top?+top[0]:null
  GR_MOST.set(list,out);return out
 }
 // Auch Online-Partien und Importe zeigen, was sich wiederholt: Ist gerade kein Grundsatz offen, kommt der häufigste aus den
@@ -156,7 +196,7 @@ function grFromGames(){
   const i=grRule({fen:g.fen(),pre:y.pre,mine:y.mine,best:y.best,reply:y.reply||'',ply,mated:y.t==='mated'})
   if(i!=null)(by[i]||=[]).push({fen:y.fen,pre:y.pre,best:y.best,mine:y.mine,reply:y.reply||'',ply,t:y.t,opp:y.opp||'?',day:hjDayOf(y.at*1000),loss:y.loss||0})
  }catch(e){stErr(e)}
- const top=Object.entries(by).filter(([i,L])=>L.length>=2&&(S.r[i]?.day||'')<L[0].day).sort((a,b)=>b[1].length-a[1].length||b[1][0].day.localeCompare(a[1][0].day))[0]
+ const top=Object.entries(by).filter(([i,L])=>L.length>=2&&(S.r[i]?.day||'')<L[0].day).sort((a,b)=>(a[0]==='11')-(b[0]==='11')||b[1].length-a[1].length||b[1][0].day.localeCompare(a[1][0].day))[0]
  if(!top)return
  const [i,L]=top
  S.r[i]={n:(S.r[i]?.n||0)+1,g:S.g,day:L[0].day,d:L.reduce((n,y)=>n+y.loss,0)/100,x:L.slice(0,3).map(({loss,...y})=>y),ext:1};hjSave()

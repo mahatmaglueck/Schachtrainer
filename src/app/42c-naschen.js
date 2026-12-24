@@ -189,7 +189,7 @@ function naWon(S,stars){
 const naLost=S=>!S.g.na.men.some(m=>m.c==='w')?T('na.caught',{n:mgChar().n}):T('na.lost',{n:mgChar().n})
 /* ---------- Der Trainer schlägt das passende Spiel vor ----------
    Grundsatz (lp.rule) → Spiel, das genau das übt. Nur Spiele, die auf der Reise schon offen sind. */
-const NA_RULE={1:['turm','baeren'],2:['baeren','turm'],6:['dame','baeren'],9:['koenig'],11:['kuchen'],12:['zwei','turm','baeren']}
+const NA_RULE={1:['turm','baeren'],2:['baeren','turm'],6:['dame','baeren'],9:['koenig'],11:['baeren','kuchen'],12:['zwei','turm','baeren']}
 const naFor=i=>(NA_RULE[i]||[]).find(id=>mgOpen(id))||null
 // Passt ein offener Grundsatz aus den eigenen Partien zu diesem Spiel? Dann verbindet der Trainer am Ende beides.
 const naRule=id=>grOpen().find(i=>NA_RULE[i]?.includes(id)&&grState().r[i].x?.[0])??null

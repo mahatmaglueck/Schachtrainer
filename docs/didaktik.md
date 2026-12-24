@@ -86,6 +86,7 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 - **Wer nicht spielt, hängt nicht fest.** Bleibt die Partie aus dem Plan liegen, kommen erst wieder ein, zwei, höchstens drei Übungstage. Danach fragt der Plan erneut.
 - **Ein gelesener Plan ist noch nicht gelernt** (`lqOpen`). Einen Tag später fragt der Trainer, welcher von drei Plänen zur Stellung passt, danach nach 7 und 21 Tagen. Falsch beginnt von vorn.
 - **Matt in Worten.** Die Erklärung nennt, wer Schach gibt, warum niemand hilft und warum der König nicht wegkommt. Felder und Pfeilketten stehen dort nicht.
+- **Der Trainer sagt, was wirklich passiert ist.** Gemessen an 2.626 echten Fehlzügen aus der Lichess-Sammlung nannte er bei 27 % einen Grundsatz, jetzt bei 90 %. Fast immer steckt eine zwingende Antwort dahinter: ein Schach, ein Schlag oder ein Angriff auf Figuren (`grForced`). Der Satz nennt sie. Ruhige Grundsätze gelten nur, wenn auch der Gegner ruhig antwortet. Für Zentrum, offene Türme, Tausch bei Vorteil und verbundene Türme fand die Messung keinen sicheren Beleg, dort schweigt der Trainer.
 - **Grundsätze aus allen Partien** (`grFromGames`). Wiederholt sich in Online-Partien ein Verstoß, nennt ihn der Trainer, wenn sonst keiner offen ist. „Seit drei Partien nicht mehr passiert“ sagt er nur bei Botpartien, denn nur die sieht er Zug für Zug.
 - **Vorbilder statt Noten.** Großmeisterpartien zeigen nach der Partie, was andere in derselben Stellung spielten. Anders heißt nicht schlechter, deshalb steht dort kein Urteil.
 - **Eröffnung, Mittelspiel und Endspiel gehören zusammen.** Der Lernpfad verbindet die Züge einer Eröffnung mit der Taktik, dem Plan und dem Endspiel, die daraus entstehen. So hat jede Übung einen Grund.
@@ -123,7 +124,7 @@ Wer am Anfang steht, lernt eine Gewohnheit leichter im Spiel als aus einem Satz.
 | Absicht des Gegners übersehen | Turmschmaus | erst die Antwort suchen, dann naschen |
 | Dame verliert Zeit oder geht verloren | Damenkränzchen | mit der Dame außer Reichweite bleiben |
 | König bleibt im Endspiel stehen | Königsbuffet | den König als Figur benutzen, dem anderen König Felder nehmen |
-| Schlagzüge übersehen | Ernas Apfelkuchen | alles sehen, was eine Figur erreichen kann, und den ganzen Weg denken |
+| Antwort des Gegners übersehen | Bärenjagd | vor jedem Zug prüfen, womit der andere antworten kann |
 | Schlagabtausch nicht zu Ende gerechnet | Zwei gegen eine | eine Figur deckt die andere |
 
 Ist ein Spiel in der Reise noch nicht frei, kommt das nächste passende.

@@ -1,6 +1,20 @@
 /* Grundsätze zu eigenen Fehlern: nur bei klarem Verstoß, höchstens zwei nach der Partie, danach Training mit der eigenen Stellung. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs'),FIX=require('./grundsatz-fixture.json')
+// Beispiele aus echten Partien haben nur die Stellung. Dazu ein möglicher gegnerischer Zug davor, damit sie denselben Weg gehen wie in der App.
+const {Chess}=require('../src/vendor/chess.js')
+for(const x of FIX.filter(x=>!x.line)){
+ const at=new Chess(x.fen),foe=at.turn()==='w'?'b':'w',place=x.fen.split(' ')[0]
+ find:for(const s of at.SQUARES){
+  const q=at.get(s);if(q?.color!==foe||q.type==='p')continue
+  for(const t of at.SQUARES){
+   if(at.get(t))continue
+   const g=new Chess(x.fen);g.remove(s);g.put(q,t);const f=g.fen().split(' ');f[1]=foe;f[2]=f[3]='-';if(!g.load(f.join(' ')))continue
+   const m=g.move({from:t,to:s});if(m&&g.fen().split(' ')[0]===place){x.fen=f.join(' ');x.line=m.san;break find}
+  }
+ }
+ assert.ok(x.line,x.w)
+}
 module.exports=async function principles(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:1200,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
@@ -45,6 +59,8 @@ async function one(browser,out,width,height,theme,lang){
   await p.locator('#geMore').click();assert.ok((await p.locator('#geExtra').innerText()).includes(await T('lp.rule7')));await fits('Mehr');await p.locator('#geRule2').click();assert.equal(await p.locator('#grW .pgH').innerText(),await T('lp.rule7'));await p.locator('#grMore').click();assert.equal(await p.locator('#grW .pgH').innerText(),await T('lp.rule12'));await p.locator('#grW .pgBack').click()
   // Jede erkennbare Regel hat ihren Satz, ohne den besseren Zug zu verraten.
   assert.deepEqual(await p.evaluate(F=>F.filter(x=>x.rule!=null).map(x=>{const g=new Chess(x.fen),h=x.line.split(' ');h.slice(0,-1).forEach(s=>g.move(s));const fen=g.fen(),p=g.move(h.at(-1)),u=m=>m.from+m.to+(m.promotion||''),f2=g.fen(),of=s=>u(new Chess(f2).move(s)),t=new Chess(f2);t.move(x.mine);const say=grSay(x.rule,{fen,pre:u(p),mine:of(x.mine),best:of(x.best),reply:x.reply?u(t.move(x.reply)):'',ply:h.length});return!say||/\{\w\}|gr\.s/.test(say)||say.includes(de(x.best))?x.w+': '+say:''}).filter(Boolean),FIX),[])
+  // Bei Regel 11 sagt der Satz, womit der Gegner antwortete, statt nur „etwas übersehen“.
+  assert.deepEqual(await p.evaluate(F=>F.map(x=>{const g=new Chess(x.fen),p=g.move(x.line),f=g.fen(),u=m=>m.from+m.to+(m.promotion||''),of=s=>u(new Chess(f).move(s)),t=new Chess(f),m=t.move(x.mine),r=t.move(x.reply),say=grSay(11,{fen:x.fen,pre:u(p),mine:u(m),best:of(x.best),reply:u(r),ply:40});return['s','m','x','f','a'].filter(k=>say===T('gr.s11'+k,{n:21,m:de(m.san),s:r.to})).join()}),FIX.filter(x=>/^Gegner /.test(x.w))),['s','s','f','x'])
   // 7 · Drei Partien ohne denselben Verstoß: Der Trainer sagt es genau einmal, je Partie höchstens einen Grundsatz.
   const said=[];for(let i=0;i<6;i++){await start();await p.evaluate(L=>game.load_pgn(L),LINE);e=await end('1-0');said.push(await p.evaluate(ns=>[2,7,12].filter(i=>ns.includes(T('gr.kept',{r:grText(i)}))),e.notes))}
   assert.deepEqual(said.slice(0,2),[[],[]]);assert.deepEqual(said.slice(2),[[2],[7],[12],[]])
