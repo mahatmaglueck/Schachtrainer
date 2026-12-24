@@ -442,19 +442,19 @@ function prTacRating(){
 function prMineBody(){
  const all=TV.data?.games||[],sk=TV.sk||{},mot=prMotifs(all.slice(0,30)),obs=(()=>{try{return devObs()}catch(e){return{state:'loading'}}})()
  const share=k=>sk[k]?.v!=null?prRow(T('tv.net.'+k),Math.round(sk[k].v*10)+' %',sk[k].v*10):''
- const find=obs.state==='obs'?[T('dev.'+obs.r.motif,{n:obs.r.hits,m:obs.r.total})]:obs.state==='few'?[devMissing(obs.n)]:[]
+ const find=obs.state==='obs'?[T('dev.'+obs.r.motif,{n:obs.r.hits,m:obs.r.total})]:[]
  const best=TVK.filter(k=>sk[k]?.v!=null&&sk[k].n>=3).sort((a,b)=>sk[b].v-sk[a].v)
  if(best.length>1)find.unshift(T('pr.best',{a:T('tv.net.'+best[0]),b:T('tv.net.'+best.at(-1))}))
  const rt=TV.rt||{},ext=[['Lichess',rt.li?.rapid||rt.li?.blitz||rt.li?.classical],['Chess.com',rt.cc?.rapid||rt.cc?.blitz]].filter(x=>x[1])
  const ends=egRes(),done=ENDG.filter(e=>ends[e.id]?.help===false).length,op=c=>prOpenings(all,c).map(([k,n])=>k+' · '+n).join(', '),top=prOpenings(all)[0]?.[0]
- const today=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(today),today),A=hjAch()
+ const today=trainingDay(Date.now()),days=trainingHistory(today),streak=trainingStreak(days,today),trained=Object.keys(days).length,A=hjAch()
  const rating=prTacRating()
  return{over:prFind(find.slice(0,2)),cards:prCardList([
   ['strength',T('pr.strength'),ext.map(([n,r])=>prRow(n,String(r.r||r))).join('')+(sk.kpi&&sk.kpi.a!=='–'?prRow(T('pr.acc'),sk.kpi.a+' %',+sk.kpi.a):''),sk.kpi&&sk.kpi.a!=='–'?T('pr.acc'):hjEloShown()?'Elo':T('pr.none.yet'),{ic:'chart',n:sk.kpi&&sk.kpi.a!=='–'?sk.kpi.a+' %':hjEloShown()||''},()=>[$('tvBreakdown'),$('tvrate')]],
   ['open',T('sub.openings'),(op('w')?prRow(T('pick.white'),op('w')):'')+(op('b')?prRow(T('pick.black'),op('b')):'')+share('open'),top,prLineArt(top)],
   ['tac',T('pr.tactics'),(Number.isFinite(rating)?prRow(T('pr.rating'),String(Math.round(rating))):'')+share('tac')+share('safe')+share('mid')+['hang','mate','mated'].filter(k=>mot[k]).map(k=>prRow(T('tv.l.mot.'+k),String(mot[k]))).join(''),Number.isFinite(rating)?T('pr.rating'):T('pr.none.yet'),{ic:'puzzle',n:Number.isFinite(rating)?Math.round(rating):''}],
   ['end',T('sub.endgames'),share('end')+prRow(T('pr.practised'),done+' / '+ENDG.length,done/ENDG.length*100),T('today.of',{n:done,m:ENDG.length}),{fen:(ENDG.find(e=>!ends[e.id]||ends[e.id].help)||ENDG[0]).fen}],
-  ['course',T('pr.course'),'',streak?streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']):T('profile.stats'),{ic:'flame',n:streak||''},()=>[$('tvStats')]],
+  ['course',T('pr.course'),'',streak?streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row']):trained?T('grow.total'):T('profile.stats'),{ic:'flame',n:streak||trained||''},()=>[$('tvStats')]],
   ...(stgCur()>=2?[['wins',T('pr.wins'),'',T('today.of',{n:A.filter(a=>a.ok).length,m:A.length}),{ic:'trophy',n:A.filter(a=>a.ok).length},()=>[$('tvtro'),$('prCloud')]]]:[])])}
 }
 function prTab(tab){
@@ -480,7 +480,7 @@ function prMine(){
  const co=coach(),m=tdMentor(),mentor={id:'coach',t:co.n,r:T('profile.coach'),art:{face:co.id},body:m.id!==co.id?`<p>${esc(T('path.role',{n:m.n}))}</p>`:'',nodes:()=>[$('tvcosel'),$('tvhello')]}
  const open=x=>({...x,attr:'data-prcard="'+x.id+'"'})
  B.tasks=[...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
- tdShelfSave(el,pos);el.innerHTML=B.over+prRows('me',B);tdShelfOpen(el,pos)
+ tdShelfSave(el,pos);el.innerHTML=prGrow()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
  el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,[...B.cards,dev,mentor].find(x=>x.id===b.dataset.prcard),b))
  el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:X.go[b.dataset.prtrain]}))
  el.querySelectorAll('[data-prgame]').forEach(b=>b.onclick=()=>prGameOpen(+b.dataset.prgame,'prMine',()=>{setView('coach');prTab('over')}))

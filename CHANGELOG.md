@@ -67,6 +67,7 @@
 - Die Karte der Reise zeigt nur noch zwei Knöpfe auf dem Bild: Standort und Ausklappen. Pfeile und Zoom findest du in der ausgeklappten Karte.
 - „Spielen“ schlägt nur noch einen Gegner vor, den nächsten aus der Geschichte.
 - Karten zeigen echte Stellungen, Figuren und Szenen statt Symbolen. Verschlossene Kapitel siehst du schon im Dunkeln.
+- Dein Profil beginnt mit „Das hast du geschafft“: deine letzten sieben Tage, allein gelöste Aufgaben, gezeigte Themen, besiegte Gegner und dein Elo-Zuwachs. Schon ab dem ersten Tag, ohne Hinweise auf das, was noch fehlt.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
