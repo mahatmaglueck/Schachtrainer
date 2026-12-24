@@ -13,6 +13,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
+    name: Server, Texte und Regeln
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -100,6 +101,7 @@ jobs:
 
   # Dauert allein rund drei Minuten und läuft deshalb neben den übrigen Prüfungen.
   oberflaeche:
+    name: Oberfläche mit Nextcloud-Daten
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -113,6 +115,7 @@ jobs:
           node tests/learning-dom.cjs
 
   design:
+    name: App im Browser, Teil ${{ matrix.teil }} von 4
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:

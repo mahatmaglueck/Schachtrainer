@@ -14,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   image:
+    name: "Engine-Paket: Rechnet Maia wirklich?"
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
