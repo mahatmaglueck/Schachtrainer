@@ -357,7 +357,7 @@ function trainingRender(el,av){
   ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],
   ['trGames',T('tr.g.games'),options.filter(o=>o.group==='apply').map(o=>o.id==='free-own'?{...o,...mistCard()}:o)],
   ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics(),...free.filter(x=>x.row==='tactics')]],
-  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),...free.filter(x=>x.row==='phases')]],
+  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),{id:'bauern',art:{fen:BS[0].fen+' w - - 0 1'},t:T('bs.t'),r:T('bs.why'),go:()=>bsPage()},...free.filter(x=>x.row==='phases')]],
   ['trRules',T('tr.g.rules'),[...trLessons(),...free.filter(x=>x.row==='rules')]],
   ['trOdds',T('tr.g.odds'),free.filter(x=>x.row==='odds'),T('jr.unrated')]
  ]

@@ -28,6 +28,7 @@ function geNote(t,b){
  try{return ce.apply(this,arguments)}finally{
   const notes=GE.notes,me=side==='w'?'1-0':'0-1',res=hjEloRes()
   GE.notes=null
+  if(!g.__start&&!exam)try{g.__bs=bsCount(g,res===me)}catch(e){stErr(e)}
   g.__end={c:curChar(),won:res===me,draw:res==='1/2-1/2',exam,fact:geFact(),notes:notes.map(x=>x.t).filter(Boolean),elo:notes.map(x=>x.elo).find(Boolean)||'',why:PG.over?.why||(g.in_checkmate()?'mate':'')}
   // In der Prüfung spricht der Prüfer weiter in seiner Sprechblase.
   if(!exam)coSay('')
@@ -63,8 +64,10 @@ function gePaint(){
  ${e.exam||!(g.__say||word)?'':`<div class="geCo">${g.__say||coachOn()?`<span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span>`:''}<p>${g.__say?esc(g.__say)+' ':''}${word?`<b>${esc(word)}</b>`:''}</p></div>`}
  <div class="geGo">${list.map((x,i)=>`<button type="button" class="btn${gold&&!i?' pri':''}" data-ge="${i}">${esc(x.t)}</button>`).join('')}</div>
  ${vbHTML(g)}
+ ${g.__bs?`<div class="geGm"><span aria-hidden="true">${icon('pawn')}</span><div><p>${esc(T('bs.end',{s:T('bs.'+g.__bs.k)}))}</p><button type="button" class="pvlink" id="geBs">${esc(T('bs.plan'))} ${icon('chevron','tdRight')}</button></div></div>`:''}
  ${SAMPLE?`<button type="button" class="pvlink geChat">${icon('message')} ${esc(trRaw('Trainer fragen'))}</button>`:''}</section>`
  $('otext').querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>list[+b.dataset.ge].go())
+ if($('geBs'))$('geBs').onclick=()=>bsOpen(g.__bs.k,{back:T('gmv.back'),home:vbBack(g,'#geBs')})
  if($('vbGame'))$('vbGame').onclick=()=>vbOpen(g)
  const chat=$('otext').querySelector('.geChat');if(chat)chat.onclick=()=>coChat()
 }

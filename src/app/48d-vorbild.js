@@ -22,7 +22,7 @@ async function vbLoad(g,side){
  try{
   const own=g.history({verbose:true}).slice(0,24).map(m=>({uci:m.from+m.to+(m.promotion||''),san:m.san}))
   g.__vb=vbSay(await api('/api/gm/line?moves='+own.map(m=>m.uci).join(',')),side,own)
-  if(g.__vb&&game===g)draw()
+  if(g.__vb)draw()
  }catch(e){stErr(e)}
 }
 const vbName=n=>String(n||'').split(',')[0]
@@ -31,16 +31,21 @@ function vbHTML(g){
  const say=[v.like?T('gmv.like',{n:v.like}):'',v.x?T('gmv.here',{n:Math.floor(v.ply/2)+1,a:v.x.topn,b:v.x.n,m:de(v.x.san),own:de(v.own)}):''].filter(Boolean)
  return`<div class="geGm"><span aria-hidden="true">${icon('crown')}</span><div><p>${say.map(esc).join(' ')}</p>${v.d?`<button type="button" class="pvlink" id="vbGame">${esc(T('gmv.game',{w:vbName(v.d.white),b:vbName(v.d.black),y:String(v.d.date||'').slice(0,4)}))} ${icon('chevron','tdRight')}</button>`:''}</div></div>`
 }
-// Die Partie nachspielen. Zurück führt zur eigenen Ergebniskarte, unverändert.
+// Rückweg zur eigenen Ergebniskarte, unverändert. Das Nachspielen überschreibt nur Brett und Partie, nicht Farbe und Ergebnis.
+function vbBack(g,focus){
+ return()=>{
+  if(view!=='spiel')setView('spiel')
+  SPV.sel=false;mode='play';game=g;flip=side==='b';prevKey=null;VW.k=null
+  $('nav').classList.remove('hide');spSync();draw();window.scrollTo(0,0);document.querySelector(focus)?.focus({preventScroll:true})
+ }
+}
+// Die Partie nachspielen
 async function vbOpen(g){
- const v=g.__vb,my=side,over=PG.over,ply=v.ply>=0?v.ply:0
+ const v=g.__vb,ply=v.ply>=0?v.ply:0,back=vbBack(g,'#vbGame')
  try{
   const d=await api('/api/gm/game/'+v.gid)
   if(game!==g)return
-  await gmPlay(d,{gid:v.gid,side:ply%2?'b':'w',label:T('gmv.back'),back:()=>{
-   SPV.sel=false;mode='play';game=g;side=my;PG.over=over;flip=my==='b';prevKey=null;VW.k=null
-   $('nav').classList.remove('hide');spSync();draw();window.scrollTo(0,0);document.querySelector('#vbGame')?.focus({preventScroll:true})
-  }})
+  await gmPlay(d,{gid:v.gid,side:ply%2?'b':'w',label:T('gmv.back'),back})
  }catch(e){stErr(e);if(game===g)hjToast(T('find.err'),'')}
 }
 

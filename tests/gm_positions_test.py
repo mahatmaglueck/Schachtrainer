@@ -26,7 +26,7 @@ assert gm.pos_behind() is False
 
 ital = "e4 e5 Nf3 Nc6 Bc4 Bc5"
 for i in range(4):
-    add(f"game000{i}", ital, we=2600 + i * 50)
+    add(f"game000{i}", ital, we=2750 - i * 50)
 add("queengam", "d4 d5 c4 e6 Nc3 Nf6")
 add("transpos", "c4 e6 d4 d5 Nc3 Nf6")                 # andere Zugfolge, dieselbe Stellung
 add("blitzzzz", "e4 c5 Nf3 d6 d4 cxd4", speed="blitz")  # Blitz zählt nicht
@@ -40,8 +40,8 @@ assert gm.index_positions(c) == 0, "Nichts wird doppelt gezählt"
 r = ask("e2e4", "e7e5", "g1f3", "b8c6", "f1c4", "f8c5")
 assert r["ready"] and [(x["n"], x["own"]) for x in r["plies"]] == [(7, 5), (5, 5), (4, 4), (4, 4), (4, 4), (4, 4)], r["plies"]
 assert r["plies"][0]["san"] == "e4" and r["plies"][2]["top"] == "g1f3"
-assert r["plies"][2]["gid"] == "game0003", "Beleg ist die Partie mit der höchsten Elo"
-assert r["games"]["game0003"]["gm"] == [True, True] and r["games"]["game0003"]["white"] == "Wgame0003"
+assert r["plies"][2]["gid"] == "game0000", "Beleg ist die Partie mit der höchsten Elo"
+assert r["games"]["game0000"]["gm"] == [True, True] and r["games"]["game0000"]["white"] == "Wgame0000"
 # Abgebogen: die Stellung ist bekannt, der eigene Zug nicht. Danach endet der Vergleich.
 r = ask("e2e4", "e7e5", "d1h5", "b8c6")
 assert [(x["n"], x["own"], x["san"]) for x in r["plies"]] == [(7, 5, "e4"), (5, 5, "e5"), (4, 0, "Nf3"), (1, 1, "Nc6")], r["plies"]
@@ -67,3 +67,30 @@ assert gm.index_positions(c, limit=1000) == 1000 and gm.pos_behind() is True
 assert gm.index_positions(c) == 500 and ask("d2d4")["plies"][0]["own"] == 1501
 assert gm.loss([20, 10], 1) == 10 - 20 and gm.loss([20, "#3"], 1) is None and gm.loss([-100], 0) == 120
 print("PASS: Verzeichnis nach Stellung, Belege, Zugumstellung, grobe Fehler, Aufholen nach Abbruch")
+
+# ---------- Bauernstrukturen ----------
+import chess  # noqa: E402
+for fen, k, side in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bauern-fixture.json"))):
+    b = chess.Board(fen + " w - - 0 1")
+    got = gm.structure(b.pawns & b.occupied_co[True], b.pawns & b.occupied_co[False])
+    assert got == ((k, side) if k else None), (fen, got)
+    m = b.mirror()
+    got = gm.structure(m.pawns & m.occupied_co[True], m.pawns & m.occupied_co[False])
+    assert got == ((k, "b" if side == "w" else "w") if k else None), ("gespiegelt", fen, got)
+A, B = ("iso", "w"), ("block", "b")
+assert gm.held([None] * 5 + [A] * 12 + [B] * 15 + [None]) == ("block", "b", 18)
+assert gm.held([A] * 9 + [None] + [A] * 9) is None, "Zweimal kurz ist nicht lang"
+assert gm.held([]) is None
+# Tarrasch mit Isolani von Schwarz: eine Partie gewinnt Schwarz, eine Weiß, eine endet remis. Der Amateur zählt nicht.
+TARR = "d4 d5 c4 e6 Nc3 c5 cxd5 exd5 Nf3 Nc6 g3 Nf6 Bg2 Be7 O-O O-O dxc5 Bxc5 Bg5 Be6 Rc1 Bb6 b3 Re8 e3 h6 Bxf6 Qxf6 Na4 Rad8 Nxb6 axb6"
+for gid, res, w, we in (("tarrblac", "0-1", GM, 2800), ("tarrwhit", "1-0", GM, 2750), ("tarrdraw", "1/2-1/2", GM, 2700), ("tarramat", "0-1", AMATEUR, 2000)):
+    add(gid, TARR, w=w, we=we)
+    c.execute("UPDATE gm_games SET result=? WHERE id=?", (res, gid))
+add("tarrrapi", TARR, speed="rapid")
+c.commit()
+gm.index_positions(c)
+s = gm.struct("iso")
+assert (s["n"], s["won"], s["drawn"]) == (3, 1, 1), s
+assert [(x["id"], x["own"], x["side"]) for x in s["games"]] == [("tarrblac", True, "b"), ("tarrwhit", False, "b")] and s["games"][0]["ply"] >= 17
+assert gm.struct("block")["n"] == 0 and gm.struct("x")["games"] == []
+print("PASS: Fünf Bauernstrukturen, beide Farben, Bilanz und Vorbildpartien")
