@@ -9,7 +9,7 @@ module.exports=async function models(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3},pro:1,stgV:1,stg:99,elo:800,eloN:14}})
  const runs=[[320,568,'dark','ru'],[390,844,'light','de'],[1280,800,'dark','en']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  await Promise.all((await Promise.all(runs.map(r=>one(browser,out,...r)))).map(f=>f()))
- console.log('PASS: Vergleich mit Großmeistern nach der Partie, Nachspielen und Rückweg, stumm ohne Belege, drei Breiten und drei Sprachen')
+ console.log('PASS: Vergleich mit Großmeistern nach der Partie, Nachspielen und Rückweg, zwei Sätze vom Trainer, stumm ohne Belege, drei Breiten und drei Sprachen')
 }
 async function one(browser,out,width,height,theme,lang){
  const de=lang==='de',at=lang+' '+width,p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],asked=[];let answer={},hold=null
@@ -22,6 +22,7 @@ async function one(browser,out,width,height,theme,lang){
  const play=(moves,my='w',practice)=>p.evaluate(([moves,my,practice])=>{$('hjtoast')?.classList.remove('on');ls.set('ot-spsave','');goTab('spielen');spStart(spOpp('lotte'),my,'off',practice);if(!practice)game.load_pgn(moves);draw()},[moves,my,practice])
  const end=(res='0-1')=>p.evaluate(res=>{PG.over={res,why:'resign'};finishTrainerGame()},res),card=()=>p.waitForFunction(()=>!!document.querySelector('.geCard')),settled=async n=>{for(let i=0;i<100&&asked.length<n;i++)await p.waitForTimeout(20);await p.waitForTimeout(120)}
  const fits=async()=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Passt bei '+at);assert.doesNotMatch(await p.locator('.geCard').innerText(),/\bgmv\.|\{\w\}|undefined/,at)}
+ const fitsBoard=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Trainer passt bei '+at)
  const LINE='1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. h3 Nf6'
  return async()=>{try{
   answer={ready:true,plies:ITAL,games:{carlcaru:G('carlcaru','Carlsen, Magnus','Caruana, Fabiano'),italgame:G('italgame','Anand, V','Gukesh, D')}}
@@ -47,6 +48,19 @@ async function one(browser,out,width,height,theme,lang){
   await play('','w','n');await p.evaluate(()=>{for(let i=0;i<4;i++)game.move(game.moves()[0])});await end();await card();await p.waitForTimeout(200);assert.equal(asked.length,n);assert.equal(await box.count(),0)
   // 6 · Die Antwort kommt erst nach dem Start der nächsten Partie: Dort erscheint sie nicht.
   let free;hold=new Promise(r=>free=r);await play(LINE);await end();await card();await settled(++n);await play('1. d4 d5');free();hold=null;await p.waitForTimeout(250);assert.equal(await p.locator('.geCard').count(),0);assert.equal(await box.count(),0)
+  // 7 · Der Trainer während der Partie: erst ab dem vierten eigenen Zug, höchstens zwei Sätze, nie der Zug der Großmeister.
+  const say=()=>p.evaluate(()=>$('cobub').classList.contains('hide')?'':$('cotext').textContent),talk=async(moves,my='w')=>{await p.evaluate(([m,my])=>{game.load_pgn(m);side=my;coSay('');return vbTalk(game)},[moves,my]);return say()}
+  const known=k=>Array.from({length:24},(_,i)=>P(40,i<k?20:0,'a2a3','a3',9));answer={ready:true,plies:known(24),games:{italgame:G('italgame','Anand, V','Gukesh, D')}}
+  await p.evaluate(()=>{CO.id='erna';CO.on=true});await play('');n=asked.length
+  assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4'),'');assert.equal(asked.length,n,'Vor dem vierten Zug keine Frage')
+  assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3'),await T('gmv.talk',{n:20})+' '+await T('gmv.eg',{w:'Anand',b:'Gukesh',y:'2024'}));await fitsBoard();await shot('trainer')
+  assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3'),'','Nur einmal')
+  answer={...answer,plies:known(10)};assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. h3'),await T('gmv.leave'));n=asked.length
+  assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6 5. d3 d6 6. h3 h6 7. a4'),'');assert.equal(asked.length,n,'Danach ist Ruhe')
+  // Kritik des Trainers geht vor, Schwarz zählt eigene Züge, bei Prüfung und ohne Partien bleibt es still.
+  answer={...answer,plies:known(24)};await play('');await p.evaluate(()=>{game.load_pgn('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3');side='w';coSay('Oje','crit');return vbTalk(game)});assert.equal(await say(),'Oje')
+  await play('','b');assert.notEqual(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3 Nf6','b'),'');await play('');await p.evaluate(()=>{EX.on=true});n=asked.length;assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3'),'');assert.equal(asked.length,n);await p.evaluate(()=>{EX.on=false})
+  answer={ready:false,plies:[],games:{}};await play('');assert.equal(await talk('1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. c3'),'')
   assert.deepEqual(errors,[])
  }finally{await p.close()}}
 }

@@ -43,3 +43,28 @@ async function vbOpen(g){
   }})
  }catch(e){stErr(e);if(game===g)hjToast(T('find.err'),'')}
 }
+
+/* ---------- Der Trainer während der Botpartie ----------
+   Höchstens zwei Sätze je Partie und nie eine Hilfe: Erst, dass Großmeister dieselbe Stellung kennen, dann, dass man den bekannten
+   Weg verlässt. Welchen Zug sie spielten, zeigt erst die Ergebniskarte. Kritik des Trainers geht vor. */
+const VB_FROM=4   // ab dem vierten eigenen Zug, vorher kennt fast jeder dieselben Stellungen
+async function vbTalk(g){
+ const own=g.history({verbose:true}),my=own.filter(m=>m.color===side).length,T0=g.__vbt||={}
+ if(!window.__NC||typeof api!=='function'||g.__start||EX.on||T0.end||own.length>24||my<VB_FROM)return
+ try{
+  const r=await api('/api/gm/line?moves='+own.map(m=>m.from+m.to+(m.promotion||'')).join(','))
+  if(!r?.ready){T0.end=true;return}
+  // Die Antwort gilt dem letzten eigenen Zug. Ist inzwischen mehr passiert oder kritisiert der Trainer, schweigt sie.
+  const i=own.map(m=>m.color).lastIndexOf(side),x=r.plies?.[i],before=r.plies?.slice(0,i).filter((_,k)=>(k%2===0)===(side==='w')).every(p=>p.own>=VB_LIKE)
+  if(!x||!before){T0.end=true;return}
+  const quiet=game===g&&view==='spiel'&&mode==='play'&&!SPV.sel&&coachOn()&&!CO.wait&&!CO.chat&&g.history().length<=own.length+1&&!g.game_over()&&!PG.over&&!$('cobub').matches('.crit:not(.hide)')
+  if(x.own>=VB_LIKE){
+   const d=r.games?.[x.owngid]
+   if(!T0.like&&quiet){T0.like=true;coSay(T('gmv.talk',{n:x.own})+(d?' '+T('gmv.eg',{w:vbName(d.white),b:vbName(d.black),y:String(d.date||'').slice(0,4)}):''),'praise')}
+  }else{
+   T0.end=true
+   if(x.n>=VB_KNOWN&&quiet)coSay(T('gmv.leave'),'')
+  }
+ }catch(e){T0.end=true;stErr(e)}
+}
+{const c0=coReview;coReview=async function(){const g=game,pause=await c0.apply(this,arguments);if(!pause&&game===g)vbTalk(g);return pause}}
