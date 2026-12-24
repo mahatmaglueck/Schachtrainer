@@ -25,6 +25,12 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | 4 | Update auf einem echten Server mit App und Engine durchspielen, auch die Nachholung der Großmeister-Strukturen | Ohne Fehler im Protokoll, alter Lernstand erhalten |
 | 5 | Auf echten Geräten ausprobieren: iPhone, Android, Tablet, Rechner | Partie, Aufgabe, Reise und Stimme laufen |
 | 6 | Neue Bilder und Text für den App Store | Aktuelle Ansichten statt der von 1.8x |
+| 9 | Wackligen Lichess-Test klären (einmal rot auf GitHub, nicht wiederholbar). Ein roter Test hält das Release an | Ursache gefunden oder zehn Läufe in Folge grün |
+| 10 | Rechte an den ElevenLabs-Aufnahmen: Bezahltarife erlauben die kommerzielle Nutzung, Beta-Funktionen nicht. Eleven v4 ist seit 28.09.2026 regulär veröffentlicht. Offen: Vertragen sich die Bedingungen mit der Weitergabe unter der AGPL? | René hat entschieden, der Lizenzhinweis zu den Aufnahmen steht im README |
+
+Nach 2.0, von René am 24.12.2026 so entschieden:
+- Eigenständige, kostenlose App ohne Nextcloud. Reihenfolge: Windows und Android, dann Steam, iOS zuletzt. Grundlage ist eine Version ohne Server (Taktikaufgaben und Spielstand auf dem Gerät).
+  Größte Hürde: Stockfish und Chessground stehen unter der GPL, das kann Apples Bedingungen widersprechen. Bei Steam geht es nur ohne das Steamworks SDK. Bilder und Stimmen aus KI muss man dort angeben.
 
 Das braucht Menschen und bleibt offen, bis René es anstößt:
 - Vorlese-Aufnahmen für die neuen Minispiele. Sie kosten Guthaben, der Knopf fehlt dort bis dahin.
