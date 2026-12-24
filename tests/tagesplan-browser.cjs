@@ -5,7 +5,8 @@ module.exports=async function plan(browser,out){
  const runs=[[320,568,'light','de'],[390,844,'dark','de'],[1280,800,'light','de'],[390,844,'light','ru']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
  // Erst alle Seiten laden, dann arbeiten: Der Testserver hält nur einen Spielstand. So laufen die Größen gleichzeitig.
  for(const hero of [HERO,null]){
-  seed({state:{lm:{},endg:{}},hero})
+  // Ohne Spielstand: Neuling, der den Prolog übersprungen hat. Den Anfang selbst prüft start-browser.cjs.
+  seed({state:{lm:{},endg:{}},hero:hero||{xp:0,done:{},pro:1,stgV:1,stg:0}})
   const work=await Promise.all(runs.map(r=>one(browser,out,hero,...r)));await Promise.all(work.map(f=>f()))
  }
  console.log('PASS: Tagesplan mit Partien, Stoff nach Spielstärke und längerer Probe, drei Breiten und Russisch')

@@ -60,7 +60,7 @@ function hjSave(){
 }
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
- try{const j=await api('/api/hero');HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
+ try{const j=await api('/api/hero');HJ.synced=true;HJ.me=j.me||null;if(HJ.me&&HJ.me.name)ls.set('ot-hjname',HJ.me.name);const h=j.hero;
   // Bei gleichem Spielstand dürfen spätere Analysefenster keine Wappen zurückstufen.
   if(h&&typeof h==='object'&&(h.rst||0)===(HJ.s.rst||0)){
    if(h.trainDays||HJ.s.trainDays){
@@ -77,6 +77,8 @@ async function hjSync(){
     ls.set('ot-hero',JSON.stringify(HJ.s))
    }
   }
+  // Der Prolog gibt keine Punkte. Gesehen ist er trotzdem auf jedem Gerät.
+  if(h&&(h.rst||0)===(HJ.s.rst||0))for(const k of ['pro','pro0'])if(h[k]&&!HJ.s[k]){HJ.s[k]=h[k];ls.set('ot-hero',JSON.stringify(HJ.s))}
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
   if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s))){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
   else if(h&&typeof h==='object'&&!hjSaveT&&['prof','pub'].some(k=>typeof h[k]==='boolean'&&h[k]!==HJ.s[k])){
