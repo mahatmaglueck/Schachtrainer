@@ -170,14 +170,14 @@ function hjRenderCh(el,c){
    if(done&&HJ.s.way?.[s.k])h+=`<p class="hjp hjout">${esc(T('way.out',{n:(CHARS.find(x=>x.id==s.task.bot)||{}).n||''}))}</p>`
    if(done){const end=vlOutcome(s,HJ.s.res[s.k]),o=HJ.s.way?.[s.k]?'':HL(s,end);if(o)h+=`<p class="hjp hjout" data-vl="${s.k}-${VL_END[end]}">${hjNm(esc(o))}</p>`;
     if(s.task.type=='duel'&&s.task.need!='face'&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)<3){const de=HJ_DE();h+=`<div class="hjagain"><button class="btn" data-hjagain="${s.k}">↻ ${de?'Nochmal':'Again'}</button><small>${de?'3 Sterne: gewinnen · ohne den Trainer zu fragen · ohne Patzer (Trainer an). Dein Bestwert zählt.':'3 stars: win · without asking the coach · no blunders (coach on). Your best counts.'}</small></div>`}}
-   if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='';
+   if(cur){const t=s.task,pr=hjProg(s);let btn='',rq='',prog='';
     if(t.type=='duel'){const b=allOpp().find(x=>x.id==t.bot)||{};const R=hjReq(s);
      if(R){rq=R.miss.length?`<p class="hint hjreq">${esc(HJT('req',{m:m.n,l:R.miss.join(', ')}))}</p>`:R.unk==R.all?`<p class="hint">${esc(HJT('requnk'))}</p>`:`<p class="hint">${icon('check')} ${esc(HJT('reqok'))}</p>`}
      btn=`<button class="btn pri" data-hjduel="${s.k}">${esc(HJT('duel',{n:b.n||t.bot}))}</button>`
      if(wayOpen(s)){rq+=`<p class="hint" id="wayHint">${esc(T('way.offer',{n:b.n||t.bot,a:WAY.cards,c:WAY.pass}))}</p>`;btn+=`<button class="btn" data-way="${s.k}">${esc(T('way.go'))}</button>`}}
-    else if(t.type=='count')btn=`<div class="hjpr"><i data-ui="width" style="--ui-width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small><button class="btn pri" data-hjgo="${t.go}">${esc(HL(t,'goT'))}</button>`;
+    else if(t.type=='count'){prog=`<div class="hjpr"><i data-ui="width" style="--ui-width:${Math.round(pr/t.n*100)}%"></i></div><small>${pr} / ${t.n}</small>`;btn=`<button class="btn pri" data-hjgo="${t.go}">${esc(HL(t,'goT'))}</button>`}
     else btn=`<button class="btn pri" data-hjrd="${s.k}">${esc(HL(t,'btn'))}</button>`;
-    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p data-vl="${s.k}-say">${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}<div class="cobtns hjbtns">${btn}</div></div></div>`}}
+    h+=`<div class="cobub mini"><span class="coav"${hjAv(m.id)}>${m.e}</span><div class="cotx"><b>${esc(m.n)}</b><p data-vl="${s.k}-say">${hjNm(esc(HL(t,'say')))}</p>${t.hint?`<p class="hint">${esc(HL(t,'hint'))}</p>`:''}${rq}${prog}</div></div><div class="cobtns hjbtns">${btn}</div>`}}
   h+='</div>'});
  if(hjChDone(c)&&!c.side){const i=HCH.indexOf(c),n=HCH[i+1];h+=n?`<button class="btn pri hjnext" data-hjch="${n.id}">${esc(HJT('nextch',{t:HL(n,'t')}))}</button>`:`<p class="hint">${esc(HJT('fin'))}</p>`}
  if(c.id==='bruecke'&&hjChDone(c)&&HJ_SEASON()){

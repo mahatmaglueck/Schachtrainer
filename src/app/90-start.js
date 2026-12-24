@@ -53,7 +53,8 @@ function setView0(v){
  if(v=='auto'){const r=REP[+$('rep').value||0];W=r.w;line=r.line;side=r.side}
  allB=false;info();renderWhite();renderBlack();if(v=='man')pickOpen(BOOT?!ls.get('ot-pick',''):true);repLabel();BOOT=false;setMode(['drill','learn'].includes(mode)?mode:'learn',true);
 }
-$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>goTab(b.dataset.v));
+// Ein Reiter öffnet seine Seite immer oben, egal wie weit man vorher gescrollt hatte.
+$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{goTab(b.dataset.v);if(b.classList.contains('on'))window.scrollTo(0,0)});
 document.addEventListener('keydown',e=>{if(document.body.classList.contains('modal-on')||view==='training'||view==='heute'||mode=='tactic'||Z.open||$('nav').classList.contains('hide')||e.target.tagName=='TEXTAREA'||e.target.tagName=='INPUT'||e.target.tagName=='SELECT')return;if(e.key=='ArrowRight'){$('bn').click();e.preventDefault()}if(e.key=='ArrowLeft'){$('bp').click();e.preventDefault()}});
 
 {const sel=$('zlang');sel.innerHTML=L10N.langs.map(l=>`<option value="${l}"${l==LANG?' selected':''}>${esc(L10N.names[l]||l)}</option>`).join('');sel.onclick=e=>e.stopPropagation();sel.onchange=()=>{ls.set('ot-lang',sel.value);location.reload()}}

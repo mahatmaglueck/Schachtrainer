@@ -445,7 +445,7 @@ function prTrain(D,k,w){
 function prMineData(){
  const names=L.names||{},src=[names.lichess?'Lichess':'',names.chesscom?'Chess.com':''].filter(Boolean).join(' · ')
  return{key:'me',kind:'me',n:hjName(),sub:(HJ.s.title||HJT('appr'))+(HJ.s.ngp?' · '+HJT('ngptag',{n:HJ.s.ngp+1}):''),q:HJ.s.q||'',elo:hjEloShown(),pic:hjAv('held'),
-  source:{n:src||T('pr.accounts'),act:'accounts'},acts:[['train',T('pr.train'),true]]}
+  source:{n:src||T('pr.accounts'),act:'accounts'},acts:[]}
 }
 const prMineHead=()=>prHead(prMineData())
 // Taktikwertung erst nach dem ersten gewerteten Versuch
@@ -484,6 +484,24 @@ function prMineTasks(){
  const cards=prTasks([['own',trOptions().find(o=>o.id==='free-own').art,opt.own[2],opt.own[3]],...(stage>=2?[['tac',artTheme(theme),tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',{fen:e.fen},trRaw(e.t),T('sub.endgames')]]:[])])
  return{go,cards}
 }
+// Erst zählt, was geschafft ist. Darunter steht der nächste Schritt aus dem Tagesplan, nach dem letzten der ruhige Weg nach „Trainieren“.
+// Den Plan des Tages legt erst „Heute“ an, wenn alle Daten da sind. Das Profil liest ihn nur und schreibt nichts.
+function prPlan(){
+ let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){stErr(e)}
+ return P?.v===2&&P.d===hjToday()&&Array.isArray(P.tasks)?lpBudget(P.tasks,P.first).map(tdText):null
+}
+function prNext(){
+ const tasks=prPlan(),t=tasks?.find(t=>!t.done),begin=stT(['Training beginnen','Start training'])
+ return `<section class="prNext">${t?`<p>${esc(T('today.next'))} <b>${esc(t.t)}</b></p>`:''}<button type="button" class="btn${tasks&&!t?'':' pri'}" id="prNext">${esc(t?tdGoText(t,t.solved||tasks.some(t=>t.done)):tasks?T('pr.train'):begin)}</button></section>`
+}
+function prNextGo(){
+ const tasks=prPlan(),shown=tasks?.find(t=>!t.done)
+ if(tasks&&!shown)return goTab('train')
+ // Hat sich der Plan seitdem geändert, zeigt „Heute“ den neuen.
+ const now=shown&&tdPlan().tasks.find(t=>!t.done)
+ if(now?.id===shown?.id&&now)return tdRun(()=>trainingLaunch(now))
+ tdGoPlan()
+}
 function prMine(){
  const g=$('tvgrid'),el=$('prMine')
  if(!g||!el)return
@@ -495,7 +513,7 @@ function prMine(){
  const co=coach(),m=tdMentor(),mentor={id:'coach',t:co.n,r:T('profile.coach'),art:{face:co.id},body:m.id!==co.id?`<p>${esc(T('path.role',{n:m.n}))}</p>`:'',nodes:()=>[$('tvcosel'),$('tvhello')]}
  const open=x=>({...x,attr:'data-prcard="'+x.id+'"'})
  B.tasks=[...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
- tdShelfSave(el,pos);el.innerHTML=prGrow()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
+ tdShelfSave(el,pos);el.innerHTML=prGrow()+prNext()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
  el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,[...B.cards,dev,mentor].find(x=>x.id===b.dataset.prcard),b))
  el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:X.go[b.dataset.prtrain]}))
  el.querySelectorAll('[data-prgame]').forEach(b=>b.onclick=()=>prGameOpen(+b.dataset.prgame,'prMine',()=>{setView('coach');prTab('over')}))
@@ -503,7 +521,7 @@ function prMine(){
  if(td)el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true})
  prTab(PV.on?'games':'over')
  g.querySelector('[data-prsrc]').onclick=()=>{goPartien();gTab('acc')}
- g.querySelector('[data-pract]').onclick=()=>goTab('train')
+ $('prNext').onclick=prNextGo
  // Antippen macht den Spruch an Ort und Stelle bearbeitbar, Escape verwirft.
  $('prMotto').onclick=()=>{
   const box=$('prQ'),label=esc(stT(['Spruch ändern','Edit motto']))
