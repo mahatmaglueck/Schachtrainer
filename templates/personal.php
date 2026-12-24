@@ -52,6 +52,15 @@ style('schachtrainer', 'settings');
 	</p>
 
 	<p>
+		<label for="stp-pieces">Brett und Figuren</label><br>
+		<select id="stp-pieces" data-k="pieces">
+			<?php foreach (['geschnitzt' => 'Geschnitzt', 'klar' => 'Klar', 'bauernhain' => 'Bauernhain'] as $k => $v) { ?>
+				<option value="<?php p($k); ?>" <?php if ((string)($ui['pieces'] ?? 'geschnitzt') === $k) { print_unescaped('selected'); } ?>><?php p($v); ?></option>
+			<?php } ?>
+		</select><br>
+		<span class="settings-hint">Eine Vorschau findest du in der App unter Profil → Brett und Figuren.</span>
+	</p>
+	<p>
 		<input id="stp-sound" type="checkbox" class="checkbox" data-k="sound" <?php if ($on('sound', '1')) { print_unescaped('checked'); } ?>>
 		<label for="stp-sound">Töne am Brett</label><br>
 		<span class="settings-hint">Ziehen, Schlagen und jede Schlag-Animation haben ihren eigenen Ton. Auch bei ausgeschalteten Effekten hörst du die Züge.</span>

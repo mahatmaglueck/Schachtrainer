@@ -1,3 +1,5 @@
+// Dieselben Figuren wie im Trainer auf diesem Gerät
+try{document.documentElement.dataset.pieces=localStorage.getItem('ot-pieces')||'geschnitzt'}catch{}
 const find=s=>document.querySelector(s),board=find('#board'),title=find('h1'),msg=find('p')
 const comment=find('#comment'),select=find('#games'),save=find('#save'),editor=find('#editor')
 const headers={requesttoken:cfg.token,'X-Requested-With':'XMLHttpRequest'}

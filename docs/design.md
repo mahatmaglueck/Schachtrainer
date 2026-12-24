@@ -62,6 +62,13 @@ Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der 
 - Sprechblasen am Feld (`coFly`) brechen am Rand der Ansicht um.
 - Geprüft in `tests/rueckmeldung-browser.cjs`, jede Messung mit Gegenprobe.
 
+**Brett und Figuren (ab 1.89.0)**
+
+- Drei eigene Sätze: „Geschnitzt“ (Standard, Ahorn und Nussbaum), „Klar“ (flach) und „Bauernhain“ (Leute aus der Geschichte). Formen, Felder und Markierungen stehen in `tools/figuren.py`, das Skript schreibt `src/figuren.css`. Dort nichts von Hand ändern.
+- Ein Satz gilt überall: großes Brett, Vorschaukarten, Schlag-Effekte, Umwandlung und PGN-Ansicht. Er hängt allein an `data-pieces` und CSS-Variablen (`--pc-wk` … `--pc-bp`, `--light`, `--dark`, `--b-last`, `--b-sel`, `--b-err`). Neue Bretter brauchen deshalb keine eigenen Regeln, eine Vorschau setzt nur das Attribut.
+- Jeder Satz bringt seine Markierungen mit, hell und dunkel. Letzter Zug, Auswahl und Fehlerfeld müssen sich auf beiden Feldfarben deutlich abheben, jede Figur auf beiden Feldern und in 30 px von den anderen. `tests/figuren-browser.cjs` misst das.
+- Auswahl: Profil → „Brett und Figuren“ (Seite, kein Fenster) mit allen zwölf Figuren je Satz, außerdem in den persönlichen Einstellungen (`ot-pieces`). Dort steht auch „Töne am Brett“.
+
 **Moment am Brett (ab 1.89.0)**
 
 - Ein Zeichen am Zielfeld, nie nur Farbe: `boardNo` rot mit Kreuz (1,6 s), `boardOk` grün mit Häkchen (1 s). Ist die Aufgabe gelöst (`'done'`), bleibt das Häkchen bis zur nächsten Stellung stehen. Sterne (`'star'`) gibt es nur ohne Hilfe und ohne Fehlversuch und nur bei vollen Effekten.

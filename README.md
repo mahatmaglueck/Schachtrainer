@@ -187,7 +187,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 ## Grafik und Lizenzen
 
 - Schachtrainer steht unter der [AGPL-3.0-or-later](LICENSE).
-- Der Figurensatz „cburnett“ stammt von Colin M. L. Burnett (GPL).
+- Die drei Figurensätze „Geschnitzt“, „Klar“ und „Bauernhain“ sind eigene Zeichnungen (`tools/figuren.py`) und stehen unter derselben Lizenz wie die App.
 - [Stockfish 19](js/STOCKFISH-LICENSE.txt), lc0 und die Maia-Gewichte von CSSLab stehen unter der GPL-3.0.
 - [chess.js](src/vendor/chess.js.LICENSE) verwendet die BSD-2-Clause-Lizenz, [Chessground 9.2.1](https://github.com/lichess-org/chessground) die GPL-3.0-or-later.
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.
