@@ -39,7 +39,7 @@ module.exports=async function train(browser,out){
    await train()
    assert.deepEqual(await ids('trRepeat'),['line-1','line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes')
    if(lang==='de')assert.deepEqual([await small('line-1'),await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig: gestern','Fällig: heute','Zuletzt: gestern'])
-   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['4','2','1030','2','3','5','8','12'])
+   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['4','1030','2','3','5','8','12'])
    assert.equal(await p.locator('.trStart').count(),0,'Fälliges geht vor');assert.ok(await p.locator('.trMore #lpProbe').isVisible())
    assert.equal(await p.locator('#today .btn.pri').count(),0)
    assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')

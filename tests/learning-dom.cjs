@@ -264,10 +264,17 @@ async function checkAutoFetch(w,wait){
  assert.ok(!JSON.parse(run("ls.get('ot-imp')")).lichess)
  run('api=__realApi;PV.on=false;pvApply()')
 }
+// Solange die Geschichte einen Gegner vorschlägt, führt nur „Anderen Gegner wählen“ zu einer freien Partie.
+function quickStart(w){
+ const q=s=>w.document.querySelector(s),quick=q('#scur [data-sp=quick]')
+ if(quick)return quick.click()
+ q('#scur [data-sp=setup]').click()
+ q('#spsetup [data-sp=go]').click()
+}
 async function checkBoardKeyboard(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')")
- q('#scur [data-sp=quick]').click()
+ quickStart(w)
  await new Promise(r=>setTimeout(r,20))
  const b=q('#board')
  assert.ok(b.__cg,"Brett ohne Chessground")
@@ -416,7 +423,7 @@ async function checkPackC(w){
  run("TC.state=TC.savedState;delete TC.savedState")
  run("TC.own={t:'x'};tacRate()");assert.ok(q('#tacrate').classList.contains('hide'));run("TC.own=null;TC.info=null;setMode('learn',true)")
  // 10: Partie ohne zweite Gegnerkarte; Fortsetzen ohne erneuten Begrüßungssatz
- run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");quickStart(w)
  assert.equal(q('#scur .ocur'),null)
  const id=run('SP.c'),save=JSON.stringify({c:id,side:'w',m:['e2e4','e7e5'],ck:null,tc:'off',say:'Hallo, schön dass du da bist!',ts:Date.now()})
  run(`ls.set('ot-spsave',${JSON.stringify(save)})`);q('#spback').click();q('#spside [data-td=resume],#scur [data-sp=resume]').click()
@@ -479,9 +486,9 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  // 13 · Bilanz oder Wertungsvergleich am gewählten Gegner, sonst keine Behauptung; Fortsetzen hat Vorrang
  run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';SP.rec={};TV.rt={};setView('spiel')")
  assert.equal(q('#scur #sprec'),null,'ohne Daten keine Aussage')
- const cand=run('spCand().id'),cn=run('spCand().n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spCand())")
+ const cand=run('(spNext()?.c||spCand()).id'),cn=run('(spNext()?.c||spCand()).n'),key=run("(c=>c.bot?c.n+'-Bot':c.n)(spNext()?.c||spCand())")
  run(`SP.rec={[${JSON.stringify(key)}]:{w:2,d:1,l:3}};renderChars()`)
- assert.ok(q('#scur [data-sp=quick]').compareDocumentPosition(q('#scur #sprec'))&4)
+ assert.ok(q('#scur .spbtns .btn').compareDocumentPosition(q('#scur #sprec'))&4)
  assert.equal(q('#scur #sprec').textContent,run(`T('sp.rec',{n:${JSON.stringify(cn)},w:2,d:1,l:3})`))
  run("SP.rec={};TV.rt={li:{rapid:{r:2400,n:20}}};renderChars()");assert.ok(q('#scur #sprec').textContent.startsWith(run(`T('sp.cmp.down',{n:${JSON.stringify(cn)},r:''})`).split('(')[0]))
  run("TV.rt={}")
@@ -523,7 +530,7 @@ async function reportB(w){
  out('09 andere erlaubte Abwehr (Dame e7) zählt',run('STUDY.done&&!STUDY.help')===true,txt('#olabel'))
  run("STUDY_BANK.__alt=['6k1/5ppp/8/8/8/8/8/R3R1K1 w','e1e8','mate'];studyStart('intro');STUDY.ids=STUDY.base=['__alt'];STUDY.i=0;studyLoad()")
  tap('a1');tap('a8');out('08 alternatives Matt anerkannt',run('STUDY.done&&!STUDY.help')===true,txt('#olabel'));run("delete STUDY_BANK.__alt")
- run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");quickStart(w)
  run("CO.on=true;CO.used=0;window.__ev=evalPos;evalPos=()=>Promise.resolve({best:'e2e4',src:'test'});coUi()");q('#cohint').click();await new Promise(r=>setTimeout(r,20))
  out('06 Botspiel: erst Denkfrage, kein Tipp verbraucht',run('CO.used')===0,'CO.used='+run('CO.used')+' · '+txt('#cotext'))
  run("evalPos=window.__ev;reqId++;ls.set('ot-spsave','');setView('coach')")
@@ -595,7 +602,7 @@ async function checkThinkB(w){
  // Endspiel zeigt die Frage, solange kein Hinweis aktiv ist
  run("setView('endspiel')");assert.equal(run("EG.state"),'try');assert.ok(q('#otext .thinkQ'),txt('#otext'))
  // Trainer im Botspiel: erst die Denkfrage, sie verbraucht keinen Tipp
- run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");q('#scur [data-sp=quick]').click()
+ run("ls.set('ot-spsave','');ls.set('ot-ngcol','w');CK.tc='off';setView('spiel')");quickStart(w)
  run("CO.on=true;CO.used=0;CO.qf=null;window.__ev=evalPos;evalPos=()=>Promise.resolve({best:'e2e4',src:'test'});coUi()")
  assert.ok(run("game.turn()===side&&!$('cohint').disabled"));{
   q('#cohint').click();assert.equal(txt('#cotext'),run("thinkText(game,coach().id)"));assert.equal(run('CO.used'),0)
@@ -1949,7 +1956,7 @@ async function checkPlaySide(w){
  q('#spsetx').click()
  assert.equal(w.document.activeElement.dataset.td,rec[0],'Zurück führt zur angetippten Karte')
  // Am Brett keine Reihen
- q('#scur [data-sp=quick]').click()
+ quickStart(w)
  assert.equal(q('#spside'),null)
  run("SP.recent=[];SP.last={};spBack()")
  // Freunde: eigener Zug zuerst, Ladefehler mit „Erneut versuchen“
@@ -2556,7 +2563,7 @@ async function checkPlaySelection(w){
  run("goTab('train')")
  assert.equal(w.document.querySelectorAll('#trFree [data-td^=vg-]').length,4)
  q('[data-td=vg-n]').click();assert.match(q('#nghint').textContent,/zählen nicht für die Elo/);q('#ngno').click()
- run("goTab('spielen')");q('#scur [data-sp=quick]').click()
+ run("goTab('spielen')");quickStart(w)
  assert.ok(run("game.get('b8').type==='n'&&!game.__odds&&!game.__learn"))
  run("HJ.s.elo=1751;goTab('train')")
  assert.equal(q('#trFree [data-td^=vg-]'),null)
@@ -2581,12 +2588,13 @@ async function checkPlaySelection(w){
  assert.ok(sel()&&hidden('#spcrumb')&&!hidden('#sphead'))
  assert.equal(w.document.querySelectorAll('#scur .btn.pri').length,1)
  const id=run('spCand().id')
- assert.ok(q(`#scur [data-sp=quick][data-spc="${id}"]`))
+ // Ein Vorschlag: der nächste Gegner der Geschichte, sonst der Schnellstart
+ assert.equal(!!q(`#scur [data-sp=quick][data-spc="${id}"]`),!run('spNext()'));assert.equal(!!q('#scur .spHero'),!!run('spNext()'))
  // Menüwechsel startet nichts
  run("setView('coach');setView('spiel')")
  assert.ok(sel()&&run("ls.get('ot-spsave','')")==='')
  // Schnellstart genau einmal
- q('#scur [data-sp=quick]').click()
+ quickStart(w)
  assert.ok(!sel()&&!hidden('#spcrumb')&&hidden('#sphead'))
  assert.equal(run("mode+'|'+SP.c+'|'+side+'|'+game.history().length"),'play|'+id+'|w|0')
  for(const id of ['cohint','undo','pdraw','presign','newgame','playchat','playan']){

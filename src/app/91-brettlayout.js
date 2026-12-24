@@ -6,7 +6,9 @@
 const BL={ids:['ocard','preprow','bdTool','mtTools','mtchat','colrow','drillrow','corow','playrow','botTools','promo','msg','stat','trace'],mode:'',raf:0};
 function blActive(){const g=$('grid');return!!g&&!g.classList.contains('hide')&&!document.body.classList.contains('spsel')&&!!document.querySelector('.bwrap .bbox')}
 function blWide(){return window.matchMedia&&matchMedia('(min-width:700px)').matches}
-function blTwoFits(){const m=document.querySelector('main');if(!m)return false;const cs=getComputedStyle(m),w=Math.min(1088,window.innerWidth-48);return window.matchMedia('(min-width:960px)').matches&&w-24-344>=384}
+// Dieselbe Seitenbreite wie überall (--page und Seitenrand aus trainer.html)
+const blInner=()=>Math.min(1160,window.innerWidth-32)
+function blTwoFits(){const m=document.querySelector('main');if(!m)return false;const cs=getComputedStyle(m),w=blInner();return window.matchMedia('(min-width:960px)').matches&&w-24-344>=384}
 function blPlace(two,on){const nav=$('nav');if(!nav)return;const bw=nav.parentElement,act=document.activeElement;let side=$('bside');
  if(two){if(!side){side=document.createElement('div');side.id='bside';side.className='bside'}if(side.parentElement!==$('grid'))$('grid').insertBefore(side,$('info'));
   BL.ids.forEach(id=>{const e=$(id);if(e&&e.parentElement!==side)side.appendChild(e)})}
@@ -17,7 +19,7 @@ function blPlace(two,on){const nav=$('nav');if(!nav)return;const bw=nav.parentEl
  if(act&&act!==document.body&&document.activeElement!==act&&act.isConnected)try{act.focus({preventScroll:true})}catch(e){stErr(e)}}
 function blMeasure(two){const box=document.querySelector('.bwrap .bbox');if(!box)return;
  const m=document.querySelector('main'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
- const inner=Math.min(1088,window.innerWidth-48);
+ const inner=blInner();
  const W=two?inner-24-344:Math.min(inner,(m?m.clientWidth:window.innerWidth)-32);
  const Y=box.getBoundingClientRect().top+window.scrollY;
  // U: notwendige Elemente unter dem Brett im linken Stapel (zwei Spalten: nur Zugnavigation)
@@ -43,7 +45,7 @@ function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(t
  document.body.classList.toggle('zen1',mode==='1');document.body.classList.toggle('zen2',mode==='2');
  BZ.mode=mode
  if(!on){document.body.style.removeProperty('--zk');return}
- const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=Math.min(1088,window.innerWidth-48);
+ const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=blInner();
  const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
  // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
  let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}

@@ -233,14 +233,21 @@ function trRepeats(){
  for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,art:{fen:e.fen},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
  return out.slice(0,10)
 }
+// Die nächste Lernkarte: zuerst eine fällige, sonst die erste, die noch neu ist
+function artNext(s){
+ const due=Object.entries(s.cards).filter(([,c])=>c?.next<=hjToday()).sort(([,a],[,b])=>a.next.localeCompare(b.next))[0]
+ if(due&&LP_DECK[due[1].id])return artCard({id:due[1].id,key:due[0]})
+ for(const id of [8,9,13,16,18,20])for(const row of LP_DECK[id])if(!s.cards[row[0]])return artRow(row)
+ return artSkill(16)
+}
 // Die drei Unterrichtsformen. Der Trainer wählt die Aufgabe, die Karte zeigt den Stand.
 function trLessons(){
  const s=lpLoad(),due=l=>Object.values(l).filter(x=>x?.next<=hjToday()).length
  const cards=due(s.cards),rules=Object.fromEntries(Object.entries(s.rules||{}).filter(([k])=>+k>=0&&+k<22)),known=Object.keys(rules).length,late=due(rules)
  return[
-  {id:'lpStart',art:{ic:'book',n:cards||''},t:T('class.cards'),r:cards?T('tr.due',{d:spWhen(Date.now()/1000)}):T('tr.chosen'),hot:!!cards,go:lessonCards},
-  {id:'classRule',art:{ic:'bulb',n:known||''},t:T('class.rule'),r:late?T('tr.due',{d:spWhen(Date.now()/1000)}):T('today.of',{n:known,m:22}),hot:!!late,go:()=>lpExample(lessonRule())},
-  {id:'free-study',art:{fen:'6k1/1p6/n7/1p6/R7/8/8/6K1 w - - 0 1'},t:T('learn.title'),r:T('tile.goal.study'),go:()=>lessonCapture()}
+  {id:'lpStart',art:cards?{ic:'book',n:cards}:artNext(s),t:T('class.cards'),r:cards?T('tr.due',{d:spWhen(Date.now()/1000)}):T('tr.chosen'),hot:!!cards,go:lessonCards},
+  {id:'classRule',art:late?{ic:'bulb',n:late}:artRule(lessonRule()),t:T('class.rule'),r:late?T('tr.due',{d:spWhen(Date.now()/1000)}):T('today.of',{n:known,m:22}),hot:!!late,go:()=>lpExample(lessonRule())},
+  {id:'free-study',art:ART_TAKE,t:T('learn.title'),r:T('tile.goal.study'),go:()=>lessonCapture()}
  ]
 }
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
@@ -250,10 +257,10 @@ function trOptions(){
  const own=chainCur(),pos=own&&chainCheck(own,own.color),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
  const state={
   auto:line&&{art:tdTaskArt({action:'opening',lesson:line}),r:trRaw(line.name)},
-  taktik:rating&&{art:{ic:'puzzle',n:rating},r:T('pr.rating')},
+  taktik:rating?{art:{ic:'puzzle',n:rating},r:T('pr.rating')}:{art:artTheme(tvDefaultTheme(tvPuzzleRating()),3)},
   endspiel:{art:{fen:open.fen},r:solved?T('today.of',{n:solved,m:ENDG.length}):null},
-  own:{art:pos?{fen:pos.fen(),flip:own.color==='b',last:own.pre}:null,r:kind?T('tv.l.mot.'+kind):null},
-  game:n&&{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')},
+  own:{art:pos?{fen:pos.fen(),flip:own.color==='b',last:own.pre}:artSkill(13),r:kind?T('tv.l.mot.'+kind):null},
+  game:n?{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')}:{art:prLineArt('Italienisch')},
   gegner:rival&&{art:spArt(rival)}
  }
  return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||sub}))

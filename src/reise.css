@@ -1,5 +1,4 @@
 
-main:has(#today:not(.hide)){max-width:1350px}
 #hjAtlas button{border:0;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);font:inherit;color:inherit}
 #hjAtlas button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 #hjAtlas h2{font-family:var(--font-story);font-weight:var(--fw-r);line-height:1.13;margin:0}
@@ -130,7 +129,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 @media(max-width:355px){#hjAtlas .stop:not(.hero):not(.focus) b{display:none}}
 
 /* Tagesplan und Reise teilen sich dieselbe Bildsprache. */
-#today{grid-column:1/-1;width:100%;min-width:0;max-width:1160px;gap:var(--sp-5)}
+#today{grid-column:1/-1;width:100%;min-width:0;max-width:var(--page);gap:var(--sp-5)}
 #today .tdhero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:var(--sp-3);min-height:clamp(176px,20vw,250px);padding:var(--sp-5) clamp(var(--sp-4),4vw,calc(var(--sp-1) * 12));background:var(--art-grey12);border-radius:var(--r-xl);color:var(--art-amber92)}
 .tdhero:after,.tdhero:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1}
 .tdhero:before{background:var(--td-scene) center 32% / cover no-repeat}
@@ -290,8 +289,7 @@ main:has(#today:not(.hide)){max-width:1350px}
 /* Der Reiter und der Einstieg auf Heute teilen sich diese Übersicht. */
 .trHead,.trDates{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap}
 .trHead{padding-inline-end:calc(var(--tap) + var(--sp-2))}
- .trHead h2{margin:0;font:var(--fw-r) var(--fs-2xl)/1.25 var(--font-story)}
-.trHead h2{font-size:var(--fs-3xl)}
+ .trHead h2{margin:0;font:var(--fw-r) var(--fs-page)/1.25 var(--font-story)}
 .trHead small,.trSelected,#trainingLabel{color:var(--mute);font-size:var(--fs-s)}
 .trSelected{background:transparent;min-height:var(--tap);border:0;padding:0;cursor:pointer}
 .trSelected:hover{text-decoration:underline}
@@ -307,7 +305,7 @@ main:has(#today:not(.hide)){max-width:1350px}
  @keyframes trCheck{from{transform:scale(.7);opacity:.5}to{transform:scale(1);opacity:1}}
 }
 /* Kopf am Brett (33e-brettkopf.js): Pfeil, Titel mit Stand in der freien Mitte, rechts Platz für den Fokusknopf. */
-.bdHead{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--sp-2);max-width:1160px;min-height:var(--tap);margin:0 auto var(--sp-2)}
+.bdHead{display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--sp-2);max-width:var(--page);min-height:var(--tap);margin:0 auto var(--sp-2)}
 .bdHead.hide{display:none}
 body .bdBack{flex:none;width:var(--tap);height:var(--tap);padding:0;display:grid;place-items:center}
 body .bdBack.hide{display:none}
@@ -350,7 +348,7 @@ body:has(#trainingBar:not(.hide)) .tsub{display:none}
 #spPlatw .btn.pri{min-height:48px;width:min(100%,480px);display:flex;align-items:center;justify-content:center;text-decoration:none}
 .spGames{max-width:480px}.spGames li{display:flex;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:1px solid var(--line)}
 /* Reise: Karte oben, darunter dieselben Reihen wie auf „Heute“ */
-.hview:has(#hjAtlas,.jrBook){max-width:1160px}.hview .trHead h2{outline:0}
+.hview:has(#hjAtlas,.jrBook){max-width:var(--page)}.hview .trHead h2{outline:0}
 .jrShelves{margin-top:var(--sp-5)}
 #hview :is(.tdPager .btn,.pgBack){min-height:44px}#hview .pgBack{background:none;color:var(--acc);padding-left:0}#hview .trHead{margin-bottom:var(--sp-3)}#hview .tdtx{overflow-wrap:anywhere;hyphens:auto}
 .tdCard[disabled]{cursor:default}.tdCard[disabled] .tdArt{color:var(--mute)}@media(hover:hover){.tdCard[disabled]:hover{transform:none}}
@@ -379,7 +377,6 @@ body.brett2 #ocard :is(#onum,#otrack,#oside,#oprogtx):empty{display:none}
 /* Handy: voller Zugriff auf Plan und Verlauf, kompakter Einstieg. */
 .tvPick{display:none}
 @media(max-width:599px){
- :is(#today,#hview) .trHead h2{font-size:var(--fs-2xl)}
  #today .trainingYear,#today .trainingFire span{display:none}
  #trPlanToggle[aria-expanded="true"] svg{transform:rotate(180deg)}
  #today .trainingHero{gap:var(--sp-2)}
@@ -508,7 +505,6 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 #ztools:has(#zbetter.hide) #zgo{grid-column:4}
 @media(max-width:599px){
  :is(#today,#hview) .trHead{gap:var(--sp-1)}
- :is(#today,#hview) .trHead h2{font-size:var(--fs-xl)}
  #today .trainingHero{padding:var(--sp-2)}
  #hjAtlas .atlas:not(.wide) .mapScroll{height:clamp(220px,40dvh,390px)}
 }
@@ -559,7 +555,7 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 /* Seite mit Rückweg (33b-seite.js): dieselbe Fläche wie jeder Bereich, die Ansicht darunter bleibt stehen. */
 body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
 .pg{width:100%;min-width:0;padding-bottom:calc(var(--sp-1) * 12)}.pg .pgBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding-left:0;background:none;color:var(--acc)}.pgBack .ic{width:20px;height:20px}.pgBack [data-symbol] .ic{transform:rotate(90deg)}
-.pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-2xl)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
+.pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-page)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
 /* Profil (65-profil.js): drei Reihen mit Karten, für alle Personen gleich. */
 .prPanel,#prMine{margin-top:var(--sp-4)}#tview .prUp{display:inline-flex;align-items:center;gap:var(--sp-1);margin-top:var(--sp-3);padding-left:0;background:none;color:var(--acc)}#prCard #tvDevTitle{display:none}.prRows .tdtx{overflow-wrap:anywhere;hyphens:auto}
 .prFind{margin:0 0 var(--sp-4);font:var(--fw-r) var(--fs-l)/1.4 var(--font-story)}.prFind p{margin:0}.prFind p+p{margin-top:var(--sp-1);font:var(--fw-r) var(--fs-s)/1.45 var(--font-ui);color:var(--mute)}.prFind .cptags{margin-top:var(--sp-2)}.prFind .cptags{font-family:var(--font-ui)}
@@ -604,3 +600,19 @@ body.zen2 .bdHead{max-width:var(--zk,560px);margin-left:0}
 .thinkQ[data-say]{display:block;margin-bottom:var(--sp-1)}
 .endWay{margin:0}
 .endWay li{padding-block:var(--sp-1)}
+
+/* Die Karte zeigt klein nur Standort und Vollbild, in der Ecke auf dem Bild. Pfeile, Zoom und Übersicht gehören zum Vollbild. */
+#hjAtlas .atlas:not(.wide) .landscape{position:relative}
+#hjAtlas .atlas:not(.wide) .mapTools{position:absolute;right:var(--sp-2);bottom:var(--sp-2);padding:0;border:0;background:none}
+#hjAtlas .atlas:not(.wide) .mapTools :is(.directions,.overview,[data-a=minus],[data-a=plus]){display:none}
+#hjAtlas .atlas:not(.wide) .mapTools .zoom{flex:none;max-width:none;gap:var(--sp-2);background:none}
+#hjAtlas .atlas:not(.wide) .mapTools button{flex:none;width:var(--tap);background:var(--card);box-shadow:var(--sh-2)}
+/* Verschlossene Kapitel zeigen ihr Bild im Dunkeln, statt eines leeren Feldes mit Schloss */
+.tdLock{position:relative;display:grid;place-items:center;color:var(--art-white)}.tdLock::before{content:'';position:absolute;inset:0;background:var(--art-black);opacity:.62}.tdLock .ic{position:relative;width:32px;height:32px}
+/* Ein Vorschlag, ein Bild über die ganze Breite */
+body.spsel #so-list #scur:has(.spHero){display:block;max-width:none}
+@media(min-width:781px){#scur .spHero{min-height:clamp(260px,38dvh,380px);background-position:50% 30%}}
+#scur .spQuick{margin-top:var(--sp-3);justify-content:center}
+/* Alle Seiten beginnen auf derselben Höhe, mit demselben Titel */
+.sphead h2.pvh{font-size:var(--fs-page)}
+body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-top:var(--sp-2)}

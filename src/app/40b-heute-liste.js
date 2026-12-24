@@ -13,9 +13,24 @@ function tdArt(a){
  if(a.fen)return `<span class="tdArt" aria-hidden="true">${miniBoard(a.fen,a.flip,a.last)}</span>`
  // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
  if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
- if(a.scene)return `<span class="tdArt tdPic${a.shade?' tdShade':''}" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true"></span>`
+ if(a.scene)return `<span class="tdArt tdPic${a.shade?' tdShade':''}${a.lock?' tdLock':''}" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true">${a.lock?icon('lock'):''}</span>`
  if(a.n!=null&&a.n!=='')return `<span class="tdArt tdBig" aria-hidden="true">${a.ic?icon(a.ic):''}<b>${esc(a.n)}</b></span>`
  return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
+}
+/* Bilder für Übungen: immer eine Stellung, die dort wirklich vorkommt. Der Gegner hat gerade gezogen, du bist dran. */
+function artRow(row){
+ const first=row[2].split(' ')[0]
+ return{fen:tdFen(row[1],[first]),flip:row[1].split(' ')[1]==='w',last:first}
+}
+const artSkill=(id,k=0)=>artRow(LP_DECK[id][k]||LP_DECK[id][0])
+const artCard=c=>{const row=LP_DECK[c.id]?.find(r=>r[0]===c.key);return row?artRow(row):artSkill(16)}
+const artTheme=(theme,k)=>artSkill({hangingPiece:8,mateIn1:9,mateIn2:20,mateIn3:37,backRankMate:19,fork:16,pin:18,skewer:26,discoveredAttack:27,doubleCheck:28,trappedPiece:29,deflection:33}[theme]||16,k)
+// „Schlagen oder warten?“: der Turm auf a4 zwischen zwei Bauern
+const ART_TAKE={fen:'6k1/1p6/n7/1p6/R7/8/8/6K1 w - - 0 1'}
+// Dieselbe Stellung, mit der die Faustregel beginnt
+function artRule(i){
+ const t=lpRuleTask(i)
+ return artRow([,t.fen,t.moves])
 }
 function tdCard(x){
  return `<li><button type="button" class="tdCard${x.done?' done':''}" data-td="${esc(x.id)}"${x.attr?' '+x.attr:''}${x.off?' disabled':''}>${tdArt(x.art)}${x.done?`<span class="tdDone">${icon('check')}</span>`:''}<span class="tdtx"><b>${esc(x.t)}</b>${x.r?`<small${x.hot?' class="hot"':''}>${esc(x.r)}</small>`:''}</span></button></li>`
@@ -33,10 +48,13 @@ function tdTaskArt(t){
  if(t.action==='reise'){const a=hjStep(t.step);if(a)return{scene:a.k}}
  if(t.action==='nar')return{face:'gustav'}
  if(t.action==='again'){const x=studyAgainDue()[0];if(x)return{fen:x.fen,flip:x.fen.split(' ')[1]==='b'}}
- if(t.action==='probe')return{ic:'target'}
+ if(t.action==='probe')return artSkill(LP_PLACE[0][0])
+ if(t.action==='study')return ART_TAKE
+ if(t.action==='lp'&&t.cards?.length)return artCard(t.cards[Math.min(t.solved||0,t.cards.length-1)])
+ if(t.action==='tac')return artTheme(t.theme)
  if(t.action==='resume')return{face:t.bot}
  if(t.action==='game'){const c=spCand();if(c&&HJ_PORT.includes(c.id))return{face:c.id}}
- return{ic:{tac:'puzzle',game:'swords',lp:'book',study:'target'}[t.action]||'book'}
+ return{ic:{game:'swords'}[t.action]||'book'}
 }
 function tdTasks(tasks,first){
  return tasks.filter(t=>t!==first).map(t=>({id:'task-'+t.id,art:tdTaskArt(t),done:t.done,t:t.t,r:t.done?'':tdTaskMin(t),s:t.s,body:t.done?'':[tdReason(t)].filter(x=>x&&x!==t.s).map(x=>`<p>${esc(x)}</p>`).join(''),
@@ -85,7 +103,7 @@ function tdBrief(tasks){
   out.push({id:'episode',art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,2),m:2}),body:epHTML(e),main:e.done?'':epAction(e),go:()=>epStart(e)})
  }
  const M=stage>=4&&wmEnsure()
- if(M)out.push({id:'week',art:{ic:'shield'},done:M.done,t:T('today.week'),r:T('today.of',{n:M.p,m:M.target}),s:wmL(M.type,1).replace('{n}',M.target),body:wmMisHTML(M)})
+ if(M)out.push({id:'week',art:{face:tdMentor().id},done:M.done,t:T('today.week'),r:T('today.of',{n:M.p,m:M.target}),s:wmL(M.type,1).replace('{n}',M.target),body:wmMisHTML(M)})
  return out
 }
 

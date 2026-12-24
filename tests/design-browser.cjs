@@ -6,7 +6,7 @@ const {pick}=require('./gruppen.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
-const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur [data-sp=quick]',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -530,7 +530,8 @@ return''});if(r)issues.push(r)}
   if(tab==='held'){
    try{
     const center=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>(el.scrollLeft+el.clientWidth/2)/el.scrollWidth)
-    await page.locator('#hjAtlas [data-a=plus]').click()
+    // Zoom gibt es in der ausgeklappten Karte, die Vergrößerung bleibt danach erhalten.
+    await page.locator('#hjAtlas [data-a=expand]').click();await page.locator('#hjAtlas [data-a=plus]').click();await page.locator('#hjAtlas [data-a=reduce]').click()
     await page.locator('#hjAtlas .mapScroll').evaluate(el=>{el.scrollLeft=el.scrollWidth*.44-el.clientWidth/2})
     const before=await center()
     await page.locator('#hjAtlas [data-a=expand]').click()
@@ -540,7 +541,7 @@ return''});if(r)issues.push(r)}
     // Tastatur, Maus und Geste verschieben dieselbe Karte
     const sl=()=>page.locator('#hjAtlas .mapScroll').evaluate(el=>el.scrollLeft)
     await page.locator('#hjAtlas .mapScroll').focus();let x0=await sl();await page.keyboard.press('ArrowLeft');await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Pfeiltaste verschiebt die Karte nicht'])
-    x0=await sl();await page.locator('#hjAtlas [data-a=pan-right]').click();await page.waitForTimeout(700);if(!(await sl()>x0))failures.push([file,'Richtungstaste verschiebt die Karte nicht'])
+    await page.locator('#hjAtlas [data-a=expand]').click();x0=await sl();await page.locator('#hjAtlas [data-a=pan-right]').click();await page.waitForTimeout(700);if(!(await sl()>x0))failures.push([file,'Richtungstaste verschiebt die Karte nicht']);await page.locator('#hjAtlas [data-a=reduce]').click()
     {const b=await page.locator('#hjAtlas .mapScroll').boundingBox();x0=await sl();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.mouse.move(b.x+b.width/2+80,b.y+b.height/2,{steps:6});await page.mouse.up();await page.waitForTimeout(150);if(!(await sl()<x0))failures.push([file,'Ziehen verschiebt die Karte nicht'])}
    }catch(e){failures.push([file,e.message])}
   }
@@ -623,7 +624,7 @@ return''});if(r)issues.push(r)}
   await page.evaluate(()=>{
    ls.set('ot-hjlock','0');ls.set('ot-spsave','');HJ.s.elo=800;SP.c='vera'
    setView('spiel');renderChars();renderChars()
-   if(!chosen()||!oddsShow(curChar())||!document.querySelector('#scur [data-spc="vera"]'))throw Error('Vera fehlt')
+   if(!chosen()||!oddsShow(curChar())||curChar().id!=='vera')throw Error('Vera fehlt')
    if(document.querySelector('#scur [data-vg],#spside [data-td^=vg-]'))throw Error('Übung in der Spielauswahl')
    goTab('train')
    HJ.open=null;HJ.diary=false
