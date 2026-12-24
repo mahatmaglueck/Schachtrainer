@@ -39,16 +39,18 @@ function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(true,e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
  const h=g.history({verbose:true}),last=h[h.length-1];
- if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine){endFinish(false,'Der Bauer ist durch.');return true}}
+ if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine&&!g.moves({verbose:true}).some(m=>m.to===last.to)){endFinish(false,'Der Bauer ist durch.');return true}}
  if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?T('learn.held',{n:e.lim}):'Zu viele Züge gebraucht.');return true}
  return false}
 async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')return;const r=extSel(n);if(!r)return;
  const e=ENDG[EG.i],step=endStep(e.id,EG.g);EG.decision=EG.g.fen();const m=mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.tip=0;EG.msg='';if(endCheck())return;
  EG.top=Math.max(EG.top,endStep(e.id,EG.g)??-1);
- EG.state='think';draw();const e0=EG.g;const a=await evalPos(EG.g.fen(),500);if(EG.g!==e0||mode!='endg')return;
+ EG.state='think';draw();const e0=EG.g,f0=e0.fen();
+ // Ausgerechnet steht die Antwort sofort fest. Eine kurze Pause lässt den eigenen Zug erst ankommen.
+ const [a]=await Promise.all([endEval(f0,500),new Promise(r=>setTimeout(r,250))]),reply=a?.src==='exakt'?a.mate!=null&&endDefend(f0)||(await evalPos(f0,500))?.best:a?.best;if(EG.g!==e0||mode!='endg')return;
  // Verschenkt: sofort sagen, nicht erst nach zwanzig Zügen. Der eigene Zug steht noch und lässt sich zurücknehmen.
  if(endSpoiled(e.goal,EG.my,a)){EG.state='miss';EG.hinted=true;boardNo($('board'),m.to);EG.msg='<strong>'+esc(T(e.goal==='draw'?'end.missdraw':'end.misswin',{m:de(m.san)}))+'</strong> '+esc(endStepText(e.id,step));draw();return}
- if(a&&a.best){mvUci(EG.g,a.best);EG.plies++}EG.state='try';if(!endCheck())draw()}
+ if(reply){mvUci(EG.g,reply);EG.plies++}EG.state='try';if(!endCheck())draw()}
 function endBack(){EG.g.undo();EG.plies--;EG.state='try';EG.tip=0;EG.msg='';EG.hinted=true;sel=null;draw()}
 async function endA(){
  if(endCanBack())return endBack()

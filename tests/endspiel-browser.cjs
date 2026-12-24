@@ -62,11 +62,25 @@ async function one(browser,out,width,height,theme,lang){
    const g=EG.g,first=(await endPlanMove('lucena',g,'promote','w')).u,old=endSeen,h=new Chess(g.fen());mvUci(h,first);endSeen=()=>new Set([endPlace(h)])
    try{const u=(await endPlanMove('lucena',g,'promote','w')).u,k=new Chess(g.fen());mvUci(k,u);return[first,u!==first,endSpoiled('promote','w',await evalPos(k.fen(),400))]}finally{endSeen=old}}),['c1d1',true,false])
   await p.evaluate(()=>{const g=new Chess(ENDG[1].fen);for(const m of ['Ra4','Kd5','Ra1','Ke5'])g.move(m);window.__seen=[endSeen(g).size,endSeen(g).has(endPlace(g))]});assert.deepEqual(await p.evaluate(()=>window.__seen),[4,true],'Zugwiederholung erkannt')
-  // 7 · Nur nach den eigenen Tipps gespielt, kommt man ans Ziel, ohne eine Stellung zu wiederholen
-  if(!process.env.NUR&&width===390||process.env.NUR)for(const [id,v] of de?[['krk',3],['lucena',0]]:[['kpk',3],['krrk',0]]){
-   await go(id,v);const r=await p.evaluate(async()=>{const e=ENDG[EG.i],seen=new Set();let twice=0
-    while(EG.state==='try'){const h=await endPlanMove(e.id,EG.g,e.goal,EG.my,EG.top);tap(h.u.slice(0,2));tap(h.u.slice(2,4));document.querySelector('#lessonPromotion [data-promote=q]')?.click();const k=EG.g.fen().split(' ')[0];if(seen.has(k))twice++;seen.add(k);while(EG.state==='think')await new Promise(r=>setTimeout(r,10))}
-    return[EG.state,twice]});assert.deepEqual(r,['win',0],id+' '+v+' bei '+at)
+  // 7 · Ausgerechnet statt geschätzt: Auch wenn Stockfish nichts taugt, führen die Tipps in allen Stellungen ins Ziel, und das Urteil stimmt.
+  if(!process.env.NUR&&width===390||process.env.NUR){
+   await p.evaluate(()=>{window.real=evalPos;window.asked=0;evalPos=async fen=>{asked++;const m=new Chess(fen).moves({verbose:true}),x=m[Math.floor(Math.random()*m.length)];return{src:'Stockfish',cp:0,mate:null,best:x&&x.from+x.to+(x.promotion||'')}}})
+   const play=(id,v)=>p.evaluate(async([id,v])=>{EG.i=ENDG.findIndex(e=>e.id===id);endStart(v);const e=ENDG[EG.i];window.detour=0
+    while(EG.state==='try'){const h=await endPlanMove(e.id,EG.g,e.goal,EG.my,EG.top),f=EG.g.fen(),now=etLook(f)?.n;if(now>1){const g=new Chess(f);mvUci(g,h.u);detour=Math.max(detour,(etLook(g.fen())?.n??99)+1-now)}tap(h.u.slice(0,2));tap(h.u.slice(2,4));document.querySelector('#lessonPromotion [data-promote='+(h.u[4]||'q')+']')?.click();while(EG.state==='think')await new Promise(r=>setTimeout(r,10))}
+    return EG.state},[id,v])
+   for(const id of de?['kpk','krrk','kpkd']:['kpk','kqk','krk'])for(let v=0;v<4;v++){const before=await p.evaluate(()=>asked);assert.equal(await play(id,v),'win',id+' '+v+' bei '+at);assert.ok(await p.evaluate(()=>detour)<=1,'Höchstens ein Zug Umweg: '+id+' '+v);if(id!=='kpkd')assert.equal(await p.evaluate(()=>asked),before,'Ohne Stockfish: '+id)}
+   await go('kpk');await move('e6d5');assert.equal(await p.evaluate(()=>EG.state),'miss');await go('kpk');await move('e6d6');assert.equal(await p.evaluate(()=>EG.state),'try','Ein guter Zug gilt nie als verschenkt')
+   await go('kpkd');await move('e8d7');assert.equal(await p.evaluate(()=>EG.state),'miss');await go('kpkd');await move('e8e7');assert.equal(await p.evaluate(()=>EG.state),'try')
+   // Der Gegner wehrt sich so lange wie möglich.
+   assert.deepEqual(await p.evaluate(()=>['8/8/8/4k3/8/8/8/Q3K3','8/8/3k4/8/8/8/R7/4K3','8/8/4k3/8/4K3/4P3/8/8','3k4/R7/8/8/8/8/8/4K2R'].filter(b=>{const f=b+' b - - 0 1',n=u=>{const g=new Chess(f);mvUci(g,u);return etLook(g.fen())?.n??-1},all=new Chess(f).moves({verbose:true}).map(m=>n(m.from+m.to)),u=endDefend(f);return all.length<2||!u||n(u)!==Math.max(...all)})),[])
+   assert.ok(await p.evaluate(()=>{const f='8/8/8/4k3/8/8/8/Q3K3 b - - 0 1',all=new Chess(f).moves({verbose:true}).map(m=>{const g=new Chess(f);g.move(m);return etLook(g.fen()).n});return new Set(all).size>1}),'Es gibt bessere und schlechtere Züge')
+   // Wandelt der Gegner um, aber die neue Dame hängt, ist nichts verloren: schlagen und Remis.
+   await go('kpkd',0,'8/3kP3/8/8/8/8/8/K7 b');await p.evaluate(()=>{evalPos=async()=>({src:'Stockfish',cp:0,mate:null,best:'e7e8q'});etOld=etLook;etLook=()=>null});await move('d7c7');await p.evaluate(()=>{etLook=etOld});assert.equal(await p.evaluate(()=>EG.state),'lost','Von c7 aus ist die Dame nicht zu schlagen')
+   await go('kpkd',0,'8/5kP1/8/8/8/8/8/K7 b');await p.evaluate(()=>{evalPos=async()=>({src:'Stockfish',cp:0,mate:null,best:'g7g8q'});etOld=etLook;etLook=()=>null});await move('f7f6');await p.evaluate(()=>{etLook=etOld});assert.equal(await p.evaluate(()=>EG.state),'lost')
+   await go('kpkd',0,'8/6P1/6k1/8/8/8/8/K7 b');await p.evaluate(()=>{etOld=etLook;etLook=()=>null});await move('g6h7');await p.evaluate(()=>{etLook=etOld});assert.equal(await p.evaluate(()=>EG.state),'try','Die Dame auf g8 hängt');await move('h7g8');assert.equal(await p.evaluate(()=>EG.state),'win')
+   // Setzt die Dame patt, nennt der Tipp den Turm.
+   await go('kpk',0,'8/k1P5/8/K7/8/8/8/8 w');assert.equal(await p.evaluate(async()=>{const e=ENDG[EG.i];return(await endPlanMove(e.id,EG.g,e.goal,EG.my,EG.top)).u}),'c7c8r')
+   await p.evaluate(()=>{evalPos=real})
   }
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await p.close()}

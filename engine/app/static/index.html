@@ -7163,16 +7163,18 @@ function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(true,e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
  const h=g.history({verbose:true}),last=h[h.length-1];
- if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine){endFinish(false,'Der Bauer ist durch.');return true}}
+ if(last&&last.flags.includes('p')){const mine=last.color==EG.my;if(e.goal=='promote'&&mine){endFinish(true,T('learn.promoted'));return true}if(e.goal=='draw'&&!mine&&!g.moves({verbose:true}).some(m=>m.to===last.to)){endFinish(false,'Der Bauer ist durch.');return true}}
  if(Math.ceil(EG.plies/2)>=e.lim&&g.turn()==EG.my){endFinish(e.goal=='draw',e.goal=='draw'?T('learn.held',{n:e.lim}):'Zu viele Züge gebraucht.');return true}
  return false}
 async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')return;const r=extSel(n);if(!r)return;
  const e=ENDG[EG.i],step=endStep(e.id,EG.g);EG.decision=EG.g.fen();const m=mvUci(EG.g,r.u);EG.plies++;EG.arrow=null;hintSq=null;EG.tip=0;EG.msg='';if(endCheck())return;
  EG.top=Math.max(EG.top,endStep(e.id,EG.g)??-1);
- EG.state='think';draw();const e0=EG.g;const a=await evalPos(EG.g.fen(),500);if(EG.g!==e0||mode!='endg')return;
+ EG.state='think';draw();const e0=EG.g,f0=e0.fen();
+ // Ausgerechnet steht die Antwort sofort fest. Eine kurze Pause lässt den eigenen Zug erst ankommen.
+ const [a]=await Promise.all([endEval(f0,500),new Promise(r=>setTimeout(r,250))]),reply=a?.src==='exakt'?a.mate!=null&&endDefend(f0)||(await evalPos(f0,500))?.best:a?.best;if(EG.g!==e0||mode!='endg')return;
  // Verschenkt: sofort sagen, nicht erst nach zwanzig Zügen. Der eigene Zug steht noch und lässt sich zurücknehmen.
  if(endSpoiled(e.goal,EG.my,a)){EG.state='miss';EG.hinted=true;boardNo($('board'),m.to);EG.msg='<strong>'+esc(T(e.goal==='draw'?'end.missdraw':'end.misswin',{m:de(m.san)}))+'</strong> '+esc(endStepText(e.id,step));draw();return}
- if(a&&a.best){mvUci(EG.g,a.best);EG.plies++}EG.state='try';if(!endCheck())draw()}
+ if(reply){mvUci(EG.g,reply);EG.plies++}EG.state='try';if(!endCheck())draw()}
 function endBack(){EG.g.undo();EG.plies--;EG.state='try';EG.tip=0;EG.msg='';EG.hinted=true;sel=null;draw()}
 async function endA(){
  if(endCanBack())return endBack()
@@ -7300,6 +7302,82 @@ function renderRepList(){
  if(next){bt.textContent=olStage(next)+' · '+trRaw(next.name);bt.onclick=()=>olStart(next)}
  const due=srsCount();$('ostat').innerHTML=`<b>${esc(olT('Repertoire: {n} Varianten kennengelernt','Repertoire: {n} openings explored').replace('{n}',learned))}</b> · ${due?`<span class="srsd">${esc(T('srs.today',{n:due}))}</span>`:esc(T('srs.none'))}`;
 }
+/* ================= Endspiele: vollständig ausgerechnet =================
+   Dame, Turm oder Bauer gegen den König sind klein genug, um jede Stellung zu kennen. Rückwärts vom Ziel aus:
+   Matt oder sichere Umwandlung sind null Züge entfernt, davor alles, was dorthin führt. So stimmt der Tipp auf jedem Gerät,
+   auch wenn Stockfish wenig Zeit bekommt. Bei zwei Türmen bleibt der eigene König stehen, das Treppenmatt braucht ihn nicht.
+   Weiß hat immer die Figuren. Felder 0 bis 63, a1 ist 0. */
+const ET_RAY={R:[[1,0],[-1,0],[0,1],[0,-1]],Q:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]}
+const ET_NEAR=Array.from({length:64},(_,s)=>ET_RAY.Q.map(([x,y])=>[(s&7)+x,(s>>3)+y]).filter(([x,y])=>x>=0&&x<8&&y>=0&&y<8).map(([x,y])=>y*8+x))
+const ET_LINE=Object.fromEntries(['R','Q'].map(t=>[t,Array.from({length:64},(_,s)=>ET_RAY[t].map(([x,y])=>{
+ const out=[];for(let a=(s&7)+x,b=(s>>3)+y;a>=0&&a<8&&b>=0&&b<8;a+=x,b+=y)out.push(b*8+a);return out}))]))
+const etClose=(a,b)=>Math.max(Math.abs((a&7)-(b&7)),Math.abs((a>>3)-(b>>3)))<=1
+// Greift die Figur auf s das Feld t an? K und o verstellen die Linie, der schwarze König nicht: Er weicht ja gerade.
+function etHits(type,s,t,K,o){
+ const dx=(t&7)-(s&7),dy=(t>>3)-(s>>3)
+ if(type==='P')return dy===1&&(dx===1||dx===-1)
+ if(s===t||dx&&dy&&(type==='R'||dx!==dy&&dx!==-dy))return false
+ const step=Math.sign(dy)*8+Math.sign(dx)
+ for(let x=s+step;x!==t;x+=step)if(x===K||x===o)return false
+ return true
+}
+/* win: Züge von Weiß bis zum Ziel, wenn Weiß zieht. lose: dasselbe, wenn Schwarz zieht. 255 heißt kein Gewinn. */
+function etBuild(kind,fixed){
+ const two=kind==='RR',type=kind[0],win=new Uint8Array(262144).fill(255),lose=new Uint8Array(262144).fill(255)
+ // Eine Zahl je Stellung: eigener König (bei zwei Türmen der erste Turm), schwarzer König, Figur.
+ const hit=(t,K,a,b)=>etHits(type,a,t,K,b)||two&&etHits(type,b,t,K,a)
+ const apart=(K,k,a,b)=>k!==K&&!etClose(K,k)&&a!==K&&a!==k&&(!two||b!==a&&b!==K&&b!==k)&&(type!=='P'||a>7&&a<56)
+ const split=(p,f)=>{const x=p>>12,k=p>>6&63,y=p&63;return two?f(fixed,k,x,y):f(x,k,y,-1)},id=(K,k,a,b)=>two?a<<12|k<<6|b:K<<12|k<<6|a
+ // Verliert Schwarz am Zug? Jeder Königszug muss in eine gewonnene Stellung führen, Schlagen rettet immer.
+ // Patt kommt hier nicht vor: Gefragt wird nur bei Schach oder wenn es einen Zug gibt.
+ const lost=(K,k,a,b)=>{
+  for(const t of ET_NEAR[k]){
+   if(etClose(t,K))continue
+   // Schon gewonnen heißt: Das Feld ist nicht angegriffen und nicht besetzt. Sonst muss es angegriffen sein.
+   if(win[id(K,t,a,b)]!==255)continue
+   if(!hit(t,K,a,b))return false
+  }
+  return true
+ }
+ let list=[]
+ for(let p=0;p<262144;p++)split(p,(K,k,a,b)=>{
+  if(!apart(K,k,a,b))return
+  if(type==='P'){
+   const q=a+8
+   if(a<48||q===K||q===k||hit(k,K,a,b)||etClose(k,q)&&!etClose(K,q))return
+   // Setzt die Dame patt, gewinnt an dieser Stelle der Turm. Sicher umgewandelt ist beides.
+   win[p]=1;list.push(p);return
+  }
+  if(hit(k,K,a,b)&&lost(K,k,a,b)){lose[p]=0;list.push(p)}
+ })
+ const black=(from,n)=>{const out=[];for(const p of from)split(p,(K,k,a,b)=>{for(const x of ET_NEAR[k]){
+  const q=id(K,x,a,b);if(lose[q]===255&&apart(K,x,a,b)&&lost(K,x,a,b)){lose[q]=n;out.push(q)}}});return out}
+ const white=(from,n)=>{const out=[]
+  const put=(K,k,a,b)=>{const q=id(K,k,a,b);if(win[q]===255&&apart(K,k,a,b)&&!hit(k,K,a,b)){win[q]=n;out.push(q)}}
+  for(const p of from)split(p,(K,k,a,b)=>{
+   if(!two)for(const x of ET_NEAR[K])if(x!==a)put(x,k,a,b)
+   if(type==='P'){const x=a-8;if(x>7&&x!==K&&x!==k){put(K,k,x,b);if(a>>3===3&&x-8!==K&&x-8!==k)put(K,k,x-8,b)}return}
+   for(const line of ET_LINE[type][a])for(const x of line){if(x===K||x===k||x===b)break;put(K,k,x,b)}
+   if(two)for(const line of ET_LINE.R[b])for(const x of line){if(x===K||x===k||x===a)break;put(K,k,a,x)}
+  });return out}
+ let n=type==='P'?1:0
+ if(n)list=black(list,1)
+ while(list.length){n++;list=black(white(list,n),n)}
+ return{id,win,lose}
+}
+const ET={}
+/* Stellung nachschlagen. {n} zählt die Züge von Weiß bis zum Ziel, {n:null} heißt Remis, null heißt nicht ausgerechnet. */
+function etLook(fen){
+ const [board,turn]=fen.split(' '),men=[]
+ board.split('/').forEach((row,y)=>{let x=0;for(const c of row)if(+c)x+=+c;else men.push([c,(7-y)*8+x++])})
+ const at=c=>men.filter(m=>m[0]===c).map(m=>m[1]),kind=men.map(m=>m[0]).filter(c=>!/k/i.test(c)).join('')
+ if(!['Q','R','P','RR'].includes(kind))return null
+ const [K]=at('K'),[k]=at('k'),[a,b=-1]=at(kind[0]),key=kind==='RR'?'RR':kind
+ if(!ET[key]||kind==='RR'&&ET[key].K!==K)ET[key]={K,...etBuild(kind,K)}
+ const t=ET[key],n=(turn==='w'?t.win:t.lose)[t.id(K,k,a,b)]
+ // Steht der König bei zwei Türmen im Weg, sagt die Tabelle nichts.
+ return n===255?kind==='RR'?null:{n:null}:{n}
+}
 /* ================= Endspiele: der Lösungsweg =================
    Jedes Endspiel hat eine Leitfrage (end.<id>.q) und drei Schritte (end.<id>.1 bis .3). END_STEP erkennt am Brett, welcher dran ist.
    Der erste Tipp nennt den Schritt, der zweite die Figur, der dritte den Zug. Mattführung und Umwandlung spielt immer Weiß, Remis hält Schwarz.
@@ -7336,10 +7414,26 @@ function endMen(g){
 }
 function endStep(id,g){try{return END_STEP[id]?.(endMen(g))??null}catch(e){stErr(e);return null}}
 const endStepText=(id,step)=>step==null?'':T('end.'+id+'.'+(step+1))
+// Bewertung im Endspiel: ausgerechnet, wo es geht (13a-endspiel-tabelle.js), sonst Stockfish. mate zählt die Züge von Weiß bis zum Ziel.
+async function endEval(fen,ms){
+ const x=etLook(fen)
+ return x?{src:'exakt',cp:0,mate:x.n,best:null}:evalPos(fen,ms)
+}
+// Der Gegner wehrt sich so lange wie möglich. Bei gleich guten Zügen entscheidet der Zufall, damit nicht jede Partie gleich läuft.
+function endDefend(fen){
+ const g=new Chess(fen),out=[]
+ for(const m of g.moves({verbose:true})){
+  const h=new Chess(fen);h.move(m)
+  const n=etLook(h.fen())?.n
+  if(n!=null)out.push([m.from+m.to+(m.promotion||''),n])
+ }
+ const best=out.filter(x=>x[1]===Math.max(...out.map(y=>y[1])))
+ return best.length?best[Math.floor(Math.random()*best.length)][0]:null
+}
 /* Hat der letzte Zug das Ziel verschenkt? a ist die Bewertung danach aus Sicht von Weiß.
    Gemessen an 183 Zügen: Erhaltene Gewinne ab +3,9, verschenkte bis +0,4. Erhaltenes Remis ab -0,6, verschenktes bis -3,3. */
 function endSpoiled(goal,my,a){
- if(!a||a.src!=='Stockfish'||a.over)return false
+ if(!a||!['Stockfish','exakt'].includes(a.src)||a.over)return false
  const sign=my==='w'?1:-1,mine=a.mate?sign*Math.sign(a.mate)*1e4:sign*(a.cp||0)
  return goal==='draw'?mine<=-200:mine<200
 }
@@ -7359,9 +7453,33 @@ const END_FITS={
  lucena:{0:(m,a)=>m.piece==='r'&&m.san.includes('+')&&endFile(m.to)===endFile(a.k)&&endRank(m.to)<=1},
  philidor:{1:m=>m.piece==='r'&&endRank(m.to)===5,2:m=>m.piece==='r'&&(endRank(m.from)>1?endRank(m.to)<=1:m.san.includes('+'))}
 }
+/* Derselbe Tipp, wenn alles ausgerechnet ist. Ein Zug, der zum Schritt passt, darf einen Umweg von einem Zug machen,
+   aber nur solange das Zuglimit trotzdem sicher reicht. null: Hier hilft die Tabelle nicht weiter. */
+function endExactMove(id,g,goal,top){
+ const fen=g.fen(),here=etLook(fen),now=endStep(id,g),men=endMen(g),used=Math.ceil(g.history().length/2),lim=ENDG.find(e=>e.id===id).lim
+ if(!here||goal!=='draw'&&here.n==null||goal==='draw'&&here.n!=null)return null
+ const seen=endSeen(g),all=[]
+ for(const m of g.moves({verbose:true})){
+  const h=new Chess(fen),u=m.from+m.to+(m.promotion||'');h.move(m)
+  if(h.in_checkmate())return{u,plan:true}
+  // Umwandeln ist das Ziel. Die Dame zuerst, der Turm nur, wenn sie patt setzen würde.
+  if(m.promotion){if(here.n===1&&'qr'.includes(m.promotion)&&!h.in_stalemate())all.push({u,n:m.promotion==='q'?0:.5,step:2,fit:true});continue}
+  const n=etLook(h.fen())?.n,step=endStep(id,h)
+  if(goal==='draw'?n!=null:n==null)continue
+  const fit=now!=null&&(step>now&&(goal==='draw'||step>top)||!!END_FITS[id]?.[now]?.(m,men,endMen(h)))
+  all.push({u,n:n||0,step,fit,seen:seen.has(endPlace(h))})
+ }
+ if(!all.length)return null
+ const least=Math.min(...all.map(x=>x.n)),near=(a,b)=>a.n-b.n||(b.step??-1)-(a.step??-1)
+ const fits=all.filter(x=>x.fit&&(goal==='draw'||!x.seen&&x.n<=least+1&&used+1+x.n<=lim)).sort(near)
+ const pick=fits[0]||all.sort(near)[0]
+ return{u:pick.u,plan:pick.fit||now===2||id==='krrk'&&now===1}
+}
 /* Der Zug für den dritten Tipp. Lieber einer, der zum Schritt passt (plan), aber nur, wenn er genauso vorankommt wie der beste Zug.
    Ein Matt darf höchstens einen Zug länger dauern. Beim Gewinnen führt kein Tipp in eine Stellung zurück, die schon da war. Ein Schritt, der schon einmal erreicht war (top), wird nicht neu angesteuert, sonst dreht man sich im Kreis. */
 async function endPlanMove(id,g,goal,my,top=-1){
+ const sure=endExactMove(id,g,goal,top)
+ if(sure)return sure
  const fen=g.fen(),now=endStep(id,g),men=endMen(g),fits=[],fresh=[],seen=goal==='draw'?new Set():endSeen(g)
  for(const m of g.moves({verbose:true})){
   const h=new Chess(fen),u=m.from+m.to+(m.promotion||'');h.move(m)
@@ -7377,13 +7495,13 @@ async function endPlanMove(id,g,goal,my,top=-1){
  if(best?.src==='Stockfish'&&!fresh.some(x=>x[0]===best.best)){
   let top=null
   for(const [u,f] of fresh.slice(0,24)){
-   const a=await evalPos(f,80),v=!a||endSpoiled(goal,my,a)?null:a.mate?1e5-Math.abs(a.mate):Math.abs(a.cp||0)
+   const a=await endEval(f,80),v=!a||endSpoiled(goal,my,a)?null:a.mate?1e5-Math.abs(a.mate):Math.abs(a.cp||0)
    if(v!=null&&(!top||v>top.v))top={u,v}
   }
   if(top)best={...best,best:top.u,mate:top.v>5e4?1e5-top.v:null}
  }
  if(best?.src==='Stockfish')for(const [u,f] of fits.slice(0,8)){
-  const a=await evalPos(f,150)
+  const a=await endEval(f,150)
   if(!a||endSpoiled(goal,my,a))continue
   const far=a.mate?Math.abs(a.mate):99
   // Ist das Matt noch zu weit weg zum Ausrechnen, genügt, dass der Gewinn bleibt.
