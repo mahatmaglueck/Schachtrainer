@@ -163,7 +163,7 @@ function tdPlan(){
   const old=P?.v===2&&P.d===d&&Array.isArray(P.tasks)?P:null;
   const kept=(old?.tasks||[]).filter(t=>t.done||t.solved>0||t.probe);
   const tasks=kept.concat(tdCands().filter(t=>!kept.some(k=>k.id===t.id))).slice(0,3);
-  P={v:2,d,coach:co,method,tasks,base:old?.base||tdCnt(),seq:old?.seq??E.seq,started:old?.started||Date.now()};
+  P={v:2,d,coach:co,method,tasks,base:old?.base||tdCnt(),first:old?.first??(typeof lpFirst==='function'&&lpFirst()),seq:old?.seq??E.seq,started:old?.started||Date.now()};
  }
  P.method=method
  const minutes=globalThis.__NC?.ui?.planMinutes
@@ -196,10 +196,15 @@ function tdPlan(){
   case'reise':t.done=!!HJ.s.done[t.step];break;
   case'nar':t.done=!!(HJ.s.nar&&HJ.s.nar[t.nar]);break;
  }}
+ // Nach der allerersten Probe geht es mit der Geschichte weiter.
+ if(P.first&&P.tasks.some(t=>t.probe&&t.done)&&!P.tasks.some(t=>t.action==='reise')){
+  const story=tdCands().find(t=>t.action==='reise')
+  if(story)P.tasks.push(story)
+ }
  ls.set('ot-today',JSON.stringify(P));
  // Zusatzziele bei Trainingsereignissen mitwerten, aber getrennt vom Plan speichern.
  try{if(typeof epTasks==="function")epTasks()}catch(e){stErr(e)}
- const visible=typeof lpBudget==='function'?lpBudget(P.tasks):P.tasks
+ const visible=typeof lpBudget==='function'?lpBudget(P.tasks,P.first):P.tasks
  return{P,tasks:visible.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
 }
 
@@ -341,4 +346,5 @@ async function tdOpen(){
   await Promise.all([hjSync(),stPull(),ins]);try{if(TV.data)TV.sk=tvSkills()}catch(e){stErr(e)}}catch(e){stErr(e)}
  if(TV.data&&!TV.data.err)try{tvRecordCrests(tvLearningGoals())}catch(e){stErr(e)}
  if(view==='heute'||(view==='training'&&!$('trainingFree')))tdRender()
- if(view==='heute')tdLoad().catch(stErr)}
+ if(view==='heute')tdLoad().catch(stErr)
+ startCheck()}

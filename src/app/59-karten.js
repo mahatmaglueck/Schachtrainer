@@ -272,9 +272,12 @@ function lpProbeTask(probe){
  return {id:'lp',ic:'tac',action:'lp',cards:probe.cards,target:probe.cards.length,min:probe.cards.length,solved:probe.solved,probe:true}
 }
 // Dieselbe Auswahl für Heute und Training. Aufgaben außerhalb der Zeit bleiben im gespeicherten Plan.
-function lpBudget(tasks){
+function lpBudget(tasks,first){
  const s=lpLoad(),probe=tasks.find(t=>t.probe)
  if(probe&&!probe.done)return [probe]
+ // Der allererste Tag endet nicht mit der Probe: Danach wartet das erste Kapitel, unabhängig von der Lernzeit.
+ const story=first&&probe&&tasks.find(t=>t.action==='reise')
+ if(story)return [probe,story]
  if(!s.minutes)return tasks
  let left=s.minutes
  // Ist eine Partie dran, bekommt sie ihre Zeit zuerst. Gespielt wird sie zuletzt.

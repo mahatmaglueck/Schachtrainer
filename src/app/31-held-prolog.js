@@ -1,10 +1,12 @@
 /* ================= Prolog „Der Brief“: kurzes Onboarding vor Kapitel 1 =================
-   Fünf kurze Szenen mit Gustav: Brief → erster Zug → Rundgang durch die Reiter → Werkzeuge → eigene Konten (freiwillig).
-   Erscheint beim ersten Öffnen der Reise (nur wenn noch nichts geschafft ist), jederzeit überspringbar,
-   nochmal ansehen im Reisetagebuch. */
-const HJP={i:0,el:null,g:null,sel:null};
+   Beim allerersten Öffnen der App drei Szenen auf „Heute“: Brief → erster Zug → Angebot der Lernprobe (startCheck).
+   Nach der Probe die letzte Szene mit Ergebnis und Kapitel 1. Wer vorher in die Reise geht, sieht sie dort.
+   Alle sechs Szenen mit Rundgang und Konten: im Reisetagebuch nochmal ansehen, und beim ersten Öffnen der Reise für alle,
+   die schon trainiert haben. Jederzeit überspringbar.
+   HJ.s.pro0: Anfang gesehen, Schluss steht noch aus. HJ.s.pro: fertig oder übersprungen. */
+const HJP={i:0,el:null,g:null,sel:null,run:'all'};
 function hjProT(de,en){return HJ_DE()?de:trRaw(en)}
-function hjProScenes(){const n=esc(hjName());return[
+function hjProAll(){const n=esc(hjName());return[
  {img:'prolog',t:hjProT('Der Brief','The letter'),p:[hjProT(`Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. Und dein Name – <b>${n}</b>.`,`An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – <b>${n}</b>.`),
    hjProT('„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“','“Read it later,” grumbles blind Gustav. “First I want to see how you move.”')],btn:hjProT('Zum Brett ›','To the board ›')},
  {board:true,t:hjProT('Der erste Zug','The first move'),p:[hjProT('Zieh deinen Königsbauern zwei Felder nach vorn – von <b>e2</b> nach <b>e4</b>. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.','Move your king’s pawn two squares – from <b>e2</b> to <b>e4</b>. Tap the piece, then the target square. Or slide it with your finger.')],btn:hjProT('Weiter ›','Next ›')},
@@ -15,6 +17,31 @@ function hjProScenes(){const n=esc(hjName());return[
  {spot:'#sw [data-v="trainer"]',t:esc(T('tab.profile')),p:[esc((window.__NC?[T('tab.profile'),trRaw('Meine Partien')]:[T('tab.profile'),trRaw('Einstellungen'),T('menu.lang')]).join(' → '))]},
  {acc:true,t:hjProT('Deine Spuren','Your tracks'),p:[hjProT('„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“','“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”'),hjProT('Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.','You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.')],btn:hjProT('Weiter ›','Next ›'),later:hjProT('Später','Later')},
  {img:'dorf1',t:hjProT('Die Tür geht auf','The door opens'),p:[hjProT('Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“','Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”'),hjProT('Den Brief steckst du ein. Er wird dich noch weit führen.','You pocket the letter. It will take you far.')],btn:hjProT('Kapitel 1 beginnen ›','Begin chapter 1 ›'),fin:true}]}
+/* Welche Szenen laufen: 'all' alle, 'start' der erste Besuch, 'end' nach der Lernprobe, 'door' der Schluss in der Reise.
+   vo ist die Nummer der Aufnahme und bleibt je Szene gleich. */
+function hjProScenes(){
+ const all=hjProAll().map((x,i)=>({...x,vo:'pro'+(i+1)}))
+ if(HJP.run==='start')return[all[0],all[1],{img:'dorf2',t:T('start.title'),p:[esc(T('start.ask')),esc(T('start.calm'))],btn:T('start.go')+' ›',later:hjProT('Später','Later'),go:()=>{startSeen();lpProbeGo()},pass:()=>{startSeen();tdGoPlan()}}]
+ if(HJP.run==='door')return[all[5]]
+ if(HJP.run==='end'){
+  const p=lpLoad().probe||{}
+  return[{...all[5],sum:(p.right||0)>1?T('start.result',{n:p.right,m:p.solved}):T('start.easy'),later:T('start.plan'),pass:()=>{hjProClose('fin');tdRender();tdGoPlan()}}]
+ }
+ return all
+}
+function hjProFin(){hjProClose('fin');HJ.open=HCH[0].id;HJ.read=null;if(view==='held')hjRender();else goTab('held');window.scrollTo({top:0})}
+/* ---------- Der erste Besuch ---------- */
+const START_LINK=/(match|go|review)=/.test(location.hash)
+// Neu ist nur, wer nirgends eine Spur hinterlassen hat: keine Reise, keine Partie, kein Trainingstag, keine Karte.
+const startNew=()=>{const s=HJ.s;return !s.pro&&!s.pro0&&!Object.keys(s.done||{}).length&&!s.xp&&!s.eloN&&!Object.keys(s.trainDays||{}).length&&lpFirst()}
+// Erst wenn der Server den Spielstand geliefert hat. Sonst sähen alte Bekannte auf einem neuen Gerät den Brief noch einmal.
+function startCheck(){
+ if(!HJ.synced||!TV.data||view!=='heute'||SEITEN.stack.length||document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return
+ if(startDue())return hjProlog(0,'end')
+ if(!START_LINK&&startNew())hjProlog(0,'start')
+}
+const startDue=()=>!!HJ.s.pro0&&!HJ.s.pro&&!!lpLoad().probe?.finished
+function startSeen(){HJ.s.pro0=Date.now();hjProClose();hjSave()}
 /* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
    Hintergrund inert, Escape = Überspringen. Pro Schritt genau eine aktive Sperre. */
 function hjProTrap(el,first,onEsc){hjProFree();
@@ -26,26 +53,26 @@ function hjProTrap(el,first,onEsc){hjProFree();
  try{(first||el).focus({preventScroll:false})}catch(e){stErr(e)}}
 function hjProFree(){if(HJP.free){const f=HJP.free;HJP.free=null;f()}if(HJP.off){const f=HJP.off;HJP.off=null;f()}}
 function hjProClose(done){hjProFree();try{const e=$('hjpro');if(e)e.remove();const sp=$('hjpspot');if(sp)sp.remove()}catch(e){}
- setTimeout(()=>{if($('hjpro')||$('hjpspot'))return;const h=document.querySelector('#hview h1,#hview h2,#hview h3');if(h&&view=='held'){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){stErr(e)}}},0);if(done&&!HJ.s.pro){HJ.s.pro=Date.now();if(done=='fin')HJ.s.xp=(HJ.s.xp||0)+25;hjSave()}}
-function hjProlog(i){HJP.i=i||0;hjProClose();hjProShow()}
+ setTimeout(()=>{if($('hjpro')||$('hjpspot'))return;if(view==='heute'){$('tdgo')?.focus({preventScroll:true});return}const h=document.querySelector('#hview h1,#hview h2,#hview h3');if(h&&view=='held'){if(!h.hasAttribute('tabindex'))h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){stErr(e)}}},0);if(done&&!HJ.s.pro){HJ.s.pro=Date.now();if(done=='fin')HJ.s.xp=(HJ.s.xp||0)+25;hjSave()}}
+function hjProlog(i,run='all'){HJP.i=i||0;HJP.run=run;hjProClose();hjProShow()}
 function hjProShow(){
  const S=hjProScenes(),sc=S[HJP.i];if(!sc){hjProClose('fin');return}
  const sp=$('hjpspot');if(sp)sp.remove();let ov=$('hjpro');
  if(!ov){ov=document.createElement('div');ov.id='hjpro';ov.className='hjpro';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','hjpro-t');document.body.appendChild(ov)}
  if(sc.spot){ov.classList.add('hide');hjProSpot(sc);return}
  ov.classList.remove('hide');
- const dots=S.map((_,k)=>`<i class="${k==HJP.i?'on':k<HJP.i?'ok':''}"></i>`).join('');
+ const dots=S.length<2?'':S.map((_,k)=>`<i class="${k==HJP.i?'on':k<HJP.i?'ok':''}"></i>`).join('');
  let h=`<div class="hjpcard"><button class="hjpskip" id="hjpskip">${hjProT('Überspringen','Skip')} ${icon('x')}</button>`;
  if(sc.img)h+=`<div class="hjpimg" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${sc.img}.jpg)"></div>`;
- h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')} · ${HJP.i+1}/${S.length}</small><h2 id="hjpro-t" tabindex="-1">${esc(sc.t)}</h2>${vlButton('pro'+(HJP.i+1))}${(sc.p||[]).map((x,q)=>`<p data-vl="pro${HJP.i+1}-${q+1}">${x}</p>`).join('')}`;
+ h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')}${S.length>1?` · ${HJP.i+1}/${S.length}`:''}</small><h2 id="hjpro-t" tabindex="-1">${esc(sc.t)}</h2>${sc.vo?vlButton(sc.vo):''}${sc.sum?`<p class="hjpsum">${icon('check')} <span>${esc(sc.sum)}</span></p>`:''}${(sc.p||[]).map((x,q)=>`<p${sc.vo?` data-vl="${sc.vo}-${q+1}"`:''}>${x}</p>`).join('')}`;
  if(sc.board)h+=`<div class="hjpbw"><div class="hjpboard board" id="hjpboard"></div></div><div class="cobub mini hjpsay hide" id="hjpsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>Gustav</b><p id="hjpsayt"></p></div></div>`;
  if(sc.acc)h+=`<div class="hjpacc"><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label></div><p class="hint">${window.__NC?esc(T('li.later')):''}</p>`;
  h+=`<div class="hjpbtns">${sc.later?`<button class="btn" id="hjplater">${esc(sc.later)}</button>`:''}${sc.btn?`<button class="btn pri" id="hjpnext"${sc.board?' disabled':''}>${esc(sc.btn)}</button>`:''}</div><div class="hjpdots">${dots}</div></div></div>`;
  ov.innerHTML=h;vlBind(ov);
- $('hjpskip').onclick=()=>{hjProClose(true);hjRender()};
+ $('hjpskip').onclick=()=>{hjProClose(true);if(view==='held')hjRender()};
  {const nx0=$('hjpnext');hjProTrap(ov,nx0&&!nx0.disabled?nx0:$('hjpro-t'),()=>$('hjpskip').click())}
- const nx=$('hjpnext');if(nx)nx.onclick=()=>{if(sc.acc)hjProAcc();if(sc.fin){hjProClose('fin');HJ.open=HCH[0].id;HJ.read=null;hjRender();window.scrollTo({top:0});return}HJP.i++;hjProShow()};
- const lt=$('hjplater');if(lt)lt.onclick=()=>{HJP.i++;hjProShow()};
+ const nx=$('hjpnext');if(nx)nx.onclick=()=>{if(sc.go)return sc.go();if(sc.acc)hjProAcc();if(sc.fin)return hjProFin();HJP.i++;hjProShow()};
+ const lt=$('hjplater');if(lt)lt.onclick=()=>{if(sc.pass)return sc.pass();HJP.i++;hjProShow()};
  if(sc.board)hjProBoard();
  if(sc.acc){try{$('hjpcc').value=$('gcc').value||''}catch(e){}}
 }
@@ -61,7 +88,9 @@ function hjProBoard(){
   if(!m){R();return}R();
   if(m.from=='e2'&&m.to=='e4')say(hjProT('„Ha! Genau so. Mitte besetzen – das hätte mein Lehrer auch gesagt.“','“Ha! Exactly. Take the centre – my teacher would have said the same.”'),'begeistert');
   else say(hjProT(`„${de(m.san)}? Auch ein Zug. Aber merk dir: Wer früh die Mitte nimmt, hat es später leichter.“`,`“${m.san}? A move too. But remember: whoever takes the centre early has it easier later.”`),'nachdenklich');
-  $('hjpnext').disabled=false};
+  const next=$('hjpnext');next.disabled=false
+  // Auf kleinen Handys läge Gustavs Antwort sonst unter dem Rand.
+  next.scrollIntoView({block:'nearest',behavior:REDUCED?'auto':'smooth'})};
  R();
 }
 function hjProSpot(sc){
@@ -99,7 +128,7 @@ function hjRender(){
  // Vor dem Entfernen der Karte ablesen, sonst rutscht die Seite um ihre Höhe.
  const top=window.scrollY
  JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
- if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0)},300)}
+ if(view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0,HJ.s.pro0?'door':'all')},300)}
  const el=$('hview');if(!el)return;
  // Nachgeladene Daten zeichnen neu. Der Fokus bleibt auf derselben Karte.
  const td=el.querySelector('[data-td]:focus')?.dataset.td

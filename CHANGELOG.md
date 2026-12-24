@@ -61,6 +61,8 @@
 - Am Brett sieht man sofort, ob ein Zug stimmt: rotes Kreuz am Zielfeld bei einem falschen Zug, grünes Häkchen bei einem richtigen. Ist die Aufgabe gelöst, bleibt es stehen. Wer sie allein löst, bekommt Sterne.
 - Töne am Brett: Figuren setzen hörbar auf, und jede Schlag-Animation hat ihren eigenen Ton, vom Schnitt des Läufers über die Schritte der Bauernreihe bis zur Schockwelle des Königs. Abschalten kannst du sie in den Einstellungen und bei der Trainerwahl am Brett.
 - Eigene Figuren und Bretter: „Geschnitzt“ aus Ahorn und Nussbaum ist der neue Standard, dazu gibt es „Klar“ und „Bauernhain“ mit Leuten aus der Geschichte. Du wählst sie im Profil unter „Brett und Figuren“. Der bisherige fremde Figurensatz entfällt.
+- Wer die App zum ersten Mal öffnet, beginnt bei Gustav: der Brief, der erste Zug, dann sechs kleine Stellungen. Danach geht es direkt in Kapitel 1. Bisher startete man auf einer Übersicht und sah den Prolog nur, wenn man die Reise öffnete.
+- Das Profil ist von Anfang an offen. Nach der ersten Lernprobe steht nicht mehr „Alles geschafft“, sondern das erste Kapitel im Tagesplan.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

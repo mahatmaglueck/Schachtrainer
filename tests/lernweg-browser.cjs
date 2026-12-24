@@ -11,7 +11,8 @@ module.exports=async function path4(browser,out){
 }
 async function one(browser,out,width,height,theme,lang){
  const de=lang==='de',open=async(neu)=>{
-  seed({state:{lm:{},endg:{}},hero:neu?null:{xp:900,done:{dorf1:1,dorf2:2},pro:true,stgV:1,stg:99}})
+  seed({state:{lm:{},endg:{}},// Neuling, der den Prolog übersprungen hat. Den Anfang selbst prüft start-browser.cjs.
+   hero:neu?{xp:0,done:{},pro:1,stgV:1,stg:0}:{xp:900,done:{dorf1:1,dorf2:2},pro:true,stgV:1,stg:99}})
   const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'});p.errors=[];p.sent=[];p.next=MATE
   p.setDefaultTimeout(10000);p.on('pageerror',e=>p.errors.push(e.stack||e.message))
   await p.route('**/api/tactics/next**',r=>r.fulfill({json:p.next}));await p.route('**/api/tactics/result',r=>{p.sent.push(r.request().postDataJSON());r.fulfill({json:{rating:1000,delta:0}})})

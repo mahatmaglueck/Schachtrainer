@@ -338,8 +338,15 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 
 - Die Untertitel der Kacheln nennen das Lernziel: „Prüfe, ob du sicher schlagen kannst.“, „Übe ein bestimmtes Motiv.“, „Löse Stellungen aus deinen Partien noch einmal.“, „Erkenne das Motiv ohne Hinweis.“, „Untersuche deine Partie Zug für Zug.“ (`tile.goal.*`). Zusatzangaben wie „Ohne Wertung“, Fortschritt oder Fehlerart stehen als zweite Zeile (`.trMeta`) im selben Knopf. Reihenfolge, Gruppen, Freischaltungen und Ziele der Aktionen bleiben. Kein Text wird abgeschnitten.
 
-### Prolog und Rundgang
+### Der erste Besuch und der Prolog
 
+- **Wer neu ist, landet zuerst bei Gustav**, nicht auf einer Übersicht (`startCheck`). Drei Szenen auf „Heute“: der Brief, der erste Zug, das Angebot der Lernprobe. „Los geht’s“ startet sie direkt, „Später“ und „Überspringen“ führen auf „Heute“.
+- **Neu ist nur, wer nirgends eine Spur hat:** keine Reise, keine Partie, kein Trainingstag, keine Karte. Entschieden wird erst, wenn der Server den Spielstand geliefert hat. Antwortet er nicht, kommt der Prolog nicht. Links zu Partien und Nachbesprechungen haben Vorrang.
+- **Nach der Probe** öffnet sich „Heute“ mit der letzten Szene: Ergebnis, „Kapitel 1 beginnen“ und „Zum Tagesplan“. Bei höchstens einer richtigen Stellung steht dort keine Zahl, sondern dass der Trainer ganz vorn anfängt.
+- **Der erste Tag endet nicht mit der Probe.** Danach steht das erste Kapitel im Plan, unabhängig von der Lernzeit.
+- `HJ.s.pro0` heißt: Anfang gesehen, Schluss offen. `HJ.s.pro`: fertig oder übersprungen. Beide gelten auf allen Geräten. Wer nach dem Anfang zuerst in die Reise geht, sieht dort nur die letzte Szene.
+- Rundgang und Spielkonten gehören nicht zum ersten Besuch. Sie bleiben im vollständigen Prolog (Reisetagebuch) und für alle, die schon trainiert haben und die Reise zum ersten Mal öffnen.
+- Das Profil ist von Anfang an offen. Aktionstage erscheinen ab der ersten Partie.
 - Der Rundgangshinweis wählt die Seite mit Platz (über der unteren Navigation, auf dem Desktop unter der oberen), wird auf den sichtbaren Viewport begrenzt und bei Größenänderung neu gesetzt. Bei Platzmangel scrollt nur der Text, „Weiter“ und „Überspringen“ bleiben sichtbar.
 - Prolog-Karten und Rundgang sind benannte modale Dialoge mit Anfangsfokus, Tab-Falle und inertem Hintergrund (`hjProTrap`). Escape = Überspringen. Nach dem Schließen ist nichts mehr inert, der Fokus steht auf der Kapitelüberschrift.
 

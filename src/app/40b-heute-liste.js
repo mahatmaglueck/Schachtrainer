@@ -77,7 +77,8 @@ function tdBrief(tasks){
   out.push({id:'daily',art:me?{fen:tdFen(D.p.fen,[u]),flip:D.p.fen.split(' ')[1]==='w',last:u}:{ic:'puzzle'},done:!!me?.ok,t:stT(['Tagesrätsel','Daily puzzle']),r:me?me.ok?T('today.solved',{t:soFmt(me.ms)})+(me.help?' · '+T('today.help'):''):stT(['Nicht gelöst','Not solved']):'≈ '+D.p.rating,s:me?me.ok?'':T('today.failed'):T('today.same'),
    main:me?stT(['Nochmal ansehen','Review again']):stT(['Jetzt lösen','Solve now']),go:me?soReview:soDaily,body:board.length?`<h4>${esc(T('today.board'))}</h4>`+soBoardHTML(board):''})
  }
- for(const c of hjSideOpen().filter(c=>c.nar&&!narHave(c)))if(!tasks.some(t=>t.nar===c.id&&!t.done))
+ // Aktionstage versteht erst, wer angekommen ist: ab der ersten Partie.
+ if(stage>=1)for(const c of hjSideOpen().filter(c=>c.nar&&!narHave(c)))if(!tasks.some(t=>t.nar===c.id&&!t.done))
   out.push({id:'nar-'+c.id,art:{scene:c.steps[0].k},t:HL(c,'t'),r:tdLeft(narLeft(c)),s:stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']),main:T('today.tostory'),go:()=>{HJ.open=c.id;goTab('held')}})
  if(stage>=2){
   const e=epTasks()[0]

@@ -530,6 +530,8 @@ function tacB(){
   }
   if(TC.p.lp.free||TC.p.lp.rule!=null)return goTab('train')
   const task=tdPlan().tasks.find(t=>t.action==='lp')
+  // Nach der Lernprobe steht der Plan auf „Heute“.
+  if(TC.done&&c.probe&&task?.done)return goTab('heute')
   if(!TC.done||!task||task.done)return goTab('train')
   return lpLaunch(task)
  }
