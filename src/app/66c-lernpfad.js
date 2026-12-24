@@ -13,8 +13,8 @@ function lwSteps(rep){
  return[
   {k:'open',h:T('theme.opening'),t:trRaw(r.line.name),n:known,m:parts.length,art:tdTaskArt({action:'opening',lesson:{rep,side:r.side,count:parts[0]}}),go:()=>olStart(olSpec(rep)||{rep,count:parts[parts.length-1],stage:'recall',review:true,mentor:coach().id})},
   {k:'tac',h:T('sub.tactics'),t:T(LP_SKILLS[x.skill-1].label),n:tac,m:LW_CARDS,art:artSkill(x.skill),go:()=>lpFree(x.skill,true)},
-  {k:'plan',h:T('tv.net.mid'),t:T('bs.'+x.bs),n:HJ.s.lw?.[x.bs]?1:0,m:1,art:{fen:bsOf(x.bs).fen+' w - - 0 1',flip:r.side==='b'},go:(back=T('tab.train'))=>bsOpen(x.bs,{back,done:quiet=>quiet||lwPaint(rep,2)})},
-  {k:'end',h:T('theme.endgame'),t:trRaw(end.t),n:solved?1:0,m:1,art:{fen:end.fen},go:()=>tdGo({action:'end',eg:x.eg})}
+  {k:'plan',h:T('tv.net.mid'),t:T('bs.'+x.bs),n:HJ.s.lw?.[x.bs]?1:0,m:1,art:{...bsArt(x.bs),flip:r.side==='b'},go:(back=T('tab.train'))=>bsOpen(x.bs,{back,done:quiet=>quiet||lwPaint(rep,2)})},
+  {k:'end',h:T('theme.endgame'),t:trRaw(end.t),n:solved?1:0,m:1,art:{fen:end.fen,zoom:1},go:()=>tdGo({action:'end',eg:x.eg})}
  ].map(s=>({...s,rep,done:s.n>=s.m}))
 }
 const lwWhy=s=>T('lw.'+s.rep+'.'+s.k)
@@ -28,9 +28,9 @@ function lwAdvice(){
  return null
 }
 const lwDone=rep=>lwSteps(rep).filter(s=>s.done).length
-const lwCard=()=>{const n=REP.reduce((s,_,i)=>s+lwDone(i),0);return{id:'lernpfad',art:{fen:BS[1].fen+' w - - 0 1'},t:T('lw.t'),r:n?T('path.count',{n,m:REP.length*4}):T('lw.sub'),go:()=>lwPage()}}
+const lwCard=()=>{const n=REP.reduce((s,_,i)=>s+lwDone(i),0);return{id:'lernpfad',art:{ic:'steps'},t:T('lw.t'),r:n?T('path.count',{n,m:REP.length*4}):T('lw.sub'),go:()=>lwPage()}}
 function lwPage(){
- const w=hjPage('lwW',esc(T('lw.t')),`<p class="hint">${esc(T('lw.why'))}</p><ul class="miList lwList">${REP.map((r,i)=>{const n=lwDone(i);return`<li>${lwSteps(i)[0].art?tdArt(lwSteps(i)[0].art):''}<div><h3>${esc(trRaw(r.line.name))}</h3><small>${esc(trRaw(r.side==='b'?'Schwarz':'Weiß')+' · '+T('path.count',{n,m:4}))}</small><span class="miBar" aria-hidden="true"><i data-ui="width" style="--ui-width:${n*25}%"></i></span></div><button type="button" class="btn" data-lw="${i}" aria-label="${esc(T('lw.open')+': '+trRaw(r.line.name))}">${esc(T('lw.open'))}</button></li>`}).join('')}</ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron','tdRight')}</button></p>`,null,T('tab.train'))
+ const w=hjPage('lwW',esc(T('lw.t')),`<p class="hint">${esc(T('lw.why'))}</p><ul class="miList lwList">${REP.map((r,i)=>{const n=lwDone(i);return`<li>${lwSteps(i)[0].art?tdArt(lwSteps(i)[0].art):''}<div><h3>${esc(trRaw(r.line.name))}</h3><small>${esc(trRaw(r.side==='b'?'Schwarz':'Weiß')+' · '+T('path.count',{n,m:4}))}</small><span class="miBar" aria-hidden="true"><i data-ui="width" style="--ui-width:${n*25}%"></i></span></div><button type="button" class="btn" data-lw="${i}" aria-label="${esc(T('lw.open')+': '+trRaw(r.line.name))}">${esc(T('lw.open'))}</button></li>`}).join('')}</ul><p class="trMore"><button type="button" class="pvlink" id="lwBs">${esc(T('bs.t'))} ${icon('chevron','tdRight')}</button></p>`,null,trFrom())
  w.querySelector('#lwBs').onclick=()=>bsPage(T('lw.t'))
  w.querySelectorAll('[data-lw]').forEach(b=>b.onclick=()=>lwOpen(+b.dataset.lw))
 }

@@ -170,11 +170,11 @@
 .tdNow .tdsay{background:none;padding:0;min-width:0;border-radius:0}.tdNow .tdsay:before{display:none}
 .tdTitle{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-3)}.tdTitle .tdmin{font-size:var(--fs-s)}.tdNow .tdsay{flex:1}.tdNow h4{margin:0;font-size:var(--fs-l);font-weight:var(--fw-b);line-height:1.3;overflow-wrap:anywhere}.tdNow .tdsay p{color:var(--mute);font-size:var(--fs-s)}
 #tdcoachname{display:flex;align-items:center;gap:var(--sp-1);padding:0;background:none;color:var(--acc);font-size:var(--fs-s);font-weight:var(--fw-m);border:0;cursor:pointer;text-align:left}
-:is(#today,#spside) :is(.tdPager,.tdNews) .btn{min-height:44px}
+:is(#today,#spside,#trAllW) :is(.tdPager,.tdNews) .btn{min-height:44px}
 #today #tdgo{min-height:48px;margin-top:var(--sp-3);color:var(--action-ink);background:var(--action);border:0}
 [aria-expanded="true"]>.tdDown{transform:rotate(180deg)}
 .tdNews{display:flex;gap:var(--sp-3);background:var(--card);border-radius:var(--r-l);padding:var(--sp-4);box-shadow:var(--sh-1)}.tdNews .tdFace{flex:0 0 52px;height:52px;border-radius:50%;background-size:cover}.tdNews p{margin:0}
-:is(#today,#spside) .tdtx{overflow-wrap:anywhere;hyphens:auto}
+:is(#today,#spside,#trAllW) .tdtx{overflow-wrap:anywhere;hyphens:auto}
 #today .tdreise b{font-family:var(--font-story);font-weight:var(--fw-r);font-size:var(--fs-2xl)}
 #today .tdreise{width:100%;color:var(--art-amber91b);min-height:120px;padding:var(--sp-4);justify-content:end;align-items:flex-start;border-radius:var(--r-l)}
 @media(max-width:850px){
@@ -645,7 +645,6 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 /* Trainieren: eine Empfehlung mit Bild und Grund, die Auswahl darunter ist leiser */
 .trAdvice{grid-template-columns:120px minmax(0,1fr) minmax(0,260px)}.trAdvice .tdArt{width:120px;height:120px;min-height:0;aspect-ratio:auto;border-radius:var(--r-l);overflow:hidden}
 .trAdvice h3{overflow-wrap:anywhere;hyphens:auto}.trDue{display:block;margin-top:var(--sp-1);color:var(--acc);font-weight:var(--fw-b);font-size:var(--fs-s)}.trBy{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-s)}.trAdvice .trBy{margin:0 0 var(--sp-1)}.trFace{flex:0 0 28px;height:28px;border-radius:50%;background-size:cover;background-position:50% 12%}
-.trAdvice~#trainingFree .tdCard:not(:hover,:focus-visible) :is(.tdArt .mb,.tdPic){opacity:.8;filter:saturate(.7)}
 @media(max-width:760px){.trAdvice{grid-template-columns:104px minmax(0,1fr)}.trAdvice .tdArt{width:104px;height:104px}}
 /* Kapitel: Der Schritt der Szene bleibt am unteren Rand, solange man liest */
 .hjsc.cur .hjbtns{position:sticky;bottom:0;z-index:2;margin:var(--sp-3) calc(var(--sp-1) * -3.5) 0;padding:var(--sp-3) calc(var(--sp-1) * 3.5);background:linear-gradient(transparent,var(--surf) 12px)}
@@ -672,3 +671,8 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 .lwSteps p{margin:var(--sp-1) 0 0}.lwSteps h3 svg,.lwAll svg{width:1em;height:1em;color:var(--ok);margin-right:var(--sp-1);vertical-align:-.1em}.lwSteps [aria-current]{outline:2px solid var(--gold);outline-offset:-2px}.lwAll{margin:var(--sp-3) 0 0;font-weight:var(--fw-b)}
 /* Grundsätze zu eigenen Fehlern (66d-grundsatz.js) */
 .grCo{margin-top:var(--sp-4)}.grCo p{margin:0}.miList .miGr{color:var(--ink)}
+.geRule p b{display:block;font-size:var(--fs-l)}.geRule small{display:block;color:var(--mute);font-size:var(--fs-s)}
+.geMore{display:flex;justify-content:space-between;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;padding:0 var(--sp-1);background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;text-align:left}.geMore .ic{width:20px;height:20px;flex:none}#geExtra{display:grid;gap:var(--sp-3)}#geExtra[hidden]{display:none}
+/* Trainieren: Ausschnitte statt kleiner ganzer Bretter, drei Karten zur Wahl */
+.tdArt .mb.z4{grid-template-rows:repeat(4,minmax(0,1fr));grid-template-columns:repeat(4,minmax(0,1fr))}.tdArt .mb.z5{grid-template-rows:repeat(5,minmax(0,1fr));grid-template-columns:repeat(5,minmax(0,1fr))}.tdArt .mb.z6{grid-template-rows:repeat(6,minmax(0,1fr));grid-template-columns:repeat(6,minmax(0,1fr))}.tdArt .mb.z7{grid-template-rows:repeat(7,minmax(0,1fr));grid-template-columns:repeat(7,minmax(0,1fr))}
+#trPick{margin-top:var(--sp-5)}#trAll{margin-top:var(--sp-4)}

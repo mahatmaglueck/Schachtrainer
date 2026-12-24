@@ -5,6 +5,28 @@ function miniBoard(fen,flip,last){
   h+=`<i class="${(f+r)%2?'l':'d'}${lm?' lm':''}">${p?`<b class="${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</b>`:''}</i>`}
  return `<div class="mb">${h}</div>`;
 }
+/* Ausschnitt für kleine Karten: vier mal vier Felder dort, wo es passiert, damit man die Figuren erkennt.
+   Mit letztem Zug liegt er um dessen Ziel und bevorzugt die Mitte. Ohne ihn, etwa im Endspiel, passen alle Figuren hinein. */
+function miniZoom(fen,flip,last){
+ const B=parse(fen.split(' ')[0]),at=[],need=[]
+ for(let r=0;r<8;r++)for(let f=0;f<8;f++)if(B[sqn(f,r)])at.push([f,r])
+ if(!last&&at.length<=6)need.push(...at)
+ const span=i=>need.length?Math.max(...need.map(x=>x[i]))-Math.min(...need.map(x=>x[i]))+1:0,n=Math.max(4,span(0),span(1))
+ if(n===8)return miniBoard(fen,flip,last)
+ const sq=s=>s?.[0]?[s.charCodeAt(0)-97,+s[1]-1]:null,to=sq(last?.slice(2,4)),from=sq(last?.slice(0,2)),mid=(8-n)/2
+ let best=null
+ for(let f0=0;f0<=8-n;f0++)for(let r0=0;r0<=8-n;r0++){
+  const has=x=>!!x&&x[0]>=f0&&x[0]<f0+n&&x[1]>=r0&&x[1]<r0+n
+  const score=at.filter(has).reduce((s,x)=>s+(x[1]>1&&x[1]<6?2.5:1),0)+(has(to)?9:0)+(has(from)?3:0)+(need.every(has)?20:0)-(Math.abs(f0-mid)+Math.abs(r0-mid))/10
+  if(!best||score>best[0])best=[score,f0,r0]
+ }
+ let h=''
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+  const r=best[2]+(flip?y:n-1-y),f=best[1]+(flip?n-1-x:x),s=sqn(f,r),p=B[s],lm=last&&(last.slice(0,2)==s||last.slice(2,4)==s)
+  h+=`<i class="${(f+r)%2?'l':'d'}${lm?' lm':''}">${p?`<b class="${p==p.toUpperCase()?'w':'b'} p${p.toLowerCase()}">${G[p.toLowerCase()]+VS}</b>`:''}</i>`
+ }
+ return`<div class="mb z${n}">${h}</div>`
+}
 function showPly(l){
  let def=1;DATA[W].lines.forEach(o=>{if(o===l)return;let p=0;while(p<o.uci.length&&p<l.uci.length&&o.uci[p]==l.uci[p])p++;def=Math.max(def,p+1)});
  return Math.min(l.uci.length,Math.max(def,6));

@@ -75,11 +75,11 @@ function spNext(){
  if(!now)return null
  const at=HCH.findIndex(c=>c.steps.includes(now)),steps=HCH.slice(at).flatMap(c=>c.steps),duel=steps.slice(steps.indexOf(now)).find(s=>s.task.type==='duel'&&!HJ.s.done[s.k])
  const c=duel&&allOpp().find(x=>x.id===duel.task.bot)
- return c?{c,duel,ch:HCH[at],no:at+1}:null
+ return c?{c,duel,now:duel===now,ch:HCH[at],no:at+1}:null
 }
-// Großes Bild statt Startkachel. Es führt in die Reise, genau an die Stelle, an der man ist.
+// Großes Bild statt Startkachel. Ist das Duell dran, beginnt es hier. Fehlt noch ein Stück Geschichte, führt es in die Reise.
 function spHero(n){
- return`<button type="button" class="tdreise spHero" data-sp="next" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 10%,var(--art-sky8a230) 88%),url('${esc(HJ_IMG+n.duel.k)}.jpg')"><small>${esc(T('sp.next'))}</small><b>${esc(n.c.n)}</b><i>${esc(HJT('chapter')+' '+n.no+' · '+HL(n.ch,'t'))}</i><span class="btn pri">${esc(spS('Zur Reise','To the journey'))} ${icon('chevron','tdRight')}</span></button>`
+ return`<button type="button" class="tdreise spHero" data-sp="next" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 10%,var(--art-sky8a230) 88%),url('${esc(HJ_IMG+n.duel.k)}.jpg')"><small>${esc(T('sp.next'))}</small><b>${esc(n.c.n)}</b><i>${esc(HJT('chapter')+' '+n.no+' · '+HL(n.ch,'t'))}</i><span class="btn pri">${esc(n.now?T('sp.duel',{n:n.c.n}):spS('Zur Reise','To the journey'))} ${icon('chevron','tdRight')}</span></button>`
 }
 function spCard(){
  const next=spNext()
@@ -223,7 +223,7 @@ function spPaint(){const el=$('scur'),st=$('spsetup');if(!el||!st)return;try{spS
   if(key&&!st.contains(document.activeElement))st.querySelector(key)?.focus({preventScroll:true})
  }else{st.innerHTML='';el.innerHTML=spCard();spBindCard(el)}}
 function spBindCard(el){el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;
- SPV.back=null;if(k=='next'){const n=spNext();if(n)hjStory(n.ch.id)}else if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
+ SPV.back=null;if(k=='next'){const n=spNext();if(n)n.now?hjDuel(n.duel,false,true):hjStory(n.ch.id)}else if(k=='resume')spResume();else if(k=='setup')spSetup(null);else if(k=='reise')goTab('held');
  else if(k=='quick'){const c=spOpp(b.dataset.spc);if(spOk(c))spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc))}})}
 function spBindSetup(st){const d=SPV.d,keep=a=>{spRender();const x=$('spsetup').querySelector(a);if(x)x.focus()};
  st.querySelectorAll('[data-spcol]').forEach(b=>b.onclick=()=>{d.col=b.dataset.spcol;keep(`[data-spcol="${d.col}"]`)});

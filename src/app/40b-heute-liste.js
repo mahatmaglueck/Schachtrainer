@@ -10,7 +10,8 @@ function tdRun(go){TDL.run=true;go()}
 /* ---------- Vorschaubild: echte Stellung, Figur, Szene oder Zeichen ---------- */
 function tdFen(start,ucis){const g=new Chess();if(start)g.load(start);for(const u of ucis)if(!mvUci(g,u))break;return g.fen()}
 function tdArt(a){
- if(a.fen)return `<span class="tdArt" aria-hidden="true">${miniBoard(a.fen,a.flip,a.last)}</span>`
+ // Übungen zeigen einen Ausschnitt, Partien das ganze Brett.
+ if(a.fen)return `<span class="tdArt" aria-hidden="true">${(a.zoom?miniZoom:miniBoard)(a.fen,a.flip,a.last)}</span>`
  // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
  if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
  if(a.scene)return `<span class="tdArt tdPic${a.shade?' tdShade':''}${a.lock?' tdLock':''}" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true">${a.lock?icon('lock'):''}</span>`
@@ -20,13 +21,13 @@ function tdArt(a){
 /* Bilder für Übungen: immer eine Stellung, die dort wirklich vorkommt. Der Gegner hat gerade gezogen, du bist dran. */
 function artRow(row){
  const first=row[2].split(' ')[0]
- return{fen:tdFen(row[1],[first]),flip:row[1].split(' ')[1]==='w',last:first}
+ return{fen:tdFen(row[1],[first]),flip:row[1].split(' ')[1]==='w',last:first,zoom:1}
 }
 const artSkill=(id,k=0)=>artRow(LP_DECK[id][k]||LP_DECK[id][0])
 const artCard=c=>{const row=LP_DECK[c.id]?.find(r=>r[0]===c.key);return row?artRow(row):artSkill(16)}
 const artTheme=(theme,k)=>artSkill({hangingPiece:8,mateIn1:9,mateIn2:20,mateIn3:37,backRankMate:19,fork:16,pin:18,skewer:26,discoveredAttack:27,doubleCheck:28,trappedPiece:29,deflection:33}[theme]||16,k)
 // „Schlagen oder warten?“: der Turm auf a4 zwischen zwei Bauern
-const ART_TAKE={fen:'6k1/1p6/n7/1p6/R7/8/8/6K1 w - - 0 1'}
+const ART_TAKE={fen:'6k1/1p6/n7/1p6/R7/8/8/6K1 w - - 0 1',last:'b6b5',zoom:1}
 // Dieselbe Stellung, mit der die Faustregel beginnt
 function artRule(i){
  const t=lpRuleTask(i)
@@ -43,11 +44,11 @@ function tdGroup(id,title,items,few,note){
 
 /* ---------- Dein Training: die Aufgaben nach der nächsten ---------- */
 function tdTaskArt(t){
- if(t.action==='opening'){const l=REP[t.lesson?.rep]?.line,n=Math.min(l?.uci.length||0,2*(t.lesson?.count||3)-(t.lesson?.side==='b'?0:1));if(n)return{fen:l.fen[n],flip:t.lesson.side==='b',last:l.uci[n-1]}}
- if(t.action==='end'){const e=ENDG.find(x=>x.id===t.eg);if(e)return{fen:e.fen}}
+ if(t.action==='opening'){const l=REP[t.lesson?.rep]?.line,n=Math.min(l?.uci.length||0,2*(t.lesson?.count||3)-(t.lesson?.side==='b'?0:1));if(n)return{fen:l.fen[n],flip:t.lesson.side==='b',last:l.uci[n-1],zoom:1}}
+ if(t.action==='end'){const e=ENDG.find(x=>x.id===t.eg);if(e)return{fen:e.fen,zoom:1}}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)return{scene:a.k}}
  if(t.action==='nar')return{face:'gustav'}
- if(t.action==='again'){const x=studyAgainDue()[0];if(x)return{fen:x.fen,flip:x.fen.split(' ')[1]==='b'}}
+ if(t.action==='again'){const x=studyAgainDue()[0];if(x)return{fen:x.fen,flip:x.fen.split(' ')[1]==='b',zoom:1}}
  if(t.action==='probe')return artSkill(LP_PLACE[0][0])
  if(t.action==='study')return ART_TAKE
  if(t.action==='lp'&&t.cards?.length)return artCard(t.cards[Math.min(t.solved||0,t.cards.length-1)])
@@ -176,7 +177,7 @@ function tdShelfOpen(root,pos){
 /* ---------- Karte auf ganzer Seite ---------- */
 function tdZoomPaint(x){
  const html=`<button type="button" class="btn" id="tdZoomBack">${icon('chevron','tdLeft')} ${esc(T('tab.today'))}</button>
- <div class="tdZoomIn">${tdArt(x.art)}<div class="tdZoomTx"><h3 id="tdZoomH" tabindex="-1">${esc(x.t)}</h3>${x.r?`<p class="tdZoomR">${esc(x.r)}</p>`:''}${x.s?`<p>${esc(x.s)}</p>`:''}
+ <div class="tdZoomIn">${tdArt({...x.art,zoom:0})}<div class="tdZoomTx"><h3 id="tdZoomH" tabindex="-1">${esc(x.t)}</h3>${x.r?`<p class="tdZoomR">${esc(x.r)}</p>`:''}${x.s?`<p>${esc(x.s)}</p>`:''}
  ${x.main?`<button type="button" class="btn pri" id="tdZoomGo">${esc(x.main)}</button>`:''}${x.body?`<div class="tdZoomBody">${x.body}</div>`:''}</div></div>`
  // Unveränderter Inhalt bleibt stehen, damit Nachladen weder Fokus noch Eingabe stört.
  if(TDL.html!==html){TDL.html=html;$('tdZoom').innerHTML=html}

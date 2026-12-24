@@ -35,6 +35,8 @@ function bsHeld(g){
  return best
 }
 const bsOf=k=>BS.find(b=>b.k===k)
+// Als Bild nur die Bauern: Genau darum geht es, und die Karte ist nicht zu verwechseln.
+const bsArt=k=>({fen:bsOf(k).fen.replace(/[^p\d/]/gi,'1')+' w - - 0 1'})
 // Nach der Partie merken, wie oft und mit welchem Ergebnis. Grundlage für „In deinen Botpartien“.
 function bsCount(g,won){
  const s=bsHeld(g);if(!s)return null
@@ -48,8 +50,8 @@ async function bsLoad(k){
  try{const r=await api('/api/gm/struct/'+k);return r?.n?BS_GM[k]={...r,at:Date.now()}:null}catch(e){stErr(e);return null}
 }
 const bsMine=k=>{const c=HJ.s.bs?.[k];return c?T('bs.mine',{n:c.n,w:c.w}):''}
-function bsPage(back=T('tab.train')){
- const w=hjPage('bsW',esc(T('bs.t')),`<p class="hint">${esc(T('bs.why'))}</p><ul class="miList bsList">${BS.map(b=>`<li>${tdArt({fen:b.fen+' w - - 0 1'})}<div><h3>${esc(T('bs.'+b.k))}</h3><small>${esc(T('bs.from',{o:trRaw(REP[b.rep].line.name)}))}</small>${bsMine(b.k)?`<small>${esc(bsMine(b.k))}</small>`:''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan')+': '+T('bs.'+b.k))}">${esc(T('bs.plan'))}</button></li>`).join('')}</ul>`,null,back)
+function bsPage(back=trFrom()){
+ const w=hjPage('bsW',esc(T('bs.t')),`<p class="hint">${esc(T('bs.why'))}</p><ul class="miList bsList">${BS.map(b=>`<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.'+b.k))}</h3><small>${esc(T('bs.from',{o:trRaw(REP[b.rep].line.name)}))}</small>${bsMine(b.k)?`<small>${esc(bsMine(b.k))}</small>`:''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan')+': '+T('bs.'+b.k))}">${esc(T('bs.plan'))}</button></li>`).join('')}</ul>`,null,back)
  w.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>bsOpen(b.dataset.bs))
 }
 /* Eine Struktur: Stellung, Kennzeichen, je ein Plan für beide Seiten, dann Bilanz und Partien. home: wohin eine nachgespielte Partie zurückführt, done: nach dem Schließen. */

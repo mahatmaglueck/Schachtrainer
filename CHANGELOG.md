@@ -49,8 +49,8 @@
 - Warnt dich deine Lehrperson in der Partie, bleibt das Brett frei. Die Warnung steht daneben oder darunter, „Zurücknehmen“ ist die erste Wahl.
 - Im Prolog stehen Buchstaben und Zahlen wieder genau an ihren Feldern. Sprechblasen am Brett brechen um, statt am Handy abgeschnitten zu werden.
 - Großmeisterpartien laden auch, wenn die FIDE nicht antwortet. Die Großmeister stammen dann aus den Partien, Land und Jahrgang folgen mit der Liste. Partien mit Fehlerzeichen wie „?!“ gehen nicht mehr verloren.
-- Faustregeln stellen eine Frage zur Stellung und verraten das Zielfeld erst beim zweiten Tipp. Mehrere gute Züge zählen.
-- Nach jeder gelösten Faustregel steht, warum der Zug hilft und wann die Regel nicht gilt. Bei einem Fehlversuch bleibt die Aufgabe sichtbar.
+- Grundsätze stellen eine Frage zur Stellung und verraten das Zielfeld erst beim zweiten Tipp. Mehrere gute Züge zählen.
+- Nach jeder gelösten Aufgabe zu einem Grundsatz steht, warum der Zug hilft und wann die Regel nicht gilt. Bei einem Fehlversuch bleibt die Aufgabe sichtbar.
 - Die Lernprobe öffnet mit einem Klick die erste Stellung und nennt ihr Ziel.
 - Die Elo erscheint erst nach der ersten gewerteten Partie. Über dem Brett und in der Sprechblase steht dieselbe Lehrperson. „Überspringen“ bricht auf dem Handy nicht mehr mitten im Wort um.
 - Reise: „Vorlesen“ spielt eine Szene Absatz für Absatz ab und hebt den gelesenen Absatz hervor. Hauptgeschichte, Winter-Saison, Narrenkalender und Prolog sind aufgenommen, mit eigenen Stimmen für den Erzähler, die Lehrpersonen und die sechs Gegner. Nur auf Deutsch, die Stimmen sind mit ElevenLabs erzeugt.
@@ -73,7 +73,7 @@
 - „Spielen“ auf der Karte eines Gegners führt direkt ans Brett. Farbe und Bedenkzeit stehen darunter und lassen sich dort ändern.
 - Der Rückweg führt dorthin, woher du kamst: aus einer Partie und ihrer Analyse nach „Heute“, nach „Spielen“ oder nach einem Duell zurück ins Kapitel.
 - Nach einer Partie siehst du eine Karte statt vieler Stimmen: Ergebnis mit dem Gesicht deines Gegners, Elo, ein Wort deines Trainers und ein goldener Knopf mit dem nächsten Schritt. Das sind die Schlüsselmomente der Partie, nach einem gewonnenen Duell geht die Geschichte weiter. Die drei Symbole ohne Beschriftung und die Meldung über dem Brett entfallen.
-- „Trainieren“ beginnt mit einer Empfehlung deines Trainers: was, warum und ein Knopf. Zuerst kommt, was dir schwerfiel oder fällig ist, dann ein eigener Partiefehler, dann eine belegte Schwäche, sonst neuer Stoff. Die übrige Auswahl steht ruhiger darunter.
+- „Trainieren“ beginnt mit einer Empfehlung deines Trainers: was, warum und ein Knopf. Zuerst kommt, was dir schwerfiel oder fällig ist, dann ein eigener Partiefehler, dann eine belegte Schwäche, sonst neuer Stoff.
 - In der Reise bleibt der nächste Schritt eines Kapitels am unteren Rand sichtbar, solange du liest.
 - Dein Profil zeigt zuerst, was du geschafft hast, und darunter die nächste Aufgabe aus deinem Tagesplan.
 - Behoben: „Profil“ und „Spielen“ öffneten sich mitten auf der Seite, wenn man vorher gescrollt hatte.
@@ -83,6 +83,12 @@
 - Neu unter „Trainieren“: Lernpfad. Zu jeder Eröffnung deines Repertoires gehören eine Taktik, ein Plan fürs Mittelspiel und ein Endspiel. Sitzt eine Eröffnung, empfiehlt dir der Trainer, was darauf aufbaut.
 - Grundsätze aus deinen Fehlern: Nach einer Partie mit Trainer nennt er dir höchstens zwei Grundsätze, gegen die du klar verstoßen hast. Du übst sie an deiner eigenen Stellung und an einer neuen. Vor der nächsten Partie erinnert er dich daran, und nach drei Partien ohne denselben Fehler sagt er es dir auch.
 - „Trainieren“ ist nach Themen geordnet: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Freie Übungen stehen bei ihrem Thema, dazu „Übungspartien“ mit Vorgabe. Bisher folgte jede Reihe einer anderen Ordnung.
+- „Trainieren“ ist übersichtlicher: eine Empfehlung, drei Karten passend zu deiner Spielstärke und deinen offenen Aufgaben, alles Weitere unter „Alle Übungen“. Gesperrt ist nichts.
+- Karten zeigen bei Übungen einen Ausschnitt mit großen Figuren statt eines winzigen Bretts. Themen haben ein eigenes Zeichen, Bauernstrukturen zeigen nur die Bauern.
+- Die Karte nach der Partie sagt nur noch eine Sache: den wichtigsten Grundsatz und was passiert ist. Der goldene Knopf öffnet genau diese Stellung. Vergleich mit Großmeistern, Bauernstruktur und der zweite Grundsatz stehen unter „Mehr zu dieser Partie“.
+- „Spielen“: Ist das Duell deiner Reise dran, startet der goldene Knopf es sofort. Fehlt noch ein Stück Geschichte, führt er wie bisher dorthin.
+- Ein Name je Sache: „Faustregeln“ heißen jetzt überall „Grundsätze“.
+- Ein Tipp auf einen Reiter öffnet den Bereich immer von vorn. Zur selben Karte führt „Zurück“.
 - Neu: „Deine Fehler“ sammelt Stellungen aus deinen ausgewerteten Partien nach Art, zum Beispiel „Figur ungedeckt stehen lassen“. Leichte kommen zuerst. Behoben ist ein Fehler, wenn du den besseren Zug allein findest, und du siehst, wie viele noch offen sind. Ab fünf Versuchen steht deine Stärke je Fehlerart dabei.
 - Endspiele: Tipps und das Urteil „Gewinn verschenkt“ stimmen jetzt auf jedem Gerät. Dame, Turm, zwei Türme und Bauer gegen König sind vollständig ausgerechnet statt geschätzt. Auf langsamen Geräten konnte der Tipp bisher Umwege gehen oder den Gewinn verpassen. Der Gegner wehrt sich dort so lange wie möglich.
 - Behoben: Beim „Remis halten“ galt die Stellung schon als verloren, wenn der Gegner umwandelte, auch wenn du die neue Dame sofort schlagen konntest.

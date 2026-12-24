@@ -51,6 +51,17 @@ function grRule({fen,pre='',mine,best,reply='',ply=99,mated=false}){
  return null
 }
 const grText=i=>T('lp.rule'+i)
+// Was in dieser Partie passiert ist, in einem Satz. Den besseren Zug verrät er nicht, den findet man gleich selbst.
+function grSay(i,x){
+ const g=new Chess(x.fen);if(!mvUci(g,x.pre))return ''
+ const a=new Chess(g.fen()),b=new Chess(g.fen()),m=mvUci(a,x.mine),w=mvUci(b,x.best),o={n:Math.floor(x.ply/2)+1,m:de(m.san),o:de(uciSan(new Chess(x.fen),x.pre))}
+ if(i===2){
+  if(w?.captured&&!m.captured&&!b.moves({verbose:true}).some(r=>r.to===w.to))return T('gr.s2b',{...o,s:w.to})
+  const hit=x.reply&&mvUci(new Chess(a.fen()),x.reply)
+  return T('gr.s2',{...o,s:hit?.captured?hit.to:m.to})
+ }
+ return T('gr.s'+i,o)
+}
 const grState=()=>{const S=HJ.s.gr||={};S.g||=0;S.r||={};return S}
 // Nach jedem bewerteten eigenen Zug: Verstoß an der Partie merken
 function grNote(g,last){
@@ -61,13 +72,14 @@ function grNote(g,last){
  const pre=u(h[ply-1]),mine=u(m),opp=side==='w'?'b':'w',mated=isMateFor(last.b,opp)
  const i=grRule({fen:last.fb,pre,mine,best:last.best,reply:last.b.best||'',ply,mated})
  if(i==null)return
- ;(g.__gr||=[]).push({i,ply,d:last.drop,san:m.san,x:{fen:x.fen(),pre,best:last.best,mine,ply,t:mated?'mated':isMateFor(last.a,side)?'mate':[1,2,6,12].includes(i)?'hang':'other',opp:curChar().n,day:hjToday()}})
+ ;(g.__gr||=[]).push({i,ply,d:last.drop,san:m.san,x:{fen:x.fen(),pre,best:last.best,mine,reply:last.b.best||'',ply,t:mated?'mated':isMateFor(last.a,side)?'mate':[1,2,6,12].includes(i)?'hang':'other',opp:curChar().n,day:hjToday()}})
 }
 // Nach der Partie: höchstens zwei Grundsätze, die teuersten zuerst. Zurückgenommene Züge zählen nicht.
 function grEnd(g){
  const u=x=>x.from+x.to+(x.promotion||''),h=g.history({verbose:true}),sum=new Map(),S=grState()
  for(const e of g.__gr||[])if(h[e.ply]&&u(h[e.ply])===e.x.mine){
-  const r=sum.get(e.i)||{i:e.i,d:0,x:[]};if(r.x.some(y=>y.ply===e.ply))continue
+  const r=sum.get(e.i)||{i:e.i,d:0,max:0,say:'',x:[]};if(r.x.some(y=>y.ply===e.ply))continue
+  if(e.d>r.max){r.max=e.d;r.say=grSay(e.i,e.x)}
   r.d+=e.d;r.x.push(e.x);sum.set(e.i,r)
  }
  if((CO.stats?.acc.length||0)<5&&!sum.size)return{top:[],kept:null}
@@ -94,10 +106,15 @@ function grOpen(){
  return Object.keys(S.r).map(Number).filter(i=>i>=0&&i<22&&!S.r[i].ok&&S.r[i].day>=hjToday(GR_DAYS)&&grSteps(i).some(s=>!s.done))
   .sort((a,b)=>S.r[b].g-S.r[a].g||S.r[b].d-S.r[a].d)
 }
-const grFact=top=>top.length>1?T('gr.two',{a:grText(top[0].i),b:grText(top[1].i)}):T('gr.one',{r:grText(top[0].i)})
 function grAdvice(){
  const i=grOpen()[0];if(i==null)return null
  return{id:'advice',art:mistArt(grState().r[i].x[0]),t:grText(i),why:T('gr.why'),go:()=>grPage(i)}
+}
+// Eine eigene Stellung oder, ohne x, die Aufgabe zur Regel. Gemeinsamer Start für Seite und Ergebniskarte.
+function grStart(i,x){
+ const back=TR.game
+ trainingLaunch({go:()=>{if(!x)return lpExample(i);TC.inject=null;TC.mt=null;TC.p=null;TC.own={t:x.t,list:[x],i:0};ls.set('ot-lsub','taktik');if(view==='taktik')tacOpen();else guard(()=>setView('taktik'))}})
+ if(back){TR.game=back;trainingBar(view)}
 }
 /* Der Trainer nennt den Grundsatz, dann kommen die eigenen Stellungen und zuletzt eine frische Übung. Golden ist der nächste Schritt. */
 function grPage(i,back=T('tab.train')){
@@ -110,7 +127,7 @@ function grPage(i,back=T('tab.train')){
  const w=hjPage('grW',esc(grText(i)),`<div class="geCo grCo"><span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span><p>${esc(T('gr.intro'))} ${esc(T('lp.mind',{t:T('lp.limit'+i)}))}</p></div><ol class="miList lwSteps">${steps.map(li).join('')}</ol>${more!=null?`<p class="trMore"><button type="button" class="pvlink" id="grMore">${esc(grText(more))} ${icon('chevron','tdRight')}</button></p>`:''}`,null,back)
  w.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{
   const s=steps[+b.dataset.gr];pgClear();TR.back={td:'classRule',y:0,gr:i}
-  trainingLaunch({go:()=>{if(!s.x)return lpExample(i);TC.inject=null;TC.mt=null;TC.p=null;TC.own={t:s.x.t,list:[s.x],i:0};ls.set('ot-lsub','taktik');if(view==='taktik')tacOpen();else guard(()=>setView('taktik'))}})
+  grStart(i,s.x)
  })
  if(more!=null)w.querySelector('#grMore').onclick=()=>grPage(more,back)
 }

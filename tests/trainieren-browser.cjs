@@ -1,4 +1,4 @@
-/* „Trainieren“ im echten Browser: Wiederholen, Üben, Grundlagen und Anwendung als Karten, Rückweg zur selben Karte. */
+/* „Trainieren“ im echten Browser: eine Empfehlung, drei Karten zur Wahl, alle Übungen auf eigener Seite, Rückweg zur selben Karte. */
 const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 module.exports=async function train(browser,out){
@@ -8,24 +8,28 @@ module.exports=async function train(browser,out){
   seed({state:{lm:{},endg:{}},hero:{done:{dorf1:1},pro:true,stgV:1,stg:99}})
   const p=await browser.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],at=lang+' '+width
   p.setDefaultTimeout(8000);p.on('pageerror',e=>errors.push(e.stack||e.message))
-  const card=id=>p.locator(`#today [data-td="${id}"]`),ids=g=>p.locator(`#${g} [data-td]`).evaluateAll(b=>b.map(x=>x.dataset.td)),small=id=>card(id).locator('small').innerText()
-  const train=()=>p.locator('#sw [data-v="train"]').click()
+  const card=id=>p.locator(`#trAllW [data-td="${id}"]`),ids=g=>p.locator(`#${g} [data-td]`).evaluateAll(b=>b.map(x=>x.dataset.td)),small=id=>card(id).locator('small').innerText()
+  const main=()=>p.locator('#sw [data-v="train"]').click(),all=()=>p.locator('#trAll').click(),train=async()=>{await main();await all();await p.locator('#trainingFree').waitFor()},picks=()=>p.locator('#trPick [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td.slice(5)))
   const shot=n=>out&&p.screenshot({path:path.join(out,`trainieren-${n}-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
   const bad=()=>p.evaluate(()=>{
    const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit')
-   for(const c of document.querySelectorAll('#today .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
-   for(const e of document.querySelectorAll('#today :is(.btn,.pvlink)')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
-   for(const h of document.querySelectorAll('#today h3')){const r=h.getBoundingClientRect(),n=h.nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&n.top<r.bottom&&n.left<r.right-1&&n.left>r.left)out.push('Überschrift: '+h.textContent)}
+   for(const c of [...document.querySelectorAll('#today .tdCard,#trAllW .tdCard')].filter(c=>c.getClientRects().length)){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}
+   for(const e of document.querySelectorAll('#today :is(.btn,.pvlink,.geMore),#trAllW .btn')){const r=e.getBoundingClientRect();if(r.width&&(r.height<44||r.right>innerWidth+1))out.push('Knopf: '+(e.textContent||e.ariaLabel))}
+   for(const h of document.querySelectorAll('#today h3,#trAllW h3')){if(!h.getClientRects().length)continue;const r=h.getBoundingClientRect(),n=h.nextElementSibling.getBoundingClientRect();if(r.right>innerWidth||n.width&&n.top<r.bottom&&n.left<r.right-1&&n.left>r.left)out.push('Überschrift: '+h.textContent)}
    return out})
   try{
    await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)},lang)
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
-   await train();await p.locator('#trainingFree').waitFor()
+   await main();assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
+   // Wer neu ist, hat drei Karten zur Wahl, nichts Schweres. Alles Übrige ist einen Tipp entfernt und nicht gesperrt.
+   assert.deepEqual(await picks(),['free-taktik','lpStart','classRule']);assert.equal(await p.locator('#today .tdCard').count(),3);assert.equal(await p.locator('#trainingFree').count(),0);assert.equal(await p.locator('#today .btn.pri').count(),1);assert.ok(await p.locator('#trPick .tdCard').evaluateAll(c=>c.every(x=>x.getBoundingClientRect().right<=innerWidth+1)),'Ohne Wischen')
+   assert.deepEqual(await bad(),[],'Neu bei '+at);await shot('neu');await all();await p.locator('#trainingFree').waitFor();assert.equal(await p.locator('#trAllW .stgl').count(),0)
    assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trGames','trTactics','trPhases','trRules'])
-   assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
-   assert.ok(await p.locator('#today .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
+   assert.ok(await p.locator('#trAllW .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
    assert.deepEqual(await bad(),[],'Leer bei '+at);await shot('leer')
+   // Zurück führt zum Einstieg
+   await p.locator('#trAllW .pgBack').click();assert.equal(await p.evaluate(()=>document.activeElement.id),'trAll')
    // 2 · Mit Daten: Fälliges steht vorn, am längsten Fälliges zuerst. Zahlen stammen aus dem gespeicherten Stand.
    await p.evaluate(()=>{
     const D=864e5,now=Date.now(),lm={}
@@ -36,19 +40,24 @@ module.exports=async function train(browser,out){
     TV.data={games:Array.from({length:12},(_,i)=>({id:i,summary:{}})),tac:{n:20,rating:1030.4,themes:{}},srv:{}};TV.sk={W:{mot:{hang:4,mate:1}}}
     goTab('heute')
    })
-   await train()
-   assert.deepEqual(await ids('trRepeat'),['line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')
-   assert.equal(await p.locator('.trAdvice [data-td=line-1]').count(),1)
-   if(lang==='de')assert.deepEqual([await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig: heute','Zuletzt: gestern'])
-   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['12','1030','2','3','5','8','4'])
+   await main()
+   // Fälliges kommt in die drei Karten, dazu Taktik. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat.
+   assert.deepEqual(await picks(),['line-0','free-taktik','lernpfad']);assert.equal(await p.locator('.trAdvice [data-td=line-1]').count(),1)
    assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.ok(await p.locator('.trMore #lpProbe').isVisible())
-   assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung')
-   assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
+   assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung');assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
+   // Ein Ausschnitt nur bei echten Stellungen: vier mal vier Felder, der letzte Zug ist dabei. Themen haben ein Zeichen.
+   assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trPick .tdArt')].map(a=>[a.querySelectorAll('.mb i').length,a.querySelectorAll('.mb .lm').length>0,!!a.querySelector('.ic')])),[[16,true,false],[0,false,true],[0,false,true]])
+   await p.locator('[data-td=pick-free-taktik]').click();await p.waitForFunction(()=>view==='taktik');await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'pick-free-taktik','Zurück zur gewählten Karte')
+   await all();await p.locator('#trainingFree').waitFor()
+   assert.deepEqual(await ids('trRepeat'),['line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')
+   if(lang==='de')assert.deepEqual([await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig: heute','Zuletzt: gestern'])
+   assert.deepEqual(await p.locator('#trAllW .tdBig b').allInnerTexts(),['12','1030','2','3','5','8','4'])
+   assert.deepEqual(await bad(),[],'Alle bei '+at);await shot('alle')
    // Die neun festen Zugänge stehen vorn in ihrer Reihe, ohne Wischen
    const fixed=async()=>{for(const [g,all] of [['trGames',['free-own','free-game','free-gegner']],['trPhases',['free-auto','free-endspiel','lernpfad']],['trRules',['lpStart','classRule','free-study']]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,all)=>{const box=e.getBoundingClientRect(),c=[...e.querySelectorAll('[data-td]')].slice(0,all.length);return c.map(x=>x.dataset.td).join()===all.join()&&c.every(x=>x.getBoundingClientRect().right<=Math.min(box.right,innerWidth)+1)},all),g+' ohne Wischen bei '+at)}
    await fixed()
    // 3 · Jede Karte startet direkt, Zurück führt zur selben Karte an derselben Stelle
-   for(const [id,want] of [['line-1',"view==='auto'&&OTRAIN?.name===REP[1].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"view==='gegner'"]]){
+   for(const [id,want] of [['line-0',"view==='auto'&&OTRAIN?.name===REP[0].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"view==='gegner'"]]){
     await p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true}))
     await card(id).click();await p.waitForFunction(want)
     await p.locator('#trainingBack').click()
@@ -59,20 +68,20 @@ module.exports=async function train(browser,out){
    await p.evaluate(()=>{window.co=[CO.id,ls.get('ot-coach','')];CO.id='theo';ls.set('ot-coach','theo');goTab('heute')});await train();assert.ok((await ids('trRules')).length>3);await fixed();await p.evaluate(()=>{CO.id=co[0];ls.set('ot-coach',co[1]);goTab('heute')});await train()
    // Frei üben: Vorschau und Aufgabe zeigen dieselbe Stellung. Zeitdruck verrät sie nicht vorab.
    await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera';goTab('heute')});await train()
-   const all=await p.locator('#trainingFree [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),trip=all.find(x=>/^trip-/.test(x));assert.equal(all.filter(x=>/^trip-/.test(x)).length,4);assert.equal(new Set(all).size,all.length,'Nichts doppelt');assert.ok((await ids('trTactics')).includes('speed')&&(await ids('trPhases')).includes('clock'));assert.deepEqual(await ids('trOdds'),['vg-n','vg-pp','vg-p','vg-learn'])
+   const ids2=await p.locator('#trainingFree [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),trip=ids2.find(x=>/^trip-/.test(x));assert.equal(ids2.filter(x=>/^trip-/.test(x)).length,4);assert.equal(new Set(ids2).size,ids2.length,'Nichts doppelt');assert.ok((await ids('trTactics')).includes('speed')&&(await ids('trPhases')).includes('clock'));assert.deepEqual(await ids('trOdds'),['vg-n','vg-pp','vg-p','vg-learn'])
    if(lang==='de')assert.equal(await p.locator('#trOdds .tdGroupH small').innerText(),'ohne Wertung')
    assert.equal(await card('speed').locator('.mb').count(),0);assert.equal(await card('vg-n').locator('.mb').count(),1);assert.deepEqual(await bad(),[],'Frei üben bei '+at)
-   const seen=await card(trip).locator('.mb b').count()
+   const seen=await card(trip).locator('.mb b').evaluateAll(b=>b.map(x=>x.className));assert.ok(seen.length)
    for(const [id,want] of [[trip,"TC.p?.lp?.travel&&TC.state==='try'"],['speed',"!!TC.p?.lp?.pace"],['clock',"view==='endspiel'"]]){
     await card(id).click();await p.waitForFunction(want);assert.ok(await p.locator('#sw [data-v="train"].on').count(),'Trainieren bleibt aktiv')
-    if(id===trip)assert.equal(await p.evaluate(()=>TC.g.fen().split(' ')[0].replace(/[^a-z]/gi,'').length),seen,'Gleich viele Figuren wie in der Vorschau')
+    if(id===trip)assert.ok(await p.evaluate(seen=>{const have=TC.g.board().flat().filter(Boolean).map(x=>x.color+' p'+x.type);return seen.every(k=>{const i=have.indexOf(k);return i>=0&&!!have.splice(i,1)})},seen),'Jede Figur der Vorschau steht in der Aufgabe')
     await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id)
    }
    await card('vg-n').click();await p.locator('#ngw').waitFor();await p.locator('#ngno').click();assert.equal(await p.evaluate(()=>TR.back),null)
    // Am Rechner hat jede Reihe ihre eigene Fläche, zwei Reihen berühren sich nie
    if(width>850)assert.ok(await p.evaluate(()=>{const g=[...document.querySelectorAll('#trainingFree .tdGroup')],r=g.map(x=>x.getBoundingClientRect()),bg=getComputedStyle(document.body).backgroundColor;return g.every(x=>{const c=getComputedStyle(x).backgroundColor;return c!==bg&&!/^rgba\(.*, 0\)$|transparent/.test(c)})&&g.every(x=>[...x.querySelectorAll('.tdShelf')].every(s=>s.getBoundingClientRect().right<=x.getBoundingClientRect().right-8))&&r.every((a,i)=>r.every((b,j)=>i>=j||a.right+16<=b.left||b.right+16<=a.left||a.bottom+16<=b.top||b.bottom+16<=a.top))}),'Reihen getrennt bei '+at)
    // Aus einem anderen Bereich beginnt die Seite wieder oben
-   await card('free-gegner').click();await p.locator('#sw [data-v="heute"]').click();await train()
+   await card('free-gegner').click();await p.locator('#sw [data-v="heute"]').click();await main()
    assert.deepEqual(await p.evaluate(()=>[scrollY,document.activeElement.dataset.td||null]),[0,null])
    // 4 · Lernprobe: angefangen steht sie oben, mit Stand
    await p.locator('#lpProbe').click();await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')

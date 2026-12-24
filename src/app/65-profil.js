@@ -96,7 +96,7 @@ function prGameCards(D,mine){
 }
 /* Karte auf ganzer Seite. Bestehende Bausteine (nodes) ziehen für die Dauer der Seite um. */
 function prCardOpen(D,x,from){
- const back=[],w=hjPage('prCard',esc(x.t),`<div class="tdZoomIn">${tdArt(x.art)}<div class="tdZoomTx">${x.r?`<p class="tdZoomR">${esc(x.art.n!=null&&x.art.n!==''&&!x.r.includes(x.art.n)?x.r+' · '+x.art.n:x.r)}</p>`:''}<div class="tdZoomBody" data-pr="${x.id}">${x.body||''}</div></div></div>`,()=>back.forEach(([n,ph])=>ph.replaceWith(n)),D.n,from)
+ const back=[],w=hjPage('prCard',esc(x.t),`<div class="tdZoomIn">${tdArt({...x.art,zoom:0})}<div class="tdZoomTx">${x.r?`<p class="tdZoomR">${esc(x.art.n!=null&&x.art.n!==''&&!x.r.includes(x.art.n)?x.r+' · '+x.art.n:x.r)}</p>`:''}<div class="tdZoomBody" data-pr="${x.id}">${x.body||''}</div></div></div>`,()=>back.forEach(([n,ph])=>ph.replaceWith(n)),D.n,from)
  const box=w.querySelector('.tdZoomBody')
  for(const n of x.nodes?.()||[])if(n){const ph=document.createComment('prCard');n.replaceWith(ph);back.push([n,ph]);for(const d of [n,...n.querySelectorAll('#tvHistory')])if(d.tagName==='DETAILS')d.open=true;box.append(n)}
  if(back.length)w.querySelector('.tdZoomIn').classList.add('prWide')

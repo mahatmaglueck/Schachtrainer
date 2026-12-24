@@ -140,6 +140,8 @@ function trainingOptions(){
 }
 // Zurück geht es dorthin, wo die Übung begann.
 function trainingHome(){
+ // Von der Ergebniskarte an die eigene Stellung: Zurück geht es zur Partie.
+ if(TR.game)return{t:T('gmv.back'),home:true,go:TR.game}
  return TDL.run?{t:T('today.back'),home:true,go:()=>goTab('heute')}:{t:T('train.back'),home:true,go:()=>goTab('train')}
 }
 // Auf „Heute“ begonnen und erledigt: Der Hauptknopf führt zur nächsten Übung des Tages.
@@ -171,6 +173,7 @@ function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TDL.run=false
  if(v!=='heute')TDL.open=null
  if(['heute','held','coach','spiel'].includes(v))TR.back=null
+ if(['heute','training','held','coach','spiel'].includes(v))TR.game=null
  if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
  if(v!=='held')JR.drawn=''
  if(v!=='game')GV.from=null
@@ -232,11 +235,13 @@ function bellPracticeItem(kind){
  return {position:id,skill,t:T(kind==='pause'?'mentor.warm':'skill.'+skill),
   s:exCo(coach().id).n+' · '+T(coach().id==='fridolin'?'mentor.formal':'mentor.pause')+' '+T('learn.unrated')}
 }
-/* ---------- Die Seite: Wiederholen · Üben · Grundlagen · Anwendung · Frei üben ----------
+/* ---------- Die Seite: eine Empfehlung, drei Karten zur Wahl, „Alle Übungen“ ----------
+   Die drei Karten passen zu Spielstärke und offenen Aufgaben (trPicks). Alles steht nach Themen sortiert auf der eigenen Seite trAll,
+   gesperrt ist nichts. Bilder: ein Ausschnitt nur bei echten Stellungen, sonst ein eigenes Zeichen je Thema.
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Der Tagesplan steht nur auf „Heute“. */
-const TR={back:null,shelf:{}}
+const TR={back:null,game:null,shelf:{}}
 // Immer aus der Sicht der Seite, die ziehen muss
-const trFen=fen=>({fen,flip:fen.split(' ')[1]==='b'})
+const trFen=fen=>({fen,flip:fen.split(' ')[1]==='b',zoom:1})
 const trDay=day=>spWhen(Date.parse(day+'T12:00')/1000)
 // Alles, was fällig ist oder zuletzt nur mit Hilfe gelang. Am längsten Fälliges zuerst.
 function trRepeats(){
@@ -248,7 +253,7 @@ function trRepeats(){
   if(o)out.push({id:'line-'+r.rep,why:T('adv.line'),art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
  }
  studyExtras(out)
- for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:{fen:e.fen},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
+ for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:{fen:e.fen,zoom:1},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
  return out.slice(0,10)
 }
 // Die nächste Lernkarte: zuerst eine fällige, sonst die erste, die noch neu ist
@@ -263,22 +268,22 @@ function trLessons(){
  const s=lpLoad(),due=l=>Object.values(l).filter(x=>x?.next<=hjToday()).length
  const cards=due(s.cards),rules=Object.fromEntries(Object.entries(s.rules||{}).filter(([k])=>+k>=0&&+k<22)),known=Object.keys(rules).length,late=due(rules)
  return[
-  {id:'lpStart',art:cards?{ic:'book',n:cards}:artNext(s),t:T('class.cards'),r:cards?T('tr.due',{d:spWhen(Date.now()/1000)}):T('tr.chosen'),hot:!!cards,go:lessonCards},
-  {id:'classRule',art:late?{ic:'bulb',n:late}:artRule(lessonRule()),t:T('class.rule'),r:late?T('tr.due',{d:spWhen(Date.now()/1000)}):T('today.of',{n:known,m:22}),hot:!!late,go:()=>lpExample(lessonRule())},
+  {id:'lpStart',art:cards?{ic:'book',n:cards}:{ic:'book'},t:T('class.cards'),r:cards?T('tr.due',{d:spWhen(Date.now()/1000)}):T('tr.chosen'),hot:!!cards,go:lessonCards},
+  {id:'classRule',art:late?{ic:'bulb',n:late}:{ic:'bulb'},t:T('class.rule'),r:late?T('tr.due',{d:spWhen(Date.now()/1000)}):T('today.of',{n:known,m:22}),hot:!!late,go:()=>lpExample(lessonRule())},
   {id:'free-study',art:ART_TAKE,t:T('learn.title'),r:T('tile.goal.study'),go:()=>lessonCapture()}
  ]
 }
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
 function trOptions(){
- const ends=egRes(),open=endNext(true),solved=ENDG.filter(e=>ends[e.id]?.help===false).length
+ const ends=egRes(),solved=ENDG.filter(e=>ends[e.id]?.help===false).length
  const line=olSpec(undefined,tdMethod().id,true),rating=prTacRating(),n=TV.data?.games?.length||0,rival=spCand(),mot=TV.sk?.W?.mot||{}
  const own=chainCur(),pos=own&&chainCheck(own,own.color),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
  const state={
-  auto:line&&{art:tdTaskArt({action:'opening',lesson:line}),r:trRaw(line.name)},
-  taktik:rating?{art:{ic:'puzzle',n:rating},r:T('pr.rating')}:{art:artTheme(tvDefaultTheme(tvPuzzleRating()),3)},
-  endspiel:{art:{fen:open.fen},r:solved?T('today.of',{n:solved,m:ENDG.length}):null},
-  own:{art:pos?{fen:pos.fen(),flip:own.color==='b',last:own.pre}:artSkill(13),r:kind?T('tv.l.mot.'+kind):null},
-  game:n?{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')}:{art:prLineArt('Italienisch')},
+  auto:{art:{ic:'sunrise'},r:line?trRaw(line.name):null},
+  taktik:rating?{art:{ic:'puzzle',n:rating},r:T('pr.rating')}:{art:{ic:'puzzle'}},
+  endspiel:{art:{ic:'king'},r:solved?T('today.of',{n:solved,m:ENDG.length}):null},
+  own:{art:pos?{fen:pos.fen(),flip:own.color==='b',last:own.pre,zoom:1}:{ic:'target'},r:kind?T('tv.l.mot.'+kind):null},
+  game:n?{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')}:{art:{ic:'chart'}},
   gegner:rival&&{art:spArt(rival)}
  }
  return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||(id==='taktik'?T('tm.mixd'):sub)}))
@@ -297,9 +302,10 @@ function tmStart(n){
 }
 // Nachgeladenes kommt dazu, ohne Reihen, Fokus und Scrollstand zu verschieben.
 function trRepaint(){
- const free=$('trainingFree');if(!free)return
- const td=document.activeElement?.dataset?.td
- tdShelfSave(free.parentElement,TR.shelf);if(td)TR.back={td,y:window.scrollY}
+ const all=$('trAllW'),td=document.activeElement?.dataset?.td
+ if(all?.__done){tdShelfSave(all,TR.shelf);trAllPaint();if(td)all.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true});return}
+ if(!$('trPick'))return
+ if(td)TR.back={td,y:window.scrollY}
  tdRender()
 }
 // Einmal je Besuch nachsehen, ob es Großmeisterpartien gibt. Fehlt die Engine, bleibt die Reihe einfach kürzer.
@@ -350,35 +356,81 @@ function trAdvice(repeats,options){
  if(line)return{id:'advice',art:tdTaskArt({action:'opening',lesson:line}),t:olTitle(line),why:tdReason({action:'opening',lesson:line})||T('path.next')+'.',go:()=>olStart(line)}
  return{...trLessons()[0],id:'advice',why:T('path.next')+'.'}
 }
-function trainingRender(el,av){
- tmGmLoad();mistLoad()
- const repeats=trRepeats(),options=trOptions(),bell=bellPractice
- const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
- // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
- const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
- const free=lessonFree()
- const advice=first?null:trAdvice(repeats,options)
- const groups=[
-  // Eine Ordnung für alles: Was möchtest du verbessern? Feste Zugänge stehen in jeder Reihe vorn.
+// Was es gerade gibt: Empfehlung und alle Reihen. Feste Zugänge stehen in jeder Reihe vorn.
+function trContent(first){
+ const repeats=trRepeats(),options=trOptions(),free=lessonFree(),advice=first?null:trAdvice(repeats,options)
+ return{repeats,options,advice,groups:[
   ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],
   ['trGames',T('tr.g.games'),options.filter(o=>o.group==='apply').map(o=>o.id==='free-own'?{...o,...mistCard()}:o)],
   ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics(),...free.filter(x=>x.row==='tactics')]],
-  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),lwCard(),{id:'bauern',art:{fen:BS[0].fen+' w - - 0 1'},t:T('bs.t'),r:T('bs.why'),go:()=>bsPage()},...free.filter(x=>x.row==='phases')]],
+  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),lwCard(),{id:'bauern',art:bsArt('iso'),t:T('bs.t'),r:T('bs.why'),go:()=>bsPage()},...free.filter(x=>x.row==='phases')]],
   ['trRules',T('tr.g.rules'),[...trLessons(),...free.filter(x=>x.row==='rules')]],
   ['trOdds',T('tr.g.odds'),free.filter(x=>x.row==='odds'),T('jr.unrated')]
- ]
- el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
- ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:`<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by',{n:tdMethod().n}))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note?`<small class="trDue">${esc(advice.note)}</small>`:''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen','Start training']))}</button></section>`}
- <div class="tdcolumns" id="trainingFree">${groups.map(([id,t,items,note])=>tdGroup(id,t,items,true,note)).join('')}</div>
- ${offer&&first?.[0]!=='lpProbe'?`<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running?'lp.resume':'prof.begin'))} ${icon('chevron','tdRight')}</button></p>`:''}`
- const items=new Map(groups.flatMap(g=>g[2]).concat(advice||[]).map(x=>[x.id,x]))
+ ]}
+}
+/* Drei Karten zur Wahl: erst Offenes (Fälliges, eigene Fehler), dann Taktik, dann was zur Spielstärke passt.
+   Den Lernpfad bekommt, wer eine Eröffnung begonnen hat oder etwa 1000 Elo spielt. Davor kommen Lernkarten und Grundsätze. */
+function trPicks({repeats,options,advice}){
+ const opt=id=>options.find(o=>o.id==='free-'+id),open=mistGroups().reduce((n,g)=>n+g.open,0),lessons=trLessons()
+ const elo=(typeof strategyElo==='function'?strategyElo():null)??lpLoad().probe?.level??0
+ return[
+  repeats.find(x=>x.id!==advice?.id),
+  open>0&&{...opt('own'),...mistCard(),r:T('tr.open',{n:open})},
+  opt('taktik'),
+  (elo>=1000||REP.some((_,i)=>lwSteps(i)[0].n>0))&&lwCard(),
+  lessons[0],
+  !grOpen().length&&lessons[1],
+  opt('auto')
+ ].filter(x=>x&&x.t!==advice?.t).slice(0,3)
+}
+const TR_ALL={first:false}
+// Wohin eine Seite zurückführt: „Alle Übungen“, wenn sie von dort kam
+const trFrom=()=>SEITEN.stack.at(-1)?.id==='trAllW'?T('tr.all'):T('tab.train')
+function trAll(from){
+ hjPage('trAllW',esc(T('tr.all')),'<div class="tdcolumns" id="trainingFree"></div>',quiet=>{
+  $('trainingFree')?.remove()
+  // Zurück auf „Trainieren“: Karten neu zeichnen, der Fokus geht an den Einstieg.
+  if(!quiet&&view==='training'){tdRender();$('trAll')?.focus({preventScroll:true})}
+ },T('tab.train'),null)
+ trAllPaint()
+ if(!from)return
+ window.scrollTo(0,from.y);$('trAllW').querySelector(`[data-td="${CSS.escape(from.td)}"]`)?.focus({preventScroll:true})
+}
+function trAllPaint(){
+ const w=$('trAllW'),{groups}=trContent(TR_ALL.first)
+ w.querySelector('#trainingFree').innerHTML=groups.map(([id,t,items,note])=>tdGroup(id,t,items,true,note)).join('')
+ trBind(w,groups.flatMap(g=>g[2]),true)
+ tdShelfOpen(w,TR.shelf);stgApply()
+}
+// Jede Karte merkt sich den Rückweg: dieselbe Seite, dieselbe Karte, dieselbe Stelle.
+function trBind(el,list,all){
+ const items=new Map(list.map(x=>[x.id,x]))
  el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
-  tdShelfSave(el,TR.shelf);TR.back={td:b.dataset.td,y:window.scrollY}
+  if(all)tdShelfSave(el,TR.shelf)
+  TR.back={td:b.dataset.td,y:window.scrollY,all}
   trainingLaunch({go:items.get(b.dataset.td).go})
-  // Nur ein Dialog darüber: Es gibt keinen Rückweg zu merken.
+  // Nur eine Seite oder ein Dialog darüber: Es gibt keinen Rückweg zu merken.
   if(view==='training')TR.back=null
  })
- tdShelfOpen(el,TR.shelf);stgApply()
+}
+function trainingRender(el,av){
+ tmGmLoad();mistLoad()
+ const bell=bellPractice,repeats=trRepeats(),at=document.activeElement
+ // Beim Nachladen im Hintergrund bleibt der Fokus auf derselben Karte.
+ if(!TR.back&&el.contains(at)&&(at.dataset.td||at.id==='trAll'))TR.back={td:at.dataset.td||'',y:window.scrollY}
+ const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
+ // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
+ const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
+ TR_ALL.first=!!first
+ const content=trContent(TR_ALL.first),advice=content.advice,picks=trPicks(content).map(x=>({...x,id:'pick-'+x.id}))
+ el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
+ ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:`<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by',{n:tdMethod().n}))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note?`<small class="trDue">${esc(advice.note)}</small>`:''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen','Start training']))}</button></section>`}
+ ${tdGroup('trPick',T('tr.pick'),picks,true)}
+ <button type="button" class="geMore" id="trAll"><span>${esc(T('tr.all'))}</span>${icon('chevron','tdRight')}</button>
+ ${offer&&first?.[0]!=='lpProbe'?`<p class="trMore"><button type="button" class="pvlink" id="lpProbe">${esc(T(running?'lp.resume':'prof.begin'))} ${icon('chevron','tdRight')}</button></p>`:''}`
+ trBind(el,[...picks,...(advice?[advice]:[])],false)
+ $('trAll').onclick=()=>trAll()
+ stgApply()
  if(bell)$('bellPractice').onclick=()=>{
   bellPractice=null
   trainingLaunch({go:()=>studyStart('review',null,bell.position,true)})
@@ -387,8 +439,10 @@ function trainingRender(el,av){
  // Vom Brett zurück: dieselbe Karte, dieselbe Stelle.
  const from=TR.back,card=from&&el.querySelector(`[data-td="${CSS.escape(from.td)}"]`)
  TR.back=null
- if(from)window.scrollTo(0,from.y)
- card?.focus({preventScroll:true})
+ if(from?.all)return trAll(from)
+ if(from){window.scrollTo(0,from.y);(card||$('trAll')).focus({preventScroll:true})}
+ if(from?.td==='bauern')bsPage()
+ if(from?.td==='mist')mistPage()
  if(from?.gr!=null)grPage(from.gr)
  if(from?.lw!=null){lwPage();lwOpen(from.lw)}
 }

@@ -3,7 +3,7 @@
 let GMR=null,gmEpoch=0
 const GM_MAX=7,GM_GAP=4,GM_FROM=10,GM_STEP=REDUCED?250:650
 const GM_MOTIF={8:'gm.hang',9:'open.good.mate',12:'gm.queen',18:'gm.pin',26:'gm.skewer',27:'gm.disc',29:'gm.trap',38:'gm.net'}
-// Merksätze sind die vorhandenen, geprüften Faustregeln.
+// Merksätze sind die vorhandenen, geprüften Grundsätze.
 const GM_RULE={err:2,hang:2,hit:2,flee:2,castle:7,develop:4,centre:3,file:17,pass:20,king:9,sac:12,trade:12,gain:12,check:11,mate:11,tactic:11,slip:11,quiet:1}
 const gmName=s=>String(s).split(',').map(x=>x.trim()).filter(Boolean).reverse().join(' ')
 const gmEval=x=>typeof x==='string'&&x[0]==='#'?{cp:null,mate:Number(x.slice(1))}:typeof x==='number'?{cp:x,mate:null}:null
