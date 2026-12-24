@@ -1,3 +1,24 @@
+# Offene Arbeiten
+
+Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und nach ab“). Abgehakt wird, was geprüft und im Hauptzweig ist.
+
+| Nr. | Aufgabe | Fertig heißt |
+|---|---|---|
+| 1 | Matterklärung auf dem Tablet kürzen, damit die Knöpfe der Analyse sichtbar bleiben | Alle Prüfungen auf GitHub grün, auch mit breiter Schrift |
+| 2 | Eigene Partiefehler fest im Tagesplan (Frage von René): bisher höchstens eine eigene Stellung auf einmal. Auch die Auswertung im Browser merkt sich die Stellungen | Offene Fehler kommen regelmäßig dran, gelöste nach Tagen wieder, geprüft mit und ohne Server-Stockfish |
+| 3 | Leichte Aufgaben zu „Angegriffene Figur retten“ | Mindestens zehn Stellungen bis 900, fachlich geprüft |
+| 4 | Mehr Grundsätze in eigenen Partien erkennen, bisher zehn von 22 | Jede neue Regel mit Beispiel und Gegenbeispiel, an vielen Partien nachgemessen. Was sich nicht sicher erkennen lässt, bleibt weg und steht hier |
+| 5 | Bauernstrukturen von fünf auf etwa zwölf, nach Schwierigkeit geordnet | Jede mit Stellung, Plan für beide Seiten und Übung |
+| 6 | Übrige technische Erklärungen vereinfachen | Keine Feldlisten und Pfeilketten mehr, wo Worte genügen |
+| 7 | Spielepaket „Rennen und Jagen“: Königslauf, Runde um die Mauer, Seitenwechsel, Figuren an ihren Platz, Turm gegen acht Bauern, zwei Türme gegen acht Bauern, Schaf und Wolf, König einsperren | Eigene Texte, Bilder und Aufstellungen. Gegner in Stufen, Rückweg, elf Sprachen |
+| 8 | Spielepaket „Knobeln“: Türme tauschen, Schiffe versenken, kleine Einzelaufgaben | wie oben |
+
+Das braucht Menschen und bleibt offen, bis René es anstößt:
+- Vorlese-Aufnahmen für die Naschspiele. Sie kosten Guthaben, der Knopf fehlt dort bis dahin.
+- Neue Texte in den Fremdsprachen von Muttersprachlern lesen lassen.
+- Mit echten Schülern prüfen, ob Tagesplan, Grundsätze und Spiele beim Lernen helfen ([Praxistest](praxistest/praxistest-181.md)).
+- Zweites Backup-Ziel für den Server.
+
 # Unterricht mit Trainer und freies Spielen auf der Reise
 
 ## Arbeitsstand in [PR #73](https://github.com/mahatmaglueck/Schachtrainer/pull/73)
