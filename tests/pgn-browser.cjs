@@ -24,6 +24,8 @@ module.exports=async function(browser,out){
     const rect=b.getBoundingClientRect(),piece=b.querySelector('piece')
     return rect.width>200&&Math.abs(rect.width-rect.height)<2&&getComputedStyle(piece).backgroundImage.includes('svg')
    }))
+   // Dieselben Figuren wie im Trainer
+   assert.deepEqual(await page.evaluate(()=>{const look=()=>getComputedStyle(document.querySelector('#board piece.white.king')).backgroundImage,a=look();document.documentElement.dataset.pieces='bauernhain';const b=look();document.documentElement.dataset.pieces='geschnitzt';return[a!==b,a===look()]}),[true,true])
    await page.locator('#moves button').nth(3).click()
    await page.locator('#board square.last-move').first().waitFor()
    assert.equal(await page.locator('#board square.last-move').count(),2)

@@ -146,7 +146,12 @@ for p in glob.glob(os.path.join(ROOT, "quests", "*.jpg")):
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", os.path.basename(p)))
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
-tpl = tpl.replace("__CGCSS__", rd("vendor/chessground.css")).replace("__CGJS__", rd("vendor/chessground.js"))
+# Chessground bringt einen fremden Figurensatz mit. Die App zeigt nur ihre eigenen Figuren.
+def chessground_css():
+    css = rd("vendor/chessground.css")
+    return css[:css.index("/** Embedded SVGs for all chess pieces */")]
+tpl = tpl.replace("/*__FIGUREN__*/", rd("figuren.css"))
+tpl = tpl.replace("__CGCSS__", chessground_css()).replace("__CGJS__", rd("vendor/chessground.js"))
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
 # --- Server-Variante: Speichern, Import und KI über den eigenen Server ---
@@ -225,7 +230,7 @@ wr("templates/watch.html",rd("watch.html").replace("/*THEME*/",theme).replace("/
 
 # Dateiansicht mit dem Chessground-Brett und den Koordinaten der Analyse.
 trainer = rd('trainer.html')
-board_css = rd('vendor/chessground.css') + trainer[trainer.index('.board.cgb{'):trainer.index('\n',trainer.index(':is(#board,#zboard,#hjpboard).cgb coords.files{'))]
+board_css = chessground_css() + rd('figuren.css') + trainer[trainer.index('.board.cgb{'):trainer.index('\n',trainer.index(':is(#board,#zboard,#hjpboard).cgb coords.files{'))]
 pgn_words = {k:(TOUR['back'] if k=='tour.back' else TEXTS[k]) for k in ('rn.unavailable','rn.draft','rn.fail','rn.saved','rn.delete','mx.notes','mx.start','mx.prev','mx.next','mx.conflict','tour.save','tour.back','pick.cancel')}
 viewer = rd('pgn.html').replace('/*THEME*/',theme).replace('/*BOARD*/',board_css)
 viewer = viewer.replace('/*CHESS*/',rd('vendor/chess.js') + '\n;\n' + rd('vendor/chessground.js')).replace('/*WORDS*/',json.dumps(pgn_words,ensure_ascii=False).replace('<',r'\u003c'))
