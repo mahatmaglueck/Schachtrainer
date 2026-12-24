@@ -88,6 +88,8 @@ Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
 Texte der Hauptgeschichte, der Saison, des Narrenkalenders, des Prologs, der Minispiele und die festen Trainersätze stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie.
 
+**Ohne App-Update:** Blätter für den Narrenkalender können als eigenes Paket erscheinen, mit denselben Aufgabentypen und Duellregeln. Aufbau und Ablauf: [geschichten/README.md](../geschichten/README.md). Kapitel der Hauptgeschichte gehören weiter hierher.
+
 ## 6. Wiederholbare Formate (das „Unendlich“)
 
 | Format | Regel | Daten |

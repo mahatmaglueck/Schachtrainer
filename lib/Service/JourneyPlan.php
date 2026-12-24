@@ -41,8 +41,8 @@ final class JourneyPlan {
 		return $from > $until ? ($hour >= $from || $hour < $until) : ($hour >= $from && $hour < $until);
 	}
 
-	/** Schlüssel pro Vorkommen, mit getrenntem Start und letztem Tag. */
-	public static function events(array $h, DateTimeImmutable $now): array {
+	/** Schlüssel pro Vorkommen, mit getrenntem Start und letztem Tag. $extra: nachgeladene Geschichten, Kennung → [MM-TT, Tage]. */
+	public static function events(array $h, DateTimeImmutable $now, array $extra = []): array {
 		$out = [];
 		$year = (int)$now->format('Y');
 		foreach (self::DATES as $id => $date) {
@@ -61,6 +61,17 @@ final class JourneyPlan {
 			$last = $now >= $end->modify('-1 day');
 			$kind = $last ? 'end' : 'event';
 			$out["$kind-$id-$y"] = [$kind, $id, $end->getTimestamp()];
+		}
+		foreach ($extra as $id => [$date, $days]) {
+			// Beginnt sie Ende Dezember, läuft sie im Januar noch.
+			foreach ([$year, $year - 1] as $y) {
+				$start = new DateTimeImmutable("$y-$date", $now->getTimezone());
+				$end = $start->modify("+$days days");
+				if (!isset(self::DATES[$id]) && $now >= $start && $now < $end && ($h['nar'][$id] ?? 0) < $start->getTimestamp() * 1000) {
+					$kind = $now >= $end->modify('-1 day') ? 'end' : 'event';
+					$out["$kind-$id-$y"] = [$kind, $id, $end->getTimestamp()];
+				}
+			}
 		}
 		foreach (['lotte','ben','mira','kai','vera'] as $id) {
 			$r = $h['riv'][$id] ?? [];
@@ -110,7 +121,8 @@ final class JourneyPlan {
 				'pirat'=>'nr1', 'angst'=>'na1', 'einhorn'=>'ne1', 'socke'=>'no1',
 				'bett'=>'nb1', 'winter'=>'win1',
 				'putz'=>'nz1', 'schlaf'=>'ny1', 'drachen'=>'nd1', 'neujahr'=>'nj1'];
-			return isset($first[$id]) && !empty($hero['done'][$first[$id]]) ? 0 : 5;
+			// Nachgeladene Geschichten zählen ihre Abschnitte durch: <Kennung>1, <Kennung>2 …
+			return !empty($hero['done'][$first[$id] ?? $id . '1']) ? 0 : 5;
 		}
 		return ['goal'=>1, 'coach'=>2, 'pause'=>3, 'rival'=>4, 'event'=>6, 'review'=>7][$type];
 	}

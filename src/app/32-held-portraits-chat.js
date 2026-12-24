@@ -7,13 +7,13 @@ function hjLockTx(id){try{const s=hjStep(HJ_GATE[id]),c=HCH.find(x=>x.id==s.ch),
 /* Porträt nur zeigen, wenn es geladen werden kann – sonst bleibt das Emoji */
 /* Porträts liegen der App bei: ein Bild prüfen statt alle beim Start zu laden – die Bilder selbst lädt der Browser erst, wenn sie zu sehen sind */
 {const i=new Image();i.onload=()=>HJ_PORT.forEach(id=>document.documentElement.classList.add('av-'+id));i.src=HJ_IMG+'p-held.jpg'}
-function hjAvEl(el,id){const p=id=='schatten'?'held':id;if(el&&HJ_PORT.includes(p)){el.dataset.av=p;el.style.backgroundImage=`url(${HJ_IMG}p-${p}.jpg)`;el.style.filter=id=='schatten'?'grayscale(1) brightness(.4) contrast(1.2)':''}else if(el){delete el.dataset.av;el.style.backgroundImage='';el.style.filter=''}}
+function hjAvEl(el,id){const p=id=='schatten'?'held':id;if(el&&HJ_PORT.includes(p)){el.dataset.av=p;el.style.backgroundImage=`url(${hjPic('p-'+p)})`;el.style.filter=id=='schatten'?'grayscale(1) brightness(.4) contrast(1.2)':''}else if(el){delete el.dataset.av;el.style.backgroundImage='';el.style.filter=''}}
 /* Mentor der aktuellen Szene berät auch im Training und im Duell */
 function hjUseMentor(s){
  // Die Kapitelstimme bleibt Teil der Geschichte. Keine Änderung der Trainerwahl.
  if(s?.m){coMenu();coUi()}
 }
-function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id))}"`;if(!HJ_PORT.includes(p))return cp;return cp+` data-av="${p}" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}p-${p}.jpg)"`}
+function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id))}"`;if(!HJ_PORT.includes(p))return cp;return cp+` data-av="${p}" data-ui="background-image" style="--ui-background-image:url(${hjPic('p-'+p)})"`}
 {const st=document.createElement('style');st.textContent=HJ_PORT.map(id=>`html:not(.av-${id}) [data-av="${id}"]{background-image:none!important;color:inherit!important;font-size:revert!important}`).join('');document.head.appendChild(st)}
 {const c=$('zhjlock');if(c){c.checked=hjGateOn();c.onchange=()=>{ls.set('ot-hjlock',c.checked?'1':'0');try{renderChars();coMenu();coUi()}catch(e){stErr(e)}}}}
 [['lotte','Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],['ben','Willkommen an der Gambit-Brücke. Hier wird angegriffen!'],['mira','Meine Festung ist noch nie gefallen. Versuch es ruhig.'],['kai','Zehn Minuten. Wer zuerst blinzelt, verliert.'],['vera','Der lange Weg belohnt die Geduldigen.'],['turm','Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.']].forEach(([k,t])=>{try{const o=SAY_CHAR[k];if(o&&HJ_DE()){(o.start=o.start||[]).unshift(t)}}catch(e){stErr(e)}});

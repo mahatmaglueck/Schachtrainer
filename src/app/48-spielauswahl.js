@@ -79,7 +79,7 @@ function spNext(){
 }
 // Großes Bild statt Startkachel. Ist das Duell dran, beginnt es hier. Fehlt noch ein Stück Geschichte, führt es in die Reise.
 function spHero(n){
- return`<button type="button" class="tdreise spHero" data-sp="next" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 10%,var(--art-sky8a230) 88%),url('${esc(HJ_IMG+n.duel.k)}.jpg')"><small>${esc(T('sp.next'))}</small><b>${esc(n.c.n)}</b><i>${esc(HJT('chapter')+' '+n.no+' · '+HL(n.ch,'t'))}</i><span class="btn pri">${esc(n.now?T('sp.duel',{n:n.c.n}):spS('Zur Reise','To the journey'))} ${icon('chevron','tdRight')}</span></button>`
+ return`<button type="button" class="tdreise spHero" data-sp="next" data-ui="background-image" style="--ui-background-image:linear-gradient(180deg,var(--art-clear) 10%,var(--art-sky8a230) 88%),url('${esc(hjPic(n.duel.k))}')"><small>${esc(T('sp.next'))}</small><b>${esc(n.c.n)}</b><i>${esc(HJT('chapter')+' '+n.no+' · '+HL(n.ch,'t'))}</i><span class="btn pri">${esc(n.now?T('sp.duel',{n:n.c.n}):spS('Zur Reise','To the journey'))} ${icon('chevron','tdRight')}</span></button>`
 }
 function spCard(){
  const next=spNext()

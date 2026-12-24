@@ -114,6 +114,14 @@ class PageController extends Controller {
 			$sounds = [];
 			$stories = 'none';
 		}
+		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
+		try {
+			$packs = \OCP\Server::get(\OCA\Schachtrainer\Service\Stories::class)->list($lang);
+		} catch (\Throwable $e) {
+			// Ohne nachgeladene Geschichten läuft die App weiter.
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Geschichten nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
+			$packs = [];
+		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
@@ -122,6 +130,9 @@ class PageController extends Controller {
 			'audio' => $voices->bundled() ? $this->urls->linkTo(Application::APP_ID, 'audio/de/') : substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
 			'voices' => $sounds ?: new \stdClass(),
 			'stories' => $stories,
+			// Nachgeladene Geschichten, Bilder und Aufnahmen unter pack/<Kennung>/<Datei>
+			'packs' => $packs,
+			'pack' => substr($this->urls->linkToRoute('schachtrainer.story.file', ['id' => 'abc', 'name' => 'abc.jpg']), 0, -11),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),
 			'settings' => $this->urls->linkToRoute('settings.PersonalSettings.index', ['section' => 'schachtrainer']),
@@ -133,7 +144,6 @@ class PageController extends Controller {
 			'tb' => $tb = \OCA\Schachtrainer\Service\Tablebase::enabled(\OCP\Server::get(\OCP\IAppConfig::class)),
 		]);
 		// Sprachdatei parallel zum Programm laden (die App wählt dieselbe Sprache: eigene Einstellung, sonst Nextcloud)
-		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
 		$html = preg_replace_callback('/<!--STLANG:(\w+)-->/', function ($m) use ($lang, $nonce) {
 			if (!preg_match('/^[a-z]{2}$/', $lang) || $lang === 'de' || !is_file(__DIR__ . '/../../js/lang-' . $lang . '.js')) {
 				return '';

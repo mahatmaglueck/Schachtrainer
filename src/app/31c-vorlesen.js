@@ -5,6 +5,9 @@
    Der Knopf erscheint nur auf Deutsch und nur, wenn die ganze Szene aufgenommen ist. Startet nie von selbst.
    Abschnitte tragen data-vl, der Knopf data-vlplay. Wird die Karte neu gezeichnet, läuft der Ton weiter. */
 const VL_FILES=window.__NC?.voices||{}
+// Aufnahmen nachgeladener Geschichten liegen bei ihrer Geschichte: Absatz → Ordner
+const VL_DIR={}
+const vlSrc=id=>(VL_DIR[id]||window.__NC.audio)+id+'.mp3?v='+VL_FILES[id]
 const VL_END={out:'out',outLose:'lose',outOther:'other'}
 const VL={au:null,k:null,id:null}
 function vlOutcome(s,result){return s.outOther&&['loss','draw'].includes(result)?'outOther':s.task.need==='face'&&result==='loss'?'outLose':'out'}
@@ -15,7 +18,7 @@ function vlButton(k){
  if(!HJ_DE()||!window.__NC?.audio||!ids.length)return ''
  if(ids.every(id=>VL_FILES[id]))return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`
  // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
- const state=window.__NC.stories
+ const state=s?.pack?'none':window.__NC.stories
  return ['missing','failed'].includes(state)&&window.__NC.settings?`<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`:state==='loading'?`<p class="hint">${esc(T('voice.wait'))}</p>`:''
 }
 const vlSeen=k=>[...document.querySelectorAll(`[data-vlplay="${k}"]`)].find(b=>b.getClientRects().length)
@@ -42,7 +45,7 @@ function vlTo(p){
 }
 function vlRun(id){
  VL.id=id
- VL.au.src=window.__NC.audio+id+'.mp3?v='+VL_FILES[id]
+ VL.au.src=vlSrc(id)
  VL.au.play().catch(e=>{if(VL.k&&e.name!=='AbortError')vlFail()})
  vlPaint()
 }
@@ -134,7 +137,7 @@ function vlGo(){
  vlInit()
  VL.say=x.id;VLB.role=x.role
  VL.au.muted=false
- VL.au.src=window.__NC.audio+x.id+'.mp3?v='+VL_FILES[x.id]
+ VL.au.src=vlSrc(x.id)
  VL.au.play().catch(e=>{
   if(e.name==='AbortError')return
   // Vor der ersten Berührung erlaubt der Browser keinen Ton.

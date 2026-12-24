@@ -63,7 +63,7 @@ function hjProShow(){
  ov.classList.remove('hide');
  const dots=S.length<2?'':S.map((_,k)=>`<i class="${k==HJP.i?'on':k<HJP.i?'ok':''}"></i>`).join('');
  let h=`<div class="hjpcard"><button class="hjpskip" id="hjpskip">${hjProT('Überspringen','Skip')} ${icon('x')}</button>`;
- if(sc.img)h+=`<div class="hjpimg" data-ui="background-image" style="--ui-background-image:url(${HJ_IMG}${sc.img}.jpg)"></div>`;
+ if(sc.img)h+=`<div class="hjpimg" data-ui="background-image" style="--ui-background-image:url(${hjPic(sc.img)})"></div>`;
  h+=`<div class="hjpbody"><small class="hjpact">${hjProT('Prolog','Prologue')}${S.length>1?` · ${HJP.i+1}/${S.length}`:''}</small><h2 id="hjpro-t" tabindex="-1">${esc(sc.t)}</h2>${sc.vo?vlButton(sc.vo):''}${sc.sum?`<p class="hjpsum">${icon('check')} <span>${esc(sc.sum)}</span></p>`:''}${(sc.p||[]).map((x,q)=>`<p${sc.vo?` data-vl="${sc.vo}-${q+1}"`:''}>${x}</p>`).join('')}`;
  if(sc.board)h+=`<div class="hjpbw"><div class="hjpboard board" id="hjpboard"></div></div><div class="cobub mini hjpsay hide" id="hjpsay"><span class="coav"${hjAv('gustav')}>🕶️</span><div class="cotx"><b>Gustav</b><p id="hjpsayt"></p></div></div>`;
  if(sc.acc)h+=`<div class="hjpacc"><label>Chess.com<input id="hjpcc" maxlength="30" autocomplete="off" placeholder="${hjProT('Benutzername','username')}"></label></div><p class="hint">${window.__NC?esc(T('li.later')):''}</p>`;
@@ -166,7 +166,7 @@ function hjRenderCh(el,c){
  c.steps.forEach(s=>{const done=HJ.s.done[s.k],cur=a&&a.k==s.k,show=cur||HJ.read==s.k,m=hjMentor(s.m);
   if(!done&&!cur){h+=`<div class="hjsc lock"><b>${icon('lock')} ${esc(HL(s,'t'))}</b></div>`;return}
   h+=`<div class="hjsc${cur?' cur':''}"><button class="hjsct" data-hjread="${s.k}"><b>${done?'✓ ':''}${esc(HL(s,'t'))}</b>${s.task.type=='duel'&&done?hjStars(HJ.s.stars[s.k]):''}<span>${show?'▴':'▾'}</span></button>`;
-  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`;h+=vlButton(s.k)+HL(s,'story').map((p,i)=>`<p class="hjp" data-vl="${s.k}-${i+1}">${hjNm(esc(p))}</p>`).join('');
+  if(show){if(s!==c.steps[0])h+=`<div class="hjscn"><img alt="" data-src="${hjPic(s.k)}"></div>`;h+=vlButton(s.k)+HL(s,'story').map((p,i)=>`<p class="hjp" data-vl="${s.k}-${i+1}">${hjNm(esc(p))}</p>`).join('');
    if(done&&HJ.s.way?.[s.k])h+=`<p class="hjp hjout">${esc(T('way.out',{n:(CHARS.find(x=>x.id==s.task.bot)||{}).n||''}))}</p>`
    if(done){const end=vlOutcome(s,HJ.s.res[s.k]),o=HJ.s.way?.[s.k]?'':HL(s,end);if(o)h+=`<p class="hjp hjout" data-vl="${s.k}-${VL_END[end]}">${hjNm(esc(o))}</p>`;
     if(s.task.type=='duel'&&s.task.need!='face'&&!HJ.s.skip[s.k]&&(HJ.s.stars[s.k]||0)<3){const de=HJ_DE();h+=`<div class="hjagain"><button class="btn" data-hjagain="${s.k}">↻ ${de?'Nochmal':'Again'}</button><small>${de?'3 Sterne: gewinnen · ohne den Trainer zu fragen · ohne Patzer (Trainer an). Dein Bestwert zählt.':'3 stars: win · without asking the coach · no blunders (coach on). Your best counts.'}</small></div>`}}

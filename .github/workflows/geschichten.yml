@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Veröffentlicht die Geschichten aus geschichten/, ohne dass die App ein Update braucht.
+# Startet nur von Hand (Actions → Geschichten → Run workflow) und nur vom Hauptzweig.
+# Jede Nextcloud sieht sie danach in den persönlichen Einstellungen und lädt sie auf Knopfdruck.
+name: Geschichten
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: geschichten
+jobs:
+  geschichten:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prüfen und packen
+        run: python3 tools/geschichten/paket.py build
+      - name: Unterschreiben
+        env:
+          APP_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/app.key"' EXIT
+          (umask 077; printf '%s' "$APP_KEY" > "$RUNNER_TEMP/app.key")
+          bash tools/geschichten/unterschreiben.sh build "$RUNNER_TEMP/app.key"
+      # Erst die Geschichten, zuletzt das Verzeichnis: So nennt es nie etwas, das noch fehlt.
+      - name: Veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view geschichten >/dev/null 2>&1 || gh release create geschichten --target main --latest=false \
+            --title "Geschichten zum Nachladen" --notes "Neue Geschichten für den Schachtrainer. Die App lädt sie in den persönlichen Einstellungen, hier gibt es nichts von Hand herunterzuladen."
+          shopt -s nullglob
+          for f in build/*.bin; do gh release upload geschichten "$f" --clobber; done
+          gh release upload geschichten build/verzeichnis.json --clobber

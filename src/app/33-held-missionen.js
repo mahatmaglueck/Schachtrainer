@@ -161,7 +161,7 @@ function hjCrest(o,small){const g='g'+Math.random().toString(36).slice(2,8),c=o.
 function hjBadge(a,small){const g='b'+Math.random().toString(36).slice(2,8),n=a.n||0,ok=n>0,c=ok?a.col:[ART.grey60,ART.grey29];
  const ring=!ok?[ART.grey79,ART.grey56]:n>=10?[ART.gold72,ART.amber38]:n>=3?[ART.sky95,ART.grey64b]:[ART.amber72,ART.amber39];
  const ic=ok?(EMO[a.ico]||EMO[String(a.ico||'').replace(/️/g,'')]):'lock';
- const inner=a.av&&ok&&HJ_PORT.includes(a.av)?`<clipPath id="${g}c"><circle cx="50" cy="50" r="33"/></clipPath><image href="${HJ_IMG}p-${a.av}.jpg" x="17" y="17" width="66" height="66" clip-path="url(#${g}c)" preserveAspectRatio="xMidYMid slice"/>`
+ const inner=a.av&&ok&&HJ_PORT.includes(a.av)?`<clipPath id="${g}c"><circle cx="50" cy="50" r="33"/></clipPath><image href="${hjPic('p-'+a.av)}" x="17" y="17" width="66" height="66" clip-path="url(#${g}c)" preserveAspectRatio="xMidYMid slice"/>`
   :ic?icIn(ic,50,50,38):`<text x="50" y="62" text-anchor="middle" font-size="32" font-family="system-ui">${esc(String(a.ico||''))}</text>`;
  return`<svg viewBox="0 0 100 100" class="medal${ok?'':' off'}${small?' sm':''}" aria-hidden="true"><defs><linearGradient id="${g}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${ring[0]}"/><stop offset="1" stop-color="${ring[1]}"/></linearGradient><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
 <circle cx="50" cy="50" r="47" fill="url(#${g}r)"/><circle cx="50" cy="50" r="40" fill="url(#${g})"/><circle cx="50" cy="50" r="36" fill="none" stroke="var(--art-grey100a56)" stroke-width="1.5"/>${inner}

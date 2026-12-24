@@ -130,7 +130,7 @@ function hjDiary(){
  const chapters=[...HCH,...HSIDE].map(c=>{
   const parts=c.steps.filter(s=>entries[s.k])
   if(!parts.length)return ''
-  return `<section class="jrPage"><h3>${esc(HL(c,'t'))}</h3>${parts.map(s=>`<button data-memory="${s.k}"><img loading="lazy" alt="" src="${esc(HJ_IMG+s.k)}.jpg"><span>${esc(HL(s,'t'))}</span>${icon('book')}</button>`).join('')}</section>`
+  return `<section class="jrPage"><h3>${esc(HL(c,'t'))}</h3>${parts.map(s=>`<button data-memory="${s.k}"><img loading="lazy" alt="" src="${esc(hjPic(s.k))}"><span>${esc(HL(s,'t'))}</span>${icon('book')}</button>`).join('')}</section>`
  }).join('')
  const dv=['week','teach','album'].includes(HJ.dv)?HJ.dv:'week'
  return `<article class="jrBook">
@@ -159,7 +159,7 @@ function hjDiaryBind(el){
   if(!entry)return
   const outcome=vlOutcome(s,entry.result)
   const pages=[...HL(s,'story').map((p,i)=>[p,i+1]),[HL(s,outcome),VL_END[outcome]]].filter(([p])=>p)
-  const w=hjPage('jrScene',esc(HL(s,'t')),`<div class="hjscn"><img alt="" data-src="${HJ_IMG}${s.k}.jpg"></div>`+vlButton(s.k)+pages.map(([p,id])=>`<p class="hjp" data-vl="${s.k}-${id}">${hjNm(esc(p))}</p>`).join(''),null,T('journey.diary'))
+  const w=hjPage('jrScene',esc(HL(s,'t')),`<div class="hjscn"><img alt="" data-src="${hjPic(s.k)}"></div>`+vlButton(s.k)+pages.map(([p,id])=>`<p class="hjp" data-vl="${s.k}-${id}">${hjNm(esc(p))}</p>`).join(''),null,T('journey.diary'))
   hjImgs(w)
   vlBind(w)
  })

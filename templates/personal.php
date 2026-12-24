@@ -80,6 +80,13 @@ style('schachtrainer', ['look', 'settings']);
 		<span class="settings-hint">Reise, Saison und Missionen, nur auf Deutsch. Deine Nextcloud holt die Aufnahmen einmal von github.com, danach sind sie für alle hier da. Übertragen wird nichts über dich. Vorgelesen wird erst, wenn du in einer Geschichte auf „Vorlesen“ tippst.</span>
 	</div>
 
+	<h3>Neue Geschichten</h3>
+	<div id="stp-packs">
+		<ul id="stp-packs-list"></ul>
+		<p id="stp-packs-state" role="status"></p>
+		<p class="settings-hint">Neue Geschichten für Gustavs Narrenkalender, ohne Update der App. Diese Seite sieht dafür auf github.com nach. Lädst du eine, haben sie alle auf dieser Nextcloud. Jede ist vom Entwickler unterschrieben, und deine Nextcloud prüft das vor dem Laden. Übertragen wird nichts über dich.</p>
+	</div>
+
 	<h3>Dein Trainer</h3>
 	<p>
 		<input id="stp-coachon" type="checkbox" class="checkbox" data-k="coachOn" <?php if ($coachOn) { print_unescaped('checked'); } ?>>
