@@ -15173,10 +15173,12 @@ function gePaint(){
  if(!e)return
  const {gold,more}=geSteps(g),list=[...(gold?[gold]:[]),...more],n=Math.ceil(g.history().length/2)
  const why={mate:trRaw('Matt'),resign:trRaw('Partie aufgegeben'),agreed:trRaw('Remis vereinbart'),time:T('ge.time')}[e.why]
- const ask=gold&&!(g.__story&&gold.t===T('ge.story'))&&g.history().length>=4?T(e.won?'ge.q.won':e.draw?'ge.q.draw':'ge.q.lost'):''
+ // Ein genannter Grundsatz beantwortet die Frage schon. Bei zweien weicht auch der Spruch, damit Gold ohne Scrollen sichtbar bleibt.
+ const said=e.gr?.length||0
+ const ask=!said&&gold&&!(g.__story&&gold.t===T('ge.story'))&&g.history().length>=4?T(e.won?'ge.q.won':e.draw?'ge.q.draw':'ge.q.lost'):''
  const word=[e.fact,ask].filter(Boolean).join(' '),co=coach()
  $('otext').innerHTML=`<section class="geCard" aria-labelledby="geH"><div class="geTop">${tdArt(geArt(e.c,e.won,e.draw))}<div><small>${esc(T('today.game',{n:e.c.n}))}</small><h3 id="geH">${esc(geResult(e))}</h3>
- <p class="geSub">${[why,T('ge.moves',{n}),e.elo.replace(/ /g,'\u00a0')].filter(Boolean).map(esc).join(' · ')}</p>${SP.say?`<q>${esc(SP.say)}</q>`:''}</div></div>
+ <p class="geSub">${[why,T('ge.moves',{n}),e.elo.replace(/ /g,'\u00a0')].filter(Boolean).map(esc).join(' · ')}</p>${SP.say&&said<2?`<q>${esc(SP.say)}</q>`:''}</div></div>
  ${e.notes.length?`<ul class="geNotes">${e.notes.map(t=>{const L=icLead(t);return`<li>${L.ic||icon('check')} <span>${esc(L.t)}</span></li>`}).join('')}</ul>`:''}
  ${e.exam||!(g.__say||word)?'':`<div class="geCo">${g.__say||coachOn()?`<span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span>`:''}<p>${g.__say?esc(g.__say)+' ':''}${word?`<b>${esc(word)}</b>`:''}</p></div>`}
  <div class="geGo">${list.map((x,i)=>`<button type="button" class="btn${gold&&!i?' pri':''}" data-ge="${i}">${esc(x.t)}</button>`).join('')}</div>
