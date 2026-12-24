@@ -81,7 +81,7 @@ jobs:
           tags: engine:probe
       - name: Rechnet es wirklich?
         run: |
-          sudo apt-get update -q && sudo apt-get install -yq qemu-user-static
+          sudo apt-get update -q && sudo apt-get install -yq qemu-user
           python3 tests/engine_image.py engine:probe
       - name: Image hochladen
         uses: docker/build-push-action@v6

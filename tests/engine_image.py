@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prüft das fertige Docker-Image der Engine so, wie es Nextcloud-Nutzer bekommen. Braucht Docker und qemu-user-static.
+"""Prüft das fertige Docker-Image der Engine so, wie es Nextcloud-Nutzer bekommen. Braucht Docker und qemu-user.
 
   python3 tests/engine_image.py <Image>
 
@@ -12,6 +12,7 @@ import io
 import json
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -79,7 +80,9 @@ def rechnet(port, c):
 
 def alter_prozessor():
     """lc0 rechnet einen Zug auf einem einfachen 64-Bit-Prozessor ohne AVX."""
-    p = subprocess.Popen(["docker", "run", "--rm", "-i", "-v", "/usr/bin/qemu-x86_64-static:/qemu:ro", "--entrypoint", "/qemu", IMAGE,
+    # Ältere Ubuntus nennen das statisch gebundene Programm qemu-x86_64-static. Es muss ohne die Bibliotheken des Images laufen.
+    qemu = shutil.which("qemu-x86_64-static") or shutil.which("qemu-x86_64") or sys.exit("qemu-user fehlt")
+    p = subprocess.Popen(["docker", "run", "--rm", "-i", "-v", f"{qemu}:/qemu:ro", "--entrypoint", "/qemu", IMAGE,
                           "-cpu", "qemu64", "/usr/local/bin/lc0", "--backend=blas", "--threads=1"],
                          stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
     uhr = threading.Timer(300, p.kill)
