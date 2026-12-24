@@ -89,7 +89,7 @@ function grEnd(g){
   S.r[r.i]={n:(old?.n||0)+1,g:S.g,day:hjToday(),d:r.d,x:xs.slice(0,3)}
  }
  // Drei Partien ohne denselben Verstoß: einmal sagen, dass es besser geworden ist
- const kept=Object.keys(S.r).map(Number).find(i=>!S.r[i].ok&&S.g-S.r[i].g>=GR_KEEP)
+ const kept=Object.keys(S.r).map(Number).find(i=>!S.r[i].ok&&!S.r[i].ext&&S.g-S.r[i].g>=GR_KEEP)
  if(kept!=null)S.r[kept].ok=1
  hjSave()
  return{top:[...sum.values()].sort((a,b)=>b.d-a.d).slice(0,2),kept:kept??null}
@@ -144,6 +144,21 @@ function grMost(list){
  }catch(e){stErr(e)}
  const top=Object.entries(n).sort((a,b)=>b[1]-a[1])[0],out=top?.[1]>=2?+top[0]:null
  GR_MOST.set(list,out);return out
+}
+// Auch Online-Partien und Importe zeigen, was sich wiederholt: Ist gerade kein Grundsatz offen, kommt der häufigste aus den
+// Fehlern der letzten zwei Wochen dazu, ab zwei Belegen. ext: Ob es besser wird, zählt der Trainer nur in Botpartien, hier behauptet er nichts.
+function grFromGames(){
+ if(!MISTS.by||grOpen().length)return
+ const S=grState(),by={},since=Date.now()/1000-GR_DAYS*86400
+ for(const y of Object.values(MISTS.by).flat().filter(y=>y.at>since&&y.mine).sort((a,b)=>b.at-a.at).slice(0,40))try{
+  const g=new Chess(y.fen),p=y.fen.split(' '),ply=y.ply??(+p[5]-1)*2+(p[1]==='b'?1:0)+1;if(!mvUci(g,y.pre))continue
+  const i=grRule({fen:g.fen(),pre:y.pre,mine:y.mine,best:y.best,reply:y.reply||'',ply,mated:y.t==='mated'})
+  if(i!=null)(by[i]||=[]).push({fen:y.fen,pre:y.pre,best:y.best,mine:y.mine,reply:y.reply||'',ply,t:y.t,opp:y.opp||'?',day:hjDayOf(y.at*1000),loss:y.loss||0})
+ }catch(e){stErr(e)}
+ const top=Object.entries(by).filter(([i,L])=>L.length>=2&&(S.r[i]?.day||'')<L[0].day).sort((a,b)=>b[1].length-a[1].length||b[1][0].day.localeCompare(a[1][0].day))[0]
+ if(!top)return
+ const [i,L]=top
+ S.r[i]={n:(S.r[i]?.n||0)+1,g:S.g,day:L[0].day,d:L.reduce((n,y)=>n+y.loss,0)/100,x:L.slice(0,3).map(({loss,...y})=>y),ext:1};hjSave()
 }
 // Zwei Geräte: Es gilt der Stand mit mehr Partien.
 const grMerge=(a,b)=>!a||!b?a||b:(b.g||0)>(a.g||0)?b:a

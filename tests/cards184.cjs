@@ -11,6 +11,17 @@ for(const cards of Object.values(ctx.LP_DECK)){
   for(const u of line.split(' '))assert(g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}),id)
  }
 }
+// Jedes häufige Thema hat genug Leichtes. Vorher waren es bei „Schach abwehren“ zwei von vierzig.
+for(const id of [7,8,9,12,14,16,17,19,20])assert(ctx.LP_DECK[id].filter(r=>r[3]<=900).length>=10,'Leichte Karten fehlen: '+id)
+// Ohne eigene Wertung zählt, was in der Probe gelang, sonst die leichteste Stufe. Mit drei gewerteten Themen ihr Schnitt.
+assert.deepEqual([{},{probe:{finished:'x'}},{probe:{finished:'x',top:800}},{probe:{finished:'x',top:800},skills:{a:{rating:{r:900}},b:{rating:{r:1000}},c:{rating:{r:1100}}}}].map(x=>ctx.lpStart({skills:{},...x})),[1100,500,800,1000])
+const low={minutes:10,cards:{},skills:{3:{attempts:[],placed:true},8:{attempts:[],placed:true}},probe:{finished:'x',top:600}}
+for(const id of [1,2,4,5,6])low.skills[id]={attempts:[],placed:true}
+const first=ctx.lpPlan(low,'2026-12-20',[]);assert.equal(first.length,10);assert(first.every(c=>ctx.LP_DECK[c.id][c.i][3]<=800),'Zu schwer für 600: '+first.map(c=>ctx.LP_DECK[c.id][c.i][3]))
+assert(first.some(c=>c.id===8),'In der Probe gezeigt heißt freigegeben')
+// Von einem sicheren Thema genügt eine fällige Karte am Tag, von einem wackeligen kommen alle.
+{const firm={qualified:'x',attempts:[]},due=['c','a','b'].map((key,i)=>({id:7,key,next:'2026-12-1'+(3-i)})).concat({id:9,key:'d',next:'2026-12-01'},{id:9,key:'e',next:'2026-12-02'}),keys=sk=>{const d=[...due];ctx.lpDueTrim({skills:sk},d);return d.map(c=>c.key).join('')}
+ assert.equal(keys({7:firm,9:{attempts:[]}}),'deb');assert.equal(keys({7:{...firm,recent:[false,false]},9:firm}),'dbac')}
 const s={minutes:10,cards:{},skills:{}},day='2026-12-20',plan=ctx.lpPlan(s,day,[])
 assert.equal(plan.length,10)
 assert(plan.every(c=>c.id<=4))

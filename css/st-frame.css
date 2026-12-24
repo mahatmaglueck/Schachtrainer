@@ -2116,6 +2116,7 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 .bsGames{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}.bsGames .btn{width:100%;min-height:52px;display:grid;gap:var(--sp-1);text-align:left;white-space:normal}.bsGames small{color:var(--mute);font-weight:var(--fw-r)}
 @media(max-width:560px){.bsTop{grid-template-columns:minmax(0,1fr)}.bsTop .tdArt{max-width:260px;margin-inline:auto}.bsPlans,.bsGames{grid-template-columns:minmax(0,1fr)}}
 /* Lernpfad (66c-lernpfad.js) */
+#lqList{grid-template-columns:minmax(0,1fr)}.lqOpt{justify-content:flex-start;height:auto;padding:var(--sp-3) var(--sp-4);white-space:normal;text-align:start;font-weight:var(--fw-r)}#lqGo{margin-top:var(--sp-2)}
 .lwSteps p{margin:var(--sp-1) 0 0}.lwSteps h3 svg,.lwAll svg{width:1em;height:1em;color:var(--ok);margin-right:var(--sp-1);vertical-align:-.1em}.lwSteps [aria-current]{outline:2px solid var(--gold);outline-offset:-2px}.lwAll{margin:var(--sp-3) 0 0;font-weight:var(--fw-b)}
 /* Grundsätze zu eigenen Fehlern (66d-grundsatz.js) */
 .grCo{margin-top:var(--sp-4)}.grCo p{margin:0}.miList .miGr{color:var(--ink)}

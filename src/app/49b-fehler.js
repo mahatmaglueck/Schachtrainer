@@ -43,6 +43,7 @@ async function mistLoad(){
  try{
   const lists=await Promise.all(MIST_KINDS.map(t=>api('/api/mistakes?type='+t+'&limit=60')))
   MISTS.by=Object.fromEntries(MIST_KINDS.map((t,i)=>[t,Array.isArray(lists[i])?lists[i].filter(x=>x?.fen&&x.pre&&x.best).map(x=>({...x,t})):[]]))
+  grFromGames()
   if(view==='training')trRepaint()
  }catch(e){MISTS.asked='';stErr(e)}
 }

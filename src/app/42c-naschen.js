@@ -191,6 +191,17 @@ const naLost=S=>!S.g.na.men.some(m=>m.c==='w')?T('na.caught',{n:mgChar().n}):T('
    Grundsatz (lp.rule) → Spiel, das genau das übt. Nur Spiele, die auf der Reise schon offen sind. */
 const NA_RULE={1:['turm','baeren'],2:['baeren','turm'],6:['dame','baeren'],9:['koenig'],11:['kuchen'],12:['zwei','turm','baeren']}
 const naFor=i=>(NA_RULE[i]||[]).find(id=>mgOpen(id))||null
+// Passt ein offener Grundsatz aus den eigenen Partien zu diesem Spiel? Dann verbindet der Trainer am Ende beides.
+const naRule=id=>grOpen().find(i=>NA_RULE[i]?.includes(id)&&grState().r[i].x?.[0])??null
+function naBridge(S){
+ const i=S.bridge=naRule(S.id);if(i==null)return ''
+ const x=grState().r[i].x[0];return' '+T('na.bridge',{n:x.opp,s:grSay(i,x)})
+}
+// Vom Spiel direkt an die eigene Stellung. Zurück führt zur Seite des Grundsatzes.
+function naOwn(){
+ const i=MGS.bridge;if(i==null)return
+ TR.back={td:'classRule',y:0,gr:i};grStart(i,grState().r[i].x[0])
+}
 // Liegt auf dem Zielfeld ein Stück, oder hat der letzte Zug es eben genommen?
 const naBite=(from,to)=>{const S=MGS.g?.na,h=S&&MGS.g.history({verbose:true}).at(-1);return!!S&&(S.food.has(naSq(to))||h?.from===from&&h.to===to&&h.ate!==undefined)}
 // Einsteiger: bis etwa 1000 Elo, auch ohne belegte Stärke

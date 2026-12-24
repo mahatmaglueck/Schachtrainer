@@ -253,6 +253,7 @@ function trRepeats(){
   if(o)out.push({id:'line-'+r.rep,why:T('adv.line'),art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
  }
  studyExtras(out)
+ for(const {k} of BS)if(lqDue(k))out.push({id:'bs-'+k,why:T('lq.why'),art:bsArt(k),t:T('bs.'+k),r:T('tr.due',{d:spWhen(Date.now()/1000)}),hot:true,go:()=>lqOpen(k,{back:T('tab.train'),done:()=>trRepaint()})})
  for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:biEnd(e.fen),t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
  return out.slice(0,10)
 }
