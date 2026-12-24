@@ -13,6 +13,8 @@ function mentorScan(fen,id){
  const squares=[...new Set(moves.map(fields[id]||fields.erna).filter(Boolean))].sort()
  return {side:T(g.turn()==='w'?'pick.white':'pick.black'),question:T('scan.'+id),squares}
 }
+// „Turm auf a8“ statt nur „a8“
+const pieceAt=(g,s)=>T('at.'+g.get(s).type,{s})
 // Nach dem Versuch den eigenen Zug prüfen. Keine Alternative verraten, keine Wertung ändern.
 function mentorLook(fen,u,id){
  if(!fen||!u)return null
@@ -25,7 +27,7 @@ function mentorLook(fen,u,id){
   const king=studyFind(g,p=>p.color===g.turn()&&p.type==='k')[0]
   const attackers=studyFind(g,(p,s)=>p.color!==g.turn()&&studyHits(g,s,king))
   const paths=attackers.map(s=>[s,...studyBetween(s,king),king].join(' → '))
-  return {question,answer:(id==='erna'?attackers:paths).join(' · ')}
+  return {question,answer:id==='erna'?attackers.map(s=>pieceAt(g,s)).join(' · '):paths.join(' · ')}
  }
  if(id==='fridolin'&&mate)return {question:T('look.finish',{m:de(m.san)}),answer:mateExplanation(g.fen())}
  let list

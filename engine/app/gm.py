@@ -32,6 +32,7 @@ TITLE_MONTHS = 3  # So viele Partiedateien ersetzen die FIDE-Liste, wenn nur Spi
 PAGE = 30
 POS_PLIES = 24   # So weit reicht das Verzeichnis nach Stellung. Danach kommen kaum noch gleiche Stellungen vor.
 POS_FULL = 70    # So weit wird nach Bauernstrukturen gesucht.
+STRUCT_V = 2  # Bei neuen Strukturen erhöhen: Dann holt index_structures den Bestand einmal nach.
 STRUCT_HELD = 10 # So viele Halbzüge muss eine Struktur stehen, damit sie die Partie prägt.
 POS_LOSS = 80    # Verschlechtert ein Zug die Stellung um mehr Hundertstel Bauern, dient er nicht als Vorbild.
 SOURCE = {"players": "FIDE", "games": "Lichess Broadcasts", "license": "CC BY-SA 4.0",
@@ -310,6 +311,25 @@ def structure(white, black):
             return "hang", side
         if at(own, "d4") and not on(own, "c") and not on(own, "e") and not on(foe, "d") and (at(foe, "e6") or at(foe, "e7") or at(foe, "c6") or at(foe, "c7")):
             return "iso", side
+    # Die übrigen erst danach, damit die ersten fünf bleiben, was sie waren. Der Igel steht der Maroczy-Zange gegenüber und ist genauer.
+    at = lambda b, *q: all(b >> ((ord(s[0]) - 97) + 8 * (int(s[1]) - 1)) & 1 for s in q)
+    on = lambda b, f: bool(b & FILES[ord(f) - 97])
+    for side, own, foe in (("w", white, black), ("b", flip(black), flip(white))):
+        if at(own, "a3", "b3", "d3", "e3") and not on(own, "c") and at(foe, "c5") and not on(foe, "d"):
+            return "igel", side
+    for side, own, foe in (("w", white, black), ("b", flip(black), flip(white))):
+        if at(own, "c4", "e4") and not on(own, "d") and not on(foe, "c") and (at(foe, "d6") or at(foe, "d7")):
+            return "maro", side
+        if at(own, "d4", "e5") and at(foe, "d5", "e6"):
+            return "chain", side
+        if at(own, "d4", "e3", "f4") and at(foe, "d5"):
+            return "wall", side
+        if at(own, "d4") and not on(own, "e") and on(own, "c") and on(own, "b") and on(foe, "b") and at(foe, "c6", "e6") and not on(foe, "d"):
+            return "caro", side
+        if at(own, "d4", "c3") and not on(own, "e") and at(foe, "d5") and not on(foe, "e") and (at(foe, "c6") or at(foe, "c7")):
+            return "symm", side
+        if at(own, "e4", "d3", "c3") and at(foe, "e5", "d6"):
+            return "ital", side
     return None
 
 
@@ -324,6 +344,48 @@ def held(marks):
             best = (i, j)
         i = j
     return (*marks[best[0]], best[0] + 1) if best else None
+
+
+def shape(d):
+    """Die Struktur, die eine Partie prägte: (Schlüssel, Seite, erster Halbzug) oder None."""
+    import chess
+    board, marks = chess.Board(), []
+    for san in d["san"].split()[:POS_FULL]:
+        try:
+            board.push(board.parse_san(san))
+        except ValueError:
+            break
+        marks.append(structure(board.pawns & board.occupied_co[chess.WHITE], board.pawns & board.occupied_co[chess.BLACK]))
+    return held(marks)
+
+
+def index_structures(c, limit=None):
+    """Holt neue Strukturen für Partien nach, die schon im Verzeichnis stehen. Einmal je STRUCT_V, danach nichts mehr.
+
+    Liest nur klassische Partien zweier Großmeister und merkt sich nach jedem Stapel, wie weit es war.
+    """
+    get = lambda k: num((c.execute("SELECT v FROM gm_meta WHERE k=?", (k,)).fetchone() or {"v": 0})["v"])
+    if get("struct_v") >= STRUCT_V:
+        return 0
+    at, end, seen = get("struct_at"), get("pos_at"), 0
+    gms = {r["id"] for r in c.execute("SELECT id FROM gm_players")}
+    while at < end and (limit is None or seen < limit):
+        rows = c.execute("SELECT rowid AS i, id, white, black, we, be, result, data FROM gm_games WHERE rowid>? AND rowid<=? AND speed='classical' ORDER BY rowid LIMIT 500",
+                         (at, end)).fetchall()
+        for r in rows:
+            seen += 1
+            if r["white"] in gms and r["black"] in gms:
+                s = shape(json.loads(zlib.decompress(r["data"])))
+                c.execute("DELETE FROM gm_struct WHERE gid=?", (r["id"],))
+                if s:
+                    c.execute("INSERT INTO gm_struct VALUES(?,?,?,?,?,?)", (s[0], s[1], r["id"], num(r["we"]) + num(r["be"]), s[2], r["result"]))
+        at = rows[-1]["i"] if rows else end
+        meta(c, struct_at=at)
+        c.commit()
+    if at >= end:
+        meta(c, struct_v=STRUCT_V)
+        c.commit()
+    return seen
 
 
 def index_positions(c, limit=None):
@@ -368,6 +430,8 @@ def index_positions(c, limit=None):
                       [(h, mv, n, gid, elo) for (h, mv), (n, gid, elo) in found.items()])
         meta(c, pos_at=at)
         c.commit()
+    if limit is None:
+        index_structures(c)
     return seen
 
 
@@ -417,6 +481,9 @@ def pos_behind():
     """Gibt es Partien, die noch nicht im Verzeichnis stehen? Nach einem Update der App ist das der ganze Bestand."""
     with db() as c:
         at = c.execute("SELECT v FROM gm_meta WHERE k='pos_at'").fetchone()
+        v = c.execute("SELECT v FROM gm_meta WHERE k='struct_v'").fetchone()
+        if at and num(v["v"] if v else 0) < STRUCT_V:
+            return True
         return (c.execute("SELECT MAX(rowid) FROM gm_games").fetchone()[0] or 0) > num(at["v"] if at else 0)
 
 

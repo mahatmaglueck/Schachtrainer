@@ -71,7 +71,7 @@ function reviewLine(fen,e,limit=4){
 // Angriffe beschreiben, ohne aus einer Gabel einen Materialgewinn abzuleiten.
 function reviewIdea(g,m,before){
  const targets=studyFind(g,(p,s)=>p.color!==m.color&&p.type!=='p'&&studyHits(g,m.to,s))
- if(targets.length>=2)return T('why.forkFrom',{a:m.to,b:targets.join(', ')})
+ if(targets.length>=2)return T('why.fork',{l:targets.map(s=>pieceAt(g,s)).join(', ')})
  if(m.piece==='k'&&/[kq]/.test(m.flags))return T('open.good.castle',{m:de(m.san)})
  if('nb'.includes(m.piece)&&m.from[1]===(m.color==='w'?'1':'8')&&m.to[1]!==m.from[1])
   return T('open.good.develop',{m:de(m.san)})

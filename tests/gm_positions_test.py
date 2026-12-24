@@ -93,4 +93,20 @@ s = gm.struct("iso")
 assert (s["n"], s["won"], s["drawn"]) == (3, 1, 1), s
 assert [(x["id"], x["own"], x["side"]) for x in s["games"]] == [("tarrblac", True, "b"), ("tarrwhit", False, "b")] and s["games"][0]["ply"] >= 17
 assert gm.struct("block")["n"] == 0 and gm.struct("x")["games"] == []
-print("PASS: Fünf Bauernstrukturen, beide Farben, Bilanz und Vorbildpartien")
+# Nach einem Update holt die Engine neue Strukturen für alte Partien einmal nach, ohne die Züge doppelt zu zählen. Ein Abbruch schadet nicht.
+ITAL = "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Bb3 Ba7 Nbd2 Be6 Nf1 h6"
+add("italneu1", ITAL)
+c.commit()
+gm.index_positions(c)
+assert gm.struct("ital")["n"] == 1 and gm.struct("iso")["n"] == 3 and gm.pos_behind() is False
+before = ask("e2e4")["plies"][0]["n"]
+c.execute("DELETE FROM gm_struct WHERE k='ital'")
+c.execute("DELETE FROM gm_meta WHERE k IN ('struct_v','struct_at')")
+c.commit()
+assert gm.pos_behind() is True, "Alter Bestand ohne neue Strukturen"
+total = c.execute("SELECT COUNT(*) FROM gm_games WHERE speed='classical'").fetchone()[0]
+assert 0 < gm.index_structures(c, limit=1) < total and gm.pos_behind() is True and gm.struct("ital")["n"] == 0
+gm.index_positions(c)
+assert gm.struct("ital")["n"] == 1 and gm.struct("iso")["n"] == 3 and gm.pos_behind() is False and gm.index_structures(c) == 0
+assert ask("e2e4")["plies"][0]["n"] == before, "Züge werden nicht noch einmal gezählt"
+print("PASS: Zwölf Bauernstrukturen, beide Farben, Bilanz und Vorbildpartien, Nachholen nach einem Update")

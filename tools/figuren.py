@@ -120,7 +120,7 @@ def css():
     rolle=dict(k='king',q='queen',r='rook',b='bishop',n='knight',p='pawn')
     for c,farbe in (('w','white'),('b','black')):
         for k,r in rolle.items():
-            z.append(f'.cg-wrap piece.{farbe}.{r},.pc.{c}.p{k},.mb b.{c}.p{k}{{background-image:var(--pc-{c}{k})}}')
+            z.append(f'.cg-wrap piece.{farbe}.{r},.pc.{c}.p{k},.mb b.{c}.p{k}{'' if k=='p' else f',.cgb cg-board square.re-{c}{k}'}{{background-image:var(--pc-{c}{k})}}')
     return '\n'.join(z)+'\n'
 if __name__=='__main__':
     ziel=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'src','figuren.css');neu=css()

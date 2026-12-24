@@ -122,12 +122,13 @@ function naDuelSet(id){
   if(k>150)return set
  }
 }
-const naSet=(id,step)=>NA[id].solo?naSoloSet(step):naDuelSet(id)
+const naSet=(id,step)=>KN[id]?knSet(id,step):!NA[id]?reSet(id,step):NA[id].solo?naSoloSet(step):naDuelSet(id)
 /* ---------- Gegner: Suche wie bei den anderen Minispielen, dieselben sechs Stufen (MG_LV) ---------- */
 const NA_V={r:260,q:420,n:900,k:0},naDeep=[1,2,3,4,5,6]
 function naBrain(g,stop){
  const S=g.na,me=S.turn;let nodes=0
  const val=()=>{
+  if(S.kind){const v=reVal[S.kind](S,g);return me==='w'?v:-v}
   let v=S.own?0:(S.score.w-S.score.b)*100
   if(S.own)v=(S.score.w/g.total.w-S.score.b/g.total.b)*400
   // Material und Nähe zum nächsten Stück. Nähe zählt wenig, sonst läuft die Figur im Kreis.
@@ -155,6 +156,7 @@ function naBrain(g,stop){
 function naBot(g,lvl){
  const all=g.moves();if(!all.length)return null
  lvl=Math.min(MG_LV.length,Math.max(1,lvl))
+ if(g.na.kind==='lauf')return reRace(g,lvl)
  let i=Math.floor(lvl)-1+(Math.random()<lvl%1?1:0),L=MG_LV[i]
  if(L.slip&&Math.random()<L.slip)L=MG_LV[i=0]
  const rate=naBrain(g,performance.now()+MG_MS);let sc=all.map(m=>({m,v:0}))
@@ -165,28 +167,33 @@ function naBot(g,lvl){
 /* ---------- Anzeige ---------- */
 const NA_COL=['rot','gelb','gruen','orange']
 function naMarks(S){
+ if(S.g.na.kind)return(KN[S.id]?knMarks:reMarks)(S)
  const m={},d=NA[S.id]
  for(const [q,c] of S.g.na.food)m[naKey(q)]='naT na-'+(d.treat==='kuchen'?'kuchen':c==='w'?'gelb':c==='b'?'rot':NA_COL[(q*7+(q>>3))%4])
  return m
 }
 // Sterne: allein 3 auf dem kürzesten Weg, 2 mit höchstens zwei Zügen mehr. Gegen jemanden 2 bei deutlichem Vorsprung, 3 davon ab 900 Elo.
 const naLead=g=>{const s=g.na;return !g.na.men.some(m=>m.c==='b')||s.score.w>=s.score.b+2}
-function naStars(S,c){return S.g.na.solo?S.mine<=S.set.par?3:S.mine<=S.set.par+2?2:1:naLead(S.g)?c.elo>=900?3:2:1}
+function naStars(S,c){return KN[S.id]?knStars(S):S.g.na.kind&&!S.g.na.solo?c.elo>=900?3:2:S.g.na.solo?S.mine<=S.set.par?3:S.mine<=S.set.par+2?2:1:naLead(S.g)?c.elo>=900?3:2:1}
 function naScore(S){
  const g=S.g,s=g.na
+ if(s.kind)return(KN[S.id]?knScore:reScore)(S)
  return s.solo?T('na.left',{n:s.food.size,m:S.mine}):s.own?T('na.own',{a:g.total.w-s.score.w,n:mgChar().n,b:g.total.b-s.score.b}):T('na.score',{a:s.score.w,n:mgChar().n,b:s.score.b,r:s.food.size})
 }
 // Nach dem eigenen Zug: Steht eine Figur dort, wo der Gegner sie schlagen kann, sagt es der Trainer. Genau das üben diese Spiele.
 function naTip(S,mv){
  const g=S.g;if(g.na.solo||g.na.turn!=='b')return ''
- const hit=g.moves().find(m=>m.captured);return hit?T('na.warn',{s:hit.to,n:mgChar().n}):''
+ const hit=g.moves().find(m=>m.captured&&(!g.na.kind||m.captured!=='p'));return hit?T('na.warn',{s:hit.to,n:mgChar().n}):''
 }
+const naWonSolo=(S,stars)=>stars===3?T('na.best',{n:S.mine}):T('na.solved',{n:S.mine,m:S.set.par})
 function naWon(S,stars){
  const s=S.g.na
- if(s.solo)return stars===3?T('na.best',{n:S.mine}):T('na.solved',{n:S.mine,m:S.set.par})
+ if(KN[S.id])return T('kn.won.'+S.id,{m:S.mine})
+ if(s.kind)return reWon(S,stars)
+ if(s.solo)return naWonSolo(S,stars)
  return(!s.men.some(m=>m.c==='b')?T('na.took',{n:mgChar().n}):s.own?T('na.first'):T('na.more',{a:s.score.w,b:s.score.b}))+(stars===1?' '+T('na.star2'):stars===2?' '+T('na.star3'):'')
 }
-const naLost=S=>!S.g.na.men.some(m=>m.c==='w')?T('na.caught',{n:mgChar().n}):T('na.lost',{n:mgChar().n})
+const naLost=S=>KN[S.id]?T('kn.lost.'+S.id,{n:S.g.left()}):S.g.na.kind?reLost(S):!S.g.na.men.some(m=>m.c==='w')?T('na.caught',{n:mgChar().n}):T('na.lost',{n:mgChar().n})
 /* ---------- Der Trainer schlägt das passende Spiel vor ----------
    Grundsatz (lp.rule) → Spiel, das genau das übt. Nur Spiele, die auf der Reise schon offen sind. */
 const NA_RULE={1:['turm','baeren'],2:['baeren','turm'],6:['dame','baeren'],9:['koenig'],11:['baeren','kuchen'],12:['zwei','turm','baeren']}
@@ -206,6 +213,6 @@ function naOwn(){
 const naBite=(from,to)=>{const S=MGS.g?.na,h=S&&MGS.g.history({verbose:true}).at(-1);return!!S&&(S.food.has(naSq(to))||h?.from===from&&h.to===to&&h.ate!==undefined)}
 // Einsteiger: bis etwa 1000 Elo, auch ohne belegte Stärke
 const NA_EASY=()=>((typeof strategyElo==='function'?strategyElo():null)??hjEloShown()??lpLoad().probe?.level??0)<1000
-const naArt=id=>({bild:NA[id].treat,figs:NA[id].figs})
+const naArt=id=>({bild:MG[id].na.treat,figs:MG[id].na.figs})
 // Vom Training aus gestartet, führt „Zurück“ dorthin, nicht in die Reise.
 function naPlay(id,from){mgStart(id,from)}

@@ -241,7 +241,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Rückweg aus Partie und Analyse** (`spFrom`, `GV.from`): nach „Heute“, wenn die Partie dort begann, nach einem Duell ins Kapitel, sonst zur Spielauswahl. Prüfung für alle drei Punkte: `tests/wege-browser.cjs`.
 - **Vergleich mit Großmeistern** (`48d-vorbild.js`, `/api/gm/line`, `line` in `engine/app/gm.py`): steht auf der Ergebniskarte unter den Schritten, leiser als der goldene Knopf. Gezählt werden nur Züge, die ein Großmeister selbst gemacht hat, ohne Blitz und ohne Züge, die laut Bewertung mehr als 0,8 Bauern kosten. Lob erst ab drei gemeinsamen eigenen Zügen mit je drei Partien, eine Abweichung nur ab fünf Partien in der Stellung. Der Text nennt Zahlen, kein Urteil. Einem Großmeister wird nie ein Satz zugeschrieben. Nie während der Partie und nie gegen Menschen. Das Verzeichnis (`gm_pos`) reicht 12 Züge weit, erkennt Zugumstellungen und holt einen älteren Bestand selbst auf. Prüfung: `tests/vorbild-browser.cjs` und `tests/gm_positions_test.py`.
 - **Großmeister in der Sprechblase** (`vbTalk`): höchstens zwei Sätze je Botpartie, erst ab dem vierten eigenen Zug, nur nach dem eigenen Zug und nie mit dem Zug der Großmeister. Kritik des Trainers geht vor.
-- **Bauernstrukturen** (`66b-bauern.js`, `/api/gm/struct`, `structure` in `engine/app/gm.py`): Isolani, schwaches Zentralfeld, geschlossenes Zentrum, Karlsbad, hängende Bauern. Gerät und Server erkennen sie nach denselben Regeln, `tests/bauern-fixture.json` prüft beide. Eine Struktur prägt eine Partie erst nach zehn Halbzügen am Stück. Die Seite zeigt immer beide Pläne, sie wertet keine Partie. Bilanz und Vorbilder kommen nur aus klassischen Partien, in denen beide Großmeister sind. Fehlen sie, fehlt nur dieser Teil. Prüfung: `tests/bauern-browser.cjs`.
+- **Bauernstrukturen** (`66b-bauern.js`, `/api/gm/struct`, `structure` in `engine/app/gm.py`): zwölf in drei Stufen, von leicht nach schwer. Zum Einstieg italienisches Zentrum, offene e-Linie, Bauernkette. Danach Isolani, geschlossenes Zentrum, Karlsbad, Steinwall, festes Zentrum. Anspruchsvoll sind schwaches Zentralfeld, hängende Bauern, Maroczy-Zange und Igel. Neue Strukturen holt die Engine nach einem Update einmal nach (`index_structures`, `STRUCT_V`). Gerät und Server erkennen sie nach denselben Regeln, `tests/bauern-fixture.json` prüft beide. Eine Struktur prägt eine Partie erst nach zehn Halbzügen am Stück. Die Seite zeigt immer beide Pläne, sie wertet keine Partie. Bilanz und Vorbilder kommen nur aus klassischen Partien, in denen beide Großmeister sind. Fehlen sie, fehlt nur dieser Teil. Prüfung: `tests/bauern-browser.cjs`.
 - **Lernpfad** (`66c-lernpfad.js`): je Repertoire-Eröffnung vier Schritte mit einem Satz Begründung. Golden ist nur der nächste, alle anderen bleiben frei wählbar. Der Stand kommt aus gespeicherten Übungen. Gezeigte Lösungen und Endspiele mit Hilfe zählen nicht. „Bauernstrukturen“ ist auch von hier erreichbar, weil die Karte auf dem Handy hinter dem Rand liegen kann. Prüfung: `tests/lernpfad-browser.cjs`.
 - **Grundsätze zu Fehlern** (`66d-grundsatz.js`): Genannt wird eine Grundsatz nur, wenn der Zug mindestens 20 Prozentpunkte Gewinnchance gekostet hat und die Stellung den Verstoß zeigt. Sonst schweigt der Trainer. Höchstens zwei je Partie, die teuersten zuerst, statt der Zahl der Patzer. Auf der Ergebniskarte steht nur der teuerste, der zweite unter „Mehr“. Zurückgenommene Züge zählen nicht, Partien ohne Trainer und Prüfungen auch nicht. Prüfung: `tests/grundsatz-browser.cjs` mit `tests/grundsatz-fixture.json`.
 - **Empfehlung auf „Trainieren“** (`trAdvice`): Oben steht genau ein Vorschlag mit Bild, Grund und dem einzigen goldenen Knopf. Eine Erinnerung, eine angefangene oder die erste Lernprobe gehen vor. Sonst in dieser Reihenfolge: Misslungenes, Fälliges, eigener Partiefehler, belegte Schwäche (`tdPractice`), offenes Endspiel, Eröffnung, Lernkarten. Jeder Grund stammt aus gespeicherten Ergebnissen. Was oben steht, fehlt in „Wiederholen“. Die Bretter der Auswahl darunter sind gedämpft, Texte nicht.
@@ -460,6 +460,7 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 | Stand oder Menge | Zahl |
 | Person oder Episode | Porträt oder Szene |
 | Naschspiel | Figur, mit der du spielst, klein dazu Kuchen oder Bärchen |
+| Rennen und Jagen | die Figuren, um die es geht, klein dazu eine Fahne |
 
 - Alle gezeichneten Bilder sitzen im selben ruhigen Kreis (`biArt`, `.tdBild`): 46 Prozent der Kachel, feine Linien aus `icon()`, nur die Farben der App. Keine großen, bunten oder comichaften Zeichnungen (Wunsch von René).
 - Das kleine Merkmal am Kreis wiederholt nie das Zeichen in der Mitte.
@@ -480,6 +481,19 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 - Zurückblättern gibt es hier nicht, die Stücke stehen in keiner Stellungsangabe.
 - Spielideen sind frei. Texte, Zeichnungen, Figuren, Namen und Aufstellungen aus Büchern übernehmen wir nicht.
 - Einstieg ist die Reihe „Minispiele“ in der Reise. Dazu kommt die Empfehlung des Trainers auf der Seite eines Grundsatzes und, bis etwa 1000 Elo, auf der Ergebniskarte. Beide führen zurück, woher du kamst, und beide sind nie golden.
+
+### Rennen und Jagen
+
+- Acht Minispiele mit normalen Figurenzügen und eigenem Ziel (`42d-rennen.js`), über dieselben Haken wie die Naschspiele. Gegeneinander: Königslauf, Fang den König, Acht gegen einen, Schaf und Wolf, Zwei Jäger. Allein: Um die Mauer, Alle an ihren Platz, Seitenwechsel.
+- Die Zielreihe ist golden umrandet, wenn man selbst dorthin will, und rot, wenn der Gegner dort nicht ankommen darf. Beim Sortieren zeigt jedes Zielfeld blass die Figur, die dorthin gehört. Außerhalb des Spielfelds tritt das Brett zurück, Mauern gibt es nur bei „Um die Mauer“.
+- Jede Aufstellung ist gemessen, nicht geschätzt: Wer gut spielt, kann gegen jeden Gegner gewinnen. Der Königslauf ist vollständig ausgerechnet und startet nur aus Stellungen, in denen Geradeauslaufen gegen gutes Spiel nicht reicht. Bei den Aufgaben allein ist der kürzeste Weg ausgerechnet (`rePar`).
+- Nach dem Ende sagt der Trainer in einem Satz, worauf es ankommt.
+
+### Knobeln
+
+- Vier Denkaufgaben allein (`42e-knobeln.js`): Wer steckt wo?, Springerreise, Friedliche Nachbarn, Alles im Blick. Acht bis zehn Stufen, jede nachweislich lösbar (`tests/minispiele.test.cjs`).
+- Gespielt wird durch Antippen. Wegnehmen kostet nichts, Aufstellen und Fragen zählen für die Sterne. In einer Sackgasse bleibt dieselbe Reise stehen, ein neuer Versuch gibt weniger Sterne.
+- Rot umrandet heißt: Diese Figuren greifen sich an. Ein Ring heißt: Dieses Feld bewacht noch niemand. Zahlen sagen, wie viele versteckte Figuren das Feld angreifen.
 
 ### Ein Profil für alle
 

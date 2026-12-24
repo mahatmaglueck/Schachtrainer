@@ -1,14 +1,22 @@
 /* ================= Bauernstrukturen: der Plan fürs Mittelspiel =================
-   Fünf Strukturen, die aus den Eröffnungen der App entstehen. bsFind erkennt sie nach denselben Regeln wie structure in
+   Zwölf Strukturen in drei Stufen, die aus den Eröffnungen der App entstehen. bsFind erkennt sie nach denselben Regeln wie structure in
    engine/app/gm.py (gemeinsam geprüft mit tests/bauern-fixture.json). side ist, wem die Struktur gehört: der Isolani, die hängenden
    Bauern, der Minderheitsangriff, das starke Feld, der Raum. Zahlen und Partien kommen aus Großmeisterpartien, sonst fehlen sie. */
 const BS=[
- {k:'iso',fen:'r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1',rep:0,skill:30},
- {k:'hole',fen:'rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R',rep:1,skill:45},
- {k:'block',fen:'r1bq1rk1/ppp1n1pp/3p1n2/3Ppp2/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1',rep:2,skill:45},
- {k:'carls',fen:'r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR',rep:3,skill:45},
- {k:'hang',fen:'r2q1rk1/pb1nbppp/5n1p/2pp4/7B/2N1PN2/PP2BPPP/R2Q1RK1',rep:3,skill:30}
-]
+ // lv: 1 zum Einstieg, 2 für Fortgeschrittene, 3 anspruchsvoll · o: Eröffnung, falls sie nicht zum Repertoire (rep) gehört
+ {k:'ital',lv:1,fen:'r1bq1rk1/1pp2ppp/p1np1n2/2b1p3/2B1P3/2PP1N2/PP1N1PPP/R1BQ1RK1',rep:0,skill:15},
+ {k:'symm',lv:1,fen:'r1bq1rk1/ppp1nppp/2nb4/3p4/3P4/2PB1N2/PP2NPPP/R1BQ1RK1',o:'Russisch (Petrow)',skill:30},
+ {k:'chain',lv:1,fen:'r1b1kbnr/pp3ppp/1qn1p3/2ppP3/3P4/2P2N2/PP2BPPP/RNBQK2R',o:'Französisch (Winawer)',skill:38},
+ {k:'iso',lv:2,fen:'r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1',rep:0,skill:30},
+ {k:'hole',lv:3,fen:'rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R',rep:1,skill:45},
+ {k:'block',lv:2,fen:'r1bq1rk1/ppp1n1pp/3p1n2/3Ppp2/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1',rep:2,skill:45},
+ {k:'carls',lv:2,fen:'r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR',rep:3,skill:45},
+ {k:'hang',lv:3,fen:'r2q1rk1/pb1nbppp/5n1p/2pp4/7B/2N1PN2/PP2BPPP/R2Q1RK1',rep:3,skill:30},
+ {k:'wall',lv:2,fen:'r1bq1rk1/pp2b1pp/2p1pn2/3p1p2/2PP4/5NP1/PP2PPBP/RNBQ1RK1',o:'Holländisch-Aufbau',skill:38},
+ {k:'caro',lv:2,fen:'r2q1rk1/pp1nbppp/2p1pn2/8/2PP4/5N1P/PP2QPP1/R1BR2K1',o:'Caro-Kann',skill:45},
+ {k:'maro',lv:3,fen:'r1bq1rk1/pp2ppbp/2np1np1/8/2PNP3/2N1B3/PP2BPPP/R2QK2R',o:'Symmetrie-Variante',skill:45},
+ {k:'igel',lv:3,fen:'r2q1rk1/1b1nbppp/pp1ppn2/8/2PNP3/1PN1B3/P3BPPP/R2Q1RK1',o:'Symmetrie-Variante',skill:45}
+].sort((a,b)=>a.lv-b.lv)
 const BS_HELD=10
 function bsFind(fen){
  const own=new Set(),foe=new Set()
@@ -21,6 +29,20 @@ function bsFind(fen){
   if(a.has('d4')&&(a.has('e3')||a.has('e2'))&&!on(a,'c')&&b.has('d5')&&(b.has('c6')||b.has('c7'))&&!on(b,'e'))return{k:'carls',side}
   if(a.has('c4')&&a.has('d4')&&!on(a,'b')&&!on(a,'e')&&!on(b,'c')&&!on(b,'d'))return{k:'hang',side}
   if(a.has('d4')&&!on(a,'c')&&!on(a,'e')&&!on(b,'d')&&(b.has('e6')||b.has('e7')||b.has('c6')||b.has('c7')))return{k:'iso',side}
+ }
+ // Die übrigen erst danach, damit die ersten fünf bleiben, was sie waren. Der Igel steht der Maroczy-Zange gegenüber und ist genauer.
+ for(const [side,a,b] of [['w',own,foe],['b',flip(foe),flip(own)]]){
+  const on=(s,f)=>[...s].some(q=>q[0]===f)
+  if(a.has('a3')&&a.has('b3')&&a.has('d3')&&a.has('e3')&&!on(a,'c')&&b.has('c5')&&!on(b,'d'))return{k:'igel',side}
+ }
+ for(const [side,a,b] of [['w',own,foe],['b',flip(foe),flip(own)]]){
+  const on=(s,f)=>[...s].some(q=>q[0]===f)
+  if(a.has('c4')&&a.has('e4')&&!on(a,'d')&&!on(b,'c')&&(b.has('d6')||b.has('d7')))return{k:'maro',side}
+  if(a.has('d4')&&a.has('e5')&&b.has('d5')&&b.has('e6'))return{k:'chain',side}
+  if(a.has('d4')&&a.has('e3')&&a.has('f4')&&b.has('d5'))return{k:'wall',side}
+  if(a.has('d4')&&!on(a,'e')&&on(a,'c')&&on(a,'b')&&on(b,'b')&&b.has('c6')&&b.has('e6')&&!on(b,'d'))return{k:'caro',side}
+  if(a.has('d4')&&a.has('c3')&&!on(a,'e')&&b.has('d5')&&!on(b,'e')&&(b.has('c6')||b.has('c7')))return{k:'symm',side}
+  if(a.has('e4')&&a.has('d3')&&a.has('c3')&&b.has('e5')&&b.has('d6'))return{k:'ital',side}
  }
  return null
 }
@@ -51,7 +73,7 @@ async function bsLoad(k){
 }
 const bsMine=k=>{const c=HJ.s.bs?.[k];return c?T('bs.mine',{n:c.n,w:c.w}):''}
 function bsPage(back=trFrom()){
- const w=hjPage('bsW',esc(T('bs.t')),`<p class="hint">${esc(T('bs.why'))}</p><ul class="miList bsList">${BS.map(b=>`<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.'+b.k))}</h3><small>${esc(T('bs.from',{o:trRaw(REP[b.rep].line.name)}))}</small>${bsMine(b.k)?`<small>${esc(bsMine(b.k))}</small>`:''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan')+': '+T('bs.'+b.k))}">${esc(T('bs.plan'))}</button></li>`).join('')}</ul>`,null,back)
+ const w=hjPage('bsW',esc(T('bs.t')),`<p class="hint">${esc(T('bs.why'))}</p>${[1,2,3].map(lv=>`<h3 class="bsLv">${esc(T('bs.l'+lv))}</h3><ul class="miList bsList">${BS.filter(b=>b.lv===lv).map(b=>`<li>${tdArt(bsArt(b.k))}<div><h3>${esc(T('bs.'+b.k))}</h3><small>${esc(T('bs.from',{o:trRaw(b.o||REP[b.rep].line.name)}))}</small>${bsMine(b.k)?`<small>${esc(bsMine(b.k))}</small>`:''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan')+': '+T('bs.'+b.k))}">${esc(T('bs.plan'))}</button></li>`).join('')}</ul>`).join('')}`,null,back)
  w.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>bsOpen(b.dataset.bs))
 }
 /* Eine Struktur: Stellung, Kennzeichen, je ein Plan für beide Seiten, dann Bilanz und Partien. home: wohin eine nachgespielte Partie zurückführt, done: nach dem Schließen. */
@@ -82,7 +104,7 @@ function lqDone(k,ok){
 // Drei Pläne, einer passt zur Stellung. Danach steht der richtige da, mit dem der Gegenseite.
 function lqOpen(k,{back=T('bs.t'),done=null}={}){
  // Reihenfolge und falsche Pläne wechseln mit dem Tag, sonst merkt man sich nur den Platz.
- const b=bsOf(k),turn=+hjToday().slice(-2),rest=BS.map(x=>x.k).filter(x=>x!==k),opts=[rest[turn%4],rest[(turn+1)%4]]
+ const b=bsOf(k),turn=+hjToday().slice(-2),rest=BS.map(x=>x.k).filter(x=>x!==k),opts=[rest[turn%rest.length],rest[(turn+1)%rest.length]]
  opts.splice(turn%3,0,k)
  const w=hjPage('bsAsk',esc(T('bs.'+k)),`<div class="bsTop">${tdArt({fen:b.fen+' w - - 0 1'})}<div><p>${esc(T('lq.ask'))}</p></div></div>
  <div class="bsPlans" id="lqList">${opts.map(o=>`<button type="button" class="btn lqOpt" data-lq="${o}">${esc(T('bs.'+o+'.own'))}</button>`).join('')}</div><div id="lqSay" role="status"></div>`,done,back)

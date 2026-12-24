@@ -390,7 +390,7 @@ async function tacDone(ok,from){
   }
   const c=TC.p.lp
   if(c.capture){
-   const reason=c.capture==='pin'?T('skill.pin.absolute')+' · b1 → b7 → b8':c.capture==='hold'?c.reply.slice(0,2)+' → '+c.reply.slice(2)+' · '+T('learn.hold'):T(c.capture==='trade'?'learn.trade':'learn.take')
+   const reason=c.capture==='pin'?T('learn.pin'):c.capture==='hold'?T('learn.hold'):T(c.capture==='trade'?'learn.trade':'learn.take')
    const why=c.pair===0?T('class.b5'):c.pair===1?T('class.b7'):reason
    TC.msg=esc([c.tryLine,ok&&c.played,why,T('class.check')].filter(Boolean).join(' · '))
   }
@@ -413,7 +413,7 @@ async function tacDone(ok,from){
   }else if(!c.pace)TC.msg+='<br>'+esc(lpIntroduction(c.id)||T('think.'+tdMethod().id))
   if(TC.p.lp.kind==='plan'||TC.p.lp.kind==='develop'){
    const t=TC.sol[1].slice(2,4)
-   TC.msg+=' · '+esc(T('lp.rule3'))+' · '+t+' → '+(['c3','f6'].includes(t)?'e4, d5':'d4, e5')
+   const [a,b]=['c3','f6'].includes(t)?['e4','d5']:['d4','e5'];TC.msg+='<br>'+esc(T('lp.aims',{s:t,a,b}))
   }
   draw();return
  }
