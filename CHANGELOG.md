@@ -77,6 +77,7 @@
 - In der Reise bleibt der nächste Schritt eines Kapitels am unteren Rand sichtbar, solange du liest.
 - Dein Profil zeigt zuerst, was du geschafft hast, und darunter die nächste Aufgabe aus deinem Tagesplan.
 - Behoben: „Profil“ und „Spielen“ öffneten sich mitten auf der Seite, wenn man vorher gescrollt hatte.
+- Nach einer Partie gegen einen Bot vergleicht die Ergebniskarte deine Eröffnung mit Partien von Großmeistern: bis zu welchem Zug du wie sie gespielt hast und was sie dort zogen, wo du abgebogen bist. Die passende Partie kannst du gleich nachspielen. Dafür müssen auf dem Server Großmeisterpartien geladen sein, das Verzeichnis dazu entsteht von selbst.
 - „Trainieren“ ist nach Themen geordnet: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Freie Übungen stehen bei ihrem Thema, dazu „Übungspartien“ mit Vorgabe. Bisher folgte jede Reihe einer anderen Ordnung.
 - Neu: „Deine Fehler“ sammelt Stellungen aus deinen ausgewerteten Partien nach Art, zum Beispiel „Figur ungedeckt stehen lassen“. Leichte kommen zuerst. Behoben ist ein Fehler, wenn du den besseren Zug allein findest, und du siehst, wie viele noch offen sind. Ab fünf Versuchen steht deine Stärke je Fehlerart dabei.
 - Endspiele: Tipps und das Urteil „Gewinn verschenkt“ stimmen jetzt auf jedem Gerät. Dame, Turm, zwei Türme und Bauer gegen König sind vollständig ausgerechnet statt geschätzt. Auf langsamen Geräten konnte der Tipp bisher Umwege gehen oder den Gewinn verpassen. Der Gegner wehrt sich dort so lange wie möglich.

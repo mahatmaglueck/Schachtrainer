@@ -659,3 +659,5 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 @media(max-width:560px){.miList li{grid-template-columns:88px minmax(0,1fr)}.miList .btn{grid-column:1/-1}}
 /* Feste Zugänge stehen vorn und sind ohne Wischen erreichbar: drei Karten nebeneinander, der Rest über die Pfeile */
 @media(max-width:780px){:is(#trPhases,#trRules) .tdShelf:not(.tdFew)>li{flex:0 0 calc((100% - 2*var(--sp-2))/3);min-width:0}}
+/* Ergebniskarte: Vergleich mit Großmeistern (48d-vorbild.js), leiser als der nächste Schritt */
+.geGm{display:flex;gap:var(--sp-3);background:var(--surf);border-radius:var(--r-l);padding:var(--sp-3)}.geGm>span .ic{width:24px;height:24px;color:var(--acc)}.geGm p{font-size:var(--fs-s)}.geGm .pvlink{display:inline-flex;align-items:center;gap:var(--sp-1);text-align:left;font-size:var(--fs-s)}.geGm .pvlink .ic{width:16px;height:16px;flex:none}

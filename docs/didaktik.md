@@ -79,6 +79,7 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 ## Partien und Stoff nach Spielstärke
 
 - **Zehn Minuten sind voreingestellt** (`PlanMinutes`). Ohne Lernzeit fehlen die Lernkarten und damit der eigentliche Lehrplan. In den persönlichen Einstellungen lassen sich 5, 10, 20 oder „Aus“ wählen, jede eigene Wahl bleibt. Die Zeit geht zuerst an die Partie, dann an fällige Fehler, belegte Schwächen, Lernkarten und zuletzt an den Rest. Neulinge machen zuerst die Lernprobe.
+- **Vorbilder statt Noten.** Großmeisterpartien zeigen nach der Partie, was andere in derselben Stellung spielten. Anders heißt nicht schlechter, deshalb steht dort kein Urteil.
 - **Nach der Partie erst fragen, dann zeigen.** „Wo ist die Partie gekippt?“ steht vor der Analyse. Wer kurz selbst überlegt, lernt mehr aus der Antwort.
 - **Eigene Fehler sind der beste Stoff.** Gruppiert wird nach Fehlerart, weil sie sagt, was zu üben ist. Eine Elo je Stellung wäre geraten, denn niemand sonst löst sie.
 - **Der Gegner passt.** Die Partie im Plan geht gegen jemanden in der Nähe der eigenen Stärke, nicht gegen den Bot vom ersten Tag. Wer selbst einen passenden gewählt hat, behält ihn.
