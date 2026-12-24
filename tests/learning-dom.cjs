@@ -1798,7 +1798,7 @@ async function checkPackD(w){
  assert.match(run("mateExplanation('6rk/6pp/7N/8/8/8/8/6K1 b - - 0 1')")||'-',/^-$/)
  assert.equal(run("mateExplanation('R5k1/5pp1/8/8/8/8/8/6K1 b - - 0 1')"),'')
  assert.equal(run("mateExplanation('kaputt')"),'')
- assert.match(run("reviewIdea(new Chess('3q3k/5N2/8/8/8/8/8/K7 b - - 0 1'),{to:'f7',color:'w'},null)"),/f7.*(d8.*h8|h8.*d8)/)
+ assert.match(run("reviewIdea(new Chess('3q3k/5N2/8/8/8/8/8/K7 b - - 0 1'),{to:'f7',color:'w'},null)"),/^(?=.*Dame auf d8)(?=.*König auf h8)/)
  // 15: Dasselbe Mattbild erklärt sich gleich, egal über welche Züge. Ein bloßes Schach und eine verstellte Diagonale sind kein Matt.
  const why=f=>run(`mateExplanation('${f}')`),fool=why('rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3')
  assert.equal(fool,['mate.q','mate.help','mate.ownrest'].map(k=>run(`T('${k}')`)).join(' '));assert.equal(why('rnb1kbnr/pppp1ppp/8/4p3/5PPq/8/PPPPP2P/RNBQKBNR w KQkq - 1 3'),fool)
@@ -2879,7 +2879,7 @@ async function checkReview(w){
  }
  const looks=ids.map(id=>run(`mentorLook(GV.fens[3],'d8h4','${id}')`))
  assert.equal(new Set(looks.map(x=>x.question)).size,5)
- assert.equal(looks[0].answer,'h4')
+ assert.equal(looks[0].answer,run("T('at.q',{s:'h4'})"))
  assert.equal(looks[1].answer,'h4 → g3 → f2 → e1')
  assert.equal(looks[4].answer,run("T('look.none')"))
  assert.equal(run("mentorLook(new Chess().fen(),'e2e4','irina').answer"),'20')

@@ -109,6 +109,7 @@
 - Neue Übungen „Angegriffene Figur retten“ aus bekannten Eröffnungen, bei denen jeder gute Rettungszug zählt.
 - Nach einem Fehler sagt der Trainer jetzt fast immer, woran es lag, zum Beispiel: „Nach Sd7 konnte dein Gegner zwei Figuren zugleich angreifen.“ Neu erkennt er auch Springer am Rand, liegen gelassene Freibauern und den König, der einen Freibauern nicht mehr einholt.
 - Zwölf Bauernstrukturen statt fünf, geordnet von leicht nach schwer: neu sind italienisches Zentrum, offene e-Linie, Bauernkette, Steinwall, festes Zentrum, Maroczy-Zange und Igel. Jede mit einem Plan für beide Seiten.
+- Erklärungen nennen jetzt Figuren statt nur Felder, zum Beispiel „König auf h8, Dame auf d8“. Die Zusatzsätze zu den 22 Grundsätzen sind kürzer und einfacher.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

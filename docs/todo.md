@@ -9,7 +9,7 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | ✓ 3 | Leichte Aufgaben zu „Angegriffene Figur retten“ | Mindestens zehn Stellungen bis 900, fachlich geprüft |
 | ✓ 4 | Mehr eigene Fehler mit einem Grundsatz erklären. Gemessen an echten Fehlzügen: vorher 27 %, jetzt 90 % | 14 von 22 Regeln mit Beispiel und Gegenbeispiel. Zentrum, offene Türme, Tausch bei Vorteil und verbundene Türme bleiben weg: In 2.900 Fehlern fand sich kein sicherer Beleg |
 | ✓ 5 | Bauernstrukturen von fünf auf zwölf, nach Schwierigkeit geordnet | Jede mit Stellung, Plan für beide Seiten und Übung |
-| 6 | Übrige technische Erklärungen vereinfachen | Keine Feldlisten und Pfeilketten mehr, wo Worte genügen |
+| ✓ 6 | Übrige technische Erklärungen vereinfachen | Keine Feldlisten und Pfeilketten mehr, wo Worte genügen |
 | 7 | Spielepaket „Rennen und Jagen“: Königslauf, Runde um die Mauer, Seitenwechsel, Figuren an ihren Platz, Turm gegen acht Bauern, zwei Türme gegen acht Bauern, Schaf und Wolf, König einsperren | Eigene Texte, Bilder und Aufstellungen. Gegner in Stufen, Rückweg, elf Sprachen |
 | 8 | Spielepaket „Knobeln“: Türme tauschen, Schiffe versenken, kleine Einzelaufgaben | wie oben |
 
