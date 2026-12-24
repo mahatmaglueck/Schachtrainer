@@ -47,6 +47,8 @@ module.exports=async function train(browser,out){
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung');assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
    // Ein Ausschnitt nur bei echten Stellungen: vier mal vier Felder, der letzte Zug ist dabei. Themen haben ein Zeichen.
    assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trPick .tdArt')].map(a=>[a.querySelectorAll('.mb i').length,a.querySelectorAll('.mb .lm').length>0,!!a.querySelector('.ic')])),[[16,true,false],[0,false,true],[0,false,true]])
+   // Jeder Ausschnitt zeigt die zuletzt gezogene Figur und genug drumherum.
+   if(width===390)assert.deepEqual(await p.evaluate(()=>[8,16,18,19,27].flatMap(id=>LP_DECK[id]).filter(r=>{const a=artRow(r),d=document.createElement('div');d.innerHTML=miniZoom(a.fen,a.flip,a.last);return!d.querySelector('.lm b')||d.querySelectorAll('b').length<4}).map(r=>r[0])),[])
    await p.locator('[data-td=pick-free-taktik]').click();await p.waitForFunction(()=>view==='taktik');await p.locator('#trainingBack').click();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'pick-free-taktik','Zurück zur gewählten Karte')
    await all();await p.locator('#trainingFree').waitFor()
    assert.deepEqual(await ids('trRepeat'),['line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')

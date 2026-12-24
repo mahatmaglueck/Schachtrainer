@@ -606,7 +606,7 @@ return''});if(r)issues.push(r)}
     await page.locator('#trainingBack').waitFor()
     if(!await page.evaluate(()=>view==='study'&&STUDY.ids.length===1))failures.push([file,'Keine Einzelstellung'])
     await page.locator('#trainingBack').click()
-    await page.locator('#trainingFree').waitFor()
+    await page.locator('#trPick').waitFor()
     if(!await page.evaluate(saved=>!$('bellPractice')&&ls.get('ot-spsave','')===saved,before))failures.push([file,'Rückweg oder Spielstand'])
    }catch(e){failures.push([file,e.message])}
   }
