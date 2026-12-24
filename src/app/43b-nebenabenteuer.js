@@ -21,7 +21,7 @@ function nbSeen(id){return!!(HJ.s.mg&&HJ.s.mg[id])}
 function nbCard(e){
  if(e.kind==='mini'){
   const d=MG[e.id]
-  return{id:'mini-'+e.id,art:spArt({id:d.opp}),t:mgT(d.t),r:nbSeen(e.id)?stT(['{n} von 3 Sternen','{n} of 3 stars']).replace('{n}',mgStars(e.id)):T('mini.'+e.id),go:()=>nbMini(e.id)}
+  return{id:'mini-'+e.id,art:d.na?naArt(e.id):spArt({id:d.opp}),t:mgT(d.t),r:nbSeen(e.id)?stT(['{n} von 3 Sternen','{n} of 3 stars']).replace('{n}',mgStars(e.id)):T('mini.'+e.id),go:()=>nbMini(e.id)}
  }
  const c=e.c,t=HL(c,'t')
  if(e.kind==='soon')return{id:'soon-'+c.id,art:{scene:c.steps[0].k,lock:true},off:true,t,r:stT(['Gesperrt · ab {d}','Locked · from {d}']).replace('{d}',nbDate(e.start))}

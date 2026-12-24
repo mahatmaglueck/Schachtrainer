@@ -1863,7 +1863,7 @@ assert.ok(run("TC.done===false&&TC.state!=='show'"),'Überspringen zeigt keine L
   assert.ok(q('.trDay').childElementCount)
  }
  // 13: Minispieltitel ohne Gegner und Elo, Gegner steht in der Gegnerzeile
- if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernkloppe');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
+ if(run("mgOpen('bauern')")){run("mgStart('bauern')");assert.equal(q('#otitle').textContent,'Bauernlauf');assert.match(q('#otext .obtx').textContent,/≈ \d+/);run("setView('coach')")}
  // 14: Spielkonto im Prolog – sichtbare Rückmeldung bei Erfolg und Fehler
  const acc=w.document.createElement('div');acc.innerHTML='<input id="hjpcc" value="tester">';w.document.body.appendChild(acc)
  run("window.__api1=api;window.__srv1=window.__SERVER;window.__SERVER=true;api=async()=>({})")
@@ -3326,7 +3326,7 @@ function checkAtlas(w,lang){
  // Der Held führt direkt in die Geschichte
  q('#hjAtlas .stop.hero').click()
  assert.equal(run('HJ.open'),'dorf')
- assert.equal(w.document.querySelectorAll('#hview [data-td^=mini-]').length,1)
+ assert.deepEqual([...w.document.querySelectorAll('#hview [data-td^=mini-]')].map(b=>b.dataset.td.slice(5)),['bauern','kuchen','baeren','koenig'])
  // Erststart: Geschichte zuerst, Zurück verbraucht sie nicht, „Ans Brett“ markiert sie als gesehen
  run('if(HJ.s.mg)delete HJ.s.mg.bauern')
  q('#hview [data-td=mini-bauern]').click()

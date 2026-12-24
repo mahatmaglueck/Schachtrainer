@@ -49,6 +49,9 @@ function geSteps(g){
  const again={t:T('ge.again'),go:()=>step?hjDuel(step):spStart(e.c,ls.get('ot-ngcol','w'),CK.tc,g.__odds||(g.__learn?'learn':undefined))}
  if(e.exam)return{gold:null,more:look?[look]:[],rest:[]}
  if(g.__story&&done)return{gold:{t:T('ge.story'),go:()=>hjStory(g.__story)},more:[rule,look].filter(Boolean),rest:[]}
+ // Wer noch am Anfang steht, übt den Grundsatz lieber im Spiel als in der Analyse.
+ const play=rule&&NA_EASY()&&naFor(top.i)
+ if(play)out.push({t:T('na.play',{t:mgT(MG[play].t)}),go:()=>naPlay(play,{t:T('gmv.back'),go:vbBack(g,'[data-ge]')})})
  if(rule&&look)out.push(look)
  // Woher die Partie kam: zurück zur Geschichte oder zum Tagesplan
  const from=g.__story?{t:T('today.tostory'),go:()=>hjStory(g.__story)}:TDL.run?trainingHome():null

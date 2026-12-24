@@ -3,7 +3,8 @@ const sqn=(f,r)=>'abcdefgh'[f]+(r+1);
 /* Zugleiste unter jedem Brett: frühere Stellungen ansehen, ohne die Partie zu ändern */
 const VW={k:null,n:0,src:null,fens:null,ucis:null,sans:null};
 function vwOwn(){return mode==='discuss'||mode==='gm'|| mode==='study'||mode=='learn'||mode=='game'||(mode=='prep'&&PR.mode=='explore'&&!PR.drill)||(mode=='tactic'&&TC.vh&&(TC.state=='solved'||TC.state=='show'))}
-function vwG(){if(vwOwn())return null;if(mode=='play')return game;if(mode=='drill')return'line';if(EXTM.includes(mode))return extG();return null}
+// Naschspiele blättern nicht: Kuchen und Bärchen stehen in keiner FEN.
+function vwG(){if(vwOwn()||mode==='mini'&&MGS.g?.na)return null;if(mode=='play')return game;if(mode=='drill')return'line';if(EXTM.includes(mode))return extG();return null}
 function vwLen(g){return g=='line'?ply:g?g.history().length:0}
 function vwOk(){if(VW.k==null)return false;const g=vwG();if(!g||g!==VW.src||vwLen(g)!=VW.n){VW.k=null;return false}return true}
 function vwBuild(g){const n=vwLen(g);VW.src=g;VW.n=n;

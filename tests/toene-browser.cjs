@@ -58,6 +58,9 @@ async function one(browser,out,width,height,theme,lang,fx){
    assert.equal(tones,fx==='aus'?'':fx==='dezent'||!q?'schlag':q==='!'?`schlag ${f} explosion`:`schlag ${f}+ explosion+`,key+' '+at);assert.ok(now,key)
    if(fx==='voll'&&q)assert.equal(col,await p.evaluate(()=>flip?4:3),'Bauern laufen von der richtigen Linie los')
   }
+  // 5b · Naschspiele: Ein Stück klingt wie ein leichter Schlag, ein leeres Feld wie jeder Zug.
+  await p.evaluate(()=>{fxClear();mgStart('kuchen');MGS.set={solo:true,par:2,men:[{q:naSq('a1'),c:'w',t:'r'}],food:[[naSq('a4'),'f'],[naSq('d4'),'f']]};MGS.g=naGame(MGS.set);draw()});await wait(400);await heard()
+  await tap('a1');await tap('b1');await wait(300);assert.deepEqual(await heard(),['zug'],'Leeres Feld '+at);await tap('b1');await tap('a1');await wait(300);await heard();await tap('a1');await tap('a4');await wait(300);assert.deepEqual(await heard(),['schlag'],'Kuchen '+at)
   // 6 · Der Klang selbst: hörbar, nie übersteuert, und der stärkste Moment liegt auf dem Bild.
   if(fx==='voll'){
    const wave=await p.evaluate(async()=>{const old={...TON},o={};try{for(const n of Object.keys(TONE))for(const full of [false,true]){const c=new OfflineAudioContext(1,22050*2.6,22050);tonUse(c);TON.out.gain.value=.55;TONE[n](.005,{full,val:3,col:3})

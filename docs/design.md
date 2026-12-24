@@ -19,7 +19,7 @@
 
 **Eine Empfehlung, drei Karten, eine Seite für alles:** „Trainieren“ zeigt unter der Empfehlung genau drei Karten (`trPicks`): erst Offenes (Fälliges, eigene Fehler), dann Taktik, dann was zur Spielstärke passt. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat oder etwa 1000 Elo spielt, davor kommen Lernkarten und Grundsätze. Ein falsch eingeschätzter Schüler findet alles unter „Alle Übungen“.
 
-**Bilder:** Ein Brett nur, wenn die Übung mit genau dieser Stellung beginnt, dann als Ausschnitt um den letzten Zug (`miniZoom`, vier mal vier Felder, im Endspiel so groß, dass alle Figuren hineinpassen). Partien zeigen das ganze Brett. Themen haben ein eigenes Zeichen, Bauernstrukturen nur die Bauern.
+**Bilder:** Jede Kachelart hat genau eine Bildart, festgelegt unter „Kachelbilder“ und geprüft in `tests/kacheln-browser.cjs`.
 
 **Eine Ordnung für alle Reihen:** Jede beantwortet „Was möchtest du verbessern?“. Freie Übungen (`lessonFree`) stehen bei ihrem Thema (`lessonRow`), „ohne Wertung“ steht auf der Karte. Die neun festen Zugänge stehen vorn in ihrer Reihe und sind ohne Wischen erreichbar. Keine Übung steht doppelt.
 
@@ -445,10 +445,41 @@ Für die Umstellung gilt [Trainerunterricht ohne Dropdowns](#trainerunterricht-o
 - Ab 1.76.0: Gibt es eine konkrete Übung aus einer eigenen Partie (`chainCur`), steht „Deine nächste Aufgabe“ mit „Übe die Stellung aus deiner Partie vom …“ zuerst, sonst gilt ab 1.82.0 die Auswahlregel aus dem Abschnitt „Profil nach Fähigkeiten“. Der Verlauf mit Statistiken folgt zuletzt. Je Gruppe höchstens eine Aktion. Konkurrierende allgemeine Aufforderungen („Löse eine Lernprobe“) weichen bei vorhandener Übung einem knappen Hinweis.
 - Aussagen aus Partien nutzen ausschließlich `devObs` (dieselbe Stichprobe und Motivwahl wie der Tagesplan: `gameSample`, `tacticFocus`). Die Datenlage steht in einem Satz („Für einen Trend fehlen noch n ausgewertete Partien.“), Zähler und Regeln stehen hinter „Wie wird das ermittelt?“. Ein einzelner Fehler begründet keine Schwäche. Ein bestehender Tagesplan bleibt unverändert, Detailansichten setzen nichts zurück.
 
+### Kachelbilder
+
+Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kacheln-browser.cjs` liest dafür alle Kacheln der App.
+
+| Was dahinter liegt | Bild |
+|---|---|
+| Übung oder Eröffnung, die mit genau dieser Stellung beginnt | Ausschnitt der Stellung (`miniZoom`), mindestens vier Figuren, das Feld des letzten Zugs ist dabei |
+| Partie | ganzes Brett |
+| Bauernstruktur | ganzes Brett, nur Bauern |
+| Benannte Übung ohne feste Stellung (Turm ziehen, Dame gegen König, Rätsel von Freunden) | ihr Zeichen oder ihre Figuren im Kreis, klein dazu ein Puzzleteil |
+| Eigene Fehler, eigene und neue Stellung zu einem Grundsatz | Kraftbauer, klein dazu das Zeichen der Fehlerart |
+| Thema oder Werkzeug (Lernpfad, Gegneranalyse, Zeitdruck, Wochenziel) | ein eigenes Zeichen im Kreis, jedes steht für genau ein Thema |
+| Stand oder Menge | Zahl |
+| Person oder Episode | Porträt oder Szene |
+| Naschspiel | Figur, mit der du spielst, klein dazu Kuchen oder Bärchen |
+
+- Alle gezeichneten Bilder sitzen im selben ruhigen Kreis (`biArt`, `.tdBild`): 46 Prozent der Kachel, feine Linien aus `icon()`, nur die Farben der App. Keine großen, bunten oder comichaften Zeichnungen (Wunsch von René).
+- Das kleine Merkmal am Kreis wiederholt nie das Zeichen in der Mitte.
+
+
 ### Minispiele: Gegner werden stärker
 
 - Keine Gegnerwahl am Brett. Es beginnt mit Lotte, nach jedem Sieg kommt die nächste, stärkere Figur der Reise (`mgLadder`, `HJ.s.mg[id].lv`). Nach einer Niederlage oder Remis bleibt sie. Nach der letzten bleibt es bei ihr. Im Spiel „Überleben“ steht zuerst dein Schatten da, so erzählt es die Geschichte.
 - Die Stärke steigt wirklich: sechs Stufen (`MG_LV`), Figuren dazwischen mischen zwei Stufen. Höchstens 0,9 Sekunden je Zug. Jede Änderung an `mgBrain` muss `tests/minispiele.test.cjs` bestehen, dort spielen die Stufen gegeneinander.
+
+### Naschspiele
+
+- Sieben Minispiele, in denen statt Bauern Kuchen oder Bärchen auf den Feldern liegen (`42c-naschen.js`). Erlaubt sind nur die normalen Züge der Figuren. Ein Stück beendet den Zug.
+- „Ernas Apfelkuchen“ spielst du allein: zehn Kuchen, gewertet nach dem kürzesten Weg (`naPar`, ausgerechnet). Ein Stern heißt derselbe Kuchen noch einmal, „Neu starten“ behält die Aufstellung.
+- Die anderen sechs gehen gegen Figuren der Reise. Aufstellungen sind zufällig, aber gespiegelt: gleiche Wege für beide, im ersten Zug kein Bissen und kein Schlag.
+- Eine Partie endet durch Fangen, durch Mehrheit, wenn die eigene Sorte leer ist, oder nach 20 Zügen ohne Bissen durch Zählen.
+- Über dem Rat des Trainers steht der Stand in einer Zeile (`.naScore`). Steht deine Figur so, dass sie geschlagen werden kann, warnt der Trainer sofort.
+- Zurückblättern gibt es hier nicht, die Stücke stehen in keiner Stellungsangabe.
+- Spielideen sind frei. Texte, Zeichnungen, Figuren, Namen und Aufstellungen aus Büchern übernehmen wir nicht.
+- Einstieg ist die Reihe „Minispiele“ in der Reise. Dazu kommt die Empfehlung des Trainers auf der Seite eines Grundsatzes und, bis etwa 1000 Elo, auf der Ergebniskarte. Beide führen zurück, woher du kamst, und beide sind nie golden.
 
 ### Ein Profil für alle
 

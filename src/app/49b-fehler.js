@@ -52,17 +52,16 @@ function mistGroups(){
   .filter(g=>g.list.length).sort((a,b)=>b.open-a.open||b.list.length-a.list.length)
 }
 const mistName=t=>T('tv.l.mot.'+t)
-const mistArt=x=>({fen:tdFen(x.fen,[x.pre]),flip:x.fen.split(' ')[1]==='w',last:x.pre,zoom:1})
 // Die Karte in „Aus deinen Partien“, sobald es Stellungen gibt. Sonst null.
 function mistCard(){
  const G=mistGroups();if(!G.length)return null
  const all=G.reduce((s,g)=>s+g.list.length,0),done=G.reduce((s,g)=>s+g.done,0)
- return{art:mistArt(mistSort(G[0].list)[0]),done:done===all,t:T('mist.t'),r:T('mist.fixed',{n:done,m:all}),go:mistPage}
+ return{art:biKraft(),done:done===all,t:T('mist.t'),r:T('mist.fixed',{n:done,m:all}),go:mistPage}
 }
 function mistPage(){
  const G=mistGroups(),all=G.reduce((s,g)=>s+g.list.length,0),done=G.reduce((s,g)=>s+g.done,0),bar=(n,m)=>`<span class="miBar" aria-hidden="true"><i data-ui="width" style="--ui-width:${Math.round(n/m*100)}%"></i></span>`
  const w=hjPage('mistW',esc(T('mist.t')),`<div class="miAll"><b>${esc(T('mist.fixed',{n:done,m:all}))}</b>${bar(done,all)}<p>${esc(T('mist.why'))}</p></div>
- <ul class="miList">${G.map((g,i)=>`<li data-mist="${g.t}">${tdArt(mistArt(mistSort(g.list)[0]))}<div><h3>${esc(mistName(g.t))}</h3><small>${esc(T('mist.fixed',{n:g.done,m:g.list.length}))}</small>${bar(g.done,g.list.length)}${g.rec?.n>=5?`<small>${esc(T('mist.elo',{n:Math.round(g.rec.r/10)*10}))}</small>`:''}${grMost(g.list)!=null?`<small class="miGr">${esc(T('gr.most',{r:grText(grMost(g.list))}))}</small>`:''}</div>
+ <ul class="miList">${G.map((g,i)=>`<li data-mist="${g.t}">${tdArt(biKraft(BI_MIST[g.t]))}<div><h3>${esc(mistName(g.t))}</h3><small>${esc(T('mist.fixed',{n:g.done,m:g.list.length}))}</small>${bar(g.done,g.list.length)}${g.rec?.n>=5?`<small>${esc(T('mist.elo',{n:Math.round(g.rec.r/10)*10}))}</small>`:''}${grMost(g.list)!=null?`<small class="miGr">${esc(T('gr.most',{r:grText(grMost(g.list))}))}</small>`:''}</div>
  <button type="button" class="btn${!i&&g.open?' pri':''}" data-mistgo="${g.t}">${esc(g.open?T('tr.practise'):stT(['Nochmal','Again']))}</button></li>`).join('')}</ul>`,null,trFrom())
  w.querySelectorAll('[data-mistgo]').forEach(b=>b.onclick=()=>{TR.back={td:'mist',y:0};pgClear();TC.inject=null;TC.mt=null;trainingLaunch({go:()=>tvGo('mist:'+b.dataset.mistgo)})})
 }

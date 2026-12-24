@@ -93,6 +93,10 @@
 - Endspiele: Tipps und das Urteil „Gewinn verschenkt“ stimmen jetzt auf jedem Gerät. Dame, Turm, zwei Türme und Bauer gegen König sind vollständig ausgerechnet statt geschätzt. Auf langsamen Geräten konnte der Tipp bisher Umwege gehen oder den Gewinn verpassen. Der Gegner wehrt sich dort so lange wie möglich.
 - Behoben: Beim „Remis halten“ galt die Stellung schon als verloren, wenn der Gegner umwandelte, auch wenn du die neue Dame sofort schlagen konntest.
 - Behoben: In allen Sprachen außer Deutsch konnte die App beim Öffnen einer Analyse einfrieren.
+- Sieben neue Minispiele zum Naschen: In „Ernas Apfelkuchen“ sammelst du allein alle Stücke auf dem kürzesten Weg. In den anderen geht es um Gummibärchen gegen Lotte, Ben und Mira, mit Springer, König, Turm, Dame oder zwei Figuren.
+- Der Trainer empfiehlt das passende Minispiel: Lässt du öfter eine Figur ungedeckt stehen, übst du genau das bei der „Bärenjagd“. Es steht beim Grundsatz und für Einsteiger auch gleich nach der Partie.
+- Jede Karte zeigt am Bild, was dahinter liegt: Ausschnitt für eine Stellung, ganzes Brett für eine Partie, Puzzleteil für eine Übung, starker Bauer für deine eigenen Fehler.
+- „Bauernkloppe“ heißt jetzt „Bauernlauf“.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

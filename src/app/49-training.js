@@ -193,7 +193,7 @@ function trainingBar(v){
  if(bar.classList.contains('hide'))return
  const episode=v==='taktik'&&epRun
  const home=trainingHome()
- const [label,go]=v==='mini'?[T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
+ const [label,go]=v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
  bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
  const back=$('trainingBack')
  bdBack(back,label);back.onclick=go
@@ -253,15 +253,8 @@ function trRepeats(){
   if(o)out.push({id:'line-'+r.rep,why:T('adv.line'),art:tdTaskArt({action:'opening',lesson:o}),t:trRaw(o.name),r:T('tr.due',{d:spWhen(r.due/1000)}),hot:true,go:()=>olStart(o)})
  }
  studyExtras(out)
- for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:{fen:e.fen,zoom:1},t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
+ for(const e of ENDG)if(ends[e.id]?.help)out.push({id:'end-'+e.id,why:T('reason.end.help'),art:biEnd(e.fen),t:trRaw(e.t),r:T('tr.helped'),go:()=>{EG.i=ENDG.indexOf(e);ls.set('ot-egi',String(EG.i));tvGo('end')}})
  return out.slice(0,10)
-}
-// Die nächste Lernkarte: zuerst eine fällige, sonst die erste, die noch neu ist
-function artNext(s){
- const due=Object.entries(s.cards).filter(([,c])=>c?.next<=hjToday()).sort(([,a],[,b])=>a.next.localeCompare(b.next))[0]
- if(due&&LP_DECK[due[1].id])return artCard({id:due[1].id,key:due[0]})
- for(const id of [8,9,13,16,18,20])for(const row of LP_DECK[id])if(!s.cards[row[0]])return artRow(row)
- return artSkill(16)
 }
 // Die drei Unterrichtsformen. Der Trainer wählt die Aufgabe, die Karte zeigt den Stand.
 function trLessons(){
@@ -276,15 +269,15 @@ function trLessons(){
 // Eigener Stand, wo es ihn gibt. Sonst sagt die Karte, was man dort übt.
 function trOptions(){
  const ends=egRes(),solved=ENDG.filter(e=>ends[e.id]?.help===false).length
- const line=olSpec(undefined,tdMethod().id,true),rating=prTacRating(),n=TV.data?.games?.length||0,rival=spCand(),mot=TV.sk?.W?.mot||{}
- const own=chainCur(),pos=own&&chainCheck(own,own.color),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
+ const line=olSpec(undefined,tdMethod().id,true),rating=prTacRating(),n=TV.data?.games?.length||0,mot=TV.sk?.W?.mot||{}
+ const own=chainCur(),kind=own?.t||['hang','mate','mated'].filter(k=>mot[k]>0).sort((a,b)=>mot[b]-mot[a])[0]
  const state={
   auto:{art:{ic:'sunrise'},r:line?trRaw(line.name):null},
   taktik:rating?{art:{ic:'puzzle',n:rating},r:T('pr.rating')}:{art:{ic:'puzzle'}},
   endspiel:{art:{ic:'king'},r:solved?T('today.of',{n:solved,m:ENDG.length}):null},
-  own:{art:pos?{fen:pos.fen(),flip:own.color==='b',last:own.pre,zoom:1}:{ic:'target'},r:kind?T('tv.l.mot.'+kind):null},
+  own:{art:biKraft(),r:kind?T('tv.l.mot.'+kind):null},
   game:n?{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')}:{art:{ic:'chart'}},
-  gegner:rival&&{art:spArt(rival)}
+  gegner:{art:{ic:'search'}}
  }
  return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||(id==='taktik'?T('tm.mixd'):sub)}))
 }
@@ -351,7 +344,7 @@ function trAdvice(repeats,options){
  const way=lwAdvice()
  if(way)return{id:'advice',art:way.art,t:way.t,why:T('lw.after',{o:trRaw(REP[way.rep].line.name)})+' '+lwWhy(way),go:()=>way.k==='plan'?way.go():lwGo(way)}
  const e=stgCur()>=4&&endNext()
- if(e)return{id:'advice',art:{fen:e.fen},t:trRaw(e.t),why:T(egRes()[e.id]?'reason.end.help':'reason.end.new'),go:()=>tdGo({action:'end',eg:e.id})}
+ if(e)return{id:'advice',art:biEnd(e.fen),t:trRaw(e.t),why:T(egRes()[e.id]?'reason.end.help':'reason.end.new'),go:()=>tdGo({action:'end',eg:e.id})}
  const line=olSpec(undefined,tdMethod().id,true)
  if(line)return{id:'advice',art:tdTaskArt({action:'opening',lesson:line}),t:olTitle(line),why:tdReason({action:'opening',lesson:line})||T('path.next')+'.',go:()=>olStart(line)}
  return{...trLessons()[0],id:'advice',why:T('path.next')+'.'}

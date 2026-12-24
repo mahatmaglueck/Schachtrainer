@@ -4,7 +4,7 @@ const {server,seed}=require('./browser-fixture.cjs')
 const TABS=['heute','train','spielen','held','trainer']
 // Nur Knöpfe, Plattformen und noch fehlende Werte dürfen ein bloßes Zeichen zeigen.
 // Themen unter „Trainieren“ haben ein eigenes Zeichen, denn sie beginnen nicht mit einer bestimmten Stellung.
-const SIGNS=/^(plat-|plus$|invite$|all$|course$|strength$|open$|tac$|matches$|inbox$|daily$)|^pick-(free-(taktik|own|auto)|lernpfad|lpStart|classRule)$|^train-own$/
+const SIGNS=/^(plat-|plus$|invite$|all$|course$|strength$|open$|tac$|matches$|inbox$|daily$|week$)|^pick-(free-(taktik|own|auto)|lernpfad|lpStart|classRule)$|^train-own$/
 module.exports=async function pages(browser,out){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1,dorf2:2,dorf3:3,dorf4:4,bru1:5,bru2:6},pro:true,stgV:1,stg:99,elo:1050,eloN:14,opp:{lotte:{w:3,d:0,l:1}}}})
  const runs=[[320,568,'dark','de'],[390,844,'light','de'],[820,1100,'light','ru'],[1280,900,'light','de'],[1680,950,'dark','de']].filter(r=>!process.env.NUR||r[0]===+process.env.NUR)
