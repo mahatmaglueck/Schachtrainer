@@ -82,7 +82,7 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
 4. Release-Archiv bauen:
    ```bash
    mkdir -p /tmp/rel/schachtrainer
-   cp -r appinfo lib templates js css img l10n data LICENSE README.md CHANGELOG.md /tmp/rel/schachtrainer/
+   cp -r appinfo lib templates js css img audio l10n data LICENSE README.md CHANGELOG.md /tmp/rel/schachtrainer/
    tar --owner=0 --group=0 -czf schachtrainer.tar.gz -C /tmp/rel schachtrainer
    ```
 5. Rene legt auf GitHub das Release an: **Tag `v1.25.0`** (genau die Versionsnummer mit „v“), Ziel `main`,
