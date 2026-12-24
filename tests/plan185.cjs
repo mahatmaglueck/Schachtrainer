@@ -179,6 +179,14 @@ for(const [id,rows] of Object.entries(deck)){
     assert(!g.SQUARES.some(t=>g.get(t)?.type==='p'&&Math.abs(t.charCodeAt(0)-m.to.charCodeAt(0))===1))
    }
    if(kind==='hold')assert.match(m.to,/^[ah][18]$/)
+   // Gerettet heißt: Der Angreifer ist geschlagen, oder die Figur geht auf keinen Fall mehr verloren, ohne dass etwas zurückkommt.
+   if(kind==='save'){
+    const V={p:1,n:3,b:3,r:5,q:9,k:99},by=pre.slice(2,4),before=new Chess(fen);before.move({from:pre.slice(0,2),to:by})
+    const back=before.fen().split(' ');back[1]=back[1]==='w'?'b':'w';back[3]='-'
+    const at=new Chess(back.join(' ')).moves({verbose:true}).find(x=>x.from===by&&x.captured&&'nbrq'.includes(x.captured));assert(at,key+' greift nichts an')
+    const where=m.from===at.to?m.to:at.to
+    if(m.to!==by)assert(!g.moves({verbose:true}).some(x=>{if(x.to!==where||!x.captured)return false;const h=new Chess(g.fen());h.move(x);return V[x.captured]>V[x.piece]||!h.moves({verbose:true}).some(y=>y.to===where)}),key+' '+u+' verliert die Figur')
+   }
    g.undo()
   }
  }

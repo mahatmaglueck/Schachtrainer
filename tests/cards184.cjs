@@ -12,7 +12,7 @@ for(const cards of Object.values(ctx.LP_DECK)){
  }
 }
 // Jedes häufige Thema hat genug Leichtes. Vorher waren es bei „Schach abwehren“ zwei von vierzig.
-for(const id of [7,8,9,12,14,16,17,19,20])assert(ctx.LP_DECK[id].filter(r=>r[3]<=900).length>=10,'Leichte Karten fehlen: '+id)
+for(const id of [7,8,9,12,13,14,16,17,19,20])assert(ctx.LP_DECK[id].filter(r=>r[3]<=900).length>=10,'Leichte Karten fehlen: '+id)
 // Ohne eigene Wertung zählt, was in der Probe gelang, sonst die leichteste Stufe. Mit drei gewerteten Themen ihr Schnitt.
 assert.deepEqual([{},{probe:{finished:'x'}},{probe:{finished:'x',top:800}},{probe:{finished:'x',top:800},skills:{a:{rating:{r:900}},b:{rating:{r:1000}},c:{rating:{r:1100}}}}].map(x=>ctx.lpStart({skills:{},...x})),[1100,500,800,1000])
 const low={minutes:10,cards:{},skills:{3:{attempts:[],placed:true},8:{attempts:[],placed:true}},probe:{finished:'x',top:600}}

@@ -50,6 +50,7 @@ function tdTaskArt(t){
  if(t.action==='reise'){const a=hjStep(t.step);if(a)return{scene:a.k}}
  if(t.action==='nar')return{face:'gustav'}
  if(t.action==='again'){const x=studyAgainDue()[0];if(x)return{fen:x.fen,flip:x.fen.split(' ')[1]==='b',zoom:1}}
+ if(t.action==='own')return biKraft()
  if(t.action==='probe')return artSkill(LP_PLACE[0][0])
  if(t.action==='study')return ART_TAKE
  if(t.action==='lp'&&t.cards?.length)return artCard(t.cards[Math.min(t.solved||0,t.cards.length-1)])

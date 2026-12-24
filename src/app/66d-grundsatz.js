@@ -89,6 +89,7 @@ function grEnd(g){
   S.r[r.i]={n:(old?.n||0)+1,g:S.g,day:hjToday(),d:r.d,x:xs.slice(0,3)}
  }
  // Drei Partien ohne denselben Verstoß: einmal sagen, dass es besser geworden ist
+ mistKeep()
  const kept=Object.keys(S.r).map(Number).find(i=>!S.r[i].ok&&!S.r[i].ext&&S.g-S.r[i].g>=GR_KEEP)
  if(kept!=null)S.r[kept].ok=1
  hjSave()

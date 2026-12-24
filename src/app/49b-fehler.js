@@ -1,12 +1,13 @@
 /* ================= Deine Fehler =================
    Alle ausgewerteten eigenen Partiefehler nach Art, mit Fortschritt. Die Stellungen liefert der Server (/api/mistakes),
-   hier steht nur, was daraus wurde: HJ.s.mist = {ok:{Stellung:Tag}, tr:{Stellung:Tag}, r:{Art:Wertung}}.
+   hier steht nur, was daraus wurde: HJ.s.mist = {ok:{Stellung:Tag}, tr:{Stellung:Tag}, r:{Art:Wertung}}. Dazu für den Tagesplan
+   at:{Stellung:letzter Versuch}, re:{Stellung:nach einer Woche noch gewusst} und q:[die nächsten Stellungen], damit er ohne Netz auskommt.
    Behoben ist ein Fehler, wenn er allein und beim ersten Zug gelingt. Die Wertung bewegt nur der erste Versuch je Stellung,
    sonst stiege sie durch Auswendiglernen. */
 const MIST_KINDS=['hang','mate','mated','other'],MIST_MAX=600
 const MISTS={by:null,asked:0,key:''}
 function mistKey(x){let h=2166136261;for(const c of x.fen.split(' ').slice(0,2).join(' ')+x.pre)h=Math.imul(h^c.charCodeAt(0),16777619);return(h>>>0).toString(36)}
-function mistState(){const M=HJ.s.mist||={};M.ok||={};M.tr||={};M.r||={};return M}
+function mistState(){const M=HJ.s.mist||={};M.ok||={};M.tr||={};M.r||={};M.at||={};M.re||={};M.q||=[];return M}
 // Grob geschätzt: Schläge und Schachs sieht man leichter als stille Züge, große Verluste leichter als kleine. 0 leicht bis 2 schwer.
 function mistLevel(x){
  const g=new Chess(x.fen);if(!mvUci(g,x.pre))return 1
@@ -25,15 +26,42 @@ function mistDone(x,result){
   const base=(typeof strategyElo==='function'?strategyElo():null)??hjEloShown()??1000,rec=M.r[x.t]
   M.r[x.t]={...lpRating(rec||{r:base,rd:200,sigma:.06},Math.max(400,Math.min(2600,base+(mistLevel(x)-1)*200)),result==='clean'?1:result==='clue'?.5:0),n:(rec?.n||0)+1}
  }
- if(result==='clean')M.ok[k]=day;else delete M.ok[k]
- for(const part of [M.ok,M.tr]){const old=Object.keys(part);if(old.length>MIST_MAX)for(const k of old.slice(0,old.length-MIST_MAX))delete part[k]}
+ if(result==='clean'){if(M.ok[k]&&M.ok[k]<=hjToday(MIST_AGAIN))M.re[k]=day;M.ok[k]=day}else{delete M.ok[k];delete M.re[k]}
+ M.at[k]=day
+ for(const part of [M.ok,M.tr,M.at,M.re]){const old=Object.keys(part);if(old.length>MIST_MAX)for(const k of old.slice(0,old.length-MIST_MAX))delete part[k]}
  hjSave()
 }
 // Zwei Geräte: Behobenes und Versuchtes beider zählt, bei der Wertung die mit mehr Versuchen.
 function mistMerge(a,b){
  if(!a||!b)return a||b
  const r={...a.r};for(const [k,x] of Object.entries(b.r||{}))if((x?.n||0)>(r[k]?.n||0))r[k]=x
- return{ok:{...b.ok,...a.ok},tr:{...b.tr,...a.tr},r}
+ const late=(x={},y={})=>{const o={...x};for(const [k,d] of Object.entries(y))if(!(o[k]>=d))o[k]=d;return o}
+ return{ok:{...b.ok,...a.ok},tr:{...b.tr,...a.tr},r,at:late(a.at,b.at),re:{...b.re,...a.re},q:a.q?.length?a.q:b.q||[]}
+}
+/* Eigene Fehler im Tagesplan: aus der Sammlung, aus den Grundsätzen der Botpartien und aus dem gemerkten Vorrat.
+   Dran ist, was noch offen ist und heute nicht schon versucht wurde. Allein Gelöstes kommt nach einer Woche einmal wieder. */
+const MIST_AGAIN=7,MIST_KEEP=20
+function mistPool(){
+ const out=new Map(),add=x=>{if(x?.fen&&x.pre&&x.best&&x.mine){const k=mistKey(x);if(!out.has(k))out.set(k,x)}}
+ Object.values(MISTS.by||{}).flat().forEach(add)
+ Object.values(HJ.s?.gr?.r||{}).forEach(r=>(r.x||[]).forEach(add))
+ mistState().q.forEach(add)
+ return out
+}
+const mistDay=x=>x.day||(x.at?hjDayOf(x.at*1000):'')
+function mistDue(){
+ if(!HJ.s)return[]
+ const M=mistState(),today=hjToday(),week=hjToday(MIST_AGAIN)
+ return[...mistPool()].filter(([k])=>M.ok[k]?!M.re[k]&&M.ok[k]<=week:M.at[k]!==today)
+  .map(([k,x])=>[x,M.ok[k]?1:0,mistLevel(x),mistDay(x)]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]||b[3].localeCompare(a[3])).map(x=>x[0])
+}
+function mistKeep(){
+ const M=mistState(),first=!M.q.length
+ M.q=[...mistPool()].filter(([k])=>!M.re[k]).map(([,x])=>x).sort((a,b)=>(M.ok[mistKey(a)]?1:0)-(M.ok[mistKey(b)]?1:0)||mistLevel(a)-mistLevel(b)||mistDay(b).localeCompare(mistDay(a))).slice(0,MIST_KEEP)
+  .map(x=>({fen:x.fen,pre:x.pre,best:x.best,mine:x.mine,reply:x.reply||'',t:x.t,loss:x.loss||0,ply:x.ply,opp:x.opp||'?',day:mistDay(x)}))
+ hjSave()
+ // Beim allerersten Mal kommen die Fehler noch in den heutigen Plan, solange nichts davon begonnen ist.
+ if(first&&M.q.length)try{const P=JSON.parse(ls.get('ot-today','null'));if(P?.d===hjToday()&&!P.tasks.some(t=>t.done||t.solved||t.probe)){ls.set('ot-today','null');if(view==='heute')tdRender()}}catch(e){stErr(e)}
 }
 // Einmal je Stand der Partien laden. Ohne Server oder bei einem Fehler bleibt die bisherige Karte.
 async function mistLoad(){
@@ -43,9 +71,15 @@ async function mistLoad(){
  try{
   const lists=await Promise.all(MIST_KINDS.map(t=>api('/api/mistakes?type='+t+'&limit=60')))
   MISTS.by=Object.fromEntries(MIST_KINDS.map((t,i)=>[t,Array.isArray(lists[i])?lists[i].filter(x=>x?.fen&&x.pre&&x.best).map(x=>({...x,t})):[]]))
-  grFromGames()
+  grFromGames();mistKeep()
   if(view==='training')trRepaint()
  }catch(e){MISTS.asked='';stErr(e)}
+}
+// Aus dem Tagesplan: nur so viele, wie der Plan verspricht, gemischt nach Art. Danach geht der Plan weiter.
+function mistPlan(t){
+ const list=mistDue().slice(0,Math.max(1,t.target-(t.solved||0)));if(!list.length)return trainingHome().go()
+ HJ.train=null;hjBackHide();TC.inject=null;TC.mt=null;TC.p=null;TC.state='idle';TC.own={t:list[0].t,list,i:0,plan:true};ls.set('ot-lsub','taktik')
+ if(view==='taktik')tacOpen();else guard(()=>setView('taktik'))
 }
 function mistGroups(){
  const ok=mistState().ok

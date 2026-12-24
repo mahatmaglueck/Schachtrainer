@@ -56,6 +56,8 @@ function tdGameDue(){
  if(m&&m<10||typeof lpFirst==='function'&&lpFirst())return false
  return ST_LEARNING.gameDue(tdPlayed(),Date.now(),tdOffer())
 }
+// Offene Stellungen aus eigenen Partien
+const tdMine=()=>typeof mistDue==='function'?mistDue().length:0
 const tdPlayed=()=>[...(HJ.s?.eloH||[]).map(x=>x.t),...(TV.data?.games||[]).map(g=>g.played_at*1000)]
 const tdOffer=()=>{try{return JSON.parse(ls.get('ot-game-offer','null'))}catch(e){return null}}
 // Merkt sich einmal am Tag, dass eine Partie im Plan steht.
@@ -63,23 +65,25 @@ function tdOffered(){
  const o=tdOffer(),d=hjToday();if(o?.d===d)return
  ls.set('ot-game-offer',JSON.stringify({d,n:o&&!tdPlayed().some(t=>hjDayOf(t)>=o.d)?o.n+1:1}))
 }
-/* Mit fester Lernzeit hat jeder Übungstag neben den Karten einen Schwerpunkt: Taktik, Grundübung, Eröffnung oder Endspiel.
-   Dran ist, was am längsten nicht dran war, eine belegte Schwäche bei Gleichstand zuerst. Die Karten bekommen, was übrig bleibt.
+/* Mit fester Lernzeit hat jeder Übungstag neben den Karten einen Schwerpunkt. Eigene Partiefehler sind jeden zweiten Übungstag dran,
+   dazwischen Taktik, Grundübung, Eröffnung oder Endspiel: was am längsten nicht dran war, eine belegte Schwäche bei Gleichstand zuerst. Die Karten bekommen, was übrig bleibt.
    Vorher ging die Zeit immer zuerst an die Karten. Eine angesehene Eröffnung (fünf Minuten zum Üben) kam deshalb nie wieder. */
 function tdLead(){
  const m=typeof lpLoad==='function'?lpLoad().minutes:0;if(!m)return null
  const again=2*Math.min(3,studyAgainDue().length),game=tdGameDue();if(again&&game)return null
  const st=stgCur(),co=tdMethod().id,today=hjToday(),last={},L=[],log=HJ.s.study
- for(const e of tdEvents().items){const d=hjDayOf(e.t);if(d<today&&d>(last[e.kind]||''))last[e.kind]=d}
+ for(const e of tdEvents().items){const d=hjDayOf(e.t);const k=e.kind==='tac'&&e.own?'own':e.kind;if(d<today&&d>(last[k]||''))last[k]=d}
  // Bei fünf Minuten passt nur eins von beiden: Karten und Schwerpunkt wechseln sich ab.
- if(m<10&&(last.lp||'')<=['tac','study','opening','end'].map(k=>last[k]||'').sort().at(-1))return null
+ if(m<10&&(last.lp||'')<=['own','tac','study','opening','end'].map(k=>last[k]||'').sort().at(-1))return null
  const practice=st>=2&&tdPractice()
  if(practice)L.push({id:'tac',min:Math.max(3,tdPuzzles(co))})
  if(st===0&&!log?.intro||log?.intro&&log.intro<today&&studyDue().length)L.push({id:'study',min:3})
  const o=olSpec(undefined,co,true);if(o)L.push({id:'opening',min:o.stage==='see'?3:5})
  if(st>=4&&endNext())L.push({id:'end',min:5})
  if(st>=2&&!practice)L.push({id:'tac',min:Math.max(3,tdPuzzles(co))})
- return L.filter(x=>x.min<=m-again-(game?10:0)).sort((a,b)=>(last[a.id]||'').localeCompare(last[b.id]||''))[0]||null
+ const left=m-again-(game?10:0),own=Math.min(3,tdMine())
+ if(own&&2*own<=left&&(last.own||'')<=['tac','study','opening','end'].map(k=>last[k]||'').sort().at(-1))return{id:'own',min:2*own}
+ return L.filter(x=>x.min<=left).sort((a,b)=>(last[a.id]||'').localeCompare(last[b.id]||''))[0]||null
 }
 function tdCands(){
  const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
@@ -88,6 +92,8 @@ function tdCands(){
  const cards=typeof lpTask==='function'&&!lpFirst()&&lpTask();if(cards)out.unshift(cards)
  // Ganz am Anfang kennt die App dein Können noch nicht. Eine kurze Probe geht dem Plan voraus.
  if(typeof lpFirst==='function'&&lpFirst())out.unshift({id:'probe',ic:'tac',action:'probe',min:LP_PLACE.length})
+ // Eigene Partiefehler: jeden zweiten Übungstag als Schwerpunkt (tdLead). Ohne feste Lernzeit stehen sie da, solange welche offen sind.
+ const mine=tdMine();if(mine)add({id:'own',ic:'tac',action:'own',target:Math.min(3,mine),min:2*Math.min(3,mine)})
  // Was zuletzt nicht gelang, kommt vor neuem Stoff.
  const again=typeof studyAgainDue==='function'?studyAgainDue().length:0;if(again)add({id:'again',ic:'tac',action:'again',target:Math.min(3,again),min:2*Math.min(3,again)})
  const log=HJ.s.study
@@ -132,6 +138,7 @@ function tdGo(t){
  if(t.action==='lp')return lpLaunch(t)
  if(t.action==='probe')return lpProbeGo()
  if(t.action==='again')return studyAgainStart()
+ if(t.action==='own')return mistPlan(t)
  if(t.action==='study')return studyStart(t.set)
  if(t.action==='opening'){olStart(t.lesson);return}
  if(t.action==='tac'){HJ.train=null;hjBackHide();TC.own=null;TC.inject=null;TC.mt=null;TC.state='idle';TC.p=null;tvGo('tac:'+t.theme);return}
@@ -195,6 +202,7 @@ function tdText(t){
   return {...x,t:label,s:[T('path.count',{n:t.solved,m:t.target}),detail].filter(Boolean).join(' · '),f:detail||T(t.probe?'lp.aim':'learn.unrated')}
  }
  if(t.action==='probe')return Object.assign(x,{t:T('lp.probe'),s:T('lp.aim'),f:T('lp.first')})
+ if(t.action==='own')return Object.assign(x,{t:T('class.errors'),s:T('path.count',{n:t.solved||0,m:t.target}),f:T('own.plan')})
  if(t.action==='again')return Object.assign(x,{t:T('learn.retry'),s:T('path.count',{n:t.solved||0,m:t.target}),f:T('again.why')})
  if(t.action==='study')return Object.assign(x,{t:T('learn.title'),s:T('learn.unrated'),f:T('learn.ask')})
  if(t.action==='opening'){x.t=olTitle(t.lesson);x.s=olDetail(t.lesson);x.f=t.lesson.stage==='see'?olT('Heute lernen wir einen kleinen Abschnitt kennen.','Today we discover one short section.'):t.lesson.stage==='guide'?olT('Wir üben gemeinsam. Hinweise sind ausdrücklich erlaubt.','We practise together. Hints are welcome.'):olT('Zeig mir den bekannten Abschnitt. Bei Bedarf üben wir ihn gemeinsam weiter.','Show me the familiar section. We can keep practising together if needed.')}
@@ -237,6 +245,7 @@ function tdPlan(){
    t.done=t.solved>=t.target;break
   }
   case'probe':t.done=!!lpLoad().probe?.finished;break;
+  case'own':t.solved=Math.min(t.target,events.filter(e=>e.kind==='tac'&&e.own).length);t.done=t.solved>=t.target||!tdMine();break;
   case'again':t.solved=Math.min(t.target,events.filter(e=>e.kind==='again').length);t.done=t.solved>=t.target||!studyAgainDue().length;break;
   case'study':t.done=events.some(e=>e.kind==='study'&&e.set===t.set);break;
   case'opening':t.done=ST_LEARNING.completed(t.lesson,E.items,P.seq,lmGet()[t.lesson.name],P.started);break;

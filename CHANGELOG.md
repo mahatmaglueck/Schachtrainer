@@ -104,6 +104,9 @@
 - Lernpfad: Einen Tag nach dem Lesen fragt dich der Trainer, ob du den Plan noch weißt. Erst dann ist er abgehakt.
 - Der Trainer erkennt wiederkehrende Fehler jetzt auch in deinen Online-Partien und nennt den Grundsatz dazu.
 - Nach einem Naschspiel erinnert dich der Trainer an deine eigene Partie, in der genau das passiert ist, und führt dich zu der Stellung.
+- Deine eigenen Partiefehler stehen jetzt regelmäßig im Tagesplan, höchstens drei auf einmal. Was du allein löst, kommt nach einer Woche noch einmal zur Probe.
+- Wertest du Partien im Browser aus, merkt sich die App jetzt auch die Stellungen zum Üben, nicht nur die Anzahl der Fehler.
+- Neue Übungen „Angegriffene Figur retten“ aus bekannten Eröffnungen, bei denen jeder gute Rettungszug zählt.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
