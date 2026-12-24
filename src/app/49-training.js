@@ -173,7 +173,7 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  const episode=v==='taktik'&&epRun
- const [label,go]=v==='mini'?[T('tab.hero'),mgQuit]:TDL.run?[T('today.back'),()=>goTab('heute')]:episode?[T('tab.hero'),epBack]:[T('train.back'),()=>goTab('train')]
+ const [label,go]=v==='mini'?[T('tab.hero'),mgQuit]:TDL.run?[T('today.back'),()=>goTab('heute')]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[T('train.back'),()=>goTab('train')]
  bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
  const back=$('trainingBack')
  bdBack(back,label);back.onclick=go

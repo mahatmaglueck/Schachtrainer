@@ -32,7 +32,7 @@ Die Ausgangsprüfung fand bei Tiefe 18 in 845 Kandidaten 88 Abweichungen. Die of
 
 Grundlagen der Formeln siehe [FSRS](https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm) und [Glicko-2](https://www.glicko.net/glicko/glicko2.pdf).
 
-Der abgeglichene Bestand enthält 775 Kandidaten. Alle 71 geprüften Antworten der neu erzeugten offenen Aufgaben liegen innerhalb der Toleranz. Der Abgleich in tests/content184.cjs vergleicht FEN, Zug und Grenze mit data/engine-review.json. Die weiteren Spalten sind Enginezug, Bewertungstyp und Wert des besten Zuges, Bewertungstyp und Wert des Kandidaten und das Prüfergebnis. Die Datei enthält ausschließlich Ergebnisse der Tiefenprüfung. Bei Änderungen zuerst neu rechnen und Abweichungen prüfen.
+Der abgeglichene Bestand enthält 797 Kandidaten. Alle 71 geprüften Antworten der neu erzeugten offenen Aufgaben liegen innerhalb der Toleranz. Der Abgleich in tests/content184.cjs vergleicht FEN, Zug und Grenze mit data/engine-review.json. Die weiteren Spalten sind Enginezug, Bewertungstyp und Wert des besten Zuges, Bewertungstyp und Wert des Kandidaten und das Prüfergebnis. Die Datei enthält ausschließlich Ergebnisse der Tiefenprüfung. Bei Änderungen zuerst neu rechnen und Abweichungen prüfen.
 
 ## Durchlauf zur Prüfung
 

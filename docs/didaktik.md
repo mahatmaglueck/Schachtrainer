@@ -97,6 +97,12 @@ Jedes der sieben Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen
 
 Geprüft: alle 28 Stellungen mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser gibt es kein Urteil über einzelne Züge.
 
+## Trainerprüfungen und starke Gegner
+
+- **Jede Prüfung hat drei Aufgaben** zu dem, was auf der Reise bis dahin dran war (`STUDY_EXAM`). Bei Gustav Grundlagen, bei Erna Deckung, Mattabwehr und Umwandlung, bei Theo Falle, Gabel und Matt in zwei, bei Fridolin zwei Doppelangriffe und Matt in drei. Bestanden ist sie nur ohne Hilfe, ein neuer Versuch bringt andere Stellungen.
+- **Im Duell** spielt der Lehrer auf deiner Elo. Gustav fragt nicht nach dem Ergebnis, sondern ob du eine Figur verschenkt hast. Dafür braucht es mindestens zwanzig eigene Züge oder einen Sieg.
+- **Zweiter Weg in der Reise** (`33f-lernweg.js`): Wer gegen einen Gegner drei ernsthafte Partien (ab zehn eigenen Zügen) nicht gewonnen hat, kann statt dessen fünf Aufgaben zu dessen Spiel lösen, nah an der eigenen Stärke. Vier davon allein, dann geht die Reise weiter. Stern, Titel und Erfolg gibt es nur für den Sieg, die Geschichte behauptet keinen. Ein späterer Sieg zählt voll.
+
 ## Was als Fortschritt zählt
 
 Eine mit Hilfe beendete Taktikaufgabe zählt zum Übungsziel. Wer sich eine Lösung nur ansieht, hat die Aufgabe noch offen. Wer sie anschließend nachspielt, hat mit Hilfe geübt. Pro Stellung zählt das erste abgeschlossene Ergebnis im Tagesplan. Fehlen alte Angaben, entfällt die Aufteilung.

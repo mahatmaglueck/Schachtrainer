@@ -45,7 +45,18 @@ const STUDY_BANK={
  tabooB:['r5k1/5ppp/N7/8/8/8/5PPP/3R2K1 b','a8a6','hold','d1d8'],
  // Matt statt Figurengewinn: Die freie Figur in der Ecke lenkt ab.
  mateXW:['6k1/5ppp/8/8/8/8/5PPP/n2R2K1 w','d1d8','mate'],
- mateXB:['N2r2k1/5ppp/8/8/8/8/5PPP/6K1 b','d8d1','mate']
+ mateXB:['N2r2k1/5ppp/8/8/8/8/5PPP/6K1 b','d8d1','mate'],
+ // Mehrzügige Aufgaben für die späteren Trainerprüfungen, aus der Aufgabensammlung von Lichess (CC0), dort mit eindeutiger Lösung.
+ forkW:['8/R7/4ppk1/4q1p1/8/4Q1Pp/5P1K/5r2 w',['e3d3','f6f5','d3f1'],'win2'],
+ forkB:['8/R1P3p1/5k1p/5p2/3K4/P1nN2P1/4rP1P/8 b',['c3b5','d4c5','b5a7'],'win2'],
+ twoW:['6k1/5RP1/5K1p/8/6r1/8/8/8 w',['f7f8','g8h7','f8h8'],'mate2'],
+ twoB:['8/4R3/8/P5N1/4p3/4k1P1/r3n1KP/8 b',['e2f4','g2f1','a2a1'],'mate2'],
+ skewW:['2B5/p7/1p5p/2pk4/4bP2/2p3P1/PP2K3/8 w',['c8b7','d5c4','b7e4'],'win2'],
+ skewB:['8/7R/4kp1p/5n1P/2N3K1/7r/1P6/8 b',['h3h4','g4f3','h4c4'],'win2'],
+ openW:['2k5/1p2p2p/1qp3pn/1N6/P7/7P/1QP2PPK/3r4 w',['b5d6','d1d6','b2b6'],'win2'],
+ openB:['8/5p2/P5k1/3NP1p1/2N3P1/7P/2K1n2r/8 b',['e2f4','c2b3','f4d5'],'win2'],
+ threeW:['6Q1/8/3p4/4qppk/8/1P6/5PK1/8 w',['g8h7','h5g4','h7h3','g4f4','h3f3'],'mate3'],
+ threeB:['Q7/1Q6/5ppk/2q4p/7P/6P1/5nB1/6K1 b',['f2g4','g1h1','c5c1','g2f1','c1f1'],'mate3']
 }
 // Stufen: 1 freie Figur finden, 2 Deckung prüfen, 3 Abtausch bewerten, 4 Gegenantwort berechnen, 5 vollständige Stellung (Paket B).
 // Je Motiv eine Folge von Stufenlisten. Ohne Eintrag gilt die Grundstufe des Motivs.
@@ -57,15 +68,14 @@ const STUDY_TIERS={
 const STUDY_META={tradeW:{lvl:3,trade:1},tradeB:{lvl:3,trade:1},tabooW:{lvl:4,taboo:1},tabooB:{lvl:4,taboo:1},mateXW:{lvl:3,lure:'d1a1'},mateXB:{lvl:3,lure:'d8a8'}}
 function studyLevel(id){const m=STUDY_META[id];if(m)return m.lvl;const g=STUDY_BANK[id]?.[2];return g==='hold'?2:1}
 const STUDY_SET={intro:['take','hold','mate'],later:['holdB','mateB','takeB'],hoe1:['hold','finish']}
-// Trainerprüfungen: mindestens zwei Varianten mit stabiler ID. Ein neuer Versuch nimmt die nächste Variante.
+// Trainerprüfungen: drei Aufgaben zu dem, was auf der Reise bis dahin dran war, mit steigender Schwierigkeit (docs/didaktik.md).
+// Mindestens zwei Varianten mit stabiler ID. Ein neuer Versuch nimmt die nächste Variante.
 const STUDY_EXAM={
- erna:[['erna-1',['save']],['erna-2',['saveB']]],
- theo:[['theo-1',['promote2']],['theo-2',['promote2B']]],
- fridolin:[['fridolin-1',['holdB','takeB']],['fridolin-2',['hold2','take2']]],
- irina:[['irina-1',['defend','finish']],['irina-2',['defend2','finish2']]]
+ erna:[['erna-1',['save','takeB','mateC']],['erna-2',['saveB','takeE','mateD']]],
+ theo:[['theo-1',['holdD','defend2','promote2']],['theo-2',['holdF','defend','promote2B']]],
+ fridolin:[['fridolin-1',['tabooW','forkW','twoB']],['fridolin-2',['tabooB','forkB','twoW']]],
+ irina:[['irina-1',['skewW','openB','threeW']],['irina-2',['skewB','openW','threeB']]]
 }
-// Zweite Irina-Aufgabe: ausdrücklich als Vergleich angekündigt.
-const STUDY_CMP={finish:'learn.compare.f7',finish2:'learn.compare.back'}
 const STUDY_LABEL={finish2:'learn.mate.any'}
 function studyVariant(kind){
  const list=STUDY_EXAM[kind],seen=(HJ.s.exVar||={}),i=list.findIndex(v=>v[0]===seen[kind])
@@ -160,6 +170,7 @@ function studyPlan(){
    return{tips:[T('learn.tip.threat',{sq:hit.from}),T('learn.tip.luft'),tryTip],sol:T('learn.sol.luft',{m})}
   return{tips:[tryTip],sol:T('learn.sol.next',{m})}
  }
+ if(['win2','mate2','mate3'].includes(s.goal))return{tips:[tacNudge(g,s.move),tryTip],sol:T('learn.sol.next',{m})}
  return{tips:[tryTip],sol:T('learn.sol.next',{m})}
 }
 // Nur die gerade geprüfte Entscheidung erklären. Die Stellung bleibt bis zur eigenen Lösung unverändert.
@@ -199,6 +210,8 @@ function studySuccess(s){
  }
  if(s.goal==='promote')return T('learn.sol.promote',{m})
  if(s.goal==='mate')return s.plan.sol
+ if(s.goal==='win2')return m+' · '+T('learn.won2')
+ if(['mate2','mate3'].includes(s.goal))return m+' · '+trRaw('Matt!')
  return m+' · '+T('learn.'+s.goal)
 }
 function studyCoach(){
@@ -236,9 +249,8 @@ function studyCard(){
   }
  }
  else if(s.note){ot.textContent=s.note;if(s.err){const b=document.createElement('button');b.type='button';b.className='btn studyFollow';b.textContent=T('err.follow');b.onclick=studyFollow;const p=document.createElement('p');p.append(b);ot.append(p)}}
- else if(s.kind==='irina'&&STUDY_CMP[s.id])ot.textContent=T(STUDY_CMP[s.id])
  else{ot.innerHTML=thinkHTML(s.g,studyCoach().id);const u=document.createElement('small');if(!exam){u.textContent=T('learn.unrated');ot.append(u)}}
- if(exam&&!(s.i>0&&STUDY_CMP[s.id]&&!s.note&&!s.done)){
+ if(exam){
   const info=document.createElement('p');info.className='hint'
   info.textContent=T(practice?'exam.again':'exam.rule')
   if(practice||!s.done)ot.append(info)
@@ -328,7 +340,7 @@ function studyOk(u){
  if(u==='pass')return false
  const a=new Chess(s.g.fen()),m=mvUci(a,u)
  if(!m)return false
- if(s.goal==='mate')return a.in_checkmate()
+ if(['mate','mate2','mate3'].includes(s.goal))return a.in_checkmate()
  if(s.goal==='save')return m.from===s.move.slice(0,2)&&!a.moves({verbose:true}).some(x=>x.to===m.to)
  if(s.goal==='defend'){
   // Geprüfte Alternativen dieser beiden Stellungen. Dg5 und Dh4 verlieren die Dame.

@@ -515,6 +515,7 @@ function tacB(){
   }
   if(c.strategy&&TC.done&&c.number<c.total&&strategyStart(c.number+1,c.total,c.skip))return
   if(c.privateCard)return goTab('train')
+  if(TC.p.lp.free&&lpFreeRound?.way&&TC.done)return wayNext()
   if(TC.p.lp.free&&lpFreeRound&&TC.done){
    if(TC.state!=='show')lpFreeRound.solved++
    if(lpFreeRound.solved<lpFreeRound.target)return lpLaunch(lpFreeRound)

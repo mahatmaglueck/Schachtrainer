@@ -167,7 +167,8 @@ function lpLaunch(t){
  if(!row)return goTab('train')
  const [id,fen,moves,rating,kind,answers]=row
  const state=lpLoad(),rec=state.skills[c.id]
- const scaffold=!c.probe&&lpRefresh(rec)&&!rec.scaffold&&(!state.cards[id]||state.cards[id].day!==hjToday())
+ // Im Lernweg der Reise zählt nur, was man allein löst. Eine Karte mit verratenem Zielfeld könnte man dort nicht bestehen.
+ const scaffold=!c.probe&&!lpFreeRound?.way&&lpRefresh(rec)&&!rec.scaffold&&(!state.cards[id]||state.cards[id].day!==hjToday())
  const directed=scaffold||c.id<=6&&!kind
  const cause=lpCause()
  const pace=!c.probe&&!c.free&&cause==='rush'&&t.cards.slice(0,t.solved).some(x=>x.id===c.id)?30:0
