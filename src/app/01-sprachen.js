@@ -37,7 +37,8 @@ function trNode(n){if(!TRX.on||!n)return;if(n.nodeType==3){const p=n.parentNode;
 function trData(){if(!TRX.on)return;const f=s=>typeof s=='string'?(trS(s)||s):s,fa=a=>Array.isArray(a)?a.map(x=>typeof x=='string'?x.split(/(<[^>]*>)/).map(p=>p[0]=='<'?p:f(p)).join(''):x):a;
  DATA.forEach(g=>{g.desc=f(g.desc);g.label=f(g.label);g.lines.forEach(l=>{['desc','strat','w','b'].forEach(k=>{if(l[k])l[k]=f(l[k])});if(l.ch){l.ch.intro=f(l.ch.intro);l.ch.m=fa(l.ch.m);l.ch.merk=fa(l.ch.merk)}if(l.nm)l.nm=fa(l.nm)})})}
 if(TRX.on){try{trData()}catch(e){stErr(e)}
- new MutationObserver(ms=>{for(const m of ms){if(m.type=='childList')m.addedNodes.forEach(trNode);else if(m.type=='characterData')trNode(m.target);else if(m.type=='attributes'){const v=m.target.getAttribute(m.attributeName),r=v&&trS(v);if(r!=null)m.target.setAttribute(m.attributeName,r)}}})
+ // Leeres bleibt unberührt: Es erneut zu setzen, löste den Beobachter endlos aus und fror die Seite ein.
+ new MutationObserver(ms=>{for(const m of ms){if(m.type=='childList')m.addedNodes.forEach(trNode);else if(m.type=='characterData')trNode(m.target);else if(m.type=='attributes'){const v=m.target.getAttribute(m.attributeName),r=v?trS(v):null;if(r!=null)m.target.setAttribute(m.attributeName,r)}}})
   .observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TRA});
  document.addEventListener('DOMContentLoaded',()=>trNode(document.body));if(document.body)trNode(document.body);try{const t=trS(document.title);if(t)document.title=t}catch(e){}}
 const AILN={en:'Englisch',es:'Spanisch',fr:'Französisch',pt:'Portugiesisch',zh:'Chinesisch',ru:'Russisch',nl:'Niederländisch',it:'Italienisch',pl:'Polnisch',ja:'Japanisch'};

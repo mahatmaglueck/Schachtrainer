@@ -3,7 +3,7 @@
    Jede Gruppe ist eine Reihe zum Wischen oder Ziehen. Eine Karte zeigt eine Vorschau, beim Antippen wächst sie
    auf die ganze Seite und zeigt alles (#tdZoom). Das ist eine Seite mit Rückweg, kein Fenster.
    Hierher gehören Tagesrätsel, Wochenziel, Tagesziel und Rätsel von Freunden. */
-const TDL={open:null,run:false,items:new Map(),y:0,html:''}
+const TDL={open:null,run:false,task:null,items:new Map(),y:0,html:''}
 // Aus „Heute“ gestartet: Der Rückweg am Brett führt wieder hierher (trainingBar).
 function tdRun(go){TDL.run=true;go()}
 
@@ -53,19 +53,19 @@ function tdTaskArt(t){
  if(t.action==='lp'&&t.cards?.length)return artCard(t.cards[Math.min(t.solved||0,t.cards.length-1)])
  if(t.action==='tac')return artTheme(t.theme)
  if(t.action==='resume')return{face:t.bot}
- if(t.action==='game'){const c=spCand();if(c&&HJ_PORT.includes(c.id))return{face:c.id}}
+ if(t.action==='game'){const c=tdOpp();if(c&&HJ_PORT.includes(c.id))return{face:c.id}}
  return{ic:{game:'swords'}[t.action]||'book'}
 }
 function tdTasks(tasks,first){
  return tasks.filter(t=>t!==first).map(t=>({id:'task-'+t.id,art:tdTaskArt(t),done:t.done,t:t.t,r:t.done?'':tdTaskMin(t),s:t.s,body:t.done?'':[tdReason(t)].filter(x=>x&&x!==t.s).map(x=>`<p>${esc(x)}</p>`).join(''),
-  main:t.done?stT(['Nochmal','Again']):t.solved?T('train.continue'):stT(['Training beginnen','Start training']),go:()=>trainingLaunch(t)}))
+  main:t.done?stT(['Nochmal','Again']):tdGoText(t,t.solved),go:()=>trainingLaunch(t)}))
 }
 
 /* ---------- Wartet auf dich: Menschen und angefangene Partien ---------- */
 function tdWaiting(tasks){
  const out=[],R=spLoad(),c=R&&spOpp(R.c),stage=stgCur()
- if(spOk(c)&&!tasks.some(t=>t.action==='resume'&&!t.done))
-  out.push({id:'game',art:{fen:tdFen('',R.m),flip:R.side==='b',last:R.m.at(-1)},t:T('today.game',{n:c.n}),r:T('mt.card.move',{n:Math.floor(R.m.length/2)+1}),s:spMemory(c),main:T('today.resume'),go:()=>{goTab('spielen');spResume()}})
+ if(spOk(c)&&!tasks.some(t=>['resume','game'].includes(t.action)&&!t.done))
+  out.push({id:'game',art:{fen:tdFen('',R.m),flip:R.side==='b',last:R.m.at(-1)},t:T('today.game',{n:c.n}),r:T('mt.card.move',{n:Math.floor(R.m.length/2)+1}),s:spMemory(c),main:T('today.resume'),go:tdPlay})
  if(stage>=6){
   const all=(Array.isArray(MT.list)?MT.list:[]).filter(d=>d.status==='active'&&d.myTurn||d.status==='open'&&d.canJoin)
   for(const d of all.slice(0,6)){

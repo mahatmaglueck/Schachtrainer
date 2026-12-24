@@ -239,7 +239,7 @@ function tacCard(){
   return
  }
  const active=TC.state==='try',label=active&&TC.hintStage===2?trRaw('Lösung'):active&&TC.hintStage===1?T(lpRuleOpen()?'lp.target':'lesson.piece'):trRaw('Tipp')
- const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture||p?.lp?.travel?lessonNextLabel(p.lp):epRun?.done?T('tab.hero'):trRaw('Weiter')
+ const next=active&&p?.lp?trRaw('Überspringen'):p?.lp&&TC.state==='show'?T('skill.retry'):p?.lp?.capture||p?.lp?.travel?lessonNextLabel(p.lp):epRun?.done?T('tab.hero'):TC.done&&tacEnd()?.t||trRaw('Weiter')
  extRow(label,next,active?null:'b')
  $('prepa').disabled=!active||TC.busy
  $('prepb').disabled=(!window.__SERVER&&!p?.lp)||TC.state==='load'||TC.busy
@@ -467,6 +467,14 @@ function tacA(){
  hintSq=null;TC.arrow=null;const s0=TC.g.history().length;const rest=TC.sol.slice(TC.step);const t=new Chess(TC.g.fen());const sans=rest.map(u=>{const m=mvUci(t,u);return m?de(m.san):u});
  TC.sol.slice(TC.step).forEach(u=>mvUci(TC.g,u));if(TC.p?.lp?.capture==='trade')mvUci(TC.g,TC.p.lp.reply);TC.step=TC.sol.length;tacDone(false,s0).then(()=>{draw();tacPlay(s0)})}
 // Steht „Nächste Aufgabe“ in der Zugleiste unter dem Brett?
+// Womit der Hauptknopf nach der letzten Karte oder der letzten Aufgabe des Plans weitergeht, sonst null
+function tacEnd(){
+ const c=TC.p?.lp,on=trainingOn()
+ if(on||!c)return on
+ if(c.free&&lpFreeRound?.way)return null
+ if(c.free||c.rule!=null?!(c.number<c.total):tdPlan().P.tasks.find(t=>t.action==='lp')?.done)return trainingHome()
+ return null
+}
 const tacNavNext=()=>mode=='tactic'&&!!TC.done&&!!window.__SERVER&&!(TC.own&&TC.own.list&&TC.own.i>=TC.own.list.length)
 /* Lösung Schritt für Schritt nachspielen */
 function tacVClear(){clearTimeout(TC.pt);TC.playing=false;TC.vh=null;TC.vg=null;TC.vi=0;TC.v0=0}
@@ -528,15 +536,17 @@ function tacB(){
    if(TC.state!=='show')lpFreeRound.solved++
    if(lpFreeRound.solved<lpFreeRound.target)return lpLaunch(lpFreeRound)
   }
-  if(TC.p.lp.free||TC.p.lp.rule!=null)return goTab('train')
+  if(TC.p.lp.free||TC.p.lp.rule!=null)return trainingHome().go()
   const task=tdPlan().tasks.find(t=>t.action==='lp')
   // Nach der Lernprobe steht der Plan auf „Heute“.
   if(TC.done&&c.probe&&task?.done)return goTab('heute')
-  if(!TC.done||!task||task.done)return goTab('train')
+  if(!TC.done||!task||task.done)return (TC.done?trainingEnd():trainingHome()).go()
   return lpLaunch(task)
  }
  if(epRun?.done)return epBack()
  if(TC.own&&TC.state==='ownEmpty')return goPartien()
  if(TC.own&&TC.state==='ownDone')return goTab('train')
+ const on=TC.done&&trainingOn()
+ if(on)return on.go()
  // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
  tacNext()}

@@ -138,8 +138,23 @@ function trainingOptions(){
   ['gegner','search',T('class.opponent'),T('class.style'),()=>setView('gegner'),'apply']
  ]
 }
+// Zurück geht es dorthin, wo die Übung begann.
+function trainingHome(){
+ return TDL.run?{t:T('today.back'),home:true,go:()=>goTab('heute')}:{t:T('train.back'),home:true,go:()=>goTab('train')}
+}
+// Auf „Heute“ begonnen und erledigt: Der Hauptknopf führt zur nächsten Übung des Tages.
+// Partie und Reise bekommen ihren eigenen Start auf „Heute“, ebenso das Ende des Plans und die Lernprobe.
+function trainingOn(){
+ if(!TDL.run||!TDL.task)return null
+ const {P,tasks}=tdPlan(),own=P.tasks.find(t=>t.id===TDL.task)
+ if(!own?.done)return null
+ const next=own.probe?null:tasks.find(t=>!t.done)
+ return next&&['opening','tac','end','study','lp','again'].includes(next.action)?{t:T('train.next'),go:()=>trainingLaunch(next)}:trainingHome()
+}
+const trainingEnd=()=>trainingOn()||trainingHome()
 function trainingLaunch(item){
  HJ.train=null
+ TDL.task=!item.done&&item.id||null
  hjBackHide()
  trainingPending=['opening','tac','end','study','lp'].includes(item.action)?tdMethod():null
  try{item.go()}finally{trainingPending=null}
@@ -158,6 +173,7 @@ function trainingBar(v){
  if(['heute','held','coach','spiel'].includes(v))TR.back=null
  if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
  if(v!=='held')JR.drawn=''
+ if(v!=='game')GV.from=null
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -173,7 +189,8 @@ function trainingBar(v){
  bar.replaceChildren()
  if(bar.classList.contains('hide'))return
  const episode=v==='taktik'&&epRun
- const [label,go]=v==='mini'?[T('tab.hero'),mgQuit]:TDL.run?[T('today.back'),()=>goTab('heute')]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[T('train.back'),()=>goTab('train')]
+ const home=trainingHome()
+ const [label,go]=v==='mini'?[T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
  bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
  const back=$('trainingBack')
  bdBack(back,label);back.onclick=go
@@ -195,7 +212,8 @@ function trainingResult(){
   const detail=document.createElement('span')
   detail.textContent=tdPracticeText(current);label.append(detail)
  }
- if(!next)return
+ // Aus dem Tagesplan führt schon der Hauptknopf am Brett weiter.
+ if(!next||TDL.run)return
  const button=document.createElement('button')
  button.className='btn'
  button.textContent=T('train.next')

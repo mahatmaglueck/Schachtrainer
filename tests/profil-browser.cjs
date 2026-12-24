@@ -91,7 +91,7 @@ module.exports=async function profiles(browser,out){
      await p.evaluate(()=>cpOpen('lotte'));await p.locator('#cpw [data-prtrain="'+k+'"]').click()
      await p.waitForFunction(m=>view==='gegner'&&PR.c?.id==='lotte'&&PR.mode===m,want)
     }
-    await p.evaluate(()=>cpOpen('ben'));await p.locator('#cpw [data-pract=play]').click();assert.equal(await p.evaluate(()=>view+'|'+SPV.d.c),'spiel|ben')
+    await p.evaluate(()=>cpOpen('ben'));await p.locator('#cpw [data-pract=setup]').click();assert.equal(await p.evaluate(()=>view+'|'+SPV.d.c),'spiel|ben')
     // Ausfall: verständliche Meldung, erneuter Versuch möglich
     await p.evaluate(()=>{PR_GAMES.clear();PF.pause.lichess=Date.now()+9e4;cpOpen('b7')});await p.locator('#cpw [data-prload]').click()
     await p.locator('#cpw .prGet [role=alert]').waitFor();assert.equal(await p.locator('#cpw [data-prload]').count(),1);assert.equal(await p.locator('#cpw [data-prload]').isEnabled(),true)

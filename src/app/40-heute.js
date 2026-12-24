@@ -108,7 +108,29 @@ function tdGo(t){
  if(t.action==='end'){HJ.train=null;hjBackHide();const i=ENDG.findIndex(e=>e.id===t.eg);if(i>=0){EG.i=i;ls.set('ot-egi',String(i))}tvGo('end');return}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)HJ.open=a.ch;goTab('held');return}
  if(t.action==='nar'){HJ.open=t.nar;goTab('held');return}
- goTab('spielen');if(t.action==='resume')spResume();
+ tdPlay()
+}
+// Wer im Tagesplan mitspielt: die angefangene Partie geht vor.
+function tdOpp(){
+ const R=spRaw(),c=R&&spOpp(R.c)
+ return spOk(c)?c:spFit()
+}
+// Vom Tagesplan direkt ans Brett, mit der zuletzt gewählten Farbe und Bedenkzeit
+function tdPlay(){
+ const run=TDL.run,R=spRaw(),c=tdOpp()
+ goTab('spielen')
+ if(!c)return
+ // Von hier führt der Rückweg nach „Heute“, auch aus der Analyse danach.
+ TDL.run=run
+ if(R&&R.c===c.id)return spResume()
+ spGuard(()=>spStart(c,ls.get('ot-ngcol','w'),CK.tc))
+}
+// Der Startknopf sagt, was gleich passiert.
+function tdGoText(t,going){
+ const c=t.action==='game'&&tdOpp()
+ if(t.action==='resume'||c&&spRaw()?.c===c.id)return T('today.resume')
+ if(c)return spS('Gegen {n} spielen','Play {n}',{n:c.n})
+ return going?T('train.continue'):stT(['Training beginnen','Start training'])
 }
 // Pro Aufgaben-ID zählt der erste bearbeitete Versuch. Vorführen und danach
 // nachspielen ist Übung mit Hilfe. Unbekannte Altdaten bleiben ohne Einstufung.
@@ -151,7 +173,7 @@ function tdText(t){
   x.f=t.practice.motif?T('focus.game.'+t.practice.motif,{n:t.practice.hits,m:t.practice.total,theme:tvTheme(t.theme)}):T('focus.practice',{theme:tvTheme(t.theme),n:t.practice.clean,m:t.practice.total})
  if(t.action==='tac'&&t.solved)x.s=tvTheme(t.theme)+' · '+tdPracticeText(t)
  if(t.action==='end'){x.t=olT('Endspiel üben','Practise an endgame');const e=ENDG.find(e=>e.id===t.eg);x.s=e?trRaw(e.t):'';x.f=olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')}
- if(t.action==='game'){x.t=olT('Eine Partie spielen','Play a game');x.s=olT('Gelerntes anwenden','Apply what you learned');x.f=t.due?T('plan.game'):olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')}
+ if(t.action==='game'){const c=!t.done&&tdOpp();x.t=c?T('today.game',{n:c.n}):olT('Eine Partie spielen','Play a game');x.s=c&&spElo(c)||olT('Gelerntes anwenden','Apply what you learned');x.f=t.due?T('plan.game'):olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.')}
  if(t.action==='resume'){x.t=olT('Partie fortsetzen','Resume your game');x.f=olT('Deine angefangene Partie wartet auf dich.','Your unfinished game is waiting for you.')}
  if(t.action==='reise'){const a=hjStep(t.step);if(a)x.t=olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t'));x.s=olT('Ein Schritt in deiner Geschichte','One step in your story');x.f=olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')}
  if(t.action==='nar'){const n=HNAR.find(n=>n.id===t.nar);if(n)x.t=HL(n,'t');x.s=olT('Gustavs Narrenkalender','Gustav’s Fool’s Calendar')}
@@ -321,7 +343,7 @@ function tdRender(){
 <section class="tdGroup" id="tdTrain" aria-labelledby="tdTrainH"><div class="tdGroupH"><h3 id="tdTrainH">${esc(T('today.training'))}</h3>${tasks.length?`<small><span id="tdcount">${esc(T('today.of',{n:tasks.length-open.length,m:tasks.length}))}</span>${mins?` · <span id="tddur">${esc(T('today.duration',{m:mins}))}</span>`:''}</small>`:''}${tdPager()}</div>
  <ul class="tdShelf"><li class="tdNow"><div class="tdco"><span class="tdav" id="tdcoach" ${av} aria-hidden="true"></span>
  <div class="tdsay"><button type="button" id="tdcoachname"><span>${esc(tdGuide())}</span> ${tdIc('go')}</button><div class="tdTitle"><h4 id="tdnext">${esc(first?first.t:T('today.alldone'))}</h4>${first&&tdTaskMin(first)?`<span class="tdmin">${esc(tdTaskMin(first))}</span>`:''}</div><p>${esc(first?focus.text||tdWelcome(co.id,weak,first):say)}</p></div></div>
- <button type="button" class="btn pri tdgo" id="tdgo" aria-describedby="tdnext"><span>${esc(first?first.action==='resume'?T('today.resume'):(first.solved||tasks.some(t=>t.done)?T('train.continue'):stT(['Training beginnen','Start training'])):T('tab.train'))}</span> ${tdIc('go')}</button></li></ul>
+ <button type="button" class="btn pri tdgo" id="tdgo" aria-describedby="tdnext"><span>${esc(first?tdGoText(first,first.solved||tasks.some(t=>t.done)):T('tab.train'))}</span> ${tdIc('go')}</button>${first?.action==='game'&&!spRaw()?`<button type="button" class="pvlink tdOther" id="tdOther">${esc(T('sp.other'))}</button>`:''}</li></ul>
 </section>
 <div id="tdWait"></div><div id="tdShort"></div>
 <section class="tdGroup" id="tdTrip" aria-labelledby="tdTripH"><h3 id="tdTripH">${esc(stT(['Deine Reise','Your journey']))}</h3>
@@ -338,6 +360,7 @@ function tdRender(){
   if(task.id!==first?.id)return tdRender()
   tdRun(()=>trainingLaunch(task))
  }
+ if($('tdOther'))$('tdOther').onclick=()=>{goTab('spielen');spSetup(null)}
  $('tdreise').onclick=()=>{HJ.open=null;HJ.diary=false;goTab('held')};
 }
 async function tdOpen(){

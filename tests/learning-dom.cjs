@@ -494,7 +494,7 @@ assert.equal(run("tdPlan().tasks.find(t=>!t.done).id"),first.id)
  run("TV.rt={}")
  // Gegnerwechsel in der Einrichtung aktualisiert den Text
  run(`SP.rec={[${JSON.stringify(key)}]:{w:1,d:0,l:0}};spSetup('${cand}')`);assert.ok(q('#spsetup #sprec').textContent.includes(cn))
- {const other=qa('#spsetup [data-spc]').find(b=>b.dataset.spc!==cand&&!b.disabled);if(other){other.click();q('#cpw [data-pract=play]').click();assert.ok(!q('#spsetup #sprec')||!q('#spsetup #sprec').textContent.includes(cn+':'))}}
+ {const other=qa('#spsetup [data-spc]').find(b=>b.dataset.spc!==cand&&!b.disabled);if(other){other.click();q('#cpw [data-pract=setup]').click();assert.ok(!q('#spsetup #sprec')||!q('#spsetup #sprec').textContent.includes(cn+':'))}}
  run("spSetupClose()")
  run(`ls.set('ot-spsave',JSON.stringify({c:'${cand}',side:'w',m:['e2e4'],ck:null,tc:'off',ts:Date.now()}));renderChars()`)
  assert.ok(q('#spside [data-td=resume],#scur [data-sp=resume]'));assert.equal(q('#scur #sprec'),null,'Fortsetzen hat Vorrang');assert.equal(q('#scur [data-sp=quick]'),null)
@@ -1911,7 +1911,7 @@ async function checkPlaySide(w){
   q('.rvAsk [data-rvno]').click()
   assert.ok(!q('.rvAsk')&&q('#spsetup [data-sp=go]')&&now()===elo&&run('RV.active')===null)
   q('#spsetx').click();assert.equal(q('#spBots small.hot'),null,'Nach der Absage fragt heute niemand erneut')
-  run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click();q('#cpw [data-pract=play]').click()
+  run(`spSetup(${J})`);q(`#spsetup [data-spc="${id}"]`).click();q('#cpw [data-pract=setup]').click()
   assert.equal(q('.rvAsk'),null,'Auswählen fragt nach der Absage nicht erneut')
   // Später doch annehmen: 200 Elo mehr in der Liste, Start zählt als Revanche
   q('#spsetup [data-rvgo]').click();q('.rvAsk [data-rvyes]').click()
@@ -1951,7 +1951,7 @@ async function checkPlaySide(w){
  assert.equal(rec.length,Math.min(L.length,10)+1);assert.equal(rec.at(-1),'more')
  assert.match(q('#spBots [data-td] small').textContent,/^Gewonnen · gestern$/)
  q(`#spBots [data-td="${rec[0]}"]`).click();assert.equal(run('SPV.d'),null,'Erst die Charakterkarte')
- q('#cpw [data-pract=play]').click();assert.equal(run('SPV.d.c'),rec[0].slice(4))
+ q('#cpw [data-pract=setup]').click();assert.equal(run('SPV.d.c'),rec[0].slice(4))
  assert.ok(run("ls.get('ot-spsave','')")==='')
  q('#spsetx').click()
  assert.equal(w.document.activeElement.dataset.td,rec[0],'Zurück führt zur angetippten Karte')
@@ -2541,7 +2541,7 @@ async function checkSpecial176(w){
  q('#scur [data-sp=setup]').focus();q('#scur [data-sp=setup]').click()
  assert.equal(w.document.activeElement,q('#splisth'),'Überschrift der Auswahl fokussiert')
  // Zeile öffnet die Charakterkarte, „Spielen“ dort die Einrichtung genau dieses Gegners
- q(`#spsetup [data-spc="${V}"]`).click();assert.ok(q('#cpw:not(.hide) [data-pract=look]'));q('#cpw [data-pract=play]').click();assert.equal(w.document.activeElement,q('#spcfgh'))
+ q(`#spsetup [data-spc="${V}"]`).click();assert.ok(q('#cpw:not(.hide) [data-pract=look]'));q('#cpw [data-pract=setup]').click();assert.equal(w.document.activeElement,q('#spcfgh'))
  run("SP.bots=[{id:8,site:'lichess',name:'Zug',status:'running',progress:5}];spBotsUpdate()");assert.equal(w.document.activeElement,q('#spcfgh'),'kein Sprung bei Statusaktualisierung')
  run('spSetupClose()');q('#scur [data-sp=setup]').focus();q('#scur [data-sp=setup]').click();q('#spsetx').click();assert.equal(w.document.activeElement,q('#scur [data-sp=setup]'),'Fokus zurück zum Auslöser')
  run(`rvChallenge('${V}')`);assert.equal(w.document.activeElement,q('#spcfgh'),'direkte Herausforderung behält ihren Ablauf')
@@ -2618,7 +2618,7 @@ async function checkPlaySelection(w){
  assert.equal(run("SPV.d.col+'|'+SPV.d.tc"),'b|5+3')
  assert.ok(q('#spsetup .sprow.lockd')===null||!q('#spsetup .sprow.lockd').matches('button'))
  const other=[...w.document.querySelectorAll('#spsetup button.sprow:not([disabled])')].map(b=>b.dataset.spc).find(x=>x!=id)
- if(other){q(`#spsetup [data-spc="${other}"]`).click();q('#cpw [data-pract=play]').click();assert.equal(run('SPV.d.c'),other);assert.ok(sel())}
+ if(other){q(`#spsetup [data-spc="${other}"]`).click();q('#cpw [data-pract=setup]').click();assert.equal(run('SPV.d.c'),other);assert.ok(sel())}
  // Spezial verweist direkt auf die vorhandenen Werkzeuge, ohne den Spielstand zu ersetzen.
  assert.equal(q('[data-spbuild]'),null)
  const prev=run('JSON.stringify(SPV.d)'),unlocked=run('stgAllOn()')

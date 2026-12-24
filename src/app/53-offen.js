@@ -207,7 +207,7 @@ function openCard(s){
   ot.textContent=T('open.good.'+s.why,{m:studyMove(s.actual)})
   if(s.err)btn(T('open.reply'),studyFollow)
   lpReport(ot,s.reportFen,s.actual)
-  extRow('',last?T(s.kind==='chain'?'chain.back':'train.back'):T('train.next'),'b');$('prepa').classList.add('hide')
+  extRow('',last?(s.kind==='chain'?chainEnd(s):trainingEnd()).t:T('train.next'),'b');$('prepa').classList.add('hide')
  }else{
   ot.textContent=s.note||''
   if(s.note&&s.err)btn(T('err.follow'),studyFollow)

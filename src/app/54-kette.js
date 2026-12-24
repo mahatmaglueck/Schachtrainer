@@ -247,6 +247,14 @@ function chainJudge(g,o,u){
  }
  return{r:'unclear',reply:j.reply}
 }
+// Als Lernkarte im Tagesplan geht es mit der nächsten Karte weiter, sonst zurück zum Profil.
+function chainEnd(s){
+ if(s.chain?.lp&&TDL.run){
+  const next=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)
+  return next?{t:T('train.next'),go:()=>trainingLaunch(next)}:trainingEnd()
+ }
+ return {t:T('chain.back'),go:()=>goTab('trainer')}
+}
 // Abschluss eines Schritts. Ein Abbruch vor dem Lösen speichert nichts.
 function chainDone(s){
  if(s.chain?.lp)tdEvent('lp',{key:s.chain.lp})

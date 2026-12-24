@@ -270,6 +270,8 @@ $('playan').onclick=()=>{
  if(!game||thinking)return;
  if(game.history().length<4){msg('Spiel erst ein paar Züge – dann lohnt sich die Analyse.','bad');return}
  const pgnTxt=trainerPgn(),saved=game.__archive.saved;
+ // Die Analyse führt dorthin zurück, wo die Partie begann, nicht nach „Trainieren“.
+ GV.from=spFrom()||{t:trRaw('Zur Spielauswahl'),go:()=>goTab('spielen')}
  const mySide=side;mode='learn';game=null;
  setView('game');
  const err=loadGame(pgnTxt);if(err){msg(err,'bad');return}
