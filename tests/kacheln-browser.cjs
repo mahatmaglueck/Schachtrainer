@@ -29,13 +29,14 @@ async function one(browser,out,width,height,theme){
  await p.route(/\/api\/(daily|inbox|matches)(\?.*)?$/,r=>r.fulfill({json:DATA[/(daily|inbox|matches)/.exec(new URL(r.request().url()).pathname)[1]]}))
  await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',sound:'0'}))localStorage.setItem('ot-'+k,v)})
  const shot=x=>out&&p.screenshot({path:path.join(out,`kacheln-${x}-${width}-${theme}.jpg`),quality:84,fullPage:true})
- // Bildart aus dem, was wirklich gezeichnet ist
- const grab=async(ort,sel,id)=>{const L=await p.locator(sel).evaluateAll((E,id)=>E.filter(e=>e.getClientRects().length).map((e,i)=>{
+ // Bildart aus dem, was wirklich gezeichnet ist. Suchen und Lesen in einem Schritt: Nachgeladene Daten zeichnen die Seite neu,
+ // dazwischen wären die gefundenen Karten schon wieder weg.
+ const grab=async(ort,sel,id)=>{const L=await p.evaluate(([sel,id])=>[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length).map((e,i)=>{
    const a=e.querySelector('.tdArt');if(!a)return null
    const m=a.classList.contains('tdBild')?null:a.querySelector('.mb'),n=m?.childElementCount,pcs=m?[...m.querySelectorAll('b')]:[],pic=(a.getAttribute('style')||'').match(/hero\/([\w-]+)/)?.[1]||'',num=a.querySelector('b')?.textContent||''
    const art=a.classList.contains('tdBild')?[...a.classList].find(c=>/^tdBild-/.test(c)).slice(7):m?(pcs.length>4&&pcs.every(b=>/ pp$/.test(b.className))?'bauern':n===64?'brett':'ausschnitt'):a.classList.contains('tdBig')?(/^\D$/.test(num)?'buchstabe':'zahl'):a.classList.contains('tdSign')?'zeichen':/^p-/.test(pic)?'portrait':'szene'
    return{id:e.querySelector('[data-game]')?'mini-'+e.querySelector('[data-game]').dataset.game:id?id+(e.querySelector('[data-lws],[data-bs],[data-mistgo],[data-gr],[data-lw]')?.dataset[{'lws-':'lws','bs-':'bs','mist-':'mistgo','gr-':'gr',lw:'lw'}[id]]??i):e.querySelector('[data-td]')?.dataset.td||e.dataset.td,art,n,t:e.querySelector('.tdtx b,h3')?.textContent||'',own:m?pcs.length:0,sign:art==='zeichen'?a.querySelector('svg').innerHTML:''}
-  }).filter(Boolean),id);assert.ok(L.length,ort+' ist leer: '+errors.join()+await p.evaluate(()=>view+' '+document.querySelector('main').innerText.slice(0,200)));for(const x of L)seen.push({ort,...x})}
+  }).filter(Boolean),[sel,id]);assert.ok(L.length,ort+' ist leer: '+errors.join()+await p.evaluate(()=>view+' '+document.querySelector('main').innerText.slice(0,200)));for(const x of L)seen.push({ort,...x})}
  try{
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
   await p.evaluate(()=>{const s=lpLoad();LP_PLACE.forEach(([id])=>{s.skills[id]={attempts:[],probe:true,placed:true}});s.probe={cards:[],solved:6,right:6,finished:hjToday(1),level:1000};s.minutes=10;lpStore(s);ls.set('ot-today','null')
@@ -65,11 +66,11 @@ async function one(browser,out,width,height,theme){
   // 3 · Gezeichnete Bilder bleiben in ihrer Kachel und zeigen, was sie sollen.
   await p.evaluate(()=>{goTab('train');trAll()})
   assert.deepEqual(await p.evaluate(()=>ENDG.map(e=>biEnd(e.fen).figs.join())),['wq,bk','wr,bk','wr,wr','wp,bk','bk,wp','wr,wp','br,wr'])
-  assert.deepEqual(await p.locator('#trAllW .tdBild').evaluateAll(A=>A.filter(a=>{const r=a.getBoundingClientRect();return[...a.children].some(c=>{const q=c.getBoundingClientRect();return q.left<r.left-1||q.right>r.right+1||q.top<r.top-1||q.bottom>r.bottom+1||!q.width})}).length),0)
+  assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#trAllW .tdBild')].filter(a=>{const r=a.getBoundingClientRect();return[...a.children].some(c=>{const q=c.getBoundingClientRect();return q.left<r.left-1||q.right>r.right+1||q.top<r.top-1||q.bottom>r.bottom+1||!q.width})}).length),0)
   // Beim Kraftbauern unterscheidet nur das kleine Zeichen die Fehlerart: vier verschiedene, keins davon das Merkmal einer anderen Bildart.
   assert.equal(await p.evaluate(()=>new Set([...Object.values(BI_MIST),...Object.values(BI_MARK)]).size),7,'Fehlerarten sind am Zeichen unterscheidbar')
   // Ruhig statt laut: Der Kreis nimmt höchstens die halbe Kachel ein, genau wie bei den übrigen Zeichen, und trägt keine eigenen Farben.
-  const calm=await p.locator('#trAllW .tdBild').evaluateAll(A=>A.map(a=>[a.querySelector('.biK').getBoundingClientRect().width/a.getBoundingClientRect().width,/#[0-9a-f]{3}/i.test(a.innerHTML)]))
+  const calm=await p.evaluate(()=>[...document.querySelectorAll('#trAllW .tdBild')].map(a=>[a.querySelector('.biK').getBoundingClientRect().width/a.getBoundingClientRect().width,/#[0-9a-f]{3}/i.test(a.innerHTML)]))
   assert.ok(calm.length>=6);assert.deepEqual(calm.filter(([w,c])=>w<.35||w>.5||c),[],'Zeichen zu groß oder zu bunt')
   assert.deepEqual(errors,[])
  }finally{await p.close()}
