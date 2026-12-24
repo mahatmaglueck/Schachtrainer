@@ -1,5 +1,6 @@
 {
  "modell": "eleven_v4",
+ "modell_ton": "eleven_text_to_sound_v3",
  "format": "mp3_44100_64",
  "format_brett": "mp3_44100_32"
 }

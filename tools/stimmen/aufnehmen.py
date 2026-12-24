@@ -21,10 +21,11 @@ import urllib.request
 import liste as L
 
 URL = "https://api.elevenlabs.io/v1/text-to-dialogue?output_format="
+URL_TON = "https://api.elevenlabs.io/v1/sound-generation?output_format="
 
 
 def hole(koerper, form, key):
-    r = urllib.request.Request(URL + form, json.dumps(koerper).encode(), {"xi-api-key": key, "Content-Type": "application/json"})
+    r = urllib.request.Request((URL if "inputs" in koerper else URL_TON) + form, json.dumps(koerper).encode(), {"xi-api-key": key, "Content-Type": "application/json"})
     with urllib.request.urlopen(r, timeout=300) as a:
         return a.read()
 

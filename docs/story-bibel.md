@@ -108,7 +108,8 @@ Texte der Hauptgeschichte, der Saison, des Narrenkalenders, des Prologs, der Min
 - Laufzeit: Standard 7 Tage (`NAR_DAYS`), je Blatt mit `days` änderbar (Bett-Tag: `days:4`, 21.–24.12.).
 - Nur harmlose, alberne Tage: keine religiösen, politischen oder Gedenktage an Unglücke, keine Marken-Tage.
 - Neue Gastfigur nur mit Porträt (`big:true`, siehe Regel in Abschnitt 3), sonst bekannte Figuren einsetzen.
-- Duell-Bedingungen (`cond`): `caps`, `ncaps`, `castle`, `minMoves`, `maxMoves`, `kingRest` (König bewegt sich bis Zug N nur zur Rochade).
+- Duell-Bedingungen (`cond`): `caps`, `ncaps`, `castle`, `minMoves`, `maxMoves`, `kingRest` (König bewegt sich bis Zug N nur zur Rochade), `out` (beide Springer und Läufer bis Zug N entwickelt), `promo` (mindestens N Umwandlungen).
+- Saison-Artikel (`putz`, `schlaf`, `drachen`, `neujahr`): Die erste Station ist ein Extrablatt mit einem Rätsel, die Lösung steht erst im Text nach der Aufgabe. Ein Geräusch vor der Geschichte steht als `[…-ton]` in der Sprechliste.
 - Alle Texte zusätzlich in `l10n/ui.csv` in allen elf Sprachen.
 
 ### Minispiele als Nebenabenteuer

@@ -56,7 +56,7 @@ class Sprechliste(unittest.TestCase):
         stimmen = L.besetzung()["stimmen"]
         self.assertEqual(len(set(stimmen.values())), len(stimmen))
         for k, teile in L.lesen().items():
-            self.assertLessEqual({f for f, _ in teile}, set(stimmen), k)
+            self.assertLessEqual({f for f, _ in teile}, {"ton"} if k.endswith("-ton") else set(stimmen), k)
             self.assertLess(sum(len(t) for _, t in teile), 2000, k)
 
 

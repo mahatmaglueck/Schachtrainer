@@ -13,9 +13,9 @@ final class JourneyPlan {
 	public const SKILLS = ['take','hold','mate'];
 	public const NAMES = ['gustav'=>'Gustav', 'lotte'=>'Lotte', 'ben'=>'Ben', 'mira'=>'Mira', 'kai'=>'Kai', 'vera'=>'Vera',
 		'erna'=>'Erna', 'theo'=>'Theo', 'fridolin'=>'Fridolin', 'irina'=>'Irina'];
-	private const DATES = ['quak'=>'01-13', 'pulli'=>'', 'narr'=>'03-29', 'kissen'=>'04-02',
-		'kroete'=>'05-23', 'panik'=>'06-18', 'welt'=>'07-20', 'faul'=>'08-10', 'pirat'=>'09-19',
-		'angst'=>'10-13', 'einhorn'=>'11-01', 'socke'=>'12-04', 'bett'=>'12-21', 'winter'=>'12-01'];
+	private const DATES = ['quak'=>'01-13', 'pulli'=>'', 'putz'=>'03-20', 'narr'=>'03-29', 'kissen'=>'04-02',
+		'kroete'=>'05-23', 'panik'=>'06-18', 'schlaf'=>'06-27', 'welt'=>'07-20', 'faul'=>'08-10', 'pirat'=>'09-19',
+		'drachen'=>'10-05', 'angst'=>'10-13', 'einhorn'=>'11-01', 'socke'=>'12-04', 'bett'=>'12-21', 'neujahr'=>'12-29', 'winter'=>'12-01'];
 
 	public static function settings(array $input): ?array {
 		$types = $input['types'] ?? null;
@@ -46,7 +46,7 @@ final class JourneyPlan {
 		$out = [];
 		$year = (int)$now->format('Y');
 		foreach (self::DATES as $id => $date) {
-			$y = $id === 'winter' && (int)$now->format('n') < 3 ? $year - 1 : $year;
+			$y = in_array($id, ['winter', 'neujahr'], true) && (int)$now->format('n') < 3 ? $year - 1 : $year;
 			$start = new DateTimeImmutable($date ? "$y-$date" : "second friday of February $y", $now->getTimezone());
 			$end = $start->modify(match ($id) {
 				'winter' => '+3 months', 'bett' => '+4 days', default => '+7 days',
@@ -108,7 +108,8 @@ final class JourneyPlan {
 			$first = ['quak'=>'nq1', 'pulli'=>'np1', 'narr'=>'nv1', 'kissen'=>'nk1',
 				'kroete'=>'ns1', 'panik'=>'nn1', 'welt'=>'nw1', 'faul'=>'nf1',
 				'pirat'=>'nr1', 'angst'=>'na1', 'einhorn'=>'ne1', 'socke'=>'no1',
-				'bett'=>'nb1', 'winter'=>'win1'];
+				'bett'=>'nb1', 'winter'=>'win1',
+				'putz'=>'nz1', 'schlaf'=>'ny1', 'drachen'=>'nd1', 'neujahr'=>'nj1'];
 			return isset($first[$id]) && !empty($hero['done'][$first[$id]]) ? 0 : 5;
 		}
 		return ['goal'=>1, 'coach'=>2, 'pause'=>3, 'rival'=>4, 'event'=>6, 'review'=>7][$type];

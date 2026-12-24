@@ -1,7 +1,7 @@
 # Questbilder
 
 Ein Bild je Szene. Der Dateiname ist die Kennung der Szene im Code. Nach einer Änderung `python3 src/build.py` ausführen, der Build kopiert die Bilder nach `img/hero/`.
-Maß für neue Bilder: 1000 × 667 Pixel. Szenen ohne eigenes Bild zeigen das ihres Kapitels.
+Maß für neue Bilder: 1000 × 667 Pixel. Die Szenen der Saison-Artikel (`nz`, `ny`, `nd`, `nj`) zeichnet `tools/saisonbilder.cjs`. Szenen ohne eigenes Bild zeigen das ihres Kapitels.
 
 | Bild | Datei | Szene | Kapitel |
 |---|---|---|---|
@@ -38,6 +38,14 @@ Maß für neue Bilder: 1000 × 667 Pixel. Szenen ohne eigenes Bild zeigen das ih
 | <img src="no1.jpg" width="160" alt=""> | `no1.jpg` | Strickstunde | Tag der Socke |
 | <img src="nb1.jpg" width="160" alt=""> | `nb1.jpg` | Extrablatt zur längsten Nacht | Nicht-das-Bett-machen-Tag |
 | <img src="nb2.jpg" width="160" alt=""> | `nb2.jpg` | Die Nacht, die nicht enden wollte | Nicht-das-Bett-machen-Tag |
+| <img src="nz1.jpg" width="160" alt=""> | `nz1.jpg` | Fenster auf! | Frühjahrsputz |
+| <img src="nz2.jpg" width="160" alt=""> | `nz2.jpg` | Alle Figuren raus | Frühjahrsputz |
+| <img src="ny1.jpg" width="160" alt=""> | `ny1.jpg` | Der Gast auf dem Brett | Siebenschläfertag |
+| <img src="ny2.jpg" width="160" alt=""> | `ny2.jpg` | Sieben Wochen Sonne | Siebenschläfertag |
+| <img src="nd1.jpg" width="160" alt=""> | `nd1.jpg` | Die gerissene Schnur | Drachenfest |
+| <img src="nd2.jpg" width="160" alt=""> | `nd2.jpg` | Der rote Drachen | Drachenfest |
+| <img src="nj1.jpg" width="160" alt=""> | `nj1.jpg` | Die Uhr, die sich verzählte | Der zwölfte Schlag |
+| <img src="nj2.jpg" width="160" alt=""> | `nj2.jpg` | Der letzte Schlag | Der zwölfte Schlag |
 | <img src="prolog.jpg" width="160" alt=""> | `prolog.jpg` | Der Brief | Prolog |
 | <img src="figuren.jpg" width="160" alt=""> | `figuren.jpg` | Alle Figuren | Gruppenbild im Reisetagebuch |
 | <img src="atlas.jpg" width="160" alt=""> | `atlas.jpg` | Reisekarte | groß |

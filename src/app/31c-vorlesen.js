@@ -33,11 +33,14 @@ function vlTo(p){
  VL.say=VLB.role=null
  VLB.q=[]
  VL.au.muted=false
- VL.id=p.dataset.vl
- VL.au.src=window.__NC.audio+VL.id+'.mp3?v='+VL_FILES[VL.id]
+ vlRun(p.dataset.vl)
+ p.scrollIntoView({block:'nearest'})
+}
+function vlRun(id){
+ VL.id=id
+ VL.au.src=window.__NC.audio+id+'.mp3?v='+VL_FILES[id]
  VL.au.play().catch(e=>{if(VL.k&&e.name!=='AbortError')vlFail()})
  vlPaint()
- p.scrollIntoView({block:'nearest'})
 }
 function vlFail(){if(!VL.k)return;vlStop();hjToast(T('voice.fail'))}
 // Absätze der sichtbaren Szene, in der Reihenfolge auf dem Bildschirm
@@ -67,7 +70,14 @@ function vlTap(b){
   return
  }
  const p=vlList(b)[0]
- if(p){VL.k=k;vlTo(p)}
+ if(!p)return
+ VL.k=k
+ // Manche Szenen beginnen mit einem Geräusch (…-ton), danach folgt der erste Absatz (vlNext).
+ if(!VL_FILES[k+'-ton'])return vlTo(p)
+ VL.say=VLB.role=null
+ VLB.q=[]
+ VL.au.muted=false
+ vlRun(k+'-ton')
 }
 function vlBind(el){
  el.querySelectorAll('[data-vlplay]').forEach(b=>b.onclick=()=>vlTap(b))
