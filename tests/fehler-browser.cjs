@@ -50,8 +50,26 @@ async function one(browser,out,width,height,theme,lang){
   // Misslingt es jetzt, ist der Fehler wieder offen.
   await p.evaluate(()=>mistDone(TC.p.own,'retry'));assert.equal((await state()).ok,5)
   // 7 · Zwei Geräte: Behobenes beider bleibt, bei der Wertung zählt die mit mehr Versuchen. Der Speicher wächst nicht endlos.
-  assert.deepEqual(await p.evaluate(()=>mistMerge({ok:{a:1},tr:{a:1},r:{hang:{r:1,n:2},other:{r:5,n:6}}},{ok:{b:2},tr:{b:2},r:{hang:{r:9,n:7},mate:{r:3,n:1},other:{r:4,n:2}}})),{ok:{a:1,b:2},tr:{a:1,b:2},r:{hang:{r:9,n:7},other:{r:5,n:6},mate:{r:3,n:1}}});assert.deepEqual(await p.evaluate(()=>[mistMerge(undefined,{ok:{}}),mistMerge({ok:{}},undefined)]),[{ok:{}},{ok:{}}])
+  assert.deepEqual(await p.evaluate(()=>mistMerge({ok:{a:1},tr:{a:1},r:{hang:{r:1,n:2},other:{r:5,n:6}}},{ok:{b:2},tr:{b:2},r:{hang:{r:9,n:7},mate:{r:3,n:1},other:{r:4,n:2}}})),{ok:{a:1,b:2},tr:{a:1,b:2},r:{hang:{r:9,n:7},other:{r:5,n:6},mate:{r:3,n:1}},at:{},re:{},q:[]});assert.deepEqual(await p.evaluate(()=>{const m=mistMerge({ok:{},at:{a:'2026-01-02',b:'2026-01-01'},re:{a:'x'},q:[]},{ok:{},at:{a:'2026-01-01',b:'2026-01-03'},re:{b:'y'},q:[1]});return[m.at,m.re,m.q]}),[{a:'2026-01-02',b:'2026-01-03'},{a:'x',b:'y'},[1]]);assert.deepEqual(await p.evaluate(()=>[mistMerge(undefined,{ok:{}}),mistMerge({ok:{}},undefined)]),[{ok:{}},{ok:{}}])
   assert.equal(await p.evaluate(()=>{const M=mistState();for(let i=0;i<900;i++)M.ok['z'+i]=1;mistDone({fen:START_FEN,pre:'e2e4',best:'e7e5',t:'other'},'clean');return Object.keys(M.ok).length}),600)
+  // 8 · Eigene Fehler gehören in den Tagesplan: jeden zweiten Übungstag als Schwerpunkt, höchstens drei, leichte zuerst. Auch ohne Netz, denn der Vorrat ist gemerkt.
+  await p.evaluate(async()=>{pgClear();HJ.s.mist=null;HJ.s.gr=null;mistKeep();await api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)});MISTS.keep=MISTS.by;MISTS.by=null;HJ.s.eloH=[{t:Date.now()-864e5,r:1000,o:'lotte',s:1}];HJ.s.study={intro:hjToday(9),sched:Object.fromEntries(STUDY_GOALS.map(g=>[g,{next:hjToday(-9)}]))};window.__NC.ui.planMinutes='10';const s=lpLoad();s.minutes=10;lpStore(s)
+   window.day=E=>{ls.set('ot-training-events',JSON.stringify({seq:9,items:E.map(([kind,n,own],i)=>({seq:i+1,kind,own,t:Date.now()-n*864e5,themes:[],result:'clean',puzzle:'q'+i}))}));ls.set('ot-today','null');return tdPlan().tasks.map(t=>t.action+(t.action==='own'?t.target:''))}})
+  assert.deepEqual(await p.evaluate(()=>[mistState().q.length,mistDue().length,day([]),day([['tac',1,true],['tac',5]]).includes('own3'),day([['tac',3,true],['end',1]])]),[6,6,['lp','own3'],false,['lp','own3']])
+  assert.ok(await p.evaluate(()=>{const p=tdPlan().tasks;return p.reduce((n,t)=>n+t.min,0)<=10}))
+  // Vom Plan ans Brett: genau drei Stellungen, gemischt nach Art, der Fortschritt zählt mit, danach geht der Plan weiter.
+  await p.evaluate(()=>{day([['tac',3,true],['end',1]]);goTab('heute')});const own=()=>p.evaluate(()=>{const t=tdPlan().tasks.find(t=>t.action==='own');return[t.solved||0,!!t.done]});await fits('Plan mit eigenen Fehlern');await shot('plan')
+  await p.evaluate(()=>{TDL.run=true;trainingLaunch(tdPlan().tasks.find(t=>t.action==='own'))});await ready();assert.deepEqual(await p.evaluate(()=>[TC.own.list.length,TC.own.plan]),[3,true]);await fits('Eigene Stellung aus dem Plan')
+  for(let i=1;i<=3;i++){await move(await want());await solved();assert.deepEqual(await own(),[i,i===3]);if(i<3){await p.locator('#navnext').click();await p.waitForFunction(n=>TC.own.i===n&&TC.state==='try',i+1)}}
+  assert.equal(await p.evaluate(()=>mistDue().length),3,'Gelöst und heute versucht ist nicht mehr dran')
+  // 9 · Nach einer Woche einmal zur Probe. Gewusst: fertig. Nicht gewusst: wieder offen.
+  assert.deepEqual(await p.evaluate(()=>{const M=mistState(),[a,b]=M.q.filter(x=>M.ok[mistKey(x)]),k=mistKey(a),l=mistKey(b),has=x=>mistDue().some(y=>mistKey(y)===x);M.ok[k]=M.ok[l]=hjToday(6);const r=[has(k)];M.ok[k]=M.ok[l]=hjToday(7);r.push(has(k));mistDone(a,'clean');r.push(!!M.re[k],has(k));M.ok[k]=hjToday(30);r.push(has(k));mistDone(b,'retry');r.push(!!M.ok[l],has(l));M.at[l]=hjToday(1);r.push(has(l));return r}),[false,true,true,false,false,false,false,true])
+  // 10 · Auch die Auswertung im Browser merkt sich die Stellung, nicht nur die Anzahl.
+  assert.deepEqual(await p.evaluate(async()=>{const old=evalPos,g=new Chess();'e4 e5 Qh5 Nc6 Bc4 Nf6'.split(' ').forEach(s=>g.move(s));const end=g.fen().split(' ')[0];evalPos=async f=>({src:'Stockfish',cp:f.split(' ')[0]===end?900:0,mate:null,best:f.split(' ')[0]===end?'h5f7':'g7g6'});try{const s=await tvQuick(g.pgn(),'b');return[s.blun,s.ex.length,s.ex[0].pre,s.ex[0].mine,s.ex[0].best,s.ex[0].ply,s.ex[0].fen.split(' ')[1]]}finally{evalPos=old}}),[1,1,'f1c4','g8f6','g7g6',5,'w'])
+  // 11 · „Angegriffene Figur retten“: eigener Auftrag, und jeder geprüfte Rettungszug zählt, nicht nur der beste.
+  for(const u of await p.evaluate(()=>LP_DECK[13].find(r=>r[0]==='save-0')[5].slice(0,3))){
+   await p.evaluate(()=>{const s=lpLoad();delete s.cards['save-0'];lpStore(s);trainingLaunch({go:()=>lpLaunch({cards:[{id:13,key:'save-0',free:true}],solved:0,target:1})})});await p.waitForFunction(()=>TC.state==='try'&&TC.p?.id==='save-0');assert.ok((await p.locator('#otext').innerText()).includes(await T('lp.save')));await fits('Retten')
+   await move(u);await solved();assert.equal(await p.evaluate(()=>TC.help||TC.hinted),false,u)}
   assert.deepEqual(errors,[])
  }finally{await p.close()}}
 }

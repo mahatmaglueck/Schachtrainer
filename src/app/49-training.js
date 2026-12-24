@@ -151,7 +151,7 @@ function trainingOn(){
  const {P,tasks}=tdPlan(),own=P.tasks.find(t=>t.id===TDL.task)
  if(!own?.done)return null
  const next=own.probe?null:tasks.find(t=>!t.done)
- return next&&['opening','tac','end','study','lp','again'].includes(next.action)?{t:T('train.next'),go:()=>trainingLaunch(next)}:trainingHome()
+ return next&&['opening','tac','end','study','lp','again','own'].includes(next.action)?{t:T('train.next'),go:()=>trainingLaunch(next)}:trainingHome()
 }
 const trainingEnd=()=>trainingOn()||trainingHome()
 function trainingLaunch(item){

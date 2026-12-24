@@ -40,14 +40,16 @@ async function tvQuick(pgn,my){
  const ev=[];for(const f of fens){if(TVA.stop)return null;ev.push(await evalPos(f,90))}
  await anRecheck({fens,uci:h.map(m=>m.from+m.to+(m.promotion||'')),ev,own:i=>(i%2===0)===(my==='w'),ms:500,max:6,stop:()=>TVA.stop})
  if(TVA.stop)return null
- const ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]},acc=[],s={blun:0,mist:0,inacc:0,mmate:0,src:'quick'},mot={hang:0,mate:0,mated:0,other:0},opp=my=='w'?'b':'w';
+ const ph={o:[0,0,0,0],m:[0,0,0,0],e:[0,0,0,0]},acc=[],s={blun:0,mist:0,inacc:0,mmate:0,src:'quick'},mot={hang:0,mate:0,mated:0,other:0},ex=[],opp=my=='w'?'b':'w',uci=h.map(m=>m.from+m.to+(m.promotion||''));
  for(let i=0;i<h.length;i++){if((i%2==0)!=(my=='w'))continue;const a=ev[i],b=ev[i+1];if(!a||!b||a.src=='keine'||b.src=='keine')continue;
   const b0=fens[i].split(' ')[0],k=i<20?'o':(b0.match(/[qrbnQRBN]/g)||[]).length<=6?'e':'m',p=ph[k];p[3]++;
   let d=pov(a,my)-pov(b,my);const miss=isMateFor(a,my)&&!isMateFor(b,my)&&b.mate!==0;
-  if(miss)mot.mate++;else if(d>=.2){if(isMateFor(b,opp))mot.mated++;else mot[ownHang(fens[i],fens[i+1],b.best)?'hang':'other']++}
+  const type=miss?'mate':d<.2?null:isMateFor(b,opp)?'mated':ownHang(fens[i],fens[i+1],b.best)?'hang':'other';if(type)mot[type]++
+  // Stellung für „Deine Fehler“, wie in lib/Service/Analyser.php: vor dem Gegnerzug, höchstens zwölf je Partie
+  if(type&&i>=1&&a.best&&a.best!==uci[i]&&ex.length<12)ex.push({t:type,ply:i,fen:fens[i-1],pre:uci[i-1],best:a.best,mine:uci[i],reply:b.best||null,loss:Math.round(Math.max(0,d)*50)})
   if(miss){s.mmate++;p[0]++}else if(d>=.3){s.blun++;p[0]++}else if(d>=.2){s.mist++;p[1]++}else if(d>=.1){s.inacc++;p[2]++}
   acc.push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,d)*50)-3.1669)))}
- s.ph=ph;s.mot=mot;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length);return s;
+ s.ph=ph;s.mot=mot;s.ex=ex;if(acc.length)s.acc=Math.round(acc.reduce((x,y)=>x+y,0)/acc.length);return s;
 }
 async function tvUciBackfill(){
  for(let round=0;round<30&&!TVA.stop;round++){

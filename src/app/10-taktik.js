@@ -43,6 +43,7 @@ async function tacNext(){
    renderTac()
   }
   const x=o.list[o.i]
+  if(x&&o.plan&&o.t!==x.t){o.t=x.t;renderTac()}
   if(!x){
    TC.p=null
    TC.state=o.list.length?'ownDone':'ownEmpty'
@@ -127,6 +128,7 @@ function tacPrompt(){
   if(card.kind==='take')return goal+' · '+T('lp.take')
   if(card.kind==='isolated')return T('lp.isolated')
   if(card.kind==='hold')return T('lp.hold')
+  if(card.kind==='save')return T('lp.save')
   if(card.kind==='plan'||card.kind==='develop')return T('lp.central')
   if(card.id===10||TC.p.id.startsWith('drill-'))return goal
   if(card.id===43)return T('think.theo2')+' · '+T('think.q5')
@@ -546,7 +548,7 @@ function tacB(){
  }
  if(epRun?.done)return epBack()
  if(TC.own&&TC.state==='ownEmpty')return goPartien()
- if(TC.own&&TC.state==='ownDone')return goTab('train')
+ if(TC.own&&TC.state==='ownDone')return TC.own.plan?trainingEnd().go():goTab('train')
  const on=TC.done&&trainingOn()
  if(on)return on.go()
  // Überspringen einer offenen Standardaufgabe wird nicht gewertet: keine Meldung an den Server, kein Tagesziel, keine Serie.
