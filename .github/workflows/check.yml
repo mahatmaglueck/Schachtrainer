@@ -62,6 +62,8 @@ jobs:
         run: php tests/fresh_routes.php
       - name: Stimmen laden, prüfen und in Teilen ausliefern
         run: php tests/voices.php
+      - name: Engine als Nextcloud-App
+        run: php tests/engine_local.php
       - name: Geschichten zum Nachladen prüfen, packen, unterschreiben und annehmen
         run: python3 tools/geschichten/paket.py && python3 tests/geschichten_test.py && php tests/stories.php
       - name: Paket klein genug für den App Store

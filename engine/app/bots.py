@@ -12,6 +12,7 @@ import math
 import os
 import random
 import re
+import subprocess
 import time
 from collections import Counter, defaultdict
 
@@ -67,10 +68,22 @@ class Lc0:
     def __init__(self):
         self.proc = None
         self.weights = None
+        self.runs = None
         self.lock = asyncio.Lock()
 
     def available(self):
-        return os.path.exists(LC0) and os.path.exists(os.path.join(MAIA_DIR, "maia-1500.pb.gz"))
+        """Nicht nur vorhanden, sondern lauffähig. Sonst meldet die Engine Maia, und in Wahrheit springt still Stockfish ein."""
+        if self.runs is None:
+            self.runs = False
+            if os.path.exists(LC0) and os.path.exists(os.path.join(MAIA_DIR, "maia-1500.pb.gz")):
+                try:
+                    code = subprocess.run([LC0, "--help"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20).returncode
+                    self.runs = code == 0
+                except (OSError, subprocess.TimeoutExpired) as e:
+                    code = e
+                if not self.runs:
+                    print(f"WARNUNG: lc0 läuft auf diesem Server nicht ({code}), Maia ist aus und Stockfish springt ein", flush=True)
+        return self.runs
 
     async def _send(self, cmd):
         self.proc.stdin.write((cmd + "\n").encode())
@@ -768,8 +781,8 @@ async def choose_move(fen, moves, elo, book=None, profile=None):
             u = sample(pol, 0.8 if elo >= 1500 else 1.0)
             if u:
                 return u, "maia", ""
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"WARNUNG: Maia hat keinen Zug geliefert ({type(e).__name__}: {e}), Stockfish springt ein", flush=True)
     # 4) Ohne Maia: Stockfish mit Stärkebegrenzung + menschliche Ausrutscher; sonst Zufall
     if SF_PLAY.available():
         try:

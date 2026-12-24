@@ -6,7 +6,7 @@
 	<summary>Optional engine for the Schachtrainer app: human-like opponents (Maia) and bots built from real players</summary>
 	<description><![CDATA[**Schachtrainer Engine** is the optional computing backend for the **Schachtrainer** app (chess training center, German user interface).
 
-Schachtrainer itself runs on every Nextcloud without Docker – Stockfish runs in the browser. Install this engine additionally (it needs AppAPI with a Docker deploy daemon) to get:
+Schachtrainer itself runs on every Nextcloud without Docker – Stockfish runs in the browser. Install this engine additionally (it needs Docker and AppAPI with a HaRP deploy daemon, plus the `/exapps/` rule in your web server – [step-by-step guide, German](https://github.com/mahatmaglueck/Schachtrainer/blob/main/docs/engine-nextcloud.md)) to get:
 
 * **Human-like opponents** via Maia (lc0 with the Maia weights)
 * **Bots built from real Lichess or Chess.com players** – their openings from their actual games, their error rate measured with Stockfish
@@ -38,7 +38,7 @@ The image contains Stockfish and lc0 with the Maia weights (all GPL-3.0).
 		</docker-install>
 		<routes>
 			<route>
-				<url>engine/v1/.*</url>
+				<url>^/?engine/v1/.*</url>
 				<verb>GET,POST</verb>
 				<access_level>PUBLIC</access_level>
 				<headers_to_exclude>[]</headers_to_exclude>
