@@ -39,6 +39,8 @@ async function one(browser,out,state,width,height,theme,lang){
   const missing=await p.evaluate(()=>T('prof.trend.missing',{n:3}));assert.equal((await p.locator('#prMine').innerText()).includes(missing),false)
   // Gleiche Breite wie jede andere Seite, auch ohne Daten
   const w=await p.evaluate(()=>{const a=document.querySelector('.prGrow').getBoundingClientRect(),n=document.querySelector('#sw').getBoundingClientRect();return[Math.round(a.left),Math.round(a.width),Math.round(n.left),document.documentElement.scrollWidth<=innerWidth+1]});assert.equal(w[1],Math.min(1160,width-32),at);if(width>=900)assert.equal(w[0],w[2],at);assert.equal(w[3],true)
+  // Auch mit breiter Schrift läuft nichts aus der Karte (GitHub und viele Android-Geräte haben breitere Schriften als der Mac).
+  assert.deepEqual(await p.evaluate(()=>{const f=document.createElement('style');f.textContent='*{font-family:Verdana,"DejaVu Sans",sans-serif!important}';document.head.append(f);const b=document.querySelector('.prGrow'),r=b.getBoundingClientRect(),o=[...b.querySelectorAll('*')].filter(e=>e.getClientRects().length&&(e.getBoundingClientRect().right>r.right+1||e.matches('button,dt,small')&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')).map(e=>e.className||e.tagName);f.remove();return o}),[],'Breite Schrift '+at)
   if(out)await p.screenshot({path:path.join(out,`fortschritt-${state}-${width}-${theme}.jpg`),quality:82})
   // Die Woche öffnet den Kalender und führt zurück.
   assert.ok((await p.locator('#growWeek').boundingBox()).height>=44);await p.locator('#growWeek').click();await p.locator('#classYear').waitFor();await p.locator('#classYear [data-x]').click();await box.waitFor();assert.equal(await p.evaluate(()=>document.activeElement?.id),'growWeek')
