@@ -45,6 +45,6 @@ module.exports=async function brettstimmen(browser,out){
   assert.deepEqual(errors,[])
  }finally{await p.close()}}))
  // 6 · Von Anfang an an. Still bleibt es, wenn man es abschaltet, wenn der Ton am Brett aus ist und in anderen Sprachen.
- for(const [o,talks] of [[{on:null,sound:'1'},true],[{on:'0',sound:'1'},false],[{on:null,sound:'0'},false],[{lang:'en',sound:'1'},false]]){const {p,heard,names}=await open(390,'light',o);try{await start(p);if(talks)await p.waitForFunction(()=>VL.say);else await p.waitForTimeout(200);assert.equal(names().some(x=>x.startsWith('lotte-')),talks,JSON.stringify(o));if(!talks)assert.deepEqual(heard,[],JSON.stringify(o))}finally{await p.close()}}
+ for(const [o,talks] of [[{on:null,sound:'1'},true],[{on:'0',sound:'1'},false],[{on:null,sound:'0'},false],[{lang:'en',sound:'1'},false]]){const {p,heard,names}=await open(390,'light',o);try{await start(p);await p.waitForFunction(()=>VLB.seen.foe);for(let i=0;i<(talks?60:4)&&!names().some(x=>x.startsWith('lotte-'));i++)await p.waitForTimeout(50);assert.equal(names().some(x=>x.startsWith('lotte-')),talks,JSON.stringify(o));if(!talks)assert.deepEqual(heard,[],JSON.stringify(o))}finally{await p.close()}}
  console.log('PASS: Stimmen am Brett: Sprechliste, Gegner und Trainer nacheinander, Minispiel, an und aus, drei Breiten')
 }
