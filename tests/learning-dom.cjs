@@ -3225,10 +3225,24 @@ function checkFoolsCalendar(w){
  assert.equal(run('narCondOk({kingRest:15})'),false)
  run("game=new Chess();['e4','e5','Nf3','Nc6','Bc4','Bc5','O-O'].forEach(m=>game.move(m))")
  assert.equal(run('narCondOk({kingRest:15})'),true)
+ // Frühjahrsputz: alle vier Leichtfiguren bis zum 12. Zug unterwegs. Dreimal dieselbe Figur zählt nicht. Siebenschläfer: mindestens ein Bauer umgewandelt.
+ run("game=new Chess();['e4','e5','Nf3','Nc6','Bc4','Bc5','Nc3','Nf6','d3','d6'].forEach(m=>game.move(m))")
+ assert.equal(run('narCondOk({out:12})'),false,'Ein Läufer steht noch')
+ run("game.move('Bg5')")
+ assert.equal(run('narCondOk({out:12})'),true);assert.equal(run('narCondOk({out:5})'),false,'Zu spät');assert.equal(run("side='b',narCondOk({out:12})"),false,'Schwarz hat noch einen Läufer zu Hause')
+ run("side='w'");assert.equal(run('narCondOk({promo:1})'),false)
+ run("game=new Chess('8/P6k/8/8/8/8/8/K7 w - - 0 1');game.move('a8=Q')");assert.equal(run('narCondOk({promo:1})'),true);assert.equal(run("side='b',narCondOk({promo:1})"),false,'Nur die eigene Umwandlung zählt')
  run('game=window.__g;side=window.__s')
+ // Saison-Artikel: Tage, der Jahreswechsel, erste Station mit Rätsel im Text und Lösung erst danach
+ const art=id=>`HNAR.find(c=>c.id==='${id}')`
+ for(const [id,on,off] of [['putz','2027,2,20','2027,2,27'],['schlaf','2027,5,27','2027,6,4'],['drachen','2027,9,5','2027,9,12'],['neujahr','2026,11,29','2027,0,5']]){
+  assert.ok(run(`!!narStart(${art(id)},new Date(${on},9))`),id);assert.equal(run(`narStart(${art(id)},new Date(${off},9))`),null,id+' ist vorbei')
+  assert.match(run(`${art(id)}.steps[0].story.at(-1)`),/Rätsel.*Wer bin ich\?/);assert.ok(fs.existsSync(path.join(root,'img/hero',run(`${art(id)}.steps[1].k`)+'.jpg')))
+ }
+ assert.ok(run(`!!narStart(${art('neujahr')},new Date(2027,0,4,20))`),'Offen bis zum 4. Januar')
  // Die Geschichte des Blatts ist übersetzt (englischer Text → Sprachdatei)
  const fr=JSON.parse(fs.readFileSync(path.join(root,'js/lang-fr.js'),'utf8').replace(/^window\.ST_LANGD=/,'').replace(/;\s*$/,'')).ui
- for(const t of run(`(s=>[s.t_en,...s.steps.flatMap(x=>[x.t_en,...x.story_en,x.out_en,x.task.say_en])])(${bett})`))assert.ok(fr[t],'fehlt in lang-fr: '+t.slice(0,40))
+ for(const s of [bett,...['putz','schlaf','drachen','neujahr'].map(art)])for(const t of run(`(s=>[s.t_en,...s.steps.flatMap(x=>[x.t_en,...x.story_en,x.out_en,x.task.say_en,...(x.task.cf_en?[x.task.cf_en]:[]),...(HJ_DS[x.k]?[...HJ_DS[x.k].start_en,...HJ_DS[x.k].win_en,...HJ_DS[x.k].lose_en]:[])])])(${s})`))assert.ok(fr[t],'fehlt in lang-fr: '+t.slice(0,40))
 }
 function checkJourneyHistory(w){
  const run=code=>w.eval(code),q=s=>w.document.querySelector(s)

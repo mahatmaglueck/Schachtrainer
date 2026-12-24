@@ -27,6 +27,8 @@ module.exports=async function vorlesen(browser,out){
     const S=hjProScenes();for(const k in VL_PRO)for(let i=0;i<VL_PRO[k];i++)o[k+'-'+(i+1)]=S[k.slice(3)-1].p[i]
     for(const k in MG){const m=MG[k];if(m.na){if(vlButton(k))throw Error(k+' hat einen Vorleseknopf ohne Aufnahme');continue}o[k+'-1']=m.line[0];m.story.forEach((t,i)=>o[k+'-'+(i+2)]=t[0]);o[k+'-say']=m.task[0]}
     for(const c of COACHES)for(const x of ['pr','cr','end'])c[x].forEach((t,i)=>o[c.id+'-'+x+(i+1)]=t);return o})
+   // Ein Geräusch (…-ton) steht nur in der Sprechliste und gehört zu einer Szene
+   for(const k of Object.keys(spoken).filter(k=>k.endsWith('-ton'))){assert.ok(seen[k.replace('-ton','-1')],k);assert.match(spoken[k],/^\d+ /);delete spoken[k]}
    assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
    assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)
   }finally{await p.close()}
@@ -64,6 +66,14 @@ module.exports=async function vorlesen(browser,out){
    await p.locator('#jrScene .vlBtn').click();await p.locator('#jrScene [data-vl="dorf1-2"].vlOn').waitFor()
    await p.locator('#jrScene [data-x]').click();await p.waitForFunction(()=>!VL.k&&VL.au.paused);assert.deepEqual(names(),IDS.slice(0,2),'Zurück beendet das Vorlesen')
    assert.deepEqual(errors,[])
+  }finally{await p.close()}
+ }
+ // Szene mit Geräusch: Es läuft vor dem ersten Absatz, ohne einen Absatz zu markieren. Pause hält es an.
+ {
+  const {p,errors,names}=await open(390,'light',{ids:['ton',...['1','2','3','4','5','say']].map(x=>'dorf2-'+x)})
+  try{
+   const b=p.locator('.hjsc.cur .vlBtn');await b.click();await p.waitForFunction(()=>VL.id==='dorf2-ton'&&VL.au.currentTime>0);assert.deepEqual(await on(p),[]);assert.equal((await b.innerText()).trim(),'Pause')
+   await b.click();await p.waitForFunction(()=>VL.au.paused);await b.click();await p.waitForFunction(()=>!VL.k);assert.deepEqual(names(),['dorf2-ton',...IDS2]);assert.deepEqual(errors,[])
   }finally{await p.close()}
  }
  // Anderer Bereich: Ton aus

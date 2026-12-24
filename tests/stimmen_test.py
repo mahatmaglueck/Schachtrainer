@@ -119,6 +119,14 @@ class Aufnahme(unittest.TestCase):
         self.lauf("--los", "--neu", "dorf1-4")
         self.assertEqual(len(self.anfragen), 7)
 
+    def test_geraeusch_ohne_stimme(self):
+        self.lauf("--los", "nj2-ton")
+        a, = self.anfragen
+        self.assertEqual(set(a), {"model_id", "text", "duration_seconds"})
+        self.assertEqual(a["duration_seconds"], 8)
+        self.assertTrue(a["text"].startswith("One deep warm tower bell"))
+        self.assertEqual(list(L.aufgenommen()), ["nj2-ton"])
+
     def test_stimmprobe_je_figur(self):
         self.lauf("--los", "probe-ben")
         self.lauf("--los", "probe-ben")
