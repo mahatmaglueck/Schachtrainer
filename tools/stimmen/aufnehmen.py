@@ -65,7 +65,7 @@ def main(argv=None, hole=hole):
     stand = dict(da)
     for k in offen:
         try:
-            ton = hole(L.anfrage(alle[k], b), b["format"], key)
+            ton = hole(L.anfrage(alle[k], b), L.format_fuer(k, b), key)
         except urllib.error.HTTPError as e:
             sys.exit(f"{k}: ElevenLabs meldet {e.code}: {e.read(400).decode('utf-8', 'replace')}")
         except OSError as e:
@@ -74,7 +74,7 @@ def main(argv=None, hole=hole):
             sys.exit(f"{k}: Antwort ist keine MP3-Datei.")
         ziel(k).write_bytes(ton)
         if k in liste:
-            stand[k] = L.summe(alle[k], b)
+            stand[k] = L.summe(alle[k], b, k)
         # Nach jedem Absatz sichern: Bezahltes geht bei einem Abbruch nicht verloren.
         L.schreiben(stand)
         print("fertig:", k, flush=True)

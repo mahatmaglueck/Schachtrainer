@@ -1,4 +1,5 @@
 {
  "modell": "eleven_v4",
- "format": "mp3_44100_64"
+ "format": "mp3_44100_64",
+ "format_brett": "mp3_44100_32"
 }

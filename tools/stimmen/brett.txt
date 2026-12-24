@@ -1,0 +1,2789 @@
+# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben
+# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.
+
+[lotte-k657cae28]
+lotte: [excited] Eine Runde am Fenstertisch? Ich bin heute unschlagbar!
+
+[lotte-k39df0b2d]
+lotte: [excited] Juhu, Schach! Ich hab gestern erst gelernt, wie das Pferdchen hüpft.
+
+[lotte-kedee4cb1]
+lotte: [excited] Ich spiele heute mit der Dame. Die kann ja alles!
+
+[lotte-k62aceb2a]
+lotte: [excited] Ich hab gewonnen?! Echt jetzt? JUHU!
+
+[lotte-k15586070]
+lotte: [sighs] Oh, schon vorbei? Nochmal, nochmal!
+
+[lotte-k17fc5e92]
+lotte: Remis – fair ist fair.
+
+[lotte-k3b613ab8]
+lotte: Unentschieden. Nächstes Mal gewinne ich.
+
+[lotte-keed4f55c]
+lotte: [excited] Schach! Das wollte ich schon immer mal sagen.
+
+[lotte-k3ea836a0]
+lotte: [surprised] Huch! Wo kommt der denn her?
+
+[lotte-k59289fb3]
+lotte: Erst mal in Sicherheit bringen.
+
+[lotte-kbcded0b1]
+lotte: Rochade – mein König macht Urlaub.
+
+[lotte-k714c74a3]
+lotte: Neue Dame! Wer hat die bestellt?
+
+[lotte-k79846ffa]
+lotte: Aus Bauer wird Dame.
+
+[lotte-k1a3c792b]
+lotte: [giggles] Mampf!
+
+[lotte-k9aa8926b]
+lotte: [surprised] Ach, nur ein Bauer.
+
+[lotte-k5602d6cb]
+lotte: [giggles] Danke für den Springer!
+
+[lotte-k177400e2]
+lotte: [surprised] Mein Pferdchen!
+
+[lotte-kc6257898]
+lotte: [giggles] Den Läufer nehme ich gern.
+
+[lotte-k6cf09f6b]
+lotte: [surprised] Mein schöner Läufer …
+
+[lotte-k1233621a]
+lotte: [giggles] Ein ganzer Turm? Sehr großzügig!
+
+[lotte-kdc01933b]
+lotte: [surprised] Der Turm war doch so schön.
+
+[lotte-k5683c21f]
+lotte: [giggles] Ich hab deine Dame! Ich hab deine Dame!
+
+[lotte-kc08406c8]
+lotte: [surprised] Oh nein, meine Königin!
+
+[lotte-k7714042b]
+lotte: Hopp, hopp, Pferdchen!
+
+[lotte-k9aff92c7]
+lotte: Die Dame darf alles, oder?
+
+[lotte-kf5977eb6]
+lotte: Los, Dame, hol sie dir!
+
+[lotte-k9f32c677]
+lotte: Mein König macht einen kleinen Spaziergang.
+
+[lotte-k59b02053]
+lotte: Die Dame so früh? Mutig!
+
+[lotte-kdf123cc3]
+lotte: Der Klassiker.
+
+[lotte-k89c6486a]
+lotte: Damenbauer – solide.
+
+[lotte-k671596d3]
+lotte: Oha, gleich auf Angriff?
+
+[lotte-k36feed91]
+lotte: Schon wieder? Wir spielen weiter.
+
+[lotte-k11085396]
+lotte: Remis? Moment, ich schau mal …
+
+[lotte-k68b38fef]
+lotte: Remis? Wir haben doch gerade erst angefangen!
+
+[lotte-kd75276e9]
+lotte: Remis? Nicht mit mir – ich stehe besser!
+
+[lotte-k4fd0e24c]
+lotte: Remis? Nein, ich spiele weiter.
+
+[lotte-kd8d58cb6]
+lotte: [excited] Ha! Diesmal war ich schneller.
+
+[lotte-k19339285]
+lotte: [excited] Ich habe geübt! Diesmal hängt bei mir nichts mehr.
+
+[ben-k0d04b7cf]
+ben: [proudly] Willkommen an der Gambit-Brücke. Hier wird angegriffen!
+
+[ben-kd0614895]
+ben: [proudly] Ich greife an. Immer.
+
+[ben-kd62f6158]
+ben: [proudly] Verteidigung ist was für Leute ohne Mut.
+
+[ben-k9cc27fe6]
+ben: [proudly] Angriff gewinnt Partien. Merk dir das.
+
+[ben-kdd234890]
+ben: [sighs] Mist. Nächstes Mal opfere ich zwei Figuren mehr.
+
+[ben-k4c286729]
+ben: Remis – fair ist fair.
+
+[ben-kec274631]
+ben: Unentschieden. Nächstes Mal gewinne ich.
+
+[ben-k39b04bf1]
+ben: [excited] Schach! Und gleich noch eins.
+
+[ben-k05e2415d]
+ben: [excited] Dein König zittert schon.
+
+[ben-k22950ccb]
+ben: [surprised] Ha, das kitzelt nur.
+
+[ben-k7178a60e]
+ben: [proudly] Erst mal in Sicherheit bringen.
+
+[ben-k3f967a94]
+ben: [proudly] Rochade – mein König macht Urlaub.
+
+[ben-kb430a060]
+ben: Neue Dame! Wer hat die bestellt?
+
+[ben-k0f6965c9]
+ben: Aus Bauer wird Dame.
+
+[ben-k74aa4673]
+ben: [amused] Weg damit!
+
+[ben-kec77c3a4]
+ben: [surprised] Ein Opfer! Mit Absicht. Glaub ich.
+
+[ben-k574d1088]
+ben: [amused] Pferd weg, Weg frei!
+
+[ben-k86dea98b]
+ben: [surprised] Ein Springeropfer – für die Initiative!
+
+[ben-k1cc5b9c9]
+ben: [amused] Den Läufer nehme ich gern.
+
+[ben-k9435c3ea]
+ben: [surprised] Mein schöner Läufer …
+
+[ben-k0716b8cd]
+ben: [amused] Ein ganzer Turm? Sehr großzügig!
+
+[ben-k073d94de]
+ben: [surprised] Autsch, mein Turm!
+
+[ben-ke136cbce]
+ben: [amused] Die Dame ist gefallen – Angriff!
+
+[ben-kda105f20]
+ben: [surprised] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[ben-kf319fbe7]
+ben: Springer springen, wo andere nicht hinkommen.
+
+[ben-k5837c7b4]
+ben: Die Dame regelt das.
+
+[ben-k8f18350c]
+ben: Mein König macht einen kleinen Spaziergang.
+
+[ben-kd752e6c9]
+ben: Königsgambit-Feeling!
+
+[ben-k0396ad84]
+ben: Der Läufer zielt auf f7. Schon gemerkt?
+
+[ben-k3b26e25c]
+ben: Schon wieder? Wir spielen weiter.
+
+[ben-k22259f85]
+ben: Remis? Moment, ich schau mal …
+
+[ben-k47559066]
+ben: Remis? Wir haben doch gerade erst angefangen!
+
+[ben-kfda05952]
+ben: Remis? Nicht mit mir – ich stehe besser!
+
+[ben-k0720b609]
+ben: Remis? Nein, ich spiele weiter.
+
+[ben-k8a189a5d]
+ben: [proudly] Ha! Diesmal war ich schneller.
+
+[ben-k9829a448]
+ben: [proudly] Neue Brücke, neue Gambits. Diesmal falle ich nicht selbst hinein.
+
+[mira-k73b1cf61]
+mira: [calmly] Meine Festung ist noch nie gefallen. Versuch es ruhig.
+
+[mira-k98f29cb6]
+mira: [calmly] Ganz ruhig. Fehler machst du schon selbst.
+
+[mira-k66928051]
+mira: [calmly] Ich warte. Ich habe Zeit.
+
+[mira-k99681dfc]
+mira: [calmly] Geduld zahlt sich aus.
+
+[mira-kecc26478]
+mira: [calmly] Sauber gespielt. Kein Fehler, den ich nutzen konnte.
+
+[mira-k57ff23f5]
+mira: [calmly] Remis – fair ist fair.
+
+[mira-k7ee8cdbd]
+mira: [calmly] Unentschieden. Nächstes Mal gewinne ich.
+
+[mira-k04243ac7]
+mira: [calmly] Schach!
+
+[mira-ke4480e32]
+mira: [calmly] Pass auf deinen König auf.
+
+[mira-k7bbcd79c]
+mira: [calmly] Schach – und jetzt?
+
+[mira-k86410a5b]
+mira: [calmly] Das ändert nichts.
+
+[mira-k5859f38b]
+mira: [calmly] König in Sicherheit, alles nach Plan.
+
+[mira-kb4afa144]
+mira: [calmly] Neue Dame! Wer hat die bestellt?
+
+[mira-k157c4b9d]
+mira: [calmly] Aus Bauer wird Dame.
+
+[mira-k4277018d]
+mira: [calmly] Ein Bauer mehr – kleine Dinge zählen.
+
+[mira-kd615ccce]
+mira: [calmly] Ach, nur ein Bauer.
+
+[mira-k28a5c77c]
+mira: [calmly] Tauschen vereinfacht.
+
+[mira-k7bef53af]
+mira: [calmly] Mein Springer! Das tut weh.
+
+[mira-k9d56ef8f]
+mira: [calmly] Ein Tausch weniger, ein Problem weniger.
+
+[mira-k3f53bf2e]
+mira: [calmly] Mein schöner Läufer …
+
+[mira-k2a4c7a99]
+mira: [calmly] Ein ganzer Turm? Sehr großzügig!
+
+[mira-kb7f23472]
+mira: [calmly] Autsch, mein Turm!
+
+[mira-k288f45ca]
+mira: [calmly] Deine Dame? Danke, die nehme ich!
+
+[mira-k2b2fbe1c]
+mira: [calmly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[mira-kc6eb1ee3]
+mira: [calmly] Springer springen, wo andere nicht hinkommen.
+
+[mira-k8e047f60]
+mira: [calmly] Die Dame regelt das.
+
+[mira-kf52c5898]
+mira: [calmly] Mein König macht einen kleinen Spaziergang.
+
+[mira-k0b150a16]
+mira: [calmly] Die Dame so früh? Mutig!
+
+[mira-ka3572230]
+mira: [calmly] Der Klassiker.
+
+[mira-k5bbb1c29]
+mira: [calmly] Damenbauer – solide.
+
+[mira-kb9c7ea78]
+mira: [calmly] Oha, gleich auf Angriff?
+
+[mira-kb9258a98]
+mira: [calmly] Schon wieder? Wir spielen weiter.
+
+[mira-k7956cb11]
+mira: [calmly] Remis? Moment, ich schau mal …
+
+[mira-k1873f4ba]
+mira: [calmly] Remis? Wir haben doch gerade erst angefangen!
+
+[mira-kd81f1ad6]
+mira: [calmly] Remis? Nicht mit mir – ich stehe besser!
+
+[mira-k696084d5]
+mira: [calmly] Remis? Nein, ich spiele weiter.
+
+[mira-k852d6e81]
+mira: [calmly] Ha! Diesmal war ich schneller.
+
+[mira-kbbec18c3]
+mira: [calmly] Ich hatte Zeit. Viel Zeit. Meine Festung hat jetzt eine zweite Mauer.
+
+[kai-k387265ab]
+kai: [coolly] Zehn Minuten. Wer zuerst blinzelt, verliert.
+
+[kai-kf1414af6]
+kai: [coolly] Riechst du das? Taktik liegt in der Luft.
+
+[kai-kaca37630]
+kai: [coolly] Ich liebe Chaos auf dem Brett.
+
+[kai-k29e0596b]
+kai: [excited] Kombination! So macht Schach Spaß.
+
+[kai-k224bcfe2]
+kai: [coolly] Respekt, du hast meine Fallen gesehen.
+
+[kai-k7e188833]
+kai: [coolly] Remis – fair ist fair.
+
+[kai-k22e891fb]
+kai: [coolly] Unentschieden. Nächstes Mal gewinne ich.
+
+[kai-kae6ecf46]
+kai: [excited] Schach – und da kommt noch was.
+
+[kai-k64ab728b]
+kai: [coolly] Hm, das war frech.
+
+[kai-k1edfb2ed]
+kai: [coolly] Kein Problem, mein König läuft gern.
+
+[kai-k0b9759b4]
+kai: [coolly] Erst mal in Sicherheit bringen.
+
+[kai-kb937b95e]
+kai: [coolly] Rochade – mein König macht Urlaub.
+
+[kai-kbfdc4a6a]
+kai: [coolly] Neue Dame! Wer hat die bestellt?
+
+[kai-k8e18797b]
+kai: [coolly] Aus Bauer wird Dame.
+
+[kai-k2c17da9b]
+kai: [coolly] Ein Bauer mehr – kleine Dinge zählen.
+
+[kai-kc3e8e29c]
+kai: [coolly] Ach, nur ein Bauer.
+
+[kai-k9aa780fe]
+kai: [coolly] Danke für den Springer!
+
+[kai-k8873456d]
+kai: [coolly] Mein Springer! Das tut weh.
+
+[kai-kda1b0be7]
+kai: [coolly] Den Läufer nehme ich gern.
+
+[kai-k35400060]
+kai: [coolly] Mein schöner Läufer …
+
+[kai-kdd54f057]
+kai: [coolly] Turm eingesammelt.
+
+[kai-kebe694e0]
+kai: [coolly] Autsch, mein Turm!
+
+[kai-k25a8813f]
+kai: [coolly] Dame weg! Hast du die Gabel gesehen?
+
+[kai-k53b70c3e]
+kai: [coolly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[kai-k0ac099fc]
+kai: [coolly] Mein Springer sucht eine Gabel …
+
+[kai-kf4d79c66]
+kai: [coolly] Die Dame regelt das.
+
+[kai-k65db7b12]
+kai: [coolly] Mein König macht einen kleinen Spaziergang.
+
+[kai-kd99a31ac]
+kai: [coolly] Die Dame so früh? Mutig!
+
+[kai-k08642eb2]
+kai: [coolly] Der Klassiker.
+
+[kai-k096256ff]
+kai: [coolly] Damenbauer – solide.
+
+[kai-ke0bdcc4e]
+kai: [coolly] Oha, gleich auf Angriff?
+
+[kai-ke89caa32]
+kai: [coolly] Schon wieder? Wir spielen weiter.
+
+[kai-k5e90d5c7]
+kai: [coolly] Remis? Moment, ich schau mal …
+
+[kai-kc6c529d8]
+kai: [coolly] Remis? Wir haben doch gerade erst angefangen!
+
+[kai-keefb1f64]
+kai: [coolly] Remis? Nicht mit mir – ich stehe besser!
+
+[kai-k2657a35f]
+kai: [coolly] Remis? Nein, ich spiele weiter.
+
+[kai-k536439db]
+kai: [excited] Ha! Diesmal war ich schneller.
+
+[kai-k6f682c94]
+kai: [coolly] Der Blitz schlägt zweimal ein. Bist du bereit?
+
+[vera-k51d9bafe]
+vera: [warmly] Der lange Weg belohnt die Geduldigen.
+
+[vera-k6b2508cf]
+vera: [warmly] Ein kleiner Vorteil reicht mir.
+
+[vera-k2f191ce9]
+vera: [warmly] Wir spielen langsam. Ich mag das.
+
+[vera-k491148f3]
+vera: [warmly] Kleine Vorteile summieren sich.
+
+[vera-ka5a65a85]
+vera: [warmly] Gut positioniert. Das gefällt mir.
+
+[vera-k885031bc]
+vera: [warmly] Remis – fair ist fair.
+
+[vera-k0bcaa422]
+vera: [warmly] Unentschieden. Nächstes Mal gewinne ich.
+
+[vera-kb0052b00]
+vera: [warmly] Schach!
+
+[vera-k3f818f8d]
+vera: [warmly] Pass auf deinen König auf.
+
+[vera-k6bc1aecf]
+vera: [warmly] Schach – und jetzt?
+
+[vera-kdc482ddc]
+vera: [warmly] Hm, das war frech.
+
+[vera-k035e4d7a]
+vera: [warmly] Kein Problem, mein König läuft gern.
+
+[vera-kcb9b6b5e]
+vera: [warmly] Erst die Struktur, dann der Plan.
+
+[vera-k5865fd1d]
+vera: [warmly] Neue Dame! Wer hat die bestellt?
+
+[vera-k034fb6b4]
+vera: [warmly] Aus Bauer wird Dame.
+
+[vera-k1168a058]
+vera: [warmly] Ein Bauer mehr – kleine Dinge zählen.
+
+[vera-ka382a7e5]
+vera: [warmly] Ach, nur ein Bauer.
+
+[vera-ke4901829]
+vera: [warmly] Danke für den Springer!
+
+[vera-k16f4e30c]
+vera: [warmly] Mein Springer! Das tut weh.
+
+[vera-k401425ee]
+vera: [warmly] Den Läufer nehme ich gern.
+
+[vera-k6c7e53c9]
+vera: [warmly] Mein schöner Läufer …
+
+[vera-k1016aebc]
+vera: [warmly] Ein ganzer Turm? Sehr großzügig!
+
+[vera-k748e0097]
+vera: [warmly] Autsch, mein Turm!
+
+[vera-k9a9e7f19]
+vera: [warmly] Deine Dame? Danke, die nehme ich!
+
+[vera-k7b987109]
+vera: [warmly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[vera-k0836665f]
+vera: [warmly] Bauern sind die Seele des Schachs.
+
+[vera-kd9438058]
+vera: [warmly] Springer springen, wo andere nicht hinkommen.
+
+[vera-k8e3aa2a9]
+vera: [warmly] Die Dame regelt das.
+
+[vera-k367d6eb5]
+vera: [warmly] Mein König macht einen kleinen Spaziergang.
+
+[vera-kc584e03d]
+vera: [warmly] Die Dame so früh? Mutig!
+
+[vera-k9ded6061]
+vera: [warmly] Der Klassiker.
+
+[vera-kbb93f86c]
+vera: [warmly] Damenbauer – solide.
+
+[vera-k757509b5]
+vera: [warmly] Oha, gleich auf Angriff?
+
+[vera-k178a1377]
+vera: [warmly] Schon wieder? Wir spielen weiter.
+
+[vera-k4ed56af8]
+vera: [warmly] Remis? Moment, ich schau mal …
+
+[vera-kab3d85a1]
+vera: [warmly] Remis? Wir haben doch gerade erst angefangen!
+
+[vera-k7be1f453]
+vera: [warmly] Remis? Nicht mit mir – ich stehe besser!
+
+[vera-k3dfe941a]
+vera: [warmly] Remis? Nein, ich spiele weiter.
+
+[vera-k535e4ca4]
+vera: [warmly] Ha! Diesmal war ich schneller.
+
+[vera-kbf4abf10]
+vera: [warmly] Ich bin den Weg noch einmal gegangen – langsamer, genauer.
+
+[turmalin-k21c00048]
+turmalin: [quietly] Du musst nicht gewinnen. Zeig mir nur, was du gelernt hast.
+
+[turmalin-k232301e7]
+turmalin: [quietly] Interessant. Fangen wir an.
+
+[turmalin-ka4e68277]
+turmalin: [quietly] Erwartbar.
+
+[turmalin-kdd242d0b]
+turmalin: [quietly] Beeindruckend. Wirklich.
+
+[turmalin-kab35d68a]
+turmalin: [quietly] Remis. Akzeptabel.
+
+[turmalin-kbcf147e9]
+turmalin: [quietly] Schach.
+
+[turmalin-k8b36c87a]
+turmalin: [quietly] Notiert.
+
+[turmalin-kca9c8035]
+turmalin: [quietly] Erst mal in Sicherheit bringen.
+
+[turmalin-k2b539957]
+turmalin: [quietly] Rochade – mein König macht Urlaub.
+
+[turmalin-k2867a401]
+turmalin: [quietly] Neue Dame! Wer hat die bestellt?
+
+[turmalin-ke3e26768]
+turmalin: [quietly] Aus Bauer wird Dame.
+
+[turmalin-k0791157c]
+turmalin: [quietly] Ein Bauer mehr – kleine Dinge zählen.
+
+[turmalin-k6a68c3a9]
+turmalin: [quietly] Ach, nur ein Bauer.
+
+[turmalin-k7240a3ad]
+turmalin: [quietly] Danke für den Springer!
+
+[turmalin-kea94a6d8]
+turmalin: [quietly] Mein Springer! Das tut weh.
+
+[turmalin-k938b0df2]
+turmalin: [quietly] Den Läufer nehme ich gern.
+
+[turmalin-k90c9ed2d]
+turmalin: [quietly] Mein schöner Läufer …
+
+[turmalin-k3eeb5338]
+turmalin: [quietly] Ein ganzer Turm? Sehr großzügig!
+
+[turmalin-k78cef25b]
+turmalin: [quietly] Autsch, mein Turm!
+
+[turmalin-k7f4f9490]
+turmalin: [quietly] Danke.
+
+[turmalin-k80475e9d]
+turmalin: [quietly] Hm. Gut gesehen.
+
+[turmalin-k8f290d04]
+turmalin: [quietly] Springer springen, wo andere nicht hinkommen.
+
+[turmalin-k0333f4f5]
+turmalin: [quietly] Die Dame regelt das.
+
+[turmalin-k32310fc1]
+turmalin: [quietly] Mein König macht einen kleinen Spaziergang.
+
+[turmalin-kaa62a639]
+turmalin: [quietly] Die Dame so früh? Mutig!
+
+[turmalin-k265cf7f5]
+turmalin: [quietly] Der Klassiker.
+
+[turmalin-ke40b85c0]
+turmalin: [quietly] Damenbauer – solide.
+
+[turmalin-k2c755f61]
+turmalin: [quietly] Oha, gleich auf Angriff?
+
+[turmalin-kfb10b983]
+turmalin: [quietly] Schon wieder? Wir spielen weiter.
+
+[turmalin-k69b26764]
+turmalin: [quietly] Remis? Moment, ich schau mal …
+
+[turmalin-k42e3cba5]
+turmalin: [quietly] Remis? Wir haben doch gerade erst angefangen!
+
+[turmalin-k1ae1dc17]
+turmalin: [quietly] Remis? Nicht mit mir – ich stehe besser!
+
+[turmalin-k88cb63f6]
+turmalin: [quietly] Remis? Nein, ich spiele weiter.
+
+[turmalin-k0545eff8]
+turmalin: [quietly] Ha! Diesmal war ich schneller.
+
+[gustav-kc167970e]
+gustav: [warmly] Viel Glück – du wirst es brauchen.
+
+[gustav-kb6762015]
+gustav: [warmly] Auf ein gutes Spiel!
+
+[gustav-k632a27f1]
+gustav: [warmly] Na dann, zeig mal, was du kannst.
+
+[gustav-kee15fd90]
+gustav: [warmly] Matt! Gut gespielt – aber nicht gut genug.
+
+[gustav-kf44c5354]
+gustav: [warmly] Das war's. Revanche?
+
+[gustav-k97b5edd8]
+gustav: [warmly] Glückwunsch, das hast du dir verdient.
+
+[gustav-k8000948e]
+gustav: [warmly] Okay, du warst heute besser.
+
+[gustav-ka5828eb4]
+gustav: [warmly] Remis – fair ist fair.
+
+[gustav-kba347c2a]
+gustav: [warmly] Unentschieden. Nächstes Mal gewinne ich.
+
+[gustav-k5d515e88]
+gustav: [warmly] Schach!
+
+[gustav-k32fcfbe5]
+gustav: [warmly] Pass auf deinen König auf.
+
+[gustav-keaafb997]
+gustav: [warmly] Schach – und jetzt?
+
+[gustav-kde362a24]
+gustav: [warmly] Hm, das war frech.
+
+[gustav-k4b283a12]
+gustav: [warmly] Kein Problem, mein König läuft gern.
+
+[gustav-k730fb6c1]
+gustav: [warmly] Erst mal in Sicherheit bringen.
+
+[gustav-k68ce7213]
+gustav: [warmly] Rochade – mein König macht Urlaub.
+
+[gustav-kf7323bc5]
+gustav: [warmly] Neue Dame! Wer hat die bestellt?
+
+[gustav-k43332a9c]
+gustav: [warmly] Aus Bauer wird Dame.
+
+[gustav-kd434fe40]
+gustav: [warmly] Ein Bauer mehr – kleine Dinge zählen.
+
+[gustav-k2029deed]
+gustav: [warmly] Ach, nur ein Bauer.
+
+[gustav-k0d1d2621]
+gustav: [warmly] Danke für den Springer!
+
+[gustav-k53a3b004]
+gustav: [warmly] Mein Springer! Das tut weh.
+
+[gustav-ke1c17c06]
+gustav: [warmly] Den Läufer nehme ich gern.
+
+[gustav-kc030d451]
+gustav: [warmly] Mein schöner Läufer …
+
+[gustav-k707b62f4]
+gustav: [warmly] Ein ganzer Turm? Sehr großzügig!
+
+[gustav-kb0fce28f]
+gustav: [warmly] Autsch, mein Turm!
+
+[gustav-kb3ee8b31]
+gustav: [warmly] Deine Dame? Danke, die nehme ich!
+
+[gustav-k71819fb1]
+gustav: [warmly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[gustav-k785a0fc0]
+gustav: [warmly] Springer springen, wo andere nicht hinkommen.
+
+[gustav-k26ee4ae1]
+gustav: [warmly] Die Dame regelt das.
+
+[gustav-kf47d984d]
+gustav: [warmly] Mein König macht einen kleinen Spaziergang.
+
+[gustav-k3205f4e5]
+gustav: [warmly] Die Dame so früh? Mutig!
+
+[gustav-k30b2d349]
+gustav: [warmly] Der Klassiker.
+
+[gustav-ke9535f44]
+gustav: [warmly] Damenbauer – solide.
+
+[gustav-k4a6d995d]
+gustav: [warmly] Oha, gleich auf Angriff?
+
+[gustav-kf17caa6f]
+gustav: [warmly] Schon wieder? Wir spielen weiter.
+
+[gustav-k5b106900]
+gustav: [warmly] Remis? Moment, ich schau mal …
+
+[gustav-kb88bd639]
+gustav: [warmly] Remis? Wir haben doch gerade erst angefangen!
+
+[gustav-kf747f85b]
+gustav: [warmly] Remis? Nicht mit mir – ich stehe besser!
+
+[gustav-kc066a892]
+gustav: [warmly] Remis? Nein, ich spiele weiter.
+
+[gustav-kcba9f62c]
+gustav: [warmly] Ha! Diesmal war ich schneller.
+
+[erna-k3061b260]
+erna: [warmly] Viel Glück – du wirst es brauchen.
+
+[erna-kd0f6e4b7]
+erna: [warmly] Auf ein gutes Spiel!
+
+[erna-ke30a79bb]
+erna: [warmly] Na dann, zeig mal, was du kannst.
+
+[erna-k19ca387e]
+erna: [warmly] Matt! Gut gespielt – aber nicht gut genug.
+
+[erna-ked589cc6]
+erna: [warmly] Das war's. Revanche?
+
+[erna-k3dc91576]
+erna: [warmly] Glückwunsch, das hast du dir verdient.
+
+[erna-kb6f17b5c]
+erna: [warmly] Okay, du warst heute besser.
+
+[erna-ke9d7b57a]
+erna: [warmly] Remis – fair ist fair.
+
+[erna-kd51eb5d0]
+erna: [warmly] Unentschieden. Nächstes Mal gewinne ich.
+
+[erna-k97a61956]
+erna: [warmly] Schach!
+
+[erna-kbf03288f]
+erna: [warmly] Pass auf deinen König auf.
+
+[erna-kbee2f915]
+erna: [warmly] Schach – und jetzt?
+
+[erna-kca6a924e]
+erna: [warmly] Hm, das war frech.
+
+[erna-ke129fe04]
+erna: [warmly] Kein Problem, mein König läuft gern.
+
+[erna-k503bf4eb]
+erna: [warmly] Erst mal in Sicherheit bringen.
+
+[erna-k9b1d3089]
+erna: [warmly] Rochade – mein König macht Urlaub.
+
+[erna-kda3f1d1b]
+erna: [warmly] Neue Dame! Wer hat die bestellt?
+
+[erna-kde03e792]
+erna: [warmly] Aus Bauer wird Dame.
+
+[erna-k4a120ac6]
+erna: [warmly] Ein Bauer mehr – kleine Dinge zählen.
+
+[erna-k2300c723]
+erna: [warmly] Ach, nur ein Bauer.
+
+[erna-k452ef9d3]
+erna: [warmly] Danke für den Springer!
+
+[erna-ke7c65842]
+erna: [warmly] Mein Springer! Das tut weh.
+
+[erna-kb20bd8e0]
+erna: [warmly] Den Läufer nehme ich gern.
+
+[erna-k19efc0a3]
+erna: [warmly] Mein schöner Läufer …
+
+[erna-k958b4382]
+erna: [warmly] Ein ganzer Turm? Sehr großzügig!
+
+[erna-k20ded625]
+erna: [warmly] Autsch, mein Turm!
+
+[erna-k4e3b9e43]
+erna: [warmly] Deine Dame? Danke, die nehme ich!
+
+[erna-ke79f3da3]
+erna: [warmly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[erna-k71784516]
+erna: [warmly] Springer springen, wo andere nicht hinkommen.
+
+[erna-ka3c3673f]
+erna: [warmly] Die Dame regelt das.
+
+[erna-k7cbbe41f]
+erna: [warmly] Mein König macht einen kleinen Spaziergang.
+
+[erna-k1a0bd9cb]
+erna: [warmly] Die Dame so früh? Mutig!
+
+[erna-kf1f1009b]
+erna: [warmly] Der Klassiker.
+
+[erna-k9b698c32]
+erna: [warmly] Damenbauer – solide.
+
+[erna-k45ffb30b]
+erna: [warmly] Oha, gleich auf Angriff?
+
+[erna-k223c7339]
+erna: [warmly] Schon wieder? Wir spielen weiter.
+
+[erna-kae62e8ae]
+erna: [warmly] Remis? Moment, ich schau mal …
+
+[erna-k85b6f537]
+erna: [warmly] Remis? Wir haben doch gerade erst angefangen!
+
+[erna-k007b5fa1]
+erna: [warmly] Remis? Nicht mit mir – ich stehe besser!
+
+[erna-k9625cef4]
+erna: [warmly] Remis? Nein, ich spiele weiter.
+
+[erna-k6ef4700e]
+erna: [warmly] Ha! Diesmal war ich schneller.
+
+[theo-k0da05a86]
+theo: [calmly] Viel Glück – du wirst es brauchen.
+
+[theo-k24d7afed]
+theo: [calmly] Auf ein gutes Spiel!
+
+[theo-kca0087e9]
+theo: [calmly] Na dann, zeig mal, was du kannst.
+
+[theo-k6fe19288]
+theo: [calmly] Matt! Gut gespielt – aber nicht gut genug.
+
+[theo-kd6b976cc]
+theo: [calmly] Das war's. Revanche?
+
+[theo-k092a9770]
+theo: [calmly] Glückwunsch, das hast du dir verdient.
+
+[theo-ka88b6406]
+theo: [calmly] Okay, du warst heute besser.
+
+[theo-kc1f7bdcc]
+theo: [calmly] Remis – fair ist fair.
+
+[theo-k56e2fd92]
+theo: [calmly] Unentschieden. Nächstes Mal gewinne ich.
+
+[theo-kef6fd870]
+theo: [calmly] Schach!
+
+[theo-k0d3b565d]
+theo: [calmly] Pass auf deinen König auf.
+
+[theo-kda582aff]
+theo: [calmly] Schach – und jetzt?
+
+[theo-k2fe0874c]
+theo: [calmly] Hm, das war frech.
+
+[theo-kf6417f6a]
+theo: [calmly] Kein Problem, mein König läuft gern.
+
+[theo-kd34f8009]
+theo: [calmly] Erst mal in Sicherheit bringen.
+
+[theo-k81db9d5b]
+theo: [calmly] Rochade – mein König macht Urlaub.
+
+[theo-k7cb40b0d]
+theo: [calmly] Neue Dame! Wer hat die bestellt?
+
+[theo-k7b1b1964]
+theo: [calmly] Aus Bauer wird Dame.
+
+[theo-kfc7026a8]
+theo: [calmly] Ein Bauer mehr – kleine Dinge zählen.
+
+[theo-k97053db5]
+theo: [calmly] Ach, nur ein Bauer.
+
+[theo-ke5eb0a59]
+theo: [calmly] Danke für den Springer!
+
+[theo-ka8e9ca7c]
+theo: [calmly] Mein Springer! Das tut weh.
+
+[theo-ke9a1149e]
+theo: [calmly] Den Läufer nehme ich gern.
+
+[theo-kb2118c79]
+theo: [calmly] Mein schöner Läufer …
+
+[theo-ke0cff56c]
+theo: [calmly] Ein ganzer Turm? Sehr großzügig!
+
+[theo-k219f8b87]
+theo: [calmly] Autsch, mein Turm!
+
+[theo-k385dca89]
+theo: [calmly] Deine Dame? Danke, die nehme ich!
+
+[theo-k0afa16f9]
+theo: [calmly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[theo-k882979e8]
+theo: [calmly] Springer springen, wo andere nicht hinkommen.
+
+[theo-k57f1f839]
+theo: [calmly] Die Dame regelt das.
+
+[theo-k9ca20465]
+theo: [calmly] Mein König macht einen kleinen Spaziergang.
+
+[theo-kf7152c8d]
+theo: [calmly] Die Dame so früh? Mutig!
+
+[theo-kfac77551]
+theo: [calmly] Der Klassiker.
+
+[theo-k2289a1dc]
+theo: [calmly] Damenbauer – solide.
+
+[theo-k79c5e585]
+theo: [calmly] Oha, gleich auf Angriff?
+
+[theo-k39f83b27]
+theo: [calmly] Schon wieder? Wir spielen weiter.
+
+[theo-kbf015068]
+theo: [calmly] Remis? Moment, ich schau mal …
+
+[theo-k6baec111]
+theo: [calmly] Remis? Wir haben doch gerade erst angefangen!
+
+[theo-k3d4d8183]
+theo: [calmly] Remis? Nicht mit mir – ich stehe besser!
+
+[theo-k07d38eea]
+theo: [calmly] Remis? Nein, ich spiele weiter.
+
+[theo-k4c772434]
+theo: [calmly] Ha! Diesmal war ich schneller.
+
+[fridolin-k1a9985c3]
+fridolin: [dryly] Viel Glück – du wirst es brauchen.
+
+[fridolin-kb1d245f2]
+fridolin: [dryly] Auf ein gutes Spiel!
+
+[fridolin-k7fc17248]
+fridolin: [dryly] Na dann, zeig mal, was du kannst.
+
+[fridolin-ke6f39993]
+fridolin: [dryly] Matt! Gut gespielt – aber nicht gut genug.
+
+[fridolin-kb6ff0d9b]
+fridolin: [dryly] Das war's. Revanche?
+
+[fridolin-k21d2417d]
+fridolin: [dryly] Glückwunsch, das hast du dir verdient.
+
+[fridolin-k08f00069]
+fridolin: [dryly] Okay, du warst heute besser.
+
+[fridolin-kbf07f1a7]
+fridolin: [dryly] Remis – fair ist fair.
+
+[fridolin-k8ecc064f]
+fridolin: [dryly] Unentschieden. Nächstes Mal gewinne ich.
+
+[fridolin-kfb54c8d9]
+fridolin: [dryly] Schach!
+
+[fridolin-k5e8e9c70]
+fridolin: [dryly] Pass auf deinen König auf.
+
+[fridolin-k061682be]
+fridolin: [dryly] Schach – und jetzt?
+
+[fridolin-ke63a4457]
+fridolin: [dryly] Hm, das war frech.
+
+[fridolin-kcfdcff11]
+fridolin: [dryly] Kein Problem, mein König läuft gern.
+
+[fridolin-kd5651458]
+fridolin: [dryly] Erst mal in Sicherheit bringen.
+
+[fridolin-k23f26792]
+fridolin: [dryly] Rochade – mein König macht Urlaub.
+
+[fridolin-k4510c2a6]
+fridolin: [dryly] Neue Dame! Wer hat die bestellt?
+
+[fridolin-kea0e1b37]
+fridolin: [dryly] Aus Bauer wird Dame.
+
+[fridolin-k9c296c17]
+fridolin: [dryly] Ein Bauer mehr – kleine Dinge zählen.
+
+[fridolin-kfea0b038]
+fridolin: [dryly] Ach, nur ein Bauer.
+
+[fridolin-k12b3fa6a]
+fridolin: [dryly] Danke für den Springer!
+
+[fridolin-k4e5dae11]
+fridolin: [dryly] Mein Springer! Das tut weh.
+
+[fridolin-k007ef043]
+fridolin: [dryly] Den Läufer nehme ich gern.
+
+[fridolin-kd3e42e9c]
+fridolin: [dryly] Mein schöner Läufer …
+
+[fridolin-k1bfd7e03]
+fridolin: [dryly] Ein ganzer Turm? Sehr großzügig!
+
+[fridolin-k9a80ca3c]
+fridolin: [dryly] Autsch, mein Turm!
+
+[fridolin-k25587f70]
+fridolin: [dryly] Deine Dame? Danke, die nehme ich!
+
+[fridolin-k13b1e882]
+fridolin: [dryly] Meine Dame?! Das hab ich nicht kommen sehen.
+
+[fridolin-kf4b20eed]
+fridolin: [dryly] Springer springen, wo andere nicht hinkommen.
+
+[fridolin-k419c890a]
+fridolin: [dryly] Die Dame regelt das.
+
+[fridolin-kb2da7ec6]
+fridolin: [dryly] Mein König macht einen kleinen Spaziergang.
+
+[fridolin-ke7d74670]
+fridolin: [dryly] Die Dame so früh? Mutig!
+
+[fridolin-k7fcbb69e]
+fridolin: [dryly] Der Klassiker.
+
+[fridolin-k8bfa7ceb]
+fridolin: [dryly] Damenbauer – solide.
+
+[fridolin-kfcb3c7c2]
+fridolin: [dryly] Oha, gleich auf Angriff?
+
+[fridolin-k73e61786]
+fridolin: [dryly] Schon wieder? Wir spielen weiter.
+
+[fridolin-kb3a8945b]
+fridolin: [dryly] Remis? Moment, ich schau mal …
+
+[fridolin-k5d356f94]
+fridolin: [dryly] Remis? Wir haben doch gerade erst angefangen!
+
+[fridolin-k4930ea80]
+fridolin: [dryly] Remis? Nicht mit mir – ich stehe besser!
+
+[fridolin-k8da41d73]
+fridolin: [dryly] Remis? Nein, ich spiele weiter.
+
+[fridolin-k8bed9d37]
+fridolin: [dryly] Ha! Diesmal war ich schneller.
+
+[lotte-k6ec0f58e]
+lotte: [excited] Na? Eine Runde am Fenstertisch? Ich bin heute unschlagbar!
+
+[lotte-k275747f5]
+lotte: [excited] Ha! Das ganze Wirtshaus hat’s gesehen!
+
+[lotte-kf16bff06]
+lotte: [sighs] Huch. Hat Gustav dir was eingeflüstert?
+
+[lotte-ka43fc459]
+lotte: [excited] Du willst also zum Turm? Dann zeig mal, was Oma Erna dir beigebracht hat.
+
+[lotte-kf288d4af]
+lotte: [excited] Das Tor ist offen. Komm gut über die Brücke!
+
+[lotte-k9aab0193]
+lotte: [sighs] Okay … du darfst gehen. Grüß den Meister von mir!
+
+[ben-keaf8d311]
+ben: [proudly] Halt! Über meine Brücke kommt nur, wer meinen Angriff übersteht!
+
+[ben-ka9fccc74]
+ben: [proudly] Und runter von der Brücke! Nächstes Mal vielleicht.
+
+[ben-k6ce5663f]
+ben: [sighs] Du hast meinen Angriff einfach ausgehalten?! Na gut – geh rüber.
+
+[mira-k30bb2287]
+mira: [calmly] Ich habe keine Eile. Du?
+
+[mira-k44ed2737]
+mira: [calmly] Geduld schlägt Eile. Die Festung bleibt zu.
+
+[mira-kbaf891f3]
+mira: [calmly] Du warst geduldiger als ich. Das Tor ist offen.
+
+[kai-k71de502d]
+kai: [excited] Der Blitz schlägt zu, wenn du nicht hinsiehst.
+
+[kai-k959e40fe]
+kai: [coolly] Ich hab dich unterschätzt. Der Pass gehört dir.
+
+[vera-k955a3ff2]
+vera: [warmly] Ich spiele nicht auf Fallen. Ich spiele auf gute Felder.
+
+[vera-k3aa0e51e]
+vera: [warmly] Hundert kleine Schritte – und du hattest keine guten Felder mehr.
+
+[vera-k33aa2e5b]
+vera: [warmly] Du findest deinen Weg. Nimm meinen Kompass trotzdem.
+
+[turmalin-k42613a5d]
+turmalin: [quietly] Du bist weit gekommen. Zeig mir alles, was du gelernt hast.
+
+[turmalin-kd119bd5f]
+turmalin: [quietly] Du hast gekämpft. Komm wieder – die Tür bleibt offen.
+
+[turmalin-k6d34f396]
+turmalin: [quietly] Der Turm gehört jetzt auch dir.
+
+[turmalin-k4089be46]
+turmalin: [quietly] Am Weltschachtag spielt jeder gegen jeden. Auch gegen mich.
+
+[turmalin-k42dbee87]
+turmalin: [quietly] Gut gespielt. Nächstes Jahr wieder?
+
+[turmalin-k762a62be]
+turmalin: [quietly] Bemerkenswert. Wirklich bemerkenswert.
+
+[lotte-k0f5d65b2]
+lotte: [excited] Ich spiel im Schlafanzug. Das zählt doppelt!
+
+[lotte-ka66eb631]
+lotte: [excited] Gewonnen – und ich hab nicht mal die Decke weggelegt!
+
+[lotte-ke642bc91]
+lotte: [sighs] Na gut … ich mach mein Bett. Aber nur heute.
+
+[lotte-k40c4a28b]
+lotte: [excited] Diesmal komme ich mit meinen Bauern durch!
+
+[ben-k9d5fcc41]
+ben: [proudly] Würfel her! Ein Ritter nimmt jeden Wurf mit Würde.
+
+[mira-k3f98530e]
+mira: [calmly] Die Mitte gehört dem, der warten kann.
+
+[vera-ka1662094]
+vera: [warmly] Ein kleiner Vorteil reicht. Man muss ihn nur behalten.
+
+[lotte-kb836b894]
+lotte: [excited] Wetten, ich nasche schneller als du?
+
+[lotte-k458c7e0f]
+lotte: [excited] Mein König hat noch nicht gefrühstückt!
+
+[ben-k858804db]
+ben: [proudly] Ein Ritter teilt gerecht. Die roten sind meine!
+
+[ben-k154b1f71]
+ben: [proudly] Mein Turm fürchtet nichts, nur einen leeren Magen!
+
+[mira-ke5afa150]
+mira: [calmly] Ich warte. Die Bärchen laufen nicht weg.
+
+[mira-k9d209db2]
+mira: [calmly] Zwei gegen eine. Das genügt mir.
+
+[lotte-ke3d49239]
+lotte: [excited] Mein König hat die schnelleren Stiefel!
+
+[lotte-k9bf191b0]
+lotte: [excited] Meinen König fängst du nie!
+
+[ben-k9754597f]
+ben: [proudly] Ein Turm gegen acht? Das reicht einem Ritter!
+
+[ben-k0bcb4108]
+ben: [proudly] Auuuh! Heute bin ich der Wolf.
+
+[mira-k89d8f446]
+mira: [calmly] Geduld. Einer kommt immer durch.
+
+[gustav-k21e297f0]
+gustav: [warmly] Was hat der letzte Zug verändert?
+
+[gustav-k28c94cf5]
+gustav: [warmly] Was droht dir?
+
+[gustav-kedbdadd2]
+gustav: [warmly] Welche Figuren sind ungedeckt?
+
+[gustav-k6fda8be3]
+gustav: [warmly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+
+[gustav-k9cc76161]
+gustav: [warmly] Was kann dein Gegner danach tun?
+
+[gustav-k07061a0a]
+gustav: [warmly] Kannst du jetzt mattsetzen?
+
+[gustav-k0f7f241f]
+gustav: [warmly] Wo droht Matt im nächsten Zug?
+
+[gustav-kcd85ceff]
+gustav: [warmly] Was hat sich durch den letzten Zug verändert?
+
+[gustav-k9aba2028]
+gustav: [warmly] Was droht mir?
+
+[gustav-kc2bb8590]
+gustav: [warmly] Was kann ich gewinnen?
+
+[gustav-k3683727b]
+gustav: [warmly] Wie könnte mein Gegner antworten?
+
+[gustav-k08a857d8]
+gustav: [warmly] Ist mein Zug danach sicher?
+
+[gustav-kc6dc573e]
+gustav: [warmly] Was ist jetzt anders als vor dem Zug?
+
+[gustav-k945ff379]
+zeigt: Nach # wird # frei. Welche gegnerischen Züge führen dorthin?
+gustav: [warmly] Da wird ein Feld frei. Welche gegnerischen Züge führen dorthin?
+
+[gustav-k20644d10]
+zeigt: Verfolge nach # den Angriff bis zum König. Welche Felder liegen auf dem Weg?
+gustav: [warmly] Verfolge den Angriff bis zum König. Welche Felder liegen auf dem Weg?
+
+[gustav-k04f1d3de]
+zeigt: Was hat # verändert?
+gustav: [warmly] Was hat dieser Zug verändert?
+
+[gustav-k7fcb9c67]
+gustav: [warmly] Stell dir den Zug vor. Was verändert sich danach?
+
+[gustav-k79de5914]
+gustav: [warmly] Stell dir die a-Linie vor. Dort endet mein Zug.
+
+[gustav-k22c54ff1]
+gustav: [warmly] Stell dir die b-Linie vor. Dort endet mein Zug.
+
+[gustav-k42440386]
+gustav: [warmly] Stell dir die c-Linie vor. Dort endet mein Zug.
+
+[gustav-k8039718b]
+gustav: [warmly] Stell dir die d-Linie vor. Dort endet mein Zug.
+
+[gustav-k32872550]
+gustav: [warmly] Stell dir die e-Linie vor. Dort endet mein Zug.
+
+[gustav-k2ac982bd]
+gustav: [warmly] Stell dir die f-Linie vor. Dort endet mein Zug.
+
+[gustav-k78796862]
+gustav: [warmly] Stell dir die g-Linie vor. Dort endet mein Zug.
+
+[gustav-k9a55b0c7]
+gustav: [warmly] Stell dir die h-Linie vor. Dort endet mein Zug.
+
+[gustav-kaa435b9f]
+gustav: [warmly] Mein Zug gibt Schach. Wie kann der König reagieren?
+
+[gustav-k5ddc1431]
+gustav: [warmly] Ich würde schlagen. Was ist danach noch gedeckt?
+
+[gustav-k9621f485]
+gustav: [warmly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+
+[gustav-k37b562fa]
+zeigt: Die Figur auf # ist dran.
+gustav: [warmly] Diese Figur ist dran.
+
+[gustav-k45b23f31]
+zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
+gustav: [warmly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+
+[gustav-kd54354e7]
+gustav: [warmly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+
+[gustav-k2955dd4f]
+gustav: [warmly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+
+[gustav-ka04e0066]
+zeigt: Nach # folgt # und das ist matt.
+gustav: [warmly] Darauf folgt ein Schach, und das ist matt.
+
+[gustav-kf0e62c60]
+zeigt: Nach # folgt #. Die Dame auf # geht verloren.
+gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+
+[gustav-kac1fd850]
+zeigt: Nach # folgt #. Der Turm auf # geht verloren.
+gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+
+[gustav-k89d4295f]
+zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
+gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+
+[gustav-k34f374b4]
+zeigt: Nach # folgt #. Der Springer auf # geht verloren.
+gustav: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+
+[gustav-k5e53f012]
+gustav: [warmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
+
+[gustav-k05082ab5]
+zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
+gustav: [warmly] Diesen Zug spielten hier auch Großmeister.
+
+[gustav-ka134e533]
+zeigt: Mit # hast du das Matt verpasst.
+gustav: [warmly] Damit hast du das Matt verpasst.
+
+[gustav-kd7a5b90b]
+gustav: [warmly] Weiß am Zug – was ist hier der beste Zug?
+
+[gustav-k3cc6f0fe]
+gustav: [warmly] Schwarz am Zug – was ist hier der beste Zug?
+
+[gustav-k15e53e8d]
+gustav: [warmly] Denk diesmal daran: Erst denken, dann berühren.
+
+[gustav-k85907528]
+gustav: [warmly] Denk diesmal daran: Prüfe die letzte gegnerische Absicht.
+
+[gustav-k2e370edd]
+gustav: [warmly] Denk diesmal daran: Prüfe ungedeckte Figuren.
+
+[gustav-k69d5614b]
+gustav: [warmly] Denk diesmal daran: Kontrolliere das Zentrum.
+
+[gustav-k3d82852c]
+gustav: [warmly] Denk diesmal daran: Entwickle vor dem Angriff.
+
+[gustav-kcd0d2f6b]
+gustav: [warmly] Denk diesmal daran: Vermeide unnötige zweite Figurenzüge.
+
+[gustav-k0a6225ba]
+gustav: [warmly] Denk diesmal daran: Schütze die Dame vor Tempoverlust.
+
+[gustav-k08add380]
+gustav: [warmly] Denk diesmal daran: Bringe den König früh in Sicherheit.
+
+[gustav-k6f18a9e4]
+gustav: [warmly] Denk diesmal daran: Springer brauchen aktive Felder.
+
+[gustav-k12469aef]
+gustav: [warmly] Denk diesmal daran: Aktiviere den König im Endspiel.
+
+[gustav-k34eae3b3]
+gustav: [warmly] Denk diesmal daran: Dränge beim Mattsetzen den König an den Rand.
+
+[gustav-k070dba01]
+gustav: [warmly] Denk diesmal daran: Prüfe Schachs, Schläge und Drohungen.
+
+[gustav-k262eeca2]
+gustav: [warmly] Denk diesmal daran: Rechne den Schlagabtausch zu Ende.
+
+[gustav-kd6dc01e5]
+gustav: [warmly] Denk diesmal daran: Entwickle Springer früh.
+
+[gustav-k9ac81968]
+gustav: [warmly] Denk diesmal daran: Beschränke frühe Bauernzüge.
+
+[gustav-keddf7430]
+gustav: [warmly] Denk diesmal daran: Bewahre den Bauernschutz des Königs.
+
+[gustav-k655f9854]
+gustav: [warmly] Denk diesmal daran: Verbinde die Türme.
+
+[gustav-kc95b47f5]
+gustav: [warmly] Denk diesmal daran: Besetze offene Linien mit Türmen.
+
+[gustav-k106df918]
+gustav: [warmly] Denk diesmal daran: Vereinfache mit Materialvorteil.
+
+[gustav-ka2ad4989]
+zeigt: Denk diesmal daran: Prüfe die Deckung von h2 oder h7 durch den Springer.
+gustav: [warmly] Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.
+
+[gustav-k1e872e12]
+gustav: [warmly] Denk diesmal daran: Nutze den Freibauern.
+
+[gustav-k2fb30e89]
+gustav: [warmly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
+
+[gustav-k0af3872a]
+zeigt: Besser war #.
+gustav: [warmly] Besser war ein anderer Zug. Ich zeige ihn dir.
+
+[gustav-k0dcfd1f9]
+gustav: [warmly] Gut, versuch es nochmal.
+
+[gustav-k81759405]
+gustav: [warmly] Mir fällt gerade nichts ein.
+
+[gustav-k763bb715]
+gustav: [warmly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+
+[gustav-k0ff91406]
+zeigt: Ich glaube, ich würde # spielen. Ganz sicher bin ich mir aber nie.
+gustav: [warmly] Ich glaube, ich würde diesen Zug spielen. Ganz sicher bin ich mir aber nie.
+
+[erna-k100e2b7e]
+erna: [warmly] Was hat der letzte Zug verändert?
+
+[erna-kefd5beb3]
+erna: [warmly] Was droht dir?
+
+[erna-k94e480a4]
+erna: [warmly] Welche Figuren sind ungedeckt?
+
+[erna-kebd6a699]
+erna: [warmly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+
+[erna-kbdd1bf27]
+erna: [warmly] Was kann dein Gegner danach tun?
+
+[erna-k0df2ce0c]
+erna: [warmly] Kannst du jetzt mattsetzen?
+
+[erna-k70443ad1]
+erna: [warmly] Wo droht Matt im nächsten Zug?
+
+[erna-kc7577511]
+erna: [warmly] Was hat sich durch den letzten Zug verändert?
+
+[erna-kb1bdb116]
+erna: [warmly] Was droht mir?
+
+[erna-k980f5eb6]
+erna: [warmly] Was kann ich gewinnen?
+
+[erna-k78c679a5]
+erna: [warmly] Wie könnte mein Gegner antworten?
+
+[erna-kd26533da]
+erna: [warmly] Ist mein Zug danach sicher?
+
+[erna-k87b3c817]
+erna: [warmly] Wer könnte deine Figur danach schlagen?
+
+[erna-k6e7addec]
+erna: [warmly] Wer könnte deinen Turm danach schlagen?
+
+[erna-k6fb58545]
+erna: [warmly] Wer könnte deine Dame danach schlagen?
+
+[erna-k1e13fe85]
+zeigt: Kann dein Gegner nach # auf # schlagen?
+erna: [warmly] Kann dein Gegner danach dort schlagen?
+
+[erna-k0d6af969]
+zeigt: Von wo wird der König nach # angegriffen?
+erna: [warmly] Von wo wird der König jetzt angegriffen?
+
+[erna-k982eacbf]
+erna: [warmly] Ganz in Ruhe, Kind. Was greift die andere Seite an?
+
+[erna-k042bd3a5]
+erna: [warmly] Mein Zug gibt Schach. Wie kann der König reagieren?
+
+[erna-k6de64e67]
+erna: [warmly] Ich würde schlagen. Was ist danach noch gedeckt?
+
+[erna-k814cabe7]
+erna: [warmly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+
+[erna-kcfbf8a18]
+zeigt: Die Figur auf # ist dran.
+erna: [warmly] Diese Figur ist dran.
+
+[erna-ka04d393b]
+zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
+erna: [warmly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+
+[erna-kc760de19]
+erna: [warmly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+
+[erna-k40f68a81]
+erna: [warmly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+
+[erna-kf0c19538]
+zeigt: Nach # folgt # und das ist matt.
+erna: [warmly] Darauf folgt ein Schach, und das ist matt.
+
+[erna-k9c2165f6]
+zeigt: Nach # folgt #. Die Dame auf # geht verloren.
+erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+
+[erna-k6f3c8be6]
+zeigt: Nach # folgt #. Der Turm auf # geht verloren.
+erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+
+[erna-kee4122d9]
+zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
+erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+
+[erna-kd9e014aa]
+zeigt: Nach # folgt #. Der Springer auf # geht verloren.
+erna: [warmly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+
+[erna-k23ec1b38]
+erna: [warmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
+
+[erna-k17404bbf]
+zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
+erna: [warmly] Diesen Zug spielten hier auch Großmeister.
+
+[erna-k281ca361]
+zeigt: Mit # hast du das Matt verpasst.
+erna: [warmly] Damit hast du das Matt verpasst.
+
+[erna-k58c9fc95]
+erna: [warmly] Weiß am Zug – was ist hier der beste Zug?
+
+[erna-kbb1afe30]
+erna: [warmly] Schwarz am Zug – was ist hier der beste Zug?
+
+[erna-k38ffa46f]
+erna: [warmly] Denk diesmal daran: Erst denken, dann berühren.
+
+[erna-k9c39cb7e]
+erna: [warmly] Denk diesmal daran: Prüfe die letzte gegnerische Absicht.
+
+[erna-k35fa9833]
+erna: [warmly] Denk diesmal daran: Prüfe ungedeckte Figuren.
+
+[erna-k8eb51359]
+erna: [warmly] Denk diesmal daran: Kontrolliere das Zentrum.
+
+[erna-k3e95d66e]
+erna: [warmly] Denk diesmal daran: Entwickle vor dem Angriff.
+
+[erna-k28a72129]
+erna: [warmly] Denk diesmal daran: Vermeide unnötige zweite Figurenzüge.
+
+[erna-kaed94df4]
+erna: [warmly] Denk diesmal daran: Schütze die Dame vor Tempoverlust.
+
+[erna-k03d95d66]
+erna: [warmly] Denk diesmal daran: Bringe den König früh in Sicherheit.
+
+[erna-k23e034b2]
+erna: [warmly] Denk diesmal daran: Springer brauchen aktive Felder.
+
+[erna-kd227a581]
+erna: [warmly] Denk diesmal daran: Aktiviere den König im Endspiel.
+
+[erna-kd8da28c1]
+erna: [warmly] Denk diesmal daran: Dränge beim Mattsetzen den König an den Rand.
+
+[erna-k9882a6bb]
+erna: [warmly] Denk diesmal daran: Prüfe Schachs, Schläge und Drohungen.
+
+[erna-ka7c34b4c]
+erna: [warmly] Denk diesmal daran: Rechne den Schlagabtausch zu Ende.
+
+[erna-kf89d574b]
+erna: [warmly] Denk diesmal daran: Entwickle Springer früh.
+
+[erna-k3d406cae]
+erna: [warmly] Denk diesmal daran: Beschränke frühe Bauernzüge.
+
+[erna-k98ac603a]
+erna: [warmly] Denk diesmal daran: Bewahre den Bauernschutz des Königs.
+
+[erna-k80657d76]
+erna: [warmly] Denk diesmal daran: Verbinde die Türme.
+
+[erna-kaac2d15f]
+erna: [warmly] Denk diesmal daran: Besetze offene Linien mit Türmen.
+
+[erna-k414d6086]
+erna: [warmly] Denk diesmal daran: Vereinfache mit Materialvorteil.
+
+[erna-ka9935e7f]
+zeigt: Denk diesmal daran: Prüfe die Deckung von h2 oder h7 durch den Springer.
+erna: [warmly] Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.
+
+[erna-kd737f290]
+erna: [warmly] Denk diesmal daran: Nutze den Freibauern.
+
+[erna-kc2c890bf]
+erna: [warmly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
+
+[erna-k7cf721b4]
+zeigt: Besser war #.
+erna: [warmly] Besser war ein anderer Zug. Ich zeige ihn dir.
+
+[erna-kf2228147]
+erna: [warmly] Gut, versuch es nochmal.
+
+[erna-kbf2dce37]
+erna: [warmly] Mir fällt gerade nichts ein.
+
+[erna-k0dfc3b6f]
+erna: [warmly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+
+[erna-k62e1ae79]
+zeigt: Probier doch mal #, Kind.
+erna: [warmly] Probier doch mal diesen Zug, Kind.
+
+[theo-kc8aa38e8]
+theo: [calmly] Was hat der letzte Zug verändert?
+
+[theo-k5e5bb62d]
+theo: [calmly] Was droht dir?
+
+[theo-k1c7159fa]
+theo: [calmly] Welche Figuren sind ungedeckt?
+
+[theo-k4453e6eb]
+theo: [calmly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+
+[theo-k81405cd9]
+theo: [calmly] Was kann dein Gegner danach tun?
+
+[theo-k58c60802]
+theo: [calmly] Kannst du jetzt mattsetzen?
+
+[theo-kfaf30d97]
+theo: [calmly] Wo droht Matt im nächsten Zug?
+
+[theo-k8236eec7]
+theo: [calmly] Was hat sich durch den letzten Zug verändert?
+
+[theo-k9f565d50]
+theo: [calmly] Was droht mir?
+
+[theo-kbc8af8c8]
+theo: [calmly] Was kann ich gewinnen?
+
+[theo-k48b27993]
+theo: [calmly] Wie könnte mein Gegner antworten?
+
+[theo-k8dc81840]
+theo: [calmly] Ist mein Zug danach sicher?
+
+[theo-k000d0da2]
+theo: [calmly] Welche Züge würdest du prüfen?
+
+[theo-kc11272b3]
+theo: [calmly] Welche zwei Züge würdest du prüfen?
+
+[theo-kca780adc]
+zeigt: Prüfe nach # zuerst alle Schachgebote der Gegenseite.
+theo: [calmly] Prüfe danach zuerst alle Schachgebote der Gegenseite.
+
+[theo-kdc1d9394]
+zeigt: Welche anderen Schachgebote gab es statt #?
+theo: [calmly] Welche anderen Schachgebote gab es?
+
+[theo-ka5e1c3c6]
+theo: [calmly] Prüfe zuerst Schachgebote und Schlagzüge.
+
+[theo-kbd02bcf7]
+theo: [calmly] Mein Zug gibt Schach. Wie kann der König reagieren?
+
+[theo-k8f6d1649]
+theo: [calmly] Ich würde schlagen. Was ist danach noch gedeckt?
+
+[theo-k15928d1d]
+theo: [calmly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+
+[theo-k06ec0e92]
+zeigt: Die Figur auf # ist dran.
+theo: [calmly] Diese Figur ist dran.
+
+[theo-k83bb9fb9]
+zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
+theo: [calmly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+
+[theo-ke1834ecf]
+theo: [calmly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+
+[theo-k42a153c7]
+theo: [calmly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+
+[theo-kfb47bede]
+zeigt: Nach # folgt # und das ist matt.
+theo: [calmly] Darauf folgt ein Schach, und das ist matt.
+
+[theo-kfbbbc2c8]
+zeigt: Nach # folgt #. Die Dame auf # geht verloren.
+theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+
+[theo-k5a8c76e8]
+zeigt: Nach # folgt #. Der Turm auf # geht verloren.
+theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+
+[theo-k4e8a3307]
+zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
+theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+
+[theo-kf1e0807c]
+zeigt: Nach # folgt #. Der Springer auf # geht verloren.
+theo: [calmly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+
+[theo-kccfdd83a]
+theo: [calmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
+
+[theo-k8da64a3d]
+zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
+theo: [calmly] Diesen Zug spielten hier auch Großmeister.
+
+[theo-k4498c3db]
+zeigt: Mit # hast du das Matt verpasst.
+theo: [calmly] Damit hast du das Matt verpasst.
+
+[theo-kfb3759d3]
+theo: [calmly] Weiß am Zug – was ist hier der beste Zug?
+
+[theo-kab428b86]
+theo: [calmly] Schwarz am Zug – was ist hier der beste Zug?
+
+[theo-kd66f98d5]
+theo: [calmly] Denk diesmal daran: Erst denken, dann berühren.
+
+[theo-kc0b6e190]
+theo: [calmly] Denk diesmal daran: Prüfe die letzte gegnerische Absicht.
+
+[theo-k10740145]
+theo: [calmly] Denk diesmal daran: Prüfe ungedeckte Figuren.
+
+[theo-k8991e473]
+theo: [calmly] Denk diesmal daran: Kontrolliere das Zentrum.
+
+[theo-k975dbe04]
+theo: [calmly] Denk diesmal daran: Entwickle vor dem Angriff.
+
+[theo-kaa0d17a3]
+theo: [calmly] Denk diesmal daran: Vermeide unnötige zweite Figurenzüge.
+
+[theo-kf87287f2]
+theo: [calmly] Denk diesmal daran: Schütze die Dame vor Tempoverlust.
+
+[theo-ke5a03598]
+theo: [calmly] Denk diesmal daran: Bringe den König früh in Sicherheit.
+
+[theo-kbf30ee4c]
+theo: [calmly] Denk diesmal daran: Springer brauchen aktive Felder.
+
+[theo-k21c40037]
+theo: [calmly] Denk diesmal daran: Aktiviere den König im Endspiel.
+
+[theo-k6e94928b]
+theo: [calmly] Denk diesmal daran: Dränge beim Mattsetzen den König an den Rand.
+
+[theo-kf55725b9]
+theo: [calmly] Denk diesmal daran: Prüfe Schachs, Schläge und Drohungen.
+
+[theo-k2fcf821a]
+theo: [calmly] Denk diesmal daran: Rechne den Schlagabtausch zu Ende.
+
+[theo-k62f0b7ed]
+theo: [calmly] Denk diesmal daran: Entwickle Springer früh.
+
+[theo-k567a46b0]
+theo: [calmly] Denk diesmal daran: Beschränke frühe Bauernzüge.
+
+[theo-k772b7498]
+theo: [calmly] Denk diesmal daran: Bewahre den Bauernschutz des Königs.
+
+[theo-kc9fd2bdc]
+theo: [calmly] Denk diesmal daran: Verbinde die Türme.
+
+[theo-k038204bd]
+theo: [calmly] Denk diesmal daran: Besetze offene Linien mit Türmen.
+
+[theo-kca60ff40]
+theo: [calmly] Denk diesmal daran: Vereinfache mit Materialvorteil.
+
+[theo-k039ad721]
+zeigt: Denk diesmal daran: Prüfe die Deckung von h2 oder h7 durch den Springer.
+theo: [calmly] Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.
+
+[theo-kfd5749ea]
+theo: [calmly] Denk diesmal daran: Nutze den Freibauern.
+
+[theo-kc7b967b1]
+theo: [calmly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
+
+[theo-ke9b60802]
+zeigt: Besser war #.
+theo: [calmly] Besser war ein anderer Zug. Ich zeige ihn dir.
+
+[theo-kb53c0191]
+theo: [calmly] Gut, versuch es nochmal.
+
+[theo-k51c0496d]
+theo: [calmly] Mir fällt gerade nichts ein.
+
+[theo-kb32b11ed]
+theo: [calmly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+
+[theo-k6b17d04c]
+zeigt: Schau dir # an.
+theo: [calmly] Schau dir diesen Zug an.
+
+[fridolin-kf188749b]
+fridolin: [dryly] Was hat der letzte Zug verändert?
+
+[fridolin-k372f677d]
+fridolin: [dryly] Was droht Ihnen?
+
+[fridolin-k1f8dfa9d]
+fridolin: [dryly] Welche Figuren sind ungedeckt?
+
+[fridolin-ke209e498]
+fridolin: [dryly] Welche Schachgebote, Schlagzüge und Drohungen kommen für Sie infrage?
+
+[fridolin-k77ba64d3]
+fridolin: [dryly] Was kann Ihr Gegner danach tun?
+
+[fridolin-k1441ad11]
+fridolin: [dryly] Können Sie jetzt mattsetzen?
+
+[fridolin-ka81916d8]
+fridolin: [dryly] Wo droht Ihnen Matt im nächsten Zug?
+
+[fridolin-k9a79d7ec]
+fridolin: [dryly] Was hat sich durch den letzten Zug verändert?
+
+[fridolin-ka0f304af]
+fridolin: [dryly] Was droht mir?
+
+[fridolin-k8a883e4b]
+fridolin: [dryly] Was kann ich gewinnen?
+
+[fridolin-kcd70b780]
+fridolin: [dryly] Wie könnte mein Gegner antworten?
+
+[fridolin-k5f323391]
+fridolin: [dryly] Ist mein Zug danach sicher?
+
+[fridolin-k0e2634ea]
+fridolin: [dryly] Welche Antwort könnte Ihren Plan widerlegen?
+
+[fridolin-kb30817ec]
+zeigt: Welche Alternativen zu # hatten Sie mit derselben Figur?
+fridolin: [dryly] Welche Alternativen hatten Sie mit derselben Figur?
+
+[fridolin-kb1ad3846]
+zeigt: Warum ist # matt?
+fridolin: [dryly] Warum ist das matt?
+
+[fridolin-k0114b320]
+zeigt: Mit # haben Sie ein Matt verpasst.
+fridolin: [dryly] Damit haben Sie ein Matt verpasst.
+
+[fridolin-k2f7a0791]
+zeigt: Nach Ihrer Wahl folgt Matt durch #.
+fridolin: [dryly] Nach Ihrer Wahl folgt Matt.
+
+[fridolin-kb8633d7f]
+zeigt: Von # aus kann Ihr Gegner auf # schlagen. Was folgt dann?
+fridolin: [dryly] Von dort aus kann Ihr Gegner schlagen. Was folgt dann?
+
+[fridolin-ke90232a5]
+zeigt: Was antwortet Ihr Gegner, wenn Sie # spielen?
+fridolin: [dryly] Was antwortet Ihr Gegner auf diesen Zug?
+
+[fridolin-k25b1c535]
+fridolin: [dryly] Welche Züge kommen hier überhaupt in Frage?
+
+[fridolin-k84124a69]
+fridolin: [dryly] Sie stehen im Schach. Wie entkommen Sie?
+
+[fridolin-k0661494b]
+zeigt: Die gesuchte Figur hat genau # Zugmöglichkeiten. Welche wählen Sie?
+fridolin: [dryly] Die gesuchte Figur hat mehrere Zugmöglichkeiten. Welche wählen Sie?
+
+[fridolin-k5dc4b01a]
+fridolin: [dryly] Die gesuchte Figur hat nur eine Zugmöglichkeit. Welche Figur ist es?
+
+[fridolin-kf4e87468]
+fridolin: [dryly] Mein Zug gibt Schach. Wie kann der König reagieren?
+
+[fridolin-ke7920bd4]
+fridolin: [dryly] Ich würde schlagen. Was ist danach noch gedeckt?
+
+[fridolin-k2ce334a4]
+fridolin: [dryly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+
+[fridolin-k72a41de7]
+zeigt: Die Figur auf # ist dran.
+fridolin: [dryly] Diese Figur ist dran.
+
+[fridolin-kda5a9d12]
+zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
+fridolin: [dryly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+
+[fridolin-k8bb01268]
+fridolin: [dryly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+
+[fridolin-ke0b81068]
+fridolin: [dryly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+
+[fridolin-k2398c2b5]
+zeigt: Nach # folgt # und das ist matt.
+fridolin: [dryly] Darauf folgt ein Schach, und das ist matt.
+
+[fridolin-kc2111dbd]
+zeigt: Nach # folgt #. Die Dame auf # geht verloren.
+fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+
+[fridolin-k0fff5e45]
+zeigt: Nach # folgt #. Der Turm auf # geht verloren.
+fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+
+[fridolin-k4fd70c18]
+zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
+fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+
+[fridolin-k39f10f79]
+zeigt: Nach # folgt #. Der Springer auf # geht verloren.
+fridolin: [dryly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+
+[fridolin-k6baeeed9]
+fridolin: [dryly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
+
+[fridolin-kf2d2952e]
+zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
+fridolin: [dryly] Diesen Zug spielten hier auch Großmeister.
+
+[fridolin-kf35151bc]
+fridolin: [dryly] Weiß am Zug – was ist hier der beste Zug?
+
+[fridolin-kc9530b91]
+fridolin: [dryly] Schwarz am Zug – was ist hier der beste Zug?
+
+[fridolin-k1f19a33a]
+fridolin: [dryly] Denk diesmal daran: Erst denken, dann berühren.
+
+[fridolin-k0cc320f3]
+fridolin: [dryly] Denk diesmal daran: Prüfe die letzte gegnerische Absicht.
+
+[fridolin-k3329f20e]
+fridolin: [dryly] Denk diesmal daran: Prüfe ungedeckte Figuren.
+
+[fridolin-k9769f636]
+fridolin: [dryly] Denk diesmal daran: Kontrolliere das Zentrum.
+
+[fridolin-k39a67ed7]
+fridolin: [dryly] Denk diesmal daran: Entwickle vor dem Angriff.
+
+[fridolin-kd455dff6]
+fridolin: [dryly] Denk diesmal daran: Vermeide unnötige zweite Figurenzüge.
+
+[fridolin-kc2a7c2bb]
+fridolin: [dryly] Denk diesmal daran: Schütze die Dame vor Tempoverlust.
+
+[fridolin-kc346f54b]
+fridolin: [dryly] Denk diesmal daran: Bringe den König früh in Sicherheit.
+
+[fridolin-kfd4f02cb]
+fridolin: [dryly] Denk diesmal daran: Springer brauchen aktive Felder.
+
+[fridolin-ke6bd2996]
+fridolin: [dryly] Denk diesmal daran: Aktiviere den König im Endspiel.
+
+[fridolin-k36001f96]
+fridolin: [dryly] Denk diesmal daran: Dränge beim Mattsetzen den König an den Rand.
+
+[fridolin-k12ddca88]
+fridolin: [dryly] Denk diesmal daran: Prüfe Schachs, Schläge und Drohungen.
+
+[fridolin-k924cb6d1]
+fridolin: [dryly] Denk diesmal daran: Rechne den Schlagabtausch zu Ende.
+
+[fridolin-k61765148]
+fridolin: [dryly] Denk diesmal daran: Entwickle Springer früh.
+
+[fridolin-ke1a3ad05]
+fridolin: [dryly] Denk diesmal daran: Beschränke frühe Bauernzüge.
+
+[fridolin-ke6840249]
+fridolin: [dryly] Denk diesmal daran: Bewahre den Bauernschutz des Königs.
+
+[fridolin-k3b8b982b]
+fridolin: [dryly] Denk diesmal daran: Verbinde die Türme.
+
+[fridolin-ke8c4190e]
+fridolin: [dryly] Denk diesmal daran: Besetze offene Linien mit Türmen.
+
+[fridolin-kf12cd917]
+fridolin: [dryly] Denk diesmal daran: Vereinfache mit Materialvorteil.
+
+[fridolin-kaef9bda0]
+zeigt: Denk diesmal daran: Prüfe die Deckung von h2 oder h7 durch den Springer.
+fridolin: [dryly] Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.
+
+[fridolin-k4d5c81fb]
+fridolin: [dryly] Denk diesmal daran: Nutze den Freibauern.
+
+[fridolin-k13a9d8ba]
+fridolin: [dryly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
+
+[fridolin-kbc7d8f7f]
+zeigt: Besser war #.
+fridolin: [dryly] Besser war ein anderer Zug. Ich zeige ihn dir.
+
+[fridolin-ke039d65e]
+fridolin: [dryly] Gut, versuch es nochmal.
+
+[fridolin-k82324004]
+fridolin: [dryly] Mir fällt gerade nichts ein.
+
+[fridolin-k857e1384]
+fridolin: [dryly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+
+[fridolin-k9fc05ad9]
+zeigt: Na gut, ein Hinweis: #. Mehr gibt es nicht.
+fridolin: [dryly] Na gut, ein Hinweis. Mehr gibt es nicht.
+
+[irina-k900a3393]
+irina: [coolly] Was hat der letzte Zug verändert?
+
+[irina-ke951aa5a]
+irina: [coolly] Was droht dir?
+
+[irina-kfc1371c5]
+irina: [coolly] Welche Figuren sind ungedeckt?
+
+[irina-kb01623d8]
+irina: [coolly] Welche Schachgebote, Schlagzüge und Drohungen kommen infrage?
+
+[irina-ke100c8ce]
+irina: [coolly] Was kann dein Gegner danach tun?
+
+[irina-k87d7d8e3]
+irina: [coolly] Kannst du jetzt mattsetzen?
+
+[irina-kf37fe17e]
+irina: [coolly] Wo droht Matt im nächsten Zug?
+
+[irina-ka7d3fb94]
+irina: [coolly] Was hat sich durch den letzten Zug verändert?
+
+[irina-kc5cba217]
+irina: [coolly] Was droht mir?
+
+[irina-k11d0a483]
+irina: [coolly] Was kann ich gewinnen?
+
+[irina-k34b53718]
+irina: [coolly] Wie könnte mein Gegner antworten?
+
+[irina-kc38fd019]
+irina: [coolly] Ist mein Zug danach sicher?
+
+[irina-k1c82d288]
+irina: [coolly] Welche Stellung möchtest du nach deinem Zug erreichen?
+
+[irina-k073208a6]
+irina: [coolly] Welche Stellung möchtest du nach dem Tausch erreichen?
+
+[irina-kc67c951e]
+zeigt: Berechne die Antworten auf #. Wie viele legale Züge bleiben?
+irina: [coolly] Berechne die Antworten darauf. Wie viele legale Züge bleiben?
+
+[irina-k75d2e23c]
+zeigt: Gab es außer # noch einen Mattzug?
+irina: [coolly] Gab es noch einen anderen Mattzug?
+
+[irina-kd1a7e6eb]
+irina: [coolly] Rechne voraus. Was ist die stärkste Antwort?
+
+[irina-k1f3d10b2]
+zeigt: Nach meinem Zug bleiben genau # legale Antworten. Zähl nach.
+irina: [coolly] Nach meinem Zug bleiben noch ein paar legale Antworten. Zähl nach.
+
+[irina-k43f40d54]
+irina: [coolly] Nach meinem Zug bleibt genau eine legale Antwort. Welche?
+
+[irina-kf05ae4f0]
+irina: [coolly] Nach meinem Zug bleibt keine legale Antwort mehr.
+
+[irina-k371f0ea0]
+irina: [coolly] Mein Zug gibt Schach. Wie kann der König reagieren?
+
+[irina-k874e19ec]
+irina: [coolly] Ich würde schlagen. Was ist danach noch gedeckt?
+
+[irina-kb5dedd9c]
+irina: [coolly] Mein Zug schlägt nichts und gibt kein Schach. Was verändert er?
+
+[irina-kf72d873f]
+zeigt: Die Figur auf # ist dran.
+irina: [coolly] Diese Figur ist dran.
+
+[irina-kbdf8399a]
+zeigt: Der König hat noch # Fluchtfelder. Welches Schach nimmt ihm alle?
+irina: [coolly] Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?
+
+[irina-k39f58d30]
+irina: [coolly] Der König hat kein Fluchtfeld mehr. Welches Schach kann niemand abwehren?
+
+[irina-k449d74a0]
+irina: [coolly] Der König hat noch genau ein Fluchtfeld. Welches Schach nimmt es ihm?
+
+[irina-k546296cd]
+zeigt: Nach # folgt # und das ist matt.
+irina: [coolly] Darauf folgt ein Schach, und das ist matt.
+
+[irina-k62190c65]
+zeigt: Nach # folgt #. Die Dame auf # geht verloren.
+irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.
+
+[irina-kdb20c15d]
+zeigt: Nach # folgt #. Der Turm auf # geht verloren.
+irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.
+
+[irina-k6eaba840]
+zeigt: Nach # folgt #. Der Läufer auf # geht verloren.
+irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.
+
+[irina-k4fa409a1]
+zeigt: Nach # folgt #. Der Springer auf # geht verloren.
+irina: [coolly] Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.
+
+[irina-kbdac3181]
+irina: [coolly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was Großmeister hier spielten.
+
+[irina-k8750fd56]
+zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
+irina: [coolly] Diesen Zug spielten hier auch Großmeister.
+
+[irina-k5c06abf4]
+zeigt: Mit # hast du das Matt verpasst.
+irina: [coolly] Damit hast du das Matt verpasst.
+
+[irina-k03d8b204]
+irina: [coolly] Weiß am Zug – was ist hier der beste Zug?
+
+[irina-k082ca659]
+irina: [coolly] Schwarz am Zug – was ist hier der beste Zug?
+
+[irina-kefa4ec82]
+irina: [coolly] Denk diesmal daran: Erst denken, dann berühren.
+
+[irina-k03280c5b]
+irina: [coolly] Denk diesmal daran: Prüfe die letzte gegnerische Absicht.
+
+[irina-k46d3f5f6]
+irina: [coolly] Denk diesmal daran: Prüfe ungedeckte Figuren.
+
+[irina-kee7aabde]
+irina: [coolly] Denk diesmal daran: Kontrolliere das Zentrum.
+
+[irina-k4e966daf]
+irina: [coolly] Denk diesmal daran: Entwickle vor dem Angriff.
+
+[irina-k3bdfbcae]
+irina: [coolly] Denk diesmal daran: Vermeide unnötige zweite Figurenzüge.
+
+[irina-kde59f373]
+irina: [coolly] Denk diesmal daran: Schütze die Dame vor Tempoverlust.
+
+[irina-k3293ece3]
+irina: [coolly] Denk diesmal daran: Bringe den König früh in Sicherheit.
+
+[irina-k977de753]
+irina: [coolly] Denk diesmal daran: Springer brauchen aktive Felder.
+
+[irina-k42395a3e]
+irina: [coolly] Denk diesmal daran: Aktiviere den König im Endspiel.
+
+[irina-k08a4608e]
+irina: [coolly] Denk diesmal daran: Dränge beim Mattsetzen den König an den Rand.
+
+[irina-k9b1e1f40]
+irina: [coolly] Denk diesmal daran: Prüfe Schachs, Schläge und Drohungen.
+
+[irina-kc8b8e7c9]
+irina: [coolly] Denk diesmal daran: Rechne den Schlagabtausch zu Ende.
+
+[irina-k3d060850]
+irina: [coolly] Denk diesmal daran: Entwickle Springer früh.
+
+[irina-kc9c42fcd]
+irina: [coolly] Denk diesmal daran: Beschränke frühe Bauernzüge.
+
+[irina-kd8d8c6d1]
+irina: [coolly] Denk diesmal daran: Bewahre den Bauernschutz des Königs.
+
+[irina-kca164273]
+irina: [coolly] Denk diesmal daran: Verbinde die Türme.
+
+[irina-k1bde8416]
+irina: [coolly] Denk diesmal daran: Besetze offene Linien mit Türmen.
+
+[irina-kbed83cff]
+irina: [coolly] Denk diesmal daran: Vereinfache mit Materialvorteil.
+
+[irina-kd3efa4d8]
+zeigt: Denk diesmal daran: Prüfe die Deckung von h2 oder h7 durch den Springer.
+irina: [coolly] Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.
+
+[irina-kd0449ef3]
+irina: [coolly] Denk diesmal daran: Nutze den Freibauern.
+
+[irina-k5df300c2]
+irina: [coolly] Denk diesmal daran: Prüfe das Quadrat des Freibauern.
+
+[irina-kc9559f17]
+zeigt: Besser war #.
+irina: [coolly] Besser war ein anderer Zug. Ich zeige ihn dir.
+
+[irina-k347e0156]
+irina: [coolly] Gut, versuch es nochmal.
+
+[irina-k71ded8ec]
+irina: [coolly] Mir fällt gerade nichts ein.
+
+[irina-kc07dc6dc]
+irina: [coolly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
+
+[erna-kf0eee434]
+erna: [warmly] Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
+
+[erna-ka65e8573]
+erna: [warmly] Tipp: Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?
+
+[erna-k10bf1b87]
+erna: [warmly] Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[erna-k48c52226]
+erna: [warmly] Tipp: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[erna-k481b9bfa]
+erna: [warmly] Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[erna-k9155464d]
+erna: [warmly] Tipp: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[erna-kda003d5a]
+erna: [warmly] Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[erna-k01ff6701]
+erna: [warmly] Tipp: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[erna-kb33538c7]
+erna: [warmly] Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[erna-kc3ace0ba]
+erna: [warmly] Tipp: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[erna-k47265b04]
+erna: [warmly] Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.
+
+[erna-k3e44dc0d]
+erna: [warmly] Tipp: Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.
+
+[erna-kf3f9ed60]
+erna: [warmly] Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[erna-ka43fe64f]
+erna: [warmly] Tipp: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[erna-k0c6752dd]
+erna: [warmly] Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[erna-k076a204a]
+erna: [warmly] Tipp: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[erna-kde32f206]
+erna: [warmly] Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[erna-k68c2fa4b]
+erna: [warmly] Tipp: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[erna-k0a1cb66d]
+erna: [warmly] Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.
+
+[erna-k88bf2f00]
+erna: [warmly] Tipp: Prüfe zuerst, welche Felder Mira angreift. Lass deine Figuren den Weg sichern.
+
+[erna-k73184082]
+erna: [warmly] Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[erna-kcc48b399]
+erna: [warmly] Tipp: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[erna-kf2c51026]
+erna: [warmly] Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[erna-k55c9490f]
+erna: [warmly] Tipp: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[erna-kf0fa291b]
+erna: [warmly] Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[erna-k825c3d66]
+erna: [warmly] Tipp: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[erna-k0ddd088c]
+erna: [warmly] Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.
+
+[erna-kd02c032b]
+erna: [warmly] Tipp: Tausche gleichwertige Figuren, wenn dein Vorteil dabei erhalten bleibt. Achte am Ende auf Patt.
+
+[erna-k2f1d1cf9]
+erna: [warmly] Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[erna-k2f721540]
+erna: [warmly] Tipp: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[erna-k729600b7]
+erna: [warmly] Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[erna-k4efa021c]
+erna: [warmly] Tipp: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[erna-k182a23e1]
+erna: [warmly] Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[erna-k6f9f85f4]
+erna: [warmly] Tipp: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[erna-ka78faff7]
+erna: [warmly] Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.
+
+[erna-k7b4c5db9]
+erna: [warmly] Tipp: Schau vor jedem Zug, wo dein Schatten als Nächstes Schach geben könnte.
+
+[erna-k6a6d2978]
+erna: [warmly] Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[erna-k32a1c75f]
+erna: [warmly] Tipp: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[erna-k564b07e1]
+erna: [warmly] Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[erna-kcb04fc14]
+erna: [warmly] Tipp: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[erna-k724eda04]
+erna: [warmly] Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[erna-k395d13a9]
+erna: [warmly] Tipp: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[erna-kaa3d8fc7]
+erna: [warmly] Hol alle Kuchenstücke. Nimm den kürzesten Weg.
+
+[erna-k9be3e346]
+erna: [warmly] Tipp: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[erna-k3bf813ed]
+erna: [warmly] Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[erna-ke6e7c5e4]
+erna: [warmly] Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[erna-ka2cccdf5]
+erna: [warmly] Tipp: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[erna-k37421b9c]
+erna: [warmly] Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[erna-kb328f179]
+erna: [warmly] Tipp: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[erna-k665b1de1]
+erna: [warmly] Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+[erna-k26be028b]
+erna: [warmly] Tipp: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[erna-kec2ab422]
+erna: [warmly] Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[erna-k9026ba37]
+erna: [warmly] Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[erna-kddc971c4]
+erna: [warmly] Tipp: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[erna-ka32c1190]
+erna: [warmly] König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+[erna-k9b596f49]
+erna: [warmly] Tipp: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[erna-kb90dbaa2]
+erna: [warmly] Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[erna-kbaf95bc0]
+erna: [warmly] Du sammelst nur die gelben Bärchen. Die roten versperren dir den Weg. Wer zuerst fertig ist, gewinnt.
+
+[erna-ke92d6f67]
+erna: [warmly] Tipp: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[erna-kf46eafc8]
+erna: [warmly] Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[erna-k19050030]
+erna: [warmly] Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[erna-k705efe59]
+erna: [warmly] Tipp: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[erna-k5b20cefe]
+erna: [warmly] Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.
+
+[erna-ka45999c4]
+erna: [warmly] Tipp: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[erna-kb799d381]
+erna: [warmly] Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[erna-k03c876fa]
+erna: [warmly] Dame gegen Dame: Wer nascht mehr? Steh nie dort, wo die andere dich schlagen kann.
+
+[erna-k855959a2]
+erna: [warmly] Tipp: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[erna-kc3568271]
+erna: [warmly] Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[erna-k85701f44]
+erna: [warmly] Deine zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.
+
+[erna-k1e14841e]
+erna: [warmly] Tipp: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[erna-ka22f6bcb]
+erna: [warmly] Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[erna-k2344c5bf]
+erna: [warmly] Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.
+
+[erna-k8722fd47]
+erna: [warmly] Tipp: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[erna-k350499ae]
+erna: [warmly] Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[erna-k2b3d19a7]
+erna: [warmly] Überleg zuerst, was dein Gegner vorhat.
+
+[erna-kb8392a3a]
+erna: [warmly] Tipp: Überleg zuerst, was dein Gegner vorhat.
+
+[erna-k1a271862]
+erna: [warmly] Sperre den König mit deiner Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
+
+[erna-k9945a490]
+erna: [warmly] Tipp: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[erna-ka30e11ad]
+erna: [warmly] Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[erna-k054d6b69]
+erna: [warmly] Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+[erna-kf492f10c]
+erna: [warmly] Tipp: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[erna-kb0fab9f3]
+erna: [warmly] Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[erna-k77a45e34]
+erna: [warmly] Bring einen deiner acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.
+
+[erna-kba2235cf]
+erna: [warmly] Tipp: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[erna-k5ea1dada]
+erna: [warmly] Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[erna-k3ac15bfa]
+erna: [warmly] Deine Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperre ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+[erna-kcd44a416]
+erna: [warmly] Tipp: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[erna-kaf8f075b]
+erna: [warmly] Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[erna-kc4caba5b]
+erna: [warmly] Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.
+
+[erna-kcd6f2dcd]
+erna: [warmly] Tipp: Manchmal muss eine Figur erst zur Seite gehen.
+
+[erna-kb5814230]
+erna: [warmly] Manchmal muss eine Figur erst zur Seite gehen.
+
+[erna-k64f3a503]
+erna: [warmly] Halte mit deinen zwei Türmen acht Bauern auf. Kommt einer unten an, hast du verloren.
+
+[erna-k316f4e28]
+erna: [warmly] Tipp: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[erna-k7951c357]
+erna: [warmly] Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[erna-kcd578d18]
+erna: [warmly] Weiß und Schwarz tauschen die Seiten. Du ziehst beide Farben, geschlagen wird nicht.
+
+[erna-kbd225f8b]
+erna: [warmly] Tipp: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[erna-k7bdc4482]
+erna: [warmly] Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[erna-k537f75b9]
+erna: [warmly] Tipp: Eine Null hilft auch: Dort greift niemand an.
+
+[erna-k20f86e7e]
+erna: [warmly] Eine Null hilft auch: Dort greift niemand an.
+
+[erna-kea4a6674]
+erna: [warmly] Tipp: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[erna-kdb0a9df7]
+erna: [warmly] Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[erna-ke4822f11]
+erna: [warmly] Tipp: Fang am Rand an und lass in jeder Reihe Platz.
+
+[erna-kb572b2fc]
+erna: [warmly] Fang am Rand an und lass in jeder Reihe Platz.
+
+[erna-k03b6aa8b]
+erna: [warmly] Tipp: In der Mitte sieht eine Figur am meisten.
+
+[erna-kfd72d674]
+erna: [warmly] In der Mitte sieht eine Figur am meisten.
+
+[erna-k17ad7cb9]
+zeigt: Auf dem Feld sind Figuren versteckt: #. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+erna: [warmly] Auf dem Feld sind Figuren versteckt. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+
+[erna-kd78506f0]
+erna: [warmly] Zieh mit dem Springer über das Feld und betritt jedes genau einmal. Wo du warst, darfst du nicht mehr hin.
+
+[erna-k968a14fd]
+zeigt: Stell # Figuren auf: #. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+erna: [warmly] Stell alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[erna-k3e26ea39]
+zeigt: Stell # Figuren auf: #. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+erna: [warmly] Stell alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[erna-kf80d159e]
+zeigt: Vorsicht: Auf # kann # dich schlagen.
+erna: [warmly] Vorsicht, da kann man dich schlagen!
+
+[erna-k3f8593a2]
+zeigt: Alles weg in # Zügen. Kürzer geht es nicht!
+erna: [warmly] Alles weg. Kürzer geht es nicht!
+
+[erna-k9d3fdc86]
+zeigt: Alles weg in # Zügen. Es geht auch in #. Findest du den Weg?
+erna: [warmly] Alles weg. Es geht noch kürzer. Findest du den Weg?
+
+[erna-k0ea072be]
+zeigt: Gefangen! # hat keine Figur mehr.
+erna: [warmly] Gefangen! Die andere Seite hat keine Figur mehr.
+
+[erna-kc02acf88]
+erna: [warmly] Geschafft! Du hast deine Bärchen zuerst beisammen.
+
+[erna-k5121ad9e]
+zeigt: Gewonnen, # zu #!
+erna: [warmly] Gewonnen!
+
+[erna-k1c6494c3]
+erna: [warmly] Den zweiten Stern gibt es ab zwei Bärchen Vorsprung.
+
+[erna-k485994eb]
+zeigt: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner (ab 900).
+erna: [warmly] Den dritten Stern gibt es dafür gegen einen stärkeren Gegner.
+
+[erna-k77ef8a65]
+zeigt: # hat dich geschlagen. Schau vor jedem Zug, wohin # ziehen kann.
+erna: [warmly] Du wurdest geschlagen. Schau vor jedem Zug, wohin die andere Figur ziehen kann.
+
+[erna-kfd067021]
+zeigt: # war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+erna: [warmly] Die andere Seite war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+
+[erna-kb5b329c0]
+erna: [warmly] Das war Ernas schwerster Kuchen.
+
+[erna-kf2ef836e]
+erna: [warmly] Das war die schwerste Aufgabe.
+
+[erna-k68d8e1ab]
+zeigt: Als Nächstes wartet # (≈ #).
+erna: [warmly] Der Nächste wartet schon.
+
+[erna-k914c7805]
+erna: [warmly] Stärker wird es nicht: Du hast alle besiegt.
+
+[erna-k884b7ce2]
+zeigt: Alle gefunden, mit # Fragen!
+erna: [warmly] Alle gefunden!
+
+[erna-ke6e3cdf7]
+erna: [warmly] Einmal rundherum! Kein Feld ausgelassen.
+
+[erna-k6ebb5ef6]
+erna: [warmly] Friede auf dem Brett! Niemand greift jemanden an.
+
+[erna-k81690651]
+erna: [warmly] Alles bewacht! Kein Feld ist frei.
+
+[erna-kc22f5a71]
+zeigt: Sackgasse. Noch # Felder fehlen. Versuch es noch einmal von vorn.
+erna: [warmly] Sackgasse. Ein paar Felder fehlen noch. Versuch es noch einmal von vorn.
+
+[erna-kcc7f9da1]
+erna: [warmly] Es stehen schon alle da. Tippe eine Figur an, um sie wegzunehmen.
+
+[erna-k3e4215ee]
+erna: [warmly] Im Ziel! Dein König war schneller.
+
+[erna-k8c060d05]
+zeigt: Der König von # war zuerst im Ziel.
+erna: [warmly] Der andere König war zuerst im Ziel.
+
+[erna-k21f3a34d]
+erna: [warmly] Gefangen! Der König hat kein Feld mehr.
+
+[erna-k758d75b0]
+erna: [warmly] Der König ist entwischt. Halte mehr Abstand mit der Dame.
+
+[erna-kc9c7f1cf]
+erna: [warmly] Durch! Dein Bauer hat die letzte Reihe erreicht.
+
+[erna-k1f5b7961]
+erna: [warmly] Der Turm hat deine Bauern gestoppt. Lass sie einander decken.
+
+[erna-kc11a8b32]
+erna: [warmly] Geschafft! Deine Türme haben alle Bauern gestoppt.
+
+[erna-k410ede1a]
+erna: [warmly] Ein Bauer ist durchgekommen. Achte zuerst auf den vordersten.
+
+[erna-k48de60d5]
+erna: [warmly] Der Wolf sitzt fest. Gut zusammengehalten!
+
+[erna-k9b22102c]
+erna: [warmly] Der Wolf ist vorbei. Lass keine Lücke zwischen den Schafen.
+
+[erna-k43133fe4]
+erna: [warmly] Du bist Weiß und beginnst.
+
+[erna-k0aea0702]
+erna: [warmly] Du bist Weiß – würfle für deinen ersten Zug.
+
+[erna-kb150a8b2]
+erna: [warmly] Erst würfeln – unten auf „Würfeln“ tippen.
+
+[erna-k3157bb08]
+erna: [warmly] Mit dieser Figur geht kein Zug – du setzt aus.
+
+[erna-kcb26cf7d]
+erna: [warmly] Du stehst im Schach: Diesmal darfst du jede Figur ziehen.
+
+[erna-kcabd1cdf]
+erna: [warmly] Remis – keiner kam durch. Noch eine Runde?
+
+[erna-k200f5a63]
+zeigt: Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!
+erna: [warmly] Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!
+
+[erna-k8fda61a1]
+zeigt: Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+erna: [warmly] Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+
+[erna-k8aefde9a]
+zeigt: Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+erna: [warmly] Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
