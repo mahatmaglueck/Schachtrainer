@@ -71,7 +71,7 @@ module.exports=async function today(browser,out){
     // Je nach Datum stehen drei oder mehr Karten da. Ist wenig Platz zum Ziehen, muss sie bis ans Ende gehen.
     const room=await shelf.evaluate(e=>e.scrollWidth-e.clientWidth);assert.ok(await left()>=Math.min(41,room-2),'Ziehen bewegt die Reihe');assert.ok(!await p.locator('#tdZoom').isVisible(),'Ziehen öffnet keine Karte')
     await shelf.evaluate(e=>{e.scrollLeft=0});await p.waitForTimeout(60)
-    const next=p.locator('#tdBrief [data-shelf="1"]');if(await next.isVisible()){await next.click();await p.waitForFunction(()=>document.querySelector('#tdBrief .tdShelf').scrollLeft>40)}
+    const next=p.locator('#tdBrief [data-shelf="1"]');if(await next.isVisible()){await next.click();await p.waitForFunction(m=>document.querySelector('#tdBrief .tdShelf').scrollLeft>=m,Math.min(41,room-2))}else await shelf.evaluate(e=>{e.scrollLeft=e.scrollWidth})
     await p.evaluate(()=>tdListPaint());assert.ok(await left()>0,'Nachladen behält den Stand der Reihe')
    }
    // 3 · Karte wächst auf die Seite: alles darin, kein Fenster, Zurück und Escape führen zur Karte
