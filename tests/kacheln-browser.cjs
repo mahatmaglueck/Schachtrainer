@@ -12,7 +12,7 @@ const RULES=[
  [/^(free-own|train-own|mist-|gr-|pick-free-own)/,'kraft'],
  [/^(free-(auto|endspiel|gegner)|lernpfad|lpStart|classRule|moves-gm|speed|daily|week|invite|plat-|plus|course)$|^plat-/,'zeichen'],
  [/^(free-(taktik|game)|moves-\d|strength|tac|wins|all|lpStart-due|course-n)$/,'zahl'],
- [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch)$/,'ziel'],
+ [/^mini-kuchen$/,'kuchen'],[/^mini-(baeren|koenig|meins|turm|dame|zwei)$/,'baer'],[/^mini-(lauf|kaefig|mauer|herde|schafe|platz|jagd|tausch|suche|reise|frieden|wache)$/,'ziel'],
  [/^(rival|episode|ep-|bot-|coach|dev|vg-learn|mini-)/,'portrait'],
  [/^friend-/,'buchstabe'],
  [/^(nar-|ev-|ch-|diary|more$)/,'szene']

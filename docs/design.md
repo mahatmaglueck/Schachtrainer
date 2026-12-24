@@ -489,6 +489,12 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 - Jede Aufstellung ist gemessen, nicht geschätzt: Wer gut spielt, kann gegen jeden Gegner gewinnen. Der Königslauf ist vollständig ausgerechnet und startet nur aus Stellungen, in denen Geradeauslaufen gegen gutes Spiel nicht reicht. Bei den Aufgaben allein ist der kürzeste Weg ausgerechnet (`rePar`).
 - Nach dem Ende sagt der Trainer in einem Satz, worauf es ankommt.
 
+### Knobeln
+
+- Vier Denkaufgaben allein (`42e-knobeln.js`): Wer steckt wo?, Springerreise, Friedliche Nachbarn, Alles im Blick. Acht bis zehn Stufen, jede nachweislich lösbar (`tests/minispiele.test.cjs`).
+- Gespielt wird durch Antippen. Wegnehmen kostet nichts, Aufstellen und Fragen zählen für die Sterne. In einer Sackgasse bleibt dieselbe Reise stehen, ein neuer Versuch gibt weniger Sterne.
+- Rot umrandet heißt: Diese Figuren greifen sich an. Ein Ring heißt: Dieses Feld bewacht noch niemand. Zahlen sagen, wie viele versteckte Figuren das Feld angreifen.
+
 ### Ein Profil für alle
 
 - Du, Reisefiguren, nachgebaute Spieler, eigene Gegner, Großmeister, Trainer und Nextcloud-Spieler haben denselben Aufbau (`65-profil.js`). Man muss nicht unterscheiden, ob man im eigenen oder in einem fremden Profil ist.

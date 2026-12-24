@@ -5,7 +5,7 @@ const R=path.join(__dirname,'..');
 const ctx={console,Math,JSON,performance,setTimeout,EXTM:[],extG(){},extTap(){},extCard(){},$:()=>({onclick:null}),hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(R+'/src/vendor/chess.js','utf8').replace(/^export\s+/m,'')+'\nthis.Chess=Chess;',ctx);
-vm.runInContext(fs.readFileSync(R+'/src/app/42c-naschen.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/42d-rennen.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{RE,RE_STEPS,RE_LAUF,reGame,reSet,rePar,reTable,NA,NA_SOLO,naGame,naSet,naPar,naBot,naKey,naSq,naStars,MG,mgMoves,mgResult,mgPass,mgBotMove,mgLadder});',ctx);
+vm.runInContext(fs.readFileSync(R+'/src/app/42c-naschen.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/42d-rennen.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/42e-knobeln.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{KN,KN_STEPS,knSet,knGame,knTour,reIn,RE,RE_STEPS,RE_LAUF,reGame,reSet,rePar,reTable,NA,NA_SOLO,naGame,naSet,naPar,naBot,naKey,naSq,naStars,MG,mgMoves,mgResult,mgPass,mgBotMove,mgLadder});',ctx);
 const {Chess,MG,mgMoves,mgResult,mgPass,mgBotMove}=ctx;
 test('Bauernlauf: Start hat 16 Züge, Umwandlung gewinnt',()=>{
  const g=new Chess(MG.bauern.fen);assert.strictEqual(mgMoves('bauern',g).length,16);
@@ -91,3 +91,20 @@ test('Allein: jede Aufgabe ist lösbar, der kürzeste Weg stimmt',()=>{
  assert.equal(to(reGame({kind:'mauer',solo:true,men:men({a1:'wr'}),food:[[naSq('h8'),'f']],wall:[naSq('a3'),naSq('b1')]})),'a2');assert.ok(to(reGame({kind:'mauer',solo:true,men:men({a1:'wn'}),food:[[naSq('h8'),'f']],wall:['a2','b1','b2'].map(naSq)})).includes('b3'))})
 test('Jagd: Gegen schwache Gegner gewinnt man, gegen den stärksten bleibt eine Chance',()=>{
  for(const [id,hi] of [['schafe',5],['jagd',4],['herde',4]]){let w=0;const t=Date.now();let k=0;for(;k<8&&Date.now()-t<9000;k++){const g=reGame(reSet(id,1));let r,n=0;while(!(r=g.result())&&n++<220)g.move(naBot(g,g.turn()==='w'?hi:1));if(r==='w')w++}assert.ok(w>k/2,`${id}: ${w} von ${k}`)}})
+// ---------- Knobeln (42e-knobeln.js) ----------
+const {KN,KN_STEPS,knSet,knGame,knTour,reIn}=ctx
+test('Knobeln: Aufstellen ist lösbar, „Alles im Blick“ mit einer Figur weniger nicht',()=>{
+ // Vollständige Suche bis 6×6. Größere Bretter: bekannte Lösung einsetzen.
+ const solve=(kind,d,n)=>{const F=reIn(d.box),G=L=>knGame({kind,box:d.box,t:d.t,n,men:L.map(q=>({q,c:'w',t:d.t}))}),go=(i,L)=>{if(L.length===n)return G(L).result()==='w';for(let k=i;k<F.length;k++){const N=[...L,F[k]];if(kind==='frieden'&&G(N).clash().length)continue;if(go(k+1,N))return true}return false};return go(0,[])}
+ for(const d of KN_STEPS.frieden)assert.ok(solve('frieden',d,d.n),d.t+d.n)
+ for(const d of KN_STEPS.wache)if(d.box[2]<6||d.n<4&&d.box[2]<7){assert.ok(solve('wache',d,d.n),d.t+d.n);assert.ok(!solve('wache',d,d.n-1),d.t+d.n+' geht mit weniger')}
+ assert.equal(knGame({...knSet('wache',10),men:men({f2:'wq',b7:'wq',d4:'wq',a3:'wq',g6:'wq'})}).result(),'w','Fünf Damen bewachen das ganze Brett')})
+test('Knobeln: Antippen stellt hin und nimmt weg, Streit und unbewachte Felder stimmen',()=>{
+ const g=knGame({kind:'frieden',box:[0,0,8,8],t:'r',n:2,men:[]});assert.deepEqual([g.tap('a1'),g.tap('a5'),g.tap('b2')].map(x=>Object.keys(x)[0]),['on','on','full']);assert.equal(g.clash().length,2);assert.equal(g.result(),null);g.tap('a5');g.tap('b2');assert.equal(g.result(),'w')
+ const w=knGame({kind:'wache',box:[2,2,3,3],t:'k',n:1,men:[]});w.tap('c6');assert.equal(w.left(),5);assert.equal(w.tap('a1'),null,'Außerhalb des Felds');w.tap('c6');w.tap('d5');assert.equal(w.result(),'w')})
+test('Wer steckt wo: Die Zahl zählt Angreifer, Figuren verstellen einander den Weg',()=>{
+ const g=knGame({kind:'suche',box:[0,0,8,8],men:[],hid:men({a1:'br',a4:'bn'})});assert.equal(g.tap('a8').n,0,'Der Springer steht im Weg');assert.equal(g.tap('a3').n,1);assert.equal(g.tap('b2').n,1);assert.equal(g.tap('c3').n,1);assert.equal(g.tap('c3'),null,'Zweimal fragen kostet nichts');assert.ok(g.tap('a4').hit);assert.equal(g.tap('a7').n,0);assert.equal(g.result(),null);g.tap('a1');assert.equal(g.result(),'w')
+ KN_STEPS.suche.forEach((d,i)=>{const s=knSet('suche',i+1);assert.equal(s.hid.length,d.p.length);assert.equal(new Set(s.hid.map(m=>m.q)).size,d.p.length)})})
+test('Springerreise: von jedem Start gibt es einen Weg, besuchte Felder sind gesperrt',()=>{
+ KN_STEPS.reise.forEach((d,i)=>{for(let k=0;k<3;k++){const s=knSet('reise',i+1),g=knGame(s),way=knTour(s.men[0].q,g.free);assert.ok(way,'Stufe '+(i+1));for(const q of way.slice(1))assert.ok(g.move({from:naKey(g.na.men[0].q),to:naKey(q)}));assert.equal(g.result(),'w');assert.equal(g.history().length,s.par)}})
+ const g=knGame({kind:'reise',box:[0,5,3,3],hole:[],men:men({a1:'wn'})});go(g,'a1b3','b3c1');assert.ok(!to(g).includes('b3'));assert.equal(g.left(),6)})

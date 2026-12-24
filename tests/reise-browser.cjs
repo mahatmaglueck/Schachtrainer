@@ -28,7 +28,7 @@ module.exports=async function journey(browser,out){
    assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter','diary'],'Offene Kapitel, das nächste verschlossene, am Ende das Tagebuch')
    assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true],[false,false]])
    assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-winter','soon-quak'],'Alles auf Zeit steht in der Saison')
-   assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-kuchen','mini-baeren','mini-koenig','mini-lauf','mini-kaefig','mini-mauer','mini-wuerfel','mini-meins','mini-turm','mini-herde','mini-schafe','mini-platz','mini-huegel','mini-dame','mini-zwei','mini-jagd','mini-tausch','mini-ueberleben','mini-vorteil'])
+   assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-kuchen','mini-baeren','mini-koenig','mini-lauf','mini-kaefig','mini-mauer','mini-suche','mini-wuerfel','mini-meins','mini-turm','mini-herde','mini-schafe','mini-platz','mini-reise','mini-huegel','mini-dame','mini-zwei','mini-jagd','mini-tausch','mini-frieden','mini-wache','mini-ueberleben','mini-vorteil'])
    assert.equal(await p.locator('#hjAtlas .detail,#hjAtlas .atlasGo').count(),0);assert.equal(await p.locator('#hview .btn.pri:visible').count(),0)
    if(lang==='de')assert.deepEqual([await card('mini-bauern').locator('small').innerText(),await p.locator('#jrChapters .tdGroupH small').innerText()],['2 von 3 Sternen','2 von 8'])
    assert.ok(await card('soon-quak').isDisabled())
@@ -48,7 +48,7 @@ module.exports=async function journey(browser,out){
    await p.locator('#epBook .pgBack').click();await same('ep-episode')
    await mark();await card('ep-episode').click();await p.locator('#epGo').click();await p.waitForFunction(()=>view==='taktik'&&TC.state==='try');await p.locator('#trainingBack').click();await same('ep-episode')
    // 3 · Kapitel, darin ein Minispiel: jede Ebene führt eine Stufe zurück
-   await mark();await card('ch-dorf').click();await p.locator('#hjback').waitFor();assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-kuchen','mini-baeren','mini-koenig','mini-lauf','mini-kaefig','mini-mauer']);assert.equal(await p.evaluate(()=>scrollY),0)
+   await mark();await card('ch-dorf').click();await p.locator('#hjback').waitFor();assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-kuchen','mini-baeren','mini-koenig','mini-lauf','mini-kaefig','mini-mauer','mini-suche']);assert.equal(await p.evaluate(()=>scrollY),0)
    const outer=await p.evaluate(()=>window.__y)
    await card('mini-bauern').click();await p.waitForFunction(()=>mode==='mini');assert.equal(await p.locator('#prepb').isVisible(),false,'Zurück führt nur der Pfeil');await p.locator('#trainingBack').click()
    assert.equal(await p.evaluate(()=>HJ.open),'dorf');assert.equal(await focus(),'mini-bauern')
