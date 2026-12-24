@@ -34,7 +34,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
   await p.evaluate(async()=>{TV.data=await api('/api/insights')});await train();await p.locator('#trTactics').waitFor()
   // 1 · Eigene Reihe, aufsteigend. Ohne geladene Großmeisterpartien keine leere Karte.
-  assert.deepEqual(await row(),['free-taktik','moves-2','moves-3','moves-5','moves-8']);assert.equal(await p.locator('#trBasics [data-td=free-taktik]').count(),0);assert.deepEqual(await fits(),[],at)
+  assert.deepEqual((await row()).slice(0,5),['free-taktik','moves-2','moves-3','moves-5','moves-8']);assert.ok((await row()).slice(5).every(x=>/^trip-|^speed$/.test(x)));assert.equal(await p.locator('[data-td=free-taktik]').count(),1);assert.deepEqual(await fits(),[],at)
   if(lang==='de')assert.equal(await card('free-taktik').locator('b').last().innerText(),'Bunt gemischt','Reihe und Karte heißen nicht gleich')
   if(lang==='de')assert.deepEqual([await card('moves-5').locator('.tdtx').innerText(),await card('moves-2').locator('small').innerText()].map(t=>t.replace(/\s+/g,' ')),['5 Züge finden Gelöst: 1','Gelöst: 7'])
   await p.locator('#trTactics').scrollIntoViewIfNeeded();await shot('reihe')
@@ -58,7 +58,7 @@ async function one(browser,out,width,height,theme,lang){
 
   // 4 · Großmeisterpartien geladen: Die Karte kommt dazu, ohne Fokus und Reihe zu verschieben
   games=true;await card('moves-3').focus();await p.evaluate(()=>{TR.gm=null;TR.gmAsk=false;return tmGmLoad()});await card('moves-gm').waitFor()
-  assert.deepEqual(await row(),['free-taktik','moves-2','moves-3','moves-5','moves-8','moves-gm']);assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'moves-3');assert.deepEqual(await fits(),[],'Mit GM-Karte bei '+at)
+  assert.deepEqual((await row()).slice(0,6),['free-taktik','moves-2','moves-3','moves-5','moves-8','moves-gm']);assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'moves-3');assert.deepEqual(await fits(),[],'Mit GM-Karte bei '+at)
   await card('moves-gm').click();await p.waitForFunction(()=>mode==='gm'&&GMR?.state==='intro');assert.deepEqual(await p.evaluate(()=>[GMR.gid,GMR.side]),['kaspTopa','w']);await shot('gm')
   await p.locator('#spback').click();await p.locator('#trTactics').waitFor();assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),'moves-gm','Zurück zur GM-Karte bei '+at)
   assert.deepEqual(errors,[],at)

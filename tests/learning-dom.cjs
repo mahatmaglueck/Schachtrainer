@@ -74,7 +74,7 @@ function checkHome(w,lang){
  assert.ok(q('#sw [data-v="train"].on'))
  assert.equal(q('.tdhero'),null);assert.equal(q('#today .tdNow,#today .tdhi,#tdcount'),null,'Der Tagesplan steht nur auf Heute')
  assert.equal(q('#today .trHead h2').textContent,w.eval("T('tab.train')"))
- assert.deepEqual([...w.document.querySelectorAll('#trLessons [data-td]')].map(b=>b.dataset.td),['lpStart','classRule','free-study'])
+ assert.deepEqual([...w.document.querySelectorAll('#trRules [data-td]:not([data-td^=trip-])')].map(b=>b.dataset.td),['lpStart','classRule','free-study'])
  assert.equal(q('#trainingFree select'),null)
  assert.ok(w.document.querySelectorAll('#today .btn.pri').length<=1)
  // Vom Profil zum Plan: Heute, mit dem Fokus auf dem Start
@@ -436,11 +436,11 @@ async function checkOrientC(w){
  const keep={hero:run("JSON.stringify(HJ.s)"),lm:run("ls.get('ot-lm','{}')"),endg:run("ls.get('ot-endg','{}')"),sp:run("ls.get('ot-spsave','')")}
  // 10 · Wiederholen, freies Training in drei Gruppen, Kalender dahinter, Sprunglink bei der Planaktion
  run("HJ.s.study=HJ.s.study||{};HJ.s.study.retry={id:'r1',fen:START_FEN,line:['e2e4'],day:hjToday()};goTab('heute');goTab('train')")
- assert.deepEqual(qa('#trLessons [data-td]').map(b=>b.dataset.td),['lpStart','classRule','free-study'])
+ assert.deepEqual(qa('#trRules [data-td]:not([data-td^=trip-])').map(b=>b.dataset.td),['lpStart','classRule','free-study'])
  assert.equal(q('#today :is(details,select,[role=menu])'),null)
  for(const id of ['[data-td=lpStart]','[data-td=classRule]','[data-td=free-study]','#lpProbe'])assert(q(id)&&!q(id).closest('details,.stgl,.hide'),'Karten direkt erreichbar '+id)
  assert.equal(q('#today :is(#classTrip,#classImport,#classFile,.lpBudget,.vgbox)'),null)
- assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trLessons','trTactics','trBasics','trApply','trFree'],'Das einzige Fällige steht oben als Empfehlung, nicht doppelt')
+ assert.deepEqual(qa('#trainingFree .tdGroup').map(g=>g.id),['trGames','trTactics','trPhases','trRules'],'Das einzige Fällige steht oben als Empfehlung, nicht doppelt')
  assert.ok(q('.trAdvice [data-td=study-retry]').closest('.trAdvice').compareDocumentPosition(q('#trainingFree'))&4,'Fälliges zuerst')
  assert.equal(q('.trStart #lpProbe'),null,'Fälliges geht vor: Die Lernprobe steht unten')
  q('.trAdvice [data-td=study-retry]').click();assert.equal(run("view+':'+STUDY.kind"),'study:retry')
@@ -2123,8 +2123,8 @@ function checkTiles176(w){
  const run=s=>w.eval(s),q=s=>w.document.querySelector(s)
  const keep=run('view');run("setView('training')")
  try{
- const cards=[...w.document.querySelectorAll('#trTactics [data-td],#trBasics [data-td],#trApply [data-td]')]
- assert.deepEqual(cards.map(b=>b.dataset.td),['free-taktik','moves-2','moves-3','moves-5','moves-8','free-auto','free-endspiel','free-own','free-game','free-gegner'])
+ const cards=[...w.document.querySelectorAll('#trainingFree [data-td]:is([data-td^=free-],[data-td^=moves-]):not([data-td=free-study])')]
+ assert.deepEqual(cards.map(b=>b.dataset.td),['free-own','free-game','free-gegner','free-taktik','moves-2','moves-3','moves-5','moves-8','free-auto','free-endspiel'])
  // Jede Karte sagt, worum es geht: eigener Stand oder Lernziel, nie nur ein Titel
  for(const b of cards)assert.ok(b.querySelector('small')?.textContent.trim(),b.dataset.td)
  assert.equal(q('#today .stgl'),null)
@@ -2562,12 +2562,12 @@ async function checkPlaySelection(w){
  assert.ok(run("chosen()&&oddsShow(curChar())"))
  assert.equal(q('#scur [data-vg]'),null)
  run("goTab('train')")
- assert.equal(w.document.querySelectorAll('#trFree [data-td^=vg-]').length,4)
+ assert.equal(w.document.querySelectorAll('#trOdds [data-td^=vg-]').length,4)
  q('[data-td=vg-n]').click();assert.match(q('#nghint').textContent,/zählen nicht für die Elo/);q('#ngno').click()
  run("goTab('spielen')");quickStart(w)
  assert.ok(run("game.get('b8').type==='n'&&!game.__odds&&!game.__learn"))
  run("HJ.s.elo=1751;goTab('train')")
- assert.equal(q('#trFree [data-td^=vg-]'),null)
+ assert.equal(q('#trOdds [data-td^=vg-]'),null)
  run("HJ.s.elo=1750;goTab('spielen');goTab('train')")
  q('[data-td=vg-n]').click();q('#nggo').click()
  assert.ok(run("view==='spiel'&&game.__odds==='n'&&game.__elo&&!game.get('b8')"))

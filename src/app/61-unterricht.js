@@ -70,18 +70,21 @@ function lessonTravel(id,pace=0){
  lessonStart({id:key,fen,moves,rating,lp:{travel:true,id,pace,kind,answers,number:1,total:1}})
 }
 // Frei üben unter Trainieren, ohne Wertung: vier Themen der Lehrperson, Zeitdruck, Endspiel mit Uhr, Vorgaben.
+// Reihe auf „Trainieren“: Endspiele zu den Partiephasen, Figuren, Strategie und Rechnen zu den Regeln, alles andere ist Taktik.
+const lessonRow=k=>/^end\.|^strategy\.transition/.test(k)?'phases':/^(piece|strategy|file|calc|pawn)\.|^safety\.trade/.test(k)?'rules':'tactics'
+// Freie Übungen ohne Wertung, jede bei ihrem Thema
 function lessonFree(){
- const ids=lessonTopics(),mentor=tdMethod(),speed=ids.at(-1),seconds=speed===9?10:30
+ const ids=lessonTopics(),speed=ids.at(-1),seconds=speed===9?10:30
  const out=[]
  for(const id of ids){
   const pick=lessonPick(id),label=LP_SKILLS[id-1].label
   if(!pick)continue
   const u=pick[2].split(' ')[0],flip=pick[1].split(' ')[1]==='w'
-  out.push({id:'trip-'+id,art:{fen:tdFen(pick[1],[u]),flip,last:u},t:T({'skill.calc.candidates':'journey.two','skill.intermezzo':'journey.one'}[label]||label),r:mentor.n,go:()=>lessonTravel(id)})
+  out.push({id:'trip-'+id,row:lessonRow(LP_SKILLS[id-1].id),art:{fen:tdFen(pick[1],[u]),flip,last:u},t:T(label),r:T('jr.unrated'),go:()=>lessonTravel(id)})
  }
  // Unter Zeitdruck keine Vorschau der Stellung, sonst ließe sich in Ruhe vorausdenken.
- if(lessonPick(speed))out.push({id:'speed',art:{scene:'gew1'},t:T('lp.rush'),r:T(LP_SKILLS[speed-1].label)+' · '+seconds+' s',go:()=>lessonTravel(speed,seconds)})
- return out.concat(timedTile(),vgCards())
+ if(lessonPick(speed))out.push({id:'speed',row:'tactics',art:{scene:'gew1'},t:T('lp.rush'),r:T(LP_SKILLS[speed-1].label)+' · '+seconds+' s',go:()=>lessonTravel(speed,seconds)})
+ return out.concat([timedTile()].flat().filter(Boolean).map(x=>({...x,row:'phases'})),vgCards().map(x=>({...x,row:'odds'})))
 }
 function lessonCapture(index=0,review=null){
  // ... b5 greift den Turm an. Nur in der zweiten Stellung deckt b7 den Springer.

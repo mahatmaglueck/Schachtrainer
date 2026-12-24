@@ -6,7 +6,7 @@ const {pick}=require('./gruppen.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
-const views={heute:'#tdgo',training:'#trLessons',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trRules',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -490,7 +490,7 @@ async function capture(browser,width,height,theme){
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
-      const tiles=[...document.querySelectorAll('#trLessons [data-td],#trBasics [data-td],#trApply [data-td]')]
+      const tiles=[...document.querySelectorAll('#trRules :is([data-td=lpStart],[data-td=classRule],[data-td=free-study]),#trPhases [data-td^=free-],#trGames [data-td]')]
       const defects=[]
       if(tiles.length!==8)defects.push('Kacheln '+tiles.length)
       for(const e of tiles)if(e.scrollWidth>e.clientWidth+1||e.offsetHeight<44)defects.push([e.id,e.offsetHeight,e.scrollWidth,e.clientWidth])
@@ -629,9 +629,9 @@ return''});if(r)issues.push(r)}
    goTab('train')
    HJ.open=null;HJ.diary=false
   })
-  if(await page.locator('#trFree [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Frei üben')
+  if(await page.locator('#trOdds [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Trainieren')
   if(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1))throw Error('Trainieren zu breit')
-  await page.locator('#trFree [data-td=vg-n]').click()
+  await page.locator('#trOdds [data-td=vg-n]').click()
   await page.locator('#ngno').click()
   await page.evaluate(()=>{goTab('spielen');renderChars()})
   if(await page.locator('#scur [data-vg],#spside [data-td^=vg-]').count())throw Error('Übung nach Rückkehr in Spielen')

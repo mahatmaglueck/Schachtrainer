@@ -77,6 +77,8 @@
 - In der Reise bleibt der nächste Schritt eines Kapitels am unteren Rand sichtbar, solange du liest.
 - Dein Profil zeigt zuerst, was du geschafft hast, und darunter die nächste Aufgabe aus deinem Tagesplan.
 - Behoben: „Profil“ und „Spielen“ öffneten sich mitten auf der Seite, wenn man vorher gescrollt hatte.
+- „Trainieren“ ist nach Themen geordnet: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Freie Übungen stehen bei ihrem Thema, dazu „Übungspartien“ mit Vorgabe. Bisher folgte jede Reihe einer anderen Ordnung.
+- Neu: „Deine Fehler“ sammelt Stellungen aus deinen ausgewerteten Partien nach Art, zum Beispiel „Figur ungedeckt stehen lassen“. Leichte kommen zuerst. Behoben ist ein Fehler, wenn du den besseren Zug allein findest, und du siehst, wie viele noch offen sind. Ab fünf Versuchen steht deine Stärke je Fehlerart dabei.
 - Endspiele: Tipps und das Urteil „Gewinn verschenkt“ stimmen jetzt auf jedem Gerät. Dame, Turm, zwei Türme und Bauer gegen König sind vollständig ausgerechnet statt geschätzt. Auf langsamen Geräten konnte der Tipp bisher Umwege gehen oder den Gewinn verpassen. Der Gegner wehrt sich dort so lange wie möglich.
 - Behoben: Beim „Remis halten“ galt die Stellung schon als verloren, wenn der Gegner umwandelte, auch wenn du die neue Dame sofort schlagen konntest.
 - Behoben: In allen Sprachen außer Deutsch konnte die App beim Öffnen einer Analyse einfrieren.

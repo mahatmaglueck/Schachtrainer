@@ -39,7 +39,7 @@ async function tacNext(){
    try{list=await api('/api/mistakes?type='+o.t+'&limit=60')}catch(e){list=null}
    if(!active())return
    if(!Array.isArray(list)){TC.p=null;TC.state='ownError';TC.msg=T('own.unavailable');draw();return}
-   o.list=list
+   o.list=mistSort(list.map(x=>({...x,t:o.t})))
    renderTac()
   }
   const x=o.list[o.i]
@@ -416,6 +416,7 @@ async function tacDone(ok,from){
   draw();return
  }
  tacRecord(ok,from)
+ if(TC.p?.own)try{mistDone(TC.p.own,tacOutcome(ok))}catch(e){stErr(e)}
  const special=epRun,serial=TC.request
  if(special)epProgress(special,ok)
  try{if(!TC.hinted)thinkCount(ok&&!TC.help,thinkKey(),TC.startFen);hjSave()}catch(e){stErr(e)}

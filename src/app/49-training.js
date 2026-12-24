@@ -281,7 +281,7 @@ function trOptions(){
   game:n?{art:{ic:'chart',n:n>=300?'300+':n},r:T('sub.mygames')}:{art:prLineArt('Italienisch')},
   gegner:rival&&{art:spArt(rival)}
  }
- return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||sub}))
+ return trainingOptions().map(([id,ic,t,sub,go,group])=>({id:'free-'+id,group,t,go,art:state[id]?.art||{ic},r:state[id]?.r||(id==='taktik'?T('tm.mixd'):sub)}))
 }
 /* ---------- Taktik nach Zugzahl: erst kurz rechnen, dann weit voraus, dann planen wie ein Großmeister ---------- */
 const TM_LENGTHS=[2,3,5,8]
@@ -295,6 +295,13 @@ function tmStart(n){
  TC.own=null;TC.inject=null;TC.mt=null;TC.p=null;TC.state='idle';TC.len=n
  tvGo('tac')
 }
+// Nachgeladenes kommt dazu, ohne Reihen, Fokus und Scrollstand zu verschieben.
+function trRepaint(){
+ const free=$('trainingFree');if(!free)return
+ const td=document.activeElement?.dataset?.td
+ tdShelfSave(free.parentElement,TR.shelf);if(td)TR.back={td,y:window.scrollY}
+ tdRender()
+}
 // Einmal je Besuch nachsehen, ob es Großmeisterpartien gibt. Fehlt die Engine, bleibt die Reihe einfach kürzer.
 async function tmGmLoad(){
  if(TR.gm||TR.gmAsk||!window.__NC||typeof api!=='function')return
@@ -303,10 +310,7 @@ async function tmGmLoad(){
   const j=await api('/api/gm?q=')
   TR.gm=j?.ready?j.players.filter(p=>p.games>0):[]
   if(!TR.gm.length||view!=='training')return
-  // Die Karte kommt dazu, ohne Reihen, Fokus und Scrollstand zu verschieben.
-  const el=$('trainingFree').parentElement,td=document.activeElement?.dataset?.td
-  tdShelfSave(el,TR.shelf);if(td)TR.back={td,y:window.scrollY}
-  tdRender()
+  trRepaint()
  }catch(e){TR.gmAsk=false;stErr(e)}
 }
 // Zufällige Partie eines Großmeisters. An den Schlüsselstellen zieht man selbst (64-grossmeister.js).
@@ -341,17 +345,21 @@ function trAdvice(repeats,options){
  return{...trLessons()[0],id:'advice',why:T('path.next')+'.'}
 }
 function trainingRender(el,av){
- tmGmLoad()
+ tmGmLoad();mistLoad()
  const repeats=trRepeats(),options=trOptions(),bell=bellPractice
  const state=lpLoad(),probe=state.probe,running=probe&&!probe.finished,offer=running||lpPlacement(state)
  // Oben steht nur, was Vorrang hat: der Übungslink einer Erinnerung, eine angefangene Lernprobe oder die erste ohne fällige Wiederholung.
  const first=bell?['bellPractice',bell.t,bell.s,stT(['Training beginnen','Start training'])]:offer&&(running||!probe&&!repeats.length)?['lpProbe',T('lp.probe'),running&&probe.solved?T('path.count',{n:probe.solved,m:probe.cards.length}):T('lp.aim'),T(running?'lp.resume':'prof.begin')]:null
+ const free=lessonFree()
  const advice=first?null:trAdvice(repeats,options)
  const groups=[
-  ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],['trLessons',T('tr.practise'),trLessons()],
-  ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics()]],
-  ['trBasics',T('train.g.basics'),options.filter(o=>o.group==='basics')],['trApply',T('train.g.apply'),options.filter(o=>o.group==='apply')],
-  ['trFree',T('jr.free'),lessonFree(),T('jr.unrated')]
+  // Eine Ordnung für alles: Was möchtest du verbessern? Feste Zugänge stehen in jeder Reihe vorn.
+  ['trRepeat',T('train.repeat'),repeats.filter(x=>x.id!==advice?.id)],
+  ['trGames',T('tr.g.games'),options.filter(o=>o.group==='apply').map(o=>o.id==='free-own'?{...o,...mistCard()}:o)],
+  ['trTactics',T('sub.tactics'),[...options.filter(o=>o.group==='tactics').map(o=>({...o,t:T('tm.mix')})),...trTactics(),...free.filter(x=>x.row==='tactics')]],
+  ['trPhases',T('tr.g.phases'),[...options.filter(o=>o.group==='basics'),...free.filter(x=>x.row==='phases')]],
+  ['trRules',T('tr.g.rules'),[...trLessons(),...free.filter(x=>x.row==='rules')]],
+  ['trOdds',T('tr.g.odds'),free.filter(x=>x.row==='odds'),T('jr.unrated')]
  ]
  el.innerHTML=`<div class="trHead"><h2 tabindex="-1">${esc(T('tab.train'))}</h2><p>${esc(T('tr.ask'))}</p></div>
  ${first?`<section class="trStart"><span class="trPortrait" aria-hidden="true" ${av}></span><div><h3>${esc(first[1])}</h3><p>${esc(first[2])}</p></div><button type="button" class="btn pri" id="${first[0]}">${esc(first[3])}</button></section>`:`<section class="trStart trAdvice" aria-labelledby="trAdvH">${tdArt(advice.art)}<div><p class="trBy"><span class="trFace" aria-hidden="true" ${av}></span> ${esc(T('adv.by',{n:tdMethod().n}))}</p><h3 id="trAdvH">${esc(advice.t)}</h3><p>${esc(advice.why)}</p>${advice.note?`<small class="trDue">${esc(advice.note)}</small>`:''}</div><button type="button" class="btn pri" data-td="${esc(advice.id)}" aria-describedby="trAdvH">${esc(stT(['Training beginnen','Start training']))}</button></section>`}

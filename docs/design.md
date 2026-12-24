@@ -10,9 +10,15 @@
 |---|---|---|
 | Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung, sonst eine angefangene Lernprobe, sonst die erste Lernprobe, solange nichts fällig ist | Eine Karte mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort nichts, die Lernprobe liegt als Textlink unter den Reihen (`.trMore`). |
 | 1 · Wiederholen (`#trRepeat`) | Fällige Eröffnungen, Stellungen mit Hilfe, wieder aufgenommene Aufgaben, Endspiele mit Hilfe | Höchstens zehn, am längsten Fälliges zuerst. Jede Karte zeigt ihre Stellung und öffnet sie direkt. Ohne fällige Wiederholung entfällt die Reihe. |
-| 2 · Üben (`#trLessons`) | **Lernkarten**, **Faustregeln**, **Schlagen oder warten?** | Jede Karte wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
-| 3 · Grundlagen (`#trBasics`) | Eröffnung, Taktik, Endspiele | Nächste Linie, Wertung nach dem ersten gewerteten Versuch, nächste Endstellung. |
-| 4 · Anwendung (`#trApply`) | Eigene Fehler, Partieanalyse, Gegneranalyse | Eigene Fehlerstellung oder häufigste Fehlerart, Zahl der Partien, nächster Gegner. Die Partieanalyse öffnet „Partien“ im Profil. |
+| 2 · Aus deinen Partien (`#trGames`) | **Deine Fehler**, Partieanalyse, Gegneranalyse | Mit ausgewerteten Partien öffnet „Deine Fehler“ die Sammlung als Seite (`mistPage`), sonst wie bisher die Übung mit Hinweis. Die Partieanalyse öffnet „Partien“ im Profil. |
+| 3 · Taktik (`#trTactics`) | Bunt gemischt, 2 bis 8 Züge, GM-Züge, freie Motive, Zeitdruck | Wertung nach dem ersten gewerteten Versuch, gelöste Aufgaben je Länge. |
+| 4 · Eröffnung und Endspiel (`#trPhases`) | Eröffnung, Endspiele, freie Endspielthemen, Partie mit Uhr | Nächste Linie, nächste Endstellung. |
+| 5 · Regeln und Denken (`#trRules`) | **Lernkarten**, **Faustregeln**, **Schlagen oder warten?**, freie Themen zu Figuren, Strategie und Rechnen | Jede Karte wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
+| 6 · Übungspartien (`#trOdds`), nur wenn verfügbar | Vorgaben und Lernpartie | Ohne Wertung. |
+
+**Eine Ordnung für alle Reihen:** Jede beantwortet „Was möchtest du verbessern?“. Freie Übungen (`lessonFree`) stehen bei ihrem Thema (`lessonRow`), „ohne Wertung“ steht auf der Karte. Die acht festen Zugänge stehen vorn in ihrer Reihe und sind ohne Wischen erreichbar. Keine Übung steht doppelt.
+
+**Deine Fehler** (`49b-fehler.js`): vier Arten aus der Partieanalyse, die mit den meisten offenen zuerst. Behoben ist eine Stellung nur, wenn sie ohne Tipp und ohne Fehlversuch gelingt. Misslingt sie später, ist sie wieder offen. Innerhalb einer Art kommen leichte zuerst (Schlagen oder Schach, großer Verlust). Diese Einteilung ist grob geschätzt und wird nicht angezeigt. Die Wertung je Art bewegt nur der erste Versuch je Stellung, sichtbar wird sie ab fünf Versuchen. Im Vordergrund steht der Fortschritt, nicht die Zahl. Prüfung: `tests/fehler-browser.cjs`.
 
 **Seit 1.89.0 im Kartenstil von „Heute“** (`tdGroup`, `tdCard`), auf Wunsch von René. Der Tagesplan steht nur auf „Heute“, Wochenleiste und Jahreskalender dort unter der Serie (`#classWeek`), der Kalender zusätzlich im Profil unter „Verlauf“. Die festen Zugänge stehen in kleinen Gruppen da, nie nur durch Wischen erreichbar, und sind ab dem ersten Besuch verfügbar. Jede Karte nennt unter dem Titel den eigenen Stand, ohne Daten das Lernziel. Kein Import, keine Zeitwahl und keine Vorgaben auf dieser Seite. Die Zeitwahl liegt in den persönlichen Nextcloud-Einstellungen. Die Reihe **Taktik** (`#trTactics`, `trTactics`) ist auf Wunsch von René ein Karussell nach Rechentiefe: Bunt gemischt, 2, 3, 5 und 8 Züge finden, dann **GM-Züge finden**. Die Zugzahl (`TC.len`) gilt, bis man das Taktikbrett verlässt, und geht einer Reiseaufgabe vor. Über dem Brett steht „Zug 1 von 5“. Der Server wählt nahe an der eigenen Taktik-Wertung (`Puzzles::pickLength`), 5 und 8 Züge kommen aus `data/puzzles-lang.json` (`tools/make_long_puzzles.py`). Die GM-Karte erscheint nur, wenn wirklich Partien geladen sind, und startet eine zufällige Partie mit Schlüsselstellen (`gmPlay`). Prüfung: `tests/taktik-browser.cjs`, `tests/puzzles_test.php`. Die letzte Reihe **Frei üben** (`#trFree`, `lessonFree`, „ohne Wertung“) enthält vier Themen der Lehrperson, Zeitdruck, Endspiel mit Uhr und Vorgaben gegen einen deutlich stärkeren Gegner. Das Bild ist die Stellung, die dann am Brett steht. Nur bei Zeitdruck fehlt sie, sonst ließe sich vorausdenken. Vom Brett führt der Rückweg zur selben Karte an derselben Stelle (`TR.back`). Prüfung: `tests/trainieren-browser.cjs`.
 
@@ -137,7 +143,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 | Bereich | Frage des Spielers | Zuerst sichtbar | Weitere Inhalte |
 |---|---|---|---|
 | Heute | Was kann ich heute tun? | Begrüßung und nächste Übung mit Start | Weitere Aufgaben des Tages, „Wartet auf dich“, „Nur für kurze Zeit“, Reise |
-| Trainieren | Was möchte ich verbessern? | Fällige Wiederholungen, sonst die Lernprobe | Reihen: Üben, Taktik, Grundlagen, Anwendung, Frei üben. Gewählte Übung am Brett |
+| Trainieren | Was möchte ich verbessern? | Fällige Wiederholungen, sonst die Lernprobe | Reihen: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Gewählte Übung am Brett |
 | Spielen | Gegen wen möchte ich spielen? | Spielbereiter Gegner oder laufende Partie | Reihen: Bots, Freunde, Plattformen. Farbe, Bedenkzeit, Fernschach und Turnier |
 | Reise | Wie geht es weiter? | Karte und nächster Schritt mit der einzigen goldenen Aktion | Reihen: Hauptgeschichte (am Ende das Reisetagebuch), Saison, Minispiele |
 | Profil | Was kann diese Person? | Kopf mit einer Hauptaktion, drei Reihen Überblick, Partien, Üben | Karten: Spielstärke, Eröffnungen, Taktik, Endspiele, Verlauf, Erfolge |
@@ -581,7 +587,7 @@ Im GitHub-Lauf die vier Artefakte **design-…** herunterladen, entpacken und je
 
 ### Vorgaben und Lernpartien
 
-Vorgaben und Lernpartie stehen ausschließlich unter „Trainieren“ → „Frei üben“ (`vgCards`). Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheinen die vier direkten Möglichkeiten. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
+Vorgaben und Lernpartie stehen ausschließlich unter „Trainieren“ → „Übungspartien“ (`vgCards`). Bei einem gewählten, freigeschalteten Gegner mit mindestens 150 Elo Vorsprung erscheinen die vier direkten Möglichkeiten. Eigene Bots und externe Gegner sind ausgenommen. Die Spielauswahl bleibt auch nach einer Aktualisierung frei von Trainingsstufen. Erst nach Wahl von Farbe und Zeit und gegebenenfalls Bestätigung des Partieersatzes öffnet sich das Spielbrett. „Zur Spielauswahl“ führt zur normalen Auswahl mit der Möglichkeit, eine angefangene Partie fortzusetzen.
 
 ### 1.82 · Eine Hauptaufgabe je Ansicht
 

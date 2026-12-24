@@ -22,7 +22,7 @@ module.exports=async function train(browser,out){
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame'+(lang==='de'?'':'?lang='+lang));await p.locator('#tdgo').waitFor()
    // 1 · Ohne Daten: keine leere Reihe, die Lernprobe hat Vorrang, jede Karte sagt, worum es geht
    await train();await p.locator('#trainingFree').waitFor()
-   assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trLessons','trTactics','trBasics','trApply','trFree'])
+   assert.deepEqual(await p.locator('#trainingFree .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['trGames','trTactics','trPhases','trRules'])
    assert.equal(await p.locator('.trStart #lpProbe').count(),1);assert.equal(await p.locator('#lpProbe').count(),1)
    assert.ok(await p.locator('#today .tdCard').evaluateAll(c=>c.every(x=>x.querySelector('small')?.textContent.trim())))
    assert.deepEqual(await bad(),[],'Leer bei '+at);await shot('leer')
@@ -40,12 +40,13 @@ module.exports=async function train(browser,out){
    assert.deepEqual(await ids('trRepeat'),['line-0','study-hold','end-'+await p.evaluate(()=>ENDG[1].id)],'Nur Fälliges und mit Hilfe Gelöstes, das Dringendste steht oben')
    assert.equal(await p.locator('.trAdvice [data-td=line-1]').count(),1)
    if(lang==='de')assert.deepEqual([await small('line-0'),await small('study-hold')].map(t=>t.replace(/\s+/g,' ')),['Fällig: heute','Zuletzt: gestern'])
-   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['4','1030','2','3','5','8','12'])
+   assert.deepEqual(await p.locator('#today .tdBig b').allInnerTexts(),['12','1030','2','3','5','8','4'])
    assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.ok(await p.locator('.trMore #lpProbe').isVisible())
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung')
    assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
-   // Die drei Unterrichtsformen und beide Dreiergruppen stehen fest da
-   for(const [g,n] of [['trLessons',3],['trBasics',2],['trApply',3]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,n)=>e.classList.contains('tdFew')&&e.children.length===n&&e.scrollWidth<=e.clientWidth+1,n),g+' ohne Wischen bei '+at)
+   // Die acht festen Zugänge stehen vorn in ihrer Reihe, ohne Wischen
+   const fixed=async()=>{for(const [g,all] of [['trGames',['free-own','free-game','free-gegner']],['trPhases',['free-auto','free-endspiel']],['trRules',['lpStart','classRule','free-study']]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,all)=>{const box=e.getBoundingClientRect(),c=[...e.querySelectorAll('[data-td]')].slice(0,all.length);return c.map(x=>x.dataset.td).join()===all.join()&&c.every(x=>x.getBoundingClientRect().right<=Math.min(box.right,innerWidth)+1)},all),g+' ohne Wischen bei '+at)}
+   await fixed()
    // 3 · Jede Karte startet direkt, Zurück führt zur selben Karte an derselben Stelle
    for(const [id,want] of [['line-1',"view==='auto'&&OTRAIN?.name===REP[1].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"view==='gegner'"]]){
     await p.evaluate(()=>document.addEventListener('pointerdown',()=>{window.__y=scrollY},{capture:true,once:true}))
@@ -54,10 +55,12 @@ module.exports=async function train(browser,out){
     assert.equal(await p.evaluate(()=>document.activeElement.dataset.td),id,'Rückweg zu '+id+' bei '+at)
     assert.ok(Math.abs(await p.evaluate(()=>scrollY-window.__y))<=1,'Scrollstand nach '+id+' bei '+at)
    }
+   // Auch wenn freie Übungen dazukommen, bleiben die festen Zugänge ohne Wischen erreichbar.
+   await p.evaluate(()=>{window.co=[CO.id,ls.get('ot-coach','')];CO.id='theo';ls.set('ot-coach','theo');goTab('heute')});await train();assert.ok((await ids('trRules')).length>3);await fixed();await p.evaluate(()=>{CO.id=co[0];ls.set('ot-coach',co[1]);goTab('heute')});await train()
    // Frei üben: Vorschau und Aufgabe zeigen dieselbe Stellung. Zeitdruck verrät sie nicht vorab.
    await p.evaluate(()=>{HJ.s.elo=800;SP.c='vera';goTab('heute')});await train()
-   const free=await ids('trFree'),trip=free[0];assert.equal(free.filter(x=>/^trip-/.test(x)).length,4);assert.deepEqual(free.slice(4),['speed','clock','vg-n','vg-pp','vg-p','vg-learn'])
-   if(lang==='de')assert.equal(await p.locator('#trFree .tdGroupH small').innerText(),'ohne Wertung')
+   const all=await p.locator('#trainingFree [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),trip=all.find(x=>/^trip-/.test(x));assert.equal(all.filter(x=>/^trip-/.test(x)).length,4);assert.equal(new Set(all).size,all.length,'Nichts doppelt');assert.ok((await ids('trTactics')).includes('speed')&&(await ids('trPhases')).includes('clock'));assert.deepEqual(await ids('trOdds'),['vg-n','vg-pp','vg-p','vg-learn'])
+   if(lang==='de')assert.equal(await p.locator('#trOdds .tdGroupH small').innerText(),'ohne Wertung')
    assert.equal(await card('speed').locator('.mb').count(),0);assert.equal(await card('vg-n').locator('.mb').count(),1);assert.deepEqual(await bad(),[],'Frei üben bei '+at)
    const seen=await card(trip).locator('.mb b').count()
    for(const [id,want] of [[trip,"TC.p?.lp?.travel&&TC.state==='try'"],['speed',"!!TC.p?.lp?.pace"],['clock',"view==='endspiel'"]]){
