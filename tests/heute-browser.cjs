@@ -68,7 +68,8 @@ module.exports=async function today(browser,out){
    if(await shelf.evaluate(e=>e.scrollWidth>e.clientWidth+4)){
     await shelf.scrollIntoViewIfNeeded();const b=await shelf.boundingBox(),x=b.x+b.width*.7,y=b.y+60
     await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-90,y,{steps:6});await p.mouse.up();await p.waitForTimeout(60)
-    assert.ok(await left()>40,'Ziehen bewegt die Reihe');assert.ok(!await p.locator('#tdZoom').isVisible(),'Ziehen öffnet keine Karte')
+    // Je nach Datum stehen drei oder mehr Karten da. Ist wenig Platz zum Ziehen, muss sie bis ans Ende gehen.
+    const room=await shelf.evaluate(e=>e.scrollWidth-e.clientWidth);assert.ok(await left()>=Math.min(41,room-2),'Ziehen bewegt die Reihe');assert.ok(!await p.locator('#tdZoom').isVisible(),'Ziehen öffnet keine Karte')
     await shelf.evaluate(e=>{e.scrollLeft=0});await p.waitForTimeout(60)
     const next=p.locator('#tdBrief [data-shelf="1"]');if(await next.isVisible()){await next.click();await p.waitForFunction(()=>document.querySelector('#tdBrief .tdShelf').scrollLeft>40)}
     await p.evaluate(()=>tdListPaint());assert.ok(await left()>0,'Nachladen behält den Stand der Reihe')
