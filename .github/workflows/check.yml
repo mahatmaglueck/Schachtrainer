@@ -48,6 +48,7 @@ jobs:
         run: |
           pip install --quiet httpx==0.28.1 zstandard==0.23.0 chess==1.11.1
           python3 tests/gm_test.py
+          python3 tests/gm_positions_test.py
           php tests/gm-archive.php
       - name: Auffällige Züge nachprüfen, in Engine und Nextcloud gleich
         run: |

@@ -57,6 +57,25 @@ class GmController extends Controller {
 			'side' => $side, 'opening' => mb_substr($opening, 0, 120), 'year' => $year, 'speed' => $speed, 'sort' => $sort, 'up' => $up ? 1 : 0]));
 	}
 
+	/** Wie weit eine Eröffnung mit Partien von Großmeistern übereinstimmt. Ohne Engine oder Partien: nichts, kein Fehler. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm/line')]
+	public function line(string $moves = ''): JSONResponse {
+		$none = new JSONResponse(['ready' => false, 'plies' => [], 'games' => new \stdClass()]);
+		if (!$this->engine->configured() || !preg_match('/^[a-h][1-8][a-h][1-8][qrbn]?(,[a-h][1-8][a-h][1-8][qrbn]?){0,23}$/', $moves)) {
+			return $none;
+		}
+		[$code, $j] = $this->engine->call('GET', '/engine/v1/gm/line?' . http_build_query(['moves' => $moves]), null, 8);
+		return $code === 200 && isset($j['plies']) ? new JSONResponse($j) : $none;
+	}
+
+	/** Bilanz und Vorbildpartien zu einer Bauernstruktur. */
+	#[NoAdminRequired]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm/struct/{k}', requirements: ['k' => 'iso|carls|hang|hole|block'])]
+	public function struct(string $k): JSONResponse {
+		return $this->engine->configured() ? $this->answer('/struct/' . $k, 8) : new JSONResponse(['n' => 0, 'games' => []]);
+	}
+
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/gm/game/{gid}', requirements: ['gid' => '[A-Za-z0-9]{8}'])]
 	public function game(string $gid): JSONResponse {

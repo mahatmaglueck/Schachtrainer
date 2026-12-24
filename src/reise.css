@@ -554,6 +554,8 @@ body #preprow.mtBar[data-tools],body #playrow.row.mtBar[data-tools]{
 
 /* Seite mit Rückweg (33b-seite.js): dieselbe Fläche wie jeder Bereich, die Ansicht darunter bleibt stehen. */
 body.pgOn main>:not(.pg,.head,.cedw){display:none!important}.pg.hide,.pg.pgUnder,.cedw.pgWait{display:none!important}
+/* Vom Brett aus geöffnete Seiten haben kein Brett, also auch keinen Zen-Knopf. */
+body.pgOn #zentop{display:none}
 .pg{width:100%;min-width:0;padding-bottom:calc(var(--sp-1) * 12)}.pg .pgBack{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:44px;padding-left:0;background:none;color:var(--acc)}.pgBack .ic{width:20px;height:20px}.pgBack [data-symbol] .ic{transform:rotate(90deg)}
 .pgH{margin:var(--sp-2) 0 var(--sp-3);font:var(--fw-r) var(--fs-page)/1.2 var(--font-story)}.trDay:empty{display:none}.trDay{margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf)}.trDay p,.trDay ul{margin:var(--sp-1) 0 0}
 /* Profil (65-profil.js): drei Reihen mit Karten, für alle Personen gleich. */
@@ -659,3 +661,14 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 @media(max-width:560px){.miList li{grid-template-columns:88px minmax(0,1fr)}.miList .btn{grid-column:1/-1}}
 /* Feste Zugänge stehen vorn und sind ohne Wischen erreichbar: drei Karten nebeneinander, der Rest über die Pfeile */
 @media(max-width:780px){:is(#trPhases,#trRules) .tdShelf:not(.tdFew)>li{flex:0 0 calc((100% - 2*var(--sp-2))/3);min-width:0}}
+/* Ergebniskarte: Vergleich mit Großmeistern (48d-vorbild.js), leiser als der nächste Schritt */
+.geGm{display:flex;gap:var(--sp-3);background:var(--surf);border-radius:var(--r-l);padding:var(--sp-3)}.geGm>span .ic{width:24px;height:24px;color:var(--acc)}.geGm p{font-size:var(--fs-s)}.geGm .pvlink{display:inline-flex;align-items:center;gap:var(--sp-1);text-align:left;font-size:var(--fs-s)}.geGm .pvlink .ic{width:16px;height:16px;flex:none}
+/* Bauernstrukturen (66b-bauern.js) */
+.bsTop{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:var(--sp-4);align-items:center}.bsTop .tdArt{width:100%;height:auto;min-height:0;aspect-ratio:1;border-radius:var(--r-l);overflow:hidden}.bsTop p{margin:0}.bsTop small{display:block;margin-top:var(--sp-2);color:var(--mute);font-size:var(--fs-s)}
+.bsPlans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);margin-block:var(--sp-4)}.bsPlan{background:var(--card);border-radius:var(--r-l);padding:var(--sp-4);box-shadow:var(--sh-1)}.bsPlan h3{margin:0 0 var(--sp-2);font-size:var(--fs-m)}.bsPlan p{margin:0}
+.bsGames{list-style:none;margin:0 0 var(--sp-4);padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}.bsGames .btn{width:100%;min-height:52px;display:grid;gap:var(--sp-1);text-align:left;white-space:normal}.bsGames small{color:var(--mute);font-weight:var(--fw-r)}
+@media(max-width:560px){.bsTop{grid-template-columns:minmax(0,1fr)}.bsTop .tdArt{max-width:260px;margin-inline:auto}.bsPlans,.bsGames{grid-template-columns:minmax(0,1fr)}}
+/* Lernpfad (66c-lernpfad.js) */
+.lwSteps p{margin:var(--sp-1) 0 0}.lwSteps h3 svg,.lwAll svg{width:1em;height:1em;color:var(--ok);margin-right:var(--sp-1);vertical-align:-.1em}.lwSteps [aria-current]{outline:2px solid var(--gold);outline-offset:-2px}.lwAll{margin:var(--sp-3) 0 0;font-weight:var(--fw-b)}
+/* Grundsätze zu eigenen Fehlern (66d-grundsatz.js) */
+.grCo{margin-top:var(--sp-4)}.grCo p{margin:0}.miList .miGr{color:var(--ink)}

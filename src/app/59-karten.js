@@ -289,7 +289,8 @@ function lpBudget(tasks,first){
  const result=tasks.filter(t=>taken.has(t)).sort((a,b)=>Number(b.action==='again')-Number(a.action==='again')||Number(b.action==='lp')-Number(a.action==='lp'))
  return result.length?result:tasks.filter(t=>t.done)
 }
-function lpFree(id){
+// fit: Aufgaben nahe der belegten Spielstärke statt der leichtesten zuerst
+function lpFree(id,fit){
  const s=lpLoad(),day=hjToday()
  const excluded=new Set([...(s.probe?.finished?[]:s.probe?.cards||[]),...(tdPlan().P.tasks.find(t=>t.action==='lp')?.cards||[])].map(c=>c.key))
  const pool=LP_DECK[id].filter(r=>lpActive(id,r)&&!excluded.has(r[0]))
@@ -297,7 +298,8 @@ function lpFree(id){
  // Ein bereits in einem anderen Thema belegtes Motiv nur frei wiederholen.
  if(!rows.length)rows.push(...pool)
  const priority=r=>s.cards[r[0]]?.day===day?3:s.familiar?.[r[0]]?2:s.cards[r[0]]?.next<=day?0:s.cards[r[0]]?2:1
- rows.sort((a,b)=>priority(a)-priority(b)||a[3]-b[3])
+ const elo=fit&&((typeof strategyElo==='function'?strategyElo():null)??s.probe?.level),far=r=>elo?Math.abs(r[3]-elo):r[3]
+ rows.sort((a,b)=>priority(a)-priority(b)||far(a)-far(b))
  const cards=rows.slice(0,tdMethod().id==='erna'?1:3).map(r=>({id,key:r[0],free:true}))
  if(!cards.length){
   const task=tdPlan().tasks.find(t=>t.action==='lp'&&!t.done)

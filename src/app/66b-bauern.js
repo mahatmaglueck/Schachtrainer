@@ -1,0 +1,75 @@
+/* ================= Bauernstrukturen: der Plan fürs Mittelspiel =================
+   Fünf Strukturen, die aus den Eröffnungen der App entstehen. bsFind erkennt sie nach denselben Regeln wie structure in
+   engine/app/gm.py (gemeinsam geprüft mit tests/bauern-fixture.json). side ist, wem die Struktur gehört: der Isolani, die hängenden
+   Bauern, der Minderheitsangriff, das starke Feld, der Raum. Zahlen und Partien kommen aus Großmeisterpartien, sonst fehlen sie. */
+const BS=[
+ {k:'iso',fen:'r1bq1rk1/pp2bppp/2n1pn2/8/3P4/2NB1N2/PP3PPP/R1BQ1RK1',rep:0,skill:30},
+ {k:'hole',fen:'rn1q1rk1/1p2bppp/p2pbn2/4p3/4P3/1NN1BP2/PPPQ2PP/R3KB1R',rep:1,skill:45},
+ {k:'block',fen:'r1bq1rk1/ppp1n1pp/3p1n2/3Ppp2/2P1P3/2N2N2/PP2BPPP/R1BQ1RK1',rep:2,skill:45},
+ {k:'carls',fen:'r1bq1rk1/pp1nbppp/2p2n2/3p2B1/3P4/2NBP3/PPQ2PPP/R3K1NR',rep:3,skill:45},
+ {k:'hang',fen:'r2q1rk1/pb1nbppp/5n1p/2pp4/7B/2N1PN2/PP2BPPP/R2Q1RK1',rep:3,skill:30}
+]
+const BS_HELD=10
+function bsFind(fen){
+ const own=new Set(),foe=new Set()
+ fen.split(' ')[0].split('/').forEach((row,y)=>{let x=0;for(const c of row)if(+c)x+=+c;else{if(c==='P')own.add('abcdefgh'[x]+(8-y));if(c==='p')foe.add('abcdefgh'[x]+(8-y));x++}})
+ const flip=s=>new Set([...s].map(q=>q[0]+(9-q[1])))
+ for(const [side,a,b] of [['w',own,foe],['b',flip(foe),flip(own)]]){
+  const on=(s,f)=>[...s].some(q=>q[0]===f)
+  if(a.has('e4')&&a.has('d5')&&b.has('e5')&&b.has('d6'))return{k:'block',side}
+  if(a.has('e4')&&!on(a,'d')&&b.has('e5')&&b.has('d6')&&!on(b,'c'))return{k:'hole',side}
+  if(a.has('d4')&&(a.has('e3')||a.has('e2'))&&!on(a,'c')&&b.has('d5')&&(b.has('c6')||b.has('c7'))&&!on(b,'e'))return{k:'carls',side}
+  if(a.has('c4')&&a.has('d4')&&!on(a,'b')&&!on(a,'e')&&!on(b,'c')&&!on(b,'d'))return{k:'hang',side}
+  if(a.has('d4')&&!on(a,'c')&&!on(a,'e')&&!on(b,'d')&&(b.has('e6')||b.has('e7')||b.has('c6')||b.has('c7')))return{k:'iso',side}
+ }
+ return null
+}
+// Die Struktur, die am längsten am Stück stand, mindestens zehn Halbzüge. Sonst null.
+function bsHeld(g){
+ const x=new Chess(g.__start||START_FEN);let best=null,run=null
+ g.history({verbose:true}).forEach((m,i)=>{
+  x.move(m);const s=bsFind(x.fen()),id=s&&s.k+s.side
+  if(run?.id===id&&id)run.n++;else run=id?{id,...s,n:1,ply:i+1}:null
+  if(run&&run.n>=BS_HELD&&(!best||run.n>best.n))best={...run}
+ })
+ return best
+}
+const bsOf=k=>BS.find(b=>b.k===k)
+// Nach der Partie merken, wie oft und mit welchem Ergebnis. Grundlage für „In deinen Botpartien“.
+function bsCount(g,won){
+ const s=bsHeld(g);if(!s)return null
+ const c=(HJ.s.bs||={})[s.k]||={n:0,w:0};c.n++;if(won)c.w++
+ hjSave();return s
+}
+const BS_GM={}
+async function bsLoad(k){
+ if(!window.__NC||typeof api!=='function')return null
+ if(BS_GM[k]?.at>Date.now()-36e5)return BS_GM[k]
+ try{const r=await api('/api/gm/struct/'+k);return r?.n?BS_GM[k]={...r,at:Date.now()}:null}catch(e){stErr(e);return null}
+}
+const bsMine=k=>{const c=HJ.s.bs?.[k];return c?T('bs.mine',{n:c.n,w:c.w}):''}
+function bsPage(back=T('tab.train')){
+ const w=hjPage('bsW',esc(T('bs.t')),`<p class="hint">${esc(T('bs.why'))}</p><ul class="miList bsList">${BS.map(b=>`<li>${tdArt({fen:b.fen+' w - - 0 1'})}<div><h3>${esc(T('bs.'+b.k))}</h3><small>${esc(T('bs.from',{o:trRaw(REP[b.rep].line.name)}))}</small>${bsMine(b.k)?`<small>${esc(bsMine(b.k))}</small>`:''}</div><button type="button" class="btn" data-bs="${b.k}" aria-label="${esc(T('bs.plan')+': '+T('bs.'+b.k))}">${esc(T('bs.plan'))}</button></li>`).join('')}</ul>`,null,back)
+ w.querySelectorAll('[data-bs]').forEach(b=>b.onclick=()=>bsOpen(b.dataset.bs))
+}
+/* Eine Struktur: Stellung, Kennzeichen, je ein Plan für beide Seiten, dann Bilanz und Partien. home: wohin eine nachgespielte Partie zurückführt, done: nach dem Schließen. */
+async function bsOpen(k,{back=T('bs.t'),home=null,done=null}={}){
+ const b=bsOf(k)
+ const box=(own,h)=>`<section class="bsPlan"><h3>${esc(h)}</h3><p>${esc(T('bs.'+k+(own?'.own':'.foe')))}</p></section>`
+ const w=hjPage('bsOne',esc(T('bs.'+k)),`<div class="bsTop">${tdArt({fen:b.fen+' w - - 0 1'})}<div><p>${esc(T('bs.'+k+'.is'))}</p>${bsMine(k)?`<small>${esc(bsMine(k))}</small>`:''}</div></div>
+ <div class="bsPlans">${box(true,T('bs.'+k+'.a'))}${box(false,T('bs.'+k+'.b'))}</div><div id="bsGm" aria-live="polite"></div>
+ <button type="button" class="btn pri" id="bsGo">${esc(T('bs.train',{t:T(LP_SKILLS[b.skill-1].label)}))}</button>`,done,back)
+ w.querySelector('#bsGo').onclick=()=>{pgClear();TR.back={td:'bauern',y:0};trainingLaunch({go:()=>lpFree(b.skill,true)})}
+ lwRead(k)
+ const r=await bsLoad(k),el=w.querySelector('#bsGm')
+ if(!r||!el?.isConnected)return
+ const pct=Math.round(r.won/r.n*100),draw=Math.round(r.drawn/r.n*100)
+ el.innerHTML=`<p>${esc(T('bs.gm',{n:Number(r.n).toLocaleString(LANG||'de'),a:T('bs.'+k+'.a'),w:pct,d:draw,l:100-pct-draw}))}</p><ul class="bsGames">${r.games.map((g,i)=>`<li><button type="button" class="btn" data-bsg="${i}"><b>${esc(vbName(g.white)+' – '+vbName(g.black))}</b><small>${esc([g.result.replace(/1\/2/g,'½'),String(g.date||'').slice(0,4),T('bs.won',{a:T('bs.'+k+(g.own?'.a':'.b'))})].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>`
+ el.querySelectorAll('[data-bsg]').forEach(x=>x.onclick=()=>bsGame(r.games[+x.dataset.bsg],k,home))
+}
+async function bsGame(g,k,home){
+ try{
+  const d=await api('/api/gm/game/'+g.id);pgClear()
+  await gmPlay(d,{gid:g.id,side:g.own?g.side:g.side==='w'?'b':'w',label:home?T('gmv.back'):T('bs.'+k),back:home||(()=>{TR.back={td:'bauern',y:0};goTab('train');bsPage();bsOpen(k)})})
+ }catch(e){stErr(e);hjToast(T('find.err'),'')}
+}

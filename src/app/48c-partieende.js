@@ -28,9 +28,13 @@ function geNote(t,b){
  try{return ce.apply(this,arguments)}finally{
   const notes=GE.notes,me=side==='w'?'1-0':'0-1',res=hjEloRes()
   GE.notes=null
-  g.__end={c:curChar(),won:res===me,draw:res==='1/2-1/2',exam,fact:geFact(),notes:notes.map(x=>x.t).filter(Boolean),elo:notes.map(x=>x.elo).find(Boolean)||'',why:PG.over?.why||(g.in_checkmate()?'mate':'')}
+  if(!g.__start&&!exam)try{g.__bs=bsCount(g,res===me)}catch(e){stErr(e)}
+  let gr={top:[],kept:null}
+  if(!exam&&coachOn()&&!g.__start)try{gr=grEnd(g)}catch(e){stErr(e)}
+  g.__end={c:curChar(),won:res===me,draw:res==='1/2-1/2',exam,gr:gr.top,fact:gr.top.length?grFact(gr.top):geFact(),notes:[...notes.map(x=>x.t).filter(Boolean),...(gr.kept!=null?[T('gr.kept',{r:grText(gr.kept)})]:[])],elo:notes.map(x=>x.elo).find(Boolean)||'',why:PG.over?.why||(g.in_checkmate()?'mate':'')}
   // In der Prüfung spricht der Prüfer weiter in seiner Sprechblase.
   if(!exam)coSay('')
+  vbLoad(g,side)
   draw();spSay([T('today.game',{n:g.__end.c.n}),geResult(g.__end)].join(': '))
  }
 }}
@@ -42,6 +46,7 @@ function geSteps(g){
  const again={t:T('ge.again'),go:()=>step?hjDuel(step):spStart(e.c,ls.get('ot-ngcol','w'),CK.tc,g.__odds||(g.__learn?'learn':undefined))}
  if(e.exam)return{gold:null,more:look?[look]:[]}
  if(g.__story&&done)return{gold:{t:T('ge.story'),go:()=>hjStory(g.__story)},more:look?[look]:[]}
+ if(e.gr?.length)out.push({t:T('gr.train'),go:()=>grPage(e.gr[0].i,T('gmv.back'))})
  if(look)out.push(again)
  if(!e.won&&!g.__start&&e.c.id!=='schatten')out.push({t:stT(['Gegen {n} trainieren','Train against {n}']).replace('{n}',e.c.n),go:()=>gtOpenFor(e.c)})
  if(g.__story)out.push({t:T('today.tostory'),go:()=>hjStory(g.__story)})
@@ -54,15 +59,21 @@ function gePaint(){
  if(!e)return
  const {gold,more}=geSteps(g),list=[...(gold?[gold]:[]),...more],n=Math.ceil(g.history().length/2)
  const why={mate:trRaw('Matt'),resign:trRaw('Partie aufgegeben'),agreed:trRaw('Remis vereinbart'),time:T('ge.time')}[e.why]
- const ask=gold&&!(g.__story&&gold.t===T('ge.story'))&&g.history().length>=4?T(e.won?'ge.q.won':e.draw?'ge.q.draw':'ge.q.lost'):''
+ // Ein genannter Grundsatz beantwortet die Frage schon. Bei zweien weicht auch der Spruch, damit Gold ohne Scrollen sichtbar bleibt.
+ const said=e.gr?.length||0
+ const ask=!said&&gold&&!(g.__story&&gold.t===T('ge.story'))&&g.history().length>=4?T(e.won?'ge.q.won':e.draw?'ge.q.draw':'ge.q.lost'):''
  const word=[e.fact,ask].filter(Boolean).join(' '),co=coach()
  $('otext').innerHTML=`<section class="geCard" aria-labelledby="geH"><div class="geTop">${tdArt(geArt(e.c,e.won,e.draw))}<div><small>${esc(T('today.game',{n:e.c.n}))}</small><h3 id="geH">${esc(geResult(e))}</h3>
- <p class="geSub">${[why,T('ge.moves',{n}),e.elo.replace(/ /g,'\u00a0')].filter(Boolean).map(esc).join(' · ')}</p>${SP.say?`<q>${esc(SP.say)}</q>`:''}</div></div>
+ <p class="geSub">${[why,T('ge.moves',{n}),e.elo.replace(/ /g,'\u00a0')].filter(Boolean).map(esc).join(' · ')}</p>${SP.say&&said<2?`<q>${esc(SP.say)}</q>`:''}</div></div>
  ${e.notes.length?`<ul class="geNotes">${e.notes.map(t=>{const L=icLead(t);return`<li>${L.ic||icon('check')} <span>${esc(L.t)}</span></li>`}).join('')}</ul>`:''}
  ${e.exam||!(g.__say||word)?'':`<div class="geCo">${g.__say||coachOn()?`<span class="geFace" role="img" aria-label="${esc(co.n)}"${hjAv(co.id)}></span>`:''}<p>${g.__say?esc(g.__say)+' ':''}${word?`<b>${esc(word)}</b>`:''}</p></div>`}
  <div class="geGo">${list.map((x,i)=>`<button type="button" class="btn${gold&&!i?' pri':''}" data-ge="${i}">${esc(x.t)}</button>`).join('')}</div>
+ ${vbHTML(g)}
+ ${g.__bs?`<div class="geGm"><span aria-hidden="true">${icon('pawn')}</span><div><p>${esc(T('bs.end',{s:T('bs.'+g.__bs.k)}))}</p><button type="button" class="pvlink" id="geBs">${esc(T('bs.plan'))} ${icon('chevron','tdRight')}</button></div></div>`:''}
  ${SAMPLE?`<button type="button" class="pvlink geChat">${icon('message')} ${esc(trRaw('Trainer fragen'))}</button>`:''}</section>`
  $('otext').querySelectorAll('[data-ge]').forEach(b=>b.onclick=()=>list[+b.dataset.ge].go())
+ if($('geBs'))$('geBs').onclick=()=>bsOpen(g.__bs.k,{back:T('gmv.back'),home:vbBack(g,'#geBs')})
+ if($('vbGame'))$('vbGame').onclick=()=>vbOpen(g)
  const chat=$('otext').querySelector('.geChat');if(chat)chat.onclick=()=>coChat()
 }
 {const d0=draw;draw=function(){const r=d0.apply(this,arguments);try{gePaint()}catch(e){stErr(e)}return r}}

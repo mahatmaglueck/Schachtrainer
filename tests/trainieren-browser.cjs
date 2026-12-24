@@ -44,8 +44,8 @@ module.exports=async function train(browser,out){
    assert.equal(await p.locator('.trStart #lpProbe').count(),0,'Fälliges geht vor');assert.ok(await p.locator('.trMore #lpProbe').isVisible())
    assert.equal(await p.locator('#today .btn.pri').count(),1,'Genau eine Empfehlung')
    assert.deepEqual(await bad(),[],'Voll bei '+at);await shot('voll')
-   // Die acht festen Zugänge stehen vorn in ihrer Reihe, ohne Wischen
-   const fixed=async()=>{for(const [g,all] of [['trGames',['free-own','free-game','free-gegner']],['trPhases',['free-auto','free-endspiel']],['trRules',['lpStart','classRule','free-study']]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,all)=>{const box=e.getBoundingClientRect(),c=[...e.querySelectorAll('[data-td]')].slice(0,all.length);return c.map(x=>x.dataset.td).join()===all.join()&&c.every(x=>x.getBoundingClientRect().right<=Math.min(box.right,innerWidth)+1)},all),g+' ohne Wischen bei '+at)}
+   // Die neun festen Zugänge stehen vorn in ihrer Reihe, ohne Wischen
+   const fixed=async()=>{for(const [g,all] of [['trGames',['free-own','free-game','free-gegner']],['trPhases',['free-auto','free-endspiel','lernpfad']],['trRules',['lpStart','classRule','free-study']]])assert.ok(await p.locator('#'+g+' .tdShelf').evaluate((e,all)=>{const box=e.getBoundingClientRect(),c=[...e.querySelectorAll('[data-td]')].slice(0,all.length);return c.map(x=>x.dataset.td).join()===all.join()&&c.every(x=>x.getBoundingClientRect().right<=Math.min(box.right,innerWidth)+1)},all),g+' ohne Wischen bei '+at)}
    await fixed()
    // 3 · Jede Karte startet direkt, Zurück führt zur selben Karte an derselben Stelle
    for(const [id,want] of [['line-1',"view==='auto'&&OTRAIN?.name===REP[1].line.name"],['study-hold',"view==='study'&&STUDY.kind==='review'"],['classRule',"TC.p?.lp?.rule!=null"],['free-endspiel',"view==='endspiel'"],['free-gegner',"view==='gegner'"]]){

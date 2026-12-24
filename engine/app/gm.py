@@ -8,6 +8,7 @@ Fertige Monate sind vermerkt, der nächste Lauf macht dort weiter.
 """
 import asyncio
 import fcntl
+import hashlib
 import io
 import json
 import math
@@ -29,6 +30,10 @@ UA = "Schachtrainer-Engine (https://github.com/mahatmaglueck/Schachtrainer)"
 WEEK = 7 * 86400
 TITLE_MONTHS = 3  # So viele Partiedateien ersetzen die FIDE-Liste, wenn nur Spieler gefragt sind.
 PAGE = 30
+POS_PLIES = 24   # So weit reicht das Verzeichnis nach Stellung. Danach kommen kaum noch gleiche Stellungen vor.
+POS_FULL = 70    # So weit wird nach Bauernstrukturen gesucht.
+STRUCT_HELD = 10 # So viele Halbzüge muss eine Struktur stehen, damit sie die Partie prägt.
+POS_LOSS = 80    # Verschlechtert ein Zug die Stellung um mehr Hundertstel Bauern, dient er nicht als Vorbild.
 SOURCE = {"players": "FIDE", "games": "Lichess Broadcasts", "license": "CC BY-SA 4.0",
           "url": "https://database.lichess.org/#broadcasts"}
 
@@ -41,6 +46,9 @@ CREATE INDEX IF NOT EXISTS gm_white ON gm_games(white, date);
 CREATE INDEX IF NOT EXISTS gm_black ON gm_games(black, date);
 CREATE TABLE IF NOT EXISTS gm_months(month TEXT PRIMARY KEY, games INTEGER, at INTEGER);
 CREATE TABLE IF NOT EXISTS gm_meta(k TEXT PRIMARY KEY, v TEXT);
+CREATE TABLE IF NOT EXISTS gm_pos(h INTEGER, mv TEXT, n INTEGER, gid TEXT, elo INTEGER, PRIMARY KEY(h, mv)) WITHOUT ROWID;
+CREATE TABLE IF NOT EXISTS gm_struct(k TEXT, side TEXT, gid TEXT, elo INTEGER, ply INTEGER, res TEXT, PRIMARY KEY(k, gid)) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS gm_struct_elo ON gm_struct(k, elo);
 """
 # Übertragungen von Online-Turnieren erkennt man nur am Namen.
 ONLINE = re.compile(r"\bonline\b|titled (tuesday|arena|cup)|chess\.com|chess24|lichess|champions chess tour|speed chess|\b(chess ?)?960\b|"
@@ -264,6 +272,154 @@ def load_month(c, path, month, gms):
     return n
 
 
+# ---------------- Verzeichnis nach Stellung ----------------
+def pos_key(board):
+    """Schlüssel einer Stellung, unabhängig von der Zugfolge dorthin. 64 Bit mit Vorzeichen, passend für SQLite."""
+    return int.from_bytes(hashlib.blake2b(board.epd().encode(), digest_size=8).digest(), "big", signed=True)
+
+
+def loss(evals, i):
+    """Um wie viele Hundertstel Bauern der Halbzug i die Lage des Ziehenden verschlechtert hat. None ohne Bewertung."""
+    a, b = (evals[i - 1] if i else 20), evals[i]
+    if not isinstance(a, int) or not isinstance(b, int):
+        return None
+    return a - b if i % 2 == 0 else b - a
+
+
+FILES = [0x0101010101010101 << f for f in range(8)]
+
+
+def structure(white, black):
+    """Bauernstruktur aus zwei Bitfeldern (a1 ist Bit 0). Ergebnis (Schlüssel, Seite) oder None.
+
+    Dieselben Regeln wie bsFind in src/app/66b-bauern.js, gemeinsam geprüft mit tests/bauern-fixture.json.
+    Die Seite ist die, der die Struktur gehört: der Isolani, die hängenden Bauern, der Minderheitsangriff, das starke Feld, der Raum.
+    """
+    flip = lambda b: int.from_bytes(b.to_bytes(8, "little"), "big")
+    for side, own, foe in (("w", white, black), ("b", flip(black), flip(white))):
+        at = lambda b, s: bool(b >> ((ord(s[0]) - 97) + 8 * (int(s[1]) - 1)) & 1)
+        on = lambda b, f: bool(b & FILES[ord(f) - 97])
+        if at(own, "e4") and at(own, "d5") and at(foe, "e5") and at(foe, "d6"):
+            return "block", side
+        if at(own, "e4") and not on(own, "d") and at(foe, "e5") and at(foe, "d6") and not on(foe, "c"):
+            return "hole", side
+        if at(own, "d4") and (at(own, "e3") or at(own, "e2")) and not on(own, "c") and at(foe, "d5") and (at(foe, "c6") or at(foe, "c7")) \
+                and not on(foe, "e"):
+            return "carls", side
+        if at(own, "c4") and at(own, "d4") and not on(own, "b") and not on(own, "e") and not on(foe, "c") and not on(foe, "d"):
+            return "hang", side
+        if at(own, "d4") and not on(own, "c") and not on(own, "e") and not on(foe, "d") and (at(foe, "e6") or at(foe, "e7") or at(foe, "c6") or at(foe, "c7")):
+            return "iso", side
+    return None
+
+
+def held(marks):
+    """Die am längsten durchgehend stehende Struktur: (Schlüssel, Seite, erster Halbzug) oder None."""
+    best, i = None, 0
+    while i < len(marks):
+        j = i
+        while j < len(marks) and marks[j] == marks[i]:
+            j += 1
+        if marks[i] and j - i >= STRUCT_HELD and (not best or j - i > best[1] - best[0]):
+            best = (i, j)
+        i = j
+    return (*marks[best[0]], best[0] + 1) if best else None
+
+
+def index_positions(c, limit=None):
+    """Trägt neue Partien ins Verzeichnis ein. Nur Züge von Großmeistern, ohne Blitz und ohne grobe Fehler.
+
+    Merkt sich nach jedem Stapel, wie weit es war. Ein Abbruch schadet deshalb nicht, und ein älterer Bestand holt auf.
+    """
+    import chess
+    gms = {r["id"] for r in c.execute("SELECT id FROM gm_players")}
+    at, seen = num((c.execute("SELECT v FROM gm_meta WHERE k='pos_at'").fetchone() or {"v": 0})["v"]), 0
+    while limit is None or seen < limit:
+        rows = c.execute("SELECT rowid AS i, id, white, black, we, be, speed, result, data FROM gm_games WHERE rowid>? ORDER BY rowid LIMIT 1000",
+                         (at,)).fetchall()
+        if not rows:
+            break
+        found, shapes = {}, []
+        for r in rows:
+            at, seen = r["i"], seen + 1
+            if r["speed"] == "blitz":
+                continue
+            d = json.loads(zlib.decompress(r["data"]))
+            evals, board, elo, marks = d.get("evals"), chess.Board(), num(r["we"]) + num(r["be"]), []
+            for i, san in enumerate(d["san"].split()[:POS_FULL]):
+                try:
+                    move = board.parse_san(san)
+                except ValueError:
+                    break
+                if i < POS_PLIES and r["white" if i % 2 == 0 else "black"] in gms and not (evals and (loss(evals, i) or 0) > POS_LOSS):
+                    k = (pos_key(board), move.uci())
+                    n, gid, best = found.get(k, (0, "", -1))
+                    found[k] = (n + 1, r["id"], elo) if elo > best else (n + 1, gid, best)
+                board.push(move)
+                pawns = board.pawns
+                marks.append(structure(pawns & board.occupied_co[chess.WHITE], pawns & board.occupied_co[chess.BLACK]))
+            # Vorbilder: klassische Partien, in denen beide Großmeister sind
+            shape = held(marks) if r["speed"] == "classical" and r["white"] in gms and r["black"] in gms else None
+            if shape:
+                shapes.append((shape[0], shape[1], r["id"], elo, shape[2], r["result"]))
+        c.executemany("INSERT OR REPLACE INTO gm_struct VALUES(?,?,?,?,?,?)", shapes)
+        c.executemany("INSERT INTO gm_pos VALUES(?,?,?,?,?) ON CONFLICT(h, mv) DO UPDATE SET n=n+excluded.n, "
+                      "gid=CASE WHEN excluded.elo>elo THEN excluded.gid ELSE gid END, elo=MAX(elo, excluded.elo)",
+                      [(h, mv, n, gid, elo) for (h, mv), (n, gid, elo) in found.items()])
+        meta(c, pos_at=at)
+        c.commit()
+    return seen
+
+
+def line(moves):
+    """Vergleicht eine Zugfolge mit den Partien der Großmeister. Je Halbzug: wie viele Großmeister hier zogen, der eigene
+    Zug und der häufigste, dazu je eine Partie als Beleg. Endet an der ersten Stellung, die kein Großmeister kennt."""
+    import chess
+    board, out = chess.Board(), []
+    with db() as c:
+        for uci in moves[:POS_PLIES]:
+            try:
+                move = chess.Move.from_uci(uci)
+            except ValueError:
+                break
+            if move not in board.legal_moves:
+                break
+            rows = c.execute("SELECT mv, n, gid FROM gm_pos WHERE h=? ORDER BY n DESC, elo DESC, mv", (pos_key(board),)).fetchall()
+            if not rows:
+                break
+            own = next((r for r in rows if r["mv"] == uci), None)
+            out.append({"n": sum(r["n"] for r in rows), "own": own["n"] if own else 0, "top": rows[0]["mv"], "topn": rows[0]["n"],
+                        "san": board.san(chess.Move.from_uci(rows[0]["mv"])), "gid": rows[0]["gid"], "owngid": own["gid"] if own else ""})
+            board.push(move)
+        ids = {x[k] for x in out for k in ("gid", "owngid") if x[k]}
+        rows = c.execute(f"SELECT * FROM gm_games WHERE id IN ({','.join('?' * len(ids))})", list(ids)).fetchall() if ids else []
+        gms = {r["id"] for r in c.execute(f"SELECT id FROM gm_players WHERE id IN ({','.join('?' * (2 * len(rows)))})",
+                                          [r[k] for r in rows for k in ("white", "black")])} if rows else set()
+        ready = c.execute("SELECT 1 FROM gm_pos LIMIT 1").fetchone() is not None
+    return {"ready": ready, "plies": out, "games": {r["id"]: {**row(r), "gm": [r["white"] in gms, r["black"] in gms]} for r in rows}, "source": SOURCE}
+
+
+def struct(k):
+    """Bilanz einer Bauernstruktur und je zwei starke Partien, in denen die eine und die andere Seite gewann."""
+    with db() as c:
+        win = "(res='1-0' AND side='w' OR res='0-1' AND side='b')"
+        n = c.execute(f"SELECT COUNT(*) AS n, SUM({win}) AS w, SUM(res='1/2-1/2') AS d FROM gm_struct WHERE k=?", (k,)).fetchone()
+        out = {"n": n["n"], "won": n["w"] or 0, "drawn": n["d"] or 0, "games": [], "source": SOURCE}
+        for won, sql in ((True, win), (False, f"NOT {win} AND res!='1/2-1/2'")):
+            for s in c.execute(f"SELECT * FROM gm_struct WHERE k=? AND {sql} ORDER BY elo DESC, gid LIMIT 2", (k,)).fetchall():
+                g = c.execute("SELECT * FROM gm_games WHERE id=?", (s["gid"],)).fetchone()
+                if g:
+                    out["games"].append({**row(g), "own": won, "side": s["side"], "ply": s["ply"]})
+    return out
+
+
+def pos_behind():
+    """Gibt es Partien, die noch nicht im Verzeichnis stehen? Nach einem Update der App ist das der ganze Bestand."""
+    with db() as c:
+        at = c.execute("SELECT v FROM gm_meta WHERE k='pos_at'").fetchone()
+        return (c.execute("SELECT MAX(rowid) FROM gm_games").fetchone()[0] or 0) > num(at["v"] if at else 0)
+
+
 def lock():
     """Nur ein Ladevorgang zur gleichen Zeit, auch wenn jemand gm.py im Container von Hand startet."""
     f = open(GM_DB + ".lock", "w")
@@ -317,6 +473,9 @@ def update(players_only=False):
                 if own:
                     gms |= load_titles(c, tmp)
                 load_month(c, tmp, month, gms)
+                index_positions(c)
+            meta(c, msg="Stellungen werden geordnet …")
+            index_positions(c)
         meta(c, progress=100, msg="fertig", checked=int(time.time()))
     except Exception as e:  # Fehler sichtbar machen, fertige Monate bleiben nutzbar
         meta(c, error=f"{type(e).__name__}: {str(e)[:200]}", msg="Laden unterbrochen", checked=int(time.time()))
@@ -347,6 +506,13 @@ async def start(players_only=False):
         PROC = await asyncio.create_subprocess_exec(sys.executable, os.path.abspath(__file__), *(["players"] if players_only else []))
         asyncio.create_task(PROC.wait())
     return status()
+
+
+async def start_index():
+    """Ordnet einen vorhandenen Bestand nach Stellung, ohne etwas zu laden."""
+    global PROC
+    PROC = await asyncio.create_subprocess_exec(sys.executable, os.path.abspath(__file__), "index")
+    asyncio.create_task(PROC.wait())
 
 
 def status():
@@ -629,6 +795,18 @@ def setup(app, prefix, auth):
         await refresh()
         return await asyncio.to_thread(directory, q[:60], fed[:3], offset, {num(x) for x in ids.split(",")[:300]} if ids else None)
 
+    @app.get(prefix + "/gm/line")
+    async def gm_line(request: Request, moves: str = ""):
+        auth(request)
+        if not running() and await asyncio.to_thread(pos_behind):
+            await start_index()
+        return await asyncio.to_thread(line, moves.split(",") if moves else [])
+
+    @app.get(prefix + "/gm/struct/{k}")
+    async def gm_struct(k: str, request: Request):
+        auth(request)
+        return await asyncio.to_thread(struct, k[:8])
+
     @app.get(prefix + "/gm/game/{gid}")
     async def gm_game(gid: str, request: Request):
         auth(request)
@@ -652,4 +830,10 @@ def setup(app, prefix, auth):
 
 
 if __name__ == "__main__":
-    update("players" in sys.argv[1:])
+    if "index" in sys.argv[1:]:
+        held = lock()
+        if held:
+            with db() as c:
+                index_positions(c)
+    else:
+        update("players" in sys.argv[1:])
