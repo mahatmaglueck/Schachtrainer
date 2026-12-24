@@ -1,7 +1,7 @@
 # Questbilder
 
 Ein Bild je Szene. Der Dateiname ist die Kennung der Szene im Code. Nach einer Änderung `python3 src/build.py` ausführen, der Build kopiert die Bilder nach `img/hero/`.
-Maß für neue Bilder: 1000 × 667 Pixel. Die Szenen der Saison-Artikel (`nz`, `ny`, `nd`, `nj`) sind Platzhalter aus `tools/saisonbilder.cjs`, die Vorlagen für die endgültigen Bilder stehen in [saison-prompts.md](saison-prompts.md). Szenen ohne eigenes Bild zeigen das ihres Kapitels.
+Maß für neue Bilder: 1000 × 667 Pixel. Ein Beispiel für passende Bild-Prompts: [saison-prompts.md](saison-prompts.md). Szenen ohne eigenes Bild zeigen das ihres Kapitels.
 
 | Bild | Datei | Szene | Kapitel |
 |---|---|---|---|

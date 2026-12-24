@@ -1,6 +1,6 @@
 # Bild-Prompts für die Saison-Artikel (Gemini)
 
-Die acht Bilder `nz1`, `nz2`, `ny1`, `ny2`, `nd1`, `nd2`, `nj1`, `nj2` sind Platzhalter. Fertige Bilder: Querformat 3:2, 1000 × 667 Pixel, gleicher Dateiname.
+So entstanden die acht Bilder `nz1`, `nz2`, `ny1`, `ny2`, `nd1`, `nd2`, `nj1`, `nj2`. Der Stil-Text passt auch für weitere Szenen. Fertige Bilder: Querformat 3:2, 1000 × 667 Pixel.
 
 Vorgehen: Zuerst `figuren.jpg` und `nb1.jpg` hochladen, für Ben, Mira und Vera zusätzlich ihr Porträt aus `figuren/`. Dann den Stil-Text senden, danach je Bild einen Szenen-Text.
 

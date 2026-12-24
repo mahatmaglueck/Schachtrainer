@@ -18,7 +18,7 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | Nr. | Aufgabe | Fertig heißt |
 |---|---|---|
 | 1 | Paket unter 30 MiB bringen. So viel nimmt der Nextcloud App Store an (`MAX_DOWNLOAD_SIZE`), mit allen Aufnahmen sind es rund 50 MiB | Release-Archiv unter 30 MiB, Stimmen trotzdem hörbar |
-| 2 | Endgültige Bilder für die Saison-Artikel ([Vorlagen](../quests/saison-prompts.md)) | Acht Bilder im Stil der App, 1000 × 667 |
+| ✓ 2 | Endgültige Bilder für die Saison-Artikel ([Vorlagen](../quests/saison-prompts.md)) | Acht Bilder im Stil der App, 1000 × 667 |
 | 3 | Geräusche für die Saison-Artikel aufnehmen (Freigabe „Sound Effects“ am ElevenLabs-Schlüssel nötig) | Acht Absätze `…-ton` aufgenommen |
 | 4 | Update auf einem echten Server mit App und Engine durchspielen, auch die Nachholung der Großmeister-Strukturen | Ohne Fehler im Protokoll, alter Lernstand erhalten |
 | 5 | Auf echten Geräten ausprobieren: iPhone, Android, Tablet, Rechner | Partie, Aufgabe, Reise und Stimme laufen |
