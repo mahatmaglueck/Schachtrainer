@@ -23,11 +23,13 @@ async function one(browser,out,width,height,theme,lang){
  const end=(res='0-1')=>p.evaluate(res=>{PG.over={res,why:'resign'};finishTrainerGame()},res),card=()=>p.waitForFunction(()=>!!document.querySelector('.geCard')),settled=async n=>{for(let i=0;i<100&&asked.length<n;i++)await p.waitForTimeout(20);await p.waitForTimeout(120)}
  const fits=async()=>{assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Passt bei '+at);assert.doesNotMatch(await p.locator('.geCard').innerText(),/\bgmv\.|\{\w\}|undefined/,at)}
  const fitsBoard=async()=>assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'Trainer passt bei '+at)
+ // Der Vergleich ist da, aber zugeklappt: Erst ein Tipp auf „Mehr zu dieser Partie“ zeigt ihn.
+ const more=async()=>{const b=p.locator('#geMore');await box.waitFor({state:'attached'});assert.equal(await box.isVisible(),false);assert.equal(await b.getAttribute('aria-expanded'),'false');await b.click();assert.equal(await b.getAttribute('aria-expanded'),'true');assert.equal(await p.evaluate(()=>document.activeElement.id),'geMore')}
  const LINE='1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. h3 Nf6'
  return async()=>{try{
   answer={ready:true,plies:ITAL,games:{carlcaru:G('carlcaru','Carlsen, Magnus','Caruana, Fabiano'),italgame:G('italgame','Anand, V','Gukesh, D')}}
   // 1 · Während der Partie wird nichts gefragt und nichts gezeigt. Danach: Lob, die Abweichung ohne Urteil, ein Beleg.
-  await play(LINE);await p.waitForTimeout(150);assert.equal(asked.length,0,'Keine Hilfe während der Partie');assert.equal(await box.count(),0);await end();await card();await box.waitFor()
+  await play(LINE);await p.waitForTimeout(150);assert.equal(asked.length,0,'Keine Hilfe während der Partie');assert.equal(await box.count(),0);await end();await card();await more();await box.waitFor()
   assert.equal(asked[0],'e2e4,e7e5,g1f3,b8c6,f1c4,f8c5,h2h3,g8f6');const m=await p.evaluate(()=>[de('c3'),de('h3')]);const text=await box.locator('p').innerText()
   assert.equal(text,await T('gmv.like',{n:3})+' '+await T('gmv.here',{n:4,a:19,b:38,m:m[0],own:m[1]}));assert.match(await p.locator('#vbGame').innerText(),/Carlsen – Caruana, 2024/);await fits();await shot('karte')
   // Der goldene Schritt bleibt der einzige und steht darüber.
@@ -38,7 +40,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.locator('[data-ge="0"]').click();await p.waitForFunction(()=>view==='game')
   // 3 · Schwarz: gezählt werden nur die eigenen Züge, das Lob nennt den eigenen letzten.
   answer={ready:true,plies:[P(9,9,'e2e4','e4',9),P(9,9,'e7e5','e5',9),P(9,9,'g1f3','Nf3',9),P(9,8,'b8c6','Nc6',8),P(9,0,'f1b5','Bb5',9),P(9,7,'f8c5','Bc5',7)],games:{italgame:G('italgame','Anand, V','Gukesh, D')}}
-  await play(LINE,'b');await end('1-0');await card();await box.waitFor();assert.equal(await box.locator('p').innerText(),await T('gmv.like',{n:3}));assert.match(await p.locator('#vbGame').innerText(),/Anand – Gukesh/)
+  await play(LINE,'b');await end('1-0');await card();await more();await box.waitFor();assert.equal(await box.locator('p').innerText(),await T('gmv.like',{n:3}));assert.match(await p.locator('#vbGame').innerText(),/Anand – Gukesh/)
   // 4 · Zu wenig Belege, keine Partien geladen, Fehler: Der Platz bleibt leer, die Karte vollständig.
   let n=asked.length
   for(const a of [{ready:true,plies:[P(9,9,'e2e4','e4',9),P(9,9,'e7e5','e5',9),P(4,0,'f1c4','Bc4',4)],games:{}},{ready:true,plies:[P(9,2,'d2d4','d4',2)],games:{}},{ready:true,plies:ITAL.slice(0,4),games:{}},{ready:false,plies:[],games:{}},500]){answer=a;await play(LINE);await end();await card();await settled(++n);assert.equal(await box.count(),0,JSON.stringify(a).slice(0,60));assert.equal(await p.locator('.geCard .btn.pri').count(),1)}

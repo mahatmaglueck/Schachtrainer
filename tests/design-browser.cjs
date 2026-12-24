@@ -6,7 +6,7 @@ const {pick}=require('./gruppen.cjs')
 // node tests/design-browser.cjs [Ordner] [--teil 2/4]
 const args=process.argv.slice(2),at=args.indexOf('--teil'),part=at<0?null:args.splice(at,2)[1]??'fehlt'
 const out=path.resolve(args[0]||'design-report')
-const views={heute:'#tdgo',training:'#trRules',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
+const views={heute:'#tdgo',training:'#trPick',taktikplan:'#tdnext',partieplan:'#tdnext',denkanstoss:'#otext .cotx',figurhilfe:'#otext .cotx',board:'#board',spielen:'#scur .btn.pri',spielseite:'#spside',spieleinrichtung:'#spcfgh',spielspezial:'[data-spbuild=create]',spimport:'[data-spbot="9003"] [data-spretry]',spleer:'#spsetup .spempty',spielpartie:'#spback',held:'#hjAtlas .stop.hero',stationen:'#epGo',kapitel:'#hview .jrSkills',erststart:'#mgIntro .nbGo .btn',minibrett:'#otext .obub',wiedereinstieg:'#bellPractice',trainer:'#prMine [data-prcard=end]',meldungen:'#bellSave',entwicklung:'#tvStats .tvSeries',kette:'#tvDevelopment .tvChain',profleer:'#profBegin',partien:'#pview #pvacc',analyse:'#zen.reviewSummary',analyseuebung:'#zen:not(.reviewSummary) #zshow',analyseloesung:'#zen #zlabel',restzeit:'#tddur',beobachtung:'#devPlan',lernprobe:'#prepa',lernfehler:'#prepa',lernfolge:'#prepb',lerntipp:'#prepb',lernloesung:'#prepb',lernabschluss:'#prepa',fehlerfolge:'#prepb',tausch:'#prepa',offen:'#prepa',offenzug:'#prepb',tabu:'#prepb',vergleich:'#prepa',pruefungshilfe:'#prepb',lernfrage:'#prepa',lernantwort:'#prepa',freundchat:'#mtchatt',herausforderung:'#prepa.pri',notizen:'#rnText',freigabe:'#rnGrant'}
 const failures=[], gallery=[]
 async function capture(browser,width,height,theme){
  const now=new Date('2026-03-10T12:00:00Z'),today=Math.floor(now.getTime()/86400000)
@@ -98,7 +98,7 @@ async function capture(browser,width,height,theme){
    }
    else if(tab==='board'){
     await page.locator('#trainingBack').click()
-    await page.locator('[data-td=free-auto]').click()
+    await page.locator('#trAll').click();await page.locator('[data-td=free-auto]').click()
    }
    else if(tab==='stationen')await page.locator('#jrSpecial [data-td=ep-episode]').click()
    // Die Ansicht davor zeigt ein geöffnetes Kapitel. Hier geht es um die Übersicht.
@@ -487,6 +487,8 @@ async function capture(browser,width,height,theme){
    if(tab==='analyseloesung'&&await page.evaluate(()=>P.state!=='solved'||P.res[3]!=='ok'))issues.push('Matt nicht gewertet')
    // 1.64.0: Gruppen, Mentor neben der Lernprobe, Kartensteuerung, Figurenzeilen
    if(tab==='training'){
+    if(await page.locator('#trPick .tdCard').count()!==3)issues.push('Nicht genau drei Karten zur Wahl')
+    await page.locator('#trAll').click()
     for(const w of width<600?[320,390,430]:[width]){
      await page.setViewportSize({width:w,height})
      const bad=await page.evaluate(()=>{
@@ -497,12 +499,12 @@ async function capture(browser,width,height,theme){
       if(document.documentElement.scrollWidth>innerWidth+1)defects.push('Breite '+document.documentElement.scrollWidth)
       // Alle acht stehen fest da, keine ist nur durch Wischen erreichbar
       for(const e of tiles)if(e.getBoundingClientRect().right>innerWidth+1)defects.push('Nur durch Wischen: '+e.dataset.td)
-      if(document.querySelector('#today :is(details,select,[role=menu])'))defects.push('Auswahl')
+      if(document.querySelector(':is(#today,#trAllW) :is(details,select,[role=menu])'))defects.push('Auswahl')
       return defects
      })
      if(bad.length)issues.push('Unterricht '+w+' '+JSON.stringify(bad))
     }
-    await page.setViewportSize({width,height})
+    await page.setViewportSize({width,height});await page.locator('#trAllW .pgBack').click()
    }
    if(['offen','offenzug','tausch','tabu','lernprobe','lerntipp','lernloesung','lernfolge','lernfehler','fehlerfolge','vergleich','pruefungshilfe','lernabschluss','lernfrage','lernantwort'].includes(tab)){const r=await page.evaluate(()=>{const co=$('studyco'),vis=e=>e&&e.getClientRects().length&&getComputedStyle(e).display!=='none';const two=document.body.classList.contains('brett2');
      if(STUDY.kind==='irina'&&co.textContent!==exCo('fridolin').n)return'Falscher Prüfer'
@@ -604,7 +606,7 @@ return''});if(r)issues.push(r)}
     await page.locator('#trainingBack').waitFor()
     if(!await page.evaluate(()=>view==='study'&&STUDY.ids.length===1))failures.push([file,'Keine Einzelstellung'])
     await page.locator('#trainingBack').click()
-    await page.locator('#trainingFree').waitFor()
+    await page.locator('#trPick').waitFor()
     if(!await page.evaluate(saved=>!$('bellPractice')&&ls.get('ot-spsave','')===saved,before))failures.push([file,'Rückweg oder Spielstand'])
    }catch(e){failures.push([file,e.message])}
   }
@@ -626,7 +628,7 @@ return''});if(r)issues.push(r)}
    setView('spiel');renderChars();renderChars()
    if(!chosen()||!oddsShow(curChar())||curChar().id!=='vera')throw Error('Vera fehlt')
    if(document.querySelector('#scur [data-vg],#spside [data-td^=vg-]'))throw Error('Übung in der Spielauswahl')
-   goTab('train')
+   goTab('train');trAll()
    HJ.open=null;HJ.diary=false
   })
   if(await page.locator('#trOdds [data-td^=vg-]').count()!==4)throw Error('Vorgaben fehlen unter Trainieren')

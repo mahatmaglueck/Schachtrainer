@@ -26,7 +26,7 @@ async function one(browser,out,width,height,theme,lang){
   if(u.pathname.endsWith('/games'))return json(r,{games:[{id:'kaspTopa',evals:true},{id:'ohneBewe',evals:false}],total:3})
   return json(r,{...gm,white_id:4100018})
  })
- const row=()=>p.locator('#trTactics [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),card=id=>p.locator('#trTactics [data-td="'+id+'"]'),train=()=>p.locator('#sw [data-v="train"]').click()
+ const row=()=>p.locator('#trTactics [data-td]').evaluateAll(b=>b.map(x=>x.dataset.td)),card=id=>p.locator('#trTactics [data-td="'+id+'"]'),train=async()=>{await p.locator('#sw [data-v="train"]').click();await p.locator('#trAll').click()}
  const fits=()=>p.evaluate(()=>{const out=[];if(document.documentElement.scrollWidth>innerWidth+1)out.push('Seite zu breit');for(const c of document.querySelectorAll('#trTactics .tdCard')){const a=c.getBoundingClientRect();for(const e of c.querySelectorAll('.tdtx b,.tdtx small')){const g=document.createRange();g.selectNodeContents(e);for(const r of g.getClientRects())if(r.right>a.right+1||r.bottom>a.bottom+1)out.push(e.textContent)}}if(/\btm\.\w+/.test(document.querySelector('#trTactics').innerText))out.push('Schlüssel statt Text');return out})
  const ready=n=>p.waitForFunction(n=>mode==='tactic'&&TC.state==='try'&&!TC.busy&&TC.sol.length===2*n,n)
  try{

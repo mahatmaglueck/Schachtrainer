@@ -42,9 +42,16 @@ module.exports=async function play(browser,out){
    assert.deepEqual(await bad(),[],'Alles passt bei '+at)
    if(out)await p.screenshot({path:path.join(out,`spielen-${lang}-${width}-${theme}.jpg`),quality:84,fullPage:true})
    // Das große Bild nennt den nächsten Gegner der Geschichte und führt genau dorthin
+   // Fehlt vor dem Duell noch ein Stück Geschichte, führt das Bild dorthin.
+   const kept=await p.evaluate(()=>{const old=JSON.stringify(HJ.s),all=HCH.flatMap(c=>c.steps),i=all.findIndex((s,i)=>i&&s.task.type==='duel'&&all[i-1].task.type!=='duel');HJ.s.done={};for(const s of all.slice(0,i-1))HJ.s.done[s.k]=1;spRender();return old})
    const hero=p.locator('#scur [data-sp=next]'),foe=await p.evaluate(()=>{const n=spNext();return{n:n.c.n,k:n.duel.k,ch:n.ch.id,now:hjActive().k}})
    assert.equal(await hero.locator('b').innerText(),foe.n);assert.ok((await hero.evaluate(b=>getComputedStyle(b).backgroundImage)).includes('/'+foe.k+'.jpg'));assert.ok(await hero.evaluate(b=>b.getBoundingClientRect().height>=200&&[...b.children].every(e=>{const r=e.getBoundingClientRect(),a=b.getBoundingClientRect();return r.left>=a.left&&r.right<=a.right+1&&r.bottom<=a.bottom+1})),'Bild und Text passen bei '+at)
    await hero.click();assert.deepEqual(await p.evaluate(()=>[view,HJ.open,document.querySelector('#hview .hjsc.cur [data-hjread]').dataset.hjread]),['held',foe.ch,foe.now],'Heldenbild führt in die Geschichte');await p.evaluate(()=>{HJ.open=null;goTab('spielen')})
+   assert.equal(await hero.locator('.btn').innerText(),await p.evaluate(()=>spS('Zur Reise','To the journey')))
+   // Ist das Duell selbst dran, nennt Gold den Gegner und startet die Partie ohne Zwischenfenster.
+   const held=await p.evaluate(()=>{const n=spNext(),all=HCH.flatMap(c=>c.steps);for(const s of all.slice(0,all.indexOf(n.duel)))HJ.s.done[s.k]=1;ls.set('ot-ngcol','b');spRender();return{k:spNext().duel.k,n:spNext().c.n,now:spNext().now}})
+   assert.equal(held.now,true);assert.equal(await hero.locator('.btn').innerText(),await p.evaluate(n=>T('sp.duel',{n}),held.n));assert.deepEqual(await bad(),[],'Duellknopf bei '+at);await hero.click();await p.waitForFunction(()=>mode==='play'&&!SPV.sel&&HJ.s.duel);assert.deepEqual(await p.evaluate(()=>[HJ.s.duel.k,side,CK.tc,$('ngw').classList.contains('hide')]),[held.k,'b','off',true])
+   await p.evaluate(o=>{ls.set('ot-spsave','');HJ.s=JSON.parse(o);hjSave();ls.set('ot-ngcol','w');setView('coach');goTab('spielen')},kept);await p.locator('#spside').waitFor()
    // Eine laufende Partie ist die erste Karte bei den Bots, nicht mehr das große Bild
    const free=await p.evaluate(()=>{const old=ls.get('ot-spsave','');ls.set('ot-spsave',JSON.stringify({c:'lotte',side:'w',m:['e2e4','e7e5'],ck:null,tc:'off',ts:Date.now()}));spRender();return old})
    assert.equal((await ids('spBots'))[0],'resume');assert.equal(await card('resume').locator('.mb b').count(),32);assert.equal(await p.locator('#scur [data-sp=quick]').count(),0);assert.ok(await hero.isVisible());assert.deepEqual(await bad(),[],'Mit laufender Partie bei '+at)

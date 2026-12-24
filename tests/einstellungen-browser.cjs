@@ -51,7 +51,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{goTab('train');const nc=window.__NC;window.__NC=null;try{hjSettings()}finally{window.__NC=nc}})
   await p.locator('#jrPrefs').waitFor();assert.deepEqual(await common('jrPrefs','seite'),[],'Einstellungen bei '+at);await shot('einstellungen')
   assert.equal(await p.locator('#jrMotion').isChecked(),true);await p.locator('#jrMotion').uncheck();assert.equal(await p.evaluate(()=>ls.get('ot-journey-motion','1')),'0')
-  await p.keyboard.press('Escape');assert.equal(await p.locator('#jrPrefs').isVisible(),false);assert.ok(await p.locator('#trainingFree').isVisible())
+  await p.keyboard.press('Escape');assert.equal(await p.locator('#jrPrefs').isVisible(),false);assert.ok(await p.locator('#trPick').isVisible())
   assert.deepEqual(errors,[],at)
  }catch(e){e.message=at+': '+e.message;await shot('fehler');throw e}finally{await ctx.close()}
 }

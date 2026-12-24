@@ -8,15 +8,20 @@
 
 | Reihenfolge | Inhalt | Verhalten |
 |---|---|---|
+| **Alle Übungen** (`trAll`, eigene Seite) | Die Reihen 1 bis 6 | Von „Trainieren“ einen Tipp entfernt, nach Themen sortiert, nichts gesperrt. Zurück von einer Übung führt zur selben Karte. |
 | Oben, nur wenn etwas Vorrang hat | Übungslink einer Erinnerung, sonst eine angefangene Lernprobe, sonst die erste Lernprobe, solange nichts fällig ist | Eine Karte mit Trainerbild und genau einer goldenen Aktion (`.trStart`). Sonst steht dort nichts, die Lernprobe liegt als Textlink unter den Reihen (`.trMore`). |
 | 1 · Wiederholen (`#trRepeat`) | Fällige Eröffnungen, Stellungen mit Hilfe, wieder aufgenommene Aufgaben, Endspiele mit Hilfe | Höchstens zehn, am längsten Fälliges zuerst. Jede Karte zeigt ihre Stellung und öffnet sie direkt. Ohne fällige Wiederholung entfällt die Reihe. |
 | 2 · Aus deinen Partien (`#trGames`) | **Deine Fehler**, Partieanalyse, Gegneranalyse | Mit ausgewerteten Partien öffnet „Deine Fehler“ die Sammlung als Seite (`mistPage`), sonst wie bisher die Übung mit Hinweis. Die Partieanalyse öffnet „Partien“ im Profil. |
 | 3 · Taktik (`#trTactics`) | Bunt gemischt, 2 bis 8 Züge, GM-Züge, freie Motive, Zeitdruck | Wertung nach dem ersten gewerteten Versuch, gelöste Aufgaben je Länge. |
 | 4 · Eröffnung und Endspiel (`#trPhases`) | Eröffnung, Endspiele, freie Endspielthemen, Partie mit Uhr | Nächste Linie, nächste Endstellung. |
-| 5 · Regeln und Denken (`#trRules`) | **Lernkarten**, **Faustregeln**, **Schlagen oder warten?**, freie Themen zu Figuren, Strategie und Rechnen | Jede Karte wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
+| 5 · Regeln und Denken (`#trRules`) | **Lernkarten**, **Grundsätze**, **Schlagen oder warten?**, freie Themen zu Figuren, Strategie und Rechnen | Jede Karte wechselt in eine eigene Brettansicht mit einer passenden Aufgabe. Der Schüler wählt die Übungsform, der Trainer stellt die Aufgaben zusammen. |
 | 6 · Übungspartien (`#trOdds`), nur wenn verfügbar | Vorgaben und Lernpartie | Ohne Wertung. |
 
-**Eine Ordnung für alle Reihen:** Jede beantwortet „Was möchtest du verbessern?“. Freie Übungen (`lessonFree`) stehen bei ihrem Thema (`lessonRow`), „ohne Wertung“ steht auf der Karte. Die acht festen Zugänge stehen vorn in ihrer Reihe und sind ohne Wischen erreichbar. Keine Übung steht doppelt.
+**Eine Empfehlung, drei Karten, eine Seite für alles:** „Trainieren“ zeigt unter der Empfehlung genau drei Karten (`trPicks`): erst Offenes (Fälliges, eigene Fehler), dann Taktik, dann was zur Spielstärke passt. Den Lernpfad bekommt, wer eine Eröffnung begonnen hat oder etwa 1000 Elo spielt, davor kommen Lernkarten und Grundsätze. Ein falsch eingeschätzter Schüler findet alles unter „Alle Übungen“.
+
+**Bilder:** Ein Brett nur, wenn die Übung mit genau dieser Stellung beginnt, dann als Ausschnitt um den letzten Zug (`miniZoom`, vier mal vier Felder, im Endspiel so groß, dass alle Figuren hineinpassen). Partien zeigen das ganze Brett. Themen haben ein eigenes Zeichen, Bauernstrukturen nur die Bauern.
+
+**Eine Ordnung für alle Reihen:** Jede beantwortet „Was möchtest du verbessern?“. Freie Übungen (`lessonFree`) stehen bei ihrem Thema (`lessonRow`), „ohne Wertung“ steht auf der Karte. Die neun festen Zugänge stehen vorn in ihrer Reihe und sind ohne Wischen erreichbar. Keine Übung steht doppelt.
 
 **Deine Fehler** (`49b-fehler.js`): vier Arten aus der Partieanalyse, die mit den meisten offenen zuerst. Behoben ist eine Stellung nur, wenn sie ohne Tipp und ohne Fehlversuch gelingt. Misslingt sie später, ist sie wieder offen. Innerhalb einer Art kommen leichte zuerst (Schlagen oder Schach, großer Verlust). Diese Einteilung ist grob geschätzt und wird nicht angezeigt. Die Wertung je Art bewegt nur der erste Versuch je Stellung, sichtbar wird sie ab fünf Versuchen. Im Vordergrund steht der Fortschritt, nicht die Zahl. Prüfung: `tests/fehler-browser.cjs`.
 
@@ -31,7 +36,7 @@ Die Skizze zeigt die drei Kacheln unter „Frei trainieren“. Für die geführt
 | Verboten | Verbindliche Alternative |
 |---|---|
 | Eine Liste aller 48 Themen als HTML-Select, Combobox, Menü oder nachgebauter Auswahlknopf | Der Trainer wählt vorab passende Aufgaben. Sichtbar sind konkrete Titel und kurze Kommentare. |
-| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Faustregeln und Zeitdruck | Lernprobe mit einem Klick am Brett starten, Zeit in den persönlichen Nextcloud-Einstellungen ändern, Faustregel als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
+| Eine Reihe aus aufklappbaren Abschnitten für Zeit, Lernprobe, Grundsätze und Zeitdruck | Lernprobe mit einem Klick am Brett starten, Zeit in den persönlichen Nextcloud-Einstellungen ändern, Grundsatz als Ansicht öffnen, freie Zeitspiele auf die Reise legen. |
 | „Thema und Schwierigkeit“ aufklappen, um eine Aufgabe überhaupt zu verstehen oder zu beginnen | Der Trainer legt das Niveau fest. Bei einer zulässigen Wahl stehen wenige beschriftete Tasten sichtbar nebeneinander oder umbrechend. Die aktive Wahl ist auch ohne Farbe erkennbar. |
 | Ein Akkordeon, schwebendes Menü oder Dialog mit demselben Gesamtkatalog | Direkt zur nächsten Aufgabe wechseln. Bei mehreren passenden Karten zeigt die eigene Ansicht eine kleine Auswahl mit Titel und Lernanlass. |
 | Titel, Auftrag oder Erklärung nur im Tooltip, hinter einem Pfeil oder ausschließlich im Chat | Fester Titel und Auftrag auf der Vorderseite. Die Rückseite erklärt den Zug und zeigt die konkrete Antwort am Brett. |
@@ -43,17 +48,17 @@ Das Verbot umfasst auch `details/summary` und Schaltflächen mit `aria-expanded`
 | Einstieg | Schüler sieht unmittelbar | Auflösung |
 |---|---|---|
 | Lernkarten | Persönlichen Titel, Trainerkommentar, Brett, Farbe am Zug und eine Frage | Nach dem Versuch erklärt die Rückseite den eigenen Zug und die gegnerische Antwort. „Lösung ansehen“ ist jederzeit als Hilfe erkennbar. |
-| Faustregel | Einen Grundsatz und eine konkrete Stellung mit einer Frage, ohne Zielfeld | Die Rückseite begründet den Zug, zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
+| Grundsatz | Einen Grundsatz und eine konkrete Stellung mit einer Frage, ohne Zielfeld | Die Rückseite begründet den Zug, zeigt, wann die Regel greift und was sich in der Gegenstellung ändert. |
 | Schlagen oder warten? | Ein angegriffenes Ziel, den eigenen Auftrag und das spielbare Brett | Schlagen oder einen sicheren Alternativzug **auf dem Brett** ausführen. Die Antwort des Gegners zeigt die Konsequenz. Kein Passen, keine konkurrierenden Antworttasten. |
 | Wochenleiste (Heute, unter der Serie) | Den Jahreskalender als Seite mit Rückweg | Escape oder „Heute“ führt zum Auslöser zurück. |
 
 Alle drei Lernformen verwenden das vorhandene Hauptbrett `#board`. Auf großen Bildschirmen steht links das Brett und rechts die Unterrichtskarte mit Trainer. Auf dem Handy stehen Titel und Auftrag unmittelbar am Brett, darunter Aktionen und Rückmeldung. Keine zweite Brettkopie, keine leere Zwischenansicht. „Zurück“ führt zur auslösenden Kachel oder zur begonnenen Einheit. Auf der Reise bleibt der Rückweg beim jeweiligen Mentor.
 
-**Werkzeugleiste für Lernkarten und Faustregeln**
+**Werkzeugleiste für Lernkarten und Grundsätze**
 
 Tipp · Notiz · Teilen · Weiter. Die Notiz ersetzt hier den Chat. Sie ist der Stellung zugeordnet und privat. Eine gezielte Freigabe an den Trainer erfordert eine ausdrückliche Auswahl. Geteilte Stellungen, Standardexport und Zuschaueransicht enthalten keine privaten Notizen. Die Vorgaben zu Talk in Freundespartien bleiben unverändert.
 
-**Hilfen und Rückmeldung bei Faustregeln (ab 1.89.0)**
+**Hilfen und Rückmeldung bei Grundsätze (ab 1.89.0)**
 
 - Vor dem ersten Zug steht eine Frage zur Stellung. Sie nennt kein Feld als Lösung. Ein Feld, das zum Problem gehört, darf vorkommen. Erster Tipp: Denkanstoß. Zweiter Tipp: „Zielfeld zeigen“ mit Markierung am Brett. Danach „Lösung“. Die Frage bleibt bei jeder Hilfe sichtbar.
 - Jeder Zug, der die Frage erfüllt und nichts verliert, zählt. Die Begründung nach der Lösung muss für jeden dieser Züge stimmen. `tests/plan185.cjs` vergleicht Frage und angenommene Züge.
@@ -114,7 +119,7 @@ Das Handy ist die erste Abnahmeumgebung. Bei 320, 390 und 430 CSS-Pixeln müssen
 | Bot | Ende | Tipp | Teilen | Notizen |
 | Nextcloud | Ende | Chat | Teilen | Notizen |
 | Fehleranalyse am Fehler | Lösen | Chat | Teilen | Weiter |
-| Lernkarte und Faustregel | Tipp | Notiz | Teilen | Weiter |
+| Lernkarte und Grundsatz | Tipp | Notiz | Teilen | Weiter |
 | Fehler-Puzzle, Taktik, Tagesrätsel, eigene Fehler | Tipp | Chat | Teilen | Weiter |
 
 „Weiter“ ohne Lösung gibt keinen Lösungsnachweis. Ein Tipp führt von der Denkfrage über das markierte Ausgangsfeld zur Lösung. Die kostenfreie Denkfrage der Botpartie respektiert die Einstellung zur Denkroutine. Für die Lösung derselben Stellung wird kein zweiter Bot-Tipp abgezogen.
@@ -182,7 +187,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 
 ### Lernproben am Brett
 
-- „Schlagen oder warten?“ steht neben Lernkarten und Faustregel. Auf dem Hauptbrett zieht der Schüler eine Figur. Ein sicherer Ausweichzug muss spielbar sein. Tipp und Vorführung bleiben von der Antwort getrennt.
+- „Schlagen oder warten?“ steht neben Lernkarten und Grundsatz. Auf dem Hauptbrett zieht der Schüler eine Figur. Ein sicherer Ausweichzug muss spielbar sein. Tipp und Vorführung bleiben von der Antwort getrennt.
 - Den ersten Versuch ohne Hilfe und das Wiedererkennen derselben Idee an einem späteren Tag in einer anderen Stellung getrennt zählen. Nach einem Tipp oder Fehlversuch bleibt die Aufgabe eine Übung. Niemals eine zweite Taktikwertung senden.
 - Unter „Wiederholen“ darf die letzte unterstützte Taktik erneut spielbar sein. Ein Damenmatt aus einer freien Partie erst nach legaler Rekonstruktion des tatsächlichen Mattzugs anbieten. Daraus keine Aussage über die allgemeine Spielstärke ableiten.
 - Bei Reiseaufgaben genau das Endspiel oder die geforderten Motive prüfen. Eine Stellung liefert höchstens einen Nachweis pro Aufgabe. Bereits abgeschlossene Schritte und gespeicherte Tagespläne bleiben erhalten.
@@ -238,12 +243,13 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - **Großmeister in der Sprechblase** (`vbTalk`): höchstens zwei Sätze je Botpartie, erst ab dem vierten eigenen Zug, nur nach dem eigenen Zug und nie mit dem Zug der Großmeister. Kritik des Trainers geht vor.
 - **Bauernstrukturen** (`66b-bauern.js`, `/api/gm/struct`, `structure` in `engine/app/gm.py`): Isolani, schwaches Zentralfeld, geschlossenes Zentrum, Karlsbad, hängende Bauern. Gerät und Server erkennen sie nach denselben Regeln, `tests/bauern-fixture.json` prüft beide. Eine Struktur prägt eine Partie erst nach zehn Halbzügen am Stück. Die Seite zeigt immer beide Pläne, sie wertet keine Partie. Bilanz und Vorbilder kommen nur aus klassischen Partien, in denen beide Großmeister sind. Fehlen sie, fehlt nur dieser Teil. Prüfung: `tests/bauern-browser.cjs`.
 - **Lernpfad** (`66c-lernpfad.js`): je Repertoire-Eröffnung vier Schritte mit einem Satz Begründung. Golden ist nur der nächste, alle anderen bleiben frei wählbar. Der Stand kommt aus gespeicherten Übungen. Gezeigte Lösungen und Endspiele mit Hilfe zählen nicht. „Bauernstrukturen“ ist auch von hier erreichbar, weil die Karte auf dem Handy hinter dem Rand liegen kann. Prüfung: `tests/lernpfad-browser.cjs`.
-- **Grundsätze zu Fehlern** (`66d-grundsatz.js`): Genannt wird eine Faustregel nur, wenn der Zug mindestens 20 Prozentpunkte Gewinnchance gekostet hat und die Stellung den Verstoß zeigt. Sonst schweigt der Trainer. Höchstens zwei je Partie, die teuersten zuerst, statt der Zahl der Patzer. „Grundsatz üben“ steht neben dem goldenen Knopf, nie an seiner Stelle. Zurückgenommene Züge zählen nicht, Partien ohne Trainer und Prüfungen auch nicht. Prüfung: `tests/grundsatz-browser.cjs` mit `tests/grundsatz-fixture.json`.
+- **Grundsätze zu Fehlern** (`66d-grundsatz.js`): Genannt wird eine Grundsatz nur, wenn der Zug mindestens 20 Prozentpunkte Gewinnchance gekostet hat und die Stellung den Verstoß zeigt. Sonst schweigt der Trainer. Höchstens zwei je Partie, die teuersten zuerst, statt der Zahl der Patzer. Auf der Ergebniskarte steht nur der teuerste, der zweite unter „Mehr“. Zurückgenommene Züge zählen nicht, Partien ohne Trainer und Prüfungen auch nicht. Prüfung: `tests/grundsatz-browser.cjs` mit `tests/grundsatz-fixture.json`.
 - **Empfehlung auf „Trainieren“** (`trAdvice`): Oben steht genau ein Vorschlag mit Bild, Grund und dem einzigen goldenen Knopf. Eine Erinnerung, eine angefangene oder die erste Lernprobe gehen vor. Sonst in dieser Reihenfolge: Misslungenes, Fälliges, eigener Partiefehler, belegte Schwäche (`tdPractice`), offenes Endspiel, Eröffnung, Lernkarten. Jeder Grund stammt aus gespeicherten Ergebnissen. Was oben steht, fehlt in „Wiederholen“. Die Bretter der Auswahl darunter sind gedämpft, Texte nicht.
 - **Schritt im Kapitel** (`.hjbtns`): Der Knopf der laufenden Szene haftet am unteren Rand der Szene, auf dem Handy über der Navigation. Es gibt ihn nur einmal.
 - **Profil** (`prNext`): Unter „Das hast du geschafft“ steht die nächste Aufgabe des Tagesplans. Das Profil liest den Plan nur, angelegt wird er auf „Heute“. Nach dem letzten Schritt bleibt ein leiser Knopf nach „Trainieren“.
 - **Reiter öffnen oben**, unabhängig vom Scrollstand der vorigen Seite. Prüfung für alle vier Punkte: `tests/empfehlung-browser.cjs`.
 - **Nach der Partie** (`48c-partieende.js`, `body.gameEnd`): eine Karte unter dem Brett. Oben das Gesicht des Gegners (geschlagen, jubelnd oder neutral), Ergebnis, Grund, Züge und Elo. Darunter höchstens ein Wort des Trainers mit einer Frage, dann die Schritte. Gold ist immer genau einer: „Schlüsselmomente ansehen“, nach einem erfüllten Duell „Geschichte weiter“, bei einer zu kurzen Partie „Nochmal spielen“. In der Trainerprüfung spricht nur der Prüfer. Meldungen dieses Moments sammelt `GE.notes`, sie stehen in der Karte und nicht über dem Brett. Nach einer Niederlage wird nicht gelobt, Aussagen zu Fehlern gibt es erst ab fünf bewerteten Zügen. Prüfung: `tests/partieende-browser.cjs`.
+- **Ein Gedanke, ein Knopf** (`geSteps`, `grSay`): Nennt der Trainer einen Grundsatz, ersetzt er Frage und Spruch, ein Satz sagt dazu, was in dieser Partie geschah, ohne den besseren Zug zu verraten. Gold öffnet genau diese Stellung, danach die neue Aufgabe. Einzige Ausnahme: Geht nach einem Sieg die Reise weiter, bleibt sie golden. Neben Gold stehen höchstens zwei Schritte, alles andere unter „Mehr zu dieser Partie“.
 - Heute und Tagesplan verwenden dieselbe nächste offene Aufgabe. Eröffnungsname, Farbe, Abschnitt und gelöste Taktikaufgaben stammen aus dem gespeicherten Plan. Trainerhinweise zu Fehlern nur mit passender Auswertung und passender Übung anzeigen.
 - Bei Taktik nennt der Mentor das Motiv und die Zahl der auf Anhieb gelösten Aufgaben. Grundlage sind die letzten bis zu fünf verschiedenen Aufgaben je Motiv im gespeicherten Trainingsverlauf der letzten 28 Tage. Ab drei Aufgaben und mindestens der Hälfte mit Hilfe, Fehlversuch oder angezeigter Lösung erhält das Motiv Vorrang. Zwei abschließende Erfolge auf Anhieb beenden diesen Vorrang. Pro Aufgabe zählt der erste gewertete Versuch. Überspringen, alte Ergebnisse ohne Hilfestatus und mehrdeutige Motive ohne passende Themenwahl bleiben außen vor. Eine angezeigte Lösung zählt nie als gelöste Aufgabe. Tagesziel und Begründung bleiben bis zum nächsten Plan stabil. Nach der ersten gelösten Aufgabe zeigt der Mentor den Fortschritt.
 - Beim Erstellen des Tagesplans zählen die letzten bis zu fünf nach dem Zurücksetzen gespielten, ausgewerteten Partien aus 28 Tagen mit bekannter eigener Farbe und Motiven der Server- oder Einzelanalyse. Ab drei Partien muss das Motiv in mindestens zwei verschiedenen Partien vorkommen. Eine mögliche Antwort mit Schlagzug belegt keine fehlende Deckung. Die Zahl der betroffenen Partien und das Übungsthema nennen. Verpasste Mattchancen führen zu Mattaufgaben, zugelassenes Matt zu Verteidigung, Schlagmöglichkeiten zu „Hängende Figur“. Ein passender Trainingsschwerpunkt erhält die Partiebegründung. Bei unterschiedlichen Themen hat der Trainingsschwerpunkt Vorrang. Zwei direkte Erfolge bei verschiedenen Aufgaben nach dem letzten Vorkommen beenden den Vorrang aus den Partien. Ohne belastbare Daten eine zur Spielstärke passende Aufgabe anbieten.

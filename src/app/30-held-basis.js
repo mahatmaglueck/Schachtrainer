@@ -197,11 +197,15 @@ function hjNgp(){const el=$('hview');const n=(HJ.s.ngp||0)+1;
  $('hjngpn').onclick=()=>hjRender()}
 
 /* ---------- Duelle ---------- */
-function hjDuel(s,again){
+// direct: aus „Spielen“ ohne Zwischenfenster, mit der zuletzt gewählten Farbe. Ein Duell mit Uhr kündigt seine Zeit immer an.
+function hjDuel(s,again,direct){
  const c=allOpp().find(x=>x.id==s.task.bot)||CHARS.find(x=>x.id==s.task.bot);if(!c)return;
- const prev=CK.tc;CK.tc=s.task.tc||'off';
+ const prev=CK.tc,quick=direct&&(s.task.tc||'off')==='off'
+ const go=col=>spGuard(()=>{if(quick)CK.tc='off';HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})
+ if(quick){const col=ls.get('ot-ngcol','w');return go(col==='r'?(Math.random()<.5?'w':'b'):col)}
+ CK.tc=s.task.tc||'off'
  ngOpen({title:`${HL(s,'t')} – ${c.n}`,noTime:true,btn:HJT('duelto'),hint:s.task.tc&&s.task.tc!='off'?HJT('tc',{t:s.task.tc.replace('+',' + ')}):HJT('notc'),
-  go:col=>spGuard(()=>{HJ.s.duel={k:s.k,bot:c.id,prevTc:prev,again:!!again};hjSave();hjUseMentor(s);SP.c=c.id;ls.set('ot-char',c.id);side=col;if(view!='spiel')setView('spiel');setMode('play',true);hjCoachStart();window.scrollTo({top:0,behavior:'smooth'})})});
+  go});
  CK.tc=prev;
 }
 function hjEnd(){

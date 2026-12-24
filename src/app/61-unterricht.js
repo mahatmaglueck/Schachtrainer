@@ -82,7 +82,7 @@ function lessonFree(){
   const pick=lessonPick(id),label=LP_SKILLS[id-1].label
   if(!pick)continue
   const u=pick[2].split(' ')[0],flip=pick[1].split(' ')[1]==='w'
-  out.push({id:'trip-'+id,row:lessonRow(LP_SKILLS[id-1].id),art:{fen:tdFen(pick[1],[u]),flip,last:u},t:T(label),r:T('jr.unrated'),go:()=>lessonTravel(id)})
+  out.push({id:'trip-'+id,row:lessonRow(LP_SKILLS[id-1].id),art:{fen:tdFen(pick[1],[u]),flip,last:u,zoom:1},t:T(label),r:T('jr.unrated'),go:()=>lessonTravel(id)})
  }
  // Unter Zeitdruck keine Vorschau der Stellung, sonst ließe sich in Ruhe vorausdenken.
  if(lessonPick(speed))out.push({id:'speed',row:'tactics',art:{scene:'gew1'},t:T('lp.rush'),r:T(LP_SKILLS[speed-1].label)+' · '+seconds+' s',go:()=>lessonTravel(speed,seconds)})

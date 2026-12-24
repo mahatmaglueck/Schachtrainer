@@ -11,11 +11,12 @@ module.exports=async function cards(browser){
  try{
   await p.addInitScript(()=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame?zeit=0')
-  await p.locator('#sw [data-v="train"]').click()
+  const all=async()=>{if(!await p.locator('#trainingFree').isVisible())await p.locator('#trAll').click()}
+  await p.locator('#sw [data-v="train"]').click();assert.equal(await p.locator('#today :is(select,[role=combobox],[role=menu],details)').count(),0);await all()
   const select=n=>p.evaluate(n=>{if(n!==12)window.__NC.ui.planMinutes=String(n);lpSetBudget(n)},n)
   assert.equal(await p.locator('#today :is(.lpBudget,#classFile,#classTrip,#classImport,.vgbox)').count(),0)
   assert.deepEqual(await p.locator('#trPhases [data-td^=free-],#trGames [data-td]').evaluateAll(bs=>bs.map(b=>b.dataset.td)),['free-own','free-game','free-gegner','free-auto','free-endspiel'])
-  const forbidden=()=>p.locator('#today select,#today [role=combobox],#today [role=menu],#today details').count()
+  const forbidden=()=>p.locator('#trAllW select,#trAllW [role=combobox],#trAllW [role=menu],#trAllW details').count()
   assert.equal(await forbidden(),0)
   for(const html of ['<select></select>','<div role="menu"></div>','<details><summary>Test</summary><button>Test</button></details>']){
    await p.locator('#trainingFree').evaluate((el,html)=>el.insertAdjacentHTML('beforeend',html),html)
@@ -25,10 +26,10 @@ module.exports=async function cards(browser){
   // Der Jahreskalender öffnet unter der Serie auf „Heute“ und führt dorthin zurück
   await p.locator('#sw [data-v="heute"]').click();await p.locator('#tdStreak').click();await p.locator('#classWeek').click()
   assert.equal(await p.locator('#classYear .trainingScroll [data-day][data-heat]').count(),365)
-  await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click()
+  await p.keyboard.press('Escape');assert(await p.locator('#tdgo').isVisible());await p.locator('#sw [data-v="train"]').click();assert(await p.locator('#lpProbe').isVisible());await all()
   for(const width of [320,390,430,1280]){
    await p.setViewportSize({width,height:844})
-   for(const selector of ['#lpProbe',...['lpStart','classRule','free-study','free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
+   for(const selector of [...['lpStart','classRule','free-study','free-auto','free-taktik','free-endspiel','free-own','free-game','free-gegner'].map(x=>'[data-td='+x+']')]){
     const el=p.locator(selector)
     assert(await el.isVisible(),selector)
     assert(await el.evaluate(b=>b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().right<=innerWidth+1),selector+' passt bei '+width)
@@ -40,14 +41,14 @@ module.exports=async function cards(browser){
    await p.waitForFunction(v=>view===v,target)
    if(id==='game')assert(await p.locator('#pview').isVisible())
    if(id==='own')assert(await p.evaluate(()=>!!TC.own))
-   await p.evaluate(()=>goTab('train'))
+   await p.evaluate(()=>goTab('train'));await all()
    assert.equal(await p.locator('#trPhases [data-td^=free-],#trGames [data-td]').count(),5)
   }
-  await p.locator('[data-td=lpStart]').click()
+  await all();await p.locator('[data-td=lpStart]').click()
   await p.waitForFunction(()=>TC.p?.lp?.free&&TC.state==='try')
   assert.equal(await p.evaluate(()=>lpLoad().minutes),0)
   await p.locator('#trainingBack').click()
-  await p.locator('[data-td=classRule]').click()
+  await all();await p.locator('[data-td=classRule]').click()
   await p.waitForFunction(()=>TC.p?.lp?.rule!=null&&TC.state==='try')
   // „Überspringen“ steht bei 390 px in einer Zeile. Gegenprobe: Mit dem alten Innenabstand bricht es um.
   const lines=()=>p.locator('#prepb').evaluate(b=>{const r=document.createRange();r.selectNodeContents([...b.querySelectorAll('span')].at(-1));return new Set([...r.getClientRects()].map(x=>Math.round(x.top))).size})
@@ -56,14 +57,14 @@ module.exports=async function cards(browser){
   assert(await lines()>1)
   await p.locator('#prepb').evaluate(b=>b.style.removeProperty('padding-inline'))
   await p.locator('#trainingBack').click()
-  await p.locator('[data-td=free-study]').click()
+  await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.p?.lp?.capture&&TC.state==='try')
   for(const el of ['#board','#otitle','#otext'])assert(await p.locator(el).isVisible(),el)
   await p.locator('#tacChat').click()
   await p.locator('#classNote textarea').fill('b7')
   await p.locator('#classNote [data-save]').click()
   await p.locator('#trainingBack').click()
-  await p.locator('[data-td=free-study]').click()
+  await all();await p.locator('[data-td=free-study]').click()
   await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.capture)
   await p.locator('#tacChat').click()
   assert.equal(await p.locator('#classNote textarea').inputValue(),'b7')
@@ -83,7 +84,7 @@ module.exports=async function cards(browser){
   const record=()=>p.evaluate(()=>JSON.stringify([lpLoad().cards,lpLoad().skills,lpLoad().probe,ls.get('ot-today'),tdEvents(),HJ.s.day,HJ.s.trainDays]))
   const prior=await record()
   await p.evaluate(()=>goTab('train'))
-  await p.locator('#trTactics [data-td=speed]').click()
+  await all();await p.locator('#trTactics [data-td=speed]').click()
   await p.waitForFunction(()=>TC.p?.lp?.travel&&TC.p.lp.pace&&TC.state==='try')
   await p.evaluate(()=>{tacA();tacA();tacA();tacStop()})
   assert.equal(await record(),prior)
@@ -96,16 +97,17 @@ module.exports=async function cards(browser){
   // Wer schon geübt hat, bekommt Karten. Neulinge machen zuerst die Probe.
   await p.evaluate(()=>tdEvent('geübt',{}))
   await select(5)
-  await p.locator('[data-td=lpStart]').click()
+  await all();await p.locator('[data-td=lpStart]').click()
   for(let i=1;i<=5;i++){
    await p.waitForFunction(()=>TC.p?.lp&&TC.state==='try')
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
    assert.equal(await p.evaluate(()=>tdPlan().tasks.find(t=>t.action==='lp').solved),i)
    await p.locator('#prepb:visible, #navnext:visible').first().click()
   }
-  await p.locator('#trainingFree').waitFor({state:'attached'})
+  await p.locator('#trAll').waitFor({state:'attached'})
   assert.equal(await p.evaluate(()=>Object.keys(lpLoad().cards).length),5)
   // Ein Klick öffnet die erste Aufgabe. Ohne diesen Start läuft waitForFunction ab.
+  await p.locator('#sw [data-v="train"]').click()
   await p.locator('#lpProbe').click()
   await p.waitForFunction(()=>TC.p?.lp?.probe&&TC.state==='try')
   const key=await p.evaluate(()=>{tacA();tacA();tacA();return TC.p.id})
@@ -137,7 +139,7 @@ module.exports=async function cards(browser){
    await p.evaluate(()=>{const u=TC.sol[1];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})
    await p.locator('#prepb:visible, #navnext:visible').first().click()
   }
-  await p.locator('[data-td=lpStart]').waitFor()
+  await p.waitForFunction(()=>view==='training')
   assert.deepEqual(await p.evaluate(()=>[lpLoad().minutes,lpLoad().probe.solved]),[0,1])
   await p.evaluate(()=>{
    ls.set('ot-coach','fridolin');CO.id='fridolin'
@@ -150,10 +152,10 @@ module.exports=async function cards(browser){
   assert(await p.evaluate(()=>view==='study'&&STUDY.kind==='open'&&STUDY.ids.length===3))
   await p.locator('#trainingBack').click()
   // Strategiekarten: ohne Freigabe unsichtbar. Danach Fehlversuch, Tipp, eigene Lösung und Feldfrage mit echten Klicks.
-  const all=require('../tools/lernkarten.cjs').read().map(c=>({...c,min_elo:Number(c.min_elo),max_elo:Number(c.max_elo),is_counterexample:c.is_counterexample==='true'}))
+  const cards=require('../tools/lernkarten.cjs').read().map(c=>({...c,min_elo:Number(c.min_elo),max_elo:Number(c.max_elo),is_counterexample:c.is_counterexample==='true'}))
   await p.evaluate(()=>{STRATEGY_CARDS.length=0;ls.set('ot-coach','erna');CO.id='erna';lpSetBudget(0);goTab('train')})
   assert.equal(await p.evaluate(()=>strategyPick()),null)
-  await p.evaluate(cards=>STRATEGY_CARDS.push(...cards),all)
+  await p.evaluate(cards=>STRATEGY_CARDS.push(...cards),cards)
   assert.equal(await p.evaluate(()=>strategyPick([],'en')),null,'nur auf Deutsch')
   const square=async sq=>{
    const box=await p.locator('#board').boundingBox(),flipped=await p.evaluate(()=>flip)
@@ -163,7 +165,7 @@ module.exports=async function cards(browser){
   }
   const ready=id=>p.waitForFunction(id=>TC.state==='try'&&TC.p?.id===id,id)
   await p.evaluate(()=>{const s=lpLoad();s.turn=0;lpStore(s)})
-  await p.locator('[data-td=lpStart]').click()
+  await all();await p.locator('[data-td=lpStart]').click()
   await ready('strategie-01a')
   assert.equal(await p.locator('#otitle').textContent(),'Der isolierte Bauer')
   assert((await p.locator('#otext').textContent()).includes('Kannst du ihn gewinnen?'))
@@ -195,7 +197,7 @@ module.exports=async function cards(browser){
   await p.waitForFunction(()=>TC.done&&TC.lpOutcome==='ok')
   assert.equal(await p.evaluate(()=>lpLoad().strategy.bauernkette_basis.stage),1)
   await p.locator('#prepb:visible, #navnext:visible').first().click()
-  await p.locator('[data-td=lpStart]').waitFor()
+  await p.waitForFunction(()=>view==='training')
   // Bei einer Feldfrage sind Züge gesperrt. Ein Klick auf das Feld beantwortet sie.
   await p.evaluate(()=>{const c={...STRATEGY_CARDS.find(c=>c.card_id==='strategie-04a'),archetype_id:'feldprobe',question_type:'feld_am_brett'};STRATEGY_CARDS.splice(0,99,c);strategyStart()})
   await ready('strategie-04a')
@@ -225,10 +227,10 @@ module.exports.gallery=async function(browser,out){
    await p.addInitScript(()=>{for(const [k,v] of Object.entries({hjlock:'0',coach:'erna',lang:'de',view:'heute',fx:'aus'}))localStorage.setItem('ot-'+k,v)})
    await p.goto('http://127.0.0.1:'+server.address().port+'/frame')
    await p.locator('#sw [data-v="train"]').click()
-   await p.locator('[data-td=free-study]').waitFor()
-   await shot('1-plan')
+   const all=async()=>{if(!await p.locator('#trainingFree').isVisible())await p.locator('#trAll').click()}
+   await p.locator('#trAll').waitFor();await shot('1-plan');await all();await p.locator('[data-td=free-study]').waitFor()
    assert.equal(await p.locator('#trainingFree .stgl').count(),0)
-   await p.locator('[data-td=free-study]').click()
+   await all();await p.locator('[data-td=free-study]').click()
    await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.pair===0)
    await shot('2-frage')
    await p.evaluate(()=>{tacTap('a4');tacTap('a6')})
@@ -264,7 +266,7 @@ module.exports.gallery=async function(browser,out){
     HJ.s.pro=true;HJ.s.elo=800;SP.c='vera';goTab('train')
    })
    const free=p.locator('#trainingFree'),odds=p.locator('#trOdds')
-   await free.waitFor()
+   await all();await free.waitFor()
    assert.deepEqual(await free.locator('.tdGroup').evaluateAll(g=>Object.fromEntries(g.map(x=>[x.id,[...x.querySelectorAll('[data-td^=trip-] .tdtx b')].map(b=>b.textContent)]).filter(x=>x[1].length))),{trTactics:['Zwischenzug finden','Matt in zwei Zügen','Mattdrohung abwehren'],trRules:['Kandidaten vergleichen']})
    assert.equal(await free.locator('.tdCard:is([data-td^=trip-],[data-td=speed],[data-td=clock],[data-td^=vg-])').count(),10)
    assert.equal(await odds.locator('.tdGroupH small').textContent(),'ohne Wertung')
