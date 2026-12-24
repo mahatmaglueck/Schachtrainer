@@ -77,6 +77,8 @@
 - In der Reise bleibt der nächste Schritt eines Kapitels am unteren Rand sichtbar, solange du liest.
 - Dein Profil zeigt zuerst, was du geschafft hast, und darunter die nächste Aufgabe aus deinem Tagesplan.
 - Behoben: „Profil“ und „Spielen“ öffneten sich mitten auf der Seite, wenn man vorher gescrollt hatte.
+- Endspiele: Tipps und das Urteil „Gewinn verschenkt“ stimmen jetzt auf jedem Gerät. Dame, Turm, zwei Türme und Bauer gegen König sind vollständig ausgerechnet statt geschätzt. Auf langsamen Geräten konnte der Tipp bisher Umwege gehen oder den Gewinn verpassen. Der Gegner wehrt sich dort so lange wie möglich.
+- Behoben: Beim „Remis halten“ galt die Stellung schon als verloren, wenn der Gegner umwandelte, auch wenn du die neue Dame sofort schlagen konntest.
 - Behoben: In allen Sprachen außer Deutsch konnte die App beim Öffnen einer Analyse einfrieren.
 
 ## 1.88.0 – 2026-12-22

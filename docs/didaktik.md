@@ -97,7 +97,9 @@ Jedes der sieben Endspiele hat eine Leitfrage, drei Schritte und vier Stellungen
 - **Verschenkt ein Zug den Gewinn oder das Remis,** sagt die App das sofort, wiederholt den Schritt und bietet „Zurücknehmen“ an. Danach zählt die Stellung als mit Hilfe gelöst.
 - **Nach jeder gelösten Stellung kommt eine andere,** auch bei der Wiederholung nach Tagen. „Neu starten“ bleibt bei derselben.
 
-Geprüft: alle 28 Stellungen mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser gibt es kein Urteil über einzelne Züge.
+**Ausgerechnet statt geschätzt** (`13a-endspiel-tabelle.js`): Dame, Turm, zwei Türme und Bauer gegen König kennt die App vollständig. Tipp, Urteil und die Verteidigung des Gegners stimmen dort auf jedem Gerät, auch ohne Stockfish. Bei zwei Türmen bleibt der eigene König stehen. Ein Umweg von einem Zug ist nur erlaubt, wenn er zum gelernten Schritt passt und das Zuglimit sicher reicht. Lucena und Philidor haben zu viele Figuren dafür und nutzen weiter Stockfish. Prüfung: `tests/endspiel-tabelle.test.cjs` und `tests/endspiel-browser.cjs`.
+
+Geprüft: alle 28 Stellungen mit der Endspieldatenbank von Lichess. Das Urteil „verschenkt“ stimmte bei allen 183 geprüften Zügen mit ihr überein. Nur nach den eigenen Tipps gespielt, führen alle 28 gegen Stockfish zum Ziel. Ohne Stockfish im Browser fehlt das Urteil nur bei Lucena und Philidor.
 
 ## Trainerprüfungen und starke Gegner
 

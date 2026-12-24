@@ -34,10 +34,26 @@ function endMen(g){
 }
 function endStep(id,g){try{return END_STEP[id]?.(endMen(g))??null}catch(e){stErr(e);return null}}
 const endStepText=(id,step)=>step==null?'':T('end.'+id+'.'+(step+1))
+// Bewertung im Endspiel: ausgerechnet, wo es geht (13a-endspiel-tabelle.js), sonst Stockfish. mate zählt die Züge von Weiß bis zum Ziel.
+async function endEval(fen,ms){
+ const x=etLook(fen)
+ return x?{src:'exakt',cp:0,mate:x.n,best:null}:evalPos(fen,ms)
+}
+// Der Gegner wehrt sich so lange wie möglich. Bei gleich guten Zügen entscheidet der Zufall, damit nicht jede Partie gleich läuft.
+function endDefend(fen){
+ const g=new Chess(fen),out=[]
+ for(const m of g.moves({verbose:true})){
+  const h=new Chess(fen);h.move(m)
+  const n=etLook(h.fen())?.n
+  if(n!=null)out.push([m.from+m.to+(m.promotion||''),n])
+ }
+ const best=out.filter(x=>x[1]===Math.max(...out.map(y=>y[1])))
+ return best.length?best[Math.floor(Math.random()*best.length)][0]:null
+}
 /* Hat der letzte Zug das Ziel verschenkt? a ist die Bewertung danach aus Sicht von Weiß.
    Gemessen an 183 Zügen: Erhaltene Gewinne ab +3,9, verschenkte bis +0,4. Erhaltenes Remis ab -0,6, verschenktes bis -3,3. */
 function endSpoiled(goal,my,a){
- if(!a||a.src!=='Stockfish'||a.over)return false
+ if(!a||!['Stockfish','exakt'].includes(a.src)||a.over)return false
  const sign=my==='w'?1:-1,mine=a.mate?sign*Math.sign(a.mate)*1e4:sign*(a.cp||0)
  return goal==='draw'?mine<=-200:mine<200
 }
@@ -57,9 +73,33 @@ const END_FITS={
  lucena:{0:(m,a)=>m.piece==='r'&&m.san.includes('+')&&endFile(m.to)===endFile(a.k)&&endRank(m.to)<=1},
  philidor:{1:m=>m.piece==='r'&&endRank(m.to)===5,2:m=>m.piece==='r'&&(endRank(m.from)>1?endRank(m.to)<=1:m.san.includes('+'))}
 }
+/* Derselbe Tipp, wenn alles ausgerechnet ist. Ein Zug, der zum Schritt passt, darf einen Umweg von einem Zug machen,
+   aber nur solange das Zuglimit trotzdem sicher reicht. null: Hier hilft die Tabelle nicht weiter. */
+function endExactMove(id,g,goal,top){
+ const fen=g.fen(),here=etLook(fen),now=endStep(id,g),men=endMen(g),used=Math.ceil(g.history().length/2),lim=ENDG.find(e=>e.id===id).lim
+ if(!here||goal!=='draw'&&here.n==null||goal==='draw'&&here.n!=null)return null
+ const seen=endSeen(g),all=[]
+ for(const m of g.moves({verbose:true})){
+  const h=new Chess(fen),u=m.from+m.to+(m.promotion||'');h.move(m)
+  if(h.in_checkmate())return{u,plan:true}
+  // Umwandeln ist das Ziel. Die Dame zuerst, der Turm nur, wenn sie patt setzen würde.
+  if(m.promotion){if(here.n===1&&'qr'.includes(m.promotion)&&!h.in_stalemate())all.push({u,n:m.promotion==='q'?0:.5,step:2,fit:true});continue}
+  const n=etLook(h.fen())?.n,step=endStep(id,h)
+  if(goal==='draw'?n!=null:n==null)continue
+  const fit=now!=null&&(step>now&&(goal==='draw'||step>top)||!!END_FITS[id]?.[now]?.(m,men,endMen(h)))
+  all.push({u,n:n||0,step,fit,seen:seen.has(endPlace(h))})
+ }
+ if(!all.length)return null
+ const least=Math.min(...all.map(x=>x.n)),near=(a,b)=>a.n-b.n||(b.step??-1)-(a.step??-1)
+ const fits=all.filter(x=>x.fit&&(goal==='draw'||!x.seen&&x.n<=least+1&&used+1+x.n<=lim)).sort(near)
+ const pick=fits[0]||all.sort(near)[0]
+ return{u:pick.u,plan:pick.fit||now===2||id==='krrk'&&now===1}
+}
 /* Der Zug für den dritten Tipp. Lieber einer, der zum Schritt passt (plan), aber nur, wenn er genauso vorankommt wie der beste Zug.
    Ein Matt darf höchstens einen Zug länger dauern. Beim Gewinnen führt kein Tipp in eine Stellung zurück, die schon da war. Ein Schritt, der schon einmal erreicht war (top), wird nicht neu angesteuert, sonst dreht man sich im Kreis. */
 async function endPlanMove(id,g,goal,my,top=-1){
+ const sure=endExactMove(id,g,goal,top)
+ if(sure)return sure
  const fen=g.fen(),now=endStep(id,g),men=endMen(g),fits=[],fresh=[],seen=goal==='draw'?new Set():endSeen(g)
  for(const m of g.moves({verbose:true})){
   const h=new Chess(fen),u=m.from+m.to+(m.promotion||'');h.move(m)
@@ -75,13 +115,13 @@ async function endPlanMove(id,g,goal,my,top=-1){
  if(best?.src==='Stockfish'&&!fresh.some(x=>x[0]===best.best)){
   let top=null
   for(const [u,f] of fresh.slice(0,24)){
-   const a=await evalPos(f,80),v=!a||endSpoiled(goal,my,a)?null:a.mate?1e5-Math.abs(a.mate):Math.abs(a.cp||0)
+   const a=await endEval(f,80),v=!a||endSpoiled(goal,my,a)?null:a.mate?1e5-Math.abs(a.mate):Math.abs(a.cp||0)
    if(v!=null&&(!top||v>top.v))top={u,v}
   }
   if(top)best={...best,best:top.u,mate:top.v>5e4?1e5-top.v:null}
  }
  if(best?.src==='Stockfish')for(const [u,f] of fits.slice(0,8)){
-  const a=await evalPos(f,150)
+  const a=await endEval(f,150)
   if(!a||endSpoiled(goal,my,a))continue
   const far=a.mate?Math.abs(a.mate):99
   // Ist das Matt noch zu weit weg zum Ausrechnen, genügt, dass der Gewinn bleibt.
