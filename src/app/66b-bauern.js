@@ -69,6 +69,30 @@ async function bsOpen(k,{back=T('bs.t'),home=null,done=null}={}){
  el.innerHTML=`<p>${esc(T('bs.gm',{n:Number(r.n).toLocaleString(LANG||'de'),a:T('bs.'+k+'.a'),w:pct,d:draw,l:100-pct-draw}))}</p><ul class="bsGames">${r.games.map((g,i)=>`<li><button type="button" class="btn" data-bsg="${i}"><b>${esc(vbName(g.white)+' – '+vbName(g.black))}</b><small>${esc([g.result.replace(/1\/2/g,'½'),String(g.date||'').slice(0,4),T('bs.won',{a:T('bs.'+k+(g.own?'.a':'.b'))})].filter(Boolean).join(' · '))}</small></button></li>`).join('')}</ul>`
  el.querySelectorAll('[data-bsg]').forEach(x=>x.onclick=()=>bsGame(r.games[+x.dataset.bsg],k,home))
 }
+/* Abruf statt Haken: Ein gelesener Plan zählt erst, wenn man ihn an einem späteren Tag noch weiß. Gefragt wird nach 1, 7 und 21 Tagen,
+   falsch beginnt von vorn. HJ.s.lq = {Struktur:{s:Stufe, next:Tag, day:Tag, ok:einmal gewusst}}, gelesen steht in HJ.s.lw. */
+const LQ_GAPS=[1,7,21]
+function lqOf(k){const r=HJ.s.lw?.[k];return r?HJ.s.lq?.[k]||{s:0,next:studyAddDay(r,LQ_GAPS[0])}:null}
+const lqDue=k=>{const q=lqOf(k);return!!q&&q.s<LQ_GAPS.length&&q.next<=hjToday()}
+function lqDone(k,ok){
+ const q=lqOf(k),s=ok?q.s+1:0
+ ;(HJ.s.lq||={})[k]={s,next:studyAddDay(hjToday(),LQ_GAPS[Math.min(s,LQ_GAPS.length-1)]),day:hjToday(),ok:!!q.ok||ok}
+ hjSave()
+}
+// Drei Pläne, einer passt zur Stellung. Danach steht der richtige da, mit dem der Gegenseite.
+function lqOpen(k,{back=T('bs.t'),done=null}={}){
+ // Reihenfolge und falsche Pläne wechseln mit dem Tag, sonst merkt man sich nur den Platz.
+ const b=bsOf(k),turn=+hjToday().slice(-2),rest=BS.map(x=>x.k).filter(x=>x!==k),opts=[rest[turn%4],rest[(turn+1)%4]]
+ opts.splice(turn%3,0,k)
+ const w=hjPage('bsAsk',esc(T('bs.'+k)),`<div class="bsTop">${tdArt({fen:b.fen+' w - - 0 1'})}<div><p>${esc(T('lq.ask'))}</p></div></div>
+ <div class="bsPlans" id="lqList">${opts.map(o=>`<button type="button" class="btn lqOpt" data-lq="${o}">${esc(T('bs.'+o+'.own'))}</button>`).join('')}</div><div id="lqSay" role="status"></div>`,done,back)
+ w.querySelectorAll('[data-lq]').forEach(x=>x.onclick=()=>{
+  const ok=x.dataset.lq===k;lqDone(k,ok)
+  w.querySelector('#lqList').remove()
+  w.querySelector('#lqSay').innerHTML=`<p class="lwAll">${ok?icon('check')+' ':''}${esc(T(ok?'lq.yes':'lq.no'))}</p><div class="bsPlans">${[[1,'.a','.own'],[0,'.b','.foe']].map(([,h,t])=>`<section class="bsPlan"><h3>${esc(T('bs.'+k+h))}</h3><p>${esc(T('bs.'+k+t))}</p></section>`).join('')}</div><button type="button" class="btn pri" id="lqGo">${esc(T('train.continue'))}</button>`
+  const go=w.querySelector('#lqGo');go.onclick=()=>w.querySelector('.pgBack').click();go.focus({preventScroll:true})
+ })
+}
 async function bsGame(g,k,home){
  try{
   const d=await api('/api/gm/game/'+g.id);pgClear()

@@ -1791,9 +1791,11 @@ async function checkPackD(w){
  assert.ok(!q('#pvpgn').classList.contains('pri'))
  // Endstellung statt Partie-ID, einschließlich vertauschter Farben und Deckung.
  const reason=line=>run(`(()=>{const g=new Chess();for(const u of '${line}'.split(' '))if(!mvUci(g,u))throw Error(u);return mateExplanation(g.fen())})()`)
- assert.match(reason('e2e4 f7f6 d2d4 g7g5 d1h5'),/h5 → g6 → f7 → e8/)
- assert.match(reason('e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7'),/f7 → e8.*f7.*c4/)
- assert.match(run("mateExplanation('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1')"),/a8.*g8.*f7.*f8/)
+ // Worte statt Felder: wer Schach gibt, warum niemand hilft, warum der König nicht wegkommt
+ assert.equal(reason('e2e4 f7f6 d2d4 g7g5 d1h5'),['mate.q','mate.help','mate.ownrest'].map(k=>run(`T('${k}')`)).join(' '))
+ assert.equal(reason('e2e4 e7e5 f1c4 b8c6 d1h5 g8f6 h5f7'),['mate.q','mate.guard','mate.ownrest'].map(k=>run(`T('${k}')`)).join(' '))
+ assert.match(run("mateExplanation('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1')"),/^Der Turm gibt Schach\..*eigenen Bauern/);assert.doesNotMatch(run("mateExplanation('R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1')"),/[a-h][1-8]|→/)
+ assert.match(run("mateExplanation('6rk/6pp/7N/8/8/8/8/6K1 b - - 0 1')")||'-',/^-$/)
  assert.equal(run("mateExplanation('R5k1/5pp1/8/8/8/8/8/6K1 b - - 0 1')"),'')
  assert.equal(run("mateExplanation('kaputt')"),'')
  assert.match(run("reviewIdea(new Chess('3q3k/5N2/8/8/8/8/8/K7 b - - 0 1'),{to:'f7',color:'w'},null)"),/f7.*(d8.*h8|h8.*d8)/)

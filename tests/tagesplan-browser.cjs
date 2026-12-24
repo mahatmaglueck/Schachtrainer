@@ -49,6 +49,21 @@ async function one(browser,out,hero,width,height,theme,lang){
    for(let i=0;i<4;i++)tdEvent('tac',{puzzle:'schwach'+i,themes:['pin'],focus:'pin',result:'retry'})
    ls.set('ot-today','null');const r=tdPlan().tasks.map(t=>t.action+':'+t.min);ls.set('ot-training-events',ev);ls.set('ot-coach',old[0]);CO.id=old[1];ls.set('ot-today','null');return r})
   assert.deepEqual(share,['lp:5','tac:5'])
+  // 2b · Jeder Übungstag hat neben den Karten einen Schwerpunkt: was am längsten nicht dran war. Eine angesehene Eröffnung kommt wieder, auch das Endspiel.
+  const lead=await p.evaluate(()=>{
+   const ev=ls.get('ot-training-events',null),st=HJ.s.study,lm=ls.get('ot-lm','{}'),eg=ls.get('ot-endg','{}'),R=REP[0],D=864e5,now=Date.now()
+   HJ.s.study={intro:hjToday(9),sched:Object.fromEntries(STUDY_GOALS.map(g=>[g,{next:hjToday(-9)}]))};HJ.s.eloH=[{t:now-D,r:1600,o:'lotte',s:1}];ls.set('ot-endg','{}')
+   ls.set('ot-lm',JSON.stringify({[R.line.name]:ST_LEARNING.record({},R.line,R.side,ST_LEARNING.sections(R.line,R.side)[0],'see',{errors:0,hints:0,mistakes:{}},now-2*D).entry}))
+   window.__NC.ui.planMinutes='10';const s=lpLoad();s.minutes=10;s.seconds=46;lpStore(s) // 46 Sekunden je Karte: Aufgerundet passten die Karten nicht mehr neben den Schwerpunkt
+   const day=E=>{ls.set('ot-training-events',JSON.stringify({seq:9,items:Object.entries(E).map(([kind,n],i)=>({seq:i+1,kind,t:now-n*D,themes:[],result:'clean',puzzle:'q'+i}))}));ls.set('ot-today','null');const t=tdPlan().tasks;return t.map(x=>x.action).join('+')+(t.reduce((n,x)=>n+x.min,0)<=10?'':' zu lang')}
+   const r=[day({opening:9,end:3,tac:2,lp:1}),day({opening:1,end:5,tac:2}),day({opening:2,end:1,tac:6}),day({opening:1,end:1,tac:1,study:1})]
+   ls.set('ot-lm',lm);ls.set('ot-endg',eg);HJ.s.study=st;ls.set('ot-training-events',ev);ls.set('ot-today','null');return r})
+  assert.deepEqual(lead.slice(0,3),['lp+opening','lp+end','lp+tac'],at);assert.match(lead[3],/^lp\+(tac|opening|end)$/)
+  // 2c · Wer nicht spielt, bekommt am nächsten Tag wieder Übungen statt noch einmal nur „Partie“.
+  const pause=await p.evaluate(()=>{const old=ls.get('ot-game-offer',null);HJ.s.eloH=[];window.__NC.ui.planMinutes='10';const s=lpLoad();s.minutes=10;lpStore(s);const plan=o=>{ls.set('ot-game-offer',JSON.stringify(o));ls.set('ot-today','null');return tdPlan().tasks.map(t=>t.action)},r=[plan(null),JSON.parse(ls.get('ot-game-offer','null')),plan({d:hjToday(1),n:1}),plan({d:hjToday(2),n:1})];ls.set('ot-game-offer',old||'null');ls.set('ot-today','null');return[r[0].join(),r[1]?.n,r[1]?.d===hjToday(),r[2].includes('game'),r[2][0],r[3].join()]})
+  assert.deepEqual(pause,['game',1,true,false,'lp','game'],at)
+  // Verlangt die Reise ein Duell, ist das die Partie des Tages und fällt nicht aus Zeitmangel weg.
+  assert.deepEqual(await p.evaluate(()=>{const s=lpLoad();s.minutes=10;lpStore(s);return lpBudget([{action:'study',min:3},{action:'opening',min:5},{action:'reise',due:true,min:10}]).map(t=>t.action)}),['reise'])
   // Reicht die Zeit nicht für alles, weichen die Karten, nicht die Fehler
   assert.deepEqual(await p.evaluate(()=>lpBudget([{action:'lp',min:6},{action:'opening',min:3},{action:'again',min:4},{action:'tac',practice:{},min:5}]).map(t=>t.action)),['again','tac'])
   // Nach einer Pause wartet auch mit Lernzeit genau die eine Stellung, die der Hinweis verspricht

@@ -119,7 +119,7 @@ function olStatus(){
    if(s&&s.due)p.textContent+=' '+olT('Wiederholen','Review')+' · '+new Date(s.due).toLocaleDateString(LANG,{day:'numeric',month:'short'});
    if(!on){
     // Die Eröffnung sitzt fürs Erste. Der Lernpfad sagt, was darauf aufbaut.
-    const way=lwSteps(o.rep),step=way[0].done&&way.find(x=>!x.done)
+    const way=lwSteps(o.rep),step=way[0].done&&way.find(lwOpenStep)
     if(step){p.textContent+=' '+T('lw.after',{o:trRaw(o.name)});button(step.h+': '+step.t,()=>{if(step.k!=='plan')return lwGo(step);TR.back={td:'lernpfad',y:0,lw:o.rep};goTab('train');step.go(trRaw(o.name))})}
     const home=trainingHome();button(home.t,home.go,step?'btn':undefined)
    }

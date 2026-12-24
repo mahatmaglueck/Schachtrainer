@@ -54,7 +54,32 @@ const tdPuzzles=co=>(ST_LEARNING.profiles[co]||ST_LEARNING.profiles.erna).puzzle
 function tdGameDue(){
  const m=typeof lpLoad==='function'?lpLoad().minutes:0
  if(m&&m<10||typeof lpFirst==='function'&&lpFirst())return false
- return ST_LEARNING.gameDue([...(HJ.s?.eloH||[]).map(x=>x.t),...(TV.data?.games||[]).map(g=>g.played_at*1000)],Date.now())
+ return ST_LEARNING.gameDue(tdPlayed(),Date.now(),tdOffer())
+}
+const tdPlayed=()=>[...(HJ.s?.eloH||[]).map(x=>x.t),...(TV.data?.games||[]).map(g=>g.played_at*1000)]
+const tdOffer=()=>{try{return JSON.parse(ls.get('ot-game-offer','null'))}catch(e){return null}}
+// Merkt sich einmal am Tag, dass eine Partie im Plan steht.
+function tdOffered(){
+ const o=tdOffer(),d=hjToday();if(o?.d===d)return
+ ls.set('ot-game-offer',JSON.stringify({d,n:o&&!tdPlayed().some(t=>hjDayOf(t)>=o.d)?o.n+1:1}))
+}
+/* Mit fester Lernzeit hat jeder Übungstag neben den Karten einen Schwerpunkt: Taktik, Grundübung, Eröffnung oder Endspiel.
+   Dran ist, was am längsten nicht dran war, eine belegte Schwäche bei Gleichstand zuerst. Die Karten bekommen, was übrig bleibt.
+   Vorher ging die Zeit immer zuerst an die Karten. Eine angesehene Eröffnung (fünf Minuten zum Üben) kam deshalb nie wieder. */
+function tdLead(){
+ const m=typeof lpLoad==='function'?lpLoad().minutes:0;if(!m)return null
+ const again=2*Math.min(3,studyAgainDue().length),game=tdGameDue();if(again&&game)return null
+ const st=stgCur(),co=tdMethod().id,today=hjToday(),last={},L=[],log=HJ.s.study
+ for(const e of tdEvents().items){const d=hjDayOf(e.t);if(d<today&&d>(last[e.kind]||''))last[e.kind]=d}
+ // Bei fünf Minuten passt nur eins von beiden: Karten und Schwerpunkt wechseln sich ab.
+ if(m<10&&(last.lp||'')<=['tac','study','opening','end'].map(k=>last[k]||'').sort().at(-1))return null
+ const practice=st>=2&&tdPractice()
+ if(practice)L.push({id:'tac',min:Math.max(3,tdPuzzles(co))})
+ if(st===0&&!log?.intro||log?.intro&&log.intro<today&&studyDue().length)L.push({id:'study',min:3})
+ const o=olSpec(undefined,co,true);if(o)L.push({id:'opening',min:o.stage==='see'?3:5})
+ if(st>=4&&endNext())L.push({id:'end',min:5})
+ if(st>=2&&!practice)L.push({id:'tac',min:Math.max(3,tdPuzzles(co))})
+ return L.filter(x=>x.min<=m-again-(game?10:0)).sort((a,b)=>(last[a.id]||'').localeCompare(last[b.id]||''))[0]||null
 }
 function tdCands(){
  const out=[],st=stgCur(),add=o=>{if(!out.some(x=>x.id===o.id))out.push(o)},co=tdMethod().id;
@@ -77,7 +102,7 @@ function tdCands(){
   add({id:'tac',ic:'tac',action:'tac',theme,target,practice,personal:true,t:olT('Taktik trainieren','Train tactics'),s:olT('{n} Aufgaben: {t}','{n} puzzles: {t}').replace('{n}',target).replace('{t}',tvTheme(theme)),min:Math.max(3,target),f:olT('Heute üben wir gezielt: {t}.','Today we focus on: {t}.').replace('{t}',tvTheme(theme))})}
  if(st>=4){const e=endNext();if(e)add({id:'end',ic:'end',action:'end',eg:e.id,t:olT('Endspiel üben','Practise an endgame'),s:e.t,min:5,f:olT('Wir üben heute genau diese Endstellung.','Today we practise this specific endgame.')})}
  // The journey is supplementary to the daily learning lesson, never a competing mandatory opening curriculum.
- const a=hjActive();if(a&&!(R&&HJ.s.duel))add({id:'reise',ic:'map',action:'reise',step:a.k,t:olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t')),s:olT('Ein Schritt in deiner Geschichte','One step in your story'),min:5,f:olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')});
+ const a=hjActive();if(a&&!(R&&HJ.s.duel))add({id:'reise',ic:'map',action:'reise',step:a.k,t:olT('Reise: {t}','Journey: {t}').replace('{t}',HL(a,'t')),s:olT('Ein Schritt in deiner Geschichte','One step in your story'),...(['duel','play'].includes(a.task?.type)?{min:10,due:tdGameDue()}:{min:5}),f:olT('Deine Geschichte wartet auf dich.','Your story is waiting for you.')});
  if(!R&&!['duel','play'].includes(a?.task?.type))add({id:'game',ic:'game',action:'game',t:olT('Eine Partie spielen','Play a game'),s:olT('Gelerntes anwenden','Apply what you learned'),min:10,f:olT('Wende das Gelernte in einer Partie an.','Apply what you learned in a game.'),due:tdGameDue()});
  try{(typeof hjSideOpen==='function'?hjSideOpen():[]).filter(c=>c.nar&&!narHave(c)).slice(0,1).forEach(c=>add({id:'nar',ic:'cal',action:'nar',nar:c.id,t:HL(c,'t'),s:olT('Gustavs Narrenkalender','Gustav’s Fool’s Calendar'),min:5}))}catch(e){stErr(e)}
  if(!R&&a?.task?.eg&&out.findIndex(t=>t.id==='end')>2){
@@ -96,6 +121,11 @@ function tdCands(){
  const personal=out.findIndex(t=>timed?t.practice:t.practice?.motif)
  const intro=out.findIndex(t=>t.action==='opening'&&(timed||t.lesson.stage==='see'))
  if(intro>=0&&personal>intro)out.splice(intro,0,...out.splice(personal,1))
+ const lead=tdLead(),k=lead?out.findIndex(t=>t.id===lead.id):-1
+ if(k>=0){
+  const [t]=out.splice(k,1);t.focus=true
+  out.splice(1+out.findLastIndex(x=>['lp','again','probe','resume'].includes(x.action)),0,t)
+ }
  return out;
 }
 function tdGo(t){
@@ -227,6 +257,7 @@ function tdPlan(){
  // Zusatzziele bei Trainingsereignissen mitwerten, aber getrennt vom Plan speichern.
  try{if(typeof epTasks==="function")epTasks()}catch(e){stErr(e)}
  const visible=typeof lpBudget==='function'?lpBudget(P.tasks,P.first):P.tasks
+ if(visible.some(t=>t.due&&!t.done))tdOffered()
  return{P,tasks:visible.map(t=>Object.assign(tdText(t),{go:()=>tdGo(t)}))};
 }
 

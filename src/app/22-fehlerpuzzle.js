@@ -188,21 +188,19 @@ function mateExplanation(fen){
  if(!king)return ''
  const attackers=studyFind(g,(p,s)=>p.color!==side&&studyHits(g,s,king))
  if(!attackers.length)return ''
- const paths=attackers.map(s=>[s,...studyBetween(s,king),king].join(' → ')).join(' · ')
- const lines=[pMateLesson(fen)||T('why.matePath',{path:paths})]
- for(const a of attackers){
-  if(!studyHits(g,king,a))continue
-  const defenders=studyFind(g,(p,s)=>p.color!==side&&studyHits(g,s,a,king))
-  if(defenders.length)lines.push(T('why.mateGuard',{a,b:defenders[0]}))
- }
- const blocked=[],covered=[]
+ // In Worten, die man ohne Brettkoordinaten versteht: wer Schach gibt, warum niemand hilft, warum der König nicht wegkommt.
+ const a=attackers[0],near=studyHits(g,king,a),lines=[pMateLesson(fen)||T(attackers.length>1?'mate.two':'mate.'+g.get(a).type)]
+ if(attackers.length===1&&near)lines.push(T('mate.guard'))
+ if(attackers.length===1&&!near&&g.get(a).type!=='n')lines.push(T('mate.help'))
+ const blocked=[]
+ let covered=0
  for(const s of STUDY_SQ){
-  if(!studyHits(g,king,s))continue
-  if(g.get(s)?.color===side)blocked.push(s)
-  else if(studyFind(g,(p,t)=>p.color!==side&&studyHits(g,t,s,king)).length)covered.push(s)
+  if(!studyHits(g,king,s)||attackers.includes(s))continue
+  if(g.get(s)?.color===side)blocked.push(g.get(s).type)
+  else covered++
  }
- if(blocked.length)lines.push(T('why.mateBlock',{s:blocked.join(', ')}))
- if(covered.length)lines.push(T('why.mateCover',{s:covered.join(', ')}))
+ if(blocked.length)lines.push(T((blocked.every(t=>t==='p')?'mate.pawns':'mate.own')+(covered?'rest':'')))
+ else if(covered)lines.push(T('mate.all'))
  return lines.join(' ')
 }
 function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}

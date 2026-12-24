@@ -3,7 +3,7 @@ const {Chess}=require('../src/vendor/chess.js')
 const deck=require('../data/learning-deck.json')
 let now=Date.UTC(2026,0,1),a,example,events=[]
 // Ohne belegte Spielstärke und ohne fällige Partie: Hier geht es allein um die Karten.
-const ctx={ST_LEARNING:require('../src/learning.js'),tdGameDue:()=>false,studyAgainDue:()=>[],stgCur:()=>0,Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),LP_DECK:deck,
+const ctx={ST_LEARNING:require('../src/learning.js'),tdGameDue:()=>false,studyAgainDue:()=>[],tdLead:()=>null,stgCur:()=>0,Chess,trainingRecord:()=>{},LP_SKILLS:require('../data/skills.json'),LP_DECK:deck,
  Date:class extends Date{static now(){return now}},TC:{},tdEvent:(k,e)=>events.push(e),
  soPlay:p=>example=p,T:k=>k,hjToday:()=>new Date(now).toISOString().slice(0,10),tdEvents:()=>({items:[]})}
 for(const f of ['52-wiederholung','59-karten'])vm.runInNewContext(fs.readFileSync(__dirname+'/../src/app/'+f+'.js','utf8'),ctx)
@@ -211,6 +211,26 @@ for(const minutes of [5,10,20]){
  assert.equal(Object.keys(a.skills).length,48)
  assert.equal(Object.values(a.skills).filter(x=>ctx.lpReady(x)).length,48)
  console.log(minutes,'Minuten mit Fehlern und Pause · alle 48 Themen erreicht')
+}
+
+// Vier Wochen zu zehn Minuten, zehn Schüler je Stärke. Neue Karten gelingen nach der Elo-Formel. Es darf für Schwächere kein Ratespiel sein.
+for(const [theta,least] of [[600,.35],[800,.5],[1000,.6],[1500,.65]]){
+ let n=0,ok=0
+ for(let run=1;run<=10;run++){
+  let seed=run*7919;const rnd=()=>(seed=seed*16807%2147483647)/2147483647
+  const top=[500,500,600,800,900,1000].filter(r=>r<=theta).at(-1)
+  a={minutes:10,cards:{},skills:Object.fromEntries([1,2,3,4,5,6,8,9].map(id=>[id,{attempts:[],placed:true}])),probe:{finished:'x',top}}
+  for(let day=0;day<28;day+=2){
+   now=Date.UTC(2026,3,1+day);const task=ctx.lpTask()
+   for(task.solved=0;task.solved<task.cards.length;task.solved++){
+    const card=task.cards[task.solved],row=deck[card.id].find(r=>r[0]===card.key),old=a.cards[card.key],q=1/(1+10**((row[3]-theta)/400)),good=rnd()<(old?q+(1-q)*.6:q)
+    if(!old){n++;ok+=good}
+    ctx.lpLaunch(task);ctx.TC.t0=now;now+=45000;ctx.lpRecord(example,good?3:1,good?'ok':'retry')
+   }
+  }
+ }
+ assert(ok/n>=least,`Stärke ${theta}: nur ${Math.round(100*ok/n)} % der neuen Karten gelöst`)
+ console.log(`Stärke ${theta}: ${Math.round(100*ok/n)} % von ${n} neuen Karten gelöst`)
 }
 
 // Unterricht und Reise dürfen denselben Datensatz verwenden, aber nicht verbuchen.

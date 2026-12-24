@@ -50,6 +50,10 @@ async function one(browser,out,width,height,theme,lang){
   assert.deepEqual(said.slice(0,2),[[],[]]);assert.deepEqual(said.slice(2),[[2],[7],[12],[]])
   // 8 · „Deine Fehler“: häufigster Grundsatz je Art, erst ab zwei Belegen
   const most=n=>p.evaluate(n=>{const g=new Chess();'e4 e5 Nf3 Nc6 Bc4 Nf6 d3'.split(' ').forEach(s=>g.move(s));const x={fen:g.fen(),pre:'h7h6',best:'e1g1',mine:'c4a6',loss:20,t:'hang',opp:'x'};return grMost(Array.from({length:n},()=>({...x})))},n);assert.deepEqual([await most(1),await most(2)],[null,2])
+  // 9 · Auch andere Partien zählen: Wiederholt sich dort ein Grundsatz und ist sonst keiner offen, nennt ihn der Trainer. Ob es besser wird, behauptet er hier nicht.
+  assert.deepEqual(await p.evaluate(()=>{const keep=[HJ.s.gr,MISTS.by],g=new Chess();'e4 e5 Nf3 Nc6 Bc4 Nf6 d3'.split(' ').forEach(s=>g.move(s));const now=Math.floor(Date.now()/1000),x=(ago,o)=>({fen:g.fen(),pre:'h7h6',best:'e1g1',mine:'c4a6',loss:20,t:'hang',opp:'Netzgegner',at:now-ago*86400,...o}),run=(L,gr={g:7,r:{}})=>{HJ.s.gr=gr;MISTS.by={hang:L};grFromGames();return HJ.s.gr.r}
+   const one=run([x(1)]),old=run([x(20),x(21)]),two=run([x(1),x(2)]),e=two[2],kept=HJ.s.gr.g;HJ.s.gr.g+=9;const fake={__gr:[],history:()=>[]};CO.stats.acc=[1,1,1,1,1,1];const end=grEnd(fake).kept,open=run([x(1),x(2)],{g:7,r:{7:{n:1,g:7,day:hjToday(),d:1,x:[]}}})
+   HJ.s.gr=keep[0];MISTS.by=keep[1];return[Object.keys(one).length,Object.keys(old).length,Object.keys(two).join(),e.x.length,e.x[0].opp,e.x[0].ply,e.ext,end,Object.keys(open).join()]}),[0,0,'2',2,'Netzgegner',8,1,null,'7'])
   assert.equal(await p.evaluate(()=>grMerge({g:3,r:{}},{g:5,r:{1:{}}}).g),5)
   assert.deepEqual(errors,[])
  }finally{await p.close()}}

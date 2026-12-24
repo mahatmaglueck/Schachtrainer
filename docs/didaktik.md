@@ -78,7 +78,14 @@ Der Hintergrunddienst berücksichtigt synchronisierte Daten. Ein Fortschritt kan
 
 ## Partien und Stoff nach Spielstärke
 
-- **Zehn Minuten sind voreingestellt** (`PlanMinutes`). Ohne Lernzeit fehlen die Lernkarten und damit der eigentliche Lehrplan. In den persönlichen Einstellungen lassen sich 5, 10, 20 oder „Aus“ wählen, jede eigene Wahl bleibt. Die Zeit geht zuerst an die Partie, dann an fällige Fehler, belegte Schwächen, Lernkarten und zuletzt an den Rest. Neulinge machen zuerst die Lernprobe.
+- **Zehn Minuten sind voreingestellt** (`PlanMinutes`). Ohne Lernzeit fehlen die Lernkarten und damit der eigentliche Lehrplan. In den persönlichen Einstellungen lassen sich 5, 10, 20 oder „Aus“ wählen, jede eigene Wahl bleibt. Die Zeit geht zuerst an die Partie, dann an fällige Fehler, den Schwerpunkt des Tages und an Lernkarten. Neulinge machen zuerst die Lernprobe.
+- **Ein Schwerpunkt je Übungstag** (`tdLead`): Taktik, Grundübung, Eröffnung oder Endspiel, je nachdem, was am längsten nicht dran war. Eine belegte Schwäche geht bei Gleichstand vor. Die Karten bekommen die übrige Zeit. Bei fünf Minuten wechseln sich Karten und Schwerpunkt ab. Früher nahmen die Karten so viel, dass eine angesehene Eröffnung in vier Wochen nie geübt wurde.
+- **Neue Karten sind lösbar** (`lpStart`, `LP_AIM`). Sie liegen etwas unter der eigenen Stärke, damit ungefähr zwei von drei gelingen. Zu Schweres wartet, solange es Leichteres gibt. Die Stärke kommt aus den schon gewerteten Themen, sonst aus Partien oder der höchsten gelösten Stufe der Probe. `tools/leichtekarten.cjs` hält für häufige Themen leichte Stellungen vor. Geprüft wird das mit gerechneten Schülern in `tests/plan185.cjs`, echte ersetzt das nicht.
+- **Kein wachsender Stapel** (`lpDueTrim`). Sitzt ein Thema, genügt davon eine fällige Karte am Tag. Sonst bliebe für Neues keine Zeit.
+- **Wer nicht spielt, hängt nicht fest.** Bleibt die Partie aus dem Plan liegen, kommen erst wieder ein, zwei, höchstens drei Übungstage. Danach fragt der Plan erneut.
+- **Ein gelesener Plan ist noch nicht gelernt** (`lqOpen`). Einen Tag später fragt der Trainer, welcher von drei Plänen zur Stellung passt, danach nach 7 und 21 Tagen. Falsch beginnt von vorn.
+- **Matt in Worten.** Die Erklärung nennt, wer Schach gibt, warum niemand hilft und warum der König nicht wegkommt. Felder und Pfeilketten stehen dort nicht.
+- **Grundsätze aus allen Partien** (`grFromGames`). Wiederholt sich in Online-Partien ein Verstoß, nennt ihn der Trainer, wenn sonst keiner offen ist. „Seit drei Partien nicht mehr passiert“ sagt er nur bei Botpartien, denn nur die sieht er Zug für Zug.
 - **Vorbilder statt Noten.** Großmeisterpartien zeigen nach der Partie, was andere in derselben Stellung spielten. Anders heißt nicht schlechter, deshalb steht dort kein Urteil.
 - **Eröffnung, Mittelspiel und Endspiel gehören zusammen.** Der Lernpfad verbindet die Züge einer Eröffnung mit der Taktik, dem Plan und dem Endspiel, die daraus entstehen. So hat jede Übung einen Grund.
 - **Ein Grundsatz statt einer Fehlerzahl.** „Zwei Patzer“ hilft nicht weiter, „Prüfe ungedeckte Figuren“ schon. Mehr als zwei auf einmal merkt sich niemand. Zu jedem Grundsatz steht seine Ausnahme, und geübt wird zuerst an der eigenen Stellung.
@@ -122,6 +129,7 @@ Ist ein Spiel in der Reise noch nicht frei, kommt das nächste passende.
 
 - Die eigene Stellung bleibt der erste Schritt. Das Spiel kommt dazu und ersetzt keine Übung.
 - Ab etwa 1000 Elo steht es nur noch auf der Seite des Grundsatzes, nicht mehr auf der Ergebniskarte.
+- Danach verbindet der Trainer beides: Er erinnert an die eigene Partie, in der genau das passierte, und bietet die Stellung an (`naBridge`).
 - Ein gewonnenes Spiel zählt nicht als eingehaltener Grundsatz. Das zeigt erst die nächste Partie.
 
 ## Trainerprüfungen und starke Gegner

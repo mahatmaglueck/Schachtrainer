@@ -240,6 +240,10 @@ test('a game is due every other day and at most three days a week',()=>{
  assert.equal(L.gameDue([at(2),at(4),at(6)],noon),false,'drei Spieltage in der Woche');
  assert.equal(L.gameDue([at(3),at(3),at(3),at(3)],noon),true,'viele Partien an einem Tag sind ein Spieltag');
  assert.equal(L.gameDue([NaN,undefined,at(-1)],noon),true,'ungültige und künftige Zeiten zählen nicht');
+ // Stand die Partie im Plan und niemand spielte, ist erst wieder Übung dran: einen, zwei, höchstens drei Tage. Wer spielt, beendet die Pause.
+ const back=n=>L.day(at(n));assert.equal(L.gameDue([],noon,{d:back(0),n:1}),true,'am selben Tag bleibt sie stehen');
+ assert.deepEqual([1,2,3,4,5].map(n=>L.gameDue([],noon,{d:back(n),n:1})),[false,true,true,true,true]);assert.deepEqual([1,2,3,4].map(n=>L.gameDue([],noon,{d:back(n),n:2})),[false,false,true,true]);assert.deepEqual([1,2,3,4].map(n=>L.gameDue([],noon,{d:back(n),n:9})),[false,false,false,true]);
+ assert.equal(L.gameDue([at(3)],noon,{d:back(3),n:3}),true,'am Angebotstag gespielt');
  let played=[],n=0;for(let d=0;d<28;d++){const now=new Date(2027,0,1+d,12).getTime();if(L.gameDue(played,now)){played.push(now);n++}}
  assert.equal(n,12,'zwölf Partien in vier Wochen');
 });

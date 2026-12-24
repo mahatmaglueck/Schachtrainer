@@ -253,7 +253,7 @@ EXTM.push('mini');
 {const g0=extG;extG=function(){return mode=='mini'?MGS.g:g0()}}
 {const t0=extTap;extTap=function(n){return mode=='mini'?mgTap(n):t0(n)}}
 {const c0=extCard;extCard=function(){return mode=='mini'?mgCardMain():c0()}}
-{const a=$('prepa').onclick,b=$('prepb').onclick;$('prepa').onclick=e=>mode=='mini'?mgBtnA():a(e);$('prepb').onclick=e=>mode=='mini'?null:b(e)}
+{const a=$('prepa').onclick,b=$('prepb').onclick;$('prepa').onclick=e=>mode=='mini'?mgBtnA():a(e);$('prepb').onclick=e=>mode=='mini'?naOwn():b(e)}
 const mgMyTurn=()=>mode=='mini'&&MGS.g&&!MGS.res&&!MGS.busy&&MGS.g.turn()=='w';
 function mgDests(){const S=MGS,d=new Map();if(!mgMyTurn()||S.id=='wuerfel'&&!S.die)return d;
  mgMoves(S.id,S.g,S.die).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)});return d}
@@ -270,7 +270,7 @@ function mgStart(id,from){
  if(!again||from)MGS.from=from||null
  if(view!=='mini'){setView('mini');window.scrollTo(0,0)}
  extEnter('mini');flip=false;prevKey=null;
- Object.assign(MGS,{id,set,g:set?naGame(set):new Chess(d.fen),opp,stars:0,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
+ Object.assign(MGS,{id,set,g:set?naGame(set):new Chess(d.fen),opp,stars:0,bridge:null,die:null,res:null,mine:0,busy:false,tip:0,rid:MGS.rid+1});
  MGS.lvl=N.lvl;MGS.step=N;if(d.na?.solo)MGS.say='';else mgSay('start');
  // Figurenzeile aus der Story-Bibel, nur beim Standardgegner der Geschichte.
  if(d.line&&opp===d.opp)MGS.say=mgT(d.line);
@@ -345,11 +345,12 @@ function mgEnd(r,mv){
   else if(stars<3)t+=' '+stT(['Den dritten Stern gibt es für einen schnellen Sieg gegen einen stärkeren Gegner (ab 900).','The third star is for a quick win against a stronger opponent (900+).']);
   if(!d.na?.solo)t+=' '+(S.up?T('mg.next',{n:S.up.n,e:S.up.elo}):T('mg.top'))
   else if(!S.up&&stars>1)t+=' '+T('na.top')
+  if(d.na)t+=naBridge(S)
   mgCo(t,'praise');
   try{hjToast(stT(['Minispiel gewonnen','Mini game won'])+': '+mgT(d.t),xp)}catch(e){}
   try{const sq=mv&&mv.to;if(sq)boardOk($('board'),sq,'star')}catch(e){}}
  else if(r=='d'){mgSay('draw');mgCo(stT(['Remis – keiner kam durch. Noch eine Runde?','Draw – nobody got through. One more round?']))}
- else if(d.na){mgSay('win');mgCo(naLost(S))}
+ else if(d.na){mgSay('win');mgCo(naLost(S)+naBridge(S))}
  else{S.say=S.id=='wuerfel'||S.g.in_checkmate()?fillSay(pickOne(sayList(c,'win')),c,null):stT(['Ha! Diesmal war ich schneller.','Ha! I was faster this time.']);
   mgCo({bauern:stT(['{n} war im Rennen schneller. Achte auf freie Bauern und zähle die Züge bis zur letzten Reihe.','{n} was faster in the race. Watch for passed pawns and count the moves to the last rank.']),
    huegel:stT(['{n} war zuerst am Ziel. Halte die Zentrumsfelder mit Bauern und Figuren besetzt.','{n} got there first. Keep the centre squares covered with pawns and pieces.']),
@@ -374,7 +375,9 @@ function mgCardMain(){
  const ob=`<div class="obub"><span class="obav"${hjAv(c.id)}>${c.e}</span><div class="obtx"><b>${esc(c.n)}${c.elo?` <span class="elo">≈ ${c.elo}</span>`:''}</b>${S.say?`<p class="clamp">${esc(S.say)}</p>`:''}${stl}</div></div>`;
  $('otext').innerHTML=(d.na?.solo?'':ob)+(d.na?`<p class="naScore" role="status">${esc(naScore(S))}</p>`:'')+(S.id=='wuerfel'&&S.die?mgDie(S.die):'')+(S.co?coBubHTML(esc(S.co),S.kind):'');
  extRow(S.id=='wuerfel'&&my&&!S.die?stT(['Würfeln','Roll']):S.res==='w'&&S.up?d.na?.solo?T('na.go'):T('mg.go',{n:S.up.n}):S.res?T('mg.again'):stT(['Neu starten','Restart']),'',S.res||S.id=='wuerfel'&&my&&!S.die?'a':null);
- $('prepa').disabled=false;$('prepb').classList.add('hide')
+ $('prepa').disabled=false
+ const own=S.res&&S.bridge!=null&&d.na;$('prepb').classList.toggle('hide',!own)
+ if(own)$('prepb').textContent=T('gr.own')
  // Regeln und Auswertung stehen ganz da. Zurück führt der Pfeil oben.
  $('otext').querySelector('.cobub .clamp')?.classList.remove('clamp')}
 /* Karten und Reihen: siehe 43b-nebenabenteuer.js (nbCard, jrShelves) */

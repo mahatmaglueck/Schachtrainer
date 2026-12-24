@@ -189,7 +189,13 @@
   return{stage,n,next,last:card.card_id,seen:{...r.seen,[card.card_id]:n},clean:grade===3?today:r.clean,helped:grade===3?r.helped:today};
  }
  // Spielen gehört zum Training: an jedem zweiten Tag, höchstens an drei von sieben Tagen. Ob gegen Bots oder auf einer Plattform, ist egal.
- function gameDue(times,now){
+ // offer = {d,n}: an welchem Tag zuletzt eine Partie im Plan stand und wie oft nacheinander niemand spielte.
+ // Dann ist erst wieder Übung dran: einen Tag Pause, danach zwei, höchstens drei. Sonst stünde jeden Tag nur „Partie“ im Plan.
+ function gameDue(times,now,offer){
+  if(offer?.d&&offer.d<day(now)&&!times.some(t=>t<=now&&day(t)>=offer.d)){
+   const [y,m,d]=offer.d.split('-').map(Number);
+   if(day(now)<=day(new Date(y,m-1,d+Math.min(3,offer.n||1)).getTime()))return false;
+  }
   const ago=n=>{const d=new Date(now);d.setDate(d.getDate()-n);return day(d)};
   const played=new Set(times.filter(t=>Number.isFinite(t)&&t<=now).map(day));
   if(played.has(ago(0))||played.has(ago(1)))return false;

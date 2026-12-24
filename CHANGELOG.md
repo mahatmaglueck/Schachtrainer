@@ -97,6 +97,13 @@
 - Der Trainer empfiehlt das passende Minispiel: Lässt du öfter eine Figur ungedeckt stehen, übst du genau das bei der „Bärenjagd“. Es steht beim Grundsatz und für Einsteiger auch gleich nach der Partie.
 - Jede Karte zeigt am Bild, was dahinter liegt: Ausschnitt für eine Stellung, ganzes Brett für eine Partie, Puzzleteil für eine Übung, starker Bauer für deine eigenen Fehler.
 - „Bauernkloppe“ heißt jetzt „Bauernlauf“.
+- Der Tagesplan passt besser zu dir: Neue Lernkarten richten sich nach dem, was du schon löst. Für den Anfang gibt es über hundert leichte Stellungen mehr.
+- Jeder Übungstag hat neben den Karten einen Schwerpunkt: Taktik, Grundübung, Eröffnung oder Endspiel. Was du begonnen hast, kommt so auch wieder dran.
+- Magst du gerade nicht spielen, bekommst du am nächsten Tag wieder Übungen statt noch einmal nur eine Partie.
+- Nach einem Matt steht in einfachen Worten, warum der König nicht mehr wegkommt.
+- Lernpfad: Einen Tag nach dem Lesen fragt dich der Trainer, ob du den Plan noch weißt. Erst dann ist er abgehakt.
+- Der Trainer erkennt wiederkehrende Fehler jetzt auch in deinen Online-Partien und nennt den Grundsatz dazu.
+- Nach einem Naschspiel erinnert dich der Trainer an deine eigene Partie, in der genau das passiert ist, und führt dich zu der Stellung.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

@@ -1,7 +1,7 @@
 /* ================= Lernpfad: von der Eröffnung bis ins Endspiel =================
    Je Repertoire-Eröffnung vier Schritte, die zusammengehören: die Züge, die Taktik, die daraus entsteht, der Plan fürs Mittelspiel
    und das Endspiel, das dazu passt. Der Stand kommt aus dem, was ohnehin gespeichert ist (Abschnitte, Karten, Endspiele).
-   Neu ist nur HJ.s.lw = {Struktur:Tag}: Plan gelesen. Reihenfolge wie REP. */
+   Neu ist nur HJ.s.lw = {Struktur:Tag}: Plan gelesen, dazu der Abruf nach Tagen (lqOpen in 66b). Reihenfolge wie REP. */
 const LW=[{skill:16,bs:'iso',eg:'kpk'},{skill:38,bs:'hole',eg:'lucena'},{skill:18,bs:'block',eg:'philidor'},{skill:25,bs:'hang',eg:'kpkd'}]
 const LW_CARDS=3
 function lwSteps(rep){
@@ -13,16 +13,18 @@ function lwSteps(rep){
  return[
   {k:'open',h:T('theme.opening'),t:trRaw(r.line.name),n:known,m:parts.length,art:tdTaskArt({action:'opening',lesson:{rep,side:r.side,count:parts[0]}}),go:()=>olStart(olSpec(rep)||{rep,count:parts[parts.length-1],stage:'recall',review:true,mentor:coach().id})},
   {k:'tac',h:T('sub.tactics'),t:T(LP_SKILLS[x.skill-1].label),n:tac,m:LW_CARDS,art:artSkill(x.skill),go:()=>lpFree(x.skill,true)},
-  {k:'plan',h:T('tv.net.mid'),t:T('bs.'+x.bs),n:HJ.s.lw?.[x.bs]?1:0,m:1,art:{...bsArt(x.bs),flip:r.side==='b'},go:(back=T('tab.train'))=>bsOpen(x.bs,{back,done:quiet=>quiet||lwPaint(rep,2)})},
+  {k:'plan',h:T('tv.net.mid'),t:T('bs.'+x.bs),n:(HJ.s.lw?.[x.bs]?1:0)+(HJ.s.lq?.[x.bs]?.ok?1:0),m:2,wait:!!HJ.s.lw?.[x.bs]&&!HJ.s.lq?.[x.bs]?.ok&&!lqDue(x.bs),art:{...bsArt(x.bs),flip:r.side==='b'},go:(back=T('tab.train'))=>(lqDue(x.bs)?lqOpen:bsOpen)(x.bs,{back,done:quiet=>quiet||lwPaint(rep,2)})},
   {k:'end',h:T('theme.endgame'),t:trRaw(end.t),n:solved?1:0,m:1,art:biEnd(end.fen),go:()=>tdGo({action:'end',eg:x.eg})}
  ].map(s=>({...s,rep,done:s.n>=s.m}))
 }
 const lwWhy=s=>T('lw.'+s.rep+'.'+s.k)
-const lwNext=rep=>lwSteps(rep).find(s=>!s.done)||null
+// Ein gelesener Plan wartet bis morgen, solange geht es mit dem nächsten Schritt weiter.
+const lwOpenStep=s=>!s.done&&!s.wait
+const lwNext=rep=>lwSteps(rep).find(lwOpenStep)||null
 // Der nächste Schritt nach einer gelernten Eröffnung. Nur, was die Stufe des Spielers schon freigibt.
 function lwAdvice(){
  for(let rep=0;rep<REP.length;rep++){
-  const steps=lwSteps(rep),s=steps[0].done&&steps.find(x=>!x.done)
+  const steps=lwSteps(rep),s=steps[0].done&&steps.find(lwOpenStep)
   if(s&&stgCur()>=(s.k==='end'?4:2))return s
  }
  return null
@@ -42,8 +44,8 @@ function lwOpen(rep){
 // Nach dem Plan steht der Weg noch darunter: neu zeichnen und den Fokus zurückgeben.
 function lwPaint(rep,focus){
  const box=$('lwOne')?.__done&&$('lwBox');if(!box)return
- const steps=lwSteps(rep),next=steps.find(s=>!s.done)
- box.innerHTML=`${next?'':`<p class="lwAll">${icon('check')} ${esc(T('lw.all'))}</p>`}<ol class="miList lwSteps">${steps.map((s,i)=>`<li${s===next?' aria-current="step"':''}>${tdArt(s.art)}<div><small>${i+1} · ${esc(s.h)}</small><h3>${s.done?icon('check'):''}${esc(s.t)}</h3><p>${esc(lwWhy(s))}</p>${s.m>1?`<small>${esc(T('path.count',{n:s.n,m:s.m}))}</small>`:''}</div><button type="button" class="btn${s===next?' pri':''}" data-lws="${i}" aria-label="${esc(T(s.done?'train.repeat':s===next?'profile.next':'lw.start')+': '+s.t)}">${esc(T(s.done?'train.repeat':s===next?'profile.next':'lw.start'))}</button></li>`).join('')}</ol>`
+ const steps=lwSteps(rep),next=steps.find(lwOpenStep)
+ box.innerHTML=`${steps.some(s=>!s.done)?'':`<p class="lwAll">${icon('check')} ${esc(T('lw.all'))}</p>`}<ol class="miList lwSteps">${steps.map((s,i)=>`<li${s===next?' aria-current="step"':''}>${tdArt(s.art)}<div><small>${i+1} · ${esc(s.h)}</small><h3>${s.done?icon('check'):''}${esc(s.t)}</h3><p>${esc(lwWhy(s))}</p>${s.wait?`<small>${esc(T('lq.wait'))}</small>`:s.m>1?`<small>${esc(T('path.count',{n:s.n,m:s.m}))}</small>`:''}</div><button type="button" class="btn${s===next?' pri':''}" data-lws="${i}" aria-label="${esc(T(s.done?'train.repeat':s===next?'profile.next':'lw.start')+': '+s.t)}">${esc(T(s.done?'train.repeat':s===next?'profile.next':'lw.start'))}</button></li>`).join('')}</ol>`
  box.querySelectorAll('[data-lws]').forEach(b=>b.onclick=()=>lwGo(steps[+b.dataset.lws]))
  if(focus!=null)box.querySelector(`[data-lws="${focus}"]`)?.focus({preventScroll:true})
 }
@@ -58,9 +60,10 @@ function lwRead(k){
 }
 // Zwei Geräte: Gelesenes beider zählt, bei den Strukturen der höhere Zähler.
 function lwMerge(a,b){
- for(const k of ['lw','bs']){
+ for(const k of ['lw','bs','lq']){
   if(!a[k]&&!b[k])continue
   const out={...b[k],...a[k]}
+  if(k==='lq')for(const [s,x] of Object.entries(b.lq||{}))if((x?.day||'')>(out[s]?.day||''))out[s]=x
   if(k==='bs')for(const [s,x] of Object.entries(b.bs||{}))if((x?.n||0)>(out[s]?.n||0))out[s]=x
   a[k]=b[k]=out
  }

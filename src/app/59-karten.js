@@ -75,10 +75,30 @@ function lpKnown(s,id){
  return ST_LEARNING.skillKnown(LP_SKILLS[id-1],(typeof strategyElo==='function'?strategyElo():null)??s.probe?.level)
 }
 function lpAvailable(s,id){
+ // Wer es in der Probe schon konnte, darf es üben, auch wenn eine Voraussetzung noch wackelt.
+ if(s.skills[id]?.placed)return true
  return LP_SKILLS[id-1].requires.every(k=>{
   const n=1+LP_SKILLS.findIndex(x=>x.id===k)
   return lpKnown(s,n)||lpReady(s.skills[n])||s.skills[n]?.placed||s.skills[n]?.reviewed
  })
+}
+// Womit eine neue Fähigkeit anfängt: im Schnitt der schon gewerteten, sobald es drei sind. Davor zählt die belegte Spielstärke, dann die
+// höchste in der Probe gelöste Stufe, ohne beides 1100. Vorher galten die 1100 für alle, und wer bei 600 stand, bekam fast nur Unlösbares.
+function lpStart(s){
+ const rated=Object.values(s.skills).map(x=>x.rating?.r).filter(Boolean)
+ if(rated.length>=3)return rated.reduce((a,r)=>a+r,0)/rated.length
+ const elo=(typeof strategyElo==='function'?strategyElo():null)??s.probe?.level
+ return elo??(s.probe?.finished?s.probe.top??LP_PLACE[0][1]:1100)
+}
+// Neue Karten liegen etwas unter der eigenen Stärke, dann gelingen etwa zwei von drei. Was darüber liegt, wartet, solange es Leichteres gibt.
+// Bis LP_EASY gilt eine Karte immer als passend, sonst stünde ganz unten nichts mehr zur Wahl.
+const LP_AIM=150,LP_EASY=600
+// Sitzt ein Thema, genügt davon eine fällige Karte am Tag, die älteste zuerst. Sonst wiederholt man immer dieselben Stellungen,
+// der Stapel wächst jeden Tag, und für neue bleibt keine Zeit. Wackelt es wieder (lpRefresh), kommen alle zurück.
+function lpDueTrim(s,due){
+ const n={}
+ due.sort((a,b)=>a.next.localeCompare(b.next))
+ due.splice(0,due.length,...due.filter(c=>!lpReady(s.skills[c.id])||lpRefresh(s.skills[c.id])||(n[c.id]=(n[c.id]||0)+1)<=1))
 }
 function lpPlan(s,today,needs){
  const available=Object.keys(LP_DECK).map(Number).filter(id=>lpAvailable(s,id))
@@ -88,16 +108,16 @@ function lpPlan(s,today,needs){
   if(!/^(assigned|tournament):[^:]{1,128}$/.test(a.source)||a.until<today||a.from>today)continue
   if(!priority.has(a.source)||a.loss>priority.get(a.source).loss)priority.set(a.source,a)
  }
- const assigned=[],due=[],focus=[],fresh=[],done=new Set(),counts={}
+ const assigned=[],due=[],focus=[],fresh=[],done=new Set(),counts={},start=lpStart(s)
  const blocked=new Set(s.blocked||[])
  for(const x of Object.values(s.cards))if(x.first===today)counts[x.id]=(counts[x.id]||0)+1
  for(const id of available){
   const skill=s.skills[id],history=skill?.recent||skill?.attempts?.map(x=>x.ok)||[]
   const rate=history.length?history.filter(Boolean).length/history.length:.7
-  const rating=(skill?.rating?.r||1100)+(rate<.6?-180:rate>.85?80:0)-(s.cause==='rush'?120:0)
+  const rating=(skill?.rating?.r||start)-LP_AIM+(rate<.6?-180:rate>.85?80:0)-(s.cause==='rush'?120:0)
   for(const [i,[key,,,level]] of LP_DECK[id].entries()){
    if(blocked.has(key)&&!s.cards[key])continue
-   const old=s.cards[key],card={id,i,key,diff:Math.abs(rating-level),next:old?.next}
+   const old=s.cards[key],card={id,i,key,diff:Math.abs(rating-level),over:level-Math.max(LP_EASY,rating+LP_AIM),next:old?.next}
    if(old?.day===today||old&&old.id!==id)continue
    // In der Probe allein gelöst und nach Spielstärke bekannt: keine Wiederholung nötig.
    if(old){if(old.next<=today&&!(skill?.placed&&!lpRefresh(skill)&&lpKnown(s,id)))due.push(card);continue}
@@ -108,10 +128,12 @@ function lpPlan(s,today,needs){
    else if(!lpReady(skill)&&!lpKnown(s,id))fresh.push(card)
   }
  }
- due.sort((a,b)=>a.next.localeCompare(b.next))
+ lpDueTrim(s,due)
  if(s.returning&&due.length)due.sort((a,b)=>a.diff-b.diff)
  const shown=c=>s.skills[c.id]?.placed?1:0
- for(const group of [focus,fresh])group.sort((a,b)=>(group===fresh?shown(a)-shown(b):0)||LP_SKILLS[a.id-1].stage-LP_SKILLS[b.id-1].stage||a.diff-b.diff)
+ // Zuerst Passendes. Danach lieber etwas zu Schweres als Grundzüge, die die Probe schon gezeigt hat, und Unerreichbares ganz zuletzt.
+ const tier=c=>c.over>200?4:c.over>0?2:!shown(c)?0:c.id>6?1:3
+ for(const group of [focus,fresh])group.sort((a,b)=>tier(a)-tier(b)||LP_SKILLS[a.id-1].stage-LP_SKILLS[b.id-1].stage||a.diff-b.diff)
  const selected=[],limit=Math.min(60,Math.max(1,Math.round(s.minutes*60/(s.seconds||60))))
  const take=group=>{
   const eligible=c=>!done.has(c.key)&&(c.next||(counts[c.id]||0)<3)
@@ -141,9 +163,9 @@ function lpTask(){
  s.blocked=tdEvents().items.filter(e=>e.kind==='tac'&&e.puzzle).map(e=>e.puzzle)
  s.returning=lpPause(s)>=14
  // Bei längeren Einheiten Zeit für die praktische Anwendung freihalten.
- // Fällige Fehler und belegte Schwächen gehen neuen Karten vor.
+ // Fällige Fehler und der Schwerpunkt des Tages gehen neuen Karten vor.
  const game=tdGameDue()?10:0,free=s.minutes-game
- const must=2*Math.min(3,studyAgainDue().length)+(stgCur()>=2&&tdPractice()?Math.max(3,tdPuzzles(tdMethod().id)):0)
+ const must=2*Math.min(3,studyAgainDue().length)+(tdLead()?.min||0)
  const reserve=game+Math.min(free,Math.max(must,s.minutes>=10?Math.floor(free*.4):0))
  const cards=s.minutes>reserve?lpPlan({...s,minutes:s.minutes-reserve},hjToday(),lpNeeds()):[]
  const own=chainCur(),step=own&&chainNext(own)
@@ -151,7 +173,7 @@ function lpTask(){
   cards.unshift({own:HJ.s.chain.cur,step,key:'own:'+own.game+':'+step})
   if(cards.length>Math.min(60,Math.max(1,Math.round((s.minutes-reserve)*60/(s.seconds||60)))))cards.pop()
  }
- return cards.length?{id:'lp',ic:'tac',action:'lp',cards,target:cards.length,min:Math.min(s.minutes,Math.ceil(cards.length*(s.seconds||60)/60)),solved:0}:null
+ return cards.length?{id:'lp',ic:'tac',action:'lp',cards,target:cards.length,min:Math.min(Math.max(1,s.minutes-reserve),Math.ceil(cards.length*(s.seconds||60)/60)),solved:0}:null
 }
 function lpLaunch(t){
  const c=t.cards[t.solved]
@@ -222,7 +244,7 @@ function lpRecord(p,grade,outcome){
    rec.placed=rec.placed||grade===3&&!old
    if(rec.placed)for(const k of LP_INFER[id]||[])(s.skills[k]||={attempts:[]}).placed=true
    if(s.probe?.cards[s.probe.solved]?.key===p.id){
-    s.probe.solved++;s.probe.miss=grade===3?0:(s.probe.miss||0)+1;s.probe.right=(s.probe.right||0)+(grade===3)
+    s.probe.solved++;s.probe.miss=grade===3?0:(s.probe.miss||0)+1;s.probe.right=(s.probe.right||0)+(grade===3);if(grade===3)s.probe.top=[...LP_PLACE,...LP_HARD][s.probe.solved-1]?.[1]??s.probe.top
     if(s.probe.miss>(s.probe.up?0:1))s.probe.cards=s.probe.cards.slice(0,s.probe.solved)
     // Alles richtig: Die Probe geht weiter, bis es zum ersten Mal nicht klappt. So bekommt ein starker Spieler keinen Anfängerstoff.
     if(s.probe.right===s.probe.solved&&s.probe.solved>=LP_PLACE.length){
@@ -251,7 +273,7 @@ function lpRecord(p,grade,outcome){
     rec.attempts=rec.attempts.slice(-5)
     if(lpReady(rec))rec.qualified||=day
    }
-   if(id>6&&id!==10&&!p.lp.kind&&!p.id.startsWith('drill-'))rec.rating=lpRating(rec.rating,p.rating,[0,0,.5,1][grade])
+   if(id>6&&id!==10&&!p.lp.kind&&!p.id.startsWith('drill-'))rec.rating=lpRating(rec.rating||{r:lpStart(s)},p.rating,[0,0,.5,1][grade])
   }
  }
  const schedule=old?.day===day?old:lpSchedule(old,grade,day)
@@ -281,10 +303,10 @@ function lpBudget(tasks,first){
  if(!s.minutes)return tasks
  let left=s.minutes
  // Ist eine Partie dran, bekommt sie ihre Zeit zuerst. Gespielt wird sie zuletzt.
- const play=tasks.find(t=>t.action==='game'&&t.due&&t.min<=left)
+ const play=tasks.find(t=>(t.action==='game'||t.action==='reise')&&t.due&&t.min<=left)
  if(play)left-=play.min
- // Die Zeit vergeben: zuerst fällige Fehler, dann belegte Schwächen, Karten und der Rest. Gezeigt wird in der gewohnten Reihenfolge.
- const rank=t=>t.action==='probe'?-1:t.action==='again'?0:t.practice?1:t.action==='lp'?2:3,taken=new Set([play])
+ // Die Zeit vergeben: zuerst fällige Fehler, dann der Schwerpunkt des Tages, Karten und der Rest. Gezeigt wird in der gewohnten Reihenfolge.
+ const lead=tasks.some(t=>t.focus)?'focus':'practice',rank=t=>t.action==='probe'?-1:t.action==='again'?0:t[lead]?1:t.action==='lp'?2:3,taken=new Set([play])
  for(const t of tasks.slice().sort((a,b)=>rank(a)-rank(b)))if(t!==play&&t.min>0&&t.min<=left){taken.add(t);left-=t.min}
  const result=tasks.filter(t=>taken.has(t)).sort((a,b)=>Number(b.action==='again')-Number(a.action==='again')||Number(b.action==='lp')-Number(a.action==='lp'))
  return result.length?result:tasks.filter(t=>t.done)
