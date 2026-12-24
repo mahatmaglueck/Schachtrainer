@@ -2075,6 +2075,19 @@ body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-to
 .prGrow dl>div{display:flex;flex-direction:column;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf);min-width:0;overflow-wrap:anywhere;hyphens:auto}
 .prGrow dd{display:contents}.prGrow b{order:1;font:var(--fw-r) var(--fs-3xl)/1 var(--font-story)}.prGrow dt{order:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{order:3;color:var(--mute);font-size:var(--fs-s)}
 @media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--sp-5);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr))}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
+/* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
+body.gameEnd :is(#playrow.row,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
+.geCard{display:grid;gap:var(--sp-3);cursor:default}
+.geTop{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--sp-4);align-items:center}
+body.gameEnd #scur:not(:has(.rres)){display:none}
+.geTop .tdArt{width:100%;height:112px;min-height:0;aspect-ratio:auto;border-radius:var(--r-l);overflow:hidden}
+.geTop small{color:var(--mute);font-size:var(--fs-s)}.geTop h3{margin:0;font-family:var(--font-story);font-weight:var(--fw-r);font-size:var(--fs-3xl);line-height:1.15}
+.geCard p{margin:0}.geSub{font-size:var(--fs-s);font-weight:var(--fw-b)}.geTop q{display:block;margin-top:var(--sp-1);color:var(--mute);font-size:var(--fs-s)}
+.geNotes{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-1);font-size:var(--fs-s)}.geNotes li{display:flex;gap:var(--sp-2);align-items:flex-start}.geNotes .ic{width:18px;height:18px;flex:none;color:var(--ok)}
+.geCo{display:flex;gap:var(--sp-3);align-items:center}.geFace{flex:0 0 44px;height:44px;border-radius:50%;background:center/cover no-repeat}
+.geGo{display:flex;flex-wrap:wrap;gap:var(--sp-2)}.geGo .btn{flex:1 1 40%;min-height:44px;margin:0;white-space:normal}.geGo .btn.pri{flex-basis:100%;min-height:48px}
+@media(max-width:359px){.geTop{grid-template-columns:84px minmax(0,1fr);gap:var(--sp-3)}.geTop h3{font-size:var(--fs-2xl)}}
+.geChat{display:inline-flex;align-items:center;gap:var(--sp-2);justify-self:start}.geChat .ic{width:18px;height:18px}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}

@@ -205,7 +205,7 @@ function hjEnd(){
  const d=HJ.s.duel;if(!d||view!='spiel'||SP.c!=d.bot||!game)return;
  let res=PG.over&&PG.over.res;if(!res){if(game.in_checkmate())res=game.turn()=='w'?'0-1':'1-0';else if(game.game_over())res='1/2-1/2';else return}
  // Das Duell gehört zur Geschichte: Von hier führt der Rückweg in sein Kapitel.
- game.__story=hjStep(d.k)?.ch;spSync()
+ game.__story=hjStep(d.k)?.ch;game.__step=d.k;spSync()
  HJ.s.duel=null;if(d.prevTc&&d.prevTc!=CK.tc){CK.tc=d.prevTc;ls.set('ot-tc',CK.tc)}
  const s=hjStep(d.k);if(!s){hjSave();return}
  const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',need=s.task.need,nm=curChar().n;hjTick();HJ.lastEnd={s,won,draw};

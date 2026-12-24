@@ -62,7 +62,7 @@ function shDebrief(){
   if(G.trap)lines.push(de?`${G.trap}× habe ich dich in eine Stellung gelockt, in der du schon mal danebenlagst.`:`${G.trap}× I lured you into a position where you once went wrong.`);
   lines.push(won?(de?'Du hast dich selbst geschlagen. Merk dir, wie.':'You beat yourself. Remember how.'):(de?'Vor jedem Zug: Was steht ungedeckt – bei dir und bei mir?':'Before every move: what is undefended – yours and mine?'));
   const last=(game.history({verbose:true}).slice(-1)[0]||{}).to||'e4';
-  setTimeout(()=>coAsk(won?'matt':'jubel',last,lines.join(' '),[{t:de?'Analysieren':'Analyse',f:()=>{try{$('playan').click()}catch(e){stErr(e)}}},{t:de?'Nochmal':'Again',pri:true,f:()=>{try{newBotGame(curChar())}catch(e){stErr(e)}}},{t:de?'Schließen':'Close',sm:true,f:()=>{}}],{id:'schatten',n:de?'Dein Schatten':'Your shadow',e:'👤'}),1800);
+  setTimeout(()=>coAsk(won?'matt':'jubel',last,lines.join(' '),[{t:de?'Schließen':'Close',sm:true,f:()=>{}}],{id:'schatten',n:de?'Dein Schatten':'Your shadow',e:'👤'}),1800);
  }catch(e){stErr(e,'Schatten-Auswertung')}}
 // Zusätzliche Chance auf eine flüchtige Zugwahl. Das ist ein Spielmodell,
 // keine empirische Fehlerquote. Ein Zuschlag entschärft die Zeitnot.

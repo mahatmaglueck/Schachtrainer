@@ -97,9 +97,10 @@ function coEnd(){
  try{wmGameEnd()}catch(e){stErr(e)}
  try{hjGameEnd()}catch(e){stErr(e)}
  let hs='';try{hs=hjCoachEnd()}catch(e){stErr(e)}
- if(hs&&(!coachOn()||!CO.stats)){coSay(hs,'',[],{force:true});return}
- if(!coachOn()||!CO.stats)return;const s=CO.stats,c=coach(),acc=s.acc.length?Math.round(s.acc.reduce((x,y)=>x+y,0)/s.acc.length):null;
- coSay(`${hs?hs+' ':''}${vlPick(c,'end')} Bilanz: ${s.blun} Patzer, ${s.mist} Fehler, ${s.inacc} Ungenauigkeiten, ${s.praise}× gelobt${acc!==null?` · Genauigkeit ${acc} %`:''}.`,'',[{t:'Analysieren',pri:true,f:()=>$('playan').click()}]);
+ // Den Satz zeigt die Karte nach der Partie (48c-partieende.js).
+ // Die allgemeinen Abschiedssätze loben. Nach einer Niederlage passt nur, was wirklich zu sehen war.
+ const lost=hjEloRes()===(side==='w'?'0-1':'1-0')
+ if(game)game.__say=hs||(coachOn()&&CO.stats&&!lost?vlPick(coach(),'end'):'')
 }
 function renderCoaches(){
  $('colist').innerHTML=COACHES.map(c=>hjLocked(c.id)?`<div class="coc lockd"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(hjLockTx(c.id))}</span></div>`:`<button class="coc${CO.on&&CO.id==c.id?' on':''}" data-co="${c.id}"><span class="ce"${hjAv(c.id)}>${c.e}</span><span><b>${esc(c.n)}</b> <small>· ${esc(c.lv)}</small></span><span>${esc(c.d)} <span class="q">${esc(c.q)}</span></span>
