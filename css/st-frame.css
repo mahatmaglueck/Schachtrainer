@@ -975,7 +975,7 @@ body.zfocus #zentop{background:var(--acc);color:var(--acc-ink)}
 .hjav[data-av]{font-size:0}
 .tabav{display:inline-block;flex:none;width:18px;height:18px;border-radius:50%;vertical-align:middle;line-height:18px;text-align:center;font-size:var(--fs-s)}.tabav[data-av]{font-size:0}
 #swtr,#colbl{display:inline-flex;align-items:center;gap:calc(var(--sp-1) * 1.5)}
-@media(min-width:0px){#tview:not(.hide){display:flex;flex-direction:column;max-width:var(--page);margin:0 auto}}
+@media(min-width:0px){#tview:not(.hide){display:flex;flex-direction:column;width:100%;max-width:var(--page);margin:0 auto}}
 @media(min-width:900px){#tview:not(.hide){max-width:var(--page)}:is(#tview,#prCard) .tvmini{grid-template-columns:repeat(4,minmax(0,1fr))}:is(#tview,#prCard) #tvgrid .tvmini:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}:is(#tview,#prCard) .tvgrid>div:last-child{width:100%}}
 @media(min-width:0px){:is(#tview,#prCard) .tvgrid,#tview .tvnetw{display:contents}
 #tview #tvrate{order:1}#tview #tvprog{order:2}#tview #tvnet{order:3}#tview #tvnote{order:4}#tview #wmach{order:5}#tview #tvcosel{order:6}#tview #tvhello{order:7}
@@ -2064,6 +2064,17 @@ body.spsel #so-list #scur:has(.spHero){display:block;max-width:none}
 /* Alle Seiten beginnen auf derselben Höhe, mit demselben Titel */
 .sphead h2.pvh{font-size:var(--fs-page)}
 body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-top:var(--sp-2)}
+
+/* Das hast du geschafft: Woche und Fakten oben im eigenen Profil */
+.prGrow{display:grid;gap:var(--sp-3);padding:var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
+.prGrow h3{margin:0;font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story)}
+.growWeek{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);width:100%;min-height:var(--tap);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.growSay{display:flex;align-items:center;gap:var(--sp-1);color:var(--acc);font-weight:var(--fw-b)}.growSay .ic{flex:none;width:16px;height:16px}
+.growWeek .trWeek{margin:0}.growWeek .trWeek i:has(svg){background:var(--ok);color:var(--art-white)}.growWeek .trWeek small{color:var(--mute);font-size:var(--fs-xs)}
+.prGrow dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin:0}
+.prGrow dl>div{display:flex;flex-direction:column;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf);min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.prGrow dd{display:contents}.prGrow b{order:1;font:var(--fw-r) var(--fs-3xl)/1 var(--font-story)}.prGrow dt{order:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{order:3;color:var(--mute);font-size:var(--fs-s)}
+@media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--sp-5);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr))}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
 
 :root body [data-ui~="width"]{width:var(--ui-width)}
 :root body [data-ui~="height"]{height:var(--ui-height)}
