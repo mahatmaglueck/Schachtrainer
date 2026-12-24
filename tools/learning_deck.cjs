@@ -41,5 +41,7 @@ require('./kartenreserve.cjs')(deck,pool,skills,reserved)
 require('./leichtekarten.cjs')(deck,pool,skills,reserved)
 // „Angegriffene Figur retten“: eigene Stellungen aus den Eröffnungen, jede Antwort mit Stockfish geprüft (tools/rettungen.cjs)
 require('../data/rettungen.json').forEach(([fen,pre,answers,level],i)=>deck[13].push(['save-'+i,fen,pre+' '+answers[0],level,'save',answers]))
+// Vorrat zuletzt, damit alle früheren Plätze bleiben
+require('./leichtekarten.cjs')(deck,pool,skills,reserved,true)
 fs.writeFileSync('data/learning-deck.json',JSON.stringify(deck)+'\n')
 console.log(Object.entries(deck).map(([k,a])=>k+'='+a.length).join(' '))

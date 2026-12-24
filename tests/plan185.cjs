@@ -241,6 +241,28 @@ for(const [theta,least] of [[600,.35],[800,.5],[1000,.6],[1500,.65]]){
  console.log(`Stärke ${theta}: ${Math.round(100*ok/n)} % von ${n} neuen Karten gelöst`)
 }
 
+// Ein halbes Jahr zu zehn Minuten. Der Vorrat muss reichen: Vorher löste ein Schüler mit 600 im sechsten Monat noch 6 % der neuen Karten,
+// mit 1000 noch 23 %, weil nur noch Unlösbares übrig war. Die gerechneten Schüler werden dabei nicht stärker, das ist der härteste Fall.
+for(const [theta,least,hard] of [[600,.38,.35],[1000,.5,.15],[1400,.6,.15]]){
+ const months=Array.from({length:6},()=>[0,0,0]);let short=0
+ for(let run=1;run<=3;run++){
+  let seed=run*7919;const rnd=()=>(seed=seed*16807%2147483647)/2147483647
+  a={minutes:10,cards:{},skills:Object.fromEntries([1,2,3,4,5,6,8,9].map(id=>[id,{attempts:[],placed:true}])),probe:{finished:'x',top:theta}}
+  for(let day=0;day<180;day+=2){
+   now=Date.UTC(2026,3,1+day);const task=ctx.lpTask(),m=months[Math.floor(day/30)];if(!task||task.cards.length<6)short++
+   assert.equal(new Set(task.cards.map(c=>c.key)).size,task.cards.length,'Keine Karte zweimal am Tag')
+   for(task.solved=0;task.solved<task.cards.length;task.solved++){
+    const card=task.cards[task.solved],row=deck[card.id].find(r=>r[0]===card.key),old=a.cards[card.key],q=1/(1+10**((row[3]-theta)/400)),good=rnd()<(old?q+(1-q)*.6:q)
+    if(!old){m[0]++;m[1]+=good;m[2]+=row[3]>theta+250;assert(row[3]<=theta+700,`Stärke ${theta}: Karte mit ${row[3]}`)}
+    ctx.lpLaunch(task);ctx.TC.t0=now;now+=45000;ctx.lpRecord(example,good?3:1,good?'ok':'retry')
+   }
+  }
+ }
+ assert.equal(short,0,'An keinem Tag fehlen Karten')
+ months.forEach(([n,ok,far],i)=>{assert(ok/n>=least,`Stärke ${theta}, Monat ${i+1}: nur ${Math.round(100*ok/n)} % gelöst`);assert(far/n<=hard,`Stärke ${theta}, Monat ${i+1}: ${Math.round(100*far/n)} % viel zu schwer`)})
+ console.log(`Stärke ${theta}, sechs Monate: ${months.map(([n,ok])=>Math.round(100*ok/n)+' %').join(', ')}`)
+}
+
 // Unterricht und Reise dürfen denselben Datensatz verwenden, aber nicht verbuchen.
 Object.assign(ctx,{
  mvUci:(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}),

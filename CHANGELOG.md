@@ -114,6 +114,7 @@
 - Vier Knobelspiele zum Antippen: versteckte Figuren aufspüren, mit dem Springer jedes Feld besuchen, Figuren friedlich aufstellen und mit wenigen Figuren alles bewachen.
 - Trainer und Gegner sprechen am Brett: Begrüßung, Schach, Schlagen, Sieg und Niederlage, Denkfragen und die Regeln der Minispiele. Einschalten in der Trainerauswahl, nur auf Deutsch.
 - Auch Frostine, Pullunder-Paul, Gaukler Kasimir und Käpt’n Krummbein haben eine eigene Stimme.
+- Der Lernplan hat Vorrat für Monate: über 600 zusätzliche Lernkarten auf allen Stufen. Viel zu schwere Karten füllen den Plan nicht mehr, stattdessen wird vertieft oder wiederholt.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

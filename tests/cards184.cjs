@@ -13,12 +13,21 @@ for(const cards of Object.values(ctx.LP_DECK)){
 }
 // Jedes häufige Thema hat genug Leichtes. Vorher waren es bei „Schach abwehren“ zwei von vierzig.
 for(const id of [7,8,9,12,13,14,16,17,19,20])assert(ctx.LP_DECK[id].filter(r=>r[3]<=900).length>=10,'Leichte Karten fehlen: '+id)
+// Vorrat für Monate: Auf jeder Stufe von 850 bis 1800 genug aus den häufigen Themen.
+for(const cards of Object.values(ctx.LP_DECK))assert.equal(new Set(cards.map(r=>r[0])).size,cards.length,'Karte doppelt im Thema')
+for(const [a,b] of [[850,1000],[1000,1150],[1150,1300],[1300,1450],[1450,1600],[1600,1800]])assert(Object.values(ctx.LP_DECK).flat().filter(r=>r[3]>=a&&r[3]<b).length>=110,`Zu wenige Karten von ${a} bis ${b}`)
 // Ohne eigene Wertung zählt, was in der Probe gelang, sonst die leichteste Stufe. Mit drei gewerteten Themen ihr Schnitt.
 assert.deepEqual([{},{probe:{finished:'x'}},{probe:{finished:'x',top:800}},{probe:{finished:'x',top:800},skills:{a:{rating:{r:900}},b:{rating:{r:1000}},c:{rating:{r:1100}}}}].map(x=>ctx.lpStart({skills:{},...x})),[1100,500,800,1000])
 const low={minutes:10,cards:{},skills:{3:{attempts:[],placed:true},8:{attempts:[],placed:true}},probe:{finished:'x',top:600}}
 for(const id of [1,2,4,5,6])low.skills[id]={attempts:[],placed:true}
 const first=ctx.lpPlan(low,'2026-12-20',[]);assert.equal(first.length,10);assert(first.every(c=>ctx.LP_DECK[c.id][c.i][3]<=800),'Zu schwer für 600: '+first.map(c=>ctx.LP_DECK[c.id][c.i][3]))
 assert(first.some(c=>c.id===8),'In der Probe gezeigt heißt freigegeben')
+// Alle Themen sitzen: Dann vertieft der Plan an neuen Stellungen nah an der eigenen Stärke. Ist alles gesehen, wiederholt er früher,
+// aber nichts, was erst vor ein, zwei Tagen dran war.
+{const solid={minutes:10,cards:{},skills:Object.fromEntries(ctx.LP_SKILLS.map((_,i)=>[i+1,{qualified:'x',attempts:[],rating:{r:1200}}]))},day='2026-12-20',seen=(d,next)=>Object.fromEntries(Object.entries(ctx.LP_DECK).flatMap(([id,L])=>L.map((r,i)=>[r[0],{id:+id,day:d,first:d,next:next(i)}])))
+ const deep=ctx.lpPlan(solid,day,[]);assert.equal(deep.length,10,'Vertiefen');assert(deep.every(c=>Math.abs(ctx.LP_DECK[c.id][c.i][3]-1050)<=100),'Nah an der Stärke: '+deep.map(c=>ctx.LP_DECK[c.id][c.i][3]));assert(new Set(deep.map(c=>c.id)).size>=4,'Verschiedene Themen')
+ const early=ctx.lpPlan({...solid,cards:seen('2026-12-10',i=>i?'2027-02-01':'2027-01-02')},day,[]);assert.equal(early.length,10,'Früher wiederholen');assert(early.every(c=>c.i===0),'Was am ehesten fällig wird, zuerst')
+ assert.equal(ctx.lpPlan({...solid,cards:seen('2026-12-18',()=>'2027-01-02')},day,[]).length,0,'Gerade Geübtes ruht')}
 // Von einem sicheren Thema genügt eine fällige Karte am Tag, von einem wackeligen kommen alle.
 {const firm={qualified:'x',attempts:[]},due=['c','a','b'].map((key,i)=>({id:7,key,next:'2026-12-1'+(3-i)})).concat({id:9,key:'d',next:'2026-12-01'},{id:9,key:'e',next:'2026-12-02'}),keys=sk=>{const d=[...due];ctx.lpDueTrim({skills:sk},d);return d.map(c=>c.key).join('')}
  assert.equal(keys({7:firm,9:{attempts:[]}}),'deb');assert.equal(keys({7:{...firm,recent:[false,false]},9:firm}),'dbac')}

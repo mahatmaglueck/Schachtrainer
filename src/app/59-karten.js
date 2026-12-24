@@ -93,6 +93,11 @@ function lpStart(s){
 // Neue Karten liegen etwas unter der eigenen Stärke, dann gelingen etwa zwei von drei. Was darüber liegt, wartet, solange es Leichteres gibt.
 // Bis LP_EASY gilt eine Karte immer als passend, sonst stünde ganz unten nichts mehr zur Wahl.
 const LP_AIM=150,LP_EASY=600
+// Mehr als LP_FAR darüber kommt nur als eine Streckaufgabe am Tag dran (reach), bis LP_MAX (für Anfänger kleiner) und nicht, wenn das Thema gerade wackelt. Sonst lieber ein sicheres Thema an neuen Stellungen vertiefen (deep) oder eine Karte,
+// die mindestens LP_AGAIN Tage ruht, früher wiederholen (early). Vorher füllte Unlösbares den Plan, sobald das Passende verbraucht war.
+const LP_FAR=100,LP_MAX=r=>r<1000?250:350,LP_AGAIN=3
+// Alles Passende eines Themas gesehen: Dann öffnen drei gelungene Wiederholungen den Weg zum nächsten, auch wenn Schwereres übrig ist.
+const lpFits=(s,rec,level)=>level<=Math.max(LP_EASY,rec?.rating?.r||lpStart(s))+LP_FAR
 // Sitzt ein Thema, genügt davon eine fällige Karte am Tag, die älteste zuerst. Sonst wiederholt man immer dieselben Stellungen,
 // der Stapel wächst jeden Tag, und für neue bleibt keine Zeit. Wackelt es wieder (lpRefresh), kommen alle zurück.
 function lpDueTrim(s,due){
@@ -108,7 +113,7 @@ function lpPlan(s,today,needs){
   if(!/^(assigned|tournament):[^:]{1,128}$/.test(a.source)||a.until<today||a.from>today)continue
   if(!priority.has(a.source)||a.loss>priority.get(a.source).loss)priority.set(a.source,a)
  }
- const assigned=[],due=[],focus=[],fresh=[],done=new Set(),counts={},start=lpStart(s)
+ const assigned=[],due=[],focus=[],fresh=[],deep=[],early=[],reach=[],done=new Set(),counts={},start=lpStart(s),soon=studyAddDay(today,-LP_AGAIN)
  const blocked=new Set(s.blocked||[])
  for(const x of Object.values(s.cards))if(x.first===today)counts[x.id]=(counts[x.id]||0)+1
  for(const id of available){
@@ -120,32 +125,46 @@ function lpPlan(s,today,needs){
    const old=s.cards[key],card={id,i,key,diff:Math.abs(rating-level),over:level-Math.max(LP_EASY,rating+LP_AIM),next:old?.next}
    if(old?.day===today||old&&old.id!==id)continue
    // In der Probe allein gelöst und nach Spielstärke bekannt: keine Wiederholung nötig.
-   if(old){if(old.next<=today&&!(skill?.placed&&!lpRefresh(skill)&&lpKnown(s,id)))due.push(card);continue}
+   if(old){
+    if(old.next<=today){if(!(skill?.placed&&!lpRefresh(skill)&&lpKnown(s,id)))due.push(card)}
+    else if(old.day<=soon)early.push(card)
+    continue
+   }
    if(!lpActive(id,LP_DECK[id][i])||(counts[id]||0)>=3)continue
    const item=[...priority.values()].find(x=>x.skill===LP_SKILLS[id-1].id&&(!x.key||x.key===key))
    if(item){assigned.push({...card,source:item.source});priority.delete(item.source)}
+   else if(card.over>LP_FAR){if(card.over<=LP_MAX(start)&&rate>=.4&&!lpReady(skill)&&!lpKnown(s,id))reach.push(card)}
    else if(lpRefresh(skill)||needs.some(x=>x.id===id)||({miss:[8,13],calc:[14,43],rule:[10,11,12],rush:[7,8,9]})[s.cause]?.includes(id))focus.push(card)
-   else if(!lpReady(skill)&&!lpKnown(s,id))fresh.push(card)
+   else (!lpReady(skill)&&!lpKnown(s,id)?fresh:deep).push(card)
   }
  }
  lpDueTrim(s,due)
  if(s.returning&&due.length)due.sort((a,b)=>a.diff-b.diff)
  const shown=c=>s.skills[c.id]?.placed?1:0
- // Zuerst Passendes. Danach lieber etwas zu Schweres als Grundzüge, die die Probe schon gezeigt hat, und Unerreichbares ganz zuletzt.
- const tier=c=>c.over>200?4:c.over>0?2:!shown(c)?0:c.id>6?1:3
+ // Zuerst Passendes. Danach lieber etwas zu Schweres als Grundzüge, die die Probe schon gezeigt hat.
+ const tier=c=>c.over>0?2:!shown(c)?0:c.id>6?1:3
  for(const group of [focus,fresh])group.sort((a,b)=>tier(a)-tier(b)||LP_SKILLS[a.id-1].stage-LP_SKILLS[b.id-1].stage||a.diff-b.diff)
+ deep.sort((a,b)=>(a.over>0)-(b.over>0)||a.diff-b.diff)
+ reach.sort((a,b)=>a.over-b.over)
+ early.sort((a,b)=>a.next.localeCompare(b.next))
+ // Ein offenes Thema ohne passende neue Karte: seine alten zuerst, sie öffnen den Weg zur nächsten Streckaufgabe.
+ const going=new Set([...focus,...fresh].map(c=>c.id)),stuck=[...due,...early].filter(c=>!lpReady(s.skills[c.id])&&!lpKnown(s,c.id)&&!going.has(c.id))
+ // Gezeigte Grundzüge brauchen noch ihren Nachweis: einer am Tag, der Rest erst, wenn sonst nichts Neues bleibt.
+ const later=fresh.splice(fresh.findIndex(c=>tier(c)>1)>>>0),basic=later.filter(c=>tier(c)===3)
  const selected=[],limit=Math.min(60,Math.max(1,Math.round(s.minutes*60/(s.seconds||60))))
  const take=group=>{
   const eligible=c=>!done.has(c.key)&&(c.next||(counts[c.id]||0)<3)
   const c=group.find(x=>eligible(x)&&x.id!==selected.at(-1)?.id)||group.find(eligible)
   if(c&&!c.next)counts[c.id]=(counts[c.id]||0)+1
-  if(c){selected.push({id:c.id,i:c.i,key:c.key,source:c.source});done.add(c.key)}
+  if(c){selected.push({id:c.id,i:c.i,key:c.key,source:c.source,once:group});done.add(c.key)}
  }
  for(let i=0;i<limit;i++){
-  for(const g of [[due,focus,due,assigned.length?assigned:fresh][i%4],due,assigned,focus,fresh]){take(g);if(selected.length>i)break}
+  // Was weiterführt: Neues, sonst ein Nachweis, eine Streckaufgabe oder das offene Thema
+  const once=g=>selected.some(c=>c.once===g)?[]:g,on=[assigned,fresh,once(basic),once(reach),stuck]
+  for(const g of [...[[due],[focus],[due],on][i%4],due,focus,...on,deep,later,early]){take(g);if(selected.length>i)break}
   if(selected.length===i)break
  }
- return selected
+ return selected.map(({once,...c})=>c)
 }
 function lpCause(){
  try{
@@ -259,7 +278,7 @@ function lpRecord(p,grade,outcome){
   rec.last=outcome
   // Bei älteren, ausgeschöpften Kartenbeständen nur den Zugang öffnen.
   // Wiederholungen sind kein Nachweis für neue Stellungen.
-  if(old&&!p.lp.directed&&!rec.reviewed&&!lpReady(rec)&&LP_DECK[id].every(row=>!lpActive(id,row)||s.cards[row[0]])){
+  if(old&&!p.lp.directed&&!rec.reviewed&&!lpReady(rec)&&LP_DECK[id].every(row=>!lpActive(id,row)||s.cards[row[0]]||!lpFits(s,rec,row[3]))){
    if(grade!==3)rec.reviews=[]
    else if(!rec.reviews?.some(x=>x.day===day||x.key===p.id)){
     ;(rec.reviews||=[]).push({day,key:p.id})
