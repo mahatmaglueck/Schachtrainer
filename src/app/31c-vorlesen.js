@@ -24,12 +24,14 @@ function vlPaint(){
 }
 function vlStop(){
  const au=VL.au
- VL.k=VL.id=VL.say=null
+ VL.k=VL.id=VL.say=VLB.role=null
+ VLB.q=[]
  if(au){au.pause();au.removeAttribute('src')}
  vlPaint()
 }
 function vlTo(p){
- VL.say=null
+ VL.say=VLB.role=null
+ VLB.q=[]
  VL.au.muted=false
  VL.id=p.dataset.vl
  VL.au.src=window.__NC.audio+VL.id+'.mp3?v='+VL_FILES[VL.id]
@@ -48,12 +50,14 @@ function vlInit(){
  if(VL.au)return
  // Ein einziges Audio-Element: iOS lässt nur das angetippte Element weiterspielen.
  VL.au=new Audio()
- VL.au.onended=()=>{if(VL.k)vlNext();else VL.say=null}
+ VL.au.onended=()=>{if(VL.k)vlNext();else vlGo()}
  VL.au.onerror=vlFail
  VL.au.onplay=VL.au.onpause=vlPaint
  // Szene oder Partie verlassen: Ton aus
- VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&view!=='spiel'&&!personOpen('coach'))vlStop()}
+ VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking()&&!personOpen('coach'))vlStop()}
 }
+// Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
+const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-say],#cobub[data-say]')].some(e=>e.getClientRects().length)
 function vlTap(b){
  const k=b.dataset.vlplay
  vlInit()
@@ -69,18 +73,85 @@ function vlBind(el){
  el.querySelectorAll('[data-vlplay]').forEach(b=>b.onclick=()=>vlTap(b))
  vlPaint()
 }
-/* Trainer spricht in der Partie: Lob, Kritik und Schlusswort aus seiner Sprechblase, auf Wunsch eingeschaltet.
-   Sätze, die erst aus der Stellung entstehen, bleiben Text. */
+/* Trainer und Gegner sprechen am Brett, auf Wunsch eingeschaltet. Lob, Kritik und Schlusswort des Trainers haben feste
+   Nummern (vlPick). Alles andere erkennt die App am Text der Sprechblase: Figur und Satz ergeben den Namen der Aufnahme.
+   Felder, Züge und Zahlen zählen dabei als Lücke „#“, der Name des Spielers fällt weg. Die Aufnahme sagt solche Sätze
+   ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
 const vlCoachCan=()=>HJ_DE()&&!!window.__NC?.audio&&COACHES.every(c=>VL_FILES[c.id+'-pr1'])
 const vlCoachOn=()=>ls.get('ot-coach-voice','0')==='1'&&vlCoachCan()
+// Die Prüfer sind die Trainer selbst, Turmalin heißt im Ordner „turmalin“.
+const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbein'})[id]||id.replace(/^ex_/,'')
+// Spielername und Gegnernamen kennt die Aufnahme nicht: Der eine fällt weg, die anderen sind eine Lücke.
+const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
+function vlNorm(t){
+ for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
+ return t.replace(/(Figuren (?:versteckt|auf)): [^.]+\./,'$1: #.').replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').trim()
+}
+function vlKey(who,t){
+ let h=0x811c9dc5
+ for(const b of new TextEncoder().encode(who+'|'+vlNorm(t)))h=Math.imul(h^b,0x01000193)>>>0
+ return who+'-k'+h.toString(16).padStart(8,'0')
+}
+const vlHas=(who,t)=>{const k=vlKey(who,t);return VL_FILES[k]?k:''}
+// Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
+function vlFind(who,t){
+ const me=hjName(),L=t.split(/(?<=[.!?…])\s+|\n/).map(x=>x.trim()).filter(Boolean),out=[]
+ const anon=x=>me?x.replace(new RegExp(',? '+vlEsc(me)+'(?!\\p{L})','gu'),''):x
+ for(let i=0;i<L.length;){
+  let n=L.length,k=''
+  for(;n>i;n--){const x=L.slice(i,n).join(' ');if(k=vlHas(who,x)||vlHas(who,anon(x)))break}
+  if(!k)break
+  out.push(k);i=n
+ }
+ return out
+}
+const VLB={q:[],role:null,seen:{}}
+// Eine neue Ansage ersetzt die alte derselben Person. Der andere darf ausreden.
+function vlSpeak(ids,role){
+ VLB.q=VLB.q.filter(x=>x.role!==role)
+ VLB.q.push(...ids.map(id=>({id,role})))
+ if(!VL.say||VLB.role===role)vlGo()
+}
+function vlGo(){
+ const x=VLB.q.shift()
+ if(!x){VL.say=VLB.role=null;return}
+ vlInit()
+ VL.say=x.id;VLB.role=x.role
+ VL.au.muted=false
+ VL.au.src=window.__NC.audio+x.id+'.mp3?v='+VL_FILES[x.id]
+ VL.au.play().catch(e=>{
+  if(e.name==='AbortError')return
+  // Vor der ersten Berührung erlaubt der Browser keinen Ton.
+  VLB.q=[];VL.say=VLB.role=null
+  if(e.name!=='NotAllowedError')stErr(e,'Stimme am Brett')
+ })
+}
 function vlSay(id){
  // Wer gerade vorlesen lässt, wird nicht unterbrochen.
  if(!vlCoachOn()||!VL_FILES[id]||VL.k)return
- vlInit()
- VL.say=id
- VL.au.muted=false
- VL.au.src=window.__NC.audio+id+'.mp3?v='+VL_FILES[id]
- VL.au.play().catch(e=>{if(e.name!=='AbortError')stErr(e,'Trainerstimme')})
+ vlSpeak([id],'coach')
+}
+const VLB_TEXT='.obtx>p,.cotx>p,.cotx .thinkQ,#cotext'
+function vlRead(el){
+ const L=el.matches('q')?[el]:[...el.querySelectorAll(VLB_TEXT)]
+ return L.map(x=>{const c=x.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).join('\n').trim()
+}
+function vlBoard(){
+ const now={},on=vlCoachOn()&&!VL.k
+ for(const el of document.querySelectorAll('#otext [data-say],#cobub[data-say]')){
+  if(!el.getClientRects().length)continue
+  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.say),t=vlRead(el)
+  now[role]=who+'|'+t
+  if(!on||!t||now[role]===VLB.seen[role])continue
+  const ids=vlFind(who,t)
+  if(ids.length)vlSpeak(ids,role)
+ }
+ VLB.seen=now
+}
+{
+ let due=0
+ const watch=new MutationObserver(()=>{if(!due)due=requestAnimationFrame(()=>{due=0;vlBoard()})})
+ for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-say']})
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
 function vlPick(c,kind){

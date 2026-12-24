@@ -39,7 +39,7 @@ const coPick=l=>l&&l.length?l[Math.floor(Math.random()*l.length)]:'';
 function coReset(){CO.qf=null;CO.pendingTip=null;CO.gen++;CO.pre=null;CO.busy=false;CO.wait=false;CO.used=0;CO.arrows=[];CO.last=null;CO.stats={blun:0,mist:0,inacc:0,praise:0,acc:[]};coSay('')}
 function coSay(t,kind,btns,o){
  o=o||{};const el=$('cobub');if(!(coachOn()||o.force&&(view=='spiel'||view=='gegner'))||!t){el.classList.add('hide');$('cobtns').innerHTML='';$('coask').classList.add('hide');CO.chat=false;return}
- const c=coach();el.className='cobub '+(kind||'');$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
+ const c=coach();el.className='cobub '+(kind||'');el.dataset.say=c.id;$('coav').textContent=c.e;try{hjAvEl($('coav'),c.id)}catch(x){}$('coname').textContent=c.n;$('cotext').textContent=t;$('cotext').classList.remove('open');
  $('coqline').textContent=o.q?'Du: '+o.q:'';$('coqline').classList.toggle('hide',!o.q);$('coask').classList.toggle('hide',!o.ask||!SAMPLE);CO.chat=!!o.force;
  $('cobtns').innerHTML=(btns||[]).map((b,i)=>`<button class="btn${b.pri?' pri':''}" data-cb="${i}">${esc(b.t)}</button>`).join('');
  $('cobtns').querySelectorAll('[data-cb]').forEach(x=>x.onclick=()=>btns[+x.dataset.cb].f());

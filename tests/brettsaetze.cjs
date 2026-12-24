@@ -1,0 +1,94 @@
+/* Alle Sätze, die Trainer und Gegner am Brett sagen, aus der laufenden App gesammelt.
+   Schreibt tools/stimmen/brett.txt neu:  node tests/brettsaetze.cjs --schreiben
+   Lücken stehen als „#“. Gesprochen wird dann ein Satz ohne Feld, Zug oder Zahl (GESPROCHEN). */
+const fs=require('node:fs'),path=require('node:path'),ZIEL=path.join(__dirname,'../tools/stimmen/brett.txt')
+// Schlüssel → was die Stimme sagt, wenn der Text auf dem Bildschirm eine Lücke hat
+const GESPROCHEN={
+ 'na.warn':'Vorsicht, da kann man dich schlagen!','na.best':'Alles weg. Kürzer geht es nicht!','na.solved':'Alles weg. Es geht noch kürzer. Findest du den Weg?',
+ 'na.took':'Gefangen! Die andere Seite hat keine Figur mehr.','na.more':'Gewonnen!','na.star3':'Den dritten Stern gibt es dafür gegen einen stärkeren Gegner.',
+ 'na.caught':'Du wurdest geschlagen. Schau vor jedem Zug, wohin die andere Figur ziehen kann.','na.lost':'Die andere Seite war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.',
+ 're.lost.lauf':'Der andere König war zuerst im Ziel.','kn.won.suche':'Alle gefunden!','kn.lost.reise':'Sackgasse. Ein paar Felder fehlen noch. Versuch es noch einmal von vorn.',
+ 'kn.suche.r':'Auf dem Feld sind Figuren versteckt. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.','kn.frieden.r':'Stell alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.','kn.wache.r':'Stell alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.',
+ 'mg.next':'Der Nächste wartet schon.','reply.mate':'Darauf folgt ein Schach, und das ist matt.','reply.q':'Darauf hat dein Gegner eine starke Antwort. Die Dame geht verloren.',
+ 'reply.r':'Darauf hat dein Gegner eine starke Antwort. Der Turm geht verloren.','reply.b':'Darauf hat dein Gegner eine starke Antwort. Der Läufer geht verloren.',
+ 'reply.n':'Darauf hat dein Gegner eine starke Antwort. Der Springer geht verloren.','audit.missed':'Damit hast du das Matt verpasst.','look.miss':'Damit haben Sie ein Matt verpasst.',
+ 'look.erna':'Kann dein Gegner danach dort schlagen?','look.gustav':'Da wird ein Feld frei. Welche gegnerischen Züge führen dorthin?','look.theo':'Prüfe danach zuerst alle Schachgebote der Gegenseite.',
+ 'look.fridolin':'Welche Alternativen hatten Sie mit derselben Figur?','look.irina':'Berechne die Antworten darauf. Wie viele legale Züge bleiben?','look.finish':'Warum ist das matt?',
+ 'look.mated':'Nach Ihrer Wahl folgt Matt.','look.take':'Von dort aus kann Ihr Gegner schlagen. Was folgt dann?','finish.erna':'Von wo wird der König jetzt angegriffen?',
+ 'finish.gustav':'Verfolge den Angriff bis zum König. Welche Felder liegen auf dem Weg?','finish.theo':'Welche anderen Schachgebote gab es?','finish.irina':'Gab es noch einen anderen Mattzug?',
+ 'help.gustav':'Was hat dieser Zug verändert?','help.fridolin':'Was antwortet Ihr Gegner auf diesen Zug?','lesson.options':'Die gesuchte Figur hat mehrere Zugmöglichkeiten. Welche wählen Sie?',
+ 'lesson.answers':'Nach meinem Zug bleiben noch ein paar legale Antworten. Zähl nach.','lesson.square':'Diese Figur ist dran.','tip.mate':'Der König hat noch Fluchtfelder. Welches Schach nimmt ihm alle?',
+ 'gmv.talk':'Diesen Zug spielten hier auch Großmeister.','lp19':'Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.',
+ 'best':'Besser war ein anderer Zug. Ich zeige ihn dir.','free.his':'Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!','free.mine':'Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!',
+ 'hill.his':'Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!',
+ 'hi.gustav':'Ich glaube, ich würde diesen Zug spielen. Ganz sicher bin ich mir aber nie.','hi.erna':'Probier doch mal diesen Zug, Kind.','hi.theo':'Schau dir diesen Zug an.','hi.fridolin':'Na gut, ein Hinweis. Mehr gibt es nicht.'
+}
+// Läuft im Browser. Ergibt [Figur, Art, Text auf dem Bildschirm, Schlüssel]
+function sammeln(){
+ const out=[],F=c=>vlWho(c.id),add=(who,art,t,k)=>{t=t.replace(/,? \{n\}/g,'').replace(/\{\w+\}/g,'#');if(t)out.push([who,art,t,k||''])},t0=(k,o)=>T(k,new Proxy(o||{},{get:(o,x)=>o[x]??'#',has:()=>true}))
+ // Gegner
+ for(const c of CHARS){
+  const x=mergeChar0(c),who=F(c),one=(k,sub)=>sayList0(x,k,sub).forEach(t=>add(who,k,t))
+  for(const k of ['start','win','lose','draw','check','checked','castle','promo'])one(k)
+  for(const s of 'pnbrq')for(const k of ['capture','lost'])one(k,s)
+  for(const s of 'pnbrqk')one('piece',s)
+  for(const L of Object.values(x.say?.move||SAY_GEN.move))L.forEach(t=>add(who,'move',t))
+  for(const t of ['Schon wieder? Wir spielen weiter.','Remis? Moment, ich schau mal …','Remis? Wir haben doch gerade erst angefangen!','Remis? Nicht mit mir – ich stehe besser!','Remis? Nein, ich spiele weiter.'])add(who,'draw',t)
+  add(who,'win','Ha! Diesmal war ich schneller.')
+  if(RV_SAY[c.id])add(who,'start',RV_SAY[c.id][0])
+ }
+ for(const k in HJ_DS){const s=hjStep(k),c=s&&CHARS.find(c=>c.id===s.task.bot);if(c)for(const a of ['start','win','lose'])(HJ_DS[k][a]||[]).forEach(t=>add(F(c),a,t))}
+ for(const k in MG){const d=MG[k],c=CHARS.find(c=>c.id===d.opp);if(c&&!d.na?.solo)add(F(c),'start',mgT(d.line))}
+ // Trainer
+ for(const c of COACHES){
+  const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'talk',t,k)},sie=w==='fridolin'
+  for(let i=1;i<8;i++)say('think.q'+i+(sie?'.sie':''),'ask');for(let i=1;i<6;i++)say('think.step'+i,'ask')
+  for(const k of ({erna:['think.erna','think.erna.r','think.erna.q','look.erna','finish.erna','lesson.erna'],gustav:['think.gustav','look.gustav','finish.gustav','help.gustav','lesson.gustav'],theo:['think.theo','think.theo2','look.theo','finish.theo','lesson.theo'],
+   fridolin:['think.fridolin','look.fridolin','look.finish','look.miss','look.mated','look.take','help.fridolin','lesson.fridolin','lesson.fridolin.check','lesson.options','lesson.options1'],irina:['think.irina','think.irina.x','look.irina','finish.irina','lesson.irina','lesson.answers','lesson.answers1','lesson.answers0']})[w])say(k,'ask')
+  if(w==='gustav')for(const f of 'abcdefgh')say('lesson.file','ask',{file:f})
+  for(const k of ['lesson.check','lesson.take','lesson.quiet','lesson.square','tip.mate','tip.mate0','tip.mate1','reply.mate','reply.q','reply.r','reply.b','reply.n','gmv.leave','gmv.talk',...(sie?[]:['audit.missed'])])say(k)
+  for(const f of ['Weiß','Schwarz'])say('own.find','ask',{c:f})
+  for(let i=0;i<22;i++)add(w,'talk',T('gr.mind',{r:grText(i)}),i===19?'lp19':'')
+  add(w,'talk','Besser war #.','best');add(w,'talk','Gut, versuch es nochmal.');add(w,'talk','Mir fällt gerade nichts ein.')
+  add(w,'talk','Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.')
+  c.hi.forEach(t=>add(w,'talk',t,'hi.'+w))
+ }
+ // Minispiele erklärt der Trainer, den man gewählt hat
+ for(const c of COACHES){
+  const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'mini',t,k)},tip=t=>add(w,'mini',stT(['Tipp: ','Tip: '])+t)
+  for(const k in MG){const d=MG[k];if(!KN[k])add(w,'mini',mgT(d.r));if(d.tip)tip(mgT(d.tip));(d.tips||[]).forEach(t=>{add(w,'mini',mgT(t));tip(mgT(t))})}
+  for(const k of ['suche','reise','frieden','wache'])say('kn.'+k+'.r')
+  for(const k of ['na.warn','na.best','na.solved','na.took','na.first','na.more','na.star2','na.star3','na.caught','na.lost','na.top','re.top','mg.next','mg.top','kn.won.suche','kn.won.reise','kn.won.frieden','kn.won.wache','kn.lost.reise','kn.full'])say(k)
+  for(const k of ['lauf','kaefig','herde','jagd','schafe']){say('re.won.'+k);say('re.lost.'+k)}
+  for(const t of ['Du bist Weiß und beginnst.','Du bist Weiß – würfle für deinen ersten Zug.','Erst würfeln – unten auf „Würfeln“ tippen.','Mit dieser Figur geht kein Zug – du setzt aus.','Du stehst im Schach: Diesmal darfst du jede Figur ziehen.','Remis – keiner kam durch. Noch eine Runde?'])add(w,'mini',t)
+  add(w,'mini','Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!','free.his');add(w,'mini','Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!','free.mine');add(w,'mini','Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!','hill.his')
+ }
+ const seen=new Set
+ return out.map(([w,a,t,k])=>[vlKey(w,t),w,a,vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
+}
+// Regieanweisungen: erst die Figur, dann die Art des Satzes
+const TON={win:'cheerfully',lose:'sighs',lost:'surprised',check:'excited',capture:'amused',checked:'surprised'}
+const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:'proudly',win:'proudly',castle:'proudly'},mira:{'*':'calmly'},kai:{'*':'coolly',win:'excited',check:'excited'},vera:{'*':'warmly'},turmalin:{'*':'quietly'},
+ gustav:{'*':'warmly'},erna:{'*':'warmly'},theo:{'*':'calmly'},fridolin:{'*':'dryly'},irina:{'*':'coolly'}}
+// Die Minispiele sind bisher nur mit Oma Erna aufgenommen, sie ist voreingestellt. Weitere Namen kosten je rund 10.000 Zeichen.
+const MINISPIELE=['erna']
+function liste(saetze,stimmen){
+ const out=['# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben','# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.']
+ for(const [id,who,art,,t,k] of saetze){
+  if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
+  const say=GESPROCHEN[k]||t,f=FIGUR[who]||{},tag=f[art]||f['*']||TON[art]
+  if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
+  out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)
+ }
+ return out.join('\n')+'\n'
+}
+const stimmen=()=>{const R=path.join(__dirname,'../figuren');return fs.readdirSync(R).filter(n=>{try{return JSON.parse(fs.readFileSync(path.join(R,n,'figur.json'),'utf8')).stimme}catch(e){return false}})}
+module.exports={sammeln,liste,stimmen,GESPROCHEN,ZIEL}
+if(require.main===module){
+ const {chromium}=require('playwright-core'),{server,seed}=require('./browser-fixture.cjs')
+ server.listen(0,'127.0.0.1',async()=>{
+  seed({state:{lm:{},endg:{}},hero:{pro:true}});const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH}),p=await b.newPage({locale:'de-DE'})
+  await p.addInitScript(()=>localStorage.setItem('ot-lang','de'));await p.goto('http://127.0.0.1:'+server.address().port+'/frame');await p.waitForFunction(()=>typeof vlKey==='function'&&HJ.synced)
+  const t=liste(await p.evaluate(sammeln),stimmen());if(process.argv.includes('--schreiben'))fs.writeFileSync(ZIEL,t);console.log(t.split('\n[').length-1,'Sätze');await b.close();process.exit()
+ })
+}

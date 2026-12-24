@@ -10,14 +10,16 @@ AUDIO = ROOT / "audio" / "de"
 FIGUREN = ROOT / "figuren"
 
 
-def lesen(pfad=HIER / "sprechliste.txt"):
-    """{Absatz: [(Figur, Text), …]} in der Reihenfolge der Geschichte."""
+def lesen(pfad=None):
+    """{Absatz: [(Figur, Text), …]}: erst die Geschichte (sprechliste.txt), dann die Sätze am Brett (brett.txt)."""
+    if pfad is None:
+        return {**lesen(HIER / "sprechliste.txt"), **lesen(HIER / "brett.txt")}
     liste, teile = {}, None
     for nr, zeile in enumerate(pfad.read_text(encoding="utf-8").splitlines(), 1):
         zeile = zeile.strip()
-        if not zeile or zeile.startswith("#"):
+        if not zeile or zeile.startswith(("#", "zeigt: ")):
             continue
-        kopf = re.fullmatch(r"\[([a-z]+\d*-(?:\d+|out|lose|other|say|(?:pr|cr|end)\d+))\]", zeile)
+        kopf = re.fullmatch(r"\[([a-z]+\d*-(?:\d+|out|lose|other|say|(?:pr|cr|end)\d+|k[0-9a-f]{8}))\]", zeile)
         satz = re.fullmatch(r"([a-z]+): (.+)", zeile)
         if kopf and kopf[1] not in liste:
             teile = liste[kopf[1]] = []
@@ -51,8 +53,13 @@ def anfrage(teile, b):
             "inputs": [{"text": t, "voice_id": b["stimmen"][f]} for f, t in teile]}
 
 
-def summe(teile, b):
-    roh = json.dumps([anfrage(teile, b), b["format"]], ensure_ascii=False, sort_keys=True)
+def format_fuer(k, b):
+    """Kurze Sätze am Brett brauchen weniger Platz als die Geschichte."""
+    return b["format_brett" if "-k" in k else "format"]
+
+
+def summe(teile, b, k=""):
+    roh = json.dumps([anfrage(teile, b), format_fuer(k, b)], ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(roh.encode()).hexdigest()[:10]
 
 
@@ -61,8 +68,8 @@ def aufgenommen():
     datei = AUDIO / "aufnahmen.json"
     alt = json.loads(datei.read_text(encoding="utf-8")) if datei.exists() else {}
     b = besetzung()
-    return {k: summe(t, b) for k, t in lesen().items()
-            if alt.get(k) == summe(t, b) and (AUDIO / f"{k}.mp3").is_file()}
+    return {k: summe(t, b, k) for k, t in lesen().items()
+            if alt.get(k) == summe(t, b, k) and (AUDIO / f"{k}.mp3").is_file()}
 
 
 def schreiben(stand):
