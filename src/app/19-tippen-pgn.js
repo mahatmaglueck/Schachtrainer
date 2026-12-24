@@ -9,7 +9,7 @@ function tap(n,B){
  if(sel==n){sel=null;draw();return}
  if(mine){sel=n;draw();return}
  if(sel+n==mv.slice(0,4)){if(olActive())OTRAIN.solved.add(ply);sel=null;hintSq=null;ply++;msg('Richtig: '+de(line.san[ply-1]),'ok');draw();boardOk($('board'),n);busy=true;setTimeout(((id)=>()=>{if(reqId!==id||mode!=='drill')return;busy=false;autoDrill()})(reqId),550)}
- else{errs++;if(olActive())OTRAIN.mistakes[ply]=(OTRAIN.mistakes[ply]||0)+1;errSq=n;sel=null;msg(line&&line.name?T('err.rep',{v:trRaw(line.name)}):'Nicht die Hauptvariante – versuch es nochmal.','bad');draw();coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
+ else{errs++;if(olActive())OTRAIN.mistakes[ply]=(OTRAIN.mistakes[ply]||0)+1;errSq=n;sel=null;msg(line&&line.name?T('err.rep',{v:trRaw(line.name)}):'Nicht die Hauptvariante – versuch es nochmal.','bad');draw();boardNo($('board'),n);coFly('nachdenklich',n,{text:L2('Nicht die Hauptvariante – nochmal!','Not the main line – try again!')})}
 }
 
 /* ---------- PGN ---------- */

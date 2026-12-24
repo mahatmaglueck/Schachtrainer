@@ -79,9 +79,9 @@ async function pTap(n,promotion){
   else if(ref)ok=pov(ref,me)-pov(e,me)<0.08;
   if(ok){P.pv=P.pv.slice(0,P.step).concat([u]).concat(e.pv||[])}
  }
- if(!ok){pMiss();P.msg=mentorRetry(P.fen,u,coach().id);P.bad=true;renderPuzzle();coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
- const r=pApply(u);P.step++;P.hinted=false;P.msg='';P.bad=false;P.hint=null;setTimeout(()=>boardOk($('zboard'),u.slice(2,4)),30);
- if(!pMate()||r.g.in_checkmate()){pDone(true);return}
+ if(!ok){pMiss();P.msg=mentorRetry(P.fen,u,coach().id);P.bad=true;renderPuzzle();boardNo($('zboard'),m.to);coFly('nachdenklich',m.to,{board:$('zboard'),flip:Z.flip,text:L2(`${de(m.san)} ist es nicht – nochmal?`,`${m.san} isn't it – again?`)});return}
+ const r=pApply(u);P.step++;P.hinted=false;P.msg='';P.bad=false;P.hint=null;const end=!pMate()||r.g.in_checkmate();boardYes($('zboard'),u.slice(2,4),!end?'':pResult()==='ok'?'star':'done');
+ if(end){pDone(true);return}
  if(P.step>=P.pv.length){P.msg=T('audit.incomplete');P.state='incomplete';renderPuzzle();return}
  // Antwort des Gegners
  P.busy=true;P.msg='Richtig! Der Gegner antwortet …';renderPuzzle();

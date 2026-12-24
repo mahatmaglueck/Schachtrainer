@@ -34,7 +34,7 @@ function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.min(
  const back=endCanBack(),next=EG.state==='win'
  extRow(back?trRaw('Zurücknehmen'):EG.tip===2?trRaw('Lösung'):EG.tip===1?T('lesson.piece'):'Tipp',next?T('end.next'):'Neu starten',back?'a':next?'b':'')
  $('prepa').classList.toggle('hide',!live&&!back);$('prepa').disabled=EG.state==='think'}
-function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});try{if(!EG.hinted)thinkCount(ok,thinkKey(),EG.decision);hjSave()}catch(e){stErr(e)}EG.state=ok?'win':'lost';EG.msg=t;coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end',{id:ENDG[EG.i].id,help:!!EG.hinted})}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={...ST_LEARNING.endgameRecord(prev,EG.hinted,hjToday()),v:(EG.v+1)%endList(e).length};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
+function endFinish(ok,t){if(ok)tdEvent('end',{id:ENDG[EG.i].id});try{if(!EG.hinted)thinkCount(ok,thinkKey(),EG.decision);hjSave()}catch(e){stErr(e)}EG.state=ok?'win':'lost';EG.msg=t;{const m=EG.g.history({verbose:true}).at(-1);if(ok&&m?.color===EG.my)boardYes($('board'),m.to,EG.hinted?'done':'star')};coFly(ok?'begeistert':'besorgt',lastTo(EG.g),{text:String(t||'').replace(/<[^>]+>/g,'').slice(0,40)});if(ok){try{hjCount('end',{id:ENDG[EG.i].id,help:!!EG.hinted})}catch(e){stErr(e)}try{const hs=hjTrainSay('end');if(hs)EG.msg+=' '+hs}catch(e){stErr(e)}const R=egRes(),e=ENDG[EG.i],prev=R[e.id];R[e.id]={...ST_LEARNING.endgameRecord(prev,EG.hinted,hjToday()),v:(EG.v+1)%endList(e).length};ls.set('ot-endg',JSON.stringify(R));try{stPush('endg')}catch(x){}renderEnd()}draw()}
 function endCheck(){const e=ENDG[EG.i],g=EG.g;
  if(g.in_checkmate()){if(g.turn()!=EG.my){endFinish(true,e.goal=='draw'?'Matt – das ist mehr als Remis!':'Matt!');}else endFinish(false,'Du bist matt.');return true}
  if(g.in_draw()||g.in_stalemate()||g.insufficient_material()||g.in_threefold_repetition()){endFinish(e.goal=='draw',e.goal=='draw'?'Remis – gut verteidigt!':g.in_stalemate()?'Patt! Der König hatte kein Feld mehr.':'Remis – das reicht hier nicht.');return true}
@@ -47,7 +47,7 @@ async function endTap(n){if(timedEnd)return timedTap(n);if(EG.state!='try')retur
  EG.top=Math.max(EG.top,endStep(e.id,EG.g)??-1);
  EG.state='think';draw();const e0=EG.g;const a=await evalPos(EG.g.fen(),500);if(EG.g!==e0||mode!='endg')return;
  // Verschenkt: sofort sagen, nicht erst nach zwanzig Zügen. Der eigene Zug steht noch und lässt sich zurücknehmen.
- if(endSpoiled(e.goal,EG.my,a)){EG.state='miss';EG.hinted=true;EG.msg='<strong>'+esc(T(e.goal==='draw'?'end.missdraw':'end.misswin',{m:de(m.san)}))+'</strong> '+esc(endStepText(e.id,step));draw();return}
+ if(endSpoiled(e.goal,EG.my,a)){EG.state='miss';EG.hinted=true;boardNo($('board'),m.to);EG.msg='<strong>'+esc(T(e.goal==='draw'?'end.missdraw':'end.misswin',{m:de(m.san)}))+'</strong> '+esc(endStepText(e.id,step));draw();return}
  if(a&&a.best){mvUci(EG.g,a.best);EG.plies++}EG.state='try';if(!endCheck())draw()}
 function endBack(){EG.g.undo();EG.plies--;EG.state='try';EG.tip=0;EG.msg='';EG.hinted=true;sel=null;draw()}
 async function endA(){

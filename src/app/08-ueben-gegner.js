@@ -123,7 +123,7 @@ function quizTap(n){
  const st=bookStats(PR.g,true),f=st.list.find(m=>m.u.slice(0,4)==r.u.slice(0,4)),top=st.list[0],san=de(r.mv.san);
  if(!q.counted){q.n++;q.counted=true}
  if(f&&(f.p>=.2||f===top)){q.ok+=q.hinted?0:1;q.state='ok';q.k='ok';hintSq=null;q.msg=`<b>${esc(san)}</b> spielt ${esc(PR.c.n)} in ${Math.round(f.p*100)} %${f!==top?` – noch häufiger: ${esc(de(uciSan(PR.g,top.u)))} (${Math.round(top.p*100)} %)`:''}.`;mvUci(PR.g,r.u);draw();setTimeout(()=>{if(PR.q===q){q.state='wait';quizStep()}},900);return}
- q.k='bad';q.msg=`${esc(san)} spielt ${esc(PR.c.n)} ${f?`nur in ${Math.round(f.p*100)} %`:'hier nie'}. Versuch es nochmal oder nimm einen Tipp.`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:f?L2('Selten gespielt – nochmal?','Rarely played – again?'):L2('Noch nie gespielt – nochmal?','Never played – again?')});
+ q.k='bad';q.msg=`${esc(san)} spielt ${esc(PR.c.n)} ${f?`nur in ${Math.round(f.p*100)} %`:'hier nie'}. Versuch es nochmal oder nimm einen Tipp.`;draw();boardNo($('board'),r.u.slice(2,4));coFly('nachdenklich',r.u.slice(2,4),{text:f?L2('Selten gespielt – nochmal?','Rarely played – again?'):L2('Noch nie gespielt – nochmal?','Never played – again?')});
 }
 function quizA(){const q=PR.q;if(q.state!='try')return;const top=bookStats(PR.g,true).list[0];
  if(!q.hinted){q.hinted=true;q.k='hint';hintSq=top.u.slice(0,2);q.msg='Tipp: Diese Figur zieht am häufigsten.';draw();return}
@@ -153,13 +153,13 @@ async function repTap(n){
  const ex=repExpected(),u4=r.u.slice(0,4),san=de(r.mv.san);
  const ok=t=>{q.ok+=q.hinted?0:1;q.state='ok';q.k='ok';hintSq=null;q.arrow=null;q.msg=t;mvUci(PR.g,r.u);draw();setTimeout(()=>{if(PR.q===q){q.state='wait';repStep()}},800)};
  if(ex.src=='rep'){if(ex.all.includes(u4))return ok(`✓ <b>${esc(san)}</b> – so steht es in deinem Repertoire (${esc(ex.name)}).`);
-  q.k='bad';q.msg=`In deinem Repertoire (${esc(ex.name)}) spielst du hier etwas anderes. Nochmal?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2('Nicht dein Repertoire – nochmal?','Not your repertoire – again?')});return}
+  q.k='bad';q.msg=`In deinem Repertoire (${esc(ex.name)}) spielst du hier etwas anderes. Nochmal?`;draw();boardNo($('board'),r.u.slice(2,4));coFly('nachdenklich',r.u.slice(2,4),{text:L2('Nicht dein Repertoire – nochmal?','Not your repertoire – again?')});return}
  if(ex.src=='theory'&&ex.all.includes(u4)){const l=ex.lines.find(x=>x.l.uci[PR.g.history().length].slice(0,4)==u4);return ok(`✓ <b>${esc(san)}</b> – Theorie (${esc(l?l.l.name:'Katalog')}).`)}
  q.busy=true;q.k='';q.msg='Ich prüfe deinen Zug …';draw();
  const t=new Chess(PR.g.fen());mvUci(t,r.u);const me=PR.g.turn(),a=await evalPos(PR.g.fen(),400),e=await evalPos(t.fen(),400);q.busy=false;
  if(!e||e.src=='keine'){q.msg='Konnte den Zug nicht prüfen – bitte nochmal.';draw();return}
  if(pov(a,me)-pov(e,me)<0.08)return ok(`✓ <b>${esc(san)}</b> – kein Katalogzug, aber laut Stockfish gut (${fmtEval(e)}).`);
- q.k='bad';q.msg=`${esc(san)} ist schwächer (${fmtEval(e)}). Nochmal oder Tipp?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${san} ist schwächer – nochmal?`,`${r.mv.san} is weaker – again?`)});
+ q.k='bad';q.msg=`${esc(san)} ist schwächer (${fmtEval(e)}). Nochmal oder Tipp?`;draw();boardNo($('board'),r.u.slice(2,4));coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${san} ist schwächer – nochmal?`,`${r.mv.san} is weaker – again?`)});
 }
 async function repA(){const q=PR.q;if(q.state!='try')return;const ex=repExpected();let u=ex.u;
  if(!u){q.msg='Frage Stockfish …';draw();const a=await evalPos(PR.g.fen(),500);u=a&&a.best}
@@ -182,7 +182,7 @@ async function pdrillTap(n){
  const me=PR.g.turn(),t=new Chess(x.fen);mvUci(t,r.u);const a=await evalPos(x.fen,400),e=await evalPos(t.fen(),400);d.busy=false;
  if(!e||e.src=='keine'){d.msg='Konnte den Zug nicht prüfen – bitte nochmal.';draw();return}
  if(pov(a,me)-pov(e,me)<0.08){d.state='ok';if(!d.hinted)gstatAdd('drill',true);d.msg=`Auch gut (${fmtEval(e)}).`;PR.g=t;draw();return}
- d.msg=`${de(r.mv.san)} reicht nicht (${fmtEval(e)}). Nochmal?`;draw();coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} reicht nicht – nochmal?`,`${r.mv.san} isn't enough – again?`)});
+ d.msg=`${de(r.mv.san)} reicht nicht (${fmtEval(e)}). Nochmal?`;draw();boardNo($('board'),r.u.slice(2,4));coFly('nachdenklich',r.u.slice(2,4),{text:L2(`${de(r.mv.san)} reicht nicht – nochmal?`,`${r.mv.san} isn't enough – again?`)});
 }
 function drillA(){const d=PR.drill,x=d.list[d.i];if(!x)return;if(d.state!='try'){pdLoad();return}
  if(!d.hinted){d.hinted=true;hintSq=x.refute.slice(0,2);d.msg='Tipp: Diese Figur zieht.';draw();return}

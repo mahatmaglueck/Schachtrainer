@@ -44,7 +44,7 @@ function strategySquare(n){
  if(n!==TC.p.lp.strategy.expected_square)return strategyMiss()
  TC.step=TC.sol.length
  tacDone(true)
- setTimeout(()=>boardOk($('board'),n),30)
+ boardYes($('board'),n,TC.help||TC.hinted?'done':'star')
 }
 function strategyHint(){
  if(bdToggle('stratHint'))return

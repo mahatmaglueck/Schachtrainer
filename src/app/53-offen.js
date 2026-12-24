@@ -174,8 +174,8 @@ function openAnswer(u){
   if(r.last!==hjToday()){openRecord(r,hjToday(),j.r==='good'&&!s.help&&!s.wrong);hjSave()}
  }
  s.tried=true
- if(j.r==='good'){mvUci(s.g,u);s.actual=u;s.why=j.why;s.err=j.reply?[j.reply]:null;studyFinish();return}
- if(j.r==='bad'){s.wrong=true;s.misses++;s.note=T('open.bad.'+j.why,{m:j.reply?studyMove(j.reply):''});if(s.kind==='chain'&&(s.misses>1||s.chain?.step==='again'))s.note+=' '+mentorCue(studyCoach().id)
+ if(j.r==='good'){boardYes($('board'),u.slice(2,4),s.help||s.wrong?'done':'star');mvUci(s.g,u);s.actual=u;s.why=j.why;s.err=j.reply?[j.reply]:null;studyFinish();return}
+ if(j.r==='bad'){boardNo($('board'),u.slice(2,4));s.wrong=true;s.misses++;s.note=T('open.bad.'+j.why,{m:j.reply?studyMove(j.reply):''});if(s.kind==='chain'&&(s.misses>1||s.chain?.step==='again'))s.note+=' '+mentorCue(studyCoach().id)
   s.err=j.reply&&j.why!=='miss'?[u,j.reply]:null}
  else{s.note=T('open.unclear');s.err=null}
  hintSq=null;draw()

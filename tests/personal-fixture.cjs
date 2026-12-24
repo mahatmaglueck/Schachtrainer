@@ -8,6 +8,7 @@ const html='<html lang="de"><body><div id="schachtrainer-personal">'+
  '<select id="stp-lang"><option value="de">Deutsch</option></select>'+
  '<select id="stp-coach"><option value="erna">Oma Erna</option><option value="fridolin">Fridolin</option></select>'+
  '<input type="checkbox" id="stp-zen" data-k="zen" checked><label for="stp-zen"></label>'+
+ '<input type="checkbox" id="stp-sound" data-k="sound" checked><label for="stp-sound"></label>'+
  template.match(/<p>\s*<input id="stp-motion"[\s\S]*?<\/p>/)[0]+
  template.match(/<details id="bellSettings">[\s\S]*?<\/details>/)[0]+'<p id="stp-msg"></p></div></body></html>'
 module.exports={html,css:read('css/settings.css'),scripts:['js/l10n-texts.js','js/personal.js'].map(read)}

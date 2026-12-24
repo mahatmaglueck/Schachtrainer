@@ -47,6 +47,7 @@ function fxScene(kind){
   const L=fxLayer();if(!L)return;const{l}=L;l.querySelectorAll('.fxsh,.fxsc').forEach(e=>e.remove())
   const sh=fxEl(l,{},'fxsh'),sc=fxEl(l,{},'fxsc'),po=fxEl(sc,{},'fxpo')
   fxPort(po,c,kind)
+  ton(kind,{full:lv==='voll'})
   const close=()=>{fxA(sh,[{opacity:.5},{opacity:0}],{duration:300,rm:1});fxA(sc,[{opacity:1},{opacity:0}],{duration:300,rm:1})}
   setTimeout(()=>{sh.remove();sc.remove()},4700)
   const dim=lv=='voll'?.5:.35;fxA(sh,[{opacity:0},{opacity:dim}],{duration:400});
@@ -67,7 +68,8 @@ function fxDiff(a,b){if(!a)return null;const keys=new Set([...Object.keys(a),...
  return null}
 function fxWatch(b){if(!b||b.__fx)return;b.__fx=1;b.__fxs=fxSnap(b);b.__fen=fxFen();
  b.__fxCb=(()=>{const nw=fxSnap(b),old=b.__fxs;if(JSON.stringify(nw)==JSON.stringify(old))return;const d=fxDiff(old,nw);b.__fxs=nw;
-  const prevFen=b.__fen;b.__fen=fxFen();if(!b.offsetParent)return;
+  const prevFen=b.__fen;b.__fen=fxFen();const board=b.__tonB||{};b.__tonB=b.__cgB;if(!b.offsetParent)return;
+  tonBoard(b,board)
   try{if(!(view=='spiel'&&mode=='play')||game.turn()!=side)fxFinish(b)}catch(e){stErr(e)}
   if(!d){b.__lastCap=null;return}
   let by='me';try{if(view=='spiel'&&mode=='play'&&d.color!=side)by='bot'}catch(e){stErr(e)}

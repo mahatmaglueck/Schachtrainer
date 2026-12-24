@@ -79,7 +79,7 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  let cg=el.__cg;
  if(!cg||!el.contains(cg.__w)){el.innerHTML='';el.classList.add('cgb');const w=document.createElement('div');w.className='cg-wrap';el.appendChild(w);
   cg=el.__cg=Chessground(w,{coordinates:true,animation:{enabled:!REDUCED,duration:200},highlight:{lastMove:true,check:true},draggable:{enabled:true,showGhost:true,distance:4},premovable:{enabled:false},drawable:{enabled:false,visible:false},addPieceZIndex:false,
-   movable:{free:false,showDests:true,events:{after:(a,b)=>{if(el.__cgLast!==b)cgRun(el,b,true)}}},events:{select:k=>{el.__cgLast=k;cgRun(el,k)}}});
+   movable:{free:false,showDests:true,events:{after:(a,b)=>{tonUser(el,a,b,cg.state.stats.dragged);if(el.__cgLast!==b)cgRun(el,b,true)}}},events:{select:k=>{el.__cgLast=k;cgRun(el,k)}}});
   cg.__w=w;try{cgKbd(el)}catch(e){stErr(e,'Brett-Tastatur')}const clr=()=>{try{cg.state.dom.bounds.clear()}catch(e){stErr(e)}};['touchstart','mousedown','pointerdown'].forEach(t=>el.addEventListener(t,clr,{capture:true,passive:true}));
   const fl=()=>setTimeout(()=>{if(el.__cgPend&&!el.__cgQ)cgSync(el)},60);['pointerup','touchend','mouseup'].forEach(t=>document.addEventListener(t,fl,true))}
  const full=cgFull(o.fen,o.turn),place=full.split(' ')[0],I=cgInfo(full),turn=full.split(' ')[1]=='b'?'black':'white',prev=el.__cgFen;
@@ -93,11 +93,20 @@ function cgRender(el,o){if(!el||typeof Chessground!='function')return;
  let bl=el.querySelector(':scope>.cgbadges');const bd=o.badges||{};
  if(Object.keys(bd).length){if(!bl){bl=document.createElement('div');bl.className='cgbadges';el.appendChild(bl)}
   bl.innerHTML=Object.entries(bd).map(([k,h])=>{const f=k.charCodeAt(0)-97,r=+k[1]-1,x=o.flip?7-f:f,y=o.flip?r:7-r;return`<span data-ui="left top" style="--ui-left:${x*12.5}%;--ui-top:${y*12.5}%">${h}</span>`}).join('')}else if(bl)bl.innerHTML='';
+ el.querySelectorAll(':scope>.cgfx>.stay').forEach(d=>{if(last?.[1]!==d.dataset.sq)d.remove()})
  if(prev!==place&&el.__fxCb)try{el.__fxCb()}catch(e){stErr(e)}}
-/* Kurze Bestätigung auf dem Brett: Feld leuchtet grün, kleines Häkchen */
-function boardOk(el,sq){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=el.querySelector(':scope>.cgfx');if(!fx){fx=document.createElement('div');fx.className='cgfx';el.appendChild(fx)}
- const f=sq.charCodeAt(0)-97,r=+sq[1]-1,fl=!!el.__cgFlip,x=fl?7-f:f,y=fl?r:7-r,d=document.createElement('span');d.className='cgok';d.style.left=x*12.5+'%';d.style.top=y*12.5+'%';d.innerHTML='<i>'+icon('check')+'</i>';
- fx.appendChild(d);setTimeout(()=>d.remove(),1000)}catch(e){stErr(e)}}
+/* Bestätigung auf dem Brett: Feld leuchtet grün mit Häkchen.
+   kind: 'done' gelöst, das Häkchen bleibt bis zur nächsten Stellung · 'star' allein gelöst, dazu Sterne · 'no' falscher Zug */
+function boardOk(el,sq,kind){try{if(!el||!/^[a-h][1-8]$/.test(sq||''))return;let fx=el.querySelector(':scope>.cgfx');if(!fx){fx=document.createElement('div');fx.className='cgfx';el.appendChild(fx)}
+ const f=sq.charCodeAt(0)-97,r=+sq[1]-1,fl=!!el.__cgFlip,x=fl?7-f:f,y=fl?r:7-r,d=document.createElement('span');d.className=kind==='no'?'cgok no':kind?'cgok stay':'cgok';d.dataset.sq=sq;d.style.left=x*12.5+'%';d.style.top=y*12.5+'%';d.innerHTML='<i>'+icon(kind==='no'?'x':'check')+'</i>';
+ fx.querySelectorAll('.cgok').forEach(e=>e.remove());fx.appendChild(d);if(d.className!=='cgok stay')setTimeout(()=>d.remove(),kind==='no'?1600:1000)
+ const show=el.__tonCap&&fxLevel()==='voll'?750:TON_GLEIT
+ ton(kind==='no'?'falsch':kind==='star'?'stern':'richtig',{after:kind==='no'?TON_GLEIT:show})
+ if(kind==='star'&&fxLevel()==='voll'){const L=fxLayer(el),R=L&&fxRect(L.b,L.l,sq);if(R)setTimeout(()=>fxStars(L.l,R.x+R.w/2,R.y+R.w/2,9,R.w*1.7),show)}}catch(e){stErr(e)}}
+// Falscher Zug: rotes Feld mit Kreuz. Der Grund steht in der Sprechblase.
+const boardNo=(el,sq)=>setTimeout(()=>boardOk(el,sq,'no'),30)
+// Kurz warten, bis der Zug auf dem Brett steht.
+const boardYes=(el,sq,kind)=>setTimeout(()=>boardOk(el,sq,kind),30)
 // Eröffnungsdaten speichern nur die Figuren. Rochaderechte aus der Zugfolge ermitteln.
 const linePositions=new WeakMap()
 function lineFullFen(l,k){
