@@ -15,7 +15,7 @@ function tdArt(a){
  if(a.fen)return `<span class="tdArt" aria-hidden="true">${(a.zoom?miniZoom:miniBoard)(a.fen,a.flip,a.last)}</span>`
  // Nur das Bild, nicht hjAv: Ein verknüpftes Porträt öffnete das Profil statt der Karte.
  if(a.face)a=HJ_PORT.includes(a.face)?{scene:'p-'+a.face}:{ic:'user'}
- if(a.scene)return `<span class="tdArt tdPic${a.shade?' tdShade':''}${a.lock?' tdLock':''}" data-ui="background-image" style="--ui-background-image:url('${esc(HJ_IMG+a.scene)}.jpg')" aria-hidden="true">${a.lock?icon('lock'):''}</span>`
+ if(a.scene)return `<span class="tdArt tdPic${a.shade?' tdShade':''}${a.lock?' tdLock':''}" data-ui="background-image" style="--ui-background-image:url('${esc(hjPic(a.scene))}')" aria-hidden="true">${a.lock?icon('lock'):''}</span>`
  if(a.n!=null&&a.n!=='')return `<span class="tdArt tdBig" aria-hidden="true">${a.ic?icon(a.ic):''}<b>${esc(a.n)}</b></span>`
  return `<span class="tdArt tdSign" aria-hidden="true">${icon(a.ic)}</span>`
 }

@@ -5,6 +5,7 @@ namespace OCA\Schachtrainer\BackgroundJob;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\JourneyPlan;
+use OCA\Schachtrainer\Service\Stories;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
 use OCP\IConfig;
@@ -14,8 +15,10 @@ use OCP\Notification\IManager;
 use Psr\Log\LoggerInterface;
 
 class JourneyAlerts extends TimedJob {
+	private ?array $dates = null;
+
 	public function __construct(ITimeFactory $time, private IConfig $config, private IDBConnection $db,
-		private IManager $notes, private IUserManager $users, private LoggerInterface $logger) {
+		private IManager $notes, private IUserManager $users, private LoggerInterface $logger, private Stories $stories) {
 		parent::__construct($time);
 		$this->setInterval(300);
 		$this->setAllowParallelRuns(false);
@@ -30,6 +33,16 @@ class JourneyAlerts extends TimedJob {
 			} catch (\Throwable $e) {
 				$this->logger->warning('Schachtrainer: Benachrichtigung fehlgeschlagen', ['exception'=>$e]);
 			}
+		}
+	}
+
+	/** Nachgeladene Geschichten, einmal je Lauf gelesen. Klappt das nicht, kommen die übrigen Hinweise trotzdem. */
+	private function storyDates(): array {
+		try {
+			return $this->dates ??= $this->stories->dates();
+		} catch (\Throwable $e) {
+			$this->logger->warning('Schachtrainer: Geschichten nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
+			return $this->dates = [];
 		}
 	}
 
@@ -49,7 +62,7 @@ class JourneyAlerts extends TimedJob {
 		}
 		$hero = $this->load($uid, 'hero');
 		$hero['lp'] = $this->load($uid, 'st_lp');
-		$events = JourneyPlan::events($hero, $now);
+		$events = JourneyPlan::events($hero, $now, $this->storyDates());
 		$mentor = $this->load($uid, 'ui')['coach'] ?? 'gustav';
 		if (!in_array($mentor, JourneyPlan::MENTORS, true)) {
 			$mentor = 'gustav';

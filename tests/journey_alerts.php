@@ -26,6 +26,10 @@ checkAlert(isset(eventsAt('2026-12-24')['end-bett-2026']), 'four days');
 checkAlert(isset(eventsAt('2026-12-29')['event-neujahr-2026']) && isset(eventsAt('2027-01-04')['end-neujahr-2026']) && !isset(eventsAt('2027-01-05')['end-neujahr-2026']), 'turn of the year');
 checkAlert(isset(eventsAt('2027-03-20')['event-putz-2027']) && isset(eventsAt('2027-06-27')['event-schlaf-2027']) && isset(eventsAt('2027-10-05')['event-drachen-2027']), 'seasons');
 checkAlert(Plan::priority(['end','neujahr',0],['done'=>['nj1'=>1]]) === 0, 'started season article first');
+$packs = fn (string $date, array $hero = []) => Plan::events($hero, new DateTimeImmutable($date, new DateTimeZone('Europe/Berlin')), ['muster'=>['04-23',7], 'silber'=>['12-28',10], 'putz'=>['04-23',7]]);
+checkAlert(isset($packs('2027-04-23')['event-muster-2027']) && isset($packs('2027-04-29')['end-muster-2027']) && !isset($packs('2027-04-30')['end-muster-2027']), 'loaded story');
+checkAlert(isset($packs('2027-01-06')['end-silber-2026']) && !isset($packs('2027-01-07')['end-silber-2026']) && !isset($packs('2027-04-23')['event-putz-2027']), 'loaded story, turn of the year, built-in wins');
+checkAlert(!isset($packs('2027-04-24', ['nar'=>['muster'=>1808604000000]])['event-muster-2027']) && Plan::priority(['end','muster',0],['done'=>['muster1'=>1]]) === 0 && Plan::priority(['end','muster',0],[]) === 5, 'loaded story done or started');
 checkAlert(!isset(eventsAt('2026-12-24',['nar'=>['bett'=>1798070400000]])['end-bett-2026']), 'completed');
 $hero = ['riv'=>['ben'=>['lv'=>1,'next'=>123], 'kai'=>['lv'=>3,'next'=>123], 'vera'=>['lv'=>1,'next'=>123,'locked'=>true]],
 	'exam'=>['erna'=>'alt','theo'=>'ok'],'cnt'=>['tac'=>101],'day'=>['d'=>'2026-03-01']];

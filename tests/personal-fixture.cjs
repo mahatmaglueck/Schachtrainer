@@ -12,13 +12,14 @@ const looks='<h3 id="stp-lookt"></h3>'+block(/<fieldset id="stp-looks"[^>]*>/)+P
  .replaceAll('<?php p($k); ?>',k).replace(/<\?php if [\s\S]*?\} \?>/,n?'':'checked').replace(/<\?php p\(\$(name|about)\); \?>/g,'')).join('')+'</fieldset>'
 const tones=['sound','voices'].map(k=>block(new RegExp('<p>\\s*<input id="stp-'+k+'"[\\s\\S]*?</p>')).replace(/<\?php p\([\s\S]*?\?>/g,'').replace(/<\?php if [\s\S]*?\} \?>/g,'checked')).join('')
 const stories=block(/<div id="stp-stories">[\s\S]*?<\/div>/)
-if(/<\?php/.test(looks+tones+stories))throw Error('Vorlage enthält unbekanntes PHP')
+const packs=block(/<div id="stp-packs">[\s\S]*?<\/div>/)
+if(/<\?php/.test(looks+tones+stories+packs))throw Error('Vorlage enthält unbekanntes PHP')
 const html='<html lang="de"><body><div id="schachtrainer-personal">'+
  duration+
  '<select id="stp-lang"><option value="de">Deutsch</option></select>'+
  '<select id="stp-coach"><option value="erna">Oma Erna</option><option value="fridolin">Fridolin</option></select>'+
  '<input type="checkbox" id="stp-zen" data-k="zen" checked><label for="stp-zen"></label>'+
- tones+stories+looks+
+ tones+stories+packs+looks+
  template.match(/<p>\s*<input id="stp-motion"[\s\S]*?<\/p>/)[0]+
  template.match(/<details id="bellSettings">[\s\S]*?<\/details>/)[0]+'<p id="stp-msg"></p></div></body></html>'
 module.exports={html,css:read('css/look.css')+read('css/settings.css'),scripts:['js/l10n-texts.js','js/personal.js'].map(read)}

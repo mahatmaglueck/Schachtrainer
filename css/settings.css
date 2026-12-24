@@ -44,3 +44,10 @@
 .stp-look .mb{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr);aspect-ratio:3;border-radius:var(--sp-2);overflow:hidden}
 .stp-look .mb i{display:block;min-width:0}.stp-look .mb i.l{background:var(--light)}.stp-look .mb i.d{background:var(--dark)}
 .stp-look .mb b{display:block;width:100%;height:100%;background-position:center;background-size:94%;background-repeat:no-repeat}
+
+/* Neue Geschichten: Name und Beginn links, Knopf oder Stand rechts, auf dem Handy untereinander */
+#stp-packs{max-width:52rem}
+#stp-packs-list{margin:0;padding:0;list-style:none}
+#stp-packs-list li{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:space-between;min-height:var(--tap);padding-block:var(--sp-2);border-bottom:1px solid var(--color-border)}
+#stp-packs-list li>span:first-child{overflow-wrap:anywhere}
+#stp-packs-list button{min-height:var(--tap);margin:0}

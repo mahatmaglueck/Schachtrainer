@@ -25,7 +25,8 @@ def teil(k):
 
 def packen(ziel, adresse, ordner=None):
     ordner, ziel = ordner or L.AUDIO, pathlib.Path(ziel)
-    summen = json.loads((ordner / "aufnahmen.json").read_text(encoding="utf-8"))
+    eigene = L.nachladbar()  # stecken in ihrem eigenen Paket: tools/geschichten/paket.py
+    summen = {k: h for k, h in json.loads((ordner / "aufnahmen.json").read_text(encoding="utf-8")).items() if k not in eigene}
     alles = {}
     for name in ("brett", "geschichten"):
         index, stelle, h = {}, 0, hashlib.sha256()

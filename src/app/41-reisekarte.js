@@ -13,7 +13,7 @@ const points={
 const paths={check:'M4 12l5 5L20 6',flag:'M5 22V4c6-5 9 4 16-1v11c-7 5-10-4-16 1',book:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15'}
 const tr=k=>esc(trRaw(k))
 const icon=(k,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
-const face=(id,m,sz)=>`<img class="face" alt="" width="${sz}" height="${sz}" src="${esc(HJ_IMG)}p-${id}.jpg">`
+const face=(id,m,sz)=>`<img class="face" alt="" width="${sz}" height="${sz}" src="${esc(hjPic('p-'+id))}">`
 const routes={main:{symbol:'flag'},frost:{symbol:'snow'}}
 let root,stations=[],visited=new Set(),here,pick,zoom=1,expanded=false,selectedRoute='main'
 const $=q=>root.querySelector(q)

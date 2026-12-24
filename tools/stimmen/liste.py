@@ -11,9 +11,9 @@ FIGUREN = ROOT / "figuren"
 
 
 def lesen(pfad=None):
-    """{Absatz: [(Figur, Text), …]}: erst die Geschichte (sprechliste.txt), dann die Sätze am Brett (brett.txt)."""
+    """{Absatz: [(Figur, Text), …]}: erst die Geschichte (sprechliste.txt), dann die Sätze am Brett (brett.txt), dann die Geschichten zum Nachladen."""
     if pfad is None:
-        return {**lesen(HIER / "sprechliste.txt"), **lesen(HIER / "brett.txt")}
+        return {**lesen(HIER / "sprechliste.txt"), **lesen(HIER / "brett.txt"), **nachladbar()}
     liste, teile = {}, None
     for nr, zeile in enumerate(pfad.read_text(encoding="utf-8").splitlines(), 1):
         zeile = zeile.strip()
@@ -28,6 +28,11 @@ def lesen(pfad=None):
         else:
             raise SystemExit(f"{pfad.name}, Zeile {nr}: nicht lesbar oder doppelt: {zeile[:60]}")
     return liste
+
+
+def nachladbar():
+    """Absätze der Geschichten, die ohne App-Update erscheinen. Ihre Aufnahmen stecken in ihrem eigenen Paket."""
+    return {k: t for p in sorted((ROOT / "geschichten").glob("*/sprechliste.txt")) for k, t in lesen(p).items()}
 
 
 def figuren():

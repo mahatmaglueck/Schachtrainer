@@ -1,0 +1,141 @@
+{
+ "id": "muster",
+ "date": "04-23",
+ "days": 7,
+ "icon": "📚",
+ "colors": [
+  "leaf74",
+  "leaf30"
+ ],
+ "title": {
+  "de": "Der Mustertag",
+  "en": "Sample Day",
+  "fr": "Le jour modèle"
+ },
+ "figure": {
+  "id": "probus",
+  "icon": "🧪",
+  "name": {
+   "de": "Probus",
+   "en": "Probus",
+   "fr": "Probus"
+  },
+  "about": {
+   "de": "Prüft alles zweimal.",
+   "en": "Checks everything twice.",
+   "fr": "Vérifie tout deux fois."
+  },
+  "elo": 1000,
+  "white": [
+   "Italienisch"
+  ],
+  "black": [
+   "Caro-Kann"
+  ]
+ },
+ "steps": [
+  {
+   "mentor": "erna",
+   "title": {
+    "de": "Das leere Blatt",
+    "en": "The empty sheet",
+    "fr": "La feuille vide"
+   },
+   "story": {
+    "de": [
+     "Ein Blatt ohne Text liegt auf dem Tisch.",
+     "Erna nickt. „Dann schreiben wir ihn.“"
+    ],
+    "en": [
+     "A sheet without text lies on the table.",
+     "Erna nods. “Then we will write it.”"
+    ],
+    "fr": [
+     "Une feuille sans texte est sur la table.",
+     "Erna hoche la tête."
+    ]
+   },
+   "task": {
+    "type": "tactics",
+    "n": 2,
+    "themes": [
+     "fork"
+    ]
+   },
+   "button": {
+    "de": "Zwei Rätsel lösen",
+    "en": "Solve two puzzles",
+    "fr": "Résoudre deux exercices"
+   },
+   "say": {
+    "de": "Such zweimal die Gabel, Kind.",
+    "en": "Find the fork twice, child.",
+    "fr": "Trouve deux fois la fourchette."
+   },
+   "out": {
+    "de": "Das Blatt füllt sich.",
+    "en": "The sheet fills up.",
+    "fr": "La feuille se remplit."
+   }
+  },
+  {
+   "mentor": "erna",
+   "title": {
+    "de": "Die Probe",
+    "en": "The trial",
+    "fr": "L’épreuve"
+   },
+   "story": {
+    "de": [
+     "Probus klappt sein Brett auf."
+    ],
+    "en": [
+     "Probus opens his board."
+    ],
+    "fr": [
+     "Probus ouvre son échiquier."
+    ]
+   },
+   "task": {
+    "type": "duel",
+    "bot": "probus",
+    "need": "win",
+    "cond": {
+     "castle": 10
+    }
+   },
+   "rule": {
+    "de": "Gewinnen und spätestens im 10. Zug rochieren.",
+    "en": "Win and castle by move 10 at the latest.",
+    "fr": "Gagner et roquer avant le 10e coup."
+   },
+   "say": {
+    "de": "Gewinn gegen Probus und rochier früh.",
+    "en": "Beat Probus and castle early.",
+    "fr": "Bats Probus et roque tôt."
+   },
+   "out": {
+    "de": "Bestanden. Du bekommst den Muster-Sticker.",
+    "en": "Passed. You get the sample sticker.",
+    "fr": "Réussi. Tu reçois l’autocollant modèle."
+   },
+   "talk": {
+    "start": {
+     "de": "Prüfen wir das.",
+     "en": "Let’s check this.",
+     "fr": "Vérifions."
+    },
+    "win": {
+     "de": "Durchgefallen.",
+     "en": "Failed.",
+     "fr": "Échoué."
+    },
+    "lose": {
+     "de": "Bestanden!",
+     "en": "Passed!",
+     "fr": "Réussi !"
+    }
+   }
+  }
+ ]
+}

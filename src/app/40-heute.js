@@ -373,7 +373,7 @@ function tdRender(){
  const day=trainingDay(Date.now()),streak=trainingStreak(trainingHistory(day),day),goal=HJ.s.day?.d===hjToday()?HJ.s.day.n:0
  const chip=streak?streak+' '+(streak===1?stT(['Tag in Folge','day in a row']):stT(['Tage in Folge','days in a row'])):HJT('goal')+' '+Math.min(goal,HJ_GOAL)+' / '+HJ_GOAL
  el.innerHTML=`
-<section class="tdhero" style="--td-scene:url('${esc(HJ_IMG+scene)}.jpg')">
+<section class="tdhero" style="--td-scene:url('${esc(hjPic(scene))}')">
  <header class="tdhead"><p class="tddate">${esc(date)}</p><h2 class="tdhi">${esc(tdGreet())}, <em>${esc(tdName())}!</em></h2></header>
  ${stgCur()>=2?`<button type="button" class="tdStreak" id="tdStreak" aria-expanded="false" aria-controls="tdStreakBox">${icon('flame')} <span>${esc(chip)}</span> ${icon('chevron','tdDown')}</button>`:''}
 </section>

@@ -1,5 +1,8 @@
 /* ================= Heldenreise ================= */
 const HJ_IMG=(window.__NC&&window.__NC.img)||'img/hero/';
+// Bilder nachgeladener Geschichten: Name → Adresse (34b-geschichtenpakete.js). Alle übrigen liegen der App bei.
+const HJ_PICS={};
+const hjPic=n=>HJ_PICS[n]||HJ_IMG+n+'.jpg';
 const HJ={s:null,me:null,open:null,board:null,read:null,det:null,mgIntro:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
 const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
@@ -263,7 +266,7 @@ function hjGameEnd(){const dl=HJ.s.duel;let e=null;try{e=hjEloGame()}catch(x){}t
 function hjEloD(d){return d==null?'':(d>=0?'+':'−')+Math.abs(d)}
 
 /* ---------- Ansicht ---------- */
-function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" data-ui="background" style="--ui-background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="var(--art-grey0a38)"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="var(--art-grey0a51)"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${HJ_IMG}${id}.jpg">`:''}</div>`}
+function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" data-ui="background" style="--ui-background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="var(--art-grey0a38)"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="var(--art-grey0a51)"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${hjPic(id)}">`:''}</div>`}
 function hjImgs(root){root.querySelectorAll('img[data-src]').forEach(i=>{i.onerror=()=>{const p=i.parentNode;if(p.classList.contains('hjscn'))p.remove();else i.remove()};i.onload=()=>i.parentNode.classList.add('pic');i.src=i.dataset.src;i.removeAttribute('data-src')})}
 function hjStars(n,max){return'<span class="hjst">'+'★'.repeat(n||0)+'<i>'+'★'.repeat(Math.max(0,(max||3)-(n||0)))+'</i></span>'}
 async function hjOpen(){hjArm();hjRender();

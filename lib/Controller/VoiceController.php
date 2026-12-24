@@ -18,6 +18,8 @@ use Psr\Log\LoggerInterface;
 
 /** Stimmen: abspielen, Geschichten anfordern, Stand für die Verwaltung. Geladen wird im Hintergrund (LoadVoices). */
 class VoiceController extends Controller {
+	use Sends;
+
 	public function __construct(IRequest $request, private Voices $voices, private VoiceOrder $order, private LoggerInterface $logger) {
 		parent::__construct(Application::APP_ID, $request);
 	}
@@ -27,20 +29,7 @@ class VoiceController extends Controller {
 	#[NoCSRFRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/stimme/{id}.mp3', requirements: ['id' => '[a-z0-9-]{3,40}'])]
 	public function play(string $id): DataDisplayResponse {
-		$sound = $this->voices->sound($id);
-		if ($sound === null) {
-			return new DataDisplayResponse('', 404);
-		}
-		$size = strlen($sound);
-		$r = Voices::range($this->request->getHeader('Range'), $size);
-		if ($r === null) {
-			return new DataDisplayResponse('', 416, ['Content-Range' => 'bytes */' . $size]);
-		}
-		[$from, $to, $part] = $r;
-		$out = new DataDisplayResponse(substr($sound, $from, $to - $from + 1), $part ? 206 : 200,
-			['Content-Type' => 'audio/mpeg', 'Accept-Ranges' => 'bytes'] + ($part ? ['Content-Range' => "bytes $from-$to/$size"] : []));
-		$out->cacheFor(31536000, false, true);
-		return $out;
+		return $this->send($this->voices->sound($id), 'audio/mpeg');
 	}
 
 	/** Persönliche Einstellungen: Sind die Geschichten zum Vorlesen da? */

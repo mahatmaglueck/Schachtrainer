@@ -91,7 +91,9 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
    ins Release. Die Stimmen am Brett (`stimmen-brett.bin`) holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten
    Cron-Lauf). Die Geschichten (`stimmen-geschichten.bin`) holt er, sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh`
    bricht ab 28 MiB ab, die Prüfung auf GitHub baut das Paket bei jeder Änderung zur Probe. `tools/update.sh` nimmt die Aufnahmen weiterhin mit.
-6. Nextcloud-Kompatibilität steht in `appinfo/info.xml` (min 30, max 35). Bei einer neuen Nextcloud-Hauptversion
+6. Neue Geschichten brauchen kein Release: Ordner unter `geschichten/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../geschichten/README.md)).
+   Das Release `geschichten` ist nur die Ablage dafür. Nicht löschen, sonst finden die Server ihre Geschichten nicht mehr.
+7. Nextcloud-Kompatibilität steht in `appinfo/info.xml` (min 30, max 35). Bei einer neuen Nextcloud-Hauptversion
    `max-version` anheben.
 
 ## 6. Update auf Renes Proxmox
