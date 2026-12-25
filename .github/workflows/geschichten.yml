@@ -17,7 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prüfen und packen
-        run: python3 tools/geschichten/paket.py build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/stimmen/holen.sh de stimmen-de reise
+          python3 tools/geschichten/paket.py build stimmen-de
       - name: Unterschreiben
         env:
           APP_KEY: ${{ secrets.APP_PRIVATE_KEY }}

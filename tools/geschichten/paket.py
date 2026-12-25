@@ -2,10 +2,11 @@
 """Prüft neue Geschichten und packt sie zum Nachladen, ohne dass es ein App-Update braucht.
 
   python3 tools/geschichten/paket.py                 prüft alle Geschichten mit „ERSCHEINT: ohne App-Update“
-  python3 tools/geschichten/paket.py <Zielordner>    prüft und packt: je Geschichte eine .bin, dazu verzeichnis.txt
+  python3 tools/geschichten/paket.py <Zielordner> [Ordner der Aufnahmen]    prüft und packt: je Geschichte eine .bin, dazu verzeichnis.txt
 
 verzeichnis.txt wird danach unterschrieben und als verzeichnis.json veröffentlicht (.github/workflows/geschichten.yml).
-Aufbau einer Geschichte: inhalte/ANLEITUNG.txt. Hier entsteht daraus das Format des Servers: geschichte.json mit Bildern und Aufnahmen. Was der Server annimmt, steht in lib/Service/StoryFormat.php, hier wird strenger geprüft:
+Aufbau einer Geschichte: inhalte/ANLEITUNG.txt. Hier entsteht daraus das Format des Servers: geschichte.json mit
+Bildern und Aufnahmen. Was der Server annimmt, steht in lib/Service/StoryFormat.php, hier wird strenger geprüft:
 Gibt es Gegner, Aufgabenthemen und Endspiele wirklich, sind alle Sprachen da, passt die Aufnahme zum Text?
 """
 import hashlib
@@ -24,6 +25,7 @@ from liste import inhalte  # noqa: E402
 
 ADRESSE = "https://github.com/mahatmaglueck/Schachtrainer/releases/download/geschichten"
 SPRACHEN = ["de", "en", "es", "fr", "pt", "zh", "ru", "nl", "it", "pl", "ja"]
+STIMMEN = R / "build"  # dort liegen die deutschen Aufnahmen: bash tools/stimmen/holen.sh de build reise
 MAX_BILD, MAX_PAKET = 400 * 1024, 8 * 1024 * 1024
 
 
@@ -136,18 +138,19 @@ def pruefen(ordner, sprachen=SPRACHEN):
     return s, bilder
 
 
-def packen(ordner, ziel, adresse=ADRESSE, sprachen=SPRACHEN):
+def packen(ordner, ziel, adresse=ADRESSE, sprachen=SPRACHEN, stimmen=STIMMEN):
     """Eine Geschichte in eine Datei. Rückgabe: ihr Eintrag im Verzeichnis."""
     ordner = pathlib.Path(ordner)
     s, bilder = pruefen(ordner, sprachen)
     teile = {"geschichte.json": json.dumps(s, ensure_ascii=False, separators=(",", ":")).encode()}
     teile.update({p: (ordner / p).read_bytes() for p in bilder})
     if (ordner / "sprechliste.txt").is_file():
-        da = L.aufgenommen()
-        fehlt = [k for k in L.lesen(ordner / "sprechliste.txt") if k not in da]
+        gut, soll = L.aufgenommen(), L.lesen(ordner / "sprechliste.txt")
+        fehlt = [k for k in soll if k not in gut]
         if fehlt:
             raise Fehler(f"{s['id']}: Aufnahme fehlt oder ist veraltet: {', '.join(fehlt)}")
-        teile.update({f"{k}.mp3": (L.AUDIO / f"{k}.mp3").read_bytes() for k in L.lesen(ordner / "sprechliste.txt")})
+        da = L.aufnahmen("de", stimmen, ["reise"])
+        teile.update({f"{k}.mp3": da[k][0] for k in soll})
     alles, index = b"", {}
     for name, inhalt in teile.items():
         index[name] = [len(alles), len(inhalt), hashlib.sha256(inhalt).hexdigest()[:10]]
@@ -190,7 +193,8 @@ def packen_alle(argv, ordner):
         return
     ziel = pathlib.Path(argv[0])
     ziel.mkdir(parents=True, exist_ok=True)
-    eintraege = [packen(o, ziel) for o in ordner]
+    stimmen = pathlib.Path(argv[1]) if len(argv) > 1 else STIMMEN
+    eintraege = [packen(o, ziel, stimmen=stimmen) for o in ordner]
     (ziel / "verzeichnis.txt").write_text(json.dumps({"serial": int(time.time()), "stories": eintraege}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for e in eintraege:
         print(f"{e['id']}: {e['bytes'] / 2**20:.1f} MiB, {'mit' if any(n.endswith('.mp3') for n in e['index']) else 'ohne'} Aufnahmen")

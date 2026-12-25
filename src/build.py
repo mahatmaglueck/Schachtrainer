@@ -137,7 +137,8 @@ learning += "const GESCHICHTEN=" + json.dumps(GESCHICHTEN, ensure_ascii=False, s
 learning += "const STRATEGY_CARDS=" + json.dumps(strategy, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
 # Vorlesen: Aufnahmen abmelden, die nicht mehr zu Text oder Stimme passen (kein Teil des gebauten Codes)
 sys.path.insert(0, os.path.join(ROOT, "tools", "stimmen"))
-from liste import bereinigen
+from liste import abschrift, bereinigen
+wr("stimmen/de/reise/texte.txt", abschrift())
 bereinigen()
 
 # Figuren und Szenenbilder: Originale liegen in inhalte/, die App liest img/hero/
@@ -150,8 +151,6 @@ for ordner, f in figuren().items():
     for b in bilder:
         shutil.copyfile(os.path.join(d, b), os.path.join(ROOT, "img/hero", f"p-{f['id']}" + ("" if b == "portrait.jpg" else "-" + b[:-4]) + ".jpg"))
     s = f.get("stimme")
-    if s and os.path.isfile(os.path.join(ROOT, "audio/de", s["probe"] + ".mp3")):
-        shutil.copyfile(os.path.join(ROOT, "audio/de", s["probe"] + ".mp3"), os.path.join(d, "stimmprobe.mp3"))
     t = f"# {f['name']}\n\n<!-- Erzeugt von src/build.py aus figur.json. Dort ändern. -->\n\n{f['aussehen']}\n"
     if f.get("elo"):
         t += f"\n**Elo:** {f['elo']}\n"

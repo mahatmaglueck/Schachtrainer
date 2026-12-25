@@ -23,7 +23,7 @@ module.exports=async function brettstimmen(browser,out){
  // 1 · Die Sprechliste ist genau das, was die App sagt. Geändert? node tests/brettsaetze.cjs --schreiben
  {const {p,errors}=await open(390,'light');try{
   const L=await p.evaluate(B.sammeln);assert.equal(new Set(L.map(x=>x[0])).size,L.length)
-  assert.equal(B.liste(L,B.stimmen()),fs.readFileSync(B.ZIEL,'utf8'),'brett.txt ist veraltet')
+  assert.equal(B.liste(L,B.stimmen()),fs.readFileSync(B.ZIEL,'utf8'),'stimmen/de/brett/texte.txt ist veraltet')
   // Züge, Felder, Zahlen, Gegner und der eigene Name ändern die Aufnahme nicht. Ein anderer Satz schon.
   assert.deepEqual(await p.evaluate(()=>{HJ.me={...HJ.me,name:'Rosa'};const k=(a,b)=>JSON.stringify(vlFind('erna',a))===JSON.stringify(vlFind('erna',b))&&vlFind('erna',a).length>0
    return[k('Nach Lxf7+ folgt Dd8#. Der Turm auf h1 geht verloren.','Nach e4 folgt O-O-O. Der Turm auf a1 geht verloren.'),k('Als Nächstes wartet Ben (≈ 900).','Als Nächstes wartet Pullunder-Paul (≈ 1050).'),vlFind('erna','Hier steht etwas Neues. Was droht dir?').length,vlFind('erna','Was droht dir? Hier steht etwas Neues.').length,

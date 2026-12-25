@@ -19,7 +19,7 @@ module.exports=async function personal(browser,out){
   await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off');openCoaches()});await p.locator('#colist').waitFor();assert.deepEqual(await seen(),[],'Trainerwahl');assert.equal(await p.locator('#cobody input[type=checkbox]').count(),0)
  }finally{await p.close()}}
  // Jeder Stand der Geschichten sagt, was los ist. Ein Knopf steht nur da, wo er etwas bewirkt.
- for(const [state,text,button] of [['ready',/^✓ Geladen\.$/,false],['bundled',/^✓ Geladen\.$/,false],['old',/kommen in den nächsten Minuten/,false],['loading',/im Hintergrund/,false],['failed',/nicht geklappt/,true],['offline',/nicht ins Internet/,false],['none',/keine Aufnahmen/,false]]){
+ for(const [state,text,button] of [['ready',/^✓ Geladen\.$/,false],['old',/kommen in den nächsten Minuten/,false],['loading',/im Hintergrund/,false],['failed',/nicht geklappt/,true],['offline',/nicht ins Internet/,false],['none',/keine Aufnahmen/,false]]){
   const {p,errors}=await shell(browser,390,'light','de',{state,mb:19});try{await p.waitForFunction(()=>document.getElementById('stp-stories-state').textContent);assert.match(await p.locator('#stp-stories-state').innerText(),text,state);assert.equal(await p.locator('#stp-stories-load').isVisible(),button,state);assert.deepEqual(errors,[])}finally{await p.close()}}
  // Neue Geschichten: nichts da, offline, GitHub nicht erreichbar, Laden misslungen
  for(const [x,text,buttons] of [[{stories:[]},/keine neuen Geschichten/,0],[{offline:true},/nicht ins Internet/,0],[{failed:true},/gerade nicht abrufen/,2],[{error:true},/nicht geklappt/,2]]){

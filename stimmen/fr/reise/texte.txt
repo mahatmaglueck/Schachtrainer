@@ -1,0 +1,1070 @@
+# Sprechliste fr. Erzeugt von: node tests/sprachliste.cjs fr
+# „zeigt“ ist der Text auf dem Bildschirm, wenn die Stimme etwas anderes sagt.
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] À Pionville, les horloges tournent plus lentement. Le soir, quand les lanternes s’allument, les pièces claquent sur les tables en bois de l’auberge « Le Cavalier Noir ». Ici, on joue comme on mange la soupe : vite, bruyamment et sans trop réfléchir.
+
+[dorf1-2]
+erzaehler: Toi aussi, tu t’assois ici presque tous les soirs. Et presque tous les soirs, Lotte attend à la table près de la fenêtre – la fille la plus rapide du village, célèbre pour envoyer sa dame en voyage dès le troisième coup.
+
+[dorf1-3]
+erzaehler: Dans le coin où la lumière n’arrive pas est assis Gustav l’aveugle. Il ne joue plus. Il écoute seulement. Certains disent qu’autrefois il était le meilleur à des lieues à la ronde. Personne ne lui a jamais demandé.
+
+[dorf1-4]
+lotte: [cheerfully] Alors ? Une partie ?
+erzaehler: Lotte installe les pièces avant même que tu aies répondu.
+lotte: [giggles] Aujourd’hui, je suis imbattable !
+
+[dorf1-out]
+erzaehler: [calmly] Les pièces tombent, la partie est finie. Lotte installe déjà la suivante. Mais dans le coin sombre, quelqu’un a levé la tête – comme s’il avait entendu un coup qu’il n’avait plus entendu depuis longtemps.
+
+[dorf1-say]
+gustav: [warmly] Joue, tout simplement. J’écoute – le résultat n’a pas d’importance aujourd’hui.
+
+[dorf2-1]
+erzaehler: Quand la plupart sont partis, Gustav frappe deux fois le sol de sa canne. Cela veut dire : viens ici. Tu t’assois à côté de lui. La bougie se reflète dans ses lunettes rondes et sombres.
+
+[dorf2-2]
+gustav: [quietly] Ton onzième coup tout à l’heure
+erzaehler: dit-il doucement.
+gustav: [thoughtfully] Ce n’était pas un hasard. Tu as vu quelque chose que personne ici ne voit.
+
+[dorf2-3]
+erzaehler: Alors il raconte ce qu’il n’a jamais raconté. Turmalin, le maître de la tour noire derrière les monts Brumeux, que personne ne bat. Et qu’il y est monté lui-même, un jour. Il y a quarante ans. Et qu’il est revenu les mains vides.
+
+[dorf2-4]
+erzaehler: Il te glisse quelque chose dans la main : un petit pion en bois avec une entaille sur la tête.
+gustav: [softly] Je l’avais dans ma poche, à l’époque. Termine ce que je n’ai pas terminé.
+
+[dorf2-5]
+erzaehler: Tu ris nerveusement. La tour ? On n’arrive même pas à battre Lotte à coup sûr. Gustav se contente de sourire.
+gustav: [chuckles] Tout maître a déjà perdu. Viens. Je t’emmène chez quelqu’un qui t’apprendra à perdre moins souvent.
+
+[dorf2-say]
+gustav: [quietly] À l’époque, j’ai eu peur au moment décisif. Toi, tu n’auras pas peur.
+
+[dorf3-1]
+erzaehler: Gustav te prend le bras. Il n’a pas besoin de chemin – il compte les pas. Quarante-deux jusqu’au puits, à gauche devant la boulangerie, puis les pavés jusqu’à la dernière maison, celle qui sent la tarte aux pommes.
+
+[dorf3-2]
+erzaehler: Il frappe trois fois. La porte s’ouvre avant qu’il ait baissé la main.
+erna: [surprised] Tu m’amènes de la visite à cette heure-ci, frérot ?
+erzaehler: Mamie Erna t’examine par-dessus ses lunettes. Puis elle voit le pion en bois dans ta main – et se tait tout à fait.
+
+[dorf3-3]
+erna: [softly, moved] Il te l’a donné
+erzaehler: dit-elle. Ce n’est pas une question.
+erna: [warmly] Alors entre, mon petit. Et assieds-toi.
+erzaehler: Gustav reste sur le seuil.
+gustav: [chuckles] Elle est plus sévère que moi
+erzaehler: dit-il en partant.
+gustav: C’est pour ça qu’elle est meilleure.
+
+[dorf3-4]
+erzaehler: Sur la table de la cuisine, un échiquier aux pièces de bois usées. Erna le tapote trois fois :
+erna: [firmly] Trois règles. Un : sors tes pièces avant d’attaquer. Deux : mets ton roi à l’abri. Trois –
+erzaehler: elle lève le doigt –
+erna: [sternly] ne laisse jamais, jamais une pièce en prise.
+
+[dorf3-5]
+erzaehler: « Ça a l’air simple », dis-tu.
+erna: Ça l’est
+erzaehler: répond Erna.
+erna: [sighs] C’est pour ça que tout le monde l’oublie. Même mon frère l’a oublié une fois. Tout en haut de la tour.
+
+[dorf3-out]
+erzaehler: Erna hoche la tête, satisfaite, et te tend une part de gâteau.
+erna: [warmly] Demain, tu vas à l’auberge et tu joues contre Lotte. Pas pour gagner. Pour voir si les règles tiennent.
+
+[dorf3-say]
+erna: [warmly] Regarde une fois la partie italienne, mon trésor – coup par coup, je t’explique tout. Tu n’as rien à apprendre par cœur. Retiens juste trois règles : le centre, le développement, le roi à l’abri.
+
+[dorf4-1]
+erzaehler: Quand tu entres dans l’auberge, le silence se fait. La nouvelle a circulé : tu es allé chez Gustav. Et chez Erna. Et depuis, tu portes dans ta poche quelque chose que personne ne doit voir.
+
+[dorf4-2]
+erzaehler: Lotte est assise à la table près de la fenêtre, les bras croisés.
+lotte: [seriously] Alors tu veux aller à la tour.
+erzaehler: Elle installe les pièces, lentement cette fois.
+lotte: Alors il faudra d’abord passer par moi. Je ne te laisse pas partir juste parce que le vieux t’aime bien.
+
+[dorf4-3]
+erzaehler: La moitié du village se presse autour de la table. Gustav est assis dans son coin, les yeux fermés, comme s’il dormait. Il ne dort pas.
+
+[dorf4-4]
+erzaehler: Première règle, penses-tu. Sortir les pièces.
+
+[dorf4-out]
+erzaehler: Lotte fixe l’échiquier. Puis elle sourit et te tend la main.
+lotte: [cheerfully] D’accord. Tu peux partir. Mais tu m’écriras à quoi ressemble la tour à l’intérieur.
+erzaehler: Le lendemain matin, Erna t’accompagne jusqu’à l’orée de la forêt. Là, elle s’arrête.
+erna: [softly] À partir d’ici, tu vas seul, mon petit.
+
+[dorf4-other]
+erzaehler: Lotte range les pièces.
+lotte: Promets-moi une revanche à ton retour !
+erzaehler: Vous rejoignez ensemble la porte ouverte du village.
+
+[dorf4-say]
+erna: [encouraging] Va au bout de la partie. La porte du village s’ouvrira quel que soit le résultat.
+
+[bru1-1]
+erzaehler: La forêt est plus dense qu’elle ne paraissait depuis le village. Après une demi-journée, le chemin s’arrête net devant un ravin. Un vieux pont de bois oscille dans le vent. Devant, un garçon aux cheveux blonds en bataille, gilet rouge et épée de bois sur l’épaule.
+
+[bru1-2]
+ben: [shouting playfully] Halte !
+erzaehler: crie-t-il.
+ben: [proudly] Je suis Ben, et c’est mon pont. Qui veut passer doit survivre à mon attaque.
+erzaehler: Il sourit.
+ben: Jusqu’ici, personne n’y est arrivé.
+
+[bru1-3]
+erzaehler: Tu mets la main dans ta poche. À côté du pion de Gustav crisse un billet qu’Erna y a glissé en cachette :
+erna: [warmly] Qui attaque fougueusement laisse la porte de derrière ouverte. Défends-toi d’abord, mon petit. Ensuite, contre-attaque.
+
+[bru1-4]
+erzaehler: Ben t’a observé.
+ben: Qu’est-ce que tu as là ? Un porte-bonheur ?
+erzaehler: Tu ranges vite le pion. « Juste un pion. » –
+ben: [dismissively] Les pions,
+erzaehler: dit Ben avec dédain,
+ben: je les sacrifie au petit-déjeuner.
+
+[bru1-out]
+erzaehler: Ben fait tournoyer son épée de bois.
+ben: [impressed] Tu t’es entraîné ? Bien. Au moins, ce sera palpitant.
+
+[bru1-say]
+erna: [warmly] Deux énigmes, mon trésor. Ben aime menacer – et il aime faire des cadeaux. Qui voit les deux ne tombe pas du pont.
+
+[bru2-1]
+erzaehler: Ben pose un échiquier au milieu des planches. Sous vous gronde la rivière.
+ben: [proudly] Je sacrifie ce que je veux
+erzaehler: dit-il.
+ben: Pions, cavaliers, peu importe. Pourvu que ton roi vacille.
+
+[bru2-2]
+erzaehler: Le pont tangue un peu plus à chacun de ses coups. Tu sens le pion de bois à travers le tissu contre ta jambe. Première règle : sortir les pièces. Deuxième règle : le roi à l’abri.
+
+[bru2-out]
+erzaehler: Ben s’assoit sur les planches et rit.
+ben: [laughing] Tu as résisté à mon attaque ! Respect.
+erzaehler: Il siffle entre ses doigts, et de l’autre côté du ravin un sifflet répond.
+ben: C’était Théo, en bas dans la vallée. Il entraîne tous ceux qui veulent atteindre la forteresse de Mira. Dis-lui que c’est Ben qui t’envoie – tu n’auras pas à faire tes preuves.
+
+[bru2-say]
+erna: [mischievously] Accepte ses cadeaux s’ils ne coûtent rien – et ferme ensuite la porte.
+
+[fes1-1]
+erzaehler: Derrière le pont, le sentier descend à pic dans la vallée, où la brume repose comme du lait dans un bol. Au bout, devant une forteresse de pierre grise, un homme en pull jaune moutarde est assis sur une chaise pliante, un crayon derrière l’oreille, un carnet sur les genoux.
+
+[fes1-2]
+theo: [dryly] C’est toi, celui du pont
+erzaehler: dit-il sans lever les yeux.
+theo: Ben ne siffle que quand quelqu’un passe. Je suis Théo.
+erzaehler: Il tourne une page.
+theo: Mira échange tout jusqu’à ce qu’il ne reste presque rien sur l’échiquier. Puis elle attend. Et tôt ou tard, tu gaffes parce que tu t’ennuies.
+
+[fes1-3]
+erzaehler: Il montre deux échiquiers presque vides : deux rois, quelques pions.
+theo: [calmly] C’est ici que les parties se décident. Pas là-haut, dans la mêlée.
+
+[fes1-4]
+erzaehler: Tu penses aux mots d’Erna, à la tour de Gustav. Théo remarque ton regard.
+theo: [knowingly] Tu veux aller tout en haut, hein ? Alors apprends d’abord à ne pas glisser ici, en bas.
+
+[fes1-out]
+erzaehler: Théo referme son carnet.
+theo: Bien. Et retiens : l’ennui est sa pièce la plus forte.
+
+[fes1-say]
+theo: Une finale : faire passer le pion. Mira échange tout – à la fin, c’est exactement ce genre de position qui décide. Ensuite, on frappe à la porte.
+
+[fes2-1]
+erzaehler: La porte s’ouvre en grinçant. Mira se tient derrière, un grand bouclier rond en bois au bras, sa tresse brune sur l’épaule.
+mira: [calmly, slowly] Je ne suis pas pressée
+erzaehler: dit-elle calmement.
+mira: Et toi ?
+
+[fes2-2]
+erzaehler: Vous jouez dans la cour. Elle échange cavalier contre cavalier, fou contre fou. La brume rampe par-dessus les murs. Théo est assis sur le côté et ne prend pas de notes. C’est une première.
+
+[fes2-out]
+erzaehler: Mira baisse son bouclier.
+mira: Tu as été plus patient que moi. Ça arrive rarement.
+erzaehler: Elle montre les montagnes.
+mira: Kai attend au col du Tonnerre. Et Kai est tout sauf patient.
+erzaehler: Théo se lève et replie sa chaise.
+theo: [warmly] Je viens avec toi. Personne ne passe le col seul.
+
+[fes2-say]
+theo: [calmly] Ne t’énerve pas. Chaque échange est une question : qui est mieux après ?
+
+[gew1-1]
+erzaehler: Trois jours durant, vous montez, Théo devant, toi derrière. Le soir au coin du feu, il parle d’élèves qui sont allés loin – et d’un qu’il n’a jamais oublié : un jeune homme d’un village appelé Pionville, qui passa une nuit ici il y a quarante ans. Tu ne dis rien. Le pion de bois dans ta poche devient soudain lourd.
+
+[gew1-2]
+erzaehler: Au col du Tonnerre se dresse une cabane en bois, avec au-dessus de la porte un panneau délavé : « Club d’échecs Tempête des cimes ». À l’intérieur, ça sent le café et la craie. Théo accroche au mur un tableau couvert de flèches et de schémas.
+
+[gew1-3]
+theo: Kai
+erzaehler: dit-il,
+theo: c’est l’éclair du col du Tonnerre. Il ne gagne pas par la patience. Il gagne en un seul instant – par une fourchette, un clouage, un coup que tu ne vois pas venir.
+
+[gew1-4]
+erzaehler: Il retourne le tableau.
+theo: Nous entraînons exactement cet instant. Jusqu’à ce que tu le voies avant qu’il arrive.
+
+[gew1-out]
+erzaehler: Théo referme son carnet.
+theo: Bien. Demain, l’orage arrive. Kai adore les orages.
+
+[gew1-say]
+theo: Deux énigmes rapides. Kai vit de fourchettes et de clouages – trouve-les avant lui. Ne devine pas : d’abord les échecs, les prises, les menaces.
+
+[gew2-1]
+erzaehler: [tense] Le ciel est noir quand tu atteins le haut du col. Sur un rocher plat, un échiquier, et à côté une pendule. Kai s’y appuie, sa cape gris orage sur les épaules.
+
+[gew2-2]
+kai: Alors c’est toi, celui du village.
+erzaehler: Un éclair zèbre la crête.
+kai: [coldly] Dix minutes. Le premier qui cligne des yeux a perdu.
+
+[gew2-3]
+erzaehler: Le tonnerre gronde. Kai appuie sur la pendule.
+
+[gew2-out]
+erzaehler: Quand la pluie faiblit, Kai couche son roi.
+kai: Je t’ai sous-estimé
+erzaehler: marmonne-t-il. Puis il montre l’ouest.
+kai: Le chemin vers la tour passe sous la montagne.
+erzaehler: Théo s’arrête à la cabane.
+theo: [softly] Je ne vais pas plus loin. Là-dessous, il te faut quelqu’un qui regarde de plus près que moi. Demande Fridolin, dans la vieille bibliothèque. Et ne t’effraie pas – il est exactement aussi aimable qu’il en a l’air.
+
+[gew2-say]
+theo: À chacun de ses coups, vérifie : que menace-t-il ? Seulement ensuite, tu joues.
+
+[hoe1-1]
+erzaehler: Au pied des monts Brumeux se dresse une vieille bibliothèque, à moitié creusée dans la roche. Entre les rayonnages attend un monsieur maigre au monocle et au gilet vert sombre : Fridolin le pointilleux.
+
+[hoe1-2]
+fridolin: [dryly, formal] C’est Théo qui t’envoie
+erzaehler: dit-il sans lever les yeux.
+fridolin: Il m’envoie tous ceux qu’il aime bien et qu’il ne peut plus faire progresser. Tu as battu Kai. Et pourtant, tu perds des parties. Pas à cause de tes adversaires, mais à cause de quelqu’un que tu connais très bien.
+
+[hoe1-3]
+erzaehler: Il prend une lanterne et te conduit par une porte derrière le dernier rayonnage. Un escalier, puis une grotte. Sur les parois brillent des échiquiers – et sur chacun, une position tirée de tes propres parties. Chacune, une erreur.
+
+[hoe1-4]
+fridolin: Tes erreurs
+erzaehler: dit Fridolin.
+fridolin: [sarcastically polite] Te voilà. Corrige-les. Qui veut atteindre la tour doit d’abord passer devant soi-même.
+
+[hoe1-out]
+erzaehler: Les échiquiers des parois s’éteignent un à un. Seul, dans le coin le plus reculé de la grotte, quelque chose bouge encore.
+
+[hoe1-say]
+fridolin: Deux positions de tes propres parties – exactement celles que ton ombre attend. Trouve le coup que tu avais manqué.
+
+[hoe2-1]
+erzaehler: [mysteriously] Une silhouette sort de l’obscurité. Elle a ta taille, ta cape, ta démarche – seul son visage est de fumée, et ses yeux brillent d’un blanc vif.
+
+[hoe2-2]
+fridolin: [quietly] Ton ombre
+erzaehler: dit doucement Fridolin.
+fridolin: Elle joue comme toi dans ton plus mauvais jour. Elle connaît chaque pièce que tu as un jour laissée en prise.
+
+[hoe2-3]
+erzaehler: [mysteriously] L’ombre s’assoit devant l’échiquier. Elle ne dit rien. Elle attend juste ton erreur.
+
+[hoe2-out]
+erzaehler: L’ombre se dissout en fumée, et la lumière de la lune tombe par une fente du plafond. Fridolin polit son monocle.
+fridolin: [clears throat] Eh bien. C’était – acceptable.
+erzaehler: De sa part, c’est une médaille. Puis, après une pause :
+fridolin: [softly] Je vous accompagnerai encore un peu. J’aimerais voir comment cela finit.
+
+[hoe2-say]
+fridolin: [seriously] Elle attend tes vieilles erreurs. N’en fais aucune. C’est tout.
+
+[weg1-1]
+erzaehler: Derrière la grotte commence une allée interminable de peupliers. Tout au bout, minuscule, tu vois la tour pour la première fois. Elle est plus noire que Gustav ne l’a décrite.
+
+[weg1-2]
+erzaehler: Sur une borne est assise une jeune femme aux cheveux noirs coupés au carré, en veste de randonnée olive, une carte sur les genoux, une boussole au bout d’une chaîne.
+vera: Je suis Vera
+erzaehler: dit-elle.
+vera: Je fais chaque jour le chemin jusqu’à la tour. Je n’ai jamais couru.
+
+[weg1-3]
+erzaehler: Fridolin s’éclaircit la voix.
+fridolin: [formal] Vera ne gagne pas d’un seul coup, mais en cent petits pas. Connaissez-vous vraiment vos ouvertures ? Ou seulement à peu près ?
+
+[weg1-out]
+erzaehler: Vera replie sa carte.
+vera: Bien préparé. Alors faisons un bout de chemin ensemble.
+
+[weg1-say]
+fridolin: Vera joue le gambit dame. Jouez vos trois premiers coups avec les noirs sans aide.
+
+[weg2-1]
+erzaehler: Sous le dernier peuplier, Vera pose un échiquier sur une souche. Le soleil couchant étire les ombres.
+vera: Je ne joue pas pour les pièges
+erzaehler: dit-elle.
+vera: Je joue pour les bonnes cases. À la fin, tu n’en as tout simplement plus.
+
+[weg2-2]
+erzaehler: Sa pendule tictaque à côté de toi. Derrière elle, plus proche que jamais, la tour noire s’élève vers le ciel.
+
+[weg2-out]
+erzaehler: Vera sourit et te met sa boussole dans la main.
+vera: Tu n’en as plus besoin – mais prends-la quand même.
+erzaehler: Fridolin prend congé d’une brève révérence.
+fridolin: [solemnly] À partir d’ici, seul compte ce que vous avez appris.
+erzaehler: À la porte de la tour attend quelqu’un en manteau bleu nuit – une lettre à la main.
+
+[weg2-say]
+fridolin: [dryly] Fais un plan. Puis un autre. Qui n’a pas de plan appartient à Vera.
+
+[turm1-1]
+erzaehler: [with awe] La tour est plus haute que ne l’a dit Gustav. Pierre noire, aucune fenêtre sur les cent premiers mètres. À la porte se tient une femme en manteau bleu nuit, une broche d’argent au col.
+
+[turm1-2]
+irina: Irina
+erzaehler: dit-elle. Elle te tend la lettre. L’écriture est tremblée, comme celle de quelqu’un qui ne voit pas ce qu’il écrit.
+irina: [coolly] De Gustav
+erzaehler: dit Irina.
+irina: Elle est arrivée il y a une semaine. Il écrit qu’un enfant de Pionville porte son pion. Et que cette fois, je dois faire mieux qu’avec lui.
+
+[turm1-3]
+erzaehler: Tu la fixes. Irina ne bouge pas un muscle.
+irina: [coolly] Ne me regarde pas comme ça. Ici, le temps passe autrement. Gustav a vieilli. Moi, non. J’étais son coach. Il était bon. Dans la finale contre Turmalin, il a laissé un seul pion en prise – et n’est jamais revenu ici.
+
+[turm1-4]
+irina: [firmly] Turmalin ne perd pas dans le milieu de jeu. S’il perd, c’est en finale. Alors tu apprends les finales.
+erzaehler: Elle se retourne et monte l’escalier. Sur chaque palier se trouve un échiquier avec seulement quelques pièces.
+
+[turm1-out]
+erzaehler: Irina regarde le dernier échiquier. Un instant, tu crois qu’elle sourit.
+irina: Demain
+erzaehler: dit-elle.
+irina: Dors. Et emporte le pion là-haut.
+
+[turm1-say]
+irina: [sternly] Lucena. Une fois. Proprement. Qui ne sait pas construire le pont n’arrivera pas en haut.
+
+[turm2-1]
+erzaehler: [quietly, solemn] Tout en haut de la tour, c’est le silence. Une seule pièce, un seul échiquier, et derrière, une silhouette en robe à capuche bleu nuit. À un doigt, une bague à la pierre rouge sombre.
+
+[turm2-2]
+erzaehler: Tu poses le pion de bois de Gustav à côté de l’échiquier. Turmalin le regarde longuement.
+turmalin: [softly, solemn] L’entaille
+erzaehler: dit-il doucement.
+turmalin: Il l’a faite avec l’ongle du pouce à l’époque, pendant qu’il réfléchissait. Quarante ans.
+
+[turm2-3]
+turmalin: Tu as fait un long chemin
+erzaehler: dit Turmalin. Sa voix est calme, presque bienveillante.
+turmalin: De Pionville jusqu’ici. Peu y sont arrivés.
+erzaehler: Irina pose la pendule sur la table. Quinze minutes.
+
+[turm2-4]
+erzaehler: Tout autour de toi devient sombre et silencieux – seul l’échiquier reste.
+turmalin: [calmly, solemn] Tu n’as pas besoin de gagner
+erzaehler: dit Turmalin.
+turmalin: Tu dois seulement montrer tout ce que tu as appris. Et ne laisser aucun pion en prise.
+
+[turm2-out]
+erzaehler: Turmalin couche doucement son roi sur l’échiquier. Longtemps, personne ne parle. Puis il prend le pion de Gustav, le fait tourner entre ses doigts et te le rend.
+turmalin: [softly, solemn] Rapporte-le. Dis-lui qu’il a été joué jusqu’au bout.
+erzaehler: Il pose la bague à côté.
+turmalin: [softly] La tour t’appartient aussi, désormais.
+
+[turm2-lose]
+erzaehler: Turmalin fait mat, calme comme toujours. Mais il se lève et s’incline – devant toi et devant le petit pion de bois.
+turmalin: [respectfully] Tu n’as rien laissé en prise qui aurait pu être défendu. Reviens quand tu veux – la porte reste ouverte.
+erzaehler: Irina pose la main sur ton épaule.
+irina: [softly] Bien joué
+erzaehler: dit-elle. C’est la première fois.
+
+[turm2-say]
+irina: Joue. Chaque coup compte.
+
+[heim1-1]
+erzaehler: [warmly] Quand tu passes la dernière colline, les cloches sonnent à Pionville. Lotte court à ta rencontre et crie déjà de loin pour savoir à quoi ressemble la tour à l’intérieur. Erna s’essuie les mains sur son tablier.
+
+[heim1-2]
+erzaehler: Gustav se tient devant l’auberge, comme s’il avait attendu là tout ce temps.
+gustav: [warmly] Je t’ai reconnu à ton pas
+erzaehler: dit-il.
+gustav: Tu marches autrement maintenant.
+
+[heim1-3]
+erzaehler: Tu poses le pion de bois dans sa main. Ses doigts trouvent aussitôt l’entaille. Il ne dit rien. Mais ce soir-là, pour la première fois depuis quarante ans, Gustav s’assoit à l’une des tables en bois et dit :
+gustav: [cheerfully] Qui joue contre moi ?
+
+[heim1-4]
+erzaehler: Et à côté de toi sont assis les enfants du village, qui demandent comment voir une fourchette avant qu’elle arrive. Maintenant, c’est toi le mentor. Défie d’autres personnes de ton cloud – et transmets ce que tu as appris.
+
+[heim1-out]
+erzaehler: [warmly] Le voyage est terminé – pour l’instant. On dit que tes anciens adversaires se sont entraînés et sont devenus plus forts. Et que Gustav joue tous les soirs depuis. Tous attendent un deuxième voyage …
+
+[heim1-say]
+gustav: [warmly] Tout maître a d’abord été élève. Et tout bon maître a un élève.
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] L’hiver est arrivé à Pionville. Les toits portent d’épais bonnets de neige, et le lac au bord du village est si bien gelé que les enfants y patinent.
+
+[win1-2]
+erzaehler: Un soir, un échiquier se dresse au milieu de la glace – entièrement taillé dans la glace, ses pièces scintillent à la lumière des lanternes. À côté, une jeune femme en manteau bleu pâle, des cristaux de glace dans les cheveux. « Je suis Frostine », lance-t-elle. « Je ne viens que quand le lac gèle. Et je ne joue que contre les meilleurs. »
+
+[win1-3]
+erzaehler: Gustav resserre son écharpe.
+gustav: [warmly] Sur la glace, on glisse vite. Frostine n’attend que ça. Échauffe-toi – avec de la tactique.
+
+[win1-out]
+erzaehler: Tes doigts sont chauds, ton regard est clair. Frostine te fait signe de venir sur la glace.
+
+[win1-say]
+gustav: [warmly] Deux énigmes pour s’échauffer. Frostine ne pardonne aucune pièce non protégée – sur la glace, chaque pas compte.
+
+[win2-1]
+erzaehler: [softly] La glace craque doucement sous tes pieds. Frostine pose la dernière pièce, son souffle forme de petits nuages. « Qui fait une erreur sur la glace », dit-elle, « glisse jusqu’à la rive. »
+
+[win2-2]
+erzaehler: La moitié du village se tient sur la rive, emmitouflée dans des couvertures. Gustav lève haut la lanterne.
+
+[win2-out]
+erzaehler: Frostine rit, et ses pièces fondent en petites flaques. « Tu tiens bien sur la glace. L’hiver prochain, je reviens – plus forte. » Elle t’offre un cristal de glace qui ne fond jamais.
+
+[win2-say]
+gustav: [calmly] Doucement. Ne glisse pas – d’abord regarder, ensuite jouer.
+
+[nq1-1]
+erzaehler: Gustav arrache une feuille du calendrier :
+gustav: [amused] Journée du canard en caoutchouc.
+erzaehler: À peine dit, ça couine à la table près de la fenêtre. Lotte a remplacé toutes ses pièces par des canards en caoutchouc – et elle en est très fière.
+
+[nq1-out]
+erzaehler: Erna hoche la tête.
+erna: [chuckles] Maintenant tu sais où nagent les canards.
+
+[nq1-say]
+erna: [warmly] Les canards aiment nager sans protection, mon petit. Trouve deux fois celui que personne ne garde.
+
+[nq2-1]
+erzaehler: Lotte presse son canard-dame. COUIC.
+lotte: [excited] Celui qui attrape le plus de canards gagne !
+
+[nq2-out]
+erzaehler: Vexée, Lotte fait couiner tous ses canards en même temps. Tu reçois l’autocollant du couinement.
+
+[nq2-say]
+erna: Bats Lotte et attrape au moins quatre canards en route – donc quatre prises.
+
+[np1-1]
+erzaehler: Aujourd’hui, le chauffage de l’auberge reste éteint – Journée du gros pull. Un géant entre d’un pas lourd, dans un pull aussi épais qu’un matelas : Paul le Pull, bûcheron des montagnes. « Celui qui a froid contre moi, grogne-t-il, n’a pas bien emmitouflé son roi. »
+
+[np1-out]
+erzaehler: Tu as chaud maintenant. Paul tapote la chaise en face de lui.
+
+[np1-say]
+gustav: [warmly] Échauffe-toi avec une ouverture. Développer, roquer – et tu auras chaud.
+
+[np2-1]
+erzaehler: Paul s’assoit et la chaise gémit. Erna t’a mis une écharpe. « Emmitoufle-le, chuchote Gustav, avant que le vent arrive. »
+
+[np2-out]
+erzaehler: Paul enlève un de ses pulls et te l’offre. Il est énorme. Tu reçois l’autocollant du pull.
+
+[np2-say]
+gustav: Bats Paul – et roque au plus tard au 10e coup. Un roi sans pull attrape froid.
+
+[nz1-1]
+erzaehler: Le printemps est arrivé pendant la nuit. Erna ouvre en grand toutes les fenêtres de l’auberge et déplie le Messager de Pionville si vivement que la poussière s’envole.
+
+[nz1-2]
+erna: [reading aloud, amused] Édition spéciale
+erzaehler: lit-elle.
+erna: [reading aloud, amused] Grand ménage de printemps ! Deux fous sont restés tout l’hiver sur leur case et commencent à se couvrir de mousse. Un cavalier a été retrouvé endormi dans le placard à balais. Toutes les pièces sont priées de sortir immédiatement au grand air.
+
+[nz1-3]
+erzaehler: À côté se trouve une devinette :
+erna: [mysteriously] À chaque pas, je change de couleur, et je saute par-dessus toutes les clôtures. Qui suis-je ?
+erzaehler: Erna fait un clin d’œil.
+erna: [warmly] D’abord on nettoie, mon enfant. Ensuite on devine.
+
+[nz1-out]
+erzaehler: Les fenêtres sont ouvertes, les pièces sont dehors.
+erna: [amused] C’était le cavalier
+erzaehler: révèle Erna.
+erna: [chuckles] Lui non plus n’aime pas rester dans le placard.
+
+[nz1-say]
+erna: [warmly] Une ouverture, mon trésor. Sors toutes les pièces qui sont encore dans le placard.
+
+[nz2-1]
+erzaehler: Mira est appuyée contre la clôture, son bouclier tout juste poli.
+mira: [calmly] J’aime attendre
+erzaehler: dit-elle.
+mira: [calmly] Mais au printemps, j’attends dehors.
+erzaehler: Erna te met un balai dans la main.
+
+[nz2-out]
+erzaehler: Plus un grain de poussière sur l’échiquier. Mira hoche lentement la tête.
+mira: [softly] C’est plus joli comme ça.
+erzaehler: Tu reçois l’autocollant du printemps.
+
+[nz2-say]
+erna: [warmly] Joue contre Mira et sors les deux cavaliers et les deux fous avant la fin du 12e coup. Le résultat n’a pas d’importance, mon enfant.
+
+[nv1-1]
+erzaehler: Près du puits, un homme coiffé d’un bonnet à grelots jongle avec trois fous. « Kasimir le jongleur ! s’écrie-t-il. Aujourd’hui, on fait un truc fou. Je ne joue que des ouvertures qui ne sont dans aucun livre ! » Fridolin ajuste son monocle : « Absurde. Mais dangereux. »
+
+[nv1-out]
+erzaehler: Fridolin hoche brièvement la tête.
+fridolin: [sighs] Bien. Allons voir le bouffon.
+
+[nv1-say]
+fridolin: Seule la précision aide contre l’imprévu. Résolvez deux courtes énigmes.
+
+[nv2-1]
+erzaehler: Kasimir joue G quatre et s’incline comme s’il avait gagné un prix. La moitié du village rit. Pas Fridolin.
+
+[nv2-out]
+erzaehler: Kasimir laisse tomber ses trois fous et s’incline quand même. Tu reçois l’autocollant du bouffon.
+
+[nv2-say]
+fridolin: Ne vous laissez pas troubler. Centre, développement, sécurité du roi – puis punissez les bêtises.
+
+[nk1-1]
+erzaehler: Ben déboule dans l’auberge avec deux oreillers.
+ben: [excited] Bataille d’oreillers ! Aujourd’hui, on prend tout ce qu’on peut !
+erzaehler: Erna soupire et ramasse une plume sur l’échiquier.
+
+[nk1-out]
+erzaehler: Erna secoue les plumes de ses cheveux.
+erna: À toi.
+
+[nk1-say]
+erna: [warmly] Pour bien prendre, il faut savoir ce qui traîne sans protection, mon petit. Deux énigmes.
+
+[nk2-1]
+erzaehler: Ben installe les pièces, les oreillers à portée de main.
+ben: [excited] Un oreiller pour chaque prise !
+
+[nk2-out]
+erzaehler: Ben est enseveli sous une montagne de plumes et rit. Tu reçois l’autocollant de l’oreiller.
+
+[nk2-say]
+erna: Bats Ben et prends au moins six fois. Mais seulement ce qui vaut le coup !
+
+[ns1-1]
+erzaehler: Une vieille tortue se chauffe au soleil près de l’étang. Théo la regarde longtemps.
+theo: [thoughtfully] Tu sais pourquoi elle vit si vieille ? Elle n’est jamais pressée. Comme Vera.
+
+[ns1-out]
+erzaehler: La tortue a avancé de deux mètres. Théo est satisfait.
+
+[ns1-say]
+theo: Une finale, calmement, coup après coup. Qui joue lentement joue précisément.
+
+[ns2-1]
+erzaehler: Vera arrive par le chemin, sans se presser. « Aujourd’hui, on joue long, dit-elle. Celui qui perd patience le premier perd. »
+
+[ns2-out]
+erzaehler: La tortue est arrivée – et toi aussi. Tu reçois l’autocollant de la tortue.
+
+[ns2-say]
+theo: Joue au moins 40 coups contre Vera. Lent comme la tortue – le résultat n’a pas d’importance.
+
+[nn1-1]
+erzaehler: Théo accroche un panneau à la porte de la cabane :
+theo: [dryly] Aujourd’hui, c’est la journée de la panique. Pas ici.
+erzaehler: À l’intérieur, Kai attend avec la pendule.
+
+[nn1-out]
+erzaehler: Théo te tape sur l’épaule.
+theo: [calmly] Reste calme. Voilà Kai.
+
+[nn1-say]
+theo: Quand ça brûle : d’abord respirer, puis défendre. Trois énigmes de défense.
+
+[nn2-1]
+erzaehler: Kai règle la pendule sur trois minutes.
+kai: Paniqué ?
+erzaehler: sourit-il.
+
+[nn2-out]
+erzaehler: Tu n’as pas paniqué. Kai hoche la tête avec approbation. Tu reçois l’autocollant du calme.
+
+[nn2-say]
+theo: Une partie blitz contre Kai, 3 minutes plus 2 secondes. Joue-la simplement jusqu’au bout – pas de panique.
+
+[ny1-1]
+erzaehler: Dans le jardin de l’auberge, les abeilles bourdonnent. Sur l’échiquier de Gustav, exactement là où devrait se trouver le roi, un petit animal gris est couché et ronfle.
+gustav: [whispering] Un loir
+erzaehler: chuchote Gustav.
+
+[ny1-2]
+lotte: [excited] Édition spéciale
+erzaehler: lit Lotte à voix haute.
+lotte: [excited] S’il fait soleil aujourd’hui, il fera beau pendant sept semaines. S’il pleut aujourd’hui, il pleuvra pendant sept semaines. C’est ce que disent les anciens. Prière de ne pas réveiller le loir, il tient le temps dans sa patte !
+
+[ny1-3]
+erzaehler: En dessous se trouve une devinette :
+lotte: [mysteriously] Tout le monde veille sur moi. Au début je me cache, à la fin on a besoin de moi. Qui suis-je ?
+erzaehler: Gustav sourit.
+gustav: [amused] Le mieux, pour trouver, c’est de jouer une finale.
+
+[ny1-out]
+erzaehler: L’animal gris bâille, s’étire et quitte l’échiquier à petits pas.
+gustav: [warmly] C’est le roi
+erzaehler: dit Gustav.
+gustav: [warmly] En finale, même lui doit se lever.
+
+[ny1-say]
+gustav: [warmly] Une finale avec la tour. Réveille ton roi, car la tour n’y arrive pas toute seule.
+
+[ny2-1]
+erzaehler: Le loir s’est confortablement installé sur l’épaule de Lotte.
+lotte: [whispering] Chut
+erzaehler: fait-elle.
+lotte: [whispering] On joue tout doucement. Et celui qui amène un pion jusqu’au bout décide du temps.
+
+[ny2-out]
+erzaehler: Lotte jubile aussi doucement qu’elle peut. Le loir ouvre un œil, et le nuage au-dessus de l’auberge se dissipe. Tu reçois l’autocollant du soleil.
+
+[ny2-say]
+gustav: [warmly] Bats Lotte et transforme un pion en chemin. Alors le soleil brillera pendant sept semaines.
+
+[nw1-1]
+erzaehler: Le jour de la Journée mondiale des échecs, une calèche s’arrête devant l’auberge. Turmalin en descend, le maître de la tour noire. « Une fois par an, dit-il, je joue contre quiconque ose. » Irina est déjà à côté de toi.
+
+[nw1-out]
+erzaehler: Irina hoche la tête une fois. Ça suffit.
+
+[nw1-say]
+irina: [firmly] Deux mats en deux pour s’échauffer. Contre Turmalin, il te faut la tête claire.
+
+[nw2-1]
+erzaehler: Turmalin joue sur douze échiquiers à la fois. Devant le tien, il reste un peu plus longtemps.
+
+[nw2-out]
+erzaehler: Turmalin te serre la main.
+turmalin: À l’année prochaine.
+erzaehler: Tu reçois l’autocollant de la Journée mondiale des échecs.
+
+[nw2-lose]
+erzaehler: Turmalin te serre quand même la main.
+turmalin: Tu as osé. À l’année prochaine.
+erzaehler: Tu reçois l’autocollant de la Journée mondiale des échecs.
+
+[nw2-say]
+irina: Joue contre Turmalin. Tu n’es pas obligé de gagner – mais donne tout.
+
+[nf1-1]
+erzaehler: Gustav est allongé dans un hamac devant l’auberge. « Journée de la paresse, marmonne-t-il. Résous quelques mats en un. Tout travail en plus est interdit aujourd’hui. »
+
+[nf1-out]
+erzaehler: Gustav ronfle, satisfait.
+
+[nf1-say]
+gustav: [lazily] Trois mats en un. Un coup, terminé, hamac.
+
+[nf2-1]
+erzaehler: Mira a apporté une chaise longue. « Je veux finir tôt aujourd’hui, dit-elle. Toi aussi ? »
+
+[nf2-out]
+erzaehler: Mira bâille.
+mira: Déjà fini ? Parfait.
+erzaehler: Tu reçois l’autocollant du paresseux.
+
+[nf2-say]
+gustav: Bats Mira en 30 coups au maximum. Ensuite, direction le hamac.
+
+[nr1-1]
+erzaehler: Sur la mare du village tangue un radeau avec un pavillon à tête de mort. Un homme à la jambe de bois crie : « Ohé ! Capitaine Jambe-Tordue ! J’aborde chaque échiquier et je pille chaque pièce ! » Théo soupire :
+theo: [sighs] Il ne joue que des gambits. Apprends où sont les fourchettes.
+
+[nr1-out]
+theo: [deadpan] Arrr
+erzaehler: dit Théo. Tu le regardes. Il fait comme s’il n’avait rien dit.
+
+[nr1-say]
+theo: Trouve deux fourchettes. Un pirate laisse toujours quelque chose à découvert.
+
+[nr2-1]
+erzaehler: Jambe-Tordue installe les pièces sur un tonneau. « Celui qui perd frotte le pont ! »
+
+[nr2-out]
+erzaehler: Jambe-Tordue frotte le pont en jurant. Tu reçois l’autocollant du pirate.
+
+[nr2-say]
+theo: Bats le capitaine. Prends tranquillement ses pions de gambit – mais continue à te développer.
+
+[nd1-1]
+erzaehler: Le vent d’automne balaie des feuilles jaunes sur le long chemin. Fridolin retient son monocle et lit le journal en marchant.
+
+[nd1-2]
+fridolin: [dryly] Édition spéciale
+erzaehler: murmure-t-il.
+fridolin: [dryly] À la fête des cerfs-volants, une ficelle a cassé. Le cerf-volant du maire a survolé trois villages et a été aperçu pour la dernière fois au sommet d’une tour. La leçon : tout tient à la ficelle.
+
+[nd1-3]
+fridolin: Et voici une devinette
+erzaehler: dit-il.
+fridolin: [mysteriously] Je ne marche qu’en diagonale et ne vois toute ma vie qu’une seule couleur. Mon frère ne voit que l’autre. Qui suis-je ?
+erzaehler: Il replie le journal.
+fridolin: [dryly] Vous aurez la réponse après le travail.
+
+[nd1-out]
+erzaehler: Fridolin hoche la tête.
+fridolin: [dryly] Exact. C’est le fou. Sur la bonne diagonale, c’est lui qui tient la ficelle.
+
+[nd1-say]
+fridolin: Une pièce clouée est comme un cerf-volant au bout de sa ficelle. Trouvez deux clouages.
+
+[nd2-1]
+erzaehler: Sur la colline, Vera fait voler un cerf-volant rouge. Elle n’est pas pressée.
+vera: [warmly] Le vent tiendra tout l’après-midi
+erzaehler: dit-elle.
+vera: [warmly] On joue jusqu’à ce qu’il tombe ?
+
+[nd2-out]
+erzaehler: Le vent tombe, et le cerf-volant rouge se pose doucement à tes pieds. Vera te l’offre. Tu reçois l’autocollant du cerf-volant.
+
+[nd2-say]
+fridolin: Jouez au moins 25 coups contre Vera. Tenez votre position aussi fermement qu’une ficelle de cerf-volant. Le résultat est secondaire.
+
+[na1-1]
+erzaehler: Fridolin se tient à l’entrée de la grotte avec sa lanterne. « Aujourd’hui, nous affrontons ce que nous craignons, dit-il. Dans votre cas : votre propre ombre. »
+
+[na1-out]
+erzaehler: [mysteriously] La lanterne vacille. Quelque chose bouge dans la grotte.
+
+[na1-say]
+fridolin: Deux énigmes – exactement le genre d’erreur que votre ombre adore.
+
+[na2-1]
+erzaehler: L’ombre s’assoit en face de toi. Cette fois, tu n’as pas peur.
+
+[na2-out]
+erzaehler: L’ombre s’incline et se dissout. Tu reçois l’autocollant du courage.
+
+[na2-lose]
+erzaehler: L’ombre a gagné – mais tu l’as affrontée. Tu reçois l’autocollant du courage.
+
+[na2-say]
+fridolin: Jouez contre votre ombre. Le résultat est secondaire – affrontez-la.
+
+[ne1-1]
+erzaehler: Lotte a collé une corne en papier sur chaque cavalier.
+lotte: [excited] Des licornes !
+erzaehler: crie-t-elle. Gustav rit :
+gustav: [laughing] Alors montre-moi comment les licornes font des fourchettes.
+
+[ne1-out]
+erzaehler: Gustav entend Lotte glousser.
+gustav: Prête ?
+
+[ne1-say]
+gustav: [chuckles] Trois fourchettes. De préférence avec le cavalier – euh, la licorne.
+
+[ne2-1]
+erzaehler: Lotte installe ses licornes.
+lotte: [giggles] Les miennes sont les plus belles !
+
+[ne2-out]
+erzaehler: Lotte t’offre une corne en papier. Tu reçois l’autocollant de la licorne.
+
+[ne2-say]
+gustav: Bats Lotte et prends au moins deux fois avec une licorne – c’est-à-dire un cavalier.
+
+[no1-1]
+erzaehler: Erna tricote des chaussettes pour tout le village. « Chaque maille compte, dit-elle, comme en finale. »
+
+[no1-out]
+erzaehler: La première chaussette est finie. Elle va à Ben.
+
+[no1-say]
+erna: [warmly] Une finale, mon petit : dame contre roi. Maille après maille jusqu’au mat.
+
+[no2-1]
+erzaehler: Ben veut les chaussettes – mais seulement si tu le bats.
+ben: Sinon, je garde mes pieds froids !
+
+[no2-out]
+erzaehler: Ben porte deux chaussettes différentes et il est très heureux. Tu reçois l’autocollant de la chaussette.
+
+[no2-say]
+erna: Bats Ben, et il aura ses chaussettes. Il sera content quand même.
+
+[nb1-1]
+erzaehler: Erna met ses lunettes de lecture et ouvre le Messager de Pionville. Gustav est assis à côté d’elle près du poêle, les mains autour d’une tasse de thé.
+gustav: Lis-le-moi
+erzaehler: dit-il.
+gustav: J’écoute.
+erzaehler: Erna s’éclaircit la voix :
+erna: [clears throat] Édition spéciale. Aujourd’hui, aucun lit ne sera fait !
+
+[nb1-2]
+erna: [reading aloud, amused] Avec soixante-quatre signatures – une pour chaque case –, Lotte de l’auberge a obtenu du maire la Journée du lit pas fait. Le maire a signé en pyjama, un seul œil ouvert. Désormais : aucun oreiller n’est secoué, aucune couverture n’est pliée. Et les pièces qui n’en ont pas envie n’ont pas besoin de jouer.
+
+[nb1-3]
+erzaehler: Erna baisse le journal. « Des pièces qui ne doivent pas jouer ? Ça va faire des histoires, mon trésor. » Dehors, les lanternes brillent déjà l’après-midi – c’est la nuit la plus longue de l’année. Gustav penche la tête et compte tout bas. « Étrange, murmure-t-il. L’horloge du village ne fait plus tic-tac. »
+
+[nb1-out]
+erzaehler: Le roi noir voulait rester sur place. Il a quand même dû jouer. Erna replie le journal.
+erna: C’est ce qu’on appelle le zugzwang. Et maintenant, cherchons Lotte.
+
+[nb1-say]
+erna: Aux échecs, il n’y a pas de jour de repos, mon enfant. Celui qui a le trait doit jouer – même s’il préférerait rester couché. Mène le pion à dame : place-toi face au roi jusqu’à ce qu’il doive céder.
+
+[nb2-1]
+erzaehler: Lotte est allongée en travers de trois chaises à l’auberge, la couverture jusqu’au nez, l’échiquier sur le ventre.
+lotte: [yawning] Aujourd’hui, personne n’est obligé de rien faire
+erzaehler: bâille-t-elle.
+lotte: C’est écrit dans le journal.
+
+[nb2-2]
+erzaehler: Gustav tapote la vitre sombre avec sa canne.
+gustav: [seriously] La nuit ne finit pas, Lotte. Sans coups, le soleil ne se lève pas. Et sans soleil, la nouvelle année ne vient pas.
+erzaehler: Lotte cligne des yeux par-dessus la couverture.
+lotte: Bon, d’accord. Une partie. Mais ton roi reste au lit aussi – c’est la loi maintenant.
+
+[nb2-out]
+erzaehler: [warmly] Avec ton dernier coup, l’horloge du village se remet à faire tic-tac. Derrière les collines, le ciel s’éclaircit – un tout petit peu plus tôt qu’hier. À partir d’aujourd’hui, les jours rallongent. Lotte secoue son oreiller, toute seule. Tu reçois l’autocollant du bonnet de nuit.
+
+[nb2-say]
+erna: Bats Lotte et laisse ton roi au lit : il ne bouge pas avant le 15e coup – seul le roque est permis. Un roi bien bordé n’a jamais froid.
+
+[nj1-1]
+erzaehler: Theo secoue la neige de son bonnet et pose le Messager de Pionville sur la table de Gustav.
+theo: [excited] Édition spéciale !
+erzaehler: lance-t-il.
+theo: [amused] L’horloge de la tour s’est trompée en comptant.
+
+[nj1-2]
+theo: [reading aloud, amused] Lors de la répétition pour la Saint-Sylvestre, l’horloge du village n’a sonné que onze fois. Elle a oublié le douzième coup. Depuis hier, le maire attend devant elle avec un verre de jus de pomme. Qui aidera la vieille année à bien finir ?
+
+[nj1-3]
+erzaehler: Tout en bas se trouve une devinette :
+theo: [mysteriously] Je suis le plus petit et ne recule jamais. Quand j’arrive au but, je deviens soudain très grand. Qui suis-je ?
+erzaehler: Theo sourit.
+theo: [amused] Je te donnerai la réponse après l’entraînement.
+
+[nj1-out]
+theo: [warmly] C’est le pion
+erzaehler: dit Theo.
+theo: [warmly] Il ne recule jamais, et au bout du voyage il devient une dame.
+erzaehler: Dehors, l’horloge de la tour grince.
+
+[nj1-say]
+theo: [calmly] Une bonne fin demande un dernier coup précis. Trouve deux fois le mat.
+
+[nj2-1]
+erzaehler: Ben est tout en haut du clocher et tient la corde de la cloche.
+ben: [proudly] Le dernier coup, c’est moi qui le sonne !
+erzaehler: crie-t-il.
+ben: [proudly] Sauf si tu me bats avant la fin de l’année.
+
+[nj2-out]
+erzaehler: Ben te fait une place, et vous sonnez ensemble. Douze ! Tout le village applaudit, et le maire boit enfin son jus de pomme. Tu reçois l’autocollant de la cloche.
+
+[nj2-say]
+theo: [calmly] Bats Ben en 35 coups au maximum. La vieille année n’attend pas.
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] Une soirée ordinaire au « Cavalier Noir ». Mais sur ta chaise repose une lettre, scellée de cire rouge. Dessus : une tour. Et ton nom – René.
+
+[pro1-2]
+gustav: [gruffly, warm] Lis-la plus tard
+erzaehler: grogne Gustav l’aveugle.
+gustav: Je veux d’abord voir comment tu joues.
+
+[pro2-1]
+erzaehler: Avance ton pion roi de deux cases – de E deux to E quatre. Touche la pièce, puis la case d’arrivée. Ou fais-la glisser avec le doigt.
+
+[pro5-1]
+gustav: Tu as déjà joué quelque part ?
+erzaehler: Gustav penche la tête.
+gustav: [warmly] Dis-moi tes pseudos – j’apprendrai à connaître tes parties, et ton ombre aussi.
+
+[pro6-1]
+erzaehler: Gustav sourit.
+gustav: [warmly] Tu as la main sûre. Et maintenant – Lotte t’attend déjà à la table près de la fenêtre.
+
+[pro6-2]
+erzaehler: Tu ranges la lettre. Elle te mènera loin.
+
+[bauern-1]
+lotte: [excited] Cette fois, mes pions vont passer !
+
+[bauern-2]
+erzaehler: Au Cavalier Noir, quelque chose cliquette sous la table. Lotte repêche le dernier cavalier dans la corbeille à pain.
+lotte: [sternly, playful] Toi, tu restes là.
+erzaehler: Sur l’échiquier, il ne reste que les pions.
+
+[bauern-3]
+lotte: [cheerfully] Alors ? Qui arrive le premier de l’autre côté ?
+erzaehler: Lotte tapote la dernière rangée.
+lotte: [giggles] Moi, je compte déjà mes pas.
+
+[bauern-say]
+erzaehler: Arrive avant Lotte. Amène un pion sur la dernière rangée.
+
+[wuerfel-1]
+ben: [proudly] Donne-moi le dé ! Un chevalier accepte chaque lancer avec dignité.
+
+[wuerfel-2]
+erzaehler: Un dé en bois rebondit sur les planches. Ben le rattrape avec son casque.
+ben: [relieved] Sauvé ! Un chevalier ne laisse pas tomber un dé dans le ravin.
+
+[wuerfel-3]
+erzaehler: Il soulève le casque.
+ben: [excited] Un trois ! C’est au tour de mon fou. Et justement, un pion lui barre la route.
+
+[wuerfel-say]
+erzaehler: Joue la pièce tirée au dé et mate Ben. Si elle ne peut pas bouger, tu passes ton tour. En échec, tu peux te sauver avec n’importe quel coup légal.
+
+[huegel-1]
+mira: Le centre appartient à qui sait attendre.
+
+[huegel-2]
+erzaehler: Dans le brouillard, tu vois quatre pierres claires dans la cour du château. Mira essuie la rosée de l’une d’elles avec sa manche.
+mira: [softly] C’est ici que le soleil a brillé en premier.
+
+[huegel-3]
+erzaehler: Elle prend son roi dans la main.
+mira: [warmly] Le mien aime aussi la chaleur.
+
+[huegel-say]
+erzaehler: Amène ton roi en sécurité sur D quatre, E quatre, D cinq ou E cinq. Le mat gagne aussi.
+
+[vorteil-1]
+vera: Un petit avantage suffit. Il faut juste le garder.
+
+[vorteil-2]
+erzaehler: Sous un peuplier, Vera secoue une feuille hors de son sac. Un petit cavalier en bois tombe avec elle dans l’herbe.
+vera: [amused] Te voilà. Tu as fait tout le chemin avec moi.
+
+[vorteil-3]
+erzaehler: Elle le pose de ton côté.
+vera: Maintenant, j’aimerais voir ce qu’il sait faire sur ses propres jambes.
+
+[vorteil-say]
+erzaehler: Tu as un cavalier de plus. Mate Vera. Une nulle ne suffit pas ici.
+
+[ueberleben-1]
+erzaehler: [mysteriously] Ton ombre ne dit rien. Elle se contente de placer les pièces.
+
+[ueberleben-2]
+erzaehler: Dans la grotte, de l’eau goutte dans une coupe. Un cavalier est posé à côté de l’échiquier. Tu tends la main vers lui. Ton ombre aussi. Seulement, de son côté, le cavalier est déjà en place.
+
+[ueberleben-3]
+erzaehler: Tu comptes les gouttes. À la quinzième, la coupe tinte soudain comme une petite cloche.
+
+[ueberleben-say]
+erzaehler: Il te manque un cavalier. Tiens 15 coups sans te faire mater.
+
+[kuchen-1]
+erna: [warmly] D’abord regarder, ensuite grignoter.
+
+[kuchen-2]
+erzaehler: Mamie Erna a fait un gâteau aux pommes et posé les parts sur l’échiquier.
+erna: [warmly] Une pièce peut grignoter. Mais ne tourne pas en rond !
+
+[kuchen-say]
+erzaehler: Ramasse toutes les parts. Prends le chemin le plus court.
+
+[baeren-2]
+erzaehler: Quelqu’un a renversé un sachet d’oursons sur l’échiquier. Deux pièces se regardent. Puis toutes deux regardent les oursons.
+
+[baeren-say]
+erzaehler: Cavalier contre cavalier : qui mange le plus d’oursons ? On peut capturer.
+
+[koenig-say]
+erzaehler: Roi contre roi : qui mange le plus ? Les rois ne peuvent pas se toucher.
+
+[meins-say]
+erzaehler: Tu ramasses seulement les oursons jaunes. Les rouges te barrent la route. Le premier qui finit gagne.
+
+[turm-say]
+erzaehler: Tour contre tour : qui mange le plus ? Attention, vous pouvez vous capturer.
+
+[dame-say]
+erzaehler: Dame contre dame : qui mange le plus ? Ne te place jamais là où l’autre peut te prendre.
+
+[zwei-say]
+erzaehler: Tes deux tours contre une dame : qui mange le plus ? On peut capturer.
+
+[lauf-2]
+kasimir: [playfully] Pas de mat aujourd’hui !
+erzaehler: lance quelqu’un.
+kasimir: Celui qui atteint son but gagne.
+erzaehler: Vite, vous retirez les autres pièces.
+
+[lauf-say]
+erzaehler: Les deux rois veulent traverser. Le premier sur la dernière rangée gagne. Les rois ne peuvent jamais se toucher.
+
+[kaefig-say]
+erzaehler: Enferme le roi avec ta dame jusqu’à ce qu’il n’ait plus de case. S’il atteint la rangée du bas ou prend la dame, il est libre.
+
+[mauer-1]
+erna: [warmly] Qui pense au-delà du coin arrive plus vite.
+
+[mauer-2]
+erzaehler: Mamie Erna a posé des murs et des drapeaux sur l’échiquier.
+erna: [warmly] Pas d’adversaire aujourd’hui. Juste toi et le plus court chemin.
+
+[mauer-say]
+erzaehler: Prends tous les drapeaux en le moins de coups possible. Seul le cavalier saute les murs.
+
+[herde-say]
+erzaehler: Amène un de tes huit pions sur la dernière rangée. La tour veut tous les prendre avant.
+
+[schafe-say]
+erzaehler: Tes pions sont des moutons : une case en diagonale vers l’avant. Le roi est le loup : une case en diagonale partout. Enferme-le avant qu’il passe. On ne prend pas.
+
+[platz-1]
+erna: [warmly] De l’ordre sur l’échiquier, de l’ordre dans la tête.
+
+[platz-say]
+erzaehler: Amène chaque pièce sur la case qui porte son signe, en le moins de coups possible.
+
+[jagd-say]
+erzaehler: Arrête huit pions avec tes deux tours. Si l’un arrive en bas, tu perds.
+
+[tausch-1]
+erna: [warmly] De gauche à droite, de droite à gauche. Et personne ne pousse.
+
+[tausch-say]
+erzaehler: Blancs et Noirs échangent leurs côtés. Tu joues les deux couleurs, sans prise.
+
+[suche-1]
+erna: [warmly] Je les ai bien cachées. Mais pas trop.
+
+[suche-2]
+erzaehler: Mamie Erna te glisse un échiquier vide.
+erna: [warmly] Aujourd’hui, pas besoin de doigts rapides, juste de bons yeux. Prends ton temps.
+
+[suche-say]
+erzaehler: Débusquer des pièces cachées
+
+[reise-1]
+erna: [warmly] Mon grand-père a fait un jour ainsi le tour du village.
+
+[reise-say]
+erzaehler: Passer sur chaque case avec le cavalier
+
+[frieden-1]
+erna: [warmly] Les bons voisins ne crachent pas dans la soupe des autres.
+
+[frieden-say]
+erzaehler: Placer des pièces qui ne s’attaquent pas
+
+[wache-1]
+erna: [warmly] De mon banc, je vois tout le village.
+
+[wache-say]
+erzaehler: Tout surveiller avec peu de pièces

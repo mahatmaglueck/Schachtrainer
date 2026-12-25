@@ -10,7 +10,8 @@ import random
 import re
 import sys
 
-import sprache as S
+import aufnehmen as A
+import liste as L
 
 JE = 14
 
@@ -18,10 +19,10 @@ JE = 14
 def main(sprache, ordner, ziel):
     ziel = pathlib.Path(ziel)
     ziel.mkdir(exist_ok=True)
-    liste, ton = S.lesen(sprache), S.vorhanden(sprache, pathlib.Path(ordner))
+    liste, ton = L.texte(sprache), L.aufnahmen(sprache, ordner)
     gruppen = {}
     for k in sorted(k for k in ton if k in liste):
-        gruppen.setdefault(S.gruppe(k), []).append(k)
+        gruppen.setdefault(A.gruppe(k), []).append(k)
     for g, ks in gruppen.items():
         # Brett und Geschichten haben verschiedene Formate, deshalb nie mischen. Gleiche Auswahl bei gleichem Bestand.
         art = [k for k in ks if ("-k" in k) == (g != "reise")]

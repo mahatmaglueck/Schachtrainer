@@ -1,7 +1,7 @@
 /* Alle Sätze, die Trainer und Gegner am Brett sagen, aus der laufenden App gesammelt.
-   Schreibt tools/stimmen/brett.txt neu:  node tests/brettsaetze.cjs --schreiben
+   Schreibt stimmen/de/brett/texte.txt neu:  node tests/brettsaetze.cjs --schreiben
    Lücken stehen als „#“. Gesprochen wird dann ein Satz ohne Feld, Zug oder Zahl (GESPROCHEN). */
-const fs=require('node:fs'),path=require('node:path'),ZIEL=path.join(__dirname,'../tools/stimmen/brett.txt')
+const fs=require('node:fs'),path=require('node:path'),ZIEL=path.join(__dirname,'../stimmen/de/brett/texte.txt')
 // Schlüssel → was die Stimme sagt, wenn der Text auf dem Bildschirm eine Lücke hat
 const GESPROCHEN={
  'na.warn':'Vorsicht, da kann man dich schlagen!','na.best':'Alles weg. Kürzer geht es nicht!','na.solved':'Alles weg. Es geht noch kürzer. Findest du den Weg?',

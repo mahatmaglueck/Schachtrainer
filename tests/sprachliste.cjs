@@ -1,7 +1,7 @@
-/* Sprechlisten der anderen Sprachen: node tests/sprachliste.cjs en fr … (ohne Angabe alle)   schreibt tools/stimmen/sprachen/<Sprache>.txt
+/* Sprechlisten der anderen Sprachen: node tests/sprachliste.cjs en fr … (ohne Angabe alle)   schreibt stimmen/<Sprache>/reise/texte.txt und …/brett/texte.txt
    Texte und Übersetzungen kommen aus der laufenden App. Wer in der Reise spricht, sagt die deutsche Sprechliste: Dieselben Anführungszeichen,
    dieselben Rollen. Für Sätze mit Zügen, Zahlen und Namen steht in gesprochen.csv, was die Stimme sagt. */
-const fs=require('node:fs'),path=require('node:path'),B=require('./brettsaetze.cjs'),R=path.join(__dirname,'../tools/stimmen'),ZIEL=path.join(R,'sprachen')
+const fs=require('node:fs'),path=require('node:path'),B=require('./brettsaetze.cjs'),R=path.join(__dirname,'../tools/stimmen'),ZIEL=path.join(__dirname,'../stimmen')
 const SPRACHEN=['en','es','fr','pt','zh','ru','nl','it','pl','ja']
 function csv(p){let rows=[[]],f='',q=false;const s=fs.readFileSync(p,'utf8');for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c!=='"')f+=c;else if(s[i+1]==='"'){f+=c;i++}else q=false}else if(c==='"')q=true;else if(c===','){rows.at(-1).push(f);f=''}else if(c==='\n'){rows.at(-1).push(f);f='';rows.push([])}else f+=c}return rows.filter(r=>r.length>1)}
 const TAFEL=csv(path.join(R,'gesprochen.csv')),wort=(l,k)=>TAFEL.find(r=>r[0]===k)?.[TAFEL[0].indexOf(l)]
@@ -32,12 +32,15 @@ function reise(du){
  for(const k in o)o[k]=vlOhne(o[k],'{n}')
  return{o,PL}
 }
-/* Wer sagt was auf Deutsch: die sprecher.txt aller fest eingebauten Geschichten und die Trainersätze */
-function sprechtexte(){
- const G=path.join(__dirname,'../inhalte/geschichten'),L=[path.join(R,'trainer.txt')]
- for(const p of fs.readdirSync(G,{recursive:true}).sort())if(path.basename(p)==='sprecher.txt'&&!/^ERSCHEINT: ohne/m.test(fs.readFileSync(path.join(G,path.dirname(p),'angaben.txt'),'utf8')))L.push(path.join(G,p))
- return L.map(p=>fs.readFileSync(p,'utf8')).join('\n')
+/* Wer sagt was auf Deutsch: die fest eingebauten Geschichten (Abschrift aus src/build.py) und die festen Trainersätze */
+const sprechtexte=()=>['reise/texte.txt','brett/trainer.txt'].map(f=>fs.readFileSync(path.join(ZIEL,'de',f),'utf8').split('\n# Ab hier: ')[0]).join('\n')
+/* Eine Sprechliste auf die beiden Ordner verteilen, so wie teil() in tools/stimmen/liste.py */
+function teile(t){
+ const [kopf,...abs]=t.trimEnd().split(/\n\n(?=\[)/),brett=x=>/^\[[a-z]+-(k[0-9a-f]{8}|(pr|cr|end)\d+)\]/.test(x)
+ return{reise:[kopf,...abs.filter(x=>!brett(x))].join('\n\n')+'\n',brett:[kopf,...abs.filter(brett)].join('\n\n')+'\n'}
 }
+/* Die gespeicherte Sprechliste einer Sprache */
+const gespeichert=l=>['reise','brett'].map(d=>fs.readFileSync(path.join(ZIEL,l,d,'texte.txt'),'utf8')).join('\n')
 function deutsch(){const o={};let id;for(const z of sprechtexte().split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(z),t=/^([a-z]+): (?:\[([a-z ,]+)\] )?(.+)/.exec(z);if(h)o[id=h[1]]=[];else if(t)o[id].push({wer:t[1],ton:t[2]||'',t:t[3]})}return o}
 const ZITAT=/„[^“”]+[“”]|“[^”]+”|«[^»]+»|「[^」]+」|『[^』]+』|"[^"]+"|‘[^‘]+?’(?!\p{L})/gu,glatt=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“”«»]/g,'').toLowerCase()
 /* Einen Absatz auf die Rollen verteilen. Findet sich die Rede nicht wieder, liest der Erzähler alles. */
@@ -74,12 +77,12 @@ async function sammle(browser,port,sprachen){
  const eine=async l=>{const p=await browser.newPage({locale:'de-DE'});await p.addInitScript(l=>localStorage.setItem('ot-lang',l),l);await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>typeof vlKey==='function'&&HJ.synced);const r={reise:await p.evaluate(reise,l==='de'?{}:Object.fromEntries(TAFEL.filter(r=>/^dorf\d-/.test(r[0])).map(r=>[r[0],wort(l,r[0])]))),brett:l==='de'?null:await p.evaluate(B.sammeln)};await p.close();return r}
  const [de,...L]=await Promise.all(['de',...sprachen].map(eine));return{de:de.reise.o,L:Object.fromEntries(sprachen.map((l,i)=>[l,L[i]]))}
 }
-module.exports={SPRACHEN,ZIEL,liste,sammle,sprecher,rollen,sprechtexte}
+module.exports={SPRACHEN,ZIEL,liste,sammle,sprecher,rollen,sprechtexte,gespeichert,teile}
 if(require.main===module){
  const {chromium}=require('playwright-core'),{server,seed}=require('./browser-fixture.cjs'),sprachen=process.argv.slice(2).length?process.argv.slice(2):SPRACHEN
  server.listen(0,'127.0.0.1',async()=>{
-  seed({state:{lm:{},endg:{}},hero:{pro:true}});const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH}),{de,L}=await sammle(b,server.address().port,sprachen);fs.mkdirSync(ZIEL,{recursive:true})
-  for(const l of sprachen){let n=0;const t=liste(l,L[l].brett,L[l].reise,de,(...x)=>{n++;console.log(x.join(' | ').slice(0,300))});fs.writeFileSync(path.join(ZIEL,l+'.txt'),t);console.log(l,t.split('\n[').length-1,'Absätze,',n,'offene Stellen')}
+  seed({state:{lm:{},endg:{}},hero:{pro:true}});const b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH}),{de,L}=await sammle(b,server.address().port,sprachen)
+  for(const l of sprachen){let n=0;const t=liste(l,L[l].brett,L[l].reise,de,(...x)=>{n++;console.log(x.join(' | ').slice(0,300))});for(const [d,x] of Object.entries(teile(t))){fs.mkdirSync(path.join(ZIEL,l,d),{recursive:true});fs.writeFileSync(path.join(ZIEL,l,d,'texte.txt'),x)};console.log(l,t.split('\n[').length-1,'Absätze,',n,'offene Stellen')}
   await b.close();process.exit()
  })
 }

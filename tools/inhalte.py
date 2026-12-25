@@ -333,12 +333,19 @@ class Geschichte:
         return aus
 
 
+def im_jahr(g):
+    """Zum Sortieren: [Monat, Tag] oder [Monat, Wochentag, der wievielte]"""
+    m, d, *n = g.kapitel()[0]["d"]
+    return m, 7 * (n[0] - 1) + 1 if n else d
+
+
 def alle(art=None):
-    """Alle Geschichten in der Reihenfolge ihrer Ordner. Ordner, die mit _ beginnen, sind Vorlagen."""
+    """Alle Geschichten in der Reihenfolge ihrer Ordner, der Narrenkalender nach Datum. Ordner, die mit _ beginnen, sind Vorlagen."""
     aus = []
     for a in ARTEN if art is None else [art]:
         d = ORT / a
-        aus += [Geschichte(o) for o in ([d] if a == "prolog" else sorted(p for p in d.iterdir() if p.is_dir() and p.name[0] != "_"))]
+        neu = [Geschichte(o) for o in ([d] if a == "prolog" else sorted(p for p in d.iterdir() if p.is_dir() and p.name[0] != "_"))]
+        aus += sorted(neu, key=im_jahr) if a == "narrenkalender" else neu
     ids = {}
     for g in aus:
         for k in [g.id, *(t["KENNUNG"] for t in g.teile)]:

@@ -70,7 +70,7 @@ Jede Geschichte ist ein Ordner unter `inhalte/geschichten/`: `angaben.txt`, `tex
 
 Das Zeichen (`ZEICHEN`) muss `icx()` in `01b-icons.js` kennen, sonst dort ergänzen. Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
-Bildschirmtext und `sprecher.txt` gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie. Die festen Trainersätze stehen in `tools/stimmen/trainer.txt`.
+Bildschirmtext und `sprecher.txt` gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie. Die festen Trainersätze stehen in `stimmen/de/brett/trainer.txt`.
 
 **Ohne App-Update:** Blätter für den Narrenkalender erscheinen mit der Angabe `ERSCHEINT: ohne App-Update` als eigenes Paket. Kapitel der Hauptgeschichte brauchen ein Update.
 

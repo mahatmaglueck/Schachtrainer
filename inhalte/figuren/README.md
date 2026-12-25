@@ -12,8 +12,8 @@ Ein Ordner je Figur: alle Bilder, die Stimme und eine Stimmprobe. Klick auf eine
 
 **Bild austauschen:** Datei im Ordner ersetzen, dann `python3 src/build.py`. Der Build kopiert nach `img/hero/`, wo die App liest.
 
-**Stimme austauschen:** `voice_id` und `beschreibung` in `figur.json` ändern, alte `stimmprobe.mp3` löschen, Workflow „Aufnahme“ mit „alles“ starten. Alle Sätze der Figur werden neu aufgenommen.
+**Stimme austauschen:** `voice_id` und `beschreibung` in `figur.json` ändern, alte `stimmprobe.mp3` löschen, Workflow „Aufnahme“ für jede Sprache starten. Alle Sätze der Figur werden neu aufgenommen, das kostet Guthaben.
 
-**Neue Figur:** Ordner mit `figur.json` und `portrait.jpg` anlegen. Der Ordnername ist auch der Name in `tools/stimmen/sprechliste.txt`.
+**Neue Figur:** Ordner mit `figur.json` und `portrait.jpg` anlegen. Der Ordnername ist auch der Name in `sprecher.txt` bei den Geschichten.
 
-Die vollständigen Szenen liegen in `audio/de/`, weil dort mehrere Figuren in einer Aufnahme sprechen. Questbilder: [`quests/`](../quests/).
+Was die Figuren sagen, steht in [`stimmen/`](../../stimmen/LIES-MICH.txt). Szenenbilder liegen bei ihrer [Geschichte](../geschichten/).

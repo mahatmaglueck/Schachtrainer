@@ -2,7 +2,7 @@
    was es in dieser Sprache gibt. Ob eine Sprechliste zum heutigen Text passt, ist nur eine Warnung: Bis zur nächsten Aufnahme bleibt der Satz Text. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs'),B=require('./brettsaetze.cjs'),S=require('./sprachliste.cjs'),A=require('./analysestimmen-browser.cjs')
-const lesen=l=>{const o={};let id;for(const z of fs.readFileSync(path.join(S.ZIEL,l+'.txt'),'utf8').split('\n')){const h=/^\[(.+)\]$/.exec(z),t=/^([a-z]+): (.+)/.exec(z);if(h)o[id=h[1]]={sagt:''};else if(t&&t[1]==='zeigt')o[id].zeigt=t[2];else if(t)o[id].sagt+=t[2].replace(/^\[[a-z ,]+\] /,'')+' '}return o}
+const lesen=l=>{const o={};let id;for(const z of S.gespeichert(l).split('\n')){const h=/^\[(.+)\]$/.exec(z),t=/^([a-z]+): (.+)/.exec(z);if(h)o[id=h[1]]={sagt:''};else if(t&&t[1]==='zeigt')o[id].zeigt=t[2];else if(t)o[id].sagt+=t[2].replace(/^\[[a-z ,]+\] /,'')+' '}return o}
 module.exports=async function sprachen(browser){
  seed({state:{lm:{},endg:{}},hero:{pro:true,xp:900,stgV:1,stg:99,done:{dorf1:1}}})
  // stimme: Sprache, deren Aufnahmen der Server mitgibt. nur: Welche davon da sind.

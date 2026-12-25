@@ -30,9 +30,9 @@ module.exports=async function vorlesen(browser,out){
    // Ein Geräusch (…-ton) steht nur in der Sprechliste und gehört zu einer Szene
    for(const k of Object.keys(spoken).filter(k=>k.endsWith('-ton'))){assert.ok(seen[k.replace('-ton','-1')],k);assert.match(spoken[k],/^\d+ /);delete spoken[k]}
    assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
-   assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)
+   assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])).sort(),[...other].sort())
    // Die erste Zeile eines Gegners kommt vom Brett. Jedes Minispiel hat alle Absätze und damit einen Knopf.
-   const brett=fs.readFileSync(path.join(__dirname,'../tools/stimmen/brett.txt'),'utf8')
+   const brett=fs.readFileSync(path.join(__dirname,'../stimmen/de/brett/texte.txt'),'utf8')
    const mini=await p.evaluate(()=>Object.keys(MG).map(k=>{const d=document.createElement('div');document.body.append(d);nbIntro(d,k);const r=[k,[...d.querySelectorAll('[data-vl]')].map(x=>x.dataset.vl),d.querySelector('[data-vl]').textContent];d.remove();return r}))
    assert.equal(mini.length,24);for(const [k,ids,line] of mini){assert.ok(ids.length>=3,k);for(const id of ids)assert.ok(spoken[id]!=null||brett.includes('['+id+']\n'),k+': '+id+' steht in keiner Liste');if(ids[0].includes('-k'))assert.ok(brett.split('['+ids[0]+']')[1].slice(0,200).includes(line),k+' spricht einen anderen Satz')}
    assert.equal(new Set(mini.flatMap(x=>x[1])).size<mini.flatMap(x=>x[1]).length,true,'Gleiche Geschichten teilen sich eine Aufnahme')

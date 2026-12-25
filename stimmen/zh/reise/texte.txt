@@ -1,0 +1,1098 @@
+# Sprechliste zh. Erzeugt von: node tests/sprachliste.cjs zh
+# „zeigt“ ist der Text auf dem Bildschirm, wenn die Stimme etwas anderes sagt.
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] 在兵谷村，钟走得更慢。傍晚，灯笼点亮时，“黑骑士”酒馆的木桌上响起棋子的嗒嗒声。这里的人下棋就像喝汤：快、吵，不怎么思考。
+
+[dorf1-2]
+erzaehler: 你也几乎每晚都坐在这里。而几乎每晚，洛特都在窗边的桌子等着 – 村里跑得最快的女孩，以第三步就让后出去郊游而闻名。
+
+[dorf1-3]
+erzaehler: 在灯光照不到的角落里，坐着盲眼的古斯塔夫。他早已不下棋了。只是听着。有人说他曾是方圆几里最强的。从没人问过他。
+
+[dorf1-4]
+lotte: [cheerfully] 怎么样？来一局？
+erzaehler: 你还没回答，洛特就摆好了棋子。
+lotte: [giggles] 今天我天下无敌！
+
+[dorf1-out]
+erzaehler: [calmly] 棋子倒下，对局结束。洛特已经在摆下一局了。但在黑暗的角落里，有人抬起了头 – 仿佛听到了一步很久没听到过的棋。
+
+[dorf1-say]
+gustav: [warmly] 下就是了。我在听 – 今天结果不重要。
+
+[dorf2-1]
+erzaehler: 大多数人离开后，古斯塔夫用拐杖在地上敲了两下。意思是：过来。你在他旁边坐下。烛光在他圆圆的墨镜里摇曳。
+
+[dorf2-2]
+gustav: [quietly] 你刚才的第十一步，
+erzaehler: 他轻声说。
+gustav: [thoughtfully] 那不是偶然。你看到了这里谁都看不到的东西。
+
+[dorf2-3]
+erzaehler: 然后他讲了从未对任何人讲过的事。关于图尔马林，迷雾山脉另一侧黑塔中的大师，无人能胜。他自己也曾上去过。四十年前。空手而归。
+
+[dorf2-4]
+erzaehler: 他往你手里塞了个东西：一个头上有刻痕的小木兵。
+gustav: [softly] 那时我把它放在口袋里。完成我没能完成的事吧。
+
+[dorf2-5]
+erzaehler: 你紧张地笑了。塔？你连洛特都不一定赢得了。古斯塔夫只是微笑。
+gustav: [chuckles] 每个大师都输过。来吧。我带你去见一个能教你少输几次的人。
+
+[dorf2-say]
+gustav: [quietly] 当年关键时刻我害怕了。你不会的。
+
+[dorf3-1]
+erzaehler: 古斯塔夫挽着你的胳膊。他不需要路 – 他数着步子。四十二步到井边，在面包店左转，然后沿着石子路上坡到最后一栋房子，那栋飘着苹果蛋糕香味的房子。
+
+[dorf3-2]
+erzaehler: 他敲了三下门。手还没放下，门就开了。
+erna: [surprised] 这么晚还给我带客人来，哥哥？
+erzaehler: 埃尔娜奶奶从眼镜上方打量着你。然后她看到你手里的木兵 – 突然安静下来。
+
+[dorf3-3]
+erna: [softly, moved] 他把它给了你，
+erzaehler: 她说。这不是问句。
+erna: [warmly] 那就进来吧，孩子。坐。
+erzaehler: 古斯塔夫留在门口。
+gustav: [chuckles] 她比我严格，
+erzaehler: 他离开时说。
+gustav: 所以她比我强。
+
+[dorf3-4]
+erzaehler: 厨房桌上放着一副棋，木棋子已经磨旧了。埃尔娜敲了三下：
+erna: [firmly] 三条规则。第一：进攻前先出子。第二：让你的王安全。第三 –
+erzaehler: 她竖起一根手指 –
+erna: [sternly] 永远、永远不要留下悬着的子。
+
+[dorf3-5]
+erzaehler: “听起来很简单，”你说。
+erna: 确实简单，
+erzaehler: 埃尔娜说。
+erna: [sighs] 所以每个人都会忘。我哥哥也忘过一次。就在塔的最顶上。
+
+[dorf3-out]
+erzaehler: 埃尔娜满意地点点头，推给你一块蛋糕。
+erna: [warmly] 明天你去酒馆和洛特下棋。不是为了赢。是为了看看规则管不管用。
+
+[dorf3-say]
+erna: [warmly] 来看看意大利开局吧，宝贝 – 一步一步，我全都给你讲。你不用背任何东西。只记住三条规则：占中心、出子、王要安全。
+
+[dorf4-1]
+erzaehler: 你走进酒馆时，一下子安静了。消息传开了：你去过古斯塔夫那儿。还去过埃尔娜那儿。从那以后，你口袋里一直揣着一样谁也不许看的东西。
+
+[dorf4-2]
+erzaehler: 洛特抱着胳膊坐在窗边的桌子旁。
+lotte: [seriously] 所以你想去塔。
+erzaehler: 她摆起棋子，这次很慢。
+lotte: 那你得先过我这关。我不会因为老头喜欢你就放你走。
+
+[dorf4-3]
+erzaehler: 半个村子的人挤在桌边。古斯塔夫闭着眼坐在角落里，好像睡着了。他没睡。
+
+[dorf4-4]
+erzaehler: 第一条规则，你想。出子。
+
+[dorf4-out]
+erzaehler: 洛特盯着棋盘。然后她咧嘴一笑，伸出手。
+lotte: [cheerfully] 好吧。你可以走了。但你要写信告诉我塔里面是什么样。
+erzaehler: 第二天早上，埃尔娜送你到森林边。她在那里停下。
+erna: [softly] 从这里开始你自己走，孩子。
+
+[dorf4-other]
+erzaehler: 洛特收起棋子。
+lotte: 答应我，回来时再下一盘！
+erzaehler: 你们一起走向敞开的村门。
+
+[dorf4-say]
+erna: [encouraging] 孩子，把这盘棋下完。无论结果如何，村门都会打开。
+
+[bru1-1]
+erzaehler: 森林比从村里看起来更密。走了半天，小路在一道峡谷前突然断了。一座旧木桥在风中摇晃。桥前站着一个男孩，金发乱蓬蓬，穿红马甲，肩上扛着一把木剑。
+
+[bru1-2]
+ben: [shouting playfully] 站住！
+erzaehler: 他喊道。
+ben: [proudly] 我是本，这是我的桥。谁想过去，就得挺过我的进攻。
+erzaehler: 他咧嘴一笑。
+ben: 到现在还没人挺过。
+
+[bru1-3]
+erzaehler: 你把手伸进口袋。古斯塔夫的兵旁边，埃尔娜偷偷塞进来的纸条沙沙作响：
+erna: [warmly] 乱冲乱打的人会把后门敞开。先防守，孩子。然后反击。
+
+[bru1-4]
+erzaehler: 本一直在观察你。
+ben: 那是什么？护身符？
+erzaehler: 你赶紧把兵收起来。“只是个兵。”–
+ben: [dismissively] 兵嘛，
+erzaehler: 本不屑地说，
+ben: 我早饭前就弃掉。
+
+[bru1-out]
+erzaehler: 本转了转木剑。
+ben: [impressed] 你练过了？好。至少会很刺激。
+
+[bru1-say]
+erna: [warmly] 两道题，宝贝。本喜欢威胁 – 也喜欢送子。两道都看穿，你就不会掉下桥。
+
+[bru2-1]
+erzaehler: 本把棋盘放在桥板中间。河水在你脚下咆哮。
+ben: [proudly] 我想弃什么就弃什么，
+erzaehler: 他说。
+ben: 兵、马，随便什么。只要你的王摇晃。
+
+[bru2-2]
+erzaehler: 他每走一步，桥就多晃一点。隔着布你能感觉到腿边的木兵。第一条规则：出子。第二条规则：王要安全。
+
+[bru2-out]
+erzaehler: 本坐在桥板上大笑。
+ben: [laughing] 你挺过了我的进攻！佩服。
+erzaehler: 他用手指吹了声口哨，峡谷对面传来一声回应。
+ben: 那是西奥，在山谷里。他训练每个想去米拉要塞的人。告诉他是本让你来的 – 那你就不用先证明自己了。
+
+[bru2-say]
+erna: [mischievously] 不花代价的礼物就收下 – 然后关上门。
+
+[fes1-1]
+erzaehler: 桥后的小路陡峭地通向山谷，雾像碗里的牛奶一样积在那里。路的尽头，一座灰色石头要塞前，一个穿芥末黄毛衣的男人坐在折叠椅上，耳后夹着铅笔，膝上放着笔记本。
+
+[fes1-2]
+theo: [dryly] 你就是桥那边来的，
+erzaehler: 他头也不抬地说。
+theo: 本只有在有人过桥时才吹口哨。我是西奥。
+erzaehler: 他翻了一页。
+theo: 米拉会把所有东西都兑掉，直到棋盘上几乎什么都不剩。然后她就等。迟早你会因为无聊而走出败着。
+
+[fes1-3]
+erzaehler: 他指着两副几乎空着的棋盘：两个王，几个兵。
+theo: [calmly] 对局在这里决定。而不是在上面的混战里。
+
+[fes1-4]
+erzaehler: 你想起埃尔娜的话，古斯塔夫的塔。西奥注意到你的眼神。
+theo: [knowingly] 你想一路爬到顶，嗯？那先学会别在下面滑倒。
+
+[fes1-out]
+erzaehler: 西奥合上笔记本。
+theo: 好。记住：无聊是她最强的棋子。
+
+[fes1-say]
+theo: 一个残局：让兵冲过去。米拉什么都兑 – 最后决定胜负的正是这种局面。然后我们去敲门。
+
+[fes2-1]
+erzaehler: 大门吱呀一声开了。米拉站在门后，胳膊上挎着一面大圆木盾，棕色的辫子搭在肩上。
+mira: [calmly, slowly] 我不急，
+erzaehler: 她平静地说。
+mira: 你呢？
+
+[fes2-2]
+erzaehler: 你们在院子里下棋。她马换马，象换象。雾爬过城墙。西奥坐在一边，没有记笔记。这是头一回。
+
+[fes2-out]
+erzaehler: 米拉放下盾牌。
+mira: 你比我更有耐心。这很少见。
+erzaehler: 她指向群山。
+mira: 凯在雷鸣山口等着。而凯可一点都没耐心。
+erzaehler: 西奥站起来收起椅子。
+theo: [warmly] 我跟你一起去。没人独自翻越山口。
+
+[fes2-say]
+theo: [calmly] 别紧张。每次兑换都是一个问题：之后谁更好？
+
+[gew1-1]
+erzaehler: 你们爬了三天，西奥在前，你在后。晚上在篝火旁，他讲起那些走得很远的学生 – 还有一个他永远忘不了的：一个来自叫兵谷村的村子的年轻人，四十年前在这里过了一夜。你什么也没说。口袋里的木兵突然变得沉重。
+
+[gew1-2]
+erzaehler: 雷鸣山口上有一间木屋，门上挂着一块风化的招牌：“峰顶风暴国际象棋俱乐部”。屋里有咖啡和粉笔的味道。西奥在墙上挂起一块满是箭头和图示的板子。
+
+[gew1-3]
+theo: 凯，
+erzaehler: 他说，
+theo: 是雷鸣山口的闪电。他不靠耐心赢。他在一瞬间获胜 – 捉双、牵制，一记你看不到的重击。
+
+[gew1-4]
+erzaehler: 他把板子翻过来。
+theo: 我们就练这一瞬间。直到你能在它到来前看见它。
+
+[gew1-out]
+erzaehler: 西奥合上笔记本。
+theo: 好。明天有风暴。凯最爱风暴。
+
+[gew1-say]
+theo: 两道快题。凯靠捉双和牵制吃饭 – 在他之前找到它们。别猜：先看将军、吃子、威胁。
+
+[gew2-1]
+erzaehler: [tense] 你到达山口顶端时，天空一片漆黑。平坦的岩石上放着一副棋，旁边是棋钟。凯靠在岩石上，肩披风暴灰色的斗篷。
+
+[gew2-2]
+kai: 原来你就是那个从村里来的。
+erzaehler: 闪电划过山脊。
+kai: [coldly] 十分钟。谁先眨眼谁输。
+
+[gew2-3]
+erzaehler: 雷声滚滚。凯按下棋钟。
+
+[gew2-out]
+erzaehler: 雨小了，凯推倒了自己的王。
+kai: 我小看你了，
+erzaehler: 他嘟囔道。然后指向西边。
+kai: 去塔的路从山底下穿过。
+erzaehler: 西奥在小屋边停下。
+theo: [softly] 我不再往前了。下面你需要一个比我看得更仔细的人。去老图书馆找弗里多林。别被吓到 – 他就像看起来那样友好。
+
+[gew2-say]
+theo: 他每走一步都检查：他在威胁什么？然后再走你的。
+
+[hoe1-1]
+erzaehler: 迷雾山脉脚下有一座古老的图书馆，一半嵌在岩石里。书架间等着一位瘦削的绅士，戴单片眼镜，穿深绿色马甲：敏锐的弗里多林。
+
+[hoe1-2]
+fridolin: [dryly, formal] 西奥派你来的，
+erzaehler: 他头也不抬地说。
+fridolin: 他把所有他喜欢却再也带不动的人都送到我这儿。你赢了凯。可你还是会输棋。不是因为对手，而是因为一个你非常熟悉的人。
+
+[hoe1-3]
+erzaehler: 他拿起一盏灯，带你穿过最后一个书架后面的门。楼梯，然后是一个洞穴。墙上的棋盘微微发光 – 每一个上面都是你自己对局中的局面。每一个都是失误。
+
+[hoe1-4]
+fridolin: 你的失误，
+erzaehler: 弗里多林说。
+fridolin: [sarcastically polite] 请吧。纠正它们。想到达塔的人，必须先越过自己。
+
+[hoe1-out]
+erzaehler: 墙上的棋盘一个接一个暗下来。只有洞穴最远的角落里还有什么在动。
+
+[hoe1-say]
+fridolin: 来自你自己对局的两个局面 – 正是你的影子在等的那些。找出你当时错过的着法。
+
+[hoe2-1]
+erzaehler: [mysteriously] 一个身影从黑暗中走出。和你一样高，一样的斗篷，一样的步态 – 只是脸是烟做的，眼睛发着白光。
+
+[hoe2-2]
+fridolin: [quietly] 你的影子，
+erzaehler: 弗里多林轻声说。
+fridolin: 它像你状态最差的那天一样下棋。它知道你留下过的每一个悬子。
+
+[hoe2-3]
+erzaehler: [mysteriously] 影子在棋盘前坐下。它什么也不说。只是等着你犯错。
+
+[hoe2-out]
+erzaehler: 影子化为烟雾，月光从洞顶的裂缝洒下。弗里多林擦着单片眼镜。
+fridolin: [clears throat] 嗯。刚才 – 还可以接受。
+erzaehler: 从他嘴里说出来，这就是勋章了。停顿片刻后：
+fridolin: [softly] 我再陪你走一段。我想看看结局。
+
+[hoe2-say]
+fridolin: [seriously] 它在等你的老失误。一个都别犯。就这么简单。
+
+[weg1-1]
+erzaehler: 洞穴之后是一条望不到头的白杨大道。在它的尽头，小小的，你第一次看见了塔。它比古斯塔夫描述的更黑。
+
+[weg1-2]
+erzaehler: 一块里程碑上坐着一位年轻女子，黑色短发，橄榄色登山夹克，膝上放着地图，链子上挂着指南针。
+vera: 我是薇拉，
+erzaehler: 她说。
+vera: 我每天都走这条通往塔的路。我从来没跑过。
+
+[weg1-3]
+erzaehler: 弗里多林清了清嗓子。
+fridolin: [formal] 薇拉不是一击制胜，而是靠一百个小步。你真的懂你的开局吗？还是只懂个大概？
+
+[weg1-out]
+erzaehler: 薇拉折起地图。
+vera: 准备得不错。那我们一起走一段吧。
+
+[weg1-say]
+fridolin: 薇拉以弃后兵开局。请执黑独立走出前三步。
+
+[weg2-1]
+erzaehler: 在最后一棵白杨下，薇拉把棋盘放在树桩上。夕阳投下长长的影子。
+vera: 我不靠陷阱下棋，
+erzaehler: 她说。
+vera: 我争好格子。到最后你一个都不剩。
+
+[weg2-2]
+erzaehler: 她的棋钟在你身旁滴答作响。她身后，前所未有地近，黑塔直插云霄。
+
+[weg2-out]
+erzaehler: 薇拉微笑着把指南针放到你手里。
+vera: 你已经不需要它了 – 但还是拿着吧。
+erzaehler: 弗里多林简短地鞠躬告别。
+fridolin: [solemnly] 从这里开始，只有你学到的东西才算数。
+erzaehler: 塔的大门前，一个穿深蓝色外套的人在等着 – 手里拿着一封信。
+
+[weg2-say]
+fridolin: [dryly] 定一个计划。然后再定一个。没有计划的人，就属于薇拉。
+
+[turm1-1]
+erzaehler: [with awe] 塔比古斯塔夫说的更高。黑色的石头，最初一百米没有一扇窗。大门前站着一位穿深蓝色外套的女人，领口别着银色胸针。
+
+[turm1-2]
+irina: 伊琳娜，
+erzaehler: 她说。她递过一封信。字迹潦草，像是看不见自己写什么的人写的。
+irina: [coolly] 古斯塔夫写的，
+erzaehler: 伊琳娜说。
+irina: 一周前到的。他说兵谷村的一个孩子带着他的兵。还说这次我要做得比对他时更好。
+
+[turm1-3]
+erzaehler: 你盯着她。伊琳娜面不改色。
+irina: [coolly] 别这样看我。这上面的时间走得不一样。古斯塔夫老了，我没有。我曾是他的教练。他很强。在对图尔马林的残局里，他留下了一个悬着的兵 – 从此再也没上来过。
+
+[turm1-4]
+irina: [firmly] 图尔马林不会在中局输。要输，也是在残局。所以你要学残局。
+erzaehler: 她转身上楼。每个楼梯平台上都放着一副只有几个子的棋盘。
+
+[turm1-out]
+erzaehler: 伊琳娜看着最后一副棋盘。有一瞬间你觉得她笑了。
+irina: 明天，
+erzaehler: 她说。
+irina: 睡吧。把兵带上楼去。
+
+[turm1-say]
+irina: [sternly] 卢塞纳。一次。干净。搭不了桥的人，到不了顶。
+
+[turm2-1]
+erzaehler: [quietly, solemn] 塔顶一片寂静。一个房间，一副棋盘，棋盘后面是一个穿午夜蓝连帽长袍的身影。手指上戴着一枚暗红宝石的戒指。
+
+[turm2-2]
+erzaehler: 你把古斯塔夫的木兵放在棋盘旁。图尔马林久久地看着它。
+turmalin: [softly, solemn] 这道刻痕，
+erzaehler: 他轻声说。
+turmalin: 是他当年思考时用拇指指甲刻的。四十年了。
+
+[turm2-3]
+turmalin: 你走了很长的路，
+erzaehler: 图尔马林说。他的声音平静，几乎是和蔼的。
+turmalin: 从兵谷村一路到这里。没几个人做到过。
+erzaehler: 伊琳娜把棋钟放到桌上。十五分钟。
+
+[turm2-4]
+erzaehler: 你周围的一切变得黑暗而寂静 – 只剩下棋盘。
+turmalin: [calmly, solemn] 你不必赢，
+erzaehler: 图尔马林说。
+turmalin: 你只要展示你学到的一切。而且不要留下悬着的兵。
+
+[turm2-out]
+erzaehler: 图尔马林轻轻地把自己的王放倒在棋盘上。很久没人说话。然后他拿起古斯塔夫的兵，在指间转了转，还给了你。
+turmalin: [softly, solemn] 带它回家吧。告诉他，它已经下完了。
+erzaehler: 他把戒指放在旁边。
+turmalin: [softly] 这座塔现在也属于你了。
+
+[turm2-lose]
+erzaehler: 图尔马林将死了你，一如既往地平静。但他站起身鞠了一躬 – 向你，也向那个小木兵。
+turmalin: [respectfully] 能保护的东西你一个都没有留悬。想来就来 – 门一直开着。
+erzaehler: 伊琳娜把手搭在你肩上。
+irina: [softly] 下得好，
+erzaehler: 她说。这是头一回。
+
+[turm2-say]
+irina: 下吧。每一步都算数。
+
+[heim1-1]
+erzaehler: [warmly] 当你翻过最后一座山丘，兵谷村的钟声响起。洛特跑来迎接你，远远就喊着问塔里面是什么样。埃尔娜在围裙上擦着手。
+
+[heim1-2]
+erzaehler: 古斯塔夫站在酒馆前，好像一直在那里等着。
+gustav: [warmly] 我听脚步就认出你了，
+erzaehler: 他说。
+gustav: 你现在走路不一样了。
+
+[heim1-3]
+erzaehler: 你把木兵放到他手里。他的手指立刻找到了刻痕。他什么也没说。但那天晚上，四十年来第一次，古斯塔夫在一张木桌旁坐下，说：
+gustav: [cheerfully] 谁来和我下？
+
+[heim1-4]
+erzaehler: 你身边坐着村里的孩子们，问你怎样在捉双到来之前看见它。现在你是导师了。向你云中的其他人发起挑战 – 把你学到的传下去。
+
+[heim1-out]
+erzaehler: [warmly] 旅程结束了 – 暂时。人们说你过去的对手都在苦练，变得更强了。还说古斯塔夫从那以后每晚都下棋。他们都在等第二段旅程 …
+
+[heim1-say]
+gustav: [warmly] 每个大师都曾是学生。而每个好大师都有一个学生。
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] 冬天来到了兵谷村。屋顶戴上了厚厚的雪帽，村边的湖冻得结结实实，孩子们在上面滑冰。
+
+[win1-2]
+erzaehler: 一天晚上，冰面中央出现了一副棋盘 – 完全用冰雕成，棋子在灯笼光下闪闪发亮。旁边站着一位穿淡蓝色外套的年轻女子，发间点缀着冰晶。“我是弗罗斯汀，”她喊道。“我只在湖面结冰时来。而且只和最强的人下。”
+
+[win1-3]
+erzaehler: 古斯塔夫把围巾裹紧。
+gustav: [warmly] 冰上很容易滑倒。弗罗斯汀等的就是这个。热热身吧 – 用战术。
+
+[win1-out]
+erzaehler: 你的手指暖和了，眼睛也清亮了。弗罗斯汀招手让你上冰。
+
+[win1-say]
+gustav: [warmly] 两道热身题。弗罗斯汀不会放过任何无保护的子 – 在冰上每一步都很重要。
+
+[win2-1]
+erzaehler: [softly] 冰在你脚下轻轻作响。弗罗斯汀摆上最后一个棋子，呼出的气形成小小的云团。“谁在冰上犯错，”她说，“就一路滑到岸边。”
+
+[win2-2]
+erzaehler: 半个村子的人裹着毯子站在岸边。古斯塔夫高举着灯笼。
+
+[win2-out]
+erzaehler: 弗罗斯汀笑了，她的棋子化成小水洼。“你在冰上站得很稳。明年冬天我会回来 – 更强。”她送给你一颗永不融化的冰晶。
+
+[win2-say]
+gustav: [calmly] 慢慢来，稳一点。别滑倒 – 先看，再走。
+
+[nq1-1]
+erzaehler: 古斯塔夫从日历上撕下一页：
+gustav: [amused] 橡皮鸭日。
+erzaehler: 话音刚落，窗边的桌子就吱吱作响。洛特把所有棋子都换成了橡皮鸭 – 还得意得很。
+
+[nq1-out]
+erzaehler: 埃尔娜点点头。
+erna: [chuckles] 现在你知道鸭子在哪儿游了。
+
+[nq1-say]
+erna: [warmly] 鸭子喜欢在没人保护的地方游来游去，孩子。找两次没人看守的那只。
+
+[nq2-1]
+erzaehler: 洛特捏了捏她的皇后鸭。吱——。
+lotte: [excited] 谁抓的鸭子多谁赢！
+
+[nq2-out]
+erzaehler: 洛特气呼呼地让所有鸭子一起吱吱叫。你获得了吱吱贴纸。
+
+[nq2-say]
+erna: 战胜洛特，并且一路至少抓到四只鸭子 – 也就是吃四次子。
+
+[np1-1]
+erzaehler: 今天酒馆的暖气不开 – 厚毛衣日。一个巨人穿着像床垫一样厚的毛衣跺着脚走进门：毛衣保罗，山里的樵夫。“谁跟我下棋觉得冷，”他嘟囔道，“就是没把自己的王裹暖和。”
+
+[np1-out]
+erzaehler: 你暖和了。保罗拍了拍对面的椅子。
+
+[np1-say]
+gustav: [warmly] 用一个开局热热身。出子、易位 – 就暖和了。
+
+[np2-1]
+erzaehler: 保罗一坐下，椅子就吱嘎作响。埃尔娜给你围上了围巾。
+gustav: [whispering] 把他裹好，
+erzaehler: 古斯塔夫低声说，
+gustav: 趁风还没来。
+
+[np2-out]
+erzaehler: 保罗脱下一件毛衣送给你。大得不得了。你获得了毛衣贴纸。
+
+[np2-say]
+gustav: 战胜保罗 – 并且最迟在第 10 步易位。没穿毛衣的王会着凉。
+
+[nz1-1]
+erzaehler: 一夜之间，春天来了。埃尔娜把酒馆的窗户全都推开，又啪地翻开《兵谷村通讯》，灰尘都飞了起来。
+
+[nz1-2]
+erna: [reading aloud, amused] 号外，
+erzaehler: 她念道，
+erna: [reading aloud, amused] 春季大扫除！两只象整个冬天都站在自己的格子上，身上长出了苔藓。一匹马被发现在扫帚柜里睡觉。请所有棋子立刻出来呼吸新鲜空气。
+
+[nz1-3]
+erzaehler: 旁边有一个谜语：
+erna: [mysteriously] 我每走一步就换一种颜色，什么篱笆都能跳过去。我是谁？
+erzaehler: 埃尔娜眨眨眼。
+erna: [warmly] 先打扫，孩子。然后再猜。
+
+[nz1-out]
+erzaehler: 窗户开了，棋子都出来了。
+erna: [amused] 谜底是马，
+erzaehler: 埃尔娜揭晓道，
+erna: [chuckles] 它也不喜欢待在柜子里。
+
+[nz1-say]
+erna: [warmly] 下一个开局，我的宝贝。把还待在柜子里的棋子都请出来。
+
+[nz2-1]
+erzaehler: 米拉靠在篱笆上，盾牌刚刚擦亮。
+mira: [calmly] 我喜欢等待，
+erzaehler: 她说，
+mira: [calmly] 不过春天我在外面等。
+erzaehler: 埃尔娜把一把扫帚塞到你手里。
+
+[nz2-out]
+erzaehler: 棋盘上再也没有灰尘。米拉慢慢点头。
+mira: [softly] 这样更好看。
+erzaehler: 你获得了春天贴纸。
+
+[nz2-say]
+erna: [warmly] 和米拉下一盘，在第 12 步之前（含）把两匹马和两只象都走出来。结果不重要，孩子。
+
+[nv1-1]
+erzaehler: 井边站着一个戴铃铛帽的人，正拿三个象玩杂耍。“杂耍艺人卡西米尔！”他喊道，“今天就要做点疯狂的事。我只下任何书里都没有的开局！”弗里多林扶了扶单片眼镜：
+fridolin: [dryly] 荒唐。但很危险。
+
+[nv1-out]
+erzaehler: 弗里多林简短地点点头。
+fridolin: [sighs] 好吧。我们去会会这个小丑。
+
+[nv1-say]
+fridolin: 对付意外只有靠精确。请解两道短题。
+
+[nv2-1]
+erzaehler: 卡西米尔走了 G四，然后像得了奖一样鞠躬。半个村子都笑了。弗里多林没笑。
+
+[nv2-out]
+erzaehler: 卡西米尔把三个象全掉在地上，还是照样鞠躬。你获得了小丑贴纸。
+
+[nv2-say]
+fridolin: 别被迷惑。中心、出子、王的安全 – 然后惩罚他的恶作剧。
+
+[nk1-1]
+erzaehler: 本抱着两个枕头冲进酒馆。
+ben: [excited] 枕头大战！今天能吃的全都吃掉！
+erzaehler: 埃尔娜叹了口气，从棋盘上捡起一根羽毛。
+
+[nk1-out]
+erzaehler: 埃尔娜把头发上的羽毛抖掉。
+erna: 该你了。
+
+[nk1-say]
+erna: [warmly] 想吃得好，就得知道什么东西没人保护，孩子。两道题。
+
+[nk2-1]
+erzaehler: 本摆好棋子，枕头就在手边。
+ben: [excited] 每吃一个子，就扔一个枕头！
+
+[nk2-out]
+erzaehler: 本躺在一堆羽毛下面哈哈大笑。你获得了枕头贴纸。
+
+[nk2-say]
+erna: 战胜本，并且至少吃子六次。但只吃值得吃的！
+
+[ns1-1]
+erzaehler: 池塘边有一只老乌龟在晒太阳。西奥看了它很久。
+theo: [thoughtfully] 你知道它为什么这么长寿吗？它从不着急。就像薇拉。
+
+[ns1-out]
+erzaehler: 乌龟往前爬了两米。西奥很满意。
+
+[ns1-say]
+theo: 一盘残局，从容不迫，一步一步来。下得慢的人，下得准。
+
+[ns2-1]
+erzaehler: 薇拉不慌不忙地沿着小路走来。
+vera: 今天我们下长棋，
+erzaehler: 她说，
+vera: 谁先失去耐心，谁就输。
+
+[ns2-out]
+erzaehler: 乌龟到达了终点 – 你也是。你获得了乌龟贴纸。
+
+[ns2-say]
+theo: 和薇拉至少下 40 步。像乌龟一样慢 – 结果无所谓。
+
+[nn1-1]
+erzaehler: 西奥在小屋门上挂了块牌子：
+theo: [dryly] 今天是恐慌日。这里不慌。
+erzaehler: 屋里，凯拿着棋钟等着。
+
+[nn1-out]
+erzaehler: 西奥拍拍你的肩膀。
+theo: [calmly] 冷静。凯来了。
+
+[nn1-say]
+theo: 着火的时候：先呼吸，再防守。三道防守题。
+
+[nn2-1]
+erzaehler: 凯把棋钟调到三分钟。
+kai: 慌了？
+erzaehler: 他咧嘴一笑。
+
+[nn2-out]
+erzaehler: 你没有慌。凯赞许地点点头。你获得了冷静贴纸。
+
+[nn2-say]
+theo: 和凯下一盘超快棋，3 分钟加 2 秒。只要下完就行 – 别慌。
+
+[ny1-1]
+erzaehler: 酒馆的花园里蜜蜂嗡嗡叫。古斯塔夫的棋盘上，就在王该站的地方，躺着一只灰色的小动物，正在打呼噜。
+gustav: [whispering] 一只睡鼠，
+erzaehler: 古斯塔夫小声说。
+
+[ny1-2]
+lotte: [excited] 号外，
+erzaehler: 洛特大声念道，
+lotte: [excited] 今天出太阳，就晴七个星期。今天下雨，就下七个星期。老人们都这么说。请不要吵醒睡鼠，天气就握在它的爪子里！
+
+[ny1-3]
+erzaehler: 下面有一个谜语：
+lotte: [mysteriously] 大家都保护我。开始时我躲起来，最后却离不开我。我是谁？
+erzaehler: 古斯塔夫微微一笑。
+gustav: [amused] 下一个残局，你就明白了。
+
+[ny1-out]
+erzaehler: 灰色的小动物打了个哈欠，伸伸懒腰，慢悠悠地走下棋盘。
+gustav: [warmly] 是王，
+erzaehler: 古斯塔夫说，
+gustav: [warmly] 到了残局，连它也得起床。
+
+[ny1-say]
+gustav: [warmly] 一个车的残局。叫醒你的王，因为光靠车是赢不了的。
+
+[ny2-1]
+erzaehler: 睡鼠舒舒服服地趴在洛特的肩膀上。
+lotte: [whispering] 嘘，
+erzaehler: 她说，
+lotte: [whispering] 我们轻轻地下。谁把兵走到底，谁就决定天气。
+
+[ny2-out]
+erzaehler: 洛特尽量小声地欢呼。睡鼠睁开一只眼睛，酒馆上空的云散开了。你获得了太阳贴纸。
+
+[ny2-say]
+gustav: [warmly] 战胜洛特，并在途中升变一个兵。这样太阳就会照耀七个星期。
+
+[nw1-1]
+erzaehler: 世界国际象棋日这天，一辆马车停在酒馆门前。走下来的是黑塔的大师图尔马林。
+turmalin: [calmly, solemn] 每年一次，
+erzaehler: 他说，
+turmalin: 谁敢来，我就和谁下。
+erzaehler: 伊琳娜已经站在你身边了。
+
+[nw1-out]
+erzaehler: 伊琳娜点了一下头。这就够了。
+
+[nw1-say]
+irina: [firmly] 两道两步杀热身。对付图尔马林，你需要清醒的头脑。
+
+[nw2-1]
+erzaehler: 图尔马林同时在十二块棋盘上下棋。在你这一盘前，他多停留了一会儿。
+
+[nw2-out]
+erzaehler: 图尔马林和你握手。
+turmalin: 明年见。
+erzaehler: 你获得了世界国际象棋日贴纸。
+
+[nw2-lose]
+erzaehler: 图尔马林还是和你握了手。
+turmalin: 你敢来了。明年见。
+erzaehler: 你获得了世界国际象棋日贴纸。
+
+[nw2-say]
+irina: 和图尔马林下一盘。不必非赢 – 但要全力以赴。
+
+[nf1-1]
+erzaehler: 古斯塔夫躺在酒馆门前的吊床上。
+gustav: [yawns] 懒人日，
+erzaehler: 他嘟囔着，
+gustav: 解几道一步杀。今天禁止再干别的活。
+
+[nf1-out]
+erzaehler: 古斯塔夫心满意足地打着呼噜。
+
+[nf1-say]
+gustav: [lazily] 三道一步杀。一步，搞定，吊床。
+
+[nf2-1]
+erzaehler: 米拉带来了一把躺椅。
+mira: 今天我想早点收工，
+erzaehler: 她说，
+mira: 你呢？
+
+[nf2-out]
+erzaehler: 米拉打了个哈欠。
+mira: 已经结束了？完美。
+erzaehler: 你获得了懒人贴纸。
+
+[nf2-say]
+gustav: 最多 30 步战胜米拉。然后去吊床上躺着。
+
+[nr1-1]
+erzaehler: 村里的池塘上漂着一只挂着骷髅旗的木筏。一个装着木腿的人喊道：“嘿！我是瘸腿船长！我要登上每一块棋盘，抢走每一个棋子！”西奥叹气：
+theo: [sighs] 他只下弃兵开局。学会找捉双。
+
+[nr1-out]
+theo: [deadpan] 啊——
+erzaehler: 西奥说。你看着他。他假装什么也没说。
+
+[nr1-say]
+theo: 找出两个捉双。海盗总会留下点破绽。
+
+[nr2-1]
+erzaehler: 瘸腿船长把棋子摆在一个木桶上。“谁输了谁擦甲板！”
+
+[nr2-out]
+erzaehler: 瘸腿船长一边骂一边擦甲板。你获得了海盗贴纸。
+
+[nr2-say]
+theo: 战胜船长。尽管吃他的弃兵 – 但要继续出子。
+
+[nd1-1]
+erzaehler: 秋风把黄叶吹过漫长的道路。弗里多林扶着单片眼镜，边走边看报纸。
+
+[nd1-2]
+fridolin: [dryly] 号外，
+erzaehler: 他低声念道，
+fridolin: [dryly] 风筝节上断了一根线。镇长的风筝飞过三个村庄，最后有人看见它挂在塔尖上。教训是：关键在于那根线。
+
+[nd1-3]
+fridolin: 这里还有一个谜语，
+erzaehler: 他说，
+fridolin: [mysteriously] 我只走斜线，一辈子只看见一种颜色。我的兄弟只看见另一种。我是谁？
+erzaehler: 他把报纸折好。
+fridolin: [dryly] 做完练习，您就会知道答案。
+
+[nd1-out]
+erzaehler: 弗里多林点点头。
+fridolin: [dryly] 正确。是象。站在正确的斜线上，它就握住了那根线。
+
+[nd1-say]
+fridolin: 被牵制的棋子就像拴在线上的风筝。请找出两个牵制。
+
+[nd2-1]
+erzaehler: 山坡上，薇拉放着一只红风筝。她一点也不着急。
+vera: [warmly] 风会吹一整个下午，
+erzaehler: 她说，
+vera: [warmly] 我们下到风停，好吗？
+
+[nd2-out]
+erzaehler: 风停了，红风筝轻轻落在你的脚边。薇拉把它送给了你。你获得了风筝贴纸。
+
+[nd2-say]
+fridolin: 请和薇拉至少下 25 步。像握住风筝线一样守住您的局面。结果是次要的。
+
+[na1-1]
+erzaehler: 弗里多林提着灯笼站在洞口。
+fridolin: [seriously] 今天我们直面我们所害怕的东西，
+erzaehler: 他说，
+fridolin: 对您来说：就是您自己的影子。
+
+[na1-out]
+erzaehler: [mysteriously] 灯笼闪烁。洞里有什么东西在动。
+
+[na1-say]
+fridolin: 两道题 – 正是您的影子最爱的那种失误。
+
+[na2-1]
+erzaehler: 影子在你对面坐下。这一次你不害怕。
+
+[na2-out]
+erzaehler: 影子鞠了一躬，消散了。你获得了勇气贴纸。
+
+[na2-lose]
+erzaehler: 影子赢了 – 但你直面了它。你获得了勇气贴纸。
+
+[na2-say]
+fridolin: 和您的影子下一盘。结果是次要的 – 直面它。
+
+[ne1-1]
+erzaehler: 洛特在每个马上都贴了一只纸角。
+lotte: [excited] 独角兽！
+erzaehler: 她喊道。古斯塔夫笑了：
+gustav: [laughing] 那就让我看看独角兽怎么捉双。
+
+[ne1-out]
+erzaehler: 古斯塔夫听见洛特在咯咯笑。
+gustav: 准备好了吗？
+
+[ne1-say]
+gustav: [chuckles] 三个捉双。最好用马 – 呃，独角兽。
+
+[ne2-1]
+erzaehler: 洛特摆好她的独角兽。
+lotte: [giggles] 我的最漂亮！
+
+[ne2-out]
+erzaehler: 洛特送你一只纸角。你获得了独角兽贴纸。
+
+[ne2-say]
+gustav: 战胜洛特，并且至少用独角兽 – 也就是马 – 吃子两次。
+
+[no1-1]
+erzaehler: 埃尔娜在给全村织袜子。
+erna: [warmly] 每一针都很重要，
+erzaehler: 她说，
+erna: 就像残局一样。
+
+[no1-out]
+erzaehler: 第一只袜子织好了。本穿正合适。
+
+[no1-say]
+erna: [warmly] 一盘残局，孩子：后对王。一针一针织到将死。
+
+[no2-1]
+erzaehler: 本想要袜子 – 但只有你赢了他才行。
+ben: 不然我就继续冻着脚！
+
+[no2-out]
+erzaehler: 本穿着两只不一样的袜子，开心极了。你获得了袜子贴纸。
+
+[no2-say]
+erna: 战胜本，他就能拿到袜子。他反正都会很高兴。
+
+[nb1-1]
+erzaehler: 埃尔娜戴上老花镜，翻开《兵谷村通讯》。古斯塔夫坐在她身旁的炉边，双手捧着一杯茶。
+gustav: 念给我听吧，
+erzaehler: 他说，
+gustav: 我听着呢。
+erzaehler: 埃尔娜清了清嗓子：
+erna: [clears throat] 号外。今天所有的床都不用整理！
+
+[nb1-2]
+erna: [reading aloud, amused] 酒馆的洛特凭借六十四个签名——每个格子一个——从村长那里争取到了不叠被子日。村长穿着睡衣、只睁着一只眼睛签了字。从现在起：不拍枕头，不叠毯子。没兴致的棋子也不必走棋。
+
+[nb1-3]
+erzaehler: 埃尔娜放下报纸。
+erna: [surprised] 不用走棋的棋子？那可要出乱子了，宝贝。
+erzaehler: 外面的灯笼下午就已经点亮——今天是一年中最长的夜晚。古斯塔夫歪着头，轻声数着。
+gustav: [quietly] 奇怪，
+erzaehler: 他喃喃道，
+gustav: 村里的钟不走了。
+
+[nb1-out]
+erzaehler: 黑方国王想原地不动，可还是不得不走。埃尔娜把报纸叠好。
+erna: 这就叫楚茨文格。现在我们去找洛特吧。
+
+[nb1-say]
+erna: 下棋可没有休息日，孩子。轮到谁走，谁就必须走——哪怕他更想躺着。把兵送到底线：站到对方国王的正对面，直到他不得不让开。
+
+[nb2-1]
+erzaehler: 洛特横躺在酒馆的三把椅子上，被子拉到鼻子，棋盘搁在肚子上。
+lotte: [yawning] 今天谁都不用做任何事，
+erzaehler: 她打着哈欠说，
+lotte: 报纸上写着呢。
+
+[nb2-2]
+erzaehler: 古斯塔夫用手杖敲了敲漆黑的窗户。
+gustav: [seriously] 夜晚不肯结束，洛特。没有人走棋，太阳就不会升起。没有太阳，新年就不会到来。
+erzaehler: 洛特从被子边上眨着眼睛。
+lotte: 好吧。就下一盘。不过你的国王也得待在床上——现在这是规矩。
+
+[nb2-out]
+erzaehler: [warmly] 随着你的最后一步棋，村里的钟又滴答作响了。山丘后面的天空亮了起来——比昨天早了那么一点点。从今天起，白昼又会变长。洛特主动拍松了枕头。你获得了睡帽贴纸。
+
+[nb2-say]
+erna: 战胜洛特，并让你的国王待在床上：第15步之前它不能动——只允许王车易位。被子盖得好的国王从不着凉。
+
+[nj1-1]
+erzaehler: 西奥拍掉帽子上的雪，把《兵谷村通讯》放在古斯塔夫的桌上。
+theo: [excited] 号外！
+erzaehler: 他喊道，
+theo: [amused] 塔楼的钟数错了。
+
+[nj1-2]
+theo: [reading aloud, amused] 在除夕的彩排中，村里的钟只敲了十一下。它忘了第十二下。镇长从昨天起就端着一杯苹果汁站在钟前等着。谁来帮旧的一年好好收尾？
+
+[nj1-3]
+erzaehler: 最下面有一个谜语：
+theo: [mysteriously] 我个子最小，从不后退。到达终点时，我会一下子变得很强大。我是谁？
+erzaehler: 西奥咧嘴一笑。
+theo: [amused] 训练结束后我再告诉你答案。
+
+[nj1-out]
+theo: [warmly] 是兵，
+erzaehler: 西奥说，
+theo: [warmly] 它从不后退，在旅程的终点变成后。
+erzaehler: 外面，塔楼的钟嘎吱作响。
+
+[nj1-say]
+theo: [calmly] 好的结尾需要精确的最后一步。找出两次将杀。
+
+[nj2-1]
+erzaehler: 本站在钟楼顶上，握着钟绳。
+ben: [proudly] 最后一声由我来敲！
+erzaehler: 他喊道，
+ben: [proudly] 除非你在今年结束前赢了我。
+
+[nj2-out]
+erzaehler: 本给你让出位置，你们一起敲钟。十二下！全村欢呼，镇长终于喝上了他的苹果汁。你获得了钟声贴纸。
+
+[nj2-say]
+theo: [calmly] 在 35 步以内战胜本。旧的一年可不等人。
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] “黑骑士”酒馆里一个寻常的夜晚。但你的位子上放着一封信，封着红色火漆。上面：一座塔。还有你的名字 – René.
+
+[pro1-2]
+gustav: [gruffly, warm] 待会儿再读，
+erzaehler: 盲眼的古斯塔夫嘟囔道。
+gustav: 我先想看看你怎么下棋。
+
+[pro2-1]
+erzaehler: 把王前兵向前走两格 – 从 E二 to E四。先点棋子，再点目标格。或者拖动。
+
+[pro5-1]
+gustav: 你在别处下过棋吗？
+erzaehler: 古斯塔夫歪着头。
+gustav: [warmly] 告诉我你的名字 – 我会认识你的对局，还有你的影子。
+
+[pro6-1]
+erzaehler: 古斯塔夫笑了。
+gustav: [warmly] 你手感不错。现在 – 洛特已经在窗边的桌子等你了。
+
+[pro6-2]
+erzaehler: 你收起信。它会带你走得很远。
+
+[bauern-1]
+lotte: [excited] 这次我的兵一定能冲过去！
+
+[bauern-2]
+erzaehler: 黑骑士酒馆的桌子底下咔嗒作响。洛特从面包篮里捞出最后一匹马。
+lotte: [sternly, playful] 你就待在这儿吧。
+erzaehler: 棋盘上只剩下兵了。
+
+[bauern-3]
+lotte: [cheerfully] 怎么样？谁先到对面？
+erzaehler: 洛特敲了敲最后一横排。
+lotte: [giggles] 我已经在数自己的步数了。
+
+[bauern-say]
+erzaehler: 比洛特先到终点。把一个兵送到最后一横排。
+
+[wuerfel-1]
+ben: [proudly] 把骰子给我！骑士坦然接受每一次投掷。
+
+[wuerfel-2]
+erzaehler: 一颗木骰子在桥板上蹦跳。本用头盔接住了它。
+ben: [relieved] 接住了！骑士可不会让骰子掉进峡谷。
+
+[wuerfel-3]
+erzaehler: 他举起头盔。
+ben: [excited] 三点！轮到我的象了。偏偏有个兵挡在它前面。
+
+[wuerfel-say]
+erzaehler: 走骰子掷出的棋子，将死本。如果它走不了，你就跳过这一轮。被将军时，你可以用任何合法着法解围。
+
+[huegel-1]
+mira: 中心属于懂得等待的人。
+
+[huegel-2]
+erzaehler: 雾中，你看到城堡庭院里有四块浅色的石头。米拉用袖子擦去其中一块上的露水。
+mira: [softly] 太阳最先照到的就是这里。
+
+[huegel-3]
+erzaehler: 她把自己的王拿在手里。
+mira: [warmly] 我的王也喜欢暖和。
+
+[huegel-say]
+erzaehler: 把你的王安全地走到 D四、E四、D五 或 E五。将杀也算赢。
+
+[vorteil-1]
+vera: 一点小优势就够了，只要守住它。
+
+[vorteil-2]
+erzaehler: 在一棵白杨树下，薇拉从包里抖出一片叶子。一匹小木马也跟着掉进了草丛。
+vera: [amused] 原来你在这儿。你一路都跟着我呢。
+
+[vorteil-3]
+erzaehler: 她把它放到你这一边。
+vera: 现在我想看看，它靠自己的腿能做些什么。
+
+[vorteil-say]
+erzaehler: 你多一匹马。将死薇拉。这里和棋可不够。
+
+[ueberleben-1]
+erzaehler: [mysteriously] 你的影子一言不发，只是摆好棋子。
+
+[ueberleben-2]
+erzaehler: 洞穴里，水滴落进一只碗中。棋盘旁放着一匹马。你伸手去拿。你的影子也伸手去拿。只是在它那一边，马已经摆好了。
+
+[ueberleben-3]
+erzaehler: 你数着水滴。数到第十五滴时，碗忽然像小铃铛一样响了起来。
+
+[ueberleben-say]
+erzaehler: 你少一匹马。坚持走完自己的 15 步，不被将死。
+
+[kuchen-1]
+erna: [warmly] 先看清楚，再开吃。
+
+[kuchen-2]
+erzaehler: 艾娜奶奶烤了苹果蛋糕，把蛋糕块摆在棋盘上。
+erna: [warmly] ，一个棋子可以去吃，但别绕圈子！
+
+[kuchen-say]
+erzaehler: 收集所有蛋糕，走最短的路。
+
+[baeren-2]
+erzaehler: 有人把一袋小熊软糖倒在了棋盘上。两个棋子互相看了看，然后一起看向小熊。
+
+[baeren-say]
+erzaehler: 马对马：谁吃到更多小熊软糖？可以吃子。
+
+[koenig-say]
+erzaehler: 王对王：谁吃得更多？两个王不能相邻。
+
+[meins-say]
+erzaehler: 你只收集黄色小熊，红色的会挡路。先收完的获胜。
+
+[turm-say]
+erzaehler: 车对车：谁吃得更多？小心，可以互相吃子。
+
+[dame-say]
+erzaehler: 后对后：谁吃得更多？别站在对方能吃到你的地方。
+
+[zwei-say]
+erzaehler: 你的两个车对一个后：谁吃得更多？可以吃子。
+
+[lauf-2]
+kasimir: [playfully] 今天不将死！
+erzaehler: 有人喊道。
+kasimir: 谁先到达目标谁赢。
+erzaehler: 你们很快把其他棋子拿下棋盘。
+
+[lauf-say]
+erzaehler: 两个王都要到对面去。先到底线者胜。王永远不能相邻。
+
+[kaefig-say]
+erzaehler: 用你的后困住王，直到它无路可走。如果它到达最底排或吃掉后，就自由了。
+
+[mauer-1]
+erna: [warmly] 会拐弯思考的人到得更快。
+
+[mauer-2]
+erzaehler: 艾娜奶奶在棋盘上摆好了墙和旗子。
+erna: [warmly] 今天没有对手。只有你和最短的路。
+
+[mauer-say]
+erzaehler: 用最少的步数取回所有旗子。只有马能跳过墙。
+
+[herde-say]
+erzaehler: 把你八个兵中的一个送到底线。车想先把它们全吃掉。
+
+[schafe-say]
+erzaehler: 你的兵是羊：斜着向前走一格。王是狼：斜着向任意方向走一格。在它冲过去之前困住它。不能吃子。
+
+[platz-1]
+erna: [warmly] 棋盘整齐，头脑清楚。
+
+[platz-say]
+erzaehler: 把每个棋子送到有它标志的格子上。步数越少越好。
+
+[jagd-say]
+erzaehler: 用你的两个车拦住八个兵。只要有一个到底，你就输了。
+
+[tausch-1]
+erna: [warmly] 左边到右边，右边到左边。谁也不许推。
+
+[tausch-say]
+erzaehler: 白方和黑方交换位置。两种颜色都由你走，不能吃子。
+
+[suche-1]
+erna: [warmly] 我藏得很好。不过也没那么好。
+
+[suche-2]
+erzaehler: 艾娜奶奶把一个空棋盘推给你。
+erna: [warmly] 今天不需要手快，只需要好眼力。慢慢来。
+
+[suche-say]
+erzaehler: 找出隐藏的棋子
+
+[reise-1]
+erna: [warmly] 我爷爷曾经这样骑马绕了整个村子一圈。
+
+[reise-say]
+erzaehler: 用马走遍每一格
+
+[frieden-1]
+erna: [warmly] 好邻居从不互相捣乱。
+
+[frieden-say]
+erzaehler: 摆放互不攻击的棋子
+
+[wache-1]
+erna: [warmly] 坐在我的长椅上，整个村子一览无余。
+
+[wache-say]
+erzaehler: 用很少的棋子守住全部
