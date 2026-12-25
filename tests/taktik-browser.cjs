@@ -19,6 +19,8 @@ async function one(browser,out,width,height,theme,lang){
   const x=pool.find(x=>!used.has(x[0])&&x[2].split(' ').length===2*(n||1)&&!/[a-h][18][qrbn]/.test(x[2]));used.add(x[0])
   return json(r,{id:x[0],fen:x[1],moves:x[2],rating:x[3],themes:x[4],themes_de:['Gabel']})
  })
+ // Der Server antwortet oft erst nach einem Moment. Bis dahin steht der alte Satz da.
+ await p.route(/\/api\/tactics\/result/,async r=>{await new Promise(f=>setTimeout(f,400));return json(r,{rating:1010,delta:10})})
  await p.route(/\/api\/insights/,r=>json(r,{games:[],tac:{n:9,rating:1234,themes:{},lengths:{2:7,3:0,5:1,8:0}},srv:{backend:'none'}}))
  await p.route(/\/api\/gm(\?|\/)/,r=>{
   const u=new URL(r.request().url())
@@ -62,7 +64,7 @@ async function one(browser,out,width,height,theme,lang){
    await p.evaluate(x=>soPlay({id:null,fen:x[1],moves:x[2],rating:x[3],themes:x[4],themes_de:[],review:1}),x);await ready(2)
    assert.ok(!(await p.locator('#otext').innerText()).includes(name),at+' verrät das Motiv vorher: '+name)
    for(let i=0;i<2;i++){await p.waitForFunction(i=>TC.step===2*i+1&&!TC.busy&&TC.state==='try',i);await p.evaluate(()=>{const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})}
-   await p.waitForFunction(()=>TC.done);const t=(await p.locator('#otext').innerText()).replace(/\s+/g,' ')
+   await p.waitForFunction(()=>TC.done&&TC.msg!=='Und jetzt?');const t=(await p.locator('#otext').innerText()).replace(/\s+/g,' ')
    assert.ok(says?t.includes(says):!t.includes('Das Motiv'),at+' '+themes+': '+t);assert.equal(await p.locator('#otext .mentorRecap').count(),0,at+' Frage ohne Bezug')
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);return t
   }

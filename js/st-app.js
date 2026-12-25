@@ -6424,10 +6424,11 @@ function hjProSpot(sc){
   let h=tip.offsetHeight;const up=h>below&&above>below||r.top>top0+vh/2;const room=Math.max(120,up?above:below);
   if(h>room){tip.style.setProperty('--hjp-max',room+'px');h=tip.offsetHeight}
   let y=up?r.top-gap-h:r.bottom+gap;y=Math.max(top0+m,Math.min(y,top0+vh-m-h));tip.style.setProperty('--ui-top',y+'px');tip.classList.toggle('up',up)};
- const show=()=>{const old=$('hjpspot');if(old)old.remove();const [tab,txt]=steps[k];
+ const off=()=>document.querySelector('.hjpOn')?.classList.remove('hjpOn');
+ const show=()=>{off();const old=$('hjpspot');if(old)old.remove();const [tab,txt]=steps[k];
   let tg=document.querySelector(sc.spot);if(tab){const b=document.querySelector(`#sw [data-v="${tab}"]`);if(b)tg=b}
   if(!tg||!tg.offsetParent){hjProFree();HJP.i++;hjProShow();return}
-  tg.scrollIntoView({block:'nearest'});
+  tg.scrollIntoView({block:'nearest'});tg.classList.add('hjpOn');
   const d=document.createElement('div');d.id='hjpspot';d.className='hjpspot';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','hjpspot-t');d.__tg=tg;
   const last=k==steps.length-1,S=hjProScenes();
   d.innerHTML=`<div class="hjphole" data-ui="left top width height"></div>
@@ -6440,7 +6441,7 @@ function hjProSpot(sc){
   $('hjpn2').onclick=()=>{if(++k<steps.length)show();else{hjProFree();d.remove();HJP.i++;hjProShow()}};
   hjProTrap(d,$('hjpn2'),()=>$('hjpsk2').click());
   const re=()=>requestAnimationFrame(place);window.addEventListener('resize',re);try{window.visualViewport&&visualViewport.addEventListener('resize',re)}catch(e){stErr(e)}
-  const prev=HJP.free;HJP.free=()=>{window.removeEventListener('resize',re);try{window.visualViewport&&visualViewport.removeEventListener('resize',re)}catch(e){stErr(e)}if(prev)prev()}};
+  const prev=HJP.free;HJP.free=()=>{off();window.removeEventListener('resize',re);try{window.visualViewport&&visualViewport.removeEventListener('resize',re)}catch(e){stErr(e)}if(prev)prev()}};
  show();
 }
 

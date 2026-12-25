@@ -42,6 +42,7 @@ async function one(browser,out,width,height,theme){
    if(out&&tab==='train')await p.screenshot({path:path.join(out,`rundgang-${theme}-${width}.jpg`),quality:84})
    await p.locator('#hjpspot #hjpn2').click()
   }
+  assert.equal(await p.locator('.hjpOn').count(),0,'Hervorhebung bleibt nach dem Rundgang stehen')
   assert.equal(await p.locator('#hjpspot').count(),0,'Nach dem Profil ist der Rundgang vorbei')
   assert.deepEqual(errors,[],at)
  }finally{await p.close()}
