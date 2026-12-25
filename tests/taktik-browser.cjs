@@ -19,6 +19,8 @@ async function one(browser,out,width,height,theme,lang){
   const x=pool.find(x=>!used.has(x[0])&&x[2].split(' ').length===2*(n||1)&&!/[a-h][18][qrbn]/.test(x[2]));used.add(x[0])
   return json(r,{id:x[0],fen:x[1],moves:x[2],rating:x[3],themes:x[4],themes_de:['Gabel']})
  })
+ // Der Server antwortet oft erst nach einem Moment. Bis dahin steht der alte Satz da.
+ await p.route(/\/api\/tactics\/result/,async r=>{await new Promise(f=>setTimeout(f,400));return json(r,{rating:1010,delta:10})})
  await p.route(/\/api\/insights/,r=>json(r,{games:[],tac:{n:9,rating:1234,themes:{},lengths:{2:7,3:0,5:1,8:0}},srv:{backend:'none'}}))
  await p.route(/\/api\/gm(\?|\/)/,r=>{
   const u=new URL(r.request().url())
@@ -55,6 +57,26 @@ async function one(browser,out,width,height,theme,lang){
   await card('free-taktik').click();await ready(1);assert.ok(!asked.at(-1).includes('moves='),'Gemischt ohne Zugzahl: '+asked.at(-1));if(lang==='de')assert.equal(await p.locator('#otitle').innerText(),'Taktik')
   // Eine Reiseaufgabe mit Thema hat hier keinen Vorrang, wenn man ausdrücklich eine Zugzahl wählt
   await p.locator('#trainingBack').click();await p.evaluate(()=>{window.oldMis=hjMisTheme;hjMisTheme=()=>'fork'});await card('moves-3').click();await ready(3);assert.equal(asked.at(-1),'moves=3');assert.equal(await p.evaluate(()=>TC.mt),null,'Zählt nicht als Reiseaufgabe');await p.evaluate(()=>{hjMisTheme=oldMis});await p.locator('#trainingBack').click()
+
+  // Nach der Lösung nennt der Trainer das Motiv und erklärt es. Vorher verrät er nichts, eine Frage zu einem leeren Feld kommt nicht mehr.
+  const motif=async(themes,name,says)=>{
+   const x=pool.find(x=>x[2].split(' ').length===4&&!/[a-h][18][qrbn]/.test(x[2])&&(themes.length?themes.every(t=>x[4].split(' ').includes(t))&&!/mate/i.test(x[4]):x[4].split(' ').every(t=>/^mateIn|^endgame$/.test(t))&&/mateIn2/.test(x[4])))
+   await p.evaluate(x=>soPlay({id:null,fen:x[1],moves:x[2],rating:x[3],themes:x[4],themes_de:[],review:1}),x);await ready(2)
+   assert.ok(!(await p.locator('#otext').innerText()).includes(name),at+' verrät das Motiv vorher: '+name)
+   for(let i=0;i<2;i++){await p.waitForFunction(i=>TC.step===2*i+1&&!TC.busy&&TC.state==='try',i);await p.evaluate(()=>{const u=TC.sol[TC.step];tacTap(u.slice(0,2));tacTap(u.slice(2,4))})}
+   await p.waitForFunction(()=>TC.done&&TC.msg!=='Und jetzt?');const t=(await p.locator('#otext').innerText()).replace(/\s+/g,' ')
+   assert.ok(says?t.includes(says):!t.includes('Das Motiv'),at+' '+themes+': '+t);assert.equal(await p.locator('#otext .mentorRecap').count(),0,at+' Frage ohne Bezug')
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);return t
+  }
+  if(lang==='de'){
+   await motif(['fork','endgame'],'Gabel','Das Motiv: Gabel. Eine Figur greift zwei Ziele zugleich an.');await shot('motif')
+   await motif(['pin','sacrifice'],'Fesselung','Das Motiv: Fesselung. Eine Figur kann nicht gut wegziehen')
+   // Ein reines Matt erklärt sich über die Mattstellung
+   assert.match(await motif([],'Endspiel',''),/Schachmatt/)
+   // Jede mitgelieferte Aufgabe hat danach ein Motiv oder eine Matterklärung, jede Motiv-Lernkarte auch
+   assert.deepEqual(await p.evaluate(P=>[P.filter(t=>!tacMotif({themes:t})&&!/mateIn/.test(t)).length,TAC_MOTIFS.filter(k=>T('motif.'+k)==='motif.'+k||T('theme.'+k)==='theme.'+k),Object.keys(TAC_CARD).filter(l=>!LP_SKILLS.some(s=>s.label===l)),tacMotif({lp:{id:LP_SKILLS.findIndex(s=>s.label==='skill.fork.knight')+1}})],pool.map(x=>x[4])),[0,[],[],'fork'])
+  }else assert.match(await motif(['fork'],'Вилка','Мотив: Вилка.'),/нападает сразу на две цели/)
+  await p.evaluate(()=>{goTab('train')});await p.locator('#trAll').click().catch(()=>{});await p.locator('#trTactics').waitFor()
 
   // 4 · Großmeisterpartien geladen: Die Karte kommt dazu, ohne Fokus und Reihe zu verschieben
   games=true;await card('moves-3').focus();await p.evaluate(()=>{TR.gm=null;TR.gmAsk=false;return tmGmLoad()});await card('moves-gm').waitFor()
