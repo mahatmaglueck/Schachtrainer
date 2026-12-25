@@ -10,7 +10,6 @@ use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
 use OCP\AppFramework\Http\JSONResponse;
-use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IConfig;
 use OCP\IDBConnection;
 use OCP\IGroupManager;
@@ -31,6 +30,7 @@ class SocialController extends Controller {
 		private IUserManager $users,
 		private IGroupManager $groups,
 		private INotificationManager $notes,
+		private Puzzles $puzzles,
 	) {
 		parent::__construct(Application::APP_ID, $request);
 		$u = $session->getUser();
@@ -69,22 +69,8 @@ class SocialController extends Controller {
 
 	// ---------------- Tagesrätsel ----------------
 
-	/** Für alle gleich: Aufgabe des Tages aus der Taktik-Sammlung (mittlere Stärke). */
 	private function dailyPuzzle(string $day): ?array {
-		$qb = $this->db->getQueryBuilder();
-		$qb->select($qb->func()->count('*', 'n'))->from('st_puzzles')
-			->where($qb->expr()->gte('rating', $qb->createNamedParameter(1150, IQueryBuilder::PARAM_INT)))
-			->andWhere($qb->expr()->lte('rating', $qb->createNamedParameter(1650, IQueryBuilder::PARAM_INT)));
-		$n = (int)$qb->executeQuery()->fetchOne();
-		if ($n < 1) {
-			return null;
-		}
-		$qb = $this->db->getQueryBuilder();
-		$qb->select('id', 'fen', 'moves', 'rating', 'themes')->from('st_puzzles')
-			->where($qb->expr()->gte('rating', $qb->createNamedParameter(1150, IQueryBuilder::PARAM_INT)))
-			->andWhere($qb->expr()->lte('rating', $qb->createNamedParameter(1650, IQueryBuilder::PARAM_INT)))
-			->orderBy('id')->setFirstResult(crc32('schachtrainer-' . $day) % $n)->setMaxResults(1);
-		$p = $qb->executeQuery()->fetch();
+		$p = $this->puzzles->daily($day);
 		if (!$p) {
 			return null;
 		}

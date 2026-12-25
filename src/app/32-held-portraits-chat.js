@@ -20,11 +20,28 @@ function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id
 
 /* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
 const stPushT={};
-function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?lpStorageKey():k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+/* Lernkarten: srv nennt den Serverstand, auf dem dieses Gerät aufbaut. Hat ein anderes inzwischen gespeichert, schickt der Server beide Stände zusammengeführt zurück. */
+async function lpSend(){
+ const key=lpStorageKey(),sent=ls.get(key,'null'),r=await api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:JSON.parse(sent)||{}})})
+ if(!r?.at||ls.get(key,'null')===null)return
+ if(ls.get(key,'null')===sent)ls.set(key,JSON.stringify({...(r.merged||JSON.parse(sent)),srv:r.at}))
+ // Inzwischen weitergelernt: Ohne Zusammenführung passt der Stand, sonst holt es das nächste Speichern nach.
+ else if(!r.merged){const s=lpLoad();s.srv=r.at;ls.set(key,JSON.stringify(s))}
+}
+function lpPull(v){
+ if(v?.v!==1||!v.cards||!v.skills)return
+ const s=lpLoad(),take=()=>ls.set(lpStorageKey(),JSON.stringify({...v,srv:v.at})),reset=(v.rst||0)-(s.rst||0)
+ if(reset>0||!s.at)return take()
+ if(v.at===s.at){if(s.srv!==v.at)take();return}
+ // Hier liegt noch Ungesendetes: erst abschicken, der Server führt zusammen.
+ if(reset<0||s.at>v.at||s.srv&&s.srv!==s.at)return stPush('lp')
+ take()
+}
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{if(k==='lp')return lpSend().catch(stErr);let v={};try{v=JSON.parse(ls.get(k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
 async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
- if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set(lpStorageKey(),JSON.stringify(j.lp))
+ lpPull(j.lp)
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
  for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');

@@ -5,6 +5,12 @@
 - Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele und nennen nach dem Rätsel das Motiv (auf Deutsch, mit allen fünf Trainern).
 - Fridolin siezt dich jetzt auch bei Eröffnungen und Endspielen.
 - Minispiele: Lotte, Ben und die anderen sagen dort jetzt ihre eigenen Sätze und sind wieder zu hören. Bisher kamen allgemeine Sätze ohne Stimme.
+- Zwei Geräte gleichzeitig: Lernst du am Rechner, während die App auf dem Handy offen ist, bleibt der Fortschritt von beiden. Bisher konnten Lernkarten, Notizen und Punkte des einen Geräts verloren gehen. Das gilt auch, wenn du zwischendurch ohne Netz gelernt hast.
+- „Meine Reise in der Rangliste zeigen“ und „Meine Charakterseite für andere zeigen“ bleiben so, wie du sie in den Einstellungen gewählt hast. Ein noch offenes Fenster schaltet sie nicht mehr zurück.
+- „Fortschritt zurücksetzen“ gilt wirklich auf allen Geräten. Ein älteres offenes Fenster bringt den alten Stand nicht mehr zurück.
+- Bauernstrukturen: Bilanz und Partien von Großmeistern erscheinen bei allen zwölf Strukturen. Bei sieben fehlten sie.
+- KI-Trainer: Er bekommt nur noch die Sprache der App genannt. Bisher stand davor immer auch Deutsch.
+- Das Tagesrätsel bleibt den ganzen Tag dasselbe, auch wenn an dem Tag frische Rätsel dazukommen.
 
 ## 1.89.0 – 2026-12-25
 

@@ -38,10 +38,12 @@ function lpLoad(){
    if(raw===null&&lpStorageKey()!=='ot-lp'){
     delete x.notes;delete x.personal;delete x.cursor
    }
+   // Ältere Serverstände enthalten statt {} manchmal [].
+   for(const k of ['cards','skills','notes','strategy','lessons','rules','familiar'])if(Array.isArray(x[k]))x[k]={...x[k]}
    return x
   }
  }catch(e){stErr(e)}
- return {v:1,minutes:0,cards:{},skills:{}}
+ return {v:1,minutes:0,cards:{},skills:{},...(typeof HJ!=='undefined'&&HJ.s?.rst?{rst:HJ.s.rst}:{})}
 }
 function lpStore(s){
  s.at=Date.now()

@@ -8,7 +8,7 @@ Tagesaufgaben speichern konkrete Ziele einschließlich Variante, Seite, Abschnit
 
 Der Eröffnungswert im Fähigkeitenprofil basiert auf analysierten Partien. Abschnittsfortschritt und Repertoirebreite werden separat angezeigt. Frühere vollständige Übungen bleiben als Vorerfahrung erhalten. Weil die alten Daten keine verwendeten Hinweise erfassen, gelten sie nicht automatisch als nachgewiesene selbstständige Beherrschung.
 
-Abschnittsdaten werden über die vorhandene State-Schnittstelle gespeichert und beim Laden mit dem lokalen Stand zusammengeführt. Tagespläne bleiben wie bisher gerätebezogen. Die neuen Texte stehen in `l10n/ui.csv` in allen elf unterstützten Sprachen. Die gemeinsame Logik steht in `src/learning.js`; die Integration in den jeweiligen Modulen unter `src/app/`. `python3 src/build.py` erzeugt beide Oberflächen und Sprachdateien.
+Abschnittsdaten werden über die vorhandene State-Schnittstelle gespeichert und beim Laden mit dem lokalen Stand zusammengeführt. Lernkarten (`lp`) und Spielstand (`hero`) schickt jedes Gerät ganz und nennt dazu den Serverstand, auf dem er aufbaut (`srv`, `was`). Hat inzwischen ein anderes Gerät gespeichert, führt `lib/Service/Progress.php` beide zusammen und schickt das Ergebnis zurück. Neue Felder, die sich ansammeln, dort und in `HJ_SUM` eintragen. Tagespläne bleiben wie bisher gerätebezogen. Die neuen Texte stehen in `l10n/ui.csv` in allen elf unterstützten Sprachen. Die gemeinsame Logik steht in `src/learning.js`; die Integration in den jeweiligen Modulen unter `src/app/`. `python3 src/build.py` erzeugt beide Oberflächen und Sprachdateien.
 
 ## Prüfen
 
