@@ -39,6 +39,9 @@ modus: strategie
 modus: prep
 ort: #otext .cobub.one
 
+[fehlt] Partieanalyse: Bestätigung des besten Zugs
+satz: # ist der beste Zug.
+
 [fehlt] Taktik: Blättern durch die Lösung und der Wechsel beim Lösen
 satz: Ausgangsstellung – # ist am Zug.
 satz: Richtig!
