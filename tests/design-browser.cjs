@@ -794,6 +794,10 @@ async function breiten(browser){
   console.log('Dauer in Sekunden: '+times.sort((a,b)=>b[0]-a[0]).map(([s,id])=>id+' '+s).join(', '))
  }finally{
   if(browser)await browser.close()
+  // Stimmen-Wächter: warnt nur. Eine fehlende Aufnahme ist kein Grund, ein Release aufzuhalten (Entscheidung von René).
+  const W=require('./stimmen-waechter.cjs')
+  fs.writeFileSync(path.join(out,'stumm.json'),JSON.stringify([...W.gemeldet.values()],null,1))
+  W.warnen()
   await new Promise(resolve=>server.close(resolve))
   fs.writeFileSync(path.join(out,'index.html'),'<!doctype html><meta charset="utf-8"><title>Schachtrainer – Designprüfung</title><style>body{font:16px system-ui;margin:2em}section{display:grid;grid-template-columns:1fr 1fr;gap:1em}img{width:100%}figure{margin:0}</style>'+
    '<h1>Unterricht</h1><p>Simulierte Konten in Chromium. Bilder zum Vergrößern auswählen.</p>'+

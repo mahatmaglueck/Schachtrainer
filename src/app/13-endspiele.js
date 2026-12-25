@@ -28,7 +28,7 @@ function endCard(){if(timedEnd)return timedCard();const e=ENDG[EG.i],n=Math.min(
  $('otitle').textContent=trRaw(e.t);$('oprogtx').textContent=live?T('end.count',{a:n,b:e.lim}):'';$('otrack').innerHTML='';
  $('onum').textContent='';$('olabel').textContent=EG.state=='win'?'✓ Geschafft!':EG.state=='lost'?'Nicht geschafft':e.goal=='mate'?'Setz matt':e.goal=='promote'?'Wandle den Bauern um':'Halte Remis';
  $('oside').textContent=EG.my=='w'?'du Weiß':'du Schwarz'
- const t=`<span class="thinkQ" data-say role="status">${EG.msg||esc(T('end.'+e.id+'.q'))}</span>`+endWay(e)
+ const t=`<span class="thinkQ" data-say role="status">${lehrSie(EG.msg||esc(T('end.'+e.id+'.q')))}</span>`+endWay(e)
  $('otext').innerHTML=coOnL()?coBubHTML(t,EG.state=='win'?'praise':['lost','miss'].includes(EG.state)?'crit':''):t
  $('otext').querySelector('.endWay').ontoggle=x=>{EG.way=x.target.open}
  const back=endCanBack(),next=EG.state==='win'

@@ -44,6 +44,22 @@ module.exports=async function brettstimmen(browser,out){
   len.ms=6000;await p.evaluate(()=>{MGS.co=T('re.lost.schafe');draw()});await p.waitForFunction(()=>VL.say&&VL.au.currentTime>0);await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.say&&VL.au.paused,null,{timeout:2500});len.ms=250
   assert.deepEqual(errors,[])
  }finally{await p.close()}}))
+ // 5 · Lernen: Eröffnung Zug für Zug, Endspiel und die Erklärung nach dem Rätsel. Der eigene Zug davor steht nur da und hält nichts auf. Fridolin siezt.
+ await Promise.all(['erna','fridolin'].map(async who=>{const {p,errors,heard,names,quiet}=await open(390,'light');try{
+  const sie=who==='fridolin',gesagt=()=>names().filter(x=>x.startsWith(who+'-')).map(id=>LISTE[id].sagt),text=()=>p.locator('#otext .cotx').innerText().then(t=>t.replace(/\s+/g,' '))
+  const hoert=async t=>{for(let i=0;i<80&&!gesagt().some(x=>x.includes(t));i++)await p.waitForTimeout(50);assert.ok(gesagt().some(x=>x.includes(t)),who+' sagt nicht „'+t+'“, sondern: '+gesagt().join(' | '));await quiet()}
+  await p.evaluate(who=>{CO.id=who;ls.set('ot-coach',who);olStart({rep:0,count:3,stage:'see'});},who)
+  await hoert(sie?'Schauen Sie sich den ersten Zug an.':'Schau dir den ersten Zug an.');heard.length=0
+  const zug=await p.evaluate(()=>{ply=1;draw();return lehrSie(line.ch.m[0])});await quiet();for(let i=0;i<40&&!gesagt().length;i++)await p.waitForTimeout(50)
+  assert.deepEqual(names().map(shown),[zug]);assert.doesNotMatch(gesagt()[0],/[a-h][1-8]/,'Felder werden ausgesprochen')
+  heard.length=0;await p.evaluate(()=>{setView('endspiel');EG.i=ENDG.findIndex(e=>e.id==='krk');endStart(0)});await hoert(sie?'sperrt Ihr Turm den König ein?':'sperrt dein Turm den König ein?')
+  if(sie){assert.match(await text(),/Ihr Turm/);assert.doesNotMatch(await text(),/\b(dein|du|dir)/i)}
+  heard.length=0;await p.evaluate(()=>{EG.state='miss';EG.msg='<strong>'+esc(T('end.misswin',{m:'Kd5'}))+'</strong> '+esc(endStepText('krk',0));draw()});await hoert('Damit ist der Gewinn weg.');assert.ok(gesagt()[1].startsWith('Abschneiden:'))
+  heard.length=0;await p.route('**/api/tactics/result',r=>r.fulfill({json:{rating:990,delta:-10}}))
+  await p.evaluate(()=>soPlay({id:null,fen:'4k3/8/8/8/8/2n5/8/R3K2R b KQ - 0 1',moves:'c3e4 e1g1',rating:900,themes:'fork short',themes_de:[],review:1}));await p.waitForFunction(()=>TC.state==='try'&&!TC.busy)
+  await p.evaluate(()=>{tacTap('e1');tacTap('g1')});await p.waitForFunction(()=>TC.done&&TC.msg!=='Und jetzt?');await hoert('Das Motiv: Gabel.')
+  assert.deepEqual(gesagt().slice(-2).map(x=>x.slice(0,17)),['Gelöst! Stark.','Das Motiv: Gabel.']);assert.match(await text(),/Du: .*O-O/);assert.deepEqual(errors,[])
+ }finally{await p.close()}}))
  // 6 · Von Anfang an an. Still bleibt es, wenn man es abschaltet, wenn der Ton am Brett aus ist und in anderen Sprachen.
  for(const [o,talks] of [[{on:null,sound:'1'},true],[{on:'0',sound:'1'},false],[{on:null,sound:'0'},false],[{lang:'en',sound:'1'},false]]){const {p,heard,names}=await open(390,'light',o);try{await start(p);await p.waitForFunction(()=>VLB.seen.foe);for(let i=0;i<(talks?60:4)&&!names().some(x=>x.startsWith('lotte-'));i++)await p.waitForTimeout(50);assert.equal(names().some(x=>x.startsWith('lotte-')),talks,JSON.stringify(o));if(!talks)assert.deepEqual(heard,[],JSON.stringify(o))}finally{await p.close()}}
  console.log('PASS: Stimmen am Brett: Sprechliste, Gegner und Trainer nacheinander, Minispiel, an und aus, drei Breiten')

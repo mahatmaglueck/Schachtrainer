@@ -33,7 +33,14 @@ function endMen(g){
  return men
 }
 function endStep(id,g){try{return END_STEP[id]?.(endMen(g))??null}catch(e){stErr(e);return null}}
-const endStepText=(id,step)=>step==null?'':T('end.'+id+'.'+(step+1))
+// Fridolin siezt. Die Texte stehen fest, deshalb genügt eine Liste der Stellen, an denen sie jemanden ansprechen.
+const LEHR_SIE=[['nach deinem Zug','nach Ihrem Zug'],['deinem König','Ihrem König'],['deinen König','Ihren König'],['Dein König','Ihr König'],['dein König','Ihr König'],['dein Turm','Ihr Turm'],['deinen Turm','Ihren Turm'],
+ ['Stell dich ihm','Stellen Sie sich ihm'],['Stell de','Stellen Sie de'],['Stell Ihren','Stellen Sie Ihren'],['Stell die','Stellen Sie die'],['Lass die','Lassen Sie die'],['und hol Ihren','und holen Sie Ihren'],['Setz mit','Setzen Sie mit'],['Bring Ihren','Bringen Sie Ihren'],['zieh ihn','ziehen Sie ihn'],['Zieh ihn','Ziehen Sie ihn'],
+ ['Geh mit','Gehen Sie mit'],['Nimm die','Nehmen Sie die'],['Fehlt dir','Fehlt Ihnen'],['geh zur','gehen Sie zur'],['mach dem','machen Sie dem'],['Kannst du dich','Können Sie sich'],['kannst du dich','können Sie sich'],['Bleib auf','Bleiben Sie auf'],['Musst du','Müssen Sie'],['geh gerade','gehen Sie gerade'],
+ ['Vertreib den','Vertreiben Sie den'],['Bau die','Bauen Sie die'],['geh auf','gehen Sie auf'],['stell Ihren','stellen Sie Ihren'],['Sperr den','Sperren Sie den'],['und gib von','und geben Sie von'],['Du bist matt','Sie sind matt'],['Merke dir','Merken Sie sich'],
+ ['Schau dir den','Schauen Sie sich den'],[': Tippe auf',': Tippen Sie auf'],['Du spielst','Sie spielen'],['Zieh den','Ziehen Sie den'],['dann bist du dran','dann sind Sie dran'],['jetzt du','jetzt Sie']]
+const lehrSie=t=>HJ_DE()&&coach().id==='fridolin'?LEHR_SIE.reduce((s,[a,b])=>s.replaceAll(a,b),String(t||'')):t
+const endStepText=(id,step)=>step==null?'':lehrSie(T('end.'+id+'.'+(step+1)))
 // Bewertung im Endspiel: ausgerechnet, wo es geht (13a-endspiel-tabelle.js), sonst Stockfish. mate zählt die Züge von Weiß bis zum Ziel.
 async function endEval(fen,ms){
  const x=etLook(fen)
