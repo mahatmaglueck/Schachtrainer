@@ -115,7 +115,7 @@ function pop() {
     num = sd = '';
     tx = olDetail(lesson);
   }
-  if (!testing && line.nm && NMV.on) tx = line.nm.map(x => x).join('<br><br>');
+  if (!testing && line.nm && NMV.on) tx = line.nm.join('<br><br>');
   const nmb =
     !testing && line.nm && i < 0
       ? `<div class="cobtns"><button class="btn" data-nm="1">${NMV.on ? '← Zurück zur Erklärung' : 'Woher kommt der Name?'}</button></div>`

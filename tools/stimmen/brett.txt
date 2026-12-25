@@ -1852,6 +1852,72 @@ ben: [proudly] Auuuh! Heute bin ich der Wolf.
 [mira-k89d8f446]
 mira: [calmly] Geduld. Einer kommt immer durch.
 
+[lotte-k20e146de]
+lotte: [excited] Heute spiele ich ohne Springer. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[lotte-k1dd01618]
+lotte: [excited] Heute spiele ich ohne zwei Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[lotte-k2c84e40e]
+lotte: [excited] Heute spiele ich ohne f-Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[ben-k4ff91591]
+ben: [proudly] Heute spiele ich ohne Springer. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[ben-k89931ff9]
+ben: [proudly] Heute spiele ich ohne zwei Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[ben-k9ef39c1d]
+ben: [proudly] Heute spiele ich ohne f-Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[mira-kcbde764d]
+mira: [calmly] Heute spiele ich ohne Springer. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[mira-k504f65bd]
+mira: [calmly] Heute spiele ich ohne zwei Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[mira-k31ae5b89]
+mira: [calmly] Heute spiele ich ohne f-Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[kai-k3491e077]
+kai: [coolly] Heute spiele ich ohne Springer. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[kai-k3b45f9b3]
+kai: [coolly] Heute spiele ich ohne zwei Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[kai-k6821e907]
+kai: [coolly] Heute spiele ich ohne f-Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[vera-k97803794]
+vera: [warmly] Heute spiele ich ohne Springer. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[vera-k8f72512a]
+vera: [warmly] Heute spiele ich ohne zwei Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[vera-ke17806a8]
+vera: [warmly] Heute spiele ich ohne f-Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[turmalin-k58268780]
+turmalin: [quietly] Heute spiele ich ohne Springer. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[turmalin-k9bfb6d4e]
+turmalin: [quietly] Heute spiele ich ohne zwei Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[turmalin-kfd213884]
+turmalin: [quietly] Heute spiele ich ohne f-Bauern. Zeig mir, dass du den Vorteil nutzen kannst.
+
+[gustav-kab826640]
+gustav: [warmly] Wer gewinnt, ist mir gleich. Lass nur keine Figur stehen, die der andere einfach nehmen kann. Ich höre jeden Zug.
+
+[erna-ka7f262bf]
+erna: [warmly] Gewinn gegen mich, und zwar mit einer Umwandlung, Kind. Ein Bauer muss bis ganz nach hinten.
+
+[theo-ke4075630]
+theo: [calmly] Gewinn ohne einen einzigen Patzer. Ich prüfe danach jeden Zug.
+
+[fridolin-k46688d56]
+fridolin: [dryly] Spielen Sie acht Züge lang eine bekannte Eröffnung sauber nach – und gewinnen Sie danach.
+
 [gustav-k21e297f0]
 gustav: [warmly] Was hat der letzte Zug verändert?
 
@@ -3402,6 +3468,14 @@ gustav: [warmly] Das ist nicht der Theoriezug. Versuch es noch einmal.
 zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
 gustav: [warmly] Das ist nicht der Theoriezug. Nimm einen Tipp.
 
+[gustav-k7a5e814e]
+zeigt: # ist der beste Zug.
+gustav: [warmly] Das ist der beste Zug.
+
+[gustav-k32bb9140]
+zeigt: # ist solide.
+gustav: [warmly] Der Zug ist solide.
+
 [gustav-kf2fd7705]
 gustav: [warmly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
 
@@ -3923,6 +3997,14 @@ erna: [warmly] Das ist nicht der Theoriezug. Versuch es noch einmal.
 zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
 erna: [warmly] Das ist nicht der Theoriezug. Nimm einen Tipp.
 
+[erna-k2a68624c]
+zeigt: # ist der beste Zug.
+erna: [warmly] Das ist der beste Zug.
+
+[erna-k5338c9f6]
+zeigt: # ist solide.
+erna: [warmly] Der Zug ist solide.
+
 [erna-k3f8751a7]
 erna: [warmly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
 
@@ -4443,6 +4525,14 @@ theo: [calmly] Das ist nicht der Theoriezug. Versuch es noch einmal.
 [theo-k4dc304ec]
 zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
 theo: [calmly] Das ist nicht der Theoriezug. Nimm einen Tipp.
+
+[theo-kd178bd16]
+zeigt: # ist der beste Zug.
+theo: [calmly] Das ist der beste Zug.
+
+[theo-k1767f478]
+zeigt: # ist solide.
+theo: [calmly] Der Zug ist solide.
 
 [theo-k759700fd]
 theo: [calmly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
@@ -4969,6 +5059,14 @@ fridolin: [dryly] Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.
 zeigt: # ist nicht der Theoriezug. Nehmen Sie einen Tipp.
 fridolin: [dryly] Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.
 
+[fridolin-k086bfd71]
+zeigt: # ist der beste Zug.
+fridolin: [dryly] Das ist der beste Zug.
+
+[fridolin-k3e09fcad]
+zeigt: # ist solide.
+fridolin: [dryly] Der Zug ist solide.
+
 [fridolin-k89ba90e3]
 fridolin: [dryly] Ihr Zug konnte nicht sicher geprüft werden – bitte nochmal.
 
@@ -5489,6 +5587,14 @@ irina: [coolly] Das ist nicht der Theoriezug. Versuch es noch einmal.
 [irina-kddad650f]
 zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
 irina: [coolly] Das ist nicht der Theoriezug. Nimm einen Tipp.
+
+[irina-k08e79879]
+zeigt: # ist der beste Zug.
+irina: [coolly] Das ist der beste Zug.
+
+[irina-k9fc77ce5]
+zeigt: # ist solide.
+irina: [coolly] Der Zug ist solide.
 
 [irina-k8c0037f4]
 irina: [coolly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
@@ -6885,6 +6991,930 @@ theo: Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!
 zeigt: Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
 theo: Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
 
+[fridolin-kb5a4e58d]
+fridolin: Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
+
+[fridolin-kb0d96399]
+fridolin: Tipp: Zählen Sie die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?
+
+[fridolin-k04f5269a]
+fridolin: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[fridolin-kaa17ff07]
+fridolin: Tipp: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[fridolin-k6838c9ce]
+fridolin: Zählen Sie die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[fridolin-kd2d45d4f]
+fridolin: Tipp: Zählen Sie die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[fridolin-k63177bd7]
+fridolin: Ein Durchbruch hilft oft: Opfern Sie einen Bauern, damit ein anderer frei wird.
+
+[fridolin-kde6c1080]
+fridolin: Tipp: Ein Durchbruch hilft oft: Opfern Sie einen Bauern, damit ein anderer frei wird.
+
+[fridolin-kd7fe1052]
+fridolin: Halten Sie Ihre Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[fridolin-kc127ae63]
+fridolin: Tipp: Halten Sie Ihre Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[fridolin-k53f1a494]
+fridolin: Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Sie ziehen mit dieser Figur. Geht das nicht, setzen Sie aus. Im Schach dürfen Sie jede Figur ziehen. Gewonnen wird durch Matt.
+
+[fridolin-k5ac185fe]
+fridolin: Tipp: Machen Sie früh Platz für Läufer und Dame. Dann können Sie mehr Würfe nutzen.
+
+[fridolin-k35fdf0b4]
+fridolin: Öffnen Sie früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[fridolin-k276b11d5]
+fridolin: Tipp: Öffnen Sie früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[fridolin-k053f4006]
+fridolin: Lassen Sie keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[fridolin-k40efb7f5]
+fridolin: Tipp: Lassen Sie keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[fridolin-ka44de61f]
+fridolin: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[fridolin-k83083986]
+fridolin: Tipp: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[fridolin-k52b1af13]
+fridolin: Normales Schach – aber Sie gewinnen auch, wenn Ihr König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.
+
+[fridolin-k4185ce31]
+fridolin: Tipp: Prüfen Sie zuerst, welche Felder Mira angreift. Lassen Sie Ihre Figuren den Weg sichern.
+
+[fridolin-kf9eea698]
+fridolin: Besetzen Sie das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[fridolin-k47f7b1ed]
+fridolin: Tipp: Besetzen Sie das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[fridolin-k884387aa]
+fridolin: Ihr König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[fridolin-kdd845235]
+fridolin: Tipp: Ihr König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[fridolin-k0eb374b7]
+fridolin: Behalten Sie den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[fridolin-k2d770a44]
+fridolin: Tipp: Behalten Sie den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[fridolin-k98363631]
+fridolin: Sie haben einen Springer mehr. Gewinnen Sie die Partie – nur Matt zählt. Remis ist hier eine Niederlage.
+
+[fridolin-k475576bd]
+fridolin: Tipp: Tauschen Sie gleichwertige Figuren, wenn Ihr Vorteil dabei erhalten bleibt. Achten Sie am Ende auf Patt.
+
+[fridolin-k416ae6fa]
+fridolin: Tauschen Sie Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt Ihre Mehrfigur.
+
+[fridolin-kc2254433]
+fridolin: Tipp: Tauschen Sie Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt Ihre Mehrfigur.
+
+[fridolin-k0cc6e8e9]
+fridolin: Erst sichern, dann angreifen: Lassen Sie nichts hängen – mit einer Figur mehr müssen Sie nichts riskieren.
+
+[fridolin-ke6864b7c]
+fridolin: Tipp: Erst sichern, dann angreifen: Lassen Sie nichts hängen – mit einer Figur mehr müssen Sie nichts riskieren.
+
+[fridolin-k23244330]
+fridolin: Bringen Sie alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[fridolin-kea83cb79]
+fridolin: Tipp: Bringen Sie alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[fridolin-kd0b9c77c]
+fridolin: Ihnen fehlt ein Springer. Halten Sie 15 eigene Züge durch, ohne mattgesetzt zu werden – dann haben Sie bestanden.
+
+[fridolin-k0f31cd9b]
+fridolin: Tipp: Schauen Sie vor jedem Zug, wo Ihr Schatten als Nächstes Schach geben könnte.
+
+[fridolin-k9299e8ab]
+fridolin: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[fridolin-kd1e0e5f8]
+fridolin: Tipp: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[fridolin-k96fb61b5]
+fridolin: Tauschen Sie, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[fridolin-kc4e709f2]
+fridolin: Tipp: Tauschen Sie, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[fridolin-k07dde6d0]
+fridolin: Fragen Sie sich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[fridolin-kbf911069]
+fridolin: Tipp: Fragen Sie sich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[fridolin-kced7a28b]
+fridolin: Holen Sie alle Kuchenstücke. Nehmen Sie den kürzesten Weg.
+
+[fridolin-k60eacf5f]
+fridolin: Tipp: Suchen Sie zuerst ein Stück, von dem aus Sie gleich das nächste erreichen.
+
+[fridolin-k20c35e7e]
+fridolin: Suchen Sie zuerst ein Stück, von dem aus Sie gleich das nächste erreichen.
+
+[fridolin-kb2fb41cc]
+fridolin: Zählen Sie: Bei welchem Stück sind Sie schneller als der andere?
+
+[fridolin-kcf243609]
+fridolin: Tipp: Zählen Sie: Bei welchem Stück sind Sie schneller als der andere?
+
+[fridolin-ka52d3fc2]
+fridolin: Planen Sie vom letzten Stück rückwärts. So sehen Sie die beste Reihenfolge.
+
+[fridolin-k613e0a73]
+fridolin: Tipp: Planen Sie vom letzten Stück rückwärts. So sehen Sie die beste Reihenfolge.
+
+[fridolin-ka34c3a7e]
+fridolin: Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+[fridolin-k62d95ba2]
+fridolin: Tipp: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[fridolin-k370ff537]
+fridolin: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[fridolin-kb2e88693]
+fridolin: Fragen Sie sich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[fridolin-kd3081804]
+fridolin: Tipp: Fragen Sie sich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[fridolin-kb383b9db]
+fridolin: König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+[fridolin-kae425037]
+fridolin: Tipp: Stellen Sie sich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[fridolin-kd0ae6db4]
+fridolin: Stellen Sie sich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[fridolin-k4f07c76d]
+fridolin: Sie sammeln nur die gelben Bärchen. Die roten versperren Ihnen den Weg. Wer zuerst fertig ist, gewinnt.
+
+[fridolin-k680f3eeb]
+fridolin: Tipp: Zählen Sie die Schritte zu jedem Bärchen, bevor Sie losgehen.
+
+[fridolin-k4de60f38]
+fridolin: Zählen Sie die Schritte zu jedem Bärchen, bevor Sie losgehen.
+
+[fridolin-kbf8319b5]
+fridolin: Die fremden Bärchen sind wie eine Mauer. Suchen Sie den Weg außen herum.
+
+[fridolin-k69537dd0]
+fridolin: Tipp: Die fremden Bärchen sind wie eine Mauer. Suchen Sie den Weg außen herum.
+
+[fridolin-kb6bc1689]
+fridolin: Turm gegen Turm: Wer nascht mehr? Passen Sie auf, beide dürfen schlagen.
+
+[fridolin-kef7f34a1]
+fridolin: Tipp: Schauen Sie vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[fridolin-k2999f3f8]
+fridolin: Schauen Sie vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[fridolin-k5240e97e]
+fridolin: Dame gegen Dame: Wer nascht mehr? Stehen Sie nie dort, wo die andere Sie schlagen kann.
+
+[fridolin-k949d8d7d]
+fridolin: Tipp: Die Dame zieht gerade und schräg. Vergessen Sie die Schrägen nicht.
+
+[fridolin-kaf65b50a]
+fridolin: Die Dame zieht gerade und schräg. Vergessen Sie die Schrägen nicht.
+
+[fridolin-k274b3cd8]
+fridolin: Ihre zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.
+
+[fridolin-kf1a6f2fb]
+fridolin: Tipp: Decken Sie einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[fridolin-k356f9c0a]
+fridolin: Decken Sie einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[fridolin-k13fa5e48]
+fridolin: Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.
+
+[fridolin-kdfcba61d]
+fridolin: Tipp: Geradeaus reicht nicht. Stellen Sie sich so, dass der andere König ausweichen muss.
+
+[fridolin-ke901aee8]
+fridolin: Geradeaus reicht nicht. Stellen Sie sich so, dass der andere König ausweichen muss.
+
+[fridolin-k88dadc29]
+fridolin: Überlegen Sie zuerst, was Ihr Gegner vorhat.
+
+[fridolin-kf5a43f22]
+fridolin: Tipp: Überlegen Sie zuerst, was Ihr Gegner vorhat.
+
+[fridolin-k925cf88b]
+fridolin: Sperren Sie den König mit Ihrer Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
+
+[fridolin-k290f8824]
+fridolin: Tipp: Nehmen Sie ihm zuerst eine ganze Reihe weg und kommen Sie ihm nicht zu nahe.
+
+[fridolin-kb4572045]
+fridolin: Nehmen Sie ihm zuerst eine ganze Reihe weg und kommen Sie ihm nicht zu nahe.
+
+[fridolin-k46e0a3c2]
+fridolin: Holen Sie alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+[fridolin-k58f57293]
+fridolin: Tipp: Suchen Sie zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[fridolin-ke4a2a540]
+fridolin: Suchen Sie zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[fridolin-k9a880076]
+fridolin: Bringen Sie einen Ihrer acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.
+
+[fridolin-kbc89625a]
+fridolin: Tipp: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[fridolin-kc8973eb3]
+fridolin: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[fridolin-keb84795d]
+fridolin: Ihre Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperren Sie ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+[fridolin-ka270b8ba]
+fridolin: Tipp: Halten Sie die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[fridolin-ka7867ac9]
+fridolin: Halten Sie die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[fridolin-k37768470]
+fridolin: Bringen Sie jede Figur auf das Feld mit ihrem Zeichen. Brauchen Sie so wenige Züge wie möglich.
+
+[fridolin-k0ccc71b0]
+fridolin: Tipp: Manchmal muss eine Figur erst zur Seite gehen.
+
+[fridolin-k7fba64e1]
+fridolin: Manchmal muss eine Figur erst zur Seite gehen.
+
+[fridolin-kf5f0a376]
+fridolin: Halten Sie mit Ihren zwei Türmen acht Bauern auf. Kommt einer unten an, haben Sie verloren.
+
+[fridolin-kc9774a3f]
+fridolin: Tipp: Greifen Sie von der Seite oder von hinten an und bringen Sie keinen Turm in Gefahr.
+
+[fridolin-k299eeecc]
+fridolin: Greifen Sie von der Seite oder von hinten an und bringen Sie keinen Turm in Gefahr.
+
+[fridolin-k410c6bc9]
+fridolin: Weiß und Schwarz tauschen die Seiten. Sie ziehen beide Farben, geschlagen wird nicht.
+
+[fridolin-kdf3cdf6a]
+fridolin: Tipp: Lassen Sie alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[fridolin-k66ec578f]
+fridolin: Lassen Sie alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[fridolin-k661c30fe]
+fridolin: Tipp: Eine Null hilft auch: Dort greift niemand an.
+
+[fridolin-k1f71be55]
+fridolin: Eine Null hilft auch: Dort greift niemand an.
+
+[fridolin-k7b9cacbf]
+fridolin: Tipp: Gehen Sie zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[fridolin-k8a8762a8]
+fridolin: Gehen Sie zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[fridolin-k89b99c04]
+fridolin: Tipp: Fangen Sie am Rand an und lassen Sie in jeder Reihe Platz.
+
+[fridolin-k2a8ea32d]
+fridolin: Fangen Sie am Rand an und lassen Sie in jeder Reihe Platz.
+
+[fridolin-ke54770f4]
+fridolin: Tipp: In der Mitte sieht eine Figur am meisten.
+
+[fridolin-k3da2e28f]
+fridolin: In der Mitte sieht eine Figur am meisten.
+
+[fridolin-kad33edf0]
+zeigt: Auf dem Feld sind Figuren versteckt: #. Tippen Sie ein Feld an: Die Zahl sagt, wie viele es angreifen. Finden Sie alle mit wenigen Fragen.
+fridolin: Auf dem Feld sind Figuren versteckt. Tippen Sie ein Feld an: Die Zahl sagt, wie viele es angreifen. Finden Sie alle mit wenigen Fragen.
+
+[fridolin-k470fa065]
+fridolin: Ziehen Sie mit dem Springer über das Feld und betreten Sie jedes genau einmal. Wo Sie waren, dürfen Sie nicht mehr hin.
+
+[fridolin-k8d17d7d4]
+zeigt: Stellen Sie # Figuren auf: #. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+fridolin: Stellen Sie alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[fridolin-k6f392e90]
+zeigt: Stellen Sie # Figuren auf: #. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+fridolin: Stellen Sie alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[fridolin-kaefa915e]
+zeigt: Vorsicht: Auf # kann # Sie schlagen.
+fridolin: Vorsicht, da kann man Sie schlagen!
+
+[fridolin-k2afa4da5]
+zeigt: Alles weg in # Zügen. Kürzer geht es nicht!
+fridolin: Alles weg. Kürzer geht es nicht!
+
+[fridolin-kfc2e27c0]
+zeigt: Alles weg in # Zügen. Es geht auch in #. Finden Sie den Weg?
+fridolin: Alles weg. Es geht noch kürzer. Finden Sie den Weg?
+
+[fridolin-k29ad0725]
+zeigt: Gefangen! # hat keine Figur mehr.
+fridolin: Gefangen! Die andere Seite hat keine Figur mehr.
+
+[fridolin-k47480272]
+fridolin: Geschafft! Sie haben Ihre Bärchen zuerst beisammen.
+
+[fridolin-k22135315]
+zeigt: Gewonnen, # zu #!
+fridolin: Gewonnen!
+
+[fridolin-kf279d8f4]
+fridolin: Den zweiten Stern gibt es ab zwei Bärchen Vorsprung.
+
+[fridolin-k1a80fd76]
+zeigt: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner (ab 900).
+fridolin: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner.
+
+[fridolin-k97149643]
+zeigt: # hat Sie geschlagen. Schauen Sie vor jedem Zug, wohin # ziehen kann.
+fridolin: Sie wurden geschlagen. Schauen Sie vor jedem Zug, wohin die andere Figur ziehen kann.
+
+[fridolin-k2c25f0db]
+zeigt: # war diesmal schneller. Zählen Sie, wer welches Stück zuerst erreicht.
+fridolin: Die andere Seite war diesmal schneller. Zählen Sie, wer welches Stück zuerst erreicht.
+
+[fridolin-k715ffb2d]
+fridolin: Das war Ernas schwerster Kuchen.
+
+[fridolin-k3052890f]
+fridolin: Das war die schwerste Aufgabe.
+
+[fridolin-k764c15dc]
+zeigt: Als Nächstes wartet # (≈ #).
+fridolin: Der Nächste wartet schon.
+
+[fridolin-k93bd9394]
+fridolin: Stärker wird es nicht: Sie haben alle besiegt.
+
+[fridolin-k978d96ab]
+zeigt: Alle gefunden, mit # Fragen!
+fridolin: Alle gefunden!
+
+[fridolin-ke199c27a]
+fridolin: Einmal rundherum! Kein Feld ausgelassen.
+
+[fridolin-k3d4b2fed]
+fridolin: Friede auf dem Brett! Niemand greift jemanden an.
+
+[fridolin-k73b3beb4]
+fridolin: Alles bewacht! Kein Feld ist frei.
+
+[fridolin-kbc1ce056]
+zeigt: Sackgasse. Noch # Felder fehlen. Versuchen Sie es noch einmal von vorn.
+fridolin: Sackgasse. Ein paar Felder fehlen noch. Versuchen Sie es noch einmal von vorn.
+
+[fridolin-kae17ca73]
+fridolin: Es stehen schon alle da. Tippen Sie eine Figur an, um sie wegzunehmen.
+
+[fridolin-k7eee9142]
+fridolin: Im Ziel! Ihr König war schneller.
+
+[fridolin-k6a198e14]
+zeigt: Der König von # war zuerst im Ziel.
+fridolin: Der andere König war zuerst im Ziel.
+
+[fridolin-kbde7462c]
+fridolin: Gefangen! Der König hat kein Feld mehr.
+
+[fridolin-k16595d3a]
+fridolin: Der König ist entwischt. Halten Sie mehr Abstand mit der Dame.
+
+[fridolin-kcd8f473f]
+fridolin: Durch! Ihr Bauer hat die letzte Reihe erreicht.
+
+[fridolin-k1026b083]
+fridolin: Der Turm hat Ihre Bauern gestoppt. Lassen Sie sie einander decken.
+
+[fridolin-k183c3d08]
+fridolin: Geschafft! Ihre Türme haben alle Bauern gestoppt.
+
+[fridolin-ke7b190c4]
+fridolin: Ein Bauer ist durchgekommen. Achten Sie zuerst auf den vordersten.
+
+[fridolin-k5476b8cc]
+fridolin: Der Wolf sitzt fest. Gut zusammengehalten!
+
+[fridolin-k2ac964ad]
+fridolin: Der Wolf ist vorbei. Lassen Sie keine Lücke zwischen den Schafen.
+
+[fridolin-kc9167aaf]
+fridolin: Sie sind Weiß und beginnen.
+
+[fridolin-kab2eaa77]
+fridolin: Sie sind Weiß – würfeln Sie für Ihren ersten Zug.
+
+[fridolin-ke3c2cc8b]
+fridolin: Erst würfeln – unten auf „Würfeln“ tippen.
+
+[fridolin-kae8facc2]
+fridolin: Mit dieser Figur geht kein Zug – Sie setzen aus.
+
+[fridolin-kafd48b92]
+fridolin: Sie stehen im Schach: Diesmal dürfen Sie jede Figur ziehen.
+
+[fridolin-kc432970a]
+fridolin: Remis – keiner kam durch. Noch eine Runde?
+
+[fridolin-keed0359d]
+zeigt: Achtung: # hat auf # einen freien Bauern. Halten Sie ihn auf – oder seien Sie schneller!
+fridolin: Achtung, Ihr Gegner hat einen freien Bauern. Halten Sie ihn auf – oder seien Sie schneller!
+
+[fridolin-kfc7b3f85]
+zeigt: Ihr Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieben Sie ihn!
+fridolin: Ihr Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieben Sie ihn!
+
+[fridolin-kf7712948]
+zeigt: Vorsicht: #s König steht direkt am Hügel. Versperren Sie ihm die Zentrumsfelder!
+fridolin: Vorsicht, der andere König steht direkt am Hügel. Versperren Sie ihm die Zentrumsfelder!
+
+[irina-kfb995875]
+irina: Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
+
+[irina-kd350258c]
+irina: Tipp: Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?
+
+[irina-ka341bff2]
+irina: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[irina-kf6681a1f]
+irina: Tipp: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[irina-k06547fc9]
+irina: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[irina-kd58abdd2]
+irina: Tipp: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[irina-k6dfb1b85]
+irina: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[irina-k6ba7ef52]
+irina: Tipp: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[irina-k3c7dfeae]
+irina: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[irina-k9c9e668f]
+irina: Tipp: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[irina-k30030d23]
+irina: Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.
+
+[irina-k36360cb4]
+irina: Tipp: Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.
+
+[irina-ka78e6973]
+irina: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[irina-k3fafb838]
+irina: Tipp: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[irina-k63f2a066]
+irina: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[irina-k99d7fd05]
+irina: Tipp: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[irina-k525cc837]
+irina: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[irina-k172372be]
+irina: Tipp: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[irina-kecf7464e]
+irina: Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.
+
+[irina-k23fd3481]
+irina: Tipp: Prüfe zuerst, welche Felder Mira angreift. Lass deine Figuren den Weg sichern.
+
+[irina-k23e6c095]
+irina: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[irina-ke2b76eaa]
+irina: Tipp: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[irina-kfc52285b]
+irina: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[irina-ke339e32e]
+irina: Tipp: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[irina-k4eb19302]
+irina: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[irina-k4f759f93]
+irina: Tipp: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[irina-k28dbf72f]
+irina: Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.
+
+[irina-k98020644]
+irina: Tipp: Tausche gleichwertige Figuren, wenn dein Vorteil dabei erhalten bleibt. Achte am Ende auf Patt.
+
+[irina-k7a0fd604]
+irina: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[irina-k73c90e21]
+irina: Tipp: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[irina-kc3effe10]
+irina: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[irina-k834bf70f]
+irina: Tipp: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[irina-kbf8378c0]
+irina: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[irina-kac21da89]
+irina: Tipp: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[irina-k2fa6b25a]
+irina: Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.
+
+[irina-k3fdc45c6]
+irina: Tipp: Schau vor jedem Zug, wo dein Schatten als Nächstes Schach geben könnte.
+
+[irina-k01c725a3]
+irina: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[irina-kd3958a10]
+irina: Tipp: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[irina-k77280d78]
+irina: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[irina-kf15d1b59]
+irina: Tipp: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[irina-kb7c7dc15]
+irina: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[irina-k6d6f261c]
+irina: Tipp: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[irina-kef2fe6aa]
+irina: Hol alle Kuchenstücke. Nimm den kürzesten Weg.
+
+[irina-k1dfed395]
+irina: Tipp: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[irina-k35515212]
+irina: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[irina-k6c8c9a01]
+irina: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[irina-ka24cfefc]
+irina: Tipp: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[irina-k36467415]
+irina: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[irina-k9557e934]
+irina: Tipp: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[irina-k0efbf006]
+irina: Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+[irina-k076dc6ca]
+irina: Tipp: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[irina-k6cb828df]
+irina: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[irina-kf27e7620]
+irina: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[irina-k30f74c5f]
+irina: Tipp: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[irina-k7134a8a3]
+irina: König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+[irina-k4604e47a]
+irina: Tipp: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[irina-kb0d05c35]
+irina: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[irina-ka55f7459]
+irina: Du sammelst nur die gelben Bärchen. Die roten versperren dir den Weg. Wer zuerst fertig ist, gewinnt.
+
+[irina-k16a54560]
+irina: Tipp: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[irina-k5259e773]
+irina: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[irina-kcf4cc705]
+irina: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[irina-k71fd0078]
+irina: Tipp: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[irina-ke255bc61]
+irina: Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.
+
+[irina-kcd512699]
+irina: Tipp: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[irina-k9679a818]
+irina: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[irina-kb7337bfb]
+irina: Dame gegen Dame: Wer nascht mehr? Steh nie dort, wo die andere dich schlagen kann.
+
+[irina-k96e38179]
+irina: Tipp: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[irina-k9e430726]
+irina: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[irina-k25f509b3]
+irina: Deine zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.
+
+[irina-k197f33b3]
+irina: Tipp: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[irina-k585d1862]
+irina: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[irina-k111258b0]
+irina: Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.
+
+[irina-k2cc5f336]
+irina: Tipp: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[irina-kad95d073]
+irina: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[irina-kc1ed042e]
+irina: Überleg zuerst, was dein Gegner vorhat.
+
+[irina-k65c2549f]
+irina: Tipp: Überleg zuerst, was dein Gegner vorhat.
+
+[irina-kaa05fc3b]
+irina: Sperre den König mit deiner Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
+
+[irina-k88d1a555]
+irina: Tipp: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[irina-kbe5e6a4c]
+irina: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[irina-kb79f1402]
+irina: Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+[irina-ke9cb2e8b]
+irina: Tipp: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[irina-k182cdd78]
+irina: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[irina-k946bb0fd]
+irina: Bring einen deiner acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.
+
+[irina-k327d6f62]
+irina: Tipp: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[irina-kc48f8bbb]
+irina: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[irina-k96db35cd]
+irina: Deine Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperre ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+[irina-k904c8a93]
+irina: Tipp: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[irina-k8a3cdfa2]
+irina: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[irina-ka79ec200]
+irina: Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.
+
+[irina-k90804768]
+irina: Tipp: Manchmal muss eine Figur erst zur Seite gehen.
+
+[irina-k77f4a759]
+irina: Manchmal muss eine Figur erst zur Seite gehen.
+
+[irina-k331c735e]
+irina: Halte mit deinen zwei Türmen acht Bauern auf. Kommt einer unten an, hast du verloren.
+
+[irina-kaf81c6df]
+irina: Tipp: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[irina-kc336a0fc]
+irina: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[irina-k8b4afae7]
+irina: Weiß und Schwarz tauschen die Seiten. Du ziehst beide Farben, geschlagen wird nicht.
+
+[irina-k10a5e43a]
+irina: Tipp: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[irina-kf1f415af]
+irina: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[irina-k81a8b126]
+irina: Tipp: Eine Null hilft auch: Dort greift niemand an.
+
+[irina-kc52f5a9d]
+irina: Eine Null hilft auch: Dort greift niemand an.
+
+[irina-kbc6338ff]
+irina: Tipp: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[irina-k083cdcc0]
+irina: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[irina-k241ae834]
+irina: Tipp: Fang am Rand an und lass in jeder Reihe Platz.
+
+[irina-kf504c9d5]
+irina: Fang am Rand an und lass in jeder Reihe Platz.
+
+[irina-k1c1725bc]
+irina: Tipp: In der Mitte sieht eine Figur am meisten.
+
+[irina-kbe318417]
+irina: In der Mitte sieht eine Figur am meisten.
+
+[irina-k407f0868]
+zeigt: Auf dem Feld sind Figuren versteckt: #. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+irina: Auf dem Feld sind Figuren versteckt. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+
+[irina-kb71033e3]
+irina: Zieh mit dem Springer über das Feld und betritt jedes genau einmal. Wo du warst, darfst du nicht mehr hin.
+
+[irina-k88dd5d2c]
+zeigt: Stell # Figuren auf: #. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+irina: Stell alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[irina-ke3cf6388]
+zeigt: Stell # Figuren auf: #. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+irina: Stell alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[irina-kf4268ab5]
+zeigt: Vorsicht: Auf # kann # dich schlagen.
+irina: Vorsicht, da kann man dich schlagen!
+
+[irina-k5ceb593d]
+zeigt: Alles weg in # Zügen. Kürzer geht es nicht!
+irina: Alles weg. Kürzer geht es nicht!
+
+[irina-k2745fab9]
+zeigt: Alles weg in # Zügen. Es geht auch in #. Findest du den Weg?
+irina: Alles weg. Es geht noch kürzer. Findest du den Weg?
+
+[irina-k6800dded]
+zeigt: Gefangen! # hat keine Figur mehr.
+irina: Gefangen! Die andere Seite hat keine Figur mehr.
+
+[irina-ka4c4a867]
+irina: Geschafft! Du hast deine Bärchen zuerst beisammen.
+
+[irina-k4a0080dd]
+zeigt: Gewonnen, # zu #!
+irina: Gewonnen!
+
+[irina-kfb78434c]
+irina: Den zweiten Stern gibt es ab zwei Bärchen Vorsprung.
+
+[irina-k846af26e]
+zeigt: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner (ab 900).
+irina: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner.
+
+[irina-k29aa20b0]
+zeigt: # hat dich geschlagen. Schau vor jedem Zug, wohin # ziehen kann.
+irina: Du wurdest geschlagen. Schau vor jedem Zug, wohin die andere Figur ziehen kann.
+
+[irina-kfa5ecf5c]
+zeigt: # war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+irina: Die andere Seite war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+
+[irina-kfd1df1c5]
+irina: Das war Ernas schwerster Kuchen.
+
+[irina-k5e095b37]
+irina: Das war die schwerste Aufgabe.
+
+[irina-k71124b64]
+zeigt: Als Nächstes wartet # (≈ #).
+irina: Der Nächste wartet schon.
+
+[irina-k631202aa]
+irina: Stärker wird es nicht: Du hast alle besiegt.
+
+[irina-kc8a2e303]
+zeigt: Alle gefunden, mit # Fragen!
+irina: Alle gefunden!
+
+[irina-k2ea98232]
+irina: Einmal rundherum! Kein Feld ausgelassen.
+
+[irina-kebfe1105]
+irina: Friede auf dem Brett! Niemand greift jemanden an.
+
+[irina-kc57735ec]
+irina: Alles bewacht! Kein Feld ist frei.
+
+[irina-k693a3ade]
+zeigt: Sackgasse. Noch # Felder fehlen. Versuch es noch einmal von vorn.
+irina: Sackgasse. Ein paar Felder fehlen noch. Versuch es noch einmal von vorn.
+
+[irina-k87b6360a]
+irina: Es stehen schon alle da. Tippe eine Figur an, um sie wegzunehmen.
+
+[irina-ke999de41]
+irina: Im Ziel! Dein König war schneller.
+
+[irina-k6f4e18cc]
+zeigt: Der König von # war zuerst im Ziel.
+irina: Der andere König war zuerst im Ziel.
+
+[irina-k4733d154]
+irina: Gefangen! Der König hat kein Feld mehr.
+
+[irina-kbb8756a5]
+irina: Der König ist entwischt. Halte mehr Abstand mit der Dame.
+
+[irina-kaff9bb1e]
+irina: Durch! Dein Bauer hat die letzte Reihe erreicht.
+
+[irina-ka04c38ae]
+irina: Der Turm hat deine Bauern gestoppt. Lass sie einander decken.
+
+[irina-k1a180149]
+irina: Geschafft! Deine Türme haben alle Bauern gestoppt.
+
+[irina-kd57f612d]
+irina: Ein Bauer ist durchgekommen. Achte zuerst auf den vordersten.
+
+[irina-k87d1b424]
+irina: Der Wolf sitzt fest. Gut zusammengehalten!
+
+[irina-k36f19585]
+irina: Der Wolf ist vorbei. Lass keine Lücke zwischen den Schafen.
+
+[irina-kfc74a45f]
+irina: Du bist Weiß und beginnst.
+
+[irina-kddfea6d9]
+irina: Du bist Weiß – würfle für deinen ersten Zug.
+
+[irina-kf75aa4b3]
+irina: Erst würfeln – unten auf „Würfeln“ tippen.
+
+[irina-k9a05e521]
+irina: Mit dieser Figur geht kein Zug – du setzt aus.
+
+[irina-k3dbe64d2]
+irina: Du stehst im Schach: Diesmal darfst du jede Figur ziehen.
+
+[irina-k7937c662]
+irina: Remis – keiner kam durch. Noch eine Runde?
+
+[irina-k8f35aa00]
+zeigt: Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!
+irina: Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!
+
+[irina-ke9739072]
+zeigt: Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+irina: Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+
+[irina-k5ecc818d]
+zeigt: Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+irina: Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+
 [gustav-kcd148186]
 gustav: Weiß besetzt das Zentrum.
 
@@ -7966,6 +8996,174 @@ gustav: Die Figur ist ungedeckt.
 
 [gustav-kf60320c4]
 gustav: Niemand kann zurückschlagen.
+
+[gustav-kccf78c63]
+zeigt: Denk an deine Partie gegen #.
+gustav: Denk an deine letzte Partie.
+
+[gustav-kfa81ff72]
+zeigt: Mit # hatte dein Gegner schon etwas vor.
+gustav: Dein Gegner hatte schon etwas vor.
+
+[gustav-k9d5dfbee]
+zeigt: Deine Figur auf # stand ungedeckt.
+gustav: Deine Figur stand ungedeckt.
+
+[gustav-k51c52d4d]
+zeigt: In Zug # stand eine gegnerische Figur ungedeckt.
+gustav: Eine gegnerische Figur stand ungedeckt.
+
+[gustav-kc12fd727]
+zeigt: In Zug # hast du dieselbe Figur noch einmal gezogen.
+gustav: Du hast dieselbe Figur noch einmal gezogen.
+
+[gustav-k85c491f1]
+zeigt: Nach # wurde deine Dame angegriffen.
+gustav: Deine Dame wurde angegriffen.
+
+[gustav-k0961c77e]
+zeigt: In Zug # stand dein König noch in der Mitte.
+gustav: Dein König stand noch in der Mitte.
+
+[gustav-kaae96682]
+zeigt: In Zug # wartete dein König noch ab.
+gustav: Dein König wartete noch ab.
+
+[gustav-k44a9664f]
+zeigt: In Zug # hast du etwas davon übersehen.
+gustav: Du hast etwas davon übersehen.
+
+[gustav-k4f55e4bb]
+zeigt: Der Tausch mit # hat dich Material gekostet.
+gustav: Der Tausch hat dich Material gekostet.
+
+[gustav-ke990bb6c]
+zeigt: Bei # standen noch Figuren in der Grundreihe.
+gustav: Es standen noch Figuren in der Grundreihe.
+
+[gustav-kd9e8144c]
+zeigt: Mit # hast du deinen König geöffnet.
+gustav: Du hast deinen König geöffnet.
+
+[gustav-k024c2927]
+zeigt: In Zug # ging dein Springer an den Rand. In der Mitte hätte er mehr Felder.
+gustav: Dein Springer ging an den Rand. In der Mitte hätte er mehr Felder.
+
+[gustav-k7890ba3d]
+zeigt: Nach # hatte dein Gegner ein starkes Schach.
+gustav: Danach hatte dein Gegner ein starkes Schach.
+
+[gustav-k69e32b11]
+zeigt: Nach # konnte dein Gegner sofort mattsetzen.
+gustav: Danach konnte dein Gegner sofort mattsetzen.
+
+[gustav-k7a2369eb]
+zeigt: Nach # konnte dein Gegner auf # schlagen.
+gustav: Danach konnte dein Gegner etwas schlagen.
+
+[gustav-k4721b1aa]
+zeigt: Nach # konnte dein Gegner zwei Figuren zugleich angreifen.
+gustav: Danach konnte dein Gegner zwei Figuren zugleich angreifen.
+
+[gustav-kaacf28b5]
+zeigt: Nach # konnte dein Gegner deine Figur auf # angreifen.
+gustav: Danach konnte dein Gegner deine Figur angreifen.
+
+[gustav-k3bb1e39a]
+zeigt: Mit # ging dein Springer weg, der den Bauern vor deinem König deckte.
+gustav: Dein Springer ging weg, der den Bauern vor deinem König deckte.
+
+[gustav-k1b578586]
+zeigt: In Zug # hätte dein Freibauer laufen können.
+gustav: Dein Freibauer hätte laufen können.
+
+[gustav-k1f79021b]
+zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
+gustav: Dein König holt den gegnerischen Freibauern nicht mehr ein.
+
+[gustav-kfaf13cd6]
+gustav: Siehst du es jetzt vorher?
+
+[gustav-kd53f0cf0]
+gustav: Ausgangsstellung – Weiß ist am Zug.
+
+[gustav-kc7e7b9df]
+gustav: Ausgangsstellung – Schwarz ist am Zug.
+
+[gustav-k6c509aae]
+gustav: Keine einzige Figur verschenkt. Geh zu Erna – sie wartet mit Apfelkuchen.
+
+[gustav-kff612bac]
+zeigt: Neuer Trainer: #.
+gustav: Du hast einen neuen Trainer!
+
+[gustav-kf60a3476]
+gustav: Achte noch einmal auf meine Bedingung: Wer gewinnt, ist mir gleich. Lass nur keine Figur stehen, die der andere einfach nehmen kann. Ich höre jeden Zug.
+
+[gustav-kc32b1eaa]
+gustav: Den Teil hast du gemeistert, nur der Sieg fehlt. Beim nächsten Mal reicht mir auch ein Remis.
+
+[gustav-ke148c32f]
+gustav: Fast! Den Aspekt hast du erfüllt – jetzt fehlt nur noch der Sieg.
+
+[gustav-k0a5b6086]
+gustav: Diesmal nicht. Schau dir die Partie an und versuch es nochmal.
+
+[gustav-k1ff2e946]
+zeigt: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben 1…c5 als Erste. Der Name verweist auf Italien bzw. Sizilien und setzte sich später allgemein durch.
+gustav: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben C fünf als Erste. Der Name verweist auf Italien oder Sizilien und setzte sich später allgemein durch.
+
+[gustav-k9e98c51a]
+zeigt: Offenes Sizilianisch: „Offen“, weil Weiß mit d4 das Zentrum öffnet. Spielt Weiß ohne d4, heißt es „geschlossenes Sizilianisch“.
+gustav: Offenes Sizilianisch: Offen, weil Weiß mit D vier das Zentrum öffnet. Spielt Weiß ohne D vier, heißt es geschlossenes Sizilianisch.
+
+[gustav-k06cc7239]
+zeigt: Najdorf: Benannt nach Miguel Najdorf (1910–1997), einem polnisch-argentinischen Großmeister, der 5…a6 bekannt machte.
+gustav: Najdorf: Benannt nach Miguel Najdorf, 1910 bis 1997, einem polnisch-argentinischen Großmeister, der A sechs bekannt machte.
+
+[gustav-kcb96cdea]
+zeigt: Englischer Angriff: Der Aufbau Le3, f3, Dd2, lange Rochade wurde in den 1980ern vor allem von englischen Großmeistern populär gemacht.
+gustav: Englischer Angriff: Der Aufbau mit Läufer E drei, F drei, Dame D zwei und langer Rochade wurde in den achtziger Jahren vor allem von englischen Großmeistern populär gemacht.
+
+[gustav-kd36589e0]
+zeigt: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb „Ruy Lopez“.
+gustav: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb Ruy Lopez.
+
+[gustav-k9417ed80]
+zeigt: Morphy-Verteidigung: Der Zug 3…a6 ist nach Paul Morphy (1837–1884) benannt, dem amerikanischen Schachgenie des 19. Jahrhunderts.
+gustav: Morphy-Verteidigung: Der Zug A sechs ist nach Paul Morphy, 1837 bis 1884, benannt, dem amerikanischen Schachgenie des neunzehnten Jahrhunderts.
+
+[gustav-kba198b0d]
+zeigt: Tschigorin-Variante: Der Aufbau mit …Sa5 und …c5 am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+gustav: Tschigorin-Variante: Der Aufbau mit Springer A fünf und C fünf am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+
+[gustav-kd21a4a45]
+zeigt: Italienisch: Italienische Meister des 16. und 17. Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+gustav: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+
+[gustav-kf7b6d1d3]
+zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
+gustav: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
+
+[gustav-kf92e7cf8]
+zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+gustav: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+
+[gustav-kab0dbe45]
+zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
+gustav: Gambit kommt vom italienischen gambetto – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen, zum Beispiel Zeit, Zentrum oder Angriff.
+
+[gustav-k8a4b9c9c]
+zeigt: Damengambit: Der angebotene Bauer steht am Damenflügel (c4). Zum Vergleich: Beim Königsgambit steht er am Königsflügel (f4).
+gustav: Damengambit: Der angebotene Bauer steht am Damenflügel, auf C vier. Zum Vergleich: Beim Königsgambit steht er am Königsflügel, auf F vier.
+
+[gustav-kc6b74ff4]
+zeigt: Abgelehnt: Schwarz nimmt den Bauern nicht (2…e6). Nimmt er ihn mit 2…dxc4, heißt es „Damengambit angenommen“.
+gustav: Abgelehnt: Schwarz nimmt den Bauern nicht, sondern zieht E sechs. Nimmt er ihn mit dem Schlagen auf C vier, heißt es Damengambit angenommen.
+
+[gustav-k9de69ee3]
+zeigt: Tartakower: Der Aufbau mit …h6 und …b6 ist nach Savielly Tartakower benannt, einem Großmeister der 1920er-Jahre.
+gustav: Tartakower: Der Aufbau mit H sechs und B sechs ist nach Savielly Tartakower benannt, einem Großmeister der zwanziger Jahre.
 
 [gustav-k78f52873]
 gustav: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
@@ -9094,6 +10292,174 @@ erna: Die Figur ist ungedeckt.
 [erna-k61bfa962]
 erna: Niemand kann zurückschlagen.
 
+[erna-k9f776355]
+zeigt: Denk an deine Partie gegen #.
+erna: Denk an deine letzte Partie.
+
+[erna-kbb7fa6e0]
+zeigt: Mit # hatte dein Gegner schon etwas vor.
+erna: Dein Gegner hatte schon etwas vor.
+
+[erna-k24a0a688]
+zeigt: Deine Figur auf # stand ungedeckt.
+erna: Deine Figur stand ungedeckt.
+
+[erna-k393dc0b7]
+zeigt: In Zug # stand eine gegnerische Figur ungedeckt.
+erna: Eine gegnerische Figur stand ungedeckt.
+
+[erna-k4d007b9d]
+zeigt: In Zug # hast du dieselbe Figur noch einmal gezogen.
+erna: Du hast dieselbe Figur noch einmal gezogen.
+
+[erna-kaafcc717]
+zeigt: Nach # wurde deine Dame angegriffen.
+erna: Deine Dame wurde angegriffen.
+
+[erna-kfa7cef30]
+zeigt: In Zug # stand dein König noch in der Mitte.
+erna: Dein König stand noch in der Mitte.
+
+[erna-kceba7480]
+zeigt: In Zug # wartete dein König noch ab.
+erna: Dein König wartete noch ab.
+
+[erna-k0c3db35d]
+zeigt: In Zug # hast du etwas davon übersehen.
+erna: Du hast etwas davon übersehen.
+
+[erna-k279a914d]
+zeigt: Der Tausch mit # hat dich Material gekostet.
+erna: Der Tausch hat dich Material gekostet.
+
+[erna-kd9d65b4a]
+zeigt: Bei # standen noch Figuren in der Grundreihe.
+erna: Es standen noch Figuren in der Grundreihe.
+
+[erna-k22930b72]
+zeigt: Mit # hast du deinen König geöffnet.
+erna: Du hast deinen König geöffnet.
+
+[erna-ke4607a15]
+zeigt: In Zug # ging dein Springer an den Rand. In der Mitte hätte er mehr Felder.
+erna: Dein Springer ging an den Rand. In der Mitte hätte er mehr Felder.
+
+[erna-k3b647f17]
+zeigt: Nach # hatte dein Gegner ein starkes Schach.
+erna: Danach hatte dein Gegner ein starkes Schach.
+
+[erna-kab14193b]
+zeigt: Nach # konnte dein Gegner sofort mattsetzen.
+erna: Danach konnte dein Gegner sofort mattsetzen.
+
+[erna-k7d3128c9]
+zeigt: Nach # konnte dein Gegner auf # schlagen.
+erna: Danach konnte dein Gegner etwas schlagen.
+
+[erna-k5f374244]
+zeigt: Nach # konnte dein Gegner zwei Figuren zugleich angreifen.
+erna: Danach konnte dein Gegner zwei Figuren zugleich angreifen.
+
+[erna-ka9c9840b]
+zeigt: Nach # konnte dein Gegner deine Figur auf # angreifen.
+erna: Danach konnte dein Gegner deine Figur angreifen.
+
+[erna-k41e5b63c]
+zeigt: Mit # ging dein Springer weg, der den Bauern vor deinem König deckte.
+erna: Dein Springer ging weg, der den Bauern vor deinem König deckte.
+
+[erna-k4e5ff7a8]
+zeigt: In Zug # hätte dein Freibauer laufen können.
+erna: Dein Freibauer hätte laufen können.
+
+[erna-k8420a915]
+zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
+erna: Dein König holt den gegnerischen Freibauern nicht mehr ein.
+
+[erna-kd0e9b73c]
+erna: Siehst du es jetzt vorher?
+
+[erna-k99bc5662]
+erna: Ausgangsstellung – Weiß ist am Zug.
+
+[erna-k8f047069]
+erna: Ausgangsstellung – Schwarz ist am Zug.
+
+[erna-k0b1e3528]
+erna: Fein gemacht, mein Schatz. Theo im Tal soll dich weiter schleifen.
+
+[erna-kb268658e]
+zeigt: Neuer Trainer: #.
+erna: Du hast einen neuen Trainer!
+
+[erna-kfc69820c]
+erna: Gewonnen, ja – aber nicht so, wie ich es verlangt habe: Gewinn gegen mich, und zwar mit einer Umwandlung, Kind. Ein Bauer muss bis ganz nach hinten.
+
+[erna-kb7d0a7f8]
+erna: Den Teil hast du gemeistert, nur der Sieg fehlt. Beim nächsten Mal reicht mir auch ein Remis.
+
+[erna-k2f1b65a9]
+erna: Fast! Den Aspekt hast du erfüllt – jetzt fehlt nur noch der Sieg.
+
+[erna-k52d4eea0]
+erna: Diesmal nicht. Schau dir die Partie an und versuch es nochmal.
+
+[erna-k9ccd03cc]
+zeigt: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben 1…c5 als Erste. Der Name verweist auf Italien bzw. Sizilien und setzte sich später allgemein durch.
+erna: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben C fünf als Erste. Der Name verweist auf Italien oder Sizilien und setzte sich später allgemein durch.
+
+[erna-k2750cc1c]
+zeigt: Offenes Sizilianisch: „Offen“, weil Weiß mit d4 das Zentrum öffnet. Spielt Weiß ohne d4, heißt es „geschlossenes Sizilianisch“.
+erna: Offenes Sizilianisch: Offen, weil Weiß mit D vier das Zentrum öffnet. Spielt Weiß ohne D vier, heißt es geschlossenes Sizilianisch.
+
+[erna-k0ea31c07]
+zeigt: Najdorf: Benannt nach Miguel Najdorf (1910–1997), einem polnisch-argentinischen Großmeister, der 5…a6 bekannt machte.
+erna: Najdorf: Benannt nach Miguel Najdorf, 1910 bis 1997, einem polnisch-argentinischen Großmeister, der A sechs bekannt machte.
+
+[erna-k2d1929e0]
+zeigt: Englischer Angriff: Der Aufbau Le3, f3, Dd2, lange Rochade wurde in den 1980ern vor allem von englischen Großmeistern populär gemacht.
+erna: Englischer Angriff: Der Aufbau mit Läufer E drei, F drei, Dame D zwei und langer Rochade wurde in den achtziger Jahren vor allem von englischen Großmeistern populär gemacht.
+
+[erna-kf7b9851e]
+zeigt: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb „Ruy Lopez“.
+erna: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb Ruy Lopez.
+
+[erna-k37914bd2]
+zeigt: Morphy-Verteidigung: Der Zug 3…a6 ist nach Paul Morphy (1837–1884) benannt, dem amerikanischen Schachgenie des 19. Jahrhunderts.
+erna: Morphy-Verteidigung: Der Zug A sechs ist nach Paul Morphy, 1837 bis 1884, benannt, dem amerikanischen Schachgenie des neunzehnten Jahrhunderts.
+
+[erna-k6dadee2f]
+zeigt: Tschigorin-Variante: Der Aufbau mit …Sa5 und …c5 am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+erna: Tschigorin-Variante: Der Aufbau mit Springer A fünf und C fünf am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+
+[erna-kb29755b7]
+zeigt: Italienisch: Italienische Meister des 16. und 17. Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+erna: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+
+[erna-kec852831]
+zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
+erna: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
+
+[erna-k8e853806]
+zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+erna: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+
+[erna-k42fd31c3]
+zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
+erna: Gambit kommt vom italienischen gambetto – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen, zum Beispiel Zeit, Zentrum oder Angriff.
+
+[erna-ka925c626]
+zeigt: Damengambit: Der angebotene Bauer steht am Damenflügel (c4). Zum Vergleich: Beim Königsgambit steht er am Königsflügel (f4).
+erna: Damengambit: Der angebotene Bauer steht am Damenflügel, auf C vier. Zum Vergleich: Beim Königsgambit steht er am Königsflügel, auf F vier.
+
+[erna-k29507e7e]
+zeigt: Abgelehnt: Schwarz nimmt den Bauern nicht (2…e6). Nimmt er ihn mit 2…dxc4, heißt es „Damengambit angenommen“.
+erna: Abgelehnt: Schwarz nimmt den Bauern nicht, sondern zieht E sechs. Nimmt er ihn mit dem Schlagen auf C vier, heißt es Damengambit angenommen.
+
+[erna-kad762549]
+zeigt: Tartakower: Der Aufbau mit …h6 und …b6 ist nach Savielly Tartakower benannt, einem Großmeister der 1920er-Jahre.
+erna: Tartakower: Der Aufbau mit H sechs und B sechs ist nach Savielly Tartakower benannt, einem Großmeister der zwanziger Jahre.
+
 [erna-k266c3241]
 erna: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
 
@@ -10221,6 +11587,174 @@ theo: Die Figur ist ungedeckt.
 [theo-kb1c403ec]
 theo: Niemand kann zurückschlagen.
 
+[theo-k3c4153ab]
+zeigt: Denk an deine Partie gegen #.
+theo: Denk an deine letzte Partie.
+
+[theo-k8b7254da]
+zeigt: Mit # hatte dein Gegner schon etwas vor.
+theo: Dein Gegner hatte schon etwas vor.
+
+[theo-kdba5edd6]
+zeigt: Deine Figur auf # stand ungedeckt.
+theo: Deine Figur stand ungedeckt.
+
+[theo-k5e190075]
+zeigt: In Zug # stand eine gegnerische Figur ungedeckt.
+theo: Eine gegnerische Figur stand ungedeckt.
+
+[theo-k580aeb1f]
+zeigt: In Zug # hast du dieselbe Figur noch einmal gezogen.
+theo: Du hast dieselbe Figur noch einmal gezogen.
+
+[theo-k72647ab9]
+zeigt: Nach # wurde deine Dame angegriffen.
+theo: Deine Dame wurde angegriffen.
+
+[theo-k14ed3e16]
+zeigt: In Zug # stand dein König noch in der Mitte.
+theo: Dein König stand noch in der Mitte.
+
+[theo-kb44b6c4a]
+zeigt: In Zug # wartete dein König noch ab.
+theo: Dein König wartete noch ab.
+
+[theo-ka3e0fe87]
+zeigt: In Zug # hast du etwas davon übersehen.
+theo: Du hast etwas davon übersehen.
+
+[theo-ke9737173]
+zeigt: Der Tausch mit # hat dich Material gekostet.
+theo: Der Tausch hat dich Material gekostet.
+
+[theo-k0bd4a274]
+zeigt: Bei # standen noch Figuren in der Grundreihe.
+theo: Es standen noch Figuren in der Grundreihe.
+
+[theo-kdfbc4054]
+zeigt: Mit # hast du deinen König geöffnet.
+theo: Du hast deinen König geöffnet.
+
+[theo-k584089df]
+zeigt: In Zug # ging dein Springer an den Rand. In der Mitte hätte er mehr Felder.
+theo: Dein Springer ging an den Rand. In der Mitte hätte er mehr Felder.
+
+[theo-k717b2db5]
+zeigt: Nach # hatte dein Gegner ein starkes Schach.
+theo: Danach hatte dein Gegner ein starkes Schach.
+
+[theo-k1df94999]
+zeigt: Nach # konnte dein Gegner sofort mattsetzen.
+theo: Danach konnte dein Gegner sofort mattsetzen.
+
+[theo-k13518083]
+zeigt: Nach # konnte dein Gegner auf # schlagen.
+theo: Danach konnte dein Gegner etwas schlagen.
+
+[theo-k2645b1d2]
+zeigt: Nach # konnte dein Gegner zwei Figuren zugleich angreifen.
+theo: Danach konnte dein Gegner zwei Figuren zugleich angreifen.
+
+[theo-k4b7eb88d]
+zeigt: Nach # konnte dein Gegner deine Figur auf # angreifen.
+theo: Danach konnte dein Gegner deine Figur angreifen.
+
+[theo-kc1f60fd2]
+zeigt: Mit # ging dein Springer weg, der den Bauern vor deinem König deckte.
+theo: Dein Springer ging weg, der den Bauern vor deinem König deckte.
+
+[theo-k6a8bd19e]
+zeigt: In Zug # hätte dein Freibauer laufen können.
+theo: Dein Freibauer hätte laufen können.
+
+[theo-kef4da453]
+zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
+theo: Dein König holt den gegnerischen Freibauern nicht mehr ein.
+
+[theo-kcfb398de]
+theo: Siehst du es jetzt vorher?
+
+[theo-k8cb67d28]
+theo: Ausgangsstellung – Weiß ist am Zug.
+
+[theo-k996f5fd7]
+theo: Ausgangsstellung – Schwarz ist am Zug.
+
+[theo-k808ec8d3]
+theo: Sauber. Kein Patzer. Fridolin in der Bibliothek wird zufrieden sein.
+
+[theo-k14edf304]
+zeigt: Neuer Trainer: #.
+theo: Du hast einen neuen Trainer!
+
+[theo-kc5ffaa29]
+theo: Gewonnen, ja – aber nicht so, wie ich es verlangt habe: Gewinn ohne einen einzigen Patzer. Ich prüfe danach jeden Zug.
+
+[theo-ka8047ab2]
+theo: Den Teil hast du gemeistert, nur der Sieg fehlt. Beim nächsten Mal reicht mir auch ein Remis.
+
+[theo-k7e15dbc7]
+theo: Fast! Den Aspekt hast du erfüllt – jetzt fehlt nur noch der Sieg.
+
+[theo-kde6cc1be]
+theo: Diesmal nicht. Schau dir die Partie an und versuch es nochmal.
+
+[theo-kdf50d87e]
+zeigt: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben 1…c5 als Erste. Der Name verweist auf Italien bzw. Sizilien und setzte sich später allgemein durch.
+theo: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben C fünf als Erste. Der Name verweist auf Italien oder Sizilien und setzte sich später allgemein durch.
+
+[theo-kd5280e12]
+zeigt: Offenes Sizilianisch: „Offen“, weil Weiß mit d4 das Zentrum öffnet. Spielt Weiß ohne d4, heißt es „geschlossenes Sizilianisch“.
+theo: Offenes Sizilianisch: Offen, weil Weiß mit D vier das Zentrum öffnet. Spielt Weiß ohne D vier, heißt es geschlossenes Sizilianisch.
+
+[theo-k46081a01]
+zeigt: Najdorf: Benannt nach Miguel Najdorf (1910–1997), einem polnisch-argentinischen Großmeister, der 5…a6 bekannt machte.
+theo: Najdorf: Benannt nach Miguel Najdorf, 1910 bis 1997, einem polnisch-argentinischen Großmeister, der A sechs bekannt machte.
+
+[theo-k8c2d2212]
+zeigt: Englischer Angriff: Der Aufbau Le3, f3, Dd2, lange Rochade wurde in den 1980ern vor allem von englischen Großmeistern populär gemacht.
+theo: Englischer Angriff: Der Aufbau mit Läufer E drei, F drei, Dame D zwei und langer Rochade wurde in den achtziger Jahren vor allem von englischen Großmeistern populär gemacht.
+
+[theo-k7f0a7e58]
+zeigt: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb „Ruy Lopez“.
+theo: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb Ruy Lopez.
+
+[theo-k36b71158]
+zeigt: Morphy-Verteidigung: Der Zug 3…a6 ist nach Paul Morphy (1837–1884) benannt, dem amerikanischen Schachgenie des 19. Jahrhunderts.
+theo: Morphy-Verteidigung: Der Zug A sechs ist nach Paul Morphy, 1837 bis 1884, benannt, dem amerikanischen Schachgenie des neunzehnten Jahrhunderts.
+
+[theo-ka84c6e85]
+zeigt: Tschigorin-Variante: Der Aufbau mit …Sa5 und …c5 am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+theo: Tschigorin-Variante: Der Aufbau mit Springer A fünf und C fünf am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+
+[theo-k139befdd]
+zeigt: Italienisch: Italienische Meister des 16. und 17. Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+theo: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+
+[theo-kc1f3b2ab]
+zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
+theo: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
+
+[theo-k59733dc0]
+zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+theo: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+
+[theo-k5321749d]
+zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
+theo: Gambit kommt vom italienischen gambetto – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen, zum Beispiel Zeit, Zentrum oder Angriff.
+
+[theo-kca86e134]
+zeigt: Damengambit: Der angebotene Bauer steht am Damenflügel (c4). Zum Vergleich: Beim Königsgambit steht er am Königsflügel (f4).
+theo: Damengambit: Der angebotene Bauer steht am Damenflügel, auf C vier. Zum Vergleich: Beim Königsgambit steht er am Königsflügel, auf F vier.
+
+[theo-ka5fae64c]
+zeigt: Abgelehnt: Schwarz nimmt den Bauern nicht (2…e6). Nimmt er ihn mit 2…dxc4, heißt es „Damengambit angenommen“.
+theo: Abgelehnt: Schwarz nimmt den Bauern nicht, sondern zieht E sechs. Nimmt er ihn mit dem Schlagen auf C vier, heißt es Damengambit angenommen.
+
+[theo-k0ae1345b]
+zeigt: Tartakower: Der Aufbau mit …h6 und …b6 ist nach Savielly Tartakower benannt, einem Großmeister der 1920er-Jahre.
+theo: Tartakower: Der Aufbau mit H sechs und B sechs ist nach Savielly Tartakower benannt, einem Großmeister der zwanziger Jahre.
+
 [theo-k11f3648b]
 theo: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
 
@@ -11347,6 +12881,174 @@ fridolin: Die Figur ist ungedeckt.
 
 [fridolin-kc0a77dc9]
 fridolin: Niemand kann zurückschlagen.
+
+[fridolin-kf39fe8f3]
+zeigt: Denken Sie an Ihre Partie gegen #.
+fridolin: Denken Sie an Ihre letzte Partie.
+
+[fridolin-k2ad23376]
+zeigt: Mit # hatte Ihr Gegner schon etwas vor.
+fridolin: Ihr Gegner hatte schon etwas vor.
+
+[fridolin-k952e9294]
+zeigt: Ihre Figur auf # stand ungedeckt.
+fridolin: Ihre Figur stand ungedeckt.
+
+[fridolin-k0b540842]
+zeigt: In Zug # stand eine gegnerische Figur ungedeckt.
+fridolin: Eine gegnerische Figur stand ungedeckt.
+
+[fridolin-k29f179c4]
+zeigt: In Zug # haben Sie dieselbe Figur noch einmal gezogen.
+fridolin: Sie haben dieselbe Figur noch einmal gezogen.
+
+[fridolin-ke7c37311]
+zeigt: Nach # wurde Ihre Dame angegriffen.
+fridolin: Ihre Dame wurde angegriffen.
+
+[fridolin-k82396cb6]
+zeigt: In Zug # stand Ihr König noch in der Mitte.
+fridolin: Ihr König stand noch in der Mitte.
+
+[fridolin-k983f61de]
+zeigt: In Zug # wartete Ihr König noch ab.
+fridolin: Ihr König wartete noch ab.
+
+[fridolin-k04f5c378]
+zeigt: In Zug # haben Sie etwas davon übersehen.
+fridolin: Sie haben etwas davon übersehen.
+
+[fridolin-k94d02293]
+zeigt: Der Tausch mit # hat Sie Material gekostet.
+fridolin: Der Tausch hat Sie Material gekostet.
+
+[fridolin-k88eb7a4d]
+zeigt: Bei # standen noch Figuren in der Grundreihe.
+fridolin: Es standen noch Figuren in der Grundreihe.
+
+[fridolin-k2fc77f3a]
+zeigt: Mit # haben Sie Ihren König geöffnet.
+fridolin: Sie haben Ihren König geöffnet.
+
+[fridolin-k2c26f54b]
+zeigt: In Zug # ging Ihr Springer an den Rand. In der Mitte hätte er mehr Felder.
+fridolin: Ihr Springer ging an den Rand. In der Mitte hätte er mehr Felder.
+
+[fridolin-kb976a00b]
+zeigt: Nach # hatte Ihr Gegner ein starkes Schach.
+fridolin: Danach hatte Ihr Gegner ein starkes Schach.
+
+[fridolin-kc0370627]
+zeigt: Nach # konnte Ihr Gegner sofort mattsetzen.
+fridolin: Danach konnte Ihr Gegner sofort mattsetzen.
+
+[fridolin-k3f08d795]
+zeigt: Nach # konnte Ihr Gegner auf # schlagen.
+fridolin: Danach konnte Ihr Gegner etwas schlagen.
+
+[fridolin-ke316b860]
+zeigt: Nach # konnte Ihr Gegner zwei Figuren zugleich angreifen.
+fridolin: Danach konnte Ihr Gegner zwei Figuren zugleich angreifen.
+
+[fridolin-k9e4e10c4]
+zeigt: Nach # konnte Ihr Gegner Ihre Figur auf # angreifen.
+fridolin: Danach konnte Ihr Gegner Ihre Figur angreifen.
+
+[fridolin-k7d833305]
+zeigt: Mit # ging Ihr Springer weg, der den Bauern vor Ihrem König deckte.
+fridolin: Ihr Springer ging weg, der den Bauern vor Ihrem König deckte.
+
+[fridolin-k10605b80]
+zeigt: In Zug # hätte Ihr Freibauer laufen können.
+fridolin: Ihr Freibauer hätte laufen können.
+
+[fridolin-kba0dfca5]
+zeigt: Nach # holt Ihr König den gegnerischen Freibauern nicht mehr ein.
+fridolin: Ihr König holt den gegnerischen Freibauern nicht mehr ein.
+
+[fridolin-kafcaf906]
+fridolin: Sehen Sie es jetzt vorher?
+
+[fridolin-k3cd25133]
+fridolin: Ausgangsstellung – Weiß ist am Zug.
+
+[fridolin-k4c70f2f4]
+fridolin: Ausgangsstellung – Schwarz ist am Zug.
+
+[fridolin-k24762929]
+fridolin: Bemerkenswert. Gehen Sie zu Irina. Sie ist strenger als ich.
+
+[fridolin-kdd34e7d5]
+zeigt: Neuer Trainer: #.
+fridolin: Sie haben einen neuen Trainer!
+
+[fridolin-kea7f3ed3]
+fridolin: Gewonnen, ja – aber nicht so, wie ich es verlangt habe: Spielen Sie acht Züge lang eine bekannte Eröffnung sauber nach – und gewinnen Sie danach.
+
+[fridolin-kb0422651]
+fridolin: Den Teil haben Sie gemeistert, nur der Sieg fehlt. Beim nächsten Mal reicht mir auch ein Remis.
+
+[fridolin-k96bff8b4]
+fridolin: Fast! Den Aspekt haben Sie erfüllt – jetzt fehlt nur noch der Sieg.
+
+[fridolin-k63b25657]
+fridolin: Diesmal nicht. Schauen Sie sich die Partie an und versuchen Sie es nochmal.
+
+[fridolin-k3d0df6fb]
+zeigt: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben 1…c5 als Erste. Der Name verweist auf Italien bzw. Sizilien und setzte sich später allgemein durch.
+fridolin: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben C fünf als Erste. Der Name verweist auf Italien oder Sizilien und setzte sich später allgemein durch.
+
+[fridolin-k14c31467]
+zeigt: Offenes Sizilianisch: „Offen“, weil Weiß mit d4 das Zentrum öffnet. Spielt Weiß ohne d4, heißt es „geschlossenes Sizilianisch“.
+fridolin: Offenes Sizilianisch: Offen, weil Weiß mit D vier das Zentrum öffnet. Spielt Weiß ohne D vier, heißt es geschlossenes Sizilianisch.
+
+[fridolin-k23c0fec8]
+zeigt: Najdorf: Benannt nach Miguel Najdorf (1910–1997), einem polnisch-argentinischen Großmeister, der 5…a6 bekannt machte.
+fridolin: Najdorf: Benannt nach Miguel Najdorf, 1910 bis 1997, einem polnisch-argentinischen Großmeister, der A sechs bekannt machte.
+
+[fridolin-k29f4ebc9]
+zeigt: Englischer Angriff: Der Aufbau Le3, f3, Dd2, lange Rochade wurde in den 1980ern vor allem von englischen Großmeistern populär gemacht.
+fridolin: Englischer Angriff: Der Aufbau mit Läufer E drei, F drei, Dame D zwei und langer Rochade wurde in den achtziger Jahren vor allem von englischen Großmeistern populär gemacht.
+
+[fridolin-kd2fc477d]
+zeigt: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb „Ruy Lopez“.
+fridolin: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb Ruy Lopez.
+
+[fridolin-kd4beb2ff]
+zeigt: Morphy-Verteidigung: Der Zug 3…a6 ist nach Paul Morphy (1837–1884) benannt, dem amerikanischen Schachgenie des 19. Jahrhunderts.
+fridolin: Morphy-Verteidigung: Der Zug A sechs ist nach Paul Morphy, 1837 bis 1884, benannt, dem amerikanischen Schachgenie des neunzehnten Jahrhunderts.
+
+[fridolin-k8c9d0dd4]
+zeigt: Tschigorin-Variante: Der Aufbau mit …Sa5 und …c5 am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+fridolin: Tschigorin-Variante: Der Aufbau mit Springer A fünf und C fünf am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+
+[fridolin-k26184acc]
+zeigt: Italienisch: Italienische Meister des 16. und 17. Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+fridolin: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+
+[fridolin-kbd8e928c]
+zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
+fridolin: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
+
+[fridolin-kfe9c5f67]
+zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+fridolin: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+
+[fridolin-k883f9a72]
+zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
+fridolin: Gambit kommt vom italienischen gambetto – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen, zum Beispiel Zeit, Zentrum oder Angriff.
+
+[fridolin-k8eee3583]
+zeigt: Damengambit: Der angebotene Bauer steht am Damenflügel (c4). Zum Vergleich: Beim Königsgambit steht er am Königsflügel (f4).
+fridolin: Damengambit: Der angebotene Bauer steht am Damenflügel, auf C vier. Zum Vergleich: Beim Königsgambit steht er am Königsflügel, auf F vier.
+
+[fridolin-kc3183d37]
+zeigt: Abgelehnt: Schwarz nimmt den Bauern nicht (2…e6). Nimmt er ihn mit 2…dxc4, heißt es „Damengambit angenommen“.
+fridolin: Abgelehnt: Schwarz nimmt den Bauern nicht, sondern zieht E sechs. Nimmt er ihn mit dem Schlagen auf C vier, heißt es Damengambit angenommen.
+
+[fridolin-kf3e8b51c]
+zeigt: Tartakower: Der Aufbau mit …h6 und …b6 ist nach Savielly Tartakower benannt, einem Großmeister der 1920er-Jahre.
+fridolin: Tartakower: Der Aufbau mit Ha sechs und B sechs ist nach Savielly Tartakower benannt, einem Großmeister der zwanziger Jahre.
 
 [fridolin-keea067ce]
 fridolin: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.
@@ -12477,6 +14179,155 @@ irina: Die Figur ist ungedeckt.
 
 [irina-kcb8a3dd1]
 irina: Niemand kann zurückschlagen.
+
+[irina-k9b806022]
+zeigt: Denk an deine Partie gegen #.
+irina: Denk an deine letzte Partie.
+
+[irina-kb3bc4961]
+zeigt: Mit # hatte dein Gegner schon etwas vor.
+irina: Dein Gegner hatte schon etwas vor.
+
+[irina-k59f68b65]
+zeigt: Deine Figur auf # stand ungedeckt.
+irina: Deine Figur stand ungedeckt.
+
+[irina-k3d111dea]
+zeigt: In Zug # stand eine gegnerische Figur ungedeckt.
+irina: Eine gegnerische Figur stand ungedeckt.
+
+[irina-ke0881488]
+zeigt: In Zug # hast du dieselbe Figur noch einmal gezogen.
+irina: Du hast dieselbe Figur noch einmal gezogen.
+
+[irina-k4647a0f2]
+zeigt: Nach # wurde deine Dame angegriffen.
+irina: Deine Dame wurde angegriffen.
+
+[irina-k7b256447]
+zeigt: In Zug # stand dein König noch in der Mitte.
+irina: Dein König stand noch in der Mitte.
+
+[irina-ka626c70b]
+zeigt: In Zug # wartete dein König noch ab.
+irina: Dein König wartete noch ab.
+
+[irina-kbaa981fc]
+zeigt: In Zug # hast du etwas davon übersehen.
+irina: Du hast etwas davon übersehen.
+
+[irina-k47d5bbc8]
+zeigt: Der Tausch mit # hat dich Material gekostet.
+irina: Der Tausch hat dich Material gekostet.
+
+[irina-k10126bf5]
+zeigt: Bei # standen noch Figuren in der Grundreihe.
+irina: Es standen noch Figuren in der Grundreihe.
+
+[irina-k60640cb7]
+zeigt: Mit # hast du deinen König geöffnet.
+irina: Du hast deinen König geöffnet.
+
+[irina-k1ed496b4]
+zeigt: In Zug # ging dein Springer an den Rand. In der Mitte hätte er mehr Felder.
+irina: Dein Springer ging an den Rand. In der Mitte hätte er mehr Felder.
+
+[irina-k988bd3aa]
+zeigt: Nach # hatte dein Gegner ein starkes Schach.
+irina: Danach hatte dein Gegner ein starkes Schach.
+
+[irina-k7450b306]
+zeigt: Nach # konnte dein Gegner sofort mattsetzen.
+irina: Danach konnte dein Gegner sofort mattsetzen.
+
+[irina-ke05767c6]
+zeigt: Nach # konnte dein Gegner auf # schlagen.
+irina: Danach konnte dein Gegner etwas schlagen.
+
+[irina-k770e2541]
+zeigt: Nach # konnte dein Gegner zwei Figuren zugleich angreifen.
+irina: Danach konnte dein Gegner zwei Figuren zugleich angreifen.
+
+[irina-kf0cbbd0a]
+zeigt: Nach # konnte dein Gegner deine Figur auf # angreifen.
+irina: Danach konnte dein Gegner deine Figur angreifen.
+
+[irina-kd5b1e339]
+zeigt: Mit # ging dein Springer weg, der den Bauern vor deinem König deckte.
+irina: Dein Springer ging weg, der den Bauern vor deinem König deckte.
+
+[irina-kbc46cd55]
+zeigt: In Zug # hätte dein Freibauer laufen können.
+irina: Dein Freibauer hätte laufen können.
+
+[irina-k3d324c56]
+zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
+irina: Dein König holt den gegnerischen Freibauern nicht mehr ein.
+
+[irina-keaf3aa1d]
+irina: Siehst du es jetzt vorher?
+
+[irina-kc3d28d6b]
+irina: Ausgangsstellung – Weiß ist am Zug.
+
+[irina-kb3bbcdcc]
+irina: Ausgangsstellung – Schwarz ist am Zug.
+
+[irina-kb21407b3]
+zeigt: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben 1…c5 als Erste. Der Name verweist auf Italien bzw. Sizilien und setzte sich später allgemein durch.
+irina: Sizilianisch: Italienische Spieler um 1600 (Giulio Polerio, Gioachino Greco) beschrieben C fünf als Erste. Der Name verweist auf Italien oder Sizilien und setzte sich später allgemein durch.
+
+[irina-k186304df]
+zeigt: Offenes Sizilianisch: „Offen“, weil Weiß mit d4 das Zentrum öffnet. Spielt Weiß ohne d4, heißt es „geschlossenes Sizilianisch“.
+irina: Offenes Sizilianisch: Offen, weil Weiß mit D vier das Zentrum öffnet. Spielt Weiß ohne D vier, heißt es geschlossenes Sizilianisch.
+
+[irina-kc055cdf0]
+zeigt: Najdorf: Benannt nach Miguel Najdorf (1910–1997), einem polnisch-argentinischen Großmeister, der 5…a6 bekannt machte.
+irina: Najdorf: Benannt nach Miguel Najdorf, 1910 bis 1997, einem polnisch-argentinischen Großmeister, der A sechs bekannt machte.
+
+[irina-k8506f6d1]
+zeigt: Englischer Angriff: Der Aufbau Le3, f3, Dd2, lange Rochade wurde in den 1980ern vor allem von englischen Großmeistern populär gemacht.
+irina: Englischer Angriff: Der Aufbau mit Läufer E drei, F drei, Dame D zwei und langer Rochade wurde in den achtziger Jahren vor allem von englischen Großmeistern populär gemacht.
+
+[irina-k1c3839f5]
+zeigt: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb „Ruy Lopez“.
+irina: Spanisch: Benannt nach dem spanischen Priester Ruy López de Segura, der die Eröffnung 1561 in seinem Schachbuch beschrieb. International heißt sie deshalb Ruy Lopez.
+
+[irina-kf311c337]
+zeigt: Morphy-Verteidigung: Der Zug 3…a6 ist nach Paul Morphy (1837–1884) benannt, dem amerikanischen Schachgenie des 19. Jahrhunderts.
+irina: Morphy-Verteidigung: Der Zug A sechs ist nach Paul Morphy, 1837 bis 1884, benannt, dem amerikanischen Schachgenie des neunzehnten Jahrhunderts.
+
+[irina-k74acf54c]
+zeigt: Tschigorin-Variante: Der Aufbau mit …Sa5 und …c5 am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+irina: Tschigorin-Variante: Der Aufbau mit Springer A fünf und C fünf am Ende dieser Linie trägt den Namen des russischen Meisters Michail Tschigorin.
+
+[irina-k0989c8c4]
+zeigt: Italienisch: Italienische Meister des 16. und 17. Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+irina: Italienisch: Italienische Meister des sechzehnten und siebzehnten Jahrhunderts – vor allem Gioachino Greco – haben diese Eröffnung als Erste ausführlich untersucht und aufgeschrieben.
+
+[irina-k2eba2f44]
+zeigt: Giuoco Piano ist Italienisch für „ruhiges Spiel“. Die besonders ruhige Form mit d3 (wie hier) heißt Giuoco Pianissimo – „ganz ruhiges Spiel“.
+irina: Giuoco Piano ist Italienisch für ruhiges Spiel. Die besonders ruhige Form mit D drei (wie hier) heißt Giuoco Pianissimo – ganz ruhiges Spiel.
+
+[irina-k6044396f]
+zeigt: Schwarz: Die Antwort 3…Lc5 hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach 1.e4 e5 lautet „Offene Spiele“.
+irina: Schwarz: Die Antwort Läufer C fünf hat keinen eigenen Namen. Sie ist einfach die klassische Antwort innerhalb der Italienischen Partie. Der Sammelbegriff für alle Partien nach E vier und E fünf lautet Offene Spiele.
+
+[irina-k2cbfb4ca]
+zeigt: Gambit kommt vom italienischen „gambetto“ – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen (Zeit, Zentrum, Angriff).
+irina: Gambit kommt vom italienischen gambetto – jemandem ein Bein stellen. Gemeint ist: Man bietet Material an, um etwas anderes zu bekommen, zum Beispiel Zeit, Zentrum oder Angriff.
+
+[irina-ke986495b]
+zeigt: Damengambit: Der angebotene Bauer steht am Damenflügel (c4). Zum Vergleich: Beim Königsgambit steht er am Königsflügel (f4).
+irina: Damengambit: Der angebotene Bauer steht am Damenflügel, auf C vier. Zum Vergleich: Beim Königsgambit steht er am Königsflügel, auf F vier.
+
+[irina-k791ae92f]
+zeigt: Abgelehnt: Schwarz nimmt den Bauern nicht (2…e6). Nimmt er ihn mit 2…dxc4, heißt es „Damengambit angenommen“.
+irina: Abgelehnt: Schwarz nimmt den Bauern nicht, sondern zieht E sechs. Nimmt er ihn mit dem Schlagen auf C vier, heißt es Damengambit angenommen.
+
+[irina-k497ac754]
+zeigt: Tartakower: Der Aufbau mit …h6 und …b6 ist nach Savielly Tartakower benannt, einem Großmeister der 1920er-Jahre.
+irina: Tartakower: Der Aufbau mit H sechs und B sechs ist nach Savielly Tartakower benannt, einem Großmeister der zwanziger Jahre.
 
 [irina-k0a203fa6]
 irina: Das Motiv: Doppelschach. Zwei Figuren geben zugleich Schach. Dagegen hilft nur, den König zu ziehen.

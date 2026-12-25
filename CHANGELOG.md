@@ -3,7 +3,8 @@
 ## 1.89.1 – 2026-12-25
 
 - Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv (auf Deutsch, mit allen fünf Trainern).
-- Fridolin siezt dich jetzt auch bei Eröffnungen, Endspielen und Lernkarten.
+- Die deutschen Stimmen sind vollständig: Alle fünf Trainer erklären jetzt die Minispiele, die Prüfer sprechen in der Trainerprüfung selbst, und die Herkunft der Eröffnungsnamen wird erzählt.
+- Fridolin siezt dich jetzt auch bei Eröffnungen, Endspielen, Lernkarten und Minispielen.
 - Wechselst du mitten in einer Aufgabe den Trainer, stellt der neue seine eigene Frage. Bisher trug er die Frage des alten vor.
 - Alle 24 Minispiele lesen ihre Einleitung vor. Am Brett erklären jetzt auch Gustav und Theo, bisher sprach dort nur Oma Erna.
 - Minispiele: Lotte, Ben und die anderen sagen dort jetzt ihre eigenen Sätze und sind wieder zu hören. Bisher kamen allgemeine Sätze ohne Stimme.

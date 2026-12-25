@@ -231,6 +231,7 @@ async function exAfter() {
   if (d.a == 'clean' || d.a == 'safe') {
     coSay(stT(['{n} prüft deine Züge …', '{n} is checking your moves …']).replace('{n}', old.n), 'think', [], {
       force: true,
+      by: old,
     });
   }
   const ok = await exAspect(d, game, side);
@@ -263,7 +264,7 @@ async function exAfter() {
           },
         },
       ],
-      { force: true },
+      { force: true, by: old },
     );
     try {
       hjToast(
@@ -307,7 +308,7 @@ async function exAfter() {
             'Diesmal nicht. Schau dir die Partie an und versuch es nochmal.',
             'Not this time. Look at the game and try again.',
           ]);
-  coSay(msg, '', [again, ...prep], { force: true });
+  coSay(lehrSie(msg, d.by), '', [again, ...prep], { force: true, by: old });
 }
 /* Trainerliste: gesperrte Trainer zeigen die Prüfung, sobald das Reise-Tor offen ist */
 {

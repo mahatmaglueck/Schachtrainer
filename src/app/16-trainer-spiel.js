@@ -213,7 +213,7 @@ function coReset() {
   coSay('');
 }
 function coSay(t, kind, btns, o) {
-  o = o || {};
+  o = o || {}; // o.by: Wer spricht, wenn es nicht der gewählte Trainer ist
   const el = $('cobub');
   if (!(coachOn() || (o.force && (view == 'spiel' || view == 'gegner'))) || !t) {
     el.classList.add('hide');
@@ -222,7 +222,7 @@ function coSay(t, kind, btns, o) {
     CO.chat = false;
     return;
   }
-  const c = coach();
+  const c = o.by || coach();
   el.className = 'cobub ' + (kind || '');
   el.dataset.voice = c.id;
   $('coav').textContent = c.e;

@@ -35,27 +35,9 @@ ort: #otext .geCo
 [bewusst] Strategiekarten: In der App ist noch keine freigegeben, nur die Tests zeigen welche
 modus: strategie
 
-[fehlt] Vorbereitung auf einen Gegner, enthält viele Namen und Zahlen
+[bewusst] Vorbereitung auf einen Gegner, enthält viele Namen und Zahlen
 modus: prep
 ort: #otext .cobub.one
 
-[fehlt] Partieanalyse: Bestätigung des besten Zugs
-satz: # ist der beste Zug.
-
-[fehlt] Taktik: Blättern durch die Lösung und der Wechsel beim Lösen
-satz: Ausgangsstellung – # ist am Zug.
-text: proof.*
-
-[fehlt] Trainerprüfung und Partien mit Vorgabe
-satz: Achte noch einmal auf meine Bedingung: Wer gewinnt, ist mir gleich.
-satz: Wer gewinnt, ist mir gleich.
-satz: Lass nur keine Figur stehen, die der andere einfach nehmen kann.
-satz: Ich höre jeden Zug.
-satz: Heute spiele ich ohne #.
-satz: Zeig mir, dass du den Vorteil nutzen kannst.
-
-[fehlt] Partie und Minispiele: einzelne Sätze mit Namen
-text: gmv.*
-text: na.*
-satz: Denk an deine Partie gegen #: #
-satz: Siehst du es jetzt vorher?
+[bewusst] Einzelheiten zu Großmeisterpartien mit Namen und Jahreszahlen
+text: gmv.eg
