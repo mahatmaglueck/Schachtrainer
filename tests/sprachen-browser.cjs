@@ -1,7 +1,7 @@
 /* Stimmen in den anderen Sprachen: Jeder Satz findet seine Aufnahme, Züge werden in der eigenen Sprache zusammengesetzt, gespielt wird nur,
    was es in dieser Sprache gibt. Ob eine Sprechliste zum heutigen Text passt, ist nur eine Warnung: Bis zur nächsten Aufnahme bleibt der Satz Text. */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
-const {server,seed}=require('./browser-fixture.cjs'),B=require('./brettsaetze.cjs'),S=require('./sprachliste.cjs')
+const {server,seed}=require('./browser-fixture.cjs'),B=require('./brettsaetze.cjs'),S=require('./sprachliste.cjs'),A=require('./analysestimmen-browser.cjs')
 const lesen=l=>{const o={};let id;for(const z of fs.readFileSync(path.join(S.ZIEL,l+'.txt'),'utf8').split('\n')){const h=/^\[(.+)\]$/.exec(z),t=/^([a-z]+): (.+)/.exec(z);if(h)o[id=h[1]]={sagt:''};else if(t&&t[1]==='zeigt')o[id].zeigt=t[2];else if(t)o[id].sagt+=t[2].replace(/^\[[a-z ,]+\] /,'')+' '}return o}
 module.exports=async function sprachen(browser){
  seed({state:{lm:{},endg:{}},hero:{pro:true,xp:900,stgV:1,stg:99,done:{dorf1:1}}})
@@ -23,6 +23,8 @@ module.exports=async function sprachen(browser){
   const zug=await p.evaluate(()=>[T('audit.played',{move:'23. '+PL.N+'xg7+'}),T('vl.besser',{m:'5… '+PL.Q+'d8#'}),T('audit.lost',{p:T('at.r',{s:'e8'})+', '+T('at.k',{s:'g8'})}),T('own.now',{m:'O-O-O'}),T('audit.reply',{move:'e8='+PL.Q})].map(t=>vlFind('erna',t)))
   const t=(...x)=>x.map(k=>S.sprecher(l).teil(k)),sagt=zug.map(z=>z.slice(1).map(i=>liste[i]?.sagt.trim()))
   assert.deepEqual(sagt,[t('Springer schlägt','G7','Schach'),t('Dame','D8','Matt'),t('Turm','E8','König','G8'),t('Lange Rochade'),t('Bauer','E8','wird Dame')],l)
+  // Auch die Sätze der Partieanalyse sind nie stumm.
+  const R=await p.evaluate(A.stellungen,{puzzles:A.AUFGABEN.filter((x,i)=>i%5===0),coach:'erna'});assert.deepEqual(R.bad,[],l);assert.ok(R.n>=100&&R.k>=15,JSON.stringify(R))
   // Namen: der eigene fällt weg, fremde sind eine Lücke. Mehrere Sätze hintereinander werden alle gefunden.
   assert.deepEqual(await p.evaluate(()=>[vlFind('erna',T('na.bridge',{n:'Magnus',s:T('gr.s2',{m:PL.N+'f3',n:'x',s:'e4',t:'e4'})})).length,vlFind('erna',T('think.q2')+' '+T('think.q3')).length,vlFind('erna','Xyz.').length]),[3,2,0],l)
   if(l==='en')assert.deepEqual(await p.evaluate(()=>[vlOhne('Rosa, look at this.','Rosa'),vlOhne('Well done, Rosa!','Rosa'),vlOhne('Rosamunde wins.','Rosa')]),['Look at this.','Well done!','Rosamunde wins.'])

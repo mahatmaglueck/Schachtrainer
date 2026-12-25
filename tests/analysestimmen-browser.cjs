@@ -2,6 +2,21 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs'),B=require('./brettsaetze.cjs')
 const WAV=(()=>{const n=1600,b=Buffer.alloc(44+n,128);b.write('RIFF',0);b.writeUInt32LE(36+n,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(8000,28);b.writeUInt16LE(1,32);b.writeUInt16LE(8,34);b.write('data',36);b.writeUInt32LE(n,40);return b})()
+// Läuft im Browser: aus echten Stellungen die Sätze der Analyse bilden und nachsehen, ob jeder eine Aufnahme hat. Auch für tests/sprachen-browser.cjs.
+const AUFGABEN=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/puzzles.json'),'utf8')).filter((x,i)=>i%35===0).slice(0,300).map(x=>[x[1],x[2].split(' ')])
+function stellungen({puzzles,coach}){
+ const bad=[],kinds=new Set,end=trS('Und jetzt?')||'Und jetzt?',ok=t=>{const L=vlFind(coach,t+' '+end);return L.at(-1)===vlKey(coach,end)};let n=0
+ for(const [fen,m] of puzzles){
+  const g=new Chess(fen);if(!mvUci(g,m[0]))continue
+  const f0=g.fen(),all=g.moves({verbose:true}).filter(x=>x.from+x.to!==m[1].slice(0,4)),x=all[(n*7)%all.length];if(!x)continue
+  g.move(x);const f1=g.fen(),re=g.moves({verbose:true}),cap=re.find(y=>y.captured)||re.find(y=>/[+#]/.test(y.san))||re[0];g.undo()
+  for(const mate of [false,true,null]){ // null: unsicher bewertet, dann steht vorn nur der Zug
+   Object.assign(GV,{loaded:true,fens:[f0,f1],san:[x.san],uci:[x.from+x.to+(x.promotion||'')],my:f0.split(' ')[1],myKnown:true,op:null,cls:[{k:mate?'mmate':'blun',unsure:mate===null}],an:[{best:m[1],pv:m.slice(1),cp:300,mate:null,src:'Stockfish',depth:16},cap?{best:cap.from+cap.to+(cap.promotion||''),pv:[],cp:-300,mate:null,src:'Stockfish',depth:16}:{best:null,src:'keine',cp:0,mate:null}]})
+   const c=mate===null?reviewLesson(0):autoComment(0),t=[c.kurz,c.folge,c.warum].map(zAnrede).filter(Boolean).join('\n');n++;if(!ok(t))bad.push(t);if(coach==='fridolin'&&/\b(du|dich|dir|dein\w*)\b/i.test(t))bad.push('Du: '+t)
+   vlNorm(t).split(/(?<=[.!?])\s/).forEach(s=>kinds.add(s))
+  }}
+ return{n,bad:bad.slice(0,5),k:kinds.size}
+}
 module.exports=async function analysestimmen(browser){
  seed({state:{lm:{},endg:{}},hero:{xp:900,done:{dorf1:1},pro:1,stgV:1,stg:99,elo:900,eloN:14}})
  const SAGT={};{let id;for(const l of fs.readFileSync(B.ZIEL,'utf8').split('\n')){const h=/^\[(.+)\]$/.exec(l),t=/^([a-z]+): (.+)/.exec(l);if(h)id=h[1];else if(t&&t[1]!=='zeigt')SAGT[id]=t[2].replace(/^\[[a-z ]+\] /,'')}}
@@ -16,21 +31,8 @@ module.exports=async function analysestimmen(browser){
   return{p,errors,heard,say}
  }
  // 1 · Jeder Satz, den die Analyse aus echten Stellungen bildet, hat bei jedem Trainer eine Stimme. Fridolin duzt nie.
- const puzzles=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/puzzles.json'),'utf8')).filter((x,i)=>i%35===0).slice(0,300).map(x=>[x[1],x[2].split(' ')])
  for(const coach of ['erna','fridolin','gustav','theo','irina']){const {p,errors}=await open(coach);try{
-  const R=await p.evaluate(({puzzles,coach})=>{
-   const bad=[],kinds=new Set,end='Und jetzt?',ok=t=>{const L=vlFind(coach,t+' '+end);return L.at(-1)===vlKey(coach,end)};let n=0
-   for(const [fen,m] of puzzles){
-    const g=new Chess(fen);if(!mvUci(g,m[0]))continue
-    const f0=g.fen(),all=g.moves({verbose:true}).filter(x=>x.from+x.to!==m[1].slice(0,4)),x=all[(n*7)%all.length];if(!x)continue
-    g.move(x);const f1=g.fen(),re=g.moves({verbose:true}),cap=re.find(y=>y.captured)||re.find(y=>/[+#]/.test(y.san))||re[0];g.undo()
-    for(const mate of [false,true,null]){ // null: unsicher bewertet, dann steht vorn nur der Zug
-     Object.assign(GV,{loaded:true,fens:[f0,f1],san:[x.san],uci:[x.from+x.to+(x.promotion||'')],my:f0.split(' ')[1],myKnown:true,op:null,cls:[{k:mate?'mmate':'blun',unsure:mate===null}],an:[{best:m[1],pv:m.slice(1),cp:300,mate:null,src:'Stockfish',depth:16},cap?{best:cap.from+cap.to+(cap.promotion||''),pv:[],cp:-300,mate:null,src:'Stockfish',depth:16}:{best:null,src:'keine',cp:0,mate:null}]})
-     const c=mate===null?reviewLesson(0):autoComment(0),t=[c.kurz,c.folge,c.warum].map(zAnrede).filter(Boolean).join('\n');n++;if(!ok(t))bad.push(t);if(coach==='fridolin'&&/\b(du|dich|dir|dein\w*)\b/i.test(t))bad.push('Du: '+t)
-     vlNorm(t).split(/(?<=[.!?])\s/).forEach(s=>kinds.add(s))
-    }}
-   return{n,bad:bad.slice(0,5),k:kinds.size}
-  },{puzzles,coach})
+  const R=await p.evaluate(stellungen,{puzzles:AUFGABEN,coach})
   // Jede Schreibweise eines Zugs, dazu ein echter Fehler von Anfang bis Ende.
   const Z=await p.evaluate(who=>['Dein Fehler: 23. Sg7.','Dein Fehler: 5… Tad8.','Dein Fehler: 10. e4.','Dein Fehler: 10. exd5+.','Dein Fehler: 40. gxh8=D#.','Dein Fehler: 8… O-O-O.','Damit greifst du an: Turm auf e8, König auf g8.','Damit kontrollierst du ein wichtiges Feld in der Mitte: d4.'].map(t=>vlFind(who,zAnrede(t)).slice(1)),coach)
   assert.deepEqual(Z.map(x=>x.map(id=>SAGT[id].replace(/^Ha /,'H ')).join(' ')),['Springer, G sieben.','Turm, D acht.','Bauer, E vier.','Bauer schlägt, D fünf. Schach.','Bauer schlägt, H acht. wird Dame. Matt.','Lange Rochade.','Turm, E acht. König, G acht.','D vier.'],coach)
@@ -55,3 +57,4 @@ module.exports=async function analysestimmen(browser){
  {const {p,heard}=await open('erna',{voices:'0',sound:'1'});try{await p.evaluate(require('./review-fixture.cjs'));await p.locator('#zgo').click();await p.waitForTimeout(300);assert.deepEqual(heard,[])}finally{await p.close()}}
  console.log('PASS: Stimmen in der Analyse: jeder Satz aus 300 Stellungen, Fridolin siezt, Ablauf, Schweigen und Abschalten')
 }
+Object.assign(module.exports,{stellungen,AUFGABEN})
