@@ -5499,6 +5499,468 @@ irina: [coolly] Richtig! Der Gegner antwortet …
 [irina-k51843b2d]
 irina: [coolly] Und jetzt?
 
+[gustav-kdfc2e3ca]
+gustav: Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
+
+[gustav-k3be67545]
+gustav: Tipp: Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?
+
+[gustav-kc9fde4e5]
+gustav: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[gustav-ke0c0f610]
+gustav: Tipp: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[gustav-ked4e0ba4]
+gustav: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[gustav-k3fdaa393]
+gustav: Tipp: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[gustav-kaf40eb1c]
+gustav: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[gustav-k373274ff]
+gustav: Tipp: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[gustav-k8e8d716d]
+gustav: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[gustav-k078439f4]
+gustav: Tipp: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[gustav-k500d0a66]
+gustav: Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.
+
+[gustav-kdd536db3]
+gustav: Tipp: Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.
+
+[gustav-k14ed8d82]
+gustav: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[gustav-k2e88bd1d]
+gustav: Tipp: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[gustav-ke54f3fcb]
+gustav: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[gustav-kc8432334]
+gustav: Tipp: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[gustav-k0f807bb0]
+gustav: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[gustav-ka3340099]
+gustav: Tipp: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[gustav-k40079f1b]
+gustav: Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.
+
+[gustav-k64986c4a]
+gustav: Tipp: Prüfe zuerst, welche Felder Mira angreift. Lass deine Figuren den Weg sichern.
+
+[gustav-ke3a3050c]
+gustav: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[gustav-k54d6a9f7]
+gustav: Tipp: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[gustav-k09d6c33c]
+gustav: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[gustav-kcd8d3e99]
+gustav: Tipp: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[gustav-k88c1ee2d]
+gustav: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[gustav-k9fdb294c]
+gustav: Tipp: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[gustav-k26a955b6]
+gustav: Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.
+
+[gustav-kc7f243bd]
+gustav: Tipp: Tausche gleichwertige Figuren, wenn dein Vorteil dabei erhalten bleibt. Achte am Ende auf Patt.
+
+[gustav-k11d9f113]
+gustav: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[gustav-k4c835f96]
+gustav: Tipp: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[gustav-k48c98bd5]
+gustav: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[gustav-k731283f6]
+gustav: Tipp: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[gustav-k85198c1b]
+gustav: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[gustav-k2797ec62]
+gustav: Tipp: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[gustav-k5aa00ed9]
+gustav: Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.
+
+[gustav-k4192910b]
+gustav: Tipp: Schau vor jedem Zug, wo dein Schatten als Nächstes Schach geben könnte.
+
+[gustav-k44c15f86]
+gustav: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[gustav-kf1b0f1e1]
+gustav: Tipp: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[gustav-ke66b87ff]
+gustav: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[gustav-kaaa95cd6]
+gustav: Tipp: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[gustav-k2bd86a1a]
+gustav: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[gustav-kfa205fb3]
+gustav: Tipp: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[gustav-kbd99f741]
+gustav: Hol alle Kuchenstücke. Nimm den kürzesten Weg.
+
+[gustav-k3452b840]
+gustav: Tipp: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[gustav-k4a685153]
+gustav: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[gustav-k3fecfe7a]
+gustav: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[gustav-k4941106f]
+gustav: Tipp: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[gustav-k79f54f56]
+gustav: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[gustav-k2b4a50ef]
+gustav: Tipp: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[gustav-k9e6d98db]
+gustav: Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+[gustav-k538fce39]
+gustav: Tipp: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[gustav-k07454e64]
+gustav: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[gustav-k4f7d6425]
+gustav: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[gustav-k3246660e]
+gustav: Tipp: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[gustav-k53c6b7ae]
+gustav: König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+[gustav-kf168f6d7]
+gustav: Tipp: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[gustav-k8b828e44]
+gustav: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[gustav-kb9191996]
+gustav: Du sammelst nur die gelben Bärchen. Die roten versperren dir den Weg. Wer zuerst fertig ist, gewinnt.
+
+[gustav-k1fd2d955]
+gustav: Tipp: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[gustav-kc8600552]
+gustav: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[gustav-k411b5e1a]
+gustav: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[gustav-kd1829daf]
+gustav: Tipp: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[gustav-k4081933c]
+gustav: Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.
+
+[gustav-k95c153c6]
+gustav: Tipp: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[gustav-k374c38ff]
+gustav: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[gustav-k14afd87c]
+gustav: Dame gegen Dame: Wer nascht mehr? Steh nie dort, wo die andere dich schlagen kann.
+
+[gustav-kd546d6bc]
+gustav: Tipp: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[gustav-k36f0792f]
+gustav: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[gustav-k92791216]
+gustav: Deine zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.
+
+[gustav-k8ce95a48]
+gustav: Tipp: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[gustav-k31aff431]
+gustav: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[gustav-k26d3b305]
+gustav: Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.
+
+[gustav-k65a1cc79]
+gustav: Tipp: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[gustav-kd4c4c5ac]
+gustav: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[gustav-k0f4ed861]
+gustav: Überleg zuerst, was dein Gegner vorhat.
+
+[gustav-kc4b68518]
+gustav: Tipp: Überleg zuerst, was dein Gegner vorhat.
+
+[gustav-k64763ffc]
+gustav: Sperre den König mit deiner Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
+
+[gustav-k4bc5030a]
+gustav: Tipp: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[gustav-k63210e3b]
+gustav: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[gustav-k6ca93db7]
+gustav: Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+[gustav-k9ad2f35a]
+gustav: Tipp: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[gustav-k338f187d]
+gustav: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[gustav-k5da0e3a2]
+gustav: Bring einen deiner acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.
+
+[gustav-k14cd97e5]
+gustav: Tipp: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[gustav-k0a6c1904]
+gustav: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[gustav-k86d6b620]
+gustav: Deine Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperre ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+[gustav-kc7da70d0]
+gustav: Tipp: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[gustav-k0a8ff0f1]
+gustav: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[gustav-k93707515]
+gustav: Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.
+
+[gustav-k3cdb77ab]
+gustav: Tipp: Manchmal muss eine Figur erst zur Seite gehen.
+
+[gustav-kbe634742]
+gustav: Manchmal muss eine Figur erst zur Seite gehen.
+
+[gustav-kbf07a829]
+gustav: Halte mit deinen zwei Türmen acht Bauern auf. Kommt einer unten an, hast du verloren.
+
+[gustav-kb917fcfa]
+gustav: Tipp: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[gustav-k29138935]
+gustav: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[gustav-k2cf151e6]
+gustav: Weiß und Schwarz tauschen die Seiten. Du ziehst beide Farben, geschlagen wird nicht.
+
+[gustav-k348ce68d]
+gustav: Tipp: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[gustav-k53264fe8]
+gustav: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[gustav-k494aa08b]
+gustav: Tipp: Eine Null hilft auch: Dort greift niemand an.
+
+[gustav-kdb22624c]
+gustav: Eine Null hilft auch: Dort greift niemand an.
+
+[gustav-kc13ffa56]
+gustav: Tipp: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[gustav-kf397152d]
+gustav: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[gustav-kf8e3b74b]
+gustav: Tipp: Fang am Rand an und lass in jeder Reihe Platz.
+
+[gustav-k5024b51a]
+gustav: Fang am Rand an und lass in jeder Reihe Platz.
+
+[gustav-kbab479fd]
+gustav: Tipp: In der Mitte sieht eine Figur am meisten.
+
+[gustav-k7058eff2]
+gustav: In der Mitte sieht eine Figur am meisten.
+
+[gustav-k102b2aef]
+zeigt: Auf dem Feld sind Figuren versteckt: #. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+gustav: Auf dem Feld sind Figuren versteckt. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+
+[gustav-kfda607aa]
+gustav: Zieh mit dem Springer über das Feld und betritt jedes genau einmal. Wo du warst, darfst du nicht mehr hin.
+
+[gustav-k4b3c4443]
+zeigt: Stell # Figuren auf: #. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+gustav: Stell alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[gustav-k2a6ffa8b]
+zeigt: Stell # Figuren auf: #. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+gustav: Stell alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[gustav-k422990ac]
+zeigt: Vorsicht: Auf # kann # dich schlagen.
+gustav: Vorsicht, da kann man dich schlagen!
+
+[gustav-k9da86ccc]
+zeigt: Alles weg in # Zügen. Kürzer geht es nicht!
+gustav: Alles weg. Kürzer geht es nicht!
+
+[gustav-k6c3aa870]
+zeigt: Alles weg in # Zügen. Es geht auch in #. Findest du den Weg?
+gustav: Alles weg. Es geht noch kürzer. Findest du den Weg?
+
+[gustav-k34aa40b0]
+zeigt: Gefangen! # hat keine Figur mehr.
+gustav: Gefangen! Die andere Seite hat keine Figur mehr.
+
+[gustav-k4adf3542]
+gustav: Geschafft! Du hast deine Bärchen zuerst beisammen.
+
+[gustav-kf6e2d6c0]
+zeigt: Gewonnen, # zu #!
+gustav: Gewonnen!
+
+[gustav-k96689469]
+gustav: Den zweiten Stern gibt es ab zwei Bärchen Vorsprung.
+
+[gustav-k99d01efd]
+zeigt: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner (ab 900).
+gustav: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner.
+
+[gustav-k2b31945f]
+zeigt: # hat dich geschlagen. Schau vor jedem Zug, wohin # ziehen kann.
+gustav: Du wurdest geschlagen. Schau vor jedem Zug, wohin die andere Figur ziehen kann.
+
+[gustav-k28909f6f]
+zeigt: # war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+gustav: Die andere Seite war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+
+[gustav-kfc1f038a]
+gustav: Das war Ernas schwerster Kuchen.
+
+[gustav-k5b45be78]
+gustav: Das war die schwerste Aufgabe.
+
+[gustav-k5f4250a1]
+zeigt: Als Nächstes wartet # (≈ #).
+gustav: Der Nächste wartet schon.
+
+[gustav-kce289d2b]
+gustav: Stärker wird es nicht: Du hast alle besiegt.
+
+[gustav-kcd5f92e8]
+zeigt: Alle gefunden, mit # Fragen!
+gustav: Alle gefunden!
+
+[gustav-kcaa61785]
+gustav: Einmal rundherum! Kein Feld ausgelassen.
+
+[gustav-kb076ad80]
+gustav: Friede auf dem Brett! Niemand greift jemanden an.
+
+[gustav-kf3a5391f]
+gustav: Alles bewacht! Kein Feld ist frei.
+
+[gustav-k6a63f0a3]
+zeigt: Sackgasse. Noch # Felder fehlen. Versuch es noch einmal von vorn.
+gustav: Sackgasse. Ein paar Felder fehlen noch. Versuch es noch einmal von vorn.
+
+[gustav-k19591427]
+gustav: Es stehen schon alle da. Tippe eine Figur an, um sie wegzunehmen.
+
+[gustav-kb0296ecc]
+gustav: Im Ziel! Dein König war schneller.
+
+[gustav-kfbaf9bd3]
+zeigt: Der König von # war zuerst im Ziel.
+gustav: Der andere König war zuerst im Ziel.
+
+[gustav-kb16849d7]
+gustav: Gefangen! Der König hat kein Feld mehr.
+
+[gustav-kcea5a5e2]
+gustav: Der König ist entwischt. Halte mehr Abstand mit der Dame.
+
+[gustav-k3db4e235]
+gustav: Durch! Dein Bauer hat die letzte Reihe erreicht.
+
+[gustav-k7d9449af]
+gustav: Der Turm hat deine Bauern gestoppt. Lass sie einander decken.
+
+[gustav-k03ab56bc]
+gustav: Geschafft! Deine Türme haben alle Bauern gestoppt.
+
+[gustav-k403d8918]
+gustav: Ein Bauer ist durchgekommen. Achte zuerst auf den vordersten.
+
+[gustav-kc1ad4c03]
+gustav: Der Wolf sitzt fest. Gut zusammengehalten!
+
+[gustav-k9c494906]
+gustav: Der Wolf ist vorbei. Lass keine Lücke zwischen den Schafen.
+
+[gustav-ke2d7718a]
+gustav: Du bist Weiß und beginnst.
+
+[gustav-k1bdde330]
+gustav: Du bist Weiß – würfle für deinen ersten Zug.
+
+[gustav-ke3c2aa5c]
+gustav: Erst würfeln – unten auf „Würfeln“ tippen.
+
+[gustav-k7ec473ba]
+gustav: Mit dieser Figur geht kein Zug – du setzt aus.
+
+[gustav-ke9b85367]
+gustav: Du stehst im Schach: Diesmal darfst du jede Figur ziehen.
+
+[gustav-k38c3eac1]
+gustav: Remis – keiner kam durch. Noch eine Runde?
+
+[gustav-kd1f81fed]
+zeigt: Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!
+gustav: Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!
+
+[gustav-k006c9787]
+zeigt: Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+gustav: Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+
+[gustav-k59981208]
+zeigt: Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+gustav: Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+
 [erna-kf0eee434]
 erna: [warmly] Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
 
@@ -5960,6 +6422,468 @@ erna: [warmly] Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb i
 [erna-k8aefde9a]
 zeigt: Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
 erna: [warmly] Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+
+[theo-kd660d932]
+theo: Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
+
+[theo-kfdd0694d]
+theo: Tipp: Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?
+
+[theo-k5b6b6b3d]
+theo: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[theo-k9b86f4a8]
+theo: Tipp: Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+[theo-k3d03bd5c]
+theo: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[theo-k9ea413eb]
+theo: Tipp: Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+[theo-k29c64834]
+theo: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[theo-k9c62f577]
+theo: Tipp: Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+[theo-k5399b955]
+theo: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[theo-k5ac2de3c]
+theo: Tipp: Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+[theo-k64b36a2e]
+theo: Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.
+
+[theo-ka6dfff9b]
+theo: Tipp: Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.
+
+[theo-k4a6b62fa]
+theo: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[theo-kb1bfb495]
+theo: Tipp: Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+[theo-kce138f93]
+theo: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[theo-k6132a95c]
+theo: Tipp: Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+[theo-k0a60b2a8]
+theo: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[theo-kc8c317d1]
+theo: Tipp: Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+[theo-ka67559b3]
+theo: Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.
+
+[theo-k604879d2]
+theo: Tipp: Prüfe zuerst, welche Felder Mira angreift. Lass deine Figuren den Weg sichern.
+
+[theo-ke9e6f794]
+theo: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[theo-k84a82fff]
+theo: Tipp: Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.
+
+[theo-k544b6bc4]
+theo: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[theo-kf82bfd01]
+theo: Tipp: Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.
+
+[theo-k5c1b95a5]
+theo: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[theo-kfb1a4a24]
+theo: Tipp: Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.
+
+[theo-k4a41baee]
+theo: Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.
+
+[theo-k3bdd8545]
+theo: Tipp: Tausche gleichwertige Figuren, wenn dein Vorteil dabei erhalten bleibt. Achte am Ende auf Patt.
+
+[theo-kcbea729b]
+theo: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[theo-ka95b863e]
+theo: Tipp: Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.
+
+[theo-k051183ed]
+theo: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[theo-ka6777e6e]
+theo: Tipp: Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.
+
+[theo-kb4951f43]
+theo: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[theo-k16f1542a]
+theo: Tipp: Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.
+
+[theo-kabb9d801]
+theo: Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.
+
+[theo-k25326d83]
+theo: Tipp: Schau vor jedem Zug, wo dein Schatten als Nächstes Schach geben könnte.
+
+[theo-k03ab5dde]
+theo: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[theo-ka2311679]
+theo: Tipp: Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.
+
+[theo-k4fefbfb7]
+theo: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[theo-kcc9f064e]
+theo: Tipp: Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.
+
+[theo-k61ceda52]
+theo: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[theo-k761e0c0b]
+theo: Tipp: Frag dich bei jedem gegnerischen Zug: Was droht jetzt?
+
+[theo-k5531b049]
+theo: Hol alle Kuchenstücke. Nimm den kürzesten Weg.
+
+[theo-k44a6b448]
+theo: Tipp: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[theo-kb464a89b]
+theo: Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.
+
+[theo-k7770f972]
+theo: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[theo-ke6ebef27]
+theo: Tipp: Zähle: Bei welchem Stück bist du schneller als der andere?
+
+[theo-k32a9c8ce]
+theo: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[theo-k3af0c1a7]
+theo: Tipp: Plan vom letzten Stück rückwärts. So siehst du die beste Reihenfolge.
+
+[theo-k93ea63a3]
+theo: Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+[theo-k080b4401]
+theo: Tipp: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[theo-kccdc0b4c]
+theo: Ein Springer wechselt bei jedem Zug die Feldfarbe.
+
+[theo-k7763da6d]
+theo: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[theo-kc40de9b6]
+theo: Tipp: Frag dich vor jedem Zug: Kann ich dort geschlagen werden?
+
+[theo-k42d7a0f6]
+theo: König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+[theo-kc5a293cf]
+theo: Tipp: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[theo-kcea10dfc]
+theo: Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.
+
+[theo-kaea1b11e]
+theo: Du sammelst nur die gelben Bärchen. Die roten versperren dir den Weg. Wer zuerst fertig ist, gewinnt.
+
+[theo-k0d9f114d]
+theo: Tipp: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[theo-k02ceff6a]
+theo: Zähle die Schritte zu jedem Bärchen, bevor du losgehst.
+
+[theo-k4bd98162]
+theo: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[theo-k1e422a17]
+theo: Tipp: Die fremden Bärchen sind wie eine Mauer. Such den Weg außen herum.
+
+[theo-k54dcc304]
+theo: Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.
+
+[theo-k660e779e]
+theo: Tipp: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[theo-k8e804a57]
+theo: Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.
+
+[theo-k2dc0b0f4]
+theo: Dame gegen Dame: Wer nascht mehr? Steh nie dort, wo die andere dich schlagen kann.
+
+[theo-k03c28f24]
+theo: Tipp: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[theo-k000dcfd7]
+theo: Die Dame zieht gerade und schräg. Vergiss die Schrägen nicht.
+
+[theo-k2b2b319e]
+theo: Deine zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.
+
+[theo-k3ef12c10]
+theo: Tipp: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[theo-kaea57cb9]
+theo: Deck einen Turm mit dem anderen. Dann traut sich die Dame nicht heran.
+
+[theo-kdd2dc52d]
+theo: Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.
+
+[theo-k95e83a01]
+theo: Tipp: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[theo-kd4ac4694]
+theo: Geradeaus reicht nicht. Stell dich so, dass der andere König ausweichen muss.
+
+[theo-k3cec45f9]
+theo: Überleg zuerst, was dein Gegner vorhat.
+
+[theo-k28638bd0]
+theo: Tipp: Überleg zuerst, was dein Gegner vorhat.
+
+[theo-k21f47b34]
+theo: Sperre den König mit deiner Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.
+
+[theo-k45355772]
+theo: Tipp: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[theo-k4603d343]
+theo: Nimm ihm zuerst eine ganze Reihe weg und komm ihm nicht zu nahe.
+
+[theo-k0540c4ff]
+theo: Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+[theo-k81e62052]
+theo: Tipp: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[theo-k62944395]
+theo: Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.
+
+[theo-k539b78fa]
+theo: Bring einen deiner acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.
+
+[theo-k68ac560d]
+theo: Tipp: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[theo-kc8e09f6c]
+theo: Bauern, die einander decken, kann der Turm nicht einfach schlagen.
+
+[theo-k2ca35bb8]
+theo: Deine Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperre ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+[theo-k89361948]
+theo: Tipp: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[theo-k591a61a9]
+theo: Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.
+
+[theo-k8dd70f8d]
+theo: Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.
+
+[theo-k5a500e63]
+theo: Tipp: Manchmal muss eine Figur erst zur Seite gehen.
+
+[theo-kbcfbc59a]
+theo: Manchmal muss eine Figur erst zur Seite gehen.
+
+[theo-k8fa12401]
+theo: Halte mit deinen zwei Türmen acht Bauern auf. Kommt einer unten an, hast du verloren.
+
+[theo-ke47e82c2]
+theo: Tipp: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[theo-kfc4a155d]
+theo: Greif von der Seite oder von hinten an und bring keinen Turm in Gefahr.
+
+[theo-kda72bf5e]
+theo: Weiß und Schwarz tauschen die Seiten. Du ziehst beide Farben, geschlagen wird nicht.
+
+[theo-kf781dec5]
+theo: Tipp: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[theo-kdc89e700]
+theo: Lass alle im Kreis laufen, dann steht sich niemand im Weg.
+
+[theo-ke789adf3]
+theo: Tipp: Eine Null hilft auch: Dort greift niemand an.
+
+[theo-kf6d58634]
+theo: Eine Null hilft auch: Dort greift niemand an.
+
+[theo-k571158fe]
+theo: Tipp: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[theo-k78407055]
+theo: Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.
+
+[theo-k4f974fc3]
+theo: Tipp: Fang am Rand an und lass in jeder Reihe Platz.
+
+[theo-kc76b75f2]
+theo: Fang am Rand an und lass in jeder Reihe Platz.
+
+[theo-k010bf365]
+theo: Tipp: In der Mitte sieht eine Figur am meisten.
+
+[theo-k43d7b5da]
+theo: In der Mitte sieht eine Figur am meisten.
+
+[theo-k12cbb587]
+zeigt: Auf dem Feld sind Figuren versteckt: #. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+theo: Auf dem Feld sind Figuren versteckt. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+
+[theo-k260b7f92]
+theo: Zieh mit dem Springer über das Feld und betritt jedes genau einmal. Wo du warst, darfst du nicht mehr hin.
+
+[theo-k5743857b]
+zeigt: Stell # Figuren auf: #. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+theo: Stell alle Figuren auf. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[theo-kb3e86ac3]
+zeigt: Stell # Figuren auf: #. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+theo: Stell alle Figuren auf. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+[theo-kbe7ef064]
+zeigt: Vorsicht: Auf # kann # dich schlagen.
+theo: Vorsicht, da kann man dich schlagen!
+
+[theo-kf5e4d684]
+zeigt: Alles weg in # Zügen. Kürzer geht es nicht!
+theo: Alles weg. Kürzer geht es nicht!
+
+[theo-kb18f83e8]
+zeigt: Alles weg in # Zügen. Es geht auch in #. Findest du den Weg?
+theo: Alles weg. Es geht noch kürzer. Findest du den Weg?
+
+[theo-k17cd0a78]
+zeigt: Gefangen! # hat keine Figur mehr.
+theo: Gefangen! Die andere Seite hat keine Figur mehr.
+
+[theo-kae810baa]
+theo: Geschafft! Du hast deine Bärchen zuerst beisammen.
+
+[theo-k54b10b28]
+zeigt: Gewonnen, # zu #!
+theo: Gewonnen!
+
+[theo-kc095b181]
+theo: Den zweiten Stern gibt es ab zwei Bärchen Vorsprung.
+
+[theo-k6253e335]
+zeigt: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner (ab 900).
+theo: Den dritten Stern gibt es dafür gegen einen stärkeren Gegner.
+
+[theo-k1697cd87]
+zeigt: # hat dich geschlagen. Schau vor jedem Zug, wohin # ziehen kann.
+theo: Du wurdest geschlagen. Schau vor jedem Zug, wohin die andere Figur ziehen kann.
+
+[theo-k143c9807]
+zeigt: # war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+theo: Die andere Seite war diesmal schneller. Zähle, wer welches Stück zuerst erreicht.
+
+[theo-k06df7962]
+theo: Das war Ernas schwerster Kuchen.
+
+[theo-k62dcb4a0]
+theo: Das war die schwerste Aufgabe.
+
+[theo-k56510149]
+zeigt: Als Nächstes wartet # (≈ #).
+theo: Der Nächste wartet schon.
+
+[theo-kfd5442a3]
+theo: Stärker wird es nicht: Du hast alle besiegt.
+
+[theo-k7077da40]
+zeigt: Alle gefunden, mit # Fragen!
+theo: Alle gefunden!
+
+[theo-ke204ecfd]
+theo: Einmal rundherum! Kein Feld ausgelassen.
+
+[theo-kd42406b8]
+theo: Friede auf dem Brett! Niemand greift jemanden an.
+
+[theo-kd8c83357]
+theo: Alles bewacht! Kein Feld ist frei.
+
+[theo-kdeb3ecdb]
+zeigt: Sackgasse. Noch # Felder fehlen. Versuch es noch einmal von vorn.
+theo: Sackgasse. Ein paar Felder fehlen noch. Versuch es noch einmal von vorn.
+
+[theo-ka09f0def]
+theo: Es stehen schon alle da. Tippe eine Figur an, um sie wegzunehmen.
+
+[theo-k6a090f64]
+theo: Im Ziel! Dein König war schneller.
+
+[theo-k954d3e8b]
+zeigt: Der König von # war zuerst im Ziel.
+theo: Der andere König war zuerst im Ziel.
+
+[theo-k07c02f9f]
+theo: Gefangen! Der König hat kein Feld mehr.
+
+[theo-kb52fa3ea]
+theo: Der König ist entwischt. Halte mehr Abstand mit der Dame.
+
+[theo-ka26619ad]
+theo: Durch! Dein Bauer hat die letzte Reihe erreicht.
+
+[theo-ke21154e7]
+theo: Der Turm hat deine Bauern gestoppt. Lass sie einander decken.
+
+[theo-k8c752a44]
+theo: Geschafft! Deine Türme haben alle Bauern gestoppt.
+
+[theo-k70b5ef40]
+theo: Ein Bauer ist durchgekommen. Achte zuerst auf den vordersten.
+
+[theo-k2e60f4fb]
+theo: Der Wolf sitzt fest. Gut zusammengehalten!
+
+[theo-k85ca536e]
+theo: Der Wolf ist vorbei. Lass keine Lücke zwischen den Schafen.
+
+[theo-k5da12172]
+theo: Du bist Weiß und beginnst.
+
+[theo-k983525d8]
+theo: Du bist Weiß – würfle für deinen ersten Zug.
+
+[theo-ka40bc624]
+theo: Erst würfeln – unten auf „Würfeln“ tippen.
+
+[theo-kc53ca1e2]
+theo: Mit dieser Figur geht kein Zug – du setzt aus.
+
+[theo-k3d950d0f]
+theo: Du stehst im Schach: Diesmal darfst du jede Figur ziehen.
+
+[theo-kafbfffd9]
+theo: Remis – keiner kam durch. Noch eine Runde?
+
+[theo-k4961e275]
+zeigt: Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!
+theo: Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!
+
+[theo-kf24e594f]
+zeigt: Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+theo: Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!
+
+[theo-kc7774aa0]
+zeigt: Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
+theo: Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!
 
 [gustav-kcd148186]
 gustav: Weiß besetzt das Zentrum.

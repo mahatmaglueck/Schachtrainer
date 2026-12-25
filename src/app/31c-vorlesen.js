@@ -13,8 +13,15 @@ const VL={au:null,k:null,id:null}
 function vlOutcome(s,result){return s.outOther&&['loss','draw'].includes(result)?'outOther':s.task.need==='face'&&result==='loss'?'outLose':'out'}
 // Prolog: Seite → erzählte Absätze. Der Rundgang durch die App ist nicht aufgenommen.
 const VL_PRO={pro1:2,pro2:1,pro5:1,pro6:2}
+// Mehrere Minispiele erzählen dieselbe Geschichte. Sie ist einmal aufgenommen, unter dem ersten von ihnen.
+// Mit seiner ersten Zeile begrüßt der Gegner dich auch am Brett, die Aufnahme gibt es also schon dort.
+function vlMini(k,x){
+ const d=MG[k]
+ if(x===1&&d.na&&!d.na.solo)return vlKey(vlWho(d.opp),mgT(d.line))
+ return (x>1?Object.keys(MG).find(j=>MG[j].story[x-2]&&mgT(MG[j].story[x-2])===mgT(d.story[x-2])):k)+'-'+x
+}
 function vlButton(k){
- const s=hjStep(k),ids=MG[k]?['1',...MG[k].story.map((_,i)=>i+2),'say'].map(x=>k+'-'+x):VL_PRO[k]?Array.from({length:VL_PRO[k]},(_,i)=>k+'-'+(i+1)):s?[...s.story.map((_,i)=>i+1),...Object.keys(VL_END).filter(e=>s[e]).map(e=>VL_END[e]),'say'].map(x=>k+'-'+x):[]
+ const s=hjStep(k),ids=MG[k]?[...(MG[k].line?[1]:[]),...MG[k].story.map((_,i)=>i+2),'say'].map(x=>vlMini(k,x)):VL_PRO[k]?Array.from({length:VL_PRO[k]},(_,i)=>k+'-'+(i+1)):s?[...s.story.map((_,i)=>i+1),...Object.keys(VL_END).filter(e=>s[e]).map(e=>VL_END[e]),'say'].map(x=>k+'-'+x):[]
  if(!HJ_DE()||!window.__NC?.audio||!ids.length)return ''
  if(ids.every(id=>VL_FILES[id]))return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`
  // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
