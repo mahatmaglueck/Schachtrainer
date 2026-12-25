@@ -1,7 +1,7 @@
 /* ================= Reise: Reihen unter der Karte =================
    Hauptgeschichte (Kapitel, am Ende das Tagebuch) · Saison (alles, was nur eine Zeit lang da ist) · Minispiele.
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Ein geöffnetes Kapitel zeigt nur seine eigenen Minispiele.
-   Reihenfolge der Saison: Episode des Tages → Quest der Woche → Nur kurz (kürzeste Restzeit) → Jahreszeit → Bald verfügbar.
+   Reihenfolge der Saison: Episode des Tages → Quest der Woche → Nur kurz (kürzeste Restzeit) → Jahreszeit → Bald verfügbar → Gustavs Narrenkalender.
    Fortschritt bleibt, wo er war: HJ.s.done, HJ.s.mg (Sterne, Lesestatus seen). Kein zweiter Speicher. */
 // Rivalen warten unter Spielen → Bots (47-rivalen.js), nicht in der Reise.
 const NB_ORDER=['short','season','mini','soon'];
@@ -49,7 +49,11 @@ function jrChapters(){
 }
 function jrSeason(){
  const out=stgCur()>=2?epTasks().map(e=>({id:'ep-'+e.kind,art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,epSize(e)),m:epSize(e)}),go:()=>epRead(e)})):[]
- return out.concat(nbItems().filter(e=>e.kind!=='mini').map(nbCard))
+ // Am Ende immer der ganze Kalender mit allen Tagen und gesammelten Stickern, so wie das Tagebuch am Ende der Hauptgeschichte
+ const album={id:'calendar',art:{face:'gustav'},t:stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']),r:T('today.of',{n:HNAR.filter(narHave).length,m:HNAR.length}),
+  // Nur angesehen und zurück: nichts zu merken. Wer ein Blatt öffnet, kommt später wieder zu dieser Karte.
+  go:()=>narAlbum(()=>setTimeout(()=>{if(view==='held'&&!HJ.open)delete JR.at['']},0))}
+ return out.concat(nbItems().filter(e=>e.kind!=='mini').map(nbCard),album)
 }
 const jrMinis=chId=>nbItems(chId).filter(e=>e.kind==='mini').map(nbCard)
 function jrShelves(el,groups){

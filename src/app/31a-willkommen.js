@@ -31,11 +31,13 @@ function welOpen(step='ask',arg=''){
    body.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>b.dataset.from==='new'?w.__close():steps[b.dataset.from]())
   },
   lichess(msg=''){
+   // Nach dem Zurücksetzen ist das Konto noch verbunden: nicht noch einmal anmelden
+   if(!msg&&L.names?.lichess)return steps.done('lichess')
    show(`<p>${esc(T('li.why'))}</p>`+note,[back,[T('li.on'),()=>liStart('start'),true]])
    welSay(msg)
   },
   chesscom(){
-   show(`<p>${esc(T('wel.cc.t'))}</p><label for="welName">Chess.com</label><input id="welName" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(trRaw('Benutzername'))}">`+note,[back,[trRaw('Weiter'),save,true]],'#welName')
+   show(`<p>${esc(T('wel.cc.t'))}</p><label for="welName">Chess.com</label><input id="welName" value="${esc(L.names?.chesscom||'')}" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(trRaw('Benutzername'))}">`+note,[back,[trRaw('Weiter'),save,true]],'#welName')
    $('welName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();save()}}
   },
   other(){show(`<p>${esc(T('wel.duo.t'))}</p><p class="hint">${esc(T('wel.pgn'))}</p>`,[back,[T('start.go'),()=>probe('other'),true]])},

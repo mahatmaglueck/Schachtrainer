@@ -27,7 +27,7 @@ module.exports=async function journey(browser,out){
    assert.deepEqual(await p.locator('#hview .tdGroup').evaluateAll(g=>g.map(x=>x.id)),['jrChapters','jrSpecial','jrSide'])
    assert.deepEqual(await ids('jrChapters'),['ch-dorf','ch-bruecke','ch-festung','ch-gewitter','diary'],'Offene Kapitel, das nächste verschlossene, am Ende das Tagebuch')
    assert.deepEqual(await p.locator('#jrChapters .tdCard').evaluateAll(c=>c.map(x=>[x.classList.contains('done'),x.disabled])),[[true,false],[true,false],[false,false],[false,true],[false,false]])
-   assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-neujahr','ev-winter','soon-quak'],'Alles auf Zeit steht in der Saison')
+   assert.deepEqual(await ids('jrSpecial'),['ep-episode','ev-neujahr','ev-winter','soon-quak','calendar'],'Alles auf Zeit steht in der Saison, am Ende der ganze Kalender')
    assert.deepEqual(await ids('jrSide'),['mini-bauern','mini-kuchen','mini-baeren','mini-koenig','mini-lauf','mini-kaefig','mini-mauer','mini-suche','mini-wuerfel','mini-meins','mini-turm','mini-herde','mini-schafe','mini-platz','mini-reise','mini-huegel','mini-dame','mini-zwei','mini-jagd','mini-tausch','mini-frieden','mini-wache','mini-ueberleben','mini-vorteil'])
    assert.equal(await p.locator('#hjAtlas .detail,#hjAtlas .atlasGo').count(),0);assert.equal(await p.locator('#hview .btn.pri:visible').count(),0)
    if(lang==='de')assert.deepEqual([await card('mini-bauern').locator('small').innerText(),await p.locator('#jrChapters .tdGroupH small').innerText()],['2 von 3 Sternen','2 von 8'])
@@ -55,13 +55,14 @@ module.exports=async function journey(browser,out){
    await p.evaluate(y=>{window.__y=y},outer);await p.locator('#hjback').click();await same('ch-dorf')
    // Erststart: Zurück verbraucht die Geschichte nicht
    await mark();await card('mini-wuerfel').click();await p.locator('#mgIntro').waitFor();await p.locator('#hjback').click();await same('mini-wuerfel');assert.equal(await p.evaluate(()=>!!HJ.s.mg.wuerfel),false)
+   // 4 · Gustavs Kalender: letzte Karte der Saison, eine Seite mit allen Tagen, zurück zur Karte
+   await card('calendar').scrollIntoViewIfNeeded();await mark();await card('calendar').click();assert.equal(await windows(),0);assert.ok(await p.locator('#narw .nart').first().isVisible());assert.equal(await p.locator('#narw .nart').count(),await p.evaluate(()=>HNAR.length));await p.locator('#narw .pgBack').click();await same('calendar')
    // 5 · Nachladen lässt Fokus und Reihen stehen
    await card('mini-vorteil').focus();const left=await p.locator('#jrSide .tdShelf').evaluate(e=>e.scrollLeft);await p.waitForTimeout(60);await p.evaluate(()=>hjRender())
    assert.equal(await focus(),'mini-vorteil');assert.ok(Math.abs(await p.locator('#jrSide .tdShelf').evaluate(e=>e.scrollLeft)-left)<=1,'Stand der Reihe bei '+at)
    // 6 · Tagebuch: letzte Karte der Hauptgeschichte. Szenen und Figurenbild sind Seiten, Zurück führt zur Karte.
    await card('diary').scrollIntoViewIfNeeded();await mark();await card('diary').click();const back=await p.evaluate(()=>window.__y);assert.equal(await p.evaluate(()=>scrollY),0);assert.deepEqual(await bad(),[],'Tagebuch bei '+at);assert.equal(await p.locator('#hview .tdGroup').count(),0);await p.locator('[data-jcview=album]').click()
    for(const [open,id] of [['[data-memory=bru2]','jrScene'],['#hjfigb','figw']]){await p.locator(open).click();await p.locator('#'+id).waitFor();assert.equal(await windows(),0);assert.ok(await p.locator('#sw').isVisible());await p.locator('#'+id+' .pgBack').click();assert.ok(await p.locator('.jrBook').isVisible())}
-   await p.evaluate(()=>narAlbum());assert.equal(await windows(),0);assert.ok(await p.locator('#narw .nart').first().isVisible());await p.keyboard.press('Escape')
    // 7 · Nach einem Bereichswechsel beginnt die Reise oben. Nach dem Finale fehlt nichts.
    await p.evaluate(y=>{window.__y=y},back);await p.locator('#hjback').click();await same('diary');await card('ch-dorf').click();await p.evaluate(()=>{HJ.open=null});await p.locator('#sw [data-v="heute"]').click();await p.locator('#sw [data-v="held"]').click();await p.waitForTimeout(80);assert.equal(await p.evaluate(()=>scrollY),0)
    await p.evaluate(()=>{HCH.forEach(c=>c.steps.forEach(s=>HJ.s.done[s.k]=100));hjRender()});assert.equal((await ids('jrChapters')).length,await p.evaluate(()=>HCH.length+1));assert.ok(await p.locator('#hjngpb').isVisible());assert.deepEqual(await bad(),[],'Finale bei '+at)

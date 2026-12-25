@@ -164,7 +164,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Klein zeigt die Karte nur „Zum Standort“ und „Karte ausklappen“, unten rechts auf dem Bild. Schieben geht mit Finger, Maus und Pfeiltasten. Ausgeklappt stehen Richtungspfeile und Kartenwerkzeuge in zwei Gruppen unter der Karte, über 620 px mit der Übersicht dazwischen. Bei Platzmangel umbrechen, Tippflächen erhalten. Beim Auf- und Zuklappen bleibt die Kartenmitte soweit am Kartenrand möglich erhalten. Der Fokus folgt dem Umschaltknopf. Escape klappt die Karte nur bei Fokus innerhalb der Karte ein.
 - Die Karte steht vorn, ohne Kachel darunter (Wunsch von René). Der Held und jeder offene Ort öffnen direkt die Szene, die dran ist (`hjStory`), der Fokus steht auf ihr. Ein verschlossener Ort öffnet nichts, die Zeile unter der Karte (`.mapSay`) nennt den Grund. Darunter stehen drei Reihen mit demselben Baustein wie auf „Heute“ (`jrShelves`, `tdGroup`, `tdCard`), jede genau einmal: **Hauptgeschichte** (`#jrChapters`), **Saison** (`#jrSpecial`) und **Minispiele** (`#jrSide`). Im geöffneten Kapitel erscheinen nur seine eigenen Minispiele. Keine Reiter.
 - **Hauptgeschichte:** offene Kapitel in ihrer Folge, das nächste verschlossene, am Ende die Karte „Reisetagebuch“. Weiter voraus steht nichts. Beim ersten Öffnen und nach einem Fortschritt steht das aktuelle Kapitel im Blick. `ot-journey-view` bleibt gespeichert, wird aber nicht mehr gelesen.
-- **Saison:** alles, was nur eine Zeit lang da ist: Episode des Tages, Quest der Woche, Kalenderblätter, Jahreszeit, angekündigte Blätter. Freie Übungen ohne Wertung stehen unter Trainieren.
+- **Saison:** alles, was nur eine Zeit lang da ist: Episode des Tages, Quest der Woche, Kalenderblätter, Jahreszeit, angekündigte Blätter. Letzte Karte ist immer Gustavs Narrenkalender mit allen Tagen und gesammelten Stickern (Wunsch von René). Wohin eine Meldung führt, dahin muss auch die Oberfläche führen. Freie Übungen ohne Wertung stehen unter Trainieren.
 - **Rückweg:** Karte, Seite, Brett und Kapitel führen je eine Stufe zurück, zur selben Karte mit demselben Scrollstand (`JR.at` je Ebene, `jrReturn`). Beim Nachladen bleibt die Seite stehen. Prüfung: `tests/reise-browser.cjs`.
 - Episode und Quest gibt es ab der Taktikfreigabe. Sie öffnen zuerst ihre Geschichte als Seite (`epRead`), kein Fenster. Nach den gelösten Aufgaben bleibt die Auflösung lesbar. Das Tagesrätsel steht auf „Heute“, Rivalen unter „Spielen“. Auf dem Brett bleibt „Reise“ aktiv, der Rückweg heißt „Reise“.
 - Minispiele gibt es nur in der Reise. Eine separate Leiste „Minispiel-Stationen“ gibt es nicht (Prüfung „Keine Minispiel-Leiste“). Kein weiterer Einstieg unter Spielen, Trainieren, Tagebuch oder am Brett. Die Karte zeigt keine zusätzlichen Abzweig-Knöpfe.
@@ -476,7 +476,7 @@ Das Bild sagt, was dich erwartet. Es gilt überall dieselbe Regel, `tests/kachel
 | Eigene Fehler, eigene und neue Stellung zu einem Grundsatz | Kraftbauer, klein dazu das Zeichen der Fehlerart |
 | Thema oder Werkzeug (Lernpfad, Gegneranalyse, Zeitdruck, Wochenziel) | ein eigenes Zeichen im Kreis, jedes steht für genau ein Thema |
 | Stand oder Menge | Zahl |
-| Person oder Episode | Porträt oder Szene |
+| Person, Episode oder Gustavs Narrenkalender | Porträt oder Szene |
 | Naschspiel | Figur, mit der du spielst, klein dazu Kuchen oder Bärchen |
 | Rennen und Jagen | die Figuren, um die es geht, klein dazu eine Fahne |
 

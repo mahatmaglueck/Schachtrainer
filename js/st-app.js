@@ -6574,11 +6574,13 @@ function welOpen(step='ask',arg=''){
    body.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>b.dataset.from==='new'?w.__close():steps[b.dataset.from]())
   },
   lichess(msg=''){
+   // Nach dem Zurücksetzen ist das Konto noch verbunden: nicht noch einmal anmelden
+   if(!msg&&L.names?.lichess)return steps.done('lichess')
    show(`<p>${esc(T('li.why'))}</p>`+note,[back,[T('li.on'),()=>liStart('start'),true]])
    welSay(msg)
   },
   chesscom(){
-   show(`<p>${esc(T('wel.cc.t'))}</p><label for="welName">Chess.com</label><input id="welName" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(trRaw('Benutzername'))}">`+note,[back,[trRaw('Weiter'),save,true]],'#welName')
+   show(`<p>${esc(T('wel.cc.t'))}</p><label for="welName">Chess.com</label><input id="welName" value="${esc(L.names?.chesscom||'')}" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(trRaw('Benutzername'))}">`+note,[back,[trRaw('Weiter'),save,true]],'#welName')
    $('welName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();save()}}
   },
   other(){show(`<p>${esc(T('wel.duo.t'))}</p><p class="hint">${esc(T('wel.pgn'))}</p>`,[back,[T('start.go'),()=>probe('other'),true]])},
@@ -7966,9 +7968,9 @@ function narCondOk(c){try{const h=game.history({verbose:true}),my=h.filter(m=>m.
  if(c.maxMoves&&my.length>c.maxMoves)return false;
  return true}catch(e){stErr(e);return true}}
 /* Sticker-Album */
-function narAlbum(){const tiles=HNAR.map(c=>{const op=narOpen(c),hv=narHave(c),d=narStart(c)||narNext(c);
+function narAlbum(done){const tiles=HNAR.map(c=>{const op=narOpen(c),hv=narHave(c),d=narStart(c)||narNext(c);
   return`<button class="nart${hv?' have':''}${op?' open':''}" data-narch="${c.id}"${op||hv?'':' disabled'}><span class="narico" data-ui="background" style="--ui-background:linear-gradient(160deg,${c.g[0]},${c.g[1]})">${c.ico}${c.big?'<i>★</i>':''}</span><b>${esc(HL(c,'t'))}</b><small>${esc(narFmt(d))}</small><small class="narst">${hv?'✓ '+esc(stT(['gesammelt','collected'])):op?esc(stT(['jetzt offen','open now'])):'🔒'}</small></button>`}).join('');
- const w=hjPage('narw',icon('cal')+' '+esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar'])),`<p class="hint">${esc(stT(['An kuriosen Tagen reißt Gustav ein Blatt ab. Jedes Blatt ist nur ein paar Tage offen – sammle alle Sticker!','On curious days Gustav tears off a sheet. Each sheet is only open for a few days – collect all the stickers!']))}</p><div class="nargrid">${tiles}</div>${window.__NC?.settings?`<p class="hint"><a href="${esc(window.__NC.settings)}" target="_top">${esc(T('story.more'))}</a></p>`:''}`);
+ const w=hjPage('narw',icon('cal')+' '+esc(stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar'])),`<p class="hint">${esc(stT(['An kuriosen Tagen reißt Gustav ein Blatt ab. Jedes Blatt ist nur ein paar Tage offen – sammle alle Sticker!','On curious days Gustav tears off a sheet. Each sheet is only open for a few days – collect all the stickers!']))}</p><div class="nargrid">${tiles}</div>${window.__NC?.settings?`<p class="hint"><a href="${esc(window.__NC.settings)}" target="_top">${esc(T('story.more'))}</a></p>`:''}`,typeof done==='function'?done:null);
  w.querySelectorAll('[data-narch]').forEach(b=>b.onclick=()=>{if(b.disabled)return;w.__close();HJ.open=b.dataset.narch;HJ.read=null;if(view!='held')goTab('held');setTimeout(()=>{hjRender();window.scrollTo({top:0,behavior:'smooth'})},60)})}
 {const st=document.createElement('style');st.textContent=`.narpad{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--art-white)!important;color:var(--art-grey17);border:2px solid var(--art-red44);border-top-width:10px}.narday{font-size:var(--fs-xl);font-weight:var(--fw-x);line-height:1}.narmon{font-size:var(--fs-xs);text-transform:uppercase;color:var(--art-red44)}.narnow .narpad{animation:stgpulse 1.6s ease-in-out infinite}.tvmt .narpad.tvmav{border-radius:var(--r-s);border-width:2px;border-top-width:8px;width:40px;height:44px;flex:0 0 40px}.tvmt .narpad .narday{font-size:var(--fs-l)}.tvmt .narpad .narmon{font-size:var(--fs-xs)}.narev.narnow{box-shadow:0 0 0 2px var(--art-amber54) inset}
 .nargrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}.nart{display:flex;flex-direction:column;align-items:center;gap:calc(var(--sp-1) * 0.75);padding:var(--sp-2) var(--sp-1);border-radius:var(--r-m);border:1px solid var(--line);background:var(--card);text-align:center;cursor:pointer;color:inherit}.nart b{font-size:var(--fs-xs);line-height:1.2}.nart small{font-size:var(--fs-xs);color:var(--mute)}.nart[disabled]{cursor:default}.nart:not(.have) .narico{filter:grayscale(1);opacity:.45}.nart.open .narico{filter:none;opacity:1;animation:stgpulse 1.6s ease-in-out infinite}.nart.have{border-color:var(--art-amber54)}.narico{position:relative;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:var(--fs-2xl)}.narico i{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:var(--fs-s);color:var(--art-amber54)}.nart .narst{font-weight:var(--fw-b)}`;document.head.appendChild(st)}
@@ -10652,7 +10654,7 @@ function mgCardMain(){
 /* ================= Reise: Reihen unter der Karte =================
    Hauptgeschichte (Kapitel, am Ende das Tagebuch) · Saison (alles, was nur eine Zeit lang da ist) · Minispiele.
    Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js). Ein geöffnetes Kapitel zeigt nur seine eigenen Minispiele.
-   Reihenfolge der Saison: Episode des Tages → Quest der Woche → Nur kurz (kürzeste Restzeit) → Jahreszeit → Bald verfügbar.
+   Reihenfolge der Saison: Episode des Tages → Quest der Woche → Nur kurz (kürzeste Restzeit) → Jahreszeit → Bald verfügbar → Gustavs Narrenkalender.
    Fortschritt bleibt, wo er war: HJ.s.done, HJ.s.mg (Sterne, Lesestatus seen). Kein zweiter Speicher. */
 // Rivalen warten unter Spielen → Bots (47-rivalen.js), nicht in der Reise.
 const NB_ORDER=['short','season','mini','soon'];
@@ -10700,7 +10702,11 @@ function jrChapters(){
 }
 function jrSeason(){
  const out=stgCur()>=2?epTasks().map(e=>({id:'ep-'+e.kind,art:{face:e.who},done:e.done,t:e.t,r:e.done?'':T('today.of',{n:Math.min(e.solved,epSize(e)),m:epSize(e)}),go:()=>epRead(e)})):[]
- return out.concat(nbItems().filter(e=>e.kind!=='mini').map(nbCard))
+ // Am Ende immer der ganze Kalender mit allen Tagen und gesammelten Stickern, so wie das Tagebuch am Ende der Hauptgeschichte
+ const album={id:'calendar',art:{face:'gustav'},t:stT(['Gustavs Narrenkalender','Gustav’s fool’s calendar']),r:T('today.of',{n:HNAR.filter(narHave).length,m:HNAR.length}),
+  // Nur angesehen und zurück: nichts zu merken. Wer ein Blatt öffnet, kommt später wieder zu dieser Karte.
+  go:()=>narAlbum(()=>setTimeout(()=>{if(view==='held'&&!HJ.open)delete JR.at['']},0))}
+ return out.concat(nbItems().filter(e=>e.kind!=='mini').map(nbCard),album)
 }
 const jrMinis=chId=>nbItems(chId).filter(e=>e.kind==='mini').map(nbCard)
 function jrShelves(el,groups){
@@ -14773,7 +14779,8 @@ function lpSetBudget(n,plan){
    die Schwierigkeit: Es kommt die unbekannte Karte, die ihr am nächsten liegt, mit höchstens zwei eigenen Zügen. Wer den Springer sicher zieht,
    kann vorläufig auch die übrigen Figuren, wer die Gabel findet, auch die Umwandlung. Neues kommt vor dem, was die Probe schon zeigte. */
 const LP_PLACE=[[3,500],[8,500],[9,600],[7,800],[16,900],[20,1000]],LP_HARD=[[26,1200],[27,1400],[33,1600],[34,1800]],LP_INFER={3:[1,2,4,5,6],16:[12]}
-const lpFirst=()=>{const s=lpLoad();return !s.probe&&!Object.keys(s.cards).length&&!tdEvents().items.length&&!TV.data?.games?.length&&!!lpPlacement(s)}
+// Gespeicherte Partien verraten alte Bekannte. Nach „Fortschritt zurücksetzen“ (HJ.s.rst) bleiben sie liegen, zählen dafür aber nicht mehr.
+const lpFirst=()=>{const s=lpLoad();return !s.probe&&!Object.keys(s.cards).length&&!tdEvents().items.length&&(!!HJ.s?.rst||!TV.data?.games?.length)&&!!lpPlacement(s)}
 function lpProbeGo(){
  lpSetBudget(12)
  const task=tdPlan().tasks.find(t=>t.probe&&!t.done)
