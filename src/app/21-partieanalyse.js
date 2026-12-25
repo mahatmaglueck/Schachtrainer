@@ -206,6 +206,16 @@ function zReviewTarget(list=puzzleList()){
  loadPRes()
  return list.find(k=>P.res[k]!=='ok')??list[0]
 }
+/* Der Trainer spricht zum Überblick, zu deinen Fehlern und starken Zügen und beim Üben. Beim bloßen Durchblättern schweigt er. */
+function zVoice(){
+ const card=document.querySelector('#zen .zcard'),on=Z.open&&!ZV&&(Z.mode==='puzzle'||zOverview()||Z.mode==='analysis'&&Z.st==='view'&&Z.k!==null&&myMove(Z.k)&&(isErr(Z.k)||kind(Z.k)==='great'))
+ if(on)card.dataset.voice=coach().id;else delete card.dataset.voice
+}
+// Fridolin siezt. Die Texte der Analyse sind feste Sätze, deshalb genügen diese Stellen (Prüfung: tests/analysestimmen-browser.cjs).
+const Z_SIE=[['Hier verlässt du','Hier verlassen Sie'],['kontrollierst du','kontrollieren Sie'],['hast du','haben Sie'],['Du hast','Sie haben'],['Du kannst','Sie können'],['Vergleiche,','Vergleichen Sie,'],['Prüfe zuerst','Prüfen Sie zuerst'],['Prüfe vor','Prüfen Sie vor'],
+ ['Achte darauf','Achten Sie darauf'],['Lern die','Lernen Sie die'],['Finde ','Finden Sie '],['such einen','suchen Sie einen'],['Versuch es','Versuchen Sie es'],['Nimm ','Nehmen Sie '],['Vor deinem','Vor Ihrem'],['In deiner','In Ihrer'],['dein Gegner','Ihr Gegner'],['deines Gegners','Ihres Gegners'],
+ ['deinen König','Ihren König'],['Deine Stellung','Ihre Stellung'],['Dein Zug','Ihr Zug'],['dein Zug','Ihr Zug'],['deinen Zug','Ihren Zug']]
+function zAnrede(t){return HJ_DE()&&coach().id==='fridolin'?Z_SIE.reduce((s,[a,b])=>s.replaceAll(a,b),String(t||'')):t}
 function zReviewCard(keys){
  const list=puzzleList(),next=zReviewTarget(list)
  const message=!list.length?'clear':isBook(next)?'book':kind(next)==='mmate'?'mate':'focus'
@@ -215,7 +225,7 @@ function zReviewCard(keys){
  $('zlabel').textContent=T('review.title')
  $('zev').textContent=''
  $('ztext').className='ztext'
- $('ztext').textContent=T((message==='clear'?'review.':'audit.overview.')+message,{n:next===undefined?'':GV.fens[next].split(' ')[5]})
+ $('ztext').textContent=zAnrede(T((message==='clear'?'review.':'audit.overview.')+message,{n:next===undefined?'':GV.fens[next].split(' ')[5]}))
  $('zsrc').textContent=T('review.count',{n:keys.length,m:list.length})
  $('zshow').classList.toggle('hide',!list.length)
  $('zshow').classList.toggle('pri',!!list.length)
@@ -242,6 +252,7 @@ function renderZen(){
  if(Z.mode=='plain'){renderPlain();return}
  if(!$('zsheet').classList.contains('hide')){GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);renderChat()}
  if(Z.mode=='puzzle'){renderPuzzle();return}
+ setTimeout(zVoice,0)
  const fen=zFen(),B=parse(fen.split(' ')[0]),last=zLast();
  // Brett
  const badgeSq=(!zOverview()&&Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
@@ -315,7 +326,7 @@ function zCard(lesson){
  else{src.textContent=GV.cmPending===k?'Claude schreibt einen Kommentar …':(GV.cls[k]&&GV.cls[k].unsure?'Automatischer Kommentar · Bewertung unsicher':'Automatischer Kommentar aus Stockfish-Daten')}
 }
 function renderComment(el,c){
- el.innerHTML='';
+ el.innerHTML='';c={...c,kurz:zAnrede(c.kurz),warum:zAnrede(c.warum)}
  const p=document.createElement('p');p.className='zk';p.textContent=c.kurz;el.appendChild(p);
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent=c.label||'Besser';b.appendChild(l);b.appendChild(document.createTextNode(c.besser.replace(/^besser( war)?:?\s*/i,'')));el.appendChild(b)}
  if(c.warum){const open=Z.why;const w=document.createElement('p');w.className='zw'+(open?'':' hide');w.textContent=c.warum;

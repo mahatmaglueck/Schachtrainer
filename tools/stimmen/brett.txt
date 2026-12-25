@@ -2890,6 +2890,850 @@ irina: [coolly] Mir fällt gerade nichts ein.
 [irina-kc07dc6dc]
 irina: [coolly] Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.
 
+[gustav-k8a9dc086]
+gustav: [warmly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
+
+[gustav-k12172255]
+zeigt: Im #. Zug hast du ein Matt verpasst.
+gustav: [warmly] In dieser Partie hast du ein Matt verpasst.
+
+[gustav-k4952aa7b]
+zeigt: Zug # weicht von der Eröffnungslinie ab.
+gustav: [warmly] Hier weicht die Partie von der Eröffnungslinie ab.
+
+[gustav-kcf76ed29]
+zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
+gustav: [warmly] An dieser Stelle gab es eine stärkere Fortsetzung.
+
+[gustav-kb4e6593c]
+zeigt: Du hast # gespielt.
+gustav: [warmly] Das war dein Zug in der Partie.
+
+[gustav-k642c411f]
+gustav: [warmly] Vergleiche, welche Felder beide Züge kontrollieren.
+
+[gustav-k5093e282]
+gustav: [warmly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
+
+[gustav-k4a4a6340]
+gustav: [warmly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
+
+[gustav-k85f764a4]
+zeigt: Mit # kann dein Gegner auf # schlagen.
+gustav: [warmly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+
+[gustav-k37537890]
+zeigt: Jetzt droht Schach durch #.
+gustav: [warmly] Jetzt droht ein Schach.
+
+[gustav-ke764b0b0]
+zeigt: Jetzt droht Matt durch #.
+gustav: [warmly] Jetzt droht Matt!
+
+[gustav-kb1d078f2]
+zeigt: Eine starke Antwort ist #.
+gustav: [warmly] Darauf gibt es eine starke Antwort.
+
+[gustav-k45d858cd]
+zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
+gustav: [warmly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+
+[gustav-kc5d0ed55]
+zeigt: Du kannst mit # zurückschlagen.
+gustav: [warmly] Du kannst zurückschlagen.
+
+[gustav-kf04a0c4f]
+gustav: [warmly] Nach der Alternative ist diese Antwort nicht möglich.
+
+[gustav-k23938f05]
+zeigt: Mehrere Ziele auf einmal: #.
+gustav: [warmly] Der bessere Zug greift mehrere Ziele auf einmal an.
+
+[gustav-k56e82616]
+zeigt: # bringt deinen König in Sicherheit.
+gustav: [warmly] Der bessere Zug bringt deinen König in Sicherheit.
+
+[gustav-k8fc3b009]
+zeigt: # bringt eine Figur ins Spiel.
+gustav: [warmly] Der bessere Zug bringt eine Figur ins Spiel.
+
+[gustav-k6274c785]
+zeigt: Von # aus kontrollierst du nun #.
+gustav: [warmly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+
+[gustav-kc49d8ea2]
+gustav: [warmly] Die Dame gibt Schach.
+
+[gustav-ke9c71d52]
+gustav: [warmly] Der Turm gibt Schach.
+
+[gustav-k9d132d59]
+gustav: [warmly] Der Läufer gibt Schach.
+
+[gustav-kbdb4806e]
+gustav: [warmly] Der Springer gibt Schach.
+
+[gustav-kd9f63399]
+gustav: [warmly] Der Bauer gibt Schach.
+
+[gustav-kb396b677]
+gustav: [warmly] Zwei Figuren geben zugleich Schach. Da müsste der König wegziehen.
+
+[gustav-ka269f17c]
+gustav: [warmly] Schlagen darf er sie nicht, denn sie ist gedeckt.
+
+[gustav-kaef9fa43]
+gustav: [warmly] Schlagen oder dazwischenziehen kann niemand.
+
+[gustav-kd744ef23]
+gustav: [warmly] Die eigenen Bauern versperren dem König den Weg.
+
+[gustav-kde53234c]
+gustav: [warmly] Die eigenen Figuren versperren dem König den Weg.
+
+[gustav-k95b678d4]
+gustav: [warmly] Dem König stehen die eigenen Bauern im Weg, alle anderen Felder sind angegriffen.
+
+[gustav-k862b32e7]
+gustav: [warmly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder sind angegriffen.
+
+[gustav-k97ffd334]
+gustav: [warmly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
+
+[gustav-kab90fdb9]
+zeigt: Stark! # bestraft den Fehler deines Gegners.
+gustav: [warmly] Stark! Damit bestrafst du den Fehler deines Gegners.
+
+[gustav-k84e514c9]
+gustav: [warmly] Deine Stellung ist jetzt klar besser.
+
+[gustav-k7bc140a5]
+gustav: [warmly] Deine Stellung ist jetzt etwas besser.
+
+[gustav-kcdf8781a]
+gustav: [warmly] Deine Stellung ist jetzt ausgeglichen.
+
+[gustav-k4b5f5cba]
+gustav: [warmly] Deine Stellung ist jetzt etwas schlechter.
+
+[gustav-k7a78681e]
+gustav: [warmly] Deine Stellung ist jetzt klar schlechter.
+
+[gustav-k1c8a6405]
+zeigt: Hier verlässt du die Hauptvariante #.
+gustav: [warmly] Hier verlässt du die Hauptvariante.
+
+[gustav-kce1d747f]
+zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
+gustav: [warmly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+
+[gustav-kde7a7a54]
+zeigt: Finde den Theoriezug (#).
+gustav: [warmly] Finde den Theoriezug.
+
+[gustav-kec7de487]
+zeigt: Finde das Matt in #.
+gustav: [warmly] Finde das Matt.
+
+[gustav-kc7a9b317]
+gustav: [warmly] Finde den besten Zug.
+
+[gustav-kf2cb327c]
+gustav: [warmly] Das war dein Zug aus der Partie – such einen besseren.
+
+[gustav-k123d386b]
+zeigt: # ist nicht der Theoriezug. Versuch es nochmal.
+gustav: [warmly] Das ist nicht der Theoriezug. Versuch es noch einmal.
+
+[gustav-k5ca62934]
+zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
+gustav: [warmly] Das ist nicht der Theoriezug. Nimm einen Tipp.
+
+[gustav-kf2fd7705]
+gustav: [warmly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
+
+[gustav-kb5460cd1]
+gustav: [warmly] Richtig! Der Gegner antwortet …
+
+[gustav-k7bfe10a6]
+gustav: [warmly] Und jetzt?
+
+[erna-kde7025a0]
+erna: [warmly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
+
+[erna-k91b66857]
+zeigt: Im #. Zug hast du ein Matt verpasst.
+erna: [warmly] In dieser Partie hast du ein Matt verpasst.
+
+[erna-k5490ac09]
+zeigt: Zug # weicht von der Eröffnungslinie ab.
+erna: [warmly] Hier weicht die Partie von der Eröffnungslinie ab.
+
+[erna-k8fbda4b3]
+zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
+erna: [warmly] An dieser Stelle gab es eine stärkere Fortsetzung.
+
+[erna-k89d78b5a]
+zeigt: Du hast # gespielt.
+erna: [warmly] Das war dein Zug in der Partie.
+
+[erna-k816d11c5]
+erna: [warmly] Vergleiche, welche Felder beide Züge kontrollieren.
+
+[erna-k41eda6ec]
+erna: [warmly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
+
+[erna-ka60d6bd2]
+erna: [warmly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
+
+[erna-k5f79af5a]
+zeigt: Mit # kann dein Gegner auf # schlagen.
+erna: [warmly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+
+[erna-k69f70156]
+zeigt: Jetzt droht Schach durch #.
+erna: [warmly] Jetzt droht ein Schach.
+
+[erna-kfe48bfea]
+zeigt: Jetzt droht Matt durch #.
+erna: [warmly] Jetzt droht Matt!
+
+[erna-kbb926c1c]
+zeigt: Eine starke Antwort ist #.
+erna: [warmly] Darauf gibt es eine starke Antwort.
+
+[erna-kaa27e53f]
+zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
+erna: [warmly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+
+[erna-k07aa2257]
+zeigt: Du kannst mit # zurückschlagen.
+erna: [warmly] Du kannst zurückschlagen.
+
+[erna-kd74cf441]
+erna: [warmly] Nach der Alternative ist diese Antwort nicht möglich.
+
+[erna-k24d8b93b]
+zeigt: Mehrere Ziele auf einmal: #.
+erna: [warmly] Der bessere Zug greift mehrere Ziele auf einmal an.
+
+[erna-k779e22a4]
+zeigt: # bringt deinen König in Sicherheit.
+erna: [warmly] Der bessere Zug bringt deinen König in Sicherheit.
+
+[erna-k9aae97c3]
+zeigt: # bringt eine Figur ins Spiel.
+erna: [warmly] Der bessere Zug bringt eine Figur ins Spiel.
+
+[erna-kf08dca17]
+zeigt: Von # aus kontrollierst du nun #.
+erna: [warmly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+
+[erna-kd3a7e754]
+erna: [warmly] Die Dame gibt Schach.
+
+[erna-k56414e24]
+erna: [warmly] Der Turm gibt Schach.
+
+[erna-kcb1c8157]
+erna: [warmly] Der Läufer gibt Schach.
+
+[erna-k7fff3f40]
+erna: [warmly] Der Springer gibt Schach.
+
+[erna-k1d3d09b3]
+erna: [warmly] Der Bauer gibt Schach.
+
+[erna-k419de9d5]
+erna: [warmly] Zwei Figuren geben zugleich Schach. Da müsste der König wegziehen.
+
+[erna-k22e5315e]
+erna: [warmly] Schlagen darf er sie nicht, denn sie ist gedeckt.
+
+[erna-k85b8ed4d]
+erna: [warmly] Schlagen oder dazwischenziehen kann niemand.
+
+[erna-k11a51b89]
+erna: [warmly] Die eigenen Bauern versperren dem König den Weg.
+
+[erna-k3cdb8ca2]
+erna: [warmly] Die eigenen Figuren versperren dem König den Weg.
+
+[erna-ke3f17722]
+erna: [warmly] Dem König stehen die eigenen Bauern im Weg, alle anderen Felder sind angegriffen.
+
+[erna-kcb3143ed]
+erna: [warmly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder sind angegriffen.
+
+[erna-kf3d5d7ae]
+erna: [warmly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
+
+[erna-kedda9f83]
+zeigt: Stark! # bestraft den Fehler deines Gegners.
+erna: [warmly] Stark! Damit bestrafst du den Fehler deines Gegners.
+
+[erna-ke8b7c9b3]
+erna: [warmly] Deine Stellung ist jetzt klar besser.
+
+[erna-kb01cac4b]
+erna: [warmly] Deine Stellung ist jetzt etwas besser.
+
+[erna-k1e7386ec]
+erna: [warmly] Deine Stellung ist jetzt ausgeglichen.
+
+[erna-k62ac0ef0]
+erna: [warmly] Deine Stellung ist jetzt etwas schlechter.
+
+[erna-ke1a86f08]
+erna: [warmly] Deine Stellung ist jetzt klar schlechter.
+
+[erna-k19d3cfb7]
+zeigt: Hier verlässt du die Hauptvariante #.
+erna: [warmly] Hier verlässt du die Hauptvariante.
+
+[erna-kdf34b835]
+zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
+erna: [warmly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+
+[erna-k576a6fea]
+zeigt: Finde den Theoriezug (#).
+erna: [warmly] Finde den Theoriezug.
+
+[erna-k5d150215]
+zeigt: Finde das Matt in #.
+erna: [warmly] Finde das Matt.
+
+[erna-k8e167b8d]
+erna: [warmly] Finde den besten Zug.
+
+[erna-k673d287e]
+erna: [warmly] Das war dein Zug aus der Partie – such einen besseren.
+
+[erna-k2bfe19d9]
+zeigt: # ist nicht der Theoriezug. Versuch es nochmal.
+erna: [warmly] Das ist nicht der Theoriezug. Versuch es noch einmal.
+
+[erna-kecfb458a]
+zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
+erna: [warmly] Das ist nicht der Theoriezug. Nimm einen Tipp.
+
+[erna-k3f8751a7]
+erna: [warmly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
+
+[erna-kec866263]
+erna: [warmly] Richtig! Der Gegner antwortet …
+
+[erna-kb2761254]
+erna: [warmly] Und jetzt?
+
+[theo-ka01d09de]
+theo: [calmly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
+
+[theo-kc0354fdd]
+zeigt: Im #. Zug hast du ein Matt verpasst.
+theo: [calmly] In dieser Partie hast du ein Matt verpasst.
+
+[theo-kd6713923]
+zeigt: Zug # weicht von der Eröffnungslinie ab.
+theo: [calmly] Hier weicht die Partie von der Eröffnungslinie ab.
+
+[theo-kf3bda0f1]
+zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
+theo: [calmly] An dieser Stelle gab es eine stärkere Fortsetzung.
+
+[theo-ke8e24fc4]
+zeigt: Du hast # gespielt.
+theo: [calmly] Das war dein Zug in der Partie.
+
+[theo-k308a3fe7]
+theo: [calmly] Vergleiche, welche Felder beide Züge kontrollieren.
+
+[theo-ke82c1f7a]
+theo: [calmly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
+
+[theo-k78ebffa8]
+theo: [calmly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
+
+[theo-kaf00411c]
+zeigt: Mit # kann dein Gegner auf # schlagen.
+theo: [calmly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+
+[theo-k6a59b2b8]
+zeigt: Jetzt droht Schach durch #.
+theo: [calmly] Jetzt droht ein Schach.
+
+[theo-k678bc648]
+zeigt: Jetzt droht Matt durch #.
+theo: [calmly] Jetzt droht Matt!
+
+[theo-kdb114a1a]
+zeigt: Eine starke Antwort ist #.
+theo: [calmly] Darauf gibt es eine starke Antwort.
+
+[theo-k20e27f25]
+zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
+theo: [calmly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+
+[theo-k0540122d]
+zeigt: Du kannst mit # zurückschlagen.
+theo: [calmly] Du kannst zurückschlagen.
+
+[theo-k8bb40837]
+theo: [calmly] Nach der Alternative ist diese Antwort nicht möglich.
+
+[theo-kb888b2ad]
+zeigt: Mehrere Ziele auf einmal: #.
+theo: [calmly] Der bessere Zug greift mehrere Ziele auf einmal an.
+
+[theo-kf49720ce]
+zeigt: # bringt deinen König in Sicherheit.
+theo: [calmly] Der bessere Zug bringt deinen König in Sicherheit.
+
+[theo-k586bd4c1]
+zeigt: # bringt eine Figur ins Spiel.
+theo: [calmly] Der bessere Zug bringt eine Figur ins Spiel.
+
+[theo-kf739a28d]
+zeigt: Von # aus kontrollierst du nun #.
+theo: [calmly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+
+[theo-kd8aa560a]
+theo: [calmly] Die Dame gibt Schach.
+
+[theo-ka7bf25ea]
+theo: [calmly] Der Turm gibt Schach.
+
+[theo-k09a1e9e1]
+theo: [calmly] Der Läufer gibt Schach.
+
+[theo-k783b0bb6]
+theo: [calmly] Der Springer gibt Schach.
+
+[theo-k9ab400f1]
+theo: [calmly] Der Bauer gibt Schach.
+
+[theo-k5beb4c4f]
+theo: [calmly] Zwei Figuren geben zugleich Schach. Da müsste der König wegziehen.
+
+[theo-kacd88864]
+theo: [calmly] Schlagen darf er sie nicht, denn sie ist gedeckt.
+
+[theo-kf4ff829b]
+theo: [calmly] Schlagen oder dazwischenziehen kann niemand.
+
+[theo-k531184eb]
+theo: [calmly] Die eigenen Bauern versperren dem König den Weg.
+
+[theo-ke9b75ef4]
+theo: [calmly] Die eigenen Figuren versperren dem König den Weg.
+
+[theo-kddaf433c]
+theo: [calmly] Dem König stehen die eigenen Bauern im Weg, alle anderen Felder sind angegriffen.
+
+[theo-k22d03acf]
+theo: [calmly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder sind angegriffen.
+
+[theo-k84ea559c]
+theo: [calmly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
+
+[theo-k46d2ef51]
+zeigt: Stark! # bestraft den Fehler deines Gegners.
+theo: [calmly] Stark! Damit bestrafst du den Fehler deines Gegners.
+
+[theo-k8c372801]
+theo: [calmly] Deine Stellung ist jetzt klar besser.
+
+[theo-k7f3fe22d]
+theo: [calmly] Deine Stellung ist jetzt etwas besser.
+
+[theo-k73ee5102]
+theo: [calmly] Deine Stellung ist jetzt ausgeglichen.
+
+[theo-ke2b35cb2]
+theo: [calmly] Deine Stellung ist jetzt etwas schlechter.
+
+[theo-k980d0cc6]
+theo: [calmly] Deine Stellung ist jetzt klar schlechter.
+
+[theo-ka41c847d]
+zeigt: Hier verlässt du die Hauptvariante #.
+theo: [calmly] Hier verlässt du die Hauptvariante.
+
+[theo-k89c4ffa7]
+zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
+theo: [calmly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+
+[theo-kd57eee7c]
+zeigt: Finde den Theoriezug (#).
+theo: [calmly] Finde den Theoriezug.
+
+[theo-k8e5afd3f]
+zeigt: Finde das Matt in #.
+theo: [calmly] Finde das Matt.
+
+[theo-k969fc37f]
+theo: [calmly] Finde den besten Zug.
+
+[theo-k456c9ff4]
+theo: [calmly] Das war dein Zug aus der Partie – such einen besseren.
+
+[theo-k663c9f53]
+zeigt: # ist nicht der Theoriezug. Versuch es nochmal.
+theo: [calmly] Das ist nicht der Theoriezug. Versuch es noch einmal.
+
+[theo-k4dc304ec]
+zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
+theo: [calmly] Das ist nicht der Theoriezug. Nimm einen Tipp.
+
+[theo-k759700fd]
+theo: [calmly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
+
+[theo-kf26dadf9]
+theo: [calmly] Richtig! Der Gegner antwortet …
+
+[theo-k0737577e]
+theo: [calmly] Und jetzt?
+
+[fridolin-kaaa4c2b7]
+fridolin: [dryly] Keine passende Übungsstellung. Sie können die Partie Zug für Zug nachspielen.
+
+[fridolin-ka265ff3a]
+zeigt: Im #. Zug haben Sie ein Matt verpasst.
+fridolin: [dryly] In dieser Partie haben Sie ein Matt verpasst.
+
+[fridolin-k2d248c62]
+zeigt: Zug # weicht von der Eröffnungslinie ab.
+fridolin: [dryly] Hier weicht die Partie von der Eröffnungslinie ab.
+
+[fridolin-kfab646fe]
+zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
+fridolin: [dryly] An dieser Stelle gab es eine stärkere Fortsetzung.
+
+[fridolin-kaa5b489f]
+zeigt: Sie haben # gespielt.
+fridolin: [dryly] Das war Ihr Zug in der Partie.
+
+[fridolin-kb2858998]
+zeigt: Mit # haben Sie das Matt verpasst.
+fridolin: [dryly] Damit haben Sie das Matt verpasst.
+
+[fridolin-k6e0a995d]
+fridolin: [dryly] Vergleichen Sie, welche Felder beide Züge kontrollieren.
+
+[fridolin-k7651f33c]
+fridolin: [dryly] Prüfen Sie zuerst Schachgebote und die Fluchtfelder des Königs.
+
+[fridolin-kbc498b42]
+fridolin: [dryly] Prüfen Sie vor dem Ziehen, was danach noch gedeckt ist.
+
+[fridolin-k3ce77992]
+zeigt: Mit # kann Ihr Gegner auf # schlagen.
+fridolin: [dryly] Jetzt kann Ihr Gegner schlagen. Das Feld ist markiert.
+
+[fridolin-kb087bc99]
+zeigt: Jetzt droht Schach durch #.
+fridolin: [dryly] Jetzt droht ein Schach.
+
+[fridolin-k9370b16d]
+zeigt: Jetzt droht Matt durch #.
+fridolin: [dryly] Jetzt droht Matt!
+
+[fridolin-k0ce5a161]
+zeigt: Eine starke Antwort ist #.
+fridolin: [dryly] Darauf gibt es eine starke Antwort.
+
+[fridolin-kdc4c982d]
+zeigt: Vor Ihrem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
+fridolin: [dryly] Vor Ihrem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+
+[fridolin-k2034910c]
+zeigt: Sie können mit # zurückschlagen.
+fridolin: [dryly] Sie können zurückschlagen.
+
+[fridolin-k13e1d020]
+fridolin: [dryly] Nach der Alternative ist diese Antwort nicht möglich.
+
+[fridolin-k4a7eac7e]
+zeigt: Mehrere Ziele auf einmal: #.
+fridolin: [dryly] Der bessere Zug greift mehrere Ziele auf einmal an.
+
+[fridolin-kc08dd73c]
+zeigt: # bringt Ihren König in Sicherheit.
+fridolin: [dryly] Der bessere Zug bringt Ihren König in Sicherheit.
+
+[fridolin-k8312f6fa]
+zeigt: # bringt eine Figur ins Spiel.
+fridolin: [dryly] Der bessere Zug bringt eine Figur ins Spiel.
+
+[fridolin-ka9747f96]
+zeigt: Von # aus kontrollieren Sie nun #.
+fridolin: [dryly] Von dort aus kontrollieren Sie ein wichtiges Feld in der Mitte.
+
+[fridolin-k4060fb4f]
+fridolin: [dryly] Die Dame gibt Schach.
+
+[fridolin-kebb10d17]
+fridolin: [dryly] Der Turm gibt Schach.
+
+[fridolin-kc044189e]
+fridolin: [dryly] Der Läufer gibt Schach.
+
+[fridolin-k0ecbaa4b]
+fridolin: [dryly] Der Springer gibt Schach.
+
+[fridolin-k6b30e03a]
+fridolin: [dryly] Der Bauer gibt Schach.
+
+[fridolin-k3e1c01e0]
+fridolin: [dryly] Zwei Figuren geben zugleich Schach. Da müsste der König wegziehen.
+
+[fridolin-k14444749]
+fridolin: [dryly] Schlagen darf er sie nicht, denn sie ist gedeckt.
+
+[fridolin-k080e1fd4]
+fridolin: [dryly] Schlagen oder dazwischenziehen kann niemand.
+
+[fridolin-k663b7e3a]
+fridolin: [dryly] Die eigenen Bauern versperren dem König den Weg.
+
+[fridolin-k6d75556b]
+fridolin: [dryly] Die eigenen Figuren versperren dem König den Weg.
+
+[fridolin-kb0b5e47f]
+fridolin: [dryly] Dem König stehen die eigenen Bauern im Weg, alle anderen Felder sind angegriffen.
+
+[fridolin-k31f3126a]
+fridolin: [dryly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder sind angegriffen.
+
+[fridolin-k28f68dc7]
+fridolin: [dryly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
+
+[fridolin-k71c0acf7]
+zeigt: Stark! # bestraft den Fehler Ihres Gegners.
+fridolin: [dryly] Stark! Damit bestrafen Sie den Fehler Ihres Gegners.
+
+[fridolin-k316903af]
+fridolin: [dryly] Ihre Stellung ist jetzt klar besser.
+
+[fridolin-k244e8b8f]
+fridolin: [dryly] Ihre Stellung ist jetzt etwas besser.
+
+[fridolin-k5ff865d0]
+fridolin: [dryly] Ihre Stellung ist jetzt ausgeglichen.
+
+[fridolin-k06e0a044]
+fridolin: [dryly] Ihre Stellung ist jetzt etwas schlechter.
+
+[fridolin-k0f539ae4]
+fridolin: [dryly] Ihre Stellung ist jetzt klar schlechter.
+
+[fridolin-k67047f31]
+zeigt: Hier verlassen Sie die Hauptvariante #.
+fridolin: [dryly] Hier verlassen Sie die Hauptvariante.
+
+[fridolin-k0d211742]
+zeigt: Die Theorie spielt hier #. Lernen Sie die Fortsetzung im Repertoire oder Katalog.
+fridolin: [dryly] Die Theorie spielt hier anders. Lernen Sie die Fortsetzung im Repertoire oder im Katalog.
+
+[fridolin-k5b969ebc]
+zeigt: Finden Sie den Theoriezug (#).
+fridolin: [dryly] Finden Sie den Theoriezug.
+
+[fridolin-k603fc5ff]
+zeigt: Finden Sie das Matt in #.
+fridolin: [dryly] Finden Sie das Matt.
+
+[fridolin-k45472b3f]
+fridolin: [dryly] Finden Sie den besten Zug.
+
+[fridolin-k4bfac0a6]
+fridolin: [dryly] Das war Ihr Zug aus der Partie – suchen Sie einen besseren.
+
+[fridolin-ked9b609e]
+zeigt: # ist nicht der Theoriezug. Versuchen Sie es nochmal.
+fridolin: [dryly] Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.
+
+[fridolin-kef67b0ea]
+zeigt: # ist nicht der Theoriezug. Nehmen Sie einen Tipp.
+fridolin: [dryly] Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.
+
+[fridolin-k89ba90e3]
+fridolin: [dryly] Ihr Zug konnte nicht sicher geprüft werden – bitte nochmal.
+
+[fridolin-k39038a9c]
+fridolin: [dryly] Richtig! Der Gegner antwortet …
+
+[fridolin-kc834e0f5]
+fridolin: [dryly] Und jetzt?
+
+[irina-k17db2fcd]
+irina: [coolly] Keine passende Übungsstellung. Du kannst die Partie Zug für Zug nachspielen.
+
+[irina-kac63007e]
+zeigt: Im #. Zug hast du ein Matt verpasst.
+irina: [coolly] In dieser Partie hast du ein Matt verpasst.
+
+[irina-k9b8d900a]
+zeigt: Zug # weicht von der Eröffnungslinie ab.
+irina: [coolly] Hier weicht die Partie von der Eröffnungslinie ab.
+
+[irina-k77d07046]
+zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
+irina: [coolly] An dieser Stelle gab es eine stärkere Fortsetzung.
+
+[irina-k2a6abadd]
+zeigt: Du hast # gespielt.
+irina: [coolly] Das war dein Zug in der Partie.
+
+[irina-kab638134]
+irina: [coolly] Vergleiche, welche Felder beide Züge kontrollieren.
+
+[irina-k618a3239]
+irina: [coolly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
+
+[irina-kadbdc499]
+irina: [coolly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
+
+[irina-kc901675f]
+zeigt: Mit # kann dein Gegner auf # schlagen.
+irina: [coolly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+
+[irina-k12861f61]
+zeigt: Jetzt droht Schach durch #.
+irina: [coolly] Jetzt droht ein Schach.
+
+[irina-k53f30be5]
+zeigt: Jetzt droht Matt durch #.
+irina: [coolly] Jetzt droht Matt!
+
+[irina-k34b87829]
+zeigt: Eine starke Antwort ist #.
+irina: [coolly] Darauf gibt es eine starke Antwort.
+
+[irina-kddb10432]
+zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
+irina: [coolly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+
+[irina-k59bb549e]
+zeigt: Du kannst mit # zurückschlagen.
+irina: [coolly] Du kannst zurückschlagen.
+
+[irina-k3d91e188]
+irina: [coolly] Nach der Alternative ist diese Antwort nicht möglich.
+
+[irina-kf766bd06]
+zeigt: Mehrere Ziele auf einmal: #.
+irina: [coolly] Der bessere Zug greift mehrere Ziele auf einmal an.
+
+[irina-kc3a1376f]
+zeigt: # bringt deinen König in Sicherheit.
+irina: [coolly] Der bessere Zug bringt deinen König in Sicherheit.
+
+[irina-k5379e4b2]
+zeigt: # bringt eine Figur ins Spiel.
+irina: [coolly] Der bessere Zug bringt eine Figur ins Spiel.
+
+[irina-kb2f335ac]
+zeigt: Von # aus kontrollierst du nun #.
+irina: [coolly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+
+[irina-k260154f7]
+irina: [coolly] Die Dame gibt Schach.
+
+[irina-k9f05ac4f]
+irina: [coolly] Der Turm gibt Schach.
+
+[irina-kace44026]
+irina: [coolly] Der Läufer gibt Schach.
+
+[irina-k26922ff3]
+irina: [coolly] Der Springer gibt Schach.
+
+[irina-k014376f2]
+irina: [coolly] Der Bauer gibt Schach.
+
+[irina-k977e9cd8]
+irina: [coolly] Zwei Figuren geben zugleich Schach. Da müsste der König wegziehen.
+
+[irina-k16c98d91]
+irina: [coolly] Schlagen darf er sie nicht, denn sie ist gedeckt.
+
+[irina-k1608964c]
+irina: [coolly] Schlagen oder dazwischenziehen kann niemand.
+
+[irina-k175ba7e2]
+irina: [coolly] Die eigenen Bauern versperren dem König den Weg.
+
+[irina-k21198993]
+irina: [coolly] Die eigenen Figuren versperren dem König den Weg.
+
+[irina-k986f9687]
+irina: [coolly] Dem König stehen die eigenen Bauern im Weg, alle anderen Felder sind angegriffen.
+
+[irina-k1f936eb2]
+irina: [coolly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder sind angegriffen.
+
+[irina-kf776320f]
+irina: [coolly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
+
+[irina-k1b679496]
+zeigt: Stark! # bestraft den Fehler deines Gegners.
+irina: [coolly] Stark! Damit bestrafst du den Fehler deines Gegners.
+
+[irina-kc0988264]
+irina: [coolly] Deine Stellung ist jetzt klar besser.
+
+[irina-k60dca78a]
+irina: [coolly] Deine Stellung ist jetzt etwas besser.
+
+[irina-k92085d65]
+irina: [coolly] Deine Stellung ist jetzt ausgeglichen.
+
+[irina-k70a4fcb1]
+irina: [coolly] Deine Stellung ist jetzt etwas schlechter.
+
+[irina-kb3cce79b]
+irina: [coolly] Deine Stellung ist jetzt klar schlechter.
+
+[irina-k8ce9b24a]
+zeigt: Hier verlässt du die Hauptvariante #.
+irina: [coolly] Hier verlässt du die Hauptvariante.
+
+[irina-kff098772]
+zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
+irina: [coolly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+
+[irina-kecf550fd]
+zeigt: Finde den Theoriezug (#).
+irina: [coolly] Finde den Theoriezug.
+
+[irina-kf34d49b4]
+zeigt: Finde das Matt in #.
+irina: [coolly] Finde das Matt.
+
+[irina-k290fdb3a]
+irina: [coolly] Finde den besten Zug.
+
+[irina-k790ce7e7]
+irina: [coolly] Das war dein Zug aus der Partie – such einen besseren.
+
+[irina-k1a784646]
+zeigt: # ist nicht der Theoriezug. Versuch es nochmal.
+irina: [coolly] Das ist nicht der Theoriezug. Versuch es noch einmal.
+
+[irina-kddad650f]
+zeigt: # ist nicht der Theoriezug. Nimm einen Tipp.
+irina: [coolly] Das ist nicht der Theoriezug. Nimm einen Tipp.
+
+[irina-k8c0037f4]
+irina: [coolly] Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.
+
+[irina-k71669464]
+irina: [coolly] Richtig! Der Gegner antwortet …
+
+[irina-k51843b2d]
+irina: [coolly] Und jetzt?
+
 [erna-kf0eee434]
 erna: [warmly] Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
 
