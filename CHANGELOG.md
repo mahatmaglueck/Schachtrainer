@@ -4,6 +4,7 @@
 
 - Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv (auf Deutsch, mit allen fünf Trainern).
 - Fridolin siezt dich jetzt auch bei Eröffnungen, Endspielen und Lernkarten.
+- Wechselst du mitten in einer Aufgabe den Trainer, stellt der neue seine eigene Frage. Bisher trug er die Frage des alten vor.
 - Minispiele: Lotte, Ben und die anderen sagen dort jetzt ihre eigenen Sätze und sind wieder zu hören. Bisher kamen allgemeine Sätze ohne Stimme.
 - Zwei Geräte gleichzeitig: Lernst du am Rechner, während die App auf dem Handy offen ist, bleibt der Fortschritt von beiden. Bisher konnten Lernkarten, Notizen und Punkte des einen Geräts verloren gehen. Das gilt auch, wenn du zwischendurch ohne Netz gelernt hast.
 - „Meine Reise in der Rangliste zeigen“ und „Meine Charakterseite für andere zeigen“ bleiben so, wie du sie in den Einstellungen gewählt hast. Ein noch offenes Fenster schaltet sie nicht mehr zurück.

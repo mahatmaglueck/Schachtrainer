@@ -61,6 +61,9 @@ module.exports=async function brettstimmen(browser,out){
   assert.deepEqual(gesagt().slice(-2).map(x=>x.slice(0,17)),['Gelöst! Stark.','Das Motiv: Gabel.']);assert.match(await text(),/Du: .*O-O/)
   // Lernkarte: Thema und Frage, nach der Lösung das Motiv. Bei einem Grundsatz die Frage, der Grund und was zu beachten ist.
   heard.length=0;await p.evaluate(()=>{const [key,fen,moves,rating,kind,answers]=LP_DECK[16][3];lessonStart({id:key,fen,moves,rating,lp:{travel:true,id:16,pace:false,kind,answers,number:1,total:1}})});await hoert('Springergabel erkennen')
+  // Trainer mitten in der Aufgabe gewechselt: Der neue fragt selbst, statt die Frage des alten vorzutragen.
+  if(!sie){await p.evaluate(()=>{trainingCoach=null;TC.inject=null;soPlay({id:null,fen:'4k3/8/8/8/8/2n5/8/R3K2R b KQ - 0 1',moves:'c3e4 e1g1',rating:900,themes:'fork short',themes_de:[],review:1})});await p.waitForFunction(()=>TC.state==='try'&&!TC.busy);const alt=await text();assert.match(alt,/Kind/)
+   await p.evaluate(()=>{CO.id='gustav';draw()});await p.waitForFunction(()=>!document.querySelector('#otext [data-typing]'));const neu=await text();assert.match(neu,/Gustav/);assert.doesNotMatch(neu,/Kind/);await p.evaluate(()=>{CO.id='erna'})}
   // Eigener Fehler: Der Name des Gegners ist beliebig, den neuen Zug nennt der Trainer. Kein Satz bleibt übrig.
   const satz=await p.evaluate(who=>{const miss=[],t=lehrSie(['Richtig!',T('own.then',{opp:'Anna.Maria_7',mine:'Kf1'}),T('own.now',{m:'Dxd4'}),T('own.avoids',{a:'Kf1',b:'Txd2',s:'d2'}),T('lp.ask1'),T('lp.why18'),T('lp.mind',{t:T('lp.limit2')}),T('err.att.r',{d:'a7',t:'b7'})].join('\n'));const ids=vlFind(who,t,miss);return{ids,miss}},who)
   assert.deepEqual(satz.miss,[]);assert.deepEqual(satz.ids.slice(1,5).map(id=>LISTE[id].sagt),[sie?'In Ihrer Partie haben Sie hier anders gezogen.':'In deiner Partie hast du hier anders gezogen.','Jetzt gespielt:','Dame schlägt,','D vier.'])
