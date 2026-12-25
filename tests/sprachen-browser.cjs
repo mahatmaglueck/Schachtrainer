@@ -26,7 +26,7 @@ module.exports=async function sprachen(browser){
   // Auch die Sätze der Partieanalyse sind nie stumm.
   const R=await p.evaluate(A.stellungen,{puzzles:A.AUFGABEN.filter((x,i)=>i%5===0),coach:'erna'});assert.deepEqual(R.bad,[],l);assert.ok(R.n>=100&&R.k>=15,JSON.stringify(R))
   // Namen: der eigene fällt weg, fremde sind eine Lücke. Mehrere Sätze hintereinander werden alle gefunden.
-  assert.deepEqual(await p.evaluate(()=>[vlFind('erna',T('na.bridge',{n:'Magnus',s:T('gr.s2',{m:PL.N+'f3',n:'x',s:'e4',t:'e4'})})).length,vlFind('erna',T('think.q2')+' '+T('think.q3')).length,vlFind('erna','Xyz.').length]),[3,2,0],l)
+  assert.deepEqual(await p.evaluate(()=>[vlFind('erna',T('na.bridge',{n:'Magnus',s:T('gr.s2',{m:PL.N+'f3',n:'x',s:'e4',t:'e4'})})).length,vlFind('erna',T('think.q2')+' '+T('think.q3')).length,vlFind('erna','Xyz.').length,vlFind('erna',T('kn.frieden.r',{k:3,l:T('kn.p.r')+', '+T('kn.p.q')})).length]),[3,2,0,1],l)
   if(l==='en')assert.deepEqual(await p.evaluate(()=>[vlOhne('Rosa, look at this.','Rosa'),vlOhne('Well done, Rosa!','Rosa'),vlOhne('Rosamunde wins.','Rosa')]),['Look at this.','Well done!','Rosamunde wins.'])
   assert.deepEqual(errors,[])
  }finally{await p.close()}}
