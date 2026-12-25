@@ -20,6 +20,8 @@ class Matches {
 	public const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 	/** 1.77.0: freier Platz einer offenen Herausforderung. „*“ ist in Nextcloud-Benutzernamen nicht erlaubt. */
 	public const OPEN = '*';
+	/** Platz eines gelöschten Nutzers (UserDeletedListener). Wie „*“ kein erlaubter Name in Nextcloud. */
+	public const GONE = '?';
 	private const UCI = '/^[a-h][1-8][a-h][1-8][qrbn]?$/';
 	private const FEN = '#^[pnbrqkPNBRQK1-8/]{15,90} [wb] [KQkq-]{1,4} [a-h1-8-]{1,2} \d{1,3} \d{1,4}$#';
 
@@ -56,6 +58,9 @@ class Matches {
 	public function name(string $uid): string {
 		if ($uid === self::OPEN) {
 			return '';
+		}
+		if ($uid === self::GONE) {
+			return 'Gelöschter Nutzer';
 		}
 		$u = $this->users->get($uid);
 		return $u ? $u->getDisplayName() : $uid;

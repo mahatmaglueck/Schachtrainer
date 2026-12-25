@@ -649,7 +649,9 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .cobub.think{opacity:.7}
 /* Die Partie wartet: nur die Lehrperson spricht, ihre Knöpfe bleiben über der unteren Leiste. */
 .ocard:has(>.cobub.wait:not(.hide)) .obub{display:none}
-@media(max-width:780px){.cobub.wait{scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub.wait .btn{min-height:44px}}
+@media(max-width:780px){.cobub:is(.wait,.chat){scroll-margin-bottom:calc(var(--tap) * 2 + var(--sp-4))}#cobub:is(.wait,.chat) .btn{min-height:44px}}
+/* Kleines Kreuz oben rechts in der Sprechblase. Getroffen wird es auf der vollen Fingergröße. */
+.cotx,.obtx{position:relative}.sayx{position:absolute;top:0;right:0;width:var(--tap);height:var(--tap);display:grid;place-items:start end;padding:var(--sp-2);border:0;background:none;color:var(--mute);cursor:pointer}.sayx .ic{width:14px;height:14px}.sayx:hover{color:var(--ink)}:is(.cotx,.obtx):has(>.sayx)>b{padding-right:var(--sp-4)}
 .cotx p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cotx p.clamp.open{display:block}
 .obtx p.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.obtx p.clamp.open{display:block}
 .comore{display:block;margin:0 0 0 auto;min-height:var(--tap);min-width:var(--tap);border:0;background:none;color:var(--mute);font-size:var(--fs-xs);padding:var(--sp-1) 0;cursor:pointer}
