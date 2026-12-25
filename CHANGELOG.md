@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.89.1 – 2026-12-25
+
+- Minispiele: Lotte, Ben und die anderen sagen dort jetzt ihre eigenen Sätze und sind wieder zu hören. Bisher kamen allgemeine Sätze ohne Stimme.
+
 ## 1.89.0 – 2026-12-25
 
 **🎉 Das größte Update, das Schachtrainer je hatte.** Heute feiern wir uns mal selbst: Über 2.000 Sprachaufnahmen, 24 Minispiele, über 600 zusätzliche Lernkarten und mehr als 100 Änderungen. Aus einem Trainer ist ein ganzes Dorf geworden, das mit dir Schach spielt.

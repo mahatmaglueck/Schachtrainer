@@ -1,0 +1,82 @@
+# Wo Trainer und Gegner einen Text zeigen, aber nichts sagen. Der Stimmen-Wächter (tests/stimmen-waechter.cjs) liest diese Liste:
+# Bleibt in einem Browser-Test jemand stumm und steht hier nichts dazu, erscheint eine Warnung. Rot wird davon nichts.
+#   [bewusst] Grund    soll still bleiben
+#   [fehlt] Was        noch nicht aufgenommen. Nach der Aufnahme den Eintrag streichen, dann passt der Wächter auch dort auf.
+# Darunter je Zeile:  satz: genauer Satz, # steht für Zug, Zahl oder Name    text: Schlüssel aus l10n/texts.csv, auch motif.*
+#                     modus: ein ganzer Bereich am Brett                     ort: Trainertext außerhalb des Bretts, Anfang genügt
+
+[bewusst] Kurze Meldungen, während die App arbeitet
+satz: Lade Aufgabe …
+satz: Weiter …
+satz: # schaut hin …
+satz: # prüft deine Züge …
+satz: Prüfen wir das.
+
+[bewusst] Bedienhinweise und Angaben, die man besser liest als hört
+satz: Mit ‹ › gehst du durch die Partie.
+satz: Weiß
+satz: Schwarz
+satz: Die ersten # eigenen Züge
+satz: ohne Fehler und ohne Hinweise
+satz: # s
+
+[bewusst] Trainertexte auf Seiten ohne Brett: Reise, Profil, Grundsätze und die Karte nach der Partie
+ort: #hview .cobub
+ort: #hjpsay
+ort: #tdZoom
+ort: #tvhello
+ort: #grW
+ort: #otext .geCo
+
+[bewusst] Strategiekarten: In der App ist noch keine freigegeben, nur die Tests zeigen welche
+modus: strategie
+
+[fehlt] Eröffnungen: die Erklärung zu jedem Zug
+modus: learn
+
+[fehlt] Endspiele: Leitfragen, Schritte, Tipps und Rückmeldungen
+modus: endg
+
+[fehlt] Vorbereitung auf einen Gegner, enthält viele Namen und Zahlen
+modus: prep
+ort: #otext .cobub.one
+
+[fehlt] Nach dem Rätsel: der eigene Zug, das Motiv und die Erklärung
+satz: Du: #
+satz: Ausgangsstellung – # ist am Zug.
+satz: #
+text: tac.st.*
+text: motif.*
+satz: Gelöst!
+satz: Stark.
+satz: Richtig!
+text: proof.*
+text: grade.*
+
+[fehlt] Lernkarten: Thema, Denkfrage und Erklärung
+text: lp.*
+text: skill.*
+text: think.*
+text: learn.*
+text: lesson.*
+text: class.*
+text: gr.*
+text: open.good.*
+text: err.att*
+
+[fehlt] Eigene Fehler: der Vergleich mit dem Zug aus der Partie
+text: own.*
+
+[fehlt] Trainerprüfung und Partien mit Vorgabe
+satz: Achte noch einmal auf meine Bedingung: Wer gewinnt, ist mir gleich.
+satz: Wer gewinnt, ist mir gleich.
+satz: Lass nur keine Figur stehen, die der andere einfach nehmen kann.
+satz: Ich höre jeden Zug.
+satz: Heute spiele ich ohne #.
+satz: Zeig mir, dass du den Vorteil nutzen kannst.
+
+[fehlt] Partie und Minispiele: einzelne Sätze mit Namen
+text: gmv.*
+text: na.*
+satz: Denk an deine Partie gegen #: #
+satz: Siehst du es jetzt vorher?

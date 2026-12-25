@@ -259,7 +259,7 @@ function mgDests(){const S=MGS,d=new Map();if(!mgMyTurn()||S.id=='wuerfel'&&!S.d
  mgMoves(S.id,S.g,S.die).forEach(m=>{if(!d.has(m.from))d.set(m.from,[]);d.get(m.from).push(m.to)});return d}
 function mgMarks(){if(MG[MGS.id]?.na)return naMarks(MGS);const m={};if(MGS.id=='huegel')MG_CENTER.forEach(k=>m[k]='mghill');return m}
 const mgCo=(t,kind)=>{MGS.co=t;MGS.kind=kind||''};
-const mgSay=(k,ev)=>{const c=mgChar();MGS.say=fillSay(pickOne(sayList(c,k)),c,ev||null);SP.lastSay=MGS.say};
+const mgSay=(k,ev)=>{const c=mgChar();MGS.say=fillSay(pickOne(sayList(mergeChar0(c),k)),c,ev||null);SP.lastSay=MGS.say};
 // from: woher das Spiel gestartet wurde ({t,go}), sonst führt „Zurück“ in die Reise
 function mgStart(id,from){
  const d=MG[id];if(!d)return;

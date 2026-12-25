@@ -139,7 +139,8 @@ function vlTeile(t){
 }
 const vlHas=(who,t)=>{const k=vlKey(who,t);return VL_FILES[k]?k:''}
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
-function vlFind(who,t){
+// Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
+function vlFind(who,t,miss){
  const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n/).map(x=>x.trim()).filter(Boolean),out=[]
  const anon=x=>me?x.replace(new RegExp(',? '+vlEsc(me)+'(?!\\p{L})','gu'),''):x
  for(let i=0;i<L.length;){
@@ -147,14 +148,14 @@ function vlFind(who,t){
   const z=/^([^:]+): (.+)\.$/.exec(L[i]),parts=z&&vlTeile(z[2]),lead=parts&&vlHas(who,L[i])
   if(lead){
    const ids=parts.map(x=>vlTeil(who,x))
-   if(!ids.every(id=>VL_FILES[id]))break
+   if(!ids.every(id=>VL_FILES[id])){if(!miss)break;miss.push(L[i++]);continue}
    out.push(lead,...ids);i++
    continue
   }
   for(;n>i;n--){const x=L.slice(i,n).join(' ');if(k=vlHas(who,x)||vlHas(who,anon(x)))break}
   // Ein bloßer Zug wie „3. Sf3“ wird nicht gesprochen, danach geht es weiter.
   if(!k&&/^[#.…\s]*$/.test(vlNorm(L[i]))){i++;continue}
-  if(!k)break
+  if(!k){if(!miss)break;miss.push(L[i++]);continue}
   out.push(k);i=n
  }
  return out

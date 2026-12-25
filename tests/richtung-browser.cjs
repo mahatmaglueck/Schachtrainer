@@ -25,7 +25,7 @@ module.exports=async function richtung(browser,out){
    const analyse=()=>p.evaluate(()=>{GV.my='b';GV.myKnown=true;GV.op=null;GV.an=['f2f3','e7e5','g2g4','d8h4','e2e4'].map((best,i)=>({cp:i===3?null:0,mate:i===3?-1:null,best,pv:[best],depth:16,src:'Stockfish'}));classify();openZen(true);gRender()})
    await p.evaluate(()=>{goPartien();return pvAnalyse(7)});await analyse();assert.equal(await p.locator('#trainingBack').getAttribute('title'),'Meine Partien')
    await p.locator('#trainingBack').click();assert.deepEqual(await p.evaluate(()=>[view,PV.on]),['coach',true],'Zurück in die Liste')
-   await p.evaluate(()=>{prTab('over');prGameOpen(7,'prMine',()=>{setView('coach');prTab('over')})});await p.waitForFunction(()=>GV.srvId===7);await analyse();assert.equal(await p.locator('#trainingBack').getAttribute('title'),'Zurück zum Profil')
+   await p.evaluate(()=>{GV.srvId=null;prTab('over');prGameOpen(7,'prMine',()=>{setView('coach');prTab('over')})});await p.waitForFunction(()=>GV.srvId===7);await analyse();assert.equal(await p.locator('#trainingBack').getAttribute('title'),'Zurück zum Profil')
    // 4 · Alle Knöpfe an einer Stelle: eine Reihe unter der Zugleiste, ohne Scrollen zu sehen, in jedem Zustand gleich.
    const tools=()=>p.locator('#ztools button:visible').evaluateAll(L=>L.map(b=>{const r=b.getBoundingClientRect();return[b.innerText.trim(),Math.round(r.top),Math.round(r.bottom),r.height>=44]}))
    const T0=await tools();assert.deepEqual(T0.map(x=>x[0]),['Üben (1)','Chat','Teilen','Erklären'].filter(x=>x!=='Teilen'||T0.length===4),at);assert.equal(new Set(T0.map(x=>x[1])).size,1,'Eine Reihe');assert.ok(T0.every(x=>x[3]))
