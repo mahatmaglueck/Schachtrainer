@@ -297,15 +297,22 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Tagesziel und Serien klappen unter der Begrüßung auf. „Neu für dich“ steht als Karte auf Heute, unterwegs sagt nur ein kurzer Hinweis Bescheid.
 - Nachgeladene Daten zeichnen nur die Listen neu. Ohne Server oder bei einem Fehler bleibt die Seite bedienbar. Prüfung: `tests/heute-browser.cjs`.
 
+### Einstellungsseiten der Nextcloud
+
+- Persönlich, in dieser Reihenfolge: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. Nichts steht ohne Überschrift, Unwiderrufliches ganz unten.
+- Verwaltung: erst alles, was „Speichern und prüfen“ speichert (Engine mit Großmeisterpartien, Partien auswerten, KI-Trainer), dann der Knopf, darunter Stimmen und Übersetzungen mit eigenen Knöpfen. Technisches steht zugeklappt unter „Feineinstellungen“.
+- `tests/gliederung.test.cjs` legt fest, welches Feld in welche Gruppe gehört. Ein neues Feld dort eintragen.
+
 ### Fenster
 
 - Ein Fenster gibt es nur, wenn man etwas **auswählt, bestätigt oder verschickt** und danach genau dort weitermacht. Lesen, Üben und Bearbeiten gehört auf eine Seite, Zusatzinformationen klappen auf oder wachsen aus ihrer Karte.
-- Es gibt genau vier Fenster. `WINDOWS` in `tests/design_test.py` nennt sie, jedes weitere lässt die Prüfung scheitern. Auch einfache Rückfragen des Browsers (`confirm`, `alert`, `prompt`) sind verboten.
+- Es gibt genau fünf Fenster. `WINDOWS` in `tests/design_test.py` nennt sie, jedes weitere lässt die Prüfung scheitern. Auch einfache Rückfragen des Browsers (`confirm`, `alert`, `prompt`) sind verboten.
   1. **Neue Partie** (`ngOpen`): Farbe und Bedenkzeit.
   2. **Person wählen** (`personBox`): Gegner, Trainer und Spielersuche.
   3. **Bestätigen** (`askBox`): Aufgeben, Löschen, Partie ersetzen, Fortschritt zurücksetzen, Freigaben. Der Fokus steht immer auf „Abbrechen“, nicht Umkehrbares ist rot. Scheitert die Aufgabe, bleibt das Fenster mit einem Hinweis offen.
   4. **Teilen** (`shareBox`): Rätsel, Aufgabe, Stellung mit Frage.
-- Alle vier schließen mit Escape, Kreuz und Tippen daneben. Der Fokus bleibt darin und kehrt danach zum Auslöser zurück. Prüfung: `tests/fenster-browser.cjs`.
+  5. **Woher kommst du?** (`welOpen`, `31a-willkommen.js`, Entscheidung von René): einmal beim ersten Öffnen, vor dem Prolog. Lichess, Chess.com, „Duolingo oder woanders“, „Ich fange neu an“. Kein Konto ist vorgewählt. Schließen heißt „neu anfangen“. Fehlt eine Wertung oder lassen sich Partien nicht holen, geht es trotzdem weiter. Prüfung: `tests/willkommen-browser.cjs`.
+- Alle schließen mit Escape, Kreuz und Tippen daneben. Der Fokus bleibt darin und kehrt danach zum Auslöser zurück. Prüfung: `tests/fenster-browser.cjs`.
 
 - **Seite mit Rückweg** (`hjPage`, `pgBind` in `33b-seite.js`) ersetzt das Fenster: Navigation bleibt, die Ansicht darunter bleibt unverändert stehen, Seiten lassen sich stapeln. Zurück und Escape führen eine Stufe zurück, mit Fokus und Scrollstand. Ein Bereichswechsel schließt alle. Ein offenes Auswahlfenster wartet so lange unsichtbar. Liegt sie über der Partieanalyse, gehören Escape und Pfeile der Seite allein. Auch das Protokoll (`logOpen`) und die Einstellungen der eigenständigen Version (`hjSettings`) sind Seiten. Prüfung: `tests/einstellungen-browser.cjs`.
 

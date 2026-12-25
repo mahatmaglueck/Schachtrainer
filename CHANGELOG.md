@@ -138,6 +138,10 @@
 - Partieanalyse: Dein Trainer spricht jetzt auch unter dem Analysebrett. Er liest den Überblick, die Erklärung zu deinen Fehlern und starken Zügen und die Texte beim Üben vor (auf Deutsch). Blätterst du nur durch, schweigt er. Der Schalter ist derselbe wie für die Stimmen am Brett.
 - Partieanalyse: Fridolin siezt dich jetzt auch hier.
 - Partieanalyse: Die Erklärung folgt jetzt einer klaren Reihenfolge: dein Fehler, was der Gegner damit macht, der bessere Zug und warum er besser ist. Der Trainer spricht auch die Züge, zum Beispiel „Dein Fehler: Springer G7“.
+- Neu: Wer die App zum ersten Mal öffnet, wird gefragt, woher er kommt. Mit Lichess oder Chess.com bringst du deine Partien und deine Wertung gleich mit. Kommst du von Duolingo oder woanders, zeigen sechs kurze Stellungen, was du kannst. Wer neu anfängt, beginnt wie bisher bei Gustav.
+- Behoben: Wer erst sein Profil öffnete und danach Lichess oder Chess.com verband, blieb bei 800 Elo. Jetzt gilt die Wertung von dort, bis du hier deine erste Partie gegen einen Gegner gewertet hast.
+- Persönliche Einstellungen neu geordnet: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. „Gespeichert“ bleibt jetzt immer im Bild, und alle elf Sprachen stehen zur Wahl.
+- Verwaltung neu geordnet: Der Knopf „Speichern und prüfen“ steht unter allem, was er speichert. Technische Feinheiten sind zugeklappt.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

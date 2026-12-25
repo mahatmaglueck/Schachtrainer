@@ -25,9 +25,9 @@ function liTop(){try{if(window.parent!==window&&window.parent.location.origin===
 const liHome=()=>location.origin+location.pathname.replace(/\/frame$/,'/')
 const liB64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
 const liRandom=()=>liB64(crypto.getRandomValues(new Uint8Array(48)))
-function liSay(key,p,link){LI.msg=key?T(key,p):'';LI.link=!!link;liPaint();if($('lgBody')){LG.note=lgCan()?'':LI.msg;lgPaint()}}
+function liSay(key,p,link){LI.msg=key?T(key,p):'';LI.link=!!link;liPaint();welSay(LI.msg);if($('lgBody')){LG.note=lgCan()?'':LI.msg;lgPaint()}}
 
-// to: 'play' führt nach der Anmeldung zurück zur Gegnersuche, sonst zu den Spielkonten.
+// to: 'play' führt nach der Anmeldung zurück zur Gegnersuche, 'start' ins Willkommensfenster, sonst zu den Spielkonten.
 async function liStart(to){
  // Ohne https gibt der Browser die nötige Verschlüsselung nicht frei.
  if(!window.crypto?.subtle)return liSay('li.secure')
@@ -38,7 +38,7 @@ async function liStart(to){
  try{await liLoad()}catch(e){stErr(e);LI.busy=false;return liSay(liWhy(e))}
  LI.busy=false;liPaint()
  const verifier=liRandom(),state='li-'+liRandom()
- try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid(),to:to==='play'?to:''}))}catch(e){stErr(e);return liSay('li.fail')}
+ try{sessionStorage.setItem(LI_WAIT,JSON.stringify({verifier,state,at:Date.now(),uid:liUid(),to:['play','start'].includes(to)?to:''}))}catch(e){stErr(e);return liSay('li.fail')}
  const q=new URLSearchParams({response_type:'code',client_id:'schachtrainer',redirect_uri:liHome(),code_challenge_method:'S256',code_challenge:liB64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),state})
  if(LI_SCOPE)q.set('scope',LI_SCOPE)
  liTop().location.assign(LI_URL+'/oauth?'+q)
@@ -53,7 +53,11 @@ async function liReturn(){
  for(const k of ['code','state','error','error_description'])q.delete(k)
  w.history.replaceState(w.history.state,'',w.location.pathname+(q.size?'?'+q:'')+w.location.hash)
  const play=wait?.to==='play'
+ if(wait?.to==='start'){WEL.hold=true;goTab('heute');await liRedeem(wait,state,code,error);return welBack()}
  if(play){goTab('spielen');lgPage()}else{goPartien();gTab('acc')}
+ await liRedeem(wait,state,code,error)
+}
+async function liRedeem(wait,state,code,error){
  // Nur die selbst begonnene Anmeldung zählt, höchstens eine Viertelstunde lang.
  if(!wait||wait.state!==state||wait.uid!==liUid()||Date.now()-wait.at>9e5)return liSay('li.expired')
  if(error||!code)return liSay(error==='access_denied'?'li.cancelled':'li.fail')
@@ -80,12 +84,19 @@ async function liReturn(){
   await liName(LI.acc.name)
  }catch(e){stErr(e);LI.busy=false;liSay(liWhy(e))}
 }
+// Name bei Lichess oder Chess.com speichern und gleich die Wertung dazu holen, sonst gälte bis zu einer Stunde die alte.
+async function accSave(names){
+ await api('api/settings',{method:'PUT',body:JSON.stringify(names)})
+ L.names={...L.names,...names};window.__MYNAMES=[L.names.lichess,L.names.chesscom].filter(Boolean)
+ if('chesscom' in names)$('gcc').value=names.chesscom
+ pvRender()
+ tvRatings(true).then(()=>{const e=HJ.s.elo;hjEloInit();if(HJ.s.elo!==e&&HJ.synced)hjSave()}).catch(stErr)
+}
 // Der Lichess-Name kommt nur noch aus der Anmeldung. Beim Trennen verschwindet er.
 async function liName(name){
  if(!window.__SERVER||typeof api!=='function')return
  try{
-  await api('api/settings',{method:'PUT',body:JSON.stringify({lichess:name})})
-  L.names={...L.names,lichess:name};window.__MYNAMES=[name,L.names.chesscom].filter(Boolean);$('gli').value=name;pvRender();liPaint()
+  await accSave({lichess:name});$('gli').value=name;liPaint()
  }catch(e){stErr(e)}
 }
 /* Anfrage mit Freigabe. Hat Lichess sie beendet, gilt sie auch hier nicht mehr. */
