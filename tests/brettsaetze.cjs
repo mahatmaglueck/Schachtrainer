@@ -32,6 +32,9 @@ const GESPROCHEN={
  'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.','an.theory':'Die Theorie spielt hier:',
  'an.findbook':'Finde den Theoriezug.','an.findbook.sie':'Finden Sie den Theoriezug.','an.findmate':'Finde das Matt.','an.findmate.sie':'Finden Sie das Matt.','an.nobook':'Das ist nicht der Theoriezug. Versuch es noch einmal.','an.nobook.sie':'Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.',
  'an.nobook2':'Das ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2.sie':'Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.',
+ // Endspiele
+ 'end.misswin':'Damit ist der Gewinn weg.','end.missdraw':'Damit gewinnt Weiß.','end.show':'Dieser Zug passt zum Plan.','end.best':'Dieser Zug ist hier stark.','learn.held':'So lange gehalten. Ziel erreicht!',
+ 'ol.first':'Schau dir den ersten Zug an. Tippe dafür auf den Pfeil.','ol.first.sie':'Schauen Sie sich den ersten Zug an. Tippen Sie dafür auf den Pfeil.',
  'hi.gustav':'Ich glaube, ich würde diesen Zug spielen. Ganz sicher bin ich mir aber nie.','hi.erna':'Probier doch mal diesen Zug, Kind.','hi.theo':'Schau dir diesen Zug an.','hi.fridolin':'Na gut, ein Hinweis. Mehr gibt es nicht.'
 }
 // Läuft im Browser. Ergibt [Figur, Art, Text auf dem Bildschirm, Schlüssel]
@@ -89,6 +92,19 @@ function sammeln(){
   for(const t of ['Du bist Weiß und beginnst.','Du bist Weiß – würfle für deinen ersten Zug.','Erst würfeln – unten auf „Würfeln“ tippen.','Mit dieser Figur geht kein Zug – du setzt aus.','Du stehst im Schach: Diesmal darfst du jede Figur ziehen.','Remis – keiner kam durch. Noch eine Runde?'])add(w,'mini',t)
   add(w,'mini','Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!','free.his');add(w,'mini','Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!','free.mine');add(w,'mini','Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!','hill.his')
  }
+ // Lernen: Eröffnungen Zug für Zug, Endspiele und die Erklärung nach dem Rätsel. Fridolin siezt.
+ {const mine=trainingCoach
+  for(const c of COACHES){
+   trainingCoach=c;const w=c.id,sie=w==='fridolin',L=(t,k='')=>add(w,'lehre',lehrSie(t),k),plain=t=>{const d=document.createElement('div');d.innerHTML=String(t).replace(/<br>/g,' ');return d.textContent}
+   for(const l of DATA.flatMap(d=>d.lines))for(const t of l.ch?.m||[])if(t)L(plain(t),'~zug')
+   L('Schau dir den ersten Zug an: Tippe auf › (nächster Zug).','ol.first'+(sie?'.sie':''));L('Du spielst Weiß. Zieh den ersten Zug.');L('Du spielst Schwarz. Weiß zieht zuerst, dann bist du dran.')
+   for(const e of ENDG)for(const x of ['q','1','2','3'])L(T('end.'+e.id+'.'+x),'~zug')
+   for(const k of ['end.misswin','end.missdraw','end.piece','end.show','end.best','learn.promoted','learn.held'])L(t0(k),k)
+   for(const t of ['Matt – das ist mehr als Remis!','Matt!','Du bist matt.','Remis – gut verteidigt!','Patt! Der König hatte kein Feld mehr.','Remis – das reicht hier nicht.','Der Bauer ist durch.','Zu viele Züge gebraucht.'])L(t)
+   for(const t of ['Gelöst! Stark.','Das war die Lösung.',T('grade.clue'),T('grade.piece'),T('proof.corrected')])L(t)
+   for(const k of TAC_MOTIFS)L(T('motif.t',{m:T('theme.'+k)})+' '+T('motif.'+k))
+  }
+  trainingCoach=mine}
  const seen=new Set
  return out.map(([w,a,t,k,id])=>[id||vlKey(w,t),w,a,id?t:vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
 }
@@ -101,11 +117,27 @@ const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:
 const MINISPIELE=['erna']
 // Felder spricht die Stimme als Buchstabe und Zahlwort (Fridolin sagte bei H7 und H8 „Hä“, dort steht das H ausgeschrieben), die Figur mit offener Stimme, weil das Feld folgt.
 const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],HA=['fridolin H7','fridolin H8'],teil=(t,who)=>/^[A-H][1-8]$/.test(t)?(HA.includes(who+' '+t)?'Ha':t[0])+' '+ZAHL[t[1]]+'.':/^(Schach|Matt|Kurze|Lange|wird)/.test(t)?t+'.':t+','
+// Züge und Felder in ganzen Texten: „Lxc6“ → „Läufer schlägt C sechs“, „d1–h5“ → „D eins bis H fünf“, „6. Reihe“ → „sechste Reihe“
+const PC={K:'König',D:'Dame',T:'Turm',L:'Läufer',S:'Springer'}
+// Wo das gesprochen holpert, eigene Worte
+const GLATT=[['Sofortiges Lxc6 und Sxe5 gewinnt aber noch keinen Bauern','Gleich auf c6 und e5 zu schlagen gewinnt aber noch keinen Bauern'],['droht wirklich Lxc6 nebst Sxe5 –','droht wirklich der Schlag auf c6 und danach auf e5.'],
+ ['bereitet …b5 (Gegenangriff am Damenflügel) vor','bereitet den eigenen Vorstoß b5 vor'],['mit g4–g5 die Bauern','mit g4 und g5 die Bauern'],['Sturm g4–g5–h4','Sturm mit g4, g5 und h4'],['(Weiß kann nicht e5 vorstoßen) ',''],[' (Auf f5 würde er einfach geschlagen.)',' Auf f5 würde er einfach geschlagen.'],
+ ['nicht nach c3 (da steht der Bauer)','nicht nach c3, da steht der Bauer'],[' (h7)',', genauer auf h7'],[' (d2–f1–g3)',', über d2 und f1 nach g3'],['verhindert …Sg4 (Angriff auf den Läufer e3)','verhindert den Springer auf g4'],['für …b5 und …Tc8','für den Vorstoß b5 und den Turm auf c8'],[' (»Giuoco Pianissimo« – das ganz ruhige Spiel)','. Das nennt man Giuoco Pianissimo, das ganz ruhige Spiel'],['verhindert …Lg4, das den Springer','verhindert den Läufer auf g4, der den Springer'],['mit Lh6 Druck','mit dem Läufer auf h6 Druck']]
+function sprich(t,who){
+ for(const [a,b] of GLATT)t=t.replace(a,b)
+ const feld=f=>(f[0]==='h'&&who==='fridolin'?'Ha':f[0].toUpperCase())+' '+ZAHL[f[1]]
+ return t.replace(/»|«/g,'').replace(/ ?\(([cd])\)/g,'').replace(/(auf der|steht auf der) 6\. Reihe/g,'$1 sechsten Reihe').replace(/6\. Reihe/g,'sechste Reihe').replace(/4\. Reihe/g,'vierte Reihe')
+  .replace(/(\bDiagonale[n]? |\(|, )?([a-h][1-8])–([a-h][1-8])–([a-h][1-8])/g,(_,v='',a,b,c)=>v+feld(a)+', '+feld(b)+', '+feld(c))
+  .replace(/([a-h])([1-8])–([a-h])([1-8])/g,(_,a,b,c,d)=>feld(a+b)+(a===c?', ':' bis ')+feld(c+d))
+  .replace(/…?\b([KDTLS])(x?)([a-h][1-8])\b/g,(_,p,x,f)=>PC[p]+(x?' schlägt ':' ')+feld(f)).replace(/…(?=[a-h][1-8])/g,'').replace(/\b[a-h][1-8]\b/g,feld)
+  .replace(/\b([a-h])-(?=[A-Z])/g,(_,a)=>a.toUpperCase()+'-').replace(/JETZT/g,'Jetzt').replace(/NICHT/g,'nicht')
+}
 function liste(saetze,stimmen){
  const out=['# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben','# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.']
  for(const [id,who,art,,t,k] of saetze){
   if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
-  const say=GESPROCHEN[k]||(k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},tag=art==='teil'?'':f[art]||f['*']||TON[art]
+  const say=GESPROCHEN[k]||(k==='~zug'?sprich(t,who):k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},// Erklärtexte brauchen keine Regieanweisung, die Zeichen kosten nur Guthaben
+   tag=art==='teil'||art==='lehre'?'':f[art]||f['*']||TON[art]
   if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
   out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)
  }

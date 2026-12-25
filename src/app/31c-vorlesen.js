@@ -197,7 +197,7 @@ function vlRead(el){
  return L.map(x=>{
   // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
   if(x.matches('.zbt')){const w=({Besser:'Besser war: ','Lösung':'Die Lösung: '})[x.firstChild.textContent],m=/^(?:\d+[.…] )?\S+/.exec(x.lastChild.textContent.trim());return w&&m?w+m[0]+'.':''}
-  const c=x.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).filter(Boolean).join('\n').trim()
+  const c=x.cloneNode(true);c.querySelectorAll('[data-still]').forEach(e=>e.remove());c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).filter(Boolean).join('\n').trim()
 }
 function vlBoard(){
  const now={},on=vlCoachOn()&&!VL.k

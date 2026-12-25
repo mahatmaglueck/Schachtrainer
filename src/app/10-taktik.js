@@ -381,7 +381,7 @@ async function tacDone(ok,from){
   TC.state=ok?'solved':'show';TC.done=true;tacVInit(from);if(ok)tacMark()
   TC.lpOutcome=lpRecord(TC.p,!ok||TC.help?1:TC.hinted?2:3,!ok?'shown':TC.hinted?'help':TC.help?'retry':'ok')
   if(TC.lpOutcome==='shown')TC.lpOutcome='seen'
-  TC.msg=esc(T(TC.p.lp.rule!=null?'lp.why'+TC.p.lp.rule:LP_SKILLS[TC.p.lp.id-1].label))
+  TC.msg=TC.p.lp.rule!=null?esc(T('lp.why'+TC.p.lp.rule)):`<span data-still>${esc(T(LP_SKILLS[TC.p.lp.id-1].label))}</span>`
   if(TC.p.lp.pace){
    const seconds=Math.round((Date.now()-TC.t0)/1000)
    TC.msg=esc(T(LP_SKILLS[TC.p.lp.id-1].label))+' · '+seconds+' s / '+TC.p.lp.pace+' s'
@@ -432,7 +432,7 @@ async function tacDone(ok,from){
  }
  let rr=null;try{rr=await api('/api/tactics/result',{method:'POST',body:JSON.stringify({id:TC.p.id,ok,help:TC.help||TC.hinted,outcome:tacOutcome(ok),miss:!!TC.help})})}catch(e){stErr(e)}
  if(serial!==TC.request||special&&epRun!==special)return
- if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.hinted?T(TC.pieceShown?'grade.piece':'grade.clue'):TC.help?T('proof.corrected'):'Gelöst! Stark.'):'Das war die Lösung.';cofCancel();if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' '+(ok&&TC.hinted?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' '+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)}catch(e){stErr(e)}if(special?.story)TC.msg+='<br>'+esc(special.story);else if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' '+hs}draw();tacStatus()}
+ if(ok&&!TC.help&&!TC.hinted)try{hjTh(TC.p.themes)}catch(e){stErr(e)}TC.delta=rr?rr.delta||0:null;if(rr&&!TC.own)try{const h=JSON.parse(ls.get('ot-tdh','[]'))||[];h.push(TC.delta);ls.set('ot-tdh',JSON.stringify(h.slice(-30)))}catch(e){stErr(e)}TC.msg=ok?(TC.hinted?T(TC.pieceShown?'grade.piece':'grade.clue'):TC.help?T('proof.corrected'):'Gelöst! Stark.'):'Das war die Lösung.';cofCancel();if(ok)try{wmPuzzle(false,null,TC.p&&TC.p.themes)}catch(e){stErr(e)}if(rr&&(TC.help||TC.hinted||!ok)&&TC.delta)try{TC.msg+=' <span data-still>'+(ok&&TC.hinted?stT(['Mit Tipp zählt die Aufgabe nicht als gelöst: Wertung {d}.','With a hint the puzzle does not count as solved: rating {d}.']):stT(['Wertung {d}.','Rating {d}.'])).replace('{d}',(TC.delta>0?'+':'')+TC.delta)+'</span>'}catch(e){stErr(e)}if(ok&&TC.mt&&(TC.help||TC.hinted))try{TC.msg+=' <span data-still>'+(HJ_DE()?'Merk dir: ':'Remember: ')+hjMisHint(TC.mt)+'</span>'}catch(e){stErr(e)}if(special?.story)TC.msg+='<br>'+esc(special.story);else if(ok){const hs=hjTrainSay('tac');if(hs)TC.msg+=' <span data-still>'+hs+'</span>'}draw();tacStatus()}
 function tacA(){
  if(TC.own&&['off','ownError','ownEmpty','ownDone'].includes(TC.state)&&hjMis('own')?.k==='hoe1')return studyStart('hoe1')
  if(TC.state!=='try'||TC.busy)return
@@ -507,7 +507,8 @@ function tacStep(){const h=TC.vh;
   x=T(m.c==TC.me?(i-1>=TC.v0&&TC.state=='show'?'tac.st.sol':'tac.st.me'):'tac.st.opp',{m:sm});
   x+=/#/.test(m.san)?' · '+T('tac.st.mate'):/\+/.test(m.san)?' · '+T('tac.st.check'):/x/.test(m.san)?' · '+T('tac.st.cap'):'';
   if(i>=N){
-   x=TC.p.own?TC.msg:x+'<br>'+TC.msg
+   // data-still: steht da, wird aber nicht gesprochen. Sonst bliebe der Trainer schon beim Zug stehen und käme nie zur Erklärung.
+   x=TC.p.own?TC.msg:`<span data-still>${x}</span><br>${TC.msg}`
    const motif=TC.own?'':tacMotif(TC.p)
    if(motif)x+=`<br><strong>${esc(T('motif.t',{m:T('theme.'+motif)}))}</strong> ${esc(T('motif.'+motif))}`
    if(m.san.endsWith('#'))x+='<br>'+esc(mateExplanation(TC.g.fen()))

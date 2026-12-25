@@ -3,7 +3,7 @@ const NMV={k:null,on:false};
 /* Erste Handlung vor Erklärung und Namensgeschichte: nach tatsächlichem Modus und eigener Farbe. */
 function olLead(){const t=mode=='learn'?stT(['Schau dir den ersten Zug an: Tippe auf › (nächster Zug).','Look at the first move: tap › (next move).'])
   :mode=='drill'?(side=='w'?stT(['Du spielst Weiß. Zieh den ersten Zug.','You play White. Make the first move.']):stT(['Du spielst Schwarz. Weiß zieht zuerst, dann bist du dran.','You play Black. White moves first, then it is your turn.'])):stT(['Spiel los.','Go ahead.'])
- return`<p class="olead"><b>${esc(t)}</b></p>`}
+ return`<p class="olead"><b>${esc(lehrSie(t))}</b></p>`}
 function pop(){
  const c=line.ch,i=bookPly()-1;let num='',lb='',sd='',tx='';
  if(mode=='game')return;
@@ -22,7 +22,7 @@ function pop(){
  let background=''
  if(mode=='play'&&!book){lb='Freies Spiel';tx='Du hast die Hauptvariante verlassen. Jetzt gelten die Grundprinzipien: Zentrum, Figuren entwickeln, rochieren, keine Figur doppelt ziehen.'}
  else if(i<0){const d=DATA.find(d=>d.lines.includes(line));lb=d?`${d.label} ${d.name} → 1…${de(line.first)}`:line.name;tx=olLead();background=`${line.strat||''}`+(line.w?`<span class="oside"><b>♔ Weiß achtet auf:</b> ${line.w}</span>`:'')+(line.b?`<span class="oside"><b>♚ Schwarz achtet auf:</b> ${line.b}</span>`:'')}
- else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?c.m[i]:''}
+ else{num=`${Math.floor(i/2)+1}${i%2?'…':'.'}`;lb=de(line.san[i]);sd=i%2?'Schwarz':'Weiß';tx=c&&c.m[i]?lehrSie(c.m[i]):''}
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
  const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
  if(testing){lb=trRaw(side==='w'?'Weiß':'Schwarz');num=sd='';tx=olDetail(lesson)}
