@@ -2473,7 +2473,7 @@ async function serverSample(input, opts) {
   const tools = (opts.tools || []).map(t => ({name: t.name, description: t.description || '', input_schema: t.inputSchema || {type: 'object'}}));
   for (let round = 0; round < 6; round++) {
     const r = await fetch('api/claude', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({messages, tools}), signal: opts.signal});
+      body: JSON.stringify({messages, tools, lang: typeof LANG == 'undefined' ? 'de' : LANG}), signal: opts.signal});
     if (!r.ok) {
       const j = await r.json().catch(() => ({}));
       const err = new Error(j.message || 'Claude-Fehler'); err.code = j.code || (r.status == 401 ? 'not_granted' : 'unavailable'); throw err;
@@ -10428,7 +10428,11 @@ const HJT_={
   lockedby:'🔒 You meet them on the hero’s journey – {w}',after:'after {c}',later:'later'}};
 function HJT(k,v){const d=HJ_DE()?HJT_.de:HJT_.en;let s=d[k]!=null?d[k]:(HJT_.de[k]||k);if(!HJ_DE())s=trRaw(s);if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?v[x]:m);return s}
 function hjDef(){return{v:2,xp:0,title:'',done:{},stars:{},cnt:{tac:0,own:0,end:0,line:0},base:{},res:{},duel:null,pub:true,prof:false,q:'',skip:{},ngp:0,rev:{},day:{d:'',n:0},streak:{n:0,last:''}}}
-function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};return s}
+function hjNorm(o){const s=Object.assign(hjDef(),o||{});s.cnt=Object.assign({tac:0,own:0,end:0,line:0},s.cnt||{});s.day=s.day||{d:'',n:0};s.streak=s.streak||{n:0,last:''};s.rev=s.rev||{};
+ // Ältere Serverstände enthalten statt {} manchmal []. Einträge darin gingen beim Speichern verloren.
+ for(const k of HJ_MAPS)if(Array.isArray(s[k]))s[k]={...s[k]}
+ return s}
+const HJ_MAPS=['done','stars','cnt','base','res','skip','rev','opp','mg','th','way','tries','riv','gt','nar','study','lw','bs','lq','proofs','learningCrests','trainDays','mist','gr']
 try{HJ.s=hjNorm(JSON.parse(ls.get('ot-hero','null')))}catch(e){HJ.s=hjDef()}
 let hjSaveT=0;
 function hjSave(){
@@ -10442,12 +10446,26 @@ function hjSave(){
  if(window.__SERVER&&typeof api=='function'){
   clearTimeout(hjSaveT)
   const pending=setTimeout(async()=>{
-   try{await api('/api/hero',{method:'PUT',body:JSON.stringify(HJ.s)})}
+   try{const sent=JSON.stringify(HJ.s);hjTake(await api('/api/hero',{method:'PUT',body:JSON.stringify({...HJ.s,was:HJ.srv})}),sent)}
    catch(e){stErr(e)}
    finally{if(hjSaveT===pending)hjSaveT=0}
   },700)
   hjSaveT=pending
  }
+}
+/* HJ.srv: Serverstand, auf dem dieses Fenster aufbaut. Hat inzwischen ein anderes Gerät gespeichert, führt der Server zusammen (Progress.php)
+   und schickt das Ergebnis. Übernommen wird nur, was sich ansammelt. Laufendes wie ein Duell bleibt, wie es hier ist. */
+const HJ_SUM=['xp','cnt','done','skip','stars','badges','nar','th','opp','mg','gt','lw','bs','lq','study','learningCrests','trainDays','elo','eloN','eloBest','eloH','streak','day','bestStreak','pro','pro0']
+function hjTake(r,sent){
+ const m=r?.merged
+ if(!m){if(r?.last)HJ.srv=r.last;return}
+ if((m.rst||0)!==(HJ.s.rst||0)||(m.ngp||0)!==(HJ.s.ngp||0))return hjSync()
+ // Inzwischen weitergespielt: Das nächste Speichern führt wieder zusammen.
+ if(JSON.stringify(HJ.s)!==sent)return
+ const n=hjNorm(m)
+ for(const k of HJ_SUM)if(n[k]!==undefined)HJ.s[k]=n[k]
+ HJ.s.last=HJ.srv=r.last
+ ls.set('ot-hero',JSON.stringify(HJ.s))
 }
 async function hjSync(){
  if(!window.__SERVER||typeof api!='function')return;
@@ -10474,11 +10492,14 @@ async function hjSync(){
   // Der Prolog gibt keine Punkte. Gesehen ist er trotzdem auf jedem Gerät.
   if(h&&(h.rst||0)===(HJ.s.rst||0))for(const k of ['pro','pro0'])if(h[k]&&!HJ.s[k]){HJ.s[k]=h[k];ls.set('ot-hero',JSON.stringify(HJ.s))}
   const sx=s=>(s.ngp||0)*1e9+(s.xp||0)+(s.eloN||0);
-  if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s))){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
+  // Gleich viele Punkte, aber der Server ist neuer: Dort steckt schon, was andere Geräte dazugelernt haben.
+  const fresher=h&&(h.rst||0)===(HJ.s.rst||0)&&sx(h)===sx(HJ.s)&&!hjSaveT&&(h.last||0)>(HJ.s.last||0);
+  if(h&&typeof h=='object'&&((h.rst||0)>(HJ.s.rst||0)||sx(h)>sx(HJ.s)||fresher)){HJ.s=hjNorm(h);hjFix();ls.set('ot-hero',JSON.stringify(HJ.s));try{stgInit();stgCalc();stgApply()}catch(e){stErr(e)}}
   else if(h&&typeof h==='object'&&!hjSaveT&&['prof','pub'].some(k=>typeof h[k]==='boolean'&&h[k]!==HJ.s[k])){
    for(const k of ['prof','pub'])if(typeof h[k]==='boolean')HJ.s[k]=h[k]
    ls.set('ot-hero',JSON.stringify(HJ.s))
   }
+  if(h?.last&&h.last===HJ.s.last)HJ.srv=h.last
   if(sx(HJ.s)>(h?sx(h):-1)&&(HJ.s.rst||0)>=((h&&h.rst)||0))hjSave()}catch(e){stErr(e)}
 }
 const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||HJT('hero');
@@ -11434,11 +11455,28 @@ function hjAv(id){const p=id=='schatten'?'held':id,cp=` data-cp="${esc(String(id
 
 /* ---------- Fortschritt geräteübergreifend: Eröffnungs-Wiederholung und Endspiele ---------- */
 const stPushT={};
-function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{let v={};try{v=JSON.parse(ls.get(k==='lp'?lpStorageKey():k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
+/* Lernkarten: srv nennt den Serverstand, auf dem dieses Gerät aufbaut. Hat ein anderes inzwischen gespeichert, schickt der Server beide Stände zusammengeführt zurück. */
+async function lpSend(){
+ const key=lpStorageKey(),sent=ls.get(key,'null'),r=await api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:JSON.parse(sent)||{}})})
+ if(!r?.at||ls.get(key,'null')===null)return
+ if(ls.get(key,'null')===sent)ls.set(key,JSON.stringify({...(r.merged||JSON.parse(sent)),srv:r.at}))
+ // Inzwischen weitergelernt: Ohne Zusammenführung passt der Stand, sonst holt es das nächste Speichern nach.
+ else if(!r.merged){const s=lpLoad();s.srv=r.at;ls.set(key,JSON.stringify(s))}
+}
+function lpPull(v){
+ if(v?.v!==1||!v.cards||!v.skills)return
+ const s=lpLoad(),take=()=>ls.set(lpStorageKey(),JSON.stringify({...v,srv:v.at})),reset=(v.rst||0)-(s.rst||0)
+ if(reset>0||!s.at)return take()
+ if(v.at===s.at){if(s.srv!==v.at)take();return}
+ // Hier liegt noch Ungesendetes: erst abschicken, der Server führt zusammen.
+ if(reset<0||s.at>v.at||s.srv&&s.srv!==s.at)return stPush('lp')
+ take()
+}
+function stPush(k){if(!window.__SERVER||typeof api!='function')return;clearTimeout(stPushT[k]);stPushT[k]=setTimeout(()=>{if(k==='lp')return lpSend().catch(stErr);let v={};try{v=JSON.parse(ls.get(k=='lm'?'ot-lm':'ot-endg','{}'))||{}}catch(e){stErr(e)}api('/api/state',{method:'PUT',body:JSON.stringify({k,v})}).catch(()=>{})},800)}
 async function stPull(){
  if(!window.__SERVER||typeof api!='function')return;
  let j;try{j=await api('/api/state')}catch(e){return}if(!j)return;
- if(j.lp?.v===1&&j.lp.at>(lpLoad().at||0)&&j.lp.cards&&j.lp.skills)ls.set(lpStorageKey(),JSON.stringify(j.lp))
+ lpPull(j.lp)
  const lm=lmGet(),sl=j.lm||{};let chg=false,up=false;
  for(const k of new Set([...Object.keys(lm),...Object.keys(sl)])){const merged=ST_LEARNING.merge(lm[k],sl[k]);if(JSON.stringify(merged)!==JSON.stringify(lm[k])){lm[k]=merged;chg=true}if(JSON.stringify(merged)!==JSON.stringify(sl[k]))up=true}
  if(chg){ls.set('ot-lm',JSON.stringify(lm));try{renderRepList()}catch(e){stErr(e)}}if(up)stPush('lm');
@@ -13052,9 +13090,9 @@ try{stgInit();stgCalc();stgApply();setTimeout(stgTick,2500)}catch(e){stErr(e)}
 function stgResetAsk(){
  askBox(stT(['Fortschritt zurücksetzen','Reset progress']),{icon:'warn',danger:true,yes:stT(['Zurücksetzen','Reset']),
   text:stT(['Reise, Elo, Erfolge, Serien und Lernfortschritt werden gelöscht – auf allen Geräten. Deine gespeicherten Partien bleiben. Das lässt sich nicht rückgängig machen.','Journey, Elo, achievements, streaks and learning progress will be deleted – on all devices. Your saved games stay. This cannot be undone.']),run:async()=>{clearTimeout(hjSaveT);
-  const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=Date.now();HJ.s=n;
+  const n=hjDef();n.pub=HJ.s.pub!==false;n.prof=HJ.s.prof===true;n.stgV=1;n.stg=0;n.stgG=0;n.stgQ=[];n.rst=n.last=Date.now();HJ.s=n;
   ls.set('ot-hero',JSON.stringify(n));ls.set('ot-stgall','0');ls.set('ot-journey-motion','1');HJ.diary=false;ls.set('ot-lm','{}');ls.set('ot-endg','{}');ls.set('ot-today','null');ls.set('ot-training-events','null');clearTimeout(stPushT.lp);ls.set(lpStorageKey(),'null');ls.set(timedKey(),'null');ls.set('ot-lp-cause','null');
-  if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
+  if(window.__SERVER&&typeof api=='function'){try{await Promise.all([api('/api/state',{method:'PUT',body:JSON.stringify({k:'lp',v:{v:1,minutes:0,cards:{},skills:{},rst:n.rst,at:n.rst}})}),api('/api/hero',{method:'PUT',body:JSON.stringify(n)}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'lm',v:{}})}),api('/api/state',{method:'PUT',body:JSON.stringify({k:'endg',v:{}})})])}catch(e){stErr(e)}}
   location.reload()}})}
 {const b=$('zreset');if(b)b.addEventListener('click',()=>{try{$('zmenu').classList.add('hide')}catch(e){}stgResetAsk()})}
 {const st=document.createElement('style');st.textContent=`#zreset{color:var(--art-red44)}`;document.head.appendChild(st)}
@@ -18592,7 +18630,7 @@ async function lpInbox(fen,move,text,ply){
   const group=field('select',T('lp.group'))
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
-  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.89.0',text:text+'\n'+note.value})).classList.add('pri')
+  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.89.1',text:text+'\n'+note.value})).classList.add('pri')
   if(ply!==null)action('PGN · '+T('lp.note'),()=>{
    const value=note.value.trim().replace(/[{}\r\n]/g,' ')
    if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
@@ -18600,7 +18638,7 @@ async function lpInbox(fen,move,text,ply){
    ;(notes[ply]||=[]).push('[%trainer PGN, '+hjToday()+'] '+value)
    w.__close();renderZen()
   })
-  const draft=fen+'\n'+move+'\n1.89.0'
+  const draft=fen+'\n'+move+'\n1.89.1'
   action(T('lp.github'),()=>window.open('https://github.com/mahatmaglueck/Schachtrainer/issues/new?body='+encodeURIComponent(draft),'_blank','noopener,noreferrer'))
   const render=items=>{
    for(const row of items){
@@ -18794,10 +18832,12 @@ function lpLoad(){
    if(raw===null&&lpStorageKey()!=='ot-lp'){
     delete x.notes;delete x.personal;delete x.cursor
    }
+   // Ältere Serverstände enthalten statt {} manchmal [].
+   for(const k of ['cards','skills','notes','strategy','lessons','rules','familiar'])if(Array.isArray(x[k]))x[k]={...x[k]}
    return x
   }
  }catch(e){stErr(e)}
- return {v:1,minutes:0,cards:{},skills:{}}
+ return {v:1,minutes:0,cards:{},skills:{},...(typeof HJ!=='undefined'&&HJ.s?.rst?{rst:HJ.s.rst}:{})}
 }
 function lpStore(s){
  s.at=Date.now()

@@ -69,9 +69,9 @@ class GmController extends Controller {
 		return $code === 200 && isset($j['plies']) ? new JSONResponse($j) : $none;
 	}
 
-	/** Bilanz und Vorbildpartien zu einer Bauernstruktur. */
+	/** Bilanz und Vorbildpartien zu einer Bauernstruktur. Welche es gibt, weiß die Engine, eine unbekannte hat dort keine Partien. */
 	#[NoAdminRequired]
-	#[FrontpageRoute(verb: 'GET', url: '/api/gm/struct/{k}', requirements: ['k' => 'iso|carls|hang|hole|block'])]
+	#[FrontpageRoute(verb: 'GET', url: '/api/gm/struct/{k}', requirements: ['k' => '[a-z]{2,8}'])]
 	public function struct(string $k): JSONResponse {
 		return $this->engine->configured() ? $this->answer('/struct/' . $k, 8) : new JSONResponse(['n' => 0, 'games' => []]);
 	}

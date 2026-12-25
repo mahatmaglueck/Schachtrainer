@@ -6,6 +6,7 @@ namespace OCA\Schachtrainer\Controller;
 
 use OCA\Schachtrainer\AppInfo\Application;
 use OCA\Schachtrainer\Service\Calendar;
+use OCA\Schachtrainer\Service\Progress;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\FrontpageRoute;
 use OCP\AppFramework\Http\Attribute\NoAdminRequired;
@@ -42,8 +43,13 @@ class HeroController extends Controller {
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/hero')]
 	public function get(): JSONResponse {
-		$h = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'hero', 'null'), true);
-		return new JSONResponse(['me' => ['id' => $this->uid, 'name' => $this->name($this->uid)], 'hero' => is_array($h) ? $h : null]);
+		return new JSONResponse(['me' => ['id' => $this->uid, 'name' => $this->name($this->uid)], 'hero' => $this->stored('hero')]);
+	}
+
+	/** Gespeicherter Stand als Objekt, damit leere Felder im Browser Objekte bleiben. */
+	private function stored(string $key): ?\stdClass {
+		$v = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, $key, 'null'));
+		return $v instanceof \stdClass ? $v : null;
 	}
 
 	#[NoAdminRequired]
@@ -53,12 +59,13 @@ class HeroController extends Controller {
 		if ($raw === false || strlen($raw) > 40_000) {
 			return new JSONResponse(['detail' => 'Zu viele Daten'], 413);
 		}
-		$b = json_decode($raw, true);
-		if (!is_array($b) || !isset($b['xp']) || !is_numeric($b['xp'])) {
+		$b = json_decode($raw);
+		if (!$b instanceof \stdClass || !is_numeric($b->xp ?? null)) {
 			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
 		}
-		$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($b, JSON_UNESCAPED_UNICODE));
-		return new JSONResponse(['ok' => true]);
+		[$h, $merged] = Progress::hero($this->stored('hero'), $b);
+		$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($h, JSON_UNESCAPED_UNICODE));
+		return new JSONResponse(['ok' => true, 'last' => $h->last ?? 0] + ($merged ? ['merged' => $h] : []));
 	}
 
 	/** Reisekalender: Der Server führt die Tage aller Geräte zusammen. */
@@ -127,8 +134,7 @@ class HeroController extends Controller {
 	public function state(): JSONResponse {
 		$out = [];
 		foreach (self::STATE_KEYS as $k) {
-			$v = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'st_' . $k, '{}'), true);
-			$out[$k] = is_array($v) && $v ? $v : new \stdClass();
+			$out[$k] = $this->stored('st_' . $k) ?? new \stdClass();
 		}
 		return new JSONResponse($out);
 	}
@@ -140,16 +146,17 @@ class HeroController extends Controller {
 		if ($raw === false || strlen($raw) > 400_000) {
 			return new JSONResponse(['detail' => 'Zu viele Daten'], 413);
 		}
-		$b = json_decode($raw, true);
-		$k = is_array($b) ? (string)($b['k'] ?? '') : '';
+		$b = json_decode($raw);
+		$k = $b instanceof \stdClass && is_string($b->k ?? null) ? $b->k : '';
 		if ($k !== 'lp' && strlen($raw) > 200_000) {
 			return new JSONResponse(['detail' => 'Zu viele Daten'], 413);
 		}
-		if (!in_array($k, self::STATE_KEYS, true) || !is_array($b['v'] ?? null)) {
+		if (!in_array($k, self::STATE_KEYS, true) || !($b->v ?? null) instanceof \stdClass) {
 			return new JSONResponse(['detail' => 'Ungültige Daten'], 400);
 		}
-		$this->config->setUserValue($this->uid, Application::APP_ID, 'st_' . $k, json_encode($b['v'] ?: new \stdClass(), JSON_UNESCAPED_UNICODE));
-		return new JSONResponse(['ok' => true]);
+		[$v, $merged] = $k === 'lp' ? Progress::plan($this->stored('st_lp'), $b->v) : [$b->v, false];
+		$this->config->setUserValue($this->uid, Application::APP_ID, 'st_' . $k, json_encode($v, JSON_UNESCAPED_UNICODE));
+		return new JSONResponse(['ok' => true, 'at' => $v->at ?? 0] + ($merged ? ['merged' => $v] : []));
 	}
 
 	/** Persönliche Einstellungen (früher das Zahnrad in der App). */
@@ -213,17 +220,15 @@ class HeroController extends Controller {
 					$this->config->setUserValue($this->uid, Application::APP_ID, $k, $v);
 					break;
 				case 'prof':
-					$h = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'hero', '{}'), true);
-					$h = is_array($h) ? $h : [];
-					$h['prof'] = $v === '1';
-					$h['xp'] = (int)($h['xp'] ?? 0);
+					$h = $this->stored('hero') ?? new \stdClass();
+					$h->prof = $v === '1';
+					$h->xp = (int)($h->xp ?? 0);
 					$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($h, JSON_UNESCAPED_UNICODE));
 					break;
 				case 'pub':
-					$h = json_decode($this->config->getUserValue($this->uid, Application::APP_ID, 'hero', '{}'), true);
-					$h = is_array($h) ? $h : [];
-					$h['pub'] = $v !== '0';
-					$h['xp'] = (int)($h['xp'] ?? 0);
+					$h = $this->stored('hero') ?? new \stdClass();
+					$h->pub = $v !== '0';
+					$h->xp = (int)($h->xp ?? 0);
 					$this->config->setUserValue($this->uid, Application::APP_ID, 'hero', json_encode($h, JSON_UNESCAPED_UNICODE));
 					break;
 			}

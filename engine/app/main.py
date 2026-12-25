@@ -954,6 +954,11 @@ def _flatten(msgs, system):
     return "\n\n".join(parts)
 
 
+# Sprachen der App, wie AILN in src/app/01-sprachen.js
+AI_LANGS = {"en": "Englisch", "es": "Spanisch", "fr": "Französisch", "pt": "Portugiesisch", "zh": "Chinesisch", "ru": "Russisch",
+            "nl": "Niederländisch", "it": "Italienisch", "pl": "Polnisch", "ja": "Japanisch"}
+
+
 async def nextcloud_ai(request: Request, u):
     from nc_py_api import AsyncNextcloudApp
     body = json.loads(await request.body())
@@ -961,7 +966,7 @@ async def nextcloud_ai(request: Request, u):
     if not isinstance(msgs, list) or not 1 <= len(msgs) <= 30:
         return JSONResponse({"code": "bad_request", "message": "messages fehlt"}, 400)
     prompt = _flatten(msgs, body.get("system") if isinstance(body.get("system"), str) else "")
-    prompt = "Antworte auf Deutsch, kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n" + prompt[-12000:]
+    prompt = f"Antworte auf {AI_LANGS.get(str(body.get('lang')), 'Deutsch')}, kurz und ohne Züge zu erfinden. Nenne nur Züge, die im Kontext stehen.\n\n" + prompt[-12000:]
     t0 = time.time()
     try:
         nc = AsyncNextcloudApp()

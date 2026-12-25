@@ -55,8 +55,8 @@ jobs:
         run: |
           python3 tests/tablebase_test.py
           php tests/tablebase.php
-      - name: Reisekalender zwischen Geräten zusammenführen
-        run: php tests/calendar.php
+      - name: Reisekalender, Spielstand und Lernkarten zwischen Geräten zusammenführen
+        run: php tests/calendar.php && php tests/progress.php
       - name: Freigabe von Lichess verschlüsselt je Benutzer
         run: php tests/lichess.php
       - name: Neue Adressen nach dem Einspielen derselben Version

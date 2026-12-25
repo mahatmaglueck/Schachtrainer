@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.89.1 – 2026-12-25
+
+- Zwei Geräte gleichzeitig: Lernst du am Rechner, während die App auf dem Handy offen ist, bleibt der Fortschritt von beiden. Bisher konnten Lernkarten, Notizen und Punkte des einen Geräts verloren gehen. Das gilt auch, wenn du zwischendurch ohne Netz gelernt hast.
+- „Meine Reise in der Rangliste zeigen“ und „Meine Charakterseite für andere zeigen“ bleiben so, wie du sie in den Einstellungen gewählt hast. Ein noch offenes Fenster schaltet sie nicht mehr zurück.
+- „Fortschritt zurücksetzen“ gilt wirklich auf allen Geräten. Ein älteres offenes Fenster bringt den alten Stand nicht mehr zurück.
+- Bauernstrukturen: Bilanz und Partien von Großmeistern erscheinen bei allen zwölf Strukturen. Bei sieben fehlten sie.
+- KI-Trainer: Er bekommt nur noch die Sprache der App genannt. Bisher stand davor immer auch Deutsch.
+- Das Tagesrätsel bleibt den ganzen Tag dasselbe, auch wenn an dem Tag frische Rätsel dazukommen.
+
 ## 1.89.0 – 2026-12-25
 
 **🎉 Das größte Update, das Schachtrainer je hatte.** Heute feiern wir uns mal selbst: Über 2.000 Sprachaufnahmen, 24 Minispiele, über 600 zusätzliche Lernkarten und mehr als 100 Änderungen. Aus einem Trainer ist ein ganzes Dorf geworden, das mit dir Schach spielt.
