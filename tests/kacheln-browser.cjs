@@ -56,6 +56,8 @@ async function one(browser,out,width,height,theme){
   const step=['open','tac','plan','end'],wrong=[]
   for(const x of seen){
    let id=String(x.id).replace(/^pick-/,'');if(/^lws-\d/.test(id))id='lws-'+step[+id.slice(4)];if(/^task-/.test(id)&&!/^task-(opening|end)/.test(id))continue
+   // „Als Nächstes“ im Profil trägt das Bild seiner Aufgabe, wie auf „Heute“.
+   if(id==='train-next')continue
    if(id==='lpStart'&&x.art==='zahl')id='lpStart-due';if(id==='course'&&x.art==='zahl')id='course-n';if(x.ort==='Profil'&&/^(g|pg|\d)/.test(id))id='game'
    const want=RULES.find(([re])=>re.test(id))?.[1];if(want!==x.art)wrong.push(`${x.ort}: ${x.t} (${x.id}) ist ${x.art}, nicht ${want||'geregelt'}`)
   }

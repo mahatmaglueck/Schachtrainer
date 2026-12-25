@@ -473,8 +473,8 @@ async function capture(browser,width,height,theme){
     if(await page.evaluate(()=>{
      const tools=[...document.querySelectorAll('#ztools button')].filter(el=>el.getClientRects().length)
      return tools.map(el=>el.id).join()!=='zshow,zchatb,zshare,zgo'||tools.some(el=>!el.querySelector('svg')||!el.ariaLabel)||new Set(tools.map(el=>el.offsetTop)).size!==1
-      ||document.querySelector('#gpuzzle').getBoundingClientRect().bottom>document.querySelector('#zboard').getBoundingClientRect().top+1
-    }))issues.push('Puzzle-Werkzeuge oder Moduswahl')
+      ||Math.abs(document.querySelector('#zact').getBoundingClientRect().top-document.querySelector('#zboard').getBoundingClientRect().bottom)>16&&innerWidth<700
+    }))issues.push('Puzzle-Werkzeuge nicht unter der Zugleiste')
     const b=page.locator('#zshare')
     await b.focus();await b.press('Enter');await page.locator('#sow #soq').waitFor({state:'visible'})
     if((await page.locator('#sow').innerText()).includes('h4'))issues.push('Lösung beim Teilen verraten')

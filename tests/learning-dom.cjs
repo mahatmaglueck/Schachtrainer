@@ -2816,7 +2816,7 @@ async function checkReview(w){
  assert.equal(run('P.res[3]'),'ok')
  q('#zgo').click()
  run("Z.solve=true")
- q('#gstart').click()
+ q('#zgo').click()
  assert.equal(run('Z.st'),'view')
  assert.ok(q('#ztext .zw:not(.hide)'))
  assert.ok(q('#ztext').textContent.includes(run("T('mate.ownrest')")))
@@ -2991,7 +2991,7 @@ async function checkMyGames(w,wait){
  run("L.names={lichess:'Mahatma_Glueck',chesscom:''};srvPvRender()")
  assert.equal(q('#pvgo').textContent,'Partien holen')
  assert.match(q('#pvnames').textContent,/Lichess · Mahatma_Glueck/)
- // Analysieren öffnet das Hauptbrett, „Meine Partien“ führt zurück zur gewählten Zeile
+ // Analysieren öffnet das Hauptbrett, der Pfeil oben führt zurück zur gewählten Zeile
  run("goTab('train');trAll()")
  q('[data-td=free-game]').click()
  assert.ok(run("PV.on&&view==='coach'"))
@@ -2999,8 +2999,8 @@ async function checkMyGames(w,wait){
  q('#glrows [data-an]').click()
  assert.equal(run('view'),'game')
  await wait(()=>run('GV.srvId==='+id))
- assert.ok(!hidden('#gback'))
- q('#gback').click()
+ assert.match(q('#trainingBack').getAttribute('aria-label')||q('#trainingBack').textContent,/Meine Partien/)
+ q('#trainingBack').click()
  assert.equal(run('view'),'coach')
  assert.ok(run('PV.on')&&run('PV.sel')===id)
  // Der Reiter „Profil“ führt zur Übersicht zurück
@@ -3554,7 +3554,7 @@ function checkAtlas(w,lang){
  assert.equal(w.document.querySelectorAll('#preprow .pri').length,0)
  ev("extRow('A','B')")
  assert.equal(w.document.querySelector('#preprow .pri').id,'prepb')
- assert.equal(w.document.querySelectorAll('.gbig .pri').length,1)
+ assert.equal(w.document.querySelectorAll('#gstart.pri').length,1)
  checkAtlas(w,'de');checkDuels(w);checkJourneyHistory(w);checkFoolsCalendar(w);checkSideAdventures(w);await checkArchive(w,wait);await checkMyGames(w,wait);await checkAutoFetch(w,wait);await checkPlaySelection(w);await checkSpecial176(w);await checkPicker177();await checkTalk177(w);await checkNotes178(w);await checkAlerts179(w);checkTiles176(w);checkProfile176(w);await checkCoachRoles(w);await checkPlaySide(w);await checkReview(w);await checkReviewFixes(w);await checkBoardKeyboard(w);await checkTodayEntries(w);await checkDevObservation(w);await checkSameRemaining(w);await checkPackC(w);await checkPackD(w);if(process.env.BREPORT){await reportB(w);process.exit(0)}await checkStudyA(w);await checkRepeat168(w);await checkOpen169(w);await checkChain170(w);await checkProfile170(w);checkChapters170(w);checkTodayTrain170(w);await checkPackA171(w);await checkPackB172(w);await checkThinkB(w);await checkOrientC(w);
   {
    const probe=code=>w.eval(code)

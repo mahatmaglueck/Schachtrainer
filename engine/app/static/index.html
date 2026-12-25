@@ -363,7 +363,7 @@ textarea{width:100%;height:150px;margin-top:var(--sp-2);font:var(--fs-xs)/1.4 ui
 #gpgn{height:140px;margin-top:calc(var(--sp-1) * 2.5)}
 .gcard{padding:calc(var(--sp-1) * 3.5);border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);margin-bottom:calc(var(--sp-1) * 3.5)}.gplayers{font-weight:var(--fw-b);font-size:var(--fs-m)}
 .glabel{font-size:var(--fs-s);color:var(--mute);margin:0 0 calc(var(--sp-1) * 1.5)}
-.gbig{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-top:calc(var(--sp-1) * 3.5)}.gbig .btn.big{margin-top:0}.ztext .zk.bad{color:var(--bad)}
+.ztext .zk.bad{color:var(--bad)}
 .btn.big{width:100%;padding:calc(var(--sp-1) * 3.5);font-size:var(--fs-m);font-weight:var(--fw-b);margin-top:calc(var(--sp-1) * 3.5);border-radius:var(--r-m)}.btn.big:disabled{opacity:.4}
 /* Fokus-Modus */
 body.zen-on{overflow:hidden}
@@ -484,7 +484,7 @@ body.zen1 .gwrap .zen.inline .zbbox,body.zen1 .gwrap .zen.inline .zeval,body.zen
 body.zen2 .gwrap{grid-template-columns:var(--zk,560px) minmax(344px,1fr);column-gap:var(--sp-5)}
 body.zen2 .gwrap>#zen{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:var(--zk,560px) minmax(344px,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:var(--sp-5);align-items:start}body.zen2 .gwrap>#gmain{grid-column:2;grid-row:2}
 body.zen2 #zen .zbody{display:contents}body.zen2 #zen .ztop{grid-column:2;grid-row:1}body.zen2 #zen .zeval{grid-column:1;grid-row:1;align-self:end}
-body.zen2 #zen .zbbox{grid-column:1;grid-row:2/span 3}body.zen2 #zen #znav{grid-column:1;grid-row:5}body.zen2 #zen .zcard{grid-column:2;grid-row:2;margin:0}body.zen2 #zen .zfoot{grid-column:2;grid-row:3;padding:var(--sp-3) 0 0}
+body.zen2 #zen .zbbox{grid-column:1;grid-row:2/span 3}body.zen2 #zen #znav{grid-column:1;grid-row:5}body.zen2 #zen .zcard{grid-column:2;grid-row:2;margin:0}body.zen2 #zen .zact{grid-column:2;grid-row:3;padding-top:var(--sp-3)}body.zen2 #zen .zfoot{grid-column:2;grid-row:4;padding:var(--sp-3) 0 0}
 body.spsel .grid{grid-template-columns:minmax(0,1fr)}body.spsel .bwrap{display:none}body.spsel #corow{display:none}
 body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4);align-items:start;margin-top:var(--sp-4)}body.spsel #so-list>:is(#scur,.spside){margin:0}body.spsel #so-list>#scur{background:var(--card);box-shadow:var(--sh-1)}
 /* Am Rechner steht der Start in der Karte rechts, die Reihen darunter nutzen die ganze Breite. */
@@ -538,7 +538,6 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 #glrows .gl-res{font-weight:var(--fw-b);white-space:nowrap}
 #glrows .tgb{display:flex;gap:var(--sp-2);align-items:center}
 #glrows .trow.sel{box-shadow:inset 3px 0 0 var(--acc)}
-.gback{margin-bottom:var(--sp-3)}
 .glist{margin-top:calc(var(--sp-1) * 5.5)}.glist>summary{font-size:var(--fs-l)}
 .glset{border:1px solid var(--line);border-radius:var(--r-m);padding:calc(var(--sp-1) * 2.5) var(--sp-3);margin-top:calc(var(--sp-1) * 2.5);background:var(--card)}
 .glset label{display:block;font-size:var(--fs-s);color:var(--mute);margin-bottom:var(--sp-2)}.glset input{display:block;width:100%;margin-top:calc(var(--sp-1) * 0.75);padding:calc(var(--sp-1) * 2.25) calc(var(--sp-1) * 2.5);border:1px solid var(--line);border-radius:var(--r-s);font:var(--fs-m) var(--font-ui);background:var(--bg);color:var(--ink)}
@@ -553,7 +552,6 @@ body.spsel #so-list{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s
 .gl-res{font-weight:var(--fw-b)}.gl-res.win{color:var(--ok)}.gl-res.loss{color:var(--bad)}
 .gl-bs{margin-top:calc(var(--sp-1) * 1.5);display:flex;gap:var(--sp-1);flex-wrap:wrap}.gl-b{color:var(--art-white);font-size:var(--fs-xs);font-weight:var(--fw-x);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.5) calc(var(--sp-1) * 1.5)}.gl-na,.gl-ok{font-size:var(--fs-xs);color:var(--mute)}.gl-ok{color:var(--ok)}
 .gl-row.sel{background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:var(--r-m);padding:var(--sp-3) calc(var(--sp-1) * 2.5);margin:var(--sp-1) calc(var(--sp-1) * -2.5);border-top-color:transparent;box-shadow:0 0 0 2px var(--acc)}.gl-row.sel+.gl-row{border-top-color:transparent}.gl-cur{display:inline-block;background:var(--acc);color:var(--art-grey11);font-size:var(--fs-xs);font-weight:var(--fw-x);border-radius:var(--r-s);padding:calc(var(--sp-1) * 0.25) calc(var(--sp-1) * 1.75);margin-bottom:var(--sp-1)}
-.gbig:has(.on) .btn:not(.on){background:transparent;color:var(--ink);border:1px solid var(--line)}.gbig .btn.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 45%,transparent)}
 .gl-menu{position:absolute;right:0;top:34px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:var(--r-m);display:flex;flex-direction:column;min-width:190px;box-shadow:0 6px 24px var(--art-grey0a102)}.gl-menu button{border:0;background:none;color:inherit;font:inherit;text-align:left;padding:calc(var(--sp-1) * 2.5) calc(var(--sp-1) * 3.5);cursor:pointer}.gl-menu button:hover{background:var(--line)}.gl-menu .dang{color:var(--bad)}
 .gl-del{position:absolute;right:0;top:8px;border:0;background:none;color:var(--mute);font-size:var(--fs-l);cursor:pointer;padding:calc(var(--sp-1) * 0.5) var(--sp-2)}
 .gl-conf{position:absolute;inset:6px 0;background:var(--card);border:1px solid var(--bad);border-radius:var(--r-m);display:flex;align-items:center;gap:var(--sp-2);padding:0 calc(var(--sp-1) * 2.5)}.gl-conf span{flex:1;font-size:var(--fs-s)}
@@ -789,11 +787,11 @@ body .pc{color:transparent!important;text-shadow:none!important;background:cente
 body .mb b{color:transparent!important;text-shadow:none!important;display:block;width:100%;height:100%;background:center/94% no-repeat}
 body .board{border-radius:var(--r-m);overflow:hidden}
 /* ===== Schlankes Design: eine Knopfgröße überall ===== */
-body .btn,body .zbtns button,body .zplainbtns .btn,body .cobtns .btn,body #playrow.p4 .btn,body .gbig .btn.big,body .btn.big,body .tgb .btn.tl.sm{
+body .btn,body .zbtns button,body .zplainbtns .btn,body .cobtns .btn,body #playrow.p4 .btn,body .btn.big,body .tgb .btn.tl.sm{
  min-height:var(--tap);padding:var(--sp-2) var(--sp-3);font-size:var(--fs-s);font-weight:var(--fw-m);border-radius:var(--r-m);line-height:1.2;transition:background var(--dur) var(--ease),transform .1s}
 body .btn:active,body .zbtns button:active{transform:scale(.98)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-body .btn.big,body .gbig .btn.big{width:100%;margin-top:calc(var(--sp-1) * 2.5)}body .gbig{gap:calc(var(--sp-1) * 1.5);margin-top:calc(var(--sp-1) * 2.5)}body .gbig .btn.big{margin-top:0}
+body .btn.big{width:100%;margin-top:calc(var(--sp-1) * 2.5)}
 body .zbtns{gap:calc(var(--sp-1) * 1.5);margin-top:calc(var(--sp-1) * 1.5)}body .row{gap:calc(var(--sp-1) * 1.5);margin-top:calc(var(--sp-1) * 1.5)}body #playrow.p4{gap:calc(var(--sp-1) * 1.5)}
 body .btn.sm,body .tgb .btn.tl.sm{min-height:var(--tap);padding:var(--sp-1) var(--sp-3);font-size:var(--fs-s)}
 body .zbtns>#zchatb{flex:0 0 44px;font-size:var(--fs-m)}
@@ -1885,9 +1883,6 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #botTools #botStatus{display:block;margin-top:var(--sp-1)}
 #botTools #botStatus:empty{display:none}
 
-#zen .ztop .gbig{flex:1;min-width:0;margin:0;gap:var(--sp-1)}
-#zen .gbig .btn.big{min-width:0;padding:var(--sp-1);font-size:var(--fs-s);min-height:44px;box-shadow:none}
-#zen .gbig .btn.on{color:var(--acc);background:var(--acc-soft)}
 #zen #ztools.mtBar button.pri,#preprow.mtBar[data-tools="tactic"] button.pri{color:var(--action-ink);background:var(--action)}
 /* Zugleiste der Partieanalyse: Mit dem Knopf zum Drehen passt sie erst ab 390 px in eine Zeile. */
 @media(max-width:389px){#znav{flex-wrap:wrap;justify-content:space-between}#znav .ztrack{order:-2;flex:1 1 calc(100% - 110px)}#znav .vlbl{order:-1}}
@@ -1927,7 +1922,11 @@ body #playrow.row.mtBar>button.btn:not(.hide){flex:1 1 0;min-width:0;height:auto
 #bdTool p:empty{display:none}
 #bdTool#bdTool :is(.btn,input){min-height:44px;min-width:44px;height:auto}
 #bdTool .btn .ic{width:20px;height:20px}
-#zen .gbig:not(.hide)~.ztitle,#zen:not(.zPuzzle) #zx{display:none}
+/* Partieanalyse: Titel und Rückweg stehen im Brettkopf, alle Knöpfe an einer Stelle unter der Zugleiste (#zact). */
+#zen.inline .ztop{display:none}
+#zact{width:100%;max-width:600px;margin-inline:auto}
+#zact>#gstart{width:100%;min-height:48px;margin-top:var(--sp-2)}
+#zsheet>#zai{width:100%;margin-top:var(--sp-2)}
 #zen:not(.plain) #ztools{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 #zen #ztools button{margin:0;width:100%;height:auto}
 #ztools button span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -2065,15 +2064,16 @@ body.spsel #so-list #scur:has(.spHero){display:block;max-width:none}
 body.spsel .sphead{margin-top:var(--sp-2)}#tview,#hview:has(#hjAtlas){padding-top:var(--sp-2)}
 
 /* Das hast du geschafft: Woche und Fakten oben im eigenen Profil */
-.prGrow{display:grid;gap:var(--sp-3);padding:var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
+.prGrow{display:grid;gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
 .prGrow h3{margin:0;font:var(--fw-r) var(--fs-xl)/1.25 var(--font-story)}
 .growWeek{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-2);width:100%;min-height:var(--tap);padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
 .growSay{display:flex;align-items:center;gap:var(--sp-1);color:var(--acc);font-weight:var(--fw-b)}.growSay .ic{flex:none;width:16px;height:16px}
 .growWeek .trWeek{margin:0}.growWeek .trWeek i:has(svg){background:var(--ok);color:var(--art-white)}.growWeek .trWeek small{color:var(--mute);font-size:var(--fs-xs)}
-.prGrow dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2);margin:0}
-.prGrow dl>div{display:flex;flex-direction:column;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border-radius:var(--r-m);background:var(--surf);min-width:0;overflow-wrap:anywhere;hyphens:auto}
-.prGrow dd{display:contents}.prGrow b{order:1;font:var(--fw-r) var(--fs-3xl)/1 var(--font-story)}.prGrow dt{order:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{order:3;color:var(--mute);font-size:var(--fs-s)}
-@media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--sp-5);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr))}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
+/* Handy: je Fakt eine Zeile, damit Kopf, Spruch und Karte auf einen Bildschirm passen. */
+.prGrow dl{display:grid;margin:0}
+.prGrow dl>div{display:grid;grid-template-columns:4rem minmax(0,1fr);column-gap:var(--sp-3);align-items:center;padding-block:calc(var(--sp-1) * 1.25);border-top:1px solid var(--line);min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.prGrow dd{display:contents}.prGrow b{grid-column:1;grid-row:1/span 2;font:var(--fw-r) var(--fs-2xl)/1 var(--font-story)}.prGrow dt{grid-column:2;font-size:var(--fs-s);font-weight:var(--fw-b)}.prGrow dd small{grid-column:2;color:var(--mute);font-size:var(--fs-s)}.prGrow dl>div:not(:has(small)) dt{grid-row:1/span 2}
+@media(min-width:900px){.prGrow{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--sp-3) var(--sp-5);padding:var(--sp-4);align-items:start}.prGrow h3{grid-column:1/-1}.prGrow dl{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-2)}.prGrow dl>div{display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--sp-1) * .5);padding:var(--sp-3);border:0;border-radius:var(--r-m);background:var(--surf)}.prGrow b{order:1;font-size:var(--fs-3xl)}.prGrow dt{order:2}.prGrow dd small{order:3}.prGrow:not(:has(dl)){grid-template-columns:minmax(0,1fr)}}
 /* Nach der Partie: eine Karte statt vieler Stimmen (48c-partieende.js) */
 body.gameEnd :is(#playrow.row,#corow,#msg,#stat,#trace),body.gameEnd #ocard>.zhead{display:none}
 .geCard{display:grid;gap:var(--sp-3);cursor:default}
@@ -2095,7 +2095,6 @@ body.gameEnd #scur:not(:has(.rres)){display:none}
 .hjsc.cur .hjbtns{position:sticky;bottom:0;z-index:2;margin:var(--sp-3) calc(var(--sp-1) * -3.5) 0;padding:var(--sp-3) calc(var(--sp-1) * 3.5);background:linear-gradient(transparent,var(--surf) 12px)}
 @media(max-width:699px){.hjsc.cur .hjbtns{bottom:calc(54px + env(safe-area-inset-bottom));padding-bottom:var(--sp-4)}}
 /* Profil: der nächste Schritt unter dem, was geschafft ist */
-.prNext{display:grid;gap:var(--sp-2);margin-block:var(--sp-4)}.prNext p{margin:0}.prNext .btn{min-height:48px;width:100%;max-width:420px}
 /* Deine Fehler: Gesamtstand, dann je Art eine Zeile (49b-fehler.js) */
 .miAll{display:grid;gap:var(--sp-2)}.miAll b{font-size:var(--fs-l)}.miAll p{margin:0;color:var(--mute)}
 .miBar{display:block;height:8px;border-radius:var(--r-pill);background:var(--surf);overflow:hidden}.miBar i{display:block;height:100%;border-radius:inherit;background:var(--ok)}
@@ -2189,16 +2188,16 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
 <nav id="spcrumb" class="bdHead hide" aria-label="Zur Spielauswahl"><button type="button" id="spback"></button></nav>
 <div id="gwrap" class="gwrap">
 <div id="zen" class="zen inline plain hide" aria-label="Partieansicht">
- <div class="ztop"><div class="gbig hide"><button class="btn pri big" id="gstart">Fehleranalyse</button><button class="btn big" id="gpuzzle">Fehler-Puzzle</button></div><button class="zbtn" id="zx" aria-label="Analyse schließen"><span data-symbol="x"></span></button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
+ <div class="ztop"><button class="zbtn" id="zx" aria-label="Analyse schließen"><span data-symbol="x"></span></button><div class="ztitle" id="ztitletx">Partieanalyse</div></div>
  <div class="zbody">
   <div class="zeval" id="zeval"><div class="zevalbar"><i id="zevalfill"></i></div><span id="zevaltx"></span></div>
   <div class="zbbox"><div class="board" id="zboard" aria-label="Schachbrett"></div><svg class="ov" id="zov" viewBox="0 0 8 8" aria-hidden="true"></svg></div>
   <div class="ztl vnav trk" id="znav"><button class="zarr" id="zfirst" aria-label="Zum Anfang"><svg class="ic" viewBox="0 0 24 24"><path d="M7 6v12M18 6l-8 6 8 6"/></svg></button><button class="zarr" id="zprev" aria-label="Zug zurück"><svg class="ic" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ztrack" id="ztrack"></div><span class="vlbl" id="zvlbl"></span><button class="zarr" id="znext" aria-label="Zug vor"><svg class="ic" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="zarr" id="zlast" aria-label="Zum Ende"><svg class="ic" viewBox="0 0 24 24"><path d="M17 6v12M6 6l8 6-8 6"/></svg></button></div>
+  <div class="zact" id="zact"><button type="button" class="btn pri" id="gstart">Fehleranalyse</button>
+   <div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div></div>
   <div class="zcard"><div class="hint" id="gplayers"></div><div class="zhead"><span class="zicon" id="zicon"></span><span class="znum" id="znum"></span><b id="zlabel"></b><span class="zev" id="zev"></span></div><div class="ztext" id="ztext" aria-live="polite"></div><div class="zsrc" id="zsrc"></div></div>
  </div>
  <div class="zfoot">
-  <div class="zbtns mtBar" id="ztools"><button id="zshow">Zeigen</button><button id="zshare" class="hide"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z"/></svg> <span>Teilen</span></button><button id="zbetter">Besser</button><button id="zchatb" class="zchat1" aria-label="Trainer fragen"><svg class="ic" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></button><button class="pri" id="zgo">Weiter</button></div>
-  <button type="button" class="btn hide" id="zai" data-i18n="ai.title"></button>
   <div class="zchat hide" id="zsheet">
    <div class="zsh"><b id="gtitle">Trainer</b><span class="hint" id="gleft"></span><button class="zx2 zclose" aria-label="Chat schließen"><span data-symbol="x"></span></button></div>
    <div id="gchat" class="hide">
@@ -2207,6 +2206,7 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
     <div class="zin"><input id="gq" type="text" maxlength="300" placeholder="Deine Frage …" autocomplete="off"><button class="btn pri" id="gsend">Fragen</button></div>
    </div>
    <div id="gchatoff"></div>
+   <button type="button" class="btn hide" id="zai" data-i18n="ai.title"></button>
   </div>
  </div>
 </div>
@@ -2247,7 +2247,6 @@ body [data-cp="schatten"]{filter:grayscale(1) brightness(.4) contrast(1.2)}
  <div class="seg sub tsub usub"><button data-i18n="sub.openings" data-l="open">Eröffnungen</button><button data-i18n="sub.tactics" data-l="taktik">Taktik</button><button data-i18n="sub.endgames" data-l="endspiel">Endspiele</button><button data-i18n="sub.mygames" data-u="game">Deine Partien</button><button data-i18n="sub.opponents" data-u="gegner">Gegner</button></div>
  <div class="seg tabs gtabs hide" id="gtabs"><button data-t="list" class="on">Partien</button><button data-t="imp">Import</button><button data-t="exp">Export</button></div>
  <div id="gt-list">
-  <button type="button" class="btn sm gback hide" id="gback">Meine Partien</button>
   <div id="gready" class="hide">
    <div class="hide" id="gmeta"></div>
    <p class="glabel">Welche Farbe hattest du?</p>
@@ -8907,7 +8906,8 @@ $('newgame').onclick=()=>{if(view=='spiel'&&chosen()){newBotGame(curChar());retu
 /* ===== Profil → Partien: der einzige Ort für Spielkonten, Import und Partienliste =====
    Öffnet über die Karte „Alle Partien“ im Profil (#pview in #tview). Andere Bereiche verweisen nur hierher (data-pvgo, goPartien).
    Die Liste (#gld) und die Abruflogik stammen aus server_list.js (srvPv…), ohne Server bleibt der PGN-Weg. */
-const PV={on:false,sel:null,y:0};
+// open: Die Analyse wurde aus der Liste oder aus einem Profil geöffnet, dorthin führt ihr Zurück-Pfeil.
+const PV={on:false,open:false,sel:null,y:0,back:null};
 function goPartien(){
  PV.on=true
  if(view!=='coach')setView('coach')
@@ -9201,11 +9201,9 @@ function gRender(){
 
  $('gmeta').textContent=[H.Result,GV.op?`Eröffnung: ${GV.op.line.name} – ${GV.op.dev===null?'Hauptvariante bis zum Ende gespielt':'Theorie verlassen in Zug '+GV.fens[GV.op.dev].split(' ')[5]+(myMove(GV.op.dev)?' (von dir)':' (vom Gegner)')}`:H.Opening,`${Math.ceil(GV.san.length/2)} Züge`].filter(Boolean).join(' · ');
  $('gcolor').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c==me));
- {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');document.querySelector('.gbig').classList.toggle('hide',!sh)}
+ {const sh=!!me;$('gcolor').classList.add('hide');if($('gcolor').previousElementSibling)$('gcolor').previousElementSibling.classList.add('hide');$('gstart').classList.toggle('hide',!sh||!!GV.cls.length)}
  const ready=!!GV.cls.length;
- $('gpuzzle').classList.toggle('hide',ready&&!puzzleList().length)
- $('gstart').disabled=$('gpuzzle').disabled=!me||GV.busy;
- {loadPRes();const L=ready?puzzleList():[],solved=L.filter(k=>P.res[k]=='ok'||P.res[k]=='retry').length;$('gpuzzle').textContent=ready?`Fehler-Puzzle (${L.length})`:'Fehler-Puzzle';$('gpuzzle').title=ready?`${solved} von ${L.length} gelöst`:''}
+ $('gstart').disabled=!me||GV.busy;
  $('gstarthint').textContent=!me?'':ready?'':'Beim ersten Öffnen analysiert Stockfish die Partie (ca. 30–60 s).';
   if(ready){const c=countMine();$('gstats').innerHTML=['mmate','blun','mist','inacc'].map(k=>`<span><i data-ui="background" style="--ui-background:${CL[k][1]}"></i>${CL[k][0]}: <b>${c[k]||0}</b></span>`).join('')}
  else $('gstats').innerHTML='';
@@ -9332,12 +9330,8 @@ function zSetMode(m){
  $('zgo').disabled=false
  sheet(null)
  $('zen').classList.remove('reviewSummary')
- for(const [id,mode] of [['gstart','analysis'],['gpuzzle','puzzle']]){
-  $(id).setAttribute('aria-pressed',String(m===mode))
-  $(id).classList.toggle('pri',m===mode||m==='plain'&&mode==='analysis')
- }
  $('zeval').style.visibility='visible'
- $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';$('gstart').classList.toggle('on',m=='analysis');$('gpuzzle').classList.toggle('on',m=='puzzle')}
+ $('zen').classList.toggle('zPuzzle',m==='puzzle');Z.mode=m;if(typeof renderList=='function'&&window.__SERVER)setTimeout(renderList,0);$('zen').classList.toggle('plain',m=='plain');$('zx').style.visibility=m=='puzzle'?'visible':'hidden';$('ztitletx').textContent=m=='puzzle'?'Fehler-Puzzle':m=='analysis'?'Partieanalyse':'Partie';}
 function openZen(passive){
  if(!GV.cls.length){zPlain();return}
  zSetMode('analysis');$('zeval').style.visibility='visible';Z.open=view=='game';Z.flip=GV.my=='b';Z.prev=null;
@@ -9404,7 +9398,7 @@ function zReviewCard(keys){
  $('zshow').classList.toggle('hide',!list.length)
  $('zshow').classList.toggle('pri',!!list.length)
  $('zshow').disabled=!list.length
- $('zshow').textContent=T('audit.practice')
+ $('zshow').textContent=T('audit.practice')+(list.length?` (${list.length})`:'')
  $('zgo').classList.toggle('pri',!list.length)
  $('zgo').textContent=list.length?T('review.explain'):trRaw('Weiter')
 }
@@ -9902,8 +9896,7 @@ function gInit(){
  $('gexpcur').onclick=async()=>{if(!GV.loaded){$('gexpmsg').textContent='Es ist keine Partie geöffnet.';return}const p=curPgn();$('gexptx').value=p;
   try{await navigator.clipboard.writeText(p);$('gexpmsg').textContent='Kopiert ✓'}catch(err){$('gexptx').classList.remove('hide');$('gexptx').focus();$('gexptx').select();$('gexpmsg').textContent='Markiert – jetzt kopieren.'}};
  $('gcolor').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(GV.busy)return;GV.my=b.dataset.c;GV.myKnown=true;ls.set('ot-my',GV.my);const H=GV.headers,nm=GV.my=='w'?H.White:H.Black;if(nm)ls.set('ot-myname',nm);GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');if(GV.an.length)classify();if(window.__SERVER)srvSave({my_color:GV.my,summary:GV.cls.length?srvSummary():undefined});gRender()});
- $('gstart').onclick=()=>{if(GV.busy)return;if(GV.cls.length){const k=Z.mode==='puzzle'?P.k:null;openZen(true);if(k!=null)goMove(k);else if(keyMoves().length)goMove(zReviewTarget()??keyMoves()[0]);return}GV.intent='analysis';analyse()};
- $('gpuzzle').onclick=()=>{if(GV.busy)return;if(GV.cls.length){if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?zReviewTarget():Z.k);return}GV.intent='puzzle';analyse()};
+ $('gstart').onclick=()=>{if(GV.busy)return;GV.intent='analysis';analyse()};
  $('gstop').onclick=()=>{anStop=true};
  $('greanalyse').onclick=()=>{GV.cm={};ls.set('ot-cm2-'+GV.id,'{}');analyse(true)};
  $('zx').onclick=closeZen;
@@ -9911,7 +9904,7 @@ function gInit(){
  $('zfirst').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy)startP(0);return}goPos(0)};$('zlast').onclick=()=>{if(ZV){zVarExit();return}if(Z.mode=='puzzle'){if(!P.busy&&P.list)startP(P.list.length-1);return}goPos(GV.san.length)};
 $('zprev').onclick=()=>{if(ZV){ZV.g.undo();ZV.ev=null;ZV.sel=null;if(!ZV.g.history().length){zVarExit();return}zVarEval();renderZen();return}if(Z.mode=='puzzle'){if(P.n>0&&!P.busy)startP(P.n-1);return}goPos(Z.i-1)};$('znext').onclick=()=>{if(Z.mode=='puzzle'){if(P.n<P.list.length-1&&!P.busy)startP(P.n+1);return}goPos(Z.i+1)};
  $('zshow').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(false);else pHint();return}zBetter()};$('zbetter').onclick=()=>{if(Z.mode=='puzzle'){if(P.state=='done')openPuzzle(true,null,true);else{GV.i=P.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderPuzzle()}return}GV.i=Z.st=='view'?Z.i:Z.k;sheet($('zsheet').classList.contains('hide')?'zsheet':null);renderZen()};
- $('zsolvet').onclick=()=>{$('zmenu').classList.add('hide');$('gpuzzle').click()};
+ $('zsolvet').onclick=()=>{$('zmenu').classList.add('hide');if(GV.busy)return;if(!GV.cls.length){GV.intent='puzzle';analyse()}else if(Z.mode!=='puzzle')openPuzzle(false,zOverview()?zReviewTarget():Z.k)};
 function tapZone(el,prev,next){el.addEventListener('click',e=>{if(e.target.closest('button,a,summary,input,select,textarea,label,details,.confirm'))return;if(getSelection&&String(getSelection()).length)return;const r=el.getBoundingClientRect(),b=$(e.clientX-r.left<r.width/2?prev:next);if(b&&!b.disabled&&!b.closest('.hide'))b.click()})}
 tapZone($('ocard'),'bp','bn');tapZone(document.querySelector('#zen .zcard'),'zprev','znext');
 $('zchatb').onclick=()=>{GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);sheet($('zsheet').classList.contains('hide')?'zsheet':null);if(Z.mode=='puzzle')renderPuzzle()};
@@ -10197,7 +10190,7 @@ async function srvInit(){
    await loadList(true)
   }finally{retry.disabled=false}
  }
- $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide');$('gback').classList.remove('hide')
+ $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide')
  /* „Meine Partien“ lebt im Profil: Liste einmal dorthin umziehen, am Analysebrett bleibt nur der Rückweg */
  $('pvlist').appendChild($('gld'));$('glrows').classList.add('tbox')
  if(!$('glempty')){const e=document.createElement('div');e.id='glempty';e.className='gcard glempty hide';$('glrows').after(e)}
@@ -10216,7 +10209,6 @@ async function srvInit(){
    $('glsetmsg').textContent=stT(['Gespeichert','Saved']);pvRender();setTimeout(()=>{gTab('list');$('pvacct').focus();if(fresh.length&&window.__NCIMP)pvFetch(fresh,true)},600)}catch(e){$('glsetmsg').textContent=e.message}};
  $('pvgo').onclick=()=>{if(!pvHasNames()){gTab('acc');return}const r=$('pvgo').dataset.retry;pvFetch(r?r.split(','):null)};
  $('pvacct').addEventListener('click',()=>{const x=impGet();$('gliauto').checked=!!impSrc(x,'lichess').auto;$('gccauto').checked=!!impSrc(x,'chesscom').auto})
- $('gback').onclick=pvReturn;
  $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
  loadList(true);
@@ -10321,19 +10313,20 @@ function pvAuto(){
  pvFetch(due,true)
 }
 async function pvAnalyse(id){
- PV.sel=id;PV.y=window.scrollY;pvBackTo(null)
+ PV.sel=id;PV.y=window.scrollY;PV.back=null
  setView('game')
+ PV.open=true;trainingBar('game')
  await openSrvGame(id)
  window.scrollTo(0,0)
 }
 /* Eine Partie, die als Karte in einem Profil liegt, führt dorthin zurück. */
 function pvBackTo(f){
- const b=$('gback')
- PV.label??=b.textContent;PV.back=f;b.textContent=f?T('pr.back'):PV.label
+ PV.back=f
+ if(view==='game')trainingBar('game')
 }
 /* Zurück aus der Analyse: Profil-Unterseite, gleiche Liste, Fokus auf der gewählten Zeile */
 function pvReturn(){
- if(PV.back){const f=PV.back;pvBackTo(null);f();return}
+ if(PV.back){const f=PV.back;PV.back=null;f();return}
  goPartien()
  const id=PV.sel,y=PV.y
  setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"]');if(b)b.focus({preventScroll:true})},0)
@@ -16299,7 +16292,7 @@ function trainingBar(v){
  if(['heute','training','held','coach','spiel'].includes(v))TR.game=null
  if(['heute','training','coach','spiel'].includes(v)){JR.at={};JR.shelf={}}
  if(v!=='held')JR.drawn=''
- if(v!=='game')GV.from=null
+ if(v!=='game'){GV.from=null;PV.open=false}
  trainingCurrent=null
  trainingCoach=trainingPending
  if(!trainingCoach&&HJ.train&&['auto','taktik','endspiel'].includes(v)){
@@ -16316,7 +16309,7 @@ function trainingBar(v){
  if(bar.classList.contains('hide'))return
  const episode=v==='taktik'&&epRun
  const home=trainingHome()
- const [label,go]=v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
+ const [label,go]=v==='game'&&!GV.from&&PV.open?[PV.back?T('pr.back'):stT(['Meine Partien','My games']),pvReturn]:v==='mini'?[MGS.from?.t||T('tab.hero'),mgQuit]:GV.from?[GV.from.t,GV.from.go]:TDL.run?[home.t,home.go]:episode?[T('tab.hero'),epBack]:v==='taktik'&&lpFreeRound?.way?[T('tab.hero'),()=>hjStory(hjStep(lpFreeRound.way).ch)]:[home.t,home.go]
  bar.innerHTML='<button type="button" id="trainingBack"></button><span id="trainingLabel" role="status"></span>'
  const back=$('trainingBack')
  bdBack(back,label);back.onclick=go
@@ -20414,19 +20407,19 @@ function prMineTasks(){
  const cards=prTasks([['own',trOptions().find(o=>o.id==='free-own').art,opt.own[2],opt.own[3]],...(stage>=2?[['tac',artTheme(theme),tvTheme(theme),T('sub.tactics')]]:[]),...(stage>=4?[['end',biEnd(e.fen),trRaw(e.t),T('sub.endgames')]]:[])])
  return{go,cards}
 }
-// Erst zählt, was geschafft ist. Darunter steht der nächste Schritt aus dem Tagesplan, nach dem letzten der ruhige Weg nach „Trainieren“.
 // Den Plan des Tages legt erst „Heute“ an, wenn alle Daten da sind. Das Profil liest ihn nur und schreibt nichts.
 function prPlan(){
  let P=null;try{P=JSON.parse(ls.get('ot-today','null'))}catch(e){stErr(e)}
  return P?.v===2&&P.d===hjToday()&&Array.isArray(P.tasks)?lpBudget(P.tasks,P.first).map(tdText):null
 }
-function prNext(){
- const tasks=prPlan(),t=tasks?.find(t=>!t.done),begin=stT(['Training beginnen','Start training'])
- return `<section class="prNext">${t?`<p>${esc(T('today.next'))} <b>${esc(t.t)}</b></p>`:''}<button type="button" class="btn${tasks&&!t?'':' pri'}" id="prNext">${esc(t?tdGoText(t,t.solved||tasks.some(t=>t.done)):tasks?T('pr.train'):begin)}</button></section>`
+// Die nächste Aufgabe ist eine Karte unter „Üben“, vor allen anderen. Oben im Profil steht nur, was geschafft ist.
+function prNextCard(){
+ const tasks=prPlan(),t=tasks?.find(t=>!t.done)
+ if(tasks&&!t)return null
+ return{id:'train-next',attr:'data-prtrain="next"',art:t?tdTaskArt(t):{face:coach().id},t:t?t.t:stT(['Training beginnen','Start training']),r:T('today.next').replace(/[\s:：]+$/,'')}
 }
 function prNextGo(){
- const tasks=prPlan(),shown=tasks?.find(t=>!t.done)
- if(tasks&&!shown)return goTab('train')
+ const shown=prPlan()?.find(t=>!t.done)
  // Hat sich der Plan seitdem geändert, zeigt „Heute“ den neuen.
  const now=shown&&tdPlan().tasks.find(t=>!t.done)
  if(now?.id===shown?.id&&now)return tdRun(()=>trainingLaunch(now))
@@ -20442,16 +20435,16 @@ function prMine(){
  const dev={id:'dev',t:T('profile.development'),r:T('profile.next'),art:{face:'held'},nodes:()=>[$('tvDevelopment')]}
  const co=coach(),m=tdMentor(),mentor={id:'coach',t:co.n,r:T('profile.coach'),art:{face:co.id},body:m.id!==co.id?`<p>${esc(T('path.role',{n:m.n}))}</p>`:'',nodes:()=>[$('tvcosel'),$('tvhello')]}
  const open=x=>({...x,attr:'data-prcard="'+x.id+'"'})
- B.tasks=[...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
- tdShelfSave(el,pos);el.innerHTML=prGrow()+prNext()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
+ const next=prNextCard()
+ B.tasks=[...(next?[next]:[]),...X.cards.slice(0,1),open(dev),...X.cards.slice(1),open(mentor)]
+ tdShelfSave(el,pos);el.innerHTML=prGrow()+B.over+prRows('me',B);prGrowBind(el);tdShelfOpen(el,pos)
  el.querySelectorAll('[data-prcard]').forEach(b=>b.onclick=()=>prCardOpen(D,[...B.cards,dev,mentor].find(x=>x.id===b.dataset.prcard),b))
- el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>trainingLaunch({go:X.go[b.dataset.prtrain]}))
+ el.querySelectorAll('[data-prtrain]').forEach(b=>b.onclick=()=>b.dataset.prtrain==='next'?prNextGo():trainingLaunch({go:X.go[b.dataset.prtrain]}))
  el.querySelectorAll('[data-prgame]').forEach(b=>b.onclick=()=>prGameOpen(+b.dataset.prgame,'prMine',()=>{setView('coach');prTab('over')}))
  el.querySelector('[data-prtab]').onclick=()=>{PRT.y=window.scrollY;goPartien()}
  if(td)el.querySelector(`[data-td="${CSS.escape(td)}"]`)?.focus({preventScroll:true})
  prTab(PV.on?'games':'over')
- g.querySelector('[data-prsrc]').onclick=()=>{goPartien();gTab('acc')}
- $('prNext').onclick=prNextGo
+ g.querySelector('[data-prsrc]').onclick=()=>gTab('acc')
  // Antippen macht den Spruch an Ort und Stelle bearbeitbar, Escape verwirft.
  $('prMotto').onclick=()=>{
   const box=$('prQ'),label=esc(stT(['Spruch ändern','Edit motto']))
@@ -21005,7 +20998,7 @@ function aiButton(){
  const b=$('zai')
  if(!b)return
  b.classList.toggle('hide',!aiCan()||Z.mode==='puzzle')
- b.onclick=()=>aiOpen(aiFromGame())
+ b.onclick=()=>{sheet(null);aiOpen(aiFromGame())}
 }
 
 /* ---------- Anleitung ---------- */
@@ -21151,7 +21144,7 @@ function aiOpen(G){
  const w=bdPanel('aiw',esc(T('ai.title')),'<div class="aiBar" aria-hidden="true"><i></i><i></i><i></i></div><div id="aiStep"></div><p class="hint" role="status" id="aiState"></p>',quiet=>{
   if(AI.run===run)AI.run++
   // Die Karte beim Nachspielen wird neu gezeichnet, der alte Knopf ist dann weg.
-  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zai'))?.focus({preventScroll:true})
+  if(!quiet&&document.activeElement===document.body)($('gmAi')||$('zchatb'))?.focus({preventScroll:true})
  },()=>bdZen()?Z.mode+GV.uci.join(''):GMR?GMR.state+aiKey(GMR):'')
  const off=()=>AI.run!==run,say=t=>{if(!off())$('aiState').textContent=t}
  const btn=(id,t,cls='')=>'<button type="button" class="btn'+cls+'" id="'+id+'">'+t+'</button>'
@@ -22033,7 +22026,7 @@ function bzLayout(){const on=bzActive()&&blWide(),two=on&&blTwoFits(),mode=on?(t
  const box=$('zen').querySelector('.zbbox'),H=(window.visualViewport&&window.visualViewport.height)||window.innerHeight,inner=blInner();
  const W=two?inner-24-344:Math.min(inner,window.innerWidth-32),Y=box.getBoundingClientRect().top+window.scrollY;
  // U: sichtbare Elemente unter dem Brett (Zugnavigation, in einer Spalte zusätzlich Aufgabe und Aktionen)
- let U=0;const below=[$('znav')].concat(two?[]:[$('zen').querySelector('.zfoot')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
+ let U=0;const below=[$('znav')].concat(two?[]:[$('zact')]);for(const e of below){if(e&&e.getClientRects().length)U+=e.offsetHeight+12}
  let k=8*Math.floor(Math.min(640,W,H-Y-U-24)/8);if(k<384)k=Math.min(384,8*Math.floor(W/8));
  document.body.style.setProperty('--zk',k+'px');try{const b=$('zboard');if(b&&b.__cg)b.__cg.redrawAll()}catch(e){stErr(e)}}
 function blQueue(){if(BL.raf)return;BL.raf=requestAnimationFrame(()=>{try{blLayout()}catch(e){stErr(e,'Brett-Layout')}})}

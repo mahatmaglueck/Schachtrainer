@@ -254,7 +254,7 @@ async function srvInit(){
    await loadList(true)
   }finally{retry.disabled=false}
  }
- $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide');$('gback').classList.remove('hide')
+ $('gld').classList.remove('hide');$('gexpsrv').classList.remove('hide')
  /* „Meine Partien“ lebt im Profil: Liste einmal dorthin umziehen, am Analysebrett bleibt nur der Rückweg */
  $('pvlist').appendChild($('gld'));$('glrows').classList.add('tbox')
  if(!$('glempty')){const e=document.createElement('div');e.id='glempty';e.className='gcard glempty hide';$('glrows').after(e)}
@@ -273,7 +273,6 @@ async function srvInit(){
    $('glsetmsg').textContent=stT(['Gespeichert','Saved']);pvRender();setTimeout(()=>{gTab('list');$('pvacct').focus();if(fresh.length&&window.__NCIMP)pvFetch(fresh,true)},600)}catch(e){$('glsetmsg').textContent=e.message}};
  $('pvgo').onclick=()=>{if(!pvHasNames()){gTab('acc');return}const r=$('pvgo').dataset.retry;pvFetch(r?r.split(','):null)};
  $('pvacct').addEventListener('click',()=>{const x=impGet();$('gliauto').checked=!!impSrc(x,'lichess').auto;$('gccauto').checked=!!impSrc(x,'chesscom').auto})
- $('gback').onclick=pvReturn;
  $('glmore').onclick=()=>{if(L.show<L.rows.length){L.show+=10;renderList()}else{L.show+=10;loadList(false)}};
  $('glfilter').querySelectorAll('button').forEach(b=>b.onclick=()=>{L.source=b.dataset.s;$('glfilter').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));loadList(true)});
  loadList(true);
@@ -378,19 +377,20 @@ function pvAuto(){
  pvFetch(due,true)
 }
 async function pvAnalyse(id){
- PV.sel=id;PV.y=window.scrollY;pvBackTo(null)
+ PV.sel=id;PV.y=window.scrollY;PV.back=null
  setView('game')
+ PV.open=true;trainingBar('game')
  await openSrvGame(id)
  window.scrollTo(0,0)
 }
 /* Eine Partie, die als Karte in einem Profil liegt, führt dorthin zurück. */
 function pvBackTo(f){
- const b=$('gback')
- PV.label??=b.textContent;PV.back=f;b.textContent=f?T('pr.back'):PV.label
+ PV.back=f
+ if(view==='game')trainingBar('game')
 }
 /* Zurück aus der Analyse: Profil-Unterseite, gleiche Liste, Fokus auf der gewählten Zeile */
 function pvReturn(){
- if(PV.back){const f=PV.back;pvBackTo(null);f();return}
+ if(PV.back){const f=PV.back;PV.back=null;f();return}
  goPartien()
  const id=PV.sel,y=PV.y
  setTimeout(()=>{window.scrollTo(0,y||0);const b=id&&document.querySelector('#glrows [data-an="'+id+'"]');if(b)b.focus({preventScroll:true})},0)
