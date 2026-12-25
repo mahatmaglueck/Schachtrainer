@@ -392,7 +392,8 @@ function lpSetBudget(n,plan){
    die Schwierigkeit: Es kommt die unbekannte Karte, die ihr am nächsten liegt, mit höchstens zwei eigenen Zügen. Wer den Springer sicher zieht,
    kann vorläufig auch die übrigen Figuren, wer die Gabel findet, auch die Umwandlung. Neues kommt vor dem, was die Probe schon zeigte. */
 const LP_PLACE=[[3,500],[8,500],[9,600],[7,800],[16,900],[20,1000]],LP_HARD=[[26,1200],[27,1400],[33,1600],[34,1800]],LP_INFER={3:[1,2,4,5,6],16:[12]}
-const lpFirst=()=>{const s=lpLoad();return !s.probe&&!Object.keys(s.cards).length&&!tdEvents().items.length&&!TV.data?.games?.length&&!!lpPlacement(s)}
+// Gespeicherte Partien verraten alte Bekannte. Nach „Fortschritt zurücksetzen“ (HJ.s.rst) bleiben sie liegen, zählen dafür aber nicht mehr.
+const lpFirst=()=>{const s=lpLoad();return !s.probe&&!Object.keys(s.cards).length&&!tdEvents().items.length&&(!!HJ.s?.rst||!TV.data?.games?.length)&&!!lpPlacement(s)}
 function lpProbeGo(){
  lpSetBudget(12)
  const task=tdPlan().tasks.find(t=>t.probe&&!t.done)

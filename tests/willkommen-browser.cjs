@@ -3,16 +3,17 @@ const assert=require('node:assert/strict'),path=require('node:path')
 const {server,seed}=require('./browser-fixture.cjs')
 module.exports=async function welcome(browser,out){
  seed({state:{lm:{},endg:{}},hero:null})
- await Promise.all([look(browser,out,320,568,'dark','de'),look(browser,out,390,844,'light','de'),look(browser,out,1280,800,'light','ru'),chesscom(browser),duolingo(browser),closed(browser),lichess(browser),elo(browser)])
+ await Promise.all([look(browser,out,320,568,'dark','de'),look(browser,out,390,844,'light','de'),look(browser,out,1280,800,'light','ru'),chesscom(browser),duolingo(browser),closed(browser),lichess(browser),elo(browser),again(browser)])
  console.log('PASS: Willkommen: vier Antworten, Konto mit Wertung und Partien, Abbruch, nur einmal, Elo auch nach spätem Verbinden')
 }
 const game=i=>({rules:'chess',time_class:'rapid',url:'https://www.chess.com/game/live/'+i,end_time:1766000000+i,white:{username:'Springerfan',rating:1420,result:'win'},black:{username:'x',rating:1400,result:'resigned'},pgn:'[White "Springerfan"]\n[Black "x"]\n[Result "1-0"]\n\n1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 1-0'})
-async function open(browser,{lang='de',q='',o={},ini,wins=80,hero=null,broken=false}={}){
- const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',...o}),errors=[],names={},saved=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
+async function open(browser,{lang='de',q='',o={},ini,wins=80,hero=null,broken=false,names={},games=[]}={}){
+ const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',locale:'de-DE',...o}),errors=[],saved=[];p.setDefaultTimeout(15000);p.on('pageerror',e=>errors.push(e.stack||e.message))
  let vault=null;const json=(r,j,status=200)=>r.fulfill({status,json:j}).catch(()=>{})
  await p.route('**/api/hero',r=>{if(r.request().method()==='PUT')hero=r.request().postDataJSON();return json(r,{me:{id:'tester',name:'René'},hero})})
  // Jede Seite hat ihren eigenen Lernstand, sonst schreibt eine in die nächste.
  const state={lm:{},endg:{}};await p.route('**/api/state',r=>{if(r.request().method()==='PUT'){const j=r.request().postDataJSON();state[j.k]=j.v}return json(r,state)})
+ if(games.length)await p.route('**/api/insights',r=>json(r,{games,tac:{n:0,themes:{}},srv:{backend:'none'}}))
  await p.route('**/api/settings',r=>{Object.assign(names,r.request().postDataJSON());return json(r,{})})
  await p.route('**/api/me',r=>json(r,{user:{name:'tester',...names},claude:{enabled:false,used:0,limit:0},engine:{remote:false}}))
  await p.route('**/api/lichess',r=>{if(r.request().method()==='PUT')vault=r.request().postDataJSON();return json(r,{access:vault})})
@@ -65,6 +66,14 @@ async function lichess(browser){
  const b=await open(browser,{q:'?error=access_denied&state=li-abc',ini:wait});await b.p.waitForFunction(()=>document.querySelector('#welw [role=alert]')?.textContent===T('li.cancelled'));await b.p.locator('#welw [data-wel="0"]').click();assert.equal(await b.p.locator('#welw [data-from]').count(),4);await b.end()
  // Der Knopf nimmt sich den Rückweg ins Fenster vor.
  const c=await open(browser);await c.win();await c.p.evaluate(()=>{liTop=()=>({location:{assign:u=>{window.went=u}}})});await c.p.locator('[data-from=lichess]').click();await c.p.locator('#welw .btn.pri').click();await c.p.waitForFunction(()=>window.went);assert.equal(await c.p.evaluate(()=>JSON.parse(sessionStorage.getItem('ot-lichess-wait')).to),'start');await c.end()
+}
+// „Fortschritt zurücksetzen“: Partien und Konten bleiben, trotzdem beginnt alles von vorn. Das Fenster kommt wieder, ohne neue Anmeldung.
+async function again(browser){
+ const games=[{id:1,played_at:Date.now()/1000-9e4,result:'1-0',mot:{}}],old={xp:400,done:{dorf1:1},pro:1,stgV:1,stg:6,elo:900,eloN:9,eloH:[],from:'new',news:{'s-x':1}}
+ const a=await open(browser,{hero:old,games,names:{lichess:'Turmfan',chesscom:'Springerfan'}}),{p}=a;await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced);await p.waitForTimeout(400);assert.equal(await p.locator('#welw').count(),0,'vorher nicht')
+ await p.evaluate(()=>stgResetAsk());await p.locator('#askw [data-yes]').click();await a.win();assert.deepEqual([a.hero().xp||0,a.hero().from],[0,undefined])
+ await p.locator('[data-from=chesscom]').click();assert.equal(await p.locator('#welName').inputValue(),'Springerfan');await p.locator('#welw [data-wel="0"]').click()
+ await p.locator('[data-from=lichess]').click();await p.locator('.welRate').waitFor();assert.match(await p.locator('.welRate').innerText(),/Turmfan.*1650/s);await p.locator('#welw .btn.pri').click();await a.probe();assert.deepEqual(await a.stand(),['lichess',true,1650,0]);await a.end()
 }
 // Erst das Profil, dann das Konto: Die Elo folgt der Wertung, solange hier noch keine Partie gewertet ist. Danach nie mehr.
 async function elo(browser){
