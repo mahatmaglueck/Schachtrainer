@@ -17,6 +17,7 @@ sys.path.insert(0, str(R / "tools/stimmen"))
 import aufnehmen
 import liste as L
 import paket
+import sprache as S
 
 QUELLE = (R / "src/app/30-held-basis.js").read_text(encoding="utf-8")
 # Absätze mit dem Namen des Spielers: Die Aufnahme kann ihn nicht kennen.
@@ -173,6 +174,79 @@ class Aufnahme(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.lauf(*args)
         self.assertEqual(self.anfragen, [])
+
+
+class Sprachen(unittest.TestCase):
+    """Andere Sprachen: nur Fehlendes aufnehmen, Bezahltes übernehmen, gültige Pakete."""
+
+    def setUp(self):
+        self.ort = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.ort)
+        alt = S.verzeichnis, S.lesen, os.environ.get("ELEVENLABS_API_KEY")
+        self.liste = {"dorf1-1": [("erzaehler", "Once upon a time."), ("lotte", "Hi!")], "erna-pr1": [("erna", "Well done.")],
+                      "erna-k00000001": [("erna", "Look.")], "gustav-k00000002": [("gustav", "Hm.")], "ben-k00000003": [("ben", "Ha!")]}
+        S.verzeichnis, S.lesen = (lambda s: self.ort / f"stimmen-{s}.json"), (lambda s: self.liste)
+        os.environ["ELEVENLABS_API_KEY"] = "test"
+
+        def zurueck():
+            S.verzeichnis, S.lesen = alt[:2]
+            os.environ.pop("ELEVENLABS_API_KEY", None) if alt[2] is None else os.environ.update(ELEVENLABS_API_KEY=alt[2])
+        self.addCleanup(zurueck)
+        self.gefragt = []
+
+    def lauf(self, *args, fehler=None):
+        def hole(koerper, form, key):
+            text = koerper["inputs"][0]["text"]
+            self.gefragt.append((koerper["language_code"], text, form))
+            if text == fehler:
+                raise OSError("weg")
+            return b"ID3" + text.encode() + b"." * 1000
+        with contextlib.redirect_stdout(io.StringIO()) as aus:
+            S.main(["en", "--ordner", str(self.ort), *args], hole)
+        return aus.getvalue()
+
+    def test_auswahl_und_packen(self):
+        self.assertIn("5 offen, 41 Zeichen", self.lauf())
+        self.assertEqual(self.gefragt, [])
+        self.lauf("--los", "--nur", "erna,reise")
+        self.assertEqual({g[0] for g in self.gefragt}, {"en"})
+        self.assertEqual(sorted(g[1] for g in self.gefragt), ["Look.", "Once upon a time.", "Well done."])
+        self.lauf("--los")
+        self.assertEqual(len(self.gefragt), 5, "Vorhandenes wird nicht noch einmal bezahlt")
+        d = json.loads(S.verzeichnis("en").read_text())
+        self.assertEqual({k: sorted(x["index"]) for k, x in d.items()}, {"brett": ["ben-k00000003", "erna-k00000001", "erna-pr1", "gustav-k00000002"], "geschichten": ["dorf1-1"]})
+        for x in d.values():
+            roh = (self.ort / x["url"].rsplit("/", 1)[1]).read_bytes()
+            self.assertEqual((len(roh), hashlib.sha256(roh).hexdigest()), (x["bytes"], x["sha256"]))
+            self.assertTrue(all(roh[a:a + 3] == b"ID3" for a, _, _ in x["index"].values()))
+
+    def test_fehler_und_neuer_text(self):
+        with self.assertRaises(SystemExit):
+            self.lauf("--los", fehler="Hm.")
+        n = len(S.vorhanden("en", self.ort))
+        self.liste["erna-pr1"] = [("erna", "Very well done.")]
+        self.gefragt.clear()
+        self.lauf("--los")
+        self.assertIn("Very well done.", [g[1] for g in self.gefragt])
+        self.assertLessEqual(len(self.gefragt), 5 - n + 1)
+        self.assertEqual(len(S.vorhanden("en", self.ort)), 5)
+        for p in self.ort.glob("*brett*.bin"):
+            p.write_bytes(b"kaputt")
+        with self.assertRaises(SystemExit):
+            self.lauf("--los")
+
+    def test_listen_und_verzeichnisse(self):
+        """Jede Sprache hat eine lesbare Liste. Was die App anbietet, liegt beim Release „stimmen“."""
+        S.lesen = lambda s: L.lesen(S.SPRACHEN / f"{s}.txt")
+        sprachen = sorted(p.stem for p in S.SPRACHEN.glob("*.txt"))
+        self.assertEqual(sprachen, ["en", "es", "fr", "it", "ja", "nl", "pl", "pt", "ru", "zh"])
+        figuren = L.besetzung()["stimmen"]
+        for s in sprachen:
+            self.assertEqual({f for t in S.lesen(s).values() for f, _ in t} - set(figuren), set(), s)
+        for p in (R / "data").glob("stimmen-??.json"):
+            for x in json.loads(p.read_text(encoding="utf-8")).values():
+                self.assertTrue(x["url"].startswith(S.ADRESSE + "/stimmen-" + p.stem[-2:]))
+                self.assertTrue(all(a >= 0 and n > 0 and a + n <= x["bytes"] for a, n, _ in x["index"].values()))
 
 
 unittest.main()

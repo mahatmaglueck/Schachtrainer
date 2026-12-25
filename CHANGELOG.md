@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.90.0 – 2026-12-25
+
+- Trainer und Gegner sprechen jetzt in allen elf Sprachen der App: am Brett, beim Lernen, in den Minispielen und in der Partieanalyse. Züge sagen sie in deiner Sprache an.
+- „Vorlesen“ gibt es für die Reise, die Saison, den Narrenkalender und die Minispiele in jeder Sprache. Die Rollen sind verteilt wie auf Deutsch.
+- Hat ein Trainer in deiner Sprache noch keine Stimme, bleibt er Text. Oma Erna und alle Gegner sprechen überall.
+- Deine Nextcloud holt nur die Sprachen, die bei euch jemand benutzt. Übertragen wird dabei nichts über dich.
+- Partieanalyse: Einige Sätze standen in anderen Sprachen noch auf Deutsch da, etwa „Damit bestrafst du den Fehler deines Gegners“. Sie sind jetzt übersetzt.
+
 ## 1.89.1 – 2026-12-25
 
 - Deine Trainer sprechen jetzt auch beim Lernen: Sie erklären die Eröffnungen Zug für Zug, führen durch die Endspiele, begleiten dich bei den Lernkarten und beim Üben eigener Fehler und nennen nach dem Rätsel das Motiv (auf Deutsch, mit allen fünf Trainern).

@@ -47,10 +47,10 @@ function vlButton(k) {
               'say',
             ].map(x => k + '-' + x)
           : [];
-  if (!window.__NC?.audio || !ids.length) return '';
+  if (VL_LANG !== LANG || !window.__NC?.audio || !ids.length) return '';
   if (ids.every(id => VL_FILES[id])) return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`;
   // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
-  const state = s?.pack || VL_LANG !== LANG ? 'none' : window.__NC.stories;
+  const state = s?.pack ? 'none' : window.__NC.stories;
   return ['missing', 'failed'].includes(state) && window.__NC.settings
     ? `<a class="btn vlBtn" href="${esc(window.__NC.settings)}" target="_top">${icon('sound')}<span>${esc(T('voice.get'))}</span></a>`
     : state === 'loading'
@@ -158,7 +158,7 @@ function vlBind(el) {
    ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
 // In manchen Sprachen sind nicht alle Trainer aufgenommen. Wer keine Stimme hat, bleibt Text.
 const vlVoiced = () => COACHES.find(c => VL_FILES[c.id + '-pr1']),
-  vlCoachCan = () => !!window.__NC?.audio && !!vlVoiced();
+  vlCoachCan = () => VL_LANG === LANG && !!window.__NC?.audio && !!vlVoiced();
 // Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
 // Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
 const vlCoachOn = () => {
