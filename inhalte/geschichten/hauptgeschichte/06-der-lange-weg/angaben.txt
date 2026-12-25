@@ -1,0 +1,22 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: weg
+ZEICHEN: 🧭
+FARBEN: amber63b, gold32
+ENDGEGNER: vera
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: weg1
+LEHRER: fridolin
+AUFGABE: Eröffnung
+ANZAHL: 1
+WIEDERHOLUNGEN: 3
+SCHALTER: count=3
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: weg2
+LEHRER: fridolin
+AUFGABE: Duell
+GEGNER: vera
+ZIEL: gewinnen
+BEDENKZEIT: 10+5
+VORHER STARK IN: Eröffnung 5, Mittelspiel 5

@@ -62,7 +62,7 @@ namespace {
 
     // Bilder ausliefern, nichts anderes
     $r = $c->file('muster', 'muster1.jpg');
-    check($r->status === 200 && $r->data === file_get_contents(__DIR__ . '/../quests/nz1.jpg') && $r->headers['Content-Type'] === 'image/jpeg' && $r->headers['X-Content-Type-Options'] === 'nosniff' && $r->cache > 0, 'Bild');
+    check($r->status === 200 && $r->data === file_get_contents(__DIR__ . '/../img/hero/nz1.jpg') && $r->headers['Content-Type'] === 'image/jpeg' && $r->headers['X-Content-Type-Options'] === 'nosniff' && $r->cache > 0, 'Bild');
     $req->range = 'bytes=0-1'; check($c->file('muster', 'muster1.jpg')->data === "\xFF\xD8", 'in Teilen'); $req->range = '';
     check($c->file('muster', 'muster9.jpg')->status === 404 && $c->file('andere', 'muster1.jpg')->status === 404, 'unbekannt');
 

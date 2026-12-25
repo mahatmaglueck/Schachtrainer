@@ -1,0 +1,14 @@
+TITEL
+La tarta de manzana de Erna
+
+GEGNER ZUR BEGRÜSSUNG
+Primero mirar, luego picar.
+
+EINLEITUNG
+La abuela Erna ha hecho tarta de manzana y ha repartido los trozos por el tablero. «Una pieza puede picar, {n}. ¡Pero no des vueltas!»
+
+REGEL
+Recoge todos los trozos. Elige el camino más corto.
+
+TIPP
+Busca primero un trozo desde el que alcances el siguiente.

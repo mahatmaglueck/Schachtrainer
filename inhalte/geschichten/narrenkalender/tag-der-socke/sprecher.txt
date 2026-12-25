@@ -1,0 +1,23 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[no1-1]
+erzaehler: Erna strickt Socken für das ganze Dorf.
+erna: [warmly] Jede Masche zählt,
+erzaehler: sagt sie,
+erna: genau wie im Endspiel.
+
+[no1-out]
+erzaehler: Die erste Socke ist fertig. Sie passt Ben.
+
+[no1-say]
+erna: [warmly] Ein Endspiel, Kind: Dame gegen König. Masche für Masche zum Matt.
+
+[no2-1]
+erzaehler: Ben will die Socken – aber nur, wenn du ihn schlägst.
+ben: Sonst behalte ich meine kalten Füße!
+
+[no2-out]
+erzaehler: Ben trägt zwei verschiedene Socken und ist sehr glücklich. Du bekommst den Socken-Sticker.
+
+[no2-say]
+erna: Gewinn gegen Ben, dann bekommt er seine Socken. Er wird sich trotzdem freuen.

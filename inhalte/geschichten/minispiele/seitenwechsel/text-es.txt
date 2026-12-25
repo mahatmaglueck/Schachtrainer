@@ -1,0 +1,11 @@
+TITEL
+Cambio de lado
+
+GEGNER ZUR BEGRÜSSUNG
+De izquierda a derecha, de derecha a izquierda. Y nadie empuja.
+
+REGEL
+Blancas y negras cambian de lado. Mueves ambos colores y no se captura.
+
+TIPP
+Haz que todas giren en círculo y nadie estorbará.

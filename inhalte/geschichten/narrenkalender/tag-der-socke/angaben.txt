@@ -1,0 +1,19 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: socke
+ZEICHEN: 🧦
+FARBEN: amber71, amber32b
+BEGINN: 4. Dezember
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: no1
+LEHRER: erna
+AUFGABE: Endspiel
+ANZAHL: 1
+ENDSPIEL: kqk
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: no2
+LEHRER: erna
+AUFGABE: Duell
+GEGNER: ben
+ZIEL: gewinnen

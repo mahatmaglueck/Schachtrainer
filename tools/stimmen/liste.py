@@ -3,17 +3,21 @@ import hashlib
 import json
 import pathlib
 import re
+import sys
 
 HIER = pathlib.Path(__file__).resolve().parent
 ROOT = HIER.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import inhalte  # noqa: E402
+
 AUDIO = ROOT / "audio" / "de"
-FIGUREN = ROOT / "figuren"
+FIGUREN = ROOT / "inhalte" / "figuren"
 
 
 def lesen(pfad=None):
-    """{Absatz: [(Figur, Text), …]}: erst die Geschichte (sprechliste.txt), dann die Sätze am Brett (brett.txt), dann die Geschichten zum Nachladen."""
+    """{Absatz: [(Figur, Text), …]}: erst die Geschichten (sprecher.txt in ihrem Ordner), dann die Trainersätze und die Sätze am Brett, dann die Geschichten zum Nachladen."""
     if pfad is None:
-        return {**lesen(HIER / "sprechliste.txt"), **lesen(HIER / "brett.txt"), **nachladbar()}
+        return {**geschichten(False), **lesen(HIER / "trainer.txt"), **lesen(HIER / "brett.txt"), **nachladbar()}
     liste, teile = {}, None
     for nr, zeile in enumerate(pfad.read_text(encoding="utf-8").splitlines(), 1):
         zeile = zeile.strip()
@@ -30,9 +34,14 @@ def lesen(pfad=None):
     return liste
 
 
+def geschichten(nachladen):
+    """{Absatz: Teile} aus allen sprecher.txt unter inhalte/geschichten/"""
+    return {k: t for g in inhalte.alle() if g.nachladen == nachladen and (g.ordner / "sprecher.txt").is_file() for k, t in lesen(g.ordner / "sprecher.txt").items()}
+
+
 def nachladbar():
     """Absätze der Geschichten, die ohne App-Update erscheinen. Ihre Aufnahmen stecken in ihrem eigenen Paket."""
-    return {k: t for p in sorted((ROOT / "geschichten").glob("*/sprechliste.txt")) for k, t in lesen(p).items()}
+    return geschichten(True)
 
 
 def figuren():
@@ -41,7 +50,7 @@ def figuren():
 
 
 def besetzung():
-    """Modell und Format aus stimmen.json, die Stimmen aus figuren/<Name>/figur.json."""
+    """Modell und Format aus stimmen.json, die Stimmen aus inhalte/figuren/<Name>/figur.json."""
     b = json.loads((HIER / "stimmen.json").read_text(encoding="utf-8"))
     return {**b, "stimmen": {n: f["stimme"]["voice_id"] for n, f in figuren().items() if f.get("stimme")}}
 

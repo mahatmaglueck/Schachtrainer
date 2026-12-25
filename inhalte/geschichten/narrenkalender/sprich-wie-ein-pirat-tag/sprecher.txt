@@ -1,0 +1,21 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nr1-1]
+erzaehler: Auf dem Dorfteich schaukelt ein Floß mit Totenkopfflagge. Ein Mann mit Holzbein ruft: [shouting playfully] „Ahoi! Käpt’n Krummbein! Ich entere jedes Brett und plündere jede Figur!“ Theo seufzt:
+theo: [sighs] Der spielt nur Gambits. Lern, wo die Gabeln liegen.
+
+[nr1-out]
+theo: [deadpan] Arrr,
+erzaehler: sagt Theo. Du schaust ihn an. Er tut so, als hätte er nichts gesagt.
+
+[nr1-say]
+theo: Zwei Gabeln finden. Ein Pirat lässt immer etwas offen liegen.
+
+[nr2-1]
+erzaehler: Krummbein stellt die Figuren auf ein Fass. „Wer verliert, schrubbt das Deck!“
+
+[nr2-out]
+erzaehler: Krummbein schrubbt fluchend das Deck. Du bekommst den Piraten-Sticker.
+
+[nr2-say]
+theo: Gewinn gegen den Käpt’n. Nimm seine Gambit-Bauern ruhig – aber entwickle dich dabei.

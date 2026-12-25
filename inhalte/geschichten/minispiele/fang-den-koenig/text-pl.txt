@@ -1,0 +1,11 @@
+TITEL
+Złap króla
+
+GEGNER ZUR BEGRÜSSUNG
+Mojego króla nigdy nie złapiesz!
+
+REGEL
+Zamknij króla hetmanem, aż nie będzie miał pola. Jeśli dotrze do dolnego rzędu albo zbije hetmana, jest wolny.
+
+TIPP
+Najpierw odbierz mu cały rząd i nie podchodź za blisko.

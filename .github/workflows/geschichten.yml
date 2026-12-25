@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Veröffentlicht die Geschichten aus geschichten/, ohne dass die App ein Update braucht.
+# Veröffentlicht die Geschichten mit „ERSCHEINT: ohne App-Update“ aus inhalte/geschichten/.
 # Startet nur von Hand (Actions → Geschichten → Run workflow) und nur vom Hauptzweig.
 # Jede Nextcloud sieht sie danach in den persönlichen Einstellungen und lädt sie auf Knopfdruck.
 name: Geschichten

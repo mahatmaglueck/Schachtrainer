@@ -1,0 +1,42 @@
+TITEL
+Dzień Zrób Coś Szalonego
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Kuglarz
+
+GESCHICHTE
+Przy studni stoi mężczyzna w czapce z dzwoneczkami i żongluje trzema gońcami. „Kuglarz Kazimierz!”, woła. „Dziś robi się coś szalonego. Gram tylko debiuty, których nie ma w żadnej książce!” Fridolin poprawia monokl: „Absurd. Ale niebezpieczny.”
+
+AUFTRAG
+Na nieoczekiwane pomaga tylko precyzja. Proszę rozwiązać dwa krótkie zadania.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+Fridolin krótko kiwa głową. „Dobrze. Chodźmy do błazna.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Psoty na szachownicy
+
+GESCHICHTE
+Kazimierz gra 1.g4 i kłania się, jakby wygrał nagrodę. Pół wsi się śmieje. Fridolin nie.
+
+AUFTRAG
+Proszę nie dać się zbić z tropu. Centrum, rozwój, bezpieczeństwo króla – a potem ukarać psoty.
+
+DANACH
+Kazimierz upuszcza wszystkie trzy gońce i i tak się kłania. Dostajesz naklejkę „Błazen”.
+
+GEGNER AM ANFANG
+Zapraszam, zapraszam! Dziś gramy szalenie!
+
+GEGNER GEWINNT
+Ta-dam! Szaleństwo wygrywa!
+
+GEGNER VERLIERT
+Och! Jesteś jeszcze bardziej szalony niż ja – jesteś rozsądny!

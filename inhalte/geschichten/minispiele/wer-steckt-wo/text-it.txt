@@ -1,0 +1,14 @@
+TITEL
+Chi si nasconde dove?
+
+GEGNER ZUR BEGRÜSSUNG
+Li ho nascosti bene. Ma non troppo.
+
+EINLEITUNG
+Nonna Erna ti passa una scacchiera vuota. «Oggi non servono dita veloci, {n}, solo occhi buoni. Prenditi tempo.»
+
+REGEL
+Ci sono pezzi nascosti: {l}. Tocca una casa: il numero dice quanti la attaccano. Trovali tutti con poche domande.
+
+TIPP
+Anche uno zero aiuta: lì non attacca nessuno.

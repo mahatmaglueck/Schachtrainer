@@ -1,0 +1,11 @@
+TITEL
+Tudo à vista
+
+GEGNER ZUR BEGRÜSSUNG
+Do meu banco vejo a aldeia toda.
+
+REGEL
+Coloca {k} peças: {l}. Juntas devem atacar todas as casas livres. Toca para pôr, toca de novo para tirar.
+
+TIPP
+No centro uma peça vê mais.

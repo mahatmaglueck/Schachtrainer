@@ -1,0 +1,64 @@
+TITEL
+La cueva más profunda
+
+AKT
+Acto II
+
+ORT
+la cueva
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El examinador
+
+GESCHICHTE
+Al pie de las montañas Brumosas hay una vieja biblioteca, medio excavada en la roca. Entre las estanterías espera un señor enjuto con monóculo y chaleco verde oscuro: Fridolin el quisquilloso.
+
+«Te manda Theo», dice sin levantar la vista. «Me manda a todos los que le caen bien y ya no puede hacer avanzar. Has ganado a Kai. Y aun así pierdes partidas. No por tus rivales, sino por alguien a quien conoces muy bien.»
+
+Coge un farol y te lleva por una puerta detrás de la última estantería. Una escalera, luego una cueva. En las paredes brillan tableros – y en cada uno hay una posición de tus propias partidas. Cada una, un error.
+
+«Tus errores», dice Fridolin. «Ahí estás. Corrígelos. Quien quiera llegar a la torre tiene que pasar primero por encima de sí mismo.»
+
+AUFTRAG
+Dos posiciones de tus propias partidas – justo las que espera tu sombra. Encuentra la jugada que se te escapó entonces.
+
+KNOPF
+Dos de tus errores
+
+HINWEIS
+Para esto necesitas tus propias partidas: descárgalas y analízalas en «Perfil → Mis partidas».
+
+DANACH
+Los tableros de las paredes se apagan uno tras otro. Solo en el rincón más lejano de la cueva algo se mueve todavía.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La sombra
+
+GESCHICHTE
+De la oscuridad sale una figura. Tiene tu estatura, tu capa, tu forma de andar – solo su cara es de humo, y sus ojos brillan blancos.
+
+«Tu sombra», dice Fridolin en voz baja. «Juega como tú en tu peor día. Conoce cada pieza que alguna vez dejaste colgada.»
+
+La sombra se sienta ante el tablero. No dice nada. Solo espera tu error.
+
+AUFTRAG
+Espera tus viejos errores. No cometas ninguno. Eso es todo.
+
+DANACH
+La sombra se deshace en humo, y la luz de la luna entra por una grieta del techo. Fridolin limpia su monóculo. «Bueno. Eso ha sido – aceptable.» Viniendo de él, es una medalla. Luego, tras una pausa: «Le acompañaré un poco más. Me gustaría ver cómo termina esto.»
+
+BELOHNUNG
+Conquistador de la cueva
+
+GEGNER AM ANFANG
+(La sombra no dice nada. Espera tu error.)
+
+GEGNER GEWINNT
+(La sombra susurra: ese error ya lo conocías.)
+
+GEGNER VERLIERT
+(La sombra se deshace en humo.)

@@ -1,0 +1,32 @@
+TITEL
+Dobbelschaak
+
+ORT
+Gambietbrug
+
+GEGNER ZUR BEGRÜSSUNG
+Geef die dobbelsteen! Een ridder neemt elke worp waardig op.
+
+EINLEITUNG
+Een houten dobbelsteen stuitert over de planken. Ben vangt hem op met zijn helm. ‘Gered! Een ridder laat geen dobbelsteen in de kloof vallen.’
+
+Hij tilt de helm op. ‘Een drie! Mijn loper is aan de beurt. En uitgerekend die staat een pion in de weg.’
+
+AUFTRAG
+Zet het gegooide stuk en zet Ben mat. Kan het niet zetten, dan sla je een beurt over. Sta je schaak, dan mag je je met elke legale zet redden.
+
+REGEL
+Voor elke zet wordt gedobbeld: 1 pion, 2 paard, 3 loper, 4 toren, 5 dame, 6 koning. Je zet met dat stuk. Lukt dat niet, dan sla je een beurt over. Sta je schaak, dan mag je elk stuk zetten. Mat wint.
+
+TIPP
+Maak vroeg ruimte voor de lopers en de dame. Dan kun je meer worpen benutten.
+
+WEITERE TIPPS
+Open vroeg lijnen voor lopers en dame – anders gaan veel worpen verloren.
+
+Laat geen stuk ongedekt staan: misschien gooit je tegenstander precies het stuk dat kan slaan.
+
+Schaak geven loont dubbel: je tegenstander moet verdedigen, wat hij ook gooit.
+
+LERNZIEL
+Hoe elk stuk zet, kansen benutten

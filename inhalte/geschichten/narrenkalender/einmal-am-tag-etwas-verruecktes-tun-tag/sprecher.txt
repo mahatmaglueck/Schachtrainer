@@ -1,0 +1,21 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nv1-1]
+erzaehler: Am Brunnen steht ein Mann mit Schellenkappe und jongliert mit drei Läufern. [excited] „Gaukler Kasimir!“, ruft er. „Heute tut man etwas Verrücktes. Ich spiele nur Eröffnungen, die in keinem Buch stehen!“ Fridolin rückt sein Monokel zurecht:
+fridolin: [dryly] Absurd. [pause] Aber gefährlich.
+
+[nv1-out]
+erzaehler: Fridolin nickt knapp.
+fridolin: [sighs] Nun gut. Gehen wir zum Narren.
+
+[nv1-say]
+fridolin: Gegen das Unerwartete hilft nur Genauigkeit. Lösen Sie zwei kurze Aufgaben.
+
+[nv2-1]
+erzaehler: Kasimir zieht den g-Bauern gleich zwei Felder vor und verbeugt sich, als hätte er einen Preis gewonnen. Das halbe Dorf lacht. Fridolin lacht nicht.
+
+[nv2-out]
+erzaehler: Kasimir lässt alle drei Läufer fallen und verbeugt sich trotzdem. Du bekommst den Narren-Sticker.
+
+[nv2-say]
+fridolin: Lassen Sie sich nicht verwirren. Zentrum, Entwicklung, Königssicherheit – dann bestrafen Sie den Unfug.

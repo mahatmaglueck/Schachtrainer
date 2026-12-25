@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: turm
+ZEICHEN: 🏰
+FARBEN: sky32, sky9
+ENDGEGNER: turm
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: turm1
+LEHRER: irina
+AUFGABE: Endspiel
+ANZAHL: 1
+ENDSPIEL: lucena
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: turm2
+LEHRER: irina
+AUFGABE: Duell
+GEGNER: turm
+ZIEL: antreten
+BEDENKZEIT: 15+10
+VORHER STARK IN: Eröffnung 6, Mittelspiel 6, Endspiel 6, Taktik 6, Sicherheit 6

@@ -1,0 +1,49 @@
+TITEL
+The Twelfth Stroke
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The clock that miscounted
+
+GESCHICHTE
+Theo knocks the snow off his cap and puts the Pawnhollow Herald on Gustav’s table. “Special edition!” he calls. “The tower clock has miscounted.”
+
+“At the rehearsal for New Year’s Eve the village clock struck only eleven times. It forgot the twelfth stroke. The mayor has been standing in front of it since yesterday with a glass of apple juice, waiting. Who will help the old year to a good ending?”
+
+Right at the bottom is a riddle: “I am the smallest and never go back. When I reach my goal, I suddenly become very big. Who am I?” Theo grins. “I’ll tell you the answer after training.”
+
+AUFTRAG
+A good ending needs a precise last move. Find the mate twice.
+
+KNOPF
+Solve two puzzles
+
+DANACH
+“It’s the pawn,” says Theo. “He never goes back, and at the end of his journey he becomes a queen.” Outside, the tower clock creaks.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The last stroke
+
+GESCHICHTE
+Ben is standing at the top of the clock tower, holding the bell rope. “I’ll ring the last stroke!” he calls. “Unless you beat me before the year is over.”
+
+AUFTRAG
+Beat Ben in at most 35 moves. The old year won’t wait.
+
+REGEL
+Win in at most 35 moves.
+
+DANACH
+Ben makes room for you, and you ring together. Twelve! The whole village cheers, and the mayor finally drinks his apple juice. You get the bell sticker.
+
+GEGNER AM ANFANG
+The clock has eleven strokes. I’ll ring the twelfth!
+
+GEGNER GEWINNT
+Dong! That was my stroke.
+
+GEGNER VERLIERT
+All right, we’ll ring together. But I’m counting!

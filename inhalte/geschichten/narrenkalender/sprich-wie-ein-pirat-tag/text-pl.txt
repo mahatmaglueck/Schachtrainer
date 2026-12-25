@@ -1,0 +1,42 @@
+TITEL
+Dzień Mów Jak Pirat
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ahoj, szczurze lądowy!
+
+GESCHICHTE
+Na wiejskim stawie kołysze się tratwa z flagą z trupią czaszką. Mężczyzna z drewnianą nogą woła: „Ahoj! Kapitan Krzywonogi! Abordażuję każdą szachownicę i łupię każdą figurę!” Theo wzdycha: „On gra tylko gambity. Naucz się, gdzie są widełki.”
+
+AUFTRAG
+Znajdź dwa widełki. Pirat zawsze zostawia coś odsłoniętego.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+„Arrr”, mówi Theo. Patrzysz na niego. Udaje, że nic nie powiedział.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Abordaż!
+
+GESCHICHTE
+Krzywonogi ustawia figury na beczce. „Kto przegra, szoruje pokład!”
+
+AUFTRAG
+Pokonaj kapitana. Śmiało bierz jego gambitowe piony – ale rozwijaj się dalej.
+
+DANACH
+Krzywonogi, klnąc, szoruje pokład. Dostajesz naklejkę „Pirat”.
+
+GEGNER AM ANFANG
+Arrr! Gotowi do abordażu!
+
+GEGNER GEWINNT
+Ho-ho! Do szalupy z tobą, szczurze lądowy!
+
+GEGNER VERLIERT
+Na moją drewnianą nogę … jesteś prawdziwym wilkiem morskim!

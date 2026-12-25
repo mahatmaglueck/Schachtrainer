@@ -1,0 +1,11 @@
+TITEL
+Peaceful neighbours
+
+GEGNER ZUR BEGRÜSSUNG
+Good neighbours keep out of each other’s soup.
+
+REGEL
+Place {k} pieces: {l}. None may attack another. Tap to place one, tap again to remove it.
+
+TIPP
+Start at the edge and leave room on every rank.

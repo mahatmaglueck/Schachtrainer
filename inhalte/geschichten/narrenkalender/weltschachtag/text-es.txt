@@ -1,0 +1,45 @@
+TITEL
+Día mundial del ajedrez
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Visita desde la torre
+
+GESCHICHTE
+En el Día mundial del ajedrez, un carruaje se detiene ante la taberna. De él baja Turmalin, el maestro de la torre negra. «Una vez al año», dice, «juego contra quien se atreva». Irina ya está a tu lado.
+
+AUFTRAG
+Dos mates en dos para calentar. Contra Turmalin necesitas la cabeza despejada.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+Irina asiente una vez. Es suficiente.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La simultánea del pueblo
+
+GESCHICHTE
+Turmalin juega en doce tableros a la vez. En el tuyo se queda un poco más.
+
+AUFTRAG
+Juega contra Turmalin. No tienes que ganar – pero dalo todo.
+
+DANACH
+Turmalin te da la mano. «Hasta el año que viene». Recibes la pegatina del Día mundial del ajedrez.
+
+DANACH BEI NIEDERLAGE
+Turmalin te da la mano de todos modos. «Te has atrevido. Hasta el año que viene». Recibes la pegatina del Día mundial del ajedrez.
+
+GEGNER AM ANFANG
+En el Día mundial del ajedrez todos juegan contra todos. Incluso contra mí.
+
+GEGNER GEWINNT
+Bien jugado. ¿Otra vez el año que viene?
+
+GEGNER VERLIERT
+Notable. Verdaderamente notable.

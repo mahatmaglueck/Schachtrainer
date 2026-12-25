@@ -1,0 +1,14 @@
+TITEL
+Polowanie na misie
+
+GEGNER ZUR BEGRÜSSUNG
+Założysz się, że zjem szybciej niż ty?
+
+EINLEITUNG
+Ktoś rozsypał na szachownicy paczkę żelkowych misiów. Dwie figury patrzą na siebie. Potem obie patrzą na misie.
+
+REGEL
+Skoczek przeciw skoczkowi: kto zje więcej misiów? Bicie dozwolone.
+
+TIPP
+Skoczek przy każdym ruchu zmienia kolor pola.

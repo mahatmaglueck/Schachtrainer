@@ -1,0 +1,11 @@
+TITEL
+Chacun à sa place
+
+GEGNER ZUR BEGRÜSSUNG
+De l’ordre sur l’échiquier, de l’ordre dans la tête.
+
+REGEL
+Amène chaque pièce sur la case qui porte son signe, en le moins de coups possible.
+
+TIPP
+Parfois une pièce doit d’abord s’écarter.

@@ -1,0 +1,19 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: putz
+ZEICHEN: 🌷
+FARBEN: leaf74, leaf30
+BEGINN: 20. März
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nz1
+LEHRER: erna
+AUFGABE: Eröffnung
+ANZAHL: 1
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nz2
+LEHRER: erna
+AUFGABE: Duell
+GEGNER: mira
+ZIEL: spielen
+BEDINGUNG: Figuren draußen bis Zug 12

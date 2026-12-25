@@ -1,0 +1,4 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[turm-say]
+erzaehler: Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.

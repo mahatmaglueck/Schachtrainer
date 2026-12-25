@@ -1,0 +1,11 @@
+TITEL
+Wszystko na oku
+
+GEGNER ZUR BEGRÜSSUNG
+Z mojej ławki widzę całą wieś.
+
+REGEL
+Ustaw figury ({k}): {l}. Razem mają atakować każde wolne pole. Dotknij, by postawić, dotknij znowu, by zabrać.
+
+TIPP
+Ze środka figura widzi najwięcej.

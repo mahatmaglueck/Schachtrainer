@@ -1,0 +1,11 @@
+TITEL
+Festín de torres
+
+GEGNER ZUR BEGRÜSSUNG
+¡Mi torre solo teme al estómago vacío!
+
+REGEL
+Torre contra torre: ¿quién come más? Cuidado, os podéis capturar.
+
+TIPP
+Antes de cada jugada, mira toda la fila y toda la columna.

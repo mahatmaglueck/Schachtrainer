@@ -1,0 +1,13 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[ueberleben-1]
+erzaehler: [mysteriously] Dein Schatten sagt nichts. Er stellt nur die Figuren auf.
+
+[ueberleben-2]
+erzaehler: In der Höhle tropft Wasser in eine Schale. Neben dem Brett liegt ein Springer. Du greifst nach ihm. Dein Schatten greift auch danach. [softly] Nur auf seiner Seite steht der Springer schon.
+
+[ueberleben-3]
+erzaehler: Du zählst die Tropfen. Beim fünfzehnten klingt die Schale plötzlich wie eine kleine Glocke.
+
+[ueberleben-say]
+erzaehler: Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden.

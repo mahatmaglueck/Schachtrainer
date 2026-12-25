@@ -1,0 +1,66 @@
+TITEL
+Der Turm
+
+AKT
+Akt III
+
+ORT
+der Turm
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Die eiserne Irina
+
+GESCHICHTE
+Der Turm ist höher, als Gustav erzählt hat. Schwarzer Stein, kein Fenster auf den ersten hundert Metern. Vor dem Tor steht eine Frau im dunkelblauen Mantel, silberne Brosche am Kragen.
+
+„Irina“, sagt sie. Sie hält dir den Brief hin. Die Schrift ist krakelig, wie von jemandem, der nicht sieht, was er schreibt. „Von Gustav“, sagt Irina. „Er kam vor einer Woche an. Er schreibt, ein Kind aus Bauernhain trägt seinen Bauern. Und dass ich es diesmal besser machen soll als damals bei ihm.“
+
+Du starrst sie an. Irina verzieht keine Miene. „Schau nicht so. Hier oben gehen die Uhren anders. Gustav ist alt geworden. Ich nicht. Ich war seine Trainerin. Er war gut. Er hat im Endspiel gegen Turmalin einen einzigen Bauern hängen lassen – und ist nie wieder hier heraufgekommen.“
+
+„Turmalin verliert nicht im Mittelspiel. Er verliert, wenn überhaupt, im Endspiel. Also lernst du Endspiele.“ Sie dreht sich um und geht die Treppe hinauf. Auf jedem Absatz steht ein Brett mit nur wenigen Figuren.
+
+AUFTRAG
+Lucena. Einmal. Sauber. Wer die Brücke nicht bauen kann, kommt nicht nach oben.
+
+KNOPF
+Zur Lucena-Stellung
+
+DANACH
+Irina sieht auf das letzte Brett. Für einen Moment glaubst du, sie lächelt. „Morgen“, sagt sie. „Schlaf. Und nimm den Bauern mit nach oben.“
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Die entscheidende Prüfung
+
+GESCHICHTE
+Ganz oben im Turm ist es still. Ein einziger Raum, ein einziges Brett, und dahinter eine Gestalt in nachtblauer Kapuzenrobe. Am Finger ein Ring mit dunkelrotem Stein.
+
+Du stellst Gustavs Holzbauern neben das Brett. Turmalin sieht ihn lange an. „Die Kerbe“, sagt er leise. „Die hat er sich damals mit dem Fingernagel gemacht, während er nachgedacht hat. Vierzig Jahre.“
+
+„Du bist weit gekommen, {n}“, sagt Turmalin. Seine Stimme ist ruhig, fast freundlich. „Von Bauernhain bis hierher. Das haben nicht viele geschafft.“ Irina stellt die Uhr auf den Tisch. Fünfzehn Minuten.
+
+Alles um dich herum wird dunkel und still – nur das Brett bleibt. „Du musst nicht gewinnen“, sagt Turmalin. „Du musst nur alles zeigen, was du gelernt hast. Und keinen Bauern hängen lassen.“
+
+AUFTRAG
+Spiel. Jeder Zug zählt.
+
+DANACH
+Turmalin legt den König sanft aufs Brett. Lange sagt niemand etwas. Dann nimmt er Gustavs Bauern, dreht ihn zwischen den Fingern und gibt ihn dir zurück. „Bring ihn heim. Sag ihm, es ist zu Ende gespielt.“ Den Ring legt er daneben. „Der Turm gehört jetzt auch dir.“
+
+DANACH BEI NIEDERLAGE
+Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich – vor dir und vor dem kleinen Holzbauern. „Du hast keinen hängen lassen, den man nicht verteidigen konnte. Komm wieder, wann immer du willst – die Tür bleibt offen.“ Irina legt dir die Hand auf die Schulter. „Gut gespielt“, sagt sie. Es ist das erste Mal.
+
+BELOHNUNG
+Meister
+
+GEGNER AM ANFANG
+Du bist weit gekommen, {n}. Zeig mir alles, was du gelernt hast.
+
+GEGNER GEWINNT
+Du hast gekämpft. Komm wieder – die Tür bleibt offen.
+
+GEGNER VERLIERT
+Der Turm gehört jetzt auch dir.

@@ -1,0 +1,11 @@
+TITEL
+Le voyage du cavalier
+
+GEGNER ZUR BEGRÜSSUNG
+Mon grand-père a fait un jour ainsi le tour du village.
+
+REGEL
+Déplace le cavalier et passe sur chaque case exactement une fois. Tu ne peux pas revenir en arrière.
+
+TIPP
+Va d’abord là où il reste peu d’issues.

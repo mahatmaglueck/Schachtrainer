@@ -210,82 +210,8 @@ async function stPull() {
 setTimeout(stPull, 1500);
 
 /* ---------- Geschichte im Spielchat: Gegner und Trainer beziehen sich auf die Reise ---------- */
-const HJ_PLACE = {
-  dorf: ['das Wirtshaus', 'the inn'],
-  bruecke: ['die Brücke', 'the bridge'],
-  festung: ['die Festung', 'the fortress'],
-  gewitter: ['der Donnerpass', 'Thunder Pass'],
-  hoehle: ['die Höhle', 'the cave'],
-  weg: ['der lange Weg', 'the long road'],
-  turm: ['der Turm', 'the tower'],
-  heim: ['Bauernhain', 'Pawnhollow'],
-};
-const HJ_DS = {
-  dorf1: {
-    start: ['Na, {n}? Eine Runde am Fenstertisch? Ich bin heute unschlagbar!'],
-    win: ['Ha! Das ganze Wirtshaus hat’s gesehen!'],
-    lose: ['Huch. Hat Gustav dir was eingeflüstert?'],
-    start_en: ['Well, {n}? A game at the window table? I’m unbeatable today!'],
-    win_en: ['Ha! The whole inn saw that!'],
-    lose_en: ['Whoa. Did Gustav whisper something to you?'],
-  },
-  dorf4: {
-    start: ['Du willst also zum Turm? Dann zeig mal, was Oma Erna dir beigebracht hat.'],
-    win: ['Das Tor ist offen. Komm gut über die Brücke!'],
-    lose: ['Okay … du darfst gehen. Grüß den Meister von mir!'],
-    start_en: ['So you want to go to the tower? Show me what Granny Erna taught you.'],
-    win_en: ['The gate is open. Cross the bridge safely!'],
-    lose_en: ['Okay … you may go. Say hello to the master for me!'],
-  },
-  bru2: {
-    start: ['Halt! Über meine Brücke kommt nur, wer meinen Angriff übersteht!'],
-    win: ['Und runter von der Brücke! Nächstes Mal vielleicht.'],
-    lose: ['Du hast meinen Angriff einfach ausgehalten?! Na gut – geh rüber.'],
-    start_en: ['Halt! Only those who survive my attack may cross my bridge!'],
-    win_en: ['And off the bridge you go! Maybe next time.'],
-    lose_en: ['You just withstood my attack?! Fine – cross.'],
-  },
-  fes2: {
-    start: ['Ich habe keine Eile. Du?'],
-    win: ['Geduld schlägt Eile. Die Festung bleibt zu.'],
-    lose: ['Du warst geduldiger als ich. Das Tor ist offen.'],
-    start_en: ['I’m in no hurry. Are you?'],
-    win_en: ['Patience beats haste. The fortress stays shut.'],
-    lose_en: ['You were more patient than me. The gate is open.'],
-  },
-  gew2: {
-    start: ['Zehn Minuten. Wer zuerst blinzelt, verliert.'],
-    win: ['Der Blitz schlägt zu, wenn du nicht hinsiehst.'],
-    lose: ['Ich hab dich unterschätzt. Der Pass gehört dir.'],
-    start_en: ['Ten minutes. Whoever blinks first loses.'],
-    win_en: ['Lightning strikes when you’re not looking.'],
-    lose_en: ['I underestimated you. The pass is yours.'],
-  },
-  hoe2: {
-    start: ['(Der Schatten sagt nichts. Er wartet auf deinen Fehler.)'],
-    win: ['(Der Schatten flüstert: Diesen Fehler kanntest du doch.)'],
-    lose: ['(Der Schatten zerfällt zu Rauch.)'],
-    start_en: ['(The shadow says nothing. It waits for your mistake.)'],
-    win_en: ['(The shadow whispers: you knew that mistake.)'],
-    lose_en: ['(The shadow dissolves into smoke.)'],
-  },
-  weg2: {
-    start: ['Ich spiele nicht auf Fallen. Ich spiele auf gute Felder.'],
-    win: ['Hundert kleine Schritte – und du hattest keine guten Felder mehr.'],
-    lose: ['Du findest deinen Weg. Nimm meinen Kompass trotzdem.'],
-    start_en: ['I don’t play for traps. I play for good squares.'],
-    win_en: ['A hundred small steps – and you had no good squares left.'],
-    lose_en: ['You find your way. Take my compass anyway.'],
-  },
-  turm2: {
-    start: ['Du bist weit gekommen, {n}. Zeig mir alles, was du gelernt hast.'],
-    win: ['Du hast gekämpft. Komm wieder – die Tür bleibt offen.'],
-    lose: ['Der Turm gehört jetzt auch dir.'],
-    start_en: ['You have come far, {n}. Show me everything you have learned.'],
-    win_en: ['You fought. Come back – the door stays open.'],
-    lose_en: ['The tower belongs to you now as well.'],
-  },
-};
+const HJ_PLACE = GESCHICHTEN.orte;
+const HJ_DS = GESCHICHTEN.sprueche;
 const HJ_MS = {
   gustav: {
     p: [

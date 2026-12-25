@@ -1,0 +1,57 @@
+TITEL
+El largo camino
+
+AKT
+Acto II
+
+ORT
+el largo camino
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La caminante
+
+GESCHICHTE
+Tras la cueva empieza una interminable avenida de álamos. Al final del todo, diminuta, ves por primera vez la torre. Es más negra de lo que describió Gustav.
+
+Sobre un mojón está sentada una joven con melena corta oscura y chaqueta de senderismo verde oliva, un mapa en las rodillas y una brújula en una cadena. «Soy Vera», dice. «Recorro cada día el camino hasta la torre. Nunca he corrido.»
+
+Fridolin carraspea. «Vera no gana de un golpe, sino con cien pequeños pasos. ¿Conoce de verdad sus aperturas? ¿O solo más o menos?»
+
+AUFTRAG
+Vera abre con el gambito de dama. Juegue sus tres primeras jugadas con negras sin ayuda.
+
+KNOPF
+Al gambito de dama
+
+DANACH
+Vera dobla su mapa. «Bien preparado. Entonces caminemos juntos un trecho.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Cien pequeños pasos
+
+GESCHICHTE
+Bajo el último álamo, Vera pone un tablero sobre un tocón. El sol del atardecer alarga las sombras. «No juego buscando trampas», dice. «Juego por las buenas casillas. Al final simplemente no te queda ninguna.»
+
+Su reloj hace tictac a tu lado. Detrás de ella, más cerca que nunca, la torre negra se alza hacia el cielo.
+
+AUFTRAG
+Haz un plan. Y luego otro. Quien no tiene plan es de Vera.
+
+DANACH
+Vera sonríe y te pone su brújula en la mano. «Ya no la necesitas – pero llévatela igualmente.» Fridolin se despide con una breve reverencia. «A partir de aquí solo cuenta lo que ha aprendido.» En la puerta de la torre espera alguien con un abrigo azul oscuro – con una carta en la mano.
+
+BELOHNUNG
+Rastreador
+
+GEGNER AM ANFANG
+No juego buscando trampas. Juego por las buenas casillas.
+
+GEGNER GEWINNT
+Cien pequeños pasos – y ya no te quedaban buenas casillas.
+
+GEGNER VERLIERT
+Encuentras tu camino. Llévate igualmente mi brújula.

@@ -1,0 +1,11 @@
+TITEL
+Vang de koning
+
+GEGNER ZUR BEGRÜSSUNG
+Mijn koning vang je nooit!
+
+REGEL
+Sluit de koning in met je dame tot hij geen veld meer heeft. Bereikt hij de onderste rij of slaat hij de dame, dan is hij vrij.
+
+TIPP
+Neem hem eerst een hele rij af en kom niet te dichtbij.

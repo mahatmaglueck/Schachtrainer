@@ -1,0 +1,14 @@
+TITEL
+À volta do muro
+
+GEGNER ZUR BEGRÜSSUNG
+Quem pensa para lá da esquina chega mais cedo.
+
+EINLEITUNG
+A avó Erna pôs muros e bandeiras no tabuleiro. «Hoje não há adversário, {n}. Só tu e o caminho mais curto.»
+
+REGEL
+Apanha todas as bandeiras com o mínimo de lances. Só o cavalo salta os muros.
+
+TIPP
+Procura primeiro o caminho para a bandeira mais difícil de alcançar.

@@ -1,0 +1,4 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[kaefig-say]
+erzaehler: Sperre den König mit deiner Dame ein, bis er kein Feld mehr hat. Erreicht er die unterste Reihe oder schlägt er die Dame, ist er frei.

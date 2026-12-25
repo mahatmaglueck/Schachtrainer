@@ -1,0 +1,4 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[dame-say]
+erzaehler: Dame gegen Dame: Wer nascht mehr? Steh nie dort, wo die andere dich schlagen kann.

@@ -1,0 +1,66 @@
+TITEL
+The tower
+
+AKT
+Act III
+
+ORT
+the tower
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Iron Irina
+
+GESCHICHTE
+The tower is taller than Gustav said. Black stone, no window for the first hundred metres. At the gate stands a woman in a dark blue coat, a silver brooch at her collar.
+
+“Irina,” she says. She holds out the letter. The handwriting is scrawly, like someone who cannot see what they write. “From Gustav,” says Irina. “It arrived a week ago. He writes that a child from Pawnhollow carries his pawn. And that this time I should do better than I did with him.”
+
+You stare at her. Irina doesn’t move a muscle. “Don’t look at me like that. Clocks run differently up here. Gustav has grown old. I have not. I was his coach. He was good. In the endgame against Turmalin he left a single pawn hanging – and never came up here again.”
+
+“Turmalin does not lose in the middlegame. He loses, if ever, in the endgame. So you learn endgames.” She turns and climbs the stairs. On every landing stands a board with only a few pieces.
+
+AUFTRAG
+Lucena. Once. Clean. Whoever cannot build the bridge will not reach the top.
+
+KNOPF
+To the Lucena position
+
+DANACH
+Irina looks at the last board. For a moment you think she smiles. “Tomorrow,” she says. “Sleep. And take the pawn with you upstairs.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The final trial
+
+GESCHICHTE
+At the very top of the tower it is silent. A single room, a single board, and behind it a figure in a midnight-blue hooded robe. On one finger, a ring with a dark red stone.
+
+You place Gustav’s wooden pawn beside the board. Turmalin looks at it for a long time. “The notch,” he says quietly. “He made it with his thumbnail back then, while he was thinking. Forty years.”
+
+“You have come a long way, {n},” says Turmalin. His voice is calm, almost kind. “From Pawnhollow to here. Not many have made it.” Irina sets the clock on the table. Fifteen minutes.
+
+Everything around you grows dark and still – only the board remains. “You don’t have to win,” says Turmalin. “You only have to show everything you have learned. And leave no pawn hanging.”
+
+AUFTRAG
+Play. Every move counts.
+
+DANACH
+Turmalin gently lays his king on the board. For a long time nobody speaks. Then he picks up Gustav’s pawn, turns it between his fingers and hands it back to you. “Take it home. Tell him it has been played to the end.” He lays the ring beside it. “The tower belongs to you now, too.”
+
+DANACH BEI NIEDERLAGE
+Turmalin delivers mate, calm as ever. But he rises and bows – to you and to the little wooden pawn. “You left nothing hanging that could have been defended. Come back whenever you like – the door stays open.” Irina puts her hand on your shoulder. “Well played,” she says. It is the first time.
+
+BELOHNUNG
+Master
+
+GEGNER AM ANFANG
+You have come far, {n}. Show me everything you have learned.
+
+GEGNER GEWINNT
+You fought. Come back – the door stays open.
+
+GEGNER VERLIERT
+The tower belongs to you now as well.

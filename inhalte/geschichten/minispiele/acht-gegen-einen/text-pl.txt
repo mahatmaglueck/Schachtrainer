@@ -1,0 +1,11 @@
+TITEL
+Ośmiu na jednego
+
+GEGNER ZUR BEGRÜSSUNG
+Jedna wieża na ośmiu? Rycerzowi wystarczy!
+
+REGEL
+Doprowadź jednego z ośmiu pionków do ostatniego rzędu. Wieża chce je wcześniej wszystkie zbić.
+
+TIPP
+Pionków, które się bronią, wieża nie zbije ot tak.

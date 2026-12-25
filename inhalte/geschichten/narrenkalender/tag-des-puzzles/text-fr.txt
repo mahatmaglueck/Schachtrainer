@@ -1,0 +1,51 @@
+TITEL
+Journée du puzzle
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La pièce manquante
+
+GESCHICHTE
+Dehors, il neige, et à l’auberge la moitié du village fait un puzzle depuis trois jours. Mille pièces, tout Pionville, chaque toit et chaque lanterne. Seul le milieu a encore un trou.
+
+« Édition spéciale », lit Theo à voix haute. « Il manque la dernière pièce au maire. On a cherché sous tous les tapis. On a trouvé trois chaussettes, un sandwich au fromage et un fou. La pièce reste introuvable. »
+
+En dessous se trouve une devinette : « J’habite dans le coin et je vais toujours tout droit. Une seule fois dans la partie, je saute par-dessus mon roi. Qui suis-je ? » Theo glisse son crayon derrière l’oreille. « Cherche d’abord le trou, puis la réponse. »
+
+AUFTRAG
+Trouve deux fois le mat du couloir. S’il n’y a pas de trou devant le roi, il ne peut pas sortir.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+« C’est la tour », dit Theo. « Et le roi a besoin d’un trou, sinon il est coincé. » Alors la porte s’ouvre, et un vent froid s’engouffre.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Deux pièces qui s’emboîtent
+
+GESCHICHTE
+Kai se tient sur le seuil, de la neige sur sa cape grise. Entre deux doigts, il tient une pièce du puzzle. « Elle était là-haut, au col du Tonnerre », dit-il. « Le vent. »
+
+Il s’assoit devant l’échiquier. « Le roi et la tour aussi sont deux pièces », dit-il. « Montre-moi que tu sais les assembler. Alors elle est à vous. »
+
+AUFTRAG
+Joue contre Kai et roque au plus tard au 10e coup. Kai attaque tôt, alors mets ton roi à l’abri à temps. Le résultat n’a pas d’importance.
+
+REGEL
+Roquer au plus tard au 10e coup.
+
+DANACH
+Kai enfonce la pièce dans le trou. Clic. On y voit quelqu’un avec une capuche verte, au beau milieu de la place du village. « Mais c’est toi », dit Theo. « Maintenant, nous sommes au complet. » Tu reçois l’autocollant du puzzle.
+
+GEGNER AM ANFANG
+J’attaque. Où est ton roi ?
+
+GEGNER GEWINNT
+Trop lent. La prochaine fois, construis plus vite.
+
+GEGNER VERLIERT
+Du beau travail. Chaque pièce était à sa place.

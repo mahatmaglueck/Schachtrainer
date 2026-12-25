@@ -32,7 +32,13 @@ function reise(du){
  for(const k in o)o[k]=vlOhne(o[k],'{n}')
  return{o,PL}
 }
-function deutsch(){const o={};let id;for(const z of fs.readFileSync(path.join(R,'sprechliste.txt'),'utf8').split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(z),t=/^([a-z]+): (?:\[([a-z ,]+)\] )?(.+)/.exec(z);if(h)o[id=h[1]]=[];else if(t)o[id].push({wer:t[1],ton:t[2]||'',t:t[3]})}return o}
+/* Wer sagt was auf Deutsch: die sprecher.txt aller fest eingebauten Geschichten und die Trainersätze */
+function sprechtexte(){
+ const G=path.join(__dirname,'../inhalte/geschichten'),L=[path.join(R,'trainer.txt')]
+ for(const p of fs.readdirSync(G,{recursive:true}).sort())if(path.basename(p)==='sprecher.txt'&&!/^ERSCHEINT: ohne/m.test(fs.readFileSync(path.join(G,path.dirname(p),'angaben.txt'),'utf8')))L.push(path.join(G,p))
+ return L.map(p=>fs.readFileSync(p,'utf8')).join('\n')
+}
+function deutsch(){const o={};let id;for(const z of sprechtexte().split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(z),t=/^([a-z]+): (?:\[([a-z ,]+)\] )?(.+)/.exec(z);if(h)o[id=h[1]]=[];else if(t)o[id].push({wer:t[1],ton:t[2]||'',t:t[3]})}return o}
 const ZITAT=/„[^“”]+[“”]|“[^”]+”|«[^»]+»|「[^」]+」|『[^』]+』|"[^"]+"|‘[^‘]+?’(?!\p{L})/gu,glatt=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“”«»]/g,'').toLowerCase()
 /* Einen Absatz auf die Rollen verteilen. Findet sich die Rede nicht wieder, liest der Erzähler alles. */
 function rollen(id,de,dt,t){
@@ -68,7 +74,7 @@ async function sammle(browser,port,sprachen){
  const eine=async l=>{const p=await browser.newPage({locale:'de-DE'});await p.addInitScript(l=>localStorage.setItem('ot-lang',l),l);await p.goto('http://127.0.0.1:'+port+'/frame');await p.waitForFunction(()=>typeof vlKey==='function'&&HJ.synced);const r={reise:await p.evaluate(reise,l==='de'?{}:Object.fromEntries(TAFEL.filter(r=>/^dorf\d-/.test(r[0])).map(r=>[r[0],wort(l,r[0])]))),brett:l==='de'?null:await p.evaluate(B.sammeln)};await p.close();return r}
  const [de,...L]=await Promise.all(['de',...sprachen].map(eine));return{de:de.reise.o,L:Object.fromEntries(sprachen.map((l,i)=>[l,L[i]]))}
 }
-module.exports={SPRACHEN,ZIEL,liste,sammle,sprecher,rollen}
+module.exports={SPRACHEN,ZIEL,liste,sammle,sprecher,rollen,sprechtexte}
 if(require.main===module){
  const {chromium}=require('playwright-core'),{server,seed}=require('./browser-fixture.cjs'),sprachen=process.argv.slice(2).length?process.argv.slice(2):SPRACHEN
  server.listen(0,'127.0.0.1',async()=>{

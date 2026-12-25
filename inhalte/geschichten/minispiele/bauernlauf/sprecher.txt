@@ -1,0 +1,17 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[bauern-1]
+lotte: [excited] Diesmal komme ich mit meinen Bauern durch!
+
+[bauern-2]
+erzaehler: Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb.
+lotte: [sternly, playful] Da bleibst du jetzt.
+erzaehler: Auf dem Brett stehen nur noch die Bauern.
+
+[bauern-3]
+lotte: [cheerfully] Na? Wer ist zuerst drüben?
+erzaehler: Lotte tippt auf die letzte Reihe.
+lotte: [giggles] Ich zähle schon mal meine Schritte.
+
+[bauern-say]
+erzaehler: Sei vor Lotte am Ziel. Bring einen Bauern auf die letzte Reihe.

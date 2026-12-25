@@ -1,0 +1,51 @@
+TITEL
+Het bevroren meer
+
+ORT
+het bevroren meer
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+IJs op het meer
+
+GESCHICHTE
+De winter is in Pionhoven aangekomen. De daken dragen dikke mutsen van sneeuw, en het meer aan de rand van het dorp is zo hard bevroren dat de kinderen erop schaatsen.
+
+Op een avond staat midden op het ijs een schaakbord – helemaal uit ijs gehouwen, de stukken fonkelen in het lantaarnlicht. Ernaast een jonge vrouw in een lichtblauwe jas, ijskristallen in haar haar. „Ik ben Frostine”, roept ze. „Ik kom alleen als het meer bevriest. En ik speel alleen tegen de besten.”
+
+Gustav trekt zijn sjaal strakker. „Op het ijs glijd je snel uit, {n}. Daar wacht Frostine precies op. Warm je op – met tactiek.”
+
+AUFTRAG
+Twee puzzels om op te warmen. Frostine vergeeft geen enkel ongedekt stuk – op het ijs telt elke stap.
+
+KNOPF
+Twee puzzels oplossen
+
+DANACH
+Je vingers zijn warm, je blik is helder. Frostine wenkt je het ijs op.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+IJsschaak
+
+GESCHICHTE
+Het ijs kraakt zachtjes onder je voeten. Frostine zet het laatste stuk neer, haar adem vormt wolkjes. „Wie op het ijs een fout maakt”, zegt ze, „glijdt helemaal naar de oever.”
+
+Het halve dorp staat op de oever, gewikkeld in dekens. Gustav houdt de lantaarn hoog.
+
+AUFTRAG
+Rustig aan, {n}. Niet uitglijden – eerst kijken, dan zetten.
+
+DANACH
+Frostine lacht, en haar stukken smelten tot kleine plasjes. „Je staat stevig op het ijs. Volgende winter kom ik terug – sterker.” Ze geeft je een ijskristal dat nooit smelt.
+
+GEGNER AM ANFANG
+Wie op het ijs een fout maakt, glijdt helemaal naar de oever!
+
+GEGNER GEWINNT
+Uitgegleden! Kom terug als je vaste grond onder je voeten hebt.
+
+GEGNER VERLIERT
+Je staat stevig op het ijs. Volgende winter kom ik terug – sterker!

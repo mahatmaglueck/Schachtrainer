@@ -1,0 +1,11 @@
+TITEL
+Moutons et loup
+
+GEGNER ZUR BEGRÜSSUNG
+Aouuuh ! Aujourd’hui, je suis le loup.
+
+REGEL
+Tes pions sont des moutons : une case en diagonale vers l’avant. Le roi est le loup : une case en diagonale partout. Enferme-le avant qu’il passe. On ne prend pas.
+
+TIPP
+Garde les moutons en ligne. Chaque trou aide le loup.

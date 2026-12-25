@@ -1,0 +1,14 @@
+TITEL
+Wokół muru
+
+GEGNER ZUR BEGRÜSSUNG
+Kto myśli za róg, dotrze szybciej.
+
+EINLEITUNG
+Babcia Erna ustawiła na szachownicy mury i chorągiewki. „Dziś bez przeciwnika, {n}. Tylko ty i najkrótsza droga.”
+
+REGEL
+Zbierz wszystkie chorągiewki w jak najmniejszej liczbie ruchów. Tylko skoczek przeskakuje mury.
+
+TIPP
+Najpierw znajdź drogę do najtrudniej dostępnej chorągiewki.

@@ -1,0 +1,57 @@
+TITEL
+Der lange Weg
+
+AKT
+Akt II
+
+ORT
+der lange Weg
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Die Wanderin
+
+GESCHICHTE
+Hinter der Höhle beginnt eine endlose Allee aus Pappeln. Ganz am Ende, winzig klein, siehst du zum ersten Mal den Turm. Er ist schwärzer, als Gustav ihn beschrieben hat.
+
+Auf einem Meilenstein sitzt eine junge Frau mit dunklem Bob und olivgrüner Wanderjacke, eine Karte auf den Knien, einen Kompass an einer Kette. „Ich bin Vera“, sagt sie. „Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt.“
+
+Fridolin räuspert sich. „Vera gewinnt nicht mit einem Schlag, sondern mit hundert kleinen Schritten. Kennen Sie Ihre Eröffnungen wirklich? Oder nur ungefähr?“
+
+AUFTRAG
+Vera eröffnet mit dem Damengambit. Spielen Sie die ersten drei Züge mit Schwarz ohne Hilfe.
+
+KNOPF
+Zum Damengambit
+
+DANACH
+Vera faltet ihre Karte zusammen. „Gut vorbereitet. Dann lass uns ein Stück gemeinsam gehen.“
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Hundert kleine Schritte
+
+GESCHICHTE
+Unter der letzten Pappel stellt Vera ein Brett auf einen Baumstumpf. Die Abendsonne wirft lange Schatten. „Ich spiele nicht auf Fallen“, sagt sie. „Ich spiele auf gute Felder. Am Ende hast du einfach keine mehr.“
+
+Neben euch tickt ihre Uhr. Hinter ihr, so nah wie nie, ragt der schwarze Turm in den Himmel.
+
+AUFTRAG
+Machen Sie einen Plan. Und dann noch einen. Wer keinen Plan hat, gehört Vera.
+
+DANACH
+Vera lächelt und legt dir ihren Kompass in die Hand. „Du brauchst ihn nicht mehr – aber nimm ihn trotzdem.“ Fridolin verabschiedet sich mit einer knappen Verbeugung. „Ab hier zählt nur noch, was Sie gelernt haben.“ Am Tor des Turms wartet jemand in einem dunkelblauen Mantel – mit einem Brief in der Hand.
+
+BELOHNUNG
+Wegfinder
+
+GEGNER AM ANFANG
+Ich spiele nicht auf Fallen. Ich spiele auf gute Felder.
+
+GEGNER GEWINNT
+Hundert kleine Schritte – und du hattest keine guten Felder mehr.
+
+GEGNER VERLIERT
+Du findest deinen Weg. Nimm meinen Kompass trotzdem.

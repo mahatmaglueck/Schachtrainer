@@ -1,0 +1,30 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nw1-1]
+erzaehler: Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm.
+turmalin: [calmly, solemn] Einmal im Jahr,
+erzaehler: sagt er,
+turmalin: spiele ich gegen jeden, der sich traut.
+erzaehler: Irina steht schon neben dir.
+
+[nw1-out]
+erzaehler: Irina nickt einmal. Das reicht.
+
+[nw1-say]
+irina: [firmly] Zwei Matt-in-zwei zum Aufwärmen. Gegen Turmalin brauchst du einen klaren Kopf.
+
+[nw2-1]
+erzaehler: Turmalin spielt an zwölf Brettern gleichzeitig. Bei dir bleibt er etwas länger stehen.
+
+[nw2-out]
+erzaehler: Turmalin reicht dir die Hand.
+turmalin: Bis nächstes Jahr.
+erzaehler: Du bekommst den Weltschachtag-Sticker.
+
+[nw2-lose]
+erzaehler: Turmalin reicht dir trotzdem die Hand.
+turmalin: Du hast dich getraut. Bis nächstes Jahr.
+erzaehler: Du bekommst den Weltschachtag-Sticker.
+
+[nw2-say]
+irina: Spiel gegen Turmalin. Gewinnen musst du nicht – aber gib alles.

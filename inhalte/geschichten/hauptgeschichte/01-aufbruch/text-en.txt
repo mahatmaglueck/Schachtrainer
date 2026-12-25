@@ -1,0 +1,119 @@
+TITEL
+Departure
+
+AKT
+Act I
+
+ORT
+the inn
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The ordinary world
+
+GESCHICHTE
+In Pawnhollow the clocks tick slower. In the evening, when the lanterns are lit, pieces clatter on the wooden tables of the “Black Knight” inn. People here play the way they eat soup: fast, loud and without much thought.
+
+{n} sits here almost every evening. And almost every evening Lotte is waiting at the window table – the fastest girl in the village, famous for sending her queen on a trip by move three.
+
+In the corner where the light does not reach sits blind Gustav. He never plays any more. He only listens. Some say he was once the best for miles around. Nobody ever asked him.
+
+“Well, {n}? One game?” Lotte sets up the pieces before you have even answered. “I’m unbeatable today!”
+
+AUFTRAG
+Just play. I’m listening – the result doesn’t matter today.
+
+DANACH
+The pieces topple, the game is over. Lotte is already setting up the next one. But in the dark corner someone has raised his head – as if he had heard a move he had not heard in a long time.
+
+GEGNER AM ANFANG
+Well, {n}? A game at the window table? I’m unbeatable today!
+
+GEGNER GEWINNT
+Ha! The whole inn saw that!
+
+GEGNER VERLIERT
+Whoa. Did Gustav whisper something to you?
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The call
+
+GESCHICHTE
+When most people have left, Gustav taps his cane twice on the floor. It means: come here. You sit down next to him. The candle flickers in his round dark glasses.
+
+“Your eleventh move earlier,” he says quietly. “That was no accident. You saw something nobody else here sees.”
+
+Then he tells you what he has never told anyone. About Turmalin, the master in the black tower beyond the Misty Mountains, whom nobody beats. And that he was up there himself. Forty years ago. And came back empty-handed.
+
+He presses something into your hand: a small wooden pawn with a notch on its head. “I had this in my pocket back then. Finish what I didn’t.”
+
+{n} laughs nervously. The tower? You can’t even beat Lotte reliably. Gustav just smiles. “Every master has lost. Come. I’ll take you to someone who will teach you to lose less often.”
+
+AUFTRAG
+I was afraid back then, when it mattered. You won't be.
+
+KNOPF
+I’m on my way
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+The mentor
+
+GESCHICHTE
+Gustav takes your arm. He needs no path – he counts the steps. Forty-two to the well, left past the bakery, then up the cobbles to the last house, the one that smells of apple cake.
+
+He knocks three times. The door opens before he has lowered his hand. “Bringing me a visitor at this hour, brother?” Grandma Erna studies you over her glasses. Then she sees the wooden pawn in your hand – and goes very quiet.
+
+“He gave it to you,” she says. Not a question. “Then come in, child. Sit down.” Gustav stays in the doorway. “She’s stricter than me,” he says as he leaves. “That’s why she’s better.”
+
+On the kitchen table stands a board with worn wooden pieces. Erna taps it three times: “Three rules. First: bring your pieces out before you attack. Second: get your king to safety. Third –” she raises a finger – “never, ever leave a piece hanging.”
+
+“That sounds easy,” you say. “It is,” says Erna. “That’s why everyone forgets. Even my brother forgot once. At the very top of the tower.”
+
+AUFTRAG
+Have a look at the Italian Game once, dear – move by move, I’ll explain everything. You don’t have to memorise anything. Just remember three rules: take the centre, develop, king to safety.
+
+KNOPF
+To the Italian Game
+
+DANACH
+Erna nods, satisfied, and pushes a piece of cake towards you. “Tomorrow you go to the inn and play Lotte. Not to win. To see whether the rules hold.”
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+The threshold
+
+GESCHICHTE
+When you walk into the inn, it goes quiet. Word has spread: {n} was at Gustav’s. And at Erna’s. And has carried something in a pocket ever since that nobody may see.
+
+Lotte sits at the window table, arms folded. “So you want to go to the tower.” She sets up the pieces, slowly this time. “Then you have to get past me first. I won’t let you go just because the old man likes you.”
+
+Half the village crowds around the table. Gustav sits in his corner with his eyes closed as if asleep. He is not asleep.
+
+First rule, you think. Pieces out.
+
+AUFTRAG
+Finish the game, dear. The village gate opens whatever the result.
+
+DANACH
+Lotte stares at the board. Then she grins and holds out her hand. “Okay. You can go. But you write and tell me what the tower looks like inside.” Next morning Erna walks you to the edge of the forest. There she stops. “From here you go alone, child.”
+
+DANACH OHNE SIEG
+Lotte puts the pieces away. “Promise me a rematch when you get back!” Together you walk to the open village gate.
+
+BELOHNUNG
+Wanderer
+
+GEGNER AM ANFANG
+So you want to go to the tower? Show me what Granny Erna taught you.
+
+GEGNER GEWINNT
+The gate is open. Cross the bridge safely!
+
+GEGNER VERLIERT
+Okay … you may go. Say hello to the master for me!

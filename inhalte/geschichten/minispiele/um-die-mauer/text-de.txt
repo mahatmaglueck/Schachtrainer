@@ -1,0 +1,14 @@
+TITEL
+Um die Mauer
+
+GEGNER ZUR BEGRÜSSUNG
+Wer um die Ecke denkt, kommt schneller an.
+
+EINLEITUNG
+Oma Erna hat Mauern und Fahnen auf dem Brett verteilt. „Heute gibt es keinen Gegner, {n}. Nur dich und den kürzesten Weg.“
+
+REGEL
+Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.
+
+TIPP
+Such zuerst den Weg zu der Fahne, die am schwersten zu erreichen ist.

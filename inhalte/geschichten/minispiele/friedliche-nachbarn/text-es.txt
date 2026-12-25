@@ -1,0 +1,11 @@
+TITEL
+Vecinos en paz
+
+GEGNER ZUR BEGRÜSSUNG
+Los buenos vecinos no se meten en la sopa del otro.
+
+REGEL
+Coloca {k} piezas: {l}. Ninguna puede atacar a otra. Toca para poner, toca otra vez para quitar.
+
+TIPP
+Empieza por el borde y deja sitio en cada fila.

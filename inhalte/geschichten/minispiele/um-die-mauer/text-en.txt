@@ -1,0 +1,14 @@
+TITEL
+Around the wall
+
+GEGNER ZUR BEGRÜSSUNG
+Think around the corner and you get there sooner.
+
+EINLEITUNG
+Granny Erna has set up walls and flags on the board. “No opponent today, {n}. Just you and the shortest way.”
+
+REGEL
+Fetch all the flags in as few moves as possible. Only the knight can jump over walls.
+
+TIPP
+First look for the way to the flag that is hardest to reach.

@@ -1,0 +1,11 @@
+TITEL
+Tout sous surveillance
+
+GEGNER ZUR BEGRÜSSUNG
+De mon banc, je vois tout le village.
+
+REGEL
+Place {k} pièces : {l}. Ensemble, elles doivent attaquer chaque case libre. Touche pour poser, touche encore pour enlever.
+
+TIPP
+Au centre, une pièce voit le plus loin.

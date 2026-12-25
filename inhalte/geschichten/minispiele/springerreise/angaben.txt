@@ -1,0 +1,4 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: reise
+TEXTE: kn
+EINLEITUNG WIE: suche

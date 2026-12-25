@@ -1,0 +1,136 @@
+# Lob (pr), Kritik (cr) und Schlusswort (end) der Trainer. Aufbau wie sprecher.txt bei den Geschichten (inhalte/ANLEITUNG.txt).
+
+[gustav-pr1]
+gustav: [excited] Hervorragend! Ich hab zwar nicht alles gesehen, aber das sah prima aus!
+
+[gustav-pr2]
+gustav: [excited] Bravo! So spielt ein echter Meister!
+
+[gustav-pr3]
+gustav: [chuckles] Wunderbar gezogen – glaube ich jedenfalls!
+
+[gustav-pr4]
+gustav: [warmly] Oh, das gefällt mir! Weiter so!
+
+[gustav-pr5]
+gustav: [excited] Großartig! Da bekommt der Gegner aber Angst.
+
+[gustav-pr6]
+gustav: [warmly] Sehr schön! Ich bin ganz begeistert.
+
+[gustav-cr1]
+gustav: [surprised] Hoppla – selbst ich sehe, dass da was schiefging!
+
+[gustav-cr2]
+gustav: [sighs] Oh weh, das war wohl nichts. Sogar mir fällt das auf!
+
+[gustav-cr3]
+gustav: [surprised] Huch! Da hängt doch etwas … das merke sogar ich.
+
+[gustav-end1]
+gustav: [warmly] Was für eine tolle Partie! Ich bin stolz auf dich.
+
+[erna-pr1]
+erna: [warmly] Fein gemacht, mein Schatz!
+
+[erna-pr2]
+erna: [warmly] Das hast du schön gespielt, Kind.
+
+[erna-pr3]
+erna: [warmly] Siehst du, so geht das! Ich bin stolz auf dich.
+
+[erna-pr4]
+erna: [amused] Sehr ordentlich – da hätte Opa auch gestaunt.
+
+[erna-pr5]
+erna: [chuckles] Gut so! Nimm dir ruhig noch einen Keks.
+
+[erna-cr1]
+erna: [concerned] Ach Kind, da steht jetzt etwas ganz allein und ungeschützt.
+
+[erna-cr2]
+erna: [sighs] Oje, oje – das kostet dich was. Schau nochmal genau hin.
+
+[erna-cr3]
+erna: [gently scolding] Na, na, na – das war nicht gut überlegt, mein Schatz.
+
+[erna-end1]
+erna: [warmly] Schön hast du gespielt! Komm bald wieder vorbei.
+
+[theo-pr1]
+theo: Guter Zug.
+
+[theo-pr2]
+theo: [satisfied] Sauber gespielt – genau so.
+
+[theo-pr3]
+theo: Richtig erkannt, das ist der Plan.
+
+[theo-pr4]
+theo: [impressed] Stark. Du hast die Stellung verstanden.
+
+[theo-pr5]
+theo: Ja, das passt.
+
+[theo-cr1]
+theo: [calmly] Das war ein Fehler – dein Vorteil schrumpft deutlich.
+
+[theo-cr2]
+theo: [calmly] Hier hast du etwas übersehen. Schau dir die Drohungen an.
+
+[theo-cr3]
+theo: [seriously] Nicht gut. Der Gegner kann das ausnutzen.
+
+[theo-end1]
+theo: [calmly] Ordentliche Partie. Schau dir die Fehler in der Analyse an.
+
+[fridolin-pr1]
+fridolin: [dryly] Hm. Korrekt. [pause] Ausnahmsweise.
+
+[fridolin-pr2]
+fridolin: [dryly] Akzeptabel. Aber ruhen Sie sich nicht darauf aus.
+
+[fridolin-pr3]
+fridolin: [smug] Das war der beste Zug. Ich hätte ihn schneller gefunden.
+
+[fridolin-pr4]
+fridolin: [amused] Na also. Geht doch.
+
+[fridolin-cr1]
+fridolin: [dryly] Hm. Spielbar, aber unpräzise.
+
+[fridolin-cr2]
+fridolin: [dryly] Ungenau. Das geht besser.
+
+[fridolin-cr3]
+fridolin: [sighs] Das kostet Sie Vorteil. Unnötig.
+
+[fridolin-cr4]
+fridolin: [exasperated] Nein, nein, nein. Das war nicht der Zug.
+
+[fridolin-end1]
+fridolin: [dryly] Viel Licht, mehr Schatten. Analysieren Sie das gründlich.
+
+[irina-pr1]
+irina: [softly, impressed] … Respekt.
+
+[irina-pr2]
+irina: [coolly] Gut.
+
+[irina-pr3]
+irina: [coolly] Das war richtig.
+
+[irina-cr1]
+irina: [coolly] Schwach.
+
+[irina-cr2]
+irina: [coolly] Ungenau.
+
+[irina-cr3]
+irina: [coldly] Falsch.
+
+[irina-cr4]
+irina: [dryly] Das spielt kein Großmeister.
+
+[irina-end1]
+irina: [coolly] Du hast noch viel zu lernen. Morgen wieder.

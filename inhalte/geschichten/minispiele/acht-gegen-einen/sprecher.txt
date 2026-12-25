@@ -1,0 +1,4 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[herde-say]
+erzaehler: Bring einen deiner acht Bauern auf die letzte Reihe. Der Turm will sie vorher alle schlagen.

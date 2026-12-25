@@ -1,0 +1,51 @@
+TITEL
+The frozen lake
+
+ORT
+the frozen lake
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ice on the lake
+
+GESCHICHTE
+Winter has come to Pawnhollow. The roofs wear thick caps of snow, and the lake at the edge of the village is frozen so hard that the children skate on it.
+
+One evening a chessboard stands in the middle of the ice – carved entirely from ice, its pieces sparkling in the lantern light. Beside it a young woman in a pale blue coat, ice crystals in her hair. “I’m Frostine,” she calls. “I only come when the lake freezes. And I only play the best.”
+
+Gustav pulls his scarf tighter. “It’s easy to slip on ice, {n}. Frostine is waiting for exactly that. Warm up – with tactics.”
+
+AUFTRAG
+Two puzzles to warm up. Frostine forgives no undefended piece – on the ice every step counts.
+
+KNOPF
+Solve two puzzles
+
+DANACH
+Your fingers are warm, your eyes are clear. Frostine waves you onto the ice.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ice chess
+
+GESCHICHTE
+The ice creaks softly under your feet. Frostine places the last piece, her breath forming little clouds. “Whoever makes a mistake on the ice,” she says, “slides all the way to the shore.”
+
+Half the village stands on the shore, wrapped in blankets. Gustav holds the lantern high.
+
+AUFTRAG
+Slow and steady, {n}. Don’t slip – look first, then move.
+
+DANACH
+Frostine laughs, and her pieces melt into little puddles. “You stand firm on the ice. Next winter I’ll be back – stronger.” She gives you an ice crystal that never melts.
+
+GEGNER AM ANFANG
+Whoever makes a mistake on the ice slides all the way to the shore!
+
+GEGNER GEWINNT
+Slipped! Come back when you have a firm footing.
+
+GEGNER VERLIERT
+You stand firm on the ice. Next winter I’ll be back – stronger!

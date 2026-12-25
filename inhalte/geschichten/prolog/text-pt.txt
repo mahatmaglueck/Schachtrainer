@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+A carta
+
+GESCHICHTE
+Uma noite comum no “Cavalo Negro”. Mas no seu lugar há uma carta, selada com cera vermelha. Nela: uma torre. E o seu nome – <b>{n}</b>.
+
+“Leia depois”, resmunga Gustav, o cego. “Primeiro quero ver como você joga.”
+
+KNOPF
+Para o tabuleiro ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+O primeiro lance
+
+GESCHICHTE
+Avance seu peão do rei duas casas – de <b>e2</b> to <b>e4</b>. Toque na peça, depois na casa de destino. Ou arraste com o dedo.
+
+KNOPF
+Próximo ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Seus rastros
+
+GESCHICHTE
+“Você já jogou em algum lugar?” Gustav inclina a cabeça. “Me diga seus nomes – vou conhecer suas partidas, e sua sombra também.”
+
+Podes obter as tuas partidas mais tarde no perfil, em «Minhas partidas». Mesmo sem conta podes colar um PGN ou abrir um ficheiro.
+
+KNOPF
+Próximo ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+A porta se abre
+
+GESCHICHTE
+Gustav sorri. “Você tem a mão boa. E agora – a Lotte já está esperando na mesa da janela.”
+
+Você guarda a carta. Ela vai levar você longe.
+
+KNOPF
+Começar o capítulo 1 ›

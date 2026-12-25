@@ -1,0 +1,36 @@
+TITEL
+Trotseer-je-angsten-dag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De grot roept
+
+GESCHICHTE
+Fridolin staat met zijn lantaarn bij de ingang van de grot. ‘Vandaag trotseren we wat we vrezen,’ zegt hij. ‘In uw geval: uw eigen schaduw.’
+
+AUFTRAG
+Twee puzzels – precies het soort fouten waar uw schaduw dol op is.
+
+KNOPF
+Twee puzzels oplossen
+
+DANACH
+De lantaarn flakkert. Er beweegt iets in de grot.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Oog in oog
+
+GESCHICHTE
+De schaduw gaat tegenover je zitten. Deze keer ben je niet bang.
+
+AUFTRAG
+Speel tegen uw schaduw. De uitslag is bijzaak – trotseer hem.
+
+DANACH
+De schaduw buigt en lost op. Je krijgt de moedsticker.
+
+DANACH BEI NIEDERLAGE
+De schaduw heeft gewonnen – maar je hebt hem getrotseerd. Je krijgt de moedsticker.

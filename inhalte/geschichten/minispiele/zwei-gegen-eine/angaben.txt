@@ -1,0 +1,4 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: zwei
+TEXTE: na
+EINLEITUNG WIE: baeren

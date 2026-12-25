@@ -1,0 +1,23 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[ns1-1]
+erzaehler: Am Teich sonnt sich eine alte Schildkröte. Theo schaut ihr lange zu.
+theo: [thoughtfully] Weißt du, warum sie so alt wird? Sie hat es nie eilig. Genau wie Vera.
+
+[ns1-out]
+erzaehler: Die Schildkröte ist zwei Meter weitergekommen. Theo ist zufrieden.
+
+[ns1-say]
+theo: Ein Endspiel in Ruhe, Zug um Zug. Wer langsam spielt, spielt genau.
+
+[ns2-1]
+erzaehler: Vera kommt den Weg entlang, ohne Eile.
+vera: Heute spielen wir lang,
+erzaehler: sagt sie.
+vera: Wer zuerst die Geduld verliert, verliert.
+
+[ns2-out]
+erzaehler: Die Schildkröte ist am Ziel – und du auch. Du bekommst den Schildkröten-Sticker.
+
+[ns2-say]
+theo: Spiel mindestens 40 Züge gegen Vera. Langsam wie die Schildkröte – das Ergebnis ist egal.

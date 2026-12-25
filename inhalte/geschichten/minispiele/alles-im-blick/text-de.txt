@@ -1,0 +1,11 @@
+TITEL
+Alles im Blick
+
+GEGNER ZUR BEGRÜSSUNG
+Von meiner Bank aus sehe ich das ganze Dorf.
+
+REGEL
+Stell {k} Figuren auf: {l}. Zusammen sollen sie jedes freie Feld angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+TIPP
+In der Mitte sieht eine Figur am meisten.

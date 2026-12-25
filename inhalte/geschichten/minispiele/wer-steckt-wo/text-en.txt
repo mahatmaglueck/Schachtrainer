@@ -1,0 +1,14 @@
+TITEL
+Who is hiding where?
+
+GEGNER ZUR BEGRÜSSUNG
+I hid them well. But not too well.
+
+EINLEITUNG
+Granny Erna slides an empty board over to you. “You don’t need quick fingers today, {n}, just good eyes. Take your time.”
+
+REGEL
+Pieces are hidden on the board: {l}. Tap a square: the number tells how many of them attack it. Find them all with few questions.
+
+TIPP
+A zero helps too: nobody attacks there.

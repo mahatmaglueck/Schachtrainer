@@ -1,0 +1,59 @@
+TITEL
+The patient fortress
+
+AKT
+Act II
+
+ORT
+the fortress
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The coach in the valley
+
+GESCHICHTE
+The path beyond the bridge leads steeply down into the valley, where the mist lies like milk in a bowl. At its end, in front of a grey stone fortress, a man in a mustard-yellow jumper sits on a folding chair, pencil behind his ear, notebook on his knees.
+
+“You’re the one from the bridge,” he says without looking up. “Ben only whistles when someone gets through. I’m Theo.” He turns a page. “Mira trades everything off until hardly anything is left on the board. Then she waits. And sooner or later you blunder because you’re bored.”
+
+He points at two boards with almost nothing on them: two kings, a few pawns. “This is where games are decided. Not up there in the scramble.”
+
+You think of Erna’s words, of Gustav’s tower. Theo notices your look. “You want to go all the way up, eh? Then first learn not to slip down here.”
+
+AUFTRAG
+One endgame: get the pawn through. Mira trades everything – in the end exactly this kind of position decides. Then we knock.
+
+KNOPF
+To the pawn endgame
+
+DANACH
+Theo snaps his notebook shut. “Good. And remember: boredom is her strongest piece.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+At the gate
+
+GESCHICHTE
+The gate creaks open. Mira stands behind it, a large round wooden shield on her arm, her brown braid over her shoulder. “I’m in no hurry,” she says calmly. “Are you?”
+
+You play in the courtyard. She trades knight for knight, bishop for bishop. The mist creeps over the walls. Theo sits at the edge and is not taking notes. That is a first.
+
+AUFTRAG
+Don’t get nervous. Every trade is a question: who stands better afterwards?
+
+DANACH
+Mira lowers her shield. “You were more patient than me. That rarely happens.” She points to the mountains. “Kai waits at Thunder Pass. And Kai is anything but patient.” Theo gets up and folds his chair. “I’m coming with you. Nobody crosses the pass alone.”
+
+BELOHNUNG
+Fortress Breaker
+
+GEGNER AM ANFANG
+I’m in no hurry. Are you?
+
+GEGNER GEWINNT
+Patience beats haste. The fortress stays shut.
+
+GEGNER VERLIERT
+You were more patient than me. The gate is open.

@@ -1,0 +1,57 @@
+TITEL
+Le long chemin
+
+AKT
+Acte II
+
+ORT
+le long chemin
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La voyageuse
+
+GESCHICHTE
+Derrière la grotte commence une allée interminable de peupliers. Tout au bout, minuscule, tu vois la tour pour la première fois. Elle est plus noire que Gustav ne l’a décrite.
+
+Sur une borne est assise une jeune femme aux cheveux noirs coupés au carré, en veste de randonnée olive, une carte sur les genoux, une boussole au bout d’une chaîne. « Je suis Vera », dit-elle. « Je fais chaque jour le chemin jusqu’à la tour. Je n’ai jamais couru. »
+
+Fridolin s’éclaircit la voix. « Vera ne gagne pas d’un seul coup, mais en cent petits pas. Connaissez-vous vraiment vos ouvertures ? Ou seulement à peu près ? »
+
+AUFTRAG
+Vera joue le gambit dame. Jouez vos trois premiers coups avec les noirs sans aide.
+
+KNOPF
+Vers le gambit dame
+
+DANACH
+Vera replie sa carte. « Bien préparé. Alors faisons un bout de chemin ensemble. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Cent petits pas
+
+GESCHICHTE
+Sous le dernier peuplier, Vera pose un échiquier sur une souche. Le soleil couchant étire les ombres. « Je ne joue pas pour les pièges », dit-elle. « Je joue pour les bonnes cases. À la fin, tu n’en as tout simplement plus. »
+
+Sa pendule tictaque à côté de toi. Derrière elle, plus proche que jamais, la tour noire s’élève vers le ciel.
+
+AUFTRAG
+Fais un plan. Puis un autre. Qui n’a pas de plan appartient à Vera.
+
+DANACH
+Vera sourit et te met sa boussole dans la main. « Tu n’en as plus besoin – mais prends-la quand même. » Fridolin prend congé d’une brève révérence. « À partir d’ici, seul compte ce que vous avez appris. » À la porte de la tour attend quelqu’un en manteau bleu nuit – une lettre à la main.
+
+BELOHNUNG
+Éclaireur
+
+GEGNER AM ANFANG
+Je ne joue pas pour les pièges. Je joue pour les bonnes cases.
+
+GEGNER GEWINNT
+Cent petits pas – et tu n’avais plus de bonnes cases.
+
+GEGNER VERLIERT
+Tu trouves ton chemin. Prends quand même ma boussole.

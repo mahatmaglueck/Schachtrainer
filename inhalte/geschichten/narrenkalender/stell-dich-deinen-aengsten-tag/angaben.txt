@@ -1,0 +1,19 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: angst
+ZEICHEN: 👻
+FARBEN: grey57, blue20
+BEGINN: 13. Oktober
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: na1
+LEHRER: fridolin
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: defensiveMove, hangingPiece
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: na2
+LEHRER: fridolin
+AUFGABE: Duell
+GEGNER: schatten
+ZIEL: antreten

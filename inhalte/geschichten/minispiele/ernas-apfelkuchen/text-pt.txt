@@ -1,0 +1,14 @@
+TITEL
+O bolo de maçã da Erna
+
+GEGNER ZUR BEGRÜSSUNG
+Primeiro olhar, depois petiscar.
+
+EINLEITUNG
+A avó Erna fez um bolo de maçã e espalhou as fatias pelo tabuleiro. «Uma peça pode petiscar, {n}. Mas não andes às voltas!»
+
+REGEL
+Recolhe todas as fatias. Escolhe o caminho mais curto.
+
+TIPP
+Procura primeiro uma fatia de onde alcances a seguinte.

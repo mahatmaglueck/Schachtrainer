@@ -1,0 +1,14 @@
+TITEL
+Corrida de reis
+
+GEGNER ZUR BEGRÜSSUNG
+O meu rei tem as botas mais rápidas!
+
+EINLEITUNG
+«Hoje sem mate!», grita alguém. «Ganha quem chegar à meta.» Depressa tiram as outras peças do tabuleiro.
+
+REGEL
+Os dois reis querem atravessar. Ganha quem chegar primeiro à última fila. Os reis nunca podem ficar lado a lado.
+
+TIPP
+Ir em frente não chega. Coloca-te de modo que o outro rei tenha de se desviar.

@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De brief
+
+GESCHICHTE
+Een gewone avond in „Het Zwarte Paard”. Maar op jouw plek ligt een brief, verzegeld met rode lak. Erop: een toren. En jouw naam – <b>{n}</b>.
+
+„Lees hem straks maar”, bromt de blinde Gustav. „Eerst wil ik zien hoe je zet.”
+
+KNOPF
+Naar het bord ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+De eerste zet
+
+GESCHICHTE
+Zet je koningspion twee velden naar voren – van <b>e2</b> to <b>e4</b>. Tik op het stuk, dan op het doelveld. Of schuif het met je vinger.
+
+KNOPF
+Verder ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Je sporen
+
+GESCHICHTE
+„Heb je al ergens gespeeld?” Gustav houdt zijn hoofd schuin. „Vertel me je namen – ik leer je partijen kennen, en je schaduw ook.”
+
+Je kunt je partijen later ophalen in je profiel onder ‘Mijn partijen’. Ook zonder account kun je een PGN plakken of een bestand openen.
+
+KNOPF
+Verder ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+De deur gaat open
+
+GESCHICHTE
+Gustav glimlacht. „Je hebt een goede hand. En nu – Lotte wacht al aan de tafel bij het raam.”
+
+Je steekt de brief bij je. Hij zal je nog ver brengen.
+
+KNOPF
+Hoofdstuk 1 beginnen ›

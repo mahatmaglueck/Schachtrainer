@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: kissen
+ZEICHEN: 🪶
+FARBEN: amber88, amber49
+BEGINN: 2. April
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nk1
+LEHRER: erna
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: hangingPiece
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nk2
+LEHRER: erna
+AUFGABE: Duell
+GEGNER: ben
+ZIEL: gewinnen
+BEDINGUNG: mindestens schlagen 6

@@ -1,0 +1,11 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[kuchen-1]
+erna: [warmly] Erst schauen, dann naschen.
+
+[kuchen-2]
+erzaehler: Oma Erna hat Apfelkuchen gebacken und die Stücke auf dem Brett verteilt.
+erna: [warmly] Eine Figur darf naschen. Aber lauf nicht im Kreis!
+
+[kuchen-say]
+erzaehler: Hol alle Kuchenstücke. Nimm den kürzesten Weg.

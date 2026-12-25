@@ -1,0 +1,61 @@
+TITEL
+L’orage
+
+AKT
+Acte II
+
+ORT
+le col du Tonnerre
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La cabane du col
+
+GESCHICHTE
+Trois jours durant, vous montez, Théo devant, toi derrière. Le soir au coin du feu, il parle d’élèves qui sont allés loin – et d’un qu’il n’a jamais oublié : un jeune homme d’un village appelé Pionville, qui passa une nuit ici il y a quarante ans. Tu ne dis rien. Le pion de bois dans ta poche devient soudain lourd.
+
+Au col du Tonnerre se dresse une cabane en bois, avec au-dessus de la porte un panneau délavé : « Club d’échecs Tempête des cimes ». À l’intérieur, ça sent le café et la craie. Théo accroche au mur un tableau couvert de flèches et de schémas.
+
+« Kai », dit-il, « c’est l’éclair du col du Tonnerre. Il ne gagne pas par la patience. Il gagne en un seul instant – par une fourchette, un clouage, un coup que tu ne vois pas venir. »
+
+Il retourne le tableau. « Nous entraînons exactement cet instant. Jusqu’à ce que tu le voies avant qu’il arrive. »
+
+AUFTRAG
+Deux énigmes rapides. Kai vit de fourchettes et de clouages – trouve-les avant lui. Ne devine pas : d’abord les échecs, les prises, les menaces.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+Théo referme son carnet. « Bien. Demain, l’orage arrive. Kai adore les orages. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’éclair du col du Tonnerre
+
+GESCHICHTE
+Le ciel est noir quand tu atteins le haut du col. Sur un rocher plat, un échiquier, et à côté une pendule. Kai s’y appuie, sa cape gris orage sur les épaules.
+
+« Alors c’est toi, celui du village. » Un éclair zèbre la crête. « Dix minutes. Le premier qui cligne des yeux a perdu. »
+
+Le tonnerre gronde. Kai appuie sur la pendule.
+
+AUFTRAG
+À chacun de ses coups, vérifie : que menace-t-il ? Seulement ensuite, tu joues.
+
+DANACH
+Quand la pluie faiblit, Kai couche son roi. « Je t’ai sous-estimé », marmonne-t-il. Puis il montre l’ouest. « Le chemin vers la tour passe sous la montagne. » Théo s’arrête à la cabane. « Je ne vais pas plus loin. Là-dessous, il te faut quelqu’un qui regarde de plus près que moi. Demande Fridolin, dans la vieille bibliothèque. Et ne t’effraie pas – il est exactement aussi aimable qu’il en a l’air. »
+
+BELOHNUNG
+Challenger
+
+GEGNER AM ANFANG
+Dix minutes. Le premier qui cligne des yeux a perdu.
+
+GEGNER GEWINNT
+La foudre frappe quand on ne regarde pas.
+
+GEGNER VERLIERT
+Je t’ai sous-estimé. Le col est à toi.

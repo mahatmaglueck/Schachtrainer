@@ -1,0 +1,36 @@
+TITEL
+Journée « affronte tes peurs »
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La grotte appelle
+
+GESCHICHTE
+Fridolin se tient à l’entrée de la grotte avec sa lanterne. « Aujourd’hui, nous affrontons ce que nous craignons, dit-il. Dans votre cas : votre propre ombre. »
+
+AUFTRAG
+Deux énigmes – exactement le genre d’erreur que votre ombre adore.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+La lanterne vacille. Quelque chose bouge dans la grotte.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Face à face
+
+GESCHICHTE
+L’ombre s’assoit en face de toi. Cette fois, tu n’as pas peur.
+
+AUFTRAG
+Jouez contre votre ombre. Le résultat est secondaire – affrontez-la.
+
+DANACH
+L’ombre s’incline et se dissout. Tu reçois l’autocollant du courage.
+
+DANACH BEI NIEDERLAGE
+L’ombre a gagné – mais tu l’as affrontée. Tu reçois l’autocollant du courage.

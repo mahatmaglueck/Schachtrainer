@@ -1,0 +1,34 @@
+TITEL
+Wyścig pionków
+
+ORT
+Pionkowo
+
+GEGNER ZUR BEGRÜSSUNG
+Tym razem moje pionki się przebiją!
+
+EINLEITUNG
+W Czarnym Skoczku coś stuka pod stołem. Lotte wyławia ostatniego skoczka z koszyka na chleb. – Ty zostajesz tutaj. Na szachownicy zostały same pionki.
+
+– No, {n}? Kto pierwszy będzie po drugiej stronie? – Lotte stuka w ostatni rząd. – Ja już liczę swoje kroki.
+
+AUFTRAG
+Bądź u celu przed Lotte. Doprowadź pionka do ostatniego rzędu.
+
+REGEL
+Tylko piony! Wygrywa ten, kto pierwszy doprowadzi piona do ostatniej linii. Kto nie ma ruchu lub straci wszystkie piony, przegrywa.
+
+TIPP
+Policz kroki do celu. Który pionek ma wolną drogę?
+
+WEITERE TIPPS
+Piony biją po skosie do przodu. Pion, którego żaden pion przeciwnika nie może już zatrzymać, to wolny pion.
+
+Policz ruchy do ostatniej linii: kto potrzebuje mniej, wygrywa wyścig.
+
+Często pomaga przełamanie: oddaj jednego piona, żeby inny stał się wolny.
+
+Trzymaj piony razem – obok siebie osłaniają się nawzajem.
+
+LERNZIEL
+Gra pionami, przełamania, promocja

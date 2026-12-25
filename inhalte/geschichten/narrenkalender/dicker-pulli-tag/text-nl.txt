@@ -1,0 +1,45 @@
+TITEL
+Dikke-truiendag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De verwarming blijft uit
+
+GESCHICHTE
+Vandaag blijft de verwarming in de herberg uit – Dikke-truiendag. Door de deur stampt een reus in een trui zo dik als een matras: Paul Pullover, houthakker uit de bergen. ‘Wie het koud krijgt tegen mij,’ bromt hij, ‘heeft zijn koning niet warm ingepakt.’
+
+AUFTRAG
+Warm je op met een opening, {n}. Ontwikkelen, rokeren – dan word je warm.
+
+KNOPF
+Een opening spelen
+
+DANACH
+Je hebt het warm. Paul klopt op de stoel tegenover hem.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Warm ingepakt
+
+GESCHICHTE
+Paul gaat zitten en de stoel kreunt. Erna heeft een sjaal om je heen geslagen. ‘Pak hem in,’ fluistert Gustav, ‘voordat de wind komt.’
+
+AUFTRAG
+Versla Paul – en rokeer uiterlijk in zet 10. Een koning zonder trui wordt verkouden.
+
+REGEL
+Winnen en uiterlijk in zet 10 rokeren.
+
+DANACH
+Paul trekt een van zijn truien uit en geeft hem aan jou. Hij is enorm. Je krijgt de truiensticker.
+
+GEGNER AM ANFANG
+Zo, warm ingepakt?
+
+GEGNER GEWINNT
+Brrr – je koning is bevroren. Volgend jaar een sjaal meenemen!
+
+GEGNER VERLIERT
+Warm en veilig. Respect, kleine houthakker.

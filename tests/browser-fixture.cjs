@@ -2,7 +2,7 @@
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..');let state={lm:{},endg:{}},hero=null,requests=[],calendar=null;const calendarPuts=[];
 // Nachgeladene Mustergeschichte, so wie lib/Service/Stories.php sie der App gibt
-const PACK_PICS={'muster/muster1.jpg':'quests/nz1.jpg','muster/muster2.jpg':'quests/ny2.jpg','muster/p-probus.jpg':'figuren/paul/portrait.jpg'}
+const PACK_PICS={'muster/muster1.jpg':'img/hero/nz1.jpg','muster/muster2.jpg':'img/hero/ny2.jpg','muster/p-probus.jpg':'inhalte/figuren/paul/portrait.jpg'}
 const packs=()=>[{...JSON.parse(fs.readFileSync(path.join(root,'tests/geschichten/muster/geschichte.json'),'utf8')),files:Object.fromEntries(Object.keys(PACK_PICS).map(k=>[k.split('/')[1],'ab12']))}]
 const W=require('./stimmen-waechter.cjs')
 /* Jede Testseite hat ihren eigenen Spielstand, erkannt an einem Cookie. Viele Tests öffnen mehrere Seiten zugleich. Teilten sie sich einen,

@@ -1,0 +1,119 @@
+TITEL
+Le départ
+
+AKT
+Acte I
+
+ORT
+l’auberge
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Le monde ordinaire
+
+GESCHICHTE
+À Pionville, les horloges tournent plus lentement. Le soir, quand les lanternes s’allument, les pièces claquent sur les tables en bois de l’auberge « Le Cavalier Noir ». Ici, on joue comme on mange la soupe : vite, bruyamment et sans trop réfléchir.
+
+{n} s’assoit ici presque tous les soirs. Et presque tous les soirs, Lotte attend à la table près de la fenêtre – la fille la plus rapide du village, célèbre pour envoyer sa dame en voyage dès le troisième coup.
+
+Dans le coin où la lumière n’arrive pas est assis Gustav l’aveugle. Il ne joue plus. Il écoute seulement. Certains disent qu’autrefois il était le meilleur à des lieues à la ronde. Personne ne lui a jamais demandé.
+
+« Alors, {n} ? Une partie ? » Lotte installe les pièces avant même que tu aies répondu. « Aujourd’hui, je suis imbattable ! »
+
+AUFTRAG
+Joue, tout simplement. J’écoute – le résultat n’a pas d’importance aujourd’hui.
+
+DANACH
+Les pièces tombent, la partie est finie. Lotte installe déjà la suivante. Mais dans le coin sombre, quelqu’un a levé la tête – comme s’il avait entendu un coup qu’il n’avait plus entendu depuis longtemps.
+
+GEGNER AM ANFANG
+Alors, {n} ? Une partie à la table près de la fenêtre ? Aujourd’hui, je suis imbattable !
+
+GEGNER GEWINNT
+Ha ! Toute l’auberge l’a vu !
+
+GEGNER VERLIERT
+Oh là. Gustav t’a soufflé quelque chose ?
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’appel
+
+GESCHICHTE
+Quand la plupart sont partis, Gustav frappe deux fois le sol de sa canne. Cela veut dire : viens ici. Tu t’assois à côté de lui. La bougie se reflète dans ses lunettes rondes et sombres.
+
+« Ton onzième coup tout à l’heure », dit-il doucement. « Ce n’était pas un hasard. Tu as vu quelque chose que personne ici ne voit. »
+
+Alors il raconte ce qu’il n’a jamais raconté. Turmalin, le maître de la tour noire derrière les monts Brumeux, que personne ne bat. Et qu’il y est monté lui-même, un jour. Il y a quarante ans. Et qu’il est revenu les mains vides.
+
+Il te glisse quelque chose dans la main : un petit pion en bois avec une entaille sur la tête. « Je l’avais dans ma poche, à l’époque. Termine ce que je n’ai pas terminé. »
+
+{n} rit nerveusement. La tour ? On n’arrive même pas à battre Lotte à coup sûr. Gustav se contente de sourire. « Tout maître a déjà perdu. Viens. Je t’emmène chez quelqu’un qui t’apprendra à perdre moins souvent. »
+
+AUFTRAG
+À l’époque, j’ai eu peur au moment décisif. Toi, tu n’auras pas peur.
+
+KNOPF
+Je me mets en route
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+La mentore
+
+GESCHICHTE
+Gustav te prend le bras. Il n’a pas besoin de chemin – il compte les pas. Quarante-deux jusqu’au puits, à gauche devant la boulangerie, puis les pavés jusqu’à la dernière maison, celle qui sent la tarte aux pommes.
+
+Il frappe trois fois. La porte s’ouvre avant qu’il ait baissé la main. « Tu m’amènes de la visite à cette heure-ci, frérot ? » Mamie Erna t’examine par-dessus ses lunettes. Puis elle voit le pion en bois dans ta main – et se tait tout à fait.
+
+« Il te l’a donné », dit-elle. Ce n’est pas une question. « Alors entre, mon petit. Et assieds-toi. » Gustav reste sur le seuil. « Elle est plus sévère que moi », dit-il en partant. « C’est pour ça qu’elle est meilleure. »
+
+Sur la table de la cuisine, un échiquier aux pièces de bois usées. Erna le tapote trois fois : « Trois règles. Un : sors tes pièces avant d’attaquer. Deux : mets ton roi à l’abri. Trois – » elle lève le doigt – « ne laisse jamais, jamais une pièce en prise. »
+
+« Ça a l’air simple », dis-tu. « Ça l’est », répond Erna. « C’est pour ça que tout le monde l’oublie. Même mon frère l’a oublié une fois. Tout en haut de la tour. »
+
+AUFTRAG
+Regarde une fois la partie italienne, mon trésor – coup par coup, je t’explique tout. Tu n’as rien à apprendre par cœur. Retiens juste trois règles : le centre, le développement, le roi à l’abri.
+
+KNOPF
+Vers la partie italienne
+
+DANACH
+Erna hoche la tête, satisfaite, et te tend une part de gâteau. « Demain, tu vas à l’auberge et tu joues contre Lotte. Pas pour gagner. Pour voir si les règles tiennent. »
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+Le seuil
+
+GESCHICHTE
+Quand tu entres dans l’auberge, le silence se fait. La nouvelle a circulé : {n} est allé chez Gustav. Et chez Erna. Et porte depuis dans sa poche quelque chose que personne ne doit voir.
+
+Lotte est assise à la table près de la fenêtre, les bras croisés. « Alors tu veux aller à la tour. » Elle installe les pièces, lentement cette fois. « Alors il faudra d’abord passer par moi. Je ne te laisse pas partir juste parce que le vieux t’aime bien. »
+
+La moitié du village se presse autour de la table. Gustav est assis dans son coin, les yeux fermés, comme s’il dormait. Il ne dort pas.
+
+Première règle, penses-tu. Sortir les pièces.
+
+AUFTRAG
+Va au bout de la partie. La porte du village s’ouvrira quel que soit le résultat.
+
+DANACH
+Lotte fixe l’échiquier. Puis elle sourit et te tend la main. « D’accord. Tu peux partir. Mais tu m’écriras à quoi ressemble la tour à l’intérieur. » Le lendemain matin, Erna t’accompagne jusqu’à l’orée de la forêt. Là, elle s’arrête. « À partir d’ici, tu vas seul, mon petit. »
+
+DANACH OHNE SIEG
+Lotte range les pièces. « Promets-moi une revanche à ton retour ! » Vous rejoignez ensemble la porte ouverte du village.
+
+BELOHNUNG
+Voyageur
+
+GEGNER AM ANFANG
+Alors tu veux aller à la tour ? Montre-moi ce que Mamie Erna t’a appris.
+
+GEGNER GEWINNT
+La porte est ouverte. Fais attention sur le pont !
+
+GEGNER VERLIERT
+D’accord … tu peux partir. Salue le maître de ma part !

@@ -1,0 +1,14 @@
+TITEL
+Erna’s appelgebak
+
+GEGNER ZUR BEGRÜSSUNG
+Eerst kijken, dan snoepen.
+
+EINLEITUNG
+Oma Erna heeft appelgebak gemaakt en de stukken over het bord verdeeld. “Eén stuk mag snoepen, {n}. Maar loop geen rondjes!”
+
+REGEL
+Haal alle stukken gebak. Neem de kortste weg.
+
+TIPP
+Zoek eerst een stuk waarvandaan je het volgende bereikt.

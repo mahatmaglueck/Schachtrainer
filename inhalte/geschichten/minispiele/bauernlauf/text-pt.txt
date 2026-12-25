@@ -1,0 +1,34 @@
+TITEL
+Corrida de peões
+
+ORT
+Vila Peão
+
+GEGNER ZUR BEGRÜSSUNG
+Desta vez os meus peões passam!
+
+EINLEITUNG
+No Cavalo Negro algo chocalha debaixo da mesa. A Lotte tira o último cavalo do cesto do pão. «Tu ficas aí.» No tabuleiro só restam os peões.
+
+«Então, {n}? Quem chega primeiro ao outro lado?» A Lotte toca na última fila. «Eu já estou a contar os meus passos.»
+
+AUFTRAG
+Chega antes da Lotte. Leva um peão até à última fila.
+
+REGEL
+Só peões! Ganha quem levar primeiro um peão à última fila. Quem ficar sem lances ou perder todos os peões, perde.
+
+TIPP
+Conta os passos até ao fim. Que peão tem o caminho livre?
+
+WEITERE TIPPS
+Os peões capturam na diagonal para a frente. Um peão que nenhum peão adversário consegue travar chama-se peão passado.
+
+Conta os lances até à última fila: quem precisar de menos ganha a corrida.
+
+Uma rutura ajuda muitas vezes: sacrifica um peão para que outro fique livre.
+
+Mantém os teus peões juntos – lado a lado protegem-se uns aos outros.
+
+LERNZIEL
+Jogo de peões, rupturas, promoção

@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: pirat
+ZEICHEN: 🏴‍☠️
+FARBEN: sky64b, sky20
+BEGINN: 19. September
+NEUE FIGUR: ja
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nr1
+LEHRER: theo
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: fork
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nr2
+LEHRER: theo
+AUFGABE: Duell
+GEGNER: kapt
+ZIEL: gewinnen

@@ -1,0 +1,11 @@
+TITEL
+Paardenreis
+
+GEGNER ZUR BEGRÜSSUNG
+Mijn opa reed zo eens het hele dorp rond.
+
+REGEL
+Loop met het paard en betreed elk veld precies één keer. Waar je was, mag je niet meer heen.
+
+TIPP
+Ga eerst naar velden met weinig uitwegen.

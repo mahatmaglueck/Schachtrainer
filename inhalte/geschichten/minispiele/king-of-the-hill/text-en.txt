@@ -1,0 +1,32 @@
+TITEL
+King of the Hill
+
+ORT
+The patient fortress
+
+GEGNER ZUR BEGRÜSSUNG
+The centre belongs to whoever can wait.
+
+EINLEITUNG
+In the fog you see four pale stones in the castle yard. Mira wipes the dew off one of them with her sleeve. “This is where the sun shone first.”
+
+She picks up her king. “Mine likes the warmth too.”
+
+AUFTRAG
+Bring your king safely to d4, e4, d5 or e5. Checkmate wins too.
+
+REGEL
+Normal chess – but you also win when your king safely reaches one of the four centre squares d4, e4, d5 or e5.
+
+TIPP
+First check which squares Mira attacks. Let your pieces secure the way.
+
+WEITERE TIPPS
+Occupy the centre with pawns and knights – then the enemy king can’t get there.
+
+Your king needs an escort: develop your pieces first, then march.
+
+Keep an eye on the enemy king – it may climb the hill too.
+
+LERNZIEL
+The centre, king activity, controlling squares

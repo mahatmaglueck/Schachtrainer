@@ -1,0 +1,11 @@
+TITEL
+Schaap en wolf
+
+GEGNER ZUR BEGRÜSSUNG
+Auuuh! Vandaag ben ik de wolf.
+
+REGEL
+Je pionnen zijn schapen: één veld schuin vooruit. De koning is de wolf: één veld schuin in elke richting. Sluit hem in voordat hij erlangs is. Er wordt niet geslagen.
+
+TIPP
+Houd de schapen op een rij. Elk gat helpt de wolf.

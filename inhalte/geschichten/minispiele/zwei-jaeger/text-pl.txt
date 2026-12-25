@@ -1,0 +1,11 @@
+TITEL
+Dwaj łowcy
+
+GEGNER ZUR BEGRÜSSUNG
+Cierpliwości. Jeden zawsze przejdzie.
+
+REGEL
+Zatrzymaj dwiema wieżami ośmiu pionków. Jeśli któryś dotrze na dół, przegrywasz.
+
+TIPP
+Atakuj z boku lub od tyłu i nie narażaj żadnej wieży.

@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: pulli
+ZEICHEN: 🧶
+FARBEN: red77, red36
+BEGINN: 2. Freitag im Februar
+NEUE FIGUR: ja
+ENDGEGNER: paul
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: np1
+LEHRER: gustav
+AUFGABE: Eröffnung
+ANZAHL: 1
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: np2
+LEHRER: gustav
+AUFGABE: Duell
+GEGNER: paul
+ZIEL: gewinnen
+BEDINGUNG: Rochade bis Zug 10

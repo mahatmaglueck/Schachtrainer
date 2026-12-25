@@ -1,0 +1,14 @@
+TITEL
+Erna’s apple cake
+
+GEGNER ZUR BEGRÜSSUNG
+Look first, then nibble.
+
+EINLEITUNG
+Granny Erna has baked an apple cake and spread the slices over the board. “One piece may snack, {n}. But don’t run in circles!”
+
+REGEL
+Collect every slice of cake. Take the shortest route.
+
+TIPP
+First look for a slice from which you can reach the next one.

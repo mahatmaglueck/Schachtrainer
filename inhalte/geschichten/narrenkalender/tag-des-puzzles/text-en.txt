@@ -1,0 +1,51 @@
+TITEL
+Jigsaw Day
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The missing piece
+
+GESCHICHTE
+It is snowing outside, and in the inn half the village has been working on a jigsaw for three days. A thousand pieces, all of Pawnhollow, every roof and every lantern. Only in the middle there is still a hole.
+
+“Special edition,” Theo reads aloud. “The mayor is missing the last piece. We searched under every carpet. We found three socks, a cheese sandwich and a bishop. The piece is still missing.”
+
+Below it is a riddle: “I live in the corner and always go straight. Only once in a game do I jump over my king. Who am I?” Theo tucks his pencil behind his ear. “First you look for the gap, then for the answer.”
+
+AUFTRAG
+Find the back-rank mate twice. If there is no gap in front of the king, he can’t get out.
+
+KNOPF
+Solve two puzzles
+
+DANACH
+“It’s the rook,” says Theo. “And the king needs a gap, or he is stuck.” Then the door opens, and a cold wind sweeps in.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Two pieces that fit
+
+GESCHICHTE
+Kai stands in the doorway, snow on his grey cloak. Between two fingers he holds a jigsaw piece. “Found it up on Thunder Pass,” he says. “The wind.”
+
+He sits down at the board. “King and rook are two pieces as well,” he says. “Show me you can put them together. Then it’s yours.”
+
+AUFTRAG
+Play Kai and castle by move 10 at the latest. Kai attacks early, so get your king to safety in time. The result doesn’t matter.
+
+REGEL
+Castle by move 10 at the latest.
+
+DANACH
+Kai presses the piece into the gap. It clicks. It shows someone in a green hood, right in the middle of the village square. “That’s you,” says Theo. “Now we are complete.” You get the jigsaw sticker.
+
+GEGNER AM ANFANG
+I’m attacking. Where is your king?
+
+GEGNER GEWINNT
+Too slow. Build faster next time.
+
+GEGNER VERLIERT
+Clean work. Every piece fitted.

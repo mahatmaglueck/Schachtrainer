@@ -1,0 +1,11 @@
+TITEL
+Vreedzame buren
+
+GEGNER ZUR BEGRÜSSUNG
+Goede buren zitten elkaar niet in de weg.
+
+REGEL
+Zet {k} stukken neer: {l}. Geen mag een ander aanvallen. Tik om te plaatsen, tik nog eens om weg te halen.
+
+TIPP
+Begin aan de rand en laat op elke rij ruimte.

@@ -1,0 +1,51 @@
+TITEL
+Il lago ghiacciato
+
+ORT
+il lago ghiacciato
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ghiaccio sul lago
+
+GESCHICHTE
+A Pedonia è arrivato l’inverno. I tetti portano spessi cappelli di neve, e il lago ai margini del villaggio è così ghiacciato che i bambini ci pattinano sopra.
+
+Una sera in mezzo al ghiaccio c’è una scacchiera – interamente scolpita nel ghiaccio, i pezzi scintillano alla luce delle lanterne. Accanto, una giovane donna in cappotto azzurro chiaro, con cristalli di ghiaccio tra i capelli. «Sono Frostine», esclama. «Vengo solo quando il lago gela. E gioco solo con i migliori.»
+
+Gustav si stringe la sciarpa. «Sul ghiaccio si scivola facilmente, {n}. Frostine aspetta proprio questo. Riscaldati – con la tattica.»
+
+AUFTRAG
+Due problemi per riscaldarsi. Frostine non perdona nessun pezzo indifeso – sul ghiaccio ogni passo conta.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+Hai le dita calde e lo sguardo limpido. Frostine ti fa cenno di salire sul ghiaccio.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Scacchi sul ghiaccio
+
+GESCHICHTE
+Il ghiaccio scricchiola piano sotto i tuoi piedi. Frostine posa l’ultimo pezzo, il suo respiro forma nuvolette. «Chi sbaglia sul ghiaccio», dice, «scivola fino alla riva.»
+
+Mezzo villaggio è sulla riva, avvolto nelle coperte. Gustav alza la lanterna.
+
+AUFTRAG
+Piano, {n}. Non scivolare – prima guarda, poi muovi.
+
+DANACH
+Frostine ride, e i suoi pezzi si sciolgono in piccole pozzanghere. «Stai saldo sul ghiaccio. Il prossimo inverno tornerò – più forte.» Ti regala un cristallo di ghiaccio che non si scioglie mai.
+
+GEGNER AM ANFANG
+Chi sbaglia sul ghiaccio scivola fino alla riva!
+
+GEGNER GEWINNT
+Scivolato! Torna quando avrai il piede sicuro.
+
+GEGNER VERLIERT
+Stai saldo sul ghiaccio. Il prossimo inverno tornerò – più forte!

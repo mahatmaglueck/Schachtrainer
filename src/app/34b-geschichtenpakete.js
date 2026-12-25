@@ -1,6 +1,6 @@
 /* ================= Nachgeladene Geschichten =================
    Der Server liefert sie geprüft in __NC.packs (lib/Service/StoryFormat.php), geladen werden sie in den persönlichen
-   Einstellungen. Hier werden daraus Blätter für Gustavs Narrenkalender, genau wie die eingebauten. Aufbau: geschichten/README.md */
+   Einstellungen. Hier werden daraus Blätter für Gustavs Narrenkalender, genau wie die eingebauten. Aufbau: inhalte/ANLEITUNG.txt */
 const hjPackT = x => ({ de: x.de, en: x[LANG] || x.en });
 function hjPackTask(t, x) {
   const say = hjPackT(x.say),

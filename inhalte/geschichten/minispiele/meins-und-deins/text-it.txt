@@ -1,0 +1,11 @@
+TITEL
+Mio e tuo
+
+GEGNER ZUR BEGRÜSSUNG
+Un cavaliere divide in modo equo. I rossi sono miei!
+
+REGEL
+Tu raccogli solo gli orsetti gialli. Quelli rossi ti sbarrano la strada. Vince chi finisce per primo.
+
+TIPP
+Conta i passi fino a ogni orsetto prima di partire.

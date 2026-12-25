@@ -1,0 +1,14 @@
+TITEL
+La torta di mele di Erna
+
+GEGNER ZUR BEGRÜSSUNG
+Prima guarda, poi assaggia.
+
+EINLEITUNG
+Nonna Erna ha fatto una torta di mele e ha sparso le fette sulla scacchiera. «Un pezzo può assaggiare, {n}. Ma non girare in tondo!»
+
+REGEL
+Raccogli tutte le fette. Scegli la strada più corta.
+
+TIPP
+Cerca prima una fetta da cui raggiungi la prossima.

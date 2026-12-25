@@ -1,0 +1,59 @@
+TITEL
+Die Gambit-Brücke
+
+AKT
+Akt II
+
+ORT
+die Brücke
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Der Wächter der Brücke
+
+GESCHICHTE
+Der Wald ist dichter, als er vom Dorf aus aussah. Nach einem halben Tag endet der Weg abrupt an einer Schlucht. Eine alte Holzbrücke schwankt im Wind. Davor steht ein Junge mit struppigen blonden Haaren, roter Weste und einem Holzschwert über der Schulter.
+
+„Halt!“, ruft er. „Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.“ Er grinst. „Bisher hat das keiner.“
+
+Du greifst in die Tasche. Neben Gustavs Bauern knistert ein Zettel, den Erna dir heimlich eingesteckt hat: „Wer stürmisch angreift, lässt hinten die Tür offen. Erst verteidigen, Kind. Dann zurückschlagen.“
+
+Ben hat dich beobachtet. „Was hast du da? Einen Glücksbringer?“ Du steckst den Bauern schnell weg. „Nur einen Bauern.“ – „Bauern“, sagt Ben verächtlich, „opfere ich zum Frühstück.“
+
+AUFTRAG
+Zwei Rätsel, mein Schatz. Ben droht gern – und er verschenkt gern. Wer beides sieht, fällt nicht von der Brücke.
+
+KNOPF
+Zwei Rätsel lösen
+
+DANACH
+Ben wirbelt sein Holzschwert herum. „Du hast geübt? Gut. Dann wird’s wenigstens spannend.“
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Sturm auf die Brücke
+
+GESCHICHTE
+Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss. „Ich opfere, was ich will“, sagt er. „Bauern, Springer, egal. Hauptsache, dein König wackelt.“
+
+Die Brücke schaukelt bei jedem seiner Züge ein wenig mehr. Du spürst den Holzbauern durch den Stoff an deinem Bein. Erste Regel: Figuren raus. Zweite Regel: König in Sicherheit.
+
+AUFTRAG
+Nimm seine Geschenke an, wenn sie nichts kosten – und dann mach die Tür zu.
+
+DANACH
+Ben sitzt auf den Planken und lacht. „Du hast meinen Angriff einfach ausgehalten! Respekt.“ Er pfeift durch die Finger, und von der anderen Seite der Schlucht antwortet ein Pfiff. „Das war Theo, unten im Tal. Er trainiert alle, die zu Miras Festung wollen. Sag ihm, Ben schickt dich – dann musst du nicht erst beweisen, dass du was kannst.“
+
+BELOHNUNG
+Brückengänger
+
+GEGNER AM ANFANG
+Halt! Über meine Brücke kommt nur, wer meinen Angriff übersteht!
+
+GEGNER GEWINNT
+Und runter von der Brücke! Nächstes Mal vielleicht.
+
+GEGNER VERLIERT
+Du hast meinen Angriff einfach ausgehalten?! Na gut – geh rüber.

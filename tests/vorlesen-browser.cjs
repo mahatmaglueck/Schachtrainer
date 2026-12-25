@@ -18,7 +18,7 @@ module.exports=async function vorlesen(browser,out){
  }
  // Sprechliste und Bildschirm sagen dasselbe, auch in Saison, Narrenkalender und Prolog
  {
-  const spoken={};let id;for(const line of fs.readFileSync(path.join(__dirname,'../tools/stimmen/sprechliste.txt'),'utf8').split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
+  const spoken={};let id;for(const line of require('./sprachliste.cjs').sprechtexte().split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
   // Die Aufnahme kennt keinen Namen und liest keine Zugkürzel.
   const other=['dorf1-2','dorf1-4','dorf2-5','dorf4-1','turm2-3','win1-3','win2-say','np1-say','nv2-1','pro1-1','pro2-1','bauern-3','huegel-say','kuchen-2','mauer-2','suche-2']
   const {p}=await open(390,'light'),flat=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“]/g,'').replace(/([!?]),/g,'$1')

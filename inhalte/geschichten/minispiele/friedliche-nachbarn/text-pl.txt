@@ -1,0 +1,11 @@
+TITEL
+Spokojni sąsiedzi
+
+GEGNER ZUR BEGRÜSSUNG
+Dobrzy sąsiedzi nie wchodzą sobie w drogę.
+
+REGEL
+Ustaw figury ({k}): {l}. Żadna nie może atakować innej. Dotknij, by postawić, dotknij znowu, by zabrać.
+
+TIPP
+Zacznij od brzegu i zostaw miejsce w każdym rzędzie.

@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Der Brief
+
+GESCHICHTE
+Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. Und dein Name – <b>{n}</b>.
+
+„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“
+
+KNOPF
+Zum Brett ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Der erste Zug
+
+GESCHICHTE
+Zieh deinen Königsbauern zwei Felder nach vorn – von <b>e2</b> nach <b>e4</b>. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.
+
+KNOPF
+Weiter ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Deine Spuren
+
+GESCHICHTE
+„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“
+
+Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.
+
+KNOPF
+Weiter ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+Die Tür geht auf
+
+GESCHICHTE
+Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“
+
+Den Brief steckst du ein. Er wird dich noch weit führen.
+
+KNOPF
+Kapitel 1 beginnen ›

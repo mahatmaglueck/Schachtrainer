@@ -1,0 +1,14 @@
+TITEL
+La course des rois
+
+GEGNER ZUR BEGRÜSSUNG
+Mon roi a les bottes les plus rapides !
+
+EINLEITUNG
+« Pas de mat aujourd’hui ! » lance quelqu’un. « Celui qui atteint son but gagne. » Vite, vous retirez les autres pièces.
+
+REGEL
+Les deux rois veulent traverser. Le premier sur la dernière rangée gagne. Les rois ne peuvent jamais se toucher.
+
+TIPP
+Tout droit ne suffit pas. Place-toi pour que l’autre roi doive s’écarter.

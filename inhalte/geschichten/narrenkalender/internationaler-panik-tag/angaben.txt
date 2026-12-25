@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: panik
+ZEICHEN: 😱
+FARBEN: sky78, sky35
+BEGINN: 18. Juni
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nn1
+LEHRER: theo
+AUFGABE: Rätsel
+ANZAHL: 3
+THEMEN: defensiveMove
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nn2
+LEHRER: theo
+AUFGABE: Duell
+GEGNER: kai
+ZIEL: spielen
+BEDENKZEIT: 3+2

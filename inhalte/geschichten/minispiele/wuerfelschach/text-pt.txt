@@ -1,0 +1,32 @@
+TITEL
+Xadrez de dados
+
+ORT
+Ponte dos Gambitos
+
+GEGNER ZUR BEGRÜSSUNG
+Dá cá o dado! Um cavaleiro aceita cada lançamento com dignidade.
+
+EINLEITUNG
+Um dado de madeira salta pelas tábuas. O Ben apanha-o com o elmo. «Salvo! Um cavaleiro não deixa cair um dado no desfiladeiro.»
+
+Ele levanta o elmo. «Um três! É a vez do meu bispo. E logo a ele um peão barra o caminho.»
+
+AUFTRAG
+Joga a peça que saiu no dado e dá mate ao Ben. Se não puder mover-se, passas a vez. Em xeque podes salvar-te com qualquer lance legal.
+
+REGEL
+Antes de cada lance lança-se o dado: 1 peão, 2 cavalo, 3 bispo, 4 torre, 5 dama, 6 rei. Moves essa peça. Se não der, passas a vez. Em xeque podes mover qualquer peça. O mate ganha.
+
+TIPP
+Abre cedo caminho para os bispos e a dama. Assim aproveitas mais lançamentos.
+
+WEITERE TIPPS
+Abre cedo linhas para bispos e dama – senão muitos lançamentos perdem-se.
+
+Não deixes peças desprotegidas: o adversário pode tirar exatamente a peça que pode capturar.
+
+Dar xeque compensa a dobrar: o adversário tem de se defender, tire o que tirar.
+
+LERNZIEL
+Como cada peça se move, aproveitar oportunidades

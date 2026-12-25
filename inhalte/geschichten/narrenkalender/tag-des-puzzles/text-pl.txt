@@ -1,0 +1,51 @@
+TITEL
+Dzień Układanki
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Brakujący element
+
+GESCHICHTE
+Na dworze pada śnieg, a w gospodzie pół wioski od trzech dni układa puzzle. Tysiąc elementów, całe Pionkowo, każdy dach i każda latarnia. Tylko pośrodku wciąż zieje dziura.
+
+„Wydanie specjalne”, czyta na głos Theo. „Burmistrzowi brakuje ostatniego elementu. Szukano pod wszystkimi dywanami. Znaleziono trzy skarpetki, kanapkę z serem i gońca. Elementu wciąż nie ma.”
+
+Pod spodem jest zagadka: „Mieszkam w rogu i zawsze chodzę prosto. Tylko raz w partii przeskakuję przez swojego króla. Kim jestem?” Theo wsuwa ołówek za ucho. „Najpierw szukasz luki, potem odpowiedzi.”
+
+AUFTRAG
+Znajdź dwa razy mata na ostatniej linii. Jeśli przed królem nie ma luki, nie może wyjść.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+„To wieża”, mówi Theo. „A król potrzebuje luki, inaczej utknie.” Wtedy otwierają się drzwi i do środka wpada zimny wiatr.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Dwa pasujące elementy
+
+GESCHICHTE
+W drzwiach stoi Kai, ze śniegiem na szarej pelerynie. Między dwoma palcami trzyma element układanki. „Leżał na Przełęczy Gromów”, mówi. „Wiatr.”
+
+Siada przy szachownicy. „Król i wieża to też dwa elementy”, mówi. „Pokaż mi, że umiesz je połączyć. Wtedy będzie wasz.”
+
+AUFTRAG
+Zagraj z Kaiem i zrób roszadę najpóźniej w 10. ruchu. Kai atakuje wcześnie, więc w porę ukryj króla w bezpiecznym miejscu. Wynik nie ma znaczenia.
+
+REGEL
+Zrobić roszadę najpóźniej w 10. ruchu.
+
+DANACH
+Kai wciska element w lukę. Klik. Widać na nim kogoś w zielonym kapturze, na samym środku wiejskiego placu. „Przecież to ty”, mówi Theo. „Teraz jesteśmy w komplecie.” Dostajesz naklejkę „Puzzle”.
+
+GEGNER AM ANFANG
+Atakuję. Gdzie stoi twój król?
+
+GEGNER GEWINNT
+Za wolno. Następnym razem buduj szybciej.
+
+GEGNER VERLIERT
+Czysta robota. Każdy element pasował.

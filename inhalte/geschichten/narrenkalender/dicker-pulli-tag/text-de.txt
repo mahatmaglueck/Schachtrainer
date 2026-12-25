@@ -1,0 +1,45 @@
+TITEL
+Dicker-Pulli-Tag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Die Heizung bleibt aus
+
+GESCHICHTE
+Heute bleibt die Heizung im Wirtshaus aus – Dicker-Pulli-Tag. Durch die Tür stapft ein Riese von Mann in einem Pullover, so dick wie eine Matratze: Pullunder-Paul, Holzfäller aus den Bergen. „Wer bei mir friert“, brummt er, „hat seinen König nicht warm eingepackt.“
+
+AUFTRAG
+Wärm dich mit einer Eröffnung auf, {n}. Entwickeln, Rochade – dann wird dir warm.
+
+KNOPF
+Eine Eröffnung spielen
+
+DANACH
+Dir ist warm. Paul klopft auf den Stuhl gegenüber.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Warm eingepackt
+
+GESCHICHTE
+Paul setzt sich, dass der Stuhl ächzt. Erna hat dir einen Schal umgelegt. „Pack ihn ein“, flüstert Gustav, „bevor der Wind kommt.“
+
+AUFTRAG
+Gewinn gegen Paul – und rochier spätestens im 10. Zug. Ein König ohne Pulli erkältet sich.
+
+REGEL
+Gewinnen und spätestens im 10. Zug rochieren.
+
+DANACH
+Paul zieht sich einen seiner Pullover aus und schenkt ihn dir. Er ist riesig. Du bekommst den Pulli-Sticker.
+
+GEGNER AM ANFANG
+Na, gut eingepackt?
+
+GEGNER GEWINNT
+Brrr – dein König hat gefroren. Nächstes Jahr Schal mitbringen!
+
+GEGNER VERLIERT
+Warm und sicher. Respekt, kleiner Holzfäller.

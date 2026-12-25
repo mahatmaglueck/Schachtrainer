@@ -1,0 +1,11 @@
+TITEL
+Cambio di lato
+
+GEGNER ZUR BEGRÜSSUNG
+Da sinistra a destra, da destra a sinistra. E nessuno spinge.
+
+REGEL
+Bianco e Nero si scambiano di posto. Muovi entrambi i colori e non si cattura.
+
+TIPP
+Fai girare tutti in cerchio, così nessuno intralcia.

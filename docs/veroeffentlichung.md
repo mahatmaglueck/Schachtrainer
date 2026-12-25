@@ -95,7 +95,7 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
    ins Release. Die Stimmen am Brett (`stimmen-brett.bin`) holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten
    Cron-Lauf). Die Geschichten (`stimmen-geschichten.bin`) holt er, sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh`
    bricht ab 28 MiB ab, die Prüfung auf GitHub baut das Paket bei jeder Änderung zur Probe. `tools/update.sh` nimmt die Aufnahmen weiterhin mit.
-6. Neue Geschichten brauchen kein Release: Ordner unter `geschichten/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../geschichten/README.md)).
+6. Neue Geschichten brauchen kein Release: Ordner unter `inhalte/geschichten/narrenkalender/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../inhalte/ANLEITUNG.txt)).
    Das Release `geschichten` ist nur die Ablage dafür. Nicht löschen, sonst finden die Server ihre Geschichten nicht mehr.
    Jede Nextcloud sieht einmal am Tag nach und meldet Neues auf „Heute“ und, wer es eingeschaltet hat, in der Glocke.
    **Frische Rätsel** kommen ganz ohne Zutun: Actions → **Rätsel** läuft am 6. jedes Monats, weil Lichess seine Sammlung etwa zum Monatsanfang erneuert.

@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: quak
+ZEICHEN: 🦆
+FARBEN: gold74, amber45
+BEGINN: 13. Januar
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nq1
+LEHRER: erna
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: hangingPiece
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nq2
+LEHRER: erna
+AUFGABE: Duell
+GEGNER: lotte
+ZIEL: gewinnen
+BEDINGUNG: mindestens schlagen 4

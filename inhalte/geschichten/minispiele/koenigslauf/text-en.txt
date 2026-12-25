@@ -1,0 +1,14 @@
+TITEL
+King’s run
+
+GEGNER ZUR BEGRÜSSUNG
+My king has the faster boots!
+
+EINLEITUNG
+“No checkmate today!” someone calls. “Whoever reaches the goal wins.” Quickly you clear the other pieces off the board.
+
+REGEL
+Both kings want to cross the board. Whoever reaches the last rank first wins. Kings may never stand next to each other.
+
+TIPP
+Straight ahead is not enough. Stand so that the other king has to step aside.

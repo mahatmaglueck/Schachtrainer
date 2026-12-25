@@ -1,0 +1,45 @@
+TITEL
+World Chess Day
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+A visit from the tower
+
+GESCHICHTE
+On World Chess Day a carriage stops in front of the inn. Out steps Turmalin, the master from the black tower. “Once a year,” he says, “I play anyone who dares.” Irina is already standing beside you.
+
+AUFTRAG
+Two mate-in-two puzzles to warm up. Against Turmalin you need a clear head.
+
+KNOPF
+Solve two puzzles
+
+DANACH
+Irina nods once. That is enough.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The village simul
+
+GESCHICHTE
+Turmalin plays twelve boards at once. At yours he stays a little longer.
+
+AUFTRAG
+Play against Turmalin. You don’t have to win – but give it everything.
+
+DANACH
+Turmalin shakes your hand. “Until next year.” You get the World Chess Day sticker.
+
+DANACH BEI NIEDERLAGE
+Turmalin shakes your hand anyway. “You dared. Until next year.” You get the World Chess Day sticker.
+
+GEGNER AM ANFANG
+On World Chess Day everyone plays everyone. Even me.
+
+GEGNER GEWINNT
+Well played. Again next year?
+
+GEGNER VERLIERT
+Remarkable. Truly remarkable.

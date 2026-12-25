@@ -1,0 +1,61 @@
+TITEL
+A tempestade
+
+AKT
+Ato II
+
+ORT
+o Passo do Trovão
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+A cabana no passo
+
+GESCHICHTE
+Durante três dias vocês sobem, Theo na frente, você atrás. À noite, junto ao fogo, ele fala de alunos que foram longe – e de um que nunca esqueceu: um rapaz de uma aldeia chamada Vila Peão, que passou uma noite aqui em cima há quarenta anos. Você não diz nada. O peão de madeira no bolso de repente pesa.
+
+No Passo do Trovão há uma cabana de madeira com uma placa desbotada sobre a porta: “Clube de Xadrez Tempestade do Cume”. Lá dentro cheira a café e giz. Theo pendura na parede um quadro cheio de setas e diagramas.
+
+“O Kai”, diz ele, “é o raio do Passo do Trovão. Ele não vence pela paciência. Vence num único instante – com um garfo, uma cravada, um golpe que você não vê chegando.”
+
+Ele vira o quadro. “Vamos treinar exatamente esse instante. Até você vê-lo antes que chegue.”
+
+AUFTRAG
+Dois desafios rápidos. O Kai vive de garfos e cravadas – encontre-os antes dele. Não chute: primeiro xeques, capturas, ameaças.
+
+KNOPF
+Resolver dois desafios
+
+DANACH
+Theo fecha o caderno. “Bom. Amanhã vem a tempestade. O Kai adora tempestades.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+O raio do Passo do Trovão
+
+GESCHICHTE
+O céu está negro quando você chega ao alto do passo. Sobre uma rocha plana há um tabuleiro e, ao lado, um relógio de xadrez. Kai está encostado nela, com sua capa cinza-tempestade nos ombros.
+
+“Então você é o da aldeia.” Um relâmpago corta a crista. “Dez minutos. Quem piscar primeiro perde.”
+
+O trovão ressoa. Kai aperta o relógio.
+
+AUFTRAG
+A cada lance dele, verifique: o que ele ameaça? Só então você joga.
+
+DANACH
+Quando a chuva diminui, Kai derruba o próprio rei. “Subestimei você”, murmura. Depois aponta para o oeste. “O caminho para a torre passa por baixo da montanha.” Theo fica na cabana. “Eu não sigo adiante. Lá embaixo você precisa de alguém que olhe com mais atenção do que eu. Pergunte pelo Fridolin na velha biblioteca. E não se assuste – ele é exatamente tão simpático quanto parece.”
+
+BELOHNUNG
+Desafiante
+
+GEGNER AM ANFANG
+Dez minutos. Quem piscar primeiro perde.
+
+GEGNER GEWINNT
+O raio cai quando você não está olhando.
+
+GEGNER VERLIERT
+Subestimei você. O passo é seu.

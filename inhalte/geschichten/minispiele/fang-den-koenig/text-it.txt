@@ -1,0 +1,11 @@
+TITEL
+Prendi il re
+
+GEGNER ZUR BEGRÜSSUNG
+Il mio re non lo prenderai mai!
+
+REGEL
+Chiudi il re con la donna finché non ha più case. Se raggiunge la traversa in basso o cattura la donna, è libero.
+
+TIPP
+Toglili prima un’intera traversa e non avvicinarti troppo.

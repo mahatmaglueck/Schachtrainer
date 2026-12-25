@@ -188,7 +188,7 @@ function liste(saetze){
  return out.join('\n')+'\n'
 }
 let STIMMEN
-const stimmen=()=>{const R=path.join(__dirname,'../figuren');return STIMMEN??=fs.readdirSync(R).filter(n=>{try{return JSON.parse(fs.readFileSync(path.join(R,n,'figur.json'),'utf8')).stimme}catch(e){return false}})}
+const stimmen=()=>{const R=path.join(__dirname,'../inhalte/figuren');return STIMMEN??=fs.readdirSync(R).filter(n=>{try{return JSON.parse(fs.readFileSync(path.join(R,n,'figur.json'),'utf8')).stimme}catch(e){return false}})}
 module.exports={sammeln,liste,stimmen,spricht,ton,GESPROCHEN,ZIEL}
 if(require.main===module){
  const {chromium}=require('playwright-core'),{server,seed}=require('./browser-fixture.cjs')

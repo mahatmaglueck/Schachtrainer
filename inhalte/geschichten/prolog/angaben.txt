@@ -1,0 +1,14 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: prolog
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: pro1
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: pro2
+
+--------------- ABSCHNITT 3 ---------------
+KENNUNG: pro5
+
+--------------- ABSCHNITT 4 ---------------
+KENNUNG: pro6

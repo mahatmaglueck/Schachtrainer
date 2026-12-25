@@ -1,0 +1,64 @@
+TITEL
+La grotta più profonda
+
+AKT
+Atto II
+
+ORT
+la grotta
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+L’esaminatore
+
+GESCHICHTE
+Ai piedi dei Monti Nebbiosi c’è una vecchia biblioteca, mezza scavata nella roccia. Tra gli scaffali aspetta un signore magro con il monocolo e un panciotto verde scuro: Fridolin il pignolo.
+
+«Ti manda Theo», dice senza alzare gli occhi. «Mi manda tutti quelli che gli piacciono e che non riesce più a far crescere. Hai battuto Kai. Eppure perdi partite. Non per colpa degli avversari, ma di qualcuno che conosci molto bene.»
+
+Prende una lanterna e ti conduce attraverso una porta dietro l’ultimo scaffale. Una scala, poi una grotta. Sulle pareti brillano scacchiere – e su ognuna c’è una posizione delle tue partite. Ognuna un errore.
+
+«I tuoi errori», dice Fridolin. «Eccoti. Correggili. Chi vuole arrivare alla torre deve prima superare se stesso.»
+
+AUFTRAG
+Due posizioni delle tue partite – proprio quelle che aspetta la tua ombra. Trova la mossa che allora ti è sfuggita.
+
+KNOPF
+Due tuoi errori
+
+HINWEIS
+Per questo servono le tue partite: scaricale e analizzale in «Profilo → Le mie partite».
+
+DANACH
+Le scacchiere sulle pareti si spengono una dopo l’altra. Solo nell’angolo più lontano della grotta qualcosa si muove ancora.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’ombra
+
+GESCHICHTE
+Dal buio esce una figura. Ha la tua statura, il tuo mantello, la tua andatura – solo il volto è di fumo, e gli occhi brillano bianchi.
+
+«La tua ombra», dice piano Fridolin. «Gioca come te nel tuo giorno peggiore. Conosce ogni pezzo che hai mai lasciato in presa.»
+
+L’ombra si siede alla scacchiera. Non dice niente. Aspetta solo il tuo errore.
+
+AUFTRAG
+Aspetta i tuoi vecchi errori. Non farne nessuno. Tutto qui.
+
+DANACH
+L’ombra si dissolve in fumo, e da una fessura nel soffitto entra la luce della luna. Fridolin lucida il monocolo. «Bene. È stato – accettabile.» Detto da lui è una medaglia. Poi, dopo una pausa: «La accompagnerò ancora un po’. Vorrei vedere come va a finire.»
+
+BELOHNUNG
+Conquistatore della grotta
+
+GEGNER AM ANFANG
+(L’ombra non dice nulla. Aspetta il tuo errore.)
+
+GEGNER GEWINNT
+(L’ombra sussurra: quell’errore lo conoscevi.)
+
+GEGNER VERLIERT
+(L’ombra si dissolve in fumo.)

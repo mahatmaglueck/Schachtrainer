@@ -1,0 +1,11 @@
+TITEL
+Bufé real
+
+GEGNER ZUR BEGRÜSSUNG
+¡Mi rey aún no ha desayunado!
+
+REGEL
+Rey contra rey: ¿quién come más? Los reyes no pueden tocarse.
+
+TIPP
+Colócate de modo que el otro rey no pueda pasar. Se llama oposición.

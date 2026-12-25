@@ -1,0 +1,36 @@
+TITEL
+Giornata della battaglia di cuscini
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Piume in locanda
+
+GESCHICHTE
+Ben irrompe in locanda con due cuscini. «Battaglia di cuscini! Oggi si cattura tutto il possibile!» Erna sospira e raccoglie una piuma dalla scacchiera.
+
+AUFTRAG
+Per catturare bene devi sapere cosa è rimasto senza protezione, tesoro. Due problemi.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+Erna si scuote le piume dai capelli. «Tocca a te».
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La grande battaglia
+
+GESCHICHTE
+Ben dispone i pezzi, con i cuscini a portata di mano. «Un cuscino per ogni cattura!»
+
+AUFTRAG
+Batti Ben e cattura almeno sei volte. Ma solo ciò che conviene!
+
+REGEL
+Vincere e catturare almeno sei volte.
+
+DANACH
+Ben è sotto una montagna di piume e ride. Ricevi l’adesivo del cuscino.

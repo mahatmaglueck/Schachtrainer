@@ -1,0 +1,14 @@
+TITEL
+Caccia agli orsetti
+
+GEGNER ZUR BEGRÜSSUNG
+Scommetti che mangio più in fretta di te?
+
+EINLEITUNG
+Qualcuno ha rovesciato un sacchetto di orsetti gommosi sulla scacchiera. Due pezzi si guardano. Poi entrambi guardano gli orsetti.
+
+REGEL
+Cavallo contro cavallo: chi mangia più orsetti? Si può catturare.
+
+TIPP
+Il cavallo cambia colore di casa a ogni mossa.

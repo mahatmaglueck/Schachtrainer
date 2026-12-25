@@ -1,0 +1,51 @@
+TITEL
+Día del Rompecabezas
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La pieza que falta
+
+GESCHICHTE
+Fuera nieva, y en la taberna medio pueblo lleva tres días haciendo un rompecabezas. Mil piezas, toda Peonilla, cada tejado y cada farol. Solo en el centro queda un hueco.
+
+«Edición especial», lee Theo en voz alta. «Al alcalde le falta la última pieza. Se ha buscado debajo de todas las alfombras. Han aparecido tres calcetines, un bocadillo de queso y un alfil. La pieza sigue perdida.»
+
+Debajo hay una adivinanza: «Vivo en la esquina y siempre voy recto. Solo una vez en la partida salto por encima de mi rey. ¿Quién soy?» Theo se coloca el lápiz detrás de la oreja. «Primero buscas el hueco, luego la respuesta.»
+
+AUFTRAG
+Encuentra dos veces el mate de pasillo. Si delante del rey no hay ningún hueco, no puede salir.
+
+KNOPF
+Resolver dos problemas
+
+DANACH
+«Es la torre», dice Theo. «Y el rey necesita un hueco, si no, se queda atrapado.» Entonces se abre la puerta y entra un viento helado.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Dos piezas que encajan
+
+GESCHICHTE
+Kai está en la puerta, con nieve en la capa gris. Entre dos dedos sostiene una pieza del rompecabezas. «Estaba en lo alto del paso del Trueno», dice. «El viento.»
+
+Se sienta ante el tablero. «El rey y la torre también son dos piezas», dice. «Demuéstrame que sabes juntarlas. Entonces es vuestra.»
+
+AUFTRAG
+Juega contra Kai y enroca como muy tarde en la jugada 10. Kai ataca pronto, así que pon a tu rey a salvo a tiempo. El resultado da igual.
+
+REGEL
+Enrocar como muy tarde en la jugada 10.
+
+DANACH
+Kai encaja la pieza en el hueco. Hace clic. En ella se ve a alguien con capucha verde, en plena plaza del pueblo. «¡Pero si eres tú!», dice Theo. «Ahora estamos todos.» Recibes la pegatina del rompecabezas.
+
+GEGNER AM ANFANG
+Yo ataco. ¿Dónde está tu rey?
+
+GEGNER GEWINNT
+Demasiado lento. La próxima vez, construye más rápido.
+
+GEGNER VERLIERT
+Buen trabajo. Cada pieza encajaba.

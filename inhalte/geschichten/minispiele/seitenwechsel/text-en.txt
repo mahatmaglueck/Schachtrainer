@@ -1,0 +1,11 @@
+TITEL
+Changing sides
+
+GEGNER ZUR BEGRÜSSUNG
+Left to right, right to left. And nobody pushes.
+
+REGEL
+White and Black swap sides. You move both colours, and nothing is captured.
+
+TIPP
+Let everyone move in a circle, then nobody is in the way.

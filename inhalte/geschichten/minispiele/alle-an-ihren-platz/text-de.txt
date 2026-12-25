@@ -1,0 +1,11 @@
+TITEL
+Alle an ihren Platz
+
+GEGNER ZUR BEGRÜSSUNG
+Ordnung auf dem Brett, Ordnung im Kopf.
+
+REGEL
+Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.
+
+TIPP
+Manchmal muss eine Figur erst zur Seite gehen.

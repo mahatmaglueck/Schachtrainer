@@ -1,0 +1,32 @@
+TITEL
+Survivre
+
+ORT
+Grotte au pied des monts Brumeux
+
+GEGNER ZUR BEGRÜSSUNG
+Ton ombre ne dit rien. Elle se contente de placer les pièces.
+
+EINLEITUNG
+Dans la grotte, de l’eau goutte dans une coupe. Un cavalier est posé à côté de l’échiquier. Tu tends la main vers lui. Ton ombre aussi. Seulement, de son côté, le cavalier est déjà en place.
+
+Tu comptes les gouttes. À la quinzième, la coupe tinte soudain comme une petite cloche.
+
+AUFTRAG
+Il te manque un cavalier. Tiens 15 coups sans te faire mater.
+
+REGEL
+Il te manque un cavalier. Tiens 15 coups sans être maté – et c’est réussi.
+
+TIPP
+Avant chaque coup, regarde où ton ombre pourrait faire échec ensuite.
+
+WEITERE TIPPS
+Défendre, c’est : roi à l’abri, pièces protégées, pas de trous.
+
+Échange dès que possible – chaque pièce échangée affaiblit l’attaque.
+
+Après chaque coup adverse, demande-toi : quelle est la menace ?
+
+LERNZIEL
+Défendre, repérer les menaces

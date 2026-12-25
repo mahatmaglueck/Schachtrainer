@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: drachen
+ZEICHEN: 🪁
+FARBEN: amber70, amber16
+BEGINN: 5. Oktober
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nd1
+LEHRER: fridolin
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: pin
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nd2
+LEHRER: fridolin
+AUFGABE: Duell
+GEGNER: vera
+ZIEL: spielen
+BEDINGUNG: mindestens Züge 25

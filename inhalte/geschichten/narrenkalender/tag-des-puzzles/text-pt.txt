@@ -1,0 +1,51 @@
+TITEL
+Dia do Quebra-Cabeças
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+A peça que falta
+
+GESCHICHTE
+Lá fora neva, e na taberna meia aldeia anda há três dias a fazer um quebra-cabeças. Mil peças, toda a Vila Peão, cada telhado e cada lanterna. Só no meio falta ainda um bocado.
+
+«Edição especial», lê o Theo em voz alta. «Falta ao presidente da câmara a última peça. Procurou-se debaixo de todos os tapetes. Encontraram-se três meias, uma sandes de queijo e um bispo. A peça continua desaparecida.»
+
+Por baixo há uma adivinha: «Moro no canto e ando sempre a direito. Só uma vez no jogo salto por cima do meu rei. Quem sou eu?» O Theo põe o lápis atrás da orelha. «Primeiro procuras a falha, depois a resposta.»
+
+AUFTRAG
+Encontra duas vezes o mate na última fileira. Se não houver nenhuma abertura à frente do rei, ele não consegue sair.
+
+KNOPF
+Resolver dois problemas
+
+DANACH
+«É a torre», diz o Theo. «E o rei precisa de uma abertura, senão fica preso.» Nisto abre-se a porta, e entra um vento frio.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Duas peças que encaixam
+
+GESCHICHTE
+O Kai está à porta, com neve na capa cinzenta. Entre dois dedos segura uma peça do quebra-cabeças. «Estava lá em cima, no Passo do Trovão», diz. «O vento.»
+
+Senta-se ao tabuleiro. «O rei e a torre também são duas peças», diz. «Mostra-me que as sabes juntar. Então é vossa.»
+
+AUFTRAG
+Joga contra o Kai e roca o mais tardar no 10.º lance. O Kai ataca cedo, por isso põe o teu rei em segurança a tempo. O resultado não importa.
+
+REGEL
+Rocar o mais tardar no 10.º lance.
+
+DANACH
+O Kai encaixa a peça na falha. Faz clique. Nela vê-se alguém de capuz verde, mesmo no meio da praça da aldeia. «És tu!», diz o Theo. «Agora estamos completos.» Recebes o autocolante do quebra-cabeças.
+
+GEGNER AM ANFANG
+Eu ataco. Onde está o teu rei?
+
+GEGNER GEWINNT
+Lento demais. Da próxima vez, constrói mais depressa.
+
+GEGNER VERLIERT
+Trabalho limpo. Todas as peças encaixaram.

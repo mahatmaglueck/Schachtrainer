@@ -1,0 +1,11 @@
+TITEL
+Królewski bufet
+
+GEGNER ZUR BEGRÜSSUNG
+Mój król jeszcze nie jadł śniadania!
+
+REGEL
+Król przeciw królowi: kto zje więcej? Królowie nie mogą się stykać.
+
+TIPP
+Stań tak, by drugi król nie przeszedł. To się nazywa opozycja.

@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+List
+
+GESCHICHTE
+To całkiem zwykły wieczór w „Czarnym Skoczku”. Ale na twoim miejscu leży list, zapieczętowany czerwonym lakiem. Na nim: wieża. I twoje imię – <b>{n}</b>.
+
+„Przeczytaj go później”, mruczy ślepy Gustav. „Najpierw chcę zobaczyć, jak grasz.”
+
+KNOPF
+Do szachownicy ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Pierwszy ruch
+
+GESCHICHTE
+Przesuń pionka królewskiego o dwa pola – z <b>e2</b> to <b>e4</b>. Dotknij najpierw figury, potem pola docelowego. Albo przesuń palcem.
+
+KNOPF
+Dalej ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Twoje ślady
+
+GESCHICHTE
+„Grałeś już gdzieś?” Gustav przechyla głowę. „To zdradź mi swoje nicki – poznam twoje partie, a twój cień też.”
+
+Partie możesz pobrać później w profilu, w „Moje partie”. Nawet bez konta możesz wkleić PGN lub otworzyć plik.
+
+KNOPF
+Dalej ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+Drzwi się otwierają
+
+GESCHICHTE
+Gustav się uśmiecha. „Masz dobrą rękę. A teraz – Lotte już czeka przy stoliku pod oknem.”
+
+Chowasz list. Zaprowadzi cię daleko.
+
+KNOPF
+Zacznij rozdział 1 ›

@@ -1,9 +1,9 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
-/* Prüft lernkarten/lernkarten_master.csv und gibt einzelne Karten im Importformat der App aus.
+/* Prüft inhalte/lernkarten/lernkarten_master.csv und gibt einzelne Karten im Importformat der App aus.
    node tools/lernkarten.cjs               prüfen, Fehler führen zu Exitcode 1
    node tools/lernkarten.cjs --export ID   eine Karte als JSON für den Einzelimport */
 const fs=require('node:fs'),path=require('node:path'),{Chess}=require('../src/vendor/chess.js')
-const FILE=path.join(__dirname,'../lernkarten/lernkarten_master.csv')
+const FILE=path.join(__dirname,'../inhalte/lernkarten/lernkarten_master.csv')
 const SKILLS=new Set(require('../data/skills.json').map(s=>s.id))
 const FIELDS=('card_id karteikartenversion archetype_id leitsatz min_elo max_elo st_learning_stage question_type title source skill fen moves '+
  'question explanation is_counterexample step0_prophylaxis threat_arrows target_problem_squares target_goal_squares plan_options plan_arrows '+
@@ -11,7 +11,7 @@ const FIELDS=('card_id karteikartenversion archetype_id leitsatz min_elo max_elo
 const ELO={v1_basis:[0,750],v2_polgar_quick:[750,1800],v3_strategy_dialog:[900,2100]}
 const LIMIT=140
 const TYPES=['zug_am_brett','feld_am_brett']
-const APPROVED=path.join(__dirname,'../lernkarten/freigabe.txt')
+const APPROVED=path.join(__dirname,'../inhalte/lernkarten/freigabe.txt')
 
 function parse(text){
  const rows=[];let row=[],cell='',quoted=false

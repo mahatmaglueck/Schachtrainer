@@ -1,0 +1,45 @@
+TITEL
+Dzień Grubego Swetra
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ogrzewanie zostaje wyłączone
+
+GESCHICHTE
+Dziś ogrzewanie w karczmie zostaje wyłączone – Dzień Grubego Swetra. Przez drzwi wchodzi olbrzym w swetrze grubym jak materac: Sweter-Paul, drwal z gór. „Kto marznie, grając ze mną”, mruczy, „ten nie opatulił ciepło swojego króla.”
+
+AUFTRAG
+Rozgrzej się debiutem, {n}. Rozwój, roszada – i od razu zrobi się ciepło.
+
+KNOPF
+Zagraj debiut
+
+DANACH
+Jest ci ciepło. Paul klepie krzesło naprzeciwko.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ciepło opatulony
+
+GESCHICHTE
+Paul siada, a krzesło jęczy. Erna owinęła cię szalikiem. „Opatul go”, szepcze Gustav, „zanim przyjdzie wiatr.”
+
+AUFTRAG
+Pokonaj Paula – i zrób roszadę najpóźniej w 10. ruchu. Król bez swetra się przeziębi.
+
+REGEL
+Wygrać i zrobić roszadę najpóźniej w 10. ruchu.
+
+DANACH
+Paul zdejmuje jeden ze swoich swetrów i daje ci go. Jest ogromny. Dostajesz naklejkę „Sweter”.
+
+GEGNER AM ANFANG
+No i co, ciepło opatulony?
+
+GEGNER GEWINNT
+Brrr – twój król zamarzł. W przyszłym roku weź szalik!
+
+GEGNER VERLIERT
+Ciepło i bezpiecznie. Szacunek, mały drwalu.

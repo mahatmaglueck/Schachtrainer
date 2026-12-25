@@ -1,0 +1,49 @@
+TITEL
+Kite Festival
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The broken string
+
+GESCHICHTE
+The autumn wind sweeps yellow leaves along the long road. Fridolin holds on to his monocle and reads the paper as he walks.
+
+“Special edition,” he murmurs. “At the kite festival a string snapped. The mayor’s kite flew over three villages and was last seen on top of a tower. The lesson: it all depends on the string.”
+
+“And here is a riddle,” he says. “I only walk diagonally and see only one colour all my life. My brother sees only the other. Who am I?” He folds the paper. “You will learn the answer after work.”
+
+AUFTRAG
+A pinned piece hangs like a kite on its string. Find two pins.
+
+KNOPF
+Solve two puzzles
+
+DANACH
+Fridolin nods. “Correct. It is the bishop. On the right diagonal, he holds the string.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The red kite
+
+GESCHICHTE
+On the hill Vera is flying a red kite. She is in no hurry. “The wind will hold all afternoon,” she says. “Shall we play until it drops?”
+
+AUFTRAG
+Play at least 25 moves against Vera. Hold your position as firmly as a kite string. The result is secondary.
+
+REGEL
+Play at least 25 moves.
+
+DANACH
+The wind drops, and the red kite lands gently at your feet. Vera gives it to you. You get the kite sticker.
+
+GEGNER AM ANFANG
+The wind is good. Let’s begin.
+
+GEGNER GEWINNT
+Your string snapped. It happens.
+
+GEGNER VERLIERT
+You never let go of the string. Lovely.

@@ -1,0 +1,59 @@
+TITEL
+De geduldige vesting
+
+AKT
+Akte II
+
+ORT
+de vesting
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De coach in het dal
+
+GESCHICHTE
+Het pad achter de brug voert steil omlaag het dal in, waar de mist ligt als melk in een kom. Aan het einde, voor een grijze stenen vesting, zit een man in een mosterdgele trui op een klapstoel, een potlood achter zijn oor, een notitieboek op zijn knieën.
+
+„Jij bent die van de brug”, zegt hij zonder op te kijken. „Ben fluit alleen als iemand erdoor komt. Ik ben Theo.” Hij slaat een bladzijde om. „Mira ruilt alles af tot er bijna niets meer op het bord staat. Dan wacht ze. En vroeg of laat blunder je omdat je je verveelt.”
+
+Hij wijst op twee borden waar bijna niets op staat: twee koningen, een paar pionnen. „Hier worden partijen beslist. Niet daarboven in het gewoel.”
+
+Je denkt aan Erna’s woorden, aan Gustavs toren. Theo ziet je blik. „Jij wilt helemaal naar boven, hè? Leer dan eerst hier beneden niet uit te glijden.”
+
+AUFTRAG
+Eén eindspel: de pion erdoor brengen. Mira ruilt alles af – aan het eind beslist precies zo’n stelling. Dan kloppen we aan.
+
+KNOPF
+Naar het pioneindspel
+
+DANACH
+Theo klapt zijn notitieboek dicht. „Goed. En onthoud: verveling is haar sterkste stuk.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Voor de poort
+
+GESCHICHTE
+De poort gaat krakend open. Erachter staat Mira, een groot rond houten schild aan haar arm, haar bruine vlecht over haar schouder. „Ik heb geen haast”, zegt ze kalm. „Jij wel?”
+
+Jullie spelen op de binnenplaats. Ze ruilt paard tegen paard, loper tegen loper. De mist kruipt over de muren. Theo zit aan de kant en schrijft niets op. Dat is de eerste keer.
+
+AUFTRAG
+Word niet zenuwachtig. Elke ruil is een vraag: wie staat er daarna beter?
+
+DANACH
+Mira laat haar schild zakken. „Je was geduldiger dan ik. Dat gebeurt zelden.” Ze wijst naar de bergen. „Kai wacht op de Donderpas. En Kai is alles behalve geduldig.” Theo staat op en klapt zijn stoel in. „Ik ga met je mee. Niemand gaat alleen over de pas.”
+
+BELOHNUNG
+Vestingbreker
+
+GEGNER AM ANFANG
+Ik heb geen haast. Jij wel?
+
+GEGNER GEWINNT
+Geduld wint van haast. De vesting blijft dicht.
+
+GEGNER VERLIERT
+Je was geduldiger dan ik. De poort is open.

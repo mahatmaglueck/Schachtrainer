@@ -1,0 +1,10 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[lauf-2]
+kasimir: [playfully] Heute ohne Matt!
+erzaehler: ruft jemand.
+kasimir: Wer sein Ziel erreicht, gewinnt.
+erzaehler: Schnell räumt ihr die übrigen Figuren vom Brett.
+
+[lauf-say]
+erzaehler: Beide Könige wollen auf die andere Seite. Wer zuerst die letzte Reihe erreicht, gewinnt. Nebeneinander stehen dürfen Könige nie.

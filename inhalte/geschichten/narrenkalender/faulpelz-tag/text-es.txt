@@ -1,0 +1,36 @@
+TITEL
+Día del perezoso
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La hamaca
+
+GESCHICHTE
+Gustav está tumbado en una hamaca delante de la taberna. «Día del perezoso», murmura. «Resuelve unos cuantos mates en uno. Hoy está prohibido trabajar más».
+
+AUFTRAG
+Tres mates en uno. Una jugada, listo, hamaca.
+
+KNOPF
+Resolver tres problemas
+
+DANACH
+Gustav ronca satisfecho.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Acabar pronto
+
+GESCHICHTE
+Mira ha traído una tumbona. «Hoy quiero acabar pronto», dice. «¿Tú también?»
+
+AUFTRAG
+Gana a Mira en 30 jugadas como máximo. Y luego, a la hamaca.
+
+REGEL
+Ganar en 30 jugadas como máximo.
+
+DANACH
+Mira bosteza. «¿Ya está? Perfecto». Recibes la pegatina del perezoso.

@@ -1,0 +1,7 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[wache-1]
+erna: [warmly] Von meiner Bank aus sehe ich das ganze Dorf.
+
+[wache-say]
+erzaehler: Mit wenigen Figuren alles bewachen

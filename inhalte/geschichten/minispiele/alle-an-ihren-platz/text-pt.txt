@@ -1,0 +1,11 @@
+TITEL
+Cada uma no seu lugar
+
+GEGNER ZUR BEGRÜSSUNG
+Ordem no tabuleiro, ordem na cabeça.
+
+REGEL
+Leva cada peça à casa com o seu símbolo. Usa o mínimo de lances.
+
+TIPP
+Às vezes uma peça tem de se desviar primeiro.

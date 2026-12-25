@@ -1,0 +1,11 @@
+TITEL
+Springerreise
+
+GEGNER ZUR BEGRÜSSUNG
+Mein Großvater ist so einmal ums ganze Dorf geritten.
+
+REGEL
+Zieh mit dem Springer über das Feld und betritt jedes genau einmal. Wo du warst, darfst du nicht mehr hin.
+
+TIPP
+Geh zuerst dorthin, wo es nur noch wenige Auswege gibt.

@@ -1,0 +1,59 @@
+TITEL
+Il Ponte dei Gambetti
+
+AKT
+Atto II
+
+ORT
+il ponte
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Il guardiano del ponte
+
+GESCHICHTE
+Il bosco è più fitto di quanto sembrasse dal villaggio. Dopo mezza giornata il sentiero finisce di colpo davanti a una gola. Un vecchio ponte di legno ondeggia al vento. Davanti c’è un ragazzo con i capelli biondi arruffati, un gilet rosso e una spada di legno sulla spalla.
+
+«Alt!» grida. «Sono Ben, e questo è il mio ponte. Chi vuole passare deve resistere al mio attacco.» Sorride. «Finora non ci è riuscito nessuno.»
+
+Infili la mano in tasca. Accanto al pedone di Gustav fruscia un biglietto che Erna ti ha messo di nascosto: «Chi attacca con impeto lascia aperta la porta di dietro. Prima difenditi, piccolo. Poi contrattacca.»
+
+Ben ti ha osservato. «Cos’hai lì? Un portafortuna?» Metti via in fretta il pedone. «Solo un pedone.» – «I pedoni», dice Ben con disprezzo, «io li sacrifico a colazione.»
+
+AUFTRAG
+Due problemi, tesoro. A Ben piace minacciare – e gli piace regalare. Chi vede entrambe le cose non cade dal ponte.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+Ben fa roteare la spada di legno. «Ti sei allenato? Bene. Almeno sarà emozionante.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Assalto al ponte
+
+GESCHICHTE
+Ben appoggia una scacchiera in mezzo alle assi. Sotto di voi scroscia il fiume. «Sacrifico quello che voglio», dice. «Pedoni, cavalli, non importa. Basta che il tuo re vacilli.»
+
+Il ponte oscilla un po’ di più a ogni sua mossa. Senti il pedone di legno attraverso la stoffa, contro la gamba. Prima regola: fuori i pezzi. Seconda regola: re al sicuro.
+
+AUFTRAG
+Accetta i suoi regali se non costano nulla – e poi chiudi la porta.
+
+DANACH
+Ben si siede sulle assi e ride. «Hai resistito al mio attacco! Rispetto.» Fischia con le dita, e dall’altra parte della gola risponde un fischio. «Era Theo, giù nella valle. Allena tutti quelli che vogliono arrivare alla fortezza di Mira. Digli che ti manda Ben – così non dovrai dimostrare niente prima.»
+
+BELOHNUNG
+Attraversaponti
+
+GEGNER AM ANFANG
+Alt! Passa sul mio ponte solo chi sopravvive al mio attacco!
+
+GEGNER GEWINNT
+E giù dal ponte! Forse la prossima volta.
+
+GEGNER VERLIERT
+Hai resistito al mio attacco?! Va bene – passa.

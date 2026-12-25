@@ -1,0 +1,32 @@
+TITEL
+Roi de la colline
+
+ORT
+La forteresse patiente
+
+GEGNER ZUR BEGRÜSSUNG
+Le centre appartient à qui sait attendre.
+
+EINLEITUNG
+Dans le brouillard, tu vois quatre pierres claires dans la cour du château. Mira essuie la rosée de l’une d’elles avec sa manche. « C’est ici que le soleil a brillé en premier. »
+
+Elle prend son roi dans la main. « Le mien aime aussi la chaleur. »
+
+AUFTRAG
+Amène ton roi en sécurité sur d4, e4, d5 ou e5. Le mat gagne aussi.
+
+REGEL
+Échecs normaux – mais tu gagnes aussi quand ton roi atteint sans danger l’une des quatre cases centrales d4, e4, d5 ou e5.
+
+TIPP
+Vérifie d’abord quelles cases Mira attaque. Laisse tes pièces sécuriser le chemin.
+
+WEITERE TIPPS
+Occupe le centre avec des pions et des cavaliers – le roi adverse ne pourra pas y aller.
+
+Ton roi a besoin d’escorte : développe d’abord tes pièces, puis avance.
+
+Surveille le roi adverse – lui aussi peut monter sur la colline.
+
+LERNZIEL
+Le centre, l’activité du roi, contrôler des cases

@@ -1,0 +1,57 @@
+TITEL
+La lunga strada
+
+AKT
+Atto II
+
+ORT
+la lunga strada
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La viandante
+
+GESCHICHTE
+Oltre la grotta comincia un viale infinito di pioppi. In fondo, minuscola, vedi per la prima volta la torre. È più nera di come l’ha descritta Gustav.
+
+Su una pietra miliare siede una giovane donna con un caschetto scuro e una giacca da escursione verde oliva, una mappa sulle ginocchia, una bussola a una catenella. «Sono Vera», dice. «Faccio ogni giorno la strada fino alla torre. Non ho mai corso.»
+
+Fridolin si schiarisce la voce. «Vera non vince con un colpo, ma con cento piccoli passi. Conosce davvero le sue aperture? O solo più o meno?»
+
+AUFTRAG
+Vera apre con il gambetto di donna. Giochi le prime tre mosse con il Nero senza aiuto.
+
+KNOPF
+Al Gambetto di donna
+
+DANACH
+Vera ripiega la mappa. «Ben preparato. Allora facciamo un tratto di strada insieme.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Cento piccoli passi
+
+GESCHICHTE
+Sotto l’ultimo pioppo Vera posa una scacchiera su un ceppo. Il sole della sera allunga le ombre. «Non gioco per le trappole», dice. «Gioco per le buone case. Alla fine semplicemente non te ne resta nessuna.»
+
+Il suo orologio ticchetta accanto a te. Dietro di lei, più vicina che mai, la torre nera si alza verso il cielo.
+
+AUFTRAG
+Fai un piano. E poi un altro. Chi non ha un piano appartiene a Vera.
+
+DANACH
+Vera sorride e ti mette in mano la bussola. «Non ti serve più – ma prendila lo stesso.» Fridolin si congeda con un breve inchino. «Da qui conta solo ciò che ha imparato.» Al portone della torre aspetta qualcuno in un cappotto blu scuro – con una lettera in mano.
+
+BELOHNUNG
+Esploratore
+
+GEGNER AM ANFANG
+Non gioco per le trappole. Gioco per le buone case.
+
+GEGNER GEWINNT
+Cento piccoli passi – e non avevi più buone case.
+
+GEGNER VERLIERT
+Trovi la tua strada. Prendi comunque la mia bussola.

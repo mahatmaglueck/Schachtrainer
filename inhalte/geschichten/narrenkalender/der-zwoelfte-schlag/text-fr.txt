@@ -1,0 +1,49 @@
+TITEL
+Le douzième coup
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+L’horloge qui s’est trompée
+
+GESCHICHTE
+Theo secoue la neige de son bonnet et pose le Messager de Pionville sur la table de Gustav. « Édition spéciale ! », lance-t-il. « L’horloge de la tour s’est trompée en comptant. »
+
+« Lors de la répétition pour la Saint-Sylvestre, l’horloge du village n’a sonné que onze fois. Elle a oublié le douzième coup. Depuis hier, le maire attend devant elle avec un verre de jus de pomme. Qui aidera la vieille année à bien finir ? »
+
+Tout en bas se trouve une devinette : « Je suis le plus petit et ne recule jamais. Quand j’arrive au but, je deviens soudain très grand. Qui suis-je ? » Theo sourit. « Je te donnerai la réponse après l’entraînement. »
+
+AUFTRAG
+Une bonne fin demande un dernier coup précis. Trouve deux fois le mat.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+« C’est le pion », dit Theo. « Il ne recule jamais, et au bout du voyage il devient une dame. » Dehors, l’horloge de la tour grince.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Le dernier coup de cloche
+
+GESCHICHTE
+Ben est tout en haut du clocher et tient la corde de la cloche. « Le dernier coup, c’est moi qui le sonne ! », crie-t-il. « Sauf si tu me bats avant la fin de l’année. »
+
+AUFTRAG
+Bats Ben en 35 coups au maximum. La vieille année n’attend pas.
+
+REGEL
+Gagner en 35 coups au maximum.
+
+DANACH
+Ben te fait une place, et vous sonnez ensemble. Douze ! Tout le village applaudit, et le maire boit enfin son jus de pomme. Tu reçois l’autocollant de la cloche.
+
+GEGNER AM ANFANG
+L’horloge a sonné onze fois. Le douzième coup est pour moi !
+
+GEGNER GEWINNT
+Dong ! C’était mon coup.
+
+GEGNER VERLIERT
+Bon, on sonne ensemble. Mais c’est moi qui compte !

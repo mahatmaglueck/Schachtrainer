@@ -1,0 +1,42 @@
+TITEL
+Giornata del parlare come un pirata
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ohoi, marinaio d’acqua dolce!
+
+GESCHICHTE
+Sullo stagno del paese dondola una zattera con la bandiera del teschio. Un uomo con la gamba di legno grida: «Ohoi! Capitan Gambastorta! Abbordo ogni scacchiera e saccheggio ogni pezzo!» Theo sospira: «Gioca solo gambetti. Impara dove sono le forchette».
+
+AUFTRAG
+Trova due forchette. Un pirata lascia sempre qualcosa scoperto.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+«Arrr», dice Theo. Lo guardi. Fa finta di non aver detto niente.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+All’arrembaggio!
+
+GESCHICHTE
+Gambastorta dispone i pezzi su una botte. «Chi perde lava il ponte!»
+
+AUFTRAG
+Batti il capitano. Prendi pure i suoi pedoni di gambetto – ma continua a svilupparti.
+
+DANACH
+Gambastorta lava il ponte imprecando. Ricevi l’adesivo del pirata.
+
+GEGNER AM ANFANG
+Arrr! Pronti all’arrembaggio!
+
+GEGNER GEWINNT
+Oh-oh! Nella scialuppa, marinaio d’acqua dolce!
+
+GEGNER VERLIERT
+Per la mia gamba di legno … sei un vero lupo di mare!

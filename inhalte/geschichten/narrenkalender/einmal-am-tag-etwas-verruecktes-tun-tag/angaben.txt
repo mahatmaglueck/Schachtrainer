@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: narr
+ZEICHEN: 🤹
+FARBEN: indigo77, indigo36
+BEGINN: 29. März
+NEUE FIGUR: ja
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nv1
+LEHRER: fridolin
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: mateIn1, fork
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nv2
+LEHRER: fridolin
+AUFGABE: Duell
+GEGNER: kasi
+ZIEL: gewinnen

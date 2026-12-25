@@ -1,0 +1,32 @@
+TITEL
+Scacchi con i dadi
+
+ORT
+Ponte dei Gambetti
+
+GEGNER ZUR BEGRÜSSUNG
+Dammi il dado! Un cavaliere accetta ogni lancio con dignità.
+
+EINLEITUNG
+Un dado di legno rimbalza sulle assi. Ben lo afferra con l’elmo. «Salvo! Un cavaliere non lascia cadere un dado nel burrone.»
+
+Solleva l’elmo. «Un tre! Tocca al mio alfiere. E proprio a lui un pedone sbarra la strada.»
+
+AUFTRAG
+Muovi il pezzo uscito al dado e dai scacco matto a Ben. Se non può muovere, salti il turno. Sotto scacco puoi salvarti con qualsiasi mossa legale.
+
+REGEL
+Prima di ogni mossa si tira il dado: 1 pedone, 2 cavallo, 3 alfiere, 4 torre, 5 donna, 6 re. Muovi quel pezzo. Se non puoi, salti il turno. Sotto scacco puoi muovere qualsiasi pezzo. Vince lo scacco matto.
+
+TIPP
+Libera presto la strada ad alfieri e donna. Così potrai sfruttare più lanci.
+
+WEITERE TIPPS
+Apri presto le linee per alfieri e donna – altrimenti molti lanci vanno sprecati.
+
+Non lasciare pezzi indifesi: l’avversario potrebbe tirare proprio il pezzo che può catturare.
+
+Dare scacco conviene due volte: l’avversario deve difendersi, qualunque cosa tiri.
+
+LERNZIEL
+Come muove ogni pezzo, cogliere le occasioni

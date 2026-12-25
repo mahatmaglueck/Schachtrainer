@@ -1,0 +1,23 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nq1-1]
+erzaehler: Gustav reißt ein Blatt vom Kalender:
+gustav: [amused] Tag des Quietscheentchens.
+erzaehler: Kaum gesagt, quietscht es am Fenstertisch. Lotte hat sämtliche Figuren gegen Gummienten getauscht – und ist mächtig stolz darauf.
+
+[nq1-out]
+erzaehler: Erna nickt.
+erna: [chuckles] Jetzt weißt du, wo die Enten schwimmen.
+
+[nq1-say]
+erna: [warmly] Enten schwimmen gern ungeschützt herum, Kind. Such zweimal die, die keiner bewacht.
+
+[nq2-1]
+erzaehler: Lotte drückt auf ihre Dame-Ente. QUIETSCH.
+lotte: [excited] Wer mehr Enten fängt, gewinnt!
+
+[nq2-out]
+erzaehler: Lotte quietscht beleidigt mit allen Enten gleichzeitig. Du bekommst den Quietsch-Sticker.
+
+[nq2-say]
+erna: Gewinn gegen Lotte und fang dabei mindestens vier Enten – also vier Schlagzüge.

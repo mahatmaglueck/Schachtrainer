@@ -246,7 +246,7 @@ Object.assign(
         t: 'kn.' + id + '.t',
         line: 'kn.' + id + '.line',
         place: ['Bauernhain', 'Bauernhain'],
-        story: ['kn.story'],
+        story: ['kn.' + id + '.story'],
         task: 'mini.' + id,
         tip: 'kn.' + id + '.tip',
         r: 'kn.' + id + '.r',

@@ -8,34 +8,25 @@ const HJP = { i: 0, el: null, g: null, sel: null, run: 'all' };
 function hjProT(de, en) {
   return HJ_DE() ? de : trRaw(en);
 }
+// Die erzählten Szenen stehen in inhalte/geschichten/prolog/, die Führung durch die App hier.
+function hjProTeil(k) {
+  const s = GESCHICHTEN.prolog.find(x => x.k === k),
+    name = t => t.replaceAll('{n}', esc(hjName()));
+  return {
+    t: hjProT(s.t, s.t_en),
+    p: s.story.map((x, i) => name(hjProT(x, s.story_en[i]))),
+    btn: hjProT(s.goT, s.goT_en),
+  };
+}
 function hjProAll() {
-  const n = esc(hjName());
   return [
     {
       img: 'prolog',
-      t: hjProT('Der Brief', 'The letter'),
-      p: [
-        hjProT(
-          `Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. Und dein Name – <b>${n}</b>.`,
-          `An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – <b>${n}</b>.`,
-        ),
-        hjProT(
-          '„Lies ihn ruhig später“, brummt der blinde Gustav. „Erst will ich sehen, wie du ziehst.“',
-          '“Read it later,” grumbles blind Gustav. “First I want to see how you move.”',
-        ),
-      ],
-      btn: hjProT('Zum Brett ›', 'To the board ›'),
+      ...hjProTeil('pro1'),
     },
     {
       board: true,
-      t: hjProT('Der erste Zug', 'The first move'),
-      p: [
-        hjProT(
-          'Zieh deinen Königsbauern zwei Felder nach vorn – von <b>e2</b> nach <b>e4</b>. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.',
-          'Move your king’s pawn two squares – from <b>e2</b> to <b>e4</b>. Tap the piece, then the target square. Or slide it with your finger.',
-        ),
-      ],
-      btn: hjProT('Weiter ›', 'Next ›'),
+      ...hjProTeil('pro2'),
     },
     {
       spot: '#sw',
@@ -81,34 +72,12 @@ function hjProAll() {
     },
     {
       acc: true,
-      t: hjProT('Deine Spuren', 'Your tracks'),
-      p: [
-        hjProT(
-          '„Hast du schon irgendwo gespielt?“ Gustav legt den Kopf schief. „Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.“',
-          '“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”',
-        ),
-        hjProT(
-          'Du kannst deine Partien später im Profil unter „Meine Partien“ holen. Auch ohne Konto kannst du eine PGN einfügen oder eine Datei öffnen.',
-          'You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.',
-        ),
-      ],
-      btn: hjProT('Weiter ›', 'Next ›'),
+      ...hjProTeil('pro5'),
       later: hjProT('Später', 'Later'),
     },
     {
       img: 'dorf1',
-      t: hjProT('Die Tür geht auf', 'The door opens'),
-      p: [
-        hjProT(
-          'Gustav lächelt. „Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.“',
-          'Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”',
-        ),
-        hjProT(
-          'Den Brief steckst du ein. Er wird dich noch weit führen.',
-          'You pocket the letter. It will take you far.',
-        ),
-      ],
-      btn: hjProT('Kapitel 1 beginnen ›', 'Begin chapter 1 ›'),
+      ...hjProTeil('pro6'),
       fin: true,
     },
   ];

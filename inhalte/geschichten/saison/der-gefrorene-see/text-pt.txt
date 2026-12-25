@@ -1,0 +1,51 @@
+TITEL
+O lago congelado
+
+ORT
+o lago congelado
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Gelo no lago
+
+GESCHICHTE
+O inverno chegou a Vila Peão. Os telhados usam grossos gorros de neve, e o lago na beira da aldeia está tão congelado que as crianças patinam nele.
+
+Uma noite surge um tabuleiro no meio do gelo – todo esculpido em gelo, as peças brilham à luz das lanternas. Ao lado, uma jovem de casaco azul-claro, com cristais de gelo no cabelo. “Eu sou a Frostine”, exclama. “Só venho quando o lago congela. E só jogo contra os melhores.”
+
+Gustav aperta o cachecol. “No gelo se escorrega fácil, {n}. A Frostine está esperando exatamente isso. Aqueça-se – com tática.”
+
+AUFTRAG
+Dois desafios para aquecer. Frostine não perdoa nenhuma peça desprotegida – no gelo cada passo conta.
+
+KNOPF
+Resolver dois desafios
+
+DANACH
+Seus dedos estão quentes, o olhar está claro. Frostine acena para você entrar no gelo.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Xadrez no gelo
+
+GESCHICHTE
+O gelo range baixinho sob seus pés. Frostine coloca a última peça; a respiração forma pequenas nuvens. “Quem erra no gelo”, diz ela, “escorrega até a margem.”
+
+Meia aldeia está na margem, enrolada em cobertores. Gustav ergue a lanterna.
+
+AUFTRAG
+Devagar, {n}. Não escorregue – primeiro olhe, depois jogue.
+
+DANACH
+Frostine ri, e suas peças derretem em pequenas poças. “Você se firma bem no gelo. No próximo inverno eu volto – mais forte.” Ela lhe dá um cristal de gelo que nunca derrete.
+
+GEGNER AM ANFANG
+Quem erra no gelo escorrega até a margem!
+
+GEGNER GEWINNT
+Escorregou! Volte quando estiver com o pé firme.
+
+GEGNER VERLIERT
+Você se firma bem no gelo. No próximo inverno eu volto – mais forte!

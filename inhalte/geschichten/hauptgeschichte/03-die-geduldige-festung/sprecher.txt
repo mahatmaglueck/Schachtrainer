@@ -1,0 +1,46 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[fes1-1]
+erzaehler: Der Pfad hinter der Brücke führt steil hinab ins Tal, wo der Nebel liegt wie Milch in einer Schüssel. Am Ende des Pfads, vor einer grauen Steinfestung, sitzt ein Mann im senfgelben Pullover auf einem Klappstuhl, den Bleistift hinterm Ohr, ein Notizbuch auf den Knien.
+
+[fes1-2]
+theo: [dryly] Du bist der von der Brücke,
+erzaehler: sagt er, ohne aufzusehen.
+theo: Ben pfeift nur, wenn jemand durchgekommen ist. Ich bin Theo.
+erzaehler: Er blättert eine Seite um.
+theo: Mira tauscht alles ab, bis kaum noch etwas auf dem Brett steht. Dann wartet sie. Und irgendwann machst du einen Fehler, weil dir langweilig ist.
+
+[fes1-3]
+erzaehler: Er zeigt auf zwei Bretter, auf denen fast nichts steht: zwei Könige, ein paar Bauern.
+theo: [calmly] Hier wird entschieden, wer gewinnt. Nicht oben im Getümmel.
+
+[fes1-4]
+erzaehler: Du denkst an Ernas Worte, an Gustavs Turm. Theo bemerkt den Blick.
+theo: [knowingly] Du willst ganz nach oben, was? Dann lern zuerst, unten nicht auszurutschen.
+
+[fes1-out]
+erzaehler: Theo klappt sein Notizbuch zu.
+theo: Gut. [dryly] Und denk dran: Langeweile ist ihre stärkste Figur.
+
+[fes1-say]
+theo: Ein Endspiel: Bring den Bauern durch. Mira tauscht alles ab – am Ende entscheidet genau so eine Stellung. Dann klopfen wir an.
+
+[fes2-1]
+erzaehler: Das Tor öffnet sich knarrend. Mira steht dahinter, ein großer runder Holzschild an ihrem Arm, der braune Zopf über der Schulter.
+mira: [calmly, slowly] Ich habe keine Eile,
+erzaehler: sagt sie ruhig.
+mira: Du?
+
+[fes2-2]
+erzaehler: Ihr spielt im Innenhof. Sie tauscht Springer gegen Springer, Läufer gegen Läufer. Der Nebel kriecht über die Mauern. Theo sitzt am Rand und schreibt nicht mit. Das ist das erste Mal.
+
+[fes2-out]
+erzaehler: Mira senkt ihren Schild.
+mira: Du warst geduldiger als ich. Das passiert selten.
+erzaehler: Sie zeigt auf die Berge.
+mira: Am Donnerpass wartet Kai. Und Kai ist alles, nur nicht geduldig.
+erzaehler: Theo steht auf und klappt den Stuhl zusammen.
+theo: [warmly] Ich komm mit. Den Pass geht man nicht allein.
+
+[fes2-say]
+theo: [calmly] Nicht nervös werden. Jeder Tausch ist eine Frage: Wer steht danach besser?

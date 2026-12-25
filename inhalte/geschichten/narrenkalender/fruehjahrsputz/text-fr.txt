@@ -1,0 +1,49 @@
+TITEL
+Grand ménage de printemps
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ouvrez les fenêtres !
+
+GESCHICHTE
+Le printemps est arrivé pendant la nuit. Erna ouvre en grand toutes les fenêtres de l’auberge et déplie le Messager de Pionville si vivement que la poussière s’envole.
+
+« Édition spéciale », lit-elle. « Grand ménage de printemps ! Deux fous sont restés tout l’hiver sur leur case et commencent à se couvrir de mousse. Un cavalier a été retrouvé endormi dans le placard à balais. Toutes les pièces sont priées de sortir immédiatement au grand air. »
+
+À côté se trouve une devinette : « À chaque pas, je change de couleur, et je saute par-dessus toutes les clôtures. Qui suis-je ? » Erna fait un clin d’œil. « D’abord on nettoie, mon enfant. Ensuite on devine. »
+
+AUFTRAG
+Une ouverture, mon trésor. Sors toutes les pièces qui sont encore dans le placard.
+
+KNOPF
+Jouer une ouverture
+
+DANACH
+Les fenêtres sont ouvertes, les pièces sont dehors. « C’était le cavalier », révèle Erna. « Lui non plus n’aime pas rester dans le placard. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Tout le monde dehors
+
+GESCHICHTE
+Mira est appuyée contre la clôture, son bouclier tout juste poli. « J’aime attendre », dit-elle. « Mais au printemps, j’attends dehors. » Erna te met un balai dans la main.
+
+AUFTRAG
+Joue contre Mira et sors les deux cavaliers et les deux fous avant la fin du 12e coup. Le résultat n’a pas d’importance, mon enfant.
+
+REGEL
+Développer les deux cavaliers et les deux fous en 12 coups.
+
+DANACH
+Plus un grain de poussière sur l’échiquier. Mira hoche lentement la tête. « C’est plus joli comme ça. » Tu reçois l’autocollant du printemps.
+
+GEGNER AM ANFANG
+J’ai attendu tout l’hiver. Pas aujourd’hui.
+
+GEGNER GEWINNT
+Tes pièces dormaient encore.
+
+GEGNER VERLIERT
+Bien aéré. Respect.

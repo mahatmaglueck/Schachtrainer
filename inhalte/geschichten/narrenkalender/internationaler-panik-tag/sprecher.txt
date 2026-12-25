@@ -1,0 +1,24 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nn1-1]
+erzaehler: Theo hängt ein Schild an die Hüttentür:
+theo: [dryly] Heute ist Panik-Tag. Hier nicht.
+erzaehler: Drinnen wartet Kai mit der Schachuhr.
+
+[nn1-out]
+erzaehler: Theo klopft dir auf die Schulter.
+theo: [calmly] Ruhig bleiben. Jetzt kommt Kai.
+
+[nn1-say]
+theo: Wenn es brennt: erst atmen, dann verteidigen. Drei Verteidigungsaufgaben.
+
+[nn2-1]
+erzaehler: Kai stellt die Uhr auf drei Minuten.
+kai: Panik?
+erzaehler: grinst er.
+
+[nn2-out]
+erzaehler: Du hast nicht in Panik gespielt. Kai nickt anerkennend. Du bekommst den Ruhe-Sticker.
+
+[nn2-say]
+theo: Eine Blitzpartie gegen Kai, 3 Minuten plus 2 Sekunden. Spiel sie einfach zu Ende – keine Panik.

@@ -1,0 +1,23 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[heim1-1]
+erzaehler: [warmly] Als du über den letzten Hügel kommst, läuten in Bauernhain die Glocken. Lotte rennt dir entgegen und fragt schon von Weitem, wie der Turm von innen aussieht. Erna wischt sich die Hände an der Schürze ab.
+
+[heim1-2]
+erzaehler: Gustav steht vor dem Wirtshaus, als hätte er die ganze Zeit dort gewartet.
+gustav: [warmly] Ich hab dich schon am Schritt erkannt,
+erzaehler: sagt er.
+gustav: Du gehst jetzt anders.
+
+[heim1-3]
+erzaehler: Du legst ihm den Holzbauern in die Hand. Seine Finger finden die Kerbe sofort. Er sagt nichts. Aber am Abend, zum ersten Mal seit vierzig Jahren, setzt sich Gustav an einen der Holztische und sagt:
+gustav: [cheerfully] Wer spielt gegen mich?
+
+[heim1-4]
+erzaehler: Und neben dir sitzen die Kinder des Dorfes und fragen, wie man eine Gabel sieht, bevor sie kommt. Jetzt bist du der Mentor. Fordere andere aus deiner Cloud heraus – und gib weiter, was du gelernt hast.
+
+[heim1-out]
+erzaehler: [warmly] Die Reise ist zu Ende – vorerst. Man erzählt sich, dass die alten Gegner geübt haben und stärker geworden sind. Und dass Gustav seitdem jeden Abend spielt. Sie alle warten auf eine zweite Reise …
+
+[heim1-say]
+gustav: [warmly] Jeder Meister war mal Schüler. Und jeder gute Meister hat einen Schüler.

@@ -1,0 +1,14 @@
+TITEL
+Wie zit waar?
+
+GEGNER ZUR BEGRÜSSUNG
+Ik heb ze goed verstopt. Maar niet té goed.
+
+EINLEITUNG
+Oma Erna schuift je een leeg bord toe. “Vandaag heb je geen snelle vingers nodig, {n}, alleen goede ogen. Neem de tijd.”
+
+REGEL
+Er zijn stukken verborgen: {l}. Tik een veld aan: het getal zegt hoeveel stukken het aanvallen. Vind ze allemaal met weinig vragen.
+
+TIPP
+Een nul helpt ook: daar valt niemand aan.

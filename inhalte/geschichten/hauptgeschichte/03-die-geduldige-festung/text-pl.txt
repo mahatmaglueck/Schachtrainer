@@ -1,0 +1,59 @@
+TITEL
+Cierpliwa twierdza
+
+AKT
+Akt II
+
+ORT
+twierdza
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Trener w dolinie
+
+GESCHICHTE
+Ścieżka za mostem prowadzi stromo w dół, do doliny, gdzie mgła leży jak mleko w misce. Na jej końcu, przed szarą kamienną twierdzą, na składanym krzesełku siedzi mężczyzna w musztardowym swetrze, z ołówkiem za uchem i notesem na kolanach.
+
+„Ty jesteś tym z mostu,” mówi, nie podnosząc wzroku. „Ben gwiżdże tylko wtedy, gdy ktoś przejdzie. Jestem Theo.” Przewraca stronę. „Mira wymienia wszystko, aż na szachownicy prawie nic nie zostaje. Potem czeka. A prędzej czy później robisz podstawkę, bo się nudzisz.”
+
+Wskazuje dwie szachownice, na których prawie nic nie ma: dwa króle, kilka pionków. „Tu rozstrzygają się partie. Nie tam w górze, w tym zamieszaniu.”
+
+Myślisz o słowach Erny, o wieży Gustava. Theo zauważa twoje spojrzenie. „Chcesz dojść na samą górę, co? To najpierw naucz się nie poślizgnąć tutaj na dole.”
+
+AUFTRAG
+Jedna końcówka: przeprowadź pionka. Mira wymienia wszystko – na końcu decyduje właśnie taka pozycja. Potem pukamy.
+
+KNOPF
+Do końcówki pionkowej
+
+DANACH
+Theo zamyka notes. „Dobrze. I pamiętaj: nuda to jej najsilniejsza figura.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Przy bramie
+
+GESCHICHTE
+Brama otwiera się ze skrzypieniem. Za nią stoi Mira, z dużą okrągłą drewnianą tarczą na ramieniu i brązowym warkoczem przerzuconym przez ramię. „Nigdzie mi się nie spieszy,” mówi spokojnie. „A tobie?”
+
+Gracie na dziedzińcu. Wymienia skoczka za skoczka, gońca za gońca. Mgła pełznie przez mury. Theo siedzi z boku i nic nie notuje. To pierwszy raz.
+
+AUFTRAG
+Nie denerwuj się. Każda wymiana to pytanie: kto potem stoi lepiej?
+
+DANACH
+Mira opuszcza tarczę. „Byłeś cierpliwszy niż ja. To rzadko się zdarza.” Wskazuje góry. „Kai czeka na Przełęczy Gromów. A Kai jest wszystkim, tylko nie cierpliwym.” Theo wstaje i składa krzesełko. „Idę z tobą. Nikt nie przechodzi przełęczy sam.”
+
+BELOHNUNG
+Burzyciel twierdz
+
+GEGNER AM ANFANG
+Nigdzie mi się nie spieszy. A tobie?
+
+GEGNER GEWINNT
+Cierpliwość wygrywa z pośpiechem. Twierdza zostaje zamknięta.
+
+GEGNER VERLIERT
+Byłeś cierpliwszy niż ja. Brama jest otwarta.

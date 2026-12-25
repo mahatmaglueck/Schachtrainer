@@ -1,0 +1,61 @@
+TITEL
+La tormenta
+
+AKT
+Acto II
+
+ORT
+el paso del Trueno
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La cabaña del paso
+
+GESCHICHTE
+Durante tres días subís, Theo delante, tú detrás. Por las noches, junto al fuego, habla de alumnos que llegaron lejos – y de uno que nunca olvidó: un joven de un pueblo llamado Peonilla, que hace cuarenta años pasó una noche aquí arriba. No dices nada. El peón de madera del bolsillo pesa de pronto.
+
+En el paso del Trueno hay una cabaña de madera con un letrero desgastado sobre la puerta: «Club de ajedrez Tormenta de la Cumbre». Dentro huele a café y a tiza. Theo cuelga en la pared una pizarra llena de flechas y diagramas.
+
+«Kai», dice, «es el rayo del paso del Trueno. No gana por paciencia. Gana en un solo instante – con una horquilla, una clavada, un golpe que no ves venir.»
+
+Da la vuelta a la pizarra. «Vamos a entrenar justo ese instante. Hasta que lo veas antes de que llegue.»
+
+AUFTRAG
+Dos acertijos rápidos. Kai vive de horquillas y clavadas – encuéntralas antes que él. No adivines: primero jaques, capturas y amenazas.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+Theo cierra el cuaderno. «Bien. Mañana llega la tormenta. A Kai le encantan las tormentas.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+El rayo del paso del Trueno
+
+GESCHICHTE
+El cielo está negro cuando llegas a lo alto del paso. Sobre una roca plana hay un tablero y, al lado, un reloj de ajedrez. Kai se apoya en ella, con su capa gris tormenta sobre los hombros.
+
+«Así que tú eres el del pueblo.» Un relámpago cruza la cresta. «Diez minutos. Quien parpadee primero, pierde.»
+
+Retumba el trueno. Kai pulsa el reloj.
+
+AUFTRAG
+En cada jugada suya comprueba: ¿qué amenaza? Solo entonces mueves.
+
+DANACH
+Cuando la lluvia amaina, Kai tumba su rey. «Te he subestimado», murmura. Luego señala al oeste. «El camino a la torre pasa por debajo de la montaña.» Theo se queda en la cabaña. «Yo no sigo. Allí abajo necesitas a alguien que mire con más detalle que yo. Pregunta por Fridolin en la vieja biblioteca. Y no te asustes – es exactamente tan amable como parece.»
+
+BELOHNUNG
+Aspirante
+
+GEGNER AM ANFANG
+Diez minutos. Quien parpadee primero, pierde.
+
+GEGNER GEWINNT
+El rayo cae cuando no miras.
+
+GEGNER VERLIERT
+Te he subestimado. El paso es tuyo.

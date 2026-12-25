@@ -1,0 +1,44 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[ny1-ton]
+ton: 7 Bees humming in a quiet summer garden, a tiny animal snoring softly and cutely close by
+
+[ny1-1]
+erzaehler: Im Garten des Wirtshauses summen die Bienen. Auf Gustavs Brett liegt ein kleines graues Tier, genau dort, wo der König stehen sollte, und schnarcht.
+gustav: [whispering] Ein Siebenschläfer,
+erzaehler: flüstert Gustav.
+
+[ny1-2]
+lotte: [excited] Extrablatt,
+erzaehler: liest Lotte vor.
+lotte: [excited] Scheint heute die Sonne, bleibt es sieben Wochen schön. Regnet es heute, regnet es sieben Wochen. So sagen es die Alten. Bitte weckt den Siebenschläfer nicht, er hat das Wetter in der Pfote!
+
+[ny1-3]
+erzaehler: Darunter steht ein Rätsel:
+lotte: [mysteriously] Alle passen auf mich auf. Am Anfang verstecke ich mich, am Schluss werde ich gebraucht. Wer bin ich?
+erzaehler: Gustav schmunzelt.
+gustav: [amused] Das löst du am besten mit einem Endspiel.
+
+[ny1-out]
+erzaehler: Das graue Tier gähnt, streckt sich und trottet vom Brett.
+gustav: [warmly] Es ist der König,
+erzaehler: sagt Gustav.
+gustav: [warmly] Im Endspiel muss auch er aufstehen.
+
+[ny1-say]
+gustav: [warmly] Ein Endspiel mit dem Turm. Weck deinen König auf, denn allein schafft es der Turm nicht.
+
+[ny2-ton]
+ton: 6 Warm summer meadow with crickets and gentle wind, then a light magical chime as the sun comes out
+
+[ny2-1]
+erzaehler: Der Siebenschläfer hat es sich auf Lottes Schulter bequem gemacht.
+lotte: [whispering] Pst,
+erzaehler: macht sie.
+lotte: [whispering] Wir spielen ganz leise. Und wer einen Bauern bis ans Ende bringt, bestimmt das Wetter.
+
+[ny2-out]
+erzaehler: Lotte jubelt, so leise sie kann. Der Siebenschläfer öffnet ein Auge, und die Wolke über dem Wirtshaus löst sich auf. Du bekommst den Sonnen-Sticker.
+
+[ny2-say]
+gustav: [warmly] Gewinn gegen Lotte und verwandle dabei einen Bauern. Dann scheint sieben Wochen die Sonne.

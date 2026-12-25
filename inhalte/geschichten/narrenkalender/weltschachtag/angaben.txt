@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: welt
+ZEICHEN: ♟️
+FARBEN: amber70, amber16
+BEGINN: 20. Juli
+NEUE FIGUR: ja
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nw1
+LEHRER: irina
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: mateIn2
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nw2
+LEHRER: irina
+AUFGABE: Duell
+GEGNER: turm
+ZIEL: antreten
+BEDENKZEIT: 15+10

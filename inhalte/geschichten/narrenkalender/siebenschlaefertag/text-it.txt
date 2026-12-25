@@ -1,0 +1,49 @@
+TITEL
+Giorno dei Sette Dormienti
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+L’ospite sulla scacchiera
+
+GESCHICHTE
+Nel giardino della locanda ronzano le api. Sulla scacchiera di Gustav, proprio dove dovrebbe stare il re, c’è un animaletto grigio che russa. «Un ghiro», sussurra Gustav.
+
+«Edizione straordinaria», legge Lotte ad alta voce. «Se oggi splende il sole, farà bello per sette settimane. Se oggi piove, pioverà per sette settimane. Così dicono gli anziani. Per favore non svegliate il ghiro, ha il tempo nella zampa!»
+
+Sotto c’è un indovinello: «Tutti badano a me. All’inizio mi nascondo, alla fine servo. Chi sono?» Gustav sorride. «Il modo migliore per risolverlo è un finale.»
+
+AUFTRAG
+Un finale con la torre. Sveglia il tuo re, perché da sola la torre non ce la fa.
+
+KNOPF
+Gioca un finale
+
+DANACH
+L’animaletto grigio sbadiglia, si stiracchia e trotterella giù dalla scacchiera. «È il re», dice Gustav. «Nel finale anche lui deve alzarsi.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Sette settimane di sole
+
+GESCHICHTE
+Il ghiro si è messo comodo sulla spalla di Lotte. «Sst», fa lei. «Giochiamo pianissimo. E chi porta un pedone fino in fondo decide il tempo.»
+
+AUFTRAG
+Batti Lotte e promuovi un pedone lungo la strada. Allora splenderà il sole per sette settimane.
+
+REGEL
+Vincere e promuovere un pedone.
+
+DANACH
+Lotte esulta più piano che può. Il ghiro apre un occhio, e la nuvola sopra la locanda si dissolve. Ricevi l’adesivo del sole.
+
+GEGNER AM ANFANG
+Sst! Non muovere così forte, sta dormendo!
+
+GEGNER GEWINNT
+Ho vinto! Ops, adesso è sveglio.
+
+GEGNER VERLIERT
+E va bene. Allora il tempo lo decidi tu.

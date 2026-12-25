@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: winter
+ZEICHEN: ❄️
+FARBEN: sky90, sky45
+ENDGEGNER: frost
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: win1
+LEHRER: gustav
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: hangingPiece, defensiveMove
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: win2
+LEHRER: gustav
+AUFGABE: Duell
+GEGNER: frost
+ZIEL: gewinnen
+BEDENKZEIT: 10+5
+STICKER: winter

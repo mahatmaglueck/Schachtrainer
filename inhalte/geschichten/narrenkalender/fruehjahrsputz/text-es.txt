@@ -1,0 +1,49 @@
+TITEL
+Limpieza de primavera
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+¡Abrid las ventanas!
+
+GESCHICHTE
+La primavera ha llegado durante la noche. Erna abre de par en par todas las ventanas de la taberna y despliega el Heraldo de Peonilla con tanto brío que vuela el polvo.
+
+«Edición especial», lee. «¡Gran limpieza de primavera! Dos alfiles han pasado todo el invierno en su casilla y ya les crece musgo. Un caballo fue hallado dormido en el armario de las escobas. Se ruega a todas las piezas que salgan enseguida al aire fresco.»
+
+Al lado hay una adivinanza: «A cada paso cambio de color y salto por encima de todas las vallas. ¿Quién soy?» Erna guiña un ojo. «Primero se limpia, criatura. Después se adivina.»
+
+AUFTRAG
+Una apertura, tesoro. Saca todas las piezas que aún están en el armario.
+
+KNOPF
+Jugar una apertura
+
+DANACH
+Las ventanas están abiertas y las piezas están fuera. «Era el caballo», revela Erna. «A él tampoco le gusta estar en el armario.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Todas las piezas fuera
+
+GESCHICHTE
+Mira está apoyada en la valla, con el escudo recién pulido. «Me gusta esperar», dice. «Pero en primavera espero fuera.» Erna te pone una escoba en la mano.
+
+AUFTRAG
+Juega contra Mira y saca los dos caballos y los dos alfiles antes de terminar la jugada 12. El resultado da igual, criatura.
+
+REGEL
+Desarrollar los dos caballos y los dos alfiles en 12 jugadas.
+
+DANACH
+Ya no queda polvo en el tablero. Mira asiente despacio. «Así está más bonito.» Recibes la pegatina de la primavera.
+
+GEGNER AM ANFANG
+He esperado todo el invierno. Hoy no.
+
+GEGNER GEWINNT
+Tus piezas todavía dormían.
+
+GEGNER VERLIERT
+Bien ventilado. Respeto.

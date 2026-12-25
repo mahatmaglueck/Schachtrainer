@@ -1,0 +1,66 @@
+TITEL
+La tour
+
+AKT
+Acte III
+
+ORT
+la tour
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Irina de fer
+
+GESCHICHTE
+La tour est plus haute que ne l’a dit Gustav. Pierre noire, aucune fenêtre sur les cent premiers mètres. À la porte se tient une femme en manteau bleu nuit, une broche d’argent au col.
+
+« Irina », dit-elle. Elle te tend la lettre. L’écriture est tremblée, comme celle de quelqu’un qui ne voit pas ce qu’il écrit. « De Gustav », dit Irina. « Elle est arrivée il y a une semaine. Il écrit qu’un enfant de Pionville porte son pion. Et que cette fois, je dois faire mieux qu’avec lui. »
+
+Tu la fixes. Irina ne bouge pas un muscle. « Ne me regarde pas comme ça. Ici, le temps passe autrement. Gustav a vieilli. Moi, non. J’étais son coach. Il était bon. Dans la finale contre Turmalin, il a laissé un seul pion en prise – et n’est jamais revenu ici. »
+
+« Turmalin ne perd pas dans le milieu de jeu. S’il perd, c’est en finale. Alors tu apprends les finales. » Elle se retourne et monte l’escalier. Sur chaque palier se trouve un échiquier avec seulement quelques pièces.
+
+AUFTRAG
+Lucena. Une fois. Proprement. Qui ne sait pas construire le pont n’arrivera pas en haut.
+
+KNOPF
+Vers la position de Lucena
+
+DANACH
+Irina regarde le dernier échiquier. Un instant, tu crois qu’elle sourit. « Demain », dit-elle. « Dors. Et emporte le pion là-haut. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’épreuve finale
+
+GESCHICHTE
+Tout en haut de la tour, c’est le silence. Une seule pièce, un seul échiquier, et derrière, une silhouette en robe à capuche bleu nuit. À un doigt, une bague à la pierre rouge sombre.
+
+Tu poses le pion de bois de Gustav à côté de l’échiquier. Turmalin le regarde longuement. « L’entaille », dit-il doucement. « Il l’a faite avec l’ongle du pouce à l’époque, pendant qu’il réfléchissait. Quarante ans. »
+
+« Tu as fait un long chemin, {n} », dit Turmalin. Sa voix est calme, presque bienveillante. « De Pionville jusqu’ici. Peu y sont arrivés. » Irina pose la pendule sur la table. Quinze minutes.
+
+Tout autour de toi devient sombre et silencieux – seul l’échiquier reste. « Tu n’as pas besoin de gagner », dit Turmalin. « Tu dois seulement montrer tout ce que tu as appris. Et ne laisser aucun pion en prise. »
+
+AUFTRAG
+Joue. Chaque coup compte.
+
+DANACH
+Turmalin couche doucement son roi sur l’échiquier. Longtemps, personne ne parle. Puis il prend le pion de Gustav, le fait tourner entre ses doigts et te le rend. « Rapporte-le. Dis-lui qu’il a été joué jusqu’au bout. » Il pose la bague à côté. « La tour t’appartient aussi, désormais. »
+
+DANACH BEI NIEDERLAGE
+Turmalin fait mat, calme comme toujours. Mais il se lève et s’incline – devant toi et devant le petit pion de bois. « Tu n’as rien laissé en prise qui aurait pu être défendu. Reviens quand tu veux – la porte reste ouverte. » Irina pose la main sur ton épaule. « Bien joué », dit-elle. C’est la première fois.
+
+BELOHNUNG
+Maître
+
+GEGNER AM ANFANG
+Tu es venu de loin, {n}. Montre-moi tout ce que tu as appris.
+
+GEGNER GEWINNT
+Tu t’es battu. Reviens – la porte reste ouverte.
+
+GEGNER VERLIERT
+La tour t’appartient aussi, désormais.

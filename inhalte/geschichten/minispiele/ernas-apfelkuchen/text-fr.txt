@@ -1,0 +1,14 @@
+TITEL
+Le gâteau aux pommes d’Erna
+
+GEGNER ZUR BEGRÜSSUNG
+D’abord regarder, ensuite grignoter.
+
+EINLEITUNG
+Mamie Erna a fait un gâteau aux pommes et posé les parts sur l’échiquier. « Une pièce peut grignoter, {n}. Mais ne tourne pas en rond ! »
+
+REGEL
+Ramasse toutes les parts. Prends le chemin le plus court.
+
+TIPP
+Cherche d’abord une part d’où tu atteins la suivante.

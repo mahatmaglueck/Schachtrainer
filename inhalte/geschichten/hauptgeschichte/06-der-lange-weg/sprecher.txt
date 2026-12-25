@@ -1,0 +1,40 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[weg1-1]
+erzaehler: Hinter der Höhle beginnt eine endlose Allee aus Pappeln. Ganz am Ende, winzig klein, siehst du zum ersten Mal den Turm. [softly] Er ist schwärzer, als Gustav ihn beschrieben hat.
+
+[weg1-2]
+erzaehler: Auf einem Meilenstein sitzt eine junge Frau mit dunklem Bob und olivgrüner Wanderjacke, eine Karte auf den Knien, einen Kompass an einer Kette.
+vera: Ich bin Vera,
+erzaehler: sagt sie.
+vera: Den Weg zum Turm gehe ich jeden Tag. Ich bin noch nie gerannt.
+
+[weg1-3]
+erzaehler: Fridolin räuspert sich.
+fridolin: [formal] Vera gewinnt nicht mit einem Schlag, sondern mit hundert kleinen Schritten. Kennen Sie Ihre Eröffnungen wirklich? Oder nur ungefähr?
+
+[weg1-out]
+erzaehler: Vera faltet ihre Karte zusammen.
+vera: Gut vorbereitet. Dann lass uns ein Stück gemeinsam gehen.
+
+[weg1-say]
+fridolin: Vera eröffnet mit dem Damengambit. Spielen Sie die ersten drei Züge mit Schwarz ohne Hilfe.
+
+[weg2-1]
+erzaehler: Unter der letzten Pappel stellt Vera ein Brett auf einen Baumstumpf. Die Abendsonne wirft lange Schatten.
+vera: Ich spiele nicht auf Fallen,
+erzaehler: sagt sie.
+vera: Ich spiele auf gute Felder. Am Ende hast du einfach keine mehr.
+
+[weg2-2]
+erzaehler: Neben euch tickt ihre Uhr. Hinter ihr, so nah wie nie, ragt der schwarze Turm in den Himmel.
+
+[weg2-out]
+erzaehler: Vera lächelt und legt dir ihren Kompass in die Hand.
+vera: Du brauchst ihn nicht mehr – aber nimm ihn trotzdem.
+erzaehler: Fridolin verabschiedet sich mit einer knappen Verbeugung.
+fridolin: [solemnly] Ab hier zählt nur noch, was Sie gelernt haben.
+erzaehler: Am Tor des Turms wartet jemand in einem dunkelblauen Mantel – mit einem Brief in der Hand.
+
+[weg2-say]
+fridolin: [dryly] Machen Sie einen Plan. Und dann noch einen. Wer keinen Plan hat, gehört Vera.

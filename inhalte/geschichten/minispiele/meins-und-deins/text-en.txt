@@ -1,0 +1,11 @@
+TITEL
+Mine and yours
+
+GEGNER ZUR BEGRÜSSUNG
+A knight shares fairly. The red ones are mine!
+
+REGEL
+You only collect the yellow bears. The red ones block your way. Whoever finishes first wins.
+
+TIPP
+Count the steps to each bear before you set off.

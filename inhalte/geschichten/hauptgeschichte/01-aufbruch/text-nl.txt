@@ -1,0 +1,119 @@
+TITEL
+Vertrek
+
+AKT
+Akte I
+
+ORT
+de herberg
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De gewone wereld
+
+GESCHICHTE
+In Pionhoven tikken de klokken langzamer. ’s Avonds, als de lantaarns aangaan, klepperen in herberg „Het Zwarte Paard” de stukken op de houten tafels. Hier speel je zoals je soep eet: snel, luid en zonder veel na te denken.
+
+Ook {n} zit hier bijna elke avond. En bijna elke avond wacht Lotte aan de tafel bij het raam – het snelste meisje van het dorp, beroemd omdat ze haar dame al in de derde zet op reis stuurt.
+
+In de hoek waar het licht niet komt, zit de blinde Gustav. Hij speelt nooit meer. Hij luistert alleen. Sommigen zeggen dat hij vroeger de beste in de wijde omtrek was. Niemand heeft het hem ooit gevraagd.
+
+„Nou, {n}? Een potje?” Lotte zet de stukken al op voordat je hebt geantwoord. „Vandaag ben ik onverslaanbaar!”
+
+AUFTRAG
+Speel maar raak. Ik luister – de uitslag doet er vandaag niet toe.
+
+DANACH
+De stukken vallen om, de partij is voorbij. Lotte zet de volgende al op. Maar in de donkere hoek heeft iemand zijn hoofd opgeheven – alsof hij een zet hoorde die hij lang niet meer gehoord had.
+
+GEGNER AM ANFANG
+Nou, {n}? Een potje aan de tafel bij het raam? Vandaag ben ik onverslaanbaar!
+
+GEGNER GEWINNT
+Ha! De hele herberg heeft het gezien!
+
+GEGNER VERLIERT
+Oei. Heeft Gustav je iets ingefluisterd?
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+De roep
+
+GESCHICHTE
+Als de meesten weg zijn, tikt Gustav twee keer met zijn stok op de vloer. Dat betekent: kom hier. Je gaat bij hem zitten. Zijn ronde donkere bril weerspiegelt de kaars.
+
+„Je elfde zet daarnet”, zegt hij zacht. „Dat was geen toeval. Je zag iets wat hier verder niemand ziet.”
+
+Dan vertelt hij wat hij nog nooit verteld heeft. Over Turmalin, de meester in de zwarte toren achter de Nevelbergen, die niemand verslaat. En dat hij er zelf ooit boven is geweest. Veertig jaar geleden. En met lege handen terugkwam.
+
+Hij legt iets in je hand: een kleine houten pion met een kerf in de kop. „Die had ik toen in mijn zak. Maak af wat ik niet heb afgemaakt.”
+
+{n} lacht onzeker. De toren? Je kunt Lotte niet eens zeker verslaan. Gustav glimlacht alleen. „Elke meester heeft verloren. Kom. Ik breng je naar iemand die je leert minder vaak te verliezen.”
+
+AUFTRAG
+Ik was toen bang, toen het erop aankwam. Jij zult dat niet zijn.
+
+KNOPF
+Ik ga op weg
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+De mentor
+
+GESCHICHTE
+Gustav haakt bij je in. Hij heeft geen weg nodig – hij telt de stappen. Tweeënveertig tot de put, links langs de bakker, dan de kinderkopjes op tot het laatste huis, waar het naar appeltaart ruikt.
+
+Hij klopt drie keer. De deur gaat open voordat hij zijn hand heeft laten zakken. „Breng je me op dit uur nog bezoek, broer?” Oma Erna bekijkt je over haar bril heen. Dan ziet ze de houten pion in je hand – en wordt heel stil.
+
+„Hij heeft hem aan jou gegeven”, zegt ze. Geen vraag. „Kom dan binnen, kind. En ga zitten.” Gustav blijft in de deur staan. „Ze is strenger dan ik”, zegt hij bij het weggaan. „Daarom is ze beter.”
+
+Op de keukentafel staat een bord met versleten houten stukken. Erna tikt er drie keer op: „Drie regels. Eén: haal je stukken eruit voordat je aanvalt. Twee: breng je koning in veiligheid. Drie –” ze steekt een vinger op – „laat nooit, nooit een stuk hangen.”
+
+„Dat klinkt makkelijk”, zeg je. „Dat is het ook”, zegt Erna. „Daarom vergeet iedereen het. Ook mijn broer is het een keer vergeten. Helemaal boven in de toren.”
+
+AUFTRAG
+Kijk eens naar de Italiaanse partij, schat – zet voor zet, ik leg je alles uit. Uit je hoofd leren hoeft niet. Onthoud alleen drie regels: centrum bezetten, ontwikkelen, koning veilig.
+
+KNOPF
+Naar de Italiaanse partij
+
+DANACH
+Erna knikt tevreden en schuift je een stuk taart toe. „Morgen ga je naar de herberg en speel je tegen Lotte. Niet om te winnen. Om te zien of de regels standhouden.”
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+De drempel
+
+GESCHICHTE
+Als je de herberg binnenkomt, wordt het stil. Het nieuws is rondgegaan: {n} was bij Gustav. En bij Erna. En draagt sindsdien iets in de zak wat niemand mag zien.
+
+Lotte zit aan de tafel bij het raam, met haar armen over elkaar. „Dus jij wilt naar de toren.” Ze zet de stukken op, deze keer langzaam. „Dan moet je eerst langs mij. Ik laat je niet gaan alleen omdat de oude je mag.”
+
+Het halve dorp verdringt zich rond de tafel. Gustav zit in zijn hoek met de ogen dicht, alsof hij slaapt. Hij slaapt niet.
+
+Eerste regel, denk je. Stukken eruit.
+
+AUFTRAG
+Speel de partij uit. De dorpspoort gaat bij elke uitslag open.
+
+DANACH
+Lotte staart naar het bord. Dan grijnst ze en steekt haar hand uit. „Oké. Je mag gaan. Maar je schrijft me hoe de toren er vanbinnen uitziet.” De volgende ochtend brengt Erna je naar de rand van het bos. Daar blijft ze staan. „Vanaf hier ga je alleen, kind.”
+
+DANACH OHNE SIEG
+Lotte bergt de stukken op. ‘Beloof me een revanche als je terugkomt!’ Samen lopen jullie naar de open dorpspoort.
+
+BELOHNUNG
+Zwerver
+
+GEGNER AM ANFANG
+Dus jij wilt naar de toren? Laat zien wat oma Erna je heeft geleerd.
+
+GEGNER GEWINNT
+De poort is open. Pas op bij de brug!
+
+GEGNER VERLIERT
+Oké … je mag gaan. Doe de meester de groeten!

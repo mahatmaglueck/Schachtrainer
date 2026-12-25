@@ -1,0 +1,14 @@
+TITEL
+¿Quién se esconde dónde?
+
+GEGNER ZUR BEGRÜSSUNG
+Las he escondido bien. Pero no demasiado.
+
+EINLEITUNG
+La abuela Erna te acerca un tablero vacío. «Hoy no necesitas dedos rápidos, {n}, solo buenos ojos. Tómate tu tiempo.»
+
+REGEL
+Hay piezas escondidas: {l}. Toca una casilla: el número dice cuántas la atacan. Encuéntralas con pocas preguntas.
+
+TIPP
+Un cero también ayuda: ahí no ataca nadie.

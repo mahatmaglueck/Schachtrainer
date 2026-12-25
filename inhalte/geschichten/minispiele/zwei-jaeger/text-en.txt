@@ -1,0 +1,11 @@
+TITEL
+Two hunters
+
+GEGNER ZUR BEGRÜSSUNG
+Patience. One always gets through.
+
+REGEL
+Stop eight pawns with your two rooks. If one reaches the bottom, you lose.
+
+TIPP
+Attack from the side or from behind, and do not put a rook in danger.

@@ -1,0 +1,11 @@
+TITEL
+各就各位
+
+GEGNER ZUR BEGRÜSSUNG
+棋盘整齐，头脑清楚。
+
+REGEL
+把每个棋子送到有它标志的格子上。步数越少越好。
+
+TIPP
+有时一个棋子得先让开。

@@ -1,0 +1,42 @@
+TITEL
+Journée « parle comme un pirate »
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ohé, marin d’eau douce !
+
+GESCHICHTE
+Sur la mare du village tangue un radeau avec un pavillon à tête de mort. Un homme à la jambe de bois crie : « Ohé ! Capitaine Jambe-Tordue ! J’aborde chaque échiquier et je pille chaque pièce ! » Théo soupire : « Il ne joue que des gambits. Apprends où sont les fourchettes. »
+
+AUFTRAG
+Trouve deux fourchettes. Un pirate laisse toujours quelque chose à découvert.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+« Arrr », dit Théo. Tu le regardes. Il fait comme s’il n’avait rien dit.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+À l’abordage !
+
+GESCHICHTE
+Jambe-Tordue installe les pièces sur un tonneau. « Celui qui perd frotte le pont ! »
+
+AUFTRAG
+Bats le capitaine. Prends tranquillement ses pions de gambit – mais continue à te développer.
+
+DANACH
+Jambe-Tordue frotte le pont en jurant. Tu reçois l’autocollant du pirate.
+
+GEGNER AM ANFANG
+Arrr ! Paré à l’abordage !
+
+GEGNER GEWINNT
+Ho-ho ! Dans le canot, marin d’eau douce !
+
+GEGNER VERLIERT
+Par ma jambe de bois … tu es un vrai loup de mer !

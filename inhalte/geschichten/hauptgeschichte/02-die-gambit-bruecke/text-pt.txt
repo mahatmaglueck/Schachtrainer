@@ -1,0 +1,59 @@
+TITEL
+A Ponte dos Gambitos
+
+AKT
+Ato II
+
+ORT
+a ponte
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O guardião da ponte
+
+GESCHICHTE
+A floresta é mais densa do que parecia da aldeia. Depois de meio dia, o caminho termina de repente num desfiladeiro. Uma velha ponte de madeira balança ao vento. Diante dela está um menino de cabelo loiro desgrenhado, colete vermelho e uma espada de madeira no ombro.
+
+“Alto!”, grita ele. “Eu sou o Ben, e esta é a minha ponte. Quem quiser atravessar tem de sobreviver ao meu ataque.” Ele sorri. “Até agora ninguém conseguiu.”
+
+Você põe a mão no bolso. Ao lado do peão do Gustav estala um bilhete que a Erna colocou escondido: “Quem ataca com fúria deixa a porta dos fundos aberta. Primeiro defenda, criança. Depois contra-ataque.”
+
+Ben ficou observando você. “O que é isso aí? Um amuleto?” Você guarda o peão depressa. “Só um peão.” – “Peões”, diz Ben com desdém, “eu sacrifico no café da manhã.”
+
+AUFTRAG
+Dois desafios, meu bem. Ben gosta de ameaçar – e gosta de dar presentes. Quem vê as duas coisas não cai da ponte.
+
+KNOPF
+Resolver dois desafios
+
+DANACH
+Ben gira sua espada de madeira. “Você treinou? Ótimo. Pelo menos vai ser emocionante.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ataque à ponte
+
+GESCHICHTE
+Ben coloca um tabuleiro no meio das tábuas. Lá embaixo o rio ruge. “Sacrifico o que eu quiser”, diz ele. “Peões, cavalos, tanto faz. Contanto que seu rei balance.”
+
+A ponte balança um pouco mais a cada lance dele. Você sente o peão de madeira pelo tecido contra a perna. Primeira regra: tirar as peças. Segunda regra: rei em segurança.
+
+AUFTRAG
+Aceite os presentes dele se não custarem nada – e depois feche a porta.
+
+DANACH
+Ben se senta nas tábuas e ri. “Você aguentou meu ataque! Respeito.” Ele assobia com os dedos, e do outro lado do desfiladeiro um assobio responde. “Esse era o Theo, lá embaixo no vale. Ele treina todos que querem chegar à fortaleza da Mira. Diga que o Ben mandou você – assim não vai precisar provar nada primeiro.”
+
+BELOHNUNG
+Atravessador de pontes
+
+GEGNER AM ANFANG
+Alto! Só atravessa minha ponte quem sobreviver ao meu ataque!
+
+GEGNER GEWINNT
+E fora da ponte! Talvez na próxima.
+
+GEGNER VERLIERT
+Você aguentou meu ataque?! Tá bom – atravesse.

@@ -1,0 +1,7 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[platz-1]
+erna: [warmly] Ordnung auf dem Brett, Ordnung im Kopf.
+
+[platz-say]
+erzaehler: Bring jede Figur auf das Feld mit ihrem Zeichen. Brauch so wenige Züge wie möglich.

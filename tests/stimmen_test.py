@@ -19,16 +19,14 @@ import liste as L
 import paket
 import sprache as S
 
-QUELLE = (R / "src/app/30-held-basis.js").read_text(encoding="utf-8")
 # Absätze mit dem Namen des Spielers: Die Aufnahme kann ihn nicht kennen.
 OHNE_NAMEN = {"dorf1-2", "dorf1-4", "dorf2-5", "dorf4-1", "turm2-3"}
 
 
 def bildschirm():
     texte = {}
-    for m in re.finditer(r'\{"k":"([a-z]+\d+)","t":', QUELLE):
-        s, _ = json.JSONDecoder().raw_decode(QUELLE, m.start())
-        k = m[1]
+    for s in (s for g in L.inhalte.alle("hauptgeschichte") for s in g.kapitel()[0]["steps"]):
+        k = s["k"]
         texte.update({f"{k}-{i}": p for i, p in enumerate(s["story"], 1)})
         for ende, feld in (("out", "out"), ("lose", "outLose"), ("other", "outOther")):
             if s.get(feld):
@@ -86,8 +84,9 @@ class Paket(unittest.TestCase):
 
 class Ordner(unittest.TestCase):
     def test_jedes_bild_hat_ein_original(self):
-        """Neue Bilder gehören nach figuren/ oder quests/. Was nur in img/hero/ liegt, findet später niemand."""
-        soll = {p.name: p for p in (R / "quests").glob("*.jpg")}
+        """Neue Bilder gehören nach inhalte/. Was nur in img/hero/ liegt, findet später niemand."""
+        soll = {f"{n}.jpg": p for g in L.inhalte.alle() if not g.nachladen for n, p in g.bilder().items()}
+        soll.update({p.name: p for p in (R / "inhalte/geschichten/bilder").glob("*.jpg")})
         for n, f in L.figuren().items():
             for p in (L.FIGUREN / n).glob("*.jpg"):
                 soll[f"p-{f['id']}" + ("" if p.stem == "portrait" else "-" + p.stem) + ".jpg"] = p
@@ -95,9 +94,6 @@ class Ordner(unittest.TestCase):
         self.assertEqual(set(ist), set(soll))
         for name, p in soll.items():
             self.assertEqual(ist[name].read_bytes(), p.read_bytes(), f"{name}: python3 src/build.py ausführen")
-        uebersicht = (R / "quests/README.md").read_text(encoding="utf-8")
-        for p in (R / "quests").glob("*.jpg"):
-            self.assertIn(f"`{p.name}`", uebersicht)
 
 
 class Aufnahme(unittest.TestCase):

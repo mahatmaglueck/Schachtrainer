@@ -1,0 +1,45 @@
+TITEL
+Weltschachtag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Besuch aus dem Turm
+
+GESCHICHTE
+Am Weltschachtag hält eine Kutsche vor dem Wirtshaus. Heraus steigt Turmalin, der Meister aus dem schwarzen Turm. „Einmal im Jahr“, sagt er, „spiele ich gegen jeden, der sich traut.“ Irina steht schon neben dir.
+
+AUFTRAG
+Zwei Matt-in-zwei zum Aufwärmen. Gegen Turmalin brauchst du einen klaren Kopf.
+
+KNOPF
+Zwei Rätsel lösen
+
+DANACH
+Irina nickt einmal. Das reicht.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Das Dorfsimultan
+
+GESCHICHTE
+Turmalin spielt an zwölf Brettern gleichzeitig. Bei dir bleibt er etwas länger stehen.
+
+AUFTRAG
+Spiel gegen Turmalin. Gewinnen musst du nicht – aber gib alles.
+
+DANACH
+Turmalin reicht dir die Hand. „Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.
+
+DANACH BEI NIEDERLAGE
+Turmalin reicht dir trotzdem die Hand. „Du hast dich getraut. Bis nächstes Jahr.“ Du bekommst den Weltschachtag-Sticker.
+
+GEGNER AM ANFANG
+Am Weltschachtag spielt jeder gegen jeden. Auch gegen mich.
+
+GEGNER GEWINNT
+Gut gespielt. Nächstes Jahr wieder?
+
+GEGNER VERLIERT
+Bemerkenswert. Wirklich bemerkenswert.

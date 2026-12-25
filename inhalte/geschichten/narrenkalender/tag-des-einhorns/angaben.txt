@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: einhorn
+ZEICHEN: 🦄
+FARBEN: pink86, purple45
+BEGINN: 1. November
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: ne1
+LEHRER: gustav
+AUFGABE: Rätsel
+ANZAHL: 3
+THEMEN: fork
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: ne2
+LEHRER: gustav
+AUFGABE: Duell
+GEGNER: lotte
+ZIEL: gewinnen
+BEDINGUNG: höchstens schlagen 2

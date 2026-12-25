@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
 """Prüft neue Geschichten und packt sie zum Nachladen, ohne dass es ein App-Update braucht.
 
-  python3 tools/geschichten/paket.py                 prüft alles unter geschichten/
+  python3 tools/geschichten/paket.py                 prüft alle Geschichten mit „ERSCHEINT: ohne App-Update“
   python3 tools/geschichten/paket.py <Zielordner>    prüft und packt: je Geschichte eine .bin, dazu verzeichnis.txt
 
 verzeichnis.txt wird danach unterschrieben und als verzeichnis.json veröffentlicht (.github/workflows/geschichten.yml).
-Aufbau einer Geschichte: geschichten/README.md. Was der Server annimmt, steht in lib/Service/StoryFormat.php, hier wird strenger geprüft:
+Aufbau einer Geschichte: inhalte/ANLEITUNG.txt. Hier entsteht daraus das Format des Servers: geschichte.json mit Bildern und Aufnahmen. Was der Server annimmt, steht in lib/Service/StoryFormat.php, hier wird strenger geprüft:
 Gibt es Gegner, Aufgabenthemen und Endspiele wirklich, sind alle Sprachen da, passt die Aufnahme zum Text?
 """
 import hashlib
 import json
 import pathlib
 import re
+import shutil
 import sys
+import tempfile
 import time
 
 R = pathlib.Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(R / "tools/stimmen"))
 import liste as L  # noqa: E402
+from liste import inhalte  # noqa: E402
 
 ADRESSE = "https://github.com/mahatmaglueck/Schachtrainer/releases/download/geschichten"
 SPRACHEN = ["de", "en", "es", "fr", "pt", "zh", "ru", "nl", "it", "pl", "ja"]
@@ -39,14 +42,15 @@ def stufe():
 def bekannt():
     """Was die App schon kennt: Gegner, Themen, Endspiele, Farben und vergebene Kennungen."""
     kalender = lies("src/app/35-held-narrenkalender.js")
+    fest = [g for g in inhalte.alle() if not g.nachladen and not g.mini]
     figuren = lies("src/app/05-modi-spielen.js") + kalender.split("];")[0]
     return {
         "bots": set(re.findall(r"\{\s*id: ?'([a-z]+)',\s*e: ?'", figuren)),
         "themes": set(re.findall(r"'([A-Za-z0-9]+)' => '", lies("lib/Service/Puzzles.php").split("const THEMES = [")[1].split("];")[0])),
         "endings": set(re.findall(r"\{\s*id: ?'([a-z0-9]+)',\s*(?:min|max):", lies("src/app/13-endspiele.js"))),
         "colors": set(re.findall(r"^ +([a-z]+\d+[a-z0-9]*): ?'#", lies("src/app/00-art.js"), re.M)),
-        "ids": set(re.findall(r"\{\s*id: ?'([a-z]+)',(?!\s*e:)", kalender)),
-        "steps": set(re.findall(r"N_\(\s*'([a-z]+\d)'", kalender)) | set(re.findall(r'"k":"([a-z]+\d+)"', lies("src/app/30-held-basis.js"))),
+        "ids": {g.id for g in fest},
+        "steps": {a["KENNUNG"] for g in fest for a in g.teile},
     }
 
 
@@ -157,8 +161,28 @@ def packen(ordner, ziel, adresse=ADRESSE, sprachen=SPRACHEN):
     return {"id": s["id"], "title": s["title"]["de"], "date": s["date"], "needs": stufe(), "url": f"{adresse}/{datei}", "bytes": len(alles), "sha256": summe, "index": index}
 
 
+def auslegen(g, ziel):
+    """Eine Geschichte aus inhalte/ in das Format des Servers bringen: <Ziel>/<Kennung>/geschichte.json, Bilder, sprechliste.txt"""
+    d = pathlib.Path(ziel) / g.id
+    d.mkdir(parents=True)
+    (d / "geschichte.json").write_text(json.dumps(g.paket(), ensure_ascii=False), encoding="utf-8")
+    for name, p in g.bilder().items():
+        shutil.copyfile(p, d / f"{name}.jpg")
+    if (g.ordner / "sprecher.txt").is_file():
+        shutil.copyfile(g.ordner / "sprecher.txt", d / "sprechliste.txt")
+    return d
+
+
 def main(argv):
-    ordner = sorted(p.parent for p in (R / "geschichten").glob("*/geschichte.json"))
+    with tempfile.TemporaryDirectory() as tmp:
+        try:
+            ordner = [auslegen(g, tmp) for g in inhalte.alle() if g.nachladen]
+        except inhalte.Mangel as e:
+            raise Fehler(str(e)) from None
+        packen_alle(argv, sorted(ordner))
+
+
+def packen_alle(argv, ordner):
     if not argv:
         for o in ordner:
             pruefen(o)

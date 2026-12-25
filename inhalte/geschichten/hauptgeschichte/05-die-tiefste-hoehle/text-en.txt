@@ -1,0 +1,64 @@
+TITEL
+The deepest cave
+
+AKT
+Act II
+
+ORT
+the cave
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The examiner
+
+GESCHICHTE
+At the foot of the Misty Mountains stands an old library, half built into the rock. Among the shelves waits a gaunt gentleman with a monocle and a dark green waistcoat: sharp-witted Fridolin.
+
+“Theo sent you,” he says without looking up. “He sends me everyone he likes and can’t take any further. You beat Kai. And yet you lose games. Not because of your opponents, but because of someone you know very well.”
+
+He takes a lantern and leads you through a door behind the last shelf. A staircase, then a cave. Boards shimmer on the walls – and on each one is a position from your own games. Every single one a mistake.
+
+“Your mistakes,” says Fridolin. “There you are. Correct them. Whoever wants to reach the tower must first get past themselves.”
+
+AUFTRAG
+Two positions from your own games – exactly the ones your shadow is waiting for. Find the move you missed back then.
+
+KNOPF
+Two of your mistakes
+
+HINWEIS
+This needs your own games: fetch and analyse them under “Profile → My games”.
+
+DANACH
+The boards on the walls go dark, one after another. Only in the farthest corner of the cave does something still move.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The shadow
+
+GESCHICHTE
+A figure steps out of the dark. It has your height, your cloak, your walk – only its face is made of smoke, and its eyes glow white.
+
+“Your shadow,” Fridolin says quietly. “It plays like you on your worst day. It knows every piece you have ever left hanging.”
+
+The shadow sits down at the board. It says nothing. It just waits for your mistake.
+
+AUFTRAG
+It is waiting for your old mistakes. Make none of them. That is all.
+
+DANACH
+The shadow crumbles into smoke, and moonlight falls through a crack in the ceiling. Fridolin polishes his monocle. “Well. That was – acceptable.” From him, that is a medal. Then, after a pause: “I shall accompany you a little further. I should like to see how this ends.”
+
+BELOHNUNG
+Cave Conqueror
+
+GEGNER AM ANFANG
+(The shadow says nothing. It waits for your mistake.)
+
+GEGNER GEWINNT
+(The shadow whispers: you knew that mistake.)
+
+GEGNER VERLIERT
+(The shadow dissolves into smoke.)

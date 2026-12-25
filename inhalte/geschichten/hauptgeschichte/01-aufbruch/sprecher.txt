@@ -1,0 +1,108 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] In Bauernhain gehen die Uhren langsamer. Abends, wenn die Laternen angehen, klappern im Wirtshaus „Zum Schwarzen Springer“ die Figuren auf den Holztischen. Man spielt hier, wie man Suppe isst: schnell, laut und ohne viel nachzudenken.
+
+[dorf1-2]
+erzaehler: Auch du sitzt fast jeden Abend hier. Und fast jeden Abend wartet Lotte am Fenstertisch – das schnellste Mädchen im Dorf, berühmt dafür, ihre Dame schon im dritten Zug auf Reisen zu schicken.
+
+[dorf1-3]
+erzaehler: In der Ecke, wo das Licht nicht hinreicht, sitzt der blinde Gustav. Er spielt nie mehr. Er hört nur zu. Manche sagen, früher sei er der Beste weit und breit gewesen. Gefragt hat ihn nie jemand.
+
+[dorf1-4]
+lotte: [cheerfully] Na? Eine Runde?
+erzaehler: Lotte stellt die Figuren auf, noch bevor du geantwortet hast.
+lotte: [giggles] Ich bin heute unschlagbar!
+
+[dorf1-out]
+erzaehler: [calmly] Die Figuren fallen um, die Partie ist vorbei. Lotte zählt schon die nächste. Aber in der dunklen Ecke hat jemand den Kopf gehoben – [softly] als hätte er einen Zug gehört, den er lange nicht mehr gehört hat.
+
+[dorf1-say]
+gustav: [warmly] Spiel einfach drauflos. Ich hör zu – das Ergebnis ist heute egal.
+
+[dorf2-1]
+erzaehler: Als die meisten gegangen sind, klopft Gustav mit dem Stock zweimal auf den Boden. Das heißt: Komm her. Du setzt dich zu ihm. Seine runde dunkle Brille spiegelt die Kerze.
+
+[dorf2-2]
+gustav: [quietly] Dein elfter Zug vorhin,
+erzaehler: sagt er leise.
+gustav: [thoughtfully] Der war kein Zufall. Du hast etwas gesehen, das hier sonst keiner sieht.
+
+[dorf2-3]
+erzaehler: Dann erzählt er, was er noch nie erzählt hat. Von Turmalin, dem Meister im schwarzen Turm hinter den Nebelbergen, den niemand besiegt. Und davon, dass er selbst einmal oben war. Vor vierzig Jahren. [softly] Und mit leeren Händen zurückkam.
+
+[dorf2-4]
+erzaehler: Er legt dir etwas in die Hand: einen kleinen Holzbauern mit einer Kerbe am Kopf.
+gustav: [softly] Den hatte ich damals in der Tasche. Bring ihn zu Ende, was ich nicht zu Ende gebracht habe.
+
+[dorf2-5]
+erzaehler: Du lachst unsicher. Der Turm? Man hat ja nicht einmal Lotte sicher im Griff. Gustav lächelt nur.
+gustav: [chuckles] Jeder Meister hat einmal verloren. Komm. Ich bring dich zu jemandem, der dir zeigt, wie man es seltener tut.
+
+[dorf2-say]
+gustav: [quietly] Ich hatte damals Angst, als es darauf ankam. Du wirst keine haben.
+
+[dorf3-1]
+erzaehler: Gustav hakt sich bei dir unter. Er braucht keinen Weg – er zählt die Schritte. Zweiundvierzig bis zum Brunnen, links am Bäcker vorbei, dann das Kopfsteinpflaster hinauf bis zum letzten Haus, wo es nach Apfelkuchen riecht.
+
+[dorf3-2]
+erzaehler: Er klopft dreimal. Die Tür geht auf, bevor er die Hand gesenkt hat.
+erna: [surprised] Du bringst mir um diese Zeit Besuch, Bruder?
+erzaehler: Oma Erna mustert dich über ihre Brille hinweg. Dann sieht sie den Holzbauern in deiner Hand – und wird ganz still.
+
+[dorf3-3]
+erna: [softly, moved] Er hat ihn dir gegeben,
+erzaehler: sagt sie. Kein Fragen.
+erna: [warmly] Dann komm rein, Kind. Und setz dich.
+erzaehler: Gustav bleibt in der Tür stehen.
+gustav: [chuckles] Sie ist strenger als ich,
+erzaehler: sagt er zum Abschied.
+gustav: Darum ist sie besser.
+
+[dorf3-4]
+erzaehler: Auf dem Küchentisch steht ein Brett mit abgegriffenen Holzfiguren. Erna tippt dreimal darauf:
+erna: [firmly] Drei Regeln. Erstens: Hol deine Figuren raus, bevor du angreifst. Zweitens: Bring deinen König in Sicherheit. Drittens –
+erzaehler: sie hebt den Zeigefinger –
+erna: [sternly] lass nie, niemals eine Figur hängen.
+
+[dorf3-5]
+erzaehler: „Das klingt einfach“, sagst du.
+erna: Ist es auch,
+erzaehler: sagt Erna.
+erna: [sighs] Darum vergessen es alle. Auch mein Bruder hat es einmal vergessen. Ganz oben im Turm.
+
+[dorf3-out]
+erzaehler: Erna nickt zufrieden und schiebt dir ein Stück Kuchen hin.
+erna: [warmly] Morgen gehst du ins Wirtshaus und spielst gegen Lotte. Nicht, um zu gewinnen. Um zu sehen, ob die Regeln halten.
+
+[dorf3-say]
+erna: [warmly] Schau dir die Italienische Partie einmal an, mein Schatz – Zug für Zug, ich erkläre dir alles. Auswendig lernen musst du nichts. Merk dir nur drei Regeln: Mitte besetzen, Figuren raus, König in Sicherheit.
+
+[dorf4-1]
+erzaehler: Als du ins Wirtshaus kommst, wird es still. Es hat sich herumgesprochen: Du warst bei Gustav. Und bei Erna. Und trägst seitdem etwas in der Tasche, das niemand sehen darf.
+
+[dorf4-2]
+erzaehler: Lotte sitzt am Fenstertisch, die Arme verschränkt.
+lotte: [seriously] Du willst also zum Turm.
+erzaehler: Sie stellt die Figuren auf, diesmal langsam.
+lotte: Dann musst du erst an mir vorbei. Ich lass dich nicht gehen, nur weil der Alte dich mag.
+
+[dorf4-3]
+erzaehler: Das halbe Dorf drängt sich um den Tisch. Gustav sitzt in seiner Ecke und hat die Augen geschlossen, als würde er schlafen. Er schläft nicht.
+
+[dorf4-4]
+erzaehler: Erste Regel, denkst du. Figuren raus.
+
+[dorf4-out]
+erzaehler: Lotte starrt aufs Brett. Dann grinst sie und reicht dir die Hand.
+lotte: [cheerfully] Okay. Du darfst gehen. Aber du schreibst mir, wie der Turm von innen aussieht.
+erzaehler: Am nächsten Morgen bringt dich Erna bis zum Waldrand. Dort bleibt sie stehen.
+erna: [softly] Ab hier gehst du allein, Kind.
+
+[dorf4-other]
+erzaehler: Lotte räumt die Figuren ein.
+lotte: Versprich mir eine Revanche, wenn du zurück bist!
+erzaehler: Gemeinsam geht ihr zum offenen Dorftor.
+
+[dorf4-say]
+erna: [encouraging] Spiel die Partie zu Ende, Kind. Das Dorftor öffnet sich bei jedem Ergebnis.

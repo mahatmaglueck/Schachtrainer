@@ -1,0 +1,42 @@
+TITEL
+Día de hacer algo loco
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El malabarista
+
+GESCHICHTE
+Junto al pozo hay un hombre con gorro de cascabeles que hace malabares con tres alfiles. «¡Kasimir el malabarista!», grita. «Hoy se hace algo loco. ¡Solo juego aperturas que no salen en ningún libro!». Fridolin se ajusta el monóculo: «Absurdo. Pero peligroso».
+
+AUFTRAG
+Contra lo inesperado solo ayuda la precisión. Resuelva dos problemas cortos.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+Fridolin asiente secamente. «Muy bien. Vayamos al bufón».
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Travesuras en el tablero
+
+GESCHICHTE
+Kasimir juega 1.g4 y hace una reverencia como si hubiera ganado un premio. Medio pueblo se ríe. Fridolin no.
+
+AUFTRAG
+No se deje confundir. Centro, desarrollo, seguridad del rey – y luego castigue las travesuras.
+
+DANACH
+Kasimir deja caer los tres alfiles y hace una reverencia igualmente. Recibes la pegatina del bufón.
+
+GEGNER AM ANFANG
+¡Pasen, pasen! ¡Hoy se juega a lo loco!
+
+GEGNER GEWINNT
+¡Ta-chán! ¡Gana la locura!
+
+GEGNER VERLIERT
+¡Oh! Estás aún más loco que yo – ¡eres sensato!

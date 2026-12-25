@@ -1,0 +1,32 @@
+TITEL
+Szachy z kostką
+
+ORT
+Most Gambitów
+
+GEGNER ZUR BEGRÜSSUNG
+Dawaj kostkę! Rycerz przyjmuje każdy rzut z godnością.
+
+EINLEITUNG
+Drewniana kostka podskakuje po deskach. Ben łapie ją hełmem. – Uratowana! Rycerz nie pozwoli kostce spaść w przepaść.
+
+Podnosi hełm. – Trójka! Kolej na mojego gońca. A akurat jemu pionek zagradza drogę.
+
+AUFTRAG
+Rusz wylosowaną figurą i daj Benowi mata. Jeśli nie może się ruszyć, tracisz kolejkę. Przy szachu możesz ratować się każdym legalnym ruchem.
+
+REGEL
+Przed każdym ruchem rzuca się kostką: 1 pion, 2 skoczek, 3 goniec, 4 wieża, 5 hetman, 6 król. Ruszasz tą figurą. Jeśli się nie da, tracisz kolejkę. Przy szachu możesz ruszyć dowolną figurą. Wygrywa mat.
+
+TIPP
+Wcześnie zrób miejsce gońcom i hetmanowi. Wtedy wykorzystasz więcej rzutów.
+
+WEITERE TIPPS
+Wcześnie otwieraj linie dla gońców i hetmana – inaczej wiele rzutów przepadnie.
+
+Nie zostawiaj figur bez obrony: przeciwnik może wyrzucić akurat figurę, która bije.
+
+Szach opłaca się podwójnie: przeciwnik musi się bronić, cokolwiek wyrzuci.
+
+LERNZIEL
+Jak porusza się każda figura, wykorzystywanie szans

@@ -1,0 +1,34 @@
+TITEL
+Bauernlauf
+
+ORT
+Bauernhain
+
+GEGNER ZUR BEGRÜSSUNG
+Diesmal komme ich mit meinen Bauern durch!
+
+EINLEITUNG
+Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb. „Da bleibst du jetzt.“ Auf dem Brett stehen nur noch die Bauern.
+
+„Na, {n}? Wer ist zuerst drüben?“ Lotte tippt auf die letzte Reihe. „Ich zähle schon mal meine Schritte.“
+
+AUFTRAG
+Sei vor Lotte am Ziel. Bring einen Bauern auf die letzte Reihe.
+
+REGEL
+Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.
+
+TIPP
+Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?
+
+WEITERE TIPPS
+Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.
+
+Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.
+
+Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.
+
+Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.
+
+LERNZIEL
+Bauern führen, Durchbrüche, Umwandlung

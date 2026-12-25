@@ -1,0 +1,11 @@
+TITEL
+Friedliche Nachbarn
+
+GEGNER ZUR BEGRÜSSUNG
+Wer sich nicht in die Suppe spuckt, bleibt lange Nachbar.
+
+REGEL
+Stell {k} Figuren auf: {l}. Keine darf eine andere angreifen. Antippen stellt eine hin, noch einmal nimmt sie weg.
+
+TIPP
+Fang am Rand an und lass in jeder Reihe Platz.

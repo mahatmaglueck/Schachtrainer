@@ -50,7 +50,7 @@ Das große Geheimnis: **Gustav** ging vor vierzig Jahren selbst zum Turm. Der Ho
 | Fridolin | Monokel, grüne Weste, siezt, spitzfindig | eigene Fehler, Eröffnungstreue | Gegenantwort: „Welche Antwort könnte Ihren Plan widerlegen?“ | fragt in Sie-Form nach der Gegenantwort | 8 Züge Repertoire, dann Sieg |
 | Irina | dunkelblauer Mantel, silberne Brosche, „eisern“, sieht aus wie 25: Im Turm vergeht für sie keine Zeit | Endspiele, Präzision | Bewertung: „Welche Stellung möchtest du nach dem Tausch erreichen?“ | lässt die Stellung selbst beurteilen | Gewinn im Endspiel |
 
-**Regel:** Eine neue Figur braucht einen Ordner in `figuren/` mit `figur.json` und `portrait.jpg`, Szenenbilder gehören nach `quests/` (Anleitung: `figuren/README.md`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
+**Regel:** Eine neue Figur braucht einen Ordner in `inhalte/figuren/` mit `figur.json` und `portrait.jpg`, Szenenbilder gehören in den Ordner ihrer Geschichte (Anleitung: `inhalte/ANLEITUNG.txt`). Ohne neues Bild: vorhandene Figuren neu einsetzen (Rivalen, Saison, Episoden).
 
 ## 4. Aufbau einer Reise
 
@@ -62,33 +62,17 @@ Regeln für Kapitel:
 2. Ein Boss ist höchstens **~300 Elo** stärker als der vorige.
 3. Kein Lohn ohne Lernziel: Abzeichen/Titel nur für erfüllte Aufgaben.
 4. Vor jedem Boss-Duell kommt eine Vorbereitungsstation, die genau auf diesen Boss zielt (seine Eröffnung, sein Lieblingsmotiv).
-5. 2–4 Stationen je Kapitel, Story-Text je Station 2–4 kurze Absätze, immer `t` und `t_en`, `story` und `story_en`.
+5. 2–4 Stationen je Kapitel, Text je Station 2–4 kurze Absätze.
 
-## 5. Kapitel-Format (Daten, kein Code)
+## 5. Kapitel-Format (Text, kein Code)
 
-Neue Kapitel sind ein Eintrag im Format von `HCH` (`src/app/30-held-basis.js`):
+Jede Geschichte ist ein Ordner unter `inhalte/geschichten/`: `angaben.txt`, `text-de.txt` und die Übersetzungen, Bilder und `sprecher.txt`. Aufbau und Beispiele stehen in [inhalte/ANLEITUNG.txt](../inhalte/ANLEITUNG.txt), `python3 tools/inhalte.py` prüft alles. Der Bau macht daraus `GESCHICHTEN` (`HCH`, `HSIDE` und `HNAR` im Programm).
 
-```json
-{"id":"kueste","act":"Akt IV","act_en":"Act IV","t":"Die Küste der Gezeiten","t_en":"The tidal coast",
- "ico":"🗺️","boss":"<figur-id>","g":["#a7c4c9","#2f5560"],
- "steps":[
-  {"k":"kue1","t":"Ebbe","t_en":"Low tide","m":"irina",
-   "story":["Absatz 1 …","Absatz 2 …"],"story_en":["…","…"],
-   "task":{"type":"count","m":"tac","n":2,"th":["fork"],"go":"taktik",
-           "goT":"Zwei Rätsel lösen","goT_en":"Solve two puzzles",
-           "say":"Kurzer Satz des Mentors.","say_en":"…"}},
-  {"k":"kue2","t":"Flut","t_en":"High tide","m":"irina","story":["…"],"story_en":["…"],
-   "task":{"type":"duel","bot":"<figur-id>","need":"win","tc":"10+5","say":"…","say_en":"…"},
-   "reward":"Gezeitenläufer","reward_en":"Tide runner"}]}
-```
+Das Zeichen (`ZEICHEN`) muss `icx()` in `01b-icons.js` kennen, sonst dort ergänzen. Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
 
-`ico` muss ein Zeichen sein, das `icx()` in `01b-icons.js` kennt (sonst dort ergänzen).
-Aufgabentypen (`task.type`): `read` (nur lesen), `play` (eine Partie), `count` (`m`: `tac` Taktik mit Themen `th`, `own` eigene Fehler, `end` Endspiel `eg`, `line` Eröffnung mit `rep`), `duel` (`bot`, `need`: `win`/`face`, `tc`, optional `req`).
-Neue Figuren zusätzlich in `CHARS` (Gegner) und `HJ_PORT` (Porträt).
+Bildschirmtext und `sprecher.txt` gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie. Die festen Trainersätze stehen in `tools/stimmen/trainer.txt`.
 
-Texte der Hauptgeschichte, der Saison, des Narrenkalenders, des Prologs, der Minispiele und die festen Trainersätze stehen auch in `tools/stimmen/sprechliste.txt` (wer sagt was, für die Aufnahme). Beide gemeinsam ändern, `tests/stimmen_test.py` und `tests/vorlesen-browser.cjs` vergleichen sie.
-
-**Ohne App-Update:** Blätter für den Narrenkalender können als eigenes Paket erscheinen, mit denselben Aufgabentypen und Duellregeln. Aufbau und Ablauf: [geschichten/README.md](../geschichten/README.md). Kapitel der Hauptgeschichte gehören weiter hierher.
+**Ohne App-Update:** Blätter für den Narrenkalender erscheinen mit der Angabe `ERSCHEINT: ohne App-Update` als eigenes Paket. Kapitel der Hauptgeschichte brauchen ein Update.
 
 ## 6. Wiederholbare Formate (das „Unendlich“)
 

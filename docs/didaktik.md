@@ -21,7 +21,7 @@ Nach …b5 ist der Turm a4 angegriffen. Ohne b7 gewinnt Txa6 den Springer. Steht
 
 ## Sieben Lektionen für die Entwicklung
 
-Die Karten stehen in [lernkarten_master.csv](../lernkarten/lernkarten_master.csv) und sind für die fachliche Durchsicht und den Einzelimport gedacht. `node tools/lernkarten.cjs --export strategie-01a` gibt eine Karte als Importdatei aus. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
+Die Karten stehen in [lernkarten_master.csv](../inhalte/lernkarten/lernkarten_master.csv) und sind für die fachliche Durchsicht und den Einzelimport gedacht. `node tools/lernkarten.cjs --export strategie-01a` gibt eine Karte als Importdatei aus. Sie werden noch keinem Schüler automatisch als Leistungsaufgabe zugeteilt. Erst A spielen und erklären, dann B ohne Tipp versuchen. Vor dem zweiten Zug soll der Schüler sagen, was der Gegner gegenüber A verändert hat.
 
 | Paar | Leitfrage vor A | Vergleich nach B |
 |---|---|---|
@@ -33,7 +33,7 @@ Die Karten stehen in [lernkarten_master.csv](../lernkarten/lernkarten_master.csv
 | 06a und 06b | Was bleibt nach dem Rückschlag? | Warum lohnt sich derselbe Schlag jetzt nicht? |
 | 07a und 07b | Wessen König wird nach dem Abtausch aktiv? | Kannst du den letzten Bauern und deinen Turm behalten? |
 
-Zwei weitere Karten zeigen, wann der Plan nicht passt: **03c** (die Basis der Kette ist gedeckt) und **05c** (offene Linie ohne Ziel). Aufbau und Abnahme stehen in [Designvorlage](../lernkarten/DESIGNVORLAGE.md) und [Prozesskarten](../lernkarten/PROZESSKARTEN.md).
+Zwei weitere Karten zeigen, wann der Plan nicht passt: **03c** (die Basis der Kette ist gedeckt) und **05c** (offene Linie ohne Ziel). Aufbau und Abnahme stehen in [Designvorlage](../inhalte/lernkarten/DESIGNVORLAGE.md) und [Prozesskarten](../inhalte/lernkarten/PROZESSKARTEN.md).
 
 ## Strategiekarten in der App ab 1.88.0
 

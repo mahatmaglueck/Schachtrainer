@@ -1,0 +1,45 @@
+TITEL
+Journée du gros pull
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Le chauffage reste éteint
+
+GESCHICHTE
+Aujourd’hui, le chauffage de l’auberge reste éteint – Journée du gros pull. Un géant entre d’un pas lourd, dans un pull aussi épais qu’un matelas : Paul le Pull, bûcheron des montagnes. « Celui qui a froid contre moi, grogne-t-il, n’a pas bien emmitouflé son roi. »
+
+AUFTRAG
+Échauffe-toi avec une ouverture, {n}. Développer, roquer – et tu auras chaud.
+
+KNOPF
+Jouer une ouverture
+
+DANACH
+Tu as chaud maintenant. Paul tapote la chaise en face de lui.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Bien emmitouflé
+
+GESCHICHTE
+Paul s’assoit et la chaise gémit. Erna t’a mis une écharpe. « Emmitoufle-le, chuchote Gustav, avant que le vent arrive. »
+
+AUFTRAG
+Bats Paul – et roque au plus tard au 10e coup. Un roi sans pull attrape froid.
+
+REGEL
+Gagner et roquer au plus tard au 10e coup.
+
+DANACH
+Paul enlève un de ses pulls et te l’offre. Il est énorme. Tu reçois l’autocollant du pull.
+
+GEGNER AM ANFANG
+Alors, bien emmitouflé ?
+
+GEGNER GEWINNT
+Brrr – ton roi a gelé. L’année prochaine, apporte une écharpe !
+
+GEGNER VERLIERT
+Au chaud et en sécurité. Respect, petit bûcheron.

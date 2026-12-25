@@ -1,0 +1,49 @@
+TITEL
+Fiesta de las cometas
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El hilo roto
+
+GESCHICHTE
+El viento de otoño barre hojas amarillas por el largo camino. Fridolin se sujeta el monóculo y lee el periódico mientras camina.
+
+«Edición especial», murmura. «En la fiesta de las cometas se rompió un hilo. La cometa del alcalde sobrevoló tres pueblos y fue vista por última vez en lo alto de una torre. La lección: todo depende del hilo.»
+
+«Y aquí, una adivinanza», dice. «Solo camino en diagonal y en toda mi vida veo un único color. Mi hermano solo ve el otro. ¿Quién soy?» Dobla el periódico. «Sabrá la solución después del trabajo.»
+
+AUFTRAG
+Una pieza clavada cuelga como una cometa de su hilo. Encuentre dos clavadas.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+Fridolin asiente. «Correcto. Es el alfil. En la diagonal adecuada, él sujeta el hilo.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La cometa roja
+
+GESCHICHTE
+En la colina, Vera hace volar una cometa roja. No tiene prisa. «El viento aguantará toda la tarde», dice. «¿Jugamos hasta que amaine?»
+
+AUFTRAG
+Juegue al menos 25 jugadas contra Vera. Mantenga su posición firme como el hilo de una cometa. El resultado es secundario.
+
+REGEL
+Jugar al menos 25 jugadas.
+
+DANACH
+El viento amaina y la cometa roja aterriza suavemente a tus pies. Vera te la regala. Recibes la pegatina de la cometa.
+
+GEGNER AM ANFANG
+El viento es bueno. Empecemos.
+
+GEGNER GEWINNT
+Se te ha roto el hilo. A veces pasa.
+
+GEGNER VERLIERT
+No has soltado el hilo. Qué bonito.

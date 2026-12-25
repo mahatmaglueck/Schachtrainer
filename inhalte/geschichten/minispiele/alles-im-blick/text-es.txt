@@ -1,0 +1,11 @@
+TITEL
+Todo a la vista
+
+GEGNER ZUR BEGRÜSSUNG
+Desde mi banco veo todo el pueblo.
+
+REGEL
+Coloca {k} piezas: {l}. Juntas deben atacar todas las casillas libres. Toca para poner, toca otra vez para quitar.
+
+TIPP
+En el centro una pieza ve más.

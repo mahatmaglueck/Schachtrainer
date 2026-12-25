@@ -1,0 +1,59 @@
+TITEL
+La fortezza paziente
+
+AKT
+Atto II
+
+ORT
+la fortezza
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Il coach della valle
+
+GESCHICHTE
+Oltre il ponte il sentiero scende ripido nella valle, dove la nebbia riposa come latte in una scodella. In fondo, davanti a una fortezza di pietra grigia, un uomo con un maglione giallo senape siede su una sedia pieghevole, matita dietro l’orecchio, taccuino sulle ginocchia.
+
+«Tu sei quello del ponte», dice senza alzare gli occhi. «Ben fischia solo quando qualcuno passa. Io sono Theo.» Gira una pagina. «Mira cambia tutto finché sulla scacchiera non resta quasi niente. Poi aspetta. E prima o poi fai uno svarione perché ti annoi.»
+
+Indica due scacchiere quasi vuote: due re, qualche pedone. «È qui che si decidono le partite. Non lassù, nella mischia.»
+
+Pensi alle parole di Erna, alla torre di Gustav. Theo nota il tuo sguardo. «Vuoi arrivare fino in cima, eh? Allora prima impara a non scivolare qui sotto.»
+
+AUFTRAG
+Un finale: far passare il pedone. Mira cambia tutto – alla fine decide proprio una posizione così. Poi bussiamo.
+
+KNOPF
+Al finale di pedoni
+
+DANACH
+Theo chiude il taccuino. «Bene. E ricorda: la noia è il suo pezzo più forte.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Davanti al portone
+
+GESCHICHTE
+Il portone si apre cigolando. Dietro c’è Mira, con un grande scudo rotondo di legno al braccio e la treccia castana sulla spalla. «Non ho fretta», dice calma. «E tu?»
+
+Giocate nel cortile. Lei cambia cavallo con cavallo, alfiere con alfiere. La nebbia scavalca le mura. Theo siede in disparte e non prende appunti. È la prima volta.
+
+AUFTRAG
+Non innervosirti. Ogni cambio è una domanda: chi sta meglio dopo?
+
+DANACH
+Mira abbassa lo scudo. «Sei stato più paziente di me. Succede di rado.» Indica le montagne. «Kai aspetta al Passo del Tuono. E Kai è tutto tranne che paziente.» Theo si alza e chiude la sedia. «Vengo con te. Nessuno attraversa il passo da solo.»
+
+BELOHNUNG
+Espugnatore di fortezze
+
+GEGNER AM ANFANG
+Non ho fretta. E tu?
+
+GEGNER GEWINNT
+La pazienza batte la fretta. La fortezza resta chiusa.
+
+GEGNER VERLIERT
+Sei stato più paziente di me. Il portone è aperto.

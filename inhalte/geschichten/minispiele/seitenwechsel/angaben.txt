@@ -1,0 +1,4 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: tausch
+TEXTE: re
+EINLEITUNG WIE: mauer

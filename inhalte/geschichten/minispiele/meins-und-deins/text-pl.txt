@@ -1,0 +1,11 @@
+TITEL
+Moje i twoje
+
+GEGNER ZUR BEGRÜSSUNG
+Rycerz dzieli sprawiedliwie. Czerwone są moje!
+
+REGEL
+Zbierasz tylko żółte misie. Czerwone zagradzają ci drogę. Wygrywa ten, kto skończy pierwszy.
+
+TIPP
+Zanim ruszysz, policz kroki do każdego misia.

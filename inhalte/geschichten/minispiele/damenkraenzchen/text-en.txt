@@ -1,0 +1,11 @@
+TITEL
+Queens’ tea party
+
+GEGNER ZUR BEGRÜSSUNG
+I’ll wait. The bears won’t run away.
+
+REGEL
+Queen against queen: who eats more? Never stand where the other one can capture you.
+
+TIPP
+The queen moves straight and diagonally. Don’t forget the diagonals.

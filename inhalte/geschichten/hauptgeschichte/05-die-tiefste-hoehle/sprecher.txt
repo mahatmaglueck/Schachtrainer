@@ -1,0 +1,43 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[hoe1-1]
+erzaehler: Am Fuß der Nebelberge steht eine alte Bibliothek, halb in den Fels gebaut. Zwischen den Regalen wartet ein hagerer Herr mit Monokel und dunkelgrüner Weste: der spitzfindige Fridolin.
+
+[hoe1-2]
+fridolin: [dryly, formal] Theo schickt Sie,
+erzaehler: sagt er, ohne aufzusehen.
+fridolin: Er schickt mir alle, die er mag und nicht mehr weiterbringt. Sie haben Kai geschlagen. Und dennoch verlieren Sie Partien. [slowly] Nicht wegen Ihrer Gegner, sondern wegen jemandem, den Sie sehr gut kennen.
+
+[hoe1-3]
+erzaehler: Er nimmt eine Laterne und führt dich durch eine Tür hinter dem letzten Regal. Eine Treppe, dann eine Höhle. An den Wänden schimmern Bretter – und auf jedem steht eine Stellung aus deinen eigenen Partien. Jede einzelne ein Fehler.
+
+[hoe1-4]
+fridolin: Ihre Fehler,
+erzaehler: sagt Fridolin.
+fridolin: [sarcastically polite] Bitte sehr. Korrigieren Sie sie. Wer zum Turm will, muss zuerst an sich selbst vorbei.
+
+[hoe1-out]
+erzaehler: Die Bretter an den Wänden werden dunkel, eins nach dem anderen. [whispering] Nur im hintersten Winkel der Höhle bewegt sich noch etwas.
+
+[hoe1-say]
+fridolin: Zwei Stellungen aus Ihren eigenen Partien – genau die, auf die Ihr Schatten wartet. Finden Sie den Zug, den Sie damals übersehen haben.
+
+[hoe2-1]
+erzaehler: [mysteriously] Aus dem Dunkel tritt eine Gestalt. Sie hat deine Größe, deinen Umhang, deinen Gang – nur ihr Gesicht ist aus Rauch, und die Augen leuchten weiß.
+
+[hoe2-2]
+fridolin: [quietly] Dein Schatten,
+erzaehler: sagt Fridolin leise.
+fridolin: Er spielt wie Sie an Ihrem schlechtesten Tag. Er kennt jede Figur, die Sie je haben hängen lassen.
+
+[hoe2-3]
+erzaehler: [mysteriously] Der Schatten setzt sich ans Brett. Er sagt nichts. Er wartet nur auf deinen Fehler.
+
+[hoe2-out]
+erzaehler: Der Schatten zerfällt zu Rauch, und durch einen Spalt in der Decke fällt Mondlicht. Fridolin putzt sein Monokel.
+fridolin: [clears throat] Nun. [pause] Das war – akzeptabel.
+erzaehler: Aus seinem Mund ist das ein Orden. Dann, nach einer Pause:
+fridolin: [softly] Ich begleite Sie noch ein Stück. Ich möchte sehen, wie das ausgeht.
+
+[hoe2-say]
+fridolin: [seriously] Er wartet auf Ihre alten Fehler. Machen Sie keinen davon. Das ist alles.

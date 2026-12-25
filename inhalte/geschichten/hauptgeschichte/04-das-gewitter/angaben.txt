@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: gewitter
+ZEICHEN: ⚡
+FARBEN: sky60, blue24
+ENDGEGNER: kai
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: gew1
+LEHRER: theo
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: fork, pin
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: gew2
+LEHRER: theo
+AUFGABE: Duell
+GEGNER: kai
+ZIEL: gewinnen
+BEDENKZEIT: 10+5
+VORHER STARK IN: Taktik 5

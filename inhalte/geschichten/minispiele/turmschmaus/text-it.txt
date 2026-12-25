@@ -1,0 +1,11 @@
+TITEL
+Banchetto delle torri
+
+GEGNER ZUR BEGRÜSSUNG
+La mia torre teme solo la pancia vuota!
+
+REGEL
+Torre contro torre: chi mangia di più? Attento, potete catturarvi.
+
+TIPP
+Prima di ogni mossa guarda tutta la traversa e tutta la colonna.

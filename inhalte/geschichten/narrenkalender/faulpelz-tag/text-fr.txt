@@ -1,0 +1,36 @@
+TITEL
+Journée de la paresse
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Le hamac
+
+GESCHICHTE
+Gustav est allongé dans un hamac devant l’auberge. « Journée de la paresse, marmonne-t-il. Résous quelques mats en un. Tout travail en plus est interdit aujourd’hui. »
+
+AUFTRAG
+Trois mats en un. Un coup, terminé, hamac.
+
+KNOPF
+Résoudre trois énigmes
+
+DANACH
+Gustav ronfle, satisfait.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Vite fini
+
+GESCHICHTE
+Mira a apporté une chaise longue. « Je veux finir tôt aujourd’hui, dit-elle. Toi aussi ? »
+
+AUFTRAG
+Bats Mira en 30 coups au maximum. Ensuite, direction le hamac.
+
+REGEL
+Gagner en 30 coups au maximum.
+
+DANACH
+Mira bâille. « Déjà fini ? Parfait. » Tu reçois l’autocollant du paresseux.

@@ -1,0 +1,32 @@
+TITEL
+Dice chess
+
+ORT
+Gambit Bridge
+
+GEGNER ZUR BEGRÜSSUNG
+Hand me the die! A knight takes every roll with dignity.
+
+EINLEITUNG
+A wooden die bounces across the planks. Ben catches it with his helmet. “Saved! A knight never lets a die fall into the gorge.”
+
+He lifts the helmet. “A three! My bishop’s turn. And of all things, a pawn is in its way.”
+
+AUFTRAG
+Move the piece you rolled and checkmate Ben. If it can’t move, you skip your turn. In check you may escape with any legal move.
+
+REGEL
+Roll before each move: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. You move that piece. If you can’t, you skip your turn. In check you may move any piece. Checkmate wins.
+
+TIPP
+Make room for bishops and queen early. Then you can use more of your rolls.
+
+WEITERE TIPPS
+Open lines for bishops and queen early – otherwise many rolls are wasted.
+
+Don’t leave pieces unprotected: your opponent may roll exactly the piece that can capture.
+
+Giving check pays twice: your opponent has to defend, whatever they roll.
+
+LERNZIEL
+How each piece moves, seizing chances

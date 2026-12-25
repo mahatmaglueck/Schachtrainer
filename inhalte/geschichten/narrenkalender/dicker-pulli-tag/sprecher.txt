@@ -1,0 +1,22 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[np1-1]
+erzaehler: Heute bleibt die Heizung im Wirtshaus aus – Dicker-Pulli-Tag. Durch die Tür stapft ein Riese von Mann in einem Pullover, so dick wie eine Matratze: Pullunder-Paul, Holzfäller aus den Bergen. [gruffly] „Wer bei mir friert“, brummt er, „hat seinen König nicht warm eingepackt.“
+
+[np1-out]
+erzaehler: Dir ist warm. Paul klopft auf den Stuhl gegenüber.
+
+[np1-say]
+gustav: [warmly] Wärm dich mit einer Eröffnung auf. Entwickeln, Rochade – dann wird dir warm.
+
+[np2-1]
+erzaehler: Paul setzt sich, dass der Stuhl ächzt. Erna hat dir einen Schal umgelegt.
+gustav: [whispering] Pack ihn ein,
+erzaehler: flüstert Gustav,
+gustav: bevor der Wind kommt.
+
+[np2-out]
+erzaehler: Paul zieht sich einen seiner Pullover aus und schenkt ihn dir. Er ist riesig. Du bekommst den Pulli-Sticker.
+
+[np2-say]
+gustav: Gewinn gegen Paul – und rochier spätestens im 10. Zug. Ein König ohne Pulli erkältet sich.

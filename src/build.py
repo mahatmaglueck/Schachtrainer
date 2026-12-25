@@ -36,11 +36,24 @@ def ersetze(text, alt, neu):
     return text.replace(alt, neu)
 
 
+# --- Geschichten: inhalte/geschichten/, je Ordner eine (tools/inhalte.py prüft und liest sie) ---
+import sys
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import inhalte
+try:
+    ALLE = inhalte.alle()
+    GESCHICHTEN, MINITEXTE, SAETZE = inhalte.fuer_app(ALLE)
+    SZENENBILDER = {n: p for g in ALLE if not g.nachladen for n, p in g.bilder().items()}
+except inhalte.Mangel as e:
+    raise SystemExit(f"Geschichten: {e}")
+
 # --- Übersetzungstabelle l10n/texts.csv: eine Zeile je Text, eine Spalte je Sprache ---
 import csv
 with open(os.path.join(ROOT, "l10n", "texts.csv"), encoding="utf-8") as f:
     rows = list(csv.reader(f))
 LANGS = rows[0][1:]
+assert LANGS == inhalte.SPRACHEN
+rows += MINITEXTE
 TEXTS = {}
 ph = re.compile(r"\{(\w+)\}")
 for r in rows[1:]:
@@ -68,6 +81,8 @@ import hashlib as _h
 with open(os.path.join(ROOT, "l10n", "ui.csv"), encoding="utf-8") as f:
     urows = list(csv.reader(f))
 ucols = urows[0]
+# Die Tabelle gilt vor den Geschichten, wenn beide denselben Text kennen.
+urows[1:1] = [[s[inhalte.SPRACHEN.index(l)] for l in ucols] for s in SAETZE]
 UIV = _h.sha1(json.dumps([rows, urows], ensure_ascii=False).encode()).hexdigest()[:10]
 for old in os.listdir(os.path.join(ROOT, "js")):
     if re.fullmatch(r"(ui|lang)-[a-z_]+\.js", old):
@@ -107,29 +122,29 @@ with open(os.path.join(ROOT, "data", "skills.json"), encoding="utf-8") as f:
 with open(os.path.join(ROOT, "data", "learning-deck.json"), encoding="utf-8") as f:
     learning += "const LP_DECK=" + json.dumps(json.load(f), separators=(",", ":")) + ";\n"
 # Strategiekarten: nur fachlich freigegebene Zeilen, sonst bleibt die Liste leer
-with open(os.path.join(ROOT, "lernkarten", "lernkarten_master.csv"), encoding="utf-8") as f:
+with open(os.path.join(ROOT, "inhalte/lernkarten", "lernkarten_master.csv"), encoding="utf-8") as f:
     cards = {r["card_id"]: r for r in csv.DictReader(f)}
-with open(os.path.join(ROOT, "lernkarten", "freigabe.txt"), encoding="utf-8") as f:
+with open(os.path.join(ROOT, "inhalte/lernkarten", "freigabe.txt"), encoding="utf-8") as f:
     approved = [x.split("#")[0].strip() for x in f]
 strategy = []
 for cid in filter(None, approved):
     if cid not in cards:
-        raise SystemExit("lernkarten/freigabe.txt: unbekannte Karte " + cid)
+        raise SystemExit("inhalte/lernkarten/freigabe.txt: unbekannte Karte " + cid)
     r = cards[cid]
     strategy.append({**{k: v for k, v in r.items() if v}, "expected_moves": r["expected_moves"], "min_elo": int(r["min_elo"]),
                      "max_elo": int(r["max_elo"]), "is_counterexample": r["is_counterexample"] == "true"})
+learning += "const GESCHICHTEN=" + json.dumps(GESCHICHTEN, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
 learning += "const STRATEGY_CARDS=" + json.dumps(strategy, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + ";\n"
 # Vorlesen: Aufnahmen abmelden, die nicht mehr zu Text oder Stimme passen (kein Teil des gebauten Codes)
-import sys
 sys.path.insert(0, os.path.join(ROOT, "tools", "stimmen"))
 from liste import bereinigen
 bereinigen()
 
-# Figuren und Questbilder: Originale liegen je Figur in figuren/ und in quests/, die App liest img/hero/
+# Figuren und Szenenbilder: Originale liegen in inhalte/, die App liest img/hero/
 import glob
 from liste import figuren
 for ordner, f in figuren().items():
-    d = os.path.join(ROOT, "figuren", ordner)
+    d = os.path.join(ROOT, "inhalte/figuren", ordner)
     bilder = sorted(os.path.basename(p) for p in glob.glob(os.path.join(d, "*.jpg")))
     bilder.sort(key=lambda b: b != "portrait.jpg")
     for b in bilder:
@@ -148,8 +163,10 @@ for ordner, f in figuren().items():
         t += f"\n## Stimme\n\n[Stimmprobe anhören](stimmprobe.mp3)\n\n- ElevenLabs-Kennung: `{s['voice_id']}`\n- Neu bauen: ElevenLabs → Stimmenerstellung, mit dieser Beschreibung:\n\n> {s['beschreibung']}\n"
     else:
         t += "\n## Stimme\n\nKeine eigene.\n"
-    wr(f"figuren/{ordner}/README.md", t)
-for p in glob.glob(os.path.join(ROOT, "quests", "*.jpg")):
+    wr(f"inhalte/figuren/{ordner}/README.md", t)
+for name, p in SZENENBILDER.items():
+    shutil.copyfile(p, os.path.join(ROOT, "img/hero", name + ".jpg"))
+for p in glob.glob(os.path.join(ROOT, "inhalte/geschichten/bilder", "*.jpg")):
     shutil.copyfile(p, os.path.join(ROOT, "img/hero", os.path.basename(p)))
 tpl = tpl.replace("/*__APP__*/", '"use strict";\n' + learning + "\n" + "".join(rd("app/" + f) for f in APP))
 tpl = tpl.replace("__L10N__", L10N).replace("__UIV__", UIV)
