@@ -35,7 +35,7 @@ class Inhalte(unittest.TestCase):
     def test_alle_geschichten(self):
         alle = I.alle()
         self.assertGreaterEqual(len(alle), 51)
-        self.assertNotIn("markttag", {g.id for g in alle}, "Die Vorlage gehört nicht in die App")
+        self.assertFalse([g.wo for g in alle if g.ordner.name.startswith("_")], "Die Vorlage gehört nicht in die App")
         for g in alle:
             g.bilder()
         self.assertGreaterEqual(sum(not g.fehlende_sprachen() for g in alle), 51)
