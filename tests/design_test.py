@@ -38,7 +38,7 @@ def issues(name, text, tokens):
         return re.sub(r'[^\n]', ' ',m[0])
     text=re.sub(r'/\*.*?\*/|^\s*//[^\n]*',blank,text,flags=re.S|re.M)
     if name == 'src/app/07-reiter.js':
-        for m in re.finditer(r"^\s*(bot|match|review|tactic):\[([^\]]+)\]",text,re.M):
+        for m in re.finditer(r"^\s*(bot|match|review|tactic):\s*\[([^\]]+)\]",text,re.M):
             expected={'bot':'botShare','match':'prepb','review':'zshare','tactic':'prepshare'}
             ids=re.findall(r"'(\w+)'",m[2])
             if len(ids)!=4 or ids[2]!=expected[m[1]]:
@@ -100,12 +100,12 @@ def issues(name, text, tokens):
                 yield 'Fremde Stationsfarbe',block.start(2)+m.start()
     # Nur die Palette selbst darf Farbliterale definieren.
     if name=='src/app/00-art.js':
-        text=re.sub(r"^ [a-z]+[a-z0-9]*:'#[a-fA-F0-9]{3,8}',$",blank,text,flags=re.M)
+        text=re.sub(r"^ +[a-z]+[a-z0-9]*: ?'#[a-fA-F0-9]{3,8}',$",blank,text,flags=re.M)
     # Brettpalette je Figurensatz (tools/figuren.py): genau diese fünf Werte, keine anderen Farben.
     if name in('src/figuren.css','css/look.css'):
         text=re.sub(r'--(?:light|dark|b-last|b-sel|b-err):#[a-f0-9]{6}(?:[a-f0-9]{2})?;',blank,text)
     if name=='src/app/03-brett.js':
-        text=text.replace("cgRender($('zboard'),options)", "cgRender($('board' ),options)")
+        text=text.replace("cgRender($('zboard'), options)", "cgRender($('board' ), options)")
     # Positions-, Bild- und Messdaten sind ausschließlich als CSS-Variablen zulässig.
     def binding(m):
         parts=m[1].split(';')
@@ -162,7 +162,7 @@ def windows(files):
     found=set()
     for name,text in files.items():
         if name.startswith('src/app/'):
-            calls=len(re.findall(r'(?<!function )\bhjModal\(',text));ids=re.findall(r"hjModal\('(\w+)'",text)
+            calls=len(re.findall(r'(?<!function )\bhjModal\(',text));ids=re.findall(r"hjModal\(\s*'(\w+)'",text)
             found|=set(ids)
             if calls!=len(ids):found.add(name+': Fenster ohne festen Namen')
             # Einfache Rückfragen des Browsers sind auch Fenster. Dafür gibt es askBox.

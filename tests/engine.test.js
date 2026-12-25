@@ -12,7 +12,7 @@ vm.runInContext(fs.readFileSync(process.argv[2] || path.join(root, 'src/engine.j
  const tac=read('10-taktik.js'),study=read('50-study.js')
  vm.runInContext(`
   function mvUci(g,u){return g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})}
-  ${study.slice(study.indexOf('const STUDY_SQ='),study.indexOf('function studyHits'))}
+  ${study.slice(study.indexOf('const STUDY_SQ ='),study.indexOf('function studyHits'))}
   function studyFind(g,test){return STUDY_SQ.filter(sq=>g.get(sq)&&test(g.get(sq),sq))}
   ${tac.slice(tac.indexOf('function ownLoose'),tac.indexOf('function ownCompare'))}
  `,ctx)

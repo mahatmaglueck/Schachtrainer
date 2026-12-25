@@ -41,12 +41,12 @@ def bekannt():
     kalender = lies("src/app/35-held-narrenkalender.js")
     figuren = lies("src/app/05-modi-spielen.js") + kalender.split("];")[0]
     return {
-        "bots": set(re.findall(r"\{id:'([a-z]+)',e:'", figuren)),
+        "bots": set(re.findall(r"\{\s*id: ?'([a-z]+)',\s*e: ?'", figuren)),
         "themes": set(re.findall(r"'([A-Za-z0-9]+)' => '", lies("lib/Service/Puzzles.php").split("const THEMES = [")[1].split("];")[0])),
-        "endings": set(re.findall(r"\{id:'([a-z0-9]+)',(?:min|max):", lies("src/app/13-endspiele.js"))),
-        "colors": set(re.findall(r"^ ([a-z]+\d+[a-z0-9]*):'#", lies("src/app/00-art.js"), re.M)),
-        "ids": set(re.findall(r"^ \{id:'([a-z]+)',(?!e:)", kalender, re.M)),
-        "steps": set(re.findall(r"N_\('([a-z]+\d)'", kalender)) | set(re.findall(r'"k":"([a-z]+\d+)"', lies("src/app/30-held-basis.js"))),
+        "endings": set(re.findall(r"\{\s*id: ?'([a-z0-9]+)',\s*(?:min|max):", lies("src/app/13-endspiele.js"))),
+        "colors": set(re.findall(r"^ +([a-z]+\d+[a-z0-9]*): ?'#", lies("src/app/00-art.js"), re.M)),
+        "ids": set(re.findall(r"\{\s*id: ?'([a-z]+)',(?!\s*e:)", kalender)),
+        "steps": set(re.findall(r"N_\(\s*'([a-z]+\d)'", kalender)) | set(re.findall(r'"k":"([a-z]+\d+)"', lies("src/app/30-held-basis.js"))),
     }
 
 

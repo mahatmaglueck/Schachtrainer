@@ -10,7 +10,7 @@ const {Chess}=require(path.join(ROOT,'src/vendor/chess.js'))
 const ctx={Chess,START_FEN:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',HJ:{s:{}},TODAY:'2026-03-01'}
 ctx.mvUci=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})
 vm.createContext(ctx)
-const rd=f=>fs.readFileSync(path.join(ROOT,'src/app',f),'utf8').replace(/\bconst (\w+)=/g,'var $1=')
+const rd=f=>fs.readFileSync(path.join(ROOT,'src/app',f),'utf8').replace(/\bconst (\w+) ?=/g,'var $1=')
 vm.runInContext(rd('52-wiederholung.js').split('\n').filter(l=>!/^(const|var) STUDY_(GAPS|UP)/.test(l)||true).join('\n')
  .replace(/function studySchedAll[\s\S]*$/,''),ctx)
 vm.runInContext(rd('52b-offen-daten.js')+'\n'+rd('53-offen.js'),ctx)

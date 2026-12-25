@@ -9,7 +9,7 @@ const {Chess}=require(path.join(ROOT,'src/vendor/chess.js'))
 const ctx={Chess,START_FEN:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',OPEN_MORE:[]}
 ctx.mvUci=(g,u)=>g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'})
 vm.createContext(ctx)
-vm.runInContext(fs.readFileSync(path.join(ROOT,'src/app/53-offen.js'),'utf8').replace(/\bconst (\w+)=/g,'var $1='),ctx)
+vm.runInContext(fs.readFileSync(path.join(ROOT,'src/app/53-offen.js'),'utf8').replace(/\bconst (\w+) ?=/g,'var $1='),ctx)
 const J=ctx,PER=10,THEMES=['mate','defend','save','win','exchange','develop','castle']
 const key=f=>f.split(' ').slice(0,4).join(' ')
 const practice=fs.readFileSync(path.join(ROOT,'docs/praxistest/praxistest-aufgaben.pgn'),'utf8')

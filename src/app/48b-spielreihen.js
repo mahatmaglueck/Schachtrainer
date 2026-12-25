@@ -2,194 +2,497 @@
    Drei Reihen unter der Startkarte statt drei Reitern. Karten und Reihen wie auf „Heute“ (tdGroup, 40b-heute-liste.js).
    Bots: wer zurück ist, dann zuletzt gespielte, dann weitere. Freunde: echte Menschen, die zuletzt gespielten vorn.
    Plattformen: feste und eigene Links, Reihenfolge und eigene Einträge in HJ.s.plat (gleicht sich mit dem Spielstand ab). */
-const SP_BOTS=10,SP_PEOPLE=12,SP_OWN=8
-function spMemory(c){
- const last=HJ.s?.opp?.[c.id]?.last
- if(!Number.isFinite(last)||last<=0||last>Date.now())return ''
- const memory=T('path.meet',{n:c.n,d:new Date(last).toLocaleDateString(LANG)})
- const learned=Object.entries(lpLoad().skills).find(([id,x])=>LP_SKILLS[id-1]&&x.qualified&&!lpRefresh(x)&&Date.parse(x.qualified)>last+86400000)
- return learned?memory+' · '+T('journey.learned')+' · '+T(LP_SKILLS[learned[0]-1].label):memory
+const SP_BOTS = 10,
+  SP_PEOPLE = 12,
+  SP_OWN = 8;
+function spMemory(c) {
+  const last = HJ.s?.opp?.[c.id]?.last;
+  if (!Number.isFinite(last) || last <= 0 || last > Date.now()) return '';
+  const memory = T('path.meet', { n: c.n, d: new Date(last).toLocaleDateString(LANG) });
+  const learned = Object.entries(lpLoad().skills).find(
+    ([id, x]) => LP_SKILLS[id - 1] && x.qualified && !lpRefresh(x) && Date.parse(x.qualified) > last + 86400000,
+  );
+  return learned ? memory + ' · ' + T('journey.learned') + ' · ' + T(LP_SKILLS[learned[0] - 1].label) : memory;
 }
 // Nur das Bild, kein verknüpftes Porträt: Die ganze Karte öffnet die Einrichtung, nicht das Profil.
-function spArt(c){
- if(c.id==='schatten')return{scene:'p-held',shade:true}
- if(HJ_PORT.includes(c.id))return{face:c.id}
- return c.bot?{ic:'user',n:(Array.from(c.n||'')[0]||'').toUpperCase()}:{n:c.e||'♟'}
+function spArt(c) {
+  if (c.id === 'schatten') return { scene: 'p-held', shade: true };
+  if (HJ_PORT.includes(c.id)) return { face: c.id };
+  return c.bot ? { ic: 'user', n: (Array.from(c.n || '')[0] || '').toUpperCase() } : { n: c.e || '♟' };
 }
-function spWhen(at){
- if(!Number.isFinite(at)||at<=0)return ''
- const d=Math.max(0,trainingDay(Date.now())-trainingDay(at*1000)),t=new Date(at*1000),L=LANG||'de'
- // Der Tag bricht nicht um, auf schmalen Karten steht er dann in der zweiten Zeile.
- return (d<7?new Intl.RelativeTimeFormat(L,{numeric:'auto'}).format(-d,'day'):t.toLocaleDateString(L,{day:'numeric',month:'short',...(t.getFullYear()!==new Date().getFullYear()?{year:'numeric'}:{})})).replace(/ /g,'\u00a0')
+function spWhen(at) {
+  if (!Number.isFinite(at) || at <= 0) return '';
+  const d = Math.max(0, trainingDay(Date.now()) - trainingDay(at * 1000)),
+    t = new Date(at * 1000),
+    L = LANG || 'de';
+  // Der Tag bricht nicht um, auf schmalen Karten steht er dann in der zweiten Zeile.
+  return (
+    d < 7
+      ? new Intl.RelativeTimeFormat(L, { numeric: 'auto' }).format(-d, 'day')
+      : t.toLocaleDateString(L, {
+          day: 'numeric',
+          month: 'short',
+          ...(t.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}),
+        })
+  ).replace(/ /g, '\u00a0');
 }
-const spKey=c=>c.bot?c.n+'-Bot':c.n
-const spResTx=(r,me)=>{const k=r==='1/2-1/2'?'mt.draw':r==='1-0'||r==='0-1'?(r==='1-0')===(me==='w')?'mt.won':'mt.lost':'';return k?T(k):''}
+const spKey = c => (c.bot ? c.n + '-Bot' : c.n);
+const spResTx = (r, me) => {
+  const k =
+    r === '1/2-1/2'
+      ? 'mt.draw'
+      : r === '1-0' || r === '0-1'
+        ? (r === '1-0') === (me === 'w')
+          ? 'mt.won'
+          : 'mt.lost'
+        : '';
+  return k ? T(k) : '';
+};
 
 // Wer einen Gegner antippt, sieht zuerst seine Karte. Von dort geht es zu „Spielen“ und „Analyse“.
-const spProfile=key=>cpOpen(key,'over',SPV.back)
+const spProfile = key => cpOpen(key, 'over', SPV.back);
 
 /* ---------- Bots ---------- */
-function spBots(){
- const all=allOpp(),L=spLists(),due=rvDue().filter(id=>rvAsks(id)&&spOk(spOpp(id))),seen=new Set(),out=[]
- const add=(c,r,hot,go)=>{if(!spOk(c)||ARCH.has(c.id)||seen.has(c.id))return;seen.add(c.id);out.push({id:'bot-'+c.id,art:spArt(c),t:c.n,r,hot,go})}
- // Die laufende Partie steht vorn. Ohne nächsten Gegner zeigt sie schon die Startkachel (spCard).
- const R=spRaw(),rc=R&&spOpp(R.c)
- if(R&&spOk(rc)&&spNext()){
-  const n=R.m.length,left=R.tc&&R.tc!=='off'&&R.ck?.[R.side]!=null?ckFmt(R.ck[R.side]):''
-  out.push({id:'resume',art:{fen:tdFen('',R.m),flip:R.side==='b',last:R.m.at(-1)},t:T('today.game',{n:rc.n}),hot:true,
-   r:[(n%2?'b':'w')===R.side?stT(['Du bist am Zug','Your move']):spS('{n} ist am Zug','{n} to move',{n:rc.n}),spS('{n}. Zug','move {n}',{n:Math.floor(n/2)+1}),left&&spS('{t} verbleibend','{t} left',{t:left})].filter(Boolean).join(' · '),go:spResume})
- }
- for(const id of due)add(spOpp(id),T('rv.tag'),true,()=>rvChallenge(id))
- for(const k of SP.recent||[]){
-  const c=all.find(x=>spKey(x)==k),g=(SP.last||{})[k]
-  if(c)add(c,g?[spResTx(g.r,g.me),spWhen(g.at)].filter(Boolean).join(' · '):spElo(c),false,()=>spProfile(c.id))
- }
- for(const c of L.fav.concat(L.reise,L.spezial))add(c,spElo(c)||spPlace(c),false,()=>spProfile(c.id))
- // Rückkehrer stehen immer da, auch wenn es viele sind.
- return out.slice(0,Math.max(SP_BOTS,due.length+1)).concat({id:'more',art:{scene:'figuren'},t:T('sp.allbots'),go:()=>spSetup(null)})
+function spBots() {
+  const all = allOpp(),
+    L = spLists(),
+    due = rvDue().filter(id => rvAsks(id) && spOk(spOpp(id))),
+    seen = new Set(),
+    out = [];
+  const add = (c, r, hot, go) => {
+    if (!spOk(c) || ARCH.has(c.id) || seen.has(c.id)) return;
+    seen.add(c.id);
+    out.push({ id: 'bot-' + c.id, art: spArt(c), t: c.n, r, hot, go });
+  };
+  // Die laufende Partie steht vorn. Ohne nächsten Gegner zeigt sie schon die Startkachel (spCard).
+  const R = spRaw(),
+    rc = R && spOpp(R.c);
+  if (R && spOk(rc) && spNext()) {
+    const n = R.m.length,
+      left = R.tc && R.tc !== 'off' && R.ck?.[R.side] != null ? ckFmt(R.ck[R.side]) : '';
+    out.push({
+      id: 'resume',
+      art: { fen: tdFen('', R.m), flip: R.side === 'b', last: R.m.at(-1) },
+      t: T('today.game', { n: rc.n }),
+      hot: true,
+      r: [
+        (n % 2 ? 'b' : 'w') === R.side
+          ? stT(['Du bist am Zug', 'Your move'])
+          : spS('{n} ist am Zug', '{n} to move', { n: rc.n }),
+        spS('{n}. Zug', 'move {n}', { n: Math.floor(n / 2) + 1 }),
+        left && spS('{t} verbleibend', '{t} left', { t: left }),
+      ]
+        .filter(Boolean)
+        .join(' · '),
+      go: spResume,
+    });
+  }
+  for (const id of due) add(spOpp(id), T('rv.tag'), true, () => rvChallenge(id));
+  for (const k of SP.recent || []) {
+    const c = all.find(x => spKey(x) == k),
+      g = (SP.last || {})[k];
+    if (c)
+      add(c, g ? [spResTx(g.r, g.me), spWhen(g.at)].filter(Boolean).join(' · ') : spElo(c), false, () =>
+        spProfile(c.id),
+      );
+  }
+  for (const c of L.fav.concat(L.reise, L.spezial)) add(c, spElo(c) || spPlace(c), false, () => spProfile(c.id));
+  // Rückkehrer stehen immer da, auch wenn es viele sind.
+  return out
+    .slice(0, Math.max(SP_BOTS, due.length + 1))
+    .concat({ id: 'more', art: { scene: 'figuren' }, t: T('sp.allbots'), go: () => spSetup(null) });
 }
 
 /* ---------- Freunde: Nextcloud, Lichess, Chess.com und importierte Partien ---------- */
-const SP_SRC={nc:'Nextcloud',lichess:'Lichess',chesscom:'Chess.com',pgn:'PGN'}
-async function spPeopleLoad(){
- if(!window.__SERVER||typeof api!=='function'||SPV.peopleAt>Date.now()-6e4)return
- SPV.peopleAt=Date.now()
- const jobs=['lichess','chesscom','pgn'].map(s=>api('/api/games?source='+s+'&limit=100').then(j=>j?.games||[]).catch(e=>{stErr(e);return[]}))
- if(stgCur()>=6)jobs.push(api('/api/matches').then(l=>{if(Array.isArray(l))MT.list=l;return[]}).catch(e=>{stErr(e);return[]}))
- SP.games=(await Promise.all(jobs)).flat()
- if(view==='spiel'&&SPV.sel&&!SPV.d)spSide()
+const SP_SRC = { nc: 'Nextcloud', lichess: 'Lichess', chesscom: 'Chess.com', pgn: 'PGN' };
+async function spPeopleLoad() {
+  if (!window.__SERVER || typeof api !== 'function' || SPV.peopleAt > Date.now() - 6e4) return;
+  SPV.peopleAt = Date.now();
+  const jobs = ['lichess', 'chesscom', 'pgn'].map(s =>
+    api('/api/games?source=' + s + '&limit=100')
+      .then(j => j?.games || [])
+      .catch(e => {
+        stErr(e);
+        return [];
+      }),
+  );
+  if (stgCur() >= 6)
+    jobs.push(
+      api('/api/matches')
+        .then(l => {
+          if (Array.isArray(l)) MT.list = l;
+          return [];
+        })
+        .catch(e => {
+          stErr(e);
+          return [];
+        }),
+    );
+  SP.games = (await Promise.all(jobs)).flat();
+  if (view === 'spiel' && SPV.sel && !SPV.d) spSide();
 }
-function spPeople(){
- const P=new Map(),person=(src,id,name)=>{const k=src+':'+String(id).toLowerCase();if(!P.has(k))P.set(k,{k,src,id,name,at:0,w:0,d:0,l:0,games:[]});return P.get(k)}
- const count=(p,r,me,at)=>{if(r==='1/2-1/2')p.d++;else if(r==='1-0'||r==='0-1')p[(r==='1-0')===(me==='w')?'w':'l']++;p.games.push({r,me,at});if(at>p.at)p.at=at}
- if(stgCur()>=6)for(const d of Array.isArray(MT.list)?MT.list:[]){
-  if(!d||d.status==='open'&&!d.canJoin&&!d.my)continue
-  const at=d.updated||d.created||0
-  if(d.status==='open'){P.set('open:'+d.id,{k:'open:'+d.id,src:'nc',name:d.oppName||T('mt.open.short'),at,match:d,hot:!!d.canJoin});continue}
-  const p=person('nc',d.opp||d.oppName,d.oppName)
-  if(d.status==='active'){if(!p.match||d.myTurn&&!p.match.myTurn)p.match=d;p.hot=!!p.match.myTurn;if(at>p.at)p.at=at}
-  else if(d.result)count(p,d.result,d.my,at)
- }
- for(const g of SP.games||[]){
-  const name=g.my_color==='w'?g.black:g.my_color==='b'?g.white:''
-  if(name&&SP_SRC[g.source])count(person(g.source,name,name),g.result,g.my_color,g.played_at||0)
- }
- return[...P.values()].sort((a,b)=>(b.hot?1:0)-(a.hot?1:0)||b.at-a.at)
+function spPeople() {
+  const P = new Map(),
+    person = (src, id, name) => {
+      const k = src + ':' + String(id).toLowerCase();
+      if (!P.has(k)) P.set(k, { k, src, id, name, at: 0, w: 0, d: 0, l: 0, games: [] });
+      return P.get(k);
+    };
+  const count = (p, r, me, at) => {
+    if (r === '1/2-1/2') p.d++;
+    else if (r === '1-0' || r === '0-1') p[(r === '1-0') === (me === 'w') ? 'w' : 'l']++;
+    p.games.push({ r, me, at });
+    if (at > p.at) p.at = at;
+  };
+  if (stgCur() >= 6)
+    for (const d of Array.isArray(MT.list) ? MT.list : []) {
+      if (!d || (d.status === 'open' && !d.canJoin && !d.my)) continue;
+      const at = d.updated || d.created || 0;
+      if (d.status === 'open') {
+        P.set('open:' + d.id, {
+          k: 'open:' + d.id,
+          src: 'nc',
+          name: d.oppName || T('mt.open.short'),
+          at,
+          match: d,
+          hot: !!d.canJoin,
+        });
+        continue;
+      }
+      const p = person('nc', d.opp || d.oppName, d.oppName);
+      if (d.status === 'active') {
+        if (!p.match || (d.myTurn && !p.match.myTurn)) p.match = d;
+        p.hot = !!p.match.myTurn;
+        if (at > p.at) p.at = at;
+      } else if (d.result) count(p, d.result, d.my, at);
+    }
+  for (const g of SP.games || []) {
+    const name = g.my_color === 'w' ? g.black : g.my_color === 'b' ? g.white : '';
+    if (name && SP_SRC[g.source]) count(person(g.source, name, name), g.result, g.my_color, g.played_at || 0);
+  }
+  return [...P.values()].sort((a, b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0) || b.at - a.at);
 }
-function spFriends(){
- const out=spPeople().slice(0,SP_PEOPLE).map(p=>{
-  const g=p.games?.slice().sort((a,b)=>b.at-a.at)[0]
-  const r=p.match?mtStatus(p.match):[p.src==='nc'?'':SP_SRC[p.src],g&&spResTx(g.r,g.me),g&&spWhen(g.at)].filter(Boolean).join(' · ')
-  return{id:'friend-'+p.k,art:{ic:p.src==='nc'?'user':'globe',n:(Array.from(p.name||'')[0]||'').toUpperCase()},t:p.name,r,hot:!!p.hot,go:()=>{
-   if(p.match)return mtOpen(p.match.id)
-   const bot=SP_SRC[p.src]&&['lichess','chesscom'].includes(p.src)?pfBot({site:p.src,name:p.name}):null
-   spProfile(bot?'b'+bot.id:'pp:'+p.k)
-  }}
- })
- // Herausfordern geht nur innerhalb der Nextcloud und ab derselben Stufe wie bisher.
- if(mtOK()&&stgCur()>=6)out.push({id:'invite',art:{ic:'plus'},t:T('sp.invite'),go:()=>{MT.newOpen=true;oTab('spiel','friends');spRender();window.scrollTo(0,0);setTimeout(()=>$('mtq')?.focus({preventScroll:true}),0)}})
- return out
+function spFriends() {
+  const out = spPeople()
+    .slice(0, SP_PEOPLE)
+    .map(p => {
+      const g = p.games?.slice().sort((a, b) => b.at - a.at)[0];
+      const r = p.match
+        ? mtStatus(p.match)
+        : [p.src === 'nc' ? '' : SP_SRC[p.src], g && spResTx(g.r, g.me), g && spWhen(g.at)].filter(Boolean).join(' · ');
+      return {
+        id: 'friend-' + p.k,
+        art: { ic: p.src === 'nc' ? 'user' : 'globe', n: (Array.from(p.name || '')[0] || '').toUpperCase() },
+        t: p.name,
+        r,
+        hot: !!p.hot,
+        go: () => {
+          if (p.match) return mtOpen(p.match.id);
+          const bot =
+            SP_SRC[p.src] && ['lichess', 'chesscom'].includes(p.src) ? pfBot({ site: p.src, name: p.name }) : null;
+          spProfile(bot ? 'b' + bot.id : 'pp:' + p.k);
+        },
+      };
+    });
+  // Herausfordern geht nur innerhalb der Nextcloud und ab derselben Stufe wie bisher.
+  if (mtOK() && stgCur() >= 6)
+    out.push({
+      id: 'invite',
+      art: { ic: 'plus' },
+      t: T('sp.invite'),
+      go: () => {
+        MT.newOpen = true;
+        oTab('spiel', 'friends');
+        spRender();
+        window.scrollTo(0, 0);
+        setTimeout(() => $('mtq')?.focus({ preventScroll: true }), 0);
+      },
+    });
+  return out;
 }
 /* ---------- Plattformen ---------- */
-function spFixed(){
- const out=[{id:'lichess',t:'Lichess',u:'https://lichess.org/',ic:'knight',r:T(window.__NC?'lg.card':'sp.p.lichess')},{id:'chesscom',t:'Chess.com',u:'https://www.chess.com/play/online',ic:'pawn',r:T('sp.p.chesscom')}]
- if(window.__NC?.tournament)try{const u=new URL(window.__NC.tournament,location.origin);u.searchParams.set('lang',LANG);out.push({id:'tournament',t:T('tour.title'),u:u.href,ic:'trophy',r:T('tour.subtitle')})}catch(e){stErr(e)}
- return out
+function spFixed() {
+  const out = [
+    {
+      id: 'lichess',
+      t: 'Lichess',
+      u: 'https://lichess.org/',
+      ic: 'knight',
+      r: T(window.__NC ? 'lg.card' : 'sp.p.lichess'),
+    },
+    { id: 'chesscom', t: 'Chess.com', u: 'https://www.chess.com/play/online', ic: 'pawn', r: T('sp.p.chesscom') },
+  ];
+  if (window.__NC?.tournament)
+    try {
+      const u = new URL(window.__NC.tournament, location.origin);
+      u.searchParams.set('lang', LANG);
+      out.push({ id: 'tournament', t: T('tour.title'), u: u.href, ic: 'trophy', r: T('tour.subtitle') });
+    } catch (e) {
+      stErr(e);
+    }
+  return out;
 }
 // Eigene Einträge kommen aus dem Spielstand. Nur https, sonst entfällt der Eintrag.
-function spUrl(x){try{const u=new URL(/^[a-z][a-z0-9+.-]*:/i.test(x)?x:'https://'+x);return u.protocol==='https:'&&u.hostname.includes('.')&&!u.username&&!u.password?u:null}catch(e){return null}}
-function spPlats(){
- const S=HJ.s?.plat||{},own=(Array.isArray(S.own)?S.own:[]).filter(x=>x&&typeof x.t==='string'&&/^own[0-9a-z]+$/.test(x.id)&&spUrl(String(x.u))).slice(0,SP_OWN).map(x=>({id:x.id,t:x.t.slice(0,30),u:spUrl(x.u).href,ic:'globe',r:spUrl(x.u).hostname.replace(/^www\./,''),own:true}))
- const all=spFixed().concat(own),o=Array.isArray(S.o)?S.o:[],at=x=>{const i=o.indexOf(x.id);return i<0?o.length+all.indexOf(x):i}
- return all.slice().sort((a,b)=>at(a)-at(b))
-}
-function spPlatSave(ids,own){
- const S=HJ.s.plat||={}
- S.o=ids;if(own)S.own=own
- hjSave()
-}
-function spPlatMove(id,step){
- const ids=spPlats().map(x=>x.id),i=ids.indexOf(id),j=i+step
- if(i<0||j<0||j>=ids.length)return false
- ids.splice(j,0,...ids.splice(i,1));spPlatSave(ids);return true
-}
-const spPlatCards=()=>spPlats().map(x=>({id:'plat-'+x.id,art:{ic:x.ic},t:x.t,r:x.r,go:()=>x.id==='lichess'&&window.__NC?lgPage():window.open(x.u,'_blank','noopener,noreferrer')})).concat({id:'plus',art:{ic:'plus'},t:T('sp.addplat'),go:spPlatPage})
-// Hinzufügen, entfernen und ordnen ohne Ziehen
-function spPlatPage(){
- const w=hjPage('spPlatw',esc(T('sp.plat')),'<div id="spPlatBody"></div>',null,T('tab.play')),box=w.querySelector('#spPlatBody')
- const paint=focus=>{
-  const L=spPlats(),own=L.filter(x=>x.own)
-  box.innerHTML=`<p class="hint">${esc(T('sp.orderhint'))}</p><ul class="spOrder">${L.map((x,i)=>`<li><span><b>${esc(x.t)}</b><small>${esc(x.r)}</small></span>
-  <button type="button" class="btn" data-up="${esc(x.id)}" aria-label="${esc(x.t+': '+T('sp.front'))}"${i?'':' disabled'}>${icon('chevron','spUp')}</button><button type="button" class="btn" data-down="${esc(x.id)}" aria-label="${esc(x.t+': '+T('sp.behind'))}"${i<L.length-1?'':' disabled'}>${icon('chevron')}</button>${x.own?`<button type="button" class="btn" data-del="${esc(x.id)}" aria-label="${esc(T('mk.del')+': '+x.t)}">${icon('trash')}</button>`:''}</li>`).join('')}</ul>
-  ${own.length<SP_OWN?`<form class="spAdd"><label>${esc(T('sp.pname'))}<input id="spPn" maxlength="30" required autocomplete="off"></label><label>${esc(T('sp.purl'))}<input id="spPu" maxlength="300" required autocomplete="off" inputmode="url" placeholder="https://"></label><p class="hint" id="spPe" role="status"></p><button class="btn pri">${esc(T('sp.addplat'))}</button></form>`:''}`
-  for(const [k,step] of [['up',-1],['down',1]])box.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{const id=b.dataset[k];if(spPlatMove(id,step)){paint(`[data-${k}="${id}"]:not([disabled]),[data-${k==='up'?'down':'up'}="${id}"]`);spSide()}})
-  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const S=HJ.s.plat;spPlatSave(spPlats().map(x=>x.id).filter(x=>x!==b.dataset.del),S.own.filter(x=>x.id!==b.dataset.del));paint('[data-up]:not([disabled]),input');spSide()})
-  const form=box.querySelector('form')
-  if(form)form.onsubmit=e=>{
-   e.preventDefault()
-   const t=$('spPn').value.trim(),u=spUrl($('spPu').value.trim())
-   if(!t||!u){$('spPe').textContent=T('sp.badurl');$(t?'spPu':'spPn').focus();return}
-   const x={id:'own'+Date.now().toString(36),t:t.slice(0,30),u:u.href}
-   spPlatSave(spPlats().map(y=>y.id).concat(x.id),(HJ.s.plat?.own||[]).concat(x));paint(`[data-up="${x.id}"]`);spSide()
+function spUrl(x) {
+  try {
+    const u = new URL(/^[a-z][a-z0-9+.-]*:/i.test(x) ? x : 'https://' + x);
+    return u.protocol === 'https:' && u.hostname.includes('.') && !u.username && !u.password ? u : null;
+  } catch (e) {
+    return null;
   }
-  if(focus)box.querySelector(focus)?.focus({preventScroll:true})
- }
- paint()
+}
+function spPlats() {
+  const S = HJ.s?.plat || {},
+    own = (Array.isArray(S.own) ? S.own : [])
+      .filter(x => x && typeof x.t === 'string' && /^own[0-9a-z]+$/.test(x.id) && spUrl(String(x.u)))
+      .slice(0, SP_OWN)
+      .map(x => ({
+        id: x.id,
+        t: x.t.slice(0, 30),
+        u: spUrl(x.u).href,
+        ic: 'globe',
+        r: spUrl(x.u).hostname.replace(/^www\./, ''),
+        own: true,
+      }));
+  const all = spFixed().concat(own),
+    o = Array.isArray(S.o) ? S.o : [],
+    at = x => {
+      const i = o.indexOf(x.id);
+      return i < 0 ? o.length + all.indexOf(x) : i;
+    };
+  return all.slice().sort((a, b) => at(a) - at(b));
+}
+function spPlatSave(ids, own) {
+  const S = (HJ.s.plat ||= {});
+  S.o = ids;
+  if (own) S.own = own;
+  hjSave();
+}
+function spPlatMove(id, step) {
+  const ids = spPlats().map(x => x.id),
+    i = ids.indexOf(id),
+    j = i + step;
+  if (i < 0 || j < 0 || j >= ids.length) return false;
+  ids.splice(j, 0, ...ids.splice(i, 1));
+  spPlatSave(ids);
+  return true;
+}
+const spPlatCards = () =>
+  spPlats()
+    .map(x => ({
+      id: 'plat-' + x.id,
+      art: { ic: x.ic },
+      t: x.t,
+      r: x.r,
+      go: () => (x.id === 'lichess' && window.__NC ? lgPage() : window.open(x.u, '_blank', 'noopener,noreferrer')),
+    }))
+    .concat({ id: 'plus', art: { ic: 'plus' }, t: T('sp.addplat'), go: spPlatPage });
+// Hinzufügen, entfernen und ordnen ohne Ziehen
+function spPlatPage() {
+  const w = hjPage('spPlatw', esc(T('sp.plat')), '<div id="spPlatBody"></div>', null, T('tab.play')),
+    box = w.querySelector('#spPlatBody');
+  const paint = focus => {
+    const L = spPlats(),
+      own = L.filter(x => x.own);
+    box.innerHTML = `<p class="hint">${esc(T('sp.orderhint'))}</p><ul class="spOrder">${L.map(
+      (x, i) => `<li><span><b>${esc(x.t)}</b><small>${esc(x.r)}</small></span>
+  <button type="button" class="btn" data-up="${esc(x.id)}" aria-label="${esc(x.t + ': ' + T('sp.front'))}"${i ? '' : ' disabled'}>${icon('chevron', 'spUp')}</button><button type="button" class="btn" data-down="${esc(x.id)}" aria-label="${esc(x.t + ': ' + T('sp.behind'))}"${i < L.length - 1 ? '' : ' disabled'}>${icon('chevron')}</button>${x.own ? `<button type="button" class="btn" data-del="${esc(x.id)}" aria-label="${esc(T('mk.del') + ': ' + x.t)}">${icon('trash')}</button>` : ''}</li>`,
+    ).join('')}</ul>
+  ${own.length < SP_OWN ? `<form class="spAdd"><label>${esc(T('sp.pname'))}<input id="spPn" maxlength="30" required autocomplete="off"></label><label>${esc(T('sp.purl'))}<input id="spPu" maxlength="300" required autocomplete="off" inputmode="url" placeholder="https://"></label><p class="hint" id="spPe" role="status"></p><button class="btn pri">${esc(T('sp.addplat'))}</button></form>` : ''}`;
+    for (const [k, step] of [
+      ['up', -1],
+      ['down', 1],
+    ])
+      box.querySelectorAll(`[data-${k}]`).forEach(
+        b =>
+          (b.onclick = () => {
+            const id = b.dataset[k];
+            if (spPlatMove(id, step)) {
+              paint(`[data-${k}="${id}"]:not([disabled]),[data-${k === 'up' ? 'down' : 'up'}="${id}"]`);
+              spSide();
+            }
+          }),
+      );
+    box.querySelectorAll('[data-del]').forEach(
+      b =>
+        (b.onclick = () => {
+          const S = HJ.s.plat;
+          spPlatSave(
+            spPlats()
+              .map(x => x.id)
+              .filter(x => x !== b.dataset.del),
+            S.own.filter(x => x.id !== b.dataset.del),
+          );
+          paint('[data-up]:not([disabled]),input');
+          spSide();
+        }),
+    );
+    const form = box.querySelector('form');
+    if (form)
+      form.onsubmit = e => {
+        e.preventDefault();
+        const t = $('spPn').value.trim(),
+          u = spUrl($('spPu').value.trim());
+        if (!t || !u) {
+          $('spPe').textContent = T('sp.badurl');
+          $(t ? 'spPu' : 'spPn').focus();
+          return;
+        }
+        const x = { id: 'own' + Date.now().toString(36), t: t.slice(0, 30), u: u.href };
+        spPlatSave(
+          spPlats()
+            .map(y => y.id)
+            .concat(x.id),
+          (HJ.s.plat?.own || []).concat(x),
+        );
+        paint(`[data-up="${x.id}"]`);
+        spSide();
+      };
+    if (focus) box.querySelector(focus)?.focus({ preventScroll: true });
+  };
+  paint();
 }
 /* Karten der Plattformen ziehen: Maus sofort, Finger nach kurzem Halten. Alt und Pfeiltaste geht auch. Die Pluskachel bleibt hinten. */
-function spSortBind(group){
- const el=group.querySelector('.tdShelf'),items=()=>[...el.children].filter(li=>li.querySelector('[data-td^="plat-"]'))
- let li=null,from=null,lift=false,timer=0,done=false
- const start=()=>{lift=true;li.classList.add('lift');el.classList.add('sorting')}
- const end=()=>{
-  clearTimeout(timer)
-  if(lift){done=true;spPlatSave(items().map(x=>x.querySelector('[data-td]').dataset.td.slice(5)));group.closest('#spside').__html=null;setTimeout(()=>{done=false;spSide()},0)}
-  li?.classList.remove('lift');el.classList.remove('sorting');li=null;lift=false
- }
- el.onpointerdown=e=>{
-  const x=e.target.closest('li');if(e.button||!items().includes(x))return
-  li=x;from={x:e.clientX,y:e.clientY,id:e.pointerId,mouse:e.pointerType==='mouse'}
-  if(!from.mouse)timer=setTimeout(()=>{if(li)start()},350)
- }
- el.onpointermove=e=>{
-  if(!li||e.pointerId!==from.id)return
-  const far=Math.hypot(e.clientX-from.x,e.clientY-from.y)
-  if(!lift){if(from.mouse&&far>6)start();else{if(!from.mouse&&far>10){clearTimeout(timer);li=null}return}}
-  const over=items().find(x=>{const r=x.getBoundingClientRect();return x!==li&&e.clientX>=r.left&&e.clientX<=r.right})
-  if(over){const r=over.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;if(after?over.nextSibling!==li:over.previousSibling!==li)over[after?'after':'before'](li)}
- }
- el.onpointerup=el.onpointercancel=end;el.onpointerleave=e=>{if(!lift)end()}
- el.addEventListener('touchmove',e=>{if(lift)e.preventDefault()},{passive:false})
- el.oncontextmenu=e=>{if(lift||timer&&li)e.preventDefault()}
- el.addEventListener('click',e=>{if(done){e.preventDefault();e.stopPropagation()}},true)
- el.onkeydown=e=>{
-  const id=e.target.dataset?.td,step={ArrowLeft:-1,ArrowRight:1}[e.key]
-  if(!e.altKey||!step||!id?.startsWith('plat-'))return
-  e.preventDefault();if(spPlatMove(id.slice(5),step)){spSide();$('spside').querySelector(`[data-td="${CSS.escape(id)}"]`)?.focus()}
- }
+function spSortBind(group) {
+  const el = group.querySelector('.tdShelf'),
+    items = () => [...el.children].filter(li => li.querySelector('[data-td^="plat-"]'));
+  let li = null,
+    from = null,
+    lift = false,
+    timer = 0,
+    done = false;
+  const start = () => {
+    lift = true;
+    li.classList.add('lift');
+    el.classList.add('sorting');
+  };
+  const end = () => {
+    clearTimeout(timer);
+    if (lift) {
+      done = true;
+      spPlatSave(items().map(x => x.querySelector('[data-td]').dataset.td.slice(5)));
+      group.closest('#spside').__html = null;
+      setTimeout(() => {
+        done = false;
+        spSide();
+      }, 0);
+    }
+    li?.classList.remove('lift');
+    el.classList.remove('sorting');
+    li = null;
+    lift = false;
+  };
+  el.onpointerdown = e => {
+    const x = e.target.closest('li');
+    if (e.button || !items().includes(x)) return;
+    li = x;
+    from = { x: e.clientX, y: e.clientY, id: e.pointerId, mouse: e.pointerType === 'mouse' };
+    if (!from.mouse)
+      timer = setTimeout(() => {
+        if (li) start();
+      }, 350);
+  };
+  el.onpointermove = e => {
+    if (!li || e.pointerId !== from.id) return;
+    const far = Math.hypot(e.clientX - from.x, e.clientY - from.y);
+    if (!lift) {
+      if (from.mouse && far > 6) start();
+      else {
+        if (!from.mouse && far > 10) {
+          clearTimeout(timer);
+          li = null;
+        }
+        return;
+      }
+    }
+    const over = items().find(x => {
+      const r = x.getBoundingClientRect();
+      return x !== li && e.clientX >= r.left && e.clientX <= r.right;
+    });
+    if (over) {
+      const r = over.getBoundingClientRect(),
+        after = e.clientX > r.left + r.width / 2;
+      if (after ? over.nextSibling !== li : over.previousSibling !== li) over[after ? 'after' : 'before'](li);
+    }
+  };
+  el.onpointerup = el.onpointercancel = end;
+  el.onpointerleave = e => {
+    if (!lift) end();
+  };
+  el.addEventListener(
+    'touchmove',
+    e => {
+      if (lift) e.preventDefault();
+    },
+    { passive: false },
+  );
+  el.oncontextmenu = e => {
+    if (lift || (timer && li)) e.preventDefault();
+  };
+  el.addEventListener(
+    'click',
+    e => {
+      if (done) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    true,
+  );
+  el.onkeydown = e => {
+    const id = e.target.dataset?.td,
+      step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!e.altKey || !step || !id?.startsWith('plat-')) return;
+    e.preventDefault();
+    if (spPlatMove(id.slice(5), step)) {
+      spSide();
+      $('spside')
+        .querySelector(`[data-td="${CSS.escape(id)}"]`)
+        ?.focus();
+    }
+  };
 }
 
-function spSide(){
- const host=$('so-list'),old=$('spside'),pos=SPV.shelf||={}
- if(!host)return
- const drop=()=>{if(old){tdShelfSave(old,pos);old.remove()}}
- if(view!='spiel'||!SPV.sel||SPV.d||SPV.tab!=='list')return drop()
- const G=[['spBots','Bots',spBots()],['spFriends',T('mt.tab'),spFriends()],['spPlat',T('sp.plat'),spPlatCards()]]
- const html=G.map(([id,t,items])=>tdGroup(id,t,items,true)).join('')+`<p class="hint">${esc(T('fair.live'))}</p>`
- // Unverändertes bleibt stehen. Sonst ginge beim Nachladen ein Tipp oder der Stand der Reihe verloren.
- if(old?.__html===html)return
- const f=old?.contains(document.activeElement)?document.activeElement.dataset.td:null
- drop()
- $('scur').insertAdjacentHTML('afterend',`<div class="spside" id="spside">${html}</div>`)
- const el=$('spside'),go=new Map(G.flatMap(x=>x[2]).map(x=>[x.id,x.go]));el.__html=html
- el.querySelectorAll('[data-td]').forEach(b=>b.onclick=()=>{
-  const a=b.getBoundingClientRect(),id=b.dataset.td
-  SPV.back={td:id,y:window.scrollY};go.get(id)()
-  if(SPV.d)tdGrow($('spsetup').querySelector('.spcfg'),a)
-  // Seite, Dialog oder fremder Link: Wir sind noch hier, es gibt keinen Rückweg zu merken.
-  else if(view==='spiel'&&SPV.sel&&SPV.tab==='list'&&!id.startsWith('friend-'))SPV.back=null
- })
- tdShelfOpen(el,pos)
- spSortBind($('spPlat'))
- if(f)el.querySelector(`[data-td="${CSS.escape(f)}"]`)?.focus({preventScroll:true})
+function spSide() {
+  const host = $('so-list'),
+    old = $('spside'),
+    pos = (SPV.shelf ||= {});
+  if (!host) return;
+  const drop = () => {
+    if (old) {
+      tdShelfSave(old, pos);
+      old.remove();
+    }
+  };
+  if (view != 'spiel' || !SPV.sel || SPV.d || SPV.tab !== 'list') return drop();
+  const G = [
+    ['spBots', 'Bots', spBots()],
+    ['spFriends', T('mt.tab'), spFriends()],
+    ['spPlat', T('sp.plat'), spPlatCards()],
+  ];
+  const html =
+    G.map(([id, t, items]) => tdGroup(id, t, items, true)).join('') + `<p class="hint">${esc(T('fair.live'))}</p>`;
+  // Unverändertes bleibt stehen. Sonst ginge beim Nachladen ein Tipp oder der Stand der Reihe verloren.
+  if (old?.__html === html) return;
+  const f = old?.contains(document.activeElement) ? document.activeElement.dataset.td : null;
+  drop();
+  $('scur').insertAdjacentHTML('afterend', `<div class="spside" id="spside">${html}</div>`);
+  const el = $('spside'),
+    go = new Map(G.flatMap(x => x[2]).map(x => [x.id, x.go]));
+  el.__html = html;
+  el.querySelectorAll('[data-td]').forEach(
+    b =>
+      (b.onclick = () => {
+        const a = b.getBoundingClientRect(),
+          id = b.dataset.td;
+        SPV.back = { td: id, y: window.scrollY };
+        go.get(id)();
+        if (SPV.d) tdGrow($('spsetup').querySelector('.spcfg'), a);
+        // Seite, Dialog oder fremder Link: Wir sind noch hier, es gibt keinen Rückweg zu merken.
+        else if (view === 'spiel' && SPV.sel && SPV.tab === 'list' && !id.startsWith('friend-')) SPV.back = null;
+      }),
+  );
+  tdShelfOpen(el, pos);
+  spSortBind($('spPlat'));
+  if (f) el.querySelector(`[data-td="${CSS.escape(f)}"]`)?.focus({ preventScroll: true });
 }
