@@ -27,12 +27,7 @@ jobs:
           grep -q "<version>$V</version>" engine/appinfo/info.xml
       - name: Oberfläche aus den Quellen bauen
         run: python3 src/build.py && git diff --exit-code templates/frame.html
-      - name: Taktik-Aufgaben aus der Lichess-Datenbank (CC0) auswählen
-        run: |
-          pip install zstandard
-          curl -sfL -o puzzles.csv.zst https://database.lichess.org/lichess_db_puzzle.csv.zst
-          python3 tools/make_puzzles.py puzzles.csv.zst
-          rm puzzles.csv.zst
+      # Die Rätsel im Paket sind die geprüften aus data/. Frische kommen monatlich ohne Update dazu (raetsel.yml).
       # Die Stimmen kommen als eigene Dateien dazu, sonst wäre das Paket zu groß für den App Store
       - name: App-Archiv und Stimmen bauen
         run: |

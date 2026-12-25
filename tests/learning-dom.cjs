@@ -2775,9 +2775,10 @@ async function checkReview(w){
    GV.cls[0].unsure=true;window.__uncertain=reviewLesson(0)
   }finally{Object.assign(GV,old)}
  })()`)
- assert.match(w.__capture.warum,/c4.*d2.*Deckung.*schlagen/)
- assert.doesNotMatch(w.__capture.warum,/zurückschlagen/)
- assert.match(w.__back.warum,/zurückschlagen/)
+ assert.match(w.__capture.kurz,/^Dein Fehler: 1\. Sf3\.$/)
+ assert.match(w.__capture.folge,/gedeckt.*Läufer auf c4.*schlagen: 1… dxc4/)
+ assert.doesNotMatch(w.__capture.folge,/zurückschlagen/)
+ assert.match(w.__back.folge,/zurückschlagen: bxc4/)
  assert.equal(w.__capture.marks.d5,'hint')
  assert.equal(w.__illegal.marks,undefined)
  assert.equal(w.__uncertain.besser,'')
@@ -2876,7 +2877,7 @@ async function checkReview(w){
  const retry=ids.map(id=>run(`mentorRetry(GV.fens[3],'b8c6','${id}')`))
  assert.equal(new Set(retry).size,5)
  for(const prompt of retry){
-  assert.match(prompt,/Sc6.*Matt/)
+  assert.match(prompt,/Sc6.*Matt|Matt verpasst: Sc6/)
   assert.doesNotMatch(prompt,/h4/)
  }
  const looks=ids.map(id=>run(`mentorLook(GV.fens[3],'d8h4','${id}')`))

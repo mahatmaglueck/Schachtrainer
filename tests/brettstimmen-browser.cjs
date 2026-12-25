@@ -8,7 +8,7 @@ module.exports=async function brettstimmen(browser,out){
  const open=async(width,theme,{lang='de',ms=250,on='1',sound='0'}={})=>{
   const p=await browser.newPage({viewport:{width,height:844},colorScheme:theme,reducedMotion:'reduce',locale:'de-DE'}),errors=[],heard=[],len={ms}
   p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
-  await p.route('**/audio/de/*',r=>{heard.push(new URL(r.request().url()).pathname.split('/').pop().replace('.mp3',''));return r.fulfill({contentType:'audio/wav',body:silence(len.ms)})})
+  await p.route('**/audio/de/*',r=>{if(r.request().resourceType()==='media')heard.push(new URL(r.request().url()).pathname.split('/').pop().replace('.mp3',''));return r.fulfill({contentType:'audio/wav',body:silence(len.ms)})})
   await p.addInitScript(l=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:l,view:'heute',fx:'aus',coach:'erna','coach-on':'1'}))localStorage.setItem('ot-'+k,v)},lang)
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame?lang='+lang+'&ui='+encodeURIComponent(JSON.stringify({sound,...(on==null?{}:{voices:on})})));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
   // Jede Aufnahme der Sprechliste gilt als vorhanden, damit der Test nicht von der Aufnahme abhängt.

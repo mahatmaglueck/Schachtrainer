@@ -1,0 +1,135 @@
+<?php
+declare(strict_types=1);
+
+// Neues ohne App-Update, der ganze Weg: Rätselpaket packen, prüfen, laden und ergänzen, neue Geschichten melden.
+namespace OCP { class IUserManager { public function get(string $u) { return $this; } public function isEnabled(): bool { return true; } } }
+namespace OCP\DB\QueryBuilder { interface IQueryBuilder { public const PARAM_INT = 1; } }
+namespace OCP {
+    // Eine Tabelle st_puzzles, mehr braucht es nicht.
+    class IDBConnection {
+        public array $rows = []; public int $writes = 0; private array $save = [];
+        public function beginTransaction(): void { $this->save = $this->rows; }
+        public function commit(): void {}
+        public function rollBack(): void { $this->rows = $this->save; }
+        public function getQueryBuilder() {
+            return new class($this) implements \OCP\DB\QueryBuilder\IQueryBuilder {
+                private string $do = ''; private array $v = []; private bool $count = false;
+                public function __construct(private IDBConnection $db) {}
+                public function delete(string $t) { $this->do = 'delete'; return $this; }
+                public function insert(string $t) { $this->do = 'insert'; return $this; }
+                public function values(array $v) { $this->v = $v; return $this; }
+                public function createNamedParameter($v, $type = null) { return $v; }
+                public function select($what) { $this->count = $what === 'count'; return $this; }
+                public function from(string $t) { return $this; }
+                public function func() { return $this; }
+                public function count(string $x) { return 'count'; }
+                public function executeStatement(): void {
+                    if ($this->do === 'delete') { $this->db->rows = []; return; }
+                    if (isset($this->db->rows[$this->v['id']])) { throw new \RuntimeException('doppelte Kennung ' . $this->v['id']); }
+                    $this->db->rows[$this->v['id']] = $this->v; $this->db->writes++;
+                }
+                public function executeQuery() { return $this; }
+                public function fetchOne() { return count($this->db->rows); }
+                public function fetchAll($mode = null): array { return array_map('strval', array_keys($this->db->rows)); }
+            };
+        }
+    }
+}
+namespace OCP\Notification {
+    class IManager {
+        public array $sent = [];
+        public function createNotification() {
+            return new class { public array $d = []; public function __call(string $n, array $a) { $this->d[$n] = $a; return $this; } };
+        }
+        public function notify($n): void { $this->sent[] = $n->d; }
+    }
+}
+namespace {
+    use OCA\Schachtrainer\Service\Depot;
+    use OCA\Schachtrainer\Service\PuzzlePack;
+    use OCA\Schachtrainer\Service\Puzzles;
+    use OCA\Schachtrainer\Service\Stories;
+    use OCA\Schachtrainer\Service\StoryFormat;
+    require __DIR__ . '/nextcloud-stubs.php';
+    foreach (['Service/Depot', 'Service/SignedIndex', 'Service/StoryFormat', 'Service/Stories', 'Service/PuzzlePack', 'Service/Puzzles', 'Service/JourneyPlan', 'BackgroundJob/LoadNews', 'BackgroundJob/JourneyAlerts'] as $f) { require __DIR__ . "/../lib/$f.php"; }
+    function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Neues ohne Update: ' . $what); } }
+
+    $tmp = sys_get_temp_dir() . '/st-news-' . getmypid();
+    exec('python3 ' . escapeshellarg(__DIR__ . '/raetsel_test.py') . ' --muster ' . escapeshellarg($tmp) . ' 2>&1', $o, $code);
+    check($code === 0, implode("\n", $o));
+    mkdir("$tmp/data"); copy("$tmp/test.pem", "$tmp/data/geschichten.pem");
+    $month = function (string $d) use ($tmp): array {
+        $raw = (string)file_get_contents("$tmp/$d/verzeichnis.json"); $p = json_decode(json_decode($raw, true)['data'], true)['pack'];
+        return [$raw, $p, (string)file_get_contents("$tmp/$d/" . basename($p['url']))];
+    };
+    $key = openssl_pkey_get_private((string)file_get_contents("$tmp/test.key"));
+    $sign = function (array $d) use ($key): string {
+        $data = json_encode($d); openssl_sign($data, $sig, $key, OPENSSL_ALGO_SHA512);
+        return json_encode(['data' => $data, 'sig' => base64_encode($sig)]);
+    };
+    $app = new OCP\Files\IAppData(); $http = new OCP\Http\Client\IClientService(); $time = new OCP\AppFramework\Utility\ITimeFactory(); $time->now = time();
+    $sys = new OCP\IConfig(); $cfg = new OCP\IAppConfig(); $log = new Psr\Log\LoggerInterface(); $db = new OCP\IDBConnection();
+    $depot = new Depot($app, $http, new OCP\ITempManager());
+    $pack = new PuzzlePack($depot, $http, $cfg, $sys, $time); $pack->root = $tmp;
+    $stories = new Stories($depot, $http, $cfg, $sys, $time); $stories->root = $tmp;
+    $puzzles = new Puzzles($db, $cfg, $pack);
+    $job = new OCA\Schachtrainer\BackgroundJob\LoadNews($time, $stories, $pack, $puzzles, $log);
+    $day = function (int $n = 1) use ($time): void { $time->now += $n * 86400; };
+
+    $base = $puzzles->ensureLoaded(); check($base > 8000 && $pack->info() === null, 'Ohne Paket nur die Aufgaben der App');
+    $w = $db->writes; $puzzles->ensureLoaded(); check($db->writes === $w, 'nichts doppelt schreiben');
+
+    // Ohne Internet keine Anfrage, kein Fehler
+    $sys->net = false; $job->go(); check(!$http->asked && $log->n === 0, 'Server ohne Internet'); $sys->net = true;
+    // Falsch unterschrieben oder beschädigt: Alles bleibt, wie es war. Die Geschichten sind davon unabhängig.
+    [$rawA, $a, $binA] = $month('a'); [$rawB, $b, $binB] = $month('b');
+    $http->files[Stories::INDEX] = $sign(['serial' => 1, 'stories' => []]);
+    $http->files[PuzzlePack::INDEX] = str_replace('2026-12', '2026-11', $rawA); $job->go(); check($pack->version() === '' && $log->n === 1, 'falsche Unterschrift'); $day();
+    $http->files[PuzzlePack::INDEX] = $rawA; $http->files[$a['url']] = strrev($binA); $job->go(); check($pack->version() === '' && $puzzles->ensureLoaded() === $base, 'beschädigt'); $day();
+    // Richtig unterschrieben, aber der Inhalt taugt nichts
+    foreach (['Programm statt Zug' => ['Zaaaa', $db->rows[array_key_first($db->rows)]['fen'], '<script>', 1000, 'fork'], 'fremdes Thema' => ['Zaaaa', $db->rows[array_key_first($db->rows)]['fen'], 'e2e4 e7e5', 1000, 'boese'], 'Wertung als Text' => ['Zaaaa', $db->rows[array_key_first($db->rows)]['fen'], 'e2e4 e7e5', '1000', 'fork']] as $what => $row) {
+        check(PuzzlePack::clean([$row]) === null, $what);
+    }
+    check(PuzzlePack::clean(json_decode($binA, true)) !== null && PuzzlePack::clean([]) === null && PuzzlePack::clean('x') === null, 'das echte Paket gilt');
+
+    // Erster Monat: kommt von selbst, steht gleich in der Datenbank
+    $http->files[$a['url']] = $binA; $job->go(); $first = $time->now;
+    check($puzzles->ensureLoaded() === $base + 2000 && $pack->info() === ['stand' => '2026-12', 'count' => 2000, 'fresh' => 2000, 'at' => $first], 'erstes Paket');
+    $n = count($http->asked); $day(); $job->go(); check(count($http->asked) === $n + 2 && $pack->info()['at'] === $first, 'täglich nur nachsehen');
+    // Zweiter Monat: Alte Aufgaben bleiben, nur Neues wird geschrieben
+    $old = $db->rows; $w = $db->writes; $http->files[PuzzlePack::INDEX] = $rawB; $http->files[$b['url']] = $binB; $day(); $job->go();
+    check($db->writes === $w + 2000 && array_diff_key($old, $db->rows) === [] && $pack->info()['stand'] === '2027-01' && $pack->info()['at'] === $time->now, 'zweites Paket ergänzt');
+    // Neue Aufgabendatei mit einem App-Update: Die Nachgeladenen sind danach wieder da
+    $cfg->v['puzzles_ver'] = 'alt'; check($puzzles->ensureLoaded() === $base + 4000, 'nach einem App-Update');
+
+    // Neue Geschichte: gemeldet, aber nicht geladen
+    $entry = fn (string $sha, string $t) => ['id' => 'markt', 'title' => $t, 'date' => '05-01', 'needs' => StoryFormat::LEVEL, 'url' => Depot::SOURCE . 'geschichten/markt.bin', 'bytes' => 3, 'sha256' => $sha, 'index' => ['geschichte.json' => [0, 3, 'x']]];
+    $http->files[Stories::INDEX] = $sign(['serial' => 2, 'stories' => [$entry(str_repeat('a', 64), 'Der Markt'), ['id' => 'morgen', 'title' => 'Zu neu', 'date' => '05-01', 'needs' => StoryFormat::LEVEL + 1]]]);
+    $day(); $job->go(); $seen = $time->now;
+    check($stories->news() === [['id' => 'markt', 'title' => 'Der Markt', 'date' => '05-01', 'ready' => false, 'at' => $seen]] && $stories->list('de') === [], 'gemeldet, nicht geladen');
+    $day(31); check($stories->news() === [], 'nach 30 Tagen keine Neuigkeit mehr');
+
+    // Glocke: nur wer Abenteuer-Hinweise eingeschaltet hat, einmal, nicht rückwirkend und nicht in der Ruhezeit
+    $time->now = time(); $cfg->v['stories_seen'] = json_encode(['markt' => time() - 60, 'morgen' => time()]);
+    $user = function (array $alerts) use ($time, $stories, $db, $log): array {
+        $conf = new class extends OCP\IConfig {
+            public array $u = [];
+            public function getUsersForUserValue(string $a, string $k, string $v): array { return ['anna']; }
+            public function getUserValue(string $u, string $a, string $k, string $d = ''): string { return $this->u[$k] ?? $d; }
+            public function setUserValue(string $u, string $a, string $k, string $v): void { $this->u[$k] = $v; }
+        };
+        $hour = (int)gmdate('G');
+        $conf->u['alerts'] = json_encode($alerts + ['types' => ['event'], 'zone' => 'UTC', 'from' => ($hour + 2) % 24, 'until' => ($hour + 3) % 24, 'since' => ['event' => time() - 3600], 'baseline' => ['event' => []]]);
+        // Alle eingebauten Kalenderblätter gelten als erledigt, sonst käme je nach Tag eines dazwischen.
+        $conf->u['hero'] = json_encode(['done' => ['win2' => 1], 'nar' => array_fill_keys(['quak', 'pulli', 'putz', 'narr', 'kissen', 'kroete', 'panik', 'schlaf', 'welt', 'faul', 'pirat', 'drachen', 'angst', 'einhorn', 'socke', 'bett', 'neujahr', 'winter'], (time() + 400 * 86400) * 1000)]);
+        $m = new OCP\Notification\IManager(); $j = new OCA\Schachtrainer\BackgroundJob\JourneyAlerts($time, $conf, $db, $m, new OCP\IUserManager(), $log, $stories);
+        $j->go(); $j->go(); return $m->sent;
+    };
+    $sent = $user([]); check(count($sent) === 1 && $sent[0]['setSubject'][0] === 'story' && $sent[0]['setSubject'][1]['title'] === 'Der Markt' && $sent[0]['setSubject'][1]['ready'] === false, 'eine Meldung, nicht zwei');
+    check($user(['since' => ['event' => time()]]) === [], 'nicht rückwirkend');
+    check($user(['types' => ['rival'], 'since' => ['rival' => 1], 'baseline' => ['rival' => []]]) === [], 'nur mit Häkchen bei neuen Abenteuern');
+    $h = (int)gmdate('G'); check($user(['from' => $h, 'until' => ($h + 1) % 24]) === [], 'Ruhezeit');
+
+    exec('rm -rf ' . escapeshellarg($tmp));
+    echo "Neues ohne Update: Rätsel packen, prüfen, laden und ergänzen, Geschichten melden in Ordnung\n";
+}

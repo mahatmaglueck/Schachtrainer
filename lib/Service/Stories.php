@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\Schachtrainer\Service;
 
-use OCA\Schachtrainer\AppInfo\Application;
 use OCP\AppFramework\Utility\ITimeFactory;
-use OCP\Files\NotFoundException;
 use OCP\Http\Client\IClientService;
 use OCP\IAppConfig;
 use OCP\IConfig;
@@ -14,14 +12,16 @@ use OCP\IConfig;
 /**
  * Neue Geschichten ohne App-Update. Das Verzeichnis liegt beim Release „geschichten“ auf GitHub und ist unterschrieben
  * (.github/workflows/geschichten.yml, derselbe Schlüssel wie beim App-Paket). Ohne gültige Unterschrift gilt es nicht.
- * Nachgesehen wird nur, wenn jemand die persönlichen Einstellungen öffnet, geladen nur auf Knopfdruck, einmal für alle auf dieser Nextcloud.
+ * Nachgesehen wird einmal am Tag im Hintergrund (BackgroundJob/LoadNews) und wenn jemand die persönlichen Einstellungen öffnet.
+ * Geladen wird nur auf Knopfdruck, einmal für alle auf dieser Nextcloud. Ist eine Geschichte schon da, kommen Berichtigungen von selbst.
  */
 class Stories {
+	use SignedIndex;
+
 	public const INDEX = Depot::SOURCE . 'geschichten/verzeichnis.json';
 	private const FOLDER = 'stories';
 	private const LIST = 'verzeichnis.json';
 	private const PAUSE = 6 * 3600;
-	public string $root = __DIR__ . '/../..';
 
 	public function __construct(
 		private Depot $depot,
@@ -32,16 +32,9 @@ class Stories {
 	) {
 	}
 
-	/** Umschlag öffnen: {data: Text, sig: Unterschrift}. Erst prüfen, dann lesen. */
 	private function open(string $raw): ?array {
-		$e = strlen($raw) < 2000000 ? json_decode($raw, true) : null;
-		$key = openssl_pkey_get_public((string)@file_get_contents($this->root . '/data/geschichten.pem'));
-		if (!is_array($e) || !is_string($e['data'] ?? null) || !is_string($e['sig'] ?? null) || !$key
-			|| openssl_verify($e['data'], (string)base64_decode($e['sig'], true), $key, OPENSSL_ALGO_SHA512) !== 1) {
-			return null;
-		}
-		$d = json_decode($e['data'], true);
-		if (!is_array($d) || !is_int($d['serial'] ?? null) || !is_array($d['stories'] ?? null)) {
+		$d = $this->unseal($raw);
+		if (!is_array($d['stories'] ?? null)) {
 			return null;
 		}
 		$stories = [];
@@ -55,41 +48,6 @@ class Stories {
 			}
 		}
 		return ['serial' => $d['serial'], 'stories' => $stories];
-	}
-
-	private function index(): ?array {
-		try {
-			return $this->open($this->depot->folder(self::FOLDER)->getFile(self::LIST)->getContent());
-		} catch (NotFoundException $e) {
-			return null;
-		}
-	}
-
-	private function online(): bool {
-		return $this->system->getSystemValueBool('has_internet_connection', true);
-	}
-
-	/** Bei GitHub nachsehen, höchstens alle sechs Stunden. Ein älteres Verzeichnis ersetzt nie ein neueres. */
-	private function refresh(): void {
-		$key = 'stories_next';
-		if (!$this->online() || $this->time->getTime() < $this->config->getValueInt(Application::APP_ID, $key, 0)) {
-			return;
-		}
-		$this->config->setValueInt(Application::APP_ID, $key, $this->time->getTime() + self::PAUSE);
-		try {
-			$raw = (string)$this->clients->newClient()->get(self::INDEX, ['timeout' => 20])->getBody();
-			$new = $this->open($raw);
-			if (!$new) {
-				throw new \RuntimeException('Das Verzeichnis der Geschichten ist nicht gültig unterschrieben');
-			}
-			if ($new['serial'] >= ($this->index()['serial'] ?? 0)) {
-				$this->depot->write(self::FOLDER, self::LIST, $raw);
-			}
-		} catch (\Throwable $e) {
-			// In einer Viertelstunde wieder, damit ein kurzer Ausfall nicht einen halben Tag kostet.
-			$this->config->setValueInt(Application::APP_ID, $key, $this->time->getTime() + 900);
-			throw $e;
-		}
 	}
 
 	private function state(array $s): string {
@@ -113,6 +71,34 @@ class Stories {
 			$out[] = ['id' => $s['id'], 'title' => $s['title'], 'date' => $s['date'], 'mb' => round((is_int($s['bytes'] ?? null) ? $s['bytes'] : 0) / 1048576, 1), 'state' => $this->state($s)];
 		}
 		return ['stories' => $out, 'offline' => !$this->online(), 'failed' => $failed];
+	}
+
+	/** Einmal am Tag: nachsehen, was es gibt, und Geladenes berichtigen. Neues lädt weiterhin nur ein Mensch. */
+	public function check(): void {
+		$this->refresh();
+		$all = $this->index()['stories'] ?? [];
+		$this->firstSeen(array_keys($all));
+		foreach ($all as $id => $s) {
+			if ($this->state($s) === 'old') {
+				$this->load($id);
+			}
+		}
+	}
+
+	/** Was in den letzten 30 Tagen dazukam, ohne bei GitHub zu fragen. title ist der Name in $lang, soweit er hier schon bekannt ist. */
+	public function news(string $lang = 'de'): array {
+		$out = [];
+		$all = $this->index()['stories'] ?? [];
+		foreach ($all ? $this->firstSeen(array_keys($all)) : [] as $id => $at) {
+			$state = $this->state($all[$id]);
+			if ($at < $this->time->getTime() - 30 * 86400 || $state === 'app') {
+				continue;
+			}
+			$have = $state === 'missing' ? null : $this->depot->stored(self::FOLDER, $id);
+			$title = $have ? $this->story($id, $have)['title'] ?? [] : [];
+			$out[] = ['id' => $id, 'title' => $title[$lang] ?? $title['en'] ?? $all[$id]['title'], 'date' => $all[$id]['date'], 'ready' => (bool)$have, 'at' => $at];
+		}
+		return $out;
 	}
 
 	/** Eine Geschichte laden. Vor dem Ablegen wird auch ihr Inhalt geprüft. */

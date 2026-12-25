@@ -35,9 +35,20 @@ class Admin implements ISettings {
 			'analysis_ms' => $this->analyser->movetime(),
 			'analysis_budget' => $this->analyser->budget(),
 			'an_status' => self::status($this->analyser),
+			'puzzles' => self::puzzles(),
 			'cron' => $this->config->getValueString('core', 'backgroundjobs_mode', 'ajax'),
 			'l10n_overrides' => $this->config->getValueString('schachtrainer', 'l10n_overrides', '{}'),
 		], '');
+	}
+
+	/** Nachgeladene Rätsel. Lässt sich das nicht lesen, bleibt die Seite trotzdem benutzbar. */
+	private static function puzzles(): ?array {
+		try {
+			return \OCP\Server::get(\OCA\Schachtrainer\Service\PuzzlePack::class)->info();
+		} catch (\Throwable $e) {
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Stand der Rätsel nicht lesbar', ['app' => 'schachtrainer', 'exception' => $e]);
+			return null;
+		}
 	}
 
 	/** Kurzbeschreibung, womit die Server-Auswertung gerade läuft. */

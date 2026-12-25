@@ -122,6 +122,15 @@ class PageController extends Controller {
 			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Geschichten nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
 			$packs = [];
 		}
+		// Was in den letzten 30 Tagen dazukam, für die Karte „Neu für dich“ auf „Heute“
+		try {
+			$puzzles = \OCP\Server::get(\OCA\Schachtrainer\Service\PuzzlePack::class)->info();
+			$news = ['stories' => \OCP\Server::get(\OCA\Schachtrainer\Service\Stories::class)->news($lang),
+				'puzzles' => $puzzles && $puzzles['at'] > time() - 30 * 86400 ? $puzzles : null];
+		} catch (\Throwable $e) {
+			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Neuigkeiten nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
+			$news = null;
+		}
 		$cfg = json_encode([
 			'rt' => Util::callRegister(),
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
@@ -132,6 +141,7 @@ class PageController extends Controller {
 			'stories' => $stories,
 			// Nachgeladene Geschichten, Bilder und Aufnahmen unter pack/<Kennung>/<Datei>
 			'packs' => $packs,
+			'news' => $news,
 			'pack' => substr($this->urls->linkToRoute('schachtrainer.story.file', ['id' => 'abc', 'name' => 'abc.jpg']), 0, -11),
 			'name' => $this->session->getUser()?->getDisplayName() ?? '',
 			'ui' => ['planMinutes' => \OCA\Schachtrainer\Service\PlanMinutes::of($ui, $saved('st_lp'))] + (is_array($ui) ? $ui : []),

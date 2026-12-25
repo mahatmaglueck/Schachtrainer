@@ -8,7 +8,7 @@
 [data-st="translation"]{padding:calc(var(--sp-1) * 1.5);white-space:normal;vertical-align:top}
 [data-st="editor"]{padding:var(--sp-1);vertical-align:top}
 [data-st="edit-text"]{width:100%}
-[data-st="wide"]{width:28em}
+[data-st="wide"]{width:28em;max-width:100%;box-sizing:border-box}
 [data-st="number"]{width:6em}
 [data-st="medium"]{width:14em}
 [data-st="scroll"]{max-height:60vh;overflow:auto;border:1px solid var(--color-border);border-radius:var(--r-s)}
@@ -51,3 +51,9 @@
 #stp-packs-list li{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center;justify-content:space-between;min-height:var(--tap);padding-block:var(--sp-2);border-bottom:1px solid var(--color-border)}
 #stp-packs-list li>span:first-child{overflow-wrap:anywhere}
 #stp-packs-list button{min-height:var(--tap);margin:0}
+
+/* Verwaltung: Untertitel, zugeklappte Feineinstellungen und eine Leiste, die sagt, was der Knopf speichert */
+#schachtrainer-admin{--sp-2:8px;--sp-5:20px;--tap:40px}
+#schachtrainer-admin h4{margin-block:var(--sp-5) var(--sp-2);font-weight:bold}
+.st-fine summary{min-height:var(--tap);display:list-item;padding-block:var(--sp-2);box-sizing:border-box;cursor:pointer}
+.st-savebar{margin-block:var(--sp-5);padding-top:var(--sp-2);border-top:1px solid var(--color-border)}

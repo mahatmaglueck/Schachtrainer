@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Frische Rätsel, ohne dass die App ein Update braucht. Lichess erneuert seine freie Sammlung (CC0) etwa am Monatsanfang.
+# Einmal im Monat kommen 2.000 neue Aufgaben dazu. Jede wird am Brett geprüft, dann unterschrieben. Klappt etwas nicht, bleibt das letzte Paket gültig.
+# Jede Nextcloud holt das Paket innerhalb eines Tages von selbst.
+name: Rätsel
+on:
+  schedule:
+    - cron: '23 4 6 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: raetsel
+jobs:
+  raetsel:
+    name: Neue Rätsel veröffentlichen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      # Gibt es schon ein Paket, muss es sich laden lassen. Sonst bricht der Lauf ab, statt von vorn zu beginnen.
+      - name: Letztes Paket holen
+        run: |
+          mkdir alt
+          if gh release view raetsel >/dev/null 2>&1; then
+            gh release download raetsel -D alt -p verzeichnis.json
+            gh release download raetsel -D alt -p "$(python3 -c "import json;print(json.loads(json.load(open('alt/verzeichnis.json'))['data'])['pack']['url'].rsplit('/',1)[1])")"
+          fi
+      - name: Sammlung von Lichess laden
+        run: curl -sfL --retry 3 -o sammlung.csv.zst https://database.lichess.org/lichess_db_puzzle.csv.zst
+      - name: Auswählen und packen
+        run: |
+          pip install --quiet zstandard==0.23.0
+          python3 tools/raetsel/paket.py sammlung.csv.zst build $([ -e alt/verzeichnis.json ] && echo --alt alt)
+      - name: Jede Aufgabe am Brett prüfen
+        run: node tools/raetsel/pruefen.cjs build
+      - name: Unterschreiben
+        env:
+          APP_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          trap 'rm -f "$RUNNER_TEMP/app.key"' EXIT
+          (umask 077; printf '%s' "$APP_KEY" > "$RUNNER_TEMP/app.key")
+          bash tools/geschichten/unterschreiben.sh build "$RUNNER_TEMP/app.key"
+      # Erst das Paket, zuletzt das Verzeichnis: So nennt es nie etwas, das noch fehlt.
+      - name: Veröffentlichen
+        run: |
+          gh release view raetsel >/dev/null 2>&1 || gh release create raetsel --target main --latest=false \
+            --title "Rätsel zum Nachladen" --notes "Monatlich frische Taktikaufgaben aus der freien Lichess-Sammlung (CC0). Jede Nextcloud mit dem Schachtrainer holt sie von selbst, hier gibt es nichts von Hand herunterzuladen."
+          gh release upload raetsel build/raetsel-*.bin --clobber
+          gh release upload raetsel build/verzeichnis.json --clobber

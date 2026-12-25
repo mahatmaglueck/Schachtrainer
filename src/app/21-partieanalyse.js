@@ -70,19 +70,20 @@ function reviewLine(fen,e,limit=4){
 function reviewIdea(g,m,before){
  const targets=studyFind(g,(p,s)=>p.color!==m.color&&p.type!=='p'&&studyHits(g,m.to,s))
  if(targets.length>=2)return T('why.fork',{l:targets.map(s=>pieceAt(g,s)).join(', ')})
- if(m.piece==='k'&&/[kq]/.test(m.flags))return T('open.good.castle',{m:de(m.san)})
+ if(m.piece==='k'&&/[kq]/.test(m.flags))return T('audit.castle')
  if('nb'.includes(m.piece)&&m.from[1]===(m.color==='w'?'1':'8')&&m.to[1]!==m.from[1])
-  return T('open.good.develop',{m:de(m.san)})
+  return T('audit.develop')
  const sq=['e4','d4','e5','d5'].find(s=>studyHits(g,m.to,s)&&!studyHits(before,m.from,s))
- return sq?T('own.controls',{a:m.to,b:sq}):''
+ return sq?T('audit.center',{b:sq}):''
 }
+// Reihenfolge wie ein Trainer am Brett: dein Fehler (kurz), was der Gegner damit macht (folge), der bessere Zug (besser), warum er besser ist (warum).
 function reviewLesson(k){
  const fen=GV.fens[k],played=sanNum(fen,[GV.san[k]])
  const best=reviewLine(fen,GV.an[k]),after=reviewLine(GV.fens[k+1],GV.an[k+1],1)
- const neutral={kurz:played,warum:T('audit.compare'),besser:''}
+ const neutral={kurz:T('audit.game',{move:played}),warum:T('audit.compare'),besser:''}
  if(GV.cls[k]?.unsure||!best.m)return neutral
  const mate=kind(k)==='mmate'
- const c={kurz:T(mate?'audit.missed':'audit.played',{move:played}),besser:best.san,warum:T('audit.compare')}
+ const c={kurz:T(mate?'audit.missed':kind(k)==='inacc'?'audit.inexact':'audit.played',{move:played}),besser:best.san,warum:T('audit.compare')}
  if(mate){
   const finish=reviewLine(fen,GV.an[k],32)
   c.warum=mateExplanation(finish.g.fen())||T('audit.checks')
@@ -99,18 +100,17 @@ function reviewLesson(k){
  const back=m.captured&&after.g.moves({verbose:true}).find(x=>x.captured&&x.to===m.to)
  const alternative=reviewLine(fen,GV.an[k],1).g
  const idea=reviewIdea(alternative,best.m,before)
- const prevented=!mvUci(alternative,GV.an[k+1].best)
- c.warum=[lost?T('audit.lost',{from,sq:m.to}):'',T('audit.'+key,{move:after.san,sq:m.to}),
-  back?T('audit.back',{m:de(back.san)}):'',prevented?T('audit.prevent'):'',idea||T(m.captured?'audit.guard':'audit.compare')].filter(Boolean).join(' ')
+ c.folge=[lost?T('audit.lost',{p:pieceAt(now,m.to)}):'',T('audit.'+key,{move:after.san}),back?T('audit.back',{m:de(back.san)}):''].filter(Boolean).join(' ')
+ c.warum=idea||T(m.captured?'audit.guard':'audit.compare')
  if(key!=='reply')c.marks={[m.from]:'hint',[m.to]:'hint'}
  return c
 }
 function autoComment(k){
- if(isBook(k)){const L=GV.op.line,ex=L.ch?L.ch.m[k]:null;return{label:'Theorie',kurz:`Hier verlässt du die Hauptvariante ${L.name}.`,besser:theoryLine(k,3),warum:ex?`Der Theoriezug: ${ex}`:`Die Theorie spielt hier ${sanNum(GV.fens[k],[L.san[k]])}. Lern die Fortsetzung im Repertoire oder Katalog.`}}
+ if(isBook(k)){const L=GV.op.line,ex=L.ch?L.ch.m[k]:null;return{label:'Theorie',kurz:`Hier verlässt du die Hauptvariante ${L.name}.`,besser:theoryLine(k,3),warum:ex?`Der Theoriezug: ${ex}`:`Die Theorie spielt hier: ${sanNum(GV.fens[k],[L.san[k]])}. Lern die Fortsetzung im Repertoire oder Katalog.`}}
  if(isErr(k))return reviewLesson(k)
  const kd=kind(k),b=GV.an[k+1],fen=GV.fens[k],me=fen.split(' ')[1],played=sanNum(fen,[GV.san[k]]);
  const ev=x=>{const v=pov(x,me);return v>0.6?'klar besser':v>0.2?'etwas besser':v>-0.2?'ausgeglichen':v>-0.6?'etwas schlechter':'klar schlechter'};
- if(kd=='great')return{kurz:`Stark! ${played} bestraft den Fehler deines Gegners.`,besser:'',warum:`Deine Stellung ist jetzt ${ev(b)}.`};
+ if(kd=='great')return{kurz:`Stark: ${played}. Damit bestrafst du den Fehler deines Gegners.`,besser:'',warum:`Deine Stellung ist jetzt ${ev(b)}.`};
  return{kurz:kd=='best'?`${played} ist der beste Zug.`:`${played} ist solide.`,besser:'',warum:''};
 }
 /* Kürzt auf ganze Sätze innerhalb einer Zeichengrenze (feste Regel außerhalb des Modells) */
@@ -212,7 +212,7 @@ function zVoice(){
  if(on)card.dataset.voice=coach().id;else delete card.dataset.voice
 }
 // Fridolin siezt. Die Texte der Analyse sind feste Sätze, deshalb genügen diese Stellen (Prüfung: tests/analysestimmen-browser.cjs).
-const Z_SIE=[['Hier verlässt du','Hier verlassen Sie'],['kontrollierst du','kontrollieren Sie'],['hast du','haben Sie'],['Du hast','Sie haben'],['Du kannst','Sie können'],['Vergleiche,','Vergleichen Sie,'],['Prüfe zuerst','Prüfen Sie zuerst'],['Prüfe vor','Prüfen Sie vor'],
+const Z_SIE=[['Hier verlässt du','Hier verlassen Sie'],['Dein Fehler','Ihr Fehler'],['Dein Gegner','Ihr Gegner'],['greifst du','greifen Sie'],['bestrafst du','bestrafen Sie'],['steht dein König','steht Ihr König'],['kontrollierst du','kontrollieren Sie'],['hast du','haben Sie'],['Du hast','Sie haben'],['Du kannst','Sie können'],['Vergleiche,','Vergleichen Sie,'],['Prüfe zuerst','Prüfen Sie zuerst'],['Prüfe vor','Prüfen Sie vor'],
  ['Achte darauf','Achten Sie darauf'],['Lern die','Lernen Sie die'],['Finde ','Finden Sie '],['such einen','suchen Sie einen'],['Versuch es','Versuchen Sie es'],['Nimm ','Nehmen Sie '],['Vor deinem','Vor Ihrem'],['In deiner','In Ihrer'],['dein Gegner','Ihr Gegner'],['deines Gegners','Ihres Gegners'],
  ['deinen König','Ihren König'],['Deine Stellung','Ihre Stellung'],['Dein Zug','Ihr Zug'],['dein Zug','Ihr Zug'],['deinen Zug','Ihren Zug']]
 function zAnrede(t){return HJ_DE()&&coach().id==='fridolin'?Z_SIE.reduce((s,[a,b])=>s.replaceAll(a,b),String(t||'')):t}
@@ -325,9 +325,12 @@ function zCard(lesson){
  if(c&&c.src=='claude'){src.textContent='Kommentar: Claude · geprüft mit Stockfish'}
  else{src.textContent=GV.cmPending===k?'Claude schreibt einen Kommentar …':(GV.cls[k]&&GV.cls[k].unsure?'Automatischer Kommentar · Bewertung unsicher':'Automatischer Kommentar aus Stockfish-Daten')}
 }
+// Was der Gegner nach deinem Zug tun kann. Steht immer offen da, es ist der Kern der Erklärung.
+function zFolge(el,t){if(t){const p=document.createElement('p');p.className='zfolge';p.textContent=t;el.append(p)}}
 function renderComment(el,c){
- el.innerHTML='';c={...c,kurz:zAnrede(c.kurz),warum:zAnrede(c.warum)}
+ el.innerHTML='';c={...c,kurz:zAnrede(c.kurz),folge:zAnrede(c.folge),warum:zAnrede(c.warum)}
  const p=document.createElement('p');p.className='zk';p.textContent=c.kurz;el.appendChild(p);
+ zFolge(el,c.folge)
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent=c.label||'Besser';b.appendChild(l);b.appendChild(document.createTextNode(c.besser.replace(/^besser( war)?:?\s*/i,'')));el.appendChild(b)}
  if(c.warum){const open=Z.why;const w=document.createElement('p');w.className='zw'+(open?'':' hide');w.textContent=c.warum;
   const t=document.createElement('button');t.className='zwhy';t.setAttribute('aria-expanded',String(!!open));t.textContent=open?'Weniger':'Warum?';t.onclick=()=>{Z.why=!Z.why;const recap=el.querySelector('.mentorRecap');renderComment(el,c);if(recap)el.append(recap);el.querySelector('.zwhy')?.focus({preventScroll:true})};if(open){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}

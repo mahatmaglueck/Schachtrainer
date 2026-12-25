@@ -7,7 +7,7 @@ namespace {
     use OCA\Schachtrainer\Service\Stories;
     use OCA\Schachtrainer\Service\StoryFormat;
     require __DIR__ . '/nextcloud-stubs.php';
-    foreach (['Service/Depot', 'Service/StoryFormat', 'Service/Stories', 'Controller/Sends', 'Controller/StoryController'] as $f) { require __DIR__ . "/../lib/$f.php"; }
+    foreach (['Service/Depot', 'Service/SignedIndex', 'Service/StoryFormat', 'Service/Stories', 'Controller/Sends', 'Controller/StoryController'] as $f) { require __DIR__ . "/../lib/$f.php"; }
     function check(bool $ok, string $what): void { if (!$ok) { throw new RuntimeException('Geschichten: ' . $what); } }
 
     $tmp = sys_get_temp_dir() . '/st-stories-' . getmypid();
@@ -76,6 +76,11 @@ namespace {
     $later(6 * 3600 + 1); $http->files[Stories::INDEX] = json_encode($envelope); check($state()['muster'] === 'old', 'älteres Verzeichnis gilt nicht');
     $c->load('muster'); check($state()['muster'] === 'ready' && $s->list('de')[0]['title']['de'] === 'Der Meistertag' && count($app->dirs['stories']->files) === 3, 'ersetzt, alte Datei weg');
     $c->load('morgen'); check($state()['morgen'] === 'app', 'braucht ein App-Update');
+
+    // Einmal am Tag im Hintergrund: Geladenes berichtigt sich von selbst, gemeldet wird in der eigenen Sprache.
+    $http->files[Stories::INDEX] = $sign(['serial' => 300, 'stories' => [$entry]]); $later(6 * 3600 + 1); $s->check();
+    check($state()['muster'] === 'ready' && $s->list('de')[0]['title']['de'] === 'Der Mustertag', 'Berichtigung von selbst');
+    check(array_column($s->news('fr'), 'title') === ['Le jour modèle'] && $s->news('fr')[0]['ready'] === true && $s->news('pl')[0]['title'] === 'Sample Day', 'Titel in der eigenen Sprache, sonst Englisch');
 
     // Auch richtig Unterschriebenes muss dem Aufbau entsprechen
     $g = json_decode((string)file_get_contents("$tmp/muster/geschichte.json"), true);

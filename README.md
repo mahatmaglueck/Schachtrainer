@@ -168,7 +168,7 @@ one row per text, one column per language. Corrections by native speakers are ve
 
 Bearbeite die Oberfläche in [src/](src/) und die Übersetzungen in [l10n/](l10n/). Mit `python3 src/build.py` erzeugst du die Dateien für Nextcloud und `engine/app/static/` neu. Checke die Quellen und die erzeugten Dateien gemeinsam ein. Die [Anleitung zur Zusammenarbeit](docs/veroeffentlichung.md) enthält die Prüfbefehle für Pull Requests.
 
-Der [Release-Workflow](.github/workflows/release.yml) startet bei einem Tag wie `v1.73.0`. Er prüft die Version, wählt mit `tools/make_puzzles.py` Aufgaben aus der Lichess-Datenbank aus und hängt `schachtrainer.tar.gz` an das GitHub-Release an. Der anschließende Engine-Job baut das Docker-Image `ghcr.io/mahatmaglueck/schachtrainer-engine` und das Engine-Archiv.
+Der [Release-Workflow](.github/workflows/release.yml) startet bei einem Tag wie `v1.73.0`. Er prüft die Version und hängt `schachtrainer.tar.gz` an das GitHub-Release an. Der anschließende Engine-Job baut das Docker-Image `ghcr.io/mahatmaglueck/schachtrainer-engine` und das Engine-Archiv.
 
 **GitHub und Nextcloud App Store sind getrennte Veröffentlichungen.** Für den Store müssen die App-IDs `schachtrainer` und `schachtrainer_engine` jeweils mit eigenem Zertifikat [registriert](https://docs.nextcloud.com/server/stable/developer_manual/app_publishing_maintenance/) sein. Der Workflow nutzt die GitHub-Secrets `APP_PRIVATE_KEY`, `ENGINE_PRIVATE_KEY` und `APPSTORE_TOKEN`, um Downloadlinks und Signaturen einzureichen. Scheitert die Einreichung der Haupt-App, überspringt GitHub den Engine-Job. Das bereits hochgeladene App-Archiv bleibt auf GitHub verfügbar.
 
@@ -182,7 +182,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - **Anmeldung bei Lichess (freiwillig).** Du meldest dich auf lichess.org an, der Schachtrainer sieht dein Passwort nie. Die Freigabe liegt verschlüsselt in deiner Nextcloud, damit du auf allen Geräten verbunden bist. Den Schlüssel dazu verwaltet der Server, die Administration könnte sie also technisch entschlüsseln. Dein Browser spricht direkt mit Lichess, die Engine erhält die Freigabe nie. Unter **Spielkonten** trennst du die Verbindung, dabei wird die Freigabe auch bei Lichess gelöscht.
 - **Live-Partien auf Lichess.** Züge, Uhr, Remis und Aufgabe laufen direkt zwischen deinem Browser und Lichess. Solange die Partie läuft, sperrt die App Trainer, Tipps, Engine und alle anderen Bereiche, weil Lichess jede Hilfe verbietet. Das ersetzt nicht deine eigene Fairness: Andere Fenster und Geräte kann die App nicht sperren.
 - **Endspieldatenbank.** Auffällige Züge mit höchstens sieben Figuren prüft die App über tablebase.lichess.org. Übertragen wird nur die Stellung. Die Administration kann das ausschalten.
-- **Stimmen und neue Geschichten.** Der Server holt die Stimmen am Brett nach der Installation von github.com. Aufnahmen zum Vorlesen und neue Geschichten lädt er erst, wenn jemand sie in den persönlichen Einstellungen antippt. Daten über die Nutzer werden dabei nicht übertragen, und ihre Browser sprechen nur mit der eigenen Nextcloud.
+- **Stimmen, neue Geschichten und Rätsel.** Der Server holt die Stimmen am Brett nach der Installation von github.com. Einmal am Tag sieht er dort nach, ob es neue Geschichten oder Rätsel gibt. Frische Rätsel (deutlich unter 1 MB im Monat) kommen von selbst dazu. Aufnahmen zum Vorlesen und neue Geschichten lädt er erst, wenn jemand sie in den persönlichen Einstellungen antippt. Beides gilt nur mit gültiger Unterschrift. Daten über die Nutzer werden dabei nicht übertragen, und ihre Browser sprechen nur mit der eigenen Nextcloud.
 - **Optionale Dienste.** Eine externe Engine verarbeitet je nach Aufgabe Spielernamen und Zugfolgen. Beim KI-Trainer in Nextcloud verarbeitet der von der Administration eingerichtete KI-Dienst die Anfrage.
 
 ## Grafik und Lizenzen
@@ -193,7 +193,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - [Stockfish 19](js/STOCKFISH-LICENSE.txt), lc0 und die Maia-Gewichte von CSSLab stehen unter der GPL-3.0.
 - [chess.js](src/vendor/chess.js.LICENSE) verwendet die BSD-2-Clause-Lizenz, [Chessground 9.2.1](https://github.com/lichess-org/chessground) die GPL-3.0-or-later.
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.
-- Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0).
+- Die Taktikaufgaben stammen aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0). Einmal im Monat kommen 2.000 frische dazu, ohne App-Update ([raetsel.yml](.github/workflows/raetsel.yml)).
 - Die Großmeisterpartien stammen aus den [Turnierübertragungen von Lichess](https://database.lichess.org/#broadcasts) (CC BY-SA 4.0), die Spielerliste von der [FIDE](https://ratings.fide.com/).
 - Die Kartenreihen in „Heute“ und die Vorschaukarten im Profil sind vom [Drag-to-Scroll Carousel](https://codepen.io/editor/IreneMariyamPrince/pen/019f6480-1869-7182-a7e6-cd72ec683642) von **Irene Mariyam Prince** auf CodePen inspiriert. Danke! Übernommen haben wir die Idee, der Code ist eigener.
 - Von welchen freien Schachprojekten wir lernen, steht unter [Vorbilder und Ideenspeicher](docs/vorbilder.md).

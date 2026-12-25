@@ -7,7 +7,7 @@ module.exports=async function analysestimmen(browser){
  const SAGT={};{let id;for(const l of fs.readFileSync(B.ZIEL,'utf8').split('\n')){const h=/^\[(.+)\]$/.exec(l),t=/^([a-z]+): (.+)/.exec(l);if(h)id=h[1];else if(t&&t[1]!=='zeigt')SAGT[id]=t[2].replace(/^\[[a-z ]+\] /,'')}}
  const open=async(coach,ui={voices:'1',sound:'0'})=>{
   const p=await browser.newPage({viewport:{width:390,height:750},reducedMotion:'reduce',locale:'de-DE'}),errors=[],heard=[];p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.stack||e.message))
-  await p.route('**/audio/de/*',r=>{const id=new URL(r.request().url()).pathname.split('/').pop().replace('.mp3','');if(/-k/.test(id)&&heard.at(-1)!==id)heard.push(id);return r.fulfill({contentType:'audio/wav',body:WAV})})
+  await p.route('**/audio/de/*',r=>{const id=new URL(r.request().url()).pathname.split('/').pop().replace('.mp3','');if(/-k/.test(id)&&r.request().resourceType()==='media'&&heard.at(-1)!==id)heard.push(id);return r.fulfill({contentType:'audio/wav',body:WAV})})
   await p.addInitScript(c=>{for(const [k,v] of Object.entries({stgall:'1',hjlock:'0',lang:'de',view:'heute',fx:'aus',coach:c}))localStorage.setItem('ot-'+k,v)},coach)
   await p.goto('http://127.0.0.1:'+server.address().port+'/frame?ui='+encodeURIComponent(JSON.stringify(ui)));await p.locator('#tdgo').waitFor();await p.waitForFunction(()=>HJ.synced)
   await p.evaluate(ids=>{for(const id of ids)VL_FILES[id]='abc'},Object.keys(SAGT));await p.mouse.click(2,2)
@@ -26,11 +26,14 @@ module.exports=async function analysestimmen(browser){
     g.move(x);const f1=g.fen(),re=g.moves({verbose:true}),cap=re.find(y=>y.captured)||re.find(y=>/[+#]/.test(y.san))||re[0];g.undo()
     for(const mate of [false,true,null]){ // null: unsicher bewertet, dann steht vorn nur der Zug
      Object.assign(GV,{loaded:true,fens:[f0,f1],san:[x.san],uci:[x.from+x.to+(x.promotion||'')],my:f0.split(' ')[1],myKnown:true,op:null,cls:[{k:mate?'mmate':'blun',unsure:mate===null}],an:[{best:m[1],pv:m.slice(1),cp:300,mate:null,src:'Stockfish',depth:16},cap?{best:cap.from+cap.to+(cap.promotion||''),pv:[],cp:-300,mate:null,src:'Stockfish',depth:16}:{best:null,src:'keine',cp:0,mate:null}]})
-     const c=mate===null?reviewLesson(0):autoComment(0),t=[c.kurz,c.warum].map(zAnrede).filter(Boolean).join('\n');n++;if(!ok(t))bad.push(t);if(coach==='fridolin'&&/\b(du|dich|dir|dein\w*)\b/i.test(t))bad.push('Du: '+t)
+     const c=mate===null?reviewLesson(0):autoComment(0),t=[c.kurz,c.folge,c.warum].map(zAnrede).filter(Boolean).join('\n');n++;if(!ok(t))bad.push(t);if(coach==='fridolin'&&/\b(du|dich|dir|dein\w*)\b/i.test(t))bad.push('Du: '+t)
      vlNorm(t).split(/(?<=[.!?])\s/).forEach(s=>kinds.add(s))
     }}
    return{n,bad:bad.slice(0,5),k:kinds.size}
   },{puzzles,coach})
+  // Jede Schreibweise eines Zugs, dazu ein echter Fehler von Anfang bis Ende.
+  const Z=await p.evaluate(who=>['Dein Fehler: 23. Sg7.','Dein Fehler: 5… Tad8.','Dein Fehler: 10. e4.','Dein Fehler: 10. exd5+.','Dein Fehler: 40. gxh8=D#.','Dein Fehler: 8… O-O-O.','Damit greifst du an: Turm auf e8, König auf g8.','Damit kontrollierst du ein wichtiges Feld in der Mitte: d4.'].map(t=>vlFind(who,zAnrede(t)).slice(1)),coach)
+  assert.deepEqual(Z.map(x=>x.map(id=>SAGT[id].replace(/^Ha /,'H ')).join(' ')),['Springer, G sieben.','Turm, D acht.','Bauer, E vier.','Bauer schlägt, D fünf. Schach.','Bauer schlägt, H acht. wird Dame. Matt.','Lange Rochade.','Turm, E acht. König, G acht.','D vier.'],coach)
   assert.deepEqual(R.bad,[],coach);assert.ok(R.n>=600&&R.k>=18,JSON.stringify(R));assert.deepEqual(errors,[])
   // Auch die Aufnahme selbst siezt. Als Gegner am Brett darf er duzen, deshalb nur die Sätze der Analyse.
   if(coach==='fridolin'){const own=(await p.evaluate(B.sammeln)).filter(x=>x[1]==='fridolin'&&x[2]==='analyse').map(x=>SAGT[x[0]]);assert.ok(own.length>=45,'Analysesätze: '+own.length);for(const t of own)assert.doesNotMatch(t,/\b(du|dich|dir|dein\w*)\b/i,'Fridolin siezt: '+t)}
@@ -38,12 +41,13 @@ module.exports=async function analysestimmen(browser){
  // 2 · Ablauf: Überblick, Erklärung, Übung. Gesprochen wird, was auf der Karte steht, einmal.
  {const {p,errors,heard,say}=await open('erna');try{
   await p.evaluate(require('./review-fixture.cjs'));assert.deepEqual(await say(),['In dieser Partie hast du ein Matt verpasst.'])
+  // Der ganze Satz, mit dem gespielten und dem besseren Zug.
   await p.evaluate(()=>{renderZen();renderZen()});await p.waitForTimeout(150);assert.deepEqual(heard,[],'Neuzeichnen wiederholt nichts')
-  await p.locator('#zgo').click();const L=await say();assert.equal(L[0],'Damit hast du das Matt verpasst.');assert.ok(L.includes('Die Dame gibt Schach.'),L.join(' | '))
+  await p.locator('#zgo').click();const L=await say();assert.deepEqual(L.slice(0,8),['Damit hast du das Matt verpasst:','Springer,','C sechs.','Besser war:','Dame,','H vier.','Matt.','Die Dame gibt Schach.'],L.join(' | '))
   await p.locator('#zprev').click();await p.waitForTimeout(250);assert.deepEqual(heard,[],'Beim Zug des Gegners schweigt der Trainer');assert.equal(await p.locator('#zen .zcard[data-voice]').count(),0)
   await p.evaluate(()=>openPuzzle(false));assert.deepEqual(await say(),['Finde das Matt.'],'Beim Üben verrät er nichts')
   // Nach der Lösung erklärt er das Matt.
-  await p.evaluate(()=>pSolution());await p.waitForFunction(()=>P.state!=='try'&&!P.busy&&document.querySelector('#ztext .zlehr'));const M=await say();assert.ok(M.includes('Die Dame gibt Schach.'),'Lösung: '+M.join(' | '))
+  await p.evaluate(()=>pSolution());await p.waitForFunction(()=>P.state!=='try'&&!P.busy&&document.querySelector('#ztext .zlehr'));const M=await say();assert.ok(M.includes('Die Dame gibt Schach.')&&M.join(' ').includes('Die Lösung: Dame, H vier. Matt.'),'Lösung: '+M.join(' | '))
   // Wer die Analyse verlässt, hört nichts mehr.
   await p.evaluate(()=>{closeZen()});await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.say&&!VLB.q.length,null,{timeout:3000});assert.deepEqual(errors,[])
  }finally{await p.close()}}

@@ -1980,9 +1980,9 @@ gustav: [warmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, wa
 zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
 gustav: [warmly] Diesen Zug spielten hier auch Großmeister.
 
-[gustav-ka134e533]
-zeigt: Mit # hast du das Matt verpasst.
-gustav: [warmly] Damit hast du das Matt verpasst.
+[gustav-kde7a3ef8]
+zeigt: Damit hast du das Matt verpasst: #.
+gustav: [warmly] Damit hast du das Matt verpasst:
 
 [gustav-kd7a5b90b]
 gustav: [warmly] Weiß am Zug – was ist hier der beste Zug?
@@ -2180,9 +2180,9 @@ erna: [warmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was 
 zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
 erna: [warmly] Diesen Zug spielten hier auch Großmeister.
 
-[erna-k281ca361]
-zeigt: Mit # hast du das Matt verpasst.
-erna: [warmly] Damit hast du das Matt verpasst.
+[erna-k4ee993a6]
+zeigt: Damit hast du das Matt verpasst: #.
+erna: [warmly] Damit hast du das Matt verpasst:
 
 [erna-k58c9fc95]
 erna: [warmly] Weiß am Zug – was ist hier der beste Zug?
@@ -2377,9 +2377,9 @@ theo: [calmly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was 
 zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
 theo: [calmly] Diesen Zug spielten hier auch Großmeister.
 
-[theo-k4498c3db]
-zeigt: Mit # hast du das Matt verpasst.
-theo: [calmly] Damit hast du das Matt verpasst.
+[theo-kb5efbc80]
+zeigt: Damit hast du das Matt verpasst: #.
+theo: [calmly] Damit hast du das Matt verpasst:
 
 [theo-kfb3759d3]
 theo: [calmly] Weiß am Zug – was ist hier der beste Zug?
@@ -2800,9 +2800,9 @@ irina: [coolly] Ab hier gehst du eigene Wege. Nach der Partie zeige ich dir, was
 zeigt: Diesen Zug spielten hier auch Großmeister, in # Turnierpartien.
 irina: [coolly] Diesen Zug spielten hier auch Großmeister.
 
-[irina-k5c06abf4]
-zeigt: Mit # hast du das Matt verpasst.
-irina: [coolly] Damit hast du das Matt verpasst.
+[irina-kca4884f1]
+zeigt: Damit hast du das Matt verpasst: #.
+irina: [coolly] Damit hast du das Matt verpasst:
 
 [irina-k03d8b204]
 irina: [coolly] Weiß am Zug – was ist hier der beste Zug?
@@ -2905,9 +2905,17 @@ gustav: [warmly] Hier weicht die Partie von der Eröffnungslinie ab.
 zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
 gustav: [warmly] An dieser Stelle gab es eine stärkere Fortsetzung.
 
-[gustav-kb4e6593c]
-zeigt: Du hast # gespielt.
-gustav: [warmly] Das war dein Zug in der Partie.
+[gustav-k02f9fe00]
+zeigt: Dein Fehler: #.
+gustav: [warmly] Dein Fehler:
+
+[gustav-k54ed2d49]
+zeigt: Ungenau war: #.
+gustav: [warmly] Ungenau war:
+
+[gustav-k46960d12]
+zeigt: In der Partie kam: #.
+gustav: [warmly] In der Partie kam:
 
 [gustav-k642c411f]
 gustav: [warmly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -2918,48 +2926,43 @@ gustav: [warmly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
 [gustav-k4a4a6340]
 gustav: [warmly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
 
-[gustav-k85f764a4]
-zeigt: Mit # kann dein Gegner auf # schlagen.
-gustav: [warmly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+[gustav-ke2932310]
+zeigt: Jetzt kann dein Gegner schlagen: #.
+gustav: [warmly] Jetzt kann dein Gegner schlagen:
 
-[gustav-k37537890]
-zeigt: Jetzt droht Schach durch #.
-gustav: [warmly] Jetzt droht ein Schach.
+[gustav-kc5f205c4]
+zeigt: Jetzt droht Schach: #.
+gustav: [warmly] Jetzt droht Schach:
 
-[gustav-ke764b0b0]
-zeigt: Jetzt droht Matt durch #.
-gustav: [warmly] Jetzt droht Matt!
+[gustav-k691daa64]
+zeigt: Jetzt droht Matt: #.
+gustav: [warmly] Jetzt droht Matt:
 
-[gustav-kb1d078f2]
-zeigt: Eine starke Antwort ist #.
-gustav: [warmly] Darauf gibt es eine starke Antwort.
+[gustav-k8c024685]
+zeigt: Dein Gegner antwortet stark: #.
+gustav: [warmly] Dein Gegner antwortet stark:
 
-[gustav-k45d858cd]
-zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
-gustav: [warmly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+[gustav-k456fc4e1]
+zeigt: Nicht mehr gedeckt ist: #.
+gustav: [warmly] Nicht mehr gedeckt ist:
 
-[gustav-kc5d0ed55]
-zeigt: Du kannst mit # zurückschlagen.
-gustav: [warmly] Du kannst zurückschlagen.
+[gustav-k45b07885]
+zeigt: Du kannst zurückschlagen: #.
+gustav: [warmly] Du kannst zurückschlagen:
 
-[gustav-kf04a0c4f]
-gustav: [warmly] Nach der Alternative ist diese Antwort nicht möglich.
+[gustav-kf33a77cf]
+zeigt: Damit greifst du an: #.
+gustav: [warmly] Damit greifst du an:
 
-[gustav-k23938f05]
-zeigt: Mehrere Ziele auf einmal: #.
-gustav: [warmly] Der bessere Zug greift mehrere Ziele auf einmal an.
+[gustav-kf6e96a71]
+gustav: [warmly] Damit steht dein König sicherer.
 
-[gustav-k56e82616]
-zeigt: # bringt deinen König in Sicherheit.
-gustav: [warmly] Der bessere Zug bringt deinen König in Sicherheit.
+[gustav-k9e5057dc]
+gustav: [warmly] Damit kommt eine neue Figur ins Spiel.
 
-[gustav-k8fc3b009]
-zeigt: # bringt eine Figur ins Spiel.
-gustav: [warmly] Der bessere Zug bringt eine Figur ins Spiel.
-
-[gustav-k6274c785]
-zeigt: Von # aus kontrollierst du nun #.
-gustav: [warmly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+[gustav-k006e2ebb]
+zeigt: Damit kontrollierst du ein wichtiges Feld in der Mitte: #.
+gustav: [warmly] Damit kontrollierst du ein wichtiges Feld in der Mitte:
 
 [gustav-kc49d8ea2]
 gustav: [warmly] Die Dame gibt Schach.
@@ -3000,9 +3003,356 @@ gustav: [warmly] Dem König stehen die eigenen Figuren im Weg, alle anderen Feld
 [gustav-k97ffd334]
 gustav: [warmly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
 
-[gustav-kab90fdb9]
-zeigt: Stark! # bestraft den Fehler deines Gegners.
-gustav: [warmly] Stark! Damit bestrafst du den Fehler deines Gegners.
+[gustav-k15e7dacf]
+zeigt: Stark: #.
+gustav: [warmly] Stark:
+
+[gustav-k07ef9753]
+gustav: [warmly] Damit bestrafst du den Fehler deines Gegners.
+
+[gustav-kaade294a]
+zeigt: Besser war: #.
+gustav: [warmly] Besser war:
+
+[gustav-k0f467982]
+zeigt: Die Lösung: #.
+gustav: [warmly] Die Lösung:
+
+[gustav-k37e541a9]
+zeigt: König
+gustav: König,
+
+[gustav-k06ea6ee1]
+zeigt: König schlägt
+gustav: König schlägt,
+
+[gustav-kaf64f11e]
+zeigt: Dame
+gustav: Dame,
+
+[gustav-k50550d08]
+zeigt: Dame schlägt
+gustav: Dame schlägt,
+
+[gustav-k760d493d]
+zeigt: Turm
+gustav: Turm,
+
+[gustav-k92218c6d]
+zeigt: Turm schlägt
+gustav: Turm schlägt,
+
+[gustav-k016aebce]
+zeigt: Läufer
+gustav: Läufer,
+
+[gustav-k5e846058]
+zeigt: Läufer schlägt
+gustav: Läufer schlägt,
+
+[gustav-k2bcb98f9]
+zeigt: Springer
+gustav: Springer,
+
+[gustav-k1e195fd1]
+zeigt: Springer schlägt
+gustav: Springer schlägt,
+
+[gustav-k3ab8ab9e]
+zeigt: Bauer
+gustav: Bauer,
+
+[gustav-k963ada88]
+zeigt: Bauer schlägt
+gustav: Bauer schlägt,
+
+[gustav-k695ef23e]
+zeigt: wird Dame
+gustav: wird Dame.
+
+[gustav-k30074a5d]
+zeigt: wird Turm
+gustav: wird Turm.
+
+[gustav-k38d0322e]
+zeigt: wird Läufer
+gustav: wird Läufer.
+
+[gustav-k0d2df119]
+zeigt: wird Springer
+gustav: wird Springer.
+
+[gustav-kd08a21ee]
+zeigt: Kurze Rochade
+gustav: Kurze Rochade.
+
+[gustav-k60d61862]
+zeigt: Lange Rochade
+gustav: Lange Rochade.
+
+[gustav-k56d1e259]
+zeigt: Schach
+gustav: Schach.
+
+[gustav-kb13db2cd]
+zeigt: Matt
+gustav: Matt.
+
+[gustav-ka753a989]
+zeigt: A1
+gustav: A eins.
+
+[gustav-ka453a4d0]
+zeigt: A2
+gustav: A zwei.
+
+[gustav-ka553a663]
+zeigt: A3
+gustav: A drei.
+
+[gustav-kaa53ae42]
+zeigt: A4
+gustav: A vier.
+
+[gustav-kab53afd5]
+zeigt: A5
+gustav: A fünf.
+
+[gustav-ka853ab1c]
+zeigt: A6
+gustav: A sechs.
+
+[gustav-ka953acaf]
+zeigt: A7
+gustav: A sieben.
+
+[gustav-kae53b48e]
+zeigt: A8
+gustav: A acht.
+
+[gustav-k3f50c73a]
+zeigt: B1
+gustav: B eins.
+
+[gustav-k3e50c5a7]
+zeigt: B2
+gustav: B zwei.
+
+[gustav-k3d50c414]
+zeigt: B3
+gustav: B drei.
+
+[gustav-k3c50c281]
+zeigt: B4
+gustav: B vier.
+
+[gustav-k3b50c0ee]
+zeigt: B5
+gustav: B fünf.
+
+[gustav-k3a50bf5b]
+zeigt: B6
+gustav: B sechs.
+
+[gustav-k3950bdc8]
+zeigt: B7
+gustav: B sieben.
+
+[gustav-k3850bc35]
+zeigt: B8
+gustav: B acht.
+
+[gustav-k3b4e8257]
+zeigt: C1
+gustav: C eins.
+
+[gustav-k3c4e83ea]
+zeigt: C2
+gustav: C zwei.
+
+[gustav-k3d4e857d]
+zeigt: C3
+gustav: C drei.
+
+[gustav-k364e7a78]
+zeigt: C4
+gustav: C vier.
+
+[gustav-k374e7c0b]
+zeigt: C5
+gustav: C fünf.
+
+[gustav-k384e7d9e]
+zeigt: C6
+gustav: C sechs.
+
+[gustav-k394e7f31]
+zeigt: C7
+gustav: C sieben.
+
+[gustav-k324e742c]
+zeigt: C8
+gustav: C acht.
+
+[gustav-k334c3728]
+zeigt: D1
+gustav: D eins.
+
+[gustav-k364c3be1]
+zeigt: D2
+gustav: D zwei.
+
+[gustav-k354c3a4e]
+zeigt: D3
+gustav: D drei.
+
+[gustav-k384c3f07]
+zeigt: D4
+gustav: D vier.
+
+[gustav-k374c3d74]
+zeigt: D5
+gustav: D fünf.
+
+[gustav-k3a4c422d]
+zeigt: D6
+gustav: D sechs.
+
+[gustav-k394c409a]
+zeigt: D7
+gustav: D sieben.
+
+[gustav-k2c4c2c23]
+zeigt: D8
+gustav: D acht.
+
+[gustav-kaf4928c5]
+zeigt: E1
+gustav: E eins.
+
+[gustav-kac49240c]
+zeigt: E2
+gustav: E zwei.
+
+[gustav-kad49259f]
+zeigt: E3
+gustav: E drei.
+
+[gustav-kaa4920e6]
+zeigt: E4
+gustav: E vier.
+
+[gustav-kab492279]
+zeigt: E5
+gustav: E fünf.
+
+[gustav-ka8491dc0]
+zeigt: E6
+gustav: E sechs.
+
+[gustav-ka9491f53]
+zeigt: E7
+gustav: E sieben.
+
+[gustav-kb64933ca]
+zeigt: E8
+gustav: E acht.
+
+[gustav-ka746dd96]
+zeigt: F1
+gustav: F eins.
+
+[gustav-ka646dc03]
+zeigt: F2
+gustav: F zwei.
+
+[gustav-ka546da70]
+zeigt: F3
+gustav: F drei.
+
+[gustav-kac46e575]
+zeigt: F4
+gustav: F vier.
+
+[gustav-kab46e3e2]
+zeigt: F5
+gustav: F fünf.
+
+[gustav-kaa46e24f]
+zeigt: F6
+gustav: F sechs.
+
+[gustav-ka946e0bc]
+zeigt: F7
+gustav: F sieben.
+
+[gustav-kb046ebc1]
+zeigt: F8
+gustav: F acht.
+
+[gustav-ka34498b3]
+zeigt: G1
+gustav: G eins.
+
+[gustav-ka4449a46]
+zeigt: G2
+gustav: G zwei.
+
+[gustav-ka5449bd9]
+zeigt: G3
+gustav: G drei.
+
+[gustav-ka6449d6c]
+zeigt: G4
+gustav: G vier.
+
+[gustav-ka7449eff]
+zeigt: G5
+gustav: G fünf.
+
+[gustav-ka844a092]
+zeigt: G6
+gustav: G sechs.
+
+[gustav-ka944a225]
+zeigt: G7
+gustav: G sieben.
+
+[gustav-kaa44a3b8]
+zeigt: G8
+gustav: G acht.
+
+[gustav-kbb698f54]
+zeigt: H1
+gustav: H eins.
+
+[gustav-kbe69940d]
+zeigt: H2
+gustav: H zwei.
+
+[gustav-kbd69927a]
+zeigt: H3
+gustav: H drei.
+
+[gustav-kb8698a9b]
+zeigt: H4
+gustav: H vier.
+
+[gustav-kb7698908]
+zeigt: H5
+gustav: H fünf.
+
+[gustav-kba698dc1]
+zeigt: H6
+gustav: H sechs.
+
+[gustav-kb9698c2e]
+zeigt: H7
+gustav: H sieben.
+
+[gustav-kb469844f]
+zeigt: H8
+gustav: H acht.
 
 [gustav-k84e514c9]
 gustav: [warmly] Deine Stellung ist jetzt klar besser.
@@ -3023,9 +3373,12 @@ gustav: [warmly] Deine Stellung ist jetzt klar schlechter.
 zeigt: Hier verlässt du die Hauptvariante #.
 gustav: [warmly] Hier verlässt du die Hauptvariante.
 
-[gustav-kce1d747f]
-zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
-gustav: [warmly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+[gustav-k4c1436cf]
+zeigt: Die Theorie spielt hier: #.
+gustav: [warmly] Die Theorie spielt hier:
+
+[gustav-k16b491a7]
+gustav: [warmly] Lern die Fortsetzung im Repertoire oder Katalog.
 
 [gustav-kde7a7a54]
 zeigt: Finde den Theoriezug (#).
@@ -3073,9 +3426,17 @@ erna: [warmly] Hier weicht die Partie von der Eröffnungslinie ab.
 zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
 erna: [warmly] An dieser Stelle gab es eine stärkere Fortsetzung.
 
-[erna-k89d78b5a]
-zeigt: Du hast # gespielt.
-erna: [warmly] Das war dein Zug in der Partie.
+[erna-kef35bdfa]
+zeigt: Dein Fehler: #.
+erna: [warmly] Dein Fehler:
+
+[erna-kfdb17a2b]
+zeigt: Ungenau war: #.
+erna: [warmly] Ungenau war:
+
+[erna-k0cacd788]
+zeigt: In der Partie kam: #.
+erna: [warmly] In der Partie kam:
 
 [erna-k816d11c5]
 erna: [warmly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -3086,48 +3447,43 @@ erna: [warmly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
 [erna-ka60d6bd2]
 erna: [warmly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
 
-[erna-k5f79af5a]
-zeigt: Mit # kann dein Gegner auf # schlagen.
-erna: [warmly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+[erna-k11d070c6]
+zeigt: Jetzt kann dein Gegner schlagen: #.
+erna: [warmly] Jetzt kann dein Gegner schlagen:
 
-[erna-k69f70156]
-zeigt: Jetzt droht Schach durch #.
-erna: [warmly] Jetzt droht ein Schach.
+[erna-ka78521f2]
+zeigt: Jetzt droht Schach: #.
+erna: [warmly] Jetzt droht Schach:
 
-[erna-kfe48bfea]
-zeigt: Jetzt droht Matt durch #.
-erna: [warmly] Jetzt droht Matt!
+[erna-k0b0fb71e]
+zeigt: Jetzt droht Matt: #.
+erna: [warmly] Jetzt droht Matt:
 
-[erna-kbb926c1c]
-zeigt: Eine starke Antwort ist #.
-erna: [warmly] Darauf gibt es eine starke Antwort.
+[erna-k12ce2f6b]
+zeigt: Dein Gegner antwortet stark: #.
+erna: [warmly] Dein Gegner antwortet stark:
 
-[erna-kaa27e53f]
-zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
-erna: [warmly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+[erna-k9993ab3f]
+zeigt: Nicht mehr gedeckt ist: #.
+erna: [warmly] Nicht mehr gedeckt ist:
 
-[erna-k07aa2257]
-zeigt: Du kannst mit # zurückschlagen.
-erna: [warmly] Du kannst zurückschlagen.
+[erna-kbbf77a57]
+zeigt: Du kannst zurückschlagen: #.
+erna: [warmly] Du kannst zurückschlagen:
 
-[erna-kd74cf441]
-erna: [warmly] Nach der Alternative ist diese Antwort nicht möglich.
+[erna-k38eb08e1]
+zeigt: Damit greifst du an: #.
+erna: [warmly] Damit greifst du an:
 
-[erna-k24d8b93b]
-zeigt: Mehrere Ziele auf einmal: #.
-erna: [warmly] Der bessere Zug greift mehrere Ziele auf einmal an.
+[erna-k1f63c55b]
+erna: [warmly] Damit steht dein König sicherer.
 
-[erna-k779e22a4]
-zeigt: # bringt deinen König in Sicherheit.
-erna: [warmly] Der bessere Zug bringt deinen König in Sicherheit.
+[erna-kc41af3de]
+erna: [warmly] Damit kommt eine neue Figur ins Spiel.
 
-[erna-k9aae97c3]
-zeigt: # bringt eine Figur ins Spiel.
-erna: [warmly] Der bessere Zug bringt eine Figur ins Spiel.
-
-[erna-kf08dca17]
-zeigt: Von # aus kontrollierst du nun #.
-erna: [warmly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+[erna-k5e84b211]
+zeigt: Damit kontrollierst du ein wichtiges Feld in der Mitte: #.
+erna: [warmly] Damit kontrollierst du ein wichtiges Feld in der Mitte:
 
 [erna-kd3a7e754]
 erna: [warmly] Die Dame gibt Schach.
@@ -3168,9 +3524,356 @@ erna: [warmly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder
 [erna-kf3d5d7ae]
 erna: [warmly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
 
-[erna-kedda9f83]
-zeigt: Stark! # bestraft den Fehler deines Gegners.
-erna: [warmly] Stark! Damit bestrafst du den Fehler deines Gegners.
+[erna-k5b85bed1]
+zeigt: Stark: #.
+erna: [warmly] Stark:
+
+[erna-k71048a2d]
+erna: [warmly] Damit bestrafst du den Fehler deines Gegners.
+
+[erna-k2c2de834]
+zeigt: Besser war: #.
+erna: [warmly] Besser war:
+
+[erna-kaa365ab4]
+zeigt: Die Lösung: #.
+erna: [warmly] Die Lösung:
+
+[erna-k9e182447]
+zeigt: König
+erna: König,
+
+[erna-k7ec8000b]
+zeigt: König schlägt
+erna: König schlägt,
+
+[erna-k6a958730]
+zeigt: Dame
+erna: Dame,
+
+[erna-k003fa59e]
+zeigt: Dame schlägt
+erna: Dame schlägt,
+
+[erna-ka3ae1abb]
+zeigt: Turm
+erna: Turm,
+
+[erna-k20ea7287]
+zeigt: Turm schlägt
+erna: Turm schlägt,
+
+[erna-ka15d3ab0]
+zeigt: Läufer
+erna: Läufer,
+
+[erna-k07face1e]
+zeigt: Läufer schlägt
+erna: Läufer schlägt,
+
+[erna-k3aeb52ff]
+zeigt: Springer
+erna: Springer,
+
+[erna-k5ca3fc33]
+zeigt: Springer schlägt
+erna: Springer schlägt,
+
+[erna-k8ac61cbc]
+zeigt: Bauer
+erna: Bauer,
+
+[erna-kebfd0912]
+zeigt: Bauer schlägt
+erna: Bauer schlägt,
+
+[erna-kd4ee208c]
+zeigt: wird Dame
+erna: wird Dame.
+
+[erna-kadd567a7]
+zeigt: wird Turm
+erna: wird Turm.
+
+[erna-k4d9c3564]
+zeigt: wird Läufer
+erna: wird Läufer.
+
+[erna-k3499c3db]
+zeigt: wird Springer
+erna: wird Springer.
+
+[erna-k3d4a34fc]
+zeigt: Kurze Rochade
+erna: Kurze Rochade.
+
+[erna-k533fd91c]
+zeigt: Lange Rochade
+erna: Lange Rochade.
+
+[erna-kac9b624f]
+zeigt: Schach
+erna: Schach.
+
+[erna-kf83823bf]
+zeigt: Matt
+erna: Matt.
+
+[erna-k4fcfb5c3]
+zeigt: A1
+erna: A eins.
+
+[erna-k50cfb756]
+zeigt: A2
+erna: A zwei.
+
+[erna-k51cfb8e9]
+zeigt: A3
+erna: A drei.
+
+[erna-k52cfba7c]
+zeigt: A4
+erna: A vier.
+
+[erna-k53cfbc0f]
+zeigt: A5
+erna: A fünf.
+
+[erna-k54cfbda2]
+zeigt: A6
+erna: A sechs.
+
+[erna-k55cfbf35]
+zeigt: A7
+erna: A sieben.
+
+[erna-k56cfc0c8]
+zeigt: A8
+erna: A acht.
+
+[erna-kdfd75438]
+zeigt: B1
+erna: B eins.
+
+[erna-ke2d758f1]
+zeigt: B2
+erna: B zwei.
+
+[erna-ke1d7575e]
+zeigt: B3
+erna: B drei.
+
+[erna-ke4d75c17]
+zeigt: B4
+erna: B vier.
+
+[erna-ke3d75a84]
+zeigt: B5
+erna: B fünf.
+
+[erna-ke6d75f3d]
+zeigt: B6
+erna: B sechs.
+
+[erna-ke5d75daa]
+zeigt: B7
+erna: B sieben.
+
+[erna-kd8d74933]
+zeigt: B8
+erna: B acht.
+
+[erna-kdbd50f55]
+zeigt: C1
+erna: C eins.
+
+[erna-kd8d50a9c]
+zeigt: C2
+erna: C zwei.
+
+[erna-kd9d50c2f]
+zeigt: C3
+erna: C drei.
+
+[erna-kd6d50776]
+zeigt: C4
+erna: C vier.
+
+[erna-kd7d50909]
+zeigt: C5
+erna: C fünf.
+
+[erna-kd4d50450]
+zeigt: C6
+erna: C sechs.
+
+[erna-kd5d505e3]
+zeigt: C7
+erna: C sieben.
+
+[erna-ke2d51a5a]
+zeigt: C8
+erna: C acht.
+
+[erna-kebdbe44a]
+zeigt: D1
+erna: D eins.
+
+[erna-keadbe2b7]
+zeigt: D2
+erna: D zwei.
+
+[erna-ke9dbe124]
+zeigt: D3
+erna: D drei.
+
+[erna-ke8dbdf91]
+zeigt: D4
+erna: D vier.
+
+[erna-ke7dbddfe]
+zeigt: D5
+erna: D fünf.
+
+[erna-ke6dbdc6b]
+zeigt: D6
+erna: D sechs.
+
+[erna-ke5dbdad8]
+zeigt: D7
+erna: D sieben.
+
+[erna-ke4dbd945]
+zeigt: D8
+erna: D acht.
+
+[erna-ke7d99f67]
+zeigt: E1
+erna: E eins.
+
+[erna-ke8d9a0fa]
+zeigt: E2
+erna: E zwei.
+
+[erna-ke9d9a28d]
+zeigt: E3
+erna: E drei.
+
+[erna-ke2d99788]
+zeigt: E4
+erna: E vier.
+
+[erna-ke3d9991b]
+zeigt: E5
+erna: E fünf.
+
+[erna-ke4d99aae]
+zeigt: E6
+erna: E sechs.
+
+[erna-ke5d99c41]
+zeigt: E7
+erna: E sieben.
+
+[erna-kded9913c]
+zeigt: E8
+erna: E acht.
+
+[erna-k57e10b7c]
+zeigt: F1
+erna: F eins.
+
+[erna-k5ae11035]
+zeigt: F2
+erna: F zwei.
+
+[erna-k59e10ea2]
+zeigt: F3
+erna: F drei.
+
+[erna-k54e106c3]
+zeigt: F4
+erna: F vier.
+
+[erna-k53e10530]
+zeigt: F5
+erna: F fünf.
+
+[erna-k56e109e9]
+zeigt: F6
+erna: F sechs.
+
+[erna-k55e10856]
+zeigt: F7
+erna: F sieben.
+
+[erna-k60e119a7]
+zeigt: F8
+erna: F acht.
+
+[erna-k53dec699]
+zeigt: G1
+erna: G eins.
+
+[erna-k50dec1e0]
+zeigt: G2
+erna: G zwei.
+
+[erna-k51dec373]
+zeigt: G3
+erna: G drei.
+
+[erna-k56decb52]
+zeigt: G4
+erna: G vier.
+
+[erna-k57decce5]
+zeigt: G5
+erna: G fünf.
+
+[erna-k54dec82c]
+zeigt: G6
+erna: G sechs.
+
+[erna-k55dec9bf]
+zeigt: G7
+erna: G sieben.
+
+[erna-k5aded19e]
+zeigt: G8
+erna: G acht.
+
+[erna-ke3e6650e]
+zeigt: H1
+erna: H eins.
+
+[erna-ke2e6637b]
+zeigt: H2
+erna: H zwei.
+
+[erna-ke1e661e8]
+zeigt: H3
+erna: H drei.
+
+[erna-ke8e66ced]
+zeigt: H4
+erna: H vier.
+
+[erna-ke7e66b5a]
+zeigt: H5
+erna: H fünf.
+
+[erna-ke6e669c7]
+zeigt: H6
+erna: H sechs.
+
+[erna-ke5e66834]
+zeigt: H7
+erna: H sieben.
+
+[erna-kdce65a09]
+zeigt: H8
+erna: H acht.
 
 [erna-ke8b7c9b3]
 erna: [warmly] Deine Stellung ist jetzt klar besser.
@@ -3191,9 +3894,12 @@ erna: [warmly] Deine Stellung ist jetzt klar schlechter.
 zeigt: Hier verlässt du die Hauptvariante #.
 erna: [warmly] Hier verlässt du die Hauptvariante.
 
-[erna-kdf34b835]
-zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
-erna: [warmly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+[erna-k9fc63825]
+zeigt: Die Theorie spielt hier: #.
+erna: [warmly] Die Theorie spielt hier:
+
+[erna-k0dabdf21]
+erna: [warmly] Lern die Fortsetzung im Repertoire oder Katalog.
 
 [erna-k576a6fea]
 zeigt: Finde den Theoriezug (#).
@@ -3241,9 +3947,17 @@ theo: [calmly] Hier weicht die Partie von der Eröffnungslinie ab.
 zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
 theo: [calmly] An dieser Stelle gab es eine stärkere Fortsetzung.
 
-[theo-ke8e24fc4]
-zeigt: Du hast # gespielt.
-theo: [calmly] Das war dein Zug in der Partie.
+[theo-kd1c67a08]
+zeigt: Dein Fehler: #.
+theo: [calmly] Dein Fehler:
+
+[theo-ke5a27051]
+zeigt: Ungenau war: #.
+theo: [calmly] Ungenau war:
+
+[theo-kd3ede02a]
+zeigt: In der Partie kam: #.
+theo: [calmly] In der Partie kam:
 
 [theo-k308a3fe7]
 theo: [calmly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -3254,48 +3968,43 @@ theo: [calmly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
 [theo-k78ebffa8]
 theo: [calmly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
 
-[theo-kaf00411c]
-zeigt: Mit # kann dein Gegner auf # schlagen.
-theo: [calmly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+[theo-kc7a61148]
+zeigt: Jetzt kann dein Gegner schlagen: #.
+theo: [calmly] Jetzt kann dein Gegner schlagen:
 
-[theo-k6a59b2b8]
-zeigt: Jetzt droht Schach durch #.
-theo: [calmly] Jetzt droht ein Schach.
+[theo-k567b107c]
+zeigt: Jetzt droht Schach: #.
+theo: [calmly] Jetzt droht Schach:
 
-[theo-k678bc648]
-zeigt: Jetzt droht Matt durch #.
-theo: [calmly] Jetzt droht Matt!
+[theo-k2646aa8c]
+zeigt: Jetzt droht Matt: #.
+theo: [calmly] Jetzt droht Matt:
 
-[theo-kdb114a1a]
-zeigt: Eine starke Antwort ist #.
-theo: [calmly] Darauf gibt es eine starke Antwort.
+[theo-k8b9a3c8d]
+zeigt: Dein Gegner antwortet stark: #.
+theo: [calmly] Dein Gegner antwortet stark:
 
-[theo-k20e27f25]
-zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
-theo: [calmly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+[theo-k4b9231c9]
+zeigt: Nicht mehr gedeckt ist: #.
+theo: [calmly] Nicht mehr gedeckt ist:
 
-[theo-k0540122d]
-zeigt: Du kannst mit # zurückschlagen.
-theo: [calmly] Du kannst zurückschlagen.
+[theo-kf786689d]
+zeigt: Du kannst zurückschlagen: #.
+theo: [calmly] Du kannst zurückschlagen:
 
-[theo-k8bb40837]
-theo: [calmly] Nach der Alternative ist diese Antwort nicht möglich.
+[theo-k73a60077]
+zeigt: Damit greifst du an: #.
+theo: [calmly] Damit greifst du an:
 
-[theo-kb888b2ad]
-zeigt: Mehrere Ziele auf einmal: #.
-theo: [calmly] Der bessere Zug greift mehrere Ziele auf einmal an.
+[theo-kebcccb89]
+theo: [calmly] Damit steht dein König sicherer.
 
-[theo-kf49720ce]
-zeigt: # bringt deinen König in Sicherheit.
-theo: [calmly] Der bessere Zug bringt deinen König in Sicherheit.
+[theo-k4d752fe4]
+theo: [calmly] Damit kommt eine neue Figur ins Spiel.
 
-[theo-k586bd4c1]
-zeigt: # bringt eine Figur ins Spiel.
-theo: [calmly] Der bessere Zug bringt eine Figur ins Spiel.
-
-[theo-kf739a28d]
-zeigt: Von # aus kontrollierst du nun #.
-theo: [calmly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+[theo-kb204bb83]
+zeigt: Damit kontrollierst du ein wichtiges Feld in der Mitte: #.
+theo: [calmly] Damit kontrollierst du ein wichtiges Feld in der Mitte:
 
 [theo-kd8aa560a]
 theo: [calmly] Die Dame gibt Schach.
@@ -3336,9 +4045,356 @@ theo: [calmly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felder
 [theo-k84ea559c]
 theo: [calmly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
 
-[theo-k46d2ef51]
-zeigt: Stark! # bestraft den Fehler deines Gegners.
-theo: [calmly] Stark! Damit bestrafst du den Fehler deines Gegners.
+[theo-k824ca4e7]
+zeigt: Stark: #.
+theo: [calmly] Stark:
+
+[theo-ke5d2998b]
+theo: [calmly] Damit bestrafst du den Fehler deines Gegners.
+
+[theo-k415c4642]
+zeigt: Besser war: #.
+theo: [calmly] Besser war:
+
+[theo-kca9146ba]
+zeigt: Die Lösung: #.
+theo: [calmly] Die Lösung:
+
+[theo-ke229dd91]
+zeigt: König
+theo: König,
+
+[theo-k305d7599]
+zeigt: König schlägt
+theo: König schlägt,
+
+[theo-k555f15c6]
+zeigt: Dame
+theo: Dame,
+
+[theo-kd851c780]
+zeigt: Dame schlägt
+theo: Dame schlägt,
+
+[theo-k0e8b4f05]
+zeigt: Turm
+theo: Turm,
+
+[theo-k1af53a45]
+zeigt: Turm schlägt
+theo: Turm schlägt,
+
+[theo-kb55663e6]
+zeigt: Läufer
+theo: Läufer,
+
+[theo-kababa360]
+zeigt: Läufer schlägt
+theo: Läufer schlägt,
+
+[theo-k686cc3f1]
+zeigt: Springer
+theo: Springer,
+
+[theo-k6bc6b2b9]
+zeigt: Springer schlägt
+theo: Springer schlägt,
+
+[theo-kfbd79226]
+zeigt: Bauer
+theo: Bauer,
+
+[theo-kdb37c4a0]
+zeigt: Bauer schlägt
+theo: Bauer schlägt,
+
+[theo-kcaa2da86]
+zeigt: wird Dame
+theo: wird Dame.
+
+[theo-k6a83f1c5]
+zeigt: wird Turm
+theo: wird Turm.
+
+[theo-kf3b93626]
+zeigt: wird Läufer
+theo: wird Läufer.
+
+[theo-k7b0727b1]
+zeigt: wird Springer
+theo: wird Springer.
+
+[theo-kc1cf0a96]
+zeigt: Kurze Rochade
+theo: Kurze Rochade.
+
+[theo-kc30e71aa]
+zeigt: Lange Rochade
+theo: Lange Rochade.
+
+[theo-kbbcceb91]
+zeigt: Schach
+theo: Schach.
+
+[theo-k08d17fb5]
+zeigt: Matt
+theo: Matt.
+
+[theo-k06b536a1]
+zeigt: A1
+theo: A eins.
+
+[theo-k03b531e8]
+zeigt: A2
+theo: A zwei.
+
+[theo-k04b5337b]
+zeigt: A3
+theo: A drei.
+
+[theo-k09b53b5a]
+zeigt: A4
+theo: A vier.
+
+[theo-k0ab53ced]
+zeigt: A5
+theo: A fünf.
+
+[theo-k07b53834]
+zeigt: A6
+theo: A sechs.
+
+[theo-k08b539c7]
+zeigt: A7
+theo: A sieben.
+
+[theo-kfdb52876]
+zeigt: A8
+theo: A acht.
+
+[theo-k7eb221f2]
+zeigt: B1
+theo: B eins.
+
+[theo-k7db2205f]
+zeigt: B2
+theo: B zwei.
+
+[theo-k7cb21ecc]
+zeigt: B3
+theo: B drei.
+
+[theo-k7bb21d39]
+zeigt: B4
+theo: B vier.
+
+[theo-k7ab21ba6]
+zeigt: B5
+theo: B fünf.
+
+[theo-k79b21a13]
+zeigt: B6
+theo: B sechs.
+
+[theo-k78b21880]
+zeigt: B7
+theo: B sieben.
+
+[theo-k87b2301d]
+zeigt: B8
+theo: B acht.
+
+[theo-k7aafdd0f]
+zeigt: C1
+theo: C eins.
+
+[theo-k7bafdea2]
+zeigt: C2
+theo: C zwei.
+
+[theo-k7cafe035]
+zeigt: C3
+theo: C drei.
+
+[theo-k75afd530]
+zeigt: C4
+theo: C vier.
+
+[theo-k76afd6c3]
+zeigt: C5
+theo: C fünf.
+
+[theo-k77afd856]
+zeigt: C6
+theo: C sechs.
+
+[theo-k78afd9e9]
+zeigt: C7
+theo: C sieben.
+
+[theo-k81afe814]
+zeigt: C8
+theo: C acht.
+
+[theo-k72ad91e0]
+zeigt: D1
+theo: D eins.
+
+[theo-k75ad9699]
+zeigt: D2
+theo: D zwei.
+
+[theo-k74ad9506]
+zeigt: D3
+theo: D drei.
+
+[theo-k77ad99bf]
+zeigt: D4
+theo: D vier.
+
+[theo-k76ad982c]
+zeigt: D5
+theo: D fünf.
+
+[theo-k79ad9ce5]
+zeigt: D6
+theo: D sechs.
+
+[theo-k78ad9b52]
+zeigt: D7
+theo: D sieben.
+
+[theo-k7bada00b]
+zeigt: D8
+theo: D acht.
+
+[theo-k0eaab5dd]
+zeigt: E1
+theo: E eins.
+
+[theo-k0baab124]
+zeigt: E2
+theo: E zwei.
+
+[theo-k0caab2b7]
+zeigt: E3
+theo: E drei.
+
+[theo-k09aaadfe]
+zeigt: E4
+theo: E vier.
+
+[theo-k0aaaaf91]
+zeigt: E5
+theo: E fünf.
+
+[theo-k07aaaad8]
+zeigt: E6
+theo: E sechs.
+
+[theo-k08aaac6b]
+zeigt: E7
+theo: E sieben.
+
+[theo-k05aaa7b2]
+zeigt: E8
+theo: E acht.
+
+[theo-k06a86aae]
+zeigt: F1
+theo: F eins.
+
+[theo-k05a8691b]
+zeigt: F2
+theo: F zwei.
+
+[theo-k04a86788]
+zeigt: F3
+theo: F drei.
+
+[theo-k0ba8728d]
+zeigt: F4
+theo: F vier.
+
+[theo-k0aa870fa]
+zeigt: F5
+theo: F fünf.
+
+[theo-k09a86f67]
+zeigt: F6
+theo: F sechs.
+
+[theo-k08a86dd4]
+zeigt: F7
+theo: F sieben.
+
+[theo-kffa85fa9]
+zeigt: F8
+theo: F acht.
+
+[theo-k02a625cb]
+zeigt: G1
+theo: G eins.
+
+[theo-k03a6275e]
+zeigt: G2
+theo: G zwei.
+
+[theo-k04a628f1]
+zeigt: G3
+theo: G drei.
+
+[theo-k05a62a84]
+zeigt: G4
+theo: G vier.
+
+[theo-k06a62c17]
+zeigt: G5
+theo: G fünf.
+
+[theo-k07a62daa]
+zeigt: G6
+theo: G sechs.
+
+[theo-k08a62f3d]
+zeigt: G7
+theo: G sieben.
+
+[theo-kf9a617a0]
+zeigt: G8
+theo: G acht.
+
+[theo-kfaa3da9c]
+zeigt: H1
+theo: H eins.
+
+[theo-kfda3df55]
+zeigt: H2
+theo: H zwei.
+
+[theo-kfca3ddc2]
+zeigt: H3
+theo: H drei.
+
+[theo-kf7a3d5e3]
+zeigt: H4
+theo: H vier.
+
+[theo-kf6a3d450]
+zeigt: H5
+theo: H fünf.
+
+[theo-kf9a3d909]
+zeigt: H6
+theo: H sechs.
+
+[theo-kf8a3d776]
+zeigt: H7
+theo: H sieben.
+
+[theo-k03a3e8c7]
+zeigt: H8
+theo: H acht.
 
 [theo-k8c372801]
 theo: [calmly] Deine Stellung ist jetzt klar besser.
@@ -3359,9 +4415,12 @@ theo: [calmly] Deine Stellung ist jetzt klar schlechter.
 zeigt: Hier verlässt du die Hauptvariante #.
 theo: [calmly] Hier verlässt du die Hauptvariante.
 
-[theo-k89c4ffa7]
-zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
-theo: [calmly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+[theo-k7b3e4e97]
+zeigt: Die Theorie spielt hier: #.
+theo: [calmly] Die Theorie spielt hier:
+
+[theo-k6f18b60f]
+theo: [calmly] Lern die Fortsetzung im Repertoire oder Katalog.
 
 [theo-kd57eee7c]
 zeigt: Finde den Theoriezug (#).
@@ -3409,13 +4468,21 @@ fridolin: [dryly] Hier weicht die Partie von der Eröffnungslinie ab.
 zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
 fridolin: [dryly] An dieser Stelle gab es eine stärkere Fortsetzung.
 
-[fridolin-kaa5b489f]
-zeigt: Sie haben # gespielt.
-fridolin: [dryly] Das war Ihr Zug in der Partie.
+[fridolin-k2b5c446e]
+zeigt: Ihr Fehler: #.
+fridolin: [dryly] Ihr Fehler:
 
-[fridolin-kb2858998]
-zeigt: Mit # haben Sie das Matt verpasst.
-fridolin: [dryly] Damit haben Sie das Matt verpasst.
+[fridolin-k3e237198]
+zeigt: Ungenau war: #.
+fridolin: [dryly] Ungenau war:
+
+[fridolin-kdd61d8df]
+zeigt: In der Partie kam: #.
+fridolin: [dryly] In der Partie kam:
+
+[fridolin-k5cb208ed]
+zeigt: Damit haben Sie das Matt verpasst: #.
+fridolin: [dryly] Damit haben Sie das Matt verpasst:
 
 [fridolin-k6e0a995d]
 fridolin: [dryly] Vergleichen Sie, welche Felder beide Züge kontrollieren.
@@ -3426,48 +4493,43 @@ fridolin: [dryly] Prüfen Sie zuerst Schachgebote und die Fluchtfelder des Köni
 [fridolin-kbc498b42]
 fridolin: [dryly] Prüfen Sie vor dem Ziehen, was danach noch gedeckt ist.
 
-[fridolin-k3ce77992]
-zeigt: Mit # kann Ihr Gegner auf # schlagen.
-fridolin: [dryly] Jetzt kann Ihr Gegner schlagen. Das Feld ist markiert.
+[fridolin-kaf8f9166]
+zeigt: Jetzt kann Ihr Gegner schlagen: #.
+fridolin: [dryly] Jetzt kann Ihr Gegner schlagen:
 
-[fridolin-kb087bc99]
-zeigt: Jetzt droht Schach durch #.
-fridolin: [dryly] Jetzt droht ein Schach.
+[fridolin-k8dcd267b]
+zeigt: Jetzt droht Schach: #.
+fridolin: [dryly] Jetzt droht Schach:
 
-[fridolin-k9370b16d]
-zeigt: Jetzt droht Matt durch #.
-fridolin: [dryly] Jetzt droht Matt!
+[fridolin-kd8bff017]
+zeigt: Jetzt droht Matt: #.
+fridolin: [dryly] Jetzt droht Matt:
 
-[fridolin-k0ce5a161]
-zeigt: Eine starke Antwort ist #.
-fridolin: [dryly] Darauf gibt es eine starke Antwort.
+[fridolin-kb60a8697]
+zeigt: Ihr Gegner antwortet stark: #.
+fridolin: [dryly] Ihr Gegner antwortet stark:
 
-[fridolin-kdc4c982d]
-zeigt: Vor Ihrem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
-fridolin: [dryly] Vor Ihrem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+[fridolin-k9f683f26]
+zeigt: Nicht mehr gedeckt ist: #.
+fridolin: [dryly] Nicht mehr gedeckt ist:
 
-[fridolin-k2034910c]
-zeigt: Sie können mit # zurückschlagen.
-fridolin: [dryly] Sie können zurückschlagen.
+[fridolin-k1bc70e86]
+zeigt: Sie können zurückschlagen: #.
+fridolin: [dryly] Sie können zurückschlagen:
 
-[fridolin-k13e1d020]
-fridolin: [dryly] Nach der Alternative ist diese Antwort nicht möglich.
+[fridolin-kf95bf138]
+zeigt: Damit greifen Sie an: #.
+fridolin: [dryly] Damit greifen Sie an:
 
-[fridolin-k4a7eac7e]
-zeigt: Mehrere Ziele auf einmal: #.
-fridolin: [dryly] Der bessere Zug greift mehrere Ziele auf einmal an.
+[fridolin-k60841685]
+fridolin: [dryly] Damit steht Ihr König sicherer.
 
-[fridolin-kc08dd73c]
-zeigt: # bringt Ihren König in Sicherheit.
-fridolin: [dryly] Der bessere Zug bringt Ihren König in Sicherheit.
+[fridolin-kf42f3f6b]
+fridolin: [dryly] Damit kommt eine neue Figur ins Spiel.
 
-[fridolin-k8312f6fa]
-zeigt: # bringt eine Figur ins Spiel.
-fridolin: [dryly] Der bessere Zug bringt eine Figur ins Spiel.
-
-[fridolin-ka9747f96]
-zeigt: Von # aus kontrollieren Sie nun #.
-fridolin: [dryly] Von dort aus kontrollieren Sie ein wichtiges Feld in der Mitte.
+[fridolin-k97285f26]
+zeigt: Damit kontrollieren Sie ein wichtiges Feld in der Mitte: #.
+fridolin: [dryly] Damit kontrollieren Sie ein wichtiges Feld in der Mitte:
 
 [fridolin-k4060fb4f]
 fridolin: [dryly] Die Dame gibt Schach.
@@ -3508,9 +4570,356 @@ fridolin: [dryly] Dem König stehen die eigenen Figuren im Weg, alle anderen Fel
 [fridolin-k28f68dc7]
 fridolin: [dryly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
 
-[fridolin-k71c0acf7]
-zeigt: Stark! # bestraft den Fehler Ihres Gegners.
-fridolin: [dryly] Stark! Damit bestrafen Sie den Fehler Ihres Gegners.
+[fridolin-kbff92eba]
+zeigt: Stark: #.
+fridolin: [dryly] Stark:
+
+[fridolin-kc628111d]
+fridolin: [dryly] Damit bestrafen Sie den Fehler Ihres Gegners.
+
+[fridolin-k1b02c961]
+zeigt: Besser war: #.
+fridolin: [dryly] Besser war:
+
+[fridolin-ka1cc140f]
+zeigt: Die Lösung: #.
+fridolin: [dryly] Die Lösung:
+
+[fridolin-k626f9cb4]
+zeigt: König
+fridolin: König,
+
+[fridolin-kae4fa1ba]
+zeigt: König schlägt
+fridolin: König schlägt,
+
+[fridolin-kf80cd887]
+zeigt: Dame
+fridolin: Dame,
+
+[fridolin-kac4fd84b]
+zeigt: Dame schlägt
+fridolin: Dame schlägt,
+
+[fridolin-kd5b6a8f4]
+zeigt: Turm
+fridolin: Turm,
+
+[fridolin-kcb7589fa]
+zeigt: Turm schlägt
+fridolin: Turm schlägt,
+
+[fridolin-k5e715bd1]
+zeigt: Läufer
+fridolin: Läufer,
+
+[fridolin-k719edad9]
+zeigt: Läufer schlägt
+fridolin: Läufer schlägt,
+
+[fridolin-k7f630370]
+zeigt: Springer
+fridolin: Springer,
+
+[fridolin-k9bfe7ede]
+zeigt: Springer schlägt
+fridolin: Springer schlägt,
+
+[fridolin-k01248791]
+zeigt: Bauer
+fridolin: Bauer,
+
+[fridolin-k67ccd399]
+zeigt: Bauer schlägt
+fridolin: Bauer schlägt,
+
+[fridolin-k682fbd71]
+zeigt: wird Dame
+fridolin: wird Dame.
+
+[fridolin-k657f8102]
+zeigt: wird Turm
+fridolin: wird Turm.
+
+[fridolin-k6e2d8fab]
+zeigt: wird Läufer
+fridolin: wird Läufer.
+
+[fridolin-k2aee577e]
+zeigt: wird Springer
+fridolin: wird Springer.
+
+[fridolin-k536216f1]
+zeigt: Kurze Rochade
+fridolin: Kurze Rochade.
+
+[fridolin-kabe7bca9]
+zeigt: Lange Rochade
+fridolin: Lange Rochade.
+
+[fridolin-k74f06794]
+zeigt: Schach
+fridolin: Schach.
+
+[fridolin-k5dbe8128]
+zeigt: Matt
+fridolin: Matt.
+
+[fridolin-k6d87ea3c]
+zeigt: A1
+fridolin: A eins.
+
+[fridolin-k7087eef5]
+zeigt: A2
+fridolin: A zwei.
+
+[fridolin-k6f87ed62]
+zeigt: A3
+fridolin: A drei.
+
+[fridolin-k6a87e583]
+zeigt: A4
+fridolin: A vier.
+
+[fridolin-k6987e3f0]
+zeigt: A5
+fridolin: A fünf.
+
+[fridolin-k6c87e8a9]
+zeigt: A6
+fridolin: A sechs.
+
+[fridolin-k6b87e716]
+zeigt: A7
+fridolin: A sieben.
+
+[fridolin-k7687f867]
+zeigt: A8
+fridolin: A acht.
+
+[fridolin-kfd807e27]
+zeigt: B1
+fridolin: B eins.
+
+[fridolin-kfe807fba]
+zeigt: B2
+fridolin: B zwei.
+
+[fridolin-kff80814d]
+zeigt: B3
+fridolin: B drei.
+
+[fridolin-kf8807648]
+zeigt: B4
+fridolin: B vier.
+
+[fridolin-kf98077db]
+zeigt: B5
+fridolin: B fünf.
+
+[fridolin-kfa80796e]
+zeigt: B6
+fridolin: B sechs.
+
+[fridolin-kfb807b01]
+zeigt: B7
+fridolin: B sieben.
+
+[fridolin-kf4806ffc]
+zeigt: B8
+fridolin: B acht.
+
+[fridolin-k0182c30a]
+zeigt: C1
+fridolin: C eins.
+
+[fridolin-k0082c177]
+zeigt: C2
+fridolin: C zwei.
+
+[fridolin-kff82bfe4]
+zeigt: C3
+fridolin: C drei.
+
+[fridolin-kfe82be51]
+zeigt: C4
+fridolin: C vier.
+
+[fridolin-kfd82bcbe]
+zeigt: C5
+fridolin: C fünf.
+
+[fridolin-kfc82bb2b]
+zeigt: C6
+fridolin: C sechs.
+
+[fridolin-kfb82b998]
+zeigt: C7
+fridolin: C sieben.
+
+[fridolin-kfa82b805]
+zeigt: C8
+fridolin: C acht.
+
+[fridolin-kf17bee15]
+zeigt: D1
+fridolin: D eins.
+
+[fridolin-kee7be95c]
+zeigt: D2
+fridolin: D zwei.
+
+[fridolin-kef7beaef]
+zeigt: D3
+fridolin: D drei.
+
+[fridolin-kec7be636]
+zeigt: D4
+fridolin: D vier.
+
+[fridolin-ked7be7c9]
+zeigt: D5
+fridolin: D fünf.
+
+[fridolin-kea7be310]
+zeigt: D6
+fridolin: D sechs.
+
+[fridolin-keb7be4a3]
+zeigt: D7
+fridolin: D sieben.
+
+[fridolin-kf87bf91a]
+zeigt: D8
+fridolin: D acht.
+
+[fridolin-kf57e32f8]
+zeigt: E1
+fridolin: E eins.
+
+[fridolin-kf87e37b1]
+zeigt: E2
+fridolin: E zwei.
+
+[fridolin-kf77e361e]
+zeigt: E3
+fridolin: E drei.
+
+[fridolin-kfa7e3ad7]
+zeigt: E4
+fridolin: E vier.
+
+[fridolin-kf97e3944]
+zeigt: E5
+fridolin: E fünf.
+
+[fridolin-kfc7e3dfd]
+zeigt: E6
+fridolin: E sechs.
+
+[fridolin-kfb7e3c6a]
+zeigt: E7
+fridolin: E sieben.
+
+[fridolin-kee7e27f3]
+zeigt: E8
+fridolin: E acht.
+
+[fridolin-k65769483]
+zeigt: F1
+fridolin: F eins.
+
+[fridolin-k66769616]
+zeigt: F2
+fridolin: F zwei.
+
+[fridolin-k677697a9]
+zeigt: F3
+fridolin: F drei.
+
+[fridolin-k6876993c]
+zeigt: F4
+fridolin: F vier.
+
+[fridolin-k69769acf]
+zeigt: F5
+fridolin: F fünf.
+
+[fridolin-k6a769c62]
+zeigt: F6
+fridolin: F sechs.
+
+[fridolin-k6b769df5]
+zeigt: F7
+fridolin: F sieben.
+
+[fridolin-k6c769f88]
+zeigt: F8
+fridolin: F acht.
+
+[fridolin-k6978d966]
+zeigt: G1
+fridolin: G eins.
+
+[fridolin-k6878d7d3]
+zeigt: G2
+fridolin: G zwei.
+
+[fridolin-k6778d640]
+zeigt: G3
+fridolin: G drei.
+
+[fridolin-k6e78e145]
+zeigt: G4
+fridolin: G vier.
+
+[fridolin-k6d78dfb2]
+zeigt: G5
+fridolin: G fünf.
+
+[fridolin-k6c78de1f]
+zeigt: G6
+fridolin: G sechs.
+
+[fridolin-k6b78dc8c]
+zeigt: G7
+fridolin: G sieben.
+
+[fridolin-k7278e791]
+zeigt: G8
+fridolin: G acht.
+
+[fridolin-k79994641]
+zeigt: H1
+fridolin: H eins.
+
+[fridolin-k76994188]
+zeigt: H2
+fridolin: H zwei.
+
+[fridolin-k7799431b]
+zeigt: H3
+fridolin: H drei.
+
+[fridolin-k7c994afa]
+zeigt: H4
+fridolin: H vier.
+
+[fridolin-k7d994c8d]
+zeigt: H5
+fridolin: H fünf.
+
+[fridolin-k7a9947d4]
+zeigt: H6
+fridolin: H sechs.
+
+[fridolin-k7b994967]
+zeigt: H7
+fridolin: Ha sieben.
+
+[fridolin-k70993816]
+zeigt: H8
+fridolin: Ha acht.
 
 [fridolin-k316903af]
 fridolin: [dryly] Ihre Stellung ist jetzt klar besser.
@@ -3531,9 +4940,12 @@ fridolin: [dryly] Ihre Stellung ist jetzt klar schlechter.
 zeigt: Hier verlassen Sie die Hauptvariante #.
 fridolin: [dryly] Hier verlassen Sie die Hauptvariante.
 
-[fridolin-k0d211742]
-zeigt: Die Theorie spielt hier #. Lernen Sie die Fortsetzung im Repertoire oder Katalog.
-fridolin: [dryly] Die Theorie spielt hier anders. Lernen Sie die Fortsetzung im Repertoire oder im Katalog.
+[fridolin-k0feb0a7a]
+zeigt: Die Theorie spielt hier: #.
+fridolin: [dryly] Die Theorie spielt hier:
+
+[fridolin-k0eb86b30]
+fridolin: [dryly] Lernen Sie die Fortsetzung im Repertoire oder Katalog.
 
 [fridolin-k5b969ebc]
 zeigt: Finden Sie den Theoriezug (#).
@@ -3581,9 +4993,17 @@ irina: [coolly] Hier weicht die Partie von der Eröffnungslinie ab.
 zeigt: Bei Zug # gab es eine stärkere Fortsetzung.
 irina: [coolly] An dieser Stelle gab es eine stärkere Fortsetzung.
 
-[irina-k2a6abadd]
-zeigt: Du hast # gespielt.
-irina: [coolly] Das war dein Zug in der Partie.
+[irina-k53f13425]
+zeigt: Dein Fehler: #.
+irina: [coolly] Dein Fehler:
+
+[irina-k06bad420]
+zeigt: Ungenau war: #.
+irina: [coolly] Ungenau war:
+
+[irina-k023415d7]
+zeigt: In der Partie kam: #.
+irina: [coolly] In der Partie kam:
 
 [irina-kab638134]
 irina: [coolly] Vergleiche, welche Felder beide Züge kontrollieren.
@@ -3594,48 +5014,43 @@ irina: [coolly] Prüfe zuerst Schachgebote und die Fluchtfelder des Königs.
 [irina-kadbdc499]
 irina: [coolly] Prüfe vor dem Ziehen, was danach noch gedeckt ist.
 
-[irina-kc901675f]
-zeigt: Mit # kann dein Gegner auf # schlagen.
-irina: [coolly] Jetzt kann dein Gegner schlagen. Das Feld ist markiert.
+[irina-k1b2431d9]
+zeigt: Jetzt kann dein Gegner schlagen: #.
+irina: [coolly] Jetzt kann dein Gegner schlagen:
 
-[irina-k12861f61]
-zeigt: Jetzt droht Schach durch #.
-irina: [coolly] Jetzt droht ein Schach.
+[irina-kffb78953]
+zeigt: Jetzt droht Schach: #.
+irina: [coolly] Jetzt droht Schach:
 
-[irina-k53f30be5]
-zeigt: Jetzt droht Matt durch #.
-irina: [coolly] Jetzt droht Matt!
+[irina-k0cfb95df]
+zeigt: Jetzt droht Matt: #.
+irina: [coolly] Jetzt droht Matt:
 
-[irina-k34b87829]
-zeigt: Eine starke Antwort ist #.
-irina: [coolly] Darauf gibt es eine starke Antwort.
+[irina-k9d76931c]
+zeigt: Dein Gegner antwortet stark: #.
+irina: [coolly] Dein Gegner antwortet stark:
 
-[irina-kddb10432]
-zeigt: Vor deinem Zug war # durch die Figur auf # gedeckt. Jetzt fehlt diese Deckung.
-irina: [coolly] Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.
+[irina-kef6878ae]
+zeigt: Nicht mehr gedeckt ist: #.
+irina: [coolly] Nicht mehr gedeckt ist:
 
-[irina-k59bb549e]
-zeigt: Du kannst mit # zurückschlagen.
-irina: [coolly] Du kannst zurückschlagen.
+[irina-kb30fc128]
+zeigt: Du kannst zurückschlagen: #.
+irina: [coolly] Du kannst zurückschlagen:
 
-[irina-k3d91e188]
-irina: [coolly] Nach der Alternative ist diese Antwort nicht möglich.
+[irina-k2384612e]
+zeigt: Damit greifst du an: #.
+irina: [coolly] Damit greifst du an:
 
-[irina-kf766bd06]
-zeigt: Mehrere Ziele auf einmal: #.
-irina: [coolly] Der bessere Zug greift mehrere Ziele auf einmal an.
+[irina-k42b608f8]
+irina: [coolly] Damit steht dein König sicherer.
 
-[irina-kc3a1376f]
-zeigt: # bringt deinen König in Sicherheit.
-irina: [coolly] Der bessere Zug bringt deinen König in Sicherheit.
+[irina-k69133c73]
+irina: [coolly] Damit kommt eine neue Figur ins Spiel.
 
-[irina-k5379e4b2]
-zeigt: # bringt eine Figur ins Spiel.
-irina: [coolly] Der bessere Zug bringt eine Figur ins Spiel.
-
-[irina-kb2f335ac]
-zeigt: Von # aus kontrollierst du nun #.
-irina: [coolly] Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.
+[irina-k27dbb594]
+zeigt: Damit kontrollierst du ein wichtiges Feld in der Mitte: #.
+irina: [coolly] Damit kontrollierst du ein wichtiges Feld in der Mitte:
 
 [irina-k260154f7]
 irina: [coolly] Die Dame gibt Schach.
@@ -3676,9 +5091,356 @@ irina: [coolly] Dem König stehen die eigenen Figuren im Weg, alle anderen Felde
 [irina-kf776320f]
 irina: [coolly] Jedes Feld, auf das der König fliehen könnte, ist angegriffen.
 
-[irina-k1b679496]
-zeigt: Stark! # bestraft den Fehler deines Gegners.
-irina: [coolly] Stark! Damit bestrafst du den Fehler deines Gegners.
+[irina-k0ed8ec12]
+zeigt: Stark: #.
+irina: [coolly] Stark:
+
+[irina-k72c82f1a]
+irina: [coolly] Damit bestrafst du den Fehler deines Gegners.
+
+[irina-kb118c7b9]
+zeigt: Besser war: #.
+irina: [coolly] Besser war:
+
+[irina-k2fae9287]
+zeigt: Die Lösung: #.
+irina: [coolly] Die Lösung:
+
+[irina-k7d03effc]
+zeigt: König
+irina: König,
+
+[irina-k394ce252]
+zeigt: König schlägt
+irina: König schlägt,
+
+[irina-kebc4a1cf]
+zeigt: Dame
+irina: Dame,
+
+[irina-kdb102f23]
+zeigt: Dame schlägt
+irina: Dame schlägt,
+
+[irina-k4251ca3c]
+zeigt: Turm
+irina: Turm,
+
+[irina-k793e7f92]
+zeigt: Turm schlägt
+irina: Turm schlägt,
+
+[irina-k83930809]
+zeigt: Läufer
+irina: Läufer,
+
+[irina-kaef20501]
+zeigt: Läufer schlägt
+irina: Läufer schlägt,
+
+[irina-k14ae9288]
+zeigt: Springer
+irina: Springer,
+
+[irina-k1cb53946]
+zeigt: Springer schlägt
+irina: Springer schlägt,
+
+[irina-k6cfae539]
+zeigt: Bauer
+irina: Bauer,
+
+[irina-ka0bf3611]
+zeigt: Bauer schlägt
+irina: Bauer schlägt,
+
+[irina-k0144c9d9]
+zeigt: wird Dame
+irina: wird Dame.
+
+[irina-kbaa1ae6a]
+zeigt: wird Turm
+irina: wird Turm.
+
+[irina-ka6e27323]
+zeigt: wird Läufer
+irina: wird Läufer.
+
+[irina-kf4592976]
+zeigt: wird Springer
+irina: wird Springer.
+
+[irina-k0738f999]
+zeigt: Kurze Rochade
+irina: Kurze Rochade.
+
+[irina-ke496de71]
+zeigt: Lange Rochade
+irina: Lange Rochade.
+
+[irina-kc8f1814c]
+zeigt: Schach
+irina: Schach.
+
+[irina-ke9c33db0]
+zeigt: Matt
+irina: Matt.
+
+[irina-k65611394]
+zeigt: A1
+irina: A eins.
+
+[irina-k6861184d]
+zeigt: A2
+irina: A zwei.
+
+[irina-k676116ba]
+zeigt: A3
+irina: A drei.
+
+[irina-k62610edb]
+zeigt: A4
+irina: A vier.
+
+[irina-k61610d48]
+zeigt: A5
+irina: A fünf.
+
+[irina-k64611201]
+zeigt: A6
+irina: A sechs.
+
+[irina-k6361106e]
+zeigt: A7
+irina: A sieben.
+
+[irina-k5e61088f]
+zeigt: A8
+irina: A acht.
+
+[irina-kd559751f]
+zeigt: B1
+irina: B eins.
+
+[irina-kd65976b2]
+zeigt: B2
+irina: B zwei.
+
+[irina-kd7597845]
+zeigt: B3
+irina: B drei.
+
+[irina-kd0596d40]
+zeigt: B4
+irina: B vier.
+
+[irina-kd1596ed3]
+zeigt: B5
+irina: B fünf.
+
+[irina-kd2597066]
+zeigt: B6
+irina: B sechs.
+
+[irina-kd35971f9]
+zeigt: B7
+irina: B sieben.
+
+[irina-kdc598024]
+zeigt: B8
+irina: B acht.
+
+[irina-k595c8382]
+zeigt: C1
+irina: C eins.
+
+[irina-k585c81ef]
+zeigt: C2
+irina: C zwei.
+
+[irina-k575c805c]
+zeigt: C3
+irina: C drei.
+
+[irina-k565c7ec9]
+zeigt: C4
+irina: C vier.
+
+[irina-k555c7d36]
+zeigt: C5
+irina: C fünf.
+
+[irina-k545c7ba3]
+zeigt: C6
+irina: C sechs.
+
+[irina-k535c7a10]
+zeigt: C7
+irina: C sieben.
+
+[irina-k625c91ad]
+zeigt: C8
+irina: C acht.
+
+[irina-ke955176d]
+zeigt: D1
+irina: D eins.
+
+[irina-ke65512b4]
+zeigt: D2
+irina: D zwei.
+
+[irina-ke7551447]
+zeigt: D3
+irina: D drei.
+
+[irina-ke4550f8e]
+zeigt: D4
+irina: D vier.
+
+[irina-ke5551121]
+zeigt: D5
+irina: D fünf.
+
+[irina-ke2550c68]
+zeigt: D6
+irina: D sechs.
+
+[irina-ke3550dfb]
+zeigt: D7
+irina: D sieben.
+
+[irina-ke0550942]
+zeigt: D8
+irina: D acht.
+
+[irina-kcd5729f0]
+zeigt: E1
+irina: E eins.
+
+[irina-kd0572ea9]
+zeigt: E2
+irina: E zwei.
+
+[irina-kcf572d16]
+zeigt: E3
+irina: E drei.
+
+[irina-kd25731cf]
+zeigt: E4
+irina: E vier.
+
+[irina-kd157303c]
+zeigt: E5
+irina: E fünf.
+
+[irina-kd45734f5]
+zeigt: E6
+irina: E sechs.
+
+[irina-kd3573362]
+zeigt: E7
+irina: E sieben.
+
+[irina-kd657381b]
+zeigt: E8
+irina: E acht.
+
+[irina-k5d4fbddb]
+zeigt: F1
+irina: F eins.
+
+[irina-k5e4fbf6e]
+zeigt: F2
+irina: F zwei.
+
+[irina-k5f4fc101]
+zeigt: F3
+irina: F drei.
+
+[irina-k604fc294]
+zeigt: F4
+irina: F vier.
+
+[irina-k614fc427]
+zeigt: F5
+irina: F fünf.
+
+[irina-k624fc5ba]
+zeigt: F6
+irina: F sechs.
+
+[irina-k634fc74d]
+zeigt: F7
+irina: F sieben.
+
+[irina-k544fafb0]
+zeigt: F8
+irina: F acht.
+
+[irina-k615202be]
+zeigt: G1
+irina: G eins.
+
+[irina-k6052012b]
+zeigt: G2
+irina: G zwei.
+
+[irina-k5f51ff98]
+zeigt: G3
+irina: G drei.
+
+[irina-k66520a9d]
+zeigt: G4
+irina: G vier.
+
+[irina-k6552090a]
+zeigt: G5
+irina: G fünf.
+
+[irina-k64520777]
+zeigt: G6
+irina: G sechs.
+
+[irina-k635205e4]
+zeigt: G7
+irina: G sieben.
+
+[irina-k5a51f7b9]
+zeigt: G8
+irina: G acht.
+
+[irina-k514b2dc9]
+zeigt: H1
+irina: H eins.
+
+[irina-k4e4b2910]
+zeigt: H2
+irina: H zwei.
+
+[irina-k4f4b2aa3]
+zeigt: H3
+irina: H drei.
+
+[irina-k544b3282]
+zeigt: H4
+irina: H vier.
+
+[irina-k554b3415]
+zeigt: H5
+irina: H fünf.
+
+[irina-k524b2f5c]
+zeigt: H6
+irina: H sechs.
+
+[irina-k534b30ef]
+zeigt: H7
+irina: H sieben.
+
+[irina-k584b38ce]
+zeigt: H8
+irina: H acht.
 
 [irina-kc0988264]
 irina: [coolly] Deine Stellung ist jetzt klar besser.
@@ -3699,9 +5461,12 @@ irina: [coolly] Deine Stellung ist jetzt klar schlechter.
 zeigt: Hier verlässt du die Hauptvariante #.
 irina: [coolly] Hier verlässt du die Hauptvariante.
 
-[irina-kff098772]
-zeigt: Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.
-irina: [coolly] Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.
+[irina-k4ae4e842]
+zeigt: Die Theorie spielt hier: #.
+irina: [coolly] Die Theorie spielt hier:
+
+[irina-k01dd1f38]
+irina: [coolly] Lern die Fortsetzung im Repertoire oder Katalog.
 
 [irina-kecf550fd]
 zeigt: Finde den Theoriezug (#).

@@ -31,7 +31,7 @@ style('schachtrainer', 'settings');
 	</p>
 	<p class="settings-hint">Hier gehört die Adresse der <strong>Schachtrainer Engine</strong> hin (z. B. <code>http://192.168.1.20:8000</code>) – nicht die Adresse einer KI wie Ollama. Die KI wird in den Nextcloud-Einstellungen unter „Künstliche Intelligenz“ eingerichtet.</p>
 
-	<h3>Großmeisterpartien</h3>
+	<h4>Großmeisterpartien</h4>
 	<p class="settings-hint">
 		Die Engine lädt die Spielerliste der FIDE und die Turnierpartien aller Großmeister aus den Übertragungen von Lichess
 		(<a href="https://database.lichess.org/#broadcasts" target="_blank" rel="noreferrer noopener">database.lichess.org</a>, Lizenz CC BY-SA 4.0).
@@ -45,22 +45,9 @@ style('schachtrainer', 'settings');
 		<span id="st-gm-res" role="status"></span>
 	</p>
 
-	<h3>Stimmen</h3>
+	<h3>Partien auswerten</h3>
 	<p class="settings-hint">
-		Trainer und Gegner sprechen am Brett, Geschichten lassen sich vorlesen (nur auf Deutsch). Das Paket aus dem App Store kommt ohne die
-		Aufnahmen, weil es sonst zu groß wäre. Die Stimmen am Brett holt diese Nextcloud nach der Installation und nach jedem Update von selbst.
-		Die Geschichten holt sie, sobald jemand sie in den persönlichen Einstellungen lädt. Beides kommt von
-		<a href="https://github.com/mahatmaglueck/Schachtrainer/releases" target="_blank" rel="noreferrer noopener">github.com</a>, von dort kommt auch die App.
-		Die Browser deiner Nutzer sprechen dabei nur mit dieser Nextcloud. Übertragen werden keine Daten über sie.
-	</p>
-	<p>
-		<button id="st-voice-load" hidden>Jetzt laden</button>
-		<span id="st-voice-res" role="status"></span>
-	</p>
-
-	<h3>Partien im Hintergrund auswerten</h3>
-	<p class="settings-hint">
-		Der Trainer-Reiter braucht ausgewertete Partien (Fehler je Spielphase, Genauigkeit). Das übernimmt eine Hintergrundaufgabe
+		„Deine Fehler“ und das Profil brauchen ausgewertete Partien. Das übernimmt eine Hintergrundaufgabe
 		mit Stockfish – entweder einem auf diesem Server installierten (Debian/Ubuntu: <code>apt install stockfish</code>)
 		oder, z. B. bei Nextcloud AIO, der Schachtrainer Engine. Ohne beides rechnet nur der Browser, solange die Seite offen ist.
 	</p>
@@ -83,17 +70,21 @@ style('schachtrainer', 'settings');
 		<label for="st-tb">Endspiele exakt prüfen (Endspieldatenbank von Lichess)</label>
 	</p>
 	<p class="settings-hint">Gilt für auffällige Züge mit höchstens sieben Figuren auf dem Brett, auch bei der Analyse im Browser. Übertragen wird nur die Stellung an tablebase.lichess.org, keine Namen und keine Partien. Ohne Häkchen rechnet Stockfish.</p>
-	<p>
-		<label for="st-sf">Pfad zu Stockfish (leer = automatisch suchen)</label><br>
-		<input id="st-sf" type="text" data-st="wide" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">
-	</p>
-	<p>
-		<label for="st-ms">Rechenzeit je Stellung (ms)</label>
-		<input id="st-ms" type="number" min="50" max="1000" data-st="number" value="<?php p($_['analysis_ms']); ?>">
-		&nbsp; <label for="st-budget">Höchstens Sekunden je Lauf (alle 5 Min.)</label>
-		<input id="st-budget" type="number" min="30" max="280" data-st="number" value="<?php p($_['analysis_budget']); ?>">
-	</p>
-	<p class="settings-hint">Auf kleinen Servern (z. B. Raspberry Pi) die Sekunden je Lauf senken – dann dauert die Auswertung länger, belastet den Server aber weniger.</p>
+
+	<details class="st-fine">
+		<summary>Feineinstellungen</summary>
+		<p>
+			<label for="st-sf">Pfad zu Stockfish (leer = automatisch suchen)</label><br>
+			<input id="st-sf" type="text" data-st="wide" placeholder="/usr/games/stockfish" value="<?php p($_['sf_path']); ?>">
+		</p>
+		<p>
+			<label for="st-ms">Rechenzeit je Stellung (ms)</label>
+			<input id="st-ms" type="number" min="50" max="1000" data-st="number" value="<?php p($_['analysis_ms']); ?>">
+			&nbsp; <label for="st-budget">Höchstens Sekunden je Lauf (alle 5 Min.)</label>
+			<input id="st-budget" type="number" min="30" max="280" data-st="number" value="<?php p($_['analysis_budget']); ?>">
+		</p>
+		<p class="settings-hint">Auf kleinen Servern (z. B. Raspberry Pi) die Sekunden je Lauf senken – dann dauert die Auswertung länger, belastet den Server aber weniger.</p>
+	</details>
 
 	<h3>KI-Trainer</h3>
 	<p class="settings-hint">Der Chat mit dem Trainer nutzt die KI dieser Nextcloud (z. B. Nextcloud Assistant mit einem KI-Anbieter).</p>
@@ -111,10 +102,34 @@ style('schachtrainer', 'settings');
 		<input id="st-ai-limit" type="number" min="0" max="10000" data-st="number" value="<?php p($_['ai_daily_limit']); ?>">
 	</p>
 
-	<p>
-		<button id="st-save" class="primary">Speichern und prüfen</button>
-		<span id="st-msg"></span>
+	<div class="st-savebar">
+		<p>
+			<button id="st-save" class="primary">Speichern und prüfen</button>
+			<span id="st-msg"></span>
+		</p>
+		<p class="settings-hint">Speichert Engine, Auswertung und KI-Trainer. Alles darunter wirkt sofort oder hat einen eigenen Knopf.</p>
+	</div>
+
+	<h3>Stimmen</h3>
+	<p class="settings-hint">
+		Trainer und Gegner sprechen am Brett, Geschichten lassen sich vorlesen (nur auf Deutsch). Das Paket aus dem App Store kommt ohne die
+		Aufnahmen, weil es sonst zu groß wäre. Die Stimmen am Brett holt diese Nextcloud nach der Installation und nach jedem Update von selbst.
+		Die Geschichten holt sie, sobald jemand sie in den persönlichen Einstellungen lädt. Beides kommt von
+		<a href="https://github.com/mahatmaglueck/Schachtrainer/releases" target="_blank" rel="noreferrer noopener">github.com</a>, von dort kommt auch die App.
+		Die Browser deiner Nutzer sprechen dabei nur mit dieser Nextcloud. Übertragen werden keine Daten über sie.
 	</p>
+	<p>
+		<button id="st-voice-load" hidden>Jetzt laden</button>
+		<span id="st-voice-res" role="status"></span>
+	</p>
+
+	<h3>Rätsel und Geschichten</h3>
+	<p class="settings-hint">
+		Einmal am Tag sieht diese Nextcloud auf github.com nach, ob es Neues gibt. Frische Rätsel aus der freien Sammlung von Lichess kommen
+		etwa einmal im Monat von selbst dazu (deutlich unter 1 MB), ohne dass die App ein Update braucht. Neue Geschichten werden nur gemeldet, laden kann sie jeder
+		in den persönlichen Einstellungen. Es gilt nur, was richtig unterschrieben ist. Daten über die Nutzer werden nicht übertragen.
+	</p>
+	<p><strong><?php p($_['puzzles'] ? '✓ Zusätzliche Rätsel: ' . number_format($_['puzzles']['count'], 0, ',', '.') . ', Stand ' . implode('/', array_reverse(explode('-', $_['puzzles']['stand']))) : 'Bisher nur die Rätsel aus dem App-Paket.'); ?></strong></p>
 
 	<h3>Übersetzungen</h3>
 	<p class="settings-hint">

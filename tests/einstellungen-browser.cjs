@@ -37,7 +37,7 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{window.sent=[];const a=api;api=async(u,o)=>{if(!u.startsWith('/api/content'))return a(u,o);if(o?.method==='POST'){sent.push(JSON.parse(o.body));return{ok:true}}return{groups:['@'],items:[],manage:false}};setView('game');goMove(3)})
   const flag=p.locator('#ztext [data-lp-report]');await flag.click();await p.locator('#lpInbox select').waitFor();assert.deepEqual(await common('lpInbox','feld'),[],'Meldung bei '+at);await shot('meldung')
   // Der gemeldete Text ist lesbar: Wörter getrennt, keine Knopfbeschriftung
-  const told=await p.locator('#lpInbox p').first().innerText();assert.doesNotMatch(told,/[.!?#][A-ZÄÖÜА-Я]|Weniger|Меньше/,told);if(lang==='de')assert.match(told,/Matt verpasst\. Besser 2… Dh4# Die Dame/)
+  const told=await p.locator('#lpInbox p').first().innerText();assert.doesNotMatch(told,/[.!?#][A-ZÄÖÜА-Я]|Weniger|Меньше/,told);if(lang==='de')assert.match(told,/Matt verpasst: 2… Sc6\. Besser 2… Dh4# Die Dame/)
   assert.equal(await p.locator('#lpInbox .pri').count(),1)
   await flag.click();assert.equal(await p.locator('#lpInbox').count(),0,'Zweiter Druck schließt')
   await flag.click();await p.locator('#lpInbox textarea').fill('Der Satz stimmt nicht.');const about=await p.locator('#lpInbox p').nth(1).innerText()

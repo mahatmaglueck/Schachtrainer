@@ -104,7 +104,7 @@ const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbei
 const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function vlNorm(t){
  for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
- t=t.replace(/(Figuren (?:versteckt|auf)|Mehrere Ziele auf einmal): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
+ t=t.replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
  return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
 }
 function vlKey(who,t){
@@ -112,13 +112,45 @@ function vlKey(who,t){
  for(const b of new TextEncoder().encode(who+'|'+vlNorm(t)))h=Math.imul(h^b,0x01000193)>>>0
  return who+'-k'+h.toString(16).padStart(8,'0')
 }
+/* Züge werden aus kurzen Aufnahmen zusammengesetzt: „23. Sxg7+“ → „Springer schlägt“, „G7“, „Schach“. Sie stehen im Text immer
+   nach einem Doppelpunkt („Dein Fehler: 23. Sg7.“), so passt die Pause dazwischen. */
+const VL_PC={K:'König',D:'Dame',T:'Turm',L:'Läufer',S:'Springer'},VL_BAUER='Bauer'
+const VL_TEILE=[...Object.values(VL_PC),VL_BAUER].flatMap(x=>[x,x+' schlägt']).concat(['D','T','L','S'].map(x=>'wird '+VL_PC[x]),'Kurze Rochade','Lange Rochade','Schach','Matt',[...'ABCDEFGH'].flatMap(f=>[1,2,3,4,5,6,7,8].map(r=>f+r)))
+function vlTeil(who,x){
+ let h=0x811c9dc5
+ for(const b of new TextEncoder().encode(who+'|Teil|'+x))h=Math.imul(h^b,0x01000193)>>>0
+ return who+'-k'+h.toString(16).padStart(8,'0')
+}
+// Zug, Feld oder „Turm auf e8, König auf g8“ in gesprochene Teile. null heißt: nichts davon.
+function vlTeile(t){
+ const out=[]
+ for(const x of t.split(', ')){
+  const at=/^(König|Dame|Turm|Läufer|Springer|Bauer) auf ([a-h][1-8])$/.exec(x),m=/^(\d+[.…] ?)?(?:(O-O(?:-O)?)|([KDTLS])?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=([DTLS]))?)([+#])?$/.exec(x)
+  if(at)out.push(at[1],at[2].toUpperCase())
+  else if(!m)return null
+  else{
+   const [,nr,ro,pc,cap,sq,to,end]=m
+   if(ro)out.push(ro==='O-O'?'Kurze Rochade':'Lange Rochade')
+   else{if(nr||pc||cap||to)out.push((pc?VL_PC[pc]:VL_BAUER)+(cap?' schlägt':''));out.push(sq.toUpperCase());if(to)out.push('wird '+VL_PC[to])}
+   if(end)out.push(end==='#'?'Matt':'Schach')
+  }
+ }
+ return out
+}
 const vlHas=(who,t)=>{const k=vlKey(who,t);return VL_FILES[k]?k:''}
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 function vlFind(who,t){
- const me=hjName(),L=t.split(/(?<=[.!?…])\s+|\n/).map(x=>x.trim()).filter(Boolean),out=[]
+ const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n/).map(x=>x.trim()).filter(Boolean),out=[]
  const anon=x=>me?x.replace(new RegExp(',? '+vlEsc(me)+'(?!\\p{L})','gu'),''):x
  for(let i=0;i<L.length;){
   let n=L.length,k=''
+  const z=/^([^:]+): (.+)\.$/.exec(L[i]),parts=z&&vlTeile(z[2]),lead=parts&&vlHas(who,L[i])
+  if(lead){
+   const ids=parts.map(x=>vlTeil(who,x))
+   if(!ids.every(id=>VL_FILES[id]))break
+   out.push(lead,...ids);i++
+   continue
+  }
   for(;n>i;n--){const x=L.slice(i,n).join(' ');if(k=vlHas(who,x)||vlHas(who,anon(x)))break}
   // Ein bloßer Zug wie „3. Sf3“ wird nicht gesprochen, danach geht es weiter.
   if(!k&&/^[#.…\s]*$/.test(vlNorm(L[i]))){i++;continue}
@@ -132,6 +164,8 @@ const VLB={q:[],role:null,seen:{}}
 function vlSpeak(ids,role){
  VLB.q=VLB.q.filter(x=>x.role!==role)
  VLB.q.push(...ids.map(id=>({id,role})))
+ // Kurze Teile vorher holen, damit zwischen Figur und Feld keine Lücke entsteht.
+ for(const id of ids.slice(1))fetch(vlSrc(id)).catch(()=>{})
  if(!VL.say||VLB.role===role)vlGo()
 }
 function vlGo(){
@@ -157,9 +191,12 @@ const VLB_TEXT='.obtx>p,.cotx>p,.cotx .thinkQ,#cotext'
 // Unter dem Analysebrett: die Sätze des Trainers, nicht die Zugfolge der Lösung und nichts Zugeklapptes.
 const VLB_CARD='#zen .zcard[data-voice]'
 function vlRead(el){
- let L=el.matches('q')?[el]:[...el.querySelectorAll(el.matches('.zcard')?'.zk,.zlehr,.zw:not(.hide)':VLB_TEXT)]
+ let L=el.matches('q')?[el]:[...el.querySelectorAll(el.matches('.zcard')?'.zk,.zlehr,.zfolge,.zbt,.zw:not(.hide)':VLB_TEXT)]
  if(!L.length&&el.matches('.zcard'))L=[$('ztext')]
- return L.map(x=>{const c=x.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).join('\n').trim()
+ return L.map(x=>{
+  // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
+  if(x.matches('.zbt')){const w=({Besser:'Besser war: ','Lösung':'Die Lösung: '})[x.firstChild.textContent],m=/^(?:\d+[.…] )?\S+/.exec(x.lastChild.textContent.trim());return w&&m?w+m[0]+'.':''}
+  const c=x.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).filter(Boolean).join('\n').trim()
 }
 function vlBoard(){
  const now={},on=vlCoachOn()&&!VL.k

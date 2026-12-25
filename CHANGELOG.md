@@ -127,7 +127,7 @@
 - Auch Frostine, Pullunder-Paul, Gaukler Kasimir und Käpt’n Krummbein haben eine eigene Stimme.
 - Der Lernplan hat Vorrat für Monate: über 600 zusätzliche Lernkarten auf allen Stufen. Viel zu schwere Karten füllen den Plan nicht mehr, stattdessen wird vertieft oder wiederholt.
 - Vier neue Saison-Artikel aus dem Bauernhainer Boten: Der zwölfte Schlag (ab 29. Dezember), Frühjahrsputz (ab 20. März), Siebenschläfertag (ab 27. Juni) und Drachenfest (ab 5. Oktober). Jeder mit Zeitungsrätsel, Übung, Duell mit Sonderregel und eigenem Sticker.
-- Das Paket aus dem App Store bleibt klein, die Sprachaufnahmen kommen getrennt. Die Stimmen am Brett holt deine Nextcloud von selbst (etwa 19 MB). Die Geschichten zum Vorlesen lädst du mit einem Knopf in deinen persönlichen Einstellungen unter „Schachtrainer“ (etwa 20 MB), einmal für alle auf dieser Nextcloud. Übertragen werden dabei keine Daten über dich.
+- Das Paket aus dem App Store bleibt klein, die Sprachaufnahmen kommen getrennt. Die Stimmen am Brett holt deine Nextcloud von selbst (etwa 21 MB). Die Geschichten zum Vorlesen lädst du mit einem Knopf in deinen persönlichen Einstellungen unter „Schachtrainer“ (etwa 20 MB), einmal für alle auf dieser Nextcloud. Übertragen werden dabei keine Daten über dich.
 - Neue Geschichten kommen ab jetzt ohne App-Update: In deinen persönlichen Einstellungen steht unter „Neue Geschichten“, was es gibt. Einer lädt sie mit einem Tipp, danach haben sie alle auf dieser Nextcloud, mit Bildern, Duell und Sticker. Deine Nextcloud prüft vorher, ob die Geschichte wirklich vom Entwickler kommt.
 - Schachtrainer Engine: Maia läuft jetzt auf jedem üblichen Prozessor von Intel und AMD. Bisher stürzte es auf vielen Servern ab, und unbemerkt spielte Stockfish. Läuft Maia einmal nicht, sagt es die Engine jetzt.
 - Schachtrainer Engine in Nextcloud: Deine Partien werden auch im Hintergrund ausgewertet. Bisher wurde das abgelehnt, weil dabei niemand angemeldet ist.
@@ -137,6 +137,13 @@
 - Partieanalyse: Der Pfeil oben führt dorthin zurück, wo du herkamst, also in „Meine Partien“ oder in das Profil. „Spielkonto verbinden“ führt zurück ins Profil.
 - Partieanalyse: Dein Trainer spricht jetzt auch unter dem Analysebrett. Er liest den Überblick, die Erklärung zu deinen Fehlern und starken Zügen und die Texte beim Üben vor (auf Deutsch). Blätterst du nur durch, schweigt er. Der Schalter ist derselbe wie für die Stimmen am Brett.
 - Partieanalyse: Fridolin siezt dich jetzt auch hier.
+- Partieanalyse: Die Erklärung folgt jetzt einer klaren Reihenfolge: dein Fehler, was der Gegner damit macht, der bessere Zug und warum er besser ist. Der Trainer spricht auch die Züge, zum Beispiel „Dein Fehler: Springer G7“.
+- Neu: Wer die App zum ersten Mal öffnet, wird gefragt, woher er kommt. Mit Lichess oder Chess.com bringst du deine Partien und deine Wertung gleich mit. Kommst du von Duolingo oder woanders, zeigen sechs kurze Stellungen, was du kannst. Wer neu anfängt, beginnt wie bisher bei Gustav.
+- Behoben: Wer erst sein Profil öffnete und danach Lichess oder Chess.com verband, blieb bei 800 Elo. Jetzt gilt die Wertung von dort, bis du hier deine erste Partie gegen einen Gegner gewertet hast.
+- Persönliche Einstellungen neu geordnet: Training, Darstellung, Töne und Stimmen, Reise und Geschichten, Spielkonten und Partien, Benachrichtigungen, Was andere sehen, Protokoll und Zurücksetzen. „Gespeichert“ bleibt jetzt immer im Bild, und alle elf Sprachen stehen zur Wahl.
+- Verwaltung neu geordnet: Der Knopf „Speichern und prüfen“ steht unter allem, was er speichert. Technische Feinheiten sind zugeklappt.
+- Neu: „Heute“ sagt dir Bescheid, wenn es eine neue Geschichte gibt. Wer Hinweise zu neuen Abenteuern eingeschaltet hat, bekommt dazu eine Nextcloud-Benachrichtigung. Berichtigungen an geladenen Geschichten kommen von selbst.
+- Neu: Einmal im Monat kommen 2.000 frische Rätsel aus der freien Sammlung von Lichess dazu, ohne App-Update. Jedes ist vorher am Brett geprüft. Rätsel, die du schon kennst, bleiben erhalten.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.

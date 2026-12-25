@@ -12,6 +12,7 @@ use OCP\IDBConnection;
  * Taktik-Aufgaben: feste Auswahl aus der freien Lichess-Puzzle-Datenbank (CC0), liegt der App bei
  * (data/puzzles.json, dazu data/puzzles-lang.json mit Aufgaben zu 5 und 8 Zügen).
  * Beim ersten Aufruf (und nach einem App-Update mit neuer Auswahl) wird sie in die Datenbank übernommen.
+ * Dazu kommen monatlich frische Aufgaben (PuzzlePack), ohne dass die App ein Update braucht.
  */
 class Puzzles {
 	// Für den vierwöchigen Praxistest reserviert. Alte Ergebnisse bleiben abrufbar.
@@ -37,6 +38,7 @@ class Puzzles {
 	public function __construct(
 		private IDBConnection $db,
 		private IAppConfig $config,
+		private ?PuzzlePack $pack = null,
 	) {
 	}
 
@@ -50,41 +52,63 @@ class Puzzles {
 		return intdiv(count(explode(' ', trim($moves))), 2);
 	}
 
+	/** @param array<string, true> $seen schon vorhandene Kennungen */
+	private function insert(array $rows, array $seen): void {
+		foreach ($rows as $r) {
+			if (!is_array($r) || count($r) < 5 || isset($seen[(string)$r[0]])) {
+				continue;
+			}
+			$seen[(string)$r[0]] = true;
+			$qb = $this->db->getQueryBuilder();
+			$qb->insert('st_puzzles')->values([
+				'id' => $qb->createNamedParameter(mb_substr((string)$r[0], 0, 12)),
+				'fen' => $qb->createNamedParameter((string)$r[1]),
+				'moves' => $qb->createNamedParameter((string)$r[2]),
+				'rating' => $qb->createNamedParameter((int)$r[3], IQueryBuilder::PARAM_INT),
+				'themes' => $qb->createNamedParameter((string)$r[4]),
+			]);
+			$qb->executeStatement();
+		}
+	}
+
+	/** Alles oder nichts, danach gilt $ver als übernommen. */
+	private function take(string $key, string $ver, callable $do): void {
+		$this->db->beginTransaction();
+		try {
+			$do();
+			$this->db->commit();
+		} catch (\Throwable $e) {
+			$this->db->rollBack();
+			throw $e;
+		}
+		$this->config->setValueString('schachtrainer', $key, $ver);
+	}
+
 	/** @return int Anzahl Aufgaben */
 	public function ensureLoaded(): int {
 		$ver = implode('|', array_map(fn (string $f) => filemtime($f) . ':' . filesize($f), $this->files()));
 		if ($ver !== '' && $this->config->getValueString('schachtrainer', 'puzzles_ver', '') !== $ver) {
-			$rows = [];
-			foreach ($this->files() as $f) {
-				foreach (json_decode((string)file_get_contents($f), true) ?: [] as $r) {
-					$rows[] = $r;
-				}
-			}
-			$seen = [];
-			$this->db->beginTransaction();
-			try {
-				$this->db->getQueryBuilder()->delete('st_puzzles')->executeStatement();
-				foreach ($rows as $r) {
-					if (!is_array($r) || count($r) < 5 || isset($seen[(string)$r[0]])) {
-						continue;
+			$this->take('puzzles_ver', $ver, function (): void {
+				$rows = [];
+				foreach ($this->files() as $f) {
+					foreach (json_decode((string)file_get_contents($f), true) ?: [] as $r) {
+						$rows[] = $r;
 					}
-					$seen[(string)$r[0]] = true;
-					$qb = $this->db->getQueryBuilder();
-					$qb->insert('st_puzzles')->values([
-						'id' => $qb->createNamedParameter(mb_substr((string)$r[0], 0, 12)),
-						'fen' => $qb->createNamedParameter((string)$r[1]),
-						'moves' => $qb->createNamedParameter((string)$r[2]),
-						'rating' => $qb->createNamedParameter((int)$r[3], IQueryBuilder::PARAM_INT),
-						'themes' => $qb->createNamedParameter((string)$r[4]),
-					]);
-					$qb->executeStatement();
 				}
-				$this->db->commit();
-			} catch (\Throwable $e) {
-				$this->db->rollBack();
-				throw $e;
-			}
-			$this->config->setValueString('schachtrainer', 'puzzles_ver', $ver);
+				$this->db->getQueryBuilder()->delete('st_puzzles')->executeStatement();
+				$this->insert($rows, []);
+			});
+			// Die Nachgeladenen standen in derselben Tabelle und kommen gleich wieder dazu.
+			$this->config->setValueString('schachtrainer', 'puzzles_pack', '');
+		}
+		// Monatlich frische Rätsel: nur ergänzen, was fehlt
+		$pack = $this->pack?->version() ?? '';
+		if ($pack !== '' && $this->config->getValueString('schachtrainer', 'puzzles_pack', '') !== $pack) {
+			$this->take('puzzles_pack', $pack, function (): void {
+				$qb = $this->db->getQueryBuilder();
+				$qb->select('id')->from('st_puzzles');
+				$this->insert($this->pack->rows(), array_fill_keys($qb->executeQuery()->fetchAll(\PDO::FETCH_COLUMN), true));
+			});
 		}
 		$qb = $this->db->getQueryBuilder();
 		$qb->select($qb->func()->count('*'))->from('st_puzzles');

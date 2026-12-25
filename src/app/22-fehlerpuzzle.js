@@ -158,7 +158,7 @@ function renderPuzzle(){
    {let av=$('zcoav');if(!av){lb.insertAdjacentHTML('afterend','<span class="zcoav" id="zcoav" aria-hidden="true"></span>');av=$('zcoav')}const id=coach().id;av.style.backgroundImage=`url(${HJ_IMG}p-${id}-${P.mood||'stolz'}.jpg),url(${HJ_IMG}p-${id}.jpg)`;av.classList.remove('hide')}
    const c=isBook(P.k)?GV.cm[P.k]:null,cc=c&&c.src=='claude'?c:autoComment(P.k),fen0=GV.fens[P.k];
    const lehr=mateExplanation(pEndFen())
-   renderCommentP(tx,{kurz:cc.kurz,lehr,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum===lehr?'':cc.warum});
+   renderCommentP(tx,{kurz:isBook(P.k)?cc.kurz:T('audit.game',{move:sanNum(fen0,[GV.san[P.k]])}),lehr,folge:cc.folge,besser:sanNum(fen0,pvSan(fen0,P.pv,pMate()?P.step:3)),warum:cc.warum===lehr?'':cc.warum});
    if(P.result!=='skip')lpAsk(tx)
    if(!isBook(P.k))mentorRecap(tx,fen0,P.pv[0])
    src.textContent=c&&c.src=='claude'?'Kommentar: Claude · geprüft mit Stockfish':GV.cmPending===P.k?'Claude schreibt einen Kommentar …':'Automatischer Kommentar aus Stockfish-Daten';
@@ -201,9 +201,10 @@ function mateExplanation(fen){
 }
 function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}
 function renderCommentP(el,c){
- c={...c,kurz:zAnrede(c.kurz),warum:zAnrede(c.warum)}
+ c={...c,kurz:zAnrede(c.kurz),folge:zAnrede(c.folge),warum:zAnrede(c.warum)}
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
  if(c.lehr){const l=document.createElement('p');l.className='zlehr';l.textContent=c.lehr;el.appendChild(l)}
+ zFolge(el,c.folge)
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
  if(c.warum){const w=document.createElement('p');w.className='zw'+(P.why?'':' hide');w.textContent=c.warum;const t=document.createElement('button');t.className='zwhy';t.textContent=P.why?'Weniger':(P.state=='try'?'Was war in der Partie?':'Warum?');t.onclick=()=>{if(P.state==='try')pHelp();P.why=!P.why;renderPuzzle()};if(P.why){el.appendChild(w);el.appendChild(t)}else{el.appendChild(t);el.appendChild(w)}}
 }

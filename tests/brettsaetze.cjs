@@ -23,12 +23,13 @@ const GESPROCHEN={
  'hill.his':'Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!',
  // Partieanalyse: Felder und Züge sieht man markiert auf dem Brett
  'audit.overview.mate':'In dieser Partie hast du ein Matt verpasst.','audit.overview.mate.sie':'In dieser Partie haben Sie ein Matt verpasst.','audit.overview.book':'Hier weicht die Partie von der Eröffnungslinie ab.','audit.overview.focus':'An dieser Stelle gab es eine stärkere Fortsetzung.',
- 'audit.played':'Das war dein Zug in der Partie.','audit.played.sie':'Das war Ihr Zug in der Partie.','audit.missed.sie':'Damit haben Sie das Matt verpasst.','audit.capture':'Jetzt kann dein Gegner schlagen. Das Feld ist markiert.','audit.capture.sie':'Jetzt kann Ihr Gegner schlagen. Das Feld ist markiert.',
- 'audit.check':'Jetzt droht ein Schach.','audit.mate':'Jetzt droht Matt!','audit.reply':'Darauf gibt es eine starke Antwort.',
- 'audit.lost':'Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.','audit.lost.sie':'Vor Ihrem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.','audit.back':'Du kannst zurückschlagen.','audit.back.sie':'Sie können zurückschlagen.',
- 'why.fork':'Der bessere Zug greift mehrere Ziele auf einmal an.','open.good.castle':'Der bessere Zug bringt deinen König in Sicherheit.','open.good.castle.sie':'Der bessere Zug bringt Ihren König in Sicherheit.','open.good.develop':'Der bessere Zug bringt eine Figur ins Spiel.',
- 'own.controls':'Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.','own.controls.sie':'Von dort aus kontrollieren Sie ein wichtiges Feld in der Mitte.','an.great':'Stark! Damit bestrafst du den Fehler deines Gegners.','an.great.sie':'Stark! Damit bestrafen Sie den Fehler Ihres Gegners.',
- 'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.','an.theory':'Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.','an.theory.sie':'Die Theorie spielt hier anders. Lernen Sie die Fortsetzung im Repertoire oder im Katalog.',
+ // Endet ein Satz mit Doppelpunkt, folgt der Zug aus einzelnen Aufnahmen (vlTeile)
+ 'audit.played':'Dein Fehler:','audit.played.sie':'Ihr Fehler:','audit.inexact':'Ungenau war:','audit.game':'In der Partie kam:','audit.missed':'Damit hast du das Matt verpasst:','audit.missed.sie':'Damit haben Sie das Matt verpasst:',
+ 'audit.lost':'Nicht mehr gedeckt ist:','audit.capture':'Jetzt kann dein Gegner schlagen:','audit.capture.sie':'Jetzt kann Ihr Gegner schlagen:','audit.check':'Jetzt droht Schach:','audit.mate':'Jetzt droht Matt:',
+ 'audit.reply':'Dein Gegner antwortet stark:','audit.reply.sie':'Ihr Gegner antwortet stark:','audit.back':'Du kannst zurückschlagen:','audit.back.sie':'Sie können zurückschlagen:',
+ 'why.fork':'Damit greifst du an:','why.fork.sie':'Damit greifen Sie an:','audit.center':'Damit kontrollierst du ein wichtiges Feld in der Mitte:','audit.center.sie':'Damit kontrollieren Sie ein wichtiges Feld in der Mitte:',
+ 'an.besser':'Besser war:','an.loesung':'Die Lösung:','an.stark':'Stark:',
+ 'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.','an.theory':'Die Theorie spielt hier:',
  'an.findbook':'Finde den Theoriezug.','an.findbook.sie':'Finden Sie den Theoriezug.','an.findmate':'Finde das Matt.','an.findmate.sie':'Finden Sie das Matt.','an.nobook':'Das ist nicht der Theoriezug. Versuch es noch einmal.','an.nobook.sie':'Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.',
  'an.nobook2':'Das ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2.sie':'Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.',
  'hi.gustav':'Ich glaube, ich würde diesen Zug spielen. Ganz sicher bin ich mir aber nie.','hi.erna':'Probier doch mal diesen Zug, Kind.','hi.theo':'Schau dir diesen Zug an.','hi.fridolin':'Na gut, ein Hinweis. Mehr gibt es nicht.'
@@ -67,10 +68,12 @@ function sammeln(){
  {const mine=trainingCoach
   for(const c of COACHES){
    trainingCoach=c;const w=c.id,sie=w==='fridolin',an=(t,k='')=>{const u=zAnrede(t);add(w,'analyse',u,k&&(u!==t?k+'.sie':k))}
-   for(const k of ['review.clear','audit.overview.mate','audit.overview.book','audit.overview.focus','audit.played','audit.missed','audit.compare','audit.checks','audit.guard','audit.capture','audit.check','audit.mate','audit.reply','audit.lost','audit.back','audit.prevent','why.fork','open.good.castle','open.good.develop','own.controls',
+   for(const k of ['review.clear','audit.overview.mate','audit.overview.book','audit.overview.focus','audit.played','audit.inexact','audit.game','audit.missed','audit.compare','audit.checks','audit.guard','audit.capture','audit.check','audit.mate','audit.reply','audit.lost','audit.back','why.fork','audit.castle','audit.develop','audit.center',
     'mate.q','mate.r','mate.b','mate.n','mate.p','mate.two','mate.guard','mate.help','mate.pawns','mate.own','mate.pawnsrest','mate.ownrest','mate.all'])an(t0(k),k)
-   an('Stark! # bestraft den Fehler deines Gegners.','an.great');for(const x of ['klar besser','etwas besser','ausgeglichen','etwas schlechter','klar schlechter'])an(`Deine Stellung ist jetzt ${x}.`)
-   an('Hier verlässt du die Hauptvariante #.','an.book');an('Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.','an.theory')
+   an('Stark: #.','an.stark');an('Damit bestrafst du den Fehler deines Gegners.');an('Besser war: #.','an.besser');an('Die Lösung: #.','an.loesung');
+   for(const x of VL_TEILE)out.push([w,'teil',x,'~'+x,vlTeil(w,x)])
+   for(const x of ['klar besser','etwas besser','ausgeglichen','etwas schlechter','klar schlechter'])an(`Deine Stellung ist jetzt ${x}.`)
+   an('Hier verlässt du die Hauptvariante #.','an.book');an('Die Theorie spielt hier: #.','an.theory');an('Lern die Fortsetzung im Repertoire oder Katalog.')
    an('Finde den Theoriezug (#).','an.findbook');an('Finde das Matt in #.','an.findmate');an('Finde den besten Zug.')
    an('Das war dein Zug aus der Partie – such einen besseren.');an('# ist nicht der Theoriezug. Versuch es nochmal.','an.nobook');an('# ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2')
    an('Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.');an('Richtig! Der Gegner antwortet …');an('Und jetzt?')
@@ -87,7 +90,7 @@ function sammeln(){
   add(w,'mini','Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!','free.his');add(w,'mini','Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!','free.mine');add(w,'mini','Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!','hill.his')
  }
  const seen=new Set
- return out.map(([w,a,t,k])=>[vlKey(w,t),w,a,vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
+ return out.map(([w,a,t,k,id])=>[id||vlKey(w,t),w,a,id?t:vlNorm(t),t,k]).filter(x=>!seen.has(x[0])&&seen.add(x[0]))
 }
 // Regieanweisungen: erst die Figur, dann die Art des Satzes
 const TON={win:'cheerfully',lose:'sighs',lost:'surprised',check:'excited',capture:'amused',checked:'surprised'}
@@ -96,11 +99,13 @@ const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:
  gustav:{'*':'warmly'},erna:{'*':'warmly'},theo:{'*':'calmly'},fridolin:{'*':'dryly'},irina:{'*':'coolly'}}
 // Die Minispiele sind bisher nur mit Oma Erna aufgenommen, sie ist voreingestellt. Weitere Namen kosten je rund 10.000 Zeichen.
 const MINISPIELE=['erna']
+// Felder spricht die Stimme als Buchstabe und Zahlwort (Fridolin sagte bei H7 und H8 „Hä“, dort steht das H ausgeschrieben), die Figur mit offener Stimme, weil das Feld folgt.
+const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],HA=['fridolin H7','fridolin H8'],teil=(t,who)=>/^[A-H][1-8]$/.test(t)?(HA.includes(who+' '+t)?'Ha':t[0])+' '+ZAHL[t[1]]+'.':/^(Schach|Matt|Kurze|Lange|wird)/.test(t)?t+'.':t+','
 function liste(saetze,stimmen){
  const out=['# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben','# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.']
  for(const [id,who,art,,t,k] of saetze){
   if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
-  const say=GESPROCHEN[k]||t,f=FIGUR[who]||{},tag=f[art]||f['*']||TON[art]
+  const say=GESPROCHEN[k]||(k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},tag=art==='teil'?'':f[art]||f['*']||TON[art]
   if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
   out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)
  }

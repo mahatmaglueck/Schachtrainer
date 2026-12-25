@@ -34,7 +34,7 @@ Die DOM-Prüfung lädt die ausgelieferten Skripte und Schachregeln mit nachgebil
 3. Am folgenden Kalendertag wiederholen. Nach zwei erfolgreichen Tagen geht es mit fünf eigenen Zügen weiter. Bereits gespeicherte alte Ergebnisse dürfen keine sofortige Prüfung der ganzen Variante auslösen.
 4. Eine Taktikaufgabe im vorgeschlagenen Thema lösen. Jede Aufgaben-ID zählt höchstens einmal. Sprache wechseln und den Lernstand überprüfen.
 
-Die GitHub-Testversion enthält eine Auswahl aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0), erzeugt mit `tools/make_puzzles.py`. Der bestehende Release-Workflow erzeugt seine eigene Auswahl. Der Installationstest simuliert Proxmox und die Nextcloud-Befehle und prüft die tatsächlichen Dateien auf dem Dateisystem.
+Die GitHub-Testversion enthält eine Auswahl aus der [Lichess-Puzzle-Datenbank](https://database.lichess.org/#puzzles) (CC0), erzeugt mit `tools/make_puzzles.py`. Das Release enthält genau diese geprüfte Auswahl. Monatlich kommen frische Aufgaben dazu (`tools/raetsel/paket.py`). Der Installationstest simuliert Proxmox und die Nextcloud-Befehle und prüft die tatsächlichen Dateien auf dem Dateisystem.
 
 Die Änderungen werden ohne Release-Tag vorbereitet. Die App-/Engine-Version und Veröffentlichung werden erst nach dem Installationstest aktualisiert.
 

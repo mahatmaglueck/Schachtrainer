@@ -1,6 +1,6 @@
-/* ================= Die vier Fenster =================
-   Neue Partie (#ngw, 12-uhr-analysebrett-zen.js), Person wählen, Bestätigen, Teilen. Mehr gibt es nicht (docs/design.md, „Fenster“).
-   Alle vier: Escape und Kreuz schließen, der Fokus bleibt im Fenster und kehrt danach zurück. */
+/* ================= Die Fenster =================
+   Neue Partie (#ngw, 12-uhr-analysebrett-zen.js), Person wählen, Bestätigen, Teilen, dazu einmal „Woher kommst du?“ (31a-willkommen.js). Mehr gibt es nicht (docs/design.md, „Fenster“).
+   Alle: Escape und Kreuz schließen, der Fokus bleibt im Fenster und kehrt danach zurück. */
 
 /* Bestätigen. Liefert true oder false. Der Fokus steht immer auf „Abbrechen“.
    o: text, yes, no, icon, danger (nicht umkehrbar), yes:false nur Hinweis.

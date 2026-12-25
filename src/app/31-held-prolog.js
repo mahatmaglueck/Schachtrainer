@@ -36,10 +36,12 @@ const START_LINK=/(match|go|review)=/.test(location.hash)
 const startNew=()=>{const s=HJ.s;return !s.pro&&!s.pro0&&!Object.keys(s.done||{}).length&&!s.xp&&!s.eloN&&!Object.keys(s.trainDays||{}).length&&lpFirst()}
 // Erst wenn der Server den Spielstand geliefert hat. Sonst sähen alte Bekannte auf einem neuen Gerät den Brief noch einmal.
 function startCheck(){
- if(!HJ.synced||!TV.data||view!=='heute'||SEITEN.stack.length||document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return
+ if(WEL.hold||!HJ.synced||!TV.data||view!=='heute'||SEITEN.stack.length||document.body.classList.contains('modal-on')||$('hjpro')||$('hjpspot'))return
  if(startDue())return hjProlog(0,'end')
- if(!START_LINK&&startNew())hjProlog(0,'start')
+ if(!START_LINK&&startNew())startGo()
 }
+// Neue fragt zuerst das Fenster „Woher kommst du?“ (31a-willkommen.js), dann beginnt Gustav.
+const startGo=()=>welDue()?welOpen(...(WEL.next||[])):hjProlog(0,'start')
 const startDue=()=>!!HJ.s.pro0&&!HJ.s.pro&&!!lpLoad().probe?.finished
 function startSeen(){HJ.s.pro0=Date.now();hjProClose();hjSave()}
 /* Fokusführung für Prolog-Karten und Rundgang (wie hjModal): benannter Dialog, Anfangsfokus, Tab bleibt drin,
@@ -77,7 +79,7 @@ function hjProShow(){
  if(sc.acc){try{$('hjpcc').value=$('gcc').value||''}catch(e){}}
 }
 function hjProAcc(){const cc=$('hjpcc').value.trim();if(!cc)return;
- try{$('gcc').value=cc;if(window.__SERVER&&typeof api=='function')api('api/settings',{method:'PUT',body:JSON.stringify({chesscom:cc})}).then(()=>{try{hjToast(stT(['Konto gespeichert. Deine Partien holst du unter Profil → Meine Partien.','Account saved. Fetch your games under Profile → My games.']))}catch(e){stErr(e)}}).catch(e=>{stErr(e,'Prolog-Konten');try{hjToast(stT(['Konto nicht gespeichert. Später im Profil erneut versuchen.','Account not saved. Try again later in your profile.']))}catch(x){stErr(x)}})}catch(e){stErr(e)}}
+ try{$('gcc').value=cc;if(window.__SERVER&&typeof api=='function')accSave({chesscom:cc}).then(()=>{try{hjToast(stT(['Konto gespeichert. Deine Partien holst du unter Profil → Meine Partien.','Account saved. Fetch your games under Profile → My games.']))}catch(e){stErr(e)}}).catch(e=>{stErr(e,'Prolog-Konten');try{hjToast(stT(['Konto nicht gespeichert. Später im Profil erneut versuchen.','Account not saved. Try again later in your profile.']))}catch(x){stErr(x)}})}catch(e){stErr(e)}}
 function hjProBoard(){
  HJP.g=new Chess();HJP.sel=null;const el=$('hjpboard');
  const R=()=>{const h=HJP.g.history({verbose:true}),l=h[h.length-1];cgRender(el,{fen:HJP.g.fen(),flip:false,last:l?[l.from,l.to]:null,sel:HJP.sel,onTap:tap})};
@@ -129,7 +131,7 @@ function hjRender(){
  const top=window.scrollY
  JourneyAtlas.unmount();try{hjBackHide()}catch(e){}
  // Auch hier erst, wenn der Spielstand da ist. hjOpen zeichnet danach neu.
- if((HJ.synced||!window.__SERVER)&&view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view=='held'&&!HJ.s.pro&&!$('hjpro'))hjProlog(0,HJ.s.pro0?'door':startNew()?'start':'all')},300)}
+ if((HJ.synced||!window.__SERVER)&&view=='held'&&!HJ.open&&!HJ.s.pro&&!Object.keys(HJ.s.done||{}).length&&!$('hjpro')&&!$('hjpspot')){setTimeout(()=>{if(view!='held'||HJ.s.pro||$('hjpro')||welOn()||WEL.hold)return;if(!HJ.s.pro0&&startNew())startGo();else hjProlog(0,HJ.s.pro0?'door':'all')},300)}
  const el=$('hview');if(!el)return;
  // Nachgeladene Daten zeichnen neu. Der Fokus bleibt auf derselben Karte.
  const td=el.querySelector('[data-td]:focus')?.dataset.td
