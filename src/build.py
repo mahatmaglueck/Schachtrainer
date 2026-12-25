@@ -29,6 +29,13 @@ def wr(path, text):
         f.write(text)
 
 
+def ersetze(text, alt, neu):
+    """Genau eine Stelle ersetzen. Passt keine oder mehr als eine, bricht der Bau ab, statt still das Falsche zu bauen."""
+    if text.count(alt) != 1:
+        raise SystemExit(f"{text.count(alt)} statt 1 Stelle zum Ersetzen: {alt!r}")
+    return text.replace(alt, neu)
+
+
 # --- Übersetzungstabelle l10n/texts.csv: eine Zeile je Text, eine Spalte je Sprache ---
 import csv
 with open(os.path.join(ROOT, "l10n", "texts.csv"), encoding="utf-8") as f:
@@ -161,15 +168,14 @@ tpl = tpl.replace("__APPVERSION__", version)
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
 # --- Server-Variante: Speichern, Import und KI über den eigenen Server ---
-s = base.replace('<script id="lib">', "<script>" + rd("server_shim.js") + '</script>\n<script id="lib">', 1)
-s = s.replace("gInit();\n", "gInit();\nif(window.__SERVER)srvInit();\n", 1)
-s = s.replace("/* ---------- Bedienelemente ---------- */", rd("server_list.js") + "\n/* ---------- Bedienelemente ---------- */", 1)
-assert "srvInit();" in s
+s = ersetze(base, '<script id="lib">', "<script>" + rd("server_shim.js") + '</script>\n<script id="lib">')
+s = ersetze(s, "\ngInit();\n", "\ngInit();\nif(window.__SERVER)srvInit();\n")
+s = ersetze(s, "/* ---------- Bedienelemente ---------- */", rd("server_list.js") + "\n/* ---------- Bedienelemente ---------- */")
 wr("engine/app/static/index.html", s)
 
 # --- Nextcloud-Variante: Skripte mit Nonce, Partien prüft der Browser, Sicherheitstoken bei jeder Anfrage ---
-n = s.replace("location.href='login'", "window.top.location.reload()", 1)
-n = n.replace("new Worker('stockfish-19-lite-single.js')", "new Worker(window.__NC&&__NC.sf||'stockfish-19-lite-single.js')", 1)
+n = ersetze(s, "location.href='login'", "window.top.location.reload()")
+n = ersetze(n, "new Worker('stockfish-19-lite-single.js')", "new Worker(window.__NC&&__NC.sf||'stockfish-19-lite-single.js')")
 # Nur die eigenständige Variante braucht ein Einstellungsmenü im Profil.
 n = re.sub(r' <button type="button" id="zmenub".*?</button>\n', '', n)
 n = re.sub(r"<script(?=[\s>])", '<script nonce="__NONCE__"', n)
