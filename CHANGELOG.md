@@ -2,11 +2,14 @@
 
 ## 1.89.0 – 2026-12-25
 
+**🎉 Das größte Update, das Schachtrainer je hatte.** Heute feiern wir uns mal selbst: Über 2.000 Sprachaufnahmen, 24 Minispiele, über 600 zusätzliche Lernkarten und mehr als 100 Änderungen. Aus einem Trainer ist ein ganzes Dorf geworden, das mit dir Schach spielt.
+
 **Das Wichtigste in Kürze.** Zuletzt veröffentlicht war 1.86.0, deshalb gehören 1.87.0 und 1.88.0 mit dazu.
 - „Heute“ zeigt alles, was an dem Tag dran ist, auf Karten zum Wischen.
 - Deine Trainer und Gegner sprechen: am Brett, in der Partieanalyse und beim Vorlesen der Reise (auf Deutsch).
 - Eigene Figuren und Bretter, Töne beim Ziehen, ein grünes Häkchen für richtige Züge.
 - „Deine Fehler“ sammelt Stellungen aus deinen Partien und erklärt in einfachen Worten, woran es lag.
+- Nach jedem Rätsel erklärt dir dein Trainer das Motiv, und ein Rundgang zeigt dir, wo alles ist.
 - 24 Minispiele, zwölf Bauernstrukturen, Lernpfad und über 600 zusätzliche Lernkarten.
 - Live gegen Lichess-Gegner spielen, Großmeisterpartien nachspielen.
 - Neue Geschichten kommen ohne App-Update.
