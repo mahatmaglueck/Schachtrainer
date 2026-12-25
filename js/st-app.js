@@ -29340,7 +29340,8 @@ function reSolo(id, step) {
   const L = RE_STEPS[id],
     d = L[Math.min(L.length, Math.max(1, step)) - 1];
   let best = null;
-  for (let k = 0; k < (id === 'tausch' ? 1 : 80); k++) {
+  // Auf schweren Stufen passt nur etwa jeder hundertste Wurf. Mehr als einen Zug daneben gibt es nicht, dann wird weiter gewürfelt.
+  for (let k = 0; k < (id === 'tausch' ? 1 : 80) || (k < 400 && best?.off > 1); k++) {
     let set;
     if (id === 'mauer') {
       const Q = reMix([...Array(64).keys()]),
