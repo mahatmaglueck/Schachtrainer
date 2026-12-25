@@ -64,7 +64,6 @@ function bindCur(el,c,ctx){
  const pr=el.querySelector('[data-profile]');if(pr)pr.onclick=()=>cpOpen(c.id);
  const go=el.querySelector('[data-go]');if(go)go.onclick=()=>guard(()=>{ls.set('ot-gegner',c.id);ls.set('ot-usub','gegner');setView('gegner')});
 }
-function renderFavs(){}
 function renderChars(){const c=chosen()?curChar():null;$('scur').innerHTML=curCard(c,'spiel');bindCur($('scur'),c,'spiel');coPlace();renderOppList('spiel');renderBuild()}
 function renderGegner(){$('gcur').innerHTML=curCard(PR.c,'gegner');bindCur($('gcur'),PR.c,'gegner');coPlace();renderOppList('gegner');renderTrainList();renderBuild()}
 /* Üben → Gegner: zwei Spalten – Reise-Gegner und Spezial-Gegner */

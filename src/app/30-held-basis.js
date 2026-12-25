@@ -5,7 +5,7 @@ const HJ_PICS={};
 const hjPic=n=>HJ_PICS[n]||HJ_IMG+n+'.jpg';
 const HJ={s:null,me:null,open:null,board:null,read:null,det:null,mgIntro:null};
 const HJ_XP={tac:5,own:8,end:10,line:5};
-const HJ_LVL=400,HJ_GOAL=3,HJ_DAY=864e5;
+const HJ_GOAL=3,HJ_DAY=864e5;
 const HJ_DE=()=>LANG=='de';
 const HL=(o,f)=>HJ_DE()?o[f]:trRaw(o[f+'_en']!=null?o[f+'_en']:o[f]);
 /* Oberflächentexte der Reise: Deutsch, sonst Englisch */
@@ -116,7 +116,6 @@ async function hjSync(){
 }
 const hjName=()=>(HJ.me&&HJ.me.name)||(window.__NC&&window.__NC.name)||ls.get('ot-hjname','')||HJT('hero');
 const hjNm=t=>String(t).replace(/\{n\}/g,esc(hjName()));
-const hjLvl=()=>1+Math.floor((HJ.s.xp||0)/HJ_LVL);
 const hjMentor=id=>COACHES.find(c=>c.id==id)||COACHES[0];
 const hjToday=(o)=>{const d=new Date(Date.now()-(o||0)*HJ_DAY);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 
@@ -285,7 +284,6 @@ function hjEloGame(){
  const txt=(d>=0?'+':'−')+Math.abs(d)+' Elo → '+HJ.s.elo;HJ.eloT={s:txt,ts:Date.now()};hjSave();return{d,won,draw,n:c.n,txt,lesson}}
 function hjGameEnd(){const dl=HJ.s.duel;let e=null;try{e=hjEloGame()}catch(x){}try{hjEnd()}catch(x){}
  if(e&&!dl){HJ.eloT=null;hjToast(HJT(e.won?'elowin':e.draw?'elodraw':'eloloss',{n:e.n}),e.txt+(e.lesson?' · '+e.lesson:''))}}
-function hjEloD(d){return d==null?'':(d>=0?'+':'−')+Math.abs(d)}
 
 /* ---------- Ansicht ---------- */
 function hjImg(id,ico,g,cls){return`<div class="hjimg ${cls||''}" data-ui="background" style="--ui-background:linear-gradient(160deg,${g[0]},${g[1]})"><svg class="hjmt" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L0 80 L60 40 L110 75 L170 20 L240 85 L300 45 L360 80 L400 60 L400 120Z" fill="var(--art-grey0a38)"/><path d="M0 120 L0 100 L80 70 L150 95 L230 65 L320 100 L400 85 L400 120Z" fill="var(--art-grey0a51)"/></svg><span class="hjico">${ico}</span>${id?`<img alt="" data-src="${hjPic(id)}">`:''}</div>`}

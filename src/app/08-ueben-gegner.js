@@ -6,13 +6,6 @@ function pseudoBook(c){const me={},opp={};
   for(const u of l.uci){const k=prepKey(g);if(g.turn()==col){(me[k]=me[k]||{})[u]=(me[k][u]||0)+1}else{const o=(opp[k]=opp[k]||{});o[u]=o[u]||[0,0];o[u][0]++;o[u][1]+=.5}if(!mvUci(g,u))break}}));
  return{me,opp}}
 function gegnerList(){return allOpp().filter(c=>!c.bot||c.status=='ready')}
-function renderGegner(){
- const all=allOpp(),bots=all.filter(c=>c.bot),cust=all.filter(c=>c.custom),built=all.filter(c=>!c.bot&&!c.custom),fav=all.filter(c=>FAVS.has(c.id)&&(!c.bot||c.status=='ready'));
- const opt=c=>`<option value="${c.id}"${c.bot&&c.status!='ready'?' disabled':''}${PR.c&&PR.c.id==c.id?' selected':''}>${esc(c.e)} ${esc(c.n)}${c.elo?' (≈'+c.elo+')':''}${c.bot&&c.status!='ready'?(c.status=='error'?' – Fehler':` – wird gebaut ${c.progress||0} %`):''}</option>`;
- $('gsel').innerHTML=(fav.length?`<optgroup label="Favoriten">${fav.map(opt).join('')}</optgroup>`:'')+(bots.length?`<optgroup label="Nachgebaute Spieler">${bots.map(opt).join('')}</optgroup>`:'')+(cust.length?`<optgroup label="Eigene Gegner">${cust.map(opt).join('')}</optgroup>`:'')+`<optgroup label="Eingebaute Gegner">${built.map(opt).join('')}</optgroup>`;
- if(PR.c)$('gsel').value=PR.c.id;
- renderTrainList();
-}
 function gstat(){try{return JSON.parse(ls.get('ot-gt-'+(PR.c&&PR.c.id),'{}'))||{}}catch(e){return{}}}
 function gstatAdd(k,ok){const s=gstat(),e=s[k]||{ok:0,n:0};e.n++;if(ok)e.ok++;s[k]=e;ls.set('ot-gt-'+PR.c.id,JSON.stringify(s))}
 function hasCol(col){if(!PR.data)return false;const me=PR.data.book.me||{};return Object.keys(me).some(k=>k.split(' ')[1]==col)}
@@ -258,7 +251,6 @@ function repVsHim(){
 }
 /* --- Trainer-Chat --- */
 const TS={msgs:[],busy:false,mode:'prep'};
-const tGame=()=>TS.mode=='play'?game:PR.g;
 const tKey=()=>TS.mode=='play'?'play:'+(game?game.fen():''):prepKey(PR.g);
 function playCtx(){
  const c=curChar(),g=game,mv=g&&g.history().length?g.pgn().replace(/\[.*\]\n?/g,'').trim():'(Startstellung)';

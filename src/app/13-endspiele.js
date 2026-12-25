@@ -165,8 +165,8 @@ function olDueEntry(e){return!!(e&&((e.learning&&Object.values(e.learning).some(
 
 function lmGet(){try{return JSON.parse(ls.get('ot-lm','{}'))||{}}catch(e){return{}}}
 let lastDone='';
-/* Wiederholung nach Vergessenskurve (Leitner): Kästchen 0–5, Abstände in Tagen */
-const SRS_D=[0,1,3,7,14,30],DAY=86400000;
+/* Wiederholung nach Vergessenskurve */
+const DAY=86400000;
 function srsDue(e){return olDueEntry(e)}
 function srsLbl(e){if(!e)return T('srs.new');if(!e.learning)return olT('Frühere Übung gespeichert','Previous practice saved');if(srsDue(e))return T('srs.due');const times=Object.values(e.learning).filter(s=>s.days&&s.days.length&&s.due).map(s=>s.due);if(!times.length)return olT('Gelerntes weiterüben','Continue learning');const d=Math.ceil((Math.min(...times)-Date.now())/DAY);return d<=1?T('srs.tom'):T('srs.in',{n:d})}
 function srsCount(){return new Set(ST_LEARNING.reviews(REP,lmGet(),Date.now()).map(x=>x.rep)).size}
