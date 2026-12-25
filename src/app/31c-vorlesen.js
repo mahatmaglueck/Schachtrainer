@@ -113,7 +113,7 @@ function vlNorm(t){
  for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
  t=t.replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
  // Gegner aus eigenen Partien heißen beliebig
- t=t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/,'$1 # $2')
+ t=t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/,'$1 # $2').replace(/(Denk an deine Partie gegen|Denken Sie an Ihre Partie gegen) .+?\.(?=\s|$)/,'$1 #.')
  return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
 }
 function vlKey(who,t){

@@ -53,16 +53,16 @@ async function exAfter(){
  if(!EX.on||view!='spiel'||mode!='play'||!game)return;const c=curChar();if(!c.id.startsWith('ex_'))return;
  const d=exDef(EX.x),res=hjEloRes();if(!d||!res)return;EX.on=false;
  const won=res==(side=='w'?'1-0':'0-1'),draw=res=='1/2-1/2',T=exTries(d.id),old=exCo(d.by),nw=exCo(d.id);T.n++;
- if(d.a=='clean'||d.a=='safe'){coSay(stT(['{n} prüft deine Züge …','{n} is checking your moves …']).replace('{n}',old.n),'think',[],{force:true})}
+ if(d.a=='clean'||d.a=='safe'){coSay(stT(['{n} prüft deine Züge …','{n} is checking your moves …']).replace('{n}',old.n),'think',[],{force:true,by:old})}
  const ok=await exAspect(d,game,side);
  if(ok&&(d.any||won||draw&&T.part>=3)){exState()[d.id]='ok';HJ.s.xp=(HJ.s.xp||0)+50;hjSave();
-  coSay(`${stT(d.ok)} ${stT(['Neuer Trainer: {n}.','New trainer: {n}.']).replace('{n}',nw.n)}`,'praise',[{t:stT(['{n} als Trainer wählen','Choose {n} as trainer']).replace('{n}',nw.n),pri:true,f:()=>{CO.id=d.id;CO.on=true;ls.set('ot-coach',d.id);ls.set('ot-coach-on','1');coSay(stT(['{n} schaut dir ab jetzt über die Schulter.','{n} is watching over your shoulder from now on.']).replace('{n}',nw.n),'',[],{force:true});coMenu()}}],{force:true});
+  coSay(`${stT(d.ok)} ${stT(['Neuer Trainer: {n}.','New trainer: {n}.']).replace('{n}',nw.n)}`,'praise',[{t:stT(['{n} als Trainer wählen','Choose {n} as trainer']).replace('{n}',nw.n),pri:true,f:()=>{CO.id=d.id;CO.on=true;ls.set('ot-coach',d.id);ls.set('ot-coach-on','1');coSay(stT(['{n} schaut dir ab jetzt über die Schulter.','{n} is watching over your shoulder from now on.']).replace('{n}',nw.n),'',[],{force:true});coMenu()}}],{force:true,by:old});
   try{hjToast(stT(['Prüfung bestanden: {n} ist dein neuer Trainer','Exam passed: {n} is your new trainer']).replace('{n}',nw.n),50)}catch(e){stErr(e)}return}
  if(ok)T.part++;hjSave();const same=stT(['Achte noch einmal auf meine Bedingung: {a}','Mind my condition once more: {a}']).replace('{a}',stT(d.r));
  const again={t:stT(['Nochmal antreten','Try again']),pri:true,f:()=>exStart(d.id)},prep=d.prep?[{t:stT(['Vorbereiten','Prepare']),f:()=>guard(()=>setView(d.prep))}]:[];
  const msg=ok?(T.part>=3?stT(['Den Teil hast du gemeistert, nur der Sieg fehlt. Beim nächsten Mal reicht mir auch ein Remis.','You’ve mastered that part, only the win is missing. Next time a draw is enough for me.']):stT(['Fast! Den Aspekt hast du erfüllt – jetzt fehlt nur noch der Sieg.','Almost! You met the requirement – now only the win is missing.']))
   :d.any?same:won?stT(['Gewonnen, ja – aber nicht so, wie ich es verlangt habe: {a}','You won, yes – but not the way I asked: {a}']).replace('{a}',stT(d.r)):stT(['Diesmal nicht. Schau dir die Partie an und versuch es nochmal.','Not this time. Look at the game and try again.']);
- coSay(msg,'',[again,...prep],{force:true})}
+ coSay(lehrSie(msg,d.by),'',[again,...prep],{force:true,by:old})}
 /* Trainerliste: gesperrte Trainer zeigen die Prüfung, sobald das Reise-Tor offen ist */
 {const r0=renderCoaches;renderCoaches=function(){const r=r0.apply(this,arguments);try{exCoachList()}catch(e){stErr(e)}return r}}
 function exCoachList(){

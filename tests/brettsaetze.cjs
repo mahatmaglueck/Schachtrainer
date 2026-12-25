@@ -28,7 +28,7 @@ const GESPROCHEN={
  'audit.lost':'Nicht mehr gedeckt ist:','audit.capture':'Jetzt kann dein Gegner schlagen:','audit.capture.sie':'Jetzt kann Ihr Gegner schlagen:','audit.check':'Jetzt droht Schach:','audit.mate':'Jetzt droht Matt:',
  'audit.reply':'Dein Gegner antwortet stark:','audit.reply.sie':'Ihr Gegner antwortet stark:','audit.back':'Du kannst zurückschlagen:','audit.back.sie':'Sie können zurückschlagen:',
  'why.fork':'Damit greifst du an:','why.fork.sie':'Damit greifen Sie an:','audit.center':'Damit kontrollierst du ein wichtiges Feld in der Mitte:','audit.center.sie':'Damit kontrollieren Sie ein wichtiges Feld in der Mitte:',
- 'an.besser':'Besser war:','an.loesung':'Die Lösung:','an.stark':'Stark:',
+ 'an.bester':'Das ist der beste Zug.','an.solide':'Der Zug ist solide.','an.besser':'Besser war:','an.loesung':'Die Lösung:','an.stark':'Stark:',
  'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.','an.theory':'Die Theorie spielt hier:',
  'an.findbook':'Finde den Theoriezug.','an.findbook.sie':'Finden Sie den Theoriezug.','an.findmate':'Finde das Matt.','an.findmate.sie':'Finden Sie das Matt.','an.nobook':'Das ist nicht der Theoriezug. Versuch es noch einmal.','an.nobook.sie':'Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.',
  'an.nobook2':'Das ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2.sie':'Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.',
@@ -39,7 +39,7 @@ const GESPROCHEN={
 }
 // Läuft im Browser. Ergibt [Figur, Art, Text auf dem Bildschirm, Schlüssel]
 function sammeln(){
- const out=[],F=c=>vlWho(c.id),add=(who,art,t,k)=>{t=t.replace(/,? \{n\}/g,'').replace(/\{\w+\}/g,'#');if(t)out.push([who,art,t,k||''])},t0=(k,o)=>T(k,new Proxy(o||{},{get:(o,x)=>o[x]??'#',has:()=>true}))
+ const out=[],F=c=>vlWho(c.id),add=(who,art,t,k)=>{if(art==='mini')t=lehrSie(t);t=t.replace(/,? \{n\}/g,'').replace(/\{\w+\}/g,'#');if(t)out.push([who,art,t,k||''])},t0=(k,o)=>T(k,new Proxy(o||{},{get:(o,x)=>o[x]??'#',has:()=>true}))
  // Gegner
  for(const c of CHARS){
   const x=mergeChar0(c),who=F(c),one=(k,sub)=>sayList0(x,k,sub).forEach(t=>add(who,k,t))
@@ -53,6 +53,9 @@ function sammeln(){
  }
  for(const k in HJ_DS){const s=hjStep(k),c=s&&CHARS.find(c=>c.id===s.task.bot);if(c)for(const a of ['start','win','lose'])(HJ_DS[k][a]||[]).forEach(t=>add(F(c),a,t))}
  for(const k in MG){const d=MG[k],c=CHARS.find(c=>c.id===d.opp);if(c&&!d.na?.solo)add(F(c),'start',mgT(d.line))}
+ // Partie mit Vorgabe und Prüfung: Der Gegner nennt die Bedingung
+ for(const c of CHARS)if(!c.hid&&!c.bot)for(const o of ODDS)add(F(c),'start','Heute spiele ich '+stT(o.t)+'. Zeig mir, dass du den Vorteil nutzen kannst.')
+ for(const d of EX_CHAIN)add(d.by,'ask',stT(d.r))
  // Trainer
  for(const c of COACHES){
   const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'talk',t,k)},sie=w==='fridolin'
@@ -79,11 +82,13 @@ function sammeln(){
    an('Hier verlässt du die Hauptvariante #.','an.book');an('Die Theorie spielt hier: #.','an.theory');an('Lern die Fortsetzung im Repertoire oder Katalog.')
    an('Finde den Theoriezug (#).','an.findbook');an('Finde das Matt in #.','an.findmate');an('Finde den besten Zug.')
    an('Das war dein Zug aus der Partie – such einen besseren.');an('# ist nicht der Theoriezug. Versuch es nochmal.','an.nobook');an('# ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2')
-   an('Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.');an('Richtig! Der Gegner antwortet …');an('Und jetzt?')
+   an('# ist der beste Zug.','an.bester');an('# ist solide.','an.solide');an('Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.');an('Richtig! Der Gegner antwortet …');an('Und jetzt?')
   }
   trainingCoach=mine}
  // Minispiele erklärt der Trainer, den man gewählt hat
+ const mein=trainingCoach
  for(const c of COACHES){
+  trainingCoach=c
   const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'mini',t,k)},tip=t=>add(w,'mini',stT(['Tipp: ','Tip: '])+t)
   for(const k in MG){const d=MG[k];if(!KN[k])add(w,'mini',mgT(d.r));if(d.tip)tip(mgT(d.tip));(d.tips||[]).forEach(t=>{add(w,'mini',mgT(t));tip(mgT(t))})}
   for(const k of ['suche','reise','frieden','wache'])say('kn.'+k+'.r')
@@ -92,6 +97,7 @@ function sammeln(){
   for(const t of ['Du bist Weiß und beginnst.','Du bist Weiß – würfle für deinen ersten Zug.','Erst würfeln – unten auf „Würfeln“ tippen.','Mit dieser Figur geht kein Zug – du setzt aus.','Du stehst im Schach: Diesmal darfst du jede Figur ziehen.','Remis – keiner kam durch. Noch eine Runde?'])add(w,'mini',t)
   add(w,'mini','Achtung: # hat auf # einen freien Bauern. Halte ihn auf – oder sei schneller!','free.his');add(w,'mini','Dein Bauer auf # ist frei – kein Bauer kann ihn mehr aufhalten. Schieb ihn!','free.mine');add(w,'mini','Vorsicht: #s König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!','hill.his')
  }
+ trainingCoach=mein
  // Lernen: Eröffnungen Zug für Zug, Endspiele und die Erklärung nach dem Rätsel. Fridolin siezt.
  {const mine=trainingCoach
   for(const c of COACHES){
@@ -118,6 +124,18 @@ function sammeln(){
    L(t0('own.now'),'=Jetzt gespielt:');L(T('own.ok'));L(T('tac.st.mate'));L(T('tac.st.check'))
    for(const [p,n] of Object.entries({p:'Der Bauer',n:'Der Springer',b:'Der Läufer',r:'Der Turm',q:'Die Dame',k:'Der König'})){L(n+' auf # deckt #.','='+n+' deckt das Feld.');L(n+' auf # greift # an.','='+n+' greift an.')}
    L('Was passiert nach deinem Schlag?');L('Was passiert nach deinem Zug?');L('Die Figur auf # ist ungedeckt.','=Die Figur ist ungedeckt.');L('Niemand kann zurückschlagen.')
+   // Grundsätze nach dem Minispiel, Prüfung, Lösung zum Blättern, Geschichten zu den Namen
+   L('Denk an deine Partie gegen #.',sie?'=Denken Sie an Ihre letzte Partie.':'=Denk an deine letzte Partie.')
+   for(const [k,du,Sie] of [['s1','Dein Gegner hatte schon etwas vor.','Ihr Gegner hatte schon etwas vor.'],['s2','Deine Figur stand ungedeckt.','Ihre Figur stand ungedeckt.'],['s2b','Eine gegnerische Figur stand ungedeckt.'],['s5','Du hast dieselbe Figur noch einmal gezogen.','Sie haben dieselbe Figur noch einmal gezogen.'],['s6','Deine Dame wurde angegriffen.','Ihre Dame wurde angegriffen.'],
+    ['s7','Dein König stand noch in der Mitte.','Ihr König stand noch in der Mitte.'],['s9','Dein König wartete noch ab.','Ihr König wartete noch ab.'],['s11','Du hast etwas davon übersehen.','Sie haben etwas davon übersehen.'],['s12','Der Tausch hat dich Material gekostet.','Der Tausch hat Sie Material gekostet.'],['s14','Es standen noch Figuren in der Grundreihe.'],['s15','Du hast deinen König geöffnet.','Sie haben Ihren König geöffnet.'],
+    ['s8','Dein Springer ging an den Rand. In der Mitte hätte er mehr Felder.','Ihr Springer ging an den Rand. In der Mitte hätte er mehr Felder.'],['s11s','Danach hatte dein Gegner ein starkes Schach.','Danach hatte Ihr Gegner ein starkes Schach.'],['s11m','Danach konnte dein Gegner sofort mattsetzen.','Danach konnte Ihr Gegner sofort mattsetzen.'],['s11x','Danach konnte dein Gegner etwas schlagen.','Danach konnte Ihr Gegner etwas schlagen.'],
+    ['s11f','Danach konnte dein Gegner zwei Figuren zugleich angreifen.','Danach konnte Ihr Gegner zwei Figuren zugleich angreifen.'],['s11a','Danach konnte dein Gegner deine Figur angreifen.','Danach konnte Ihr Gegner Ihre Figur angreifen.'],['s19','Dein Springer ging weg, der den Bauern vor deinem König deckte.','Ihr Springer ging weg, der den Bauern vor Ihrem König deckte.'],['s20','Dein Freibauer hätte laufen können.','Ihr Freibauer hätte laufen können.'],['s21','Dein König holt den gegnerischen Freibauern nicht mehr ein.','Ihr König holt den gegnerischen Freibauern nicht mehr ein.']])L(t0('gr.'+k),'='+(sie&&Sie||du))
+   L('Siehst du es jetzt vorher?')
+   for(const f of ['Weiß','Schwarz'])L('Ausgangsstellung – '+f+' ist am Zug.')
+   // In der Prüfung spricht der Prüfer
+   for(const d of EX_CHAIN)if(d.by===w){L(stT(d.ok));L('Neuer Trainer: #.',sie?'=Sie haben einen neuen Trainer!':'=Du hast einen neuen Trainer!');L((d.any?'Achte noch einmal auf meine Bedingung: ':'Gewonnen, ja – aber nicht so, wie ich es verlangt habe: ')+stT(d.r))
+    for(const t of ['Den Teil hast du gemeistert, nur der Sieg fehlt. Beim nächsten Mal reicht mir auch ein Remis.','Fast! Den Aspekt hast du erfüllt – jetzt fehlt nur noch der Sieg.','Diesmal nicht. Schau dir die Partie an und versuch es nochmal.'])L(t)}
+   for(const t of new Set(DATA.flatMap(d=>d.lines).flatMap(l=>l.nm||[])))L(plain(t),'~name')
    for(const k of TAC_MOTIFS)L(T('motif.t',{m:T('theme.'+k)})+' '+T('motif.'+k))
   }
   trainingCoach=mine}
@@ -132,8 +150,8 @@ const TON={win:'cheerfully',lose:'sighs',lost:'surprised',check:'excited',captur
 const FIGUR={lotte:{win:'excited',capture:'giggles',start:'excited'},ben:{start:'proudly',win:'proudly',castle:'proudly'},mira:{'*':'calmly'},kai:{'*':'coolly',win:'excited',check:'excited'},vera:{'*':'warmly'},turmalin:{'*':'quietly'},
  frostine:{'*':'coolly'},paul:{'*':'calmly'},kasimir:{'*':'playfully'},krummbein:{start:'proudly',win:'laughing',capture:'laughing'},
  gustav:{'*':'warmly'},erna:{'*':'warmly'},theo:{'*':'calmly'},fridolin:{'*':'dryly'},irina:{'*':'coolly'}}
-// Die Minispiele sind mit diesen Trainern aufgenommen. Fridolin und Irina fehlen noch, Fridolin duzt dort bisher.
-const MINISPIELE=['erna','gustav','theo'],COACH_NEU=['gustav','theo']
+// Die Minispiele sind mit diesen Trainern aufgenommen.
+const MINISPIELE=['erna','gustav','theo','fridolin','irina'],COACH_NEU=['gustav','theo','fridolin','irina']
 // Felder spricht die Stimme als Buchstabe und Zahlwort (Fridolin sagte bei H7 und H8 „Hä“, dort steht das H ausgeschrieben), die Figur mit offener Stimme, weil das Feld folgt.
 const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],HA=['fridolin H7','fridolin H8'],teil=(t,who)=>/^[A-H][1-8]$/.test(t)?(HA.includes(who+' '+t)?'Ha':t[0])+' '+ZAHL[t[1]]+'.':/^(Schach|Matt|Kurze|Lange|wird)/.test(t)?t+'.':t+','
 // Züge und Felder in ganzen Texten: „Lxc6“ → „Läufer schlägt C sechs“, „d1–h5“ → „D eins bis H fünf“, „6. Reihe“ → „sechste Reihe“
@@ -151,11 +169,17 @@ function sprich(t,who){
   .replace(/…?\b([KDTLS])(x?)([a-h][1-8])\b/g,(_,p,x,f)=>PC[p]+(x?' schlägt ':' ')+feld(f)).replace(/…(?=[a-h][1-8])/g,'').replace(/\b[a-h][1-8]\b/g,feld)
   .replace(/\b([a-h])-(?=[A-Z])/g,(_,a)=>a.toUpperCase()+'-').replace(/JETZT/g,'Jetzt').replace(/NICHT/g,'nicht')
 }
+// Fridolins Sie-Form gilt auch für Sprechfassungen. Dieselbe Liste wie in der App.
+const LEHR_SIE=(()=>{const q=fs.readFileSync(path.join(__dirname,'../src/app/13b-endspiel-wege.js'),'utf8'),a=q.indexOf('const LEHR_SIE=');return Function(q.slice(a,q.indexOf('const lehrSie'))+';return LEHR_SIE')()})()
+const sieForm=t=>LEHR_SIE.reduce((s,[a,b])=>s.replaceAll(a,b),t)
+// Geschichten zu den Namen nennen Zugnummern und Jahreszahlen. Gesprochen reicht der Zug.
+const NAMEN=[[/\d\.?…?(?=[KDTLS]?x?[a-h][1-8]|dxc4)/g,''],[/…(?=[KDTLS]?[a-h][1-8])/g,''],['2dxc4','dem Schlagen auf c4'],['mit dxc4','mit dem Schlagen auf c4'],['nach 1.e4 e5','nach e4 und e5'],['nach e4 e5','nach e4 und e5'],['Der Aufbau Le3, f3, Dd2, lange Rochade','Der Aufbau mit Le3, f3, Dd2 und langer Rochade'],[/ \((\d{4})–(\d{4})\)/g,', $1 bis $2,'],[' bzw. ',' oder '],['16. und 17. Jahrhunderts','sechzehnten und siebzehnten Jahrhunderts'],['19. Jahrhunderts','neunzehnten Jahrhunderts'],['1980ern','achtziger Jahren'],['1920er-Jahre','zwanziger Jahre'],[/[„“]/g,''],[' (Zeit, Zentrum, Angriff)',', zum Beispiel Zeit, Zentrum oder Angriff'],[' nicht (2…e6)',' nicht, sondern zieht e6'],[' nicht (e6)',' nicht, sondern zieht e6'],[/ \((c4|f4)\)/g,', auf $1'],[/,,/g,',']]
+const name=(t,who)=>sprich(NAMEN.reduce((s,[a,b])=>s.replace(a,b),t),who)
 function liste(saetze,stimmen){
  const out=['# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben','# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.']
  for(const [id,who,art,,t,k] of saetze){
   if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
-  const say=GESPROCHEN[k]||(k[0]==='='?k.slice(1):k==='~zug'?sprich(t,who):k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},// Erklärtexte brauchen keine Regieanweisung, die Zeichen kosten nur Guthaben
+  const say=(who==='fridolin'&&GESPROCHEN[k]?sieForm(GESPROCHEN[k]):GESPROCHEN[k])||(k[0]==='='?k.slice(1):k==='~name'?name(t,who):k==='~zug'?sprich(t,who):k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},// Erklärtexte brauchen keine Regieanweisung, die Zeichen kosten nur Guthaben
    tag=art==='teil'||art==='lehre'||art==='mini'&&COACH_NEU.includes(who)?'':f[art]||f['*']||TON[art]
   if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
   out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)

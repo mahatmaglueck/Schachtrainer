@@ -26,7 +26,7 @@ function pop(){
  {const k=line.name+'|'+ply+'|'+mode;if(NMV.k!==k){NMV.k=k;NMV.on=false}}
  const lesson=olActive(),testing=lesson&&lesson.stage==='recall'&&!lesson.done;
  if(testing){lb=trRaw(side==='w'?'Weiß':'Schwarz');num=sd='';tx=olDetail(lesson)}
- if(!testing&&line.nm&&NMV.on)tx=line.nm.map(x=>x).join('<br><br>');
+ if(!testing&&line.nm&&NMV.on)tx=line.nm.join('<br><br>');
  const nmb=!testing&&line.nm&&i<0?`<div class="cobtns"><button class="btn" data-nm="1">${NMV.on?'← Zurück zur Erklärung':'Woher kommt der Name?'}</button></div>`:'';
  const more=background&&!testing&&!NMV.on
  const extra=more?`<details class="openingMore"><summary>${esc(T('path.background'))}</summary>${background}${nmb}</details>`:nmb
