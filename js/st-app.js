@@ -534,7 +534,7 @@ const L10D = (() => {
   try {
     const b = window.__NC && window.__NC.sf ? window.__NC.sf.replace(/[^/]*$/, '') : '';
     const x = new XMLHttpRequest();
-    x.open('GET', b + 'lang-' + LANG + '.js?v=8bb1628d92', false);
+    x.open('GET', b + 'lang-' + LANG + '.js?v=d34246e91e', false);
     x.send();
     if (x.status == 200) {
       const r = x.responseText;
@@ -21945,7 +21945,9 @@ function askBox(title, o = {}) {
       'askw',
       (o.icon ? icon(o.icon) + ' ' : '') + esc(title),
       (o.text ? '<p>' + esc(o.text) + '</p>' : '') +
-        '<div class="askBtns"><button type="button" class="btn" data-no>' +
+        '<div class="askBtns"><button type="button" class="btn' +
+        (o.back ? ' pri' : '') +
+        '" data-no>' +
         esc(o.no || (o.yes === false ? T('tour.back') : trRaw('Abbrechen'))) +
         '</button>' +
         (o.yes === false
@@ -21970,7 +21972,12 @@ function askBox(title, o = {}) {
       resolve(true);
       o.done?.();
     };
-    no.onclick = w.__close;
+    // back: Der linke Knopf führt selbst irgendwohin. Kreuz, Escape und daneben tippen schließen nur.
+    no.onclick = () => {
+      if (!w.__done) return;
+      w.__close();
+      o.back?.();
+    };
     no.focus({ preventScroll: true });
     if (!yes) return;
     yes.onclick = () => {
@@ -32325,18 +32332,24 @@ async function spRetry(id) {
   }
 }
 
-/* Schutz laufender Partien: erst nach „Partie ersetzen“ starten */
+/* Schutz laufender Partien: zurück zur Partie oder bewusst neu anfangen */
 function spGuard(fn) {
   const R = spRaw();
   if (!R) {
     fn();
     return;
   }
-  const c = spOpp(R.c);
-  askBox(spS('Laufende Partie ersetzen?', 'Replace the game in progress?'), {
+  const c = spOpp(R.c),
+    to = spOk(c) && {
+      no: T('today.togame'),
+      // Steht die Partie schon am Brett, genügt es, das Fenster zu schließen.
+      back: () => (view == 'spiel' && mode == 'play' && !SPV.sel) || spResume(),
+    };
+  askBox(spS('Laufende Partie', 'Game in progress'), {
     danger: true,
-    yes: spS('Partie ersetzen', 'Replace game'),
+    yes: spS('Neue Partie', 'New game'),
     done: fn,
+    ...to,
     text: spS(
       'Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.',
       'You are still playing {n}. If you start again, that game will be lost.',

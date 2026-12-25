@@ -53,6 +53,16 @@ async function one(browser,out,width,height,theme,lang){
   await p.evaluate(()=>{SP.c='lotte';ls.set('ot-char','lotte');side='w';setView('spiel');setMode('play',true)});await p.waitForFunction(()=>mode==='play'&&!thinking&&game)
   await p.evaluate(()=>playResign());await fits('askw');await p.locator('#askw [data-no]').click();assert.equal(await p.evaluate(()=>PG.over),null);await p.evaluate(()=>playResign());await p.locator('#askw [data-yes]').click();assert.equal(await p.evaluate(()=>PG.over.why),'resign')
 
+  // Läuft noch eine Partie: „Zur Partie“ führt hinein, „Neue Partie“ ersetzt sie, Schließen ändert nichts
+  await p.evaluate(()=>{spStart(spOpp('lotte'),'w','off')});await p.waitForFunction(()=>mode==='play'&&game&&!thinking);await p.evaluate(()=>{game.move('e4');spSave();spSelEnter()});await p.waitForFunction(()=>SPV.sel)
+  const los=()=>p.evaluate(()=>{window.went=0;spGuard(()=>{went++;spStart(spOpp('ben'),'w','off')})}),stand=()=>p.evaluate(()=>[went,spRaw()?.c,SPV.sel])
+  await los();await fits('askw');await shot('laufende-partie');assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll('#askw .askBtns .btn')].map(b=>b.textContent)),await p.evaluate(()=>[T('today.togame'),trRaw('Neue Partie')]))
+  assert.deepEqual(await p.evaluate(()=>[document.activeElement.hasAttribute('data-no'),document.querySelector('#askw [data-no]').classList.contains('pri')]),[true,true])
+  await p.locator('#askw [data-x]').click();assert.ok(await shut());assert.deepEqual(await stand(),[0,'lotte',true],'Kreuz ändert nichts');await los();await p.keyboard.press('Escape');assert.deepEqual(await stand(),[0,'lotte',true],'Escape ändert nichts')
+  await los();await p.locator('#askw [data-no]').click();await p.waitForFunction(()=>mode==='play'&&!SPV.sel);assert.ok(await shut());assert.deepEqual(await p.evaluate(()=>[went,SP.c,view,game.history()[0]]),[0,'lotte','spiel','e4'],'Zur Partie')
+  await los();const zug=await p.evaluate(()=>game.history().length);await p.locator('#askw [data-no]').click();assert.ok(await p.evaluate(n=>went===0&&SP.c==='lotte'&&game.history().length>=n,zug),'schon am Brett')
+  await p.evaluate(()=>spSelEnter());await los();await p.locator('#askw [data-yes]').click();await p.waitForFunction(()=>SP.c==='ben'&&mode==='play');assert.deepEqual(await p.evaluate(()=>[went,game.history().length]),[1,0],'Neue Partie');await p.evaluate(()=>{ls.set('ot-spsave','');goTab('train')})
+
   // 2 · Neue Partie: Escape schließt ohne zu starten, der Fokus bleibt im Fenster
   await p.evaluate(()=>goTab('train'));await from();await p.evaluate(()=>{window.went=[];ngOpen({title:'Gegen Lotte',go:c=>went.push(c)})});await fits('ngw');await shot('neue-partie')
   for(let i=0;i<14;i++)await p.keyboard.press('Tab');assert.equal(await p.evaluate(()=>$('ngw').contains(document.activeElement)),true,'Tabulator bleibt im Fenster');await p.keyboard.press('Escape');assert.deepEqual(await p.evaluate(()=>went),[]);await back('Neue Partie')

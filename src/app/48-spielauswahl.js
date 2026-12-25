@@ -673,18 +673,24 @@ async function spRetry(id) {
   }
 }
 
-/* Schutz laufender Partien: erst nach „Partie ersetzen“ starten */
+/* Schutz laufender Partien: zurück zur Partie oder bewusst neu anfangen */
 function spGuard(fn) {
   const R = spRaw();
   if (!R) {
     fn();
     return;
   }
-  const c = spOpp(R.c);
-  askBox(spS('Laufende Partie ersetzen?', 'Replace the game in progress?'), {
+  const c = spOpp(R.c),
+    to = spOk(c) && {
+      no: T('today.togame'),
+      // Steht die Partie schon am Brett, genügt es, das Fenster zu schließen.
+      back: () => (view == 'spiel' && mode == 'play' && !SPV.sel) || spResume(),
+    };
+  askBox(spS('Laufende Partie', 'Game in progress'), {
     danger: true,
-    yes: spS('Partie ersetzen', 'Replace game'),
+    yes: spS('Neue Partie', 'New game'),
     done: fn,
+    ...to,
     text: spS(
       'Du spielst noch gegen {n}. Wenn du neu startest, geht diese Partie verloren.',
       'You are still playing {n}. If you start again, that game will be lost.',

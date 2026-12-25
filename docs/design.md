@@ -315,7 +315,7 @@ Zuschauer sehen nach beiderseitiger Zustimmung nur Anzeigenamen, freigegebene Z�
 - Es gibt genau fünf Fenster. `WINDOWS` in `tests/design_test.py` nennt sie, jedes weitere lässt die Prüfung scheitern. Auch einfache Rückfragen des Browsers (`confirm`, `alert`, `prompt`) sind verboten.
   1. **Neue Partie** (`ngOpen`): Farbe und Bedenkzeit.
   2. **Person wählen** (`personBox`): Gegner, Trainer und Spielersuche.
-  3. **Bestätigen** (`askBox`): Aufgeben, Löschen, Partie ersetzen, Fortschritt zurücksetzen, Freigaben. Der Fokus steht immer auf „Abbrechen“, nicht Umkehrbares ist rot. Scheitert die Aufgabe, bleibt das Fenster mit einem Hinweis offen.
+  3. **Bestätigen** (`askBox`): Aufgeben, Löschen, Partie ersetzen, Fortschritt zurücksetzen, Freigaben. Der Fokus steht immer auf „Abbrechen“, nicht Umkehrbares ist rot. Läuft noch eine Partie, heißen die Knöpfe „Zur Partie“ und „Neue Partie“, das Kreuz schließt ohne Folgen. Scheitert die Aufgabe, bleibt das Fenster mit einem Hinweis offen.
   4. **Teilen** (`shareBox`): Rätsel, Aufgabe, Stellung mit Frage.
   5. **Woher kommst du?** (`welOpen`, `31a-willkommen.js`, Entscheidung von René): einmal beim ersten Öffnen, vor dem Prolog. Lichess, Chess.com, „Duolingo oder woanders“, „Ich fange neu an“. Kein Konto ist vorgewählt. Schließen heißt „neu anfangen“. Fehlt eine Wertung oder lassen sich Partien nicht holen, geht es trotzdem weiter. Prüfung: `tests/willkommen-browser.cjs`.
 - Alle schließen mit Escape, Kreuz und Tippen daneben. Der Fokus bleibt darin und kehrt danach zum Auslöser zurück. Prüfung: `tests/fenster-browser.cjs`.
