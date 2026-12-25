@@ -45,7 +45,7 @@ Auf **Heute** steht alles, was du an dem Tag tun kannst: bis zu drei Übungen mi
 | ![Eröffnungstraining mit Zugerklärung und aufklappbarem Repertoire](screenshots/store-2-openings.jpg) | ![Illustrierte Reisekarte mit der geduldigen Festung und Nebenabenteuern](screenshots/store-3-journey.jpg) |
 | Lerne eine der 59 Eröffnungsvarianten in kurzen Abschnitten. Du beginnst mit drei eigenen Zügen. Wenn du sie an zwei verschiedenen Tagen selbstständig spielst, kommen zwei weitere hinzu. | Fünf Mentoren begleiten dich durch acht Kapitel. Von Oma Erna bis Irina verändert sich die Art der Hilfe. Dein Fortschritt bleibt beim Trainerwechsel erhalten. |
 
-Die **Reise** zeigt unter der Karte die Hauptgeschichte, die Saison mit Gustavs Narrenkalender und fünf Minispiele. Im **Reisetagebuch** am Ende der Hauptgeschichte kannst du abgeschlossene Szenen noch einmal lesen. Auf Deutsch liest dir „Vorlesen“ die Hauptgeschichte, die Saison, den Narrenkalender, den Prolog und die Einleitung der Minispiele vor. In der Trainerwahl kannst du einschalten, dass dein Trainer in der Partie spricht. Die Stimmen sind mit ElevenLabs erzeugt.
+Die **Reise** zeigt unter der Karte die Hauptgeschichte, die Saison mit Gustavs Narrenkalender und 24 Minispiele. Im **Reisetagebuch** am Ende der Hauptgeschichte kannst du abgeschlossene Szenen noch einmal lesen. Auf Deutsch liest dir „Vorlesen“ die Hauptgeschichte, die Saison, den Narrenkalender, den Prolog und die Einleitung von fünf Minispielen vor. Am Brett und in der Partieanalyse sprechen Trainer und Gegner von Anfang an. Abschalten kannst du das in deinen persönlichen Nextcloud-Einstellungen. Die Stimmen sind mit ElevenLabs erzeugt.
 
 ## Spielen
 
@@ -72,14 +72,14 @@ Bis zu 64 Spieler und 64 Runden sind möglich. Die Turnier-Elo gilt nur für die
 
 Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Informationen zur Store-Version findest du im [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer). Für die direkte Installation von GitHub brauchst du keinen Store-Eintrag.
 
-**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.73.0](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.73.0). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
+**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.89.0](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.89.0). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
 
 ### Direkt auf dem Nextcloud-Server oder im Container
 
 Als root in einem Arbeitsordner außerhalb des Webverzeichnisses ausführen, zum Beispiel im Home-Verzeichnis von `root@next`. Hier brauchst du weder eine Container-ID noch `pct`.
 
 ```bash
-VERSION=v1.73.0
+VERSION=v1.89.0
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh --local "$VERSION"
 ```
@@ -89,7 +89,7 @@ bash update.sh --local "$VERSION"
 Ersetze `103` durch die ID deines Nextcloud-Containers. Dieser Aufruf verwendet `pct` auf dem Host.
 
 ```bash
-VERSION=v1.73.0
+VERSION=v1.89.0
 curl -fsSL "https://raw.githubusercontent.com/mahatmaglueck/Schachtrainer/$VERSION/tools/update.sh" -o update.sh &&
 bash update.sh 103 "$VERSION"
 ```
@@ -189,6 +189,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 
 - Schachtrainer steht unter der [AGPL-3.0-or-later](LICENSE).
 - Die drei Figurensätze „Geschnitzt“, „Klar“ und „Bauernhain“ sind eigene Zeichnungen (`tools/figuren.py`) und stehen unter derselben Lizenz wie die App.
+- Die Sprachaufnahmen (`audio/`, die Dateien `stimmen-….bin` und die Aufnahmen in den Geschichten zum Nachladen) sind mit [ElevenLabs](https://elevenlabs.io) erzeugt. Für sie gilt die AGPL nicht: Du darfst sie zusammen mit dem Schachtrainer nutzen und weitergeben, aber nicht einzeln verwenden, um Stimmen nachzubauen oder KI-Modelle zu trainieren.
 - [Stockfish 19](js/STOCKFISH-LICENSE.txt), lc0 und die Maia-Gewichte von CSSLab stehen unter der GPL-3.0.
 - [chess.js](src/vendor/chess.js.LICENSE) verwendet die BSD-2-Clause-Lizenz, [Chessground 9.2.1](https://github.com/lichess-org/chessground) die GPL-3.0-or-later.
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.

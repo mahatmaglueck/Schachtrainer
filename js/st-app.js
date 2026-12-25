@@ -5038,6 +5038,16 @@ function zReviewTarget(list=puzzleList()){
  loadPRes()
  return list.find(k=>P.res[k]!=='ok')??list[0]
 }
+/* Der Trainer spricht zum Überblick, zu deinen Fehlern und starken Zügen und beim Üben. Beim bloßen Durchblättern schweigt er. */
+function zVoice(){
+ const card=document.querySelector('#zen .zcard'),on=Z.open&&!ZV&&(Z.mode==='puzzle'||zOverview()||Z.mode==='analysis'&&Z.st==='view'&&Z.k!==null&&myMove(Z.k)&&(isErr(Z.k)||kind(Z.k)==='great'))
+ if(on)card.dataset.voice=coach().id;else delete card.dataset.voice
+}
+// Fridolin siezt. Die Texte der Analyse sind feste Sätze, deshalb genügen diese Stellen (Prüfung: tests/analysestimmen-browser.cjs).
+const Z_SIE=[['Hier verlässt du','Hier verlassen Sie'],['kontrollierst du','kontrollieren Sie'],['hast du','haben Sie'],['Du hast','Sie haben'],['Du kannst','Sie können'],['Vergleiche,','Vergleichen Sie,'],['Prüfe zuerst','Prüfen Sie zuerst'],['Prüfe vor','Prüfen Sie vor'],
+ ['Achte darauf','Achten Sie darauf'],['Lern die','Lernen Sie die'],['Finde ','Finden Sie '],['such einen','suchen Sie einen'],['Versuch es','Versuchen Sie es'],['Nimm ','Nehmen Sie '],['Vor deinem','Vor Ihrem'],['In deiner','In Ihrer'],['dein Gegner','Ihr Gegner'],['deines Gegners','Ihres Gegners'],
+ ['deinen König','Ihren König'],['Deine Stellung','Ihre Stellung'],['Dein Zug','Ihr Zug'],['dein Zug','Ihr Zug'],['deinen Zug','Ihren Zug']]
+function zAnrede(t){return HJ_DE()&&coach().id==='fridolin'?Z_SIE.reduce((s,[a,b])=>s.replaceAll(a,b),String(t||'')):t}
 function zReviewCard(keys){
  const list=puzzleList(),next=zReviewTarget(list)
  const message=!list.length?'clear':isBook(next)?'book':kind(next)==='mmate'?'mate':'focus'
@@ -5047,7 +5057,7 @@ function zReviewCard(keys){
  $('zlabel').textContent=T('review.title')
  $('zev').textContent=''
  $('ztext').className='ztext'
- $('ztext').textContent=T((message==='clear'?'review.':'audit.overview.')+message,{n:next===undefined?'':GV.fens[next].split(' ')[5]})
+ $('ztext').textContent=zAnrede(T((message==='clear'?'review.':'audit.overview.')+message,{n:next===undefined?'':GV.fens[next].split(' ')[5]}))
  $('zsrc').textContent=T('review.count',{n:keys.length,m:list.length})
  $('zshow').classList.toggle('hide',!list.length)
  $('zshow').classList.toggle('pri',!!list.length)
@@ -5074,6 +5084,7 @@ function renderZen(){
  if(Z.mode=='plain'){renderPlain();return}
  if(!$('zsheet').classList.contains('hide')){GV.i=Z.mode=='puzzle'?P.k:(Z.st=='view'?Z.i:Z.k);renderChat()}
  if(Z.mode=='puzzle'){renderPuzzle();return}
+ setTimeout(zVoice,0)
  const fen=zFen(),B=parse(fen.split(' ')[0]),last=zLast();
  // Brett
  const badgeSq=(!zOverview()&&Z.st=='view'&&Z.k!==null)?GV.uci[Z.k].slice(2,4):null,bk=Z.k!==null?kind(Z.k):null;const bdg={};if(badgeSq&&bk&&BADGE[bk]&&bk!='good')bdg[badgeSq]=`<span class="badge" data-ui="background" style="--ui-background:${BADGE[bk][1]}">${BADGE[bk][0]}</span>`;
@@ -5147,7 +5158,7 @@ function zCard(lesson){
  else{src.textContent=GV.cmPending===k?'Claude schreibt einen Kommentar …':(GV.cls[k]&&GV.cls[k].unsure?'Automatischer Kommentar · Bewertung unsicher':'Automatischer Kommentar aus Stockfish-Daten')}
 }
 function renderComment(el,c){
- el.innerHTML='';
+ el.innerHTML='';c={...c,kurz:zAnrede(c.kurz),warum:zAnrede(c.warum)}
  const p=document.createElement('p');p.className='zk';p.textContent=c.kurz;el.appendChild(p);
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent=c.label||'Besser';b.appendChild(l);b.appendChild(document.createTextNode(c.besser.replace(/^besser( war)?:?\s*/i,'')));el.appendChild(b)}
  if(c.warum){const open=Z.why;const w=document.createElement('p');w.className='zw'+(open?'':' hide');w.textContent=c.warum;
@@ -5304,6 +5315,7 @@ function pSolution(){
 function pNext(){if(P.n+1<P.list.length)startP(P.n+1);else{P.state='done';renderPuzzle();log('Puzzle','Runde beendet')}}
 function renderPuzzle(){
  if(!Z.open||Z.mode!='puzzle')return;
+ setTimeout(zVoice,0)
  if(!$('zsheet').classList.contains('hide'))renderChat();
  const done=P.state=='done',fen=done?GV.fens[P.list[P.list.length-1]]:P.fen,B=parse(fen.split(' ')[0]);
  const bdg={};if((P.state=='solved'||P.state=='failed')&&P.last)bdg[P.last.slice(2,4)]=`<span class="badge" data-ui="background" style="--ui-background:${P.state=='solved'?ART.success:ART.error}">${P.state=='solved'?'✓':'✗'}</span>`;
@@ -5380,6 +5392,7 @@ function mateExplanation(fen){
 }
 function pEndFen(){try{const g=new Chess(GV.fens[P.k]);for(const u of P.pv||[]){if(g.in_checkmate())break;if(!mvUci(g,u))break}return g.fen()}catch(e){stErr(e);return''}}
 function renderCommentP(el,c){
+ c={...c,kurz:zAnrede(c.kurz),warum:zAnrede(c.warum)}
  el.innerHTML='';const p=document.createElement('p');p.className='zk'+(c.bad?' bad':'');p.textContent=c.kurz;el.appendChild(p);
  if(c.lehr){const l=document.createElement('p');l.className='zlehr';l.textContent=c.lehr;el.appendChild(l)}
  if(c.besser){const b=document.createElement('p');b.className='zbt';const l=document.createElement('span');l.className='zl';l.textContent='Lösung';b.appendChild(l);b.appendChild(document.createTextNode(c.besser));el.appendChild(b)}
@@ -6782,7 +6795,7 @@ function vlInit(){
  VL.au.ontimeupdate=()=>{if(VL.k?!vlSeen(VL.k):VL.say&&!vlTalking())vlStop()}
 }
 // Am Brett darf ausgeredet werden, solange jemand zu sehen ist.
-const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')].some(e=>e.getClientRects().length)
+const vlTalking=()=>view==='spiel'||[...document.querySelectorAll('#otext [data-voice],#cobub[data-voice],'+VLB_CARD)].some(e=>e.getClientRects().length)
 function vlTap(b){
  const k=b.dataset.vlplay
  vlInit()
@@ -6819,7 +6832,8 @@ const vlWho=id=>({turm:'turmalin',frost:'frostine',kasi:'kasimir',kapt:'krummbei
 const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function vlNorm(t){
  for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
- return t.replace(/(Figuren (?:versteckt|auf)): [^.]+\./,'$1: #.').replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').trim()
+ t=t.replace(/(Figuren (?:versteckt|auf)|Mehrere Ziele auf einmal): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
+ return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
 }
 function vlKey(who,t){
  let h=0x811c9dc5
@@ -6834,6 +6848,8 @@ function vlFind(who,t){
  for(let i=0;i<L.length;){
   let n=L.length,k=''
   for(;n>i;n--){const x=L.slice(i,n).join(' ');if(k=vlHas(who,x)||vlHas(who,anon(x)))break}
+  // Ein bloßer Zug wie „3. Sf3“ wird nicht gesprochen, danach geht es weiter.
+  if(!k&&/^[#.…\s]*$/.test(vlNorm(L[i]))){i++;continue}
   if(!k)break
   out.push(k);i=n
  }
@@ -6866,15 +6882,18 @@ function vlSay(id){
  vlSpeak([id],'coach')
 }
 const VLB_TEXT='.obtx>p,.cotx>p,.cotx .thinkQ,#cotext'
+// Unter dem Analysebrett: die Sätze des Trainers, nicht die Zugfolge der Lösung und nichts Zugeklapptes.
+const VLB_CARD='#zen .zcard[data-voice]'
 function vlRead(el){
- const L=el.matches('q')?[el]:[...el.querySelectorAll(VLB_TEXT)]
+ let L=el.matches('q')?[el]:[...el.querySelectorAll(el.matches('.zcard')?'.zk,.zlehr,.zw:not(.hide)':VLB_TEXT)]
+ if(!L.length&&el.matches('.zcard'))L=[$('ztext')]
  return L.map(x=>{const c=x.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent}).join('\n').trim()
 }
 function vlBoard(){
  const now={},on=vlCoachOn()&&!VL.k
- for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice]')){
+ for(const el of document.querySelectorAll('#otext [data-voice],#cobub[data-voice],'+VLB_CARD)){
   if(!el.getClientRects().length)continue
-  const role=el.matches('.cobub')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
+  const role=el.matches('.cobub,.zcard')?'coach':'foe',who=vlWho(el.dataset.voice),t=vlRead(el)
   now[role]=who+'|'+t
   if(!on||!t||now[role]===VLB.seen[role])continue
   const ids=vlFind(who,t)
@@ -6885,7 +6904,7 @@ function vlBoard(){
 {
  let due=0
  const watch=new MutationObserver(()=>{if(!due)due=requestAnimationFrame(()=>{due=0;vlBoard()})})
- for(const id of ['otext','cobub'])watch.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
+ for(const el of [$('otext'),$('cobub'),document.querySelector('#zen .zcard')])watch.observe(el,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-voice']})
 }
 // Zufälliger Satz des Trainers; gibt den Text zurück und spricht ihn.
 function vlPick(c,kind){
@@ -14050,7 +14069,7 @@ async function lpInbox(fen,move,text,ply){
   const group=field('select',T('lp.group'))
   for(const id of data.groups||[])group.add(new Option(id==='@'?T('lp.admin'):id.slice(2),id))
   const note=field('textarea',T('lp.note'));note.placeholder=T('lp.note')
-  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.88.0',text:text+'\n'+note.value})).classList.add('pri')
+  action(T('lp.send'),()=>post('POST',{scope:group.value,fen,move,version:'1.89.0',text:text+'\n'+note.value})).classList.add('pri')
   if(ply!==null)action('PGN · '+T('lp.note'),()=>{
    const value=note.value.trim().replace(/[{}\r\n]/g,' ')
    if(!value||game!==GV.id||GV.fens[ply]!==fen||GV.uci[ply]!==move)return
@@ -14058,7 +14077,7 @@ async function lpInbox(fen,move,text,ply){
    ;(notes[ply]||=[]).push('[%trainer PGN, '+hjToday()+'] '+value)
    w.__close();renderZen()
   })
-  const draft=fen+'\n'+move+'\n1.88.0'
+  const draft=fen+'\n'+move+'\n1.89.0'
   action(T('lp.github'),()=>window.open('https://github.com/mahatmaglueck/Schachtrainer/issues/new?body='+encodeURIComponent(draft),'_blank','noopener,noreferrer'))
   const render=items=>{
    for(const row of items){

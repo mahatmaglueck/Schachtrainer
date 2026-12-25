@@ -154,6 +154,10 @@ tpl = tpl.replace("/*__FIGUREN__*/", rd("figuren.css"))
 # Dieselben Figuren für die Vorschau in den persönlichen Einstellungen, ohne etwas an der Nextcloud-Seite selbst zu setzen
 wr("css/look.css", rd("figuren.css").replace(":root,[data-pieces=geschnitzt]", "[data-pieces=geschnitzt]"))
 tpl = tpl.replace("__CGCSS__", chessground_css()).replace("__CGJS__", rd("vendor/chessground.js"))
+# Meldungen zu Erklärungen nennen die Version. Sie kommt aus info.xml, damit sie nie veraltet.
+version = re.search(r"<version>([^<]+)</version>", open(os.path.join(ROOT, "appinfo", "info.xml"), encoding="utf-8").read()).group(1)
+assert tpl.count("__APPVERSION__") == 2
+tpl = tpl.replace("__APPVERSION__", version)
 base = tpl.replace("__CHESSJS__", rd("vendor/chess.js")).replace("__ENGINE__", rd("engine.js")).replace("__DATA__", data)
 
 # --- Server-Variante: Speichern, Import und KI über den eigenen Server ---

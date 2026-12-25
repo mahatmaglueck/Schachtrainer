@@ -21,6 +21,16 @@ const GESPROCHEN={
  'gmv.talk':'Diesen Zug spielten hier auch Großmeister.','lp19':'Denk diesmal daran: Prüfe, ob der Springer die Deckung vor dem König hält.',
  'best':'Besser war ein anderer Zug. Ich zeige ihn dir.','free.his':'Achtung, dein Gegner hat einen freien Bauern. Halte ihn auf – oder sei schneller!','free.mine':'Dein Bauer ist frei, kein Bauer kann ihn mehr aufhalten. Schieb ihn!',
  'hill.his':'Vorsicht, der andere König steht direkt am Hügel. Versperre ihm die Zentrumsfelder!',
+ // Partieanalyse: Felder und Züge sieht man markiert auf dem Brett
+ 'audit.overview.mate':'In dieser Partie hast du ein Matt verpasst.','audit.overview.mate.sie':'In dieser Partie haben Sie ein Matt verpasst.','audit.overview.book':'Hier weicht die Partie von der Eröffnungslinie ab.','audit.overview.focus':'An dieser Stelle gab es eine stärkere Fortsetzung.',
+ 'audit.played':'Das war dein Zug in der Partie.','audit.played.sie':'Das war Ihr Zug in der Partie.','audit.missed.sie':'Damit haben Sie das Matt verpasst.','audit.capture':'Jetzt kann dein Gegner schlagen. Das Feld ist markiert.','audit.capture.sie':'Jetzt kann Ihr Gegner schlagen. Das Feld ist markiert.',
+ 'audit.check':'Jetzt droht ein Schach.','audit.mate':'Jetzt droht Matt!','audit.reply':'Darauf gibt es eine starke Antwort.',
+ 'audit.lost':'Vor deinem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.','audit.lost.sie':'Vor Ihrem Zug war diese Figur gedeckt. Jetzt fehlt die Deckung.','audit.back':'Du kannst zurückschlagen.','audit.back.sie':'Sie können zurückschlagen.',
+ 'why.fork':'Der bessere Zug greift mehrere Ziele auf einmal an.','open.good.castle':'Der bessere Zug bringt deinen König in Sicherheit.','open.good.castle.sie':'Der bessere Zug bringt Ihren König in Sicherheit.','open.good.develop':'Der bessere Zug bringt eine Figur ins Spiel.',
+ 'own.controls':'Von dort aus kontrollierst du ein wichtiges Feld in der Mitte.','own.controls.sie':'Von dort aus kontrollieren Sie ein wichtiges Feld in der Mitte.','an.great':'Stark! Damit bestrafst du den Fehler deines Gegners.','an.great.sie':'Stark! Damit bestrafen Sie den Fehler Ihres Gegners.',
+ 'an.book':'Hier verlässt du die Hauptvariante.','an.book.sie':'Hier verlassen Sie die Hauptvariante.','an.theory':'Die Theorie spielt hier anders. Lern die Fortsetzung im Repertoire oder im Katalog.','an.theory.sie':'Die Theorie spielt hier anders. Lernen Sie die Fortsetzung im Repertoire oder im Katalog.',
+ 'an.findbook':'Finde den Theoriezug.','an.findbook.sie':'Finden Sie den Theoriezug.','an.findmate':'Finde das Matt.','an.findmate.sie':'Finden Sie das Matt.','an.nobook':'Das ist nicht der Theoriezug. Versuch es noch einmal.','an.nobook.sie':'Das ist nicht der Theoriezug. Versuchen Sie es noch einmal.',
+ 'an.nobook2':'Das ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2.sie':'Das ist nicht der Theoriezug. Nehmen Sie einen Tipp.',
  'hi.gustav':'Ich glaube, ich würde diesen Zug spielen. Ganz sicher bin ich mir aber nie.','hi.erna':'Probier doch mal diesen Zug, Kind.','hi.theo':'Schau dir diesen Zug an.','hi.fridolin':'Na gut, ein Hinweis. Mehr gibt es nicht.'
 }
 // Läuft im Browser. Ergibt [Figur, Art, Text auf dem Bildschirm, Schlüssel]
@@ -53,6 +63,19 @@ function sammeln(){
   add(w,'talk','Lernpartie: Wenn dir ein Fehler passiert, halte ich an und du darfst zurücknehmen.')
   c.hi.forEach(t=>add(w,'talk',t,'hi.'+w))
  }
+ // Partieanalyse: dieselben Sätze bei jedem Trainer, Fridolin siezt
+ {const mine=trainingCoach
+  for(const c of COACHES){
+   trainingCoach=c;const w=c.id,sie=w==='fridolin',an=(t,k='')=>{const u=zAnrede(t);add(w,'analyse',u,k&&(u!==t?k+'.sie':k))}
+   for(const k of ['review.clear','audit.overview.mate','audit.overview.book','audit.overview.focus','audit.played','audit.missed','audit.compare','audit.checks','audit.guard','audit.capture','audit.check','audit.mate','audit.reply','audit.lost','audit.back','audit.prevent','why.fork','open.good.castle','open.good.develop','own.controls',
+    'mate.q','mate.r','mate.b','mate.n','mate.p','mate.two','mate.guard','mate.help','mate.pawns','mate.own','mate.pawnsrest','mate.ownrest','mate.all'])an(t0(k),k)
+   an('Stark! # bestraft den Fehler deines Gegners.','an.great');for(const x of ['klar besser','etwas besser','ausgeglichen','etwas schlechter','klar schlechter'])an(`Deine Stellung ist jetzt ${x}.`)
+   an('Hier verlässt du die Hauptvariante #.','an.book');an('Die Theorie spielt hier #. Lern die Fortsetzung im Repertoire oder Katalog.','an.theory')
+   an('Finde den Theoriezug (#).','an.findbook');an('Finde das Matt in #.','an.findmate');an('Finde den besten Zug.')
+   an('Das war dein Zug aus der Partie – such einen besseren.');an('# ist nicht der Theoriezug. Versuch es nochmal.','an.nobook');an('# ist nicht der Theoriezug. Nimm einen Tipp.','an.nobook2')
+   an('Dein Zug konnte nicht sicher geprüft werden – bitte nochmal.');an('Richtig! Der Gegner antwortet …');an('Und jetzt?')
+  }
+  trainingCoach=mine}
  // Minispiele erklärt der Trainer, den man gewählt hat
  for(const c of COACHES){
   const w=c.id,say=(k,art,o)=>{const t=t0(k,o);if(t!==k)add(w,art||'mini',t,k)},tip=t=>add(w,'mini',stT(['Tipp: ','Tip: '])+t)

@@ -26,7 +26,7 @@ Stand 24. Dezember 2026, in dieser Reihenfolge (René: „arbeite alles nach und
 | 5 | Auf echten Geräten ausprobieren: iPhone, Android, Tablet, Rechner | Partie, Aufgabe, Reise und Stimme laufen |
 | 6 | Neue Bilder und Text für den App Store | Aktuelle Ansichten statt der von 1.8x |
 | 9 | Wackligen Lichess-Test klären (einmal rot auf GitHub, nicht wiederholbar). Ein roter Test hält das Release an | Ursache gefunden oder zehn Läufe in Folge grün |
-| 10 | Rechte an den ElevenLabs-Aufnahmen: Bezahltarife erlauben die kommerzielle Nutzung, Beta-Funktionen nicht. Eleven v4 ist seit 28.09.2026 regulär veröffentlicht. Offen: Vertragen sich die Bedingungen mit der Weitergabe unter der AGPL? | René hat entschieden, der Lizenzhinweis zu den Aufnahmen steht im README |
+| 10 | Rechte an den ElevenLabs-Aufnahmen: Bezahltarife erlauben die kommerzielle Nutzung, Beta-Funktionen nicht. Eleven v4 ist seit 28.09.2026 regulär veröffentlicht. Vorschlag mit 1.89.0: Die Aufnahmen sind in der README von der AGPL ausgenommen | René hat entschieden, der Lizenzhinweis zu den Aufnahmen steht im README |
 
 Nach 2.0, von René am 24.12.2026 so entschieden:
 - Eigenständige, kostenlose App ohne Nextcloud. Reihenfolge: Windows und Android, dann Steam, iOS zuletzt. Grundlage ist eine Version ohne Server (Taktikaufgaben und Spielstand auf dem Gerät).

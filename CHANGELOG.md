@@ -1,6 +1,18 @@
 # Changelog
 
-## 1.89.0 – 2026-12-22
+## 1.89.0 – 2026-12-25
+
+**Das Wichtigste in Kürze.** Zuletzt veröffentlicht war 1.86.0, deshalb gehören 1.87.0 und 1.88.0 mit dazu.
+- „Heute“ zeigt alles, was an dem Tag dran ist, auf Karten zum Wischen.
+- Deine Trainer und Gegner sprechen: am Brett, in der Partieanalyse und beim Vorlesen der Reise (auf Deutsch).
+- Eigene Figuren und Bretter, Töne beim Ziehen, ein grünes Häkchen für richtige Züge.
+- „Deine Fehler“ sammelt Stellungen aus deinen Partien und erklärt in einfachen Worten, woran es lag.
+- 24 Minispiele, zwölf Bauernstrukturen, Lernpfad und über 600 zusätzliche Lernkarten.
+- Live gegen Lichess-Gegner spielen, Großmeisterpartien nachspielen.
+- Neue Geschichten kommen ohne App-Update.
+- Die Schachtrainer Engine läuft auf jedem üblichen Prozessor und mit HaRP.
+
+**Alle Änderungen**
 - „Heute“ zeigt jetzt alles, was du an dem Tag tun kannst: dein ganzes Training, angefangene Partien und Züge von Freunden, Rätsel, Revanchen, Tagesrätsel, Wochenziel, Aktionstage und dein Kapitel. Die Karten stehen in Reihen zum Wischen und zeigen die echte Stellung oder Figur. Antippen vergrößert eine Karte mit allen Einzelheiten. Nach einer Übung kommst du wieder nach „Heute“.
 - Weniger Fenster: Tagesziel, Wochenziel, Tagesrätsel, Rangliste, Rätsel von Freunden, Revanche und „Neu für dich“ öffnen kein eigenes Fenster mehr. Im Profil entfällt dafür der Block „Aufgaben“.
 - Ein Profil für alle: Du, Reisefiguren, nachgebaute Spieler, Großmeister und Trainer haben denselben Aufbau mit „Überblick“, „Partien“ und „Üben“. Der Überblick zeigt Vorschaukarten mit Stellung oder Zahl, Antippen öffnet alle Einzelheiten. Unter „Üben“ startest du direkt das passende Training, bei Gegnern zum Beispiel „Was spielt Lotte?“.
@@ -55,7 +67,7 @@
 - Die Elo erscheint erst nach der ersten gewerteten Partie. Über dem Brett und in der Sprechblase steht dieselbe Lehrperson. „Überspringen“ bricht auf dem Handy nicht mehr mitten im Wort um.
 - Reise: „Vorlesen“ spielt eine Szene Absatz für Absatz ab und hebt den gelesenen Absatz hervor. Hauptgeschichte, Winter-Saison, Narrenkalender und Prolog sind aufgenommen, mit eigenen Stimmen für den Erzähler, die Lehrpersonen und die sechs Gegner. Nur auf Deutsch, die Stimmen sind mit ElevenLabs erzeugt.
 - Irina erklärt, warum sie so jung aussieht: Im Turm gehen die Uhren anders.
-- Die Minispiele lesen ihre Einleitung vor.
+- Fünf Minispiele lesen ihre Einleitung vor.
 - Fridolin siezt dich jetzt überall.
 - Am Brett sieht man sofort, ob ein Zug stimmt: rotes Kreuz am Zielfeld bei einem falschen Zug, grünes Häkchen bei einem richtigen. Ist die Aufgabe gelöst, bleibt es stehen. Wer sie allein löst, bekommt Sterne.
 - Töne am Brett: Figuren setzen hörbar auf, und jede Schlag-Animation hat ihren eigenen Ton, vom Schnitt des Läufers über die Schritte der Bauernreihe bis zur Schockwelle des Königs. Abschalten kannst du sie in den Einstellungen und bei der Trainerwahl am Brett.
@@ -78,7 +90,7 @@
 - Behoben: „Profil“ und „Spielen“ öffneten sich mitten auf der Seite, wenn man vorher gescrollt hatte.
 - Nach einer Partie gegen einen Bot vergleicht die Ergebniskarte deine Eröffnung mit Partien von Großmeistern: bis zu welchem Zug du wie sie gespielt hast und was sie dort zogen, wo du abgebogen bist. Die passende Partie kannst du gleich nachspielen. Dafür müssen auf dem Server Großmeisterpartien geladen sein, das Verzeichnis dazu entsteht von selbst.
 - Während der Partie sagt dein Trainer höchstens zweimal etwas zu Großmeistern: dass sie deinen Zug auch gespielt haben und wann du ihren Weg verlässt. Welchen Zug sie wählten, steht erst auf der Ergebniskarte.
-- Neu unter „Trainieren“: Bauernstrukturen. Fünf typische Stellungsbilder mit Plänen für beide Seiten und, falls geladen, der Bilanz und je zwei Partien von Großmeistern. Die Ergebniskarte nennt die Struktur, die deine Partie geprägt hat.
+- Neu unter „Trainieren“: Bauernstrukturen. Zwölf typische Stellungsbilder mit Plänen für beide Seiten und, falls geladen, der Bilanz und je zwei Partien von Großmeistern. Die Ergebniskarte nennt die Struktur, die deine Partie geprägt hat.
 - Neu unter „Trainieren“: Lernpfad. Zu jeder Eröffnung deines Repertoires gehören eine Taktik, ein Plan fürs Mittelspiel und ein Endspiel. Sitzt eine Eröffnung, empfiehlt dir der Trainer, was darauf aufbaut.
 - Grundsätze aus deinen Fehlern: Nach einer Partie mit Trainer nennt er dir höchstens zwei Grundsätze, gegen die du klar verstoßen hast. Du übst sie an deiner eigenen Stellung und an einer neuen. Vor der nächsten Partie erinnert er dich daran, und nach drei Partien ohne denselben Fehler sagt er es dir auch.
 - „Trainieren“ ist nach Themen geordnet: Aus deinen Partien, Taktik, Eröffnung und Endspiel, Regeln und Denken. Freie Übungen stehen bei ihrem Thema, dazu „Übungspartien“ mit Vorgabe. Bisher folgte jede Reihe einer anderen Ordnung.
@@ -107,7 +119,7 @@
 - Wertest du Partien im Browser aus, merkt sich die App jetzt auch die Stellungen zum Üben, nicht nur die Anzahl der Fehler.
 - Neue Übungen „Angegriffene Figur retten“ aus bekannten Eröffnungen, bei denen jeder gute Rettungszug zählt.
 - Nach einem Fehler sagt der Trainer jetzt fast immer, woran es lag, zum Beispiel: „Nach Sd7 konnte dein Gegner zwei Figuren zugleich angreifen.“ Neu erkennt er auch Springer am Rand, liegen gelassene Freibauern und den König, der einen Freibauern nicht mehr einholt.
-- Zwölf Bauernstrukturen statt fünf, geordnet von leicht nach schwer: neu sind italienisches Zentrum, offene e-Linie, Bauernkette, Steinwall, festes Zentrum, Maroczy-Zange und Igel. Jede mit einem Plan für beide Seiten.
+- Die Bauernstrukturen sind von leicht nach schwer geordnet, vom italienischen Zentrum und der offenen e-Linie bis zu Maroczy-Zange und Igel.
 - Erklärungen nennen jetzt Figuren statt nur Felder, zum Beispiel „König auf h8, Dame auf d8“. Die Zusatzsätze zu den 22 Grundsätzen sind kürzer und einfacher.
 - Acht neue Minispiele „Rennen und Jagen“: Königslauf, Fang den König, Acht gegen einen, Schaf und Wolf und Zwei Jäger gegen Lotte, Ben, Mira und alle anderen. Allein knobelst du bei Um die Mauer, Alle an ihren Platz und Seitenwechsel.
 - Vier Knobelspiele zum Antippen: versteckte Figuren aufspüren, mit dem Springer jedes Feld besuchen, Figuren friedlich aufstellen und mit wenigen Figuren alles bewachen.
@@ -115,8 +127,7 @@
 - Auch Frostine, Pullunder-Paul, Gaukler Kasimir und Käpt’n Krummbein haben eine eigene Stimme.
 - Der Lernplan hat Vorrat für Monate: über 600 zusätzliche Lernkarten auf allen Stufen. Viel zu schwere Karten füllen den Plan nicht mehr, stattdessen wird vertieft oder wiederholt.
 - Vier neue Saison-Artikel aus dem Bauernhainer Boten: Der zwölfte Schlag (ab 29. Dezember), Frühjahrsputz (ab 20. März), Siebenschläfertag (ab 27. Juni) und Drachenfest (ab 5. Oktober). Jeder mit Zeitungsrätsel, Übung, Duell mit Sonderregel und eigenem Sticker.
-- Vor dem Vorlesen hörst du dort ein Geräusch zur Szene, zum Beispiel Wind, Bienen oder die Turmglocke.
-- Das Paket aus dem App Store bleibt klein, die Sprachaufnahmen kommen getrennt. Die Stimmen am Brett holt deine Nextcloud von selbst (etwa 15 MB). Die Geschichten zum Vorlesen lädst du mit einem Knopf in deinen persönlichen Einstellungen unter „Schachtrainer“ (etwa 19 MB), einmal für alle auf dieser Nextcloud. Übertragen werden dabei keine Daten über dich.
+- Das Paket aus dem App Store bleibt klein, die Sprachaufnahmen kommen getrennt. Die Stimmen am Brett holt deine Nextcloud von selbst (etwa 19 MB). Die Geschichten zum Vorlesen lädst du mit einem Knopf in deinen persönlichen Einstellungen unter „Schachtrainer“ (etwa 20 MB), einmal für alle auf dieser Nextcloud. Übertragen werden dabei keine Daten über dich.
 - Neue Geschichten kommen ab jetzt ohne App-Update: In deinen persönlichen Einstellungen steht unter „Neue Geschichten“, was es gibt. Einer lädt sie mit einem Tipp, danach haben sie alle auf dieser Nextcloud, mit Bildern, Duell und Sticker. Deine Nextcloud prüft vorher, ob die Geschichte wirklich vom Entwickler kommt.
 - Schachtrainer Engine: Maia läuft jetzt auf jedem üblichen Prozessor von Intel und AMD. Bisher stürzte es auf vielen Servern ab, und unbemerkt spielte Stockfish. Läuft Maia einmal nicht, sagt es die Engine jetzt.
 - Schachtrainer Engine in Nextcloud: Deine Partien werden auch im Hintergrund ausgewertet. Bisher wurde das abgelehnt, weil dabei niemand angemeldet ist.
@@ -124,6 +135,8 @@
 - Profil: „Das hast du geschafft“ ist auf dem Handy kompakter. Bild, Spruch und Karte passen zusammen auf einen Bildschirm. Die nächste Aufgabe steht jetzt als erste Karte unter „Üben“ statt mitten im Profil.
 - Partieanalyse: Alle Knöpfe stehen an einer Stelle direkt unter dem Brett, und keiner führt mehr doppelt zum selben Ziel. „Üben“ nennt die Zahl der Stellungen, die KI-Erklärung findest du im Chat.
 - Partieanalyse: Der Pfeil oben führt dorthin zurück, wo du herkamst, also in „Meine Partien“ oder in das Profil. „Spielkonto verbinden“ führt zurück ins Profil.
+- Partieanalyse: Dein Trainer spricht jetzt auch unter dem Analysebrett. Er liest den Überblick, die Erklärung zu deinen Fehlern und starken Zügen und die Texte beim Üben vor (auf Deutsch). Blätterst du nur durch, schweigt er. Der Schalter ist derselbe wie für die Stimmen am Brett.
+- Partieanalyse: Fridolin siezt dich jetzt auch hier.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
