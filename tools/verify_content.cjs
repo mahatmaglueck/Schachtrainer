@@ -3,8 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{spa
 const assert=require('node:assert/strict')
 const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8')
 function bank(file,name){
- const s=read('src/app/'+file+'.js'),start=s.indexOf('const '+name+'=')+name.length+7
- const open=s[start],end=name==='ENDG'?s.indexOf('];',start)-1:s.indexOf('\n'+(open==='['?']':'}'),start)
+ const s=read('src/app/'+file+'.js'),m=new RegExp('const '+name+' ?= ?').exec(s),start=m.index+m[0].length
+ const open=s[start],end=s.indexOf('\n'+(open==='['?']':'}'),start)
  return vm.runInNewContext('('+s.slice(start,end+2)+')',{}, {timeout:1000})
 }
 function move(g,u){

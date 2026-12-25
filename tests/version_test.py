@@ -9,6 +9,6 @@ top=re.search(r'^## ([0-9][^ ]*)',(R/'CHANGELOG.md').read_text(),re.M).group(1)
 bad=[f'{n}={v}' for n,v in (('engine/appinfo version',ev),('image-tag',tag),('CHANGELOG',top)) if v!=app]
 # Meldungen aus der App nennen die Version, beim Bauen aus info.xml eingesetzt
 js=(R/'js/st-app.js').read_text()
-if '__APPVERSION__' in js or f"version:'{app}'" not in js:bad.append('js/st-app.js nennt eine andere Version')
+if '__APPVERSION__' in js or not re.search(rf"version:\s*'{re.escape(app)}'",js):bad.append('js/st-app.js nennt eine andere Version')
 if bad:sys.exit(f'Version {app} in appinfo/info.xml, abweichend: '+', '.join(bad))
 print(f'Version {app} einheitlich')

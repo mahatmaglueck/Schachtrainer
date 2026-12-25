@@ -40,6 +40,8 @@ jobs:
         run: python3 tests/learning_i18n_test.py
       - name: Testwerkzeuge
         run: npm ci --prefix tests --ignore-scripts --no-audit --no-fund
+      - name: Code einheitlich formatiert
+        run: npm --prefix tests run format:check
       - name: Taktikdaten und Installationsablauf
         run: |
           node tests/puzzles.cjs

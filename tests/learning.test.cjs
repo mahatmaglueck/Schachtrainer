@@ -207,14 +207,14 @@ test('Notation: Feld und Zug auf Deutsch und Englisch, Unsinn wird abgelehnt',()
 test('Nachprüfen: Endspiel exakt, sonst länger rechnen, kurzes Matt bleibt, Ausfall pausiert',async()=>{
  const {Chess}=require('../src/vendor/chess.js'),G=require('./tb-fixture.json')
  const code=fs.readFileSync(require.resolve('../src/app/20-partie-import-engine.js'),'utf8')
- const part=(a,b)=>code.slice(code.indexOf(a),code.indexOf(b))
+ const at=x=>{const i=code.indexOf(x);assert.ok(i>=0,'nicht gefunden: '+x);return i},part=(a,b)=>code.slice(at(a),at(b))
  const g=new Chess(),fens=[g.fen()];G.uci.forEach(u=>{g.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]});fens.push(g.fen())})
  const OTHER='a1a2',move=G.uci[G.i]
  const run=async({answer,before={cp:600,mate:null},calm=false,tb=true})=>{
   const urls=[],ctx={Map,AbortSignal,Date,encodeURIComponent,window:{__NC:{tb}},long:0,
    evalPos:async f=>{ctx.long++;return calm?{cp:0,mate:null,best:'h1h2',pv:[],depth:20,src:'S'}:ev0[fens.indexOf(f)]},
    fetch:async u=>{urls.push(u);if(!answer)throw Error('503');return{ok:true,json:async()=>answer}}}
-  vm.createContext(ctx);vm.runInContext(part('const WC=','const fmtEval=')+part('const isMateFor=','/* ---- Nachprüfen')+part('const TB=','/* ---- Klassifizierung')+';this.WC=WC;this.TB=TB;this.anRecheck=anRecheck',ctx)
+  vm.createContext(ctx);vm.runInContext(part('const WC =','const fmtEval =')+part('const isMateFor =','/* ---- Nachprüfen')+part('const TB =','/* ---- Klassifizierung')+';this.WC=WC;this.TB=TB;this.anRecheck=anRecheck',ctx)
   const ev0=fens.map((_,i)=>({cp:0,mate:null,pv:[],depth:9,src:'S',best:'h1h2',...(i===G.i?{...before,best:OTHER}:i===G.i+1?{cp:-100}:{})})),ev=[...ev0]
   await ctx.anRecheck({fens,uci:G.uci,ev,own:i=>i%2===0,ms:900})
   return{a:ev[G.i],b:ev[G.i+1],drop:ctx.WC(ev[G.i])-ctx.WC(ev[G.i+1]),urls,ctx}

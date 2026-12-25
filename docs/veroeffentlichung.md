@@ -52,16 +52,20 @@ in `src/` nachzubauen. Deshalb: direkt im Repository arbeiten.
 7. **Freischaltung:** Wer Navigation oder Reiter ändert, passt die Selektoren in `STG_EL`
    (`src/app/39-held-stufen.js`) und den Rundgang im Prolog an.
 8. **Datenbank:** Änderungen nur über neue Dateien in `lib/Migration/`. Bestehende Migrationen nie ändern.
+9. **Format:** Prettier setzt den Code in `src/app/`, eine Anweisung je Zeile (`.prettierrc.json`). Vor dem Bauen
+   `npm --prefix tests run format` ausführen, die Prüfung auf GitHub vergleicht. Die Szenen in `30-held-basis.js` und
+   das erzeugte `52b-offen-daten.js` sind ausgenommen.
 
 ## 4. Prüfen vor jedem Push
 
 ```bash
+npm ci --prefix tests --ignore-scripts && npm --prefix tests run format:check
 python3 src/build.py && git status --short          # nach dem Bauen darf nichts Unerwartetes geändert sein
 python3 tests/design_test.py
 python3 tests/i18n_test.py
 python3 tests/learning_i18n_test.py
 node --test tests/learning.test.cjs
-npm ci --prefix tests --ignore-scripts && node tests/learning-dom.cjs
+node tests/learning-dom.cjs
 node tests/puzzles.cjs
 node tests/engine.test.js
 bash tests/install.sh
