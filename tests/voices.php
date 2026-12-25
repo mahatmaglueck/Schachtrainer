@@ -82,6 +82,21 @@ namespace {
     check([$j['board']['state'], $j['stories']['state'], $j['board']['count'], $j['stories']['count']] === ['ready', 'ready', 2, 2] && !isset($j['error']), 'Verwaltung lädt alles');
     $app->dirs = []; $http->files = []; check(str_contains($c->load()->data['error'], 'unvollständig'), 'Fehler wird genannt');
 
+    // Andere Sprachen: eigene Teile, geladen erst, wenn jemand die App so öffnet. Deutsch bleibt unberührt.
+    $app->dirs = []; $cfg->v = []; [$bd, $gd] = $release(['ben-k1234abcd' => ['0123456789', 'b1']], ['dorf1-1' => ['CCC', 'a2']], '2.1.0');
+    [$eb, $ebd] = part('brett-en', ['ben-k1234abcd' => ['english', 'x1']], '0'); [$eg, $egd] = part('geschichten-en', ['dorf1-1' => ['story', 'x2']], '0');
+    file_put_contents("$root/data/stimmen-en.json", json_encode(['brett' => $ebd, 'geschichten' => $egd])); $http->files += [$ebd['url'] => $eb, $egd['url'] => $eg]; $http->asked = [];
+    check($order->languages() === ['de'] && $c->stories('en')->data['state'] === 'missing' && $c->stories('fr')->data['state'] === 'none' && $c->stories('../x')->data['state'] === 'missing', 'vor dem Öffnen');
+    $order->seen('en'); $w = $cfg->v; $time->now += 60; $order->seen('en'); check(isset($w['voices_langs']) && $cfg->v === $w, 'höchstens einmal am Tag geschrieben');
+    $order->seen('../'); check($order->languages() === ['en'], 'nur benutzte Sprachen'); $job->go();
+    check($http->asked === [$ebd['url']] && $v->list('en') === ['ben-k1234abcd' => 'x1'] && $v->list() === [] && $v->list('fr') === [], 'nur Englisch geladen');
+    check($c->play('ben-k1234abcd', 'en')->data === 'english' && $c->play('ben-k1234abcd')->status === 404 && $c->play('ben-k1234abcd', '../')->status === 404, 'Ausliefern je Sprache');
+    $order->seen('de'); $c->askStories('en'); $job->go();
+    check($v->list('en') === ['ben-k1234abcd' => 'x1', 'dorf1-1' => 'x2'] && count($v->list()) === 2 && $c->play('ben-k1234abcd')->data === '0123456789' && $c->play('dorf1-1', 'en')->data === 'story', 'zwei Sprachen nebeneinander');
+    check($c->status()->data['board'] === ['state' => 'ready', 'count' => 2, 'mb' => 0], 'Verwaltung zählt alle Sprachen');
+    $order->seen('fr'); check($c->status()->data['board']['state'] === 'ready' && $order->due() === [], 'Sprache ohne Aufnahmen stört nicht');
+    $time->now += 91 * 86400; check($order->languages() === ['de'], 'nach drei Monaten vergessen'); unlink("$root/data/stimmen-en.json"); $app->dirs = []; $cfg->v = [];
+
     // Nur vom eigenen Release, nur stimmige Verzeichnisse
     foreach ([['url' => 'https://example.org/x.bin'], ['sha256' => 'x'], ['bytes' => 2], ['index' => ['../x' => [0, 1, 'a']]], ['index' => []]] as $bad) {
         check(Depot::valid($bad + $bd) === null, 'ungültig: ' . key($bad));

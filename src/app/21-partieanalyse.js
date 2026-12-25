@@ -210,9 +210,7 @@ function autoComment(k) {
       label: 'Theorie',
       kurz: `Hier verlässt du die Hauptvariante ${L.name}.`,
       besser: theoryLine(k, 3),
-      warum: ex
-        ? `Der Theoriezug: ${ex}`
-        : `Die Theorie spielt hier: ${sanNum(GV.fens[k], [L.san[k]])}. Lern die Fortsetzung im Repertoire oder Katalog.`,
+      warum: ex ? `Der Theoriezug: ${ex}` : T('vl.theorie', { m: sanNum(GV.fens[k], [L.san[k]]) }) + ' ' + T('vl.lern'),
     };
   }
   if (isErr(k)) return reviewLesson(k);
@@ -223,21 +221,13 @@ function autoComment(k) {
     played = sanNum(fen, [GV.san[k]]);
   const ev = x => {
     const v = pov(x, me);
-    return v > 0.6
-      ? 'klar besser'
-      : v > 0.2
-        ? 'etwas besser'
-        : v > -0.2
-          ? 'ausgeglichen'
-          : v > -0.6
-            ? 'etwas schlechter'
-            : 'klar schlechter';
+    return v > 0.6 ? 'pp' : v > 0.2 ? 'p' : v > -0.2 ? 'o' : v > -0.6 ? 'm' : 'mm';
   };
   if (kd == 'great')
     return {
-      kurz: `Stark: ${played}. Damit bestrafst du den Fehler deines Gegners.`,
+      kurz: T('vl.stark', { m: played }) + ' ' + T('vl.strafe'),
       besser: '',
-      warum: `Deine Stellung ist jetzt ${ev(b)}.`,
+      warum: T('vl.stand.' + ev(b)),
     };
   return { kurz: kd == 'best' ? `${played} ist der beste Zug.` : `${played} ist solide.`, besser: '', warum: '' };
 }

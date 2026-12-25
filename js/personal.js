@@ -69,7 +69,7 @@
 		if (j.state === 'loading') storyTimer = setTimeout(storyLoad, 15000)
 	}
 	const storyLoad = async (options) => {
-		try { storyShow(await api('/api/voices/stories', options)) } catch (e) {
+		try { storyShow(await api('/api/voices/stories?lang=' + lang, options)) } catch (e) {
 			$('stp-stories-load').disabled = false
 			$('stp-stories-state').textContent = 'Der Stand lässt sich gerade nicht abrufen.'
 		}

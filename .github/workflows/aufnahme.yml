@@ -2,6 +2,8 @@
 # Nimmt die Sprechliste mit ElevenLabs auf. Startet nur von Hand (Actions → Aufnahme → Run workflow)
 # und legt das Ergebnis auf einen eigenen Zweig „aufnahme-…“, nie direkt auf main.
 # Braucht das Repository-Geheimnis ELEVENLABS_API_KEY.
+# Andere Sprachen (Feld „sprachen“): Die Aufnahmen kommen als Entwurf zum Release „stimmen“, auf den Zweig nur ihr Verzeichnis und ein paar Hörproben.
+# Sichtbar wird der Entwurf mit dem nächsten Release der App (release.yml).
 name: Aufnahme
 on:
   workflow_dispatch:
@@ -17,6 +19,15 @@ on:
         description: 'Vorhandene Aufnahmen dieser Absätze ersetzen'
         type: boolean
         default: false
+      sprachen:
+        description: 'Andere Sprachen, durch Leerzeichen getrennt (en fr …). Leer = Deutsch'
+        default: ''
+      nur:
+        description: 'Nur bei anderen Sprachen: Stimmen, z. B. erna,gegner,reise. Leer = alle'
+        default: ''
+      max:
+        description: 'Nur bei anderen Sprachen: höchstens so viele Zeichen je Sprache, 0 = ohne Grenze'
+        default: '0'
 permissions:
   contents: write
 concurrency:
@@ -25,10 +36,11 @@ jobs:
   aufnahme:
     name: Stimmen aufnehmen
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
       - name: Aufnehmen
+        if: inputs.sprachen == ''
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           WAS: ${{ inputs.was }}
@@ -39,7 +51,7 @@ jobs:
           python3 tools/stimmen/aufnehmen.py $LOS $NEU $WAS
       # Auch nach einem Abbruch sichern, was schon bezahlt ist
       - name: Auf eigenen Zweig legen
-        if: ${{ !cancelled() && inputs.los }}
+        if: ${{ !cancelled() && inputs.los && inputs.sprachen == '' }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -49,3 +61,41 @@ jobs:
           git commit -m "Aufnahmen für die Reise"
           git push origin HEAD
           echo "Zweig aufnahme-${{ github.run_id }} ist fertig." >> "$GITHUB_STEP_SUMMARY"
+      # Jede fertige Sprache wird gleich gesichert. Erst die Aufnahmen, dann das Verzeichnis: So nennt es nie etwas, das fehlt.
+      - name: Andere Sprachen
+        if: inputs.sprachen != ''
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          SPRACHEN: ${{ inputs.sprachen }}
+          LOS: ${{ inputs.los && '--los' || '' }}
+          NUR: ${{ inputs.nur }}
+          MAX: ${{ inputs.max }}
+          ZWEIG: aufnahme-${{ github.run_id }}
+        run: |
+          set -f
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir build
+          ende=0
+          for s in $SPRACHEN; do
+            [[ "$s" =~ ^[a-z]{2}$ ]] || { echo "Keine Sprache: $s"; exit 1; }
+            v="data/stimmen-$s.json"
+            if [ -n "$LOS" ]; then
+              gh release view stimmen >/dev/null 2>&1 || gh release create stimmen --draft --target main --latest=false \
+                --title "Stimmen in anderen Sprachen" --notes "Aufnahmen für Trainer, Gegner und Geschichten. Jede Nextcloud mit dem Schachtrainer holt sie von selbst, hier gibt es nichts von Hand herunterzuladen."
+              if [ -f "$v" ]; then
+                for f in $(python3 -c "import json,sys;print(*[p['url'].rsplit('/',1)[1] for p in json.load(open(sys.argv[1])).values()])" "$v"); do gh release download stimmen -D build -p "$f"; done
+              fi
+            fi
+            ls build > vorher.txt || true
+            python3 tools/stimmen/sprache.py "$s" $LOS --nur "$NUR" --max "$MAX" --ordner build || ende=$?
+            if [ -n "$LOS" ] && [ -f "$v" ]; then
+              for f in $(ls build | grep -vxFf vorher.txt); do gh release upload stimmen "build/$f" --clobber; done
+              python3 tools/stimmen/proben.py "$s" build hoerprobe
+              git switch -q "$ZWEIG" 2>/dev/null || git switch -q -c "$ZWEIG"
+              git add "$v" hoerprobe
+              git diff --cached --quiet || { git commit -q -m "Stimmen: $s"; git push -q origin HEAD; }
+            fi
+            [ "$ende" = 0 ] || exit "$ende"
+          done

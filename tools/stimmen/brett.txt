@@ -8940,9 +8940,15 @@ gustav: Schachmatt!
 zeigt: Der Bauer auf # deckt #.
 gustav: Der Bauer deckt das Feld.
 
+[gustav-k20a74a32]
+gustav: Was passiert nach deinem Schlag?
+
 [gustav-k6f7c29e7]
 zeigt: Der Bauer auf # greift # an.
 gustav: Der Bauer greift an.
+
+[gustav-k7b86cc58]
+gustav: Was passiert nach deinem Zug?
 
 [gustav-kb8c26d03]
 zeigt: Der Springer auf # deckt #.
@@ -8984,12 +8990,6 @@ gustav: Der König deckt das Feld.
 zeigt: Der König auf # greift # an.
 gustav: Der König greift an.
 
-[gustav-k20a74a32]
-gustav: Was passiert nach deinem Schlag?
-
-[gustav-k7b86cc58]
-gustav: Was passiert nach deinem Zug?
-
 [gustav-k8b516775]
 zeigt: Die Figur auf # ist ungedeckt.
 gustav: Die Figur ist ungedeckt.
@@ -9000,6 +9000,9 @@ gustav: Niemand kann zurückschlagen.
 [gustav-kccf78c63]
 zeigt: Denk an deine Partie gegen #.
 gustav: Denk an deine letzte Partie.
+
+[gustav-kfaf13cd6]
+gustav: Siehst du es jetzt vorher?
 
 [gustav-kfa81ff72]
 zeigt: Mit # hatte dein Gegner schon etwas vor.
@@ -9080,9 +9083,6 @@ gustav: Dein Freibauer hätte laufen können.
 [gustav-k1f79021b]
 zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
 gustav: Dein König holt den gegnerischen Freibauern nicht mehr ein.
-
-[gustav-kfaf13cd6]
-gustav: Siehst du es jetzt vorher?
 
 [gustav-kd53f0cf0]
 gustav: Ausgangsstellung – Weiß ist am Zug.
@@ -10235,9 +10235,15 @@ erna: Schachmatt!
 zeigt: Der Bauer auf # deckt #.
 erna: Der Bauer deckt das Feld.
 
+[erna-k48c9a378]
+erna: Was passiert nach deinem Schlag?
+
 [erna-kcc234d39]
 zeigt: Der Bauer auf # greift # an.
 erna: Der Bauer greift an.
+
+[erna-k5800e05e]
+erna: Was passiert nach deinem Zug?
 
 [erna-k07d87425]
 zeigt: Der Springer auf # deckt #.
@@ -10279,12 +10285,6 @@ erna: Der König deckt das Feld.
 zeigt: Der König auf # greift # an.
 erna: Der König greift an.
 
-[erna-k48c9a378]
-erna: Was passiert nach deinem Schlag?
-
-[erna-k5800e05e]
-erna: Was passiert nach deinem Zug?
-
 [erna-kf4b4e30f]
 zeigt: Die Figur auf # ist ungedeckt.
 erna: Die Figur ist ungedeckt.
@@ -10295,6 +10295,9 @@ erna: Niemand kann zurückschlagen.
 [erna-k9f776355]
 zeigt: Denk an deine Partie gegen #.
 erna: Denk an deine letzte Partie.
+
+[erna-kd0e9b73c]
+erna: Siehst du es jetzt vorher?
 
 [erna-kbb7fa6e0]
 zeigt: Mit # hatte dein Gegner schon etwas vor.
@@ -10375,9 +10378,6 @@ erna: Dein Freibauer hätte laufen können.
 [erna-k8420a915]
 zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
 erna: Dein König holt den gegnerischen Freibauern nicht mehr ein.
-
-[erna-kd0e9b73c]
-erna: Siehst du es jetzt vorher?
 
 [erna-k99bc5662]
 erna: Ausgangsstellung – Weiß ist am Zug.
@@ -11530,9 +11530,15 @@ theo: Schachmatt!
 zeigt: Der Bauer auf # deckt #.
 theo: Der Bauer deckt das Feld.
 
+[theo-ka87cccfa]
+theo: Was passiert nach deinem Schlag?
+
 [theo-k611644ef]
 zeigt: Der Bauer auf # greift # an.
 theo: Der Bauer greift an.
+
+[theo-k849287c0]
+theo: Was passiert nach deinem Zug?
 
 [theo-kd422594b]
 zeigt: Der Springer auf # deckt #.
@@ -11574,12 +11580,6 @@ theo: Der König deckt das Feld.
 zeigt: Der König auf # greift # an.
 theo: Der König greift an.
 
-[theo-ka87cccfa]
-theo: Was passiert nach deinem Schlag?
-
-[theo-k849287c0]
-theo: Was passiert nach deinem Zug?
-
 [theo-kdba5822d]
 zeigt: Die Figur auf # ist ungedeckt.
 theo: Die Figur ist ungedeckt.
@@ -11590,6 +11590,9 @@ theo: Niemand kann zurückschlagen.
 [theo-k3c4153ab]
 zeigt: Denk an deine Partie gegen #.
 theo: Denk an deine letzte Partie.
+
+[theo-kcfb398de]
+theo: Siehst du es jetzt vorher?
 
 [theo-k8b7254da]
 zeigt: Mit # hatte dein Gegner schon etwas vor.
@@ -11670,9 +11673,6 @@ theo: Dein Freibauer hätte laufen können.
 [theo-kef4da453]
 zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
 theo: Dein König holt den gegnerischen Freibauern nicht mehr ein.
-
-[theo-kcfb398de]
-theo: Siehst du es jetzt vorher?
 
 [theo-k8cb67d28]
 theo: Ausgangsstellung – Weiß ist am Zug.
@@ -12825,9 +12825,15 @@ fridolin: Schachmatt!
 zeigt: Der Bauer auf # deckt #.
 fridolin: Der Bauer deckt das Feld.
 
+[fridolin-k66b32384]
+fridolin: Was passiert nach Ihrem Schlag?
+
 [fridolin-k22aa013c]
 zeigt: Der Bauer auf # greift # an.
 fridolin: Der Bauer greift an.
+
+[fridolin-k808fa732]
+fridolin: Was passiert nach Ihrem Zug?
 
 [fridolin-k64819bf2]
 zeigt: Der Springer auf # deckt #.
@@ -12869,12 +12875,6 @@ fridolin: Der König deckt das Feld.
 zeigt: Der König auf # greift # an.
 fridolin: Der König greift an.
 
-[fridolin-k66b32384]
-fridolin: Was passiert nach Ihrem Schlag?
-
-[fridolin-k808fa732]
-fridolin: Was passiert nach Ihrem Zug?
-
 [fridolin-kc975092a]
 zeigt: Die Figur auf # ist ungedeckt.
 fridolin: Die Figur ist ungedeckt.
@@ -12885,6 +12885,9 @@ fridolin: Niemand kann zurückschlagen.
 [fridolin-kf39fe8f3]
 zeigt: Denken Sie an Ihre Partie gegen #.
 fridolin: Denken Sie an Ihre letzte Partie.
+
+[fridolin-kafcaf906]
+fridolin: Sehen Sie es jetzt vorher?
 
 [fridolin-k2ad23376]
 zeigt: Mit # hatte Ihr Gegner schon etwas vor.
@@ -12965,9 +12968,6 @@ fridolin: Ihr Freibauer hätte laufen können.
 [fridolin-kba0dfca5]
 zeigt: Nach # holt Ihr König den gegnerischen Freibauern nicht mehr ein.
 fridolin: Ihr König holt den gegnerischen Freibauern nicht mehr ein.
-
-[fridolin-kafcaf906]
-fridolin: Sehen Sie es jetzt vorher?
 
 [fridolin-k3cd25133]
 fridolin: Ausgangsstellung – Weiß ist am Zug.
@@ -14123,9 +14123,15 @@ irina: Schach!
 zeigt: Der Bauer auf # deckt #.
 irina: Der Bauer deckt das Feld.
 
+[irina-kbdd15ccd]
+irina: Was passiert nach deinem Schlag?
+
 [irina-k4e904264]
 zeigt: Der Bauer auf # greift # an.
 irina: Der Bauer greift an.
+
+[irina-k0aa1de8d]
+irina: Was passiert nach deinem Zug?
 
 [irina-k2c9698fa]
 zeigt: Der Springer auf # deckt #.
@@ -14167,12 +14173,6 @@ irina: Der König deckt das Feld.
 zeigt: Der König auf # greift # an.
 irina: Der König greift an.
 
-[irina-kbdd15ccd]
-irina: Was passiert nach deinem Schlag?
-
-[irina-k0aa1de8d]
-irina: Was passiert nach deinem Zug?
-
 [irina-k6d7f63e2]
 zeigt: Die Figur auf # ist ungedeckt.
 irina: Die Figur ist ungedeckt.
@@ -14183,6 +14183,9 @@ irina: Niemand kann zurückschlagen.
 [irina-k9b806022]
 zeigt: Denk an deine Partie gegen #.
 irina: Denk an deine letzte Partie.
+
+[irina-keaf3aa1d]
+irina: Siehst du es jetzt vorher?
 
 [irina-kb3bc4961]
 zeigt: Mit # hatte dein Gegner schon etwas vor.
@@ -14263,9 +14266,6 @@ irina: Dein Freibauer hätte laufen können.
 [irina-k3d324c56]
 zeigt: Nach # holt dein König den gegnerischen Freibauern nicht mehr ein.
 irina: Dein König holt den gegnerischen Freibauern nicht mehr ein.
-
-[irina-keaf3aa1d]
-irina: Siehst du es jetzt vorher?
 
 [irina-kc3d28d6b]
 irina: Ausgangsstellung – Weiß ist am Zug.

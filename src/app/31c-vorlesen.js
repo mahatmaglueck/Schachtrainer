@@ -2,12 +2,14 @@
    Spielt die fertigen Aufnahmen einer Szene Absatz für Absatz (audio/de/, erzeugt von tools/stimmen/).
    VL_FILES ist audio/de/aufnahmen.json, geliefert vom PageController: Absatz → Prüfsumme. Nicht Teil des gebauten
    Codes, damit neue Aufnahmen keinen anderen Pull-Request stören. src/build.py streicht veraltete Einträge.
-   Der Knopf erscheint nur auf Deutsch und nur, wenn die ganze Szene aufgenommen ist. Startet nie von selbst.
+   Jede Sprache hat eigene Aufnahmen (VL_LANG sagt, zu welcher diese gehören). Der Knopf erscheint nur, wenn die ganze Szene aufgenommen ist. Startet nie von selbst.
    Abschnitte tragen data-vl, der Knopf data-vlplay. Wird die Karte neu gezeichnet, läuft der Ton weiter. */
-const VL_FILES = window.__NC?.voices || {};
+const VL_LANG = window.__NC?.voiceLang || 'de',
+  VL_FILES = (VL_LANG === LANG && window.__NC?.voices) || {};
 // Aufnahmen nachgeladener Geschichten liegen bei ihrer Geschichte: Absatz → Ordner
 const VL_DIR = {};
-const vlSrc = id => (VL_DIR[id] || window.__NC.audio) + id + '.mp3?v=' + VL_FILES[id];
+const vlSrc = id =>
+  (VL_DIR[id] || window.__NC.audio) + id + '.mp3?v=' + VL_FILES[id] + (LANG === 'de' || VL_DIR[id] ? '' : '&l=' + LANG);
 const VL_END = { out: 'out', outLose: 'lose', outOther: 'other' };
 const VL = { au: null, k: null, id: null };
 function vlOutcome(s, result) {
@@ -45,7 +47,7 @@ function vlButton(k) {
               'say',
             ].map(x => k + '-' + x)
           : [];
-  if (!HJ_DE() || !window.__NC?.audio || !ids.length) return '';
+  if (VL_LANG !== LANG || !window.__NC?.audio || !ids.length) return '';
   if (ids.every(id => VL_FILES[id])) return `<button type="button" class="btn vlBtn" data-vlplay="${k}"></button>`;
   // Aufnahmen noch nicht auf dem Server: sagen, wo man sie lädt
   const state = s?.pack ? 'none' : window.__NC.stories;
@@ -154,7 +156,9 @@ function vlBind(el) {
    Nummern (vlPick). Alles andere erkennt die App am Text der Sprechblase: Figur und Satz ergeben den Namen der Aufnahme.
    Felder, Züge und Zahlen zählen dabei als Lücke „#“, der Name des Spielers fällt weg. Die Aufnahme sagt solche Sätze
    ohne Feld, zu lesen ist es weiterhin. Gibt es keine Aufnahme, bleibt der Satz Text. */
-const vlCoachCan = () => HJ_DE() && !!window.__NC?.audio && COACHES.every(c => VL_FILES[c.id + '-pr1']);
+// In manchen Sprachen sind nicht alle Trainer aufgenommen. Wer keine Stimme hat, bleibt Text.
+const vlVoiced = () => COACHES.find(c => VL_FILES[c.id + '-pr1']),
+  vlCoachCan = () => VL_LANG === LANG && !!window.__NC?.audio && !!vlVoiced();
 // Von Anfang an eingeschaltet, abschalten nur in den persönlichen Einstellungen (ui.voices). Wer dort die Töne am Brett abgestellt und zu den
 // Stimmen nichts gewählt hat, will Ruhe: Dann schweigen auch sie.
 const vlCoachOn = () => {
@@ -166,9 +170,38 @@ const vlWho = id =>
   ({ turm: 'turmalin', frost: 'frostine', kasi: 'kasimir', kapt: 'krummbein' })[id] || id.replace(/^ex_/, '');
 // Spielername und Gegnernamen kennt die Aufnahme nicht: Der eine fällt weg, die anderen sind eine Lücke.
 const vlEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// Figurenbuchstaben der eigenen Sprache, der längste zuerst („Кр“ vor „К“). PL steht in 01-sprachen.js.
+const VL_L =
+  '(?:' +
+  Object.values(PL)
+    .sort((a, b) => b.length - a.length)
+    .join('|') +
+  ')';
+const VL_ZUG = new RegExp(`O-O(-O)?[+#]?|(?<!\\w)${VL_L}?[a-h]?[1-8]?x?[a-h][1-8](=${VL_L})?[+#]?|\\d+`, 'g');
+// Chinesisch und Japanisch schreiben nach dem Punkt kein Leerzeichen.
+const VL_ENG = LANG === 'zh' || LANG === 'ja',
+  vlDicht = t => {
+    t = t.replace(/[\s·]+/g, ' ').trim();
+    return VL_ENG ? t.replace(/(?<=[。！？…]) /g, '') : t;
+  };
+// Texte, in deren Lücken Wörter stehen: Figuren, Namen, Eröffnungen. Auf Deutsch stehen dafür feste Muster in vlNorm.
+const VL_LUECKE =
+  LANG === 'de'
+    ? []
+    : ['kn.suche.r', 'kn.frieden.r', 'kn.wache.r', 'audit.lost', 'why.fork', 'na.bridge']
+        .map(k => T(k).split(/ ?\{s\}/)[0])
+        .concat(['Hier verlässt du die Hauptvariante {0}.', 'Finde den Theoriezug ({0}).'].map(trRaw))
+        .map(t => {
+          const a = t.split(/\{\w+\}/);
+          return [new RegExp(a.map(vlEsc).join('.+?')), a.join('#')];
+        });
 function vlNorm(t) {
-  for (const n of CHARS.map(c => c.n).sort((a, b) => b.length - a.length))
-    t = t.replace(new RegExp('(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
+  if (VL_ENG) t = vlDicht(t);
+  for (const [re, to] of VL_LUECKE) t = t.replace(re, () => to);
+  // Ohne Leerzeichen lässt sich nicht erkennen, wo ein Name aufhört. Einzelne Zeichen sind dort zu häufig, um Namen zu sein.
+  for (const n of CHARS.flatMap(c => [c.n, TRX.raw.get(c.n) || c.n]).sort((a, b) => b.length - a.length))
+    if (!VL_ENG || n.length > 1)
+      t = t.replace(new RegExp(VL_ENG ? vlEsc(n) : '(?<!\\p{L})' + vlEsc(n) + '(?!\\p{L})', 'gu'), '#');
   t = t
     .replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./, '$1: #.')
     .replace(/(die Hauptvariante) [^.]+\./, '$1 #.')
@@ -177,11 +210,12 @@ function vlNorm(t) {
   t = t
     .replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/, '$1 # $2')
     .replace(/(Denk an deine Partie gegen|Denken Sie an Ihre Partie gegen) .+?\.(?=\s|$)/, '$1 #.');
-  return t
-    .replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g, '#')
-    .replace(/[\s·]+/g, ' ')
-    .replace(/#(?:\.|…) ?#/g, '#')
-    .trim();
+  return vlDicht(
+    t
+      .replace(VL_ZUG, '#')
+      .replace(/[\s·]+/g, ' ')
+      .replace(/#(?:\.|…) ?#/g, '#'),
+  );
 }
 function vlKey(who, t) {
   let h = 0x811c9dc5;
@@ -190,12 +224,14 @@ function vlKey(who, t) {
 }
 /* Züge werden aus kurzen Aufnahmen zusammengesetzt: „23. Sxg7+“ → „Springer schlägt“, „G7“, „Schach“. Sie stehen im Text immer
    nach einem Doppelpunkt („Dein Fehler: 23. Sg7.“), so passt die Pause dazwischen. */
-const VL_PC = { K: 'König', D: 'Dame', T: 'Turm', L: 'Läufer', S: 'Springer' },
-  VL_BAUER = 'Bauer';
-const VL_TEILE = [...Object.values(VL_PC), VL_BAUER]
+// Die Teile heißen in jeder Sprache gleich, gesprochen wird die eigene (tools/stimmen/gesprochen.csv).
+const VL_NAME = { K: 'König', Q: 'Dame', R: 'Turm', B: 'Läufer', N: 'Springer' },
+  VL_BAUER = 'Bauer',
+  VL_PC = Object.fromEntries(Object.entries(PL).map(([k, l]) => [l, VL_NAME[k]]));
+const VL_TEILE = [...Object.values(VL_NAME), VL_BAUER]
   .flatMap(x => [x, x + ' schlägt'])
   .concat(
-    ['D', 'T', 'L', 'S'].map(x => 'wird ' + VL_PC[x]),
+    [...'QRBN'].map(x => 'wird ' + VL_NAME[x]),
     'Kurze Rochade',
     'Lange Rochade',
     'Schach',
@@ -208,12 +244,26 @@ function vlTeil(who, x) {
   return who + '-k' + h.toString(16).padStart(8, '0');
 }
 // Zug, Feld oder „Turm auf e8, König auf g8“ in gesprochene Teile. null heißt: nichts davon.
+const VL_AUF = [...'kqrbnp'].map(p => [
+  new RegExp(
+    '^' +
+      T('at.' + p)
+        .split('{s}')
+        .map(vlEsc)
+        .join('([a-h][1-8])') +
+      '$',
+  ),
+  VL_NAME[p.toUpperCase()] || VL_BAUER,
+]);
+const VL_EINER = new RegExp(
+  `^(\\d+[.…] ?)?(?:(O-O(?:-O)?)|(${VL_L})?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=(${VL_L}))?)([+#])?$`,
+);
 function vlTeile(t) {
   const out = [];
   for (const x of t.split(', ')) {
-    const at = /^(König|Dame|Turm|Läufer|Springer|Bauer) auf ([a-h][1-8])$/.exec(x),
-      m = /^(\d+[.…] ?)?(?:(O-O(?:-O)?)|([KDTLS])?[a-h]?[1-8]?(x)?([a-h][1-8])(?:=([DTLS]))?)([+#])?$/.exec(x);
-    if (at) out.push(at[1], at[2].toUpperCase());
+    const at = VL_AUF.map(([re, n]) => [re.exec(x)?.[1], n]).find(a => a[0]),
+      m = VL_EINER.exec(x);
+    if (at) out.push(at[1], at[0].toUpperCase());
     else if (!m) return null;
     else {
       const [, nr, ro, pc, cap, sq, to, end] = m;
@@ -228,24 +278,36 @@ function vlTeile(t) {
   }
   return out;
 }
-const vlHas = (who, t) => {
-  const k = vlKey(who, t);
-  return VL_FILES[k] ? k : '';
-};
+const VL_SATZ = new RegExp(
+  `(?<=[.!?…])(?<!(?:^|[\\s：（])\\d+[.…](?=\\s+(?:O-O|${VL_L}?[a-h]?[1-8]?x?[a-h][1-8])))\\s+|\\n|\\s·\\s` +
+    (VL_ENG ? '|(?<=[。！？])\\s*(?![」』）])' : ''),
+);
+// Den Namen des Spielers kennt keine Aufnahme, er fällt samt Komma weg. Anders als im Deutschen steht er oft am Satzanfang.
+function vlOhne(t, name) {
+  const n = vlEsc(name);
+  if (LANG === 'de') return t.replace(new RegExp(',? ' + n + '(?!\\p{L})', 'gu'), '');
+  return t
+    .replace(new RegExp('(^|[.!?…。！？»”"] ?)' + n + '(?:[,，、] ?| (?=\\p{Lu}))', 'gu'), '$1')
+    .replace(new RegExp('[,，、]? ?' + n + '(?!\\p{L})', 'gu'), '')
+    .replace(/^\s?\p{Ll}/u, x => x.trim().toUpperCase());
+}
+// Unterscheiden sich zwei Sätze nur im Feld, gilt für den zweiten der genaue Wortlaut (vlGenau). Der wird deshalb zuerst gesucht.
+const vlGenau = (who, t) => vlTeil(who, '=' + vlDicht(t));
+const vlHas = (who, t) => [vlGenau(who, t), vlKey(who, t)].find(k => VL_FILES[k]) || '';
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
 function vlFind(who, t, miss) {
   const me = hjName(),
     L = t
-      .split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n|\s·\s/)
+      .split(VL_SATZ)
       .map(x => x.trim())
       .filter(Boolean),
     out = [];
-  const anon = x => (me ? x.replace(new RegExp(',? ' + vlEsc(me) + '(?!\\p{L})', 'gu'), '') : x);
+  const anon = x => (me ? vlOhne(x, me) : x);
   for (let i = 0; i < L.length;) {
     let n = L.length,
       k = '';
-    const z = /^([^:]+): (.+)\.$/.exec(L[i]),
+    const z = /^([^:：]+?)\s?[:：]\s?(.+)[.。]$/.exec(L[i]),
       parts = z && vlTeile(z[2]),
       lead = parts && vlHas(who, L[i]);
     if (lead) {
@@ -322,9 +384,10 @@ function vlRead(el) {
   return L.map(x => {
     // Von der Lösung nur den ersten Zug: „Besser war: 23. Sf6+.“
     if (x.matches('.zbt')) {
-      const w = { Besser: 'Besser war: ', 'Lösung': 'Die Lösung: ' }[x.firstChild.textContent],
+      const a = x.firstChild.textContent,
+        w = a === (trS('Besser') || 'Besser') ? 'vl.besser' : a === (trS('Lösung') || 'Lösung') ? 'vl.loesung' : '',
         m = /^(?:\d+[.…] )?\S+/.exec(x.lastChild.textContent.trim());
-      return w && m ? w + m[0] + '.' : '';
+      return w && m ? T(w, { m: m[0] }) : '';
     }
     const c = x.cloneNode(true);
     c.querySelectorAll('[data-still]').forEach(e => e.remove());
@@ -383,7 +446,7 @@ document.addEventListener(
     if (VL.au) return;
     vlInit();
     VL.au.muted = true;
-    VL.au.src = window.__NC.audio + coach().id + '-pr1.mp3?v=' + VL_FILES[coach().id + '-pr1'];
+    VL.au.src = vlSrc(vlVoiced().id + '-pr1');
     VL.au
       .play()
       .then(() => {

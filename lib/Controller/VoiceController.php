@@ -24,33 +24,38 @@ class VoiceController extends Controller {
 		parent::__construct(Application::APP_ID, $request);
 	}
 
+	private static function lang(string $l): string {
+		return preg_match('/^[a-z]{2}$/D', $l) ? $l : 'de';
+	}
+
 	/** Die Adresse trägt die Prüfsumme (?v=…), deshalb darf der Browser die Aufnahme lange behalten. */
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/stimme/{id}.mp3', requirements: ['id' => '[a-z0-9-]{3,40}'])]
-	public function play(string $id): DataDisplayResponse {
-		return $this->send($this->voices->sound($id), 'audio/mpeg');
+	public function play(string $id, string $l = 'de'): DataDisplayResponse {
+		return $this->send($this->voices->sound($id, self::lang($l)), 'audio/mpeg');
 	}
 
 	/** Persönliche Einstellungen: Sind die Geschichten zum Vorlesen da? */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'GET', url: '/api/voices/stories')]
-	public function stories(): JSONResponse {
-		return new JSONResponse($this->order->stories());
+	public function stories(string $lang = 'de'): JSONResponse {
+		return new JSONResponse($this->order->stories(self::lang($lang)));
 	}
 
 	/** Geschichten anfordern. Geladen wird im Hintergrund, einmal für alle auf dieser Nextcloud. */
 	#[NoAdminRequired]
 	#[FrontpageRoute(verb: 'POST', url: '/api/voices/stories')]
-	public function askStories(): JSONResponse {
-		if (in_array($this->order->stories()['state'], ['missing', 'failed'], true)) {
-			$this->order->askStories();
+	public function askStories(string $lang = 'de'): JSONResponse {
+		$lang = self::lang($lang);
+		if (in_array($this->order->stories($lang)['state'], ['missing', 'failed'], true)) {
+			$this->order->askStories($lang);
 		}
-		return new JSONResponse($this->order->stories());
+		return new JSONResponse($this->order->stories($lang));
 	}
 
 	private function parts(): array {
-		return ['board' => $this->voices->status(Voices::BOARD), 'stories' => $this->voices->status(Voices::STORIES)];
+		return ['board' => $this->order->overview(Voices::BOARD), 'stories' => $this->order->overview(Voices::STORIES)];
 	}
 
 	#[FrontpageRoute(verb: 'GET', url: '/api/admin/voices')]
@@ -58,7 +63,7 @@ class VoiceController extends Controller {
 		return new JSONResponse($this->parts());
 	}
 
-	/** Verwaltung: beide Teile sofort laden. */
+	/** Verwaltung: beide Teile aller benutzten Sprachen sofort laden. */
 	#[FrontpageRoute(verb: 'POST', url: '/api/admin/voices')]
 	public function load(): JSONResponse {
 		// Der Ladevorgang läuft zu Ende, auch wenn jemand die Seite schließt.
@@ -66,7 +71,7 @@ class VoiceController extends Controller {
 		@set_time_limit(1300);
 		try {
 			$this->order->askStories();
-			foreach (Voices::PARTS as $part) {
+			foreach ($this->order->parts() as $part) {
 				$this->order->load($part);
 			}
 			return new JSONResponse($this->parts());

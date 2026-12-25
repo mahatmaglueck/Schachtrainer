@@ -18,7 +18,7 @@
 | Sag, woher du kommst | Versteh deinen Fehler | Lerne im Spiel |
 | --- | --- | --- |
 | ![Willkommensfenster mit Lichess, Chess.com, Duolingo oder woanders und Ich fange neu an](screenshots/handy-1-willkommen.jpg) | ![Partieanalyse: Dein Fehler 4… h6, jetzt kann der Gegner auf f7 schlagen, besser war 4… d5](screenshots/handy-2-analyse.jpg) | ![Minispiel Ernas Apfelkuchen: Der Turm soll alle Kuchenstücke auf dem kürzesten Weg holen](screenshots/handy-3-minispiel.jpg) |
-| Von Lichess und Chess.com bringst du Partien und Wertung mit. Sonst zeigen sechs kurze Stellungen, was du kannst. | Dein Trainer nennt den Fehler, die Folge und den besseren Zug. Auf Deutsch spricht er ihn auch aus. | 24 Minispiele, von Ernas Apfelkuchen bis Schaf und Wolf. |
+| Von Lichess und Chess.com bringst du Partien und Wertung mit. Sonst zeigen sechs kurze Stellungen, was du kannst. | Dein Trainer nennt den Fehler, die Folge und den besseren Zug. Er spricht ihn auch aus. | 24 Minispiele, von Ernas Apfelkuchen bis Schaf und Wolf. |
 
 ## Lernen aus eigenen Partien
 
@@ -48,7 +48,7 @@ Du ziehst vom Dorf Bauernhain bis zum Meister im Turm. Acht Kapitel, fünf Mento
 
 ![Karte der Reise mit Hauptgeschichte und Saison](screenshots/store-3-journey.jpg)
 
-Auf Deutsch liest dir „Vorlesen“ die Hauptgeschichte, die Saison, den Narrenkalender, den Prolog und die Einleitung von fünf Minispielen vor. Am Brett und in der Partieanalyse sprechen Trainer und Gegner von Anfang an. Abschalten kannst du das in deinen persönlichen Nextcloud-Einstellungen. Die Stimmen sind mit ElevenLabs erzeugt.
+„Vorlesen“ liest dir die Hauptgeschichte, die Saison, den Narrenkalender, den Prolog und die Einleitungen der Minispiele vor. Am Brett, beim Lernen und in der Partieanalyse sprechen Trainer und Gegner von Anfang an, in allen elf Sprachen der App. Auf Deutsch haben alle fünf Trainer eine Stimme, in den anderen Sprachen kommen sie nach und nach dazu. Abschalten kannst du das in deinen persönlichen Nextcloud-Einstellungen. Die Stimmen sind mit ElevenLabs erzeugt.
 
 ## Spielen
 
@@ -188,7 +188,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 - **Anmeldung bei Lichess (freiwillig).** Du meldest dich auf lichess.org an, der Schachtrainer sieht dein Passwort nie. Die Freigabe liegt verschlüsselt in deiner Nextcloud, damit du auf allen Geräten verbunden bist. Den Schlüssel dazu verwaltet der Server, die Administration könnte sie also technisch entschlüsseln. Dein Browser spricht direkt mit Lichess, die Engine erhält die Freigabe nie. Unter **Spielkonten** trennst du die Verbindung, dabei wird die Freigabe auch bei Lichess gelöscht.
 - **Live-Partien auf Lichess.** Züge, Uhr, Remis und Aufgabe laufen direkt zwischen deinem Browser und Lichess. Solange die Partie läuft, sperrt die App Trainer, Tipps, Engine und alle anderen Bereiche, weil Lichess jede Hilfe verbietet. Das ersetzt nicht deine eigene Fairness: Andere Fenster und Geräte kann die App nicht sperren.
 - **Endspieldatenbank.** Auffällige Züge mit höchstens sieben Figuren prüft die App über tablebase.lichess.org. Übertragen wird nur die Stellung. Die Administration kann das ausschalten.
-- **Stimmen, neue Geschichten und Rätsel.** Der Server holt die Stimmen am Brett nach der Installation von github.com. Einmal am Tag sieht er dort nach, ob es neue Geschichten oder Rätsel gibt. Frische Rätsel (deutlich unter 1 MB im Monat) kommen von selbst dazu. Aufnahmen zum Vorlesen und neue Geschichten lädt er erst, wenn jemand sie in den persönlichen Einstellungen antippt. Beides gilt nur mit gültiger Unterschrift. Daten über die Nutzer werden dabei nicht übertragen, und ihre Browser sprechen nur mit der eigenen Nextcloud.
+- **Stimmen, neue Geschichten und Rätsel.** Der Server holt die Stimmen am Brett nach der Installation von github.com, und zwar nur in den Sprachen, die bei euch jemand benutzt. Einmal am Tag sieht er dort nach, ob es neue Geschichten oder Rätsel gibt. Frische Rätsel (deutlich unter 1 MB im Monat) kommen von selbst dazu. Aufnahmen zum Vorlesen und neue Geschichten lädt er erst, wenn jemand sie in den persönlichen Einstellungen antippt. Beides gilt nur mit gültiger Unterschrift. Daten über die Nutzer werden dabei nicht übertragen, und ihre Browser sprechen nur mit der eigenen Nextcloud.
 - **Optionale Dienste.** Eine externe Engine verarbeitet je nach Aufgabe Spielernamen und Zugfolgen. Beim KI-Trainer in Nextcloud verarbeitet der von der Administration eingerichtete KI-Dienst die Anfrage.
 
 ## Grafik und Lizenzen
