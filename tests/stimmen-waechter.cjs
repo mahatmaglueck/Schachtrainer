@@ -20,7 +20,10 @@ function lauschen(){
    if(el.querySelector('[data-typing]'))continue
    const text=vlRead(el),wer=vlWho(el.dataset.voice),miss=[];if(!text||said(text))continue
    vlFind(wer,text,miss)
-   for(const satz of miss)put({wer,modus:view==='spiel'?'spiel':TC.p?.lp?.strategy?'strategie':mode,satz})
+   if(!miss.length)continue
+   // Wird das Eintippen selbst unterbrochen, steht kurz ein halber Satz ohne Markierung da. Wächst er gleich weiter, war er keiner.
+   const modus=view==='spiel'?'spiel':TC.p?.lp?.strategy?'strategie':mode
+   setTimeout(()=>{const jetzt=el.isConnected?vlRead(el):'';if(jetzt===text||!el.querySelector('[data-typing]')&&!jetzt.startsWith(text))for(const satz of miss)put({wer,modus,satz})},150)
   }
  }
  let due=0

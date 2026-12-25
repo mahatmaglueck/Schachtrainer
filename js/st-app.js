@@ -1659,7 +1659,7 @@ async function tacNext(){
   const state=lpLoad()
   state.familiar||={};state.familiar[TC.p.id]=true;lpStore(state)
  }
- TC.state='try';TC.t0=Date.now();TC.msg=tacPrompt();draw()},700);
+ TC.state='try';TC.t0=Date.now();TC.msg=TC.ask=tacPrompt();TC.askBy=coach().id;draw()},700);
 }
 // Der Filter beschreibt die frühere Partie, nicht die Aufgabe. Nur legale
 // Schlagzüge ohne direkten Rückschlag auf eine Schwer- oder Leichtfigur zählen.
@@ -1806,13 +1806,16 @@ function tacReplyMarks(){
 }
 function tacArrows(){return [...(TC.arrow?[['b',TC.arrow.slice(0,4)]]:[]),...tacReplyMarks(),...strategyMarks()]}
 function tacCard(){
+ // Trainer mitten in der Aufgabe gewechselt: Der neue stellt seine eigene Frage, statt die des alten vorzutragen.
+ if(TC.state==='idle'&&!TC.p)TC.msg=''
+ if(TC.state==='try'&&!TC.busy&&TC.p&&TC.askBy&&TC.askBy!==coach().id){TC.msg=TC.ask=tacPrompt();TC.askBy=coach().id}
  const p=TC.p;$('otitle').textContent=p?.lp?lessonTitle(p):TC.own?T('own.title'):TC.len?T('tm.t',{n:TC.len}):'Taktik';$('oprogtx').textContent=p?.lp?p.lp.number+'/'+p.lp.total:TC.own?(TC.own.list?.length?`${TC.own.i}/${TC.own.list.length}`:''):p?`Stufe ${p.rating}`+(TC.len?' · '+T('tm.at',{i:Math.min(TC.len,(TC.step+1)>>1||1),n:TC.len}):''):'';$('otrack').innerHTML='';
  let lb='Taktik',tx=TC.msg||'';
  if(TC.state=='off')tx='Taktik-Aufgaben gibt es auf deinem Server.';
  if(p&&(TC.state=='solved'||TC.state=='show'||TC.theme))lb=(p.themes_de||[]).slice(0,3).join(' · ')||'Taktik';
  if(p?.own)lb=TC.done?T('own.compare'):T('own.goal')
  if(TC.state=='solved')lb='✓ '+lb;
- $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
+ $('onum').textContent='';$('olabel').innerHTML=p?.lp?esc(T(TC.done?'audit.result.'+TC.lpOutcome:'learn.unrated')):TC.own?esc(lb):TC.done?tacChips():esc(TC.focus?tvTheme(TC.focus):'');$('oside').textContent=TC.state=='try'?(TC.g.turn()=='w'?'Weiß':'Schwarz'):'';const st=tacStep();if(st)tx=st.x;else if(TC.state==='try'&&!tx&&TC.g)try{tx=thinkHTML(TC.g,coOnL()?coach().id:'')}catch(e){stErr(e)}if(coOnL())tx=lehrSie(tx);$('otext').innerHTML=coOnL()&&tx?coBubHTML(tx,TC.state=='solved'?'praise':/ ist es nicht/.test(tx)?'crit':'',st?st.h:''):tx+(st?st.h:'');if(st){
   st.bind($('otext'))
   if(TC.own&&coOnL()&&TC.vi===TC.vh.length&&TC.vh[1]?.c===TC.me)mentorRecap($('otext'),TC.startFen,TC.vh[1].u)
  }
@@ -3160,7 +3163,94 @@ function endMen(g){
 }
 function endStep(id,g){try{return END_STEP[id]?.(endMen(g))??null}catch(e){stErr(e);return null}}
 // Fridolin siezt. Die Texte stehen fest, deshalb genügt eine Liste der Stellen, an denen sie jemanden ansprechen.
-const LEHR_SIE=[['nach deinem Zug','nach Ihrem Zug'],['deinem König','Ihrem König'],['deinen König','Ihren König'],['Dein König','Ihr König'],['dein König','Ihr König'],['dein Turm','Ihr Turm'],['deinen Turm','Ihren Turm'],
+// Erst die Lernkarten, als Zeilen „du|Sie“
+const LEHR_SIE=[...`Beachte: |Beachten Sie: 
+Willst du eine Figur nur zurechtrücken, sag das|Wollen Sie eine Figur nur zurechtrücken, sagen Sie das
+Kannst du sofort etwas gewinnen, tu es|Können Sie sofort etwas gewinnen, tun Sie es
+Schau vorher, ob deine Rochadeseite|Schauen Sie vorher, ob Ihre Rochadeseite
+achte auf Matt|achten Sie auf Matt
+Achte vor dem|Achten Sie vor dem
+Achte darauf, wer|Achten Sie darauf, wer
+Achte auf das|Achten Sie auf das
+Droht dein Läufer|Droht Ihr Läufer
+Droht dein Gegner|Droht Ihr Gegner
+Tausche nicht in|Tauschen Sie nicht in
+Zähl vorher nach, ob dein Gegner|Zählen Sie vorher nach, ob Ihr Gegner
+Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du|Entscheiden Sie sich zuerst im Kopf. Welche Leichtfigur entwickeln Sie
+Deine Figur ist im Spiel. Am Turnierbrett musst du|Ihre Figur ist im Spiel. Am Turnierbrett müssen Sie
+Decke den Bauern oder greif e4 an, ohne deinen König|Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König
+Du hast die Drohung gegen e5 erkannt. Dein Zug|Sie haben die Drohung gegen e5 erkannt. Ihr Zug
+Deine Dame|Ihre Dame
+deine Dame|Ihre Dame
+Greif den Bauern|Greifen Sie den Bauern
+Dein Bauer|Ihr Bauer
+Bring eine|Bringen Sie eine
+Zwei deiner Figuren|Zwei Ihrer Figuren
+Dein Springer|Ihr Springer
+dein Springer|Ihr Springer
+Entwickle eine|Entwickeln Sie eine
+Entwickle jetzt|Entwickeln Sie jetzt
+hätte dich diesen|hätte Sie diesen
+würde dir ein|würde Ihnen ein
+Stell einen|Stellen Sie einen
+Setze ihn in|Setzen Sie ihn in
+Prüfe zuerst alle|Prüfen Sie zuerst alle
+Hol dir den Bauern|Holen Sie sich den Bauern
+Rechne weiter|Rechnen Sie weiter
+Welchen Springer entwickelst du|Welchen Springer entwickeln Sie
+vor deinem König|vor Ihrem König
+Zwischen deinen Türmen|Zwischen Ihren Türmen
+Zieh sie von|Ziehen Sie sie von
+sich deine Türme|sich Ihre Türme
+Du hast einen Springer mehr. Tausche jetzt|Sie haben einen Springer mehr. Tauschen Sie jetzt
+Deinem Freibauern|Ihrem Freibauern
+Bring ihn ans|Bringen Sie ihn ans
+Tritt mit Ihrem König|Treten Sie mit Ihrem König
+Tritt mit deinem König|Treten Sie mit Ihrem König
+holst du ihn|holen Sie ihn
+Prüfe die letzte|Prüfen Sie die letzte
+Prüfe ungedeckte|Prüfen Sie ungedeckte
+Kontrolliere das|Kontrollieren Sie das
+Bringe den König früh|Bringen Sie den König früh
+Aktiviere den|Aktivieren Sie den
+Dränge beim|Drängen Sie beim
+Prüfe Schachs|Prüfen Sie Schachs
+Rechne den|Rechnen Sie den
+Bewahre den|Bewahren Sie den
+Besetze offene|Besetzen Sie offene
+Vereinfache mit|Vereinfachen Sie mit
+Nutze den|Nutzen Sie den
+Prüfe das Quadrat|Prüfen Sie das Quadrat
+Schlage den|Schlagen Sie den
+Schlage mit|Schlagen Sie mit
+Halte remis. Erreiche das|Halten Sie remis. Erreichen Sie das
+Eine deiner Figuren ist angegriffen. Bring sie|Eine Ihrer Figuren ist angegriffen. Bringen Sie sie
+Entwickle einen|Entwickeln Sie einen
+deinem d-Bauern|Ihrem d-Bauern
+Such ein besseres|Suchen Sie ein besseres
+greift deinen Turm|greift Ihren Turm
+Wohin ziehst du ihn? Prüfe, wie|Wohin ziehen Sie ihn? Prüfen Sie, wie
+Gewinne Material oder rette den|Gewinnen Sie Material oder retten Sie den
+Du gewinnst den Springer|Sie gewinnen den Springer
+Prüfe vor jedem|Prüfen Sie vor jedem
+würde deinen Turm|würde Ihren Turm
+Lass die Figur|Lassen Sie die Figur
+aber du gewinnst mehr, als du hergibst|aber Sie gewinnen mehr, als Sie hergeben
+probier eine andere Idee oder hol dir Hilfe|probieren Sie eine andere Idee oder holen Sie sich Hilfe
+Ich prüfe deinen Zug|Ich prüfe Ihren Zug
+hattest du|hatten Sie
+So verhinderst du|So verhindern Sie
+kontrollierst du nun|kontrollieren Sie nun
+Vergleiche |Vergleichen Sie 
+antwortet dein Gegner|antwortet Ihr Gegner
+nach deinem Schlag|nach Ihrem Schlag
+Öffne eine Partie und lass sie|Öffnen Sie eine Partie und lassen Sie sie
+bringt deinen König|bringt Ihren König
+Bringen Sie deinen König|Bringen Sie Ihren König
+Bring deinen König|Bringen Sie Ihren König
+Stell deinen Turm|Stellen Sie Ihren Turm
+schützt er dort deinen|schützt er dort Ihren`.split('\n').map(z=>z.split('|')),
+ ['nach deinem Zug','nach Ihrem Zug'],['deinem König','Ihrem König'],['deinen König','Ihren König'],['Dein König','Ihr König'],['dein König','Ihr König'],['dein Turm','Ihr Turm'],['deinen Turm','Ihren Turm'],
  ['Stell dich ihm','Stellen Sie sich ihm'],['Stell de','Stellen Sie de'],['Stell Ihren','Stellen Sie Ihren'],['Stell die','Stellen Sie die'],['Lass die','Lassen Sie die'],['und hol Ihren','und holen Sie Ihren'],['Setz mit','Setzen Sie mit'],['Bring Ihren','Bringen Sie Ihren'],['zieh ihn','ziehen Sie ihn'],['Zieh ihn','Ziehen Sie ihn'],
  ['Geh mit','Gehen Sie mit'],['Nimm die','Nehmen Sie die'],['Fehlt dir','Fehlt Ihnen'],['geh zur','gehen Sie zur'],['mach dem','machen Sie dem'],['Kannst du dich','Können Sie sich'],['kannst du dich','können Sie sich'],['Bleib auf','Bleiben Sie auf'],['Musst du','Müssen Sie'],['geh gerade','gehen Sie gerade'],
  ['Vertreib den','Vertreiben Sie den'],['Bau die','Bauen Sie die'],['geh auf','gehen Sie auf'],['stell Ihren','stellen Sie Ihren'],['Sperr den','Sperren Sie den'],['und gib von','und geben Sie von'],['Du bist matt','Sie sind matt'],['Merke dir','Merken Sie sich'],
@@ -6963,6 +7053,8 @@ const vlEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
 function vlNorm(t){
  for(const n of CHARS.map(c=>c.n).sort((a,b)=>b.length-a.length))t=t.replace(new RegExp('(?<!\\p{L})'+vlEsc(n)+'(?!\\p{L})','gu'),'#')
  t=t.replace(/(Figuren (?:versteckt|auf)|Nicht mehr gedeckt ist|Damit greif(?:st du|en Sie) an): [^.]+\./,'$1: #.').replace(/(die Hauptvariante) [^.]+\./,'$1 #.').replace(/(den Theoriezug) \([^)]+\)/,'$1 (#)')
+ // Gegner aus eigenen Partien heißen beliebig
+ t=t.replace(/(In der Partie gegen) .+? (hattest du|hatten Sie)/,'$1 # $2')
  return t.replace(/O-O(-O)?[+#]?|\b[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8](=[DTLS])?[+#]?|\d+/g,'#').replace(/[\s·]+/g,' ').replace(/#(?:\.|…) ?#/g,'#').trim()
 }
 function vlKey(who,t){
@@ -6999,7 +7091,7 @@ const vlHas=(who,t)=>{const k=vlKey(who,t);return VL_FILES[k]?k:''}
 // Längste bekannte Stücke zuerst. Beim ersten unbekannten Satz ist Schluss, damit nichts Halbes mittendrin beginnt.
 // Mit miss sammelt die Suche statt dessen alle Sätze ohne Aufnahme (tests/stimmen-waechter.cjs).
 function vlFind(who,t,miss){
- const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n/).map(x=>x.trim()).filter(Boolean),out=[]
+ const me=hjName(),L=t.split(/(?<=[.!?…])(?<!(?:^|\s)\d+[.…](?=\s+(?:O-O|[KDTLS]?[a-h]?[1-8]?x?[a-h][1-8])))\s+|\n|\s·\s/).map(x=>x.trim()).filter(Boolean),out=[]
  const anon=x=>me?x.replace(new RegExp(',? '+vlEsc(me)+'(?!\\p{L})','gu'),''):x
  for(let i=0;i<L.length;){
   let n=L.length,k=''

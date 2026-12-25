@@ -3093,7 +3093,7 @@ async function checkRules189(w,wait){
  const leaks=(t,i)=>new RegExp('\\b'+run('TC.sol[1].slice(2,4)')+'\\b').test(t.replace(run(`T('lp.rule${i}')`),''))
  for(const i of [0,4,7,17]){
   await open(i)
-  assert.ok(text().includes(run(`T('lp.ask${i}')`)),'Frage zur Regel '+i)
+  assert.ok(text().includes(run(`lehrSie(T('lp.ask${i}'))`)),'Frage zur Regel '+i)
   assert.equal(leaks(text(),i),false,'kein Zielfeld vor dem zweiten Tipp, Regel '+i)
   assert.equal(leaks(run("T('lp.destination',{p:'',t:TC.sol[1].slice(2,4)})"),i),true,'Gegenprobe Zielfeld')
   assert.ok(q('#olabel').textContent.startsWith(run('tdMethod().n')),'Name über dem Brett')
@@ -3104,20 +3104,20 @@ async function checkRules189(w,wait){
  const fen=run('TC.g.fen()')
  play('a2a3')
  assert.equal(run('TC.g.fen()'),fen);assert.equal(run('TC.state'),'try')
- assert.ok(text().includes(run("T('lp.notyet',{m:'a3'})"))&&text().includes(run("T('lp.ask7')")),'a3 ist gedeckt, also keine Warnung')
+ assert.ok(text().includes(run("T('lp.notyet',{m:'a3'})"))&&text().includes(run("lehrSie(T('lp.ask7'))")),'a3 ist gedeckt, also keine Warnung')
  // Gegenprobe: Ein Zug, der den Läufer verliert, nennt den Angreifer.
  play('c4a6')
  assert.ok(text().includes('a6')&&!text().includes(run("T('lp.notyet',{m:'La6'})")))
  assert.equal(run('TC.g.fen()'),fen)
- assert.ok(!text().includes(run("T('lp.why7')")),'Begründung erst nach der Lösung')
+ assert.ok(!text().includes(run("lehrSie(T('lp.why7'))")),'Begründung erst nach der Lösung')
  q('#prepa').click()
- assert.equal(q('#prepa').textContent.trim(),run("T('lp.target')"));assert.ok(text().includes(run("T('lp.ask7')")))
+ assert.equal(q('#prepa').textContent.trim(),run("T('lp.target')"));assert.ok(text().includes(run("lehrSie(T('lp.ask7'))")))
  assert.equal(leaks(text(),7),false,'erster Tipp ohne Zielfeld')
  q('#prepa').click()
  assert.equal(run('hintSq'),'g1');assert.ok(leaks(text(),7),'zweiter Tipp nennt das Zielfeld')
  await open(4);play('f1e2')
  assert.equal(run('TC.state'),'solved')
- assert.ok(text().includes(run("T('lp.why4')"))&&text().includes(run("T('lp.limit4')")))
+ assert.ok(text().includes(run("lehrSie(T('lp.why4'))"))&&text().includes(run("lehrSie(T('lp.limit4'))")))
  // Lernprobe: ein Klick öffnet die Stellung.
  run("goTab('train')")
  if(q('#lpProbe')){

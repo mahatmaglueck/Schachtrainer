@@ -102,6 +102,22 @@ function sammeln(){
    for(const k of ['end.misswin','end.missdraw','end.piece','end.show','end.best','learn.promoted','learn.held'])L(t0(k),k)
    for(const t of ['Matt – das ist mehr als Remis!','Matt!','Du bist matt.','Remis – gut verteidigt!','Patt! Der König hatte kein Feld mehr.','Remis – das reicht hier nicht.','Der Bauer ist durch.','Zu viele Züge gebraucht.'])L(t)
    for(const t of ['Gelöst! Stark.','Das war die Lösung.',T('grade.clue'),T('grade.piece'),T('proof.corrected')])L(t)
+   // Lernkarten: Thema, Frage, Erklärung und was dabei zu beachten ist
+   for(const s of LP_SKILLS)L(T(s.label))
+   for(let i=0;i<22;i++){L(T('lp.ask'+i),'~zug');L(T('lp.why'+i),'~zug');L(T('lp.mind',{t:T('lp.limit'+i)}),'~zug')}
+   for(const s of LP_SKILLS)lpIntroduction(LP_SKILLS.indexOf(s)+1).split(' · ').forEach(t=>t&&L(t))
+   T('lp.pace').split(' · ').forEach(t=>L(t,/\d/.test(t)?'=Dreißig Sekunden als Ziel, danach in Ruhe weiterspielen.':''))
+   for(const k of ['lp.take','lp.isolated','lp.hold','lp.save','lp.central','skill.retry','open.unclear','class.ask','class.rook','class.b5','class.b7','class.check','class.loss','class.count','class.look','learn.pin','learn.hold','learn.trade','learn.take','own.alt','own.check','own.empty','own.unavailable'])L(T(k),'~zug')
+   L('Zielfeld #',sie?'=Achten Sie auf das Zielfeld.':'=Achte auf das Zielfeld.')
+   for(const [k,du,Sie] of [['lp.notyet','Das löst die Aufgabe noch nicht.'],['lp.aims','Der Springer wacht jetzt über zwei Zentrumsfelder.'],['lp.blockd','Damit kommt eine Figur ins Spiel, aber sie versperrt deinem D-Bauern den Weg. Such ein besseres Feld.','Damit kommt eine Figur ins Spiel, aber sie versperrt Ihrem D-Bauern den Weg. Suchen Sie ein besseres Feld.'],
+    // Eigene Fehler: der Vergleich mit der Partie. Züge sieht man auf dem Brett, nur der neue wird genannt.
+    ['own.then','In deiner Partie hast du hier anders gezogen.','In Ihrer Partie haben Sie hier anders gezogen.'],['own.wrong','Das ist es noch nicht. Nochmal oder Tipp?'],['own.show','Es gab einen besseren Zug.'],['own.done','Geschafft! Alle Stellungen dieser Fehlerart sind durchgearbeitet.'],
+    ['own.prevent','So verhinderst du das Matt.','So verhindern Sie das Matt.'],['own.reply','Darauf hatte der Gegner eine Antwort.'],['own.opens','Damit ist der Weg für deine Figur frei.','Damit ist der Weg für Ihre Figur frei.'],['own.controls','Damit kontrollierst du ein weiteres Feld.','Damit kontrollieren Sie ein weiteres Feld.'],
+    ['own.avoids','Nach dem Zug aus der Partie konnte der Gegner ohne Rückschlag schlagen. Das ist jetzt nicht mehr möglich.'],['open.good.develop','Damit kommt eine Figur ins Spiel.'],['help.theo','Vergleiche beide Züge. Was antwortet dein Gegner jeweils?','Vergleichen Sie beide Züge. Was antwortet Ihr Gegner jeweils?']])L(t0(k),'='+(sie&&Sie||du))
+   // Endet mit Doppelpunkt, der Zug folgt aus einzelnen Aufnahmen (vlTeile)
+   L(t0('own.now'),'=Jetzt gespielt:');L(T('own.ok'));L(T('tac.st.mate'));L(T('tac.st.check'))
+   for(const [p,n] of Object.entries({p:'Der Bauer',n:'Der Springer',b:'Der Läufer',r:'Der Turm',q:'Die Dame',k:'Der König'})){L(n+' auf # deckt #.','='+n+' deckt das Feld.');L(n+' auf # greift # an.','='+n+' greift an.')}
+   L('Was passiert nach deinem Schlag?');L('Was passiert nach deinem Zug?');L('Die Figur auf # ist ungedeckt.','=Die Figur ist ungedeckt.');L('Niemand kann zurückschlagen.')
    for(const k of TAC_MOTIFS)L(T('motif.t',{m:T('theme.'+k)})+' '+T('motif.'+k))
   }
   trainingCoach=mine}
@@ -123,7 +139,7 @@ const ZAHL=['','eins','zwei','drei','vier','fünf','sechs','sieben','acht'],HA=[
 // Züge und Felder in ganzen Texten: „Lxc6“ → „Läufer schlägt C sechs“, „d1–h5“ → „D eins bis H fünf“, „6. Reihe“ → „sechste Reihe“
 const PC={K:'König',D:'Dame',T:'Turm',L:'Läufer',S:'Springer'}
 // Wo das gesprochen holpert, eigene Worte
-const GLATT=[['Sofortiges Lxc6 und Sxe5 gewinnt aber noch keinen Bauern','Gleich auf c6 und e5 zu schlagen gewinnt aber noch keinen Bauern'],['droht wirklich Lxc6 nebst Sxe5 –','droht wirklich der Schlag auf c6 und danach auf e5.'],
+const GLATT=[['nach Txa6 auf a6 zurückschlagen','auf a6 zurückschlagen'],['Auf Txa6 folgt bxa6.','Auf den Schlag auf a6 folgt der Rückschlag.'],['Sofortiges Lxc6 und Sxe5 gewinnt aber noch keinen Bauern','Gleich auf c6 und e5 zu schlagen gewinnt aber noch keinen Bauern'],['droht wirklich Lxc6 nebst Sxe5 –','droht wirklich der Schlag auf c6 und danach auf e5.'],
  ['bereitet …b5 (Gegenangriff am Damenflügel) vor','bereitet den eigenen Vorstoß b5 vor'],['mit g4–g5 die Bauern','mit g4 und g5 die Bauern'],['Sturm g4–g5–h4','Sturm mit g4, g5 und h4'],['(Weiß kann nicht e5 vorstoßen) ',''],[' (Auf f5 würde er einfach geschlagen.)',' Auf f5 würde er einfach geschlagen.'],
  ['nicht nach c3 (da steht der Bauer)','nicht nach c3, da steht der Bauer'],[' (h7)',', genauer auf h7'],[' (d2–f1–g3)',', über d2 und f1 nach g3'],['verhindert …Sg4 (Angriff auf den Läufer e3)','verhindert den Springer auf g4'],['für …b5 und …Tc8','für den Vorstoß b5 und den Turm auf c8'],[' (»Giuoco Pianissimo« – das ganz ruhige Spiel)','. Das nennt man Giuoco Pianissimo, das ganz ruhige Spiel'],['verhindert …Lg4, das den Springer','verhindert den Läufer auf g4, der den Springer'],['mit Lh6 Druck','mit dem Läufer auf h6 Druck']]
 function sprich(t,who){
@@ -139,7 +155,7 @@ function liste(saetze,stimmen){
  const out=['# Trainer und Gegner am Brett. Erzeugt von: node tests/brettsaetze.cjs --schreiben','# „zeigt“ ist der Text auf dem Bildschirm, wenn er Felder, Züge, Zahlen oder Namen enthält (#). Der Name der Aufnahme folgt aus Figur und Text.']
  for(const [id,who,art,,t,k] of saetze){
   if(!stimmen.includes(who)||art==='mini'&&!MINISPIELE.includes(who))continue
-  const say=GESPROCHEN[k]||(k==='~zug'?sprich(t,who):k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},// Erklärtexte brauchen keine Regieanweisung, die Zeichen kosten nur Guthaben
+  const say=GESPROCHEN[k]||(k[0]==='='?k.slice(1):k==='~zug'?sprich(t,who):k[0]==='~'?teil(t,who):t),f=FIGUR[who]||{},// Erklärtexte brauchen keine Regieanweisung, die Zeichen kosten nur Guthaben
    tag=art==='teil'||art==='lehre'?'':f[art]||f['*']||TON[art]
   if(say.includes('#'))throw Error('Lücke ohne Sprechtext: '+k+' '+t)
   out.push('','['+id+']',...(say===t?[]:['zeigt: '+t]),who+': '+(tag?'['+tag+'] ':'')+say)

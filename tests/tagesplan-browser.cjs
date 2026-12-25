@@ -81,7 +81,7 @@ async function one(browser,out,hero,width,height,theme,lang){
   if(de)assert.match(await p.locator('.tdNow').innerText(),/Partie gegen \S+[\s\S]*Spielen gehört zum Training[\s\S]*Gegen \S+ spielen/);await fits(p);await shot(p,'partie')
   // 5 · Ld3 vor dem eigenen d-Bauern gilt nicht mehr als gute Entwicklung und wird begründet, Lc4 schon
   await p.evaluate(()=>{goTab('train');lpExample(4)});await p.waitForFunction(()=>TC.state==='try'&&TC.p?.lp?.rule===4);await p.evaluate(()=>{tacTap('f1');tacTap('d3')});await p.waitForFunction(()=>TC.help)
-  assert.equal(await p.evaluate(()=>TC.state),'try');if(de)assert.match(await p.locator('#otext').innerText(),/Ld3 bringt eine Figur ins Spiel, versperrt aber deinem d-Bauern den Weg/);await fits(p);await shot(p,'ld3')
+  assert.equal(await p.evaluate(()=>TC.state),'try');if(de)assert.match(await p.locator('#otext').innerText(),/Ld3 bringt eine Figur ins Spiel, versperrt aber Ihrem d-Bauern den Weg/);await fits(p);await shot(p,'ld3')
   await p.evaluate(()=>{tacTap('f1');tacTap('c4')});await p.waitForFunction(()=>TC.state==='solved')
   await p.evaluate(()=>{tvGo('end');EG.i=ENDG.findIndex(e=>e.id==='kpkd');endStart();document.querySelector('.endWay').open=true});if(de){const t=await p.locator('#otext').innerText();assert.doesNotMatch(t,/ist es Remis/);assert.match(t,/vor seinem Bauern die 6\. Reihe, gewinnt Weiß/)}await fits(p)
   assert.deepEqual(p.errors,[],at)

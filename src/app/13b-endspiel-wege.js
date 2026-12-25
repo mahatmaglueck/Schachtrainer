@@ -34,7 +34,94 @@ function endMen(g){
 }
 function endStep(id,g){try{return END_STEP[id]?.(endMen(g))??null}catch(e){stErr(e);return null}}
 // Fridolin siezt. Die Texte stehen fest, deshalb genügt eine Liste der Stellen, an denen sie jemanden ansprechen.
-const LEHR_SIE=[['nach deinem Zug','nach Ihrem Zug'],['deinem König','Ihrem König'],['deinen König','Ihren König'],['Dein König','Ihr König'],['dein König','Ihr König'],['dein Turm','Ihr Turm'],['deinen Turm','Ihren Turm'],
+// Erst die Lernkarten, als Zeilen „du|Sie“
+const LEHR_SIE=[...`Beachte: |Beachten Sie: 
+Willst du eine Figur nur zurechtrücken, sag das|Wollen Sie eine Figur nur zurechtrücken, sagen Sie das
+Kannst du sofort etwas gewinnen, tu es|Können Sie sofort etwas gewinnen, tun Sie es
+Schau vorher, ob deine Rochadeseite|Schauen Sie vorher, ob Ihre Rochadeseite
+achte auf Matt|achten Sie auf Matt
+Achte vor dem|Achten Sie vor dem
+Achte darauf, wer|Achten Sie darauf, wer
+Achte auf das|Achten Sie auf das
+Droht dein Läufer|Droht Ihr Läufer
+Droht dein Gegner|Droht Ihr Gegner
+Tausche nicht in|Tauschen Sie nicht in
+Zähl vorher nach, ob dein Gegner|Zählen Sie vorher nach, ob Ihr Gegner
+Entscheide dich zuerst im Kopf. Welche Leichtfigur entwickelst du|Entscheiden Sie sich zuerst im Kopf. Welche Leichtfigur entwickeln Sie
+Deine Figur ist im Spiel. Am Turnierbrett musst du|Ihre Figur ist im Spiel. Am Turnierbrett müssen Sie
+Decke den Bauern oder greif e4 an, ohne deinen König|Decken Sie den Bauern oder greifen Sie e4 an, ohne Ihren König
+Du hast die Drohung gegen e5 erkannt. Dein Zug|Sie haben die Drohung gegen e5 erkannt. Ihr Zug
+Deine Dame|Ihre Dame
+deine Dame|Ihre Dame
+Greif den Bauern|Greifen Sie den Bauern
+Dein Bauer|Ihr Bauer
+Bring eine|Bringen Sie eine
+Zwei deiner Figuren|Zwei Ihrer Figuren
+Dein Springer|Ihr Springer
+dein Springer|Ihr Springer
+Entwickle eine|Entwickeln Sie eine
+Entwickle jetzt|Entwickeln Sie jetzt
+hätte dich diesen|hätte Sie diesen
+würde dir ein|würde Ihnen ein
+Stell einen|Stellen Sie einen
+Setze ihn in|Setzen Sie ihn in
+Prüfe zuerst alle|Prüfen Sie zuerst alle
+Hol dir den Bauern|Holen Sie sich den Bauern
+Rechne weiter|Rechnen Sie weiter
+Welchen Springer entwickelst du|Welchen Springer entwickeln Sie
+vor deinem König|vor Ihrem König
+Zwischen deinen Türmen|Zwischen Ihren Türmen
+Zieh sie von|Ziehen Sie sie von
+sich deine Türme|sich Ihre Türme
+Du hast einen Springer mehr. Tausche jetzt|Sie haben einen Springer mehr. Tauschen Sie jetzt
+Deinem Freibauern|Ihrem Freibauern
+Bring ihn ans|Bringen Sie ihn ans
+Tritt mit Ihrem König|Treten Sie mit Ihrem König
+Tritt mit deinem König|Treten Sie mit Ihrem König
+holst du ihn|holen Sie ihn
+Prüfe die letzte|Prüfen Sie die letzte
+Prüfe ungedeckte|Prüfen Sie ungedeckte
+Kontrolliere das|Kontrollieren Sie das
+Bringe den König früh|Bringen Sie den König früh
+Aktiviere den|Aktivieren Sie den
+Dränge beim|Drängen Sie beim
+Prüfe Schachs|Prüfen Sie Schachs
+Rechne den|Rechnen Sie den
+Bewahre den|Bewahren Sie den
+Besetze offene|Besetzen Sie offene
+Vereinfache mit|Vereinfachen Sie mit
+Nutze den|Nutzen Sie den
+Prüfe das Quadrat|Prüfen Sie das Quadrat
+Schlage den|Schlagen Sie den
+Schlage mit|Schlagen Sie mit
+Halte remis. Erreiche das|Halten Sie remis. Erreichen Sie das
+Eine deiner Figuren ist angegriffen. Bring sie|Eine Ihrer Figuren ist angegriffen. Bringen Sie sie
+Entwickle einen|Entwickeln Sie einen
+deinem d-Bauern|Ihrem d-Bauern
+Such ein besseres|Suchen Sie ein besseres
+greift deinen Turm|greift Ihren Turm
+Wohin ziehst du ihn? Prüfe, wie|Wohin ziehen Sie ihn? Prüfen Sie, wie
+Gewinne Material oder rette den|Gewinnen Sie Material oder retten Sie den
+Du gewinnst den Springer|Sie gewinnen den Springer
+Prüfe vor jedem|Prüfen Sie vor jedem
+würde deinen Turm|würde Ihren Turm
+Lass die Figur|Lassen Sie die Figur
+aber du gewinnst mehr, als du hergibst|aber Sie gewinnen mehr, als Sie hergeben
+probier eine andere Idee oder hol dir Hilfe|probieren Sie eine andere Idee oder holen Sie sich Hilfe
+Ich prüfe deinen Zug|Ich prüfe Ihren Zug
+hattest du|hatten Sie
+So verhinderst du|So verhindern Sie
+kontrollierst du nun|kontrollieren Sie nun
+Vergleiche |Vergleichen Sie 
+antwortet dein Gegner|antwortet Ihr Gegner
+nach deinem Schlag|nach Ihrem Schlag
+Öffne eine Partie und lass sie|Öffnen Sie eine Partie und lassen Sie sie
+bringt deinen König|bringt Ihren König
+Bringen Sie deinen König|Bringen Sie Ihren König
+Bring deinen König|Bringen Sie Ihren König
+Stell deinen Turm|Stellen Sie Ihren Turm
+schützt er dort deinen|schützt er dort Ihren`.split('\n').map(z=>z.split('|')),
+ ['nach deinem Zug','nach Ihrem Zug'],['deinem König','Ihrem König'],['deinen König','Ihren König'],['Dein König','Ihr König'],['dein König','Ihr König'],['dein Turm','Ihr Turm'],['deinen Turm','Ihren Turm'],
  ['Stell dich ihm','Stellen Sie sich ihm'],['Stell de','Stellen Sie de'],['Stell Ihren','Stellen Sie Ihren'],['Stell die','Stellen Sie die'],['Lass die','Lassen Sie die'],['und hol Ihren','und holen Sie Ihren'],['Setz mit','Setzen Sie mit'],['Bring Ihren','Bringen Sie Ihren'],['zieh ihn','ziehen Sie ihn'],['Zieh ihn','Ziehen Sie ihn'],
  ['Geh mit','Gehen Sie mit'],['Nimm die','Nehmen Sie die'],['Fehlt dir','Fehlt Ihnen'],['geh zur','gehen Sie zur'],['mach dem','machen Sie dem'],['Kannst du dich','Können Sie sich'],['kannst du dich','können Sie sich'],['Bleib auf','Bleiben Sie auf'],['Musst du','Müssen Sie'],['geh gerade','gehen Sie gerade'],
  ['Vertreib den','Vertreiben Sie den'],['Bau die','Bauen Sie die'],['geh auf','gehen Sie auf'],['stell Ihren','stellen Sie Ihren'],['Sperr den','Sperren Sie den'],['und gib von','und geben Sie von'],['Du bist matt','Sie sind matt'],['Merke dir','Merken Sie sich'],
