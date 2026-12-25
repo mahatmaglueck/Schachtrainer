@@ -1,0 +1,11 @@
+TITEL
+Eight against one
+
+GEGNER ZUR BEGRÜSSUNG
+One rook against eight? Plenty for a knight in armour!
+
+REGEL
+Bring one of your eight pawns to the last rank. The rook wants to capture them all first.
+
+TIPP
+The rook cannot simply take pawns that protect each other.

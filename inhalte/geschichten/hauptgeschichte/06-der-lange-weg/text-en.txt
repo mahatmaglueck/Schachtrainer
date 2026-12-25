@@ -1,0 +1,57 @@
+TITEL
+The long road
+
+AKT
+Act II
+
+ORT
+the long road
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The wanderer
+
+GESCHICHTE
+Beyond the cave begins an endless avenue of poplars. At its very end, tiny, you see the tower for the first time. It is blacker than Gustav described.
+
+On a milestone sits a young woman with a dark bob and an olive hiking jacket, a map on her knees, a compass on a chain. “I’m Vera,” she says. “I walk the road to the tower every day. I have never run.”
+
+Fridolin clears his throat. “Vera does not win with one blow but with a hundred small steps. Do you really know your openings? Or only roughly?”
+
+AUFTRAG
+Vera opens with the Queen’s Gambit. Play your first three moves as Black without help.
+
+KNOPF
+To the Queen’s Gambit
+
+DANACH
+Vera folds her map. “Well prepared. Then let’s walk a little way together.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+A hundred small steps
+
+GESCHICHTE
+Under the last poplar Vera sets a board on a tree stump. The evening sun casts long shadows. “I don’t play for traps,” she says. “I play for good squares. In the end you simply have none left.”
+
+Her clock ticks beside you. Behind her, closer than ever, the black tower rises into the sky.
+
+AUFTRAG
+Make a plan. And then another. Whoever has no plan belongs to Vera.
+
+DANACH
+Vera smiles and places her compass in your hand. “You don’t need it any more – but take it anyway.” Fridolin takes his leave with a curt bow. “From here on, only what you have learned counts.” At the gate of the tower someone in a dark blue coat is waiting – with a letter in her hand.
+
+BELOHNUNG
+Pathfinder
+
+GEGNER AM ANFANG
+I don’t play for traps. I play for good squares.
+
+GEGNER GEWINNT
+A hundred small steps – and you had no good squares left.
+
+GEGNER VERLIERT
+You find your way. Take my compass anyway.

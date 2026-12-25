@@ -1,0 +1,45 @@
+TITEL
+Światowy Dzień Szachów
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Wizyta z wieży
+
+GESCHICHTE
+W Światowy Dzień Szachów przed karczmą zatrzymuje się powóz. Wysiada z niego Turmalin, mistrz z czarnej wieży. „Raz w roku”, mówi, „gram z każdym, kto się odważy.” Irina już stoi obok ciebie.
+
+AUFTRAG
+Dwa maty w dwóch na rozgrzewkę. Z Turmalinem potrzebujesz jasnej głowy.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+Irina kiwa głową raz. To wystarczy.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Wiejska symultana
+
+GESCHICHTE
+Turmalin gra na dwunastu szachownicach naraz. Przy twojej zatrzymuje się nieco dłużej.
+
+AUFTRAG
+Zagraj z Turmalinem. Nie musisz wygrać – ale daj z siebie wszystko.
+
+DANACH
+Turmalin podaje ci rękę. „Do przyszłego roku.” Dostajesz naklejkę Światowego Dnia Szachów.
+
+DANACH BEI NIEDERLAGE
+Turmalin i tak podaje ci rękę. „Odważyłeś się. Do przyszłego roku.” Dostajesz naklejkę Światowego Dnia Szachów.
+
+GEGNER AM ANFANG
+W Światowy Dzień Szachów każdy gra z każdym. Nawet ze mną.
+
+GEGNER GEWINNT
+Dobrze zagrane. Za rok znowu?
+
+GEGNER VERLIERT
+Godne uwagi. Naprawdę godne uwagi.

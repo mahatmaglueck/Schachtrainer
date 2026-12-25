@@ -1,0 +1,119 @@
+TITEL
+La partenza
+
+AKT
+Atto I
+
+ORT
+la locanda
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Il mondo ordinario
+
+GESCHICHTE
+A Pedonia gli orologi vanno più piano. La sera, quando si accendono i lampioni, nella locanda «Il Cavallo Nero» i pezzi battono sui tavoli di legno. Qui si gioca come si mangia la minestra: in fretta, a voce alta e senza pensarci troppo.
+
+Anche {n} siede qui quasi ogni sera. E quasi ogni sera Lotte aspetta al tavolo vicino alla finestra – la ragazza più veloce del villaggio, famosa per mandare in viaggio la sua donna già alla terza mossa.
+
+Nell’angolo dove la luce non arriva siede Gustav il cieco. Non gioca più. Ascolta soltanto. Alcuni dicono che un tempo fosse il migliore della zona. Nessuno gliel’ha mai chiesto.
+
+«Allora, {n}? Una partita?» Lotte sistema i pezzi prima ancora che tu abbia risposto. «Oggi sono imbattibile!»
+
+AUFTRAG
+Gioca e basta. Io ascolto – oggi il risultato non conta.
+
+DANACH
+I pezzi cadono, la partita è finita. Lotte sta già sistemando la prossima. Ma nell’angolo buio qualcuno ha alzato la testa – come se avesse sentito una mossa che non sentiva da tanto tempo.
+
+GEGNER AM ANFANG
+Allora, {n}? Una partita al tavolo vicino alla finestra? Oggi sono imbattibile!
+
+GEGNER GEWINNT
+Ah! L’ha visto tutta la locanda!
+
+GEGNER VERLIERT
+Ehi. Te l’ha suggerito Gustav?
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La chiamata
+
+GESCHICHTE
+Quando quasi tutti se ne sono andati, Gustav batte due volte il bastone sul pavimento. Significa: vieni qui. Ti siedi accanto a lui. Nei suoi occhiali tondi e scuri si riflette la candela.
+
+«La tua undicesima mossa di prima», dice piano. «Non era un caso. Hai visto qualcosa che qui nessuno vede.»
+
+Poi racconta ciò che non ha mai raccontato. Di Turmalin, il maestro nella torre nera oltre i Monti Nebbiosi, che nessuno batte. E che lui stesso una volta è stato lassù. Quarant’anni fa. Ed è tornato a mani vuote.
+
+Ti mette qualcosa in mano: un piccolo pedone di legno con una tacca sulla testa. «Ce l’avevo in tasca allora. Finisci tu ciò che io non ho finito.»
+
+{n} ride, incerto. La torre? Se non si riesce nemmeno a battere Lotte con sicurezza. Gustav sorride soltanto. «Ogni maestro ha perso. Vieni. Ti porto da qualcuno che ti insegnerà a perdere meno spesso.»
+
+AUFTRAG
+Allora, nel momento decisivo, ho avuto paura. Tu no.
+
+KNOPF
+Mi metto in cammino
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+La mentore
+
+GESCHICHTE
+Gustav ti prende sottobraccio. Non gli serve la strada – conta i passi. Quarantadue fino al pozzo, a sinistra davanti al fornaio, poi su per l’acciottolato fino all’ultima casa, quella che profuma di torta di mele.
+
+Bussa tre volte. La porta si apre prima che lui abbia abbassato la mano. «Mi porti visite a quest’ora, fratello?» Nonna Erna ti osserva da sopra gli occhiali. Poi vede il pedone di legno nella tua mano – e si fa silenziosa.
+
+«Te l’ha dato», dice. Non è una domanda. «Allora entra, piccolo. E siediti.» Gustav resta sulla porta. «È più severa di me», dice andandosene. «Per questo è più brava.»
+
+Sul tavolo della cucina c’è una scacchiera con pezzi di legno consumati. Erna ci batte sopra tre volte: «Tre regole. Prima: fai uscire i pezzi prima di attaccare. Seconda: metti al sicuro il re. Terza –» alza un dito – «mai, mai lasciare un pezzo in presa.»
+
+«Sembra facile», dici. «Lo è», risponde Erna. «Per questo tutti lo dimenticano. Anche mio fratello l’ha dimenticato una volta. In cima alla torre.»
+
+AUFTRAG
+Guarda una volta la Partita Italiana, tesoro – mossa per mossa, ti spiego tutto. Non devi imparare niente a memoria. Ricorda solo tre regole: occupare il centro, sviluppare, re al sicuro.
+
+KNOPF
+Alla Partita Italiana
+
+DANACH
+Erna annuisce soddisfatta e ti spinge davanti una fetta di torta. «Domani vai alla locanda e giochi contro Lotte. Non per vincere. Per vedere se le regole reggono.»
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+La soglia
+
+GESCHICHTE
+Quando entri nella locanda, si fa silenzio. La voce si è sparsa: {n} è stato da Gustav. E da Erna. E da allora porta in tasca qualcosa che nessuno deve vedere.
+
+Lotte siede al tavolo vicino alla finestra, a braccia conserte. «Allora vuoi andare alla torre.» Sistema i pezzi, stavolta lentamente. «Allora prima devi passare da me. Non ti lascio andare solo perché piaci al vecchio.»
+
+Mezzo villaggio si accalca attorno al tavolo. Gustav siede nel suo angolo con gli occhi chiusi, come se dormisse. Non dorme.
+
+Prima regola, pensi. Fuori i pezzi.
+
+AUFTRAG
+Finisci la partita. La porta del villaggio si aprirà con qualsiasi risultato.
+
+DANACH
+Lotte fissa la scacchiera. Poi sorride e ti tende la mano. «Va bene. Puoi andare. Ma scrivimi com’è la torre dentro.» La mattina dopo Erna ti accompagna fino al limitare del bosco. Lì si ferma. «Da qui vai da solo, piccolo.»
+
+DANACH OHNE SIEG
+Lotte mette via i pezzi. «Promettimi la rivincita al tuo ritorno!» Vi avviate insieme verso la porta aperta del villaggio.
+
+BELOHNUNG
+Viandante
+
+GEGNER AM ANFANG
+Allora vuoi andare alla torre? Mostrami cosa ti ha insegnato nonna Erna.
+
+GEGNER GEWINNT
+La porta è aperta. Fai attenzione sul ponte!
+
+GEGNER VERLIERT
+Va bene … puoi andare. Salutami il maestro!

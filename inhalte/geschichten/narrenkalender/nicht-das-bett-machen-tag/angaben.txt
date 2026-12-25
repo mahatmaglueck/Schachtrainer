@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: bett
+ZEICHEN: 🛏️
+FARBEN: sky32, sky9
+BEGINN: 21. Dezember
+TAGE: 4
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nb1
+LEHRER: Oma Erna
+AUFGABE: Endspiel
+ANZAHL: 1
+ENDSPIEL: Bauer durchbringen
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nb2
+LEHRER: Oma Erna
+AUFGABE: Duell
+GEGNER: Lotte
+ZIEL: gewinnen
+BEDINGUNG: König bleibt bis Zug 15

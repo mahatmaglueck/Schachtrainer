@@ -1,0 +1,32 @@
+TITEL
+Rey de la colina
+
+ORT
+La fortaleza paciente
+
+GEGNER ZUR BEGRÜSSUNG
+El centro es de quien sabe esperar.
+
+EINLEITUNG
+En la niebla ves cuatro piedras claras en el patio del castillo. Mira limpia el rocío de una de ellas con la manga. «Aquí es donde el sol brilló primero.»
+
+Toma a su rey en la mano. «Al mío también le gusta el calor.»
+
+AUFTRAG
+Lleva tu rey a salvo a d4, e4, d5 o e5. El mate también gana.
+
+REGEL
+Ajedrez normal, pero también ganas si tu rey llega a salvo a una de las cuatro casillas centrales d4, e4, d5 o e5.
+
+TIPP
+Comprueba primero qué casillas ataca Mira. Deja que tus piezas aseguren el camino.
+
+WEITERE TIPPS
+Ocupa el centro con peones y caballos: así el rey rival no podrá llegar.
+
+Tu rey necesita escolta: primero desarrolla las piezas, luego avanza.
+
+Vigila al rey rival: él también puede subir a la colina.
+
+LERNZIEL
+El centro, la actividad del rey, controlar casillas

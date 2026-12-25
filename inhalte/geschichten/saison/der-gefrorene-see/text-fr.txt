@@ -1,0 +1,51 @@
+TITEL
+Le lac gelé
+
+ORT
+le lac gelé
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La glace sur le lac
+
+GESCHICHTE
+L’hiver est arrivé à Pionville. Les toits portent d’épais bonnets de neige, et le lac au bord du village est si bien gelé que les enfants y patinent.
+
+Un soir, un échiquier se dresse au milieu de la glace – entièrement taillé dans la glace, ses pièces scintillent à la lumière des lanternes. À côté, une jeune femme en manteau bleu pâle, des cristaux de glace dans les cheveux. « Je suis Frostine », lance-t-elle. « Je ne viens que quand le lac gèle. Et je ne joue que contre les meilleurs. »
+
+Gustav resserre son écharpe. « Sur la glace, on glisse vite, {n}. Frostine n’attend que ça. Échauffe-toi – avec de la tactique. »
+
+AUFTRAG
+Deux énigmes pour s’échauffer. Frostine ne pardonne aucune pièce non protégée – sur la glace, chaque pas compte.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+Tes doigts sont chauds, ton regard est clair. Frostine te fait signe de venir sur la glace.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Échecs sur glace
+
+GESCHICHTE
+La glace craque doucement sous tes pieds. Frostine pose la dernière pièce, son souffle forme de petits nuages. « Qui fait une erreur sur la glace », dit-elle, « glisse jusqu’à la rive. »
+
+La moitié du village se tient sur la rive, emmitouflée dans des couvertures. Gustav lève haut la lanterne.
+
+AUFTRAG
+Doucement, {n}. Ne glisse pas – d’abord regarder, ensuite jouer.
+
+DANACH
+Frostine rit, et ses pièces fondent en petites flaques. « Tu tiens bien sur la glace. L’hiver prochain, je reviens – plus forte. » Elle t’offre un cristal de glace qui ne fond jamais.
+
+GEGNER AM ANFANG
+Qui fait une erreur sur la glace glisse jusqu’à la rive !
+
+GEGNER GEWINNT
+Glissé ! Reviens quand tu auras le pied sûr.
+
+GEGNER VERLIERT
+Tu tiens bien sur la glace. L’hiver prochain, je reviens – plus forte !

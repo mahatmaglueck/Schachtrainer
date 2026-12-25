@@ -1,0 +1,34 @@
+TITEL
+Course de pions
+
+ORT
+Pionville
+
+GEGNER ZUR BEGRÜSSUNG
+Cette fois, mes pions vont passer !
+
+EINLEITUNG
+Au Cavalier Noir, quelque chose cliquette sous la table. Lotte repêche le dernier cavalier dans la corbeille à pain. « Toi, tu restes là. » Sur l’échiquier, il ne reste que les pions.
+
+« Alors, {n} ? Qui arrive le premier de l’autre côté ? » Lotte tapote la dernière rangée. « Moi, je compte déjà mes pas. »
+
+AUFTRAG
+Arrive avant Lotte. Amène un pion sur la dernière rangée.
+
+REGEL
+Uniquement des pions ! Le premier qui amène un pion sur la dernière rangée gagne. Celui qui n’a plus de coup ou perd tous ses pions a perdu.
+
+TIPP
+Compte les pas jusqu’au but. Quel pion a la voie libre ?
+
+WEITERE TIPPS
+Les pions prennent en diagonale vers l’avant. Un pion qu’aucun pion adverse ne peut plus arrêter s’appelle un pion passé.
+
+Compte les coups jusqu’à la dernière rangée : celui qui en a besoin de moins gagne la course.
+
+Une percée aide souvent : sacrifie un pion pour en libérer un autre.
+
+Garde tes pions ensemble – côte à côte, ils se protègent mutuellement.
+
+LERNZIEL
+Jeu de pions, percées, promotion

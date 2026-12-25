@@ -1,0 +1,14 @@
+TITEL
+Intorno al muro
+
+GEGNER ZUR BEGRÜSSUNG
+Chi pensa oltre l’angolo arriva prima.
+
+EINLEITUNG
+Nonna Erna ha messo muri e bandiere sulla scacchiera. «Oggi nessun avversario, {n}. Solo tu e la via più breve.»
+
+REGEL
+Prendi tutte le bandiere con meno mosse possibili. Solo il cavallo salta i muri.
+
+TIPP
+Cerca prima la strada per la bandiera più difficile da raggiungere.

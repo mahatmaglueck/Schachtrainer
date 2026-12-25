@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: bruecke
+ZEICHEN: 🌉
+FARBEN: amber60, amber26
+ENDGEGNER: Ben
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: bru1
+LEHRER: Oma Erna
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Verteidigung, Hängende Figur
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: bru2
+LEHRER: Oma Erna
+AUFGABE: Duell
+GEGNER: Ben
+ZIEL: gewinnen
+BEDENKZEIT: ohne Uhr
+VORHER STARK IN: Sicherheit 4

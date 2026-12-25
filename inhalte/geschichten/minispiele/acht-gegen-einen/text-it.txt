@@ -1,0 +1,11 @@
+TITEL
+Otto contro uno
+
+GEGNER ZUR BEGRÜSSUNG
+Una torre contro otto? A un cavaliere basta!
+
+REGEL
+Porta uno dei tuoi otto pedoni all’ultima traversa. La torre vuole catturarli tutti prima.
+
+TIPP
+La torre non può catturare facilmente i pedoni che si difendono a vicenda.

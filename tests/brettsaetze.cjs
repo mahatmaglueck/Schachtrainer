@@ -1,7 +1,7 @@
 /* Alle Sätze, die Trainer und Gegner am Brett sagen, aus der laufenden App gesammelt.
-   Schreibt tools/stimmen/brett.txt neu:  node tests/brettsaetze.cjs --schreiben
+   Schreibt stimmen/de/brett/texte.txt neu:  node tests/brettsaetze.cjs --schreiben
    Lücken stehen als „#“. Gesprochen wird dann ein Satz ohne Feld, Zug oder Zahl (GESPROCHEN). */
-const fs=require('node:fs'),path=require('node:path'),ZIEL=path.join(__dirname,'../tools/stimmen/brett.txt')
+const fs=require('node:fs'),path=require('node:path'),ZIEL=path.join(__dirname,'../stimmen/de/brett/texte.txt')
 // Schlüssel → was die Stimme sagt, wenn der Text auf dem Bildschirm eine Lücke hat
 const GESPROCHEN={
  'na.warn':'Vorsicht, da kann man dich schlagen!','na.best':'Alles weg. Kürzer geht es nicht!','na.solved':'Alles weg. Es geht noch kürzer. Findest du den Weg?',
@@ -188,7 +188,7 @@ function liste(saetze){
  return out.join('\n')+'\n'
 }
 let STIMMEN
-const stimmen=()=>{const R=path.join(__dirname,'../figuren');return STIMMEN??=fs.readdirSync(R).filter(n=>{try{return JSON.parse(fs.readFileSync(path.join(R,n,'figur.json'),'utf8')).stimme}catch(e){return false}})}
+const stimmen=()=>{const R=path.join(__dirname,'../inhalte/figuren');return STIMMEN??=fs.readdirSync(R).filter(n=>{try{return JSON.parse(fs.readFileSync(path.join(R,n,'figur.json'),'utf8')).stimme}catch(e){return false}})}
 module.exports={sammeln,liste,stimmen,spricht,ton,GESPROCHEN,ZIEL}
 if(require.main===module){
  const {chromium}=require('playwright-core'),{server,seed}=require('./browser-fixture.cjs')

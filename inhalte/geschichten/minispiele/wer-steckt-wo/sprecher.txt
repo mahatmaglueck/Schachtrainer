@@ -1,0 +1,11 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[suche-1]
+erna: [warmly] Ich hab sie gut versteckt. Aber nicht zu gut.
+
+[suche-2]
+erzaehler: Oma Erna schiebt dir ein leeres Brett zu.
+erna: [warmly] Heute brauchst du keine schnellen Finger, nur gute Augen. Lass dir Zeit.
+
+[suche-say]
+erzaehler: Versteckte Figuren aufspüren

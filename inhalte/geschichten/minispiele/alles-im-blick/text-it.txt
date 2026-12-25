@@ -1,0 +1,11 @@
+TITEL
+Tutto sotto controllo
+
+GEGNER ZUR BEGRÜSSUNG
+Dalla mia panchina vedo tutto il paese.
+
+REGEL
+Disponi {k} pezzi: {l}. Insieme devono attaccare ogni casa libera. Tocca per mettere, tocca ancora per togliere.
+
+TIPP
+Al centro un pezzo vede di più.

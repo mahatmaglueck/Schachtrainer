@@ -138,7 +138,7 @@ class PageController extends Controller {
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
-			'audio' => $voices->bundled($lang) ? $this->urls->linkTo(Application::APP_ID, 'audio/de/') : substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
+			'audio' => substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
 			'voices' => $sounds ?: new \stdClass(),
 			'voiceLang' => $lang,
 			'stories' => $stories,

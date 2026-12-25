@@ -1,0 +1,49 @@
+TITEL
+Festa degli aquiloni
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Il filo spezzato
+
+GESCHICHTE
+Il vento d’autunno spazza foglie gialle sulla lunga strada. Fridolin si tiene il monocolo e legge il giornale camminando.
+
+«Edizione straordinaria», mormora. «Alla festa degli aquiloni si è spezzato un filo. L’aquilone del sindaco ha sorvolato tre villaggi ed è stato visto l’ultima volta in cima a una torre. La lezione: tutto dipende dal filo.»
+
+«Ed ecco un indovinello», dice. «Cammino solo in diagonale e per tutta la vita vedo un solo colore. Mio fratello vede solo l’altro. Chi sono?» Ripiega il giornale. «La soluzione la saprà dopo il lavoro.»
+
+AUFTRAG
+Un pezzo inchiodato è come un aquilone appeso al filo. Trovi due inchiodature.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+Fridolin annuisce. «Corretto. È l’alfiere. Sulla diagonale giusta è lui a tenere il filo.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’aquilone rosso
+
+GESCHICHTE
+Sulla collina Vera fa volare un aquilone rosso. Non ha fretta. «Il vento terrà tutto il pomeriggio», dice. «Giochiamo finché non cala?»
+
+AUFTRAG
+Giochi almeno 25 mosse contro Vera. Tenga salda la Sua posizione come il filo di un aquilone. Il risultato è secondario.
+
+REGEL
+Giocare almeno 25 mosse.
+
+DANACH
+Il vento cala e l’aquilone rosso atterra dolcemente ai tuoi piedi. Vera te lo regala. Ricevi l’adesivo dell’aquilone.
+
+GEGNER AM ANFANG
+Il vento è buono. Cominciamo.
+
+GEGNER GEWINNT
+Il tuo filo si è spezzato. Succede.
+
+GEGNER VERLIERT
+Non hai mollato il filo. Bello.

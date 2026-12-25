@@ -1,0 +1,11 @@
+TITEL
+Deux chasseurs
+
+GEGNER ZUR BEGRÜSSUNG
+Patience. Il y en a toujours un qui passe.
+
+REGEL
+Arrête huit pions avec tes deux tours. Si l’un arrive en bas, tu perds.
+
+TIPP
+Attaque de côté ou par-derrière et ne mets aucune tour en danger.

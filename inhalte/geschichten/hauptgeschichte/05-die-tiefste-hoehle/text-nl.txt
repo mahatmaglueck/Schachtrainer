@@ -1,0 +1,64 @@
+TITEL
+De diepste grot
+
+AKT
+Akte II
+
+ORT
+de grot
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De examinator
+
+GESCHICHTE
+Aan de voet van de Nevelbergen staat een oude bibliotheek, half in de rots gebouwd. Tussen de kasten wacht een magere heer met monocle en donkergroen vest: de spitsvondige Fridolin.
+
+„Theo heeft je gestuurd”, zegt hij zonder op te kijken. „Hij stuurt me iedereen die hij mag en niet verder kan brengen. Je hebt Kai verslagen. En toch verlies je partijen. Niet door je tegenstanders, maar door iemand die je heel goed kent.”
+
+Hij pakt een lantaarn en leidt je door een deur achter de laatste kast. Een trap, dan een grot. Aan de wanden glimmen borden – en op elk staat een stelling uit je eigen partijen. Elk een fout.
+
+„Jouw fouten”, zegt Fridolin. „Daar ben je. Verbeter ze. Wie naar de toren wil, moet eerst langs zichzelf.”
+
+AUFTRAG
+Twee stellingen uit je eigen partijen – precies die waarop je schaduw wacht. Vind de zet die je toen gemist hebt.
+
+KNOPF
+Twee van je fouten
+
+HINWEIS
+Daarvoor heb je je eigen partijen nodig: haal en analyseer ze bij „Profiel → Mijn partijen”.
+
+DANACH
+De borden aan de wanden worden een voor een donker. Alleen in de verste hoek van de grot beweegt nog iets.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+De schaduw
+
+GESCHICHTE
+Uit het donker stapt een gestalte. Hij heeft jouw lengte, jouw cape, jouw manier van lopen – alleen zijn gezicht is van rook, en de ogen gloeien wit.
+
+„Jouw schaduw”, zegt Fridolin zacht. „Hij speelt zoals jij op je slechtste dag. Hij kent elk stuk dat jij ooit hebt laten hangen.”
+
+De schaduw gaat aan het bord zitten. Hij zegt niets. Hij wacht alleen op jouw fout.
+
+AUFTRAG
+Hij wacht op je oude fouten. Maak er geen. Dat is alles.
+
+DANACH
+De schaduw valt uiteen in rook, en door een spleet in het plafond valt maanlicht. Fridolin poetst zijn monocle. „Nou. Dat was – acceptabel.” Van hem is dat een medaille. Dan, na een pauze: „Ik begeleid u nog een stukje. Ik zou graag zien hoe dit afloopt.”
+
+BELOHNUNG
+Grotveroveraar
+
+GEGNER AM ANFANG
+(De schaduw zegt niets. Hij wacht op je fout.)
+
+GEGNER GEWINNT
+(De schaduw fluistert: die fout kende je.)
+
+GEGNER VERLIERT
+(De schaduw lost op in rook.)

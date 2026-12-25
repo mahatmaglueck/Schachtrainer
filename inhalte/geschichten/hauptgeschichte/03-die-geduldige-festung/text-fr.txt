@@ -1,0 +1,59 @@
+TITEL
+La forteresse patiente
+
+AKT
+Acte II
+
+ORT
+la forteresse
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Le coach de la vallée
+
+GESCHICHTE
+Derrière le pont, le sentier descend à pic dans la vallée, où la brume repose comme du lait dans un bol. Au bout, devant une forteresse de pierre grise, un homme en pull jaune moutarde est assis sur une chaise pliante, un crayon derrière l’oreille, un carnet sur les genoux.
+
+« C’est toi, celui du pont », dit-il sans lever les yeux. « Ben ne siffle que quand quelqu’un passe. Je suis Théo. » Il tourne une page. « Mira échange tout jusqu’à ce qu’il ne reste presque rien sur l’échiquier. Puis elle attend. Et tôt ou tard, tu gaffes parce que tu t’ennuies. »
+
+Il montre deux échiquiers presque vides : deux rois, quelques pions. « C’est ici que les parties se décident. Pas là-haut, dans la mêlée. »
+
+Tu penses aux mots d’Erna, à la tour de Gustav. Théo remarque ton regard. « Tu veux aller tout en haut, hein ? Alors apprends d’abord à ne pas glisser ici, en bas. »
+
+AUFTRAG
+Une finale : faire passer le pion. Mira échange tout – à la fin, c’est exactement ce genre de position qui décide. Ensuite, on frappe à la porte.
+
+KNOPF
+Vers la finale de pions
+
+DANACH
+Théo referme son carnet. « Bien. Et retiens : l’ennui est sa pièce la plus forte. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Devant la porte
+
+GESCHICHTE
+La porte s’ouvre en grinçant. Mira se tient derrière, un grand bouclier rond en bois au bras, sa tresse brune sur l’épaule. « Je ne suis pas pressée », dit-elle calmement. « Et toi ? »
+
+Vous jouez dans la cour. Elle échange cavalier contre cavalier, fou contre fou. La brume rampe par-dessus les murs. Théo est assis sur le côté et ne prend pas de notes. C’est une première.
+
+AUFTRAG
+Ne t’énerve pas. Chaque échange est une question : qui est mieux après ?
+
+DANACH
+Mira baisse son bouclier. « Tu as été plus patient que moi. Ça arrive rarement. » Elle montre les montagnes. « Kai attend au col du Tonnerre. Et Kai est tout sauf patient. » Théo se lève et replie sa chaise. « Je viens avec toi. Personne ne passe le col seul. »
+
+BELOHNUNG
+Briseur de forteresse
+
+GEGNER AM ANFANG
+Je ne suis pas pressée. Et toi ?
+
+GEGNER GEWINNT
+La patience bat la hâte. La forteresse reste fermée.
+
+GEGNER VERLIERT
+Tu as été plus patient que moi. La porte est ouverte.

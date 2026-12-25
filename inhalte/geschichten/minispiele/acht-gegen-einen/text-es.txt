@@ -1,0 +1,11 @@
+TITEL
+Ocho contra uno
+
+GEGNER ZUR BEGRÜSSUNG
+¿Una torre contra ocho? ¡A un caballero le basta!
+
+REGEL
+Lleva uno de tus ocho peones a la última fila. La torre quiere capturarlos a todos antes.
+
+TIPP
+La torre no puede capturar sin más peones que se defienden entre sí.

@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: winter
+ZEICHEN: ❄️
+FARBEN: sky90, sky45
+ENDGEGNER: Frostine
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: win1
+LEHRER: Gustav
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Hängende Figur, Verteidigung
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: win2
+LEHRER: Gustav
+AUFGABE: Duell
+GEGNER: Frostine
+ZIEL: gewinnen
+BEDENKZEIT: 10+5
+STICKER: winter

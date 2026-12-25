@@ -1,0 +1,14 @@
+TITEL
+Kto się gdzie ukrył?
+
+GEGNER ZUR BEGRÜSSUNG
+Dobrze je ukryłam. Ale nie za dobrze.
+
+EINLEITUNG
+Babcia Erna podsuwa ci pustą szachownicę. „Dziś nie trzeba szybkich palców, {n}, tylko dobrych oczu. Nie śpiesz się.”
+
+REGEL
+Na szachownicy ukryły się figury: {l}. Dotknij pola: liczba mówi, ile figur je atakuje. Znajdź wszystkie kilkoma pytaniami.
+
+TIPP
+Zero też pomaga: nikt tam nie atakuje.

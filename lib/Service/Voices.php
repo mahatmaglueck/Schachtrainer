@@ -6,18 +6,20 @@ namespace OCA\Schachtrainer\Service;
 
 /**
  * Aufnahmen zum Vorlesen und für die Stimmen am Brett.
- * Aus dem Quellcode installiert liegen sie als Dateien in audio/de/. Das Paket aus dem App Store kommt ohne sie, weil es sonst zu groß wäre.
- * Dann gibt es sie in zwei Teilen beim Release (tools/stimmen/paket.py): Die Stimmen am Brett holt der Server von selbst, die Geschichten,
- * sobald jemand sie in den persönlichen Einstellungen anfordert (BackgroundJob/LoadVoices). Beide bleiben in den App-Daten dieser Nextcloud,
- * die Browser sprechen nur mit ihr. Angeboten wird ein Satz nur, wenn seine Aufnahme zum heutigen Text passt.
- * Andere Sprachen haben dieselben zwei Teile, nur mit Kürzel: „brett-en“. Ihr Verzeichnis liegt in data/stimmen-en.json, die Aufnahmen beim
- * Release „stimmen“ (tools/stimmen/sprache.py). Geladen werden sie erst, wenn hier jemand die App in dieser Sprache öffnet (VoiceOrder).
+ * Die App kommt ohne sie, weil sie sonst zu groß wäre. Sie liegen beim Release „stimmen“, je Sprache in zwei Teilen (tools/stimmen/liste.py):
+ * Die Stimmen am Brett holt der Server von selbst, die Geschichten, sobald jemand sie in den persönlichen Einstellungen anfordert
+ * (BackgroundJob/LoadVoices). Beide bleiben in den App-Daten dieser Nextcloud, die Browser sprechen nur mit ihr. Angeboten wird ein Satz nur,
+ * wenn seine Aufnahme zum heutigen Text passt. Was es gibt, steht in stimmen/<Sprache>/brett/aufnahmen.json und stimmen/<Sprache>/reise/aufnahmen.json.
+ * In den App-Daten heißen die Teile „brett“ und „geschichten“, außer auf Deutsch mit Kürzel: „brett-en“. Geladen wird eine Sprache erst,
+ * wenn hier jemand die App so öffnet (VoiceOrder).
  */
 class Voices {
 	public const BOARD = 'brett';
 	public const STORIES = 'geschichten';
 	public const PARTS = [self::BOARD, self::STORIES];
 	private const FOLDER = 'voices';
+	/** Ordner unter stimmen/<Sprache>/ */
+	private const DIRS = [self::BOARD => 'brett', self::STORIES => 'reise'];
 	public string $root = __DIR__ . '/../..';
 
 	public function __construct(private Depot $depot) {
@@ -32,18 +34,13 @@ class Voices {
 		return explode('-', $part)[1] ?? 'de';
 	}
 
-	/** Liegen die Aufnahmen als Dateien bei der App? Das gibt es nur auf Deutsch. */
-	public function bundled(string $lang = 'de'): bool {
-		return $lang === 'de' && is_file($this->root . '/audio/de/aufnahmen.json');
-	}
-
 	private function wanted(string $part): ?array {
 		$lang = self::lang($part);
-		if (!preg_match('/^[a-z]{2}$/D', $lang)) {
+		$dir = self::DIRS[explode('-', $part)[0]] ?? null;
+		if ($dir === null || !preg_match('/^[a-z]{2}$/D', $lang)) {
 			return null;
 		}
-		$all = json_decode((string)@file_get_contents($this->root . '/data/stimmen' . ($lang === 'de' ? '' : '-' . $lang) . '.json'), true);
-		return Depot::valid(is_array($all) ? ($all[explode('-', $part)[0]] ?? null) : null);
+		return Depot::valid(json_decode((string)@file_get_contents("$this->root/stimmen/$lang/$dir/aufnahmen.json"), true));
 	}
 
 	/** Verzeichnis des geladenen Teils, sofern seine Datei vollständig da ist. */
@@ -53,10 +50,6 @@ class Voices {
 
 	/** Absatz → Prüfsumme für alles, was heute abgespielt werden darf. */
 	public function list(string $lang = 'de'): array {
-		if ($this->bundled($lang)) {
-			$l = json_decode((string)file_get_contents($this->root . '/audio/de/aufnahmen.json'), true);
-			return is_array($l) ? $l : [];
-		}
 		$out = [];
 		foreach (self::parts($lang) as $part) {
 			$out += $this->usable($part);
@@ -70,11 +63,8 @@ class Voices {
 		return $have ? array_map(fn (array $e) => $e[2], array_filter($want['index'], fn (array $e, $id) => ($have['index'][$id][2] ?? null) === $e[2], ARRAY_FILTER_USE_BOTH)) : [];
 	}
 
-	/** Stand eines Teils: bundled, none (dieses Paket kennt keine), missing, old oder ready. */
+	/** Stand eines Teils: none (dieses Paket kennt keine), missing, old oder ready. */
 	public function status(string $part): array {
-		if ($this->bundled(self::lang($part))) {
-			return ['state' => 'bundled', 'count' => count($this->list()), 'mb' => 0];
-		}
 		$want = $this->wanted($part);
 		if (!$want) {
 			return ['state' => 'none', 'count' => 0, 'mb' => 0];
@@ -85,7 +75,7 @@ class Voices {
 
 	/** Einen Teil laden. Erst wenn Größe und Prüfsumme stimmen, ersetzt die neue Datei die alte. */
 	public function load(string $part): array {
-		$want = $this->bundled(self::lang($part)) ? null : $this->wanted($part);
+		$want = $this->wanted($part);
 		if (!$want || $this->status($part)['state'] === 'ready') {
 			return $this->status($part);
 		}

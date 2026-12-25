@@ -1,0 +1,14 @@
+TITEL
+Autour du mur
+
+GEGNER ZUR BEGRÜSSUNG
+Qui pense au-delà du coin arrive plus vite.
+
+EINLEITUNG
+Mamie Erna a posé des murs et des drapeaux sur l’échiquier. « Pas d’adversaire aujourd’hui, {n}. Juste toi et le plus court chemin. »
+
+REGEL
+Prends tous les drapeaux en le moins de coups possible. Seul le cavalier saute les murs.
+
+TIPP
+Cherche d’abord le chemin vers le drapeau le plus difficile à atteindre.

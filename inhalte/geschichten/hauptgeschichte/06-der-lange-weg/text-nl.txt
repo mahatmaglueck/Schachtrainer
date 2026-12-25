@@ -1,0 +1,57 @@
+TITEL
+De lange weg
+
+AKT
+Akte II
+
+ORT
+de lange weg
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De wandelaarster
+
+GESCHICHTE
+Achter de grot begint een eindeloze laan van populieren. Helemaal aan het eind, piepklein, zie je voor het eerst de toren. Hij is zwarter dan Gustav beschreef.
+
+Op een mijlpaal zit een jonge vrouw met een donker bobkapsel en een olijfgroen wandeljack, een kaart op haar knieën, een kompas aan een ketting. „Ik ben Vera”, zegt ze. „Ik loop elke dag de weg naar de toren. Ik heb nooit gerend.”
+
+Fridolin schraapt zijn keel. „Vera wint niet met één klap, maar met honderd kleine stapjes. Kent u uw openingen echt? Of maar ongeveer?”
+
+AUFTRAG
+Vera opent met het damegambiet. Speel uw eerste drie zetten met zwart zonder hulp.
+
+KNOPF
+Naar het damegambiet
+
+DANACH
+Vera vouwt haar kaart op. „Goed voorbereid. Laten we dan een stukje samen lopen.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Honderd kleine stapjes
+
+GESCHICHTE
+Onder de laatste populier zet Vera een bord op een boomstronk. De avondzon werpt lange schaduwen. „Ik speel niet op valstrikken”, zegt ze. „Ik speel op goede velden. Op het eind heb je er gewoon geen meer.”
+
+Haar klok tikt naast je. Achter haar rijst, dichterbij dan ooit, de zwarte toren de lucht in.
+
+AUFTRAG
+Maak een plan. En dan nog een. Wie geen plan heeft, is van Vera.
+
+DANACH
+Vera glimlacht en legt haar kompas in je hand. „Je hebt het niet meer nodig – maar neem het toch mee.” Fridolin neemt afscheid met een korte buiging. „Vanaf hier telt alleen nog wat u hebt geleerd.” Bij de poort van de toren wacht iemand in een donkerblauwe jas – met een brief in de hand.
+
+BELOHNUNG
+Padvinder
+
+GEGNER AM ANFANG
+Ik speel niet op valstrikken. Ik speel op goede velden.
+
+GEGNER GEWINNT
+Honderd kleine stapjes – en je had geen goede velden meer.
+
+GEGNER VERLIERT
+Je vindt je weg. Neem toch mijn kompas mee.

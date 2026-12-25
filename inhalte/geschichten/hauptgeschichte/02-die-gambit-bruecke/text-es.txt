@@ -1,0 +1,59 @@
+TITEL
+El puente de los Gambitos
+
+AKT
+Acto II
+
+ORT
+el puente
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El guardián del puente
+
+GESCHICHTE
+El bosque es más espeso de lo que parecía desde el pueblo. Tras medio día, el camino acaba de golpe ante un barranco. Un viejo puente de madera se balancea con el viento. Delante hay un chico de pelo rubio alborotado, chaleco rojo y una espada de madera al hombro.
+
+«¡Alto!», grita. «Soy Ben, y este es mi puente. Quien quiera cruzar tiene que sobrevivir a mi ataque.» Sonríe. «Hasta ahora nadie lo ha conseguido.»
+
+Te metes la mano en el bolsillo. Junto al peón de Gustav cruje una nota que Erna te metió a escondidas: «Quien ataca con furia deja abierta la puerta de atrás. Primero defiende, pequeño. Luego contraataca.»
+
+Ben te ha estado observando. «¿Qué tienes ahí? ¿Un amuleto?» Guardas rápido el peón. «Solo un peón.» – «Los peones», dice Ben con desdén, «los sacrifico para desayunar.»
+
+AUFTRAG
+Dos acertijos, tesoro. A Ben le gusta amenazar – y le gusta regalar. Quien ve las dos cosas no se cae del puente.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+Ben hace girar su espada de madera. «¿Has practicado? Bien. Así al menos será emocionante.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Asalto al puente
+
+GESCHICHTE
+Ben coloca un tablero en medio de los tablones. Debajo ruge el río. «Sacrifico lo que quiero», dice. «Peones, caballos, lo que sea. Mientras tu rey se tambalee.»
+
+El puente se balancea un poco más con cada una de sus jugadas. Notas el peón de madera a través de la tela contra la pierna. Primera regla: sacar las piezas. Segunda regla: rey a salvo.
+
+AUFTRAG
+Acepta sus regalos si no cuestan nada – y luego cierra la puerta.
+
+DANACH
+Ben se sienta en los tablones y se ríe. «¡Has resistido mi ataque! Respeto.» Silba con los dedos, y desde el otro lado del barranco le responde un silbido. «Ese era Theo, abajo en el valle. Entrena a todos los que quieren llegar a la fortaleza de Mira. Dile que te manda Ben – así no tendrás que demostrar nada primero.»
+
+BELOHNUNG
+Cruzapuentes
+
+GEGNER AM ANFANG
+¡Alto! ¡Solo cruza mi puente quien sobreviva a mi ataque!
+
+GEGNER GEWINNT
+¡Y fuera del puente! Quizá la próxima vez.
+
+GEGNER VERLIERT
+¡¿Has resistido mi ataque?! Vale – cruza.

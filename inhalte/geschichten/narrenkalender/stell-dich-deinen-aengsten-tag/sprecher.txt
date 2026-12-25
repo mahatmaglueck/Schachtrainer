@@ -1,0 +1,25 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[na1-1]
+erzaehler: Fridolin steht mit der Laterne am Höhleneingang.
+fridolin: [seriously] Heute stellen wir uns dem, was wir fürchten,
+erzaehler: sagt er.
+fridolin: Bei Ihnen: der eigene Schatten.
+
+[na1-out]
+erzaehler: [mysteriously] Die Laterne flackert. Etwas bewegt sich in der Höhle.
+
+[na1-say]
+fridolin: Zwei Aufgaben – genau die Art Fehler, die Ihr Schatten liebt.
+
+[na2-1]
+erzaehler: Der Schatten setzt sich dir gegenüber. Diesmal hast du keine Angst.
+
+[na2-out]
+erzaehler: Der Schatten verbeugt sich und löst sich auf. Du bekommst den Mut-Sticker.
+
+[na2-lose]
+erzaehler: Der Schatten hat gewonnen – aber du hast dich ihm gestellt. Du bekommst den Mut-Sticker.
+
+[na2-say]
+fridolin: Spielen Sie gegen Ihren Schatten. Das Ergebnis ist zweitrangig – stellen Sie sich ihm.

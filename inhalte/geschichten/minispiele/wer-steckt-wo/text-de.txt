@@ -1,0 +1,14 @@
+TITEL
+Wer steckt wo?
+
+GEGNER ZUR BEGRÜSSUNG
+Ich hab sie gut versteckt. Aber nicht zu gut.
+
+EINLEITUNG
+Oma Erna schiebt dir ein leeres Brett zu. „Heute brauchst du keine schnellen Finger, {n}, nur gute Augen. Lass dir Zeit.“
+
+REGEL
+Auf dem Feld sind Figuren versteckt: {l}. Tippe ein Feld an: Die Zahl sagt, wie viele es angreifen. Finde alle mit wenigen Fragen.
+
+TIPP
+Eine Null hilft auch: Dort greift niemand an.

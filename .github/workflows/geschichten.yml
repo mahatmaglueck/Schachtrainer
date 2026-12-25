@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Veröffentlicht die Geschichten aus geschichten/, ohne dass die App ein Update braucht.
+# Veröffentlicht die Geschichten mit „ERSCHEINT: ohne App-Update“ aus inhalte/geschichten/.
 # Startet nur von Hand (Actions → Geschichten → Run workflow) und nur vom Hauptzweig.
 # Jede Nextcloud sieht sie danach in den persönlichen Einstellungen und lädt sie auf Knopfdruck.
 name: Geschichten
@@ -17,7 +17,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Prüfen und packen
-        run: python3 tools/geschichten/paket.py build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash tools/stimmen/holen.sh de stimmen-de reise
+          python3 tools/geschichten/paket.py build stimmen-de
       - name: Unterschreiben
         env:
           APP_KEY: ${{ secrets.APP_PRIVATE_KEY }}

@@ -1,0 +1,14 @@
+TITEL
+Alrededor del muro
+
+GEGNER ZUR BEGRÜSSUNG
+Quien piensa más allá de la esquina llega antes.
+
+EINLEITUNG
+La abuela Erna ha puesto muros y banderas en el tablero. «Hoy no hay rival, {n}. Solo tú y el camino más corto.»
+
+REGEL
+Recoge todas las banderas con las menos jugadas posibles. Solo el caballo salta los muros.
+
+TIPP
+Busca primero el camino a la bandera más difícil de alcanzar.

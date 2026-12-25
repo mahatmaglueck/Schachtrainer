@@ -1,0 +1,64 @@
+TITEL
+La grotte la plus profonde
+
+AKT
+Acte II
+
+ORT
+la grotte
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+L’examinateur
+
+GESCHICHTE
+Au pied des monts Brumeux se dresse une vieille bibliothèque, à moitié creusée dans la roche. Entre les rayonnages attend un monsieur maigre au monocle et au gilet vert sombre : Fridolin le pointilleux.
+
+« C’est Théo qui t’envoie », dit-il sans lever les yeux. « Il m’envoie tous ceux qu’il aime bien et qu’il ne peut plus faire progresser. Tu as battu Kai. Et pourtant, tu perds des parties. Pas à cause de tes adversaires, mais à cause de quelqu’un que tu connais très bien. »
+
+Il prend une lanterne et te conduit par une porte derrière le dernier rayonnage. Un escalier, puis une grotte. Sur les parois brillent des échiquiers – et sur chacun, une position tirée de tes propres parties. Chacune, une erreur.
+
+« Tes erreurs », dit Fridolin. « Te voilà. Corrige-les. Qui veut atteindre la tour doit d’abord passer devant soi-même. »
+
+AUFTRAG
+Deux positions de tes propres parties – exactement celles que ton ombre attend. Trouve le coup que tu avais manqué.
+
+KNOPF
+Deux de tes erreurs
+
+HINWEIS
+Il faut pour cela tes propres parties : récupère-les et analyse-les sous « Profil → Mes parties ».
+
+DANACH
+Les échiquiers des parois s’éteignent un à un. Seul, dans le coin le plus reculé de la grotte, quelque chose bouge encore.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’ombre
+
+GESCHICHTE
+Une silhouette sort de l’obscurité. Elle a ta taille, ta cape, ta démarche – seul son visage est de fumée, et ses yeux brillent d’un blanc vif.
+
+« Ton ombre », dit doucement Fridolin. « Elle joue comme toi dans ton plus mauvais jour. Elle connaît chaque pièce que tu as un jour laissée en prise. »
+
+L’ombre s’assoit devant l’échiquier. Elle ne dit rien. Elle attend juste ton erreur.
+
+AUFTRAG
+Elle attend tes vieilles erreurs. N’en fais aucune. C’est tout.
+
+DANACH
+L’ombre se dissout en fumée, et la lumière de la lune tombe par une fente du plafond. Fridolin polit son monocle. « Eh bien. C’était – acceptable. » De sa part, c’est une médaille. Puis, après une pause : « Je vous accompagnerai encore un peu. J’aimerais voir comment cela finit. »
+
+BELOHNUNG
+Conquérant de la grotte
+
+GEGNER AM ANFANG
+(L’ombre ne dit rien. Elle attend ton erreur.)
+
+GEGNER GEWINNT
+(L’ombre chuchote : cette erreur, tu la connaissais.)
+
+GEGNER VERLIERT
+(L’ombre se dissout en fumée.)

@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: faul
+ZEICHEN: 🦥
+FARBEN: amber69b, amber26b
+BEGINN: 10. August
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nf1
+LEHRER: Gustav
+AUFGABE: Rätsel
+ANZAHL: 3
+THEMEN: Matt in 1
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nf2
+LEHRER: Gustav
+AUFGABE: Duell
+GEGNER: Mira
+ZIEL: gewinnen
+BEDINGUNG: höchstens Züge 30

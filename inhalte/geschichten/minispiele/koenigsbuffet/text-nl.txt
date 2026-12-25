@@ -1,0 +1,11 @@
+TITEL
+Koningsbuffet
+
+GEGNER ZUR BEGRÜSSUNG
+Mijn koning heeft nog niet ontbeten!
+
+REGEL
+Koning tegen koning: wie eet het meest? De koningen mogen elkaar niet raken.
+
+TIPP
+Ga zo staan dat de andere koning er niet langs kan. Dat heet oppositie.

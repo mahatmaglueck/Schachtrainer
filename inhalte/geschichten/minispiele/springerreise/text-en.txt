@@ -1,0 +1,11 @@
+TITEL
+Knight’s journey
+
+GEGNER ZUR BEGRÜSSUNG
+My grandfather once rode around the whole village like that.
+
+REGEL
+Move the knight around and visit every square exactly once. You may not return to a square.
+
+TIPP
+First go where only a few ways out are left.

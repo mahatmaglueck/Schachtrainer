@@ -1,0 +1,7 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[reise-1]
+erna: [warmly] Mein Großvater ist so einmal ums ganze Dorf geritten.
+
+[reise-say]
+erzaehler: Mit dem Springer jedes Feld betreten

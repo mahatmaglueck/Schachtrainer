@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	// --- Stimmen: Stand beider Teile, auf Wunsch sofort laden ---
 	const voicePart = (name, j, later) => {
 		const n = (j.count || 0).toLocaleString('de-DE')
-		return `${name}: ` + (j.state === 'ready' || j.state === 'bundled' ? `✓ ${n} Aufnahmen`
+		return `${name}: ` + (j.state === 'ready' ? `✓ ${n} Aufnahmen`
 			: j.state === 'old' ? `${n} Aufnahmen, neue kommen von selbst` : j.state === 'missing' ? later : 'keine Aufnahmen in diesem Paket')
 	}
 	const voiceShow = j => {

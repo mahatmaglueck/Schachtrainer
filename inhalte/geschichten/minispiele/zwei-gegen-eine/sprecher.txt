@@ -1,0 +1,4 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[zwei-say]
+erzaehler: Deine zwei Türme gegen eine Dame: Wer nascht mehr? Schlagen ist erlaubt.

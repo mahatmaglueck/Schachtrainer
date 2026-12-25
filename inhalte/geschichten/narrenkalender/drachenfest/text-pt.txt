@@ -1,0 +1,49 @@
+TITEL
+Festa dos papagaios de papel
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O fio partido
+
+GESCHICHTE
+O vento de outono varre folhas amarelas pelo longo caminho. O Fridolin segura o monóculo e lê o jornal enquanto anda.
+
+«Edição especial», murmura ele. «Na festa dos papagaios partiu-se um fio. O papagaio do presidente da câmara sobrevoou três aldeias e foi visto pela última vez no topo de uma torre. A lição: tudo depende do fio.»
+
+«E aqui uma adivinha», diz ele. «Só ando na diagonal e vejo toda a vida uma única cor. O meu irmão só vê a outra. Quem sou eu?» Dobra o jornal. «Saberá a solução depois do trabalho.»
+
+AUFTRAG
+Uma peça cravada fica presa como um papagaio ao fio. Encontre duas cravadas.
+
+KNOPF
+Resolver dois desafios
+
+DANACH
+O Fridolin acena. «Correto. É o bispo. Na diagonal certa, é ele que segura o fio.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+O papagaio vermelho
+
+GESCHICHTE
+Na colina, a Vera lança um papagaio vermelho. Não tem pressa. «O vento aguenta a tarde toda», diz ela. «Jogamos até ele parar?»
+
+AUFTRAG
+Jogue pelo menos 25 lances contra a Vera. Segure a sua posição com firmeza, como o fio de um papagaio. O resultado é secundário.
+
+REGEL
+Jogar pelo menos 25 lances.
+
+DANACH
+O vento para, e o papagaio vermelho pousa suavemente aos teus pés. A Vera oferece-to. Recebes o autocolante do papagaio.
+
+GEGNER AM ANFANG
+O vento está bom. Vamos começar.
+
+GEGNER GEWINNT
+O teu fio partiu-se. Acontece.
+
+GEGNER VERLIERT
+Não largaste o fio. Que bonito.

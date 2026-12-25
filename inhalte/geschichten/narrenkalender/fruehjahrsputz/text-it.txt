@@ -1,0 +1,49 @@
+TITEL
+Pulizie di primavera
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Aprite le finestre!
+
+GESCHICHTE
+Nella notte è arrivata la primavera. Erna spalanca tutte le finestre della locanda e apre il Corriere di Pedonia con tanto slancio che vola la polvere.
+
+«Edizione straordinaria», legge. «Grandi pulizie di primavera! Due alfieri sono rimasti tutto l’inverno sulla loro casa e hanno messo su il muschio. Un cavallo è stato trovato addormentato nell’armadio delle scope. Tutti i pezzi sono pregati di uscire subito all’aria fresca.»
+
+Accanto c’è un indovinello: «A ogni passo cambio colore e salto ogni staccionata. Chi sono?» Erna strizza l’occhio. «Prima si pulisce, piccino. Poi si indovina.»
+
+AUFTRAG
+Un’apertura, tesoro mio. Tira fuori tutti i pezzi che sono ancora nell’armadio.
+
+KNOPF
+Gioca un’apertura
+
+DANACH
+Le finestre sono aperte, i pezzi sono fuori. «Era il cavallo», svela Erna. «Nemmeno a lui piace stare nell’armadio.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Tutti i pezzi fuori
+
+GESCHICHTE
+Mira è appoggiata alla staccionata, lo scudo appena lucidato. «Mi piace aspettare», dice. «Ma in primavera aspetto fuori.» Erna ti mette in mano una scopa.
+
+AUFTRAG
+Gioca contro Mira e fai uscire entrambi i cavalli e entrambi gli alfieri entro la mossa 12. Il risultato non conta, piccino.
+
+REGEL
+Sviluppare entrambi i cavalli e entrambi gli alfieri entro la mossa 12.
+
+DANACH
+Non c’è più polvere sulla scacchiera. Mira annuisce lentamente. «Così è più bello.» Ricevi l’adesivo della primavera.
+
+GEGNER AM ANFANG
+Ho aspettato tutto l’inverno. Oggi no.
+
+GEGNER GEWINNT
+I tuoi pezzi dormivano ancora.
+
+GEGNER VERLIERT
+Ben arieggiato. Rispetto.

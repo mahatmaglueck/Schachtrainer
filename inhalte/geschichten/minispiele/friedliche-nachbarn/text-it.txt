@@ -1,0 +1,11 @@
+TITEL
+Vicini in pace
+
+GEGNER ZUR BEGRÜSSUNG
+I buoni vicini non si danno fastidio.
+
+REGEL
+Disponi {k} pezzi: {l}. Nessuno può attaccarne un altro. Tocca per mettere, tocca ancora per togliere.
+
+TIPP
+Comincia dal bordo e lascia spazio su ogni traversa.

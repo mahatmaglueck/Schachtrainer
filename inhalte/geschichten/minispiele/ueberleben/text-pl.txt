@@ -1,0 +1,32 @@
+TITEL
+Przetrwaj
+
+ORT
+Jaskinia u stóp Mglistych Gór
+
+GEGNER ZUR BEGRÜSSUNG
+Twój cień nic nie mówi. Tylko ustawia bierki.
+
+EINLEITUNG
+W jaskini woda kapie do miski. Obok szachownicy leży skoczek. Sięgasz po niego. Twój cień też. Tylko że po jego stronie skoczek już stoi.
+
+Liczysz krople. Przy piętnastej miska nagle dźwięczy jak mały dzwonek.
+
+AUFTRAG
+Brakuje ci skoczka. Wytrzymaj 15 własnych ruchów, nie dając się zamatować.
+
+REGEL
+Brakuje ci skoczka. Wytrzymaj 15 własnych ruchów bez mata – i zaliczone.
+
+TIPP
+Przed każdym ruchem sprawdź, gdzie twój cień może dać następnego szacha.
+
+WEITERE TIPPS
+Bronić się to: król bezpieczny, figury osłonięte, żadnych dziur.
+
+Wymieniaj, gdzie się da – każda wymiana osłabia atak.
+
+Po każdym ruchu przeciwnika zapytaj: co teraz grozi?
+
+LERNZIEL
+Obrona, dostrzeganie zagrożeń

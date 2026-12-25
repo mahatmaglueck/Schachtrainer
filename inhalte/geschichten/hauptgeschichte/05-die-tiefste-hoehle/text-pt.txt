@@ -1,0 +1,64 @@
+TITEL
+A caverna mais profunda
+
+AKT
+Ato II
+
+ORT
+a caverna
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O examinador
+
+GESCHICHTE
+Ao pé das Montanhas Nebulosas há uma velha biblioteca, meio construída na rocha. Entre as estantes espera um senhor magro de monóculo e colete verde-escuro: Fridolin, o minucioso.
+
+“Foi o Theo que mandou você”, diz ele sem levantar os olhos. “Ele me manda todos de quem gosta e que não consegue mais fazer avançar. Você venceu o Kai. E mesmo assim perde partidas. Não por causa dos adversários, mas por causa de alguém que você conhece muito bem.”
+
+Ele pega uma lanterna e leva você por uma porta atrás da última estante. Uma escada, depois uma caverna. Nas paredes brilham tabuleiros – e em cada um há uma posição das suas próprias partidas. Cada uma, um erro.
+
+“Seus erros”, diz Fridolin. “Aí está você. Corrija-os. Quem quer chegar à torre precisa primeiro passar por si mesmo.”
+
+AUFTRAG
+Duas posições das suas próprias partidas – exatamente as que sua sombra espera. Encontre o lance que você deixou passar naquela vez.
+
+KNOPF
+Dois dos seus erros
+
+HINWEIS
+Para isso você precisa das suas próprias partidas: busque e analise-as em “Perfil → Minhas partidas”.
+
+DANACH
+Os tabuleiros das paredes se apagam um após o outro. Só no canto mais distante da caverna algo ainda se move.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+A sombra
+
+GESCHICHTE
+Uma figura sai da escuridão. Tem a sua altura, a sua capa, o seu jeito de andar – só o rosto é de fumaça, e os olhos brilham brancos.
+
+“Sua sombra”, diz Fridolin baixinho. “Ela joga como você no seu pior dia. Conhece cada peça que você já deixou pendurada.”
+
+A sombra se senta diante do tabuleiro. Não diz nada. Só espera o seu erro.
+
+AUFTRAG
+Ela espera seus velhos erros. Não cometa nenhum. É só isso.
+
+DANACH
+A sombra se desfaz em fumaça, e o luar entra por uma fenda no teto. Fridolin limpa o monóculo. “Bem. Isso foi – aceitável.” Vindo dele, é uma medalha. Depois de uma pausa: “Vou acompanhá-lo mais um pouco. Gostaria de ver como isto termina.”
+
+BELOHNUNG
+Conquistador da caverna
+
+GEGNER AM ANFANG
+(A sombra não diz nada. Espera o seu erro.)
+
+GEGNER GEWINNT
+(A sombra sussurra: esse erro você já conhecia.)
+
+GEGNER VERLIERT
+(A sombra se desfaz em fumaça.)

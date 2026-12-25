@@ -1,0 +1,61 @@
+TITEL
+Burza
+
+AKT
+Akt II
+
+ORT
+Przełęcz Gromów
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Chata na przełęczy
+
+GESCHICHTE
+Przez trzy dni się wspinacie, Theo z przodu, ty z tyłu. Wieczorami przy ognisku opowiada o uczniach, którzy zaszli daleko – i o jednym, którego nigdy nie zapomniał: młodym mężczyźnie ze wsi zwanej Pionkowo, który czterdzieści lat temu spędził tu jedną noc. Nic nie mówisz. Drewniany pionek w kieszeni nagle robi się ciężki.
+
+Na Przełęczy Gromów stoi drewniana chata ze zniszczonym szyldem nad drzwiami: „Klub Szachowy Szczytowa Burza”. W środku pachnie kawą i kredą. Theo wiesza na ścianie tablicę pełną strzałek i diagramów.
+
+„Kai,” mówi, „to błyskawica z Przełęczy Gromów. Nie wygrywa cierpliwością. Wygrywa w jednej chwili – widełkami, związaniem, ciosem, którego nie widzisz nadchodzącego.”
+
+Obraca tablicę. „Ćwiczymy dokładnie tę chwilę. Aż zobaczysz ją, zanim nadejdzie.”
+
+AUFTRAG
+Dwa szybkie zadania. Kai żyje z widełek i związań – znajdź je przed nim. Nie zgaduj: najpierw szachy, bicia, groźby.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+Theo zamyka notes. „Dobrze. Jutro nadciąga burza. Kai uwielbia burze.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Błyskawica z Przełęczy Gromów
+
+GESCHICHTE
+Niebo jest czarne, gdy docierasz na szczyt przełęczy. Na płaskiej skale stoi szachownica, obok niej zegar szachowy. Kai opiera się o skałę, z burzowoszarym płaszczem na ramionach.
+
+„Więc ty jesteś tym ze wsi.” Nad grzbietem migocze błyskawica. „Dziesięć minut. Kto pierwszy mrugnie, przegrywa.”
+
+Grzmot przetacza się po niebie. Kai wciska zegar.
+
+AUFTRAG
+Przy każdym jego ruchu sprawdź: czym grozi? Dopiero potem ruszaj się ty.
+
+DANACH
+Gdy deszcz słabnie, Kai przewraca swojego króla. „Nie doceniłem cię,” mruczy. Potem wskazuje na zachód. „Droga do wieży prowadzi pod górą.” Theo zatrzymuje się przy chacie. „Dalej nie idę. Tam na dole potrzebujesz kogoś, kto patrzy dokładniej niż ja. Pytaj o Fridolina w starej bibliotece. I nie przestrasz się – jest dokładnie tak miły, jak wygląda.”
+
+BELOHNUNG
+Pretendent
+
+GEGNER AM ANFANG
+Dziesięć minut. Kto pierwszy mrugnie, przegrywa.
+
+GEGNER GEWINNT
+Błyskawica uderza, gdy nie patrzysz.
+
+GEGNER VERLIERT
+Nie doceniłem cię. Przełęcz jest twoja.

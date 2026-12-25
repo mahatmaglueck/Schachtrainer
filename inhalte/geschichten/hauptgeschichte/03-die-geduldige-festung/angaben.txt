@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: festung
+ZEICHEN: 🛡️
+FARBEN: grey63, grey26
+ENDGEGNER: Mira
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: fes1
+LEHRER: Theo
+AUFGABE: Endspiel
+ANZAHL: 1
+ENDSPIEL: Bauer durchbringen
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: fes2
+LEHRER: Theo
+AUFGABE: Duell
+GEGNER: Mira
+ZIEL: gewinnen
+BEDENKZEIT: ohne Uhr
+VORHER STARK IN: Endspiel 4

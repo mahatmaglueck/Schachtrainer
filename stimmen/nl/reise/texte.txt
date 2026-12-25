@@ -1,0 +1,1098 @@
+# Sprechliste nl. Erzeugt von: node tests/sprachliste.cjs nl
+# „zeigt“ ist der Text auf dem Bildschirm, wenn die Stimme etwas anderes sagt.
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] In Pionhoven tikken de klokken langzamer. ’s Avonds, als de lantaarns aangaan, klepperen in herberg „Het Zwarte Paard” de stukken op de houten tafels. Hier speel je zoals je soep eet: snel, luid en zonder veel na te denken.
+
+[dorf1-2]
+erzaehler: Ook jij zit hier bijna elke avond. En bijna elke avond wacht Lotte aan de tafel bij het raam – het snelste meisje van het dorp, beroemd omdat ze haar dame al in de derde zet op reis stuurt.
+
+[dorf1-3]
+erzaehler: In de hoek waar het licht niet komt, zit de blinde Gustav. Hij speelt nooit meer. Hij luistert alleen. Sommigen zeggen dat hij vroeger de beste in de wijde omtrek was. Niemand heeft het hem ooit gevraagd.
+
+[dorf1-4]
+lotte: [cheerfully] Nou? Een potje?
+erzaehler: Lotte zet de stukken al op voordat je hebt geantwoord.
+lotte: [giggles] Vandaag ben ik onverslaanbaar!
+
+[dorf1-out]
+erzaehler: [calmly] De stukken vallen om, de partij is voorbij. Lotte zet de volgende al op. Maar in de donkere hoek heeft iemand zijn hoofd opgeheven – alsof hij een zet hoorde die hij lang niet meer gehoord had.
+
+[dorf1-say]
+gustav: [warmly] Speel maar raak. Ik luister – de uitslag doet er vandaag niet toe.
+
+[dorf2-1]
+erzaehler: Als de meesten weg zijn, tikt Gustav twee keer met zijn stok op de vloer. Dat betekent: kom hier. Je gaat bij hem zitten. Zijn ronde donkere bril weerspiegelt de kaars.
+
+[dorf2-2]
+gustav: [quietly] Je elfde zet daarnet
+erzaehler: zegt hij zacht.
+gustav: [thoughtfully] Dat was geen toeval. Je zag iets wat hier verder niemand ziet.
+
+[dorf2-3]
+erzaehler: Dan vertelt hij wat hij nog nooit verteld heeft. Over Turmalin, de meester in de zwarte toren achter de Nevelbergen, die niemand verslaat. En dat hij er zelf ooit boven is geweest. Veertig jaar geleden. En met lege handen terugkwam.
+
+[dorf2-4]
+erzaehler: Hij legt iets in je hand: een kleine houten pion met een kerf in de kop.
+gustav: [softly] Die had ik toen in mijn zak. Maak af wat ik niet heb afgemaakt.
+
+[dorf2-5]
+erzaehler: Je lacht onzeker. De toren? Je kunt Lotte niet eens zeker verslaan. Gustav glimlacht alleen.
+gustav: [chuckles] Elke meester heeft verloren. Kom. Ik breng je naar iemand die je leert minder vaak te verliezen.
+
+[dorf2-say]
+gustav: [quietly] Ik was toen bang, toen het erop aankwam. Jij zult dat niet zijn.
+
+[dorf3-1]
+erzaehler: Gustav haakt bij je in. Hij heeft geen weg nodig – hij telt de stappen. Tweeënveertig tot de put, links langs de bakker, dan de kinderkopjes op tot het laatste huis, waar het naar appeltaart ruikt.
+
+[dorf3-2]
+erzaehler: Hij klopt drie keer. De deur gaat open voordat hij zijn hand heeft laten zakken.
+erna: [surprised] Breng je me op dit uur nog bezoek, broer?
+erzaehler: Oma Erna bekijkt je over haar bril heen. Dan ziet ze de houten pion in je hand – en wordt heel stil.
+
+[dorf3-3]
+erna: [softly, moved] Hij heeft hem aan jou gegeven
+erzaehler: zegt ze. Geen vraag.
+erna: [warmly] Kom dan binnen, kind. En ga zitten.
+erzaehler: Gustav blijft in de deur staan.
+gustav: [chuckles] Ze is strenger dan ik
+erzaehler: zegt hij bij het weggaan.
+gustav: Daarom is ze beter.
+
+[dorf3-4]
+erzaehler: Op de keukentafel staat een bord met versleten houten stukken. Erna tikt er drie keer op:
+erna: [firmly] Drie regels. Eén: haal je stukken eruit voordat je aanvalt. Twee: breng je koning in veiligheid. Drie –
+erzaehler: ze steekt een vinger op –
+erna: [sternly] laat nooit, nooit een stuk hangen.
+
+[dorf3-5]
+erzaehler: „Dat klinkt makkelijk”, zeg je.
+erna: Dat is het ook
+erzaehler: zegt Erna.
+erna: [sighs] Daarom vergeet iedereen het. Ook mijn broer is het een keer vergeten. Helemaal boven in de toren.
+
+[dorf3-out]
+erzaehler: Erna knikt tevreden en schuift je een stuk taart toe.
+erna: [warmly] Morgen ga je naar de herberg en speel je tegen Lotte. Niet om te winnen. Om te zien of de regels standhouden.
+
+[dorf3-say]
+erna: [warmly] Kijk eens naar de Italiaanse partij, schat – zet voor zet, ik leg je alles uit. Uit je hoofd leren hoeft niet. Onthoud alleen drie regels: centrum bezetten, ontwikkelen, koning veilig.
+
+[dorf4-1]
+erzaehler: Als je de herberg binnenkomt, wordt het stil. Het nieuws is rondgegaan: jij was bij Gustav. En bij Erna. En sindsdien draag je iets in je zak wat niemand mag zien.
+
+[dorf4-2]
+erzaehler: Lotte zit aan de tafel bij het raam, met haar armen over elkaar.
+lotte: [seriously] Dus jij wilt naar de toren.
+erzaehler: Ze zet de stukken op, deze keer langzaam.
+lotte: Dan moet je eerst langs mij. Ik laat je niet gaan alleen omdat de oude je mag.
+
+[dorf4-3]
+erzaehler: Het halve dorp verdringt zich rond de tafel. Gustav zit in zijn hoek met de ogen dicht, alsof hij slaapt. Hij slaapt niet.
+
+[dorf4-4]
+erzaehler: Eerste regel, denk je. Stukken eruit.
+
+[dorf4-out]
+erzaehler: Lotte staart naar het bord. Dan grijnst ze en steekt haar hand uit.
+lotte: [cheerfully] Oké. Je mag gaan. Maar je schrijft me hoe de toren er vanbinnen uitziet.
+erzaehler: De volgende ochtend brengt Erna je naar de rand van het bos. Daar blijft ze staan.
+erna: [softly] Vanaf hier ga je alleen, kind.
+
+[dorf4-other]
+erzaehler: Lotte bergt de stukken op.
+lotte: Beloof me een revanche als je terugkomt!
+erzaehler: Samen lopen jullie naar de open dorpspoort.
+
+[dorf4-say]
+erna: [encouraging] Speel de partij uit. De dorpspoort gaat bij elke uitslag open.
+
+[bru1-1]
+erzaehler: Het bos is dichter dan het er vanuit het dorp uitzag. Na een halve dag houdt het pad abrupt op bij een kloof. Een oude houten brug zwaait in de wind. Ervoor staat een jongen met piekerig blond haar, een rood vest en een houten zwaard over zijn schouder.
+
+[bru1-2]
+ben: [shouting playfully] Halt!
+erzaehler: roept hij.
+ben: [proudly] Ik ben Ben, en dit is mijn brug. Wie erover wil, moet mijn aanval doorstaan.
+erzaehler: Hij grijnst.
+ben: Tot nu toe is dat niemand gelukt.
+
+[bru1-3]
+erzaehler: Je steekt je hand in je zak. Naast Gustavs pion knispert een briefje dat Erna er stiekem in heeft gestopt:
+erna: [warmly] Wie stormachtig aanvalt, laat achter de deur open. Eerst verdedigen, kind. Dan terugslaan.
+
+[bru1-4]
+erzaehler: Ben heeft je in de gaten gehouden.
+ben: Wat heb je daar? Een geluksbrenger?
+erzaehler: Je stopt de pion snel weg. „Gewoon een pion.” –
+ben: [dismissively] Pionnen
+erzaehler: zegt Ben minachtend,
+ben: offer ik als ontbijt.
+
+[bru1-out]
+erzaehler: Ben zwaait zijn houten zwaard rond.
+ben: [impressed] Je hebt geoefend? Mooi. Dan wordt het tenminste spannend.
+
+[bru1-say]
+erna: [warmly] Twee puzzels, schat. Ben dreigt graag – en hij geeft graag dingen weg. Wie allebei ziet, valt niet van de brug.
+
+[bru2-1]
+erzaehler: Ben zet een bord midden op de planken. Onder jullie raast de rivier.
+ben: [proudly] Ik offer wat ik wil
+erzaehler: zegt hij.
+ben: Pionnen, paarden, maakt niet uit. Als jouw koning maar wankelt.
+
+[bru2-2]
+erzaehler: De brug schommelt bij elke zet van hem iets meer. Je voelt de houten pion door de stof tegen je been. Eerste regel: stukken eruit. Tweede regel: koning veilig.
+
+[bru2-out]
+erzaehler: Ben gaat op de planken zitten en lacht.
+ben: [laughing] Je hebt mijn aanval doorstaan! Respect.
+erzaehler: Hij fluit op zijn vingers, en aan de andere kant van de kloof antwoordt een fluitje.
+ben: Dat was Theo, beneden in het dal. Hij traint iedereen die naar Mira’s vesting wil. Zeg maar dat Ben je stuurt – dan hoef je je niet eerst te bewijzen.
+
+[bru2-say]
+erna: [mischievously] Neem zijn cadeautjes aan als ze niets kosten – en doe dan de deur dicht.
+
+[fes1-1]
+erzaehler: Het pad achter de brug voert steil omlaag het dal in, waar de mist ligt als melk in een kom. Aan het einde, voor een grijze stenen vesting, zit een man in een mosterdgele trui op een klapstoel, een potlood achter zijn oor, een notitieboek op zijn knieën.
+
+[fes1-2]
+theo: [dryly] Jij bent die van de brug
+erzaehler: zegt hij zonder op te kijken.
+theo: Ben fluit alleen als iemand erdoor komt. Ik ben Theo.
+erzaehler: Hij slaat een bladzijde om.
+theo: Mira ruilt alles af tot er bijna niets meer op het bord staat. Dan wacht ze. En vroeg of laat blunder je omdat je je verveelt.
+
+[fes1-3]
+erzaehler: Hij wijst op twee borden waar bijna niets op staat: twee koningen, een paar pionnen.
+theo: [calmly] Hier worden partijen beslist. Niet daarboven in het gewoel.
+
+[fes1-4]
+erzaehler: Je denkt aan Erna’s woorden, aan Gustavs toren. Theo ziet je blik.
+theo: [knowingly] Jij wilt helemaal naar boven, hè? Leer dan eerst hier beneden niet uit te glijden.
+
+[fes1-out]
+erzaehler: Theo klapt zijn notitieboek dicht.
+theo: Goed. En onthoud: verveling is haar sterkste stuk.
+
+[fes1-say]
+theo: Eén eindspel: de pion erdoor brengen. Mira ruilt alles af – aan het eind beslist precies zo’n stelling. Dan kloppen we aan.
+
+[fes2-1]
+erzaehler: De poort gaat krakend open. Erachter staat Mira, een groot rond houten schild aan haar arm, haar bruine vlecht over haar schouder.
+mira: [calmly, slowly] Ik heb geen haast
+erzaehler: zegt ze kalm.
+mira: Jij wel?
+
+[fes2-2]
+erzaehler: Jullie spelen op de binnenplaats. Ze ruilt paard tegen paard, loper tegen loper. De mist kruipt over de muren. Theo zit aan de kant en schrijft niets op. Dat is de eerste keer.
+
+[fes2-out]
+erzaehler: Mira laat haar schild zakken.
+mira: Je was geduldiger dan ik. Dat gebeurt zelden.
+erzaehler: Ze wijst naar de bergen.
+mira: Kai wacht op de Donderpas. En Kai is alles behalve geduldig.
+erzaehler: Theo staat op en klapt zijn stoel in.
+theo: [warmly] Ik ga met je mee. Niemand gaat alleen over de pas.
+
+[fes2-say]
+theo: [calmly] Word niet zenuwachtig. Elke ruil is een vraag: wie staat er daarna beter?
+
+[gew1-1]
+erzaehler: Drie dagen klimmen jullie, Theo voorop, jij erachter. ’s Avonds bij het vuur vertelt hij over leerlingen die het ver geschopt hebben – en over één die hij nooit vergat: een jongeman uit een dorp dat Pionhoven heet, die hier veertig jaar geleden een nacht doorbracht. Je zegt niets. De houten pion in je zak voelt ineens zwaar.
+
+[gew1-2]
+erzaehler: Op de Donderpas staat een houten hut met een verweerd bord boven de deur: „Schaakclub Gipfelsturm”. Binnen ruikt het naar koffie en krijt. Theo hangt een bord vol pijlen en diagrammen aan de muur.
+
+[gew1-3]
+theo: Kai
+erzaehler: zegt hij,
+theo: is de bliksem van de Donderpas. Hij wint niet door geduld. Hij wint in één enkel moment – met een vork, een penning, een klap die je niet ziet aankomen.
+
+[gew1-4]
+erzaehler: Hij draait het bord om.
+theo: We trainen precies dat moment. Tot je het ziet voordat het komt.
+
+[gew1-out]
+erzaehler: Theo klapt zijn notitieboek dicht.
+theo: Goed. Morgen komt er onweer. Kai houdt van onweer.
+
+[gew1-say]
+theo: Twee snelle puzzels. Kai leeft van vorken en penningen – vind ze vóór hem. Niet gokken: eerst schaakjes, slagen, dreigingen.
+
+[gew2-1]
+erzaehler: [tense] De lucht is zwart als je de pashoogte bereikt. Op een platte rots staat een bord, ernaast een schaakklok. Kai leunt ertegenaan, zijn stormgrijze cape om zijn schouders.
+
+[gew2-2]
+kai: Dus jij bent die uit het dorp.
+erzaehler: Een bliksem flitst over de bergkam.
+kai: [coldly] Tien minuten. Wie het eerst knippert, verliest.
+
+[gew2-3]
+erzaehler: De donder rolt. Kai drukt de klok in.
+
+[gew2-out]
+erzaehler: Als de regen afneemt, legt Kai zijn koning om.
+kai: Ik heb je onderschat
+erzaehler: mompelt hij. Dan wijst hij naar het westen.
+kai: De weg naar de toren loopt onder de berg door.
+erzaehler: Theo blijft bij de hut staan.
+theo: [softly] Verder ga ik niet. Daar beneden heb je iemand nodig die nauwkeuriger kijkt dan ik. Vraag naar Fridolin in de oude bibliotheek. En schrik niet – hij is precies zo vriendelijk als hij eruitziet.
+
+[gew2-say]
+theo: Controleer bij elke zet van hem: wat dreigt hij? Pas dan zet jij.
+
+[hoe1-1]
+erzaehler: Aan de voet van de Nevelbergen staat een oude bibliotheek, half in de rots gebouwd. Tussen de kasten wacht een magere heer met monocle en donkergroen vest: de spitsvondige Fridolin.
+
+[hoe1-2]
+fridolin: [dryly, formal] Theo heeft je gestuurd
+erzaehler: zegt hij zonder op te kijken.
+fridolin: Hij stuurt me iedereen die hij mag en niet verder kan brengen. Je hebt Kai verslagen. En toch verlies je partijen. Niet door je tegenstanders, maar door iemand die je heel goed kent.
+
+[hoe1-3]
+erzaehler: Hij pakt een lantaarn en leidt je door een deur achter de laatste kast. Een trap, dan een grot. Aan de wanden glimmen borden – en op elk staat een stelling uit je eigen partijen. Elk een fout.
+
+[hoe1-4]
+fridolin: Jouw fouten
+erzaehler: zegt Fridolin.
+fridolin: [sarcastically polite] Daar ben je. Verbeter ze. Wie naar de toren wil, moet eerst langs zichzelf.
+
+[hoe1-out]
+erzaehler: De borden aan de wanden worden een voor een donker. Alleen in de verste hoek van de grot beweegt nog iets.
+
+[hoe1-say]
+fridolin: Twee stellingen uit je eigen partijen – precies die waarop je schaduw wacht. Vind de zet die je toen gemist hebt.
+
+[hoe2-1]
+erzaehler: [mysteriously] Uit het donker stapt een gestalte. Hij heeft jouw lengte, jouw cape, jouw manier van lopen – alleen zijn gezicht is van rook, en de ogen gloeien wit.
+
+[hoe2-2]
+fridolin: [quietly] Jouw schaduw
+erzaehler: zegt Fridolin zacht.
+fridolin: Hij speelt zoals jij op je slechtste dag. Hij kent elk stuk dat jij ooit hebt laten hangen.
+
+[hoe2-3]
+erzaehler: [mysteriously] De schaduw gaat aan het bord zitten. Hij zegt niets. Hij wacht alleen op jouw fout.
+
+[hoe2-out]
+erzaehler: De schaduw valt uiteen in rook, en door een spleet in het plafond valt maanlicht. Fridolin poetst zijn monocle.
+fridolin: [clears throat] Nou. Dat was – acceptabel.
+erzaehler: Van hem is dat een medaille. Dan, na een pauze:
+fridolin: [softly] Ik begeleid u nog een stukje. Ik zou graag zien hoe dit afloopt.
+
+[hoe2-say]
+fridolin: [seriously] Hij wacht op je oude fouten. Maak er geen. Dat is alles.
+
+[weg1-1]
+erzaehler: Achter de grot begint een eindeloze laan van populieren. Helemaal aan het eind, piepklein, zie je voor het eerst de toren. Hij is zwarter dan Gustav beschreef.
+
+[weg1-2]
+erzaehler: Op een mijlpaal zit een jonge vrouw met een donker bobkapsel en een olijfgroen wandeljack, een kaart op haar knieën, een kompas aan een ketting.
+vera: Ik ben Vera
+erzaehler: zegt ze.
+vera: Ik loop elke dag de weg naar de toren. Ik heb nooit gerend.
+
+[weg1-3]
+erzaehler: Fridolin schraapt zijn keel.
+fridolin: [formal] Vera wint niet met één klap, maar met honderd kleine stapjes. Kent u uw openingen echt? Of maar ongeveer?
+
+[weg1-out]
+erzaehler: Vera vouwt haar kaart op.
+vera: Goed voorbereid. Laten we dan een stukje samen lopen.
+
+[weg1-say]
+fridolin: Vera opent met het damegambiet. Speel uw eerste drie zetten met zwart zonder hulp.
+
+[weg2-1]
+erzaehler: Onder de laatste populier zet Vera een bord op een boomstronk. De avondzon werpt lange schaduwen.
+vera: Ik speel niet op valstrikken
+erzaehler: zegt ze.
+vera: Ik speel op goede velden. Op het eind heb je er gewoon geen meer.
+
+[weg2-2]
+erzaehler: Haar klok tikt naast je. Achter haar rijst, dichterbij dan ooit, de zwarte toren de lucht in.
+
+[weg2-out]
+erzaehler: Vera glimlacht en legt haar kompas in je hand.
+vera: Je hebt het niet meer nodig – maar neem het toch mee.
+erzaehler: Fridolin neemt afscheid met een korte buiging.
+fridolin: [solemnly] Vanaf hier telt alleen nog wat u hebt geleerd.
+erzaehler: Bij de poort van de toren wacht iemand in een donkerblauwe jas – met een brief in de hand.
+
+[weg2-say]
+fridolin: [dryly] Maak een plan. En dan nog een. Wie geen plan heeft, is van Vera.
+
+[turm1-1]
+erzaehler: [with awe] De toren is hoger dan Gustav zei. Zwarte steen, de eerste honderd meter geen enkel raam. Bij de poort staat een vrouw in een donkerblauwe jas, met een zilveren broche aan de kraag.
+
+[turm1-2]
+irina: Irina
+erzaehler: zegt ze. Ze houdt je de brief voor. Het handschrift is krabbelig, als van iemand die niet ziet wat hij schrijft.
+irina: [coolly] Van Gustav
+erzaehler: zegt Irina.
+irina: Hij kwam een week geleden. Hij schrijft dat een kind uit Pionhoven zijn pion draagt. En dat ik het deze keer beter moet doen dan bij hem.
+
+[turm1-3]
+erzaehler: Je staart haar aan. Irina vertrekt geen spier.
+irina: [coolly] Kijk niet zo. Hierboven lopen de klokken anders. Gustav is oud geworden. Ik niet. Ik was zijn coach. Hij was goed. In het eindspel tegen Turmalin liet hij één enkele pion hangen – en kwam hier nooit meer boven.
+
+[turm1-4]
+irina: [firmly] Turmalin verliest niet in het middenspel. Als hij al verliest, dan in het eindspel. Dus leer jij eindspelen.
+erzaehler: Ze draait zich om en loopt de trap op. Op elk bordes staat een bord met maar een paar stukken.
+
+[turm1-out]
+erzaehler: Irina kijkt naar het laatste bord. Even denk je dat ze glimlacht.
+irina: Morgen
+erzaehler: zegt ze.
+irina: Slaap. En neem de pion mee naar boven.
+
+[turm1-say]
+irina: [sternly] Lucena. Eén keer. Netjes. Wie de brug niet kan bouwen, komt niet boven.
+
+[turm2-1]
+erzaehler: [quietly, solemn] Helemaal boven in de toren is het stil. Eén enkele kamer, één bord, en daarachter een gestalte in een middernachtblauw gewaad met kap. Aan een vinger een ring met een donkerrode steen.
+
+[turm2-2]
+erzaehler: Je legt Gustavs houten pion naast het bord. Turmalin kijkt er lang naar.
+turmalin: [softly, solemn] De kerf
+erzaehler: zegt hij zacht.
+turmalin: Die heeft hij er toen met zijn duimnagel in gemaakt, terwijl hij nadacht. Veertig jaar.
+
+[turm2-3]
+turmalin: Je hebt een lange weg afgelegd
+erzaehler: zegt Turmalin. Zijn stem is kalm, bijna vriendelijk.
+turmalin: Van Pionhoven tot hier. Niet velen hebben dat gehaald.
+erzaehler: Irina zet de klok op tafel. Vijftien minuten.
+
+[turm2-4]
+erzaehler: Alles om je heen wordt donker en stil – alleen het bord blijft.
+turmalin: [calmly, solemn] Je hoeft niet te winnen
+erzaehler: zegt Turmalin.
+turmalin: Je hoeft alleen alles te laten zien wat je hebt geleerd. En geen pion te laten hangen.
+
+[turm2-out]
+erzaehler: Turmalin legt zijn koning zachtjes op het bord. Lang zegt niemand iets. Dan pakt hij Gustavs pion, draait hem tussen zijn vingers en geeft hem je terug.
+turmalin: [softly, solemn] Breng hem thuis. Zeg hem dat hij is uitgespeeld.
+erzaehler: Hij legt de ring ernaast.
+turmalin: [softly] De toren is nu ook van jou.
+
+[turm2-lose]
+erzaehler: Turmalin zet mat, kalm als altijd. Maar hij staat op en buigt – voor jou en voor de kleine houten pion.
+turmalin: [respectfully] Je hebt niets laten hangen wat te verdedigen was. Kom terug wanneer je wilt – de deur blijft open.
+erzaehler: Irina legt haar hand op je schouder.
+irina: [softly] Goed gespeeld
+erzaehler: zegt ze. Het is de eerste keer.
+
+[turm2-say]
+irina: Speel. Elke zet telt.
+
+[heim1-1]
+erzaehler: [warmly] Als je over de laatste heuvel komt, luiden in Pionhoven de klokken. Lotte rent je tegemoet en roept al van ver hoe de toren er vanbinnen uitziet. Erna veegt haar handen af aan haar schort.
+
+[heim1-2]
+erzaehler: Gustav staat voor de herberg alsof hij er al die tijd heeft gewacht.
+gustav: [warmly] Ik herkende je aan je stap
+erzaehler: zegt hij.
+gustav: Je loopt nu anders.
+
+[heim1-3]
+erzaehler: Je legt de houten pion in zijn hand. Zijn vingers vinden meteen de kerf. Hij zegt niets. Maar die avond gaat Gustav voor het eerst in veertig jaar aan een van de houten tafels zitten en zegt:
+gustav: [cheerfully] Wie speelt er tegen mij?
+
+[heim1-4]
+erzaehler: En naast je zitten de kinderen uit het dorp, die vragen hoe je een vork ziet voordat hij komt. Nu ben jij de mentor. Daag anderen in je cloud uit – en geef door wat je hebt geleerd.
+
+[heim1-out]
+erzaehler: [warmly] De reis is voorbij – voorlopig. Men zegt dat je oude tegenstanders geoefend hebben en sterker zijn geworden. En dat Gustav sindsdien elke avond speelt. Ze wachten allemaal op een tweede reis …
+
+[heim1-say]
+gustav: [warmly] Elke meester was ooit leerling. En elke goede meester heeft een leerling.
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] De winter is in Pionhoven aangekomen. De daken dragen dikke mutsen van sneeuw, en het meer aan de rand van het dorp is zo hard bevroren dat de kinderen erop schaatsen.
+
+[win1-2]
+erzaehler: Op een avond staat midden op het ijs een schaakbord – helemaal uit ijs gehouwen, de stukken fonkelen in het lantaarnlicht. Ernaast een jonge vrouw in een lichtblauwe jas, ijskristallen in haar haar. „Ik ben Frostine”, roept ze. „Ik kom alleen als het meer bevriest. En ik speel alleen tegen de besten.”
+
+[win1-3]
+erzaehler: Gustav trekt zijn sjaal strakker.
+gustav: [warmly] Op het ijs glijd je snel uit. Daar wacht Frostine precies op. Warm je op – met tactiek.
+
+[win1-out]
+erzaehler: Je vingers zijn warm, je blik is helder. Frostine wenkt je het ijs op.
+
+[win1-say]
+gustav: [warmly] Twee puzzels om op te warmen. Frostine vergeeft geen enkel ongedekt stuk – op het ijs telt elke stap.
+
+[win2-1]
+erzaehler: [softly] Het ijs kraakt zachtjes onder je voeten. Frostine zet het laatste stuk neer, haar adem vormt wolkjes. „Wie op het ijs een fout maakt”, zegt ze, „glijdt helemaal naar de oever.”
+
+[win2-2]
+erzaehler: Het halve dorp staat op de oever, gewikkeld in dekens. Gustav houdt de lantaarn hoog.
+
+[win2-out]
+erzaehler: Frostine lacht, en haar stukken smelten tot kleine plasjes. „Je staat stevig op het ijs. Volgende winter kom ik terug – sterker.” Ze geeft je een ijskristal dat nooit smelt.
+
+[win2-say]
+gustav: [calmly] Rustig aan. Niet uitglijden – eerst kijken, dan zetten.
+
+[nq1-1]
+erzaehler: Gustav scheurt een blaadje van de kalender:
+gustav: [amused] Badeendjesdag.
+erzaehler: Nog maar net gezegd of er piept iets aan de tafel bij het raam. Lotte heeft al haar stukken ingeruild voor badeendjes – en is daar reuze trots op.
+
+[nq1-out]
+erzaehler: Erna knikt.
+erna: [chuckles] Nu weet je waar de eendjes zwemmen.
+
+[nq1-say]
+erna: [warmly] Eendjes zwemmen graag onbeschermd rond, kind. Vind twee keer het eendje dat niemand bewaakt.
+
+[nq2-1]
+erzaehler: Lotte knijpt in haar dame-eendje. PIEP.
+lotte: [excited] Wie de meeste eendjes vangt, wint!
+
+[nq2-out]
+erzaehler: Beledigd laat Lotte al haar eendjes tegelijk piepen. Je krijgt de piepsticker.
+
+[nq2-say]
+erna: Versla Lotte en vang onderweg minstens vier eendjes – dus vier slagen.
+
+[np1-1]
+erzaehler: Vandaag blijft de verwarming in de herberg uit – Dikke-truiendag. Door de deur stampt een reus in een trui zo dik als een matras: Paul Pullover, houthakker uit de bergen. ‘Wie het koud krijgt tegen mij,’ bromt hij, ‘heeft zijn koning niet warm ingepakt.’
+
+[np1-out]
+erzaehler: Je hebt het warm. Paul klopt op de stoel tegenover hem.
+
+[np1-say]
+gustav: [warmly] Warm je op met een opening. Ontwikkelen, rokeren – dan word je warm.
+
+[np2-1]
+erzaehler: Paul gaat zitten en de stoel kreunt. Erna heeft een sjaal om je heen geslagen.
+gustav: [whispering] Pak hem in,
+erzaehler: fluistert Gustav,
+gustav: voordat de wind komt.
+
+[np2-out]
+erzaehler: Paul trekt een van zijn truien uit en geeft hem aan jou. Hij is enorm. Je krijgt de truiensticker.
+
+[np2-say]
+gustav: Versla Paul – en rokeer uiterlijk in zet 10. Een koning zonder trui wordt verkouden.
+
+[nz1-1]
+erzaehler: Vannacht is de lente gekomen. Erna gooit in de herberg alle ramen open en slaat de Pionhovense Bode zo ferm open dat het stof opvliegt.
+
+[nz1-2]
+erna: [reading aloud, amused] Extra editie,
+erzaehler: leest ze.
+erna: [reading aloud, amused] Grote voorjaarsschoonmaak! Twee lopers stonden de hele winter op hun veld en er groeit al mos op. Een paard werd slapend in de bezemkast gevonden. Alle stukken worden verzocht meteen de frisse lucht in te gaan.
+
+[nz1-3]
+erzaehler: Ernaast staat een raadsel:
+erna: [mysteriously] Bij elke stap verander ik van kleur en ik spring over elk hek. Wie ben ik?
+erzaehler: Erna knipoogt.
+erna: [warmly] Eerst poetsen, kind. Daarna raden.
+
+[nz1-out]
+erzaehler: De ramen staan open, de stukken zijn buiten.
+erna: [amused] Het was het paard,
+erzaehler: verklapt Erna.
+erna: [chuckles] Dat staat ook nooit graag in de kast.
+
+[nz1-say]
+erna: [warmly] Een opening, lieverd. Haal elk stuk naar buiten dat nog in de kast staat.
+
+[nz2-1]
+erzaehler: Mira leunt tegen het hek, haar schild net gepoetst.
+mira: [calmly] Ik wacht graag,
+erzaehler: zegt ze.
+mira: [calmly] Maar in de lente wacht ik buiten.
+erzaehler: Erna drukt je een bezem in de hand.
+
+[nz2-out]
+erzaehler: Geen stofje meer op het bord. Mira knikt langzaam.
+mira: [softly] Zo is het mooier.
+erzaehler: Je krijgt de lentesticker.
+
+[nz2-say]
+erna: [warmly] Speel tegen Mira en haal uiterlijk op zet 12 beide paarden en beide lopers naar buiten. De uitslag maakt niet uit, kind.
+
+[nv1-1]
+erzaehler: Bij de put staat een man met een narrenkap die jongleert met drie lopers. ‘Kasimir de jongleur!’ roept hij. ‘Vandaag doe je iets geks. Ik speel alleen openingen die in geen enkel boek staan!’ Fridolin schuift zijn monocle recht:
+fridolin: [dryly] Absurd. Maar gevaarlijk.
+
+[nv1-out]
+erzaehler: Fridolin knikt kort.
+fridolin: [sighs] Goed dan. Laten we naar de nar gaan.
+
+[nv1-say]
+fridolin: Tegen het onverwachte helpt alleen precisie. Los twee korte puzzels op.
+
+[nv2-1]
+erzaehler: Kasimir speelt G vier en buigt alsof hij een prijs heeft gewonnen. Het halve dorp lacht. Fridolin niet.
+
+[nv2-out]
+erzaehler: Kasimir laat alle drie de lopers vallen en buigt toch. Je krijgt de narrensticker.
+
+[nv2-say]
+fridolin: Laat u niet in de war brengen. Centrum, ontwikkeling, koningsveiligheid – en straf dan het kattenkwaad af.
+
+[nk1-1]
+erzaehler: Ben stormt met twee kussens de herberg binnen.
+ben: [excited] Kussengevecht! Vandaag slaan we alles wat we kunnen!
+erzaehler: Erna zucht en haalt een veer van het bord.
+
+[nk1-out]
+erzaehler: Erna schudt de veren uit haar haar.
+erna: Jij bent.
+
+[nk1-say]
+erna: [warmly] Wie goed wil slaan, moet weten wat er onbeschermd rondslingert, kind. Twee puzzels.
+
+[nk2-1]
+erzaehler: Ben zet de stukken op, de kussens binnen handbereik.
+ben: [excited] Elke slag een kussen!
+
+[nk2-out]
+erzaehler: Ben ligt lachend onder een berg veren. Je krijgt de kussensticker.
+
+[nk2-say]
+erna: Versla Ben en sla minstens zes keer. Maar alleen wat de moeite waard is!
+
+[ns1-1]
+erzaehler: Bij de vijver ligt een oude schildpad in de zon. Theo kijkt lang naar haar.
+theo: [thoughtfully] Weet je waarom ze zo oud wordt? Ze heeft nooit haast. Net als Vera.
+
+[ns1-out]
+erzaehler: De schildpad is twee meter verder. Theo is tevreden.
+
+[ns1-say]
+theo: Een eindspel, rustig, zet voor zet. Wie langzaam speelt, speelt precies.
+
+[ns2-1]
+erzaehler: Vera komt zonder haast over het pad.
+vera: Vandaag spelen we lang,
+erzaehler: zegt ze.
+vera: Wie het eerst zijn geduld verliest, verliest.
+
+[ns2-out]
+erzaehler: De schildpad is aangekomen – en jij ook. Je krijgt de schildpadsticker.
+
+[ns2-say]
+theo: Speel minstens 40 zetten tegen Vera. Langzaam als de schildpad – de uitslag maakt niet uit.
+
+[nn1-1]
+erzaehler: Theo hangt een bordje aan de deur van de hut:
+theo: [dryly] Vandaag is het Paniekdag. Hier niet.
+erzaehler: Binnen wacht Kai met de schaakklok.
+
+[nn1-out]
+erzaehler: Theo klopt je op de schouder.
+theo: [calmly] Rustig blijven. Daar komt Kai.
+
+[nn1-say]
+theo: Als het brandt: eerst ademen, dan verdedigen. Drie verdedigingspuzzels.
+
+[nn2-1]
+erzaehler: Kai zet de klok op drie minuten.
+kai: Paniek?
+erzaehler: grijnst hij.
+
+[nn2-out]
+erzaehler: Je raakte niet in paniek. Kai knikt goedkeurend. Je krijgt de rust-sticker.
+
+[nn2-say]
+theo: Een blitzpartij tegen Kai, 3 minuten plus 2 seconden. Speel hem gewoon uit – geen paniek.
+
+[ny1-1]
+erzaehler: In de tuin van de herberg zoemen de bijen. Op Gustavs bord, precies waar de koning hoort te staan, ligt een klein grijs diertje te snurken.
+gustav: [whispering] Een relmuis,
+erzaehler: fluistert Gustav.
+
+[ny1-2]
+lotte: [excited] Extra editie,
+erzaehler: leest Lotte voor.
+lotte: [excited] Schijnt vandaag de zon, dan blijft het zeven weken mooi. Regent het vandaag, dan regent het zeven weken. Dat zeggen de ouderen. Maak de relmuis alsjeblieft niet wakker, hij heeft het weer in zijn poot!
+
+[ny1-3]
+erzaehler: Daaronder staat een raadsel:
+lotte: [mysteriously] Iedereen past op mij. In het begin verstop ik me, aan het eind ben ik nodig. Wie ben ik?
+erzaehler: Gustav glimlacht.
+gustav: [amused] Dat los je het best op met een eindspel.
+
+[ny1-out]
+erzaehler: Het grijze diertje gaapt, rekt zich uit en sjokt van het bord.
+gustav: [warmly] Het is de koning,
+erzaehler: zegt Gustav.
+gustav: [warmly] In het eindspel moet ook hij opstaan.
+
+[ny1-say]
+gustav: [warmly] Een eindspel met de toren. Maak je koning wakker, want alleen redt de toren het niet.
+
+[ny2-1]
+erzaehler: De relmuis heeft het zich gemakkelijk gemaakt op Lottes schouder.
+lotte: [whispering] Sst,
+erzaehler: doet ze.
+lotte: [whispering] We spelen heel zachtjes. En wie een pion naar de overkant brengt, bepaalt het weer.
+
+[ny2-out]
+erzaehler: Lotte juicht zo zacht als ze kan. De relmuis doet één oog open, en de wolk boven de herberg lost op. Je krijgt de zonsticker.
+
+[ny2-say]
+gustav: [warmly] Win van Lotte en laat daarbij een pion promoveren. Dan schijnt zeven weken de zon.
+
+[nw1-1]
+erzaehler: Op Wereldschaakdag stopt er een koets voor de herberg. Turmalin stapt uit, de meester uit de zwarte toren.
+turmalin: [calmly, solemn] Eén keer per jaar,
+erzaehler: zegt hij,
+turmalin: speel ik tegen iedereen die het durft.
+erzaehler: Irina staat al naast je.
+
+[nw1-out]
+erzaehler: Irina knikt één keer. Dat is genoeg.
+
+[nw1-say]
+irina: [firmly] Twee mat-in-twee om op te warmen. Tegen Turmalin heb je een helder hoofd nodig.
+
+[nw2-1]
+erzaehler: Turmalin speelt op twaalf borden tegelijk. Bij jou blijft hij iets langer staan.
+
+[nw2-out]
+erzaehler: Turmalin geeft je een hand.
+turmalin: Tot volgend jaar.
+erzaehler: Je krijgt de Wereldschaakdag-sticker.
+
+[nw2-lose]
+erzaehler: Turmalin geeft je toch een hand.
+turmalin: Je durfde. Tot volgend jaar.
+erzaehler: Je krijgt de Wereldschaakdag-sticker.
+
+[nw2-say]
+irina: Speel tegen Turmalin. Je hoeft niet te winnen – maar geef alles.
+
+[nf1-1]
+erzaehler: Gustav ligt in een hangmat voor de herberg.
+gustav: [yawns] Luilakdag,
+erzaehler: mompelt hij.
+gustav: Los een paar mat-in-één op. Meer werk is vandaag verboden.
+
+[nf1-out]
+erzaehler: Gustav snurkt tevreden.
+
+[nf1-say]
+gustav: [lazily] Drie mat-in-één. Eén zet, klaar, hangmat.
+
+[nf2-1]
+erzaehler: Mira heeft een ligstoel meegebracht.
+mira: Ik wil vandaag vroeg klaar zijn,
+erzaehler: zegt ze.
+mira: Jij ook?
+
+[nf2-out]
+erzaehler: Mira gaapt.
+mira: Nu al voorbij? Perfect.
+erzaehler: Je krijgt de luilaksticker.
+
+[nf2-say]
+gustav: Versla Mira in hoogstens 30 zetten. Daarna de hangmat in.
+
+[nr1-1]
+erzaehler: Op de dorpsvijver dobbert een vlot met een doodshoofdvlag. Een man met een houten been roept: ‘Ahoy! Kapitein Kromdenbeen! Ik enter elk bord en plunder elk stuk!’ Theo zucht:
+theo: [sighs] Hij speelt alleen gambieten. Leer waar de vorken liggen.
+
+[nr1-out]
+theo: [deadpan] Arrr,
+erzaehler: zegt Theo. Je kijkt hem aan. Hij doet alsof hij niets heeft gezegd.
+
+[nr1-say]
+theo: Vind twee vorken. Een piraat laat altijd iets open liggen.
+
+[nr2-1]
+erzaehler: Kromdenbeen zet de stukken op een vat. ‘Wie verliest, schrobt het dek!’
+
+[nr2-out]
+erzaehler: Kromdenbeen schrobt vloekend het dek. Je krijgt de piratensticker.
+
+[nr2-say]
+theo: Versla de kapitein. Neem gerust zijn gambietpionnen – maar blijf ontwikkelen.
+
+[nd1-1]
+erzaehler: De herfstwind veegt gele bladeren over de lange weg. Fridolin houdt zijn monocle vast en leest al lopend de krant.
+
+[nd1-2]
+fridolin: [dryly] Extra editie,
+erzaehler: mompelt hij.
+fridolin: [dryly] Op het vliegerfeest knapte een touw. De vlieger van de burgemeester vloog over drie dorpen en werd het laatst gezien op een torenspits. De les: het komt op het touw aan.
+
+[nd1-3]
+fridolin: En hier een raadsel,
+erzaehler: zegt hij.
+fridolin: [mysteriously] Ik loop alleen schuin en zie mijn hele leven maar één kleur. Mijn broer ziet alleen de andere. Wie ben ik?
+erzaehler: Hij vouwt de krant op.
+fridolin: [dryly] De oplossing hoort u na het werk.
+
+[nd1-out]
+erzaehler: Fridolin knikt.
+fridolin: [dryly] Correct. Het is de loper. Op de juiste diagonaal houdt hij het touw vast.
+
+[nd1-say]
+fridolin: Een gepend stuk hangt als een vlieger aan het touw. Zoek twee penningen.
+
+[nd2-1]
+erzaehler: Op de heuvel laat Vera een rode vlieger op. Ze heeft geen haast.
+vera: [warmly] De wind houdt de hele middag aan,
+erzaehler: zegt ze.
+vera: [warmly] Spelen we tot hij gaat liggen?
+
+[nd2-out]
+erzaehler: De wind gaat liggen en de rode vlieger landt zacht voor je voeten. Vera geeft hem aan jou. Je krijgt de vliegersticker.
+
+[nd2-say]
+fridolin: Speel minstens 25 zetten tegen Vera. Houd uw stelling zo stevig vast als een vliegertouw. De uitslag is bijzaak.
+
+[na1-1]
+erzaehler: Fridolin staat met zijn lantaarn bij de ingang van de grot.
+fridolin: [seriously] Vandaag trotseren we wat we vrezen,
+erzaehler: zegt hij.
+fridolin: In uw geval: uw eigen schaduw.
+
+[na1-out]
+erzaehler: [mysteriously] De lantaarn flakkert. Er beweegt iets in de grot.
+
+[na1-say]
+fridolin: Twee puzzels – precies het soort fouten waar uw schaduw dol op is.
+
+[na2-1]
+erzaehler: De schaduw gaat tegenover je zitten. Deze keer ben je niet bang.
+
+[na2-out]
+erzaehler: De schaduw buigt en lost op. Je krijgt de moedsticker.
+
+[na2-lose]
+erzaehler: De schaduw heeft gewonnen – maar je hebt hem getrotseerd. Je krijgt de moedsticker.
+
+[na2-say]
+fridolin: Speel tegen uw schaduw. De uitslag is bijzaak – trotseer hem.
+
+[ne1-1]
+erzaehler: Lotte heeft op elk paard een papieren hoorn geplakt.
+lotte: [excited] Eenhoorns!
+erzaehler: roept ze. Gustav lacht:
+gustav: [laughing] Laat dan maar zien hoe eenhoorns vorken.
+
+[ne1-out]
+erzaehler: Gustav hoort Lotte giechelen.
+gustav: Klaar?
+
+[ne1-say]
+gustav: [chuckles] Drie vorken. Liefst met het paard – eh, de eenhoorn.
+
+[ne2-1]
+erzaehler: Lotte zet haar eenhoorns op.
+lotte: [giggles] De mijne zijn de mooiste!
+
+[ne2-out]
+erzaehler: Lotte geeft je een papieren hoorn. Je krijgt de eenhoornsticker.
+
+[ne2-say]
+gustav: Versla Lotte en sla minstens twee keer met een eenhoorn – dus een paard.
+
+[no1-1]
+erzaehler: Erna breit sokken voor het hele dorp.
+erna: [warmly] Elke steek telt,
+erzaehler: zegt ze,
+erna: net als in het eindspel.
+
+[no1-out]
+erzaehler: De eerste sok is klaar. Hij past Ben.
+
+[no1-say]
+erna: [warmly] Een eindspel, kind: dame tegen koning. Steek voor steek naar mat.
+
+[no2-1]
+erzaehler: Ben wil de sokken – maar alleen als je hem verslaat.
+ben: Anders houd ik mijn koude voeten!
+
+[no2-out]
+erzaehler: Ben draagt twee verschillende sokken en is heel gelukkig. Je krijgt de sokkensticker.
+
+[no2-say]
+erna: Versla Ben, dan krijgt hij zijn sokken. Hij zal toch blij zijn.
+
+[nb1-1]
+erzaehler: Erna zet haar leesbril op en slaat de Pionhovense Bode open. Gustav zit naast haar bij de kachel, zijn handen om een kop thee.
+gustav: Lees maar voor,
+erzaehler: zegt hij.
+gustav: Ik luister.
+erzaehler: Erna schraapt haar keel:
+erna: [clears throat] Extra editie. Vandaag blijft elk bed onopgemaakt!
+
+[nb1-2]
+erna: [reading aloud, amused] ‘Met vierenzestig handtekeningen – één voor elk veld – heeft Lotte uit de herberg bij de burgemeester de Bed-niet-opmaken-dag afgedwongen. De burgemeester tekende in zijn pyjama en met maar één oog open. Vanaf nu geldt: geen kussen wordt opgeschud, geen deken gevouwen. En stukken die geen zin hebben, hoeven niet te zetten.’
+
+[nb1-3]
+erzaehler: Erna laat de krant zakken.
+erna: [surprised] Stukken die niet hoeven te zetten? Dat geeft problemen, schat.
+erzaehler: Buiten branden de lantaarns ’s middags al – vandaag is de langste nacht van het jaar. Gustav houdt zijn hoofd schuin en telt zachtjes.
+gustav: [quietly] Vreemd,
+erzaehler: mompelt hij.
+gustav: De dorpsklok tikt niet meer.
+
+[nb1-out]
+erzaehler: De zwarte koning wilde blijven staan. Hij moest toch zetten. Erna vouwt de krant op.
+erna: Dat heet zetdwang. En nu gaan we Lotte zoeken.
+
+[nb1-say]
+erna: Bij schaken bestaat er geen vrije dag, kind. Wie aan zet is, moet zetten – ook als hij liever blijft liggen. Breng de pion erdoor: ga tegenover de koning staan tot hij moet uitwijken.
+
+[nb2-1]
+erzaehler: Lotte ligt in de herberg dwars over drie stoelen, de deken tot aan haar neus, het schaakbord op haar buik.
+lotte: [yawning] Vandaag hoeft niemand iets,
+erzaehler: geeuwt ze.
+lotte: Staat in de krant.
+
+[nb2-2]
+erzaehler: Gustav tikt met zijn stok tegen het donkere raam.
+gustav: [seriously] De nacht houdt niet op, Lotte. Zonder zetten komt de zon niet op. En zonder zon komt het nieuwe jaar niet.
+erzaehler: Lotte knippert over de rand van de deken.
+lotte: Goed dan. Eén partij. Maar jouw koning blijft ook in bed – dat is nu de wet.
+
+[nb2-out]
+erzaehler: [warmly] Met je laatste zet tikt de dorpsklok weer. Achter de heuvels wordt de lucht licht – een heel klein beetje eerder dan gisteren. Vanaf vandaag worden de dagen weer langer. Lotte schudt haar kussen op, helemaal uit zichzelf. Je krijgt de slaapmutssticker.
+
+[nb2-say]
+erna: Versla Lotte en laat je koning in bed: tot zet 15 beweegt hij niet – alleen rokeren mag. Een goed ingestopte koning heeft het nooit koud.
+
+[nj1-1]
+erzaehler: Theo klopt de sneeuw van zijn muts en legt de Pionhovense Bode op Gustavs tafel.
+theo: [excited] Extra editie!
+erzaehler: roept hij.
+theo: [amused] De torenklok heeft zich verteld.
+
+[nj1-2]
+theo: [reading aloud, amused] ‘Bij de repetitie voor oudejaarsavond sloeg de dorpsklok maar elf keer. De twaalfde slag is ze vergeten. De burgemeester staat er sinds gisteren met een glas appelsap voor te wachten. Wie helpt het oude jaar aan een goed einde?’
+
+[nj1-3]
+erzaehler: Helemaal onderaan staat een raadsel:
+theo: [mysteriously] Ik ben de kleinste en ga nooit terug. Kom ik bij mijn doel, dan word ik ineens heel groot. Wie ben ik?
+erzaehler: Theo grijnst.
+theo: [amused] Het antwoord verklap ik je na de training.
+
+[nj1-out]
+theo: [warmly] Het is de pion,
+erzaehler: zegt Theo.
+theo: [warmly] Hij gaat nooit terug, en aan het eind van de reis wordt hij een dame.
+erzaehler: Buiten kraakt de torenklok.
+
+[nj1-say]
+theo: [calmly] Een goed einde heeft een precieze laatste zet nodig. Zoek twee keer het mat.
+
+[nj2-1]
+erzaehler: Ben staat boven in de klokkentoren en houdt het klokkentouw vast.
+ben: [proudly] De laatste slag luid ik!
+erzaehler: roept hij.
+ben: [proudly] Tenzij je me verslaat voordat het jaar voorbij is.
+
+[nj2-out]
+erzaehler: Ben maakt plaats voor je en jullie luiden samen. Twaalf! Het hele dorp juicht, en de burgemeester drinkt eindelijk zijn appelsap op. Je krijgt de kloksticker.
+
+[nj2-say]
+theo: [calmly] Win van Ben in hoogstens 35 zetten. Het oude jaar wacht niet.
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] Een gewone avond in „Het Zwarte Paard”. Maar op jouw plek ligt een brief, verzegeld met rode lak. Erop: een toren. En jouw naam – René.
+
+[pro1-2]
+gustav: [gruffly, warm] Lees hem straks maar
+erzaehler: bromt de blinde Gustav.
+gustav: Eerst wil ik zien hoe je zet.
+
+[pro2-1]
+erzaehler: Zet je koningspion twee velden naar voren – van E twee to E vier. Tik op het stuk, dan op het doelveld. Of schuif het met je vinger.
+
+[pro5-1]
+gustav: Heb je al ergens gespeeld?
+erzaehler: Gustav houdt zijn hoofd schuin.
+gustav: [warmly] Vertel me je namen – ik leer je partijen kennen, en je schaduw ook.
+
+[pro6-1]
+erzaehler: Gustav glimlacht.
+gustav: [warmly] Je hebt een goede hand. En nu – Lotte wacht al aan de tafel bij het raam.
+
+[pro6-2]
+erzaehler: Je steekt de brief bij je. Hij zal je nog ver brengen.
+
+[bauern-1]
+lotte: [excited] Deze keer komen mijn pionnen erdoor!
+
+[bauern-2]
+erzaehler: In Het Zwarte Paard rammelt er iets onder de tafel. Lotte vist het laatste paard uit het broodmandje.
+lotte: [sternly, playful] Jij blijft daar.
+erzaehler: Op het bord staan alleen nog de pionnen.
+
+[bauern-3]
+lotte: [cheerfully] Nou? Wie is er het eerst aan de overkant?
+erzaehler: Lotte tikt op de laatste rij.
+lotte: [giggles] Ik tel alvast mijn stappen.
+
+[bauern-say]
+erzaehler: Wees eerder bij het doel dan Lotte. Breng een pion naar de laatste rij.
+
+[wuerfel-1]
+ben: [proudly] Geef die dobbelsteen! Een ridder neemt elke worp waardig op.
+
+[wuerfel-2]
+erzaehler: Een houten dobbelsteen stuitert over de planken. Ben vangt hem op met zijn helm.
+ben: [relieved] Gered! Een ridder laat geen dobbelsteen in de kloof vallen.
+
+[wuerfel-3]
+erzaehler: Hij tilt de helm op.
+ben: [excited] Een drie! Mijn loper is aan de beurt. En uitgerekend die staat een pion in de weg.
+
+[wuerfel-say]
+erzaehler: Zet het gegooide stuk en zet Ben mat. Kan het niet zetten, dan sla je een beurt over. Sta je schaak, dan mag je je met elke legale zet redden.
+
+[huegel-1]
+mira: Het centrum is van wie kan wachten.
+
+[huegel-2]
+erzaehler: In de mist zie je vier lichte stenen op de binnenplaats. Mira veegt met haar mouw de dauw van een ervan.
+mira: [softly] Hier scheen de zon het eerst.
+
+[huegel-3]
+erzaehler: Ze neemt haar koning in de hand.
+mira: [warmly] De mijne houdt ook van warmte.
+
+[huegel-say]
+erzaehler: Breng je koning veilig naar D vier, E vier, D vijf of E vijf. Mat wint ook.
+
+[vorteil-1]
+vera: Een klein voordeel is genoeg. Je moet het alleen houden.
+
+[vorteil-2]
+erzaehler: Onder een populier schudt Vera een blad uit haar tas. Er valt een klein houten paardje mee in het gras.
+vera: [amused] Daar ben je. Je bent de hele weg meegereisd.
+
+[vorteil-3]
+erzaehler: Ze zet hem aan jouw kant.
+vera: Nu wil ik weleens zien wat hij op eigen benen kan.
+
+[vorteil-say]
+erzaehler: Je hebt een paard meer. Zet Vera mat. Remise is hier niet genoeg.
+
+[ueberleben-1]
+erzaehler: [mysteriously] Je schaduw zegt niets. Hij zet alleen de stukken op.
+
+[ueberleben-2]
+erzaehler: In de grot druppelt water in een schaal. Naast het bord ligt een paard. Je grijpt ernaar. Je schaduw grijpt er ook naar. Alleen staat het paard aan zijn kant al op het bord.
+
+[ueberleben-3]
+erzaehler: Je telt de druppels. Bij de vijftiende klinkt de schaal plotseling als een klein belletje.
+
+[ueberleben-say]
+erzaehler: Je mist een paard. Houd 15 eigen zetten vol zonder mat te worden gezet.
+
+[kuchen-1]
+erna: [warmly] Eerst kijken, dan snoepen.
+
+[kuchen-2]
+erzaehler: Oma Erna heeft appelgebak gemaakt en de stukken over het bord verdeeld.
+erna: [warmly] Eén stuk mag snoepen. Maar loop geen rondjes!
+
+[kuchen-say]
+erzaehler: Haal alle stukken gebak. Neem de kortste weg.
+
+[baeren-2]
+erzaehler: Iemand heeft een zak gombeertjes over het bord gekieperd. Twee stukken kijken elkaar aan. Dan kijken ze allebei naar de beertjes.
+
+[baeren-say]
+erzaehler: Paard tegen paard: wie eet de meeste gombeertjes? Slaan mag.
+
+[koenig-say]
+erzaehler: Koning tegen koning: wie eet het meest? De koningen mogen elkaar niet raken.
+
+[meins-say]
+erzaehler: Jij verzamelt alleen de gele beertjes. De rode versperren je de weg. Wie het eerst klaar is, wint.
+
+[turm-say]
+erzaehler: Toren tegen toren: wie eet het meest? Let op, jullie mogen elkaar slaan.
+
+[dame-say]
+erzaehler: Dame tegen dame: wie eet het meest? Ga nooit staan waar de ander je kan slaan.
+
+[zwei-say]
+erzaehler: Jouw twee torens tegen een dame: wie eet het meest? Slaan mag.
+
+[lauf-2]
+kasimir: [playfully] Vandaag zonder mat!
+erzaehler: roept iemand.
+kasimir: Wie zijn doel bereikt, wint.
+erzaehler: Snel halen jullie de andere stukken van het bord.
+
+[lauf-say]
+erzaehler: Beide koningen willen naar de overkant. Wie het eerst de laatste rij bereikt, wint. Koningen mogen nooit naast elkaar staan.
+
+[kaefig-say]
+erzaehler: Sluit de koning in met je dame tot hij geen veld meer heeft. Bereikt hij de onderste rij of slaat hij de dame, dan is hij vrij.
+
+[mauer-1]
+erna: [warmly] Wie om de hoek denkt, is er sneller.
+
+[mauer-2]
+erzaehler: Oma Erna heeft muren en vlaggen op het bord gezet.
+erna: [warmly] Vandaag geen tegenstander. Alleen jij en de kortste weg.
+
+[mauer-say]
+erzaehler: Haal alle vlaggen in zo weinig mogelijk zetten. Alleen het paard springt over muren.
+
+[herde-say]
+erzaehler: Breng een van je acht pionnen naar de laatste rij. De toren wil ze eerst allemaal slaan.
+
+[schafe-say]
+erzaehler: Je pionnen zijn schapen: één veld schuin vooruit. De koning is de wolf: één veld schuin in elke richting. Sluit hem in voordat hij erlangs is. Er wordt niet geslagen.
+
+[platz-1]
+erna: [warmly] Orde op het bord, orde in je hoofd.
+
+[platz-say]
+erzaehler: Breng elk stuk naar het veld met zijn teken. Gebruik zo weinig mogelijk zetten.
+
+[jagd-say]
+erzaehler: Houd met je twee torens acht pionnen tegen. Komt er één beneden, dan verlies je.
+
+[tausch-1]
+erna: [warmly] Links naar rechts, rechts naar links. En niemand duwt.
+
+[tausch-say]
+erzaehler: Wit en zwart wisselen van kant. Je speelt beide kleuren, er wordt niet geslagen.
+
+[suche-1]
+erna: [warmly] Ik heb ze goed verstopt. Maar niet té goed.
+
+[suche-2]
+erzaehler: Oma Erna schuift je een leeg bord toe.
+erna: [warmly] Vandaag heb je geen snelle vingers nodig, alleen goede ogen. Neem de tijd.
+
+[suche-say]
+erzaehler: Verborgen stukken opsporen
+
+[reise-1]
+erna: [warmly] Mijn opa reed zo eens het hele dorp rond.
+
+[reise-say]
+erzaehler: Elk veld betreden met het paard
+
+[frieden-1]
+erna: [warmly] Goede buren zitten elkaar niet in de weg.
+
+[frieden-say]
+erzaehler: Stukken neerzetten die elkaar niet aanvallen
+
+[wache-1]
+erna: [warmly] Vanaf mijn bankje zie ik het hele dorp.
+
+[wache-say]
+erzaehler: Alles bewaken met weinig stukken

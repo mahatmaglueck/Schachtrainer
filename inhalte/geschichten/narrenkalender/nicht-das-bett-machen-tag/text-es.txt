@@ -1,0 +1,51 @@
+TITEL
+Día de no hacer la cama
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Edición especial para la noche más larga
+
+GESCHICHTE
+Erna se pone las gafas de leer y abre el Heraldo de Peonilla. Gustav está sentado a su lado junto a la estufa, con las manos alrededor de una taza de té. «Léelo en voz alta», dice. «Te escucho.» Erna carraspea: «Edición especial. ¡Hoy ninguna cama se hace!»
+
+«Con sesenta y cuatro firmas – una por cada casilla –, Lotte, la de la taberna, ha conseguido del alcalde el Día de no hacer la cama. El alcalde firmó en pijama y con un solo ojo abierto. Desde ahora: no se sacude ninguna almohada ni se dobla ninguna manta. Y las piezas que no tengan ganas no tienen que mover.»
+
+Erna baja el periódico. «¿Piezas que no tienen que mover? Eso traerá problemas, cariño.» Fuera, los faroles ya están encendidos por la tarde: hoy es la noche más larga del año. Gustav inclina la cabeza y cuenta en voz baja. «Qué raro», murmura. «El reloj del pueblo ya no hace tictac.»
+
+AUFTRAG
+En el ajedrez no hay día libre, niño. Quien tiene el turno debe mover, aunque prefiera quedarse en la cama. Corona el peón: ponte frente al rey hasta que tenga que apartarse.
+
+KNOPF
+Jugar un final
+
+DANACH
+El rey negro quería quedarse quieto. Aun así tuvo que mover. Erna dobla el periódico. «Eso se llama zugzwang. Y ahora busquemos a Lotte.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La noche que no quería terminar
+
+GESCHICHTE
+Lotte está tumbada sobre tres sillas en la taberna, con la manta hasta la nariz y el tablero sobre la barriga. «Hoy nadie tiene que hacer nada», bosteza. «Lo dice el periódico.»
+
+Gustav golpea con el bastón la ventana oscura. «La noche no termina, Lotte. Sin jugadas el sol no sale. Y sin sol no llega el año nuevo.» Lotte parpadea por encima de la manta. «Vale. Una partida. Pero tu rey también se queda en la cama: ahora es ley.»
+
+AUFTRAG
+Gana a Lotte y deja a tu rey en la cama: no se mueve hasta la jugada 15; solo se permite el enroque. Un rey bien arropado nunca pasa frío.
+
+REGEL
+Ganar y mover el rey solo para enrocar hasta la jugada 15.
+
+DANACH
+Con tu última jugada, el reloj del pueblo vuelve a hacer tictac. Detrás de las colinas el cielo se aclara, un poquito antes que ayer. Desde hoy los días vuelven a alargarse. Lotte sacude su almohada, ella solita. Recibes la pegatina del gorro de dormir.
+
+GEGNER AM ANFANG
+Juego en pijama. ¡Eso cuenta doble!
+
+GEGNER GEWINNT
+¡Gané, y ni siquiera solté la manta!
+
+GEGNER VERLIERT
+Vale… haré la cama. Pero solo hoy.

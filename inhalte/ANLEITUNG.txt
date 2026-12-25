@@ -1,0 +1,193 @@
+INHALTE - so legst du etwas Neues an
+====================================
+
+Hier liegt alles, was du selbst pflegst:
+
+  geschichten/     die Geschichten
+    hauptgeschichte/   die Reise, Kapitel 01 bis 08
+    saison/            der Winter
+    narrenkalender/    verrückte Feiertage, einer je Ordner
+    minispiele/        Einleitung und Regeln der Minispiele
+    prolog/            der Anfang
+    bilder/            Karte und Vorlagen für neue Bilder
+  figuren/         je Figur ein Ordner mit Bildern und Stimmprobe
+  lernkarten/      die Lernkarten
+
+Was gesprochen wird, liegt daneben im Ordner stimmen/.
+
+
+1. EINE NEUE GESCHICHTE IN FÜNF SCHRITTEN
+-----------------------------------------
+Am einfachsten geht es im Narrenkalender.
+
+  1. Kopiere den Ordner geschichten/narrenkalender/_vorlage und gib ihm
+     einen Namen, zum Beispiel tag-des-kaeses. Kleine Buchstaben,
+     Bindestriche, keine Umlaute.
+  2. Schreib deinen Text in text-de.txt.
+  3. Trag in angaben.txt ein, wann sie beginnt und was zu tun ist.
+  4. Leg das Bild dazu: bild-1.jpg, quer, am besten 1000 × 667 Pixel,
+     höchstens 400 KB.
+  5. Lade den Ordner auf GitHub hoch (Abschnitt 6).
+
+Mehr brauchst du nicht. Übersetzungen und Stimmen können später kommen.
+Ordner, die mit _ beginnen, sieht die App nicht.
+
+
+2. text-de.txt - DEIN TEXT
+--------------------------
+Überschriften in Großbuchstaben stehen allein in ihrer Zeile. Darunter
+kommt der Text. Eine Leerzeile beginnt einen neuen Absatz.
+
+Ganz oben, vor dem ersten Abschnitt:
+  TITEL                 Name der Geschichte
+
+In jedem Abschnitt:
+  TITEL                 muss sein
+  GESCHICHTE            muss sein, ein oder mehrere Absätze
+  AUFTRAG               was der Lehrer sagt
+  KNOPF                 Aufschrift des Knopfes, bei allem außer Duellen
+  HINWEIS               kleine Hilfe unter der Aufgabe
+  REGEL                 nur wenn in angaben.txt eine BEDINGUNG steht
+  DANACH                was passiert, wenn es geschafft ist
+  DANACH BEI NIEDERLAGE    nur beim Ziel „antreten“
+  DANACH OHNE SIEG         nur beim Ziel „antreten“ oder „spielen“
+  BELOHNUNG             Titel, den man bekommt
+  GEGNER AM ANFANG      was der Gegner in der Partie sagt
+  GEGNER GEWINNT
+  GEGNER VERLIERT
+
+{n} wird zum Namen des Spielers. Eine Zeile mit # am Anfang ist eine
+Notiz für dich.
+
+
+3. angaben.txt - WANN UND WAS
+-----------------------------
+Ganz oben:
+  KENNUNG     kurzer Name, nur kleine Buchstaben, gibt es nur einmal.
+              Nach dem Veröffentlichen nicht mehr ändern: Daran hängt,
+              wer die Geschichte schon geschafft hat.
+  ZEICHEN     ein Emoji
+  FARBEN      zwei Farben für den Hintergrund, zum Beispiel
+                amber74, amber43    warm, gelbbraun
+                gold74, amber45     goldgelb
+                leaf74, leaf30      grün
+                sky62, sky29        blau
+                sky90, sky45        hellblau, Winter
+                indigo77, indigo36  violett
+                pink86, purple45    rosa
+                red77, red36        rot
+                grey63, grey26      grau
+  BEGINN      „12. Mai“ oder „2. Freitag im Februar“
+  TAGE        wie lange sie offen ist. Fehlt die Zeile, sind es 7 Tage.
+  ERSCHEINT   nur bei „ohne App-Update“, siehe Abschnitt 5
+
+In jedem Abschnitt:
+  LEHRER      Gustav, Oma Erna, Theo, Fridolin oder Irina
+  AUFGABE     Rätsel, Endspiel, Eröffnung, Eigene Fehler, Lesen oder Duell
+
+Dazu gehört je nach Aufgabe:
+  Rätsel      ANZAHL: 2
+              THEMEN: eines oder mehrere, durch Komma getrennt
+                Gabel, Fesselung, Spieß, Abzugsangriff, Matt in 1,
+                Matt in 2, Matt in 3, Grundreihenmatt, Opfer,
+                Hängende Figur, Gefangene Figur, Ablenkung, Hinlenkung,
+                Doppelschach, Endspiel, Eröffnung, Umwandlung,
+                Verteidigung
+  Endspiel    ENDSPIEL: eines davon
+                Dame gegen König, Turm gegen König,
+                Zwei Türme: Treppenmatt, Bauer durchbringen,
+                Remis halten (König gegen Bauer), Lucena-Stellung,
+                Philidor-Stellung
+  Eröffnung   ANZAHL: 1
+  Duell       GEGNER: Lotte (600), Ben (900), Pullunder-Paul (900),
+                Gaukler Kasimir (1000), Frostine (1100),
+                Käpt’n Krummbein (1150), Mira (1200), Kai (1500),
+                Vera (1900), Turmalin (2400), Schatten (spielt wie der
+                Spieler an seinem schlechtesten Tag)
+              ZIEL: gewinnen, spielen (zu Ende spielen genügt) oder
+                antreten (auch eine Niederlage zählt)
+              BEDINGUNG: wenn du magst, zum Beispiel
+                mindestens schlagen 4
+                höchstens schlagen 2
+                Rochade bis Zug 10
+                König bleibt bis Zug 15
+                Figuren draußen bis Zug 12
+                Bauern umwandeln 1
+                mindestens Züge 25
+                höchstens Züge 30
+
+Im Narrenkalender ist der letzte Abschnitt immer ein Duell. Dafür gibt es
+den Sticker.
+
+
+4. sprecher.txt - WER SAGT WAS (freiwillig)
+-------------------------------------------
+Damit gibt es den Knopf „Vorlesen“, sobald alles aufgenommen ist.
+
+  [markttag1-1]                 Kennung, Abschnitt 1, Absatz 1
+  erzaehler: Theo nickt.
+  theo: [warmly] Gut gemacht.
+
+Nach dem Strich steht die Nummer des Absatzes aus GESCHICHTE, dazu gibt es
+  say     AUFTRAG
+  out     DANACH
+  lose    DANACH BEI NIEDERLAGE
+  other   DANACH OHNE SIEG
+
+Vor dem Doppelpunkt steht der Name des Ordners unter figuren/, zum Beispiel
+erzaehler, erna, lotte oder krummbein. In eckigen Klammern darf auf Englisch
+stehen, wie es klingen soll. Der Wortlaut ist derselbe wie in text-de.txt,
+nur ohne Anführungszeichen. Nur {n} wird weggelassen.
+
+Aufgenommen wird auf GitHub unter Actions, „Aufnahme“. Das kostet Guthaben
+bei ElevenLabs. Ohne den Haken „Wirklich aufnehmen“ zeigt es nur, wie viel.
+
+
+5. MIT ODER OHNE APP-UPDATE?
+----------------------------
+Normalerweise kommt eine Geschichte mit der nächsten Version der App.
+
+Im Narrenkalender geht es auch ohne Update. Schreib dazu oben in angaben.txt
+  ERSCHEINT: ohne App-Update
+Dann müssen alle elf Übersetzungen da sein, jeder Abschnitt braucht ein Bild
+(bild-1.jpg, bild-2.jpg), und der Beginn ist ein festes Datum. Nach dem
+Zusammenführen startest du auf GitHub unter Actions „Geschichten“. Jede
+Nextcloud bietet sie dann in den persönlichen Einstellungen an.
+
+
+6. HOCHLADEN UND PRÜFEN
+-----------------------
+  1. Öffne auf GitHub den Ordner inhalte/geschichten/narrenkalender.
+  2. „Add file“, dann „Upload files“. Zieh deinen ganzen Ordner hinein.
+  3. Unten „Create a new branch“ wählen, dann „Propose changes“ und
+     „Create pull request“.
+  4. Warte ein paar Minuten. GitHub prüft alles und baut es selbst in die
+     App ein. Ein roter Punkt bei „Einbauen“ heißt: Es fehlt etwas. Klick
+     darauf, unter „Zusammenfassung“ steht in einem Satz, was und wo.
+  5. Ist alles grün, führst du den Pull Request zusammen.
+
+Am eigenen Rechner prüfst du mit
+  python3 tools/inhalte.py
+und baust mit
+  python3 src/build.py
+
+
+7. ÜBERSETZUNGEN
+----------------
+Eine Datei je Sprache: text-en.txt, text-es.txt, text-fr.txt, text-it.txt,
+text-ja.txt, text-nl.txt, text-pl.txt, text-pt.txt, text-ru.txt, text-zh.txt.
+Die Überschriften bleiben deutsch, nur der Text darunter ist übersetzt. Es
+sind genauso viele Absätze wie im deutschen Text. Fehlt eine Sprache, zeigt
+die App dort Englisch, sonst Deutsch.
+
+
+8. ETWAS ÄNDERN
+---------------
+Einen Tippfehler verbesserst du direkt in text-de.txt. Ändert sich dabei der
+Wortlaut, ändere ihn auch in sprecher.txt. Die alte Aufnahme spielt die App
+dann nicht mehr, bis der Absatz neu aufgenommen ist.
+
+Ein Bild tauschst du aus, indem du die Datei ersetzt. Der Name bleibt gleich.
+
+Neue Figuren: siehe figuren/README.md. Lernkarten: siehe
+lernkarten/README.txt.

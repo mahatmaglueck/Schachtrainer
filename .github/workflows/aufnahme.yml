@@ -1,16 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Nimmt die Sprechliste mit ElevenLabs auf. Startet nur von Hand (Actions → Aufnahme → Run workflow)
-# und legt das Ergebnis auf einen eigenen Zweig „aufnahme-…“, nie direkt auf main.
-# Braucht das Repository-Geheimnis ELEVENLABS_API_KEY.
-# Andere Sprachen (Feld „sprachen“): Die Aufnahmen kommen als Entwurf zum Release „stimmen“, auf den Zweig nur ihr Verzeichnis und ein paar Hörproben.
-# Sichtbar wird der Entwurf mit dem nächsten Release der App (release.yml).
+# Nimmt Stimmen mit ElevenLabs auf, in jeder Sprache auf dieselbe Weise (tools/stimmen/aufnehmen.py).
+# Startet nur von Hand (Actions → Aufnahme → Run workflow). Braucht das Repository-Geheimnis ELEVENLABS_API_KEY.
+# Die Aufnahmen kommen zum Release „stimmen“, ihr Verzeichnis und ein paar Hörproben auf einen eigenen Zweig „aufnahme-…“, nie direkt auf main.
+# Die App spielt sie erst, wenn der Zweig zusammengeführt und eine neue Version erschienen ist.
 name: Aufnahme
 on:
   workflow_dispatch:
     inputs:
+      sprachen:
+        description: 'Sprachen, durch Leerzeichen getrennt (de en fr …)'
+        default: 'de'
       was:
         description: 'Szenen oder Absätze, durch Leerzeichen getrennt, oder „alles“ für alles, was fehlt'
-        default: 'dorf1'
+        default: 'alles'
       los:
         description: 'Wirklich aufnehmen (kostet Guthaben). Aus = nur anzeigen, was fehlt'
         type: boolean
@@ -19,14 +21,11 @@ on:
         description: 'Vorhandene Aufnahmen dieser Absätze ersetzen'
         type: boolean
         default: false
-      sprachen:
-        description: 'Andere Sprachen, durch Leerzeichen getrennt (en fr …). Leer = Deutsch'
-        default: ''
       nur:
-        description: 'Nur bei anderen Sprachen: Stimmen, z. B. erna,gegner,reise. Leer = alle'
+        description: 'Nur diese Stimmen, z. B. erna,gegner,reise. Leer = alle'
         default: ''
       max:
-        description: 'Nur bei anderen Sprachen: höchstens so viele Zeichen je Sprache, 0 = ohne Grenze'
+        description: 'Höchstens so viele Zeichen je Sprache, 0 = ohne Grenze'
         default: '0'
 permissions:
   contents: write
@@ -39,36 +38,15 @@ jobs:
     timeout-minutes: 340
     steps:
       - uses: actions/checkout@v4
+      # Jede fertige Sprache wird gleich gesichert, auch nach einem Abbruch. Erst die Aufnahmen, dann das Verzeichnis: So nennt es nie etwas, das fehlt.
       - name: Aufnehmen
-        if: inputs.sprachen == ''
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          WAS: ${{ inputs.was }}
-          LOS: ${{ inputs.los && '--los' || '' }}
-          NEU: ${{ inputs.neu && '--neu' || '' }}
-        run: |
-          set -f
-          python3 tools/stimmen/aufnehmen.py $LOS $NEU $WAS
-      # Auch nach einem Abbruch sichern, was schon bezahlt ist
-      - name: Auf eigenen Zweig legen
-        if: ${{ !cancelled() && inputs.los && inputs.sprachen == '' }}
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A audio figuren
-          if git diff --cached --quiet; then echo "Nichts Neues aufgenommen."; exit 0; fi
-          git switch -c "aufnahme-${{ github.run_id }}"
-          git commit -m "Aufnahmen für die Reise"
-          git push origin HEAD
-          echo "Zweig aufnahme-${{ github.run_id }} ist fertig." >> "$GITHUB_STEP_SUMMARY"
-      # Jede fertige Sprache wird gleich gesichert. Erst die Aufnahmen, dann das Verzeichnis: So nennt es nie etwas, das fehlt.
-      - name: Andere Sprachen
-        if: inputs.sprachen != ''
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           GH_TOKEN: ${{ github.token }}
           SPRACHEN: ${{ inputs.sprachen }}
+          WAS: ${{ inputs.was }}
           LOS: ${{ inputs.los && '--los' || '' }}
+          NEU: ${{ inputs.neu && '--neu' || '' }}
           NUR: ${{ inputs.nur }}
           MAX: ${{ inputs.max }}
           ZWEIG: aufnahme-${{ github.run_id }}
@@ -80,22 +58,20 @@ jobs:
           ende=0
           for s in $SPRACHEN; do
             [[ "$s" =~ ^[a-z]{2}$ ]] || { echo "Keine Sprache: $s"; exit 1; }
-            v="data/stimmen-$s.json"
             if [ -n "$LOS" ]; then
               gh release view stimmen >/dev/null 2>&1 || gh release create stimmen --draft --target main --latest=false \
-                --title "Stimmen in anderen Sprachen" --notes "Aufnahmen für Trainer, Gegner und Geschichten. Jede Nextcloud mit dem Schachtrainer holt sie von selbst, hier gibt es nichts von Hand herunterzuladen."
-              if [ -f "$v" ]; then
-                for f in $(python3 -c "import json,sys;print(*[p['url'].rsplit('/',1)[1] for p in json.load(open(sys.argv[1])).values()])" "$v"); do gh release download stimmen -D build -p "$f"; done
-              fi
+                --title "Stimmen" --notes "Aufnahmen für Trainer, Gegner und Geschichten. Jede Nextcloud mit dem Schachtrainer holt sie von selbst, hier gibt es nichts von Hand herunterzuladen."
+              bash tools/stimmen/holen.sh "$s" build
             fi
-            ls build > vorher.txt || true
-            python3 tools/stimmen/sprache.py "$s" $LOS --nur "$NUR" --max "$MAX" --ordner build || ende=$?
-            if [ -n "$LOS" ] && [ -f "$v" ]; then
+            ls build > vorher.txt
+            python3 tools/stimmen/aufnehmen.py "$s" $LOS $NEU --nur "$NUR" --max "$MAX" --ordner build --was $WAS || ende=$?
+            if [ -n "$LOS" ]; then
               for f in $(ls build | grep -vxFf vorher.txt); do gh release upload stimmen "build/$f" --clobber; done
-              python3 tools/stimmen/proben.py "$s" build hoerprobe
+              [ ! -f "stimmen/$s/brett/aufnahmen.json" ] || python3 tools/stimmen/proben.py "$s" build hoerprobe
               git switch -q "$ZWEIG" 2>/dev/null || git switch -q -c "$ZWEIG"
-              git add "$v" hoerprobe
-              git diff --cached --quiet || { git commit -q -m "Stimmen: $s"; git push -q origin HEAD; }
+              git add -A stimmen inhalte/figuren
+              [ ! -d hoerprobe ] || git add hoerprobe
+              git diff --cached --quiet || { git commit -q -m "Stimmen: $s"; git push -q origin HEAD; echo "Zweig $ZWEIG: $s ist fertig." >> "$GITHUB_STEP_SUMMARY"; }
             fi
             [ "$ende" = 0 ] || exit "$ende"
           done

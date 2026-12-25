@@ -1,0 +1,11 @@
+TITEL
+Herbatka hetmanów
+
+GEGNER ZUR BEGRÜSSUNG
+Poczekam. Misie nie uciekną.
+
+REGEL
+Hetman przeciw hetmanowi: kto zje więcej? Nie stawaj tam, gdzie można cię zbić.
+
+TIPP
+Hetman chodzi prosto i na ukos. Nie zapomnij o przekątnych.

@@ -451,7 +451,7 @@ const RE_GAMES = Object.fromEntries(
       t: 're.' + id + '.t',
       line: 're.' + id + '.line',
       place: ['Bauernhain', 'Bauernhain'],
-      story: [RE[id].solo ? 're.story1' : 're.story2'],
+      story: ['re.' + id + '.story'],
       task: 're.' + id + '.r',
       tip: 're.' + id + '.tip',
       r: 're.' + id + '.r',

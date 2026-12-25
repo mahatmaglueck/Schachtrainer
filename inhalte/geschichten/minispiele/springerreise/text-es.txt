@@ -1,0 +1,11 @@
+TITEL
+El viaje del caballo
+
+GEGNER ZUR BEGRÜSSUNG
+Mi abuelo dio así una vez la vuelta al pueblo.
+
+REGEL
+Mueve el caballo y pisa cada casilla exactamente una vez. No puedes volver donde ya estuviste.
+
+TIPP
+Ve primero a donde queden pocas salidas.

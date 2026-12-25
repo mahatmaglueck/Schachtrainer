@@ -1,0 +1,64 @@
+TITEL
+Die tiefste Höhle
+
+AKT
+Akt II
+
+ORT
+die Höhle
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Der Prüfer
+
+GESCHICHTE
+Am Fuß der Nebelberge steht eine alte Bibliothek, halb in den Fels gebaut. Zwischen den Regalen wartet ein hagerer Herr mit Monokel und dunkelgrüner Weste: der spitzfindige Fridolin.
+
+„Theo schickt Sie“, sagt er, ohne aufzusehen. „Er schickt mir alle, die er mag und nicht mehr weiterbringt. Sie haben Kai geschlagen. Und dennoch verlieren Sie Partien. Nicht wegen Ihrer Gegner, sondern wegen jemandem, den Sie sehr gut kennen.“
+
+Er nimmt eine Laterne und führt dich durch eine Tür hinter dem letzten Regal. Eine Treppe, dann eine Höhle. An den Wänden schimmern Bretter – und auf jedem steht eine Stellung aus deinen eigenen Partien. Jede einzelne ein Fehler.
+
+„Ihre Fehler“, sagt Fridolin. „Bitte sehr. Korrigieren Sie sie. Wer zum Turm will, muss zuerst an sich selbst vorbei.“
+
+AUFTRAG
+Zwei Stellungen aus Ihren eigenen Partien – genau die, auf die Ihr Schatten wartet. Finden Sie den Zug, den Sie damals übersehen haben.
+
+KNOPF
+Zwei eigene Fehler
+
+HINWEIS
+Dafür braucht die App deine eigenen Partien: unter „Profil → Meine Partien“ holen und analysieren.
+
+DANACH
+Die Bretter an den Wänden werden dunkel, eins nach dem anderen. Nur im hintersten Winkel der Höhle bewegt sich noch etwas.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Der Schatten
+
+GESCHICHTE
+Aus dem Dunkel tritt eine Gestalt. Sie hat deine Größe, deinen Umhang, deinen Gang – nur ihr Gesicht ist aus Rauch, und die Augen leuchten weiß.
+
+„Dein Schatten“, sagt Fridolin leise. „Er spielt wie Sie an Ihrem schlechtesten Tag. Er kennt jede Figur, die Sie je haben hängen lassen.“
+
+Der Schatten setzt sich ans Brett. Er sagt nichts. Er wartet nur auf deinen Fehler.
+
+AUFTRAG
+Er wartet auf Ihre alten Fehler. Machen Sie keinen davon. Das ist alles.
+
+DANACH
+Der Schatten zerfällt zu Rauch, und durch einen Spalt in der Decke fällt Mondlicht. Fridolin putzt sein Monokel. „Nun. Das war – akzeptabel.“ Aus seinem Mund ist das ein Orden. Dann, nach einer Pause: „Ich begleite Sie noch ein Stück. Ich möchte sehen, wie das ausgeht.“
+
+BELOHNUNG
+Höhlenbezwinger
+
+GEGNER AM ANFANG
+(Der Schatten sagt nichts. Er wartet auf deinen Fehler.)
+
+GEGNER GEWINNT
+(Der Schatten flüstert: Diesen Fehler kanntest du doch.)
+
+GEGNER VERLIERT
+(Der Schatten zerfällt zu Rauch.)

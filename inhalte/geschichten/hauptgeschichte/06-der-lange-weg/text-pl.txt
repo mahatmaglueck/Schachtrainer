@@ -1,0 +1,57 @@
+TITEL
+Długa droga
+
+AKT
+Akt II
+
+ORT
+długa droga
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Wędrowniczka
+
+GESCHICHTE
+Za jaskinią zaczyna się niekończąca się aleja topoli. Na samym jej końcu, malutką, widzisz po raz pierwszy wieżę. Jest czarniejsza, niż opisywał Gustav.
+
+Na kamieniu milowym siedzi młoda kobieta z ciemnym bobem, w oliwkowej kurtce turystycznej, z mapą na kolanach i kompasem na łańcuszku. „Jestem Vera,” mówi. „Codziennie chodzę drogą do wieży. Nigdy nie biegłam.”
+
+Fridolin chrząka. „Vera nie wygrywa jednym ciosem, lecz stoma małymi krokami. Czy naprawdę znasz swoje debiuty? Czy tylko mniej więcej?”
+
+AUFTRAG
+Vera gra gambit hetmański. Zagraj pierwsze trzy ruchy czarnymi bez pomocy.
+
+KNOPF
+Do gambitu hetmańskiego
+
+DANACH
+Vera składa mapę. „Dobrze przygotowany. To przejdźmy kawałek razem.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Sto małych kroków
+
+GESCHICHTE
+Pod ostatnią topolą Vera kładzie szachownicę na pniu. Wieczorne słońce rzuca długie cienie. „Nie gram na pułapki,” mówi. „Gram o dobre pola. Na końcu po prostu żadnych ci nie zostaje.”
+
+Obok ciebie tyka jej zegar. Za nią, bliżej niż kiedykolwiek, czarna wieża wznosi się w niebo.
+
+AUFTRAG
+Zrób plan. A potem kolejny. Kto nie ma planu, należy do Very.
+
+DANACH
+Vera się uśmiecha i wkłada ci kompas do ręki. „Już go nie potrzebujesz – ale weź go mimo to.” Fridolin żegna się krótkim ukłonem. „Odtąd liczy się tylko to, czego się nauczyłeś.” Przy bramie wieży czeka ktoś w granatowym płaszczu – z listem w ręce.
+
+BELOHNUNG
+Tropiciel
+
+GEGNER AM ANFANG
+Nie gram na pułapki. Gram o dobre pola.
+
+GEGNER GEWINNT
+Sto małych kroków – i nie zostało ci żadne dobre pole.
+
+GEGNER VERLIERT
+Znajdujesz swoją drogę. Weź mimo to mój kompas.

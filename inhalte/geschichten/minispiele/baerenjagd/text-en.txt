@@ -1,0 +1,14 @@
+TITEL
+Bear hunt
+
+GEGNER ZUR BEGRÜSSUNG
+Bet I can snack faster than you?
+
+EINLEITUNG
+Someone has tipped a bag of gummy bears over the board. Two pieces look at each other. Then both look at the bears.
+
+REGEL
+Knight against knight: who eats more gummy bears? Capturing is allowed.
+
+TIPP
+A knight changes square colour with every move.

@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La lettre
+
+GESCHICHTE
+Une soirée ordinaire au « Cavalier Noir ». Mais sur ta chaise repose une lettre, scellée de cire rouge. Dessus : une tour. Et ton nom – <b>{n}</b>.
+
+« Lis-la plus tard », grogne Gustav l’aveugle. « Je veux d’abord voir comment tu joues. »
+
+KNOPF
+Vers l’échiquier ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Le premier coup
+
+GESCHICHTE
+Avance ton pion roi de deux cases – de <b>e2</b> to <b>e4</b>. Touche la pièce, puis la case d’arrivée. Ou fais-la glisser avec le doigt.
+
+KNOPF
+Suivant ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Tes traces
+
+GESCHICHTE
+« Tu as déjà joué quelque part ? » Gustav penche la tête. « Dis-moi tes pseudos – j’apprendrai à connaître tes parties, et ton ombre aussi. »
+
+Tu pourras récupérer tes parties plus tard dans ton profil, sous « Mes parties ». Même sans compte, tu peux coller une PGN ou ouvrir un fichier.
+
+KNOPF
+Suivant ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+La porte s’ouvre
+
+GESCHICHTE
+Gustav sourit. « Tu as la main sûre. Et maintenant – Lotte t’attend déjà à la table près de la fenêtre. »
+
+Tu ranges la lettre. Elle te mènera loin.
+
+KNOPF
+Commencer le chapitre 1 ›

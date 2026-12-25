@@ -1,0 +1,59 @@
+TITEL
+A fortaleza paciente
+
+AKT
+Ato II
+
+ORT
+a fortaleza
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O treinador do vale
+
+GESCHICHTE
+Depois da ponte, a trilha desce íngreme até o vale, onde a névoa repousa como leite numa tigela. No fim, diante de uma fortaleza de pedra cinza, um homem de suéter amarelo-mostarda está sentado numa cadeira dobrável, lápis atrás da orelha, caderno nos joelhos.
+
+“Você é o da ponte”, diz ele sem levantar os olhos. “O Ben só assobia quando alguém passa. Eu sou o Theo.” Ele vira uma página. “A Mira troca tudo até quase não sobrar nada no tabuleiro. Depois espera. E mais cedo ou mais tarde você dá uma capivarada porque fica entediado.”
+
+Ele aponta para dois tabuleiros quase vazios: dois reis, alguns peões. “É aqui que as partidas se decidem. Não lá em cima, na confusão.”
+
+Você pensa nas palavras da Erna, na torre do Gustav. Theo percebe seu olhar. “Quer chegar até o topo, é? Então primeiro aprenda a não escorregar aqui embaixo.”
+
+AUFTRAG
+Um final: fazer o peão passar. A Mira troca tudo – no fim é exatamente esse tipo de posição que decide. Depois a gente bate na porta.
+
+KNOPF
+Para o final de peões
+
+DANACH
+Theo fecha o caderno. “Bom. E lembre-se: o tédio é a peça mais forte dela.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Diante do portão
+
+GESCHICHTE
+O portão se abre rangendo. Atrás dele está Mira, com um grande escudo redondo de madeira no braço e a trança castanha sobre o ombro. “Não tenho pressa”, diz ela com calma. “E você?”
+
+Vocês jogam no pátio. Ela troca cavalo por cavalo, bispo por bispo. A névoa escala os muros. Theo está sentado de lado e não anota nada. É a primeira vez.
+
+AUFTRAG
+Não fique nervoso. Cada troca é uma pergunta: quem fica melhor depois?
+
+DANACH
+Mira baixa o escudo. “Você foi mais paciente que eu. Isso raramente acontece.” Ela aponta para as montanhas. “O Kai espera no Passo do Trovão. E o Kai é tudo, menos paciente.” Theo se levanta e dobra a cadeira. “Vou com você. Ninguém atravessa o passo sozinho.”
+
+BELOHNUNG
+Quebrador de fortalezas
+
+GEGNER AM ANFANG
+Não tenho pressa. E você?
+
+GEGNER GEWINNT
+A paciência vence a pressa. A fortaleza continua fechada.
+
+GEGNER VERLIERT
+Você foi mais paciente que eu. O portão está aberto.

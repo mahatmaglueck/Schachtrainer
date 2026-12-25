@@ -19,7 +19,7 @@ import paket  # noqa: E402
 
 MUSTER = json.loads((R / "tests/geschichten/muster/geschichte.json").read_text(encoding="utf-8"))
 KURZ = ["de", "en", "fr"]
-BILDER = {"muster1.jpg": "quests/nz1.jpg", "muster2.jpg": "quests/ny2.jpg", "p-probus.jpg": "figuren/paul/portrait.jpg"}
+BILDER = {"muster1.jpg": "img/hero/nz1.jpg", "muster2.jpg": "img/hero/ny2.jpg", "p-probus.jpg": "inhalte/figuren/paul/portrait.jpg"}
 
 
 def anlegen(ordner, geschichte=MUSTER):
@@ -114,8 +114,11 @@ class Werkzeug(unittest.TestCase):
             paket.pruefen(d, KURZ)
 
     def test_alles_unter_geschichten(self):
-        for p in (R / "geschichten").glob("*/geschichte.json"):
-            paket.pruefen(p.parent)
+        paket.main([])
+        g = next(g for g in paket.inhalte.alle() if g.nachladen)
+        d = paket.auslegen(g, self.d)
+        self.assertEqual({p.name for p in d.glob("*.jpg")}, {"puzzle1.jpg", "puzzle2.jpg"})
+        self.assertEqual(paket.pruefen(d)[0]["id"], "puzzle")
 
 
 if __name__ == "__main__":

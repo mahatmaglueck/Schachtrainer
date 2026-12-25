@@ -1,0 +1,49 @@
+TITEL
+Vliegerfeest
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Het geknapte touw
+
+GESCHICHTE
+De herfstwind veegt gele bladeren over de lange weg. Fridolin houdt zijn monocle vast en leest al lopend de krant.
+
+‘Extra editie,’ mompelt hij. ‘Op het vliegerfeest knapte een touw. De vlieger van de burgemeester vloog over drie dorpen en werd het laatst gezien op een torenspits. De les: het komt op het touw aan.’
+
+‘En hier een raadsel,’ zegt hij. ‘Ik loop alleen schuin en zie mijn hele leven maar één kleur. Mijn broer ziet alleen de andere. Wie ben ik?’ Hij vouwt de krant op. ‘De oplossing hoort u na het werk.’
+
+AUFTRAG
+Een gepend stuk hangt als een vlieger aan het touw. Zoek twee penningen.
+
+KNOPF
+Twee puzzels oplossen
+
+DANACH
+Fridolin knikt. ‘Correct. Het is de loper. Op de juiste diagonaal houdt hij het touw vast.’
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+De rode vlieger
+
+GESCHICHTE
+Op de heuvel laat Vera een rode vlieger op. Ze heeft geen haast. ‘De wind houdt de hele middag aan,’ zegt ze. ‘Spelen we tot hij gaat liggen?’
+
+AUFTRAG
+Speel minstens 25 zetten tegen Vera. Houd uw stelling zo stevig vast als een vliegertouw. De uitslag is bijzaak.
+
+REGEL
+Minstens 25 zetten spelen.
+
+DANACH
+De wind gaat liggen en de rode vlieger landt zacht voor je voeten. Vera geeft hem aan jou. Je krijgt de vliegersticker.
+
+GEGNER AM ANFANG
+De wind staat goed. Laten we beginnen.
+
+GEGNER GEWINNT
+Je touw is geknapt. Dat gebeurt.
+
+GEGNER VERLIERT
+Je hebt het touw niet losgelaten. Mooi.

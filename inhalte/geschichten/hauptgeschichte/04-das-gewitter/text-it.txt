@@ -1,0 +1,61 @@
+TITEL
+Il temporale
+
+AKT
+Atto II
+
+ORT
+il Passo del Tuono
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La baita sul passo
+
+GESCHICHTE
+Per tre giorni salite, Theo davanti, tu dietro. La sera accanto al fuoco racconta di allievi arrivati lontano – e di uno che non ha mai dimenticato: un giovane di un villaggio chiamato Pedonia, che quarant’anni fa passò una notte quassù. Non dici niente. Il pedone di legno in tasca all’improvviso pesa.
+
+Al Passo del Tuono c’è una baita di legno con un’insegna sbiadita sopra la porta: «Circolo scacchistico Tempesta in vetta». Dentro profuma di caffè e gesso. Theo appende al muro una lavagna piena di frecce e diagrammi.
+
+«Kai», dice, «è il fulmine del Passo del Tuono. Non vince con la pazienza. Vince in un solo istante – con una forchetta, un’inchiodatura, un colpo che non vedi arrivare.»
+
+Gira la lavagna. «Alleniamo proprio quell’istante. Finché non lo vedi prima che arrivi.»
+
+AUFTRAG
+Due problemi rapidi. Kai vive di forchette e inchiodature – trovale prima di lui. Non tirare a indovinare: prima scacchi, catture, minacce.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+Theo chiude il taccuino. «Bene. Domani arriva il temporale. Kai adora i temporali.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Il fulmine del Passo del Tuono
+
+GESCHICHTE
+Il cielo è nero quando raggiungi la cima del passo. Su una roccia piatta c’è una scacchiera, accanto un orologio da scacchi. Kai ci si appoggia, il mantello grigio tempesta sulle spalle.
+
+«Allora sei tu quello del villaggio.» Un lampo attraversa la cresta. «Dieci minuti. Chi sbatte le palpebre per primo perde.»
+
+Il tuono rimbomba. Kai preme l’orologio.
+
+AUFTRAG
+A ogni sua mossa controlla: cosa minaccia? Solo allora muovi.
+
+DANACH
+Quando la pioggia si placa, Kai abbatte il suo re. «Ti ho sottovalutato», borbotta. Poi indica l’ovest. «La strada per la torre passa sotto la montagna.» Theo si ferma alla baita. «Io non vado oltre. Laggiù ti serve qualcuno che guardi più a fondo di me. Chiedi di Fridolin nella vecchia biblioteca. E non spaventarti – è esattamente simpatico quanto sembra.»
+
+BELOHNUNG
+Sfidante
+
+GEGNER AM ANFANG
+Dieci minuti. Chi sbatte le palpebre per primo perde.
+
+GEGNER GEWINNT
+Il fulmine colpisce quando non guardi.
+
+GEGNER VERLIERT
+Ti ho sottovalutato. Il passo è tuo.

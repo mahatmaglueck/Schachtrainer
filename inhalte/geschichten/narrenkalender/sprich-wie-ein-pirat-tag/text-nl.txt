@@ -1,0 +1,42 @@
+TITEL
+Praat-als-een-piraat-dag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ahoy, landrot!
+
+GESCHICHTE
+Op de dorpsvijver dobbert een vlot met een doodshoofdvlag. Een man met een houten been roept: ‘Ahoy! Kapitein Kromdenbeen! Ik enter elk bord en plunder elk stuk!’ Theo zucht: ‘Hij speelt alleen gambieten. Leer waar de vorken liggen.’
+
+AUFTRAG
+Vind twee vorken. Een piraat laat altijd iets open liggen.
+
+KNOPF
+Twee puzzels oplossen
+
+DANACH
+‘Arrr,’ zegt Theo. Je kijkt hem aan. Hij doet alsof hij niets heeft gezegd.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Enteren!
+
+GESCHICHTE
+Kromdenbeen zet de stukken op een vat. ‘Wie verliest, schrobt het dek!’
+
+AUFTRAG
+Versla de kapitein. Neem gerust zijn gambietpionnen – maar blijf ontwikkelen.
+
+DANACH
+Kromdenbeen schrobt vloekend het dek. Je krijgt de piratensticker.
+
+GEGNER AM ANFANG
+Arrr! Klaar om te enteren!
+
+GEGNER GEWINNT
+Ho-ho! De sloep in met jou, landrot!
+
+GEGNER VERLIERT
+Bij mijn houten been … jij bent een echte zeebonk!

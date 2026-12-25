@@ -1,0 +1,11 @@
+TITEL
+Il viaggio del cavallo
+
+GEGNER ZUR BEGRÜSSUNG
+Mio nonno una volta fece così il giro del paese.
+
+REGEL
+Muovi il cavallo e tocca ogni casa esattamente una volta. Non puoi tornare dove sei già stato.
+
+TIPP
+Vai prima dove restano poche uscite.

@@ -1,0 +1,34 @@
+TITEL
+Corsa di pedoni
+
+ORT
+Pedonia
+
+GEGNER ZUR BEGRÜSSUNG
+Stavolta i miei pedoni passano!
+
+EINLEITUNG
+Al Cavallo Nero qualcosa sbatacchia sotto il tavolo. Lotte ripesca l’ultimo cavallo dal cestino del pane. «Tu resti lì.» Sulla scacchiera restano solo i pedoni.
+
+«Allora, {n}? Chi arriva prima dall’altra parte?» Lotte picchietta sull’ultima traversa. «Io sto già contando i miei passi.»
+
+AUFTRAG
+Arriva prima di Lotte. Porta un pedone sull’ultima traversa.
+
+REGEL
+Solo pedoni! Vince chi porta per primo un pedone all’ultima traversa. Chi non ha più mosse o perde tutti i pedoni, perde.
+
+TIPP
+Conta i passi fino al traguardo. Quale pedone ha la strada libera?
+
+WEITERE TIPPS
+I pedoni catturano in diagonale in avanti. Un pedone che nessun pedone avversario può più fermare si chiama pedone passato.
+
+Conta le mosse fino all’ultima traversa: chi ne ha bisogno di meno vince la corsa.
+
+Spesso aiuta uno sfondamento: sacrifica un pedone perché un altro diventi libero.
+
+Tieni i pedoni uniti – affiancati si proteggono a vicenda.
+
+LERNZIEL
+Gioco di pedoni, sfondamenti, promozione

@@ -1,0 +1,23 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nk1-1]
+erzaehler: Ben stürmt mit zwei Kissen ins Wirtshaus.
+ben: [excited] Kissenschlacht! Heute wird geschlagen, was das Zeug hält!
+erzaehler: Erna seufzt und hebt eine Feder vom Brett.
+
+[nk1-out]
+erzaehler: Erna schüttelt die Federn aus ihrem Haar.
+erna: Jetzt du.
+
+[nk1-say]
+erna: [warmly] Wer gut schlagen will, muss wissen, was ungeschützt herumliegt, Kind. Zwei Rätsel.
+
+[nk2-1]
+erzaehler: Ben stellt die Figuren auf, die Kissen griffbereit.
+ben: [excited] Jeder Schlagzug ein Kissen!
+
+[nk2-out]
+erzaehler: Ben liegt unter einem Federberg und lacht. Du bekommst den Kissen-Sticker.
+
+[nk2-say]
+erna: Gewinn gegen Ben und schlag mindestens sechsmal. Aber nur, was sich lohnt!

@@ -1,0 +1,34 @@
+TITEL
+Pionnenrace
+
+ORT
+Pionhoven
+
+GEGNER ZUR BEGRÜSSUNG
+Deze keer komen mijn pionnen erdoor!
+
+EINLEITUNG
+In Het Zwarte Paard rammelt er iets onder de tafel. Lotte vist het laatste paard uit het broodmandje. ‘Jij blijft daar.’ Op het bord staan alleen nog de pionnen.
+
+‘Nou, {n}? Wie is er het eerst aan de overkant?’ Lotte tikt op de laatste rij. ‘Ik tel alvast mijn stappen.’
+
+AUFTRAG
+Wees eerder bij het doel dan Lotte. Breng een pion naar de laatste rij.
+
+REGEL
+Alleen pionnen! Wie als eerste een pion naar de laatste rij brengt, wint. Wie geen zet meer heeft of alle pionnen verliest, verliest.
+
+TIPP
+Tel de stappen tot het doel. Welke pion heeft vrij baan?
+
+WEITERE TIPPS
+Pionnen slaan schuin vooruit. Een pion die door geen enkele vijandelijke pion meer tegengehouden kan worden, heet een vrijpion.
+
+Tel de zetten tot de laatste rij: wie er minder nodig heeft, wint de race.
+
+Een doorbraak helpt vaak: offer een pion zodat een andere vrij komt.
+
+Houd je pionnen bij elkaar – naast elkaar beschermen ze elkaar.
+
+LERNZIEL
+Pionnenspel, doorbraken, promotie

@@ -1,0 +1,11 @@
+TITEL
+Zamiana stron
+
+GEGNER ZUR BEGRÜSSUNG
+Z lewej na prawo, z prawej na lewo. I nikt się nie pcha.
+
+REGEL
+Białe i czarne zamieniają się stronami. Ruszasz obydwoma kolorami, bez bicia.
+
+TIPP
+Niech wszyscy idą w koło, wtedy nikt nie przeszkadza.

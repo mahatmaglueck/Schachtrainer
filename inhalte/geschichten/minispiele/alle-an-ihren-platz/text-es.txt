@@ -1,0 +1,11 @@
+TITEL
+Cada una en su sitio
+
+GEGNER ZUR BEGRÜSSUNG
+Orden en el tablero, orden en la cabeza.
+
+REGEL
+Lleva cada pieza a la casilla con su símbolo. Usa las menos jugadas posibles.
+
+TIPP
+A veces una pieza tiene que apartarse primero.

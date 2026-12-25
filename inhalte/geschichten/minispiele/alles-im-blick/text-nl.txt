@@ -1,0 +1,11 @@
+TITEL
+Alles in het oog
+
+GEGNER ZUR BEGRÜSSUNG
+Vanaf mijn bankje zie ik het hele dorp.
+
+REGEL
+Zet {k} stukken neer: {l}. Samen moeten ze elk leeg veld aanvallen. Tik om te plaatsen, tik nog eens om weg te halen.
+
+TIPP
+In het midden ziet een stuk het meest.

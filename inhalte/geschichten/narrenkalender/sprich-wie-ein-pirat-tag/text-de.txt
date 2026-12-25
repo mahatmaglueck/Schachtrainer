@@ -1,0 +1,42 @@
+TITEL
+Sprich-wie-ein-Pirat-Tag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Ahoi, Landratte!
+
+GESCHICHTE
+Auf dem Dorfteich schaukelt ein Floß mit Totenkopfflagge. Ein Mann mit Holzbein ruft: „Ahoi! Käpt’n Krummbein! Ich entere jedes Brett und plündere jede Figur!“ Theo seufzt: „Der spielt nur Gambits. Lern, wo die Gabeln liegen.“
+
+AUFTRAG
+Zwei Gabeln finden. Ein Pirat lässt immer etwas offen liegen.
+
+KNOPF
+Zwei Rätsel lösen
+
+DANACH
+„Arrr“, sagt Theo. Du schaust ihn an. Er tut so, als hätte er nichts gesagt.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Entern!
+
+GESCHICHTE
+Krummbein stellt die Figuren auf ein Fass. „Wer verliert, schrubbt das Deck!“
+
+AUFTRAG
+Gewinn gegen den Käpt’n. Nimm seine Gambit-Bauern ruhig – aber entwickle dich dabei.
+
+DANACH
+Krummbein schrubbt fluchend das Deck. Du bekommst den Piraten-Sticker.
+
+GEGNER AM ANFANG
+Arrr! Klar zum Entern!
+
+GEGNER GEWINNT
+Ho-ho! Ab ins Beiboot mit dir, Landratte!
+
+GEGNER VERLIERT
+Bei meinem Holzbein … du bist ein echter Seebär!

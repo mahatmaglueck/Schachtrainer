@@ -1,0 +1,45 @@
+TITEL
+Día del jersey gordo
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La calefacción sigue apagada
+
+GESCHICHTE
+Hoy la calefacción de la taberna se queda apagada – Día del jersey gordo. Por la puerta entra un gigante con un jersey tan grueso como un colchón: Paul el Jersey, leñador de las montañas. «Quien pasa frío contra mí», gruñe, «no ha abrigado bien a su rey».
+
+AUFTRAG
+Calienta con una apertura, {n}. Desarrollar, enrocar – y entrarás en calor.
+
+KNOPF
+Jugar una apertura
+
+DANACH
+Ya tienes calor. Paul da palmaditas en la silla de enfrente.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Bien abrigado
+
+GESCHICHTE
+Paul se sienta y la silla cruje. Erna te ha puesto una bufanda. «Abrígalo», susurra Gustav, «antes de que llegue el viento».
+
+AUFTRAG
+Gana a Paul – y enroca como muy tarde en la jugada 10. Un rey sin jersey se resfría.
+
+REGEL
+Ganar y enrocar como muy tarde en la jugada 10.
+
+DANACH
+Paul se quita uno de sus jerséis y te lo regala. Es enorme. Recibes la pegatina del jersey.
+
+GEGNER AM ANFANG
+¿Qué, bien abrigado?
+
+GEGNER GEWINNT
+Brrr – tu rey se ha congelado. ¡El año que viene trae bufanda!
+
+GEGNER VERLIERT
+Calentito y seguro. Respeto, pequeño leñador.

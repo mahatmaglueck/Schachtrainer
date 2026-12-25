@@ -1,0 +1,24 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[ne1-1]
+erzaehler: Lotte hat jedem Springer ein Papierhorn aufgeklebt.
+lotte: [excited] Einhörner!
+erzaehler: ruft sie. Gustav lacht:
+gustav: [laughing] Dann zeig mal, wie Einhörner gabeln.
+
+[ne1-out]
+erzaehler: Gustav hört Lotte kichern.
+gustav: Bereit?
+
+[ne1-say]
+gustav: [chuckles] Drei Gabeln. Am liebsten mit dem Springer – äh, Einhorn.
+
+[ne2-1]
+erzaehler: Lotte stellt ihre Einhörner auf.
+lotte: [giggles] Meine sind die schönsten!
+
+[ne2-out]
+erzaehler: Lotte schenkt dir ein Papierhorn. Du bekommst den Einhorn-Sticker.
+
+[ne2-say]
+gustav: Gewinn gegen Lotte und schlag mindestens zweimal mit einem Einhorn – also einem Springer.

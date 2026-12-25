@@ -1,0 +1,36 @@
+TITEL
+Lazy Day
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The hammock
+
+GESCHICHTE
+Gustav lies in a hammock outside the inn. “Lazy Day,” he mumbles. “Solve a few mate-in-ones. Any more work is forbidden today.”
+
+AUFTRAG
+Three mate-in-ones. One move, done, hammock.
+
+KNOPF
+Solve three puzzles
+
+DANACH
+Gustav snores contentedly.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Done quickly
+
+GESCHICHTE
+Mira has brought a deckchair. “I want to be done early today,” she says. “You too?”
+
+AUFTRAG
+Beat Mira in at most 30 moves. Then off to the hammock.
+
+REGEL
+Win in at most 30 moves.
+
+DANACH
+Mira yawns. “Over already? Perfect.” You get the lazybones sticker.

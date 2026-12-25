@@ -14,50 +14,7 @@ const MG = {
     opp: 'lotte',
     fen: '8/pppppppp/8/8/8/8/PPPPPPPP/8 w - - 0 1',
     fast: 12,
-    t: ['Bauernlauf', 'Pawn race'],
-    line: ['Diesmal komme ich mit meinen Bauern durch!', 'This time my pawns are getting through!'],
-    place: ['Bauernhain', 'Bauernhain'],
-    story: [
-      [
-        'Im Schwarzen Springer klappert es unter dem Tisch. Lotte fischt den letzten Springer aus dem Brotkorb. „Da bleibst du jetzt.“ Auf dem Brett stehen nur noch die Bauern.',
-        'Something rattles under the table at the Black Knight. Lotte fishes the last knight out of the bread basket. “You’re staying in there now.” Only the pawns are left on the board.',
-      ],
-      [
-        '„Na, {n}? Wer ist zuerst drüben?“ Lotte tippt auf die letzte Reihe. „Ich zähle schon mal meine Schritte.“',
-        '“Well, {n}? Who gets across first?” Lotte taps the last rank. “I’m already counting my steps.”',
-      ],
-    ],
-    task: [
-      'Sei vor Lotte am Ziel. Bring einen Bauern auf die letzte Reihe.',
-      'Get there before Lotte. Bring a pawn to the last rank.',
-    ],
-    tip: [
-      'Zähle die Schritte bis zum Ziel. Welcher Bauer hat freie Bahn?',
-      'Count the steps to the goal. Which pawn has a clear path?',
-    ],
-    r: [
-      'Nur Bauern! Wer zuerst einen Bauern auf die letzte Reihe bringt, gewinnt. Wer keinen Zug mehr hat oder alle Bauern verliert, verliert.',
-      'Pawns only! The first to get a pawn to the last rank wins. Whoever has no move left or loses all pawns loses.',
-    ],
-    tips: [
-      [
-        'Bauern schlagen schräg nach vorn. Ein Bauer, den kein gegnerischer Bauer mehr aufhalten kann, heißt Freibauer.',
-        'Pawns capture diagonally forward. A pawn no enemy pawn can stop any more is called a passed pawn.',
-      ],
-      [
-        'Zähle die Züge bis zur letzten Reihe: Wer im Rennen weniger braucht, gewinnt.',
-        'Count the moves to the last rank: whoever needs fewer wins the race.',
-      ],
-      [
-        'Ein Durchbruch hilft oft: Opfere einen Bauern, damit ein anderer frei wird.',
-        'A breakthrough often helps: give up one pawn so another one gets free.',
-      ],
-      [
-        'Halte deine Bauern zusammen – nebeneinander decken sie sich gegenseitig.',
-        'Keep your pawns together – side by side they protect each other.',
-      ],
-    ],
-    learn: ['Bauern führen, Durchbrüche, Umwandlung', 'Pawn play, breakthroughs, promotion'],
+    ...GESCHICHTEN.minispiele.bauern,
   },
   wuerfel: {
     ico: 'sparkle',
@@ -65,49 +22,7 @@ const MG = {
     opp: 'ben',
     fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
     fast: 30,
-    t: ['Würfelschach', 'Dice chess'],
-    line: [
-      'Würfel her! Ein Ritter nimmt jeden Wurf mit Würde.',
-      'Hand me the die! A knight takes every roll with dignity.',
-    ],
-    place: ['Gambit-Brücke', 'Gambit Bridge'],
-    story: [
-      [
-        'Ein Holzwürfel hüpft über die Planken. Ben fängt ihn mit dem Helm auf. „Gerettet! Ein Ritter lässt doch keinen Würfel in die Schlucht fallen.“',
-        'A wooden die bounces across the planks. Ben catches it with his helmet. “Saved! A knight never lets a die fall into the gorge.”',
-      ],
-      [
-        'Er hebt den Helm. „Eine Drei! Mein Läufer ist dran. Und ausgerechnet dem steht ein Bauer im Weg.“',
-        'He lifts the helmet. “A three! My bishop’s turn. And of all things, a pawn is in its way.”',
-      ],
-    ],
-    task: [
-      'Zieh die gewürfelte Figur und setz Ben matt. Kann sie nicht ziehen, setzt du aus. Im Schach darfst du dich mit jedem legalen Zug retten.',
-      'Move the piece you rolled and checkmate Ben. If it can’t move, you skip your turn. In check you may escape with any legal move.',
-    ],
-    tip: [
-      'Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.',
-      'Make room for bishops and queen early. Then you can use more of your rolls.',
-    ],
-    r: [
-      'Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.',
-      'Roll before each move: 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. You move that piece. If you can’t, you skip your turn. In check you may move any piece. Checkmate wins.',
-    ],
-    tips: [
-      [
-        'Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.',
-        'Open lines for bishops and queen early – otherwise many rolls are wasted.',
-      ],
-      [
-        'Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.',
-        'Don’t leave pieces unprotected: your opponent may roll exactly the piece that can capture.',
-      ],
-      [
-        'Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.',
-        'Giving check pays twice: your opponent has to defend, whatever they roll.',
-      ],
-    ],
-    learn: ['Wie jede Figur zieht, Chancen nutzen', 'How each piece moves, seizing chances'],
+    ...GESCHICHTEN.minispiele.wuerfel,
   },
   huegel: {
     ico: 'crown',
@@ -115,46 +30,7 @@ const MG = {
     opp: 'mira',
     fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
     fast: 25,
-    t: ['King of the Hill', 'King of the Hill'],
-    line: ['Die Mitte gehört dem, der warten kann.', 'The centre belongs to whoever can wait.'],
-    place: ['Die geduldige Festung', 'The patient fortress'],
-    story: [
-      [
-        'Im Nebel siehst du vier helle Steine im Burghof. Mira wischt mit dem Ärmel den Tau von einem davon. „Hier hat die Sonne zuerst geschienen.“',
-        'In the fog you see four pale stones in the castle yard. Mira wipes the dew off one of them with her sleeve. “This is where the sun shone first.”',
-      ],
-      [
-        'Sie nimmt ihren König in die Hand. „Meiner mag die Wärme auch.“',
-        'She picks up her king. “Mine likes the warmth too.”',
-      ],
-    ],
-    task: [
-      'Bring deinen König sicher nach d4, e4, d5 oder e5. Auch Matt gewinnt.',
-      'Bring your king safely to d4, e4, d5 or e5. Checkmate wins too.',
-    ],
-    tip: [
-      'Prüfe zuerst, welche Felder Mira angreift. Lass deine Figuren den Weg sichern.',
-      'First check which squares Mira attacks. Let your pieces secure the way.',
-    ],
-    r: [
-      'Normales Schach – aber du gewinnst auch, wenn dein König sicher eines der vier Zentrumsfelder d4, e4, d5 oder e5 erreicht.',
-      'Normal chess – but you also win when your king safely reaches one of the four centre squares d4, e4, d5 or e5.',
-    ],
-    tips: [
-      [
-        'Besetze das Zentrum mit Bauern und Springern – dann kommt der gegnerische König nicht hin.',
-        'Occupy the centre with pawns and knights – then the enemy king can’t get there.',
-      ],
-      [
-        'Dein König braucht Begleitung: erst Figuren entwickeln, dann marschieren.',
-        'Your king needs an escort: develop your pieces first, then march.',
-      ],
-      [
-        'Behalte den gegnerischen König im Auge – er darf auch auf den Hügel.',
-        'Keep an eye on the enemy king – it may climb the hill too.',
-      ],
-    ],
-    learn: ['Zentrum, Königsaktivität, Felder kontrollieren', 'The centre, king activity, controlling squares'],
+    ...GESCHICHTEN.minispiele.huegel,
   },
   vorteil: {
     ico: 'target',
@@ -162,49 +38,7 @@ const MG = {
     opp: 'vera',
     fen: 'rnbqkb1r/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
     fast: 40,
-    t: ['Vorteil verwerten', 'Convert the advantage'],
-    line: [
-      'Ein kleiner Vorteil reicht. Man muss ihn nur behalten.',
-      'A small advantage is enough. You just have to keep it.',
-    ],
-    place: ['Der lange Weg', 'The long road'],
-    story: [
-      [
-        'Unter einer Pappel schüttelt Vera ein Blatt aus ihrer Tasche. Ein kleiner Holzspringer fällt mit ins Gras. „Da bist du ja. Du bist den ganzen Weg mitgefahren.“',
-        'Under a poplar Vera shakes a leaf out of her bag. A small wooden knight falls into the grass with it. “There you are. You’ve come along the whole way.”',
-      ],
-      [
-        'Sie stellt ihn auf deine Seite. „Jetzt würde ich gern sehen, was er auf eigenen Beinen kann.“',
-        'She puts it on your side. “Now I’d like to see what it can do on its own legs.”',
-      ],
-    ],
-    task: [
-      'Du hast einen Springer mehr. Setz Vera matt. Ein Remis reicht hier nicht.',
-      'You are a knight up. Checkmate Vera. A draw is not enough here.',
-    ],
-    tip: [
-      'Tausche gleichwertige Figuren, wenn dein Vorteil dabei erhalten bleibt. Achte am Ende auf Patt.',
-      'Trade equal pieces as long as your advantage stays. Watch out for stalemate at the end.',
-    ],
-    r: [
-      'Du hast einen Springer mehr. Gewinn die Partie – nur Matt zählt. Remis ist hier eine Niederlage.',
-      'You are a knight up. Win the game – only checkmate counts. A draw counts as a loss here.',
-    ],
-    tips: [
-      [
-        'Tausche Figuren, nicht Bauern: Je weniger Material auf dem Brett, desto mehr zählt deine Mehrfigur.',
-        'Trade pieces, not pawns: the less material on the board, the more your extra piece counts.',
-      ],
-      [
-        'Erst sichern, dann angreifen: Lass nichts hängen – mit einer Figur mehr musst du nichts riskieren.',
-        'Secure first, then attack: leave nothing hanging – with an extra piece you don’t need to take risks.',
-      ],
-      [
-        'Bring alle Figuren ins Spiel. Ein Vorteil, der auf der Grundreihe steht, gewinnt nichts.',
-        'Bring every piece into play. An advantage sitting on the back rank wins nothing.',
-      ],
-    ],
-    learn: ['Mehr Material sicher zum Sieg führen', 'Turn extra material into a win'],
+    ...GESCHICHTEN.minispiele.vorteil,
   },
   ueberleben: {
     ico: 'shield',
@@ -212,46 +46,7 @@ const MG = {
     opp: 'schatten',
     fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/R1BQKBNR w KQkq - 0 1',
     fast: 15,
-    t: ['Überleben', 'Survive'],
-    line: [
-      'Dein Schatten sagt nichts. Er stellt nur die Figuren auf.',
-      'Your shadow says nothing. It just sets up the pieces.',
-    ],
-    place: ['Höhle am Fuß der Nebelberge', 'Cave at the foot of the Mist Mountains'],
-    story: [
-      [
-        'In der Höhle tropft Wasser in eine Schale. Neben dem Brett liegt ein Springer. Du greifst nach ihm. Dein Schatten greift auch danach. Nur auf seiner Seite steht der Springer schon.',
-        'In the cave, water drips into a bowl. A knight lies next to the board. You reach for it. Your shadow reaches for it too. Only on its side is the knight already standing.',
-      ],
-      [
-        'Du zählst die Tropfen. Beim fünfzehnten klingt die Schale plötzlich wie eine kleine Glocke.',
-        'You count the drops. At the fifteenth, the bowl suddenly rings like a little bell.',
-      ],
-    ],
-    task: [
-      'Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden.',
-      'You are a knight down. Hold out for 15 moves of your own without being checkmated.',
-    ],
-    tip: [
-      'Schau vor jedem Zug, wo dein Schatten als Nächstes Schach geben könnte.',
-      'Before each move, look where your shadow could give check next.',
-    ],
-    r: [
-      'Dir fehlt ein Springer. Halte 15 eigene Züge durch, ohne mattgesetzt zu werden – dann hast du bestanden.',
-      'You are a knight down. Hold out for 15 moves of your own without being checkmated – then you pass.',
-    ],
-    tips: [
-      [
-        'Verteidigen heißt: König in Sicherheit, Figuren gedeckt, keine Löcher.',
-        'Defending means: king safe, pieces protected, no holes.',
-      ],
-      [
-        'Tausche, wo es geht – jede getauschte Figur nimmt dem Angriff Kraft.',
-        'Trade where you can – every traded piece takes power out of the attack.',
-      ],
-      ['Frag dich bei jedem gegnerischen Zug: Was droht jetzt?', 'After every enemy move ask: what is the threat now?'],
-    ],
-    learn: ['Verteidigen, Drohungen erkennen', 'Defending, spotting threats'],
+    ...GESCHICHTEN.minispiele.ueberleben,
   },
   ...NA_GAMES,
   ...RE_GAMES,

@@ -1,0 +1,11 @@
+TITEL
+Uczta wież
+
+GEGNER ZUR BEGRÜSSUNG
+Moja wieża boi się tylko pustego brzucha!
+
+REGEL
+Wieża przeciw wieży: kto zje więcej? Uwaga, możecie się bić.
+
+TIPP
+Przed każdym ruchem spójrz wzdłuż całego rzędu i całej linii.

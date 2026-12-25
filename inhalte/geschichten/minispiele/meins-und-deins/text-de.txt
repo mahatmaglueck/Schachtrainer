@@ -1,0 +1,11 @@
+TITEL
+Meins und deins
+
+GEGNER ZUR BEGRÜSSUNG
+Ein Ritter teilt gerecht. Die roten sind meine!
+
+REGEL
+Du sammelst nur die gelben Bärchen. Die roten versperren dir den Weg. Wer zuerst fertig ist, gewinnt.
+
+TIPP
+Zähle die Schritte zu jedem Bärchen, bevor du losgehst.

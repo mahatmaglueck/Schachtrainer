@@ -1,0 +1,1064 @@
+# Sprechliste pl. Erzeugt von: node tests/sprachliste.cjs pl
+# „zeigt“ ist der Text auf dem Bildschirm, wenn die Stimme etwas anderes sagt.
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] W Pionkowie zegary tykają wolniej. Wieczorem, gdy zapalają się latarnie, na drewnianych stołach karczmy „Czarny Skoczek” stukają figury. Ludzie grają tu tak, jak jedzą zupę: szybko, głośno i bez większego namysłu.
+
+[dorf1-2]
+erzaehler: Ty też siedzisz tu prawie co wieczór. I prawie co wieczór przy stoliku pod oknem czeka Lotte – najszybsza dziewczyna we wsi, słynna z tego, że już w trzecim ruchu wysyła hetmana na wycieczkę.
+
+[dorf1-3]
+erzaehler: W kącie, gdzie nie dociera światło, siedzi ślepy Gustav. Już nie gra. Tylko słucha. Niektórzy mówią, że kiedyś był najlepszy w okolicy. Nikt go nigdy nie zapytał.
+
+[dorf1-4]
+lotte: [cheerfully] No? Partyjka?
+erzaehler: Lotte ustawia figury, zanim zdążysz odpowiedzieć.
+lotte: [giggles] Dziś jestem nie do pokonania!
+
+[dorf1-out]
+erzaehler: [calmly] Figury się przewracają, partia skończona. Lotte już ustawia następną. Ale w ciemnym kącie ktoś podniósł głowę – jakby usłyszał ruch, którego dawno nie słyszał.
+
+[dorf1-say]
+gustav: [warmly] Po prostu graj. Słucham – wynik dziś się nie liczy.
+
+[dorf2-1]
+erzaehler: Gdy większość ludzi już wyszła, Gustav dwa razy stuka laską w podłogę. To znaczy: chodź tu. Siadasz obok niego. Świeca migocze w jego okrągłych ciemnych okularach.
+
+[dorf2-2]
+gustav: [quietly] Twój jedenasty ruch,
+erzaehler: mówi cicho.
+gustav: [thoughtfully] To nie był przypadek. Widziałeś coś, czego nikt tu nie widzi.
+
+[dorf2-3]
+erzaehler: Potem opowiada ci to, czego nigdy nikomu nie opowiedział. O Turmalinie, mistrzu w czarnej wieży za Mglistymi Górami, którego nikt nie pokonuje. I że sam tam był. Czterdzieści lat temu. I wrócił z pustymi rękami.
+
+[dorf2-4]
+erzaehler: Wciska ci coś do ręki: małego drewnianego pionka z nacięciem na głowie.
+gustav: [softly] Miałem go wtedy w kieszeni. Dokończ to, czego ja nie dokończyłem.
+
+[dorf2-5]
+erzaehler: Śmiejesz się niepewnie. Wieża? Przecież nawet z Lotte nie wygrywasz na pewno. Gustav tylko się uśmiecha.
+gustav: [chuckles] Każdy mistrz przegrywał. Chodź. Zaprowadzę cię do kogoś, kto nauczy cię przegrywać rzadziej.
+
+[dorf2-say]
+gustav: [quietly] Bałem się wtedy, gdy to było ważne. Ty się nie będziesz bać.
+
+[dorf3-1]
+erzaehler: Gustav bierze cię pod rękę. Nie potrzebuje ścieżki – liczy kroki. Czterdzieści dwa do studni, w lewo obok piekarni, potem pod górę po bruku do ostatniego domu, tego, który pachnie szarlotką.
+
+[dorf3-2]
+erzaehler: Puka trzy razy. Drzwi otwierają się, zanim opuści rękę.
+erna: [surprised] Przyprowadzasz mi gościa o tej porze, bracie?
+erzaehler: Babcia Erna przygląda ci się znad okularów. Potem widzi drewnianego pionka w twojej dłoni – i milknie.
+
+[dorf3-3]
+erna: [softly, moved] Dał ci go,
+erzaehler: mówi. To nie pytanie.
+erna: [warmly] To wejdź, dziecko. Siadaj.
+erzaehler: Gustav zostaje w progu.
+gustav: [chuckles] Jest surowsza niż ja,
+erzaehler: mówi, wychodząc.
+gustav: Dlatego jest lepsza.
+
+[dorf3-4]
+erzaehler: Na kuchennym stole stoi szachownica z wytartymi drewnianymi figurami. Erna stuka w nią trzy razy:
+erna: [firmly] Trzy zasady. Po pierwsze: wyprowadź figury, zanim zaatakujesz. Po drugie: schowaj króla w bezpieczne miejsce. Po trzecie –
+erzaehler: podnosi palec –
+erna: [sternly] nigdy, przenigdy nie zostawiaj wiszącej figury.
+
+[dorf3-5]
+erzaehler: „To brzmi łatwo,” mówisz.
+erna: Bo jest,
+erzaehler: mówi Erna.
+erna: [sighs] Dlatego wszyscy zapominają. Nawet mój brat raz zapomniał. Na samej górze wieży.
+
+[dorf3-out]
+erzaehler: Erna kiwa głową z zadowoleniem i podsuwa ci kawałek ciasta.
+erna: [warmly] Jutro pójdziesz do karczmy i zagrasz z Lotte. Nie po to, żeby wygrać. Żeby sprawdzić, czy zasady działają.
+
+[dorf3-say]
+erna: [warmly] Obejrzyj sobie partię włoską, skarbie – ruch po ruchu, wszystko ci wyjaśnię. Nie musisz niczego zapamiętywać. Zapamiętaj tylko trzy zasady: zajmij centrum, rozwijaj figury, król w bezpieczne miejsce.
+
+[dorf4-1]
+erzaehler: Gdy wchodzisz do karczmy, robi się cicho. Wieść się rozeszła: byłeś u Gustava. I u Erny. I od tamtej pory nosisz w kieszeni coś, czego nikomu nie wolno zobaczyć.
+
+[dorf4-2]
+erzaehler: Lotte siedzi przy stoliku pod oknem z założonymi rękami.
+lotte: [seriously] Więc chcesz iść do wieży.
+erzaehler: Ustawia figury, tym razem powoli.
+lotte: To najpierw musisz przejść przeze mnie. Nie puszczę cię tylko dlatego, że ten staruszek cię lubi.
+
+[dorf4-3]
+erzaehler: Pół wsi tłoczy się wokół stołu. Gustav siedzi w swoim kącie z zamkniętymi oczami, jakby spał. Nie śpi.
+
+[dorf4-4]
+erzaehler: Pierwsza zasada, myślisz. Figury do przodu.
+
+[dorf4-out]
+erzaehler: Lotte wpatruje się w szachownicę. Potem się uśmiecha i wyciąga rękę.
+lotte: [cheerfully] Dobra. Możesz iść. Ale napiszesz mi, jak wieża wygląda w środku.
+erzaehler: Następnego ranka Erna odprowadza cię na skraj lasu. Tam się zatrzymuje.
+erna: [softly] Dalej idziesz sam, dziecko.
+
+[dorf4-other]
+erzaehler: Lotte chowa figury.
+lotte: Obiecaj mi rewanż, gdy wrócisz!
+erzaehler: Razem idziecie do otwartej bramy wioski.
+
+[dorf4-say]
+erna: [encouraging] Dokończ partię. Brama wioski otworzy się bez względu na wynik.
+
+[bru1-1]
+erzaehler: Las jest gęstszy, niż wyglądał ze wsi. Po pół dnia ścieżka nagle kończy się nad wąwozem. Stary drewniany most kołysze się na wietrze. Przed nim stoi chłopak z rozczochranymi blond włosami, w czerwonej kamizelce, z drewnianym mieczem na ramieniu.
+
+[bru1-2]
+ben: [shouting playfully] Stój!
+erzaehler: woła.
+ben: [proudly] Jestem Ben, a to mój most. Kto chce przejść, musi przetrwać mój atak.
+erzaehler: Uśmiecha się.
+ben: Jak dotąd nikt nie przetrwał.
+
+[bru1-3]
+erzaehler: Sięgasz do kieszeni. Obok pionka Gustava szeleści karteczka, którą Erna potajemnie wsunęła:
+erna: [warmly] Kto atakuje na oślep, zostawia otwarte tylne drzwi. Najpierw się broń, dziecko. Potem kontratakuj.
+
+[bru1-4]
+erzaehler: Ben cię obserwował.
+ben: Co to? Talizman?
+erzaehler: Szybko chowasz pionka. „Tylko pionek.” –
+ben: [dismissively] Pionki,
+erzaehler: mówi Ben pogardliwie,
+ben: poświęcam na śniadanie.
+
+[bru1-out]
+erzaehler: Ben kręci drewnianym mieczem.
+ben: [impressed] Ćwiczyłeś? Dobrze. Przynajmniej będzie emocjonująco.
+
+[bru1-say]
+erna: [warmly] Dwa zadania, skarbie. Ben uwielbia groźby – i uwielbia rozdawać prezenty. Zobacz oba, a nie spadniesz z mostu.
+
+[bru2-1]
+erzaehler: Ben kładzie szachownicę na środku desek. Pod tobą huczy rzeka.
+ben: [proudly] Poświęcam, co chcę,
+erzaehler: mówi.
+ben: Pionki, skoczki, cokolwiek. Byle twój król się chwiał.
+
+[bru2-2]
+erzaehler: Most kołysze się trochę mocniej przy każdym jego ruchu. Przez materiał czujesz drewnianego pionka przy nodze. Pierwsza zasada: figury do przodu. Druga zasada: król w bezpieczne miejsce.
+
+[bru2-out]
+erzaehler: Ben siada na deskach i się śmieje.
+ben: [laughing] Właśnie przetrwałeś mój atak! Szacunek.
+erzaehler: Gwiżdże na palcach, a z drugiej strony wąwozu odpowiada gwizd.
+ben: To był Theo, w dolinie. Trenuje każdego, kto chce dotrzeć do twierdzy Miry. Powiedz mu, że przysłał cię Ben – wtedy nie będziesz musiał się najpierw wykazać.
+
+[bru2-say]
+erna: [mischievously] Przyjmuj jego prezenty, jeśli nic nie kosztują – a potem zamknij drzwi.
+
+[fes1-1]
+erzaehler: Ścieżka za mostem prowadzi stromo w dół, do doliny, gdzie mgła leży jak mleko w misce. Na jej końcu, przed szarą kamienną twierdzą, na składanym krzesełku siedzi mężczyzna w musztardowym swetrze, z ołówkiem za uchem i notesem na kolanach.
+
+[fes1-2]
+theo: [dryly] Ty jesteś tym z mostu,
+erzaehler: mówi, nie podnosząc wzroku.
+theo: Ben gwiżdże tylko wtedy, gdy ktoś przejdzie. Jestem Theo.
+erzaehler: Przewraca stronę.
+theo: Mira wymienia wszystko, aż na szachownicy prawie nic nie zostaje. Potem czeka. A prędzej czy później robisz podstawkę, bo się nudzisz.
+
+[fes1-3]
+erzaehler: Wskazuje dwie szachownice, na których prawie nic nie ma: dwa króle, kilka pionków.
+theo: [calmly] Tu rozstrzygają się partie. Nie tam w górze, w tym zamieszaniu.
+
+[fes1-4]
+erzaehler: Myślisz o słowach Erny, o wieży Gustava. Theo zauważa twoje spojrzenie.
+theo: [knowingly] Chcesz dojść na samą górę, co? To najpierw naucz się nie poślizgnąć tutaj na dole.
+
+[fes1-out]
+erzaehler: Theo zamyka notes.
+theo: Dobrze. I pamiętaj: nuda to jej najsilniejsza figura.
+
+[fes1-say]
+theo: Jedna końcówka: przeprowadź pionka. Mira wymienia wszystko – na końcu decyduje właśnie taka pozycja. Potem pukamy.
+
+[fes2-1]
+erzaehler: Brama otwiera się ze skrzypieniem. Za nią stoi Mira, z dużą okrągłą drewnianą tarczą na ramieniu i brązowym warkoczem przerzuconym przez ramię.
+mira: [calmly, slowly] Nigdzie mi się nie spieszy,
+erzaehler: mówi spokojnie.
+mira: A tobie?
+
+[fes2-2]
+erzaehler: Gracie na dziedzińcu. Wymienia skoczka za skoczka, gońca za gońca. Mgła pełznie przez mury. Theo siedzi z boku i nic nie notuje. To pierwszy raz.
+
+[fes2-out]
+erzaehler: Mira opuszcza tarczę.
+mira: Byłeś cierpliwszy niż ja. To rzadko się zdarza.
+erzaehler: Wskazuje góry.
+mira: Kai czeka na Przełęczy Gromów. A Kai jest wszystkim, tylko nie cierpliwym.
+erzaehler: Theo wstaje i składa krzesełko.
+theo: [warmly] Idę z tobą. Nikt nie przechodzi przełęczy sam.
+
+[fes2-say]
+theo: [calmly] Nie denerwuj się. Każda wymiana to pytanie: kto potem stoi lepiej?
+
+[gew1-1]
+erzaehler: Przez trzy dni się wspinacie, Theo z przodu, ty z tyłu. Wieczorami przy ognisku opowiada o uczniach, którzy zaszli daleko – i o jednym, którego nigdy nie zapomniał: młodym mężczyźnie ze wsi zwanej Pionkowo, który czterdzieści lat temu spędził tu jedną noc. Nic nie mówisz. Drewniany pionek w kieszeni nagle robi się ciężki.
+
+[gew1-2]
+erzaehler: Na Przełęczy Gromów stoi drewniana chata ze zniszczonym szyldem nad drzwiami: „Klub Szachowy Szczytowa Burza”. W środku pachnie kawą i kredą. Theo wiesza na ścianie tablicę pełną strzałek i diagramów.
+
+[gew1-3]
+theo: Kai,
+erzaehler: mówi,
+theo: to błyskawica z Przełęczy Gromów. Nie wygrywa cierpliwością. Wygrywa w jednej chwili – widełkami, związaniem, ciosem, którego nie widzisz nadchodzącego.
+
+[gew1-4]
+erzaehler: Obraca tablicę.
+theo: Ćwiczymy dokładnie tę chwilę. Aż zobaczysz ją, zanim nadejdzie.
+
+[gew1-out]
+erzaehler: Theo zamyka notes.
+theo: Dobrze. Jutro nadciąga burza. Kai uwielbia burze.
+
+[gew1-say]
+theo: Dwa szybkie zadania. Kai żyje z widełek i związań – znajdź je przed nim. Nie zgaduj: najpierw szachy, bicia, groźby.
+
+[gew2-1]
+erzaehler: [tense] Niebo jest czarne, gdy docierasz na szczyt przełęczy. Na płaskiej skale stoi szachownica, obok niej zegar szachowy. Kai opiera się o skałę, z burzowoszarym płaszczem na ramionach.
+
+[gew2-2]
+kai: Więc ty jesteś tym ze wsi.
+erzaehler: Nad grzbietem migocze błyskawica.
+kai: [coldly] Dziesięć minut. Kto pierwszy mrugnie, przegrywa.
+
+[gew2-3]
+erzaehler: Grzmot przetacza się po niebie. Kai wciska zegar.
+
+[gew2-out]
+erzaehler: Gdy deszcz słabnie, Kai przewraca swojego króla.
+kai: Nie doceniłem cię,
+erzaehler: mruczy. Potem wskazuje na zachód.
+kai: Droga do wieży prowadzi pod górą.
+erzaehler: Theo zatrzymuje się przy chacie.
+theo: [softly] Dalej nie idę. Tam na dole potrzebujesz kogoś, kto patrzy dokładniej niż ja. Pytaj o Fridolina w starej bibliotece. I nie przestrasz się – jest dokładnie tak miły, jak wygląda.
+
+[gew2-say]
+theo: Przy każdym jego ruchu sprawdź: czym grozi? Dopiero potem ruszaj się ty.
+
+[hoe1-1]
+erzaehler: U stóp Mglistych Gór stoi stara biblioteka, do połowy wbudowana w skałę. Między regałami czeka chudy pan z monoklem, w ciemnozielonej kamizelce: bystry Fridolin.
+
+[hoe1-2]
+fridolin: [dryly, formal] Przysłał cię Theo,
+erzaehler: mówi, nie podnosząc wzroku.
+fridolin: Przysyła mi każdego, kogo lubi, a dalej poprowadzić nie może. Pokonałeś Kaia. A mimo to przegrywasz partie. Nie przez przeciwników, tylko przez kogoś, kogo znasz bardzo dobrze.
+
+[hoe1-3]
+erzaehler: Bierze latarnię i prowadzi cię przez drzwi za ostatnim regałem. Schody, potem jaskinia. Na ścianach połyskują szachownice – a na każdej pozycja z twoich własnych partii. Każda jedna to błąd.
+
+[hoe1-4]
+fridolin: Twoje błędy,
+erzaehler: mówi Fridolin.
+fridolin: [sarcastically polite] Proszę bardzo. Popraw je. Kto chce dojść do wieży, musi najpierw przejść obok samego siebie.
+
+[hoe1-out]
+erzaehler: Szachownice na ścianach gasną jedna po drugiej. Tylko w najdalszym kącie jaskini coś się jeszcze porusza.
+
+[hoe1-say]
+fridolin: Dwie pozycje z twoich własnych partii – dokładnie te, na które czeka twój cień. Znajdź ruch, który wtedy przeoczyłeś.
+
+[hoe2-1]
+erzaehler: [mysteriously] Z ciemności wyłania się postać. Ma twój wzrost, twój płaszcz, twój chód – tylko twarz ma z dymu, a oczy świecą na biało.
+
+[hoe2-2]
+fridolin: [quietly] Twój cień,
+erzaehler: mówi cicho Fridolin.
+fridolin: Gra jak ty w swój najgorszy dzień. Zna każdą figurę, jaką kiedykolwiek zostawiłeś wiszącą.
+
+[hoe2-3]
+erzaehler: [mysteriously] Cień siada przy szachownicy. Nic nie mówi. Po prostu czeka na twój błąd.
+
+[hoe2-out]
+erzaehler: Cień rozpada się w dym, a przez szczelinę w sklepieniu wpada światło księżyca. Fridolin poleruje monokl.
+fridolin: [clears throat] No cóż. To było – do przyjęcia.
+erzaehler: W jego ustach to medal. Potem, po chwili:
+fridolin: [softly] Odprowadzę cię jeszcze kawałek. Chciałbym zobaczyć, jak to się skończy.
+
+[hoe2-say]
+fridolin: [seriously] Czeka na twoje stare błędy. Nie popełnij żadnego. To wszystko.
+
+[weg1-1]
+erzaehler: Za jaskinią zaczyna się niekończąca się aleja topoli. Na samym jej końcu, malutką, widzisz po raz pierwszy wieżę. Jest czarniejsza, niż opisywał Gustav.
+
+[weg1-2]
+erzaehler: Na kamieniu milowym siedzi młoda kobieta z ciemnym bobem, w oliwkowej kurtce turystycznej, z mapą na kolanach i kompasem na łańcuszku.
+vera: Jestem Vera,
+erzaehler: mówi.
+vera: Codziennie chodzę drogą do wieży. Nigdy nie biegłam.
+
+[weg1-3]
+erzaehler: Fridolin chrząka.
+fridolin: [formal] Vera nie wygrywa jednym ciosem, lecz stoma małymi krokami. Czy naprawdę znasz swoje debiuty? Czy tylko mniej więcej?
+
+[weg1-out]
+erzaehler: Vera składa mapę.
+vera: Dobrze przygotowany. To przejdźmy kawałek razem.
+
+[weg1-say]
+fridolin: Vera gra gambit hetmański. Zagraj pierwsze trzy ruchy czarnymi bez pomocy.
+
+[weg2-1]
+erzaehler: Pod ostatnią topolą Vera kładzie szachownicę na pniu. Wieczorne słońce rzuca długie cienie.
+vera: Nie gram na pułapki,
+erzaehler: mówi.
+vera: Gram o dobre pola. Na końcu po prostu żadnych ci nie zostaje.
+
+[weg2-2]
+erzaehler: Obok ciebie tyka jej zegar. Za nią, bliżej niż kiedykolwiek, czarna wieża wznosi się w niebo.
+
+[weg2-out]
+erzaehler: Vera się uśmiecha i wkłada ci kompas do ręki.
+vera: Już go nie potrzebujesz – ale weź go mimo to.
+erzaehler: Fridolin żegna się krótkim ukłonem.
+fridolin: [solemnly] Odtąd liczy się tylko to, czego się nauczyłeś.
+erzaehler: Przy bramie wieży czeka ktoś w granatowym płaszczu – z listem w ręce.
+
+[weg2-say]
+fridolin: [dryly] Zrób plan. A potem kolejny. Kto nie ma planu, należy do Very.
+
+[turm1-1]
+erzaehler: [with awe] Wieża jest wyższa, niż mówił Gustav. Czarny kamień, przez pierwsze sto metrów ani jednego okna. Przy bramie stoi kobieta w granatowym płaszczu, ze srebrną broszką przy kołnierzu.
+
+[turm1-2]
+irina: Irina,
+erzaehler: mówi. Podaje list. Pismo jest koślawe, jak u kogoś, kto nie widzi, co pisze.
+irina: [coolly] Od Gustava,
+erzaehler: mówi Irina.
+irina: Przyszedł tydzień temu. Pisze, że dziecko z Pionkowa nosi jego pionka. I że tym razem mam się spisać lepiej niż z nim.
+
+[turm1-3]
+erzaehler: Wpatrujesz się w nią. Irina nie drgnie.
+irina: [coolly] Nie patrz tak. Tu na górze czas płynie inaczej. Gustav się zestarzał. Ja nie. Byłam jego trenerką. Był dobry. W końcówce przeciw Turmalinowi zostawił jednego wiszącego pionka – i nigdy więcej tu nie wrócił.
+
+[turm1-4]
+irina: [firmly] Turmalin nie przegrywa w grze środkowej. Przegrywa, jeśli w ogóle, w końcówce. Więc uczysz się końcówek.
+erzaehler: Odwraca się i wchodzi po schodach. Na każdym półpiętrze stoi szachownica z zaledwie kilkoma figurami.
+
+[turm1-out]
+erzaehler: Irina patrzy na ostatnią szachownicę. Przez chwilę wydaje ci się, że się uśmiecha.
+irina: Jutro,
+erzaehler: mówi.
+irina: Śpij. I weź pionka ze sobą na górę.
+
+[turm1-say]
+irina: [sternly] Lucena. Raz. Czysto. Kto nie umie zbudować mostu, nie dojdzie na górę.
+
+[turm2-1]
+erzaehler: [quietly, solemn] Na samej górze wieży jest cicho. Jedna komnata, jedna szachownica, a za nią postać w granatowej szacie z kapturem. Na palcu pierścień z ciemnoczerwonym kamieniem.
+
+[turm2-2]
+erzaehler: Kładziesz drewnianego pionka Gustava obok szachownicy. Turmalin długo na niego patrzy.
+turmalin: [softly, solemn] Nacięcie,
+erzaehler: mówi cicho.
+turmalin: Zrobił je wtedy paznokciem, gdy myślał. Czterdzieści lat.
+
+[turm2-3]
+turmalin: Przebyłeś długą drogę,
+erzaehler: mówi Turmalin. Jego głos jest spokojny, niemal życzliwy.
+turmalin: Z Pionkowa aż tutaj. Niewielu to się udało.
+erzaehler: Irina stawia zegar na stole. Piętnaście minut.
+
+[turm2-4]
+erzaehler: Wszystko wokół ciebie ciemnieje i cichnie – zostaje tylko szachownica.
+turmalin: [calmly, solemn] Nie musisz wygrać,
+erzaehler: mówi Turmalin.
+turmalin: Musisz tylko pokazać wszystko, czego się nauczyłeś. I nie zostawić wiszącego pionka.
+
+[turm2-out]
+erzaehler: Turmalin delikatnie kładzie swojego króla na szachownicy. Długo nikt się nie odzywa. Potem bierze pionka Gustava, obraca go w palcach i oddaje ci go.
+turmalin: [softly, solemn] Zabierz go do domu. Powiedz mu, że został rozegrany do końca.
+erzaehler: Obok kładzie pierścień.
+turmalin: [softly] Wieża należy teraz także do ciebie.
+
+[turm2-lose]
+erzaehler: Turmalin daje mata, spokojny jak zawsze. Ale wstaje i się kłania – tobie i małemu drewnianemu pionkowi.
+turmalin: [respectfully] Nie zostawiłeś niczego wiszącego, co dało się obronić. Wracaj, kiedy chcesz – drzwi zostają otwarte.
+erzaehler: Irina kładzie ci rękę na ramieniu.
+irina: [softly] Dobrze zagrane,
+erzaehler: mówi. To pierwszy raz.
+
+[turm2-say]
+irina: Graj. Każdy ruch się liczy.
+
+[heim1-1]
+erzaehler: [warmly] Gdy wchodzisz na ostatnie wzgórze, w Pionkowie biją dzwony. Lotte biegnie ci na spotkanie i już z daleka woła, jak wieża wygląda w środku. Erna wyciera ręce w fartuch.
+
+[heim1-2]
+erzaehler: Gustav stoi przed karczmą, jakby cały czas tam czekał.
+gustav: [warmly] Poznałem cię po krokach,
+erzaehler: mówi.
+gustav: Chodzisz teraz inaczej.
+
+[heim1-3]
+erzaehler: Kładziesz mu drewnianego pionka na dłoni. Jego palce od razu znajdują nacięcie. Nic nie mówi. Ale tego wieczoru, pierwszy raz od czterdziestu lat, Gustav siada przy jednym z drewnianych stołów i mówi:
+gustav: [cheerfully] Kto ze mną zagra?
+
+[heim1-4]
+erzaehler: A obok ciebie siedzą dzieci ze wsi i pytają, jak zobaczyć widełki, zanim nadejdą. Teraz ty jesteś mentorem. Rzucaj wyzwania innym w swojej chmurze – i przekazuj dalej to, czego się nauczyłeś.
+
+[heim1-out]
+erzaehler: [warmly] Podróż się skończyła – na razie. Mówią, że twoi dawni przeciwnicy ćwiczyli i stali się silniejsi. I że Gustav gra od tamtej pory co wieczór. Wszyscy czekają na drugą podróż …
+
+[heim1-say]
+gustav: [warmly] Każdy mistrz był kiedyś uczniem. A każdy dobry mistrz ma ucznia.
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] Do Pionkowa przyszła zima. Dachy noszą grube czapy śniegu, a jezioro na skraju wsi zamarzło tak mocno, że dzieci jeżdżą po nim na łyżwach.
+
+[win1-2]
+erzaehler: Pewnego wieczoru na środku lodu stoi szachownica – cała wyrzeźbiona z lodu, figury skrzą się w świetle latarni. Obok młoda kobieta w bladoniebieskim płaszczu, z kryształkami lodu we włosach. „Jestem Frostine,” woła. „Przychodzę tylko, gdy jezioro zamarza. I gram tylko z najlepszymi.”
+
+[win1-3]
+erzaehler: Gustav mocniej zawiązuje szalik.
+gustav: [warmly] Na lodzie łatwo się poślizgnąć. Frostine czeka właśnie na to. Rozgrzej się – taktyką.
+
+[win1-out]
+erzaehler: Palce masz ciepłe, wzrok jasny. Frostine przywołuje cię gestem na lód.
+
+[win1-say]
+gustav: [warmly] Dwa zadania na rozgrzewkę. Frostine nie wybacza żadnej niebronionej figury – na lodzie liczy się każdy krok.
+
+[win2-1]
+erzaehler: [softly] Lód cicho trzeszczy pod twoimi stopami. Frostine stawia ostatnią figurę, jej oddech tworzy małe obłoczki. „Kto popełni błąd na lodzie,” mówi, „ślizga się aż do brzegu.”
+
+[win2-2]
+erzaehler: Pół wsi stoi na brzegu, owinięte kocami. Gustav trzyma latarnię wysoko.
+
+[win2-out]
+erzaehler: Frostine się śmieje, a jej figury topnieją w małe kałuże. „Stoisz pewnie na lodzie. Następnej zimy wrócę – silniejsza.” Daje ci kryształek lodu, który nigdy nie topnieje.
+
+[win2-say]
+gustav: [calmly] Powoli i spokojnie. Nie poślizgnij się – najpierw patrz, potem ruszaj.
+
+[nq1-1]
+erzaehler: Gustav zrywa kartkę z kalendarza:
+gustav: [amused] Dzień Gumowej Kaczuszki.
+erzaehler: Ledwo to powiedział, przy stoliku pod oknem coś piszczy. Lotte zamieniła wszystkie figury na gumowe kaczuszki – i jest z tego bardzo dumna.
+
+[nq1-out]
+erzaehler: Erna kiwa głową.
+erna: [chuckles] Teraz wiesz, gdzie pływają kaczki.
+
+[nq1-say]
+erna: [warmly] Kaczki lubią pływać bez ochrony, dziecko. Dwa razy znajdź tę, której nikt nie pilnuje.
+
+[nq2-1]
+erzaehler: Lotte ściska swoją kaczkę-hetmana. PISK.
+lotte: [excited] Kto złapie więcej kaczek, wygrywa!
+
+[nq2-out]
+erzaehler: Obrażona Lotte piszczy wszystkimi kaczkami naraz. Dostajesz naklejkę „Pisk”.
+
+[nq2-say]
+erna: Pokonaj Lotte i złap po drodze co najmniej cztery kaczki – czyli zrób cztery bicia.
+
+[np1-1]
+erzaehler: Dziś ogrzewanie w karczmie zostaje wyłączone – Dzień Grubego Swetra. Przez drzwi wchodzi olbrzym w swetrze grubym jak materac: Sweter-Paul, drwal z gór. „Kto marznie, grając ze mną”, mruczy, „ten nie opatulił ciepło swojego króla.”
+
+[np1-out]
+erzaehler: Jest ci ciepło. Paul klepie krzesło naprzeciwko.
+
+[np1-say]
+gustav: [warmly] Rozgrzej się debiutem. Rozwój, roszada – i od razu zrobi się ciepło.
+
+[np2-1]
+erzaehler: Paul siada, a krzesło jęczy. Erna owinęła cię szalikiem.
+gustav: [whispering] Opatul go
+erzaehler: szepcze Gustav,
+gustav: zanim przyjdzie wiatr.
+
+[np2-out]
+erzaehler: Paul zdejmuje jeden ze swoich swetrów i daje ci go. Jest ogromny. Dostajesz naklejkę „Sweter”.
+
+[np2-say]
+gustav: Pokonaj Paula – i zrób roszadę najpóźniej w 10. ruchu. Król bez swetra się przeziębi.
+
+[nz1-1]
+erzaehler: Przez noc przyszła wiosna. Erna otwiera na oścież wszystkie okna w gospodzie i rozkłada „Gońca z Pionkowa” tak energicznie, że aż kurz leci.
+
+[nz1-2]
+erna: [reading aloud, amused] Wydanie specjalne
+erzaehler: czyta.
+erna: [reading aloud, amused] Wielkie wiosenne porządki! Dwa gońce całą zimę stały na swoich polach i obrosły mchem. Skoczka znaleziono śpiącego w schowku na miotły. Wszystkie figury proszone są o natychmiastowe wyjście na świeże powietrze.
+
+[nz1-3]
+erzaehler: Obok jest zagadka:
+erna: [mysteriously] Z każdym krokiem zmieniam kolor i przeskakuję każdy płot. Kim jestem?
+erzaehler: Erna mruga okiem.
+erna: [warmly] Najpierw sprzątamy, dziecko. Potem zgadujemy.
+
+[nz1-out]
+erzaehler: Okna są otwarte, figury są na dworze.
+erna: [amused] To był skoczek
+erzaehler: zdradza Erna.
+erna: [chuckles] On też nie lubi stać w schowku.
+
+[nz1-say]
+erna: [warmly] Debiut, mój skarbie. Wyprowadź każdą figurę, która jeszcze stoi w schowku.
+
+[nz2-1]
+erzaehler: Mira opiera się o płot, jej tarcza jest świeżo wypolerowana.
+mira: [calmly] Lubię czekać
+erzaehler: mówi.
+mira: [calmly] Ale wiosną czekam na dworze.
+erzaehler: Erna wciska ci do ręki miotłę.
+
+[nz2-out]
+erzaehler: Na szachownicy nie ma już kurzu. Mira powoli kiwa głową. „Tak jest ładniej.” Dostajesz naklejkę „Wiosna”.
+
+[nz2-say]
+erna: [warmly] Zagraj z Mirą i wyprowadź do 12. ruchu oba skoczki i oba gońce. Wynik nie ma znaczenia, dziecko.
+
+[nv1-1]
+erzaehler: Przy studni stoi mężczyzna w czapce z dzwoneczkami i żongluje trzema gońcami. „Kuglarz Kazimierz!”, woła. „Dziś robi się coś szalonego. Gram tylko debiuty, których nie ma w żadnej książce!” Fridolin poprawia monokl:
+fridolin: [dryly] Absurd. Ale niebezpieczny.
+
+[nv1-out]
+erzaehler: Fridolin krótko kiwa głową.
+fridolin: [sighs] Dobrze. Chodźmy do błazna.
+
+[nv1-say]
+fridolin: Na nieoczekiwane pomaga tylko precyzja. Proszę rozwiązać dwa krótkie zadania.
+
+[nv2-1]
+erzaehler: Kazimierz gra G cztery i kłania się, jakby wygrał nagrodę. Pół wsi się śmieje. Fridolin nie.
+
+[nv2-out]
+erzaehler: Kazimierz upuszcza wszystkie trzy gońce i i tak się kłania. Dostajesz naklejkę „Błazen”.
+
+[nv2-say]
+fridolin: Proszę nie dać się zbić z tropu. Centrum, rozwój, bezpieczeństwo króla – a potem ukarać psoty.
+
+[nk1-1]
+erzaehler: Ben wpada do karczmy z dwiema poduszkami.
+ben: [excited] Bitwa na poduszki! Dziś bijemy wszystko, co się da!
+erzaehler: Erna wzdycha i zdejmuje piórko z szachownicy.
+
+[nk1-out]
+erzaehler: Erna wytrząsa pióra z włosów.
+erna: Teraz ty.
+
+[nk1-say]
+erna: [warmly] Żeby dobrze bić, trzeba wiedzieć, co leży bez ochrony, dziecko. Dwa zadania.
+
+[nk2-1]
+erzaehler: Ben ustawia figury, poduszki w pogotowiu.
+ben: [excited] Za każde bicie poduszka!
+
+[nk2-out]
+erzaehler: Ben leży pod górą piór i się śmieje. Dostajesz naklejkę „Poduszka”.
+
+[nk2-say]
+erna: Pokonaj Bena i bij co najmniej sześć razy. Ale tylko to, co się opłaca!
+
+[ns1-1]
+erzaehler: Przy stawie wygrzewa się stary żółw. Theo długo mu się przygląda.
+theo: [thoughtfully] Wiesz, dlaczego żyje tak długo? Nigdy się nie spieszy. Zupełnie jak Vera.
+
+[ns1-out]
+erzaehler: Żółw przeszedł dwa metry. Theo jest zadowolony.
+
+[ns1-say]
+theo: Końcówka, spokojnie, ruch po ruchu. Kto gra powoli, gra dokładnie.
+
+[ns2-1]
+erzaehler: Vera idzie ścieżką, bez pośpiechu.
+vera: Dziś gramy długo
+erzaehler: mówi.
+vera: Kto pierwszy straci cierpliwość, ten przegra.
+
+[ns2-out]
+erzaehler: Żółw dotarł do celu – i ty też. Dostajesz naklejkę „Żółw”.
+
+[ns2-say]
+theo: Zagraj z Verą co najmniej 40 ruchów. Powoli jak żółw – wynik nie ma znaczenia.
+
+[nn1-1]
+erzaehler: Theo wiesza na drzwiach chaty tabliczkę:
+theo: [dryly] Dziś jest Dzień Paniki. Ale nie tutaj.
+erzaehler: W środku czeka Kai z zegarem.
+
+[nn1-out]
+erzaehler: Theo klepie cię po ramieniu.
+theo: [calmly] Spokojnie. Idzie Kai.
+
+[nn1-say]
+theo: Kiedy się pali: najpierw oddech, potem obrona. Trzy zadania obronne.
+
+[nn2-1]
+erzaehler: Kai ustawia zegar na trzy minuty.
+kai: Panika?
+erzaehler: uśmiecha się szeroko.
+
+[nn2-out]
+erzaehler: Nie wpadłeś w panikę. Kai kiwa głową z uznaniem. Dostajesz naklejkę „Spokój”.
+
+[nn2-say]
+theo: Partia błyskawiczna z Kaiem, 3 minuty plus 2 sekundy. Po prostu dograj ją do końca – bez paniki.
+
+[ny1-1]
+erzaehler: W ogrodzie gospody brzęczą pszczoły. Na szachownicy Gustava, dokładnie tam, gdzie powinien stać król, leży małe szare zwierzątko i chrapie.
+gustav: [whispering] Popielica
+erzaehler: szepcze Gustav.
+
+[ny1-2]
+lotte: [excited] Wydanie specjalne
+erzaehler: czyta na głos Lotte.
+lotte: [excited] Jeśli dziś świeci słońce, przez siedem tygodni będzie ładnie. Jeśli dziś pada, będzie padać siedem tygodni. Tak mówią starsi. Prosimy nie budzić popielicy, ma pogodę w łapce!
+
+[ny1-3]
+erzaehler: Pod spodem jest zagadka:
+lotte: [mysteriously] Wszyscy na mnie uważają. Na początku się chowam, na końcu jestem potrzebny. Kim jestem?
+erzaehler: Gustav się uśmiecha.
+gustav: [amused] Najlepiej rozwiążesz to końcówką.
+
+[ny1-out]
+erzaehler: Szare zwierzątko ziewa, przeciąga się i drepcze z szachownicy.
+gustav: [warmly] To król
+erzaehler: mówi Gustav.
+gustav: [warmly] W końcówce nawet on musi wstać.
+
+[ny1-say]
+gustav: [warmly] Końcówka z wieżą. Obudź swojego króla, bo sama wieża nie da rady.
+
+[ny2-1]
+erzaehler: Popielica rozsiadła się wygodnie na ramieniu Lotte.
+lotte: [whispering] Ćśś
+erzaehler: mówi Lotte.
+lotte: [whispering] Gramy zupełnie cicho. A kto doprowadzi pionka do końca, ten decyduje o pogodzie.
+
+[ny2-out]
+erzaehler: Lotte cieszy się tak cicho, jak tylko potrafi. Popielica otwiera jedno oko, a chmura nad gospodą się rozpływa. Dostajesz naklejkę „Słońce”.
+
+[ny2-say]
+gustav: [warmly] Wygraj z Lotte i przy okazji przemień pionka. Wtedy przez siedem tygodni będzie świecić słońce.
+
+[nw1-1]
+erzaehler: W Światowy Dzień Szachów przed karczmą zatrzymuje się powóz. Wysiada z niego Turmalin, mistrz z czarnej wieży.
+turmalin: [calmly, solemn] Raz w roku
+erzaehler: mówi,
+turmalin: gram z każdym, kto się odważy.
+erzaehler: Irina już stoi obok ciebie.
+
+[nw1-out]
+erzaehler: Irina kiwa głową raz. To wystarczy.
+
+[nw1-say]
+irina: [firmly] Dwa maty w dwóch na rozgrzewkę. Z Turmalinem potrzebujesz jasnej głowy.
+
+[nw2-1]
+erzaehler: Turmalin gra na dwunastu szachownicach naraz. Przy twojej zatrzymuje się nieco dłużej.
+
+[nw2-out]
+erzaehler: Turmalin podaje ci rękę.
+turmalin: Do przyszłego roku.
+erzaehler: Dostajesz naklejkę Światowego Dnia Szachów.
+
+[nw2-lose]
+erzaehler: Turmalin i tak podaje ci rękę.
+turmalin: Odważyłeś się. Do przyszłego roku.
+erzaehler: Dostajesz naklejkę Światowego Dnia Szachów.
+
+[nw2-say]
+irina: Zagraj z Turmalinem. Nie musisz wygrać – ale daj z siebie wszystko.
+
+[nf1-1]
+erzaehler: Gustav leży w hamaku przed karczmą.
+gustav: [yawns] Dzień Leniucha
+erzaehler: mruczy.
+gustav: Rozwiąż kilka matów w jednym. Więcej pracy dziś zabronione.
+
+[nf1-out]
+erzaehler: Gustav chrapie zadowolony.
+
+[nf1-say]
+gustav: [lazily] Trzy maty w jednym. Jeden ruch, gotowe, hamak.
+
+[nf2-1]
+erzaehler: Mira przyniosła leżak.
+mira: Chcę dziś wcześnie skończyć
+erzaehler: mówi.
+mira: Ty też?
+
+[nf2-out]
+erzaehler: Mira ziewa. „Już po wszystkim? Idealnie.” Dostajesz naklejkę „Leniuch”.
+
+[nf2-say]
+gustav: Pokonaj Mirę w najwyżej 30 ruchach. Potem prosto do hamaka.
+
+[nr1-1]
+erzaehler: Na wiejskim stawie kołysze się tratwa z flagą z trupią czaszką. Mężczyzna z drewnianą nogą woła: „Ahoj! Kapitan Krzywonogi! Abordażuję każdą szachownicę i łupię każdą figurę!” Theo wzdycha:
+theo: [sighs] On gra tylko gambity. Naucz się, gdzie są widełki.
+
+[nr1-out]
+theo: [deadpan] Arrr
+erzaehler: mówi Theo. Patrzysz na niego. Udaje, że nic nie powiedział.
+
+[nr1-say]
+theo: Znajdź dwa widełki. Pirat zawsze zostawia coś odsłoniętego.
+
+[nr2-1]
+erzaehler: Krzywonogi ustawia figury na beczce. „Kto przegra, szoruje pokład!”
+
+[nr2-out]
+erzaehler: Krzywonogi, klnąc, szoruje pokład. Dostajesz naklejkę „Pirat”.
+
+[nr2-say]
+theo: Pokonaj kapitana. Śmiało bierz jego gambitowe piony – ale rozwijaj się dalej.
+
+[nd1-1]
+erzaehler: Jesienny wiatr zamiata żółte liście na długiej drodze. Fridolin przytrzymuje monokl i czyta gazetę, idąc.
+
+[nd1-2]
+fridolin: [dryly] Wydanie specjalne
+erzaehler: mruczy.
+fridolin: [dryly] Na święcie latawców zerwał się sznurek. Latawiec burmistrza przeleciał nad trzema wioskami i ostatni raz widziano go na szczycie wieży. Wniosek: wszystko zależy od sznurka.
+
+[nd1-3]
+fridolin: A tu zagadka
+erzaehler: mówi.
+fridolin: [mysteriously] Chodzę tylko na ukos i całe życie widzę tylko jeden kolor. Mój brat widzi tylko ten drugi. Kim jestem?
+erzaehler: Składa gazetę.
+fridolin: [dryly] Rozwiązanie pozna pan po pracy.
+
+[nd1-out]
+erzaehler: Fridolin kiwa głową.
+fridolin: [dryly] Zgadza się. To goniec. Na właściwej przekątnej to on trzyma sznurek.
+
+[nd1-say]
+fridolin: Związana figura wisi jak latawiec na sznurku. Proszę znaleźć dwa związania.
+
+[nd2-1]
+erzaehler: Na wzgórzu Vera puszcza czerwonego latawca. Nie spieszy się.
+vera: [warmly] Wiatr utrzyma się całe popołudnie
+erzaehler: mówi.
+vera: [warmly] Zagramy, aż ucichnie?
+
+[nd2-out]
+erzaehler: Wiatr cichnie i czerwony latawiec łagodnie ląduje u twoich stóp. Vera ci go daje. Dostajesz naklejkę „Latawiec”.
+
+[nd2-say]
+fridolin: Proszę zagrać co najmniej 25 ruchów z Verą. Proszę trzymać swoją pozycję mocno jak sznurek latawca. Wynik jest drugorzędny.
+
+[na1-1]
+erzaehler: Fridolin stoi z latarnią u wejścia do jaskini.
+fridolin: [seriously] Dziś mierzymy się z tym, czego się boimy
+erzaehler: mówi.
+fridolin: W pańskim przypadku: z własnym cieniem.
+
+[na1-out]
+erzaehler: [mysteriously] Latarnia migocze. W jaskini coś się porusza.
+
+[na1-say]
+fridolin: Dwa zadania – dokładnie ten rodzaj błędów, który pański cień uwielbia.
+
+[na2-1]
+erzaehler: Cień siada naprzeciwko ciebie. Tym razem się nie boisz.
+
+[na2-out]
+erzaehler: Cień się kłania i rozpływa. Dostajesz naklejkę „Odwaga”.
+
+[na2-lose]
+erzaehler: Cień wygrał – ale zmierzyłeś się z nim. Dostajesz naklejkę „Odwaga”.
+
+[na2-say]
+fridolin: Proszę zagrać ze swoim cieniem. Wynik jest drugorzędny – proszę się z nim zmierzyć.
+
+[ne1-1]
+erzaehler: Lotte przykleiła każdemu skoczkowi papierowy róg.
+lotte: [excited] Jednorożce!
+erzaehler: woła. Gustav się śmieje:
+gustav: [laughing] To pokaż, jak jednorożce robią widełki.
+
+[ne1-out]
+erzaehler: Gustav słyszy chichot Lotte.
+gustav: Gotowa?
+
+[ne1-say]
+gustav: [chuckles] Trzy widełki. Najlepiej skoczkiem – znaczy, jednorożcem.
+
+[ne2-1]
+erzaehler: Lotte ustawia swoje jednorożce.
+lotte: [giggles] Moje są najładniejsze!
+
+[ne2-out]
+erzaehler: Lotte daje ci papierowy róg. Dostajesz naklejkę „Jednorożec”.
+
+[ne2-say]
+gustav: Pokonaj Lotte i zbij co najmniej dwa razy jednorożcem – czyli skoczkiem.
+
+[no1-1]
+erzaehler: Erna robi na drutach skarpetki dla całej wsi.
+erna: [warmly] Każde oczko się liczy
+erzaehler: mówi,
+erna: tak jak w końcówce.
+
+[no1-out]
+erzaehler: Pierwsza skarpetka gotowa. Pasuje na Bena.
+
+[no1-say]
+erna: [warmly] Końcówka, dziecko: hetman przeciw królowi. Oczko po oczku do mata.
+
+[no2-1]
+erzaehler: Ben chce skarpetki – ale tylko jeśli go pokonasz.
+ben: Inaczej zostaję przy zimnych stopach!
+
+[no2-out]
+erzaehler: Ben nosi dwie różne skarpetki i jest bardzo szczęśliwy. Dostajesz naklejkę „Skarpetka”.
+
+[no2-say]
+erna: Pokonaj Bena, a dostanie skarpetki. I tak się ucieszy.
+
+[nb1-1]
+erzaehler: Erna zakłada okulary do czytania i otwiera „Gońca z Pionkowa”. Gustav siedzi obok niej przy piecu, obejmując dłońmi kubek herbaty. – Czytaj na głos – mówi. – Słucham. Erna odchrząkuje: – Wydanie specjalne. Dziś żadne łóżko nie zostanie posłane!
+
+[nb1-2]
+erna: [reading aloud, amused] – Sześćdziesięcioma czterema podpisami – po jednym za każde pole – Lotte z gospody wywalczyła u burmistrza Dzień nieposłanego łóżka. Burmistrz podpisał w piżamie, z jednym okiem otwartym. Od teraz obowiązuje zasada: żadnej poduszki się nie trzepie, żadnego koca nie składa. A figury, którym się nie chce, nie muszą się ruszać.
+
+[nb1-3]
+erzaehler: Erna opuszcza gazetę. – Figury, które nie muszą się ruszać? Będą kłopoty, skarbie. Na zewnątrz latarnie palą się już po południu – dziś najdłuższa noc w roku. Gustav przechyla głowę i cicho liczy. – Dziwne – mruczy. – Zegar we wsi przestał tykać.
+
+[nb1-out]
+erzaehler: Czarny król chciał zostać na miejscu. Mimo to musiał się ruszyć. Erna składa gazetę. – To się nazywa zugzwang. A teraz poszukajmy Lotte.
+
+[nb1-say]
+erna: W szachach nie ma dnia wolnego, dziecko. Kto ma ruch, musi się ruszyć – nawet jeśli wolałby poleżeć. Przeprowadź pionka: stań naprzeciw króla, aż będzie musiał ustąpić.
+
+[nb2-1]
+erzaehler: Lotte leży w gospodzie w poprzek trzech krzeseł, z kocem pod sam nos i szachownicą na brzuchu. – Dziś nikt nic nie musi – ziewa. – Tak piszą w gazecie.
+
+[nb2-2]
+erzaehler: Gustav stuka laską w ciemne okno. – Noc się nie kończy, Lotte. Bez ruchów słońce nie wzejdzie. A bez słońca nie przyjdzie nowy rok. Lotte mruga znad krawędzi koca. – No dobrze. Jedna partia. Ale twój król też zostaje w łóżku – teraz takie jest prawo.
+
+[nb2-out]
+erzaehler: [warmly] Wraz z twoim ostatnim ruchem zegar we wsi znów tyka. Za wzgórzami niebo jaśnieje – odrobinę wcześniej niż wczoraj. Od dziś dni znów stają się dłuższe. Lotte sama trzepie poduszkę. Dostajesz naklejkę „Szlafmyca”.
+
+[nb2-say]
+erna: Pokonaj Lotte i zostaw swojego króla w łóżku: do 15. ruchu się nie rusza – dozwolona jest tylko roszada. Dobrze otulony król nigdy nie marznie.
+
+[nj1-1]
+erzaehler: Theo strzepuje śnieg z czapki i kładzie „Gońca z Pionkowa” na stole Gustava. „Wydanie specjalne!”, woła. „Zegar na wieży źle policzył.”
+
+[nj1-2]
+theo: [reading aloud, amused] Podczas próby przed sylwestrem wiejski zegar wybił tylko jedenaście razy. Zapomniał o dwunastym uderzeniu. Burmistrz od wczoraj stoi przed nim ze szklanką soku jabłkowego i czeka. Kto pomoże staremu rokowi dobrze się skończyć?
+
+[nj1-3]
+erzaehler: Na samym dole jest zagadka:
+theo: [mysteriously] Jestem najmniejszy i nigdy się nie cofam. Gdy dotrę do celu, nagle staję się bardzo duży. Kim jestem?
+erzaehler: Theo szczerzy zęby w uśmiechu.
+theo: [amused] Odpowiedź zdradzę ci po treningu.
+
+[nj1-out]
+theo: [warmly] To pionek
+erzaehler: mówi Theo.
+theo: [warmly] Nigdy się nie cofa, a na końcu podróży staje się hetmanem.
+erzaehler: Na dworze skrzypi zegar na wieży.
+
+[nj1-say]
+theo: [calmly] Dobre zakończenie potrzebuje dokładnego ostatniego ruchu. Znajdź dwa razy mata.
+
+[nj2-1]
+erzaehler: Ben stoi na szczycie wieży zegarowej i trzyma sznur dzwonu.
+ben: [proudly] Ostatnie uderzenie należy do mnie!
+erzaehler: woła.
+ben: [proudly] Chyba że pokonasz mnie, zanim skończy się rok.
+
+[nj2-out]
+erzaehler: Ben robi ci miejsce i dzwonicie razem. Dwanaście! Cała wioska wiwatuje, a burmistrz wreszcie pije swój sok jabłkowy. Dostajesz naklejkę „Dzwon”.
+
+[nj2-say]
+theo: [calmly] Wygraj z Benem w najwyżej 35 ruchach. Stary rok nie będzie czekał.
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] To całkiem zwykły wieczór w „Czarnym Skoczku”. Ale na twoim miejscu leży list, zapieczętowany czerwonym lakiem. Na nim: wieża. I twoje imię – René.
+
+[pro1-2]
+gustav: [gruffly, warm] Przeczytaj go później
+erzaehler: mruczy ślepy Gustav.
+gustav: Najpierw chcę zobaczyć, jak grasz.
+
+[pro2-1]
+erzaehler: Przesuń pionka królewskiego o dwa pola – z E dwa to E cztery. Dotknij najpierw figury, potem pola docelowego. Albo przesuń palcem.
+
+[pro5-1]
+gustav: Grałeś już gdzieś?
+erzaehler: Gustav przechyla głowę.
+gustav: [warmly] To zdradź mi swoje nicki – poznam twoje partie, a twój cień też.
+
+[pro6-1]
+erzaehler: Gustav się uśmiecha.
+gustav: [warmly] Masz dobrą rękę. A teraz – Lotte już czeka przy stoliku pod oknem.
+
+[pro6-2]
+erzaehler: Chowasz list. Zaprowadzi cię daleko.
+
+[bauern-1]
+lotte: [excited] Tym razem moje pionki się przebiją!
+
+[bauern-2]
+erzaehler: W Czarnym Skoczku coś stuka pod stołem. Lotte wyławia ostatniego skoczka z koszyka na chleb. – Ty zostajesz tutaj. Na szachownicy zostały same pionki.
+
+[bauern-3]
+erzaehler: – No? Kto pierwszy będzie po drugiej stronie? – Lotte stuka w ostatni rząd. – Ja już liczę swoje kroki.
+
+[bauern-say]
+erzaehler: Bądź u celu przed Lotte. Doprowadź pionka do ostatniego rzędu.
+
+[wuerfel-1]
+ben: [proudly] Dawaj kostkę! Rycerz przyjmuje każdy rzut z godnością.
+
+[wuerfel-2]
+erzaehler: Drewniana kostka podskakuje po deskach. Ben łapie ją hełmem. – Uratowana! Rycerz nie pozwoli kostce spaść w przepaść.
+
+[wuerfel-3]
+erzaehler: Podnosi hełm. – Trójka! Kolej na mojego gońca. A akurat jemu pionek zagradza drogę.
+
+[wuerfel-say]
+erzaehler: Rusz wylosowaną figurą i daj Benowi mata. Jeśli nie może się ruszyć, tracisz kolejkę. Przy szachu możesz ratować się każdym legalnym ruchem.
+
+[huegel-1]
+mira: Centrum należy do tego, kto umie czekać.
+
+[huegel-2]
+erzaehler: We mgle widzisz na dziedzińcu cztery jasne kamienie. Mira ociera rękawem rosę z jednego z nich. – Tu słońce zaświeciło najpierw.
+
+[huegel-3]
+erzaehler: Bierze swojego króla do ręki. – Mój też lubi ciepło.
+
+[huegel-say]
+erzaehler: Doprowadź bezpiecznie swojego króla na D cztery, E cztery, D pięć lub E pięć. Mat też wygrywa.
+
+[vorteil-1]
+vera: Mała przewaga wystarczy. Trzeba ją tylko utrzymać.
+
+[vorteil-2]
+erzaehler: Pod topolą Vera wytrząsa liść z torby. Razem z nim w trawę wypada mały drewniany skoczek. – Tu jesteś. Przejechałeś ze mną całą drogę.
+
+[vorteil-3]
+erzaehler: Stawia go po twojej stronie. – Teraz chętnie zobaczę, co potrafi na własnych nogach.
+
+[vorteil-say]
+erzaehler: Masz skoczka więcej. Zamatuj Verę. Remis tu nie wystarczy.
+
+[ueberleben-1]
+erzaehler: [mysteriously] Twój cień nic nie mówi. Tylko ustawia bierki.
+
+[ueberleben-2]
+erzaehler: W jaskini woda kapie do miski. Obok szachownicy leży skoczek. Sięgasz po niego. Twój cień też. Tylko że po jego stronie skoczek już stoi.
+
+[ueberleben-3]
+erzaehler: Liczysz krople. Przy piętnastej miska nagle dźwięczy jak mały dzwonek.
+
+[ueberleben-say]
+erzaehler: Brakuje ci skoczka. Wytrzymaj 15 własnych ruchów, nie dając się zamatować.
+
+[kuchen-1]
+erna: [warmly] Najpierw popatrz, potem podjadaj.
+
+[kuchen-2]
+erzaehler: Babcia Erna upiekła szarlotkę i rozłożyła kawałki na szachownicy.
+erna: [warmly] Jedna figura może podjadać. Tylko nie chodź w kółko!
+
+[kuchen-say]
+erzaehler: Zbierz wszystkie kawałki. Wybierz najkrótszą drogę.
+
+[baeren-2]
+erzaehler: Ktoś rozsypał na szachownicy paczkę żelkowych misiów. Dwie figury patrzą na siebie. Potem obie patrzą na misie.
+
+[baeren-say]
+erzaehler: Skoczek przeciw skoczkowi: kto zje więcej misiów? Bicie dozwolone.
+
+[koenig-say]
+erzaehler: Król przeciw królowi: kto zje więcej? Królowie nie mogą się stykać.
+
+[meins-say]
+erzaehler: Zbierasz tylko żółte misie. Czerwone zagradzają ci drogę. Wygrywa ten, kto skończy pierwszy.
+
+[turm-say]
+erzaehler: Wieża przeciw wieży: kto zje więcej? Uwaga, możecie się bić.
+
+[dame-say]
+erzaehler: Hetman przeciw hetmanowi: kto zje więcej? Nie stawaj tam, gdzie można cię zbić.
+
+[zwei-say]
+erzaehler: Twoje dwie wieże przeciw hetmanowi: kto zje więcej? Bicie dozwolone.
+
+[lauf-2]
+kasimir: [playfully] Dziś bez mata!
+erzaehler: woła ktoś.
+kasimir: Wygrywa ten, kto dotrze do celu.
+erzaehler: Szybko zdejmujecie resztę figur.
+
+[lauf-say]
+erzaehler: Obaj królowie chcą przejść na drugą stronę. Wygrywa ten, kto pierwszy dotrze do ostatniego rzędu. Królowie nigdy nie mogą stać obok siebie.
+
+[kaefig-say]
+erzaehler: Zamknij króla hetmanem, aż nie będzie miał pola. Jeśli dotrze do dolnego rzędu albo zbije hetmana, jest wolny.
+
+[mauer-1]
+erna: [warmly] Kto myśli za róg, dotrze szybciej.
+
+[mauer-2]
+erzaehler: Babcia Erna ustawiła na szachownicy mury i chorągiewki.
+erna: [warmly] Dziś bez przeciwnika. Tylko ty i najkrótsza droga.
+
+[mauer-say]
+erzaehler: Zbierz wszystkie chorągiewki w jak najmniejszej liczbie ruchów. Tylko skoczek przeskakuje mury.
+
+[herde-say]
+erzaehler: Doprowadź jednego z ośmiu pionków do ostatniego rzędu. Wieża chce je wcześniej wszystkie zbić.
+
+[schafe-say]
+erzaehler: Twoje pionki to owce: jedno pole na ukos do przodu. Król to wilk: jedno pole na ukos w każdą stronę. Zamknij go, zanim przejdzie. Bez bicia.
+
+[platz-1]
+erna: [warmly] Porządek na szachownicy, porządek w głowie.
+
+[platz-say]
+erzaehler: Zaprowadź każdą figurę na pole z jej znakiem. Zrób jak najmniej ruchów.
+
+[jagd-say]
+erzaehler: Zatrzymaj dwiema wieżami ośmiu pionków. Jeśli któryś dotrze na dół, przegrywasz.
+
+[tausch-1]
+erna: [warmly] Z lewej na prawo, z prawej na lewo. I nikt się nie pcha.
+
+[tausch-say]
+erzaehler: Białe i czarne zamieniają się stronami. Ruszasz obydwoma kolorami, bez bicia.
+
+[suche-1]
+erna: [warmly] Dobrze je ukryłam. Ale nie za dobrze.
+
+[suche-2]
+erzaehler: Babcia Erna podsuwa ci pustą szachownicę.
+erna: [warmly] Dziś nie trzeba szybkich palców, tylko dobrych oczu. Nie śpiesz się.
+
+[suche-say]
+erzaehler: Wytropić ukryte figury
+
+[reise-1]
+erna: [warmly] Mój dziadek objechał tak kiedyś całą wieś.
+
+[reise-say]
+erzaehler: Odwiedzić skoczkiem każde pole
+
+[frieden-1]
+erna: [warmly] Dobrzy sąsiedzi nie wchodzą sobie w drogę.
+
+[frieden-say]
+erzaehler: Ustawić figury, które się nie atakują
+
+[wache-1]
+erna: [warmly] Z mojej ławki widzę całą wieś.
+
+[wache-say]
+erzaehler: Pilnować wszystkiego kilkoma figurami

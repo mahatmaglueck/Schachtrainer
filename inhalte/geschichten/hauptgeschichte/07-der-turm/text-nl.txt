@@ -1,0 +1,66 @@
+TITEL
+De toren
+
+AKT
+Akte III
+
+ORT
+de toren
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+IJzeren Irina
+
+GESCHICHTE
+De toren is hoger dan Gustav zei. Zwarte steen, de eerste honderd meter geen enkel raam. Bij de poort staat een vrouw in een donkerblauwe jas, met een zilveren broche aan de kraag.
+
+„Irina”, zegt ze. Ze houdt je de brief voor. Het handschrift is krabbelig, als van iemand die niet ziet wat hij schrijft. „Van Gustav”, zegt Irina. „Hij kwam een week geleden. Hij schrijft dat een kind uit Pionhoven zijn pion draagt. En dat ik het deze keer beter moet doen dan bij hem.”
+
+Je staart haar aan. Irina vertrekt geen spier. „Kijk niet zo. Hierboven lopen de klokken anders. Gustav is oud geworden. Ik niet. Ik was zijn coach. Hij was goed. In het eindspel tegen Turmalin liet hij één enkele pion hangen – en kwam hier nooit meer boven.”
+
+„Turmalin verliest niet in het middenspel. Als hij al verliest, dan in het eindspel. Dus leer jij eindspelen.” Ze draait zich om en loopt de trap op. Op elk bordes staat een bord met maar een paar stukken.
+
+AUFTRAG
+Lucena. Eén keer. Netjes. Wie de brug niet kan bouwen, komt niet boven.
+
+KNOPF
+Naar de Lucena-stelling
+
+DANACH
+Irina kijkt naar het laatste bord. Even denk je dat ze glimlacht. „Morgen”, zegt ze. „Slaap. En neem de pion mee naar boven.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+De laatste beproeving
+
+GESCHICHTE
+Helemaal boven in de toren is het stil. Eén enkele kamer, één bord, en daarachter een gestalte in een middernachtblauw gewaad met kap. Aan een vinger een ring met een donkerrode steen.
+
+Je legt Gustavs houten pion naast het bord. Turmalin kijkt er lang naar. „De kerf”, zegt hij zacht. „Die heeft hij er toen met zijn duimnagel in gemaakt, terwijl hij nadacht. Veertig jaar.”
+
+„Je hebt een lange weg afgelegd, {n}”, zegt Turmalin. Zijn stem is kalm, bijna vriendelijk. „Van Pionhoven tot hier. Niet velen hebben dat gehaald.” Irina zet de klok op tafel. Vijftien minuten.
+
+Alles om je heen wordt donker en stil – alleen het bord blijft. „Je hoeft niet te winnen”, zegt Turmalin. „Je hoeft alleen alles te laten zien wat je hebt geleerd. En geen pion te laten hangen.”
+
+AUFTRAG
+Speel. Elke zet telt.
+
+DANACH
+Turmalin legt zijn koning zachtjes op het bord. Lang zegt niemand iets. Dan pakt hij Gustavs pion, draait hem tussen zijn vingers en geeft hem je terug. „Breng hem thuis. Zeg hem dat hij is uitgespeeld.” Hij legt de ring ernaast. „De toren is nu ook van jou.”
+
+DANACH BEI NIEDERLAGE
+Turmalin zet mat, kalm als altijd. Maar hij staat op en buigt – voor jou en voor de kleine houten pion. „Je hebt niets laten hangen wat te verdedigen was. Kom terug wanneer je wilt – de deur blijft open.” Irina legt haar hand op je schouder. „Goed gespeeld”, zegt ze. Het is de eerste keer.
+
+BELOHNUNG
+Meester
+
+GEGNER AM ANFANG
+Je bent ver gekomen, {n}. Laat me alles zien wat je hebt geleerd.
+
+GEGNER GEWINNT
+Je hebt gevochten. Kom terug – de deur blijft open.
+
+GEGNER VERLIERT
+De toren is nu ook van jou.

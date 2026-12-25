@@ -1,0 +1,42 @@
+TITEL
+Journée « faire un truc fou »
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Le jongleur
+
+GESCHICHTE
+Près du puits, un homme coiffé d’un bonnet à grelots jongle avec trois fous. « Kasimir le jongleur ! s’écrie-t-il. Aujourd’hui, on fait un truc fou. Je ne joue que des ouvertures qui ne sont dans aucun livre ! » Fridolin ajuste son monocle : « Absurde. Mais dangereux. »
+
+AUFTRAG
+Seule la précision aide contre l’imprévu. Résolvez deux courtes énigmes.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+Fridolin hoche brièvement la tête. « Bien. Allons voir le bouffon. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Bêtises sur l’échiquier
+
+GESCHICHTE
+Kasimir joue 1.g4 et s’incline comme s’il avait gagné un prix. La moitié du village rit. Pas Fridolin.
+
+AUFTRAG
+Ne vous laissez pas troubler. Centre, développement, sécurité du roi – puis punissez les bêtises.
+
+DANACH
+Kasimir laisse tomber ses trois fous et s’incline quand même. Tu reçois l’autocollant du bouffon.
+
+GEGNER AM ANFANG
+Entrez, entrez ! Aujourd’hui, on joue n’importe comment !
+
+GEGNER GEWINNT
+Ta-daa ! La folie l’emporte !
+
+GEGNER VERLIERT
+Oh ! Tu es encore plus fou que moi – tu es raisonnable !

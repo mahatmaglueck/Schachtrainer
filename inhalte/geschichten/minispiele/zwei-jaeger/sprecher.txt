@@ -1,0 +1,4 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[jagd-say]
+erzaehler: Halte mit deinen zwei Türmen acht Bauern auf. Kommt einer unten an, hast du verloren.

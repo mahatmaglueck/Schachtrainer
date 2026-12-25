@@ -1,0 +1,36 @@
+TITEL
+Luilakdag
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+De hangmat
+
+GESCHICHTE
+Gustav ligt in een hangmat voor de herberg. ‘Luilakdag,’ mompelt hij. ‘Los een paar mat-in-één op. Meer werk is vandaag verboden.’
+
+AUFTRAG
+Drie mat-in-één. Eén zet, klaar, hangmat.
+
+KNOPF
+Drie puzzels oplossen
+
+DANACH
+Gustav snurkt tevreden.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Snel klaar
+
+GESCHICHTE
+Mira heeft een ligstoel meegebracht. ‘Ik wil vandaag vroeg klaar zijn,’ zegt ze. ‘Jij ook?’
+
+AUFTRAG
+Versla Mira in hoogstens 30 zetten. Daarna de hangmat in.
+
+REGEL
+Winnen in hoogstens 30 zetten.
+
+DANACH
+Mira gaapt. ‘Nu al voorbij? Perfect.’ Je krijgt de luilaksticker.

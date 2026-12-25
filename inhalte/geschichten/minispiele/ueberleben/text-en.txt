@@ -1,0 +1,32 @@
+TITEL
+Survive
+
+ORT
+Cave at the foot of the Mist Mountains
+
+GEGNER ZUR BEGRÜSSUNG
+Your shadow says nothing. It just sets up the pieces.
+
+EINLEITUNG
+In the cave, water drips into a bowl. A knight lies next to the board. You reach for it. Your shadow reaches for it too. Only on its side is the knight already standing.
+
+You count the drops. At the fifteenth, the bowl suddenly rings like a little bell.
+
+AUFTRAG
+You are a knight down. Hold out for 15 moves of your own without being checkmated.
+
+REGEL
+You are a knight down. Hold out for 15 moves of your own without being checkmated – then you pass.
+
+TIPP
+Before each move, look where your shadow could give check next.
+
+WEITERE TIPPS
+Defending means: king safe, pieces protected, no holes.
+
+Trade where you can – every traded piece takes power out of the attack.
+
+After every enemy move ask: what is the threat now?
+
+LERNZIEL
+Defending, spotting threats

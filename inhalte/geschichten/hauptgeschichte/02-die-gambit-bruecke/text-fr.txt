@@ -1,0 +1,59 @@
+TITEL
+Le pont des Gambits
+
+AKT
+Acte II
+
+ORT
+le pont
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Le gardien du pont
+
+GESCHICHTE
+La forêt est plus dense qu’elle ne paraissait depuis le village. Après une demi-journée, le chemin s’arrête net devant un ravin. Un vieux pont de bois oscille dans le vent. Devant, un garçon aux cheveux blonds en bataille, gilet rouge et épée de bois sur l’épaule.
+
+« Halte ! » crie-t-il. « Je suis Ben, et c’est mon pont. Qui veut passer doit survivre à mon attaque. » Il sourit. « Jusqu’ici, personne n’y est arrivé. »
+
+Tu mets la main dans ta poche. À côté du pion de Gustav crisse un billet qu’Erna y a glissé en cachette : « Qui attaque fougueusement laisse la porte de derrière ouverte. Défends-toi d’abord, mon petit. Ensuite, contre-attaque. »
+
+Ben t’a observé. « Qu’est-ce que tu as là ? Un porte-bonheur ? » Tu ranges vite le pion. « Juste un pion. » – « Les pions, » dit Ben avec dédain, « je les sacrifie au petit-déjeuner. »
+
+AUFTRAG
+Deux énigmes, mon trésor. Ben aime menacer – et il aime faire des cadeaux. Qui voit les deux ne tombe pas du pont.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+Ben fait tournoyer son épée de bois. « Tu t’es entraîné ? Bien. Au moins, ce sera palpitant. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’assaut du pont
+
+GESCHICHTE
+Ben pose un échiquier au milieu des planches. Sous vous gronde la rivière. « Je sacrifie ce que je veux », dit-il. « Pions, cavaliers, peu importe. Pourvu que ton roi vacille. »
+
+Le pont tangue un peu plus à chacun de ses coups. Tu sens le pion de bois à travers le tissu contre ta jambe. Première règle : sortir les pièces. Deuxième règle : le roi à l’abri.
+
+AUFTRAG
+Accepte ses cadeaux s’ils ne coûtent rien – et ferme ensuite la porte.
+
+DANACH
+Ben s’assoit sur les planches et rit. « Tu as résisté à mon attaque ! Respect. » Il siffle entre ses doigts, et de l’autre côté du ravin un sifflet répond. « C’était Théo, en bas dans la vallée. Il entraîne tous ceux qui veulent atteindre la forteresse de Mira. Dis-lui que c’est Ben qui t’envoie – tu n’auras pas à faire tes preuves. »
+
+BELOHNUNG
+Franchisseur de pont
+
+GEGNER AM ANFANG
+Halte ! Seuls ceux qui survivent à mon attaque traversent mon pont !
+
+GEGNER GEWINNT
+Et hop, en bas du pont ! Peut-être la prochaine fois.
+
+GEGNER VERLIERT
+Tu viens de résister à mon attaque ?! Bon – passe.

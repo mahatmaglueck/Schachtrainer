@@ -53,8 +53,8 @@ in `src/` nachzubauen. Deshalb: direkt im Repository arbeiten.
    (`src/app/39-held-stufen.js`) und den Rundgang im Prolog an.
 8. **Datenbank:** Änderungen nur über neue Dateien in `lib/Migration/`. Bestehende Migrationen nie ändern.
 9. **Format:** Prettier setzt den Code in `src/app/`, eine Anweisung je Zeile (`.prettierrc.json`). Vor dem Bauen
-   `npm --prefix tests run format` ausführen, die Prüfung auf GitHub vergleicht. Die Szenen in `30-held-basis.js` und
-   das erzeugte `52b-offen-daten.js` sind ausgenommen.
+   `npm --prefix tests run format` ausführen, die Prüfung auf GitHub vergleicht. Das erzeugte
+   `52b-offen-daten.js` ist ausgenommen, die Texte der Geschichten liegen in `inhalte/`.
 
 ## 4. Prüfen vor jedem Push
 
@@ -85,17 +85,19 @@ Bis zum nächsten Release sammeln wir Änderungen unter der noch unveröffentlic
 3. Bauen, prüfen (Abschnitt 4), einchecken, pushen, auf die grüne Prüfung warten.
 4. Release-Archiv bauen:
    ```bash
-   bash tools/paket.sh /tmp/rel 1.25.0
+   bash tools/paket.sh /tmp/rel
    ```
 5. Rene legt auf GitHub das Release an: **Tag `v1.25.0`** (genau die Versionsnummer mit „v“), Ziel `main`,
-   `schachtrainer.tar.gz` und beide `stimmen-….bin` anhängen, veröffentlichen. Die Release-Pipeline (`release.yml`) prüft die Versionsnummern, baut neu und lädt
+   `schachtrainer.tar.gz` anhängen, veröffentlichen. Die Release-Pipeline (`release.yml`) prüft die Versionsnummern, baut neu und lädt
    in den Nextcloud App Store hoch (dafür sind die Secrets `APP_PRIVATE_KEY`, `APPSTORE_TOKEN`, `ENGINE_PRIVATE_KEY`
    nötig).
-   Der App Store nimmt höchstens 30 MiB je Paket an. Deshalb kommen die Aufnahmen nicht ins Paket, sondern als eigene Dateien
-   ins Release. Die Stimmen am Brett (`stimmen-brett.bin`) holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten
-   Cron-Lauf). Die Geschichten (`stimmen-geschichten.bin`) holt er, sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh`
-   bricht ab 28 MiB ab, die Prüfung auf GitHub baut das Paket bei jeder Änderung zur Probe. `tools/update.sh` nimmt die Aufnahmen weiterhin mit.
-6. Neue Geschichten brauchen kein Release: Ordner unter `geschichten/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../geschichten/README.md)).
+   Der App Store nimmt höchstens 30 MiB je Paket an. Deshalb kommt ins Paket nur, welche Aufnahmen es gibt und wo sie liegen
+   ([stimmen/](../stimmen/LIES-MICH.txt)). Die Aufnahmen selbst liegen für jede Sprache beim Release `stimmen`. Dieses Release nie löschen, sonst schweigen
+   die Trainer auf allen Servern. Bis zum ersten Release danach ist es ein Entwurf, `release.yml` gibt es frei und prüft jede Datei.
+   Die Stimmen am Brett holt der Server nach Installation und Update von selbst (`BackgroundJob/LoadVoices`, beim nächsten Cron-Lauf), die Geschichten,
+   sobald jemand sie in den persönlichen Einstellungen lädt, danach auch bei Updates. `tools/paket.sh` bricht ab 28 MiB ab, die Prüfung auf GitHub baut
+   das Paket bei jeder Änderung zur Probe. Auch nach `tools/update.sh` holt der Server die Aufnahmen vom Release.
+6. Neue Geschichten brauchen kein Release: Ordner unter `inhalte/geschichten/narrenkalender/`, mergen, dann Actions → **Geschichten** starten ([Anleitung](../inhalte/ANLEITUNG.txt)).
    Das Release `geschichten` ist nur die Ablage dafür. Nicht löschen, sonst finden die Server ihre Geschichten nicht mehr.
    Jede Nextcloud sieht einmal am Tag nach und meldet Neues auf „Heute“ und, wer es eingeschaltet hat, in der Glocke.
    **Frische Rätsel** kommen ganz ohne Zutun: Actions → **Rätsel** läuft am 6. jedes Monats, weil Lichess seine Sammlung etwa zum Monatsanfang erneuert.

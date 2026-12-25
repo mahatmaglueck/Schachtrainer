@@ -54,7 +54,7 @@
 	}
 	// Geschichten zum Vorlesen: Stand zeigen, einmal für alle anfordern, bis zum Ende nachsehen
 	const storyText = {
-		ready: () => '✓ Geladen.', bundled: () => '✓ Geladen.', old: () => '✓ Geladen. Neue Aufnahmen kommen in den nächsten Minuten von selbst.',
+		ready: () => '✓ Geladen.', old: () => '✓ Geladen. Neue Aufnahmen kommen in den nächsten Minuten von selbst.',
 		loading: () => 'Wird im Hintergrund geladen. Das dauert ein paar Minuten, du kannst die Seite schließen.',
 		failed: () => 'Das Laden hat nicht geklappt. Versuche es noch einmal.', missing: () => '', offline: () => 'Dieser Server darf nicht ins Internet. Deshalb gibt es hier keine Aufnahmen.',
 		none: () => 'Für diese Version gibt es keine Aufnahmen.' }

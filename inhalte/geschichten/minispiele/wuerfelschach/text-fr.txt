@@ -1,0 +1,32 @@
+TITEL
+Échecs aux dés
+
+ORT
+Pont des Gambits
+
+GEGNER ZUR BEGRÜSSUNG
+Donne-moi le dé ! Un chevalier accepte chaque lancer avec dignité.
+
+EINLEITUNG
+Un dé en bois rebondit sur les planches. Ben le rattrape avec son casque. « Sauvé ! Un chevalier ne laisse pas tomber un dé dans le ravin. »
+
+Il soulève le casque. « Un trois ! C’est au tour de mon fou. Et justement, un pion lui barre la route. »
+
+AUFTRAG
+Joue la pièce tirée au dé et mate Ben. Si elle ne peut pas bouger, tu passes ton tour. En échec, tu peux te sauver avec n’importe quel coup légal.
+
+REGEL
+On lance le dé avant chaque coup : 1 pion, 2 cavalier, 3 fou, 4 tour, 5 dame, 6 roi. Tu joues cette pièce. Si c’est impossible, tu passes ton tour. En échec, tu peux jouer n’importe quelle pièce. Le mat gagne.
+
+TIPP
+Libère tôt la voie pour les fous et la dame. Tu pourras ainsi utiliser plus de lancers.
+
+WEITERE TIPPS
+Ouvre tôt des lignes pour les fous et la dame – sinon beaucoup de lancers sont perdus.
+
+Ne laisse aucune pièce sans protection : l’adversaire tirera peut-être justement la pièce qui peut prendre.
+
+Faire échec rapporte double : l’adversaire doit se défendre, quel que soit son lancer.
+
+LERNZIEL
+Comment chaque pièce se déplace, saisir sa chance

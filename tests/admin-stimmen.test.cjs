@@ -22,4 +22,4 @@ test('Fehler beim Laden: Grund steht da, neuer Versuch möglich',async()=>{
 test('Server bricht die lange Anfrage ab: Der Stand entscheidet',async()=>{
  for(const [state,text] of [['ready',/^Brett: ✓.*Geschichten: ✓/],['missing',/keine Antwort/]]){const p=await page({GET:[both('missing','missing'),both('ready',state)],POST:[Error('504')]});await p.click();assert.match(p.t(),text)}})
 test('Mitgeliefert, veraltet oder nicht vorhanden',async()=>{
- for(const [state,hidden,text] of [['bundled',true,/✓ 1\.131/],['none',true,/keine Aufnahmen/],['old',false,/neue kommen von selbst/]]){const p=await page({GET:[both(state,state)]});assert.equal(p.b.hidden,hidden);assert.match(p.t(),text)}})
+ for(const [state,hidden,text] of [['ready',true,/✓ 1\.131/],['none',true,/keine Aufnahmen/],['old',false,/neue kommen von selbst/]]){const p=await page({GET:[both(state,state)]});assert.equal(p.b.hidden,hidden);assert.match(p.t(),text)}})

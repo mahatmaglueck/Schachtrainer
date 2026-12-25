@@ -1,0 +1,33 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: dorf
+ZEICHEN: 🏡
+FARBEN: amber74, amber43
+ENDGEGNER: Lotte
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: dorf1
+LEHRER: Gustav
+AUFGABE: Duell
+GEGNER: Lotte
+ZIEL: spielen
+BEDENKZEIT: ohne Uhr
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: dorf2
+LEHRER: Gustav
+AUFGABE: Lesen
+
+--------------- ABSCHNITT 3 ---------------
+KENNUNG: dorf3
+LEHRER: Oma Erna
+AUFGABE: Eröffnung
+ANZAHL: 1
+SCHALTER: mode=learn
+
+--------------- ABSCHNITT 4 ---------------
+KENNUNG: dorf4
+LEHRER: Oma Erna
+AUFGABE: Duell
+GEGNER: Lotte
+ZIEL: spielen
+BEDENKZEIT: ohne Uhr

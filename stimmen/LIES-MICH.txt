@@ -1,0 +1,23 @@
+STIMMEN - alles Gesprochene
+Ein Ordner je Sprache, jeder gleich aufgebaut:
+
+  de/  en/  es/  fr/  it/  ja/  nl/  pl/  pt/  ru/  zh/
+    reise/            Vorlesen: Geschichten, Prolog und Einleitungen der Minispiele
+      texte.txt       wer sagt was
+      aufnahmen.json  was aufgenommen ist und wo es liegt
+    brett/            Trainer und Gegner am Brett
+      texte.txt
+      aufnahmen.json
+
+Die Aufnahmen selbst liegen auf GitHub beim Release "stimmen", je Ordner eine Datei. So bleibt das Projekt klein.
+Jede Nextcloud holt sich die Sprachen, die dort jemand benutzt. Dieses Release nie löschen.
+
+Was darf ich ändern?
+  Deutsch, Geschichten:   in der sprecher.txt der Geschichte (inhalte/geschichten/). de/reise/texte.txt ist nur eine Abschrift davon.
+  Deutsch, Lob und Kritik der Trainer:   de/brett/trainer.txt
+  Alles andere wird erzeugt:
+    de/brett/texte.txt        node tests/brettsaetze.cjs --schreiben
+    andere Sprachen           node tests/sprachliste.cjs en fr ...
+    aufnahmen.json            beim Aufnehmen (GitHub: Actions, Aufnahme). Kostet Guthaben bei ElevenLabs.
+
+Geräusche ohne Worte (Figur ziehen, schlagen, Schach) macht die App selbst. Dafür gibt es keine Dateien.

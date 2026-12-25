@@ -1,0 +1,119 @@
+TITEL
+A partida
+
+AKT
+Ato I
+
+ORT
+a taverna
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O mundo comum
+
+GESCHICHTE
+Em Vila Peão os relógios andam mais devagar. À noite, quando as lanternas se acendem, as peças batem nas mesas de madeira da taverna “Cavalo Negro”. Aqui se joga como se toma sopa: rápido, alto e sem pensar muito.
+
+{n} se senta aqui quase toda noite. E quase toda noite Lotte espera na mesa da janela – a garota mais rápida da aldeia, famosa por mandar a dama passear já no terceiro lance.
+
+No canto onde a luz não chega está sentado Gustav, o cego. Ele não joga mais. Só escuta. Alguns dizem que antigamente era o melhor da região. Ninguém nunca perguntou.
+
+“E aí, {n}? Uma partida?” Lotte arruma as peças antes mesmo de você responder. “Hoje sou imbatível!”
+
+AUFTRAG
+Jogue e pronto. Estou ouvindo – hoje o resultado não importa.
+
+DANACH
+As peças caem, a partida acabou. Lotte já está arrumando a próxima. Mas no canto escuro alguém levantou a cabeça – como se tivesse ouvido um lance que não ouvia havia muito tempo.
+
+GEGNER AM ANFANG
+E aí, {n}? Uma partida na mesa da janela? Hoje sou imbatível!
+
+GEGNER GEWINNT
+Ha! A taverna inteira viu!
+
+GEGNER VERLIERT
+Opa. O Gustav te soprou alguma coisa?
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+O chamado
+
+GESCHICHTE
+Quando a maioria já foi embora, Gustav bate duas vezes a bengala no chão. Quer dizer: venha cá. Você se senta ao lado dele. A vela se reflete nos seus óculos redondos e escuros.
+
+“Seu décimo primeiro lance há pouco”, diz ele baixinho. “Não foi acaso. Você viu algo que ninguém aqui vê.”
+
+Então ele conta o que nunca contou. Sobre Turmalin, o mestre da torre negra além das Montanhas Nebulosas, a quem ninguém vence. E que ele mesmo esteve lá em cima uma vez. Há quarenta anos. E voltou de mãos vazias.
+
+Ele põe algo na sua mão: um pequeno peão de madeira com um entalhe na cabeça. “Eu o tinha no bolso naquela época. Termine o que eu não terminei.”
+
+{n} ri, inseguro. A torre? Se nem contra a Lotte a vitória é garantida. Gustav apenas sorri. “Todo mestre já perdeu. Venha. Vou levar você a alguém que vai te ensinar a perder menos.”
+
+AUFTRAG
+Naquela época tive medo quando mais importava. Você não terá.
+
+KNOPF
+Vou partir
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+A mentora
+
+GESCHICHTE
+Gustav segura seu braço. Ele não precisa de caminho – conta os passos. Quarenta e dois até o poço, à esquerda passando pela padaria, depois subindo pelos paralelepípedos até a última casa, a que cheira a torta de maçã.
+
+Ele bate três vezes. A porta se abre antes que ele baixe a mão. “Trazendo visita a esta hora, irmão?” Vovó Erna examina você por cima dos óculos. Então vê o peão de madeira na sua mão – e fica muito quieta.
+
+“Ele deu para você”, diz ela. Não é uma pergunta. “Então entre, criança. E sente-se.” Gustav fica na porta. “Ela é mais rigorosa que eu”, diz ao sair. “Por isso é melhor.”
+
+Na mesa da cozinha há um tabuleiro com peças de madeira gastas. Erna bate nele três vezes: “Três regras. Primeira: tire suas peças antes de atacar. Segunda: coloque seu rei em segurança. Terceira –” ela ergue o dedo – “nunca, jamais deixe uma peça pendurada.”
+
+“Parece fácil”, você diz. “E é”, diz Erna. “Por isso todos esquecem. Até meu irmão esqueceu uma vez. Lá no alto da torre.”
+
+AUFTRAG
+Dê uma olhada na Partida Italiana, meu bem – lance a lance, eu explico tudo. Não precisa decorar nada. Lembre só três regras: ocupar o centro, desenvolver, rei em segurança.
+
+KNOPF
+Para a Partida Italiana
+
+DANACH
+Erna assente, satisfeita, e empurra um pedaço de bolo para você. “Amanhã você vai à taverna e joga contra a Lotte. Não para vencer. Para ver se as regras se sustentam.”
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+O limiar
+
+GESCHICHTE
+Quando você entra na taverna, faz-se silêncio. A notícia se espalhou: {n} esteve com o Gustav. E com a Erna. E desde então carrega no bolso algo que ninguém pode ver.
+
+Lotte está sentada na mesa da janela, de braços cruzados. “Então você quer ir à torre.” Ela arruma as peças, desta vez devagar. “Então primeiro vai ter que passar por mim. Não vou deixar você ir só porque o velho gosta de você.”
+
+Meia aldeia se aglomera em volta da mesa. Gustav está no seu canto de olhos fechados, como se dormisse. Ele não está dormindo.
+
+Primeira regra, você pensa. Tirar as peças.
+
+AUFTRAG
+Termine a partida. O portão da vila se abrirá com qualquer resultado.
+
+DANACH
+Lotte encara o tabuleiro. Depois sorri e estende a mão. “Tá bom. Pode ir. Mas me escreva como é a torre por dentro.” Na manhã seguinte, Erna acompanha você até a beira da floresta. Lá ela para. “Daqui em diante você vai sozinho, criança.”
+
+DANACH OHNE SIEG
+Lotte guarda as peças. “Prometa uma revanche quando voltar!” Vocês vão até o portão aberto da vila.
+
+BELOHNUNG
+Andarilho
+
+GEGNER AM ANFANG
+Então você quer ir à torre? Mostre o que a Vovó Erna te ensinou.
+
+GEGNER GEWINNT
+O portão está aberto. Cuidado na ponte!
+
+GEGNER VERLIERT
+Tá bom … pode ir. Mande um oi ao mestre por mim!

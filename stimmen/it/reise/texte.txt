@@ -1,0 +1,1098 @@
+# Sprechliste it. Erzeugt von: node tests/sprachliste.cjs it
+# „zeigt“ ist der Text auf dem Bildschirm, wenn die Stimme etwas anderes sagt.
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] A Pedonia gli orologi vanno più piano. La sera, quando si accendono i lampioni, nella locanda «Il Cavallo Nero» i pezzi battono sui tavoli di legno. Qui si gioca come si mangia la minestra: in fretta, a voce alta e senza pensarci troppo.
+
+[dorf1-2]
+erzaehler: Anche tu siedi qui quasi ogni sera. E quasi ogni sera Lotte aspetta al tavolo vicino alla finestra – la ragazza più veloce del villaggio, famosa per mandare in viaggio la sua donna già alla terza mossa.
+
+[dorf1-3]
+erzaehler: Nell’angolo dove la luce non arriva siede Gustav il cieco. Non gioca più. Ascolta soltanto. Alcuni dicono che un tempo fosse il migliore della zona. Nessuno gliel’ha mai chiesto.
+
+[dorf1-4]
+lotte: [cheerfully] Allora? Una partita?
+erzaehler: Lotte sistema i pezzi prima ancora che tu abbia risposto.
+lotte: [giggles] Oggi sono imbattibile!
+
+[dorf1-out]
+erzaehler: [calmly] I pezzi cadono, la partita è finita. Lotte sta già sistemando la prossima. Ma nell’angolo buio qualcuno ha alzato la testa – come se avesse sentito una mossa che non sentiva da tanto tempo.
+
+[dorf1-say]
+gustav: [warmly] Gioca e basta. Io ascolto – oggi il risultato non conta.
+
+[dorf2-1]
+erzaehler: Quando quasi tutti se ne sono andati, Gustav batte due volte il bastone sul pavimento. Significa: vieni qui. Ti siedi accanto a lui. Nei suoi occhiali tondi e scuri si riflette la candela.
+
+[dorf2-2]
+gustav: [quietly] La tua undicesima mossa di prima
+erzaehler: dice piano.
+gustav: [thoughtfully] Non era un caso. Hai visto qualcosa che qui nessuno vede.
+
+[dorf2-3]
+erzaehler: Poi racconta ciò che non ha mai raccontato. Di Turmalin, il maestro nella torre nera oltre i Monti Nebbiosi, che nessuno batte. E che lui stesso una volta è stato lassù. Quarant’anni fa. Ed è tornato a mani vuote.
+
+[dorf2-4]
+erzaehler: Ti mette qualcosa in mano: un piccolo pedone di legno con una tacca sulla testa.
+gustav: [softly] Ce l’avevo in tasca allora. Finisci tu ciò che io non ho finito.
+
+[dorf2-5]
+erzaehler: Ridi, incerto. La torre? Se non si riesce nemmeno a battere Lotte con sicurezza. Gustav sorride soltanto.
+gustav: [chuckles] Ogni maestro ha perso. Vieni. Ti porto da qualcuno che ti insegnerà a perdere meno spesso.
+
+[dorf2-say]
+gustav: [quietly] Allora, nel momento decisivo, ho avuto paura. Tu no.
+
+[dorf3-1]
+erzaehler: Gustav ti prende sottobraccio. Non gli serve la strada – conta i passi. Quarantadue fino al pozzo, a sinistra davanti al fornaio, poi su per l’acciottolato fino all’ultima casa, quella che profuma di torta di mele.
+
+[dorf3-2]
+erzaehler: Bussa tre volte. La porta si apre prima che lui abbia abbassato la mano.
+erna: [surprised] Mi porti visite a quest’ora, fratello?
+erzaehler: Nonna Erna ti osserva da sopra gli occhiali. Poi vede il pedone di legno nella tua mano – e si fa silenziosa.
+
+[dorf3-3]
+erna: [softly, moved] Te l’ha dato
+erzaehler: dice. Non è una domanda.
+erna: [warmly] Allora entra, piccolo. E siediti.
+erzaehler: Gustav resta sulla porta.
+gustav: [chuckles] È più severa di me
+erzaehler: dice andandosene.
+gustav: Per questo è più brava.
+
+[dorf3-4]
+erzaehler: Sul tavolo della cucina c’è una scacchiera con pezzi di legno consumati. Erna ci batte sopra tre volte:
+erna: [firmly] Tre regole. Prima: fai uscire i pezzi prima di attaccare. Seconda: metti al sicuro il re. Terza –
+erzaehler: alza un dito –
+erna: [sternly] mai, mai lasciare un pezzo in presa.
+
+[dorf3-5]
+erzaehler: «Sembra facile», dici.
+erna: Lo è
+erzaehler: risponde Erna.
+erna: [sighs] Per questo tutti lo dimenticano. Anche mio fratello l’ha dimenticato una volta. In cima alla torre.
+
+[dorf3-out]
+erzaehler: Erna annuisce soddisfatta e ti spinge davanti una fetta di torta.
+erna: [warmly] Domani vai alla locanda e giochi contro Lotte. Non per vincere. Per vedere se le regole reggono.
+
+[dorf3-say]
+erna: [warmly] Guarda una volta la Partita Italiana, tesoro – mossa per mossa, ti spiego tutto. Non devi imparare niente a memoria. Ricorda solo tre regole: occupare il centro, sviluppare, re al sicuro.
+
+[dorf4-1]
+erzaehler: Quando entri nella locanda, si fa silenzio. La voce si è sparsa: sei stato da Gustav. E da Erna. E da allora porti in tasca qualcosa che nessuno deve vedere.
+
+[dorf4-2]
+erzaehler: Lotte siede al tavolo vicino alla finestra, a braccia conserte.
+lotte: [seriously] Allora vuoi andare alla torre.
+erzaehler: Sistema i pezzi, stavolta lentamente.
+lotte: Allora prima devi passare da me. Non ti lascio andare solo perché piaci al vecchio.
+
+[dorf4-3]
+erzaehler: Mezzo villaggio si accalca attorno al tavolo. Gustav siede nel suo angolo con gli occhi chiusi, come se dormisse. Non dorme.
+
+[dorf4-4]
+erzaehler: Prima regola, pensi. Fuori i pezzi.
+
+[dorf4-out]
+erzaehler: Lotte fissa la scacchiera. Poi sorride e ti tende la mano.
+lotte: [cheerfully] Va bene. Puoi andare. Ma scrivimi com’è la torre dentro.
+erzaehler: La mattina dopo Erna ti accompagna fino al limitare del bosco. Lì si ferma.
+erna: [softly] Da qui vai da solo, piccolo.
+
+[dorf4-other]
+erzaehler: Lotte mette via i pezzi.
+lotte: Promettimi la rivincita al tuo ritorno!
+erzaehler: Vi avviate insieme verso la porta aperta del villaggio.
+
+[dorf4-say]
+erna: [encouraging] Finisci la partita. La porta del villaggio si aprirà con qualsiasi risultato.
+
+[bru1-1]
+erzaehler: Il bosco è più fitto di quanto sembrasse dal villaggio. Dopo mezza giornata il sentiero finisce di colpo davanti a una gola. Un vecchio ponte di legno ondeggia al vento. Davanti c’è un ragazzo con i capelli biondi arruffati, un gilet rosso e una spada di legno sulla spalla.
+
+[bru1-2]
+ben: [shouting playfully] Alt!
+erzaehler: grida.
+ben: [proudly] Sono Ben, e questo è il mio ponte. Chi vuole passare deve resistere al mio attacco.
+erzaehler: Sorride.
+ben: Finora non ci è riuscito nessuno.
+
+[bru1-3]
+erzaehler: Infili la mano in tasca. Accanto al pedone di Gustav fruscia un biglietto che Erna ti ha messo di nascosto:
+erna: [warmly] Chi attacca con impeto lascia aperta la porta di dietro. Prima difenditi, piccolo. Poi contrattacca.
+
+[bru1-4]
+erzaehler: Ben ti ha osservato.
+ben: Cos’hai lì? Un portafortuna?
+erzaehler: Metti via in fretta il pedone. «Solo un pedone.» –
+ben: [dismissively] I pedoni
+erzaehler: dice Ben con disprezzo,
+ben: io li sacrifico a colazione.
+
+[bru1-out]
+erzaehler: Ben fa roteare la spada di legno.
+ben: [impressed] Ti sei allenato? Bene. Almeno sarà emozionante.
+
+[bru1-say]
+erna: [warmly] Due problemi, tesoro. A Ben piace minacciare – e gli piace regalare. Chi vede entrambe le cose non cade dal ponte.
+
+[bru2-1]
+erzaehler: Ben appoggia una scacchiera in mezzo alle assi. Sotto di voi scroscia il fiume.
+ben: [proudly] Sacrifico quello che voglio
+erzaehler: dice.
+ben: Pedoni, cavalli, non importa. Basta che il tuo re vacilli.
+
+[bru2-2]
+erzaehler: Il ponte oscilla un po’ di più a ogni sua mossa. Senti il pedone di legno attraverso la stoffa, contro la gamba. Prima regola: fuori i pezzi. Seconda regola: re al sicuro.
+
+[bru2-out]
+erzaehler: Ben si siede sulle assi e ride.
+ben: [laughing] Hai resistito al mio attacco! Rispetto.
+erzaehler: Fischia con le dita, e dall’altra parte della gola risponde un fischio.
+ben: Era Theo, giù nella valle. Allena tutti quelli che vogliono arrivare alla fortezza di Mira. Digli che ti manda Ben – così non dovrai dimostrare niente prima.
+
+[bru2-say]
+erna: [mischievously] Accetta i suoi regali se non costano nulla – e poi chiudi la porta.
+
+[fes1-1]
+erzaehler: Oltre il ponte il sentiero scende ripido nella valle, dove la nebbia riposa come latte in una scodella. In fondo, davanti a una fortezza di pietra grigia, un uomo con un maglione giallo senape siede su una sedia pieghevole, matita dietro l’orecchio, taccuino sulle ginocchia.
+
+[fes1-2]
+theo: [dryly] Tu sei quello del ponte
+erzaehler: dice senza alzare gli occhi.
+theo: Ben fischia solo quando qualcuno passa. Io sono Theo.
+erzaehler: Gira una pagina.
+theo: Mira cambia tutto finché sulla scacchiera non resta quasi niente. Poi aspetta. E prima o poi fai uno svarione perché ti annoi.
+
+[fes1-3]
+erzaehler: Indica due scacchiere quasi vuote: due re, qualche pedone.
+theo: [calmly] È qui che si decidono le partite. Non lassù, nella mischia.
+
+[fes1-4]
+erzaehler: Pensi alle parole di Erna, alla torre di Gustav. Theo nota il tuo sguardo.
+theo: [knowingly] Vuoi arrivare fino in cima, eh? Allora prima impara a non scivolare qui sotto.
+
+[fes1-out]
+erzaehler: Theo chiude il taccuino.
+theo: Bene. E ricorda: la noia è il suo pezzo più forte.
+
+[fes1-say]
+theo: Un finale: far passare il pedone. Mira cambia tutto – alla fine decide proprio una posizione così. Poi bussiamo.
+
+[fes2-1]
+erzaehler: Il portone si apre cigolando. Dietro c’è Mira, con un grande scudo rotondo di legno al braccio e la treccia castana sulla spalla.
+mira: [calmly, slowly] Non ho fretta
+erzaehler: dice calma.
+mira: E tu?
+
+[fes2-2]
+erzaehler: Giocate nel cortile. Lei cambia cavallo con cavallo, alfiere con alfiere. La nebbia scavalca le mura. Theo siede in disparte e non prende appunti. È la prima volta.
+
+[fes2-out]
+erzaehler: Mira abbassa lo scudo.
+mira: Sei stato più paziente di me. Succede di rado.
+erzaehler: Indica le montagne.
+mira: Kai aspetta al Passo del Tuono. E Kai è tutto tranne che paziente.
+erzaehler: Theo si alza e chiude la sedia.
+theo: [warmly] Vengo con te. Nessuno attraversa il passo da solo.
+
+[fes2-say]
+theo: [calmly] Non innervosirti. Ogni cambio è una domanda: chi sta meglio dopo?
+
+[gew1-1]
+erzaehler: Per tre giorni salite, Theo davanti, tu dietro. La sera accanto al fuoco racconta di allievi arrivati lontano – e di uno che non ha mai dimenticato: un giovane di un villaggio chiamato Pedonia, che quarant’anni fa passò una notte quassù. Non dici niente. Il pedone di legno in tasca all’improvviso pesa.
+
+[gew1-2]
+erzaehler: Al Passo del Tuono c’è una baita di legno con un’insegna sbiadita sopra la porta: «Circolo scacchistico Tempesta in vetta». Dentro profuma di caffè e gesso. Theo appende al muro una lavagna piena di frecce e diagrammi.
+
+[gew1-3]
+theo: Kai
+erzaehler: dice,
+theo: è il fulmine del Passo del Tuono. Non vince con la pazienza. Vince in un solo istante – con una forchetta, un’inchiodatura, un colpo che non vedi arrivare.
+
+[gew1-4]
+erzaehler: Gira la lavagna.
+theo: Alleniamo proprio quell’istante. Finché non lo vedi prima che arrivi.
+
+[gew1-out]
+erzaehler: Theo chiude il taccuino.
+theo: Bene. Domani arriva il temporale. Kai adora i temporali.
+
+[gew1-say]
+theo: Due problemi rapidi. Kai vive di forchette e inchiodature – trovale prima di lui. Non tirare a indovinare: prima scacchi, catture, minacce.
+
+[gew2-1]
+erzaehler: [tense] Il cielo è nero quando raggiungi la cima del passo. Su una roccia piatta c’è una scacchiera, accanto un orologio da scacchi. Kai ci si appoggia, il mantello grigio tempesta sulle spalle.
+
+[gew2-2]
+kai: Allora sei tu quello del villaggio.
+erzaehler: Un lampo attraversa la cresta.
+kai: [coldly] Dieci minuti. Chi sbatte le palpebre per primo perde.
+
+[gew2-3]
+erzaehler: Il tuono rimbomba. Kai preme l’orologio.
+
+[gew2-out]
+erzaehler: Quando la pioggia si placa, Kai abbatte il suo re.
+kai: Ti ho sottovalutato
+erzaehler: borbotta. Poi indica l’ovest.
+kai: La strada per la torre passa sotto la montagna.
+erzaehler: Theo si ferma alla baita.
+theo: [softly] Io non vado oltre. Laggiù ti serve qualcuno che guardi più a fondo di me. Chiedi di Fridolin nella vecchia biblioteca. E non spaventarti – è esattamente simpatico quanto sembra.
+
+[gew2-say]
+theo: A ogni sua mossa controlla: cosa minaccia? Solo allora muovi.
+
+[hoe1-1]
+erzaehler: Ai piedi dei Monti Nebbiosi c’è una vecchia biblioteca, mezza scavata nella roccia. Tra gli scaffali aspetta un signore magro con il monocolo e un panciotto verde scuro: Fridolin il pignolo.
+
+[hoe1-2]
+fridolin: [dryly, formal] Ti manda Theo
+erzaehler: dice senza alzare gli occhi.
+fridolin: Mi manda tutti quelli che gli piacciono e che non riesce più a far crescere. Hai battuto Kai. Eppure perdi partite. Non per colpa degli avversari, ma di qualcuno che conosci molto bene.
+
+[hoe1-3]
+erzaehler: Prende una lanterna e ti conduce attraverso una porta dietro l’ultimo scaffale. Una scala, poi una grotta. Sulle pareti brillano scacchiere – e su ognuna c’è una posizione delle tue partite. Ognuna un errore.
+
+[hoe1-4]
+fridolin: I tuoi errori
+erzaehler: dice Fridolin.
+fridolin: [sarcastically polite] Eccoti. Correggili. Chi vuole arrivare alla torre deve prima superare se stesso.
+
+[hoe1-out]
+erzaehler: Le scacchiere sulle pareti si spengono una dopo l’altra. Solo nell’angolo più lontano della grotta qualcosa si muove ancora.
+
+[hoe1-say]
+fridolin: Due posizioni delle tue partite – proprio quelle che aspetta la tua ombra. Trova la mossa che allora ti è sfuggita.
+
+[hoe2-1]
+erzaehler: [mysteriously] Dal buio esce una figura. Ha la tua statura, il tuo mantello, la tua andatura – solo il volto è di fumo, e gli occhi brillano bianchi.
+
+[hoe2-2]
+fridolin: [quietly] La tua ombra
+erzaehler: dice piano Fridolin.
+fridolin: Gioca come te nel tuo giorno peggiore. Conosce ogni pezzo che hai mai lasciato in presa.
+
+[hoe2-3]
+erzaehler: [mysteriously] L’ombra si siede alla scacchiera. Non dice niente. Aspetta solo il tuo errore.
+
+[hoe2-out]
+erzaehler: L’ombra si dissolve in fumo, e da una fessura nel soffitto entra la luce della luna. Fridolin lucida il monocolo.
+fridolin: [clears throat] Bene. È stato – accettabile.
+erzaehler: Detto da lui è una medaglia. Poi, dopo una pausa:
+fridolin: [softly] La accompagnerò ancora un po’. Vorrei vedere come va a finire.
+
+[hoe2-say]
+fridolin: [seriously] Aspetta i tuoi vecchi errori. Non farne nessuno. Tutto qui.
+
+[weg1-1]
+erzaehler: Oltre la grotta comincia un viale infinito di pioppi. In fondo, minuscola, vedi per la prima volta la torre. È più nera di come l’ha descritta Gustav.
+
+[weg1-2]
+erzaehler: Su una pietra miliare siede una giovane donna con un caschetto scuro e una giacca da escursione verde oliva, una mappa sulle ginocchia, una bussola a una catenella.
+vera: Sono Vera
+erzaehler: dice.
+vera: Faccio ogni giorno la strada fino alla torre. Non ho mai corso.
+
+[weg1-3]
+erzaehler: Fridolin si schiarisce la voce.
+fridolin: [formal] Vera non vince con un colpo, ma con cento piccoli passi. Conosce davvero le sue aperture? O solo più o meno?
+
+[weg1-out]
+erzaehler: Vera ripiega la mappa.
+vera: Ben preparato. Allora facciamo un tratto di strada insieme.
+
+[weg1-say]
+fridolin: Vera apre con il gambetto di donna. Giochi le prime tre mosse con il Nero senza aiuto.
+
+[weg2-1]
+erzaehler: Sotto l’ultimo pioppo Vera posa una scacchiera su un ceppo. Il sole della sera allunga le ombre.
+vera: Non gioco per le trappole
+erzaehler: dice.
+vera: Gioco per le buone case. Alla fine semplicemente non te ne resta nessuna.
+
+[weg2-2]
+erzaehler: Il suo orologio ticchetta accanto a te. Dietro di lei, più vicina che mai, la torre nera si alza verso il cielo.
+
+[weg2-out]
+erzaehler: Vera sorride e ti mette in mano la bussola.
+vera: Non ti serve più – ma prendila lo stesso.
+erzaehler: Fridolin si congeda con un breve inchino.
+fridolin: [solemnly] Da qui conta solo ciò che ha imparato.
+erzaehler: Al portone della torre aspetta qualcuno in un cappotto blu scuro – con una lettera in mano.
+
+[weg2-say]
+fridolin: [dryly] Fai un piano. E poi un altro. Chi non ha un piano appartiene a Vera.
+
+[turm1-1]
+erzaehler: [with awe] La torre è più alta di quanto dicesse Gustav. Pietra nera, nessuna finestra per i primi cento metri. Al portone c’è una donna in cappotto blu scuro, con una spilla d’argento al colletto.
+
+[turm1-2]
+irina: Irina
+erzaehler: dice. Ti porge la lettera. La grafia è sbilenca, come quella di chi non vede ciò che scrive.
+irina: [coolly] Da Gustav
+erzaehler: dice Irina.
+irina: È arrivata una settimana fa. Scrive che un ragazzo di Pedonia porta il suo pedone. E che questa volta devo fare meglio di quanto ho fatto con lui.
+
+[turm1-3]
+erzaehler: La fissi. Irina non muove un muscolo.
+irina: [coolly] Non guardarmi così. Quassù il tempo scorre in un altro modo. Gustav è invecchiato. Io no. Ero la sua allenatrice. Era bravo. Nel finale contro Turmalin lasciò in presa un solo pedone – e non salì mai più quassù.
+
+[turm1-4]
+irina: [firmly] Turmalin non perde nel mediogioco. Se perde, perde nel finale. Quindi tu impari i finali.
+erzaehler: Si volta e sale le scale. A ogni pianerottolo c’è una scacchiera con pochi pezzi.
+
+[turm1-out]
+erzaehler: Irina guarda l’ultima scacchiera. Per un attimo ti sembra che sorrida.
+irina: Domani
+erzaehler: dice.
+irina: Dormi. E porta il pedone con te lassù.
+
+[turm1-say]
+irina: [sternly] Lucena. Una volta. Pulita. Chi non sa costruire il ponte non arriva in cima.
+
+[turm2-1]
+erzaehler: [quietly, solemn] In cima alla torre c’è silenzio. Una sola stanza, una sola scacchiera e, dietro, una figura in una veste col cappuccio blu notte. A un dito un anello con una pietra rosso scuro.
+
+[turm2-2]
+erzaehler: Posi il pedone di legno di Gustav accanto alla scacchiera. Turmalin lo guarda a lungo.
+turmalin: [softly, solemn] La tacca
+erzaehler: dice piano.
+turmalin: L’ha fatta allora con l’unghia del pollice, mentre pensava. Quarant’anni.
+
+[turm2-3]
+turmalin: Hai fatto molta strada
+erzaehler: dice Turmalin. La sua voce è calma, quasi gentile.
+turmalin: Da Pedonia fin qui. Non in molti ci sono riusciti.
+erzaehler: Irina mette l’orologio sul tavolo. Quindici minuti.
+
+[turm2-4]
+erzaehler: Tutto intorno a te diventa buio e silenzioso – resta solo la scacchiera.
+turmalin: [calmly, solemn] Non devi vincere
+erzaehler: dice Turmalin.
+turmalin: Devi solo mostrare tutto ciò che hai imparato. E non lasciare in presa nessun pedone.
+
+[turm2-out]
+erzaehler: Turmalin adagia piano il suo re sulla scacchiera. A lungo nessuno parla. Poi prende il pedone di Gustav, lo gira tra le dita e te lo restituisce.
+turmalin: [softly, solemn] Riportalo a casa. Digli che è stato giocato fino in fondo.
+erzaehler: Gli posa accanto l’anello.
+turmalin: [softly] Ora la torre appartiene anche a te.
+
+[turm2-lose]
+erzaehler: Turmalin dà matto, calmo come sempre. Ma si alza e si inchina – davanti a te e al piccolo pedone di legno.
+turmalin: [respectfully] Non hai lasciato in presa niente che si potesse difendere. Torna quando vuoi – la porta resta aperta.
+erzaehler: Irina ti posa una mano sulla spalla.
+irina: [softly] Ben giocato
+erzaehler: dice. È la prima volta.
+
+[turm2-say]
+irina: Gioca. Ogni mossa conta.
+
+[heim1-1]
+erzaehler: [warmly] Quando superi l’ultima collina, a Pedonia suonano le campane. Lotte ti corre incontro e già da lontano grida per sapere com’è la torre dentro. Erna si asciuga le mani sul grembiule.
+
+[heim1-2]
+erzaehler: Gustav è davanti alla locanda, come se avesse aspettato lì tutto il tempo.
+gustav: [warmly] Ti ho riconosciuto dal passo
+erzaehler: dice.
+gustav: Adesso cammini in un altro modo.
+
+[heim1-3]
+erzaehler: Gli metti il pedone di legno in mano. Le sue dita trovano subito la tacca. Non dice nulla. Ma quella sera, per la prima volta in quarant’anni, Gustav si siede a uno dei tavoli di legno e dice:
+gustav: [cheerfully] Chi gioca con me?
+
+[heim1-4]
+erzaehler: E accanto a te siedono i bambini del villaggio, che chiedono come si vede una forchetta prima che arrivi. Ora il mentore sei tu. Sfida altri nel tuo cloud – e trasmetti ciò che hai imparato.
+
+[heim1-out]
+erzaehler: [warmly] Il viaggio è finito – per ora. Si dice che i tuoi vecchi avversari si siano allenati e siano diventati più forti. E che da allora Gustav giochi ogni sera. Tutti aspettano un secondo viaggio …
+
+[heim1-say]
+gustav: [warmly] Ogni maestro è stato allievo. E ogni buon maestro ha un allievo.
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] A Pedonia è arrivato l’inverno. I tetti portano spessi cappelli di neve, e il lago ai margini del villaggio è così ghiacciato che i bambini ci pattinano sopra.
+
+[win1-2]
+erzaehler: Una sera in mezzo al ghiaccio c’è una scacchiera – interamente scolpita nel ghiaccio, i pezzi scintillano alla luce delle lanterne. Accanto, una giovane donna in cappotto azzurro chiaro, con cristalli di ghiaccio tra i capelli. «Sono Frostine», esclama. «Vengo solo quando il lago gela. E gioco solo con i migliori.»
+
+[win1-3]
+erzaehler: Gustav si stringe la sciarpa.
+gustav: [warmly] Sul ghiaccio si scivola facilmente. Frostine aspetta proprio questo. Riscaldati – con la tattica.
+
+[win1-out]
+erzaehler: Hai le dita calde e lo sguardo limpido. Frostine ti fa cenno di salire sul ghiaccio.
+
+[win1-say]
+gustav: [warmly] Due problemi per riscaldarsi. Frostine non perdona nessun pezzo indifeso – sul ghiaccio ogni passo conta.
+
+[win2-1]
+erzaehler: [softly] Il ghiaccio scricchiola piano sotto i tuoi piedi. Frostine posa l’ultimo pezzo, il suo respiro forma nuvolette. «Chi sbaglia sul ghiaccio», dice, «scivola fino alla riva.»
+
+[win2-2]
+erzaehler: Mezzo villaggio è sulla riva, avvolto nelle coperte. Gustav alza la lanterna.
+
+[win2-out]
+erzaehler: Frostine ride, e i suoi pezzi si sciolgono in piccole pozzanghere. «Stai saldo sul ghiaccio. Il prossimo inverno tornerò – più forte.» Ti regala un cristallo di ghiaccio che non si scioglie mai.
+
+[win2-say]
+gustav: [calmly] Piano. Non scivolare – prima guarda, poi muovi.
+
+[nq1-1]
+erzaehler: Gustav strappa un foglio dal calendario:
+gustav: [amused] Giornata della paperella di gomma
+erzaehler: Appena detto, qualcosa squittisce al tavolo vicino alla finestra. Lotte ha sostituito tutti i suoi pezzi con paperelle di gomma – e ne è orgogliosissima.
+
+[nq1-out]
+erzaehler: Erna annuisce.
+erna: [chuckles] Ora sai dove nuotano le paperelle
+
+[nq1-say]
+erna: [warmly] Alle paperelle piace nuotare senza protezione, tesoro. Trova due volte quella che nessuno sorveglia.
+
+[nq2-1]
+erzaehler: Lotte stringe la sua paperella-donna. SQUIIT.
+lotte: [excited] Chi cattura più paperelle vince!
+
+[nq2-out]
+erzaehler: Offesa, Lotte fa squittire tutte le paperelle insieme. Ricevi l’adesivo dello squittio.
+
+[nq2-say]
+erna: Batti Lotte e cattura lungo la strada almeno quattro paperelle – cioè quattro catture.
+
+[np1-1]
+erzaehler: Oggi il riscaldamento della locanda resta spento – Giornata del maglione pesante. Dalla porta entra a passi pesanti un gigante con un maglione spesso come un materasso: Paul Maglione, boscaiolo delle montagne. «Chi ha freddo contro di me», brontola, «non ha coperto bene il suo re».
+
+[np1-out]
+erzaehler: Ora hai caldo. Paul batte la mano sulla sedia di fronte.
+
+[np1-say]
+gustav: [warmly] Scaldati con un’apertura. Sviluppo, arrocco – e ti verrà caldo.
+
+[np2-1]
+erzaehler: Paul si siede e la sedia scricchiola. Erna ti ha messo una sciarpa.
+gustav: [whispering] Coprilo
+erzaehler: sussurra Gustav,
+gustav: prima che arrivi il vento
+
+[np2-out]
+erzaehler: Paul si toglie uno dei suoi maglioni e te lo regala. È enorme. Ricevi l’adesivo del maglione.
+
+[np2-say]
+gustav: Batti Paul – e arrocca al più tardi entro la 10a mossa. Un re senza maglione si raffredda.
+
+[nz1-1]
+erzaehler: Nella notte è arrivata la primavera. Erna spalanca tutte le finestre della locanda e apre il Corriere di Pedonia con tanto slancio che vola la polvere.
+
+[nz1-2]
+erna: [reading aloud, amused] Edizione straordinaria
+erzaehler: legge.
+erna: [reading aloud, amused] Grandi pulizie di primavera! Due alfieri sono rimasti tutto l’inverno sulla loro casa e hanno messo su il muschio. Un cavallo è stato trovato addormentato nell’armadio delle scope. Tutti i pezzi sono pregati di uscire subito all’aria fresca.
+
+[nz1-3]
+erzaehler: Accanto c’è un indovinello:
+erna: [mysteriously] A ogni passo cambio colore e salto ogni staccionata. Chi sono?
+erzaehler: Erna strizza l’occhio.
+erna: [warmly] Prima si pulisce, piccino. Poi si indovina.
+
+[nz1-out]
+erzaehler: Le finestre sono aperte, i pezzi sono fuori.
+erna: [amused] Era il cavallo
+erzaehler: svela Erna.
+erna: [chuckles] Nemmeno a lui piace stare nell’armadio.
+
+[nz1-say]
+erna: [warmly] Un’apertura, tesoro mio. Tira fuori tutti i pezzi che sono ancora nell’armadio.
+
+[nz2-1]
+erzaehler: Mira è appoggiata alla staccionata, lo scudo appena lucidato.
+mira: [calmly] Mi piace aspettare
+erzaehler: dice.
+mira: [calmly] Ma in primavera aspetto fuori.
+erzaehler: Erna ti mette in mano una scopa.
+
+[nz2-out]
+erzaehler: Non c’è più polvere sulla scacchiera. Mira annuisce lentamente.
+mira: [softly] Così è più bello.
+erzaehler: Ricevi l’adesivo della primavera.
+
+[nz2-say]
+erna: [warmly] Gioca contro Mira e fai uscire entrambi i cavalli e entrambi gli alfieri entro la mossa 12. Il risultato non conta, piccino.
+
+[nv1-1]
+erzaehler: Al pozzo c’è un uomo con un berretto a sonagli che fa giocoleria con tre alfieri. «Kasimir il giocoliere!», grida. «Oggi si fa qualcosa di folle. Gioco solo aperture che non stanno in nessun libro!» Fridolin si sistema il monocolo:
+fridolin: [dryly] Assurdo. Ma pericoloso
+
+[nv1-out]
+erzaehler: Fridolin annuisce seccamente.
+fridolin: [sighs] Bene. Andiamo dal buffone
+
+[nv1-say]
+fridolin: Contro l’imprevisto aiuta solo la precisione. Risolva due brevi problemi.
+
+[nv2-1]
+erzaehler: Kasimir gioca G quattro e si inchina come se avesse vinto un premio. Metà paese ride. Fridolin no.
+
+[nv2-out]
+erzaehler: Kasimir lascia cadere tutti e tre gli alfieri e si inchina lo stesso. Ricevi l’adesivo del buffone.
+
+[nv2-say]
+fridolin: Non si lasci confondere. Centro, sviluppo, sicurezza del re – poi punisca gli scherzi.
+
+[nk1-1]
+erzaehler: Ben irrompe in locanda con due cuscini.
+ben: [excited] Battaglia di cuscini! Oggi si cattura tutto il possibile!
+erzaehler: Erna sospira e raccoglie una piuma dalla scacchiera.
+
+[nk1-out]
+erzaehler: Erna si scuote le piume dai capelli.
+erna: Tocca a te
+
+[nk1-say]
+erna: [warmly] Per catturare bene devi sapere cosa è rimasto senza protezione, tesoro. Due problemi.
+
+[nk2-1]
+erzaehler: Ben dispone i pezzi, con i cuscini a portata di mano.
+ben: [excited] Un cuscino per ogni cattura!
+
+[nk2-out]
+erzaehler: Ben è sotto una montagna di piume e ride. Ricevi l’adesivo del cuscino.
+
+[nk2-say]
+erna: Batti Ben e cattura almeno sei volte. Ma solo ciò che conviene!
+
+[ns1-1]
+erzaehler: Una vecchia tartaruga prende il sole vicino allo stagno. Theo la osserva a lungo.
+theo: [thoughtfully] Sai perché vive così tanto? Non ha mai fretta. Proprio come Vera
+
+[ns1-out]
+erzaehler: La tartaruga ha fatto due metri. Theo è soddisfatto.
+
+[ns1-say]
+theo: Un finale, con calma, mossa dopo mossa. Chi gioca piano gioca preciso.
+
+[ns2-1]
+erzaehler: Vera arriva lungo il sentiero, senza fretta.
+vera: Oggi giochiamo a lungo
+erzaehler: dice.
+vera: Chi perde per primo la pazienza, perde
+
+[ns2-out]
+erzaehler: La tartaruga è arrivata – e anche tu. Ricevi l’adesivo della tartaruga.
+
+[ns2-say]
+theo: Gioca almeno 40 mosse contro Vera. Piano come la tartaruga – il risultato non conta.
+
+[nn1-1]
+erzaehler: Theo appende un cartello alla porta della baita:
+theo: [dryly] Oggi è la Giornata del panico. Qui no
+erzaehler: Dentro, Kai aspetta con l’orologio.
+
+[nn1-out]
+erzaehler: Theo ti dà una pacca sulla spalla.
+theo: [calmly] Calma. Arriva Kai
+
+[nn1-say]
+theo: Quando brucia: prima respirare, poi difendere. Tre problemi di difesa.
+
+[nn2-1]
+erzaehler: Kai imposta l’orologio su tre minuti.
+kai: Panico?
+erzaehler: sogghigna.
+
+[nn2-out]
+erzaehler: Non sei andato nel panico. Kai annuisce compiaciuto. Ricevi l’adesivo della calma.
+
+[nn2-say]
+theo: Una partita lampo contro Kai, 3 minuti più 2 secondi. Giocala fino in fondo – niente panico.
+
+[ny1-1]
+erzaehler: Nel giardino della locanda ronzano le api. Sulla scacchiera di Gustav, proprio dove dovrebbe stare il re, c’è un animaletto grigio che russa.
+gustav: [whispering] Un ghiro
+erzaehler: sussurra Gustav.
+
+[ny1-2]
+lotte: [excited] Edizione straordinaria
+erzaehler: legge Lotte ad alta voce.
+lotte: [excited] Se oggi splende il sole, farà bello per sette settimane. Se oggi piove, pioverà per sette settimane. Così dicono gli anziani. Per favore non svegliate il ghiro, ha il tempo nella zampa!
+
+[ny1-3]
+erzaehler: Sotto c’è un indovinello:
+lotte: [mysteriously] Tutti badano a me. All’inizio mi nascondo, alla fine servo. Chi sono?
+erzaehler: Gustav sorride.
+gustav: [amused] Il modo migliore per risolverlo è un finale.
+
+[ny1-out]
+erzaehler: L’animaletto grigio sbadiglia, si stiracchia e trotterella giù dalla scacchiera.
+gustav: [warmly] È il re
+erzaehler: dice Gustav.
+gustav: [warmly] Nel finale anche lui deve alzarsi.
+
+[ny1-say]
+gustav: [warmly] Un finale con la torre. Sveglia il tuo re, perché da sola la torre non ce la fa.
+
+[ny2-1]
+erzaehler: Il ghiro si è messo comodo sulla spalla di Lotte.
+lotte: [whispering] Sst
+erzaehler: fa lei.
+lotte: [whispering] Giochiamo pianissimo. E chi porta un pedone fino in fondo decide il tempo.
+
+[ny2-out]
+erzaehler: Lotte esulta più piano che può. Il ghiro apre un occhio, e la nuvola sopra la locanda si dissolve. Ricevi l’adesivo del sole.
+
+[ny2-say]
+gustav: [warmly] Batti Lotte e promuovi un pedone lungo la strada. Allora splenderà il sole per sette settimane.
+
+[nw1-1]
+erzaehler: Nella Giornata mondiale degli scacchi una carrozza si ferma davanti alla locanda. Ne scende Turmalin, il maestro della torre nera.
+turmalin: [calmly, solemn] Una volta all’anno
+erzaehler: dice,
+turmalin: gioco contro chiunque abbia il coraggio
+erzaehler: Irina è già al tuo fianco.
+
+[nw1-out]
+erzaehler: Irina annuisce una volta. Basta così.
+
+[nw1-say]
+irina: [firmly] Due matti in due per scaldarsi. Contro Turmalin serve la testa lucida.
+
+[nw2-1]
+erzaehler: Turmalin gioca su dodici scacchiere contemporaneamente. Alla tua si ferma un po’ di più.
+
+[nw2-out]
+erzaehler: Turmalin ti stringe la mano.
+turmalin: All’anno prossimo
+erzaehler: Ricevi l’adesivo della Giornata mondiale degli scacchi.
+
+[nw2-lose]
+erzaehler: Turmalin ti stringe comunque la mano.
+turmalin: Hai avuto coraggio. All’anno prossimo
+erzaehler: Ricevi l’adesivo della Giornata mondiale degli scacchi.
+
+[nw2-say]
+irina: Gioca contro Turmalin. Non devi vincere – ma dai tutto.
+
+[nf1-1]
+erzaehler: Gustav è sdraiato in un’amaca davanti alla locanda.
+gustav: [yawns] Giornata del fannullone
+erzaehler: borbotta.
+gustav: Risolvi qualche matto in uno. Oggi altro lavoro è vietato
+
+[nf1-out]
+erzaehler: Gustav russa soddisfatto.
+
+[nf1-say]
+gustav: [lazily] Tre matti in uno. Una mossa, fatto, amaca.
+
+[nf2-1]
+erzaehler: Mira ha portato una sdraio.
+mira: Oggi voglio finire presto
+erzaehler: dice.
+mira: Anche tu?
+
+[nf2-out]
+erzaehler: Mira sbadiglia.
+mira: Già finito? Perfetto
+erzaehler: Ricevi l’adesivo del fannullone.
+
+[nf2-say]
+gustav: Batti Mira in al massimo 30 mosse. Poi dritto in amaca.
+
+[nr1-1]
+erzaehler: Sullo stagno del paese dondola una zattera con la bandiera del teschio. Un uomo con la gamba di legno grida: «Ohoi! Capitan Gambastorta! Abbordo ogni scacchiera e saccheggio ogni pezzo!» Theo sospira:
+theo: [sighs] Gioca solo gambetti. Impara dove sono le forchette
+
+[nr1-out]
+theo: [deadpan] Arrr
+erzaehler: dice Theo. Lo guardi. Fa finta di non aver detto niente.
+
+[nr1-say]
+theo: Trova due forchette. Un pirata lascia sempre qualcosa scoperto.
+
+[nr2-1]
+erzaehler: Gambastorta dispone i pezzi su una botte. «Chi perde lava il ponte!»
+
+[nr2-out]
+erzaehler: Gambastorta lava il ponte imprecando. Ricevi l’adesivo del pirata.
+
+[nr2-say]
+theo: Batti il capitano. Prendi pure i suoi pedoni di gambetto – ma continua a svilupparti.
+
+[nd1-1]
+erzaehler: Il vento d’autunno spazza foglie gialle sulla lunga strada. Fridolin si tiene il monocolo e legge il giornale camminando.
+
+[nd1-2]
+fridolin: [dryly] Edizione straordinaria
+erzaehler: mormora.
+fridolin: [dryly] Alla festa degli aquiloni si è spezzato un filo. L’aquilone del sindaco ha sorvolato tre villaggi ed è stato visto l’ultima volta in cima a una torre. La lezione: tutto dipende dal filo.
+
+[nd1-3]
+fridolin: Ed ecco un indovinello
+erzaehler: dice.
+fridolin: [mysteriously] Cammino solo in diagonale e per tutta la vita vedo un solo colore. Mio fratello vede solo l’altro. Chi sono?
+erzaehler: Ripiega il giornale.
+fridolin: [dryly] La soluzione la saprà dopo il lavoro.
+
+[nd1-out]
+erzaehler: Fridolin annuisce.
+fridolin: [dryly] Corretto. È l’alfiere. Sulla diagonale giusta è lui a tenere il filo.
+
+[nd1-say]
+fridolin: Un pezzo inchiodato è come un aquilone appeso al filo. Trovi due inchiodature.
+
+[nd2-1]
+erzaehler: Sulla collina Vera fa volare un aquilone rosso. Non ha fretta.
+vera: [warmly] Il vento terrà tutto il pomeriggio
+erzaehler: dice.
+vera: [warmly] Giochiamo finché non cala?
+
+[nd2-out]
+erzaehler: Il vento cala e l’aquilone rosso atterra dolcemente ai tuoi piedi. Vera te lo regala. Ricevi l’adesivo dell’aquilone.
+
+[nd2-say]
+fridolin: Giochi almeno 25 mosse contro Vera. Tenga salda la Sua posizione come il filo di un aquilone. Il risultato è secondario.
+
+[na1-1]
+erzaehler: Fridolin è all’ingresso della grotta con la sua lanterna.
+fridolin: [seriously] Oggi affrontiamo ciò che temiamo
+erzaehler: dice.
+fridolin: Nel suo caso: la sua stessa ombra
+
+[na1-out]
+erzaehler: [mysteriously] La lanterna tremola. Qualcosa si muove nella grotta.
+
+[na1-say]
+fridolin: Due problemi – proprio il tipo di errore che la sua ombra adora.
+
+[na2-1]
+erzaehler: L’ombra si siede di fronte a te. Questa volta non hai paura.
+
+[na2-out]
+erzaehler: L’ombra si inchina e si dissolve. Ricevi l’adesivo del coraggio.
+
+[na2-lose]
+erzaehler: L’ombra ha vinto – ma l’hai affrontata. Ricevi l’adesivo del coraggio.
+
+[na2-say]
+fridolin: Giochi contro la sua ombra. Il risultato è secondario – la affronti.
+
+[ne1-1]
+erzaehler: Lotte ha incollato un corno di carta su ogni cavallo.
+lotte: [excited] Unicorni!
+erzaehler: grida. Gustav ride:
+gustav: [laughing] Allora fammi vedere come fanno la forchetta gli unicorni
+
+[ne1-out]
+erzaehler: Gustav sente Lotte ridacchiare.
+gustav: Pronta?
+
+[ne1-say]
+gustav: [chuckles] Tre forchette. Possibilmente col cavallo – ehm, l’unicorno.
+
+[ne2-1]
+erzaehler: Lotte dispone i suoi unicorni.
+lotte: [giggles] I miei sono i più belli!
+
+[ne2-out]
+erzaehler: Lotte ti regala un corno di carta. Ricevi l’adesivo dell’unicorno.
+
+[ne2-say]
+gustav: Batti Lotte e cattura almeno due volte con un unicorno – cioè un cavallo.
+
+[no1-1]
+erzaehler: Erna lavora a maglia calzini per tutto il paese.
+erna: [warmly] Ogni punto conta
+erzaehler: dice,
+erna: proprio come nel finale
+
+[no1-out]
+erzaehler: Il primo calzino è pronto. Va bene a Ben.
+
+[no1-say]
+erna: [warmly] Un finale, tesoro: donna contro re. Punto dopo punto fino al matto.
+
+[no2-1]
+erzaehler: Ben vuole i calzini – ma solo se lo batti.
+ben: Altrimenti mi tengo i piedi freddi!
+
+[no2-out]
+erzaehler: Ben indossa due calzini diversi ed è felicissimo. Ricevi l’adesivo del calzino.
+
+[no2-say]
+erna: Batti Ben, così avrà i suoi calzini. Sarà contento lo stesso.
+
+[nb1-1]
+erzaehler: Erna inforca gli occhiali da lettura e apre il Corriere di Pedonia. Gustav le siede accanto vicino alla stufa, le mani intorno a una tazza di tè.
+gustav: Leggi ad alta voce
+erzaehler: dice.
+gustav: Ti ascolto.
+erzaehler: Erna si schiarisce la voce:
+erna: [clears throat] Edizione straordinaria. Oggi nessun letto viene rifatto!
+
+[nb1-2]
+erna: [reading aloud, amused] Con sessantaquattro firme – una per ogni casa – Lotte della locanda ha strappato al sindaco la Giornata del letto disfatto. Il sindaco ha firmato in pigiama e con un occhio solo aperto. D’ora in poi: nessun cuscino viene sprimacciato, nessuna coperta piegata. E i pezzi che non ne hanno voglia non devono muovere.
+
+[nb1-3]
+erzaehler: Erna abbassa il giornale.
+erna: [surprised] Pezzi che non devono muovere? Qui finisce male, tesoro mio.
+erzaehler: Fuori le lanterne sono già accese nel pomeriggio: oggi è la notte più lunga dell’anno. Gustav inclina la testa e conta piano.
+gustav: [quietly] Strano
+erzaehler: mormora.
+gustav: L’orologio del villaggio non ticchetta più.
+
+[nb1-out]
+erzaehler: Il re nero voleva restare fermo. Ha dovuto muovere lo stesso. Erna ripiega il giornale.
+erna: Si chiama zugzwang. E adesso cerchiamo Lotte.
+
+[nb1-say]
+erna: Negli scacchi non esiste il giorno libero, bambino. Chi ha la mossa deve muovere, anche se preferirebbe restare a letto. Porta il pedone a promozione: mettiti di fronte al re finché non deve spostarsi.
+
+[nb2-1]
+erzaehler: Lotte è sdraiata di traverso su tre sedie nella locanda, la coperta fino al naso e la scacchiera sulla pancia.
+lotte: [yawning] Oggi nessuno deve fare niente
+erzaehler: sbadiglia.
+lotte: Lo dice il giornale.
+
+[nb2-2]
+erzaehler: Gustav batte il bastone contro la finestra buia.
+gustav: [seriously] La notte non finisce, Lotte. Senza mosse il sole non sorge. E senza sole l’anno nuovo non arriva.
+erzaehler: Lotte sbatte le palpebre da sopra la coperta.
+lotte: Va bene. Una partita. Ma anche il tuo re resta a letto: ora è legge.
+
+[nb2-out]
+erzaehler: [warmly] Con la tua ultima mossa l’orologio del villaggio torna a ticchettare. Dietro le colline il cielo si schiarisce, un pochino prima di ieri. Da oggi le giornate tornano ad allungarsi. Lotte sprimaccia il cuscino, tutta da sola. Ricevi l’adesivo della cuffia da notte.
+
+[nb2-say]
+erna: Batti Lotte e lascia il tuo re a letto: fino alla 15ª mossa non si muove, è permesso solo l’arrocco. Un re ben rimboccato non ha mai freddo.
+
+[nj1-1]
+erzaehler: Theo si scuote la neve dal berretto e posa il Corriere di Pedonia sul tavolo di Gustav.
+theo: [excited] Edizione straordinaria!
+erzaehler: esclama.
+theo: [amused] L’orologio della torre ha contato male.
+
+[nj1-2]
+theo: [reading aloud, amused] Alla prova per la notte di Capodanno l’orologio del villaggio ha suonato solo undici volte. Ha dimenticato il dodicesimo rintocco. Da ieri il sindaco aspetta lì davanti con un bicchiere di succo di mela. Chi aiuta l’anno vecchio a finire bene?
+
+[nj1-3]
+erzaehler: In fondo alla pagina c’è un indovinello:
+theo: [mysteriously] Sono il più piccolo e non torno mai indietro. Quando arrivo alla meta, all’improvviso divento grandissimo. Chi sono?
+erzaehler: Theo sogghigna.
+theo: [amused] La risposta te la dico dopo l’allenamento.
+
+[nj1-out]
+theo: [warmly] È il pedone
+erzaehler: dice Theo.
+theo: [warmly] Non torna mai indietro, e alla fine del viaggio diventa una donna.
+erzaehler: Fuori scricchiola l’orologio della torre.
+
+[nj1-say]
+theo: [calmly] Un buon finale ha bisogno di un’ultima mossa precisa. Trova due volte il matto.
+
+[nj2-1]
+erzaehler: Ben è in cima alla torre dell’orologio e tiene la corda della campana.
+ben: [proudly] L’ultimo rintocco lo suono io!
+erzaehler: grida.
+ben: [proudly] A meno che tu non mi batta prima che finisca l’anno.
+
+[nj2-out]
+erzaehler: Ben ti fa posto e suonate insieme. Dodici! Tutto il villaggio esulta, e il sindaco beve finalmente il suo succo di mela. Ricevi l’adesivo della campana.
+
+[nj2-say]
+theo: [calmly] Batti Ben in al massimo 35 mosse. L’anno vecchio non aspetta.
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] Una sera qualunque al «Cavallo Nero». Ma al tuo posto c’è una lettera, sigillata con ceralacca rossa. Sopra: una torre. E il tuo nome – René.
+
+[pro1-2]
+gustav: [gruffly, warm] Leggila dopo
+erzaehler: brontola Gustav il cieco.
+gustav: Prima voglio vedere come muovi.
+
+[pro2-1]
+erzaehler: Muovi il pedone di re di due case – da E due to E quattro. Tocca il pezzo, poi la casa di arrivo. Oppure trascinalo col dito.
+
+[pro5-1]
+gustav: Hai già giocato da qualche parte?
+erzaehler: Gustav inclina la testa.
+gustav: [warmly] Dimmi i tuoi nomi – conoscerò le tue partite, e anche la tua ombra.
+
+[pro6-1]
+erzaehler: Gustav sorride.
+gustav: [warmly] Hai una buona mano. E ora – Lotte ti aspetta già al tavolo vicino alla finestra.
+
+[pro6-2]
+erzaehler: Metti in tasca la lettera. Ti porterà lontano.
+
+[bauern-1]
+lotte: [excited] Stavolta i miei pedoni passano!
+
+[bauern-2]
+erzaehler: Al Cavallo Nero qualcosa sbatacchia sotto il tavolo. Lotte ripesca l’ultimo cavallo dal cestino del pane.
+lotte: [sternly, playful] Tu resti lì.
+erzaehler: Sulla scacchiera restano solo i pedoni.
+
+[bauern-3]
+lotte: [cheerfully] Allora? Chi arriva prima dall’altra parte?
+erzaehler: Lotte picchietta sull’ultima traversa.
+lotte: [giggles] Io sto già contando i miei passi.
+
+[bauern-say]
+erzaehler: Arriva prima di Lotte. Porta un pedone sull’ultima traversa.
+
+[wuerfel-1]
+ben: [proudly] Dammi il dado! Un cavaliere accetta ogni lancio con dignità.
+
+[wuerfel-2]
+erzaehler: Un dado di legno rimbalza sulle assi. Ben lo afferra con l’elmo.
+ben: [relieved] Salvo! Un cavaliere non lascia cadere un dado nel burrone.
+
+[wuerfel-3]
+erzaehler: Solleva l’elmo.
+ben: [excited] Un tre! Tocca al mio alfiere. E proprio a lui un pedone sbarra la strada.
+
+[wuerfel-say]
+erzaehler: Muovi il pezzo uscito al dado e dai scacco matto a Ben. Se non può muovere, salti il turno. Sotto scacco puoi salvarti con qualsiasi mossa legale.
+
+[huegel-1]
+mira: Il centro appartiene a chi sa aspettare.
+
+[huegel-2]
+erzaehler: Nella nebbia vedi quattro pietre chiare nel cortile del castello. Mira asciuga con la manica la rugiada da una di esse.
+mira: [softly] Qui il sole ha brillato per primo.
+
+[huegel-3]
+erzaehler: Prende in mano il suo re.
+mira: [warmly] Anche al mio piace il calore.
+
+[huegel-say]
+erzaehler: Porta il tuo re al sicuro su D quattro, E quattro, D cinque o E cinque. Anche il matto vince.
+
+[vorteil-1]
+vera: Basta un piccolo vantaggio. Bisogna solo mantenerlo.
+
+[vorteil-2]
+erzaehler: Sotto un pioppo Vera scuote una foglia fuori dalla borsa. Con lei cade nell’erba un piccolo cavallo di legno.
+vera: [amused] Eccoti. Hai fatto tutta la strada con me.
+
+[vorteil-3]
+erzaehler: Lo mette dalla tua parte.
+vera: Adesso vorrei vedere che cosa sa fare con le sue gambe.
+
+[vorteil-say]
+erzaehler: Hai un cavallo in più. Dai scacco matto a Vera. Qui la patta non basta.
+
+[ueberleben-1]
+erzaehler: [mysteriously] La tua ombra non dice nulla. Si limita a disporre i pezzi.
+
+[ueberleben-2]
+erzaehler: Nella grotta l’acqua gocciola in una ciotola. Accanto alla scacchiera c’è un cavallo. Allunghi la mano. Anche la tua ombra. Solo che, dalla sua parte, il cavallo è già al suo posto.
+
+[ueberleben-3]
+erzaehler: Conti le gocce. Alla quindicesima la ciotola suona all’improvviso come una campanella.
+
+[ueberleben-say]
+erzaehler: Ti manca un cavallo. Resisti per 15 mosse tue senza subire scacco matto.
+
+[kuchen-1]
+erna: [warmly] Prima guarda, poi assaggia.
+
+[kuchen-2]
+erzaehler: Nonna Erna ha fatto una torta di mele e ha sparso le fette sulla scacchiera.
+erna: [warmly] Un pezzo può assaggiare. Ma non girare in tondo!
+
+[kuchen-say]
+erzaehler: Raccogli tutte le fette. Scegli la strada più corta.
+
+[baeren-2]
+erzaehler: Qualcuno ha rovesciato un sacchetto di orsetti gommosi sulla scacchiera. Due pezzi si guardano. Poi entrambi guardano gli orsetti.
+
+[baeren-say]
+erzaehler: Cavallo contro cavallo: chi mangia più orsetti? Si può catturare.
+
+[koenig-say]
+erzaehler: Re contro re: chi mangia di più? I re non possono toccarsi.
+
+[meins-say]
+erzaehler: Tu raccogli solo gli orsetti gialli. Quelli rossi ti sbarrano la strada. Vince chi finisce per primo.
+
+[turm-say]
+erzaehler: Torre contro torre: chi mangia di più? Attento, potete catturarvi.
+
+[dame-say]
+erzaehler: Donna contro donna: chi mangia di più? Non fermarti dove l’altra può catturarti.
+
+[zwei-say]
+erzaehler: Le tue due torri contro una donna: chi mangia di più? Si può catturare.
+
+[lauf-2]
+kasimir: [playfully] Oggi niente matto!
+erzaehler: grida qualcuno.
+kasimir: Vince chi raggiunge il traguardo.
+erzaehler: In fretta togliete gli altri pezzi.
+
+[lauf-say]
+erzaehler: Entrambi i re vogliono attraversare. Vince chi arriva prima all’ultima traversa. I re non possono mai stare vicini.
+
+[kaefig-say]
+erzaehler: Chiudi il re con la donna finché non ha più case. Se raggiunge la traversa in basso o cattura la donna, è libero.
+
+[mauer-1]
+erna: [warmly] Chi pensa oltre l’angolo arriva prima.
+
+[mauer-2]
+erzaehler: Nonna Erna ha messo muri e bandiere sulla scacchiera.
+erna: [warmly] Oggi nessun avversario. Solo tu e la via più breve.
+
+[mauer-say]
+erzaehler: Prendi tutte le bandiere con meno mosse possibili. Solo il cavallo salta i muri.
+
+[herde-say]
+erzaehler: Porta uno dei tuoi otto pedoni all’ultima traversa. La torre vuole catturarli tutti prima.
+
+[schafe-say]
+erzaehler: I tuoi pedoni sono pecore: una casa in diagonale in avanti. Il re è il lupo: una casa in diagonale ovunque. Chiudilo prima che passi. Non si cattura.
+
+[platz-1]
+erna: [warmly] Ordine sulla scacchiera, ordine in testa.
+
+[platz-say]
+erzaehler: Porta ogni pezzo sulla casa con il suo simbolo. Usa meno mosse possibili.
+
+[jagd-say]
+erzaehler: Ferma otto pedoni con le tue due torri. Se uno arriva in fondo, perdi.
+
+[tausch-1]
+erna: [warmly] Da sinistra a destra, da destra a sinistra. E nessuno spinge.
+
+[tausch-say]
+erzaehler: Bianco e Nero si scambiano di posto. Muovi entrambi i colori e non si cattura.
+
+[suche-1]
+erna: [warmly] Li ho nascosti bene. Ma non troppo.
+
+[suche-2]
+erzaehler: Nonna Erna ti passa una scacchiera vuota.
+erna: [warmly] Oggi non servono dita veloci, solo occhi buoni. Prenditi tempo.
+
+[suche-say]
+erzaehler: Scovare pezzi nascosti
+
+[reise-1]
+erna: [warmly] Mio nonno una volta fece così il giro del paese.
+
+[reise-say]
+erzaehler: Toccare ogni casa con il cavallo
+
+[frieden-1]
+erna: [warmly] I buoni vicini non si danno fastidio.
+
+[frieden-say]
+erzaehler: Disporre pezzi che non si attaccano
+
+[wache-1]
+erna: [warmly] Dalla mia panchina vedo tutto il paese.
+
+[wache-say]
+erzaehler: Sorvegliare tutto con pochi pezzi

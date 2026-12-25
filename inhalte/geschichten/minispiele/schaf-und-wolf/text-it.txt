@@ -1,0 +1,11 @@
+TITEL
+Pecore e lupo
+
+GEGNER ZUR BEGRÜSSUNG
+Auuu! Oggi il lupo sono io.
+
+REGEL
+I tuoi pedoni sono pecore: una casa in diagonale in avanti. Il re è il lupo: una casa in diagonale ovunque. Chiudilo prima che passi. Non si cattura.
+
+TIPP
+Tieni le pecore in fila. Ogni varco aiuta il lupo.

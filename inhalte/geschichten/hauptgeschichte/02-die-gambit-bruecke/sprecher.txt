@@ -1,0 +1,48 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[bru1-1]
+erzaehler: Der Wald ist dichter, als er vom Dorf aus aussah. Nach einem halben Tag endet der Weg abrupt an einer Schlucht. Eine alte Holzbrücke schwankt im Wind. Davor steht ein Junge mit struppigen blonden Haaren, roter Weste und einem Holzschwert über der Schulter.
+
+[bru1-2]
+ben: [shouting playfully] Halt!
+erzaehler: ruft er.
+ben: [proudly] Ich bin Ben, und das ist meine Brücke. Wer rüber will, muss meinen Angriff überstehen.
+erzaehler: Er grinst.
+ben: Bisher hat das keiner.
+
+[bru1-3]
+erzaehler: Du greifst in die Tasche. Neben Gustavs Bauern knistert ein Zettel, den Erna dir heimlich eingesteckt hat:
+erna: [warmly] Wer stürmisch angreift, lässt hinten die Tür offen. Erst verteidigen, Kind. Dann zurückschlagen.
+
+[bru1-4]
+erzaehler: Ben hat dich beobachtet.
+ben: Was hast du da? Einen Glücksbringer?
+erzaehler: Du steckst den Bauern schnell weg. „Nur einen Bauern.“ –
+ben: [dismissively] Bauern,
+erzaehler: sagt Ben verächtlich,
+ben: opfere ich zum Frühstück.
+
+[bru1-out]
+erzaehler: Ben wirbelt sein Holzschwert herum.
+ben: [impressed] Du hast geübt? Gut. Dann wird’s wenigstens spannend.
+
+[bru1-say]
+erna: [warmly] Zwei Rätsel, mein Schatz. Ben droht gern – und er verschenkt gern. Wer beides sieht, fällt nicht von der Brücke.
+
+[bru2-1]
+erzaehler: Ben stellt ein Brett mitten auf die Planken. Unter euch rauscht der Fluss.
+ben: [proudly] Ich opfere, was ich will,
+erzaehler: sagt er.
+ben: Bauern, Springer, egal. Hauptsache, dein König wackelt.
+
+[bru2-2]
+erzaehler: Die Brücke schaukelt bei jedem seiner Züge ein wenig mehr. Du spürst den Holzbauern durch den Stoff an deinem Bein. Erste Regel: Figuren raus. Zweite Regel: König in Sicherheit.
+
+[bru2-out]
+erzaehler: Ben sitzt auf den Planken und lacht.
+ben: [laughing] Du hast meinen Angriff einfach ausgehalten! Respekt.
+erzaehler: Er pfeift durch die Finger, und von der anderen Seite der Schlucht antwortet ein Pfiff.
+ben: Das war Theo, unten im Tal. Er trainiert alle, die zu Miras Festung wollen. Sag ihm, Ben schickt dich – dann musst du nicht erst beweisen, dass du was kannst.
+
+[bru2-say]
+erna: [mischievously] Nimm seine Geschenke an, wenn sie nichts kosten – und dann mach die Tür zu.

@@ -1,0 +1,11 @@
+TITEL
+Ovelhas e lobo
+
+GEGNER ZUR BEGRÜSSUNG
+Auuu! Hoje sou eu o lobo.
+
+REGEL
+Os teus peões são ovelhas: uma casa na diagonal para a frente. O rei é o lobo: uma casa na diagonal em qualquer direção. Prende-o antes que passe. Não há capturas.
+
+TIPP
+Mantém as ovelhas em linha. Cada espaço ajuda o lobo.

@@ -1,0 +1,65 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[turm1-1]
+erzaehler: [with awe] Der Turm ist höher, als Gustav erzählt hat. Schwarzer Stein, kein Fenster auf den ersten hundert Metern. Vor dem Tor steht eine Frau im dunkelblauen Mantel, silberne Brosche am Kragen.
+
+[turm1-2]
+irina: Irina,
+erzaehler: sagt sie. Sie hält dir den Brief hin. Die Schrift ist krakelig, wie von jemandem, der nicht sieht, was er schreibt.
+irina: [coolly] Von Gustav,
+erzaehler: sagt Irina.
+irina: Er kam vor einer Woche an. Er schreibt, ein Kind aus Bauernhain trägt seinen Bauern. [quietly] Und dass ich es diesmal besser machen soll als damals bei ihm.
+
+[turm1-3]
+erzaehler: Du starrst sie an. Irina verzieht keine Miene.
+irina: [coolly] Schau nicht so. Hier oben gehen die Uhren anders. Gustav ist alt geworden. Ich nicht. [pause] Ich war seine Trainerin. Er war gut. Er hat im Endspiel gegen Turmalin einen einzigen Bauern hängen lassen – [quietly] und ist nie wieder hier heraufgekommen.
+
+[turm1-4]
+irina: [firmly] Turmalin verliert nicht im Mittelspiel. Er verliert, wenn überhaupt, im Endspiel. Also lernst du Endspiele.
+erzaehler: Sie dreht sich um und geht die Treppe hinauf. Auf jedem Absatz steht ein Brett mit nur wenigen Figuren.
+
+[turm1-out]
+erzaehler: Irina sieht auf das letzte Brett. Für einen Moment glaubst du, sie lächelt.
+irina: Morgen,
+erzaehler: sagt sie.
+irina: Schlaf. [softly] Und nimm den Bauern mit nach oben.
+
+[turm1-say]
+irina: [sternly] Lucena. Einmal. Sauber. Wer die Brücke nicht bauen kann, kommt nicht nach oben.
+
+[turm2-1]
+erzaehler: [quietly, solemn] Ganz oben im Turm ist es still. Ein einziger Raum, ein einziges Brett, und dahinter eine Gestalt in nachtblauer Kapuzenrobe. Am Finger ein Ring mit dunkelrotem Stein.
+
+[turm2-2]
+erzaehler: Du stellst Gustavs Holzbauern neben das Brett. Turmalin sieht ihn lange an.
+turmalin: [softly, solemn] Die Kerbe,
+erzaehler: sagt er leise.
+turmalin: Die hat er sich damals mit dem Fingernagel gemacht, während er nachgedacht hat. Vierzig Jahre.
+
+[turm2-3]
+turmalin: Du bist weit gekommen,
+erzaehler: sagt Turmalin. Seine Stimme ist ruhig, fast freundlich.
+turmalin: Von Bauernhain bis hierher. Das haben nicht viele geschafft.
+erzaehler: Irina stellt die Uhr auf den Tisch. Fünfzehn Minuten.
+
+[turm2-4]
+erzaehler: Alles um dich herum wird dunkel und still – nur das Brett bleibt.
+turmalin: [calmly, solemn] Du musst nicht gewinnen,
+erzaehler: sagt Turmalin.
+turmalin: Du musst nur alles zeigen, was du gelernt hast. Und keinen Bauern hängen lassen.
+
+[turm2-out]
+erzaehler: Turmalin legt den König sanft aufs Brett. Lange sagt niemand etwas. Dann nimmt er Gustavs Bauern, dreht ihn zwischen den Fingern und gibt ihn dir zurück.
+turmalin: [softly, solemn] Bring ihn heim. Sag ihm, es ist zu Ende gespielt.
+erzaehler: Den Ring legt er daneben.
+turmalin: [softly] Der Turm gehört jetzt auch dir.
+
+[turm2-lose]
+erzaehler: Turmalin setzt matt, ruhig wie immer. Aber er steht auf und verbeugt sich – vor dir und vor dem kleinen Holzbauern.
+turmalin: [respectfully] Du hast keinen hängen lassen, den man nicht verteidigen konnte. Komm wieder, wann immer du willst – die Tür bleibt offen.
+erzaehler: Irina legt dir die Hand auf die Schulter.
+irina: [softly] Gut gespielt,
+erzaehler: sagt sie. Es ist das erste Mal.
+
+[turm2-say]
+irina: Spiel. [quietly] Jeder Zug zählt.

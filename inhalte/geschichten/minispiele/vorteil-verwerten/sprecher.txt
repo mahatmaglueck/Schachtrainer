@@ -1,0 +1,15 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[vorteil-1]
+vera: Ein kleiner Vorteil reicht. Man muss ihn nur behalten.
+
+[vorteil-2]
+erzaehler: Unter einer Pappel schüttelt Vera ein Blatt aus ihrer Tasche. Ein kleiner Holzspringer fällt mit ins Gras.
+vera: [amused] Da bist du ja. Du bist den ganzen Weg mitgefahren.
+
+[vorteil-3]
+erzaehler: Sie stellt ihn auf deine Seite.
+vera: Jetzt würde ich gern sehen, was er auf eigenen Beinen kann.
+
+[vorteil-say]
+erzaehler: Du hast einen Springer mehr. Setz Vera matt. Ein Remis reicht hier nicht.

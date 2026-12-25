@@ -1,0 +1,32 @@
+TITEL
+Sobrevivir
+
+ORT
+Cueva al pie de las montañas Brumosas
+
+GEGNER ZUR BEGRÜSSUNG
+Tu sombra no dice nada. Solo coloca las piezas.
+
+EINLEITUNG
+En la cueva, el agua gotea en un cuenco. Junto al tablero hay un caballo. Alargas la mano hacia él. Tu sombra también. Solo que, en su lado, el caballo ya está colocado.
+
+Cuentas las gotas. En la decimoquinta, el cuenco suena de pronto como una campanita.
+
+AUFTRAG
+Te falta un caballo. Aguanta 15 jugadas tuyas sin recibir mate.
+
+REGEL
+Te falta un caballo. Aguanta 15 jugadas propias sin recibir mate y lo habrás superado.
+
+TIPP
+Antes de cada jugada, mira dónde podría darte jaque tu sombra a continuación.
+
+WEITERE TIPPS
+Defender significa: rey a salvo, piezas protegidas, sin agujeros.
+
+Cambia donde puedas: cada pieza cambiada le quita fuerza al ataque.
+
+Tras cada jugada rival pregúntate: ¿qué amenaza ahora?
+
+LERNZIEL
+Defender, detectar amenazas

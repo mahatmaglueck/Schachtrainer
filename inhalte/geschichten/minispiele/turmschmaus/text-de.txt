@@ -1,0 +1,11 @@
+TITEL
+Turmschmaus
+
+GEGNER ZUR BEGRÜSSUNG
+Mein Turm fürchtet nichts, nur einen leeren Magen!
+
+REGEL
+Turm gegen Turm: Wer nascht mehr? Pass auf, ihr dürft euch schlagen.
+
+TIPP
+Schau vor jedem Zug die ganze Reihe und die ganze Linie entlang.

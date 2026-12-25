@@ -1,0 +1,45 @@
+TITEL
+Giornata mondiale degli scacchi
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Visita dalla torre
+
+GESCHICHTE
+Nella Giornata mondiale degli scacchi una carrozza si ferma davanti alla locanda. Ne scende Turmalin, il maestro della torre nera. «Una volta all’anno», dice, «gioco contro chiunque abbia il coraggio». Irina è già al tuo fianco.
+
+AUFTRAG
+Due matti in due per scaldarsi. Contro Turmalin serve la testa lucida.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+Irina annuisce una volta. Basta così.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La simultanea del paese
+
+GESCHICHTE
+Turmalin gioca su dodici scacchiere contemporaneamente. Alla tua si ferma un po’ di più.
+
+AUFTRAG
+Gioca contro Turmalin. Non devi vincere – ma dai tutto.
+
+DANACH
+Turmalin ti stringe la mano. «All’anno prossimo». Ricevi l’adesivo della Giornata mondiale degli scacchi.
+
+DANACH BEI NIEDERLAGE
+Turmalin ti stringe comunque la mano. «Hai avuto coraggio. All’anno prossimo». Ricevi l’adesivo della Giornata mondiale degli scacchi.
+
+GEGNER AM ANFANG
+Nella Giornata mondiale degli scacchi tutti giocano contro tutti. Anche contro di me.
+
+GEGNER GEWINNT
+Ben giocato. Di nuovo l’anno prossimo?
+
+GEGNER VERLIERT
+Notevole. Davvero notevole.

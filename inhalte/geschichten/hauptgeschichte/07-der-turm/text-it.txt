@@ -1,0 +1,66 @@
+TITEL
+La torre
+
+AKT
+Atto III
+
+ORT
+la torre
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Irina di ferro
+
+GESCHICHTE
+La torre è più alta di quanto dicesse Gustav. Pietra nera, nessuna finestra per i primi cento metri. Al portone c’è una donna in cappotto blu scuro, con una spilla d’argento al colletto.
+
+«Irina», dice. Ti porge la lettera. La grafia è sbilenca, come quella di chi non vede ciò che scrive. «Da Gustav», dice Irina. «È arrivata una settimana fa. Scrive che un ragazzo di Pedonia porta il suo pedone. E che questa volta devo fare meglio di quanto ho fatto con lui.»
+
+La fissi. Irina non muove un muscolo. «Non guardarmi così. Quassù il tempo scorre in un altro modo. Gustav è invecchiato. Io no. Ero la sua allenatrice. Era bravo. Nel finale contro Turmalin lasciò in presa un solo pedone – e non salì mai più quassù.»
+
+«Turmalin non perde nel mediogioco. Se perde, perde nel finale. Quindi tu impari i finali.» Si volta e sale le scale. A ogni pianerottolo c’è una scacchiera con pochi pezzi.
+
+AUFTRAG
+Lucena. Una volta. Pulita. Chi non sa costruire il ponte non arriva in cima.
+
+KNOPF
+Alla posizione di Lucena
+
+DANACH
+Irina guarda l’ultima scacchiera. Per un attimo ti sembra che sorrida. «Domani», dice. «Dormi. E porta il pedone con te lassù.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La prova finale
+
+GESCHICHTE
+In cima alla torre c’è silenzio. Una sola stanza, una sola scacchiera e, dietro, una figura in una veste col cappuccio blu notte. A un dito un anello con una pietra rosso scuro.
+
+Posi il pedone di legno di Gustav accanto alla scacchiera. Turmalin lo guarda a lungo. «La tacca», dice piano. «L’ha fatta allora con l’unghia del pollice, mentre pensava. Quarant’anni.»
+
+«Hai fatto molta strada, {n}», dice Turmalin. La sua voce è calma, quasi gentile. «Da Pedonia fin qui. Non in molti ci sono riusciti.» Irina mette l’orologio sul tavolo. Quindici minuti.
+
+Tutto intorno a te diventa buio e silenzioso – resta solo la scacchiera. «Non devi vincere», dice Turmalin. «Devi solo mostrare tutto ciò che hai imparato. E non lasciare in presa nessun pedone.»
+
+AUFTRAG
+Gioca. Ogni mossa conta.
+
+DANACH
+Turmalin adagia piano il suo re sulla scacchiera. A lungo nessuno parla. Poi prende il pedone di Gustav, lo gira tra le dita e te lo restituisce. «Riportalo a casa. Digli che è stato giocato fino in fondo.» Gli posa accanto l’anello. «Ora la torre appartiene anche a te.»
+
+DANACH BEI NIEDERLAGE
+Turmalin dà matto, calmo come sempre. Ma si alza e si inchina – davanti a te e al piccolo pedone di legno. «Non hai lasciato in presa niente che si potesse difendere. Torna quando vuoi – la porta resta aperta.» Irina ti posa una mano sulla spalla. «Ben giocato», dice. È la prima volta.
+
+BELOHNUNG
+Maestro
+
+GEGNER AM ANFANG
+Sei arrivato lontano, {n}. Mostrami tutto ciò che hai imparato.
+
+GEGNER GEWINNT
+Hai lottato. Torna – la porta resta aperta.
+
+GEGNER VERLIERT
+Ora la torre appartiene anche a te.

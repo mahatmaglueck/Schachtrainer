@@ -1,0 +1,11 @@
+TITEL
+Wszyscy na miejsca
+
+GEGNER ZUR BEGRÜSSUNG
+Porządek na szachownicy, porządek w głowie.
+
+REGEL
+Zaprowadź każdą figurę na pole z jej znakiem. Zrób jak najmniej ruchów.
+
+TIPP
+Czasem jakaś figura musi najpierw ustąpić.

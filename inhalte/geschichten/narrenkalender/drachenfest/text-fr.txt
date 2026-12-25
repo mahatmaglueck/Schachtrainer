@@ -1,0 +1,49 @@
+TITEL
+Fête des cerfs-volants
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La ficelle cassée
+
+GESCHICHTE
+Le vent d’automne balaie des feuilles jaunes sur le long chemin. Fridolin retient son monocle et lit le journal en marchant.
+
+« Édition spéciale », murmure-t-il. « À la fête des cerfs-volants, une ficelle a cassé. Le cerf-volant du maire a survolé trois villages et a été aperçu pour la dernière fois au sommet d’une tour. La leçon : tout tient à la ficelle. »
+
+« Et voici une devinette », dit-il. « Je ne marche qu’en diagonale et ne vois toute ma vie qu’une seule couleur. Mon frère ne voit que l’autre. Qui suis-je ? » Il replie le journal. « Vous aurez la réponse après le travail. »
+
+AUFTRAG
+Une pièce clouée est comme un cerf-volant au bout de sa ficelle. Trouvez deux clouages.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+Fridolin hoche la tête. « Exact. C’est le fou. Sur la bonne diagonale, c’est lui qui tient la ficelle. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Le cerf-volant rouge
+
+GESCHICHTE
+Sur la colline, Vera fait voler un cerf-volant rouge. Elle n’est pas pressée. « Le vent tiendra tout l’après-midi », dit-elle. « On joue jusqu’à ce qu’il tombe ? »
+
+AUFTRAG
+Jouez au moins 25 coups contre Vera. Tenez votre position aussi fermement qu’une ficelle de cerf-volant. Le résultat est secondaire.
+
+REGEL
+Jouer au moins 25 coups.
+
+DANACH
+Le vent tombe, et le cerf-volant rouge se pose doucement à tes pieds. Vera te l’offre. Tu reçois l’autocollant du cerf-volant.
+
+GEGNER AM ANFANG
+Le vent est bon. Commençons.
+
+GEGNER GEWINNT
+Ta ficelle a cassé. Ça arrive.
+
+GEGNER VERLIERT
+Tu n’as pas lâché la ficelle. C’est beau.

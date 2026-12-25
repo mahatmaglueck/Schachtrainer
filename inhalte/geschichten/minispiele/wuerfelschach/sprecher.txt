@@ -1,0 +1,15 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[wuerfel-1]
+ben: [proudly] Würfel her! Ein Ritter nimmt jeden Wurf mit Würde.
+
+[wuerfel-2]
+erzaehler: Ein Holzwürfel hüpft über die Planken. Ben fängt ihn mit dem Helm auf.
+ben: [relieved] Gerettet! Ein Ritter lässt doch keinen Würfel in die Schlucht fallen.
+
+[wuerfel-3]
+erzaehler: Er hebt den Helm.
+ben: [excited] Eine Drei! Mein Läufer ist dran. [disappointed] Und ausgerechnet dem steht ein Bauer im Weg.
+
+[wuerfel-say]
+erzaehler: Zieh die gewürfelte Figur und setz Ben matt. Kann sie nicht ziehen, setzt du aus. Im Schach darfst du dich mit jedem legalen Zug retten.

@@ -1,0 +1,14 @@
+TITEL
+Ernas Apfelkuchen
+
+GEGNER ZUR BEGRÜSSUNG
+Erst schauen, dann naschen.
+
+EINLEITUNG
+Oma Erna hat Apfelkuchen gebacken und die Stücke auf dem Brett verteilt. „Eine Figur darf naschen, {n}. Aber lauf nicht im Kreis!“
+
+REGEL
+Hol alle Kuchenstücke. Nimm den kürzesten Weg.
+
+TIPP
+Such zuerst ein Stück, von dem aus du gleich das nächste erreichst.

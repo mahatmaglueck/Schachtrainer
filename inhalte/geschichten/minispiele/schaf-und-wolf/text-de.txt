@@ -1,0 +1,11 @@
+TITEL
+Schaf und Wolf
+
+GEGNER ZUR BEGRÜSSUNG
+Auuuh! Heute bin ich der Wolf.
+
+REGEL
+Deine Bauern sind Schafe: ein Feld schräg nach vorn. Der König ist der Wolf: ein Feld schräg in jede Richtung. Sperre ihn ein, bevor er vorbei ist. Geschlagen wird nicht.
+
+TIPP
+Halte die Schafe in einer Reihe. Jede Lücke hilft dem Wolf.

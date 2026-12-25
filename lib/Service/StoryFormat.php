@@ -6,7 +6,7 @@ namespace OCA\Schachtrainer\Service;
 
 /**
  * Was eine nachgeladene Geschichte enthalten darf: Texte, Bilder, Aufnahmen und Angaben aus festen Listen. Nie Programm.
- * Alles andere fällt weg, und fehlt etwas Nötiges, gilt die ganze Geschichte nicht. Beschreibung: geschichten/README.md
+ * Alles andere fällt weg, und fehlt etwas Nötiges, gilt die ganze Geschichte nicht. Beschreibung: inhalte/ANLEITUNG.txt
  */
 final class StoryFormat {
 	/** Nach dieser Stufe richtet sich ein Paket. Steht im Verzeichnis eine höhere, braucht die Geschichte ein App-Update. */

@@ -1,0 +1,59 @@
+TITEL
+The Gambit Bridge
+
+AKT
+Act II
+
+ORT
+the bridge
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The keeper of the bridge
+
+GESCHICHTE
+The forest is thicker than it looked from the village. After half a day the path ends abruptly at a gorge. An old wooden bridge sways in the wind. In front of it stands a boy with tousled blond hair, a red waistcoat and a wooden sword over his shoulder.
+
+“Halt!” he shouts. “I’m Ben, and this is my bridge. Whoever wants to cross must survive my attack.” He grins. “So far nobody has.”
+
+You reach into your pocket. Next to Gustav’s pawn rustles a note that Erna slipped in secretly: “Whoever attacks wildly leaves the back door open. Defend first, child. Then strike back.”
+
+Ben has been watching you. “What’s that? A lucky charm?” You quickly put the pawn away. “Just a pawn.” – “Pawns,” Ben says scornfully, “I sacrifice for breakfast.”
+
+AUFTRAG
+Two puzzles, dear. Ben loves threats – and he loves giving things away. See both and you won’t fall off the bridge.
+
+KNOPF
+Solve two puzzles
+
+DANACH
+Ben twirls his wooden sword. “You’ve been practising? Good. At least it’ll be exciting.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Storming the bridge
+
+GESCHICHTE
+Ben sets a board down in the middle of the planks. The river roars below you. “I sacrifice whatever I like,” he says. “Pawns, knights, whatever. As long as your king wobbles.”
+
+The bridge sways a little more with each of his moves. You feel the wooden pawn through the cloth against your leg. First rule: pieces out. Second rule: king to safety.
+
+AUFTRAG
+Accept his gifts if they cost nothing – and then shut the door.
+
+DANACH
+Ben sits on the planks and laughs. “You just withstood my attack! Respect.” He whistles through his fingers, and a whistle answers from the other side of the gorge. “That was Theo, down in the valley. He trains everyone who wants to reach Mira’s fortress. Tell him Ben sent you – then you won’t have to prove yourself first.”
+
+BELOHNUNG
+Bridge Crosser
+
+GEGNER AM ANFANG
+Halt! Only those who survive my attack may cross my bridge!
+
+GEGNER GEWINNT
+And off the bridge you go! Maybe next time.
+
+GEGNER VERLIERT
+You just withstood my attack?! Fine – cross.

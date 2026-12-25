@@ -1,0 +1,7 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[baeren-2]
+erzaehler: Jemand hat eine Tüte Gummibärchen über das Brett gekippt. Zwei Figuren schauen sich an. Dann schauen beide auf die Bärchen.
+
+[baeren-say]
+erzaehler: Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.

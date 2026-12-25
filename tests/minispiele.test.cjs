@@ -5,6 +5,8 @@ const R=path.join(__dirname,'..');
 const ctx={console,Math,JSON,performance,setTimeout,EXTM:[],extG(){},extTap(){},extCard(){},$:()=>({onclick:null}),hjOverview(){},hjRenderCh(){},oTab(){},stT:a=>a[0],HJ:{s:{}},HCH:[{id:'dorf'},{id:'bruecke'},{id:'festung'}],CHARS:[]};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(R+'/src/vendor/chess.js','utf8').replace(/^export\s+/m,'')+'\nthis.Chess=Chess;',ctx);
+// Titel, Regeln und Einleitungen kommen aus inhalte/geschichten/minispiele, src/build.py legt sie ins Programm
+vm.runInContext(/^const GESCHICHTEN=.*$/m.exec(fs.readFileSync(R+'/js/st-app.js','utf8'))[0],ctx);
 vm.runInContext(fs.readFileSync(R+'/src/app/42c-naschen.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/42d-rennen.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/42e-knobeln.js','utf8')+'\n'+fs.readFileSync(R+'/src/app/43-minispiele.js','utf8')+'\nObject.assign(this,{KN,KN_STEPS,knSet,knGame,knTour,reIn,RE,RE_STEPS,RE_LAUF,reGame,reSet,rePar,reTable,NA,NA_SOLO,naGame,naSet,naPar,naBot,naKey,naSq,naStars,MG,mgMoves,mgResult,mgPass,mgBotMove,mgLadder});',ctx);
 const {Chess,MG,mgMoves,mgResult,mgPass,mgBotMove}=ctx;
 test('Bauernlauf: Start hat 16 Züge, Umwandlung gewinnt',()=>{

@@ -1,0 +1,34 @@
+TITEL
+Carrera de peones
+
+ORT
+Peonilla
+
+GEGNER ZUR BEGRÜSSUNG
+¡Esta vez mis peones pasan!
+
+EINLEITUNG
+En El Caballo Negro algo traquetea bajo la mesa. Lotte saca el último caballo de la panera. «Tú te quedas ahí.» En el tablero solo quedan los peones.
+
+«¿Y bien, {n}? ¿Quién llega primero al otro lado?» Lotte da golpecitos en la última fila. «Yo ya estoy contando mis pasos.»
+
+AUFTRAG
+Llega antes que Lotte. Lleva un peón a la última fila.
+
+REGEL
+¡Solo peones! Gana quien lleve primero un peón a la última fila. Quien se quede sin jugadas o pierda todos sus peones, pierde.
+
+TIPP
+Cuenta los pasos hasta la meta. ¿Qué peón tiene el camino libre?
+
+WEITERE TIPPS
+Los peones capturan en diagonal hacia delante. Un peón que ningún peón rival puede detener se llama peón pasado.
+
+Cuenta las jugadas hasta la última fila: quien necesite menos gana la carrera.
+
+Una ruptura suele ayudar: sacrifica un peón para que otro quede libre.
+
+Mantén tus peones juntos: uno al lado del otro se protegen entre sí.
+
+LERNZIEL
+Juego de peones, rupturas, coronación

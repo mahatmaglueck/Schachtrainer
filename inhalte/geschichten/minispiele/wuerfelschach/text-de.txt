@@ -1,0 +1,32 @@
+TITEL
+Würfelschach
+
+ORT
+Gambit-Brücke
+
+GEGNER ZUR BEGRÜSSUNG
+Würfel her! Ein Ritter nimmt jeden Wurf mit Würde.
+
+EINLEITUNG
+Ein Holzwürfel hüpft über die Planken. Ben fängt ihn mit dem Helm auf. „Gerettet! Ein Ritter lässt doch keinen Würfel in die Schlucht fallen.“
+
+Er hebt den Helm. „Eine Drei! Mein Läufer ist dran. Und ausgerechnet dem steht ein Bauer im Weg.“
+
+AUFTRAG
+Zieh die gewürfelte Figur und setz Ben matt. Kann sie nicht ziehen, setzt du aus. Im Schach darfst du dich mit jedem legalen Zug retten.
+
+REGEL
+Vor jedem Zug wird gewürfelt: 1 Bauer, 2 Springer, 3 Läufer, 4 Turm, 5 Dame, 6 König. Du ziehst mit dieser Figur. Geht das nicht, setzt du aus. Im Schach darfst du jede Figur ziehen. Gewonnen wird durch Matt.
+
+TIPP
+Mach früh Platz für Läufer und Dame. Dann kannst du mehr Würfe nutzen.
+
+WEITERE TIPPS
+Öffne früh Linien für Läufer und Dame – sonst verfallen viele Würfe.
+
+Lass keine Figur ungedeckt stehen: Vielleicht würfelt der Gegner genau die Figur, die schlagen kann.
+
+Schach geben lohnt sich doppelt: Der Gegner muss sich verteidigen, egal was er würfelt.
+
+LERNZIEL
+Wie jede Figur zieht, Chancen nutzen

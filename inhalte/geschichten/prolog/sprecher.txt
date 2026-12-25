@@ -1,0 +1,24 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] Es ist ein ganz gewöhnlicher Abend im „Schwarzen Springer“. Doch auf deinem Platz liegt ein Brief, versiegelt mit rotem Wachs. Darauf: ein Turm. [softly] Und dein Name.
+
+[pro1-2]
+gustav: [gruffly, warm] Lies ihn ruhig später,
+erzaehler: brummt der blinde Gustav.
+gustav: Erst will ich sehen, wie du ziehst.
+
+[pro2-1]
+erzaehler: Zieh deinen Königsbauern zwei Felder nach vorn – von e zwei nach e vier. Tippe erst die Figur, dann das Zielfeld. Oder schieb sie mit dem Finger.
+
+[pro5-1]
+gustav: Hast du schon irgendwo gespielt?
+erzaehler: Gustav legt den Kopf schief.
+gustav: [warmly] Dann verrat mir deine Namen – ich lerne deine Partien kennen, und dein Schatten auch.
+
+[pro6-1]
+erzaehler: Gustav lächelt.
+gustav: [warmly] Du hast eine gute Hand. Und jetzt – Lotte wartet schon am Fenstertisch.
+
+[pro6-2]
+erzaehler: Den Brief steckst du ein. [softly] Er wird dich noch weit führen.

@@ -1,0 +1,14 @@
+TITEL
+Szarlotka Erny
+
+GEGNER ZUR BEGRÜSSUNG
+Najpierw popatrz, potem podjadaj.
+
+EINLEITUNG
+Babcia Erna upiekła szarlotkę i rozłożyła kawałki na szachownicy. „Jedna figura może podjadać, {n}. Tylko nie chodź w kółko!”
+
+REGEL
+Zbierz wszystkie kawałki. Wybierz najkrótszą drogę.
+
+TIPP
+Najpierw znajdź kawałek, z którego sięgniesz po następny.

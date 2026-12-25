@@ -1,0 +1,14 @@
+TITEL
+Chasse aux oursons
+
+GEGNER ZUR BEGRÜSSUNG
+Je parie que je grignote plus vite que toi !
+
+EINLEITUNG
+Quelqu’un a renversé un sachet d’oursons sur l’échiquier. Deux pièces se regardent. Puis toutes deux regardent les oursons.
+
+REGEL
+Cavalier contre cavalier : qui mange le plus d’oursons ? On peut capturer.
+
+TIPP
+Le cavalier change de couleur de case à chaque coup.

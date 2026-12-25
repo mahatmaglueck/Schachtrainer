@@ -1,0 +1,14 @@
+TITEL
+Bärenjagd
+
+GEGNER ZUR BEGRÜSSUNG
+Wetten, ich nasche schneller als du?
+
+EINLEITUNG
+Jemand hat eine Tüte Gummibärchen über das Brett gekippt. Zwei Figuren schauen sich an. Dann schauen beide auf die Bärchen.
+
+REGEL
+Springer gegen Springer: Wer nascht mehr Gummibärchen? Schlagen ist erlaubt.
+
+TIPP
+Ein Springer wechselt bei jedem Zug die Feldfarbe.

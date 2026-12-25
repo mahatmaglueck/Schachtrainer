@@ -1,0 +1,64 @@
+TITEL
+Najgłębsza jaskinia
+
+AKT
+Akt II
+
+ORT
+jaskinia
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Egzaminator
+
+GESCHICHTE
+U stóp Mglistych Gór stoi stara biblioteka, do połowy wbudowana w skałę. Między regałami czeka chudy pan z monoklem, w ciemnozielonej kamizelce: bystry Fridolin.
+
+„Przysłał cię Theo,” mówi, nie podnosząc wzroku. „Przysyła mi każdego, kogo lubi, a dalej poprowadzić nie może. Pokonałeś Kaia. A mimo to przegrywasz partie. Nie przez przeciwników, tylko przez kogoś, kogo znasz bardzo dobrze.”
+
+Bierze latarnię i prowadzi cię przez drzwi za ostatnim regałem. Schody, potem jaskinia. Na ścianach połyskują szachownice – a na każdej pozycja z twoich własnych partii. Każda jedna to błąd.
+
+„Twoje błędy,” mówi Fridolin. „Proszę bardzo. Popraw je. Kto chce dojść do wieży, musi najpierw przejść obok samego siebie.”
+
+AUFTRAG
+Dwie pozycje z twoich własnych partii – dokładnie te, na które czeka twój cień. Znajdź ruch, który wtedy przeoczyłeś.
+
+KNOPF
+Dwa twoje błędy
+
+HINWEIS
+Do tego potrzebne są twoje własne partie: pobierz je i przeanalizuj w „Profil → Moje partie”.
+
+DANACH
+Szachownice na ścianach gasną jedna po drugiej. Tylko w najdalszym kącie jaskini coś się jeszcze porusza.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Cień
+
+GESCHICHTE
+Z ciemności wyłania się postać. Ma twój wzrost, twój płaszcz, twój chód – tylko twarz ma z dymu, a oczy świecą na biało.
+
+„Twój cień,” mówi cicho Fridolin. „Gra jak ty w swój najgorszy dzień. Zna każdą figurę, jaką kiedykolwiek zostawiłeś wiszącą.”
+
+Cień siada przy szachownicy. Nic nie mówi. Po prostu czeka na twój błąd.
+
+AUFTRAG
+Czeka na twoje stare błędy. Nie popełnij żadnego. To wszystko.
+
+DANACH
+Cień rozpada się w dym, a przez szczelinę w sklepieniu wpada światło księżyca. Fridolin poleruje monokl. „No cóż. To było – do przyjęcia.” W jego ustach to medal. Potem, po chwili: „Odprowadzę cię jeszcze kawałek. Chciałbym zobaczyć, jak to się skończy.”
+
+BELOHNUNG
+Zdobywca jaskini
+
+GEGNER AM ANFANG
+(Cień nic nie mówi. Czeka na twój błąd.)
+
+GEGNER GEWINNT
+(Cień szepcze: znałeś ten błąd.)
+
+GEGNER VERLIERT
+(Cień rozpływa się w dym.)

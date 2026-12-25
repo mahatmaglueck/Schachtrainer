@@ -1,0 +1,11 @@
+TITEL
+Ovejas y lobo
+
+GEGNER ZUR BEGRÜSSUNG
+¡Auuu! Hoy soy el lobo.
+
+REGEL
+Tus peones son ovejas: una casilla en diagonal hacia delante. El rey es el lobo: una en diagonal en cualquier dirección. Enciérralo antes de que pase. No se captura.
+
+TIPP
+Mantén las ovejas en fila. Cada hueco ayuda al lobo.

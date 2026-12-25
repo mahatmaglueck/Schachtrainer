@@ -1,0 +1,1098 @@
+# Sprechliste en. Erzeugt von: node tests/sprachliste.cjs en
+# „zeigt“ ist der Text auf dem Bildschirm, wenn die Stimme etwas anderes sagt.
+
+[dorf1-1]
+erzaehler: [warmly, like telling a fairy tale] In Pawnhollow the clocks tick slower. In the evening, when the lanterns are lit, pieces clatter on the wooden tables of the “Black Knight” inn. People here play the way they eat soup: fast, loud and without much thought.
+
+[dorf1-2]
+erzaehler: You sit here almost every evening too. And almost every evening Lotte is waiting at the window table – the fastest girl in the village, famous for sending her queen on a trip by move three.
+
+[dorf1-3]
+erzaehler: In the corner where the light does not reach sits blind Gustav. He never plays any more. He only listens. Some say he was once the best for miles around. Nobody ever asked him.
+
+[dorf1-4]
+lotte: [cheerfully] Well? One game?
+erzaehler: Lotte sets up the pieces before you have even answered.
+lotte: [giggles] I’m unbeatable today!
+
+[dorf1-out]
+erzaehler: [calmly] The pieces topple, the game is over. Lotte is already setting up the next one. But in the dark corner someone has raised his head – as if he had heard a move he had not heard in a long time.
+
+[dorf1-say]
+gustav: [warmly] Just play. I’m listening – the result doesn’t matter today.
+
+[dorf2-1]
+erzaehler: When most people have left, Gustav taps his cane twice on the floor. It means: come here. You sit down next to him. The candle flickers in his round dark glasses.
+
+[dorf2-2]
+gustav: [quietly] Your eleventh move earlier,
+erzaehler: he says quietly.
+gustav: [thoughtfully] That was no accident. You saw something nobody else here sees.
+
+[dorf2-3]
+erzaehler: Then he tells you what he has never told anyone. About Turmalin, the master in the black tower beyond the Misty Mountains, whom nobody beats. And that he was up there himself. Forty years ago. And came back empty-handed.
+
+[dorf2-4]
+erzaehler: He presses something into your hand: a small wooden pawn with a notch on its head.
+gustav: [softly] I had this in my pocket back then. Finish what I didn’t.
+
+[dorf2-5]
+erzaehler: You laugh nervously. The tower? You can’t even beat Lotte reliably. Gustav just smiles.
+gustav: [chuckles] Every master has lost. Come. I’ll take you to someone who will teach you to lose less often.
+
+[dorf2-say]
+gustav: [quietly] I was afraid back then, when it mattered. You won't be.
+
+[dorf3-1]
+erzaehler: Gustav takes your arm. He needs no path – he counts the steps. Forty-two to the well, left past the bakery, then up the cobbles to the last house, the one that smells of apple cake.
+
+[dorf3-2]
+erzaehler: He knocks three times. The door opens before he has lowered his hand.
+erna: [surprised] Bringing me a visitor at this hour, brother?
+erzaehler: Grandma Erna studies you over her glasses. Then she sees the wooden pawn in your hand – and goes very quiet.
+
+[dorf3-3]
+erna: [softly, moved] He gave it to you,
+erzaehler: she says. Not a question.
+erna: [warmly] Then come in, child. Sit down.
+erzaehler: Gustav stays in the doorway.
+gustav: [chuckles] She’s stricter than me,
+erzaehler: he says as he leaves.
+gustav: That’s why she’s better.
+
+[dorf3-4]
+erzaehler: On the kitchen table stands a board with worn wooden pieces. Erna taps it three times:
+erna: [firmly] Three rules. First: bring your pieces out before you attack. Second: get your king to safety. Third –
+erzaehler: she raises a finger –
+erna: [sternly] never, ever leave a piece hanging.
+
+[dorf3-5]
+erzaehler: “That sounds easy,” you say.
+erna: It is,
+erzaehler: says Erna.
+erna: [sighs] That’s why everyone forgets. Even my brother forgot once. At the very top of the tower.
+
+[dorf3-out]
+erzaehler: Erna nods, satisfied, and pushes a piece of cake towards you.
+erna: [warmly] Tomorrow you go to the inn and play Lotte. Not to win. To see whether the rules hold.
+
+[dorf3-say]
+erna: [warmly] Have a look at the Italian Game once, dear – move by move, I’ll explain everything. You don’t have to memorise anything. Just remember three rules: take the centre, develop, king to safety.
+
+[dorf4-1]
+erzaehler: When you walk into the inn, it goes quiet. Word has spread: you were at Gustav’s. And at Erna’s. And ever since, you have carried something in your pocket that nobody may see.
+
+[dorf4-2]
+erzaehler: Lotte sits at the window table, arms folded.
+lotte: [seriously] So you want to go to the tower.
+erzaehler: She sets up the pieces, slowly this time.
+lotte: Then you have to get past me first. I won’t let you go just because the old man likes you.
+
+[dorf4-3]
+erzaehler: Half the village crowds around the table. Gustav sits in his corner with his eyes closed as if asleep. He is not asleep.
+
+[dorf4-4]
+erzaehler: First rule, you think. Pieces out.
+
+[dorf4-out]
+erzaehler: Lotte stares at the board. Then she grins and holds out her hand.
+lotte: [cheerfully] Okay. You can go. But you write and tell me what the tower looks like inside.
+erzaehler: Next morning Erna walks you to the edge of the forest. There she stops.
+erna: [softly] From here you go alone, child.
+
+[dorf4-other]
+erzaehler: Lotte puts the pieces away.
+lotte: Promise me a rematch when you get back!
+erzaehler: Together you walk to the open village gate.
+
+[dorf4-say]
+erna: [encouraging] Finish the game, dear. The village gate opens whatever the result.
+
+[bru1-1]
+erzaehler: The forest is thicker than it looked from the village. After half a day the path ends abruptly at a gorge. An old wooden bridge sways in the wind. In front of it stands a boy with tousled blond hair, a red waistcoat and a wooden sword over his shoulder.
+
+[bru1-2]
+ben: [shouting playfully] Halt!
+erzaehler: he shouts.
+ben: [proudly] I’m Ben, and this is my bridge. Whoever wants to cross must survive my attack.
+erzaehler: He grins.
+ben: So far nobody has.
+
+[bru1-3]
+erzaehler: You reach into your pocket. Next to Gustav’s pawn rustles a note that Erna slipped in secretly:
+erna: [warmly] Whoever attacks wildly leaves the back door open. Defend first, child. Then strike back.
+
+[bru1-4]
+erzaehler: Ben has been watching you.
+ben: What’s that? A lucky charm?
+erzaehler: You quickly put the pawn away. “Just a pawn.” –
+ben: [dismissively] Pawns,
+erzaehler: Ben says scornfully,
+ben: I sacrifice for breakfast.
+
+[bru1-out]
+erzaehler: Ben twirls his wooden sword.
+ben: [impressed] You’ve been practising? Good. At least it’ll be exciting.
+
+[bru1-say]
+erna: [warmly] Two puzzles, dear. Ben loves threats – and he loves giving things away. See both and you won’t fall off the bridge.
+
+[bru2-1]
+erzaehler: Ben sets a board down in the middle of the planks. The river roars below you.
+ben: [proudly] I sacrifice whatever I like,
+erzaehler: he says.
+ben: Pawns, knights, whatever. As long as your king wobbles.
+
+[bru2-2]
+erzaehler: The bridge sways a little more with each of his moves. You feel the wooden pawn through the cloth against your leg. First rule: pieces out. Second rule: king to safety.
+
+[bru2-out]
+erzaehler: Ben sits on the planks and laughs.
+ben: [laughing] You just withstood my attack! Respect.
+erzaehler: He whistles through his fingers, and a whistle answers from the other side of the gorge.
+ben: That was Theo, down in the valley. He trains everyone who wants to reach Mira’s fortress. Tell him Ben sent you – then you won’t have to prove yourself first.
+
+[bru2-say]
+erna: [mischievously] Accept his gifts if they cost nothing – and then shut the door.
+
+[fes1-1]
+erzaehler: The path beyond the bridge leads steeply down into the valley, where the mist lies like milk in a bowl. At its end, in front of a grey stone fortress, a man in a mustard-yellow jumper sits on a folding chair, pencil behind his ear, notebook on his knees.
+
+[fes1-2]
+theo: [dryly] You’re the one from the bridge,
+erzaehler: he says without looking up.
+theo: Ben only whistles when someone gets through. I’m Theo.
+erzaehler: He turns a page.
+theo: Mira trades everything off until hardly anything is left on the board. Then she waits. And sooner or later you blunder because you’re bored.
+
+[fes1-3]
+erzaehler: He points at two boards with almost nothing on them: two kings, a few pawns.
+theo: [calmly] This is where games are decided. Not up there in the scramble.
+
+[fes1-4]
+erzaehler: You think of Erna’s words, of Gustav’s tower. Theo notices your look.
+theo: [knowingly] You want to go all the way up, eh? Then first learn not to slip down here.
+
+[fes1-out]
+erzaehler: Theo snaps his notebook shut.
+theo: Good. And remember: boredom is her strongest piece.
+
+[fes1-say]
+theo: One endgame: get the pawn through. Mira trades everything – in the end exactly this kind of position decides. Then we knock.
+
+[fes2-1]
+erzaehler: The gate creaks open. Mira stands behind it, a large round wooden shield on her arm, her brown braid over her shoulder.
+mira: [calmly, slowly] I’m in no hurry,
+erzaehler: she says calmly.
+mira: Are you?
+
+[fes2-2]
+erzaehler: You play in the courtyard. She trades knight for knight, bishop for bishop. The mist creeps over the walls. Theo sits at the edge and is not taking notes. That is a first.
+
+[fes2-out]
+erzaehler: Mira lowers her shield.
+mira: You were more patient than me. That rarely happens.
+erzaehler: She points to the mountains.
+mira: Kai waits at Thunder Pass. And Kai is anything but patient.
+erzaehler: Theo gets up and folds his chair.
+theo: [warmly] I’m coming with you. Nobody crosses the pass alone.
+
+[fes2-say]
+theo: [calmly] Don’t get nervous. Every trade is a question: who stands better afterwards?
+
+[gew1-1]
+erzaehler: For three days you climb, Theo ahead, you behind. In the evenings by the fire he tells of pupils who went far – and of one he never forgot: a young man from a village called Pawnhollow who spent a night up here forty years ago. You say nothing. The wooden pawn in your pocket suddenly feels heavy.
+
+[gew1-2]
+erzaehler: At Thunder Pass stands a wooden hut with a weathered sign above the door: “Summit Storm Chess Club”. Inside it smells of coffee and chalk. Theo hangs a board full of arrows and diagrams on the wall.
+
+[gew1-3]
+theo: Kai,
+erzaehler: he says,
+theo: is the lightning of Thunder Pass. He doesn’t win by patience. He wins in a single moment – with a fork, a pin, a blow you don’t see coming.
+
+[gew1-4]
+erzaehler: He turns the board round.
+theo: We train exactly that moment. Until you see it before it comes.
+
+[gew1-out]
+erzaehler: Theo snaps his notebook shut.
+theo: Good. A storm is coming tomorrow. Kai loves storms.
+
+[gew1-say]
+theo: Two quick puzzles. Kai lives on forks and pins – find them before he does. Don’t guess: checks, captures, threats first.
+
+[gew2-1]
+erzaehler: [tense] The sky is black when you reach the top of the pass. On a flat rock stands a board, next to it a chess clock. Kai leans against it, his storm-grey cloak around his shoulders.
+
+[gew2-2]
+kai: So you’re the one from the village.
+erzaehler: Lightning flickers across the ridge.
+kai: [coldly] Ten minutes. Whoever blinks first loses.
+
+[gew2-3]
+erzaehler: Thunder rolls. Kai presses the clock.
+
+[gew2-out]
+erzaehler: When the rain eases, Kai tips over his king.
+kai: I underestimated you,
+erzaehler: he mutters. Then he points west.
+kai: The way to the tower runs under the mountain.
+erzaehler: Theo stops at the hut.
+theo: [softly] I won’t go further. Down there you need someone who looks more closely than I do. Ask for Fridolin in the old library. And don’t be startled – he’s exactly as friendly as he looks.
+
+[gew2-say]
+theo: With each of his moves, check: what is he threatening? Only then do you move.
+
+[hoe1-1]
+erzaehler: At the foot of the Misty Mountains stands an old library, half built into the rock. Among the shelves waits a gaunt gentleman with a monocle and a dark green waistcoat: sharp-witted Fridolin.
+
+[hoe1-2]
+fridolin: [dryly, formal] Theo sent you,
+erzaehler: he says without looking up.
+fridolin: He sends me everyone he likes and can’t take any further. You beat Kai. And yet you lose games. Not because of your opponents, but because of someone you know very well.
+
+[hoe1-3]
+erzaehler: He takes a lantern and leads you through a door behind the last shelf. A staircase, then a cave. Boards shimmer on the walls – and on each one is a position from your own games. Every single one a mistake.
+
+[hoe1-4]
+fridolin: Your mistakes,
+erzaehler: says Fridolin.
+fridolin: [sarcastically polite] There you are. Correct them. Whoever wants to reach the tower must first get past themselves.
+
+[hoe1-out]
+erzaehler: The boards on the walls go dark, one after another. Only in the farthest corner of the cave does something still move.
+
+[hoe1-say]
+fridolin: Two positions from your own games – exactly the ones your shadow is waiting for. Find the move you missed back then.
+
+[hoe2-1]
+erzaehler: [mysteriously] A figure steps out of the dark. It has your height, your cloak, your walk – only its face is made of smoke, and its eyes glow white.
+
+[hoe2-2]
+fridolin: [quietly] Your shadow,
+erzaehler: Fridolin says quietly.
+fridolin: It plays like you on your worst day. It knows every piece you have ever left hanging.
+
+[hoe2-3]
+erzaehler: [mysteriously] The shadow sits down at the board. It says nothing. It just waits for your mistake.
+
+[hoe2-out]
+erzaehler: The shadow crumbles into smoke, and moonlight falls through a crack in the ceiling. Fridolin polishes his monocle.
+fridolin: [clears throat] Well. That was – acceptable.
+erzaehler: From him, that is a medal. Then, after a pause:
+fridolin: [softly] I shall accompany you a little further. I should like to see how this ends.
+
+[hoe2-say]
+fridolin: [seriously] It is waiting for your old mistakes. Make none of them. That is all.
+
+[weg1-1]
+erzaehler: Beyond the cave begins an endless avenue of poplars. At its very end, tiny, you see the tower for the first time. It is blacker than Gustav described.
+
+[weg1-2]
+erzaehler: On a milestone sits a young woman with a dark bob and an olive hiking jacket, a map on her knees, a compass on a chain.
+vera: I’m Vera,
+erzaehler: she says.
+vera: I walk the road to the tower every day. I have never run.
+
+[weg1-3]
+erzaehler: Fridolin clears his throat.
+fridolin: [formal] Vera does not win with one blow but with a hundred small steps. Do you really know your openings? Or only roughly?
+
+[weg1-out]
+erzaehler: Vera folds her map.
+vera: Well prepared. Then let’s walk a little way together.
+
+[weg1-say]
+fridolin: Vera opens with the Queen’s Gambit. Play your first three moves as Black without help.
+
+[weg2-1]
+erzaehler: Under the last poplar Vera sets a board on a tree stump. The evening sun casts long shadows.
+vera: I don’t play for traps,
+erzaehler: she says.
+vera: I play for good squares. In the end you simply have none left.
+
+[weg2-2]
+erzaehler: Her clock ticks beside you. Behind her, closer than ever, the black tower rises into the sky.
+
+[weg2-out]
+erzaehler: Vera smiles and places her compass in your hand.
+vera: You don’t need it any more – but take it anyway.
+erzaehler: Fridolin takes his leave with a curt bow.
+fridolin: [solemnly] From here on, only what you have learned counts.
+erzaehler: At the gate of the tower someone in a dark blue coat is waiting – with a letter in her hand.
+
+[weg2-say]
+fridolin: [dryly] Make a plan. And then another. Whoever has no plan belongs to Vera.
+
+[turm1-1]
+erzaehler: [with awe] The tower is taller than Gustav said. Black stone, no window for the first hundred metres. At the gate stands a woman in a dark blue coat, a silver brooch at her collar.
+
+[turm1-2]
+irina: Irina,
+erzaehler: she says. She holds out the letter. The handwriting is scrawly, like someone who cannot see what they write.
+irina: [coolly] From Gustav,
+erzaehler: says Irina.
+irina: It arrived a week ago. He writes that a child from Pawnhollow carries his pawn. And that this time I should do better than I did with him.
+
+[turm1-3]
+erzaehler: You stare at her. Irina doesn’t move a muscle.
+irina: [coolly] Don’t look at me like that. Clocks run differently up here. Gustav has grown old. I have not. I was his coach. He was good. In the endgame against Turmalin he left a single pawn hanging – and never came up here again.
+
+[turm1-4]
+irina: [firmly] Turmalin does not lose in the middlegame. He loses, if ever, in the endgame. So you learn endgames.
+erzaehler: She turns and climbs the stairs. On every landing stands a board with only a few pieces.
+
+[turm1-out]
+erzaehler: Irina looks at the last board. For a moment you think she smiles.
+irina: Tomorrow,
+erzaehler: she says.
+irina: Sleep. And take the pawn with you upstairs.
+
+[turm1-say]
+irina: [sternly] Lucena. Once. Clean. Whoever cannot build the bridge will not reach the top.
+
+[turm2-1]
+erzaehler: [quietly, solemn] At the very top of the tower it is silent. A single room, a single board, and behind it a figure in a midnight-blue hooded robe. On one finger, a ring with a dark red stone.
+
+[turm2-2]
+erzaehler: You place Gustav’s wooden pawn beside the board. Turmalin looks at it for a long time.
+turmalin: [softly, solemn] The notch,
+erzaehler: he says quietly.
+turmalin: He made it with his thumbnail back then, while he was thinking. Forty years.
+
+[turm2-3]
+turmalin: You have come a long way,
+erzaehler: says Turmalin. His voice is calm, almost kind.
+turmalin: From Pawnhollow to here. Not many have made it.
+erzaehler: Irina sets the clock on the table. Fifteen minutes.
+
+[turm2-4]
+erzaehler: Everything around you grows dark and still – only the board remains.
+turmalin: [calmly, solemn] You don’t have to win,
+erzaehler: says Turmalin.
+turmalin: You only have to show everything you have learned. And leave no pawn hanging.
+
+[turm2-out]
+erzaehler: Turmalin gently lays his king on the board. For a long time nobody speaks. Then he picks up Gustav’s pawn, turns it between his fingers and hands it back to you.
+turmalin: [softly, solemn] Take it home. Tell him it has been played to the end.
+erzaehler: He lays the ring beside it.
+turmalin: [softly] The tower belongs to you now, too.
+
+[turm2-lose]
+erzaehler: Turmalin delivers mate, calm as ever. But he rises and bows – to you and to the little wooden pawn.
+turmalin: [respectfully] You left nothing hanging that could have been defended. Come back whenever you like – the door stays open.
+erzaehler: Irina puts her hand on your shoulder.
+irina: [softly] Well played,
+erzaehler: she says. It is the first time.
+
+[turm2-say]
+irina: Play. Every move counts.
+
+[heim1-1]
+erzaehler: [warmly] As you crest the last hill, the bells ring in Pawnhollow. Lotte runs to meet you, already shouting from afar to ask what the tower looks like inside. Erna wipes her hands on her apron.
+
+[heim1-2]
+erzaehler: Gustav stands in front of the inn as if he had been waiting there all along.
+gustav: [warmly] I knew you by your step,
+erzaehler: he says.
+gustav: You walk differently now.
+
+[heim1-3]
+erzaehler: You place the wooden pawn in his hand. His fingers find the notch at once. He says nothing. But that evening, for the first time in forty years, Gustav sits down at one of the wooden tables and says:
+gustav: [cheerfully] Who’ll play me?
+
+[heim1-4]
+erzaehler: And beside you sit the village children, asking how to see a fork before it comes. Now you are the mentor. Challenge others in your cloud – and pass on what you have learned.
+
+[heim1-out]
+erzaehler: [warmly] The journey is over – for now. People say your old opponents have practised and grown stronger. And that Gustav has played every evening since. They are all waiting for a second journey …
+
+[heim1-say]
+gustav: [warmly] Every master was once a student. And every good master has a student.
+
+[win1-1]
+erzaehler: [warmly, like telling a fairy tale] Winter has come to Pawnhollow. The roofs wear thick caps of snow, and the lake at the edge of the village is frozen so hard that the children skate on it.
+
+[win1-2]
+erzaehler: One evening a chessboard stands in the middle of the ice – carved entirely from ice, its pieces sparkling in the lantern light. Beside it a young woman in a pale blue coat, ice crystals in her hair. “I’m Frostine,” she calls. “I only come when the lake freezes. And I only play the best.”
+
+[win1-3]
+erzaehler: Gustav pulls his scarf tighter.
+gustav: [warmly] It’s easy to slip on ice. Frostine is waiting for exactly that. Warm up – with tactics.
+
+[win1-out]
+erzaehler: Your fingers are warm, your eyes are clear. Frostine waves you onto the ice.
+
+[win1-say]
+gustav: [warmly] Two puzzles to warm up. Frostine forgives no undefended piece – on the ice every step counts.
+
+[win2-1]
+erzaehler: [softly] The ice creaks softly under your feet. Frostine places the last piece, her breath forming little clouds. “Whoever makes a mistake on the ice,” she says, “slides all the way to the shore.”
+
+[win2-2]
+erzaehler: Half the village stands on the shore, wrapped in blankets. Gustav holds the lantern high.
+
+[win2-out]
+erzaehler: Frostine laughs, and her pieces melt into little puddles. “You stand firm on the ice. Next winter I’ll be back – stronger.” She gives you an ice crystal that never melts.
+
+[win2-say]
+gustav: [calmly] Slow and steady. Don’t slip – look first, then move.
+
+[nq1-1]
+erzaehler: Gustav tears a sheet off the calendar:
+gustav: [amused] Rubber Duck Day.
+erzaehler: No sooner said than something squeaks at the window table. Lotte has swapped all her pieces for rubber ducks – and is very proud of it.
+
+[nq1-out]
+erzaehler: Erna nods.
+erna: [chuckles] Now you know where the ducks swim.
+
+[nq1-say]
+erna: [warmly] Ducks like to swim around unprotected, child. Twice, find the one nobody is guarding.
+
+[nq2-1]
+erzaehler: Lotte squeezes her queen duck. SQUEAK.
+lotte: [excited] Whoever catches more ducks wins!
+
+[nq2-out]
+erzaehler: Lotte squeaks all her ducks at once, offended. You get the squeak sticker.
+
+[nq2-say]
+erna: Beat Lotte and catch at least four ducks on the way – that is, four captures.
+
+[np1-1]
+erzaehler: Today the heating in the inn stays off – Thick Sweater Day. A giant of a man stomps through the door in a sweater as thick as a mattress: Pullunder Paul, woodcutter from the mountains. “Whoever freezes against me,” he growls, “didn’t wrap their king up warm.”
+
+[np1-out]
+erzaehler: You’re warm now. Paul pats the chair opposite him.
+
+[np1-say]
+gustav: [warmly] Warm up with an opening. Develop, castle – then you’ll be warm.
+
+[np2-1]
+erzaehler: Paul sits down and the chair groans. Erna has put a scarf around you.
+gustav: [whispering] Wrap him up,
+erzaehler: Gustav whispers,
+gustav: before the wind comes.
+
+[np2-out]
+erzaehler: Paul pulls off one of his sweaters and gives it to you. It’s enormous. You get the sweater sticker.
+
+[np2-say]
+gustav: Beat Paul – and castle by move 10 at the latest. A king without a sweater catches a cold.
+
+[nz1-1]
+erzaehler: Spring has come overnight. Erna throws open every window in the inn and opens the Pawnhollow Herald so briskly that the dust flies.
+
+[nz1-2]
+erna: [reading aloud, amused] Special edition,
+erzaehler: she reads.
+erna: [reading aloud, amused] Big spring clean! Two bishops stood on their squares all winter and have started growing moss. A knight was found asleep in the broom cupboard. All pieces are kindly asked to go out into the fresh air at once.
+
+[nz1-3]
+erzaehler: Next to it is a riddle:
+erna: [mysteriously] With every step I change colour, and I jump over every fence. Who am I?
+erzaehler: Erna winks.
+erna: [warmly] First we clean, child. Then we guess.
+
+[nz1-out]
+erzaehler: The windows are open, the pieces are outside.
+erna: [amused] It was the knight,
+erzaehler: Erna reveals.
+erna: [chuckles] He never likes standing in the cupboard either.
+
+[nz1-say]
+erna: [warmly] An opening, my dear. Bring out every piece that is still in the cupboard.
+
+[nz2-1]
+erzaehler: Mira leans on the fence, her shield freshly polished.
+mira: [calmly] I like to wait,
+erzaehler: she says.
+mira: [calmly] But in spring I wait outside.
+erzaehler: Erna presses a broom into your hand.
+
+[nz2-out]
+erzaehler: No more dust on the board. Mira nods slowly.
+mira: [softly] It’s nicer this way.
+erzaehler: You get the spring sticker.
+
+[nz2-say]
+erna: [warmly] Play Mira and bring out both knights and both bishops by move 12. The result doesn’t matter, child.
+
+[nv1-1]
+erzaehler: At the well stands a man in a jester’s cap, juggling three bishops. “Kasimir the juggler!” he cries. “Today you do something crazy. I only play openings that are in no book!” Fridolin adjusts his monocle:
+fridolin: [dryly] Absurd. But dangerous.
+
+[nv1-out]
+erzaehler: Fridolin gives a curt nod.
+fridolin: [sighs] Very well. Let us go to the fool.
+
+[nv1-say]
+fridolin: Only precision helps against the unexpected. Solve two short puzzles.
+
+[nv2-1]
+erzaehler: Kasimir plays G four and bows as if he had won a prize. Half the village laughs. Fridolin does not.
+
+[nv2-out]
+erzaehler: Kasimir drops all three bishops and bows anyway. You get the fool’s sticker.
+
+[nv2-say]
+fridolin: Do not be confused. Centre, development, king safety – then punish the mischief.
+
+[nk1-1]
+erzaehler: Ben storms into the inn with two pillows.
+ben: [excited] Pillow fight! Today we capture everything we can!
+erzaehler: Erna sighs and picks a feather off the board.
+
+[nk1-out]
+erzaehler: Erna shakes the feathers out of her hair.
+erna: Your turn.
+
+[nk1-say]
+erna: [warmly] If you want to capture well, you need to know what is lying around unprotected, child. Two puzzles.
+
+[nk2-1]
+erzaehler: Ben sets up the pieces, pillows at the ready.
+ben: [excited] One pillow for every capture!
+
+[nk2-out]
+erzaehler: Ben lies under a mountain of feathers, laughing. You get the pillow sticker.
+
+[nk2-say]
+erna: Beat Ben and capture at least six times. But only what’s worth it!
+
+[ns1-1]
+erzaehler: An old turtle is sunning itself by the pond. Theo watches it for a long time.
+theo: [thoughtfully] Do you know why it gets so old? It’s never in a hurry. Just like Vera.
+
+[ns1-out]
+erzaehler: The turtle has moved two metres. Theo is satisfied.
+
+[ns1-say]
+theo: An endgame, calmly, move by move. Whoever plays slowly plays precisely.
+
+[ns2-1]
+erzaehler: Vera comes along the path, in no hurry.
+vera: Today we play long,
+erzaehler: she says.
+vera: Whoever loses patience first, loses.
+
+[ns2-out]
+erzaehler: The turtle has arrived – and so have you. You get the turtle sticker.
+
+[ns2-say]
+theo: Play at least 40 moves against Vera. Slow as the turtle – the result doesn’t matter.
+
+[nn1-1]
+erzaehler: Theo hangs a sign on the hut door:
+theo: [dryly] Today is Panic Day. Not in here.
+erzaehler: Inside, Kai is waiting with the chess clock.
+
+[nn1-out]
+erzaehler: Theo pats you on the shoulder.
+theo: [calmly] Stay calm. Here comes Kai.
+
+[nn1-say]
+theo: When things are on fire: breathe first, then defend. Three defence puzzles.
+
+[nn2-1]
+erzaehler: Kai sets the clock to three minutes.
+kai: Panicking?
+erzaehler: he grins.
+
+[nn2-out]
+erzaehler: You didn’t panic. Kai nods approvingly. You get the calm sticker.
+
+[nn2-say]
+theo: A blitz game against Kai, 3 minutes plus 2 seconds. Just play it to the end – don’t panic.
+
+[ny1-1]
+erzaehler: Bees are humming in the inn’s garden. On Gustav’s board, exactly where the king should stand, lies a small grey animal, snoring.
+gustav: [whispering] A dormouse,
+erzaehler: Gustav whispers.
+
+[ny1-2]
+lotte: [excited] Special edition,
+erzaehler: Lotte reads aloud.
+lotte: [excited] If the sun shines today, it will stay fine for seven weeks. If it rains today, it will rain for seven weeks. So the old folk say. Please don’t wake the dormouse, he holds the weather in his paw!
+
+[ny1-3]
+erzaehler: Below it is a riddle:
+lotte: [mysteriously] Everyone looks after me. At the start I hide, at the end I am needed. Who am I?
+erzaehler: Gustav smiles.
+gustav: [amused] The best way to solve that is with an endgame.
+
+[ny1-out]
+erzaehler: The grey animal yawns, stretches and trots off the board.
+gustav: [warmly] It’s the king,
+erzaehler: says Gustav.
+gustav: [warmly] In the endgame even he has to get up.
+
+[ny1-say]
+gustav: [warmly] An endgame with the rook. Wake up your king, because the rook can’t do it alone.
+
+[ny2-1]
+erzaehler: The dormouse has made himself comfortable on Lotte’s shoulder.
+lotte: [whispering] Shh,
+erzaehler: she says.
+lotte: [whispering] We’ll play very quietly. And whoever gets a pawn to the far end decides the weather.
+
+[ny2-out]
+erzaehler: Lotte cheers as quietly as she can. The dormouse opens one eye, and the cloud above the inn melts away. You get the sun sticker.
+
+[ny2-say]
+gustav: [warmly] Beat Lotte and promote a pawn on the way. Then the sun will shine for seven weeks.
+
+[nw1-1]
+erzaehler: On World Chess Day a carriage stops in front of the inn. Out steps Turmalin, the master from the black tower.
+turmalin: [calmly, solemn] Once a year,
+erzaehler: he says,
+turmalin: I play anyone who dares.
+erzaehler: Irina is already standing beside you.
+
+[nw1-out]
+erzaehler: Irina nods once. That is enough.
+
+[nw1-say]
+irina: [firmly] Two mate-in-two puzzles to warm up. Against Turmalin you need a clear head.
+
+[nw2-1]
+erzaehler: Turmalin plays twelve boards at once. At yours he stays a little longer.
+
+[nw2-out]
+erzaehler: Turmalin shakes your hand.
+turmalin: Until next year.
+erzaehler: You get the World Chess Day sticker.
+
+[nw2-lose]
+erzaehler: Turmalin shakes your hand anyway.
+turmalin: You dared. Until next year.
+erzaehler: You get the World Chess Day sticker.
+
+[nw2-say]
+irina: Play against Turmalin. You don’t have to win – but give it everything.
+
+[nf1-1]
+erzaehler: Gustav lies in a hammock outside the inn.
+gustav: [yawns] Lazy Day,
+erzaehler: he mumbles.
+gustav: Solve a few mate-in-ones. Any more work is forbidden today.
+
+[nf1-out]
+erzaehler: Gustav snores contentedly.
+
+[nf1-say]
+gustav: [lazily] Three mate-in-ones. One move, done, hammock.
+
+[nf2-1]
+erzaehler: Mira has brought a deckchair.
+mira: I want to be done early today,
+erzaehler: she says.
+mira: You too?
+
+[nf2-out]
+erzaehler: Mira yawns.
+mira: Over already? Perfect.
+erzaehler: You get the lazybones sticker.
+
+[nf2-say]
+gustav: Beat Mira in at most 30 moves. Then off to the hammock.
+
+[nr1-1]
+erzaehler: A raft with a skull-and-crossbones flag bobs on the village pond. A man with a wooden leg calls out: “Ahoy! Captain Crookleg! I board every board and plunder every piece!” Theo sighs:
+theo: [sighs] He only plays gambits. Learn where the forks are.
+
+[nr1-out]
+theo: [deadpan] Arrr,
+erzaehler: says Theo. You look at him. He pretends he didn’t say anything.
+
+[nr1-say]
+theo: Find two forks. A pirate always leaves something lying open.
+
+[nr2-1]
+erzaehler: Crookleg sets the pieces up on a barrel. “Whoever loses scrubs the deck!”
+
+[nr2-out]
+erzaehler: Crookleg scrubs the deck, cursing. You get the pirate sticker.
+
+[nr2-say]
+theo: Beat the captain. Feel free to take his gambit pawns – but keep developing.
+
+[nd1-1]
+erzaehler: The autumn wind sweeps yellow leaves along the long road. Fridolin holds on to his monocle and reads the paper as he walks.
+
+[nd1-2]
+fridolin: [dryly] Special edition,
+erzaehler: he murmurs.
+fridolin: [dryly] At the kite festival a string snapped. The mayor’s kite flew over three villages and was last seen on top of a tower. The lesson: it all depends on the string.
+
+[nd1-3]
+fridolin: And here is a riddle,
+erzaehler: he says.
+fridolin: [mysteriously] I only walk diagonally and see only one colour all my life. My brother sees only the other. Who am I?
+erzaehler: He folds the paper.
+fridolin: [dryly] You will learn the answer after work.
+
+[nd1-out]
+erzaehler: Fridolin nods.
+fridolin: [dryly] Correct. It is the bishop. On the right diagonal, he holds the string.
+
+[nd1-say]
+fridolin: A pinned piece hangs like a kite on its string. Find two pins.
+
+[nd2-1]
+erzaehler: On the hill Vera is flying a red kite. She is in no hurry.
+vera: [warmly] The wind will hold all afternoon,
+erzaehler: she says.
+vera: [warmly] Shall we play until it drops?
+
+[nd2-out]
+erzaehler: The wind drops, and the red kite lands gently at your feet. Vera gives it to you. You get the kite sticker.
+
+[nd2-say]
+fridolin: Play at least 25 moves against Vera. Hold your position as firmly as a kite string. The result is secondary.
+
+[na1-1]
+erzaehler: Fridolin stands at the cave entrance with his lantern.
+fridolin: [seriously] Today we face what we fear,
+erzaehler: he says.
+fridolin: In your case: your own shadow.
+
+[na1-out]
+erzaehler: [mysteriously] The lantern flickers. Something moves in the cave.
+
+[na1-say]
+fridolin: Two puzzles – exactly the kind of mistake your shadow loves.
+
+[na2-1]
+erzaehler: The shadow sits down opposite you. This time you are not afraid.
+
+[na2-out]
+erzaehler: The shadow bows and dissolves. You get the courage sticker.
+
+[na2-lose]
+erzaehler: The shadow won – but you faced it. You get the courage sticker.
+
+[na2-say]
+fridolin: Play against your shadow. The result is secondary – face it.
+
+[ne1-1]
+erzaehler: Lotte has stuck a paper horn on every knight.
+lotte: [excited] Unicorns!
+erzaehler: she shouts. Gustav laughs:
+gustav: [laughing] Then show me how unicorns fork.
+
+[ne1-out]
+erzaehler: Gustav hears Lotte giggling.
+gustav: Ready?
+
+[ne1-say]
+gustav: [chuckles] Three forks. Preferably with the knight – er, unicorn.
+
+[ne2-1]
+erzaehler: Lotte sets up her unicorns.
+lotte: [giggles] Mine are the prettiest!
+
+[ne2-out]
+erzaehler: Lotte gives you a paper horn. You get the unicorn sticker.
+
+[ne2-say]
+gustav: Beat Lotte and capture at least twice with a unicorn – that is, a knight.
+
+[no1-1]
+erzaehler: Erna is knitting socks for the whole village.
+erna: [warmly] Every stitch counts,
+erzaehler: she says,
+erna: just like in the endgame.
+
+[no1-out]
+erzaehler: The first sock is finished. It fits Ben.
+
+[no1-say]
+erna: [warmly] An endgame, child: queen against king. Stitch by stitch to mate.
+
+[no2-1]
+erzaehler: Ben wants the socks – but only if you beat him.
+ben: Otherwise I’ll keep my cold feet!
+
+[no2-out]
+erzaehler: Ben is wearing two different socks and is very happy. You get the sock sticker.
+
+[no2-say]
+erna: Beat Ben, then he gets his socks. He’ll be happy anyway.
+
+[nb1-1]
+erzaehler: Erna puts on her reading glasses and opens the Pawnhollow Herald. Gustav sits beside her at the stove, his hands around a cup of tea.
+gustav: Read it to me,
+erzaehler: he says.
+gustav: I’m listening.
+erzaehler: Erna clears her throat:
+erna: [clears throat] Special edition. Today every bed stays unmade!
+
+[nb1-2]
+erna: [reading aloud, amused] With sixty-four signatures – one for every square – Lotte from the inn has won Don’t Make Your Bed Day from the mayor. The mayor signed in his pyjamas with only one eye open. From now on: no pillow gets shaken, no blanket gets folded. And pieces that don’t feel like it don’t have to move.
+
+[nb1-3]
+erzaehler: Erna lowers the paper.
+erna: [surprised] Pieces that don’t have to move? That means trouble, my dear.
+erzaehler: Outside, the lanterns are already lit in the afternoon – tonight is the longest night of the year. Gustav tilts his head and counts quietly.
+gustav: [quietly] Strange,
+erzaehler: he murmurs.
+gustav: The village clock has stopped ticking.
+
+[nb1-out]
+erzaehler: The black king wanted to stay put. He had to move anyway. Erna folds up the paper.
+erna: That’s called zugzwang. And now let’s find Lotte.
+
+[nb1-say]
+erna: There’s no day off in chess, child. Whoever is to move must move – even if they’d rather stay in bed. Get the pawn through: face the king until he has to step aside.
+
+[nb2-1]
+erzaehler: Lotte is lying across three chairs in the inn, the blanket up to her nose, the chessboard on her tummy.
+lotte: [yawning] Nobody has to do anything today,
+erzaehler: she yawns.
+lotte: It says so in the paper.
+
+[nb2-2]
+erzaehler: Gustav taps his stick against the dark window.
+gustav: [seriously] The night isn’t ending, Lotte. Without moves the sun won’t rise. And without the sun the new year won’t come.
+erzaehler: Lotte blinks over the edge of the blanket.
+lotte: Fine. One game. But your king stays in bed too – that’s the law now.
+
+[nb2-out]
+erzaehler: [warmly] With your last move the village clock starts ticking again. Behind the hills the sky grows light – just a little earlier than yesterday. From today the days get longer again. Lotte shakes up her pillow, all by herself. You get the nightcap sticker.
+
+[nb2-say]
+erna: Beat Lotte and leave your king in bed: he doesn’t move until move 15 – only castling is allowed. A well tucked-in king never gets cold.
+
+[nj1-1]
+erzaehler: Theo knocks the snow off his cap and puts the Pawnhollow Herald on Gustav’s table.
+theo: [excited] Special edition!
+erzaehler: he calls.
+theo: [amused] The tower clock has miscounted.
+
+[nj1-2]
+theo: [reading aloud, amused] At the rehearsal for New Year’s Eve the village clock struck only eleven times. It forgot the twelfth stroke. The mayor has been standing in front of it since yesterday with a glass of apple juice, waiting. Who will help the old year to a good ending?
+
+[nj1-3]
+erzaehler: Right at the bottom is a riddle:
+theo: [mysteriously] I am the smallest and never go back. When I reach my goal, I suddenly become very big. Who am I?
+erzaehler: Theo grins.
+theo: [amused] I’ll tell you the answer after training.
+
+[nj1-out]
+theo: [warmly] It’s the pawn,
+erzaehler: says Theo.
+theo: [warmly] He never goes back, and at the end of his journey he becomes a queen.
+erzaehler: Outside, the tower clock creaks.
+
+[nj1-say]
+theo: [calmly] A good ending needs a precise last move. Find the mate twice.
+
+[nj2-1]
+erzaehler: Ben is standing at the top of the clock tower, holding the bell rope.
+ben: [proudly] I’ll ring the last stroke!
+erzaehler: he calls.
+ben: [proudly] Unless you beat me before the year is over.
+
+[nj2-out]
+erzaehler: Ben makes room for you, and you ring together. Twelve! The whole village cheers, and the mayor finally drinks his apple juice. You get the bell sticker.
+
+[nj2-say]
+theo: [calmly] Beat Ben in at most 35 moves. The old year won’t wait.
+
+[pro1-1]
+erzaehler: [warmly, like telling a fairy tale] An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – René.
+
+[pro1-2]
+gustav: [gruffly, warm] Read it later,
+erzaehler: grumbles blind Gustav.
+gustav: First I want to see how you move.
+
+[pro2-1]
+erzaehler: Move your king’s pawn two squares – from E two to E four. Tap the piece, then the target square. Or slide it with your finger.
+
+[pro5-1]
+gustav: Have you played anywhere before?
+erzaehler: Gustav tilts his head.
+gustav: [warmly] Tell me your names – I’ll get to know your games, and so will your shadow.
+
+[pro6-1]
+erzaehler: Gustav smiles.
+gustav: [warmly] You have a good hand. And now – Lotte is already waiting at the window table.
+
+[pro6-2]
+erzaehler: You pocket the letter. It will take you far.
+
+[bauern-1]
+lotte: [excited] This time my pawns are getting through!
+
+[bauern-2]
+erzaehler: Something rattles under the table at the Black Knight. Lotte fishes the last knight out of the bread basket.
+lotte: [sternly, playful] You’re staying in there now.
+erzaehler: Only the pawns are left on the board.
+
+[bauern-3]
+lotte: [cheerfully] Well? Who gets across first?
+erzaehler: Lotte taps the last rank.
+lotte: [giggles] I’m already counting my steps.
+
+[bauern-say]
+erzaehler: Get there before Lotte. Bring a pawn to the last rank.
+
+[wuerfel-1]
+ben: [proudly] Hand me the die! A knight takes every roll with dignity.
+
+[wuerfel-2]
+erzaehler: A wooden die bounces across the planks. Ben catches it with his helmet.
+ben: [relieved] Saved! A knight never lets a die fall into the gorge.
+
+[wuerfel-3]
+erzaehler: He lifts the helmet.
+ben: [excited] A three! My bishop’s turn. And of all things, a pawn is in its way.
+
+[wuerfel-say]
+erzaehler: Move the piece you rolled and checkmate Ben. If it can’t move, you skip your turn. In check you may escape with any legal move.
+
+[huegel-1]
+mira: The centre belongs to whoever can wait.
+
+[huegel-2]
+erzaehler: In the fog you see four pale stones in the castle yard. Mira wipes the dew off one of them with her sleeve.
+mira: [softly] This is where the sun shone first.
+
+[huegel-3]
+erzaehler: She picks up her king.
+mira: [warmly] Mine likes the warmth too.
+
+[huegel-say]
+erzaehler: Bring your king safely to D four, E four, D five or E five. Checkmate wins too.
+
+[vorteil-1]
+vera: A small advantage is enough. You just have to keep it.
+
+[vorteil-2]
+erzaehler: Under a poplar Vera shakes a leaf out of her bag. A small wooden knight falls into the grass with it.
+vera: [amused] There you are. You’ve come along the whole way.
+
+[vorteil-3]
+erzaehler: She puts it on your side.
+vera: Now I’d like to see what it can do on its own legs.
+
+[vorteil-say]
+erzaehler: You are a knight up. Checkmate Vera. A draw is not enough here.
+
+[ueberleben-1]
+erzaehler: [mysteriously] Your shadow says nothing. It just sets up the pieces.
+
+[ueberleben-2]
+erzaehler: In the cave, water drips into a bowl. A knight lies next to the board. You reach for it. Your shadow reaches for it too. Only on its side is the knight already standing.
+
+[ueberleben-3]
+erzaehler: You count the drops. At the fifteenth, the bowl suddenly rings like a little bell.
+
+[ueberleben-say]
+erzaehler: You are a knight down. Hold out for 15 moves of your own without being checkmated.
+
+[kuchen-1]
+erna: [warmly] Look first, then nibble.
+
+[kuchen-2]
+erzaehler: Granny Erna has baked an apple cake and spread the slices over the board.
+erna: [warmly] One piece may snack. But don’t run in circles!
+
+[kuchen-say]
+erzaehler: Collect every slice of cake. Take the shortest route.
+
+[baeren-2]
+erzaehler: Someone has tipped a bag of gummy bears over the board. Two pieces look at each other. Then both look at the bears.
+
+[baeren-say]
+erzaehler: Knight against knight: who eats more gummy bears? Capturing is allowed.
+
+[koenig-say]
+erzaehler: King against king: who eats more? The kings may never touch.
+
+[meins-say]
+erzaehler: You only collect the yellow bears. The red ones block your way. Whoever finishes first wins.
+
+[turm-say]
+erzaehler: Rook against rook: who eats more? Watch out, you may capture each other.
+
+[dame-say]
+erzaehler: Queen against queen: who eats more? Never stand where the other one can capture you.
+
+[zwei-say]
+erzaehler: Your two rooks against a queen: who eats more? Capturing is allowed.
+
+[lauf-2]
+kasimir: [playfully] No checkmate today!
+erzaehler: someone calls.
+kasimir: Whoever reaches the goal wins.
+erzaehler: Quickly you clear the other pieces off the board.
+
+[lauf-say]
+erzaehler: Both kings want to cross the board. Whoever reaches the last rank first wins. Kings may never stand next to each other.
+
+[kaefig-say]
+erzaehler: Lock the king in with your queen until he has no square left. If he reaches the bottom rank or takes the queen, he is free.
+
+[mauer-1]
+erna: [warmly] Think around the corner and you get there sooner.
+
+[mauer-2]
+erzaehler: Granny Erna has set up walls and flags on the board.
+erna: [warmly] No opponent today. Just you and the shortest way.
+
+[mauer-say]
+erzaehler: Fetch all the flags in as few moves as possible. Only the knight can jump over walls.
+
+[herde-say]
+erzaehler: Bring one of your eight pawns to the last rank. The rook wants to capture them all first.
+
+[schafe-say]
+erzaehler: Your pawns are sheep: one square diagonally forward. The king is the wolf: one square diagonally in any direction. Trap him before he gets past. No capturing.
+
+[platz-1]
+erna: [warmly] Order on the board, order in the head.
+
+[platz-say]
+erzaehler: Bring each piece to the square with its symbol. Use as few moves as possible.
+
+[jagd-say]
+erzaehler: Stop eight pawns with your two rooks. If one reaches the bottom, you lose.
+
+[tausch-1]
+erna: [warmly] Left to right, right to left. And nobody pushes.
+
+[tausch-say]
+erzaehler: White and Black swap sides. You move both colours, and nothing is captured.
+
+[suche-1]
+erna: [warmly] I hid them well. But not too well.
+
+[suche-2]
+erzaehler: Granny Erna slides an empty board over to you.
+erna: [warmly] You don’t need quick fingers today, just good eyes. Take your time.
+
+[suche-say]
+erzaehler: Track down hidden pieces
+
+[reise-1]
+erna: [warmly] My grandfather once rode around the whole village like that.
+
+[reise-say]
+erzaehler: Visit every square with the knight
+
+[frieden-1]
+erna: [warmly] Good neighbours keep out of each other’s soup.
+
+[frieden-say]
+erzaehler: Place pieces that do not attack each other
+
+[wache-1]
+erna: [warmly] From my bench I can see the whole village.
+
+[wache-say]
+erzaehler: Guard everything with few pieces

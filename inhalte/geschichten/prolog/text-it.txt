@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La lettera
+
+GESCHICHTE
+Una sera qualunque al «Cavallo Nero». Ma al tuo posto c’è una lettera, sigillata con ceralacca rossa. Sopra: una torre. E il tuo nome – <b>{n}</b>.
+
+«Leggila dopo», brontola Gustav il cieco. «Prima voglio vedere come muovi.»
+
+KNOPF
+Alla scacchiera ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La prima mossa
+
+GESCHICHTE
+Muovi il pedone di re di due case – da <b>e2</b> to <b>e4</b>. Tocca il pezzo, poi la casa di arrivo. Oppure trascinalo col dito.
+
+KNOPF
+Avanti ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Le tue tracce
+
+GESCHICHTE
+«Hai già giocato da qualche parte?» Gustav inclina la testa. «Dimmi i tuoi nomi – conoscerò le tue partite, e anche la tua ombra.»
+
+Puoi recuperare le tue partite più tardi nel profilo, in «Le mie partite». Anche senza account puoi incollare un PGN o aprire un file.
+
+KNOPF
+Avanti ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+La porta si apre
+
+GESCHICHTE
+Gustav sorride. «Hai una buona mano. E ora – Lotte ti aspetta già al tavolo vicino alla finestra.»
+
+Metti in tasca la lettera. Ti porterà lontano.
+
+KNOPF
+Inizia il capitolo 1 ›

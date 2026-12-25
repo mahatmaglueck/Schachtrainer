@@ -16,12 +16,13 @@ namespace {
         return [$bin, ['url' => Depot::SOURCE . "v$v/stimmen-$name.bin", 'bytes' => strlen($bin), 'sha256' => hash('sha256', $bin), 'index' => $index]];
     }
     $root = sys_get_temp_dir() . '/st-voices-' . getmypid();
-    mkdir("$root/data", 0700, true);
+    foreach (['de', 'en'] as $l) { foreach (['brett', 'reise'] as $d) { mkdir("$root/stimmen/$l/$d", 0700, true); } }
+    $write = fn (string $l, array $brett, array $reise) => [file_put_contents("$root/stimmen/$l/brett/aufnahmen.json", json_encode($brett)), file_put_contents("$root/stimmen/$l/reise/aufnahmen.json", json_encode($reise))];
     $app = new OCP\Files\IAppData(); $http = new OCP\Http\Client\IClientService();
     $v = new Voices(new Depot($app, $http, new OCP\ITempManager())); $v->root = $root;
-    $release = function (array $brett, array $geschichten, string $ver) use ($root, $http): array {
+    $release = function (array $brett, array $geschichten, string $ver) use ($write, $http): array {
         [$b, $bd] = part('brett', $brett, $ver); [$g, $gd] = part('geschichten', $geschichten, $ver);
-        file_put_contents("$root/data/stimmen.json", json_encode(['brett' => $bd, 'geschichten' => $gd]));
+        $write('de', $bd, $gd);
         $http->files = [$bd['url'] => $b, $gd['url'] => $g];
         return [$bd, $gd];
     };
@@ -85,7 +86,7 @@ namespace {
     // Andere Sprachen: eigene Teile, geladen erst, wenn jemand die App so öffnet. Deutsch bleibt unberührt.
     $app->dirs = []; $cfg->v = []; [$bd, $gd] = $release(['ben-k1234abcd' => ['0123456789', 'b1']], ['dorf1-1' => ['CCC', 'a2']], '2.1.0');
     [$eb, $ebd] = part('brett-en', ['ben-k1234abcd' => ['english', 'x1']], '0'); [$eg, $egd] = part('geschichten-en', ['dorf1-1' => ['story', 'x2']], '0');
-    file_put_contents("$root/data/stimmen-en.json", json_encode(['brett' => $ebd, 'geschichten' => $egd])); $http->files += [$ebd['url'] => $eb, $egd['url'] => $eg]; $http->asked = [];
+    $write('en', $ebd, $egd); $http->files += [$ebd['url'] => $eb, $egd['url'] => $eg]; $http->asked = [];
     check($order->languages() === ['de'] && $c->stories('en')->data['state'] === 'missing' && $c->stories('fr')->data['state'] === 'none' && $c->stories('../x')->data['state'] === 'missing', 'vor dem Öffnen');
     $order->seen('en'); $w = $cfg->v; $time->now += 60; $order->seen('en'); check(isset($w['voices_langs']) && $cfg->v === $w, 'höchstens einmal am Tag geschrieben');
     $order->seen('../'); check($order->languages() === ['en'], 'nur benutzte Sprachen'); $job->go();
@@ -95,16 +96,17 @@ namespace {
     check($v->list('en') === ['ben-k1234abcd' => 'x1', 'dorf1-1' => 'x2'] && count($v->list()) === 2 && $c->play('ben-k1234abcd')->data === '0123456789' && $c->play('dorf1-1', 'en')->data === 'story', 'zwei Sprachen nebeneinander');
     check($c->status()->data['board'] === ['state' => 'ready', 'count' => 2, 'mb' => 0], 'Verwaltung zählt alle Sprachen');
     $order->seen('fr'); check($c->status()->data['board']['state'] === 'ready' && $order->due() === [], 'Sprache ohne Aufnahmen stört nicht');
-    $time->now += 91 * 86400; check($order->languages() === ['de'], 'nach drei Monaten vergessen'); unlink("$root/data/stimmen-en.json"); $app->dirs = []; $cfg->v = [];
+    $time->now += 91 * 86400; check($order->languages() === ['de'], 'nach drei Monaten vergessen'); $app->dirs = []; $cfg->v = [];
 
     // Nur vom eigenen Release, nur stimmige Verzeichnisse
     foreach ([['url' => 'https://example.org/x.bin'], ['sha256' => 'x'], ['bytes' => 2], ['index' => ['../x' => [0, 1, 'a']]], ['index' => []]] as $bad) {
         check(Depot::valid($bad + $bd) === null, 'ungültig: ' . key($bad));
     }
-    // Aus dem Quellcode installiert: Dateien gewinnen, geladen wird nichts
-    mkdir("$root/audio/de", 0700, true); file_put_contents("$root/audio/de/aufnahmen.json", '{"dorf1-1":"z"}'); $n = count($http->asked); $cfg->v = []; $job->go(); $c->askStories();
-    check($state() === ['bundled', 'bundled'] && $v->list() === ['dorf1-1' => 'z'] && count($http->asked) === $n && $cfg->v === [] && $c->stories()->data['state'] === 'bundled', 'mitgeliefert');
-    foreach (["$root/audio/de/aufnahmen.json", "$root/data/stimmen.json"] as $f) { unlink($f); }
-    foreach (["$root/audio/de", "$root/audio", "$root/data", $root] as $f) { rmdir($f); }
+    // Die echten Verzeichnisse: Jede Sprache hat beide Teile, und der Server nimmt sie an.
+    $v->root = __DIR__ . '/..'; $app->dirs = [];
+    foreach (['de', 'en', 'es', 'fr', 'it', 'ja', 'nl', 'pl', 'pt', 'ru', 'zh'] as $l) {
+        foreach (Voices::parts($l) as $p) { check($v->status($p)['state'] === 'missing' && $v->status($p)['mb'] > 0, "Verzeichnis $p"); }
+    }
+    foreach ([...glob("$root/stimmen/*/*/*.json"), ...array_reverse([$root, "$root/stimmen", ...glob("$root/stimmen/*"), ...glob("$root/stimmen/*/*")])] as $f) { is_dir($f) ? rmdir($f) : unlink($f); }
     echo "Stimmen: Brett von selbst, Geschichten auf Wunsch, Prüfen, Ersetzen und Ausliefern in Ordnung\n";
 }

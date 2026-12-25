@@ -1,0 +1,45 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nz1-ton]
+ton: 6 Wooden window shutters swing open, cheerful spring birds chirping, a light breeze through curtains
+
+[nz1-1]
+erzaehler: Über Nacht ist der Frühling gekommen. Erna reißt im Wirtshaus alle Fenster auf und schlägt den Bauernhainer Boten auf, dass der Staub nur so fliegt.
+
+[nz1-2]
+erna: [reading aloud, amused] Extrablatt,
+erzaehler: liest sie.
+erna: [reading aloud, amused] Großer Frühjahrsputz! Zwei Läufer standen den ganzen Winter auf ihrem Feld und haben Moos angesetzt. Ein Springer wurde schlafend im Besenschrank gefunden. Alle Figuren sollen bitte sofort an die frische Luft.
+
+[nz1-3]
+erzaehler: Daneben steht ein Rätsel:
+erna: [mysteriously] Mit jedem Schritt wechsle ich die Farbe, und über jeden Zaun springe ich hinweg. Wer bin ich?
+erzaehler: Erna zwinkert.
+erna: [warmly] Erst wird geputzt, Kind. Dann wird geraten.
+
+[nz1-out]
+erzaehler: Die Fenster sind offen, die Figuren sind draußen.
+erna: [amused] Es war der Springer,
+erzaehler: verrät Erna.
+erna: [chuckles] Der steht auch nie gern im Schrank.
+
+[nz1-say]
+erna: [warmly] Eine Eröffnung, mein Schatz. Hol jede Figur heraus, die noch im Schrank steht.
+
+[nz2-ton]
+ton: 6 A straw broom sweeping a stone path outdoors in spring, birds singing, a wooden gate creaks
+
+[nz2-1]
+erzaehler: Mira lehnt am Zaun, den Schild frisch poliert.
+mira: [calmly] Ich warte gern,
+erzaehler: sagt sie.
+mira: [calmly] Aber im Frühling warte ich draußen.
+erzaehler: Erna drückt dir einen Besen in die Hand.
+
+[nz2-out]
+erzaehler: Kein Staub mehr auf dem Brett. Mira nickt langsam.
+mira: [softly] So ist es schöner.
+erzaehler: Du bekommst den Frühlings-Sticker.
+
+[nz2-say]
+erna: [warmly] Spiel gegen Mira und hol bis zum 12. Zug beide Springer und beide Läufer heraus. Das Ergebnis ist egal, Kind.

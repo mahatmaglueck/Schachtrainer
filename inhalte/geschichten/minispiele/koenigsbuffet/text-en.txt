@@ -1,0 +1,11 @@
+TITEL
+King’s buffet
+
+GEGNER ZUR BEGRÜSSUNG
+My king hasn’t had breakfast yet!
+
+REGEL
+King against king: who eats more? The kings may never touch.
+
+TIPP
+Stand so that the other king can’t get past. That is called the opposition.

@@ -1,0 +1,51 @@
+TITEL
+Giornata del puzzle
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Il pezzo mancante
+
+GESCHICHTE
+Fuori nevica, e alla locanda mezzo villaggio lavora da tre giorni a un puzzle. Mille pezzi, tutta Pedonia, ogni tetto e ogni lanterna. Solo nel mezzo c’è ancora un buco.
+
+«Edizione straordinaria», legge Theo ad alta voce. «Al sindaco manca l’ultimo pezzo. Si è cercato sotto tutti i tappeti. Sono stati trovati tre calzini, un panino al formaggio e un alfiere. Il pezzo resta introvabile.»
+
+Sotto c’è un indovinello: «Abito nell’angolo e vado sempre dritto. Una sola volta nella partita salto oltre il mio re. Chi sono?» Theo si infila la matita dietro l’orecchio. «Prima cerchi il buco, poi la risposta.»
+
+AUFTRAG
+Trova due volte il matto sull’ultima traversa. Se davanti al re non c’è un varco, non può uscire.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+«È la torre», dice Theo. «E al re serve un varco, altrimenti resta bloccato.» In quel momento si apre la porta ed entra un vento gelido.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Due pezzi che combaciano
+
+GESCHICHTE
+Kai è sulla porta, con la neve sul mantello grigio. Tra due dita tiene un pezzo del puzzle. «Era lassù, al Passo del Tuono», dice. «Il vento.»
+
+Si siede alla scacchiera. «Anche re e torre sono due pezzi», dice. «Mostrami che sai unirli. Allora è vostro.»
+
+AUFTRAG
+Gioca contro Kai e arrocca al più tardi entro la 10a mossa. Kai attacca presto, quindi metti il re al sicuro in tempo. Il risultato non conta.
+
+REGEL
+Arroccare al più tardi entro la 10a mossa.
+
+DANACH
+Kai preme il pezzo nel varco. Clic. Si vede qualcuno con un cappuccio verde, proprio in mezzo alla piazza del villaggio. «Ma sei tu», dice Theo. «Ora siamo al completo.» Ricevi l’adesivo del puzzle.
+
+GEGNER AM ANFANG
+Io attacco. Dov’è il tuo re?
+
+GEGNER GEWINNT
+Troppo lento. La prossima volta costruisci più in fretta.
+
+GEGNER VERLIERT
+Lavoro pulito. Ogni pezzo combaciava.

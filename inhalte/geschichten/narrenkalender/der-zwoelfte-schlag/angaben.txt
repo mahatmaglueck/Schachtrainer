@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: neujahr
+ZEICHEN: 🔔
+FARBEN: indigo77, indigo36
+BEGINN: 29. Dezember
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nj1
+LEHRER: Theo
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Matt in 1, Matt in 2
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nj2
+LEHRER: Theo
+AUFGABE: Duell
+GEGNER: Ben
+ZIEL: gewinnen
+BEDINGUNG: höchstens Züge 35

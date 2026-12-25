@@ -1,0 +1,11 @@
+TITEL
+Duas contra uma
+
+GEGNER ZUR BEGRÜSSUNG
+Duas contra uma. Chega-me.
+
+REGEL
+As tuas duas torres contra uma dama: quem come mais? Podes capturar.
+
+TIPP
+Protege uma torre com a outra. Assim a dama não se atreve.

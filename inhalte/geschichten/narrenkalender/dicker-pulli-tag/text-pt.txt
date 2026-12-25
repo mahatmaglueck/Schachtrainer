@@ -1,0 +1,45 @@
+TITEL
+Dia da camisola grossa
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+O aquecimento fica desligado
+
+GESCHICHTE
+Hoje o aquecimento da taberna fica desligado – Dia da camisola grossa. Entra pela porta um gigante com uma camisola tão grossa como um colchão: Paul Camisola, lenhador das montanhas. «Quem passa frio contra mim», resmunga, «não agasalhou bem o seu rei.»
+
+AUFTRAG
+Aquece com uma abertura, {n}. Desenvolver, rocar – e ficas quentinho.
+
+KNOPF
+Jogar uma abertura
+
+DANACH
+Já estás quente. O Paul dá umas palmadinhas na cadeira à frente dele.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Bem agasalhado
+
+GESCHICHTE
+O Paul senta-se e a cadeira range. A Erna pôs-te um cachecol. «Agasalha-o», sussurra o Gustav, «antes que venha o vento.»
+
+AUFTRAG
+Vence o Paul – e roca o mais tardar no 10.º lance. Um rei sem camisola constipa-se.
+
+REGEL
+Ganhar e rocar o mais tardar no 10.º lance.
+
+DANACH
+O Paul tira uma das camisolas e oferece-ta. É enorme. Recebes o autocolante da camisola.
+
+GEGNER AM ANFANG
+Então, bem agasalhado?
+
+GEGNER GEWINNT
+Brrr – o teu rei congelou. Para o ano traz cachecol!
+
+GEGNER VERLIERT
+Quentinho e seguro. Respeito, pequeno lenhador.

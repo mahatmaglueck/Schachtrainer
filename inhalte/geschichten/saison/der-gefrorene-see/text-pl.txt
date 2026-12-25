@@ -1,0 +1,51 @@
+TITEL
+Zamarznięte jezioro
+
+ORT
+zamarznięte jezioro
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Lód na jeziorze
+
+GESCHICHTE
+Do Pionkowa przyszła zima. Dachy noszą grube czapy śniegu, a jezioro na skraju wsi zamarzło tak mocno, że dzieci jeżdżą po nim na łyżwach.
+
+Pewnego wieczoru na środku lodu stoi szachownica – cała wyrzeźbiona z lodu, figury skrzą się w świetle latarni. Obok młoda kobieta w bladoniebieskim płaszczu, z kryształkami lodu we włosach. „Jestem Frostine,” woła. „Przychodzę tylko, gdy jezioro zamarza. I gram tylko z najlepszymi.”
+
+Gustav mocniej zawiązuje szalik. „Na lodzie łatwo się poślizgnąć, {n}. Frostine czeka właśnie na to. Rozgrzej się – taktyką.”
+
+AUFTRAG
+Dwa zadania na rozgrzewkę. Frostine nie wybacza żadnej niebronionej figury – na lodzie liczy się każdy krok.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+Palce masz ciepłe, wzrok jasny. Frostine przywołuje cię gestem na lód.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Szachy na lodzie
+
+GESCHICHTE
+Lód cicho trzeszczy pod twoimi stopami. Frostine stawia ostatnią figurę, jej oddech tworzy małe obłoczki. „Kto popełni błąd na lodzie,” mówi, „ślizga się aż do brzegu.”
+
+Pół wsi stoi na brzegu, owinięte kocami. Gustav trzyma latarnię wysoko.
+
+AUFTRAG
+Powoli i spokojnie, {n}. Nie poślizgnij się – najpierw patrz, potem ruszaj.
+
+DANACH
+Frostine się śmieje, a jej figury topnieją w małe kałuże. „Stoisz pewnie na lodzie. Następnej zimy wrócę – silniejsza.” Daje ci kryształek lodu, który nigdy nie topnieje.
+
+GEGNER AM ANFANG
+Kto popełni błąd na lodzie, ślizga się aż do brzegu!
+
+GEGNER GEWINNT
+Poślizgnąłeś się! Wróć, gdy będziesz stać pewnie.
+
+GEGNER VERLIERT
+Stoisz pewnie na lodzie. Następnej zimy wrócę – silniejsza!

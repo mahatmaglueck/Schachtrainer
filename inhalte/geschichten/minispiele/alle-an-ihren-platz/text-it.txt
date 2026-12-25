@@ -1,0 +1,11 @@
+TITEL
+Tutti al proprio posto
+
+GEGNER ZUR BEGRÜSSUNG
+Ordine sulla scacchiera, ordine in testa.
+
+REGEL
+Porta ogni pezzo sulla casa con il suo simbolo. Usa meno mosse possibili.
+
+TIPP
+A volte un pezzo deve prima farsi da parte.

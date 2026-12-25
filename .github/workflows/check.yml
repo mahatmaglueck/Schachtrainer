@@ -7,6 +7,8 @@ on:
     branches: [main]
   pull_request:
   workflow_call:
+  # Für Stände, die „Einbauen“ abgelegt hat (einbauen.yml)
+  workflow_dispatch:
 # Kommt ein neuer Stand in denselben Pull-Request, ist die Prüfung des alten hinfällig.
 concurrency:
   group: pruefung-${{ github.workflow }}-${{ github.ref }}
@@ -20,11 +22,13 @@ jobs:
       - name: PHP-Syntax
         run: find lib templates appinfo -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Oberfläche bauen und mit dem Repo vergleichen
-        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img figuren
+        run: python3 src/build.py && git diff --exit-code -- templates js css engine/app/static img inhalte stimmen
       - name: Versionsnummer einheitlich
         run: python3 tests/version_test.py
       - name: Übersetzungen
         run: python3 tests/i18n_test.py
+      - name: Geschichten, Figuren und Lernkarten
+        run: python3 tools/inhalte.py && python3 tests/inhalte_test.py
       - name: Sprechliste und Aufnahme
         run: python3 tests/stimmen_test.py
       - name: Designsystem
@@ -74,7 +78,7 @@ jobs:
       - name: Frische Rätsel packen, prüfen und ergänzen, neue Geschichten melden
         run: python3 tests/raetsel_test.py && php tests/puzzle_pack.php
       - name: Paket klein genug für den App Store
-        run: bash tools/paket.sh /tmp/paket "$(sed -n 's:.*<version>\(.*\)</version>.*:\1:p' appinfo/info.xml)"
+        run: bash tools/paket.sh /tmp/paket
       - name: Voreingestellte Lernzeit
         run: php tests/plan_minutes.php
       - name: Notfall-Engine

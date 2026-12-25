@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: puzzle
+ERSCHEINT: ohne App-Update
+ZEICHEN: 🧩
+FARBEN: sky62, sky29
+BEGINN: 29. Januar
+TAGE: 7
+
+--------------- ABSCHNITT 1 ---------------
+LEHRER: Theo
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Grundreihenmatt
+
+--------------- ABSCHNITT 2 ---------------
+LEHRER: Theo
+AUFGABE: Duell
+GEGNER: Kai
+ZIEL: spielen
+BEDINGUNG: Rochade bis Zug 10

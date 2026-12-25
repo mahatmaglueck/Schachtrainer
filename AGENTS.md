@@ -23,7 +23,7 @@ Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanle
 
 ## Arbeitsablauf
 
-1. Nur in `src/`, `l10n/`, `lib/`, `tools/`, `tests/`, `docs/` ändern. `templates/frame.html`, `js/st-app.js`,
+1. Nur in `inhalte/`, `stimmen/`, `src/`, `l10n/`, `lib/`, `tools/`, `tests/`, `docs/` ändern. `templates/frame.html`, `js/st-app.js`,
    `css/st-frame.css`, `js/lang-*.js` und `engine/app/static/` entstehen mit `python3 src/build.py`.
    Vorher `npm --prefix tests run format` ausführen, damit `src/app/` einheitlich formatiert bleibt.
 2. Designregeln in [docs/design.md](docs/design.md) einhalten: Grundwerte, vorhandene Bausteine, Hauptbrett `#board`,
@@ -32,5 +32,5 @@ Vor jeder Änderung [Designhandbuch](docs/design.md) und [Veröffentlichungsanle
 4. Neue Version: Änderungen bis zum nächsten Release unter der noch unveröffentlichten Nummer sammeln und dort im CHANGELOG ergänzen. Nur wenn die Nummer in `appinfo/info.xml` schon veröffentlicht ist, an drei Stellen erhöhen (`tests/version_test.py`). Ein Tag `vX.Y.Z` funktioniert nur, wenn `appinfo/info.xml` auf `main` genau diese Version trägt. Das Release legt Rene an.
 5. Benutzerdaten (`ot-…`) nur erweitern, nie umdeuten. Datenbankänderungen nur als neue Migration.
 6. Antworten und Commit-Nachrichten auf Deutsch.
-7. Geschichte, Figuren und neue Kapitel nach [docs/story-bibel.md](docs/story-bibel.md).
+7. Geschichte, Figuren und neue Kapitel nach [docs/story-bibel.md](docs/story-bibel.md), Aufbau nach [inhalte/ANLEITUNG.txt](inhalte/ANLEITUNG.txt). René pflegt `inhalte/` selbst: Dort bleiben Namen, Fehlertexte und Anleitung deutsch und ohne Fachwörter.
 8. Ideen aus anderen Projekten in [docs/vorbilder.md](docs/vorbilder.md) eintragen und nach der Umsetzung den Stand ändern. Fremden Code nur mit geprüfter Lizenz übernehmen.

@@ -29,9 +29,9 @@ module.exports=async function today(browser,out){
    assert.match(await row('daily').innerText(),/Tagesrätsel[\s\S]*1450/);assert.match(await row('game').innerText(),/Lotte[\s\S]*Zug 3/)
    const pieces=id=>row(id).locator('.mb b').count();assert.equal(await pieces('match-11'),32);assert.equal(await pieces('game'),32)
    assert.equal(await pieces('daily'),0,'Vor dem ersten Versuch verrät die Karte keine Stellung, denn die Zeit zählt')
-   const boards=()=>p.evaluate(()=>[...document.querySelectorAll('#today .tdCard .mb')].every(m=>{const a=m.closest('.tdArt').getBoundingClientRect(),r=[...m.children].map(x=>x.getBoundingClientRect());return Math.max(...r.map(x=>x.bottom))<=a.bottom+1&&Math.max(...r.map(x=>x.right))<=a.right+1&&Math.abs(r[0].width-r[0].height)<1}))
+   const boards=(zuHoch=false)=>p.evaluate(zuHoch=>{const mb=document.querySelector('.tdCard .mb');if(zuHoch)mb.style.height='140%';try{return [...document.querySelectorAll('#today .tdCard .mb')].every(m=>{const a=m.closest('.tdArt').getBoundingClientRect(),r=[...m.children].map(x=>x.getBoundingClientRect());return Math.max(...r.map(x=>x.bottom))<=a.bottom+1&&Math.max(...r.map(x=>x.right))<=a.right+1&&Math.abs(r[0].width-r[0].height)<1})}finally{if(zuHoch)mb.style.height=''}},zuHoch)
    assert.ok(await boards(),'Alle acht Reihen sind zu sehen')
-   await p.evaluate(()=>{document.querySelector('.tdCard .mb').style.height='140%'});assert.ok(!await boards(),'Die Messung erkennt abgeschnittene Bretter');await p.evaluate(()=>{document.querySelector('.tdCard .mb').style.height=''})
+   assert.ok(!await boards(true),'Die Messung erkennt abgeschnittene Bretter')
    const measure=()=>p.evaluate(()=>{
     const v=e=>e.getClientRects().length>0,bad=[]
     for(const e of document.querySelectorAll('#today button,#today b,#today small,#today h2,#today h3,#today h4,#today p')){if(!v(e)||e.closest('.mb')||e.id==='tdTripH')continue;const r=e.getBoundingClientRect(),shelf=e.closest('.tdShelf')

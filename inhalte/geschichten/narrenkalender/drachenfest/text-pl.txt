@@ -1,0 +1,49 @@
+TITEL
+Święto Latawców
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Zerwany sznurek
+
+GESCHICHTE
+Jesienny wiatr zamiata żółte liście na długiej drodze. Fridolin przytrzymuje monokl i czyta gazetę, idąc.
+
+„Wydanie specjalne”, mruczy. „Na święcie latawców zerwał się sznurek. Latawiec burmistrza przeleciał nad trzema wioskami i ostatni raz widziano go na szczycie wieży. Wniosek: wszystko zależy od sznurka.”
+
+„A tu zagadka”, mówi. „Chodzę tylko na ukos i całe życie widzę tylko jeden kolor. Mój brat widzi tylko ten drugi. Kim jestem?” Składa gazetę. „Rozwiązanie pozna pan po pracy.”
+
+AUFTRAG
+Związana figura wisi jak latawiec na sznurku. Proszę znaleźć dwa związania.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+Fridolin kiwa głową. „Zgadza się. To goniec. Na właściwej przekątnej to on trzyma sznurek.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Czerwony latawiec
+
+GESCHICHTE
+Na wzgórzu Vera puszcza czerwonego latawca. Nie spieszy się. „Wiatr utrzyma się całe popołudnie”, mówi. „Zagramy, aż ucichnie?”
+
+AUFTRAG
+Proszę zagrać co najmniej 25 ruchów z Verą. Proszę trzymać swoją pozycję mocno jak sznurek latawca. Wynik jest drugorzędny.
+
+REGEL
+Zagrać co najmniej 25 ruchów.
+
+DANACH
+Wiatr cichnie i czerwony latawiec łagodnie ląduje u twoich stóp. Vera ci go daje. Dostajesz naklejkę „Latawiec”.
+
+GEGNER AM ANFANG
+Wiatr jest dobry. Zaczynajmy.
+
+GEGNER GEWINNT
+Twój sznurek się zerwał. Zdarza się.
+
+GEGNER VERLIERT
+Sznurek został w twoich rękach. Pięknie.

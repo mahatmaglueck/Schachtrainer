@@ -1,0 +1,7 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[frieden-1]
+erna: [warmly] Wer sich nicht in die Suppe spuckt, bleibt lange Nachbar.
+
+[frieden-say]
+erzaehler: Figuren aufstellen, die sich nicht angreifen

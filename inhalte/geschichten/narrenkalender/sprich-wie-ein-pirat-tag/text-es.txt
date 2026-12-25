@@ -1,0 +1,42 @@
+TITEL
+Día de hablar como un pirata
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+¡Ah del barco, marinero de agua dulce!
+
+GESCHICHTE
+En el estanque del pueblo se mece una balsa con bandera de calavera. Un hombre con pata de palo grita: «¡Ah del barco! ¡Capitán Patatuerta! ¡Abordo cada tablero y saqueo cada pieza!». Theo suspira: «Solo juega gambitos. Aprende dónde están las horquillas».
+
+AUFTRAG
+Encuentra dos horquillas. Un pirata siempre deja algo al descubierto.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+«Arrr», dice Theo. Lo miras. Hace como si no hubiera dicho nada.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+¡Al abordaje!
+
+GESCHICHTE
+Patatuerta coloca las piezas sobre un barril. «¡Quien pierda friega la cubierta!»
+
+AUFTRAG
+Gana al capitán. Toma sus peones de gambito sin miedo – pero sigue desarrollando.
+
+DANACH
+Patatuerta friega la cubierta maldiciendo. Recibes la pegatina del pirata.
+
+GEGNER AM ANFANG
+¡Arrr! ¡Listos para el abordaje!
+
+GEGNER GEWINNT
+¡Jo, jo! ¡Al bote contigo, marinero de agua dulce!
+
+GEGNER VERLIERT
+Por mi pata de palo … ¡eres un auténtico lobo de mar!

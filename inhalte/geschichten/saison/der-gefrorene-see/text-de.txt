@@ -1,0 +1,51 @@
+TITEL
+Der gefrorene See
+
+ORT
+der gefrorene See
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Eis auf dem See
+
+GESCHICHTE
+Der Winter ist über Bauernhain gekommen. Die Dächer tragen dicke Schneemützen, und der See am Dorfrand ist so fest gefroren, dass die Kinder darauf Schlittschuh laufen.
+
+Eines Abends steht mitten auf dem Eis ein Schachbrett – ganz aus Eis geschnitzt, mit Figuren, die im Laternenlicht funkeln. Daneben eine junge Frau im hellblauen Mantel, Eiskristalle im Haar. „Ich bin Frostine“, ruft sie. „Ich komme nur, wenn der See zufriert. Und ich spiele nur gegen die Besten.“
+
+Gustav zieht seinen Schal fester. „Auf Eis rutscht man leicht aus, {n}. Frostine wartet nur darauf. Wärm dich auf – mit Taktik.“
+
+AUFTRAG
+Zwei Rätsel zum Aufwärmen. Frostine verzeiht keinen ungedeckten Stein – auf dem Eis zählt jeder Schritt.
+
+KNOPF
+Zwei Rätsel lösen
+
+DANACH
+Deine Finger sind warm, dein Blick ist klar. Frostine winkt dich aufs Eis.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Das Eisschach
+
+GESCHICHTE
+Das Eis knackt leise unter deinen Füßen. Frostine stellt die letzte Figur auf, ihr Atem bildet kleine Wolken. „Wer auf dem Eis einen Fehler macht“, sagt sie, „der rutscht bis ans Ufer.“
+
+Das halbe Dorf steht am Ufer, eingewickelt in Decken. Gustav hält die Laterne hoch.
+
+AUFTRAG
+Langsam und sicher, {n}. Nicht rutschen – erst schauen, dann ziehen.
+
+DANACH
+Frostine lacht, und ihre Figuren schmelzen zu kleinen Pfützen. „Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker.“ Sie schenkt dir einen Eiskristall, der nicht schmilzt.
+
+GEGNER AM ANFANG
+Wer auf dem Eis einen Fehler macht, rutscht bis ans Ufer!
+
+GEGNER GEWINNT
+Ausgerutscht! Komm wieder, wenn du festen Stand hast.
+
+GEGNER VERLIERT
+Du stehst sicher auf dem Eis. Nächsten Winter komme ich wieder – stärker!

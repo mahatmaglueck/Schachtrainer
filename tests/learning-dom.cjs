@@ -2670,10 +2670,10 @@ async function checkPlaySelection(w){
  q('#spsetx').click()
  assert.ok(sel()&&hidden('#spsetup')&&run("ls.get('ot-spsave','')")===save)
  assert.equal(run("ls.get('ot-ngcol','w')+'|'+CK.tc"),'w|off')
- // Start mit vorhandener Partie: erst Bestätigung; Zurück und Escape lassen alles unverändert
+ // Start mit vorhandener Partie: erst Bestätigung; Kreuz und Escape lassen alles unverändert. „Zur Partie“ prüft fenster-browser.cjs
  q('#scur [data-sp=setup]').click();q('#spsetup [data-sp=go]').click()
  assert.ok(q('#askw')&&!hidden('#askw')&&sel())
- q('#askw [data-no]').click()
+ q('#askw [data-x]').click()
  assert.ok(hidden('#askw')&&sel()&&run("ls.get('ot-spsave','')")===save)
  q('#spsetup [data-sp=go]').click();esc()
  assert.ok(hidden('#askw')&&sel()&&run("ls.get('ot-spsave','')")===save)

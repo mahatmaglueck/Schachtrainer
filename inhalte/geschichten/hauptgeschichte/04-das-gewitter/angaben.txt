@@ -1,0 +1,21 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: gewitter
+ZEICHEN: ⚡
+FARBEN: sky60, blue24
+ENDGEGNER: Kai
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: gew1
+LEHRER: Theo
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Gabel, Fesselung
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: gew2
+LEHRER: Theo
+AUFGABE: Duell
+GEGNER: Kai
+ZIEL: gewinnen
+BEDENKZEIT: 10+5
+VORHER STARK IN: Taktik 5

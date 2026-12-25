@@ -1,0 +1,11 @@
+TITEL
+Sheep and wolf
+
+GEGNER ZUR BEGRÜSSUNG
+Awoooo! Today I am the wolf.
+
+REGEL
+Your pawns are sheep: one square diagonally forward. The king is the wolf: one square diagonally in any direction. Trap him before he gets past. No capturing.
+
+TIPP
+Keep the sheep in line. Every gap helps the wolf.

@@ -1,0 +1,45 @@
+TITEL
+Journée mondiale des échecs
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Une visite de la tour
+
+GESCHICHTE
+Le jour de la Journée mondiale des échecs, une calèche s’arrête devant l’auberge. Turmalin en descend, le maître de la tour noire. « Une fois par an, dit-il, je joue contre quiconque ose. » Irina est déjà à côté de toi.
+
+AUFTRAG
+Deux mats en deux pour s’échauffer. Contre Turmalin, il te faut la tête claire.
+
+KNOPF
+Résoudre deux énigmes
+
+DANACH
+Irina hoche la tête une fois. Ça suffit.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La simultanée du village
+
+GESCHICHTE
+Turmalin joue sur douze échiquiers à la fois. Devant le tien, il reste un peu plus longtemps.
+
+AUFTRAG
+Joue contre Turmalin. Tu n’es pas obligé de gagner – mais donne tout.
+
+DANACH
+Turmalin te serre la main. « À l’année prochaine. » Tu reçois l’autocollant de la Journée mondiale des échecs.
+
+DANACH BEI NIEDERLAGE
+Turmalin te serre quand même la main. « Tu as osé. À l’année prochaine. » Tu reçois l’autocollant de la Journée mondiale des échecs.
+
+GEGNER AM ANFANG
+Lors de la Journée mondiale des échecs, tout le monde joue contre tout le monde. Même contre moi.
+
+GEGNER GEWINNT
+Bien joué. On recommence l’année prochaine ?
+
+GEGNER VERLIERT
+Remarquable. Vraiment remarquable.

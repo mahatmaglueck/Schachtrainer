@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: kissen
+ZEICHEN: 🪶
+FARBEN: amber88, amber49
+BEGINN: 2. April
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: nk1
+LEHRER: Oma Erna
+AUFGABE: Rätsel
+ANZAHL: 2
+THEMEN: Hängende Figur
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: nk2
+LEHRER: Oma Erna
+AUFGABE: Duell
+GEGNER: Ben
+ZIEL: gewinnen
+BEDINGUNG: mindestens schlagen 6

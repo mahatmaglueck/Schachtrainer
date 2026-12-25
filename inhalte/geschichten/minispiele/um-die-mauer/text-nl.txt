@@ -1,0 +1,14 @@
+TITEL
+Om de muur
+
+GEGNER ZUR BEGRÜSSUNG
+Wie om de hoek denkt, is er sneller.
+
+EINLEITUNG
+Oma Erna heeft muren en vlaggen op het bord gezet. “Vandaag geen tegenstander, {n}. Alleen jij en de kortste weg.”
+
+REGEL
+Haal alle vlaggen in zo weinig mogelijk zetten. Alleen het paard springt over muren.
+
+TIPP
+Zoek eerst de weg naar de moeilijkst bereikbare vlag.

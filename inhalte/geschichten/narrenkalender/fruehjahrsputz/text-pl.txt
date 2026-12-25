@@ -1,0 +1,49 @@
+TITEL
+Wiosenne porządki
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Otwierać okna!
+
+GESCHICHTE
+Przez noc przyszła wiosna. Erna otwiera na oścież wszystkie okna w gospodzie i rozkłada „Gońca z Pionkowa” tak energicznie, że aż kurz leci.
+
+„Wydanie specjalne”, czyta. „Wielkie wiosenne porządki! Dwa gońce całą zimę stały na swoich polach i obrosły mchem. Skoczka znaleziono śpiącego w schowku na miotły. Wszystkie figury proszone są o natychmiastowe wyjście na świeże powietrze.”
+
+Obok jest zagadka: „Z każdym krokiem zmieniam kolor i przeskakuję każdy płot. Kim jestem?” Erna mruga okiem. „Najpierw sprzątamy, dziecko. Potem zgadujemy.”
+
+AUFTRAG
+Debiut, mój skarbie. Wyprowadź każdą figurę, która jeszcze stoi w schowku.
+
+KNOPF
+Zagraj debiut
+
+DANACH
+Okna są otwarte, figury są na dworze. „To był skoczek”, zdradza Erna. „On też nie lubi stać w schowku.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Wszystkie figury na dwór
+
+GESCHICHTE
+Mira opiera się o płot, jej tarcza jest świeżo wypolerowana. „Lubię czekać”, mówi. „Ale wiosną czekam na dworze.” Erna wciska ci do ręki miotłę.
+
+AUFTRAG
+Zagraj z Mirą i wyprowadź do 12. ruchu oba skoczki i oba gońce. Wynik nie ma znaczenia, dziecko.
+
+REGEL
+Rozwinąć do 12. ruchu oba skoczki i oba gońce.
+
+DANACH
+Na szachownicy nie ma już kurzu. Mira powoli kiwa głową. „Tak jest ładniej.” Dostajesz naklejkę „Wiosna”.
+
+GEGNER AM ANFANG
+Czekałam całą zimę. Dzisiaj nie.
+
+GEGNER GEWINNT
+Twoje figury jeszcze spały.
+
+GEGNER VERLIERT
+Dobrze przewietrzone. Szacunek.

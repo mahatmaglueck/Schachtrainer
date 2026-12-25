@@ -1,0 +1,36 @@
+TITEL
+Dia de enfrentar os teus medos
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+A gruta chama
+
+GESCHICHTE
+O Fridolin está à entrada da gruta com a lanterna. «Hoje enfrentamos o que tememos», diz. «No seu caso: a sua própria sombra.»
+
+AUFTRAG
+Dois problemas – exatamente o tipo de erro que a sua sombra adora.
+
+KNOPF
+Resolver dois desafios
+
+DANACH
+A lanterna tremeluz. Algo se move na gruta.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Olhos nos olhos
+
+GESCHICHTE
+A sombra senta-se à tua frente. Desta vez não tens medo.
+
+AUFTRAG
+Jogue contra a sua sombra. O resultado é secundário – enfrente-a.
+
+DANACH
+A sombra faz uma vénia e desfaz-se. Recebes o autocolante da coragem.
+
+DANACH BEI NIEDERLAGE
+A sombra ganhou – mas enfrentaste-a. Recebes o autocolante da coragem.

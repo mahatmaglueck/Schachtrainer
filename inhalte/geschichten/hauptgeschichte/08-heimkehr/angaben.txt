@@ -1,0 +1,11 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: heim
+ZEICHEN: 🌅
+FARBEN: amber71, amber43b
+ENDGEGNER: keiner
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: heim1
+LEHRER: Gustav
+AUFGABE: Lesen
+SCHALTER: go=friends

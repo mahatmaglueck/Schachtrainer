@@ -1,0 +1,119 @@
+TITEL
+Wyruszenie
+
+AKT
+Akt I
+
+ORT
+karczma
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Zwykły świat
+
+GESCHICHTE
+W Pionkowie zegary tykają wolniej. Wieczorem, gdy zapalają się latarnie, na drewnianych stołach karczmy „Czarny Skoczek” stukają figury. Ludzie grają tu tak, jak jedzą zupę: szybko, głośno i bez większego namysłu.
+
+{n} siedzi tu prawie co wieczór. I prawie co wieczór przy stoliku pod oknem czeka Lotte – najszybsza dziewczyna we wsi, słynna z tego, że już w trzecim ruchu wysyła hetmana na wycieczkę.
+
+W kącie, gdzie nie dociera światło, siedzi ślepy Gustav. Już nie gra. Tylko słucha. Niektórzy mówią, że kiedyś był najlepszy w okolicy. Nikt go nigdy nie zapytał.
+
+„No, {n}? Partyjka?” Lotte ustawia figury, zanim zdążysz odpowiedzieć. „Dziś jestem nie do pokonania!”
+
+AUFTRAG
+Po prostu graj. Słucham – wynik dziś się nie liczy.
+
+DANACH
+Figury się przewracają, partia skończona. Lotte już ustawia następną. Ale w ciemnym kącie ktoś podniósł głowę – jakby usłyszał ruch, którego dawno nie słyszał.
+
+GEGNER AM ANFANG
+No, {n}? Partyjka przy stoliku pod oknem? Dziś jestem nie do pokonania!
+
+GEGNER GEWINNT
+Ha! Cała karczma to widziała!
+
+GEGNER VERLIERT
+Ojej. Gustav ci coś podszepnął?
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Wezwanie
+
+GESCHICHTE
+Gdy większość ludzi już wyszła, Gustav dwa razy stuka laską w podłogę. To znaczy: chodź tu. Siadasz obok niego. Świeca migocze w jego okrągłych ciemnych okularach.
+
+„Twój jedenasty ruch,” mówi cicho. „To nie był przypadek. Widziałeś coś, czego nikt tu nie widzi.”
+
+Potem opowiada ci to, czego nigdy nikomu nie opowiedział. O Turmalinie, mistrzu w czarnej wieży za Mglistymi Górami, którego nikt nie pokonuje. I że sam tam był. Czterdzieści lat temu. I wrócił z pustymi rękami.
+
+Wciska ci coś do ręki: małego drewnianego pionka z nacięciem na głowie. „Miałem go wtedy w kieszeni. Dokończ to, czego ja nie dokończyłem.”
+
+{n} śmieje się nerwowo. Wieża? Przecież nawet z Lotte nie wygrywasz na pewno. Gustav tylko się uśmiecha. „Każdy mistrz przegrywał. Chodź. Zaprowadzę cię do kogoś, kto nauczy cię przegrywać rzadziej.”
+
+AUFTRAG
+Bałem się wtedy, gdy to było ważne. Ty się nie będziesz bać.
+
+KNOPF
+Ruszam w drogę
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Mentorka
+
+GESCHICHTE
+Gustav bierze cię pod rękę. Nie potrzebuje ścieżki – liczy kroki. Czterdzieści dwa do studni, w lewo obok piekarni, potem pod górę po bruku do ostatniego domu, tego, który pachnie szarlotką.
+
+Puka trzy razy. Drzwi otwierają się, zanim opuści rękę. „Przyprowadzasz mi gościa o tej porze, bracie?” Babcia Erna przygląda ci się znad okularów. Potem widzi drewnianego pionka w twojej dłoni – i milknie.
+
+„Dał ci go,” mówi. To nie pytanie. „To wejdź, dziecko. Siadaj.” Gustav zostaje w progu. „Jest surowsza niż ja,” mówi, wychodząc. „Dlatego jest lepsza.”
+
+Na kuchennym stole stoi szachownica z wytartymi drewnianymi figurami. Erna stuka w nią trzy razy: „Trzy zasady. Po pierwsze: wyprowadź figury, zanim zaatakujesz. Po drugie: schowaj króla w bezpieczne miejsce. Po trzecie –” podnosi palec – „nigdy, przenigdy nie zostawiaj wiszącej figury.”
+
+„To brzmi łatwo,” mówisz. „Bo jest,” mówi Erna. „Dlatego wszyscy zapominają. Nawet mój brat raz zapomniał. Na samej górze wieży.”
+
+AUFTRAG
+Obejrzyj sobie partię włoską, skarbie – ruch po ruchu, wszystko ci wyjaśnię. Nie musisz niczego zapamiętywać. Zapamiętaj tylko trzy zasady: zajmij centrum, rozwijaj figury, król w bezpieczne miejsce.
+
+KNOPF
+Do partii włoskiej
+
+DANACH
+Erna kiwa głową z zadowoleniem i podsuwa ci kawałek ciasta. „Jutro pójdziesz do karczmy i zagrasz z Lotte. Nie po to, żeby wygrać. Żeby sprawdzić, czy zasady działają.”
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+Próg
+
+GESCHICHTE
+Gdy wchodzisz do karczmy, robi się cicho. Wieść się rozeszła: {n} był u Gustava. I u Erny. I od tamtej pory nosi w kieszeni coś, czego nikomu nie wolno zobaczyć.
+
+Lotte siedzi przy stoliku pod oknem z założonymi rękami. „Więc chcesz iść do wieży.” Ustawia figury, tym razem powoli. „To najpierw musisz przejść przeze mnie. Nie puszczę cię tylko dlatego, że ten staruszek cię lubi.”
+
+Pół wsi tłoczy się wokół stołu. Gustav siedzi w swoim kącie z zamkniętymi oczami, jakby spał. Nie śpi.
+
+Pierwsza zasada, myślisz. Figury do przodu.
+
+AUFTRAG
+Dokończ partię. Brama wioski otworzy się bez względu na wynik.
+
+DANACH
+Lotte wpatruje się w szachownicę. Potem się uśmiecha i wyciąga rękę. „Dobra. Możesz iść. Ale napiszesz mi, jak wieża wygląda w środku.” Następnego ranka Erna odprowadza cię na skraj lasu. Tam się zatrzymuje. „Dalej idziesz sam, dziecko.”
+
+DANACH OHNE SIEG
+Lotte chowa figury. „Obiecaj mi rewanż, gdy wrócisz!” Razem idziecie do otwartej bramy wioski.
+
+BELOHNUNG
+Wędrowiec
+
+GEGNER AM ANFANG
+Więc chcesz iść do wieży? Pokaż, czego nauczyła cię babcia Erna.
+
+GEGNER GEWINNT
+Brama jest otwarta. Uważaj na moście!
+
+GEGNER VERLIERT
+Dobra … możesz iść. Pozdrów ode mnie mistrza!

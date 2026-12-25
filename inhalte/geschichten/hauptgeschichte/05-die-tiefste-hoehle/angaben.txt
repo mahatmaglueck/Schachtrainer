@@ -1,0 +1,19 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: hoehle
+ZEICHEN: 🕯️
+FARBEN: blue38, blue12
+ENDGEGNER: Schatten
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: hoe1
+LEHRER: Fridolin
+AUFGABE: Eigene Fehler
+ANZAHL: 2
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: hoe2
+LEHRER: Fridolin
+AUFGABE: Duell
+GEGNER: Schatten
+ZIEL: gewinnen
+BEDENKZEIT: 10+5

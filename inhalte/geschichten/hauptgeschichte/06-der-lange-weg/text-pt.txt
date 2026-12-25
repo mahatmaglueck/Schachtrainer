@@ -1,0 +1,57 @@
+TITEL
+O longo caminho
+
+AKT
+Ato II
+
+ORT
+o longo caminho
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+A andarilha
+
+GESCHICHTE
+Depois da caverna começa uma interminável alameda de choupos. Bem no fim, minúscula, você vê a torre pela primeira vez. Ela é mais negra do que Gustav descreveu.
+
+Sobre um marco de pedra está sentada uma jovem de cabelo escuro curto e jaqueta de trilha verde-oliva, um mapa nos joelhos, uma bússola numa corrente. “Eu sou a Vera”, diz ela. “Faço o caminho até a torre todos os dias. Nunca corri.”
+
+Fridolin pigarreia. “A Vera não vence com um golpe, mas com cem pequenos passos. Você conhece mesmo suas aberturas? Ou só mais ou menos?”
+
+AUFTRAG
+Vera abre com o gambito da dama. Jogue os três primeiros lances de pretas sem ajuda.
+
+KNOPF
+Para o Gambito da Dama
+
+DANACH
+Vera dobra o mapa. “Bem preparado. Então vamos caminhar juntos um trecho.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Cem pequenos passos
+
+GESCHICHTE
+Sob o último choupo, Vera coloca um tabuleiro sobre um toco. O sol da tarde estende sombras longas. “Não jogo buscando armadilhas”, diz ela. “Jogo por boas casas. No fim você simplesmente não tem mais nenhuma.”
+
+O relógio dela faz tique-taque ao seu lado. Atrás dela, mais perto do que nunca, a torre negra se ergue para o céu.
+
+AUFTRAG
+Faça um plano. E depois outro. Quem não tem plano pertence à Vera.
+
+DANACH
+Vera sorri e coloca a bússola na sua mão. “Você não precisa mais dela – mas leve assim mesmo.” Fridolin se despede com uma breve reverência. “Daqui em diante só conta o que você aprendeu.” No portão da torre espera alguém de casaco azul-escuro – com uma carta na mão.
+
+BELOHNUNG
+Desbravador
+
+GEGNER AM ANFANG
+Não jogo buscando armadilhas. Jogo por boas casas.
+
+GEGNER GEWINNT
+Cem pequenos passos – e você não tinha mais boas casas.
+
+GEGNER VERLIERT
+Você encontra seu caminho. Leve minha bússola assim mesmo.

@@ -1,0 +1,11 @@
+TITEL
+Owce i wilk
+
+GEGNER ZUR BEGRÜSSUNG
+Auuu! Dziś jestem wilkiem.
+
+REGEL
+Twoje pionki to owce: jedno pole na ukos do przodu. Król to wilk: jedno pole na ukos w każdą stronę. Zamknij go, zanim przejdzie. Bez bicia.
+
+TIPP
+Trzymaj owce w rzędzie. Każda luka pomaga wilkowi.

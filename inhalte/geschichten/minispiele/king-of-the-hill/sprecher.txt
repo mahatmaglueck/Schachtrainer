@@ -1,0 +1,15 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[huegel-1]
+mira: Die Mitte gehört dem, der warten kann.
+
+[huegel-2]
+erzaehler: Im Nebel siehst du vier helle Steine im Burghof. Mira wischt mit dem Ärmel den Tau von einem davon.
+mira: [softly] Hier hat die Sonne zuerst geschienen.
+
+[huegel-3]
+erzaehler: Sie nimmt ihren König in die Hand.
+mira: [warmly] Meiner mag die Wärme auch.
+
+[huegel-say]
+erzaehler: Bring deinen König sicher auf eines der vier Felder in der Mitte. Auch Matt gewinnt.

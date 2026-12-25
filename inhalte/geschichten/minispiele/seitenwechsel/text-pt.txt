@@ -1,0 +1,11 @@
+TITEL
+Troca de lado
+
+GEGNER ZUR BEGRÜSSUNG
+Da esquerda para a direita, da direita para a esquerda. E ninguém empurra.
+
+REGEL
+Brancas e pretas trocam de lado. Moves as duas cores e não há capturas.
+
+TIPP
+Faz todas andarem em círculo e ninguém estorva.

@@ -1,0 +1,49 @@
+TITEL
+La duodécima campanada
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El reloj que contó mal
+
+GESCHICHTE
+Theo se sacude la nieve del gorro y deja el Heraldo de Peonilla sobre la mesa de Gustav. «¡Edición especial!», exclama. «El reloj de la torre ha contado mal.»
+
+«En el ensayo de Nochevieja, el reloj del pueblo solo dio once campanadas. Olvidó la duodécima. Desde ayer, el alcalde espera delante con un vaso de zumo de manzana. ¿Quién ayuda al año viejo a acabar bien?»
+
+Abajo del todo hay una adivinanza: «Soy el más pequeño y nunca retrocedo. Cuando llego a la meta, de repente me hago muy grande. ¿Quién soy?» Theo sonríe. «Te diré la respuesta después del entrenamiento.»
+
+AUFTRAG
+Un buen final necesita una última jugada precisa. Encuentra el mate dos veces.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+«Es el peón», dice Theo. «Nunca retrocede, y al final del viaje se convierte en dama.» Fuera cruje el reloj de la torre.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+La última campanada
+
+GESCHICHTE
+Ben está en lo alto de la torre del reloj y agarra la cuerda de la campana. «¡La última campanada la doy yo!», grita. «A no ser que me ganes antes de que acabe el año.»
+
+AUFTRAG
+Gana a Ben en 35 jugadas como máximo. El año viejo no espera.
+
+REGEL
+Ganar en 35 jugadas como máximo.
+
+DANACH
+Ben te hace sitio y tocáis juntos. ¡Doce! Todo el pueblo lo celebra, y el alcalde por fin se bebe su zumo de manzana. Recibes la pegatina de la campana.
+
+GEGNER AM ANFANG
+El reloj ha dado once. ¡La duodécima la doy yo!
+
+GEGNER GEWINNT
+¡Dong! Esa era mi campanada.
+
+GEGNER VERLIERT
+Vale, tocamos juntos. ¡Pero cuento yo!

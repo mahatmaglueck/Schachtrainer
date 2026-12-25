@@ -1,0 +1,49 @@
+TITEL
+Jour des Sept Dormants
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+L’invité sur l’échiquier
+
+GESCHICHTE
+Dans le jardin de l’auberge, les abeilles bourdonnent. Sur l’échiquier de Gustav, exactement là où devrait se trouver le roi, un petit animal gris est couché et ronfle. « Un loir », chuchote Gustav.
+
+« Édition spéciale », lit Lotte à voix haute. « S’il fait soleil aujourd’hui, il fera beau pendant sept semaines. S’il pleut aujourd’hui, il pleuvra pendant sept semaines. C’est ce que disent les anciens. Prière de ne pas réveiller le loir, il tient le temps dans sa patte ! »
+
+En dessous se trouve une devinette : « Tout le monde veille sur moi. Au début je me cache, à la fin on a besoin de moi. Qui suis-je ? » Gustav sourit. « Le mieux, pour trouver, c’est de jouer une finale. »
+
+AUFTRAG
+Une finale avec la tour. Réveille ton roi, car la tour n’y arrive pas toute seule.
+
+KNOPF
+Jouer une finale
+
+DANACH
+L’animal gris bâille, s’étire et quitte l’échiquier à petits pas. « C’est le roi », dit Gustav. « En finale, même lui doit se lever. »
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Sept semaines de soleil
+
+GESCHICHTE
+Le loir s’est confortablement installé sur l’épaule de Lotte. « Chut », fait-elle. « On joue tout doucement. Et celui qui amène un pion jusqu’au bout décide du temps. »
+
+AUFTRAG
+Bats Lotte et transforme un pion en chemin. Alors le soleil brillera pendant sept semaines.
+
+REGEL
+Gagner et transformer un pion en chemin.
+
+DANACH
+Lotte jubile aussi doucement qu’elle peut. Le loir ouvre un œil, et le nuage au-dessus de l’auberge se dissipe. Tu reçois l’autocollant du soleil.
+
+GEGNER AM ANFANG
+Chut ! Ne joue pas si fort, il dort !
+
+GEGNER GEWINNT
+Gagné ! Oups, maintenant il est réveillé.
+
+GEGNER VERLIERT
+Bon, d’accord. Alors c’est toi qui décides du temps.

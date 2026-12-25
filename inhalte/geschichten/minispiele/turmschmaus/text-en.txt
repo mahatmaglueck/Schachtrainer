@@ -1,0 +1,11 @@
+TITEL
+Rook feast
+
+GEGNER ZUR BEGRÜSSUNG
+My rook fears nothing but an empty stomach!
+
+REGEL
+Rook against rook: who eats more? Watch out, you may capture each other.
+
+TIPP
+Before every move, look along the whole rank and the whole file.

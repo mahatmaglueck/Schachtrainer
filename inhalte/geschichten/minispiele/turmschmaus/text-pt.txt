@@ -1,0 +1,11 @@
+TITEL
+Banquete das torres
+
+GEGNER ZUR BEGRÜSSUNG
+A minha torre só teme a barriga vazia!
+
+REGEL
+Torre contra torre: quem come mais? Cuidado, podem capturar-se.
+
+TIPP
+Antes de cada lance, olha toda a fila e toda a coluna.

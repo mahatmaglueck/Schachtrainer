@@ -1,0 +1,34 @@
+TITEL
+Pawn race
+
+ORT
+Pawnhollow
+
+GEGNER ZUR BEGRÜSSUNG
+This time my pawns are getting through!
+
+EINLEITUNG
+Something rattles under the table at the Black Knight. Lotte fishes the last knight out of the bread basket. “You’re staying in there now.” Only the pawns are left on the board.
+
+“Well, {n}? Who gets across first?” Lotte taps the last rank. “I’m already counting my steps.”
+
+AUFTRAG
+Get there before Lotte. Bring a pawn to the last rank.
+
+REGEL
+Pawns only! The first to get a pawn to the last rank wins. Whoever has no move left or loses all pawns loses.
+
+TIPP
+Count the steps to the goal. Which pawn has a clear path?
+
+WEITERE TIPPS
+Pawns capture diagonally forward. A pawn no enemy pawn can stop any more is called a passed pawn.
+
+Count the moves to the last rank: whoever needs fewer wins the race.
+
+A breakthrough often helps: give up one pawn so another one gets free.
+
+Keep your pawns together – side by side they protect each other.
+
+LERNZIEL
+Pawn play, breakthroughs, promotion

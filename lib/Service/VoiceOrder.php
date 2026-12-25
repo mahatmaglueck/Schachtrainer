@@ -102,7 +102,7 @@ class VoiceOrder {
 	public function overview(string $part): array {
 		$all = array_map(fn (string $l) => $this->voices->status(Voices::parts($l)[$part === Voices::BOARD ? 0 : 1]), $this->languages());
 		$states = array_column($all, 'state');
-		foreach (['missing', 'old', 'ready', 'bundled', 'none'] as $state) {
+		foreach (['missing', 'old', 'ready', 'none'] as $state) {
 			if (in_array($state, $states, true)) {
 				break;
 			}

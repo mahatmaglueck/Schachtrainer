@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: kroete
+ZEICHEN: 🐢
+FARBEN: leaf74, leaf30
+BEGINN: 23. Mai
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: ns1
+LEHRER: Theo
+AUFGABE: Endspiel
+ANZAHL: 1
+ENDSPIEL: Bauer durchbringen
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: ns2
+LEHRER: Theo
+AUFGABE: Duell
+GEGNER: Vera
+ZIEL: spielen
+BEDINGUNG: mindestens Züge 40

@@ -14,7 +14,9 @@ function askBox(title, o = {}) {
       'askw',
       (o.icon ? icon(o.icon) + ' ' : '') + esc(title),
       (o.text ? '<p>' + esc(o.text) + '</p>' : '') +
-        '<div class="askBtns"><button type="button" class="btn" data-no>' +
+        '<div class="askBtns"><button type="button" class="btn' +
+        (o.back ? ' pri' : '') +
+        '" data-no>' +
         esc(o.no || (o.yes === false ? T('tour.back') : trRaw('Abbrechen'))) +
         '</button>' +
         (o.yes === false
@@ -39,7 +41,12 @@ function askBox(title, o = {}) {
       resolve(true);
       o.done?.();
     };
-    no.onclick = w.__close;
+    // back: Der linke Knopf führt selbst irgendwohin. Kreuz, Escape und daneben tippen schließen nur.
+    no.onclick = () => {
+      if (!w.__done) return;
+      w.__close();
+      o.back?.();
+    };
     no.focus({ preventScroll: true });
     if (!yes) return;
     yes.onclick = () => {

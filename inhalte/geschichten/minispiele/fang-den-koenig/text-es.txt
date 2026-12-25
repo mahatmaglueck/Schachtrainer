@@ -1,0 +1,11 @@
+TITEL
+Atrapa al rey
+
+GEGNER ZUR BEGRÜSSUNG
+¡Nunca atraparás a mi rey!
+
+REGEL
+Encierra al rey con tu dama hasta que no tenga casillas. Si llega a la fila de abajo o captura la dama, queda libre.
+
+TIPP
+Quítale primero una fila entera y no te acerques demasiado.

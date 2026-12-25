@@ -1,0 +1,66 @@
+TITEL
+Wieża
+
+AKT
+Akt III
+
+ORT
+wieża
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Żelazna Irina
+
+GESCHICHTE
+Wieża jest wyższa, niż mówił Gustav. Czarny kamień, przez pierwsze sto metrów ani jednego okna. Przy bramie stoi kobieta w granatowym płaszczu, ze srebrną broszką przy kołnierzu.
+
+„Irina,” mówi. Podaje list. Pismo jest koślawe, jak u kogoś, kto nie widzi, co pisze. „Od Gustava,” mówi Irina. „Przyszedł tydzień temu. Pisze, że dziecko z Pionkowa nosi jego pionka. I że tym razem mam się spisać lepiej niż z nim.”
+
+Wpatrujesz się w nią. Irina nie drgnie. „Nie patrz tak. Tu na górze czas płynie inaczej. Gustav się zestarzał. Ja nie. Byłam jego trenerką. Był dobry. W końcówce przeciw Turmalinowi zostawił jednego wiszącego pionka – i nigdy więcej tu nie wrócił.”
+
+„Turmalin nie przegrywa w grze środkowej. Przegrywa, jeśli w ogóle, w końcówce. Więc uczysz się końcówek.” Odwraca się i wchodzi po schodach. Na każdym półpiętrze stoi szachownica z zaledwie kilkoma figurami.
+
+AUFTRAG
+Lucena. Raz. Czysto. Kto nie umie zbudować mostu, nie dojdzie na górę.
+
+KNOPF
+Do pozycji Luceny
+
+DANACH
+Irina patrzy na ostatnią szachownicę. Przez chwilę wydaje ci się, że się uśmiecha. „Jutro,” mówi. „Śpij. I weź pionka ze sobą na górę.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ostatnia próba
+
+GESCHICHTE
+Na samej górze wieży jest cicho. Jedna komnata, jedna szachownica, a za nią postać w granatowej szacie z kapturem. Na palcu pierścień z ciemnoczerwonym kamieniem.
+
+Kładziesz drewnianego pionka Gustava obok szachownicy. Turmalin długo na niego patrzy. „Nacięcie,” mówi cicho. „Zrobił je wtedy paznokciem, gdy myślał. Czterdzieści lat.”
+
+„Przebyłeś długą drogę, {n},” mówi Turmalin. Jego głos jest spokojny, niemal życzliwy. „Z Pionkowa aż tutaj. Niewielu to się udało.” Irina stawia zegar na stole. Piętnaście minut.
+
+Wszystko wokół ciebie ciemnieje i cichnie – zostaje tylko szachownica. „Nie musisz wygrać,” mówi Turmalin. „Musisz tylko pokazać wszystko, czego się nauczyłeś. I nie zostawić wiszącego pionka.”
+
+AUFTRAG
+Graj. Każdy ruch się liczy.
+
+DANACH
+Turmalin delikatnie kładzie swojego króla na szachownicy. Długo nikt się nie odzywa. Potem bierze pionka Gustava, obraca go w palcach i oddaje ci go. „Zabierz go do domu. Powiedz mu, że został rozegrany do końca.” Obok kładzie pierścień. „Wieża należy teraz także do ciebie.”
+
+DANACH BEI NIEDERLAGE
+Turmalin daje mata, spokojny jak zawsze. Ale wstaje i się kłania – tobie i małemu drewnianemu pionkowi. „Nie zostawiłeś niczego wiszącego, co dało się obronić. Wracaj, kiedy chcesz – drzwi zostają otwarte.” Irina kładzie ci rękę na ramieniu. „Dobrze zagrane,” mówi. To pierwszy raz.
+
+BELOHNUNG
+Mistrz
+
+GEGNER AM ANFANG
+Zaszedłeś daleko, {n}. Pokaż mi wszystko, czego się nauczyłeś.
+
+GEGNER GEWINNT
+Walczyłeś. Wracaj – drzwi zostają otwarte.
+
+GEGNER VERLIERT
+Wieża należy teraz także do ciebie.

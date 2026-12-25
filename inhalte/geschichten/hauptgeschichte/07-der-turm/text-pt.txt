@@ -1,0 +1,66 @@
+TITEL
+A torre
+
+AKT
+Ato III
+
+ORT
+a torre
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Irina de ferro
+
+GESCHICHTE
+A torre é mais alta do que Gustav disse. Pedra negra, nenhuma janela nos primeiros cem metros. No portão está uma mulher de casaco azul-escuro, com um broche de prata na gola.
+
+“Irina”, diz ela. Estende a carta para você. A letra é tremida, como a de alguém que não vê o que escreve. “Do Gustav”, diz Irina. “Chegou há uma semana. Ele escreve que uma criança de Vila Peão carrega o peão dele. E que desta vez eu devo fazer melhor do que fiz com ele.”
+
+Você a encara. Irina não move um músculo. “Não me olhe assim. Aqui em cima o tempo corre de outro jeito. Gustav envelheceu. Eu não. Eu fui a treinadora dele. Ele era bom. No final contra Turmalin deixou um único peão pendurado – e nunca mais subiu aqui.”
+
+“Turmalin não perde no meio-jogo. Se perde, perde no final. Então você vai aprender finais.” Ela se vira e sobe a escada. Em cada patamar há um tabuleiro com poucas peças.
+
+AUFTRAG
+Lucena. Uma vez. Limpo. Quem não sabe construir a ponte não chega ao topo.
+
+KNOPF
+Para a posição de Lucena
+
+DANACH
+Irina olha para o último tabuleiro. Por um instante você acha que ela sorri. “Amanhã”, diz ela. “Durma. E leve o peão lá para cima.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+A prova final
+
+GESCHICHTE
+No alto da torre reina o silêncio. Uma única sala, um único tabuleiro e, atrás dele, uma figura de manto com capuz azul-meia-noite. Num dedo, um anel com uma pedra vermelho-escura.
+
+Você coloca o peão de madeira do Gustav ao lado do tabuleiro. Turmalin o observa por muito tempo. “O entalhe”, diz ele baixinho. “Ele o fez com a unha do polegar naquela época, enquanto pensava. Quarenta anos.”
+
+“Você percorreu um longo caminho, {n}”, diz Turmalin. Sua voz é calma, quase gentil. “De Vila Peão até aqui. Poucos conseguiram.” Irina coloca o relógio sobre a mesa. Quinze minutos.
+
+Tudo ao seu redor fica escuro e silencioso – só resta o tabuleiro. “Você não precisa vencer”, diz Turmalin. “Só precisa mostrar tudo o que aprendeu. E não deixar nenhum peão pendurado.”
+
+AUFTRAG
+Jogue. Cada lance conta.
+
+DANACH
+Turmalin deita suavemente o rei no tabuleiro. Por muito tempo ninguém fala. Depois ele pega o peão do Gustav, gira-o entre os dedos e o devolve a você. “Leve-o para casa. Diga a ele que foi jogado até o fim.” Ele coloca o anel ao lado. “A torre agora também é sua.”
+
+DANACH BEI NIEDERLAGE
+Turmalin dá mate, calmo como sempre. Mas se levanta e se curva – diante de você e do pequeno peão de madeira. “Você não deixou pendurado nada que pudesse ser defendido. Volte quando quiser – a porta continua aberta.” Irina põe a mão no seu ombro. “Bem jogado”, diz ela. É a primeira vez.
+
+BELOHNUNG
+Mestre
+
+GEGNER AM ANFANG
+Você chegou longe, {n}. Mostre-me tudo o que aprendeu.
+
+GEGNER GEWINNT
+Você lutou. Volte – a porta continua aberta.
+
+GEGNER VERLIERT
+A torre agora também é sua.

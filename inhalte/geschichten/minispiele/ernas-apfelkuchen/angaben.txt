@@ -1,0 +1,3 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: kuchen
+TEXTE: na

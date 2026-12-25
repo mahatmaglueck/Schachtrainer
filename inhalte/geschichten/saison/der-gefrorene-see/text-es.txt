@@ -1,0 +1,51 @@
+TITEL
+El lago helado
+
+ORT
+el lago helado
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Hielo en el lago
+
+GESCHICHTE
+El invierno ha llegado a Peonilla. Los tejados llevan gruesos gorros de nieve, y el lago al borde del pueblo está tan helado que los niños patinan sobre él.
+
+Una tarde aparece un tablero en medio del hielo – tallado entero en hielo, sus piezas centellean a la luz de los faroles. A su lado, una joven con un abrigo azul pálido y cristales de hielo en el pelo. «Soy Frostine», exclama. «Solo vengo cuando el lago se hiela. Y solo juego contra los mejores.»
+
+Gustav se ajusta la bufanda. «En el hielo se resbala fácil, {n}. Frostine espera justo eso. Calienta – con táctica.»
+
+AUFTRAG
+Dos acertijos para calentar. Frostine no perdona ninguna pieza sin proteger – sobre el hielo cuenta cada paso.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+Tienes los dedos calientes y la mirada clara. Frostine te hace señas para que salgas al hielo.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ajedrez sobre hielo
+
+GESCHICHTE
+El hielo cruje suavemente bajo tus pies. Frostine coloca la última pieza; su aliento forma nubecillas. «Quien comete un error sobre el hielo», dice, «resbala hasta la orilla.»
+
+Medio pueblo está en la orilla, envuelto en mantas. Gustav sostiene el farol en alto.
+
+AUFTRAG
+Despacio, {n}. No resbales – primero mira, luego mueve.
+
+DANACH
+Frostine se ríe, y sus piezas se derriten en pequeños charcos. «Pisas firme sobre el hielo. El próximo invierno volveré – más fuerte.» Te regala un cristal de hielo que nunca se derrite.
+
+GEGNER AM ANFANG
+¡Quien comete un error sobre el hielo resbala hasta la orilla!
+
+GEGNER GEWINNT
+¡Resbalaste! Vuelve cuando pises firme.
+
+GEGNER VERLIERT
+Pisas firme sobre el hielo. El próximo invierno volveré – ¡más fuerte!

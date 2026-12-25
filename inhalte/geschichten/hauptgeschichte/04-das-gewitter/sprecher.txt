@@ -1,0 +1,45 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[gew1-1]
+erzaehler: Drei Tage wandert ihr bergauf, Theo voraus, du hinterher. Abends am Feuer erzählt er von Schülern, die es weit geschafft haben – und von einem, den er nie vergessen hat: einem jungen Mann aus einem Dorf namens Bauernhain, der vor vierzig Jahren hier oben übernachtet hat. Du sagst nichts. [softly] Der Holzbauer in deiner Tasche wird plötzlich schwer.
+
+[gew1-2]
+erzaehler: Am Donnerpass steht eine Holzhütte, über der Tür ein verwittertes Schild: „Schachverein Gipfelsturm“. Drinnen riecht es nach Kaffee und Kreide. Theo hängt eine Tafel voller Pfeile und Diagramme an die Wand.
+
+[gew1-3]
+theo: Kai,
+erzaehler: sagt er,
+theo: ist der Blitz vom Donnerpass. Er gewinnt nicht durch Geduld. [intensely] Er gewinnt in einem einzigen Moment – mit einer Gabel, einer Fesselung, einem Schlag, den du nicht kommen siehst.
+
+[gew1-4]
+erzaehler: Er dreht die Tafel um.
+theo: Wir trainieren genau diesen Moment. Bis du ihn siehst, bevor er kommt.
+
+[gew1-out]
+erzaehler: Theo klappt sein Notizbuch zu.
+theo: Gut. [quietly] Morgen zieht ein Gewitter auf. Kai liebt Gewitter.
+
+[gew1-say]
+theo: Zwei schnelle Rätsel. Kai lebt von Gabeln und Fesselungen – finde sie vor ihm. Nicht raten: erst Schachs, Schläge, Drohungen.
+
+[gew2-1]
+erzaehler: [tense] Der Himmel ist schwarz, als du die Passhöhe erreichst. Auf einem flachen Felsen steht ein Brett, daneben eine Schachuhr. Kai lehnt dagegen, den sturmgrauen Umhang um die Schultern.
+
+[gew2-2]
+kai: Du bist also der aus dem Dorf.
+erzaehler: Ein Blitz zuckt über den Grat.
+kai: [coldly] Zehn Minuten. Wer zuerst blinzelt, verliert.
+
+[gew2-3]
+erzaehler: Der Donner rollt. Kai drückt die Uhr.
+
+[gew2-out]
+erzaehler: Als der Regen nachlässt, kippt Kai seinen König um.
+kai: Ich hab dich unterschätzt,
+erzaehler: murmelt er. Dann zeigt er nach Westen.
+kai: Der Weg zum Turm führt unter dem Berg hindurch.
+erzaehler: Theo bleibt an der Hütte stehen.
+theo: [softly] Weiter gehe ich nicht. Da unten brauchst du jemanden, der genauer hinsieht als ich. Frag in der alten Bibliothek nach Fridolin. [chuckles] Und erschrick nicht – er ist so freundlich, wie er aussieht.
+
+[gew2-say]
+theo: Prüf bei jedem seiner Züge: Was droht er? Erst dann ziehst du.

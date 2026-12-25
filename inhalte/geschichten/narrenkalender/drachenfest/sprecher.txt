@@ -1,0 +1,41 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nd1-ton]
+ton: 6 Autumn wind gusts and dry leaves rustling, a taut string snaps, a paper kite flutters away
+
+[nd1-1]
+erzaehler: Der Herbstwind fegt gelbe Blätter über den langen Weg. Fridolin hält sein Monokel fest und liest im Gehen die Zeitung.
+
+[nd1-2]
+fridolin: [dryly] Extrablatt,
+erzaehler: murmelt er.
+fridolin: [dryly] Beim Drachenfest riss eine Schnur. Der Drachen des Bürgermeisters flog über drei Dörfer und wurde zuletzt auf einer Turmspitze gesehen. Wir lernen daraus: Auf die Schnur kommt es an.
+
+[nd1-3]
+fridolin: Und hier ein Rätsel,
+erzaehler: sagt er.
+fridolin: [mysteriously] Ich gehe nur schräg und sehe mein Leben lang nur eine Farbe. Mein Bruder sieht nur die andere. Wer bin ich?
+erzaehler: Er faltet die Zeitung.
+fridolin: [dryly] Die Lösung erfahren Sie nach der Arbeit.
+
+[nd1-out]
+erzaehler: Fridolin nickt.
+fridolin: [dryly] Korrekt. Es ist der Läufer. Steht er auf der richtigen Schräge, hält er die Schnur.
+
+[nd1-say]
+fridolin: Eine gefesselte Figur hängt wie ein Drachen an der Schnur. Finden Sie zwei Fesselungen.
+
+[nd2-ton]
+ton: 6 A paper kite fluttering steadily in the wind on a hill, dry grass rustling, calm autumn afternoon
+
+[nd2-1]
+erzaehler: Auf dem Hügel lässt Vera einen roten Drachen steigen. Sie hat keine Eile.
+vera: [warmly] Der Wind hält den ganzen Nachmittag,
+erzaehler: sagt sie.
+vera: [warmly] Spielen wir, bis er sich legt?
+
+[nd2-out]
+erzaehler: Der Wind legt sich, und der rote Drachen landet sanft vor deinen Füßen. Vera schenkt ihn dir. Du bekommst den Drachen-Sticker.
+
+[nd2-say]
+fridolin: Spielen Sie mindestens 25 Züge gegen Vera. Halten Sie Ihre Stellung fest wie eine Drachenschnur. Das Ergebnis ist zweitrangig.

@@ -1,0 +1,49 @@
+TITEL
+Dzień Siedmiu Śpiących
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Gość na szachownicy
+
+GESCHICHTE
+W ogrodzie gospody brzęczą pszczoły. Na szachownicy Gustava, dokładnie tam, gdzie powinien stać król, leży małe szare zwierzątko i chrapie. „Popielica”, szepcze Gustav.
+
+„Wydanie specjalne”, czyta na głos Lotte. „Jeśli dziś świeci słońce, przez siedem tygodni będzie ładnie. Jeśli dziś pada, będzie padać siedem tygodni. Tak mówią starsi. Prosimy nie budzić popielicy, ma pogodę w łapce!”
+
+Pod spodem jest zagadka: „Wszyscy na mnie uważają. Na początku się chowam, na końcu jestem potrzebny. Kim jestem?” Gustav się uśmiecha. „Najlepiej rozwiążesz to końcówką.”
+
+AUFTRAG
+Końcówka z wieżą. Obudź swojego króla, bo sama wieża nie da rady.
+
+KNOPF
+Zagraj końcówkę
+
+DANACH
+Szare zwierzątko ziewa, przeciąga się i drepcze z szachownicy. „To król”, mówi Gustav. „W końcówce nawet on musi wstać.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Siedem tygodni słońca
+
+GESCHICHTE
+Popielica rozsiadła się wygodnie na ramieniu Lotte. „Ćśś”, mówi Lotte. „Gramy zupełnie cicho. A kto doprowadzi pionka do końca, ten decyduje o pogodzie.”
+
+AUFTRAG
+Wygraj z Lotte i przy okazji przemień pionka. Wtedy przez siedem tygodni będzie świecić słońce.
+
+REGEL
+Wygrać i przy okazji przemienić pionka.
+
+DANACH
+Lotte cieszy się tak cicho, jak tylko potrafi. Popielica otwiera jedno oko, a chmura nad gospodą się rozpływa. Dostajesz naklejkę „Słońce”.
+
+GEGNER AM ANFANG
+Ćśś! Nie ruszaj się tak głośno, ona śpi!
+
+GEGNER GEWINNT
+Wygrałam! Ups, teraz się obudziła.
+
+GEGNER VERLIERT
+No dobrze. W takim razie ty decydujesz o pogodzie.

@@ -1,0 +1,11 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[mauer-1]
+erna: [warmly] Wer um die Ecke denkt, kommt schneller an.
+
+[mauer-2]
+erzaehler: Oma Erna hat Mauern und Fahnen auf dem Brett verteilt.
+erna: [warmly] Heute gibt es keinen Gegner. Nur dich und den kürzesten Weg.
+
+[mauer-say]
+erzaehler: Hol alle Fahnen mit möglichst wenigen Zügen. Über Mauern springt nur der Springer.

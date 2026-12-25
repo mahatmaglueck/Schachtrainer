@@ -1,0 +1,14 @@
+TITEL
+Caza de ositos
+
+GEGNER ZUR BEGRÜSSUNG
+¿A que como más rápido que tú?
+
+EINLEITUNG
+Alguien ha volcado una bolsa de ositos de goma sobre el tablero. Dos piezas se miran. Luego las dos miran los ositos.
+
+REGEL
+Caballo contra caballo: ¿quién come más ositos? Se puede capturar.
+
+TIPP
+El caballo cambia de color de casilla en cada jugada.

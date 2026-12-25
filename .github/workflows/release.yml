@@ -28,25 +28,20 @@ jobs:
       - name: Oberfläche aus den Quellen bauen
         run: python3 src/build.py && git diff --exit-code templates/frame.html
       # Die Rätsel im Paket sind die geprüften aus data/. Frische kommen monatlich ohne Update dazu (raetsel.yml).
-      # Die Stimmen kommen als eigene Dateien dazu, sonst wäre das Paket zu groß für den App Store
-      - name: App-Archiv und Stimmen bauen
+      - name: App-Archiv bauen
         run: |
-          bash tools/paket.sh build "${GITHUB_REF_NAME#v}"
-          mv build/schachtrainer.tar.gz build/stimmen-*.bin .
+          bash tools/paket.sh build
+          mv build/schachtrainer.tar.gz .
       - uses: softprops/action-gh-release@v2
         with:
-          files: |
-            schachtrainer.tar.gz
-            stimmen-brett.bin
-            stimmen-geschichten.bin
-      # Aufnahmen anderer Sprachen liegen schon beim Release „stimmen“, bis hierher als Entwurf. Die App lädt sie von dort, also muss jede Datei erreichbar sein.
-      - name: Stimmen in anderen Sprachen freigeben
+          files: schachtrainer.tar.gz
+      # Die Aufnahmen liegen schon beim Release „stimmen“, bis zum ersten Mal als Entwurf. Jede Nextcloud lädt sie von dort, also muss jede Datei erreichbar sein.
+      - name: Stimmen freigeben
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! ls data/stimmen-??.json >/dev/null 2>&1; then exit 0; fi
           gh release edit stimmen --draft=false --latest=false
-          python3 -c "import json,sys;[print(p['url']) for f in sys.argv[1:] for p in json.load(open(f)).values()]" data/stimmen-??.json \
+          python3 -c "import json,sys;[print(json.load(open(f))['url']) for f in sys.argv[1:]]" stimmen/*/*/aufnahmen.json \
             | xargs -n 1 curl -sfIL --retry 5 --retry-all-errors -o /dev/null
       - name: Im App Store veröffentlichen
         env:

@@ -1,0 +1,11 @@
+TITEL
+Huit contre un
+
+GEGNER ZUR BEGRÜSSUNG
+Une tour contre huit ? Un chevalier s’en contente !
+
+REGEL
+Amène un de tes huit pions sur la dernière rangée. La tour veut tous les prendre avant.
+
+TIPP
+La tour ne peut pas simplement prendre des pions qui se protègent.

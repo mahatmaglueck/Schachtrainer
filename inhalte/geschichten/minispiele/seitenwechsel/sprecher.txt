@@ -1,0 +1,7 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[tausch-1]
+erna: [warmly] Links nach rechts, rechts nach links. Und niemand schubst.
+
+[tausch-say]
+erzaehler: Weiß und Schwarz tauschen die Seiten. Du ziehst beide Farben, geschlagen wird nicht.

@@ -1,0 +1,11 @@
+TITEL
+Goûter des dames
+
+GEGNER ZUR BEGRÜSSUNG
+J’attends. Les oursons ne vont pas s’enfuir.
+
+REGEL
+Dame contre dame : qui mange le plus ? Ne te place jamais là où l’autre peut te prendre.
+
+TIPP
+La dame se déplace en ligne droite et en diagonale. N’oublie pas les diagonales.

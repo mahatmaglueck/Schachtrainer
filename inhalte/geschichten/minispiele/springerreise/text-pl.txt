@@ -1,0 +1,11 @@
+TITEL
+Podróż skoczka
+
+GEGNER ZUR BEGRÜSSUNG
+Mój dziadek objechał tak kiedyś całą wieś.
+
+REGEL
+Prowadź skoczka i odwiedź każde pole dokładnie raz. Nie możesz wrócić tam, gdzie już byłeś.
+
+TIPP
+Najpierw idź tam, skąd zostało mało wyjść.

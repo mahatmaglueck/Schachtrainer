@@ -1,0 +1,59 @@
+TITEL
+La fortaleza paciente
+
+AKT
+Acto II
+
+ORT
+la fortaleza
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+El entrenador del valle
+
+GESCHICHTE
+Tras el puente, el sendero baja empinado hasta el valle, donde la niebla reposa como leche en un cuenco. Al final, delante de una fortaleza de piedra gris, un hombre con jersey amarillo mostaza está sentado en una silla plegable, un lápiz tras la oreja y un cuaderno sobre las rodillas.
+
+«Tú eres el del puente», dice sin levantar la vista. «Ben solo silba cuando alguien pasa. Soy Theo.» Pasa una página. «Mira lo cambia todo hasta que casi no queda nada en el tablero. Luego espera. Y tarde o temprano cometes una pifia porque te aburres.»
+
+Señala dos tableros casi vacíos: dos reyes, unos peones. «Aquí se deciden las partidas. No allá arriba, en el barullo.»
+
+Piensas en las palabras de Erna, en la torre de Gustav. Theo nota tu mirada. «Quieres llegar hasta arriba, ¿eh? Pues primero aprende a no resbalar aquí abajo.»
+
+AUFTRAG
+Un final: hacer pasar el peón. Mira lo cambia todo – al final decide justo esta clase de posición. Luego llamamos a la puerta.
+
+KNOPF
+Al final de peones
+
+DANACH
+Theo cierra el cuaderno. «Bien. Y recuerda: el aburrimiento es su pieza más fuerte.»
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ante la puerta
+
+GESCHICHTE
+La puerta se abre chirriando. Detrás está Mira, con un gran escudo redondo de madera en el brazo y la trenza castaña sobre el hombro. «No tengo prisa», dice con calma. «¿Y tú?»
+
+Jugáis en el patio. Cambia caballo por caballo, alfil por alfil. La niebla trepa por los muros. Theo está sentado a un lado y no toma notas. Es la primera vez.
+
+AUFTRAG
+No te pongas nervioso. Cada cambio es una pregunta: ¿quién está mejor después?
+
+DANACH
+Mira baja el escudo. «Has sido más paciente que yo. Eso pasa pocas veces.» Señala las montañas. «Kai espera en el paso del Trueno. Y Kai es cualquier cosa menos paciente.» Theo se levanta y pliega su silla. «Voy contigo. Nadie cruza el paso solo.»
+
+BELOHNUNG
+Rompefortalezas
+
+GEGNER AM ANFANG
+No tengo prisa. ¿Y tú?
+
+GEGNER GEWINNT
+La paciencia vence a la prisa. La fortaleza sigue cerrada.
+
+GEGNER VERLIERT
+Has sido más paciente que yo. La puerta está abierta.

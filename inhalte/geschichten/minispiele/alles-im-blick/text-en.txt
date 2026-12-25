@@ -1,0 +1,11 @@
+TITEL
+Everything in sight
+
+GEGNER ZUR BEGRÜSSUNG
+From my bench I can see the whole village.
+
+REGEL
+Place {k} pieces: {l}. Together they should attack every empty square. Tap to place one, tap again to remove it.
+
+TIPP
+A piece sees the most from the middle.

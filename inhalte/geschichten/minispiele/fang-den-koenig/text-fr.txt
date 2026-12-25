@@ -1,0 +1,11 @@
+TITEL
+Attrape le roi
+
+GEGNER ZUR BEGRÜSSUNG
+Tu n’attraperas jamais mon roi !
+
+REGEL
+Enferme le roi avec ta dame jusqu’à ce qu’il n’ait plus de case. S’il atteint la rangée du bas ou prend la dame, il est libre.
+
+TIPP
+Prends-lui d’abord une rangée entière et ne t’approche pas trop.

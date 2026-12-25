@@ -1,0 +1,11 @@
+TITEL
+Buffet royal
+
+GEGNER ZUR BEGRÜSSUNG
+Mon roi n’a pas encore pris son petit-déjeuner !
+
+REGEL
+Roi contre roi : qui mange le plus ? Les rois ne peuvent pas se toucher.
+
+TIPP
+Place-toi pour que l’autre roi ne passe pas. Cela s’appelle l’opposition.

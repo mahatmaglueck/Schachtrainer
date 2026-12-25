@@ -1,0 +1,11 @@
+TITEL
+Everyone in place
+
+GEGNER ZUR BEGRÜSSUNG
+Order on the board, order in the head.
+
+REGEL
+Bring each piece to the square with its symbol. Use as few moves as possible.
+
+TIPP
+Sometimes a piece has to step aside first.

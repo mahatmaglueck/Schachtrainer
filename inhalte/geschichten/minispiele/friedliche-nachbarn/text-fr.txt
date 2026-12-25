@@ -1,0 +1,11 @@
+TITEL
+Voisins paisibles
+
+GEGNER ZUR BEGRÜSSUNG
+Les bons voisins ne crachent pas dans la soupe des autres.
+
+REGEL
+Place {k} pièces : {l}. Aucune ne doit en attaquer une autre. Touche pour poser, touche encore pour enlever.
+
+TIPP
+Commence par le bord et laisse de la place sur chaque rangée.

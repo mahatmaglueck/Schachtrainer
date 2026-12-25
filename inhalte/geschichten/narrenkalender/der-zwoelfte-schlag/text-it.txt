@@ -1,0 +1,49 @@
+TITEL
+Il dodicesimo rintocco
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+L’orologio che contò male
+
+GESCHICHTE
+Theo si scuote la neve dal berretto e posa il Corriere di Pedonia sul tavolo di Gustav. «Edizione straordinaria!», esclama. «L’orologio della torre ha contato male.»
+
+«Alla prova per la notte di Capodanno l’orologio del villaggio ha suonato solo undici volte. Ha dimenticato il dodicesimo rintocco. Da ieri il sindaco aspetta lì davanti con un bicchiere di succo di mela. Chi aiuta l’anno vecchio a finire bene?»
+
+In fondo alla pagina c’è un indovinello: «Sono il più piccolo e non torno mai indietro. Quando arrivo alla meta, all’improvviso divento grandissimo. Chi sono?» Theo sogghigna. «La risposta te la dico dopo l’allenamento.»
+
+AUFTRAG
+Un buon finale ha bisogno di un’ultima mossa precisa. Trova due volte il matto.
+
+KNOPF
+Risolvi due problemi
+
+DANACH
+«È il pedone», dice Theo. «Non torna mai indietro, e alla fine del viaggio diventa una donna.» Fuori scricchiola l’orologio della torre.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+L’ultimo rintocco
+
+GESCHICHTE
+Ben è in cima alla torre dell’orologio e tiene la corda della campana. «L’ultimo rintocco lo suono io!», grida. «A meno che tu non mi batta prima che finisca l’anno.»
+
+AUFTRAG
+Batti Ben in al massimo 35 mosse. L’anno vecchio non aspetta.
+
+REGEL
+Vincere in al massimo 35 mosse.
+
+DANACH
+Ben ti fa posto e suonate insieme. Dodici! Tutto il villaggio esulta, e il sindaco beve finalmente il suo succo di mela. Ricevi l’adesivo della campana.
+
+GEGNER AM ANFANG
+L’orologio è a undici rintocchi. Il dodicesimo lo suono io!
+
+GEGNER GEWINNT
+Dong! Quello era il mio rintocco.
+
+GEGNER VERLIERT
+E va bene, suoniamo insieme. Ma conto io!

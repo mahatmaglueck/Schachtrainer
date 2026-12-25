@@ -1,0 +1,11 @@
+TITEL
+Catch the king
+
+GEGNER ZUR BEGRÜSSUNG
+You’ll never catch my king!
+
+REGEL
+Lock the king in with your queen until he has no square left. If he reaches the bottom rank or takes the queen, he is free.
+
+TIPP
+First take a whole rank away from him, and do not get too close.

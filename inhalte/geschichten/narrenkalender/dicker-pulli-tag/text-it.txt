@@ -1,0 +1,45 @@
+TITEL
+Giornata del maglione pesante
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Il riscaldamento resta spento
+
+GESCHICHTE
+Oggi il riscaldamento della locanda resta spento – Giornata del maglione pesante. Dalla porta entra a passi pesanti un gigante con un maglione spesso come un materasso: Paul Maglione, boscaiolo delle montagne. «Chi ha freddo contro di me», brontola, «non ha coperto bene il suo re».
+
+AUFTRAG
+Scaldati con un’apertura, {n}. Sviluppo, arrocco – e ti verrà caldo.
+
+KNOPF
+Gioca un’apertura
+
+DANACH
+Ora hai caldo. Paul batte la mano sulla sedia di fronte.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Ben coperto
+
+GESCHICHTE
+Paul si siede e la sedia scricchiola. Erna ti ha messo una sciarpa. «Coprilo», sussurra Gustav, «prima che arrivi il vento».
+
+AUFTRAG
+Batti Paul – e arrocca al più tardi entro la 10a mossa. Un re senza maglione si raffredda.
+
+REGEL
+Vincere e arroccare al più tardi entro la 10a mossa.
+
+DANACH
+Paul si toglie uno dei suoi maglioni e te lo regala. È enorme. Ricevi l’adesivo del maglione.
+
+GEGNER AM ANFANG
+Allora, ben coperto?
+
+GEGNER GEWINNT
+Brrr – il tuo re è congelato. L’anno prossimo porta una sciarpa!
+
+GEGNER VERLIERT
+Caldo e al sicuro. Rispetto, piccolo boscaiolo.

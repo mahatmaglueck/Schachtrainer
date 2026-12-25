@@ -1,0 +1,43 @@
+# Wer sagt was, für die Aufnahme auf Deutsch. Erklärung: inhalte/ANLEITUNG.txt
+
+[nj1-ton]
+ton: 7 Footsteps in fresh snow on a quiet village square at night, an old tower clock ticking and creaking
+
+[nj1-1]
+erzaehler: Theo klopft sich den Schnee von der Mütze und legt den Bauernhainer Boten auf Gustavs Tisch.
+theo: [excited] Extrablatt!
+erzaehler: ruft er.
+theo: [amused] Die Turmuhr hat sich verzählt.
+
+[nj1-2]
+theo: [reading aloud, amused] Bei der Probe für Silvester schlug die Dorfuhr nur elfmal. Den zwölften Schlag hat sie vergessen. Der Bürgermeister steht seit gestern mit einem Glas Apfelsaft davor und wartet. Wer hilft dem alten Jahr zu einem guten Ende?
+
+[nj1-3]
+erzaehler: Ganz unten steht ein Rätsel:
+theo: [mysteriously] Ich bin der Kleinste und gehe nie zurück. Komme ich ans Ziel, werde ich plötzlich ganz groß. Wer bin ich?
+erzaehler: Theo grinst.
+theo: [amused] Die Antwort verrate ich dir nach dem Training.
+
+[nj1-out]
+theo: [warmly] Es ist der Bauer,
+erzaehler: sagt Theo.
+theo: [warmly] Er geht nie zurück, und am Ende der Reise wird er zur Dame.
+erzaehler: Draußen knarrt die Turmuhr.
+
+[nj1-say]
+theo: [calmly] Ein gutes Ende braucht einen genauen letzten Zug. Such zweimal das Matt.
+
+[nj2-ton]
+ton: 8 One deep warm tower bell stroke ringing out at night, a small crowd cheers, distant fireworks crackle
+
+[nj2-1]
+erzaehler: Ben steht oben im Uhrturm und hält das Glockenseil fest.
+ben: [proudly] Den letzten Schlag läute ich!
+erzaehler: ruft er.
+ben: [proudly] Es sei denn, du besiegst mich, bevor das Jahr zu Ende ist.
+
+[nj2-out]
+erzaehler: Ben macht dir Platz, und ihr läutet zusammen. Zwölf! Das ganze Dorf jubelt, und der Bürgermeister trinkt endlich seinen Apfelsaft. Du bekommst den Glocken-Sticker.
+
+[nj2-say]
+theo: [calmly] Gewinn gegen Ben in höchstens 35 Zügen. Das alte Jahr wartet nicht.

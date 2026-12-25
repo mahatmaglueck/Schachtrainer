@@ -1,0 +1,45 @@
+TITEL
+Thick Sweater Day
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The heating stays off
+
+GESCHICHTE
+Today the heating in the inn stays off – Thick Sweater Day. A giant of a man stomps through the door in a sweater as thick as a mattress: Pullunder Paul, woodcutter from the mountains. “Whoever freezes against me,” he growls, “didn’t wrap their king up warm.”
+
+AUFTRAG
+Warm up with an opening, {n}. Develop, castle – then you’ll be warm.
+
+KNOPF
+Play an opening
+
+DANACH
+You’re warm now. Paul pats the chair opposite him.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Wrapped up warm
+
+GESCHICHTE
+Paul sits down and the chair groans. Erna has put a scarf around you. “Wrap him up,” Gustav whispers, “before the wind comes.”
+
+AUFTRAG
+Beat Paul – and castle by move 10 at the latest. A king without a sweater catches a cold.
+
+REGEL
+Win and castle by move 10 at the latest.
+
+DANACH
+Paul pulls off one of his sweaters and gives it to you. It’s enormous. You get the sweater sticker.
+
+GEGNER AM ANFANG
+Well, wrapped up warm?
+
+GEGNER GEWINNT
+Brrr – your king froze. Bring a scarf next year!
+
+GEGNER VERLIERT
+Warm and safe. Respect, little woodcutter.

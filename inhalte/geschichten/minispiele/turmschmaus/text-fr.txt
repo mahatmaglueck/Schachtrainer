@@ -1,0 +1,11 @@
+TITEL
+Festin des tours
+
+GEGNER ZUR BEGRÜSSUNG
+Ma tour ne craint rien, sauf un ventre vide !
+
+REGEL
+Tour contre tour : qui mange le plus ? Attention, vous pouvez vous capturer.
+
+TIPP
+Avant chaque coup, regarde toute la rangée et toute la colonne.

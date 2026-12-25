@@ -1,0 +1,11 @@
+TITEL
+Dwie na jednego
+
+GEGNER ZUR BEGRÜSSUNG
+Dwie na jedną. To mi wystarczy.
+
+REGEL
+Twoje dwie wieże przeciw hetmanowi: kto zje więcej? Bicie dozwolone.
+
+TIPP
+Broń jednej wieży drugą. Wtedy hetman nie odważy się podejść.

@@ -1,0 +1,11 @@
+TITEL
+Königsbuffet
+
+GEGNER ZUR BEGRÜSSUNG
+Mein König hat noch nicht gefrühstückt!
+
+REGEL
+König gegen König: Wer nascht mehr? Die Könige dürfen sich nicht berühren.
+
+TIPP
+Stell dich so hin, dass der andere König nicht vorbeikommt. Das heißt Opposition.

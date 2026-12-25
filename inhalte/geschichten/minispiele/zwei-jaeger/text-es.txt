@@ -1,0 +1,11 @@
+TITEL
+Dos cazadores
+
+GEGNER ZUR BEGRÜSSUNG
+Paciencia. Siempre pasa uno.
+
+REGEL
+Para ocho peones con tus dos torres. Si uno llega abajo, pierdes.
+
+TIPP
+Ataca de lado o por detrás y no pongas en peligro ninguna torre.

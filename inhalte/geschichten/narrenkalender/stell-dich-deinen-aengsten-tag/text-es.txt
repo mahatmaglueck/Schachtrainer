@@ -1,0 +1,36 @@
+TITEL
+Día de enfrentarte a tus miedos
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+La cueva llama
+
+GESCHICHTE
+Fridolin está en la entrada de la cueva con su farol. «Hoy nos enfrentamos a lo que tememos», dice. «En su caso: a su propia sombra».
+
+AUFTRAG
+Dos problemas – justo el tipo de error que su sombra adora.
+
+KNOPF
+Resolver dos acertijos
+
+DANACH
+El farol parpadea. Algo se mueve en la cueva.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Cara a cara
+
+GESCHICHTE
+La sombra se sienta frente a ti. Esta vez no tienes miedo.
+
+AUFTRAG
+Juegue contra su sombra. El resultado es secundario – enfréntese a ella.
+
+DANACH
+La sombra hace una reverencia y se disuelve. Recibes la pegatina del valor.
+
+DANACH BEI NIEDERLAGE
+La sombra ha ganado – pero te has enfrentado a ella. Recibes la pegatina del valor.

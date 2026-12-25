@@ -18,7 +18,7 @@ module.exports=async function vorlesen(browser,out){
  }
  // Sprechliste und Bildschirm sagen dasselbe, auch in Saison, Narrenkalender und Prolog
  {
-  const spoken={};let id;for(const line of fs.readFileSync(path.join(__dirname,'../tools/stimmen/sprechliste.txt'),'utf8').split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
+  const spoken={};let id;for(const line of require('./sprachliste.cjs').sprechtexte().split('\n')){const h=/^\[(\w+-\w+)\]$/.exec(line),t=/^[a-z]+: (.+)/.exec(line);if(h)spoken[id=h[1]]='';else if(t)spoken[id]+=t[1]}
   // Die Aufnahme kennt keinen Namen und liest keine Zugkürzel.
   const other=['dorf1-2','dorf1-4','dorf2-5','dorf4-1','turm2-3','win1-3','win2-say','np1-say','nv2-1','pro1-1','pro2-1','bauern-3','huegel-say','kuchen-2','mauer-2','suche-2']
   const {p}=await open(390,'light'),flat=t=>t.replace(/<[^>]+>|\[[a-z ,]+\]|[\s„“]/g,'').replace(/([!?]),/g,'$1')
@@ -29,10 +29,13 @@ module.exports=async function vorlesen(browser,out){
     for(const c of COACHES)for(const x of ['pr','cr','end'])c[x].forEach((t,i)=>o[c.id+'-'+x+(i+1)]=t);return o})
    // Ein Geräusch (…-ton) steht nur in der Sprechliste und gehört zu einer Szene
    for(const k of Object.keys(spoken).filter(k=>k.endsWith('-ton'))){assert.ok(seen[k.replace('-ton','-1')],k);assert.match(spoken[k],/^\d+ /);delete spoken[k]}
+   // Eine neue Geschichte darf noch ganz ohne sprecher.txt sein, dann gibt es dort kein „Vorlesen“. Fängt sie an zu sprechen, muss jeder Absatz da sein.
+   const neu=(await p.evaluate(()=>[...HCH,...HNAR,...HSIDE].map(c=>c.steps.map(s=>s.k)))).filter(ks=>!Object.keys(spoken).some(id=>ks.includes(id.split('-')[0]))).flat()
+   if(neu.length){console.log((process.env.GITHUB_ACTIONS?'::warning title=Stimmen::':'WARNUNG ')+'Noch ohne sprecher.txt: '+[...new Set(neu)].join(', '));for(const id in seen)if(neu.includes(id.split('-')[0]))delete seen[id]}
    assert.deepEqual(Object.keys(spoken).sort(),Object.keys(seen).sort(),'Jeder Absatz steht in der Sprechliste')
-   assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])),other)
+   assert.deepEqual(Object.keys(spoken).filter(k=>flat(spoken[k])!==flat(seen[k])&&!(seen[k].includes('{n}')&&!other.includes(k)&&!spoken[k].includes('{'))).sort(),[...other].sort())
    // Die erste Zeile eines Gegners kommt vom Brett. Jedes Minispiel hat alle Absätze und damit einen Knopf.
-   const brett=fs.readFileSync(path.join(__dirname,'../tools/stimmen/brett.txt'),'utf8')
+   const brett=fs.readFileSync(path.join(__dirname,'../stimmen/de/brett/texte.txt'),'utf8')
    const mini=await p.evaluate(()=>Object.keys(MG).map(k=>{const d=document.createElement('div');document.body.append(d);nbIntro(d,k);const r=[k,[...d.querySelectorAll('[data-vl]')].map(x=>x.dataset.vl),d.querySelector('[data-vl]').textContent];d.remove();return r}))
    assert.equal(mini.length,24);for(const [k,ids,line] of mini){assert.ok(ids.length>=3,k);for(const id of ids)assert.ok(spoken[id]!=null||brett.includes('['+id+']\n'),k+': '+id+' steht in keiner Liste');if(ids[0].includes('-k'))assert.ok(brett.split('['+ids[0]+']')[1].slice(0,200).includes(line),k+' spricht einen anderen Satz')}
    assert.equal(new Set(mini.flatMap(x=>x[1])).size<mini.flatMap(x=>x[1]).length,true,'Gleiche Geschichten teilen sich eine Aufnahme')

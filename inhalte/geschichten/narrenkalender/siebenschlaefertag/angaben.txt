@@ -1,0 +1,20 @@
+# Angaben zu dieser Geschichte. Erklärung: inhalte/ANLEITUNG.txt
+KENNUNG: schlaf
+ZEICHEN: 🐿️
+FARBEN: gold74, amber45
+BEGINN: 27. Juni
+
+--------------- ABSCHNITT 1 ---------------
+KENNUNG: ny1
+LEHRER: Gustav
+AUFGABE: Endspiel
+ANZAHL: 1
+ENDSPIEL: Turm gegen König
+
+--------------- ABSCHNITT 2 ---------------
+KENNUNG: ny2
+LEHRER: Gustav
+AUFGABE: Duell
+GEGNER: Lotte
+ZIEL: gewinnen
+BEDINGUNG: Bauern umwandeln 1

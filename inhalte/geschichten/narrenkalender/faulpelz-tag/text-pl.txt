@@ -1,0 +1,36 @@
+TITEL
+Dzień Leniucha
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Hamak
+
+GESCHICHTE
+Gustav leży w hamaku przed karczmą. „Dzień Leniucha”, mruczy. „Rozwiąż kilka matów w jednym. Więcej pracy dziś zabronione.”
+
+AUFTRAG
+Trzy maty w jednym. Jeden ruch, gotowe, hamak.
+
+KNOPF
+Rozwiąż trzy zadania
+
+DANACH
+Gustav chrapie zadowolony.
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Szybko gotowe
+
+GESCHICHTE
+Mira przyniosła leżak. „Chcę dziś wcześnie skończyć”, mówi. „Ty też?”
+
+AUFTRAG
+Pokonaj Mirę w najwyżej 30 ruchach. Potem prosto do hamaka.
+
+REGEL
+Wygrać w najwyżej 30 ruchach.
+
+DANACH
+Mira ziewa. „Już po wszystkim? Idealnie.” Dostajesz naklejkę „Leniuch”.

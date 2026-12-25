@@ -54,7 +54,7 @@ const NA_GAMES = Object.fromEntries(
       t: 'na.' + id + '.t',
       line: 'na.' + id + '.line',
       place: ['Bauernhain', 'Bauernhain'],
-      story: [na.solo ? 'na.story1' : 'na.story2'],
+      story: ['na.' + id + '.story'],
       task: 'na.' + id + '.r',
       tip: 'na.' + id + '.tip',
       r: 'na.' + id + '.r',

@@ -78,7 +78,7 @@ Bis zu 64 Spieler und 64 Runden sind möglich. Die Turnier-Elo gilt nur für die
 
 Die Haupt-App unterstützt **Nextcloud 30–35** und läuft ohne Docker. Informationen zur Store-Version findest du im [Nextcloud App Store](https://apps.nextcloud.com/apps/schachtrainer). Für die direkte Installation von GitHub brauchst du keinen Store-Eintrag.
 
-**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.89.0](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.89.0). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
+**Sichere vor dem Update die Nextcloud einschließlich Datenbank.** Das [Update-Skript](tools/update.sh) setzt eine betriebsbereite Nextcloud mit PHP-CLI und dem Webserverkonto `www-data` voraus. Die folgenden Beispiele verwenden die feste [Version v1.89.1](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/v1.89.1). Für ein neueres Release ändere `VERSION` auf dessen Tag. Wähle genau einen der beiden Wege.
 
 ### Direkt auf dem Nextcloud-Server oder im Container
 
@@ -195,7 +195,7 @@ Schachtrainer ist ein unabhängiges Open-Source-Projekt. Die Namen Lichess und C
 
 - Schachtrainer steht unter der [AGPL-3.0-or-later](LICENSE).
 - Die drei Figurensätze „Geschnitzt“, „Klar“ und „Bauernhain“ sind eigene Zeichnungen (`tools/figuren.py`) und stehen unter derselben Lizenz wie die App.
-- Die Sprachaufnahmen (`audio/`, die Dateien `stimmen-….bin` und die Aufnahmen in den Geschichten zum Nachladen) sind mit [ElevenLabs](https://elevenlabs.io) erzeugt. Für sie gilt die AGPL nicht: Du darfst sie zusammen mit dem Schachtrainer nutzen und weitergeben, aber nicht einzeln verwenden, um Stimmen nachzubauen oder KI-Modelle zu trainieren.
+- Die Sprachaufnahmen (beim Release [stimmen](https://github.com/mahatmaglueck/Schachtrainer/releases/tag/stimmen) und die Aufnahmen in den Geschichten zum Nachladen) sind mit [ElevenLabs](https://elevenlabs.io) erzeugt. Für sie gilt die AGPL nicht: Du darfst sie zusammen mit dem Schachtrainer nutzen und weitergeben, aber nicht einzeln verwenden, um Stimmen nachzubauen oder KI-Modelle zu trainieren.
 - [Stockfish 19](js/STOCKFISH-LICENSE.txt), lc0 und die Maia-Gewichte von CSSLab stehen unter der GPL-3.0.
 - [chess.js](src/vendor/chess.js.LICENSE) verwendet die BSD-2-Clause-Lizenz, [Chessground 9.2.1](https://github.com/lichess-org/chessground) die GPL-3.0-or-later.
 - [qrcode-generator 1.4.4](src/vendor/qrcode.js) von Kazuhiko Arase steht unter der MIT-Lizenz.

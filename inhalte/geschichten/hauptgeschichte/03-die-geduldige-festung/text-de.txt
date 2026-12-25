@@ -1,0 +1,59 @@
+TITEL
+Die geduldige Festung
+
+AKT
+Akt II
+
+ORT
+die Festung
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Der Coach im Tal
+
+GESCHICHTE
+Der Pfad hinter der Brücke führt steil hinab ins Tal, wo der Nebel liegt wie Milch in einer Schüssel. Am Ende des Pfads, vor einer grauen Steinfestung, sitzt ein Mann im senfgelben Pullover auf einem Klappstuhl, den Bleistift hinterm Ohr, ein Notizbuch auf den Knien.
+
+„Du bist der von der Brücke“, sagt er, ohne aufzusehen. „Ben pfeift nur, wenn jemand durchgekommen ist. Ich bin Theo.“ Er blättert eine Seite um. „Mira tauscht alles ab, bis kaum noch etwas auf dem Brett steht. Dann wartet sie. Und irgendwann machst du einen Fehler, weil dir langweilig ist.“
+
+Er zeigt auf zwei Bretter, auf denen fast nichts steht: zwei Könige, ein paar Bauern. „Hier wird entschieden, wer gewinnt. Nicht oben im Getümmel.“
+
+Du denkst an Ernas Worte, an Gustavs Turm. Theo bemerkt den Blick. „Du willst ganz nach oben, was? Dann lern zuerst, unten nicht auszurutschen.“
+
+AUFTRAG
+Ein Endspiel: Bring den Bauern durch. Mira tauscht alles ab – am Ende entscheidet genau so eine Stellung. Dann klopfen wir an.
+
+KNOPF
+Zum Bauernendspiel
+
+DANACH
+Theo klappt sein Notizbuch zu. „Gut. Und denk dran: Langeweile ist ihre stärkste Figur.“
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Vor dem Tor
+
+GESCHICHTE
+Das Tor öffnet sich knarrend. Mira steht dahinter, ein großer runder Holzschild an ihrem Arm, der braune Zopf über der Schulter. „Ich habe keine Eile“, sagt sie ruhig. „Du?“
+
+Ihr spielt im Innenhof. Sie tauscht Springer gegen Springer, Läufer gegen Läufer. Der Nebel kriecht über die Mauern. Theo sitzt am Rand und schreibt nicht mit. Das ist das erste Mal.
+
+AUFTRAG
+Nicht nervös werden. Jeder Tausch ist eine Frage: Wer steht danach besser?
+
+DANACH
+Mira senkt ihren Schild. „Du warst geduldiger als ich. Das passiert selten.“ Sie zeigt auf die Berge. „Am Donnerpass wartet Kai. Und Kai ist alles, nur nicht geduldig.“ Theo steht auf und klappt den Stuhl zusammen. „Ich komm mit. Den Pass geht man nicht allein.“
+
+BELOHNUNG
+Festungsknacker
+
+GEGNER AM ANFANG
+Ich habe keine Eile. Du?
+
+GEGNER GEWINNT
+Geduld schlägt Eile. Die Festung bleibt zu.
+
+GEGNER VERLIERT
+Du warst geduldiger als ich. Das Tor ist offen.

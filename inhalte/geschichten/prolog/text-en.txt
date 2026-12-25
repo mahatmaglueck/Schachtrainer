@@ -1,0 +1,52 @@
+TITEL
+Prolog
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+The letter
+
+GESCHICHTE
+An ordinary evening at the “Black Knight”. But on your seat lies a letter, sealed with red wax. On it: a tower. And your name – <b>{n}</b>.
+
+“Read it later,” grumbles blind Gustav. “First I want to see how you move.”
+
+KNOPF
+To the board ›
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+The first move
+
+GESCHICHTE
+Move your king’s pawn two squares – from <b>e2</b> to <b>e4</b>. Tap the piece, then the target square. Or slide it with your finger.
+
+KNOPF
+Next ›
+
+--------------- ABSCHNITT 3 ---------------
+
+TITEL
+Your tracks
+
+GESCHICHTE
+“Have you played anywhere before?” Gustav tilts his head. “Tell me your names – I’ll get to know your games, and so will your shadow.”
+
+You can fetch your games later in your profile under “My games”. Even without an account you can paste a PGN or open a file.
+
+KNOPF
+Next ›
+
+--------------- ABSCHNITT 4 ---------------
+
+TITEL
+The door opens
+
+GESCHICHTE
+Gustav smiles. “You have a good hand. And now – Lotte is already waiting at the window table.”
+
+You pocket the letter. It will take you far.
+
+KNOPF
+Begin chapter 1 ›

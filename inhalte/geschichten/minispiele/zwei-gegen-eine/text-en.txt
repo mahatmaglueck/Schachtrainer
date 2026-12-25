@@ -1,0 +1,11 @@
+TITEL
+Two against one
+
+GEGNER ZUR BEGRÜSSUNG
+Two against one. That’s enough for me.
+
+REGEL
+Your two rooks against a queen: who eats more? Capturing is allowed.
+
+TIPP
+Protect one rook with the other. Then the queen won’t dare come close.

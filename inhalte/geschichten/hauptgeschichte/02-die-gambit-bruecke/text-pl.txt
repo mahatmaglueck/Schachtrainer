@@ -1,0 +1,59 @@
+TITEL
+Most Gambitów
+
+AKT
+Akt II
+
+ORT
+most
+
+--------------- ABSCHNITT 1 ---------------
+
+TITEL
+Strażnik mostu
+
+GESCHICHTE
+Las jest gęstszy, niż wyglądał ze wsi. Po pół dnia ścieżka nagle kończy się nad wąwozem. Stary drewniany most kołysze się na wietrze. Przed nim stoi chłopak z rozczochranymi blond włosami, w czerwonej kamizelce, z drewnianym mieczem na ramieniu.
+
+„Stój!” woła. „Jestem Ben, a to mój most. Kto chce przejść, musi przetrwać mój atak.” Uśmiecha się. „Jak dotąd nikt nie przetrwał.”
+
+Sięgasz do kieszeni. Obok pionka Gustava szeleści karteczka, którą Erna potajemnie wsunęła: „Kto atakuje na oślep, zostawia otwarte tylne drzwi. Najpierw się broń, dziecko. Potem kontratakuj.”
+
+Ben cię obserwował. „Co to? Talizman?” Szybko chowasz pionka. „Tylko pionek.” – „Pionki,” mówi Ben pogardliwie, „poświęcam na śniadanie.”
+
+AUFTRAG
+Dwa zadania, skarbie. Ben uwielbia groźby – i uwielbia rozdawać prezenty. Zobacz oba, a nie spadniesz z mostu.
+
+KNOPF
+Rozwiąż dwa zadania
+
+DANACH
+Ben kręci drewnianym mieczem. „Ćwiczyłeś? Dobrze. Przynajmniej będzie emocjonująco.”
+
+--------------- ABSCHNITT 2 ---------------
+
+TITEL
+Szturm na most
+
+GESCHICHTE
+Ben kładzie szachownicę na środku desek. Pod tobą huczy rzeka. „Poświęcam, co chcę,” mówi. „Pionki, skoczki, cokolwiek. Byle twój król się chwiał.”
+
+Most kołysze się trochę mocniej przy każdym jego ruchu. Przez materiał czujesz drewnianego pionka przy nodze. Pierwsza zasada: figury do przodu. Druga zasada: król w bezpieczne miejsce.
+
+AUFTRAG
+Przyjmuj jego prezenty, jeśli nic nie kosztują – a potem zamknij drzwi.
+
+DANACH
+Ben siada na deskach i się śmieje. „Właśnie przetrwałeś mój atak! Szacunek.” Gwiżdże na palcach, a z drugiej strony wąwozu odpowiada gwizd. „To był Theo, w dolinie. Trenuje każdego, kto chce dotrzeć do twierdzy Miry. Powiedz mu, że przysłał cię Ben – wtedy nie będziesz musiał się najpierw wykazać.”
+
+BELOHNUNG
+Pogromca mostu
+
+GEGNER AM ANFANG
+Stój! Przez mój most przejdzie tylko ten, kto przetrwa mój atak!
+
+GEGNER GEWINNT
+I spadasz z mostu! Może następnym razem.
+
+GEGNER VERLIERT
+Przetrwałeś mój atak?! Dobra – przechodź.

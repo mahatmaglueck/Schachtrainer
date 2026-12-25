@@ -1,0 +1,32 @@
+TITEL
+Ajedrez de dados
+
+ORT
+Puente de los Gambitos
+
+GEGNER ZUR BEGRÜSSUNG
+¡Dame el dado! Un caballero acepta cada tirada con dignidad.
+
+EINLEITUNG
+Un dado de madera rebota sobre los tablones. Ben lo atrapa con el yelmo. «¡Salvado! Un caballero no deja caer un dado al barranco.»
+
+Levanta el yelmo. «¡Un tres! Le toca a mi alfil. Y justo a él le estorba un peón.»
+
+AUFTRAG
+Mueve la pieza que te ha salido y da mate a Ben. Si no puede moverse, pierdes el turno. En jaque puedes salvarte con cualquier jugada legal.
+
+REGEL
+Antes de cada jugada se tira el dado: 1 peón, 2 caballo, 3 alfil, 4 torre, 5 dama, 6 rey. Mueves esa pieza. Si no puedes, pierdes el turno. En jaque puedes mover cualquier pieza. Gana el mate.
+
+TIPP
+Abre pronto paso a los alfiles y a la dama. Así aprovecharás más tiradas.
+
+WEITERE TIPPS
+Abre pronto líneas para alfiles y dama; si no, muchas tiradas se pierden.
+
+No dejes piezas sin defensa: quizá tu rival saque justo la pieza que puede capturar.
+
+Dar jaque compensa doble: tu rival tiene que defenderse, saque lo que saque.
+
+LERNZIEL
+Cómo mueve cada pieza, aprovechar oportunidades

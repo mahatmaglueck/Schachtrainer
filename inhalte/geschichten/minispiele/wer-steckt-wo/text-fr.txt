@@ -1,0 +1,14 @@
+TITEL
+Qui se cache où ?
+
+GEGNER ZUR BEGRÜSSUNG
+Je les ai bien cachées. Mais pas trop.
+
+EINLEITUNG
+Mamie Erna te glisse un échiquier vide. « Aujourd’hui, pas besoin de doigts rapides, {n}, juste de bons yeux. Prends ton temps. »
+
+REGEL
+Des pièces sont cachées : {l}. Touche une case : le nombre dit combien l’attaquent. Trouve-les toutes en peu de questions.
+
+TIPP
+Un zéro aide aussi : personne n’attaque là.
