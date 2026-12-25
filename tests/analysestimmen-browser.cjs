@@ -24,14 +24,14 @@ module.exports=async function analysestimmen(browser){
     const g=new Chess(fen);if(!mvUci(g,m[0]))continue
     const f0=g.fen(),all=g.moves({verbose:true}).filter(x=>x.from+x.to!==m[1].slice(0,4)),x=all[(n*7)%all.length];if(!x)continue
     g.move(x);const f1=g.fen(),re=g.moves({verbose:true}),cap=re.find(y=>y.captured)||re.find(y=>/[+#]/.test(y.san))||re[0];g.undo()
-    for(const mate of [false,true]){
-     Object.assign(GV,{loaded:true,fens:[f0,f1],san:[x.san],uci:[x.from+x.to+(x.promotion||'')],my:f0.split(' ')[1],myKnown:true,op:null,cls:[{k:mate?'mmate':'blun'}],an:[{best:m[1],pv:m.slice(1),cp:300,mate:null,src:'Stockfish',depth:16},cap?{best:cap.from+cap.to+(cap.promotion||''),pv:[],cp:-300,mate:null,src:'Stockfish',depth:16}:{best:null,src:'keine',cp:0,mate:null}]})
-     const c=autoComment(0),t=[c.kurz,c.warum].map(zAnrede).filter(Boolean).join('\n');n++;if(!ok(t))bad.push(t);if(coach==='fridolin'&&/\b(du|dich|dir|dein\w*)\b/i.test(t))bad.push('Du: '+t)
+    for(const mate of [false,true,null]){ // null: unsicher bewertet, dann steht vorn nur der Zug
+     Object.assign(GV,{loaded:true,fens:[f0,f1],san:[x.san],uci:[x.from+x.to+(x.promotion||'')],my:f0.split(' ')[1],myKnown:true,op:null,cls:[{k:mate?'mmate':'blun',unsure:mate===null}],an:[{best:m[1],pv:m.slice(1),cp:300,mate:null,src:'Stockfish',depth:16},cap?{best:cap.from+cap.to+(cap.promotion||''),pv:[],cp:-300,mate:null,src:'Stockfish',depth:16}:{best:null,src:'keine',cp:0,mate:null}]})
+     const c=mate===null?reviewLesson(0):autoComment(0),t=[c.kurz,c.warum].map(zAnrede).filter(Boolean).join('\n');n++;if(!ok(t))bad.push(t);if(coach==='fridolin'&&/\b(du|dich|dir|dein\w*)\b/i.test(t))bad.push('Du: '+t)
      vlNorm(t).split(/(?<=[.!?])\s/).forEach(s=>kinds.add(s))
     }}
    return{n,bad:bad.slice(0,5),k:kinds.size}
   },{puzzles,coach})
-  assert.deepEqual(R.bad,[],coach);assert.ok(R.n>=400&&R.k>=18,JSON.stringify(R));assert.deepEqual(errors,[])
+  assert.deepEqual(R.bad,[],coach);assert.ok(R.n>=600&&R.k>=18,JSON.stringify(R));assert.deepEqual(errors,[])
   // Auch die Aufnahme selbst siezt. Als Gegner am Brett darf er duzen, deshalb nur die Sätze der Analyse.
   if(coach==='fridolin'){const own=(await p.evaluate(B.sammeln)).filter(x=>x[1]==='fridolin'&&x[2]==='analyse').map(x=>SAGT[x[0]]);assert.ok(own.length>=45,'Analysesätze: '+own.length);for(const t of own)assert.doesNotMatch(t,/\b(du|dich|dir|dein\w*)\b/i,'Fridolin siezt: '+t)}
  }finally{await p.close()}}
@@ -41,7 +41,9 @@ module.exports=async function analysestimmen(browser){
   await p.evaluate(()=>{renderZen();renderZen()});await p.waitForTimeout(150);assert.deepEqual(heard,[],'Neuzeichnen wiederholt nichts')
   await p.locator('#zgo').click();const L=await say();assert.equal(L[0],'Damit hast du das Matt verpasst.');assert.ok(L.includes('Die Dame gibt Schach.'),L.join(' | '))
   await p.locator('#zprev').click();await p.waitForTimeout(250);assert.deepEqual(heard,[],'Beim Zug des Gegners schweigt der Trainer');assert.equal(await p.locator('#zen .zcard[data-voice]').count(),0)
-  await p.evaluate(()=>openZen(true));await say();await p.locator('#zshow').click();assert.deepEqual(await say(),['Finde das Matt.'],'Beim Üben verrät er nichts')
+  await p.evaluate(()=>openPuzzle(false));assert.deepEqual(await say(),['Finde das Matt.'],'Beim Üben verrät er nichts')
+  // Nach der Lösung erklärt er das Matt.
+  await p.evaluate(()=>pSolution());await p.waitForFunction(()=>P.state!=='try'&&!P.busy&&document.querySelector('#ztext .zlehr'));const M=await say();assert.ok(M.includes('Die Dame gibt Schach.'),'Lösung: '+M.join(' | '))
   // Wer die Analyse verlässt, hört nichts mehr.
   await p.evaluate(()=>{closeZen()});await p.evaluate(()=>goTab('heute'));await p.waitForFunction(()=>!VL.say&&!VLB.q.length,null,{timeout:3000});assert.deepEqual(errors,[])
  }finally{await p.close()}}

@@ -124,6 +124,8 @@
 - Profil: „Das hast du geschafft“ ist auf dem Handy kompakter. Bild, Spruch und Karte passen zusammen auf einen Bildschirm. Die nächste Aufgabe steht jetzt als erste Karte unter „Üben“ statt mitten im Profil.
 - Partieanalyse: Alle Knöpfe stehen an einer Stelle direkt unter dem Brett, und keiner führt mehr doppelt zum selben Ziel. „Üben“ nennt die Zahl der Stellungen, die KI-Erklärung findest du im Chat.
 - Partieanalyse: Der Pfeil oben führt dorthin zurück, wo du herkamst, also in „Meine Partien“ oder in das Profil. „Spielkonto verbinden“ führt zurück ins Profil.
+- Partieanalyse: Dein Trainer spricht jetzt auch unter dem Analysebrett. Er liest den Überblick, die Erklärung zu deinen Fehlern und starken Zügen und die Texte beim Üben vor (auf Deutsch). Blätterst du nur durch, schweigt er. Der Schalter ist derselbe wie für die Stimmen am Brett.
+- Partieanalyse: Fridolin siezt dich jetzt auch hier.
 
 ## 1.88.0 – 2026-12-22
 - Lernkarten können Strategieaufgaben mit Leitsatz, Markierungen am Brett und einem Tippfeld für Felder und Züge zeigen. Wiederholt wird das Prinzip mit einer anderen Stellung. Sie erscheinen auf Deutsch, sobald Karten fachlich freigegeben sind.
