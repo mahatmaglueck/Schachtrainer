@@ -52,12 +52,12 @@ def proben():
     return {n: [(n, f["stimme"]["probe"])] for n, f in figuren().items() if f.get("stimme") and f["stimme"]["probe"] not in liste}
 
 
-def anfrage(teile, b):
+def anfrage(teile, b, sprache="de"):
     """Inhalt der Anfrage an ElevenLabs. Derselbe Inhalt ergibt dieselbe Prüfsumme."""
     if teile[0][0] == "ton":  # Geräusch: „ton: 6 Beschreibung“ mit Länge in Sekunden
         dauer, text = teile[0][1].split(" ", 1)
         return {"model_id": b["modell_ton"], "text": text, "duration_seconds": int(dauer)}
-    return {"model_id": b["modell"], "language_code": "de",
+    return {"model_id": b["modell"], "language_code": sprache,
             "inputs": [{"text": t, "voice_id": b["stimmen"][f]} for f, t in teile]}
 
 

@@ -39,6 +39,15 @@ jobs:
             schachtrainer.tar.gz
             stimmen-brett.bin
             stimmen-geschichten.bin
+      # Aufnahmen anderer Sprachen liegen schon beim Release „stimmen“, bis hierher als Entwurf. Die App lädt sie von dort, also muss jede Datei erreichbar sein.
+      - name: Stimmen in anderen Sprachen freigeben
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! ls data/stimmen-??.json >/dev/null 2>&1; then exit 0; fi
+          gh release edit stimmen --draft=false --latest=false
+          python3 -c "import json,sys;[print(p['url']) for f in sys.argv[1:] for p in json.load(open(f)).values()]" data/stimmen-??.json \
+            | xargs -n 1 curl -sfIL --retry 5 --retry-all-errors -o /dev/null
       - name: Im App Store veröffentlichen
         env:
           APP_KEY: ${{ secrets.APP_PRIVATE_KEY }}

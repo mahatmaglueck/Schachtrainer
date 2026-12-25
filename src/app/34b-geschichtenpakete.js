@@ -99,7 +99,8 @@ function hjPacks() {
       for (const [f, sum] of Object.entries(p.files)) {
         const [name, type] = f.split('.');
         if (type === 'jpg') HJ_PICS[name] = `${dir}${f}?v=${sum}`;
-        else if (type === 'mp3') {
+        // Diese Geschichten sind bisher nur auf Deutsch gesprochen.
+        else if (type === 'mp3' && LANG === 'de') {
           VL_FILES[name] = sum;
           VL_DIR[name] = dir;
         }

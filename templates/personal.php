@@ -88,7 +88,7 @@ style('schachtrainer', ['look', 'settings']);
 	<p>
 		<input id="stp-voices" type="checkbox" class="checkbox" data-k="voices" data-own="<?php p(isset($ui['voices']) ? '1' : ''); ?>" <?php if ($on('voices', $on('sound', '1') ? '1' : '0')) { print_unescaped('checked'); } ?>>
 		<label for="stp-voices">Trainer und Gegner sprechen am Brett</label><br>
-		<span class="settings-hint">Nur auf Deutsch.</span>
+		<span class="settings-hint">In jeder Sprache der App. Nicht jeder Trainer hat überall schon eine Stimme.</span>
 	</p>
 
 	<h3>Reise und Geschichten</h3>
@@ -111,7 +111,7 @@ style('schachtrainer', ['look', 'settings']);
 		<h4>Aufnahmen zum Vorlesen</h4>
 		<button id="stp-stories-load" type="button" hidden>Laden</button>
 		<span id="stp-stories-state" role="status"></span><br>
-		<span class="settings-hint">Reise, Saison und Missionen, nur auf Deutsch. Deine Nextcloud holt die Aufnahmen einmal von github.com, danach sind sie für alle hier da. Übertragen wird nichts über dich. Vorgelesen wird erst, wenn du in einer Geschichte auf „Vorlesen“ tippst.</span>
+		<span class="settings-hint">Reise, Saison und Missionen in deiner Sprache. Deine Nextcloud holt die Aufnahmen einmal von github.com, danach sind sie für alle hier da. Übertragen wird nichts über dich. Vorgelesen wird erst, wenn du in einer Geschichte auf „Vorlesen“ tippst.</span>
 	</div>
 
 	<h3>Spielkonten und Partien</h3>

@@ -104,17 +104,19 @@ class PageController extends Controller {
 		$html = file_get_contents(__DIR__ . '/../../templates/frame.html');
 		$saved = fn (string $key) => json_decode(\OCP\Server::get(\OCP\IConfig::class)->getUserValue($this->session->getUser()?->getUID() ?? '', Application::APP_ID, $key, '{}'), true);
 		$ui = $saved('ui');
+		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
 		$voices = \OCP\Server::get(\OCA\Schachtrainer\Service\Voices::class);
 		try {
-			$sounds = $voices->list();
-			$stories = \OCP\Server::get(\OCA\Schachtrainer\Service\VoiceOrder::class)->stories()['state'];
+			$order = \OCP\Server::get(\OCA\Schachtrainer\Service\VoiceOrder::class);
+			$order->seen($lang);
+			$sounds = $voices->list($lang);
+			$stories = $order->stories($lang)['state'];
 		} catch (\Throwable $e) {
 			// Ohne Stimmen läuft die App weiter.
 			\OCP\Server::get(\Psr\Log\LoggerInterface::class)->warning('Schachtrainer: Stimmen nicht lesbar', ['app' => Application::APP_ID, 'exception' => $e]);
 			$sounds = [];
 			$stories = 'none';
 		}
-		$lang = strtolower(substr((string)((is_array($ui) ? ($ui['lang'] ?? '') : '') ?: \OCP\Server::get(\OCP\L10N\IFactory::class)->findLanguage(Application::APP_ID)), 0, 2));
 		try {
 			$packs = \OCP\Server::get(\OCA\Schachtrainer\Service\Stories::class)->list($lang);
 		} catch (\Throwable $e) {
@@ -136,8 +138,9 @@ class PageController extends Controller {
 			'tournament' => $this->urls->linkToRoute('schachtrainer.tournament.index'),
 			'sf' => $this->urls->linkTo(Application::APP_ID, 'js/stockfish-19-lite-single.js'),
 			'img' => $this->urls->linkTo(Application::APP_ID, 'img/hero/'),
-			'audio' => $voices->bundled() ? $this->urls->linkTo(Application::APP_ID, 'audio/de/') : substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
+			'audio' => $voices->bundled($lang) ? $this->urls->linkTo(Application::APP_ID, 'audio/de/') : substr($this->urls->linkToRoute('schachtrainer.voice.play', ['id' => 'abc']), 0, -7),
 			'voices' => $sounds ?: new \stdClass(),
+			'voiceLang' => $lang,
 			'stories' => $stories,
 			// Nachgeladene Geschichten, Bilder und Aufnahmen unter pack/<Kennung>/<Datei>
 			'packs' => $packs,
