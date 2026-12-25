@@ -268,8 +268,7 @@ function extEnter(m) {
   thinking = false;
   busy = false;
   game = null;
-  sel = null;
-  hintSq = errSq = null;
+  boardClear();
   ['colrow', 'drillrow', 'playrow', 'promo', 'nav'].forEach(x => $(x).classList.add('hide'));
   $('confirm').classList.add('hide');
   msg('');

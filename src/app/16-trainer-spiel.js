@@ -559,7 +559,7 @@ async function coReview(fb, r) {
           CO.arrows = [];
           reqId++;
           game.undo();
-          sel = null;
+          boardClear();
           coSay('Gut, versuch es nochmal.', '');
           coPrefetch();
           draw();

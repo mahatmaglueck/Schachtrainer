@@ -736,7 +736,7 @@ function doHuman(m) {
   cofCancel();
   const fb = game.fen(),
     r = game.move(m);
-  sel = null;
+  boardClear();
   if (!r) {
     draw();
     return;
@@ -773,6 +773,7 @@ $('undo').onclick = () => {
   reqId++;
   game.undo();
   if (game.turn() != side) game.undo();
+  boardClear();
   if (game.__notes) game.__notes = botValidNotes(game.__notes, game.history().length);
   game.__botDrafts = {};
   spSave();
@@ -782,7 +783,6 @@ $('undo').onclick = () => {
     return;
   }
   book = bookMatches();
-  sel = null;
   msg('Zug zurückgenommen.');
   trace('');
   draw();

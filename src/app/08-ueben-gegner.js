@@ -158,8 +158,7 @@ function prepExplore() {
   PR.q = null;
   PR.g = new Chess();
   PR.redo = [];
-  hintSq = null;
-  sel = null;
+  boardClear();
   flip = side == 'b';
   extRow('Trainer fragen', 'Spielen ab hier');
   $('nav').classList.remove('hide');
@@ -358,7 +357,7 @@ function prepCard() {
 function prepPush(u) {
   if (mvUci(PR.g, u)) {
     PR.redo = [];
-    sel = null;
+    boardClear();
     draw();
   }
 }
@@ -387,7 +386,7 @@ function prepNav(d) {
     const m = PR.redo.pop();
     if (m) PR.g.move(m);
   }
-  sel = null;
+  boardClear();
   draw();
   return true;
 }
@@ -434,7 +433,7 @@ function startQuiz(col) {
   PR.redo = [];
   PR.q = { col, state: 'wait', hinted: false, msg: '', ok: 0, n: 0, title: `Was spielt ${PR.c.n} hier?` };
   flip = col == 'b';
-  hintSq = null;
+  boardClear();
   $('nav').classList.add('hide');
   draw();
   setTimeout(quizStep, 300);
@@ -469,7 +468,7 @@ function quizStep() {
   q.hinted = false;
   q.counted = false;
   q.msg = `${g.turn() == 'w' ? 'Weiß' : 'Schwarz'} (${esc(PR.c.n)}) ist am Zug. Tippe den häufigsten Zug.`;
-  hintSq = null;
+  boardClear();
   draw();
 }
 function quizEnd(t) {
@@ -499,7 +498,7 @@ function quizTap(n) {
     q.ok += q.hinted ? 0 : 1;
     q.state = 'ok';
     q.k = 'ok';
-    hintSq = null;
+    boardClear();
     q.msg = `<b>${esc(san)}</b> spielt ${esc(PR.c.n)} in ${Math.round(f.p * 100)} %${f !== top ? ` – noch häufiger: ${esc(de(uciSan(PR.g, top.u)))} (${Math.round(top.p * 100)} %)` : ''}.`;
     mvUci(PR.g, r.u);
     draw();
@@ -547,7 +546,7 @@ function quizA() {
   draw();
 }
 function quizAdvance(u) {
-  hintSq = null;
+  boardClear();
   PR.q.arrow = null;
   mvUci(PR.g, u);
   draw();
@@ -573,7 +572,7 @@ function startRep(my) {
         : `${PR.c.n} eröffnet wie in den Partien – du antwortest.`,
   };
   flip = my == 'b';
-  hintSq = null;
+  boardClear();
   $('nav').classList.add('hide');
   draw();
   setTimeout(repStep, 300);
@@ -608,7 +607,7 @@ function repStep() {
   q.hinted = false;
   q.counted = false;
   q.msg = (q.lastHis ? `${esc(PR.c.n)} spielt <b>${esc(de(q.lastHis))}</b>. ` : '') + 'Dein Zug.';
-  hintSq = null;
+  boardClear();
   draw();
 }
 function repEnd(t) {
@@ -658,7 +657,7 @@ async function repTap(n) {
     q.ok += q.hinted ? 0 : 1;
     q.state = 'ok';
     q.k = 'ok';
-    hintSq = null;
+    boardClear();
     q.arrow = null;
     q.msg = t;
     mvUci(PR.g, r.u);
@@ -754,8 +753,7 @@ function pdLoad() {
   d.state = 'try';
   d.hinted = false;
   d.msg = '';
-  hintSq = null;
-  sel = null;
+  boardClear();
   if (x) {
     PR.g = new Chess(x.fen);
     flip = PR.g.turn() == 'b';

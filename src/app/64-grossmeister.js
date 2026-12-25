@@ -928,8 +928,7 @@ function gmGo(i) {
     r.g.undo();
     r.i--;
   }
-  sel = null;
-  hintSq = errSq = null;
+  boardClear();
   draw();
 }
 // Bis vor die nächste Schlüsselstelle ziehen, danach selbst antworten lassen.

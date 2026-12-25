@@ -172,8 +172,7 @@ function setView0(v) {
     thinking = false;
     busy = false;
     game = null;
-    sel = null;
-    hintSq = errSq = null;
+    boardClear();
     prevKey = null;
     ['colrow', 'drillrow', 'playrow', 'promo', 'confirm'].forEach(id => $(id).classList.add('hide'));
     $('nav').classList.remove('hide');

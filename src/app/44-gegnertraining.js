@@ -454,8 +454,7 @@ function gtPlanOpen() {
   PR.q = null;
   PR.g = new Chess();
   PR.redo = [];
-  hintSq = null;
-  sel = null;
+  boardClear();
   gtMark('prep');
   draw();
   renderTrainList();

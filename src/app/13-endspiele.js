@@ -136,8 +136,7 @@ function endStart(v = egRes()[ENDG[EG.i].id]?.v || 0) {
   EG.arrow = null;
   EG.plies = 0;
   flip = EG.my == 'b';
-  hintSq = null;
-  sel = null;
+  boardClear();
   draw();
 }
 function endArrows() {
@@ -280,7 +279,7 @@ async function endTap(n) {
   const m = mvUci(EG.g, r.u);
   EG.plies++;
   EG.arrow = null;
-  hintSq = null;
+  boardClear();
   EG.tip = 0;
   EG.msg = '';
   if (endCheck()) return;
@@ -320,7 +319,7 @@ function endBack() {
   EG.tip = 0;
   EG.msg = '';
   EG.hinted = true;
-  sel = null;
+  boardClear();
   draw();
 }
 async function endA() {

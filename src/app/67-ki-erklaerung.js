@@ -607,7 +607,7 @@ function aiVarGo(d) {
     r.g.undo();
     r.vr.n--;
   }
-  sel = null;
+  boardClear();
   draw();
 }
 const aiVarLabel = r => {

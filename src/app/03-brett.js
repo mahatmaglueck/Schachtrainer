@@ -60,6 +60,11 @@ function vwBuild(g) {
   VW.fens = f;
   VW.start = c.fen();
 }
+// Neue Stellung oder neue Aufgabe: Auswahl, Tipp und Fehlerfeld gehören zur alten und müssen gemeinsam weg.
+// Wer nur eine Figur abwählt, setzt allein sel zurück. Dann bleibt der Tipp stehen.
+function boardClear() {
+  sel = hintSq = errSq = null;
+}
 function vwSet(k) {
   const g = vwG();
   if (!g) return;
@@ -67,14 +72,13 @@ function vwSet(k) {
   k = Math.max(0, Math.min(n, k));
   if (k >= n) {
     VW.k = null;
-    sel = null;
+    boardClear();
     draw();
     return;
   }
   vwBuild(g);
   VW.k = k;
-  sel = null;
-  hintSq = null;
+  boardClear();
   draw();
 }
 function vwCur() {
@@ -107,7 +111,7 @@ function navGo(d) {
     } else if (d == 'l') {
       while (PR.redo.length) PR.g.move(PR.redo.pop());
     } else prepNav(d);
-    sel = null;
+    boardClear();
     draw();
     return;
   }

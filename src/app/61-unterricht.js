@@ -200,7 +200,7 @@ function lessonTry(u, m, g, c) {
     mvUci(TC.g, u);
     if (c.capture === 'trade') mvUci(TC.g, c.reply);
     TC.step = TC.sol.length;
-    hintSq = null;
+    boardClear();
     tacDone(true);
     return;
   }

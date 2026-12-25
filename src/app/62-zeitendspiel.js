@@ -90,7 +90,7 @@ function timedFinish(t, result) {
   if (t !== timedEnd || t.result) return;
   clearInterval(t.timer);
   t.result = result;
-  sel = null;
+  boardClear();
   timedSave();
   draw();
 }
